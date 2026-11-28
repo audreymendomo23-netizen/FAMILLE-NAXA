@@ -3,8 +3,10 @@ import {randomUUID,randomBytes} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const browserEndpoint='https://grillad-local-ci.supabase.co/functions/v1/grillad',local='http://127.0.0.1:4182/functions/v1/grillad';
 const key=process.env.GRILLAD_LOCAL_ANON!,service=process.env.GRILLAD_LOCAL_SERVICE!,url=process.env.GRILLAD_LOCAL_API!;
+const apiPort=process.env.GRILLAD_LOCAL_API_PORT??'',dbPort=process.env.GRILLAD_LOCAL_DB_PORT??'';
+const validPort=(value:string)=>/^\d{1,5}$/.test(value)&&Number(value)>=1024&&Number(value)<=65535;
 test('@signup actual local internal Auth signup, 72h trial, no payment, tenant isolation and expiry',async({browser,request})=>{
- expect(process.env.GRILLAD_CI_LOCAL).toBe('1');expect(['http://127.0.0.1:54321','http://localhost:54321']).toContain(url);
+ expect(process.env.GRILLAD_CI_LOCAL).toBe('1');expect(validPort(apiPort)&&validPort(dbPort)).toBe(true);expect(['http://127.0.0.1:'+apiPort,'http://localhost:'+apiPort]).toContain(url);
  const username='ci_'+randomBytes(10).toString('hex'),password=randomBytes(20).toString('base64url')+'Aa9!';
  const ctx=await browser.newContext({serviceWorkers:'block'});
  try{
@@ -28,7 +30,7 @@ test('@signup actual local internal Auth signup, 72h trial, no payment, tenant i
  const day=new Date().toISOString().slice(0,10);
  await gateway({action:'snapshot',org:'d2000000-0000-0000-0000-000000000001',site:'d3000000-0000-0000-0000-000000000001',from:day,to:day},403);
  expect(s.user_id).toMatch(/^[0-9a-f-]{36}$/);
- const q=(sql:string)=>execFileSync('psql',['-X','-A','-t','-v','ON_ERROR_STOP=1','-c',sql],{env:{...process.env,PGHOST:'127.0.0.1',PGPORT:'54322',PGUSER:'postgres',PGPASSWORD:'postgres',PGDATABASE:'postgres'}}).toString().trim();
+ const q=(sql:string)=>execFileSync('psql',['-X','-A','-t','-v','ON_ERROR_STOP=1','-c',sql],{env:{...process.env,PGHOST:'127.0.0.1',PGPORT:dbPort,PGUSER:'postgres',PGPASSWORD:'postgres',PGDATABASE:'postgres'}}).toString().trim();
  expect(q("select extract(epoch from ends_at-starts_at)::bigint from grillad_private.signup_trials where user_id='"+s.user_id+"'")).toBe('259200');
  expect(q("select count(*) from famille_core.payment_intents p join grillad_private.signup_trials t on t.subscription=p.subscription_id where t.user_id='"+s.user_id+"'")).toBe('0');
  const direct=await request.post(url+'/rest/v1/rpc/grillad_self_trial',{headers:{apikey:key,Authorization:'Bearer '+s.access},data:{p_user:s.user_id,p_session:randomUUID(),p_email:'forbidden@accounts.grillad.invalid',p_name:'CI',p_phone:'+237699000099',p_org:'Forbidden',p_site:'Forbidden',p_terms:'grillad-2026-11-28-v1'}});expect(direct.ok()).toBe(false);

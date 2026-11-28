@@ -5,6 +5,10 @@ import {randomUUID} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 const endpoint='http://127.0.0.1:4182/functions/v1/grillad', key=process.env.GRILLAD_LOCAL_ANON!;
+const apiPort=process.env.GRILLAD_LOCAL_API_PORT??'',dbPort=process.env.GRILLAD_LOCAL_DB_PORT??'';
+const localApi=process.env.GRILLAD_LOCAL_API??'';
+const validPort=(value:string)=>/^\d{1,5}$/.test(value)&&Number(value)>=1024&&Number(value)<=65535;
+if(!validPort(apiPort)||!validPort(dbPort)||!['http://127.0.0.1:'+apiPort,'http://localhost:'+apiPort].includes(localApi))throw Error('LOCAL_ONLY');
 const accounts=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/grillad-real-accounts.json','utf8'));
 const org='d2000000-0000-0000-0000-000000000001',site='d3000000-0000-0000-0000-000000000001',other='d3000000-0000-0000-0000-000000000002',day=new Date(Date.now()+3600000).toISOString().slice(0,10);
 async function invoke(request,body,token?,status=200){
@@ -93,9 +97,9 @@ test('@read-models reports, profile, notices, attendance, prediction and absent 
   await o({action:'renewal_status'},403);await s({action:'renewal_status'},403);
   // Controlled state transition in this job's disposable local DB only.
   function subscriptionState(expired:boolean){
-   if(process.env.GRILLAD_CI_LOCAL!=='1'||process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_REPOSITORY!=='audreymendomo23-netizen/FAMILLE-NAXA'||process.env.GITHUB_REF!=='refs/heads/work/grillad-foundation-20261127'||!['http://127.0.0.1:54321','http://localhost:54321'].includes(process.env.GRILLAD_LOCAL_API||''))throw Error('LOCAL_ONLY');
+   if(process.env.GRILLAD_CI_LOCAL!=='1'||process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_REPOSITORY!=='audreymendomo23-netizen/FAMILLE-NAXA'||process.env.GITHUB_REF!=='refs/heads/work/grillad-foundation-20261127'||!localApi)throw Error('LOCAL_ONLY');
    const sql="update famille_core.subscriptions set status='"+(expired?"expired":"active")+"',ends_at=now()"+(expired?"-interval '1 hour'":"+interval '1 day'")+" where organization_id='"+org+"' and app_id=(select id from famille_core.applications where code='grillad')";
-   const out=execFileSync('psql',['-X','-v','ON_ERROR_STOP=1','-h','127.0.0.1','-p','54322','-U','postgres','-d','postgres','-c',sql],{encoding:'utf8',env:{PATH:process.env.PATH,PGPASSWORD:'postgres'}});
+   const out=execFileSync('psql',['-X','-v','ON_ERROR_STOP=1','-h','127.0.0.1','-p',dbPort,'-U','postgres','-d','postgres','-c',sql],{encoding:'utf8',env:{PATH:process.env.PATH,PGPASSWORD:'postgres'}});
    expect(out.trim()).toBe('UPDATE 1');
   }
   subscriptionState(true);
@@ -154,8 +158,8 @@ test('@manager third real identity, site isolation and manager operations',async
 });
 
 function localSql(sql:string){
- if(process.env.GRILLAD_CI_LOCAL!=='1'||process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_REPOSITORY!=='audreymendomo23-netizen/FAMILLE-NAXA'||process.env.GITHUB_REF!=='refs/heads/work/grillad-foundation-20261127'||!['http://127.0.0.1:54321','http://localhost:54321'].includes(process.env.GRILLAD_LOCAL_API||''))throw Error('LOCAL_ONLY');
- return execFileSync('psql',['-XAt','-v','ON_ERROR_STOP=1','-h','127.0.0.1','-p','54322','-U','postgres','-d','postgres','-c',sql],{encoding:'utf8',env:{PATH:process.env.PATH,PGPASSWORD:'postgres'}}).trim();
+ if(process.env.GRILLAD_CI_LOCAL!=='1'||process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_REPOSITORY!=='audreymendomo23-netizen/FAMILLE-NAXA'||process.env.GITHUB_REF!=='refs/heads/work/grillad-foundation-20261127'||!localApi)throw Error('LOCAL_ONLY');
+ return execFileSync('psql',['-XAt','-v','ON_ERROR_STOP=1','-h','127.0.0.1','-p',dbPort,'-U','postgres','-d','postgres','-c',sql],{encoding:'utf8',env:{PATH:process.env.PATH,PGPASSWORD:'postgres'}}).trim();
 }
 const partnerOrg='d7000000-0000-4000-8000-000000000001',partnerSite='d7000000-0000-4000-8000-000000000002',link='d7000000-0000-4000-8000-000000000003',camera='d7000000-0000-4000-8000-000000000004';
 function partnerFixture(kind:'zipple'|'naxa_security'){
@@ -270,7 +274,7 @@ test('@push-worker real RPC lifecycle and FCM transport boundary stub, no extern
   const event=randomUUID();await mutation(v)('prepare',{item,qty:1},event);
   let sent=0;
   const fixtureFetch=async(url,init)=>{
-   const u=new URL(String(url));if(u.origin==='https://idupfjbkwjcavyisxteo.supabase.co'&&/^\/rest\/v1\/rpc\/grillad_push_(claim|start|finish)$/.test(u.pathname))return fetch('http://127.0.0.1:54321'+u.pathname,init);
+   const u=new URL(String(url));if(u.origin==='https://idupfjbkwjcavyisxteo.supabase.co'&&/^\/rest\/v1\/rpc\/grillad_push_(claim|start|finish)$/.test(u.pathname))return fetch(localApi+u.pathname,init);
    if(u.href==='https://fcm.googleapis.com/v1/projects/grillad/messages:send'){sent++;const m=JSON.parse(init.body).message;expect(m.data).toEqual({app:'grillad',kind:'inbox'});expect(m).not.toHaveProperty('notification');return new Response(JSON.stringify({name:'projects/grillad/messages/local-fixture'}),{status:200})}
    throw Error('EXTERNAL_NETWORK_FORBIDDEN');
   };
@@ -306,7 +310,7 @@ test('@central-review verified identity, actual recovery request and unchanged s
   expect(recovery).toMatch(/^[0-9a-f-]{36}$/);
   const env={GRILLAD_CENTRAL_URL:'https://idupfjbkwjcavyisxteo.supabase.co',GRILLAD_CENTRAL_TARGET:'idupfjbkwjcavyisxteo',GRILLAD_CENTRAL_SERVICE_KEY:process.env.GRILLAD_LOCAL_SERVICE};
   const methods=[];
-  const fetcher=async(url,init)=>{const u=new URL(String(url));if(u.origin!=='https://idupfjbkwjcavyisxteo.supabase.co'||!(u.pathname==='/auth/v1/admin/users/'+user||u.pathname==='/rest/v1/rpc/grillad_identity_review'))throw Error('LOCAL_CENTRAL_BOUNDARY');methods.push(init.method);return fetch('http://127.0.0.1:54321'+u.pathname,init)};
+  const fetcher=async(url,init)=>{const u=new URL(String(url));if(u.origin!=='https://idupfjbkwjcavyisxteo.supabase.co'||!(u.pathname==='/auth/v1/admin/users/'+user||u.pathname==='/rest/v1/rpc/grillad_identity_review'))throw Error('LOCAL_CENTRAL_BOUNDARY');methods.push(init.method);return fetch(localApi+u.pathname,init)};
   const input={kind:'recovery',event:randomUUID(),operator,user,phone,proof:'f'.repeat(64),identityVerified:true,request:recovery};
   await expect(centralIdentity({...input,identityVerified:false},env,fetcher)).rejects.toThrow('IDENTITY_PROOF_REQUIRED');
   const result=await centralIdentity(input,env,fetcher);expect(result.status).toBe('identity_checked');expect(methods).toEqual(['GET','POST']);

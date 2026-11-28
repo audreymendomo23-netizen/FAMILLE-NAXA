@@ -46,7 +46,7 @@ source "$RUNNER_TEMP/grillad-local.env"
 [[ "$API_URL" == http://127.0.0.1:$GRILLAD_LOCAL_API_PORT || "$API_URL" == http://localhost:$GRILLAD_LOCAL_API_PORT ]] || exit 1
 [[ "$DB_URL" == postgresql://postgres:postgres@127.0.0.1:$GRILLAD_LOCAL_DB_PORT/postgres || "$DB_URL" == postgresql://postgres:postgres@localhost:$GRILLAD_LOCAL_DB_PORT/postgres ]] || exit 1
 export PGHOST=127.0.0.1 PGPORT=$GRILLAD_LOCAL_DB_PORT PGUSER=postgres PGPASSWORD=postgres PGDATABASE=postgres
-export GRILLAD_LOCAL_API_PORT
+export GRILLAD_LOCAL_API_PORT GRILLAD_LOCAL_DB_PORT
 export GRILLAD_LOCAL_API="$API_URL" GRILLAD_LOCAL_ANON="$ANON_KEY" GRILLAD_LOCAL_SERVICE="$SERVICE_ROLE_KEY"
 cd "$GITHUB_WORKSPACE"
 # GoTrue's actual auth schema is retained; never load the mock auth bootstrap.
@@ -84,4 +84,4 @@ node scripts/grillad/local-real-auth.mjs provision
 psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/grillad_real_auth_seed.sql
 printf '%s\n' 'NOTIFY pgrst, '\''reload schema'\'';' | psql -X -v ON_ERROR_STOP=1
 # Local-only keys remain in private runner files; never artifacts or hosted credentials.
-printf 'GRILLAD_CI_LOCAL=1\nGRILLAD_LOCAL_API_PORT=%s\nGRILLAD_LOCAL_API=%s\nGRILLAD_LOCAL_ANON=%s\nGRILLAD_LOCAL_SERVICE=%s\n' "$GRILLAD_LOCAL_API_PORT" "$GRILLAD_LOCAL_API" "$GRILLAD_LOCAL_ANON" "$GRILLAD_LOCAL_SERVICE" >> "$GITHUB_ENV"
+printf 'GRILLAD_CI_LOCAL=1\nGRILLAD_LOCAL_API_PORT=%s\nGRILLAD_LOCAL_DB_PORT=%s\nGRILLAD_LOCAL_API=%s\nGRILLAD_LOCAL_ANON=%s\nGRILLAD_LOCAL_SERVICE=%s\n' "$GRILLAD_LOCAL_API_PORT" "$GRILLAD_LOCAL_DB_PORT" "$GRILLAD_LOCAL_API" "$GRILLAD_LOCAL_ANON" "$GRILLAD_LOCAL_SERVICE" >> "$GITHUB_ENV"
