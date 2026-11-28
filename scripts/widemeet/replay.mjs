@@ -290,6 +290,30 @@ try{
  await groupOk(b2ghs.access_token,"rename",{group_id:chatGroupId,name:"B2 renamed"});
  assert.ok((await groupOk(b2ghs.access_token,"list")).items.some(x=>x.id===chatGroupId&&x.name==="B2 renamed"));
  await groupOk(b2ghs.access_token,"create",groupPayload); // exact original request after rename must not overwrite it
+ // Separate group deletion fixture: do not alter historical scenario counts.
+ const deletionGroupId=randomUUID();
+ await groupOk(b2ghs.access_token,"create",{group_id:deletionGroupId,name:"V2 group deletion fixture",member_ids:[b2ga.id,b2gd.id]});
+ const deletedGroupMessage={group_id:deletionGroupId,message_id:randomUUID(),body:"V2 group message withdrawal"};
+ await groupOk(b2gas.access_token,"send",deletedGroupMessage);
+ const groupDeleteReply={group_id:deletionGroupId,message_id:randomUUID(),body:"V2 group withdrawal reply",reply_to:deletedGroupMessage.message_id};
+ await groupOk(b2ghs.access_token,"send",groupDeleteReply);
+ const groupDeleteData={group_id:deletionGroupId,message_id:deletedGroupMessage.message_id};
+ assert.equal((await groupReq(b2ghs.access_token,"delete-all",groupDeleteData)).status,403);
+ assert.equal((await groupReq(os.access_token,"delete-self",groupDeleteData)).status,403);
+ await groupOk(b2ghs.access_token,"delete-self",groupDeleteData);
+ await groupOk(b2ghs.access_token,"delete-self",groupDeleteData);
+ assert.deepEqual((await groupOk(b2ghs.access_token,"thread",{group_id:deletionGroupId,query:deletedGroupMessage.body})).items,[]);
+ assert.equal((await groupOk(b2gd.access_token,"thread",{group_id:deletionGroupId,query:deletedGroupMessage.body})).items.length,1);
+ assert.equal((await groupOk(b2ghs.access_token,"thread",{group_id:deletionGroupId,query:groupDeleteReply.body})).items[0].reply_preview,null);
+ await groupOk(b2gas.access_token,"delete-all",groupDeleteData);
+ await groupOk(b2gas.access_token,"delete-all",groupDeleteData);
+ await groupOk(b2gas.access_token,"send",deletedGroupMessage);
+ assert.deepEqual((await groupOk(b2gd.access_token,"thread",{group_id:deletionGroupId,query:deletedGroupMessage.body})).items,[]);
+ assert.equal((await groupOk(b2gd.access_token,"thread",{group_id:deletionGroupId,query:groupDeleteReply.body})).items[0].reply_preview,null);
+ assert.equal((await groupReq(b2gd.access_token,"seen",groupDeleteData)).status,403);
+ assert.equal((await groupReq(b2gd.access_token,"send",{...groupDeleteReply,message_id:randomUUID()})).status,403);
+ pass("PASS V2 group chat deletion: independent visibility, sender-only withdrawal, idempotence and reply denial");
+
  await groupOk(b2ghs.access_token,"add",{group_id:chatGroupId,member_id:b2gc.id});
  await groupOk(b2ghs.access_token,"add",{group_id:chatGroupId,member_id:b2gd.id});
  for(const x of [b2gcs,b2gds]){assert.equal((await mediaReq(x.access_token,"download",{group_id:chatGroupId,id:pdfId})).status,403);assert.equal((await mediaOk(x.access_token,"list",{group_id:chatGroupId})).items.length,0)}

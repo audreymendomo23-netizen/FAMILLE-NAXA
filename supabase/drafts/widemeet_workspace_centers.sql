@@ -247,8 +247,17 @@ create table public.wm_chat_group_members(
 create table public.wm_chat_group_messages(
  id uuid primary key, group_id uuid not null references public.wm_chat_groups(id), sender_id uuid not null references public.wm_accounts(id),
  body text not null check(length(body) between 1 and 2000), created_at timestamptz not null default clock_timestamp(),
+ withdrawn_at timestamptz,
  reply_to uuid references public.wm_chat_group_messages(id), mention_ids uuid[] not null default '{}'
 );
+create table public.wm_chat_group_hidden(
+ message_id uuid not null references public.wm_chat_group_messages(id),
+ account_id uuid not null references public.wm_accounts(id),
+ primary key(message_id,account_id)
+);
+alter table public.wm_chat_group_hidden enable row level security;
+revoke all on public.wm_chat_group_hidden from public,anon,authenticated;
+grant select,insert on public.wm_chat_group_hidden to service_role;
 create table public.wm_chat_group_reads(
  message_id uuid not null references public.wm_chat_group_messages(id), account_id uuid not null references public.wm_accounts(id),
  read_at timestamptz not null default clock_timestamp(), primary key(message_id,account_id)
@@ -350,12 +359,12 @@ begin
   select coalesce(jsonb_agg(to_jsonb(c) order by c.created_at,c.id),'[]'::jsonb) into v from (
    select x.id,x.sender_id,ac.display_name,x.body,x.created_at,
     (select r.read_at from public.wm_chat_group_reads r where r.message_id=x.id and r.account_id=a.account_id) read_at,
-    case when parent.created_at>=joined then parent.id else null end reply_to,
-    case when parent.created_at>=joined then left(parent.body,120) else null end reply_preview,
+    case when parent.created_at>=joined and parent.withdrawn_at is null and not exists(select 1 from public.wm_chat_group_hidden z where z.message_id=parent.id and z.account_id=a.account_id) then parent.id else null end reply_to,
+    case when parent.created_at>=joined and parent.withdrawn_at is null and not exists(select 1 from public.wm_chat_group_hidden z where z.message_id=parent.id and z.account_id=a.account_id) then left(parent.body,120) else null end reply_preview,
     x.mention_ids
    from public.wm_chat_group_messages x join public.wm_accounts ac on ac.id=x.sender_id
    left join public.wm_chat_group_messages parent on parent.id=x.reply_to and parent.group_id=x.group_id
-   where x.group_id=gid and x.created_at>=joined and (q='' or strpos(lower(x.body),lower(q))>0)
+   where x.group_id=gid and x.created_at>=joined and x.withdrawn_at is null and not exists(select 1 from public.wm_chat_group_hidden z where z.message_id=x.id and z.account_id=a.account_id) and (q='' or strpos(lower(x.body),lower(q))>0)
    and (cursor_id is null or (x.created_at,x.id)<(cursor_at,cursor_id))
    order by x.created_at desc,x.id desc limit page_size+1
   ) c;
@@ -368,19 +377,30 @@ begin
  if p_action='group-chat-reports' then
   if a.account_id<>g.creator_id then return null;end if;
   select coalesce(jsonb_agg(to_jsonb(c) order by c.created_at,c.message_id),'[]'::jsonb) into v from (
-   select r.message_id,r.reporter_id,r.reason,r.created_at,left(x.body,120) preview
+   select r.message_id,r.reporter_id,r.reason,r.created_at,case when x.withdrawn_at is null then left(x.body,120) else null end preview
    from public.wm_chat_group_reports r join public.wm_chat_group_messages x on x.id=r.message_id
    where x.group_id=gid and x.created_at>=joined and r.resolved_at is null order by r.created_at desc limit 100
   ) c;return jsonb_build_object('items',v);
  end if;
  mid:=(p_data->>'message_id')::uuid;if mid is null then return null;end if;
+ if p_action in ('group-chat-delete-self','group-chat-delete-all') then
+  select * into m from public.wm_chat_group_messages x where x.id=mid and x.group_id=gid and x.created_at>=joined for update;
+  if not found then return null;end if;
+  if p_action='group-chat-delete-all' then
+   if m.sender_id<>a.account_id then return null;end if;
+   update public.wm_chat_group_messages set withdrawn_at=coalesce(withdrawn_at,clock_timestamp()) where id=mid;
+  else
+   insert into public.wm_chat_group_hidden(message_id,account_id) values(mid,a.account_id) on conflict do nothing;
+  end if;
+  return jsonb_build_object('deleted',true);
+ end if;
  if p_action='group-chat-seen' then
-  if not exists(select 1 from public.wm_chat_group_messages x where x.id=mid and x.group_id=gid and x.created_at>=joined and x.sender_id<>a.account_id) then return null;end if;
+  if not exists(select 1 from public.wm_chat_group_messages x where x.id=mid and x.group_id=gid and x.created_at>=joined and x.withdrawn_at is null and not exists(select 1 from public.wm_chat_group_hidden z where z.message_id=x.id and z.account_id=a.account_id) and x.sender_id<>a.account_id) then return null;end if;
   insert into public.wm_chat_group_reads(message_id,account_id) values(mid,a.account_id) on conflict do nothing;return jsonb_build_object('seen',true);
  end if;
  if p_action='group-chat-report' then
   reason_code:=p_data->>'reason';
-  if reason_code is null or reason_code not in ('abuse','spam','other') or not exists(select 1 from public.wm_chat_group_messages x where x.id=mid and x.group_id=gid and x.created_at>=joined and x.sender_id<>a.account_id) then return null;end if;
+  if reason_code is null or reason_code not in ('abuse','spam','other') or not exists(select 1 from public.wm_chat_group_messages x where x.id=mid and x.group_id=gid and x.created_at>=joined and x.withdrawn_at is null and not exists(select 1 from public.wm_chat_group_hidden z where z.message_id=x.id and z.account_id=a.account_id) and x.sender_id<>a.account_id) then return null;end if;
   if exists(select 1 from public.wm_chat_group_reports r where r.message_id=mid and r.reporter_id=a.account_id and r.reason=reason_code) then return jsonb_build_object('reported',true);end if;
   if (select count(*) from public.wm_chat_group_reports r where r.reporter_id=a.account_id and r.created_at>clock_timestamp()-interval '1 minute')>=5 then return null;end if;
   insert into public.wm_chat_group_reports(message_id,reporter_id,reason) values(mid,a.account_id,reason_code);
@@ -395,13 +415,13 @@ begin
  if p_action='group-chat-send' then
   b:=btrim(p_data->>'body');if b is null or length(b) not between 1 and 2000 then return null;end if;
   reply_id:=(p_data->>'reply_to')::uuid;
-  if reply_id is not null and not exists(select 1 from public.wm_chat_group_messages x where x.id=reply_id and x.group_id=gid and x.created_at>=joined) then return null;end if;
   if jsonb_typeof(coalesce(p_data->'mention_ids','[]'::jsonb)) is distinct from 'array' then return null;end if;
   if jsonb_array_length(coalesce(p_data->'mention_ids','[]'::jsonb))>10 then return null;end if;
   select coalesce(array_agg(distinct x order by x),'{}'::uuid[]) into mentions from (select value::uuid x from jsonb_array_elements_text(coalesce(p_data->'mention_ids','[]'::jsonb))) t;
   if array_position(mentions,null) is not null or a.account_id=any(mentions) then return null;end if;
   select * into m from public.wm_chat_group_messages where id=mid;
   if found then if m.group_id=gid and m.sender_id=a.account_id and m.created_at>=joined and m.body=b and m.reply_to is not distinct from reply_id and m.mention_ids=mentions then return jsonb_build_object('sent',true);end if;return null;end if;
+  if reply_id is not null and not exists(select 1 from public.wm_chat_group_messages x where x.id=reply_id and x.group_id=gid and x.created_at>=joined and x.withdrawn_at is null and not exists(select 1 from public.wm_chat_group_hidden z where z.message_id=x.id and z.account_id=a.account_id)) then return null;end if;
   if (select count(*) from public.wm_chat_group_members gm join public.wm_memberships mb on mb.workspace_id=a.workspace_id and mb.account_id=gm.account_id and mb.enabled join public.wm_accounts ac on ac.id=gm.account_id and ac.enabled and not ac.password_change_required where gm.group_id=gid and gm.removed_at is null and gm.account_id=any(mentions))<>cardinality(mentions) then return null;end if;
   if (select count(*) from public.wm_chat_group_messages where sender_id=a.account_id and created_at>clock_timestamp()-interval '1 minute')>=20 then return null;end if;
   insert into public.wm_chat_group_messages(id,group_id,sender_id,body,reply_to,mention_ids) values(mid,gid,a.account_id,b,reply_id,mentions);return jsonb_build_object('sent',true);

@@ -16,6 +16,7 @@ private fun groupRows(x:JSONObject):List<JSONObject>{val a=x.getJSONArray("items
  fun tr(fr:String,en:String)=if(english)en else fr
  val scope=rememberCoroutineScope()
  var groups by remember{mutableStateOf<List<JSONObject>>(emptyList())};var contacts by remember{mutableStateOf<List<JSONObject>>(emptyList())}
+ var deletion by remember{mutableStateOf<Pair<String,Boolean>?>(null)}
  var members by remember{mutableStateOf<List<JSONObject>>(emptyList())};var messages by remember{mutableStateOf<List<JSONObject>>(emptyList())}
  var rename by remember{mutableStateOf("")};var group by remember{mutableStateOf<JSONObject?>(null)};var name by remember{mutableStateOf("")};var selected by remember{mutableStateOf<Set<String>>(emptySet())};var query by remember{mutableStateOf("")};var body by remember{mutableStateOf("")}
  var epoch by remember{mutableIntStateOf(0)};var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)};var pending by remember{mutableStateOf<JSONObject?>(null)};var creation by remember{mutableStateOf<JSONObject?>(null)}
@@ -25,7 +26,7 @@ private fun groupRows(x:JSONObject):List<JSONObject>{val a=x.getJSONArray("items
  suspend fun load(){groups=groupRows(req("list"));contacts=groupRows(request("center-contacts"))}
  suspend fun thread(id:String,q:String="",cursor:String?=null){try{val page=req("thread",JSONObject().put("group_id",id).put("query",q).put("before_id",cursor?:JSONObject.NULL).put("limit",50));val nextMembers=groupRows(req("members",JSONObject().put("group_id",id)));messages=groupRows(page);members=nextMembers;before=cursor;next=if(page.isNull("next_before_id"))null else page.optString("next_before_id")}catch(e:CancellationException){throw e}catch(e:Exception){messages=emptyList();members=emptyList();next=null;reply=null;mentions=emptySet();reports=emptyList();throw e}}
  fun work(block:suspend ()->Unit){if(busy)return;epoch++;busy=true;error=false;scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}}}
- fun close(){group=null;members=emptyList();messages=emptyList();body="";query="";pending=null;before=null;next=null;reply=null;mentions=emptySet();reports=emptyList()}
+ fun close(){deletion=null;group=null;members=emptyList();messages=emptyList();body="";query="";pending=null;before=null;next=null;reply=null;mentions=emptySet();reports=emptyList()}
  LaunchedEffect(session.deviceId){work{load()}}
  LaunchedEffect(group?.optString("id"),query,before,session.deviceId,session.accessToken){
   val id=group?.optString("id")?:return@LaunchedEffect
@@ -36,7 +37,7 @@ private fun groupRows(x:JSONObject):List<JSONObject>{val a=x.getJSONArray("items
     val v=req("watch",JSONObject().put("group_id",id).put("query",query).put("before_id",before?:JSONObject.NULL).put("limit",50).put("after",version?:JSONObject.NULL))
     if(busy||observed!=epoch){version=null;continue}
     version=v.getString("version");require(Regex("^[a-f0-9]{64}$").matches(version))
-    if(v.getBoolean("changed")){val p=v.getJSONObject("thread");messages=groupRows(p);val a=v.getJSONArray("members");members=(0 until a.length()).map{a.getJSONObject(it)};next=if(p.isNull("next_before_id"))null else p.getString("next_before_id")}
+    if(v.getBoolean("changed")){val p=v.getJSONObject("thread");messages=groupRows(p);if(reply!=null&&messages.none{it.optString("id")==reply?.optString("id")})reply=null;reports=emptyList();val a=v.getJSONArray("members");members=(0 until a.length()).map{a.getJSONObject(it)};next=if(p.isNull("next_before_id"))null else p.getString("next_before_id")}
    }catch(e:CancellationException){throw e}catch(e:Exception){if(busy||observed!=epoch){version=null;continue};if(e is AuthRequestRejected&&e.status==429){try{thread(id,query,before);version=null;delay(750);continue}catch(c:CancellationException){throw c}catch(_:Exception){}};messages=emptyList();members=emptyList();next=null;reply=null;mentions=emptySet();reports=emptyList();error=true;version=null;delay(1200)}
   }
  }
@@ -76,8 +77,11 @@ private fun groupRows(x:JSONObject):List<JSONObject>{val a=x.getJSONArray("items
  Text(m.getString("display_name"),style=MaterialTheme.typography.labelLarge);if(!m.isNull("reply_preview"))Text(tr("Réponse : ","Reply: ")+m.optString("reply_preview"));val ids=m.optJSONArray("mention_ids");if(ids!=null&&(0 until ids.length()).any{ids.optString(it)==session.memberId})Text(tr("Vous êtes mentionné","You are mentioned"));Text(m.getString("body"));Text(m.optString("created_at"))
  if(m.getString("sender_id")!=session.memberId&&m.isNull("read_at"))TextButton(enabled=!busy,onClick={work{req("seen",JSONObject().put("group_id",id).put("message_id",m.getString("id")));thread(id,query,before)}}){Text(tr("Marquer comme lu","Mark seen"))}
  TextButton(enabled=!busy&&pending==null,onClick={reply=m}){Text(tr("Répondre","Reply"))}
+ TextButton(enabled=!busy&&pending==null,onClick={deletion=m.getString("id") to false}){Text(tr("Effacer pour moi","Delete for me"))}
+ if(m.getString("sender_id")==session.memberId)TextButton(enabled=!busy&&pending==null,onClick={deletion=m.getString("id") to true}){Text(tr("Effacer pour tous","Delete for everyone"))}
  if(m.getString("sender_id")!=session.memberId)TextButton(enabled=!busy,onClick={reportTarget=m.getString("id")}){Text(tr("Signaler","Report"))}
  }
+ deletion?.let{(mid,all)->AlertDialog(onDismissRequest={deletion=null},title={Text(if(all)tr("Effacer pour tous ?","Delete for everyone?")else tr("Effacer pour moi ?","Delete for me?"))},text={Text(if(all)tr("Les copies externes ne peuvent pas être retirées.","External copies cannot be removed.")else tr("Le message disparaîtra uniquement pour vous.","The message will disappear only for you."))},confirmButton={TextButton(enabled=!busy,onClick={deletion=null;work{req(if(all)"delete-all"else "delete-self",JSONObject().put("group_id",id).put("message_id",mid));reply=null;reports=emptyList();thread(id,query)}}){Text(tr("Confirmer","Confirm"))}},dismissButton={TextButton(onClick={deletion=null}){Text(tr("Annuler","Cancel"))}})}
  reportTarget?.let{mid->AlertDialog(onDismissRequest={reportTarget=null},title={Text(tr("Signaler ce message ?","Report this message?"))},confirmButton={TextButton(onClick={reportTarget=null;work{req("report",JSONObject().put("group_id",id).put("message_id",mid).put("reason","other"))}}){Text(tr("Confirmer","Confirm"))}},dismissButton={TextButton(onClick={reportTarget=null}){Text(tr("Annuler","Cancel"))}})}
  if(g.optString("creator_id")==session.memberId){
  TextButton(enabled=!busy,onClick={work{reports=groupRows(req("reports",JSONObject().put("group_id",id)))}}){Text(tr("Signalements du groupe","Group reports"))}
