@@ -16,7 +16,7 @@ export function MasterPanel({base,session,site}:{base:string,session:any,site:st
  <button disabled={busy||!activity||!name.trim()||(kind==='item'&&(!sku.trim()||!unit.trim()||price.trim()===''||!Number.isSafeInteger(Number(price))||Number(price)<0))} onClick={()=>task(create)}>Enregistrer la fiche</button>
  <button disabled={busy||!activity} onClick={()=>task(async()=>L(await call('partners',{activity_id:activity})))}>Afficher clients et fournisseurs</button>
  {partners&&<>{['customers','suppliers'].map(k=><section key={k}><h3>{k==='customers'?'Clients':'Fournisseurs'}</h3>{partners[k].map((x:any)=><p key={x.id}>{x.display_name} · {x.phone||'—'}</p>)}</section>)}</>}
- {activity&&<BusinessPanel key={'business:'+activity} base={base} session={session} site={site} activity={activity}/>}
+ {activity&&<BusinessPanel key={'business:'+activity} base={base} session={session} site={site} activity={activity} activityName={activities.find(a=>a.id===activity)?.display_name||activity}/>}
  {activity&&<PurchasePanel key={'purchase:'+activity} base={base} session={session} site={site} activity={activity}/>}
  {activity&&<StockImportPanel key={activity} base={base} session={session} site={site} activity={activity}/>}
  <h3>Ventes du jour (Douala)</h3><button disabled={busy} onClick={()=>task(async()=>D(await call('dashboard',{})))}>Actualiser les indicateurs</button>{dashboard&&<p>{dashboard.sales_count} ventes unitaires · {dashboard.revenue_fcfa} FCFA de ventes confirmées (pas un total de caisse)</p>}<p role="status">{message}</p></article>

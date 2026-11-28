@@ -4,10 +4,15 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import kotlinx.coroutines.launch
 import org.json.JSONObject
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.util.UUID
 
-@Composable fun BootikBusinessPanel(api:BootikApi,session:BootikSession,site:String,activity:String){
- val scope=rememberCoroutineScope()
+@Composable fun BootikBusinessPanel(api:BootikApi,session:BootikSession,site:String,activity:String,activityName:String){
+ val scope=rememberCoroutineScope();val context=LocalContext.current
  var days by remember{mutableStateOf(7)};var overview by remember{mutableStateOf<JSONObject?>(null)}
  var tasks by remember{mutableStateOf<JSONObject?>(null)};var partners by remember{mutableStateOf<List<Triple<String,String,String>>>(emptyList())}
  var partner by remember{mutableStateOf<Pair<String,String>?>(null)};var due by remember{mutableStateOf("")};var note by remember{mutableStateOf("")}
@@ -18,6 +23,14 @@ import java.util.UUID
   check(call("followup-action",data.put("request_id",id)).getString("event_id")==id);pending=null;message="Suivi CRM confirmé."
   try{tasks=call("followup-list")}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){tasks=null;message="Suivi CRM confirmé. Actualisez la liste."}
  }
+ suspend fun exportTo(uri:android.net.Uri,pdf:Boolean){
+  val fresh=call("business-overview",JSONObject().put("days",days));overview=fresh
+  val rows=bootikBusinessReportRows(fresh,session.sites.firstOrNull{it.id==site}?.name?:site,activityName)
+  withContext(Dispatchers.IO){context.contentResolver.openOutputStream(uri,"w")?.use{if(pdf)BootikReportExport.writePdf(it,rows) else BootikReportExport.writeXlsx(it,rows)}?:error("Export indisponible")}
+  message="Rapport exporté."
+ }
+ val pdfLauncher=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){uri->if(uri!=null)run{exportTo(uri,true)}}
+ val excelLauncher=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")){uri->if(uri!=null)run{exportTo(uri,false)}}
  Text("Pilotage métier par activité",style=MaterialTheme.typography.titleMedium)
  Row{listOf(1,7,30).forEach{d->Row{RadioButton(days==d,{days=d;overview=null},enabled=!busy);Text("$d j")}}}
  Button(enabled=!busy,onClick={run{overview=call("business-overview",JSONObject().put("days",days))}}){Text("Actualiser le pilotage métier")}
@@ -30,6 +43,8 @@ import java.util.UUID
   val a=o.getJSONArray("replenishment");for(i in 0 until a.length()){val x=a.getJSONObject(i);Text(x.getString("name")+" · disponible "+x.getString("available")+" "+x.getString("unit")+" · commandes ouvertes "+x.getString("open_purchase_quantity")+" · suggestion "+x.getString("suggested_quantity"))}
   Text("Suggestion indicative. Aucun achat transmis automatiquement.")
  }
+ Button(enabled=!busy&&overview!=null,onClick={pdfLauncher.launch("bootik-pilotage-"+days+"j.pdf")}){Text("Exporter le pilotage PDF")}
+ Button(enabled=!busy&&overview!=null,onClick={excelLauncher.launch("bootik-pilotage-"+days+"j.xlsx")}){Text("Exporter le pilotage Excel")}
  Text("Agenda CRM — clients et fournisseurs",style=MaterialTheme.typography.titleMedium)
  Button(enabled=!busy,onClick={run{val a=call("partners");val t=call("followup-list");partners=listOf("customers" to "customer","suppliers" to "supplier").flatMap{(k,kind)->val rows=a.getJSONArray(k);(0 until rows.length()).map{val x=rows.getJSONObject(it);Triple(kind,x.getString("id"),x.getString("display_name"))}};tasks=t}}){Text("Charger le suivi CRM")}
  partners.forEach{(kind,id,label)->Row{RadioButton(partner==(kind to id),{partner=kind to id},enabled=!busy);Text((if(kind=="customer")"Client : " else "Fournisseur : ")+label)}}

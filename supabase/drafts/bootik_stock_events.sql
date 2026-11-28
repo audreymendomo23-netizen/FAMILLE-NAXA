@@ -828,7 +828,7 @@ begin
  perform pg_advisory_xact_lock(hashtextextended(p_org::text||':followup:'||tid::text,0));
  if k='create' then
   pk:=p_data->>'partner_kind';pid:=(p_data->>'partner_id')::uuid;
-  if coalesce(p_data->>'due_date','') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2} then raise exception 'BOOTIK_FOLLOWUP_INVALID';end if;
+  if coalesce(p_data->>'due_date','') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then raise exception 'BOOTIK_FOLLOWUP_INVALID';end if;
   due:=(p_data->>'due_date')::date;
   if pk is null or pk not in ('customer','supplier') or pid is null or due is null then raise exception 'BOOTIK_FOLLOWUP_INVALID';end if;
  else
