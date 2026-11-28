@@ -11,6 +11,14 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.util.UUID
 private fun centerRows(x:JSONObject):List<JSONObject>{val a=x.getJSONArray("items");return (0 until a.length()).map{a.getJSONObject(it)}}
+internal fun chatJobTitle(person:JSONObject):String?=if(person.isNull("job_title"))null else person.optString("job_title").trim().ifBlank{null}
+@Composable internal fun ChatProfessionalProfile(english:Boolean,person:JSONObject,onClose:()->Unit){
+ fun tr(fr:String,en:String)=if(english)en else fr
+ AlertDialog(onDismissRequest=onClose,title={Text(person.optString("display_name"))},text={Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+ chatJobTitle(person)?.let{Text(it)}
+ for(field in listOf("workspace_name","agency_name"))if(!person.isNull(field))person.optString(field).takeIf{it.isNotBlank()}?.let{Text(it)}
+ }},confirmButton={TextButton(onClick=onClose){Text(tr("Fermer","Close"))}})
+}
 @Composable fun WorkspaceChat(english:Boolean,gateway:AuthGateway,session:Session,onBack:()->Unit){
  var groups by remember{mutableStateOf(false)}
  if(groups)GroupChat(english,gateway,session){groups=false}else PrivateWorkspaceChat(english,gateway,session,onBack){groups=true}
@@ -18,6 +26,7 @@ private fun centerRows(x:JSONObject):List<JSONObject>{val a=x.getJSONArray("item
 @Composable private fun PrivateWorkspaceChat(english:Boolean,gateway:AuthGateway,session:Session,onBack:()->Unit,onGroups:()->Unit){
  fun tr(fr:String,en:String)=if(english)en else fr
  val scope=rememberCoroutineScope()
+ var professionalProfile by remember{mutableStateOf<JSONObject?>(null)}
  var deletion by remember{mutableStateOf<Pair<String,Boolean>?>(null)}
  var contacts by remember{mutableStateOf<List<JSONObject>>(emptyList())};var peer by remember{mutableStateOf<JSONObject?>(null)};var messages by remember{mutableStateOf<List<JSONObject>>(emptyList())}
  var contactQuery by remember{mutableStateOf("")};var query by remember{mutableStateOf("")};var body by remember{mutableStateOf("")};var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)};var pending by remember{mutableStateOf<JSONObject?>(null)};var applied by remember{mutableStateOf("")};var before by remember{mutableStateOf<String?>(null)};var next by remember{mutableStateOf<String?>(null)};var replyTo by remember{mutableStateOf<JSONObject?>(null)}
@@ -32,15 +41,17 @@ private fun centerRows(x:JSONObject):List<JSONObject>{val a=x.getJSONArray("item
  TextButton(enabled=!busy&&pending==null,onClick=onGroups){Text(tr("Groupes de discussion","Group chats"))}
  Text(tr("Messages entre membres actifs de votre entreprise.","Messages between active members of your company."))
  if(busy)LinearProgressIndicator(Modifier.fillMaxWidth());if(error)Text(tr("Accès ou action non confirmé.","Access or action unconfirmed."),color=MaterialTheme.colorScheme.error)
+ professionalProfile?.let{ChatProfessionalProfile(english,it){professionalProfile=null}}
  val c=peer
  if(c==null){OutlinedTextField(contactQuery,{contactQuery=it.take(100)},label={Text(tr("Rechercher un contact","Search contacts"))},modifier=Modifier.fillMaxWidth());TextButton(enabled=!busy,onClick={work{refresh()}}){Text(tr("Rechercher","Search"))};TextButton(enabled=!busy,onClick={work{refresh()}}){Text(tr("Actualiser les contacts","Refresh contacts"))}
- for(x in contacts)TextButton(enabled=!busy,onClick={work{thread(x.getString("member_id"));peer=x;query="";body="";replyTo=null;pending=null}}){Text(x.getString("display_name")+(if(x.optInt("unread")>0)" · "+x.optInt("unread")+" "+tr("non lus","unread") else ""))}
+ for(x in contacts){TextButton(enabled=!busy,onClick={work{thread(x.getString("member_id"));peer=x;query="";body="";replyTo=null;pending=null}}){Text(x.getString("display_name")+(if(x.optInt("unread")>0)" · "+x.optInt("unread")+" "+tr("non lus","unread") else ""))};chatJobTitle(x)?.let{Text(it,style=MaterialTheme.typography.bodySmall)}}
  if(!busy&&contacts.isEmpty())Text(tr("Aucun contact disponible.","No contacts available."))
  }else{
  val id=c.getString("member_id")
  TextButton(enabled=!busy&&pending==null,onClick={work{peer=null;messages=emptyList();body="";refresh()}}){Text(tr("Retour aux contacts","Back to contacts"))}
  if(pending!=null)TextButton(enabled=!busy,onClick={work{pending=null;peer=null;messages=emptyList();body="";refresh()}}){Text(tr("Abandonner la tentative locale (envoi non confirmé)","Discard local retry (send unconfirmed)"))}
- Text(c.getString("display_name"),style=MaterialTheme.typography.titleMedium)
+ TextButton(enabled=!busy,onClick={work{professionalProfile=req("contact-profile",JSONObject().put("member_id",id))}}){Text(c.getString("display_name"),style=MaterialTheme.typography.titleMedium)}
+ chatJobTitle(c)?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
  OutlinedTextField(query,{query=it.take(100)},label={Text(tr("Rechercher dans les messages","Search messages"))},modifier=Modifier.fillMaxWidth())
  TextButton(enabled=!busy&&pending==null,onClick={work{thread(id,query)}}){Text(tr("Rechercher","Search"))}
  Text(tr("Page de messages : ","Message page: ")+messages.size)

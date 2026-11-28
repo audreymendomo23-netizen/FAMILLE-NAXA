@@ -154,12 +154,20 @@ begin
  if p_action='center-contacts' then
   q:=coalesce(p_data->>'query','');if length(q)>100 then return null;end if;
   select coalesce(jsonb_agg(to_jsonb(c) order by c.display_name,c.member_id),'[]'::jsonb) into v from (
-   select ac.id as member_id,ac.display_name,
+   select ac.id as member_id,ac.display_name,mb.job_title,
     (select count(*) from public.wm_direct_messages dm where dm.workspace_id=a.workspace_id and dm.sender_id=ac.id and dm.recipient_id=a.account_id and dm.read_at is null and dm.withdrawn_at is null and not (case when dm.sender_id=a.account_id then dm.hidden_by_sender else dm.hidden_by_recipient end)) unread
    from public.wm_memberships mb join public.wm_accounts ac on ac.id=mb.account_id and ac.enabled and not ac.password_change_required
-   where mb.workspace_id=a.workspace_id and mb.enabled and ac.id<>a.account_id and (q='' or strpos(lower(ac.display_name),lower(q))>0) order by ac.display_name,ac.id limit 200
+   where mb.workspace_id=a.workspace_id and mb.enabled and ac.id<>a.account_id and (q='' or strpos(lower(ac.display_name),lower(q))>0 or strpos(lower(coalesce(mb.job_title,'')),lower(q))>0) order by ac.display_name,ac.id limit 200
   ) c;
   return jsonb_build_object('items',v);
+ end if;
+ if p_action='center-contact-profile' then
+  if (p_data-'member_id')<>'{}'::jsonb or jsonb_typeof(p_data->'member_id') is distinct from 'string' then return null;end if;
+  select jsonb_build_object('display_name',ac.display_name,'job_title',mb.job_title,'agency_name',mb.agency_name,'workspace_name',w.name) into v
+  from public.wm_memberships mb join public.wm_accounts ac on ac.id=mb.account_id and ac.enabled and not ac.password_change_required
+  join public.wm_workspaces w on w.id=mb.workspace_id and w.enabled
+  where mb.workspace_id=a.workspace_id and mb.enabled and mb.account_id=(p_data->>'member_id')::uuid;
+  return v;
  end if;
  peer:=(p_data->>'peer_id')::uuid;
  if peer is null or peer=a.account_id then return null;end if;
@@ -335,7 +343,7 @@ begin
  end if;
  if p_action='group-chat-members' then
   select coalesce(jsonb_agg(to_jsonb(c) order by c.display_name,c.member_id),'[]'::jsonb) into v from (
-   select ac.id member_id,ac.display_name from public.wm_chat_group_members gm join public.wm_memberships mb on mb.account_id=gm.account_id and mb.workspace_id=a.workspace_id and mb.enabled join public.wm_accounts ac on ac.id=gm.account_id and ac.enabled and not ac.password_change_required where gm.group_id=gid and gm.removed_at is null
+   select ac.id member_id,ac.display_name,mb.job_title from public.wm_chat_group_members gm join public.wm_memberships mb on mb.account_id=gm.account_id and mb.workspace_id=a.workspace_id and mb.enabled join public.wm_accounts ac on ac.id=gm.account_id and ac.enabled and not ac.password_change_required where gm.group_id=gid and gm.removed_at is null
   ) c;return jsonb_build_object('items',v);
  end if;
  if p_action='group-chat-remove' then
@@ -357,12 +365,13 @@ begin
    if not found then return null;end if;
   end if;
   select coalesce(jsonb_agg(to_jsonb(c) order by c.created_at,c.id),'[]'::jsonb) into v from (
-   select x.id,x.sender_id,ac.display_name,x.body,x.created_at,
+   select x.id,x.sender_id,ac.display_name,sm.job_title,x.body,x.created_at,
     (select r.read_at from public.wm_chat_group_reads r where r.message_id=x.id and r.account_id=a.account_id) read_at,
     case when parent.created_at>=joined and parent.withdrawn_at is null and not exists(select 1 from public.wm_chat_group_hidden z where z.message_id=parent.id and z.account_id=a.account_id) then parent.id else null end reply_to,
     case when parent.created_at>=joined and parent.withdrawn_at is null and not exists(select 1 from public.wm_chat_group_hidden z where z.message_id=parent.id and z.account_id=a.account_id) then left(parent.body,120) else null end reply_preview,
     x.mention_ids
    from public.wm_chat_group_messages x join public.wm_accounts ac on ac.id=x.sender_id
+   left join public.wm_memberships sm on sm.workspace_id=a.workspace_id and sm.account_id=x.sender_id and sm.enabled and ac.enabled and not ac.password_change_required
    left join public.wm_chat_group_messages parent on parent.id=x.reply_to and parent.group_id=x.group_id
    where x.group_id=gid and x.created_at>=joined and x.withdrawn_at is null and not exists(select 1 from public.wm_chat_group_hidden z where z.message_id=x.id and z.account_id=a.account_id) and (q='' or strpos(lower(x.body),lower(q))>0)
    and (cursor_id is null or (x.created_at,x.id)<(cursor_at,cursor_id))

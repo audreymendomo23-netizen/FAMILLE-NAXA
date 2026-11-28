@@ -493,6 +493,12 @@ try{
   assert.equal((await identity(hs.access_token,"contacts")).contacts.find(x=>x.member_id===g.id).job_title,"Comptable");
   assert.ok(!(await identity(hs.access_token,"contacts")).contacts.some(x=>x.member_id===o.id));
   console.log("PASS V2 professional position: persisted, scoped, staff and foreign writes denied");
+  const chatProfessional=(await centerOk(hs.access_token,"contacts",{query:"Comptable"})).items;
+  assert.ok(chatProfessional.some(x=>x.member_id===g.id&&x.job_title==="Comptable"));
+  assert.equal((await centerOk(hs.access_token,"contact-profile",{member_id:g.id})).job_title,"Comptable");
+  assert.equal((await centerReq(os.access_token,"contact-profile",{member_id:g.id})).status,403);
+  assert.equal((await centerReq(hs.access_token,"contact-profile",{member_id:o.id})).status,403);
+  pass("PASS V2 chat professional identity scoped title search and profile");
  const newsId=randomUUID(),announcementId=randomUUID();
  const companyMediaPost=randomUUID(),companyMediaId=randomUUID(),companyMediaBytes=Buffer.from("%PDF-1.4\nActualités fixture\n%%EOF");
  assert.equal((await identity(hs.access_token,"center-company-publish",{id:companyMediaPost,kind:"news",body:"Pièce jointe synthétique"})).published,true);
@@ -1169,6 +1175,11 @@ try{
  await hp.getByRole("navigation").getByRole("button",{name:"Chat",exact:true}).click();
  await hp.getByRole("button",{name:"Messages privés",exact:true}).click();
  await hp.getByLabel("Rechercher un contact",{exact:true}).fill("staff");await hp.getByRole("button",{name:"Rechercher",exact:true}).click();const staffContact=hp.locator(`button[data-member-id="${g.id}"]`);await staffContact.waitFor();assert.match(await staffContact.innerText(),/^Replay staff(?: · \d+ non lus)?$/);await staffContact.click();
+ await hp.getByRole("heading",{name:"Replay staff",exact:true}).getByRole("button").click();
+ const professionalDialog=hp.getByRole("dialog",{name:"Fiche professionnelle",exact:true});
+ await professionalDialog.getByText("Comptable",{exact:true}).waitFor();
+ await professionalDialog.getByRole("button",{name:"Fermer",exact:true}).click();
+ pass("PASS V2 Chromium chat professional profile");
  await hp.getByText("Synthetic private workspace message",{exact:true}).waitFor();
  await hp.getByLabel("Votre message",{exact:true}).fill("Synthetic private browser message");
  await hp.getByRole("button",{name:"Envoyer",exact:true}).click();

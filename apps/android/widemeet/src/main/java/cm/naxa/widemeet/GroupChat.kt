@@ -16,6 +16,7 @@ private fun groupRows(x:JSONObject):List<JSONObject>{val a=x.getJSONArray("items
  fun tr(fr:String,en:String)=if(english)en else fr
  val scope=rememberCoroutineScope()
  var groups by remember{mutableStateOf<List<JSONObject>>(emptyList())};var contacts by remember{mutableStateOf<List<JSONObject>>(emptyList())}
+ var professionalProfile by remember{mutableStateOf<JSONObject?>(null)}
  var deletion by remember{mutableStateOf<Pair<String,Boolean>?>(null)}
  var members by remember{mutableStateOf<List<JSONObject>>(emptyList())};var messages by remember{mutableStateOf<List<JSONObject>>(emptyList())}
  var rename by remember{mutableStateOf("")};var group by remember{mutableStateOf<JSONObject?>(null)};var name by remember{mutableStateOf("")};var selected by remember{mutableStateOf<Set<String>>(emptySet())};var query by remember{mutableStateOf("")};var body by remember{mutableStateOf("")}
@@ -26,7 +27,7 @@ private fun groupRows(x:JSONObject):List<JSONObject>{val a=x.getJSONArray("items
  suspend fun load(){groups=groupRows(req("list"));contacts=groupRows(request("center-contacts"))}
  suspend fun thread(id:String,q:String="",cursor:String?=null){try{val page=req("thread",JSONObject().put("group_id",id).put("query",q).put("before_id",cursor?:JSONObject.NULL).put("limit",50));val nextMembers=groupRows(req("members",JSONObject().put("group_id",id)));messages=groupRows(page);members=nextMembers;before=cursor;next=if(page.isNull("next_before_id"))null else page.optString("next_before_id")}catch(e:CancellationException){throw e}catch(e:Exception){messages=emptyList();members=emptyList();next=null;reply=null;mentions=emptySet();reports=emptyList();throw e}}
  fun work(block:suspend ()->Unit){if(busy)return;epoch++;busy=true;error=false;scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}}}
- fun close(){deletion=null;group=null;members=emptyList();messages=emptyList();body="";query="";pending=null;before=null;next=null;reply=null;mentions=emptySet();reports=emptyList()}
+ fun close(){professionalProfile=null;deletion=null;group=null;members=emptyList();messages=emptyList();body="";query="";pending=null;before=null;next=null;reply=null;mentions=emptySet();reports=emptyList()}
  LaunchedEffect(session.deviceId){work{load()}}
  LaunchedEffect(group?.optString("id"),query,before,session.deviceId,session.accessToken){
   val id=group?.optString("id")?:return@LaunchedEffect
@@ -65,7 +66,8 @@ private fun groupRows(x:JSONObject):List<JSONObject>{val a=x.getJSONArray("items
  }
  Text(tr("Participants actifs","Active participants"))
  var removeTarget by remember(id){mutableStateOf<String?>(null)}
- for(m in members){Text(m.getString("display_name"));if(g.optString("creator_id")==session.memberId&&m.getString("member_id")!=session.memberId)TextButton(enabled=!busy,onClick={removeTarget=m.getString("member_id")}){Text(tr("Retirer","Remove"))}}
+ professionalProfile?.let{ChatProfessionalProfile(english,it){professionalProfile=null}}
+ for(m in members){TextButton(enabled=!busy,onClick={work{professionalProfile=request("center-contact-profile",JSONObject().put("member_id",m.getString("member_id")))}}){Text(m.getString("display_name"))};chatJobTitle(m)?.let{Text(it,style=MaterialTheme.typography.bodySmall)};if(g.optString("creator_id")==session.memberId&&m.getString("member_id")!=session.memberId)TextButton(enabled=!busy,onClick={removeTarget=m.getString("member_id")}){Text(tr("Retirer","Remove"))}}
  TextButton(enabled=!busy,onClick={removeTarget=session.memberId}){Text(tr("Quitter le groupe","Leave group"))}
  removeTarget?.let{target->AlertDialog(onDismissRequest={removeTarget=null},title={Text(tr("Confirmer le retrait ?","Confirm removal?"))},confirmButton={TextButton(onClick={removeTarget=null;work{req("remove",JSONObject().put("group_id",id).put("member_id",target));if(target==session.memberId){close();load()}else thread(id,query)}}){Text(tr("Confirmer","Confirm"))}},dismissButton={TextButton(onClick={removeTarget=null}){Text(tr("Annuler","Cancel"))}})}
  OutlinedTextField(query,{query=it.take(100)},label={Text(tr("Rechercher dans le groupe","Search group"))})
@@ -74,7 +76,7 @@ private fun groupRows(x:JSONObject):List<JSONObject>{val a=x.getJSONArray("items
  next?.let{cursor->TextButton(enabled=!busy,onClick={work{thread(id,query,cursor)}}){Text(tr("Messages précédents","Older messages"))}}
  var reportTarget by remember(id){mutableStateOf<String?>(null)}
  for(m in messages){
- Text(m.getString("display_name"),style=MaterialTheme.typography.labelLarge);if(!m.isNull("reply_preview"))Text(tr("Réponse : ","Reply: ")+m.optString("reply_preview"));val ids=m.optJSONArray("mention_ids");if(ids!=null&&(0 until ids.length()).any{ids.optString(it)==session.memberId})Text(tr("Vous êtes mentionné","You are mentioned"));Text(m.getString("body"));Text(m.optString("created_at"))
+ TextButton(enabled=!busy&&members.any{it.optString("member_id")==m.optString("sender_id")},onClick={work{professionalProfile=request("center-contact-profile",JSONObject().put("member_id",m.getString("sender_id")))}}){Text(m.getString("display_name"),style=MaterialTheme.typography.labelLarge)};chatJobTitle(m)?.let{Text(it,style=MaterialTheme.typography.bodySmall)};if(!m.isNull("reply_preview"))Text(tr("Réponse : ","Reply: ")+m.optString("reply_preview"));val ids=m.optJSONArray("mention_ids");if(ids!=null&&(0 until ids.length()).any{ids.optString(it)==session.memberId})Text(tr("Vous êtes mentionné","You are mentioned"));Text(m.getString("body"));Text(m.optString("created_at"))
  if(m.getString("sender_id")!=session.memberId&&m.isNull("read_at"))TextButton(enabled=!busy,onClick={work{req("seen",JSONObject().put("group_id",id).put("message_id",m.getString("id")));thread(id,query,before)}}){Text(tr("Marquer comme lu","Mark seen"))}
  TextButton(enabled=!busy&&pending==null,onClick={reply=m}){Text(tr("Répondre","Reply"))}
  TextButton(enabled=!busy&&pending==null,onClick={deletion=m.getString("id") to false}){Text(tr("Effacer pour moi","Delete for me"))}
