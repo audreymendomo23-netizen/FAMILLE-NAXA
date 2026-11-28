@@ -305,6 +305,42 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  await one("update bootik.bk_members set role='manager' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
  assert.equal((await call('finance-account-create',{...fAccount,request_id:randomUUID(),code:'REFUSED'})).status,403);
 
+
+ // NAXA SERVICES pattern: versioned goals and recurring expenses, actual amount and linked journal.
+ const goalId=randomUUID(),goal={activity_id:v,request_id:goalId,period_type:'daily',period_start:today,target_fcfa:'10000',reason:'Objectif initial'};
+ assert.equal((await call('objective-create',goal)).body.result.event_id,goalId);
+ assert.equal((await call('objective-create',goal)).body.result.event_id,goalId);
+ assert.equal((await call('objective-create',{...goal,target_fcfa:'20000'})).status,400);
+ assert.equal((await call('objective-create',{...goal,request_id:randomUUID(),target_fcfa:'12000',reason:'Révision test'})).status,200);
+ const goalState=(await call('objective-state',{activity_id:v})).body.result;assert.equal(goalState.items[0].version,2);assert.equal(goalState.items[0].target_fcfa,'12000');assert.equal(goalState.items[0].projection_fcfa,null);
+ assert.equal((await call('objective-state',{activity_id:dist})).body.result.items.length,0);
+ assert.equal((await call('objective-state',{activity_id:v},foreign)).status,403);
+ const chargeId=randomUUID(),charge={activity_id:v,request_id:chargeId,kind:'plan',label:'Loyer test',category:'rent',cadence:'monthly',first_due:today,ends_on:(await one("select ($1::date+interval '3 months')::date::text as d",[today])).d,expected_fcfa:'1000',cost_center:'Boutique'};
+ assert.equal((await call('charge-action',charge)).body.result.event_id,chargeId);
+ assert.equal((await call('charge-action',charge)).body.result.event_id,chargeId);
+ assert.equal((await call('charge-action',{...charge,expected_fcfa:'999'})).status,400);
+ const occId=randomUUID(),occ={activity_id:v,request_id:occId,kind:'occurrence',plan_id:chargeId,due_date:today,actual_fcfa:'1200',reference:'FACT-1'};
+ assert.equal((await call('charge-action',occ)).body.result.event_id,occId);
+ assert.equal((await call('charge-action',occ)).body.result.event_id,occId);
+ assert.equal((await call('charge-action',{...occ,request_id:randomUUID()})).status,400);
+ const cState=(await call('charge-state',{activity_id:v})).body.result;assert.equal(cState.confirmed_outstanding_fcfa,'1200');assert.ok(cState.items.some(x=>x.occurrence_id===occId&&x.state==='open'));
+ assert.ok(Number(cState.planned_unconfirmed_fcfa)>=1000);
+ assert.equal((await call('charge-action',{...occ,activity_id:dist,request_id:randomUUID()})).status,403);
+ assert.equal((await call('charge-action',{activity_id:v,request_id:randomUUID(),kind:'settle',occurrence_id:occId,entry_id:fPost.request_id})).status,400);
+ await one("update bootik.bk_members set role='promoteur' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
+ const expId=randomUUID();assert.equal((await call('finance-account-create',{activity_id:v,request_id:expId,code:'TEST-EXP',label:'Loyer test',category:'expense'})).status,200);
+ const payCharge=async(amount,entryId)=>call('finance-post',{...fPost,request_id:entryId,label:'Règlement charge test',lines:[{account_id:expId,debit_fcfa:amount,credit_fcfa:'0'},{account_id:fa1,debit_fcfa:'0',credit_fcfa:amount}]});
+ const cp1=randomUUID(),cp2=randomUUID(),cp3=randomUUID();assert.equal((await payCharge('500',cp1)).status,200);assert.equal((await payCharge('700',cp2)).status,200);assert.equal((await payCharge('1',cp3)).status,200);
+ const settle={activity_id:v,request_id:randomUUID(),kind:'settle',occurrence_id:occId,entry_id:cp1};
+ assert.equal((await call('charge-action',settle)).status,200);assert.equal((await call('charge-action',settle)).status,200);
+ assert.equal((await call('charge-action',{...settle,request_id:randomUUID()})).status,400);
+ assert.equal((await call('charge-state',{activity_id:v})).body.result.confirmed_outstanding_fcfa,'700');
+ assert.equal((await call('charge-action',{...settle,request_id:randomUUID(),entry_id:cp2})).status,200);
+ assert.equal((await call('charge-action',{...settle,request_id:randomUUID(),entry_id:cp3})).status,400);
+ const closedCharge=(await call('charge-state',{activity_id:v})).body.result;assert.equal(closedCharge.confirmed_outstanding_fcfa,'0');assert.ok(closedCharge.items.some(x=>x.occurrence_id===occId&&x.state==='settled_recorded'));
+ await assert.rejects(db.query('delete from bootik.bk_charge_settlements where occurrence_id=$1',[occId]));
+ await one("update bootik.bk_members set role='manager' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
+
  const cash=async(kind,p,site=s)=>call('cash-action',{kind,activity_id:v,request_id:randomUUID(),...p},site);
  const regId=randomUUID(),reg={request_id:regId,code:'CAISSE-1',name:'Principale'};assert.equal((await cash('register',reg)).status,200);
  assert.equal((await cash('register',reg)).body.result.register_id,regId);

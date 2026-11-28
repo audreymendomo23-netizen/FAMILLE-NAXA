@@ -145,6 +145,16 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  await page.getByText('Débit 0 FCFA · Crédit 0 FCFA',{exact:true}).waitFor();
  await page.getByRole('button',{name:'Consolidation multisite',exact:true}).click();
  await page.getByRole('button',{name:'Consolider les sites sélectionnés',exact:true}).click();
+ await page.getByRole('button',{name:'Objectifs commerciaux',exact:true}).click();
+ await page.getByRole('button',{name:'Charger les objectifs',exact:true}).click();
+ await page.getByLabel('Type de période',{exact:true}).selectOption('daily');
+ await page.getByLabel('Début objectif',{exact:true}).fill((await one("select (now() at time zone 'Africa/Douala')::date::text as d")).d);
+ await page.getByLabel('Objectif FCFA',{exact:true}).fill('10000');await page.getByLabel('Motif objectif',{exact:true}).fill('Objectif navigateur');
+ await page.getByRole('button',{name:'Enregistrer l’objectif',exact:true}).click();
+ await page.getByText(/Objectif 10000 FCFA · Ventes enregistrées/).waitFor();
+ await page.getByRole('button',{name:'Charges et échéances',exact:true}).click();
+ await page.getByRole('button',{name:'Charger les charges',exact:true}).click();
+ await page.getByText('Restant confirmé : 0 FCFA · Prévu non confirmé : 0 FCFA',{exact:true}).waitFor();
  // Register lifecycle and cash basket through the real web interface.
  await page.getByRole('button',{name:'Charger les activités caisse',exact:true}).click();await page.getByLabel('Activité caisse',{exact:true}).selectOption(v);
  await page.getByRole('button',{name:'Charger les caisses et articles',exact:true}).click();

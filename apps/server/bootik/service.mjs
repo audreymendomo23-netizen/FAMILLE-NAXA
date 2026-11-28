@@ -130,11 +130,22 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
   const scope=[s.organization_id,s.app_id,s.user_id,site];
   await query('select bootik.bk_assert_scope($1,$2,$3,$4)',scope);
   if(!['security-state','admin-action','security-audit','recovery-list','recovery-complete','member-request','member-requests','notification-list','notification-read','notification-preference'].includes(action))await query('select bootik.bk_bind_device_site($1,$2,$3,$4,$5)',[...scope,s.device_session_id]);
-  const permissionAction=['business-overview','finance-state','finance-account-create','finance-post'].includes(action)?'dashboard':['followup-list','followup-action'].includes(action)?'partners':action==='purchase-group-create'?'purchase-create':action==='purchase-group-list'?'purchases':action;
+  const permissionAction=['business-overview','finance-state','finance-account-create','finance-post','objective-state','objective-create','charge-state','charge-action'].includes(action)?'dashboard':['followup-list','followup-action'].includes(action)?'partners':action==='purchase-group-create'?'purchase-create':action==='purchase-group-list'?'purchases':action;
   const permission=await first('select bootik.bk_permits_operation($1,$2,$3,$4,$5::jsonb) as allowed',[s.organization_id,s.app_id,s.user_id,permissionAction,JSON.stringify(p)]);if(!permission?.allowed)return reject(403);
   const resource=await first('select bootik.bk_resource_gate($1,$2,$3,$4,$5,$6::jsonb) as allowed',[...scope,permissionAction,JSON.stringify(p)]);if(!resource?.allowed){if(['sync-sale','sync-item-sale','sync-stock'].includes(action)&&validId(p.idempotency_key))return {status:200,body:{app_id:'BOOTIK',organization_id:s.organization_id,member_id:s.user_id,site_id:site,action,event_id:p.idempotency_key,state:'rejected',result:{reason:'BOOTIK_SCOPE_DENIED'}}};return reject(403)}
   let result;
   if(action==='entitlement'&&allowed.has(p.universe))result=await first("select bootik.bk_has_entitlement($1,$2,$3) as active,bootik.bk_effective_plan($1,$2,$3) as plan,bootik.bk_has_capability($1,$2,$3,'consolidation') as consolidation,bootik.bk_has_capability($1,$2,$3,'automated_reorder') as automated_reorder,'BOOTIK-V1.1-20261126' as matrix_version,(select jsonb_object_agg(k,bootik.bk_has_capability($1,$2,$3,k)) from unnest(array['sales','stock','purchases','crm','finance','delivery','profile','exports','audit','security','ai_basic','consolidation','advanced_delegation','advanced_forecast','automated_reorder','advanced_analytics']) k) as capabilities",[s.organization_id,s.app_id,p.universe]);
+  else if(['objective-state','charge-state'].includes(action)&&validId(p.activity_id)){
+   const fn=action==='objective-state'?'bk_objective_state':'bk_charge_state';
+   result=(await first('select bootik.'+fn+'($1,$2,$3,$4,$5) as data',[...scope,p.activity_id])).data;
+  }
+  else if(['objective-create','charge-action'].includes(action)&&validId(p.activity_id)&&validId(p.request_id)){
+   const fn=action==='objective-create'?'bk_objective_create':'bk_charge_action';
+   const fields=action==='objective-create'?['period_type','period_start','target_fcfa','reason']:p.kind==='plan'?['kind','label','category','cadence','first_due','ends_on','expected_fcfa','cost_center']:p.kind==='occurrence'?['kind','plan_id','due_date','actual_fcfa','reference']:p.kind==='settle'?['kind','occurrence_id','entry_id']:[];
+   if(!fields.length||fields.some(k=>typeof p[k]!=='string'||p[k].length>500))return reject();
+   const data=Object.fromEntries(fields.map(k=>[k,p[k]]));
+   result=await first('select bootik.'+fn+'($1,$2,$3,$4,$5,$6,$7::jsonb) as event_id',[...scope,p.activity_id,p.request_id,JSON.stringify(data)]);
+  }
   else if(action==='finance-state'&&validId(p.activity_id)&&[30,90,365].includes(p.days)&&Array.isArray(p.sites)&&p.sites.length>=1&&p.sites.length<=50&&p.sites.every(validId)){
    result=(await first('select bootik.bk_finance_state($1,$2,$3,$4,$5,$6::uuid[],$7) as data',[...scope,p.activity_id,p.sites,p.days])).data;
   }
