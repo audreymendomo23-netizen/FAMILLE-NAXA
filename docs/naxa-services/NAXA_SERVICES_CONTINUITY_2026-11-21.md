@@ -2011,3 +2011,7 @@ Le Replay [46194855257](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/
 ### 28 novembre 2026 — Gate technique terminal et portée de B1-05
 
 Le [gate 46194855253](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855253) est vert à 13/13 sur 10bb1313. La qualification individuelle [B1-05](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855321/job/141137404011) est PARTIAL_PROOF d’après la classification actuelle du registre, malgré le Replay isolé réussi. La qualification sur cible et les capteurs physiques conservent leurs réserves. La préparation du certificat [46194855297](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855297) est toujours en échec sur l’empreinte approuvée.
+
+### 28 novembre 2026 — Matrice des 43 critères terminale
+
+La campagne [46194855321](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855321) sur 10bb1313 se termine à 8/43 critères PASS_SCOPED : B1-02, B2-02, B3-01, B3-06, B4-01, B4-02, B5-06 et B5-08. Le job de collecte a également réussi. Les 35 autres jobs de critère ne satisfont pas encore la qualification individuelle. Le gate 13/13 et le replay prouvent leurs périmètres respectifs. L’empreinte de signature et les preuves externes demeurent des conditions de livraison.
