@@ -298,9 +298,15 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await call('finance-post',{...fPost,activity_id:dist,request_id:randomUUID()})).status,403);
  await one('insert into bootik.bk_member_sites(organization_id,app_id,user_id,location_id) values($1,$2,$3,$4)',[o,a,u,foreign]);
  const fOther=await call('finance-post',{...fPost,request_id:randomUUID()},foreign);assert.equal(fOther.status,200);
+ assert.equal((await call('finance-state',{activity_id:v,sites:[s,foreign],days:30})).status,403); // ACCESS must not consolidate even authorized sites.
+ const premiumFixture=randomUUID();
+ await one("insert into bootik.bk_paid_periods(id,organization_id,app_id,universe,plan,months,amount_fcfa,provider_reference,starts_at,ends_at) values($1,$2,$3,'retailer','premium',1,10000,$4,now()-interval '1 minute',now()+interval '1 month')",[premiumFixture,o,a,'TEST-CONSOLIDATION-'+premiumFixture]);
+ assert.equal((await call('entitlement',{universe:'retailer'})).body.result.plan,'premium');
  const fMulti=await call('finance-state',{activity_id:v,sites:[s,foreign],days:30});assert.equal(fMulti.status,200);assert.equal(fMulti.body.result.site_totals.length,2);assert.equal(fMulti.body.result.total_debit_fcfa,'2400');assert.equal(fMulti.body.result.total_credit_fcfa,'2400');
  await one('delete from bootik.bk_member_sites where organization_id=$1 and app_id=$2 and user_id=$3 and location_id=$4',[o,a,u,foreign]);
- assert.equal((await call('finance-state',{activity_id:v,sites:[s,foreign],days:30})).status,403);
+ assert.equal((await call('finance-state',{activity_id:v,sites:[s,foreign],days:30})).status,403); // PREMIUM still cannot read an unassigned site.
+ await one('delete from bootik.bk_paid_periods where id=$1',[premiumFixture]);
+ assert.equal((await call('entitlement',{universe:'retailer'})).body.result.plan,'access');
  await assert.rejects(db.query('delete from bootik.bk_finance_entries where id=$1',[fPost.request_id]));
  await one("update bootik.bk_members set role='manager' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
  assert.equal((await call('finance-account-create',{...fAccount,request_id:randomUUID(),code:'REFUSED'})).status,403);
