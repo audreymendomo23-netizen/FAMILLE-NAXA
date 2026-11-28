@@ -1999,3 +1999,7 @@ Les runs 46186883443 et 46186883557 ont rencontré la même chaîne SQL JPEG inc
 ### 28 novembre 2026 — Résultats et correction suivante
 
 Le job PostgreSQL/RLS 141128987046 et la recette du pont 46193369402 passent sur af913dbb. Le Replay 46193369513 a atteint Chromium puis expiré lors du choix de la portée de règle. Libellés accessibles explicites ajoutés aux trois listes et étapes du replay affinées pour identifier la première assertion en défaut. Le run 46193369425 bloque toujours sur l’empreinte SHA-256 approuvée du signataire.
+
+### 28 novembre 2026 — Pointage manager, contrôle de persistance
+
+Les listes avec libellés accessibles ont permis au Replay [46194070774](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194070774) d’atteindre l’écriture de la règle par rôle. Le navigateur attend désormais la réponse réelle du serveur après le clic, puis contrôle l’héritage de la règle avec les mêmes assertions métier. La campagne [46194855257](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855257) est lancée sur 10bb1313. Le gate 46193369403 a terminé 13/13 au SHA af913dbb et le pont support isolé 46194070784 a réussi sur 4b8c438a. La signature reste bloquée sur l’empreinte approuvée du certificat.
