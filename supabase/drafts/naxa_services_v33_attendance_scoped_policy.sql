@@ -25,13 +25,28 @@ create policy ns_scope_history_manager_read on public.ns_attendance_scope_histor
 -- Force site policy mutations through the existing versioned RPC; no raw writes.
 revoke insert,update,delete on public.ns_attendance_policies from authenticated;
 
-create function public.ns_attendance_effective_internal(p_org uuid,p_site uuid,p_post uuid,p_event text)
+-- Attendance-only permission: never broaden the generic site permission.
+create function public.ns_attendance_scope_operable(p_org uuid,p_site uuid,p_post uuid)
+returns boolean language sql stable security definer set search_path='' as $f$
+ select public.ns_current_member_id(p_org) is not null
+ and exists(select 1 from public.ns_sites s join public.ns_organizations o on o.id=s.org_id where s.org_id=p_org and s.id=p_site and s.status='active' and o.status='active')
+ and case when p_post is null then public.ns_can_operate_site(p_org,p_site)
+ else public.ns_can_operate_workstation(p_org,p_site,p_post) and exists(select 1 from public.ns_workstations w where w.org_id=p_org and w.site_id=p_site and w.id=p_post and w.status='active') end
+$f$;
+revoke all on function public.ns_attendance_scope_operable(uuid,uuid,uuid) from public,anon,authenticated;
+
+create function public.ns_attendance_any_site_operation(p_org uuid,p_site uuid)
+returns boolean language sql stable security definer set search_path='' as $f$
+ select public.ns_attendance_scope_operable(p_org,p_site,null)
+ or exists(select 1 from public.ns_workstations w where w.org_id=p_org and w.site_id=p_site and public.ns_attendance_scope_operable(p_org,p_site,w.id))
+$f$;
+revoke all on function public.ns_attendance_any_site_operation(uuid,uuid) from public,anon,authenticated;
+
+create function public.ns_attendance_effective_internal(p_org uuid,p_site uuid,p_post uuid,p_event text,p_preview boolean default false)
 returns public.ns_attendance_policies language plpgsql volatile security definer set search_path='' as $f$
 declare p public.ns_attendance_policies%rowtype; r text; extra_gps boolean;extra_selfie boolean;
 begin
- if public.ns_current_member_id(p_org) is null or not public.ns_can_operate_site(p_org,p_site)
- or not exists(select 1 from public.ns_sites s join public.ns_organizations o on o.id=s.org_id where s.org_id=p_org and s.id=p_site and s.status='active' and o.status='active')
- or (p_post is not null and (not public.ns_can_operate_workstation(p_org,p_site,p_post) or not exists(select 1 from public.ns_workstations w where w.org_id=p_org and w.site_id=p_site and w.id=p_post and w.status='active')))
+ if not (public.ns_attendance_scope_operable(p_org,p_site,p_post) or (p_preview and p_post is null and public.ns_attendance_any_site_operation(p_org,p_site)))
  or p_event is null or p_event not in ('staff_clock_in','staff_break_start','staff_break_end','staff_clock_out') then raise exception 'NS_ATTENDANCE_SCOPE_FORBIDDEN' using errcode='42501';end if;
  perform pg_catalog.pg_advisory_xact_lock_shared(pg_catalog.hashtextextended(p_org::text||':'||p_site::text||':'||p_event,0));
  select * into p from public.ns_attendance_policies where org_id=p_org and site_id=p_site and event_type=p_event;
@@ -45,16 +60,16 @@ begin
  p.require_selfie:=coalesce(p.require_selfie,false) or extra_selfie;
  return p;
 end $f$;
-revoke all on function public.ns_attendance_effective_internal(uuid,uuid,uuid,text) from public,anon,authenticated;
+revoke all on function public.ns_attendance_effective_internal(uuid,uuid,uuid,text,boolean) from public,anon,authenticated;
 
 create function public.ns_attendance_effective_rules(p_org uuid,p_site uuid,p_post uuid default null)
-returns table(event_type text,revision bigint,require_gps boolean,require_selfie boolean)
+returns table(event_type text,revision bigint,require_gps boolean,require_selfie boolean,post_required boolean)
 language plpgsql volatile security definer set search_path='' as $f$
 declare a text; p public.ns_attendance_policies%rowtype;
 begin
  foreach a in array array['staff_clock_in','staff_break_start','staff_break_end','staff_clock_out'] loop
- p:=public.ns_attendance_effective_internal(p_org,p_site,p_post,a);
- event_type:=a;revision:=p.revision;require_gps:=p.require_gps;require_selfie:=p.require_selfie;return next;
+ p:=public.ns_attendance_effective_internal(p_org,p_site,p_post,a,true);
+ event_type:=a;revision:=p.revision;require_gps:=p.require_gps;require_selfie:=p.require_selfie;post_required:=not public.ns_can_operate_site(p_org,p_site);return next;
  end loop;
 end $f$;
 revoke all on function public.ns_attendance_effective_rules(uuid,uuid,uuid) from public,anon,authenticated;
@@ -104,7 +119,7 @@ create or replace function public.ns_record_staff_time_with_evidence(p_event_id 
 declare m uuid; n text; p public.ns_attendance_policies%rowtype; path text; existing public.ns_staff_time_events%rowtype;
 begin
  m:=public.ns_current_member_id(p_org_id);
- if m is null or not public.ns_can_operate_site(p_org_id,p_site_id) then raise exception 'NS_ATTENDANCE_FORBIDDEN'; end if;
+ if m is null or not public.ns_attendance_scope_operable(p_org_id,p_site_id,p_workstation_id) then raise exception 'NS_ATTENDANCE_FORBIDDEN'; end if;
  select display_name into n from public.ns_members where id=m and org_id=p_org_id;
  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_event_id::text,0));
  select * into existing from public.ns_staff_time_events where id=p_event_id;
@@ -133,7 +148,7 @@ create or replace function public.ns_stage_attendance_proof(p_event_id uuid,p_or
 returns jsonb language plpgsql security definer set search_path='' as $f$
 declare m uuid:=public.ns_current_member_id(p_org); p public.ns_attendance_policies%rowtype; s public.ns_attendance_staged_proof%rowtype; path text;
 begin
- if m is null or not public.ns_can_operate_site(p_org,p_site) or not exists(select 1 from public.ns_organizations where id=p_org and business_mode in ('single_site_multi_workstation','multi_site_network')) or p_event_id is null or p_event is null or p_event not in ('staff_clock_in','staff_break_start','staff_break_end','staff_clock_out') then raise exception 'NS_PROOF_FORBIDDEN';end if;
+ if m is null or not public.ns_attendance_scope_operable(p_org,p_site,p_post) or not exists(select 1 from public.ns_organizations where id=p_org and business_mode in ('single_site_multi_workstation','multi_site_network')) or p_event_id is null or p_event is null or p_event not in ('staff_clock_in','staff_break_start','staff_break_end','staff_clock_out') then raise exception 'NS_PROOF_FORBIDDEN';end if;
  if p_post is not null and not public.ns_can_operate_workstation(p_org,p_site,p_post) then raise exception 'NS_PROOF_FORBIDDEN';end if;
  if p_occurred is null or p_occurred>clock_timestamp()+interval '1 minute' or p_occurred<clock_timestamp()-interval '5 minutes' then raise exception 'NS_PROOF_TIME_INVALID';end if;
  p:=public.ns_attendance_effective_internal(p_org,p_site,p_post,p_event);
@@ -158,5 +173,52 @@ begin
  return jsonb_build_object('proof_ref',p_event_id,'staged',true);
 end $f$;
 
+
+
+-- Patch only the canonical attendance mutation and the attendance branch of sync.
+-- If the prior exact definition has drifted, refuse the whole candidate.
+do $patch$ declare d text;old text;new text;
+begin
+ select pg_get_functiondef('public.ns_record_staff_time_event(uuid,uuid,uuid,uuid,uuid,text,text,timestamptz)'::regprocedure) into d;
+ old:='if v_actor is null or not public.ns_can_operate_site(p_org_id,p_site_id) then';
+ new:='if v_actor is null or not public.ns_attendance_scope_operable(p_org_id,p_site_id,p_workstation_id) then';
+ if length(d)-length(replace(d,old,''))<>length(old) then raise exception 'NS_ATTENDANCE_RECORD_PATCH_DRIFT';end if;
+ execute replace(d,old,new);
+ select pg_get_functiondef('public.ns_apply_sync_event(uuid,uuid,uuid,uuid,uuid,bigint,text,text,text,jsonb)'::regprocedure) into d;
+ old:='or not public.ns_can_operate_site(p_org_id, p_site_id) then';
+ new:=$s$or not (public.ns_can_operate_site(p_org_id,p_site_id) or (p_action_code in ('staff_clock_in.recorded','staff_break_start.recorded','staff_break_end.recorded','staff_clock_out.recorded') and p_workstation_id is not null and public.ns_attendance_scope_operable(p_org_id,p_site_id,p_workstation_id))) then$s$;
+ if length(d)-length(replace(d,old,''))<>length(old) then raise exception 'NS_ATTENDANCE_SYNC_SCOPE_PATCH_DRIFT';end if;
+ execute replace(d,old,new);
+end $patch$;
+
+-- Selfie upload: scope can be site or a real authorized workstation. The
+-- staged proof still binds the exact post and immutable occurrence.
+create or replace function public.ns_attendance_selfie_upload_allowed(p_name text)
+returns boolean language sql stable security definer set search_path='' as $f$
+ select exists(select 1 from public.ns_members m join public.ns_sites s on s.org_id=m.org_id
+ where m.id=public.ns_current_member_id(m.org_id) and public.ns_attendance_any_site_operation(m.org_id,s.id)
+ and p_name ~ ('^'||m.org_id::text||'/'||s.id::text||'/'||m.id::text||'/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}[.]jpg)
+ and not exists(select 1 from public.ns_attendance_evidence e where e.selfie_path=p_name))
+$f$;
+
+-- A lost upload response can be reconciled by the same member only, during the
+-- original five-minute stage window. Confirmed photos retain their existing RLS.
+create function public.ns_attendance_pending_selfie_allowed(p_name text)
+returns boolean language sql stable security definer set search_path='' as $f$
+ select exists(select 1 from storage.objects o join public.ns_members m on m.id=public.ns_current_member_id(m.org_id)
+ join public.ns_sites s on s.org_id=m.org_id
+ where o.bucket_id='ns-attendance-selfies' and o.name=p_name and o.owner_id=auth.uid()::text
+ and o.created_at>=now()-interval '5 minutes' and o.metadata->>'mimetype'='image/jpeg'
+ and p_name ~ ('^'||m.org_id::text||'/'||s.id::text||'/'||m.id::text||'/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}[.]jpg)
+ and public.ns_attendance_any_site_operation(m.org_id,s.id)
+ and not exists(select 1 from public.ns_attendance_evidence e where e.selfie_path=p_name))
+$f$;
+revoke all on function public.ns_attendance_pending_selfie_allowed(text) from public,anon,authenticated;
+grant execute on function public.ns_attendance_pending_selfie_allowed(text) to authenticated;
+create or replace function public.ns_attendance_selfie_read_allowed(p_name text)
+returns boolean language sql stable security invoker set search_path='' as $f$
+ select exists(select 1 from public.ns_attendance_evidence e where e.selfie_path=p_name)
+ or public.ns_attendance_pending_selfie_allowed(p_name)
+$f$;
 
 rollback;
