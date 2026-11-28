@@ -14,7 +14,7 @@ create table bootik.bk_finance_entries(
  id uuid primary key,organization_id uuid not null,app_id uuid not null,activity_id uuid not null,location_id uuid not null,actor uuid not null,
  journal text not null check(journal in ('sales','purchases','cash','bank','general')),
  entry_date date not null,label text not null check(length(label) between 3 and 200),
- source_kind text not null check(source_kind in ('manual','sale','cost','purchase_receipt','supplier_payment','cash_expense','cash_in','cash_out')),
+ source_kind text not null check(source_kind in ('manual','sale','cost','purchase_receipt','supplier_payment','cash_expense','cash_in','cash_out','sale_return')),
  source_id uuid,lines jsonb not null,amount_fcfa numeric not null check(amount_fcfa>0),
  created_at timestamptz not null default clock_timestamp(),
  foreign key(activity_id,location_id,organization_id,app_id) references bootik.bk_activity_locations(activity_id,location_id,organization_id,app_id),
@@ -76,6 +76,9 @@ begin
  select 'purchase_receipt',p.id,(p.created_at at time zone 'Africa/Douala')::date,p.amount_fcfa::numeric,'Réception fournisseur (hors fret)'
  from bootik.bk_purchase_receipts p join bootik.bk_purchase_orders o on o.id=p.order_id where (o.organization_id,o.app_id,o.activity_id,o.location_id)=(p_org,p_app,p_activity,p_site)
  union all
+ select 'sale_return',r.id,(r.created_at at time zone 'Africa/Douala')::date,r.amount_fcfa::numeric,'Avoir de gestion sur retour espèces'
+ from bootik.bk_customer_returns r where (r.organization_id,r.app_id,r.activity_id,r.location_id)=(p_org,p_app,p_activity,p_site)
+ union all
  select 'supplier_payment',p.id,(p.created_at at time zone 'Africa/Douala')::date,p.amount_fcfa::numeric,'Règlement fournisseur déclaré'
  from bootik.bk_supplier_payments p join bootik.bk_purchase_orders o on o.id=p.order_id where (o.organization_id,o.app_id,o.activity_id,o.location_id)=(p_org,p_app,p_activity,p_site)
  union all
@@ -93,7 +96,7 @@ begin
  if p_id is null or jsonb_typeof(p_data) is distinct from 'object' then raise exception 'BOOTIK_JOURNAL_INVALID';end if;
  j:=p_data->>'journal';lbl:=btrim(coalesce(p_data->>'label',''));k:=p_data->>'source_kind';raw:=p_data->'lines';
  today:=(now() at time zone 'Africa/Douala')::date;
- if j is null or j not in ('sales','purchases','cash','bank','general') or length(lbl) not between 3 and 200 or k is null or k not in ('manual','sale','cost','purchase_receipt','supplier_payment','cash_expense','cash_in','cash_out') or jsonb_typeof(raw) is distinct from 'array' then raise exception 'BOOTIK_JOURNAL_INVALID';end if;
+ if j is null or j not in ('sales','purchases','cash','bank','general') or length(lbl) not between 3 and 200 or k is null or k not in ('manual','sale','cost','purchase_receipt','supplier_payment','cash_expense','cash_in','cash_out','sale_return') or jsonb_typeof(raw) is distinct from 'array' then raise exception 'BOOTIK_JOURNAL_INVALID';end if;
  if jsonb_array_length(raw) not between 2 and 20 then raise exception 'BOOTIK_JOURNAL_INVALID';end if;
  if k='manual' then
   if p_data->>'source_id' is not null or coalesce(p_data->>'entry_date','') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then raise exception 'BOOTIK_JOURNAL_INVALID';end if;

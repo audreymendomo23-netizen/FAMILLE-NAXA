@@ -450,6 +450,29 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  const purchaseHistory=(await call('crm-purchases',{activity_id:v,customer_id:crmCustomer.id})).body.result;
  assert.equal(Number(purchaseHistory.purchase_count),2);assert.equal(purchaseHistory.total_fcfa,'500');assert.equal(purchaseHistory.cash_fcfa,'50');assert.equal(purchaseHistory.noncash_declared_fcfa,'200');assert.equal(purchaseHistory.original_credit_fcfa,'250');
  assert.equal((await call('crm-purchases',{activity_id:dist,customer_id:crmCustomer.id})).status,403);
+
+ // Returns tied to original cash sale; quantity restored but blocked units cannot be sold.
+ await one("update bootik.bk_members set role='promoteur' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
+ const retState=(await call('return-state',{activity_id:v})).body.result;
+ const retLine=retState.lines.find(x=>x.checkout_id===chk.request_id);assert.ok(retLine);assert.ok(!retState.lines.some(x=>x.checkout_id===creditSale.request_id||x.checkout_id===mixedCheckout.request_id));
+ const returnId=randomUUID(),returnPayload={activity_id:v,request_id:returnId,kind:'receive',checkout_id:chk.request_id,sale_id:retLine.sale_id,quantity:1,disposition:'blocked',reason:'Retour test'};
+ const returnBefore=await one('select quantity_on_hand,quantity_damaged from bootik.bk_inventory_balances where id=$1',[cb.id]);
+ assert.equal((await call('return-action',{...returnPayload,quantity:3})).status,400);
+ assert.equal((await call('return-action',returnPayload)).body.result.event_id,returnId);
+ assert.equal((await call('return-action',returnPayload)).body.result.event_id,returnId);
+ const returnAfter=await one('select quantity_on_hand,quantity_damaged from bootik.bk_inventory_balances where id=$1',[cb.id]);assert.equal(Number(returnAfter.quantity_on_hand),Number(returnBefore.quantity_on_hand)+1);assert.equal(Number(returnAfter.quantity_damaged),Number(returnBefore.quantity_damaged)+1);
+ assert.equal((await call('return-action',{...returnPayload,request_id:randomUUID(),quantity:2})).status,400);
+ const noteReturn=(await call('return-state',{activity_id:v})).body.result.items.find(x=>x.id===returnId);assert.equal(noteReturn.due_fcfa,'250');
+ assert.ok((await call('finance-state',{activity_id:v,sites:[s],days:30})).body.result.pending.some(x=>x.kind==='sale_return'&&x.source_id===returnId));
+ const refundSession=randomUUID();assert.equal((await cash('open',{request_id:refundSession,register_id:regId,opening_float_fcfa:500})).status,200);
+ const refundMove=randomUUID();assert.equal((await cash('movement',{request_id:refundMove,session_id:refundSession,movement_kind:'out',amount_fcfa:250,reason:'Remboursement '+noteReturn.number})).status,200);
+ const refundPayload={activity_id:v,request_id:randomUUID(),kind:'refund',return_id:returnId,movement_id:refundMove};
+ assert.equal((await call('return-action',refundPayload)).status,200);assert.equal((await call('return-action',refundPayload)).status,200);
+ assert.equal((await call('return-action',{...refundPayload,request_id:randomUUID()})).status,400);
+ assert.equal((await call('return-state',{activity_id:v})).body.result.items.find(x=>x.id===returnId).due_fcfa,'0');
+ assert.equal((await cash('close',{session_id:refundSession,counted_close_fcfa:250,reason:''})).status,200);
+ await one("update bootik.bk_members set role='manager' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
+
  // Delegation uses central-provisioned identities only, never creates auth.users from runtime.
  const staffId=randomUUID(),staffIdentifier='delegate-'+staffId,staffSalt=randomBytes(16).toString('hex');
  await one('insert into auth.users(id) values($1)',[staffId]);
