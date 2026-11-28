@@ -168,6 +168,8 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  await page.getByText('État personnel : Hors service',{exact:true}).waitFor();
  await page.getByRole('button',{name:'Charger les dossiers CRM',exact:true}).click();
  await page.getByLabel('Dossier client',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Charger les créances',exact:true}).click();
+ await page.getByText('Encours 0 FCFA · Échu 0 FCFA',{exact:true}).waitFor();
  // Register lifecycle and cash basket through the real web interface.
  await page.getByRole('button',{name:'Charger les activités caisse',exact:true}).click();await page.getByLabel('Activité caisse',{exact:true}).selectOption(v);
  await page.getByRole('button',{name:'Charger les caisses et articles',exact:true}).click();
