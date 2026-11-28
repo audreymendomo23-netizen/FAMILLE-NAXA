@@ -52,7 +52,7 @@ import java.util.UUID
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
-private data class AttendanceRule(val revision:Long=0,val gps:Boolean=false,val selfie:Boolean=false)
+private data class AttendanceRule(val revision:Long=0,val gps:Boolean=false,val selfie:Boolean=false,val postRequired:Boolean=false)
 private data class ScopedAttendanceRule(val event:String,val kind:String,val key:String,val gps:Boolean,val selfie:Boolean)
 private data class CapturedSelfie(val bytes:ByteArray,val at:Long,val elapsed:Long)
 private fun attendanceLifecycle(context:Context):LifecycleOwner? {
@@ -176,6 +176,7 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
   var location by remember{mutableStateOf<Location?>(null)};var selfie by remember{mutableStateOf<CapturedSelfie?>(null)};var camera by remember{mutableStateOf(false)}
   fun effectiveRule(a:String):AttendanceRule {val p=rules[a]?:AttendanceRule();return if(a=="staff_clock_in"||a=="staff_clock_out")p.copy(gps=true)else p}
   val rule=effectiveRules[selected]?:AttendanceRule()
+  val missingPost=rule.postRequired&&workstationId.isNullOrBlank()
   fun configuredRule(a:String):AttendanceRule{val base=effectiveRule(a);if(scopeKind=="site")return base;val item=scopedRules.firstOrNull{it.event==a&&it.kind==scopeKind&&it.key==scopeKey};return AttendanceRule(base.revision,item?.gps?:false,item?.selfie?:false)}
   fun clear(){captureEpoch++;gpsJob?.cancel();gpsJob=null;camera=false;location=null;selfie?.bytes?.fill(0);selfie=null;queued=false}
   DisposableEffect(lifecycleOwner){
@@ -195,7 +196,7 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
     val array=JSONArray(StaffRosterApi.call(latest,"ns_attendance_policies?select=event_type,revision,require_gps,require_selfie&org_id=eq."+org+"&site_id=eq."+site))
     rules=(0 until array.length()).mapNotNull{array.optJSONObject(it)}.associate{it.getString("event_type") to AttendanceRule(it.getLong("revision"),it.getBoolean("require_gps"),it.getBoolean("require_selfie"))}
     val effective=JSONArray(StaffRosterApi.call(latest,"rpc/ns_attendance_effective_rules",JSONObject().put("p_org",org.toString()).put("p_site",site.toString()).put("p_post",workstationId?:JSONObject.NULL)))
-    effectiveRules=(0 until effective.length()).mapNotNull{effective.optJSONObject(it)}.associate{it.getString("event_type") to AttendanceRule(it.getLong("revision"),it.getBoolean("require_gps"),it.getBoolean("require_selfie"))}
+    effectiveRules=(0 until effective.length()).mapNotNull{effective.optJSONObject(it)}.associate{it.getString("event_type") to AttendanceRule(it.getLong("revision"),it.getBoolean("require_gps"),it.getBoolean("require_selfie"),it.getBoolean("post_required"))}
     require(effectiveRules.keys==attendanceActions.toSet())
     if(manager){val scoped=JSONArray(StaffRosterApi.call(latest,"ns_attendance_scope_rules?select=event_type,scope_kind,scope_key,require_gps,require_selfie&org_id=eq."+org+"&site_id=eq."+site));scopedRules=(0 until scoped.length()).mapNotNull{scoped.optJSONObject(it)}.map{ScopedAttendanceRule(it.getString("event_type"),it.getString("scope_kind"),it.getString("scope_key"),it.getBoolean("require_gps"),it.getBoolean("require_selfie"))}}
     loaded=true;error=false
@@ -317,16 +318,17 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
       }
      }
      attendanceActions.forEach{a->OutlinedButton(onClick={clear();selected=a},enabled=!busy){Text((if(selected==a)"✓ "else "")+labels.getValue(a))}}
-     if(rule.gps)OutlinedButton(onClick={if(ContextCompat.checkSelfPermission(context,Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED)gps()else gpsPermission.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION))},enabled=!busy){Text(if(location!=null)tr("Position obtenue","Location captured","Nokkuure heɓiima")else "GPS")}
-     if(rule.selfie){
+     if(missingPost)Text(tr("Choisissez votre poste autorisé avant le pointage.","Choose your authorized workstation before clocking.","Suɓo nokkuure golle maa hade naatugol."),color=MaterialTheme.colorScheme.error)
+     if(rule.gps&&!missingPost)OutlinedButton(onClick={if(ContextCompat.checkSelfPermission(context,Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED)gps()else gpsPermission.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION))},enabled=!busy){Text(if(location!=null)tr("Position obtenue","Location captured","Nokkuure heɓiima")else "GPS")}
+     if(rule.selfie&&!missingPost){
       if(camera)FrontCameraProof(onCapture={if(foreground&&camera){selfie?.bytes?.fill(0);selfie=it}else it.bytes.fill(0);camera=false},onError={camera=false;if(foreground)error=true},onCancel={camera=false})
       else OutlinedButton(onClick={selfie?.bytes?.fill(0);selfie=null;if(ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)camera=true else cameraPermission.launch(Manifest.permission.CAMERA)},enabled=!busy){Text(if(selfie!=null)tr("Selfie pris","Selfie captured","Natal heɓiima")else tr("Caméra avant","Front camera","Kamera yeeso"))}
      }
-     Button(enabled=!busy&&!camera&&(!rule.gps||location!=null)&&(!rule.selfie||selfie!=null),onClick={
+     Button(enabled=!busy&&!missingPost&&!camera&&(!rule.gps||location!=null)&&(!rule.selfie||selfie!=null),onClick={
       busy=true;queued=false;confirmed=false;error=false
       scope.launch{
        try{
-        require(foreground&&loaded)
+        require(foreground&&loaded&&!missingPost)
         val now=System.currentTimeMillis();val current=latest;val gps=location;val shot=selfie
         require(!rule.gps||gps!=null&&kotlin.math.abs(now-gps.time)<=120000);require(!rule.selfie||shot!=null&&kotlin.math.abs(now-shot.at)<=120000)
         val tick=SystemClock.elapsedRealtime()
