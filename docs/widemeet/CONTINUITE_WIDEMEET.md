@@ -528,3 +528,7 @@ B3.5 — Séparation conservatrice des questions, refus/absence d’accord, cond
 ### 28 novembre 2026 — Qualification consolidée et FCM Android
 
 Le run 46126934180 au SHA 93f269e7 est terminal avec 27 jobs réussis et un job conditionnel ignoré. Le gate consolidé couvre notamment le transport SFU, l’audio, la restauration Storage et les parcours d’administration isolés. Le dernier FCM réel Chromium de la branche commune est vert. Android échoue encore à l’enregistrement du jeton sur le run 46030015007. La recette Android distingue maintenant les causes sans imprimer de jeton, et ne réessaie qu’une fois si Firebase signale SERVICE_NOT_AVAILABLE. La réception d’une notification native reste requise.
+
+### 28 novembre 2026 — Qualification consolidée terminale
+
+La campagne [46193373968](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46193373968) réussit sur 34e48ede, avec 27 jobs en succès et un job conditionnel ignoré. Le run FCM indépendant [46193371668](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46193371668) échoue sur 4d7df1cb. Sa preuve reste à établir sur Android et Chromium dans une campagne autorisée. Les résultats du gate isolé ne constituent pas une validation de réception FCM hébergée.
