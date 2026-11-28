@@ -711,3 +711,7 @@ Reprise cba8835. Exécution locale Node 22.16.0 des deux suites EDGE, 7/7 PASS, 
 ### 28 novembre 2026 — Pointage QR et instrumentation GPS
 
 Les runs 46107593860, 46107593861 et 46107593923 ont révélé trois écarts distincts. Le type du validateur QR partagé est déclaré, le canevas est exposé à l’interface seulement après le rendu du code courant et la recette GPS virtuelle réémet des échantillons frais pendant la fenêtre existante de dix secondes. La recette exige toujours un événement Android marqué synthétique et son rejet par le filtre de production. Les 76 contrats locaux passent. La confirmation PostgreSQL/Chromium, les recettes API 26/35 et le matériel physique gardent leurs preuves séparées.
+
+### 28 novembre 2026 — Deuxième qualification QR et émulateur
+
+Le contrat QR et l’aller-retour Chromium sur canevas sont réussis localement. Le scénario PostgreSQL/Chromium 46193455607 expire toujours sur le QR de pointage. Les modules graphiques du QR utilisent désormais une échelle entière. Le laboratoire 46193373657 s’est arrêté avant instrumentation, faute de KVM accessible. Il utilise désormais le mode logiciel lorsque KVM manque et exige toujours les sept tests instrumentés. Le gate commun 46193373607 franchit le contrôle TypeScript puis bloque sur le BuildConfig NAXA SERVICES régénéré par l’aperçu historique. Les deux champs d’authentification attendus sont déclarés vides dans cet aperçu. Une nouvelle qualification est requise.

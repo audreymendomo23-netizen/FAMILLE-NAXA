@@ -8,13 +8,15 @@ export function PassQr({code}:{code:string}){
   const c=canvas.current;
   if(!c||!valid(code))return;
   let active=true;
-  void QRCode.toCanvas(c,code,{errorCorrectionLevel:"M",width:280,margin:4,color:{dark:"#000000",light:"#ffffff"}},(error:Error|null|undefined)=>{
+  const modules=QRCode.create(code,{errorCorrectionLevel:"M"}).modules.size;
+  const scale=Math.max(1,Math.floor(280/(modules+8)));
+  void QRCode.toCanvas(c,code,{errorCorrectionLevel:"M",scale,margin:4,color:{dark:"#000000",light:"#ffffff"}},(error:Error|null|undefined)=>{
    if(active)setRendered({code,ok:!error});
   });
   return()=>{active=false;c.width=0;c.height=0};
  },[code]);
  const ready=rendered?.code===code&&rendered.ok;
- return <><canvas ref={canvas} role="img" hidden={!ready} aria-label="QR du code temporaire" style={{maxWidth:"100%",height:"auto"}}/>{rendered?.code===code&&!rendered.ok&&<p>QR indisponible ; le code textuel reste utilisable.</p>}</>
+ return <><canvas ref={canvas} role="img" hidden={!ready} aria-label="QR du code temporaire" style={{maxWidth:"100%",height:"auto",imageRendering:"pixelated"}}/>{rendered?.code===code&&!rendered.ok&&<p>QR indisponible ; le code textuel reste utilisable.</p>}</>
 }
 export function PassQrScan({onCode,disabled}:{onCode:(v:string)=>void;disabled:boolean}){
  const [running,setRunning]=useState(false),[status,setStatus]=useState("");const video=useRef<HTMLVideoElement|null>(null);const stream=useRef<MediaStream|null>(null);const frame=useRef(0);const generation=useRef(0);const callback=useRef(onCode);callback.current=onCode;
