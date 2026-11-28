@@ -16,6 +16,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
+import java.io.IOException
+import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
 
 @RunWith(AndroidJUnit4::class)
@@ -36,7 +38,16 @@ class LiveFcmInstrumentedTest {
    try{
    prefs.edit().putBoolean("device-enabled",true).commit();manager.cancelAll()
    phase="token-registration"
-   val token=Tasks.await(fcm.token,60,TimeUnit.SECONDS);assertTrue(token.length>=30)
+   val token=try{
+    Tasks.await(fcm.token,60,TimeUnit.SECONDS)
+   }catch(e:ExecutionException){
+    val cause=e.cause
+    if(cause !is IOException||cause.message!="SERVICE_NOT_AVAILABLE")throw e
+    android.util.Log.w("WM_FCM","WM_FCM_TOKEN_RETRY service-unavailable")
+    SystemClock.sleep(3000)
+    Tasks.await(fcm.token,30,TimeUnit.SECONDS)
+   }
+   assertTrue(token.length>=30)
    phase="qualification-provider"
    val conn=URL("https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/widemeet-push-ci").openConnection() as HttpsURLConnection
    val id=try{
@@ -65,7 +76,14 @@ class LiveFcmInstrumentedTest {
     }
    }
   }catch(e:Throwable){
-   throw AssertionError("WM_FCM_FAIL stage="+phase+" type="+e.javaClass.simpleName)
+   val cause=(e as? ExecutionException)?.cause
+   val reason=when{
+    cause is IOException&&cause.message=="SERVICE_NOT_AVAILABLE"->" service-unavailable"
+    cause is IOException&&cause.message=="AUTHENTICATION_FAILED"->" authentication-failed"
+    cause is IOException->" io-error"
+    else->""
+   }
+   throw AssertionError("WM_FCM_FAIL stage="+phase+" type="+e.javaClass.simpleName+reason)
   }finally{app.close()}
  }
 }

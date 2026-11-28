@@ -2,7 +2,9 @@ name: WideMeet — live FCM client qualification
 on:
   push:
     branches: [work/widemeet-n0-20261126]
-    paths: ['.github/workflows/widemeet-fcm-live.yml']
+    paths:
+      - '.github/workflows/widemeet-fcm-live.yml'
+      - 'apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/LiveFcmInstrumentedTest.kt'
 permissions:
   contents: read
 jobs:
