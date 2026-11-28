@@ -900,19 +900,26 @@ jobs:
                 assert.ok(await group.getByRole('checkbox',{name:'Selfie'}).isChecked());
                 proofCheckpoint='configure role and workstation inheritance through actual browser';
                 const scopePicker=page.getByLabel('Portée de la règle',{exact:true});
+                proofCheckpoint='select policy scope by role';
                 await scopePicker.selectOption('role');
+                proofCheckpoint='select the authenticated manager role';
                 await page.getByLabel('Choisir le rôle',{exact:true}).selectOption(auth.account.role_code);
                 const breakGroup=page.getByRole('group',{name:'Début de pause',exact:true});
+                proofCheckpoint='persist policy for role';
                 const roleSaved=page.waitForResponse(r=>new URL(r.url()).pathname==='/rest/v1/rpc/ns_set_attendance_scope_rule'&&r.request().method()==='POST');
                 await breakGroup.getByRole('checkbox',{name:'Selfie'}).check();
                 assert.equal((await roleSaved).status(),200);
                 await breakGroup.getByRole('checkbox',{name:'Selfie'}).waitFor();
                 for(let i=0;i<30;i++){if(await breakGroup.getByRole('checkbox',{name:'Selfie'}).isChecked().catch(()=>false)&&await scopePicker.isEnabled().catch(()=>false))break;await pause(200);}
+                proofCheckpoint='select policy scope by workstation';
                 await scopePicker.selectOption('post');
+                proofCheckpoint='load policy workstations';
                 await page.getByRole('button',{name:'Charger les postes',exact:true}).click();
                 const rulePostPicker=page.getByLabel('Choisir le poste',{exact:true});
                 await rulePostPicker.locator('option[value="'+post.id+'"]').waitFor({state:'attached'});
+                proofCheckpoint='select authorized policy workstation';
                 await rulePostPicker.selectOption(post.id);
+                proofCheckpoint='persist policy for workstation';
                 const postSaved=page.waitForResponse(r=>new URL(r.url()).pathname==='/rest/v1/rpc/ns_set_attendance_scope_rule'&&r.request().method()==='POST');
                 await breakGroup.getByRole('checkbox',{name:'GPS'}).check();
                 assert.equal((await postSaved).status(),200);

@@ -1995,3 +1995,7 @@ Contrôle Supabase FAMILLE-NAXA en lecture seule : tables politiques, preuves, s
 ### 28 novembre 2026 — V1-A — correction du pointage sur le candidat v33
 
 Les runs 46186883443 et 46186883557 ont rencontré la même chaîne SQL JPEG incomplète. Les deux validations exigent maintenant le chemin UUID complet. La recette composée restaure le mode différé de la seule clé de preuve affectée par la recette v21, puis force sa vérification après l’écriture canonique. Les trois marqueurs SQL du pointage et le rollback ont été reproduits sur PostgreSQL embarqué avec métadonnées Storage simulées. La recette Chromium complète, le nettoyage hébergé, les capteurs sur deux appareils, les parcours FAQ/Livechat/SECURITY et la livraison Android restent soumis à leurs preuves propres.
+
+### 28 novembre 2026 — Résultats et correction suivante
+
+Le job PostgreSQL/RLS 141128987046 et la recette du pont 46193369402 passent sur af913dbb. Le Replay 46193369513 a atteint Chromium puis expiré lors du choix de la portée de règle. Libellés accessibles explicites ajoutés aux trois listes et étapes du replay affinées pour identifier la première assertion en défaut. Le run 46193369425 bloque toujours sur l’empreinte SHA-256 approuvée du signataire.
