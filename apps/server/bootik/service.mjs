@@ -130,7 +130,7 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
   const scope=[s.organization_id,s.app_id,s.user_id,site];
   await query('select bootik.bk_assert_scope($1,$2,$3,$4)',scope);
   if(!['security-state','admin-action','security-audit','recovery-list','recovery-complete','member-request','member-requests','notification-list','notification-read','notification-preference'].includes(action))await query('select bootik.bk_bind_device_site($1,$2,$3,$4,$5)',[...scope,s.device_session_id]);
-  const permissionAction=['attendance-record','attendance-state'].includes(action)?'activities':['crm-profile-save','crm-profiles','crm-purchases'].includes(action)?'partners':action==='cash-receipts'?'cash-state':['business-overview','finance-state','finance-account-create','finance-post','objective-state','objective-create','charge-state','charge-action','credit-state','credit-action','return-state','return-action'].includes(action)?'dashboard':['followup-list','followup-action'].includes(action)?'partners':action==='purchase-group-create'?'purchase-create':action==='purchase-group-list'?'purchases':action;
+  const permissionAction=['attendance-record','attendance-state'].includes(action)?'activities':['crm-profile-save','crm-profiles','crm-purchases','loyalty-state','loyalty-action'].includes(action)?'partners':action==='cash-receipts'?'cash-state':['business-overview','finance-state','finance-account-create','finance-post','objective-state','objective-create','charge-state','charge-action','credit-state','credit-action','return-state','return-action'].includes(action)?'dashboard':['followup-list','followup-action'].includes(action)?'partners':action==='purchase-group-create'?'purchase-create':action==='purchase-group-list'?'purchases':action;
   const permission=await first('select bootik.bk_permits_operation($1,$2,$3,$4,$5::jsonb) as allowed',[s.organization_id,s.app_id,s.user_id,permissionAction,JSON.stringify(p)]);if(!permission?.allowed)return reject(403);
   const resource=await first('select bootik.bk_resource_gate($1,$2,$3,$4,$5,$6::jsonb) as allowed',[...scope,permissionAction,JSON.stringify(p)]);if(!resource?.allowed){if(['sync-sale','sync-item-sale','sync-stock'].includes(action)&&validId(p.idempotency_key))return {status:200,body:{app_id:'BOOTIK',organization_id:s.organization_id,member_id:s.user_id,site_id:site,action,event_id:p.idempotency_key,state:'rejected',result:{reason:'BOOTIK_SCOPE_DENIED'}}};return reject(403)}
   let result;
@@ -142,6 +142,17 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
    if(['latitude','longitude','accuracy_m'].some(k=>p[k]!=null&&(typeof p[k]!=='number'||!Number.isFinite(p[k])))||(p.gps_at!=null&&(typeof p.gps_at!=='string'||p.gps_at.length>40)))return reject();
    const data={kind:p.kind,latitude:p.latitude??null,longitude:p.longitude??null,accuracy_m:p.accuracy_m??null,gps_at:p.gps_at??null};
    result=await first('select bootik.bk_attendance_record($1,$2,$3,$4,$5,$6,$7::jsonb) as event_id',[...scope,p.activity_id,p.request_id,JSON.stringify(data)]);
+  }
+  else if(action==='loyalty-state'&&validId(p.activity_id)){
+   result=(await first('select bootik.bk_loyalty_state($1,$2,$3,$4,$5) as data',[...scope,p.activity_id])).data;
+  }
+  else if(action==='loyalty-action'&&validId(p.activity_id)&&validId(p.request_id)&&['rule','enroll','award','redeem'].includes(p.kind)){
+   let data;
+   if(p.kind==='rule'){if(typeof p.enabled!=='boolean'||![p.threshold_fcfa,p.points_per_threshold,p.referral_points,p.expiry_days].every(Number.isSafeInteger))return reject();data={kind:p.kind,enabled:p.enabled,threshold_fcfa:p.threshold_fcfa,points_per_threshold:p.points_per_threshold,referral_points:p.referral_points,expiry_days:p.expiry_days,terms_version:clean(p.terms_version,80,true),terms_text:clean(p.terms_text,2000,true)};}
+   if(p.kind==='enroll'){if(!validId(p.customer_id)||(p.referral_code&&!validId(p.referral_code)))return reject();data={kind:p.kind,customer_id:p.customer_id,referral_code:p.referral_code||'',consent_reference:clean(p.consent_reference,500,true),terms_version:clean(p.terms_version,80,true)};}
+   if(p.kind==='award'){if(!validId(p.checkout_id)||!['purchase','referral'].includes(p.award_kind))return reject();data={kind:p.kind,checkout_id:p.checkout_id,award_kind:p.award_kind};}
+   if(p.kind==='redeem'){if(!validId(p.award_id)||!Number.isSafeInteger(p.points)||p.points<=0)return reject();data={kind:p.kind,award_id:p.award_id,points:p.points,reference:clean(p.reference,500,true)};}
+   result=await first('select bootik.bk_loyalty_action($1,$2,$3,$4,$5,$6,$7::jsonb) as event_id',[...scope,p.activity_id,p.request_id,JSON.stringify(data)]);
   }
   else if(action==='crm-purchases'&&validId(p.activity_id)&&validId(p.customer_id)){
    await query("select bootik.bk_assert_business_scope($1,$2,$3,$4,$5,'partners')",[...scope,p.activity_id]);

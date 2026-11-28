@@ -190,6 +190,9 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  await page.getByRole('button',{name:'Exporter le reçu PDF',exact:true}).waitFor();
  await page.getByRole('button',{name:'Charger les retours',exact:true}).click();
  await page.getByText('Ventes d’origine réglées intégralement en espèces. Les autres moyens et crédits nécessitent un traitement distinct.',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Charger la fidélité',exact:true}).click();
+ await page.getByRole('button',{name:'Adhérents et parrainage',exact:true}).click();
+ await page.getByRole('button',{name:'Points et récompenses',exact:true}).click();
  // Restore the imported lot with the same real stock receipt path, for the later transfer.
  await refresh();await search.fill('BROWSER-LOT');await page.getByLabel('Article',{exact:true}).selectOption(secondLot.id);
  await page.getByLabel('Quantité',{exact:true}).fill('1');await page.getByLabel('Type de mouvement',{exact:true}).selectOption('receipt');await page.getByLabel('Coût total rendu FCFA (facultatif)',{exact:true}).fill('100');await page.getByLabel('Motif / référence de stock',{exact:true}).fill('Réception suivante');

@@ -473,6 +473,37 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await cash('close',{session_id:refundSession,counted_close_fcfa:250,reason:''})).status,200);
  await one("update bootik.bk_members set role='manager' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
 
+
+ // NAXA SERVICES customer referral rules: consent, first paid purchase, exact points, return adjustment.
+ await one("update bootik.bk_members set role='promoteur' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
+ const program={activity_id:v,request_id:randomUUID(),kind:'rule',enabled:true,threshold_fcfa:250,points_per_threshold:10,referral_points:5,expiry_days:30,terms_version:'TEST-1',terms_text:'Conditions test : points non monétaires, retours déduits.'};
+ assert.equal((await call('loyalty-action',program)).status,200);
+ const referrer={activity_id:v,request_id:randomUUID(),kind:'enroll',customer_id:crmCustomer.id,terms_version:'TEST-1',consent_reference:'Accord test',referral_code:''};
+ assert.equal((await call('loyalty-action',referrer)).status,200);
+ assert.equal((await call('loyalty-action',{...referrer,request_id:randomUUID(),referral_code:referrer.request_id})).status,400);
+ const newCustomer=(await call('master-create',{...partner,request_id:randomUUID(),kind:'customer',name:'Filleul test',phone:'699999991'})).body.result.entity_id;
+ const referred={...referrer,request_id:randomUUID(),customer_id:newCustomer,referral_code:referrer.request_id};
+ assert.equal((await call('loyalty-action',referred)).status,200);
+ assert.equal((await call('loyalty-action',referred)).body.result.event_id,referred.request_id);
+ const loyaltySession=randomUUID();assert.equal((await cash('open',{request_id:loyaltySession,register_id:regId,opening_float_fcfa:0})).status,200);
+ const loyaltySale={request_id:randomUUID(),session_id:loyaltySession,lines:[{...lines[0],quantity:2}],tender_fcfa:500,customer_id:newCustomer};
+ assert.equal((await cash('checkout',loyaltySale)).status,200);
+ const award={activity_id:v,request_id:randomUUID(),kind:'award',checkout_id:loyaltySale.request_id,award_kind:'purchase'};
+ assert.equal((await call('loyalty-action',award)).status,200);assert.equal((await call('loyalty-action',award)).body.result.event_id,award.request_id);
+ assert.equal((await call('loyalty-action',{...award,request_id:randomUUID()})).status,400);
+ const referralAward={...award,request_id:randomUUID(),award_kind:'referral'};assert.equal((await call('loyalty-action',referralAward)).status,200);
+ const loyaltyState=(await call('loyalty-state',{activity_id:v})).body.result;
+ assert.equal(loyaltyState.customers.find(x=>x.id===newCustomer).points_balance,'20');assert.equal(loyaltyState.customers.find(x=>x.id===crmCustomer.id).points_balance,'5');
+ const redemption={activity_id:v,request_id:randomUUID(),kind:'redeem',award_id:award.request_id,points:12,reference:'Récompense test'};
+ assert.equal((await call('loyalty-action',redemption)).status,200);assert.equal((await call('loyalty-action',redemption)).status,200);
+ const loyaltyReturnLine=(await call('return-state',{activity_id:v})).body.result.lines.find(x=>x.checkout_id===loyaltySale.request_id);
+ assert.equal((await call('return-action',{...returnPayload,request_id:randomUUID(),checkout_id:loyaltySale.request_id,sale_id:loyaltyReturnLine.sale_id,quantity:1,disposition:'sellable'})).status,200);
+ const afterReturnPoints=(await call('loyalty-state',{activity_id:v})).body.result;
+ assert.equal(afterReturnPoints.customers.find(x=>x.id===newCustomer).points_balance,'-2');
+ assert.equal((await call('loyalty-action',{...redemption,request_id:randomUUID(),points:1})).status,400);
+ assert.equal((await cash('close',{session_id:loyaltySession,counted_close_fcfa:500,reason:''})).status,200);
+ await one("update bootik.bk_members set role='manager' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
+
  // Delegation uses central-provisioned identities only, never creates auth.users from runtime.
  const staffId=randomUUID(),staffIdentifier='delegate-'+staffId,staffSalt=randomBytes(16).toString('hex');
  await one('insert into auth.users(id) values($1)',[staffId]);
