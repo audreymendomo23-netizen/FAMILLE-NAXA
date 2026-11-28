@@ -536,3 +536,6 @@ Adaptation du modèle créances NAXA SERVICES et balance âgée ZIPPLE. Plafond 
 
 ### Qualification navigateur — correction des libellés accessibles
 Run 46190504533 : API PostgreSQL et outbox passent, Chromium atteint la comptabilité mais le sélecteur exact Pièce source n'est pas trouvé (label implicite incluant les options). Ajout d'aria-label explicite aux sélecteurs des formulaires récents (finance, management, présence, CRM, crédit, caisse) sans supprimer les assertions. Recette de lecture des créances ajoutée. Relance sur HEAD cumulatif.
+
+### Reçus et historique client — priorité 3 et fondation fidélité (5)
+Historique des reçus réimprimables 7/30/90 jours, 100 premiers, par organisation/site/activité/caisse autorisée et opérateur (responsable autorisé : caisse dans son périmètre). Snapshot d'origine, aucun recalcul du prix ni paiement. Dossier CRM : achats réellement enregistrés en caisse, panier moyen, espèces vs autre moyen déclaré vs crédit initial, 100 derniers, totaux complets du site. Aucune fidélité automatique en l'absence de retours et rapprochements qualifiés. Android/Web, API, tests d'isolement et Chromium étendus. Pas de production.

@@ -442,6 +442,14 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await cash('close',{session_id:creditSession,counted_close_fcfa:0,reason:''})).status,200);
  await one("update bootik.bk_members set role='manager' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
 
+ const receiptList=(await call('cash-receipts',{activity_id:v,days:30})).body.result;
+ assert.ok(receiptList.items.some(x=>x.id===creditSale.request_id&&x.receipt.payments[0].state==='credit_outstanding'));
+ assert.deepEqual(receiptList.items.find(x=>x.id===mixedCheckout.request_id).receipt,mixedSale.body.result.receipt);
+ assert.equal((await call('cash-receipts',{activity_id:v,days:30},foreign)).status,403);
+ assert.equal((await call('cash-receipts',{activity_id:v,days:5})).status,400);
+ const purchaseHistory=(await call('crm-purchases',{activity_id:v,customer_id:crmCustomer.id})).body.result;
+ assert.equal(Number(purchaseHistory.purchase_count),2);assert.equal(purchaseHistory.total_fcfa,'500');assert.equal(purchaseHistory.cash_fcfa,'50');assert.equal(purchaseHistory.noncash_declared_fcfa,'200');assert.equal(purchaseHistory.original_credit_fcfa,'250');
+ assert.equal((await call('crm-purchases',{activity_id:dist,customer_id:crmCustomer.id})).status,403);
  // Delegation uses central-provisioned identities only, never creates auth.users from runtime.
  const staffId=randomUUID(),staffIdentifier='delegate-'+staffId,staffSalt=randomBytes(16).toString('hex');
  await one('insert into auth.users(id) values($1)',[staffId]);
