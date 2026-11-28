@@ -4,6 +4,7 @@ on:
     branches: [main, 'work/naxa-security-completion-20261128']
     paths:
       - 'docs/naxa-security/contracts/**'
+      - 'apps/web/naxa-security/**'
       - '.github/workflows/naxa-security-db.yml'
   workflow_dispatch:
 # Keep one active and one latest pending revision per SECURITY workflow/branch.
