@@ -285,7 +285,7 @@ jobs:
           set -euo pipefail
           set -a; source "$RUNNER_TEMP/ns-replay.env"; set +a
           [[ "$DB_URL" == postgresql://postgres:*@127.0.0.1:54322/postgres ]] || exit 1
-          for file in naxa_services_v9_attendance_evidence.sql naxa_services_v9_attendance_sync.sql naxa_services_v15_attendance_staging.sql naxa_services_v16_attendance_review.sql naxa_services_v10_hierarchical_roster.sql naxa_services_v10_roster_service_comparison.sql naxa_services_v10_roster_targets.sql naxa_services_v11_meeting_briefing.sql naxa_services_v12_meeting_lifecycle.sql naxa_services_v12_media_grant.sql naxa_services_v13_meeting_collaboration.sql naxa_services_v14_recording_request.sql naxa_services_v18_meeting_creation.sql naxa_services_v19_meeting_series.sql naxa_services_v20_activity_field_parity.sql naxa_services_v21_attendance_mandatory_gps.sql naxa_services_v22_first_password_gate.sql naxa_services_v23_erp_financial_consistency.sql naxa_services_v24_commission_configuration.sql naxa_services_v25_commission_settlement.sql naxa_services_v26_transverse_operations.sql naxa_services_v27_briefing_archive.sql naxa_services_v28_commission_multiline.sql naxa_services_v29_commission_deferred.sql naxa_services_v30_commission_events.sql naxa_services_v31_briefing_notifications.sql naxa_services_v32_briefing_reminders.sql naxa_services_v33_attendance_scoped_policy.sql; do
+          for file in naxa_services_v9_attendance_evidence.sql naxa_services_v9_attendance_sync.sql naxa_services_v15_attendance_staging.sql naxa_services_v16_attendance_review.sql naxa_services_v17_attendance_orphans.sql naxa_services_v10_hierarchical_roster.sql naxa_services_v10_roster_service_comparison.sql naxa_services_v10_roster_targets.sql naxa_services_v11_meeting_briefing.sql naxa_services_v12_meeting_lifecycle.sql naxa_services_v12_media_grant.sql naxa_services_v13_meeting_collaboration.sql naxa_services_v14_recording_request.sql naxa_services_v18_meeting_creation.sql naxa_services_v19_meeting_series.sql naxa_services_v20_activity_field_parity.sql naxa_services_v21_attendance_mandatory_gps.sql naxa_services_v22_first_password_gate.sql naxa_services_v23_erp_financial_consistency.sql naxa_services_v24_commission_configuration.sql naxa_services_v25_commission_settlement.sql naxa_services_v26_transverse_operations.sql naxa_services_v27_briefing_archive.sql naxa_services_v28_commission_multiline.sql naxa_services_v29_commission_deferred.sql naxa_services_v30_commission_events.sql naxa_services_v31_briefing_notifications.sql naxa_services_v32_briefing_reminders.sql naxa_services_v33_attendance_scoped_policy.sql; do
             test "$(tail -n 1 "supabase/drafts/$file")" = "rollback;" || exit 1
             sed -E '$s/rollback;/commit/' "supabase/drafts/$file" | psql "$DB_URL" -v ON_ERROR_STOP=1 >/dev/null
           done
@@ -325,9 +325,10 @@ jobs:
           export NS_PUSH_TOKEN_ENCRYPTION_KEY="$(openssl rand -hex 32)"
           export NS_NOTIFICATION_WORKER_SECRET="$(openssl rand -hex 32)"
           unset FCM_SERVICE_ACCOUNT_JSON NS_FIREBASE_PROJECT_ID
-          node --input-type=module <<'NODE'
+          node --experimental-strip-types --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import { runB4,runB4BrowserProfiles } from './scripts/naxa-services/b4-real-erp-recipe.mjs';
+          import { cleanup } from './supabase/functions/naxa-services-attendance-cleanup/contract.ts';
           import {randomUUID,randomBytes} from 'node:crypto';
           import {spawn,execFileSync} from 'node:child_process';
           import {chromium} from '@playwright/test';
@@ -1526,6 +1527,38 @@ jobs:
             assert.equal((await success(base+'/rest/v1/ns_attendance_staged_proof?select=event_id&event_id=eq.'+pendingId,undefined,admin,admin,'GET')).length,0);
             assert.equal((await success(base+'/rest/v1/ns_staff_time_events?select=id&id=eq.'+pendingId,undefined,admin,admin,'GET')).length,0);
             pass('expired staged attendance rejected and service-only cleanup leaves no confirmed clock');
+            // Real Storage bytes; only the disposable fixture metadata is aged.
+            // The production worker is unmodified; the injected transport maps its
+            // HTTPS destination to the already asserted loopback Supabase instance.
+            const jpeg=Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAACAAIDASIAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AAA//2Q==','base64');
+            const proofPrefix=[pendingFixture.org.id,pendingFixture.site.id,pendingFixture.member.id].join('/');
+            const orphan=proofPrefix+'/'+randomUUID()+'.jpg',fresh=proofPrefix+'/'+randomUUID()+'.jpg';
+            for(const name of [orphan,fresh]){
+              assert.match(name,/^[0-9a-f-]+\/[0-9a-f-]+\/[0-9a-f-]+\/[0-9a-f-]+\.jpg$/);
+              const upload=await fetch(base+'/storage/v1/object/ns-attendance-selfies/'+name,{method:'POST',headers:{...headers(),'Content-Type':'image/jpeg','x-upsert':'false'},body:jpeg});
+              assert.ok(upload.ok,'fixture upload HTTP '+upload.status);
+            }
+            const readProof=name=>fetch(base+'/storage/v1/object/authenticated/ns-attendance-selfies/'+name,{headers:headers()});
+            for(const name of [orphan,fresh]){
+              const res=await readProof(name);assert.ok(res.ok);assert.deepEqual(Buffer.from(await res.arrayBuffer()),jpeg);
+            }
+            executeBootstrap("begin; set local session_replication_role=replica; update storage.objects set created_at=now()-interval '25 hours',updated_at=now()-interval '25 hours' where bucket_id='ns-attendance-selfies' and name='"+orphan+"'; commit;");
+            const listed=await success(base+'/rest/v1/rpc/ns_attendance_orphan_candidates',{p_limit:100});
+            assert.ok(listed.some(x=>x.object_name===orphan));assert.ok(!listed.some(x=>x.object_name===fresh));
+            const secret=randomBytes(32).toString('hex');
+            const cleanupEnv={url:'https://attendance-cleanup.example.invalid',key:admin,secret,enabled:true};
+            const cleanupRequest=()=>new Request('https://attendance-worker.example.invalid',{method:'POST',headers:{'x-ns-cleanup-secret':secret}});
+            const localTransport=(url,init)=>{const u=new URL(String(url));assert.equal(u.origin,cleanupEnv.url);assert.ok(u.pathname.startsWith('/rest/v1/rpc/ns_')||u.pathname==='/storage/v1/object/ns-attendance-selfies');return fetch(base+u.pathname,init);};
+            const deniedCleanup=await cleanup(cleanupRequest(),{...cleanupEnv,enabled:false},()=>{throw Error('DISABLED_MUST_NOT_CALL');});
+            assert.equal(deniedCleanup.status,503);
+            const cleaned=await cleanup(cleanupRequest(),cleanupEnv,localTransport);
+            assert.equal(cleaned.status,200);const cleanupResult=await cleaned.json();assert.equal(cleanupResult.removed_files,1);
+            assert.ok(!(await readProof(orphan)).ok,'expired orphan bytes removed');
+            const retained=await readProof(fresh);assert.ok(retained.ok);assert.deepEqual(Buffer.from(await retained.arrayBuffer()),jpeg);
+            assert.ok(!(await success(base+'/rest/v1/rpc/ns_attendance_orphan_candidates',{p_limit:100})).some(x=>x.object_name===orphan));
+            const retryCleanup=await cleanup(cleanupRequest(),cleanupEnv,localTransport);assert.equal(retryCleanup.status,200);assert.equal((await retryCleanup.json()).removed_files,0);
+            pass('real Storage orphan cleanup: bytes deleted via API, fresh object preserved, disabled and retry verified');
+
             await act('logout',{device:pendingFixture.device},pendingAuth.access_token);
             pass('Bulk B real stage retry immutable UUID/time, no confirmed clock, foreign/modified/expired/missing GPS denied');
             await runB4({fixture,login,json,success,base,anon,admin,pass});
