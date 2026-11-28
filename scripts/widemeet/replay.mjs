@@ -204,6 +204,30 @@ try{
  assert.equal((await centerReq(gs.access_token,"send",{...directReply,message_id:randomUUID(),reply_to:randomUUID()})).status,403);
  pass("B2 actual direct reply source excerpt, exact retry and forbidden reference denial");
  pass("workspace private chat exact retry, peer/tenant denial, search, explicit read acknowledgement and role-scoped summary");
+ // V2-02.3: private deletion is per account; withdrawal belongs to the sender.
+ const deletionFixture={peer_id:g.id,message_id:randomUUID(),body:"V2 synthetic deletion fixture"};
+ await centerOk(hs.access_token,"send",deletionFixture);
+ const deletionReply={peer_id:h.id,message_id:randomUUID(),body:"V2 synthetic deletion reply",reply_to:deletionFixture.message_id};
+ await centerOk(gs.access_token,"send",deletionReply);
+ const recipientDeletion={peer_id:h.id,message_id:deletionFixture.message_id};
+ const senderDeletion={peer_id:g.id,message_id:deletionFixture.message_id};
+ assert.equal((await centerReq(gs.access_token,"delete-all",recipientDeletion)).status,403);
+ assert.equal((await centerReq(os.access_token,"delete-self",senderDeletion)).status,403);
+ await centerOk(gs.access_token,"delete-self",recipientDeletion);
+ await centerOk(gs.access_token,"delete-self",recipientDeletion);
+ assert.deepEqual((await centerOk(gs.access_token,"thread",{peer_id:h.id,query:deletionFixture.body})).items,[]);
+ assert.equal((await centerOk(hs.access_token,"thread",{peer_id:g.id,query:deletionFixture.body})).items.length,1);
+ assert.equal((await centerOk(gs.access_token,"thread",{peer_id:h.id,query:deletionReply.body})).items[0].reply_excerpt,null);
+ assert.equal((await centerReq(gs.access_token,"seen",recipientDeletion)).status,403);
+ await centerOk(hs.access_token,"delete-all",senderDeletion);
+ await centerOk(hs.access_token,"delete-all",senderDeletion);
+ await centerOk(hs.access_token,"send",deletionFixture);
+ assert.deepEqual((await centerOk(hs.access_token,"thread",{peer_id:g.id,query:deletionFixture.body})).items,[]);
+ assert.equal((await centerOk(hs.access_token,"thread",{peer_id:g.id,query:deletionReply.body})).items[0].reply_excerpt,null);
+ assert.equal((await centerReq(gs.access_token,"send",{...deletionReply,message_id:randomUUID()})).status,403);
+ // Hide the extra reply on both accounts to preserve historical fixture counts.
+ await centerOk(gs.access_token,"delete-all",{peer_id:h.id,message_id:deletionReply.message_id});
+ pass("PASS V2 private chat deletion: self isolation, sender withdrawal, retry, search, reply excerpt and tenant denial");
 
 
  // B2 collective conversations: three genuine accounts, no implicit administrator or tenant access.

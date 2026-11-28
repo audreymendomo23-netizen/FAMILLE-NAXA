@@ -597,3 +597,7 @@ Périmètre V2-03.1/03.3/03.4 uniquement. En l'absence d'annuaire d'agences exis
 
 ## 28/11/2026 — Bulk 3 : vidéo professionnelle privée
 MP4/WebM dans les publications exclusivement (pas d'extension de Chat/Meet), réutilisation du transport de pièces jointes, hash et ACL existants, contrôles de conteneur bornés, lecture Web avec blob temporaire et Android VideoView/fichier cache nettoyé. Taille maximale héritée 1 Mio (quota définitif non arbitré), pas de transcodage serveur ni analyse codec exhaustive. Recette Chromium génère une vraie vidéo VP8 de test et exige progression de lecture, fermeture et décodage réel; preuve Android physique encore nécessaire. Qualification à constater. Aucun changement de production.
+
+
+## 28/11/2026 — V2-02.3 : suppression des messages privés, Android-first
+Candidat : suppression pour moi (visibilité individuelle) et pour tous (auteur uniquement), contrôles d'entreprise et session conservés, requêtes et extraits de réponse filtrés, rejeu sans réapparition. Kotlin/Compose avec confirmation puis Web/PWA. Recette Edge réelle ajoutée avec deux comptes et refus tiers. Le contenu reste au stockage interne pour l'idempotence et le circuit de conservation existant ; ne pas assimiler retrait à purge physique ou suppression de copies externes. Pas de modification des groupes, médias, délais de conservation ni des 16 actions. Qualification à constater ; aucune migration hébergée ni déploiement.

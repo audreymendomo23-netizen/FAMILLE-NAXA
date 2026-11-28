@@ -65,6 +65,9 @@ create table public.wm_direct_messages(
  body text not null check(length(body) between 1 and 2000),
  created_at timestamptz not null default clock_timestamp(),
  read_at timestamptz,
+ hidden_by_sender boolean not null default false,
+ hidden_by_recipient boolean not null default false,
+ withdrawn_at timestamptz,
  reply_to uuid references public.wm_direct_messages(id),
  check(sender_id<>recipient_id),check(reply_to is null or reply_to<>id)
 );
@@ -152,7 +155,7 @@ begin
   q:=coalesce(p_data->>'query','');if length(q)>100 then return null;end if;
   select coalesce(jsonb_agg(to_jsonb(c) order by c.display_name,c.member_id),'[]'::jsonb) into v from (
    select ac.id as member_id,ac.display_name,
-    (select count(*) from public.wm_direct_messages dm where dm.workspace_id=a.workspace_id and dm.sender_id=ac.id and dm.recipient_id=a.account_id and dm.read_at is null) unread
+    (select count(*) from public.wm_direct_messages dm where dm.workspace_id=a.workspace_id and dm.sender_id=ac.id and dm.recipient_id=a.account_id and dm.read_at is null and dm.withdrawn_at is null and not (case when dm.sender_id=a.account_id then dm.hidden_by_sender else dm.hidden_by_recipient end)) unread
    from public.wm_memberships mb join public.wm_accounts ac on ac.id=mb.account_id and ac.enabled and not ac.password_change_required
    where mb.workspace_id=a.workspace_id and mb.enabled and ac.id<>a.account_id and (q='' or strpos(lower(ac.display_name),lower(q))>0) order by ac.display_name,ac.id limit 200
   ) c;
@@ -178,9 +181,10 @@ begin
   end if;
   select coalesce(jsonb_agg(to_jsonb(c) order by c.created_at,c.id),'[]'::jsonb) into v from (
    select dm.id,dm.sender_id,dm.recipient_id,dm.body,dm.created_at,dm.read_at,dm.reply_to,
-    (select left(parent.body,180) from public.wm_direct_messages parent where parent.id=dm.reply_to and parent.workspace_id=dm.workspace_id and ((parent.sender_id=dm.sender_id and parent.recipient_id=dm.recipient_id) or (parent.sender_id=dm.recipient_id and parent.recipient_id=dm.sender_id))) as reply_excerpt
+    (select left(parent.body,180) from public.wm_direct_messages parent where parent.id=dm.reply_to and parent.workspace_id=dm.workspace_id and parent.withdrawn_at is null and not (case when parent.sender_id=a.account_id then parent.hidden_by_sender else parent.hidden_by_recipient end) and ((parent.sender_id=dm.sender_id and parent.recipient_id=dm.recipient_id) or (parent.sender_id=dm.recipient_id and parent.recipient_id=dm.sender_id))) as reply_excerpt
     from public.wm_direct_messages dm
    where workspace_id=a.workspace_id and ((sender_id=a.account_id and recipient_id=peer) or (sender_id=peer and recipient_id=a.account_id))
+   and dm.withdrawn_at is null and not (case when dm.sender_id=a.account_id then dm.hidden_by_sender else dm.hidden_by_recipient end)
    and (q='' or strpos(lower(body),lower(q))>0)
    and (before_row.id is null or (created_at,id)<(before_row.created_at,before_row.id))
    order by created_at desc,id desc limit page_size+1
@@ -191,8 +195,21 @@ begin
  end if;
  mid:=(p_data->>'message_id')::uuid;
  if mid is null then return null;end if;
+ if p_action in ('center-delete-self','center-delete-all') then
+  select * into m from public.wm_direct_messages where id=mid and workspace_id=a.workspace_id and ((sender_id=a.account_id and recipient_id=peer) or (sender_id=peer and recipient_id=a.account_id)) for update;
+  if not found then return null;end if;
+  if p_action='center-delete-all' then
+   if m.sender_id<>a.account_id then return null;end if;
+   update public.wm_direct_messages set withdrawn_at=coalesce(withdrawn_at,clock_timestamp()) where id=mid;
+  elsif m.sender_id=a.account_id then
+   update public.wm_direct_messages set hidden_by_sender=true where id=mid;
+  else
+   update public.wm_direct_messages set hidden_by_recipient=true where id=mid;
+  end if;
+  return jsonb_build_object('deleted',true);
+ end if;
  if p_action='center-seen' then
-  update public.wm_direct_messages set read_at=coalesce(read_at,clock_timestamp()) where id=mid and workspace_id=a.workspace_id and sender_id=peer and recipient_id=a.account_id;
+  update public.wm_direct_messages set read_at=coalesce(read_at,clock_timestamp()) where id=mid and workspace_id=a.workspace_id and sender_id=peer and recipient_id=a.account_id and withdrawn_at is null and not hidden_by_recipient;
   if not found then return null;end if;return jsonb_build_object('seen',true);
  end if;
  if p_action='center-send' then
@@ -200,7 +217,7 @@ begin
   if p_data ? 'reply_to' then
    if jsonb_typeof(p_data->'reply_to') is distinct from 'string' or coalesce(p_data->>'reply_to','') !~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then return null;end if;
    reply_id:=(p_data->>'reply_to')::uuid;
-   if reply_id=mid or not exists(select 1 from public.wm_direct_messages parent where parent.id=reply_id and parent.workspace_id=a.workspace_id and ((parent.sender_id=a.account_id and parent.recipient_id=peer) or (parent.sender_id=peer and parent.recipient_id=a.account_id))) then return null;end if;
+   if reply_id=mid or not exists(select 1 from public.wm_direct_messages parent where parent.id=reply_id and parent.workspace_id=a.workspace_id and parent.withdrawn_at is null and not (case when parent.sender_id=a.account_id then parent.hidden_by_sender else parent.hidden_by_recipient end) and ((parent.sender_id=a.account_id and parent.recipient_id=peer) or (parent.sender_id=peer and parent.recipient_id=a.account_id))) then return null;end if;
   end if;
   select * into m from public.wm_direct_messages where id=mid;
   if found then
