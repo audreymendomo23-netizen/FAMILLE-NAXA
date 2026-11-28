@@ -20,6 +20,7 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Connexion par e-mail ou téléphone" -> if(locale=="en")"Sign in with email or phone" else "Naatnu iimeel walla telefoŋ"
  "Récupérer par e-mail" -> if(locale=="en")"Recover by email" else "Heɓtu e iimeel"
  "72 heures gratuites, sans paiement." -> if(locale=="en")"72 free hours, no payment." else "Waktu 72 meere, alaa yoɓugol."
+ "Conditions d’utilisation et confidentialité" -> if(locale=="en")"Terms and privacy" else "Sarɗiiji e suturo"
  "J’accepte les conditions d’utilisation et la politique de confidentialité" -> if(locale=="en")"I accept the terms and privacy policy" else "Mi jaɓii sarɗiiji e suturo"
  "Copiez le code ou le lien de vérification reçu par e-mail, sans ouvrir le lien." -> if(locale=="en")"Copy the code or verification link from your email without opening the link." else "Natto kod walla jokkol iimeel."
  "Accueil" -> if(locale=="en")"Home" else "Jaɓɓorgo"
