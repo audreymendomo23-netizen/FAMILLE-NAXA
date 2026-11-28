@@ -9,9 +9,9 @@ export function CompanyFeed({base,session,locale,initialKind="news"}){
  const [pollEnabled,PE]=useState(false),[options,OP]=useState(["",""]);
  const [favorites,F]=useState(false),[opened,O]=useState(null),[comments,C]=useState([]),[commentBody,CB]=useState("");
  const req=(name,payload)=>identityAction(base,session,"center-company-"+name,payload);
- async function load(k,token){const v=await req("list",{kind:k,favorites:k==="news"&&favorites});if(serial.current===token)D(v);}
+ async function load(k,token){PS(null);const v=await req("list",{kind:k,favorites:k==="news"&&favorites});if(serial.current===token)D(v);}
  async function work(fn){if(lock.current)return;lock.current=true;const token=++serial.current;W(true);E(false);try{await fn(token)}catch{if(serial.current===token){D(null);O(null);C([]);PS(null);MO(null);commentPending.current=null;E(true)}}finally{if(serial.current===token)W(false);lock.current=false}}
- useEffect(()=>{D(null);O(null);C([]);CB("");void work(t=>load(kind,t));return()=>{serial.current++;lock.current=false}},[kind,favorites,session.device_id]);
+ useEffect(()=>{D(null);O(null);C([]);CB("");PS(null);MO(null);void work(t=>load(kind,t));return()=>{serial.current++;lock.current=false}},[kind,favorites,session.device_id]);
  async function loadComments(id){const v=await req("comments",{id});C(v.items);O(id)}
  async function sendComment(id,t){const p=commentPending.current??{id,comment_id:crypto.randomUUID(),body:commentBody.trim()};commentPending.current=p;await req("comment",p);commentPending.current=null;CB("");await loadComments(id);await load(kind,t)}
  async function publish(t){const p=pending.current??{id:crypto.randomUUID(),kind,body:body.trim(),...(team.startsWith("agency:")?{agency_key:team.slice(7)}:team?{team_id:team}:{}),...(kind==="news"&&pollEnabled?{poll_options:options.map(x=>x.trim())}:{})};pending.current=p;await req("publish",p);pending.current=null;B("");T("");PE(false);OP(["",""]);await load(kind,t);}

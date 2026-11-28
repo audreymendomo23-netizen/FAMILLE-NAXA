@@ -19,10 +19,10 @@ import java.util.UUID
  var favorites by remember{mutableStateOf(false)};var opened by remember{mutableStateOf<String?>(null)};var comments by remember{mutableStateOf<org.json.JSONArray?>(null)};var commentBody by remember{mutableStateOf("")};var commentPending by remember{mutableStateOf<JSONObject?>(null)}
  val scope=rememberCoroutineScope()
  suspend fun req(action:String,p:JSONObject)=gateway.identity(session,"center-company-"+action,p)
- suspend fun load(){data=req("list",JSONObject().put("kind",kind).put("favorites",kind=="news"&&favorites))}
+ suspend fun load(){person=null;data=req("list",JSONObject().put("kind",kind).put("favorites",kind=="news"&&favorites))}
  suspend fun loadComments(id:String){comments=req("comments",JSONObject().put("id",id)).getJSONArray("items");opened=id}
  fun work(block:suspend ()->Unit){if(busy)return;busy=true;error=false;scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){data=null;opened=null;comments=null;person=null;mediaOpen=null;commentPending=null;error=true}finally{busy=false}}}
- LaunchedEffect(kind,favorites){data=null;opened=null;comments=null;commentBody="";work{load()}}
+ LaunchedEffect(kind,favorites){data=null;opened=null;comments=null;commentBody="";person=null;mediaOpen=null;work{load()}}
  Text(tr("Actualités","News"),style=MaterialTheme.typography.headlineMedium)
  Row(horizontalArrangement=Arrangement.spacedBy(12.dp)){if(kind=="news"){TextButton(enabled=!busy&&pending==null&&commentPending==null,onClick={body="";team="";pollEnabled=false;options=listOf("","");kind="announcement"}){Text(tr("Annonces","Announcements"))}}else{TextButton(enabled=!busy&&pending==null&&commentPending==null,onClick={body="";team="";pollEnabled=false;options=listOf("","");kind="news"}){Text(tr("Retour au fil","Back to feed"))};Text(tr("Annonces","Announcements"),style=MaterialTheme.typography.titleMedium)}}
  HorizontalDivider()

@@ -1074,6 +1074,15 @@ try{
   const hf=hp.getByRole("region",{name:"Actualités",exact:true});
   await hf.getByText("Actualité réelle Chromium",{exact:true}).waitFor();
   const hPost=hf.locator("article").filter({hasText:"Actualité réelle Chromium"});
+  await hPost.locator(".wm-v2-contact-name").first().click();
+  const newsProfile=hf.getByRole("region",{name:"Fiche professionnelle",exact:true});
+  await newsProfile.getByText("Responsable comptable",{exact:true}).waitFor();
+  // Navigating to announcements must close the previous source-scoped profile.
+  await hf.getByRole("button",{name:"Annonces",exact:true}).click();
+  await newsProfile.waitFor({state:"detached"});
+  await hf.getByRole("button",{name:"Retour au fil",exact:true}).click();
+  await hPost.waitFor();
+  pass("PASS V2 Chromium news author profile freshness and route isolation");
   await hPost.getByRole("button",{name:"J’aime",exact:true}).click();
   await hPost.getByRole("button",{name:"J’aime",exact:true,pressed:true}).waitFor();
   for(const label of ["Bravo","J’adore","Instructif","Soutien","Amusant"]){
@@ -1177,7 +1186,8 @@ try{
  await hp.getByLabel("Rechercher un contact",{exact:true}).fill("staff");await hp.getByRole("button",{name:"Rechercher",exact:true}).click();const staffContact=hp.locator(`button[data-member-id="${g.id}"]`);await staffContact.waitFor();assert.match(await staffContact.innerText(),/^Replay staff(?: · \d+ non lus)?$/);await staffContact.click();
  await hp.getByRole("heading",{name:"Replay staff",exact:true}).getByRole("button").click();
  const professionalDialog=hp.getByRole("dialog",{name:"Fiche professionnelle",exact:true});
- await professionalDialog.getByText("Comptable",{exact:true}).waitFor();
+ await professionalDialog.getByText("Responsable comptable",{exact:true}).waitFor();
+ assert.equal(await professionalDialog.getByText("Comptable",{exact:true}).count(),0);
  await professionalDialog.getByRole("button",{name:"Fermer",exact:true}).click();
  pass("PASS V2 Chromium chat professional profile");
  await hp.getByText("Synthetic private workspace message",{exact:true}).waitFor();
