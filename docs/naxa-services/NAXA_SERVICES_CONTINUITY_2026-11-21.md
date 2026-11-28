@@ -2003,3 +2003,7 @@ Le job PostgreSQL/RLS 141128987046 et la recette du pont 46193369402 passent sur
 ### 28 novembre 2026 — Pointage manager, contrôle de persistance
 
 Les listes avec libellés accessibles ont permis au Replay [46194070774](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194070774) d’atteindre l’écriture de la règle par rôle. Le navigateur attend désormais la réponse réelle du serveur après le clic, puis contrôle l’héritage de la règle avec les mêmes assertions métier. La campagne [46194855257](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855257) est lancée sur 10bb1313. Le gate 46193369403 a terminé 13/13 au SHA af913dbb et le pont support isolé 46194070784 a réussi sur 4b8c438a. La signature reste bloquée sur l’empreinte approuvée du certificat.
+
+### 28 novembre 2026 — Replay avancé de pointage confirmé
+
+Le Replay [46194855257](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855257) sur 10bb1313 a réussi avec GoTrue et Storage isolés et Chromium. Ce résultat valide le parcours manager par rôle/poste et le pointage sous capteurs simulés. Le certificat de release, le nettoyage sur cible et le pointage sur deux téléphones conservent leurs conditions de clôture. Le gate [46194855253](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855253) et la [matrice 43](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855321) suivent le même candidat.
