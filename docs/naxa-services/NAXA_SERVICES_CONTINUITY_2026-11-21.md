@@ -1,6 +1,6 @@
 # NAXA SERVICES — document de continuité dédié
 
-**Version :** 1.8  
+**Version :** 1.9  
 **Date de mise à jour :** 28 novembre 2026  
 **Dépôt :** `audreymendomo23-netizen/FAMILLE-NAXA`  
 **Branche de travail :** `work/naxa-services-completion-20261120`  
@@ -1982,3 +1982,12 @@ Candidat SQL v33 rollback par défaut : 9eb44755 puis c85dabbf. Politiques site 
 Recettes SQL f167e171/6dea69f8 : rôle + poste, absence de poste et poste étranger, changement concurrent de version, refus salarié/écriture directe, historique, chemin canonique d'un compte limité au poste, même auteur sur selfie en attente et refus expiré/étranger. CI a0d85598 : rollback avec fixture v15/v21 puis activation v33 uniquement dans base jetable ; 9292eabd : v17 et recette worker sur vrais octets JPEG synthétiques via API Storage isolée, préservation d'objet frais, désactivation et rejeu. Aucun appel de suppression à la cible hébergée. Dernier SHA applicatif/recettes 6dea69f8d48b38a59d2c282baeeba47ec002803d. Actions constatées queued : Gate 46185605914, Replay 46185605908, Android hébergé 46185605926, reboot/PWA 46185605928, critères 46185605900. Le conteneur local n'a ni PostgreSQL ni Deno ni accès DNS GitHub ; pas de résultat de compilation/SQL nouveau local revendiqué.
 
 Verdict : B1-05 candidat raccordé, recettes encore non terminales ; B1-06 nettoyage binaire isolé à qualifier puis planification/activation et vérification sur cible autorisée, aucune purge de données réelles ; B1-07 reste soumis à validation capteurs physiques et permissions sur deux appareils, ne pas convertir une simulation en preuve physique. Les preuves historiques restent valables pour leurs SHA uniquement. Pas de modification main, migration hébergée, déploiement manuel, secret ni nouvelle fonctionnalité hors pointage. Ne pas déclarer le vert intégral avant preuve exacte.
+
+
+### 23.8 — Clôture ciblée V1-A : correction du Replay et recettes indépendantes
+
+Audit de la campagne 46185605908 : échec au démarrage avant toute recette métier, « Unexpected local mail configuration ». Le CLI épinglé 2.122.1 utilise [local_smtp] (renommage depuis 2.108.0), absent des deux sections historiques reconnues. Correctif ad892a18 : prise en charge de la section actuelle, sans changer Auth/Storage/DB ni la qualification des preuves. Référence : https://supabase.com/docs/guides/local-development/cli/config . Le précédent candidat 6dea69f8 a réussi la compilation APK debug hébergé 46185605926 et le job hosted-pwa 46185605928 ; reboot émulateur non terminal au contrôle. Ne pas confondre APK compilé et capteurs qualifiés.
+
+0c07b01f : recette SQL B1-05 indépendante du CLI, PostgreSQL 17 jetable, shim Storage métadonnées explicitement non probant pour les octets, reprise des fixtures v15/v21/v33, contrôle du rollback puis recette candidats orphelins ; aucun changement de production. 2e2573de : recette réelle Chromium de configuration manager rôle/poste, vérification RPC de l'héritage et du maintien de la règle site, attente du rechargement après sélection du poste. Campagnes exactes 2e2573de : Gate 46186883443, Replay 46186883557, APK 46186883470, reboot/PWA 46186883449, qualification individuelle 46186883461 ; queued au contrôle. Aucune preuve terminale nouvelle revendiquée.
+
+Contrôle Supabase FAMILLE-NAXA en lecture seule : tables politiques, preuves, staging, bucket privé et purge RPC existants ; table des règles de portée, RPC effective et RPC candidats orphelins absents ; extension pg_cron présente mais zéro tâche de pointage planifiée/active. Seuls les projets FAMILLE-NAXA et NAXA sont disponibles ; pas de cible hébergée de qualification dédiée identifiée. Aucun DDL, aucune suppression, aucun déploiement ni activation cron. B1-05 reste candidat, B1-06 non activé sur cible, B1-07 capteurs physiques sur deux appareils non exécutés. L'autorisation de mise en production, la preuve matérielle et les résultats terminaux sont des préconditions de clôture non substituables. Aucun élargissement de V1-A.
