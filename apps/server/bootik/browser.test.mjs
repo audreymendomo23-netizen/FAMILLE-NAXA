@@ -181,6 +181,8 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  await page.getByLabel('Article panier',{exact:true}).selectOption(imported.id);await page.getByLabel('Quantité panier (unité de base)',{exact:true}).fill('1');await page.getByRole('button',{name:'Ajouter au panier caisse',exact:true}).click();
  await page.getByLabel('Espèces remises FCFA',{exact:true}).fill('1000');await page.getByRole('button',{name:'Valider le panier espèces',exact:true}).click();
  await page.getByText(/Vente caisse confirmée. Monnaie à rendre : 250 FCFA/).waitFor();assert.equal(Number((await one('select quantity_on_hand from bootik.bk_inventory_balances where id=$1',[b])).quantity_on_hand),cashBefore-1);
+ await page.getByRole('button',{name:'Exporter le reçu PDF',exact:true}).waitFor();
+ const receiptDownload=page.waitForEvent('download');await page.getByRole('button',{name:'Exporter le reçu PDF',exact:true}).click();assert.match((await receiptDownload).suggestedFilename(),/^BK-.*\.pdf$/);
  // Restore the imported lot with the same real stock receipt path, for the later transfer.
  await refresh();await search.fill('BROWSER-LOT');await page.getByLabel('Article',{exact:true}).selectOption(secondLot.id);
  await page.getByLabel('Quantité',{exact:true}).fill('1');await page.getByLabel('Type de mouvement',{exact:true}).selectOption('receipt');await page.getByLabel('Coût total rendu FCFA (facultatif)',{exact:true}).fill('100');await page.getByLabel('Motif / référence de stock',{exact:true}).fill('Réception suivante');

@@ -393,6 +393,22 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await cash('close',close)).body.result.variance_fcfa,-100);
  assert.equal((await cash('checkout',{...chk,request_id:randomUUID()})).status,400);
  assert.equal((await cash('open',{register_id:regId,opening_float_fcfa:0},foreign)).status,403);
+
+ // A noncash payment remains declared and excluded from physical cash, with a scoped customer and immutable receipt.
+ const mixedSession=randomUUID();assert.equal((await cash('open',{request_id:mixedSession,register_id:regId,opening_float_fcfa:100})).status,200);
+ const mixedCheckout={request_id:randomUUID(),session_id:mixedSession,lines:[{...lines[0],quantity:1}],tender_fcfa:100,customer_id:crmCustomer.id,payments:[{method:'cash',amount_fcfa:50},{method:'orange_money',amount_fcfa:200,reference:'OM-TEST-1'}]};
+ const mixedBefore=Number((await costBalance()).quantity_on_hand);
+ assert.equal((await cash('checkout',{...mixedCheckout,payments:[{method:'cash',amount_fcfa:50},{method:'orange_money',amount_fcfa:199,reference:'OM-TEST-1'}]})).status,400);
+ assert.equal(Number((await costBalance()).quantity_on_hand),mixedBefore);
+ assert.equal((await cash('checkout',{...mixedCheckout,customer_id:randomUUID()})).status,403);
+ const mixedSale=await cash('checkout',mixedCheckout);assert.equal(mixedSale.status,200);assert.equal(mixedSale.body.result.change_fcfa,50);
+ assert.equal(mixedSale.body.result.receipt.customer,'Client');assert.equal(mixedSale.body.result.receipt.payments[1].state,'declared_unverified');
+ assert.deepEqual((await cash('checkout',mixedCheckout)).body.result,mixedSale.body.result);
+ assert.equal((await cash('checkout',{...mixedCheckout,request_id:randomUUID()})).status,400);
+ assert.equal(Number((await costBalance()).quantity_on_hand),mixedBefore-1);
+ const mixedState=(await call('cash-state',{activity_id:v})).body.result.sessions.find(x=>x.id===mixedSession);assert.equal(mixedState.theoretical_fcfa,'150');
+ assert.equal((await cash('close',{session_id:mixedSession,counted_close_fcfa:150,reason:''})).body.result.variance_fcfa,0);
+
  // Delegation uses central-provisioned identities only, never creates auth.users from runtime.
  const staffId=randomUUID(),staffIdentifier='delegate-'+staffId,staffSalt=randomBytes(16).toString('hex');
  await one('insert into auth.users(id) values($1)',[staffId]);

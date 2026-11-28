@@ -379,8 +379,23 @@ create table bootik.bk_cash_sessions(
 );
 create unique index bk_register_single_open on bootik.bk_cash_sessions(register_id) where closed_at is null;
 create table bootik.bk_cash_checkouts(
- id uuid primary key,session_id uuid not null references bootik.bk_cash_sessions(id),actor uuid not null,total_fcfa bigint not null check(total_fcfa>=0),tender_fcfa bigint not null check(tender_fcfa>=total_fcfa),sale_groups jsonb not null,created_at timestamptz not null default clock_timestamp()
+ id uuid primary key,session_id uuid not null references bootik.bk_cash_sessions(id),actor uuid not null,total_fcfa bigint not null check(total_fcfa>=0),tender_fcfa bigint not null check(tender_fcfa>=0),sale_groups jsonb not null,created_at timestamptz not null default clock_timestamp()
 );
+-- Checkout allocation: manual declarations are not external provider confirmation.
+alter table bootik.bk_cash_checkouts add column cash_fcfa bigint not null default 0 check(cash_fcfa>=0),
+ add column noncash_fcfa bigint not null default 0 check(noncash_fcfa>=0),
+ add column customer_id uuid references bootik.bk_customers(id),
+ add column payment_parts jsonb not null default '[]'::jsonb,
+ add column receipt_snapshot jsonb not null default '{}'::jsonb,
+ add constraint bk_checkout_allocation check(cash_fcfa+noncash_fcfa=total_fcfa),
+ add constraint bk_checkout_tender_cash check(tender_fcfa>=cash_fcfa);
+-- Existing historical contract records were all cash; this is a draft, not a deployed migration.
+create table bootik.bk_cash_payment_references(
+ organization_id uuid not null,app_id uuid not null,method text not null check(method in ('orange_money','mtn_money','card','bank')),
+ reference text not null,checkout_id uuid not null references bootik.bk_cash_checkouts(id),amount_fcfa bigint not null check(amount_fcfa>0),
+ primary key(organization_id,app_id,method,reference)
+);
+alter table bootik.bk_cash_payment_references enable row level security;alter table bootik.bk_cash_payment_references force row level security;revoke all on bootik.bk_cash_payment_references from public,anon,authenticated;
 create table bootik.bk_cash_movements(
  id uuid primary key,session_id uuid not null references bootik.bk_cash_sessions(id),actor uuid not null,kind text not null check(kind in ('in','out','expense')),amount_fcfa bigint not null check(amount_fcfa>0),reason text not null,created_at timestamptz not null default clock_timestamp()
 );
@@ -390,7 +405,7 @@ create table bootik.bk_cash_operation_receipts(
 do $$ declare t text;begin foreach t in array array['bk_registers','bk_cash_sessions','bk_cash_checkouts','bk_cash_movements','bk_cash_operation_receipts'] loop execute format('alter table bootik.%I enable row level security',t);execute format('alter table bootik.%I force row level security',t);execute format('revoke all on bootik.%I from public,anon,authenticated',t);end loop;end $$;
 create function bootik.bk_cash_action(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_kind text,p_data jsonb)
 returns jsonb language plpgsql security invoker set search_path=pg_catalog,bootik as $$
-declare a uuid;rid uuid;sid uuid;req uuid;u text;reg bootik.bk_registers%rowtype;ses bootik.bk_cash_sessions%rowtype;old bootik.bk_cash_operation_receipts%rowtype;answer jsonb;line jsonb;groups jsonb:='[]'::jsonb;gid uuid;total numeric:=0;amt bigint;expected numeric;why text;category text;
+declare a uuid;rid uuid;sid uuid;req uuid;u text;reg bootik.bk_registers%rowtype;ses bootik.bk_cash_sessions%rowtype;old bootik.bk_cash_operation_receipts%rowtype;answer jsonb;line jsonb;groups jsonb:='[]'::jsonb;gid uuid;total numeric:=0;amt bigint;expected numeric;why text;category text;cid uuid;cname text;parts jsonb:='[]'::jsonb;part jsonb;method text;ref text;part_amt bigint;seen_methods text[]:=array[]::text[];cash_amt bigint:=0;noncash_amt numeric:=0;receipt_lines jsonb:='[]'::jsonb;receipt jsonb;line_total numeric;item_name text;site_name text;receipt_at timestamptz;
 begin
  if p_kind not in ('register','open','checkout','movement','close') or jsonb_typeof(p_data) is distinct from 'object' then raise exception 'BOOTIK_CASH_INVALID';end if;
  perform bootik.bk_assert_scope(p_org,p_app,p_actor,p_site,p_kind in ('register','movement','close'));
@@ -433,17 +448,51 @@ begin
    if (select count(distinct x.value->>'item_id') from jsonb_array_elements(p_data->'lines') x)<>jsonb_array_length(p_data->'lines') then raise exception 'BOOTIK_CASH_DUPLICATE_ITEM';end if;
    amt:=(p_data->>'tender_fcfa')::bigint;
    if amt is null or amt<0 or amt>9007199254740991 then raise exception 'BOOTIK_CASH_INVALID';end if;
+   if p_data->>'customer_id' is not null then
+    cid:=(p_data->>'customer_id')::uuid;
+    select display_name into cname from bootik.bk_customers where id=cid and organization_id=p_org and app_id=p_app and activity_id=a and status='active';
+    if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+   end if;
+   if p_data ? 'payments' then
+    if jsonb_typeof(p_data->'payments') is distinct from 'array' or jsonb_array_length(p_data->'payments') not between 1 and 5 then raise exception 'BOOTIK_PAYMENT_INVALID';end if;
+    for part in select value from jsonb_array_elements(p_data->'payments') loop
+     method:=part->>'method';ref:=upper(btrim(coalesce(part->>'reference','')));
+     if method is null or method not in ('cash','orange_money','mtn_money','card','bank') or method=any(seen_methods) or coalesce(part->>'amount_fcfa','') !~ '^[0-9]{1,16}$' then raise exception 'BOOTIK_PAYMENT_INVALID';end if;
+     part_amt:=(part->>'amount_fcfa')::bigint;
+     if part_amt not between 1 and 9007199254740991 then raise exception 'BOOTIK_PAYMENT_INVALID';end if;
+     seen_methods:=array_append(seen_methods,method);
+     if method='cash' then
+      if ref<>'' then raise exception 'BOOTIK_PAYMENT_INVALID';end if;cash_amt:=part_amt;
+     else
+      if ref !~ '^[A-Z0-9][A-Z0-9._/-]{2,79}$' then raise exception 'BOOTIK_PAYMENT_REFERENCE_REQUIRED';end if;noncash_amt:=noncash_amt+part_amt;
+     end if;
+     parts:=parts||jsonb_build_array(jsonb_build_object('method',method,'amount_fcfa',part_amt,'reference',nullif(ref,''),'state',case when method='cash' then 'cash_recorded' else 'declared_unverified' end));
+    end loop;
+    if amt<cash_amt or (cash_amt=0 and amt<>0) then raise exception 'BOOTIK_CASH_TENDER_INSUFFICIENT';end if;
+   end if;
    for line in select x.value from jsonb_array_elements(p_data->'lines') x order by (x.value->>'item_id')::uuid loop
     if not exists(select 1 from bootik.bk_catalog_items i where i.id=(line->>'item_id')::uuid and i.organization_id=p_org and i.app_id=p_app and i.activity_id=a) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
     gid:=bootik.bk_sell_item(p_org,p_app,p_actor,p_site,(line->>'item_id')::uuid,gen_random_uuid(),line->>'unit_code',(line->>'quantity')::numeric,(line->>'unit_price_fcfa')::bigint,sid);
-    select total+g.quantity*g.base_factor*g.base_price into total from bootik.bk_item_sale_groups g where g.id=gid;
+    select g.quantity*g.base_factor*g.base_price,c.display_name into line_total,item_name from bootik.bk_item_sale_groups g join bootik.bk_catalog_items c on c.id=g.item_id where g.id=gid;
+    total:=total+line_total;
+    receipt_lines:=receipt_lines||jsonb_build_array(jsonb_build_object('item',item_name,'quantity',line->>'quantity','unit',line->>'unit_code','amount_fcfa',line_total::text));
     groups:=groups||jsonb_build_array(gid);
    end loop;
-   if total is null or total<>round(total) or total>amt then raise exception 'BOOTIK_CASH_TENDER_INSUFFICIENT';end if;
-   insert into bootik.bk_cash_checkouts(id,session_id,actor,total_fcfa,tender_fcfa,sale_groups) values(req,sid,p_actor,total::bigint,amt,groups);
-   answer:=jsonb_build_object('checkout_id',req,'total_fcfa',total::bigint,'change_fcfa',amt-total::bigint);
+   if total is null or total<>round(total) or total<0 or total>9007199254740991 then raise exception 'BOOTIK_CASH_INVALID';end if;
+   if not(p_data ? 'payments') then
+    if total>amt then raise exception 'BOOTIK_CASH_TENDER_INSUFFICIENT';end if;
+    cash_amt:=total::bigint;parts:=jsonb_build_array(jsonb_build_object('method','cash','amount_fcfa',cash_amt,'reference',null,'state','cash_recorded'));
+   elsif cash_amt+noncash_amt<>total then raise exception 'BOOTIK_PAYMENT_TOTAL_MISMATCH';end if;
+   select display_name into site_name from bootik.bk_locations where id=p_site and organization_id=p_org and app_id=p_app;
+   receipt_at:=clock_timestamp();
+   receipt:=jsonb_build_object('number','BK-'||upper(req::text),'issued_at',receipt_at,'site',site_name,'customer',coalesce(cname,'Comptoir'),'lines',receipt_lines,'payments',parts,'total_fcfa',total::bigint,'tender_fcfa',amt,'change_fcfa',amt-cash_amt);
+   insert into bootik.bk_cash_checkouts(id,session_id,actor,total_fcfa,tender_fcfa,sale_groups,cash_fcfa,noncash_fcfa,customer_id,payment_parts,receipt_snapshot) values(req,sid,p_actor,total::bigint,amt,groups,cash_amt,noncash_amt::bigint,cid,parts,receipt);
+   for part in select value from jsonb_array_elements(parts) loop
+    if part->>'method'<>'cash' then insert into bootik.bk_cash_payment_references(organization_id,app_id,method,reference,checkout_id,amount_fcfa) values(p_org,p_app,part->>'method',part->>'reference',req,(part->>'amount_fcfa')::bigint);end if;
+   end loop;
+   answer:=jsonb_build_object('checkout_id',req,'total_fcfa',total::bigint,'change_fcfa',amt-cash_amt,'receipt',receipt);
   else
-   expected:=ses.opening_float_fcfa+(select coalesce(sum(total_fcfa),0) from bootik.bk_cash_checkouts where session_id=sid)+(select coalesce(sum(case when kind='in' then amount_fcfa else -amount_fcfa end),0) from bootik.bk_cash_movements where session_id=sid);
+   expected:=ses.opening_float_fcfa+(select coalesce(sum(cash_fcfa),0) from bootik.bk_cash_checkouts where session_id=sid)+(select coalesce(sum(case when kind='in' then amount_fcfa else -amount_fcfa end),0) from bootik.bk_cash_movements where session_id=sid);
    if expected<0 or expected>9007199254740991 then raise exception 'BOOTIK_CASH_INVALID_BALANCE';end if;
    why:=btrim(coalesce(p_data->>'reason',''));
    if p_kind='movement' then
@@ -626,7 +675,7 @@ begin
   if exists(select 1 from bootik.bk_cash_operation_receipts where id=req and organization_id=p_org and app_id=p_app) then return null;end if;
   if p_kind='cash-close' then
    counted:=(p_data->>'counted_close_fcfa')::bigint;
-   select s.opening_float_fcfa+(select coalesce(sum(total_fcfa),0) from bootik.bk_cash_checkouts where session_id=sid)+(select coalesce(sum(case when kind='in' then amount_fcfa else -amount_fcfa end),0) from bootik.bk_cash_movements where session_id=sid) into expected from bootik.bk_cash_sessions s where s.id=sid and s.closed_at is null;
+   select s.opening_float_fcfa+(select coalesce(sum(cash_fcfa),0) from bootik.bk_cash_checkouts where session_id=sid)+(select coalesce(sum(case when kind='in' then amount_fcfa else -amount_fcfa end),0) from bootik.bk_cash_movements where session_id=sid) into expected from bootik.bk_cash_sessions s where s.id=sid and s.closed_at is null;
    if not found or counted is null or counted<0 or counted>9007199254740991 or expected<0 or expected>9007199254740991 or (counted<>expected and length(btrim(coalesce(p_data->>'reason',''))) not between 3 and 500) then raise exception 'BOOTIK_CASH_INVALID';end if;
    amt:=abs(counted-expected)::bigint;
    if amt=0 and not exists(select 1 from bootik.bk_approval_requests where id=req) then return null;end if;

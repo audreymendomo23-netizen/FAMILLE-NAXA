@@ -36,7 +36,7 @@ internal object BootikReportExport {
         }
     }
     // Adapted from the NAXA SERVICES PdfDocument engine: BOOTIK report rows, paginated and wrapped.
-    fun writePdf(out:OutputStream,rows:List<List<Any?>>){
+    fun writePdf(out:OutputStream,rows:List<List<Any?>>,title:String="BOOTIK — rapport indicatif",footer:String="hors clôture comptable"){
         require(rows.isNotEmpty()&&rows.size<=10000)
         val document=PdfDocument()
         try {
@@ -50,9 +50,9 @@ internal object BootikReportExport {
             lines.chunked(42).forEachIndexed{index,chunk->
                 val page=document.startPage(PdfDocument.PageInfo.Builder(595,842,index+1).create())
                 val canvas=page.canvas
-                canvas.drawText("BOOTIK — rapport indicatif",35f,40f,paint)
+                canvas.drawText(title,35f,40f,paint)
                 chunk.forEachIndexed{i,line->canvas.drawText(line,35f,65f+i*17f,paint)}
-                canvas.drawText("Page "+(index+1)+" — hors clôture comptable",35f,810f,paint)
+                canvas.drawText("Page "+(index+1)+" — "+footer,35f,810f,paint)
                 document.finishPage(page)
             }
             document.writeTo(out)
