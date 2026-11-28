@@ -113,7 +113,7 @@ jobs:
           p = pathlib.Path("supabase/config.toml")
           raw = p.read_text()
           parsed = tomllib.loads(raw)
-          sections = [name for name in ("inbucket", "mailpit") if name in parsed]
+          sections = [name for name in ("local_smtp", "inbucket", "mailpit") if name in parsed]
           if len(sections) != 1 or "port" not in parsed[sections[0]]:
               raise SystemExit("Unexpected local mail configuration")
           with socket.socket() as sock:
