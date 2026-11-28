@@ -474,3 +474,7 @@ Dernier run terminal 46082286540 (46723ab) : 19/24 jobs verts, 3 replays timeout
 ### 28 novembre 2026 — Relance FCM Android réel
 
 Dernier run 46030015007 : Chromium SUCCESS, Android en échec à l’enregistrement de jeton. Diagnostic limité aux causes reconnues sans données sensibles et une nouvelle tentative uniquement sur SERVICE_NOT_AVAILABLE. Le contrôle final exige toujours la réception de la notification réelle par le service Android. Les modifications de cette recette font désormais partie du déclencheur du workflow. La campagne consolidée 46126934180 du candidat intégré 93f269e7 a terminé avec 27 succès et un job conditionnel ignoré.
+
+### 28 novembre 2026 — Résultat FCM réel du candidat 4d7df1cb
+
+Le run 46193371668 est terminal. Chromium obtient HTTP 403 auprès du service d’envoi de qualification, dont la politique exige une autorisation temporaire au SHA et au canal. Android s’arrête à l’obtention du jeton avec ExecutionException sans cause classée par le diagnostic. Aucune réception Android ou Web n’est acquise sur ce SHA. Les preuves Chromium de 8fec991a restent propres à cette révision. Le service de qualification et son autorisation hébergée ne sont pas modifiés.
