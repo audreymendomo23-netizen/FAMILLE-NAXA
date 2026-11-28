@@ -898,6 +898,30 @@ jobs:
                 for(let i=0;i<30;i++){if(await gpsRule.isChecked().catch(()=>false)&&await selfieRule.isChecked().catch(()=>false)&&await selfieRule.isEnabled().catch(()=>false))break;await pause(200);}
                 assert.ok(await group.getByRole('checkbox',{name:'GPS'}).isChecked());
                 assert.ok(await group.getByRole('checkbox',{name:'Selfie'}).isChecked());
+                proofCheckpoint='configure role and workstation inheritance through actual browser';
+                const scopePicker=page.getByLabel('Portée de la règle',{exact:true});
+                await scopePicker.selectOption('role');
+                await page.getByLabel('Choisir le rôle',{exact:true}).selectOption(auth.account.role_code);
+                const breakGroup=page.getByRole('group',{name:'Début de pause',exact:true});
+                const roleSaved=page.waitForResponse(r=>new URL(r.url()).pathname==='/rest/v1/rpc/ns_set_attendance_scope_rule'&&r.request().method()==='POST');
+                await breakGroup.getByRole('checkbox',{name:'Selfie'}).check();
+                assert.equal((await roleSaved).status(),200);
+                await breakGroup.getByRole('checkbox',{name:'Selfie'}).waitFor();
+                for(let i=0;i<30;i++){if(await breakGroup.getByRole('checkbox',{name:'Selfie'}).isChecked().catch(()=>false)&&await scopePicker.isEnabled().catch(()=>false))break;await pause(200);}
+                await scopePicker.selectOption('post');
+                await page.getByRole('button',{name:'Charger les postes',exact:true}).click();
+                const rulePostPicker=page.getByLabel('Choisir le poste',{exact:true});
+                await rulePostPicker.locator('option[value="'+post.id+'"]').waitFor({state:'attached'});
+                await rulePostPicker.selectOption(post.id);
+                const postSaved=page.waitForResponse(r=>new URL(r.url()).pathname==='/rest/v1/rpc/ns_set_attendance_scope_rule'&&r.request().method()==='POST');
+                await breakGroup.getByRole('checkbox',{name:'GPS'}).check();
+                assert.equal((await postSaved).status(),200);
+                const effective=await success(base+'/rest/v1/rpc/ns_attendance_effective_rules',{p_org:proof.org.id,p_site:proof.site.id,p_post:post.id},auth.access_token,anon);
+                assert.ok(effective.some(x=>x.event_type==='staff_break_start'&&x.require_gps&&x.require_selfie&&x.revision>=2));
+                await scopePicker.selectOption('site');
+                assert.equal(await breakGroup.getByRole('checkbox',{name:'GPS'}).isChecked(),false);
+                assert.equal(await breakGroup.getByRole('checkbox',{name:'Selfie'}).isChecked(),false);
+                pass('advanced attendance policy: real manager browser role and workstation rules combine without weakening site baseline');
                 proofCheckpoint='open proof panel';await page.getByRole('button',{name:'Pointer mon arrivée',exact:true}).click();
                 const capture=page.getByRole('region',{name:'Prise de service',exact:true});
                 assert.equal(await capture.locator('input[type=file]').count(),0);
@@ -913,7 +937,7 @@ jobs:
                 const postPicker=capture.getByRole('combobox',{name:'Emplacement du pointage',exact:true});
                 await postPicker.waitFor();await postPicker.locator('option[value="'+post.id+'"]').waitFor({state:'attached'});
                 proofCheckpoint='select workstation and invalidate old capture';
-                await postPicker.selectOption(post.id);assert.equal(await postPicker.inputValue(),post.id);
+                await postPicker.selectOption(post.id);await postPicker.waitFor();assert.equal(await postPicker.inputValue(),post.id);
                 await capture.getByRole('button',{name:'Obtenir ma position',exact:true}).waitFor();
                 assert.equal(await capture.getByRole('button',{name:'Confirmer mon pointage'}).isDisabled(),true);
                 await capture.getByRole('button',{name:'Obtenir ma position'}).click();await capture.getByRole('button',{name:/Position obtenue/}).waitFor();
