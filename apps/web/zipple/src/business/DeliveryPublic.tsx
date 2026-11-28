@@ -3,10 +3,36 @@ import {businessRequest} from "./client";
 import {OrderChoices,choicesValid,choiceDelta,serializeChoices} from "./OrderChoices";
 export function DeliveryPublic({base,qr}:{base:string;qr:string}){
  const [en,E]=useState(false),[token,T]=useState(""),[menu,M]=useState<any>(null),[cart,C]=useState<Record<string,number>>({}),[choices,CH]=useState<Record<string,Record<string,string>>>({}),[lat,LA]=useState(""),[lng,LN]=useState(""),[accuracy,AC]=useState<number|null>(null),[method,ME]=useState("manual"),[consent,CO]=useState(false),[busy,B]=useState(false),[message,MSG]=useState(""),[order,O]=useState<any>(null);
- const pending=useRef<any>(null),active=useRef(false),t=(fr:string,eng:string)=>en?eng:fr;
- async function run(fn:()=>Promise<void>){if(active.current)return;active.current=true;B(true);MSG("");try{await fn()}catch(e){MSG(e instanceof Error?e.message:t("Opération non confirmée","Operation unconfirmed"))}finally{active.current=false;B(false)}}
+ const pending=useRef<any>(null),active=useRef(false),refreshRevision=useRef(0);
+ const t=(fr:string,eng:string)=>en?eng:fr;
+ async function run(fn:()=>Promise<void>){
+  if(active.current)return;
+  active.current=true;
+  refreshRevision.current++;
+  B(true);
+  MSG("");
+  try{await fn()}catch(e){MSG(e instanceof Error?e.message:t("Opération non confirmée","Operation unconfirmed"))}
+  finally{active.current=false;B(false)}
+ }
  const call=async(a:string,b:Record<string,unknown>)=>businessRequest(base,a,{...b,delivery:true},token,true);
- useEffect(()=>{if(!token||!order?.id)return;let live=true;const refresh=async()=>{if(active.current)return;try{const r=await call("guest_order_read",{order_id:order.id});if(live)O(r.data)}catch{}};const timer=setInterval(refresh,5000);return()=>{live=false;clearInterval(timer)}},[token,order?.id]);
+ useEffect(()=>{
+  const orderId=order?.id;
+  if(!token||!orderId)return;
+  let live=true,polling=false;
+  const refresh=async()=>{
+   if(active.current||polling)return;
+   polling=true;
+   const revision=refreshRevision.current;
+   try{
+    const r=await businessRequest(base,"guest_order_read",{order_id:orderId,delivery:true},token,true);
+    if(live&&revision===refreshRevision.current&&r.data?.id===orderId)O(r.data);
+   }catch{
+    // Keep the last confirmed state visible on a background refresh failure.
+   }finally{polling=false}
+  };
+  const timer=setInterval(refresh,5000);
+  return()=>{live=false;clearInterval(timer)};
+ },[base,token,order?.id]);
  const items:any[]=menu?.menu??[],selected=items.filter(x=>cart[x.id]>0),total=selected.reduce((n,x)=>n+(x.price_xaf+choiceDelta(x.groups??[],choices[x.id]))*cart[x.id],0);
  const valid=selected.length>0&&selected.every(x=>x.available&&choicesValid(x.groups??[],choices[x.id]))&&lat.trim()!==""&&lng.trim()!==""&&Number.isFinite(Number(lat))&&Number.isFinite(Number(lng))&&Math.abs(Number(lat))<=90&&Math.abs(Number(lng))<=180&&(method==="manual"||accuracy!==null&&accuracy<=100)&&consent&&Number.isSafeInteger(total)&&total>0;
  function gps(){if(!navigator.geolocation){MSG(t("GPS indisponible, saisissez les coordonnées.","GPS unavailable; enter coordinates."));return}navigator.geolocation.getCurrentPosition(p=>{LA(String(p.coords.latitude));LN(String(p.coords.longitude));AC(p.coords.accuracy);ME("gps");CO(false)},()=>{ME("manual");AC(null);MSG(t("GPS refusé ou indisponible, saisissez les coordonnées.","GPS denied or unavailable; enter coordinates."))},{enableHighAccuracy:true,maximumAge:0,timeout:12000})}
