@@ -44,6 +44,7 @@ jobs:
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f supabase/drafts/bootik_finance.sql
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f supabase/drafts/bootik_management.sql
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f supabase/drafts/bootik_people.sql
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f supabase/drafts/bootik_credit.sql
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/isolation.sql
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/operations.sql
       - name: Real PostgreSQL API service recipe

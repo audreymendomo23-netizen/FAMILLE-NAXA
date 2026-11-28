@@ -415,6 +415,33 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  const mixedState=(await call('cash-state',{activity_id:v})).body.result.sessions.find(x=>x.id===mixedSession);assert.equal(mixedState.theoretical_fcfa,'150');
  assert.equal((await cash('close',{session_id:mixedSession,counted_close_fcfa:150,reason:''})).body.result.variance_fcfa,0);
 
+
+ // Credit with explicit site/customer ceiling; no cash recognition; existing journal allocation only.
+ const creditSession=randomUUID();assert.equal((await cash('open',{request_id:creditSession,register_id:regId,opening_float_fcfa:0})).status,200);
+ const creditSale={request_id:randomUUID(),session_id:creditSession,lines:[{...lines[0],quantity:1}],tender_fcfa:0,customer_id:crmCustomer.id,credit_due_date:today,payments:[{method:'credit',amount_fcfa:250}]};
+ const creditBefore=Number((await costBalance()).quantity_on_hand);
+ assert.equal((await cash('checkout',creditSale)).status,400);assert.equal(Number((await costBalance()).quantity_on_hand),creditBefore);
+ const creditLimit={activity_id:v,request_id:randomUUID(),kind:'limit',customer_id:crmCustomer.id,limit_fcfa:'300',reason:'Plafond test'};
+ assert.equal((await call('credit-action',creditLimit)).status,403);
+ await one("update bootik.bk_members set role='promoteur' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
+ assert.equal((await call('credit-action',creditLimit)).status,200);assert.equal((await call('credit-action',creditLimit)).body.result.event_id,creditLimit.request_id);
+ const creditAcc=randomUUID();assert.equal((await call('finance-account-create',{activity_id:v,request_id:creditAcc,code:'TEST-CREDIT',label:'Créances test',category:'receivable'})).status,200);
+ const creditReceipt=await cash('checkout',creditSale);assert.equal(creditReceipt.status,200);assert.equal(creditReceipt.body.result.receipt.payments[0].state,'credit_outstanding');
+ assert.deepEqual((await cash('checkout',creditSale)).body.result,creditReceipt.body.result);
+ assert.equal((await cash('checkout',{...creditSale,request_id:randomUUID()})).status,400);
+ assert.equal(Number((await costBalance()).quantity_on_hand),creditBefore-1);
+ assert.equal((await call('cash-state',{activity_id:v})).body.result.sessions.find(x=>x.id===creditSession).theoretical_fcfa,'0');
+ assert.equal((await call('credit-state',{activity_id:v})).body.result.total_outstanding_fcfa,'250');
+ assert.equal((await call('credit-action',{...creditLimit,request_id:randomUUID(),limit_fcfa:'100'})).status,400);
+ const creditPay=randomUUID();assert.equal((await call('finance-post',{...fPost,request_id:creditPay,label:'Règlement crédit test',lines:[{account_id:fa1,debit_fcfa:'100',credit_fcfa:'0'},{account_id:creditAcc,debit_fcfa:'0',credit_fcfa:'100'}]})).status,200);
+ const creditSettle={activity_id:v,request_id:randomUUID(),kind:'settle',checkout_id:creditSale.request_id,entry_id:creditPay};
+ assert.equal((await call('credit-action',creditSettle)).status,200);assert.equal((await call('credit-action',creditSettle)).status,200);
+ assert.equal((await call('credit-action',{...creditSettle,request_id:randomUUID()})).status,400);
+ const creditState=(await call('credit-state',{activity_id:v})).body.result;assert.equal(creditState.total_outstanding_fcfa,'150');assert.equal(creditState.aging.not_due,'150');
+ assert.equal((await call('credit-state',{activity_id:dist})).body.result.total_outstanding_fcfa,'0');
+ assert.equal((await cash('close',{session_id:creditSession,counted_close_fcfa:0,reason:''})).status,200);
+ await one("update bootik.bk_members set role='manager' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
+
  // Delegation uses central-provisioned identities only, never creates auth.users from runtime.
  const staffId=randomUUID(),staffIdentifier='delegate-'+staffId,staffSalt=randomBytes(16).toString('hex');
  await one('insert into auth.users(id) values($1)',[staffId]);

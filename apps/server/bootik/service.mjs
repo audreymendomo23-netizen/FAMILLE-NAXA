@@ -130,7 +130,7 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
   const scope=[s.organization_id,s.app_id,s.user_id,site];
   await query('select bootik.bk_assert_scope($1,$2,$3,$4)',scope);
   if(!['security-state','admin-action','security-audit','recovery-list','recovery-complete','member-request','member-requests','notification-list','notification-read','notification-preference'].includes(action))await query('select bootik.bk_bind_device_site($1,$2,$3,$4,$5)',[...scope,s.device_session_id]);
-  const permissionAction=['attendance-record','attendance-state'].includes(action)?'activities':['crm-profile-save','crm-profiles'].includes(action)?'partners':['business-overview','finance-state','finance-account-create','finance-post','objective-state','objective-create','charge-state','charge-action'].includes(action)?'dashboard':['followup-list','followup-action'].includes(action)?'partners':action==='purchase-group-create'?'purchase-create':action==='purchase-group-list'?'purchases':action;
+  const permissionAction=['attendance-record','attendance-state'].includes(action)?'activities':['crm-profile-save','crm-profiles'].includes(action)?'partners':['business-overview','finance-state','finance-account-create','finance-post','objective-state','objective-create','charge-state','charge-action','credit-state','credit-action'].includes(action)?'dashboard':['followup-list','followup-action'].includes(action)?'partners':action==='purchase-group-create'?'purchase-create':action==='purchase-group-list'?'purchases':action;
   const permission=await first('select bootik.bk_permits_operation($1,$2,$3,$4,$5::jsonb) as allowed',[s.organization_id,s.app_id,s.user_id,permissionAction,JSON.stringify(p)]);if(!permission?.allowed)return reject(403);
   const resource=await first('select bootik.bk_resource_gate($1,$2,$3,$4,$5,$6::jsonb) as allowed',[...scope,permissionAction,JSON.stringify(p)]);if(!resource?.allowed){if(['sync-sale','sync-item-sale','sync-stock'].includes(action)&&validId(p.idempotency_key))return {status:200,body:{app_id:'BOOTIK',organization_id:s.organization_id,member_id:s.user_id,site_id:site,action,event_id:p.idempotency_key,state:'rejected',result:{reason:'BOOTIK_SCOPE_DENIED'}}};return reject(403)}
   let result;
@@ -160,6 +160,15 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
    if(!fields.length||fields.some(k=>typeof p[k]!=='string'||p[k].length>500))return reject();
    const data=Object.fromEntries(fields.map(k=>[k,p[k]]));
    result=await first('select bootik.'+fn+'($1,$2,$3,$4,$5,$6,$7::jsonb) as event_id',[...scope,p.activity_id,p.request_id,JSON.stringify(data)]);
+  }
+  else if(action==='credit-state'&&validId(p.activity_id)){
+   result=(await first('select bootik.bk_credit_state($1,$2,$3,$4,$5) as data',[...scope,p.activity_id])).data;
+  }
+  else if(action==='credit-action'&&validId(p.activity_id)&&validId(p.request_id)&&['limit','settle'].includes(p.kind)){
+   const data=p.kind==='limit'?{kind:p.kind,customer_id:p.customer_id,limit_fcfa:p.limit_fcfa,reason:clean(p.reason,500,true)}:{kind:p.kind,checkout_id:p.checkout_id,entry_id:p.entry_id};
+   if(p.kind==='limit'&&(!validId(p.customer_id)||typeof p.limit_fcfa!=='string'||!/^\d{1,16}$/.test(p.limit_fcfa)))return reject();
+   if(p.kind==='settle'&&(!validId(p.checkout_id)||!validId(p.entry_id)))return reject();
+   result=await first('select bootik.bk_credit_action($1,$2,$3,$4,$5,$6,$7::jsonb) as event_id',[...scope,p.activity_id,p.request_id,JSON.stringify(data)]);
   }
   else if(action==='finance-state'&&validId(p.activity_id)&&[30,90,365].includes(p.days)&&Array.isArray(p.sites)&&p.sites.length>=1&&p.sites.length<=50&&p.sites.every(validId)){
    result=(await first('select bootik.bk_finance_state($1,$2,$3,$4,$5,$6::uuid[],$7) as data',[...scope,p.activity_id,p.sites,p.days])).data;
@@ -339,7 +348,8 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
   }
   else if(action==='cash-action'&&validId(p.activity_id)&&validId(p.request_id)&&['register','open','checkout','movement','close'].includes(p.kind)){
    if(p.kind==='checkout'&&(!Array.isArray(p.lines)||p.lines.length<1||p.lines.length>20||!validId(p.session_id)||!Number.isSafeInteger(p.tender_fcfa)||!p.lines.every(x=>x&&validId(x.item_id)&&typeof x.unit_code==='string'&&Number.isSafeInteger(x.unit_price_fcfa)&&x.unit_price_fcfa>=0&&typeof x.quantity==='number'&&Number.isFinite(x.quantity)&&x.quantity>0)))return reject();
-   if(p.kind==='checkout'&&((p.customer_id!=null&&!validId(p.customer_id))||(p.payments!==undefined&&(!Array.isArray(p.payments)||p.payments.length<1||p.payments.length>5||!p.payments.every(x=>x&&['cash','orange_money','mtn_money','card','bank'].includes(x.method)&&Number.isSafeInteger(x.amount_fcfa)&&x.amount_fcfa>0&&(x.reference==null||typeof x.reference==='string'&&x.reference.length<=80))))))return reject();
+   if(p.kind==='checkout'&&((p.customer_id!=null&&!validId(p.customer_id))||(p.payments!==undefined&&(!Array.isArray(p.payments)||p.payments.length<1||p.payments.length>6||!p.payments.every(x=>x&&['cash','orange_money','mtn_money','card','bank','credit'].includes(x.method)&&Number.isSafeInteger(x.amount_fcfa)&&x.amount_fcfa>0&&(x.reference==null||typeof x.reference==='string'&&x.reference.length<=80))))))return reject();
+   if(p.kind==='checkout'&&p.payments?.some(x=>x.method==='credit')&&(!validId(p.customer_id)||typeof p.credit_due_date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(p.credit_due_date)))return reject();
    if(p.kind==='open'&&(!validId(p.register_id)||!Number.isSafeInteger(p.opening_float_fcfa)))return reject();
    if(p.kind==='movement'&&(!validId(p.session_id)||!Number.isSafeInteger(p.amount_fcfa)))return reject();
    if(p.kind==='close'&&(!validId(p.session_id)||!Number.isSafeInteger(p.counted_close_fcfa)))return reject();

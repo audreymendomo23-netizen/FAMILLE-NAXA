@@ -16,7 +16,7 @@ import java.util.UUID
  var acts by remember{mutableStateOf<List<JSONObject>>(emptyList())};var act by remember{mutableStateOf("")};var registers by remember{mutableStateOf<List<JSONObject>>(emptyList())};var sessions by remember{mutableStateOf<List<JSONObject>>(emptyList())};var items by remember{mutableStateOf<List<JSONObject>>(emptyList())}
  var reg by remember{mutableStateOf("")};var sid by remember{mutableStateOf("")};var code by remember{mutableStateOf("")};var name by remember{mutableStateOf("")};var opening by remember{mutableStateOf("0")};var query by remember{mutableStateOf("")};var item by remember{mutableStateOf("")};var qty by remember{mutableStateOf("1")};var basket by remember{mutableStateOf<List<JSONObject>>(emptyList())}
  var tender by remember{mutableStateOf("")};var movement by remember{mutableStateOf("expense")};var amount by remember{mutableStateOf("")};var reason by remember{mutableStateOf("")};var counted by remember{mutableStateOf("")};var busy by remember{mutableStateOf(false)};var message by remember{mutableStateOf("")}
- var customers by remember{mutableStateOf<List<JSONObject>>(emptyList())};var customer by remember{mutableStateOf("")};var mode by remember{mutableStateOf("cash")};var cashPart by remember{mutableStateOf("0")};var otherPart by remember{mutableStateOf("")};var other by remember{mutableStateOf("orange_money")};var reference by remember{mutableStateOf("")};var receipt by remember{mutableStateOf<JSONObject?>(null)}
+ var customers by remember{mutableStateOf<List<JSONObject>>(emptyList())};var customer by remember{mutableStateOf("")};var mode by remember{mutableStateOf("cash")};var cashPart by remember{mutableStateOf("0")};var otherPart by remember{mutableStateOf("")};var other by remember{mutableStateOf("orange_money")};var reference by remember{mutableStateOf("")};var receipt by remember{mutableStateOf<JSONObject?>(null)};var creditDue by remember{mutableStateOf("")}
  val context=LocalContext.current
  val pending=remember{mutableMapOf<String,Pair<String,String>>()}
  fun rows(a:JSONArray)=(0 until a.length()).map{a.getJSONObject(it)}
@@ -43,24 +43,28 @@ import java.util.UUID
  Text("Montant panier : $total FCFA")
  Text("Client de la vente");Row{RadioButton(customer=="",{customer=""},enabled=!busy);Text("Comptoir")}
  customers.forEach{x->Row{RadioButton(customer==x.getString("id"),{customer=x.getString("id")},enabled=!busy);Text(x.getString("display_name"))}}
- listOf("cash" to "Espèces","mixed" to "Autre moyen ou mixte").forEach{(k,l)->Row{RadioButton(mode==k,{mode=k},enabled=!busy);Text(l)}}
+ (listOf("cash" to "Espèces","mixed" to "Autre moyen ou mixte")+(if(manager)listOf("credit" to "Crédit client")else emptyList())).forEach{(k,l)->Row{RadioButton(mode==k,{mode=k},enabled=!busy);Text(l)}}
  if(mode=="mixed"){
   OutlinedTextField(cashPart,{cashPart=it},label={Text("Part espèces FCFA")},enabled=!busy)
   listOf("orange_money" to "Orange Money","mtn_money" to "MTN Mobile Money","card" to "Carte","bank" to "Virement").forEach{(k,l)->Row{RadioButton(other==k,{other=k},enabled=!busy);Text(l)}}
   OutlinedTextField(otherPart,{otherPart=it},label={Text("Part autre moyen FCFA")},enabled=!busy)
   OutlinedTextField(reference,{if(it.length<=80)reference=it},label={Text("Référence du règlement déclaré")},enabled=!busy)
  }
+ if(mode=="credit"){OutlinedTextField(cashPart,{cashPart=it},label={Text("Acompte espèces FCFA")},enabled=!busy);OutlinedTextField(creditDue,{creditDue=it},label={Text("Échéance crédit AAAA-MM-JJ")},enabled=!busy);Text("Reste à crédit : "+(total-(cashPart.toDoubleOrNull()?:0.0))+" FCFA")}
  OutlinedTextField(tender,{tender=it},label={Text("Espèces remises FCFA")},enabled=!busy)
  val validMixed=money(cashPart)&&money(otherPart)&&(otherPart.toLongOrNull()?:0)>0&&(cashPart.toDoubleOrNull()?:0.0)+(otherPart.toDoubleOrNull()?:0.0)==total&&(tender.toLongOrNull()?:-1)>=(cashPart.toLongOrNull()?:0)&&(cashPart.toLongOrNull()!=0L||tender.toLongOrNull()==0L)&&reference.trim().length>=3
- Button(enabled=!busy&&chosen?.optBoolean("own")==true&&basket.isNotEmpty()&&money(tender)&&(if(mode=="cash")(tender.toDoubleOrNull()?:0.0)>=total else validMixed),onClick={task{
+ val validCredit=customer.isNotBlank()&&creditDue.matches(Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}"))&&money(cashPart)&&(cashPart.toDoubleOrNull()?:0.0)<total&&total%1.0==0.0&&(tender.toLongOrNull()?:-1)>=(cashPart.toLongOrNull()?:0)&&(cashPart.toLongOrNull()!=0L||tender.toLongOrNull()==0L)
+ Button(enabled=!busy&&chosen?.optBoolean("own")==true&&basket.isNotEmpty()&&money(tender)&&(if(mode=="cash")(tender.toDoubleOrNull()?:0.0)>=total else if(mode=="credit")validCredit else validMixed),onClick={task{
   val lines=JSONArray();basket.forEach{x->lines.put(JSONObject(x.toString()).apply{remove("name")})}
   val p=JSONObject().put("session_id",sid).put("lines",lines).put("tender_fcfa",tender.toLong()).put("customer_id",if(customer.isBlank())JSONObject.NULL else customer)
   if(mode=="mixed"){val parts=JSONArray();if(cashPart.toLong()>0)parts.put(JSONObject().put("method","cash").put("amount_fcfa",cashPart.toLong()));parts.put(JSONObject().put("method",other).put("amount_fcfa",otherPart.toLong()).put("reference",reference.trim()));p.put("payments",parts)}
-  val x=mutate("checkout",p);receipt=x.optJSONObject("receipt");basket=emptyList();tender="";cashPart="0";otherPart="";reference="";message="Vente caisse confirmée. Monnaie à rendre : "+x.getString("change_fcfa")+" FCFA • reçu "+x.getString("checkout_id")
+  if(mode=="credit"){val parts=JSONArray();if(cashPart.toLong()>0)parts.put(JSONObject().put("method","cash").put("amount_fcfa",cashPart.toLong()));parts.put(JSONObject().put("method","credit").put("amount_fcfa",total.toLong()-cashPart.toLong()));p.put("payments",parts).put("credit_due_date",creditDue)}
+  val x=mutate("checkout",p);receipt=x.optJSONObject("receipt");basket=emptyList();tender="";cashPart="0";otherPart="";reference="";creditDue="";message="Vente caisse confirmée. Monnaie à rendre : "+x.getString("change_fcfa")+" FCFA • reçu "+x.getString("checkout_id")
  }}){Text(if(mode=="cash")"Valider le panier espèces" else "Valider le paiement déclaré")}
  val exportReceipt=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){uri->if(uri!=null){val rec=receipt;if(rec!=null)task{val report=mutableListOf<List<Any?>>(listOf("BOOTIK — Reçu de vente"),listOf(rec.getString("number")),listOf(rec.getString("issued_at")),listOf(rec.getString("site")),listOf(rec.getString("customer")))
  rows(rec.getJSONArray("lines")).forEach{x->report.add(listOf(x.getString("item"),x.getString("quantity"),x.getString("unit"),x.getString("amount_fcfa")+" FCFA"))}
- rows(rec.getJSONArray("payments")).forEach{x->report.add(listOf(x.getString("method"),x.getString("amount_fcfa")+" FCFA",if(x.getString("state")=="declared_unverified")"Déclaré, non rapproché" else "Espèces enregistrées"))}
+ rows(rec.getJSONArray("payments")).forEach{x->report.add(listOf(x.getString("method"),x.getString("amount_fcfa")+" FCFA",when(x.getString("state")){"declared_unverified"->"Déclaré, non rapproché";"credit_outstanding"->"Crédit non encaissé";else->"Espèces enregistrées"}))}
+ if(!rec.isNull("credit_due_date"))report.add(listOf("Échéance crédit",rec.getString("credit_due_date")))
  report.add(listOf("Total",rec.getString("total_fcfa")+" FCFA"));report.add(listOf("Monnaie rendue",rec.getString("change_fcfa")+" FCFA"));report.add(listOf("Reçu de gestion, non facture fiscale certifiée."))
  withContext(Dispatchers.IO){context.contentResolver.openOutputStream(uri,"w")?.use{BootikReportExport.writePdf(it,report,"BOOTIK — Reçu de vente","Reçu de gestion")}?:error("Export indisponible")};message="Reçu exporté."
  }}}

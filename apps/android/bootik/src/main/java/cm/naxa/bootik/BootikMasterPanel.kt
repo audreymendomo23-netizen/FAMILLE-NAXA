@@ -46,6 +46,7 @@ import java.util.UUID
  if(activity.isNotBlank())key("business:"+activity){BootikBusinessPanel(api,session,site,activity,activities.firstOrNull{it.first==activity}?.second?:activity)}
  if(activity.isNotBlank())key("finance:"+activity){BootikFinancePanel(api,session,site,activity)}
  if(activity.isNotBlank())key("crm:"+activity){BootikCrmProfilesPanel(api,session,site,activity)}
+ if(activity.isNotBlank())key("credit:"+activity){BootikCreditPanel(api,session,site,activity)}
  if(activity.isNotBlank())key("management:"+activity){BootikManagementPanel(api,session,site,activity)}
  if(activity.isNotBlank())key("purchase:"+activity){BootikPurchasePanel(api,session,site,activity)}
  if(activity.isNotBlank())key(activity){BootikStockImportPanel(api,session,site,activity)}
