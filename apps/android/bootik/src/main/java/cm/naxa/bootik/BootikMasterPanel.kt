@@ -48,6 +48,7 @@ import java.util.UUID
  if(activity.isNotBlank())key("crm:"+activity){BootikCrmProfilesPanel(api,session,site,activity)}
  if(activity.isNotBlank())key("credit:"+activity){BootikCreditPanel(api,session,site,activity)}
  if(activity.isNotBlank())key("returns:"+activity){BootikReturnsPanel(api,session,site,activity)}
+ if(activity.isNotBlank())key("wheel:"+activity){BootikWheelDraft(api,session,site,activity)}
  if(activity.isNotBlank()&&session.role=="promoteur")key("staff:"+activity){BootikStaffPanel(api,session,site,activity)}
  if(activity.isNotBlank())key("loyalty:"+activity){BootikLoyaltyPanel(api,session,site,activity)}
  if(activity.isNotBlank())key("management:"+activity){BootikManagementPanel(api,session,site,activity)}

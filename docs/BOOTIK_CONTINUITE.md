@@ -548,3 +548,6 @@ Reprise du pattern v5 NAXA SERVICES (customer_referrals_promotions.sql) : progra
 
 ### RH — priorité 6 (candidat)
 Reprise du principe NAXA SERVICES v24/v25 : registre planning, taux de commission versionnés/activation explicite, attribution manuelle à l'opérateur d'une vente espèces réellement enregistrée (règle antérieure à la vente), recalcul net des retours, primes et avances déclaratives. Promoteur seul, contrôles activité/site/membre, idempotence et doublon vente bloqués. Android/Web, API et recette PostgreSQL. Pas de paiement ou paie automatique ; restent approbation multi-niveau, rapprochement paie, planning multi-sites sans chevauchement et heures supplémentaires.
+
+### Engagement — priorités 7/8/9 (fondations)
+Reprise des principes NAXA SERVICES v5 promotions et pont support : brouillon de campagne/poids de lots/règlement, activation interdite (aucun tirage ni récompense), FAQ et historique des tickets/messages du demandeur, idempotence et isolement. Pas de faux livechat, pas de transmission centrale attestée. Conseils de gestion déterministes à partir du pilotage réel (pattern PerformanceEngine), pas de modèle IA ni d'exécution autonome. À compléter : validation juridique et tirage sécurisé, pont central avec réponses opérateur, passerelle IA réelle et tests dédiés.

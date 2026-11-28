@@ -142,6 +142,7 @@ import org.json.JSONObject
  Text("NAXA SECURITY et assistance",modifier=Modifier.bringIntoViewRequester(help))
  var consent by remember(site){mutableStateOf(false)}
  Row{Checkbox(consent,{consent=it},enabled=!busy);Text("Je consens à demander une session multimédia")}
+ key(current.organization,current.member,site){BootikSupportTickets(api,current,site)}
  listOf("ticket" to "Assistance","camera" to "Vidéosurveillance","audio" to "Appel audio","video" to "Visioconférence","screen" to "Partage d’écran").forEach{(kind,label)->
  Button(enabled=!busy&&requestId.isBlank()&&(kind !in setOf("audio","video","screen")||consent)&&(kind!="camera"||current.role!="staff"),onClick={task{val result=api.operation(current,site,"support",JSONObject().put("kind",kind).put("consent",consent));requestId=result.getString("request_id");message="Demande enregistrée par le serveur, flux non démarré";consent=false}}){Text(label)}}
  if(requestId.isNotBlank())Button(enabled=!busy,onClick={task{val result=api.operation(current,site,"support-cancel",JSONObject().put("request_id",requestId));check(result.getBoolean("cancelled"));requestId="";message="Demande annulée"}}){Text("Annuler la demande")}

@@ -1,4 +1,4 @@
-import React,{useRef,useState}from'react';import{FinancePanel}from './FinancePanel';import{ManagementPanel}from './ManagementPanel';import{CrmProfilesPanel}from './CrmProfilesPanel';import{CreditPanel}from './CreditPanel';import{ReturnsPanel}from './ReturnsPanel';import{StaffPanel}from './StaffPanel';import{LoyaltyPanel}from './LoyaltyPanel';import{BusinessPanel}from './BusinessPanel';
+import React,{useRef,useState}from'react';import{FinancePanel}from './FinancePanel';import{ManagementPanel}from './ManagementPanel';import{CrmProfilesPanel}from './CrmProfilesPanel';import{CreditPanel}from './CreditPanel';import{ReturnsPanel}from './ReturnsPanel';import{WheelDraftPanel}from './EngagementPanel';import{StaffPanel}from './StaffPanel';import{LoyaltyPanel}from './LoyaltyPanel';import{BusinessPanel}from './BusinessPanel';
 import{PurchasePanel}from './PurchasePanel';import{StockImportPanel}from './StockImportPanel';import{operation}from './operations.mjs';
 export function MasterPanel({base,session,site}:{base:string,session:any,site:string}){
  const [activities,A]=useState<any[]>([]),[activity,V]=useState(''),[kind,K]=useState('item'),[name,N]=useState(''),[sku,S]=useState(''),[unit,U]=useState('unit'),[price,P]=useState(''),[barcode,C]=useState(''),[phone,H]=useState(''),[email,E]=useState(''),[wa,W]=useState(''),[terms,T]=useState('0'),[partners,L]=useState<any>(null),[dashboard,D]=useState<any>(null),[message,M]=useState(''),[busy,B]=useState(false);
@@ -21,6 +21,7 @@ export function MasterPanel({base,session,site}:{base:string,session:any,site:st
  {activity&&<CrmProfilesPanel key={'crm:'+activity} base={base} session={session} site={site} activity={activity}/>}
  {activity&&<CreditPanel key={'credit:'+activity} base={base} session={session} site={site} activity={activity}/>}
  {activity&&<ReturnsPanel key={'returns:'+activity} base={base} session={session} site={site} activity={activity}/>}
+ {activity&&<WheelDraftPanel key={'wheel:'+activity} base={base} session={session} site={site} activity={activity}/>}
  {activity&&session.role==='promoteur'&&<StaffPanel key={'staff:'+activity} base={base} session={session} site={site} activity={activity}/>}
  {activity&&<LoyaltyPanel key={'loyalty:'+activity} base={base} session={session} site={site} activity={activity}/>}
  {activity&&<ManagementPanel key={'management:'+activity} base={base} session={session} site={site} activity={activity}/>}

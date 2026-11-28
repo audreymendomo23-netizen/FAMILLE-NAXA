@@ -42,6 +42,7 @@ import java.util.UUID
   Text("Alertes stock : "+o.getString("low_stock_count")+" (200 premières au maximum)")
   val a=o.getJSONArray("replenishment");for(i in 0 until a.length()){val x=a.getJSONObject(i);Text(x.getString("name")+" · disponible "+x.getString("available")+" "+x.getString("unit")+" · commandes ouvertes "+x.getString("open_purchase_quantity")+" · suggestion "+x.getString("suggested_quantity"))}
   Text("Suggestion indicative. Aucun achat transmis automatiquement.")
+ overview?.let{o->Text("Conseils de gestion — règles locales");if(o.isNull("gross_margin_fcfa"))Text("Compléter les coûts d’achat avant toute décision de marge.");if(o.optString("supplier_payable_fcfa").toBigIntegerOrNull()?.signum()==1)Text("Examiner les échéances fournisseurs.");if(o.optInt("low_stock_count")>0)Text("Vérifier les alertes et propositions de réapprovisionnement.");if(o.optInt("open_purchase_orders")>0)Text("Contrôler les réceptions des commandes ouvertes.");if(o.optInt("sales_lines")==0)Text("Aucune ligne de vente : vérifier la période et les opérations en attente.");Text("Aucun modèle IA connecté ni décision automatique.")}
  }
  Button(enabled=!busy&&overview!=null,onClick={pdfLauncher.launch("bootik-pilotage-"+days+"j.pdf")}){Text("Exporter le pilotage PDF")}
  Button(enabled=!busy&&overview!=null,onClick={excelLauncher.launch("bootik-pilotage-"+days+"j.xlsx")}){Text("Exporter le pilotage Excel")}
