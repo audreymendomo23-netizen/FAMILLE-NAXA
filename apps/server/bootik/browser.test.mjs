@@ -137,6 +137,14 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
   assert.equal(Number((await one("select count(*) from bootik.bk_purchase_orders where organization_id=$1 and reference like 'GROUPE-BROWSER/%'",[o])).count),2);
  }
 
+ // Accounting pages, actual empty plan and source queue on the authenticated activity.
+ await page.getByRole('button',{name:'Charger la comptabilité',exact:true}).click();
+ await page.getByRole('button',{name:'Journal et écritures',exact:true}).click();
+ await page.getByLabel('Pièce source',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Balance et grand livre',exact:true}).click();
+ await page.getByText('Débit 0 FCFA · Crédit 0 FCFA',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Consolidation multisite',exact:true}).click();
+ await page.getByRole('button',{name:'Consolider les sites sélectionnés',exact:true}).click();
  // Register lifecycle and cash basket through the real web interface.
  await page.getByRole('button',{name:'Charger les activités caisse',exact:true}).click();await page.getByLabel('Activité caisse',{exact:true}).selectOption(v);
  await page.getByRole('button',{name:'Charger les caisses et articles',exact:true}).click();

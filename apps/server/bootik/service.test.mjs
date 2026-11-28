@@ -271,6 +271,40 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await call('purchase-group-create',{...group,group_id:randomUUID(),reference:'DIST-FAIL',activity_id:dist,supplier_id:distSupplier})).status,403);
  await assert.rejects(db.query('delete from bootik.bk_purchase_groups where id=$1',[groupId]));
 
+
+ // Finance plan, balanced journal and explicit source posting: scope and exact amounts.
+ await one("update bootik.bk_members set role='promoteur' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
+ const fa1=randomUUID(),fa2=randomUUID();
+ const fAccount={activity_id:v,request_id:fa1,code:'TEST-CASH',label:'Caisse test',category:'cash'};
+ assert.equal((await call('finance-account-create',fAccount)).body.result.account_id,fa1);
+ assert.equal((await call('finance-account-create',fAccount)).body.result.account_id,fa1);
+ assert.equal((await call('finance-account-create',{...fAccount,label:'Autre libellé'})).status,400);
+ assert.equal((await call('finance-account-create',{...fAccount,request_id:fa2,code:'TEST-REV',label:'Produits test',category:'revenue'})).status,200);
+ const fState=await call('finance-state',{activity_id:v,sites:[s],days:30});assert.equal(fState.status,200);assert.equal(fState.body.result.accounts.length,2);
+ assert.equal((await call('finance-state',{activity_id:v,sites:[s,foreign],days:30})).status,403);
+ const fPost={activity_id:v,request_id:randomUUID(),journal:'general',label:'Écriture test',source_kind:'manual',entry_date:today,lines:[{account_id:fa1,debit_fcfa:'1000',credit_fcfa:'0'},{account_id:fa2,debit_fcfa:'0',credit_fcfa:'1000'}]};
+ assert.equal((await call('finance-post',{...fPost,lines:[fPost.lines[0],{...fPost.lines[1],credit_fcfa:'999'}]})).status,400);
+ assert.equal((await call('finance-post',{...fPost,lines:[fPost.lines[0],{...fPost.lines[1],account_id:fa1}]})).status,400);
+ assert.equal((await call('finance-post',fPost)).body.result.entry_id,fPost.request_id);
+ assert.equal((await call('finance-post',fPost)).body.result.entry_id,fPost.request_id);
+ const fSource=fState.body.result.pending.find(x=>x.kind==='purchase_receipt'&&x.source_id===receiptP.receipt_id);assert.ok(fSource);
+ const fSourcePost={...fPost,request_id:randomUUID(),source_kind:fSource.kind,source_id:fSource.source_id,entry_date:null,lines:[{account_id:fa1,debit_fcfa:fSource.amount_fcfa,credit_fcfa:'0'},{account_id:fa2,debit_fcfa:'0',credit_fcfa:fSource.amount_fcfa}]};
+ assert.equal((await call('finance-post',{...fSourcePost,lines:fPost.lines})).status,400);
+ assert.equal((await call('finance-post',fSourcePost)).status,200);
+ assert.equal((await call('finance-post',{...fSourcePost,request_id:randomUUID()})).status,400);
+ const fAfter=await call('finance-state',{activity_id:v,sites:[s],days:30});assert.equal(fAfter.body.result.total_debit_fcfa,'1400');assert.equal(fAfter.body.result.total_credit_fcfa,'1400');assert.equal(fAfter.body.result.entry_count,2);
+ assert.ok(!fAfter.body.result.pending.some(x=>x.kind===fSource.kind&&x.source_id===fSource.source_id));
+ assert.equal((await call('finance-state',{activity_id:dist,sites:[s],days:30})).body.result.accounts.length,0);
+ assert.equal((await call('finance-post',{...fPost,activity_id:dist,request_id:randomUUID()})).status,403);
+ await one('insert into bootik.bk_member_sites(organization_id,app_id,user_id,location_id) values($1,$2,$3,$4)',[o,a,u,foreign]);
+ const fOther=await call('finance-post',{...fPost,request_id:randomUUID()},foreign);assert.equal(fOther.status,200);
+ const fMulti=await call('finance-state',{activity_id:v,sites:[s,foreign],days:30});assert.equal(fMulti.status,200);assert.equal(fMulti.body.result.site_totals.length,2);assert.equal(fMulti.body.result.total_debit_fcfa,'2400');assert.equal(fMulti.body.result.total_credit_fcfa,'2400');
+ await one('delete from bootik.bk_member_sites where organization_id=$1 and app_id=$2 and user_id=$3 and location_id=$4',[o,a,u,foreign]);
+ assert.equal((await call('finance-state',{activity_id:v,sites:[s,foreign],days:30})).status,403);
+ await assert.rejects(db.query('delete from bootik.bk_finance_entries where id=$1',[fPost.request_id]));
+ await one("update bootik.bk_members set role='manager' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
+ assert.equal((await call('finance-account-create',{...fAccount,request_id:randomUUID(),code:'REFUSED'})).status,403);
+
  const cash=async(kind,p,site=s)=>call('cash-action',{kind,activity_id:v,request_id:randomUUID(),...p},site);
  const regId=randomUUID(),reg={request_id:regId,code:'CAISSE-1',name:'Principale'};assert.equal((await cash('register',reg)).status,200);
  assert.equal((await cash('register',reg)).body.result.register_id,regId);

@@ -130,11 +130,21 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
   const scope=[s.organization_id,s.app_id,s.user_id,site];
   await query('select bootik.bk_assert_scope($1,$2,$3,$4)',scope);
   if(!['security-state','admin-action','security-audit','recovery-list','recovery-complete','member-request','member-requests','notification-list','notification-read','notification-preference'].includes(action))await query('select bootik.bk_bind_device_site($1,$2,$3,$4,$5)',[...scope,s.device_session_id]);
-  const permissionAction=action==='business-overview'?'dashboard':['followup-list','followup-action'].includes(action)?'partners':action==='purchase-group-create'?'purchase-create':action==='purchase-group-list'?'purchases':action;
+  const permissionAction=['business-overview','finance-state','finance-account-create','finance-post'].includes(action)?'dashboard':['followup-list','followup-action'].includes(action)?'partners':action==='purchase-group-create'?'purchase-create':action==='purchase-group-list'?'purchases':action;
   const permission=await first('select bootik.bk_permits_operation($1,$2,$3,$4,$5::jsonb) as allowed',[s.organization_id,s.app_id,s.user_id,permissionAction,JSON.stringify(p)]);if(!permission?.allowed)return reject(403);
   const resource=await first('select bootik.bk_resource_gate($1,$2,$3,$4,$5,$6::jsonb) as allowed',[...scope,permissionAction,JSON.stringify(p)]);if(!resource?.allowed){if(['sync-sale','sync-item-sale','sync-stock'].includes(action)&&validId(p.idempotency_key))return {status:200,body:{app_id:'BOOTIK',organization_id:s.organization_id,member_id:s.user_id,site_id:site,action,event_id:p.idempotency_key,state:'rejected',result:{reason:'BOOTIK_SCOPE_DENIED'}}};return reject(403)}
   let result;
   if(action==='entitlement'&&allowed.has(p.universe))result=await first("select bootik.bk_has_entitlement($1,$2,$3) as active,bootik.bk_effective_plan($1,$2,$3) as plan,bootik.bk_has_capability($1,$2,$3,'consolidation') as consolidation,bootik.bk_has_capability($1,$2,$3,'automated_reorder') as automated_reorder,'BOOTIK-V1.1-20261126' as matrix_version,(select jsonb_object_agg(k,bootik.bk_has_capability($1,$2,$3,k)) from unnest(array['sales','stock','purchases','crm','finance','delivery','profile','exports','audit','security','ai_basic','consolidation','advanced_delegation','advanced_forecast','automated_reorder','advanced_analytics']) k) as capabilities",[s.organization_id,s.app_id,p.universe]);
+  else if(action==='finance-state'&&validId(p.activity_id)&&[30,90,365].includes(p.days)&&Array.isArray(p.sites)&&p.sites.length>=1&&p.sites.length<=50&&p.sites.every(validId)){
+   result=(await first('select bootik.bk_finance_state($1,$2,$3,$4,$5,$6::uuid[],$7) as data',[...scope,p.activity_id,p.sites,p.days])).data;
+  }
+  else if(action==='finance-account-create'&&validId(p.activity_id)&&validId(p.request_id)&&typeof p.category==='string'){
+   result=await first('select bootik.bk_finance_account_create($1,$2,$3,$4,$5,$6,$7,$8,$9) as account_id',[...scope,p.activity_id,p.request_id,clean(p.code,20,true),clean(p.label,120,true),p.category]);
+  }
+  else if(action==='finance-post'&&validId(p.activity_id)&&validId(p.request_id)&&Array.isArray(p.lines)&&p.lines.length>=2&&p.lines.length<=20&&p.lines.every(x=>x&&validId(x.account_id)&&typeof x.debit_fcfa==='string'&&typeof x.credit_fcfa==='string')){
+   const data={journal:p.journal,label:clean(p.label,200,true),source_kind:p.source_kind,source_id:p.source_id??null,entry_date:p.entry_date??null,lines:p.lines.map(x=>({account_id:x.account_id,debit_fcfa:x.debit_fcfa,credit_fcfa:x.credit_fcfa}))};
+   result=await first('select bootik.bk_finance_post($1,$2,$3,$4,$5,$6,$7::jsonb) as entry_id',[...scope,p.activity_id,p.request_id,JSON.stringify(data)]);
+  }
   else if(action==='business-overview'&&validId(p.activity_id)&&[1,7,30].includes(p.days)){
    result=(await first('select bootik.bk_business_overview($1,$2,$3,$4,$5,$6) as data',[...scope,p.activity_id,p.days])).data;
   }
