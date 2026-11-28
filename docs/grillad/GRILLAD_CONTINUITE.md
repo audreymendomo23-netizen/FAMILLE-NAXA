@@ -871,3 +871,7 @@ Ajout de naxa_exchange côté passerelle : preuve d'identité NAXA validée aupr
 ### 28 novembre 2026 — Réparation de la qualification Auth et des libellés
 
 Sur d4a0ecdf, l’initialisation des recettes Auth locales et Android connecté s’arrêtait sur le brouillon SQL d’essai et d’identité fédérée dupliqué. Le fichier a été reconstruit depuis le brouillon précédent en conservant l’essai de 72 h, le rattachement vérifié au sujet NAXA, la session dédiée et les privilèges service_role. La chaîne SQL complète a été appliquée dans PostgreSQL embarqué avec Auth minimal et privilèges vérifiés. Les 43 tests Node Web et fédération passent après alignement du libellé des conditions sur Android. Le replay GoTrue, l’acceptation mobile et la qualification commerciale des voies d’authentification restent à vérifier.
+
+### 28 novembre 2026 — Résultats et correction suivante
+
+Le SQL embarqué confirme désormais l’essai de 72 heures, son rejeu exact, le refus d’un autre sujet et d’une session étrangère. Le job Android connecté 141129008367 s’arrête avant la recette, car Docker ne peut pas allouer 54322. Le banc sélectionne des ports API/DB libres et vérifie que les URL restent sur la boucle locale. Configuration TOML et refus d’un hôte distant vérifiés localement.

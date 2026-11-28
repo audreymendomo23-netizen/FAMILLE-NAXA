@@ -2,8 +2,8 @@ import {createServer} from 'node:http';
 import {randomBytes} from 'node:crypto';
 import {writeFileSync,readFileSync} from 'node:fs';
 import {handle} from '../../supabase/functions/grillad/handler.mjs';
-const {GRILLAD_CI_LOCAL,GRILLAD_LOCAL_API:url,GRILLAD_LOCAL_ANON:key,GRILLAD_LOCAL_SERVICE:service,RUNNER_TEMP}=process.env;
-if(GRILLAD_CI_LOCAL!=='1'||!['http://127.0.0.1:54321','http://localhost:54321'].includes(url)||!key||!service||!RUNNER_TEMP)throw Error('LOCAL_ONLY');
+const {GRILLAD_CI_LOCAL,GRILLAD_LOCAL_API_PORT:port,GRILLAD_LOCAL_API:url,GRILLAD_LOCAL_ANON:key,GRILLAD_LOCAL_SERVICE:service,RUNNER_TEMP}=process.env;
+if(GRILLAD_CI_LOCAL!=='1'||!/^\d{1,5}$/.test(port??'')||Number(port)<1024||Number(port)>65535||!['http://127.0.0.1:'+port,'http://localhost:'+port].includes(url)||!key||!service||!RUNNER_TEMP)throw Error('LOCAL_ONLY');
 const file=RUNNER_TEMP+'/grillad-real-accounts.json';
 async function provision(){
  const accounts={};for(const [role,phone] of [['owner','+237600000001'],['seller','+237600000002'],['manager','+237600000003']]){
