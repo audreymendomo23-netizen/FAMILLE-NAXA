@@ -303,15 +303,15 @@ try{
  await groupOk(b2ghs.access_token,"delete-self",groupDeleteData);
  await groupOk(b2ghs.access_token,"delete-self",groupDeleteData);
  assert.deepEqual((await groupOk(b2ghs.access_token,"thread",{group_id:deletionGroupId,query:deletedGroupMessage.body})).items,[]);
- assert.equal((await groupOk(b2gd.access_token,"thread",{group_id:deletionGroupId,query:deletedGroupMessage.body})).items.length,1);
+ assert.equal((await groupOk(b2gds.access_token,"thread",{group_id:deletionGroupId,query:deletedGroupMessage.body})).items.length,1);
  assert.equal((await groupOk(b2ghs.access_token,"thread",{group_id:deletionGroupId,query:groupDeleteReply.body})).items[0].reply_preview,null);
  await groupOk(b2gas.access_token,"delete-all",groupDeleteData);
  await groupOk(b2gas.access_token,"delete-all",groupDeleteData);
  await groupOk(b2gas.access_token,"send",deletedGroupMessage);
- assert.deepEqual((await groupOk(b2gd.access_token,"thread",{group_id:deletionGroupId,query:deletedGroupMessage.body})).items,[]);
- assert.equal((await groupOk(b2gd.access_token,"thread",{group_id:deletionGroupId,query:groupDeleteReply.body})).items[0].reply_preview,null);
- assert.equal((await groupReq(b2gd.access_token,"seen",groupDeleteData)).status,403);
- assert.equal((await groupReq(b2gd.access_token,"send",{...groupDeleteReply,message_id:randomUUID()})).status,403);
+ assert.deepEqual((await groupOk(b2gds.access_token,"thread",{group_id:deletionGroupId,query:deletedGroupMessage.body})).items,[]);
+ assert.equal((await groupOk(b2gds.access_token,"thread",{group_id:deletionGroupId,query:groupDeleteReply.body})).items[0].reply_preview,null);
+ assert.equal((await groupReq(b2gds.access_token,"seen",groupDeleteData)).status,403);
+ assert.equal((await groupReq(b2gds.access_token,"send",{...groupDeleteReply,message_id:randomUUID()})).status,403);
  pass("PASS V2 group chat deletion: independent visibility, sender-only withdrawal, idempotence and reply denial");
 
  await groupOk(b2ghs.access_token,"add",{group_id:chatGroupId,member_id:b2gc.id});
@@ -1202,6 +1202,16 @@ try{
   const b2checkSession=independentHost;assert.equal((await centerOk(b2checkSession.access_token,"thread",{peer_id:g.id,query:"B2 lost response fixture"})).items.length,1);
   pass("B2 direct chat committed lost response, polling remains active and retry stays idempotent");
  }finally{await hp.unroute(lostPattern)}
+ // V2-02.3 — exercise the actual private chat page and propagation in two authenticated browsers.
+ const directDeleteRow=p=>p.locator("article").filter({has:p.getByText("B2 lost response fixture",{exact:true})});
+ assert.equal(await directDeleteRow(gp).getByRole("button",{name:"Effacer pour tous",exact:true}).count(),0);
+ gp.once("dialog",d=>d.accept());await directDeleteRow(gp).getByRole("button",{name:"Effacer pour moi",exact:true}).click();
+ await directDeleteRow(gp).waitFor({state:"detached",timeout:20000});
+ await directDeleteRow(hp).waitFor({state:"visible",timeout:20000});
+ hp.once("dialog",d=>d.accept());await directDeleteRow(hp).getByRole("button",{name:"Effacer pour tous",exact:true}).click();
+ await directDeleteRow(hp).waitFor({state:"detached",timeout:20000});
+ assert.deepEqual((await centerOk(independentHost.access_token,"thread",{peer_id:g.id,query:"B2 lost response fixture"})).items,[]);
+ pass("PASS V2 Chromium direct chat deletion controls and independent visibility");
  await menuPage("Statistiques");
  await hp.getByRole("heading",{name:"Bilan consolidé Premium",exact:true}).waitFor();
  const period=hp.getByRole("combobox",{name:"Période écoulée",exact:true});await period.selectOption("7");assert.equal(await period.inputValue(),"7");
@@ -1278,6 +1288,17 @@ try{
   await mpanel(b2second).getByText(/b2-ui\.pdf/).waitFor({state:"detached",timeout:20000});
   await b2first.locator("article").filter({has:b2first.locator("p",{hasText:/^B2 browser group content$/})}).getByText("B2 browser group content",{exact:true}).waitFor();
   pass("B2 three browser group creation, message delivery, read and revoked member purge");
+  // The member removed above stays outside; verify deletion on the two remaining authorized accounts.
+  const groupDeleteRow=p=>p.locator("article").filter({has:p.locator("p",{hasText:/^B2 browser group content$/})});
+  assert.equal(await groupDeleteRow(b2first).getByRole("button",{name:"Effacer pour tous",exact:true}).count(),0);
+  b2first.once("dialog",d=>d.accept());await groupDeleteRow(b2first).getByRole("button",{name:"Effacer pour moi",exact:true}).click();
+  await groupDeleteRow(b2first).waitFor({state:"detached",timeout:20000});
+  await groupDeleteRow(b2owner).waitFor({state:"visible",timeout:20000});
+  b2owner.once("dialog",d=>d.accept());await groupDeleteRow(b2owner).getByRole("button",{name:"Effacer pour tous",exact:true}).click();
+  await groupDeleteRow(b2owner).waitFor({state:"detached",timeout:20000});
+  await b2first.locator("article").filter({hasText:"B2 UI reply"}).locator("blockquote").waitFor({state:"detached",timeout:20000});
+  assert.deepEqual((await groupOk(b2ghs.access_token,"thread",{group_id:g2.id,query:"B2 browser group content"})).items,[]);
+  pass("PASS V2 Chromium group chat deletion controls and quote propagation");
  }finally{await Promise.all(b2contexts.map(c=>c.close()))}
 
 
