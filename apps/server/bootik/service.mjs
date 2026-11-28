@@ -130,7 +130,7 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
   const scope=[s.organization_id,s.app_id,s.user_id,site];
   await query('select bootik.bk_assert_scope($1,$2,$3,$4)',scope);
   if(!['security-state','admin-action','security-audit','recovery-list','recovery-complete','member-request','member-requests','notification-list','notification-read','notification-preference'].includes(action))await query('select bootik.bk_bind_device_site($1,$2,$3,$4,$5)',[...scope,s.device_session_id]);
-  const permissionAction=['attendance-record','attendance-state'].includes(action)?'activities':['crm-profile-save','crm-profiles','crm-purchases','loyalty-state','loyalty-action'].includes(action)?'partners':action==='cash-receipts'?'cash-state':['business-overview','finance-state','finance-account-create','finance-post','objective-state','objective-create','charge-state','charge-action','credit-state','credit-action','return-state','return-action'].includes(action)?'dashboard':['followup-list','followup-action'].includes(action)?'partners':action==='purchase-group-create'?'purchase-create':action==='purchase-group-list'?'purchases':action;
+  const permissionAction=['attendance-record','attendance-state'].includes(action)?'activities':['crm-profile-save','crm-profiles','crm-purchases','loyalty-state','loyalty-action'].includes(action)?'partners':action==='cash-receipts'?'cash-state':['business-overview','finance-state','finance-account-create','finance-post','objective-state','objective-create','charge-state','charge-action','credit-state','credit-action','return-state','return-action','staff-state','staff-action'].includes(action)?'dashboard':['followup-list','followup-action'].includes(action)?'partners':action==='purchase-group-create'?'purchase-create':action==='purchase-group-list'?'purchases':action;
   const permission=await first('select bootik.bk_permits_operation($1,$2,$3,$4,$5::jsonb) as allowed',[s.organization_id,s.app_id,s.user_id,permissionAction,JSON.stringify(p)]);if(!permission?.allowed)return reject(403);
   const resource=await first('select bootik.bk_resource_gate($1,$2,$3,$4,$5,$6::jsonb) as allowed',[...scope,permissionAction,JSON.stringify(p)]);if(!resource?.allowed){if(['sync-sale','sync-item-sale','sync-stock'].includes(action)&&validId(p.idempotency_key))return {status:200,body:{app_id:'BOOTIK',organization_id:s.organization_id,member_id:s.user_id,site_id:site,action,event_id:p.idempotency_key,state:'rejected',result:{reason:'BOOTIK_SCOPE_DENIED'}}};return reject(403)}
   let result;
@@ -142,6 +142,17 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
    if(['latitude','longitude','accuracy_m'].some(k=>p[k]!=null&&(typeof p[k]!=='number'||!Number.isFinite(p[k])))||(p.gps_at!=null&&(typeof p.gps_at!=='string'||p.gps_at.length>40)))return reject();
    const data={kind:p.kind,latitude:p.latitude??null,longitude:p.longitude??null,accuracy_m:p.accuracy_m??null,gps_at:p.gps_at??null};
    result=await first('select bootik.bk_attendance_record($1,$2,$3,$4,$5,$6,$7::jsonb) as event_id',[...scope,p.activity_id,p.request_id,JSON.stringify(data)]);
+  }
+  else if(action==='staff-state'&&validId(p.activity_id)){
+   result=(await first('select bootik.bk_staff_state($1,$2,$3,$4,$5) as data',[...scope,p.activity_id])).data;
+  }
+  else if(action==='staff-action'&&validId(p.activity_id)&&validId(p.request_id)&&validId(p.member_id)&&['shift','rule','commission','bonus','advance'].includes(p.kind)){
+   const data={kind:p.kind,member_id:p.member_id,reason:clean(p.reason,500,true)};
+   if(p.kind==='shift'){if(!/^\d{4}-\d{2}-\d{2}$/.test(p.day)||!/^\d{2}:\d{2}$/.test(p.start)||!/^\d{2}:\d{2}$/.test(p.end))return reject();Object.assign(data,{day:p.day,start:p.start,end:p.end});}
+   if(p.kind==='rule'){if(typeof p.enabled!=='boolean'||!Number.isSafeInteger(p.rate_bps))return reject();Object.assign(data,{enabled:p.enabled,rate_bps:p.rate_bps});}
+   if(p.kind==='commission'){if(!validId(p.checkout_id))return reject();data.checkout_id=p.checkout_id;}
+   if(['bonus','advance'].includes(p.kind)){if(!Number.isSafeInteger(p.amount_fcfa))return reject();data.amount_fcfa=p.amount_fcfa;}
+   result=await first('select bootik.bk_staff_action($1,$2,$3,$4,$5,$6,$7::jsonb) as event_id',[...scope,p.activity_id,p.request_id,JSON.stringify(data)]);
   }
   else if(action==='loyalty-state'&&validId(p.activity_id)){
    result=(await first('select bootik.bk_loyalty_state($1,$2,$3,$4,$5) as data',[...scope,p.activity_id])).data;
