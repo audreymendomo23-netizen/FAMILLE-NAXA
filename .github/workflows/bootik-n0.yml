@@ -93,7 +93,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: gradle --no-daemon :bootik:testDebugUnitTest :bootik:assembleDebug :bootik:assembleDebugAndroidTest
+      - name: Build and test Android with Maven rate-limit recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$(mktemp)"
+          tasks=(:bootik:testDebugUnitTest :bootik:assembleDebug :bootik:assembleDebugAndroidTest)
+          if gradle --no-daemon "${tasks[@]}" 2>&1 | tee "$output"; then exit 0; fi
+          if ! grep -E 'repo.maven.apache.org.*(status code 429|Too Many Requests)' "$output"; then exit 1; fi
+          BOOTIK_CI_CENTRAL_ALTERNATE=true gradle --no-daemon "${tasks[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: bootik-debug-test-apks

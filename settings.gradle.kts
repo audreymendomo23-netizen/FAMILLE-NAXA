@@ -1,5 +1,15 @@
 pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
-dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        if (System.getenv("BOOTIK_CI_CENTRAL_ALTERNATE") == "true") {
+            maven { url = uri("https://repo1.maven.org/maven2/") }
+        } else {
+            mavenCentral()
+        }
+    }
+}
 rootProject.name = "FamilleNAXA"
 include(":core-android", ":kiosko", ":bootik", ":zipple", ":naxa-services", ":cotiz", ":loyable", ":naxa-hotel", ":campus237", ":naxa-security", ":grillad")
 
