@@ -557,3 +557,7 @@ Qualification fonctionnelle cumulée : assertions API et navigateur étendues au
 ### 28 novembre 2026 — Qualification métier cumulée et fiabilité du build Android
 
 Le candidat d8e4367 a validé les cinq jobs du run 46192471511, dont PostgreSQL/API/Chromium et Android instrumenté. Le run 46192386163 avait échoué avant les tests Android sur HTTP 429 de Maven Central. Le workflow réutilise le point d’accès Maven de secours déjà pratiqué dans WideMeet, seulement sur ce diagnostic, et conserve les tâches Gradle complètes. Les fondations FAQ/tickets, brouillons promotionnels et conseils déterministes qualifiées restent limitées à leurs scénarios. Le support central et les validations physiques et commerciales restent ouverts.
+
+### 28 novembre 2026 — Candidat Android et qualification métier terminale
+
+Le candidat 1a455291 réussit les cinq jobs du [run 46193377285](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46193377285), dont le banc Android instrumenté, Chromium, l’API/PostgreSQL et l’isolation métier. Les limites de couverture des 22 profils, du support central, des fonctions conditionnées à validation externe et de la production hébergée restent décrites dans les sections précédentes.
