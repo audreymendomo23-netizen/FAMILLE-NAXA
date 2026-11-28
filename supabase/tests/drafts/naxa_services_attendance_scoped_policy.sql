@@ -37,3 +37,39 @@ begin
 end $qa$;
 reset role;
 select 'PASS scoped additive attendance, anti-bypass, stale revision, manager authorization, history and mandatory GPS';
+
+-- Existing workstation-only assignment must never gain general site operation.
+update public.ns_member_scopes set scope_type='workstation',scope_id='40000000-0000-4000-8000-000000000091',workstation_id='40000000-0000-4000-8000-000000000091'
+ where member_id='60000000-0000-4000-8000-000000000092';
+set local role authenticated;
+do $qa$ declare o uuid:='20000000-0000-4000-8000-000000000091';s uuid:='30000000-0000-4000-8000-000000000091';p uuid:='40000000-0000-4000-8000-000000000091';p2 uuid:='40000000-0000-4000-8000-000000000092';m uuid:='60000000-0000-4000-8000-000000000092';d uuid:=current_setting('qa.attendance_device')::uuid;e uuid:=gen_random_uuid();t timestamptz:=clock_timestamp();r bigint;v jsonb;
+begin
+ if public.ns_can_operate_site(o,s) then raise exception 'Site permission accidentally broadened';end if;
+ if not exists(select 1 from public.ns_attendance_effective_rules(o,s,null) where event_type='staff_clock_in' and post_required and require_gps) then raise exception 'Explicit post must be required';end if;
+ begin perform public.ns_attendance_effective_rules(o,s,p2);raise exception 'Other workstation accepted';exception when insufficient_privilege then null;end;
+ begin perform public.ns_stage_attendance_proof(e,o,s,null,'staff_clock_in',t,0,4.1,9.7,10,t,null);raise exception 'Missing workstation accepted';exception when others then if sqlerrm not like '%NS_PROOF_FORBIDDEN%' then raise;end if;end;
+ select revision into r from public.ns_attendance_effective_rules(o,s,p) where event_type='staff_clock_in';
+ v:=public.ns_stage_attendance_proof(e,o,s,p,'staff_clock_in',t,r,4.1,9.7,10,t,null);
+ if v->>'proof_ref' is distinct from e::text then raise exception 'Authorized post stage failed';end if;
+ v:=public.ns_apply_sync_event(o,s,p,d,e,4,'staff_clock_in',e::text,'staff_clock_in.recorded',jsonb_build_object('org_id',o,'site_id',s,'workstation_id',p,'time_event_id',e,'staff_member_id',m,'staff_name_snapshot','QA Staff','occurred_at',t,'attendance_proof_ref',e));
+ if v->>'status' is distinct from 'applied' then raise exception 'Authorized workstation receipt not applied: %',v;end if;
+end $qa$;
+reset role;
+-- Synthetic metadata for pending read/authorization; binary transfer is a separate real Storage recipe.
+insert into storage.objects(bucket_id,name,owner_id,metadata,created_at,updated_at) values
+ ('ns-attendance-selfies','20000000-0000-4000-8000-000000000091/30000000-0000-4000-8000-000000000091/60000000-0000-4000-8000-000000000092/70000000-0000-4000-8000-000000000198.jpg','10000000-0000-4000-8000-000000000092','{"mimetype":"image/jpeg"}',now(),now()),
+ ('ns-attendance-selfies','20000000-0000-4000-8000-000000000091/30000000-0000-4000-8000-000000000091/60000000-0000-4000-8000-000000000092/70000000-0000-4000-8000-000000000199.jpg','10000000-0000-4000-8000-000000000092','{"mimetype":"image/jpeg"}',now()-interval '6 minutes',now()-interval '6 minutes');
+set local role authenticated;
+do $qa$ begin
+ if not public.ns_attendance_pending_selfie_allowed('20000000-0000-4000-8000-000000000091/30000000-0000-4000-8000-000000000091/60000000-0000-4000-8000-000000000092/70000000-0000-4000-8000-000000000198.jpg') then raise exception 'Own retry read blocked';end if;
+ if public.ns_attendance_pending_selfie_allowed('20000000-0000-4000-8000-000000000091/30000000-0000-4000-8000-000000000091/60000000-0000-4000-8000-000000000092/70000000-0000-4000-8000-000000000199.jpg') then raise exception 'Expired pending read allowed';end if;
+end $qa$;
+reset role;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000091',true);
+select set_config('request.jwt.claims','{"sub":"10000000-0000-4000-8000-000000000091","session_id":"qa-91-session","role":"authenticated"}',true);
+set local role authenticated;
+do $qa$ begin
+ if public.ns_attendance_pending_selfie_allowed('20000000-0000-4000-8000-000000000091/30000000-0000-4000-8000-000000000091/60000000-0000-4000-8000-000000000092/70000000-0000-4000-8000-000000000198.jpg') then raise exception 'Manager read unconfirmed proof';end if;
+end $qa$;
+reset role;
+select 'PASS workstation-only operation, no site elevation, own pending selfie retry and expired/foreign denial';
