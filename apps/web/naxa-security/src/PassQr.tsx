@@ -2,9 +2,19 @@ import React,{useEffect,useRef,useState}from "react";import QRCode from "qrcode"
 import{isTemporaryQrCode as valid}from "./module-workflows.mjs";
 
 export function PassQr({code}:{code:string}){
- const canvas=useRef<HTMLCanvasElement|null>(null);const [error,setError]=useState(false);
- useEffect(()=>{const c=canvas.current;if(!c||!valid(code))return;let active=true;setError(false);void QRCode.toCanvas(c,code,{errorCorrectionLevel:"M",width:280,margin:4,color:{dark:"#000000",light:"#ffffff"}},(e:Error|null|undefined)=>{if(active&&e)setError(true)});return()=>{active=false;c.width=0;c.height=0}},[code]);
- return <><canvas ref={canvas} role="img" aria-label="QR du code temporaire" style={{maxWidth:"100%",height:"auto"}}/>{error&&<p>QR indisponible ; le code textuel reste utilisable.</p>}</>
+ const canvas=useRef<HTMLCanvasElement|null>(null);
+ const [rendered,setRendered]=useState<{code:string;ok:boolean}|null>(null);
+ useEffect(()=>{
+  const c=canvas.current;
+  if(!c||!valid(code))return;
+  let active=true;
+  void QRCode.toCanvas(c,code,{errorCorrectionLevel:"M",width:280,margin:4,color:{dark:"#000000",light:"#ffffff"}},(error:Error|null|undefined)=>{
+   if(active)setRendered({code,ok:!error});
+  });
+  return()=>{active=false;c.width=0;c.height=0};
+ },[code]);
+ const ready=rendered?.code===code&&rendered.ok;
+ return <><canvas ref={canvas} role="img" hidden={!ready} aria-label="QR du code temporaire" style={{maxWidth:"100%",height:"auto"}}/>{rendered?.code===code&&!rendered.ok&&<p>QR indisponible ; le code textuel reste utilisable.</p>}</>
 }
 export function PassQrScan({onCode,disabled}:{onCode:(v:string)=>void;disabled:boolean}){
  const [running,setRunning]=useState(false),[status,setStatus]=useState("");const video=useRef<HTMLVideoElement|null>(null);const stream=useRef<MediaStream|null>(null);const frame=useRef(0);const generation=useRef(0);const callback=useRef(onCode);callback.current=onCode;

@@ -84,8 +84,14 @@ class SecurityVirtualHardwareTest {
    installed=true
    manager.setTestProviderEnabled(providerName,true)
    manager.requestLocationUpdates(providerName,0L,0f,listener,Looper.getMainLooper())
-   manager.setTestProviderLocation(providerName,sample().apply{this.provider=providerName})
-   assertTrue("Android framework did not deliver synthetic provider event",latch.await(10,TimeUnit.SECONDS))
+   // Registration is asynchronous on some emulator images. Publish fresh samples
+   // until the Android listener responds, within the existing ten-second budget.
+   val deadline=SystemClock.elapsedRealtime()+10_000L
+   while(latch.count>0&&SystemClock.elapsedRealtime()<deadline){
+    manager.setTestProviderLocation(providerName,sample().apply{this.provider=providerName})
+    latch.await(250,TimeUnit.MILLISECONDS)
+   }
+   assertEquals("Android framework did not deliver synthetic provider event",0L,latch.count)
    val p=requireNotNull(received.get())
    assertTrue("Android must mark injected sample as mock",p.isFromMockProvider)
    assertFalse("Production GPS acceptance must reject mock",securityUsableGps(p))

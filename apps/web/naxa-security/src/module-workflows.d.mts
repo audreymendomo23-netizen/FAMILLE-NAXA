@@ -6,3 +6,4 @@ export function summarizeIncidents(rows:Record<string,unknown>[]):{total:number;
 export function csv(rows:unknown[][]):string;
 export function matchesReceipt(row:Record<string,unknown>,body:Record<string,unknown>):boolean;
 export function evidenceHash(bytes:ArrayBuffer):Promise<string>;
+export function isTemporaryQrCode(value:unknown):value is string;
