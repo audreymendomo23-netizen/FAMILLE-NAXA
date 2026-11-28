@@ -906,9 +906,13 @@ jobs:
                 await page.getByLabel('Choisir le rôle',{exact:true}).selectOption(auth.account.role_code);
                 const breakGroup=page.getByRole('group',{name:'Début de pause',exact:true});
                 proofCheckpoint='persist policy for role';
-                const roleSaved=page.waitForResponse(r=>new URL(r.url()).pathname==='/rest/v1/rpc/ns_set_attendance_scope_rule'&&r.request().method()==='POST');
-                await breakGroup.getByRole('checkbox',{name:'Selfie'}).check();
-                assert.equal((await roleSaved).status(),200);
+                const roleBox=breakGroup.getByRole('checkbox',{name:'Selfie'});
+                assert.equal(await roleBox.isChecked(),false);
+                const [roleSaved]=await Promise.all([
+                  page.waitForResponse(r=>new URL(r.url()).pathname==='/rest/v1/rpc/ns_set_attendance_scope_rule'&&r.request().method()==='POST'),
+                  roleBox.click()
+                ]);
+                assert.equal(roleSaved.status(),200,'manager role policy RPC status');
                 await breakGroup.getByRole('checkbox',{name:'Selfie'}).waitFor();
                 for(let i=0;i<30;i++){if(await breakGroup.getByRole('checkbox',{name:'Selfie'}).isChecked().catch(()=>false)&&await scopePicker.isEnabled().catch(()=>false))break;await pause(200);}
                 proofCheckpoint='select policy scope by workstation';
@@ -920,9 +924,13 @@ jobs:
                 proofCheckpoint='select authorized policy workstation';
                 await rulePostPicker.selectOption(post.id);
                 proofCheckpoint='persist policy for workstation';
-                const postSaved=page.waitForResponse(r=>new URL(r.url()).pathname==='/rest/v1/rpc/ns_set_attendance_scope_rule'&&r.request().method()==='POST');
-                await breakGroup.getByRole('checkbox',{name:'GPS'}).check();
-                assert.equal((await postSaved).status(),200);
+                const postBox=breakGroup.getByRole('checkbox',{name:'GPS'});
+                assert.equal(await postBox.isChecked(),false);
+                const [postSaved]=await Promise.all([
+                  page.waitForResponse(r=>new URL(r.url()).pathname==='/rest/v1/rpc/ns_set_attendance_scope_rule'&&r.request().method()==='POST'),
+                  postBox.click()
+                ]);
+                assert.equal(postSaved.status(),200,'manager workstation policy RPC status');
                 const effective=await success(base+'/rest/v1/rpc/ns_attendance_effective_rules',{p_org:proof.org.id,p_site:proof.site.id,p_post:post.id},auth.access_token,anon);
                 assert.ok(effective.some(x=>x.event_type==='staff_break_start'&&x.require_gps&&x.require_selfie&&x.revision>=2));
                 await scopePicker.selectOption('site');
