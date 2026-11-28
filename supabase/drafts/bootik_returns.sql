@@ -39,6 +39,8 @@ begin
   where c.id=chk and c.noncash_fcfa=0 and c.credit_fcfa=0 and c.cash_fcfa=c.total_fcfa and (r.organization_id,r.app_id,r.activity_id,r.location_id)=(p_org,p_app,p_activity,p_site) and (x.organization_id,x.app_id,x.activity_id,x.location_id)=(p_org,p_app,p_activity,p_site) and x.id=sl
   and bootik.bk_resource_allowed(p_org,p_app,p_actor,p_site,'register',r.id);
   if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  -- Serialize returns with loyalty award/redemption calculations.
+  perform pg_advisory_xact_lock(hashtextextended(p_org::text||':loyalty:'||p_site::text||p_activity::text,0));
   perform pg_advisory_xact_lock(hashtextextended(p_org::text||':return-sale:'||sl::text,0));
   select * into prior from bootik.bk_customer_returns where id=p_id and organization_id=p_org and app_id=p_app;
   if found then
