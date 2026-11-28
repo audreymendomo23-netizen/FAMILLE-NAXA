@@ -155,6 +155,19 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  await page.getByRole('button',{name:'Charges et échéances',exact:true}).click();
  await page.getByRole('button',{name:'Charger les charges',exact:true}).click();
  await page.getByText('Restant confirmé : 0 FCFA · Prévu non confirmé : 0 FCFA',{exact:true}).waitFor();
+ // Chromium with explicit test-only geolocation; no real location collected.
+ await context.grantPermissions(['geolocation']);await context.setGeolocation({latitude:4.05,longitude:9.7,accuracy:15});
+ await page.getByRole('button',{name:'Charger les activités de pointage',exact:true}).click();
+ await page.getByLabel('Activité de pointage',{exact:true}).selectOption(v);
+ await page.getByRole('button',{name:'Charger les présences',exact:true}).click();
+ await page.getByRole('button',{name:'Prise de service',exact:true}).click();
+ await page.getByText('État personnel : En service',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Début de pause',exact:true}).click();
+ await page.getByRole('button',{name:'Fin de pause',exact:true}).click();
+ await page.getByRole('button',{name:'Fin de service',exact:true}).click();
+ await page.getByText('État personnel : Hors service',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Charger les dossiers CRM',exact:true}).click();
+ await page.getByLabel('Dossier client',{exact:true}).waitFor();
  // Register lifecycle and cash basket through the real web interface.
  await page.getByRole('button',{name:'Charger les activités caisse',exact:true}).click();await page.getByLabel('Activité caisse',{exact:true}).selectOption(v);
  await page.getByRole('button',{name:'Charger les caisses et articles',exact:true}).click();

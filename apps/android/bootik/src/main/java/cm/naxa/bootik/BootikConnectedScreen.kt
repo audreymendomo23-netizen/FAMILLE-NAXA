@@ -133,6 +133,7 @@ import org.json.JSONObject
  Button(enabled=!busy&&current.role!="staff",onClick={task{val result=api.operation(current,site,"trial",JSONObject().put("universe",universe).put("plan",plan));message="Fin d’essai : "+result.getString("expires_at")}}){Text("Activer les 72 heures")}
  key(current.organization,current.member,site){BootikSecurityPanel(api,current,site)}
  BootikPaymentPanel(api,current,site,universe,plan)
+ key(current.organization,current.member,site,"attendance"){BootikAttendancePanel(api,current,site)}
  if(current.role!="staff")key(current.organization,current.member,site){BootikMasterPanel(api,current,site)}
  Text("Caisse et ventes",modifier=Modifier.bringIntoViewRequester(cash),style=MaterialTheme.typography.titleMedium)
  key(current.organization,current.member,site){BootikCashPanel(api,current,site)}

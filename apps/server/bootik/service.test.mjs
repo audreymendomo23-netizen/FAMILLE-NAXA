@@ -341,6 +341,38 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  await assert.rejects(db.query('delete from bootik.bk_charge_settlements where occurrence_id=$1',[occId]));
  await one("update bootik.bk_members set role='manager' where organization_id=$1 and app_id=$2 and user_id=$3",[o,a,u]);
 
+
+ // Staff self-only attendance, immutable GPS proof and valid transitions.
+ const att=(kind,extra={})=>({activity_id:v,request_id:randomUUID(),kind,...extra});
+ assert.equal((await call('attendance-record',att('clock_in'))).status,400);
+ const gps={latitude:4.05,longitude:9.7,accuracy_m:20,gps_at:new Date().toISOString()};
+ assert.equal((await call('attendance-record',att('clock_in',{...gps,gps_at:'2020-01-01T00:00:00Z'}))).status,400);
+ const startAtt=att('clock_in',gps);
+ assert.equal((await call('attendance-record',startAtt)).body.result.event_id,startAtt.request_id);
+ assert.equal((await call('attendance-record',startAtt)).body.result.event_id,startAtt.request_id);
+ assert.equal((await call('attendance-record',{...startAtt,latitude:5})).status,400);
+ assert.equal((await call('attendance-record',att('clock_in',gps))).status,400);
+ assert.equal((await call('attendance-record',att('break_end'))).status,400);
+ assert.equal((await call('attendance-record',att('break_start'))).status,200);
+ assert.equal((await call('attendance-record',att('clock_out',gps))).status,400);
+ assert.equal((await call('attendance-record',att('break_end'))).status,200);
+ assert.equal((await call('attendance-record',att('clock_out',gps))).status,200);
+ const attState=(await call('attendance-state',{activity_id:v,team:false})).body.result;
+ assert.equal(attState.current_state,'off');assert.equal(attState.items.length,4);assert.ok(attState.items.every(x=>x.actor===u&&!('latitude' in x)));
+ assert.equal((await call('attendance-state',{activity_id:v,team:true})).status,200);
+ assert.equal((await call('attendance-state',{activity_id:v,team:false},foreign)).status,403);
+ await assert.rejects(db.query('delete from bootik.bk_attendance_events where id=$1',[startAtt.request_id]));
+ // Customer dossier consent, segments, immutable historical change.
+ const crmState=await call('crm-profiles',{activity_id:v});assert.equal(crmState.status,200);const crmCustomer=crmState.body.result.items.find(x=>x.display_name==='Client');assert.ok(crmCustomer);
+ const crm={activity_id:v,request_id:randomUUID(),customer_id:crmCustomer.id,segment:'loyal',consent:'granted',channel:'whatsapp',note:'Client régulier',reason:'Accord déclaré test'};
+ assert.equal((await call('crm-profile-save',crm)).body.result.event_id,crm.request_id);
+ assert.equal((await call('crm-profile-save',crm)).body.result.event_id,crm.request_id);
+ assert.equal((await call('crm-profile-save',{...crm,request_id:randomUUID(),consent:'withdrawn'})).status,400);
+ assert.equal((await call('crm-profile-save',{...crm,request_id:randomUUID(),consent:'withdrawn',channel:'none',reason:'Retrait demandé'})).status,200);
+ const crmAfter=(await call('crm-profiles',{activity_id:v})).body.result.items.find(x=>x.id===crmCustomer.id);assert.equal(crmAfter.segment,'loyal');assert.equal(crmAfter.consent,'withdrawn');assert.equal(crmAfter.channel,'none');
+ assert.equal((await call('crm-profile-save',{...crm,activity_id:dist,request_id:randomUUID()})).status,403);
+ await assert.rejects(db.query('delete from bootik.bk_customer_profile_events where id=$1',[crm.request_id]));
+
  const cash=async(kind,p,site=s)=>call('cash-action',{kind,activity_id:v,request_id:randomUUID(),...p},site);
  const regId=randomUUID(),reg={request_id:regId,code:'CAISSE-1',name:'Principale'};assert.equal((await cash('register',reg)).status,200);
  assert.equal((await cash('register',reg)).body.result.register_id,regId);

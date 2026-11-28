@@ -1,4 +1,4 @@
-import React,{useRef,useState}from'react';import{FinancePanel}from './FinancePanel';import{ManagementPanel}from './ManagementPanel';import{BusinessPanel}from './BusinessPanel';
+import React,{useRef,useState}from'react';import{FinancePanel}from './FinancePanel';import{ManagementPanel}from './ManagementPanel';import{CrmProfilesPanel}from './CrmProfilesPanel';import{BusinessPanel}from './BusinessPanel';
 import{PurchasePanel}from './PurchasePanel';import{StockImportPanel}from './StockImportPanel';import{operation}from './operations.mjs';
 export function MasterPanel({base,session,site}:{base:string,session:any,site:string}){
  const [activities,A]=useState<any[]>([]),[activity,V]=useState(''),[kind,K]=useState('item'),[name,N]=useState(''),[sku,S]=useState(''),[unit,U]=useState('unit'),[price,P]=useState(''),[barcode,C]=useState(''),[phone,H]=useState(''),[email,E]=useState(''),[wa,W]=useState(''),[terms,T]=useState('0'),[partners,L]=useState<any>(null),[dashboard,D]=useState<any>(null),[message,M]=useState(''),[busy,B]=useState(false);
@@ -18,6 +18,7 @@ export function MasterPanel({base,session,site}:{base:string,session:any,site:st
  {partners&&<>{['customers','suppliers'].map(k=><section key={k}><h3>{k==='customers'?'Clients':'Fournisseurs'}</h3>{partners[k].map((x:any)=><p key={x.id}>{x.display_name} · {x.phone||'—'}</p>)}</section>)}</>}
  {activity&&<BusinessPanel key={'business:'+activity} base={base} session={session} site={site} activity={activity} activityName={activities.find(a=>a.id===activity)?.display_name||activity}/>}
  {activity&&<FinancePanel key={'finance:'+activity} base={base} session={session} site={site} activity={activity}/>}
+ {activity&&<CrmProfilesPanel key={'crm:'+activity} base={base} session={session} site={site} activity={activity}/>}
  {activity&&<ManagementPanel key={'management:'+activity} base={base} session={session} site={site} activity={activity}/>}
  {activity&&<PurchasePanel key={'purchase:'+activity} base={base} session={session} site={site} activity={activity}/>}
  {activity&&<StockImportPanel key={activity} base={base} session={session} site={site} activity={activity}/>}
