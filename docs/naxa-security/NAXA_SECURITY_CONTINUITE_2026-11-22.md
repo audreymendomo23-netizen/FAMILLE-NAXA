@@ -715,3 +715,7 @@ Les runs 46107593860, 46107593861 et 46107593923 ont révélé trois écarts dis
 ### 28 novembre 2026 — Deuxième qualification QR et émulateur
 
 Le contrat QR et l’aller-retour Chromium sur canevas sont réussis localement. Le scénario PostgreSQL/Chromium 46193455607 expire toujours sur le QR de pointage. Les modules graphiques du QR utilisent désormais une échelle entière. Le laboratoire 46193373657 s’est arrêté avant instrumentation, faute de KVM accessible. Il utilise désormais le mode logiciel lorsque KVM manque et exige toujours les sept tests instrumentés. Le gate commun 46193373607 franchit le contrôle TypeScript puis bloque sur le BuildConfig NAXA SERVICES régénéré par l’aperçu historique. Les deux champs d’authentification attendus sont déclarés vides dans cet aperçu. Une nouvelle qualification est requise.
+
+### 28 novembre 2026 — Relance du parcours QR de vacation
+
+Le run 46194261650 a franchi les contrôles PostgreSQL et les parcours Chromium jusqu’au QR de vacation. Le scanner n’a pas confirmé la lecture du fichier issu de la capture d’écran à la largeur mobile. La recette d240bc09 téléverse désormais les octets du canevas généré dans l’interface puis exige le statut de décodage, le bon code lu et le reçu serveur. Le [run 46195331537](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46195331537) est lancé. La qualification Android virtuelle suit le [run 46194261563](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194261563), et le matériel physique garde sa preuve dédiée.
