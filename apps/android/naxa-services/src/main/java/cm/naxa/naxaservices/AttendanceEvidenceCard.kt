@@ -49,6 +49,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 private data class AttendanceRule(val revision:Long=0,val gps:Boolean=false,val selfie:Boolean=false)
+private data class ScopedAttendanceRule(val event:String,val kind:String,val key:String,val gps:Boolean,val selfie:Boolean)
 private data class CapturedSelfie(val bytes:ByteArray,val at:Long,val elapsed:Long)
 private val attendanceActions=listOf("staff_clock_in","staff_break_start","staff_break_end","staff_clock_out")
 @SuppressLint("MissingPermission")
@@ -138,6 +139,10 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
   val labels=mapOf("staff_clock_in" to tr("Prise de service","Start shift","Fuɗɗo golle"),"staff_break_start" to tr("Début de pause","Start break","Fuɗɗo fowtude"),"staff_break_end" to tr("Fin de pause","End break","Timmin fowtude"),"staff_clock_out" to tr("Fin de service","End shift","Timmin golle"))
   val manager=session.account.roleCode in listOf("promoter","network_manager","site_manager")
   var rules by remember{mutableStateOf<Map<String,AttendanceRule>>(emptyMap())}
+  var effectiveRules by remember{mutableStateOf<Map<String,AttendanceRule>>(emptyMap())}
+  var scopedRules by remember{mutableStateOf<List<ScopedAttendanceRule>>(emptyList())}
+  var scopeKind by remember{mutableStateOf("site")};var scopeKey by remember{mutableStateOf("")};var scopeMenu by remember{mutableStateOf(false)};var keyMenu by remember{mutableStateOf(false)}
+  var availablePosts by remember{mutableStateOf<List<Pair<String,String>>>(emptyList())}
   var loaded by remember{mutableStateOf(false)};var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)};var queued by remember{mutableStateOf(false)}
   var selected by remember{mutableStateOf("staff_clock_in")};var reload by remember{mutableIntStateOf(0)}
   val journal=remember(context,session.account.organizationId,session.account.memberId,session.deviceId,siteId,workstationId){AttendanceProofJournal(context,session.account.organizationId,session.account.memberId,session.deviceId,siteId,workstationId)}
@@ -158,7 +163,8 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
   }
   var location by remember{mutableStateOf<Location?>(null)};var selfie by remember{mutableStateOf<CapturedSelfie?>(null)};var camera by remember{mutableStateOf(false)}
   fun effectiveRule(a:String):AttendanceRule {val p=rules[a]?:AttendanceRule();return if(a=="staff_clock_in"||a=="staff_clock_out")p.copy(gps=true)else p}
-  val rule=effectiveRule(selected)
+  val rule=effectiveRules[selected]?:AttendanceRule()
+  fun configuredRule(a:String):AttendanceRule{val base=effectiveRule(a);if(scopeKind=="site")return base;val item=scopedRules.firstOrNull{it.event==a&&it.kind==scopeKind&&it.key==scopeKey};return AttendanceRule(base.revision,item?.gps?:false,item?.selfie?:false)}
   fun clear(){camera=false;location=null;selfie?.bytes?.fill(0);selfie=null;queued=false}
   DisposableEffect(Unit){onDispose{selfie?.bytes?.fill(0)}}
   LaunchedEffect(reload,session.accessToken){
@@ -167,8 +173,12 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
     val org=UUID.fromString(latest.account.organizationId);val site=UUID.fromString(siteId)
     val array=JSONArray(StaffRosterApi.call(latest,"ns_attendance_policies?select=event_type,revision,require_gps,require_selfie&org_id=eq."+org+"&site_id=eq."+site))
     rules=(0 until array.length()).mapNotNull{array.optJSONObject(it)}.associate{it.getString("event_type") to AttendanceRule(it.getLong("revision"),it.getBoolean("require_gps"),it.getBoolean("require_selfie"))}
+    val effective=JSONArray(StaffRosterApi.call(latest,"rpc/ns_attendance_effective_rules",JSONObject().put("p_org",org.toString()).put("p_site",site.toString()).put("p_post",workstationId?:JSONObject.NULL)))
+    effectiveRules=(0 until effective.length()).mapNotNull{effective.optJSONObject(it)}.associate{it.getString("event_type") to AttendanceRule(it.getLong("revision"),it.getBoolean("require_gps"),it.getBoolean("require_selfie"))}
+    require(effectiveRules.keys==attendanceActions.toSet())
+    if(manager){val scoped=JSONArray(StaffRosterApi.call(latest,"ns_attendance_scope_rules?select=event_type,scope_kind,scope_key,require_gps,require_selfie&org_id=eq."+org+"&site_id=eq."+site));scopedRules=(0 until scoped.length()).mapNotNull{scoped.optJSONObject(it)}.map{ScopedAttendanceRule(it.getString("event_type"),it.getString("scope_kind"),it.getString("scope_key"),it.getBoolean("require_gps"),it.getBoolean("require_selfie"))}}
     loaded=true;error=false
-   }catch(c:CancellationException){throw c}catch(_:Exception){error=true;rules=emptyMap()}
+   }catch(c:CancellationException){throw c}catch(_:Exception){error=true;rules=emptyMap();effectiveRules=emptyMap();scopedRules=emptyList()}
   }
   fun gps(){
    if(busy)return;busy=true;error=false;location=null
@@ -262,11 +272,27 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
      withContext(Dispatchers.IO){journal.remove(id)};pending=null
     }catch(c:CancellationException){throw c}catch(_:Exception){error=true}finally{busy=false}}}}){Text(tr("Abandonner","Discard","Accu"))}},dismissButton={TextButton(onClick={discard=false}){Text(tr("Annuler","Cancel","Haaytu"))}})
     if(loaded&&journalReady&&pending==null){
-     if(manager)attendanceActions.forEach{a->
-      val p=effectiveRule(a)
+     if(manager){
+      val roles=listOf("promoter" to tr("Promoteur","Promoter","Jom golle"),"network_manager" to tr("Responsable réseau","Network manager","Hooreejo laylaytol"),"site_manager" to tr("Responsable site","Site manager","Hooreejo nokkuure"),"workstation_manager" to tr("Responsable poste","Workstation manager","Hooreejo nokkuure golle"),"cashier" to tr("Caissier","Cashier","Jom keesu"),"receptionist" to tr("Réceptionniste","Receptionist","Jaɓɓo"),"hair_stylist" to tr("Coiffeur","Hair stylist","Gollotooɗo sukundu"),"pressing_operator" to tr("Opérateur pressing","Laundry operator","Gollotooɗo lootugol"),"stock_manager" to tr("Gestionnaire stock","Stock manager","Jom jawdi"),"accountant" to tr("Comptable","Accountant","Limtooɗo"))
+      val kinds=listOf("site" to tr("Site entier","Whole site","Nokkuure fof"),"role" to tr("Rôle","Role","Golle"),"post" to tr("Poste","Workstation","Nokkuure golle"))
+      Text(tr("Portée de la règle","Policy scope","Yamiroore"))
+      Box {OutlinedButton(enabled=!busy,onClick={scopeMenu=true}){Text(kinds.first{it.first==scopeKind}.second)}
+       DropdownMenu(expanded=scopeMenu,onDismissRequest={scopeMenu=false}){kinds.forEach{(kind,label)->DropdownMenuItem(text={Text(label)},onClick={scopeKind=kind;scopeKey="";scopeMenu=false})}}}
+      if(scopeKind=="post")OutlinedButton(enabled=!busy,onClick={busy=true;error=false;scope.launch{try{
+       val p=JSONArray(StaffRosterApi.call(latest,"ns_workstations?select=id,name&org_id=eq."+UUID.fromString(latest.account.organizationId)+"&site_id=eq."+UUID.fromString(siteId)+"&status=eq.active"))
+       availablePosts=(0 until p.length()).mapNotNull{p.optJSONObject(it)}.map{it.getString("id") to it.getString("name")}
+      }catch(c:CancellationException){throw c}catch(_:Exception){error=true;availablePosts=emptyList()}finally{busy=false}}}){Text(tr("Charger les postes","Load workstations","Hollu nokkuuji"))}
+      if(scopeKind!="site"){val options=if(scopeKind=="role")roles else availablePosts
+       Box {OutlinedButton(enabled=!busy&&options.isNotEmpty(),onClick={keyMenu=true}){Text(options.firstOrNull{it.first==scopeKey}?.second?:tr("Choisir","Choose","Suɓo"))}
+        DropdownMenu(expanded=keyMenu,onDismissRequest={keyMenu=false}){options.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={scopeKey=key;keyMenu=false})}}}
+       Text(tr("Les règles de rôle et de poste renforcent la règle du site.","Role and workstation rules add to the site rule.","Yamirooje ɓeydata yamiroore nokkuure."))
+      }
+      attendanceActions.forEach{a->
+      val p=configuredRule(a)
       Text(labels.getValue(a))
-      Row{Checkbox(p.gps,{v->if(!busy){busy=true;scope.launch{try{StaffRosterApi.call(latest,"rpc/ns_set_attendance_policy",JSONObject().put("p_org",latest.account.organizationId).put("p_site",siteId).put("p_event",a).put("p_revision",p.revision).put("p_gps",v).put("p_selfie",p.selfie));clear();reload++}catch(c:CancellationException){throw c}catch(_:Exception){error=true;loaded=false}finally{busy=false}}}},enabled=!busy&&a!="staff_clock_in"&&a!="staff_clock_out");Text("GPS")
-       Checkbox(p.selfie,{v->if(!busy){busy=true;scope.launch{try{StaffRosterApi.call(latest,"rpc/ns_set_attendance_policy",JSONObject().put("p_org",latest.account.organizationId).put("p_site",siteId).put("p_event",a).put("p_revision",p.revision).put("p_gps",p.gps).put("p_selfie",v));clear();reload++}catch(c:CancellationException){throw c}catch(_:Exception){error=true;loaded=false}finally{busy=false}}}},enabled=!busy);Text("Selfie")}
+      Row{Checkbox(p.gps,{v->if(!busy){busy=true;scope.launch{try{run{val data=JSONObject().put("p_org",latest.account.organizationId).put("p_site",siteId).put("p_event",a).put("p_revision",p.revision).put("p_gps",v).put("p_selfie",p.selfie);if(scopeKind=="site")StaffRosterApi.call(latest,"rpc/ns_set_attendance_policy",data)else{require(scopeKey.isNotBlank());StaffRosterApi.call(latest,"rpc/ns_set_attendance_scope_rule",data.put("p_kind",scopeKind).put("p_key",scopeKey))}};clear();reload++}catch(c:CancellationException){throw c}catch(_:Exception){error=true;loaded=false}finally{busy=false}}}},enabled=!busy&&(scopeKind=="site"||scopeKey.isNotBlank())&&(scopeKind!="site"||(a!="staff_clock_in"&&a!="staff_clock_out")));Text("GPS")
+       Checkbox(p.selfie,{v->if(!busy){busy=true;scope.launch{try{run{val data=JSONObject().put("p_org",latest.account.organizationId).put("p_site",siteId).put("p_event",a).put("p_revision",p.revision).put("p_gps",p.gps).put("p_selfie",v);if(scopeKind=="site")StaffRosterApi.call(latest,"rpc/ns_set_attendance_policy",data)else{require(scopeKey.isNotBlank());StaffRosterApi.call(latest,"rpc/ns_set_attendance_scope_rule",data.put("p_kind",scopeKind).put("p_key",scopeKey))}};clear();reload++}catch(c:CancellationException){throw c}catch(_:Exception){error=true;loaded=false}finally{busy=false}}}},enabled=!busy&&(scopeKind=="site"||scopeKey.isNotBlank()));Text("Selfie")}
+      }
      }
      attendanceActions.forEach{a->OutlinedButton(onClick={clear();selected=a},enabled=!busy){Text((if(selected==a)"✓ "else "")+labels.getValue(a))}}
      if(rule.gps)OutlinedButton(onClick={if(ContextCompat.checkSelfPermission(context,Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED)gps()else gpsPermission.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION))},enabled=!busy){Text(if(location!=null)tr("Position obtenue","Location captured","Nokkuure heɓiima")else "GPS")}
