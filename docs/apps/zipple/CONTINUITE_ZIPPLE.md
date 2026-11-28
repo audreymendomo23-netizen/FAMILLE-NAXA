@@ -898,3 +898,7 @@ Base 8b02024. Carte à emporter réutilisée explicitement pour le pilote (catal
 ### 28 novembre 2026 — Qualification de la livraison pilote et du suivi client
 
 Au SHA f412b831, sept workflows réussis. La campagne Supabase locale 46065991982 termine à 13/13 jobs, dont Web, Android, API et les quatre vagues du registre de 179 recettes. Une vague réussie peut encore contenir des scénarios partiels ou sans preuve indépendante. Le suivi public pilote invalide désormais une réponse automatique ancienne lorsqu’une action manuelle débute et évite les lectures concurrentes. La remise simulée, le support central et les intégrations réelles conservent leurs conditions de qualification respectives.
+
+### 28 novembre 2026 — Recette métier du correctif de suivi client
+
+Le candidat ffa0dc67 valide les 13 jobs de la campagne [46193375755](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46193375755), notamment Android, les parcours Web, l’API et les quatre vagues métier. Une recette Chromium ciblée a reproduit une réponse de lecture retardée pendant la confirmation de remise et vérifié que la remise restait confirmée à la réception de cette réponse. Les réserves externes et les recettes sans preuve individuelle restent explicites dans le registre.
