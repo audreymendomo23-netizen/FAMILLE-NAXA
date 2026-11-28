@@ -107,6 +107,7 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
 
  await page.getByRole('button',{name:'Actualiser le pilotage métier',exact:true}).click();
  await page.getByText('Commandes ouvertes : 1 · Dette fournisseurs : 180 FCFA',{exact:true}).waitFor();
+ await page.getByText('Examiner les échéances fournisseurs et rapprocher les règlements.',{exact:true}).waitFor();
  await page.getByRole('button',{name:'Charger le suivi CRM',exact:true}).click();
  await page.getByLabel('Tiers du suivi',{exact:true}).selectOption('supplier:'+supplier.id);
  const due=(await one("select (now() at time zone 'Africa/Douala')::date::text as d")).d;
@@ -193,6 +194,7 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  await page.getByRole('button',{name:'Charger la fidélité',exact:true}).click();
  await page.getByRole('button',{name:'Adhérents et parrainage',exact:true}).click();
  await page.getByRole('button',{name:'Points et récompenses',exact:true}).click();
+ await page.getByRole('button',{name:'Charger les campagnes',exact:true}).click();await page.getByText(/Brouillons uniquement\. Aucun tirage/).waitFor();assert.equal(await page.getByRole('button',{name:'Enregistrer le brouillon',exact:true}).count(),0);
  // Restore the imported lot with the same real stock receipt path, for the later transfer.
  await refresh();await search.fill('BROWSER-LOT');await page.getByLabel('Article',{exact:true}).selectOption(secondLot.id);
  await page.getByLabel('Quantité',{exact:true}).fill('1');await page.getByLabel('Type de mouvement',{exact:true}).selectOption('receipt');await page.getByLabel('Coût total rendu FCFA (facultatif)',{exact:true}).fill('100');await page.getByLabel('Motif / référence de stock',{exact:true}).fill('Réception suivante');
@@ -209,6 +211,7 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  await captureCredit(paymentDb,device,{channel:'orange_money',direction:'merchant_credit',success:true,sender_origin_id:'OrangeMoney',reference:ref,amount_fcfa:4000,destination:dest,provider_at:when,evidence_sha:createHash('sha256').update('merchant test '+ref).digest('hex')});assert.equal(await reconcilePending(paymentDb),1);
  await page.getByRole('button',{name:'Vérifier le statut',exact:true}).click();await page.getByText('État : Confirmé',{exact:true}).waitFor();
  assert.equal(await page.getByRole('button',{name:'Visioconférence',exact:true}).isDisabled(),true);await page.getByLabel('Je consens à demander une session multimédia').check();await page.getByRole('button',{name:'Visioconférence',exact:true}).click();await page.getByText('Demande enregistrée, flux non démarré',{exact:true}).waitFor();await page.getByRole('button',{name:'Annuler la demande',exact:true}).click();await page.getByText('Demande annulée',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Assistance',exact:true}).click();await page.getByText('Demande enregistrée, flux non démarré',{exact:true}).waitFor();await page.getByRole('button',{name:'Charger mes tickets',exact:true}).click();await page.getByRole('button',{name:'Sélectionner ce ticket',exact:true}).first().click();await page.getByLabel('Message de suivi',{exact:true}).fill('Suivi navigateur du ticket');await page.getByRole('button',{name:'Enregistrer le message',exact:true}).click();await page.getByText('Suivi navigateur du ticket',{exact:true}).waitFor();await page.getByRole('button',{name:'Annuler la demande',exact:true}).click();await page.getByText('Demande annulée',{exact:true}).waitFor();
  // Two-site receipt is independently confirmed through UI after renewed site list.
  await page.getByRole('button',{name:'Se déconnecter',exact:true}).click();await page.getByRole('button',{name:'Se connecter',exact:true}).waitFor();
  await one('insert into bootik.bk_activity_locations(app_id,organization_id,activity_id,location_id) values($1,$2,$3,$4)',[a,o,v,other]);

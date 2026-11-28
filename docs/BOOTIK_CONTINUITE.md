@@ -551,3 +551,5 @@ Reprise du principe NAXA SERVICES v24/v25 : registre planning, taux de commissio
 
 ### Engagement — priorités 7/8/9 (fondations)
 Reprise des principes NAXA SERVICES v5 promotions et pont support : brouillon de campagne/poids de lots/règlement, activation interdite (aucun tirage ni récompense), FAQ et historique des tickets/messages du demandeur, idempotence et isolement. Pas de faux livechat, pas de transmission centrale attestée. Conseils de gestion déterministes à partir du pilotage réel (pattern PerformanceEngine), pas de modèle IA ni d'exécution autonome. À compléter : validation juridique et tirage sécurisé, pont central avec réponses opérateur, passerelle IA réelle et tests dédiés.
+
+Qualification fonctionnelle cumulée : assertions API et navigateur étendues au conseil de gestion, aux campagnes inactives (manager sans création), au suivi de ticket. Derniers résultats acquis : 46191289845 (retours) et 46191858226 (fidélité corrigée), 5/5. RH/engagement : consulter les runs de leurs HEAD ; aucun déploiement ni migration hébergée.
