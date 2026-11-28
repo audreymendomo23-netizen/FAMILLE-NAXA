@@ -105,6 +105,27 @@ jobs:
           supabase start --help >/dev/null
           supabase status --help >/dev/null
           supabase init
+          # Email catcher is not part of the Services authentication path. Keep it
+          # enabled, but allocate a fresh loopback host port instead of 54324.
+          python3 - <<'PY'
+          import pathlib, re, socket, tomllib
+          p = pathlib.Path("supabase/config.toml")
+          raw = p.read_text()
+          parsed = tomllib.loads(raw)
+          sections = [name for name in ("inbucket", "mailpit") if name in parsed]
+          if len(sections) != 1 or "port" not in parsed[sections[0]]:
+              raise SystemExit("Unexpected local mail configuration")
+          with socket.socket() as sock:
+              sock.bind(("127.0.0.1", 0))
+              port = sock.getsockname()[1]
+          section = sections[0]
+          pattern = r"(?ms)(^\[" + re.escape(section) + r"\]\s*\n(?:(?!^\[).)*?^port\s*=\s*)\d+"
+          updated, count = re.subn(pattern, lambda m: m.group(1) + str(port), raw, count=1)
+          if count != 1 or tomllib.loads(updated)[section]["port"] != port:
+              raise SystemExit("Local mail port replacement failed")
+          p.write_text(updated)
+          print("Isolated mail catcher port configured:", port)
+          PY
           supabase start
           supabase status -o env > "$RUNNER_TEMP/ns-replay.env"
           chmod 600 "$RUNNER_TEMP/ns-replay.env"
