@@ -723,3 +723,7 @@ Le run 46194261650 a franchi les contrôles PostgreSQL et les parcours Chromium 
 ### 28 novembre 2026 — Relance GPS instrumentée
 
 Le mode de secours du laboratoire a démarré l’émulateur Android 35 et exécuté les sept cas. Le cas gps02 du [run 46194261563](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194261563) a échoué car le fournisseur synthétique personnalisé n’a livré aucune position au listener. Le candidat 6695cd10 exerce désormais l’injection sur le fournisseur GPS utilisé par l’application, uniquement en émulateur. Il exige qu’Android marque l’échantillon comme synthétique et que le filtre de production le refuse. La [nouvelle recette](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46195417708) est lancée.
+
+### 28 novembre 2026 — Parcours de pointage QR PostgreSQL/Chromium validé
+
+Le [run 46195331537](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46195331537) associé au candidat d240bc09 termine en succès. La campagne complète incluant le décodage de l’image originale du canevas de la vacation, le reçu et la revue du pointage est validée. Le laboratoire Android du candidat 6695cd10 et les preuves sur matériel physique restent suivis à part.
