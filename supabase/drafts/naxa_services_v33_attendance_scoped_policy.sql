@@ -197,7 +197,7 @@ create or replace function public.ns_attendance_selfie_upload_allowed(p_name tex
 returns boolean language sql stable security definer set search_path='' as $f$
  select exists(select 1 from public.ns_members m join public.ns_sites s on s.org_id=m.org_id
  where m.id=public.ns_current_member_id(m.org_id) and public.ns_attendance_any_site_operation(m.org_id,s.id)
- and p_name ~ ('^'||m.org_id::text||'/'||s.id::text||'/'||m.id::text||'/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}[.]jpg)
+ and p_name ~ ('^'||m.org_id::text||'/'||s.id::text||'/'||m.id::text||'/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}[.]jpg$')
  and not exists(select 1 from public.ns_attendance_evidence e where e.selfie_path=p_name))
 $f$;
 
@@ -209,7 +209,7 @@ returns boolean language sql stable security definer set search_path='' as $f$
  join public.ns_sites s on s.org_id=m.org_id
  where o.bucket_id='ns-attendance-selfies' and o.name=p_name and o.owner_id=auth.uid()::text
  and o.created_at>=now()-interval '5 minutes' and o.metadata->>'mimetype'='image/jpeg'
- and p_name ~ ('^'||m.org_id::text||'/'||s.id::text||'/'||m.id::text||'/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}[.]jpg)
+ and p_name ~ ('^'||m.org_id::text||'/'||s.id::text||'/'||m.id::text||'/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}[.]jpg$')
  and public.ns_attendance_any_site_operation(m.org_id,s.id)
  and not exists(select 1 from public.ns_attendance_evidence e where e.selfie_path=p_name))
 $f$;

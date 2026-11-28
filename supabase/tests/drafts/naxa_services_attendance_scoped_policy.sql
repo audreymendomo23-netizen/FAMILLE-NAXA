@@ -41,6 +41,8 @@ select 'PASS scoped additive attendance, anti-bypass, stale revision, manager au
 -- Existing workstation-only assignment must never gain general site operation.
 update public.ns_member_scopes set scope_type='workstation',scope_id='40000000-0000-4000-8000-000000000091',workstation_id='40000000-0000-4000-8000-000000000091'
  where member_id='60000000-0000-4000-8000-000000000092';
+-- Match the production constraint's initially deferred behavior after the v21 assertions.
+set constraints public.ns_attendance_evidence_event_id_fkey deferred;
 set local role authenticated;
 do $qa$ declare o uuid:='20000000-0000-4000-8000-000000000091';s uuid:='30000000-0000-4000-8000-000000000091';p uuid:='40000000-0000-4000-8000-000000000091';p2 uuid:='40000000-0000-4000-8000-000000000092';m uuid:='60000000-0000-4000-8000-000000000092';d uuid:=current_setting('qa.attendance_device')::uuid;e uuid:=gen_random_uuid();t timestamptz:=clock_timestamp();r bigint;v jsonb;
 begin
@@ -55,6 +57,7 @@ begin
  if v->>'status' is distinct from 'applied' then raise exception 'Authorized workstation receipt not applied: %',v;end if;
 end $qa$;
 reset role;
+set constraints public.ns_attendance_evidence_event_id_fkey immediate;
 -- Synthetic metadata for pending read/authorization; binary transfer is a separate real Storage recipe.
 insert into storage.objects(bucket_id,name,owner_id,metadata,created_at,updated_at) values
  ('ns-attendance-selfies','20000000-0000-4000-8000-000000000091/30000000-0000-4000-8000-000000000091/60000000-0000-4000-8000-000000000092/70000000-0000-4000-8000-000000000198.jpg','10000000-0000-4000-8000-000000000092','{"mimetype":"image/jpeg"}',now(),now()),
