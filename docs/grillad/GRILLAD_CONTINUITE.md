@@ -875,3 +875,7 @@ Sur d4a0ecdf, l’initialisation des recettes Auth locales et Android connecté 
 ### 28 novembre 2026 — Résultats et correction suivante
 
 Le SQL embarqué confirme désormais l’essai de 72 heures, son rejeu exact, le refus d’un autre sujet et d’une session étrangère. Le job Android connecté 141129008367 s’arrête avant la recette, car Docker ne peut pas allouer 54322. Le banc sélectionne des ports API/DB libres et vérifie que les URL restent sur la boucle locale. Configuration TOML et refus d’un hôte distant vérifiés localement.
+
+### 28 novembre 2026 — Recette Android connectée confirmée
+
+Le candidat applicatif 08d282f9 a terminé la recette Android native connectée [46194133701](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194133701) avec succès. Le banc a provisionné GoTrue local et exécuté l’instrumentation sur émulateur sur des ports de recette isolés. La campagne Web [46194133675](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194133675) et le gate de construction [46194133627](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194133627) restent suivis sur ce candidat. Les essais physiques et le déploiement commercial des trois voies d’entrée exigent leurs propres preuves.
