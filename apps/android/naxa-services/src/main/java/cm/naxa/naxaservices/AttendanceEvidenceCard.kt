@@ -3,6 +3,10 @@ package cm.naxa.naxaservices
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.ContextWrapper
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleEventObserver
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.SurfaceTexture
@@ -51,6 +55,11 @@ import kotlin.coroutines.resumeWithException
 private data class AttendanceRule(val revision:Long=0,val gps:Boolean=false,val selfie:Boolean=false)
 private data class ScopedAttendanceRule(val event:String,val kind:String,val key:String,val gps:Boolean,val selfie:Boolean)
 private data class CapturedSelfie(val bytes:ByteArray,val at:Long,val elapsed:Long)
+private fun attendanceLifecycle(context:Context):LifecycleOwner? {
+ var current:Context?=context
+ repeat(12){val value=current?:return null;if(value is LifecycleOwner)return value;current=(value as? ContextWrapper)?.baseContext?.takeUnless{it===value}}
+ return null
+}
 private val attendanceActions=listOf("staff_clock_in","staff_break_start","staff_break_end","staff_clock_out")
 @SuppressLint("MissingPermission")
 private suspend fun freshAttendanceLocation(context:Context):Location=withTimeout(25000){
@@ -135,6 +144,9 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
  if(!BuildConfig.ATTENDANCE_ENABLED||!rosterAvailable(session.account.businessMode)||siteId.isBlank()||session.requirePasswordChange)return
  key(session.account.organizationId,session.account.memberId,session.deviceId,siteId,workstationId){
   val context=LocalContext.current;val scope=rememberCoroutineScope();val latest by rememberUpdatedState(session)
+  val lifecycleOwner=remember(context){attendanceLifecycle(context)}
+  var foreground by remember(lifecycleOwner){mutableStateOf(lifecycleOwner?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.STARTED)==true)}
+  var gpsJob by remember{mutableStateOf<Job?>(null)};var captureEpoch by remember{mutableIntStateOf(0)}
   fun tr(fr:String,en:String,ff:String)=when(session.account.defaultLocale){"en"->en;"ff-CM"->ff;else->fr}
   val labels=mapOf("staff_clock_in" to tr("Prise de service","Start shift","Fuɗɗo golle"),"staff_break_start" to tr("Début de pause","Start break","Fuɗɗo fowtude"),"staff_break_end" to tr("Fin de pause","End break","Timmin fowtude"),"staff_clock_out" to tr("Fin de service","End shift","Timmin golle"))
   val manager=session.account.roleCode in listOf("promoter","network_manager","site_manager")
@@ -165,10 +177,19 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
   fun effectiveRule(a:String):AttendanceRule {val p=rules[a]?:AttendanceRule();return if(a=="staff_clock_in"||a=="staff_clock_out")p.copy(gps=true)else p}
   val rule=effectiveRules[selected]?:AttendanceRule()
   fun configuredRule(a:String):AttendanceRule{val base=effectiveRule(a);if(scopeKind=="site")return base;val item=scopedRules.firstOrNull{it.event==a&&it.kind==scopeKind&&it.key==scopeKey};return AttendanceRule(base.revision,item?.gps?:false,item?.selfie?:false)}
-  fun clear(){camera=false;location=null;selfie?.bytes?.fill(0);selfie=null;queued=false}
-  DisposableEffect(Unit){onDispose{selfie?.bytes?.fill(0)}}
-  LaunchedEffect(reload,session.accessToken){
+  fun clear(){captureEpoch++;gpsJob?.cancel();gpsJob=null;camera=false;location=null;selfie?.bytes?.fill(0);selfie=null;queued=false}
+  DisposableEffect(lifecycleOwner){
+   val observer=LifecycleEventObserver{_,event->when(event){
+    Lifecycle.Event.ON_STOP,Lifecycle.Event.ON_DESTROY->{foreground=false;clear();loaded=false}
+    Lifecycle.Event.ON_START->{foreground=true;reload++}
+    else->Unit
+   }}
+   lifecycleOwner?.lifecycle?.addObserver(observer)
+   onDispose{lifecycleOwner?.lifecycle?.removeObserver(observer);gpsJob?.cancel();selfie?.bytes?.fill(0)}
+  }
+  LaunchedEffect(reload,session.accessToken,foreground){
    loaded=false
+   if(!foreground)return@LaunchedEffect
    try{
     val org=UUID.fromString(latest.account.organizationId);val site=UUID.fromString(siteId)
     val array=JSONArray(StaffRosterApi.call(latest,"ns_attendance_policies?select=event_type,revision,require_gps,require_selfie&org_id=eq."+org+"&site_id=eq."+site))
@@ -181,8 +202,9 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
    }catch(c:CancellationException){throw c}catch(_:Exception){error=true;rules=emptyMap();effectiveRules=emptyMap();scopedRules=emptyList()}
   }
   fun gps(){
-   if(busy)return;busy=true;error=false;location=null
-   scope.launch{try{location=freshAttendanceLocation(context)}catch(c:CancellationException){throw c}catch(_:Exception){error=true}finally{busy=false}}
+   if(busy||!foreground)return;busy=true;error=false;location=null
+   val epoch=captureEpoch
+   gpsJob=scope.launch{try{val sample=freshAttendanceLocation(context);if(foreground&&epoch==captureEpoch)location=sample}catch(c:CancellationException){throw c}catch(_:Exception){if(foreground&&epoch==captureEpoch)error=true}finally{busy=false}}
   }
   suspend fun lookupReceipt(value:JSONObject):String?{
    val current=latest
@@ -248,8 +270,8 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
     }catch(c:CancellationException){throw c}catch(_:Exception){error=true}finally{busy=false}
    }
   }
-  val gpsPermission=rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()){granted->if(granted[Manifest.permission.ACCESS_FINE_LOCATION]==true)gps()else error=true}
-  val cameraPermission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->if(granted)camera=true else error=true}
+  val gpsPermission=rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()){granted->if(foreground&&granted[Manifest.permission.ACCESS_FINE_LOCATION]==true)gps()else if(foreground)error=true}
+  val cameraPermission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->if(foreground&&granted)camera=true else if(foreground)error=true}
   Card(Modifier.fillMaxWidth()){
    Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
     Text(tr("Mon pointage probant","My attendance evidence","Seedeeji golle am"),style=MaterialTheme.typography.titleLarge)
@@ -271,7 +293,7 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
      require(repository.dao.findManagementRecord(current.account.organizationId,siteId,id)==null)
      withContext(Dispatchers.IO){journal.remove(id)};pending=null
     }catch(c:CancellationException){throw c}catch(_:Exception){error=true}finally{busy=false}}}}){Text(tr("Abandonner","Discard","Accu"))}},dismissButton={TextButton(onClick={discard=false}){Text(tr("Annuler","Cancel","Haaytu"))}})
-    if(loaded&&journalReady&&pending==null){
+    if(foreground&&loaded&&journalReady&&pending==null){
      if(manager){
       val roles=listOf("promoter" to tr("Promoteur","Promoter","Jom golle"),"network_manager" to tr("Responsable réseau","Network manager","Hooreejo laylaytol"),"site_manager" to tr("Responsable site","Site manager","Hooreejo nokkuure"),"workstation_manager" to tr("Responsable poste","Workstation manager","Hooreejo nokkuure golle"),"cashier" to tr("Caissier","Cashier","Jom keesu"),"receptionist" to tr("Réceptionniste","Receptionist","Jaɓɓo"),"hair_stylist" to tr("Coiffeur","Hair stylist","Gollotooɗo sukundu"),"pressing_operator" to tr("Opérateur pressing","Laundry operator","Gollotooɗo lootugol"),"stock_manager" to tr("Gestionnaire stock","Stock manager","Jom jawdi"),"accountant" to tr("Comptable","Accountant","Limtooɗo"))
       val kinds=listOf("site" to tr("Site entier","Whole site","Nokkuure fof"),"role" to tr("Rôle","Role","Golle"),"post" to tr("Poste","Workstation","Nokkuure golle"))
@@ -297,13 +319,14 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
      attendanceActions.forEach{a->OutlinedButton(onClick={clear();selected=a},enabled=!busy){Text((if(selected==a)"✓ "else "")+labels.getValue(a))}}
      if(rule.gps)OutlinedButton(onClick={if(ContextCompat.checkSelfPermission(context,Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED)gps()else gpsPermission.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION))},enabled=!busy){Text(if(location!=null)tr("Position obtenue","Location captured","Nokkuure heɓiima")else "GPS")}
      if(rule.selfie){
-      if(camera)FrontCameraProof(onCapture={selfie?.bytes?.fill(0);selfie=it;camera=false},onError={camera=false;error=true},onCancel={camera=false})
+      if(camera)FrontCameraProof(onCapture={if(foreground&&camera){selfie?.bytes?.fill(0);selfie=it}else it.bytes.fill(0);camera=false},onError={camera=false;if(foreground)error=true},onCancel={camera=false})
       else OutlinedButton(onClick={selfie?.bytes?.fill(0);selfie=null;if(ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)camera=true else cameraPermission.launch(Manifest.permission.CAMERA)},enabled=!busy){Text(if(selfie!=null)tr("Selfie pris","Selfie captured","Natal heɓiima")else tr("Caméra avant","Front camera","Kamera yeeso"))}
      }
      Button(enabled=!busy&&!camera&&(!rule.gps||location!=null)&&(!rule.selfie||selfie!=null),onClick={
       busy=true;queued=false;confirmed=false;error=false
       scope.launch{
        try{
+        require(foreground&&loaded)
         val now=System.currentTimeMillis();val current=latest;val gps=location;val shot=selfie
         require(!rule.gps||gps!=null&&kotlin.math.abs(now-gps.time)<=120000);require(!rule.selfie||shot!=null&&kotlin.math.abs(now-shot.at)<=120000)
         val tick=SystemClock.elapsedRealtime()
@@ -330,23 +353,29 @@ internal fun AttendanceEvidenceCard(repository:NaxaServicesLocalRepository,sessi
 @Composable
 private fun AttendanceReviewCard(session:AuthSession,siteId:String){
  val latest by rememberUpdatedState(session)
- val scope=rememberCoroutineScope()
+ val scope=rememberCoroutineScope();val context=LocalContext.current
+ val lifecycleOwner=remember(context){attendanceLifecycle(context)}
+ var foreground by remember(lifecycleOwner){mutableStateOf(lifecycleOwner?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.STARTED)==true)}
+ var requestJob by remember{mutableStateOf<Job?>(null)};var epoch by remember{mutableIntStateOf(0)}
  fun tr(fr:String,en:String,ff:String)=when(session.account.defaultLocale){"en"->en;"ff-CM"->ff;else->fr}
  var rows by remember{mutableStateOf<List<JSONObject>>(emptyList())}
  var shown by remember{mutableStateOf(false)};var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)}
  var photo by remember{mutableStateOf<Bitmap?>(null)};var photoId by remember{mutableStateOf("")}
  fun clearPhoto(){photo=null;photoId=""}
+ fun closeReview(){epoch++;requestJob?.cancel();requestJob=null;clearPhoto();rows=emptyList();shown=false;busy=false;error=false}
+ DisposableEffect(lifecycleOwner){val observer=LifecycleEventObserver{_,event->when(event){Lifecycle.Event.ON_STOP,Lifecycle.Event.ON_DESTROY->{foreground=false;closeReview()};Lifecycle.Event.ON_START->foreground=true;else->Unit}};lifecycleOwner?.lifecycle?.addObserver(observer);onDispose{lifecycleOwner?.lifecycle?.removeObserver(observer);requestJob?.cancel();clearPhoto()}}
+ LaunchedEffect(session.accessToken){closeReview()}
  fun load(){
-  shown=true;busy=true;error=false;clearPhoto();rows=emptyList()
-  scope.launch{
-   try{val r=JSONArray(StaffRosterApi.call(latest,"rpc/ns_attendance_review",JSONObject().put("p_org",latest.account.organizationId).put("p_site",siteId).put("p_limit",50)));rows=(0 until r.length()).mapNotNull{r.optJSONObject(it)}}
-   catch(c:CancellationException){throw c}catch(_:Exception){error=true}finally{busy=false}
+  if(!foreground)return;val generation=++epoch;requestJob?.cancel();shown=true;busy=true;error=false;clearPhoto();rows=emptyList()
+  requestJob=scope.launch{
+   try{val r=JSONArray(StaffRosterApi.call(latest,"rpc/ns_attendance_review",JSONObject().put("p_org",latest.account.organizationId).put("p_site",siteId).put("p_limit",50)));if(foreground&&generation==epoch)rows=(0 until r.length()).mapNotNull{r.optJSONObject(it)}}
+   catch(c:CancellationException){throw c}catch(_:Exception){if(generation==epoch)error=true}finally{if(generation==epoch)busy=false}
   }
  }
  Card(Modifier.fillMaxWidth()){
   Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Text(tr("Consulter les preuves","Review evidence","Ƴeewto seedeeji"),style=MaterialTheme.typography.titleMedium)
-   OutlinedButton(enabled=!busy,onClick={if(shown){clearPhoto();rows=emptyList();shown=false}else load()}){Text(if(shown)tr("Fermer","Close","Uddu")else tr("Afficher les preuves autorisées","Show authorized evidence","Hollu seedeeji"))}
+   OutlinedButton(enabled=foreground,onClick={if(shown)closeReview()else load()}){Text(if(shown)tr("Fermer","Close","Uddu")else tr("Afficher les preuves autorisées","Show authorized evidence","Hollu seedeeji"))}
    if(shown){
     TextButton(onClick={load()},enabled=!busy){Text(tr("Actualiser","Refresh","Hesɗitin"))}
     if(error)Text(tr("Preuve indisponible ou accès retiré.","Evidence unavailable or access withdrawn.","Seedee heɓotaako."),color=MaterialTheme.colorScheme.error)
@@ -360,11 +389,12 @@ private fun AttendanceReviewCard(session:AuthSession,siteId:String){
      if(!r.isNull("selfie_path")){
       OutlinedButton(enabled=!busy,onClick={
        if(photoId==id)clearPhoto()else{
-        clearPhoto();busy=true;error=false
-        scope.launch{try{
+        if(!foreground)return@OutlinedButton
+        val generation=++epoch;requestJob?.cancel();clearPhoto();busy=true;error=false
+        requestJob=scope.launch{try{
          val bytes=StaffRosterApi.readAttendanceSelfie(latest,siteId,id,r.getString("selfie_path"))
-         try{photo=BitmapFactory.decodeByteArray(bytes,0,bytes.size)?:throw IllegalStateException();photoId=id}finally{bytes.fill(0)}
-        }catch(c:CancellationException){throw c}catch(_:Exception){error=true;rows=emptyList()}finally{busy=false}}
+         try{if(foreground&&generation==epoch&&shown){photo=BitmapFactory.decodeByteArray(bytes,0,bytes.size)?:throw IllegalStateException();photoId=id}}finally{bytes.fill(0)}
+        }catch(c:CancellationException){throw c}catch(_:Exception){if(generation==epoch){error=true;rows=emptyList()}}finally{if(generation==epoch)busy=false}}
        }
       }){Text(if(photoId==id)tr("Masquer","Hide","Suuɗ")else tr("Voir le selfie","View selfie","Yi'u natal"))}
       if(photoId==id)photo?.let{Image(it.asImageBitmap(),contentDescription=tr("Selfie du pointage","Attendance selfie","Natal golle"),modifier=Modifier.height(180.dp))}
