@@ -2007,3 +2007,7 @@ Les listes avec libellés accessibles ont permis au Replay [46194070774](https:/
 ### 28 novembre 2026 — Replay avancé de pointage confirmé
 
 Le Replay [46194855257](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855257) sur 10bb1313 a réussi avec GoTrue et Storage isolés et Chromium. Ce résultat valide le parcours manager par rôle/poste et le pointage sous capteurs simulés. Le certificat de release, le nettoyage sur cible et le pointage sur deux téléphones conservent leurs conditions de clôture. Le gate [46194855253](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855253) et la [matrice 43](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855321) suivent le même candidat.
+
+### 28 novembre 2026 — Gate technique terminal et portée de B1-05
+
+Le [gate 46194855253](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855253) est vert à 13/13 sur 10bb1313. La qualification individuelle [B1-05](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855321/job/141137404011) est PARTIAL_PROOF d’après la classification actuelle du registre, malgré le Replay isolé réussi. La qualification sur cible et les capteurs physiques conservent leurs réserves. La préparation du certificat [46194855297](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46194855297) est toujours en échec sur l’empreinte approuvée.
