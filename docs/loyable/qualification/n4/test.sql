@@ -204,6 +204,22 @@ begin
  if public.ly_property_bulk(tenant,personal,td,'proof_prepare',jsonb_build_object('declaration_id',pay,'proof_id',gen_random_uuid())) is not null then raise exception 'proof overwrite';end if;
  r:=public.ly_property_bulk(a,o,dev,'decide_declaration',jsonb_build_object('event_id',gen_random_uuid(),'declaration_id',pay,'decision','rejected','note','Fixture proof insufficient'));if r->>'ok' is distinct from 'true' then raise exception 'proof rejection';end if;
  if not exists(select 1 from jsonb_array_elements(public.ly_property_bulk(tenant,personal,td,'bulk_list','{}')#>'{data,declarations}') x where x->>'id'=pay::text and x->>'state'='rejected' and x->>'decision_note'='Fixture proof insufficient') or exists(select 1 from public.ly_property_payment where reference='PROOF-N4') then raise exception 'proof rejection state';end if;
+ -- CAP-13/22: historical synthetic lease, notice, effective closure, renewal without automatic rent revision.
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'unit_id',unit,'membership_id',mem,'starts_on','2026-06-01','ends_on','2026-06-30','monthly_rent',50000);
+ r:=public.ly_property_workspace(a,o,dev,'create_lease',inp);if r->>'ok' is distinct from 'true' then raise exception 'calendar fixture %',r;end if;
+ pay:=(inp->>'event_id')::uuid;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',pay,'notice_on','2026-06-10','proposed_end','2026-06-30','note','Notice recorded in fixture');
+ r:=public.ly_property_bulk(a,o,dev,'record_lease_notice',inp);if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'record_lease_notice',inp) is distinct from r then raise exception 'notice/replay';end if;
+ if public.ly_property_bulk(a,o,dev,'record_lease_notice',inp||jsonb_build_object('event_id',gen_random_uuid(),'proposed_end','2026-07-01')) is not null or public.ly_property_bulk(tenant,personal,td,'record_lease_notice',inp) is not null then raise exception 'notice bounds/role';end if;
+ if not exists(select 1 from jsonb_array_elements(public.ly_property_bulk(tenant,personal,td,'bulk_list','{}')#>'{data,lease_notices}') n where n->>'id'=inp->>'event_id') then raise exception 'notice tenant visibility';end if;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',pay,'note','Effective natural expiry fixture','confirmed',true);
+ r:=public.ly_property_bulk(a,o,dev,'close_lease',inp);if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'close_lease',inp) is distinct from r then raise exception 'close/replay';end if;
+ if public.ly_property_workspace(a,o,dev,'create_due',jsonb_build_object('event_id',gen_random_uuid(),'lease_id',pay,'due_on','2026-06-15')) is not null then raise exception 'closed lease new due';end if;
+ if public.ly_property_bulk(a,o,dev,'close_lease',inp||jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease)) is not null then raise exception 'premature closure';end if;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',pay,'ends_on','2026-07-31','confirmed',true);
+ r:=public.ly_property_bulk(a,o,dev,'renew_lease',inp);if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'renew_lease',inp) is distinct from r then raise exception 'renew/replay %',r;end if;
+ if not exists(select 1 from public.ly_property_lease where id=(inp->>'event_id')::uuid and starts_on='2026-07-01' and ends_on='2026-07-31' and monthly_rent=50000) then raise exception 'renewal date/rent';end if;
+ if public.ly_property_bulk(a,o,dev,'renew_lease',inp||jsonb_build_object('event_id',gen_random_uuid())) is not null then raise exception 'duplicate renewal';end if;
  if has_function_privilege('authenticated','public.ly_property_bulk(uuid,uuid,uuid,text,jsonb)','EXECUTE') or has_table_privilege('authenticated','public.ly_property_contract','SELECT') then raise exception 'advanced ACL';end if;
 end$ly$;
 rollback;
