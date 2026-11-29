@@ -460,7 +460,7 @@
  });
 
  async function collectiveFixture(mode,rule){
- const group=(await ok('group_draft',{...dossier,name:'Fixture '+mode,capacity_max:3,capacity_target:3,beneficiary_method:mode,meeting_vote_rules:rule},uiToken)).id,g={group_id:group};
+ const group=(await ok('group_draft',{...dossier,name:'Fixture '+mode,capacity_max:3,capacity_target:3,beneficiary_method:mode,meeting_vote_rules:rule,rules:'Fixture rules; COTIZ:B2:substitution=consent'},uiToken)).id,g={group_id:group};
  await ok('group_submit',g,uiToken);for(const state of ['completeness','analysis','approved'])await ok('group_review',{...g,state,reason:'fixture'},adminToken);await ok('group_activate',g,uiToken);
  for(const [id,token] of [[b2memberId,b2member],[b2controllerId,b2controller]]){const i=await ok('invite',{...g,target:id},uiToken);await ok('invite_accept',{id:i.id,version:1,accept_rules:true},token)}
  const m=await ok('mandate_offer',{...g,target:b2controllerId,role:'controller'},uiToken);await ok('mandate_accept',{id:m.id,accept:true},b2controller);return g;
@@ -479,4 +479,14 @@
  const g=await collectiveFixture('conditional','COTIZ:B2:condition=no_overdue'),c=await planFixture(g,'conditional');
  assert.notEqual((await gateway('b2_cycle_open',c,uiToken)).status,200);await ok('b2_decision_publish',c,uiToken);await ok('b2_decision_finalize',c,b2controller);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
  const row=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===c.cycle_id);assert.equal(row.state,'open');assert.equal(row.decision_result.criterion,'no_overdue');
+ });
+
+ await check('B2_36_SUBSTITUTE_CONSENT_AND_INDEPENDENT_ACK',async()=>{
+ const g=await collectiveFixture('fixed','Fixture rule'),c=await planFixture(g,'fixed');
+ await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const turn=(await ok('b2_snapshot',g,b2member)).turns.find(x=>x.cycle_id===c.cycle_id),q={...c,id:turn.id};
+ await ok('b2_substitute_request',{...q,member_id:ownerId,reason:'Fixture temporary absence'},b2member);assert.notEqual((await gateway('b2_turn_remit',{...q,reason:'fixture'},b2controller)).status,200);assert.notEqual((await gateway('b2_substitute_decide',{...q,state:'consented'},b2member)).status,200);
+ await ok('b2_substitute_decide',{...q,state:'consented'},uiToken);assert.notEqual((await gateway('b2_substitute_review',{...q,state:'approved'},uiToken)).status,200);await ok('b2_substitute_review',{...q,state:'approved'},b2controller);
+ await ok('b2_turn_remit',{...q,reason:'fixture documentary delivery'},b2controller);assert.notEqual((await gateway('b2_turn_ack',q,b2member)).status,200);await ok('b2_turn_ack',q,uiToken);
+ const row=(await ok('b2_snapshot',g,b2member)).turns.find(x=>x.id===turn.id);assert.equal(row.member_id,b2memberId);assert.equal(row.substitute_member,ownerId);assert.equal(row.substitution_state,'approved');assert(row.acknowledged_at);
  });
