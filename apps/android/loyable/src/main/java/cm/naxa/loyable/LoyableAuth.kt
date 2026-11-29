@@ -64,6 +64,10 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   }
   return r
  }
+ fun syncReminderRead(s:NativeSession,event:ReminderReadEvent):JSONObject{
+  require(s.role=="owner"&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis()&&event.org==s.org&&event.member==s.member&&event.device==s.device)
+  return request("sync_reminder_read",JSONObject().put("event_id",event.eventId).put("deadline",event.deadline),s.access)
+ }
  fun operatorSetup(s:NativeSession):JSONObject{
   requireOperator(s)
   val r=request("operator_mfa_setup",JSONObject(),s.access);val factors=r.getJSONArray("factors");require(factors.length()>0)

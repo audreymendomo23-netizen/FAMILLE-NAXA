@@ -35,6 +35,27 @@ private val billingCopy=mapOf(
  val declaration=when(locale){"en"->listOf("Payment reference","Payer phone number","Payment time (Douala, YYYY-MM-DD HH:mm)","Submit declaration");"ff-CM"->listOf("Innol joɓdi","Limoore telefoon","Waktu joɓdi (Douala, YYYY-MM-DD HH:mm)","Neldu hollirde");else->listOf("Référence du paiement","Numéro du payeur","Date et heure du paiement (Douala, AAAA-MM-JJ HH:mm)","Déclarer le paiement")}
  var requestId by remember{mutableStateOf<String?>(null)}
  var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)}
+ val outbox=remember(context){ReminderReadStore.open(context.applicationContext)}
+ var queued by remember(s.org,s.member,s.device){mutableIntStateOf(0)}
+ var refused by remember{mutableStateOf(false)}
+ val syncCopy=when(locale){"en"->listOf("Saved on this device — transmission pending","Retry transmission","Transmission refused; refresh the subscription.");"ff-CM"->listOf("Danndaama e kaɓirgol ngol — faddu neldugol","Eto neldugol kadi","Neldugol salaama.");else->listOf("Enregistré sur cet appareil — transmission en attente","Réessayer la transmission","Transmission refusée ; actualisez l’abonnement.")}
+ LaunchedEffect(s.org,s.member,s.device){queued=withContext(Dispatchers.IO){outbox.events().pending(s.org,s.member,s.device).size}}
+ fun syncRead(deadline:String?=null){
+  if(busy||s.expiresAt<=System.currentTimeMillis())return
+  busy=true;error=false;refused=false
+  scope.launch{
+   try{
+    val result=withContext(Dispatchers.IO){
+     val dao=outbox.events()
+     if(deadline!=null)dao.enqueue(ReminderReadEvent(s.org,s.member,s.device,java.time.Instant.parse(deadline).toString()))
+     flushReminderReads(dao,s,{s.expiresAt>System.currentTimeMillis()}){event->api.syncReminderRead(s,event)}
+    }
+    refused=result.second>0
+    if(result.first>0)data=withContext(Dispatchers.IO){api.billing(s,"billing_status")}
+   }catch(e:CancellationException){throw e}catch(e:Exception){error=true}
+   finally{try{queued=withContext(Dispatchers.IO){outbox.events().pending(s.org,s.member,s.device).size}}finally{busy=false}}
+  }
+ }
  LaunchedEffect(mine,data?.optString("valid_until")){if(mine.isNotBlank()){val expiry=runCatching{java.time.Instant.parse(data?.getString("valid_until")).toEpochMilli()}.getOrNull();if(expiry!=null){kotlinx.coroutines.delay((expiry-System.currentTimeMillis()).coerceAtLeast(0));mine=""}}}
  fun shareReferral(){if(busy||mine.isBlank())return;busy=true;scope.launch{try{val latest=withContext(Dispatchers.IO){api.billing(s,"billing_referral_code")};if(!latest.optBoolean("active")||latest.optString("code")!=mine){mine="";return@launch};context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT,ReferralEntry.link(mine)),share[0]))}catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}}}
  fun money(n:Long)=NumberFormat.getIntegerInstance(Locale.forLanguageTag(if(locale=="ff-CM")"fr-CM" else locale)).format(n)+" FCFA"
@@ -80,9 +101,11 @@ private val billingCopy=mapOf(
    Text(details[0],style=MaterialTheme.typography.titleMedium);val members=refs.optJSONArray("members");if(members!=null)for(i in 0 until members.length()){val r=members.getJSONObject(i);val state=when(r.getString("state")){"qualified"->2;"review"->3;"invalidated"->4;else->1};Text(r.getString("name")+" — "+details[state]);Text(r.getString("attached_at")+(if(r.isNull("cadence"))"" else " · "+details[if(r.getString("cadence")=="annual")8 else 7]));if(state==2&&!r.isNull("qualified_at"))Text(r.getString("qualified_at"))}
    Text(t[19],style=MaterialTheme.typography.titleMedium);val history=d.getJSONArray("history");for(i in 0 until history.length()){val p=history.getJSONObject(i);Text(p.getString("starts_at")+" – "+p.getString("ends_at")+" · "+money(p.getLong("amount")))}
    Text(t[20],style=MaterialTheme.typography.titleMedium);val rewards=refs.getJSONArray("rewards");for(i in 0 until rewards.length()){val r=rewards.getJSONObject(i);Text(r.getInt("wave").toString()+" · "+r.getString("state"))}
-   Text(t[21],style=MaterialTheme.typography.titleMedium);val reminders=d.getJSONArray("reminders");for(i in 0 until reminders.length()){val r=reminders.getJSONObject(i);Text(r.getString("deadline")+" · "+r.getInt("rooms")+" · "+money(r.getLong("amount")));if(r.getString("state")=="sent")Button(enabled=!busy,onClick={action("billing_reminder_read",JSONObject().put("deadline",r.getString("deadline")))}){Text(details[5])}else Text(details[6])}
+   Text(t[21],style=MaterialTheme.typography.titleMedium);val reminders=d.getJSONArray("reminders");for(i in 0 until reminders.length()){val r=reminders.getJSONObject(i);Text(r.getString("deadline")+" · "+r.getInt("rooms")+" · "+money(r.getLong("amount")));if(r.getString("state")=="sent")Button(enabled=!busy,onClick={syncRead(r.getString("deadline"))}){Text(details[5])}else Text(details[6])}
   }
  }
+ if(queued>0){Text(syncCopy[0]+" ("+queued+")");Button(enabled=!busy,onClick={syncRead()}){Text(syncCopy[1])}}
+ if(refused)Text(syncCopy[2],color=MaterialTheme.colorScheme.error)
  if(error)Text(t[18],color=MaterialTheme.colorScheme.error)
  Spacer(Modifier.height(12.dp))
 }

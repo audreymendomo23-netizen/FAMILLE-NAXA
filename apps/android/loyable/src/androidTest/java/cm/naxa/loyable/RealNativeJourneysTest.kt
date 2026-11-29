@@ -81,6 +81,9 @@ class RealNativeJourneysTest{
   fill("billing-time",time);click("Déclarer le paiement");visible("Aucun paiement n’a été confirmé.")
   click("Mon code de parrainage");rule.waitUntil(15000){rule.onAllNodesWithContentDescription("QR de parrainage").fetchSemanticsNodes().isNotEmpty()}
   click("Marquer comme lu");visible("Lu")
+  val db=ReminderReadStore.open(rule.activity.applicationContext)
+  val remaining=kotlinx.coroutines.runBlocking{db.events().pending(s.org,s.member,s.device)}
+  assertTrue("Receipt must clear only acknowledged event",remaining.isEmpty())
  }
  @Test fun tenantUniversalAccountAndMembership(){
   val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord")

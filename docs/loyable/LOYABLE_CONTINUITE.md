@@ -1,11 +1,52 @@
 # LOYABLE — Document de continuité produit et technique
 
-> Version : 1.2  
-> Date de mise à jour : 21 novembre 2026 — addendum abonnement, Marketplace, prestataires, sécurité et support  
+> Version : 1.3 — registre de reprise opérationnel  
+> Date de mise à jour : 29 novembre 2026 — état de qualification N0–N3  
 > Dépôt : `audreymendomo23-netizen/FAMILLE-NAXA`  
-> Branche documentaire : `main`  
-> Statut : continuité produit consolidée — cahier détaillé du Centre de maintenance créé ; intégration non implémentée  
+> Branche documentaire : `work/loyable-capitalisation-20261129`  
+> Statut : N0–N2 sortis par arbitrage, non-régression active ; N3 en construction  
 > Référentiel : décisions utilisateur du 21 novembre 2026, cahier LOYABLE historique et audit de NAXA SERVICES.
+
+## 0. POINT DE REPRISE OBLIGATOIRE — 29 novembre 2026
+
+**Lire cette section avant toute reprise IA.** Elle remplace les anciens statuts de progression (les sections historiques restent des preuves). Branche active `work/loyable-capitalisation-20261129`, référence de preuve `f21e78ae7199a410e4bd8762d2231340e6136338`. Ne jamais reconstruire un point vert ; seulement rejouer la non-régression. Si un échec apparaît, lire son journal, localiser l'assertion et corriger uniquement l'écart démontré. Ne jamais convertir un test local en validation de production. Un point jaune n'est pas terminé. Un point rouge est à construire ou reste bloqué sur le périmètre indiqué.
+
+| ID | Niveau / fonctionnalité | État | Preuve ou reprise exacte |
+|---|---|---|---|
+| V01 | N0 inventaire, archives, policy, SLA local | 🟢 | [46241241378](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241378) |
+| V02 | N0 RLS et ACL PostgreSQL isolés | 🟢 | même run, backend-isolation.sql |
+| V03 | N1 fondation Web/PWA, build Android, UI auth simulée | 🟢 | [46241241447](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241447) |
+| V04 | N1 auth réelle locale, récupération, CGU, rôles, révocation, MFA | 🟢 historique | ff806131 [46240011737](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46240011737) ; extension Chromium à requalifier Y01 |
+| V05 | N1 PIN/biométrie politique et instrumentation Android | 🟢 historique | ff806131 [46240011768](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46240011768) ; matériel physique non testé |
+| V06 | N1 opérateur natif, locataire universel et rattachement | 🟢 historique | ff806131 [46240011746](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46240011746) |
+| V07 | N1 sticker, logos exacts, QR, export PNG/PDF | 🟢 | [46241241324](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241324) ; impression physique distincte |
+| V08 | N2 tarifs, devis, droits, suspension et renouvellement SQL | 🟢 | [46241241363](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241363) |
+| V09 | N2 SMS synthétique, validation montants, OTP/PIN, doublons | 🟢 local | même run + ff806131 Auth ; téléphone réel R02 |
+| V10 | N2 parrainage, récompenses, anomalies et remboursements SQL | 🟢 local | même run ; compensation réelle R04 |
+| V11 | N2 rappel H−72, invalidation et lecture serveur | 🟢 local | même run ; livraison réelle R03 |
+| V12 | N3 registre transactionnel privé des reçus | 🟢 | [46241241320](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241320) |
+| V13 | N3 idempotence, rejeu stable et collision | 🟢 | même run, action sync_reminder_read seulement |
+| V14 | N3 scope org/membre/appareil, révocation, refus ACL | 🟢 | même run ; scope serveur de cette action |
+| Y01 | N1/N2 Chromium étendu, Orange, QR et refus locataire | 🟡 | run 46241241317 en cours au relevé ; échecs 46240782299 et 46241097279 sur fixture devis Orange, correctif f21e78ae |
+| Y02 | N1 Android instrumentation et parcours facturation supplémentaires | 🟡 | runs 46241241340/46241241352 en cours au relevé |
+| Y03 | N2 revue centrale parrainage Web | 🟡 | passerelle corrigée b086062a, test unitaire projection ; parcours navigateur support à ajouter |
+| Y04 | N3 file Web IndexedDB, reprise hors connexion, reçu réel | 🟡 | f21e78ae ; parcours Chromium 46241241317 en cours |
+| Y05 | N3 file Android Room, reprise manuelle, reçu réel | 🟡 | code ajouté dans la présente révision ; instrumentation et parcours connecté à confirmer |
+| R01 | N0/N1 compatibilité backend hébergé, domaine/App Links, appareils physiques | 🔴 non prouvé | prévoir environnement autorisé ; ne pas modifier le socle partagé à l'aveugle |
+| R02 | N2 téléphone bénéficiaire SMS indépendant et enrôlement | 🔴 | réutiliser NS CapturePolicy/SmsReceiver/BeneficiaryApi ; consentement et aucun PIN/OTP |
+| R03 | N2/N6 job planifié, FCM et distribution H−72 réelle | 🔴 | pas de push réel ; suivre séquencement du cahier |
+| R04 | N2 compensation des récompenses et remboursement entitlement | 🔴 à arbitrer | ne pas inventer de débit automatique |
+| R05 | N2 quantité issue du patrimoine et garde métier générale | 🔴 | intégrer à N4 puis routes métier, pas de quantité fictive |
+| R06 | N3 brouillons locataires hors connexion et pièces jointes privées | 🔴 | commencer par modèle local à scope, puis droits et reçu lors de l'ouverture métier maintenance |
+| R07 | N3 reprise automatique, conflits métier et stockage privé | 🔴 | réutiliser file scoped existante ; pas de validation financière offline |
+| R08 | N4 patrimoine, bail, loyers, comptabilité | 🔴 chantier suivant | CAP-10–22 |
+| R09 | N5 locataires métier, marketplace, maintenance | 🔴 hors socle déjà livré | CAP-23–30 ; conserver identités/QR N1 |
+| R10 | N6 notifications globales, support, IA, administration transverse | 🔴 hors composants déjà livrés | CAP-08–09, 34–37 |
+| R11 | N7/N8 qualification globale et livraison autorisée | 🔴 | aucune production annoncée |
+
+**Bilan de référence :** 14 lignes vertes (dont trois historiques explicitement bornées), 5 jaunes, 11 rouges. Ce registre est un regroupement de travaux, pas un pourcentage du cahier complet. Baseline ff806131 : 7/7 SUCCESS. Dernier candidat de référence f21e78ae : 5/8 SUCCESS et 3 en cours au relevé. Échec sticker b086062a (46241097406) : téléchargement Ubuntu zbar indisponible, puis SUCCESS f21e78ae, ne pas refaire le visuel. Les N0–N2 restent clos par arbitrage de pilotage, réserves et recettes de non-régression actives.
+
+**Ordre de reprise :** 1) consulter HEAD et les 8 workflows déclenchés par `docs/loyable/qualification/bulk-n0-n2.md` ; 2) corriger uniquement les échecs nouveaux de Y01/Y02/Y04/Y05 ; 3) construire R06/R07 par lot avec contrats métier existants, puis N4. Chaque passe doit produire un écart avant/après mesurable, commit, recettes positives/négatives et mise à jour de cette section. Aucun autre dépôt ou application à modifier. Aucun frais non approuvé. Ne pas relancer inutilement des travaux verts.
 
 Ce document est la référence de reprise spécifique à LOYABLE. Il distingue les décisions validées [V], les propositions d'architecture à confirmer [P], les points encore ouverts [O] et les constats vérifiés [C]. Une exigence inscrite ici n'est pas réputée développée ou testée.
 
@@ -856,3 +897,7 @@ Cahier §14.1 et séquencement CAP : file locale, reçu serveur, déterminisme, 
 
 ## 40. Premier parcours N3 Web et correction de fixture N2
 46240782299 FAILURE ligne 84 : devis Orange 503, fixture activait une période avec room_count=3/paid_rooms=0. Mise en cohérence uniquement du fixture, sans modifier le blocage métier de changement de quantité. File IndexedDB LOYABLE séparée par org/membre/appareil, événement lecture rappel et date seulement (aucun token), reçu strict, reprise manuelle, aucun affichage Lu avant accusé. Recette Chromium hors connexion/retour réseau. Android et autres événements/brouillons, protection stockage et qualification hébergée à compléter. Bulk N0–N3 relancé.
+
+
+## 41. Continuité opérationnelle et file N3 Android
+Registre §0 actualisé en tête, priorité sur anciennes jauges. Ajout Room dédié, sans reprise de la table legacy non scopée, reçu strict et reprise manuelle pour lecture rappel uniquement ; pas de données sensibles ou jetons dans la file. Instrumentation : doublon, scope, panne, faux reçu et abandon de session ; recette native connectée utilise le RPC N3. Verdict à confirmer. Aucun accès hébergé, aucun frais.
