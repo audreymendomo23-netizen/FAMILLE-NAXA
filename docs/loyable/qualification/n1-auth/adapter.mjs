@@ -81,6 +81,11 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      return reply(200,{login_id:login,temporary_password:password,require_password_change:true});
     }catch{await call("/auth/v1/admin/users/"+enc(user.id),{method:"DELETE"}).catch(()=>{});deny()}
    }
+   if(action==="property_journal_share_read"){
+    if(typeof body.token!=="string"||!(/^[a-f0-9]{64}$/).test(body.token))deny();
+    const tokenHash=await hash(body.token);if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:journal-share:"+tokenHash)}))return reply(429,{message:"Réessayez plus tard."});
+    const data=await rpc("ly_property_journal_share_read",{p_hash:tokenHash});if(!data||!Array.isArray(data.rows))deny();return reply(200,{journal:data});
+   }
    if(action==="property_receipt_list"){
     const {a,d}=await verified(bearer,installation);
     if(!Number.isInteger(body.offset)||body.offset<0||body.offset>1000000||body.organization_id!==undefined||body.member_id!==undefined)deny();
@@ -97,7 +102,12 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     const {a,d}=await verified(bearer,installation);
     if(body.organization_id!==undefined||body.member_id!==undefined||typeof body.operation!=="string"||!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
     const bulk=(op,input)=>rpc("ly_property_bulk",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:op,p_input:input});
-    if(["contract_register","contract_prepare","proof_register","proof_prepare","unit_photo_register","unit_photo_prepare"].includes(body.operation))deny();
+    if(body.operation==="create_journal_share"){
+     const input=body.input;if(typeof input.token!=="string"||!(/^[a-f0-9]{64}$/).test(input.token)||!uuid.test(input.event_id??""))deny();
+     const result=await bulk("create_journal_share",{event_id:input.event_id,token_hash:await hash(input.token),month:input.month,hours:input.hours,confirmed:input.confirmed===true});
+     if(result?.ok!==true)deny();return reply(200,result);
+    }
+    if(["create_journal_share","contract_register","contract_prepare","proof_register","proof_prepare","unit_photo_register","unit_photo_prepare"].includes(body.operation))deny();
     if(["unit_photo_put","unit_photo_get"].includes(body.operation)){
      const input=body.input,put=body.operation==="unit_photo_put";
      if(!uuid.test(input.unit_id??"")||!uuid.test(input.photo_id??"")||put&&(typeof input.content!=="string"||input.content.length>2796204||!["image/jpeg","image/png"].includes(input.mime)))deny();
@@ -157,7 +167,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      if((await bulk("contract_get",{contract_id:meta.id}))?.ok!==true)deny();
      return reply(200,{ok:true,data:{id:meta.id,mime:meta.mime,content:actual.content}});
     }
-    const advanced=["bulk_list","accounting_journal","declare_rent","decide_declaration","confirm_batch","draft_reminder","decide_reminder","prepare_reminder_share","save_renewal_reminder","record_rebill","contract_revoke","settle_rebill","publish_rent_reminder","read_rent_reminder","receive_advance","refund_advance","allocate_advance","record_lease_notice","close_lease","renew_lease","submit_lease_request","decide_lease_request"];
+    const advanced=["bulk_list","accounting_journal","declare_rent","decide_declaration","confirm_batch","draft_reminder","decide_reminder","prepare_reminder_share","save_renewal_reminder","revoke_journal_share","attest_external_reminder","record_rebill","contract_revoke","settle_rebill","publish_rent_reminder","read_rent_reminder","receive_advance","refund_advance","allocate_advance","record_lease_notice","close_lease","renew_lease","submit_lease_request","decide_lease_request"];
     const result=advanced.includes(body.operation)?await bulk(body.operation,body.input):await rpc("ly_property_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation,p_input:body.input});
     if(!result)deny();return reply(result.ok===true?200:409,result);
    }

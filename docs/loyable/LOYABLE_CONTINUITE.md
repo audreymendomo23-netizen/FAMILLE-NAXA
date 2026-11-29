@@ -1413,3 +1413,19 @@ Dernière campagne existante sur le code avant cette passe : Web 46273952184 ten
 Aucune livraison WhatsApp automatisée ou confirmée ; partage volontaire par bailleur, niveau 3 reste un projet à vérifier, aucun acte juridique automatique. Le partage manuel n'établit pas une preuve de transport. Rappel visible dans l'application, pas de notification système planifiée à ce stade ; aucune reconduction automatique. Quartier déclaratif, aucun géocodage/N5. Les anciennes valeurs restent compatibles (champs facultatifs, défauts). Aucun test ni assertion ajouté/modifié, aucune qualification déclenchée, aucune extension, aucun déploiement ni frais.
 
 Registre N4 : verts locaux historiques des §110–116 conservés (preuves datées) ; 16 sous-points jaunes §114 et 7 nouveaux jaunes §115–116 maintenus sans promotion, 6 nouveaux rouges→jaunes ici et 1 jaune enrichi ; aucune preuve dédiée à ces nouveaux points. Restent rouges/incomplets : CAP-12 partage externe privé/révocation réelle et politique de rétention ; CAP-13 automatisation récurrente ; CAP-15/18 preuve de partage physique ; CAP-16 transport externe réel et notification planifiée ; CAP-20 export privé temporaire et référentiel SYSCOHADA/TVA approuvé ; CAP-21 commission avec convention validée ; CAP-22 révision loyer et fin anticipée selon arbitrage, notification effective des rappels. R08 et registre historique 32/44 inchangés. Les états des lieux restent exclus de N4 selon CAP-18. Gel des recettes jusqu'à nouvel ordre.
+
+
+## 118. Reprise des neuf lignes restantes N4 — traitement prioritaire des rouges
+| CAP | Exigence | Avant | Après |
+|---|---|---|---|
+| 12 | Partage externe des contrats | 🟡 | 🟡 accès privé existant, rétention/partage externe non traités ici |
+| 13 | Automatisation récurrente des échéances | 🟡 | 🟡 générateur manuel existant |
+| 15/18 | Transfert externe des justificatifs | 🟡 | 🟡 partage natif existant, preuve appareil physique absente |
+| 16 | Livraison externe des relances | 🔴 | 🟡 attestation manuelle envoi puis réception, journal immuable, approbation préalable ; preuve fournisseur reste 🔴 |
+| 20 | Export comptable par lien temporaire | 🔴 | 🟡 instantané serveur, jeton 256 bits, empreinte seule en base, expiration 1/24/72 h, révocation et lecture CSV via lien privé, accès limité au journal |
+| 20 | Référentiel SYSCOHADA/TVA | 🟡 | 🟡 aucun plan fiscal homologué inventé |
+| 21 | Commission de gestion | 🔴 | 🟡 convention mensuelle explicitement confirmée, référence, forfait ou taux contractuel en points de base des loyers réellement encaissés hors avances, arrondi au FCFA confirmé ; affichage et export, aucun débit ni transfert |
+| 22 | Révision et résiliation effective des baux | 🟡 | 🟡 règles contractuelles à arbitrer |
+| 22 | Notification effective de renouvellement | 🟡 | 🟡 calendrier existant, aucune notification système ajoutée |
+
+Les valeurs de commission ne sont pas imposées par LOYABLE et restent absentes sans convention choisie par le gestionnaire ; calcul indicatif sans impact comptable. Le lien est une capacité confidentielle transmissible, valable jusqu'à échéance/révocation, lecture sans compte limitée à un instantané ; détenteur du lien peut lire le CSV, pas de droit sur d'autres ressources. TTL maximum 72 h, révocation des appareils et contrôle abonnement/owner au moment de lecture, aucun fichier public ni jeton dans paramètres serveur (fragment URL). Attestation externe uniquement déclarative, ne pas confondre avec un accusé fournisseur. Aucun fournisseur externe configuré, aucun envoi automatique, aucun frais ni déploiement. Ces trois sous-points sont construits partiellement ou intégralement dans le code mais non qualifiés ; aucun nouveau vert, preuve fournisseur CAP-16 toujours rouge. Campagne précédente 3/3 verte (tentative 2) sur ancien code, pas de preuve nouvelle. Gel des recettes, aucune assertion ajoutée/modifiée, aucun workflow déclenché (skip ci), N4 exclusivement.
