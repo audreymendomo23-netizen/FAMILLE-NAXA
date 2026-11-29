@@ -56,9 +56,9 @@ internal object CentralPolicy{
   Button(enabled=!busy&&fundId.matches(Regex("LY-[A-Z0-9]{4,12}"))&&fundNote.trim().length>=10,onClick={val id=fundId;val mode=fundMode;val note=fundNote;run{withContext(Dispatchers.IO){api.stickerFunding(s,id,mode,note)};fundSaved=true;fundNote=""}}){Text(fc[5])}
   if(fundSaved)Text(fc[6])
   Text(rc[0],style=MaterialTheme.typography.titleMedium)
-  OutlinedTextField(reviewId,{reviewId=it.uppercase().take(15);review=null},label={Text(fc[1])},modifier=Modifier.fillMaxWidth())
+  OutlinedTextField(reviewId,{reviewId=it.uppercase().take(15);review=null},label={Text(fc[1])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("central-referral-review-id"))
   Button(enabled=!busy&&reviewId.matches(Regex("LY-[A-Z0-9]{4,12}")),onClick={val id=reviewId;review=null;run{review=withContext(Dispatchers.IO){api.referralReview(s,id)}}}){Text(rc[1])}
-  review?.let{Text(rc[2]+" : "+it.getString("state")+(if(it.isNull("reason"))"" else " — "+it.getString("reason"))+" · "+rc[3]+" : "+it.getJSONArray("reward_reviews").length())}
+  review?.let{Text(rc[2]+" : "+it.getString("state")+(if(it.isNull("reason"))"" else " — "+it.getString("reason"))+" · "+rc[3]+" : "+it.getJSONArray("reward_reviews").length(),Modifier.testTag("central-referral-review-result"))}
   Text(t[15],style=MaterialTheme.typography.titleMedium)
   Button(enabled=!busy,onClick={run{rows=withContext(Dispatchers.IO){api.recoveryRequests(s)}}}){Text(t[16])}
   if(rows?.isEmpty()==true)Text(t[18])

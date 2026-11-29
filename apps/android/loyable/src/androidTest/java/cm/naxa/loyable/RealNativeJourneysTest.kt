@@ -61,6 +61,9 @@ class RealNativeJourneysTest{
   visible("Créer le compte bailleur");fill("central-org","Android fixture organization");fill("central-name","Android fixture owner");fill("central-note","Identity checked by fixture only");click("Créer le compte bailleur")
   val id=text("central-login");val pw=text("central-password");val newOwner=api.login(id,pw,false);assertTrue(newOwner.role=="owner"&&newOwner.mustChange&&newOwner.org!=initial.org)
   click("Masquer définitivement")
+  fill("central-referral-review-id",id);click("Consulter le bailleur")
+  assertTrue(text("central-referral-review-result").contains("none"))
+  try{api.referralReview(newOwner,id);fail("Owner must not inspect referral review")}catch(_:IllegalArgumentException){}
   api.recovery(landlord.getString("login"),"Native recovery fixture")
   click("Afficher les demandes");click("Native recovery fixture — "+landlord.getString("login"));fill("central-recovery-note","Native identity checked fixture");click("Réinitialiser le compte")
   val resetId=text("central-login");val resetPw=text("central-password");assertTrue(resetId==landlord.getString("login"));assertTrue(api.login(resetId,resetPw,false).mustChange)

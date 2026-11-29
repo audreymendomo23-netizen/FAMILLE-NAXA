@@ -1,0 +1,15 @@
+# Registre de recettes bulk N0/N1/N2 — 29 novembre 2026
+Un changement de ce fichier déclenche les sept workflows sur la même révision, sans déploiement. Les jobs sont indépendants, aucune assertion supprimée, succès/skipped/cancelled distingués.
+
+| Niveau | Workflow | Recettes couvertes |
+|---|---|---|
+| N0 | loyable-n0-qualification.yml | intégrité archives, inventaire source, policy tarifs/accès/parrainage/quittances, RLS PostgreSQL 17, SLA horaires et réponse humaine |
+| N1 | loyable-n1.yml | session Web, bridge, Chromium simulé, build PWA et assets, tests unitaires Android, APK |
+| N1 | loyable-n1-auth.yml | GoTrue/REST réel local, connexion, changement mot de passe, récupération, révocation, CGU/PC, rôles/MFA, Chromium réel, QR, parrainage et rapprochement SMS synthétique N2 |
+| N1 | loyable-n1-device.yml | instrumentation Android 15, PIN, verrouillage et tests appareil; les scénarios connectés nécessitent fixture dédiée |
+| N1 | loyable-n1-native-journeys.yml | fixture GoTrue HTTPS, opérateur MFA, provisionnement, récupération, revue parrainage, QR universel et bailleur, rattachements, sticker natif |
+| N2 | loyable-n2.yml | parser SMS (MTN/Orange, montants, OTP/PIN, destination), PostgreSQL 17 : tarifs, quantité, devis, accès, rappels, suspension, rejeu, parrainage, remboursement et ACL |
+| N1/N2 | loyable-sticker.yml | hash visuel et logos officiels, Chromium, pixels, financement conditionnel, QR distincts, PNG/PDF et décodage |
+
+## Recettes complémentaires non démontrées par les workflows
+N0 : compatibilité du schéma hébergé et isolation réelle entre applications. N1 : accès sur domaine réel et App Links, contrôle appareil physique. N2 : enrôlement et capture indépendante sur téléphone bénéficiaire réel, authenticité opérateur, livraison FCM H-72 et planification, quantité issue du patrimoine N4, garde des futurs écrans métier, revue/compensation administrative selon arbitrage, publication Marketplace réelle. Ne pas confondre les tests synthétiques avec ces preuves. Aucun paiement, frais ou mutation distante autorisé dans ce bulk.
