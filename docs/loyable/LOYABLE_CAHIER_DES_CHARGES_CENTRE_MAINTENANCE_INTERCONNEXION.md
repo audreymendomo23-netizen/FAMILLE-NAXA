@@ -1110,7 +1110,7 @@ Depuis Profil/Assistance, le bailleur ou le membre autorisé peut :
 
 Le service client dispose d'une file de traitement avec application LOYABLE, organisation, catégorie, priorité, canal, statut, SLA, responsable et historique. Les notes internes sont invisibles au client.
 
-### 27.3 États, canaux et proposition de SLA [P — validation utilisateur requise]
+### 27.3 États, canaux et grille SLA [V — validée le 29 novembre 2026]
 
 États proposés : open, triaged, assigned, waiting_customer, waiting_provider, escalated, resolved, closed, reopened.
 
@@ -1132,7 +1132,7 @@ Règles de mesure proposées :
 - les délais de résolution sont des objectifs de service, non une garantie absolue tant que l'équipe, l'astreinte, les fournisseurs et les canaux ne sont pas contractuellement dimensionnés ;
 - les incidents P1 reçus hors horaires sont pris en charge à la prochaine ouverture ; une astreinte 24/7 nécessiterait une décision et un budget séparés.
 
-Cette grille est une **proposition à valider**. Les priorités, horaires et délais ne deviennent des SLA contractuels qu'après validation de l'organisation du Support/CSO et des capacités opérationnelles.
+Cette grille est **validée par le propriétaire le 29 novembre 2026** comme objectif de service LOYABLE. Activation contractuelle après qualification des capacités opérationnelles du Support/CSO ; aucun service 24/7 promis.
 
 ### 27.4 Frontières et confidentialité
 
@@ -1486,3 +1486,7 @@ Conserver intégralement §27.3 sans le transformer en engagement contractuel. N
 
 ### 35.3 Preuves
 Workflow LOYABLE N0 dédié : commit f473d11e0e5e2563c2dac0f3659402bed24e76ce, [run 46216830682](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46216830682), quatre jobs parallèles (JOBLY, policy, postgres-isolation, sla). État terminal consigné dans le document de continuité. Aucune migration ni activation hébergée. La qualification du banc et l'approbation commerciale sont deux statuts distincts.
+
+
+## 36. Décision propriétaire du 29 novembre 2026 — SLA validé et ouverture N1 [V]
+La grille §27.3 est approuvée intégralement, y compris horaires, priorités P1–P4, réponses, contournements, objectifs de résolution et pauses. Les anciennes mentions d'attente de validation sont historiques et remplacées par cette décision. Le calendrier officiel, la convention des jours ouvrés et la capacité effective du support restent des exigences d'activation, non des réserves d'approbation. N1 autorisé : Android natif Kotlin/Compose, Web/PWA responsive, auth interne sans OTP/e-mail, sessions app-scoped, PIN/biométrie, profil et droits, FR/EN/Fulfulde, identité graphique officielle ; reprise NAXA SERVICES/NAXA/ZIPPLE, sans fusion d'identités. Pas de déploiement implicite. N0 : 11/12 chantiers strictement clos ; compatibilité hébergée à prouver au raccordement.
