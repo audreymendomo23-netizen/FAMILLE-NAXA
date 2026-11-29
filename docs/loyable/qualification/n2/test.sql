@@ -45,6 +45,7 @@ begin
  select first_intent into intent from public.ly_bill_referral where child_org=b.org;
  if not public.ly_bill_record_refund(intent,'refund-fixture-2','REFUND002',3000) or not public.ly_bill_record_refund(intent,'refund-fixture-2','REFUND002',3000) then raise exception 'refund record replay';end if;
  if (select count(*) from public.ly_bill_reward_adjustment where parent_org=a.org)<>1 or (select state from public.ly_bill_reward where parent_org=a.org and wave=1)<>'review' or not exists(select 1 from public.ly_bill_referral where child_org=b.org and invalidated_at is not null) then raise exception 'compensation ledger';end if;
+ if public.ly_bill_confirm(intent,'event-2','mtn_momo','REF0002',3000) then raise exception 'refunded credit replay';end if;
  if has_function_privilege('authenticated','public.ly_bill_record_refund(uuid,text,text,bigint)','EXECUTE') then raise exception 'refund ACL';end if;
  if has_table_privilege('authenticated','public.ly_bill_payment','SELECT') or has_function_privilege('authenticated','public.ly_bill_confirm(uuid,text,text,text,bigint)','EXECUTE') or has_function_privilege('anon','public.ly_bill_confirm(uuid,text,text,text,bigint)','EXECUTE') then raise exception 'ACL';end if;
 end$$;

@@ -69,7 +69,7 @@ begin
  if p_event is null or length(p_event) not between 6 and 160 or p_ref is null or p_ref !~ '^[A-Z0-9]{6,100}$' or p_amount is null or p_amount<=0 then return false;end if;
  perform pg_advisory_xact_lock(237,2202);
  select * into prior from public.ly_bill_payment where event_id=p_event;
- if found then return prior.intent_id=p_intent and prior.channel=p_channel and prior.provider_ref=p_ref and prior.amount=p_amount;end if;
+ if found then return prior.intent_id=p_intent and prior.channel=p_channel and prior.provider_ref=p_ref and prior.amount=p_amount and exists(select 1 from public.ly_bill_intent x where x.id=prior.intent_id and x.status='confirmed');end if;
  select * into i from public.ly_bill_intent where id=p_intent for update;
  if not found or i.status<>'pending' or i.amount<>p_amount or i.channel<>p_channel or exists(select 1 from public.ly_bill_payment where channel=p_channel and provider_ref=p_ref) then return false;end if;
  select * into s from public.ly_bill_subscription where org_id=i.org_id for update;
@@ -144,7 +144,7 @@ begin
  if not found then return false;end if;
  select * into d from public.ly_bill_declaration where channel=p_channel and reference=p_ref;
  if not found then return false;end if;
- if c.matched_intent is not null then return c.matched_intent=d.intent_id;end if;
+ if c.matched_intent is not null then return c.matched_intent=d.intent_id and exists(select 1 from public.ly_bill_intent x where x.id=d.intent_id and x.status='confirmed');end if;
  select * into i from public.ly_bill_intent where id=d.intent_id;
  if not found or i.status<>'pending' or i.amount<>c.amount or i.channel<>c.channel or d.payer<>c.payer or c.occurred_at not between d.occurred_at-interval '15 minutes' and d.occurred_at+interval '30 minutes' or c.captured_at not between i.created_at-interval '5 minutes' and d.declared_at+interval '24 hours' then return false;end if;
  if not exists(select 1 from public.ly_bill_beneficiary_device bd join public.ly_auth_devices ad on ad.id=bd.device_id join public.ly_auth_accounts a on a.id=ad.account_id join public.ly_auth_operators op on op.account_id=a.id where bd.device_id=c.device_id and bd.channel=c.channel and bd.destination=c.destination and bd.session_id=c.session_id and bd.active and ad.session_id=c.session_id and not ad.revoked and a.active and a.role_code='support' and op.active and a.id<>i.actor) then return false;end if;
