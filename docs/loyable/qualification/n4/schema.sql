@@ -1,6 +1,9 @@
 begin;
 -- N4 uses existing LOYABLE sites as property locations and existing personal tenant memberships.
 create table public.ly_property_unit(id uuid primary key,org_id uuid not null,site_id uuid not null,label text not null check(length(trim(label)) between 1 and 120),created_at timestamptz not null default now(),unique(id,org_id),unique(org_id,site_id,label),foreign key(site_id,org_id) references public.ly_auth_sites(id,org_id));
+create table public.ly_property_building(id uuid primary key,org_id uuid not null,site_id uuid not null,name text not null check(length(trim(name)) between 2 and 120),address text not null default '' check(length(address)<=250),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),unique(id,org_id),foreign key(site_id,org_id) references public.ly_auth_sites(id,org_id),unique(org_id,site_id,name));
+create table public.ly_property_unit_profile(id uuid primary key,org_id uuid not null,unit_id uuid not null,building_id uuid,address text not null check(length(address)<=250),property_type text not null check(length(property_type)<=80),room_count integer check(room_count between 0 and 1000),equipment text not null check(length(equipment)<=1000),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),foreign key(unit_id,org_id) references public.ly_property_unit(id,org_id),foreign key(building_id,org_id) references public.ly_property_building(id,org_id));
+create index ly_property_unit_profile_latest on public.ly_property_unit_profile(unit_id,created_at desc,id desc);
 create table public.ly_property_principal(id uuid primary key,org_id uuid not null references public.ly_auth_orgs(id),name text not null check(length(trim(name)) between 2 and 120),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),unique(id,org_id));
 create unique index ly_property_principal_name on public.ly_property_principal(org_id,lower(trim(name)));
 create table public.ly_property_principal_assignment(id uuid primary key,org_id uuid not null,unit_id uuid not null,principal_id uuid not null,effective_month date not null check(extract(day from effective_month)=1),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),foreign key(unit_id,org_id) references public.ly_property_unit(id,org_id),foreign key(principal_id,org_id) references public.ly_property_principal(id,org_id),unique(unit_id,effective_month));
@@ -11,6 +14,7 @@ create table public.ly_property_payment(id uuid primary key,org_id uuid not null
 create table public.ly_property_receipt(id uuid primary key references public.ly_property_payment(id),org_id uuid not null,tenant_id uuid not null references public.ly_auth_accounts(id),lookup_id uuid not null unique default gen_random_uuid(),snapshot jsonb not null,issued_at timestamptz not null default now());
 create table public.ly_property_quittance(id uuid primary key references public.ly_property_due(id),org_id uuid not null,tenant_id uuid not null references public.ly_auth_accounts(id),lookup_id uuid not null unique default gen_random_uuid(),snapshot jsonb not null,issued_at timestamptz not null default now());
 create table public.ly_property_charge(id uuid primary key,org_id uuid not null,unit_id uuid not null,kind text not null check(kind in ('quote','expense')),description text not null check(length(trim(description)) between 3 and 160),occurred_on date not null,amount bigint not null check(amount between 1 and 1000000000),quote_id uuid references public.ly_property_charge(id),reference text not null check(length(trim(reference)) between 3 and 120),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),foreign key(unit_id,org_id) references public.ly_property_unit(id,org_id),unique(org_id,kind,reference),check(kind='expense' or quote_id is null));
+alter table public.ly_property_charge add column category text not null default '' check(length(category)<=80);
 create table public.ly_property_deposit(id uuid primary key,org_id uuid not null,lease_id uuid not null,kind text not null check(kind in ('received','returned','retained')),amount bigint not null check(amount between 1 and 1000000000),occurred_on date not null,reference text not null check(length(trim(reference)) between 3 and 120),justification text not null check(length(trim(justification)) between 10 and 500),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),foreign key(lease_id,org_id) references public.ly_property_lease(id,org_id),unique(org_id,reference));
 create table public.ly_property_deposit_receipt(id uuid primary key references public.ly_property_deposit(id),org_id uuid not null,tenant_id uuid not null references public.ly_auth_accounts(id),lookup_id uuid not null unique default gen_random_uuid(),snapshot jsonb not null,issued_at timestamptz not null default now());
 create table public.ly_property_finance_receipt(source_id uuid not null,kind text not null check(kind in ('advance','advance_refund','rebill')),org_id uuid not null,tenant_id uuid not null references public.ly_auth_accounts(id),lookup_id uuid not null unique default gen_random_uuid(),snapshot jsonb not null,issued_at timestamptz not null default now(),primary key(kind,source_id));
@@ -22,7 +26,7 @@ create table public.ly_property_tenant_contact(
  updated_by uuid not null references public.ly_auth_accounts(id),updated_at timestamptz not null default now(),
  check((contact_name='')=(contact_phone='')));
 create table public.ly_property_event(org_id uuid not null,actor uuid not null,device uuid not null,event_id uuid not null,operation text not null,input jsonb not null,result jsonb not null,created_at timestamptz not null default now(),primary key(org_id,actor,device,event_id));
-do $ly$declare t text;begin foreach t in array array['ly_property_unit','ly_property_principal','ly_property_principal_assignment','ly_property_lease','ly_property_due','ly_property_payment','ly_property_receipt','ly_property_quittance','ly_property_charge','ly_property_deposit','ly_property_deposit_receipt','ly_property_finance_receipt','ly_property_tenant_contact','ly_property_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$ly$;
+do $ly$declare t text;begin foreach t in array array['ly_property_unit','ly_property_building','ly_property_unit_profile','ly_property_principal','ly_property_principal_assignment','ly_property_lease','ly_property_due','ly_property_payment','ly_property_receipt','ly_property_quittance','ly_property_charge','ly_property_deposit','ly_property_deposit_receipt','ly_property_finance_receipt','ly_property_tenant_contact','ly_property_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$ly$;
 grant update(label) on public.ly_property_unit to service_role;
 grant update(phone,contact_name,contact_phone,updated_by,updated_at) on public.ly_property_tenant_contact to service_role;
 create function public.ly_property_workspace(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $ly$
@@ -32,6 +36,8 @@ begin
  if p_operation='list' then
  return jsonb_build_object('ok',true,'data',jsonb_build_object(
  'sites',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name) order by name) from public.ly_auth_sites where org_id=p_org and active),'[]'::jsonb),
+ 'buildings',coalesce((select jsonb_agg(jsonb_build_object('id',b.id,'site_id',b.site_id,'name',b.name,'address',b.address) order by b.name,b.id) from public.ly_property_building b where b.org_id=p_org),'[]'::jsonb),
+ 'unit_profiles',coalesce((select jsonb_agg(to_jsonb(p) order by p.unit_id) from (select distinct on (x.unit_id) x.unit_id,x.building_id,x.address,x.property_type,x.room_count,x.equipment from public.ly_property_unit_profile x where x.org_id=p_org order by x.unit_id,x.created_at desc,x.id desc)p),'[]'::jsonb),
  'principals',coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'name',p.name) order by p.name,p.id) from public.ly_property_principal p where p.org_id=p_org),'[]'::jsonb),
  'principal_assignments',coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'unit_id',p.unit_id,'principal_id',p.principal_id,'effective_month',p.effective_month) order by p.effective_month,p.id) from public.ly_property_principal_assignment p where p.org_id=p_org),'[]'::jsonb),
  'memberships',coalesce((select jsonb_agg(jsonb_build_object('id',tm.id,'site_id',tm.site_id,'name',a.display_name) order by a.display_name) from public.ly_auth_tenant_memberships tm join public.ly_auth_accounts a on a.id=tm.tenant_id where tm.landlord_org_id=p_org and tm.state='active' and a.active),'[]'::jsonb),
@@ -51,7 +57,7 @@ begin
  'advance_refunds',coalesce((select jsonb_agg(jsonb_build_object('id',r.id,'lease_id',a.lease_id,'amount',r.amount,'confirmed_at',r.confirmed_at) order by r.confirmed_at,r.id) from public.ly_property_advance_refund r join public.ly_property_advance a on a.id=r.advance_id where r.org_id=p_org),'[]'::jsonb),
  'rebill_collections',coalesce((select jsonb_agg(jsonb_build_object('id',r.id,'lease_id',b.lease_id,'amount',r.amount,'confirmed_at',r.confirmed_at) order by r.confirmed_at,r.id) from public.ly_property_rebill_payment r join public.ly_property_rebill b on b.id=r.rebill_id where r.org_id=p_org),'[]'::jsonb),
  'quittances',coalesce((select jsonb_agg(jsonb_build_object('id',q.id,'lookup_id',q.lookup_id,'period',q.snapshot->>'period','unit',q.snapshot->>'unit') order by q.issued_at) from public.ly_property_quittance q where q.org_id=p_org),'[]'::jsonb),
- 'charges',coalesce((select jsonb_agg(to_jsonb(ch) order by ch.occurred_on,ch.id) from (select c.id,c.unit_id,c.kind,c.description,c.occurred_on,c.amount,c.reference,c.quote_id from public.ly_property_charge c where c.org_id=p_org)ch),'[]'::jsonb),
+ 'charges',coalesce((select jsonb_agg(to_jsonb(ch) order by ch.occurred_on,ch.id) from (select c.id,c.unit_id,c.kind,c.description,c.occurred_on,c.amount,c.reference,c.quote_id,c.category from public.ly_property_charge c where c.org_id=p_org)ch),'[]'::jsonb),
  'deposits',coalesce((select jsonb_agg(to_jsonb(de) order by de.occurred_on,de.id) from (select t.id,t.lease_id,t.kind,t.amount,t.occurred_on,t.reference,t.justification,dr.lookup_id from public.ly_property_deposit t left join public.ly_property_deposit_receipt dr on dr.id=t.id where t.org_id=p_org)de),'[]'::jsonb),
  'arrears',coalesce((select jsonb_agg(to_jsonb(x) order by x.lease_id) from (select z.lease_id, sum(z.amount-coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=z.id and p.org_id=z.org_id),0)) as outstanding from public.ly_property_due z where z.org_id=p_org and z.due_on<(now() at time zone 'Africa/Douala')::date group by z.lease_id)x where x.outstanding>0),'[]'::jsonb)));
  end if;
@@ -61,7 +67,20 @@ begin
  perform pg_advisory_xact_lock(hashtextextended('loyable-property:'||p_org::text,0));
  select * into old from public.ly_property_event where org_id=p_org and actor=p_actor and device=p_device and event_id=eid;
  if found then if old.operation=p_operation and old.input=event_input then return old.result;else return jsonb_build_object('ok',false,'error','event_conflict');end if;end if;
- if p_operation='create_principal' then
+ if p_operation='create_building' then
+  site:=(p_input->>'site_id')::uuid;label:=trim(p_input->>'name');vnote:=trim(coalesce(p_input->>'address',''));
+  if label is null or length(label) not between 2 and 120 or length(vnote)>250 or not exists(select 1 from public.ly_auth_sites s where s.id=site and s.org_id=p_org and s.active) then return null;end if;
+  insert into public.ly_property_building(id,org_id,site_id,name,address,actor) values(eid,p_org,site,label,vnote,p_actor);
+ elsif p_operation='save_unit_profile' then
+  select * into u from public.ly_property_unit where id=(p_input->>'unit_id')::uuid and org_id=p_org;
+  if not found then return null;end if;
+  vquote:=nullif(p_input->>'building_id','')::uuid;
+  if vquote is not null and not exists(select 1 from public.ly_property_building b where b.id=vquote and b.org_id=p_org and b.site_id=u.site_id) then return null;end if;
+  if length(coalesce(p_input->>'address',''))>250 or length(coalesce(p_input->>'property_type',''))>80 or length(coalesce(p_input->>'equipment',''))>1000 then return null;end if;
+  daynum:=nullif(p_input->>'room_count','')::integer;
+  if daynum is not null and daynum not between 0 and 1000 then return null;end if;
+  insert into public.ly_property_unit_profile(id,org_id,unit_id,building_id,address,property_type,room_count,equipment,actor) values(eid,p_org,u.id,vquote,trim(coalesce(p_input->>'address','')),trim(coalesce(p_input->>'property_type','')),daynum,trim(coalesce(p_input->>'equipment','')),p_actor);
+ elsif p_operation='create_principal' then
   label:=trim(p_input->>'name');
   if label is null or length(label) not between 2 and 120 then return null;end if;
   insert into public.ly_property_principal(id,org_id,name,actor) values(eid,p_org,label,p_actor);
@@ -138,7 +157,8 @@ begin
   vkind:=p_input->>'kind';vnote:=trim(p_input->>'description');vdate:=(p_input->>'occurred_on')::date;amt:=(p_input->>'amount')::bigint;ref:=trim(p_input->>'reference');vquote:=nullif(p_input->>'quote_id','')::uuid;
   if vkind is null or vkind not in ('quote','expense') or vnote is null or length(vnote) not between 3 and 160 or vdate is null or amt is null or amt not between 1 and 1000000000 or ref is null or length(ref) not between 3 and 120 or (vkind='expense' and vdate>(now() at time zone 'Africa/Douala')::date) then return null;end if;
   if vquote is not null and (vkind<>'expense' or not exists(select 1 from public.ly_property_charge c where c.id=vquote and c.org_id=p_org and c.unit_id=u.id and c.kind='quote' and c.occurred_on<=vdate)) then return null;end if;
-  insert into public.ly_property_charge(id,org_id,unit_id,kind,description,occurred_on,amount,quote_id,reference,actor) values(eid,p_org,u.id,vkind,vnote,vdate,amt,vquote,ref,p_actor);
+  label:=trim(coalesce(p_input->>'category',''));if length(label)>80 then return null;end if;
+  insert into public.ly_property_charge(id,org_id,unit_id,kind,description,occurred_on,amount,quote_id,reference,actor,category) values(eid,p_org,u.id,vkind,vnote,vdate,amt,vquote,ref,p_actor,label);
  elsif p_operation='record_deposit' then
   select * into l from public.ly_property_lease where id=(p_input->>'lease_id')::uuid and org_id=p_org;
   if not found then return null;end if;
