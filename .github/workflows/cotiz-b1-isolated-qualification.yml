@@ -136,15 +136,24 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - uses: android-actions/setup-android@v3
+      - name: Utiliser le SDK Android préinstallé du runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          test -d "$SDK_ROOT"
+          SDK_MANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDK_MANAGER" ]; then SDK_MANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -path '*/bin/sdkmanager' -print | sort -V | tail -1)"; fi
+          test -x "$SDK_MANAGER"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          printf '%s\n' "$(dirname "$SDK_MANAGER")" "$SDK_ROOT/platform-tools" "$SDK_ROOT/emulator" >> "$GITHUB_PATH"
+          if [ ! -f "$SDK_ROOT/platforms/android-35/android.jar" ] || [ ! -d "$SDK_ROOT/build-tools/35.0.0" ]; then "$SDK_MANAGER" --install 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'; fi
+          test -f "$SDK_ROOT/platforms/android-35/android.jar"
       - name: Préparer le build COTIZ seulement
         run: |
           set -euo pipefail
           bash docs/cotiz/b1/candidat-2026-11-29/qualification/prepare.sh "$RUNNER_TEMP/cotiz-lab"
-          SDK_MANAGER="$(command -v sdkmanager || true)"
-          if [ -z "$SDK_MANAGER" ]; then SDK_MANAGER="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}/cmdline-tools/latest/bin/sdkmanager"; fi
-          test -x "$SDK_MANAGER"
-          "$SDK_MANAGER" --install 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
           gradle -p "$RUNNER_TEMP/cotiz-lab" --no-daemon :cotiz:assembleDebug :cotiz:testDebugUnitTest
       - name: Activer KVM pour le runner éphémère
         run: |
