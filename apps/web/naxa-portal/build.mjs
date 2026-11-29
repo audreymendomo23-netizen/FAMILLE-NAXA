@@ -37,10 +37,10 @@ for(const a of media.assets){
  if(gitHash!==a.gitBlob)throw Error('Media blob mismatch: '+a.id);
  await mkdir(path.join(dist,'media'),{recursive:true});await copyFile(path.join(root,a.file),path.join(dist,a.file));const [width,height]=nativeSize(bytes);if(!width||!height)throw Error('Invalid image size');mediaFiles.set(a.id,{...a,width,height});
 }
-function logo(id){const a=mediaFiles.get('brand-'+id);return a?'<img class="product-logo" src="/'+esc(a.file)+'" alt="'+esc(a.alt)+'" decoding="async">':'';}
+function logo(id,lazy=false){const a=mediaFiles.get('brand-'+id);return a?'<img class="product-logo" src="/'+esc(a.file)+'" alt="'+esc(a.alt)+'" width="'+a.width+'" height="'+a.height+'" '+(lazy?'loading="lazy" ':'')+'decoding="async">':'';}
 function photo(id,animate=false,priority=false){const a=mediaFiles.get(id);if(!a||a.kind!=='visual')return '';return '<figure class="editorial-photo'+(animate?' motion':'')+'"><picture><img src="/'+esc(a.file)+'" width="'+a.width+'" height="'+a.height+'" alt="'+esc(a.alt)+'" '+(priority?'fetchpriority="high"':'loading="lazy"')+' decoding="async"></picture><figcaption>'+esc(a.alt)+'</figcaption></figure>';}
 function gallery(ids){const figures=ids.map(id=>photo(id,true)).filter(Boolean);return figures.length?'<div class="editorial-gallery">'+figures.join('')+'</div>':'';}
-function brandGallery(){return '<ul class="brand-gallery">'+products.filter(p=>mediaFiles.has('brand-'+p.slug)).map(p=>'<li><a href="/solutions/'+p.slug+'/" aria-label="'+esc(p.name)+'">'+logo(p.slug)+'</a></li>').join('')+'</ul>';}
+function brandGallery(){return '<ul class="brand-gallery">'+products.filter(p=>mediaFiles.has('brand-'+p.slug)).map(p=>'<li><a href="/solutions/'+p.slug+'/" aria-label="'+esc(p.name)+'">'+logo(p.slug,true)+'</a></li>').join('')+'</ul>';}
 function page(url,title,description,body){routes.set(url,{title,description,body});}
 function head(k,title,desc){return '<header class="page-intro"><p class="eyebrow">'+esc(k)+'</p><h1>'+esc(title)+'</h1><p class="lede">'+esc(desc)+'</p></header>';}
 function productRow(p){return '<li class="directory-row" data-sector="'+esc(p.sector)+'" data-search="'+esc(synonyms[p.slug]+' '+p.name+' '+p.description+' '+sectors.find(s=>s.slug===p.sector).name)+'"><a href="/solutions/'+p.slug+'/"><strong>'+esc(p.name)+'</strong><span>'+esc(p.description)+'</span><span aria-hidden="true">↗</span></a></li>';}
