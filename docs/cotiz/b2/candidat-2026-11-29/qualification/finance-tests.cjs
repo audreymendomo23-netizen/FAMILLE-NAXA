@@ -37,7 +37,7 @@
  await check('B2_04_TURNS_AND_PRIVATE_DOSSIERS_LOCKS',async()=>{
  const t=(await ok('b2_snapshot',{group_id:b2group},b2member)).turns.find(x=>x.cycle_id===b2cycle&&x.position===1);assert.notEqual((await gateway('b2_turn_remit',{...bp(),id:t.id,reason:'fixture'},b2member)).status,200);
  await ok('b2_turn_remit',{...bp(),id:t.id,reason:'external handover fixture'},b2controller);
- for(const kind of ['goal','loan','solidarity']){const c=await ok('b2_case_create',{...bp(),kind,label:'Fixture only',amount_xaf:500,due:'2027-02-01',reviewer:b2controllerId},b2member);await ok('b2_case_submit',{...bp(),id:c.id},b2member);assert(!(await ok('b2_snapshot',{group_id:b2group},uiToken)).cases.some(x=>x.id===c.id));await ok('b2_case_review',{...bp(),id:c.id,state:'recorded'},b2controller);await ok('b2_case_close',{...bp(),id:c.id},b2member)}
+ for(const kind of ['goal','loan']){const c=await ok('b2_case_create',{...bp(),kind,label:'Fixture only',amount_xaf:500,due:'2027-02-01',reviewer:b2controllerId},b2member);await ok('b2_case_submit',{...bp(),id:c.id},b2member);assert(!(await ok('b2_snapshot',{group_id:b2group},uiToken)).cases.some(x=>x.id===c.id));await ok('b2_case_review',{...bp(),id:c.id,state:'recorded'},b2controller);await ok('b2_case_close',{...bp(),id:c.id},b2member)}
  const locked=await ok('b2_cycle_create',{group_id:b2group,label:'Draw locked',mode:'random',amount_xaf:1000,due:'2027-01-01'},uiToken);await ok('b2_parts_set',{group_id:b2group,cycle_id:locked.id,member_id:b2memberId,parts:1},uiToken);assert.notEqual((await gateway('b2_cycle_open',{group_id:b2group,cycle_id:locked.id},uiToken)).status,200);
  });
  await check('B2_05_BROWSER_FINANCE_AND_DIRECT_ACCESS_DENIAL',async()=>{
@@ -124,4 +124,23 @@
  await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
  const items=(await ok('b2_snapshot',g,b2member)).obligations.filter(x=>x.cycle_id===cid);assert.equal(items.length,2);assert(items.every(x=>Number(x.amount_xaf)===175&&x.due==='2027-02-01'&&x.kind==='variable'));
  assert.notEqual((await gateway('b2_parts_set',{...c,member_id:b2memberId,parts:2,unit_override_xaf:1},uiToken)).status,200);
+ });
+ await check('B2_13_SOLIDARITY_DUAL_DECISION_ACKNOWLEDGEMENT_AND_GOAL_PROGRESS',async()=>{
+ const g={group_id:b2group},c=bp();
+ assert.notEqual((await gateway('b2_case_create',{...c,kind:'solidarity',label:'private fixture',amount_xaf:500,due:'2027-03-01',reviewer:b2controllerId},b2member)).status,200);
+ const d=await ok('b2_case_create',{...c,kind:'solidarity',label:'private fixture',amount_xaf:500,due:'2027-03-01',reviewer:b2controllerId,second_reviewer:ownerId},b2member);
+ await ok('b2_case_submit',{...c,id:d.id},b2member);
+ await ok('b2_case_review',{...c,id:d.id,state:'recorded',amount_xaf:400},b2controller);
+ assert.equal((await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id).state,'submitted');
+ assert.notEqual((await gateway('b2_solidarity_remit',{...c,id:d.id,amount_xaf:400},b2controller)).status,200);
+ await ok('b2_case_review',{...c,id:d.id,state:'recorded',amount_xaf:400},uiToken);
+ assert.notEqual((await gateway('b2_case_close',{...c,id:d.id},b2member)).status,200);
+ await ok('b2_solidarity_remit',{...c,id:d.id,amount_xaf:400},b2controller);
+ assert.notEqual((await gateway('b2_solidarity_ack',{...c,id:d.id},uiToken)).status,200);
+ await ok('b2_solidarity_ack',{...c,id:d.id},b2member);await ok('b2_case_close',{...c,id:d.id},b2member);
+ const after=(await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id);assert.equal(after.state,'closed');assert.equal(after.label,'Demande confidentielle');assert.equal(Number(after.aid_amount_xaf),400);assert(after.received_at);assert.equal(after.financial_activity_enabled,false);
+ const goal=await ok('b2_case_create',{...c,kind:'goal',label:'Fixture school',category:'school',amount_xaf:500,due:'2027-03-01',reviewer:b2controllerId},b2member);
+ const inst=await ok('b2_schedule_add',{...c,id:goal.id,amount_xaf:500,due:'2027-02-01'},b2member);await ok('b2_case_submit',{...c,id:goal.id},b2member);await ok('b2_case_review',{...c,id:goal.id,state:'recorded'},b2controller);
+ const ev=await ok('b2_schedule_declare',{...c,id:inst.id,amount_xaf:200},b2member);await ok('b2_schedule_review',{...c,id:ev.id,state:'confirmed'},b2controller);
+ const gl=(await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===goal.id);assert.equal(gl.category,'school');assert.equal(Number(gl.scheduled_xaf),500);assert.equal(Number(gl.progress_xaf),200);assert.notEqual((await gateway('b2_case_close',{...c,id:goal.id},b2member)).status,200);
  });
