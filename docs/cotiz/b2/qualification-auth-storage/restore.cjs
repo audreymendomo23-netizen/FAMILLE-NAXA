@@ -17,7 +17,7 @@ const claims=t=>JSON.parse(Buffer.from(t.split('.')[1],'base64url'));
 const id=()=>crypto.randomUUID();
 const login=(phone)=>ok('login',{phone,password,device_id:id()});
 async function reg(phone){return ok('register',{phone,password,name:'Synthetic restore fixture',device_id:id(),accept_terms:true,terms_version:'fixture-b1'})}
-function pgcmd(command,args,input){return execFileSync('docker',['exec','-i',process.env.COTIZ_DB_CONTAINER,command,'-U','postgres','-d','postgres',...args],{input,maxBuffer:32*1024*1024,stdio:['pipe','pipe','pipe']})}
+function pgcmd(command,args,input){return execFileSync('docker',['exec','-i',process.env.COTIZ_DB_CONTAINER,command,...(args.includes('--list')?[]:['-U','postgres','-d','postgres']),...args],{input,maxBuffer:32*1024*1024,stdio:['pipe','pipe','pipe']})}
 const q=(sql,p=[])=>db.query(sql,p);
 async function rows(table,ids){assert(['users','identities','mfa_factors'].includes(table));let field=table==='users'?'id':'user_id';return (await q('select to_jsonb(t) row from auth.'+table+' t where '+field+'=any($1::uuid[]) order by id',[ids])).rows.map(x=>x.row)}
 async function restoreRows(table,rs){assert(['users','identities','mfa_factors'].includes(table));const cols=(await q("select column_name from information_schema.columns where table_schema='auth' and table_name=$1 and is_generated='NEVER' and is_identity='NO' order by ordinal_position",[table])).rows.map(x=>'"'+x.column_name.replace(/"/g,'""')+'"').join(',');assert(cols);for(const r of rs)await q('insert into auth.'+table+' ('+cols+') select '+cols+' from jsonb_populate_record(null::auth.'+table+',$1::jsonb)',[JSON.stringify(r)])}
@@ -46,9 +46,9 @@ async function backup(){
  await q('create table public.other_app_restore_sentinel(id int)');await q('insert into public.other_app_restore_sentinel values(1)');
  const items=await snapshotObjects();assert.equal(items.length,3);await assertBindings(items);
  const users=await rows('users',ids),identities=await rows('identities',ids),factors=await rows('mfa_factors',ids);assert.equal(users.length,3);assert.equal(identities.length,3);assert.equal(factors.length,1);assert(users.every(x=>x.raw_app_meta_data.application==='cotiz'&&x.encrypted_password));assert(!users.some(x=>x.id===foreign.id));
+ await checkAccess({group,evidence,proofKey},member,outsider);
  const dump=pgcmd('pg_dump',['--format=custom','--data-only','--table=public.cz_b1_*','--table=public.cz_b2_*','--no-owner','--no-acl']);const toc=pgcmd('pg_restore',['--list'],dump).toString();assert.equal((toc.match(/TABLE DATA public cz_b[12]_/g)||[]).length,42);assert(!/other_app_restore_sentinel|TABLE DATA auth |TABLE DATA storage /.test(toc));
  const fixture={group,cycle,evidence,proofKey,ids,foreign:foreign.id,factor:factor.id,seed:factor.totp.secret,oldToken:member.access_token,oldRefresh:member.refresh_token};
- await checkAccess(fixture,member,outsider);
  seal({version:1,scope:'COTIZ only',users,identities,factors,items,dump:dump.toString('base64'),dumpSha:hash(dump),fixture});
  const archive=fs.readFileSync(path.join(dir,'backup.gcm'));const tampered=Buffer.from(archive);tampered[tampered.length-1]^=1;assert.throws(()=>open(tampered));assert.equal(open(archive).scope,'COTIZ only');console.log('COTIZ_X03_ENCRYPTED_SCOPE_AND_TAMPER_PASS');
 }
@@ -56,6 +56,7 @@ async function restore(){
  const b=open(fs.readFileSync(path.join(dir,'backup.gcm')));assert.equal(b.version,1);assert.equal(b.scope,'COTIZ only');assert.equal((await q('select count(*)::int n from public.cz_b1_profiles')).rows[0].n,0);assert.equal((await q('select count(*)::int n from auth.users where id=any($1::uuid[])',[b.fixture.ids])).rows[0].n,0);for(const x of b.items)await absent(x.bucket,x.key);console.log('COTIZ_X03_FRESH_TARGET_EMPTY_PASS');
  await q('begin');try{await restoreRows('users',b.users);await restoreRows('identities',b.identities);await restoreRows('mfa_factors',b.factors);await q('commit')}catch(e){await q('rollback');throw e}
  const dump=Buffer.from(b.dump,'base64');assert.equal(hash(dump),b.dumpSha);pgcmd('pg_restore',['--data-only','--exit-on-error','--no-owner','--no-acl'],dump);
+ for(const [table,expected] of [['users',b.users],['identities',b.identities],['mfa_factors',b.factors]])assert.deepEqual(await rows(table,b.fixture.ids),expected,table+' rows differ before relogin');
  // Restore private file bytes by Storage API, never by inserting storage.objects metadata.
  for(const x of b.items){assert(buckets.includes(x.bucket));const bytes=Buffer.from(x.data,'base64');assert.equal(bytes.length,x.size);assert.equal(hash(bytes),x.sha);await putObject(x.bucket,x.key,bytes,x.mime)}
  const got=await snapshotObjects();assert.deepEqual(got,b.items);await assertBindings(got);
