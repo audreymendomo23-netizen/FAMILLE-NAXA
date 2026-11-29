@@ -1,0 +1,35 @@
+name: LOYABLE N0 — isolated qualification
+on:
+  push:
+    branches: [work/loyable-capitalisation-20261129]
+    paths:
+      - '.github/workflows/loyable-n0-qualification.yml'
+      - 'docs/loyable/qualification/**'
+permissions:
+  contents: read
+jobs:
+  jobly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reuse ZIPPLE archive integrity and targeted structural audit
+        run: python3 docs/apps/zipple/contracts/audit_jobly.py
+      - name: LOYABLE full static source inventory
+        run: python3 docs/loyable/qualification/audit_jobly_loyable.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loyable-jobly-inventory
+          path: loyable-jobly-inventory.json
+          if-no-files-found: error
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: LOYABLE isolated commercial and access contract
+        run: node --test docs/loyable/qualification/policy.test.mjs
