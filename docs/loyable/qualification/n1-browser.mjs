@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+const browser=await chromium.launch({headless:true});
+try{
+ const context=await browser.newContext({viewport:{width:360,height:780},serviceWorkers:"block"});
+ const page=await context.newPage();const observed=[];
+ const session={app_code:"loyable",device_id:"device-test",expires_in:3600,require_password_change:true,account:{member_id:"member-test",organization_id:"org-test",role_code:"owner",active_site_ids:[],accepted_legal_documents:[]}};
+ await page.route("**/session/*",async route=>{
+  const action=route.request().url().split("/").pop(),body=route.request().postDataJSON();observed.push(action);
+  assert.equal(body.app_code,"loyable");assert.equal(body.action,action);
+  if(action==="refresh")return route.fulfill({status:401,json:{message:"Session expirée."}});
+  if(action==="request_recovery"){assert.equal(body.request_note,"Note test");return route.fulfill({json:{accepted:true}})}
+  if(action==="login"){assert.equal(body.identifier,"LY-TEST01");if(body.password!=="fixture-only")return route.fulfill({status:401,json:{message:"Refus"}});return route.fulfill({json:session})}
+  if(action==="change_password"){assert.equal(body.current_password,"fixture-only");assert.equal(body.new_password,"new-fixture-only");return route.fulfill({json:{...session,require_password_change:false}})}
+  if(action==="logout")return route.fulfill({json:{signed_out:true}});
+  throw Error("unexpected action");
+ });
+ await page.goto("http://127.0.0.1:4173/");
+ await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
+ await page.locator("select").selectOption("ff-CM");await page.getByRole("heading",{name:"A jaɓɓaama"}).waitFor();
+ await page.locator("select").selectOption("en");await page.getByRole("heading",{name:"Welcome"}).waitFor();
+ await page.locator("select").selectOption("fr");
+ await page.getByRole("button",{name:"Mot de passe oublié ?"}).click();
+ await page.getByLabel("Identifiant LOYABLE").fill("LY-TEST01");
+ await page.locator("textarea").fill("Note test");await page.getByRole("button",{name:"Envoyer la demande"}).click();
+ await page.waitForFunction(()=>document.querySelector('[role=status]')?.textContent?.length>0);
+ await page.getByRole("button",{name:"Retour à la connexion"}).click();
+ await page.getByLabel("Mot de passe",{exact:true}).fill("wrong");await page.getByRole("button",{name:"Se connecter",exact:true}).click();
+ await page.getByRole("status").filter({hasText:"Réessayez"}).waitFor();
+ await page.getByLabel("Mot de passe",{exact:true}).fill("fixture-only");await page.getByRole("button",{name:"Afficher",exact:true}).click();
+ assert.equal(await page.getByLabel("Mot de passe",{exact:true}).getAttribute("type"),"text");
+ await page.getByRole("button",{name:"Masquer",exact:true}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).click();
+ await page.getByRole("heading",{name:"Sécurise ton compte"}).waitFor();
+ await page.getByLabel("Mot de passe temporaire / actuel").fill("fixture-only");
+ await page.getByLabel("Nouveau mot de passe (10 caractères minimum)",{exact:true}).fill("new-fixture-only");
+ await page.getByLabel("Confirmer le nouveau mot de passe").fill("new-fixture-only");
+ await page.getByRole("button",{name:"Enregistrer le nouveau mot de passe"}).click();
+ await page.getByText("Conditions d’utilisation et confidentialité — acceptation requise.").waitFor();
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.getByRole("button",{name:"Se déconnecter"}).click();
+ await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
+ assert.ok(await page.evaluate(()=>!Object.keys(localStorage).some(k=>/token|password|refresh/i.test(k))));
+ await page.setViewportSize({width:1280,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ assert.deepEqual(observed,["refresh","request_recovery","login","login","change_password","logout"]);
+ console.log("LOYABLE_CHROMIUM_AUTH_UI_PASS: responsive FR EN FF, recovery, failed login, password visibility, forced password change, legal gate, logout; mocked gateway only");
+}finally{await browser.close()}
