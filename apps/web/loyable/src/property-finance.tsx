@@ -19,7 +19,7 @@ export function PropertyFinance({data,locale,busy,run}:{data:any,locale:keyof ty
  const leases=data.leases.filter((r:any)=>unitIds.has(r.unit_id)),leaseIds=new Set(leases.map((r:any)=>r.id));
  const dues=data.dues.filter((r:any)=>leaseIds.has(r.lease_id)),dueIds=new Set(dues.map((r:any)=>r.id)),monthly=dues.filter((r:any)=>r.due_on.slice(0,7)===month);
  const due=sum(monthly.filter((r:any)=>r.kind==="rent"));
- const received=sum(data.payments.filter((r:any)=>dueIds.has(r.due_id)&&monthOf(r.confirmed_at)===month));
+ const received=sum(data.payments.filter((r:any)=>!r.from_advance&&dueIds.has(r.due_id)&&monthOf(r.confirmed_at)===month))+sum((data.advances??[]).filter((r:any)=>leaseIds.has(r.lease_id)&&monthOf(r.confirmed_at)===month));
  const expense=sum(charges.filter((r:any)=>unitIds.has(r.unit_id)&&r.kind==="expense"&&r.occurred_on.slice(0,7)===month));
  const scopedHeld=deposits.filter((r:any)=>leaseIds.has(r.lease_id)).reduce((a:number,r:any)=>a+(r.kind==="received"?1:-1)*Number(r.amount),0);
  const occupied=new Set(leases.filter((r:any)=>r.starts_on.slice(0,7)<=month&&r.ends_on.slice(0,7)>=month).map((r:any)=>r.unit_id)).size;

@@ -182,6 +182,16 @@ begin
  if public.ly_property_bulk(a,o,dev,'bulk_list','{}')#>>'{data,rebills,0,balance}' is distinct from '6000' then raise exception 'rebill balance';end if;
  r:=public.ly_property_bulk(a,o,dev,'accounting_journal',jsonb_build_object('month',to_char(now() at time zone 'Africa/Douala','YYYY-MM'),'site_id',s));
  if not exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'reference'='REBILL-PAY-1' and x->>'debit_account'='CASH' and x->>'credit_account'='CHARGE_RECOVERY' and x->>'entry_amount'='4000') or exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'debit_account' is null or x->>'credit_account' is null or (x->>'entry_amount')::bigint<=0) then raise exception 'journal mapping';end if;
+ -- Receipt and allocation are two distinct business events, not two cash movements.
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'amount',15000,'channel','cash','reference','ADVANCE-N4','confirmed',true);
+ r:=public.ly_property_bulk(a,o,dev,'receive_advance',inp);if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'receive_advance',inp) is distinct from r then raise exception 'advance receipt %',r;end if;
+ pay:=(inp->>'event_id')::uuid;inp:=jsonb_build_object('event_id',gen_random_uuid(),'advance_id',pay,'due_id',due,'amount',5000);
+ r:=public.ly_property_bulk(a,o,dev,'allocate_advance',inp);if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'allocate_advance',inp) is distinct from r then raise exception 'advance allocation %',r;end if;
+ if public.ly_property_bulk(a,o,dev,'allocate_advance',inp||jsonb_build_object('event_id',gen_random_uuid(),'amount',10001)) is not null or public.ly_property_bulk(a,o,dev,'allocate_advance',inp||jsonb_build_object('event_id',gen_random_uuid(),'due_id',gen_random_uuid())) is not null then raise exception 'advance bounds';end if;
+ if public.ly_property_bulk(a,o,dev,'bulk_list','{}')#>>'{data,advances,0,balance}' is distinct from '10000' then raise exception 'advance balance';end if;
+ if not exists(select 1 from public.ly_property_receipt rr join public.ly_property_advance_allocation aa on aa.payment_id=rr.id where aa.advance_id=pay and rr.snapshot->>'payment_source'='advance_allocation' and rr.snapshot->>'advance_reference'='ADVANCE-N4') then raise exception 'advance receipt provenance';end if;
+ r:=public.ly_property_bulk(a,o,dev,'accounting_journal',jsonb_build_object('month',to_char(now() at time zone 'Africa/Douala','YYYY-MM'),'site_id',s));
+ if not exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'reference'='ADVANCE-N4' and x->>'category'='advance_received' and x->>'cash_delta'='15000' and x->>'credit_account'='ADVANCE_LIABILITY') or not exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'category'='advance_allocated' and x->>'cash_delta'='0' and x->>'entry_amount'='5000') then raise exception 'advance cash duplication';end if;
  if has_function_privilege('authenticated','public.ly_property_bulk(uuid,uuid,uuid,text,jsonb)','EXECUTE') or has_table_privilege('authenticated','public.ly_property_contract','SELECT') then raise exception 'advanced ACL';end if;
 end$ly$;
 rollback;
