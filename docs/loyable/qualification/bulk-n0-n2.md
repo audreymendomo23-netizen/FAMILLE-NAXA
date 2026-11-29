@@ -99,3 +99,5 @@ CAP-16/17/20 : Web et Compose publication/lecture, règlement partiel et solde p
 Correction Compose : bouton règlement de charge identifié par tag unique, distinct du texte de la case de confirmation ; assertions activation et solde maintenues. Relance complète.
 
 CAP-13 avance non affectée, affectation atomique au bail, protection des références, reçu d'affectation explicite et trésorerie sans double comptage. Tests SQL et transport. Relance globale.
+
+CAP-13 : écran avances Web/Compose bailleur, réception confirmée, affectation au bail, solde visible locataire, E2E 15000 reçu/5000 affecté/10000 restant. Relance globale.

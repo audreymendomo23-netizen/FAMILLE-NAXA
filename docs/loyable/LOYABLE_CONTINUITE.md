@@ -1152,3 +1152,7 @@ Relance et règlement via interfaces bailleur, relance publiée/lecture et solde
 
 ## 92. CAP-13 avance non affectée — socle transactionnel
 Réception manuelle confirmée, réserve par bail, affectation ultérieure avec contrôle de solde, échéance du même bail et verrou partagé. Rejeu idempotent ; référence d'origine réservée entre registres ; reçu/quittance d'affectation identifie absence de nouvel encaissement. Projection trésorerie compte l'avance à réception et pas à affectation, journal interne débit/crédit distingue transfert de dette. Tests SQL positifs/négatifs et intégration transport, écrans à raccorder. Remboursement, reçu autonome de réception d'avance, renouvellement/clôture de bail restent à traiter. Aucun déploiement.
+
+
+## 93. CAP-13 interface et interactions réelles
+Écran dédié avances non affectées FR/EN/Fulfulde candidat, création réservée bailleur, confirmation explicite, sélection d'une échéance du même bail et validation des limites, solde locataire en lecture seule. Recettes Chromium et Compose sur réception 15000, affectation 5000, solde 10000 ; Chromium vérifie aussi solde loyer réduit de 5000. Les preuves SQL, rendu reçu et rapport sont dans le commit précédent ; aucune promotion avant CI. Aucun déploiement.
