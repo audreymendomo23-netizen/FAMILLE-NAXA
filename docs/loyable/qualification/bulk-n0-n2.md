@@ -113,3 +113,5 @@ CAP-13/22 : calendrier jour/mois Web et Compose, début/fin/échéance/préavis,
 Natif : rafraîchissement et navigation avancés synchronisés sur état enabled via tags stables, erreur de chargement explicitement contrôlée, diagnostics individuels des choix ; vérification de persistance du préavis et événement calendrier. Relance complète.
 
 CAP-17 règlement final après partiel, refus surpaiement, solde 0 bailleur et locataire ; CAP-13/22 conflit de renouvellement avec rollback atomique. Recettes SQL/Chromium/Compose étendues, relance globale.
+
+CAP-13/20 remboursement manuel d'avance non affectée : registre immuable, même verrou transactionnel que l'affectation, plafonds, référence unique, confirmation humaine, visibilité locataire et journal débit dette avance/crédit trésorerie. Recettes PostgreSQL, Chromium et Compose positives/négatives, relance des neuf workflows. Pas de remboursement automatique, de règlement externe, ni de certification comptable.

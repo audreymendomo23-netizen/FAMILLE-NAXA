@@ -133,7 +133,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      if((await bulk("contract_get",{contract_id:meta.id}))?.ok!==true)deny();
      return reply(200,{ok:true,data:{id:meta.id,mime:meta.mime,content:actual.content}});
     }
-    const advanced=["bulk_list","accounting_journal","declare_rent","decide_declaration","confirm_batch","draft_reminder","decide_reminder","record_rebill","contract_revoke","settle_rebill","publish_rent_reminder","read_rent_reminder","receive_advance","allocate_advance","record_lease_notice","close_lease","renew_lease"];
+    const advanced=["bulk_list","accounting_journal","declare_rent","decide_declaration","confirm_batch","draft_reminder","decide_reminder","record_rebill","contract_revoke","settle_rebill","publish_rent_reminder","read_rent_reminder","receive_advance","refund_advance","allocate_advance","record_lease_notice","close_lease","renew_lease"];
     const result=advanced.includes(body.operation)?await bulk(body.operation,body.input):await rpc("ly_property_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation,p_input:body.input});
     if(!result)deny();return reply(result.ok===true?200:409,result);
    }
