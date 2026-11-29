@@ -36,6 +36,10 @@ begin
  if public.ly_property_receipt_read(tenant,personal,td,lookup) is distinct from arch or public.ly_property_receipt_read(tenant,personal,dev,lookup) is not null then raise exception 'receipt scope';end if;
  update public.ly_auth_tenant_memberships set state='ended' where id=mem;
  if public.ly_property_receipt_read(tenant,personal,td,lookup) is distinct from arch then raise exception 'historical tenant';end if;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'due_on','2026-09-05','amount',80000,'evidence_note','Reprise du registre antérieur signé');
+ if public.ly_property_workspace(a,o,dev,'import_arrears',inp)->>'ok' is distinct from 'true' then raise exception 'arrears import';end if;
+ if public.ly_property_workspace(a,o,dev,'import_arrears',inp||jsonb_build_object('event_id',gen_random_uuid()))->>'error' is distinct from 'monthly_due_exists' then raise exception 'arrears duplicate';end if;
+ if public.ly_property_receipt_read(a,o,dev,lookup) is distinct from arch then raise exception 'receipt changed after import';end if;
  if has_table_privilege('service_role','public.ly_property_receipt','UPDATE') or has_table_privilege('authenticated','public.ly_property_receipt','SELECT') then raise exception 'archive immutability/acl';end if;
  if has_table_privilege('authenticated','public.ly_property_payment','SELECT') or has_function_privilege('anon','public.ly_property_workspace(uuid,uuid,uuid,text,jsonb)','EXECUTE') then raise exception 'direct acl';end if;
  update public.ly_auth_devices set revoked=true where id=dev;if public.ly_property_workspace(a,o,dev,'list','{}') is not null then raise exception 'revocation';end if;

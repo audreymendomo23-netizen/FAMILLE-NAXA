@@ -1,0 +1,62 @@
+package cm.naxa.loyable
+
+import android.content.Context
+import android.content.Intent
+import android.graphics.*
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.FileProvider
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.EncodeHintType
+import com.google.zxing.qrcode.QRCodeWriter
+import kotlinx.coroutines.*
+import org.json.JSONObject
+import java.io.File
+import java.text.NumberFormat
+import java.util.Locale
+import java.util.UUID
+
+internal object ReceiptRender{
+ fun link(r:JSONObject):String{val id=r.getString("lookup_id");require(UUID.fromString(id).toString()==id);return "https://loyable.naxa.cm/?receipt="+id}
+ fun compose(context:Context,r:JSONObject):Bitmap{
+  val link=link(r);require(r.getInt("template_version")==1&&r.getString("number").matches(Regex("LY-RCP-[a-f0-9]{32}")))
+  val arrears=r.getLong("arrears");val due=r.getLong("due_balance_before");val total=r.getLong("total_before");val paid=r.getLong("paid");val remaining=r.getLong("remaining");require(arrears>=0&&due>=0&&paid>0&&total==arrears+due&&remaining==total-paid&&remaining>=0)
+  val out=Bitmap.createBitmap(1055,1491,Bitmap.Config.ARGB_8888);val x=Canvas(out);val p=Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG);val yellow=Color.rgb(255,204,0)
+  fun rect(a:Int,b:Int,w:Int,h:Int,color:Int){p.color=color;x.drawRect(a.toFloat(),b.toFloat(),(a+w).toFloat(),(b+h).toFloat(),p)}
+  fun text(v:String,a:Int,b:Int,size:Int=28,bold:Boolean=false,max:Int=900){p.color=Color.rgb(20,20,20);p.textSize=size.toFloat();p.typeface=Typeface.create("sans-serif",if(bold)Typeface.BOLD else Typeface.NORMAL);var s=v;if(p.measureText(s)>max){while(s.length>1&&p.measureText(s+"…")>max)s=s.dropLast(1);s+="…"};x.drawText(s,a.toFloat(),b.toFloat(),p)}
+  fun money(v:Long)=NumberFormat.getIntegerInstance(Locale.FRANCE).format(v)+" FCFA"
+  fun line(label:String,value:Long,y:Int){text(label,84,y,27,true,480);p.textSize=29f;p.typeface=Typeface.create("sans-serif",Typeface.BOLD);val v=money(value);text(v,965-p.measureText(v).toInt(),y,29,true,450)}
+  fun section(s:String,y:Int){rect(55,y,945,4,yellow);rect(55,y,430,36,yellow);text(s,69,y+27,23,true,410)}
+  fun at(k:String)=java.time.Instant.parse(r.getString(k)).atZone(java.time.ZoneId.of("Africa/Douala")).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))
+  rect(0,0,1055,1491,Color.WHITE);rect(50,46,12,128,yellow)
+  val logo=context.assets.open("loyable-logo.jpg").use{requireNotNull(BitmapFactory.decodeStream(it))};val naxa=context.assets.open("naxa-sticker-logo.png").use{requireNotNull(BitmapFactory.decodeStream(it))};require(logo.width==1920&&logo.height==1280&&naxa.width==680&&naxa.height==172)
+  p.color=Color.WHITE;x.drawBitmap(logo,Rect(610,115,1310,840),RectF(78f,50f,178f,154f),p);x.drawBitmap(logo,Rect(405,875,1525,1200),RectF(190f,54f,520f,150f),p);text("by",190,178,20);x.drawBitmap(naxa,null,RectF(225f,154f,345f,184f),p);logo.recycle();naxa.recycle()
+  text("REÇU DE PAIEMENT",55,246,55,true);rect(55,263,945,6,yellow);rect(55,285,945,130,Color.rgb(243,243,243));text(r.getString("number"),82,326,25,true,880);text(if(remaining==0L)"Paiement soldé confirmé" else "Paiement confirmé — solde restant",82,369,30,true);text("Émis : "+at("issued_at"),82,400,21)
+  section("PARTIES ET LOGEMENT",451);text("Bailleur : "+r.getString("landlord"),70,525,25,true,455);text("Locataire : "+r.getString("tenant"),70,563,25,true,455);text("Site : "+r.getString("site"),535,525,25,true,450);text("Logement : "+r.getString("unit"),535,563,25,true,450);text("Période : "+r.getString("period"),535,601,25,false,450);text("Échéance : "+r.getString("due_on"),535,639,25,false,450)
+  section("DÉTAIL DES MONTANTS",676);rect(55,716,945,308,Color.rgb(255,249,230));line("Arriérés antérieurs",arrears,763);line("Loyer du mois",r.getLong("rent"),810);line("Solde du mois avant paiement",due,857);line("Total dû avant paiement",total,904);line("Montant payé",paid,951);rect(70,966,915,48,yellow);line("Reste à payer",remaining,1002)
+  section("DÉTAILS DU PAIEMENT",1056);text("Mode : "+when(r.getString("channel")){"cash"->"Espèces";"mtn_momo"->"MTN MoMo";"orange_money"->"Orange Money";else->error("channel")},70,1128,25,true,490);text("Référence :",70,1172,25,true);text(r.getString("reference"),70,1208,25,false,490);text("Confirmé par : "+r.getString("confirmed_by"),70,1250,25,true,490);text(at("confirmed_at"),70,1288,24);text("QR D’ARCHIVAGE",660,1100,23,true,330)
+  val qr=QRCodeWriter().encode(link,BarcodeFormat.QR_CODE,255,255,mapOf(EncodeHintType.MARGIN to 4,EncodeHintType.ERROR_CORRECTION to com.google.zxing.qrcode.decoder.ErrorCorrectionLevel.M));out.setPixels(IntArray(255*255){i->if(qr[i%255,i/255])Color.BLACK else Color.WHITE},0,255,705,1120,255,255)
+  text("Scan : connexion requise",670,1395,19,false,315);rect(55,1421,945,42,Color.rgb(243,243,243));text("Archive du paiement confirmé — référence stable, données privées.",70,1450,22,false,915);return out
+ }
+}
+@Composable internal fun ReceiptArchive(api:LoyableAuth,s:NativeSession,locale:String,initialId:String=""){
+ val context=LocalContext.current;val scope=rememberCoroutineScope()
+ val t=when(locale){"en"->listOf("Payment receipt","Receipt ID or link","Retrieve receipt","Download PNG","Download PDF","Share PNG","Share PDF","Receipt unavailable");"ff-CM"->listOf("Ɗerewol joɓdi","Innol walla jokkol","Heɓtu ɗerewol","Aawto PNG","Aawto PDF","Lollin PNG","Lollin PDF","Heɓotaako");else->listOf("Reçu de paiement","Identifiant ou lien du reçu","Retrouver le reçu","Télécharger le reçu (PNG)","Télécharger le reçu (PDF)","Partager le reçu (PNG)","Partager le reçu (PDF)","Reçu indisponible")}
+ var id by remember(initialId){mutableStateOf(initialId)};var record by remember{mutableStateOf<JSONObject?>(null)};var image by remember{mutableStateOf<Bitmap?>(null)};var busy by remember{mutableStateOf(false)};var failed by remember{mutableStateOf(false)}
+ fun key()=id.trim().removePrefix("https://loyable.naxa.cm/?receipt=")
+ fun load(){if(busy)return;busy=true;failed=false;record=null;image=null;scope.launch{try{val r=withContext(Dispatchers.IO){api.receipt(s,key())};val bmp=withContext(Dispatchers.IO){ReceiptRender.compose(context,r)};record=r;image=bmp}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}finally{busy=false}}}
+ fun save(uri:android.net.Uri?,pdf:Boolean){val r=record?:return;val bmp=image?:return;if(uri!=null)scope.launch{try{withContext(Dispatchers.IO){api.receipt(s,r.getString("lookup_id"));requireNotNull(context.contentResolver.openOutputStream(uri)).use{if(pdf)LandlordSticker.pdf(bmp,it) else LandlordSticker.png(bmp,it)}}}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}}}
+ val png=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")){save(it,false)}
+ val pdf=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){save(it,true)}
+ fun share(asPdf:Boolean){val r=record?:return;val bmp=image?:return;scope.launch{try{val file=withContext(Dispatchers.IO){api.receipt(s,r.getString("lookup_id"));val dir=File(context.cacheDir,"receipts").apply{mkdirs()};dir.listFiles()?.filter{System.currentTimeMillis()-it.lastModified()>86400000}?.forEach{it.delete()};File(dir,r.getString("number")+if(asPdf)".pdf" else ".png").apply{outputStream().use{if(asPdf)LandlordSticker.pdf(bmp,it) else LandlordSticker.png(bmp,it)}}};val uri=FileProvider.getUriForFile(context,"cm.naxa.loyable.receiptfiles",file);val send=Intent(Intent.ACTION_SEND).setType(if(asPdf)"application/pdf" else "image/png").putExtra(Intent.EXTRA_STREAM,uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);send.clipData=android.content.ClipData.newRawUri("LOYABLE",uri);context.startActivity(Intent.createChooser(send,t[0]))}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}}}
+ Text(t[0],style=MaterialTheme.typography.titleMedium);if(initialId.isBlank())OutlinedTextField(id,{id=it},label={Text(t[1])},enabled=!busy);Button(enabled=!busy&&id.isNotBlank(),onClick={load()}){Text(t[2])}
+ val r=record;val b=image;if(r!=null&&b!=null){Image(b.asImageBitmap(),t[0],Modifier.fillMaxWidth().aspectRatio(1055f/1491f));Button(onClick={png.launch(r.getString("number")+".png")}){Text(t[3])};Button(onClick={pdf.launch(r.getString("number")+".pdf")}){Text(t[4])};Button(onClick={share(false)}){Text(t[5])};Button(onClick={share(true)}){Text(t[6])}}
+ if(failed)Text(t[7],color=MaterialTheme.colorScheme.error)
+}

@@ -162,6 +162,16 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
    await w.getByRole("checkbox",{name:"Je confirme avoir reçu le paiement"}).check();await w.getByRole("button",{name:"Confirmer l’encaissement"}).click();
    await w.getByText("Encaissement confirmé",{exact:true}).waitFor();await w.getByRole("button",{name:"Loyers",exact:true}).click();await w.getByText(/Solde : 30000 FCFA/).waitFor();
    await p.reload();await w.getByRole("button",{name:"Actualiser le patrimoine"}).click();await w.getByRole("button",{name:"Loyers",exact:true}).click();await w.getByText(/Solde : 30000 FCFA/).waitFor();
+   await w.getByRole("button",{name:"Encaissements",exact:true}).click();
+   const receipt=w.getByRole("region",{name:"Reçu de paiement"});
+   await receipt.getByRole("button",{name:"Retrouver le reçu"}).click();await receipt.getByRole("img",{name:"Reçu de paiement"}).waitFor();
+   for(const [label,ext] of [["Télécharger le reçu (PNG)","png"],["Télécharger le reçu (PDF)","pdf"]]){
+    const pending=p.waitForEvent("download");await receipt.getByRole("button",{name:label}).click();const download=await pending;assert.ok(download.suggestedFilename().endsWith("."+ext));const stream=await download.createReadStream();const parts=[];for await(const chunk of stream)parts.push(chunk);const bytes=Buffer.concat(parts);assert.ok(bytes.length>1000);assert.equal(ext==="png"?bytes.subarray(0,8).toString("hex"):bytes.subarray(0,5).toString(),ext==="png"?"89504e470d0a1a0a":"%PDF-");
+   }
+   const archive=await p.evaluate(async()=>{const r=await fetch("/session/property_workspace",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({app_code:"loyable",action:"property_workspace",operation:"list",input:{}})});return (await r.json()).data.payments[0].lookup_id});
+   assert.match(archive,/^[a-f0-9-]{36}$/);
+   await p.goto("https://127.0.0.1:4443/?receipt="+archive);const archivePanel=p.getByRole("region",{name:"Reçu de paiement"}).first();await archivePanel.getByRole("button",{name:"Retrouver le reçu"}).click();await archivePanel.getByRole("img",{name:"Reçu de paiement"}).waitFor();
+   console.log("LOYABLE_N4_RECEIPT_WEB_PASS: archived confirmation, PNG/PDF download bytes, durable lookup after navigation");
    await pc.close();console.log("LOYABLE_N4_BROWSER_PASS: real login, unit, lease, due, partial confirmed cash, balance and reload");
   }
 

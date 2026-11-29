@@ -64,6 +64,12 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   }
   return r
  }
+ fun receipt(s:NativeSession,lookup:String):JSONObject{
+  require(s.role in setOf("owner","tenant")&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())
+  UUID.fromString(lookup)
+  val r=request("property_receipt",JSONObject().put("lookup_id",lookup),s.access).getJSONObject("receipt")
+  require(r.getString("lookup_id")==lookup&&r.getInt("template_version")==1);return r
+ }
  fun property(s:NativeSession,operation:String,input:JSONObject=JSONObject()):JSONObject{
   require(s.role=="owner"&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())
   val r=request("property_workspace",JSONObject().put("operation",operation).put("input",input),s.access)
