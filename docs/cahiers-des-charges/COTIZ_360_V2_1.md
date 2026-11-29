@@ -5,7 +5,7 @@
 > **Positionnement :** plateforme communautaire, Tontine Management System (TMS), réseau de confiance et outil de gouvernance des tontines  
 > **Éditeur / opérateur :** NAXA (entité juridique porteuse à confirmer dans les contrats définitifs)  
 > **Marché initial :** Cameroun — architecture extensible à la CEMAC et à d'autres marchés africains après validation locale  
-> **Date :** 22 novembre 2026  
+> **Date :** 22 novembre 2026 — addendum de capitalisation du 29 novembre 2026  
 > **Statut :** baseline fonctionnelle issue des décisions explicites du porteur ; spécification documentaire, non preuve d'implémentation, de conformité juridique ou de disponibilité opérationnelle  
 > **Référence historique :** Cahier des charges CotiZ V1.0 du 31 octobre 2026, 9 pages, archivé dans l'archive documentaire `New.zip`
 
@@ -1728,7 +1728,7 @@ La mutualisation est réelle seulement après audit du code, du contrat, de la s
 | ZIPPLE | événements, calendrier, encaissements documentaires et reporting |
 | NAXA SECURITY | contrôle d'accès, appareils, alertes et journalisation de sécurité |
 
-Aucune importation de tables, packages, secrets ou logique métier ne doit être faite sans audit. Le socle partagé ne permet pas la circulation automatique des données.
+Aucune importation de tables, packages, secrets ou logique métier ne doit être faite sans audit. Le socle partagé ne permet pas la circulation automatique des données. La cartographie détaillée et opposable à la construction figure à la section 41 et dans l'[audit de capitalisation du 29 novembre 2026](../audits/COTIZ_AUDIT_CAPITALISATION_FAMILLE_2026-11-29.md).
 
 ## 30.4 Mode hors connexion et synchronisation
 
@@ -2130,11 +2130,109 @@ Un écran, une maquette ou un build ne suffit pas à déclarer une fonction opé
 
 Ce document définit la **cible fonctionnelle COTIZ 360° V2.1**. Il ne prétend pas prouver l'existence d'une application complète.
 
-Au moment de sa rédaction, le dépôt Famille NAXA contient un emplacement `apps/cotiz` avec un README d'orientation, mais pas une implémentation fonctionnelle dont les parcours pourraient être déclarés testés. Le présent cahier est donc une baseline pour la suite du chantier.
+Audit du 29 novembre 2026 : `apps/cotiz` contient le README d'orientation, et des coquilles autonomes existent également dans `apps/android/cotiz` (MainActivity Compose et file Room minimale) et `apps/web/cotiz` (shell React/PWA et service worker). Ces sources ont été contrôlées ; elles ne démontrent pas encore de parcours métier intégré ou qualifié. Préserver les coquilles et les enrichir. Le présent cahier reste la baseline de construction.
 
 Aucun changement de code applicatif, schéma SQL, migration Supabase, configuration de production, déploiement, APK ou service externe n'est inclus par le présent document.
 
 **Référence de construction :** utiliser ce cahier V2.1 avec son audit contradictoire compagnon. La V1.0 du 31 octobre 2026 reste une source historique ; les décisions plus récentes de V2.1 priment en cas de contradiction explicite.
+
+---
+
+# 41. Cartographie de capitalisation inter-applications — 29 novembre 2026
+
+Cet addendum complète la V2.1 **sans modifier le périmètre, les décisions commerciales ou les verrous réglementaires**. La référence technique détaillée est l'[audit de capitalisation Famille NAXA](../audits/COTIZ_AUDIT_CAPITALISATION_FAMILLE_2026-11-29.md), avec les chemins, révisions sources, niveaux de preuve, contradictions et deltas métier.
+
+## 41.1 Politique de reprise
+
+La construction privilégie les coquilles et briques existantes. R = reprise générique à qualifier ; A = adaptation ciblée ; S = moteur COTIZ spécifique avec réemploi périphérique. C = candidat code versionné, D = modèle documentaire. **48 lots cartographiés : 3 R, 40 A, 5 S.** Ce comptage n'est ni un taux de code réutilisable, ni une preuve de réalisation. Aucun code donneur n'a été modifié. Les références documentaires incomplètes (CAMPUS237, archive code JOBLY) ne doivent pas bloquer la reprise des sources principales.
+
+## 41.2 Liste de reprise obligatoire
+
+| ID | Sections | Fonction du cahier | Mode | Niveau | Projet donneur prioritaire |
+|---|---|---|---|---|---|
+| 01 | 3, 27 | Inscription, connexion, récupération et CGU/PC | A | C | NAXA SERVICES + NAXA + WideMeet |
+| 02 | 3, 29 | Session persistante, PIN local, biométrie et appareils | R | C | Socle commun + NAXA SERVICES |
+| 03 | 3, 27 | Profil, avatar privé et préférences | A | C | NAXA SERVICES + GRILLAD + WideMeet |
+| 04 | 3, 29 | Dossier KYC, documents, vérification et coche bleue | A | C/D | NAXA SERVICES + NAXA SECURITY + JOBLY |
+| 05 | 3, 8, 15 | QR COTIZ ID et partage sélectif révocable | A | D/C | JOBLY + GRILLAD |
+| 06 | 4, 5 | Organisations, affiliations et sélecteur multi-tontines | A | C/D | NAXA + ZIPPLE + BOOTIK |
+| 07 | 4, 5 | Invitations, adhésions, nominations et mandats | A | C/D | NAXA + NAXA SERVICES + WideMeet |
+| 08 | 4, 5, 28 | Approbation NAXA des tontines et partenaires | A | D | NAXA + LOYABLE |
+| 09 | 4, 13, 28 | RBAC, permissions, séparation des tâches et audit | A | C/D | NAXA + ZIPPLE + socle + NAXA SECURITY |
+| 10 | 6, 9 | Obligations et échéances, retards, relances | A | D/C | LOYABLE + CAMPUS237 (référence secondaire) |
+| 11 | 6, 9 | Déclaration, justificatif et validation manuelle | A | D/C | LOYABLE + NAXA + NAXA SERVICES |
+| 12 | 6, 9 | Rapprochement Mobile Money et déduplication | A | C/D | NAXA + BOOTIK + KIOSKO |
+| 13 | 6, 24 | Reçu PDF et export privé par membre | A | C | GRILLAD + BOOTIK + NAXA |
+| 14 | 4, 6, 7 | Cycles, parts multiples et obligations par part | S | D | COTIZ historique + V2.1 |
+| 15 | 7 | Ordre fixe, négocié, conditionnel et attribution de tours | S | D | COTIZ historique + WideMeet (vote seulement) |
+| 16 | 7 | Tirage aléatoire vérifiable et certificat | S | D | COTIZ ; WideMeet pour le rendu de PV |
+| 17 | 8 | Discipline, pénalités et recours | A | D | LOYABLE + WideMeet + NAXA SECURITY |
+| 18 | 8 | Score personnel Trust, score interne et partage | S | D | JOBLY + NAXA SECURITY (modèles seulement) |
+| 19 | 8, 24 | Certificats de cycle et de participation | A | C/D | WideMeet + GRILLAD + CAMPUS237 (référence secondaire) |
+| 20 | 9, 24 | Ledger, contrepassation et allocations | A | C/D | ZIPPLE + NAXA comptable |
+| 21 | 9 | Trésorerie, écarts, rapprochement et clôture | A | C | ZIPPLE + GRILLAD + NAXA |
+| 22 | 10 | Objectifs d'épargne documentaires | A | D | NAXA SERVICES + GRILLAD |
+| 23 | 11 | Dossiers de prêts, échéanciers et garanties | A | D | LOYABLE + BOOTIK + ZIPPLE |
+| 24 | 12 | Solidarité et aide confidentielle | S | D | COTIZ + LOYABLE (workflow dossier) |
+| 25 | 13, 20 | Agenda, réunions, convocations, récurrence, présences | A | C/D | WideMeet + NAXA SERVICES |
+| 26 | 13 | Vote, quorum, élections et résolutions | A | D/C | WideMeet |
+| 27 | 13, 22, 24 | Compte rendu, procès-verbal, synthèse assistée | A | C/D | WideMeet + NAXA SERVICES |
+| 28 | 14, 29 | Litiges, dossiers, médiation, signalement et appels | A | C/D | NAXA Support + NAXA SECURITY + LOYABLE |
+| 29 | 15 | Annuaire public et filtres géographiques | A | C/D | NAXA + LOYABLE + JOBLY |
+| 30 | 15 | Candidature, admission et Match | A | D/C | JOBLY + NAXA + BOOTIK |
+| 31 | 5, 15, 25 | Fédération et consolidation multi-groupes | A | D/C | ZIPPLE + BOOTIK + NAXA HOTEL + NAXA |
+| 32 | 19 | Chat privé, chat de groupe, réponses et mentions | A | C | WideMeet |
+| 33 | 19, 16 | Médias privés, fichiers et messages vocaux | A | C | WideMeet + NAXA SERVICES |
+| 34 | 16 | Statuts institutionnels 24 h | A | C/D | WideMeet + LOYABLE |
+| 35 | 16, 17 | Vues qualifiées, visiteurs uniques et carrousel animé | A | D | JOBLY + LOYABLE + design-system |
+| 36 | 18 | COTIZ Boost et campagnes sponsorisées | A | D | JOBLY + LOYABLE |
+| 37 | 20 | Audio/vidéo groupe, salle d'attente, modération et partage écran | A | C/D | WideMeet + NAXA + NAXA SERVICES |
+| 38 | 20, 22 | Enregistrement consenti et transcription | A | D/C | WideMeet + NAXA SERVICES |
+| 39 | 21 | Notifications, centre interne, planification et rappels | A | C | Socle commun + NAXA SERVICES + NAXA |
+| 40 | 21 | WhatsApp préparé et briefings | R | C | Socle commun |
+| 41 | 22, 34 | IA assistive, anomalies, tableaux de bord et rapports | A | C/D | Socle assistant + NAXA + GRILLAD + BOOTIK |
+| 42 | 23, 27 | FR/EN, thème, accessibilité, Fulfulde et voix | A | C/D | Socle commun + NAXA SERVICES + WideMeet + GRILLAD |
+| 43 | 25 | Abonnements, droits, facturation, renouvellement | A | C | Socle billing-core + NAXA + ZIPPLE + NAXA SERVICES |
+| 44 | 26 | Parrainage QR, code, lien, ledger de récompenses | A | C/D | GRILLAD + NAXA SERVICES + JOBLY + LOYABLE |
+| 45 | 28 | Administration centrale, FAQ, support et livechat | A | C/D | NAXA + NAXA SERVICES + GRILLAD + NAXA SECURITY |
+| 46 | 29, 30 | Stockage privé, audit, RLS, sauvegarde et restauration | A | C/D | NAXA + socle commun + NAXA SECURITY |
+| 47 | 30.4 | Offline Android/Web, idempotence et conflits | A | C | COTIZ existant + socle + NAXA SERVICES + BOOTIK |
+| 48 | 27, 30–33 | Coquilles Android/PWA, design, tests et CI | R | C | COTIZ existant + socle + ZIPPLE + NAXA SERVICES + WideMeet |
+
+## 41.3 Priorités et cinq moteurs propres
+
+- NAXA SERVICES : parcours Auth, coffre de session, photo privée, notifications, offline et calendrier.
+- NAXA : identité/memberships et invitations, paiement d'abonnement et contrôle documentaire, administration centrale, support, audit, géolocalisation, BI.
+- WideMeet : groupes, chat et médias, réunions, votes, présence, procès-verbal, transcription/voix ; transport média et langues à qualifier sans extrapoler des recettes partielles.
+- ZIPPLE : ledger, permissions opérationnelles, rapprochement et revue offline ; LOYABLE : obligations périodiques, preuves, quittances et workflow de dossier ; GRILLAD : PDF, parrainage, profil, support et brouillons offline.
+- BOOTIK/KIOSKO : déduplication, CRM, référence de transaction, rapprochement ; aucune permission SMS héritée automatiquement.
+- NAXA SECURITY : preuves privées, incident, audit et support (pas de caméras). NAXA HOTEL : modèle hiérarchique, QR à portée limitée et calendrier. JOBLY : ID/QR sélectif, Discover, candidature et visibilité (référence documentaire). CAMPUS237 : référence secondaire à vérifier avant tout portage.
+
+Moteurs à développer spécifiquement : (14) cycles et parts ; (15) tours/attribution et permutations ; (16) tirage vérifiable ; (18) double réputation et partage Trust ; (24) solidarité confidentielle. D'autres adaptations, dont KYC, approbation NAXA, statut 24h, Boost et facturation, comportent aussi une logique nouvelle substantielle ; le nombre de moteurs S ne minimise pas cette charge.
+
+## 41.4 Contrôles non négociables de non-régression
+
+1. Ne jamais appliquer les anciennes périodes 3/6 mois, la remise annuelle commune de deux mois, les durées d'essai génériques ou les seuils offline 7/14 jours à COTIZ sans décision. Le moteur COTIZ applique la section 25.
+2. Identité unique seulement à l'intérieur de COTIZ ; cloisonnement applicatif, organisation, tontine, cycle, appartenance et rôle côté serveur. Aucun accès implicite aux données ou secrets des donneurs.
+3. Déclarations et confirmations restent distinctes. Pas de collecte, de transfert ni de garde de fonds par COTIZ ; les modules réglementés restent conditionnels.
+4. KYC et localisation domicile restent privés, séparés du profil public, de Discover et des conversations.
+5. Les modèles de chat/visioconférence ne confirment pas une cotisation ou un vote ; chaque opération officielle est traitée dans le domaine métier et journalisée.
+6. Statuts institutionnels expirent à 24 h, vues qualifiées séparées des scores et du sponsorisé ; le modèle de publication donneur ne constitue pas à lui seul un statut 24 h.
+7. Aucun portage en masse ni régression des autres produits : audit de dépendances et contrats, extraction isolée, tests unitaires, RLS et E2E positifs/négatifs avec données de test uniquement. Aucun accès production ni déploiement sans autorisation distincte.
+8. Les tarifs, récompenses, quotas et délais des applications donneuses ne sont pas importés. Les réserves O-01 à O-24 restent ouvertes.
+
+## 41.5 Plan de réalisation réorganisé par capitalisation
+
+| Bulk | Périmètre | Sources principales |
+|---|---|---|
+| B1 | Socle, identité, KYC, organisations, rôles, support, offline, UI/langues | NAXA SERVICES, NAXA, core, SECURITY, JOBLY |
+| B2 | Cotisations, parts, cycles, tirages, ledger, rapprochement, clôture, dossiers financiers documentaires | LOYABLE, ZIPPLE, GRILLAD, BOOTIK, NAXA/KIOSKO |
+| B3 | Gouvernance, votes, PV, discipline, Trust, certificats et médiation | WideMeet, NAXA SERVICES, LOYABLE, SECURITY |
+| B4 | Réseau, fédération, Discover, Social, statuts et Boost | WideMeet, JOBLY, LOYABLE, NAXA, ZIPPLE |
+| B5 | Meeting, notifications et IA, voix et langues selon qualification | WideMeet, NAXA SERVICES, NAXA, core assistant |
+| B6 | Abonnement, parrainage et industrialisation/qualification globale | NAXA, billing-core, GRILLAD, NAXA SERVICES, ZIPPLE |
+
+Cette réorganisation est une proposition d'exécution, non une extension ni une validation de réalisation. Les jalons §32 et les recettes §33 restent la référence. Chaque lot doit posséder une fiche source/commit, dépendances, delta COTIZ, tests de non-régression donneur et preuves propres Android/Web/Replay. Aucun statut VERT par simple présence du code ou succès CI d'un autre produit. J0 : cartographie documentaire effectuée, compatibilité technique et qualification des portages restant à établir.
 
 ---
 
