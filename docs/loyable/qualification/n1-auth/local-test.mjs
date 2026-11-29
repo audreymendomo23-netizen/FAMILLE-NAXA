@@ -138,6 +138,8 @@ assert.equal(await qrAction("landlord_qr_revoke",ls.access_token,legalDevice),nu
 console.log("LOYABLE_LANDLORD_QR_PASS: distinct stable public codes, authenticated focus, role denial, rotation and revocation preserve personal memberships");
 
 assert.equal((await req("tenant_membership_end",{membership_id:first.id},ls.access_token,legalDevice)).status,200);
+assert.equal((await req("private_attachment_get",attachmentBody,personal.access_token,td)).status,401);
+assert.equal((await req("private_attachment_put",putBody,personal.access_token,td)).status,401);
 const remaining=await list(personal.access_token,td);assert.equal(remaining.find(x=>x.id===first.id).state,"ended");assert.equal(remaining.find(x=>x.id===other.id).state,"active");
 await call("/rest/v1/ly_bill_subscription?org_id=eq."+secondOrg,{valid_until:null},key,"PATCH");
 const suspended=await req("refresh",{refresh_token:personal.refresh_token},"",td);assert.equal(suspended.status,200);personal=await suspended.json();assert.equal((await list(personal.access_token,td)).find(x=>x.id===other.id).state,"active");assert.deepEqual((await focused(secondCode)).memberships.map(x=>x.id),[other.id]);assert.equal((await req("landlord_qr_rotate",{},second.access_token,secondDevice)).status,401);

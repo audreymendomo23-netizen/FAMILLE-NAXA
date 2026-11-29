@@ -31,3 +31,5 @@ Recettes N3 additionnelles : brouillon Chromium hors ligne, restauration, vérif
 Contrôle natif : chaque parcours indépendant utilise une installation de fixture distincte ; limite serveur cinq connexions/15 minutes conservée ; message d'échec diagnostic HTTP sans identifiant ni secret.
 
 N3 stockage serveur privé : contrat staging locataire lié au rattachement actif, upload immuable, lecture et suppression, refus des accès directs/publics et des rôles tiers, vérification des octets réels dans Supabase local. Pas de transmission métier ni partage avec bailleur avant les modules logement/maintenance. Reprise auto Web sans clic, Android retry périodique en écran actif. 
+
+N3 natif réel : interruption du transport injectée uniquement dans fixture, clic lecture, attente visible, aucun Lu, retour réseau et reprise automatique sans clic, disparition de la file. Brouillon locataire UI Compose sauvegardé, restauration après changement d'espace, suppression. XML exige les deux tests de stockage N3 effectivement exécutés, pas de skipped. Contrat stockage : rattachement terminé refuse lecture et écriture.

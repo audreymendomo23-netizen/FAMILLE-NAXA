@@ -32,7 +32,7 @@ class RealNativeJourneysTest{
  private fun fixture():JSONObject{
   val data=args.getString("loyableFixture");Assume.assumeTrue("Dedicated real-native fixture required",!data.isNullOrBlank());return JSONObject(String(Base64.getDecoder().decode(data),Charsets.UTF_8))
  }
- private fun api(f:JSONObject):LoyableAuth{
+ private fun api(f:JSONObject,offline:()->Boolean={false}):LoyableAuth{
   // Each independent fixture journey represents a separate installation. Do not bypass the five-login server limiter.
   assertTrue(rule.activity.getSharedPreferences("loyable_installation",android.content.Context.MODE_PRIVATE).edit().putString("id",java.util.UUID.randomUUID().toString()).commit())
   val pem=Base64.getDecoder().decode(requireNotNull(args.getString("loyableCert")))
@@ -40,7 +40,7 @@ class RealNativeJourneysTest{
   val store=KeyStore.getInstance(KeyStore.getDefaultType()).apply{load(null,null);setCertificateEntry("local-ci-only",cert)}
   val tm=TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply{init(store)}
   val ssl=SSLContext.getInstance("TLS").apply{init(null,tm.trustManagers,null)}
-  return LoyableAuth(rule.activity,"https://localhost:4444/auth",f.getString("anon")){u->(u.openConnection() as HttpsURLConnection).apply{sslSocketFactory=ssl.socketFactory}}
+  return LoyableAuth(rule.activity,"https://localhost:4444/auth",f.getString("anon")){u->if(offline())throw java.io.IOException("Synthetic transport interruption");(u.openConnection() as HttpsURLConnection).apply{sslSocketFactory=ssl.socketFactory}}
  }
  private fun text(tag:String):String{rule.waitUntil(15000){rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()};return rule.onNodeWithTag(tag).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString(""){it.text}}
  private fun click(label:String){rule.waitUntil(15000){rule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()};rule.onNodeWithText(label).performScrollTo().performClick()}
@@ -72,7 +72,7 @@ class RealNativeJourneysTest{
   click("Masquer définitivement")
  }
  @Test fun billingRealOwnerInteractions(){
-  val f=fixture();val api=api(f);val landlord=f.getJSONObject("billing");val s=try{api.login(landlord.getString("login"),landlord.getString("password"),true)}catch(e:AuthFailure){throw AssertionError("Billing fixture login HTTP "+e.status,e)}
+  val f=fixture();val offline=java.util.concurrent.atomic.AtomicBoolean(false);val api=api(f){offline.get()};val landlord=f.getJSONObject("billing");val s=try{api.login(landlord.getString("login"),landlord.getString("password"),true)}catch(e:AuthFailure){throw AssertionError("Billing fixture login HTTP "+e.status,e)}
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){BillingPanel(api,s,"fr")}}}
   click("Consulter mon abonnement");visible("Chambres en gestion : 1")
   click("Préparer le renouvellement");visible("Aucun paiement n’a été confirmé.")
@@ -82,7 +82,11 @@ class RealNativeJourneysTest{
   val time=java.time.LocalDateTime.now(java.time.ZoneId.of("Africa/Douala")).format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
   fill("billing-time",time);click("Déclarer le paiement");visible("Aucun paiement n’a été confirmé.")
   click("Mon code de parrainage");rule.waitUntil(15000){rule.onAllNodesWithContentDescription("QR de parrainage").fetchSemanticsNodes().isNotEmpty()}
-  click("Marquer comme lu");visible("Lu")
+  offline.set(true);click("Marquer comme lu");visible("Enregistré sur cet appareil — transmission en attente (1)")
+  rule.onNodeWithText("Lu").assertDoesNotExist()
+  offline.set(false)
+  rule.waitUntil(45000){rule.onAllNodesWithText("Lu").fetchSemanticsNodes().isNotEmpty()}
+  rule.onNodeWithText("Réessayer la transmission").assertDoesNotExist()
   val db=ReminderReadStore.open(rule.activity.applicationContext)
   val remaining=kotlinx.coroutines.runBlocking{db.events().pending(s.org,s.member,s.device)}
   assertTrue("Receipt must clear only acknowledged event",remaining.isEmpty())
@@ -102,7 +106,7 @@ class RealNativeJourneysTest{
   val file=java.io.File.createTempFile("sticker-ci",".pdf",rule.activity.cacheDir);try{file.outputStream().use{LandlordSticker.pdf(named,it)};val fd=android.os.ParcelFileDescriptor.open(file,android.os.ParcelFileDescriptor.MODE_READ_ONLY);android.graphics.pdf.PdfRenderer(fd).use{renderer->assertEquals(1,renderer.pageCount);renderer.openPage(0).use{page->assertEquals(595,page.width);assertEquals(842,page.height)}}}finally{file.delete()}
   plain.recycle();named.recycle()
   lateinit var current:MutableState<NativeSession>
-  rule.setContent{MaterialTheme{current=remember{mutableStateOf(initial)};Column(Modifier.verticalScroll(rememberScrollState())){key(current.value.member){if(current.value.role=="owner")TenantAccounts(api,current.value,"fr") else TenantMemberships(api,current.value,"fr",qrCode)}}}}
+  rule.setContent{MaterialTheme{current=remember{mutableStateOf(initial)};Column(Modifier.verticalScroll(rememberScrollState())){key(current.value.member){if(current.value.role=="owner")TenantAccounts(api,current.value,"fr") else {TenantMemberships(api,current.value,"fr",qrCode);PrivateDraftPanel(current.value,"fr")}}}}}
   val link=text("tenant-link");assertEquals(TenantEntry.LINK,link);val matrix=TenantEntry.matrix();val pixels=IntArray(matrix.width*matrix.height){i->if(matrix[i%matrix.width,i/matrix.width])0xff000000.toInt() else -1};assertEquals(link,MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(matrix.width,matrix.height,pixels)))).text)
   fill("tenant-name","Native universal fixture tenant");rule.onNodeWithTag("tenant-site-"+initial.sites.single().id).performScrollTo().performClick();click("Créer un compte personnel")
   val id=text("tenant-login");val pw=text("tenant-password");assertEquals(link,text("tenant-link"));click("Masquer définitivement")
@@ -113,9 +117,14 @@ class RealNativeJourneysTest{
   for(step in listOf("discovery","tour"))api.onboard(changed.access,step)
   val ready=api.refresh(requireNotNull(changed.refresh));assertTrue(ready.legalAccepted&&ready.discoveryCompleted&&ready.tourCompleted)
   rule.runOnIdle{current.value=ready};click("Accepter");visible("Native owner fixture — Native fixture site — Actif")
+  rule.waitUntil(15000){runCatching{rule.onNodeWithTag("private-draft-text").assertIsEnabled()}.isSuccess}
+  fill("private-draft-text","Brouillon natif de qualification");click("Enregistrer sur cet appareil");visible("Enregistré sur cet appareil — non transmis")
   rule.runOnIdle{current.value=initial};click("Afficher les rattachements");click("Terminer le rattachement");visible("Confirmer la fin du rattachement ?");rule.onAllNodesWithText("Terminer le rattachement").onLast().performScrollTo().performClick()
   rule.waitUntil(15000){rule.onAllNodesWithText("Confirmer la fin du rattachement ?").fetchSemanticsNodes().isEmpty()}
   val restored=api.refresh(requireNotNull(ready.refresh));assertEquals(ready.member,restored.member)
   rule.runOnIdle{current.value=restored};visible("Native owner fixture — Native fixture site — Terminé")
+  visible("Enregistré sur cet appareil — non transmis");rule.onNodeWithTag("private-draft-text").assertTextContains("Brouillon natif de qualification")
+  click("Supprimer le brouillon");rule.waitUntil(15000){rule.onAllNodesWithText("Enregistré sur cet appareil — non transmis").fetchSemanticsNodes().isEmpty()}
+  assertEquals("",PrivateDraftStore(rule.activity.applicationContext).load(restored).text)
  }
 }

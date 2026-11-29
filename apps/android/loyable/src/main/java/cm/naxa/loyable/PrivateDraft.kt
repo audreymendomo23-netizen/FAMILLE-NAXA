@@ -10,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -58,7 +59,7 @@ internal class PrivateDraftStore(private val context:Context){
  LaunchedEffect(s.org,s.member,s.device){try{d=withContext(Dispatchers.IO){store.load(s)};saved=d.text.isNotBlank()||d.attachment!=null}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){error=true}finally{busy=false}}
  val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null){busy=true;scope.launch{try{val a=withContext(Dispatchers.IO){val type=context.contentResolver.getType(uri)?:kotlin.error("type");require(type in PrivateDraftStore.types);val bytes=context.contentResolver.openInputStream(uri)?.use{input->val out=java.io.ByteArrayOutputStream();val buf=ByteArray(8192);while(true){val n=input.read(buf);if(n<0)break;require(out.size()+n<=PrivateDraftStore.MAX);out.write(buf,0,n)};out.toByteArray()}?:kotlin.error("file");require(bytes.size in 1..PrivateDraftStore.MAX);DraftAttachment("Document."+when(type){"application/pdf"->"pdf";"image/png"->"png";else->"jpg"},type,bytes)};d=d.copy(attachment=a);saved=false;error=false}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){error=true}finally{busy=false}}}}
  fun run(remove:Boolean){if(busy)return;busy=true;error=false;scope.launch{try{withContext(Dispatchers.IO){if(remove)store.delete(s) else store.save(s,d)};if(remove)d=TenantDraft();saved=!remove}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){error=true}finally{busy=false}}}
- Text(t[0],style=MaterialTheme.typography.titleLarge);OutlinedTextField(d.text,{d=d.copy(text=it.take(4000));saved=false},label={Text(t[1])},enabled=!busy,modifier=Modifier.fillMaxWidth());Button(enabled=!busy,onClick={picker.launch(PrivateDraftStore.types.toTypedArray())}){Text(t[2])}
+ Text(t[0],style=MaterialTheme.typography.titleLarge);OutlinedTextField(d.text,{d=d.copy(text=it.take(4000));saved=false},label={Text(t[1])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("private-draft-text"));Button(enabled=!busy,onClick={picker.launch(PrivateDraftStore.types.toTypedArray())}){Text(t[2])}
  d.attachment?.let{Text(it.name);Button(enabled=!busy,onClick={d=d.copy(attachment=null);saved=false}){Text(t[6])}}
  Button(enabled=!busy&&(d.text.isNotBlank()||d.attachment!=null),onClick={run(false)}){Text(t[3])};Button(enabled=!busy,onClick={run(true)}){Text(t[4])};if(saved)Text(t[5]);if(error)Text(t[7],color=MaterialTheme.colorScheme.error)
 }
