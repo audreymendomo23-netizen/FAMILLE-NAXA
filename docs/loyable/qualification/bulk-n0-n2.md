@@ -129,3 +129,7 @@ Correction structurelle SQL CAP-17 : suppression du suffixe accidentel dupliqué
 <!-- Rejeu technique intégral ARC/RES/ASC : sélecteurs Chromium h2 explicites avant/après restauration (c2da6a39), assertions métier conservées. Déclenchement simultané des workflows existants sur un SHA commun, sans déploiement. -->
 
 <!-- Rejeu complet Firebase + ARC/RES/ASC : compatibilité SDK candidate, vérification APK configuré, 8 combinaisons SQL et 5 parcours natifs obligatoires. Toutes les qualifications sur la même révision. -->
+
+
+## Campagne B4/N4 — rejeu intégral simultané (29 novembre 2026)
+Demande explicite : rejouer toutes les recettes disponibles des fonctionnalités CAP-10 à CAP-22 et du complément ARC/RES/ASC, ainsi que leurs interactions et non-régressions N0 à N4. Déclenchement commun des dix workflows existants (PostgreSQL, Auth/HTTPS/Chromium réel, Compose connecté, émulateur, Web/PWA, synchronisation, facturation, PDF/mail isolé, stickers/QR, Firebase configuré). Aucun scénario ni garde supprimé. Vérifier résultats terminaux, cinq parcours natifs obligatoires sans skipped, et marqueurs de preuve. Cas positifs et négatifs, rôles, périmètres, idempotence, documents, rapprochements, refus et révocations selon les assertions existantes. Ne pas assimiler ce rejeu à la couverture exhaustive des interactions non encore codifiées, notamment concurrence, totalité des routes/exports et langues; maintenir ces écarts ouverts. Aucun déploiement, migration hébergée, envoi réel ou frais supplémentaires autorisés.
