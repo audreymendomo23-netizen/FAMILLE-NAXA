@@ -1695,7 +1695,7 @@ Une alerte n'est pas une condamnation. Les décisions de sanction sont soumises 
 - RLS : cloisonnement par application, organisation, tontine et appartenance.
 - Stockage : espaces privés séparés pour KYC, justificatifs, médias, documents et archives.
 - Temps réel : messagerie et notifications, après contrôle des permissions.
-- Notifications : FCM et centre interne.
+- Notifications : registre métier interne indépendant (B2), centre transversal (B5), Firebase/FCM et livraison push hors application exclusivement en B6.
 - Appels audio/vidéo : fournisseur WebRTC/SFU à sélectionner et auditer.
 - IA/voix : services modulaires interchangeables et quota par usage.
 - Paiements : rapprochement SMS NAXA et relevés/caisse documentaires ; pas d'API de paiement.
@@ -2230,7 +2230,7 @@ Moteurs à développer spécifiquement : (14) cycles et parts ; (15) tours/attri
 | B3 | Gouvernance, votes, PV, discipline, Trust, certificats et médiation | WideMeet, NAXA SERVICES, LOYABLE, SECURITY |
 | B4 | Réseau, fédération, Discover, Social, statuts et Boost | WideMeet, JOBLY, LOYABLE, NAXA, ZIPPLE |
 | B5 | Meeting, notifications et IA, voix et langues selon qualification | WideMeet, NAXA SERVICES, NAXA, core assistant |
-| B6 | Abonnement, parrainage et industrialisation/qualification globale | NAXA, billing-core, GRILLAD, NAXA SERVICES, ZIPPLE |
+| B6 | Abonnement, parrainage, intégration Firebase/FCM et industrialisation/qualification globale | NAXA, billing-core, GRILLAD, NAXA SERVICES, ZIPPLE |
 
 Cette réorganisation est une proposition d'exécution, non une extension ni une validation de réalisation. Les jalons §32 et les recettes §33 restent la référence. Chaque lot doit posséder une fiche source/commit, dépendances, delta COTIZ, tests de non-régression donneur et preuves propres Android/Web/Replay. Aucun statut VERT par simple présence du code ou succès CI d'un autre produit. J0 : cartographie documentaire effectuée, compatibilité technique et qualification des portages restant à établir.
 
@@ -2244,3 +2244,6 @@ Parcours cible : SMS débit volontaire par payeur, SMS crédit sur téléphone d
 
 ### 42.1 Notification persistante au récepteur (décision porteur, 29 novembre 2026)
 Dès réception d'une déclaration, des données ou d'une preuve de l'envoyeur, COTIZ enregistre atomiquement une notification privée au récepteur habilité. Première version : organisateur identifié par le parcours de crédit SMS ; aucun destinataire libre ni notification au payeur lui-même. Afficher montant, canal, référence masquée, date et état documentaire, demander la vérification de la réception et le SMS crédit si applicable. Notification persistante intersessions, lecture distincte du traitement ; le marquage lu ne retire pas la demande. Nouvelle preuve acceptée = révision non lue ; rejeu idempotent sans doublon ; accusé de lecture lié à la révision. Une fois la preuve du récepteur fournie ou le dossier terminé, conserver l'historique sans demande active. Aucun SMS brut, PIN, OTP ni confirmation financière automatique. Les paiements groupés restent signalés par allocation en attendant rapprochement groupé. Notification push système hors application, relances programmées et destinataires délégués restent à qualifier séparément ; ne pas annoncer leur activation.
+
+### 42.2 Arbitrage Firebase — dernier bulk uniquement (29 novembre 2026)
+Décision explicite du porteur : repousser toute intégration Firebase au dernier bulk B6. Inclut configuration projet/app Android, empreintes, jetons FCM, permissions push, livraison en arrière-plan et tests réels Firebase. B2 conserve événements métier, persistance, isolation, lecture, traitement et relances internes calculées sans Firebase ; B5 conserve centre transversal et planification métier indépendante du transport. La livraison push hors application et son ordonnanceur de transport sont évalués en B6, pas comme échec de B2. Aucune suppression de fonctionnalité ni transfert de la restauration Supabase Auth/Storage, du scanner ou des critères Draw. Le dénominateur de 61 critères B2 est conservé ; seul le sous-périmètre FCM de B2-10.06 est transféré. Pas de vert automatique.

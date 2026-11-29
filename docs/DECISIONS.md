@@ -105,3 +105,8 @@ Les détails, états, critères d'acceptation et réserves sont définis dans `d
 |---|---|---|
 | COT-025 | Aucune API de paiement ; rapprochement SMS inspiré de NAXA, double preuve débit/crédit, contrôle documentaire et séparation des fonds ; sans PIN/OTP ni collecte par défaut. | VALIDÉ PAR LE PORTEUR (orientation) |
 | COT-026 | Draw : revue cryptographique préalable obligatoire. Propositions de protocole soumises à arbitrage ; aucune implémentation avant revue. | OUVERT |
+
+## COTIZ — arbitrage Firebase 29 novembre 2026
+| ID | Décision | État |
+|---|---|---|
+| COT-027 | Firebase/FCM uniquement B6 ; B2 conserve notifications persistantes, relances internes et rapprochement ; B5 centre transversal sans Firebase. | VALIDÉ PAR LE PORTEUR |

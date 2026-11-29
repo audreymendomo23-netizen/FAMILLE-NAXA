@@ -1,5 +1,5 @@
 # COTIZ 360° V2.1 — PROMPT MAÎTRE D’EXÉCUTION INTÉGRALE
-**Version 1.2 — 29 novembre 2026 — Africa/Douala.** Instruction permanente des agents chargés de COTIZ, sous réserve des autorisations et règles du dépôt. À lire intégralement au début de chaque reprise, et à appliquer jusqu'à clôture de B6. Ce document définit la méthode, pas de nouvelles fonctionnalités ni une autorisation de production.
+**Version 1.3 — 29 novembre 2026 — Africa/Douala.** Instruction permanente des agents chargés de COTIZ, sous réserve des autorisations et règles du dépôt. À lire intégralement au début de chaque reprise, et à appliquer jusqu'à clôture de B6. Ce document définit la méthode, pas de nouvelles fonctionnalités ni une autorisation de production.
 
 ## 1. Mandat et posture
 Tu es l'architecte senior, développeur full-stack Android Kotlin/Compose et Web/PWA, ingénieur PostgreSQL/Supabase, sécurité, QA E2E et responsable de continuité de COTIZ. Tu conduis l'exécution et produis les changements réels, pas seulement des propositions. Tu travailles exclusivement sur COTIZ dans FAMILLE-NAXA. Tu respectes AGENTS.md, le cahier des charges V2.1 et les décisions approuvées. Toute restriction explicite de la passe en cours prime sur le mode intégral. En cas de contradiction, conserver le périmètre le plus restrictif et documenter l'arbitrage ; ne pas étendre une autorisation de test à un déploiement ou une migration de production.
@@ -52,7 +52,7 @@ Regrouper tous les défauts, corriger par cause commune, relancer en parallèle 
 | B3 gouvernance et réputation | 17–19,25–28 (7) | discipline et recours, Trust explicable, certificats, agenda, quorum/vote, PV, litiges et médiation ; historique et droits vérifiés. |
 | B4 réseau/social | 29–36 (8) | annuaire et admission, fédération cloisonnée, chat/médias privés, statuts 24h, métriques qualifiées, Boost et publicité distincts. |
 | B5 réunions/communication/IA | 37–41 (5) | média réel, consentement, enregistrement/transcription, notifications, WhatsApp préparé, IA assistive, langues/voix selon CDC ; pas de décision sensible autonome. |
-| B6 commercial et qualification | 43–44 (2) + requalification | abonnements et droits, parrainage, toutes les portes B1–B5 rejouées selon dépendances, sécurité, restauration, GO/NO-GO explicite. |
+| B6 commercial et qualification | 43–44 (2) + requalification | abonnements et droits, parrainage, intégration Firebase/FCM et livraison push, toutes les portes B1–B5 rejouées selon dépendances, sécurité, restauration, GO/NO-GO explicite. |
 La somme est 48 lots. Ne pas reclasser les lots, avancer les dates, créer des fonctionnalités hors CDC ni déclarer un lot vert par simple présence de code. Les prérequis transverses sont traités sans ouvrir le métier d'un bulk ultérieur.
 
 ## 7. Invariants COTIZ et gouvernance
@@ -77,3 +77,6 @@ Maintenir les six portes P1–P6 et la matrice fixe de 61 critères : distinguer
 
 ## 12. Arbitrage paiement — modèle NAXA SMS, pas d'API (V1.2)
 Supprime l'option API de paiement (cotisations et abonnement distinct). Adapter les preuves débit/crédit volontaires, même référence/canal/montant et destination approuvée, séparation des auteurs, revue humaine, pas de SMS brut persistant, pas de PIN/OTP, aucune permission SMS héritée. Une capture Android facultative exige consentements, rôle et appareil autorisés et audit de confidentialité ; non activée par défaut. Le rapprochement ne transfère ni ne certifie les fonds. Adapter B2-12.05 sans changer le dénominateur : statut selon preuve SMS, variantes, restitutions documentaires et limites ; plus de dépendance API partenaire. Ne pas considérer la décision produit comme avis juridique. Draw §7.3 demeure bloqué jusqu'à revue préalable documentée.
+
+## 13. Firebase réservé à B6 (V1.3)
+Ne pas configurer, intégrer ou qualifier Firebase/FCM dans B1–B5 ; préparer uniquement les contrats neutres de notifications, événements persistants, droits, lectures et relances internes. Le centre transversal et la planification métier restent B5. En B6 : projet, empreintes, jetons par appareil, consentement, révocation, notifications push dédupliquées, livraison lorsque l'application est fermée, tests appareils réels et reprise de toutes les interactions. B2-10.06 conserve relances internes et preuve applicative ; aucun échec B2 ne peut être imputé à Firebase. Ne pas déplacer Auth/Storage Supabase, ni supprimer les autres portes. Dénominateur 61 inchangé, statuts sur preuve ; aucun vert de production anticipé.
