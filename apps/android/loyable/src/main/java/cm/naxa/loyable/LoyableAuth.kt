@@ -83,6 +83,12 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   val login=r.getString("login_id");val pw=r.getString("temporary_password");require(login.matches(Regex("LY-[A-Z0-9]{4,12}"))&&pw.length in 10..256&&r.getBoolean("require_password_change"))
   return NativeCredential(login,pw)
  }
+ fun referralReview(s:NativeSession,identifier:String):JSONObject{
+  requireOperator(s);require(identifier.matches(Regex("LY-[A-Z0-9]{4,12}")))
+  val r=request("billing_referral_review",JSONObject().put("identifier",identifier),s.access)
+  require(r.getString("state") in setOf("none","pending","review","qualified","invalidated"));r.getJSONArray("reward_reviews")
+  return r
+ }
  fun stickerFunding(s:NativeSession,identifier:String,mode:String,note:String){
   requireOperator(s);require(identifier.matches(Regex("LY-[A-Z0-9]{4,12}"))&&mode in setOf("owner","naxa")&&note.trim().length in 10..500)
   check(request("sticker_funding_set",JSONObject().put("identifier",identifier).put("funding_mode",mode).put("verification_note",note),s.access).getBoolean("saved"))

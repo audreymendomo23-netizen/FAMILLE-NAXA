@@ -91,6 +91,18 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     const status=await rpc("ly_bill_ingest_credit",{p_device:d.id,p_actor:a.id,p_session:d.session_id,p_channel:channel,p_ref:proof.ref,p_destination:proof.destination,p_amount:proof.amount,p_payer:proof.payer,p_occurred:proof.occurredAt,p_captured:captured.toISOString(),p_sha:await hash(body.sms)});
     return reply(status==="denied"?409:200,{status});
    }
+   if(action==="billing_referral_review"){
+    const {a}=await verified(bearer,installation);
+    const amr=claim(bearer,"amr");
+    if(a.role_code!=="support"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))||(await rest("ly_auth_operators?active=eq.true&account_id=eq."+enc(a.id))).length!==1||claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
+    const login=String(body.identifier??"").trim().toUpperCase();if(!idFormat.test(login))deny();
+    const target=await one("ly_auth_accounts?login_id=eq."+enc(login)+"&role_code=eq.owner&select=id,org_id");
+    const refs=await rest("ly_bill_referral?child_org=eq."+enc(target.org_id)+"&select=review_reason,invalidated_at,qualified_at,first_intent");
+    const rewards=await rest("ly_bill_reward?parent_org=eq."+enc(target.org_id)+"&state=eq.review&select=wave,state,applied_at&order=wave.asc&limit=100");
+    const r=refs[0];const state=!r?"none":r.invalidated_at?"invalidated":r.review_reason?"review":r.qualified_at?"qualified":"pending";
+    await rest("ly_auth_audit",{method:"POST",body:{actor_id:a.id,target_id:target.id,action:"billing.referral.review.read"}});
+    return reply(200,{state,reason:r?.review_reason??null,reward_reviews:rewards.map(x=>({wave:x.wave,applied:x.applied_at!==null}))});
+   }
    if(action==="sticker_funding_set"){
     const {a}=await verified(bearer,installation);
     const amr=claim(bearer,"amr");if(a.role_code!=="support"||claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();

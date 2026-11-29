@@ -163,4 +163,9 @@ for(const channel of ["mtn_momo","orange_money"]){
  const replay=await req("billing_capture_credit",body,m.access_token,opDevice);assert.equal(replay.status,200);assert.equal((await replay.json()).status,"confirmed");
 }
 parentStatus=(await (await req("billing_status",{},ls.access_token,legalDevice)).json());assert.equal(parentStatus.referrals.qualified,1);assert.equal(parentStatus.referrals.members[0].state,"qualified");assert.equal(parentStatus.referrals.members[0].cadence,"monthly");assert.ok(!JSON.stringify(parentStatus.referrals).includes("699000002"));
+const reviewBody={identifier:newCred.login_id};
+assert.equal((await req("billing_referral_review",reviewBody,second.access_token,secondDevice)).status,401);
+assert.equal((await req("billing_referral_review",reviewBody,op.access_token,opDevice)).status,401);
+const reviewOk=await req("billing_referral_review",reviewBody,m.access_token,opDevice);assert.equal(reviewOk.status,200);const reviewJson=await reviewOk.json();assert.equal(reviewJson.state,"qualified");assert.deepEqual(reviewJson.reward_reviews,[]);assert.ok(!JSON.stringify(reviewJson).includes("699000002"));
+console.log("LOYABLE_REFERRAL_REVIEW_ACL_PASS");
 console.log("LOYABLE_N2_DUAL_CARRIER_PASS: local real Auth REST and synthetic MTN/Orange credit, denied client confirmation, referral qualification, inbox read and replay");

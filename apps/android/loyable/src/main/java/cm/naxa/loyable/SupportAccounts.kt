@@ -22,6 +22,8 @@ internal object CentralPolicy{
  val t=centralCopy.getValue(locale);val scope=rememberCoroutineScope()
  val window=(LocalContext.current as? android.app.Activity)?.window
  var setup by remember{mutableStateOf<JSONObject?>(null)};var factor by remember{mutableStateOf("")};var code by remember{mutableStateOf("")}
+ var reviewId by remember{mutableStateOf("")};var review by remember{mutableStateOf<JSONObject?>(null)}
+ val rc=if(locale=="en")listOf("Referral review","Inspect landlord","Referral status","Rewards under review") else if(locale=="ff-CM")listOf("Ƴeewtagol jokkondiral","Ƴeewto joom suudu","Ngonka jokkondiral","Ɓeyditte ƴeewteteeɗe") else listOf("Revue des parrainages","Consulter le bailleur","État du parrainage","Récompenses en revue")
  var verifiedAt by remember{mutableLongStateOf(0L)}
  var fundId by remember{mutableStateOf("")};var fundMode by remember{mutableStateOf("naxa")};var fundNote by remember{mutableStateOf("")};var fundSaved by remember{mutableStateOf(false)}
  val fc=if(locale=="en")listOf("Sticker funding","Landlord ID","NAXA-funded","Landlord-funded","Verified funding reference","Record verified funding","Funding recorded") else if(locale=="ff-CM")listOf("Ballal ɗerewol","Innol joom suudu","NAXA yoɓi","Joom suudu yoɓi","Ƴeewtagol yoɓde","Winndu tabbitinol","Winndaama") else listOf("Financement du sticker","Identifiant du bailleur","Financé par NAXA","Financé par le bailleur","Référence ou justificatif vérifié","Enregistrer le financement vérifié","Financement enregistré")
@@ -35,7 +37,7 @@ internal object CentralPolicy{
   window?.addFlags(flag);onDispose{if(!already)window?.clearFlags(flag)}
  }
  LaunchedEffect(credential){if(credential!=null){delay(60_000);credential=null}}
- LaunchedEffect(verifiedAt){if(verifiedAt>0){delay(9*60_000L);verifiedAt=0;credential=null;rows=null;target=null;recoveryNote="";note=""}}
+ LaunchedEffect(verifiedAt){if(verifiedAt>0){delay(9*60_000L);verifiedAt=0;credential=null;review=null;reviewId="";rows=null;target=null;recoveryNote="";note=""}}
  fun run(action:suspend ()->Unit){if(busy)return;busy=true;error=false;scope.launch{try{action()}catch(e:CancellationException){throw e}catch(e:Exception){error=true;code=""}finally{busy=false}}}
  Text(t[0],style=MaterialTheme.typography.titleLarge)
  val secret=credential
@@ -53,6 +55,10 @@ internal object CentralPolicy{
   OutlinedTextField(fundNote,{fundNote=it.take(500);fundSaved=false},label={Text(fc[4])},modifier=Modifier.fillMaxWidth())
   Button(enabled=!busy&&fundId.matches(Regex("LY-[A-Z0-9]{4,12}"))&&fundNote.trim().length>=10,onClick={val id=fundId;val mode=fundMode;val note=fundNote;run{withContext(Dispatchers.IO){api.stickerFunding(s,id,mode,note)};fundSaved=true;fundNote=""}}){Text(fc[5])}
   if(fundSaved)Text(fc[6])
+  Text(rc[0],style=MaterialTheme.typography.titleMedium)
+  OutlinedTextField(reviewId,{reviewId=it.uppercase().take(15);review=null},label={Text(fc[1])},modifier=Modifier.fillMaxWidth())
+  Button(enabled=!busy&&reviewId.matches(Regex("LY-[A-Z0-9]{4,12}")),onClick={val id=reviewId;review=null;run{review=withContext(Dispatchers.IO){api.referralReview(s,id)}}}){Text(rc[1])}
+  review?.let{Text(rc[2]+" : "+it.getString("state")+(if(it.isNull("reason"))"" else " — "+it.getString("reason"))+" · "+rc[3]+" : "+it.getJSONArray("reward_reviews").length())}
   Text(t[15],style=MaterialTheme.typography.titleMedium)
   Button(enabled=!busy,onClick={run{rows=withContext(Dispatchers.IO){api.recoveryRequests(s)}}}){Text(t[16])}
   if(rows?.isEmpty()==true)Text(t[18])
