@@ -55,6 +55,61 @@
           "sha256": "7f69bca4b9502b3f1076eb43632fad3a3858f5edd5014c219f729a22573a0905"
         }
       ]
+    },
+    {
+      "id": "groupe",
+      "source": "https://commons.wikimedia.org/wiki/File:CHAMBRE_DE_COMMERCE_DE_DOUALA.JPG",
+      "credit": "Chambre de commerce de Douala — Happyraph (2013). Redimensionnement et compression.",
+      "alt": "La Chambre de commerce de Douala",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "rightsVerified": true,
+      "originalSha1": "92a9d647c0f021624e8f26e9357025e03552b05c",
+      "master": "media-masters/douala-commerce-4288.jpg",
+      "variants": [
+        {
+          "file": "media/douala-commerce-480.webp",
+          "width": 480,
+          "height": 319,
+          "sha256": "5efb96fd9d6f95a08217cc57ae1b3b68495fe90855266a1abdd940f0c7ee8a63"
+        },
+        {
+          "file": "media/douala-commerce-768.webp",
+          "width": 768,
+          "height": 510,
+          "sha256": "e6ed8ec33d3762a9c089fa98cbe0591fde2f51c47eb54c413ebe43559db1905a"
+        },
+        {
+          "file": "media/douala-commerce-1280.webp",
+          "width": 1280,
+          "height": 850,
+          "sha256": "74969602d56b186e6ac30dbad754b1be12fe07a69348557e4322c802dbe80a13"
+        },
+        {
+          "file": "media/douala-commerce-1280.jpg",
+          "width": 1280,
+          "height": 850,
+          "sha256": "a8a9e906f3d4da7292f6cf099fe53f83368fa5bddcbfb744fa9d3abbbb2e0e60"
+        },
+        {
+          "file": "media/douala-commerce-1920.webp",
+          "width": 1920,
+          "height": 1275,
+          "sha256": "bcf922935f67ec9d796d09bdf6dad15dcd2fd6d6f5cedd1927cc8de2fa2d3305"
+        },
+        {
+          "file": "media/douala-commerce-2560.webp",
+          "width": 2560,
+          "height": 1700,
+          "sha256": "bc51029198d2b84a99ecd75af54305f5624dd652d4f428819a81b1de5a73402d"
+        },
+        {
+          "file": "media/douala-commerce-3840.webp",
+          "width": 3840,
+          "height": 2550,
+          "sha256": "8ce9b25c1918f0fdf26bec3e502afc4d9446197f6f0678095ae43c6b6e3ff902"
+        }
+      ]
     }
   ],
   "policy": "Real photos only; verified commercial rights; local durable masters and responsive derivatives; no hotlinks or generated images."
