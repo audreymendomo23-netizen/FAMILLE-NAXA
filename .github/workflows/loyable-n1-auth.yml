@@ -1,4 +1,4 @@
-# Targeted replay of existing Chromium recipe 46269109390 after exact-label correction; no test or workflow behavior changed.
+# Replay existing application qualification on N4 code 610bbce3; unchanged test cases and execution steps.
 name: LOYABLE N1 — local Supabase Auth
 on:
   push:
