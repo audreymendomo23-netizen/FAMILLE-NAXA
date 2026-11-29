@@ -124,4 +124,30 @@ begin
 end$$;
 revoke all on function public.ly_auth_tenant_invite(uuid,uuid,text),public.ly_auth_tenant_bootstrap(uuid,uuid,uuid,uuid,uuid,text,text,text),public.ly_auth_tenant_transition(uuid,uuid,text) from public,anon,authenticated;
 grant execute on function public.ly_auth_tenant_invite(uuid,uuid,text),public.ly_auth_tenant_bootstrap(uuid,uuid,uuid,uuid,uuid,text,text,text),public.ly_auth_tenant_transition(uuid,uuid,text) to service_role;
+-- Public orientation QR, not a credential or invitation. One active code per landlord.
+create table public.ly_auth_landlord_qr(org_id uuid primary key references public.ly_auth_orgs(id),code uuid not null unique default gen_random_uuid(),active boolean not null default true,changed_at timestamptz not null default now());
+alter table public.ly_auth_landlord_qr enable row level security;
+revoke all on public.ly_auth_landlord_qr from public,anon,authenticated;
+grant select,insert,update on public.ly_auth_landlord_qr to service_role;
+create function public.ly_auth_landlord_qr_change(p_actor uuid,p_action text) returns uuid language plpgsql security invoker set search_path=pg_catalog,public as $$
+declare o uuid;c uuid;
+begin
+ select a.org_id into o from public.ly_auth_accounts a join public.ly_auth_orgs z on z.id=a.org_id where a.id=p_actor and a.role_code='owner' and a.active and z.active and not a.password_change_required and not a.reset_pending and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'];
+ if o is null then return null;end if;
+ if p_action='revoke' then
+  update public.ly_auth_landlord_qr set active=false,changed_at=now() where org_id=o and active returning code into c;
+  if c is not null then insert into public.ly_auth_audit(actor_id,target_id,action) values(p_actor,p_actor,'landlord.qr.revoked');end if;
+  return c;
+ end if;
+ if p_action not in ('generate','rotate') or not public.ly_bill_active(o) then return null;end if;
+ if p_action='generate' then
+  insert into public.ly_auth_landlord_qr(org_id) values(o) on conflict(org_id) do update set code=case when public.ly_auth_landlord_qr.active then public.ly_auth_landlord_qr.code else gen_random_uuid() end,active=true,changed_at=now() returning code into c;
+ else
+  insert into public.ly_auth_landlord_qr(org_id) values(o) on conflict(org_id) do update set code=gen_random_uuid(),active=true,changed_at=now() returning code into c;
+ end if;
+ insert into public.ly_auth_audit(actor_id,target_id,action) values(p_actor,p_actor,'landlord.qr.'||p_action);
+ return c;
+end$$;
+revoke all on function public.ly_auth_landlord_qr_change(uuid,text) from public,anon,authenticated;
+grant execute on function public.ly_auth_landlord_qr_change(uuid,text) to service_role;
 commit;

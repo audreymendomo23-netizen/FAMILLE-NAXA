@@ -91,6 +91,14 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     const status=await rpc("ly_bill_ingest_credit",{p_device:d.id,p_actor:a.id,p_session:d.session_id,p_channel:channel,p_ref:proof.ref,p_destination:proof.destination,p_amount:proof.amount,p_payer:proof.payer,p_occurred:proof.occurredAt,p_captured:captured.toISOString(),p_sha:await hash(body.sms)});
     return reply(status==="denied"?409:200,{status});
    }
+   if(["landlord_qr_status","landlord_qr_generate","landlord_qr_rotate","landlord_qr_revoke"].includes(action)){
+    const {a}=await verified(bearer,installation);
+    if(a.role_code!=="owner"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x)))deny();
+    if(action==="landlord_qr_status"){const rows=await rest("ly_auth_landlord_qr?org_id=eq."+enc(a.org_id)+"&active=eq.true&select=code");return reply(200,{code:rows[0]?.code??null})}
+    if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:"+action+":"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
+    const c=await rpc("ly_auth_landlord_qr_change",{p_actor:a.id,p_action:action.slice("landlord_qr_".length)});
+    if(!uuid.test(c??""))deny();return reply(200,{code:action==="landlord_qr_revoke"?null:c});
+   }
    if(["tenant_create","tenant_invite","tenant_membership_end","tenant_list","tenant_memberships","tenant_membership_accept","tenant_membership_decline"].includes(action)){
     const {a}=await verified(bearer,installation);
     if(a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x)))deny();
@@ -99,14 +107,15 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     if(owner&&!await rpc("ly_bill_active",{p_org:a.org_id}))deny();
     if(action==="tenant_list"||action==="tenant_memberships"){
      if(action==="tenant_list"&&!owner||action==="tenant_memberships"&&!tenant)deny();
-     const rows=await rest("ly_auth_tenant_memberships?"+(owner?"landlord_org_id=eq."+enc(a.org_id):"tenant_id=eq."+enc(a.id))+"&select=id,tenant_id,landlord_org_id,site_id,state,created_at&order=created_at.desc&limit=200");
+     let focus=null;if(!owner&&body.landlord_code!==undefined){if(!uuid.test(body.landlord_code))deny();const found=await rest("ly_auth_landlord_qr?active=eq.true&code=eq."+enc(body.landlord_code)+"&select=org_id");if(found.length!==1)return reply(200,{memberships:[],focused:false});focus=found[0].org_id;}
+     const rows=await rest("ly_auth_tenant_memberships?"+(owner?"landlord_org_id=eq."+enc(a.org_id):"tenant_id=eq."+enc(a.id))+(focus?"&landlord_org_id=eq."+enc(focus):"")+"&select=id,tenant_id,landlord_org_id,site_id,state,created_at&order=created_at.desc&limit=200");
      const result=[];
      for(const m of rows){
       const site=await one("ly_auth_sites?id=eq."+enc(m.site_id)+"&org_id=eq."+enc(m.landlord_org_id));
       if(owner){const t=await one("ly_auth_accounts?id=eq."+enc(m.tenant_id)+"&role_code=eq.tenant&select=login_id,display_name");result.push({id:m.id,login_id:t.login_id,display_name:m.state==="active"?t.display_name:null,site_name:site.name,state:m.state})}
       else{const org=await one("ly_auth_orgs?id=eq."+enc(m.landlord_org_id)+"&select=name");result.push({id:m.id,landlord_name:org.name,site_name:site.name,state:m.state})}
      }
-     return reply(200,{memberships:result});
+     return reply(200,{memberships:result,...(body.landlord_code!==undefined&&!owner?{focused:result.length>0}:{})});
     }
     if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:"+action+":"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
     if(action.startsWith("tenant_membership_")){

@@ -550,3 +550,6 @@ Logo historique inspecté : JPEG 1920×1280, deux copies de même blob c68a550b9
 
 ### Décision validée du 29 novembre 2026 — QR locataire universel
 Le lien https://loyable.naxa.cm/locataire et son QR public unique remplacent les QR locataires individuels. Identifiant personnel LOYABLE permanent, indépendant du bailleur ; premier provisionnement contrôlé puis invitations par identifiant acceptées par le locataire ; rattachements indépendants et révocables sans suppression du compte. Le QR de parrainage bailleur reste inchangé. Référence normative : cahier détaillé §39, CAP-23 et §37. Les dossiers/logements restent du périmètre N5.
+
+### Complément du 29 novembre — QR d'écosystème bailleur
+Le bailleur peut générer, partager et imprimer un QR public propre à son organisation, complémentaire au QR universel. Après connexion, il oriente seulement vers les rattachements existants du locataire à ce bailleur ; aucun droit ni inscription implicite. Référence normative §39.1 du cahier détaillé.
