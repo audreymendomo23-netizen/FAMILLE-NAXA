@@ -87,6 +87,10 @@ begin
  if public.ly_property_workspace(a,o,dev,'list','{}') is not null then raise exception 'subscription';end if;
  if public.ly_property_receipt_read(a,o,dev,lookup) is distinct from arch then raise exception 'historic owner';end if;
  if public.ly_property_receipt_read(a,o,dev,dep_lookup) is distinct from dep_arch then raise exception 'historic deposit';end if;
+ r:=public.ly_property_receipt_list(a,o,dev,0);
+ if jsonb_array_length(r->'documents')<>4 or not exists(select 1 from jsonb_array_elements(r->'documents') x where x->>'lookup_id'=dep_lookup::text and x->>'kind'='deposit') then raise exception 'owner archive list %',r;end if;
+ if public.ly_property_receipt_list(tenant,personal,td,0) is distinct from r or public.ly_property_receipt_list(tenant,personal,dev,0) is not null or public.ly_property_receipt_list(a,personal,dev,0) is not null then raise exception 'archive list scope';end if;
+ if jsonb_array_length(public.ly_property_receipt_list(a,o,dev,50)->'documents')<>0 or has_function_privilege('authenticated','public.ly_property_receipt_list(uuid,uuid,uuid,integer)','EXECUTE') then raise exception 'archive list paging/acl';end if;
 end$ly$;
 rollback;
 select 'LOYABLE_N4_PROPERTY_LEDGER_PASS' as proof;

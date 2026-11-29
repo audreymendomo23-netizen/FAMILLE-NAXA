@@ -63,3 +63,5 @@ Quittance : présentation non ambiguë des arriérés hors période (non couvert
 CAP-18 reçu de versement caution uniquement après enregistrement reçu ; archive append-only et QR historique, documents PNG/PDF, noms lisibles LOYABLE_Caution/Recu/Quittance, référence entière, date Douala/période. Tests SQL replay, ACL, restitution sans altération et fin abonnement, Chromium export, Android QR. Correction N3 callbacks Compose sur Main et drapeau fenêtre protégé ; relance globale.
 
 Contrôle contradictoire reçu de caution : invariants séparés du loyer (montant reçu, dépôt avant/après, zéro dette locative) et assertion des trois préfixes fichiers réels, sans fausse échéance. Relance bulk.
+
+Historique des justificatifs owner/tenant, pagination 50, consultation après expiration/fin bail, projection minimale et contrôles d'identité serveur, aucune recherche publique. Recettes SQL/Web/Android. Ne pas exiger QR pour accéder aux propres documents.

@@ -1021,3 +1021,7 @@ La quittance affiche « Arriérés hors période : Non couverts » et « Reste d
 
 ## 68. Contrôle contradictoire du reçu de caution
 Le reçu de caution réutilise le moteur graphique mais ne doit pas satisfaire l'équation de dette locative. Validation Web/Android séparée : total versé = montant confirmé, aucun solde locatif ; caution détenue après = avant + versement. Correction avant résultat CI de abbf6d83. Recette des noms de fichiers des trois types. Le reçu de caution reste une archive historique, non modifiée après restitution. Nouveaux tests à relever.
+
+
+## 69. Historique des justificatifs et qualification CAP-18
+abbf6d83 N4 SQL 46252738472 SUCCESS ; 9a3257f2 N4 SQL 46252816463 et N3 SQL 46252816497 SUCCESS. Reçu de caution qualifié transactionnellement (unicité, accès historique, restitution sans altération), exports encore en qualification. Ajout historique paginé des justificatifs du propriétaire et du locataire (reçus, quittances, cautions) sans QR obligatoire, autorisation côté serveur, accès après fin bail/suspension, projection minimale ; aucun accès tiers ni anonyme, aucun secret. UI Web/Android et tests SQL/Chromium/API native. Ne pas déclarer CAP-18 intégralement vert avant les parcours. Aucun déploiement hébergé.

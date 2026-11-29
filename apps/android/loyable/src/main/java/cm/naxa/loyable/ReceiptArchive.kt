@@ -70,3 +70,10 @@ internal object ReceiptRender{
  val r=record;val b=image;if(r!=null&&b!=null){Image(b.asImageBitmap(),t[0],Modifier.fillMaxWidth().aspectRatio(1055f/1491f));Button(onClick={png.launch(ReceiptRender.filename(r,"png"))}){Text(t[3])};Button(onClick={pdf.launch(ReceiptRender.filename(r,"pdf"))}){Text(t[4])};Button(onClick={share(false)}){Text(t[5])};Button(onClick={share(true)}){Text(t[6])}}
  if(failed)Text(t[7],color=MaterialTheme.colorScheme.error)
 }
+
+@Composable internal fun ReceiptHistory(api:LoyableAuth,s:NativeSession,locale:String){
+ val t=when(locale){"en"->listOf("Document history","Show documents","Next page","Previous page","No documents","Archive unavailable");"ff-CM"->listOf("Aslol ɗereeji","Hollu ɗereeji","Yeeso","Caggal","Alaa ɗereeji","Heɓotaako");else->listOf("Historique des justificatifs","Afficher mes justificatifs","Page suivante","Page précédente","Aucun justificatif","Archives indisponibles")}
+ val scope=rememberCoroutineScope();var rows by remember{mutableStateOf<org.json.JSONArray?>(null)};var offset by remember{mutableIntStateOf(0)};var busy by remember{mutableStateOf(false)};var failed by remember{mutableStateOf(false)}
+ fun load(n:Int){if(busy)return;busy=true;failed=false;scope.launch(Dispatchers.Main.immediate){try{rows=withContext(Dispatchers.IO){api.receiptHistory(s,n)};offset=n}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}finally{busy=false}}}
+ Text(t[0],style=MaterialTheme.typography.titleLarge);Button(enabled=!busy,onClick={load(0)}){Text(t[1])};rows?.let{items->if(items.length()==0)Text(t[4]);for(i in 0 until items.length()){val r=items.getJSONObject(i);key(r.getString("lookup_id")){Text(r.getString("unit")+" — "+r.getString("period")+" — "+r.getString("number"));ReceiptArchive(api,s,locale,r.getString("lookup_id"),quittance=r.getString("kind")=="quittance",deposit=r.getString("kind")=="deposit")}};Button(enabled=!busy&&offset>0,onClick={load(offset-50)}){Text(t[3])};Button(enabled=!busy&&items.length()==50,onClick={load(offset+50)}){Text(t[2])}};if(failed)Text(t[5])
+}

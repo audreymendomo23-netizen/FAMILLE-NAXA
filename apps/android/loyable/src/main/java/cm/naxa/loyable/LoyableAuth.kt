@@ -64,6 +64,10 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   }
   return r
  }
+ fun receiptHistory(s:NativeSession,offset:Int):org.json.JSONArray{
+  require(s.role in setOf("owner","tenant")&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis()&&offset in 0..1000000)
+  val a=request("property_receipt_list",JSONObject().put("offset",offset),s.access).getJSONArray("documents");require(a.length()<=50);return a
+ }
  fun receipt(s:NativeSession,lookup:String):JSONObject{
   require(s.role in setOf("owner","tenant")&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())
   UUID.fromString(lookup)
