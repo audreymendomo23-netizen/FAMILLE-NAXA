@@ -6,7 +6,7 @@ Référence normative CDC V2.1 §§6,7,9,10,11,12,24,33.4,33.5 et 33.9. Ce regis
 - R37 : [46288135958](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135958), SHA 05b5ec2, [job 141425349011](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135958/job/141425349011), SUCCESS ; COTIZ_BACKUP_GCM_MANIFEST_TAMPER_PASS et COTIZ_B1_B2_SQL_RESTORE_PASS_37_TABLES, 21 B1 + 16 B2. Pas d'objets binaires ni d'identités Auth réelles.
 - A6 : Android build et six tests instrumentés dans campagnes générales terminées, dont PDF local, pas preuve de parcours financier natif complet.
 - N0 : [46287321608](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46287321608) FAILURE, compilation du test Compose (pas de scénario métier exécuté). [46288135854](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135854) correction relancée, non terminal au contrôle.
-- W32b : [46288135967](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135967), SHA 05b5ec2, en cours au contrôle. W33 : [46288323913](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288323913), SHA 1a27318, contrats SUCCESS, Web/Android en cours ; E13 et nouveaux champs non acquis. Les preuves précédentes ne sont pas reportées comme résultats du dernier SHA.
+- W32b : [46288135967](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135967), SHA 05b5ec2, 3/3 SUCCESS, Web 32/32, contrôle négatif explicite B2_11 acquis. W33 : [46288323913](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288323913), SHA 1a27318, contrats SUCCESS, Web/Android en cours ; E13 et nouveaux champs non acquis. Les preuves précédentes ne sont pas reportées comme résultats du dernier SHA.
 ## Critères et écarts
 | ID | Lot / référence | État | Preuve ou reste exact |
 |---|---|---|---|
@@ -88,3 +88,5 @@ P1 construction, P2 migrations laboratoire, P3 applicatif, P4 technique, P5 mét
 | 23 | J | J | J | J | J | J | J |
 | 24 | J | J | J | J | J | J | J |
 Conclusion : NO-GO B2 intégral ; 0/12 verts, 11/12 partiels, 1/12 moteur non construit/bloqué. Ne pas assimiler couverture des scénarios à complétude du CDC. Aucun B3.
+
+Contrôle terminal complémentaire : [46288135967](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135967) sur 05b5ec2, 3/3 SUCCESS, Web 32/32, zéro échec (job 141425349895). Le contrôle négatif explicite d'accès étranger de B2_11 est donc acquis. Le dernier SHA 1a27318 et la relance Android native restent en cours au contrôle.
