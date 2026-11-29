@@ -103,3 +103,5 @@ CAP-13 avance non affectée, affectation atomique au bail, protection des réfé
 CAP-13 : écran avances Web/Compose bailleur, réception confirmée, affectation au bail, solde visible locataire, E2E 15000 reçu/5000 affecté/10000 restant. Relance globale.
 
 CAP-14 justificatif privé lié à déclaration locative, upload locataire, lecture propriétaire autorisé, SHA-256, immuable, absence de validation automatique, motif de décision et tests SQL/Chromium/HTTPS natif. Relance globale.
+
+CAP-14 Chromium : isoler le résumé de déclaration dans un paragraphe visible pour conserver l'assertion exacte malgré les nouveaux contrôles justificatifs ; vérifier aussi l'état pending par session authentifiée. Relance des neuf workflows.
