@@ -1,13 +1,13 @@
 # CAHIER DES CHARGES MAÎTRE — CAMPUS237
 ## ERP scolaire, plateforme familiale, protection des élèves et écosystème éducatif à 360°
 
-**Version :** 3.0.5 — vision stratégique du portail parental multi-prestataires et architecture d'interopérabilité renforcée  
-**Date de référence :** 22 novembre 2026  
+**Version :** 3.0.6 — audit de capitalisation NAXA / FAMILLE-NAXA et matrice de réemploi CAMPUS237  
+**Date de référence :** 29 novembre 2026  
 **Produit :** Campus237  
 **Dépôt :** Famille NAXA  
 **Document précédent :** Cahier_des_charges_08_Campus237.pdf — V2.0 du 5 novembre 2026  
 **Nature :** spécification fonctionnelle, métier, opérationnelle, économique, technique et de conformité  
-**Statut :** baseline V3.0 consolidée et amendée par les addenda V3.0.1 à V3.0.5 du 22 novembre 2026 ; les décisions approuvées sont verrouillées et les seuls arbitrages résiduels sont identifiés.
+**Statut :** baseline V3.0 et addenda V3.0.1 à V3.0.5 préservés ; audit de capitalisation V3.0.6 du 29 novembre 2026. Les exigences validées restent verrouillées ; les choix de réemploi restent des candidats à qualifier.
 
 ---
 
@@ -28,7 +28,7 @@ Le présent document est le cahier des charges maître de CAMPUS237. Il consolid
 - CAMPUS237 KNOWLEDGE et CAMPUS237 OPPORTUNITIES ;
 - les exigences métier, financières, techniques, de sécurité, de conformité, de recette et d'exploitation.
 
-La V2.0 demeure conservée comme document historique. La V3.0.5 devient le document de référence pour les nouvelles spécifications, sous réserve des arbitrages explicitement indiqués dans ce document. La V3.0 ne signifie pas que le logiciel est déjà développé, testé, certifié ou mis en production.
+La V2.0 demeure conservée comme document historique. La V3.0.6 devient le document de référence pour les nouvelles spécifications, sous réserve des arbitrages explicitement indiqués dans ce document. La V3.0 ne signifie pas que le logiciel est déjà développé, testé, certifié ou mis en production.
 
 ## 0.2 Légende des statuts
 
@@ -64,6 +64,7 @@ La V2.0 demeure conservée comme document historique. La V3.0.5 devient le docum
 | V3.0.3 | 22/11/2026 | Correction du tarif établissement à 30/20/10 FCFA par élève selon tranches marginales ; confirmation de la grille ACCESS/PREMIUM familiale ; mise à jour des calculs, arbitrages et critères de recette |
 | V3.0.4 | 22/11/2026 | Ouverture de CAMPUS237 FAMILY aux données d'établissements utilisant des logiciels tiers via API partenaires sécurisées ; gouvernance des accès parentaux, synchronisation, provenance, sécurité et recette des intégrations |
 | V3.0.5 | 22/11/2026 | Renforcement stratégique de CAMPUS237 FAMILY comme portail parental transversal, architecture fédérée multi-prestataires, modèle de données canonique, certification des connecteurs, parcours d'activation et règles de déploiement progressif |
+| V3.0.6 | 29/11/2026 | Audit documentaire et inventaire des actifs NAXA / Famille NAXA ; matrice de réemploi, adaptations scolaires, sources, lots de capitalisation et critères de qualification |
 
 ---
 
@@ -1563,6 +1564,11 @@ La réutilisation porte sur les modules métier, composants et contrats d'API pe
 | GrillaD | menus, production et restauration collective |
 | ZIPPLE | commandes, ventes, achats, approvisionnements et stocks de cantine/fournitures |
 | NAXA SECURITY | caméras compatibles, contrôle d'accès logiciel, événements, détection IA et alertes |
+| BOOTIK | achats, stocks, inventaires, recouvrement et gestion multi-sites |
+| KIOSKO | reconnaissance SMS, rapprochement, déduplication et audit des transactions |
+| WideMeet | réunions, agenda, invitations, salles vidéo, présence, votes et procès-verbaux |
+
+Le chapitre 51 détaille la matrice de capitalisation, les sources, les frontières métier scolaires et les preuves minimales de réemploi. Il complète cette cartographie sans étendre les exigences validées.
 
 Les données restent séparées par domaine, établissement et finalité. Les intégrations internes comme externes utilisent des API versionnées et des permissions minimales.
 
@@ -3302,3 +3308,188 @@ CAMPUS237 ne doit pas être pensé uniquement comme un logiciel de gestion pour 
 Cette architecture crée un chemin d'adoption progressif : commencer par rendre visibles les informations scolaires autorisées, gagner la confiance des établissements et des familles, puis proposer les autres services de l'écosystème lorsque leur valeur est démontrée. Elle évite d'exiger une migration immédiate tout en donnant à CAMPUS237 une place transversale dans la vie scolaire des familles.
 
 **Fin de l'addendum CAMPUS237 V3.0.5.**
+
+
+---
+
+# 51. ADDENDUM V3.0.6 — AUDIT DE CAPITALISATION NAXA / FAMILLE-NAXA
+
+**Contrôle du 29 novembre 2026.** Audit documentaire ciblé et inventaire des chemins de code ; recommandations techniques, sans certification de CAMPUS237 ni extension du périmètre métier. Décision du porteur : privilégier la récupération des actifs existants avant de reconstruire un module.
+
+## 51.1 Périmètre et méthode
+
+Inventaire récursif non tronqué des arbres main observés : NAXA (2 485 fichiers) et FAMILLE-NAXA (6 086 fichiers). Sept branches actives de réalisation ont aussi été inventoriées, aux commits listés en 51.4. Les cahiers Markdown, audits, continuités, registres et contrats prioritaires identifiés ont été examinés pour leurs sections pertinentes. Les chemins de code et tests sont des indices d'existence, non des preuves de compatibilité ou de qualification générale.
+
+Limites : les PDF historiques et archives binaires JOBLY ont été repérés mais non relus intégralement ; JOBLY est étudié via la capitalisation documentaire de la Famille. Tous les autres documents et branches historiques n'ont pas été lus intégralement. Le README packages ne prouve pas que les packages partagés soient déjà implémentés. Le README CAMPUS237 ne prouve pas une implémentation métier opérationnelle. Aucun test, contrôle des logs CI ou essai matériel nouveau n'a été effectué durant cet audit.
+
+- **Q** : preuve de qualification ciblée rapportée dans la documentation pour au moins un sous-parcours du donneur, avec réserves ; ne qualifie ni toute la ligne ni CAMPUS237.
+- **C** : code, contrat candidat ou modèle d'intégration repéré ; dépendances et recette propre à vérifier.
+- **P** : patron documentaire ou inspiration ; reprise de code non établie.
+
+Portage = extraction/adaptation d'un composant ; intégration = consommation d'un service par contrat et droits ; adaptation = réemploi d'un patron avec construction de la logique scolaire. Les statuts Q/C/P ne sont pas des statuts de réalisation Campus.
+
+## 51.2 Matrice de réemploi
+
+50 regroupements fonctionnels du cahier existant : 15 lignes Q, 25 C et 10 P. Les identifiants R ci-dessous servent à tracer le réemploi, pas à créer de nouveaux modules ni à mesurer un pourcentage d'avancement.
+
+| ID | Module CAMPUS237 | Chapitres | Sources | Niveau | Mode | Actif candidat | Adaptation scolaire obligatoire |
+|---|---|---|---|---|---|---|---|
+| R01 | Identité, connexion, récupération, sessions et appareils | 2,10,26–27 | S1,S2,S9,S10 | Q | Portage | Auth interne, vault, reprise session, révocation, PIN/biométrie locale | Compte autonome Campus et lien tuteur vérifié ; aucune dépendance Google ou OTP e-mail importée |
+| R02 | Organisations, écoles, promoteurs et multisite | 2–3 | S1,S2,S8,S9,S12 | Q | Portage | Organisations, sites, affectations, consolidation | Année scolaire, campus et droits promoteur distincts du dossier individuel |
+| R03 | RBAC, RLS, invitations et délégations | 2,25–27 | S1,S2,S8,S9,S12 | Q | Portage | Affectations, garde serveur, contexte actif | Rôles scolaires, refus inter-école et inter-enfant |
+| R04 | Administration centrale NAXA | 1–2,25–27 | S1,S3,S8,S9 | C | Intégration | Console, cycle de compte, support par application | Provisionnement Campus, autorisations distinctes ; aucune lecture générale des dossiers de mineurs |
+| R05 | Profil, langues et accessibilité | 4,10,28 | S8,S9,S12 | C | Portage | Composants profil, connexion, ressources linguistiques | Vocabulaire scolaire FR/EN, autres langues selon cahier, identité visuelle Campus |
+| R06 | Synchronisation, outbox et conflits | 27–29 | S4,S8,S9,S11,S12,S13 | C | Portage | Files locales, idempotence, reprise, bail de session | Conflits notes, événements scolaires et réévaluation des droits à chaque sync |
+| R07 | Notifications et préférences | 9–15,27 | S3,S5,S8,S9,S11 | C | Portage | Inbox, outbox, préférences, mécanismes FCM | Destinataires par enfant ; contenu verrouillé minimal et push réel à qualifier |
+| R08 | FAQ, Livechat, tickets et escalade | 1–2,27 | S3,S9,S10 | C | Intégration | Tickets, threads, pièces, statuts et file agent | Support Campus relié à NAXA ; accès exceptionnel tracé |
+| R09 | Audit, documents et preuve d'intégrité | 25–29,40 | S2,S6,S10,S12 | C | Portage | Journal, versions, références, export, conservation | Provenance et rectification scolaire, pas de signature qualifiée présumée |
+| R10 | Abonnements et entitlements | 23–24,47–48 | S7,S9,S13,S19,S20 | C | Portage | Plans, états, expiration, droits et paiement | 30/20/10 marginal, minimum existant et PREMIUM familial ; pas de tarifs donneurs |
+| R11 | Parrainage et affiliation | 18.6,23.5 | S9,S11,S12,S19 | C | Portage | Codes, QR, attribution et anti-fraude | A-008 ouvert ; aucun accès dossier mineur via parrainage |
+| R12 | SMART ENROLL : dossier et formulaire | 5–6 | S2,S12,S17 | C | Adaptation | Formulaires, pièces, invitations et workflow | Inscription/réinscription, matricule, garde, admission et dédoublonnage scolaires |
+| R13 | Carte scolaire et jetons QR | 6,11 | S10,S12,S19 | Q | Adaptation | Jeton court, révocation, validation et journal | Badge enfant, contrôle visuel, aucune donnée sensible en clair |
+| R14 | Bordereaux et facturation scolaire | 7,20,24 | S6,S7,S11,S12 | Q | Adaptation | Factures, échéances, pièces, imputations, reçus | Frais par élève/rubrique, exonération, circuits officiels distincts |
+| R15 | Preuves SMS et rapprochement | 7,24 | S7,S12,S15 | C | Portage | Parser, identifiants, sources, file d'exceptions | Aucun PIN/OTP, capture non suffisante, canaux et permissions autorisés |
+| R16 | Caisse, clôture, recettes, dépenses | 7,20,24 | S1,S6,S11,S12,S13 | Q | Portage | Sessions, encaissement, décompte, écart, extourne | Imputation par élève/rubrique, séparation caisse/économat |
+| R17 | Recouvrement, relances et échéanciers | 7,20,24 | S6,S12,S17 | Q | Adaptation | Créances, échéancier, relances et historique | Frais scolaires, notification tuteur autorisé, aucun affichage public d'impayés |
+| R18 | Comptabilité et trésorerie | 20,24 | S6,S12 | Q | Portage | Journaux, rapports, pièces, rapprochement et droits | Plan comptable scolaire validé, fonds APE séparé, fiscalité non inventée |
+| R19 | Stocks, achats, inventaires, fournisseurs | 16,20 | S1,S11,S12 | Q | Portage | Catalogue, réception, lots, mouvements, commandes | Stocks scolaires/cantine/bibliothèque distincts et unités adaptées |
+| R20 | RH, contrats, congés, planning | 20 | S9,S11,S12 | Q | Adaptation | Affectations staff, congés, approbations et planning | Affectations enseignant/matière/classe et horaires scolaires |
+| R21 | Paie et obligations CNPS | 20.2 | S6,S11,S12 | P | Adaptation | Patrons primes, avances et approbations | Moteur paie et règles sociales scolaires à construire et valider |
+| R22 | Pointage du personnel | 20 | S9,S10,S11 | Q | Intégration/portage | QR de vacation, GPS ponctuel et bilan | Adultes uniquement, aucun GPS permanent ; pointage élève distinct |
+| R23 | Portail élèves et visiteurs | 11,13 | S10 | Q | Adaptation | Codes visiteurs, révocation, entrée/sortie et journal | Badge enfant, contrôle visuel, tuteur habilité, offline et exceptions scolaires |
+| R24 | SAFE REUNIFICATION | 11,47.9 | S10,S14 | C | Adaptation | Chaînes d'événements, QR, états et preuve de remise | Montée/descente, retrait par personne autorisée, cohérence de prise en charge |
+| R25 | Caméras et surveillance | 12 | S10,S21 | C | Intégration | ONVIF/RTSP, équipements, flux, revue, journal | Contrat Security, zones licites, pas de flux parent, matériel à qualifier |
+| R26 | IA événements dangereux et incidents | 12–13 | S10,S21 | C | Intégration | Détection d'événements, revue, alertes et preuve | Pas de reconnaissance faciale, profilage ou sanction automatique |
+| R27 | Transport et GPS bus | 16.2,47.10 | S10,S11 | C | Intégration | GPS véhicule, trajet, géozones, dernière position | Visible pendant trajet autorisé et après montée de l'enfant ; jamais GPS individuel |
+| R28 | Infirmerie et urgences | 13.3–13.5 | S1,S10 | P | Adaptation | Patron dossier restreint, incident, notification | Dossier santé scolaire propre ; aucun accès aux données santé NAXA par défaut |
+| R29 | Cantine : menus et production | 16.1,47.11 | S11,S13 | C | Portage | Menus, recettes, ingrédients, production et pertes | Portions scolaires, allergènes, menu publié la veille ; pas de bar |
+| R30 | Cantine : commandes, repas, caisse | 16.1 | S11,S12 | Q | Adaptation | Commande, préparation, encaissement et stock | Bénéficiaires élèves, présence, abonnement repas et caisse école |
+| R31 | Boutique et fournitures | 16.3 | S12,S11 | Q | Portage | Catalogue, caisse multi-opérateur et stock | Comptes et frais scolaires séparés des ventes |
+| R32 | Bibliothèque physique | 16.4 | S12,S17 | P | Adaptation | Patrons catalogue, exemplaires, retours et échéances | Prêts, délais, disponibilité, droits élève ; ne pas assimiler prêt et vente |
+| R33 | Internat et occupation | 16.5 | S16,S17 | P | Adaptation | Unités, occupation, disponibilité, affectations | Lits, dortoirs, pensionnaires et supervision ; aucun prix hôtelier |
+| R34 | Patrimoine et maintenance | 16.6 | S17,S9 | P | Intégration/adaptation | Sites, tickets, devis, ordres, travaux, justificatifs | Bâtiments/équipements scolaires et mandat prestataire restreint |
+| R35 | COMMUNITY et annonces | 14,47.11–47.12 | S18,S9,S19 | C | Adaptation | Fil, groupes, publications et modération candidate | Communautés séparées, parents vérifiés, protection des identités de mineurs |
+| R36 | Messagerie et appels parent-école | 15,39 | S3,S18,S9 | C | Intégration/portage | Threads, pièces, lecture, appels et sessions | Droits par enfant et rôle ; média réel et confidentialité à qualifier |
+| R37 | Agenda, rendez-vous, convocations | 15,38–39,41 | S9,S18 | C | Adaptation | Agenda, invitation, confirmation, report, rappels | Convocations confidentielles et rendez-vous de visite distincts de l'admission |
+| R38 | Visioconférences APEE et école | 38–39 | S18 | C | Intégration | Salles, invités, présence, lobby et permissions | Réunions cloisonnées ; enregistrement désactivé par défaut, média réel à qualifier |
+| R39 | PV, résolutions et votes APEE | 38,47.12 | S18,S19 | C | Adaptation | Minutes, votes, tâches, versions et validations | Mandats, quorum/statuts à valider et accès confidentiel |
+| R40 | Compte APEE, adhésion et cotisations | 38 | S19 | P | Adaptation | Organisations, mandats, membres, contributions, reçus | Fonds séparés, pas de tours, prêts ou pénalités tontine |
+| R41 | Fonds scolaire et transparence | 23.4,38.6,47.12 | S19,S6,S17 | P | Adaptation | Registre contributions, pièces et projets | Partage 80/20 à arbitrer, données agrégées |
+| R42 | SCHOOL FINDER et campagnes | 19,41 | S1,S17,S20 | C | Adaptation | Annuaire, marketplace, filtres, cartes et contacts | Fiches vérifiées, offres datées, recherche privée, pas de classement payé |
+| R43 | OPPORTUNITIES et partenaires | 18 | S19,S20,S17 | P | Adaptation | Dossier partenaire, annonce, durée et modération | Autorisation tuteur, vérification offre et tarifs ouverts |
+| R44 | KNOWLEDGE : catalogue et recherche | 17 | S1,S20 | P | Adaptation | Patrons catalogue, médias, recherche, favoris et sources | Corpus pédagogique et licences à constituer ; pas de copie catalogue médicaments |
+| R45 | SKILL PASSPORT : compétences | 47.6 | S20 | P | Adaptation | Patron compétences, preuves et parcours JOBLY | Émetteur scolaire, statut attesté, portabilité et rectification |
+| R46 | IA familiale, briefs et pilotage | 21–22,47.13 | S6,S9,S11,S18 | C | Portage | Agrégats, requêtes, rapports et assistance IA | Données scolaires autorisées, sources, pas de décision autonome ni profilage |
+| R47 | Tableaux de bord et exports | 22,47.12–47.13 | S6,S9,S11,S12 | Q | Portage | BI par rôle/site, filtres, exports et agrégats | Indicateurs scolaires, cohorte comparable, séparation finance/pédagogie |
+| R48 | FAMILY COMMAND CENTER | 10,47.8 | S2,S9,S18 | C | Adaptation | Sélecteur contexte, calendrier et notifications | Multi-enfants/multi-écoles, droits par tuteur et conflits d'agenda |
+| R49 | CONNECT : passerelle et partenaires | 30,49–50 | S8,S9,S13,S17 | C | Adaptation | Contrats inter-app, client API, scopes, tests de passerelle | Modèle canonique éducatif, mapping, vérification tuteur, provenance, révocation |
+| R50 | Android, Web/PWA et banc de recette | 27–28,31–32 | S8,S9,S10,S11,S12,S13,S18,S22 | C | Portage | Kotlin/Compose, tests natifs, Chromium/Playwright, SQL/RLS et workflows | Fixtures Campus synthétiques, interfaces distinctes et aucun déploiement |
+
+## 51.3 Douze blocs scolaires spécifiques
+
+Ces blocs recoupent les lignes R : certaines fondations sont récupérables, mais la logique scolaire reste à construire ou qualifier spécifiquement. Ne pas additionner les deux tableaux pour calculer une progression.
+
+| ID | Chapitres | Bloc spécifique | Travail indispensable |
+|---|---|---|---|
+| EDU-01 | 4,8 | Structure pédagogique et programmes officiels | Référentiels, cycles, niveaux, calendriers et coefficients |
+| EDU-02 | 5–6,19,40 | Admission, réinscription, transfert, matricule | Règles MINESEC/CarteScolaire, identités et autorisations |
+| EDU-03 | 8,47.5 | TEACHER SPACE et LEARNING CONTINUITY | Affectation enseignant, cours prévu/réel, remplacement, rattrapage |
+| EDU-04 | 9 | SMART GRADING | Copies QR, extraction, barèmes, validation humaine et publication |
+| EDU-05 | 9,47.1 | Bulletin vivant et officiel | Moteur scolaire de calcul, coefficients, clôture et diffusion |
+| EDU-06 | 22,47.2 | ACADEMIC RADAR | Classements provisoires, cohortes, ex æquo et confidentialité |
+| EDU-07 | 10–11,47.8–47.9 | Identité élève et droits tuteur | Vérification, garde, retrait autorisé et révocation |
+| EDU-08 | 40,47.6 | Livret unique et passeport compétences | Émetteur, versions, transfert, rectification et conservation |
+| EDU-09 | 17,47.7 | KNOWLEDGE et LEARNING RECOVERY | Corpus sous licence, progression et remédiation validée |
+| EDU-10 | 23–24,48 | Tarification et comptage Campus | 30/20/10, minimum existant, ACCESS/PREMIUM, A-005/A-037 ouverts |
+| EDU-11 | 49–50 | CONNECT : sémantique scolaire | Modèle canonique, notes/bulletins, identité, provenance et fraîcheur |
+| EDU-12 | 12–16,25 | Protection des mineurs et conformité | Gates juridiques, santé, discipline, vidéo et validation humaine |
+
+## 51.4 Registre des sources consultées
+
+Points main observés : NAXA `c340b905fbb29ba412ad95b132cf91371f79605f`, FAMILLE-NAXA `bed0ddfc6041c9fae11d6f06a937a915a80dfd32`. Les liens main restent mobiles ; les branches candidates sont référencées à leur commit relevé. Avant extraction, figer le SHA du fichier et vérifier licence/dépendances.
+
+| ID | Source | Usage |
+|---|---|---|
+| S1 | [FONCTIONNALITES_VALIDEES.md](https://github.com/audreymendomo23-netizen/NAXA/blob/main/FONCTIONNALITES_VALIDEES.md) — NAXA | Registre métier NAXA |
+| S2 | [IDENTITE_UNIQUE_CUMUL_ESPACES_SPEC_E2E.md](https://github.com/audreymendomo23-netizen/NAXA/blob/main/docs/IDENTITE_UNIQUE_CUMUL_ESPACES_SPEC_E2E.md) — NAXA | Identité, affectations et Replay |
+| S3 | [ASSISTANCE_CLIENT_NAXA.md](https://github.com/audreymendomo23-netizen/NAXA/blob/main/docs/ASSISTANCE_CLIENT_NAXA.md) — NAXA | Support, FAQ, Livechat, appels |
+| S4 | [PROMPT_0_5_HORS_CONNEXION_SYNCHRONISATION.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/architecture-360/PROMPT_0_5_HORS_CONNEXION_SYNCHRONISATION.md) — FAMILLE-NAXA | Cadrage offline commun |
+| S5 | [PROMPT_0_6_NOTIFICATIONS.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/architecture-360/PROMPT_0_6_NOTIFICATIONS.md) — FAMILLE-NAXA | Notifications et limites |
+| S6 | [CAHIER_DES_CHARGES_COMPTE_COMPTABLE.md](https://github.com/audreymendomo23-netizen/NAXA/blob/main/docs/CAHIER_DES_CHARGES_COMPTE_COMPTABLE.md) — NAXA | Comptabilité et autorisations |
+| S7 | [ARCHITECTURE_PAIEMENT_PILOTE.md](https://github.com/audreymendomo23-netizen/NAXA/blob/main/docs/ARCHITECTURE_PAIEMENT_PILOTE.md) — NAXA | Paiement et rapprochement |
+| S8 | [AUDIT_GLOBAL_SOURCES_NAXA_FAMILLE_ET_PRIORISATION_2026-11-20.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/audits/AUDIT_GLOBAL_SOURCES_NAXA_FAMILLE_ET_PRIORISATION_2026-11-20.md) — FAMILLE-NAXA | Audit transversal |
+| S9 | [NAXA_SERVICES_CONTINUITY_2026-11-21.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/6273833395a4e428b91f24d18f0058b25aed1c85/docs/naxa-services/NAXA_SERVICES_CONTINUITY_2026-11-21.md) — FAMILLE-NAXA | SERVICES, périmètre gelé et réserves |
+| S10 | [NAXA_SECURITY_CONTINUITE_2026-11-22.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/59badbe48f9d125db3d8e130cc881546b5f25bd5/docs/naxa-security/NAXA_SECURITY_CONTINUITE_2026-11-22.md) — FAMILLE-NAXA | Security, QR, présence, visiteurs et réserves |
+| S11 | [CONTINUITE_ZIPPLE.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/e27e9e5a9b56fe507f1daa900e750daf8a1dc8fe/docs/apps/zipple/CONTINUITE_ZIPPLE.md) — FAMILLE-NAXA | ZIPPLE, RH, caisse, commande, CRM |
+| S12 | [BOOTIK_CONTINUITE.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/bd14ed67fd18d5593b5a30903af548ad26f0dc1b/docs/BOOTIK_CONTINUITE.md) — FAMILLE-NAXA | BOOTIK, finance, stock et qualification ciblée |
+| S13 | [GRILLAD_CONTINUITE.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/71dd4a1d41a6578810a99ef6965b260df7125fdb/docs/grillad/GRILLAD_CONTINUITE.md) — FAMILLE-NAXA | GRILLAD, caisse, offline et intégrations |
+| S14 | [NAXA_SECURITY_CAHIER_DES_CHARGES_V1.1.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/naxa-security/NAXA_SECURITY_CAHIER_DES_CHARGES_V1.1.md) — FAMILLE-NAXA | Périmètre sécurité, QR et GPS |
+| S15 | [01-kiosko-360.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/7%20famille%20naxa/01-cahiers-des-charges/01-kiosko-360.md) — FAMILLE-NAXA | KIOSKO, SMS et transactions |
+| S16 | [07-naxa-hotel.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/7%20famille%20naxa/01-cahiers-des-charges/07-naxa-hotel.md) — FAMILLE-NAXA | Internat : modèle occupation et unités |
+| S17 | [LOYABLE_CONTINUITE.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/aef84de3c9ec1471315e0a08de9ea2f3965e9241/docs/loyable/LOYABLE_CONTINUITE.md) — FAMILLE-NAXA | Patrimoine et interconnexion |
+| S18 | [12-widemeet.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/c426ecda12f4eef13e3043969fedea990296275e/7%20famille%20naxa/01-cahiers-des-charges/12-widemeet.md) — FAMILLE-NAXA | Réunions, votes, minutes, confidentialité |
+| S19 | [COTIZ_360_V2_1.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/cahiers-des-charges/COTIZ_360_V2_1.md) — FAMILLE-NAXA | Associations et cotisations |
+| S20 | [CONTINUITE.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/CONTINUITE.md) — FAMILLE-NAXA | Capitalisation JOBLY : référence indirecte |
+| S21 | [AUDIT_FAISABILITE_360_NAXA_SECURITE_INTELLIGENTE_2026-11-07.md](https://github.com/audreymendomo23-netizen/NAXA/blob/main/docs/security/AUDIT_FAISABILITE_360_NAXA_SECURITE_INTELLIGENTE_2026-11-07.md) — NAXA | Vidéo, IA et limites matérielles |
+| S22 | [RECETTES_E2E_BULK_TRANSVERSALES_GO_LIVE.md](https://github.com/audreymendomo23-netizen/NAXA/blob/main/docs/recettes/RECETTES_E2E_BULK_TRANSVERSALES_GO_LIVE.md) — NAXA | Catalogue E2E et niveaux de preuve |
+
+Références complémentaires examinées :
+- [docs/architecture/RAPPORTS_BI_IA_NAXA.md](https://github.com/audreymendomo23-netizen/NAXA/blob/main/docs/architecture/RAPPORTS_BI_IA_NAXA.md) — NAXA.
+- [STATUT.md](https://github.com/audreymendomo23-netizen/NAXA/blob/main/STATUT.md) — NAXA.
+- [NAXA_Cahier_des_charges-1.md](https://github.com/audreymendomo23-netizen/NAXA/blob/main/NAXA_Cahier_des_charges-1.md) — NAXA.
+- [docs/ARCHITECTURE_CIBLE.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/ARCHITECTURE_CIBLE.md) — FAMILLE-NAXA.
+- [docs/architecture-360/DECISION_AUTHENTIFICATION_INTERNE_SANS_OTP_EMAIL.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/architecture-360/DECISION_AUTHENTIFICATION_INTERNE_SANS_OTP_EMAIL.md) — FAMILLE-NAXA.
+- [docs/architecture-360/PROMPT_0_2_SCHEMA_DONNEES_COMMUN.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/architecture-360/PROMPT_0_2_SCHEMA_DONNEES_COMMUN.md) — FAMILLE-NAXA.
+- [docs/architecture-360/PROMPT_0_3_SECURITE_RLS.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/architecture-360/PROMPT_0_3_SECURITE_RLS.md) — FAMILLE-NAXA.
+- [docs/cahiers-des-charges/ZIPPLE_V2_0.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/cahiers-des-charges/ZIPPLE_V2_0.md) — FAMILLE-NAXA.
+- [docs/cahiers-des-charges/GRILLAD_V1_5.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/cahiers-des-charges/GRILLAD_V1_5.md) — FAMILLE-NAXA.
+- [docs/loyable/LOYABLE_CAHIER_DES_CHARGES_CENTRE_MAINTENANCE_INTERCONNEXION.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/loyable/LOYABLE_CAHIER_DES_CHARGES_CENTRE_MAINTENANCE_INTERCONNEXION.md) — FAMILLE-NAXA.
+- [7 famille naxa/01-cahiers-des-charges/02-bootik.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/7%20famille%20naxa/01-cahiers-des-charges/02-bootik.md) — FAMILLE-NAXA.
+- [7 famille naxa/01-cahiers-des-charges/03-zipple.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/7%20famille%20naxa/01-cahiers-des-charges/03-zipple.md) — FAMILLE-NAXA.
+- [7 famille naxa/01-cahiers-des-charges/04-naxa-services.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/7%20famille%20naxa/01-cahiers-des-charges/04-naxa-services.md) — FAMILLE-NAXA.
+- [7 famille naxa/01-cahiers-des-charges/05-cotiz.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/7%20famille%20naxa/01-cahiers-des-charges/05-cotiz.md) — FAMILLE-NAXA.
+- [7 famille naxa/01-cahiers-des-charges/06-loyable.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/7%20famille%20naxa/01-cahiers-des-charges/06-loyable.md) — FAMILLE-NAXA.
+- [jobly/README.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/jobly/README.md) — FAMILLE-NAXA.
+- [packages/README.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/packages/README.md) — FAMILLE-NAXA.
+- [apps/campus237/README.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/apps/campus237/README.md) — FAMILLE-NAXA.
+- [docs/widemeet/CONTINUITE_INTEGRATION_B1_B6.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/c426ecda12f4eef13e3043969fedea990296275e/docs/widemeet/CONTINUITE_INTEGRATION_B1_B6.md) — FAMILLE-NAXA.
+
+Indices de code repérés dans les arbres Git (existence du chemin uniquement) :
+- NAXA : `android/app/src/main/java/cm/naxa/app/NativeSupportRepository.kt`, `NativeSupportRtcClient.kt`, `NativeNotificationsRepository.kt` (même dossier) et `android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/PaymentNotificationSourceClassifier.kt`.
+- SERVICES : `apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/auth/SessionVault.kt`, `AuthApi.kt`, `OfflineSessionPolicy.kt` (même dossier), `apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/OfflineQueue.kt`.
+- BOOTIK : `apps/android/bootik/src/main/java/cm/naxa/bootik/BootikCashPanel.kt`, `BootikFinancePanel.kt`, `SmsPaymentParser.kt` (même dossier), `apps/server/bootik/stock-import.mjs`.
+- ZIPPLE : `apps/web/zipple/src/business/CashDeskWorkspace.tsx`, `FinanceDocuments.tsx`, `OfflineReview.tsx` (même dossier), `docs/apps/zipple/n2-n5/bulk3-offline.sql`.
+- GRILLAD : `apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladOfflineBatch.kt`, `GrilladCashRecount.kt`, `GrilladSupportCenter.kt` (même dossier).
+- SECURITY : `apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativePresenceQr.kt`, `SecurityNativeApi.kt` (même dossier), `apps/web/naxa-security/src/PresenceQr.tsx`, `docs/naxa-security/contracts/visitor-pass-assertions.sql`.
+- WideMeet : `apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/RoomGateway.kt`, `supabase/tests/drafts/widemeet_minutes.sql`, `supabase/tests/drafts/widemeet_recording.sql`.
+
+Preuves historiques rapportées dans les continuités : NAXA POS Replay E2E 284 avec contrôle stock et clôture ; BOOTIK run 46193377285 cinq jobs réussis sur candidat 1a455291 ; ZIPPLE runs 45975561465 et 45975879038 ; SECURITY pointage QR PostgreSQL/Chromium. Les preuves matérielles, média WebRTC réel, intégrations hébergées, périmètres non testés et recettes propres Campus restent distincts. Ces identifiants ne sont pas des résultats CI fraîchement vérifiés.
+
+## 51.5 Ordre recommandé de capitalisation
+
+Les lots K sont des recommandations d'organisation et ne remplacent pas E0–E14.
+
+| Lot | Périmètre | Sortie exigée |
+|---|---|---|
+| K0 | NAXA / SERVICES / BOOTIK : identité, RLS, sites, sessions, sync, API, admin, design et tests | Comptes Campus isolés, routes autorisées, refus inter-app et régression donneur |
+| K1 | NAXA / BOOTIK / KIOSKO / ZIPPLE : caisse, paiements, comptabilité, achats, stock, RH | Élève → frais → reçu → clôture → consolidation, sans doublons |
+| K2 | Noyau éducatif spécifique EDU-01 à EDU-06, en parallèle de K0/K1 | Inscription → enseignant → note diffusée → bulletin/rang → parent habilité |
+| K3 | SECURITY / HOTEL / ZIPPLE / GRILLAD / LOYABLE / SERVICES : portail, bus, cantine, internat, maintenance | Qualification des parcours et des matériels distincte des simulations |
+| K4 | WideMeet / COTIZ / SERVICES / NAXA : communauté, APEE, réunions, PV, agenda, support | Cloisonnement des conversations, mandats, fonds associatifs, rendez-vous et média |
+| K5 | JOBLY (patrons), NAXA, SERVICES, LOYABLE, WideMeet : FAMILY, KNOWLEDGE, OPPORTUNITIES, FINDER, CONNECT et IA | Provenance, droits, catalogue autorisé, intégrations et compte familial |
+| K6 | Qualification intégrée selon le cahier, tests donneurs adaptés et nouveaux tests Campus | API, SQL/RLS, Web/PWA, Android natif, réseau faible, sécurité et conformité |
+
+## 51.6 Règles de reprise et critères de clôture
+
+1. Pour chaque R, tenir une fiche de reprise : source, SHA, chemin/symbole, licence et dépendances, contrats, tests donneurs et limites, modifications scolaires, commit Campus et preuves.
+2. Privilégier les services propriétaires existants par API lorsque possible ; extraire uniquement le générique compatible. Aucun accès direct à la base d'un prestataire CONNECT ; aucun clonage d'identité, abonnement ou registre central.
+3. Préserver l'autonomie de chaque application. Backend partagé uniquement après audit de compatibilité, isolation des namespaces et migrations additives non destructives. Ne transférer ni secrets, ni dossiers réels, ni policies spécifiques pharmacie. Ne pas modifier les donneurs sans autorisation.
+4. Android natif Kotlin/Compose et Web/PWA distincts, contrats communs ; pas de conversion Web vers APK présentée comme native. Reprendre les briques, adapter navigation, libellés et design Campus.
+5. Contrôler côté serveur l'application, l'organisation, l'établissement, l'enfant, le tuteur, le rôle actif, la révocation, la synchronisation et le cache ; tests positifs et négatifs systématiques.
+6. Couvrir doublons, concurrence, révisions, erreurs, coupures réseau, restauration, révocation et charge. Une preuve donneur ne remplace pas une recette Campus.
+7. Réemployer le banc Replay/Chromium/Playwright et natif uniquement après compatibilité et autorisation, avec comptes de test et données synthétiques ; aucun dossier réel de mineur en CI.
+8. Ne jamais importer tarifs, règles fiscales ou règles métier d'un donneur en contradiction avec Campus. Les tarifs 30/20/10, le minimum existant et ACCESS/PREMIUM sont préservés ; A-005, A-036 et A-037 restent ouverts.
+9. Un vert exige le commit Campus, les versions de contrats/migrations, le périmètre et l'environnement réellement testés, les résultats de non-régression et les gates de conformité. Un écran, un fichier ou une simulation ne suffisent pas.
+10. Cet addendum autorise uniquement la mise à jour documentaire demandée ; aucun changement applicatif, migration, lancement CI, publication APK, déploiement ou activation sensible n'en découle.
+
+**Fin de l'addendum CAMPUS237 V3.0.6.**
