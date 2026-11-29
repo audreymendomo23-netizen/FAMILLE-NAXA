@@ -38,5 +38,5 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: gradle --no-daemon :loyable:assembleDebug
+      - run: gradle --no-daemon :loyable:testDebugUnitTest :loyable:assembleDebug
       - run: test -s apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
