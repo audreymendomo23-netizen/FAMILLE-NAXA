@@ -119,7 +119,7 @@
  assert.equal(Number(after.payment_batches.find(x=>x.id===batch.id).amount_xaf),200);assert(!JSON.stringify(after.payment_batches).includes('FIXTURE-GROUPED-001'));
  assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
  for(const item of items){await ok('b2_proof',{...c,id:item.id,reason:'fixture allocation proof'},b2member);await ok('b2_confirm',{...c,id:item.id,reason:'fixture allocated confirmation'},uiToken);await ok('b2_reconcile',{...c,id:item.id,observed_xaf:100,reason:'fixture allocated statement'},b2controller);}
- const end=await ok('b2_snapshot',g,uiToken);assert.equal(end.ledger.filter(x=>items.some(y=>y.id===x.source_id)).reduce((n,x)=>n+Number(x.amount_xaf),0),200);
+ const end=await ok('b2_snapshot',g,uiToken);assert.equal(end.ledger.filter(x=>items.some(y=>y.id===x.source_id)).reduce((n,x)=>n+Number(x.amount_xaf),0),200);const aggregate=end.payment_batches.find(x=>x.id===batch.id);assert.equal(Number(aggregate.reconciled_xaf),200);assert.equal(aggregate.fully_reconciled,true);assert.equal(Number(aggregate.unreconciled_xaf),0);
  });
  await check('B2_12_VARIABLE_PART_AMOUNTS_AND_FROZEN_DUE_DATES',async()=>{
  const g={group_id:b2group},cid=(await ok('b2_cycle_create',{...g,label:'Variable fixture',mode:'fixed',amount_xaf:100,due:'2027-01-01'},uiToken)).id,c={...g,cycle_id:cid};
@@ -431,4 +431,30 @@
  const sn=await ok('b2_snapshot',g,b2member),row=sn.cycles.find(x=>x.id===id),ob=sn.obligations.find(x=>x.cycle_id===id);assert.equal(row.nominal_due,'2027-01-31');assert.equal(row.calendar_anchor,'2027-01-31');assert.equal(row.due,'2027-02-02');assert.equal(ob.due,'2027-02-02');assert.equal(row.calendar_exception_reason,q.reason);
  const d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:100,method:'bank',reference:'FIXTURE-EXCEPTION-JAN'},b2member);await ok('b2_proof',{...c,id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...c,id:d.id,reason:'fixture'},uiToken);await ok('b2_reconcile',{...c,id:d.id,observed_xaf:100,reason:'fixture'},b2controller);await ok('b2_turn_remit',{...c,id:turn.id,reason:'fixture'},b2controller);await ok('b2_turn_ack',{...c,id:turn.id},b2member);await ok('b2_cycle_close_request',c,uiToken);await ok('b2_cycle_close',c,b2controller);
  const next=await ok('b2_cycle_next',{...c,label:'Fixture next without drift'},uiToken);const after=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===next.id);assert.equal(after.due,'2027-02-28');assert.equal(after.nominal_due,'2027-02-28');assert.equal(after.calendar_exception_reason,null);
+ });
+
+ await check('B2_33_DECLARATION_EXPIRY_OPT_IN_AND_BATCH_RECONCILIATION',async()=>{
+ const g={group_id:b2group},id=(await ok('b2_cycle_create',{...g,label:'Fixture expiry and batch',mode:'fixed',amount_xaf:100,due:'2027-04-01'},uiToken)).id,c={...g,cycle_id:id};
+ assert.notEqual((await gateway('b2_expiry_policy',{...c,expiry_days:0},uiToken)).status,200);
+ assert.notEqual((await gateway('b2_expiry_policy',{...c,expiry_days:1},b2member)).status,200);
+ await ok('b2_expiry_policy',{...c,expiry_days:1},uiToken);
+ await ok('b2_parts_set',{...c,member_id:b2memberId,parts:2},uiToken);
+ for(let i=1;i<=2;i++)await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:i,position:i},uiToken);
+ await ok('b2_turn_plan_approve',c,b2controller);assert.notEqual((await gateway('b2_expiry_policy',{...c,expiry_days:2},uiToken)).status,200);await ok('b2_cycle_open',c,uiToken);
+ const obs=(await ok('b2_snapshot',g,b2member)).obligations.filter(x=>x.cycle_id===id),b=await ok('b2_declare_grouped',{...c,amount_xaf:200,method:'bank',reference:'FIXTURE-EXPIRY-GROUPED',allocations:obs.map(x=>({obligation_id:x.id,amount_xaf:100}))},b2member);
+ const snap=await ok('b2_snapshot',g,b2member),items=snap.declarations.filter(x=>x.batch_id===b.id),[a,z]=items;assert.equal(items.length,2);
+ const q={...c,id:a.id,reason:'Fixture expiry documentary'};
+ assert.notEqual((await gateway('b2_expire',q,b2controller)).status,200);
+ await db.query("update public.cz_b2_declarations set created_at=now()-interval '3 days' where id=any($1::uuid[])",[[a.id,z.id]]);
+ await ok('b2_proof',{...c,id:z.id,reason:'Fixture proof received'},b2member);
+ assert.notEqual((await gateway('b2_expire',{...q,id:z.id},b2controller)).status,200);assert.notEqual((await gateway('b2_expire',q,b2member)).status,200);
+ const req=crypto.randomUUID(),ack=await ok('b2_expire',q,b2controller,req);assert.deepEqual(await ok('b2_expire',q,b2controller,req),ack);
+ assert.notEqual((await gateway('b2_proof',q,b2member)).status,200);assert.notEqual((await gateway('b2_confirm',q,uiToken)).status,200);
+ const receipt=await ok('b2_receipt',{...g,id:a.id},b2member);assert.equal(receipt.state,'expired');assert.equal(receipt.expiry_note,q.reason);assert.equal(receipt.expired_by,b2controllerId);assert(receipt.expired_at);assert.equal(receipt.corrections.length,0);
+ await ok('b2_confirm',{...c,id:z.id,reason:'Fixture verified'},uiToken);
+ let agg=(await ok('b2_snapshot',g,b2member)).payment_batches.find(x=>x.id===b.id);assert.equal(Number(agg.expired_xaf),100);assert.equal(Number(agg.confirmed_xaf),100);assert.equal(Number(agg.unreconciled_xaf),100);assert.equal(agg.fully_reconciled,false);
+ await ok('b2_reconcile',{...c,id:z.id,observed_xaf:100,reason:'Fixture reconciled'},b2controller);
+ agg=(await ok('b2_snapshot',g,b2member)).payment_batches.find(x=>x.id===b.id);assert.equal(Number(agg.reconciled_xaf),100);assert.equal(Number(agg.unreconciled_xaf),0);assert.equal(agg.fully_reconciled,false);
+ const replacement=await ok('b2_declare',{...c,obligation_id:a.obligation_id,amount_xaf:100,method:'bank',reference:'FIXTURE-EXPIRY-NEW'},b2member);assert(replacement.id);assert.equal((await db.query("select count(*)::int n from public.cz_b2_ledger where source_id=$1",[a.id])).rows[0].n,0);
+ assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
  });
