@@ -297,7 +297,7 @@ begin
  select y.* into d from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where y.id=target and b.cycle_id=cid and y.state='confirmed' and y.method='cash';
  if not found or amount is distinct from d.amount_xaf or dir is distinct from 'in' then raise exception 'forbidden';end if;
  elsif kind='reversal' then
- select * into movement from public.cz_b2_cash_movements where id=target and cashbox_id=cash.id and state='confirmed' and kind<>'reversal';
+ select m.* into movement from public.cz_b2_cash_movements m where m.id=target and m.cashbox_id=cash.id and m.state='confirmed' and m.kind<>'reversal';
  if not found or amount is distinct from movement.amount_xaf or dir is distinct from (case when movement.direction='in' then 'out' else 'in' end) then raise exception 'forbidden';end if;
  elsif kind in ('expense','restitution') then
  if target is not null or dir is distinct from 'out' then raise exception 'forbidden';end if;

@@ -148,10 +148,11 @@
  await check('B2_14_CASHBOX_DOUBLE_REVIEW_COUNT_AND_PERIOD_LOCK',async()=>{
  const g={group_id:b2group},c=bp(),cash=(await ok('b2_cash_create',{...c,label:'Cash fixture',cash_kind:'ordinary',member_id:ownerId},uiToken)).id;
  const q={...c,cashbox_id:cash,reason:'fixture cash register'};
- const m=await ok('b2_cash_propose',{...q,movement_kind:'advance',direction:'in',amount_xaf:500},uiToken);
+ const propose=async payload=>{try{return await ok('b2_cash_propose',payload,uiToken)}catch(e){throw new Error('Cash proposal stage '+payload.movement_kind+': '+String(e))}};
+ const m=await propose({...q,movement_kind:'advance',direction:'in',amount_xaf:500});
  assert.notEqual((await gateway('b2_cash_review',{...q,id:m.id,state:'confirmed'},uiToken)).status,200);await ok('b2_cash_review',{...q,id:m.id,state:'confirmed'},b2controller);
- const e=await ok('b2_cash_propose',{...q,movement_kind:'expense',direction:'out',amount_xaf:150},uiToken);await ok('b2_cash_review',{...q,id:e.id,state:'confirmed'},b2controller);
- const r=await ok('b2_cash_propose',{...q,movement_kind:'reversal',direction:'in',amount_xaf:150,source_id:e.id},uiToken);await ok('b2_cash_review',{...q,id:r.id,state:'confirmed'},b2controller);
+ const e=await propose({...q,movement_kind:'expense',direction:'out',amount_xaf:150});await ok('b2_cash_review',{...q,id:e.id,state:'confirmed'},b2controller);
+ const r=await propose({...q,movement_kind:'reversal',direction:'in',amount_xaf:150,source_id:e.id});await ok('b2_cash_review',{...q,id:r.id,state:'confirmed'},b2controller);
  let snap=await ok('b2_snapshot',g,uiToken);assert.equal(Number(snap.cashboxes.find(x=>x.id===cash).documented_balance_xaf),500);assert.equal(snap.cash_movements.filter(x=>x.cashbox_id===cash).length,3);assert.equal((await ok('b2_snapshot',g,b2member)).cashboxes.length,0);
  const day=(await db.query("select (now() at time zone 'Africa/Douala')::date::text d")).rows[0].d;
  const wrong=await ok('b2_cash_count',{...q,observed_xaf:450},uiToken);await ok('b2_cash_count_review',{...q,id:wrong.id},b2controller);
