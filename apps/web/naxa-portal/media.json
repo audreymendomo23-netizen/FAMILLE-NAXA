@@ -1,5 +1,61 @@
 {
   "version": 1,
-  "assets": [],
+  "assets": [
+    {
+      "id": "hero",
+      "source": "https://commons.wikimedia.org/wiki/File:BONABERI_NEW_BRIDGE.jpg",
+      "credit": "Pont du Wouri, Douala — Blaizo 237 (2021). Redimensionnement et compression.",
+      "alt": "Le pont du Wouri à Douala, éclairé de nuit",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsVerified": true,
+      "originalSha1": "2ced21a8e152012e95075f38f96a1ec05bc10d25",
+      "master": "media-masters/wouri-4000.jpg",
+      "variants": [
+        {
+          "file": "media/wouri-480.webp",
+          "width": 480,
+          "height": 270,
+          "sha256": "8c755f321ad3b909a77bde5a9cb20c760bb758047a048c3519f5c146279cb7fa"
+        },
+        {
+          "file": "media/wouri-768.webp",
+          "width": 768,
+          "height": 432,
+          "sha256": "992daa21503f51ea1c6df7eb2323a7b9ba63cdac421d1397fcaa7f07e4d35941"
+        },
+        {
+          "file": "media/wouri-1280.webp",
+          "width": 1280,
+          "height": 720,
+          "sha256": "722816f989f3c14fa43f80a9ab89b23a2a170b43200752029b3a438d90a36a21"
+        },
+        {
+          "file": "media/wouri-1280.jpg",
+          "width": 1280,
+          "height": 720,
+          "sha256": "39e5fc6ce2b5560a121a5315105f2c1379366ebee31d6434fb7b97d6eed3b5b3"
+        },
+        {
+          "file": "media/wouri-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "e2d3249a8dbb91d8f32f4175e778a7801afaf7685832d18e97c5527823464517"
+        },
+        {
+          "file": "media/wouri-2560.webp",
+          "width": 2560,
+          "height": 1440,
+          "sha256": "db54a66f1067c13b92d63b768e7c5de4804f83c909f1f37303a08dfedbccbfbc"
+        },
+        {
+          "file": "media/wouri-3840.webp",
+          "width": 3840,
+          "height": 2160,
+          "sha256": "7f69bca4b9502b3f1076eb43632fad3a3858f5edd5014c219f729a22573a0905"
+        }
+      ]
+    }
+  ],
   "policy": "Real photos only; verified commercial rights; local durable masters and responsive derivatives; no hotlinks or generated images."
 }
