@@ -1560,3 +1560,23 @@ Révision qualifiée : `f676a111e09c7f71267f123ce391069bb3b13344` ; branche `wor
 ### Clôture de la campagne commune — 29 novembre 2026, 18:27:31 UTC
 
 🟢 10/10 workflows SUCCESS sur `f676a111e09c7f71267f123ce391069bb3b13344`, zéro en cours, zéro échec. Dernier run [46294533146](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46294533146), job [141445394165](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46294533146/job/141445394165), SUCCESS. Marqueur `LOYABLE_NATIVE_REAL_JOURNEYS_PASS: five connected native journeys passed, none skipped` confirmé dans les logs. Le parcours ARC/RES/ASC natif connecté et la campagne de non-régression sont qualifiés dans le périmètre des recettes exécutées. Progression 9/10 → 10/10. Firebase configuré et signé reste vert. Aucun code changé ni nouveau run déclenché par cette écriture documentaire. Les réserves de couverture exhaustive §8, de production (FCM physique, Gmail réel, migrations hébergées), et les arbitrages métier restent distincts du vert CI.
+
+
+## Campagne B4/N4 — rejeu intégral simultané demandé le 29 novembre 2026
+
+Révision commune `0be9a786f410087528da055274cdd565e0d4a968`. Dix workflows déclenchés par le registre bulk, constatés via GitHub Actions. Baseline précédente 10/10 SUCCESS. Aucun code fonctionnel modifié ni test retiré. CAP-10 à CAP-22 et ARC/RES/ASC, avec non-régression N0 à N4. Au relevé : 3 réussis, 7 en cours, 0 en file, 0 terminés non réussis.
+
+| Workflow | Run | État |
+|---|---|---|
+| LOYABLE N4 — real property rent ledger | [46295514366](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46295514366) | in_progress |
+| LOYABLE N1 — isolated foundation | [46295514388](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46295514388) | in_progress |
+| LOYABLE — exact marketing sticker qualification | [46295514343](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46295514343) | in_progress |
+| LOYABLE — Firebase Android configured build | [46295514379](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46295514379) | in_progress |
+| LOYABLE N1 — real native operator and tenant journeys | [46295514324](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46295514324) | in_progress |
+| LOYABLE N1 — Android device qualification | [46295514319](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46295514319) | in_progress |
+| LOYABLE N1 — local Supabase Auth | [46295514327](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46295514327) | in_progress |
+| LOYABLE N0 — isolated qualification | [46295514311](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46295514311) | success |
+| LOYABLE N3 — isolated sync receipts | [46295514344](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46295514344) | success |
+| LOYABLE N2 — PostgreSQL commercial qualification | [46295514984](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46295514984) | success |
+
+La campagne rejoue les interactions déjà codifiées, positives et négatives. Ne pas assimiler le nombre de workflows au taux de couverture exhaustive des interactions : concurrence, toutes routes/exports, variantes linguistiques et preuves physiques/hébergées restent à qualifier selon le cahier. Prochaine reprise : audit des résultats terminaux du SHA exact, analyse contradictoire des échecs éventuels, correction et rejeu commun. Aucun déploiement ni envoi réel.
