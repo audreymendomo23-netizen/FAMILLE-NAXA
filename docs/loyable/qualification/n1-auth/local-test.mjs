@@ -198,7 +198,7 @@ const n4membership=crypto.randomUUID();await call("/rest/v1/ly_auth_tenant_membe
  console.log("LOYABLE_ARC_RES_ASC_REAL_HTTP_PASS: authenticated roles, Premium, site-scoped mutation, read-only associate and revocation");
 
  const {launchRealBrowserJourney}=await import("./real-browser.mjs");
- await launchRealBrowserJourney({handler:h,anonKey:anon,identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",propertyFixture:{login:n4login,password:n4pass,site:n4site,emptySite:n4empty,membership:n4membership,tenantLogin:tenant.login_id,tenantPassword},activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString(),paid_rooms:3},key,"PATCH")}});
+ await launchRealBrowserJourney({handler:h,anonKey:anon,arcFixture:{manager:arcManager,associate:arcAssociate},identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",propertyFixture:{login:n4login,password:n4pass,site:n4site,emptySite:n4empty,membership:n4membership,tenantLogin:tenant.login_id,tenantPassword},activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString(),paid_rooms:3},key,"PATCH")}});
 }
 
 // N2 authenticated matching of synthetic carrier messages, on a disposable stack.
