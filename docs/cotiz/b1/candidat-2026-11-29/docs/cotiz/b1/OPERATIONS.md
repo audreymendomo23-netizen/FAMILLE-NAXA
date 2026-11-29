@@ -1,0 +1,8 @@
+# Procédures d'exploitation candidates — Bulk 1
+Non exécutées. Aucun droit d'activation ni coût autorisé.
+
+## KYC / téléphone / récupération
+Les tables de dossier et de documents, les états de revue, complément, refus, approbation et recours existent en candidat. L'activation doit rester désactivée avant avis juridique, preuve du téléphone, contrôle des accès, rétention et validation du procédé d'identification. Les écritures de pièces doivent passer par un adaptateur serveur vérifiant dossier, propriétaire, état, MIME réel, taille, anti-malware et stockage privé ; les lectures agents exigent MFA, affectation et motif d'accès journalisé. Le registre de récupération reçoit des demandes non révélatrices de l'existence du compte. Un agent dédié doit vérifier l'identité par la procédure approuvée, puis délivrer une récupération à usage unique, avec révocation des anciennes sessions et traçabilité. Aucun mot de passe/PIN/OTP n'est demandé au support. L'émission/consommation sécurisée de cette récupération reste à implémenter.
+
+## Sauvegarde / restauration
+Prévoir sauvegarde indépendante des objets COTIZ SQL (schéma, données, droits et audit), identités Auth COTIZ et objets Storage avec manifest et empreintes. Chiffrement côté serveur, clés séparées, destination privée, droits minimum, rétention à arbitrer. Ne jamais exporter l'ensemble des autres apps comme une sauvegarde COTIZ. Restaurer dans une instance isolée, réconcilier IDs Auth/Storage et manifest, révoquer les anciennes sessions, vérifier droits et historique avant bascule. Le connecteur d'export/restauration et la procédure réellement exécutable restent à construire avec l'infrastructure autorisée ; aucun dump ni restauration effectués ici.

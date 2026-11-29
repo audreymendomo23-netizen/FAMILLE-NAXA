@@ -1,0 +1,26 @@
+package cm.naxa.cotiz
+import android.content.Context
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import android.util.Base64
+import java.security.KeyStore
+import java.security.MessageDigest
+import javax.crypto.KeyGenerator
+import javax.crypto.Mac
+import javax.crypto.SecretKey
+import java.util.UUID
+// PIN verifier adapted from ZIPPLE/NS Keystore HMAC model; policy supplied at enrollment.
+internal class LocalSecurity(context:Context){
+ private val prefs=context.getSharedPreferences("cotiz-local-security",Context.MODE_PRIVATE)
+ private val vault=ScopedDraftVault(context)
+ val device:String=prefs.getString("device",null)?:UUID.randomUUID().toString().also{check(prefs.edit().putString("device",it).commit())}
+ private fun key(member:String):SecretKey{val alias="cotiz-pin-$member";val ks=KeyStore.getInstance("AndroidKeyStore").apply{load(null)};return ks.getKey(alias,null) as? SecretKey ?: KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_HMAC_SHA256,"AndroidKeyStore").apply{init(KeyGenParameterSpec.Builder(alias,KeyProperties.PURPOSE_SIGN or KeyProperties.PURPOSE_VERIFY).build())}.generateKey()}
+ private fun verifier(member:String,pin:String):ByteArray=Mac.getInstance("HmacSHA256").run{init(key(member));doFinal("cotiz:$member:$device:$pin".toByteArray())}
+ fun enrolled(member:String)=prefs.contains("pin:$member")
+ fun enroll(member:String,pin:String,minimum:Int){require(pin.length>=minimum&&pin.length<=12&&pin.all{it in '0'..'9'}&&!enrolled(member));check(prefs.edit().putString("pin:$member",Base64.encodeToString(verifier(member,pin),Base64.NO_WRAP)).commit())}
+ fun unlocked(member:String)=prefs.getLong("locked:$member",0)<=System.currentTimeMillis()
+ @Synchronized fun verify(member:String,pin:String,maxAttempts:Int,lockMs:Long):Boolean{if(!enrolled(member)||!unlocked(member))return false;require(maxAttempts>0&&lockMs>0);val expected=Base64.decode(prefs.getString("pin:$member",null),Base64.NO_WRAP);val ok=MessageDigest.isEqual(expected,verifier(member,pin));val n=if(ok)0 else prefs.getInt("attempts:$member",0)+1;check(prefs.edit().putInt("attempts:$member",n).putLong("locked:$member",if(!ok&&n%maxAttempts==0)System.currentTimeMillis()+lockMs else 0).commit());return ok}
+ fun remember(member:String,refresh:String){vault.save(member,device,"refresh",refresh);check(prefs.edit().putString("remembered",member).commit())}
+ fun remembered():Pair<String,String>?{val id=prefs.getString("remembered",null)?:return null;return vault.load(id,device,"refresh")?.let{id to it}}
+ fun forget(){prefs.getString("remembered",null)?.let{vault.clear(it,device,"refresh")};check(prefs.edit().remove("remembered").commit())}
+}

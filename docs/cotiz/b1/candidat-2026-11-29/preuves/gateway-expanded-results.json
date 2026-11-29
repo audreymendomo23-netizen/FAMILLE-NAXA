@@ -1,0 +1,724 @@
+[
+  {
+    "id": "H01",
+    "action": "register",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/rest/v1/rpc/cz_b1_rate_limit",
+      "/auth/v1/admin/users",
+      "/rest/v1/cz_b1_profiles",
+      "/auth/v1/token?grant_type=password",
+      "/rest/v1/cz_b1_devices"
+    ]
+  },
+  {
+    "id": "H02",
+    "action": "register",
+    "status": "PASS",
+    "http": 400,
+    "trace": [
+      "/rest/v1/rpc/cz_b1_rate_limit"
+    ]
+  },
+  {
+    "id": "H03",
+    "action": "register",
+    "status": "PASS",
+    "http": 400,
+    "trace": [
+      "/rest/v1/rpc/cz_b1_rate_limit"
+    ]
+  },
+  {
+    "id": "H04",
+    "action": "register",
+    "status": "PASS",
+    "http": 400,
+    "trace": [
+      "/rest/v1/rpc/cz_b1_rate_limit",
+      "/auth/v1/admin/users",
+      "/rest/v1/cz_b1_profiles",
+      "/auth/v1/admin/users/00000000-0000-4000-8000-000000000001"
+    ]
+  },
+  {
+    "id": "H05",
+    "action": "login",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/rest/v1/rpc/cz_b1_rate_limit",
+      "/auth/v1/token?grant_type=password",
+      "/rest/v1/cz_b1_devices"
+    ]
+  },
+  {
+    "id": "H06",
+    "action": "login",
+    "status": "PASS",
+    "http": 429,
+    "trace": [
+      "/rest/v1/rpc/cz_b1_rate_limit"
+    ]
+  },
+  {
+    "id": "H07",
+    "action": "login",
+    "status": "PASS",
+    "http": 400,
+    "trace": []
+  },
+  {
+    "id": "H08",
+    "action": "refresh",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/token?grant_type=refresh_token",
+      "/rest/v1/rpc/cz_b1_session_valid"
+    ]
+  },
+  {
+    "id": "H09",
+    "action": "logout",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended",
+      "/auth/v1/logout?scope=local"
+    ]
+  },
+  {
+    "id": "H10",
+    "action": "recover_request",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/rest/v1/rpc/cz_b1_rate_limit",
+      "/rest/v1/cz_b1_profiles?select=id&phone=eq.%2B237000000000",
+      "/rest/v1/cz_b1_recovery"
+    ]
+  },
+  {
+    "id": "H11",
+    "action": "recover_request",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/rest/v1/rpc/cz_b1_rate_limit",
+      "/rest/v1/cz_b1_profiles?select=id&phone=eq.%2B237000000000"
+    ]
+  },
+  {
+    "id": "H12",
+    "action": "recover_request",
+    "status": "PASS",
+    "http": 200,
+    "trace": []
+  },
+  {
+    "id": "H13",
+    "action": "me",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H14",
+    "action": "public_groups",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H15",
+    "action": "profile",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H16",
+    "action": "kyc_draft",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H17",
+    "action": "support",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H18",
+    "action": "group_draft",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H19",
+    "action": "group_edit",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H20",
+    "action": "group_submit",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H21",
+    "action": "group_activate",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H22",
+    "action": "group_review",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H23",
+    "action": "invite",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H24",
+    "action": "invite_accept",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H25",
+    "action": "invite_decline",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H26",
+    "action": "mandate_offer",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H27",
+    "action": "mandate_revoke",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H28",
+    "action": "mandate_accept",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H29",
+    "action": "mandate_decline",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H30",
+    "action": "admin_queue",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "H31",
+    "action": "devices",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H32",
+    "action": "device_revoke",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H33",
+    "action": "shares",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H34",
+    "action": "share_create",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H35",
+    "action": "share_revoke",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H36",
+    "action": "share_resolve",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H37",
+    "action": "partners",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H38",
+    "action": "partner_create",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H39",
+    "action": "affiliate",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H40",
+    "action": "organizer_queue",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H41",
+    "action": "organizer_submit",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H42",
+    "action": "organizer_review",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H43",
+    "action": "join_list",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H44",
+    "action": "join_apply",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H45",
+    "action": "join_review",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H46",
+    "action": "join_accept",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H47",
+    "action": "join_withdraw",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H48",
+    "action": "support_thread",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H49",
+    "action": "support_inbox",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H50",
+    "action": "support_claim",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H51",
+    "action": "support_send",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H52",
+    "action": "support_close",
+    "status": "PASS",
+    "http": 200,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "H53",
+    "action": "kyc_detail",
+    "status": "PASS",
+    "http": 403,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid"
+    ]
+  },
+  {
+    "id": "H54",
+    "action": "kyc_edit",
+    "status": "PASS",
+    "http": 403,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid"
+    ]
+  },
+  {
+    "id": "H55",
+    "action": "kyc_submit",
+    "status": "PASS",
+    "http": 403,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid"
+    ]
+  },
+  {
+    "id": "H56",
+    "action": "kyc_review",
+    "status": "PASS",
+    "http": 403,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid"
+    ]
+  },
+  {
+    "id": "H57",
+    "action": "kyc_appeal",
+    "status": "PASS",
+    "http": 403,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid"
+    ]
+  },
+  {
+    "id": "H58",
+    "action": "kyc_upload",
+    "status": "PASS",
+    "http": 403,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid"
+    ]
+  },
+  {
+    "id": "H59",
+    "action": "join_apply",
+    "status": "PASS",
+    "http": 400,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "X01",
+    "action": "group_edit",
+    "status": "PASS",
+    "http": 409,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "X02",
+    "action": "invite_accept",
+    "status": "PASS",
+    "http": 409,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "X03",
+    "action": "join_accept",
+    "status": "PASS",
+    "http": 409,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_extended"
+    ]
+  },
+  {
+    "id": "X04",
+    "action": "group_edit",
+    "status": "PASS",
+    "http": 400,
+    "trace": [
+      "/auth/v1/user",
+      "/rest/v1/rpc/cz_b1_session_valid",
+      "/rest/v1/rpc/cz_b1_action"
+    ]
+  },
+  {
+    "id": "X05",
+    "action": "register",
+    "status": "PASS",
+    "http": 400,
+    "trace": []
+  },
+  {
+    "id": "X06",
+    "action": "login",
+    "status": "PASS",
+    "http": 400,
+    "trace": []
+  },
+  {
+    "id": "X07",
+    "action": "refresh",
+    "status": "PASS",
+    "http": 401,
+    "trace": [
+      "/auth/v1/token?grant_type=refresh_token"
+    ]
+  },
+  {
+    "id": "X08",
+    "action": "login",
+    "status": "PASS",
+    "http": 400,
+    "trace": [
+      "/rest/v1/rpc/cz_b1_rate_limit",
+      "/auth/v1/token?grant_type=password"
+    ]
+  },
+  {
+    "id": "X09",
+    "action": "me",
+    "status": "PASS",
+    "http": 400,
+    "trace": []
+  },
+  {
+    "id": "X10",
+    "action": "me",
+    "status": "PASS",
+    "http": 400,
+    "trace": []
+  }
+]
