@@ -24,3 +24,22 @@ export const sectors = [
 ].map(([slug,name,description])=>({slug,name,description}));
 export const normalize = s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 export function recommend(selected){return products.filter(p=>selected.includes(p.sector));}
+
+export const tariffs={
+ "grillad":{source:"GRD-013 / GRD-014 — docs/DECISIONS.md, 21/11/2026",plans:[{name:"ACCÈS",monthly:2000,annual:24000},{name:"PREMIUM",monthly:6000,annual:60000}]},
+ "naxa-security":{source:"NAXA SECURITY V1.1 — 22/11/2026",plans:[{name:"Essentiel",monthly:5000,annual:60000},{name:"Business",monthly:20000,annual:200000},{name:"Professional",monthly:50000,annual:500000}]}
+};
+export function estimate(choices,period){
+ if(!["monthly","annual"].includes(period))throw Error("Invalid period");
+ const seen=new Set(),unknown=[],known=[];
+ for(const {slug,plan} of choices){
+  if(seen.has(slug))throw Error("Duplicate product");
+  seen.add(slug);
+  const p=products.find(p=>p.slug===slug);
+  if(!p)throw Error("Unknown product");
+  const t=tariffs[slug]?.plans.find(p=>p.name===plan);
+  if(!t||!Number.isInteger(t[period]))unknown.push(slug);else known.push({slug,amount:t[period]});
+ }
+ const overlapping=seen.has("naxa-hotel")&&seen.has("naxa-security");
+ return {known,unknown,overlapping,total:unknown.length||overlapping?null:known.reduce((n,p)=>n+p.amount,0)};
+}

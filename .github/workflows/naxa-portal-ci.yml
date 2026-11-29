@@ -27,3 +27,29 @@ jobs:
         with:
           name: naxa-portal-static
           path: apps/web/naxa-portal/dist
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/web/naxa-portal
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: npm install --prefix "$RUNNER_TEMP/portal-browser" --no-save --ignore-scripts playwright@1.51.1
+      - run: node "$RUNNER_TEMP/portal-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist >/tmp/naxa-portal-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" node browser-test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naxa-portal-browser-proof
+          path: apps/web/naxa-portal/browser-proof
+          if-no-files-found: ignore
