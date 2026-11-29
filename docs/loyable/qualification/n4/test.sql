@@ -352,6 +352,27 @@ begin
  r:=public.ly_property_bulk(a,o,dev,'save_renewal_reminder',inp);
  if r->>'ok' is distinct from 'true' then raise exception 'due renewal reminder fixture: %',r;end if;
  if not exists(select 1 from public.ly_property_owner_notification_candidates(100) c where c.org_id=o and c.device_id=dev and c.kind='renewal' and c.event_key='renewal:'||(inp->>'event_id')) then raise exception 'renewal notification candidate';end if;
+ -- Qualify all five approved automatic reminder offsets, idempotence and non-eligible dates.
+ declare today date:=(now() at time zone 'Africa/Douala')::date; delta integer; fx_unit uuid; fx_lease uuid; fx_due uuid; stage_name text; expected jsonb:='{}';
+ begin
+  foreach delta in array array[-3,0,3,7,15,2,4] loop
+   fx_unit:=gen_random_uuid();fx_lease:=gen_random_uuid();fx_due:=gen_random_uuid();
+   insert into public.ly_property_unit(id,org_id,site_id,label) values(fx_unit,o,s,'Schedule fixture '||delta);
+   insert into public.ly_property_lease(id,org_id,unit_id,membership_id,starts_on,ends_on,monthly_rent) values(fx_lease,o,fx_unit,mem,today-30,today+30,50000);
+   insert into public.ly_property_due(id,org_id,lease_id,due_on,amount) values(fx_due,o,fx_lease,today-delta,50000);
+   stage_name:=case delta when -3 then 'before3' when 0 then 'due0' when 3 then 'late3' when 7 then 'late7' when 15 then 'late15' end;
+   expected:=expected||jsonb_build_object(fx_due::text,stage_name);
+  end loop;
+  perform public.ly_property_mail_schedule();
+  for fx_due,stage_name in select key::uuid,value#>>'{}' from jsonb_each(expected) loop
+   if stage_name is null then
+    if exists(select 1 from public.ly_property_mail_job j where j.due_id=fx_due) then raise exception 'off-cadence email';end if;
+   elsif (select count(*) from public.ly_property_mail_job j where j.due_id=fx_due and j.stage=stage_name and j.source='automatic')<>1 then raise exception 'missing cadence %',stage_name;
+   end if;
+  end loop;
+  if public.ly_property_mail_schedule()<>0 then raise exception 'scheduler duplicate';end if;
+  if has_function_privilege('authenticated','public.ly_property_mail_schedule()','EXECUTE') then raise exception 'scheduler ACL';end if;
+ end;
  update public.ly_auth_tenant_memberships set state='ended' where id=mem;
  if exists(select 1 from public.ly_property_owner_notification_candidates(100) c where c.org_id=o) or has_function_privilege('authenticated','public.ly_property_owner_notification_candidates(integer)','EXECUTE') then raise exception 'notification termination and ACL';end if;
 end$ly$;
