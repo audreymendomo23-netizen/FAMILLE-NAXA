@@ -1,3 +1,4 @@
+# Targeted replay of existing N4 qualification on current code; unchanged tests and execution steps.
 name: LOYABLE N1 — real native operator and tenant journeys
 on:
   push:

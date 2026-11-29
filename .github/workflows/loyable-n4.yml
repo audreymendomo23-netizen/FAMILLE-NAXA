@@ -1,3 +1,4 @@
+# Targeted replay of existing N4 qualification on current code; unchanged tests and execution steps.
 name: LOYABLE N4 — real property rent ledger
 on:
   push:
