@@ -80,3 +80,6 @@ main>.hero .editorial-photo img,.editorial-photo.reveal-visible img{animation:ed
 .sector-section .sector-row a,.directory-row a{border-radius:0;box-shadow:none}
 .site-footer{background:#f3f6f3}
 @media(max-width:760px){.hero.tone-forest{padding-block:48px 58px}.section.tone-sun{padding-block:48px}}
+
+/* Public content, not design annotations. Clear inline access and contact actions. */
+#enquiry-output .action{margin-top:0} .directory-row>.action{margin:0 0 20px} .directory-row>p{margin-bottom:4px} .page-intro h1{margin-top:0}
