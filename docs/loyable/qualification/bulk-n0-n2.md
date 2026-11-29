@@ -51,3 +51,5 @@ N4 CAP-13 échéancier mensuel transactionnel borné au bail, jour 31 rabattu au
 Recettes N4 ajoutées : calendrier jour 31 et février, absence de quittance avant solde, encaissement final, quittance distincte et téléchargement PDF Chromium, parcours Compose et QR ZXing. Ne pas confondre quittance du mois avec dette totale.
 
 N4 CAP-17/18 tranches : registre devis/dépenses par logement, dépenses réelles séparées des devis, lien optionnel au devis même logement, caution reçue/restituée/retenue avec justification, contrôle solde et chronologie. UI Web/Compose, synthèse mensuelle de trésorerie hors caution et liste calendrier des échéances. Pas de refacturation, pièces privées, compte propriétaire/commission ou comptabilité complète prétendus terminés.
+
+N4 E2E finances : création devis, dépense réelle associée, caution reçue, restitution, synthèse séparée (montants réels) sur Chromium et Compose connecté. Contradictions SQL : accès étranger, doublon, solde négatif, retenue justifiée. Aucun test retiré.

@@ -986,3 +986,7 @@ Les interactions Web et Compose sont maintenant testées de bout en bout : gén�
 
 ## 60. CAP-17/18/19/22 — registres financiers et synthèse
 Ajout devis et dépenses imputés au logement, références uniques et lien au devis même logement ; seuls les décaissements réels alimentent la synthèse, jamais le devis. Caution reçue, retenue et restituée : registre append-only distinct des loyers, justification, chronologie, solde non négatif ; aucune garantie commerciale ni état des lieux. Pages Web et Compose, synthèse par mois (attendu, encaissé, dépenses, trésorerie locative nette hors cautions), calendrier des échéances. Recettes SQL négatives ajoutées ; qualification UI et intégrations restant à vérifier. Le mois des encaissements est le mois de confirmation (Douala), non le mois du loyer. CAP-17/18/19/22 restent partiels tant que leurs autres exigences ne sont pas prouvées.
+
+
+## 61. Recettes E2E des finances
+CAP-17/18 : ajout de parcours Chromium et Android réels pour devis → dépense associée, caution reçue → restitution partielle, puis synthèse mensuelle séparant dépenses et caution. Tests SQL incluent retenue justifiée, refus dépassement et doublon, ACL. N4 SQL échéancier/quittance 46249293879 et 46249389224 SUCCESS. N3 SQL 46249293833 et 46249389204 SUCCESS. Les nouvelles campagnes finance et UI sont à relever. Ne pas présenter l'ensemble des CAP-17/18/19/22 comme clos : refacturation, pièces, rapports par propriétaire/site et calendrier complet restent ouverts.
