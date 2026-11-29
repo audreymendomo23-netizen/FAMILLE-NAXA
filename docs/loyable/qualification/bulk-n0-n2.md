@@ -109,3 +109,5 @@ CAP-14 Chromium : isoler le résumé de déclaration dans un paragraphe visible 
 CAP-13/22 : préavis consigné, clôture à expiration effective et renouvellement explicite à loyer inchangé, nouveaux baux sans chevauchement, maintien historique et blocage nouvelles échéances après clôture. SQL et transport ; UI en tranche suivante.
 
 CAP-13/22 : calendrier jour/mois Web et Compose, début/fin/échéance/préavis, inscription préavis, clôture et renouvellement à loyer inchangé ; tests E2E bail historique et lecture locataire. Relance globale.
+
+Natif : rafraîchissement et navigation avancés synchronisés sur état enabled via tags stables, erreur de chargement explicitement contrôlée, diagnostics individuels des choix ; vérification de persistance du préavis et événement calendrier. Relance complète.

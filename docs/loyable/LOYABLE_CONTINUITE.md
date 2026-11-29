@@ -1180,3 +1180,7 @@ Conformément aux CAP-13 et CAP-22 du cahier : registre append-only préavis (da
 
 ## 98. CAP-13/22 interfaces et parcours E2E
 Calendrier jour/mois, dates du bail, échéances et préavis, accès bailleur/locataire borné au périmètre. Interface bailleur consigne préavis et clôture effective avec motif, renouvelle explicitement au loyer inchangé, sans règle de révision ni résiliation anticipée. Recettes navigateur et Compose sur bail synthétique juin, préavis 10 juin, fin 30 juin et renouvellement juillet ; lecture locataire et filtre jour. Aucun statut vert anticipé, aucun déploiement.
+
+
+## 99. Retour intermittent natif — audit et correction de synchronisation
+bc7e6e28/46262830884, job 141346125916 : propertyRealOwnerJourney timeout ligne 141, trois autres parcours verts ; la ligne comporte plusieurs attentes, impossible d'attribuer précisément au seul tag dépense. Le parcours avait franchi upload/lecture justificatif HTTPS, déclaration, relance, ventilation et avance. Trois campagnes précédentes vertes écartent un défaut systématique. Contradiction : attendre plus longtemps le choix ne répare pas un clic sur onglet désactivé lors d'un rafraîchissement asynchrone ; helper click ne contrôlait pas enabled. Hypothèse forte de course, non prouvée jusqu'au replay. Tags stables refresh/tab, attente enabled avant/après actualisation, assertion absence erreur, choix contrôlés séparément avec nom de tag dans diagnostic, aucune assertion métier supprimée. Préavis : assertion persistance et événement calendrier plutôt que texte de champ. Relance neuf workflows.
