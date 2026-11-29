@@ -782,8 +782,8 @@ Les éléments JOBLY sont des références de conception ; aucun module Partner 
 LOYABLE conserve le modèle commercial déjà inscrit dans la continuité générale FAMILLE-NAXA :
 
 - une seule souscription par bailleur Promoteur / organisation LOYABLE ;
-- un abonnement unique donnant accès à l'ensemble des fonctionnalités LOYABLE ;
-- pas de paliers ACCÈS/PREMIUM artificiels pour LOYABLE ;
+- une souscription unique par organisation, avec droits d'architecture Access/Premium selon le nouvel arbitrage §40 ;
+- Access : monosite sans options multi-propriétaires ni multi-associés ; Premium : multisite et/ou une ou plusieurs options transversales activées ; aucun nouveau prix Premium fixé à ce stade ;
 - prix de référence : **1 000 FCFA × nombre de chambres actives/en gestion** dans le portefeuille du Promoteur ;
 - le montant est recalculé à partir du nombre réel de chambres retenues dans l'unité facturable ;
 - une souscription porte une quantité de chambres : il ne faut pas créer un abonnement distinct pour chaque chambre.
@@ -1255,7 +1255,7 @@ Les points ci-dessous restent ouverts après intégration des validations du bai
 - [V] Suspension de l'accès opérationnel du bailleur après expiration non payée.
 - [V] Masquage des annonces Marketplace liées au bailleur suspendu et restauration après réabonnement confirmé.
 - [V] Notification 72 heures avant l'expiration.
-- [V] Maintien du principe d'abonnement LOYABLE dynamique déjà approuvé : 1 000 FCFA par chambre active/en gestion, une seule souscription à accès complet.
+- [V] Maintien du principe d'abonnement LOYABLE dynamique déjà approuvé : 1 000 FCFA par chambre active/en gestion, une seule souscription par organisation ; accès complet historique révisé par l'arbitrage architectural §40, tarif Premium à arbitrer.
 - [V] Ajout d'une messagerie bailleur/prestataire NAXA SERVICES.
 - [V] Liste des missions côté prestataire par catégorie, avec filtres ville et proximité.
 - [V] Inspiration des modèles NAXA SECURITY pour l'architecture de sécurité/vidéosurveillance, du modèle NAXA SERVICES pour le service client et des références Famille NAXA pour la sauvegarde.
@@ -1285,7 +1285,7 @@ La réutilisation est une décision d'orientation [V], mais l'implémentation ex
 
 ## 33. Audit de capitalisation inter-applications — 29 novembre 2026 [C/P]
 
-Cette section complète les sections 12, 20, 28 et 32 et le cahier historique LOYABLE (L1–L7, S1–S11). Elle prescrit la réutilisation prioritaire des composants compatibles, sans élargissement du périmètre produit. Les décisions LOYABLE récentes priment : aucun état des lieux, abonnement unique 1 000 FCFA par chambre en gestion, trois filleuls payants pour un mois offert, déclaration locataire et validation bailleur, QR de parrainage conditionné à l'activité du parrain, accès locataire limité maintenu en suspension, missions volontaires réparation/menuiserie, aucune fusion implicite d'identités. Les modalités tarifaires non arbitrées, SLA §27.3, sauvegarde et autres points §30 restent ouverts. Ne pas reprendre les tarifs ou droits commerciaux des donneurs.
+Cette section complète les sections 12, 20, 28 et 32 et le cahier historique LOYABLE (L1–L7, S1–S11). Elle prescrit la réutilisation prioritaire des composants compatibles, sans élargissement du périmètre produit. Les décisions LOYABLE récentes priment : aucun état des lieux, abonnement unique, référence 1 000 FCFA par chambre en gestion (droits Access/Premium révisés au §40, aucun prix Premium arrêté), trois filleuls payants pour un mois offert, déclaration locataire et validation bailleur, QR de parrainage conditionné à l'activité du parrain, accès locataire limité maintenu en suspension, missions volontaires réparation/menuiserie, aucune fusion implicite d'identités. Les modalités tarifaires non arbitrées, SLA §27.3, sauvegarde et autres points §30 restent ouverts. Ne pas reprendre les tarifs ou droits commerciaux des donneurs.
 
 ### 33.1 Provenance documentaire et hiérarchie
 
@@ -1540,3 +1540,28 @@ Dès la fin effective du rattachement locatif, LOYABLE arrête les communication
 
 ### Arbitrage CAP-11 du 29 novembre 2026 — civilité et contact d'urgence
 La fiche du locataire Web/Android propose Monsieur (m), Madame (mme), Mademoiselle (mlle) et une valeur vide « Non renseignée » sans inférence ni obligation de déclarer une civilité. Les deux champs dédiés « Personne à contacter en cas d’urgence » (nom) et « Numéro de téléphone d’urgence » (téléphone) sont facultatifs ensemble ; si l'un est renseigné, l'autre est requis. Les champs restent séparés des coordonnées personnelles du locataire. Ne jamais utiliser le numéro du contact d'urgence comme destinataire des relances, des liens WhatsApp ou des reçus ; préserver le cloisonnement et le masquage après séparation. Les emails en français utilisent M., Mme ou Mlle uniquement sur choix explicite ; sinon salutation neutre.
+
+## 40. Arbitrage du 29 novembre 2026 — architectures cumulables, multi-propriétaires et multi-associés [V]
+
+### 40.1 Deux axes indépendants
+L'axe géographique est monosite (un emplacement) ou multisite (plusieurs emplacements). L'axe financier comporte deux options indépendantes, cumulables : multi-propriétaires (gestion de biens pour des propriétaires bénéficiaires distincts) et multi-associés (participations aux revenus et visibilité des partenaires). Ces options ne nécessitent jamais un deuxième site. Le titulaire sélectionne les options et peut les activer ultérieurement sans recréer son organisation ou perdre son historique. Cette décision prévaut sur les anciennes mentions d'accès complet sans distinction Access/Premium ; la souscription reste unique et dynamique par chambres, le tarif de référence existant de 1 000 FCFA est conservé, aucun tarif Premium ni supplément par associé n'est fixé ici.
+
+| Géographie | Multi-propriétaires | Multi-associés | Droit d'architecture |
+|---|---|---|---|
+| Monosite | Non | Non | Access |
+| Monosite | Oui | Non | Premium |
+| Monosite | Non | Oui | Premium |
+| Monosite | Oui | Oui | Premium |
+| Multisite | Non | Non | Premium |
+| Multisite | Oui | Non | Premium |
+| Multisite | Non | Oui | Premium |
+| Multisite | Oui | Oui | Premium |
+
+### 40.2 CAP-21 — complément multi-associés (nouvelle exigence)
+Le titulaire propriétaire/promoteur Premium, et lui seul, crée, attribue, suspend et désactive les comptes associés via le mécanisme interne déjà utilisé pour les concierges (capitaliser sur provisionnement, identifiants et cycle de vie existants). Pas d'auto-inscription ni de cogestion. Le titulaire définit la quote-part, la date d'effet et le périmètre (organisation, site, immeuble, logements sélectionnés), indépendamment de la géographie. Les parts peuvent différer par bien ; somme des droits sur une même assiette et période <= 100 %, y compris périmètres imbriqués ; pas de double comptage entre propriétaire bénéficiaire, commission de gestion et associé. Le reliquat du titulaire est indicatif selon la convention ; aucun droit de propriété ou part sociale n'est créé par une saisie logicielle. Historiser les conventions, versions, dates d'effet, modifications et révocations ; aucune réécriture des clôtures. Informer les associés de leurs changements de parts. Préserver les données historiques et contrôler les droits serveur à chaque lecture, export et changement de contexte. Ne pas créer de nouvelle formule tarifaire ni d'API de paiement.
+
+### 40.3 Espace associé en lecture seule
+Web/PWA et Android natif : compte personnel, espace dédié, accès exclusivement consultatif aux biens autorisés, taux de participation, loyers attendus/encaissés, impayés agrégés, charges, justificatifs financiers autorisés, résultat disponible, quote-part indicative, versements enregistrés et solde, rapports et historique. Aucun droit de créer/modifier/supprimer des données métier, confirmer un paiement, gérer locataires ou comptes, modifier les parts, approuver ou bloquer une décision, ni consulter un patrimoine non attribué. Ne pas exposer coordonnées privées des locataires, pièces d'identité, contacts d'urgence ou documents hors périmètre. Le titulaire conserve la gestion et enregistre manuellement les versements ; aucune distribution automatique. Exclure cautions remboursables et fonds de tiers non distribuables, distinguer prévisions, encaissé, quote-part calculée, montant effectivement versé. L'accès associé est couvert par l'abonnement Premium de l'organisation sans souscription individuelle supplémentaire. Vérifier l'éligibilité côté serveur, y compris suspension, révocation et changement d'architecture ; pas de suppression de données en cas de changement d'offre.
+
+### 40.4 Qualification et capitalisation
+Réutiliser Auth/concierges, RLS et cloisonnement organisation/site, registre CAP-21 des propriétaires/conventions, rapports CAP-19/20, notifications, traductions FR/EN/Fulfulde, Web et Android. Recettes en bulk : huit combinaisons, activation ultérieure et compatibilité historique, provisionnement et révocation, refus Access, périmètres imbriqués et croisés, somme <=100 %, versions et non-rétroactivité, séparation propriétaires/associés, calcul des quotes-parts et exclusions, versements manuels idempotents, toutes mutations interdites au rôle associé y compris appels API directs, accès inter-organisations refusé, rapports/export et confidentialité, suspension/expiration et absence de régression des concierges et locataires. Ces nouvelles exigences ne sont pas qualifiées par les campagnes N4 antérieures. Tarification Premium, assiette contractuelle précise de distribution et modalités commerciales de transition restent à arbitrer avant mise en production ; ne pas inventer de prix ni modifier la facturation active.
