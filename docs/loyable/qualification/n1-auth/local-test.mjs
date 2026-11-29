@@ -34,6 +34,9 @@ for(const kind of ["terms","privacy"])assert.equal((await req("accept_legal_docu
 assert.equal((await req("complete_onboarding_step",{step:"tour"},ls.access_token,legalDevice)).status,401);
 assert.equal((await req("complete_onboarding_step",{step:"discovery"},ls.access_token,legalDevice)).status,200);
 assert.equal((await req("complete_onboarding_step",{step:"tour"},ls.access_token,legalDevice)).status,200);
+assert.equal((await req("verify_pin_reset",{current_password:"wrong"},ls.access_token,legalDevice)).status,401);
+assert.equal((await req("verify_pin_reset",{current_password:"Local-New!1234567"},ls.access_token,otherDevice)).status,401);
+const pinProof=await req("verify_pin_reset",{current_password:"Local-New!1234567"},ls.access_token,legalDevice);assert.equal(pinProof.status,200);assert.deepEqual(await pinProof.json(),{verified:true});
 const provision=await req("provision_member",{role_code:"manager",organization_id:org,display_name:"Fixture manager",site_ids:[site]},ls.access_token,legalDevice);assert.equal(provision.status,200);const memberAccess=await provision.json();assert.ok(memberAccess.temporary_password&&memberAccess.require_password_change);
 const managerDevice=crypto.randomUUID();let mr=await req("login",{identifier:memberAccess.login_id,password:memberAccess.temporary_password,remember_device:true},"",managerDevice);assert.equal(mr.status,200);let ms=await mr.json();assert.deepEqual(ms.account.active_site_ids,[site]);assert.equal(ms.require_password_change,true);
 assert.equal((await req("provision_member",{role_code:"support",organization_id:org,display_name:"Escalation",site_ids:[]},ls.access_token,legalDevice)).status,401);

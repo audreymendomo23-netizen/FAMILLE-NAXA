@@ -73,6 +73,17 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     stage="refresh_commit";const rows=await rest("ly_auth_devices?id=eq."+enc(did)+"&revoked=eq.false&refresh_hash=eq."+enc(reservation),{method:"PATCH",headers:{Prefer:"return=representation"},body:{refresh_hash:await hash(g.refresh_token)}});
     if(rows?.length!==1)deny();return reply(200,await payload(a,rows[0],g));
    }
+   if(action==="verify_pin_reset"){
+    const {a}=await verified(bearer,installation);
+    if(a.password_change_required||a.reset_pending||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x)))deny();
+    if(typeof body.current_password!=="string"||!body.current_password||body.current_password.length>256)deny();
+    if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:pin-reset:"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
+    const proof=await auth("token?grant_type=password",{email:a.auth_alias,password:body.current_password});
+    if(proof.user?.id!==a.auth_user_id||claim(proof.access_token,"session_id")===claim(bearer,"session_id"))deny();
+    await auth("logout?scope=local",undefined,proof.access_token);
+    await verified(bearer,installation);
+    return reply(200,{verified:true});
+   }
    if(action==="logout"){
     const {d}=await verified(bearer,installation);
     await rest("ly_auth_devices?id=eq."+enc(d.id),{method:"PATCH",body:{revoked:true,remember_device:false}});

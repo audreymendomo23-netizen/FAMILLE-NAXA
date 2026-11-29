@@ -39,10 +39,12 @@ class LocalAccessPinManagerInstrumentedTest {
         assertEquals(LocalAccessPinCode.LOCKED, manager.verify(memberId, "9999").code)
         val recreated = LocalAccessPinManager(ApplicationProvider.getApplicationContext())
         assertEquals(LocalAccessPinCode.LOCKED, recreated.verify(memberId, "1357").code)
+        assertFalse(recreated.canUseBiometric(memberId))
         assertTrue(recreated.resetAfterValidatedLogin(memberId))
         assertFalse(recreated.isConfigured(memberId))
         assertEquals(LocalAccessPinCode.SUCCESS, recreated.enroll(memberId, "8642").code)
         assertEquals(LocalAccessPinCode.SUCCESS, recreated.verify(memberId, "8642").code)
+        assertTrue(recreated.canUseBiometric(memberId))
     }
 
     @Test fun invalidPinCannotBeEnrolled() {
