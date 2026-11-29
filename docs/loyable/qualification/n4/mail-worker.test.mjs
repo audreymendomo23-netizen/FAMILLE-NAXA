@@ -17,6 +17,16 @@ test("official email includes warning, safe civil name and logo, no fake PDF",()
  assert.throws(()=>composeLoyableMail(receipt,{logoPng}),/ARCHIVED_PDF_REQUIRED/);
  for(const locale of ["fr","en","ff-CM"]){const m=composeLoyableMail({...receipt,locale},{logoPng,receiptPdf:pdf.bytes,receiptFilename:pdf.filename});assert.equal(m.attachments[1].filename,pdf.filename);assert.equal(m.attachments[1].contentType,"application/pdf");assert.match(m.text,/L’équipe NAXA/)}
 });
+test("all three explicit salutations and empty fallback use only tenant recipient",()=>{
+ for(const [civilite,label] of [["m","M. "],["mme","Mme "],["mlle","Mlle "],["",""]]){
+  const job={...due,civilite,contact_name:"Urgence",contact_phone:"699000002"};
+  for(const kind of ["due","receipt"]){
+   const m=composeLoyableMail({...job,kind,receipt:receipt.receipt},{logoPng,receiptPdf:pdf.bytes,receiptFilename:pdf.filename});
+   assert.ok(m.text.startsWith("Bonjour "+label+job.name+","));
+   assert.equal(m.to,due.email);assert.ok(!m.text.includes("699000002")&&!m.text.includes("Urgence"));
+  }
+ }
+});
 test("accepted receipt includes official PDF and records provider ID after dispatch",async()=>{
  const f=fixture({job:receipt});assert.equal(await processMailJob(id,f.opts),"accepted");
  assert.equal(f.sent.length,1);assert.deepEqual(f.sent[0].attachments[1].bytes,pdf.bytes);
