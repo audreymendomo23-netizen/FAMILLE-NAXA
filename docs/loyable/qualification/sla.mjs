@@ -1,6 +1,6 @@
-// Proposed SLA only. Africa/Douala fixed UTC+1 for the current policy.
+// Owner-approved SLA target; operational activation pending. Africa/Douala fixed UTC+1 for the current policy.
 // Calendar dates and intervals must be supplied by trusted support configuration.
-export const proposal=Object.freeze({status:'pending_owner_approval',timezone:'Africa/Douala',firstResponseMinutes:{P1:60,P2:240}});
+export const proposal=Object.freeze({status:'owner_approved',timezone:'Africa/Douala',firstResponseMinutes:{P1:60,P2:240}});
 const minute=60000, day=86400000, offset=3600000;
 export function businessMinutes(start,end,{holidays=[],pauses=[]}={}){
   const a=Date.parse(start),b=Date.parse(end);
