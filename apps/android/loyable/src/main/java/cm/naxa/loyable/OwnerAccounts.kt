@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 private val accountCopy=mapOf(
- "fr" to listOf("Gestion des comptes","Nom du collaborateur","Gestionnaire","Concierge","Sites autorisés","Créer le compte","Demandes de récupération","Afficher les demandes","Contrôle d’identité effectué (10 caractères minimum)","Réinitialiser le compte","Identifiant et mot de passe temporaire","Remettre ces informations uniquement à la personne vérifiée. Elles ne seront plus affichées.","Masquer définitivement","Aucune demande","Impossible de traiter la demande."),
+ "fr" to listOf("Gestion des comptes","Nom du collaborateur","Responsable","Concierge","Sites autorisés","Créer le compte","Demandes de récupération","Afficher les demandes","Contrôle d’identité effectué (10 caractères minimum)","Réinitialiser le compte","Identifiant et mot de passe temporaire","Remettre ces informations uniquement à la personne vérifiée. Elles ne seront plus affichées.","Masquer définitivement","Aucune demande","Impossible de traiter la demande."),
  "en" to listOf("Account management","Staff member name","Manager","Caretaker","Authorized sites","Create account","Recovery requests","Show requests","Identity check performed (at least 10 characters)","Reset account","ID and temporary password","Hand these details only to the verified person. They will not be shown again.","Hide permanently","No requests","Unable to complete the request."),
  "ff-CM" to listOf("Toppitagol konte","Innde gollotooɗo","Hooreejo","Reenooɗo","Nokkuuji yamiraaɗi","Sos konte","Ɗaɓɓitanɗe heɓtugol","Hollu ɗaɓɓitanɗe","Ƴeewtagol innol (binndi sappo walla ɓuri)","Waylu konte","Innol e finnde arande","Hokku ɗum neɗɗo ƴeewtaaɗo tan. Hollitataake.","Suuɗu haa abada","Alaa ɗaɓɓitannde","Gollal ngal waawaa timmude.")
 )
@@ -20,6 +20,7 @@ private val accountCopy=mapOf(
  val t=accountCopy.getValue(locale)
  val scope=rememberCoroutineScope()
  val window=(LocalContext.current as? android.app.Activity)?.window
+ var architecture by remember{mutableStateOf<org.json.JSONObject?>(null)}
  var name by remember{mutableStateOf("")};var role by remember{mutableStateOf("manager")}
  var sites by remember{mutableStateOf<Set<String>>(emptySet())}
  var rows by remember{mutableStateOf<List<NativeRecovery>?>(null)}
@@ -43,6 +44,7 @@ private val accountCopy=mapOf(
  }else{
   OutlinedTextField(name,{name=it.take(120)},label={Text(t[1])},enabled=!busy,modifier=Modifier.fillMaxWidth())
   Row(verticalAlignment=Alignment.CenterVertically){RadioButton(selected=role=="manager",onClick={role="manager"},enabled=!busy);Text(t[2]);RadioButton(selected=role=="concierge",onClick={role="concierge"},enabled=!busy);Text(t[3])}
+  if(architecture?.optBoolean("premium_entitled")==true&&architecture?.optBoolean("multi_associate")==true)Row(verticalAlignment=Alignment.CenterVertically){RadioButton(selected=role=="associate",onClick={role="associate"},enabled=!busy);Text(if(locale=="en")"Associate" else if(locale=="ff-CM")"Renndiiɗo" else "Associé")}
   Text(t[4]);session.sites.forEach{s->Row(verticalAlignment=Alignment.CenterVertically){Checkbox(s.id in sites,{checked->sites=if(checked)sites+s.id else sites-s.id},enabled=!busy);Text(s.name)}}
   Button(enabled=!busy&&name.trim().isNotEmpty()&&sites.isNotEmpty(),onClick={val n=name.trim();val r=role;val ids=sites.toList();run{credential=withContext(Dispatchers.IO){api.provisionMember(session,n,r,ids)};name="";sites=emptySet()}}){Text(t[5])}
   Spacer(Modifier.height(12.dp));Text(t[6],style=MaterialTheme.typography.titleMedium)
@@ -54,5 +56,6 @@ private val accountCopy=mapOf(
    Button(enabled=!busy&&note.trim().length>=10,onClick={val verified=note.trim();run{credential=withContext(Dispatchers.IO){api.completeRecovery(session,r,verified)};rows=null;target=null;note=""}}){Text(t[9])}
   }
  }
+ if(credential==null)ArchitecturePanel(api,session,locale){cfg->architecture=cfg;if(role=="associate"&&!cfg.optBoolean("multi_associate"))role="manager"}
  if(message.isNotBlank())Text(message,color=MaterialTheme.colorScheme.error)
 }
