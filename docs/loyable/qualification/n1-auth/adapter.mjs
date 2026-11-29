@@ -1,4 +1,5 @@
 // Adapted from NAXA SERVICES Auth API and ZIPPLE server-only adapter. No donor tables accessed.
+import {handleBillingAction,billingActions} from "../n2/billing-handler.mjs";
 const enc=encodeURIComponent, deny=()=>{throw Error("DENIED")};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const validRefresh=x=>typeof x==="string"&&x.length>0&&x.length<=3000&&!/\s/.test(x);
@@ -37,6 +38,10 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
   const installation=body.device.installation_id,action=body.action,id=String(body.identifier??"").trim().toUpperCase(),bearer=(req.headers.get("authorization")??"").replace(/^Bearer /i,"");
   let stage="dispatch";
   try{
+   if(billingActions.includes(action)){
+    const {a}=await verified(bearer,installation);
+    return handleBillingAction({action,body,account:a,rpc,rest,reply,deny});
+   }
    if(["get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery"].includes(action)){
     const {a}=await verified(bearer,installation);if(a.password_change_required||a.reset_pending)deny();
     const locale=String(body.locale??a.locale);if(!["fr","en","ff-CM"].includes(locale))deny();

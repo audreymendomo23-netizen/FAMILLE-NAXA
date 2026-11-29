@@ -45,6 +45,18 @@ const queue=await (await req("list_recovery_requests",{},ls.access_token,legalDe
 const reset=await req("complete_recovery",{request_id:queue.requests[0].id,identity_check_note:"Fixture identity verified"},ls.access_token,legalDevice);assert.equal(reset.status,200);const resetAccess=await reset.json();assert.equal((await req("refresh",{refresh_token:ms.refresh_token},"",managerDevice)).status,401);
 assert.equal((await req("login",{identifier:memberAccess.login_id,password:memberAccess.temporary_password},"",managerDevice)).status,401);
 const recovered=await req("login",{identifier:memberAccess.login_id,password:resetAccess.temporary_password},"",managerDevice);assert.equal(recovered.status,200);assert.equal((await recovered.json()).require_password_change,true);
+// N2 uses a real server-side organization projection; no self-declared client amount or quantity.
+await call("/rest/v1/ly_bill_subscription",{org_id:org,room_count:3,paid_rooms:0});
+const stat=await req("billing_status",{},ls.access_token,legalDevice);assert.equal(stat.status,200);const bs=await stat.json();assert.equal(bs.monthly_amount,3000);assert.equal(bs.active,false);
+assert.equal((await req("billing_status",{organization_id:crypto.randomUUID()},ls.access_token,legalDevice)).status,401);
+assert.equal((await req("billing_status",{},ls.access_token,otherDevice)).status,401);
+assert.equal((await req("billing_create_intent",{request_id:crypto.randomUUID(),cadence:"monthly",channel:"mtn_momo",amount:1},ls.access_token,legalDevice)).status,401);
+const reqId=crypto.randomUUID();const bi=await req("billing_create_intent",{request_id:reqId,cadence:"monthly",channel:"mtn_momo"},ls.access_token,legalDevice);assert.equal(bi.status,200);const intent=(await bi.json()).intent;assert.equal(intent.amount,3000);assert.equal(intent.status,"pending");
+const br=await req("billing_create_intent",{request_id:reqId,cadence:"monthly",channel:"mtn_momo"},ls.access_token,legalDevice);assert.equal((await br.json()).intent.id,intent.id);
+assert.equal((await (await req("billing_status",{},ls.access_token,legalDevice)).json()).active,false);
+assert.equal((await req("billing_referral_code",{},ls.access_token,legalDevice)).status,200);
+assert.equal((await req("billing_confirm",{intent_id:intent.id},ls.access_token,legalDevice)).status,400);
+console.log("LOYABLE_N2_REAL_AUTH_PASS: JWT scoped quote, server amount, pending denies access, replay and client confirmation denied");
 console.log("LOYABLE_REAL_LOCAL_ONBOARDING_PASS: versioned legal gate, discovery, provisioning, escalation denial, internal recovery, revoked device");
 console.log("LOYABLE_REAL_LOCAL_AUTH_PASS: internal alias, foreign app, wrong password, real signed token, device rotation, replay denial, recovery indistinguishable, private tables and logout");
 

@@ -7,7 +7,7 @@ const clear=h=>{for(const name of Object.values(names))set(h,name,"",0)};
 const reply=(status,body,h=new Headers())=>{h.set("Content-Type","application/json");h.set("Cache-Control","no-store");return new Response(JSON.stringify(body),{status,headers:h})};
 export async function handleBrowserSession(req,{endpoint,publicKey,fetcher=fetch}){
  const url=new URL(req.url);const action=url.pathname.split("/").pop();
- if(req.method!=="POST"||req.headers.get("origin")!==url.origin||req.headers.get("sec-fetch-site")==="cross-site"||!["login","refresh","logout","request_recovery","change_password","get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery"].includes(action))return reply(403,{message:"Requête refusée."});
+ if(req.method!=="POST"||req.headers.get("origin")!==url.origin||req.headers.get("sec-fetch-site")==="cross-site"||!["login","refresh","logout","request_recovery","change_password","get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery","billing_status","billing_create_intent","billing_referral_code","billing_attach_referral""].includes(action))return reply(403,{message:"Requête refusée."});
  let body;try{const raw=await req.text();if(raw.length>8192)throw Error();body=JSON.parse(raw);if(body.app_code!=="loyable"||body.action!==action)throw Error()}catch{return reply(400,{message:"Requête refusée."})}
  let api;try{api=new URL(endpoint);if(api.protocol!=="https:"||api.username||api.password||api.search||api.hash||!publicKey)throw Error()}catch{return reply(503,{message:"Service indisponible."})}
  const c=cookies(req),headers=new Headers(),isLogin=action==="login",remember=isLogin?body.remember_device===true:c.get(names.remember)==="yes";
@@ -16,9 +16,11 @@ export async function handleBrowserSession(req,{endpoint,publicKey,fetcher=fetch
  if(isLogin||action==="request_recovery"){input.identifier=String(body.identifier??"");if(isLogin)input.password=String(body.password??"");else input.request_note=String(body.request_note??"").slice(0,500)}
  if(action==="refresh"){if(!remember||!c.get(names.refresh))return reply(401,{message:"Session expirée."});input.refresh_token=c.get(names.refresh)}
  if(action==="change_password"){input.current_password=String(body.current_password??"");input.new_password=String(body.new_password??"");input.refresh_token=c.get(names.refresh)??""}
- const scoped=["change_password","logout","get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery"].includes(action);if(action==="get_legal_documents"||action==="accept_legal_document")input.locale=body.locale;if(action==="accept_legal_document"){input.kind=body.kind;input.version=body.version;input.accepted=body.accepted===true}if(action==="complete_onboarding_step")input.step=body.step;
+ const scoped=["change_password","logout","get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery","billing_status","billing_create_intent","billing_referral_code","billing_attach_referral""].includes(action);if(action==="get_legal_documents"||action==="accept_legal_document")input.locale=body.locale;if(action==="accept_legal_document"){input.kind=body.kind;input.version=body.version;input.accepted=body.accepted===true}if(action==="complete_onboarding_step")input.step=body.step;
  if(action==="provision_member"){input.role_code=body.role_code;input.organization_id=body.organization_id;input.display_name=body.display_name;input.site_ids=body.site_ids}
  if(action==="complete_recovery"){input.request_id=body.request_id;input.identity_check_note=body.identity_check_note}
+ if(action==="billing_create_intent"){input.request_id=body.request_id;input.cadence=body.cadence;input.channel=body.channel}
+ if(action==="billing_attach_referral")input.code=body.code;
  const bearer=scoped?c.get(names.access):undefined;
  if(scoped&&!bearer){if(action==="logout")clear(headers);return reply(401,{message:"Session expirée."},headers)}
  try{
@@ -32,6 +34,18 @@ export async function handleBrowserSession(req,{endpoint,publicKey,fetcher=fetch
   if(action==="complete_onboarding_step")return reply(j.completed===true&&j.step===input.step?200:503,{completed:j.completed===true,step:j.step});
   if(action==="list_recovery_requests"){if(!Array.isArray(j.requests)||j.requests.some(r=>!uuid.test(r.id??"")||typeof r.login_id!=="string"||!/^LY-[A-Z0-9]{4,12}$/.test(r.login_id)||typeof r.display_name!=="string"||typeof r.created_at!=="string"))throw Error("invalid recovery list");return reply(200,{requests:j.requests.map(r=>({id:r.id,login_id:r.login_id,display_name:r.display_name,created_at:r.created_at}))})}
   if(action==="provision_member"||action==="complete_recovery"){if(j.require_password_change!==true||typeof j.temporary_password!=="string"||j.temporary_password.length<10||j.temporary_password.length>256||action==="provision_member"&&!/^LY-[A-Z0-9]{4,12}$/.test(j.login_id??""))throw Error("invalid credential");return reply(200,{temporary_password:j.temporary_password,require_password_change:true,...(action==="provision_member"?{login_id:j.login_id}:{})})}
+  if(action==="billing_status"){
+   if(typeof j.configured!=="boolean"||typeof j.active!=="boolean")throw Error("invalid billing");
+   if(!j.configured)return reply(200,{configured:false,active:false});
+   if(!Number.isSafeInteger(j.rooms)||j.rooms<0||j.monthly_amount!==j.rooms*1000||!Array.isArray(j.history)||!j.referrals||!Array.isArray(j.referrals.rewards)||!Array.isArray(j.reminders))throw Error("invalid billing");
+   return reply(200,{configured:true,active:j.active,rooms:j.rooms,paid_rooms:j.paid_rooms,monthly_amount:j.monthly_amount,annual_amount:j.annual_amount,valid_until:j.valid_until,cadence:j.cadence,suspended:j.suspended,history:j.history.map(x=>({starts_at:x.starts_at,ends_at:x.ends_at,rooms:x.rooms,amount:x.amount})),referrals:{attached:j.referrals.attached,qualified:j.referrals.qualified,progress:j.referrals.progress,rewards:j.referrals.rewards.map(x=>({wave:x.wave,state:x.state,earned_at:x.earned_at,applied_at:x.applied_at}))},reminders:j.reminders.map(x=>({deadline:x.deadline,rooms:x.rooms,amount:x.amount,state:x.state}))});
+  }
+  if(action==="billing_create_intent"){
+   const i=j.intent;if(!i||!uuid.test(i.id??"")||!Number.isSafeInteger(i.rooms)||i.rooms<1||i.unit_price!==1000||!["monthly","annual"].includes(i.cadence)||i.amount!==i.rooms*1000*(i.cadence==="annual"?10:1)||!["mtn_momo","orange_money"].includes(i.channel)||!["pending","confirmed","cancelled","refunded"].includes(i.status))throw Error("invalid intent");
+   return reply(200,{intent:{id:i.id,rooms:i.rooms,unit_price:i.unit_price,cadence:i.cadence,amount:i.amount,channel:i.channel,status:i.status}});
+  }
+  if(action==="billing_referral_code"){if(typeof j.active!=="boolean"||j.active&&!/^LYR-[A-F0-9]{24}$/.test(j.code??""))throw Error("invalid referral");return reply(200,{active:j.active,code:j.active?j.code:null})}
+  if(action==="billing_attach_referral")return reply(j.attached===true?200:409,{attached:j.attached===true});
   const a=j.account;
   if(j.app_code!=="loyable"||typeof j.access_token!=="string"||j.access_token.length<20||j.access_token.length>3000||typeof j.refresh_token!=="string"||j.refresh_token.length===0||j.refresh_token.length>3000||/\s/.test(j.refresh_token)||!Number.isSafeInteger(j.expires_in)||j.expires_in<1||j.expires_in>86400||typeof j.device_id!=="string"||typeof j.require_password_change!=="boolean"||!a||!["owner","manager","concierge","tenant","publisher","support"].includes(a.role_code)||typeof a.member_id!=="string"||typeof a.organization_id!=="string"||!Array.isArray(a.active_site_ids)||!a.active_site_ids.every(x=>typeof x==="string"))throw Error("invalid response");
   // A non-remembered browser session cannot be restored by the refresh route.

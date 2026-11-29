@@ -4,6 +4,8 @@ on:
     branches: [work/loyable-capitalisation-20261129]
     paths:
       - 'docs/loyable/qualification/n1-auth/**'
+      - 'docs/loyable/qualification/n2/**'
+      - 'apps/web/loyable/**'
       - '.github/workflows/loyable-n1-auth.yml'
 permissions:
   contents: read
@@ -47,6 +49,7 @@ jobs:
           set +a
           case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1;; esac
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n1-auth/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n2/schema.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
           LOYABLE_REAL_BROWSER=1 LOYABLE_TEST_TLS_KEY="$RUNNER_TEMP/loyable-ci.key" LOYABLE_TEST_TLS_CERT="$RUNNER_TEMP/loyable-ci.crt" node docs/loyable/qualification/n1-auth/local-test.mjs
