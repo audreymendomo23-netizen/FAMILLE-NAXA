@@ -12,6 +12,7 @@ create table public.ly_property_deposit(id uuid primary key,org_id uuid not null
 create table public.ly_property_deposit_receipt(id uuid primary key references public.ly_property_deposit(id),org_id uuid not null,tenant_id uuid not null references public.ly_auth_accounts(id),lookup_id uuid not null unique default gen_random_uuid(),snapshot jsonb not null,issued_at timestamptz not null default now());
 create table public.ly_property_event(org_id uuid not null,actor uuid not null,device uuid not null,event_id uuid not null,operation text not null,input jsonb not null,result jsonb not null,created_at timestamptz not null default now(),primary key(org_id,actor,device,event_id));
 do $ly$declare t text;begin foreach t in array array['ly_property_unit','ly_property_lease','ly_property_due','ly_property_payment','ly_property_receipt','ly_property_quittance','ly_property_charge','ly_property_deposit','ly_property_deposit_receipt','ly_property_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$ly$;
+grant update(label) on public.ly_property_unit to service_role;
 create function public.ly_property_workspace(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $ly$
 declare eid uuid; old public.ly_property_event%rowtype; u public.ly_property_unit%rowtype; l public.ly_property_lease%rowtype; d public.ly_property_due%rowtype; m public.ly_auth_tenant_memberships%rowtype; revision bigint; prior_count integer; total bigint; rent bigint; vdate date; enddate date; site uuid; label text; result jsonb; amt bigint; channel text; ref text; receipt jsonb; previous_balance bigint; due_balance bigint; daynum integer; month_start date; month_end date; generated integer:=0; candidate date; vkind text; vnote text; vquote uuid;
 begin
@@ -44,6 +45,13 @@ begin
   insert into public.ly_property_unit values(eid,p_org,site,label);
   select count(*) into total from public.ly_property_unit where org_id=p_org;
   if not public.ly_bill_observe_quantity(p_org,p_actor,total::integer,revision) then raise exception 'quantity projection failed';end if;
+ elsif p_operation='rename_unit' then
+  select * into u from public.ly_property_unit where id=(p_input->>'unit_id')::uuid and org_id=p_org;
+  if not found then return null;end if;
+  label:=trim(p_input->>'label');
+  if label is null or length(label) not between 1 and 120 then return null;end if;
+  if exists(select 1 from public.ly_property_unit pu where pu.org_id=p_org and pu.site_id=u.site_id and pu.label=trim(p_input->>'label') and pu.id<>u.id) then return jsonb_build_object('ok',false,'error','duplicate_unit_label');end if;
+  update public.ly_property_unit set label=trim(p_input->>'label') where id=u.id and org_id=p_org;
  elsif p_operation='create_lease' then
   select * into u from public.ly_property_unit where id=(p_input->>'unit_id')::uuid and org_id=p_org;
   if not found then return null;end if;

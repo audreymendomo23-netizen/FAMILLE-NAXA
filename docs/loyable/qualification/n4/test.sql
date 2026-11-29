@@ -83,6 +83,14 @@ begin
  if has_table_privilege('authenticated','public.ly_property_deposit','SELECT') or has_table_privilege('authenticated','public.ly_property_charge','SELECT') then raise exception 'new acl';end if;
  if has_table_privilege('service_role','public.ly_property_receipt','UPDATE') or has_table_privilege('authenticated','public.ly_property_receipt','SELECT') then raise exception 'archive immutability/acl';end if;
  if has_table_privilege('authenticated','public.ly_property_payment','SELECT') or has_function_privilege('anon','public.ly_property_workspace(uuid,uuid,uuid,text,jsonb)','EXECUTE') then raise exception 'direct acl';end if;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'unit_id',unit,'label','Studio A rénové');
+ r:=public.ly_property_workspace(a,o,dev,'rename_unit',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'rename_unit',inp) is distinct from r then raise exception 'rename/replay';end if;
+ if public.ly_property_workspace(a,o,dev,'rename_unit',inp||'{"label":"Collision"}')->>'error' is distinct from 'event_conflict' then raise exception 'rename collision';end if;
+ if public.ly_property_workspace(a,o,dev,'rename_unit',inp||jsonb_build_object('event_id',gen_random_uuid(),'unit_id',gen_random_uuid())) is not null then raise exception 'foreign unit rename';end if;
+ if public.ly_property_workspace(a,o,dev,'rename_unit',inp||jsonb_build_object('event_id',gen_random_uuid(),'label',' ')) is not null then raise exception 'empty rename';end if;
+ if (select label from public.ly_property_unit where id=unit) is distinct from 'Studio A rénové' or (select room_count from public.ly_bill_subscription where org_id=o)<>1 or public.ly_property_receipt_read(a,o,dev,lookup) is distinct from arch or public.ly_property_receipt_read(a,o,dev,dep_lookup) is distinct from dep_arch then raise exception 'rename projection or archive integrity';end if;
+ if has_column_privilege('authenticated','public.ly_property_unit','label','UPDATE') or has_column_privilege('service_role','public.ly_property_unit','site_id','UPDATE') then raise exception 'rename grants';end if;
  update public.ly_auth_devices set revoked=true where id=dev;if public.ly_property_workspace(a,o,dev,'list','{}') is not null then raise exception 'revocation';end if;
  update public.ly_auth_devices set revoked=false where id=dev;update public.ly_bill_subscription set valid_until=null where org_id=o;
  if public.ly_property_workspace(a,o,dev,'list','{}') is not null then raise exception 'subscription';end if;
