@@ -87,6 +87,24 @@ const list=async(token,dev,action="tenant_memberships")=>{const r=await req(acti
 const first=(await list(personal.access_token,td))[0];assert.equal(first.state,"pending");
 assert.equal((await req("tenant_membership_accept",{membership_id:first.id},ls.access_token,legalDevice)).status,401);
 assert.equal((await req("tenant_membership_accept",{membership_id:first.id},personal.access_token,td)).status,200);
+const bucket="loyable-private-staging";
+await call("/storage/v1/bucket",{id:bucket,name:bucket,public:false,file_size_limit:2097152,allowed_mime_types:["application/pdf","image/jpeg","image/png"]});
+const attachmentId=crypto.randomUUID(),attachmentBody={membership_id:first.id,attachment_id:attachmentId},pdf=Buffer.from("%PDF-1.4\nsynthetic private qualification\n%%EOF"),putBody={...attachmentBody,mime:"application/pdf",content:pdf.toString("base64")};
+const privatePut=await req("private_attachment_put",putBody,personal.access_token,td);assert.equal(privatePut.status,200);assert.equal((await privatePut.json()).stored,true);
+assert.equal((await req("private_attachment_put",putBody,personal.access_token,td)).status,200);
+assert.equal((await req("private_attachment_put",{...putBody,content:Buffer.from("%PDF-1.4 changed").toString("base64")},personal.access_token,td)).status,409);
+assert.equal((await req("private_attachment_put",{...putBody,attachment_id:crypto.randomUUID(),content:"bm90IGEgcGRm"},personal.access_token,td)).status,401);
+const privateGet=await req("private_attachment_get",attachmentBody,personal.access_token,td);assert.equal(privateGet.status,200);assert.equal((await privateGet.json()).content,pdf.toString("base64"));
+assert.equal((await req("private_attachment_get",attachmentBody,ls.access_token,legalDevice)).status,401);
+assert.equal((await req("private_attachment_get",attachmentBody,personal.access_token,otherDevice)).status,401);
+assert.equal((await req("private_attachment_get",{...attachmentBody,membership_id:crypto.randomUUID()},personal.access_token,td)).status,401);
+const path=personal.account.organization_id+"/"+personal.account.member_id+"/"+first.id+"/"+attachmentId;
+const publicRead=await fetch(url+"/storage/v1/object/public/"+bucket+"/"+path);assert.ok(!publicRead.ok);
+const directRead=await fetch(url+"/storage/v1/object/authenticated/"+bucket+"/"+path,{headers:{apikey:anon,Authorization:"Bearer "+personal.access_token}});assert.ok(!directRead.ok);
+assert.equal((await req("private_attachment_delete",attachmentBody,personal.access_token,td)).status,200);
+assert.equal((await req("private_attachment_get",attachmentBody,personal.access_token,td)).status,404);
+console.log("LOYABLE_N3_PRIVATE_STORAGE_PASS: actual private bytes, identical replay, conflicting replay refused, MIME validation, cross-role/device/membership denial, no public/direct read, deletion");
+
 const secondOrg=ownerSession.account.organization_id,secondId=ownerSession.account.member_id,secondSite=crypto.randomUUID(),secondDevice=crypto.randomUUID();
 await call("/rest/v1/ly_auth_accounts?id=eq."+secondId,{password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]},key,"PATCH");
 await call("/rest/v1/ly_auth_sites",{id:secondSite,org_id:secondOrg,name:"Second site"});

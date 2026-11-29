@@ -29,3 +29,5 @@ N3 brouillons privés : sauvegarde et réouverture de texte et pièce PDF/image 
 Recettes N3 additionnelles : brouillon Chromium hors ligne, restauration, vérification du ciphertext et clé non exportable, retrait de pièce et suppression ; instrumentation Android stockage chiffré, autre membre, rôle interdit, type invalide, réouverture et suppression. Reprise Web sur événement online ; Android une tentative différée en écran actif, sans travail de fond permanent.
 
 Contrôle natif : chaque parcours indépendant utilise une installation de fixture distincte ; limite serveur cinq connexions/15 minutes conservée ; message d'échec diagnostic HTTP sans identifiant ni secret.
+
+N3 stockage serveur privé : contrat staging locataire lié au rattachement actif, upload immuable, lecture et suppression, refus des accès directs/publics et des rôles tiers, vérification des octets réels dans Supabase local. Pas de transmission métier ni partage avec bailleur avant les modules logement/maintenance. Reprise auto Web sans clic, Android retry périodique en écran actif. 

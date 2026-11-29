@@ -1,6 +1,7 @@
 // Adapted from NAXA SERVICES Auth API and ZIPPLE server-only adapter. No donor tables accessed.
 import {handleBillingAction,billingActions} from "../n2/billing-handler.mjs";
 import {parseSubscriptionCredit} from "../n2/subscription-credit.mjs";
+import {privateAttachment,privateActions} from "../n3/private-storage.mjs";
 const enc=encodeURIComponent, deny=()=>{throw Error("DENIED")};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const validRefresh=x=>typeof x==="string"&&x.length>0&&x.length<=3000&&!/\s/.test(x);
@@ -38,7 +39,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
  }
  return async req=>{
   if(req.method!=="POST")return reply(405,{message:"Requête refusée."});
-  let body;try{const raw=await req.text();if(raw.length>8192)deny();body=JSON.parse(raw);if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
+  let body;try{const raw=await req.text();if(raw.length>3*1024*1024)deny();body=JSON.parse(raw);if(raw.length>8192&&body.action!=="private_attachment_put")deny();if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
   const installation=body.device.installation_id,action=body.action,id=String(body.identifier??"").trim().toUpperCase(),bearer=(req.headers.get("authorization")??"").replace(/^Bearer /i,"");
   let stage="dispatch";
   try{
@@ -79,6 +80,14 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      if(!await rpc("ly_auth_bootstrap_owner",{p_actor:a.id,p_org:org,p_org_name:orgName,p_id:id,p_auth_id:user.id,p_login:login,p_alias:alias,p_name:name,p_note:note}))deny();
      return reply(200,{login_id:login,temporary_password:password,require_password_change:true});
     }catch{await call("/auth/v1/admin/users/"+enc(user.id),{method:"DELETE"}).catch(()=>{});deny()}
+   }
+   if(privateActions.includes(action)){
+    const {a,d}=await verified(bearer,installation);
+    if(a.role_code!=="tenant"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))||!uuid.test(body.membership_id??"")||!uuid.test(body.attachment_id??"")||body.organization_id!==undefined||body.member_id!==undefined)deny();
+    const membership=await one("ly_auth_tenant_memberships?id=eq."+enc(body.membership_id)+"&tenant_id=eq."+enc(a.id)+"&state=eq.active");
+    await one("ly_auth_sites?id=eq."+enc(membership.site_id)+"&org_id=eq."+enc(membership.landlord_org_id)+"&active=eq.true");
+    await one("ly_auth_orgs?id=eq."+enc(membership.landlord_org_id)+"&active=eq.true");
+    return await privateAttachment({action,body,account:a,membership,base,serviceKey,fetcher,reply,deny});
    }
    if(action==="sync_reminder_read"){
     const {a,d}=await verified(bearer,installation);
