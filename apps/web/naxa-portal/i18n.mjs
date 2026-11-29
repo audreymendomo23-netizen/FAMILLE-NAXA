@@ -1,5 +1,7 @@
 import {detailEn,preparationEn} from './product-content.mjs';
 export const en = {...detailEn,...preparationEn,
+"Demande commerciale":"Business enquiry",
+
 
   "Trouver mes solutions": "Find my solutions",
   "Découvrez les solutions adaptées à votre activité et à vos besoins.": "Discover solutions suited to your business and needs.",
@@ -18,7 +20,7 @@ export const en = {...detailEn,...preparationEn,
   "Bien choisir sa solution": "Choose the right solution",
   "Explorez nos solutions par métier ou utilisez notre aide au choix.": "Browse solutions by industry or use our solution finder.",
   "Où télécharger une application NAXA ?": "Where can I download a NAXA application?",
-  "Rendez-vous sur notre page Applications et utilisez les liens officiels qui y sont proposés.": "Visit our Applications page and use the official links provided there.",
+  "Rendez-vous sur notre page Applications pour trouver les liens de téléchargement officiels.": "Visit our Applications page to find official download links.",
   "Service client NAXA": "NAXA customer service",
   "Une question sur nos solutions ? Écrivez à notre service client.": "Have a question about our solutions? Email our customer service team.",
   "Pour les utilisateurs de NAXA Santé et Pharmacie :": "For NAXA Health and Pharmacy users:",
