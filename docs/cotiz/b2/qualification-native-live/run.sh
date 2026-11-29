@@ -46,6 +46,8 @@ done
 psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
 do $assert$ begin
  if (select count(*) from public.cz_b2_declarations where obligation_id='90000000-0000-4000-8000-000000000003' and amount_xaf=200 and state='confirmed' and actor<>verifier)<>1 then raise exception 'native declaration missing';end if;
+ if (select count(*) from public.cz_b2_declarations where obligation_id='90000000-0000-4000-8000-000000000003' and contest_at is not null and contest_resolved_at is not null and contest_resolved_by<>actor and state='confirmed')<>1 then raise exception 'native dispute history missing';end if;
+ if (select count(*) from public.cz_b2_turns where id='90000000-0000-4000-8000-000000000004' and deferral_state='approved' and deferral_requested_by<>deferral_reviewed_by and state='designated')<>1 then raise exception 'native deferral missing';end if;
  if (select count(*) from public.cz_b2_ledger where cycle_id='90000000-0000-4000-8000-000000000002' and amount_xaf=200 and kind='confirmation')<>1 then raise exception 'native ledger missing';end if;
  if (select count(*) from public.cz_b2_reconciliation where state='matched' and observed_xaf=200)<>1 then raise exception 'native reconciliation missing';end if;
  if exists(select 1 from public.cz_b1_devices where revoked_at is null) then raise exception 'sessions remain active';end if;
@@ -53,3 +55,4 @@ do $assert$ begin
 end $assert$;
 SQL
 echo COTIZ_B2_NATIVE_REAL_UI_DECLARATION_AND_RECONCILIATION_PASS
+echo COTIZ_B2_NATIVE_DISPUTE_AND_DEFERRAL_UI_PASS
