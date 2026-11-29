@@ -95,3 +95,5 @@ Natif : précompilation avec reprises bornées uniquement Maven HTTP 429, jamais
 CAP-16 publication explicite relance approuvée dans espace locataire, accusé de lecture, droits et solde frais ; CAP-17 règlement partiel/total distinct du loyer, anti-double référence et journal ; CAP-20 projection débit/crédit interne versionnée, pas SYSCOHADA certifié. Recettes SQL négatives/positives, transport réutilisé.
 
 CAP-16/17/20 : Web et Compose publication/lecture, règlement partiel et solde propriétaire/locataire, projection débit/crédit exportée ; E2E navigateur et natif étendus. Relance globale.
+
+Correction Compose : bouton règlement de charge identifié par tag unique, distinct du texte de la case de confirmation ; assertions activation et solde maintenues. Relance complète.
