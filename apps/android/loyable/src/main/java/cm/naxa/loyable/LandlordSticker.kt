@@ -27,7 +27,7 @@ internal object LandlordSticker{
   canvas.drawBitmap(naxa,null,RectF(827f,1436f,985f,1476f),paint)
   logo.recycle();naxa.recycle()
   if(mode=="owner"&&name!=null){paint.color=Color.rgb(7,84,73);paint.textSize=20f;paint.typeface=Typeface.create("sans-serif",Typeface.BOLD);paint.textAlign=Paint.Align.CENTER
-   var label=name;while(paint.measureText(label)>650f&&label.length>1){val base=label.removeSuffix("…");label=base.dropLast(Character.charCount(base.codePointBefore(base.length))).trimEnd()+"…"}
+   var label:String=name;while(paint.measureText(label)>650f&&label.length>1){val base=label.removeSuffix("…");label=base.dropLast(Character.charCount(base.codePointBefore(base.length))).trimEnd()+"…"}
    canvas.drawText(label,527f,239f-(paint.ascent()+paint.descent())/2,paint)
   }
   val m=QRCodeWriter().encode(link,BarcodeFormat.QR_CODE,436,436,mapOf(com.google.zxing.EncodeHintType.MARGIN to 4,com.google.zxing.EncodeHintType.ERROR_CORRECTION to com.google.zxing.qrcode.decoder.ErrorCorrectionLevel.M))

@@ -21,13 +21,20 @@ private val qrCopy=mapOf("fr" to listOf("QR de mon écosystème locataire","Gén
  val c=code
  var poster by remember(c,mode,stickerName){mutableStateOf<Bitmap?>(null)};var posterFailed by remember(c,mode,stickerName){mutableStateOf(false)}
  LaunchedEffect(c,mode,stickerName){if(c!=null)try{poster=withContext(Dispatchers.IO){LandlordSticker.compose(context,TenantEntry.landlordLink(c),mode,stickerName)}}catch(e:CancellationException){throw e}catch(e:Exception){posterFailed=true}}
- val pngPicker=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")){uri->val img=poster;if(uri!=null&&img!=null)scope.launch{try{withContext(Dispatchers.IO){requireNotNull(context.contentResolver.openOutputStream(uri)).use{LandlordSticker.png(img,it)}}}catch(e:CancellationException){throw e}catch(e:Exception){error=true}}}
- val pdfPicker=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){uri->val img=poster;if(uri!=null&&img!=null)scope.launch{try{withContext(Dispatchers.IO){requireNotNull(context.contentResolver.openOutputStream(uri)).use{LandlordSticker.pdf(img,it)}}}catch(e:CancellationException){throw e}catch(e:Exception){error=true}}}
+ suspend fun verifyCurrent():Boolean{
+  val r=withContext(Dispatchers.IO){api.tenantAction(s,"landlord_qr_status")}
+  val latestCode=if(r.isNull("code"))null else r.getString("code");val latestMode=r.getString("funding_mode");val latestName=if(r.isNull("sticker_name"))null else r.getString("sticker_name")
+  val same=latestCode==code&&latestMode==mode&&latestName==stickerName
+  if(!same){code=latestCode;mode=latestMode;stickerName=latestName;error=true}
+  return same
+ }
+ val pngPicker=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")){uri->val img=poster;if(uri!=null&&img!=null)scope.launch{try{if(verifyCurrent())withContext(Dispatchers.IO){requireNotNull(context.contentResolver.openOutputStream(uri)).use{LandlordSticker.png(img,it)}}}catch(e:CancellationException){throw e}catch(e:Exception){error=true}}}
+ val pdfPicker=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){uri->val img=poster;if(uri!=null&&img!=null)scope.launch{try{if(verifyCurrent())withContext(Dispatchers.IO){requireNotNull(context.contentResolver.openOutputStream(uri)).use{LandlordSticker.pdf(img,it)}}}catch(e:CancellationException){throw e}catch(e:Exception){error=true}}}
  if(c!=null){val link=TenantEntry.landlordLink(c);val bitmap=remember(c){val m=TenantEntry.matrix(link);Bitmap.createBitmap(IntArray(m.width*m.height){i->if(m[i%m.width,i/m.width])android.graphics.Color.BLACK else android.graphics.Color.WHITE},m.width,m.height,Bitmap.Config.ARGB_8888)}
   val approved=poster
   if(approved!=null){Image(approved.asImageBitmap(),t[0],Modifier.fillMaxWidth().aspectRatio(1055f/1491f));Button(onClick={pngPicker.launch("LOYABLE-sticker-bailleur.png")}){Text(if(locale=="en")"Download sticker (PNG)" else if(locale=="ff-CM")"Aawto ɗerewol (PNG)" else "Télécharger le sticker (PNG)")};Button(onClick={pdfPicker.launch("LOYABLE-sticker-bailleur.pdf")}){Text(if(locale=="en")"Download sticker (PDF)" else if(locale=="ff-CM")"Aawto ɗerewol (PDF)" else "Télécharger le sticker (PDF)")}}else{Image(bitmap.asImageBitmap(),t[0],Modifier.size(240.dp));if(posterFailed)Text(if(locale=="en")"Sticker unavailable" else if(locale=="ff-CM")"Ɗerewol heɓotaako" else "Sticker indisponible pour le moment.")};Text(link);Text((if(locale=="en")"Sticker name: " else if(locale=="ff-CM")"Innde: " else "Nom sur le sticker : ")+(stickerName?:"—"));Button(enabled=!busy,onClick={act("landlord_qr_status")}){Text(if(locale=="en")"Refresh" else if(locale=="ff-CM")"Hesɗitin" else "Actualiser")}
   Button(onClick={context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT,link),t[2]))}){Text(t[2])}
-  if(approved!=null)Button(onClick={printQr(context,approved)}){Text(t[9])}
+  if(approved!=null)Button(enabled=!busy,onClick={scope.launch{try{if(verifyCurrent())printQr(context,approved)}catch(e:CancellationException){throw e}catch(e:Exception){error=true}}}){Text(t[9])}
   Button(enabled=!busy,onClick={confirm="landlord_qr_rotate"}){Text(t[3])};Button(enabled=!busy,onClick={confirm="landlord_qr_revoke"}){Text(t[4])}
  }else{Text(t[7]);Button(enabled=!busy,onClick={act("landlord_qr_generate")}){Text(t[1])}}
  if(confirm.isNotEmpty()){Text(t[5]);Button(enabled=!busy,onClick={act(confirm)}){Text(if(confirm.endsWith("rotate"))t[3] else t[4])};TextButton(onClick={confirm=""}){Text(t[6])}}
