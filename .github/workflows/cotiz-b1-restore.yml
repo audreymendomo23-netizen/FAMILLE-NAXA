@@ -31,10 +31,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: PostgreSQL client 17
+      - name: PostgreSQL client 17 depuis l'image du service
+        shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client-17
-          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pg17-bin"
+          cat > "$RUNNER_TEMP/pg17-bin/psql" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          exec docker run --rm -i --network host --user "$(id -u):$(id -g)" -e PGHOST -e PGPORT -e PGUSER -e PGPASSWORD -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE:ro" -v "$RUNNER_TEMP:$RUNNER_TEMP" -w "$PWD" postgres:17 "$(basename "$0")" "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/pg17-bin/psql"
+          cp "$RUNNER_TEMP/pg17-bin/psql" "$RUNNER_TEMP/pg17-bin/pg_dump"
+          cp "$RUNNER_TEMP/pg17-bin/psql" "$RUNNER_TEMP/pg17-bin/pg_restore"
+          echo "$RUNNER_TEMP/pg17-bin" >> "$GITHUB_PATH"
       - name: Backup chiffré, restauration et invariants
         run: bash docs/cotiz/b1/qualification-restore/restore.sh

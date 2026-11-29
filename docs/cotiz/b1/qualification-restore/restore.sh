@@ -5,7 +5,9 @@ umask 077
 test "${GITHUB_ACTIONS:-}" = true
 export PGHOST=127.0.0.1 PGPORT=5432 PGUSER=postgres PGPASSWORD=local_fixture_only
 unset DATABASE_URL PGSERVICE PGSERVICEFILE PGOPTIONS
-test "$(psql -XAt -d postgres -c 'select inet_server_addr()::text')" = 127.0.0.1
+# The local service is published on loopback; inet_server_addr() inside Docker is a container address.
+test "$PGHOST:$PGPORT:$PGUSER" = '127.0.0.1:5432:postgres'
+test "$(psql -XAt -d postgres -c "select current_database()='postgres' and current_user='postgres' and current_setting('server_version_num')::int between 170000 and 179999")" = t
 base=docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1
 tmp=$(mktemp -d "${RUNNER_TEMP:?}/cotiz-restore.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
