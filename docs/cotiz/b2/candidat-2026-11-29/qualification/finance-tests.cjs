@@ -326,3 +326,36 @@
  assert.notEqual((await gateway('b2_turn_remit',q,b2controller)).status,200);assert.notEqual((await gateway('b2_turn_defer_request',q,b2member)).status,200);assert.notEqual((await gateway('b2_turn_ack',q,b2member)).status,200);
  assert.equal((await db.query("select count(*)::int n from public.cz_b1_audit where target=$1 and action='b2_turn_defer_review'",[turn.id])).rows[0].n,2);
  });
+
+ await check('B2_26_DOCUMENTARY_LOAN_TERMS_AND_OVERDUE_INSTALMENTS',async()=>{
+ const g={group_id:b2group},c=bp(),dates=(await db.query("select ((now() at time zone 'Africa/Douala')::date-1)::text past, ((now() at time zone 'Africa/Douala')::date+30)::text future")).rows[0];
+ const terms={loan_conditions:'Synthetic documentary conditions',loan_cost_xaf:15,loan_commission_xaf:5,recovery_terms:'Synthetic documentary recovery only'};
+ const payload={...c,kind:'loan',label:'Fixture documentary terms',amount_xaf:100,due:dates.future,reviewer:b2controllerId,duration_months:2,contract_version:'fixture-v2',...terms};
+ assert.notEqual((await gateway('b2_case_create',{...payload,loan_cost_xaf:-1},b2member)).status,200);
+ assert.notEqual((await gateway('b2_case_create',{...payload,kind:'goal'},b2member)).status,200);
+ const d=await ok('b2_case_create',payload,b2member);
+ const past=await ok('b2_schedule_add',{...c,id:d.id,due:dates.past,amount_xaf:100},b2member);
+ await ok('b2_case_submit',{...c,id:d.id},b2member);await ok('b2_case_review',{...c,id:d.id,state:'recorded'},b2controller);
+ let sn=await ok('b2_snapshot',g,b2member),row=sn.cases.find(x=>x.id===d.id),inst=sn.case_schedule.find(x=>x.id===past.id);
+ assert.equal(row.financial_activity_enabled,false);assert.equal(row.contract_version,'fixture-v2');assert.equal(row.loan_conditions,terms.loan_conditions);assert.equal(Number(row.loan_cost_xaf),15);assert.equal(Number(row.loan_commission_xaf),5);assert.equal(row.recovery_terms,terms.recovery_terms);assert.equal(inst.overdue,true);assert.equal(Number(inst.remaining_xaf),100);
+ assert(!(await ok('b2_snapshot',g,uiToken)).cases.some(x=>x.id===d.id));
+ const e=await ok('b2_schedule_declare',{...c,id:past.id,amount_xaf:40},b2member);await ok('b2_schedule_review',{...c,id:e.id,state:'confirmed'},b2controller);
+ inst=(await ok('b2_snapshot',g,b2member)).case_schedule.find(x=>x.id===past.id);assert.equal(inst.overdue,true);assert.equal(Number(inst.remaining_xaf),60);
+ const f=await ok('b2_schedule_declare',{...c,id:past.id,amount_xaf:60},b2member);await ok('b2_schedule_review',{...c,id:f.id,state:'confirmed'},b2controller);await ok('b2_case_close',{...c,id:d.id},b2member);
+ inst=(await ok('b2_snapshot',g,b2member)).case_schedule.find(x=>x.id===past.id);assert.equal(inst.overdue,false);assert.equal(Number(inst.remaining_xaf),0);
+ });
+ await check('B2_27_DISCREPANCY_SEVERITY_ASSIGNEE_LATEST_PLAN_AND_CLOSURE',async()=>{
+ const g={group_id:b2group},sn=await ok('b2_snapshot',g,b2member),cy=sn.cycles.find(x=>x.label==='Arrears fixture'),c={...g,cycle_id:cy.id},ob=sn.obligations.find(x=>x.cycle_id===cy.id&&x.kind==='ordinary');
+ const d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:20,method:'bank',reference:'FIXTURE-ASSIGNED-DIFF'},b2member);await ok('b2_proof',{...c,id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...c,id:d.id,reason:'fixture'},uiToken);
+ await ok('b2_reconcile',{...c,id:d.id,observed_xaf:10,reason:'fixture external discrepancy'},b2controller);
+ const row=(await ok('b2_snapshot',g,uiToken)).reconciliation.find(x=>x.declaration_id===d.id),q={...c,id:row.id,reason:'fixture correction',due:'2027-03-01',severity:'critical'};
+ assert.notEqual((await gateway('b2_discrepancy_plan',{...q,severity:'unknown'},uiToken)).status,200);
+ assert.notEqual((await gateway('b2_discrepancy_plan',{...q,assignee:'00000000-0000-4000-8000-000000000000'},uiToken)).status,200);
+ await ok('b2_discrepancy_plan',{...q,assignee:b2controllerId},uiToken);
+ assert.notEqual((await gateway('b2_discrepancy_resolve',{...q,observed_xaf:20},b2controller)).status,200);
+ const plan=await ok('b2_discrepancy_plan',{...q,assignee:ownerId},uiToken);
+ let history=(await ok('b2_snapshot',g,uiToken)).discrepancy_events.filter(x=>x.reconciliation_id===row.id);assert.equal(history.length,2);assert.equal(history.find(x=>x.id===plan.id).severity,'critical');assert.equal(history.find(x=>x.id===plan.id).assignee,ownerId);
+ assert.notEqual((await gateway('b2_discrepancy_resolve',{...q,observed_xaf:19},b2controller)).status,200);await ok('b2_discrepancy_resolve',{...q,observed_xaf:20},b2controller);
+ history=(await ok('b2_snapshot',g,uiToken)).discrepancy_events.filter(x=>x.reconciliation_id===row.id);assert.equal(history.length,3);assert(history.some(x=>x.kind==='resolved'&&Number(x.observed_xaf)===20));
+ assert.equal((await ok('b2_snapshot',g,b2member)).discrepancy_events.length,0);
+ });
