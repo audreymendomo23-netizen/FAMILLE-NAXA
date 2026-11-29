@@ -293,6 +293,8 @@ jobs:
       - run: deno test supabase/functions/naxa-services-meeting-media/contract_test.ts
       - name: Shared WideMeet signaling policy — NAXA namespace and revocation contract
         run: node --test packages/media-core/naxa-services-signaling.test.mjs
+      - name: Candidate recording, revocation, private storage and sourced minutes contracts (doubles only)
+        run: node --test packages/media-core/naxa-services-lifecycle.test.mjs packages/media-core/naxa-services-recording-storage.test.mjs packages/media-core/naxa-services-recording-worker.test.mjs
       - run: deno test supabase/functions/naxa-services-attendance-cleanup/contract_test.ts
 
   postgres-rls-runtime:
