@@ -1,0 +1,29 @@
+name: LOYABLE — exact marketing sticker qualification
+on:
+  push:
+    branches: [work/loyable-capitalisation-20261129]
+    paths:
+      - 'apps/web/loyable/public/loyable-sticker-v1.png'
+      - 'apps/web/loyable/src/landlord-sticker.mjs'
+      - 'apps/android/loyable/src/main/java/cm/naxa/loyable/LandlordSticker.kt'
+      - '.github/workflows/loyable-sticker.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  approved-asset:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact approved asset (no substitution)
+        run: |
+          test -s apps/web/loyable/public/loyable-sticker-v1.png
+          echo 'e6f1ed0fe4c160428f9360e9ffbad32eab156231c2b45f8cab45be36eb6edf88  apps/web/loyable/public/loyable-sticker-v1.png' | sha256sum -c -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --workspace @famille/loyable-web --include-workspace-root=false --ignore-scripts
+      - run: npm run build --workspace @famille/loyable-web
+      - run: test -s apps/web/loyable/dist/loyable-sticker-v1.png

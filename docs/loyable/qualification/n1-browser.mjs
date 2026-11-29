@@ -45,7 +45,7 @@ try{
  await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
  assert.ok(await page.evaluate(()=>!Object.keys(localStorage).some(k=>/token|password|refresh/i.test(k))));
  await page.setViewportSize({width:1280,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- assert.deepEqual(observed,["refresh","request_recovery","login","login","change_password","get_legal_documents","accept_legal_document","accept_legal_document","complete_onboarding_step","complete_onboarding_step","logout"]);
+ assert.deepEqual(observed,["refresh","request_recovery","login","login","change_password","get_legal_documents","accept_legal_document","accept_legal_document","complete_onboarding_step","complete_onboarding_step","landlord_qr_status","logout"]);
  console.log("LOYABLE_CHROMIUM_AUTH_UI_PASS: responsive FR EN FF, recovery, failed login, password visibility, forced password change, legal gate, logout; mocked gateway only");
 
  // Separate context: real service worker, no identity or mocked session.

@@ -553,3 +553,6 @@ Le lien https://loyable.naxa.cm/locataire et son QR public unique remplacent les
 
 ### Complément du 29 novembre — QR d'écosystème bailleur
 Le bailleur peut générer, partager et imprimer un QR public propre à son organisation, complémentaire au QR universel. Après connexion, il oriente seulement vers les rattachements existants du locataire à ce bailleur ; aucun droit ni inscription implicite. Référence normative §39.1 du cahier détaillé.
+
+### Sticker marketing LOYABLE validé
+Le QR bailleur s'intègre exclusivement au visuel exact approuvé, photo inchangée, QR dynamique, export PNG et PDF A4. Voir §39.2 du cahier détaillé ; ne pas substituer une affiche générique.
