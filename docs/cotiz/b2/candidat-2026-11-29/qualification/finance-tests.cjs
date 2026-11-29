@@ -459,8 +459,8 @@
  assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
  });
 
- async function collectiveFixture(mode,rule){
- const group=(await ok('group_draft',{...dossier,name:'Fixture '+mode,capacity_max:3,capacity_target:3,beneficiary_method:mode,meeting_vote_rules:rule,rules:'Fixture rules; COTIZ:B2:substitution=consent'},uiToken)).id,g={group_id:group};
+ async function collectiveFixture(mode,rule,extraRules=''){
+ const group=(await ok('group_draft',{...dossier,name:'Fixture '+mode,capacity_max:3,capacity_target:3,beneficiary_method:mode,meeting_vote_rules:rule,rules:'Fixture rules; COTIZ:B2:substitution=consent; '+extraRules},uiToken)).id,g={group_id:group};
  await ok('group_submit',g,uiToken);for(const state of ['completeness','analysis','approved'])await ok('group_review',{...g,state,reason:'fixture'},adminToken);await ok('group_activate',g,uiToken);
  for(const [id,token] of [[b2memberId,b2member],[b2controllerId,b2controller]]){const i=await ok('invite',{...g,target:id},uiToken);await ok('invite_accept',{id:i.id,version:1,accept_rules:true},token)}
  const m=await ok('mandate_offer',{...g,target:b2controllerId,role:'controller'},uiToken);await ok('mandate_accept',{id:m.id,accept:true},b2controller);return g;
@@ -492,4 +492,25 @@
  await ok('b2_substitute_decide',{...q,state:'consented'},uiToken);assert.notEqual((await gateway('b2_substitute_review',{...q,state:'approved'},uiToken)).status,200);await ok('b2_substitute_review',{...q,state:'approved'},b2controller);
  await ok('b2_turn_remit',{...q,reason:'fixture documentary delivery'},b2controller);assert.notEqual((await gateway('b2_turn_ack',q,b2member)).status,200);await ok('b2_turn_ack',q,uiToken);
  const row=(await ok('b2_snapshot',g,b2member)).turns.find(x=>x.id===turn.id);assert.equal(row.member_id,b2memberId);assert.equal(row.substitute_member,ownerId);assert.equal(row.substitution_state,'approved');assert(row.acknowledged_at);
+ });
+
+ await check('B2_37_NAXA_DUAL_SMS_DOCUMENTARY_RECONCILIATION',async()=>{
+ const g=await collectiveFixture('fixed','Fixture rule','COTIZ:B2:sms_mtn=237000000901'),c=await planFixture(g,'fixed');
+ await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===c.cycle_id),d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:100,method:'mtn_momo',reference:'FIXTURE-SMS-001'},b2member),q={...c,id:d.id,method:'mtn_momo',consent:'yes'};
+ const debit='Votre paiement de 100 FCFA a Fixture (237000000901) a ete finalise a 2026-01-01 10:00:00. Identifiant de transaction financiere: FIXTURE-SMS-001';
+ const credit='Vous avez recu 100 FCFA de Fixture (237000000902) sur votre compte mobile money a 2026-01-01 10:00:00. Identifiant de transaction financiere: FIXTURE-SMS-001';
+ assert.notEqual((await gateway('b2_sms_debit',{...q,sms_text:debit,consent:'no'},b2member)).status,200);
+ assert.notEqual((await gateway('b2_sms_debit',{...q,sms_text:debit.replace('000000901','000000903')},b2member)).status,200);
+ assert.notEqual((await gateway('b2_sms_debit',{...q,sms_text:debit.replace('100 FCFA','101 FCFA')},b2member)).status,200);
+ const request=crypto.randomUUID();const ack=await ok('b2_sms_debit',{...q,sms_text:debit},b2member,request);assert.deepEqual(await ok('b2_sms_debit',{...q,sms_text:debit},b2member,request),ack);
+ assert.notEqual((await gateway('b2_sms_credit',{...q,sms_text:credit},b2member)).status,200);
+ assert.notEqual((await gateway('b2_sms_reconcile',{...c,id:d.id,reason:'Fixture review'},b2controller)).status,200);
+ await ok('b2_sms_credit',{...q,sms_text:credit},uiToken);
+ const snap=await ok('b2_snapshot',g,b2member),row=snap.declarations.find(x=>x.id===d.id);assert.equal(row.state,'declared');assert.equal(row.sms_debit_received,true);assert.equal(row.sms_credit_received,true);assert.equal(row.sms_debit,undefined);assert(!JSON.stringify(snap).includes(debit));
+ await ok('b2_proof',{...c,id:d.id,reason:'Fixture proof reviewed'},b2member);await ok('b2_confirm',{...c,id:d.id,reason:'Fixture human confirmation'},uiToken);
+ assert.notEqual((await gateway('b2_sms_reconcile',{...c,id:d.id,reason:'Fixture review'},uiToken)).status,200);
+ await ok('b2_sms_reconcile',{...c,id:d.id,reason:'Fixture independent pair review'},b2controller);
+ const end=await ok('b2_snapshot',g,b2controller);assert(end.reconciliation.some(x=>x.declaration_id===d.id&&x.state==='matched'));assert(end.declarations.find(x=>x.id===d.id).sms_reconciled_at);
+ const receipts=await db.query("select payload from public.cz_b1_receipts where actor=$1 and request_id=$2",[b2memberId,request]);assert(!JSON.stringify(receipts.rows).includes(debit));assert(!JSON.stringify(receipts.rows).includes('237000000901'));
  });
