@@ -1077,3 +1077,7 @@ Preuves effectivement lues : 46255369715 Chromium LOYABLE_N4_SITE_REPORT_BROWSER
 | 22 Calendrier | Échéances et fins de bail Web ; Android candidat | Préavis, événements complets, conflits, rappels et validation de révision |
 
 La campagne de neuf workflows couvre le code actuellement construit (SQL PostgreSQL, Auth/Chromium Supabase local, instrumentation et parcours natifs, non-régression N0–N3). Elle ne constitue pas une recette exhaustive de fonctionnalités non encore construites. Priorité suivante : CAP-12 et CAP-14, puis CAP-13/16, sans élargissement du cahier. Aucun déploiement, migration hébergée, frais ou modification d'autre application.
+
+
+## 76. Contrôle des deux campagnes et correction du sélecteur Chromium
+26a47518 : 9/9 SUCCESS, y compris natif 46255369738 et instrumentation 46255369725 ; correction facturation Main.immediate qualifiée sur cette révision, sans garantie d'absence future de régression intermittente. 99666091 : 7/9 SUCCESS, natif 46255609076 en cours, Auth/Chromium 46255609042 FAILURE. Journal : Playwright strict mode violation, getByLabel('Nom du logement') résout deux champs depuis ajout de « Nouveau nom du logement ». Contradiction : erreur avant enregistrement du logement, SQL N4 46255609149 vert ; aucune preuve d'erreur métier ou d'authentification. Sélecteurs exacts création/édition, assertions conservées, neuf workflows relancés. Pas de déploiement. Registre historique inchangé en attendant qualification du nouveau HEAD métier.

@@ -71,3 +71,5 @@ CAP-18 : affichage du solde de caution du bail sélectionné et filtrage de ses 
 CAP-19/22 : synthèse par site et mois, solde actuel des loyers du mois, arriérés du périmètre, logements sous bail pendant le mois (nombre distinct), fins de bail. Recettes SQL projection des jointures, Chromium/Compose changement mois/site. Natif 8658b590 échec facturation CalledFromWrongThreadException : callbacks et effets BillingPanel explicitement Main.immediate, IO réseau/Room conservé, aucun test supprimé. Nouvelle campagne globale.
 
 CAP-10 : renommer un logement existant sans changer son identité, son site, son abonnement, ses baux ni ses justificatifs historiques. RPC propriétaire, idempotence, validation, droits SQL colonne label uniquement, Web/Compose et tests. CAP-19/22 : ajout fixture site vide et vérification absence de contamination d'agrégats. Nouvelle relance.
+
+Correction recette Chromium CAP-10 : distinction exacte des champs de création « Nom du logement » et de modification « Nouveau nom du logement » après strict mode violation 46255609042. Aucun scénario ni assertion supprimés. Relance intégrale.
