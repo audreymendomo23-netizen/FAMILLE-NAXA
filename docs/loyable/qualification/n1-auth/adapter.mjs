@@ -107,10 +107,20 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      if(!await rpc("ly_arch_entitlement_set",{p_actor:a.id,p_login:input.identifier,p_enabled:input.enabled,p_note:input.note}))deny();
      return reply(200,{ok:true,data:{saved:true}});
     }
-    const architectureOps=["architecture_status","architecture_members","architecture_save","architecture_site_create","member_active","member_sites","manager_grant","manager_assign_caretaker","manager_view","associate_share","associate_view","associate_payment","associate_payment_reverse"];
+    const architectureOps=["architecture_status","architecture_members","architecture_save","architecture_site_create","member_active","member_sites","manager_grant","manager_assign_caretaker","manager_view","associate_share","associate_view","associate_payment","associate_payment_reverse","associate_scope_revoke","associate_proof_access","associate_close_month","associate_notification_read"];
     if(architectureOps.includes(body.operation)){
      const result=await rpc("ly_arch_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation,p:body.input});
      if(!result)deny();return reply(result.ok===true?200:409,result);
+    }
+    if(body.operation==="associate_proof_get"){
+     if(a.role_code!=="associate"||!uuid.test(body.input.proof_id??""))deny();
+     const authorize=()=>rpc("ly_arch_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:"associate_proof_get",p:{proof_id:body.input.proof_id}});
+     const authz=await authorize();if(authz?.ok!==true)deny();const meta=authz.data;
+     const stored=await privateAttachment({action:"private_attachment_get",body:{attachment_id:meta.id},account:{org_id:meta.org_id,id:meta.uploaded_by},membership:{id:"expense-proof-"+meta.expense_id},base,serviceKey,fetcher,reply,deny});
+     if(!stored.ok)return stored;const actual=await stored.json(),bytes=Uint8Array.from(atob(actual.content),x=>x.charCodeAt(0));
+     const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))).map(x=>x.toString(16).padStart(2,"0")).join("");
+     if(actual.mime!==meta.mime||bytes.length!==meta.byte_count||sha!==meta.sha256||(await authorize())?.ok!==true)deny();
+     return reply(200,{ok:true,data:{id:meta.id,mime:meta.mime,content:actual.content}});
     }
     if(a.role_code==="associate")deny();
     const bulk=(op,input)=>rpc("ly_property_bulk",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:op,p_input:input});
