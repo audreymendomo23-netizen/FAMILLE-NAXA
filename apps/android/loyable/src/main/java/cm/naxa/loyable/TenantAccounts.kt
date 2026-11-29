@@ -42,7 +42,7 @@ private val tenantCopy=mapOf("fr" to listOf("Accès locataires","Nom du locatair
   Button(onClick={context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT,link),t[9]))}){Text(t[9])};Button(onClick={secret=null}){Text(t[10])}
  }else{
   OutlinedTextField(name,{name=it.take(120)},label={Text(t[1])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("tenant-name"));Text(t[2])
-  s.sites.forEach{p->Row{RadioButton(site==p.id,{site=p.id},enabled=!busy);Text(p.name)}}
+  s.sites.forEach{p->Row{RadioButton(site==p.id,{site=p.id},modifier=Modifier.testTag("tenant-site-"+p.id),enabled=!busy);Text(p.name)}}
   Button(enabled=!busy&&name.isNotBlank()&&site.isNotBlank(),onClick={run("tenant_create",JSONObject().put("display_name",name).put("site_id",site))}){Text(t[3])}
   Button(enabled=!busy,onClick={run("tenant_list")}){Text(t[4])}
   rows?.let{r->for(i in 0 until r.length()){val row=r.getJSONObject(i);val id=row.getString("id");Text(row.getString("display_name")+" — "+row.getString("login_id")+" — "+if(row.getBoolean("link_active"))t[11] else t[12]);Button(enabled=!busy,onClick={run("tenant_link_rotate",JSONObject().put("tenant_id",id))}){Text(t[5])};if(row.getBoolean("link_active"))Button(enabled=!busy,onClick={revoke=id}){Text(t[6])};if(revoke==id){Text(t[14]);Button(enabled=!busy,onClick={run("tenant_link_revoke",JSONObject().put("tenant_id",id))}){Text(t[6])};TextButton(onClick={revoke=null}){Text("×")}}}}

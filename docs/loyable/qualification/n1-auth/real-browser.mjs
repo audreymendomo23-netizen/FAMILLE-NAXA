@@ -94,7 +94,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   assert.equal(await tenantPage.getByRole("region",{name:"Accès locataires"}).count(),0);
   assert.ok(await tenantPage.evaluate(()=>!Object.values(localStorage).some(x=>x.includes("tenant="))));
   await tenantPanel.getByRole("button",{name:"Afficher les locataires"}).click();
-  const row=tenantPanel.locator("div").filter({has:tenantPanel.getByText("Browser fixture tenant — "+access.login_id+" — Actif",{exact:true})}).filter({has:tenantPanel.getByRole("button",{name:"Révoquer le lien"})}).last();
+  const row=tenantPanel.getByTestId("tenant-row-"+access.tenant_id);await row.getByText("Browser fixture tenant — "+access.login_id+" — Actif",{exact:true}).waitFor();
   await row.getByRole("button",{name:"Révoquer le lien",exact:true}).click();
   const revokedPromise=page.waitForResponse(r=>new URL(r.url()).pathname==="/session/tenant_link_revoke");
   await row.getByRole("button",{name:"Révoquer le lien",exact:true}).last().click();assert.equal((await revokedPromise).status(),200);

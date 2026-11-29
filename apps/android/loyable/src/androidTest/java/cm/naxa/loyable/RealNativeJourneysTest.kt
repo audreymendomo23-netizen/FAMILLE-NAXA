@@ -70,7 +70,7 @@ class RealNativeJourneysTest{
   val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord")
   val initial=api.login(landlord.getString("login"),landlord.getString("password"),true)
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){TenantAccounts(api,initial,"fr")}}}
-  fill("tenant-name","Native QR fixture tenant");rule.onNodeWithText("Native fixture site").performScrollTo();rule.onNode(hasClickAction() and hasAnySibling(hasText("Native fixture site"))).performClick();click("Créer l’accès locataire")
+  fill("tenant-name","Native QR fixture tenant");rule.onNodeWithTag("tenant-site-"+initial.sites.single().id).performScrollTo().performClick();click("Créer l’accès locataire")
   val id=text("tenant-login");val pw=text("tenant-password");val link=text("tenant-link");rule.onNodeWithTag("tenant-qr").assertExists()
   val token=requireNotNull(TenantEntry.parse(link));val matrix=TenantEntry.matrix(token);val pixels=IntArray(matrix.width*matrix.height){i->if(matrix[i%matrix.width,i/matrix.width])0xff000000.toInt() else -1}
   val scanned=MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(matrix.width,matrix.height,pixels)))).text
