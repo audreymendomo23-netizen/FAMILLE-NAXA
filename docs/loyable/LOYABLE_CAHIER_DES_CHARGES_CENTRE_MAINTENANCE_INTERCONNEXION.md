@@ -1474,3 +1474,15 @@ Pendant suspension : fonctions opérationnelles bailleur/gestionnaire bloquées,
 | Q13 | Drive/SECURITY | Restauration réelle et tests équipement compatibles, gates métier distincts |
 
 Statut : inspection logo et contrôle de palette acquis ; inventaire backend actualisé acquis, compatibilité fonctionnelle non démontrée ; N0 non intégralement vert. Aucun import de code, modification métier, migration, test CI ou déploiement durant cette passe. Les réserves SLA, audit JOBLY complet et vérification des contrats d'accès réels restent ouvertes. Ne pas confondre contrôles de métadonnées et recette applicative. Les éléments déjà qualifiés ne doivent pas être rejoués sans motif de régression.
+
+
+## 35. Fermeture des réserves N0 — qualification des accès et SLA (29 novembre 2026) [P/C]
+
+### 35.1 Contrat d'accès isolé
+Banc `docs/loyable/qualification/backend-isolation.sql`, repris de la méthode ZIPPLE PostgreSQL 17, rôles sans connexion, fixtures synthétiques et transaction rollback. Vérifie RLS et ACL pour deux bailleurs, gestionnaire d'un seul site, locataire d'un bailleur expiré, session révoquée, membership révoqué, session d'une autre application, sujet ne correspondant pas à la session, accès anonyme, métadonnées de contrat et tentatives d'écriture directe. Le contexte JWT est simulé ; le helper étroit SECURITY DEFINER est propre au banc, non destiné à être déployé. Aucun accès Storage aux octets, JWT signé ni intégration hébergée démontré. Les contrôles réels §34.3 et continuité §17 restent exigés avant ouverture aux utilisateurs.
+
+### 35.2 SLA — proposition rendue testable
+Conserver intégralement §27.3 sans le transformer en engagement contractuel. Nouveau moteur de calcul isolé `sla.mjs` et sept cas `sla.test.mjs` : minutes ouvrées Douala, horaires lundi–vendredi 08–18, samedi 09–13, dimanche exclu, jours fériés fournis par le calendrier administré, pauses externes fusionnées, première réponse humaine qualifiée, invalidité des intervalles. P1 60 minutes ouvrées, P2 240 minutes ouvrées. Les délais exprimés en jours ouvrés P1–P4 ne sont pas automatiquement convertis en heures : préciser la convention (jour de service, samedi partiel, date cible) avant activation, sans modifier les objectifs §27.3. Pas de promesse 24/7 ; aucun statut SLA validé sans accord du propriétaire et capacité du Support/CSO. Les événements de pause/réponse et calendrier devront être fournis et vérifiés par le serveur au gate support, pas par une saisie client non contrôlée.
+
+### 35.3 Preuves
+Workflow LOYABLE N0 dédié : commit f473d11e0e5e2563c2dac0f3659402bed24e76ce, [run 46216830682](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46216830682), quatre jobs parallèles (JOBLY, policy, postgres-isolation, sla). État terminal consigné dans le document de continuité. Aucune migration ni activation hébergée. La qualification du banc et l'approbation commerciale sont deux statuts distincts.
