@@ -32,12 +32,15 @@ SQL
  for m in schema.sql schema-extension.sql private-storage.sql invitation-links.sql; do psql -X -v ON_ERROR_STOP=1 -d "$d" -f "$base/$m"; done
 done
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_source -f "$base/capacity-and-suspended-history.sql"
+psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_source -f "$base/mandate-integrity.sql"
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_source <<'SQL'
-insert into public.cz_b1_profiles(id,phone,name,consent_version,verified,organizer) values
- ('11111111-1111-4111-8111-111111111111','fixture-1','Fixture owner','fixture',true,true),
- ('22222222-2222-4222-8222-222222222222','fixture-2','Fixture member','fixture',true,false);
+insert into public.cz_b1_profiles(id,phone,name,consent_version,verified,organizer,phone_verified) values
+ ('11111111-1111-4111-8111-111111111111','fixture-1','Fixture owner','fixture',true,true,true),
+ ('22222222-2222-4222-8222-222222222222','fixture-2','Fixture member','fixture',true,false,true);
 insert into public.cz_b1_groups(id,creator,dossier,state) values ('33333333-3333-4333-8333-333333333333','11111111-1111-4111-8111-111111111111','{"name":"Fixture","capacity_max":2,"visibility":"private"}','active');
 insert into public.cz_b1_memberships values ('33333333-3333-4333-8333-333333333333','11111111-1111-4111-8111-111111111111',true),('33333333-3333-4333-8333-333333333333','22222222-2222-4222-8222-222222222222',true);
+insert into public.cz_b1_mandates(group_id,member_id,role,state) values ('33333333-3333-4333-8333-333333333333','22222222-2222-4222-8222-222222222222','secretary','pending');
+update public.cz_b1_mandates set state='revoked';
 update public.cz_b1_groups set state='suspended';
 insert into auth.sessions values ('44444444-4444-4444-8444-444444444444','11111111-1111-4111-8111-111111111111');
 insert into public.cz_b1_devices(session_id,member_id,device_id,label) values ('44444444-4444-4444-8444-444444444444','11111111-1111-4111-8111-111111111111','55555555-5555-4555-8555-555555555555','fixture');
@@ -56,6 +59,7 @@ node "$0".cjs "$tmp"
 # Restore data before installing capacity trigger; FKs remain enabled. Historic suspended memberships must survive.
 pg_restore -d cotiz_backup_target --data-only --exit-on-error --no-owner --no-acl "$tmp/restored.dump"
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_target -f "$base/capacity-and-suspended-history.sql"
+psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_target -f "$base/mandate-integrity.sql"
 # Compare full deterministic row digests BEFORE security invalidation.
 for d in cotiz_backup_source cotiz_backup_target; do
  psql -XAt -v ON_ERROR_STOP=1 -d "$d" <<'SQL' > "$tmp/$d.digest"
@@ -78,6 +82,7 @@ begin
  if public.cz_b1_session_valid('11111111-1111-4111-8111-111111111111','44444444-4444-4444-8444-444444444444') then raise exception 'old session valid'; end if;
  if exists(select 1 from public.cz_b1_shares where revoked_at is null) then raise exception 'old share valid'; end if;
  if (select count(*) from public.cz_b1_invitation_links where revoked_at is not null)<>1 then raise exception 'old invitation valid or missing'; end if;
+ if (select count(*) from public.cz_b1_mandates where state='revoked')<>1 then raise exception 'mandate history lost'; end if;
  if (select count(*) from public.cz_b1_memberships where active)<>2 or (select count(*) from public.cz_b1_audit)<>1 then raise exception 'history lost'; end if;
  if (select count(*) from storage.buckets where id in ('cotiz-kyc-private','cotiz-avatar-private') and not public)<>2 then raise exception 'storage configuration'; end if;
  if not exists(select 1 from pg_trigger where tgname='cz_b1_capacity_guard' and tgenabled='O') then raise exception 'capacity guard missing'; end if;

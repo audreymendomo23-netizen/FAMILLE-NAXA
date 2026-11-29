@@ -95,7 +95,7 @@ jobs:
           supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
           supabase status -o env > "$RUNNER_TEMP/cotiz-local.env"
           chmod 600 "$RUNNER_TEMP/cotiz-local.env"
-      - name: Cinq migrations candidates dans la base locale et E2E Web/Auth/SQL
+      - name: Six migrations candidates dans la base locale et E2E Web/Auth/SQL
         shell: bash
         run: |
           set -euo pipefail
@@ -105,7 +105,7 @@ jobs:
           case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1;; esac
           case "$API_URL" in http://127.0.0.1:*|http://localhost:*) ;; *) exit 1;; esac
           cd "$RUNNER_TEMP/cotiz-lab"
-          for migration in schema.sql schema-extension.sql private-storage.sql capacity-and-suspended-history.sql invitation-links.sql; do
+          for migration in schema.sql schema-extension.sql private-storage.sql capacity-and-suspended-history.sql invitation-links.sql mandate-integrity.sql; do
             psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "docs/cotiz/b1/$migration"
           done
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"

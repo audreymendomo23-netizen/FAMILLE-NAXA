@@ -84,4 +84,21 @@ const check=(id,fn)=>Promise.resolve().then(fn).then(()=>{result.push({id,status
  const c=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844}});try{const p=await c.newPage();await p.goto(url);assert(!p.url().includes('#invite='));await p.locator('input[name=phone]').first().fill('+237000000107');await p.locator('input[name=password]').fill(fixturePassword);await p.getByRole('button',{name:'Continuer',exact:true}).click();await p.getByRole('heading',{name:'Liens et QR d’invitation'}).waitFor();await p.getByRole('button',{name:'Consulter l’invitation'}).click();await p.getByRole('heading',{name:'Fixture invitation link'}).waitFor();await p.getByLabel('J’accepte le règlement et mon adhésion').check();await p.getByRole('button',{name:'Accepter cette invitation'}).click();await p.getByText('Adhésion enregistrée',{exact:true}).waitFor();const n=await db.query("select count(*)::int as n from public.cz_b1_memberships m join public.cz_b1_groups g on g.id=m.group_id where m.member_id=$1 and g.dossier->>'name'='Fixture invitation link' and m.active",[inviteeId]);assert.equal(n.rows[0].n,1)}finally{await c.close()}
  });
 
- }catch(e){console.error(String(e));process.exitCode=1}finally{fs.writeFileSync(path.join(__dirname,'local-live-results.json'),JSON.stringify(result,null,2));if(browser)await browser.close();if(db)await db.end();if(srv)await new Promise(r=>srv.close(r));if(staticServer)await new Promise(r=>staticServer.close(r));console.log(JSON.stringify({total:result.length,passed:result.filter(x=>x.status==='PASS').length,failed:result.filter(x=>x.status==='FAIL')},null,2));if(result.length!==19||result.some(x=>x.status==='FAIL'))process.exitCode=1}})();
+ await check('E20_MANDATE_REGISTER_DUPLICATE_EXPIRY_PHONE_INVARIANTS',async()=>{
+ const members=await db.query('select member_id from public.cz_b1_memberships where group_id=$1 and member_id<>$2 and active',[groupId,ownerId]);const winner=members.rows[0].member_id,winToken=winner===vId?v.access_token:w.access_token,loseToken=winner===vId?w.access_token:v.access_token;
+ const offer={group_id:groupId,target:winner,role:'controller',expires_at:new Date(Date.now()+3600000).toISOString()};
+ await assert.rejects(()=>db.query('update public.cz_b1_profiles set phone_verified=false where id=$1',[winner]));
+ await assert.rejects(()=>db.query('update public.cz_b1_profiles set verified=false where id=$1',[ownerId]));
+ assert.notEqual((await gateway('mandate_offer',{...offer,expires_at:new Date(Date.now()-1000).toISOString()},uiToken)).status,200);
+ const attempts=await Promise.all([gateway('mandate_offer',offer,uiToken),gateway('mandate_offer',offer,uiToken)]);
+ assert.equal(attempts.filter(x=>x.status===200).length,1);assert.equal(attempts.filter(x=>x.status===409).length,1);
+ const id=(await db.query("select id from public.cz_b1_mandates where group_id=$1 and member_id=$2 and role='controller' and state='pending'",[groupId,winner])).rows[0].id;
+ const own=await ok('me',{},uiToken);assert(own.managed_mandates.some(m=>m.id===id&&m.effective===false));assert(!(await ok('me',{},loseToken)).managed_mandates.some(m=>m.id===id));
+ assert.notEqual((await gateway('mandate_accept',{id,accept:true},loseToken)).status,200);await ok('mandate_accept',{id,accept:true},winToken);
+ assert((await ok('me',{},uiToken)).managed_mandates.some(m=>m.id===id&&m.effective===true));
+ assert.equal((await gateway('mandate_offer',offer,uiToken)).status,409);
+ await ok('mandate_revoke',{group_id:groupId,target:id},uiToken);assert((await ok('me',{},uiToken)).managed_mandates.some(m=>m.id===id&&m.state==='revoked'&&m.effective===false));
+ const replacement=await ok('mandate_offer',offer,uiToken);assert.notEqual(replacement.id,id);await ok('mandate_accept',{id:replacement.id,accept:true},winToken);
+ });
+
+ }catch(e){console.error(String(e));process.exitCode=1}finally{fs.writeFileSync(path.join(__dirname,'local-live-results.json'),JSON.stringify(result,null,2));if(browser)await browser.close();if(db)await db.end();if(srv)await new Promise(r=>srv.close(r));if(staticServer)await new Promise(r=>staticServer.close(r));console.log(JSON.stringify({total:result.length,passed:result.filter(x=>x.status==='PASS').length,failed:result.filter(x=>x.status==='FAIL')},null,2));if(result.length!==20||result.some(x=>x.status==='FAIL'))process.exitCode=1}})();
