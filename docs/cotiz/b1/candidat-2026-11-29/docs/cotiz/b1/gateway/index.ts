@@ -83,6 +83,16 @@ Deno.serve(async req=>{
  try{await rpc('cz_b1_document_attach',{p_actor:user.id,p_session:claims.session_id,p_dossier:id,p_kind:kind,p_key:objectKey,p_request:request_id});}catch(e){await fetch(base+'/storage/v1/object/cotiz-kyc-private/'+objectKey,{method:'DELETE',headers:{apikey:secret,Authorization:'Bearer '+secret}}).catch(()=>{});throw e;}
  return reply({state:'acknowledged'});
  }
+ if(action.startsWith('invite_link_')){
+ const permitted=['invite_link_create','invite_link_list','invite_link_resolve','invite_link_accept','invite_link_revoke'];if(!permitted.includes(action))return reply({error:'invalid_request'},400);
+ let p:Record<string,unknown>={};
+ if(action==='invite_link_create'||action==='invite_link_resolve'||action==='invite_link_accept'){const raw=payload.token;if(typeof raw!=='string'||!(/^[0-9a-f]{64}$/).test(raw))return reply({error:'invalid_request'},400);p.hash=await hash(raw);}
+ if(action==='invite_link_create'){p.group_id=payload.group_id;p.expires_at=payload.expires_at;}
+ if(action==='invite_link_list')p.group_id=payload.group_id;
+ if(action==='invite_link_accept'){p.version=payload.version;p.accept_rules=payload.accept_rules===true;}
+ if(action==='invite_link_revoke')p.id=payload.id;
+ return reply(await rpc('cz_b1_invitation_link',{p_actor:user.id,p_session:claims.session_id,p_action:action,p_payload:p,p_request:request_id}));
+ }
  if(action==='share_resolve')payload.hash=await hash(String(payload.token||''));
  if(extended.has(action)){const result=await rpc('cz_b1_extended',{p_actor:user.id,p_aal:claims.aal||'aal1',p_session:claims.session_id,p_action:action,p_payload:payload,p_request:request_id});return reply(result);}
  const result=await rpc('cz_b1_action' ,{p_actor:user.id,p_aal:claims.aal||'aal1',p_action:action,p_payload:payload,p_request:request_id});return reply(result);
