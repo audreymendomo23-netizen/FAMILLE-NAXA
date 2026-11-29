@@ -64,7 +64,7 @@ Référence normative CDC V2.1 §§6,7,9,10,11,12,24,33.4,33.5 et 33.9. Ce regis
 | B2-24.03 | Désaccord et demande de recours | JAUNE | code candidat, résolution et scénario à compléter |
 | B2-24.04 | Catégories minimisées, quorum et décision collective du règlement, pièces | ROUGE | modèle collectif complet absent |
 | B2-X.01 | Isolation groupe / RLS et ACL tables B2 | VERT | W32 B2_05/09, R37 ; couverture exhaustive des rôles encore JAUNE |
-| B2-X.02 | Restauration SQL 21+16 tables | VERT | R37 historique SHA 05b5ec2 ; R41 sur cf480f1 lancé, non terminal ; pas de preuve de restauration 41 tables à ce stade |
+| B2-X.02 | Restauration SQL 21+16 tables | VERT | R41 SUCCESS SHA cf480f1 : 21+20 tables, caisse et archive restaurées ; nouveau SHA 0d08ca0 à rejouer |
 | B2-X.03 | Restauration Auth et objets Storage | ROUGE | absente |
 | B2-X.04 | Qualification Android finance native réelle | VERT | N1 : chaîne native ciblée cotisation + preuve texte UI, confirmation/rapprochement via CotizApi et assertions SQL. Parcours autres acteurs/UI non couverts B2-X.05 |
 | B2-X.05 | Parité Web/Android, navigation exhaustive, accessibilité FR/EN, offline | JAUNE | builds, navigation et tests ciblés ; pas preuve exhaustive |
@@ -95,3 +95,5 @@ Contrôle terminal complémentaire : [46288135967](https://github.com/audreymend
 - W33 : [46288323913](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288323913), SHA 1a27318, 3/3 SUCCESS ; [job Web 141425932774](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288323913/job/141425932774) total 33, passed 33, failed [].
 - N1 : [46288135854](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135854), SHA 05b5ec2, job 141425348939 SUCCESS, 1 test Android sur émulateur API 35 et postconditions SQL ; marqueur COTIZ_B2_NATIVE_REAL_UI_DECLARATION_AND_RECONCILIATION_PASS. Ancien N0 échec clôturé dans ce périmètre. Pas d'assertion de parité exhaustive.
 - W34 [46288992425](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288992425) sur 7ef0f59, contrats SUCCESS, Web/Android en cours. W35 [46289115662](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46289115662) et R41 [46289115666](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46289115666) sur cf480f1 lancés. W36 [46289224940](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46289224940) sur 0d08ca0 lancé. Pas de vert anticipé sur ces SHA.
+
+Contrôle terminal R41 : [46289115666](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46289115666), SHA cf480f1, job 141428414811 SUCCESS. Marqueurs COTIZ_BACKUP_GCM_MANIFEST_TAMPER_PASS et COTIZ_B1_B2_SQL_RESTORE_PASS_41_TABLES : 21 B1 + 20 B2, quatre nouvelles relations peuplées, empreintes identiques, contrôle RLS et archive caisse. Restauration SQL seulement ; pas d'objets Storage/Auth réels. Le SHA suivant 0d08ca0 reste à rejouer.
