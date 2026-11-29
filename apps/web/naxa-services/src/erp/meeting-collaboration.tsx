@@ -1,5 +1,7 @@
 import React,{useEffect,useRef,useState} from "react";
 import {privateRequest} from "./private-request";
+import {MeetingMediaPanel} from "./meeting-media-panel";
+const MEDIA_CANDIDATE_ENABLED=import.meta.env.VITE_NS_MEETING_MEDIA_ENABLED==="true";
 import type {WebAuthAccount} from "../auth/session";
 import {rosterApiOrigin} from "./staff-roster";
 type Participant={member_id:string;display_name:string;hand_raised_at:string|null;screen_allowed:boolean;chat_allowed:boolean;mic_muted_by_host:boolean};
@@ -65,7 +67,7 @@ function ScopedMeetingCollaboration({account,meetingId,host,authEndpoint,anonKey
  return <section className="module-main-card"><h3>{tr("Échanges de réunion","Meeting discussion","Jeewte dental")}</h3>
  <p>{tr("Actualisation toutes les 3 secondes. Les commandes micro/écran sont des autorisations, pas un contrôle audio/vidéo actif.","Refresh every 3 seconds. Mic/screen settings are permissions, not active media controls.","Hesɗitinal kala 3 seconde. Yamirooje daande e ekran tan, wonaa noddaango.")}</p>
  {error&&<p role="alert">{tr("Échanges indisponibles.","Discussion unavailable.","Jeewte heɓotaake.")}</p>}
- {ready&&own&&<><button className="btn secondary" disabled={busy} onClick={()=>void act(own.hand_raised_at?"lower_hand":"raise_hand")}>{own.hand_raised_at?tr("Baisser la main","Lower hand","Lesɗin junngo"):tr("Lever la main","Raise hand","Ɓamtu junngo")}</button>
+ {ready&&own&&<>{MEDIA_CANDIDATE_ENABLED&&<MeetingMediaPanel meetingId={meetingId} authEndpoint={authEndpoint} anonKey={anonKey} getToken={getToken} micAllowed={!own.mic_muted_by_host} screenAllowed={host||own.screen_allowed} tr={tr}/>}<button className="btn secondary" disabled={busy} onClick={()=>void act(own.hand_raised_at?"lower_hand":"raise_hand")}>{own.hand_raised_at?tr("Baisser la main","Lower hand","Lesɗin junngo"):tr("Lever la main","Raise hand","Ɓamtu junngo")}</button>
  <div>{Object.entries(reactions).map(([k,v])=><button key={k} aria-label={k} className="btn secondary" disabled={busy} onClick={()=>void act("reaction",k)}>{v}</button>)}</div>
  <p>{recent.map(r=>reactions[r.reaction]).join(" ")}</p>
  <h4>{tr("Enregistrement audio","Audio recording","Nanndugol daande")}</h4>
