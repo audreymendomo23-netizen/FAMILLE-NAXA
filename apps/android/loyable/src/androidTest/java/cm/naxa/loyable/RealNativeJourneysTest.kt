@@ -33,6 +33,8 @@ class RealNativeJourneysTest{
   val data=args.getString("loyableFixture");Assume.assumeTrue("Dedicated real-native fixture required",!data.isNullOrBlank());return JSONObject(String(Base64.getDecoder().decode(data),Charsets.UTF_8))
  }
  private fun api(f:JSONObject):LoyableAuth{
+  // Each independent fixture journey represents a separate installation. Do not bypass the five-login server limiter.
+  assertTrue(rule.activity.getSharedPreferences("loyable_installation",android.content.Context.MODE_PRIVATE).edit().putString("id",java.util.UUID.randomUUID().toString()).commit())
   val pem=Base64.getDecoder().decode(requireNotNull(args.getString("loyableCert")))
   val cert=CertificateFactory.getInstance("X.509").generateCertificate(pem.inputStream())
   val store=KeyStore.getInstance(KeyStore.getDefaultType()).apply{load(null,null);setCertificateEntry("local-ci-only",cert)}
@@ -70,7 +72,7 @@ class RealNativeJourneysTest{
   click("Masquer définitivement")
  }
  @Test fun billingRealOwnerInteractions(){
-  val f=fixture();val api=api(f);val landlord=f.getJSONObject("billing");val s=api.login(landlord.getString("login"),landlord.getString("password"),true)
+  val f=fixture();val api=api(f);val landlord=f.getJSONObject("billing");val s=try{api.login(landlord.getString("login"),landlord.getString("password"),true)}catch(e:AuthFailure){throw AssertionError("Billing fixture login HTTP "+e.status,e)}
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){BillingPanel(api,s,"fr")}}}
   click("Consulter mon abonnement");visible("Chambres en gestion : 1")
   click("Préparer le renouvellement");visible("Aucun paiement n’a été confirmé.")

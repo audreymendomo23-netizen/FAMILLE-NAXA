@@ -27,3 +27,5 @@ N3 Android : Room à scope org/membre/appareil, reprise manuelle, validation str
 N3 brouillons privés : sauvegarde et réouverture de texte et pièce PDF/image locale, suppression, isolation par identité et appareil, chiffrement AES-GCM et refus de données invalides. Pas d'envoi métier avant N5. CI Web isolée du workspace global (Rollup indisponible), fixture facturation Android distincte, trois parcours natifs obligatoires.
 
 Recettes N3 additionnelles : brouillon Chromium hors ligne, restauration, vérification du ciphertext et clé non exportable, retrait de pièce et suppression ; instrumentation Android stockage chiffré, autre membre, rôle interdit, type invalide, réouverture et suppression. Reprise Web sur événement online ; Android une tentative différée en écran actif, sans travail de fond permanent.
+
+Contrôle natif : chaque parcours indépendant utilise une installation de fixture distincte ; limite serveur cinq connexions/15 minutes conservée ; message d'échec diagnostic HTTP sans identifiant ni secret.

@@ -913,3 +913,7 @@ Relevé 50d91f9a : N3 SQL 46241710331, N0 46241710194, N2 46241710090 et Android
 
 ## 44. Recettes brouillons et reprise automatique limitée
 N3 : parcours Chromium réel hors réseau puis relecture après reconnexion, retrait et suppression ; contrôle de la représentation chiffrée IndexedDB ; Android test de persistance, refus rôle/type, isolation par membre, suppression ; reprise Web online et une tentative Android différée en écran actif. Correctif indentation YAML et lecture bornée de pièces Android compatible minSdk. Vérification encore en cours ; aucune preuve d'envoi ni stockage Supabase hébergé. Les trois écarts non verts ne sont pas déclarés clos sans résultat.
+
+
+## 45. Correction contradictoire du parcours natif
+50d91f9a 46241710218 : deuxième AuthFailure dans billingRealOwnerInteractions, pile abrégée. La fonction ly_auth_rate_limit limite effectivement le bucket installation/login à 5 tentatives sur 15 minutes. Une suite de 3 parcours cumule au moins 6 logins sur une installation. Fixture facturation distincte + installation dédiée par parcours (aucun affaiblissement production) et diagnostic HTTP explicite. Cause à confirmer par nouvelle recette. Révision 35cd59bd : 8 workflows 46242816645/46/47/49/51/52/59/61 déclenchés ; état en cours au relevé. Les deux erreurs de syntaxe YAML du commit 9b0444c7 ont été corrigées sur 35cd59bd. N3 SQL 46242705196 SUCCESS sur 9b0444c7. Ne pas reconstruire les acquis. Les preuves stockage hébergé, liaison logement et reprise de tous les événements restent ouvertes.
