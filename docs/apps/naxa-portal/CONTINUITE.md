@@ -46,3 +46,5 @@ Commit qualifié ecee9b80768c0b660590d887b13b89511e715554 : [NAXA Portal CI, run
 
 ## Passe B1/B2/B3 — 29/11/2026
 Construction : variantes statiques EN de travail et navigation de langue FR/EN, tarifs GRILLAD (GRD-013/014) et NAXA SECURITY (V1.1), estimation sur plans choisis avec refus de total si inconnus ou chevauchement hôtel/sécurité, préparation locale de demande sans envoi ni stockage serveur, guide d’orientation Academy, états d’accès prudents. CI Chromium 3 tailles et parcours principaux ajoutée ; résultats à constater. Fulfulde non publié faute de traduction relue ; anglais à vérifier. Aucune photo ajoutée (DNS de l’environnement de travail encore bloqué), aucune release ni démo officielle vérifiée. Aucun déploiement. Ville numérique exclue. B1/B2/B3 restent PARTIEL.
+
+CI f625e46d : static-contracts success ; browser failure avant scénarios (Ubuntu 26.04 non supporté par Playwright 1.51.1). Correctif runner Ubuntu 24.04 ; formulaire contact masqué sans JS pour éviter une soumission GET de données personnelles ; titre anglais amélioré. Relance à constater.
