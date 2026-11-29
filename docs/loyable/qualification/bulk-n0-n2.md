@@ -127,3 +127,5 @@ CAP-22 correction du garde client natif LoyableAuth.property : autoriser exclusi
 Correction structurelle SQL CAP-17 : suppression du suffixe accidentel dupliqué par expansion de remplacement JavaScript, validation structurelle d'une seule fonction bulk et d'un seul COMMIT ; aucune suppression de recette. Rejeu complet incluant CAP-22 natif et Maven.
 
 <!-- Rejeu technique intégral ARC/RES/ASC : sélecteurs Chromium h2 explicites avant/après restauration (c2da6a39), assertions métier conservées. Déclenchement simultané des workflows existants sur un SHA commun, sans déploiement. -->
+
+<!-- Rejeu complet Firebase + ARC/RES/ASC : compatibilité SDK candidate, vérification APK configuré, 8 combinaisons SQL et 5 parcours natifs obligatoires. Toutes les qualifications sur la même révision. -->
