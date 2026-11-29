@@ -40,12 +40,12 @@ end $$;
 SQL
 echo COTIZ_NATIVE_REAL_AUTH_PROFILE_DRAFT_RELOGIN_PASS
 psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
-do $ declare u uuid; begin
+do $room_assert$ declare u uuid; begin
  select id into u from public.cz_b1_profiles where phone='+237000000202';
  if (select count(*) from public.cz_b1_groups where creator=u and dossier->>'name'='Fixture server version' and version=2)<>1 then raise exception 'room server state incorrect';end if;
  if (select count(*) from public.cz_b1_receipts where actor=u and action='group_draft')<>1 then raise exception 'room draft receipt not unique';end if;
  if exists(select 1 from public.cz_b1_devices where member_id=u and revoked_at is null) then raise exception 'room logout missing';end if;
-end $;
+end $room_assert$;
 SQL
 echo COTIZ_NATIVE_ROOM_REAL_REPLAY_CONFLICT_PASS
 
