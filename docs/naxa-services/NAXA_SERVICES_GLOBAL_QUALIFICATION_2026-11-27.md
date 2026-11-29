@@ -77,3 +77,18 @@ B3-07 : exclusivement le bilan intelligent du CDC §26/11 ; les rappels hebdomad
 
 ### Revue B1-05 — 29 novembre
 Le replay terminal [46224459770/job 141226259145](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46224459770/job/141226259145) du SHA `a381466de0a9c193ca29d193f24d6d6520d8185f` démontre les huit conditions de preuve isolée B1-05 (voir collecte renforcée). `replay` signifie éligible à la qualification du candidat suivant, pas PASS_SCOPED anticipé. Les exigences B1-06 et B1-07 restent inchangées.
+
+
+### 29 novembre — clôture terminale de la campagne 0a6af9d
+SHA testé : `0a6af9d3947ad931874ea87d8fd2f2aef1fbcc26`. [Matrice 43](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157436), terminée en échec global. Huit marqueurs PASS_SCOPED lus dans les logs :
+- [B1-02 PASS_SCOPED](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157436/job/141231159472)
+- [B1-05 PASS_SCOPED](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157436/job/141231159453)
+- [B2-02 PASS_SCOPED](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157436/job/141231159429)
+- [B3-01 PASS_SCOPED](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157436/job/141231159648)
+- [B3-06 PASS_SCOPED](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157436/job/141231159558)
+- [B4-01 PASS_SCOPED](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157436/job/141231159587)
+- [B4-02 PASS_SCOPED](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157436/job/141231159564)
+- [B5-06 PASS_SCOPED](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157436/job/141231159609)
+Répartition B1 2/7, B2 1/5, B3 2/8, B4 2/7, B5 1/9, B6 0/7. B1-05 est le seul nouveau critère terminal par rapport à la référence historique ; B5-08, précédemment vert sur 10bb1313, n'est plus prouvé sur le nouveau SHA. Le cumul historique de critères distincts est 9/43, mais la qualification de cette révision est 8/43. Ne pas cumuler les SHA pour annoncer la livraison.
+
+Gate technique 13/13 [46225157494](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157494), replay [46225157522](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157522), backup [46225157443](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157443), APK debug [46225157437](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157437), PWA/reboot [46225157463](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157463) réussis. B5-08 [job 141228542921](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157505/job/141228542921) : correspondance Cloudflare échouée, délai dépassé, cohérent avec absence de déploiement autorisé ; build et précontrôle Edge réussis. B6-06 [job 141228430187](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46225157503/job/141228430187) : empreinte indépendante absente/invalide, autorisation requise. 35 non verts = 12 partial, 7 development, 14 external, 2 replay en échec. Les 19 critères partial/development ne sont pas tous réalisables sans matériel ou accès hébergé. Objectif de 20 nouvelles clôtures non atteint. Aucun abaissement de critères, aucun nouveau traitement partiel comptabilisé, aucun déploiement, signature, paiement ou changement de main. Mise à jour documentaire uniquement, pas de nouvelle recette du commit documentaire.
