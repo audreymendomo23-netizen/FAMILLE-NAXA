@@ -111,3 +111,5 @@ CAP-13/22 : préavis consigné, clôture à expiration effective et renouvelleme
 CAP-13/22 : calendrier jour/mois Web et Compose, début/fin/échéance/préavis, inscription préavis, clôture et renouvellement à loyer inchangé ; tests E2E bail historique et lecture locataire. Relance globale.
 
 Natif : rafraîchissement et navigation avancés synchronisés sur état enabled via tags stables, erreur de chargement explicitement contrôlée, diagnostics individuels des choix ; vérification de persistance du préavis et événement calendrier. Relance complète.
+
+CAP-17 règlement final après partiel, refus surpaiement, solde 0 bailleur et locataire ; CAP-13/22 conflit de renouvellement avec rollback atomique. Recettes SQL/Chromium/Compose étendues, relance globale.

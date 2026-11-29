@@ -220,6 +220,17 @@ begin
  r:=public.ly_property_bulk(a,o,dev,'renew_lease',inp);if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'renew_lease',inp) is distinct from r then raise exception 'renew/replay %',r;end if;
  if not exists(select 1 from public.ly_property_lease where id=(inp->>'event_id')::uuid and starts_on='2026-07-01' and ends_on='2026-07-31' and monthly_rent=50000) then raise exception 'renewal date/rent';end if;
  if public.ly_property_bulk(a,o,dev,'renew_lease',inp||jsonb_build_object('event_id',gen_random_uuid())) is not null then raise exception 'duplicate renewal';end if;
+ -- A renewal overlapping the original December lease must roll back atomically.
+ pay:=(inp->>'event_id')::uuid;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',pay,'ends_on','2027-01-31','confirmed',true);
+ r:=public.ly_property_bulk(a,o,dev,'renew_lease',inp);
+ if r->>'ok'='true' or exists(select 1 from public.ly_property_lease where id=(inp->>'event_id')::uuid) or exists(select 1 from public.ly_property_lease_renewal where previous_id=pay) then raise exception 'renewal overlap rollback';end if;
+ -- Full settlement after partial settlement; no additional payment may enter.
+ select id into pay from public.ly_property_rebill where org_id=o;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'rebill_id',pay,'amount',6000,'channel','cash','reference','REBILL-PAY-FINAL','confirmed',true);
+ r:=public.ly_property_bulk(a,o,dev,'settle_rebill',inp);if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'settle_rebill',inp) is distinct from r then raise exception 'rebill final settlement';end if;
+ if public.ly_property_bulk(a,o,dev,'bulk_list','{}')#>>'{data,rebills,0,balance}' is distinct from '0' or public.ly_property_bulk(tenant,personal,td,'bulk_list','{}')#>>'{data,rebills,0,balance}' is distinct from '0' then raise exception 'rebill zero balance';end if;
+ if public.ly_property_bulk(a,o,dev,'settle_rebill',inp||jsonb_build_object('event_id',gen_random_uuid(),'amount',1,'reference','REBILL-PAY-EXCESS')) is not null then raise exception 'rebill after full settlement';end if;
  if has_function_privilege('authenticated','public.ly_property_bulk(uuid,uuid,uuid,text,jsonb)','EXECUTE') or has_table_privilege('authenticated','public.ly_property_contract','SELECT') then raise exception 'advanced ACL';end if;
 end$ly$;
 rollback;
