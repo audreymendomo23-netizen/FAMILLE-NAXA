@@ -107,3 +107,5 @@ CAP-14 justificatif privé lié à déclaration locative, upload locataire, lect
 CAP-14 Chromium : isoler le résumé de déclaration dans un paragraphe visible pour conserver l'assertion exacte malgré les nouveaux contrôles justificatifs ; vérifier aussi l'état pending par session authentifiée. Relance des neuf workflows.
 
 CAP-13/22 : préavis consigné, clôture à expiration effective et renouvellement explicite à loyer inchangé, nouveaux baux sans chevauchement, maintien historique et blocage nouvelles échéances après clôture. SQL et transport ; UI en tranche suivante.
+
+CAP-13/22 : calendrier jour/mois Web et Compose, début/fin/échéance/préavis, inscription préavis, clôture et renouvellement à loyer inchangé ; tests E2E bail historique et lecture locataire. Relance globale.

@@ -1176,3 +1176,7 @@ bab90e8c, 2858b353 et 677fc57c : chacun 9/9 SUCCESS, dont parcours natifs 462622
 
 ## 97. CAP-13/22 — préavis, fin effective et renouvellement
 Conformément aux CAP-13 et CAP-22 du cahier : registre append-only préavis (date et fin proposée, sans effet automatique), clôture explicite uniquement après terme contractuel écoulé, maintien dettes/archives et blocage nouvelles échéances ; renouvellement explicite par nouveau bail contigu, même loyer et mêmes contrôles de conflit/adhésion que création existante. Pas de règle de préavis légal ou révision automatique inventée, pas de résiliation anticipée automatisée. SQL RLS/ACL et transport ; tests replay, droits, bornes, conflit de renouvellement, lecture locataire. Interfaces/calendrier à raccorder. Aucun déploiement.
+
+
+## 98. CAP-13/22 interfaces et parcours E2E
+Calendrier jour/mois, dates du bail, échéances et préavis, accès bailleur/locataire borné au périmètre. Interface bailleur consigne préavis et clôture effective avec motif, renouvelle explicitement au loyer inchangé, sans règle de révision ni résiliation anticipée. Recettes navigateur et Compose sur bail synthétique juin, préavis 10 juin, fin 30 juin et renouvellement juillet ; lecture locataire et filtre jour. Aucun statut vert anticipé, aucun déploiement.
