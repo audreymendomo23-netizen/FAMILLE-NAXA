@@ -37,7 +37,7 @@ grant update(phone,email,civilite,contact_name,contact_phone,updated_by,updated_
 create function public.ly_property_workspace(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $ly$
 declare eid uuid; old public.ly_property_event%rowtype; u public.ly_property_unit%rowtype; l public.ly_property_lease%rowtype; d public.ly_property_due%rowtype; m public.ly_auth_tenant_memberships%rowtype; revision bigint; prior_count integer; total bigint; rent bigint; vdate date; enddate date; site uuid; label text; result jsonb; amt bigint; channel text; ref text; receipt jsonb; previous_balance bigint; due_balance bigint; daynum integer; month_start date; month_end date; generated integer:=0; candidate date; vkind text; vnote text; vquote uuid; event_input jsonb; phone_value text; contact_value text; contact_phone_value text;
 begin
- if not public.ly_bill_owner(p_actor,p_org) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) or jsonb_typeof(p_input)<>'object' then return null;end if;
+ if not (public.ly_bill_owner(p_actor,p_org) or public.ly_arch_manager_operation(p_actor,p_org,p_operation,p_input)) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) or jsonb_typeof(p_input)<>'object' then return null;end if;
  if p_operation='list' then
  return jsonb_build_object('ok',true,'data',jsonb_build_object(
  'sites',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name) order by name) from public.ly_auth_sites where org_id=p_org and active),'[]'::jsonb),
@@ -321,7 +321,7 @@ create function public.ly_property_bulk(p_actor uuid,p_org uuid,p_device uuid,p_
 declare is_owner boolean;is_tenant boolean;eid uuid;old public.ly_property_bulk_event%rowtype;l public.ly_property_lease%rowtype;d public.ly_property_due%rowtype;ct public.ly_property_contract%rowtype;decl public.ly_property_declaration%rowtype;rem public.ly_property_reminder%rowtype;ex public.ly_property_charge%rowtype;rb public.ly_property_rebill%rowtype;av public.ly_property_advance%rowtype;target_org uuid;amt bigint;bal bigint;total bigint:=0;ch text;ref text;note text;choice text;lev integer;part jsonb;alloc jsonb:='[]';pid uuid;ids uuid[]:='{}';res jsonb;result jsonb;month text;site uuid;notice_date date;end_date date;
 begin
  if jsonb_typeof(p_input) is distinct from 'object' or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) then return null;end if;
- is_owner:=public.ly_bill_owner(p_actor,p_org) and public.ly_bill_active(p_org);
+ is_owner:=(public.ly_bill_owner(p_actor,p_org) or public.ly_arch_manager_operation(p_actor,p_org,p_operation,p_input)) and public.ly_bill_active(p_org);
  is_tenant:=exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id and o.active join public.ly_auth_personal_tenants pt on pt.account_id=a.id and pt.personal_org_id=a.org_id where a.id=p_actor and a.org_id=p_org and a.role_code='tenant' and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1']);
  if not is_owner and not is_tenant then return null;end if;
  if p_operation='bulk_list' then
@@ -771,4 +771,134 @@ create function public.ly_property_owner_notification_candidates(p_limit integer
 $notify$;
 revoke all on function public.ly_property_owner_notification_candidates(integer) from public,anon,authenticated;
 grant execute on function public.ly_property_owner_notification_candidates(integer) to service_role;
+
+-- ARC/RES/ASC: distinct entitlement, operational delegations and financial participation.
+create table public.ly_architecture(org_id uuid primary key references public.ly_auth_orgs(id),premium_entitled boolean not null default false,multisite boolean not null default false,multi_owner boolean not null default false,multi_associate boolean not null default false,revision bigint not null default 0,check(premium_entitled or not(multisite or multi_owner or multi_associate)));
+create table public.ly_manager_grant(org_id uuid not null,account_id uuid not null,site_id uuid not null,capability text not null check(capability in ('property','tenant','lease','payment','expense','deposit','reminder','report','supervision')),can_read boolean not null,can_write boolean not null,amount_limit bigint check(amount_limit between 0 and 1000000000),primary key(account_id,site_id,capability),foreign key(account_id,org_id) references public.ly_auth_accounts(id,org_id),foreign key(site_id,org_id) references public.ly_auth_sites(id,org_id),check(not can_write or can_read));
+create table public.ly_manager_caretaker(org_id uuid not null,manager_id uuid not null,caretaker_id uuid not null,site_id uuid not null,primary key(caretaker_id,site_id),foreign key(manager_id,org_id) references public.ly_auth_accounts(id,org_id),foreign key(caretaker_id,org_id) references public.ly_auth_accounts(id,org_id),foreign key(site_id,org_id) references public.ly_auth_sites(id,org_id));
+create table public.ly_associate_share(org_id uuid not null,account_id uuid not null,unit_id uuid not null,effective_month date not null check(extract(day from effective_month)=1),bps integer not null check(bps between 0 and 10000),convention text not null check(length(trim(convention)) between 5 and 160),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),primary key(account_id,unit_id,effective_month),foreign key(account_id,org_id) references public.ly_auth_accounts(id,org_id),foreign key(unit_id,org_id) references public.ly_property_unit(id,org_id));
+create table public.ly_associate_payment(id uuid primary key,org_id uuid not null,account_id uuid not null,month date not null check(extract(day from month)=1),amount bigint not null check(amount between 1 and 1000000000),channel text not null check(channel in ('cash','mtn_momo','orange_money')),reference text not null check(length(trim(reference)) between 3 and 120),occurred_on date not null,actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),unique(org_id,channel,reference),foreign key(account_id,org_id) references public.ly_auth_accounts(id,org_id));
+create table public.ly_associate_payment_reversal(payment_id uuid primary key references public.ly_associate_payment(id),actor uuid not null references public.ly_auth_accounts(id),reason text not null check(length(trim(reason)) between 10 and 500),created_at timestamptz not null default now());
+create table public.ly_arch_event(org_id uuid not null,actor uuid not null,event_id uuid not null,operation text not null,input jsonb not null,result jsonb not null,created_at timestamptz not null default now(),primary key(org_id,actor,event_id));
+do $arc$ declare t text;begin foreach t in array array['ly_architecture','ly_manager_grant','ly_manager_caretaker','ly_associate_share','ly_associate_payment','ly_associate_payment_reversal','ly_arch_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert,update,delete on public.%I to service_role',t);end loop;end $arc$;
+create function public.ly_arch_associate_enabled(p_org uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $arc$
+ select public.ly_bill_active(p_org) and exists(select 1 from public.ly_architecture where org_id=p_org and premium_entitled and multi_associate)
+$arc$;
+create function public.ly_arch_manager_access(p_actor uuid,p_org uuid,p_site uuid,p_cap text,p_write boolean,p_amount bigint default null) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $arc$
+ select public.ly_bill_active(p_org) and exists(select 1 from public.ly_auth_accounts a join public.ly_auth_scopes sc on sc.account_id=a.id and sc.org_id=a.org_id join public.ly_auth_sites st on st.id=sc.site_id and st.org_id=sc.org_id and st.active join public.ly_manager_grant g on g.account_id=a.id and g.site_id=sc.site_id and g.org_id=a.org_id where a.id=p_actor and a.org_id=p_org and a.role_code='manager' and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] and sc.site_id=p_site and g.capability=p_cap and g.can_read and (not p_write or g.can_write and (p_amount is null or g.amount_limit is not null and p_amount between 1 and g.amount_limit)))
+$arc$;
+create function public.ly_arch_manager_operation(p_actor uuid,p_org uuid,p_op text,p jsonb) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $arc$
+declare st uuid; cap text; amount_limit bigint; uid uuid; lid uuid; did uuid; financial boolean:=false;
+begin
+ -- Deliberately exclude inventory quantity changes, organization-wide reports, account/ownership writes and unsafe multi-target operations.
+ case
+ when p_op='create_building' then st:=(p->>'site_id')::uuid;cap:='property';
+ when p_op in ('rename_unit','save_unit_profile','unit_photo_prepare','unit_photo_register','unit_photo_get') then uid:=(p->>'unit_id')::uuid;cap:='property';
+ when p_op='save_tenant_contact' then select site_id into st from public.ly_auth_tenant_memberships where id=(p->>'membership_id')::uuid and landlord_org_id=p_org and state='active';cap:='tenant';
+ when p_op='create_lease' then uid:=(p->>'unit_id')::uuid;cap:='lease';
+ when p_op in ('create_due','generate_schedule','record_lease_notice','close_lease','renew_lease','save_renewal_reminder','contract_prepare','contract_register') then lid:=(p->>'lease_id')::uuid;cap:='lease';
+ when p_op in ('contract_get','contract_revoke') then select lease_id into lid from public.ly_property_contract where id=(p->>'contract_id')::uuid and org_id=p_org;cap:='lease';
+ when p_op='record_charge' then uid:=(p->>'unit_id')::uuid;cap:='expense';financial:=true;
+ when p_op in ('expense_proof_prepare','expense_proof_register','expense_proof_get') then select unit_id into uid from public.ly_property_charge where id=(p->>'expense_id')::uuid and org_id=p_org;cap:='expense';
+ when p_op='confirm_payment' then did:=(p->>'due_id')::uuid;cap:='payment';financial:=true;
+ when p_op='record_deposit' then lid:=(p->>'lease_id')::uuid;cap:='deposit';financial:=true;
+ when p_op='draft_reminder' then did:=(p->>'due_id')::uuid;cap:='reminder';
+ when p_op in ('decide_reminder','publish_rent_reminder','prepare_reminder_share','queue_manual_reminder_email','attest_external_reminder') then select due_id into did from public.ly_property_reminder where id=(p->>'reminder_id')::uuid and org_id=p_org;cap:='reminder';
+ else return false;end case;
+ if did is not null then select lease_id into lid from public.ly_property_due where id=did and org_id=p_org;end if;
+ if lid is not null then select unit_id into uid from public.ly_property_lease where id=lid and org_id=p_org;end if;
+ if uid is not null then select site_id into st from public.ly_property_unit where id=uid and org_id=p_org;end if;
+ if financial then amount_limit:=(p->>'amount')::bigint;if amount_limit is null then return false;end if;end if;
+ return coalesce(public.ly_arch_manager_access(p_actor,p_org,st,cap,p_op not in ('unit_photo_get','expense_proof_get','contract_get'),amount_limit),false);
+exception when invalid_text_representation or numeric_value_out_of_range then return false;
+end $arc$;
+create function public.ly_arch_workspace(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $arc$
+declare a public.ly_auth_accounts%rowtype; cfg public.ly_architecture%rowtype; owner boolean; eid uuid; target uuid; st uuid; uid uuid; effective date; bp integer; cap text; kind text; lim bigint; rowdata jsonb; old public.ly_arch_event%rowtype; result jsonb; selected uuid[]; m date; total bigint; revenue bigint; expenses bigint; share_value bigint; sent bigint; v jsonb;
+begin
+ select * into a from public.ly_auth_accounts where id=p_actor and org_id=p_org and active and not reset_pending and not password_change_required and discovery_completed and tour_completed and accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'];
+ if not found or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) or jsonb_typeof(p) is distinct from 'object' then return null;end if;
+ owner:=a.role_code='owner';
+ select * into cfg from public.ly_architecture where org_id=p_org;
+ if p_operation='architecture_status' and owner then
+  return jsonb_build_object('ok',true,'data',jsonb_build_object('premium_entitled',coalesce(cfg.premium_entitled,false),'multisite',coalesce(cfg.multisite,(select count(*)>1 from public.ly_auth_sites where org_id=p_org and active)),'multi_owner',coalesce(cfg.multi_owner,exists(select 1 from public.ly_property_principal where org_id=p_org)),'multi_associate',coalesce(cfg.multi_associate,false),'revision',coalesce(cfg.revision,0)));
+ elsif p_operation='architecture_members' and owner then
+  return jsonb_build_object('ok',true,'data',jsonb_build_object('members',coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'name',x.display_name,'role',x.role_code,'active',x.active,'sites',(select coalesce(jsonb_agg(site_id),'[]') from public.ly_auth_scopes where account_id=x.id)) order by x.display_name) from public.ly_auth_accounts x where x.org_id=p_org and x.role_code in ('manager','concierge','associate')),'[]'),'sites',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name)) from public.ly_auth_sites where org_id=p_org and active),'[]'),'units',coalesce((select jsonb_agg(jsonb_build_object('id',u.id,'label',u.label,'site_id',u.site_id,'building_id',(select pr.building_id from public.ly_property_unit_profile pr where pr.unit_id=u.id order by pr.created_at desc,pr.id desc limit 1))) from public.ly_property_unit u where u.org_id=p_org),'[]'),'buildings',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name,'site_id',site_id)) from public.ly_property_building where org_id=p_org),'[]'),'grants',coalesce((select jsonb_agg(to_jsonb(g)) from public.ly_manager_grant g where g.org_id=p_org),'[]'),'hierarchy',coalesce((select jsonb_agg(to_jsonb(h)) from public.ly_manager_caretaker h where h.org_id=p_org),'[]'),'shares',coalesce((select jsonb_agg(to_jsonb(sh)) from public.ly_associate_share sh where sh.org_id=p_org),'[]'),'payments',coalesce((select jsonb_agg(to_jsonb(vp)||jsonb_build_object('reversed',r.payment_id is not null)) from public.ly_associate_payment vp left join public.ly_associate_payment_reversal r on r.payment_id=vp.id where vp.org_id=p_org),'[]')));
+ elsif p_operation='manager_view' and a.role_code='manager' then
+  return jsonb_build_object('ok',true,'data',jsonb_build_object(
+   'units',coalesce((select jsonb_agg(jsonb_build_object('id',u.id,'label',u.label,'site_id',u.site_id,'site',st.name)) from public.ly_property_unit u join public.ly_auth_sites st on st.id=u.site_id where u.org_id=p_org and public.ly_arch_manager_access(p_actor,p_org,u.site_id,'property',false)),'[]'),
+   'leases',coalesce((select jsonb_agg(jsonb_build_object('id',l.id,'unit_id',l.unit_id,'unit',u.label,'starts_on',l.starts_on,'ends_on',l.ends_on,'monthly_rent',l.monthly_rent)) from public.ly_property_lease l join public.ly_property_unit u on u.id=l.unit_id where l.org_id=p_org and public.ly_arch_manager_access(p_actor,p_org,u.site_id,'lease',false)),'[]'),
+   'dues',coalesce((select jsonb_agg(jsonb_build_object('id',d.id,'unit',u.label,'due_on',d.due_on,'amount',d.amount,'balance',d.amount-coalesce((select sum(amount) from public.ly_property_payment where due_id=d.id),0))) from public.ly_property_due d join public.ly_property_lease l on l.id=d.lease_id join public.ly_property_unit u on u.id=l.unit_id where d.org_id=p_org and public.ly_arch_manager_access(p_actor,p_org,u.site_id,'payment',false)),'[]'),
+   'charges',coalesce((select jsonb_agg(jsonb_build_object('id',c.id,'unit',u.label,'description',c.description,'amount',c.amount,'occurred_on',c.occurred_on)) from public.ly_property_charge c join public.ly_property_unit u on u.id=c.unit_id where c.org_id=p_org and public.ly_arch_manager_access(p_actor,p_org,u.site_id,'expense',false)),'[]'),
+   'tenants',coalesce((select jsonb_agg(jsonb_build_object('id',tm.id,'name',ta.display_name,'site_id',tm.site_id,'phone',coalesce(tc.phone,''),'email',coalesce(tc.email,''),'civilite',coalesce(tc.civilite,''),'contact_name',coalesce(tc.contact_name,''),'contact_phone',coalesce(tc.contact_phone,''))) from public.ly_auth_tenant_memberships tm join public.ly_auth_accounts ta on ta.id=tm.tenant_id and ta.active left join public.ly_property_tenant_contact tc on tc.membership_id=tm.id and tc.org_id=tm.landlord_org_id where tm.landlord_org_id=p_org and tm.state='active' and public.ly_arch_manager_access(p_actor,p_org,tm.site_id,'tenant',false)),'[]'),
+   'caretakers',coalesce((select jsonb_agg(jsonb_build_object('id',c.id,'name',c.display_name,'site_id',h.site_id)) from public.ly_manager_caretaker h join public.ly_auth_accounts c on c.id=h.caretaker_id and c.active where h.org_id=p_org and h.manager_id=p_actor and public.ly_arch_manager_access(p_actor,p_org,h.site_id,'supervision',false)),'[]'),
+   'grants',coalesce((select jsonb_agg(to_jsonb(g)) from public.ly_manager_grant g join public.ly_auth_scopes sc on sc.account_id=g.account_id and sc.site_id=g.site_id and sc.org_id=g.org_id where g.account_id=p_actor and g.org_id=p_org),'[]')));
+ elsif p_operation='associate_view' and (a.role_code='associate' or owner) then
+  if not public.ly_arch_associate_enabled(p_org) then return null;end if;
+  target:=case when owner then (p->>'account_id')::uuid else p_actor end;
+  if not exists(select 1 from public.ly_auth_accounts where id=target and org_id=p_org and role_code='associate' and active) then return null;end if;
+  m:=(p->>'month')::date;if m is null or extract(day from m)<>1 then return null;end if;
+  -- Only own positive versioned shares and currently authorized sites; no tenant identity or raw journal.
+  with scoped as (select distinct on (sh.unit_id) sh.unit_id,sh.bps,sh.convention from public.ly_associate_share sh join public.ly_property_unit u on u.id=sh.unit_id and u.org_id=sh.org_id join public.ly_auth_scopes sc on sc.account_id=target and sc.org_id=p_org and sc.site_id=u.site_id join public.ly_auth_sites si on si.id=u.site_id and si.active where sh.org_id=p_org and sh.account_id=target and sh.effective_month<=m order by sh.unit_id,sh.effective_month desc),
+  calc as (select u.id,u.label,sh.bps,sh.convention,
+   coalesce((select sum(d.amount) from public.ly_property_due d join public.ly_property_lease l on l.id=d.lease_id where l.unit_id=u.id and d.due_on>=m and d.due_on<m+interval '1 month'),0) expected,
+   coalesce((select sum(pp.amount) from public.ly_property_payment pp join public.ly_property_due d on d.id=pp.due_id join public.ly_property_lease l on l.id=d.lease_id where l.unit_id=u.id and (pp.confirmed_at at time zone 'Africa/Douala')::date>=m and (pp.confirmed_at at time zone 'Africa/Douala')::date<m+interval '1 month'),0) collected,
+   coalesce((select sum(c.amount) from public.ly_property_charge c where c.unit_id=u.id and c.kind='expense' and c.occurred_on>=m and c.occurred_on<m+interval '1 month'),0) expense,
+   exists(select 1 from public.ly_property_principal_assignment pa where pa.unit_id=u.id and pa.effective_month<=m) third_party
+   from scoped sh join public.ly_property_unit u on u.id=sh.unit_id where sh.bps>0)
+  select coalesce(jsonb_agg(jsonb_build_object('id',id,'label',label,'bps',bps,'expected',expected,'collected',collected,'expense',expense,'net',collected-expense,'share',case when third_party then null else round(greatest(0,collected-expense)*bps/10000.0) end,'third_party',third_party) order by label),'[]'),sum(case when not third_party then round(greatest(0,collected-expense)*bps/10000.0) end) into rowdata,share_value from calc;
+  select coalesce(sum(vp.amount),0) into sent from public.ly_associate_payment vp where vp.org_id=p_org and vp.account_id=target and vp.month=m and not exists(select 1 from public.ly_associate_payment_reversal r where r.payment_id=vp.id);
+  return jsonb_build_object('ok',true,'data',jsonb_build_object('month',m,'units',rowdata,'indicative_share',share_value,'paid',sent,'balance',case when share_value is null then null else share_value-sent end,'payments',coalesce((select jsonb_agg(jsonb_build_object('id',vp.id,'amount',vp.amount,'occurred_on',vp.occurred_on,'reference',vp.reference,'channel',vp.channel,'reversed',r.payment_id is not null)) from public.ly_associate_payment vp left join public.ly_associate_payment_reversal r on r.payment_id=vp.id where vp.org_id=p_org and vp.account_id=target and vp.month=m),'[]')));
+ end if;
+ if not owner then return null;end if;
+ eid:=(p->>'event_id')::uuid;if eid is null then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended('loyable-property:'||p_org::text,0));
+ select * into old from public.ly_arch_event where org_id=p_org and actor=p_actor and event_id=eid;
+ if found then if old.operation=p_operation and old.input=p then return old.result;else return jsonb_build_object('ok',false,'error','event_conflict');end if;end if;
+ target:=nullif(p->>'account_id','')::uuid;
+ if p_operation='architecture_save' then
+  if jsonb_typeof(p->'multisite') is distinct from 'boolean' or jsonb_typeof(p->'multi_owner') is distinct from 'boolean' or jsonb_typeof(p->'multi_associate') is distinct from 'boolean' then return null;end if;
+  if ((p->>'multisite')::boolean or (p->>'multi_owner')::boolean or (p->>'multi_associate')::boolean) and not coalesce(cfg.premium_entitled,false) then return null;end if;
+  if not (p->>'multisite')::boolean and (select count(*) from public.ly_auth_sites where org_id=p_org and active)>1 then return null;end if;
+  insert into public.ly_architecture(org_id,multisite,multi_owner,multi_associate,revision) values(p_org,(p->>'multisite')::boolean,(p->>'multi_owner')::boolean,(p->>'multi_associate')::boolean,1) on conflict(org_id) do update set multisite=excluded.multisite,multi_owner=excluded.multi_owner,multi_associate=excluded.multi_associate,revision=ly_architecture.revision+1;
+ elsif p_operation='member_active' then
+  if jsonb_typeof(p->'active') is distinct from 'boolean' or not exists(select 1 from public.ly_auth_accounts where id=target and org_id=p_org and role_code in ('manager','concierge','associate')) then return null;end if;
+  if (p->>'active')::boolean and exists(select 1 from public.ly_auth_accounts where id=target and role_code='associate') and not public.ly_arch_associate_enabled(p_org) then return null;end if;
+  update public.ly_auth_accounts set active=(p->>'active')::boolean where id=target and org_id=p_org;
+  update public.ly_auth_devices set revoked=true where account_id=target;
+ elsif p_operation='manager_grant' then
+  st:=(p->>'site_id')::uuid;cap:=p->>'capability';lim:=nullif(p->>'amount_limit','')::bigint;
+  if jsonb_typeof(p->'read') is distinct from 'boolean' or jsonb_typeof(p->'write') is distinct from 'boolean' or not exists(select 1 from public.ly_auth_accounts x join public.ly_auth_scopes sc on sc.account_id=x.id and sc.org_id=x.org_id where x.id=target and x.org_id=p_org and x.role_code='manager' and sc.site_id=st) then return null;end if;
+  insert into public.ly_manager_grant values(p_org,target,st,cap,(p->>'read')::boolean,(p->>'write')::boolean,lim) on conflict(account_id,site_id,capability) do update set can_read=excluded.can_read,can_write=excluded.can_write,amount_limit=excluded.amount_limit;
+ elsif p_operation='manager_assign_caretaker' then
+  st:=(p->>'site_id')::uuid;
+  if not exists(select 1 from public.ly_auth_accounts x join public.ly_auth_scopes sc on sc.account_id=x.id and sc.org_id=x.org_id where x.id=target and x.org_id=p_org and x.role_code='manager' and sc.site_id=st) or not exists(select 1 from public.ly_auth_accounts x join public.ly_auth_scopes sc on sc.account_id=x.id and sc.org_id=x.org_id where x.id=(p->>'caretaker_id')::uuid and x.org_id=p_org and x.role_code='concierge' and sc.site_id=st) then return null;end if;
+  if p->>'assigned'='false' then delete from public.ly_manager_caretaker where org_id=p_org and caretaker_id=(p->>'caretaker_id')::uuid and site_id=st and manager_id=target;
+  else insert into public.ly_manager_caretaker values(p_org,target,(p->>'caretaker_id')::uuid,st) on conflict(caretaker_id,site_id) do update set manager_id=excluded.manager_id;end if;
+ elsif p_operation='associate_share' then
+  if not public.ly_arch_associate_enabled(p_org) or not exists(select 1 from public.ly_auth_accounts where id=target and org_id=p_org and role_code='associate' and active) or p->>'confirmed' is distinct from 'true' then return null;end if;
+  effective:=(p->>'month')::date;bp:=(p->>'bps')::integer;kind:=p->>'scope_kind';
+  if effective is null or effective<date_trunc('month',now() at time zone 'Africa/Douala')::date or extract(day from effective)<>1 or bp is null or bp not between 0 and 10000 or length(trim(coalesce(p->>'convention',''))) not between 5 and 160 then return null;end if;
+  select array_agg(u.id) into selected from public.ly_property_unit u where u.org_id=p_org and (kind='organization' or kind='site' and u.site_id=(p->>'scope_id')::uuid or kind='building' and (select pr.building_id from public.ly_property_unit_profile pr where pr.unit_id=u.id order by pr.created_at desc,pr.id desc limit 1)=(p->>'scope_id')::uuid or kind='unit' and u.id=(p->>'scope_id')::uuid or kind='units' and p->'unit_ids' ? u.id::text);
+  if coalesce(cardinality(selected),0)=0 or exists(select 1 from public.ly_property_unit u where u.id=any(selected) and not exists(select 1 from public.ly_auth_scopes sc where sc.account_id=target and sc.org_id=p_org and sc.site_id=u.site_id)) then return null;end if;
+  if exists(select 1 from public.ly_associate_share sh where sh.account_id=target and sh.unit_id=any(selected) and sh.effective_month>=effective) then return null;end if;
+  -- Test all future boundaries, including already scheduled changes by other associates.
+  if exists(select 1 from unnest(selected) as un(id) cross join lateral (select effective as boundary union select sh.effective_month from public.ly_associate_share sh where sh.unit_id=un.id and sh.effective_month>=effective) b where bp+coalesce((select sum(x.bps) from (select distinct on (sh.account_id) sh.bps from public.ly_associate_share sh where sh.unit_id=un.id and sh.account_id<>target and sh.effective_month<=b.boundary order by sh.account_id,sh.effective_month desc)x),0)>10000) then return jsonb_build_object('ok',false,'error','share_over_100');end if;
+  insert into public.ly_associate_share(org_id,account_id,unit_id,effective_month,bps,convention,actor) select p_org,target,un.id,effective,bp,trim(p->>'convention'),p_actor from unnest(selected) as un(id);
+ elsif p_operation='associate_payment' then
+  if not public.ly_arch_associate_enabled(p_org) or p->>'confirmed' is distinct from 'true' or not exists(select 1 from public.ly_auth_accounts where id=target and org_id=p_org and role_code='associate' and active) then return null;end if;
+  m:=(p->>'month')::date;
+  if not exists(select 1 from public.ly_associate_share where org_id=p_org and account_id=target and effective_month<=m and bps>0) or (p->>'occurred_on')::date>(now() at time zone 'Africa/Douala')::date then return null;end if;
+  insert into public.ly_associate_payment(id,org_id,account_id,month,amount,channel,reference,occurred_on,actor) values(eid,p_org,target,m,(p->>'amount')::bigint,p->>'channel',trim(p->>'reference'),(p->>'occurred_on')::date,p_actor);
+ elsif p_operation='associate_payment_reverse' then
+  if not public.ly_arch_associate_enabled(p_org) or not exists(select 1 from public.ly_associate_payment where id=(p->>'payment_id')::uuid and org_id=p_org) then return null;end if;
+  insert into public.ly_associate_payment_reversal values((p->>'payment_id')::uuid,p_actor,trim(p->>'reason'),now());
+ else return null;end if;
+ result:=jsonb_build_object('ok',true,'data',jsonb_build_object('id',eid));
+ insert into public.ly_arch_event(org_id,actor,event_id,operation,input,result) values(p_org,p_actor,eid,p_operation,p,result);
+ return result;
+exception when invalid_text_representation or datetime_field_overflow or invalid_datetime_format or numeric_value_out_of_range or not_null_violation or check_violation or unique_violation or foreign_key_violation then return jsonb_build_object('ok',false,'error','invalid_or_duplicate');
+end $arc$;
+revoke all on function public.ly_arch_associate_enabled(uuid),public.ly_arch_manager_access(uuid,uuid,uuid,text,boolean,bigint),public.ly_arch_manager_operation(uuid,uuid,text,jsonb),public.ly_arch_workspace(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.ly_arch_associate_enabled(uuid),public.ly_arch_manager_access(uuid,uuid,uuid,text,boolean,bigint),public.ly_arch_manager_operation(uuid,uuid,text,jsonb),public.ly_arch_workspace(uuid,uuid,uuid,text,jsonb) to service_role;
+
 commit;
