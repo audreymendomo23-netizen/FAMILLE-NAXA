@@ -982,3 +982,7 @@ N4 SQL 46248163476 SUCCESS (réception finale et arriérés restants, doublons, 
 
 ## 59. Qualification fonctionnelle échéancier/quittance
 Les interactions Web et Compose sont maintenant testées de bout en bout : génération mensuelle, fin de février, refus de quittance prématurée, solde final, affichage de la quittance distincte, export PDF Web et lecture QR natif. Aucun scénario antérieur supprimé ; nouvelle campagne déclenchée. Charges, cautions, relances, comptabilité et autres CAP non encore implémentés restent ouverts.
+
+
+## 60. CAP-17/18/19/22 — registres financiers et synthèse
+Ajout devis et dépenses imputés au logement, références uniques et lien au devis même logement ; seuls les décaissements réels alimentent la synthèse, jamais le devis. Caution reçue, retenue et restituée : registre append-only distinct des loyers, justification, chronologie, solde non négatif ; aucune garantie commerciale ni état des lieux. Pages Web et Compose, synthèse par mois (attendu, encaissé, dépenses, trésorerie locative nette hors cautions), calendrier des échéances. Recettes SQL négatives ajoutées ; qualification UI et intégrations restant à vérifier. Le mois des encaissements est le mois de confirmation (Douala), non le mois du loyer. CAP-17/18/19/22 restent partiels tant que leurs autres exigences ne sont pas prouvées.

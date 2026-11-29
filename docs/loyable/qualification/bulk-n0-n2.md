@@ -49,3 +49,5 @@ N4 recettes supplémentaires : paiement final avec arriérés distincts, archive
 N4 CAP-13 échéancier mensuel transactionnel borné au bail, jour 31 rabattu au dernier jour du mois, rejeu stable et absence de doublons. CAP-15 quittance indépendante du reçu, uniquement période de loyer soldée, QR et lecture historique, rendu A4 PNG/PDF distinct. N3 baseline 587d5a2a 9/9 SUCCESS.
 
 Recettes N4 ajoutées : calendrier jour 31 et février, absence de quittance avant solde, encaissement final, quittance distincte et téléchargement PDF Chromium, parcours Compose et QR ZXing. Ne pas confondre quittance du mois avec dette totale.
+
+N4 CAP-17/18 tranches : registre devis/dépenses par logement, dépenses réelles séparées des devis, lien optionnel au devis même logement, caution reçue/restituée/retenue avec justification, contrôle solde et chronologie. UI Web/Compose, synthèse mensuelle de trésorerie hors caution et liste calendrier des échéances. Pas de refacturation, pièces privées, compte propriétaire/commission ou comptabilité complète prétendus terminés.
