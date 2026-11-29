@@ -536,3 +536,8 @@ Cahier des charges — Loyable · v1.0 · 31 octobre 2026                       
 
 
 Cahier des charges — Loyable · v1.0 · 31 octobre 2026                                                              Page 8
+
+
+## 17. Addendum de capitalisation — 29 novembre 2026
+
+Le cahier détaillé `docs/loyable/LOYABLE_CAHIER_DES_CHARGES_CENTRE_MAINTENANCE_INTERCONNEXION.md`, §33, constitue désormais la matrice d'exécution des modules S1–S11, L1–L7 et addenda (CAP-01 à CAP-40). Le document historique reste la référence de l'identité graphique et des exigences non remplacées. En cas de contradiction, les décisions LOYABLE ultérieures et le cahier détaillé prévalent : abonnement unique 1 000 FCFA par chambre en gestion (pas les anciens paliers Essentiel/Pro/Réseau), aucun état des lieux (caution conservée), aucun paiement locatif confirmé automatiquement par SMS, reçu pour chaque paiement confirmé, quittance pour période soldée, accès locataire QR/lien propre et limité lors de la suspension du bailleur, contrats photo/PDF, parrainage trois filleuls payants, missions volontaires Réparation/Menuiserie, SECURITY et Google Drive personnel. Les autres arbitrages restent ouverts. Priorité de reprise : NAXA SERVICES (ERP/auth), NAXA (sessions/support/paiement/géolocalisation/BI), ZIPPLE (Web/PWA/QR/sync), compléments BOOTIK, GRILLAD, KIOSKO, COTIZ, NAXA HOTEL, JOBLY, CAMPUS237, WideMeet et NAXA SECURITY selon niveau de preuve. Aucun transfert de données ou de tarification, aucune certification par simple présence d'un document.
