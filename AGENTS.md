@@ -20,3 +20,6 @@
 - Isolation inter-applications et inter-organisations contrôlée côté serveur/RLS.
 - Aucune clé `service_role` côté client.
 - Android par APK depuis le site officiel NAXA, sans Play Store.
+
+## Instruction obligatoire spécifique à COTIZ
+- Avant toute intervention sur COTIZ, lire intégralement [le prompt maître d'exécution COTIZ](docs/cotiz/COTIZ_PROMPT_MAITRE_EXECUTION.md), le CDC V2.1 et la continuité. Appliquer ses six portes par bulk, les preuves et le cycle contradictoire, sans déroger aux règles générales ci-dessus ni aux restrictions explicites de la passe. Cette instruction ne modifie pas le périmètre des autres applications.
