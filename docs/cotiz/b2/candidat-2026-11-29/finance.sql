@@ -22,8 +22,13 @@ create table public.cz_b2_evidence(id uuid primary key default gen_random_uuid()
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('cotiz-b2-proof-private','cotiz-b2-proof-private',false,5242880,array['image/jpeg','image/png','application/pdf']);
 create policy cotiz_b2_storage_deny_direct on storage.objects as restrictive for all to anon,authenticated using(bucket_id<>'cotiz-b2-proof-private') with check(bucket_id<>'cotiz-b2-proof-private');
 create table public.cz_b2_closure_reports(id uuid primary key default gen_random_uuid(),cycle_id uuid not null unique references public.cz_b2_cycles(id),requested_by uuid not null references public.cz_b1_profiles(id),approved_by uuid not null references public.cz_b1_profiles(id),rules_version int not null,report jsonb not null,created_at timestamptz not null default now(),check(requested_by<>approved_by));
+create table public.cz_b2_cashboxes(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),label text not null check(length(label) between 2 and 120),kind text not null check(kind in ('ordinary','solidarity')),responsible uuid not null references public.cz_b1_profiles(id),created_at timestamptz not null default now(),unique(cycle_id,label));
+create table public.cz_b2_cash_movements(id uuid primary key default gen_random_uuid(),cashbox_id uuid not null references public.cz_b2_cashboxes(id),kind text not null check(kind in ('contribution','expense','penalty','advance','regularization','restitution','reversal')),direction text not null check(direction in ('in','out')),amount_xaf bigint not null check(amount_xaf between 1 and 1000000000),declaration_id uuid unique references public.cz_b2_declarations(id),reverses_id uuid unique references public.cz_b2_cash_movements(id),actor uuid not null references public.cz_b1_profiles(id),approved_by uuid references public.cz_b1_profiles(id),state text not null default 'pending' check(state in ('pending','confirmed','refused')),note text not null check(length(note) between 3 and 250),entry_date date not null,created_at timestamptz not null default now(),decided_at timestamptz,check(actor<>approved_by),check((kind='contribution')=(declaration_id is not null)),check((kind='reversal')=(reverses_id is not null)));
+create table public.cz_b2_cash_counts(id uuid primary key default gen_random_uuid(),cashbox_id uuid not null references public.cz_b2_cashboxes(id),actor uuid not null references public.cz_b1_profiles(id),verified_by uuid references public.cz_b1_profiles(id),expected_xaf bigint not null,observed_xaf bigint not null check(observed_xaf>=0),state text not null default 'pending' check(state in ('pending','matched','difference','resolved')),resolves_id uuid unique references public.cz_b2_cash_counts(id),note text not null check(length(note) between 3 and 250),count_date date not null,created_at timestamptz not null default now(),verified_at timestamptz,check(actor<>verified_by));
+create table public.cz_b2_cash_periods(id uuid primary key default gen_random_uuid(),cashbox_id uuid not null references public.cz_b2_cashboxes(id),kind text not null check(kind in ('day','week','month')),from_date date not null,through_date date not null,requested_by uuid not null references public.cz_b1_profiles(id),approved_by uuid references public.cz_b1_profiles(id),state text not null default 'pending' check(state in ('pending','closed','cancelled')),report jsonb not null default '{}'::jsonb,created_at timestamptz not null default now(),closed_at timestamptz,check(from_date<=through_date),check(requested_by<>approved_by));
+create unique index cz_b2_cash_period_unique on public.cz_b2_cash_periods(cashbox_id,kind,from_date,through_date) where state<>'cancelled';
 do $acl$ declare t text; begin
- foreach t in array array['cycles','parts','obligations','payment_batches','declarations','ledger','reconciliation','turns','turn_swaps','cases','case_schedule','case_events','guarantors','discrepancy_events','evidence','closure_reports'] loop
+ foreach t in array array['cycles','parts','obligations','payment_batches','declarations','ledger','reconciliation','turns','turn_swaps','cases','case_schedule','case_events','guarantors','discrepancy_events','evidence','closure_reports','cashboxes','cash_movements','cash_counts','cash_periods'] loop
  execute format('alter table public.%I enable row level security','cz_b2_'||t);
  execute format('revoke all on public.%I from public,anon,authenticated','cz_b2_'||t);
  execute format('grant select,insert,update on public.%I to service_role','cz_b2_'||t);
@@ -35,7 +40,7 @@ create index cz_b2_declaration_obligation on public.cz_b2_declarations(obligatio
 create index cz_b2_cases_owner on public.cz_b2_cases(cycle_id,owner);
 create function public.cz_b2_action(p_actor uuid,p_session uuid,p_action text,p_payload jsonb,p_request uuid) returns jsonb
 language plpgsql security invoker set search_path=pg_catalog,public as $body$
-declare g public.cz_b1_groups%rowtype;c public.cz_b2_cycles%rowtype;o public.cz_b2_obligations%rowtype;d public.cz_b2_declarations%rowtype;k public.cz_b2_cases%rowtype;old public.cz_b1_receipts%rowtype;gid uuid;cid uuid;tid uuid;target uuid;amount bigint;obs bigint;why text;manager boolean;reviewer boolean;outj jsonb;mode text;kind text;pos int;part int;allocation jsonb;allocation_total bigint;batch uuid;sw public.cz_b2_turn_swaps%rowtype;f public.cz_b2_turns%rowtype;v public.cz_b2_turns%rowtype;
+declare g public.cz_b1_groups%rowtype;c public.cz_b2_cycles%rowtype;o public.cz_b2_obligations%rowtype;d public.cz_b2_declarations%rowtype;k public.cz_b2_cases%rowtype;old public.cz_b1_receipts%rowtype;gid uuid;cid uuid;tid uuid;target uuid;amount bigint;obs bigint;why text;manager boolean;reviewer boolean;outj jsonb;mode text;kind text;pos int;part int;allocation jsonb;allocation_total bigint;batch uuid;cash public.cz_b2_cashboxes%rowtype;movement public.cz_b2_cash_movements%rowtype;count_row public.cz_b2_cash_counts%rowtype;period_row public.cz_b2_cash_periods%rowtype;balance bigint;business_day date:=(now() at time zone 'Africa/Douala')::date;period_end date;period_start date;dir text;sw public.cz_b2_turn_swaps%rowtype;f public.cz_b2_turns%rowtype;v public.cz_b2_turns%rowtype;
 begin
  if p_request is null or not public.cz_b1_session_valid(p_actor,p_session) then raise exception 'unauthorized';end if;
  if not exists(select 1 from public.cz_b1_profiles where id=p_actor and verified and phone_verified) then raise exception 'forbidden';end if;
@@ -62,6 +67,10 @@ begin
  'evidence',coalesce((select jsonb_agg(to_jsonb(e)-'object_key'-'request_id') from public.cz_b2_evidence e join public.cz_b2_declarations y on y.id=e.declaration_id join public.cz_b2_obligations b on b.id=y.obligation_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer or b.member_id=p_actor)),'[]'),
  'closure_reports',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_closure_reports x join public.cz_b2_cycles z on z.id=x.cycle_id where z.group_id=gid and (manager or reviewer)),'[]'),
  'summaries',coalesce((select jsonb_agg(jsonb_build_object('cycle_id',z.id,'expected_xaf',coalesce((select sum(b.amount_xaf) from public.cz_b2_obligations b where b.cycle_id=z.id),0),'declared_xaf',coalesce((select sum(y.amount_xaf) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where b.cycle_id=z.id and y.state in ('declared','justified','confirmed','contested')),0),'confirmed_xaf',coalesce((select sum(y.amount_xaf) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where b.cycle_id=z.id and y.state='confirmed'),0),'reconciled_xaf',coalesce((select sum(y.amount_xaf) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id join public.cz_b2_reconciliation r on r.declaration_id=y.id where b.cycle_id=z.id and y.state='confirmed' and (r.state='matched' or exists(select 1 from public.cz_b2_discrepancy_events e where e.reconciliation_id=r.id and e.kind='resolved'))),0),'turns_remitted',(select count(*) from public.cz_b2_turns x where x.cycle_id=z.id and x.state='remitted'),'custody',false)) from public.cz_b2_cycles z where z.group_id=gid and (manager or reviewer)),'[]'),
+ 'cashboxes',coalesce((select jsonb_agg(to_jsonb(x)||jsonb_build_object('documented_balance_xaf',coalesce((select sum(case when m.direction='in' then m.amount_xaf else -m.amount_xaf end) from public.cz_b2_cash_movements m where m.cashbox_id=x.id and m.state='confirmed'),0),'custody',false)) from public.cz_b2_cashboxes x join public.cz_b2_cycles z on z.id=x.cycle_id where z.group_id=gid and (manager or reviewer or x.responsible=p_actor)),'[]'),
+ 'cash_movements',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_cash_movements x join public.cz_b2_cashboxes b on b.id=x.cashbox_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer or b.responsible=p_actor)),'[]'),
+ 'cash_counts',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_cash_counts x join public.cz_b2_cashboxes b on b.id=x.cashbox_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer or b.responsible=p_actor)),'[]'),
+ 'cash_periods',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_cash_periods x join public.cz_b2_cashboxes b on b.id=x.cashbox_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer or b.responsible=p_actor)),'[]'),
  'manager',manager,'controller',reviewer,'custody',false);
  end if;
  if p_action='b2_receipt' then
@@ -134,7 +143,7 @@ begin
  insert into public.cz_b2_ledger(cycle_id,source_id,kind,debit,credit,amount_xaf,actor,reason) values(cid,tid,'confirmation','documented_receipts','contributions',d.amount_xaf,p_actor,why);
  elsif p_action='b2_contest' and o.member_id=p_actor and d.state in ('declared','justified') then update public.cz_b2_declarations set state='contested' where id=tid;
  elsif p_action='b2_reject' and (manager or reviewer) and d.actor<>p_actor and d.state in ('justified','contested','declared') then update public.cz_b2_declarations set state='rejected',verifier=p_actor,verified_at=now() where id=tid;
- elsif p_action='b2_reverse' and reviewer and p_actor<>d.actor and p_actor<>d.verifier and d.state='confirmed' then
+ elsif p_action='b2_reverse' and reviewer and p_actor<>d.actor and p_actor<>d.verifier and d.state='confirmed' and not exists(select 1 from public.cz_b2_cash_movements x where x.declaration_id=d.id and (x.state='pending' or (x.state='confirmed' and not exists(select 1 from public.cz_b2_cash_movements y where y.reverses_id=x.id and y.state='confirmed')))) then
  update public.cz_b2_declarations set state='reversed' where id=tid;
  insert into public.cz_b2_ledger(cycle_id,source_id,kind,debit,credit,amount_xaf,actor,reason) values(cid,tid,'reversal','contributions','documented_receipts',d.amount_xaf,p_actor,why);
  elsif p_action='b2_reconcile' and reviewer and p_actor<>d.actor and p_actor<>d.verifier and d.state='confirmed' then
@@ -261,6 +270,74 @@ begin
  if not found or k.reviewer is distinct from p_actor or k.state<>'recorded' or p_payload->>'state' not in ('confirmed','rejected') then raise exception 'forbidden';end if;
  update public.cz_b2_case_events set state=p_payload->>'state',verifier=p_actor,verified_at=now() where id=(p_payload->>'id')::uuid and state='declared' and actor<>p_actor returning id into tid;
  end if;
+ elsif p_action='b2_cash_create' then
+ if not manager or c.state<>'open' then raise exception 'forbidden';end if;
+ target=(p_payload->>'member_id')::uuid;
+ if not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id where m.group_id=gid and m.member_id=target and m.active and p.verified and p.phone_verified) then raise exception 'forbidden';end if;
+ insert into public.cz_b2_cashboxes(cycle_id,label,kind,responsible) values(cid,trim(p_payload->>'label'),p_payload->>'cash_kind',target) returning id into tid;
+ elsif p_action in ('b2_cash_propose','b2_cash_review','b2_cash_count','b2_cash_count_review','b2_cash_period_request','b2_cash_period_review','b2_cash_period_cancel') then
+ if c.state<>'open' then raise exception 'forbidden';end if;
+ select * into cash from public.cz_b2_cashboxes where id=(p_payload->>'cashbox_id')::uuid and cycle_id=cid for update;
+ if not found or not (manager or reviewer or cash.responsible=p_actor) then raise exception 'forbidden';end if;
+ select coalesce(sum(case when x.direction='in' then x.amount_xaf else -x.amount_xaf end),0) into balance from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='confirmed';
+ why=trim(coalesce(p_payload->>'reason',''));
+ if length(why) not between 3 and 250 then raise exception 'reason required';end if;
+ if p_action in ('b2_cash_propose','b2_cash_review') and (exists(select 1 from public.cz_b2_cash_periods x where x.cashbox_id=cash.id and x.state='pending') or exists(select 1 from public.cz_b2_cash_periods x where x.cashbox_id=cash.id and x.state='closed' and x.through_date>=business_day)) then raise exception 'period locked';end if;
+ if p_action='b2_cash_propose' then
+ if not (manager or cash.responsible=p_actor) then raise exception 'forbidden';end if;
+ kind=p_payload->>'movement_kind';amount=(p_payload->>'amount_xaf')::bigint;target=nullif(p_payload->>'source_id','')::uuid;dir=p_payload->>'direction';
+ if kind='contribution' then
+ select y.* into d from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where y.id=target and b.cycle_id=cid and y.state='confirmed' and y.method='cash';
+ if not found or amount is distinct from d.amount_xaf or dir is distinct from 'in' then raise exception 'forbidden';end if;
+ elsif kind='reversal' then
+ select * into movement from public.cz_b2_cash_movements where id=target and cashbox_id=cash.id and state='confirmed' and kind<>'reversal';
+ if not found or amount is distinct from movement.amount_xaf or dir is distinct from (case when movement.direction='in' then 'out' else 'in' end) then raise exception 'forbidden';end if;
+ elsif kind in ('expense','restitution') then
+ if target is not null or dir is distinct from 'out' then raise exception 'forbidden';end if;
+ elsif kind in ('penalty','advance','regularization') then
+ if target is not null or dir is distinct from 'in' then raise exception 'forbidden';end if;
+ else raise exception 'forbidden';end if;
+ insert into public.cz_b2_cash_movements(cashbox_id,kind,direction,amount_xaf,declaration_id,reverses_id,actor,note,entry_date) values(cash.id,kind,dir,amount,case when kind='contribution' then target end,case when kind='reversal' then target end,p_actor,why,business_day) returning id into tid;
+ elsif p_action='b2_cash_review' then
+ if not reviewer or cash.responsible=p_actor then raise exception 'forbidden';end if;
+ select * into movement from public.cz_b2_cash_movements where id=(p_payload->>'id')::uuid and cashbox_id=cash.id and state='pending';
+ if not found or movement.actor=p_actor or p_payload->>'state' not in ('confirmed','refused') then raise exception 'forbidden';end if;
+ if p_payload->>'state'='confirmed' then
+ if movement.direction='out' and movement.amount_xaf>balance then raise exception 'insufficient documented balance';end if;
+ if movement.declaration_id is not null and not exists(select 1 from public.cz_b2_declarations x where x.id=movement.declaration_id and x.state='confirmed') then raise exception 'forbidden';end if;
+ end if;
+ update public.cz_b2_cash_movements set state=p_payload->>'state',approved_by=p_actor,decided_at=now() where id=movement.id returning id into tid;
+ elsif p_action='b2_cash_count' then
+ if not (manager or cash.responsible=p_actor) or exists(select 1 from public.cz_b2_cash_periods x where x.cashbox_id=cash.id and x.state='pending') then raise exception 'forbidden';end if;
+ target=nullif(p_payload->>'source_id','')::uuid;
+ if target is not null and not exists(select 1 from public.cz_b2_cash_counts x where x.id=target and x.cashbox_id=cash.id and x.state='difference') then raise exception 'forbidden';end if;
+ insert into public.cz_b2_cash_counts(cashbox_id,actor,expected_xaf,observed_xaf,note,count_date,resolves_id) values(cash.id,p_actor,balance,(p_payload->>'observed_xaf')::bigint,why,business_day,target) returning id into tid;
+ elsif p_action='b2_cash_count_review' then
+ if not reviewer or cash.responsible=p_actor then raise exception 'forbidden';end if;
+ select * into count_row from public.cz_b2_cash_counts where id=(p_payload->>'id')::uuid and cashbox_id=cash.id and state='pending';
+ if not found or count_row.actor=p_actor or count_row.expected_xaf<>balance then raise exception 'conflict';end if;
+ update public.cz_b2_cash_counts set state=case when observed_xaf=expected_xaf then 'matched' else 'difference' end,verified_by=p_actor,verified_at=now() where id=count_row.id returning id into tid;
+ if count_row.resolves_id is not null and count_row.observed_xaf=count_row.expected_xaf then update public.cz_b2_cash_counts set state='resolved' where id=count_row.resolves_id and state='difference';end if;
+ elsif p_action='b2_cash_period_request' then
+ if not manager or exists(select 1 from public.cz_b2_cash_periods x where x.cashbox_id=cash.id and x.state='pending') then raise exception 'forbidden';end if;
+ period_end=(p_payload->>'due')::date;kind=p_payload->>'period_kind';
+ if period_end is null or period_end>business_day or kind not in ('day','week','month') then raise exception 'forbidden';end if;
+ period_start=case kind when 'day' then period_end when 'week' then date_trunc('week',period_end::timestamp)::date when 'month' then date_trunc('month',period_end::timestamp)::date end;
+ if (kind='week' and period_end<>period_start+6) or (kind='month' and period_end<>(period_start+interval '1 month - 1 day')::date) then raise exception 'invalid period end';end if;
+ if exists(select 1 from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='pending') or exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=cash.id and x.state in ('pending','difference')) or not exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=cash.id and x.state='matched' and x.count_date=period_end and x.expected_xaf=balance) then raise exception 'closure incomplete';end if;
+ insert into public.cz_b2_cash_periods(cashbox_id,kind,from_date,through_date,requested_by) values(cash.id,kind,period_start,period_end,p_actor) returning id into tid;
+ else
+ select * into period_row from public.cz_b2_cash_periods where id=(p_payload->>'id')::uuid and cashbox_id=cash.id and state='pending';
+ if not found then raise exception 'forbidden';end if;
+ if p_action='b2_cash_period_cancel' then
+ if not (manager or reviewer) then raise exception 'forbidden';end if;
+ update public.cz_b2_cash_periods set state='cancelled' where id=period_row.id returning id into tid;
+ else
+ if not reviewer or p_actor=period_row.requested_by or p_actor=cash.responsible then raise exception 'forbidden';end if;
+ if exists(select 1 from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='pending') or exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=cash.id and x.state in ('pending','difference')) or not exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=cash.id and x.state='matched' and x.count_date=period_row.through_date and x.expected_xaf=balance) then raise exception 'closure incomplete';end if;
+ update public.cz_b2_cash_periods set state='closed',approved_by=p_actor,closed_at=now(),report=jsonb_build_object('in_xaf',(select coalesce(sum(x.amount_xaf),0) from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='confirmed' and x.direction='in' and x.entry_date between period_row.from_date and period_row.through_date),'out_xaf',(select coalesce(sum(x.amount_xaf),0) from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='confirmed' and x.direction='out' and x.entry_date between period_row.from_date and period_row.through_date),'documented_balance_xaf',balance,'custody',false) where id=period_row.id returning id into tid;
+ end if;
+ end if;
  elsif p_action='b2_cycle_close_cancel' then
  if c.state<>'open' or c.closure_requested_by is null or not (manager or reviewer) or length(trim(coalesce(p_payload->>'reason',''))) not between 3 and 250 then raise exception 'forbidden';end if;
  update public.cz_b2_cycles set closure_requested_by=null,closure_requested_at=null where id=cid;tid=cid;
@@ -269,7 +346,7 @@ begin
  if exists(select 1 from public.cz_b2_obligations b where b.cycle_id=cid and b.amount_xaf<>coalesce((select sum(x.amount_xaf) from public.cz_b2_declarations x where x.obligation_id=b.id and x.state='confirmed'),0))
  or exists(select 1 from public.cz_b2_declarations x join public.cz_b2_obligations b on b.id=x.obligation_id where b.cycle_id=cid and (x.state in ('declared','justified','contested') or (x.state='confirmed' and not exists(select 1 from public.cz_b2_reconciliation r where r.declaration_id=x.id and (r.state='matched' or exists(select 1 from public.cz_b2_discrepancy_events e where e.reconciliation_id=r.id and e.kind='resolved'))))))
  or (select count(*) from public.cz_b2_turns where cycle_id=cid and state='remitted')<>(select count(*) from public.cz_b2_obligations where cycle_id=cid)
- or exists(select 1 from public.cz_b2_cases where cycle_id=cid and state<>'closed') or exists(select 1 from public.cz_b2_turn_swaps where cycle_id=cid and state='pending') then raise exception 'closure incomplete';end if;
+ or exists(select 1 from public.cz_b2_cases where cycle_id=cid and state<>'closed') or exists(select 1 from public.cz_b2_turn_swaps where cycle_id=cid and state='pending') or exists(select 1 from public.cz_b2_cashboxes b where b.cycle_id=cid and (exists(select 1 from public.cz_b2_cash_movements x where x.cashbox_id=b.id and x.state='pending') or exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=b.id and x.state in ('pending','difference')) or exists(select 1 from public.cz_b2_cash_periods x where x.cashbox_id=b.id and x.state='pending'))) then raise exception 'closure incomplete';end if;
  if p_action='b2_cycle_close_request' then update public.cz_b2_cycles set closure_requested_by=p_actor,closure_requested_at=now() where id=cid;
  else
  insert into public.cz_b2_closure_reports(cycle_id,requested_by,approved_by,rules_version,report) values(cid,c.closure_requested_by,p_actor,c.rules_version,jsonb_build_object('expected_xaf',(select coalesce(sum(b.amount_xaf),0) from public.cz_b2_obligations b where b.cycle_id=cid),'confirmed_xaf',(select coalesce(sum(y.amount_xaf),0) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where b.cycle_id=cid and y.state='confirmed'),'reconciled_xaf',(select coalesce(sum(y.amount_xaf),0) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where b.cycle_id=cid and y.state='confirmed'),'turns_remitted',(select count(*) from public.cz_b2_turns where cycle_id=cid and state='remitted'),'unresolved_discrepancies',0,'custody',false,'closed_at',now()));

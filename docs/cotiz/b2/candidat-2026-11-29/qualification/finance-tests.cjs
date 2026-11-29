@@ -45,7 +45,7 @@
  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor();await page.locator('input[name=phone]').first().fill(phone);await page.locator('input[name=password]').fill(fixturePassword);const financeLogin=page.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');await page.getByRole('button',{name:'Continuer',exact:true}).click();const financeSession=await financeLogin;assert.equal(financeSession.status(),200);uiToken=(await financeSession.json()).access_token;await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).waitFor();
  await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();await page.getByRole('heading',{name:'Cotisations et cycles',exact:true}).waitFor();await page.getByTestId('cotiz-finance-group').selectOption({label:'B2 Fixture'});const cycleSelect=page.getByTestId('cotiz-finance-cycle');await cycleSelect.selectOption(b2cycle);assert.equal(await cycleSelect.inputValue(),b2cycle);assert.match(await cycleSelect.locator('option:checked').textContent(),/Fixture B2 cycle/);
  const r=await fetch(apiUrl+'/rest/v1/cz_b2_declarations?select=*',{headers:{apikey:process.env.ANON_KEY,Authorization:'Bearer '+b2member}});assert(!r.ok);
- const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,16);
+ const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,20);
  });
  await check('B2_06_DISCREPANCY_PLAN_AND_RESOLUTION',async()=>{
  const d=await ok('b2_declare',{...bp(),obligation_id:b2ob,amount_xaf:500,method:'cash',reference:'FIXTURE-DIFF-001'},b2member);await ok('b2_proof',{...bp(),id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...bp(),id:d.id,reason:'fixture'},uiToken);
@@ -143,4 +143,23 @@
  const inst=await ok('b2_schedule_add',{...c,id:goal.id,amount_xaf:500,due:'2027-02-01'},b2member);await ok('b2_case_submit',{...c,id:goal.id},b2member);await ok('b2_case_review',{...c,id:goal.id,state:'recorded'},b2controller);
  const ev=await ok('b2_schedule_declare',{...c,id:inst.id,amount_xaf:200},b2member);await ok('b2_schedule_review',{...c,id:ev.id,state:'confirmed'},b2controller);
  const gl=(await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===goal.id);assert.equal(gl.category,'school');assert.equal(Number(gl.scheduled_xaf),500);assert.equal(Number(gl.progress_xaf),200);assert.notEqual((await gateway('b2_case_close',{...c,id:goal.id},b2member)).status,200);
+ });
+ await check('B2_14_CASHBOX_DOUBLE_REVIEW_COUNT_AND_PERIOD_LOCK',async()=>{
+ const g={group_id:b2group},c=bp(),cash=(await ok('b2_cash_create',{...c,label:'Cash fixture',cash_kind:'ordinary',member_id:ownerId},uiToken)).id;
+ const q={...c,cashbox_id:cash,reason:'fixture cash register'};
+ const m=await ok('b2_cash_propose',{...q,movement_kind:'advance',direction:'in',amount_xaf:500},uiToken);
+ assert.notEqual((await gateway('b2_cash_review',{...q,id:m.id,state:'confirmed'},uiToken)).status,200);await ok('b2_cash_review',{...q,id:m.id,state:'confirmed'},b2controller);
+ const e=await ok('b2_cash_propose',{...q,movement_kind:'expense',direction:'out',amount_xaf:150},uiToken);await ok('b2_cash_review',{...q,id:e.id,state:'confirmed'},b2controller);
+ const r=await ok('b2_cash_propose',{...q,movement_kind:'reversal',direction:'in',amount_xaf:150,source_id:e.id},uiToken);await ok('b2_cash_review',{...q,id:r.id,state:'confirmed'},b2controller);
+ let snap=await ok('b2_snapshot',g,uiToken);assert.equal(Number(snap.cashboxes.find(x=>x.id===cash).documented_balance_xaf),500);assert.equal(snap.cash_movements.filter(x=>x.cashbox_id===cash).length,3);assert.equal((await ok('b2_snapshot',g,b2member)).cashboxes.length,0);
+ const day=(await db.query("select (now() at time zone 'Africa/Douala')::date::text d")).rows[0].d;
+ const wrong=await ok('b2_cash_count',{...q,observed_xaf:450},uiToken);await ok('b2_cash_count_review',{...q,id:wrong.id},b2controller);
+ assert.notEqual((await gateway('b2_cash_period_request',{...q,period_kind:'day',due:day},uiToken)).status,200);
+ const matched=await ok('b2_cash_count',{...q,observed_xaf:500,source_id:wrong.id},uiToken);await ok('b2_cash_count_review',{...q,id:matched.id},b2controller);
+ const p=await ok('b2_cash_period_request',{...q,period_kind:'day',due:day},uiToken);
+ assert.notEqual((await gateway('b2_cash_propose',{...q,movement_kind:'expense',direction:'out',amount_xaf:1},uiToken)).status,200);
+ assert.notEqual((await gateway('b2_cash_period_review',{...q,id:p.id},uiToken)).status,200);
+ await ok('b2_cash_period_review',{...q,id:p.id},b2controller);
+ snap=await ok('b2_snapshot',g,uiToken);const close=snap.cash_periods.find(x=>x.id===p.id);assert.equal(close.state,'closed');assert.equal(Number(close.report.documented_balance_xaf),500);assert.equal(close.report.custody,false);assert.equal(snap.cash_counts.find(x=>x.id===wrong.id).state,'resolved');
+ assert.notEqual((await gateway('b2_cash_propose',{...q,movement_kind:'expense',direction:'out',amount_xaf:1},uiToken)).status,200);
  });
