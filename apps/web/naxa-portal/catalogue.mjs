@@ -26,6 +26,8 @@ export const normalize = s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").to
 export function recommend(selected){return products.filter(p=>selected.includes(p.sector));}
 
 export const tariffs={
+ "zipple":{source:"docs/apps/zipple/POLITIQUE_COMMERCIALE_ZIPPLE.json",plans:[{name:"ACCESS",monthly:5000,annual:50000},{name:"PREMIUM",monthly:18000,annual:180000}]},
+ "kiosko":{source:"01-kiosko-360.md / FAM-020",plans:[{name:"ESSENTIEL",monthly:2000,annual:20000},{name:"PLUS",monthly:2500,annual:25000},{name:"RÉSEAU",monthly:5000,annual:50000},{name:"ENTREPRISE",monthly:15000,annual:150000}]},
  "grillad":{source:"GRD-013 / GRD-014 — docs/DECISIONS.md, 21/11/2026",plans:[{name:"ACCÈS",monthly:2000,annual:24000},{name:"PREMIUM",monthly:6000,annual:60000}]},
  "naxa-security":{source:"NAXA SECURITY V1.1 — 22/11/2026",plans:[{name:"Essentiel",monthly:5000,annual:60000},{name:"Business",monthly:20000,annual:200000},{name:"Professional",monthly:50000,annual:500000}]}
 };
