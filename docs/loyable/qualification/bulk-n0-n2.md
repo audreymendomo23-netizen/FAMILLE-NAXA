@@ -142,3 +142,6 @@ Deux recettes concurrentes PostgreSQL indépendantes ajoutées sur B4 : parts in
 
 
 B1–B4 : correction du sélecteur de catalogue ACL après preuve du run 46297348420 / job 141454215697 (`invalid escape string`). Préfixe exact via left(...,3)='ly_' au lieu de LIKE ESCAPE à deux caractères. Toutes assertions RLS/grants conservées. Rejeu des dix workflows sur le même SHA.
+
+
+B5/N5 première tranche CAP-23/27 : socle SQL de dossiers locataires par relation et signalement maintenance y compris suspension bailleur. Nouveau job PostgreSQL indépendant et replay commun des dix workflows existants. Aucun statut de réussite avant preuve.
