@@ -2,10 +2,10 @@
 export function parseSession(j,now=Date.now()){
  const a=j?.account;
  if(j?.app_code!=="loyable"||!a||typeof a.member_id!=="string"||!a.member_id.trim()||typeof a.organization_id!=="string"||!a.organization_id.trim()||!["owner","manager","concierge","tenant","publisher","support"].includes(a.role_code)||typeof j.device_id!=="string"||!j.device_id||!Number.isSafeInteger(j.expires_in)||j.expires_in<1||j.expires_in>86400||typeof j.require_password_change!=="boolean"||!Array.isArray(a.active_site_ids)||a.active_site_ids.some(x=>typeof x!=="string"||!x.trim())||new Set(a.active_site_ids).size!==a.active_site_ids.length||"refresh_token" in j||"access_token" in j)throw Error("invalid_session");
- return Object.freeze({member_id:a.member_id,organization_id:a.organization_id,role:a.role_code,device_id:j.device_id,expires_at:now+j.expires_in*1000,require_password_change:j.require_password_change,discoveryCompleted:a.discovery_completed===true,tourCompleted:a.tour_completed===true,legalAccepted:Array.isArray(a.accepted_legal_documents)&&["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))});
+ return Object.freeze({member_id:a.member_id,organization_id:a.organization_id,role:a.role_code,sites:Array.isArray(a.active_sites)?a.active_sites.filter(s=>a.active_site_ids.includes(s.id)&&typeof s.name==="string").map(s=>({id:s.id,name:s.name})):[],device_id:j.device_id,expires_at:now+j.expires_in*1000,require_password_change:j.require_password_change,discoveryCompleted:a.discovery_completed===true,tourCompleted:a.tour_completed===true,legalAccepted:Array.isArray(a.accepted_legal_documents)&&["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))});
 }
 export async function request(action,body={},fetcher=fetch){
- if(!["login","refresh","logout","request_recovery","change_password","get_legal_documents","accept_legal_document","complete_onboarding_step"].includes(action))throw Error("invalid_action");
+ if(!["login","refresh","logout","request_recovery","change_password","get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery"].includes(action))throw Error("invalid_action");
  const r=await fetcher("/session/"+action,{method:"POST",credentials:"same-origin",cache:"no-store",redirect:"error",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,action,app_code:"loyable"})});
  if(!r.ok){const e=Error("request_failed");e.status=r.status;throw e}
  return r.status===204?null:r.json();

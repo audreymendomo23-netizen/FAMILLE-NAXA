@@ -50,5 +50,5 @@ console.log("LOYABLE_REAL_LOCAL_AUTH_PASS: internal alias, foreign app, wrong pa
 
 if(process.env.LOYABLE_REAL_BROWSER==="1"){
  const {launchRealBrowserJourney}=await import("./real-browser.mjs");
- await launchRealBrowserJourney({handler:h,anonKey:anon,identifier:memberAccess.login_id,password:resetAccess.temporary_password});
+ await launchRealBrowserJourney({handler:h,anonKey:anon,identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567"});
 }

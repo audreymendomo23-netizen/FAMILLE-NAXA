@@ -5,7 +5,7 @@ import {readFile} from "node:fs/promises";
 import {resolve,extname,sep} from "node:path";
 import {chromium} from "playwright";
 import {handleBrowserSession} from "../../../../apps/web/loyable/src/session-bridge.mjs";
-export async function launchRealBrowserJourney({handler,anonKey,identifier,password}){
+export async function launchRealBrowserJourney({handler,anonKey,identifier,password,ownerIdentifier,ownerPassword}){
  const root=resolve("apps/web/loyable/dist");
  const mime={".js":"text/javascript",".css":"text/css",".html":"text/html; charset=utf-8",".jpg":"image/jpeg",".webmanifest":"application/manifest+json",".png":"image/png"};
  const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),cert:await readFile(process.env.LOYABLE_TEST_TLS_CERT)},async(req,res)=>{
@@ -42,6 +42,15 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   await page.reload();await page.getByRole("heading",{name:"Espace gestionnaire"}).waitFor();
   const logoutResponse=page.waitForResponse(r=>new URL(r.url()).pathname==="/session/logout"&&r.request().method()==="POST");await page.getByRole("button",{name:"Se déconnecter"}).click();assert.equal((await logoutResponse).status(),200);await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();assert.equal((await context.cookies()).filter(c=>c.name.startsWith("__Host-ly-")).length,0);
   await page.reload();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();assert.equal((await context.cookies()).filter(c=>c.name.startsWith("__Host-ly-")).length,0);
+  await page.getByLabel("Identifiant LOYABLE").fill(ownerIdentifier);await page.getByLabel("Mot de passe",{exact:true}).fill(ownerPassword);await page.getByRole("button",{name:"Se connecter",exact:true}).click();
+  await page.getByRole("heading",{name:"Espace bailleur"}).waitFor();
+  await page.getByLabel("Nom du collaborateur").fill("Browser fixture concierge");await page.getByLabel("Profil",{exact:true}).selectOption("concierge");await page.getByLabel("Fixture site",{exact:true}).check();
+  await page.getByRole("button",{name:"Créer le compte",exact:true}).click();
+  await page.getByRole("heading",{name:"Identifiant et mot de passe temporaire"}).waitFor();
+  await page.getByRole("button",{name:"Masquer définitivement"}).click();
+  await page.getByRole("button",{name:"Afficher les demandes"}).click();await page.getByText("Aucune demande",{exact:true}).waitFor();
+  await page.getByRole("button",{name:"Se déconnecter"}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
+  console.log("LOYABLE_OWNER_ACCOUNTS_BROWSER_PASS: authorized site selection, provisioning, one-time credential display and recovery list");
   console.log("LOYABLE_REAL_CHROMIUM_PASS: HTTPS cookie bridge, GoTrue login, temporary password, separate consent, discovery, role, restore, logout");
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
 }
