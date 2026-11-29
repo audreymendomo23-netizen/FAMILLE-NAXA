@@ -24,8 +24,8 @@ for c in cases:
    print('FAILED TEST:',c.get('name'))
    print('\n'.join((e.text or '').splitlines()[:20]))
 names={c.get('name') for c in cases if not any(c.find(x) is not None for x in ['failure','error','skipped'])}
-assert {'centralOperatorRealTotpProvisionAndRecovery','tenantUniversalAccountAndMembership','billingRealOwnerInteractions','propertyRealOwnerJourney'} <= names,names
-print('LOYABLE_NATIVE_REAL_JOURNEYS_PASS: four connected native journeys passed, none skipped')
+assert {'centralOperatorRealTotpProvisionAndRecovery','tenantUniversalAccountAndMembership','billingRealOwnerInteractions','propertyRealOwnerJourney','architectureManagerAssociateRealJourneys'} <= names,names
+print('LOYABLE_NATIVE_REAL_JOURNEYS_PASS: five connected native journeys passed, none skipped')
 PY
 
 exit "$result"
