@@ -46,7 +46,7 @@ Chaque fiche produit doit être partageable et indexable, avec titre, descriptio
 4. Sélection d'univers : compositions différentes (grand visuel, texte court, interface réelle), pas de grille uniforme. Chaque univers conserve sa couleur propre dans le cadre de la marque NAXA.
 5. Business Builder : entrée par besoin concret, exemple de combinaison de produits, estimation uniquement si les prix sont validés.
 6. Produits en action : captures réelles et accès aux démos ; témoignages uniquement authentifiés et autorisés.
-7. Vision institutionnelle : aplat vert profond, composition éditoriale et lien groupe.
+7. Vision institutionnelle : aplat noir ou vert canari selon contraste, composition éditoriale et lien groupe.
 8. Accès Web/APK, assistance, formation puis pied de page. La ville interactive est accessible depuis un lien secondaire et ne ralentit pas l'accueil.
 
 ## 5. Catalogue initial et univers
@@ -130,4 +130,4 @@ Critère de lancement : toutes les exigences du périmètre commercial prouvées
 Arbitrages : signature finale, nuances HEX exactes, assets et identité officielle, disponibilité effective et sous-domaines des 13 produits, tarifs et références, coordonnées et mentions légales, éventuelle authentification transversale (contradiction FAM-014/FAM-018), support réel et persistance, format final de la ville, choix de l'outillage et budget. Les propositions de nuances HEX, routes, noms de projet, seuils et lots sont des choix de cadrage révisables, pas des décisions commerciales supplémentaires.
 Livrables : cahier versionné, registre catalogue sourcé, maquettes et tokens, source Web, configuration Cloudflare non sensible, matrice recettes, preuves CI, rapport de qualification, guide publication/rollback et document de continuité du portail.
 Sources internes : [AGENTS](../../AGENTS.md), [décisions](../DECISIONS.md), [architecture](../ARCHITECTURE_CIBLE.md), [distribution APK](../../infra/RELEASE_MANIFEST.md), cahiers produits et décision conversationnelle du 29/11/2026 sur direction artistique et hébergement.
-**État initial :** document de cadrage uniquement ; aucun code, test, déploiement, DNS ou APK déclaré livré par cette création.
+**État B0 : PARTIEL.** Charte et proportions validées ; nuances HEX provisoires. Trois compositions éditables d’accueil (1440, 900, 390 px) adaptées à la nouvelle charte dans [Figma](https://www.figma.com/design/sXFXjg0Pz0h9GpxtJXLf8B), avec [planche chromatique](https://www.figma.com/design/sXFXjg0Pz0h9GpxtJXLf8B?node-id=2-62). Contrôle visuel, photos authentiques et validation humaine à réaliser. Aucun code, test, déploiement, DNS ou APK déclaré livré.
