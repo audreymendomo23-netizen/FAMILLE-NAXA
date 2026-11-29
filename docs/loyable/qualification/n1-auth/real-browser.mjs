@@ -37,10 +37,10 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   for(const c of await page.getByRole("checkbox").all())await c.check();
   await page.getByRole("button",{name:"Continuer",exact:true}).click();await page.getByRole("heading",{name:"Découvrir LOYABLE"}).waitFor();
   await page.getByRole("button",{name:"Continuer",exact:true}).click();await page.getByRole("heading",{name:"Prise en main"}).waitFor();await page.getByRole("button",{name:"Continuer",exact:true}).click();await page.getByRole("heading",{name:"Espace gestionnaire"}).waitFor();
-  assert.ok((await context.cookies()).filter(c=>c.name.startsWith("__Host-ly-")).every(c=>c.httpOnly&&c.secure&&c.sameSite==="Strict"));
+  const sessionCookies=(await context.cookies()).filter(c=>c.name.startsWith("__Host-ly-"));assert.equal(sessionCookies.length,4);assert.ok(sessionCookies.every(c=>c.httpOnly&&c.secure&&c.sameSite==="Strict"));
   assert.ok(await page.evaluate(()=>!document.cookie.includes("__Host-ly-")&&!Object.keys(localStorage).some(k=>/token|password|refresh/i.test(k))));
   await page.reload();await page.getByRole("heading",{name:"Espace gestionnaire"}).waitFor();
-  await page.getByRole("button",{name:"Se déconnecter"}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
+  const logoutResponse=page.waitForResponse(r=>new URL(r.url()).pathname==="/session/logout"&&r.request().method()==="POST");await page.getByRole("button",{name:"Se déconnecter"}).click();assert.equal((await logoutResponse).status(),200);await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();assert.equal((await context.cookies()).filter(c=>c.name.startsWith("__Host-ly-")).length,0);
   await page.reload();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();assert.equal((await context.cookies()).filter(c=>c.name.startsWith("__Host-ly-")).length,0);
   console.log("LOYABLE_REAL_CHROMIUM_PASS: HTTPS cookie bridge, GoTrue login, temporary password, separate consent, discovery, role, restore, logout");
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
