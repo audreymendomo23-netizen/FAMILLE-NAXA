@@ -75,3 +75,5 @@ CAP-10 : renommer un logement existant sans changer son identité, son site, son
 Correction recette Chromium CAP-10 : distinction exacte des champs de création « Nom du logement » et de modification « Nouveau nom du logement » après strict mode violation 46255609042. Aucun scénario ni assertion supprimés. Relance intégrale.
 
 CAP-11 annuaire privé et historique des baux, recherche, téléphone et personne à joindre, édition/effacement des coordonnées, format contrôlé, refus hors périmètre et masquage après fin adhésion, idempotence et journal sans données de contact en clair. Recettes PostgreSQL, Chromium et Compose réelles. Aucun partage public ni CNI.
+
+Corrections : recette Chromium cible l'article de patrimoine visible et non l'option cachée ; recette SQL CAP-11 reconstruction littérale depuis version saine après corruption de chaîne par interpolation JS $' (vérification taille/unicité DDL). Android device : 429 Maven, reprise bornée uniquement pour 429, autres erreurs restent bloquantes. Relance des neuf workflows.

@@ -36,7 +36,11 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: gradle --no-daemon :loyable:connectedDebugAndroidTest
+          script: >-
+            bash -o pipefail -c 'log=$(mktemp); trap "rm -f $log" EXIT; for attempt in 1 2 3; do
+            if gradle --no-daemon :loyable:connectedDebugAndroidTest 2>&1 | tee "$log"; then exit 0; fi;
+            if ! grep -Eq "Received status code 429|HTTP.*429" "$log" || [ "$attempt" -eq 3 ]; then exit 1; fi;
+            echo "Maven throttling; bounded retry $attempt"; sleep "$((30 * attempt))"; done; exit 1'
       - name: Assert N3 instrumentation actually executed (not skipped)
         run: |
           python3 - <<'PY'
