@@ -46,4 +46,42 @@ const check=(id,fn)=>Promise.resolve().then(fn).then(()=>{result.push({id,status
  await check('E16_REAL_SUPPORT_THREAD_SCOPE',async()=>{await db.query("update public.cz_b1_agents set role='support' where id=$1",[agId]);const t=await ok('support',{subject:'Fixture',message:'Synthetic question'},uiToken);assert.notEqual((await gateway('support_thread',{id:t.id},v.access_token)).status,200);await ok('support_claim',{id:t.id},adminToken);await ok('support_send',{id:t.id,body:'Synthetic answer'},adminToken);await ok('support_send',{id:t.id,body:'Synthetic reply'},uiToken);assert.equal((await ok('support_thread',{id:t.id},uiToken)).length,2);await ok('support_close',{id:t.id},uiToken);assert.notEqual((await gateway('support_send',{id:t.id,body:'late'},uiToken)).status,200)});
  await check('E17_REAL_SERVICE_WORKER_OFFLINE_SHELL',async()=>{await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor();const info=await page.evaluate(async()=>{const cache=await caches.open('cotiz-b1-public-shell-v2');return (await cache.keys()).map(x=>new URL(x.url).pathname)});assert(info.includes('/'));assert(info.some(x=>/^\/assets\/.*\.js$/.test(x)));assert(!info.some(x=>x.startsWith('/__qa/')||x.includes('gateway')));await ctx.setOffline(true);try{await page.reload({waitUntil:'domcontentloaded'});await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor()}finally{await ctx.setOffline(false)}});
 
- }catch(e){console.error(String(e));process.exitCode=1}finally{fs.writeFileSync(path.join(__dirname,'local-live-results.json'),JSON.stringify(result,null,2));if(browser)await browser.close();if(db)await db.end();if(srv)await new Promise(r=>srv.close(r));if(staticServer)await new Promise(r=>staticServer.close(r));console.log(JSON.stringify({total:result.length,passed:result.filter(x=>x.status==='PASS').length,failed:result.filter(x=>x.status==='FAIL')},null,2));if(result.length!==17||result.some(x=>x.status==='FAIL'))process.exitCode=1}})();
+ await check('E18_SINGLE_USE_INVITATION_LINK_SCOPE_AND_CONCURRENCY',async()=>{
+ const d={...dossier,name:'Fixture invitation link',capacity_max:3,capacity_target:3,visibility:'private'};const group=(await ok('group_draft',d,uiToken)).id;
+ await ok('group_submit',{group_id:group},uiToken);
+ await db.query("update public.cz_b1_agents set role='groups' where id=$1",[agId]);
+ for(const state of ['completeness','analysis','approved'])await ok('group_review',{group_id:group,state,reason:'fixture'},adminToken);
+ await ok('group_activate',{group_id:group},uiToken);
+ const raw=crypto.randomBytes(32).toString('hex'),payload={group_id:group,token:raw,expires_at:new Date(Date.now()+3600000).toISOString()},requestId=crypto.randomUUID();
+ const first=await ok('invite_link_create',payload,uiToken,requestId);assert.deepEqual(await ok('invite_link_create',payload,uiToken,requestId),first);
+ const stored=await db.query('select token_hash from public.cz_b1_invitation_links where id=$1',[first.id]);assert.equal(stored.rows[0].token_hash,crypto.createHash('sha256').update(raw).digest('hex'));assert.notEqual(stored.rows[0].token_hash,raw);
+ const rc=await db.query('select payload from public.cz_b1_receipts where actor=$1 and request_id=$2',[ownerId,requestId]);assert(!JSON.stringify(rc.rows[0]).includes(raw));
+ const non=await reg('106');assert.deepEqual(await ok('invite_link_resolve',{token:raw},non.access_token),{state:'verification_required'});
+ assert.notEqual((await gateway('invite_link_accept',{token:raw,version:1,accept_rules:true},non.access_token)).status,200);
+ assert.notEqual((await gateway('invite_link_list',{group_id:group},v.access_token)).status,200);
+ assert.notEqual((await gateway('invite_link_revoke',{id:first.id},v.access_token)).status,200);
+ const view=await ok('invite_link_resolve',{token:raw},v.access_token);assert.equal(view.group_name,d.name);assert.equal(view.rules,d.rules);
+ assert.notEqual((await gateway('invite_link_accept',{token:raw,version:view.version,accept_rules:false},v.access_token)).status,200);
+ assert.notEqual((await gateway('invite_link_accept',{token:raw,version:view.version+1,accept_rules:true},v.access_token)).status,200);
+ const accept={token:raw,version:view.version,accept_rules:true},rid1=crypto.randomUUID(),rid2=crypto.randomUUID();
+ const replies=await Promise.all([gateway('invite_link_accept',accept,v.access_token,rid1),gateway('invite_link_accept',accept,w.access_token,rid2)]);
+ assert.equal(replies.filter(x=>x.status===200).length,1);
+ const win=replies[0].status===200?v.access_token:w.access_token,winRid=replies[0].status===200?rid1:rid2;
+ assert.equal((await ok('invite_link_accept',accept,win,winRid)).id,first.id);
+ assert.notEqual((await gateway('invite_link_resolve',{token:raw},v.access_token)).status,200);
+ const count=await db.query('select count(*)::int as n from public.cz_b1_memberships where group_id=$1 and active',[group]);assert.equal(count.rows[0].n,2);
+ const secondRaw=crypto.randomBytes(32).toString('hex'),second=await ok('invite_link_create',{...payload,token:secondRaw},uiToken);await ok('invite_link_revoke',{id:second.id},uiToken);assert.notEqual((await gateway('invite_link_resolve',{token:secondRaw},v.access_token)).status,200);
+ const expired=crypto.randomBytes(32).toString('hex');assert.notEqual((await gateway('invite_link_create',{...payload,token:expired,expires_at:new Date(Date.now()-1000).toISOString()},uiToken)).status,200);
+ assert(!(await ok('invite_link_list',{group_id:group},uiToken)).some(x=>Object.hasOwn(x,'token_hash')));
+ });
+ await check('E19_INVITATION_LINK_BROWSER_QR_AND_ACCEPTANCE',async()=>{
+ await page.locator('input[name=phone]').first().fill(phone);await page.locator('input[name=password]').fill(fixturePassword);
+ const login=page.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');await page.getByRole('button',{name:'Continuer',exact:true}).click();const lr=await login;assert.equal(lr.status(),200);uiToken=(await lr.json()).access_token;
+ await page.getByRole('button',{name:'Liens d’invitation',exact:true}).click();await page.getByLabel('Tontine à inviter').selectOption({label:'Fixture invitation link'});
+ await page.getByRole('button',{name:'Créer un lien et QR à usage unique',exact:true}).click();const img=page.getByRole('img',{name:'QR invitation COTIZ'});await img.waitFor();const url=await page.getByLabel('Lien à transmettre').inputValue();
+ const png=require('pngjs').PNG.sync.read(Buffer.from((await img.getAttribute('src')).split(',')[1],'base64'));assert.equal(require('jsqr')(new Uint8ClampedArray(png.data),png.width,png.height)?.data,url);
+ const invitee=await reg('107'),inviteeId=jwt(invitee.access_token).sub;await db.query('update public.cz_b1_profiles set verified=true,phone_verified=true where id=$1',[inviteeId]);
+ const c=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844}});try{const p=await c.newPage();await p.goto(url);assert(!p.url().includes('#invite='));await p.locator('input[name=phone]').first().fill('+237000000107');await p.locator('input[name=password]').fill(fixturePassword);await p.getByRole('button',{name:'Continuer',exact:true}).click();await p.getByRole('heading',{name:'Liens et QR d’invitation'}).waitFor();await p.getByRole('button',{name:'Consulter l’invitation'}).click();await p.getByRole('heading',{name:'Fixture invitation link'}).waitFor();await p.getByLabel('J’accepte le règlement et mon adhésion').check();await p.getByRole('button',{name:'Accepter cette invitation'}).click();await p.getByText('Adhésion enregistrée',{exact:true}).waitFor();const n=await db.query("select count(*)::int as n from public.cz_b1_memberships m join public.cz_b1_groups g on g.id=m.group_id where m.member_id=$1 and g.dossier->>'name'='Fixture invitation link' and m.active",[inviteeId]);assert.equal(n.rows[0].n,1)}finally{await c.close()}
+ });
+
+ }catch(e){console.error(String(e));process.exitCode=1}finally{fs.writeFileSync(path.join(__dirname,'local-live-results.json'),JSON.stringify(result,null,2));if(browser)await browser.close();if(db)await db.end();if(srv)await new Promise(r=>srv.close(r));if(staticServer)await new Promise(r=>staticServer.close(r));console.log(JSON.stringify({total:result.length,passed:result.filter(x=>x.status==='PASS').length,failed:result.filter(x=>x.status==='FAIL')},null,2));if(result.length!==19||result.some(x=>x.status==='FAIL'))process.exitCode=1}})();

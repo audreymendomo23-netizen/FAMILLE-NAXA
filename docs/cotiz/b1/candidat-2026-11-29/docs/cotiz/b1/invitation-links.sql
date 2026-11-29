@@ -27,7 +27,7 @@ begin
   if digest is null or digest !~ '^[0-9a-f]{64}$' then raise exception 'unavailable'; end if;
   select * into l from public.cz_b1_invitation_links where token_hash=digest and revoked_at is null and accepted_at is null and expires_at>now();
   if not found then raise exception 'unavailable'; end if;
-  select * into g from public.cz_b1_groups where id=l.group_id and state='active' and version=l.version;
+  select * into g from public.cz_b1_groups where id=l.group_id and state='active' and creator=l.issuer and version=l.version;
   if not found or not exists(select 1 from public.cz_b1_profiles where id=l.issuer and verified and organizer) then raise exception 'unavailable'; end if;
   if not u.verified then return jsonb_build_object('state','verification_required'); end if;
   return jsonb_build_object('state','available','group_name',g.dossier->>'name','rules',g.dossier->>'rules','version',g.version,'expires_at',l.expires_at);
@@ -48,7 +48,7 @@ begin
   digest=p_payload->>'hash';if digest is null or digest !~ '^[0-9a-f]{64}$' then raise exception 'unavailable'; end if;
   select * into l from public.cz_b1_invitation_links where token_hash=digest for update;
   if not found or l.revoked_at is not null or l.accepted_at is not null or l.expires_at<=now() then raise exception 'unavailable'; end if;
-  select * into g from public.cz_b1_groups where id=l.group_id and state='active' and version=l.version for update;
+  select * into g from public.cz_b1_groups where id=l.group_id and state='active' and creator=l.issuer and version=l.version for update;
   if not found or not exists(select 1 from public.cz_b1_profiles where id=l.issuer and verified and organizer) or p_payload->>'accept_rules' is distinct from 'true' or (p_payload->>'version')::int is distinct from l.version then raise exception 'forbidden'; end if;
   if exists(select 1 from public.cz_b1_memberships where group_id=g.id and member_id=p_actor and active) then raise exception 'already member'; end if;
   insert into public.cz_b1_memberships values(g.id,p_actor,true) on conflict(group_id,member_id) do update set active=true;
