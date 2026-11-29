@@ -125,7 +125,15 @@ begin
   if total<>prior_count then return jsonb_build_object('ok',false,'error','inventory_reconciliation_required');end if;
   insert into public.ly_property_unit values(eid,p_org,site,label);
   select count(*) into total from public.ly_property_unit where org_id=p_org;
-  if not public.ly_bill_observe_quantity(p_org,p_actor,total::integer,revision) then raise exception 'quantity projection failed';end if;
+  if public.ly_bill_owner(p_actor,p_org) then
+   if not public.ly_bill_observe_quantity(p_org,p_actor,total::integer,revision) then raise exception 'quantity projection failed';end if;
+  else
+   -- A delegated inventory write changes the observed quantity, never subscription terms or payments.
+   if not public.ly_arch_manager_access(p_actor,p_org,site,'property',true,null) then raise check_violation using message='inventory delegation refused';end if;
+   update public.ly_bill_subscription set room_count=total::integer,quantity_revision=revision+1 where org_id=p_org and quantity_revision=revision and room_count=prior_count;
+   if not found then raise check_violation using message='quantity projection failed';end if;
+   insert into public.ly_bill_quantity_history(org_id,old_count,new_count,actor,revision) values(p_org,prior_count,total::integer,p_actor,revision+1);
+  end if;
  elsif p_operation='save_tenant_contact' then
   select * into m from public.ly_auth_tenant_memberships where id=(p_input->>'membership_id')::uuid and landlord_org_id=p_org and state='active' and exists(select 1 from public.ly_auth_accounts where id=tenant_id and active);
   if not found then return null;end if;
@@ -805,7 +813,7 @@ declare st uuid; cap text; amount_limit bigint; uid uuid; lid uuid; did uuid; fi
 begin
  -- Deliberately exclude inventory quantity changes, organization-wide reports, account/ownership writes and unsafe multi-target operations.
  case
- when p_op='create_building' then st:=(p->>'site_id')::uuid;cap:='property';
+ when p_op in ('create_building','create_unit') then st:=(p->>'site_id')::uuid;cap:='property';
  when p_op in ('rename_unit','save_unit_profile','unit_photo_prepare','unit_photo_register','unit_photo_get') then uid:=(p->>'unit_id')::uuid;cap:='property';
  when p_op='save_tenant_contact' then select site_id into st from public.ly_auth_tenant_memberships where id=(p->>'membership_id')::uuid and landlord_org_id=p_org and state='active';cap:='tenant';
  when p_op='create_lease' then uid:=(p->>'unit_id')::uuid;cap:='lease';
@@ -818,6 +826,7 @@ begin
  when p_op='decide_lease_request' then select lease_id into lid from public.ly_property_lease_request where id=(p->>'request_id')::uuid and org_id=p_org;cap:='lease';
  when p_op in ('receive_advance','confirm_batch') then lid:=(p->>'lease_id')::uuid;cap:='payment';financial:=true;
  when p_op='record_rebill' then select unit_id into uid from public.ly_property_charge where id=(p->>'expense_id')::uuid and org_id=p_org;cap:='expense';financial:=true;
+ when p_op='queue_manual_receipt_email' then select pp.due_id into did from public.ly_property_receipt r join public.ly_property_payment pp on pp.id=r.id where r.lookup_id=(p->>'receipt_lookup')::uuid and r.org_id=p_org;cap:='payment';
  when p_op='proof_get' then select due_id into did from public.ly_property_declaration where id=(p->>'declaration_id')::uuid and org_id=p_org;cap:='payment';
  when p_op in ('refund_advance','allocate_advance') then select lease_id into lid from public.ly_property_advance where id=(p->>'advance_id')::uuid and org_id=p_org;cap:='payment';financial:=true;
  when p_op='settle_rebill' then select lease_id into lid from public.ly_property_rebill where id=(p->>'rebill_id')::uuid and org_id=p_org;cap:='payment';financial:=true;
@@ -960,6 +969,7 @@ begin
   if jsonb_typeof(p->'read') is distinct from 'boolean' or jsonb_typeof(p->'write') is distinct from 'boolean' or not exists(select 1 from public.ly_auth_accounts x join public.ly_auth_scopes sc on sc.account_id=x.id and sc.org_id=x.org_id where x.id=target and x.org_id=p_org and x.role_code='manager' and sc.site_id=st) then return null;end if;
   insert into public.ly_manager_grant values(p_org,target,st,cap,(p->>'read')::boolean,(p->>'write')::boolean,lim) on conflict(account_id,site_id,capability) do update set can_read=excluded.can_read,can_write=excluded.can_write,amount_limit=excluded.amount_limit;
  elsif p_operation='manager_assign_caretaker' then
+  if jsonb_typeof(p->'assigned') is distinct from 'boolean' then return null;end if;
   st:=(p->>'site_id')::uuid;
   if not exists(select 1 from public.ly_auth_accounts x join public.ly_auth_scopes sc on sc.account_id=x.id and sc.org_id=x.org_id where x.id=target and x.org_id=p_org and x.role_code='manager' and sc.site_id=st) or not exists(select 1 from public.ly_auth_accounts x join public.ly_auth_scopes sc on sc.account_id=x.id and sc.org_id=x.org_id where x.id=(p->>'caretaker_id')::uuid and x.org_id=p_org and x.role_code='concierge' and sc.site_id=st) then return null;end if;
   if p->>'assigned'='false' then delete from public.ly_manager_caretaker where org_id=p_org and caretaker_id=(p->>'caretaker_id')::uuid and site_id=st and manager_id=target;
@@ -1030,5 +1040,41 @@ begin
 end $arc$;
 revoke all on function public.ly_arch_entitlement_set(uuid,text,boolean,text) from public,anon,authenticated;
 grant execute on function public.ly_arch_entitlement_set(uuid,text,boolean,text) to service_role;
+
+
+-- Receipt scope resolves immutable source IDs, never labels from the receipt snapshot.
+create function public.ly_arch_receipt_site(p_org uuid,p_lookup uuid) returns uuid language sql stable security invoker set search_path=pg_catalog,public as $arc$
+ select u.site_id from (
+ select d.lease_id from public.ly_property_receipt r join public.ly_property_payment p on p.id=r.id join public.ly_property_due d on d.id=p.due_id where r.org_id=p_org and r.lookup_id=p_lookup
+ union all select d.lease_id from public.ly_property_quittance r join public.ly_property_due d on d.id=r.id where r.org_id=p_org and r.lookup_id=p_lookup
+ union all select dp.lease_id from public.ly_property_deposit_receipt r join public.ly_property_deposit dp on dp.id=r.id where r.org_id=p_org and r.lookup_id=p_lookup
+ union all select ad.lease_id from public.ly_property_finance_receipt r join public.ly_property_advance ad on r.kind='advance' and ad.id=r.source_id where r.org_id=p_org and r.lookup_id=p_lookup
+ union all select ad.lease_id from public.ly_property_finance_receipt r join public.ly_property_advance_refund ar on r.kind='advance_refund' and ar.id=r.source_id join public.ly_property_advance ad on ad.id=ar.advance_id where r.org_id=p_org and r.lookup_id=p_lookup
+ union all select rb.lease_id from public.ly_property_finance_receipt r join public.ly_property_rebill_payment rp on r.kind='rebill' and rp.id=r.source_id join public.ly_property_rebill rb on rb.id=rp.rebill_id where r.org_id=p_org and r.lookup_id=p_lookup
+ ) refs join public.ly_property_lease l on l.id=refs.lease_id and l.org_id=p_org join public.ly_property_unit u on u.id=l.unit_id and u.org_id=p_org
+$arc$;
+revoke all on function public.ly_arch_receipt_site(uuid,uuid) from public,anon,authenticated;
+grant execute on function public.ly_arch_receipt_site(uuid,uuid) to service_role;
+
+create or replace function public.ly_property_receipt_read(p_actor uuid,p_org uuid,p_device uuid,p_lookup uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $ly$
+ select r.snapshot||jsonb_build_object('lookup_id',r.lookup_id,'issued_at',r.issued_at) from (select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_receipt union all select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_quittance union all select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_deposit_receipt union all select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_finance_receipt) r
+ join public.ly_auth_accounts a on a.id=p_actor and a.org_id=p_org
+ join public.ly_auth_orgs o on o.id=a.org_id and o.active
+ join public.ly_auth_devices d on d.id=p_device and d.account_id=a.id and not d.revoked
+ where r.lookup_id=p_lookup and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] and ((a.role_code='owner' and r.org_id=p_org) or (a.role_code='tenant' and r.tenant_id=p_actor) or (a.role_code='manager' and r.org_id=p_org and public.ly_arch_manager_access(p_actor,p_org,public.ly_arch_receipt_site(p_org,r.lookup_id),case when r.snapshot->>'document_kind'='deposit' then 'deposit' else 'payment' end,false)));
+$ly$;
+revoke all on function public.ly_property_receipt_read(uuid,uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function public.ly_property_receipt_read(uuid,uuid,uuid,uuid) to service_role;
+create or replace function public.ly_property_receipt_list(p_actor uuid,p_org uuid,p_device uuid,p_offset integer) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $ly$
+ select jsonb_build_object('documents',coalesce((select jsonb_agg(to_jsonb(x) order by x.issued_at desc,x.lookup_id) from
+ (select r.lookup_id,r.snapshot->>'number' as number,coalesce(r.snapshot->>'document_kind','receipt') as kind,r.snapshot->>'period' as period,r.snapshot->>'unit' as unit,r.snapshot->>'tenant' as tenant,r.issued_at from
+ (select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_receipt union all select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_quittance union all select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_deposit_receipt union all select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_finance_receipt) r
+ where (a.role_code='owner' and r.org_id=p_org) or (a.role_code='tenant' and r.tenant_id=p_actor) or (a.role_code='manager' and r.org_id=p_org and public.ly_arch_manager_access(p_actor,p_org,public.ly_arch_receipt_site(p_org,r.lookup_id),case when r.snapshot->>'document_kind'='deposit' then 'deposit' else 'payment' end,false)) order by r.issued_at desc,r.lookup_id limit 50 offset p_offset)x),'[]'::jsonb))
+ from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id and o.active join public.ly_auth_devices d on d.id=p_device and d.account_id=a.id and not d.revoked
+ where a.id=p_actor and a.org_id=p_org and a.role_code in ('owner','tenant','manager') and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] and p_offset between 0 and 1000000;
+$ly$;
+revoke all on function public.ly_property_receipt_list(uuid,uuid,uuid,integer) from public,anon,authenticated;
+grant execute on function public.ly_property_receipt_list(uuid,uuid,uuid,integer) to service_role;
+
 
 commit;
