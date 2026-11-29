@@ -161,6 +161,10 @@
  const wrong=await ok('b2_cash_count',{...q,observed_xaf:450},uiToken);await ok('b2_cash_count_review',{...q,id:wrong.id},b2controller);
  assert.notEqual((await gateway('b2_cash_period_request',{...q,period_kind:'day',due:day},uiToken)).status,200);
  const matched=await ok('b2_cash_count',{...q,observed_xaf:500,source_id:wrong.id},uiToken);await ok('b2_cash_count_review',{...q,id:matched.id},b2controller);
+ // An equal balance is not proof that the inventory is fresh: two subsequent movements net to zero.
+ for(const [kind,dir] of [['advance','in'],['expense','out']]){const z=await propose({...q,movement_kind:kind,direction:dir,amount_xaf:10});await ok('b2_cash_review',{...q,id:z.id,state:'confirmed'},b2controller)}
+ assert.notEqual((await gateway('b2_cash_period_request',{...q,period_kind:'day',due:day},uiToken)).status,200);
+ const fresh=await ok('b2_cash_count',{...q,observed_xaf:500},uiToken);await ok('b2_cash_count_review',{...q,id:fresh.id},b2controller);
  const p=await ok('b2_cash_period_request',{...q,period_kind:'day',due:day},uiToken);
  assert.notEqual((await gateway('b2_cash_propose',{...q,movement_kind:'expense',direction:'out',amount_xaf:1},uiToken)).status,200);
  assert.notEqual((await gateway('b2_cash_period_review',{...q,id:p.id},uiToken)).status,200);
@@ -402,6 +406,9 @@
  await ok('b2_goal_partner_decide',{...q,state:'accepted'},uiToken);
  const own=await ok('b2_schedule_add',{...q,due:'2027-02-01',amount_xaf:100},b2member),partner=await ok('b2_schedule_add',{...q,due:'2027-03-01',amount_xaf:200,member_id:ownerId},b2member);
  assert.notEqual((await gateway('b2_goal_partner_decide',{...q,state:'withdrawn'},uiToken)).status,200);
+ // Consent must still be current when the owner submits the dossier.
+ await db.query('update public.cz_b1_memberships set active=false where group_id=$1 and member_id=$2',[b2group,b2controllerId]);
+ try{assert.notEqual((await gateway('b2_case_submit',q,b2member)).status,200)}finally{await db.query('update public.cz_b1_memberships set active=true where group_id=$1 and member_id=$2',[b2group,b2controllerId])}
  await ok('b2_case_submit',q,b2member);await ok('b2_case_review',{...q,state:'recorded'},b2controller);
  const sn=await ok('b2_snapshot',g,uiToken);assert(sn.cases.some(x=>x.id===d.id&&x.goal_partner_state==='accepted'&&x.financial_activity_enabled===false));assert(sn.case_schedule.some(x=>x.id===partner.id));assert(!sn.case_schedule.some(x=>x.id===own.id));
  assert.notEqual((await gateway('b2_schedule_declare',{...c,id:partner.id,amount_xaf:200},b2member)).status,200);
@@ -411,6 +418,8 @@
  });
  await check('B2_31_SOLIDARITY_PRIVATE_CATEGORY_AND_APPEAL_CONSENSUS',async()=>{
  const g={group_id:b2group},c=bp(),d=await ok('b2_case_create',{...c,kind:'solidarity',label:'never expose this narrative',solidarity_category:'health',amount_xaf:500,due:'2027-04-01',reviewer:b2controllerId,second_reviewer:ownerId},b2member),q={...c,id:d.id};
+ await db.query('update public.cz_b1_memberships set active=false where group_id=$1 and member_id=$2',[b2group,ownerId]);
+ try{assert.notEqual((await gateway('b2_case_submit',q,b2member)).status,200)}finally{await db.query('update public.cz_b1_memberships set active=true where group_id=$1 and member_id=$2',[b2group,ownerId])}
  await ok('b2_case_submit',q,b2member);await ok('b2_case_review',{...q,state:'recorded',amount_xaf:300},b2controller);await ok('b2_case_review',{...q,state:'refused',amount_xaf:0},uiToken);
  await ok('b2_solidarity_appeal',q,b2member);assert.notEqual((await gateway('b2_solidarity_appeal_review',{...q,amount_xaf:250},b2member)).status,200);
  await ok('b2_solidarity_appeal_review',{...q,amount_xaf:250},b2controller);assert.notEqual((await gateway('b2_solidarity_remit',{...q,amount_xaf:250},b2controller)).status,200);
@@ -537,6 +546,8 @@
  let sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===special.id).overdue,false);assert.equal(sn.obligations.find(x=>x.id===special.id).days_late,0);
  await ok('b2_expiry_policy',{...c,expiry_days:1},uiToken);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
  sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===special.id).overdue,true);assert.equal(sn.obligations.find(x=>x.id===special.id).days_late,1);
+ await ok('b2_reminder_read',{...c,id:special.id,stage:'overdue'},b2member);
+ assert.equal((await ok('b2_snapshot',g,b2member)).reminders.find(x=>x.id===special.id).read,true);
  const d=await ok('b2_declare',{...c,obligation_id:special.id,amount_xaf:100,method:'mtn_momo',reference:'FIXTURE-SMS-EXPIRY'},b2member),q={...c,id:d.id,reason:'Fixture independent review'};
  const debit='Votre paiement de 100 FCFA a Fixture (237000000901) a ete finalise a 2026-01-01 10:00:00. Identifiant de transaction financiere: FIXTURE-SMS-EXPIRY';
  await ok('b2_sms_debit',{...c,id:d.id,method:'mtn_momo',consent:'yes',sms_text:debit},b2member);
@@ -545,5 +556,8 @@
  await ok('b2_proof',q,b2member);await ok('b2_confirm',q,uiToken);
  sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===special.id).overdue,false);assert.equal(Number(sn.obligations.find(x=>x.id===special.id).remaining_xaf),0);
  await ok('b2_reverse',q,b2controller);sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===special.id).overdue,true);assert.equal(Number(sn.obligations.find(x=>x.id===special.id).remaining_xaf),100);assert.equal(sn.reminders.find(x=>x.id===special.id).stage,'overdue');
+ assert.equal(sn.reminders.find(x=>x.id===special.id).read,false);
+ await ok('b2_reminder_read',{...c,id:special.id,stage:'overdue'},b2member);
+ assert.equal((await ok('b2_snapshot',g,b2member)).reminders.find(x=>x.id===special.id).read,true);
  assert.equal((await ok('b2_snapshot',g,uiToken)).receiver_notices.find(x=>x.id===d.id).can_submit_credit,false);
  });
