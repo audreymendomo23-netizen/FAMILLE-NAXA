@@ -76,7 +76,7 @@ class RealNativeJourneysTest{
   val qrPixels=IntArray(436*436);plain.getPixels(qrPixels,0,436,309,599,436,436)
   assertEquals(stickerLink,MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(436,436,qrPixels)))).text)
   val pa=IntArray(1055*1491);val pb=IntArray(pa.size);plain.getPixels(pa,0,1055,0,0,1055,1491);named.getPixels(pb,0,1055,0,0,1055,1491)
-  var changed=0;for(i in pa.indices)if(pa[i]!=pb[i]){assertTrue(i%1055 in 180..874&&i/1055 in 220..252);changed++};assertTrue(changed>100)
+  var changedPixels=0;for(i in pa.indices)if(pa[i]!=pb[i]){assertTrue(i%1055 in 180..874&&i/1055 in 220..252);changedPixels++};assertTrue(changedPixels>100)
   val png=java.io.ByteArrayOutputStream();LandlordSticker.png(named,png);val bytes=png.toByteArray();assertEquals(1055,android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size).width)
   val file=java.io.File.createTempFile("sticker-ci",".pdf",rule.activity.cacheDir);try{file.outputStream().use{LandlordSticker.pdf(named,it)};val fd=android.os.ParcelFileDescriptor.open(file,android.os.ParcelFileDescriptor.MODE_READ_ONLY);android.graphics.pdf.PdfRenderer(fd).use{renderer->assertEquals(1,renderer.pageCount);renderer.openPage(0).use{page->assertEquals(595,page.width);assertEquals(842,page.height)}}}finally{file.delete()}
   plain.recycle();named.recycle()
