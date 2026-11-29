@@ -163,3 +163,20 @@
  snap=await ok('b2_snapshot',g,uiToken);const close=snap.cash_periods.find(x=>x.id===p.id);assert.equal(close.state,'closed');assert.equal(Number(close.report.documented_balance_xaf),500);assert.equal(close.report.custody,false);assert.equal(snap.cash_counts.find(x=>x.id===wrong.id).state,'resolved');
  assert.notEqual((await gateway('b2_cash_propose',{...q,movement_kind:'expense',direction:'out',amount_xaf:1},uiToken)).status,200);
  });
+ await check('B2_15_CASH_SOURCE_UNIQUENESS_RETRY_AND_REVERSAL',async()=>{
+ const g={group_id:b2group},c=bp(),snap=await ok('b2_snapshot',g,uiToken),src=snap.declarations.find(x=>x.batch_id&&x.method==='cash'&&x.state==='confirmed'&&Number(x.amount_xaf)===100);
+ assert(src);
+ const box=(await ok('b2_cash_create',{...c,label:'Source fixture',cash_kind:'ordinary',member_id:ownerId},uiToken)).id,box2=(await ok('b2_cash_create',{...c,label:'Second source fixture',cash_kind:'solidarity',member_id:ownerId},uiToken)).id;
+ const q={...c,cashbox_id:box,reason:'fixture cross-register source'},p={...q,movement_kind:'contribution',direction:'in',amount_xaf:100,source_id:src.id};
+ assert.notEqual((await gateway('b2_cash_propose',{...p,amount_xaf:99},uiToken)).status,200);
+ const refused=await ok('b2_cash_propose',p,uiToken);await ok('b2_cash_review',{...q,id:refused.id,state:'refused'},b2controller);
+ const linked=await ok('b2_cash_propose',p,uiToken);
+ assert.notEqual((await gateway('b2_cash_propose',{...p,cashbox_id:box2},uiToken)).status,200);
+ await ok('b2_cash_review',{...q,id:linked.id,state:'confirmed'},b2controller);
+ assert.notEqual((await gateway('b2_reverse',{...c,id:src.id,reason:'fixture reverse before cash correction'},b2controller)).status,200);
+ const expense=await ok('b2_cash_propose',{...q,movement_kind:'expense',direction:'out',amount_xaf:101},uiToken);
+ assert.notEqual((await gateway('b2_cash_review',{...q,id:expense.id,state:'confirmed'},b2controller)).status,200);await ok('b2_cash_review',{...q,id:expense.id,state:'refused'},b2controller);
+ const reversal=await ok('b2_cash_propose',{...q,movement_kind:'reversal',direction:'out',amount_xaf:100,source_id:linked.id},uiToken);await ok('b2_cash_review',{...q,id:reversal.id,state:'confirmed'},b2controller);
+ await ok('b2_reverse',{...c,id:src.id,reason:'fixture reverse after cash correction'},b2controller);
+ const end=await ok('b2_snapshot',g,uiToken);assert.equal(Number(end.cashboxes.find(x=>x.id===box).documented_balance_xaf),0);assert.equal(end.declarations.find(x=>x.id===src.id).state,'reversed');assert.equal(end.cash_movements.filter(x=>x.declaration_id===src.id).length,2);
+ });
