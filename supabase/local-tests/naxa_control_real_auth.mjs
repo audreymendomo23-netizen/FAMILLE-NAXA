@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {randomUUID,randomBytes,createHmac} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {createControlClient} from '../../apps/web/naxa-control/src/client.mjs';
+const {API_URL:base,DB_URL:db,ANON_KEY:anon,SERVICE_ROLE_KEY:admin}=process.env;
+assert.equal(base,'http://127.0.0.1:54321');assert.match(db,/^postgresql:\/\/postgres:.*@127\.0\.0\.1:54322\/postgres$/);assert.ok(anon&&admin);
+const project='https://idupfjbkwjcavyisxteo.supabase.co';
+const email='support-'+randomUUID()+'@example.test',password=randomBytes(32).toString('base64url')+'Aa1!';
+async function adminRequest(path,body){const r=await fetch(base+path,{method:'POST',headers:{apikey:admin,authorization:'Bearer '+admin,'content-type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error('Admin API failed: '+r.status);return r.json();}
+const u=await adminRequest('/auth/v1/admin/users',{email,password,email_confirm:true,app_metadata:{app_code:'naxa-control'}});
+assert.match(u.id,/^[0-9a-f-]{36}$/);
+const bootstrap=()=>execFileSync('psql',[db,'-X','-v','ON_ERROR_STOP=1','-v','operator_uuid='+u.id,'-v','operator_email='+email,'-f','docs/naxa-control/operations/bootstrap-first-support.sql'],{stdio:'pipe'});
+bootstrap();assert.throws(bootstrap);
+const client=createControlClient({url:project,key:'sb_publishable_fixture',fetcher:(url,init)=>fetch(url.replace(project,base),{...init,headers:{...init.headers,apikey:anon}})});
+const session=await client.login(email,password);assert.ok(session.enrollmentSecret);
+await assert.rejects(client.dashboard(session.token));
+function totp(secret){const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits=0,value=0;const bytes=[];for(const char of secret.toUpperCase().replace(/=+$/,'')){value=(value<<5)|alphabet.indexOf(char);bits+=5;if(bits>=8){bytes.push((value>>>(bits-8))&255);bits-=8;}}const counter=Buffer.alloc(8);counter.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));const mac=createHmac('sha1',Buffer.from(bytes)).update(counter).digest();const off=mac[mac.length-1]&15;return String((mac.readUInt32BE(off)&0x7fffffff)%1000000).padStart(6,'0');}
+if(Date.now()%30000>26000)await new Promise(r=>setTimeout(r,4500));
+const token=await client.verify(session.token,session.factors[0].id,totp(session.enrollmentSecret));assert.equal(JSON.parse(Buffer.from(token.split('.')[1],'base64url')).aal,'aal2');assert.equal((await client.dashboard(token)).role,'support');
+const thread=randomUUID(),message=randomUUID(),proof=randomBytes(32).toString('hex');
+const visitor=(action,id,body)=>adminRequest('/rest/v1/rpc/naxa_control_chat_visitor',{p_action:action,p_thread:thread,p_token:proof,p_product:action==='start'?'zipple':null,p_message:id,p_body:body});
+assert.equal((await visitor('start',message,'Message de recette')).length,1);
+assert.ok((await client.chat(token,'list')).some(t=>t.id===thread));
+assert.equal((await client.chat(token,'reply',thread,randomUUID(),'Réponse agent')).length,2);
+assert.equal((await visitor('read',null,null))[1].body,'Réponse agent');
+await client.logout(token);await assert.rejects(client.dashboard(token));
+console.log('REAL_LOCAL_AUTH_TOTP_ADMIN_BOOTSTRAP_CHAT_PASS');

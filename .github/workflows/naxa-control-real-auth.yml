@@ -1,0 +1,66 @@
+name: NAXA CONTROL — real local Supabase Auth acceptance
+on:
+  push:
+    branches: [work/naxa-control-20261128]
+    paths:
+      - '.github/workflows/naxa-control-real-auth.yml'
+      - 'docs/naxa-control/operations/bootstrap-first-support.sql'
+      - 'supabase/local-tests/naxa_control_real_auth.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v2
+        with:
+          version: 2.122.1
+      - name: Start disposable local Supabase as in NAXA SERVICES
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/control-replay"
+          cd "$RUNNER_TEMP/control-replay"
+          supabase init
+          python3 - <<'PY'
+          import pathlib,re,socket,tomllib
+          p=pathlib.Path("supabase/config.toml")
+          raw=p.read_text(); cfg=tomllib.loads(raw)
+          sections=[n for n in ("local_smtp","inbucket","mailpit") if n in cfg]
+          if len(sections)!=1: raise SystemExit("Unexpected mail catcher configuration")
+          with socket.socket() as s:
+              s.bind(("127.0.0.1",0)); port=s.getsockname()[1]
+          pat=r"(?ms)(^\["+re.escape(sections[0])+r"\]\s*\n(?:(?!^\[).)*?^port\s*=\s*)\d+"
+          updated,n=re.subn(pat,lambda m:m.group(1)+str(port),raw,count=1)
+          assert n==1
+          p.write_text(updated)
+          PY
+          supabase start
+          supabase status -o env > "$RUNNER_TEMP/control-replay.env"
+          chmod 600 "$RUNNER_TEMP/control-replay.env"
+      - name: Apply qualified SQL locally and run actual GoTrue / PostgREST test
+        run: |
+          set -euo pipefail
+          set -a; source "$RUNNER_TEMP/control-replay.env"; set +a
+          [[ "$API_URL" == http://127.0.0.1:54321 ]]
+          [[ "$DB_URL" == postgresql://postgres:*@127.0.0.1:54322/postgres ]]
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/0001_famille_core_proposed.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c 'create schema if not exists famille_private; create table famille_private.recovery_requests(id uuid,app_code text,channel text,status text,created_at timestamptz); create table famille_private.account_app_access(user_id uuid,app_code text,organization_id uuid,role_code text,location_id uuid,status text,starts_at timestamptz,ends_at timestamptz)'
+          for file in naxa_control_v1.sql naxa_control_chat.sql naxa_control_chat_rate.sql naxa_control_mfa_enrollment.sql; do
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "supabase/drafts/$file"
+          done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema'"
+          sleep 3
+          node supabase/local-tests/naxa_control_real_auth.mjs
+      - name: Remove disposable local stack and credentials
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/control-replay" && supabase stop --no-backup
+          rm -f "$RUNNER_TEMP/control-replay.env"
