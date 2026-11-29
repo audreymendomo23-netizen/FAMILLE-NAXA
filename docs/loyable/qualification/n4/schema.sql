@@ -285,8 +285,38 @@ create table public.ly_property_mail_job(id uuid primary key default gen_random_
 create unique index ly_property_mail_due_auto on public.ly_property_mail_job(due_id,stage) where source='automatic' and kind='due';
 create unique index ly_property_mail_receipt_auto on public.ly_property_mail_job(receipt_lookup) where source='automatic' and kind='receipt';
 create table public.ly_property_mail_sent(job_id uuid primary key references public.ly_property_mail_job(id),provider_message_id text not null check(length(provider_message_id) between 1 and 250),accepted_at timestamptz not null default now());
+create table public.ly_property_mail_cancelled(job_id uuid primary key references public.ly_property_mail_job(id),reason text not null check(reason in ('membership_ended','lease_closed')),cancelled_at timestamptz not null default now());
+-- A relation is scoped by the exact due, lease, membership and landlord organization.
+create function public.ly_property_mail_relation_active(p_due uuid,p_membership uuid,p_org uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $active$
+ select exists(select 1 from public.ly_property_due d join public.ly_property_lease l on l.id=d.lease_id and l.org_id=d.org_id join public.ly_auth_tenant_memberships m on m.id=l.membership_id and m.landlord_org_id=d.org_id join public.ly_auth_accounts a on a.id=m.tenant_id and a.active where d.id=p_due and d.org_id=p_org and m.id=p_membership and m.state='active' and l.ends_on>=(now() at time zone 'Africa/Douala')::date and not exists(select 1 from public.ly_property_lease_close c where c.lease_id=l.id))
+$active$;
+revoke all on function public.ly_property_mail_relation_active(uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function public.ly_property_mail_relation_active(uuid,uuid,uuid) to service_role;
+create function public.ly_property_mail_guard() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $guard$
+begin
+ -- Serialize enqueue with the existing membership transition row lock.
+ perform 1 from public.ly_auth_tenant_memberships where id=new.membership_id and landlord_org_id=new.org_id for share;
+ if not found or not public.ly_property_mail_relation_active(new.due_id,new.membership_id,new.org_id) then return null;end if;
+ return new;
+end$guard$;
+revoke all on function public.ly_property_mail_guard() from public,anon,authenticated;
+grant execute on function public.ly_property_mail_guard() to service_role;
+create trigger ly_property_mail_guard_before_insert before insert on public.ly_property_mail_job for each row execute function public.ly_property_mail_guard();
+create function public.ly_property_mail_cancel_on_end() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $cancel$
+begin
+ if TG_TABLE_NAME='ly_auth_tenant_memberships' then
+  insert into public.ly_property_mail_cancelled(job_id,reason) select j.id,'membership_ended' from public.ly_property_mail_job j where j.membership_id=new.id and j.org_id=new.landlord_org_id and not exists(select 1 from public.ly_property_mail_sent s where s.job_id=j.id) on conflict do nothing;
+ else
+  insert into public.ly_property_mail_cancelled(job_id,reason) select j.id,'lease_closed' from public.ly_property_mail_job j join public.ly_property_due d on d.id=j.due_id and d.org_id=j.org_id where d.lease_id=new.lease_id and not exists(select 1 from public.ly_property_mail_sent s where s.job_id=j.id) on conflict do nothing;
+ end if;
+ return new;
+end$cancel$;
+revoke all on function public.ly_property_mail_cancel_on_end() from public,anon,authenticated;
+grant execute on function public.ly_property_mail_cancel_on_end() to service_role;
+create trigger ly_property_mail_cancel_membership after update of state on public.ly_auth_tenant_memberships for each row when (old.state is distinct from new.state and new.state='ended') execute function public.ly_property_mail_cancel_on_end();
+create trigger ly_property_mail_cancel_lease after insert on public.ly_property_lease_close for each row execute function public.ly_property_mail_cancel_on_end();
 create table public.ly_property_bulk_event(actor uuid not null,org_id uuid not null,device uuid not null,event_id uuid not null,operation text not null,input jsonb not null,result jsonb not null,primary key(actor,org_id,device,event_id));
-do $bulk$declare t text;begin foreach t in array array['ly_property_expense_proof','ly_property_contract','ly_property_contract_revocation','ly_property_declaration','ly_property_declaration_decision','ly_property_declaration_proof','ly_property_batch','ly_property_reminder','ly_property_reminder_decision','ly_property_rebill','ly_property_reminder_delivery','ly_property_reminder_read','ly_property_rebill_payment','ly_property_advance','ly_property_advance_refund','ly_property_advance_allocation','ly_property_lease_request','ly_property_lease_request_decision','ly_property_renewal_reminder','ly_property_lease_notice','ly_property_lease_close','ly_property_lease_renewal','ly_property_journal_share','ly_property_journal_share_revocation','ly_property_reminder_external_attestation','ly_property_mail_job','ly_property_mail_sent','ly_property_bulk_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$bulk$;
+do $bulk$declare t text;begin foreach t in array array['ly_property_expense_proof','ly_property_contract','ly_property_contract_revocation','ly_property_declaration','ly_property_declaration_decision','ly_property_declaration_proof','ly_property_batch','ly_property_reminder','ly_property_reminder_decision','ly_property_rebill','ly_property_reminder_delivery','ly_property_reminder_read','ly_property_rebill_payment','ly_property_advance','ly_property_advance_refund','ly_property_advance_allocation','ly_property_lease_request','ly_property_lease_request_decision','ly_property_renewal_reminder','ly_property_lease_notice','ly_property_lease_close','ly_property_lease_renewal','ly_property_journal_share','ly_property_journal_share_revocation','ly_property_reminder_external_attestation','ly_property_mail_job','ly_property_mail_sent','ly_property_mail_cancelled','ly_property_bulk_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$bulk$;
 create function public.ly_property_bulk(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $bulk$
 declare is_owner boolean;is_tenant boolean;eid uuid;old public.ly_property_bulk_event%rowtype;l public.ly_property_lease%rowtype;d public.ly_property_due%rowtype;ct public.ly_property_contract%rowtype;decl public.ly_property_declaration%rowtype;rem public.ly_property_reminder%rowtype;ex public.ly_property_charge%rowtype;rb public.ly_property_rebill%rowtype;av public.ly_property_advance%rowtype;target_org uuid;amt bigint;bal bigint;total bigint:=0;ch text;ref text;note text;choice text;lev integer;part jsonb;alloc jsonb:='[]';pid uuid;ids uuid[]:='{}';res jsonb;result jsonb;month text;site uuid;notice_date date;end_date date;
 begin
@@ -298,7 +328,7 @@ begin
   return jsonb_build_object('ok',true,'data',jsonb_build_object(
   'leases',coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'unit',u.label,'starts_on',x.starts_on,'ends_on',x.ends_on,'monthly_rent',x.monthly_rent,'closed_at',(select cl.closed_at from public.ly_property_lease_close cl where cl.lease_id=x.id),'renewed_to',(select rn.next_id from public.ly_property_lease_renewal rn where rn.previous_id=x.id)) order by x.starts_on,x.id) from public.ly_property_lease x join public.ly_property_unit u on u.id=x.unit_id join public.ly_auth_tenant_memberships m on m.id=x.membership_id where (is_owner and x.org_id=p_org) or (is_tenant and m.tenant_id=p_actor and m.state='active' and public.ly_bill_active(x.org_id))),'[]'::jsonb),
   'lease_requests',coalesce((select jsonb_agg(jsonb_build_object('id',q.id,'lease_id',q.lease_id,'kind',q.kind,'proposed_on',q.proposed_on,'note',q.note,'state',coalesce(v.decision,'pending'),'decision_note',v.note,'created_at',q.created_at) order by q.created_at,q.id) from public.ly_property_lease_request q left join public.ly_property_lease_request_decision v on v.request_id=q.id join public.ly_property_lease x on x.id=q.lease_id join public.ly_auth_tenant_memberships m on m.id=x.membership_id where (is_owner and q.org_id=p_org) or (is_tenant and q.tenant_id=p_actor and m.tenant_id=p_actor and m.state='active' and public.ly_bill_active(q.org_id))),'[]'::jsonb),
-  'mail_notifications',case when is_owner then coalesce((select jsonb_agg(jsonb_build_object('id',j.id,'kind',j.kind,'stage',j.stage,'source',j.source,'due_on',d.due_on,'tenant',a.display_name,'created_at',j.created_at,'sent_at',s.accepted_at,'has_email',coalesce(c.email,'')<>'') order by j.created_at desc,j.id) from (select * from public.ly_property_mail_job where org_id=p_org order by created_at desc limit 100)j join public.ly_property_due d on d.id=j.due_id and d.org_id=j.org_id join public.ly_auth_tenant_memberships m on m.id=j.membership_id and m.landlord_org_id=j.org_id join public.ly_auth_accounts a on a.id=m.tenant_id left join public.ly_property_tenant_contact c on c.membership_id=m.id and c.org_id=j.org_id left join public.ly_property_mail_sent s on s.job_id=j.id),'[]'::jsonb) else '[]'::jsonb end,
+  'mail_notifications',case when is_owner then coalesce((select jsonb_agg(jsonb_build_object('id',j.id,'kind',j.kind,'stage',j.stage,'source',j.source,'due_on',d.due_on,'tenant',a.display_name,'created_at',j.created_at,'sent_at',s.accepted_at,'has_email',coalesce(c.email,'')<>'') order by j.created_at desc,j.id) from (select * from public.ly_property_mail_job where org_id=p_org order by created_at desc limit 100)j join public.ly_property_due d on d.id=j.due_id and d.org_id=j.org_id join public.ly_auth_tenant_memberships m on m.id=j.membership_id and m.landlord_org_id=j.org_id join public.ly_auth_accounts a on a.id=m.tenant_id left join public.ly_property_tenant_contact c on c.membership_id=m.id and c.org_id=j.org_id left join public.ly_property_mail_sent s on s.job_id=j.id where s.job_id is not null or (public.ly_property_mail_relation_active(j.due_id,j.membership_id,j.org_id) and not exists(select 1 from public.ly_property_mail_cancelled c2 where c2.job_id=j.id))),'[]'::jsonb) else '[]'::jsonb end,
   'journal_shares',case when is_owner then coalesce((select jsonb_agg(jsonb_build_object('id',s.id,'month',s.month,'expires_at',s.expires_at,'revoked',exists(select 1 from public.ly_property_journal_share_revocation r where r.share_id=s.id)) order by s.created_at desc) from (select * from public.ly_property_journal_share where org_id=p_org order by created_at desc limit 50)s),'[]'::jsonb) else '[]'::jsonb end,
   'external_reminder_attestations',case when is_owner then coalesce((select jsonb_agg(jsonb_build_object('id',e.id,'reminder_id',e.reminder_id,'status',e.status,'reference',e.reference,'created_at',e.created_at) order by e.created_at,e.id) from public.ly_property_reminder_external_attestation e where e.org_id=p_org),'[]'::jsonb) else '[]'::jsonb end,
   'renewal_reminders',case when is_owner then coalesce((select jsonb_agg(to_jsonb(r) order by r.remind_on,r.id) from (select distinct on (p.lease_id) p.id,p.lease_id,p.remind_on from public.ly_property_renewal_reminder p join public.ly_property_lease l2 on l2.id=p.lease_id where p.org_id=p_org and not exists(select 1 from public.ly_property_lease_close c where c.lease_id=p.lease_id) and not exists(select 1 from public.ly_property_lease_renewal n where n.previous_id=p.lease_id) order by p.lease_id,p.created_at desc,p.id desc)r),'[]'::jsonb) else '[]'::jsonb end,
@@ -322,7 +352,7 @@ begin
   join public.ly_auth_tenant_memberships m on m.id=l2.membership_id and m.landlord_org_id=z.org_id
   join public.ly_auth_accounts a on a.id=m.tenant_id and a.active
   left join public.ly_property_tenant_contact tc on tc.membership_id=m.id and tc.org_id=z.org_id
-  where z.id=rem.due_id and z.org_id=p_org and m.state='active';
+  where z.id=rem.due_id and z.org_id=p_org and public.ly_property_mail_relation_active(z.id,m.id,z.org_id);
   if bal is null or bal<=0 or bal<>rem.balance then return null;end if;
   -- A bare local Cameroonian number is normalized; other countries require an explicit international prefix.
   -- Never substitute the emergency/contact-person phone for the actual tenant.
@@ -563,7 +593,7 @@ begin
  elsif p_operation='publish_rent_reminder' and is_owner then
   select * into rem from public.ly_property_reminder where id=(p_input->>'reminder_id')::uuid and org_id=p_org;
   if not found or not exists(select 1 from public.ly_property_reminder_decision where reminder_id=rem.id and decision='approved') then return null;end if;
-  select z.amount-coalesce((select sum(pp.amount) from public.ly_property_payment pp where pp.due_id=z.id),0) into bal from public.ly_property_due z join public.ly_property_lease l2 on l2.id=z.lease_id join public.ly_auth_tenant_memberships m on m.id=l2.membership_id where z.id=rem.due_id and m.state='active';
+  select z.amount-coalesce((select sum(pp.amount) from public.ly_property_payment pp where pp.due_id=z.id),0) into bal from public.ly_property_due z join public.ly_property_lease l2 on l2.id=z.lease_id join public.ly_auth_tenant_memberships m on m.id=l2.membership_id where z.id=rem.due_id and public.ly_property_mail_relation_active(z.id,m.id,z.org_id);
   if bal is null or bal<=0 or bal<>rem.balance then return null;end if;
   insert into public.ly_property_reminder_delivery(reminder_id,actor) values(rem.id,p_actor);
  elsif p_operation='read_rent_reminder' and is_tenant then
@@ -635,7 +665,7 @@ begin
  insert into public.ly_property_mail_job(org_id,membership_id,due_id,receipt_lookup,kind,stage,source)
  select new.org_id,m.id,d.id,new.lookup_id,'receipt','receipt','automatic'
  from public.ly_property_payment p join public.ly_property_due d on d.id=p.due_id and d.org_id=p.org_id join public.ly_property_lease l on l.id=d.lease_id and l.org_id=d.org_id join public.ly_auth_tenant_memberships m on m.id=l.membership_id and m.landlord_org_id=new.org_id and m.tenant_id=new.tenant_id
- where p.id=new.id and p.org_id=new.org_id on conflict do nothing;
+ where p.id=new.id and p.org_id=new.org_id and public.ly_property_mail_relation_active(d.id,m.id,d.org_id) on conflict do nothing;
  return new;
 end$mail_receipt$;
 revoke all on function public.ly_property_mail_on_receipt() from public,anon,authenticated;
@@ -649,6 +679,7 @@ begin
  select d.org_id,m.id,d.id,'due',case today-d.due_on when -3 then 'before3' when 0 then 'due0' when 3 then 'late3' when 7 then 'late7' when 15 then 'late15' end,'automatic'
  from public.ly_property_due d join public.ly_property_lease l on l.id=d.lease_id and l.org_id=d.org_id join public.ly_auth_tenant_memberships m on m.id=l.membership_id and m.landlord_org_id=d.org_id and m.state='active' join public.ly_auth_accounts a on a.id=m.tenant_id and a.active
  where d.kind='rent' and today-d.due_on in (-3,0,3,7,15) and public.ly_bill_active(d.org_id)
+ and public.ly_property_mail_relation_active(d.id,m.id,d.org_id)
  and d.amount>coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=d.id and p.org_id=d.org_id),0)
  on conflict do nothing;
  get diagnostics n=row_count;return n;
@@ -660,7 +691,7 @@ grant execute on function public.ly_property_mail_schedule() to service_role;
 create function public.ly_property_mail_prepare(p_job uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $mail_prepare$
  select jsonb_build_object('id',j.id,'kind',j.kind,'stage',j.stage,'email',c.email,'civilite',c.civilite,'name',a.display_name,'locale',a.locale,'due_on',d.due_on,'due_id',d.id,'balance',d.amount-coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=d.id and p.org_id=d.org_id),0),'receipt',case when j.kind='receipt' then r.snapshot||jsonb_build_object('lookup_id',r.lookup_id,'issued_at',r.issued_at) else null end)
  from public.ly_property_mail_job j join public.ly_property_due d on d.id=j.due_id and d.org_id=j.org_id join public.ly_property_lease l on l.id=d.lease_id and l.org_id=d.org_id join public.ly_auth_tenant_memberships m on m.id=j.membership_id and m.id=l.membership_id and m.landlord_org_id=j.org_id and m.state='active' join public.ly_auth_accounts a on a.id=m.tenant_id and a.active join public.ly_property_tenant_contact c on c.membership_id=m.id and c.org_id=j.org_id and c.email<>'' left join public.ly_property_receipt r on r.lookup_id=j.receipt_lookup and r.org_id=j.org_id and r.tenant_id=m.tenant_id
- where j.id=p_job and public.ly_bill_active(j.org_id) and not exists(select 1 from public.ly_property_mail_sent s where s.job_id=j.id) and ((j.kind='receipt' and r.lookup_id is not null) or (j.kind='due' and d.amount>coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=d.id and p.org_id=d.org_id),0) and (j.source='manual' or (now() at time zone 'Africa/Douala')::date-j.created_at::date<=1)))
+ where j.id=p_job and public.ly_bill_active(j.org_id) and public.ly_property_mail_relation_active(j.due_id,j.membership_id,j.org_id) and not exists(select 1 from public.ly_property_mail_cancelled c2 where c2.job_id=j.id) and not exists(select 1 from public.ly_property_mail_sent s where s.job_id=j.id) and ((j.kind='receipt' and r.lookup_id is not null) or (j.kind='due' and d.amount>coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=d.id and p.org_id=d.org_id),0) and (j.source='manual' or (now() at time zone 'Africa/Douala')::date-j.created_at::date<=1)))
 $mail_prepare$;
 revoke all on function public.ly_property_mail_prepare(uuid) from public,anon,authenticated;
 grant execute on function public.ly_property_mail_prepare(uuid) to service_role;
