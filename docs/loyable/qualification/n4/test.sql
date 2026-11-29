@@ -155,6 +155,33 @@ begin
  if public.ly_property_bulk(a,o,dev,'record_rebill',inp||jsonb_build_object('event_id',gen_random_uuid(),'amount',30000)) is not null then raise exception 'rebill overcharge';end if;
  r:=public.ly_property_bulk(a,o,dev,'accounting_journal',jsonb_build_object('month','2026-11','site_id',s));
  if not exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'category'='deposit_received' and x->>'deposit_delta'='100000') or exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'reference'='QUOTE-1') or public.ly_property_bulk(tenant,personal,td,'accounting_journal','{"month":"2026-11"}') is not null then raise exception 'journal separation';end if;
+ -- Publish a freshly approved reminder with current balance; tenant sees only published reminders.
+ select id into due from public.ly_property_due where lease_id=lease and kind='opening_arrears';
+ select id into pay from public.ly_property_reminder where due_id=due and level=2;
+ if public.ly_property_bulk(a,o,dev,'publish_rent_reminder',jsonb_build_object('event_id',gen_random_uuid(),'reminder_id',pay)) is not null then raise exception 'unapproved publication';end if;
+ -- First two reminders have stale balances after allocation; require a fresh level 3.
+ if public.ly_property_bulk(a,o,dev,'decide_reminder',jsonb_build_object('event_id',gen_random_uuid(),'reminder_id',pay,'decision','approved')) is not null then raise exception 'stale approval';end if;
+ -- Separate overdue synthetic installment, using a prior month with no existing due.
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'due_on','2026-08-05','amount',12000,'evidence_note','Historical fixture for reminder delivery');
+ r:=public.ly_property_workspace(a,o,dev,'import_arrears',inp);if r->>'ok' is distinct from 'true' then raise exception 'delivery fixture %',r;end if;
+ due:=(inp->>'event_id')::uuid;inp:=jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'level',1);
+ r:=public.ly_property_bulk(a,o,dev,'draft_reminder',inp);if r->>'ok' is distinct from 'true' then raise exception 'delivery draft';end if;pay:=(inp->>'event_id')::uuid;
+ if public.ly_property_bulk(a,o,dev,'decide_reminder',jsonb_build_object('event_id',gen_random_uuid(),'reminder_id',pay,'decision','approved'))->>'ok' is distinct from 'true' then raise exception 'delivery approval';end if;
+ if exists(select 1 from jsonb_array_elements(public.ly_property_bulk(tenant,personal,td,'bulk_list','{}')#>'{data,reminders}') x where x->>'id'=pay::text) then raise exception 'draft exposed';end if;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'reminder_id',pay);r:=public.ly_property_bulk(a,o,dev,'publish_rent_reminder',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'publish_rent_reminder',inp) is distinct from r then raise exception 'publish replay';end if;
+ if not exists(select 1 from jsonb_array_elements(public.ly_property_bulk(tenant,personal,td,'bulk_list','{}')#>'{data,reminders}') x where x->>'id'=pay::text and x->>'published_at' is not null) then raise exception 'published reminder missing';end if;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'reminder_id',pay);r:=public.ly_property_bulk(tenant,personal,td,'read_rent_reminder',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_bulk(tenant,personal,td,'read_rent_reminder',inp) is distinct from r or public.ly_property_bulk(a,o,dev,'read_rent_reminder',inp) is not null then raise exception 'read role/replay';end if;
+ select id into pay from public.ly_property_rebill where org_id=o;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'rebill_id',pay,'amount',4000,'channel','cash','reference','REBILL-PAY-1','confirmed',true);
+ r:=public.ly_property_bulk(a,o,dev,'settle_rebill',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'settle_rebill',inp) is distinct from r then raise exception 'rebill settlement/replay %',r;end if;
+ if public.ly_property_bulk(a,o,dev,'settle_rebill',inp||jsonb_build_object('event_id',gen_random_uuid(),'amount',6001,'reference','REBILL-PAY-2')) is not null or public.ly_property_bulk(tenant,personal,td,'settle_rebill',inp) is not null then raise exception 'rebill settlement bounds';end if;
+ if public.ly_property_workspace(a,o,dev,'confirm_payment',jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'amount',1,'channel','cash','reference','REBILL-PAY-1'))->>'error' is distinct from 'duplicate_reference' then raise exception 'rebill rent duplicate';end if;
+ if public.ly_property_bulk(a,o,dev,'bulk_list','{}')#>>'{data,rebills,0,balance}' is distinct from '6000' then raise exception 'rebill balance';end if;
+ r:=public.ly_property_bulk(a,o,dev,'accounting_journal',jsonb_build_object('month',to_char(now() at time zone 'Africa/Douala','YYYY-MM'),'site_id',s));
+ if not exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'reference'='REBILL-PAY-1' and x->>'debit_account'='CASH' and x->>'credit_account'='CHARGE_RECOVERY' and x->>'entry_amount'='4000') or exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'debit_account' is null or x->>'credit_account' is null or (x->>'entry_amount')::bigint<=0) then raise exception 'journal mapping';end if;
  if has_function_privilege('authenticated','public.ly_property_bulk(uuid,uuid,uuid,text,jsonb)','EXECUTE') or has_table_privilege('authenticated','public.ly_property_contract','SELECT') then raise exception 'advanced ACL';end if;
 end$ly$;
 rollback;
