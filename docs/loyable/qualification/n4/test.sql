@@ -387,3 +387,83 @@ begin
 end$ly$;
 rollback;
 select 'LOYABLE_N4_PROPERTY_LEDGER_PASS' as proof;
+
+
+-- ARC/RES/ASC: independent fixture, positive and adversarial real SQL qualification.
+begin;
+do $arch$
+declare o uuid:=gen_random_uuid(); foreign_o uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); manager uuid:=gen_random_uuid(); care uuid:=gen_random_uuid(); asc1 uuid:=gen_random_uuid(); asc2 uuid:=gen_random_uuid(); sup uuid:=gen_random_uuid(); s uuid:=gen_random_uuid(); s2 uuid:=gen_random_uuid(); foreign_s uuid:=gen_random_uuid(); ad uuid:=gen_random_uuid(); md uuid:=gen_random_uuid(); cd uuid:=gen_random_uuid(); d1 uuid:=gen_random_uuid(); d2 uuid:=gen_random_uuid(); sd uuid:=gen_random_uuid(); u uuid:=gen_random_uuid(); u2 uuid:=gen_random_uuid(); tid uuid:=gen_random_uuid(); payment uuid:=gen_random_uuid(); m date:=date_trunc('month',now() at time zone 'Africa/Douala')::date; p jsonb; r jsonb; x record; auth_id uuid; t text;
+begin
+ insert into public.ly_auth_orgs(id,name) values(o,'ARC fixture'),(foreign_o,'Outside fixture');
+ for x in select * from (values(a,'owner','OWNER',ad,o),(manager,'manager','MANAGER',md,o),(care,'concierge','CARE',cd,o),(asc1,'associate','ASSOC1',d1,o),(asc2,'associate','ASSOC2',d2,o),(sup,'support','SUPPORT',sd,foreign_o)) v(id,role,suffix,device,org) loop
+  auth_id:=gen_random_uuid();insert into auth.users values(auth_id);
+  insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code,password_change_required,discovery_completed,tour_completed,accepted_legal_documents) values(x.id,auth_id,'LY-ARC'||x.suffix,'arc-'||x.suffix||'@example.invalid',x.org,x.suffix,x.role,false,true,true,array['terms:2026-11-v1','privacy:2026-11-v1']);
+  insert into public.ly_auth_devices(id,account_id,installation_id,session_id,refresh_hash) values(x.device,x.id,gen_random_uuid(),gen_random_uuid(),x.device::text);
+ end loop;
+ insert into public.ly_auth_operators(account_id) values(sup);
+ insert into public.ly_auth_sites(id,org_id,name) values(s,o,'First'),(foreign_s,foreign_o,'Foreign');
+ insert into public.ly_bill_subscription(org_id,room_count,paid_rooms,valid_until) values(o,0,0,now()+interval '1 day');
+ insert into public.ly_auth_scopes(account_id,org_id,site_id) values(manager,o,s),(care,o,s),(asc1,o,s),(asc2,o,s);
+ p:=jsonb_build_object('event_id',gen_random_uuid(),'multisite',true,'multi_owner',true,'multi_associate',true);
+ if public.ly_arch_workspace(a,o,ad,'architecture_save',p) is not null then raise exception 'ARC entitlement bypass';end if;
+ if not public.ly_arch_entitlement_set(sup,'LY-ARCOWNER',true,'Fixture approved entitlement') then raise exception 'ARC entitlement';end if;
+ if public.ly_arch_entitlement_set(a,'LY-ARCOWNER',true,'Unauthorized self entitlement') then raise exception 'ARC self activation';end if;
+ r:=public.ly_arch_workspace(a,o,ad,'architecture_save',p);
+ if r->>'ok' is distinct from 'true' or public.ly_arch_workspace(a,o,ad,'architecture_save',p) is distinct from r then raise exception 'ARC configuration/replay %',r;end if;
+ if public.ly_arch_workspace(a,o,ad,'architecture_site_create',jsonb_build_object('event_id',s2,'name','Second'))->>'ok' is distinct from 'true' then raise exception 'ARC site';end if;
+ if public.ly_arch_workspace(a,o,ad,'architecture_save',p||jsonb_build_object('event_id',gen_random_uuid(),'multisite',false)) is not null then raise exception 'ARC destructive downgrade';end if;
+ if public.ly_arch_workspace(manager,o,md,'architecture_members','{}') is not null or public.ly_arch_workspace(asc1,o,d1,'architecture_members','{}') is not null then raise exception 'ARC private members';end if;
+ p:=jsonb_build_object('event_id',u,'site_id',s,'label','Delegated unit');
+ if public.ly_property_workspace(manager,o,md,'create_unit',p) is not null then raise exception 'RES default deny';end if;
+ r:=public.ly_arch_workspace(a,o,ad,'manager_grant',jsonb_build_object('event_id',gen_random_uuid(),'account_id',manager,'site_id',s,'capability','property','read',true,'write',false));
+ if r->>'ok' is distinct from 'true' or public.ly_property_workspace(manager,o,md,'create_unit',p) is not null then raise exception 'RES read only %',r;end if;
+ r:=public.ly_arch_workspace(a,o,ad,'manager_grant',jsonb_build_object('event_id',gen_random_uuid(),'account_id',manager,'site_id',s,'capability','property','read',true,'write',true));
+ if r->>'ok' is distinct from 'true' then raise exception 'RES grant %',r;end if;
+ r:=public.ly_property_workspace(manager,o,md,'create_unit',p);
+ if r->>'ok' is distinct from 'true' then raise exception 'RES delegated inventory %',r;end if;
+ if (select room_count from public.ly_bill_subscription where org_id=o)<>1 then raise exception 'RES quantity';end if;
+ if public.ly_property_workspace(manager,o,md,'create_unit',p||jsonb_build_object('event_id',gen_random_uuid(),'site_id',s2)) is not null then raise exception 'RES out of site';end if;
+ if public.ly_property_workspace(a,o,ad,'create_unit',jsonb_build_object('event_id',u2,'site_id',s2,'label','Private second site'))->>'ok' is distinct from 'true' then raise exception 'ARC second inventory';end if;
+ r:=public.ly_arch_workspace(manager,o,md,'manager_view','{}');
+ if jsonb_array_length(r#>'{data,units}')<>1 or r#>>'{data,units,0,id}' is distinct from u::text then raise exception 'RES projection %',r;end if;
+ if public.ly_property_workspace(manager,o,md,'list','{}') is not null or public.ly_property_bulk(manager,o,md,'bulk_list','{}') is not null then raise exception 'RES unscoped projection';end if;
+ if public.ly_arch_workspace(a,o,ad,'manager_grant',jsonb_build_object('event_id',gen_random_uuid(),'account_id',manager,'site_id',foreign_s,'capability','property','read',true,'write',true)) is not null then raise exception 'RES foreign grant';end if;
+ r:=public.ly_arch_workspace(a,o,ad,'manager_grant',jsonb_build_object('event_id',gen_random_uuid(),'account_id',manager,'site_id',s,'capability','expense','read',true,'write',true,'amount_limit',10000));
+ if r->>'ok' is distinct from 'true' then raise exception 'RES expense grant';end if;
+ p:=jsonb_build_object('event_id',gen_random_uuid(),'unit_id',u,'kind','expense','description','Fixture expense','amount',10001,'reference','ARC-EX-1','occurred_on',(now() at time zone 'Africa/Douala')::date);
+ if public.ly_property_workspace(manager,o,md,'record_charge',p) is not null then raise exception 'RES ceiling bypass';end if;
+ if public.ly_property_workspace(manager,o,md,'record_charge',p||'{"amount":10000}')->>'ok' is distinct from 'true' then raise exception 'RES expense at ceiling';end if;
+ if public.ly_arch_workspace(a,o,ad,'manager_grant',jsonb_build_object('event_id',gen_random_uuid(),'account_id',manager,'site_id',s,'capability','supervision','read',true,'write',true))->>'ok' is distinct from 'true' then raise exception 'RES supervision grant';end if;
+ if public.ly_arch_workspace(a,o,ad,'manager_assign_caretaker',jsonb_build_object('event_id',gen_random_uuid(),'account_id',manager,'site_id',s,'caretaker_id',care,'assigned',true))->>'ok' is distinct from 'true' then raise exception 'RES hierarchy';end if;
+ p:=jsonb_build_object('event_id',tid,'site_id',s,'caretaker_id',care,'title','Fixture task','note','Check common area');
+ if public.ly_arch_workspace(manager,o,md,'supervision_task_create',p)->>'ok' is distinct from 'true' then raise exception 'RES task create';end if;
+ if public.ly_arch_workspace(care,o,cd,'supervision_tasks','{}')#>>'{data,tasks,0,id}' is distinct from tid::text then raise exception 'RES caretaker scope';end if;
+ p:=jsonb_build_object('event_id',gen_random_uuid(),'task_id',tid,'state','cancelled');
+ if public.ly_arch_workspace(care,o,cd,'supervision_task_state',p) is not null then raise exception 'RES caretaker cancellation';end if;
+ if public.ly_arch_workspace(care,o,cd,'supervision_task_state',p||'{"state":"completed"}')->>'ok' is distinct from 'true' then raise exception 'RES caretaker completes';end if;
+ if public.ly_arch_workspace(manager,o,md,'supervision_tasks','{}')#>>'{data,tasks,0,state}' is distinct from 'completed' then raise exception 'RES completed projection';end if;
+ p:=jsonb_build_object('event_id',gen_random_uuid(),'account_id',asc1,'scope_kind','unit','scope_id',u,'month',m,'bps',6000,'convention','Fixture agreement','basis','net_collected_rent','confirmed',true);
+ r:=public.ly_arch_workspace(a,o,ad,'associate_share',p);
+ if r->>'ok' is distinct from 'true' then raise exception 'ASC share %',r;end if;
+ if public.ly_arch_workspace(a,o,ad,'associate_share',p||jsonb_build_object('event_id',gen_random_uuid(),'account_id',asc2,'bps',4001))->>'error' is distinct from 'share_over_100' then raise exception 'ASC excess share';end if;
+ if public.ly_arch_workspace(a,o,ad,'associate_share',p||jsonb_build_object('event_id',gen_random_uuid(),'account_id',asc2,'bps',4000))->>'ok' is distinct from 'true' then raise exception 'ASC 100 percent';end if;
+ if public.ly_arch_workspace(a,o,ad,'associate_share',p||jsonb_build_object('event_id',gen_random_uuid(),'scope_id',u2)) is not null then raise exception 'ASC unauthorized site';end if;
+ r:=public.ly_arch_workspace(asc1,o,d1,'associate_view',jsonb_build_object('month',m,'account_id',asc2));
+ if r#>>'{data,units,0,bps}' is distinct from '6000' or jsonb_array_length(r#>'{data,units}')<>1 or r#>>'{data,units,0,expense}' is distinct from '10000' then raise exception 'ASC self scoped report %',r;end if;
+ if public.ly_arch_workspace(asc1,o,d1,'associate_share',p) is not null or public.ly_property_workspace(asc1,o,d1,'rename_unit',jsonb_build_object('event_id',gen_random_uuid(),'unit_id',u,'label','Forbidden')) is not null then raise exception 'ASC write bypass';end if;
+ if public.ly_arch_workspace(asc1,o,d1,'associate_view',jsonb_build_object('month',m))#>>'{data,notices,0,kind}' is distinct from 'share_changed' then raise exception 'ASC notices';end if;
+ if public.ly_arch_workspace(a,o,ad,'associate_payment',jsonb_build_object('event_id',payment,'account_id',asc1,'month',m,'amount',1000,'channel','cash','reference','ARC-PAY','occurred_on',(now() at time zone 'Africa/Douala')::date,'confirmed',true))->>'ok' is distinct from 'true' then raise exception 'ASC payment';end if;
+ if public.ly_arch_workspace(asc1,o,d1,'associate_view',jsonb_build_object('month',m))#>>'{data,paid}' is distinct from '1000' then raise exception 'ASC payment projection';end if;
+ if public.ly_arch_workspace(a,o,ad,'associate_payment_reverse',jsonb_build_object('event_id',gen_random_uuid(),'payment_id',payment,'reason','Fixture reversal'))->>'ok' is distinct from 'true' then raise exception 'ASC reverse';end if;
+ if public.ly_arch_workspace(asc1,o,d1,'associate_view',jsonb_build_object('month',m))#>>'{data,paid}' is distinct from '0' then raise exception 'ASC reverse projection';end if;
+ if public.ly_arch_workspace(a,o,ad,'associate_scope_revoke',jsonb_build_object('event_id',gen_random_uuid(),'account_id',asc1,'unit_id',u))->>'ok' is distinct from 'true' then raise exception 'ASC revoke';end if;
+ if jsonb_array_length(public.ly_arch_workspace(asc1,o,d1,'associate_view',jsonb_build_object('month',m))#>'{data,units}')<>0 then raise exception 'ASC revoked projection';end if;
+ if public.ly_arch_workspace(a,o,ad,'member_active',jsonb_build_object('event_id',gen_random_uuid(),'account_id',manager,'active',false))->>'ok' is distinct from 'true' then raise exception 'RES suspend';end if;
+ if public.ly_arch_workspace(manager,o,md,'manager_view','{}') is not null then raise exception 'RES revoked session';end if;
+ foreach t in array array['ly_architecture','ly_manager_grant','ly_manager_caretaker','ly_manager_task','ly_manager_task_event','ly_associate_share','ly_associate_payment','ly_associate_payment_reversal','ly_associate_scope','ly_associate_closed_month','ly_associate_notice','ly_associate_proof_access','ly_arch_event','ly_arch_entitlement_audit'] loop
+  if has_table_privilege('authenticated','public.'||t,'SELECT') or has_table_privilege('anon','public.'||t,'INSERT') or not exists(select 1 from pg_class where oid=('public.'||t)::regclass and relrowsecurity) then raise exception 'ARC ACL %',t;end if;
+ end loop;
+ if has_function_privilege('authenticated','public.ly_arch_workspace(uuid,uuid,uuid,text,jsonb)','EXECUTE') then raise exception 'ARC RPC ACL';end if;
+end $arch$;
+rollback;
+select 'LOYABLE_ARC_RES_ASC_REAL_SQL_PASS' as proof;
