@@ -1605,3 +1605,23 @@ Demande du fondateur : compléter les recettes et les exécuter simultanément m
 | LOYABLE N3 — isolated sync receipts | [46297348335](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348335) | success |
 
 Audit hébergé en lecture seule : projets FAMILLE-NAXA et NAXA actifs, PostgreSQL 17 ; aucun objet public table préfixé ly_ ou loyable dans les deux projets (requêtes catalogue), aucun Edge Function LOYABLE visible dans les listes retournées. Cela n'exclut pas des objets nommés autrement. Les contrats locaux ne sont pas déployés de façon démontrée ; aucune mutation distante effectuée. FCM : build Firebase précédent vert, enrôlement/livraison physique non démontrés, aucun appareil cible de test ni jeton disponible. Gmail : worker isolé, aucune preuve d'envoi réel vers une adresse de test autorisée. Migrations hébergées, App Links, distribution, parité exhaustive positive de chaque action, toutes interactions UI et langues restent non qualifiées. Ne pas modifier un environnement partagé ou envoyer à de vrais clients pour simuler une preuve. Aucune donnée utilisateur lue, aucun autre produit modifié. Prochaine reprise : contrôler tous les résultats de ce SHA, auditer les écarts par contradiction, corriger et relancer ; construire les variantes positives/UI manquantes et préparer qualification terrain sur environnement et destinataires de test dédiés.
+
+
+### Correction ACL et reprise simultanée B1–B4
+
+Échec prouvé : [job 141454215697](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348420/job/141454215697), SQL `invalid escape string`. Cause : chaîne ESCAPE de deux caractères, et non preuve de violation ACL. Correctif exact du préfixe ly_ par left(...,3), sans retrait d'assertion ni changement de droits. Les deux recettes concurrentes précédentes sont vertes : [job 141454215649](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348420/job/141454215649), marqueurs LOYABLE_CONCURRENT_SHARE_PASS et LOYABLE_CONCURRENT_IDEMPOTENCE_PASS. Matrice HTTP recalculée depuis le code : 38 actions protégées, 82 opérations, 1364 cas planifiés (pas des succès). Nouvelle campagne `0b73c7ec5f555ecb0c5cb97654577e11a707b5e2` : 0 réussis, 7 en cours, 3 en attente, 0 terminés non réussis au relevé.
+
+| Workflow | Run | État |
+|---|---|---|
+| LOYABLE N2 — PostgreSQL commercial qualification | [46297560089](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560089) | in_progress |
+| LOYABLE N3 — isolated sync receipts | [46297560077](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560077) | in_progress |
+| LOYABLE N1 — isolated foundation | [46297560120](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560120) | in_progress |
+| LOYABLE — exact marketing sticker qualification | [46297560108](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560108) | in_progress |
+| LOYABLE N0 — isolated qualification | [46297560198](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560198) | queued |
+| LOYABLE N4 — real property rent ledger | [46297560179](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560179) | queued |
+| LOYABLE — Firebase Android configured build | [46297560073](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560073) | pending |
+| LOYABLE N1 — real native operator and tenant journeys | [46297560112](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560112) | in_progress |
+| LOYABLE N1 — local Supabase Auth | [46297560088](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560088) | in_progress |
+| LOYABLE N1 — Android device qualification | [46297560101](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560101) | in_progress |
+
+La veille corrective autonome horaire a été demandée mais sa création a échoué (limite de cinq tâches actives atteinte) ; aucune tâche existante désactivée sans arbitrage. Les comptes GoTrue dédiés sont des comptes réellement authentifiés sur environnement jetable, pas des comptes de production. Les validations hébergées/physiques et les cas positifs manquants restent ouverts ; ne pas entamer B5 avant qualification. Aucun déploiement ni envoi réel.
