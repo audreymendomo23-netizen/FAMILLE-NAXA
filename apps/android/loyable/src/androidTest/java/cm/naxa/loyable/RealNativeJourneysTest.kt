@@ -184,7 +184,7 @@ class RealNativeJourneysTest{
   val reminder=api.property(s,"bulk_list").getJSONArray("reminders").let{a->(0 until a.length()).map{a.getJSONObject(it)}.first{it.getString("due_id")==ar&&it.getString("state")=="approved"}}
   assertTrue(runCatching{api.property(s,"prepare_reminder_share",JSONObject().put("reminder_id",reminder.getString("id")))}.isFailure)
   val fresh=java.util.UUID.randomUUID().toString()
-  api.property(s,"draft_reminder",JSONObject().put("event_id",fresh).put("due_id",jn).put("level",1).put("tone","courteous").put("message_locale","fr"))
+  api.property(s,"draft_reminder",JSONObject().put("event_id",fresh).put("due_id",ar).put("level",2).put("tone","courteous").put("message_locale","fr"))
   api.property(s,"decide_reminder",event("reminder_id" to fresh,"decision" to "approved"))
   val prepared=api.property(s,"prepare_reminder_share",JSONObject().put("reminder_id",fresh));assertEquals("237699000001",prepared.getString("whatsapp_phone"))
   api.property(s,"queue_manual_reminder_email",event("reminder_id" to fresh,"confirmed" to true))
