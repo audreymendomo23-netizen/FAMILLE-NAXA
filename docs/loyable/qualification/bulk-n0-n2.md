@@ -89,3 +89,5 @@ Bulk six axes : écran Compose natif bailleur/locataire, sélecteur système des
 Bulk six axes : refacturation positive Web et Compose avec bail historique de fixture, refus sans autorisation, parcours Compose décision déclaration/relance/ventilation/refacturation/journal via vrai HTTPS, contrôle réimport contrat révoqué, montants CSV numériques. Relance sans retrait des tests.
 
 Correction fixture native avancée : création de l'arriéré historique de 80 000 FCFA avant test déclaration/relance/ventilation, après contrôles des archives précédentes ; aucune assertion retirée.
+
+Natif : précompilation avec reprises bornées uniquement Maven HTTP 429, jamais rejeu automatique des parcours avec mutations. Tag stable expense indépendant de locale et attente explicite du rafraîchissement avant sélection dépense/bail, assertions conservées.
