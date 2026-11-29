@@ -139,3 +139,6 @@ Demande explicite : rejouer toutes les recettes disponibles des fonctionnalités
 Rejouer dix workflows sur un SHA commun. 38 actions protégées et 82 opérations recensées, 1364 cas HTTP planifiés (application étrangère, installation invalide, autre appareil, absence de jeton, refus associé et identité falsifiée, trois projections autorisées et présence des documents approuvés). L'ACL PostgreSQL teste chaque table et RPC LOYABLE installé, RLS et privilèges effectifs anon/authenticated. Les anciens scénarios positifs métier restent obligatoires. Le nombre d'assertions ne vaut pas autant de fonctionnalités distinctes. Les cas non couverts (concurrence réelle, variantes métier positives non recensées, i18n visuelle et production) restent explicitement ouverts.
 
 Deux recettes concurrentes PostgreSQL indépendantes ajoutées sur B4 : parts incompatibles 60%/60% (un seul succès), et double création idempotente de logement (même résultat, une ligne). Rejeu commun de toutes les suites avec la matrice HTTP et ACL.
+
+
+B1–B4 : correction du sélecteur de catalogue ACL après preuve du run 46297348420 / job 141454215697 (`invalid escape string`). Préfixe exact via left(...,3)='ly_' au lieu de LIKE ESCAPE à deux caractères. Toutes assertions RLS/grants conservées. Rejeu des dix workflows sur le même SHA.
