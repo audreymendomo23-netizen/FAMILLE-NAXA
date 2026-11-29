@@ -52,7 +52,10 @@ begin
  if not exists(select 1 from public.ly_property_mail_job where membership_id=mem and kind='receipt') then raise exception 'receipt job missing before separation';end if;
  select id into mail_id from public.ly_property_mail_job where membership_id=mem and kind='receipt' limit 1;
  if public.ly_property_mail_claim(mail_id,mail_token)->>'email' is distinct from 'tenant@example.invalid' or public.ly_property_mail_claim(mail_id,gen_random_uuid()) is not null then raise exception 'exclusive claim and contact';end if;
+ insert into public.ly_property_mail_job(org_id,membership_id,due_id,kind,stage,source) values(o,mem,due,'due','manual','manual');
+ if not exists(select 1 from public.ly_property_owner_notification_candidates(100) c where c.org_id=o and c.device_id=dev and c.kind='due_pending') or exists(select 1 from public.ly_property_owner_notification_candidates(100) c where c.device_id=td or c.kind='due_email_accepted') then raise exception 'owner notification scope/pending';end if;
  update public.ly_auth_tenant_memberships set state='ended' where id=mem;
+ if exists(select 1 from public.ly_property_owner_notification_candidates(100) c where c.org_id=o and c.kind='due_pending') then raise exception 'separation suppresses push candidate';end if;
  if public.ly_property_mail_dispatch(mail_id,mail_token) is not null then raise exception 'separation between claim and send';end if;
  if public.ly_property_bulk(a,o,dev,'queue_manual_receipt_email',jsonb_build_object('event_id',gen_random_uuid(),'lookup_id',lookup,'confirmed',true)) is not null then raise exception 'manual after separation';end if;
  if exists(select 1 from public.ly_property_mail_job j where j.membership_id=mem and not exists(select 1 from public.ly_property_mail_sent x where x.job_id=j.id) and not exists(select 1 from public.ly_property_mail_cancelled x where x.job_id=j.id and x.reason='membership_ended')) then raise exception 'separation must cancel unsent jobs';end if;
@@ -332,6 +335,14 @@ begin
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'remind_on','2027-10-31');
  if public.ly_property_bulk(a,o,dev,'save_renewal_reminder',inp)->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'save_renewal_reminder',inp||jsonb_build_object('event_id',gen_random_uuid(),'remind_on','2027-11-30')) is not null then raise exception 'renewal reminder dates';end if;
  if not exists(select 1 from jsonb_array_elements(public.ly_property_bulk(a,o,dev,'bulk_list','{}')#>'{data,renewal_reminders}') x where x->>'lease_id'=lease::text and x->>'remind_on'='2027-10-31') then raise exception 'renewal reminder projection';end if;
+ -- Latest configured renewal only, scoped to the active owner and device.
+ update public.ly_property_renewal_reminder set created_at=now()-interval '1 second' where lease_id=lease;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'remind_on',(now() at time zone 'Africa/Douala')::date);
+ r:=public.ly_property_bulk(a,o,dev,'save_renewal_reminder',inp);
+ if r->>'ok' is distinct from 'true' then raise exception 'due renewal reminder fixture: %',r;end if;
+ if not exists(select 1 from public.ly_property_owner_notification_candidates(100) c where c.org_id=o and c.device_id=dev and c.kind='renewal' and c.event_key='renewal:'||(inp->>'event_id')) then raise exception 'renewal notification candidate';end if;
+ update public.ly_auth_tenant_memberships set state='ended' where id=mem;
+ if exists(select 1 from public.ly_property_owner_notification_candidates(100) c where c.org_id=o) or has_function_privilege('authenticated','public.ly_property_owner_notification_candidates(integer)','EXECUTE') then raise exception 'notification termination and ACL';end if;
 end$ly$;
 rollback;
 select 'LOYABLE_N4_PROPERTY_LEDGER_PASS' as proof;
