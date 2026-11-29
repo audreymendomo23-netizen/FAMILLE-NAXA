@@ -125,3 +125,5 @@ CAP-12 accès contrat actif conservé malgré suspension commerciale, contrôle 
 CAP-22 correction du garde client natif LoyableAuth.property : autoriser exclusivement submit_lease_request pour locataire, sans ajouter decide_lease_request ni expense_proof_* ; replay complet.
 
 Correction structurelle SQL CAP-17 : suppression du suffixe accidentel dupliqué par expansion de remplacement JavaScript, validation structurelle d'une seule fonction bulk et d'un seul COMMIT ; aucune suppression de recette. Rejeu complet incluant CAP-22 natif et Maven.
+
+<!-- Rejeu technique intégral ARC/RES/ASC : sélecteurs Chromium h2 explicites avant/après restauration (c2da6a39), assertions métier conservées. Déclenchement simultané des workflows existants sur un SHA commun, sans déploiement. -->
