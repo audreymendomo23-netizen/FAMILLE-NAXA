@@ -1,6 +1,23 @@
 import {detailEn,preparationEn} from './product-content.mjs';
 export const en = {...detailEn,...preparationEn,
 
+  "Rendre les services de santé plus accessibles et faciliter la gestion des pharmacies.": "Make healthcare services more accessible and simplify pharmacy operations.",
+  "Aider les commerçants de services financiers et les groupes de tontine à mieux suivre leurs opérations et leurs engagements.": "Help financial-service merchants and savings groups track their operations and commitments.",
+  "Rapprocher les écoles et les familles, les talents et les opportunités professionnelles à l’échelle africaine.": "Bring schools and families closer, and connect talent with career opportunities across Africa.",
+  "Donner aux commerces, restaurants et métiers de la braise des outils adaptés à leurs ventes, leurs stocks et leur organisation.": "Give retailers, restaurants and grilled-food businesses tools suited to sales, inventory and operations.",
+  "Mieux organiser les locations, les hébergements et le quotidien des bailleurs et hôteliers.": "Better organise rentals, accommodation and day-to-day work for landlords and hoteliers.",
+  "Accompagner la sécurité des sites, le suivi des prestations et la collaboration des équipes.": "Support site security, service management and team collaboration.",
+  "Une ambition panafricaine": "A pan-African ambition",
+  "Des technologies au service de l’Afrique": "Technology serving Africa",
+  "Du soin à l’emploi, de la finance au commerce, NAXA développe des solutions qui répondent aux besoins du quotidien et accompagnent la transformation numérique du continent.": "From healthcare to employment, from finance to commerce, NAXA develops solutions that address everyday needs and support digital transformation across the continent.",
+  "Découvrir notre impact": "Explore our impact",
+  "NAXA est une initiative technologique panafricaine.": "NAXA is a pan-African technology initiative.",
+  "Une ambition commune : rapprocher les outils numériques des réalités du continent, sans effacer les particularités de chaque métier.": "One shared ambition: bring digital tools closer to the realities of the continent while respecting the specific needs of each industry.",
+  "SecurityTech & solutions professionnelles": "SecurityTech & business solutions",
+  "NAXA conçoit des solutions numériques pour accompagner la transformation digitale de l’Afrique.": "NAXA designs digital solutions to support Africa’s digital transformation."
+,
+
+
   "NAXA est une initiative technologique panafricaine qui développe un écosystème de solutions numériques pour accompagner les entreprises, les professionnels et les particuliers dans leur quotidien.": "NAXA is a pan-African technology initiative developing an ecosystem of digital solutions to support businesses, professionals and individuals in their daily activities.",
   "Toute l’Afrique, un horizon professionnel.": "All of Africa, one career horizon.",
   "Le Career OS panafricain qui rapproche talents, opportunités et entreprises.": "The pan-African Career OS connecting talent, opportunities and employers.",
