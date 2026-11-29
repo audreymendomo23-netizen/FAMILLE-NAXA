@@ -47,3 +47,5 @@ N4 : reprise d'arriérés historiques justifiés par période avant bail, refus 
 N4 recettes supplémentaires : paiement final avec arriérés distincts, archive historique inchangée, projection arriérés 80 000, import historique UI Web, lecture QR natif ZXing, PNG décodé, PDF A4 ouvert par PdfRenderer, contrôles boutons téléchargement/partage. Lancement simultané.
 
 N4 CAP-13 échéancier mensuel transactionnel borné au bail, jour 31 rabattu au dernier jour du mois, rejeu stable et absence de doublons. CAP-15 quittance indépendante du reçu, uniquement période de loyer soldée, QR et lecture historique, rendu A4 PNG/PDF distinct. N3 baseline 587d5a2a 9/9 SUCCESS.
+
+Recettes N4 ajoutées : calendrier jour 31 et février, absence de quittance avant solde, encaissement final, quittance distincte et téléchargement PDF Chromium, parcours Compose et QR ZXing. Ne pas confondre quittance du mois avec dette totale.

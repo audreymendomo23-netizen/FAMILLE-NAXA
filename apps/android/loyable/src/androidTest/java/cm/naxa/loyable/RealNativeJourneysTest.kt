@@ -113,6 +113,10 @@ class RealNativeJourneysTest{
   val png=java.io.ByteArrayOutputStream();LandlordSticker.png(bitmap,png);val decoded=android.graphics.BitmapFactory.decodeByteArray(png.toByteArray(),0,png.size());assertEquals(1055,decoded.width);assertEquals(1491,decoded.height);decoded.recycle()
   val file=java.io.File.createTempFile("receipt-ci",".pdf",rule.activity.cacheDir);try{file.outputStream().use{LandlordSticker.pdf(bitmap,it)};android.graphics.pdf.PdfRenderer(android.os.ParcelFileDescriptor.open(file,android.os.ParcelFileDescriptor.MODE_READ_ONLY)).use{renderer->assertEquals(1,renderer.pageCount);renderer.openPage(0).use{page->assertEquals(595,page.width);assertEquals(842,page.height)}}}finally{file.delete();bitmap.recycle()}
   assertEquals(archived.toString(),api.receipt(s,lookup).toString())
+  click("Loyers");select(lease);fill("property-field-16","2026-12-01");fill("property-schedule-through","2027-03-31");fill("property-schedule-day","31");click("Générer l’échéancier");visible("2027-02-28 — Solde : 50000 FCFA")
+  click("Encaissements");assertEquals(0,api.property(s,"list").getJSONArray("quittances").length());select(due);fill("property-field-19","30000");fill("property-field-20","ANDROID-RENT-02");rule.onNodeWithTag("property-confirm").performScrollTo().performClick();click("Confirmer l’encaissement");visible("Quittance de loyer — 2026-12 — Studio Android")
+  val q=api.property(s,"list").getJSONArray("quittances").getJSONObject(0);val discharge=api.receipt(s,q.getString("lookup_id"));assertEquals("quittance",discharge.getString("document_kind"));assertEquals(50000L,discharge.getLong("paid"));assertEquals(0L,discharge.getLong("remaining"))
+  val qt=ReceiptRender.compose(rule.activity,discharge);try{val qPixels=IntArray(255*255);qt.getPixels(qPixels,0,255,705,1120,255,255);assertEquals(ReceiptRender.link(discharge),MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(255,255,qPixels)))).text)}finally{qt.recycle()}
  }
  @Test fun tenantUniversalAccountAndMembership(){
   val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord")

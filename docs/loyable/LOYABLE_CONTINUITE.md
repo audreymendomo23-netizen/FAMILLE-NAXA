@@ -978,3 +978,7 @@ N4 SQL 46248163476 SUCCESS (réception finale et arriérés restants, doublons, 
 
 ## 58. N3 et N4 : baseline intégralement qualifiée et extension
 587d5a2a : 9/9 SUCCESS ; quatre parcours natifs réels 46248163459, 13 tests instrumentés 46248163504, Chromium 46248163525 avec marqueurs N3 stockage/brouillon/lecture et N4 archives/ledger. N3 local implémenté clos, R07 reste dépendance logement/maintenance et hébergement. N4 extension CAP-13 échéancier généré dans les bornes du bail (aucun prorata inventé), CAP-15 quittance unique par échéance loyer soldée, distincte de reçu, même contrôle historique QR. Les anciennes dettes ne sont pas effacées par la quittance du mois. UI Web et Compose, mêmes exports. Recettes SQL ajoutées, campagne à confirmer. Aucun frais ni déploiement hébergé.
+
+
+## 59. Qualification fonctionnelle échéancier/quittance
+Les interactions Web et Compose sont maintenant testées de bout en bout : génération mensuelle, fin de février, refus de quittance prématurée, solde final, affichage de la quittance distincte, export PDF Web et lecture QR natif. Aucun scénario antérieur supprimé ; nouvelle campagne déclenchée. Charges, cautions, relances, comptabilité et autres CAP non encore implémentés restent ouverts.
