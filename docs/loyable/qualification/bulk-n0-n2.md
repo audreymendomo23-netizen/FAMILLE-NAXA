@@ -57,3 +57,5 @@ N4 E2E finances : création devis, dépense réelle associée, caution reçue, r
 Correction Chromium finance : labels explicites sur les contrôles de formulaire, notamment Bail. Export artefact CI limité aux quatre fichiers PNG/PDF synthétiques des recettes. Aucun fichier de session ou donnée réelle.
 
 Correction recette Android : remplacement explicite du texte des champs préremplis au lieu d'ajouter au jour 5, aux dates et montants existants ; diagnostics de sélection et stack XML même en échec, sans secrets de fixture.
+
+Quittance : présentation non ambiguë des arriérés hors période (non couverts), solde limité à la période. Parité de libellés Web/Android. Nouvelle non-régression globale.
