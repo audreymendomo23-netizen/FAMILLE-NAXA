@@ -1,0 +1,40 @@
+name: COTIZ B1 — restauration SQL isolée
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/cotiz/b1/qualification-restore/**'
+      - '.github/workflows/cotiz-b1-restore.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql-restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local_fixture_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: PostgreSQL client 17
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-17
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+      - name: Backup chiffré, restauration et invariants
+        run: bash docs/cotiz/b1/qualification-restore/restore.sh
