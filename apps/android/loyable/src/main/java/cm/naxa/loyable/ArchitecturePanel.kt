@@ -49,7 +49,7 @@ private fun reportCsv(d:JSONObject):String{
  listOf("indicative_share","paid","balance").forEach{k->lines.add(listOf(k,"","","","","",if(d.isNull(k))"" else d.optString(k)))}
  return lines.joinToString("\n"){row->row.joinToString(";"){csv(it)}}
 }
-@Composable private fun AssociateReport(data:JSONObject?,locale:String){
+@Composable private fun AssociateReport(data:JSONObject?,locale:String,refresh:suspend ()->JSONObject){
  if(data==null)return
  val tr={fr:String,en:String,ff:String->archText(locale,fr,en,ff)}
  val none=tr("Non calculé","Not calculated","Limaaka")
@@ -59,8 +59,13 @@ private fun reportCsv(d:JSONObject):String{
  data.rows("units").forEach{r->Text(r.optString("label")+" — "+r.optInt("bps")/100.0+"%");Text(tr("Attendu","Expected","Tijjinaaɗi")+" : "+money(r,"expected",none)+" · "+tr("Encaissé","Collected","Keɓaaɗi")+" : "+money(r,"collected",none));Text(tr("Dépenses","Expenses","Ceede jaltuɗe")+" : "+money(r,"expense",none)+" · "+tr("Part","Share","Geɗal")+" : "+money(r,"share",none))}
  data.rows("payments").forEach{r->Text(r.optString("occurred_on")+" — "+r.optString("reference")+" — "+money(r,"amount",none)+(if(r.optBoolean("reversed"))" ×" else ""))}
  val ctx=LocalContext.current
- val save=androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/csv")){uri->if(uri!=null)runCatching{ctx.contentResolver.openOutputStream(uri)?.use{it.write(reportCsv(data).toByteArray(Charsets.UTF_8))}}}
- Button(onClick={save.launch("LOYABLE_Associe_"+data.optString("month").take(7)+".csv")}){Text(tr("Télécharger le rapport CSV","Download CSV report","Aawto jaŋtol CSV"))}
+ val scope=rememberCoroutineScope()
+ var pending by remember{mutableStateOf<ByteArray?>(null)}
+ var exportBusy by remember{mutableStateOf(false)}
+ var exportError by remember{mutableStateOf(false)}
+ val save=androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/csv")){uri->val bytes=pending;pending=null;if(uri!=null&&bytes!=null){scope.launch{try{withContext(Dispatchers.IO){requireNotNull(ctx.contentResolver.openOutputStream(uri)).use{it.write(bytes)}}}catch(e:CancellationException){throw e}catch(e:Exception){exportError=true}}}}
+ Button(enabled=!exportBusy,onClick={exportBusy=true;exportError=false;scope.launch{try{val fresh=withContext(Dispatchers.IO){refresh()};pending=reportCsv(fresh).toByteArray(Charsets.UTF_8);save.launch("LOYABLE_Associe_"+fresh.optString("month").take(7)+".csv")}catch(e:CancellationException){throw e}catch(e:Exception){pending=null;exportError=true}finally{exportBusy=false}}}){Text(tr("Télécharger le rapport CSV","Download CSV report","Aawto jaŋtol CSV"))}
+ if(exportError)Text(tr("Export refusé","Export denied","Aawtagol salaama"),color=MaterialTheme.colorScheme.error)
 }
 @Composable internal fun AssociatePanel(api:LoyableAuth,s:NativeSession,locale:String){
  val tr={fr:String,en:String,ff:String->archText(locale,fr,en,ff)}
@@ -72,7 +77,12 @@ private fun reportCsv(d:JSONObject):String{
  ArchField(tr("Mois (AAAA-MM)","Month (YYYY-MM)","Lewru"),month,!busy){month=it.take(7);data=null}
  Button(enabled=!busy&&month.matches(Regex("[0-9]{4}-[0-9]{2}")),onClick={scope.launch{load()}}){Text(tr("Actualiser","Refresh","Hesɗitin"))}
  if(error)Text(tr("Accès indisponible","Access unavailable","Waawaa heɓde"),color=MaterialTheme.colorScheme.error)
- AssociateReport(data,locale)
+ AssociateReport(data,locale){api.property(s,"associate_view",json("month" to month+"-01"))}
+ val ctx=LocalContext.current
+ var proofBytes by remember{mutableStateOf<ByteArray?>(null)}
+ val proofSave=androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/octet-stream")){uri->val bytes=proofBytes;proofBytes=null;if(uri!=null&&bytes!=null)scope.launch{try{withContext(Dispatchers.IO){requireNotNull(ctx.contentResolver.openOutputStream(uri)).use{it.write(bytes)}}}catch(e:CancellationException){throw e}catch(e:Exception){error=true}}}
+ data.rows("proofs").forEach{p->Text(p.optString("unit")+" — "+p.optString("description"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{val proof=withContext(Dispatchers.IO){api.property(s,"associate_proof_get",json("proof_id" to p.optString("id")))};proofBytes=android.util.Base64.decode(proof.getString("content"),android.util.Base64.DEFAULT);proofSave.launch("LOYABLE_Justificatif_"+p.optString("id")+when(proof.getString("mime")){"application/pdf"->".pdf";"image/png"->".png";else->".jpg"})}catch(e:CancellationException){throw e}catch(e:Exception){proofBytes=null;error=true}finally{busy=false}}}){Text(tr("Justificatif","Evidence","Seedamfaagu"))}}
+ data.rows("notices").forEach{n->Text(n.optString("created_at").take(10)+" — "+when(n.optString("kind")){"share_changed"->tr("Participation actualisée","Share updated","Geɗal hesɗitinaama");"scope_changed"->tr("Périmètre actualisé","Scope updated","Keeri hesɗitinaama");"payment_recorded"->tr("Versement enregistré","Disbursement recorded","Njoɓdi danndaama");"payment_reversed"->tr("Versement annulé","Disbursement reversed","Njoɓdi momtaama");else->tr("Mois clôturé","Month closed","Lewru udditaama")});if(n.isNull("read_at"))TextButton(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.property(s,"associate_notification_read",json("id" to n.optString("id")))};load()}catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}}}){Text(tr("Marquer comme lu","Mark as read","Janngaama"))}}
 }
 @Composable internal fun ArchitecturePanel(api:LoyableAuth,s:NativeSession,locale:String,onConfig:(JSONObject)->Unit={}){
  val tr={fr:String,en:String,ff:String->archText(locale,fr,en,ff)}
@@ -81,8 +91,8 @@ private fun reportCsv(d:JSONObject):String{
  var multi by remember{mutableStateOf(false)};var owners by remember{mutableStateOf(false)};var partners by remember{mutableStateOf(false)};var siteName by remember{mutableStateOf("")}
  var member by remember{mutableStateOf("")};var site by remember{mutableStateOf("")};var cap by remember{mutableStateOf("property")};var read by remember{mutableStateOf(false)};var write by remember{mutableStateOf(false)};var limit by remember{mutableStateOf("")};var care by remember{mutableStateOf("")};var sites by remember{mutableStateOf<Set<String>>(emptySet())}
  var kind by remember{mutableStateOf("unit")};var scopeId by remember{mutableStateOf("")};var units by remember{mutableStateOf<Set<String>>(emptySet())};var month by remember{mutableStateOf(archMonth())};var percent by remember{mutableStateOf("")};var convention by remember{mutableStateOf("")};var basis by remember{mutableStateOf("unconfirmed")};var confirmed by remember{mutableStateOf(false)}
- var amount by remember{mutableStateOf("")};var reference by remember{mutableStateOf("")};var channel by remember{mutableStateOf("cash")};var date by remember{mutableStateOf(archDate())};var payConfirm by remember{mutableStateOf(false)};var reason by remember{mutableStateOf("")};var report by remember{mutableStateOf<JSONObject?>(null)}
- suspend fun load(){val pair=withContext(Dispatchers.IO){api.property(s,"architecture_status") to api.property(s,"architecture_members")};cfg=pair.first;data=pair.second;multi=pair.first.optBoolean("multisite");owners=pair.first.optBoolean("multi_owner");partners=pair.first.optBoolean("multi_associate");onConfig(pair.first)}
+ var amount by remember{mutableStateOf("")};var reference by remember{mutableStateOf("")};var channel by remember{mutableStateOf("cash")};var date by remember{mutableStateOf(archDate())};var payConfirm by remember{mutableStateOf(false)};var reason by remember{mutableStateOf("")};var report by remember{mutableStateOf<JSONObject?>(null)};var proofId by remember{mutableStateOf("")};var privacy by remember{mutableStateOf(false)};var closeConfirm by remember{mutableStateOf(false)}
+ suspend fun load(){val pair=withContext(Dispatchers.IO){api.property(s,"architecture_status") to api.property(s,"architecture_members")};cfg=pair.first;data=pair.second;multi=pair.first.optBoolean("multisite");owners=pair.first.optBoolean("multi_owner");partners=pair.first.optBoolean("multi_associate");onConfig(JSONObject(pair.first.toString()).put("sites",pair.second.optJSONArray("sites")))}
  fun run(op:String="",input:JSONObject=JSONObject()){if(busy)return;busy=true;msg="";scope.launch{try{if(op.isNotEmpty()){withContext(Dispatchers.IO){api.property(s,op,archEvent(input))};msg=tr("Enregistré","Saved","Danndaama");report=null};load()}catch(e:CancellationException){throw e}catch(e:Exception){msg=tr("Action refusée ou indisponible","Action denied or unavailable","Gollal ngal waawaa timmude.")}finally{busy=false}}}
  LaunchedEffect(s.member,s.device){run()}
  val save=tr("Enregistrer","Save","Danndu")
@@ -130,8 +140,15 @@ private fun reportCsv(d:JSONObject):String{
   ArchChoice(tr("Assiette contractuelle","Contractual basis","Aslol jaɓal"),basis,listOf("unconfirmed" to tr("Non calculée","Not calculated","Limaaka"),"net_collected_rent" to tr("Loyers encaissés moins dépenses","Collected rent less expenses","Njoɓdi les ceede jaltuɗe")),!busy){basis=it}
   ArchCheck(tr("Je confirme la convention et le périmètre","I confirm agreement and scope","Mi jaɓii jaɓal e keeri"),confirmed,!busy){confirmed=it}
   val bps=percent.toBigDecimalOrNull()?.multiply(java.math.BigDecimal(100))?.let{runCatching{it.intValueExact()}.getOrNull()}
-  Button(enabled=!busy&&confirmed&&bps!=null&&bps in 0..10000&&convention.trim().length>=5&&month.matches(Regex("[0-9]{4}-[0-9]{2}"))&&(kind=="organization"||kind=="units"&&units.isNotEmpty()||scopeId.isNotBlank()),onClick={run("associate_share",json("account_id" to member,"scope_kind" to kind,"scope_id" to scopeId.ifBlank{null},"unit_ids" to JSONArray(units.toList()),"month" to month+"-01","bps" to bps,"convention" to convention,"basis" to basis,"confirmed" to confirmed))}){Text(save)}
+  Button(enabled=!busy&&confirmed&&bps!=null&&bps in 0..10000&&convention.trim().length>=5&&month.matches(Regex("[0-9]{4}-[0-9]{2}"))&&(kind=="organization"||kind=="units"&&units.isNotEmpty()||scopeId.isNotBlank()),onClick={run("associate_share",json("account_id" to member,"scope_kind" to kind,"scope_id" to scopeId.takeIf{it.isNotBlank()},"unit_ids" to JSONArray(units.toList()),"month" to month+"-01","bps" to bps,"convention" to convention,"basis" to basis,"confirmed" to confirmed))}){Text(save)}
   data.rows("shares").filter{it.optString("account_id")==member}.forEach{x->Text((data.rows("units").find{it.optString("id")==x.optString("unit_id")}?.optString("label")?:"—")+" — "+x.optString("effective_month")+" — "+x.optInt("bps")/100.0+"%")}
+  Text(tr("Périmètre de visibilité","Visibility scope","Keeri"),style=MaterialTheme.typography.titleMedium)
+  val allowedUnits=data.rows("associate_scopes").filter{it.optString("account_id")==member&&it.optBoolean("active")}.map{it.optString("unit_id")}.toSet()
+  data.rows("units").filter{it.optString("id") in allowedUnits}.forEach{u->Text(u.optString("label"));TextButton(enabled=!busy,onClick={run("associate_scope_revoke",json("account_id" to member,"unit_id" to u.optString("id")))}){Text(tr("Retirer l’accès","Revoke access","Ittu jamirool"))}}
+  ArchChoice(tr("Justificatif","Evidence","Seedamfaagu"),proofId,data.rows("proofs").filter{it.optString("unit_id") in allowedUnits}.map{it.optString("id") to (it.optString("date")+" — "+it.optString("description"))},!busy){proofId=it}
+  ArchCheck(tr("Document sans données privées de locataires ou tiers","Document contains no private tenant or third-party data","Ɗerewol ngol alaa keɓe cuuɗiiɗe"),privacy,!busy){privacy=it}
+  Button(enabled=!busy&&privacy&&proofId.isNotBlank(),onClick={run("associate_proof_access",json("account_id" to member,"proof_id" to proofId,"active" to true,"privacy_confirmed" to true))}){Text(tr("Autoriser","Authorize","Yamir"))}
+  data.rows("proof_access").filter{it.optString("account_id")==member&&it.optBoolean("active")}.forEach{x->Text(data.rows("proofs").find{it.optString("id")==x.optString("proof_id")}?.optString("description")?:"—");TextButton(enabled=!busy,onClick={run("associate_proof_access",json("account_id" to member,"proof_id" to x.optString("proof_id"),"active" to false))}){Text(tr("Retirer","Remove","Ittu"))}}
   Text(tr("Versements","Disbursements","Njoɓdi"),style=MaterialTheme.typography.titleMedium)
   ArchField(tr("Montant FCFA","Amount FCFA","Keewal FCFA"),amount,!busy){amount=it.filter{c->c.isDigit()}.take(10)}
   ArchChoice(tr("Moyen de paiement","Payment method","Laawol yoɓde"),channel,listOf("cash" to tr("Espèces","Cash","Ceede"),"mtn_momo" to "MTN MoMo","orange_money" to "Orange Money"),!busy){channel=it}
@@ -140,7 +157,8 @@ private fun reportCsv(d:JSONObject):String{
   ArchField(tr("Motif de correction","Correction reason","Daliilu"),reason,!busy){reason=it.take(500)}
   data.rows("payments").filter{it.optString("account_id")==member}.forEach{x->Text(x.optString("reference")+" — "+x.optString("amount")+" FCFA");if(!x.optBoolean("reversed"))TextButton(enabled=!busy&&reason.trim().length>=10,onClick={run("associate_payment_reverse",json("payment_id" to x.optString("id"),"reason" to reason))}){Text(tr("Annuler le versement","Reverse disbursement","Momtu njoɓdi"))}}
   Button(enabled=!busy,onClick={busy=true;report=null;scope.launch{try{report=withContext(Dispatchers.IO){api.property(s,"associate_view",json("account_id" to member,"month" to month+"-01"))}}catch(e:CancellationException){throw e}catch(e:Exception){msg=tr("Action refusée","Action denied","Gollal ngal waawaa.")}finally{busy=false}}}){Text(tr("Consulter","View","Ƴeewto"))}
-  AssociateReport(report,locale)
+  AssociateReport(report,locale){api.property(s,"associate_view",json("account_id" to member,"month" to month+"-01"))}
+  report?.let{r->if(!r.optBoolean("closed")){ArchCheck(tr("Confirmer la clôture du mois","Confirm month closing","Mi jaɓii udditde lewru"),closeConfirm,!busy){closeConfirm=it};Button(enabled=!busy&&closeConfirm&&month<archMonth()&&!r.isNull("indicative_share"),onClick={run("associate_close_month",json("account_id" to member,"month" to month+"-01","confirmed" to true))}){Text(tr("Clôturer le mois","Close month","Uddit lewru"))}}}
  }
 }
 @Composable internal fun ManagerPanel(api:LoyableAuth,s:NativeSession,locale:String){
