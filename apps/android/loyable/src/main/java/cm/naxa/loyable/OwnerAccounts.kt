@@ -45,7 +45,7 @@ private val accountCopy=mapOf(
   OutlinedTextField(name,{name=it.take(120)},label={Text(t[1])},enabled=!busy,modifier=Modifier.fillMaxWidth())
   Row(verticalAlignment=Alignment.CenterVertically){RadioButton(selected=role=="manager",onClick={role="manager"},enabled=!busy);Text(t[2]);RadioButton(selected=role=="concierge",onClick={role="concierge"},enabled=!busy);Text(t[3])}
   if(architecture?.optBoolean("premium_entitled")==true&&architecture?.optBoolean("multi_associate")==true)Row(verticalAlignment=Alignment.CenterVertically){RadioButton(selected=role=="associate",onClick={role="associate"},enabled=!busy);Text(if(locale=="en")"Associate" else if(locale=="ff-CM")"Renndiiɗo" else "Associé")}
-  Text(t[4]);session.sites.forEach{s->Row(verticalAlignment=Alignment.CenterVertically){Checkbox(s.id in sites,{checked->sites=if(checked)sites+s.id else sites-s.id},enabled=!busy);Text(s.name)}}
+  Text(t[4]);(architecture?.optJSONArray("sites")?.let{arr->(0 until arr.length()).map{val x=arr.getJSONObject(it);NativeSite(x.getString("id"),x.getString("name"))}}?:session.sites).forEach{s->Row(verticalAlignment=Alignment.CenterVertically){Checkbox(s.id in sites,{checked->sites=if(checked)sites+s.id else sites-s.id},enabled=!busy);Text(s.name)}}
   Button(enabled=!busy&&name.trim().isNotEmpty()&&sites.isNotEmpty(),onClick={val n=name.trim();val r=role;val ids=sites.toList();run{credential=withContext(Dispatchers.IO){api.provisionMember(session,n,r,ids)};name="";sites=emptySet()}}){Text(t[5])}
   Spacer(Modifier.height(12.dp));Text(t[6],style=MaterialTheme.typography.titleMedium)
   Button(enabled=!busy,onClick={run{rows=withContext(Dispatchers.IO){api.recoveryRequests(session)}}}){Text(t[7])}
