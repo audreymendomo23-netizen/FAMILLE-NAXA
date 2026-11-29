@@ -151,7 +151,7 @@ begin
   insert into public.ly_property_lease values(eid,p_org,u.id,m.id,vdate,enddate,rent);
  elsif p_operation='create_due' then
   select * into l from public.ly_property_lease where id=(p_input->>'lease_id')::uuid and org_id=p_org;
-  if not found or exists(select 1 from public.ly_property_lease_close where lease_id=l.id) or not exists(select 1 from public.ly_auth_tenant_memberships m2 where m2.id=l.membership_id and m2.landlord_org_id=p_org and m2.state='active') then return null;end if;
+  if not found or exists(select 1 from public.ly_property_lease_close where lease_id=l.id) then return null;end if;
   vdate:=(p_input->>'due_on')::date;
   if vdate is null or vdate<l.starts_on or vdate>l.ends_on then return null;end if;
   -- Rent amount comes only from signed lease record; no free client amount.
@@ -159,7 +159,7 @@ begin
   insert into public.ly_property_due values(eid,p_org,l.id,vdate,l.monthly_rent);
  elsif p_operation='generate_schedule' then
   select * into l from public.ly_property_lease where id=(p_input->>'lease_id')::uuid and org_id=p_org;
-  if not found or exists(select 1 from public.ly_property_lease_close where lease_id=l.id) or not exists(select 1 from public.ly_auth_tenant_memberships m2 where m2.id=l.membership_id and m2.landlord_org_id=p_org and m2.state='active') then return null;end if;
+  if not found or exists(select 1 from public.ly_property_lease_close where lease_id=l.id) then return null;end if;
   vdate:=(p_input->>'from')::date;enddate:=(p_input->>'through')::date;daynum:=(p_input->>'day')::integer;
   if vdate is null or enddate is null or vdate>enddate or vdate<l.starts_on or enddate>l.ends_on or enddate>vdate+interval '5 years' or daynum is null or daynum not between 1 and 31 then return null;end if;
   month_start:=date_trunc('month',vdate::timestamp)::date;
