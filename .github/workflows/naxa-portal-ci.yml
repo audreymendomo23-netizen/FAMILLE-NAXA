@@ -1,0 +1,29 @@
+name: NAXA Portal CI
+on:
+  push:
+    paths:
+      - 'apps/web/naxa-portal/**'
+      - '.github/workflows/naxa-portal-ci.yml'
+  pull_request:
+    paths:
+      - 'apps/web/naxa-portal/**'
+      - '.github/workflows/naxa-portal-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-contracts:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web/naxa-portal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: naxa-portal-static
+          path: apps/web/naxa-portal/dist

@@ -1,0 +1,5 @@
+# NAXA.CM — socle statique B1
+Node 22, aucun paquet externe ni nouvelle infrastructure. Depuis ce dossier : `npm run build`, `npm test`. Résultat : dist/. Aperçu local avec un serveur HTTP statique du dossier dist.
+Cloudflare Pages (configuration proposée, PAS activée) : root directory apps/web/naxa-portal ; build command npm run build ; output directory dist ; NODE_VERSION 22 ; production branch main après autorisation séparée. Aucune Pages Function. Le site reste volontairement noindex et sans URL de release non qualifiée. Retirer les verrous seulement après validation de production.
+Les pages FR sont un socle, EN/Fulfulde et contenus commerciaux/juridiques complets à qualifier. Aucune soumission contact simulée, aucun lien APK/Web non attesté, aucune démo fictive. Ville numérique exclue.
+Médias : media.json est un registre vide tant que les droits/binaires ne sont pas vérifiés. Ajouter les variantes locales dans media/ (AVIF/WebP/JPEG, dimensions, SHA-256, source, crédit, licence, rightsVerified). Le build refuse les entrées invalides et vérifie le hash. Le rendu sans média est textuel, pas un faux visuel. Aucune photo générée, aucun hotlink.
