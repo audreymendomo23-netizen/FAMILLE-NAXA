@@ -1371,3 +1371,21 @@ Périmètre autorisé : qualification existante uniquement ; aucun développemen
 | 21 | Historique des rattachements | 🟡 | dates d’effet et refus rétroactif non exercés |
 
 Bilan des 16 : 0 vert intégral, 16 jaunes (construites, qualification spécifique non démontrée), 0 rouge démontré sur ces sous-fonctionnalités. Les 9/9 derniers résultats historiques verts (révisions distinctes) ne signifient pas que ces 16 scénarios sont qualifiés. Aucune promotion automatique par succès des replays généraux ; couverture directe absente, non ajoutée conformément à l'interdiction. Les échecs éventuels de replays sont à relever sans attribuer arbitrairement leur cause à une fonctionnalité. Les autres écarts CAP et registre historique 32/44 inchangés. Aucune modification du cahier, aucun déploiement ni frais.
+
+
+## 115. Reprise métier N4 exclusivement — photos, patrimoine, travaux, occupation et objectifs
+Preuves des recettes déjà lancées sur la révision précédente : Chromium 46270296102 SUCCESS, PostgreSQL N4 46271523951 SUCCESS (LOYABLE_N4_PROPERTY_LEDGER_PASS), Android 46271523931 SUCCESS (4 parcours réels, 0 échec, 0 skip, LOYABLE_NATIVE_REAL_JOURNEYS_PASS). 3/3 vertes ; ces preuves ne qualifient pas les nouvelles fonctionnalités de cette passe. Le registre §114 reste 16 jaunes faute d'assertions dédiées.
+
+| CAP | Fonctionnalité complémentaire | Avant | Après construction |
+|---|---|---|---|
+| 10 | Photos privées du logement (JPEG/PNG, 2 Mio, sélection Web/Android, accès authentifié, empreinte, consultation) | 🔴 | 🟡 |
+| 10 | Historique des versions consultable dans la fiche | 🟡 | 🟡 enrichi |
+| 17 | Prestataire/fournisseur rattaché au devis ou à la dépense | 🔴 | 🟡 |
+| 19 | Nombre de jours vacants par logement dans le mois choisi | 🔴 | 🟡 |
+| 19 | Taux d’occupation en jours sur le patrimoine actuel, distinct du ratio des logements loués | 🔴 | 🟡 |
+| 19 | Objectif mensuel de loyers encaissés, versionné par organisation | 🔴 | 🟡 |
+| 19 | Comparaison encaissement réel hors avances / objectif | 🔴 | 🟡 |
+
+Réemploi du stockage privé N3 (même bucket service-only, MIME vérifié par contenu, taille bornée, SHA-256, lecture réautorisée, idempotence), aucune publication des photos, accès owner actif uniquement. Pas de nouvelle dépendance. Objectif manuel, sans taux ni objectif commercial imposé ; rapport limité au portefeuille complet pour cet objectif, aucune incidence sur le journal comptable. Occupation mesurée sur chaque jour calendaire du mois, sans double compter les baux qui se chevaucheraient, parc actuel comme dénominateur, sans prétendre connaître la vacance antérieure à l'enregistrement. Données de travaux : champ prestataire déclaratif, aucune création d'ordre N5.
+
+Restent rouges/non construits ou incomplets : CAP-21 commission autorisée (convention de calcul non validée) et rapport mensuel exportable, CAP-20 lien temporaire export comptable et référentiel SYSCOHADA/TVA approuvé, CAP-12/15 partage externe sécurisé, CAP-16 preuve transport externe, CAP-22 révision/fin effective anticipée selon arbitrage, autres écarts §110. Les anciennes preuves vertes sont conservées sur leurs SHA ; aucun passage au vert d'un nouveau code sans qualification. 6 sous-exigences nouvellement construites et 1 enrichie ; 16 jaunes historiques inchangés. Aucun test créé, aucune assertion modifiée, aucun workflow déclenché (skip ci), aucun déploiement ni frais, aucun développement hors N4.
