@@ -57,7 +57,7 @@ La validation d'un périmètre documentaire ne signifie pas que le logiciel est 
 
 ### 0.4 Contradictions et héritages à traiter
 
-- **Identité des applications :** le cahier historique évoque un compte client unique pour les sept applications. Les règles de gouvernance actuelles du monorepo imposent des applications autonomes, avec identités, parcours et permissions indépendants. [O] Le partage éventuel d'un fournisseur d'identité ou d'un SSO devra être arbitré au niveau NAXA Family. KIOSKO doit dès maintenant isoler les droits par application, organisation, site et utilisateur.
+- **Identité des applications :** FAM-014, FAM-017 à FAM-019 prévalent sur le compte client unique historique. [V] Identités utilisateurs distinctes par application, un seul administrateur central dédié, backend commun après audit et droits cloisonnés par application, organisation, site et utilisateur. Un SSO qui contredirait cette séparation n'est pas autorisé par la baseline.
 - **Console d'administration :** la V2 prévoit une console Web distincte, tandis que le cahier historique attribue à l'APK KIOSKO un mode admin de détection des paiements. Les deux peuvent coexister : la console Web pilote les opérations administratives ; le terminal Android admin sert de canal sécurisé de réception/rapprochement des SMS de paiement lorsque nécessaire.
 - **Tarifs additionnels :** le prix plancher et les quatre prix de formules sont retenus. Les frais de site supplémentaire, de connecteur sécurité et les commissions partenaires sont des propositions commerciales de travail et restent à confirmer contractuellement.
 - **Anciennes options :** Drive, paiements internationaux, fiscalité avancée et certaines fonctions promotionnelles restent soumises à disponibilité technique, contrat, conformité et arbitrage de packaging.
@@ -1032,6 +1032,199 @@ KIOSKO réutilise des composants génériques après audit de compatibilité ; i
 
 ---
 
+
+## 4.1 — Audit de capitalisation du 29 novembre 2026
+
+**Mandat :** éviter de reconstruire ce qui existe dans NAXA et FAMILLE-NAXA, sans réduire ni étendre les 18 modules approuvés de KIOSKO 360°. Réemploi de code uniquement après vérification de compatibilité et recette KIOSKO. Aucun module donneur ni environnement partagé n'est modifié lors de cet audit.
+
+### A. Méthode et périmètre des preuves
+
+Inventaire récursif des arbres Git non tronqués de NAXA/main (3 003 entrées) et FAMILLE-NAXA/main (8 929 entrées), puis inventaires non tronqués des branches de travail BOOTIK, ZIPPLE, GRILLAD, NAXA SERVICES, LOYABLE, NAXA SECURITY, WideMeet et NAXA CONTROL. Le catalogue documentaire des deux branches main couvre respectivement 173 et 95 fichiers Markdown sous les répertoires documentaires/applications retenus par le filtre d'inventaire (hors certains fichiers racine). Les cahiers historiques, cahiers actuels, décisions transversales, audits de compatibilité, registres de qualification, documents de continuité et sources représentatives utiles ont été consultés par ciblage. Ce relevé n'est pas une lecture exhaustive ligne à ligne de toutes les archives PDF/ZIP, ni une vérification de chaque fonction ou recette des donneurs.
+
+Références immuables de l'audit (SHA observés, pas de promesse de qualification) :
+
+| Donneur / référence | SHA observé | Corpus principal |
+|---|---|---|
+| NAXA historique, main | c340b905fbb29ba412ad95b132cf91371f79605f | Cahier ERP v3.7, caissière, comptable, multicompte, assistance, paiement pilote, BI/IA, registre des fonctionnalités et clôture |
+| FAMILLE-NAXA, main | bf06fff531db749451631101b5a697e329c99e80 | KIOSKO 2.0, décisions FAM, architecture, packages communs, cahiers historiques et actuels |
+| BOOTIK, work/bootik-n0-20261126 | bd14ed67fd18d5593b5a30903af548ad26f0dc1b | CDC V1.1, continuité, audit transverse, POS/stocks/achats |
+| ZIPPLE, work/zipple-completion-20261126 | e27e9e5a9b56fe507f1daa900e750daf8a1dc8fe | CDC V2.0, continuité, audit bulks, espaces métier |
+| GRILLAD, work/grillad-foundation-20261127 | 71dd4a1d41a6578810a99ef6965b260df7125fdb | CDC V1.5, continuité, caisse, coûts, pilotage, support |
+| NAXA SERVICES, work/naxa-services-completion-20261120 | 6273833395a4e428b91f24d18f0058b25aed1c85 | Contrat Auth, continuité, audit fermeture, qualification globale, ERP/RH/offline |
+| NAXA SECURITY, work/naxa-security-completion-20261128 | 59badbe48f9d125db3d8e130cc881546b5f25bd5 | CDC V1.1, continuité, registre écrans B1–B6, contrats et primitives matérielles |
+| LOYABLE, work/loyable-capitalisation-20261129 | aef84de3c9ec1471315e0a08de9ea2f3965e9241 | Continuité, centre maintenance, échéances, justificatifs |
+| WideMeet, work/widemeet-integration-b1-b6-20261127 | c426ecda12f4eef13e3043969fedea990296275e | CDC et continuité B1–B6, admission support, médias |
+| NAXA CONTROL, work/naxa-control-20261128 | 5c7c103994d158155853b9da8eabf137ccfd46ff | Continuité et socle initial |
+| COTIZ, NAXA HOTEL, CAMPUS237, JOBLY | FAMILLE-NAXA main ci-dessus | Cahiers actuels, références documentaires et inventaire JOBLY |
+
+**Constat KIOSKO :** les fichiers Android MainActivity.kt et OfflineQueue.kt et le point d'entrée Web main.tsx sont présents dans main ; le point d'entrée Web consulté affiche un socle PWA, pas un ERP opérationnel. Il faut capitaliser sur les autres projets. Les répertoires build générés ne sont pas des preuves de fonctionnalités.
+
+Niveaux de capitalisation :
+- **R** — brique générique existante dans une source consultée, candidate au réemploi avec tests et vérification de dépendances.
+- **A** — adaptation métier nécessaire (interfaces, contrats, données, droits, règles ou quotas KIOSKO).
+- **C** — connecteur canonique : ne pas dupliquer le moteur donneur.
+- **S** — conception métier propre à KIOSKO, avec réemploi des briques génériques.
+- **D** — apport documentaire seulement ou code non inspecté/non suffisamment démontré. Ne jamais présenter D comme un module livré.
+
+Ces niveaux décrivent une stratégie de réutilisation, pas l'avancement réel ni une recette verte. Aucun test d'exécution, CI, migration, déploiement ou qualification matérielle n'a été lancé dans cet audit documentaire/statique.
+
+### B. Matrice exhaustive des 18 modules : quoi reprendre et quoi construire
+
+| Module | Mode dominant | Donneur prioritaire et compléments | Éléments à capitaliser | Adaptations / reste KIOSKO |
+|---|---|---|---|---|
+| M01 — Organisation, comptes, configuration | A | NAXA SERVICES ; NAXA multicompte ; BOOTIK ; socle Famille | Provisionnement, Auth interne, coffre local, PIN applicatif, biométrie, profil, récupération contrôlée, langue, organisations/sites/postes, import et réglages | Identité KIOSKO séparée, catégories de callboxes, compte agent par opérateur, SIM sans secret, modes indépendant/centralisé/hybride et droits |
+| M02 — Réseaux et opérateurs | S | NAXA Paiement Android ; BOOTIK ; CAMPUS237 documentaire | Configurations marchandes OM/MoMo, normalisation opérateur et référence, provenance, règles paramétrables et contrôles des permissions | Référentiel agent multi-opérateur, plusieurs wallets/SIM, versions des barèmes, seuils, statut de disponibilité, connecteurs Wave et autres soumis à accord |
+| M03 — Transactions et reconnaissance | S | NAXA payment-companion + parseur Web ; BOOTIK SmsPaymentParser ; NAXA SERVICES bénéficiaire ; KIOSKO v1.2 | Récepteur SMS, consentement, classification origine, normalisation, filtre des secrets, candidats de paiement, file et contrôles anti-rejeu | Moteur agent : dépôts/retraits/approvisionnement/déstockage/C2C, calcul des effets, ordre des messages, chaîne de soldes, règles par réseau, dédoublonnage et rapprochement 4 niveaux |
+| M04 — Caisse, trésorerie, floats | S | NAXA caisse/comptabilité ; ZIPPLE CashDeskWorkspace ; GRILLAD CashRecount ; BOOTIK CashPanel | Sessions, ouverture/clôture, comptage réel/théorique, écarts, ventes/dépenses, justificatifs, corrections et calculs entiers | Grand livre espèces, caisse commerciale et float distinct par compte/réseau ; transferts, soldes, liquidité consolidée, commissions et cohérence spécifique aux agents |
+| M05 — POS, catalogue et prestations | A | BOOTIK ; ZIPPLE ; NAXA SERVICES ; GRILLAD ; NAXA | Catalogue générique, articles/prestations, unités, panier, vente directe, modes de règlement déclaratifs, remises, ticket et retour | Catalogue callbox (crédit, Good Deal, forfaits, SIM, identification, services), distinction produit/service/commission et droits par formule ; pas de restauration ni pharmacie |
+| M06 — Stocks, achats et fournisseurs | A | BOOTIK ; NAXA importStock ; ZIPPLE ; NAXA SERVICES | Import avec prévisualisation, référentiel, achats multi-lignes, réception partielle, unités, lots, inventaires, transferts, retours, dettes, alertes | Numéros de série SIM/accessoires, validité, stock crédit distinct du float, profils callbox ; ne pas importer les spécialités pharmacie, entrepôt B2B ou restauration non exigées |
+| M07 — CRM, crédits, fidélité | A | BOOTIK Loyalty/CRM ; NAXA SERVICES ; ZIPPLE ; LOYABLE pour échéances et preuves ; NAXA | Fiches, historique, ardoise, plafonds, paiements partiels, rappels, carte/QR, récompenses et litiges | Règles callbox ; exclure montants bruts de dépôts/retraits de la base de points ; consentement et masquage des contreparties. Le moteur de fidélité LOYABLE indiqué dans la cible doit être confirmé : ses documents inspectés attestent surtout des échéances, quittances et parrainage, pas un moteur de points directement qualifié |
+| M08 — Équipes et RH | A | NAXA SERVICES StaffRoster et pointage ; NAXA multicompte ; ZIPPLE HR ; NAXA SECURITY présence ; JOBLY (D) | Comptes employés, affectation, shifts, planning, absences, délégations, historique, objectifs, évaluations, pointage | Postes agent/caisse/stock, commissions par agent, validation des primes ; GPS ponctuel facultatif, aucun suivi permanent ni reprise automatique du selfie ; paie légale à valider |
+| M09 — Finance, comptabilité de gestion, rentabilité | A | NAXA compta et BI ; BOOTIK FinancePanel ; GRILLAD coûts et rapports ; ZIPPLE FinancialStatements | Journal, catégories de charges, mapping d'événements, marges, budgets, trésorerie, exports et règles de validation | Dépôts/retraits et mouvements de principal ne sont pas du CA ; commissions attendues/reçues, coût de float, rapprochement, ventilation commerciale et multisite, neutralisation des transferts internes |
+| M10 — Logistique de float | S | BOOTIK achats/réceptions/transferts ; NAXA fournisseurs et logistique ; LOYABLE workflow de litige (D) | Commande, demande, état de livraison, acceptation, réception partielle, historique et preuve, notifications | Livreurs de float/chefs de secteur, espèces contre float, double confirmation et écart, seuils, besoin par opérateur, gestion des mouvements en transit ; aucun suivi patient ni flux de marchandises confondu avec un float |
+| M11 — Multisite et réseau | A | NAXA promoteur ; NAXA SERVICES modes métier ; BOOTIK ; GRILLAD ; NAXA HOTEL (D) | Organisation/site/poste/rôle, superviseur, multisite, délégations, agrégats et politiques locales/centrales | Trois modes KIOSKO, régions et site d'agent, quotas ESSENTIEL/PLUS/RÉSEAU/ENTREPRISE, consolidation sans double compte ; séparation stricte entre réseaux de clients |
+| M12 — Notifications et communication | A | Packages core-android/core-kotlin ; NAXA push ; NAXA SERVICES ; WideMeet pour transport média/communication en option | Canaux Android, briefings, notifications persistantes, états livraison/lecture, préférences, relances, WhatsApp préparé | Alertes float, rupture, écart, commission et livraison ; textes KIOSKO, sécurité des payloads, dédoublonnage ; FCM réel à qualifier |
+| M13 — FAQ, livechat, tickets et assistance | A | NAXA Assistance et widget ; Android NativeSupport ; GRILLAD SupportCenter/Thread ; NAXA SERVICES ; WideMeet support-only | Cycle ticket, catégories, messages, Realtime, pièces jointes privées, console agent, appels et partage d'écran avec autorisation si disponibles | Routage vers support central NAXA, labels KIOSKO, FAQ callbox hors ligne, droits et niveaux de formule, consentement temporel ; aucun accès automatique aux finances, aucune promesse RTC non prouvée |
+| M14 — NAXA SECURITY | C | NAXA SECURITY canonique ; NAXA sécurité historique ; GRILLAD contrat SECURITY | Contrats équipement/événement, état, alerte, incident, accès limité, preuve, passerelle et traitement local/hybride | Connecteur KIOSKO, scope site, option Secure Lite et habilitations ; aucun moteur vidéo parallèle, matériel fourni ou surveillance humaine ; compatibilité physique et audio désactivé |
+| M15 — Parrainage, partenaires et croissance | A | NAXA SERVICES ; ZIPPLE ; GRILLAD ; NAXA admin/commercial ; LOYABLE et COTIZ (D) | QR/code, attribution, activation après paiement confirmé, idempotence récompense, historique, partenaires et visites | Règles propres KIOSKO (1 mois parrain/filleul, plafond proposé, partenaire 15 % proposé), aucun copier-coller du modèle cinq filleuls ou barème d'un donneur ; roue soumise au droit |
+| M16 — IA et assistant | A | NAXA BI/IA ; packages assistant et core-kotlin ; NAXA SERVICES ; ZIPPLE AdvancedIntelligence ; BOOTIK conseiller ; GRILLAD | Signaux explicables, agrégats scoped, objectifs, anomalies, recommandations et rapports, revue humaine | Prévision float par réseau/site, chaîne des soldes et variations commissions, marge par service, manque de données explicite ; jamais d'action financière autonome |
+| M17 — Administration centrale et abonnements | A | NAXA admin et paiement pilote ; Famille FAM-014/017/018/019 ; NAXA SERVICES ; BOOTIK ; GRILLAD ; NAXA CONTROL (D/contrat à auditer) | Administration des comptes/plans, droits, renouvellement, rapprochement bénéficiaire, assistance, journaux et BI autorisés | Un administrateur central dédié, espace KIOSKO dans l'administration, terminal historique SMS en canal de collecte et non admin concurrent ; quatre tarifs, mois/année, aucune lecture des transactions détaillées des clients |
+| M18 — Documents, exports et reporting | A | NAXA compta/BI ; NAXA SERVICES NativeReportExport ; BOOTIK ReportExport ; ZIPPLE FinanceDocuments ; GRILLAD ReportFilters ; LOYABLE/CAMPUS237 (D) | PDF, Excel/CSV selon format réel, filtres, agrégats, reçus, journal et métadonnées de génération | États espèces/float/commission, transferts, rapprochements, exports consolidés et exactitude du périmètre ; qualifier séparément PDF, XLSX et consultation |
+
+**Bilan de classification (18/18) :** 13 modules à construire principalement par adaptation, 1 connecteur canonique (M14), 4 moteurs à spécialisation métier forte (M02, M03, M04, M10). Les quatre moteurs spécifiques réutilisent eux aussi des composants ; aucun des dix-huit modules ne doit repartir d'une page blanche. Il ne s'agit ni d'un pourcentage de code récupérable, ni d'un taux d'avancement logiciel.
+
+### C. Sources de code concrètes et priorités
+
+Les chemins sont relatifs à leur dépôt et au SHA du tableau A. Les fichiers marqués « inspecté » ont été lus ; les fichiers « repéré » ont été identifiés dans l'arbre Git et nécessitent une revue du contenu avant portage. Les preuves historiques consignées dans les continuités des donneurs ne valent pas une nouvelle qualification sur KIOSKO.
+
+| Donneur | Fichier / répertoire | Constat et usage |
+|---|---|---|
+| NAXA | src/lib/caisse/calculs.ts | Inspecté : montantEntier, totalLigne, totalPanier, monnaieARendre, calculerEcartCaisse ; extraire calculs purs en FCFA, tester bornes et signes |
+| NAXA | src/lib/compta/moteur.ts ; src/lib/compta/calculs.ts | Moteur inspecté : mapping d'événements et validation date/paramètres ; ne pas copier plan fiscal ou règles pharma sans validation |
+| NAXA | src/lib/importStock.ts | Inspecté : normalisation en-têtes, détection, dates, nombres ; écarter champs médicament, dosage et rapprochement approximatif des références |
+| NAXA | src/lib/promoteurPaymentSms.ts | Inspecté : directions payer_debit/merchant_credit/informative_only, parsing, validation, normalisation ; pas un parseur des transactions agents |
+| NAXA | android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsPaymentParser.kt ; SmsCaptureGate.kt ; SmsOriginClassifier.kt ; SmsReceiver.kt | Parseur et garde inspectés, classificateur/récepteur repérés ; consentement + permission, provenance, secrets exclus. Étendre uniquement sur corpus agent autorisé |
+| NAXA | src/components/NaxaSupportWidget.tsx ; src/components/FaqInteractive.tsx | Widget inspecté, FAQ repérée ; utiliser contrat support NAXA et portage Vite/Compose, pas d'import Next.js direct |
+| NAXA | android/app/src/main/java/cm/naxa/app/NativeSupportRepository.kt ; NativeSupportScreen.kt ; NativeSupportRtcClient.kt | Repérés : adaptation support natif et RTC après qualification des autorisations, appareils et infrastructure |
+| Famille main | packages/contracts/src/index.ts ; packages/core-kotlin/src/main/kotlin/cm/naxa/core/offline/SyncContract.kt | Inspectés : conflits, états paiement/notification, temps serveur, file ; ajouter test de périmètre KIOSKO sans modifier les contrats autres apps |
+| Famille main | packages/core-android/src/main/java/cm/naxa/core/security/LocalAppLock.kt ; BiometricGate.kt | LocalAppLock inspecté : Keystore, PIN local et verrouillage ; BiometricGate repéré ; code local distinct des codes opérateurs |
+| Famille main | packages/core-android/src/main/java/cm/naxa/core/notifications/ ; packages/core-kotlin/src/main/kotlin/cm/naxa/core/notifications/ | Repérés : canaux et briefings ; vérifier livraison réelle et isolation |
+| Famille main | packages/offline-web/src/index.ts | Inspecté : outbox IndexedDB minimale avec état et eventId ; ne comporte pas à elle seule les scopes, chiffrement, expiration ou conflit durable requis ; préférer le modèle avancé NAXA SERVICES après audit |
+| Famille main | packages/assistant/src/index.ts ; packages/core-kotlin/src/main/kotlin/cm/naxa/core/ai/LocalInsights.kt | Assistant inspecté : explainSignals et requiresHumanDecision ; Kotlin repéré ; étendre aux métriques float |
+| Famille main | packages/billing-core/src/index.js | Inspecté : validateMonthlyPrice et packagePrice ; accepte encore 3/6/12 mois. Ne pas appeler sans façade KIOSKO limitée à 1/12 et quatre prix canoniques |
+| NAXA SERVICES | apps/web/naxa-services/src/auth/session.ts ; apps/web/naxa-services/src/erp/staff-roster.tsx | Inspectés : validation session, modes solo/site/réseau, locales fr/en/ff-CM, planning scoped ; intégrer sans copier catégories pressing/coiffure |
+| NAXA SERVICES | apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/auth/SessionVault.kt ; AuthApi.kt ; OfflineSessionPolicy.kt ; NaxaServicesSyncWork.kt ; PeerSyncApplier.kt ; NativeReportExport.kt | Repérés : coffre, reprise, synchronisation, exports natifs ; lire et tester sur KIOSKO avant portage |
+| NAXA SERVICES | apps/android/naxa-services-beneficiary/src/main/java/cm/naxa/services/beneficiary/SmsReceiver.kt ; apps/web/naxa-services/src/erp/billing-panel.tsx | Repérés : collecte bénéficiaire et UI abonnement ; séparer activation logiciel et opérations agents |
+| BOOTIK | apps/server/bootik/stock-import.mjs | Inspecté : adaptation NAXA importStock, prévisualisation CSV stricte, zéro initial code-barres préservé ; ne pas prétendre XLSX déjà qualifié |
+| BOOTIK | apps/web/bootik/src/domain.mjs ; CashPanel.tsx ; FinancePanel.tsx ; LoyaltyPanel.tsx ; StaffPanel.tsx ; StockImportPanel.tsx | domain inspecté : registre modules et profils ; autres panneaux repérés ; sélection des fonctions génériques |
+| BOOTIK | apps/android/bootik/src/main/java/cm/naxa/bootik/BootikCashPanel.kt ; BootikFinancePanel.kt ; BootikLoyaltyPanel.kt ; BootikReportExport.kt ; SmsPaymentParser.kt ; BootikSyncWorker.kt | Repérés : candidats Compose, rapport, parseur et synchro ; vérifier données de démonstration et actions backend |
+| ZIPPLE | apps/web/zipple/src/business/CashDeskWorkspace.tsx | Inspecté : appels métier et espace caisse ; réutiliser modèle de session/action, pas les tables restaurant |
+| ZIPPLE | apps/web/zipple/src/business/DirectSaleWorkspace.tsx ; CreditWorkspace.tsx ; CrmWorkspace.tsx ; ConvertedPurchases.tsx ; FinanceDocuments.tsx ; FinancialStatements.tsx ; HrWorkspace.tsx ; AttendanceWorkspace.tsx ; AdvancedIntelligence.tsx | Repérés : vente, crédit, achats, documents, RH, IA ; retirer réservation, recettes culinaires, tables, braise et consignes spécifiques |
+| ZIPPLE | apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleAuth.kt ; ZippleSyncWorker.kt ; ZippleBusinessWorkspace.kt | Repérés : reprise des motifs natifs, tests Keystore/Room et isolation à adapter |
+| GRILLAD | apps/web/grillad/src/domain.mjs | Inspecté : arithmétique, identifiants, stock/vente, sites ; workspace isolé de test avec données démo, prix et cinq familles GRILLAD interdits dans KIOSKO ; préférer les contrats backend pour autorité |
+| GRILLAD | apps/web/grillad/src/CashRecount.tsx ; CostComposition.tsx ; ReportFilters.tsx ; SupportCenter.tsx ; SupportThread.tsx ; connected-api.mjs | Repérés : caisse, marge, rapports et support ; vérifier branchement aux contrats et concurrence |
+| GRILLAD | apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCashRecount.kt ; GrilladCostComposition.kt ; GrilladSupportCenter.kt ; GrilladSecurityCenter.kt | Repérés : composants natifs génériques, identité et métiers propres à adapter |
+| NAXA SECURITY | apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeEvidencePolicy.kt | Inspecté : écran de politique de preuves scoped session/site ; ne pas recopier l'interface comme moteur |
+| NAXA SECURITY | apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityHardwarePrimitives.kt ; SecurityNativeApi.kt ; SecurityNativeAudit.kt ; SecurityNativePresenceQr.kt ; SecurityNativeMedia.kt | Repérés : primitives et contrats de sécurité/présence ; consommer les services canonisés, ne pas dupliquer |
+| WideMeet | packages/media-core/widemeet-support-admission.mjs | Inspecté : adaptateur admission support uniquement, distinct des réunions, secrets exclusivement serveur. Candidat secondaire pour média support autorisé ; pas de réunions/fil social dans KIOSKO |
+| LOYABLE / COTIZ / HOTEL / CAMPUS237 / JOBLY / NAXA CONTROL | Cahiers et continuités référencés ci-dessous | Apport fonctionnel et contrat ; aucun code métier complet déclaré réutilisable sans audit ultérieur. JOBLY : archive source ZIP repérée, non ouverte ni qualifiée |
+
+### D. Priorité de récupération et dépendances
+
+**Lot R0 — fondations communes (J0)** : M01/M11/M12/M17. Reprendre en priorité le parcours Auth interne et récupération, coffre, droits et modes d'organisation de NAXA SERVICES ; contrôles RLS/FAM, PIN/biométrie, notifications et façade de facturation. Conserver applications et identités indépendantes. Choix du framework Web réel après lecture du socle KIOSKO et des décisions d'architecture : le point d'entrée constaté est React/Vite, alors que FAM-012 mentionne Next.js/Serwist pour le cadrage. Ne pas migrer implicitement le framework au cours de l'audit ; établir une décision technique et tests de parité.
+
+**Lot R1 — cœur financier (J1)** : M02/M03/M04/M10. Priorité absolue au parseur et aux gardes NAXA, aux calculs purs de caisse, aux journaux et aux sessions ; développer le moteur agent et les livres de float proprement KIOSKO. Séparer l'abonnement central du suivi des opérations agents. Les exemples fictifs et fixtures sont exclusivement réservés aux environnements de test.
+
+**Lot R2 — commerce (J2)** : M05/M06/M07. BOOTIK est le donneur prioritaire catalogue/stock/achat/CRM, ZIPPLE vente directe et ardoise, NAXA SERVICES catalogue de prestations et fidélité. Reprendre le workflow de réception/vente complet et la cohérence de stock, non les métiers des donneurs.
+
+**Lot R3 — exploitation (J3)** : M08/M09/M11. NAXA SERVICES pour planning et affectation, NAXA comptabilité/BI pour finance, BOOTIK/GRILLAD/ZIPPLE pour caisse et reporting. M11 est préparé dès R0 et approfondi ici.
+
+**Lot R4 — assistance (J4)** : M12/M13/M17. Connecter le support central existant, FAQ, tickets, Realtime et pièces privées ; qualification média distincte. Ne pas lancer un service support parallèle pour KIOSKO.
+
+**Lot R5 — intégrations (J5)** : M14/M15/M16. Connecter NAXA SECURITY, adapter le parrainage/partenaires et moteur de règles explicables ; pas de calcul autonome des paiements. JOBLY, LOYABLE, COTIZ, HOTEL et CAMPUS237 servent de référence secondaire lorsque leurs données/contrats sont pertinents.
+
+**Lot R6 — industrialisation (J6)** : M18 et non-régression transverse ; exports, documentation utilisateur, parité Android/Web/PWA, recettes SQL et navigateur, tests Android instrumentés et qualification terrain. Chaque lot fournit ses propres preuves, les lots ne sont pas réputés terminés par leur seule construction.
+
+### E. Contradictions identifiées : règles de reprise impératives
+
+| Référence | Contradiction / risque | Règle |
+|---|---|---|
+| FAM-014, FAM-017 à FAM-019 | Ancien compte unique et mode admin autonome KIOSKO vs identités distinctes et administrateur central unique | Décisions Famille validées prévalent : compte utilisateur distinct par application, administrateur central dédié, journal append-only, accès métadonnées/agrégats autorisés uniquement. Le terminal SMS est un canal, pas un second administrateur transversal |
+| FAM-020 | Ancienne proposition KIOSKO de 3 et 6 mois ; billing-core les accepte encore | Mois ou année exclusivement, 12 mois de service pour 10 mensualités payées. Aucun cycle 3/6 ; ne pas modifier le moteur partagé pour les autres apps sans mandat. Une exception future KIOSKO nécessite décision explicite |
+| Rapprochement | Confondre SMS partagé/notification système et origine SMS fiable | Les sources ne sont pas équivalentes ; candidature et validation distinctes. Aucun SMS partagé, notification ou preuve OCR n'active seul un abonnement ; preuve officielle/contrat central et revue manuelle des ambiguïtés |
+| NAXA / BOOTIK | Les parseurs visent surtout paiements marchands, pas toutes les opérations des agents | Portage de primitives, corpus de tests agent anonymisé et règles de solde KIOSKO obligatoires |
+| Comptabilité | Assimiler dépôts/retraits, transferts, float ou fonds des clients à des ventes | Principal et flux internes séparés du CA et des commissions. Écritures compensatoires, rapprochement et anti-double-comptage |
+| CRM | LOYABLE présenté comme moteur de fidélité directement disponible | Vérifier contrat et code ; reprendre d'abord la fidélité documentée et les panneaux BOOTIK/NAXA SERVICES/ZIPPLE ; LOYABLE utile pour créances, relances, quittances et parrainage |
+| Offline Web | Outbox générique non scoped en elle-même | Scope explicite app/organisation/site/utilisateur, stockage protégé, purge à changement de compte, politique temps serveur, conflits durables et rejet du rejeu |
+| Auth | Copier OTP/e-mail ou un compte métier d'un donneur | Modèle Auth interne réutilisable après qualification ; PIN local distinct des secrets opérateur, aucun OTP/e-mail externe imposé par simple héritage ; parcours final KIOSKO à spécifier |
+| Framework | Main KIOSKO en React/Vite, architecture historique FAM-012 en Next.js/Serwist | Vérifier contrats/framework du donneur, adapter l'UI plutôt que copier dépendances incompatibles. Aucun changement de stack sans arbitrage motivé |
+| JOBLY / LOYABLE / HOTEL / COTIZ / CAMPUS237 | Confondre existence de documents/archives avec code opérationnel | Réemploi documentaire seulement jusqu'à preuve source/contrat et tests ; aucune promesse de module prêt |
+| NAXA SECURITY / WideMeet | Confondre simulation/qualification isolée et équipement ou communication réels | Aucun statut commercial avant recette matérielle/RTC et contrat réellement qualifiés ; pas de duplication des moteurs |
+| Droits de formule | Copier limites, prix ou récompenses du donneur | KIOSKO conserve exclusivement ses propres règles ; aucune autre formule, prix, quota ou parrainage importé sans décision |
+| Langues | NAXA SERVICES expose fr/en/ff-CM, CDC historique KIOSKO FR/EN | Réutiliser système de traduction et inventaire de clés ; ne pas déduire la complétude Fulfulde d'un type de locale ; vérifier la décision transverse applicable à KIOSKO |
+| Périmètre public | Dépôt public, fichiers sources et archives potentiellement sensibles | Jamais de secrets, jetons, corpus SMS réels non anonymisés, identifiants clients, clés de signature ou données personnelles dans le dépôt |
+
+### F. Recettes de portage / non-régression à ajouter au registre KIOSKO
+
+Ces contrôles complètent sans remplacer les 45 critères de la section 13 et les recettes historiques compatibles. Ils sont à exécuter après implantation ; statut initial : NON EXÉCUTÉ.
+
+| ID | Critère |
+|---|---|
+| REUSE-01 | Source donneur et SHA identifiés, compatibilité/licence/dépendances vérifiées, périmètre importé et exclusions documentés |
+| REUSE-02 | Calculs FCFA exacts, bornes, montants invalides, aucune fuite de principal vers le CA |
+| REUSE-03 | Auth et accès KIOSKO uniquement ; comptes d'autres apps et sites non autorisés refusés côté serveur |
+| REUSE-04 | Réception SMS avec consentement, permission et provenance ; message PIN/OTP rejeté sans stockage/affichage ; notification seule non vérifiante |
+| REUSE-05 | Corpus agent OM/MoMo et réseaux compatibles : dépôt/retrait/approvisionnement/déstockage/C2C, ordre perturbé, doublon, faux SMS, contrôle du solde et file à classer |
+| REUSE-06 | Caisse commerciale, espèces et wallets séparés ; double confirmation intersite, écarts et écritures compensatoires ; pas de double consolidation |
+| REUSE-07 | POS produit/prestation, achats multi-lignes, réception partielle, inventaire, sérialisation/validité, export/import contrôlé, aucune donnée pharma/resto |
+| REUSE-08 | CRM, créances, crédit partiel et fidélité éligible ; dépôt/retrait brut ne crée aucun point |
+| REUSE-09 | Shifts, rôle, pointage facultatif et délégation ; preuve GPS soumise à politique, aucune collecte permanente |
+| REUSE-10 | Multisite modes indépendant/centralisé/hybride, quotas propres, hors périmètre refusé, agrégats justes |
+| REUSE-11 | Offline Android/Web : idempotence, conflit durable, redémarrage, changement de compte, recul horloge et retour réseau sans mélange |
+| REUSE-12 | Support FAQ/ticket/média autorisé et journalisé ; accès financier interdit par défaut, une conversation ne s'ouvre pas au mauvais tenant |
+| REUSE-13 | Connecteur NAXA SECURITY : équipements compatibles uniquement, scopes par site, aucune alerte inventée, audio off, qualification physique distincte |
+| REUSE-14 | Parrainage idempotent après paiement réel, aucun auto-parrainage, règles KIOSKO sans reprise de barème voisin |
+| REUSE-15 | IA avec motif et données insuffisantes signalées ; refus de modifier solde, droits ou paiement sans action humaine |
+| REUSE-16 | Facturation quatre prix, cycle 1/12 uniquement, rejet 3/6, preuve de paiement canonique et activation après contrôle ; tests concurrence et replay |
+| REUSE-17 | Exports PDF/Excel réellement générés et ouverts, métadonnées, total rapprochement, accès comptable limité |
+| REUSE-18 | Parité Android natif/Web/PWA, aucun texte technique ou donnée de démo exposé en parcours commercial, aucune régression donneur/backend partagé |
+
+### G. Registre de sources documentaires consultées
+
+Liens figés pour les références principales ; les documents historiques complémentaires demeurent dans les deux dépôts. Un résultat historique de CI ne garantit pas la version présente ni le transfert à KIOSKO.
+
+**NAXA :**
+- [Cahier des charges NAXA](https://github.com/audreymendomo23-netizen/NAXA/blob/c340b905fbb29ba412ad95b132cf91371f79605f/docs/CAHIER_DES_CHARGES.md)
+- [Compte caissière](https://github.com/audreymendomo23-netizen/NAXA/blob/c340b905fbb29ba412ad95b132cf91371f79605f/docs/CAHIER_DES_CHARGES_CAISSE_CAISSIERE.md)
+- [Compte comptable](https://github.com/audreymendomo23-netizen/NAXA/blob/c340b905fbb29ba412ad95b132cf91371f79605f/docs/CAHIER_DES_CHARGES_COMPTE_COMPTABLE.md)
+- [Multicompte](https://github.com/audreymendomo23-netizen/NAXA/blob/c340b905fbb29ba412ad95b132cf91371f79605f/docs/CAHIER_DES_CHARGES_MULTICOMPTE.md)
+- [Assistance individuelle](https://github.com/audreymendomo23-netizen/NAXA/blob/c340b905fbb29ba412ad95b132cf91371f79605f/docs/ASSISTANCE_CLIENT_NAXA.md)
+- [Architecture paiement pilote](https://github.com/audreymendomo23-netizen/NAXA/blob/c340b905fbb29ba412ad95b132cf91371f79605f/docs/ARCHITECTURE_PAIEMENT_PILOTE.md)
+- [État des paiements marchands](https://github.com/audreymendomo23-netizen/NAXA/blob/c340b905fbb29ba412ad95b132cf91371f79605f/docs/audits/ETAT_IMPLEMENTATION_PAIEMENTS_MARCHANDS_USSD_NAXA.md)
+- [Documentation Payment Companion](https://github.com/audreymendomo23-netizen/NAXA/blob/c340b905fbb29ba412ad95b132cf91371f79605f/android/payment-companion/README.md)
+- [Rapports BI/IA](https://github.com/audreymendomo23-netizen/NAXA/blob/c340b905fbb29ba412ad95b132cf91371f79605f/docs/architecture/RAPPORTS_BI_IA_NAXA.md)
+- [Registre des fonctionnalités](https://github.com/audreymendomo23-netizen/NAXA/blob/c340b905fbb29ba412ad95b132cf91371f79605f/FONCTIONNALITES_VALIDEES.md)
+- [Registre de clôture](https://github.com/audreymendomo23-netizen/NAXA/blob/c340b905fbb29ba412ad95b132cf91371f79605f/docs/audits/REGISTRE_CLOTURE_DEFINITIVE_NAXA.md)
+
+**FAMILLE-NAXA, documents communs et produits :**
+- [Décisions FAM](../../docs/DECISIONS.md), [architecture cible](../../docs/ARCHITECTURE_CIBLE.md), [audit global des sources du 20/11](../../docs/audits/AUDIT_GLOBAL_SOURCES_NAXA_FAMILLE_ET_PRIORISATION_2026-11-20.md), [audit backend commun](../../docs/audits/AUDIT_COMPATIBILITE_BACKEND_COMMUN.md), [auth interne](../../docs/architecture-360/DECISION_AUTHENTIFICATION_INTERNE_SANS_OTP_EMAIL.md).
+- [BOOTIK V1.1](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/bd14ed67fd18d5593b5a30903af548ad26f0dc1b/docs/BOOTIK_CAHIER_DES_CHARGES_V1.1.md) et [audit transverse](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/bd14ed67fd18d5593b5a30903af548ad26f0dc1b/docs/BOOTIK_AUDIT_TRANSVERSE_2026-11-27.md).
+- [ZIPPLE V2.0](../../docs/cahiers-des-charges/ZIPPLE_V2_0.md) et [audit bulks](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/e27e9e5a9b56fe507f1daa900e750daf8a1dc8fe/docs/apps/zipple/AUDIT_CONFORMITE_BULKS.md).
+- [GRILLAD V1.5](../../docs/cahiers-des-charges/GRILLAD_V1_5.md) et [continuité](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/71dd4a1d41a6578810a99ef6965b260df7125fdb/docs/grillad/GRILLAD_CONTINUITE.md).
+- [NAXA SERVICES historique](04-naxa-services.md) et [qualification globale](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/6273833395a4e428b91f24d18f0058b25aed1c85/docs/naxa-services/NAXA_SERVICES_GLOBAL_QUALIFICATION_2026-11-27.md).
+- [NAXA SECURITY V1.1](../../docs/naxa-security/NAXA_SECURITY_CAHIER_DES_CHARGES_V1.1.md) et [continuité](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/59badbe48f9d125db3d8e130cc881546b5f25bd5/docs/naxa-security/NAXA_SECURITY_CONTINUITE_2026-11-22.md).
+- [LOYABLE centre maintenance](../../docs/loyable/LOYABLE_CAHIER_DES_CHARGES_CENTRE_MAINTENANCE_INTERCONNEXION.md) et [continuité](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/aef84de3c9ec1471315e0a08de9ea2f3965e9241/docs/loyable/LOYABLE_CONTINUITE.md).
+- [COTIZ V2.1](../../docs/cahiers-des-charges/COTIZ_360_V2_1.md), [NAXA HOTEL](07-naxa-hotel.md), [CAMPUS237 V3.0](../Cahiers%20de%20charge/Cahier_des_charges_08_Campus237_V3.0.md), [JOBLY — référence](../../jobly/README.md).
+- [WideMeet cahier](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/c426ecda12f4eef13e3043969fedea990296275e/7%20famille%20naxa/01-cahiers-des-charges/12-widemeet.md), [continuité intégration](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/c426ecda12f4eef13e3043969fedea990296275e/docs/widemeet/CONTINUITE_INTEGRATION_B1_B6.md).
+- [NAXA CONTROL continuité](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/5c7c103994d158155853b9da8eabf137ccfd46ff/docs/naxa-control/CONTINUITE.md).
+
+**Limites de maturité observées :** BOOTIK signale encore des fonctions transversales partielles (import XLSX, stocks avancés, ventes, RH et intégrations) ; ZIPPLE dispose de preuves locales et techniques historiques ciblées, mais les réserves hébergées/physiques ne se déduisent pas de celles-ci ; NAXA SERVICES recense encore des qualifications partielles/external ; le registre NAXA distingue Replay, source, QA et production ; NAXA SECURITY requiert la qualification réelle des équipements ; GRILLAD domain.mjs indique explicitement un workspace isolé de test. Aucun résultat terminal n'a été réexécuté sur les SHA donneurs par cet audit.
+
+**Conclusion :** adopter l'existant, extraire de manière additive, requalifier sur KIOSKO, ne jamais modifier un donneur pour obtenir un vert apparent. Le référentiel reste le périmètre fonctionnel KIOSKO 2.0, et non le catalogue des fonctions de ses applications sœurs.
+
+
+---
+
 # 5. Architecture technique cible
 
 ## 5.1 Vue d'ensemble
@@ -1259,18 +1452,18 @@ Les limites d'utilisateurs au-delà des forfaits explicitement chiffrés doivent
 
 Secure Lite est limité à la connexion logicielle d'événements compatibles. Aucun matériel, intervention humaine de surveillance ou service de sécurité autonome n'est inclus.
 
-## 7.5 Engagements de durée et réductions
+## 7.5 Engagements de durée et réductions — alignement FAM-020
 
-Politique commerciale proposée à intégrer au moteur de facturation :
+[V] Le registre transversal FAM-020 du 21 novembre 2026 fixe le cycle mensuel ou annuel exclusivement : 12 mois de service contre 10 mensualités payées. Les anciennes propositions de 3 et 6 mois ne sont pas actives pour KIOSKO. Une exception propre à KIOSKO exigerait une décision explicite.
 
-| Durée | Avantage |
-|---|---|
-| 1 mois | Tarif normal |
-| 3 mois | 10 % de réduction |
-| 6 mois | 1 mois offert |
-| 12 mois | 2 mois offerts |
+| Formule | Mensuel | Annuel (10 mensualités, 12 mois de service) |
+|---|---:|---:|
+| ESSENTIEL | 2 000 FCFA | 20 000 FCFA |
+| PLUS | 2 500 FCFA | 25 000 FCFA |
+| RÉSEAU | 5 000 FCFA | 50 000 FCFA |
+| ENTREPRISE | 15 000 FCFA | 150 000 FCFA |
 
-Le moteur doit calculer le montant avant paiement, afficher la durée couverte et l'échéance suivante. Les règles de cumul entre réduction, parrainage, code promo et offre de bienvenue doivent être explicites et non ambiguës. [O] La règle exacte de cumul reste à confirmer avant activation des promotions.
+Les montants ci-dessus concernent les formules de base, hors extensions à confirmer. Aucun nouveau prix mensuel n'est introduit. Le prix minimum de formule mensuelle demeure 2 000 FCFA. Le moteur partagé historique accepte encore 3/6 mois : imposer un contrôle KIOSKO explicite côté client et serveur avant appel au moteur. Le montant, la durée et l'échéance doivent être affichés avant paiement. [O] Cumul des avantages annuels, parrainage, codes promo et offre de bienvenue à arbitrer ; jamais de création d'un cycle 3/6.
 
 ## 7.6 Essai et assistance
 
@@ -1579,14 +1772,14 @@ Les tests devront être réalisés sur plusieurs téléphones Android courants, 
 1. [O] Corpus anonymisé de SMS réels Orange Money, MTN MoMo, Wave et autres réseaux retenus ; expéditeurs exacts et formats autorisés.
 2. [O] Définitions métier finales de déstockage, C2C et transfert inter-sites.
 3. [O] Accords, contrats et permissions de traitement applicables aux opérateurs et fournisseurs.
-4. [O] Identité/SSO : arbitrage entre compte commun historique et identités indépendantes prévues dans la gouvernance actuelle du monorepo.
-5. [O] Architecture définitive du mode admin et du terminal de secours pour les abonnements NAXA Family.
+4. [V] Identités distinctes par application et administrateur central dédié selon FAM-014/017/018/019 ; [O] modalités techniques de récupération et de provisionnement KIOSKO à qualifier.
+5. [O] Qualification technique du canal SMS bénéficiaire/terminal de secours et raccordement à l'administration centrale unique NAXA Family ; aucune console centrale parallèle.
 6. [O] Vérification juridique du traitement des données, SMS, géolocalisation, vidéos, audio, parrainage et promotions.
 7. [O] Disponibilité des intégrations de factures, paiements, billetterie, Wave et fournisseurs divers.
 8. [O] Nombre maximum d'utilisateurs ENTREPRISE et politique d'appareils par site.
 9. [O] Confirmation commerciale des 500 FCFA par site supplémentaire, du connecteur Secure Lite à 3 000 FCFA/mois et du prix des services professionnels.
 10. [O] Validation contractuelle de la commission partenaire proposée à 15 % sur six mois payants.
-11. [O] Règles de cumul entre réductions trimestrielles, mois gratuits, parrainage et codes promo.
+11. [O] Règles de cumul entre avantage annuel, mois gratuits, parrainage et codes promo ; cycles de 3/6 mois exclus par FAM-020.
 12. [O] Montant minimum de retrait des commissions partenaire et calendrier de règlement.
 13. [O] SLA et horaires du livechat selon les effectifs réellement disponibles.
 14. [O] Fournisseur, capacité, fréquence, chiffrement et conservation des sauvegardes.
