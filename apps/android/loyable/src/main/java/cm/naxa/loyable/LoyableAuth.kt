@@ -40,12 +40,12 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   return NativeCredential(login,password)
  }
  fun recoveryRequests(s:NativeSession):List<NativeRecovery>{
-  require(s.role=="owner"&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted)
+  require(s.role in setOf("owner","support")&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted)
   val rows=request("list_recovery_requests",JSONObject(),s.access).getJSONArray("requests")
   return (0 until rows.length()).map{val r=rows.getJSONObject(it);val login=r.getString("login_id");require(login.matches(Regex("LY-[A-Z0-9]{4,12}")));NativeRecovery(r.getString("id"),login,r.getString("display_name"))}
  }
  fun completeRecovery(s:NativeSession,target:NativeRecovery,note:String):NativeCredential{
-  require(s.role=="owner"&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&note.length in 10..500)
+  require(s.role in setOf("owner","support")&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&note.length in 10..500)
   val r=request("complete_recovery",JSONObject().put("request_id",target.id).put("identity_check_note",note),s.access)
   val password=r.getString("temporary_password");require(password.length in 10..256&&r.optBoolean("require_password_change"))
   return NativeCredential(target.login,password)
@@ -62,6 +62,26 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   }
   return r
  }
+ fun operatorSetup(s:NativeSession):JSONObject{
+  requireOperator(s)
+  val r=request("operator_mfa_setup",JSONObject(),s.access);val factors=r.getJSONArray("factors");require(factors.length()>0)
+  for(i in 0 until factors.length())UUID.fromString(factors.getJSONObject(i).getString("id"))
+  if(r.getBoolean("enrollment_required"))require(r.getString("secret").matches(Regex("[A-Z2-7]+=*",RegexOption.IGNORE_CASE)))
+  return r
+ }
+ fun operatorVerify(s:NativeSession,factor:String,code:String):NativeSession{
+  requireOperator(s);UUID.fromString(factor);require(code.matches(Regex("[0-9]{6}")))
+  val next=parse(request("operator_mfa_verify",JSONObject().put("factor_id",factor).put("code",code),s.access))
+  require(next.role=="support"&&next.member==s.member&&next.org==s.org&&next.device==s.device&&!next.mustChange)
+  return next
+ }
+ fun provisionOwner(s:NativeSession,org:String,name:String,note:String):NativeCredential{
+  requireOperator(s);require(org.trim().length in 1..160&&name.trim().length in 1..120&&note.trim().length in 10..500)
+  val r=request("provision_owner",JSONObject().put("organization_name",org.trim()).put("display_name",name.trim()).put("identity_check_note",note.trim()),s.access)
+  val login=r.getString("login_id");val pw=r.getString("temporary_password");require(login.matches(Regex("LY-[A-Z0-9]{4,12}"))&&pw.length in 10..256&&r.getBoolean("require_password_change"))
+  return NativeCredential(login,pw)
+ }
+ private fun requireOperator(s:NativeSession){require(s.role=="support"&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())}
  fun logout(token:String){request("logout",JSONObject(),token)}
  private fun parse(j:JSONObject):NativeSession{
   val a=j.getJSONObject("account");val member=a.getString("member_id");val org=a.getString("organization_id");val role=a.getString("role_code")
