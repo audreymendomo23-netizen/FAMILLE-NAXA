@@ -1,0 +1,11 @@
+{
+  "approvals": {
+    "legal-identity-and-texts": null,
+    "fulfulde-and-english-review": null,
+    "art-direction-review": null,
+    "support-and-demo-qualification": null,
+    "manual-accessibility-and-performance": null,
+    "cloudflare-preview-and-rollback": null,
+    "explicit-production-approval": null
+  }
+}

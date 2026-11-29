@@ -17,3 +17,34 @@ export const details={
 export const detailEn={
 "Gestion des officines et des stocks":"Pharmacy and stock management","Recherche et réservation de médicaments":"Medicine search and reservations","Pilotage des pharmacies et des équipes":"Pharmacy and team management","Vidéosurveillance et alertes":"Video surveillance and alerts","Pointage et gestion des accès":"Attendance and access management","Supervision de plusieurs sites":"Multi-site oversight","Chambres et réservations":"Rooms and reservations","Arrivées et départs":"Check-in and check-out","Pilotage des établissements":"Property management","Prestations et rendez-vous":"Services and appointments","Caisse et suivi des clients":"Point of sale and customer management","Stocks et organisation des équipes":"Stock and team organisation","Commandes et service en salle":"Orders and table service","Stocks et approvisionnements":"Inventory and procurement","Restaurant et Snack-Bar":"Restaurant and snack bar","Gestion des familles de grillades":"Grilled-food category management","Commandes et caisse":"Orders and point of sale","Suivi des coûts et des marges":"Cost and margin tracking","Caisse et ventes":"Point of sale and sales","Stocks et inventaires":"Stock and inventory counts","Fournisseurs et suivi des clients":"Supplier and customer management","Gestion des logements et locataires":"Property and tenant management","Suivi des loyers":"Rent tracking","Organisation de la maintenance":"Maintenance organisation","Gestion des opérations de callbox":"Callbox operations management","Suivi des soldes et de la caisse":"Balance and cash tracking","Organisation des points de vente":"Retail location management","Organisation des tontines":"Savings group organisation","Suivi des cotisations":"Contribution tracking","Gouvernance des groupes":"Group governance","Gestion des établissements scolaires":"School administration","Suivi des résultats scolaires":"Academic results tracking","Information des parents":"Parent information","Emploi et recrutement":"Employment and recruitment","Réunions professionnelles":"Business meetings","Communication des équipes":"Team communication","Organisation des échanges":"Communication organisation"
 };
+
+export const preparation = {
+  "naxa": "Préparez la liste des officines, des postes de caisse et des stocks à gérer. Ne transmettez aucune ordonnance ou donnée de patient au portail.",
+  "naxa-security": "Recensez les sites, les accès et les équipements existants. Identifiez les personnes autorisées à consulter les alertes.",
+  "naxa-hotel": "Préparez la liste des chambres, les catégories et les tarifs de votre établissement.",
+  "naxa-services": "Listez les prestations, les tarifs, les points de service et les membres de votre équipe.",
+  "zipple": "Préparez votre carte, les zones de service, les postes de caisse et les articles à suivre en stock.",
+  "grillad": "Identifiez vos familles de grillades, les portions vendues, les coûts des matières et les postes de vente.",
+  "bootik": "Préparez vos articles, unités de vente, quantités initiales et coordonnées professionnelles des fournisseurs.",
+  "loyable": "Recensez vos logements, les loyers et les échéances. Conservez les contrats des locataires dans un espace sécurisé.",
+  "kiosko": "Identifiez vos points de vente, les opérateurs et les soldes d’ouverture. Ne partagez aucun code secret.",
+  "cotiz": "Préparez les règles du groupe, les montants et le calendrier des cotisations.",
+  "campus237": "Recensez les classes et les périodes scolaires. Ne transmettez pas de dossiers d’élèves sur le portail.",
+  "jobly": "Identifiez si votre besoin concerne la recherche d’emploi ou le recrutement. Préparez les informations professionnelles utiles.",
+  "widemeet": "Identifiez les organisateurs, les participants et les langues de travail nécessaires à vos réunions."
+};
+export const preparationEn = {
+  "Préparez la liste des officines, des postes de caisse et des stocks à gérer. Ne transmettez aucune ordonnance ou donnée de patient au portail.": "Prepare the list of pharmacies, checkout stations and stocks to manage. Do not send prescriptions or patient data to the portal.",
+  "Recensez les sites, les accès et les équipements existants. Identifiez les personnes autorisées à consulter les alertes.": "List the sites, access points and existing equipment. Identify the people authorised to view alerts.",
+  "Préparez la liste des chambres, les catégories et les tarifs de votre établissement.": "Prepare your property's room list, categories and rates.",
+  "Listez les prestations, les tarifs, les points de service et les membres de votre équipe.": "List your services, rates, locations and team members.",
+  "Préparez votre carte, les zones de service, les postes de caisse et les articles à suivre en stock.": "Prepare your menu, service areas, checkout stations and stock items.",
+  "Identifiez vos familles de grillades, les portions vendues, les coûts des matières et les postes de vente.": "Identify your grilled-food categories, portions sold, ingredient costs and sales stations.",
+  "Préparez vos articles, unités de vente, quantités initiales et coordonnées professionnelles des fournisseurs.": "Prepare your products, sales units, opening stock quantities and supplier business contact details.",
+  "Recensez vos logements, les loyers et les échéances. Conservez les contrats des locataires dans un espace sécurisé.": "List your properties, rents and due dates. Keep tenant contracts in secure storage.",
+  "Identifiez vos points de vente, les opérateurs et les soldes d’ouverture. Ne partagez aucun code secret.": "Identify your outlets, operators and opening balances. Do not share secret codes.",
+  "Préparez les règles du groupe, les montants et le calendrier des cotisations.": "Prepare the group's rules, contribution amounts and schedule.",
+  "Recensez les classes et les périodes scolaires. Ne transmettez pas de dossiers d’élèves sur le portail.": "List classes and academic periods. Do not send pupil records through the portal.",
+  "Identifiez si votre besoin concerne la recherche d’emploi ou le recrutement. Préparez les informations professionnelles utiles.": "Identify whether you need job search or recruitment support. Prepare the relevant professional information.",
+  "Identifiez les organisateurs, les participants et les langues de travail nécessaires à vos réunions.": "Identify the organisers, participants and working languages required for your meetings."
+};
