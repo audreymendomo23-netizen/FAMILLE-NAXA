@@ -14,7 +14,15 @@ trap 'kill "$proxy" 2>/dev/null || true; adb reverse --remove tcp:4443 >/dev/nul
 for i in $(seq 1 25); do if grep -q COTIZ_NATIVE_LOCAL_PROXY_READY "$RUNNER_TEMP/cotiz-native-proxy.log"; then break; fi; sleep 1; done
 grep -q COTIZ_NATIVE_LOCAL_PROXY_READY "$RUNNER_TEMP/cotiz-native-proxy.log"
 adb reverse tcp:4443 tcp:4443
-gradle -p "$LAB" --no-daemon -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.B1NativeLiveTest :cotiz:connectedDebugAndroidTest
+# Synthetic verification only, never a real identity/phone proof. Do not print Auth tokens.
+node -e 'const c=require("node:crypto");process.stdout.write(JSON.stringify({action:"register",request_id:c.randomUUID(),payload:{phone:"+237000000202",password:"Cotiz-fixture-only-123!",name:"Fixture Room",device_id:c.randomUUID(),device_label:"Fixture bootstrap",accept_terms:true,terms_version:"fixture-b1"}}))' | curl --silent --show-error --fail --cacert "$COTIZ_TLS_CERT" -H 'Content-Type: application/json' --data-binary @- https://127.0.0.1:4443/gateway > "$RUNNER_TEMP/cotiz-room-bootstrap.json"
+node -e 'const fs=require("node:fs"),assert=require("node:assert/strict");const r=JSON.parse(fs.readFileSync(process.argv[1]));assert(r.access_token&&r.refresh_token)' "$RUNNER_TEMP/cotiz-room-bootstrap.json"
+rm -f "$RUNNER_TEMP/cotiz-room-bootstrap.json"
+psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+update public.cz_b1_profiles set verified=true,phone_verified=true where phone='+237000000202';
+update public.cz_b1_devices set revoked_at=now() where member_id=(select id from public.cz_b1_profiles where phone='+237000000202');
+SQL
+gradle -p "$LAB" --no-daemon -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.B1NativeLiveTest,cm.naxa.cotiz.B1NativeRoomLiveTest :cotiz:connectedDebugAndroidTest
 # The UI clears the session immediately; allow the asynchronous revocation request to finish.
 for i in $(seq 1 15); do
   if [ "$(psql "$DB_URL" -XAt -c "select count(*) from public.cz_b1_devices d join public.cz_b1_profiles p on p.id=d.member_id where p.phone='+237000000201' and d.revoked_at is null")" = 0 ]; then break; fi
@@ -31,3 +39,13 @@ do $$ declare u uuid; begin
 end $$;
 SQL
 echo COTIZ_NATIVE_REAL_AUTH_PROFILE_DRAFT_RELOGIN_PASS
+psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+do $ declare u uuid; begin
+ select id into u from public.cz_b1_profiles where phone='+237000000202';
+ if (select count(*) from public.cz_b1_groups where creator=u and dossier->>'name'='Fixture server version' and version=2)<>1 then raise exception 'room server state incorrect';end if;
+ if (select count(*) from public.cz_b1_receipts where actor=u and action='group_draft')<>1 then raise exception 'room draft receipt not unique';end if;
+ if exists(select 1 from public.cz_b1_devices where member_id=u and revoked_at is null) then raise exception 'room logout missing';end if;
+end $;
+SQL
+echo COTIZ_NATIVE_ROOM_REAL_REPLAY_CONFLICT_PASS
+
