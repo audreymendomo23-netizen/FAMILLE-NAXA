@@ -99,3 +99,9 @@ Les détails, états, critères d'acceptation et réserves sont définis dans `d
 | ZIP-004 | Parrainage professionnel NAXA Services, cinq filleuls distincts premier paiement confirmé, un mois gratuit/extension selon cadence; distinct du parrainage consommateur | VALIDÉ |
 | ZIP-005 | Accès mono-compte, Premium inclut Accès et multiniveau (règle portefeuille); attribution détaillée des entitlements et quotas non arbitrée | VALIDÉ POUR LE PRINCIPE / OUVERT POUR LE DÉTAIL |
 | ZIP-006 | Travail N0 en bulk, conservation des autres applications; aucune mise en production par l'audit | VALIDÉ |
+
+## COTIZ — arbitrage paiement 29 novembre 2026
+| ID | Décision | État |
+|---|---|---|
+| COT-025 | Aucune API de paiement ; rapprochement SMS inspiré de NAXA, double preuve débit/crédit, contrôle documentaire et séparation des fonds ; sans PIN/OTP ni collecte par défaut. | VALIDÉ PAR LE PORTEUR (orientation) |
+| COT-026 | Draw : revue cryptographique préalable obligatoire. Propositions de protocole soumises à arbitrage ; aucune implémentation avant revue. | OUVERT |

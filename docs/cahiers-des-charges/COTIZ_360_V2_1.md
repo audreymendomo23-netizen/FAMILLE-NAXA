@@ -513,7 +513,7 @@ Les états ne doivent jamais être fusionnés :
 - **déclarée** : membre ou responsable affirme avoir payé ;
 - **justifiée** : une preuve est jointe ;
 - **confirmée manuellement** : un responsable autorisé a vérifié selon une procédure définie ;
-- **confirmée par partenaire** : le fournisseur autorisé confirme par API/webhook ou relevé authentique ;
+- **confirmée manuellement sur preuves concordantes** : un responsable habilité vérifie les éléments documentaires ; aucune confirmation par API/webhook de paiement. Une double preuve SMS est un indice de rapprochement, non une attestation opérateur ;
 - **rapprochée** : l'événement correspond au relevé ou à la caisse contrôlée.
 
 Une capture d'écran ou un SMS seul n'est pas une preuve irréfutable. Les preuves sont enregistrées avec source, date, auteur, montant, référence partiellement masquée et état de vérification.
@@ -541,7 +541,7 @@ Chaque enregistrement produit :
 Le produit peut :
 - enregistrer une déclaration ;
 - collecter une preuve ;
-- vérifier l'opération à partir d'une API de partenaire autorisé lorsque cela est légalement permis ;
+- rapprocher les SMS de débit et crédit selon le modèle NAXA, sans API de paiement ni webhook ;
 - rapprocher des états ou des relevés fournis par les partenaires ;
 - signaler les incohérences ;
 - produire un reçu documentaire.
@@ -555,7 +555,7 @@ COTIZ ne doit pas :
 - utiliser un compte personnel NAXA comme compte de transit ;
 - simuler une confirmation quand le réseau est hors connexion.
 
-Une intégration Mobile Money doit préciser l'entité qui reçoit l'argent, le prestataire habilité, l'identifiant transactionnel, les responsabilités, la gestion des remboursements et les règles de rapprochement.
+Le rapprochement Mobile Money sans API doit identifier le bénéficiaire configuré dans le règlement approuvé, la référence, le canal, le montant, la provenance des preuves et les responsabilités. Les restitutions/remboursements restent documentaires et indépendants du transfert réel.
 
 Le règlement de l'abonnement COTIZ à NAXA est une transaction commerciale distincte des contributions de la tontine.
 
@@ -1698,7 +1698,7 @@ Une alerte n'est pas une condamnation. Les décisions de sanction sont soumises 
 - Notifications : FCM et centre interne.
 - Appels audio/vidéo : fournisseur WebRTC/SFU à sélectionner et auditer.
 - IA/voix : services modulaires interchangeables et quota par usage.
-- Paiements : agrégateur ou prestataire habilité, si autorisé.
+- Paiements : rapprochement SMS NAXA et relevés/caisse documentaires ; pas d'API de paiement.
 - Observabilité : journaux, métriques, traces et alertes.
 - Fonctionnement hors connexion : opérations admissibles mises en file et synchronisées de façon idempotente.
 
@@ -2096,7 +2096,7 @@ Ces points ne sont pas des omissions : ils sont volontairement déclarés ouvert
 | O-09 | Règlement de chaque famille de tontine | Modèles et clauses types à faire valider |
 | O-10 | Quotas par abonnement | Modèle de coûts, volume d'utilisateurs, minutes et stockage |
 | O-11 | Période de grâce après expiration | Politique commerciale et droits de consultation/export |
-| O-12 | Fournisseur de paiement abonnement | Contrat, webhook, rapprochement et traitement des remboursements |
+| O-12 | Rapprochement abonnement sans API | Modèle NAXA SMS, comptes bénéficiaires, consentement, contrôle documentaire et traitement des remboursements ; qualification B6 et conformité restent ouvertes |
 | O-13 | Prestataire vidéo/voix | Comparatif coût, résilience, sécurité et transfert des données |
 | O-14 | Politique de conservation des messages | Rétention par nature de donnée et finalité |
 | O-15 | Chiffrement de bout en bout | Choix de protocole et audit avant toute promesse |
@@ -2237,3 +2237,7 @@ Cette réorganisation est une proposition d'exécution, non une extension ni une
 ---
 
 **Fin du cahier des charges fonctionnel COTIZ 360° V2.1.**
+
+## 42. Arbitrage paiement du 29 novembre 2026 — sans API
+Décision explicite du porteur : COTIZ ne travaillera pas avec une API de paiement ; adapter le rapprochement SMS NAXA. Ce choix remplace les options API de paiement du référentiel, y compris abonnement (traité en B6), sans modifier la séparation des fonds métier et commerciaux. Aucun compte de transit COTIZ/NAXA, aucun PIN/OTP, aucune lecture par défaut, aucune validation sur SMS isolé. Référence NAXA c340b905 : docs/ARCHITECTURE_PAIEMENT_PILOTE.md, src/lib/promoteurPaymentSms.ts et migrations double SMS.
+Parcours cible : SMS débit volontaire par payeur, SMS crédit sur téléphone du bénéficiaire habilité (partage volontaire dans la première version ; capture Android facultative seulement après consentements séparés, revue de confidentialité et autorisation), extraction déterministe transitoire, comparaison canal/référence/montant/destination, auteurs distincts et revue humaine indépendante. Expéditeur seul non probant ; SMS bruts non persistés ; champs structurés et empreintes traités comme données personnelles protégées. Toute anomalie ou preuve incomplète reste à vérifier, sans confirmation automatique. Les espèces et relevés bancaires gardent leurs parcours. Règles de restitution, gestion du lot groupé, capture Android réelle, consentement/rétention et qualification exhaustive demeurent à compléter. Aucun avis juridique général présumé.
