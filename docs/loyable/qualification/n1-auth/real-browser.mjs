@@ -47,6 +47,15 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   await page.getByLabel("Nom du collaborateur").fill("Browser fixture concierge");await page.getByLabel("Profil",{exact:true}).selectOption("concierge");await page.getByLabel("Fixture site",{exact:true}).check();
   await page.getByRole("button",{name:"Créer le compte",exact:true}).click();
   await page.getByRole("heading",{name:"Identifiant et mot de passe temporaire"}).waitFor();
+  const oneTime=await page.locator('section[aria-label="Gestion des comptes"] [role="status"]').innerText();
+  const newLogin=oneTime.match(/LY-[A-Z0-9]{12}/)?.[0];assert.ok(newLogin);
+  await page.getByRole("button",{name:"Masquer définitivement"}).click();assert.equal(await page.getByText(oneTime,{exact:true}).count(),0);
+  const applicant=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block"});const other=await applicant.newPage();await other.goto("https://127.0.0.1:4443/");
+  await other.getByRole("button",{name:"Mot de passe oublié ?"}).click();await other.getByLabel("Identifiant LOYABLE").fill(newLogin);
+  await other.getByRole("button",{name:"Envoyer la demande"}).click();await other.getByRole("status").filter({hasText:"responsable"}).waitFor();await applicant.close();
+  await page.getByRole("button",{name:"Afficher les demandes"}).click();await page.getByRole("button",{name:"Browser fixture concierge — "+newLogin}).click();
+  await page.getByLabel("Contrôle d’identité effectué (10 caractères minimum)").fill("Identity checked in fixture");
+  await page.getByRole("button",{name:"Réinitialiser le compte"}).click();await page.getByRole("heading",{name:"Identifiant et mot de passe temporaire"}).waitFor();
   await page.getByRole("button",{name:"Masquer définitivement"}).click();
   await page.getByRole("button",{name:"Afficher les demandes"}).click();await page.getByText("Aucune demande",{exact:true}).waitFor();
   await page.getByRole("button",{name:"Se déconnecter"}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
