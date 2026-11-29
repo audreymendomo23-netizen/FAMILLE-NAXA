@@ -7,13 +7,13 @@ create table public.ly_property_payment(id uuid primary key,org_id uuid not null
 create table public.ly_property_event(org_id uuid not null,actor uuid not null,device uuid not null,event_id uuid not null,operation text not null,input jsonb not null,result jsonb not null,created_at timestamptz not null default now(),primary key(org_id,actor,device,event_id));
 do $ly$declare t text;begin foreach t in array array['ly_property_unit','ly_property_lease','ly_property_due','ly_property_payment','ly_property_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$ly$;
 create function public.ly_property_workspace(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $ly$
-declare eid uuid; old public.ly_property_event%rowtype; u public.ly_property_unit%rowtype; l public.ly_property_lease%rowtype; d public.ly_property_due%rowtype; m public.ly_auth_tenant_memberships%rowtype; revision bigint; total bigint; rent bigint; vdate date; enddate date; site uuid; label text; result jsonb; amt bigint; channel text; ref text;
+declare eid uuid; old public.ly_property_event%rowtype; u public.ly_property_unit%rowtype; l public.ly_property_lease%rowtype; d public.ly_property_due%rowtype; m public.ly_auth_tenant_memberships%rowtype; revision bigint; prior_count integer; total bigint; rent bigint; vdate date; enddate date; site uuid; label text; result jsonb; amt bigint; channel text; ref text;
 begin
  if not public.ly_bill_owner(p_actor,p_org) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) or jsonb_typeof(p_input)<>'object' then return null;end if;
  if p_operation='list' then
  return jsonb_build_object('ok',true,'data',jsonb_build_object(
  'sites',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name) order by name) from public.ly_auth_sites where org_id=p_org and active),'[]'::jsonb),
- 'memberships',coalesce((select jsonb_agg(jsonb_build_object('id',m.id,'site_id',m.site_id,'name',a.display_name) order by a.display_name) from public.ly_auth_tenant_memberships m join public.ly_auth_accounts a on a.id=m.tenant_id where m.landlord_org_id=p_org and m.state='active' and a.active),'[]'::jsonb),
+ 'memberships',coalesce((select jsonb_agg(jsonb_build_object('id',tm.id,'site_id',tm.site_id,'name',a.display_name) order by a.display_name) from public.ly_auth_tenant_memberships tm join public.ly_auth_accounts a on a.id=tm.tenant_id where tm.landlord_org_id=p_org and tm.state='active' and a.active),'[]'::jsonb),
  'units',coalesce((select jsonb_agg(to_jsonb(x) order by x.label) from (select id,site_id,label from public.ly_property_unit where org_id=p_org)x),'[]'::jsonb),
  'leases',coalesce((select jsonb_agg(to_jsonb(x) order by x.starts_on) from (select id,unit_id,membership_id,starts_on,ends_on,monthly_rent from public.ly_property_lease where org_id=p_org)x),'[]'::jsonb),
  'dues',coalesce((select jsonb_agg(to_jsonb(x) order by x.due_on) from (select z.id,z.lease_id,z.due_on,z.amount,z.amount-coalesce(sum(p.amount),0) as balance from public.ly_property_due z left join public.ly_property_payment p on p.due_id=z.id and p.org_id=z.org_id where z.org_id=p_org group by z.id)x),'[]'::jsonb),
@@ -27,8 +27,10 @@ begin
  if p_operation='create_unit' then
   site:=(p_input->>'site_id')::uuid;label:=trim(p_input->>'label');
   if label is null or length(label) not between 1 and 120 or not exists(select 1 from public.ly_auth_sites where id=site and org_id=p_org and active) then return null;end if;
-  select quantity_revision into revision from public.ly_bill_subscription where org_id=p_org for update;
+  select quantity_revision,room_count into revision,prior_count from public.ly_bill_subscription where org_id=p_org for update;
   if not found then return null;end if;
+  select count(*) into total from public.ly_property_unit where org_id=p_org;
+  if total<>prior_count then return jsonb_build_object('ok',false,'error','inventory_reconciliation_required');end if;
   insert into public.ly_property_unit values(eid,p_org,site,label);
   select count(*) into total from public.ly_property_unit where org_id=p_org;
   if not public.ly_bill_observe_quantity(p_org,p_actor,total::integer,revision) then raise exception 'quantity projection failed';end if;
@@ -38,8 +40,8 @@ begin
   select * into m from public.ly_auth_tenant_memberships where id=(p_input->>'membership_id')::uuid and landlord_org_id=p_org and site_id=u.site_id and state='active' and exists(select 1 from public.ly_auth_accounts where id=tenant_id and active);
   if not found then return null;end if;
   vdate:=(p_input->>'starts_on')::date;enddate:=(p_input->>'ends_on')::date;rent:=(p_input->>'monthly_rent')::bigint;
-  if vdate is null or enddate is null or enddate<vdate or rent not between 1 and 1000000000 then return null;end if;
-  if exists(select 1 from public.ly_property_lease where org_id=p_org and unit_id=u.id and starts_on<=enddate and ends_on>=vdate) then return jsonb_build_object('ok',false,'error','lease_overlap');end if;
+  if vdate is null or enddate is null or enddate<vdate or rent is null or rent not between 1 and 1000000000 then return null;end if;
+  if exists(select 1 from public.ly_property_lease where org_id=p_org and (unit_id=u.id or membership_id=m.id) and starts_on<=enddate and ends_on>=vdate) then return jsonb_build_object('ok',false,'error','lease_overlap');end if;
   insert into public.ly_property_lease values(eid,p_org,u.id,m.id,vdate,enddate,rent);
  elsif p_operation='create_due' then
   select * into l from public.ly_property_lease where id=(p_input->>'lease_id')::uuid and org_id=p_org;
@@ -47,12 +49,13 @@ begin
   vdate:=(p_input->>'due_on')::date;
   if vdate is null or vdate<l.starts_on or vdate>l.ends_on then return null;end if;
   -- Rent amount comes only from signed lease record; no free client amount.
+  if exists(select 1 from public.ly_property_due where lease_id=l.id and date_trunc('month',due_on::timestamp)=date_trunc('month',vdate::timestamp)) then return jsonb_build_object('ok',false,'error','monthly_due_exists');end if;
   insert into public.ly_property_due values(eid,p_org,l.id,vdate,l.monthly_rent);
  elsif p_operation='confirm_payment' then
   select * into d from public.ly_property_due where id=(p_input->>'due_id')::uuid and org_id=p_org for update;
   if not found then return null;end if;
   amt:=(p_input->>'amount')::bigint;channel:=p_input->>'channel';ref:=trim(p_input->>'reference');
-  if amt is null or amt<=0 or channel not in ('cash','mtn_momo','orange_money') or ref is null or length(ref) not between 1 and 120 then return null;end if;
+  if amt is null or amt<=0 or channel is null or channel not in ('cash','mtn_momo','orange_money') or ref is null or length(ref) not between 1 and 120 then return null;end if;
   select coalesce(sum(amount),0) into total from public.ly_property_payment where due_id=d.id and org_id=p_org;
   if amt>d.amount-total then return jsonb_build_object('ok',false,'error','overpayment');end if;
   insert into public.ly_property_payment(id,org_id,due_id,amount,channel,reference,confirmed_by) values(eid,p_org,d.id,amt,channel,ref,p_actor);

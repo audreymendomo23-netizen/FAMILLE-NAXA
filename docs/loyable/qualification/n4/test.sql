@@ -1,0 +1,37 @@
+begin;
+do $ly$
+declare o uuid:=gen_random_uuid();a uuid:=gen_random_uuid();au uuid:=gen_random_uuid();s uuid:=gen_random_uuid();dev uuid:=gen_random_uuid();personal uuid:=gen_random_uuid();tenant uuid:=gen_random_uuid();tu uuid:=gen_random_uuid();mem uuid:=gen_random_uuid();unit uuid:=gen_random_uuid();lease uuid:=gen_random_uuid();due uuid:=gen_random_uuid();pay uuid:=gen_random_uuid();inp jsonb;r jsonb;
+begin
+ insert into auth.users values(au),(tu);
+ insert into public.ly_auth_orgs(id,name) values(o,'Property owner'),(personal,'Personal tenant');
+ insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code,password_change_required,discovery_completed,tour_completed,accepted_legal_documents) values(a,au,'LY-N4OWNER','n4-owner@example.invalid',o,'Owner','owner',false,true,true,array['terms:2026-11-v1','privacy:2026-11-v1']),(tenant,tu,'LY-N4TENANT','n4-tenant@example.invalid',personal,'Tenant','tenant',false,true,true,array['terms:2026-11-v1','privacy:2026-11-v1']);
+ insert into public.ly_auth_personal_tenants values(tenant,personal);
+ insert into public.ly_auth_sites(id,org_id,name) values(s,o,'Property site');
+ insert into public.ly_auth_devices(id,account_id,installation_id,session_id,refresh_hash) values(dev,a,gen_random_uuid(),gen_random_uuid(),'n4-fixture');
+ insert into public.ly_auth_tenant_memberships(id,tenant_id,landlord_org_id,site_id,created_by,state) values(mem,tenant,o,s,a,'active');
+ insert into public.ly_bill_subscription(org_id,room_count,paid_rooms,valid_until) values(o,0,0,now()+interval '1 day');
+ inp:=jsonb_build_object('event_id',unit,'site_id',s,'label','Studio A');r:=public.ly_property_workspace(a,o,dev,'create_unit',inp);
+ if r->>'ok' is distinct from 'true' then raise exception 'unit %',r;end if;
+ if public.ly_property_workspace(a,o,dev,'create_unit',inp) is distinct from r then raise exception 'unit replay';end if;
+ if public.ly_property_workspace(a,o,dev,'create_unit',inp||'{"label":"collision"}')->>'error' is distinct from 'event_conflict' then raise exception 'collision';end if;
+ if (select room_count from public.ly_bill_subscription where org_id=o)<>1 then raise exception 'projection';end if;
+ if public.ly_property_workspace(a,personal,dev,'list','{}') is not null or public.ly_property_workspace(a,o,gen_random_uuid(),'list','{}') is not null then raise exception 'scope';end if;
+ inp:=jsonb_build_object('event_id',lease,'unit_id',unit,'membership_id',mem,'starts_on','2026-12-01','ends_on','2027-11-30','monthly_rent',50000);
+ if public.ly_property_workspace(a,o,dev,'create_lease',inp)->>'ok' is distinct from 'true' then raise exception 'lease';end if;
+ if public.ly_property_workspace(a,o,dev,'create_lease',inp||jsonb_build_object('event_id',gen_random_uuid()))->>'error' is distinct from 'lease_overlap' then raise exception 'overlap';end if;
+ inp:=jsonb_build_object('event_id',due,'lease_id',lease,'due_on','2026-12-05','amount',1);
+ if public.ly_property_workspace(a,o,dev,'create_due',inp)->>'ok' is distinct from 'true' then raise exception 'due';end if;
+ if (select amount from public.ly_property_due where id=due)<>50000 then raise exception 'client amount accepted';end if;
+ if public.ly_property_workspace(a,o,dev,'create_due',inp||jsonb_build_object('event_id',gen_random_uuid(),'due_on','2026-12-20'))->>'error' is distinct from 'monthly_due_exists' then raise exception 'duplicate month';end if;
+ inp:=jsonb_build_object('event_id',pay,'due_id',due,'amount',20000,'channel','cash','reference','TEST-01');
+ r:=public.ly_property_workspace(a,o,dev,'confirm_payment',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'confirm_payment',inp) is distinct from r then raise exception 'payment/replay';end if;
+ if public.ly_property_workspace(a,o,dev,'confirm_payment',inp||jsonb_build_object('event_id',gen_random_uuid(),'amount',30001,'reference','TEST-02'))->>'error' is distinct from 'overpayment' then raise exception 'overpayment';end if;
+ r:=public.ly_property_workspace(a,o,dev,'list','{}');if r#>>'{data,dues,0,balance}' is distinct from '30000' then raise exception 'balance %',r;end if;
+ if has_table_privilege('authenticated','public.ly_property_payment','SELECT') or has_function_privilege('anon','public.ly_property_workspace(uuid,uuid,uuid,text,jsonb)','EXECUTE') then raise exception 'direct acl';end if;
+ update public.ly_auth_devices set revoked=true where id=dev;if public.ly_property_workspace(a,o,dev,'list','{}') is not null then raise exception 'revocation';end if;
+ update public.ly_auth_devices set revoked=false where id=dev;update public.ly_bill_subscription set valid_until=null where org_id=o;
+ if public.ly_property_workspace(a,o,dev,'list','{}') is not null then raise exception 'subscription';end if;
+end$ly$;
+rollback;
+select 'LOYABLE_N4_PROPERTY_LEDGER_PASS' as proof;

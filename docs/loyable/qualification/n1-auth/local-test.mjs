@@ -153,8 +153,15 @@ console.log("LOYABLE_REAL_LOCAL_ONBOARDING_PASS: versioned legal gate, discovery
 console.log("LOYABLE_REAL_LOCAL_AUTH_PASS: internal alias, foreign app, wrong password, real signed token, device rotation, replay denial, recovery indistinguishable, private tables and logout");
 
 if(process.env.LOYABLE_REAL_BROWSER==="1"){
+const n4org=crypto.randomUUID(),n4id=crypto.randomUUID(),n4site=crypto.randomUUID(),n4login="LY-N4BROWSER",n4pass="Fixture-N4!"+crypto.randomUUID(),n4alias="ly-"+n4id+"@example.invalid";
+const n4user=await call("/auth/v1/admin/users",{email:n4alias,password:n4pass,email_confirm:true});
+await call("/rest/v1/ly_auth_orgs",{id:n4org,name:"N4 property fixture"});
+await call("/rest/v1/ly_auth_accounts",{id:n4id,auth_user_id:n4user.id,login_id:n4login,auth_alias:n4alias,org_id:n4org,display_name:"N4 owner",role_code:"owner",password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]});
+await call("/rest/v1/ly_auth_sites",{id:n4site,org_id:n4org,name:"N4 site"});
+await call("/rest/v1/ly_bill_subscription",{org_id:n4org,room_count:0,paid_rooms:0,valid_until:new Date(Date.now()+3600000).toISOString()});
+const n4membership=crypto.randomUUID();await call("/rest/v1/ly_auth_tenant_memberships",{id:n4membership,tenant_id:personal.account.member_id,landlord_org_id:n4org,site_id:n4site,created_by:n4id,state:"active"});
  const {launchRealBrowserJourney}=await import("./real-browser.mjs");
- await launchRealBrowserJourney({handler:h,anonKey:anon,identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString(),paid_rooms:3},key,"PATCH")}});
+ await launchRealBrowserJourney({handler:h,anonKey:anon,identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",propertyFixture:{login:n4login,password:n4pass,site:n4site,membership:n4membership},activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString(),paid_rooms:3},key,"PATCH")}});
 }
 
 // N2 authenticated matching of synthetic carrier messages, on a disposable stack.

@@ -5,7 +5,7 @@ import {readFile} from "node:fs/promises";
 import {resolve,extname,sep} from "node:path";
 import {chromium} from "playwright";
 import {handleBrowserSession} from "../../../../apps/web/loyable/src/session-bridge.mjs";
-export async function launchRealBrowserJourney({handler,anonKey,identifier,password,ownerIdentifier,ownerPassword,activateTenantFixture}){
+export async function launchRealBrowserJourney({handler,anonKey,identifier,password,ownerIdentifier,ownerPassword,activateTenantFixture,propertyFixture}){
  const root=resolve("apps/web/loyable/dist");
  const mime={".js":"text/javascript",".css":"text/css",".html":"text/html; charset=utf-8",".jpg":"image/jpeg",".webmanifest":"application/manifest+json",".png":"image/png"};
  const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),cert:await readFile(process.env.LOYABLE_TEST_TLS_CERT)},async(req,res)=>{
@@ -142,6 +142,29 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   console.log("LOYABLE_QR_LIFECYCLE_AND_DECLINE_PASS: reinvite, decline, clipboard, cancel rotation, rotate, revoke");
   console.log("LOYABLE_TENANT_UNIVERSAL_BROWSER_PASS: public QR, personal sign-in, acceptance and ended relation preserve account");
   await page.getByRole("button",{name:"Se déconnecter"}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
+  if(propertyFixture){
+   const pc=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block",viewport:{width:390,height:844}});
+   const p=await pc.newPage();await p.goto("https://127.0.0.1:4443/");
+   await p.getByLabel("Identifiant LOYABLE").fill(propertyFixture.login);await p.getByLabel("Mot de passe",{exact:true}).fill(propertyFixture.password);
+   await p.getByRole("checkbox").check();await p.getByRole("button",{name:"Se connecter",exact:true}).click();
+   const w=p.getByRole("region",{name:"Gestion immobilière"});await w.getByRole("button",{name:"Actualiser le patrimoine"}).click();
+   await w.getByLabel("Site du logement").selectOption(propertyFixture.site);
+   await w.getByLabel("Nom du logement").fill("Studio E2E");await w.getByRole("button",{name:"Ajouter le logement"}).click();
+   await w.getByText("Studio E2E",{exact:true}).first().waitFor();
+   await w.getByRole("button",{name:"Baux",exact:true}).click();
+   await w.getByLabel("Logement du bail").selectOption({label:"Studio E2E"});
+   await w.getByLabel("Locataire du bail").selectOption(propertyFixture.membership);
+   await w.getByLabel("Début du bail").fill("2026-12-01");await w.getByLabel("Fin du bail").fill("2027-11-30");await w.getByLabel("Loyer mensuel").fill("50000");
+   await w.getByRole("button",{name:"Créer le bail"}).click();await w.getByText("Bail enregistré",{exact:true}).waitFor();
+   await w.getByRole("button",{name:"Loyers",exact:true}).click();await w.getByLabel("Bail de l’échéance").selectOption({index:1});await w.getByLabel("Date d’échéance").fill("2026-12-05");
+   await w.getByRole("button",{name:"Créer l’échéance"}).click();await w.getByText("Échéance enregistrée",{exact:true}).waitFor();
+   await w.getByRole("button",{name:"Encaissements",exact:true}).click();await w.getByLabel("Échéance à régler").selectOption({index:1});await w.getByLabel("Montant reçu").fill("20000");await w.getByLabel("Référence d’encaissement").fill("BROWSER-RENT-01");
+   await w.getByRole("checkbox",{name:"Je confirme avoir reçu le paiement"}).check();await w.getByRole("button",{name:"Confirmer l’encaissement"}).click();
+   await w.getByText("Encaissement confirmé",{exact:true}).waitFor();await w.getByRole("button",{name:"Loyers",exact:true}).click();await w.getByText(/Solde : 30000 FCFA/).waitFor();
+   await p.reload();await w.getByRole("button",{name:"Actualiser le patrimoine"}).click();await w.getByRole("button",{name:"Loyers",exact:true}).click();await w.getByText(/Solde : 30000 FCFA/).waitFor();
+   await pc.close();console.log("LOYABLE_N4_BROWSER_PASS: real login, unit, lease, due, partial confirmed cash, balance and reload");
+  }
+
   console.log("LOYABLE_OWNER_ACCOUNTS_BROWSER_PASS: authorized site selection, provisioning, one-time credential display and recovery list");
   console.log("LOYABLE_REAL_CHROMIUM_PASS: HTTPS cookie bridge, GoTrue login, temporary password, separate consent, discovery, role, restore, logout");
  }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
