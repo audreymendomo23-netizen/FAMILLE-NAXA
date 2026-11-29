@@ -36,7 +36,7 @@ class B2NativeLiveTest {
    compose.onNodeWithText("Actualiser",substring=false).performScrollTo().performClick()
    compose.waitUntil(45000){compose.onAllNodes(hasTestTag("finance-row-declarations-"+id) and hasText("confirmed",substring=true)).fetchSemanticsNodes().isNotEmpty()}
    val receipt=api.call("b2_receipt",JSONObject().put("group_id",group).put("id",id),member) as JSONObject
-   assertEquals("confirmed",receipt.getString("state"));assertEquals(200L,receipt.getLong("amount_xaf"));assertFalse(receipt.getBoolean("custody"))
+   assertEquals("confirmed",receipt.getString("state"));assertEquals(200L,receipt.getLong("amount_xaf"));assertFalse(receipt.getBoolean("custody"));assertEquals("XAF",receipt.getString("currency"));assertTrue(receipt.getString("due").matches(Regex("\\d{4}-\\d{2}-\\d{2}")));assertTrue(cotizReceiptLines(receipt).any{it=="currency : XAF"});assertTrue(cotizReceiptLines(receipt).any{it=="due : "+receipt.getString("due")})
   }finally{for(token in listOf(member,manager,controller))api.call("logout",token=token)}
   compose.onNodeWithText("Se déconnecter",substring=false).performScrollTo().performClick();visible("Connexion")
  }
