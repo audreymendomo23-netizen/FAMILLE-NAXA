@@ -1395,3 +1395,21 @@ Restent rouges/non construits ou incomplets : CAP-21 commission autorisée (conv
 Rapport CSV UTF-8 par propriétaire explicitement sélectionné, pour tout son périmètre (pas d'export trompeur si site/immeuble filtré) et mois choisi. Lignes par bien, immeuble et propriétaire, attendus, loyers affectés, charges, remboursements d'avance, recouvrements, trésorerie hors cautions, revenu net avant commission, jours occupés/vacants et ligne de total. Export local authentifié Web et Android (sélecteur système), libellés FR/EN/ff-CM, nom de fichier distinct, protection des cellules textuelles contre injection de formules. Aucune diffusion automatique ni lien public. Commission non calculée : convention non validée. Ratio d'objectif nul affiché non applicable (pas de faux 100%).
 
 Couleurs : rapport mensuel exportable 🔴→🟡 construit non qualifié ; les 6 autres nouveaux sous-points du §115 restent 🟡, historique des fiches 🟡 enrichi. Total passe : 7 sous-exigences rouges devenues jaunes, 1 jaune enrichie, 0 promotion verte sans preuve. Recettes précédentes 3/3 vertes sur leurs révisions, nouvelles recettes 0, aucune assertion modifiée, aucun workflow déclenché, aucun déploiement. Reste rouge CAP-21 convention de commission ; CAP-20 lien temporaire et référentiel approuvé ; partage externe et transport CAP-12/15/16, arbitrages CAP-22. Registre des 16 jaunes §114 maintenu, sans double comptage de l'historique enrichi.
+
+
+## 117. Reprise développement métier N4 — quartiers, relances graduées, rappels de renouvellement
+Dernière campagne existante sur le code avant cette passe : Web 46273952184 tentative 2 SUCCESS, SQL 46275146329 tentative 2 SUCCESS, Android 46273952179 tentative 2 SUCCESS (4 parcours connectés, aucun skip, marqueur LOYABLE_NATIVE_REAL_JOURNEYS_PASS). Preuves du 29 novembre : 3/3 vertes, révisions 60a5d16a et 2e620d13 dont seuls les commentaires CI diffèrent ; aucun nouveau test. Ces preuves ne qualifient pas les nouveaux changements ci-dessous.
+
+| CAP | Sous-exigence | Avant | Après construction |
+|---|---|---|---|
+| 10 | Quartier dans la fiche, versionné avec historique | 🔴 | 🟡 |
+| 10 | Filtrage des logements par quartier ou non renseigné | 🔴 | 🟡 |
+| 16 | Choix et persistance du ton, langue du message, contenu gradué FR/EN/ff-CM | 🟡 | 🟡 enrichi |
+| 16 | Préparation d'un partage externe uniquement après approbation et contrôle actuel du solde et du rattachement | 🔴 | 🟡 |
+| 16 | Copie du message approuvé et ouverture WhatsApp manuelle sans faux statut de livraison | 🔴 | 🟡 |
+| 13/22 | Date de rappel de renouvellement configurée par le bailleur, versions conservées | 🔴 | 🟡 |
+| 22 | Rappels dans calendrier jour/mois et liste des rappels à traiter, exclusion baux clos/renouvelés | 🔴 | 🟡 |
+
+Aucune livraison WhatsApp automatisée ou confirmée ; partage volontaire par bailleur, niveau 3 reste un projet à vérifier, aucun acte juridique automatique. Le partage manuel n'établit pas une preuve de transport. Rappel visible dans l'application, pas de notification système planifiée à ce stade ; aucune reconduction automatique. Quartier déclaratif, aucun géocodage/N5. Les anciennes valeurs restent compatibles (champs facultatifs, défauts). Aucun test ni assertion ajouté/modifié, aucune qualification déclenchée, aucune extension, aucun déploiement ni frais.
+
+Registre N4 : verts locaux historiques des §110–116 conservés (preuves datées) ; 16 sous-points jaunes §114 et 7 nouveaux jaunes §115–116 maintenus sans promotion, 6 nouveaux rouges→jaunes ici et 1 jaune enrichi ; aucune preuve dédiée à ces nouveaux points. Restent rouges/incomplets : CAP-12 partage externe privé/révocation réelle et politique de rétention ; CAP-13 automatisation récurrente ; CAP-15/18 preuve de partage physique ; CAP-16 transport externe réel et notification planifiée ; CAP-20 export privé temporaire et référentiel SYSCOHADA/TVA approuvé ; CAP-21 commission avec convention validée ; CAP-22 révision loyer et fin anticipée selon arbitrage, notification effective des rappels. R08 et registre historique 32/44 inchangés. Les états des lieux restent exclus de N4 selon CAP-18. Gel des recettes jusqu'à nouvel ordre.
