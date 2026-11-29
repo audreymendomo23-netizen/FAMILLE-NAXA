@@ -1320,3 +1320,18 @@ b9bafac6a7c456b90b2f8b52fe56ce062ab19cd7 : 4/9 SUCCESS, 0 FAILURE, 5 en cours/at
 - LOYABLE N3 — isolated sync receipts: [46267106808](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106808) completed/success
 
 27 workflows déclenchés cette passe (trois commits code dont deux correctifs). Registre historique maintenu à 32/44 verts, 2 jaunes, 10 rouges ; R08 N4 non clos. Reprise impérative : vérifier d'abord le dernier candidat, auditer toute nouvelle erreur et relancer sans retirer d'assertion ; CAP-12/17, CAP-22 natif, puis CAP-19/20/21 et autres écarts recensés. Aucun déploiement, aucune dépense, aucune modification d'autre application.
+
+
+## 111. Preuve du correctif SQL et rattachement des échecs secondaires
+Candidat b9bafac6 : SQL N4 46267106773 SUCCESS, job 141359410071, marqueur LOYABLE_N4_PROPERTY_LEDGER_PASS à 13:22:44 UTC. Les assertions CAP-12 suspension et CAP-17 pièces, ainsi que les recettes historiques, ont été exécutées. CAP-12 et CAP-17 sous-scénarios SQL verts, qualification Web/Android du candidat distincte. Échecs secondaires 46266873914 (job 141358711396), 46266873968 (job 141358711779) et 46266956443 (job 141358952105) : même erreur SQL avant démarrage des parcours, corrigée et preuve SQL observée ; 46266873935 job 141358711723 : Maven 429 ZXing, sans régression métier démontrée. Les nouveaux workflows constituent les replays de ces causes ; aucun test supprimé.
+Dernier candidat : 5/9 SUCCESS, 0 FAILURE, 4 en cours/attente.
+- LOYABLE N1 — local Supabase Auth: [46267106841](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106841) in_progress/en cours
+- LOYABLE N0 — isolated qualification: [46267106878](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106878) completed/success
+- LOYABLE N1 — real native operator and tenant journeys: [46267106801](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106801) in_progress/en cours
+- LOYABLE N1 — Android device qualification: [46267106764](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106764) in_progress/en cours
+- LOYABLE N1 — isolated foundation: [46267106819](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106819) in_progress/en cours
+- LOYABLE N2 — PostgreSQL commercial qualification: [46267106760](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106760) completed/success
+- LOYABLE N4 — real property rent ledger: [46267106773](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106773) completed/success
+- LOYABLE N3 — isolated sync receipts: [46267106808](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106808) completed/success
+- LOYABLE — exact marketing sticker qualification: [46267106778](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106778) completed/success
+Maintien des couleurs du §110, en précisant le vert SQL des nouveaux sous-scénarios CAP-12/17. Ne pas promouvoir R08 avant qualification intégrale et couverture des écarts restants.
