@@ -1,0 +1,32 @@
+name: LOYABLE N3 — isolated sync receipts
+on:
+  push:
+    branches: [work/loyable-capitalisation-20261129]
+    paths:
+      - 'docs/loyable/qualification/bulk-n0-n2.md'
+      - 'docs/loyable/qualification/n3/**'
+      - '.github/workflows/loyable-n3.yml'
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_n3
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_n3"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Real transaction receipts and scope
+        run: |
+          set -euo pipefail
+          { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n3/test.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n3 -v ON_ERROR_STOP=1

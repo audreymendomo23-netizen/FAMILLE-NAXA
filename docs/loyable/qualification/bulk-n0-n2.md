@@ -16,3 +16,6 @@ N0 : compatibilité du schéma hébergé et isolation réelle entre applications
 
 ## Extension fonctionnelle prioritaire
 Chromium réel : presse-papier parrainage et bailleur, accusé de lecture H−72, choix Orange Money, déclaration invalide bloquée, invitation locataire existant et refus, annulation rotation QR, rotation et révocation. Android connecté : consultation, préparation, déclaration incomplète refusée, déclaration en attente, QR de parrainage, lecture rappel. Les sept workflows sont relancés par ce registre. Les preuves physiques/hébergées restent séparées.
+
+## N3 simultané
+Le bulk déclenche aussi la qualification N3 isolée (rejeu des accusés de lecture H−72, collision, accès et révocation, refus des écritures directes). Le périmètre est CAP-07/39 ; notifications distantes et briefings complets restent N6 selon §33 du cahier.

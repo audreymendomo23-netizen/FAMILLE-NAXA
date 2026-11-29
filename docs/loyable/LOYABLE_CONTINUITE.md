@@ -848,3 +848,7 @@ Le propriétaire demande l'exécution de toutes les recettes disponibles en para
 
 ## 38. Priorité aux interactions fonctionnelles
 Sur ff806131 : 7/7 workflows SUCCESS, dont sticker 46240011781, N1 natif 46240011746 et Auth 46240011737. Extension des parcours Chromium/Android réels (voir registre bulk) ; correction des changements de canal/cadence et saisies en vol, revalidation serveur avant copie du QR bailleur. Tests supplémentaires lancés sans présumer de leur succès. Les fonctions non construites, les validations opérateurs/FCM et l'hébergement restent des écarts documentés.
+
+
+## 39. Ouverture N3 simultanée — CAP-07/39
+Cahier §14.1 et séquencement CAP : file locale, reçu serveur, déterminisme, séparation app/org/membre/appareil, conflits financiers sans écrasement. Donneurs inspectés : ZIPPLE apps/web/zipple/src/outbox.ts (scope, ordre, accusé), NS apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/OfflineQueue.kt (Room initial, insuffisant sans scope). Première tranche réelle : registre SQL privé de reçus idempotents pour l'action existante lecture rappel H−72, identité et appareil vérifiés par N1, résultat stable, collision refusée, accès direct interdit. Correction indépendante N1/N2 : action revue parrainage manquante dans allowlists Web et projection minimale de réponse. Recettes négatives et bulk N0–N3 lancés. Les files clientes, brouillons locataires, Storage privé, conflits métier et synchronisation complète restent à raccorder ; aucune preuve hébergée. N6 reste le lot notifications globales.

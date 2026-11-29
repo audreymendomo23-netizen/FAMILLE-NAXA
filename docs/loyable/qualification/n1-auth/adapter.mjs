@@ -80,6 +80,12 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      return reply(200,{login_id:login,temporary_password:password,require_password_change:true});
     }catch{await call("/auth/v1/admin/users/"+enc(user.id),{method:"DELETE"}).catch(()=>{});deny()}
    }
+   if(action==="sync_reminder_read"){
+    const {a,d}=await verified(bearer,installation);
+    if(!uuid.test(body.event_id??"")||typeof body.deadline!=="string"||!Number.isFinite(Date.parse(body.deadline)))deny();
+    const receipt=await rpc("ly_sync_reminder_read",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_event:body.event_id,p_deadline:new Date(body.deadline).toISOString()});
+    if(!receipt||receipt.event_id!==body.event_id)deny();return reply(200,receipt);
+   }
    if(action==="billing_capture_credit"){
     const {a,d}=await verified(bearer,installation);
     if(a.role_code!=="support"||a.password_change_required||body.capture_source!=="sms_receiver"||!["mtn_momo","orange_money"].includes(body.channel)||typeof body.captured_at!=="string")deny();
