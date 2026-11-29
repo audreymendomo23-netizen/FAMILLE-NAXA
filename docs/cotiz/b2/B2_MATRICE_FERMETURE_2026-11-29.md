@@ -17,7 +17,7 @@ Référence normative CDC V2.1 §§6,7,9,10,11,12,24,33.4,33.5 et 33.9. Ce regis
 | B2-10.05 | Cotisations anticipées, spéciales, exceptionnelles, solidarité, régularisation/restitution | JAUNE | W38 E17 : spéciale/exceptionnelle/solidarité avant gel, obligations distinctes sans nouveau tour ; anticipée/régularisation/restitution et comptes dédiés incomplets |
 | B2-10.06 | Relances échéances | JAUNE | W38 E18 : relances internes calculées, lecture privée et dédupliquée, retrait après confirmation ; scheduler autonome/push et livraison hors app absents ; UI E21 en cours |
 | B2-10.07 | Paiement groupé : total/allocation atomique, reste et rejeu | VERT | W32 B2_11 |
-| B2-10.08 | Saisie groupée ergonomique Web/Android et offline FIN-05 | JAUNE | 0d08ca0 : allocation ergonomique Web/Android ; E21 Chromium UI lancé sur beff209, Android et offline restent à qualifier |
+| B2-10.08 | Saisie groupée ergonomique Web/Android et offline FIN-05 | JAUNE | 0d08ca0 : allocation ergonomique Web/Android ; W41c E21 Chromium UI SUCCESS sur fc3711a ; Android et offline restent à qualifier |
 | B2-11.01 | Déclaration cash/MM/banque sans transfert | VERT | W32 B2_02/10/11, méthode déclarée |
 | B2-11.02 | Note de preuve distincte, confirmation humaine et refus auto-confirmation | VERT | W32 B2_02 |
 | B2-11.03 | Contestation/rejet, expiration et résolution complète | JAUNE | transitions partielles, variantes et FIN-04 à rejouer |
@@ -49,8 +49,8 @@ Référence normative CDC V2.1 §§6,7,9,10,11,12,24,33.4,33.5 et 33.9. Ce regis
 | B2-21.01 | Clôture cycle complète positive, gel et double validation | VERT | W32 B2_10 |
 | B2-21.02 | Rapport immuable, archive et accès restreint | VERT | W32 B2_10 et R37 |
 | B2-21.03 | Agrégats attendu/déclaré/confirmé/rapproché | VERT | W32 B2_10 (rapport) |
-| B2-21.04 | Caisse, responsable, inventaires, soldes par caisse, journal de périodes | JAUNE | W36 E14/E15 : caisse, inventaire, solde, résolution et journal jour prouvés ; E19 responsable délégué lancé |
-| B2-21.05 | Clôtures jour/semaine/mois et clôture conditionnelle | JAUNE | W36 E14 clôture jour et gel prouvés ; E20 semaine/mois lancé, clôture conditionnelle absente |
+| B2-21.04 | Caisse, responsable, inventaires, soldes par caisse, journal de périodes | JAUNE | W36 E14/E15 : caisse, inventaire, solde, résolution et journal jour prouvés ; W41c E19 responsable délégué SUCCESS ; inventaire et droits exhaustifs à qualifier |
+| B2-21.05 | Clôtures jour/semaine/mois et clôture conditionnelle | JAUNE | W36 E14 clôture jour et gel prouvés ; W41c E20 semaine/mois SUCCESS sur fixtures historiques, clôture conditionnelle absente |
 | B2-21.06 | PDF clôture UI, rapports Android et litiges/votes/solidarité exhaustifs | JAUNE | ce86f48 : rapports de clôture cycle/caisse Android et caisse Web raccordés, test PDF additionnel lancé ; export UI et litiges/votes/solidarité exhaustifs ouverts |
 | B2-22.01 | Dossier objectif, échéancier, règlement vérifié | VERT | W32 B2_04/07 (mécanisme documentaire partagé) |
 | B2-22.02 | Catégorie, progression calculée | VERT | W33 E13 : catégorie scolaire et progression 200/500 sur règlement confirmé ; variantes exhaustives restent B2-22.03 |
@@ -102,3 +102,7 @@ Contrôle terminal W34 : [46288992425](https://github.com/audreymendomo23-netize
 
 ## 20 — preuves nouvelles
 W36 [46289447156](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46289447156) 3/3, Web 36/36 sur 8b46783. W38 [46290633367](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46290633367) Web 38/38, contrats verts, Android compilation échouée ; correction fc3711a et [rejeu 46290887770](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46290887770) lancé. R42 [46290745132](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46290745132) SUCCESS sur ce86f48. W40 [46290745077](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46290745077) et W41 [46290841302](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46290841302) non terminés. Matrice : 32 V / 20 J / 9 R, 61 critères, 0/12 lots verts. Aucun vert anticipé.
+
+
+## 21 — résultats et candidat suivant
+W41c [46290887770](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46290887770) SHA fc3711a, 3/3 SUCCESS, Web 41/41, E19/E20/E21 positifs, Android SUCCESS. R42 historique confirmé. [5184409](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/518440957b4836797a63fe2bce6b8cf35f4eb294) étend B2-10.04 (date Douala + E22), B2-13.03/B2-21.06 (PDF/date/devise/état + E23), B2-21.03 (agrégat déclaré et E10), B2-23.03 (E07 durée/version/libération) et B2-X.04 (test PDF natif). [cd89a04](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/cd89a04befdc1b7b83062bba032fe964b186c053) étend le rejeu natif et restauration SQL des nouvelles données. Runs [W43 46291954703](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46291954703), [N 46292005829](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46292005829), [R 46292005827](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46292005827) non terminaux à la rédaction. Aucun nouveau vert strict anticipé : 32 V /20 J /9 R (dont 3 explicitement bloqués) sur 61 ; 0/12 lots verts. Ne pas fusionner la preuve du verrou Draw avec celle du moteur, ni SQL avec Auth/Storage. Aucun B3 ni production.
