@@ -1263,3 +1263,60 @@ Run 46265969081 job 141355894876 FAILURE : 3/4 parcours réussis ; propertyRealO
 
 ## 109. Audit des deux autres échecs et correction de schéma
 179b1499/46265726761 job 141355141651 FAILURE : Maven HTTP 429 avant exécution des parcours (ASM, JDOM, commons-codec, autres dépendances). Aucune preuve de régression métier, aucun changement de version, replay sur nouveau candidat. 1c577fa7/46266873971 job 141358711470 FAILURE : erreur syntaxe CREATE TABLE expense_proof, chaîne regex avec expansion JavaScript du suffixe, duplication du schéma confirmée (deux déclarations bulk). Correction par découpage positionnel et validation longueur/hex SHA256 sans expansion de remplacement, une seule fonction bulk et un seul COMMIT, toutes les nouvelles branches d'opérations préservées. Ne pas attribuer à PostgreSQL ou aux règles métier le défaut de génération. Recette SQL et campagnes relancées, statut jaune jusqu'à réussite. Le candidat intermédiaire 00434965 contient aussi ce défaut SQL ; ne pas le traiter comme référence de livraison.
+
+
+## 110. Registre N4 actualisé — vert/jaune/rouge et preuves de reprise
+Ce sous-registre détaille les CAP-10 à CAP-22, sans modifier artificiellement le dénominateur historique 44. Vert = sous-scénario local qualifié, jaune = construction partielle ou qualification incomplète, rouge = non couvert ou arbitrage/dépendance bloquants. Les 13 CAP complets ne sont pas encore certifiés de bout en bout. Ne pas confondre les preuves historiques et le dernier candidat.
+
+| CAP | Vert local prouvé | Jaune à qualifier/compléter | Rouge/non couvert |
+|---|---|---|---|
+| 10 | Patrimoine, logements, renommage, périmètre site | Edition avancée | Bâtiments/photos |
+| 11 | Coordonnées locataire, recherche, historique (Chromium 46265969066) | Fiche complète, conservation | Politique de purge à valider |
+| 12 | Contrat privé déposé, lecture, révocation (46265969066) | Lecture en suspension corrigée, replay; rétention | Hébergement réel et partage externe non prouvés |
+| 13 | Échéancier, avances, affectation, remboursement (d191f97b 9/9), reçus Web (46265969066) | Automatisation récurrente et qualification native nouveaux reçus | — |
+| 14 | Déclaration, preuve privée, validation humaine (46265969066) | Sélecteur Android physique, hébergement | — |
+| 15 | Reçu/quittance/archives et export PNG/PDF locaux ; nouveaux reçus Web | Rendu natif complet et partage physique | — |
+| 16 | Relance interne, journal, lecture | Livraison réelle externe non qualifiée | Transport externe opérationnel |
+| 17 | Devis/dépense, refacturation et solde (46265969066) | Pièces de dépense CAP-17 et replay de correction SQL | Hébergement privé réel |
+| 18 | Reçu de caution confirmé, QR et exports Web, archive native historique V32 | Nouveaux types et transfert externe | — |
+| 19 | Rapports par site et période (46265969066) | Agrégats détaillés, rapprochement | Objectifs et rentabilité complète |
+| 20 | Journal et export CSV local, mouvements avances/charges (46265969066) | Rapprochement complet | Plan réglementaire/fiscal validé |
+| 21 | — | — | Multi-propriétaires et commission autorisée |
+| 22 | Calendrier, demandes et décisions Web/SQL (46265969066/46265969255) | Garde natif corrigé, replay ; UI locataire native | Règles effectives de révision/résiliation à arbitrer |
+
+Preuves lues dans logs 141355141339 et 141355894836 : LOYABLE_N4_DEPOSIT_RECEIPT_WEB_PASS, FINANCE_RECEIPTS_E2E_PASS, ADVANCE_REFUND_E2E_PASS, LEASE_CALENDAR_E2E_PASS, CONTRACT_E2E_PASS, DECLARATION_PROOF_E2E_PASS, REBILL_FULL_SETTLEMENT_E2E_PASS, ACCOUNTING_E2E_PASS ; LEASE_REQUEST_E2E_PASS sur le second. Le reçu de versement de caution reste validé et inchangé. Anciennes deux campagnes 16/18 SUCCESS, deux échecs audités aux §108/109, aucun succès natif nouveau déduit de Chromium.
+
+1c577fa72f8c44f46ea36f42355af0c3de0b0a85 : 4/9 SUCCESS, 4 FAILURE, 1 en cours/attente au relevé.
+- LOYABLE N3 — isolated sync receipts: [46266873926](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266873926) completed/success
+- LOYABLE N2 — PostgreSQL commercial qualification: [46266873938](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266873938) completed/success
+- LOYABLE N4 — real property rent ledger: [46266873971](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266873971) completed/failure
+- LOYABLE — exact marketing sticker qualification: [46266873894](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266873894) completed/success
+- LOYABLE N1 — Android device qualification: [46266873944](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266873944) in_progress/en cours
+- LOYABLE N0 — isolated qualification: [46266873885](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266873885) completed/success
+- LOYABLE N1 — isolated foundation: [46266873935](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266873935) completed/failure
+- LOYABLE N1 — real native operator and tenant journeys: [46266873968](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266873968) completed/failure
+- LOYABLE N1 — local Supabase Auth: [46266873914](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266873914) completed/failure
+
+00434965ebadf3967263c16d1eca727d90da053b : 5/9 SUCCESS, 1 FAILURE, 3 en cours/attente au relevé.
+- LOYABLE N1 — real native operator and tenant journeys: [46266956715](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266956715) in_progress/en cours
+- LOYABLE N1 — local Supabase Auth: [46266956461](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266956461) in_progress/en cours
+- LOYABLE N1 — Android device qualification: [46266956446](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266956446) in_progress/en cours
+- LOYABLE N3 — isolated sync receipts: [46266956512](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266956512) completed/success
+- LOYABLE N4 — real property rent ledger: [46266956443](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266956443) completed/failure
+- LOYABLE N0 — isolated qualification: [46266956498](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266956498) completed/success
+- LOYABLE N2 — PostgreSQL commercial qualification: [46266956452](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266956452) completed/success
+- LOYABLE N1 — isolated foundation: [46266956464](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266956464) completed/success
+- LOYABLE — exact marketing sticker qualification: [46266956459](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46266956459) completed/success
+
+b9bafac6a7c456b90b2f8b52fe56ce062ab19cd7 : 4/9 SUCCESS, 0 FAILURE, 5 en cours/attente au relevé.
+- LOYABLE N1 — local Supabase Auth: [46267106841](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106841) in_progress/en cours
+- LOYABLE N0 — isolated qualification: [46267106878](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106878) completed/success
+- LOYABLE N1 — real native operator and tenant journeys: [46267106801](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106801) in_progress/en cours
+- LOYABLE N1 — Android device qualification: [46267106764](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106764) in_progress/en cours
+- LOYABLE N1 — isolated foundation: [46267106819](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106819) in_progress/en cours
+- LOYABLE — exact marketing sticker qualification: [46267106778](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106778) in_progress/en cours
+- LOYABLE N2 — PostgreSQL commercial qualification: [46267106760](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106760) completed/success
+- LOYABLE N4 — real property rent ledger: [46267106773](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106773) completed/success
+- LOYABLE N3 — isolated sync receipts: [46267106808](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46267106808) completed/success
+
+27 workflows déclenchés cette passe (trois commits code dont deux correctifs). Registre historique maintenu à 32/44 verts, 2 jaunes, 10 rouges ; R08 N4 non clos. Reprise impérative : vérifier d'abord le dernier candidat, auditer toute nouvelle erreur et relancer sans retirer d'assertion ; CAP-12/17, CAP-22 natif, puis CAP-19/20/21 et autres écarts recensés. Aucun déploiement, aucune dépense, aucune modification d'autre application.
