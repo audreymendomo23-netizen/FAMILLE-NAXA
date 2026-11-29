@@ -16,8 +16,8 @@
 | V01 | N0 inventaire, archives, policy, SLA local | 🟢 | [46241241378](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241378) |
 | V02 | N0 RLS et ACL PostgreSQL isolés | 🟢 | même run, backend-isolation.sql |
 | V03 | N1 fondation Web/PWA, build Android, UI auth simulée | 🟢 | [46241241447](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241447) |
-| V04 | N1 auth réelle locale, récupération, CGU, rôles, révocation, MFA | 🟢 historique | ff806131 [46240011737](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46240011737) ; extension Chromium à requalifier Y01 |
-| V05 | N1 PIN/biométrie politique et instrumentation Android | 🟢 historique | ff806131 [46240011768](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46240011768) ; matériel physique non testé |
+| V04 | N1 auth réelle locale, récupération, CGU, rôles, révocation, MFA | 🟢 local | f21e78ae [46241241317](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241317) |
+| V05 | N1 PIN/biométrie politique et instrumentation Android | 🟢 local | f21e78ae [46241241340](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241340) ; matériel physique non testé |
 | V06 | N1 opérateur natif, locataire universel et rattachement | 🟢 historique | ff806131 [46240011746](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46240011746) |
 | V07 | N1 sticker, logos exacts, QR, export PNG/PDF | 🟢 | [46241241324](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241324) ; impression physique distincte |
 | V08 | N2 tarifs, devis, droits, suspension et renouvellement SQL | 🟢 | [46241241363](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241363) |
@@ -27,10 +27,10 @@
 | V12 | N3 registre transactionnel privé des reçus | 🟢 | [46241241320](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241320) |
 | V13 | N3 idempotence, rejeu stable et collision | 🟢 | même run, action sync_reminder_read seulement |
 | V14 | N3 scope org/membre/appareil, révocation, refus ACL | 🟢 | même run ; scope serveur de cette action |
-| Y01 | N1/N2 Chromium étendu, Orange, QR et refus locataire | 🟡 | run 46241241317 en cours au relevé ; échecs 46240782299 et 46241097279 sur fixture devis Orange, correctif f21e78ae |
-| Y02 | N1 Android instrumentation et parcours facturation supplémentaires | 🟡 | runs 46241241340/46241241352 en cours au relevé |
+| V15 (ex-Y01) | N1/N2 Chromium étendu, Orange, QR et refus locataire | 🟢 local | [46241241317](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241317), marqueurs LOYABLE_BILLING_ACTIONS_PASS et LOYABLE_QR_LIFECYCLE_AND_DECLINE_PASS ; ancien échec corrigé |
+| Y02 | N1 Android parcours facturation supplémentaire | 🟡 | 46241241340 SUCCESS ; 46241241352 encore en cours au relevé |
 | Y03 | N2 revue centrale parrainage Web | 🟡 | passerelle corrigée b086062a, test unitaire projection ; parcours navigateur support à ajouter |
-| Y04 | N3 file Web IndexedDB, reprise hors connexion, reçu réel | 🟡 | f21e78ae ; parcours Chromium 46241241317 en cours |
+| V16 (ex-Y04) | N3 file Web IndexedDB, reprise hors connexion, reçu réel | 🟢 local | [46241241317](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46241241317), LOYABLE_N3_OFFLINE_READ_PASS observé : pas de faux Lu, retry, reçu |
 | Y05 | N3 file Android Room, reprise manuelle, reçu réel | 🟡 | code ajouté dans la présente révision ; instrumentation et parcours connecté à confirmer |
 | R01 | N0/N1 compatibilité backend hébergé, domaine/App Links, appareils physiques | 🔴 non prouvé | prévoir environnement autorisé ; ne pas modifier le socle partagé à l'aveugle |
 | R02 | N2 téléphone bénéficiaire SMS indépendant et enrôlement | 🔴 | réutiliser NS CapturePolicy/SmsReceiver/BeneficiaryApi ; consentement et aucun PIN/OTP |
@@ -44,9 +44,9 @@
 | R10 | N6 notifications globales, support, IA, administration transverse | 🔴 hors composants déjà livrés | CAP-08–09, 34–37 |
 | R11 | N7/N8 qualification globale et livraison autorisée | 🔴 | aucune production annoncée |
 
-**Bilan de référence :** 14 lignes vertes (dont trois historiques explicitement bornées), 5 jaunes, 11 rouges. Ce registre est un regroupement de travaux, pas un pourcentage du cahier complet. Baseline ff806131 : 7/7 SUCCESS. Dernier candidat de référence f21e78ae : 5/8 SUCCESS et 3 en cours au relevé. Échec sticker b086062a (46241097406) : téléchargement Ubuntu zbar indisponible, puis SUCCESS f21e78ae, ne pas refaire le visuel. Les N0–N2 restent clos par arbitrage de pilotage, réserves et recettes de non-régression actives.
+**Bilan de référence :** 16 lignes vertes (dont une historique explicitement bornée), 3 jaunes, 11 rouges. Ce registre est un regroupement de travaux, pas un pourcentage du cahier complet. Baseline ff806131 : 7/7 SUCCESS. Dernier candidat de référence f21e78ae : 7/8 SUCCESS et 1 en cours au relevé. Échec sticker b086062a (46241097406) : téléchargement Ubuntu zbar indisponible, puis SUCCESS f21e78ae, ne pas refaire le visuel. Les N0–N2 restent clos par arbitrage de pilotage, réserves et recettes de non-régression actives.
 
-**Ordre de reprise :** 1) consulter HEAD et les 8 workflows déclenchés par `docs/loyable/qualification/bulk-n0-n2.md` ; 2) corriger uniquement les échecs nouveaux de Y01/Y02/Y04/Y05 ; 3) construire R06/R07 par lot avec contrats métier existants, puis N4. Chaque passe doit produire un écart avant/après mesurable, commit, recettes positives/négatives et mise à jour de cette section. Aucun autre dépôt ou application à modifier. Aucun frais non approuvé. Ne pas relancer inutilement des travaux verts.
+**Ordre de reprise :** 1) consulter HEAD et les 8 workflows déclenchés par `docs/loyable/qualification/bulk-n0-n2.md` ; 2) corriger uniquement les échecs nouveaux de Y02/Y03/Y05 ; 3) construire R06/R07 par lot avec contrats métier existants, puis N4. Chaque passe doit produire un écart avant/après mesurable, commit, recettes positives/négatives et mise à jour de cette section. Aucun autre dépôt ou application à modifier. Aucun frais non approuvé. Ne pas relancer inutilement des travaux verts.
 
 Ce document est la référence de reprise spécifique à LOYABLE. Il distingue les décisions validées [V], les propositions d'architecture à confirmer [P], les points encore ouverts [O] et les constats vérifiés [C]. Une exigence inscrite ici n'est pas réputée développée ou testée.
 
@@ -901,3 +901,7 @@ Cahier §14.1 et séquencement CAP : file locale, reçu serveur, déterminisme, 
 
 ## 41. Continuité opérationnelle et file N3 Android
 Registre §0 actualisé en tête, priorité sur anciennes jauges. Ajout Room dédié, sans reprise de la table legacy non scopée, reçu strict et reprise manuelle pour lecture rappel uniquement ; pas de données sensibles ou jetons dans la file. Instrumentation : doublon, scope, panne, faux reçu et abandon de session ; recette native connectée utilise le RPC N3. Verdict à confirmer. Aucun accès hébergé, aucun frais.
+
+
+## 42. Relevé après lancement Android N3
+Sur f21e78ae : Auth/Chromium 46241241317 SUCCESS, logs LOYABLE_N3_OFFLINE_READ_PASS, LOYABLE_BILLING_ACTIONS_PASS, LOYABLE_QR_LIFECYCLE_AND_DECLINE_PASS effectivement observés ; instrumentation 46241241340 SUCCESS. 7/8 acquis, natif 46241241352 en cours. Promotion V15/V16 sans extrapolation. Sur 50d91f9a (nouveau code Android), huit campagnes déclenchées : N0 46241710194, N1 fondation 46241710062, Auth 46241710073, instrumentation 46241710054, natif 46241710218, N2 46241710090, N3 46241710331, sticker 46241710344. Toutes en cours au relevé ; cette mise à jour documentaire n'altère aucun code et ne redéclenche pas le bulk.
