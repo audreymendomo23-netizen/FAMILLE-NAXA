@@ -57,6 +57,33 @@ class RealNativeJourneysTest{
   val digest=Mac.getInstance("HmacSHA1").apply{init(SecretKeySpec(bytes.toByteArray(),"HmacSHA1"))}.doFinal(counter);val offset=digest.last().toInt() and 15
   return String.format(java.util.Locale.ROOT,"%06d",(ByteBuffer.wrap(digest,offset,4).int and Int.MAX_VALUE)%1000000)
  }
+
+ @Test fun architectureManagerAssociateRealJourneys(){
+  val f=fixture();val a=f.getJSONObject("architecture");val api=api(f)
+  fun login(k:String):NativeSession{val v=a.getJSONObject(k);return api.login(v.getString("login"),v.getString("password"),false)}
+  fun event(vararg fields:Pair<String,Any>):JSONObject=JSONObject().apply{put("event_id",java.util.UUID.randomUUID().toString());fields.forEach{put(it.first,it.second)}}
+  val owner=login("owner");val manager=login("manager");val associate=login("associate")
+  val site=a.getString("site");val mid=a.getJSONObject("manager").getString("id");val aid=a.getJSONObject("associate").getString("id")
+  assertEquals("associate",associate.role);assertTrue(api.property(owner,"architecture_status").getBoolean("multi_associate"))
+  val unit=event("site_id" to site,"label" to "ARC native unit")
+  assertTrue(runCatching{api.property(manager,"create_unit",unit)}.isFailure)
+  api.property(owner,"manager_grant",event("account_id" to mid,"site_id" to site,"capability" to "property","read" to true,"write" to true))
+  api.property(manager,"create_unit",unit)
+  assertTrue(runCatching{api.property(manager,"create_unit",event("site_id" to a.getString("other"),"label" to "Forbidden"))}.isFailure)
+  val month=java.time.YearMonth.now(java.time.ZoneId.of("Africa/Douala")).toString()+"-01"
+  api.property(owner,"associate_share",event("account_id" to aid,"scope_kind" to "unit","scope_id" to unit.getString("event_id"),"month" to month,"bps" to 2500,"basis" to "net_collected_rent","convention" to "Native fixture agreement","confirmed" to true))
+  assertEquals(2500,api.property(associate,"associate_view",JSONObject().put("month",month)).getJSONArray("units").getJSONObject(0).getInt("bps"))
+  assertTrue(runCatching{api.property(associate,"rename_unit",event("unit_id" to unit.getString("event_id"),"label" to "Forbidden"))}.isFailure)
+  lateinit var current:MutableState<NativeSession>
+  rule.setContent{MaterialTheme{current=remember{mutableStateOf(manager)};Column(Modifier.verticalScroll(rememberScrollState())){key(current.value.member){if(current.value.role=="manager")ManagerPanel(api,current.value,"fr") else AssociatePanel(api,current.value,"fr")}}}}
+  visible("Espace responsable");visible("ARC site — ARC native unit");visible("Gestion déléguée")
+  rule.runOnIdle{current.value=associate};visible("Espace associé — lecture seule");visible("ARC native unit — 25.0%")
+  rule.onNodeWithText("Gestion déléguée").assertDoesNotExist();rule.onNodeWithText("Enregistrer").assertDoesNotExist()
+  api.property(owner,"associate_scope_revoke",event("account_id" to aid,"unit_id" to unit.getString("event_id")))
+  assertEquals(0,api.property(associate,"associate_view",JSONObject().put("month",month)).getJSONArray("units").length())
+  click("Actualiser");rule.waitUntil(20000){rule.onAllNodesWithText("ARC native unit — 25.0%").fetchSemanticsNodes().isEmpty()}
+ }
+
  @Test fun centralOperatorRealTotpProvisionAndRecovery(){
   val f=fixture();val api=api(f);val op=f.getJSONObject("operator");val landlord=f.getJSONObject("recovery")
   val initial=api.login(op.getString("login"),op.getString("password"),true)
