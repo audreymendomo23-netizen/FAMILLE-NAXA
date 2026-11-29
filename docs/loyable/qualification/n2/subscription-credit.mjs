@@ -2,6 +2,7 @@
 export function parseSubscriptionCredit(sms,channel,destination,capturedAt) {
  if(typeof sms!=="string"||sms.length<12||sms.length>8000)return null;
  const t=sms.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+ if(/\b(?:otp|pin|code de confirmation|code de securite|verification code|one.time password)\b/.test(t))return null;
  const captured=new Date(capturedAt);if(!Number.isFinite(captured.getTime()))return null;
  let ref, amount,payer,occurredAt=captured.toISOString();
  if(channel==="mtn_momo"){

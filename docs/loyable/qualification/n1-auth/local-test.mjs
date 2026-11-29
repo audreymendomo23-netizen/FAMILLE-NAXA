@@ -158,6 +158,7 @@ for(const channel of ["mtn_momo","orange_money"]){
  const body={capture_source:"sms_receiver",channel,sender_origin_id:channel==="mtn_momo"?"MobileMoney":"OrangeMoney",sms,captured_at:occurred};
  assert.equal((await req("billing_capture_credit",body,second.access_token,secondDevice)).status,401);
  assert.equal((await req("billing_capture_credit",{...body,sender_origin_id:"FixtureWrongSender"},m.access_token,opDevice)).status,401);
+ assert.equal((await req("billing_capture_credit",{...body,sms:sms+" OTP 123456"},m.access_token,opDevice)).status,401);
  const captured=await req("billing_capture_credit",body,m.access_token,opDevice);assert.equal(captured.status,200);assert.equal((await captured.json()).status,"confirmed");
  const replay=await req("billing_capture_credit",body,m.access_token,opDevice);assert.equal(replay.status,200);assert.equal((await replay.json()).status,"confirmed");
 }

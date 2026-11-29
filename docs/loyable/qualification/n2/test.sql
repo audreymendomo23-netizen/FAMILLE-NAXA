@@ -1,7 +1,7 @@
 -- Real PostgreSQL 17 transaction, synthetic identities only.
 begin;
 create temporary table f(idx integer primary key,org uuid,actor uuid,uid uuid);
-insert into f select n,gen_random_uuid(),gen_random_uuid(),gen_random_uuid() from generate_series(1,5)n;
+insert into f select n,gen_random_uuid(),gen_random_uuid(),gen_random_uuid() from generate_series(1,7)n;
 insert into auth.users(id) select uid from f;
 insert into public.ly_auth_orgs(id,name) select org,'Fixture '||idx from f;
 insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code,password_change_required,discovery_completed,tour_completed,accepted_legal_documents) select actor,uid,'LY-FIXT'||idx,'fixture'||idx||'@example.invalid',org,'Fixture','owner',false,true,true,array['terms:2026-11-v1','privacy:2026-11-v1'] from f;
@@ -65,6 +65,25 @@ begin
  if public.ly_bill_ingest_credit(dev,op.actor,sess,'mtn_momo','SMSTEST01','699000001',2000,'699000002',now_at,now_at,repeat('a',64))<>'confirmed' or public.ly_bill_ingest_credit(dev,op.actor,sess,'mtn_momo','SMSTEST01','699000001',2001,'699000002',now_at,now_at,repeat('b',64))<>'denied' then raise exception 'replay';end if;
  if (select count(*) from public.ly_bill_period where org_id=owner_row.org)<>1 then raise exception 'duplicate payment';end if;
  if has_function_privilege('authenticated','public.ly_bill_ingest_credit(uuid,uuid,uuid,text,text,text,bigint,text,timestamptz,timestamptz,text)','EXECUTE') then raise exception 'capture ACL';end if;
+end$$;
+-- Ambiguous normalized name and payer are flagged, not rewarded or used to deny a paid subscription.
+do $$declare parent_row record;other record;third record;code text;intent uuid;prior_intent uuid;at_time timestamptz:=now();
+begin
+ select * into parent_row from f where idx=1;select * into other from f where idx=6;select * into third from f where idx=7;
+ update public.ly_bill_subscription set valid_until=now()+interval '1 month' where org_id=parent_row.org;
+ code=public.ly_bill_referral_get(parent_row.actor,parent_row.org);
+ update public.ly_auth_orgs set name='FIXTURE 1' where id=other.org;
+ if not public.ly_bill_attach(other.actor,other.org,code) then raise exception 'name review attach';end if;
+ intent=public.ly_bill_quote(other.actor,other.org,'monthly','mtn_momo',gen_random_uuid());
+ if not public.ly_bill_confirm(intent,'duplicate-name-fixture','mtn_momo','DUPNAME01',2000) then raise exception 'name review payment';end if;
+ if not public.ly_bill_active(other.org) or not exists(select 1 from public.ly_bill_referral where child_org=other.org and review_reason='duplicate_name' and qualified_at is null) then raise exception 'name review';end if;
+ if not public.ly_bill_attach(third.actor,third.org,code) then raise exception 'payer review attach';end if;
+ intent=public.ly_bill_quote(third.actor,third.org,'monthly','mtn_momo',gen_random_uuid());
+ select first_intent into prior_intent from public.ly_bill_referral where child_org=(select org from f where idx=3);
+ insert into public.ly_bill_declaration(intent_id,channel,reference,payer,occurred_at) values(prior_intent,'mtn_momo','DUPPAYEROLD','699000009',at_time),(intent,'mtn_momo','DUPPAYERNEW','699000009',at_time);
+ if not public.ly_bill_confirm(intent,'duplicate-payer-fixture','mtn_momo','DUPPAYERNEW',2000) then raise exception 'payer review payment';end if;
+ if not public.ly_bill_active(third.org) or not exists(select 1 from public.ly_bill_referral where child_org=third.org and review_reason='duplicate_payer' and qualified_at is null) then raise exception 'payer review';end if;
+ if (select count(*) from public.ly_bill_reward where parent_org=parent_row.org)<>1 then raise exception 'review creates reward';end if;
 end$$;
 rollback;
 select 'LOYABLE_N2_POSTGRES_PASS: server clock, quote snapshot, idempotent settlement, suspension, visibility, referral threshold, reward, reminder and ACL' as proof;
