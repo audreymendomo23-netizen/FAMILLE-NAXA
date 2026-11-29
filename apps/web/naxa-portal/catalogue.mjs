@@ -1,6 +1,6 @@
 // Public editorial catalogue. Availability and release URLs must be separately verified.
 export const products = [
- ["naxa","NAXA","entreprise","Organiser et piloter son entreprise."],
+ ["naxa","NAXA","sante","ERP pharmacie et marketplace de santé : gestion des officines, recherche et réservation de médicaments."],
  ["naxa-security","NAXA SECURITY","entreprise","Sécurité, surveillance et pointage."],
  ["naxa-hotel","NAXA HOTEL","restauration","Gestion des établissements hôteliers."],
  ["naxa-services","NAXA SERVICES","services","Gestion des pressings, salons et parfumeries."],
@@ -15,6 +15,7 @@ export const products = [
  ["widemeet","WideMeet","entreprise","Communication et réunions professionnelles."]
 ].map(([slug,name,sector,description])=>({slug,name,sector,description,release:null}));
 export const sectors = [
+ ["sante","Santé et pharmacie","Gérer les officines et faciliter l’accès aux services de santé."],
  ["commerce","Commerce et distribution","Gérer les ventes et les stocks."],
  ["restauration","Restauration et hôtellerie","Organiser le service et les établissements."],
  ["services","Services et immobilier","Gérer ses activités et ses locations."],

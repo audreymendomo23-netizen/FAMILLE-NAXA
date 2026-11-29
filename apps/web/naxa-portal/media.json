@@ -1,116 +1,202 @@
 {
-  "version": 1,
+  "version": 2,
+  "policy": "Assets existants des produits NAXA uniquement, prévisualisation non indexable; droits de publication commerciale à confirmer, aucun agrandissement artificiel ni hotlink.",
   "assets": [
     {
-      "id": "hero",
-      "source": "https://commons.wikimedia.org/wiki/File:BONABERI_NEW_BRIDGE.jpg",
-      "credit": "Pont du Wouri, Douala — Blaizo 237 (2021). Redimensionnement et compression.",
-      "alt": "Le pont du Wouri à Douala, éclairé de nuit",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "rightsVerified": true,
-      "originalSha1": "2ced21a8e152012e95075f38f96a1ec05bc10d25",
-      "master": "media-masters/wouri-4000.jpg",
-      "variants": [
-        {
-          "file": "media/wouri-480.webp",
-          "width": 480,
-          "height": 270,
-          "sha256": "8c755f321ad3b909a77bde5a9cb20c760bb758047a048c3519f5c146279cb7fa"
-        },
-        {
-          "file": "media/wouri-768.webp",
-          "width": 768,
-          "height": 432,
-          "sha256": "992daa21503f51ea1c6df7eb2323a7b9ba63cdac421d1397fcaa7f07e4d35941"
-        },
-        {
-          "file": "media/wouri-1280.webp",
-          "width": 1280,
-          "height": 720,
-          "sha256": "722816f989f3c14fa43f80a9ab89b23a2a170b43200752029b3a438d90a36a21"
-        },
-        {
-          "file": "media/wouri-1280.jpg",
-          "width": 1280,
-          "height": 720,
-          "sha256": "39e5fc6ce2b5560a121a5315105f2c1379366ebee31d6434fb7b97d6eed3b5b3"
-        },
-        {
-          "file": "media/wouri-1920.webp",
-          "width": 1920,
-          "height": 1080,
-          "sha256": "e2d3249a8dbb91d8f32f4175e778a7801afaf7685832d18e97c5527823464517"
-        },
-        {
-          "file": "media/wouri-2560.webp",
-          "width": 2560,
-          "height": 1440,
-          "sha256": "db54a66f1067c13b92d63b768e7c5de4804f83c909f1f37303a08dfedbccbfbc"
-        },
-        {
-          "file": "media/wouri-3840.webp",
-          "width": 3840,
-          "height": 2160,
-          "sha256": "7f69bca4b9502b3f1076eb43632fad3a3858f5edd5014c219f729a22573a0905"
-        }
-      ]
+      "id": "brand-naxa",
+      "product": "naxa",
+      "kind": "logo",
+      "file": "media/naxa-logo.png",
+      "width": 678,
+      "height": 177,
+      "alt": "NAXA",
+      "sourceRepo": "audreymendomo23-netizen/NAXA",
+      "sourceRef": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "sourcePath": "public/naxa-logo-sombre.png",
+      "gitBlob": "35bcabde901a60c7e92f44e9003fb22a1e722007",
+      "rights": "existing-brand"
     },
     {
-      "id": "groupe",
-      "source": "https://commons.wikimedia.org/wiki/File:CHAMBRE_DE_COMMERCE_DE_DOUALA.JPG",
-      "credit": "Chambre de commerce de Douala — Happyraph (2013). Redimensionnement et compression.",
-      "alt": "La Chambre de commerce de Douala",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "rightsVerified": true,
-      "originalSha1": "92a9d647c0f021624e8f26e9357025e03552b05c",
-      "master": "media-masters/douala-commerce-4288.jpg",
-      "variants": [
-        {
-          "file": "media/douala-commerce-480.webp",
-          "width": 480,
-          "height": 319,
-          "sha256": "5efb96fd9d6f95a08217cc57ae1b3b68495fe90855266a1abdd940f0c7ee8a63"
-        },
-        {
-          "file": "media/douala-commerce-768.webp",
-          "width": 768,
-          "height": 510,
-          "sha256": "e6ed8ec33d3762a9c089fa98cbe0591fde2f51c47eb54c413ebe43559db1905a"
-        },
-        {
-          "file": "media/douala-commerce-1280.webp",
-          "width": 1280,
-          "height": 850,
-          "sha256": "74969602d56b186e6ac30dbad754b1be12fe07a69348557e4322c802dbe80a13"
-        },
-        {
-          "file": "media/douala-commerce-1280.jpg",
-          "width": 1280,
-          "height": 850,
-          "sha256": "a8a9e906f3d4da7292f6cf099fe53f83368fa5bddcbfb744fa9d3abbbb2e0e60"
-        },
-        {
-          "file": "media/douala-commerce-1920.webp",
-          "width": 1920,
-          "height": 1275,
-          "sha256": "bcf922935f67ec9d796d09bdf6dad15dcd2fd6d6f5cedd1927cc8de2fa2d3305"
-        },
-        {
-          "file": "media/douala-commerce-2560.webp",
-          "width": 2560,
-          "height": 1700,
-          "sha256": "bc51029198d2b84a99ecd75af54305f5624dd652d4f428819a81b1de5a73402d"
-        },
-        {
-          "file": "media/douala-commerce-3840.webp",
-          "width": 3840,
-          "height": 2550,
-          "sha256": "8ce9b25c1918f0fdf26bec3e502afc4d9446197f6f0678095ae43c6b6e3ff902"
-        }
-      ]
+      "id": "naxa",
+      "product": "naxa",
+      "kind": "visual",
+      "file": "media/naxa-accueil.webp",
+      "width": 1024,
+      "height": 576,
+      "alt": "Visuel NAXA : accueil dans une pharmacie",
+      "sourceRepo": "audreymendomo23-netizen/NAXA",
+      "sourceRef": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "sourcePath": "public/couvertures/accueil-client.webp",
+      "gitBlob": "57c4967443462ee0b1cd6baf9a2ac5949a7350be",
+      "rights": "existing-visual-review"
+    },
+    {
+      "id": "naxa-garde",
+      "product": "naxa",
+      "kind": "visual",
+      "file": "media/naxa-garde.webp",
+      "width": 1024,
+      "height": 576,
+      "alt": "Visuel NAXA : pharmacie de garde",
+      "sourceRepo": "audreymendomo23-netizen/NAXA",
+      "sourceRef": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "sourcePath": "public/couvertures/pharmacies-garde.webp",
+      "gitBlob": "49bac86e40a8e1d88f00a5e9a1a804618a77ad7e",
+      "rights": "existing-visual-review"
+    },
+    {
+      "id": "brand-bootik",
+      "product": "bootik",
+      "kind": "logo",
+      "file": "media/bootik-logo.jpg",
+      "width": null,
+      "height": null,
+      "alt": "Identité visuelle BOOTIK",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "fb604fe6b2f3c969e2e074792724e0a330999c68",
+      "sourcePath": "7 famille naxa/Logo/Boutiques.jpg",
+      "gitBlob": "8e0fcf8f159ce22fa544e4397e5f20de5bebffa4",
+      "rights": "existing-brand-review"
+    },
+    {
+      "id": "brand-naxa-hotel",
+      "product": "naxa-hotel",
+      "kind": "logo",
+      "file": "media/naxa-hotel-logo.jpg",
+      "width": null,
+      "height": null,
+      "alt": "Identité visuelle NAXA-HOTEL",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "fb604fe6b2f3c969e2e074792724e0a330999c68",
+      "sourcePath": "7 famille naxa/Logo/Hotel.jpg",
+      "gitBlob": "4933bbe50691de3e22bbf2ebd6a3f8f56cea5c04",
+      "rights": "existing-brand-review"
+    },
+    {
+      "id": "brand-kiosko",
+      "product": "kiosko",
+      "kind": "logo",
+      "file": "media/kiosko-logo.jpg",
+      "width": null,
+      "height": null,
+      "alt": "Identité visuelle KIOSKO",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "fb604fe6b2f3c969e2e074792724e0a330999c68",
+      "sourcePath": "7 famille naxa/Logo/Kiosko.jpg",
+      "gitBlob": "41e756867b69685cf7b4135ac5f4d44d41a92146",
+      "rights": "existing-brand-review"
+    },
+    {
+      "id": "brand-loyable",
+      "product": "loyable",
+      "kind": "logo",
+      "file": "media/loyable-logo.jpg",
+      "width": null,
+      "height": null,
+      "alt": "Identité visuelle LOYABLE",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "fb604fe6b2f3c969e2e074792724e0a330999c68",
+      "sourcePath": "7 famille naxa/Logo/Loyer.jpg",
+      "gitBlob": "c68a550b9b4bd52538975152b05fd55d4a0b180e",
+      "rights": "existing-brand-review"
+    },
+    {
+      "id": "brand-naxa-services",
+      "product": "naxa-services",
+      "kind": "logo",
+      "file": "media/naxa-services-logo.jpg",
+      "width": null,
+      "height": null,
+      "alt": "Identité visuelle NAXA-SERVICES",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "fb604fe6b2f3c969e2e074792724e0a330999c68",
+      "sourcePath": "7 famille naxa/Logo/Services.jpg",
+      "gitBlob": "c3042a6ef4dee00b3b2c4c7ca56bf96a745cf14a",
+      "rights": "existing-brand-review"
+    },
+    {
+      "id": "brand-cotiz",
+      "product": "cotiz",
+      "kind": "logo",
+      "file": "media/cotiz-logo.jpg",
+      "width": null,
+      "height": null,
+      "alt": "Identité visuelle COTIZ",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "fb604fe6b2f3c969e2e074792724e0a330999c68",
+      "sourcePath": "7 famille naxa/Logo/Tontine.jpg",
+      "gitBlob": "07a61ad543049bf7df28874d5ab874accfe3000c",
+      "rights": "existing-brand-review"
+    },
+    {
+      "id": "brand-zipple",
+      "product": "zipple",
+      "kind": "logo",
+      "file": "media/zipple-logo.jpg",
+      "width": null,
+      "height": null,
+      "alt": "Identité visuelle ZIPPLE",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "fb604fe6b2f3c969e2e074792724e0a330999c68",
+      "sourcePath": "7 famille naxa/Logo/ZippLe.jpg",
+      "gitBlob": "77ca18018d39d38030b16610d3d54acfff9c12cf",
+      "rights": "existing-brand-review"
+    },
+    {
+      "id": "grillad",
+      "product": "grillad",
+      "kind": "visual",
+      "file": "media/grillad-braise.jpg",
+      "width": 516,
+      "height": 387,
+      "alt": "Visuel GRILLAD : grillade sur braises",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "sourcePath": "apps/web/grillad/public/photos/atelier-braise.jpg",
+      "gitBlob": "4bcc44588840f63ab62be10c7d42c1ba5d6e6b60",
+      "rights": "existing-visual-review"
+    },
+    {
+      "id": "grillad-service",
+      "product": "grillad",
+      "kind": "visual",
+      "file": "media/grillad-service.jpg",
+      "width": 597,
+      "height": 452,
+      "alt": "Visuel GRILLAD : plat de grillades",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "sourcePath": "apps/web/grillad/public/photos/atelier-service.jpg",
+      "gitBlob": "fa90c0bdf7ad5801921c2024b0fd87db2e690911",
+      "rights": "existing-visual-review"
+    },
+    {
+      "id": "brand-widemeet",
+      "product": "widemeet",
+      "kind": "logo",
+      "file": "media/widemeet-logo.png",
+      "width": null,
+      "height": null,
+      "alt": "WideMeet",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "1fd38cba60709878c59904945483f8e51fc37ffb",
+      "sourcePath": "apps/web/widemeet/public/brand/logo.png",
+      "gitBlob": "c6c21b9819efd8cdfc58244dff8d67d221cc2983",
+      "rights": "existing-brand-review"
+    },
+    {
+      "id": "widemeet",
+      "product": "widemeet",
+      "kind": "visual",
+      "file": "media/widemeet-meeting.jpg",
+      "width": 510,
+      "height": 387,
+      "alt": "Visuel WideMeet : réunion professionnelle",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "1fd38cba60709878c59904945483f8e51fc37ffb",
+      "sourcePath": "apps/web/widemeet/public/visuals/meeting.jpg",
+      "gitBlob": "63b62a392834a30ff67eeab2a344b001812d8b15",
+      "rights": "existing-visual-review"
     }
-  ],
-  "policy": "Real photos only; verified commercial rights; local durable masters and responsive derivatives; no hotlinks or generated images."
+  ]
 }
