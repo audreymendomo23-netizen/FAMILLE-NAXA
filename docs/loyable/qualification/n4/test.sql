@@ -48,7 +48,15 @@ begin
  if public.ly_property_workspace(a,o,dev,'save_tenant_contact',inp)->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'list','{}')#>>'{data,tenant_directory,0,phone}' is distinct from '' then raise exception 'clear contacts';end if;
  inp:=inp||jsonb_build_object('event_id',gen_random_uuid(),'phone','699000004');
  if public.ly_property_workspace(a,o,dev,'save_tenant_contact',inp)->>'ok' is distinct from 'true' then raise exception 'contact restore';end if;
+ -- Separation regression: queue existing payment receipt before ending the relationship.
+ if not exists(select 1 from public.ly_property_mail_job where membership_id=mem and kind='receipt') then raise exception 'receipt job missing before separation';end if;
  update public.ly_auth_tenant_memberships set state='ended' where id=mem;
+ if exists(select 1 from public.ly_property_mail_job j where j.membership_id=mem and not exists(select 1 from public.ly_property_mail_sent x where x.job_id=j.id) and not exists(select 1 from public.ly_property_mail_cancelled x where x.job_id=j.id and x.reason='membership_ended')) then raise exception 'separation must cancel unsent jobs';end if;
+ if exists(select 1 from public.ly_property_mail_job j where j.membership_id=mem and public.ly_property_mail_prepare(j.id) is not null) then raise exception 'ended mail prepare refused';end if;
+ if exists(select 1 from jsonb_array_elements(public.ly_property_bulk(a,o,dev,'bulk_list','{}')#>'{data,mail_notifications}') x join public.ly_property_mail_job j on j.id=(x->>'id')::uuid where j.membership_id=mem and x->>'sent_at' is null) then raise exception 'ended pending notifications hidden';end if;
+ insert into public.ly_property_mail_job(org_id,membership_id,due_id,kind,stage,source) values(o,mem,due,'due','manual','manual');
+ if found then raise exception 'ended direct enqueue refused';end if;
+ if has_table_privilege('authenticated','public.ly_property_mail_cancelled','SELECT') or has_function_privilege('authenticated','public.ly_property_mail_relation_active(uuid,uuid,uuid)','EXECUTE') then raise exception 'mail cancellation ACL';end if;
  if public.ly_property_workspace(a,o,dev,'list','{}')#>>'{data,tenant_directory,0,phone}' is distinct from '' or public.ly_property_workspace(a,o,dev,'list','{}')#>>'{data,tenant_directory,0,editable}' is distinct from 'false' or public.ly_property_workspace(a,o,dev,'save_tenant_contact',inp||jsonb_build_object('event_id',gen_random_uuid())) is not null then raise exception 'ended membership contacts';end if;
  if public.ly_property_receipt_read(tenant,personal,td,lookup) is distinct from arch then raise exception 'historical tenant';end if;
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'due_on','2026-09-05','amount',80000,'evidence_note','Reprise du registre antérieur signé');
