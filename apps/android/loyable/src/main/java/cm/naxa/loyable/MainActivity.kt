@@ -79,12 +79,18 @@ class MainActivity:ComponentActivity(){
  LaunchedEffect(incomingTenantEntry){if(incomingTenantEntry!=null){landlordFocus=TenantEntry.landlordCode(incomingTenantEntry);referralFocus=ReferralEntry.parse(incomingTenantEntry)?:"";recovery=false;onLinkConsumed()}}
  fun errorText()=when(locale){"en"->"Unable to complete your request. Please try again or contact support.";"ff-CM"->"Rutto to naatugol.";else->"Impossible de traiter votre demande. Réessayez ou contactez l’assistance."}
  fun persist(s:NativeSession){if(rememberMe)vault.save(s) else vault.clear();unlocked=null;session=s}
- LaunchedEffect(Unit){
+ var restoreAttempt by remember{mutableIntStateOf(0)}
+ var restoreRetry by remember{mutableStateOf(false)}
+ LaunchedEffect(restoreAttempt){
+  busy=true;restoreRetry=false
   try{val binding=withContext(Dispatchers.IO){vault.loadBinding()};if(binding!=null){
     val s=withContext(Dispatchers.IO){api.refresh(binding.getString("token"))}
     require(s.member==binding.getString("member")&&s.org==binding.getString("org")&&s.device==binding.getString("device"))
-    rememberMe=true;persist(s)
-  }}catch(e:CancellationException){throw e}catch(e:Exception){runCatching{vault.clear()}}finally{busy=false}
+    rememberMe=true;persist(s);message=""
+  }}catch(e:CancellationException){throw e}catch(e:Exception){
+   if(SessionRestorePolicy.retryable(e)){restoreRetry=true;message=errorText()}
+   else{runCatching{vault.clear()}}
+  }finally{busy=false}
  }
  LaunchedEffect(session){val s=session?:return@LaunchedEffect;kotlinx.coroutines.delay((s.expiresAt-System.currentTimeMillis()).coerceAtLeast(0));session=null}
  fun submit(){if(busy)return;busy=true;message="";scope.launch{
@@ -103,6 +109,7 @@ class MainActivity:ComponentActivity(){
  Spacer(Modifier.height(12.dp))
  if(s==null||s.mustChange){
  Text(tr(if(s?.mustChange==true)"change_password_explainer" else if(recovery)"recovery_explainer" else "login_subtitle"))
+ if(s==null&&restoreRetry)TextButton(onClick={restoreAttempt++},enabled=!busy){Text(when(locale){"en"->"Retry saved session";"ff-CM"->"Fuɗɗito naatugol";else->"Réessayer la session enregistrée"})}
  if(s==null)OutlinedTextField(identifier,{identifier=it.uppercase()},label={Text(tr("login_identifier"))},placeholder={Text("LY-000000")},singleLine=true,modifier=Modifier.fillMaxWidth())
 
  if(recovery&&s==null)OutlinedTextField(note,{note=it.take(500)},label={Text(tr("recovery_note"))},modifier=Modifier.fillMaxWidth())

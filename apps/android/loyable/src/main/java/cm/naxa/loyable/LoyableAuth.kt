@@ -14,6 +14,8 @@ internal object NativeScope {
 }
 internal fun validRefresh(token:String)=token.isNotEmpty()&&token.length<=3000&&!token.any{it.isWhitespace()}
 internal class AuthFailure(val status:Int):IllegalStateException("request_failed")
+// NAXA AuthRepository restore principle: transient failures do not erase encrypted credentials.
+internal object SessionRestorePolicy { fun retryable(e:Exception)= e is java.io.IOException || (e is AuthFailure && (e.status==429 || e.status in 500..599)) }
 internal class LoyableAuth(private val context:Context,private val endpoint:String=BuildConfig.LOYABLE_AUTH_URL,private val publicKey:String=BuildConfig.LOYABLE_PUBLIC_KEY,private val connectionFactory:(URL)->HttpsURLConnection={it.openConnection() as HttpsURLConnection}){
  private val prefs=context.getSharedPreferences("loyable_installation",Context.MODE_PRIVATE)
  private val installation=prefs.getString("id",null)?:UUID.randomUUID().toString().also{check(prefs.edit().putString("id",it).commit())}

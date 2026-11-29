@@ -15,7 +15,10 @@ export function parseSubscriptionCredit(sms,channel,destination,capturedAt) {
   if(!a||a[1].slice(-9)!==destination.slice(-9))return null;
   payer=a[2];ref=a[3];amount=a[4];
  }else return null;
- const normalized=(ref??"").toUpperCase().replace(/[^A-Z0-9]/g,"");const number=Number((amount??"").replace(/\D/g,""));const phone=(payer??"").slice(-9);
+ const normalized=(ref??"").toUpperCase().replace(/[^A-Z0-9]/g,"");const rawAmount=(amount??"").trim();
+ // Accept whole FCFA only; never concatenate decimal digits or malformed grouping.
+ if(!/^(?:[0-9]+|[0-9]{1,3}(?: [0-9]{3})+|[0-9]{1,3}(?:,[0-9]{3})+|[0-9]{1,3}(?:\.[0-9]{3})+)$/.test(rawAmount))return null;
+ const number=Number(rawAmount.replace(/\D/g,""));const phone=(payer??"").slice(-9);
  if(normalized.length<6||normalized.length>100||!Number.isSafeInteger(number)||number<=0||!/^6\d{8}$/.test(phone))return null;
  return {ref:normalized,amount:number,payer:phone,destination,occurredAt};
 }

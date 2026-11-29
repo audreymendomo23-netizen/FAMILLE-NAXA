@@ -26,6 +26,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Credit parser contradiction checks
+        run: node --test docs/loyable/qualification/n2/subscription-credit.test.mjs
       - name: Build disposable auth schema boundary and N2 candidate
         run: |
           set -euo pipefail
