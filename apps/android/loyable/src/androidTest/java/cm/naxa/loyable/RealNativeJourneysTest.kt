@@ -44,7 +44,7 @@ class RealNativeJourneysTest{
  }
  private fun text(tag:String):String{rule.waitUntil(15000){rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()};return rule.onNodeWithTag(tag).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString(""){it.text}}
  private fun click(label:String){rule.waitUntil(15000){rule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()};rule.onNodeWithText(label).performScrollTo().performClick()}
- private fun fill(tag:String,value:String){rule.onNodeWithTag(tag).performScrollTo().performTextInput(value)}
+ private fun fill(tag:String,value:String){rule.onNodeWithTag(tag).performScrollTo().performTextReplacement(value)}
  private fun visible(label:String){try{rule.waitUntil(20000){rule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("Missing UI label: "+label,e)}}
  private fun totp(seed:String):String{
   val left=30000-System.currentTimeMillis()%30000;if(left<4000)Thread.sleep(left+100)
@@ -94,7 +94,7 @@ class RealNativeJourneysTest{
  @Test fun propertyRealOwnerJourney(){
   val f=fixture();val api=api(f);val p=f.getJSONObject("property");val s=api.login(p.getString("login"),p.getString("password"),true)
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){PropertyWorkspace(api,s,"fr")}}}
-  fun select(id:String){rule.waitUntil(20000){rule.onAllNodesWithTag("property-choice-"+id).fetchSemanticsNodes().isNotEmpty()};rule.onNodeWithTag("property-choice-"+id).performScrollTo().performClick()}
+  fun select(id:String){try{rule.waitUntil(20000){rule.onAllNodesWithTag("property-choice-"+id).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("Missing property selection: "+id,e)};rule.onNodeWithTag("property-choice-"+id).performScrollTo().performClick()}
   fun first(key:String)=api.property(s,"list").getJSONArray(key).getJSONObject(0).getString("id")
   click("Actualiser le patrimoine");select(p.getString("site"));fill("property-field-7","Studio Android");click("Ajouter le logement");visible("Studio Android")
   val unit=first("units");click("Baux");select(unit);select(p.getString("membership"));fill("property-field-11","2026-12-01");fill("property-field-12","2027-11-30");fill("property-field-13","50000");click("Créer le bail");visible("Enregistré")
@@ -117,7 +117,7 @@ class RealNativeJourneysTest{
   click("Encaissements");assertEquals(0,api.property(s,"list").getJSONArray("quittances").length());select(due);fill("property-field-19","30000");fill("property-field-20","ANDROID-RENT-02");rule.onNodeWithTag("property-confirm").performScrollTo().performClick();click("Confirmer l’encaissement");visible("Quittance de loyer — 2026-12 — Studio Android")
   val q=api.property(s,"list").getJSONArray("quittances").getJSONObject(0);val discharge=api.receipt(s,q.getString("lookup_id"));assertEquals("quittance",discharge.getString("document_kind"));assertEquals(50000L,discharge.getLong("paid"));assertEquals(0L,discharge.getLong("remaining"))
   click("Devis et dépenses")
-  fun financeSelect(id:String){rule.waitUntil(20000){rule.onAllNodesWithTag("finance-choice-"+id).fetchSemanticsNodes().isNotEmpty()};rule.onNodeWithTag("finance-choice-"+id).performScrollTo().performClick()}
+  fun financeSelect(id:String){try{rule.waitUntil(20000){rule.onAllNodesWithTag("finance-choice-"+id).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("Missing finance selection: "+id,e)};rule.onNodeWithTag("finance-choice-"+id).performScrollTo().performClick()}
   financeSelect(unit);financeSelect("quote");fill("finance-field-7","Plomberie");fill("finance-field-8","2026-11-01");fill("finance-field-9","25000");fill("finance-field-10","ANDROID-QUOTE-01");click("Enregistrer");visible("ANDROID-QUOTE-01 — Devis — Plomberie — 25000 FCFA")
   val quoteId=api.property(s,"list").getJSONArray("charges").getJSONObject(0).getString("id");financeSelect("expense");financeSelect(quoteId);fill("finance-field-9","20000");fill("finance-field-10","ANDROID-EXPENSE-01");click("Enregistrer");visible("ANDROID-EXPENSE-01 — Dépense — Plomberie — 20000 FCFA")
   click("Cautions");financeSelect(lease);financeSelect("received");fill("finance-field-8","2026-11-01");fill("finance-field-9","100000");fill("finance-field-10","ANDROID-DEP-01");fill("finance-field-12","Caution reçue avec justificatif");click("Enregistrer");visible("Cautions détenues (total) : 100000 FCFA")
