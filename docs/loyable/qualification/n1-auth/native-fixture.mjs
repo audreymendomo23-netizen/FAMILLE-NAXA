@@ -14,6 +14,11 @@ const landlord=await member("owner","LY-NATIVEOW","Native owner fixture"),recove
 await post("/rest/v1/ly_auth_sites",{id:site,org_id:landlord.org,name:"Native fixture site"});
 await post("/rest/v1/ly_bill_subscription",{org_id:landlord.org,room_count:1,paid_rooms:1,valid_until:new Date(Date.now()+3600000).toISOString()});
 for(const kind of ["terms","privacy"])await post("/rest/v1/ly_auth_legal_documents",{kind,version:"2026-11-v1",locale:"fr",body:"Synthetic native fixture "+kind,approved:true});
+const propertyOwner=await member("owner","LY-NATIVEPROP","Native property owner"),propertyTenant=await member("tenant","LY-NATIVEPT","Native property tenant"),propertySite=crypto.randomUUID(),propertyMembership=crypto.randomUUID();
+await post("/rest/v1/ly_auth_sites",{id:propertySite,org_id:propertyOwner.org,name:"Native property site"});
+await post("/rest/v1/ly_auth_personal_tenants",{account_id:propertyTenant.id,personal_org_id:propertyTenant.org});
+await post("/rest/v1/ly_auth_tenant_memberships",{id:propertyMembership,tenant_id:propertyTenant.id,landlord_org_id:propertyOwner.org,site_id:propertySite,created_by:propertyOwner.id,state:"active"});
+await post("/rest/v1/ly_bill_subscription",{org_id:propertyOwner.org,room_count:0,paid_rooms:0,valid_until:new Date(Date.now()+3600000).toISOString()});
 const handler=createLoyableAuth({url,anonKey:anon,serviceKey:key,diagnostic:s=>console.log("NATIVE_AUTH_STAGE",s)});
 const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),cert:await readFile(process.env.LOYABLE_TEST_TLS_CERT)},async(req,res)=>{
  try{if(req.url==="/ready"&&req.method==="GET"){res.end("ready");return}if(req.url!=="/auth"||req.method!=="POST"){res.statusCode=404;res.end();return}
@@ -22,5 +27,5 @@ const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),
  }catch{res.statusCode=400;res.end()}
 });
 await new Promise((ok,fail)=>{server.once("error",fail);server.listen(4444,"127.0.0.1",ok)});
-await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
+await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,property:{login:propertyOwner.login,password:propertyOwner.password,site:propertySite,membership:propertyMembership},billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
 console.log("LOYABLE_NATIVE_FIXTURE_READY");

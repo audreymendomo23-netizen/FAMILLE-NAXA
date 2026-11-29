@@ -91,6 +91,20 @@ class RealNativeJourneysTest{
   val remaining=kotlinx.coroutines.runBlocking{db.events().pending(s.org,s.member,s.device)}
   assertTrue("Receipt must clear only acknowledged event",remaining.isEmpty())
  }
+ @Test fun propertyRealOwnerJourney(){
+  val f=fixture();val api=api(f);val p=f.getJSONObject("property");val s=api.login(p.getString("login"),p.getString("password"),true)
+  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){PropertyWorkspace(api,s,"fr")}}}
+  fun select(id:String){rule.waitUntil(20000){rule.onAllNodesWithTag("property-choice-"+id).fetchSemanticsNodes().isNotEmpty()};rule.onNodeWithTag("property-choice-"+id).performScrollTo().performClick()}
+  fun first(key:String)=api.property(s,"list").getJSONArray(key).getJSONObject(0).getString("id")
+  click("Actualiser le patrimoine");select(p.getString("site"));fill("property-field-7","Studio Android");click("Ajouter le logement");visible("Studio Android")
+  val unit=first("units");click("Baux");select(unit);select(p.getString("membership"));fill("property-field-11","2026-12-01");fill("property-field-12","2027-11-30");fill("property-field-13","50000");click("Créer le bail");visible("Enregistré")
+  val lease=first("leases");click("Loyers");select(lease);fill("property-field-16","2026-12-05");click("Créer l’échéance");visible("Enregistré")
+  val due=first("dues");click("Encaissements");select(due);fill("property-field-19","20000");fill("property-field-20","ANDROID-RENT-01")
+  rule.onNodeWithText("Confirmer l’encaissement").assertIsNotEnabled()
+  rule.onNodeWithTag("property-confirm").performScrollTo().performClick();click("Confirmer l’encaissement");visible("ANDROID-RENT-01 — 20000 FCFA")
+  click("Loyers");visible("2026-12-05 — Solde : 30000 FCFA")
+  assertEquals(30000L,api.property(s,"list").getJSONArray("dues").getJSONObject(0).getLong("balance"))
+ }
  @Test fun tenantUniversalAccountAndMembership(){
   val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord")
   val initial=api.login(landlord.getString("login"),landlord.getString("password"),true)

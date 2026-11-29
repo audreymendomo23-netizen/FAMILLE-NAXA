@@ -9,6 +9,6 @@ import glob,xml.etree.ElementTree as ET
 files=glob.glob('apps/android/loyable/build/outputs/androidTest-results/connected/**/*.xml',recursive=True)
 cases=[c for f in files for c in ET.parse(f).getroot().iter('testcase') if 'RealNativeJourneysTest' in c.get('classname','')]
 names={c.get('name') for c in cases if not any(c.find(x) is not None for x in ['failure','error','skipped'])}
-assert {'centralOperatorRealTotpProvisionAndRecovery','tenantUniversalAccountAndMembership','billingRealOwnerInteractions'} <= names,names
-print('LOYABLE_NATIVE_REAL_JOURNEYS_PASS: three connected native journeys passed, none skipped')
+assert {'centralOperatorRealTotpProvisionAndRecovery','tenantUniversalAccountAndMembership','billingRealOwnerInteractions','propertyRealOwnerJourney'} <= names,names
+print('LOYABLE_NATIVE_REAL_JOURNEYS_PASS: four connected native journeys passed, none skipped')
 PY

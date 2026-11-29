@@ -14,10 +14,10 @@ begin
  return jsonb_build_object('ok',true,'data',jsonb_build_object(
  'sites',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name) order by name) from public.ly_auth_sites where org_id=p_org and active),'[]'::jsonb),
  'memberships',coalesce((select jsonb_agg(jsonb_build_object('id',tm.id,'site_id',tm.site_id,'name',a.display_name) order by a.display_name) from public.ly_auth_tenant_memberships tm join public.ly_auth_accounts a on a.id=tm.tenant_id where tm.landlord_org_id=p_org and tm.state='active' and a.active),'[]'::jsonb),
- 'units',coalesce((select jsonb_agg(to_jsonb(x) order by x.label) from (select id,site_id,label from public.ly_property_unit where org_id=p_org)x),'[]'::jsonb),
+ 'units',coalesce((select jsonb_agg(to_jsonb(x) order by x.label) from (select pu.id,pu.site_id,pu.label from public.ly_property_unit pu where pu.org_id=p_org)x),'[]'::jsonb),
  'leases',coalesce((select jsonb_agg(to_jsonb(x) order by x.starts_on) from (select id,unit_id,membership_id,starts_on,ends_on,monthly_rent from public.ly_property_lease where org_id=p_org)x),'[]'::jsonb),
  'dues',coalesce((select jsonb_agg(to_jsonb(x) order by x.due_on) from (select z.id,z.lease_id,z.due_on,z.amount,z.amount-coalesce(sum(p.amount),0) as balance from public.ly_property_due z left join public.ly_property_payment p on p.due_id=z.id and p.org_id=z.org_id where z.org_id=p_org group by z.id)x),'[]'::jsonb),
- 'payments',coalesce((select jsonb_agg(to_jsonb(x) order by x.confirmed_at) from (select id,due_id,amount,channel,reference,confirmed_at from public.ly_property_payment where org_id=p_org)x),'[]'::jsonb)));
+ 'payments',coalesce((select jsonb_agg(to_jsonb(x) order by x.confirmed_at) from (select pp.id,pp.due_id,pp.amount,pp.channel,pp.reference,pp.confirmed_at from public.ly_property_payment pp where pp.org_id=p_org)x),'[]'::jsonb)));
  end if;
  eid:=(p_input->>'event_id')::uuid;if eid is null then return null;end if;
  -- One organization transaction lock serializes inventory projection, lease and balance changes.
