@@ -87,3 +87,5 @@ Six axes : écran Web bailleur/locataire, contrat upload/download/révocation, d
 Bulk six axes : écran Compose natif bailleur/locataire, sélecteur système des contrats PDF/photo, téléchargement, déclarations, ventilation, relances, refacturation, CSV. E2E Chromium UI positif contrats/déclarations/allocations/relances/export, refus refacturation sans autorisation ; client natif HTTPS positif sur 5 modules, en complément des assertions SQL. Parcours natif UI avancé et refacturation positive restent à compléter.
 
 Bulk six axes : refacturation positive Web et Compose avec bail historique de fixture, refus sans autorisation, parcours Compose décision déclaration/relance/ventilation/refacturation/journal via vrai HTTPS, contrôle réimport contrat révoqué, montants CSV numériques. Relance sans retrait des tests.
+
+Correction fixture native avancée : création de l'arriéré historique de 80 000 FCFA avant test déclaration/relance/ventilation, après contrôles des archives précédentes ; aucune assertion retirée.

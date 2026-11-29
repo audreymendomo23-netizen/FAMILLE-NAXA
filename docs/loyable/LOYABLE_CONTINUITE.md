@@ -1117,3 +1117,7 @@ Compose natif raccordé aux espaces propriétaire/locataire et aux mêmes RPC, s
 
 ## 84. Couverture complémentaire des six axes
 SQL intermédiaire c2025f71/46258861807 SUCCESS : assertion déclaration séparée en deux instructions confirmant le diagnostic de visibilité du snapshot ; N4 53d95f93/46259081726 également SUCCESS. E2E Web et natif étendus au cas positif refacturation sur bail historique synthétique, avec confirmation et lecture de la créance, parcours Compose réel décision déclaration/relance/ventilation/refacturation/journal. Contrat : refus de recharger une version révoquée ou de réutiliser identifiant d'un autre bail/organisation ; CSV : montants négatifs numériques, neutralisation des chaînes de formule. Recettes du nouveau HEAD à vérifier. Limites : avance non affectée et renouvellement/fin effective, livraison des relances, règlement refacturation et pièces, écritures double partie/plan SYSCOHADA et fiscalité, validations de conservation/stockage, parité de partage système. Aucun vert intégral des six CAP annoncé.
+
+
+## 85. Précondition manquante du parcours natif avancé
+Audit statique avant verdict final : le parcours natif historique ne créait pas l'arriéré de septembre utilisé par le nouveau test ; ajout d'une importation via HTTPS après assertions d'archives historiques (80 000 FCFA, fixture synthétique), sans modification des règles métier ni suppression de test. SQL abcb45dc/46259270685 SUCCESS. Nouveau commit relance le bulk intégral.
