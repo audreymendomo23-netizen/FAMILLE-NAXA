@@ -48,6 +48,15 @@ begin
  if public.ly_property_workspace(a,o,dev,'save_tenant_contact',inp)->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'list','{}')#>>'{data,tenant_directory,0,phone}' is distinct from '' then raise exception 'clear contacts';end if;
  inp:=inp||jsonb_build_object('event_id',gen_random_uuid(),'phone','699000004','email','tenant@example.invalid','civilite','m');
  if public.ly_property_workspace(a,o,dev,'save_tenant_contact',inp)->>'ok' is distinct from 'true' then raise exception 'contact restore';end if;
+ -- Three explicitly selected salutations; no inference from names or emergency contacts.
+ declare salutation_value text; begin
+ for salutation_value in select unnest(array['m','mme','mlle','']) loop
+  r:=public.ly_property_workspace(a,o,dev,'save_tenant_contact',inp||jsonb_build_object('event_id',gen_random_uuid(),'civilite',salutation_value,'contact_name','Contact urgence','contact_phone','699000002'));
+  if r->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'list','{}')#>>'{data,tenant_directory,0,civilite}' is distinct from salutation_value then raise exception 'salutation persistence';end if;
+ end loop;
+ if public.ly_property_workspace(a,o,dev,'save_tenant_contact',inp||jsonb_build_object('event_id',gen_random_uuid(),'civilite','invalid')) is not null then raise exception 'unknown salutation accepted';end if;
+ if public.ly_property_workspace(a,o,dev,'list','{}')#>>'{data,tenant_directory,0,contact_phone}' is distinct from '699000002' then raise exception 'emergency phone persistence';end if;
+ end;
  -- Separation regression: queue existing payment receipt before ending the relationship.
  if not exists(select 1 from public.ly_property_mail_job where membership_id=mem and kind='receipt') then raise exception 'receipt job missing before separation';end if;
  select id into mail_id from public.ly_property_mail_job where membership_id=mem and kind='receipt' limit 1;
