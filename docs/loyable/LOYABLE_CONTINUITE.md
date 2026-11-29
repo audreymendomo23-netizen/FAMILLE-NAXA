@@ -1053,3 +1053,27 @@ Relevé GitHub 8658b590 : 4/9 SUCCESS (N0 46254266850, N2 46254266917, N3 462542
 
 ## 74. CAP-10 — édition du libellé d'un logement et recette site vide
 Ajout opération rename_unit dans RPC patrimonial existant, verrou organisation et événement idempotent conservés, validation label et unicité sur site, accès UPDATE limité à la colonne label pour service_role, sans droit client ni altération des archives ou de la quantité d'abonnement. Web et Android, recettes SQL (rejeu, collision, identifiant étranger, entrée vide, stabilité reçus, droits) et parcours UI. Extension CAP-19/22 : seconde fixture site vide et contrôle zéro patrimoine/caution après changement de site, retour au site réel. Candidat à qualifier, pas de promotion avant preuves. L'édition des photos et autres attributs, contrats, avances et relances restent ouverts. Aucun déploiement.
+
+
+## 75. Relevé de fin de passe et matrice N4
+26a47518 : 7/9 SUCCESS, 0 échec(s), 2 en cours. LOYABLE N1 — real native operator and tenant journeys 46255369738 in_progress/pending; LOYABLE N1 — Android device qualification 46255369725 in_progress/pending; LOYABLE N0 — isolated qualification 46255369711 completed/success; LOYABLE N4 — real property rent ledger 46255369735 completed/success; LOYABLE N2 — PostgreSQL commercial qualification 46255369712 completed/success; LOYABLE N3 — isolated sync receipts 46255369734 completed/success; LOYABLE N1 — isolated foundation 46255369742 completed/success; LOYABLE — exact marketing sticker qualification 46255369804 completed/success; LOYABLE N1 — local Supabase Auth 46255369715 completed/success
+99666091 : 6/9 SUCCESS, 0 échec(s), 3 en cours. LOYABLE N1 — real native operator and tenant journeys 46255609076 in_progress/pending; LOYABLE N1 — local Supabase Auth 46255609042 in_progress/pending; LOYABLE N1 — Android device qualification 46255609020 in_progress/pending; LOYABLE N2 — PostgreSQL commercial qualification 46255609081 completed/success; LOYABLE N4 — real property rent ledger 46255609149 completed/success; LOYABLE N3 — isolated sync receipts 46255609116 completed/success; LOYABLE N0 — isolated qualification 46255609102 completed/success; LOYABLE — exact marketing sticker qualification 46255609098 completed/success; LOYABLE N1 — isolated foundation 46255609025 completed/success
+Preuves effectivement lues : 46255369715 Chromium LOYABLE_N4_SITE_REPORT_BROWSER_PASS et non-régression DEPOSIT_RECEIPT_WEB, ARCHIVE_HISTORY_WEB, FINANCE_BROWSER, SCHEDULE_QUITTANCE_BROWSER, RECEIPT_WEB, BROWSER. 46255609149 PostgreSQL LOYABLE_N4_PROPERTY_LEDGER_PASS (renommage, rejeu, collision événement, identifiant inconnu, libellé vide, stabilité historique et droits). Le parcours natif propertyRealOwnerJourney 8658b590 a passé malgré échec du parcours facturation ; ne pas masquer ce dernier. Ne pas promouvoir la campagne candidate avant Android et autres résultats. Registre de base 32 verts / 2 jaunes / 10 rouges inchangé : preuves de tranches supplémentaires, sans fermeture de CAP entier. La jauge de campagnes ne vaut pas conformité commerciale.
+
+| CAP N4 | Couverture actuelle (local) | Contradictions / recettes restant à construire ou prouver |
+|---|---|---|
+| 10 Patrimoine | Création, quantité, renommage SQL ; UI candidate | Attributs et photos, bâtiment, doublon réel et plusieurs sites peuplés |
+| 11 Locataires | Identité/rattachement N1, bail N4 | Fiche enrichie, recherche, contacts et historique |
+| 12 Contrats | Stockage privé N3 réutilisable | Rattachement au bail, versions, ACL, import, export et révocation |
+| 13 Échéances | Calendrier, arriérés historiques et paiement partiel | Avances, allocation multi-échéances, renouvellement/fin réelle |
+| 14 Déclarations | Confirmation bailleur en caisse déclarative | Déclaration locataire, rapprochement, refus et doublon |
+| 15 Justificatifs | Reçus, quittances, PDF/PNG, QR/archives | Partage externe réel, finition visuelle et accès hébergé |
+| 16 Relances | Socle de rappel N2/N3 | Relance loyers impayés et journal, validation des messages, livraison |
+| 17 Charges | Devis/dépenses liés | Refacturation, pièces privées, rapprochement |
+| 18 Cautions | Versement, restitution, retenue, reçu, solde par bail | Pièces privées et partage externe, parcours physiques |
+| 19 Pilotage | Synthèse Web par site et mois, arriérés actuels, logement sous bail | UI native, sites multiples peuplés, objectifs, vacance et rapports complets |
+| 20 Comptabilité | Sources transactionnelles | Journaux, mappings validés, exports privés, rapprochements |
+| 21 Commissions | Sources patrimoniales | Multi-propriétaires, règles commerciales approuvées, fonds distincts |
+| 22 Calendrier | Échéances et fins de bail Web ; Android candidat | Préavis, événements complets, conflits, rappels et validation de révision |
+
+La campagne de neuf workflows couvre le code actuellement construit (SQL PostgreSQL, Auth/Chromium Supabase local, instrumentation et parcours natifs, non-régression N0–N3). Elle ne constitue pas une recette exhaustive de fonctionnalités non encore construites. Priorité suivante : CAP-12 et CAP-14, puis CAP-13/16, sans élargissement du cahier. Aucun déploiement, migration hébergée, frais ou modification d'autre application.
