@@ -1,0 +1,69 @@
+package cm.naxa.loyable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.util.UUID
+import java.text.NumberFormat
+import java.util.Locale
+
+private val billingCopy=mapOf(
+ "fr" to listOf("Abonnement et parrainage","Consulter mon abonnement","Chambres en gestion","Montant mensuel","Échéance","Actif","Expiré ou suspendu","Renouveler","Mensuel","Annuel","Préparer le renouvellement","En attente de confirmation","Aucun paiement n’a été confirmé.","Mon code de parrainage","Filleuls qualifiés","Rattacher un code","Code du parrain","Indisponible","Réessayer","Historique des périodes","Récompenses","Rappels d’échéance"),
+ "en" to listOf("Subscription and referrals","View subscription","Managed rooms","Monthly amount","Expiry","Active","Expired or suspended","Renew","Monthly","Annual","Prepare renewal","Awaiting confirmation","No payment has been confirmed.","My referral code","Qualified referrals","Attach a code","Sponsor code","Unavailable","Try again","Period history","Rewards","Expiry reminders"),
+ "ff-CM" to listOf("Joɓdi e ballal","Hollu joɓdi am","Cuɓi toppitaaɗi","Joɓdi lewru","Ñalngu timmugol","Huuwata","Timmii walla dartii","Hesɗitin","Lewru","Hitaande","Hebul hesɗitingol","Faddu tabbitinol","Joɓdi tabbitinaaka.","Kode ballal am","Ɓe tabbitinaaɓe","Jokkondir kode","Kode ballooɗo","Heɓotaako","Eto kadi","Aslol joɓdi","Njoɓdi ballal","Tintinol timmugol")
+)
+@Composable internal fun BillingPanel(api:LoyableAuth,s:NativeSession,locale:String){
+ val t=billingCopy.getValue(locale);val scope=rememberCoroutineScope()
+ var data by remember{mutableStateOf<JSONObject?>(null)}
+ var intent by remember{mutableStateOf<JSONObject?>(null)}
+ var code by remember{mutableStateOf("")};var mine by remember{mutableStateOf("")}
+ var cadence by remember{mutableStateOf("monthly")};var channel by remember{mutableStateOf("mtn_momo")}
+ var requestId by remember{mutableStateOf<String?>(null)}
+ var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)}
+ fun money(n:Long)=NumberFormat.getIntegerInstance(Locale.forLanguageTag(if(locale=="ff-CM")"fr-CM" else locale)).format(n)+" FCFA"
+ fun action(name:String,body:JSONObject=JSONObject()){
+  if(busy)return;busy=true;error=false;scope.launch{
+   try{
+    val r=withContext(Dispatchers.IO){api.billing(s,name,body)}
+    when(name){
+     "billing_status"->{data=r;if(!r.optBoolean("active"))mine=""}
+     "billing_create_intent"->intent=r.getJSONObject("intent")
+     "billing_referral_code"->mine=if(r.optBoolean("active"))r.getString("code") else ""
+     "billing_attach_referral"->{code="";data=withContext(Dispatchers.IO){api.billing(s,"billing_status")}}
+    }
+   }catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}
+  }
+ }
+ Text(t[0],style=MaterialTheme.typography.titleLarge)
+ Button(enabled=!busy,onClick={action("billing_status")}){Text(t[1])}
+ val d=data
+ if(d!=null){
+  if(!d.optBoolean("configured"))Text(t[17])else{
+   Text(if(d.optBoolean("active"))t[5]else t[6]);Text(t[2]+" : "+d.getInt("rooms"));Text(t[3]+" : "+money(d.getLong("monthly_amount")));Text(t[4]+" : "+if(d.isNull("valid_until"))"—" else d.getString("valid_until"))
+   Text(t[7],style=MaterialTheme.typography.titleMedium)
+   Row(verticalAlignment=Alignment.CenterVertically){RadioButton(cadence=="monthly",{cadence="monthly";requestId=null;intent=null},enabled=!busy);Text(t[8]);if(!d.isNull("annual_amount")){RadioButton(cadence=="annual",{cadence="annual";requestId=null;intent=null},enabled=!busy);Text(t[9])}}
+   Row(verticalAlignment=Alignment.CenterVertically){RadioButton(channel=="mtn_momo",{channel="mtn_momo";requestId=null;intent=null},enabled=!busy);Text("MTN MoMo");RadioButton(channel=="orange_money",{channel="orange_money";requestId=null;intent=null},enabled=!busy);Text("Orange Money")}
+   Button(enabled=!busy&&d.getInt("rooms")>0&&!d.optBoolean("suspended"),onClick={
+    val id=requestId?:UUID.randomUUID().toString().also{requestId=it}
+    action("billing_create_intent",JSONObject().put("request_id",id).put("cadence",cadence).put("channel",channel))
+   }){Text(t[10])}
+   intent?.let{i->Text(money(i.getLong("amount"))+" — "+if(i.getString("status")=="pending")t[11] else i.getString("status"));if(i.getString("status")=="pending")Text(t[12])}
+   Button(enabled=!busy&&d.optBoolean("active"),onClick={action("billing_referral_code")}){Text(t[13])};if(mine.isNotBlank())Text(mine)
+   val refs=d.getJSONObject("referrals");Text(t[14]+" : "+refs.getInt("qualified")+" — "+refs.getInt("progress")+"/3")
+   OutlinedTextField(code,{code=it.uppercase().take(28)},label={Text(t[16])},enabled=!busy,modifier=Modifier.fillMaxWidth())
+   Button(enabled=!busy&&code.matches(Regex("LYR-[A-F0-9]{24}")),onClick={action("billing_attach_referral",JSONObject().put("code",code))}){Text(t[15])}
+   Text(t[19],style=MaterialTheme.typography.titleMedium);val history=d.getJSONArray("history");for(i in 0 until history.length()){val p=history.getJSONObject(i);Text(p.getString("starts_at")+" – "+p.getString("ends_at")+" · "+money(p.getLong("amount")))}
+   Text(t[20],style=MaterialTheme.typography.titleMedium);val rewards=refs.getJSONArray("rewards");for(i in 0 until rewards.length()){val r=rewards.getJSONObject(i);Text(r.getInt("wave").toString()+" · "+r.getString("state"))}
+   Text(t[21],style=MaterialTheme.typography.titleMedium);val reminders=d.getJSONArray("reminders");for(i in 0 until reminders.length()){val r=reminders.getJSONObject(i);Text(r.getString("deadline")+" · "+money(r.getLong("amount")))}
+  }
+ }
+ if(error)Text(t[18],color=MaterialTheme.colorScheme.error)
+ Spacer(Modifier.height(12.dp))
+}

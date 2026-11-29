@@ -50,6 +50,18 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   val password=r.getString("temporary_password");require(password.length in 10..256&&r.optBoolean("require_password_change"))
   return NativeCredential(target.login,password)
  }
+ fun billing(s:NativeSession,action:String,body:JSONObject=JSONObject()):JSONObject{
+  require(s.role=="owner"&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&action in setOf("billing_status","billing_create_intent","billing_referral_code","billing_attach_referral"))
+  val r=request(action,body,s.access)
+  if(action=="billing_status"&&r.optBoolean("configured")){
+   val rooms=r.getInt("rooms");require(rooms>=0&&r.getLong("monthly_amount")==rooms.toLong()*1000L)
+  }
+  if(action=="billing_create_intent"){
+   val i=r.getJSONObject("intent");val count=i.getInt("rooms");val cadence=i.getString("cadence")
+   require(count>0&&i.getInt("unit_price")==1000&&cadence in setOf("monthly","annual")&&i.getLong("amount")==count.toLong()*1000L*(if(cadence=="annual")10L else 1L)&&i.getString("status") in setOf("pending","confirmed","cancelled","refunded"))
+  }
+  return r
+ }
  fun logout(token:String){request("logout",JSONObject(),token)}
  private fun parse(j:JSONObject):NativeSession{
   val a=j.getJSONObject("account");val member=a.getString("member_id");val org=a.getString("organization_id");val role=a.getString("role_code")
