@@ -1,4 +1,4 @@
-# Targeted replay of existing Chromium recipe 46267106841 after locator correction; no test or workflow behavior changed.
+# Targeted replay of existing Chromium recipe 46269109390 after exact-label correction; no test or workflow behavior changed.
 name: LOYABLE N1 — local Supabase Auth
 on:
   push:
