@@ -5,7 +5,10 @@ import org.json.JSONObject
 import java.net.URL
 import java.util.UUID
 import javax.net.ssl.HttpsURLConnection
-internal data class NativeSession(val member:String,val org:String,val role:String,val expiresAt:Long,val access:String,val refresh:String?,val device:String,val mustChange:Boolean,val legalAccepted:Boolean,val discoveryCompleted:Boolean=false,val tourCompleted:Boolean=false)
+internal data class NativeSite(val id:String,val name:String)
+internal data class NativeRecovery(val id:String,val login:String,val name:String)
+internal data class NativeCredential(val login:String,val password:String)
+internal data class NativeSession(val member:String,val org:String,val role:String,val expiresAt:Long,val access:String,val refresh:String?,val device:String,val mustChange:Boolean,val legalAccepted:Boolean,val discoveryCompleted:Boolean=false,val tourCompleted:Boolean=false,val sites:List<NativeSite> = emptyList())
 internal object NativeScope {
  fun valid(app:String,member:String,org:String,role:String,expiry:Long,now:Long)=app=="LOYABLE"&&member.isNotBlank()&&org.isNotBlank()&&role in setOf("owner","manager","concierge","tenant","publisher","support")&&expiry>now
 }
@@ -29,6 +32,24 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
  fun acceptLegal(token:String,kind:String,version:String,locale:String){check(request("accept_legal_document",JSONObject().put("kind",kind).put("version",version).put("locale",locale).put("accepted",true),token).optBoolean("accepted"))}
  fun onboard(token:String,step:String){val r=request("complete_onboarding_step",JSONObject().put("step",step),token);check(r.optBoolean("completed")&&r.optString("step")==step)}
  fun verifyPinReset(token:String,password:String){require(password.isNotBlank()&&password.length<=256);check(request("verify_pin_reset",JSONObject().put("current_password",password),token).optBoolean("verified"))}
+ fun provisionMember(s:NativeSession,name:String,role:String,sites:List<String>):NativeCredential{
+  require(s.role=="owner"&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&name.isNotBlank()&&name.length<=120&&role in setOf("manager","concierge")&&sites.isNotEmpty()&&sites.distinct().size==sites.size&&sites.all{site->s.sites.any{it.id==site}})
+  val r=request("provision_member",JSONObject().put("organization_id",s.org).put("display_name",name).put("role_code",role).put("site_ids",org.json.JSONArray(sites)),s.access)
+  val login=r.getString("login_id");val password=r.getString("temporary_password")
+  require(login.matches(Regex("LY-[A-Z0-9]{4,12}"))&&password.length in 10..256&&r.optBoolean("require_password_change"))
+  return NativeCredential(login,password)
+ }
+ fun recoveryRequests(s:NativeSession):List<NativeRecovery>{
+  require(s.role=="owner"&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted)
+  val rows=request("list_recovery_requests",JSONObject(),s.access).getJSONArray("requests")
+  return (0 until rows.length()).map{val r=rows.getJSONObject(it);val login=r.getString("login_id");require(login.matches(Regex("LY-[A-Z0-9]{4,12}")));NativeRecovery(r.getString("id"),login,r.getString("display_name"))}
+ }
+ fun completeRecovery(s:NativeSession,target:NativeRecovery,note:String):NativeCredential{
+  require(s.role=="owner"&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&note.length in 10..500)
+  val r=request("complete_recovery",JSONObject().put("request_id",target.id).put("identity_check_note",note),s.access)
+  val password=r.getString("temporary_password");require(password.length in 10..256&&r.optBoolean("require_password_change"))
+  return NativeCredential(target.login,password)
+ }
  fun logout(token:String){request("logout",JSONObject(),token)}
  private fun parse(j:JSONObject):NativeSession{
   val a=j.getJSONObject("account");val member=a.getString("member_id");val org=a.getString("organization_id");val role=a.getString("role_code")
@@ -40,7 +61,9 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   val access=j.getString("access_token");val refresh=j.getString("refresh_token");val device=j.getString("device_id")
   require(access.length>=20&&validRefresh(refresh)&&device.isNotBlank())
   val legal=a.optJSONArray("accepted_legal_documents");val versions=(0 until (legal?.length()?:0)).map{legal!!.getString(it)}
-  return NativeSession(member,org,role,expiry,access,refresh,device,j.getBoolean("require_password_change"),"terms:2026-11-v1" in versions&&"privacy:2026-11-v1" in versions,a.optBoolean("discovery_completed"),a.optBoolean("tour_completed"))
+  val named=a.optJSONArray("active_sites")
+  val allowed=(0 until (named?.length()?:0)).map{val x=named!!.getJSONObject(it);NativeSite(x.getString("id"),x.getString("name"))}.filter{it.id in ids&&it.name.isNotBlank()}.distinctBy{it.id}
+  return NativeSession(member,org,role,expiry,access,refresh,device,j.getBoolean("require_password_change"),"terms:2026-11-v1" in versions&&"privacy:2026-11-v1" in versions,a.optBoolean("discovery_completed"),a.optBoolean("tour_completed"),allowed)
  }
  private fun request(action:String,body:JSONObject,token:String?=null):JSONObject{
   require(endpoint.startsWith("https://")&&publicKey.isNotBlank())
