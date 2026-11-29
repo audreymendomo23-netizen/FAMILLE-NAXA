@@ -1,6 +1,6 @@
 # LOYABLE — Document de continuité produit et technique
 
-> Version : 1.3 — registre de reprise opérationnel  
+> Version : 1.4 — clôture directe et capitalisation des preuves  
 > Date de mise à jour : 29 novembre 2026 — état de qualification N0–N3  
 > Dépôt : `audreymendomo23-netizen/FAMILLE-NAXA`  
 > Branche documentaire : `work/loyable-capitalisation-20261129`  
@@ -9,7 +9,7 @@
 
 ## 0. POINT DE REPRISE OBLIGATOIRE — 29 novembre 2026
 
-**Lire cette section avant toute reprise IA. Règle impérative validée le 29 novembre : traiter chaque point rouge directement jusqu'au VERT démontré (code, interface si applicable, persistance, droits, recettes fonctionnelles positives et négatives, CI). Le jaune est un état transitoire, jamais un objectif de passe ni un motif de demander une nouvelle relance. Pendant les CI, traiter les autres écarts ; à chaque résultat disponible, examiner les journaux, corriger et relancer sans régression. Ne pas inventer de verdict, déclarer explicitement les dépendances ou blocages externes.** Elle remplace les anciens statuts de progression (les sections historiques restent des preuves). Branche active `work/loyable-capitalisation-20261129`, référence de preuve `f21e78ae7199a410e4bd8762d2231340e6136338`. Ne jamais reconstruire un point vert ; seulement rejouer la non-régression. Si un échec apparaît, lire son journal, localiser l'assertion et corriger uniquement l'écart démontré. Ne jamais convertir un test local en validation de production. Un point jaune n'est pas terminé. Un point rouge est à construire ou reste bloqué sur le périmètre indiqué.
+**Lire cette section avant toute reprise IA. Règle impérative validée le 29 novembre : traiter chaque point rouge directement jusqu'au VERT démontré (code, interface si applicable, persistance, droits, recettes fonctionnelles positives et négatives, CI). Le jaune est un état transitoire, jamais un objectif de passe ni un motif de demander une nouvelle relance. Pendant les CI, traiter les autres écarts ; à chaque résultat disponible, examiner les journaux, corriger et relancer sans régression. Ne pas inventer de verdict, déclarer explicitement les dépendances ou blocages externes.** Elle remplace les anciens statuts de progression (les sections historiques restent des preuves). Branche active `work/loyable-capitalisation-20261129`, référence de base intégralement verte `3f4b92c9fdf405f4e96c2d5ba00840df98d3ceb4` ; extension N3 Storage/Web qualifiée sur `4924868b2adeece21c27dae453031714b7b53caf`. Ne jamais reconstruire un point vert ; seulement rejouer la non-régression. Si un échec apparaît, lire son journal, localiser l'assertion et corriger uniquement l'écart démontré. Ne jamais convertir un test local en validation de production. Un point jaune n'est pas terminé. Un point rouge est à construire ou reste bloqué sur le périmètre indiqué.
 
 | ID | Niveau / fonctionnalité | État | Preuve ou reprise exacte |
 |---|---|---|---|
@@ -38,15 +38,18 @@
 | R04 | N2 compensation des récompenses et remboursement entitlement | 🔴 à arbitrer | ne pas inventer de débit automatique |
 | R05 | N2 quantité issue du patrimoine et garde métier générale | 🔴 | intégrer à N4 puis routes métier, pas de quantité fictive |
 | V19 (ex-Y06) | N3 brouillons locataires et pièces jointes privées locales | 🟢 local | [46242892082](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46242892082) LOYABLE_N3_PRIVATE_DRAFT_WEB_PASS ; instrumentation [46242892148](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46242892148) ; stockage distant distinct |
-| R07 | N3 reprise automatique, conflits métier et stockage privé | 🔴 | réutiliser file scoped existante ; pas de validation financière offline |
+| V20 (partie ex-R07) | N3 stockage privé distant (Supabase local), contrat staging tenant, octets réels | 🟢 local | [46243668859](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46243668859) LOYABLE_N3_PRIVATE_STORAGE_PASS : immutabilité, collision, MIME, refus ACL et suppression ; ne pas reconstruire |
+| V21 (partie ex-R07) | N3 reprise automatique Web d'une lecture de rappel | 🟢 local | même run, LOYABLE_N3_OFFLINE_READ_PASS ; recette sans clic depuis 4924868b |
+| Y07 (partie ex-R07) | N3 reprise automatique Android + UI brouillons native + refus rattachement terminé | 🟡 | 16481076, CI natif 46243836574 et Auth 46243836520 en cours ; examiner les journaux |
+| R07 | N3 généralisation des conflits aux événements métier futurs, rattachement au logement et stockage hébergé | 🔴 dépendances | N4/N5 pour objets et règles métier réels ; environnement distant autorisé pour activation Storage, aucune validation financière offline |
 | R08 | N4 patrimoine, bail, loyers, comptabilité | 🔴 chantier suivant | CAP-10–22 |
 | R09 | N5 locataires métier, marketplace, maintenance | 🔴 hors socle déjà livré | CAP-23–30 ; conserver identités/QR N1 |
 | R10 | N6 notifications globales, support, IA, administration transverse | 🔴 hors composants déjà livrés | CAP-08–09, 34–37 |
 | R11 | N7/N8 qualification globale et livraison autorisée | 🔴 | aucune production annoncée |
 
-**Bilan de référence :** 19 lignes vertes (dont une historique explicitement bornée), 1 jaune, 10 rouges. Ce registre est un regroupement de travaux, pas un pourcentage du cahier complet. Baseline ff806131 : 7/7 SUCCESS. Candidat 3f4b92c9 : 8/8 SUCCESS ; trois parcours natifs connectés passés sans skip. Échec sticker b086062a (46241097406) : téléchargement Ubuntu zbar indisponible, puis SUCCESS f21e78ae, ne pas refaire le visuel. Les N0–N2 restent clos par arbitrage de pilotage, réserves et recettes de non-régression actives.
+**Bilan de référence :** 21 lignes vertes (dont une historique explicitement bornée), 2 jaunes, 10 rouges. Ce registre est un regroupement de travaux, pas un pourcentage du cahier complet. Baseline ff806131 : 7/7 SUCCESS. Candidat 3f4b92c9 : 8/8 SUCCESS ; trois parcours natifs connectés passés sans skip. Échec sticker b086062a (46241097406) : téléchargement Ubuntu zbar indisponible, puis SUCCESS f21e78ae, ne pas refaire le visuel. Les N0–N2 restent clos par arbitrage de pilotage, réserves et recettes de non-régression actives.
 
-**Ordre de reprise :** 1) consulter HEAD et les 8 workflows déclenchés par `docs/loyable/qualification/bulk-n0-n2.md` ; 2) corriger uniquement les échecs nouveaux de Y03 et nouveaux écarts N3 ; 3) construire R06/R07 par lot avec contrats métier existants, puis N4. Chaque passe doit produire un écart avant/après mesurable, commit, recettes positives/négatives et mise à jour de cette section. Aucun autre dépôt ou application à modifier. Aucun frais non approuvé. Ne pas relancer inutilement des travaux verts.
+**Ordre de reprise :** 1) consulter HEAD et les 8 workflows déclenchés par `docs/loyable/qualification/bulk-n0-n2.md` ; 2) corriger uniquement les échecs nouveaux de Y03 et nouveaux écarts N3 ; 3) achever les preuves Y07 et intégrer le contrat N3 déjà vert au patrimoine N4 puis à N5 ; ne pas reconstruire R06/V19/V20/V21. Chaque passe doit produire un écart avant/après mesurable, commit, recettes positives/négatives et mise à jour de cette section. Aucun autre dépôt ou application à modifier. Aucun frais non approuvé. Ne pas relancer inutilement des travaux verts.
 
 Ce document est la référence de reprise spécifique à LOYABLE. Il distingue les décisions validées [V], les propositions d'architecture à confirmer [P], les points encore ouverts [O] et les constats vérifiés [C]. Une exigence inscrite ici n'est pas réputée développée ou testée.
 
@@ -925,3 +928,7 @@ N3 : parcours Chromium réel hors réseau puis relecture après reconnexion, ret
 
 ## 47. Extension contradictoire N3 native réelle
 Commit 4924868b : N0 46243668885, N2 46243668912, N3 SQL 46243668902, sticker 46243668854 SUCCESS au relevé ; Auth 46243668859, fondation 46243668907, Android 46243668853, natif 46243668849 en cours. Ajout recette native interruption transport puis retour réseau sans clic, brouillon Compose et restauration/suppression après changement d'espace, preuve XML des tests N3 non skipped. Le stockage distant refuse également les rattachements terminés. Les résultats de ces nouvelles extensions restent à relever. Aucun envoi métier, aucune mutation hébergée.
+
+
+## 48. Capitalisation des preuves de stockage privé et reprise Web
+Sur 4924868b, Auth 46243668859 SUCCESS, marqueurs effectivement lus LOYABLE_N3_PRIVATE_STORAGE_PASS, LOYABLE_N3_OFFLINE_READ_PASS (reprise automatique, recette sans clic), LOYABLE_N3_PRIVATE_DRAFT_WEB_PASS. N0 46243668885, N1 fondation 46243668907, N2 46243668912, N3 SQL 46243668902, sticker 46243668854 SUCCESS, Android 46243668853 et natif 46243668849 en cours au relevé. Sur 16481076, N0 46243836643, N2 46243836518, N3 SQL 46243836516, N1 fondation 46243836517 et sticker 46243836580 SUCCESS ; Auth 46243836520, instrumenté 46243836554, natif 46243836574 en cours. Preuves locales pour les trois écarts initiaux acquises sur leur tranche implémentée ; l'intégration logement, contrats et maintenance réelle relève des futurs objets métier, la production distante reste distincte. Cette mise à jour documentaire ne modifie pas le code qualifié et ne redéclenche pas la CI.
