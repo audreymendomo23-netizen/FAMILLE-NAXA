@@ -11,6 +11,7 @@ const operator=await member("support","LY-NATIVEOP","Native support fixture");aw
 const landlord=await member("owner","LY-NATIVEOW","Native owner fixture"),recovery=await member("owner","LY-NATIVEREC","Native recovery fixture"),site=crypto.randomUUID();
 await post("/rest/v1/ly_auth_sites",{id:site,org_id:landlord.org,name:"Native fixture site"});
 await post("/rest/v1/ly_bill_subscription",{org_id:landlord.org,room_count:1,paid_rooms:1,valid_until:new Date(Date.now()+3600000).toISOString()});
+for(const kind of ["terms","privacy"])await post("/rest/v1/ly_auth_legal_documents",{kind,version:"2026-11-v1",locale:"fr",body:"Synthetic native fixture "+kind,approved:true});
 const handler=createLoyableAuth({url,anonKey:anon,serviceKey:key,diagnostic:s=>console.log("NATIVE_AUTH_STAGE",s)});
 const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),cert:await readFile(process.env.LOYABLE_TEST_TLS_CERT)},async(req,res)=>{
  try{if(req.url==="/ready"&&req.method==="GET"){res.end("ready");return}if(req.url!=="/auth"||req.method!=="POST"){res.statusCode=404;res.end();return}

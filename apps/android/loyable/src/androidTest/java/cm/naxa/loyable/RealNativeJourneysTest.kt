@@ -66,21 +66,24 @@ class RealNativeJourneysTest{
   val resetId=text("central-login");val resetPw=text("central-password");assertTrue(resetId==landlord.getString("login"));assertTrue(api.login(resetId,resetPw,false).mustChange)
   click("Masquer définitivement")
  }
- @Test fun tenantQrRealCreateDecodeLoginRevoke(){
+ @Test fun tenantUniversalAccountAndMembership(){
   val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord")
   val initial=api.login(landlord.getString("login"),landlord.getString("password"),true)
-  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){TenantAccounts(api,initial,"fr")}}}
-  fill("tenant-name","Native QR fixture tenant");rule.onNodeWithTag("tenant-site-"+initial.sites.single().id).performScrollTo().performClick();click("Créer l’accès locataire")
-  val id=text("tenant-login");val pw=text("tenant-password");val link=text("tenant-link");rule.onNodeWithTag("tenant-qr").assertExists()
-  val token=requireNotNull(TenantEntry.parse(link));val matrix=TenantEntry.matrix(token);val pixels=IntArray(matrix.width*matrix.height){i->if(matrix[i%matrix.width,i/matrix.width])0xff000000.toInt() else -1}
-  val scanned=MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(matrix.width,matrix.height,pixels)))).text
-  assertTrue(scanned==link);assertTrue(runCatching{api.login(id,pw,true)}.exceptionOrNull() is AuthFailure)
-  val entered=api.login(id,pw,true,requireNotNull(TenantEntry.parse(scanned)));assertTrue(entered.role=="tenant"&&entered.org==initial.org&&entered.mustChange&&entered.sites.size==1)
-  click("Masquer définitivement");click("Afficher les locataires")
-  visible("Révoquer le lien");rule.onNodeWithText("Révoquer le lien").performScrollTo().performClick()
-  visible("Confirmer la révocation ?");rule.onAllNodesWithText("Révoquer le lien").onLast().performScrollTo().performClick()
-  rule.waitUntil(15000){rule.onAllNodesWithText("Confirmer la révocation ?").fetchSemanticsNodes().isEmpty()}
-  assertTrue(runCatching{api.refresh(requireNotNull(entered.refresh))}.exceptionOrNull() is AuthFailure)
-  assertTrue(runCatching{api.login(id,pw,true,token)}.exceptionOrNull() is AuthFailure)
+  lateinit var current:MutableState<NativeSession>
+  rule.setContent{MaterialTheme{current=remember{mutableStateOf(initial)};Column(Modifier.verticalScroll(rememberScrollState())){key(current.value.member){if(current.value.role=="owner")TenantAccounts(api,current.value,"fr") else TenantMemberships(api,current.value,"fr")}}}}
+  val link=text("tenant-link");assertEquals(TenantEntry.LINK,link);val matrix=TenantEntry.matrix();val pixels=IntArray(matrix.width*matrix.height){i->if(matrix[i%matrix.width,i/matrix.width])0xff000000.toInt() else -1};assertEquals(link,MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(matrix.width,matrix.height,pixels)))).text)
+  fill("tenant-name","Native universal fixture tenant");rule.onNodeWithTag("tenant-site-"+initial.sites.single().id).performScrollTo().performClick();click("Créer un compte personnel")
+  val id=text("tenant-login");val pw=text("tenant-password");assertEquals(link,text("tenant-link"));click("Masquer définitivement")
+  val entered=api.login(id,pw,true);assertTrue(entered.role=="tenant"&&entered.org!=initial.org&&entered.mustChange&&entered.sites.isEmpty())
+  val nextPassword="Native-Tenant!"+java.util.UUID.randomUUID()
+  val changed=api.changePassword(entered,pw,nextPassword,true)
+  for(kind in listOf("terms","privacy"))api.acceptLegal(changed.access,kind,"2026-11-v1","fr")
+  for(step in listOf("discovery","tour"))api.onboard(changed.access,step)
+  val ready=api.refresh(requireNotNull(changed.refresh));assertTrue(ready.legalAccepted&&ready.discoveryCompleted&&ready.tourCompleted)
+  rule.runOnIdle{current.value=ready};click("Accepter");visible("Native owner fixture — Native fixture site — Actif")
+  rule.runOnIdle{current.value=initial};click("Afficher les rattachements");click("Terminer le rattachement");visible("Confirmer la fin du rattachement ?");rule.onAllNodesWithText("Terminer le rattachement").onLast().performScrollTo().performClick()
+  rule.waitUntil(15000){rule.onAllNodesWithText("Confirmer la fin du rattachement ?").fetchSemanticsNodes().isEmpty()}
+  val restored=api.refresh(requireNotNull(ready.refresh));assertEquals(ready.member,restored.member)
+  rule.runOnIdle{current.value=restored};visible("Native owner fixture — Native fixture site — Terminé")
  }
 }
