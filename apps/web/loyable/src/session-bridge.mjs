@@ -1,0 +1,36 @@
+// LOYABLE same-origin browser session boundary; no credentials/tokens in JS or localStorage.
+const names={access:"__Host-ly-access",refresh:"__Host-ly-refresh",device:"__Host-ly-device",remember:"__Host-ly-remember"};
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function cookies(req){const m=new Map();for(const part of (req.headers.get("cookie")??"").split(";")){const p=part.indexOf("=");if(p<0)continue;try{m.set(part.slice(0,p).trim(),decodeURIComponent(part.slice(p+1)))}catch{}}return m}
+function set(h,name,value,maxAge){h.append("Set-Cookie",name+"="+encodeURIComponent(value)+"; Path=/; Secure; HttpOnly; SameSite=Strict"+(maxAge===undefined?"":"; Max-Age="+maxAge))}
+const clear=h=>{for(const name of Object.values(names))set(h,name,"",0)};
+const reply=(status,body,h=new Headers())=>{h.set("Content-Type","application/json");h.set("Cache-Control","no-store");return new Response(JSON.stringify(body),{status,headers:h})};
+export async function handleBrowserSession(req,{endpoint,publicKey,fetcher=fetch}){
+ const url=new URL(req.url);const action=url.pathname.split("/").pop();
+ if(req.method!=="POST"||req.headers.get("origin")!==url.origin||req.headers.get("sec-fetch-site")==="cross-site"||!["login","refresh","logout","request_recovery","change_password"].includes(action))return reply(403,{message:"Requête refusée."});
+ let body;try{const raw=await req.text();if(raw.length>8192)throw Error();body=JSON.parse(raw);if(body.app_code!=="loyable"||body.action!==action)throw Error()}catch{return reply(400,{message:"Requête refusée."})}
+ let api;try{api=new URL(endpoint);if(api.protocol!=="https:"||api.username||api.password||api.search||api.hash||!publicKey)throw Error()}catch{return reply(503,{message:"Service indisponible."})}
+ const c=cookies(req),headers=new Headers(),isLogin=action==="login",remember=isLogin?body.remember_device===true:c.get(names.remember)==="yes";
+ let installation=c.get(names.device);if(!uuid.test(installation??""))installation=crypto.randomUUID();
+ const input={app_code:"loyable",action,device:{installation_id:installation,platform:"web",label:"Web"},remember_device:remember};
+ if(isLogin||action==="request_recovery"){input.identifier=String(body.identifier??"");if(isLogin)input.password=String(body.password??"");else input.request_note=String(body.request_note??"").slice(0,500)}
+ if(action==="refresh"){if(!remember||!c.get(names.refresh))return reply(401,{message:"Session expirée."});input.refresh_token=c.get(names.refresh)}
+ if(action==="change_password"){input.current_password=String(body.current_password??"");input.new_password=String(body.new_password??"");input.refresh_token=c.get(names.refresh)??""}
+ const bearer=action==="change_password"||action==="logout"?c.get(names.access):undefined;
+ if((action==="logout"||action==="change_password")&&!bearer){if(action==="logout")clear(headers);return reply(401,{message:"Session expirée."},headers)}
+ try{
+  const upstream=await fetcher(api,{method:"POST",headers:{apikey:publicKey,Authorization:"Bearer "+(bearer??publicKey),"Content-Type":"application/json"},body:JSON.stringify(input),redirect:"error",cache:"no-store"});
+  if(action==="logout"){clear(headers);return reply(upstream.ok?200:401,{signed_out:upstream.ok},headers)}
+  if(!upstream.ok){if(action==="refresh"&&(upstream.status===401||upstream.status===403))clear(headers);return reply(upstream.status===429?429:upstream.status===401||upstream.status===403?401:503,{message:"Demande non aboutie."},headers)}
+  const j=await upstream.json();
+  if(action==="request_recovery")return reply(j.accepted===true?200:503,{accepted:j.accepted===true});
+  const a=j.account;
+  if(j.app_code!=="loyable"||typeof j.access_token!=="string"||j.access_token.length<20||j.access_token.length>3000||typeof j.refresh_token!=="string"||j.refresh_token.length<20||j.refresh_token.length>3000||!Number.isSafeInteger(j.expires_in)||j.expires_in<1||j.expires_in>86400||typeof j.device_id!=="string"||typeof j.require_password_change!=="boolean"||!a||!["owner","manager","concierge","tenant","publisher","support"].includes(a.role_code)||typeof a.member_id!=="string"||typeof a.organization_id!=="string"||!Array.isArray(a.active_site_ids)||!a.active_site_ids.every(x=>typeof x==="string"))throw Error("invalid response");
+  // A non-remembered browser session cannot be restored by the refresh route.
+  set(headers,names.access,j.access_token,j.expires_in);
+  set(headers,names.refresh,j.refresh_token,remember?30*86400:undefined);
+  set(headers,names.device,installation,remember?30*86400:undefined);
+  set(headers,names.remember,remember?"yes":"no",remember?30*86400:undefined);
+  return reply(200,{app_code:"loyable",device_id:j.device_id,expires_in:j.expires_in,require_password_change:j.require_password_change,account:{member_id:a.member_id,organization_id:a.organization_id,role_code:a.role_code,active_site_ids:a.active_site_ids,accepted_legal_documents:Array.isArray(a.accepted_legal_documents)?a.accepted_legal_documents.filter(x=>typeof x==="string"):[]}},headers)
+ }catch{if(action==="logout")clear(headers);return reply(503,{message:"Service indisponible."},headers)}
+}

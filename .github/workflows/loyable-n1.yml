@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test docs/loyable/qualification/n1-session.test.mjs
+      - run: node --test docs/loyable/qualification/n1-session.test.mjs docs/loyable/qualification/n1-browser-bridge.test.mjs
       - run: npm install --workspace @famille/loyable-web --include-workspace-root=false --ignore-scripts
       - run: npm run build --workspace @famille/loyable-web
       - run: test -s apps/web/loyable/dist/loyable-logo.jpg && test -s apps/web/loyable/dist/sw.js
