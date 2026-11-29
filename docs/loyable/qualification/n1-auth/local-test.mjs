@@ -136,3 +136,30 @@ if(process.env.LOYABLE_REAL_BROWSER==="1"){
  const {launchRealBrowserJourney}=await import("./real-browser.mjs");
  await launchRealBrowserJourney({handler:h,anonKey:anon,identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString()},key,"PATCH")}});
 }
+
+// N2 authenticated matching of synthetic carrier messages, on a disposable stack.
+await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString()},key,"PATCH");
+const parentCode=(await (await req("billing_referral_code",{},ls.access_token,legalDevice)).json()).code;assert.match(parentCode,/^LYR-[A-F0-9]{24}$/);
+assert.equal((await req("billing_attach_referral",{code:parentCode},second.access_token,secondDevice)).status,200);
+assert.equal((await req("billing_attach_referral",{code:parentCode},second.access_token,secondDevice)).status,409);
+let parentStatus=(await (await req("billing_status",{},ls.access_token,legalDevice)).json());assert.equal(parentStatus.referrals.members.length,1);assert.equal(parentStatus.referrals.members[0].state,"pending");
+assert.equal(parentStatus.reminders[0].state,"sent");const deadline=parentStatus.reminders[0].deadline;
+assert.equal((await req("billing_reminder_read",{deadline},second.access_token,secondDevice)).status,409);
+assert.equal((await req("billing_reminder_read",{deadline},ls.access_token,legalDevice)).status,200);
+assert.equal((await (await req("billing_status",{},ls.access_token,legalDevice)).json()).reminders[0].state,"read");
+const receiver=(await call("/rest/v1/ly_auth_devices?id=eq."+m.device_id+"&select=id,session_id",undefined,key,"GET"))[0];assert.ok(receiver?.session_id);
+for(const channel of ["mtn_momo","orange_money"]){
+ await call("/rest/v1/ly_bill_beneficiary_device",{device_id:receiver.id,channel,session_id:receiver.session_id,destination:"699000001"});
+ const quote=await req("billing_create_intent",{request_id:crypto.randomUUID(),cadence:"monthly",channel},second.access_token,secondDevice);assert.equal(quote.status,200);const pay=(await quote.json()).intent;assert.equal(pay.amount,1000);
+ const nowAt=new Date();const occurred=new Date(Math.floor(nowAt.getTime()/1000)*1000).toISOString();const local=new Date(new Date(occurred).getTime()+3600000).toISOString().slice(0,19).replace("T"," ");
+ const ref=channel==="mtn_momo"?"TESTMTN00001":"TESTOM000001";
+ const sms=channel==="mtn_momo"?"Vous avez recu 1000 FCFA de Fixture (699000002) sur votre compte Mobile Money a "+local+". Financial transaction ID: "+ref:"Payment de 699000001 Fixture par 699000002 Fixture reussi. Informations detaillees: ID transaction: "+ref+", Montant transaction: 1000 FCFA";
+ const declared=await req("billing_declare_credit",{intent_id:pay.id,reference:ref,payer:"699000002",occurred_at:occurred},second.access_token,secondDevice);assert.equal(declared.status,200);assert.equal((await declared.json()).status,"pending");
+ const body={capture_source:"sms_receiver",channel,sender_origin_id:channel==="mtn_momo"?"MobileMoney":"OrangeMoney",sms,captured_at:occurred};
+ assert.equal((await req("billing_capture_credit",body,second.access_token,secondDevice)).status,401);
+ assert.equal((await req("billing_capture_credit",{...body,sender_origin_id:"FixtureWrongSender"},m.access_token,opDevice)).status,401);
+ const captured=await req("billing_capture_credit",body,m.access_token,opDevice);assert.equal(captured.status,200);assert.equal((await captured.json()).status,"confirmed");
+ const replay=await req("billing_capture_credit",body,m.access_token,opDevice);assert.equal(replay.status,200);assert.equal((await replay.json()).status,"confirmed");
+}
+parentStatus=(await (await req("billing_status",{},ls.access_token,legalDevice)).json());assert.equal(parentStatus.referrals.qualified,1);assert.equal(parentStatus.referrals.members[0].state,"qualified");assert.equal(parentStatus.referrals.members[0].cadence,"monthly");assert.ok(!JSON.stringify(parentStatus.referrals).includes("699000002"));
+console.log("LOYABLE_N2_DUAL_CARRIER_PASS: local real Auth REST and synthetic MTN/Orange credit, denied client confirmation, referral qualification, inbox read and replay");
