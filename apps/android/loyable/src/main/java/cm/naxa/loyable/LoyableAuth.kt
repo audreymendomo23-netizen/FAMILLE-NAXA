@@ -10,7 +10,7 @@ internal data class NativeRecovery(val id:String,val login:String,val name:Strin
 internal data class NativeCredential(val login:String,val password:String)
 internal data class NativeSession(val member:String,val org:String,val role:String,val expiresAt:Long,val access:String,val refresh:String?,val device:String,val mustChange:Boolean,val legalAccepted:Boolean,val discoveryCompleted:Boolean=false,val tourCompleted:Boolean=false,val sites:List<NativeSite> = emptyList())
 internal object NativeScope {
- fun valid(app:String,member:String,org:String,role:String,expiry:Long,now:Long)=app=="LOYABLE"&&member.isNotBlank()&&org.isNotBlank()&&role in setOf("owner","manager","concierge","tenant","publisher","support")&&expiry>now
+ fun valid(app:String,member:String,org:String,role:String,expiry:Long,now:Long)=app=="LOYABLE"&&member.isNotBlank()&&org.isNotBlank()&&role in setOf("owner","manager","concierge","associate","tenant","publisher","support")&&expiry>now
 }
 internal fun validRefresh(token:String)=token.isNotEmpty()&&token.length<=3000&&!token.any{it.isWhitespace()}
 internal class AuthFailure(val status:Int):IllegalStateException("request_failed")
@@ -35,7 +35,7 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
  fun onboard(token:String,step:String){val r=request("complete_onboarding_step",JSONObject().put("step",step),token);check(r.optBoolean("completed")&&r.optString("step")==step)}
  fun verifyPinReset(token:String,password:String){require(password.isNotBlank()&&password.length<=256);check(request("verify_pin_reset",JSONObject().put("current_password",password),token).optBoolean("verified"))}
  fun provisionMember(s:NativeSession,name:String,role:String,sites:List<String>):NativeCredential{
-  require(s.role=="owner"&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&name.isNotBlank()&&name.length<=120&&role in setOf("manager","concierge")&&sites.isNotEmpty()&&sites.distinct().size==sites.size&&sites.all{site->s.sites.any{it.id==site}})
+  require(s.role=="owner"&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&name.isNotBlank()&&name.length<=120&&role in setOf("manager","concierge","associate")&&sites.isNotEmpty()&&sites.distinct().size==sites.size&&sites.all{site->s.sites.any{it.id==site}})
   val r=request("provision_member",JSONObject().put("organization_id",s.org).put("display_name",name).put("role_code",role).put("site_ids",org.json.JSONArray(sites)),s.access)
   val login=r.getString("login_id");val password=r.getString("temporary_password")
   require(login.matches(Regex("LY-[A-Z0-9]{4,12}"))&&password.length in 10..256&&r.optBoolean("require_password_change"))
@@ -75,7 +75,7 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   require(r.getString("lookup_id")==lookup&&r.getInt("template_version")==1);return r
  }
  fun property(s:NativeSession,operation:String,input:JSONObject=JSONObject()):JSONObject{
-  require((s.role=="owner"||(s.role=="tenant"&&operation in setOf("bulk_list","declare_rent","contract_get","read_rent_reminder","proof_put","proof_get","submit_lease_request")))&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())
+  require((s.role=="owner"||s.role=="manager"||(s.role=="associate"&&operation=="associate_view")||(s.role=="tenant"&&operation in setOf("bulk_list","declare_rent","contract_get","read_rent_reminder","proof_put","proof_get","submit_lease_request")))&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())
   val r=request("property_workspace",JSONObject().put("operation",operation).put("input",input),s.access)
   require(r.optBoolean("ok"));return r.getJSONObject("data")
  }
