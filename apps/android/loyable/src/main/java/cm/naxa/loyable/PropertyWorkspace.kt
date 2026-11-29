@@ -34,6 +34,6 @@ import java.util.UUID
    3->{choice(t[18],rows("dues").filter{it.getLong("balance")>0},due,{due=it},{it.getString("due_on")+" — "+it.getLong("balance")+" FCFA"});field(19,amount){amount=it};listOf("cash" to "Espèces / Cash","mtn_momo" to "MTN MoMo","orange_money" to "Orange Money").forEach{(id,name)->Row{RadioButton(channel==id,{channel=id},enabled=!busy);Text(name)}};field(20,reference){reference=it};Row{Checkbox(confirm,{confirm=it},enabled=!busy,modifier=Modifier.testTag("property-confirm"));Text(t[21])};Button(enabled=!busy&&due.isNotEmpty()&&money(amount)&&reference.isNotBlank()&&confirm,onClick={run("confirm_payment",JSONObject().put("due_id",due).put("amount",amount.toLong()).put("channel",channel).put("reference",reference.trim()))}){Text(t[22])};rows("payments").forEach{r->key(r.getString("id")){Text(r.getString("reference")+" — "+r.getLong("amount")+" FCFA");if(!r.isNull("lookup_id"))ReceiptArchive(api,s,locale,r.getString("lookup_id"))}};rows("quittances").forEach{q->key("qt-"+q.getString("id")){Text((if(locale=="en")"Rent discharge" else if(locale=="ff-CM")"Ɗerewol njoɓdi" else "Quittance de loyer")+" — "+q.getString("period")+" — "+q.getString("unit"));ReceiptArchive(api,s,locale,q.getString("lookup_id"),true)}}}
   }
  }
- data?.let{PropertyFinance(it,locale,busy){op,payload->run(op,payload)}}
+ data?.let{PropertyFinance(api,s,it,locale,busy){op,payload->run(op,payload)}}
  if(message.isNotEmpty())Text(message);Spacer(Modifier.height(12.dp))
 }

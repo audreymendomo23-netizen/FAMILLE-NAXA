@@ -1,6 +1,6 @@
 begin;
 do $ly$
-declare o uuid:=gen_random_uuid();a uuid:=gen_random_uuid();au uuid:=gen_random_uuid();s uuid:=gen_random_uuid();dev uuid:=gen_random_uuid();personal uuid:=gen_random_uuid();tenant uuid:=gen_random_uuid();tu uuid:=gen_random_uuid();mem uuid:=gen_random_uuid();unit uuid:=gen_random_uuid();lease uuid:=gen_random_uuid();due uuid:=gen_random_uuid();pay uuid:=gen_random_uuid();inp jsonb;r jsonb;arch jsonb;lookup uuid;td uuid:=gen_random_uuid();
+declare o uuid:=gen_random_uuid();a uuid:=gen_random_uuid();au uuid:=gen_random_uuid();s uuid:=gen_random_uuid();dev uuid:=gen_random_uuid();personal uuid:=gen_random_uuid();tenant uuid:=gen_random_uuid();tu uuid:=gen_random_uuid();mem uuid:=gen_random_uuid();unit uuid:=gen_random_uuid();lease uuid:=gen_random_uuid();due uuid:=gen_random_uuid();pay uuid:=gen_random_uuid();inp jsonb;r jsonb;arch jsonb;lookup uuid;dep_lookup uuid;dep_arch jsonb;td uuid:=gen_random_uuid();
 begin
  insert into auth.users values(au),(tu);
  insert into public.ly_auth_orgs(id,name) values(o,'Property owner'),(personal,'Personal tenant');
@@ -64,13 +64,20 @@ begin
  if public.ly_property_workspace(a,o,dev,'record_charge',inp||jsonb_build_object('event_id',gen_random_uuid()))->>'ok' is distinct from 'false' then raise exception 'duplicate expense';end if;
  if public.ly_property_workspace(a,o,dev,'record_charge',inp||jsonb_build_object('event_id',gen_random_uuid(),'reference','EXPENSE-2','quote_id',gen_random_uuid())) is not null then raise exception 'foreign quote';end if;
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'kind','received','amount',100000,'occurred_on','2026-11-01','reference','DEPOSIT-1','justification','Caution reçue et confirmée');
- if public.ly_property_workspace(a,o,dev,'record_deposit',inp)->>'ok' is distinct from 'true' then raise exception 'deposit receipt';end if;
+ r:=public.ly_property_workspace(a,o,dev,'record_deposit',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'record_deposit',inp) is distinct from r then raise exception 'deposit receipt or replay';end if;
+ select dr.lookup_id into dep_lookup from public.ly_property_deposit_receipt dr where dr.id=(inp->>'event_id')::uuid;
+ dep_arch:=public.ly_property_receipt_read(a,o,dev,dep_lookup);
+ if dep_arch->>'document_kind' is distinct from 'deposit' or dep_arch->>'paid' is distinct from '100000' or dep_arch->>'deposit_after' is distinct from '100000' then raise exception 'deposit snapshot %',dep_arch;end if;
+ if public.ly_property_receipt_read(tenant,personal,td,dep_lookup) is distinct from dep_arch or public.ly_property_receipt_read(tenant,personal,dev,dep_lookup) is not null then raise exception 'deposit archive scope';end if;
  inp:=inp||jsonb_build_object('event_id',gen_random_uuid(),'kind','returned','amount',40000,'reference','DEPOSIT-2','justification','Restitution partielle confirmée');
  if public.ly_property_workspace(a,o,dev,'record_deposit',inp)->>'ok' is distinct from 'true' then raise exception 'deposit return';end if;
  if public.ly_property_workspace(a,o,dev,'record_deposit',inp||jsonb_build_object('event_id',gen_random_uuid(),'amount',60001,'reference','DEPOSIT-3'))->>'error' is distinct from 'deposit_balance_or_date' then raise exception 'deposit overdraw';end if;
  inp:=inp||jsonb_build_object('event_id',gen_random_uuid(),'kind','retained','amount',10000,'reference','DEPOSIT-4','justification','Retenue justifiée et documentée');
  if public.ly_property_workspace(a,o,dev,'record_deposit',inp)->>'ok' is distinct from 'true' then raise exception 'retention';end if;
  if (select sum(case when t.kind='received' then t.amount else -t.amount end) from public.ly_property_deposit t where t.lease_id=lease)<>50000 then raise exception 'deposit balance';end if;
+ if public.ly_property_receipt_read(a,o,dev,dep_lookup) is distinct from dep_arch or (select count(*) from public.ly_property_deposit_receipt where org_id=o)<>1 then raise exception 'deposit archive changed or issued for refund';end if;
+ if has_table_privilege('authenticated','public.ly_property_deposit_receipt','SELECT') or has_table_privilege('service_role','public.ly_property_deposit_receipt','UPDATE') then raise exception 'deposit archive acl';end if;
  if (select sum(c.amount) from public.ly_property_charge c where c.org_id=o and c.kind='expense')<>20000 then raise exception 'quotes counted';end if;
  if has_table_privilege('authenticated','public.ly_property_deposit','SELECT') or has_table_privilege('authenticated','public.ly_property_charge','SELECT') then raise exception 'new acl';end if;
  if has_table_privilege('service_role','public.ly_property_receipt','UPDATE') or has_table_privilege('authenticated','public.ly_property_receipt','SELECT') then raise exception 'archive immutability/acl';end if;
@@ -79,6 +86,7 @@ begin
  update public.ly_auth_devices set revoked=false where id=dev;update public.ly_bill_subscription set valid_until=null where org_id=o;
  if public.ly_property_workspace(a,o,dev,'list','{}') is not null then raise exception 'subscription';end if;
  if public.ly_property_receipt_read(a,o,dev,lookup) is distinct from arch then raise exception 'historic owner';end if;
+ if public.ly_property_receipt_read(a,o,dev,dep_lookup) is distinct from dep_arch then raise exception 'historic deposit';end if;
 end$ly$;
 rollback;
 select 'LOYABLE_N4_PROPERTY_LEDGER_PASS' as proof;

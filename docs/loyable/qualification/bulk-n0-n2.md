@@ -59,3 +59,5 @@ Correction Chromium finance : labels explicites sur les contrôles de formulaire
 Correction recette Android : remplacement explicite du texte des champs préremplis au lieu d'ajouter au jour 5, aux dates et montants existants ; diagnostics de sélection et stack XML même en échec, sans secrets de fixture.
 
 Quittance : présentation non ambiguë des arriérés hors période (non couverts), solde limité à la période. Parité de libellés Web/Android. Nouvelle non-régression globale.
+
+CAP-18 reçu de versement caution uniquement après enregistrement reçu ; archive append-only et QR historique, documents PNG/PDF, noms lisibles LOYABLE_Caution/Recu/Quittance, référence entière, date Douala/période. Tests SQL replay, ACL, restitution sans altération et fin abonnement, Chromium export, Android QR. Correction N3 callbacks Compose sur Main et drapeau fenêtre protégé ; relance globale.
