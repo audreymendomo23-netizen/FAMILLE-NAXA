@@ -220,11 +220,11 @@ begin
  if p_operation='accounting_journal' and is_owner then
   month:=p_input->>'month';site:=nullif(p_input->>'site_id','')::uuid;
   if month is null or month !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or (site is not null and not exists(select 1 from public.ly_auth_sites where id=site and org_id=p_org)) then return null;end if;
-  return jsonb_build_object('ok',true,'data',jsonb_build_object('month',month,'rows',coalesce((select jsonb_agg(to_jsonb(j) order by j.day,j.source_id) from (
-   select p.id source_id,u.site_id,(p.confirmed_at at time zone 'Africa/Douala')::date day,'rent_collection' category,p.reference,p.amount cash_delta,0::bigint deposit_delta from public.ly_property_payment p join public.ly_property_due z on z.id=p.due_id join public.ly_property_lease x on x.id=z.lease_id join public.ly_property_unit u on u.id=x.unit_id where p.org_id=p_org
+  return jsonb_build_object('ok',true,'data',jsonb_build_object('month',month,'rows',coalesce((select jsonb_agg(to_jsonb(j) order by j.journal_date,j.source_id) from (
+   select p.id source_id,u.site_id,(p.confirmed_at at time zone 'Africa/Douala')::date as journal_date,'rent_collection' category,p.reference,p.amount cash_delta,0::bigint deposit_delta from public.ly_property_payment p join public.ly_property_due z on z.id=p.due_id join public.ly_property_lease x on x.id=z.lease_id join public.ly_property_unit u on u.id=x.unit_id where p.org_id=p_org
    union all select x.id,u.site_id,x.occurred_on,'expense',x.reference,-x.amount,0::bigint from public.ly_property_charge x join public.ly_property_unit u on u.id=x.unit_id where x.org_id=p_org and x.kind='expense'
    union all select x.id,u.site_id,x.occurred_on,'deposit_'||x.kind,x.reference,case x.kind when 'received' then x.amount when 'returned' then -x.amount else 0 end,case when x.kind='received' then x.amount else -x.amount end from public.ly_property_deposit x join public.ly_property_lease l2 on l2.id=x.lease_id join public.ly_property_unit u on u.id=l2.unit_id where x.org_id=p_org
-  )j where to_char(j.day,'YYYY-MM')=month and (site is null or j.site_id=site)),'[]'::jsonb)));
+  )j where to_char(j.journal_date,'YYYY-MM')=month and (site is null or j.site_id=site)),'[]'::jsonb)));
  end if;
  if p_operation in ('contract_get','contract_prepare') then
   if p_operation='contract_prepare' and is_owner then

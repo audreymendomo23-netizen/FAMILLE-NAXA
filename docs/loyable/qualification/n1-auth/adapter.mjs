@@ -39,7 +39,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
  }
  return async req=>{
   if(req.method!=="POST")return reply(405,{message:"Requête refusée."});
-  let body;try{const raw=await req.text();if(raw.length>3*1024*1024)deny();body=JSON.parse(raw);if(raw.length>8192&&body.action!=="private_attachment_put")deny();if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
+  let body;try{const raw=await req.text();if(raw.length>3*1024*1024)deny();body=JSON.parse(raw);if(raw.length>8192&&body.action!=="private_attachment_put"&&!(body.action==="property_workspace"&&body.operation==="contract_put"))deny();if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
   const installation=body.device.installation_id,action=body.action,id=String(body.identifier??"").trim().toUpperCase(),bearer=(req.headers.get("authorization")??"").replace(/^Bearer /i,"");
   let stage="dispatch";
   try{
@@ -96,7 +96,33 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
    if(action==="property_workspace"){
     const {a,d}=await verified(bearer,installation);
     if(body.organization_id!==undefined||body.member_id!==undefined||typeof body.operation!=="string"||!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
-    const result=await rpc("ly_property_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation,p_input:body.input});
+    const bulk=(op,input)=>rpc("ly_property_bulk",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:op,p_input:input});
+    if(body.operation==="contract_register"||body.operation==="contract_prepare")deny();
+    if(body.operation==="contract_put"||body.operation==="contract_get"){
+     const input=body.input;
+     if(!uuid.test(input.contract_id??""))deny();
+     const put=body.operation==="contract_put";
+     if(put&&(!uuid.test(input.lease_id??"")||typeof input.content!=="string"||input.content.length>2796204||!["application/pdf","image/jpeg","image/png"].includes(input.mime)))deny();
+     const authorization=await bulk(put?"contract_prepare":"contract_get",put?{lease_id:input.lease_id,contract_id:input.contract_id}:{contract_id:input.contract_id});
+     if(authorization?.ok!==true)deny();
+     const meta=authorization.data;
+     const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b))).map(x=>x.toString(16).padStart(2,"0")).join("");
+     const stored=await privateAttachment({action:put?"private_attachment_put":"private_attachment_get",body:{attachment_id:meta.id,content:input.content,mime:input.mime},account:{org_id:meta.org_id,id:meta.uploaded_by},membership:{id:"contract-"+meta.lease_id},base,serviceKey,fetcher,reply,deny});
+     if(!stored.ok)return stored;
+     const actual=await stored.json();
+     if(put){
+      if(actual.stored!==true)deny();const bytes=Uint8Array.from(atob(input.content),x=>x.charCodeAt(0));
+      const reg=await bulk("contract_register",{event_id:meta.id,lease_id:meta.lease_id,mime:input.mime,byte_count:bytes.length,sha256:await sha(bytes)});
+      if(reg?.ok!==true)deny();return reply(200,{ok:true,data:{id:meta.id}});
+     }
+     const bytes=Uint8Array.from(atob(actual.content),x=>x.charCodeAt(0));
+     if(actual.mime!==meta.mime||bytes.length!==meta.byte_count||await sha(bytes)!==meta.sha256)deny();
+     // Recheck revocation/membership after reading private bytes.
+     if((await bulk("contract_get",{contract_id:meta.id}))?.ok!==true)deny();
+     return reply(200,{ok:true,data:{id:meta.id,mime:meta.mime,content:actual.content}});
+    }
+    const advanced=["bulk_list","accounting_journal","declare_rent","decide_declaration","confirm_batch","draft_reminder","decide_reminder","record_rebill","contract_revoke"];
+    const result=advanced.includes(body.operation)?await bulk(body.operation,body.input):await rpc("ly_property_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation,p_input:body.input});
     if(!result)deny();return reply(result.ok===true?200:409,result);
    }
    if(privateActions.includes(action)){

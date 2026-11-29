@@ -7,6 +7,7 @@ const url=process.env.API_URL,key=process.env.SERVICE_ROLE_KEY,anon=process.env.
 assert.ok(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(url)&&key&&anon);
 async function post(path,body){const r=await fetch(url+path,{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify(body)});assert.ok(r.ok,path+" "+r.status);return r.json()}
 async function member(role,login,name){const org=crypto.randomUUID(),id=crypto.randomUUID(),alias="ly-"+id+"@example.invalid",password="NativeFixture!"+crypto.randomUUID();const u=await post("/auth/v1/admin/users",{email:alias,password,email_confirm:true});await post("/rest/v1/ly_auth_orgs",{id:org,name});await post("/rest/v1/ly_auth_accounts",{id,org_id:org,auth_user_id:u.id,login_id:login,auth_alias:alias,display_name:name,role_code:role,password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]});return {org,id,login,password}}
+await post("/storage/v1/bucket",{id:"loyable-private-staging",name:"loyable-private-staging",public:false,file_size_limit:2097152,allowed_mime_types:["application/pdf","image/jpeg","image/png"]});
 const operator=await member("support","LY-NATIVEOP","Native support fixture");await post("/rest/v1/ly_auth_operators",{account_id:operator.id});
 const billOwner=await member("owner","LY-NATIVEBILL","Native billing fixture");
 await post("/rest/v1/ly_bill_subscription",{org_id:billOwner.org,room_count:1,paid_rooms:1,valid_until:new Date(Date.now()+3600000).toISOString()});
@@ -22,10 +23,10 @@ await post("/rest/v1/ly_bill_subscription",{org_id:propertyOwner.org,room_count:
 const handler=createLoyableAuth({url,anonKey:anon,serviceKey:key,diagnostic:s=>console.log("NATIVE_AUTH_STAGE",s)});
 const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),cert:await readFile(process.env.LOYABLE_TEST_TLS_CERT)},async(req,res)=>{
  try{if(req.url==="/ready"&&req.method==="GET"){res.end("ready");return}if(req.url!=="/auth"||req.method!=="POST"){res.statusCode=404;res.end();return}
-  const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>8192)throw Error();chunks.push(chunk)}
+  const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>3*1024*1024)throw Error();chunks.push(chunk)}
   const response=await handler(new Request("https://localhost:4444/auth",{method:"POST",headers:req.headers,body:Buffer.concat(chunks)}));res.statusCode=response.status;for(const [k,v] of response.headers)res.setHeader(k,v);res.end(Buffer.from(await response.arrayBuffer()));
  }catch{res.statusCode=400;res.end()}
 });
 await new Promise((ok,fail)=>{server.once("error",fail);server.listen(4444,"127.0.0.1",ok)});
-await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,property:{login:propertyOwner.login,password:propertyOwner.password,site:propertySite,emptySite,membership:propertyMembership},billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
+await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,property:{login:propertyOwner.login,password:propertyOwner.password,site:propertySite,emptySite,membership:propertyMembership,tenantLogin:propertyTenant.login,tenantPassword:propertyTenant.password},billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
 console.log("LOYABLE_NATIVE_FIXTURE_READY");

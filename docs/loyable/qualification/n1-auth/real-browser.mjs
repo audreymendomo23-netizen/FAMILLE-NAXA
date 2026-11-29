@@ -12,7 +12,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   try{
    const origin="https://127.0.0.1:4443",url=new URL(req.url,origin);
    if(url.pathname.startsWith("/session/")){
-    const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>8192)throw Error("body");chunks.push(chunk)}
+    const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>3*1024*1024)throw Error("body");chunks.push(chunk)}
     const response=await handleBrowserSession(new Request(url,{method:req.method,headers:req.headers,body:Buffer.concat(chunks)}),{endpoint:"https://auth.local.test/loyable-auth",publicKey:anonKey,fetcher:(endpoint,init)=>handler(new Request(endpoint,init))});
     res.statusCode=response.status;for(const [k,v] of response.headers)if(k!=="set-cookie")res.setHeader(k,v);
     const cookie=response.headers.getSetCookie();if(cookie.length)res.setHeader("Set-Cookie",cookie);res.end(Buffer.from(await response.arrayBuffer()));return;

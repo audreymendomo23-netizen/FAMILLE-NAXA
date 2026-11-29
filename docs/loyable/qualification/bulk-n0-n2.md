@@ -79,3 +79,5 @@ CAP-11 annuaire privé et historique des baux, recherche, téléphone et personn
 Corrections : recette Chromium cible l'article de patrimoine visible et non l'option cachée ; recette SQL CAP-11 reconstruction littérale depuis version saine après corruption de chaîne par interpolation JS $' (vérification taille/unicité DDL). Android device : 429 Maven, reprise bornée uniquement pour 429, autres erreurs restent bloquantes. Relance des neuf workflows.
 
 N4 bulk six axes : CAP-12 métadonnées de contrats immuables/révocation ; CAP-14 déclaration et décision explicite ; CAP-13 allocations atomiques multi-échéances y compris échéances futures ; CAP-16 brouillons gradués et décision ; CAP-17 créance de refacturation autorisée ; CAP-20 journal de trésorerie séparant cautions/devis. Recettes SQL positives et négatives ; interface/transport en tranche suivante ; pas de clôture prématurée.
+
+Bulk six axes : raccordement du RPC via passerelle réelle, Storage privé N3 réutilisé sous chemin contractuel distinct, vérification SHA-256 et ACL avant/après lecture, taille MIME, version non écrasable. Correction PostgreSQL journal_date (alias day réservé). Relance.
