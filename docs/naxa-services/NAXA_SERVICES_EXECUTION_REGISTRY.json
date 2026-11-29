@@ -197,7 +197,8 @@
       ],
       "anchors": [
         "supabase/drafts/naxa_services_v24_commission_configuration.sql",
-        "supabase/drafts/naxa_services_v29_commission_deferred.sql"
+        "supabase/drafts/naxa_services_v29_commission_deferred.sql",
+        "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/CommissionSettingsCard.kt"
       ]
     },
     {
