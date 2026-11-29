@@ -1,6 +1,9 @@
 begin;
 -- N4 uses existing LOYABLE sites as property locations and existing personal tenant memberships.
 create table public.ly_property_unit(id uuid primary key,org_id uuid not null,site_id uuid not null,label text not null check(length(trim(label)) between 1 and 120),created_at timestamptz not null default now(),unique(id,org_id),unique(org_id,site_id,label),foreign key(site_id,org_id) references public.ly_auth_sites(id,org_id));
+create table public.ly_property_principal(id uuid primary key,org_id uuid not null references public.ly_auth_orgs(id),name text not null check(length(trim(name)) between 2 and 120),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),unique(id,org_id));
+create unique index ly_property_principal_name on public.ly_property_principal(org_id,lower(trim(name)));
+create table public.ly_property_principal_assignment(id uuid primary key,org_id uuid not null,unit_id uuid not null,principal_id uuid not null,effective_month date not null check(extract(day from effective_month)=1),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),foreign key(unit_id,org_id) references public.ly_property_unit(id,org_id),foreign key(principal_id,org_id) references public.ly_property_principal(id,org_id),unique(unit_id,effective_month));
 create table public.ly_property_lease(id uuid primary key,org_id uuid not null,unit_id uuid not null,membership_id uuid not null references public.ly_auth_tenant_memberships(id),starts_on date not null,ends_on date not null,monthly_rent bigint not null check(monthly_rent between 1 and 1000000000),created_at timestamptz not null default now(),unique(id,org_id),foreign key(unit_id,org_id) references public.ly_property_unit(id,org_id),check(ends_on>=starts_on));
 create table public.ly_property_due(id uuid primary key,org_id uuid not null,lease_id uuid not null,due_on date not null,amount bigint not null check(amount between 1 and 1000000000),unique(lease_id,due_on),unique(id,org_id),foreign key(lease_id,org_id) references public.ly_property_lease(id,org_id));
 alter table public.ly_property_due add column kind text not null default 'rent' check(kind in ('rent','opening_arrears')),add column evidence_note text check((kind='rent' and evidence_note is null) or (kind='opening_arrears' and length(trim(evidence_note)) between 10 and 500));
@@ -19,7 +22,7 @@ create table public.ly_property_tenant_contact(
  updated_by uuid not null references public.ly_auth_accounts(id),updated_at timestamptz not null default now(),
  check((contact_name='')=(contact_phone='')));
 create table public.ly_property_event(org_id uuid not null,actor uuid not null,device uuid not null,event_id uuid not null,operation text not null,input jsonb not null,result jsonb not null,created_at timestamptz not null default now(),primary key(org_id,actor,device,event_id));
-do $ly$declare t text;begin foreach t in array array['ly_property_unit','ly_property_lease','ly_property_due','ly_property_payment','ly_property_receipt','ly_property_quittance','ly_property_charge','ly_property_deposit','ly_property_deposit_receipt','ly_property_finance_receipt','ly_property_tenant_contact','ly_property_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$ly$;
+do $ly$declare t text;begin foreach t in array array['ly_property_unit','ly_property_principal','ly_property_principal_assignment','ly_property_lease','ly_property_due','ly_property_payment','ly_property_receipt','ly_property_quittance','ly_property_charge','ly_property_deposit','ly_property_deposit_receipt','ly_property_finance_receipt','ly_property_tenant_contact','ly_property_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$ly$;
 grant update(label) on public.ly_property_unit to service_role;
 grant update(phone,contact_name,contact_phone,updated_by,updated_at) on public.ly_property_tenant_contact to service_role;
 create function public.ly_property_workspace(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $ly$
@@ -29,6 +32,8 @@ begin
  if p_operation='list' then
  return jsonb_build_object('ok',true,'data',jsonb_build_object(
  'sites',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name) order by name) from public.ly_auth_sites where org_id=p_org and active),'[]'::jsonb),
+ 'principals',coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'name',p.name) order by p.name,p.id) from public.ly_property_principal p where p.org_id=p_org),'[]'::jsonb),
+ 'principal_assignments',coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'unit_id',p.unit_id,'principal_id',p.principal_id,'effective_month',p.effective_month) order by p.effective_month,p.id) from public.ly_property_principal_assignment p where p.org_id=p_org),'[]'::jsonb),
  'memberships',coalesce((select jsonb_agg(jsonb_build_object('id',tm.id,'site_id',tm.site_id,'name',a.display_name) order by a.display_name) from public.ly_auth_tenant_memberships tm join public.ly_auth_accounts a on a.id=tm.tenant_id where tm.landlord_org_id=p_org and tm.state='active' and a.active),'[]'::jsonb),
  'tenant_directory',coalesce((select jsonb_agg(jsonb_build_object('id',tm.id,'site_id',tm.site_id,'name',a.display_name,'state',tm.state,
  'phone',case when tm.state='active' and a.active then coalesce(tc.phone,'') else '' end,
@@ -43,6 +48,8 @@ begin
  'dues',coalesce((select jsonb_agg(to_jsonb(x) order by x.due_on) from (select z.id,z.lease_id,z.due_on,z.amount,z.kind,z.amount-coalesce(sum(p.amount),0) as balance from public.ly_property_due z left join public.ly_property_payment p on p.due_id=z.id and p.org_id=z.org_id where z.org_id=p_org group by z.id)x),'[]'::jsonb),
  'payments',coalesce((select jsonb_agg(to_jsonb(x) order by x.confirmed_at) from (select pp.id,pp.due_id,pp.amount,pp.channel,pp.reference,pp.confirmed_at,pr.lookup_id,exists(select 1 from public.ly_property_advance_allocation aa where aa.payment_id=pp.id) as from_advance from public.ly_property_payment pp left join public.ly_property_receipt pr on pr.id=pp.id where pp.org_id=p_org)x),'[]'::jsonb),
  'advances',coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'lease_id',x.lease_id,'amount',x.amount,'confirmed_at',x.confirmed_at) order by x.confirmed_at,x.id) from public.ly_property_advance x where x.org_id=p_org),'[]'::jsonb),
+ 'advance_refunds',coalesce((select jsonb_agg(jsonb_build_object('id',r.id,'lease_id',a.lease_id,'amount',r.amount,'confirmed_at',r.confirmed_at) order by r.confirmed_at,r.id) from public.ly_property_advance_refund r join public.ly_property_advance a on a.id=r.advance_id where r.org_id=p_org),'[]'::jsonb),
+ 'rebill_collections',coalesce((select jsonb_agg(jsonb_build_object('id',r.id,'lease_id',b.lease_id,'amount',r.amount,'confirmed_at',r.confirmed_at) order by r.confirmed_at,r.id) from public.ly_property_rebill_payment r join public.ly_property_rebill b on b.id=r.rebill_id where r.org_id=p_org),'[]'::jsonb),
  'quittances',coalesce((select jsonb_agg(jsonb_build_object('id',q.id,'lookup_id',q.lookup_id,'period',q.snapshot->>'period','unit',q.snapshot->>'unit') order by q.issued_at) from public.ly_property_quittance q where q.org_id=p_org),'[]'::jsonb),
  'charges',coalesce((select jsonb_agg(to_jsonb(ch) order by ch.occurred_on,ch.id) from (select c.id,c.unit_id,c.kind,c.description,c.occurred_on,c.amount,c.reference,c.quote_id from public.ly_property_charge c where c.org_id=p_org)ch),'[]'::jsonb),
  'deposits',coalesce((select jsonb_agg(to_jsonb(de) order by de.occurred_on,de.id) from (select t.id,t.lease_id,t.kind,t.amount,t.occurred_on,t.reference,t.justification,dr.lookup_id from public.ly_property_deposit t left join public.ly_property_deposit_receipt dr on dr.id=t.id where t.org_id=p_org)de),'[]'::jsonb),
@@ -54,7 +61,19 @@ begin
  perform pg_advisory_xact_lock(hashtextextended('loyable-property:'||p_org::text,0));
  select * into old from public.ly_property_event where org_id=p_org and actor=p_actor and device=p_device and event_id=eid;
  if found then if old.operation=p_operation and old.input=event_input then return old.result;else return jsonb_build_object('ok',false,'error','event_conflict');end if;end if;
- if p_operation='create_unit' then
+ if p_operation='create_principal' then
+  label:=trim(p_input->>'name');
+  if label is null or length(label) not between 2 and 120 then return null;end if;
+  insert into public.ly_property_principal(id,org_id,name,actor) values(eid,p_org,label,p_actor);
+ elsif p_operation='assign_principal' then
+  select * into u from public.ly_property_unit where id=(p_input->>'unit_id')::uuid and org_id=p_org;
+  if not found then return null;end if;
+  vdate:=(p_input->>'effective_month')::date;
+  if vdate is null or extract(day from vdate)<>1 or not exists(select 1 from public.ly_property_principal p where p.id=(p_input->>'principal_id')::uuid and p.org_id=p_org) then return null;end if;
+  -- Do not rewrite previously attributed reporting periods. Initial attribution can cover historical periods.
+  if exists(select 1 from public.ly_property_principal_assignment p where p.unit_id=u.id and (p.effective_month>=vdate or vdate<date_trunc('month',now() at time zone 'Africa/Douala')::date)) then return null;end if;
+  insert into public.ly_property_principal_assignment(id,org_id,unit_id,principal_id,effective_month,actor) values(eid,p_org,u.id,(p_input->>'principal_id')::uuid,vdate,p_actor);
+ elsif p_operation='create_unit' then
   site:=(p_input->>'site_id')::uuid;label:=trim(p_input->>'label');
   if label is null or length(label) not between 1 and 120 or not exists(select 1 from public.ly_auth_sites where id=site and org_id=p_org and active) then return null;end if;
   select quantity_revision,room_count into revision,prior_count from public.ly_bill_subscription where org_id=p_org for update;

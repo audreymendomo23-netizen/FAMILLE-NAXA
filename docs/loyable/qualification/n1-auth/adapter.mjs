@@ -39,7 +39,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
  }
  return async req=>{
   if(req.method!=="POST")return reply(405,{message:"Requête refusée."});
-  let body;try{const raw=await req.text();if(raw.length>3*1024*1024)deny();body=JSON.parse(raw);if(raw.length>8192&&body.action!=="private_attachment_put"&&!(body.action==="property_workspace"&&["contract_put","proof_put"].includes(body.operation)))deny();if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
+  let body;try{const raw=await req.text();if(raw.length>3*1024*1024)deny();body=JSON.parse(raw);if(raw.length>8192&&body.action!=="private_attachment_put"&&!(body.action==="property_workspace"&&["contract_put","proof_put","expense_proof_put"].includes(body.operation)))deny();if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
   const installation=body.device.installation_id,action=body.action,id=String(body.identifier??"").trim().toUpperCase(),bearer=(req.headers.get("authorization")??"").replace(/^Bearer /i,"");
   let stage="dispatch";
   try{
