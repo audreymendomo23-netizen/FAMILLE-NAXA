@@ -57,3 +57,22 @@ Runs 46222354505 (import) et 46222354527 (contrats et browser) success ; commit 
 
 ### Import et parcours Academy/FAQ
 Run 46222639634 success, commit 9105c498 : 2 masters locaux et 14 variantes ; droits et SHA documentés. Run 46222639651 statique success ; navigateur à constater. Ajout de 13 guides d'orientation par produit en FR/EN (86 routes au total), recherche FAQ, tests associés et vérification du second média. Les guides ne remplacent pas les formations pratiques avec captures et les démonstrations réelles. Nouvelle CI sur le commit comprenant réellement les deux médias. B0-B4 restent partiels tant que les preuves et ressources commerciales manquantes ne sont pas obtenues. Aucun déploiement ni génération d'image.
+
+## Matrice de clôture — 29/11/2026
+- Preuve confirmée : [run 46222639651](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46222639651), 2/2 jobs success ; log Chromium : 240 contrôles de routes, 4 viewports, recherche, Builder, contact, image locale et reduced motion. Le code de ce run contenait le premier média. Le second média a été importé ensuite (9105c498).
+- Dernier commit applicatif ee0df398720b6aa0fdd80e30381f8c67915cb749 : [run 46222746146](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46222746146), états observés : browser=in_progress/sans conclusion; static-contracts=completed/success. 86 routes prévues et 344 vérifications de routes à 4 tailles, plus parcours.
+| Exigence | Statut et condition de clôture |
+|---|---|
+| DA-01 à DA-07 | PARTIEL : deux masters HD réencodés sans métadonnées et dérivés locaux ; photos métier et captures réelles, revue humaine et charte/logo définitifs non validés. |
+| ORI-01 | VERT sur recherche et navigation précédemment testées ; nouvelle recette à constater. |
+| BLD-01 | PARTIEL : recommandations multi-activité, sélection de plans et calcul prouvés ; reste questions détaillées, partage et tarifs non confirmés. |
+| CAT-01 à CAT-03 / STR-01 | PARTIEL : 13 fiches et 11 plans sourcés ; URLs commerciales, statut officiel, APK signés, certificats, manifestes et révocation non attestés. |
+| EXP-01 | BLOQUÉ : démonstrations applicatives réelles isolées à fournir, aucun faux sandbox. |
+| ID-01 | PARTIEL : aucun compte obligatoire ; accès vers applications à qualifier, pas de SSO ajouté. |
+| ACA-01 / SUP-01 | PARTIEL : guides d'orientation et FAQ recherchable construits, contact local sans transmission ; tutoriels métier, support réel et routage à fournir. |
+| P12 / TEC-08 | BLOQUÉ : mentions légales, CGU et politique définitives, identité juridique et contact officiels à confirmer. |
+| TEC-01/04/06/07 | PARTIEL : build, navigateur, responsive et garde-fous de base prouvés ; audit axe/WCAG complet, performance réseau et revue sécurité exhaustive à faire. |
+| TEC-05 | PARTIEL : FR/EN de travail, FF absent ; relecture EN/FF et référencement de production à qualifier. |
+| TEC-02/03 | BLOQUÉ pour production : aucun déploiement ou modification DNS autorisé distinctement. |
+| P14 / CTY-01 / R09 | DIFFÉRÉ : exclu sur décision utilisateur. |
+Aucun vert commercial global déclaré. Les photos documentaires ne représentent ni clients ni sièges de NAXA. Aucun service Magnific, aucune image générée, aucun hotlink. Les résultats CI ne remplacent pas les validations de disponibilité, de droits, de contenu ou de production.
