@@ -54,6 +54,7 @@ class MainActivity:ComponentActivity(){private var lockGeneration by mutableIntS
  fun tr(key:String)=t.getValue(key)
  var dark by remember{mutableStateOf(false)}
  var identifier by remember{mutableStateOf("")}
+ var tenantMode by remember{mutableStateOf(false)};var tenantEntry by remember{mutableStateOf("")}
  var password by remember{mutableStateOf("")}
  var next by remember{mutableStateOf("")}
  var confirm by remember{mutableStateOf("")}
@@ -78,7 +79,7 @@ class MainActivity:ComponentActivity(){private var lockGeneration by mutableIntS
   try{val s=session
    if(s!=null&&s.mustChange){val out=withContext(Dispatchers.IO){api.changePassword(s,password,next,rememberMe)};require(out.member==s.member&&out.org==s.org&&out.device==s.device&&!out.mustChange);persist(out)}
    else if(recovery){withContext(Dispatchers.IO){api.recovery(identifier,note)};message=tr("recovery_explainer")}
-   else{val out=withContext(Dispatchers.IO){api.login(identifier,password,rememberMe)};persist(out)}
+   else{val out=withContext(Dispatchers.IO){api.login(identifier,password,rememberMe,if(tenantMode)requireNotNull(TenantEntry.parse(tenantEntry)) else "")};tenantEntry="";tenantMode=false;persist(out)}
   }catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{password="";next="";confirm="";busy=false}
  }}
  val colors=if(dark)darkColorScheme(primary=Color(0xFFB4CCE4),background=Color(0xFF0A1650),surface=Color(0xFF14286E))else lightColorScheme(primary=Color(0xFF002C98),background=Color(0xFFE8EEFC),surface=Color.White)
@@ -91,6 +92,7 @@ class MainActivity:ComponentActivity(){private var lockGeneration by mutableIntS
  if(s==null||s.mustChange){
  Text(tr(if(s?.mustChange==true)"change_password_explainer" else if(recovery)"recovery_explainer" else "login_subtitle"))
  if(s==null)OutlinedTextField(identifier,{identifier=it.uppercase()},label={Text(tr("login_identifier"))},placeholder={Text("LY-000000")},singleLine=true,modifier=Modifier.fillMaxWidth())
+ if(s==null&&!recovery){val label=when(locale){"en"->"Tenant private link";"ff-CM"->"Jokkol jooɗiiɗo";else->"Lien privé locataire"};TextButton(onClick={tenantMode=!tenantMode;tenantEntry=""}){Text(label)};if(tenantMode)OutlinedTextField(tenantEntry,{tenantEntry=it.take(256)},label={Text(label)},singleLine=true,visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth())}
  if(recovery&&s==null)OutlinedTextField(note,{note=it.take(500)},label={Text(tr("recovery_note"))},modifier=Modifier.fillMaxWidth())
  else{
  OutlinedTextField(password,{password=it},label={Text(tr(if(s?.mustChange==true)"current_password" else "password"))},singleLine=true,visualTransformation=if(reveal)VisualTransformation.None else PasswordVisualTransformation(),trailingIcon={TextButton(onClick={reveal=!reveal}){Text(tr(if(reveal)"hide" else "show"))}},modifier=Modifier.fillMaxWidth())
@@ -129,7 +131,7 @@ class MainActivity:ComponentActivity(){private var lockGeneration by mutableIntS
  }
  }else{
  if(biometric.available()){var opted by remember(localScope(s)){mutableStateOf(biometric.enabled(localScope(s)))};Row(verticalAlignment=Alignment.CenterVertically){Checkbox(opted,{biometric.set(localScope(s),it);opted=it});Text(if(locale=="en")"Enable biometrics" else if(locale=="ff-CM")"Kisal kaɓirgol" else "Activer la biométrie")}}
- if(!s.discoveryCompleted||!s.tourCompleted){val step=if(s.discoveryCompleted)"tour" else "discovery";Text(f.getValue(step),style=MaterialTheme.typography.titleLarge);Text(f.getValue(if(step=="tour")"tourText" else "discoveryText"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.onboard(s.access,step)};if(session==s)session=if(step=="tour")s.copy(tourCompleted=true)else s.copy(discoveryCompleted=true)}catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue("continue"))}}else{Text(f.getValue(s.role),style=MaterialTheme.typography.titleLarge);Text(tr("login_subtitle"));if(s.role=="owner")key(localScope(s),lockGeneration){BillingPanel(api,s,locale);OwnerAccounts(api,s,locale)};if(s.role=="support")key(localScope(s),lockGeneration){SupportAccounts(api,s,locale){verified->if(session==s){if(rememberMe)vault.save(verified) else vault.clear();session=verified}}}}
+ if(!s.discoveryCompleted||!s.tourCompleted){val step=if(s.discoveryCompleted)"tour" else "discovery";Text(f.getValue(step),style=MaterialTheme.typography.titleLarge);Text(f.getValue(if(step=="tour")"tourText" else "discoveryText"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.onboard(s.access,step)};if(session==s)session=if(step=="tour")s.copy(tourCompleted=true)else s.copy(discoveryCompleted=true)}catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue("continue"))}}else{Text(f.getValue(s.role),style=MaterialTheme.typography.titleLarge);Text(tr("login_subtitle"));if(s.role=="owner")key(localScope(s),lockGeneration){BillingPanel(api,s,locale);OwnerAccounts(api,s,locale);TenantAccounts(api,s,locale)};if(s.role=="support")key(localScope(s),lockGeneration){SupportAccounts(api,s,locale){verified->if(session==s){if(rememberMe)vault.save(verified) else vault.clear();session=verified}}}}
  }
  if(s!=null)TextButton(onClick={if(!busy){busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
  if(message.isNotEmpty())Text(message)
