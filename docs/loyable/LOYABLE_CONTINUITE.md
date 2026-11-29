@@ -1,10 +1,10 @@
 # LOYABLE — Document de continuité produit et technique
 
-> Version : 1.4 — clôture directe et capitalisation des preuves  
+> Version : 1.5 — clôture directe et capitalisation des preuves  
 > Date de mise à jour : 29 novembre 2026 — état de qualification N0–N3  
 > Dépôt : `audreymendomo23-netizen/FAMILLE-NAXA`  
 > Branche documentaire : `work/loyable-capitalisation-20261129`  
-> Statut : N0–N2 sortis par arbitrage, non-régression active ; N3 qualification renforcée ; N4 ouvert  
+> Statut : N0–N2 sortis par arbitrage, non-régression active ; N3 socle local qualifié ; N4 ouvert  
 > Référentiel : décisions utilisateur du 21 novembre 2026, cahier LOYABLE historique et audit de NAXA SERVICES.
 
 ## 0. POINT DE REPRISE OBLIGATOIRE — 29 novembre 2026
@@ -40,20 +40,22 @@
 | V19 (ex-Y06) | N3 brouillons locataires et pièces jointes privées locales | 🟢 local | [46242892082](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46242892082) LOYABLE_N3_PRIVATE_DRAFT_WEB_PASS ; instrumentation [46242892148](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46242892148) ; stockage distant distinct |
 | V20 (partie ex-R07) | N3 stockage privé distant (Supabase local), contrat staging tenant, octets réels | 🟢 local | [46243668859](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46243668859) LOYABLE_N3_PRIVATE_STORAGE_PASS : immutabilité, collision, MIME, refus ACL et suppression ; ne pas reconstruire |
 | V21 (partie ex-R07) | N3 reprise automatique Web d'une lecture de rappel | 🟢 local | même run, LOYABLE_N3_OFFLINE_READ_PASS ; recette sans clic depuis 4924868b |
-| Y07 (partie ex-R07) | N3 reprise automatique Android et UI brouillons native | 🟡 | 46245378179 FAILURE : crash Compose SlotTable lors destruction de l'activité après 3/4 parcours ; correction coroutine + état UI et relances 46247754069, 46248007660, 46248163459 ; N3 SQL et Chromium verts, dernier natif à vérifier |
+| V25 (ex-Y07) | N3 reprise automatique Android et UI brouillon native | 🟢 local | [46248163459](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46248163459) SUCCESS, 4 parcours sans skip ; [46248163504](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46248163504) 13 tests SUCCESS |
 | R07 | N3 généralisation des conflits aux événements métier futurs, rattachement au logement et stockage hébergé | 🔴 dépendances | N4/N5 pour objets et règles métier réels ; environnement distant autorisé pour activation Storage, aucune validation financière offline |
 | V22 (partie Y08) | N4 patrimoine/logements, baux, échéances, encaissements et soldes — parcours Web | 🟢 local | SQL [46248163476](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46248163476) ; Chromium [46248007575](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46248007575) LOYABLE_N4_BROWSER_PASS |
 | V23 (partie R08) | N4 arriérés cumulés, reprise historique justifiée, refus doublon et archive invariante | 🟢 SQL local | 46248163476 ; interface Web et Android à confirmer |
 | V24 (partie R08) | N4 reçu confirmé, archive immuable, accès historique, téléchargement Web PNG/PDF et lien stable | 🟢 local | 46248007575 LOYABLE_N4_RECEIPT_WEB_PASS et SQL 46248163476 |
-| Y08 (partie R08) | N4 parcours natif, exports PNG/PDF, décodage QR, partage et reprise d'arriérés via UI | 🟡 | [46248163459](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46248163459) et [46248163525](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46248163525) en qualification ; partage effectif vers applications externes non prouvé, parité pixel maquette non validée |
+| V26 (partie Y08) | N4 parcours natif et exports PNG/PDF, décodage QR et import arriérés Web | 🟢 local | 46248163459 et 46248163525 SUCCESS ; partage externe non prouvé et parité pixel non validée |
+| Y08 (reste) | N4 partage externe réel et arriérés natifs | 🟡 | fonctions présentes ; preuve physique externe à obtenir |
+| Y09 | N4 échéancier mensuel et quittance distincte | 🟡 | implémentés et recettes SQL ajoutées ; E2E à étendre et CI à relever |
 | R08 | N4 reste du cahier | 🔴 | CAP-10 bâtiments/photos et édition ; CAP-11 fiche complète ; CAP-12 contrats ; CAP-13 échéancier automatique/avances/allocations multi-échéances ; CAP-14 déclarations locataire ; CAP-15 quittances distinctes et finition reçus ; CAP-16–21 relances, charges, cautions, rentabilité, comptabilité, commissions ; CAP-22 calendrier complet |
 | R09 | N5 locataires métier, marketplace, maintenance | 🔴 hors socle déjà livré | CAP-23–30 ; conserver identités/QR N1 |
 | R10 | N6 notifications globales, support, IA, administration transverse | 🔴 hors composants déjà livrés | CAP-08–09, 34–37 |
 | R11 | N7/N8 qualification globale et livraison autorisée | 🔴 | aucune production annoncée |
 
-**Bilan de référence :** 24 lignes vertes (dont une historique explicitement bornée), 3 jaunes, 10 rouges. Ce registre est un regroupement de travaux, pas un pourcentage du cahier complet. Baseline ff806131 : 7/7 SUCCESS. Candidat 3f4b92c9 : 8/8 SUCCESS ; trois parcours natifs connectés passés sans skip. Échec sticker b086062a (46241097406) : téléchargement Ubuntu zbar indisponible, puis SUCCESS f21e78ae, ne pas refaire le visuel. Les N0–N2 restent clos par arbitrage de pilotage, réserves et recettes de non-régression actives.
+**Bilan de référence :** 26 lignes vertes (dont une historique explicitement bornée), 3 jaunes, 10 rouges. Ce registre est un regroupement de travaux, pas un pourcentage du cahier complet. Baseline ff806131 : 7/7 SUCCESS. Candidat 3f4b92c9 : 8/8 SUCCESS ; trois parcours natifs connectés passés sans skip. Échec sticker b086062a (46241097406) : téléchargement Ubuntu zbar indisponible, puis SUCCESS f21e78ae, ne pas refaire le visuel. Les N0–N2 restent clos par arbitrage de pilotage, réserves et recettes de non-régression actives.
 
-**Ordre de reprise :** 1) consulter HEAD et les 9 workflows déclenchés par `docs/loyable/qualification/bulk-n0-n2.md` ; 2) corriger uniquement les échecs nouveaux de Y03 et nouveaux écarts N3 ; 3) achever les preuves Y07 et Y08 ; poursuivre directement les CAP N4 non couverts, puis N5 ; ne pas reconstruire R06/V19/V20/V21. Chaque passe doit produire un écart avant/après mesurable, commit, recettes positives/négatives et mise à jour de cette section. Aucun autre dépôt ou application à modifier. Aucun frais non approuvé. Ne pas relancer inutilement des travaux verts.
+**Ordre de reprise :** 1) consulter HEAD et les 9 workflows déclenchés par `docs/loyable/qualification/bulk-n0-n2.md` ; 2) corriger uniquement les échecs nouveaux de Y03 et nouveaux écarts N3 ; 3) conserver V25 ; achever Y08 et Y09 ; poursuivre directement les CAP N4 non couverts, puis N5 ; ne pas reconstruire R06/V19/V20/V21. Chaque passe doit produire un écart avant/après mesurable, commit, recettes positives/négatives et mise à jour de cette section. Aucun autre dépôt ou application à modifier. Aucun frais non approuvé. Ne pas relancer inutilement des travaux verts.
 
 Ce document est la référence de reprise spécifique à LOYABLE. Il distingue les décisions validées [V], les propositions d'architecture à confirmer [P], les points encore ouverts [O] et les constats vérifiés [C]. Une exigence inscrite ici n'est pas réputée développée ou testée.
 
@@ -972,3 +974,7 @@ Ajout reprise d'arriérés par bail/période antérieure, montant et référence
 
 ## 57. Relevé et capitalisation de cette passe
 N4 SQL 46248163476 SUCCESS (réception finale et arriérés restants, doublons, archive stable). Auth/Chromium 46248007575 SUCCESS, logs observés LOYABLE_N4_RECEIPT_WEB_PASS et LOYABLE_N4_BROWSER_PASS : octets PNG/PDF réels, archive retrouvée via lien. Trois commits métier 91b183c4, 36e1343f, 587d5a2a. Campagne renforcée 587d5a2a : 46248163504 in_progress/pending; 46248163459 in_progress/pending; 46248163525 in_progress/pending; 46248163444 completed/success; 46248163497 completed/success; 46248163472 completed/success; 46248163476 completed/success; 46248163498 completed/success; 46248163471 completed/success. Les recettes plus larges restent à examiner ; ne pas assimiler une commande de partage visible à un partage externe réellement livré. N3 correction du crash à confirmer sur natif. Conservation des données, domaine et sauvegardes réels non déployés, aucun frais. Le reçu est généré à partir du snapshot immuable et d'une version de modèle, non à partir du solde courant. Cette révision documentaire ne déclenche pas de nouvelle CI.
+
+
+## 58. N3 et N4 : baseline intégralement qualifiée et extension
+587d5a2a : 9/9 SUCCESS ; quatre parcours natifs réels 46248163459, 13 tests instrumentés 46248163504, Chromium 46248163525 avec marqueurs N3 stockage/brouillon/lecture et N4 archives/ledger. N3 local implémenté clos, R07 reste dépendance logement/maintenance et hébergement. N4 extension CAP-13 échéancier généré dans les bornes du bail (aucun prorata inventé), CAP-15 quittance unique par échéance loyer soldée, distincte de reçu, même contrôle historique QR. Les anciennes dettes ne sont pas effacées par la quittance du mois. UI Web et Compose, mêmes exports. Recettes SQL ajoutées, campagne à confirmer. Aucun frais ni déploiement hébergé.

@@ -45,3 +45,5 @@ N4 reçu officiel : PNG/PDF partageables, QR opaque durable, archive immuable tr
 N4 : reprise d'arriérés historiques justifiés par période avant bail, refus doublons, archive antérieure immuable. Reçu Web/Android : PNG/PDF, partage système (Web fallback téléchargement), QR URL stable sans données nominatives, recettes Chromium téléchargement et lecture après navigation. Android FileProvider privé et export SAF. Aucun faux paiement ni quittance prématurée.
 
 N4 recettes supplémentaires : paiement final avec arriérés distincts, archive historique inchangée, projection arriérés 80 000, import historique UI Web, lecture QR natif ZXing, PNG décodé, PDF A4 ouvert par PdfRenderer, contrôles boutons téléchargement/partage. Lancement simultané.
+
+N4 CAP-13 échéancier mensuel transactionnel borné au bail, jour 31 rabattu au dernier jour du mois, rejeu stable et absence de doublons. CAP-15 quittance indépendante du reçu, uniquement période de loyer soldée, QR et lecture historique, rendu A4 PNG/PDF distinct. N3 baseline 587d5a2a 9/9 SUCCESS.
