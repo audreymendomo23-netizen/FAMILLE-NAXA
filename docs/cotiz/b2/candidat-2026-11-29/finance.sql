@@ -146,7 +146,8 @@ begin
  if not manager or c.state<>'draft' or c.rules_version<>g.version or not exists(select 1 from public.cz_b2_parts where cycle_id=cid) then raise exception 'forbidden';end if;
  if exists(select 1 from public.cz_b2_parts x where x.cycle_id=cid and not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id where m.group_id=gid and m.member_id=x.member_id and m.active and p.verified and p.phone_verified)) then raise exception 'forbidden';end if;
  if exists(select 1 from public.cz_b2_obligations b where b.cycle_id=cid and not exists(select 1 from public.cz_b2_parts p join public.cz_b1_memberships m on m.group_id=gid and m.member_id=p.member_id join public.cz_b1_profiles pp on pp.id=p.member_id where p.cycle_id=cid and p.member_id=b.member_id and m.active and pp.verified and pp.phone_verified)) then raise exception 'forbidden';end if;
- -- Draw remains locked before specialist review.
+ -- Draw remains locked before specialist review. Do not bypass collective rules with a fixed draft.
+ if g.dossier->>'beneficiary_method' in ('vote','conditional') and c.mode is distinct from g.dossier->>'beneficiary_method' then raise exception 'mode not approved';end if;
  if c.mode not in ('fixed','negotiated','vote','conditional') or (c.mode in ('vote','conditional') and (c.decision_finalized_at is null or c.decision_result->>'approved' is distinct from 'true' or c.decision_policy is distinct from g.dossier->>'meeting_vote_rules' or c.mode is distinct from g.dossier->>'beneficiary_method')) then raise exception 'mode not enabled';end if;
  if c.mode='conditional' and exists(select 1 from public.cz_b2_parts cp join public.cz_b2_obligations b on b.member_id=cp.member_id join public.cz_b2_cycles z on z.id=b.cycle_id where cp.cycle_id=cid and z.group_id=gid and z.id<>cid and b.due<business_day and b.amount_xaf>coalesce((select sum(y.amount_xaf) from public.cz_b2_declarations y where y.obligation_id=b.id and y.state='confirmed'),0)) then raise exception 'eligibility changed';end if;
  if c.mode='vote' and c.decision_electorate is distinct from (select coalesce(jsonb_agg(m.member_id::text order by m.member_id),'[]'::jsonb) from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.active and pp.verified and pp.phone_verified) then raise exception 'electorate changed';end if;
@@ -280,7 +281,7 @@ begin
  end if;
  end if;
  elsif p_action in ('b2_substitute_request','b2_substitute_decide','b2_substitute_review') then
- if c.state<>'open' or c.rules_version<>g.version or c.mode not in ('fixed','negotiated') or position('COTIZ:B2:substitution=consent' in coalesce(g.dossier->>'rules',''))=0 then raise exception 'forbidden';end if;
+ if c.state<>'open' or c.rules_version<>g.version or c.mode not in ('fixed','negotiated') or not exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule)='COTIZ:B2:substitution=consent') then raise exception 'forbidden';end if;
  select * into f from public.cz_b2_turns where id=(p_payload->>'id')::uuid and cycle_id=cid and state='designated' for update;
  if not found or f.deferral_state in ('pending','approved') or exists(select 1 from public.cz_b2_turn_swaps x where x.state='pending' and (x.first_turn=f.id or x.second_turn=f.id)) then raise exception 'forbidden';end if;
  if p_action='b2_substitute_request' then

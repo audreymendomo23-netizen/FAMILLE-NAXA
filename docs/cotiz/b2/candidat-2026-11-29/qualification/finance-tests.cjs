@@ -474,11 +474,14 @@
  assert.notEqual((await gateway('b2_decision_vote',{...c,state:'no'},b2member)).status,200);assert.notEqual((await gateway('b2_decision_finalize',c,uiToken)).status,200);
  await ok('b2_decision_finalize',c,b2controller);const row=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===c.cycle_id);assert.equal(row.decision_result.approved,true);assert.equal(row.decision_result.yes,3);assert.equal(row.own_vote,'yes');assert.equal(row.decision_ballots,undefined);
  await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const rejected=await planFixture(g,'vote');await ok('b2_decision_publish',rejected,uiToken);for(const [token,state] of [[uiToken,'no'],[b2member,'yes'],[b2controller,'abstain']])await ok('b2_decision_vote',{...rejected,state},token);await ok('b2_decision_finalize',rejected,b2controller);const rr=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===rejected.cycle_id);assert.equal(rr.decision_result.approved,false);assert.notEqual((await gateway('b2_turn_plan_approve',rejected,b2controller)).status,200);assert.notEqual((await gateway('b2_cycle_open',rejected,uiToken)).status,200);
+ const bypass=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',bypass,b2controller);assert.notEqual((await gateway('b2_cycle_open',bypass,uiToken)).status,200);
  });
  await check('B2_35_CONDITIONAL_PUBLISHED_RULE',async()=>{
  const g=await collectiveFixture('conditional','COTIZ:B2:condition=no_overdue'),c=await planFixture(g,'conditional');
  assert.notEqual((await gateway('b2_cycle_open',c,uiToken)).status,200);await ok('b2_decision_publish',c,uiToken);await ok('b2_decision_finalize',c,b2controller);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
  const row=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===c.cycle_id);assert.equal(row.state,'open');assert.equal(row.decision_result.criterion,'no_overdue');
+ await db.query("update public.cz_b2_obligations set due=(now() at time zone 'Africa/Douala')::date-1 where cycle_id=$1",[c.cycle_id]);const late=await planFixture(g,'conditional');assert.notEqual((await gateway('b2_decision_publish',late,uiToken)).status,200);
  });
 
  await check('B2_36_SUBSTITUTE_CONSENT_AND_INDEPENDENT_ACK',async()=>{
