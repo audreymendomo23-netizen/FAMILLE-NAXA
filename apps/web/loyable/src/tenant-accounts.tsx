@@ -4,7 +4,7 @@ import {request} from "./session.mjs";
 const pattern=/^[a-f0-9]{64}$/;
 export function readTenantEntry(value?:string):string{
  if(value!==undefined&&pattern.test(value.trim()))return value.trim();
- try{const u=new URL(value??window.location.href);const token=new URLSearchParams(u.hash.slice(1)).get("tenant")??"";if(value===undefined&&u.hash.startsWith("#tenant="))history.replaceState(null,"",u.pathname+u.search);return u.origin===window.location.origin&&pattern.test(token)?token:""}catch{return ""}
+ try{const u=new URL(value??window.location.href);const token=new URLSearchParams(u.hash.slice(1)).get("tenant")??"";if(value===undefined&&u.hash.startsWith("#tenant="))history.replaceState(null,"",u.pathname+u.search);return u.origin===window.location.origin&&u.pathname==="/"&&!u.search&&!u.username&&!u.password&&pattern.test(token)?token:""}catch{return ""}
 }
 const copy={fr:["Accès locataires","Nom du locataire","Site autorisé","Créer l’accès locataire","Afficher les locataires","Renouveler le lien","Révoquer le lien","Lien privé — à remettre au locataire vérifié","Le lien ne suffit pas : l’identifiant et le mot de passe sont nécessaires.","Copier le lien","Masquer définitivement","Actif","Révoqué","Demande non aboutie","Confirmer la révocation de cet accès ?","QR privé locataire"],
 en:["Tenant access","Tenant name","Authorized site","Create tenant access","Show tenants","Rotate link","Revoke link","Private link — hand to the verified tenant","The link alone is insufficient: ID and password are required.","Copy link","Hide permanently","Active","Revoked","Request unsuccessful","Confirm revocation of this access?","Private tenant QR"],
