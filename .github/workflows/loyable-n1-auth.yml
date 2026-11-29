@@ -1,0 +1,50 @@
+name: LOYABLE N1 — local Supabase Auth
+on:
+  push:
+    branches: [work/loyable-capitalisation-20261129]
+    paths:
+      - 'docs/loyable/qualification/n1-auth/**'
+      - '.github/workflows/loyable-n1-auth.yml'
+permissions:
+  contents: read
+jobs:
+  real-local-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.75.0
+      - name: Start disposable local Supabase (no hosted access)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/loyable-local"
+          cd "$RUNNER_TEMP/loyable-local"
+          supabase init
+          sed -i 's/^project_id = .*/project_id = "loyable-n1-ci"/' supabase/config.toml
+          sed -i 's/^major_version = .*/major_version = 17/' supabase/config.toml
+          supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
+          supabase status -o env > "$RUNNER_TEMP/loyable-local.env"
+          chmod 600 "$RUNNER_TEMP/loyable-local.env"
+      - name: Apply isolated candidate and test real Auth REST
+        run: |
+          set -euo pipefail
+          set -a
+          source "$RUNNER_TEMP/loyable-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1;; esac
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n1-auth/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          node docs/loyable/qualification/n1-auth/local-test.mjs
+      - name: Stop only local stack
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/loyable-local"
+          supabase stop --no-backup

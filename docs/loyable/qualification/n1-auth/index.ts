@@ -1,0 +1,4 @@
+// Candidate Edge entrypoint. Not deployed; validate local adapter first.
+import {createLoyableAuth} from "./adapter.mjs";
+const env=(n:string)=>Deno.env.get(n)??"";
+Deno.serve(createLoyableAuth({url:env("SUPABASE_URL"),anonKey:env("SUPABASE_ANON_KEY"),serviceKey:env("SUPABASE_SERVICE_ROLE_KEY")}));
