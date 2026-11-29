@@ -54,8 +54,8 @@ patch(w,"import {KycEditor}","import {Finance} from './Finance';import {KycEdito
 patch(w,"['groups',t('Mes tontines','My tontines')]","['finance',t('Cotisations et cycles','Contributions and cycles')],['groups',t('Mes tontines','My tontines')]")
 patch(w,"{page==='home'&&","{page==='finance'&&verified&&<Finance groups={data.groups||[]} en={language==='en'} call={(a,b)=>api(a,b,token)}/>}\n{page==='home'&&")
 a='apps/android/cotiz/src/main/java/cm/naxa/cotiz/MainActivity.kt'
-patch(a,'"Liens invitation","Communautés"','"Liens invitation","Finance","Communautés"')
-patch(a,' when(page){',' when(page){\n "Finance"->FinanceWorkspace(me?.optJSONArray("groups"),en,{act,b,cb->val s=token;run{val r=api.call(act,b,s);runOnUiThread{busy=false;if(token==s)cb(r)}}})')
+patch(a,'if(verified)routes.addAll(listOf("Tontines"','if(verified)routes.addAll(listOf("Finance","Tontines"')
+patch(a,' when(page){',' when(page){\n "Finance"->if(verified)FinanceWorkspace(me?.optJSONArray("groups"),en,{act,b,cb->val s=token;run{val r=api.call(act,b,s);runOnUiThread{busy=false;if(token==s)cb(r)}}})')
 # Reuse the real B1 Auth/Chromium harness and append isolated B2 scenarios.
 p=root/'qualification/local-live.cjs';s=p.read_text();tail="\n }catch(e){console.error(String(e));process.exitCode=1}finally"
 assert s.count(tail)==1 and 'result.length!==20' in s

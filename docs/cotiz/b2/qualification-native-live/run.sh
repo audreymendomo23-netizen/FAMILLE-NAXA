@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+test "${GITHUB_ACTIONS:-}" = true
+set -a
+source "$RUNNER_TEMP/cotiz-local.env"
+set +a
+case "$DB_URL" in postgresql://*127.0.0.1:*|postgresql://*localhost:*) ;; *) exit 1;; esac
+case "$API_URL" in http://127.0.0.1:*|http://localhost:*) ;; *) exit 1;; esac
+LAB="$RUNNER_TEMP/cotiz-lab"
+export COTIZ_TLS_KEY="$RUNNER_TEMP/cotiz-ci.key" COTIZ_TLS_CERT="$RUNNER_TEMP/cotiz-ci.crt"
+node "$GITHUB_WORKSPACE/docs/cotiz/b1/qualification-native-live/proxy.cjs" > "$RUNNER_TEMP/cotiz-native-proxy.log" 2>&1 &
+proxy=$!
+trap 'kill "$proxy" 2>/dev/null || true; adb reverse --remove tcp:4443 >/dev/null 2>&1 || true' EXIT
+for i in $(seq 1 25); do if grep -q COTIZ_NATIVE_LOCAL_PROXY_READY "$RUNNER_TEMP/cotiz-native-proxy.log"; then break; fi; sleep 1; done
+grep -q COTIZ_NATIVE_LOCAL_PROXY_READY "$RUNNER_TEMP/cotiz-native-proxy.log"
+adb reverse tcp:4443 tcp:4443
+# Only synthetic identities in the disposable local stack.
+for number in 211 212 213; do
+ node -e 'const c=require("node:crypto");const n=process.argv[1];process.stdout.write(JSON.stringify({action:"register",request_id:c.randomUUID(),payload:{phone:"+237000000"+n,password:"Cotiz-fixture-only-123!",name:"Fixture finance "+n,device_id:c.randomUUID(),device_label:"Fixture bootstrap",accept_terms:true,terms_version:"fixture-b1"}}))' "$number" | curl --silent --show-error --fail --cacert "$COTIZ_TLS_CERT" -H 'Content-Type: application/json' --data-binary @- https://127.0.0.1:4443/gateway > "$RUNNER_TEMP/cotiz-finance-bootstrap.json"
+ node -e 'const r=require(process.argv[1]);if(!r.access_token)process.exit(1)' "$RUNNER_TEMP/cotiz-finance-bootstrap.json"
+ rm -f "$RUNNER_TEMP/cotiz-finance-bootstrap.json"
+done
+psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+update public.cz_b1_profiles set verified=true,phone_verified=true,organizer=(phone='+237000000212') where phone in ('+237000000211','+237000000212','+237000000213');
+update public.cz_b1_devices set revoked_at=now() where member_id in (select id from public.cz_b1_profiles where phone in ('+237000000211','+237000000212','+237000000213'));
+-- Preloaded approved cycle fixture; the test qualifies interactions after this point, not group approval.
+do $fixture$ declare m uuid; o uuid; r uuid; begin
+ select id into strict m from public.cz_b1_profiles where phone='+237000000211';
+ select id into strict o from public.cz_b1_profiles where phone='+237000000212';
+ select id into strict r from public.cz_b1_profiles where phone='+237000000213';
+ insert into public.cz_b1_groups(id,creator,dossier,state) values('90000000-0000-4000-8000-000000000001',o,'{"name":"Native Finance Fixture","capacity_max":3,"visibility":"private"}','active');
+ insert into public.cz_b1_memberships values('90000000-0000-4000-8000-000000000001',m,true),('90000000-0000-4000-8000-000000000001',o,true),('90000000-0000-4000-8000-000000000001',r,true);
+ insert into public.cz_b1_mandates(group_id,member_id,role,state) values('90000000-0000-4000-8000-000000000001',r,'controller','pending');
+ update public.cz_b1_mandates set state='accepted' where group_id='90000000-0000-4000-8000-000000000001' and member_id=r;
+ insert into public.cz_b2_cycles(id,group_id,label,mode,state,rules_version,unit_xaf,due,plan_approved_by,plan_approved_at) values('90000000-0000-4000-8000-000000000002','90000000-0000-4000-8000-000000000001','Native Finance Cycle','fixed','open',1,500,'2027-01-01',r,now());
+ insert into public.cz_b2_parts values('90000000-0000-4000-8000-000000000002',m,1);
+ insert into public.cz_b2_obligations(id,cycle_id,member_id,part_no,amount_xaf,due) values('90000000-0000-4000-8000-000000000003','90000000-0000-4000-8000-000000000002',m,1,500,'2027-01-01');
+ insert into public.cz_b2_turns(id,cycle_id,position,member_id,part_no) values('90000000-0000-4000-8000-000000000004','90000000-0000-4000-8000-000000000002',1,m,1);
+end $fixture$;
+SQL
+gradle -p "$LAB" --no-daemon -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.B2NativeLiveTest :cotiz:connectedDebugAndroidTest
+for i in $(seq 1 15); do
+ if [ "$(psql "$DB_URL" -XAt -c "select count(*) from public.cz_b1_devices where revoked_at is null")" = 0 ]; then break; fi
+ sleep 1
+done
+psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+do $assert$ begin
+ if (select count(*) from public.cz_b2_declarations where obligation_id='90000000-0000-4000-8000-000000000003' and amount_xaf=200 and state='confirmed' and actor<>verifier)<>1 then raise exception 'native declaration missing';end if;
+ if (select count(*) from public.cz_b2_ledger where cycle_id='90000000-0000-4000-8000-000000000002' and amount_xaf=200 and kind='confirmation')<>1 then raise exception 'native ledger missing';end if;
+ if (select count(*) from public.cz_b2_reconciliation where state='matched' and observed_xaf=200)<>1 then raise exception 'native reconciliation missing';end if;
+ if exists(select 1 from public.cz_b1_devices where revoked_at is null) then raise exception 'sessions remain active';end if;
+ if exists(select 1 from storage.objects where bucket_id in ('cotiz-kyc-private','cotiz-avatar-private','cotiz-b2-proof-private')) then raise exception 'unexpected document';end if;
+end $assert$;
+SQL
+echo COTIZ_B2_NATIVE_REAL_UI_DECLARATION_AND_RECONCILIATION_PASS
