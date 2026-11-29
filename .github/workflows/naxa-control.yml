@@ -48,3 +48,22 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_chat_assertions.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_chat_rate.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_chat_rate_assertions.sql
+      - uses: actions/checkout@v4
+        with:
+          ref: 815e57a9d87a6424a779cd58c0928408f5d5a8df
+          path: .portal-qualification
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --workspace @famille/naxa-control --include-workspace-root=false --ignore-scripts
+          VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture npm run build --workspace @famille/naxa-control
+          npm install --prefix "$RUNNER_TEMP/control-browser" --no-save --ignore-scripts playwright@1.51.1
+          node "$RUNNER_TEMP/control-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          (cd .portal-qualification/apps/web/naxa-portal && npm run build && node preview-server.mjs) >/tmp/naxa-portal-e2e.log 2>&1 &
+          npm exec --workspace @famille/naxa-control -- vite preview --host 127.0.0.1 --port 4174 >/tmp/naxa-control-e2e.log 2>&1 &
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4173/ >/dev/null && curl -fsS http://127.0.0.1:4174/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          curl -fsS http://127.0.0.1:4174/ >/dev/null
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_chat_browser.mjs

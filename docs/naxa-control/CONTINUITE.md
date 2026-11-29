@@ -14,3 +14,6 @@ Tables privées RLS, conversation avec preuve de possession à secret haché, ex
 
 ## Qualification Livechat agent et quotas
 Interface support: liste, historique, réponse idempotente, actualisation toutes les 5 secondes, refus d'accès serveur inchangé. Quotas atomiques par empreinte et globalement, table privée RLS; seul rôle serveur. CI SQL et Web relancée. Choix technique: polling, pas de socket ni promesse de présence. Expiration conversation existante 7 jours; purge des messages et politique de conservation à valider avant production. Aucun provisionnement ni migration hébergée.
+
+## Recette transverse navigateur
+Ajout d'une recette Chromium de bout en bout utilisant le portail à SHA 815e57a9, la console agent et PostgreSQL isolé avec les vraies fonctions SQL: démarrage visiteur, message visible agent, réponse, retour visiteur, reload et persistance. Auth et transport PostgREST simulés explicitement (aucune preuve d'identité ou service hébergé). Résultat CI à constater avant promotion.
