@@ -14,7 +14,7 @@ internal object NativeScope {
 }
 internal fun validRefresh(token:String)=token.isNotEmpty()&&token.length<=3000&&!token.any{it.isWhitespace()}
 internal class AuthFailure(val status:Int):IllegalStateException("request_failed")
-internal class LoyableAuth(private val context:Context,private val endpoint:String=BuildConfig.LOYABLE_AUTH_URL,private val publicKey:String=BuildConfig.LOYABLE_PUBLIC_KEY){
+internal class LoyableAuth(private val context:Context,private val endpoint:String=BuildConfig.LOYABLE_AUTH_URL,private val publicKey:String=BuildConfig.LOYABLE_PUBLIC_KEY,private val connectionFactory:(URL)->HttpsURLConnection={it.openConnection() as HttpsURLConnection}){
  private val prefs=context.getSharedPreferences("loyable_installation",Context.MODE_PRIVATE)
  private val installation=prefs.getString("id",null)?:UUID.randomUUID().toString().also{check(prefs.edit().putString("id",it).commit())}
  private fun device()=JSONObject().put("installation_id",installation).put("platform","android").put("label",android.os.Build.MODEL)
@@ -108,7 +108,7 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
  private fun request(action:String,body:JSONObject,token:String?=null):JSONObject{
   require(endpoint.startsWith("https://")&&publicKey.isNotBlank())
   val url=URL(endpoint);require(url.protocol=="https"&&url.userInfo==null&&url.query==null&&url.ref==null)
-  val c=url.openConnection() as HttpsURLConnection
+  val c=connectionFactory(url)
   try{c.instanceFollowRedirects=false;c.requestMethod="POST";c.connectTimeout=10000;c.readTimeout=10000;c.doOutput=true;c.setRequestProperty("Content-Type","application/json");c.setRequestProperty("Cache-Control","no-store");c.setRequestProperty("apikey",publicKey);c.setRequestProperty("Authorization","Bearer "+(token?:publicKey))
    val bytes=body.put("action",action).put("app_code","loyable").put("device",device()).toString().toByteArray(Charsets.UTF_8);c.setFixedLengthStreamingMode(bytes.size);c.outputStream.use{it.write(bytes)}
    if(c.responseCode !in 200..299)throw AuthFailure(c.responseCode)

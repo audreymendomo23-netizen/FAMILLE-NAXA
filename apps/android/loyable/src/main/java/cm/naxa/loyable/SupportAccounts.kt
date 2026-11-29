@@ -4,6 +4,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
@@ -37,25 +38,25 @@ internal object CentralPolicy{
  Text(t[0],style=MaterialTheme.typography.titleLarge)
  val secret=credential
  if(secret!=null){
-  Text(t[10]);Text(t[11]);Text(secret.login);Text(secret.password);Button(onClick={credential=null}){Text(t[12])}
+  Text(t[10]);Text(t[11]);Text(secret.login,Modifier.testTag("central-login"));Text(secret.password,Modifier.testTag("central-password"));Button(onClick={credential=null}){Text(t[12])}
  }else if(CentralPolicy.usable(verifiedAt,System.currentTimeMillis())){
-  OutlinedTextField(org,{org=it.take(160)},label={Text(t[6])},enabled=!busy,modifier=Modifier.fillMaxWidth())
-  OutlinedTextField(name,{name=it.take(120)},label={Text(t[7])},enabled=!busy,modifier=Modifier.fillMaxWidth())
-  OutlinedTextField(note,{note=it.take(500)},label={Text(t[8])},enabled=!busy,modifier=Modifier.fillMaxWidth())
+  OutlinedTextField(org,{org=it.take(160)},label={Text(t[6])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("central-org"))
+  OutlinedTextField(name,{name=it.take(120)},label={Text(t[7])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("central-name"))
+  OutlinedTextField(note,{note=it.take(500)},label={Text(t[8])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("central-note"))
   Button(enabled=!busy&&org.isNotBlank()&&name.isNotBlank()&&note.trim().length>=10,onClick={val o=org;val n=name;val v=note;run{credential=withContext(Dispatchers.IO){api.provisionOwner(s,o,n,v)};org="";name="";note=""}}){Text(t[9])}
   Text(t[15],style=MaterialTheme.typography.titleMedium)
   Button(enabled=!busy,onClick={run{rows=withContext(Dispatchers.IO){api.recoveryRequests(s)}}}){Text(t[16])}
   if(rows?.isEmpty()==true)Text(t[18])
   rows?.forEach{r->TextButton(enabled=!busy,onClick={target=r;recoveryNote=""}){Text(r.name+" — "+r.login)}}
-  target?.let{r->OutlinedTextField(recoveryNote,{recoveryNote=it.take(500)},label={Text(t[8])},enabled=!busy,modifier=Modifier.fillMaxWidth());Button(enabled=!busy&&recoveryNote.trim().length>=10,onClick={val v=recoveryNote;run{credential=withContext(Dispatchers.IO){api.completeRecovery(s,r,v)};rows=null;target=null;recoveryNote=""}}){Text(t[17])}}
+  target?.let{r->OutlinedTextField(recoveryNote,{recoveryNote=it.take(500)},label={Text(t[8])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("central-recovery-note"));Button(enabled=!busy&&recoveryNote.trim().length>=10,onClick={val v=recoveryNote;run{credential=withContext(Dispatchers.IO){api.completeRecovery(s,r,v)};rows=null;target=null;recoveryNote=""}}){Text(t[17])}}
  }else{
   Text(t[1])
   val init=setup
   if(init==null)Button(enabled=!busy,onClick={run{setup=withContext(Dispatchers.IO){api.operatorSetup(s)};factor=setup!!.getJSONArray("factors").getJSONObject(0).getString("id")}}){Text(t[2])}
   else{
-   if(init.getBoolean("enrollment_required")){Text(t[3]);Text(init.getString("secret"))}
+   if(init.getBoolean("enrollment_required")){Text(t[3]);Text(init.getString("secret"),Modifier.testTag("central-totp-seed"))}
    val fs=init.getJSONArray("factors");if(fs.length()>1)for(i in 0 until fs.length()){val f=fs.getJSONObject(i).getString("id");Row{RadioButton(factor==f,{factor=f},enabled=!busy);Text((i+1).toString())}}
-   OutlinedTextField(code,{code=it.filter{c->c in '0'..'9'}.take(6)},label={Text(t[4])},visualTransformation=PasswordVisualTransformation(),enabled=!busy,modifier=Modifier.fillMaxWidth())
+   OutlinedTextField(code,{code=it.filter{c->c in '0'..'9'}.take(6)},label={Text(t[4])},visualTransformation=PasswordVisualTransformation(),enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("central-totp-code"))
    Button(enabled=!busy&&code.length==6,onClick={val f=factor;val c=code;code="";run{val next=withContext(Dispatchers.IO){api.operatorVerify(s,f,c)};onVerified(next);setup=null;verifiedAt=System.currentTimeMillis()}}){Text(t[5])}
    TextButton(enabled=!busy,onClick={setup=null;code=""}){Text(t[14])}
   }

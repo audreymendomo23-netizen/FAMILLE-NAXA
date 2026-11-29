@@ -29,8 +29,17 @@ private val pinCopy=mapOf("fr" to mapOf("local_pin_title" to "Protection de l’
 private val flowCopy=mapOf("fr" to mapOf("legal" to "Conditions d’utilisation et confidentialité — acceptation requise.","read" to "Lire les documents","terms" to "Conditions d’utilisation","privacy" to "Politique de confidentialité","accept" to "J’ai lu et j’accepte","continue" to "Continuer","discovery" to "Découvrir LOYABLE","tour" to "Prise en main","discoveryText" to "Gérez votre patrimoine et retrouvez les services correspondant à vos droits.","tourText" to "Retrouvez votre espace personnel. Vos données et vos accès restent protégés.","owner" to "Espace bailleur","manager" to "Espace gestionnaire","concierge" to "Espace concierge","tenant" to "Espace locataire","publisher" to "Publication immobilière","support" to "Assistance"),
 "en" to mapOf("legal" to "Terms of use and privacy policy — acceptance required.","read" to "Read documents","terms" to "Terms of use","privacy" to "Privacy policy","accept" to "I have read and accept","continue" to "Continue","discovery" to "Discover LOYABLE","tour" to "Getting started","discoveryText" to "Manage your property and find the services available to your role.","tourText" to "Open your personal workspace. Your data and access remain protected.","owner" to "Landlord workspace","manager" to "Manager workspace","concierge" to "Caretaker workspace","tenant" to "Tenant workspace","publisher" to "Property listings","support" to "Support"),
 "ff-CM" to mapOf("legal" to "Sarɗiiji kuutorgol e kisal keɓe.","read" to "Janngu ɗerewol","terms" to "Sarɗiiji kuutorgol","privacy" to "Kisal keɓe","accept" to "Mi janngii, mi jaɓii","continue" to "Jokku","discovery" to "Anndu LOYABLE","tour" to "Fuɗɗo","discoveryText" to "Naatu e nokkuure golle maa.","tourText" to "Reenu konte maa.","owner" to "Nokkuure joom suudu","manager" to "Nokkuure hooreejo","concierge" to "Nokkuure reenooɗo","tenant" to "Nokkuure jooɗiiɗo","publisher" to "Hollude suudu","support" to "Ballal"))
-class MainActivity:ComponentActivity(){private var lockGeneration by mutableIntStateOf(0);override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{LoyableEntry(lockGeneration)}};override fun onStop(){lockGeneration++;super.onStop()}}
-@Composable private fun LoyableEntry(lockGeneration:Int){
+class MainActivity:ComponentActivity(){
+ private var lockGeneration by mutableIntStateOf(0)
+ private var incomingTenantEntry by mutableStateOf<String?>(null)
+ private fun acceptLink(value:android.content.Intent){
+  if(value.action==android.content.Intent.ACTION_VIEW){incomingTenantEntry=value.dataString?.let(TenantEntry::parse);setIntent(android.content.Intent(android.content.Intent.ACTION_MAIN))}
+ }
+ override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);acceptLink(intent);setContent{LoyableEntry(lockGeneration,incomingTenantEntry){incomingTenantEntry=null}}}
+ override fun onNewIntent(intent:android.content.Intent){super.onNewIntent(intent);acceptLink(intent)}
+ override fun onStop(){lockGeneration++;super.onStop()}
+}
+@Composable private fun LoyableEntry(lockGeneration:Int,incomingTenantEntry:String?=null,onLinkConsumed:()->Unit={}){
  val context=LocalContext.current
  val api=remember{LoyableAuth(context)}
  val vault=remember{SessionVault(context)}
@@ -65,10 +74,11 @@ class MainActivity:ComponentActivity(){private var lockGeneration by mutableIntS
  var session by remember{mutableStateOf<NativeSession?>(null)}
  var busy by remember{mutableStateOf(true)}
  var message by remember{mutableStateOf("")}
+ LaunchedEffect(incomingTenantEntry,session?.member){if(incomingTenantEntry!=null&&session==null){tenantEntry=incomingTenantEntry;tenantMode=true;recovery=false;onLinkConsumed()}}
  fun errorText()=when(locale){"en"->"Unable to complete your request. Please try again or contact support.";"ff-CM"->"Rutto to naatugol.";else->"Impossible de traiter votre demande. Réessayez ou contactez l’assistance."}
  fun persist(s:NativeSession){if(rememberMe)vault.save(s) else vault.clear();unlocked=null;session=s}
  LaunchedEffect(Unit){
-  try{val binding=withContext(Dispatchers.IO){vault.loadBinding()};if(binding!=null){
+  try{val binding=if(incomingTenantEntry!=null)null else withContext(Dispatchers.IO){vault.loadBinding()};if(binding!=null){
     val s=withContext(Dispatchers.IO){api.refresh(binding.getString("token"))}
     require(s.member==binding.getString("member")&&s.org==binding.getString("org")&&s.device==binding.getString("device"))
     rememberMe=true;persist(s)

@@ -7,6 +7,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
@@ -37,10 +38,10 @@ private val tenantCopy=mapOf("fr" to listOf("Accès locataires","Nom du locatair
  if(access!=null){
   val token=access.getString("entry_token");val link=TenantEntry.link(token)
   val image=remember(token){val m=TenantEntry.matrix(token);val pixels=IntArray(m.width*m.height){i->if(m[i%m.width,i/m.width])android.graphics.Color.BLACK else android.graphics.Color.WHITE};Bitmap.createBitmap(pixels,m.width,m.height,Bitmap.Config.ARGB_8888).asImageBitmap()}
-  Text(t[7]);Text(t[8]);if(access.has("login_id")){Text(access.getString("login_id"));Text(access.getString("temporary_password"))};Image(image,t[15],Modifier.size(240.dp));Text(link)
+  Text(t[7]);Text(t[8]);if(access.has("login_id")){Text(access.getString("login_id"),Modifier.testTag("tenant-login"));Text(access.getString("temporary_password"),Modifier.testTag("tenant-password"))};Image(image,t[15],Modifier.size(240.dp).testTag("tenant-qr"));Text(link,Modifier.testTag("tenant-link"))
   Button(onClick={context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT,link),t[9]))}){Text(t[9])};Button(onClick={secret=null}){Text(t[10])}
  }else{
-  OutlinedTextField(name,{name=it.take(120)},label={Text(t[1])},enabled=!busy,modifier=Modifier.fillMaxWidth());Text(t[2])
+  OutlinedTextField(name,{name=it.take(120)},label={Text(t[1])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("tenant-name"));Text(t[2])
   s.sites.forEach{p->Row{RadioButton(site==p.id,{site=p.id},enabled=!busy);Text(p.name)}}
   Button(enabled=!busy&&name.isNotBlank()&&site.isNotBlank(),onClick={run("tenant_create",JSONObject().put("display_name",name).put("site_id",site))}){Text(t[3])}
   Button(enabled=!busy,onClick={run("tenant_list")}){Text(t[4])}

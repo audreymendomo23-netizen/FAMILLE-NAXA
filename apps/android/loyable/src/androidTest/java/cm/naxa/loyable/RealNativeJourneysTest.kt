@@ -1,0 +1,86 @@
+package cm.naxa.loyable
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.*
+import org.junit.Assert.*
+import org.junit.runner.RunWith
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.json.JSONObject
+import java.security.KeyStore
+import java.security.cert.CertificateFactory
+import javax.net.ssl.*
+import javax.crypto.Mac
+import javax.crypto.spec.SecretKeySpec
+import java.nio.ByteBuffer
+import java.util.Base64
+import com.google.zxing.*
+import com.google.zxing.common.HybridBinarizer
+
+@RunWith(AndroidJUnit4::class)
+class RealNativeJourneysTest{
+ @get:Rule val rule=createAndroidComposeRule<ComponentActivity>()
+ private val args get()=InstrumentationRegistry.getArguments()
+ private fun fixture():JSONObject{
+  val data=args.getString("loyableFixture");Assume.assumeTrue("Dedicated real-native fixture required",!data.isNullOrBlank());return JSONObject(String(Base64.getDecoder().decode(data),Charsets.UTF_8))
+ }
+ private fun api(f:JSONObject):LoyableAuth{
+  val pem=Base64.getDecoder().decode(requireNotNull(args.getString("loyableCert")))
+  val cert=CertificateFactory.getInstance("X.509").generateCertificate(pem.inputStream())
+  val store=KeyStore.getInstance(KeyStore.getDefaultType()).apply{load(null,null);setCertificateEntry("local-ci-only",cert)}
+  val tm=TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply{init(store)}
+  val ssl=SSLContext.getInstance("TLS").apply{init(null,tm.trustManagers,null)}
+  return LoyableAuth(rule.activity,"https://localhost:4444/auth",f.getString("anon")){u->(u.openConnection() as HttpsURLConnection).apply{sslSocketFactory=ssl.socketFactory}}
+ }
+ private fun text(tag:String):String{rule.waitUntil(15000){rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()};return rule.onNodeWithTag(tag).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString(""){it.text}}
+ private fun click(label:String){rule.waitUntil(15000){rule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()};rule.onNodeWithText(label).performScrollTo().performClick()}
+ private fun fill(tag:String,value:String){rule.onNodeWithTag(tag).performScrollTo().performTextInput(value)}
+ private fun visible(label:String){rule.waitUntil(15000){rule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()}}
+ private fun totp(seed:String):String{
+  val left=30000-System.currentTimeMillis()%30000;if(left<4000)Thread.sleep(left+100)
+  val bytes=ArrayList<Byte>();var bits=0;var value=0
+  for(ch in seed.uppercase().trimEnd('=')){val n="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".indexOf(ch);require(n>=0);value=(value shl 5) or n;bits+=5;if(bits>=8){bytes.add(((value ushr(bits-8)) and 255).toByte());bits-=8}}
+  val counter=ByteBuffer.allocate(8).putLong(System.currentTimeMillis()/30000).array()
+  val digest=Mac.getInstance("HmacSHA1").apply{init(SecretKeySpec(bytes.toByteArray(),"HmacSHA1"))}.doFinal(counter);val offset=digest.last().toInt() and 15
+  return String.format(java.util.Locale.ROOT,"%06d",(ByteBuffer.wrap(digest,offset,4).int and Int.MAX_VALUE)%1000000)
+ }
+ @Test fun centralOperatorRealTotpProvisionAndRecovery(){
+  val f=fixture();val api=api(f);val op=f.getJSONObject("operator");val landlord=f.getJSONObject("recovery")
+  val initial=api.login(op.getString("login"),op.getString("password"),true)
+  rule.setContent{MaterialTheme{var s by remember{mutableStateOf(initial)};Column(Modifier.verticalScroll(rememberScrollState())){SupportAccounts(api,s,"fr"){s=it}}}}
+  rule.onNodeWithText("Créer le compte bailleur").assertDoesNotExist()
+  click("Configurer ou vérifier");val seed=text("central-totp-seed");fill("central-totp-code",totp(seed));click("Vérifier")
+  visible("Créer le compte bailleur");fill("central-org","Android fixture organization");fill("central-name","Android fixture owner");fill("central-note","Identity checked by fixture only");click("Créer le compte bailleur")
+  val id=text("central-login");val pw=text("central-password");val newOwner=api.login(id,pw,false);assertTrue(newOwner.role=="owner"&&newOwner.mustChange&&newOwner.org!=initial.org)
+  click("Masquer définitivement")
+  api.recovery(landlord.getString("login"),"Native recovery fixture")
+  click("Afficher les demandes");click("Native recovery fixture — "+landlord.getString("login"));fill("central-recovery-note","Native identity checked fixture");click("Réinitialiser le compte")
+  val resetId=text("central-login");val resetPw=text("central-password");assertTrue(resetId==landlord.getString("login"));assertTrue(api.login(resetId,resetPw,false).mustChange)
+  click("Masquer définitivement")
+ }
+ @Test fun tenantQrRealCreateDecodeLoginRevoke(){
+  val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord")
+  val initial=api.login(landlord.getString("login"),landlord.getString("password"),true)
+  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){TenantAccounts(api,initial,"fr")}}}
+  fill("tenant-name","Native QR fixture tenant");rule.onNodeWithText("Native fixture site").performScrollTo();rule.onNode(hasClickAction() and hasAnySibling(hasText("Native fixture site"))).performClick();click("Créer l’accès locataire")
+  val id=text("tenant-login");val pw=text("tenant-password");val link=text("tenant-link");rule.onNodeWithTag("tenant-qr").assertExists()
+  val token=requireNotNull(TenantEntry.parse(link));val matrix=TenantEntry.matrix(token);val pixels=IntArray(matrix.width*matrix.height){i->if(matrix[i%matrix.width,i/matrix.width])0xff000000.toInt() else -1}
+  val scanned=MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(matrix.width,matrix.height,pixels)))).text
+  assertTrue(scanned==link);assertTrue(runCatching{api.login(id,pw,true)}.exceptionOrNull() is AuthFailure)
+  val entered=api.login(id,pw,true,requireNotNull(TenantEntry.parse(scanned)));assertTrue(entered.role=="tenant"&&entered.org==initial.org&&entered.mustChange&&entered.sites.size==1)
+  click("Masquer définitivement");click("Afficher les locataires")
+  visible("Révoquer le lien");rule.onNodeWithText("Révoquer le lien").performScrollTo().performClick()
+  visible("Confirmer la révocation ?");rule.onAllNodesWithText("Révoquer le lien").onLast().performScrollTo().performClick()
+  rule.waitUntil(15000){rule.onAllNodesWithText("Confirmer la révocation ?").fetchSemanticsNodes().isEmpty()}
+  assertTrue(runCatching{api.refresh(requireNotNull(entered.refresh))}.exceptionOrNull() is AuthFailure)
+  assertTrue(runCatching{api.login(id,pw,true,token)}.exceptionOrNull() is AuthFailure)
+ }
+}
