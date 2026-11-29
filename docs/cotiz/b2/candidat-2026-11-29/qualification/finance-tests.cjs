@@ -395,6 +395,8 @@
  await check('B2_30_GOAL_PARTNER_CONSENT_ALLOCATION_AND_DOCUMENTARY_CLOSURE',async()=>{
  const g={group_id:b2group},c=bp(),d=await ok('b2_case_create',{...c,kind:'goal',label:'Fixture collective goal',category:'collective',amount_xaf:300,due:'2027-04-01',reviewer:b2controllerId,goal_access_rule:'Owner and consenting participant',goal_withdrawal_rule:'No withdrawal against COTIZ'},b2member),q={...c,id:d.id};
  assert.notEqual((await gateway('b2_goal_partner_offer',{...q,member_id:b2controllerId,partner_role:'both'},b2member)).status,200);
+ const pre=(await db.query('select k.goal_access_rule is not null as access_set,k.goal_withdrawal_rule is not null as withdrawal_set,k.goal_partner is null as unassigned,exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=$2 and m.member_id=$3 and m.active and pp.verified and pp.phone_verified) as eligible from public.cz_b2_cases k where k.id=$1',[d.id,b2group,ownerId])).rows[0];assert.deepEqual(pre,{access_set:true,withdrawal_set:true,unassigned:true,eligible:true});
+ assert.notEqual((await gateway('b2_goal_partner_offer',{...q,member_id:ownerId},b2member)).status,200);
  await ok('b2_goal_partner_offer',{...q,member_id:ownerId,partner_role:'both'},b2member);
  assert.notEqual((await gateway('b2_case_submit',q,b2member)).status,200);assert.notEqual((await gateway('b2_goal_partner_decide',{...q,state:'accepted'},b2member)).status,200);
  await ok('b2_goal_partner_decide',{...q,state:'accepted'},uiToken);
@@ -416,4 +418,17 @@
  const row=(await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id);assert.equal(row.state,'recorded');assert.equal(row.solidarity_category,'health');assert.equal(row.label,'Demande confidentielle');assert.equal(row.first_decision,'recorded');assert.equal(row.second_decision,'refused');assert(row.appeal_resolved_at);assert.equal(Number(row.aid_amount_xaf),250);
  await ok('b2_solidarity_remit',{...q,amount_xaf:250},b2controller);await ok('b2_solidarity_ack',q,b2member);await ok('b2_case_close',q,b2member);
  assert.equal((await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id).state,'closed');
+ });
+
+ await check('B2_32_CALENDAR_EXCEPTION_FREEZE_AND_ANCHOR_NO_DRIFT',async()=>{
+ const g={group_id:b2group},id=(await ok('b2_cycle_create',{...g,label:'Fixture recurring exception',mode:'fixed',amount_xaf:100,due:'2027-01-31',recurrence:'monthly'},uiToken)).id,c={...g,cycle_id:id},q={...c,due:'2027-02-02',reason:'Fixture holiday adjustment'};
+ assert.notEqual((await gateway('b2_calendar_exception',q,b2member)).status,200);
+ assert.notEqual((await gateway('b2_calendar_exception',{...q,due:'2027-02-28'},uiToken)).status,200);
+ assert.notEqual((await gateway('b2_calendar_exception',{...q,due:'2027-01-30'},uiToken)).status,200);
+ const req=crypto.randomUUID(),ack=await ok('b2_calendar_exception',q,uiToken,req);assert.deepEqual(await ok('b2_calendar_exception',q,uiToken,req),ack);
+ await ok('b2_parts_set',{...c,member_id:b2memberId,parts:1},uiToken);const turn=await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:1,position:1},uiToken);await ok('b2_turn_plan_approve',c,b2controller);
+ assert.notEqual((await gateway('b2_calendar_exception',{...q,due:'2027-02-03'},uiToken)).status,200);await ok('b2_cycle_open',c,uiToken);
+ const sn=await ok('b2_snapshot',g,b2member),row=sn.cycles.find(x=>x.id===id),ob=sn.obligations.find(x=>x.cycle_id===id);assert.equal(row.nominal_due,'2027-01-31');assert.equal(row.calendar_anchor,'2027-01-31');assert.equal(row.due,'2027-02-02');assert.equal(ob.due,'2027-02-02');assert.equal(row.calendar_exception_reason,q.reason);
+ const d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:100,method:'bank',reference:'FIXTURE-EXCEPTION-JAN'},b2member);await ok('b2_proof',{...c,id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...c,id:d.id,reason:'fixture'},uiToken);await ok('b2_reconcile',{...c,id:d.id,observed_xaf:100,reason:'fixture'},b2controller);await ok('b2_turn_remit',{...c,id:turn.id,reason:'fixture'},b2controller);await ok('b2_turn_ack',{...c,id:turn.id},b2member);await ok('b2_cycle_close_request',c,uiToken);await ok('b2_cycle_close',c,b2controller);
+ const next=await ok('b2_cycle_next',{...c,label:'Fixture next without drift'},uiToken);const after=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===next.id);assert.equal(after.due,'2027-02-28');assert.equal(after.nominal_due,'2027-02-28');assert.equal(after.calendar_exception_reason,null);
  });

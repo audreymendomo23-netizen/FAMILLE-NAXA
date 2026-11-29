@@ -2,7 +2,7 @@
 begin;
 create table public.cz_b2_cycles(id uuid primary key default gen_random_uuid(),group_id uuid not null references public.cz_b1_groups(id),label text not null check(length(label) between 1 and 120),mode text not null check(mode in ('fixed','random','vote','negotiated','conditional')),state text not null default 'draft' check(state in ('draft','open','closed')),rules_version int not null,unit_xaf bigint not null check(unit_xaf between 1 and 1000000000),due date not null,created_at timestamptz not null default now(),closed_at timestamptz);
 alter table public.cz_b2_cycles add column plan_approved_by uuid references public.cz_b1_profiles(id), add column plan_approved_at timestamptz, add column plan_mandate_id uuid references public.cz_b1_mandates(id), add column closure_requested_by uuid references public.cz_b1_profiles(id), add column closure_requested_at timestamptz;
-alter table public.cz_b2_cycles add column reminder_days int not null default 3 check(reminder_days between 0 and 30), add column recurrence text check(recurrence in ('daily','weekly','monthly','quarterly','semiannual','annual')), add column calendar_anchor date, add column previous_cycle_id uuid unique references public.cz_b2_cycles(id), add constraint cz_b2_recurrence_anchor check((recurrence is null)=(calendar_anchor is null));
+alter table public.cz_b2_cycles add column reminder_days int not null default 3 check(reminder_days between 0 and 30), add column recurrence text check(recurrence in ('daily','weekly','monthly','quarterly','semiannual','annual')), add column calendar_anchor date, add column nominal_due date, add column calendar_exception_reason text check(length(calendar_exception_reason) between 3 and 250), add column calendar_exception_by uuid references public.cz_b1_profiles(id), add column calendar_exception_at timestamptz, add column previous_cycle_id uuid unique references public.cz_b2_cycles(id), add constraint cz_b2_recurrence_anchor check((recurrence is null)=(calendar_anchor is null));
 create table public.cz_b2_parts(cycle_id uuid references public.cz_b2_cycles(id),member_id uuid references public.cz_b1_profiles(id),parts int not null check(parts between 1 and 100),unit_override_xaf bigint check(unit_override_xaf between 1 and 1000000000),due_override date,primary key(cycle_id,member_id));
 create table public.cz_b2_obligations(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),member_id uuid not null references public.cz_b1_profiles(id),part_no int not null check(part_no>0),amount_xaf bigint not null check(amount_xaf>0),due date not null,kind text not null default 'ordinary' check(kind in ('ordinary','variable','special','exceptional','solidarity')),label text check(length(label) between 2 and 120),unique(cycle_id,member_id,part_no));
 create table public.cz_b2_payment_batches(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),actor uuid not null references public.cz_b1_profiles(id),amount_xaf bigint not null check(amount_xaf between 1 and 1000000000),method text not null check(method in ('cash','mtn_momo','orange_money','bank')),reference_hash text not null check(length(reference_hash)=64 and reference_hash !~ '[^0-9a-f]'),reference_mask text not null check(length(reference_mask)<=12),created_at timestamptz not null default now(),unique(method,reference_hash));
@@ -91,24 +91,31 @@ begin
  if not manager then raise exception 'forbidden';end if;
  kind=nullif(p_payload->>'recurrence','');
  if kind is not null and (kind not in ('daily','weekly','monthly','quarterly','semiannual','annual') or kind is distinct from g.dossier->>'periodicity') then raise exception 'forbidden';end if;
- insert into public.cz_b2_cycles(group_id,label,mode,rules_version,unit_xaf,due,recurrence,calendar_anchor) values(gid,trim(p_payload->>'label'),p_payload->>'mode',g.version,(p_payload->>'amount_xaf')::bigint,(p_payload->>'due')::date,kind,case when kind is not null then (p_payload->>'due')::date end) returning id into tid;
+ insert into public.cz_b2_cycles(group_id,label,mode,rules_version,unit_xaf,due,recurrence,calendar_anchor,nominal_due) values(gid,trim(p_payload->>'label'),p_payload->>'mode',g.version,(p_payload->>'amount_xaf')::bigint,(p_payload->>'due')::date,kind,case when kind is not null then (p_payload->>'due')::date end,(p_payload->>'due')::date) returning id into tid;
  elsif p_action='b2_cycle_next' then
  if not manager then raise exception 'forbidden';end if;
  select * into c from public.cz_b2_cycles where id=(p_payload->>'cycle_id')::uuid and group_id=gid and state='closed' and recurrence is not null for update;
  if not found or c.rules_version<>g.version or c.recurrence is distinct from g.dossier->>'periodicity' or exists(select 1 from public.cz_b2_cycles where previous_cycle_id=c.id) then raise exception 'forbidden';end if;
- if c.recurrence in ('daily','weekly') then period_end=c.due+case when c.recurrence='daily' then 1 else 7 end;
+ if c.recurrence in ('daily','weekly') then period_end=coalesce(c.nominal_due,c.due)+case when c.recurrence='daily' then 1 else 7 end;
  else
  pos=case c.recurrence when 'monthly' then 1 when 'quarterly' then 3 when 'semiannual' then 6 else 12 end;
- period_start=(date_trunc('month',c.due)+make_interval(months=>pos))::date;
+ period_start=(date_trunc('month',coalesce(c.nominal_due,c.due))+make_interval(months=>pos))::date;
  period_end=least(period_start+(extract(day from c.calendar_anchor)::int-1),(period_start+interval '1 month - 1 day')::date);
  end if;
- insert into public.cz_b2_cycles(group_id,label,mode,rules_version,unit_xaf,due,recurrence,calendar_anchor,previous_cycle_id,reminder_days) values(gid,trim(p_payload->>'label'),c.mode,g.version,c.unit_xaf,period_end,c.recurrence,c.calendar_anchor,c.id,c.reminder_days) returning id into tid;
+ insert into public.cz_b2_cycles(group_id,label,mode,rules_version,unit_xaf,due,recurrence,calendar_anchor,nominal_due,previous_cycle_id,reminder_days) values(gid,trim(p_payload->>'label'),c.mode,g.version,c.unit_xaf,period_end,c.recurrence,c.calendar_anchor,period_end,c.id,c.reminder_days) returning id into tid;
  else
  cid=(p_payload->>'cycle_id')::uuid;
  select * into c from public.cz_b2_cycles where id=cid and group_id=gid for update;
  if not found or c.state='closed' then raise exception 'forbidden';end if;
  if c.closure_requested_by is not null and p_action not in ('b2_cycle_close','b2_cycle_close_cancel') then raise exception 'closure pending';end if;
- if p_action='b2_reminder_policy' then
+ if p_action='b2_calendar_exception' then
+ if not manager or c.state<>'draft' or c.rules_version<>g.version or c.plan_approved_by is not null or c.nominal_due is null or c.recurrence is null or length(trim(coalesce(p_payload->>'reason',''))) not between 3 and 250 then raise exception 'forbidden';end if;
+ period_end=(p_payload->>'due')::date;
+ -- Restrict one-off adjustments to the period after the nominal date, before the next nominal occurrence.
+ if c.recurrence in ('daily','weekly') then period_start=c.nominal_due+case when c.recurrence='daily' then 1 else 7 end;else pos=case c.recurrence when 'monthly' then 1 when 'quarterly' then 3 when 'semiannual' then 6 else 12 end;period_start=(date_trunc('month',c.nominal_due)+make_interval(months=>pos))::date;period_start=least(period_start+(extract(day from c.calendar_anchor)::int-1),(period_start+interval '1 month - 1 day')::date);end if;
+ if period_end is null or period_end<c.nominal_due or period_end>=period_start or period_end=c.due or exists(select 1 from public.cz_b2_obligations where cycle_id=cid) or exists(select 1 from public.cz_b2_parts where cycle_id=cid and due_override is not null) then raise exception 'forbidden';end if;
+ update public.cz_b2_cycles set due=period_end,calendar_exception_reason=trim(p_payload->>'reason'),calendar_exception_by=p_actor,calendar_exception_at=now() where id=cid;tid=cid;
+ elsif p_action='b2_reminder_policy' then
  if not manager or c.state<>'draft' or c.plan_approved_by is not null then raise exception 'forbidden';end if;
  update public.cz_b2_cycles set reminder_days=(p_payload->>'reminder_days')::int where id=cid;tid=cid;
  elsif p_action='b2_extra_obligation' then
@@ -274,8 +281,8 @@ begin
  if not found then raise exception 'forbidden';end if;tid=k.id;
  if p_action='b2_goal_partner_offer' and k.kind='goal' and k.owner=p_actor and k.state='draft' and k.goal_partner is null then
  target=(p_payload->>'member_id')::uuid;kind=p_payload->>'partner_role';
- if kind not in ('contributor','beneficiary','both') or target is null or target in (k.owner,k.reviewer) or k.goal_access_rule is null or k.goal_withdrawal_rule is null or not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=target and m.active and pp.verified and pp.phone_verified) then raise exception 'forbidden';end if;
- update public.cz_b2_cases set goal_partner=target,goal_partner_role=kind,goal_partner_state='pending' where id=tid;
+ if kind is null or kind not in ('contributor','beneficiary','both') or target is null or target in (k.owner,k.reviewer) or k.goal_access_rule is null or k.goal_withdrawal_rule is null or not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=target and m.active and pp.verified and pp.phone_verified) then raise exception 'forbidden';end if;
+ update public.cz_b2_cases set goal_partner=target,goal_partner_role=p_payload->>'partner_role',goal_partner_state='pending' where id=tid;
  elsif p_action='b2_goal_partner_decide' and k.kind='goal' and k.goal_partner=p_actor and k.state='draft' and ((k.goal_partner_state='pending' and p_payload->>'state' in ('accepted','refused')) or (k.goal_partner_state='accepted' and p_payload->>'state'='withdrawn' and not exists(select 1 from public.cz_b2_case_schedule q where q.case_id=k.id and q.contributor=p_actor))) then update public.cz_b2_cases set goal_partner_state=p_payload->>'state' where id=tid;
  elsif p_action='b2_case_submit' and k.owner=p_actor and k.state='draft' and k.reviewer is not null and (k.kind<>'solidarity' or k.second_reviewer is not null) and (k.kind<>'goal' or k.goal_partner is null or k.goal_partner_state='accepted') and not exists(select 1 from public.cz_b2_guarantors q where q.case_id=k.id and q.state<>'consented') then update public.cz_b2_cases set state='submitted' where id=tid;
  elsif p_action='b2_case_review' and k.kind='solidarity' and k.state='submitted' and p_actor in (k.reviewer,k.second_reviewer) and p_payload->>'state' in ('recorded','refused') then
