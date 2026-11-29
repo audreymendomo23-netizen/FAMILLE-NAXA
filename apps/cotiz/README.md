@@ -3,6 +3,7 @@
 Application autonome du monorepo Famille NAXA.
 
 ## Référence fonctionnelle
+- [Document de continuité COTIZ](../../docs/cotiz/COTIZ_CONTINUITE.md)
 - Cahier des charges : [COTIZ 360° V2.1](../../docs/cahiers-des-charges/COTIZ_360_V2_1.md)
 - Audit contradictoire : [COTIZ 360° V2.1](../../docs/audits/COTIZ_AUDIT_CONTRADICTIONS_V2_1.md)
 
