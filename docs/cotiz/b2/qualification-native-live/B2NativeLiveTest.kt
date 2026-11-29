@@ -10,10 +10,10 @@ class B2NativeLiveTest {
  @get:Rule val compose=createAndroidComposeRule<MainActivity>()
  private val api=CotizApi(BuildConfig.COTIZ_B1_ENDPOINT)
  private val group="90000000-0000-4000-8000-000000000001";private val cycle="90000000-0000-4000-8000-000000000002";private val obligation="90000000-0000-4000-8000-000000000003"
- private fun waitTag(tag:String){compose.waitUntil(45000){compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()}}
+ private fun waitTag(tag:String){try{compose.waitUntil(45000){compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("Expected tag "+tag,e)}}
  private fun clickTag(tag:String){waitTag(tag);compose.onNodeWithTag(tag).performScrollTo().performClick()}
- private fun field(name:String,value:String){val tag="finance-field-"+name;waitTag(tag);compose.onNodeWithTag(tag).performScrollTo().performTextClearance().performTextInput(value)}
- private fun visible(text:String){compose.waitUntil(45000){compose.onAllNodesWithText(text,substring=false).fetchSemanticsNodes().isNotEmpty()}}
+ private fun field(name:String,value:String){val tag="finance-field-"+name;waitTag(tag);val node=compose.onNodeWithTag(tag);node.performScrollTo();node.performTextClearance();node.performTextInput(value)}
+ private fun visible(text:String){try{compose.waitUntil(45000){compose.onAllNodesWithText(text,substring=false).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("Expected text "+text,e)}}
  private fun login(phone:String):String=(api.call("login",JSONObject().put("phone",phone).put("password","Cotiz-fixture-only-123!").put("device_id",UUID.randomUUID().toString()).put("device_label","Fixture native finance")) as JSONObject).getString("access_token")
  private fun args()=JSONObject().put("group_id",group).put("cycle_id",cycle)
  @Test fun realNativeDeclarationThenIndependentConfirmationAndReconciliation(){

@@ -113,7 +113,7 @@
  assert.notEqual((await gateway('b2_declare_grouped',base,b2member)).status,200);
  const after=await ok('b2_snapshot',g,b2member),items=after.declarations.filter(x=>x.batch_id===batch.id);assert.equal(items.length,2);assert.equal(items.reduce((n,x)=>n+Number(x.amount_xaf),0),200);
  assert.equal(Number(after.payment_batches.find(x=>x.id===batch.id).amount_xaf),200);assert(!JSON.stringify(after.payment_batches).includes('FIXTURE-GROUPED-001'));
- assert(!(await ok('b2_snapshot',g,v.access_token).catch(()=>({payment_batches:[]}))).payment_batches.some(x=>x.id===batch.id));
+ assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
  for(const item of items){await ok('b2_proof',{...c,id:item.id,reason:'fixture allocation proof'},b2member);await ok('b2_confirm',{...c,id:item.id,reason:'fixture allocated confirmation'},uiToken);await ok('b2_reconcile',{...c,id:item.id,observed_xaf:100,reason:'fixture allocated statement'},b2controller);}
  const end=await ok('b2_snapshot',g,uiToken);assert.equal(end.ledger.filter(x=>items.some(y=>y.id===x.source_id)).reduce((n,x)=>n+Number(x.amount_xaf),0),200);
  });

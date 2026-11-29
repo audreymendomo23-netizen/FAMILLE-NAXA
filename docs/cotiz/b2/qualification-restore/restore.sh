@@ -71,6 +71,12 @@ insert into public.cz_b2_guarantors(case_id,member_id,state,decided_at) values (
 insert into public.cz_b2_evidence(declaration_id,owner,object_key,mime,bytes,sha256,request_id) values ('88888888-8888-4888-8888-000000000006','22222222-2222-4222-8222-222222222222','88888888-8888-4888-8888-000000000001/88888888-8888-4888-8888-000000000006/88888888-8888-4888-8888-000000000013','application/pdf',5,repeat('f',64),'88888888-8888-4888-8888-000000000014');
 insert into public.cz_b2_closure_reports(cycle_id,requested_by,approved_by,rules_version,report) values ('88888888-8888-4888-8888-000000000002','11111111-1111-4111-8111-111111111111','77777777-7777-4777-8777-777777777777',1,'{"expected_xaf":1000,"confirmed_xaf":1000,"reconciled_xaf":1000,"turns_remitted":2,"custody":false}');
 
+-- Separate synthetic grouped-payment fixture, not a live operation.
+insert into public.cz_b2_cycles(id,group_id,label,mode,state,rules_version,unit_xaf,due) values ('88888888-8888-4888-8888-000000000015','88888888-8888-4888-8888-000000000001','Grouped fixture','fixed','open',1,200,'2027-01-01');
+insert into public.cz_b2_parts(cycle_id,member_id,parts,unit_override_xaf,due_override) values ('88888888-8888-4888-8888-000000000015','11111111-1111-4111-8111-111111111111',2,250,'2027-02-01');
+insert into public.cz_b2_obligations(id,cycle_id,member_id,part_no,amount_xaf,due,kind) values ('88888888-8888-4888-8888-000000000016','88888888-8888-4888-8888-000000000015','11111111-1111-4111-8111-111111111111',1,250,'2027-02-01','variable'),('88888888-8888-4888-8888-000000000017','88888888-8888-4888-8888-000000000015','11111111-1111-4111-8111-111111111111',2,250,'2027-02-01','variable');
+insert into public.cz_b2_payment_batches(id,cycle_id,actor,amount_xaf,method,reference_hash,reference_mask) values ('88888888-8888-4888-8888-000000000018','88888888-8888-4888-8888-000000000015','11111111-1111-4111-8111-111111111111',300,'cash',repeat('c',64),'0003');
+insert into public.cz_b2_declarations(obligation_id,actor,amount_xaf,method,reference_hash,reference_mask,batch_id) values ('88888888-8888-4888-8888-000000000016','11111111-1111-4111-8111-111111111111',150,'cash',repeat('c',64),'0003','88888888-8888-4888-8888-000000000018'),('88888888-8888-4888-8888-000000000017','11111111-1111-4111-8111-111111111111',150,'cash',repeat('c',64),'0003','88888888-8888-4888-8888-000000000018');
 create table public.other_app_sentinel(secret text);
 insert into public.other_app_sentinel values ('synthetic-not-for-cotiz');
 SQL
@@ -79,7 +85,7 @@ pg_dump -d cotiz_backup_source --format=custom --data-only --table='public.cz_b1
 pg_restore --list "$tmp/raw.dump" > "$tmp/toc"
 if grep -Eq 'other_app_sentinel|TABLE DATA auth |TABLE DATA storage ' "$tmp/toc"; then exit 1; fi
 test "$(grep -c 'TABLE DATA public cz_b1_' "$tmp/toc")" = 21
-test "$(grep -c 'TABLE DATA public cz_b2_' "$tmp/toc")" = 15
+test "$(grep -c 'TABLE DATA public cz_b2_' "$tmp/toc")" = 16
 node "$0".cjs "$tmp"
 # Restore data before installing capacity trigger; FKs remain enabled. Historic suspended memberships must survive.
 pg_restore -d cotiz_backup_target --data-only --exit-on-error --no-owner --no-acl "$tmp/restored.dump"
@@ -93,7 +99,7 @@ select format('select %L || '':'' || md5(coalesce(string_agg(to_jsonb(t)::text,'
 SQL
 done
 cmp "$tmp/cotiz_backup_source.digest" "$tmp/cotiz_backup_target.digest"
-test "$(wc -l < "$tmp/cotiz_backup_target.digest")" = 36
+test "$(wc -l < "$tmp/cotiz_backup_target.digest")" = 37
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_target <<'SQL'
 begin;
 update public.cz_b1_devices set revoked_at=coalesce(revoked_at,now());
@@ -112,13 +118,15 @@ begin
  if (select count(*) from storage.buckets where id in ('cotiz-kyc-private','cotiz-avatar-private') and not public)<>2 then raise exception 'storage configuration'; end if;
  if not exists(select 1 from pg_trigger where tgname='cz_b1_capacity_guard' and tgenabled='O') then raise exception 'capacity guard missing'; end if;
  if has_table_privilege('service_role','public.cz_b1_audit','UPDATE,DELETE,TRUNCATE') then raise exception 'mutable audit'; end if;
- if (select count(*) from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity)<>15 then raise exception 'B2 RLS';end if;
+ if (select count(*) from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity)<>16 then raise exception 'B2 RLS';end if;
  if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname like 'cz_b2_%' and c.relkind='r' and (has_table_privilege('anon',c.oid,'SELECT') or has_table_privilege('authenticated',c.oid,'SELECT'))) then raise exception 'B2 client privilege';end if;
- if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname in ('cz_b2_ledger','cz_b2_discrepancy_events','cz_b2_evidence','cz_b2_closure_reports') and (has_table_privilege('service_role',c.oid,'UPDATE') or has_table_privilege('service_role',c.oid,'DELETE') or has_table_privilege('service_role',c.oid,'TRUNCATE'))) then raise exception 'B2 mutable register';end if;
+ if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname in ('cz_b2_ledger','cz_b2_discrepancy_events','cz_b2_evidence','cz_b2_closure_reports','cz_b2_payment_batches') and (has_table_privilege('service_role',c.oid,'UPDATE') or has_table_privilege('service_role',c.oid,'DELETE') or has_table_privilege('service_role',c.oid,'TRUNCATE'))) then raise exception 'B2 mutable register';end if;
  if (select sum(amount_xaf) from public.cz_b2_ledger)<>1000 or (select count(*) from public.cz_b2_closure_reports where report->>'custody'='false')<>1 then raise exception 'B2 archive lost';end if;
  if not exists(select 1 from storage.buckets where id='cotiz-b2-proof-private' and not public) then raise exception 'B2 Storage ACL';end if;
  if (select count(*) from public.cz_b2_evidence)<>1 then raise exception 'B2 metadata lost';end if;
+ if (select count(*) from public.cz_b2_payment_batches)<>1 or (select sum(amount_xaf) from public.cz_b2_declarations where batch_id='88888888-8888-4888-8888-000000000018')<>300 then raise exception 'B2 grouped allocation lost';end if;
+ if (select count(*) from public.cz_b2_obligations where kind='variable' and amount_xaf=250)<>2 then raise exception 'B2 variable obligation lost';end if;
 end $$;
 commit;
 SQL
-echo COTIZ_B1_B2_SQL_RESTORE_PASS_36_TABLES
+echo COTIZ_B1_B2_SQL_RESTORE_PASS_37_TABLES
