@@ -514,3 +514,17 @@
  const end=await ok('b2_snapshot',g,b2controller);assert(end.reconciliation.some(x=>x.declaration_id===d.id&&x.state==='matched'));assert(end.declarations.find(x=>x.id===d.id).sms_reconciled_at);
  const receipts=await db.query("select payload from public.cz_b1_receipts where actor=$1 and request_id=$2",[b2memberId,request]);assert(!JSON.stringify(receipts.rows).includes(debit));assert(!JSON.stringify(receipts.rows).includes('237000000901'));
  });
+
+ await check('B2_38_PERSISTENT_PRIVATE_RECEIVER_NOTICE_AND_REVISION',async()=>{
+ const g=await collectiveFixture('fixed','Fixture rule','COTIZ:B2:sms_mtn=237000000901'),c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===c.cycle_id);
+ const payload={...c,obligation_id:ob.id,amount_xaf:100,method:'mtn_momo',reference:'FIXTURE-NOTICE-001'},request=crypto.randomUUID(),d=await ok('b2_declare',payload,b2member,request);assert.deepEqual(await ok('b2_declare',payload,b2member,request),d);
+ const notices=async(token)=>(await ok('b2_snapshot',g,token)).receiver_notices.filter(x=>x.id===d.id);
+ let rows=await notices(uiToken);assert.equal(rows.length,1);assert.equal(rows[0].kind,'declaration');assert.equal(rows[0].read,false);assert.equal(rows[0].action_required,true);assert.equal(rows[0].revision,1);assert.equal((await notices(b2member)).length,0);assert.equal((await notices(b2controller)).length,0);
+ const q={...c,id:d.id,revision:1};assert.notEqual((await gateway('b2_receiver_notice_read',q,b2controller)).status,200);await ok('b2_receiver_notice_read',q,uiToken);rows=await notices(uiToken);assert.equal(rows[0].read,true);assert.equal(rows[0].action_required,true);
+ const debit='Votre paiement de 100 FCFA a Fixture (237000000901) a ete finalise a 2026-01-01 10:00:00. Identifiant de transaction financiere: FIXTURE-NOTICE-001';
+ const credit='Vous avez recu 100 FCFA de Fixture (237000000902) sur votre compte mobile money a 2026-01-01 10:00:00. Identifiant de transaction financiere: FIXTURE-NOTICE-001';
+ await ok('b2_sms_debit',{...c,id:d.id,method:'mtn_momo',consent:'yes',sms_text:debit},b2member);rows=await notices(uiToken);assert.equal(rows.length,1);assert.equal(rows[0].kind,'sms_debit');assert.equal(rows[0].read,false);assert.equal(rows[0].revision,2);assert.notEqual((await gateway('b2_receiver_notice_read',q,uiToken)).status,200);
+ await ok('b2_receiver_notice_read',{...q,revision:2},uiToken);assert.equal((await notices(uiToken))[0].action_required,true);
+ await ok('b2_sms_credit',{...c,id:d.id,method:'mtn_momo',consent:'yes',sms_text:credit},uiToken);rows=await notices(uiToken);assert.equal(rows.length,1);assert.equal(rows[0].action_required,false);assert.equal(rows[0].payment_state,'declared');assert(!JSON.stringify(rows).includes(debit));assert(!JSON.stringify(rows).includes('237000000901'));
+ });
