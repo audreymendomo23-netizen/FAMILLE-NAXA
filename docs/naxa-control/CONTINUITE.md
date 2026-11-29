@@ -5,3 +5,6 @@ Les données affichées proviennent des tables centrales FAMILLE déjà présent
 
 ## PWA prioritaire — 28 novembre
 Android reporté. Manifest installable, service worker sans cache des données et écran hors ligne sans informations client. Validation/refus des comptes préprovisionnés en attente, historique audité, contrôle administrateur AAL2 et session active. La validation exige une application active et des droits métier cohérents existants; elle ne crée pas de compte Auth, ne modifie pas les abonnements et ne contourne pas les procédures spécifiques. La base hébergée inspectée ne retourne aucun compte dans les deux registres d'accès et les dix applications centrales sont planned : le provisionnement réel reste à raccorder. Aucun déploiement/migration de production.
+
+## Correction CI — 29 novembre
+Run 46141860493 : web vert, SQL en échec de syntaxe sur les délimiteurs dollar de la validation de compte. Délimiteurs corrigés dans le draft et son scénario. Nouvelle campagne à constater; aucun SQL de production appliqué, livechat non raccordé.

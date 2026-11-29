@@ -65,7 +65,7 @@ revoke all on function public.naxa_control_dashboard(uuid),public.naxa_control_t
 grant execute on function public.naxa_control_dashboard(uuid),public.naxa_control_ticket_transition(uuid,text,text,text) to authenticated;
 -- Approval of already provisioned, pending accounts only. No new role, subscription or payment is created.
 create function naxa_control_private.account_decide(p_user uuid,p_app uuid,p_decision text,p_reason text) returns boolean
-language plpgsql security definer set search_path=pg_catalog as $
+language plpgsql security definer set search_path=pg_catalog as $$
 declare c text;
 begin
  if naxa_control_private.operator_role() is distinct from 'administrator' then raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';end if;
@@ -86,10 +86,10 @@ begin
  update famille_core.client_app_access set status=p_decision,granted_by=case when p_decision='granted' then auth.uid() else granted_by end,granted_at=case when p_decision='granted' then now() else granted_at end,revoked_at=case when p_decision='revoked' then now() else null end where user_id=p_user and app_id=p_app and status='pending';
  insert into naxa_control_private.account_decisions(user_id,app_id,decision,actor,reason) values(p_user,p_app,p_decision,auth.uid(),btrim(p_reason));
  return true;
-end $;
+end $$;
 revoke all on function naxa_control_private.account_decide(uuid,uuid,text,text) from public,anon,authenticated;
 grant execute on function naxa_control_private.account_decide(uuid,uuid,text,text) to authenticated;
-create function public.naxa_control_account_decide(p_user uuid,p_app uuid,p_decision text,p_reason text) returns boolean language sql security invoker set search_path=pg_catalog as $select naxa_control_private.account_decide(p_user,p_app,p_decision,p_reason)$;
+create function public.naxa_control_account_decide(p_user uuid,p_app uuid,p_decision text,p_reason text) returns boolean language sql security invoker set search_path=pg_catalog as $$select naxa_control_private.account_decide(p_user,p_app,p_decision,p_reason)$$;
 revoke all on function public.naxa_control_account_decide(uuid,uuid,text,text) from public,anon,authenticated;
 grant execute on function public.naxa_control_account_decide(uuid,uuid,text,text) to authenticated;
 commit;
