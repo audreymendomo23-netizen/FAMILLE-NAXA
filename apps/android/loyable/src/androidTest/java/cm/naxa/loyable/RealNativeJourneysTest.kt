@@ -70,6 +70,16 @@ class RealNativeJourneysTest{
   val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord")
   val initial=api.login(landlord.getString("login"),landlord.getString("password"),true)
   val qrCode=api.tenantAction(initial,"landlord_qr_generate").getString("code");assertEquals(qrCode,api.tenantAction(initial,"landlord_qr_status").getString("code"))
+  val stickerLink=TenantEntry.landlordLink(qrCode)
+  val plain=LandlordSticker.compose(rule.activity,stickerLink,"naxa",null);val named=LandlordSticker.compose(rule.activity,stickerLink,"owner","Résidence Les Palmiers")
+  assertEquals(1055,plain.width);assertEquals(1491,plain.height)
+  val qrPixels=IntArray(436*436);plain.getPixels(qrPixels,0,436,309,599,436,436)
+  assertEquals(stickerLink,MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(436,436,qrPixels)))).text)
+  val pa=IntArray(1055*1491);val pb=IntArray(pa.size);plain.getPixels(pa,0,1055,0,0,1055,1491);named.getPixels(pb,0,1055,0,0,1055,1491)
+  var changed=0;for(i in pa.indices)if(pa[i]!=pb[i]){assertTrue(i%1055 in 180..874&&i/1055 in 220..252);changed++};assertTrue(changed>100)
+  val png=java.io.ByteArrayOutputStream();LandlordSticker.png(named,png);val bytes=png.toByteArray();assertEquals(1055,android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size).width)
+  val file=java.io.File.createTempFile("sticker-ci",".pdf",rule.activity.cacheDir);try{file.outputStream().use{LandlordSticker.pdf(named,it)};val fd=android.os.ParcelFileDescriptor.open(file,android.os.ParcelFileDescriptor.MODE_READ_ONLY);android.graphics.pdf.PdfRenderer(fd).use{renderer->assertEquals(1,renderer.pageCount);renderer.openPage(0).use{page->assertEquals(595,page.width);assertEquals(842,page.height)}}}finally{file.delete()}
+  plain.recycle();named.recycle()
   lateinit var current:MutableState<NativeSession>
   rule.setContent{MaterialTheme{current=remember{mutableStateOf(initial)};Column(Modifier.verticalScroll(rememberScrollState())){key(current.value.member){if(current.value.role=="owner")TenantAccounts(api,current.value,"fr") else TenantMemberships(api,current.value,"fr",qrCode)}}}}
   val link=text("tenant-link");assertEquals(TenantEntry.LINK,link);val matrix=TenantEntry.matrix();val pixels=IntArray(matrix.width*matrix.height){i->if(matrix[i%matrix.width,i/matrix.width])0xff000000.toInt() else -1};assertEquals(link,MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(matrix.width,matrix.height,pixels)))).text)

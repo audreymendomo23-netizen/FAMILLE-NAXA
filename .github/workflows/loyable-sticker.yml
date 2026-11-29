@@ -6,6 +6,9 @@ on:
       - 'apps/web/loyable/public/loyable-sticker-v2.png'
       - 'apps/web/loyable/src/landlord-sticker.mjs'
       - 'apps/android/loyable/src/main/java/cm/naxa/loyable/LandlordSticker.kt'
+      - 'docs/loyable/qualification/sticker-browser.mjs'
+      - 'apps/web/loyable/public/loyable-logo.jpg'
+      - 'apps/web/loyable/public/naxa-sticker-logo.png'
       - '.github/workflows/loyable-sticker.yml'
   workflow_dispatch:
 permissions:
@@ -29,3 +32,25 @@ jobs:
       - run: npm install --workspace @famille/loyable-web --include-workspace-root=false --ignore-scripts
       - run: npm run build --workspace @famille/loyable-web
       - run: test -s apps/web/loyable/dist/loyable-sticker-v2.png
+      - name: Real browser PNG and PDF composition
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y zbar-tools poppler-utils
+          (cd apps/web/loyable && npx vite --host 127.0.0.1 --port 4174) >/tmp/loyable-sticker-vite.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
+          node docs/loyable/qualification/sticker-browser.mjs
+          test "$(zbarimg --quiet --raw /tmp/loyable-sticker/a.png)" = "https://loyable.naxa.cm/locataire?b=12345678-1234-1234-1234-123456789abc"
+          test "$(zbarimg --quiet --raw /tmp/loyable-sticker/b.png)" = "https://loyable.naxa.cm/locataire?b=12345678-1234-1234-1234-123456789abc"
+          test "$(zbarimg --quiet --raw /tmp/loyable-sticker/c.png)" = "https://loyable.naxa.cm/locataire?b=abcdef12-1234-1234-1234-123456789abc"
+          pdfinfo /tmp/loyable-sticker/pdf.pdf | grep -E 'Pages: +1$'
+          pdftoppm -r 150 -png -singlefile /tmp/loyable-sticker/pdf.pdf /tmp/loyable-sticker/pdf-render
+          test "$(zbarimg --quiet --raw /tmp/loyable-sticker/pdf-render.png)" = "https://loyable.naxa.cm/locataire?b=12345678-1234-1234-1234-123456789abc"
+          echo LOYABLE_STICKER_PNG_PDF_PASS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loyable-sticker-test-renders
+          path: /tmp/loyable-sticker/
+          if-no-files-found: warn
