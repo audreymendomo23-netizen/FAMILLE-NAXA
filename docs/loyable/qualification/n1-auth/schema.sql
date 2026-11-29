@@ -30,19 +30,19 @@ alter table public.ly_auth_recovery drop constraint ly_auth_recovery_status_chec
 alter table public.ly_auth_recovery add constraint ly_auth_recovery_status_check check(status in ('pending','processing','resolved','rejected','failed'));
 alter table public.ly_auth_recovery add column operator_id uuid references public.ly_auth_accounts(id),add column identity_check_note text,add column attempt_id uuid;
 create table public.ly_auth_audit(id uuid primary key default gen_random_uuid(),actor_id uuid not null references public.ly_auth_accounts(id),target_id uuid not null references public.ly_auth_accounts(id),action text not null,created_at timestamptz not null default now());
-do $declare t text;begin foreach t in array array['ly_auth_operators','ly_auth_legal_documents','ly_auth_legal_acceptances','ly_auth_audit'] loop
+do $$declare t text;begin foreach t in array array['ly_auth_operators','ly_auth_legal_documents','ly_auth_legal_acceptances','ly_auth_audit'] loop
  execute format('alter table public.%I enable row level security',t);
  execute format('revoke all on public.%I from public,anon,authenticated',t);
  execute format('grant select,insert,update,delete on public.%I to service_role',t);
-end loop;end$;
-create function public.ly_auth_accept(p_account uuid,p_kind text,p_version text,p_locale text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $
+end loop;end$$;
+create function public.ly_auth_accept(p_account uuid,p_kind text,p_version text,p_locale text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
 begin
  if not exists(select 1 from public.ly_auth_accounts where id=p_account and active and not reset_pending and not password_change_required) or not exists(select 1 from public.ly_auth_legal_documents where kind=p_kind and version=p_version and locale=p_locale and approved) then return false; end if;
  insert into public.ly_auth_legal_acceptances(account_id,kind,version,locale) values(p_account,p_kind,p_version,p_locale) on conflict do nothing;
  update public.ly_auth_accounts set accepted_legal_documents=array(select distinct unnest(accepted_legal_documents||array[p_kind||':'||p_version])) where id=p_account;
  return true;
-end$;
-create function public.ly_auth_recovery_begin(p_actor uuid,p_request uuid,p_attempt uuid,p_note text) returns uuid language plpgsql security invoker set search_path=pg_catalog,public as $
+end$$;
+create function public.ly_auth_recovery_begin(p_actor uuid,p_request uuid,p_attempt uuid,p_note text) returns uuid language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare target uuid; authid uuid;
 begin
  select r.account_id,a.auth_user_id into target,authid from public.ly_auth_recovery r join public.ly_auth_accounts a on a.id=r.account_id join public.ly_auth_accounts op on op.id=p_actor where r.id=p_request and r.status='pending' and a.active and op.active and not op.password_change_required and not op.reset_pending and op.id<>a.id and ((op.role_code='support' and exists(select 1 from public.ly_auth_operators x where x.account_id=op.id and x.active)) or (op.role_code='owner' and op.org_id=a.org_id and a.role_code in ('manager','concierge'))) for update of r,a;
@@ -52,8 +52,8 @@ begin
  update public.ly_auth_devices set revoked=true,remember_device=false where account_id=target;
  insert into public.ly_auth_audit(actor_id,target_id,action) values(p_actor,target,'recovery.begin');
  return authid;
-end$;
-create function public.ly_auth_recovery_finish(p_actor uuid,p_request uuid,p_attempt uuid,p_success boolean) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $
+end$$;
+create function public.ly_auth_recovery_finish(p_actor uuid,p_request uuid,p_attempt uuid,p_success boolean) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare target uuid;
 begin
  update public.ly_auth_recovery set status=case when p_success then 'resolved' else 'failed' end where id=p_request and operator_id=p_actor and attempt_id=p_attempt and status='processing' returning account_id into target;
@@ -61,7 +61,7 @@ begin
  if p_success then update public.ly_auth_accounts set reset_pending=false where id=target;end if;
  insert into public.ly_auth_audit(actor_id,target_id,action) values(p_actor,target,case when p_success then 'recovery.resolved' else 'recovery.failed' end);
  return true;
-end$;
+end$$;
 revoke all on function public.ly_auth_accept(uuid,text,text,text),public.ly_auth_recovery_begin(uuid,uuid,uuid,text),public.ly_auth_recovery_finish(uuid,uuid,uuid,boolean) from public,anon,authenticated;
 grant execute on function public.ly_auth_accept(uuid,text,text,text),public.ly_auth_recovery_begin(uuid,uuid,uuid,text),public.ly_auth_recovery_finish(uuid,uuid,uuid,boolean) to service_role;
 commit;
