@@ -15,3 +15,15 @@ const enquiry=document.querySelector('#enquiry');if(enquiry){enquiry.hidden=fals
 const faq=document.querySelector('#faq-search');if(faq){const entries=[...document.querySelectorAll('#faq-list details')],status=document.querySelector('#faq-count');faq.addEventListener('input',()=>{let n=0;for(const q of entries){q.hidden=!normalize(q.textContent).includes(normalize(faq.value));if(!q.hidden)n++;}status.textContent=n?n+' '+T(n===1?'question':'questions'):T('Aucune question trouvée.');});}
 
 const academy=document.querySelector('#academy-search');if(academy){const rows=[...document.querySelectorAll('#academy-guides li')],status=document.querySelector('#academy-count');academy.addEventListener('input',()=>{let n=0;for(const row of rows){row.hidden=!normalize(row.textContent).includes(normalize(academy.value));if(!row.hidden)n++;}status.textContent=n?n+' '+T(n===1?'guide':'guides'):T('Aucun guide trouvé.');});}
+
+const chat=document.querySelector('#chat-launch'),panel=document.querySelector('#chat-panel'),closeChat=document.querySelector('#chat-close'),motionButton=document.querySelector('#chat-motion');
+if(chat&&panel){chat.hidden=false;const toggle=open=>{panel.hidden=!open;chat.setAttribute('aria-expanded',String(open));if(open)closeChat.focus();else chat.focus();};chat.addEventListener('click',()=>toggle(panel.hidden));closeChat.addEventListener('click',()=>toggle(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();toggle(false);}});
+let paused=false;try{paused=localStorage.getItem('naxa-motion-paused')==='1';}catch{}
+const updateMotion=()=>{document.documentElement.classList.toggle('motion-paused',paused);motionButton.setAttribute('aria-pressed',String(paused));motionButton.textContent=T(paused?'Reprendre l’animation':'Suspendre l’animation');};updateMotion();
+motionButton.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('naxa-motion-paused',paused?'1':'0');}catch{}updateMotion();});
+}
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+if('IntersectionObserver' in window&&!reduced.matches&&!document.documentElement.classList.contains('motion-paused')){
+const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('reveal-visible');observer.unobserve(entry.target);}}, {threshold:0.12});
+for(const node of document.querySelectorAll('main .section, main .editorial-photo, main .page-intro'))observer.observe(node);
+}
