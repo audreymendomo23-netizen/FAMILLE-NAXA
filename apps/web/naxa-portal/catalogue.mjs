@@ -46,3 +46,28 @@ export function estimate(choices,period){
  const overlapping=seen.has("naxa-hotel")&&seen.has("naxa-security");
  return {known,unknown,overlapping,total:unknown.length||overlapping?null:known.reduce((n,p)=>n+p.amount,0)};
 }
+
+export const synonyms={
+ naxa:"pharmacie officine médicament santé pharmacy medicine health",
+ "naxa-security":"camera surveillance incendie gps pointage security attendance",
+ "naxa-hotel":"hôtel chambres hébergement hotel rooms lodging",
+ "naxa-services":"pressing coiffure parfumerie laundry salon perfume",
+ zipple:"restaurant bar snack cuisine restauration food service",
+ grillad:"braise grillades porc poulet poisson brochettes grill barbecue",
+ bootik:"boutique supérette poissonnerie boulangerie magasin stock retail shop",
+ loyable:"bailleur loyer chambre immobilier rental landlord",
+ kiosko:"callbox mobile money kiosque recharge",
+ cotiz:"tontine cotisation association contributions savings",
+ campus237:"école parent bulletin classement school education",
+ jobly:"emploi recrutement candidat job hiring recruitment",
+ widemeet:"visioconférence réunion traduction video meeting"
+};
+export function searchProducts(query,sector='all'){const words=normalize(query).split(/\s+/).filter(Boolean);return products.filter(p=>(sector==='all'||p.sector===sector)&&words.every(w=>normalize(p.name+' '+p.description+' '+sectors.find(s=>s.slug===p.sector).name+' '+synonyms[p.slug]).includes(w)));}
+export function advise(sectorIds,needs=[],sites=1){
+ if(!Number.isSafeInteger(sites)||sites<1||sites>10000)throw Error('Invalid sites');
+ if(sectorIds.some(s=>!sectors.some(x=>x.slug===s)))throw Error('Unknown sector');
+ const primary=recommend(sectorIds).map(p=>({...p,optional:false}));
+ const options={security:'naxa-security',communication:'widemeet',retail:'bootik'};
+ for(const need of needs){const slug=options[need];if(!slug)throw Error('Unknown need');if(!primary.some(p=>p.slug===slug))primary.push({...products.find(p=>p.slug===slug),optional:true});}
+ return primary;
+}
