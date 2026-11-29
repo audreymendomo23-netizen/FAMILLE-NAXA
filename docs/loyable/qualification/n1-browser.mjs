@@ -46,4 +46,19 @@ try{
  await page.setViewportSize({width:1280,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.deepEqual(observed,["refresh","request_recovery","login","login","change_password","get_legal_documents","accept_legal_document","accept_legal_document","complete_onboarding_step","complete_onboarding_step","logout"]);
  console.log("LOYABLE_CHROMIUM_AUTH_UI_PASS: responsive FR EN FF, recovery, failed login, password visibility, forced password change, legal gate, logout; mocked gateway only");
+
+ // Separate context: real service worker, no identity or mocked session.
+ const pwa=await browser.newContext({serviceWorkers:"allow"});
+ const offline=await pwa.newPage();
+ await offline.goto("http://127.0.0.1:4173/");
+ await offline.evaluate(async()=>{await navigator.serviceWorker.ready});
+ await offline.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+ const manifest=await (await pwa.request.get("http://127.0.0.1:4173/manifest.webmanifest")).json();
+ assert.equal(manifest.display,"standalone");assert.equal(manifest.scope,"/");
+ for(const size of [192,512]){const icon=manifest.icons.find(i=>i.sizes===size+"x"+size);assert.ok(icon);const r=await pwa.request.get("http://127.0.0.1:4173"+icon.src);assert.equal(r.status(),200);assert.match(await r.text(),new RegExp('width="'+size+'"'))}
+ const cached=await offline.evaluate(async()=>{const names=(await caches.keys()).filter(k=>k.startsWith("loyable-shell-"));return (await Promise.all(names.map(async n=>(await (await caches.open(n)).keys()).map(r=>new URL(r.url).pathname)))).flat()});
+ assert.ok(cached.includes("/")&&cached.includes("/manifest.webmanifest")&&cached.some(p=>p.startsWith("/assets/")&&p.endsWith(".js")));assert.ok(!cached.some(p=>p.startsWith("/session/")||p.startsWith("/api/")));
+ await pwa.setOffline(true);await offline.reload();await offline.getByRole("button",{name:"Se connecter",exact:true}).waitFor();await offline.getByLabel("Identifiant LOYABLE").waitFor();
+ await pwa.close();
+ console.log("LOYABLE_PWA_SHELL_PASS: manifest, branded icons, actual service worker, offline shell and no session cache");
 }finally{await browser.close()}
