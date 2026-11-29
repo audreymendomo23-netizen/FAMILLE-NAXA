@@ -192,6 +192,18 @@ begin
  if not exists(select 1 from public.ly_property_receipt rr join public.ly_property_advance_allocation aa on aa.payment_id=rr.id where aa.advance_id=pay and rr.snapshot->>'payment_source'='advance_allocation' and rr.snapshot->>'advance_reference'='ADVANCE-N4') then raise exception 'advance receipt provenance';end if;
  r:=public.ly_property_bulk(a,o,dev,'accounting_journal',jsonb_build_object('month',to_char(now() at time zone 'Africa/Douala','YYYY-MM'),'site_id',s));
  if not exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'reference'='ADVANCE-N4' and x->>'category'='advance_received' and x->>'cash_delta'='15000' and x->>'credit_account'='ADVANCE_LIABILITY') or not exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'category'='advance_allocated' and x->>'cash_delta'='0' and x->>'entry_amount'='5000') then raise exception 'advance cash duplication';end if;
+ -- A private proof is not an encashment, and rejection keeps the audit reason.
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'amount',1000,'channel','cash','reference','PROOF-N4');
+ r:=public.ly_property_bulk(tenant,personal,td,'declare_rent',inp);if r->>'ok' is distinct from 'true' then raise exception 'proof declaration';end if;
+ pay:=(inp->>'event_id')::uuid;inp:=jsonb_build_object('event_id',gen_random_uuid(),'declaration_id',pay,'mime','application/pdf','byte_count',20,'sha256',repeat('b',64));
+ if public.ly_property_bulk(a,o,dev,'proof_prepare',jsonb_build_object('declaration_id',pay,'proof_id',inp->>'event_id')) is not null then raise exception 'owner upload proof';end if;
+ if public.ly_property_bulk(tenant,personal,td,'proof_prepare',jsonb_build_object('declaration_id',pay,'proof_id',inp->>'event_id'))#>>'{data,id}' is distinct from inp->>'event_id' then raise exception 'tenant proof prepare';end if;
+ r:=public.ly_property_bulk(tenant,personal,td,'proof_register',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_bulk(tenant,personal,td,'proof_register',inp) is distinct from r or exists(select 1 from public.ly_property_payment where reference='PROOF-N4') then raise exception 'proof registration/replay';end if;
+ if public.ly_property_bulk(a,o,dev,'proof_get',jsonb_build_object('declaration_id',pay,'proof_id',inp->>'event_id'))#>>'{data,sha256}' is distinct from repeat('b',64) or public.ly_property_bulk(tenant,personal,dev,'proof_get',jsonb_build_object('declaration_id',pay,'proof_id',inp->>'event_id')) is not null then raise exception 'proof access';end if;
+ if public.ly_property_bulk(tenant,personal,td,'proof_prepare',jsonb_build_object('declaration_id',pay,'proof_id',gen_random_uuid())) is not null then raise exception 'proof overwrite';end if;
+ r:=public.ly_property_bulk(a,o,dev,'decide_declaration',jsonb_build_object('event_id',gen_random_uuid(),'declaration_id',pay,'decision','rejected','note','Fixture proof insufficient'));if r->>'ok' is distinct from 'true' then raise exception 'proof rejection';end if;
+ if not exists(select 1 from jsonb_array_elements(public.ly_property_bulk(tenant,personal,td,'bulk_list','{}')#>'{data,declarations}') x where x->>'id'=pay::text and x->>'state'='rejected' and x->>'decision_note'='Fixture proof insufficient') or exists(select 1 from public.ly_property_payment where reference='PROOF-N4') then raise exception 'proof rejection state';end if;
  if has_function_privilege('authenticated','public.ly_property_bulk(uuid,uuid,uuid,text,jsonb)','EXECUTE') or has_table_privilege('authenticated','public.ly_property_contract','SELECT') then raise exception 'advanced ACL';end if;
 end$ly$;
 rollback;

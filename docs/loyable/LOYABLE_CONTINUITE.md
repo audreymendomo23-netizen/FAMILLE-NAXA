@@ -1156,3 +1156,7 @@ Réception manuelle confirmée, réserve par bail, affectation ultérieure avec 
 
 ## 93. CAP-13 interface et interactions réelles
 Écran dédié avances non affectées FR/EN/Fulfulde candidat, création réservée bailleur, confirmation explicite, sélection d'une échéance du même bail et validation des limites, solde locataire en lecture seule. Recettes Chromium et Compose sur réception 15000, affectation 5000, solde 10000 ; Chromium vérifie aussi solde loyer réduit de 5000. Les preuves SQL, rendu reçu et rapport sont dans le commit précédent ; aucune promotion avant CI. Aucun déploiement.
+
+
+## 94. CAP-14 justificatifs privés et motif de décision
+Réutilisation Storage N3 sous namespace proof-déclaration, une pièce immuable par déclaration encore en attente (choix conservateur de version initiale), PDF/JPEG/PNG max 2 Mio, accès locataire rattaché et bailleur propriétaire, intégrité SHA-256 contrôlée, opérations internes non exposées au client. Déposer la pièce n'a aucun effet sur le loyer ; seul le bailleur confirme/rejette avec motif communiqué. Web et Compose : dépôt, téléchargement, motif ; recettes SQL absence encaissement, rejeu, refus propriétaire upload et accès hors appareil, refus écrasement, rejet ; Chromium dépôt locataire et téléchargement octets bailleur, natif HTTPS idem. Objet privé orphelin possible si inscription échoue ; purge/stockage hébergé non qualifiés. Sélecteur fichier natif pas encore automatisé. Aucun déploiement.

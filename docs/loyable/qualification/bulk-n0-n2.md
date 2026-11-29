@@ -101,3 +101,5 @@ Correction Compose : bouton règlement de charge identifié par tag unique, dist
 CAP-13 avance non affectée, affectation atomique au bail, protection des références, reçu d'affectation explicite et trésorerie sans double comptage. Tests SQL et transport. Relance globale.
 
 CAP-13 : écran avances Web/Compose bailleur, réception confirmée, affectation au bail, solde visible locataire, E2E 15000 reçu/5000 affecté/10000 restant. Relance globale.
+
+CAP-14 justificatif privé lié à déclaration locative, upload locataire, lecture propriétaire autorisé, SHA-256, immuable, absence de validation automatique, motif de décision et tests SQL/Chromium/HTTPS natif. Relance globale.
