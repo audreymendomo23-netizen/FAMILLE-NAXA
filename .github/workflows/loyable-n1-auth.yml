@@ -27,7 +27,7 @@ jobs:
       - name: Prepare real Chromium and disposable HTTPS
         run: |
           bash docs/loyable/qualification/install-web-ci.sh
-                    npm --prefix apps/web/loyable --workspaces=false run build
+          npm --prefix apps/web/loyable --workspaces=false run build
           apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
           openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj "/CN=localhost" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" -keyout "$RUNNER_TEMP/loyable-ci.key" -out "$RUNNER_TEMP/loyable-ci.crt" >/dev/null 2>&1
       - name: Start disposable local Supabase (no hosted access)

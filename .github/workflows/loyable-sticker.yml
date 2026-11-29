@@ -35,7 +35,7 @@ jobs:
       - run: test -s apps/web/loyable/dist/loyable-sticker-v2.png
       - name: Real browser PNG and PDF composition
         run: |
-                    apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
+          apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
           sudo apt-get update -qq
           sudo apt-get -o Acquire::Retries=4 install -y zbar-tools poppler-utils
           (cd apps/web/loyable && npx vite --host 127.0.0.1 --port 4174) >/tmp/loyable-sticker-vite.log 2>&1 &

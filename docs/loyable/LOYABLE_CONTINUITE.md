@@ -37,14 +37,14 @@
 | R03 | N2/N6 job planifié, FCM et distribution H−72 réelle | 🔴 | pas de push réel ; suivre séquencement du cahier |
 | R04 | N2 compensation des récompenses et remboursement entitlement | 🔴 à arbitrer | ne pas inventer de débit automatique |
 | R05 | N2 quantité issue du patrimoine et garde métier générale | 🔴 | intégrer à N4 puis routes métier, pas de quantité fictive |
-| R06 | N3 brouillons locataires hors connexion et pièces jointes privées | 🔴 | commencer par modèle local à scope, puis droits et reçu lors de l'ouverture métier maintenance |
+| Y06 (ex-R06) | N3 brouillons locataires et pièces jointes privées locales | 🟡 | Web/Android chiffrés, recette réelle Chromium et instrumentée Android ajoutées ; stockage distant et rattachement logement restent à N3/N5 |
 | R07 | N3 reprise automatique, conflits métier et stockage privé | 🔴 | réutiliser file scoped existante ; pas de validation financière offline |
 | R08 | N4 patrimoine, bail, loyers, comptabilité | 🔴 chantier suivant | CAP-10–22 |
 | R09 | N5 locataires métier, marketplace, maintenance | 🔴 hors socle déjà livré | CAP-23–30 ; conserver identités/QR N1 |
 | R10 | N6 notifications globales, support, IA, administration transverse | 🔴 hors composants déjà livrés | CAP-08–09, 34–37 |
 | R11 | N7/N8 qualification globale et livraison autorisée | 🔴 | aucune production annoncée |
 
-**Bilan de référence :** 16 lignes vertes (dont une historique explicitement bornée), 3 jaunes, 11 rouges. Ce registre est un regroupement de travaux, pas un pourcentage du cahier complet. Baseline ff806131 : 7/7 SUCCESS. Dernier candidat de référence f21e78ae : 7/8 SUCCESS et 1 en cours au relevé. Échec sticker b086062a (46241097406) : téléchargement Ubuntu zbar indisponible, puis SUCCESS f21e78ae, ne pas refaire le visuel. Les N0–N2 restent clos par arbitrage de pilotage, réserves et recettes de non-régression actives.
+**Bilan de référence :** 16 lignes vertes (dont une historique explicitement bornée), 4 jaunes, 10 rouges. Ce registre est un regroupement de travaux, pas un pourcentage du cahier complet. Baseline ff806131 : 7/7 SUCCESS. Dernier candidat de référence f21e78ae : 7/8 SUCCESS et 1 en cours au relevé. Échec sticker b086062a (46241097406) : téléchargement Ubuntu zbar indisponible, puis SUCCESS f21e78ae, ne pas refaire le visuel. Les N0–N2 restent clos par arbitrage de pilotage, réserves et recettes de non-régression actives.
 
 **Ordre de reprise :** 1) consulter HEAD et les 8 workflows déclenchés par `docs/loyable/qualification/bulk-n0-n2.md` ; 2) corriger uniquement les échecs nouveaux de Y02/Y03/Y05 ; 3) construire R06/R07 par lot avec contrats métier existants, puis N4. Chaque passe doit produire un écart avant/après mesurable, commit, recettes positives/négatives et mise à jour de cette section. Aucun autre dépôt ou application à modifier. Aucun frais non approuvé. Ne pas relancer inutilement des travaux verts.
 
@@ -909,3 +909,7 @@ Sur f21e78ae : Auth/Chromium 46241241317 SUCCESS, logs LOYABLE_N3_OFFLINE_READ_P
 
 ## 43. N3 — corrections et brouillons privés locaux
 Relevé 50d91f9a : N3 SQL 46241710331, N0 46241710194, N2 46241710090 et Android instrumenté 46241710054 SUCCESS. Web fondation/Auth/sticker 46241710062/46241710073/46241710344 échouent sur archive npm rollup-4.69.0.tgz HTTP 404. Isolation des installations CI LOYABLE et résolution Rollup épinglée dans ce banc (pas de changement global), nettoyage local conditionnel et retry apt. Natif f21e78ae 46241241352 : AuthFailure dans nouveau parcours facturation ; fixture de facturation dédiée et assertion des trois parcours obligatoires ; cause précise non confirmée par stack abrégée, verdict à relever. Brouillons locataire FR/EN/FF et pièce privée locale chiffrée (aucun envoi, pas de signalement créé), scopes et suppression ; le stockage distant et la liaison au logement restent ouverts. R06 jaune sur la tranche locale, R07 reste ouvert. Les anciens V01–V16 ne doivent pas être reconstruits. Nouvelle CI à relever.
+
+
+## 44. Recettes brouillons et reprise automatique limitée
+N3 : parcours Chromium réel hors réseau puis relecture après reconnexion, retrait et suppression ; contrôle de la représentation chiffrée IndexedDB ; Android test de persistance, refus rôle/type, isolation par membre, suppression ; reprise Web online et une tentative Android différée en écran actif. Correctif indentation YAML et lecture bornée de pièces Android compatible minSdk. Vérification encore en cours ; aucune preuve d'envoi ni stockage Supabase hébergé. Les trois écarts non verts ne sont pas déclarés clos sans résultat.

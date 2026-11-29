@@ -56,6 +56,7 @@ private val billingCopy=mapOf(
    finally{try{queued=withContext(Dispatchers.IO){outbox.events().pending(s.org,s.member,s.device).size}}finally{busy=false}}
   }
  }
+ LaunchedEffect(queued,s.org,s.member,s.device){if(queued>0){kotlinx.coroutines.delay(15000);if(!busy&&s.expiresAt>System.currentTimeMillis())syncRead()}}
  LaunchedEffect(mine,data?.optString("valid_until")){if(mine.isNotBlank()){val expiry=runCatching{java.time.Instant.parse(data?.getString("valid_until")).toEpochMilli()}.getOrNull();if(expiry!=null){kotlinx.coroutines.delay((expiry-System.currentTimeMillis()).coerceAtLeast(0));mine=""}}}
  fun shareReferral(){if(busy||mine.isBlank())return;busy=true;scope.launch{try{val latest=withContext(Dispatchers.IO){api.billing(s,"billing_referral_code")};if(!latest.optBoolean("active")||latest.optString("code")!=mine){mine="";return@launch};context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT,ReferralEntry.link(mine)),share[0]))}catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}}}
  fun money(n:Long)=NumberFormat.getIntegerInstance(Locale.forLanguageTag(if(locale=="ff-CM")"fr-CM" else locale)).format(n)+" FCFA"

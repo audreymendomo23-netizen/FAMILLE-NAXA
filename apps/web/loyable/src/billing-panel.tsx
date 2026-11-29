@@ -18,6 +18,8 @@ export function BillingPanel({locale,session}:{locale:keyof typeof copy,session:
  const live=useRef(true);const scope={organization_id:session.organization_id,member_id:session.member_id,device_id:session.device_id};
  const syncCopy=locale==="en"?["Saved on this device — transmission pending","Retry transmission","Transmission refused; refresh the subscription."]:locale==="ff-CM"?["Danndaama e kaɓirgol ngol — faddu neldugol","Eto neldugol kadi","Neldugol salaama."]:["Enregistré sur cet appareil — transmission en attente","Réessayer la transmission","Transmission refusée ; actualisez l’abonnement."];
  useEffect(()=>{live.current=true;pendingReads(scope).then(n=>{if(live.current)setQueued(n.length)}).catch(()=>{});return()=>{live.current=false}},[session.member_id,session.device_id,session.organization_id]);
+ const retryRef=useRef<()=>void>(()=>{});retryRef.current=()=>{if(!busy&&queued>0)void syncRead()};
+ useEffect(()=>{const online=()=>retryRef.current();window.addEventListener("online",online);return()=>window.removeEventListener("online",online)},[]);
  async function syncRead(deadline?:string){
   if(busy||session.expires_at<=Date.now())return;setBusy(true);setError(false);setSyncRejected(false);
   try{

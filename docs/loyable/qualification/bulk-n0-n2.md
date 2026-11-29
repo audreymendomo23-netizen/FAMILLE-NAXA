@@ -25,3 +25,5 @@ N3 Web : interaction réelle de lecture de rappel hors connexion, état local ex
 N3 Android : Room à scope org/membre/appareil, reprise manuelle, validation stricte du reçu, refus de collision et test instrumenté de déduplication/isolation/panne. Parcours natif connecté utilise désormais le même RPC et vérifie la disparition de l'événement après reçu.
 
 N3 brouillons privés : sauvegarde et réouverture de texte et pièce PDF/image locale, suppression, isolation par identité et appareil, chiffrement AES-GCM et refus de données invalides. Pas d'envoi métier avant N5. CI Web isolée du workspace global (Rollup indisponible), fixture facturation Android distincte, trois parcours natifs obligatoires.
+
+Recettes N3 additionnelles : brouillon Chromium hors ligne, restauration, vérification du ciphertext et clé non exportable, retrait de pièce et suppression ; instrumentation Android stockage chiffré, autre membre, rôle interdit, type invalide, réouverture et suppression. Reprise Web sur événement online ; Android une tentative différée en écran actif, sans travail de fond permanent.
