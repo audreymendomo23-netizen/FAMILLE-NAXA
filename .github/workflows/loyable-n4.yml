@@ -43,3 +43,26 @@ jobs:
           node-version: '22'
       - name: Guarded mail and attachment contract
         run: node --test docs/loyable/qualification/n4/mail-worker.test.mjs
+  mail-real-pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare local renderer
+        run: |
+          bash docs/loyable/qualification/install-web-ci.sh
+          apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
+      - name: Generate archived receipt PDF in isolated Chromium
+        run: |
+          set -euo pipefail
+          npm --prefix apps/web/loyable --workspaces=false run dev -- --host 127.0.0.1 --port 4177 --strictPort > "$RUNNER_TEMP/loyable-render.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..40}; do if curl -fsS http://127.0.0.1:4177/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:4177/ >/dev/null
+          node docs/loyable/qualification/n4/mail-pdf-browser.mjs
