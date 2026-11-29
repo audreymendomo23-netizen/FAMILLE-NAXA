@@ -91,13 +91,26 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     const status=await rpc("ly_bill_ingest_credit",{p_device:d.id,p_actor:a.id,p_session:d.session_id,p_channel:channel,p_ref:proof.ref,p_destination:proof.destination,p_amount:proof.amount,p_payer:proof.payer,p_occurred:proof.occurredAt,p_captured:captured.toISOString(),p_sha:await hash(body.sms)});
     return reply(status==="denied"?409:200,{status});
    }
+   if(action==="sticker_funding_set"){
+    const {a}=await verified(bearer,installation);
+    const amr=claim(bearer,"amr");if(a.role_code!=="support"||claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
+    const login=String(body.identifier??"").trim().toUpperCase(),mode=body.funding_mode,note=String(body.verification_note??"").trim();
+    if(!idFormat.test(login)||!["owner","naxa"].includes(mode)||note.length<10||note.length>500)deny();
+    if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:sticker-funding:"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
+    if(!await rpc("ly_auth_sticker_funding_set",{p_actor:a.id,p_login:login,p_mode:mode,p_note:note}))deny();
+    return reply(200,{saved:true});
+   }
    if(["landlord_qr_status","landlord_qr_generate","landlord_qr_rotate","landlord_qr_revoke"].includes(action)){
     const {a}=await verified(bearer,installation);
     if(a.role_code!=="owner"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x)))deny();
-    if(action==="landlord_qr_status"){const rows=await rest("ly_auth_landlord_qr?org_id=eq."+enc(a.org_id)+"&active=eq.true&select=code");return reply(200,{code:rows[0]?.code??null})}
+    const funding=await rest("ly_auth_sticker_funding?org_id=eq."+enc(a.org_id)+"&select=mode");
+    const mode=funding[0]?.mode??"unconfirmed";
+    const org=mode==="owner"?await one("ly_auth_orgs?id=eq."+enc(a.org_id)+"&select=name"):null;
+    const sticker={funding_mode:mode,sticker_name:org?String(org.name).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g," ").trim().slice(0,160):null};
+    if(action==="landlord_qr_status"){const rows=await rest("ly_auth_landlord_qr?org_id=eq."+enc(a.org_id)+"&active=eq.true&select=code");return reply(200,{code:rows[0]?.code??null,...sticker})}
     if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:"+action+":"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
     const c=await rpc("ly_auth_landlord_qr_change",{p_actor:a.id,p_action:action.slice("landlord_qr_".length)});
-    if(!uuid.test(c??""))deny();return reply(200,{code:action==="landlord_qr_revoke"?null:c});
+    if(!uuid.test(c??""))deny();return reply(200,{code:action==="landlord_qr_revoke"?null:c,...sticker});
    }
    if(["tenant_create","tenant_invite","tenant_membership_end","tenant_list","tenant_memberships","tenant_membership_accept","tenant_membership_decline"].includes(action)){
     const {a}=await verified(bearer,installation);

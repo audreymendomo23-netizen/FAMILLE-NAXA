@@ -23,6 +23,8 @@ internal object CentralPolicy{
  val window=(LocalContext.current as? android.app.Activity)?.window
  var setup by remember{mutableStateOf<JSONObject?>(null)};var factor by remember{mutableStateOf("")};var code by remember{mutableStateOf("")}
  var verifiedAt by remember{mutableLongStateOf(0L)}
+ var fundId by remember{mutableStateOf("")};var fundMode by remember{mutableStateOf("naxa")};var fundNote by remember{mutableStateOf("")};var fundSaved by remember{mutableStateOf(false)}
+ val fc=if(locale=="en")listOf("Sticker funding","Landlord ID","NAXA-funded","Landlord-funded","Verified funding reference","Record verified funding","Funding recorded") else if(locale=="ff-CM")listOf("Ballal ɗerewol","Innol joom suudu","NAXA yoɓi","Joom suudu yoɓi","Ƴeewtagol yoɓde","Winndu tabbitinol","Winndaama") else listOf("Financement du sticker","Identifiant du bailleur","Financé par NAXA","Financé par le bailleur","Référence ou justificatif vérifié","Enregistrer le financement vérifié","Financement enregistré")
  var org by remember{mutableStateOf("")};var name by remember{mutableStateOf("")};var note by remember{mutableStateOf("")}
  var rows by remember{mutableStateOf<List<NativeRecovery>?>(null)};var target by remember{mutableStateOf<NativeRecovery?>(null)};var recoveryNote by remember{mutableStateOf("")}
  var credential by remember{mutableStateOf<NativeCredential?>(null)}
@@ -44,6 +46,13 @@ internal object CentralPolicy{
   OutlinedTextField(name,{name=it.take(120)},label={Text(t[7])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("central-name"))
   OutlinedTextField(note,{note=it.take(500)},label={Text(t[8])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("central-note"))
   Button(enabled=!busy&&org.isNotBlank()&&name.isNotBlank()&&note.trim().length>=10,onClick={val o=org;val n=name;val v=note;run{credential=withContext(Dispatchers.IO){api.provisionOwner(s,o,n,v)};org="";name="";note=""}}){Text(t[9])}
+  Text(fc[0],style=MaterialTheme.typography.titleMedium)
+  OutlinedTextField(fundId,{fundId=it.uppercase().take(15);fundSaved=false},label={Text(fc[1])},modifier=Modifier.fillMaxWidth())
+  Row{RadioButton(fundMode=="naxa",{fundMode="naxa";fundSaved=false});Text(fc[2])}
+  Row{RadioButton(fundMode=="owner",{fundMode="owner";fundSaved=false});Text(fc[3])}
+  OutlinedTextField(fundNote,{fundNote=it.take(500);fundSaved=false},label={Text(fc[4])},modifier=Modifier.fillMaxWidth())
+  Button(enabled=!busy&&fundId.matches(Regex("LY-[A-Z0-9]{4,12}"))&&fundNote.trim().length>=10,onClick={val id=fundId;val mode=fundMode;val note=fundNote;run{withContext(Dispatchers.IO){api.stickerFunding(s,id,mode,note)};fundSaved=true;fundNote=""}}){Text(fc[5])}
+  if(fundSaved)Text(fc[6])
   Text(t[15],style=MaterialTheme.typography.titleMedium)
   Button(enabled=!busy,onClick={run{rows=withContext(Dispatchers.IO){api.recoveryRequests(s)}}}){Text(t[16])}
   if(rows?.isEmpty()==true)Text(t[18])

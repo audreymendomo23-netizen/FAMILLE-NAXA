@@ -150,4 +150,21 @@ begin
 end$$;
 revoke all on function public.ly_auth_landlord_qr_change(uuid,text) from public,anon,authenticated;
 grant execute on function public.ly_auth_landlord_qr_change(uuid,text) to service_role;
+-- Sticker funding is a verified administrative attestation, not a payment transaction.
+create table public.ly_auth_sticker_funding(org_id uuid primary key references public.ly_auth_orgs(id),mode text not null check(mode in ('owner','naxa')),verified_by uuid not null references public.ly_auth_accounts(id),verified_at timestamptz not null default now());
+alter table public.ly_auth_sticker_funding enable row level security;
+revoke all on public.ly_auth_sticker_funding from public,anon,authenticated;
+grant select,insert,update on public.ly_auth_sticker_funding to service_role;
+create function public.ly_auth_sticker_funding_set(p_actor uuid,p_login text,p_mode text,p_note text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
+declare t public.ly_auth_accounts%rowtype;
+begin
+ if p_mode not in ('owner','naxa') or length(trim(p_note)) not between 10 and 500 or not exists(select 1 from public.ly_auth_accounts a join public.ly_auth_operators o on o.account_id=a.id join public.ly_auth_orgs z on z.id=a.org_id where a.id=p_actor and a.role_code='support' and a.active and o.active and z.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1']) then return false;end if;
+ select a.* into t from public.ly_auth_accounts a join public.ly_auth_orgs z on z.id=a.org_id where a.login_id=p_login and a.role_code='owner' and a.active and z.active;
+ if not found then return false;end if;
+ insert into public.ly_auth_sticker_funding(org_id,mode,verified_by) values(t.org_id,p_mode,p_actor) on conflict(org_id) do update set mode=excluded.mode,verified_by=excluded.verified_by,verified_at=now();
+ insert into public.ly_auth_audit(actor_id,target_id,action,verification_note) values(p_actor,t.id,'sticker.funding.'||p_mode,trim(p_note));
+ return true;
+end$$;
+revoke all on function public.ly_auth_sticker_funding_set(uuid,text,text,text) from public,anon,authenticated;
+grant execute on function public.ly_auth_sticker_funding_set(uuid,text,text,text) to service_role;
 commit;
