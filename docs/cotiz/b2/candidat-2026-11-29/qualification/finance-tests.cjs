@@ -386,7 +386,8 @@
  assert.notEqual((await gateway('b2_turn_plan_approve',c,uiToken)).status,200);await ok('b2_turn_plan_approve',c,b2controller);
  const mandate=(await db.query("select id from public.cz_b1_mandates where group_id=$1 and member_id=$2 and role='controller' and state='accepted'",[b2group,b2controllerId])).rows[0].id;
  await ok('mandate_revoke',{group_id:b2group,target:mandate},uiToken);assert.notEqual((await gateway('b2_cycle_open',c,uiToken)).status,200);
- await ok('b2_turn_plan_reopen',{...c,reason:'fixture revoked reviewer'},uiToken);const m=await ok('mandate_offer',{group_id:b2group,target:b2controllerId,role:'controller'},uiToken);await ok('mandate_accept',{id:m.id,accept:true},b2controller);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const m=await ok('mandate_offer',{group_id:b2group,target:b2controllerId,role:'controller'},uiToken);await ok('mandate_accept',{id:m.id,accept:true},b2controller);assert.notEqual(m.id,mandate);assert.notEqual((await gateway('b2_cycle_open',c,uiToken)).status,200);
+ await ok('b2_turn_plan_reopen',{...c,reason:'fixture revoked reviewer'},uiToken);await ok('b2_turn_plan_approve',c,b2controller);assert.equal((await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===id).plan_mandate_id,m.id);await ok('b2_cycle_open',c,uiToken);
  assert.notEqual((await gateway('b2_turn_plan_edit',edit,uiToken)).status,200);
  assert.equal((await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===id).state,'open');
  });
