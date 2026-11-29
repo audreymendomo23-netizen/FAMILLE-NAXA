@@ -160,6 +160,43 @@ await call("/rest/v1/ly_auth_accounts",{id:n4id,auth_user_id:n4user.id,login_id:
 await call("/rest/v1/ly_auth_sites",{id:n4site,org_id:n4org,name:"N4 site"});const n4empty=crypto.randomUUID();await call("/rest/v1/ly_auth_sites",{id:n4empty,org_id:n4org,name:"N4 empty site"});
 await call("/rest/v1/ly_bill_subscription",{org_id:n4org,room_count:0,paid_rooms:0,valid_until:new Date(Date.now()+3600000).toISOString()});
 const n4membership=crypto.randomUUID();await call("/rest/v1/ly_auth_tenant_memberships",{id:n4membership,tenant_id:personal.account.member_id,landlord_org_id:n4org,site_id:n4site,created_by:n4id,state:"active"});
+
+ // Independent real HTTP qualification before the historical browser journey.
+ const arcOrg=crypto.randomUUID(),arcOwnerId=crypto.randomUUID(),arcSite=crypto.randomUUID(),arcEmpty=crypto.randomUUID(),arcAlias="ly-"+arcOwnerId+"@example.invalid",arcPw="Arc-owner!"+crypto.randomUUID(),arcUser=await call("/auth/v1/admin/users",{email:arcAlias,password:arcPw,email_confirm:true});
+ await call("/rest/v1/ly_auth_orgs",{id:arcOrg,name:"ARC isolated fixture"});
+ await call("/rest/v1/ly_auth_accounts",{id:arcOwnerId,auth_user_id:arcUser.id,login_id:"LY-ARCOWNER",auth_alias:arcAlias,org_id:arcOrg,display_name:"ARC owner",role_code:"owner",password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]});
+ await call("/rest/v1/ly_auth_sites",[{id:arcSite,org_id:arcOrg,name:"ARC site"},{id:arcEmpty,org_id:arcOrg,name:"ARC private site"}]);
+ await call("/rest/v1/ly_bill_subscription",{org_id:arcOrg,room_count:0,paid_rooms:0,valid_until:new Date(Date.now()+3600000).toISOString()});
+ const arcDevice=crypto.randomUUID(),arcLogin=await req("login",{identifier:"LY-ARCOWNER",password:arcPw},"",arcDevice);assert.equal(arcLogin.status,200);const arcOwner=await arcLogin.json();
+ const arcReq=(session,installation,operation,input={})=>req("property_workspace",{operation,input},session.access_token,installation);
+ const arcEvent=input=>({...input,event_id:crypto.randomUUID()});
+ const setup=arcEvent({multisite:true,multi_owner:true,multi_associate:true});
+ assert.notEqual((await arcReq(arcOwner,arcDevice,"architecture_save",setup)).status,200);
+ // Synthetic entitlement, only on disposable stack. Production entitlement still requires support authorization.
+ await call("/rest/v1/ly_architecture",{org_id:arcOrg,premium_entitled:true});
+ assert.equal((await arcReq(arcOwner,arcDevice,"architecture_save",setup)).status,200);
+ async function fixtureRole(role,suffix){const id=crypto.randomUUID(),alias="ly-"+id+"@example.invalid",pw="Arc-fixture!"+crypto.randomUUID(),login="LY-ARC"+suffix,installation=crypto.randomUUID();const user=await call("/auth/v1/admin/users",{email:alias,password:pw,email_confirm:true});
+ await call("/rest/v1/ly_auth_accounts",{id,auth_user_id:user.id,login_id:login,auth_alias:alias,org_id:arcOrg,display_name:"ARC "+suffix,role_code:role,password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]});
+ await call("/rest/v1/ly_auth_scopes",{account_id:id,org_id:arcOrg,site_id:arcSite});
+ const r=await req("login",{identifier:login,password:pw},"",installation);assert.equal(r.status,200);const session=await r.json();assert.equal(session.account.role_code,role);return {id,login,pw,installation,session};}
+ const arcManager=await fixtureRole("manager","MANAGER"),arcAssociate=await fixtureRole("associate","ASSOC");
+ assert.notEqual((await arcReq(arcAssociate.session,arcAssociate.installation,"architecture_members")).status,200);
+ const arcUnit=crypto.randomUUID();
+ const create={event_id:arcUnit,site_id:arcSite,label:"ARC qualification unit"};
+ assert.notEqual((await arcReq(arcManager.session,arcManager.installation,"create_unit",create)).status,200);
+ assert.equal((await arcReq(arcOwner,arcDevice,"manager_grant",arcEvent({account_id:arcManager.id,site_id:arcSite,capability:"property",read:true,write:true}))).status,200);
+ assert.equal((await arcReq(arcManager.session,arcManager.installation,"create_unit",create)).status,200);
+ assert.notEqual((await arcReq(arcManager.session,arcManager.installation,"create_unit",arcEvent({site_id:arcEmpty,label:"Forbidden"}))).status,200);
+ const arcMonth=new Date(Date.now()+3600000).toISOString().slice(0,7)+"-01";
+ const participation=arcEvent({account_id:arcAssociate.id,scope_kind:"unit",scope_id:arcUnit,month:arcMonth,bps:2500,basis:"net_collected_rent",convention:"ARC fixture agreement",confirmed:true});
+ assert.equal((await arcReq(arcOwner,arcDevice,"associate_share",participation)).status,200);
+ const arcReport=await arcReq(arcAssociate.session,arcAssociate.installation,"associate_view",{month:arcMonth});assert.equal(arcReport.status,200);assert.equal((await arcReport.json()).data.units[0].bps,2500);
+ assert.notEqual((await arcReq(arcAssociate.session,arcAssociate.installation,"rename_unit",arcEvent({unit_id:arcUnit,label:"Forbidden"}))).status,200);
+ assert.notEqual((await arcReq(arcManager.session,arcManager.installation,"list")).status,200);
+ assert.equal((await arcReq(arcOwner,arcDevice,"associate_scope_revoke",arcEvent({account_id:arcAssociate.id,unit_id:arcUnit}))).status,200);
+ const revoked=await arcReq(arcAssociate.session,arcAssociate.installation,"associate_view",{month:arcMonth});assert.equal(revoked.status,200);assert.equal((await revoked.json()).data.units.length,0);
+ console.log("LOYABLE_ARC_RES_ASC_REAL_HTTP_PASS: authenticated roles, Premium, site-scoped mutation, read-only associate and revocation");
+
  const {launchRealBrowserJourney}=await import("./real-browser.mjs");
  await launchRealBrowserJourney({handler:h,anonKey:anon,identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",propertyFixture:{login:n4login,password:n4pass,site:n4site,emptySite:n4empty,membership:n4membership,tenantLogin:tenant.login_id,tenantPassword},activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString(),paid_rooms:3},key,"PATCH")}});
 }
