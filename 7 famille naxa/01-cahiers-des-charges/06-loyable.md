@@ -556,3 +556,6 @@ Le bailleur peut générer, partager et imprimer un QR public propre à son orga
 
 ### Sticker marketing LOYABLE validé
 Le QR bailleur s'intègre exclusivement au visuel exact approuvé, photo inchangée, QR dynamique, export PNG et PDF A4. Voir §39.2 du cahier détaillé ; ne pas substituer une affiche générique.
+
+### Sticker — signature et financement
+Logo LOYABLE officiel en tête, logo NAXA officiel discret en bas à droite, sans « By ». Nom de l'organisation uniquement si financement bailleur vérifié par l'administration centrale ; aucun nom en cas de financement NAXA ou non confirmé. Photo d'origine conservée, QR dynamique, exports PNG/PDF. Voir §39.3 du cahier détaillé.

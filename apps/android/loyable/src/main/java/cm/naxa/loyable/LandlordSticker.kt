@@ -7,14 +7,29 @@ import com.google.zxing.BarcodeFormat
 import java.io.OutputStream
 import java.security.MessageDigest
 internal object LandlordSticker{
- const val HASH="e6f1ed0fe4c160428f9360e9ffbad32eab156231c2b45f8cab45be36eb6edf88"
- const val ASSET="loyable-sticker-v1.png"
- fun compose(context:Context,link:String):Bitmap{
+ const val HASH="cd89d1d379c9a766c0a7c5d8ecddbaefbd330c23bcbfa5f373ac67405bf193c0"
+ const val ASSET="loyable-sticker-v2.png"
+ fun compose(context:Context,link:String,mode:String="unconfirmed",name:String?=null):Bitmap{
+  require(mode in setOf("owner","naxa","unconfirmed")&&if(mode=="owner")!name.isNullOrBlank()&&name.length<=160 else name==null)
   require(TenantEntry.landlordCode(link)!=null)
   val bytes=context.assets.open(ASSET).use{it.readBytes()}
   require(MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it.toInt() and 255)}==HASH)
   val source=requireNotNull(BitmapFactory.decodeByteArray(bytes,0,bytes.size));require(source.width==1055&&source.height==1491)
   val out=requireNotNull(source.copy(Bitmap.Config.ARGB_8888,true));source.recycle()
+  val canvas=Canvas(out);val paint=Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply{color=Color.WHITE}
+  val logo=context.assets.open("loyable-logo.jpg").use{requireNotNull(BitmapFactory.decodeStream(it))}
+  val naxa=context.assets.open("naxa-sticker-logo.png").use{requireNotNull(BitmapFactory.decodeStream(it))}
+  require(logo.width==1920&&logo.height==1280&&naxa.width==680&&naxa.height==172)
+  canvas.drawRect(285f,10f,780f,138f,paint)
+  canvas.drawBitmap(logo,Rect(610,115,1310,840),RectF(313f,15f,421f,127f),paint)
+  canvas.drawBitmap(logo,Rect(405,875,1525,1200),RectF(432f,27f,767f,124f),paint)
+  canvas.drawRoundRect(807f,1431f,1005f,1479f,12f,12f,paint)
+  canvas.drawBitmap(naxa,null,RectF(827f,1436f,985f,1476f),paint)
+  logo.recycle();naxa.recycle()
+  if(mode=="owner"&&name!=null){paint.color=Color.rgb(7,84,73);paint.textSize=20f;paint.typeface=Typeface.create("sans-serif",Typeface.BOLD);paint.textAlign=Paint.Align.CENTER
+   var label=name;while(paint.measureText(label)>650f&&label.length>1){val base=label.removeSuffix("…");label=base.dropLast(Character.charCount(base.codePointBefore(base.length))).trimEnd()+"…"}
+   canvas.drawText(label,527f,239f-(paint.ascent()+paint.descent())/2,paint)
+  }
   val m=QRCodeWriter().encode(link,BarcodeFormat.QR_CODE,436,436,mapOf(com.google.zxing.EncodeHintType.MARGIN to 4,com.google.zxing.EncodeHintType.ERROR_CORRECTION to com.google.zxing.qrcode.decoder.ErrorCorrectionLevel.M))
   require(m.width==436&&m.height==436)
   val pixels=IntArray(436*436){i->if(m[i%436,i/436])Color.BLACK else Color.WHITE}

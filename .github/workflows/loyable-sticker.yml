@@ -3,7 +3,7 @@ on:
   push:
     branches: [work/loyable-capitalisation-20261129]
     paths:
-      - 'apps/web/loyable/public/loyable-sticker-v1.png'
+      - 'apps/web/loyable/public/loyable-sticker-v2.png'
       - 'apps/web/loyable/src/landlord-sticker.mjs'
       - 'apps/android/loyable/src/main/java/cm/naxa/loyable/LandlordSticker.kt'
       - '.github/workflows/loyable-sticker.yml'
@@ -19,11 +19,13 @@ jobs:
           persist-credentials: false
       - name: Verify exact approved asset (no substitution)
         run: |
-          test -s apps/web/loyable/public/loyable-sticker-v1.png
-          echo 'e6f1ed0fe4c160428f9360e9ffbad32eab156231c2b45f8cab45be36eb6edf88  apps/web/loyable/public/loyable-sticker-v1.png' | sha256sum -c -
+          test -s apps/web/loyable/public/loyable-sticker-v2.png
+          echo 'cd89d1d379c9a766c0a7c5d8ecddbaefbd330c23bcbfa5f373ac67405bf193c0  apps/web/loyable/public/loyable-sticker-v2.png' | sha256sum -c -
+          test "$(git hash-object apps/web/loyable/public/loyable-logo.jpg)" = c68a550b9b4bd52538975152b05fd55d4a0b180e
+          test "$(git hash-object apps/web/loyable/public/naxa-sticker-logo.png)" = 35bcabde901a60c7e92f44e9003fb22a1e722007
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --workspace @famille/loyable-web --include-workspace-root=false --ignore-scripts
       - run: npm run build --workspace @famille/loyable-web
-      - run: test -s apps/web/loyable/dist/loyable-sticker-v1.png
+      - run: test -s apps/web/loyable/dist/loyable-sticker-v2.png

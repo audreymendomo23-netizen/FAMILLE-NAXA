@@ -15,7 +15,7 @@ try{
   if(action==="get_legal_documents")return route.fulfill({json:{documents:["terms","privacy"].map(kind=>({kind,version:"2026-11-v1",locale:"fr",body:"Synthetic fixture "+kind}))}});
   if(action==="accept_legal_document"){assert.equal(body.accepted,true);return route.fulfill({json:{accepted:true}})}
   if(action==="complete_onboarding_step")return route.fulfill({json:{completed:true,step:body.step}});
-  if(action==="landlord_qr_status")return route.fulfill({json:{code:null}});
+  if(action==="landlord_qr_status")return route.fulfill({json:{code:null,funding_mode:"unconfirmed",sticker_name:null}});
   if(action==="logout")return route.fulfill({json:{signed_out:true}});
   throw Error("unexpected action");
  });
