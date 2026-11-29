@@ -4,7 +4,7 @@
 > Date de mise à jour : 29 novembre 2026 — état de qualification N0–N3  
 > Dépôt : `audreymendomo23-netizen/FAMILLE-NAXA`  
 > Branche documentaire : `work/loyable-capitalisation-20261129`  
-> Statut : N0–N2 sortis par arbitrage, non-régression active ; N3 en construction  
+> Statut : N0–N2 sortis par arbitrage, non-régression active ; N3 qualification renforcée ; N4 ouvert  
 > Référentiel : décisions utilisateur du 21 novembre 2026, cahier LOYABLE historique et audit de NAXA SERVICES.
 
 ## 0. POINT DE REPRISE OBLIGATOIRE — 29 novembre 2026
@@ -42,14 +42,15 @@
 | V21 (partie ex-R07) | N3 reprise automatique Web d'une lecture de rappel | 🟢 local | même run, LOYABLE_N3_OFFLINE_READ_PASS ; recette sans clic depuis 4924868b |
 | Y07 (partie ex-R07) | N3 reprise automatique Android et UI brouillons native | 🟡 | [46243836574](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46243836574) en cours au relevé ; stockage et refus rattachement terminé Auth [46243836520](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46243836520) SUCCESS ; tests N3 natifs non ignorés [46243836554](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46243836554) SUCCESS |
 | R07 | N3 généralisation des conflits aux événements métier futurs, rattachement au logement et stockage hébergé | 🔴 dépendances | N4/N5 pour objets et règles métier réels ; environnement distant autorisé pour activation Storage, aucune validation financière offline |
-| R08 | N4 patrimoine, bail, loyers, comptabilité | 🔴 chantier suivant | CAP-10–22 |
+| Y08 (partie R08) | N4 patrimoine, rattachements, baux, échéances et encaissements partiels | 🟡 SQL vert, E2E en cours | CAP-10/11/13/14 tranches ; pages Web/Android ; SQL 46245378192 completed/success, Chromium 46245378200, natif 46245378179 |
+| R08 | N4 reste du cahier | 🔴 | CAP-10 bâtiments/photos et édition ; CAP-11 fiche complète ; CAP-12 contrats ; CAP-13 échéancier/avances ; CAP-14 déclarations locataire ; CAP-15–21 reçus, relances, charges, cautions, rentabilité, comptabilité, commissions ; CAP-22 calendrier complet |
 | R09 | N5 locataires métier, marketplace, maintenance | 🔴 hors socle déjà livré | CAP-23–30 ; conserver identités/QR N1 |
 | R10 | N6 notifications globales, support, IA, administration transverse | 🔴 hors composants déjà livrés | CAP-08–09, 34–37 |
 | R11 | N7/N8 qualification globale et livraison autorisée | 🔴 | aucune production annoncée |
 
-**Bilan de référence :** 21 lignes vertes (dont une historique explicitement bornée), 2 jaunes, 10 rouges. Ce registre est un regroupement de travaux, pas un pourcentage du cahier complet. Baseline ff806131 : 7/7 SUCCESS. Candidat 3f4b92c9 : 8/8 SUCCESS ; trois parcours natifs connectés passés sans skip. Échec sticker b086062a (46241097406) : téléchargement Ubuntu zbar indisponible, puis SUCCESS f21e78ae, ne pas refaire le visuel. Les N0–N2 restent clos par arbitrage de pilotage, réserves et recettes de non-régression actives.
+**Bilan de référence :** 21 lignes vertes (dont une historique explicitement bornée), 3 jaunes, 10 rouges. Ce registre est un regroupement de travaux, pas un pourcentage du cahier complet. Baseline ff806131 : 7/7 SUCCESS. Candidat 3f4b92c9 : 8/8 SUCCESS ; trois parcours natifs connectés passés sans skip. Échec sticker b086062a (46241097406) : téléchargement Ubuntu zbar indisponible, puis SUCCESS f21e78ae, ne pas refaire le visuel. Les N0–N2 restent clos par arbitrage de pilotage, réserves et recettes de non-régression actives.
 
-**Ordre de reprise :** 1) consulter HEAD et les 8 workflows déclenchés par `docs/loyable/qualification/bulk-n0-n2.md` ; 2) corriger uniquement les échecs nouveaux de Y03 et nouveaux écarts N3 ; 3) achever les preuves Y07 et intégrer le contrat N3 déjà vert au patrimoine N4 puis à N5 ; ne pas reconstruire R06/V19/V20/V21. Chaque passe doit produire un écart avant/après mesurable, commit, recettes positives/négatives et mise à jour de cette section. Aucun autre dépôt ou application à modifier. Aucun frais non approuvé. Ne pas relancer inutilement des travaux verts.
+**Ordre de reprise :** 1) consulter HEAD et les 9 workflows déclenchés par `docs/loyable/qualification/bulk-n0-n2.md` ; 2) corriger uniquement les échecs nouveaux de Y03 et nouveaux écarts N3 ; 3) achever les preuves Y07 et Y08 ; poursuivre directement les CAP N4 non couverts, puis N5 ; ne pas reconstruire R06/V19/V20/V21. Chaque passe doit produire un écart avant/après mesurable, commit, recettes positives/négatives et mise à jour de cette section. Aucun autre dépôt ou application à modifier. Aucun frais non approuvé. Ne pas relancer inutilement des travaux verts.
 
 Ce document est la référence de reprise spécifique à LOYABLE. Il distingue les décisions validées [V], les propositions d'architecture à confirmer [P], les points encore ouverts [O] et les constats vérifiés [C]. Une exigence inscrite ici n'est pas réputée développée ou testée.
 
@@ -948,3 +949,7 @@ Nouvelles surfaces Web et Compose, lecture/écriture via session et RPC unique t
 
 ## 52. Correction immédiate N4 et qualification native
 98afd9e3, N4 SQL 46245250861 FAILURE sur colonne label ambiguë dans list, après les transactions précédentes du test. Correction qualifiée des références label et channel, sans retrait d'assertions. Ajout fixture Android N4 distincte et quatrième parcours réel obligatoire (logement, bail, échéance, paiement partiel, solde), tags Compose et vérification de confirmation explicite. Les neuf workflows sont déclenchés par le registre bulk. Les trois erreurs du commit intermédiaire 3a42fdeb (pages non encore présentes) sont supplantées par 98afd9e3. Ne pas déclarer N4 vert avant résultats. N3 timeout locataire relancé en parallèle.
+
+
+## 53. État de reprise N4 après lancement du bulk
+HEAD métier 3fb10a26 ; neuf workflows déclenchés. N4 SQL 46245378192 : completed/success. N4 Chromium 46245378200 et natif 46245378179 lancés. Les modules N4 sont ouverts, pas déclarés clos. N3 natif renforcé 46243836574 FAILURE sur timeout locataire ; correction ciblée et nouvelle preuve attendue. Aucun changement hébergé ou frais. La quantité N2 est projetée atomiquement depuis un inventaire concordant, sinon rapprochement requis. Ne pas contourner la règle de renouvellement ni inventer un prorata.
