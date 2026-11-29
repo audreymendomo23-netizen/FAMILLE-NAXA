@@ -69,8 +69,9 @@ class RealNativeJourneysTest{
  @Test fun tenantUniversalAccountAndMembership(){
   val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord")
   val initial=api.login(landlord.getString("login"),landlord.getString("password"),true)
+  val qrCode=api.tenantAction(initial,"landlord_qr_generate").getString("code");assertEquals(qrCode,api.tenantAction(initial,"landlord_qr_status").getString("code"))
   lateinit var current:MutableState<NativeSession>
-  rule.setContent{MaterialTheme{current=remember{mutableStateOf(initial)};Column(Modifier.verticalScroll(rememberScrollState())){key(current.value.member){if(current.value.role=="owner")TenantAccounts(api,current.value,"fr") else TenantMemberships(api,current.value,"fr")}}}}
+  rule.setContent{MaterialTheme{current=remember{mutableStateOf(initial)};Column(Modifier.verticalScroll(rememberScrollState())){key(current.value.member){if(current.value.role=="owner")TenantAccounts(api,current.value,"fr") else TenantMemberships(api,current.value,"fr",qrCode)}}}}
   val link=text("tenant-link");assertEquals(TenantEntry.LINK,link);val matrix=TenantEntry.matrix();val pixels=IntArray(matrix.width*matrix.height){i->if(matrix[i%matrix.width,i/matrix.width])0xff000000.toInt() else -1};assertEquals(link,MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(matrix.width,matrix.height,pixels)))).text)
   fill("tenant-name","Native universal fixture tenant");rule.onNodeWithTag("tenant-site-"+initial.sites.single().id).performScrollTo().performClick();click("Créer un compte personnel")
   val id=text("tenant-login");val pw=text("tenant-password");assertEquals(link,text("tenant-link"));click("Masquer définitivement")

@@ -98,10 +98,22 @@ const invitations=await list(personal.access_token,td);assert.equal(invitations.
 assert.equal((await list(second.access_token,secondDevice,"tenant_list")).length,1);
 assert.equal((await req("tenant_membership_end",{membership_id:first.id},second.access_token,secondDevice)).status,401);
 assert.equal((await req("tenant_membership_accept",{membership_id:other.id},personal.access_token,td)).status,200);
+const qrAction=async(action,token,dev)=>{const r=await req(action,{},token,dev);assert.equal(r.status,200);return (await r.json()).code};
+const firstCode=await qrAction("landlord_qr_generate",ls.access_token,legalDevice);
+assert.equal(await qrAction("landlord_qr_generate",ls.access_token,legalDevice),firstCode);
+assert.equal(await qrAction("landlord_qr_status",ls.access_token,legalDevice),firstCode);
+const secondCode=await qrAction("landlord_qr_generate",second.access_token,secondDevice);assert.notEqual(firstCode,secondCode);
+const focused=async(code)=>{const r=await req("tenant_memberships",{landlord_code:code},personal.access_token,td);assert.equal(r.status,200);return r.json()};
+assert.deepEqual((await focused(firstCode)).memberships.map(x=>x.id),[first.id]);assert.deepEqual((await focused(secondCode)).memberships.map(x=>x.id),[other.id]);assert.deepEqual(await focused(crypto.randomUUID()),{memberships:[],focused:false});
+assert.equal((await req("landlord_qr_generate",{},personal.access_token,td)).status,401);
+const renewed=await qrAction("landlord_qr_rotate",ls.access_token,legalDevice);assert.notEqual(renewed,firstCode);assert.deepEqual(await focused(firstCode),{memberships:[],focused:false});
+assert.equal(await qrAction("landlord_qr_revoke",ls.access_token,legalDevice),null);assert.deepEqual(await focused(renewed),{memberships:[],focused:false});assert.equal((await list(personal.access_token,td)).length,2);
+console.log("LOYABLE_LANDLORD_QR_PASS: distinct stable public codes, authenticated focus, role denial, rotation and revocation preserve personal memberships");
+
 assert.equal((await req("tenant_membership_end",{membership_id:first.id},ls.access_token,legalDevice)).status,200);
 const remaining=await list(personal.access_token,td);assert.equal(remaining.find(x=>x.id===first.id).state,"ended");assert.equal(remaining.find(x=>x.id===other.id).state,"active");
 await call("/rest/v1/ly_bill_subscription?org_id=eq."+secondOrg,{valid_until:null},key,"PATCH");
-const suspended=await req("refresh",{refresh_token:personal.refresh_token},"",td);assert.equal(suspended.status,200);personal=await suspended.json();assert.equal((await list(personal.access_token,td)).find(x=>x.id===other.id).state,"active");
+const suspended=await req("refresh",{refresh_token:personal.refresh_token},"",td);assert.equal(suspended.status,200);personal=await suspended.json();assert.equal((await list(personal.access_token,td)).find(x=>x.id===other.id).state,"active");assert.deepEqual((await focused(secondCode)).memberships.map(x=>x.id),[other.id]);assert.equal((await req("landlord_qr_rotate",{},second.access_token,secondDevice)).status,401);
 assert.equal((await req("tenant_membership_end",{membership_id:other.id},personal.access_token,td)).status,200);
 const relog=await req("login",{identifier:tenant.login_id,password:tenantPassword},"",crypto.randomUUID());assert.equal(relog.status,200);assert.equal((await relog.json()).account.member_id,personal.account.member_id);
 assert.equal((await req("tenant_link_revoke",{tenant_id:personal.account.member_id},ls.access_token,legalDevice)).status,400);
