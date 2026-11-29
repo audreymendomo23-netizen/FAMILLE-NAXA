@@ -35,8 +35,11 @@ class MainActivity:ComponentActivity(){private var lockGeneration by mutableIntS
  val api=remember{LoyableAuth(context)}
  val vault=remember{SessionVault(context)}
  val pinManager=remember{LocalAccessPinManager(context)}
+ val biometric=remember{LocalBiometric(context as android.app.Activity)}
+ var biometricSignal by remember{mutableStateOf<android.os.CancellationSignal?>(null)}
+ DisposableEffect(Unit){onDispose{biometricSignal?.cancel()}}
  var unlocked by remember{mutableStateOf<String?>(null)}
- LaunchedEffect(lockGeneration){unlocked=null}
+ LaunchedEffect(lockGeneration){unlocked=null;biometricSignal?.cancel();biometricSignal=null}
  fun localScope(s:NativeSession)=s.org+":"+s.member+":"+s.device
  val scope=rememberCoroutineScope()
  var locale by remember{mutableStateOf("fr")}
@@ -102,10 +105,12 @@ class MainActivity:ComponentActivity(){private var lockGeneration by mutableIntS
  }catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue(if(docs.isEmpty())"read" else "continue"))}
  }else if(unlocked!=localScope(s)){
  LocalPinPanel(pinManager,localScope(s),locale){if(session==s&&s.expiresAt>System.currentTimeMillis())unlocked=localScope(s)}
+ if(LocalBiometricPolicy.allowed(pinManager.isConfigured(localScope(s)),biometric.enabled(localScope(s)),biometric.available(),session==s,s.expiresAt,System.currentTimeMillis()))TextButton(onClick={biometricSignal?.cancel();val expected=lockGeneration;biometricSignal=biometric.authenticate("LOYABLE",tr("back_to_login")){if(session==s&&lockGeneration==expected&&s.expiresAt>System.currentTimeMillis())unlocked=localScope(s)}}){Text(if(locale=="en")"Use biometrics" else if(locale=="ff-CM")"Uddit" else "Déverrouillage biométrique")}
  }else{
+ if(biometric.available()){var opted by remember(localScope(s)){mutableStateOf(biometric.enabled(localScope(s)))};Row(verticalAlignment=Alignment.CenterVertically){Checkbox(opted,{biometric.set(localScope(s),it);opted=it});Text(if(locale=="en")"Enable biometrics" else if(locale=="ff-CM")"Kisal kaɓirgol" else "Activer la biométrie")}}
  if(!s.discoveryCompleted||!s.tourCompleted){val step=if(s.discoveryCompleted)"tour" else "discovery";Text(f.getValue(step),style=MaterialTheme.typography.titleLarge);Text(f.getValue(if(step=="tour")"tourText" else "discoveryText"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.onboard(s.access,step)};if(session==s)session=if(step=="tour")s.copy(tourCompleted=true)else s.copy(discoveryCompleted=true)}catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue("continue"))}}else{Text(f.getValue(s.role),style=MaterialTheme.typography.titleLarge);Text(tr("login_subtitle"))}
  }
- if(s!=null)TextButton(onClick={if(!busy){busy=true;session=null;unlocked=null;scope.launch{try{withContext(Dispatchers.IO){vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
+ if(s!=null)TextButton(onClick={if(!busy){busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;scope.launch{try{withContext(Dispatchers.IO){vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
  if(message.isNotEmpty())Text(message)
  }}}}
 
