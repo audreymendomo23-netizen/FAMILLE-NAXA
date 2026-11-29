@@ -1376,3 +1376,101 @@ Pour chaque CAP, consigner donneur, branche, SHA, chemin/symbole exact, dépenda
 ### 33.5 Statut
 
 40 lignes de capitalisation couvrent le socle historique, les modules L1–L7 et les addenda fonctionnels récents. N0 documentaire avancé, pas de clôture technique intégrale : aucun build, test LOYABLE, migration, import ni déploiement effectué. Réserves : logo original à inspecter visuellement, audit source JOBLY complet, SLA à valider, compatibilité backend actuelle, appareils et services réels ; conserver les arbitrages §30. Cette matrice est une prescription de conception, pas une attestation de compatibilité ou d'achèvement.
+
+
+## 34. Qualification complémentaire N0 — logo, socle hébergé et contraintes de reprise (29 novembre 2026) [C/P]
+
+### 34.1 Identité visuelle — inspection directe [C]
+
+Fichiers `7 famille naxa/Logo/Loyer.jpg` et `7 famille naxa/Les logos/Les logos/Loyer.jpg` récupérés en base64, mêmes blobs Git c68a550b9b4bd52538975152b05fd55d4a0b180e. Image JPEG inspectée visuellement : maison bleue arrondie, disque orange, contour et traits blancs, nom Loyable bleu arrondi sous le symbole, fond blanc. En-tête JPEG décodé : 1920 × 1280 px, 205774 octets. Conserver le dessin, les proportions et le mot-symbole. Ne pas le remplacer par une icône générique ni par la marque NAXA. Inspection du logo source acquise ; vectorisation fidèle, icônes adaptatives Android et PWA 192/512/maskable, transparence éventuelle, écran de démarrage et rendus sur appareils à produire et qualifier. Pas de fichier graphique modifié durant cette passe.
+
+### 34.2 Charte et contraste — correction objective [C/P]
+
+Ratios calculés par luminance relative sRGB selon le même algorithme que packages/design-system/src/contrast.js (blob b63af4c132e28e68c5dccdec5401ac58e007c538). Palette historique conservée ; texte courant seuil 4,5:1, grand texte et éléments non textuels pertinents seuil 3:1. Valeurs arrondies à deux décimales.
+
+| Texte | Fond | Ratio | Usage texte courant |
+|---|---|---:|---|
+| #FFFFFF | #002C98 | 11,58 | Autorisé |
+| #FFFFFF | #FD6213 | 3,03 | Refusé |
+| #002C98 | #FD6213 | 3,82 | Refusé |
+| #111B3D | #FD6213 | 5,56 | Autorisé |
+| #C94A06 | #FFFFFF | 4,70 | Autorisé |
+| #C94A06 | #E8EEFC | 4,05 | Refusé |
+| #111B3D | #E8EEFC | 14,48 | Autorisé |
+| #FFFFFF | #0A1650 | 16,89 | Autorisé |
+| #FFFFFF | #14286E | 13,48 | Autorisé |
+| #FFFFFF | #197A33 | 5,42 | Autorisé |
+| #FFFFFF | #C62828 | 5,62 | Autorisé |
+| #FFFFFF | #8F5400 | 6,11 | Autorisé |
+
+Sur orange utiliser le texte #111B3D, pas le bleu marque pour le texte courant. L'orange foncé reste réservé aux fonds suffisamment contrastés ; sur fond #E8EEFC choisir un texte foncé. Ne pas modifier les couleurs du logo. Les statuts combinent icône, libellé et couleur. Thème Nunito embarqué, clair/sombre, motion réduite, cibles tactiles Android 48 dp, tailles de police à 130 %, tests responsive et contraste par écran. Calcul effectué sur les tokens, non sur les écrans non construits.
+
+### 34.3 Vérification hébergée en lecture seule [C]
+
+Projet FAMILLE-NAXA idupfjbkwjcavyisxteo (PostgreSQL 17, ACTIVE_HEALTHY), projet NAXA ykgjfindlgseegmznaog (PostgreSQL 17, ACTIVE_HEALTHY). Requêtes catalogue pg_class/pg_namespace et métadonnées de fonctions, aucun enregistrement métier lu, aucune mutation. Inventaire hors schémas système/auth/storage/etc. Le schéma famille_core existe désormais, contrairement aux relevés historiques D04/D18. Résultats regroupés selon schéma et préfixes :
+
+| Domaine | Tables | RLS activée | SELECT anon | SELECT authenticated |
+|---|---:|---:|---:|---:|
+| famille_core | 22 | 22 | 0 | 0 |
+| famille_private | 6 | 6 | 0 | 0 |
+| ns_* public et ns_private | 99 | 99 | 0 | 60 |
+| grillad_private | 59 | 59 | 0 | 0 |
+| security public | 7 | 7 | 0 | 7 |
+| wm_* public | 47 | 47 | 0 | 0 |
+| zp_* public | 10 | 10 | 0 | 0 |
+| Total | 250 | 250 | 0 | 67 |
+
+Aucune table dédiée LOYABLE identifiée par nom/schéma/préfixes ly_/loyable_ ; cela ne permet pas de déduire l'absence d'une configuration LOYABLE dans les registres communs. NAXA historique : 37 tables publiques, 37 RLS activées, 9 SELECT anon et 36 SELECT authenticated ; pas d'évaluation de leur contenu ou de leurs politiques. Douze Edge Functions actives dans Famille (5 NAXA SERVICES, zipple-n1, 4 WideMeet, 2 GRILLAD) ; aucune fonction LOYABLE identifiée. RLS activée et absence de SELECT direct ne prouvent pas l'absence de fuite par RPC, vue, Storage ou service-role.
+
+Socle réellement présent : applications, app_installations, app_versions, identities, organizations, organization_apps, memberships, locations, role_catalog, role_assignments, devices, client_app_access, plans, subscriptions, payment_intents, payment_matches, payment_parser_rules, sync_receipts, notification_preferences, notifications, support_tickets, audit_events. Les six tables famille_private sont account_app_access, account_audit_log, account_devices, account_invites, login_guard, recovery_requests. payment_matches et les six tables privées ont zéro policy au relevé ; aucun SELECT anon/authenticated sur ces tables. Ne pas ajouter de policy par réflexe : examiner d'abord leur accès serveur prévu et leurs ACL/RPC.
+
+Choix d'architecture candidat : privilégier FAMILLE-NAXA pour LOYABLE et examiner en priorité le socle effectivement présent, plutôt que recréer toutes les entités transversales. Cette décision technique n'autorise aucun DDL ni couplage implicite d'identités. Gate suivant : vérifier colonnes, contraintes uniques/composites, FK, API exposée, grants de schéma/table/fonction, policies, sessions révocables, droits admin et Storage ; tests de non-régression des autres applications. Ne pas appliquer le DDL historique D18 ni transmettre un JWT d'une autre solution en présumant sa validité. Les ressources LOYABLE spécifiques restent à construire si absence confirmée. Aucune qualification hébergée positive LOYABLE effectuée.
+
+### 34.4 Écarts du socle Android/Web réellement lu [C]
+
+| Fichier | Constat | Correction requise au gate N1/N3 |
+|---|---|---|
+| apps/android/loyable/build.gradle.kts (212b9df0e5b855828176cfafec1b140491bc8d30) | Kotlin/Compose, Java 17, API 26–35, Room 2.6.1 et core-android présents ; version 0.1.0 | Préserver la baseline, ajouter les dépendances réellement requises après audit, compiler et instrumenter |
+| apps/web/loyable/package.json (0928422ec45be3a6abd9deb7fcba907a059624a2) | React 18, Vite 5, TypeScript, contracts, design-system ; scripts build/dev seulement | Navigation et modules métier responsive, recettes et dépendances ciblées |
+| apps/web/loyable/manifest.webmanifest (3535168746b8653ce91ea9ade69453b8223ff4f2) | theme_color #174c3c générique ; pas d'icônes déclarées | #002C98, icônes LOYABLE, scope/id/start_url cohérents, test installation |
+| apps/web/loyable/public/sw.js (54e1fe352f4c3a7e0042e78aad87bb9a86dea670) | Cache famille-shell-v1 générique, suppression de tous caches autres au activate, fallback HTML pour assets, navigation hors connexion non interceptée | Namespace/version propres, nettoyage limité, fallback par type, aucun cache API privé/token ; test mise à jour et navigation hors ligne |
+| packages/contracts/src/index.ts (ebc8ab06bdc6cd455408368418d532efdf9db546) | AppId loyable présent, SyncEnvelope générique ; DomainKind ne distingue pas bail, quittance ou maintenance | Contrats LOYABLE dédiés et extension compatible ; refus des conflits financiers silencieux, aucun changement global sans tests |
+
+Les constats sont statiques : pas de build ni de test navigateur exécuté sur LOYABLE pendant cette passe. Ne pas déclarer la PWA installable hors connexion sur la seule présence du manifest et du service worker.
+
+### 34.5 Matrice de permissions de conception [P]
+
+Le tableau affine §9 sans attribuer de droits commerciaux supplémentaires. Toute autorisation non spécifiée est refusée ; les droits effectifs sont vérifiés serveur, par bien et par organisation. Le personnel NAXA ne reçoit pas automatiquement les données privées du bailleur.
+
+| Capacité | Bailleur actif | Gestionnaire habilité | Concierge habilité | Locataire | Prestataire | Personnel NAXA |
+|---|---|---|---|---|---|---|
+| Patrimoine et locataires | Gestion propre | Selon affectation | Données minimales nécessaires | Son dossier seulement | Non | Non par défaut |
+| Contrat photo/PDF | Déposer/versionner | Si délégation | Non par défaut | Lire son contrat | Non | Non par défaut |
+| Paiement loyer | Confirmer et tracer | Si délégation financière | Non par défaut | Déclarer/consulter le sien | Non | Non par défaut |
+| Maintenance | Gérer/assigner/approuver | Selon délégation | Signaler/exécuter affecté | Signaler/consulter le sien | Mission autorisée | Support uniquement |
+| Marketplace publique | Publier biens éligibles | Si délégation | Non | Consulter public | Consulter public | Publication externe selon rôle |
+| Caméras | Selon droits SECURITY | Selon zone et droits SECURITY | Selon zone et droits SECURITY | Non par défaut | Non | Non par défaut |
+| Abonnement, parrainage, Drive | Propriétaire habilité | Non sauf délégation explicite prévue | Non | Non | Non | Gestion commerciale limitée, jamais Drive |
+| Support | Son ticket | Son ticket autorisé | Son ticket autorisé | Son ticket | Son ticket | Agent affecté et rôle support |
+
+Pendant suspension : fonctions opérationnelles bailleur/gestionnaire bloquées, renouvellement accessible ; données non supprimées ; listings publics du bailleur masqués ; QR de parrainage inactif ; locataire conserve lecture propre et nouvelle déclaration de maintenance en attente, sans attribution ni engagement de dépense. Toute action sensible est revérifiée même si le client détient un ancien cache/session. Portée détaillée des délégations à confirmer sans élargir les décisions existantes.
+
+### 34.6 Registre des recettes discriminantes N0/N1/N2
+
+| ID | Contrôle à exécuter | Preuve exigée |
+|---|---|---|
+| Q01 | Logo original et copies | Inspection directe et empreinte égale : acquis |
+| Q02 | Contrastes tokens | Calcul de 12 couples : acquis ; rendus réels à N1 |
+| Q03 | Inventaire backend | Catalogue et fonctions lus : acquis |
+| Q04 | Compatibilité auth/identités/permissions | DDL/ACL/RPC réels et tests négatifs inter-app ; à faire |
+| Q05 | Isolation de deux bailleurs, deux sites et locataires | Accès croisés refusés Android/Web/API/Storage |
+| Q06 | Suspension et QR | Rejet opérationnel serveur, accès limité locataire, listing masqué |
+| Q07 | Facturation par chambre | Quantité entière, montant exact, paiement vérifié, snapshot et idempotence |
+| Q08 | Parrainage | Trois filleuls payants distincts, une récompense, rejets doublon/auto/fraude |
+| Q09 | PWA installée et offline | Manifest/icônes, navigation offline, cache privé absent, mise à jour sans collision |
+| Q10 | Session native/Web | Révocation et expiration, récupération interne, aucune fuite de secret |
+| Q11 | JOBLY | Inventaire historique et 12 fichiers inspectés structurellement selon D04 ; archive directe toujours vide en base64 dans cette passe |
+| Q12 | SLA support | Validation propriétaire de §27.3 non reçue |
+| Q13 | Drive/SECURITY | Restauration réelle et tests équipement compatibles, gates métier distincts |
+
+Statut : inspection logo et contrôle de palette acquis ; inventaire backend actualisé acquis, compatibilité fonctionnelle non démontrée ; N0 non intégralement vert. Aucun import de code, modification métier, migration, test CI ou déploiement durant cette passe. Les réserves SLA, audit JOBLY complet et vérification des contrats d'accès réels restent ouvertes. Ne pas confondre contrôles de métadonnées et recette applicative. Les éléments déjà qualifiés ne doivent pas être rejoués sans motif de régression.
