@@ -408,6 +408,15 @@ begin
  if public.ly_arch_workspace(a,o,ad,'architecture_save',p) is not null then raise exception 'ARC entitlement bypass';end if;
  if not public.ly_arch_entitlement_set(sup,'LY-ARCOWNER',true,'Fixture approved entitlement') then raise exception 'ARC entitlement';end if;
  if public.ly_arch_entitlement_set(a,'LY-ARCOWNER',true,'Unauthorized self entitlement') then raise exception 'ARC self activation';end if;
+ -- Independent axes: exercise all eight combinations before a second site exists.
+ for x in select geo,own,assoc from (values(false),(true)) g(geo) cross join (values(false),(true)) w(own) cross join (values(false),(true)) k(assoc) loop
+  r:=public.ly_arch_workspace(a,o,ad,'architecture_save',jsonb_build_object('event_id',gen_random_uuid(),'multisite',x.geo,'multi_owner',x.own,'multi_associate',x.assoc));
+  if r->>'ok' is distinct from 'true' then raise exception 'ARC combination rejected: %, %, %',x.geo,x.own,x.assoc;end if;
+  r:=public.ly_arch_workspace(a,o,ad,'architecture_status','{}');
+  if (r#>>'{data,multisite}')::boolean is distinct from x.geo or (r#>>'{data,multi_owner}')::boolean is distinct from x.own or (r#>>'{data,multi_associate}')::boolean is distinct from x.assoc then raise exception 'ARC configuration round trip: %',r;end if;
+ end loop;
+ raise notice 'LOYABLE_ARC_EIGHT_CONFIGURATIONS_PASS';
+
  r:=public.ly_arch_workspace(a,o,ad,'architecture_save',p);
  if r->>'ok' is distinct from 'true' or public.ly_arch_workspace(a,o,ad,'architecture_save',p) is distinct from r then raise exception 'ARC configuration/replay %',r;end if;
  if public.ly_arch_workspace(a,o,ad,'architecture_site_create',jsonb_build_object('event_id',s2,'name','Second'))->>'ok' is distinct from 'true' then raise exception 'ARC site';end if;
