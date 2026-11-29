@@ -6,7 +6,7 @@ Référence normative CDC V2.1 §§6,7,9,10,11,12,24,33.4,33.5 et 33.9. Ce regis
 - R37 : [46288135958](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135958), SHA 05b5ec2, [job 141425349011](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135958/job/141425349011), SUCCESS ; COTIZ_BACKUP_GCM_MANIFEST_TAMPER_PASS et COTIZ_B1_B2_SQL_RESTORE_PASS_37_TABLES, 21 B1 + 16 B2. Pas d'objets binaires ni d'identités Auth réelles.
 - A6 : Android build et six tests instrumentés dans campagnes générales terminées, dont PDF local, pas preuve de parcours financier natif complet.
 - N0 : [46287321608](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46287321608) FAILURE, compilation du test Compose (pas de scénario métier exécuté). [46288135854](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135854) correction relancée, non terminal au contrôle.
-- W32b : [46288135967](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135967), SHA 05b5ec2, 3/3 SUCCESS, Web 32/32, contrôle négatif explicite B2_11 acquis. W33 : [46288323913](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288323913), SHA 1a27318, contrats SUCCESS, Web/Android en cours ; E13 et nouveaux champs non acquis. Les preuves précédentes ne sont pas reportées comme résultats du dernier SHA.
+- W32b : [46288135967](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135967), SHA 05b5ec2, 3/3 SUCCESS, Web 32/32, contrôle négatif explicite B2_11 acquis. W33 : [46288323913](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288323913), SHA 1a27318, 3/3 SUCCESS, Web 33/33, E13 acquis dans son périmètre. Les preuves précédentes ne sont pas reportées comme résultats du dernier SHA.
 ## Critères et écarts
 | ID | Lot / référence | État | Preuve ou reste exact |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Référence normative CDC V2.1 §§6,7,9,10,11,12,24,33.4,33.5 et 33.9. Ce regis
 | B2-10.05 | Cotisations anticipées, spéciales, exceptionnelles, solidarité, régularisation/restitution | ROUGE | machines d'état et comptes spécifiques manquants |
 | B2-10.06 | Relances échéances | ROUGE | pas de planification/notifications |
 | B2-10.07 | Paiement groupé : total/allocation atomique, reste et rejeu | VERT | W32 B2_11 |
-| B2-10.08 | Saisie groupée ergonomique Web/Android et offline FIN-05 | JAUNE | champ JSON candidat, pas parcours exhaustif ni file B2 |
+| B2-10.08 | Saisie groupée ergonomique Web/Android et offline FIN-05 | JAUNE | 0d08ca0 : champs par obligation sur Web/Android, plus de JSON utilisateur ; recette UI ciblée et file offline B2 encore absentes |
 | B2-11.01 | Déclaration cash/MM/banque sans transfert | VERT | W32 B2_02/10/11, méthode déclarée |
 | B2-11.02 | Note de preuve distincte, confirmation humaine et refus auto-confirmation | VERT | W32 B2_02 |
 | B2-11.03 | Contestation/rejet, expiration et résolution complète | JAUNE | transitions partielles, variantes et FIN-04 à rejouer |
@@ -37,36 +37,36 @@ Référence normative CDC V2.1 §§6,7,9,10,11,12,24,33.4,33.5 et 33.9. Ce regis
 | B2-15.01 | Ordre fixe intégral avant ouverture | VERT | W32 B2_01 |
 | B2-15.02 | Ordre négocié, permutation bilatérale et contrôle distinct | VERT | W32 B2_08 |
 | B2-15.03 | Remise distincte de désignation | VERT | W32 B2_04/10, preuve textuelle synthétique |
-| B2-15.04 | Preuve privée, accusé du bénéficiaire, report/remplacement/indisponibilité | JAUNE | remise attestée mais parcours incomplet |
+| B2-15.04 | Preuve privée, accusé du bénéficiaire, report/remplacement/indisponibilité | JAUNE | 0d08ca0 : accusé bénéficiaire horodaté, clôture conditionnée, E10/E16 relancés ; preuve privée, report/remplacement et indisponibilité restent ouverts |
 | B2-15.05 | Vote collectif et conditionnel, critères publiés, quorum | ROUGE | non construits, gouvernance à intégrer |
 | B2-16.01 | Figer liste/paramètres Draw et engagement | ROUGE / BLOQUÉ | revue spécialisée préalable §7.3 |
 | B2-16.02 | Générateur, reproduction, PV/certificat, contestation et anti-relance | ROUGE / BLOQUÉ | revue préalable non fournie, moteur interdit avant revue |
 | B2-16.03 | Refus d'ouverture mode non autorisé | VERT | W32 B2_04 (verrou, pas Draw) |
 | B2-20.01 | Ledger source unique et écritures confirmation/contrepassation | VERT | W32 B2_03/11 |
 | B2-20.02 | ACL append-only et restauration | VERT | R37 |
-| B2-20.03 | Plan de comptes, écritures dépenses/pénalités/avances/restitutions | ROUGE | non construits |
+| B2-20.03 | Plan de comptes, écritures dépenses/pénalités/avances/restitutions | JAUNE | 7ef0f59/cf480f1 : caisse, mouvements dépenses/pénalités/avances/régularisation/restitution et contrepassation candidats ; plan de comptes complet absent, E14/E15 à qualifier |
 | B2-20.04 | États déclaré/confirmé distincts, pas custody | VERT | W32 B2_02/10 |
 | B2-21.01 | Clôture cycle complète positive, gel et double validation | VERT | W32 B2_10 |
 | B2-21.02 | Rapport immuable, archive et accès restreint | VERT | W32 B2_10 et R37 |
 | B2-21.03 | Agrégats attendu/déclaré/confirmé/rapproché | VERT | W32 B2_10 (rapport) |
-| B2-21.04 | Caisse, responsable, inventaires, soldes par caisse, journal de périodes | ROUGE | absent |
-| B2-21.05 | Clôtures jour/semaine/mois et clôture conditionnelle | ROUGE | absentes |
+| B2-21.04 | Caisse, responsable, inventaires, soldes par caisse, journal de périodes | JAUNE | 7ef0f59/cf480f1 : caisse par responsable, inventaire, solde et périodes construits ; E14/E15 à qualifier |
+| B2-21.05 | Clôtures jour/semaine/mois et clôture conditionnelle | JAUNE | 7ef0f59/cf480f1 : jour/semaine/mois et verrou à double validation, recette jour E14 en cours ; clôture conditionnelle absente |
 | B2-21.06 | PDF clôture UI, rapports Android et litiges/votes/solidarité exhaustifs | JAUNE | partiel |
 | B2-22.01 | Dossier objectif, échéancier, règlement vérifié | VERT | W32 B2_04/07 (mécanisme documentaire partagé) |
-| B2-22.02 | Catégorie, progression calculée | JAUNE | 1a27318 E13 en cours |
+| B2-22.02 | Catégorie, progression calculée | VERT | W33 E13 : catégorie scolaire et progression 200/500 sur règlement confirmé ; variantes exhaustives restent B2-22.03 |
 | B2-22.03 | Contributeurs/bénéficiaires, accès/retrait documentaire, bilan et pièces | ROUGE | incomplet |
 | B2-23.01 | Dossier, échéancier, paiements partiels | VERT | W32 B2_07 |
 | B2-23.02 | Consentement/refus garant et garde de décision | VERT | W32 B2_07 (consentement testé) |
 | B2-23.03 | Durée/version contrat, libération garantie | JAUNE | 1a27318 candidat, pas preuve |
 | B2-23.04 | Conditions/coûts/commission, contrat complet, comité/vote, recouvrement | ROUGE | dossier incomplet ; activité financière verrouillée |
 | B2-24.01 | Confidentialité du dossier et choix d'examinateurs | JAUNE | 1a27318 impose second examinateur, rejeu nécessaire |
-| B2-24.02 | Double décision concordante, montant, remise et accusé | JAUNE | 1a27318 E13 en cours |
+| B2-24.02 | Double décision concordante, montant, remise et accusé | VERT | W33 E13 : deux décisions concordantes, montant, refus de clôture avant remise/accusé, clôture positive ; quorum complet B2-24.04 |
 | B2-24.03 | Désaccord et demande de recours | JAUNE | code candidat, résolution et scénario à compléter |
 | B2-24.04 | Catégories minimisées, quorum et décision collective du règlement, pièces | ROUGE | modèle collectif complet absent |
 | B2-X.01 | Isolation groupe / RLS et ACL tables B2 | VERT | W32 B2_05/09, R37 ; couverture exhaustive des rôles encore JAUNE |
-| B2-X.02 | Restauration SQL 21+16 tables | VERT | R37, échantillons synthétiques, SHA 05b5ec2 |
+| B2-X.02 | Restauration SQL 21+16 tables | VERT | R37 historique SHA 05b5ec2 ; R41 sur cf480f1 lancé, non terminal ; pas de preuve de restauration 41 tables à ce stade |
 | B2-X.03 | Restauration Auth et objets Storage | ROUGE | absente |
-| B2-X.04 | Qualification Android finance native réelle | ROUGE | N0 compilation test ; correction relancée |
+| B2-X.04 | Qualification Android finance native réelle | VERT | N1 : chaîne native ciblée cotisation + preuve texte UI, confirmation/rapprochement via CotizApi et assertions SQL. Parcours autres acteurs/UI non couverts B2-X.05 |
 | B2-X.05 | Parité Web/Android, navigation exhaustive, accessibilité FR/EN, offline | JAUNE | builds, navigation et tests ciblés ; pas preuve exhaustive |
 | B2-X.06 | Absence de transfert/custody/activation crédit | VERT | W32 B2_02/09/10, code candidat et refus ; aucune prétention réglementaire |
 | B2-X.07 | Intégration aux chemins actifs et environnement cible | JAUNE | overlay isolé, pas promotion, pas déploiement |
@@ -90,3 +90,8 @@ P1 construction, P2 migrations laboratoire, P3 applicatif, P4 technique, P5 mét
 Conclusion : NO-GO B2 intégral ; 0/12 verts, 11/12 partiels, 1/12 moteur non construit/bloqué. Ne pas assimiler couverture des scénarios à complétude du CDC. Aucun B3.
 
 Contrôle terminal complémentaire : [46288135967](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135967) sur 05b5ec2, 3/3 SUCCESS, Web 32/32, zéro échec (job 141425349895). Le contrôle négatif explicite d'accès étranger de B2_11 est donc acquis. Le dernier SHA 1a27318 et la relance Android native restent en cours au contrôle.
+
+## 19 — preuves terminales et nouveau candidat
+- W33 : [46288323913](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288323913), SHA 1a27318, 3/3 SUCCESS ; [job Web 141425932774](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288323913/job/141425932774) total 33, passed 33, failed [].
+- N1 : [46288135854](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135854), SHA 05b5ec2, job 141425348939 SUCCESS, 1 test Android sur émulateur API 35 et postconditions SQL ; marqueur COTIZ_B2_NATIVE_REAL_UI_DECLARATION_AND_RECONCILIATION_PASS. Ancien N0 échec clôturé dans ce périmètre. Pas d'assertion de parité exhaustive.
+- W34 [46288992425](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288992425) sur 7ef0f59, contrats SUCCESS, Web/Android en cours. W35 [46289115662](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46289115662) et R41 [46289115666](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46289115666) sur cf480f1 lancés. W36 [46289224940](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46289224940) sur 0d08ca0 lancé. Pas de vert anticipé sur ces SHA.
