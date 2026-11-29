@@ -319,11 +319,15 @@ begin
  if not exists(select 1 from jsonb_array_elements(r#>'{data,unit_photos}') x where x->>'unit_id'=unit::text) or has_table_privilege('authenticated','public.ly_property_unit_photo','SELECT') then raise exception 'photo ACL and projection';end if;
  -- Journal sharing and category/provider are explicitly within CAP-17/20.
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'unit_id',unit,'kind','expense','description','Fixture expense category','occurred_on',(now() at time zone 'Africa/Douala')::date,'amount',1200,'reference','CATEGORY-FIXTURE','category','Entretien','provider_name','Prestataire fixture');
- if public.ly_property_workspace(a,o,dev,'record_charge',inp)->>'ok' is distinct from 'true' or not exists(select 1 from public.ly_property_charge c where c.id=(inp->>'event_id')::uuid and c.category='Entretien' and c.provider_name='Prestataire fixture') then raise exception 'expense category/provider';end if;
+ r:=public.ly_property_workspace(a,o,dev,'record_charge',inp);
+ if r->>'ok' is distinct from 'true' then raise exception 'expense category/provider mutation: %',r;end if;
+ if not exists(select 1 from public.ly_property_charge c where c.id=(inp->>'event_id')::uuid and c.category='Entretien' and c.provider_name='Prestataire fixture') then raise exception 'expense category/provider persisted values';end if;
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'month',to_char(now() at time zone 'Africa/Douala','YYYY-MM'),'hours',24,'token_hash',repeat('a',64),'confirmed',true);
  if public.ly_property_bulk(a,o,dev,'create_journal_share',inp||'{"confirmed":false}') is not null or public.ly_property_bulk(a,o,dev,'create_journal_share',inp)->>'ok' is distinct from 'true' then raise exception 'journal share consent';end if;
  if public.ly_property_journal_share_read(repeat('a',64)) is null or public.ly_property_journal_share_read(repeat('b',64)) is not null then raise exception 'journal share token';end if;
- if public.ly_property_bulk(a,o,dev,'revoke_journal_share',jsonb_build_object('event_id',gen_random_uuid(),'share_id',inp->>'event_id'))->>'ok' is distinct from 'true' or public.ly_property_journal_share_read(repeat('a',64)) is not null then raise exception 'journal share revocation';end if;
+ r:=public.ly_property_bulk(a,o,dev,'revoke_journal_share',jsonb_build_object('event_id',gen_random_uuid(),'share_id',inp->>'event_id'));
+ if r->>'ok' is distinct from 'true' then raise exception 'journal share revocation mutation: %',r;end if;
+ if public.ly_property_journal_share_read(repeat('a',64)) is not null then raise exception 'journal share revocation persisted';end if;
  if has_function_privilege('authenticated','public.ly_property_journal_share_read(text)','EXECUTE') or has_table_privilege('authenticated','public.ly_property_journal_share','SELECT') then raise exception 'journal share ACL';end if;
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'remind_on','2027-10-31');
  if public.ly_property_bulk(a,o,dev,'save_renewal_reminder',inp)->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'save_renewal_reminder',inp||jsonb_build_object('event_id',gen_random_uuid(),'remind_on','2027-11-30')) is not null then raise exception 'renewal reminder dates';end if;
