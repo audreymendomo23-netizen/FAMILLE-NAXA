@@ -11,7 +11,7 @@ export const details={
  kiosko:{source:"7 famille naxa/01-cahiers-des-charges/01-kiosko-360.md",items:["Gestion des opérations de callbox","Suivi des soldes et de la caisse","Organisation des points de vente"]},
  cotiz:{source:"docs/cahiers-des-charges/COTIZ_360_V2_1.md",items:["Organisation des tontines","Suivi des cotisations","Gouvernance des groupes"]},
  campus237:{source:"7 famille naxa/Cahiers de charge/Cahier_des_charges_08_Campus237_V3.0.md",items:["Gestion des établissements scolaires","Suivi des résultats scolaires","Information des parents"]},
- jobly:{source:"jobly/README.md — positionnement catalogue, périmètre détaillé à confirmer",items:["Emploi et recrutement"]},
+ jobly:{source:"JOBLY — cadrage produit validé septembre 2026; positionnement et chiffres fournis le 29/11/2026",items:["Emploi et recrutement","Découverte des opportunités et rapprochement compétences-emplois","Accompagnement de carrière et aide à la candidature","Recherche de talents et organisation du recrutement"]},
  widemeet:{source:"docs/widemeet/DESIGN_PHOTOS_20261128.md (branche de travail) / cahier produit",items:["Réunions professionnelles","Communication des équipes","Organisation des échanges"]}
 };
 export const detailEn={
@@ -118,10 +118,10 @@ export const stories={
     "distinct": "Deux publics complémentaires : l'établissement qui organise la scolarité et les parents qui souhaitent suivre les progrès de leurs enfants."
   },
   "jobly": {
-    "headline": "Rapprochez les talents et les opportunités.",
-    "promise": "Un espace consacré à l'emploi et au recrutement.",
-    "benefit": "JOBLY s'adresse aux personnes à la recherche d'un emploi et aux employeurs qui souhaitent rencontrer des candidats. Son ambition est de faciliter cette mise en relation.",
-    "distinct": "Un positionnement consacré aux besoins des candidats et des recruteurs, distinct des outils de gestion interne des entreprises."
+    "headline": "Toute l’Afrique, un horizon professionnel.",
+    "promise": "Le Career OS panafricain qui rapproche talents, opportunités et entreprises.",
+    "benefit": "JOBLY agrège les opportunités d’emploi de toute l’Afrique afin de simplifier leur découverte. Les talents peuvent élargir leur horizon professionnel et les entreprises trouver des compétences au-delà de leur marché habituel. L’ambition est d’accompagner chacun dans ses décisions de carrière et de recrutement.",
+    "distinct": "Au-delà d’un site d’annonces, JOBLY associe la découverte des opportunités, l’intelligence de carrière et le rapprochement entre compétences et besoins des entreprises. Son approche Career OS vise à accompagner le parcours professionnel avant, pendant et après la candidature."
   },
   "widemeet": {
     "headline": "Faites avancer vos équipes, même à distance.",

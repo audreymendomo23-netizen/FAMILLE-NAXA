@@ -1,6 +1,29 @@
 import {detailEn,preparationEn} from './product-content.mjs';
 export const en = {...detailEn,...preparationEn,
 
+  "NAXA est une initiative technologique panafricaine qui développe un écosystème de solutions numériques pour accompagner les entreprises, les professionnels et les particuliers dans leur quotidien.": "NAXA is a pan-African technology initiative developing an ecosystem of digital solutions to support businesses, professionals and individuals in their daily activities.",
+  "Toute l’Afrique, un horizon professionnel.": "All of Africa, one career horizon.",
+  "Le Career OS panafricain qui rapproche talents, opportunités et entreprises.": "The pan-African Career OS connecting talent, opportunities and employers.",
+  "JOBLY agrège les opportunités d’emploi de toute l’Afrique afin de simplifier leur découverte. Les talents peuvent élargir leur horizon professionnel et les entreprises trouver des compétences au-delà de leur marché habituel. L’ambition est d’accompagner chacun dans ses décisions de carrière et de recrutement.": "JOBLY aggregates job opportunities across Africa to simplify discovery. Talent can broaden their career horizons, and employers can find skills beyond their usual market. The aim is to support better career and hiring decisions.",
+  "Au-delà d’un site d’annonces, JOBLY associe la découverte des opportunités, l’intelligence de carrière et le rapprochement entre compétences et besoins des entreprises. Son approche Career OS vise à accompagner le parcours professionnel avant, pendant et après la candidature.": "Beyond a job board, JOBLY combines opportunity discovery, career intelligence and matching skills to employer needs. Its Career OS approach aims to support the professional journey before, during and after an application.",
+  "Agrégation des opportunités d’emploi en Afrique, accompagnement des talents et recrutement intelligent.": "Job opportunity aggregation across Africa, career support and intelligent recruitment.",
+  "talents": "talent profiles",
+  "offres d’emploi": "job offers",
+  "Chiffres communiqués au 29 novembre 2026.": "Figures reported as of 29 November 2026.",
+  "Un marché de l’emploi sans frontières": "A job market without borders",
+  "Pour les talents": "For talent",
+  "Pour les entreprises": "For employers",
+  "Une ambition : transformer la recherche d’emploi en parcours de carrière. Le Career OS est conçu pour réunir recommandations selon le profil, aide à la préparation des candidatures et des entretiens, suivi des démarches et orientation professionnelle.": "An ambition: transform job searching into a career journey. Career OS is designed to bring together profile-based recommendations, application and interview preparation, application tracking and career guidance.",
+  "Une vision plus large du vivier de talents. JOBLY vise à rapprocher les besoins de recrutement des compétences, à faciliter la recherche et la présélection de candidats et à organiser le suivi des candidatures.": "A broader view of the talent pool. JOBLY aims to match hiring needs with skills, simplify candidate search and shortlisting, and organise application tracking.",
+  "Une découverte plus intelligente": "Smarter discovery",
+  "L’agrégation des offres issues de multiples sources permet de dépasser la recherche limitée à un seul site. Le projet associe cette découverte à un matching fondé sur les compétences et à un accompagnement par l’intelligence artificielle.": "Aggregating offers from multiple sources helps go beyond searching a single website. The project combines discovery with skills-based matching and AI-assisted support.",
+  "Les fonctionnalités avancées présentées correspondent à la vision du produit ; leur disponibilité dépend de la version et de l’offre.": "The advanced features described reflect the product vision; availability depends on the version and plan.",
+  "Découverte des opportunités et rapprochement compétences-emplois": "Opportunity discovery and skills-to-jobs matching",
+  "Accompagnement de carrière et aide à la candidature": "Career guidance and application support",
+  "Recherche de talents et organisation du recrutement": "Talent search and recruitment organisation"
+,
+
+
   "Votre pharmacie, et la santé à portée de main.": "Your pharmacy, and healthcare within reach.",
   "Connecter la gestion des officines aux besoins des patients.": "Connect pharmacy operations with patient needs.",
   "Pour le pharmacien, l'objectif est de mieux organiser les stocks, la caisse et les équipes. Pour le particulier, NAXA facilite la recherche de médicaments et la réservation auprès des pharmacies participantes.": "For pharmacists, the aim is to organise inventory, sales and teams. For individuals, NAXA helps find and reserve medicines through participating pharmacies.",
