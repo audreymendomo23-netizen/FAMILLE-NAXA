@@ -15,6 +15,11 @@ for i in $(seq 1 25); do if grep -q COTIZ_NATIVE_LOCAL_PROXY_READY "$RUNNER_TEMP
 grep -q COTIZ_NATIVE_LOCAL_PROXY_READY "$RUNNER_TEMP/cotiz-native-proxy.log"
 adb reverse tcp:4443 tcp:4443
 gradle -p "$LAB" --no-daemon -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.B1NativeLiveTest :cotiz:connectedDebugAndroidTest
+# The UI clears the session immediately; allow the asynchronous revocation request to finish.
+for i in $(seq 1 15); do
+  if [ "$(psql "$DB_URL" -XAt -c "select count(*) from public.cz_b1_devices d join public.cz_b1_profiles p on p.id=d.member_id where p.phone='+237000000201' and d.revoked_at is null")" = 0 ]; then break; fi
+  sleep 1
+done
 psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
 do $$ declare u uuid; begin
  select id into u from public.cz_b1_profiles where phone='+237000000201' and name='Fixture Native Updated' and not verified;

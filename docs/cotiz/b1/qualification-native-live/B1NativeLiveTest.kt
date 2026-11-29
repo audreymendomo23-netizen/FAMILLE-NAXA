@@ -5,9 +5,9 @@ import org.junit.Rule
 import org.junit.Test
 class B1NativeLiveTest {
  @get:Rule val compose=createAndroidComposeRule<MainActivity>()
- private fun visible(text:String){compose.waitUntil(35000){compose.onAllNodesWithText(text,substring=false).fetchSemanticsNodes().isNotEmpty()}}
+ private fun visible(text:String){try{compose.waitUntil(35000){compose.onAllNodesWithText(text,substring=false).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("Expected UI state: "+text,e)}}
  private fun click(text:String){compose.onNodeWithText(text,substring=false).performScrollTo().performClick()}
- private fun enabled(text:String){compose.waitUntil(35000){compose.onAllNodes(hasText(text,substring=false) and isEnabled()).fetchSemanticsNodes().isNotEmpty()}}
+ private fun enabled(text:String){try{compose.waitUntil(35000){compose.onAllNodes(hasText(text,substring=false) and isEnabled()).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("Expected enabled action: "+text,e)}}
  private fun input(index:Int,value:String){val n=compose.onAllNodes(hasSetTextAction())[index];n.performScrollTo().performTextClearance();n.performTextInput(value)}
  @Test fun registerProfileKycDraftAndReloginWithRealAuth(){
   visible("Connexion");click("Créer un compte");visible("Inscription gratuite")

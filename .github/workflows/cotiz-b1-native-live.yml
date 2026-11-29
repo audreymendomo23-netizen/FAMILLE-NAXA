@@ -87,7 +87,7 @@ jobs:
           supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
           supabase status -o env > "$RUNNER_TEMP/cotiz-local.env"
           chmod 600 "$RUNNER_TEMP/cotiz-local.env"
-      - name: Installer les quatre migrations dans le laboratoire
+      - name: Installer les cinq migrations candidates dans le laboratoire
         run: |
           set -euo pipefail
           set -a
@@ -95,7 +95,7 @@ jobs:
           set +a
           case "$DB_URL" in postgresql://*127.0.0.1:*|postgresql://*localhost:*) ;; *) exit 1;; esac
           cd "$RUNNER_TEMP/cotiz-lab"
-          for migration in schema.sql schema-extension.sql private-storage.sql capacity-and-suspended-history.sql; do
+          for migration in schema.sql schema-extension.sql private-storage.sql capacity-and-suspended-history.sql invitation-links.sql; do
             psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "docs/cotiz/b1/$migration"
           done
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
