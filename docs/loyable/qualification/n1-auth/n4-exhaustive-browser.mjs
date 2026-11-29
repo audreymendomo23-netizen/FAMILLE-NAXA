@@ -96,12 +96,12 @@ export async function qualifyN4Remaining({p,tenantP,browser,bulk,w,advanced,prop
  await button(advanced,"Actualiser les opérations").click();await button(advanced,"Relances des impayés").click();
  const before=(await ok("bulk_list",{}));const stale=before.reminders.find(x=>x.due_id===arrear&&x.state==="approved");assert.ok(stale);
  assert.notEqual((await bulk(p,"prepare_reminder_share",{reminder_id:stale.id})).status,200,"changed balance must invalidate old approved message");
- const freshDue=before.dues.find(x=>x.due_on==="2027-01-31"&&x.balance>0);assert.ok(freshDue);
- const freshId=crypto.randomUUID();await ok("draft_reminder",{event_id:freshId,due_id:freshDue.id,level:1,tone:"courteous",message_locale:"fr"});
+ const freshDue=before.dues.find(x=>x.id===arrear&&x.balance>0);assert.ok(freshDue);
+ const freshId=crypto.randomUUID();await ok("draft_reminder",{event_id:freshId,due_id:freshDue.id,level:2,tone:"courteous",message_locale:"fr"});
  await ok("decide_reminder",event({reminder_id:freshId,decision:"approved"}));
  const rem=(await ok("bulk_list",{})).reminders.find(x=>x.id===freshId);assert.ok(rem);
  await button(advanced,"Actualiser les opérations").click();
- const freshArticle=advanced.locator("article").filter({hasText:"2027-01-31"}).filter({hasText:"Approuvée"});
+ const freshArticle=advanced.locator("article").filter({hasText:/Niveau de relance 2 — 60000 FCFA — Approuvée/});
  await button(freshArticle,"Préparer le partage externe").click();
  const wa=advanced.getByRole("link",{name:"Ouvrir la conversation WhatsApp"});await wa.waitFor();
  const link=new URL(await wa.getAttribute("href"));assert.equal(link.hostname,"wa.me");assert.equal(link.pathname,"/237699000001");assert.ok(!link.searchParams.get("text").includes("L’équipe NAXA"));
