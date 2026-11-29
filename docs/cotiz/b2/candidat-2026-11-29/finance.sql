@@ -8,13 +8,18 @@ create table public.cz_b2_ledger(id uuid primary key default gen_random_uuid(),c
 create table public.cz_b2_reconciliation(id uuid primary key default gen_random_uuid(),declaration_id uuid not null unique references public.cz_b2_declarations(id),observed_xaf bigint not null check(observed_xaf>=0),state text not null check(state in ('matched','difference')),actor uuid not null references public.cz_b1_profiles(id),proof_note text not null,created_at timestamptz not null default now());
 create table public.cz_b2_turns(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),position int not null check(position>0),member_id uuid not null references public.cz_b1_profiles(id),part_no int not null check(part_no>0),state text not null default 'designated' check(state in ('designated','remitted')),remittance_note text,remittance_by uuid references public.cz_b1_profiles(id),remitted_at timestamptz,unique(cycle_id,position),unique(cycle_id,member_id,part_no));
 create table public.cz_b2_cases(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),owner uuid not null references public.cz_b1_profiles(id),reviewer uuid references public.cz_b1_profiles(id),kind text not null check(kind in ('goal','loan','solidarity')),label text not null check(length(label) between 1 and 120),amount_xaf bigint not null check(amount_xaf between 1 and 1000000000),due date not null,state text not null default 'draft' check(state in ('draft','submitted','recorded','refused','closed')),review_note text,created_at timestamptz not null default now(),check(owner<>reviewer));
+create table public.cz_b2_case_schedule(id uuid primary key default gen_random_uuid(),case_id uuid not null references public.cz_b2_cases(id),due date not null,amount_xaf bigint not null check(amount_xaf between 1 and 1000000000),unique(case_id,due));
+create table public.cz_b2_case_events(id uuid primary key default gen_random_uuid(),schedule_id uuid not null references public.cz_b2_case_schedule(id),actor uuid not null references public.cz_b1_profiles(id),amount_xaf bigint not null check(amount_xaf between 1 and 1000000000),state text not null default 'declared' check(state in ('declared','confirmed','rejected')),verifier uuid references public.cz_b1_profiles(id),created_at timestamptz not null default now(),verified_at timestamptz,check(actor<>verifier));
+create table public.cz_b2_guarantors(id uuid primary key default gen_random_uuid(),case_id uuid not null references public.cz_b2_cases(id),member_id uuid not null references public.cz_b1_profiles(id),state text not null default 'pending' check(state in ('pending','consented','refused','withdrawn')),decided_at timestamptz,unique(case_id,member_id));
+create table public.cz_b2_discrepancy_events(id uuid primary key default gen_random_uuid(),reconciliation_id uuid not null references public.cz_b2_reconciliation(id),actor uuid not null references public.cz_b1_profiles(id),kind text not null check(kind in ('plan','resolved')),note text not null check(length(note) between 3 and 250),observed_xaf bigint check(observed_xaf>=0),due date,created_at timestamptz not null default now());
+create unique index cz_b2_one_discrepancy_resolution on public.cz_b2_discrepancy_events(reconciliation_id) where kind='resolved';
 do $acl$ declare t text; begin
- foreach t in array array['cycles','parts','obligations','declarations','ledger','reconciliation','turns','cases'] loop
+ foreach t in array array['cycles','parts','obligations','declarations','ledger','reconciliation','turns','cases','case_schedule','case_events','guarantors','discrepancy_events'] loop
  execute format('alter table public.%I enable row level security','cz_b2_'||t);
  execute format('revoke all on public.%I from public,anon,authenticated','cz_b2_'||t);
  execute format('grant select,insert,update on public.%I to service_role','cz_b2_'||t);
  end loop;
- revoke update,delete,truncate on public.cz_b2_ledger from service_role;
+ revoke update,delete,truncate on public.cz_b2_ledger,public.cz_b2_discrepancy_events from service_role;
 end $acl$;
 create index cz_b2_obligation_member on public.cz_b2_obligations(cycle_id,member_id);
 create index cz_b2_declaration_obligation on public.cz_b2_declarations(obligation_id);
@@ -39,6 +44,10 @@ begin
  'reconciliation',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_reconciliation x join public.cz_b2_declarations y on y.id=x.declaration_id join public.cz_b2_obligations b on b.id=y.obligation_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer)),'[]'),
  'turns',coalesce((select jsonb_agg(to_jsonb(x)-'remittance_note' order by x.position) from public.cz_b2_turns x join public.cz_b2_cycles z on z.id=x.cycle_id where z.group_id=gid),'[]'),
  'cases',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_cases x join public.cz_b2_cycles z on z.id=x.cycle_id where z.group_id=gid and (x.owner=p_actor or x.reviewer=p_actor)),'[]'),
+ 'case_schedule',coalesce((select jsonb_agg(to_jsonb(x)||jsonb_build_object('confirmed_xaf',coalesce((select sum(e.amount_xaf) from public.cz_b2_case_events e where e.schedule_id=x.id and e.state='confirmed'),0))) from public.cz_b2_case_schedule x join public.cz_b2_cases k1 on k1.id=x.case_id join public.cz_b2_cycles z on z.id=k1.cycle_id where z.group_id=gid and (k1.owner=p_actor or k1.reviewer=p_actor)),'[]'),
+ 'case_events',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_case_events x join public.cz_b2_case_schedule q on q.id=x.schedule_id join public.cz_b2_cases k1 on k1.id=q.case_id join public.cz_b2_cycles z on z.id=k1.cycle_id where z.group_id=gid and (k1.owner=p_actor or k1.reviewer=p_actor)),'[]'),
+ 'guarantors',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_guarantors x join public.cz_b2_cases k1 on k1.id=x.case_id join public.cz_b2_cycles z on z.id=k1.cycle_id where z.group_id=gid and (k1.owner=p_actor or k1.reviewer=p_actor or x.member_id=p_actor)),'[]'),
+ 'discrepancy_events',coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at) from public.cz_b2_discrepancy_events x join public.cz_b2_reconciliation r on r.id=x.reconciliation_id join public.cz_b2_declarations y on y.id=r.declaration_id join public.cz_b2_obligations b on b.id=y.obligation_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer)),'[]'),
  'manager',manager,'controller',reviewer,'custody',false);
  end if;
  if p_action='b2_receipt' then
@@ -112,14 +121,57 @@ begin
  elsif p_action in ('b2_case_submit','b2_case_review','b2_case_close') then
  select * into k from public.cz_b2_cases where id=(p_payload->>'id')::uuid and cycle_id=cid for update;
  if not found then raise exception 'forbidden';end if;tid=k.id;
- if p_action='b2_case_submit' and k.owner=p_actor and k.state='draft' and k.reviewer is not null then update public.cz_b2_cases set state='submitted' where id=tid;
- elsif p_action='b2_case_review' and k.reviewer=p_actor and k.state='submitted' and p_payload->>'state' in ('recorded','refused') then update public.cz_b2_cases set state=p_payload->>'state',review_note='Documentary review only' where id=tid;
- elsif p_action='b2_case_close' and k.owner=p_actor and k.state in ('recorded','refused') then update public.cz_b2_cases set state='closed' where id=tid;
+ if p_action='b2_case_submit' and k.owner=p_actor and k.state='draft' and k.reviewer is not null and not exists(select 1 from public.cz_b2_guarantors q where q.case_id=k.id and q.state<>'consented') then update public.cz_b2_cases set state='submitted' where id=tid;
+ elsif p_action='b2_case_review' and k.reviewer=p_actor and k.state='submitted' and p_payload->>'state' in ('recorded','refused') and (p_payload->>'state'='refused' or not exists(select 1 from public.cz_b2_guarantors q where q.case_id=k.id and q.state<>'consented')) then update public.cz_b2_cases set state=p_payload->>'state',review_note='Documentary review only' where id=tid;
+ elsif p_action='b2_case_close' and k.owner=p_actor and k.state in ('recorded','refused') and (k.state='refused' or not exists(select 1 from public.cz_b2_case_schedule q where q.case_id=k.id and q.amount_xaf<>coalesce((select sum(e.amount_xaf) from public.cz_b2_case_events e where e.schedule_id=q.id and e.state='confirmed'),0))) then update public.cz_b2_cases set state='closed' where id=tid;
  else raise exception 'forbidden';end if;
+ elsif p_action in ('b2_discrepancy_plan','b2_discrepancy_resolve') then
+ if c.state<>'open' or not (manager or reviewer) then raise exception 'forbidden';end if;
+ select y.* into d from public.cz_b2_reconciliation r join public.cz_b2_declarations y on y.id=r.declaration_id join public.cz_b2_obligations b on b.id=y.obligation_id where r.id=(p_payload->>'id')::uuid and r.state='difference' and b.cycle_id=cid;
+ if not found or d.state<>'confirmed' or d.actor=p_actor then raise exception 'forbidden';end if;
+ target=(p_payload->>'id')::uuid;why=trim(coalesce(p_payload->>'reason',''));
+ if exists(select 1 from public.cz_b2_discrepancy_events x where x.reconciliation_id=target and x.kind='resolved') then raise exception 'conflict';end if;
+ if p_action='b2_discrepancy_plan' then
+ if (p_payload->>'due')::date<current_date then raise exception 'forbidden';end if;
+ insert into public.cz_b2_discrepancy_events(reconciliation_id,actor,kind,note,due) values(target,p_actor,'plan',why,(p_payload->>'due')::date) returning id into tid;
+ else
+ if not reviewer or d.verifier=p_actor or not exists(select 1 from public.cz_b2_discrepancy_events x where x.reconciliation_id=target and x.kind='plan' and x.actor<>p_actor) then raise exception 'forbidden';end if;
+ obs=(p_payload->>'observed_xaf')::bigint;if obs is distinct from d.amount_xaf then raise exception 'difference remains';end if;
+ insert into public.cz_b2_discrepancy_events(reconciliation_id,actor,kind,note,observed_xaf) values(target,p_actor,'resolved',why,obs) returning id into tid;
+ end if;
+ elsif p_action in ('b2_schedule_add','b2_guarantor_offer','b2_guarantor_decide','b2_schedule_declare','b2_schedule_review') then
+ if c.state<>'open' then raise exception 'forbidden';end if;
+ if p_action in ('b2_schedule_add','b2_guarantor_offer') then
+ select * into k from public.cz_b2_cases where id=(p_payload->>'id')::uuid and cycle_id=cid;
+ if not found or k.owner<>p_actor or k.state<>'draft' or k.kind not in ('goal','loan') then raise exception 'forbidden';end if;
+ if p_action='b2_schedule_add' then
+ amount=(p_payload->>'amount_xaf')::bigint;
+ if amount is null or amount<=0 or amount>k.amount_xaf-coalesce((select sum(q.amount_xaf) from public.cz_b2_case_schedule q where q.case_id=k.id),0) or (p_payload->>'due')::date>k.due then raise exception 'invalid amount';end if;
+ insert into public.cz_b2_case_schedule(case_id,due,amount_xaf) values(k.id,(p_payload->>'due')::date,amount) returning id into tid;
+ else
+ target=(p_payload->>'member_id')::uuid;
+ if k.kind<>'loan' or target=p_actor or target=k.reviewer or not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=target and m.active and pp.verified and pp.phone_verified) then raise exception 'forbidden';end if;
+ insert into public.cz_b2_guarantors(case_id,member_id) values(k.id,target) returning id into tid;
+ end if;
+ elsif p_action='b2_guarantor_decide' then
+ select k1.* into k from public.cz_b2_guarantors x join public.cz_b2_cases k1 on k1.id=x.case_id where x.id=(p_payload->>'id')::uuid and x.member_id=p_actor and k1.cycle_id=cid;
+ if not found or k.state not in ('draft','submitted') then raise exception 'forbidden';end if;
+ update public.cz_b2_guarantors set state=p_payload->>'state',decided_at=now() where id=(p_payload->>'id')::uuid and ((state='pending' and p_payload->>'state' in ('consented','refused')) or (state='consented' and p_payload->>'state'='withdrawn')) returning id into tid;
+ elsif p_action='b2_schedule_declare' then
+ select k1.* into k from public.cz_b2_case_schedule q join public.cz_b2_cases k1 on k1.id=q.case_id where q.id=(p_payload->>'id')::uuid and k1.cycle_id=cid;
+ if not found or k.owner<>p_actor or k.state<>'recorded' then raise exception 'forbidden';end if;
+ target=(p_payload->>'id')::uuid;amount=(p_payload->>'amount_xaf')::bigint;
+ if amount is null or amount<=0 or amount>(select q.amount_xaf from public.cz_b2_case_schedule q where q.id=target)-coalesce((select sum(e.amount_xaf) from public.cz_b2_case_events e where e.schedule_id=target and e.state in ('declared','confirmed')),0) then raise exception 'invalid amount';end if;
+ insert into public.cz_b2_case_events(schedule_id,actor,amount_xaf) values(target,p_actor,amount) returning id into tid;
+ else
+ select k1.* into k from public.cz_b2_case_events e join public.cz_b2_case_schedule q on q.id=e.schedule_id join public.cz_b2_cases k1 on k1.id=q.case_id where e.id=(p_payload->>'id')::uuid and k1.cycle_id=cid;
+ if not found or k.reviewer is distinct from p_actor or k.state<>'recorded' or p_payload->>'state' not in ('confirmed','rejected') then raise exception 'forbidden';end if;
+ update public.cz_b2_case_events set state=p_payload->>'state',verifier=p_actor,verified_at=now() where id=(p_payload->>'id')::uuid and state='declared' and actor<>p_actor returning id into tid;
+ end if;
  elsif p_action='b2_cycle_close' then
  if not reviewer or manager or c.state<>'open' then raise exception 'forbidden';end if;
  if exists(select 1 from public.cz_b2_obligations b where b.cycle_id=cid and b.amount_xaf<>coalesce((select sum(x.amount_xaf) from public.cz_b2_declarations x where x.obligation_id=b.id and x.state='confirmed'),0))
- or exists(select 1 from public.cz_b2_declarations x join public.cz_b2_obligations b on b.id=x.obligation_id where b.cycle_id=cid and (x.state in ('declared','justified','contested') or (x.state='confirmed' and not exists(select 1 from public.cz_b2_reconciliation r where r.declaration_id=x.id and r.state='matched'))))
+ or exists(select 1 from public.cz_b2_declarations x join public.cz_b2_obligations b on b.id=x.obligation_id where b.cycle_id=cid and (x.state in ('declared','justified','contested') or (x.state='confirmed' and not exists(select 1 from public.cz_b2_reconciliation r where r.declaration_id=x.id and (r.state='matched' or exists(select 1 from public.cz_b2_discrepancy_events e where e.reconciliation_id=r.id and e.kind='resolved'))))))
  or (select count(*) from public.cz_b2_turns where cycle_id=cid and state='remitted')<>(select count(*) from public.cz_b2_obligations where cycle_id=cid)
  or exists(select 1 from public.cz_b2_cases where cycle_id=cid and state<>'closed') then raise exception 'closure incomplete';end if;
  update public.cz_b2_cycles set state='closed',closed_at=now() where id=cid;tid=cid;

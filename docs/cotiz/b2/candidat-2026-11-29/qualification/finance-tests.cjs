@@ -43,7 +43,28 @@
  await check('B2_05_BROWSER_FINANCE_AND_DIRECT_ACCESS_DENIAL',async()=>{
  // Reload authoritative group membership before selecting the newly created fixture.
  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor();await page.locator('input[name=phone]').first().fill(phone);await page.locator('input[name=password]').fill(fixturePassword);await page.getByRole('button',{name:'Continuer',exact:true}).click();await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).waitFor();
- await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();await page.getByRole('heading',{name:'Cotisations et cycles',exact:true}).waitFor();await page.getByLabel('Tontine',{exact:true}).selectOption({label:'B2 Fixture'});await page.getByText('Fixture B2 cycle',{exact:false}).first().waitFor();
+ await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();await page.getByRole('heading',{name:'Cotisations et cycles',exact:true}).waitFor();await page.getByTestId('cotiz-finance-group').selectOption({label:'B2 Fixture'});await page.getByText('Fixture B2 cycle',{exact:false}).first().waitFor();
  const r=await fetch(apiUrl+'/rest/v1/cz_b2_declarations?select=*',{headers:{apikey:process.env.ANON_KEY,Authorization:'Bearer '+b2member}});assert(!r.ok);
- const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,8);
+ const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,12);
+ });
+ await check('B2_06_DISCREPANCY_PLAN_AND_RESOLUTION',async()=>{
+ const d=await ok('b2_declare',{...bp(),obligation_id:b2ob,amount_xaf:500,method:'cash',reference:'FIXTURE-DIFF-001'},b2member);await ok('b2_proof',{...bp(),id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...bp(),id:d.id,reason:'fixture'},uiToken);
+ await ok('b2_reconcile',{...bp(),id:d.id,reason:'fixture mismatch',observed_xaf:450},b2controller);
+ const snap=await ok('b2_snapshot',{group_id:b2group},uiToken),r=snap.reconciliation.find(x=>x.declaration_id===d.id);assert.equal(r.state,'difference');
+ const q={...bp(),id:r.id,reason:'fixture plan',due:'2027-03-01'};await ok('b2_discrepancy_plan',q,uiToken);
+ assert.notEqual((await gateway('b2_discrepancy_resolve',{...bp(),id:r.id,reason:'fixture',observed_xaf:450},b2controller)).status,200);
+ await ok('b2_discrepancy_resolve',{...bp(),id:r.id,reason:'fixture corrected external statement',observed_xaf:500},b2controller);
+ const after=await ok('b2_snapshot',{group_id:b2group},uiToken);assert.equal(after.reconciliation.find(x=>x.id===r.id).state,'difference');assert.equal(after.discrepancy_events.filter(x=>x.reconciliation_id===r.id).length,2);
+ });
+ await check('B2_07_DOCUMENTARY_SCHEDULE_AND_GUARANTOR_CONSENT',async()=>{
+ const c=await ok('b2_case_create',{...bp(),kind:'loan',label:'Fixture loan',amount_xaf:600,due:'2027-03-01',reviewer:b2controllerId},b2member);
+ const q=await ok('b2_schedule_add',{...bp(),id:c.id,amount_xaf:600,due:'2027-02-01'},b2member);
+ const g=await ok('b2_guarantor_offer',{...bp(),id:c.id,member_id:ownerId},b2member);
+ assert.notEqual((await gateway('b2_case_submit',{...bp(),id:c.id},b2member)).status,200);
+ assert.notEqual((await gateway('b2_guarantor_decide',{...bp(),id:g.id,state:'consented'},b2controller)).status,200);
+ await ok('b2_guarantor_decide',{...bp(),id:g.id,state:'consented'},uiToken);await ok('b2_case_submit',{...bp(),id:c.id},b2member);await ok('b2_case_review',{...bp(),id:c.id,state:'recorded'},b2controller);
+ const e=await ok('b2_schedule_declare',{...bp(),id:q.id,amount_xaf:300},b2member);await ok('b2_schedule_review',{...bp(),id:e.id,state:'confirmed'},b2controller);
+ assert.notEqual((await gateway('b2_case_close',{...bp(),id:c.id},b2member)).status,200);
+ const f=await ok('b2_schedule_declare',{...bp(),id:q.id,amount_xaf:300},b2member);await ok('b2_schedule_review',{...bp(),id:f.id,state:'confirmed'},b2controller);await ok('b2_case_close',{...bp(),id:c.id},b2member);
+ const snap=await ok('b2_snapshot',{group_id:b2group},b2member);assert.equal(Number(snap.case_schedule.find(x=>x.id===q.id).confirmed_xaf),600);assert.equal(snap.cases.find(x=>x.id===c.id).state,'closed');
  });

@@ -5,7 +5,7 @@ def patch(path,old,new):
  p=root/path;s=p.read_text();assert s.count(old)==1,(path,old,s.count(old));p.write_text(s.replace(old,new))
 gw='docs/cotiz/b1/gateway/index.ts'
 patch(gw," if(action.startsWith('invite_link_')){", """ if(action.startsWith('b2_')){
- const fields:Record<string,string[]>={b2_snapshot:[],b2_receipt:['id'],b2_cycle_create:['label','mode','amount_xaf','due'],b2_parts_set:['member_id','parts'],b2_cycle_open:[],b2_declare:['obligation_id','amount_xaf','method','reference'],b2_proof:['id','reason'],b2_confirm:['id','reason'],b2_contest:['id','reason'],b2_reject:['id','reason'],b2_reverse:['id','reason'],b2_reconcile:['id','observed_xaf','reason'],b2_turn_designate:['member_id','position','part_no'],b2_turn_remit:['id','reason'],b2_case_create:['kind','label','amount_xaf','due','reviewer'],b2_case_submit:['id'],b2_case_review:['id','state'],b2_case_close:['id'],b2_cycle_close:[]};
+ const fields:Record<string,string[]>={b2_discrepancy_plan:["id","reason","due"],b2_discrepancy_resolve:["id","reason","observed_xaf"],b2_schedule_add:["id","due","amount_xaf"],b2_guarantor_offer:["id","member_id"],b2_guarantor_decide:["id","state"],b2_schedule_declare:["id","amount_xaf"],b2_schedule_review:["id","state"],b2_snapshot:[],b2_receipt:['id'],b2_cycle_create:['label','mode','amount_xaf','due'],b2_parts_set:['member_id','parts'],b2_cycle_open:[],b2_declare:['obligation_id','amount_xaf','method','reference'],b2_proof:['id','reason'],b2_confirm:['id','reason'],b2_contest:['id','reason'],b2_reject:['id','reason'],b2_reverse:['id','reason'],b2_reconcile:['id','observed_xaf','reason'],b2_turn_designate:['member_id','position','part_no'],b2_turn_remit:['id','reason'],b2_case_create:['kind','label','amount_xaf','due','reviewer'],b2_case_submit:['id'],b2_case_review:['id','state'],b2_case_close:['id'],b2_cycle_close:[]};
  if(!Object.hasOwn(fields,action))return reply({error:'invalid_request'},400);
  const clean:Record<string,unknown>={group_id:payload.group_id};
  if(!['b2_snapshot','b2_receipt','b2_cycle_create'].includes(action))clean.cycle_id=payload.cycle_id;
@@ -31,4 +31,4 @@ patch(a,' when(page){',' when(page){\n "Finance"->FinanceWorkspace(me?.optJSONAr
 p=root/'qualification/local-live.cjs';s=p.read_text();tail="\n }catch(e){console.error(String(e));process.exitCode=1}finally"
 assert s.count(tail)==1 and 'result.length!==20' in s
 extra=Path(__file__).with_name('finance-tests.cjs').read_text()
-p.write_text(s.replace(tail,'\n'+extra+tail).replace('result.length!==20','result.length!==25'))
+p.write_text(s.replace(tail,'\n'+extra+tail).replace('result.length!==20','result.length!==27'))
