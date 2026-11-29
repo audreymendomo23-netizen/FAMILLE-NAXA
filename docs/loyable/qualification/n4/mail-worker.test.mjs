@@ -13,7 +13,7 @@ function fixture({job=due,dispatch=job,sendResult={outcome:"accepted",providerId
 }
 test("official email includes warning, safe civil name and logo, no fake PDF",()=>{
  const mail=composeLoyableMail(due,{logoPng});
- assert.equal(mail.from,"contact@naxa.cm");assert.match(mail.text,/Merci de ne pas répondre/);assert.match(mail.html,/Locataire &lt;test&gt;/);assert.match(mail.html,/cid:naxa-official-logo/);assert.equal(mail.attachments.length,1);
+ assert.equal(mail.from,"contact@naxa.cm");assert.ok(mail.text.includes("https://loyable.naxa.cm/?due="+id));assert.ok(mail.html.includes("https://loyable.naxa.cm/?due="+id));assert.match(mail.text,/Merci de ne pas répondre/);assert.match(mail.html,/Locataire &lt;test&gt;/);assert.match(mail.html,/cid:naxa-official-logo/);assert.equal(mail.attachments.length,1);
  assert.throws(()=>composeLoyableMail(receipt,{logoPng}),/ARCHIVED_PDF_REQUIRED/);
  for(const locale of ["fr","en","ff-CM"]){const m=composeLoyableMail({...receipt,locale},{logoPng,receiptPdf:pdf.bytes,receiptFilename:pdf.filename});assert.equal(m.attachments[1].filename,pdf.filename);assert.equal(m.attachments[1].contentType,"application/pdf");assert.match(m.text,/L’équipe NAXA/)}
 });
