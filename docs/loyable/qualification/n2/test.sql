@@ -15,6 +15,12 @@ begin
  if public.ly_bill_quote(b.actor,b.org,'annual','mtn_momo',gen_random_uuid()) is not null then raise exception 'annual unapproved';end if;
  if not public.ly_bill_observe_quantity(b.org,b.actor,3,0) or public.ly_bill_observe_quantity(b.org,b.actor,4,0) then raise exception 'quantity revision';end if;
  if public.ly_bill_prepare_reminders()<>1 or public.ly_bill_prepare_reminders()<>0 then raise exception 'reminder dedup';end if;
+ if jsonb_array_length(public.ly_bill_reminder_inbox(b.actor,a.org))<>0 then raise exception 'foreign inbox';end if;
+ if jsonb_array_length(public.ly_bill_reminder_inbox(a.actor,a.org))<>1 then raise exception 'inbox';end if;
+ if (select state from public.ly_bill_reminder where org_id=a.org)<>'sent' then raise exception 'inbox sent';end if;
+ if public.ly_bill_reminder_read(b.actor,a.org,(select valid_until from public.ly_bill_subscription where org_id=a.org)) then raise exception 'foreign read';end if;
+ if not public.ly_bill_reminder_read(a.actor,a.org,(select valid_until from public.ly_bill_subscription where org_id=a.org)) then raise exception 'read';end if;
+ if (select state from public.ly_bill_reminder where org_id=a.org)<>'read' then raise exception 'read state';end if;
  code=public.ly_bill_referral_get(a.actor,a.org);
  if code is null or public.ly_bill_attach(a.actor,a.org,code) then raise exception 'self referral';end if;
  insert into public.ly_bill_listing values(listing,b.org,true,'published',now()+interval '1 year'),(bad_listing,b.org,true,'occupied',null),(other_listing,b.org,false,'published',null);
@@ -36,6 +42,10 @@ begin
  update public.ly_bill_subscription set valid_until=now() where org_id=a.org;
  select * into r from f where idx=5;
  if public.ly_bill_attach(r.actor,r.org,code) or public.ly_bill_referral_get(a.actor,a.org) is not null then raise exception 'suspended QR';end if;
+ select first_intent into intent from public.ly_bill_referral where child_org=b.org;
+ if not public.ly_bill_record_refund(intent,'refund-fixture-2','REFUND002',3000) or not public.ly_bill_record_refund(intent,'refund-fixture-2','REFUND002',3000) then raise exception 'refund record replay';end if;
+ if (select count(*) from public.ly_bill_reward_adjustment where parent_org=a.org)<>1 or (select state from public.ly_bill_reward where parent_org=a.org and wave=1)<>'review' or not exists(select 1 from public.ly_bill_referral where child_org=b.org and invalidated_at is not null) then raise exception 'compensation ledger';end if;
+ if has_function_privilege('authenticated','public.ly_bill_record_refund(uuid,text,text,bigint)','EXECUTE') then raise exception 'refund ACL';end if;
  if has_table_privilege('authenticated','public.ly_bill_payment','SELECT') or has_function_privilege('authenticated','public.ly_bill_confirm(uuid,text,text,text,bigint)','EXECUTE') or has_function_privilege('anon','public.ly_bill_confirm(uuid,text,text,text,bigint)','EXECUTE') then raise exception 'ACL';end if;
 end$$;
 

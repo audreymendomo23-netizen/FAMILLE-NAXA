@@ -7,7 +7,7 @@ create table public.ly_bill_payment(event_id text primary key,intent_id uuid not
 create table public.ly_bill_period(intent_id uuid primary key references public.ly_bill_intent(id),org_id uuid not null references public.ly_bill_subscription(org_id),starts_at timestamptz not null,ends_at timestamptz not null,rooms integer not null,amount bigint not null,check(ends_at>starts_at));
 create table public.ly_bill_reminder(org_id uuid not null references public.ly_bill_subscription(org_id),deadline timestamptz not null,rooms integer not null,amount bigint not null,created_at timestamptz not null default now(),state text not null default 'prepared' check(state in ('prepared','sent','read','cancelled')),primary key(org_id,deadline));
 create table public.ly_bill_referral_code(org_id uuid primary key references public.ly_bill_subscription(org_id),code text not null unique check(code ~ '^LYR-[A-F0-9]{24}$'),revoked boolean not null default false);
-create table public.ly_bill_referral(child_org uuid primary key references public.ly_bill_subscription(org_id),parent_org uuid not null references public.ly_bill_referral_code(org_id),attached_at timestamptz not null default now(),qualified_at timestamptz,first_intent uuid unique references public.ly_bill_intent(id),check(child_org<>parent_org));
+create table public.ly_bill_referral(child_org uuid primary key references public.ly_bill_subscription(org_id),parent_org uuid not null references public.ly_bill_referral_code(org_id),attached_at timestamptz not null default now(),qualified_at timestamptz,review_reason text check(review_reason in ('duplicate_name','duplicate_payer')),invalidated_at timestamptz,first_intent uuid unique references public.ly_bill_intent(id),check(child_org<>parent_org));
 create table public.ly_bill_reward(parent_org uuid not null references public.ly_bill_referral_code(org_id),wave integer not null check(wave>0),child_orgs uuid[] not null,earned_at timestamptz not null default now(),applied_at timestamptz,state text not null default 'earned' check(state in ('earned','applied','review')),primary key(parent_org,wave),check(cardinality(child_orgs)=3));
 create table public.ly_bill_listing(id uuid primary key,org_id uuid not null references public.ly_bill_subscription(org_id),partner boolean not null default true,publication_state text not null check(publication_state in ('draft','published','withdrawn','occupied','rejected')),expires_at timestamptz);
 do $$declare t text;begin foreach t in array array['ly_bill_subscription','ly_bill_quantity_history','ly_bill_intent','ly_bill_payment','ly_bill_period','ly_bill_reminder','ly_bill_referral_code','ly_bill_referral','ly_bill_reward','ly_bill_listing'] loop
@@ -64,7 +64,7 @@ begin
 end$$;
 -- Only called after independent authenticated credit proof and reconciliation; never a browser action.
 create function public.ly_bill_confirm(p_intent uuid,p_event text,p_channel text,p_ref text,p_amount bigint) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
-declare i public.ly_bill_intent%rowtype;s public.ly_bill_subscription%rowtype;prior public.ly_bill_payment%rowtype;start_at timestamptz;finish_at timestamptz;parent uuid;children uuid[];n integer;w integer;
+declare i public.ly_bill_intent%rowtype;s public.ly_bill_subscription%rowtype;prior public.ly_bill_payment%rowtype;start_at timestamptz;finish_at timestamptz;parent uuid;children uuid[];w integer;review text;child_name text;payer_phone text;
 begin
  if p_event is null or length(p_event) not between 6 and 160 or p_ref is null or p_ref !~ '^[A-Z0-9]{6,100}$' or p_amount is null or p_amount<=0 then return false;end if;
  perform pg_advisory_xact_lock(237,2202);
@@ -79,16 +79,23 @@ begin
  update public.ly_bill_intent set status='confirmed' where id=i.id;
  insert into public.ly_bill_period values(i.id,i.org_id,start_at,finish_at,i.rooms,i.amount);
  update public.ly_bill_subscription set valid_until=finish_at,paid_rooms=i.rooms,cadence=i.cadence where org_id=i.org_id;
- update public.ly_bill_reminder set state='cancelled' where org_id=i.org_id and deadline<>finish_at and state='prepared';
+ update public.ly_bill_reminder set state='cancelled' where org_id=i.org_id and deadline<>finish_at and state in ('prepared','sent');
  update public.ly_bill_quantity_history set effective_at=start_at where org_id=i.org_id and revision=i.quantity_revision and effective_at is null;
  if (select count(*) from public.ly_bill_period where org_id=i.org_id)=1 then
-  update public.ly_bill_referral set qualified_at=now(),first_intent=i.id where child_org=i.org_id and qualified_at is null returning parent_org into parent;
+  select r.parent_org into parent from public.ly_bill_referral r where r.child_org=i.org_id and r.first_intent is null;
   if parent is not null then
-   select array_agg(child_org order by qualified_at,child_org) into children from public.ly_bill_referral where parent_org=parent and qualified_at is not null;
-   n=coalesce(cardinality(children),0);
-   if n>=3 then for w in 1..(n/3) loop
-    insert into public.ly_bill_reward(parent_org,wave,child_orgs) values(parent,w,children[(w-1)*3+1:w*3]) on conflict do nothing;
-   end loop;end if;
+   select lower(regexp_replace(trim(o.name),'[^[:alnum:]]','','g')) into child_name from public.ly_auth_orgs o where o.id=i.org_id;
+   if child_name<>'' and exists(select 1 from public.ly_auth_orgs o where o.id<>i.org_id and (o.id=parent or exists(select 1 from public.ly_bill_referral r where r.child_org=o.id and r.first_intent is not null)) and lower(regexp_replace(trim(o.name),'[^[:alnum:]]','','g'))=child_name) then review='duplicate_name';end if;
+   select d.payer into payer_phone from public.ly_bill_declaration d where d.intent_id=i.id;
+   if payer_phone is not null and exists(select 1 from public.ly_bill_declaration d join public.ly_bill_intent x on x.id=d.intent_id where d.payer=payer_phone and x.org_id<>i.org_id and x.status='confirmed' and (x.org_id=parent or exists(select 1 from public.ly_bill_referral r where r.child_org=x.org_id and r.first_intent=x.id))) then review='duplicate_payer';end if;
+   update public.ly_bill_referral set qualified_at=case when review is null then now() else null end,first_intent=i.id,review_reason=review where child_org=i.org_id;
+   if review is null then
+    select array_agg(child_org order by qualified_at,child_org) into children from (select r.child_org,r.qualified_at from public.ly_bill_referral r where r.parent_org=parent and r.qualified_at is not null and r.invalidated_at is null and not exists(select 1 from public.ly_bill_reward rw where rw.parent_org=parent and r.child_org=any(rw.child_orgs)) order by r.qualified_at,r.child_org limit 3) eligible;
+    if cardinality(children)=3 then
+     select coalesce(max(wave),0)+1 into w from public.ly_bill_reward where parent_org=parent;
+     insert into public.ly_bill_reward(parent_org,wave,child_orgs) values(parent,w,children);
+    end if;
+   end if;
   end if;
  end if;
  return true;
@@ -103,7 +110,7 @@ begin
   until_at=((until_at at time zone 'Africa/Douala')+interval '1 month') at time zone 'Africa/Douala';
   update public.ly_bill_reward set state='applied',applied_at=now() where parent_org=p_org and wave=r.wave;n=n+1;
  end loop;
- if n>0 then update public.ly_bill_subscription set valid_until=until_at where org_id=p_org;update public.ly_bill_reminder set state='cancelled' where org_id=p_org and deadline<>until_at and state='prepared';end if;return n;
+ if n>0 then update public.ly_bill_subscription set valid_until=until_at where org_id=p_org;update public.ly_bill_reminder set state='cancelled' where org_id=p_org and deadline<>until_at and state in ('prepared','sent');end if;return n;
 end$$;
 create function public.ly_bill_prepare_reminders() returns integer language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare n integer;
@@ -144,6 +151,7 @@ begin
  if not public.ly_bill_confirm(i.id,'sms:'||c.channel||':'||c.reference,c.channel,c.reference,c.amount) then return false;end if;
  update public.ly_bill_credit set matched_intent=i.id where channel=p_channel and reference=p_ref;
  perform public.ly_bill_apply_rewards(i.org_id);
+ perform public.ly_bill_apply_rewards(r.parent_org) from public.ly_bill_referral r where r.child_org=i.org_id and r.qualified_at is not null and r.invalidated_at is null;
  return true;
 end$$;
 create function public.ly_bill_declare(p_actor uuid,p_org uuid,p_intent uuid,p_ref text,p_payer text,p_occurred timestamptz) returns text language plpgsql security invoker set search_path=pg_catalog,public as $$
@@ -172,4 +180,50 @@ begin
 end$$;
 revoke all on function public.ly_bill_try_match(text,text),public.ly_bill_declare(uuid,uuid,uuid,text,text,timestamptz),public.ly_bill_ingest_credit(uuid,uuid,uuid,text,text,text,bigint,text,timestamptz,timestamptz,text) from public,anon,authenticated;
 grant execute on function public.ly_bill_try_match(text,text),public.ly_bill_declare(uuid,uuid,uuid,text,text,timestamptz),public.ly_bill_ingest_credit(uuid,uuid,uuid,text,text,text,bigint,text,timestamptz,timestamptz,text) to service_role;
+-- Durable in-app reminder inbox: sent means exposed to the authorized owner, read is explicit.
+create function public.ly_bill_reminder_inbox(p_actor uuid,p_org uuid) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $$
+declare result jsonb;
+begin
+ if not public.ly_bill_owner(p_actor,p_org) then return '[]'::jsonb;end if;
+ insert into public.ly_bill_reminder(org_id,deadline,rooms,amount) select org_id,valid_until,room_count,room_count::bigint*1000*case when cadence='annual' and annual_eligible then 10 else 1 end from public.ly_bill_subscription where org_id=p_org and valid_until>now() and valid_until<=now()+interval '72 hours' and not administratively_suspended on conflict do nothing;
+ update public.ly_bill_reminder set state='sent' where org_id=p_org and state='prepared' and deadline>now() and exists(select 1 from public.ly_bill_subscription s where s.org_id=p_org and s.valid_until=deadline and not s.administratively_suspended);
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.deadline desc),'[]'::jsonb) into result from (select deadline,rooms,amount,state from public.ly_bill_reminder where org_id=p_org and state in ('sent','read') order by deadline desc limit 24)x;
+ return result;
+end$$;
+create function public.ly_bill_reminder_read(p_actor uuid,p_org uuid,p_deadline timestamptz) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
+begin
+ if not public.ly_bill_owner(p_actor,p_org) then return false;end if;
+ update public.ly_bill_reminder set state='read' where org_id=p_org and deadline=p_deadline and state in ('sent','read');
+ return found;
+end$$;
+-- Record a verified full refund; not a provider refund command. Preserve every prior event.
+create table public.ly_bill_refund_event(event_id text primary key,intent_id uuid not null unique references public.ly_bill_intent(id),provider_ref text not null,recorded_at timestamptz not null default now());
+create table public.ly_bill_reward_adjustment(refund_event text not null references public.ly_bill_refund_event(event_id),parent_org uuid not null,wave integer not null,prior_state text not null check(prior_state in ('earned','applied','review')),created_at timestamptz not null default now(),primary key(refund_event,parent_org,wave),foreign key(parent_org,wave) references public.ly_bill_reward(parent_org,wave));
+alter table public.ly_bill_refund_event enable row level security;
+alter table public.ly_bill_reward_adjustment enable row level security;
+revoke all on public.ly_bill_refund_event,public.ly_bill_reward_adjustment from public,anon,authenticated;
+grant select,insert on public.ly_bill_refund_event,public.ly_bill_reward_adjustment to service_role;
+create function public.ly_bill_record_refund(p_intent uuid,p_event text,p_ref text,p_amount bigint) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
+declare i public.ly_bill_intent%rowtype;payment public.ly_bill_payment%rowtype;prior public.ly_bill_refund_event%rowtype;r record;
+begin
+ if p_event is null or length(p_event) not between 6 and 160 or p_ref is null or p_ref !~ '^[A-Z0-9]{6,100}$' or p_amount is null or p_amount<=0 then return false;end if;
+ perform pg_advisory_xact_lock(237,2202);
+ select * into payment from public.ly_bill_payment where intent_id=p_intent;
+ if not found or payment.amount<>p_amount then return false;end if;
+ select * into prior from public.ly_bill_refund_event where event_id=p_event;
+ if found then return prior.intent_id=p_intent and prior.provider_ref=p_ref;end if;
+ select * into i from public.ly_bill_intent where id=p_intent for update;
+ if not found or i.status<>'confirmed' or exists(select 1 from public.ly_bill_refund_event where intent_id=p_intent) then return false;end if;
+ insert into public.ly_bill_refund_event(event_id,intent_id,provider_ref) values(p_event,p_intent,p_ref);
+ update public.ly_bill_intent set status='refunded' where id=p_intent;
+ update public.ly_bill_referral set invalidated_at=now() where first_intent=p_intent and invalidated_at is null;
+ for r in select rw.parent_org,rw.wave,rw.state from public.ly_bill_reward rw where i.org_id=any(rw.child_orgs) and exists(select 1 from public.ly_bill_referral f where f.child_org=i.org_id and f.first_intent=p_intent) for update loop
+  insert into public.ly_bill_reward_adjustment(refund_event,parent_org,wave,prior_state) values(p_event,r.parent_org,r.wave,r.state);
+  update public.ly_bill_reward set state='review' where parent_org=r.parent_org and wave=r.wave;
+ end loop;
+ -- No automatic retrospective deduction of service already used: explicit administrative reconciliation required.
+ return true;
+end$$;
+revoke all on function public.ly_bill_reminder_inbox(uuid,uuid),public.ly_bill_reminder_read(uuid,uuid,timestamptz),public.ly_bill_record_refund(uuid,text,text,bigint) from public,anon,authenticated;
+grant execute on function public.ly_bill_reminder_inbox(uuid,uuid),public.ly_bill_reminder_read(uuid,uuid,timestamptz),public.ly_bill_record_refund(uuid,text,text,bigint) to service_role;
 commit;

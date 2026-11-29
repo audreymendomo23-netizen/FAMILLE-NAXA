@@ -30,6 +30,7 @@ private val billingCopy=mapOf(
  var code by remember(initialReferral){mutableStateOf(initialReferral)};var mine by remember{mutableStateOf("")}
  var cadence by remember{mutableStateOf("monthly")};var channel by remember{mutableStateOf("mtn_momo")}
  var reference by remember{mutableStateOf("")};var payer by remember{mutableStateOf("")};var occurred by remember{mutableStateOf("")}
+ val details=if(locale=="en")listOf("Referral history","Pending","Qualified","Under review","Invalidated","Mark as read","Read","Monthly","Annual") else if(locale=="ff-CM")listOf("Aslol ballal","Faddu","Tabbitinaama","Ena ƴeewtee","Ittinaama","Maandee jaŋngaama","Jaŋngaama","Lewru","Hitaande") else listOf("Historique des filleuls","En attente","Qualifié","En vérification","Invalidé","Marquer comme lu","Lu","Mensuel","Annuel")
  val declaration=when(locale){"en"->listOf("Payment reference","Payer phone number","Payment time (Douala, YYYY-MM-DD HH:mm)","Submit declaration");"ff-CM"->listOf("Innol joɓdi","Limoore telefoon","Waktu joɓdi (Douala, YYYY-MM-DD HH:mm)","Neldu hollirde");else->listOf("Référence du paiement","Numéro du payeur","Date et heure du paiement (Douala, AAAA-MM-JJ HH:mm)","Déclarer le paiement")}
  var requestId by remember{mutableStateOf<String?>(null)}
  var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)}
@@ -45,6 +46,7 @@ private val billingCopy=mapOf(
      "billing_create_intent"->intent=r.getJSONObject("intent")
      "billing_declare_credit"->{intent=intent?.let{JSONObject(it.toString()).put("status",r.getString("status"))};reference="";payer="";occurred="";data=withContext(Dispatchers.IO){api.billing(s,"billing_status")}}
      "billing_referral_code"->mine=if(r.optBoolean("active"))r.getString("code") else ""
+     "billing_reminder_read"->data=withContext(Dispatchers.IO){api.billing(s,"billing_status")}
      "billing_attach_referral"->{code="";data=withContext(Dispatchers.IO){api.billing(s,"billing_status")}}
     }
    }catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}
@@ -74,9 +76,10 @@ private val billingCopy=mapOf(
    val refs=d.getJSONObject("referrals");Text(t[14]+" : "+refs.getInt("qualified")+" — "+refs.getInt("progress")+"/3")
    OutlinedTextField(code,{code=it.uppercase().take(28)},label={Text(t[16])},enabled=!busy,modifier=Modifier.fillMaxWidth())
    Button(enabled=!busy&&code.matches(Regex("LYR-[A-F0-9]{24}")),onClick={action("billing_attach_referral",JSONObject().put("code",code))}){Text(t[15])}
+   Text(details[0],style=MaterialTheme.typography.titleMedium);val members=refs.optJSONArray("members");if(members!=null)for(i in 0 until members.length()){val r=members.getJSONObject(i);val state=when(r.getString("state")){"qualified"->2;"review"->3;"invalidated"->4;else->1};Text(r.getString("name")+" — "+details[state]);Text(r.getString("attached_at")+(if(r.isNull("cadence"))"" else " · "+details[if(r.getString("cadence")=="annual")8 else 7]));if(state==2&&!r.isNull("qualified_at"))Text(r.getString("qualified_at"))}
    Text(t[19],style=MaterialTheme.typography.titleMedium);val history=d.getJSONArray("history");for(i in 0 until history.length()){val p=history.getJSONObject(i);Text(p.getString("starts_at")+" – "+p.getString("ends_at")+" · "+money(p.getLong("amount")))}
    Text(t[20],style=MaterialTheme.typography.titleMedium);val rewards=refs.getJSONArray("rewards");for(i in 0 until rewards.length()){val r=rewards.getJSONObject(i);Text(r.getInt("wave").toString()+" · "+r.getString("state"))}
-   Text(t[21],style=MaterialTheme.typography.titleMedium);val reminders=d.getJSONArray("reminders");for(i in 0 until reminders.length()){val r=reminders.getJSONObject(i);Text(r.getString("deadline")+" · "+money(r.getLong("amount")))}
+   Text(t[21],style=MaterialTheme.typography.titleMedium);val reminders=d.getJSONArray("reminders");for(i in 0 until reminders.length()){val r=reminders.getJSONObject(i);Text(r.getString("deadline")+" · "+r.getInt("rooms")+" · "+money(r.getLong("amount")));if(r.getString("state")=="sent")Button(enabled=!busy,onClick={action("billing_reminder_read",JSONObject().put("deadline",r.getString("deadline")))}){Text(details[5])}else Text(details[6])}
   }
  }
  if(error)Text(t[18],color=MaterialTheme.colorScheme.error)

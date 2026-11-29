@@ -1,5 +1,5 @@
 // All caller identity comes from verified N1 Auth, never from a client org or member field.
-export const billingActions=["billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit"];
+export const billingActions=["billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","billing_reminder_read"];
 const enc=encodeURIComponent;
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const codes=/^LYR-[A-F0-9]{24}$/;
@@ -14,11 +14,14 @@ export async function handleBillingAction({action,body,account:a,rpc,rest,reply,
   if(!sub)return reply(200,{configured:false,active:false});
   const active=await rpc("ly_bill_active",{p_org:org});
   const history=await rest("ly_bill_period?org_id=eq."+enc(org)+"&select=starts_at,ends_at,rooms,amount&order=starts_at.desc&limit=24");
-  const refs=await rest("ly_bill_referral?parent_org=eq."+enc(org)+"&select=qualified_at,attached_at");
+  const refs=await rest("ly_bill_referral?parent_org=eq."+enc(org)+"&select=child_org,qualified_at,attached_at,first_intent,review_reason,invalidated_at&order=attached_at.desc");
+  const members=[];for(const r of refs){const names=await rest("ly_auth_orgs?id=eq."+enc(r.child_org)+"&select=name");const first=r.first_intent?(await rest("ly_bill_intent?id=eq."+enc(r.first_intent)+"&org_id=eq."+enc(r.child_org)+"&select=cadence,status"))[0]:null;members.push({name:names[0]?.name??"—",attached_at:r.attached_at,qualified_at:r.qualified_at,cadence:first?.cadence??null,state:r.invalidated_at||first?.status==="refunded"?"invalidated":r.review_reason?"review":r.qualified_at?"qualified":"pending"})}
   const rewards=await rest("ly_bill_reward?parent_org=eq."+enc(org)+"&select=wave,state,earned_at,applied_at&order=wave.asc");
-  const reminders=await rest("ly_bill_reminder?org_id=eq."+enc(org)+"&state=neq.cancelled&select=deadline,rooms,amount,state&order=deadline.desc&limit=24");
-  return reply(200,{configured:true,active:active===true,rooms:sub.room_count,paid_rooms:sub.paid_rooms,monthly_amount:sub.room_count*1000,annual_amount:sub.annual_eligible?sub.room_count*10000:null,valid_until:sub.valid_until,cadence:sub.cadence,suspended:sub.administratively_suspended,history,referrals:{attached:refs.length,qualified:refs.filter(r=>r.qualified_at).length,progress:refs.filter(r=>r.qualified_at).length%3,rewards},reminders});
+  const reminders=await rpc("ly_bill_reminder_inbox",scope);
+  const eligible=members.filter(r=>r.state==="qualified").length;
+  return reply(200,{configured:true,active:active===true,rooms:sub.room_count,paid_rooms:sub.paid_rooms,monthly_amount:sub.room_count*1000,annual_amount:sub.annual_eligible?sub.room_count*10000:null,valid_until:sub.valid_until,cadence:sub.cadence,suspended:sub.administratively_suspended,history,referrals:{attached:refs.length,qualified:eligible,progress:eligible%3,members,rewards},reminders});
  }
+ if(action==="billing_reminder_read"){if(typeof body.deadline!=="string"||!Number.isFinite(Date.parse(body.deadline)))deny();const read=await rpc("ly_bill_reminder_read",{...scope,p_deadline:new Date(body.deadline).toISOString()});return reply(read===true?200:409,{read:read===true})}
  if(action==="billing_create_intent"){
   if(!uuid.test(body.request_id??"")||!["monthly","annual"].includes(body.cadence)||!["mtn_momo","orange_money"].includes(body.channel))deny();
   const id=await rpc("ly_bill_quote",{...scope,p_cadence:body.cadence,p_channel:body.channel,p_request:body.request_id});
