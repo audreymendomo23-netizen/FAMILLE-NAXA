@@ -1,4 +1,5 @@
 # Index documentaire
+- [NAXA.CM — cahier des charges du portail V1.0](cahiers-des-charges/NAXA_CM_V1_0.md)
 - [COTIZ — audit de capitalisation inter-applications (29 novembre 2026)](audits/COTIZ_AUDIT_CAPITALISATION_FAMILLE_2026-11-29.md)
 - [Cahier des charges COTIZ 360° V2.1](cahiers-des-charges/COTIZ_360_V2_1.md)
 - [Audit contradictoire COTIZ 360° V2.1](audits/COTIZ_AUDIT_CONTRADICTIONS_V2_1.md)
