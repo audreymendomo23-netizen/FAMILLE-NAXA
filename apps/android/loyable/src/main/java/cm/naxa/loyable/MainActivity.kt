@@ -33,7 +33,7 @@ class MainActivity:ComponentActivity(){
  private var lockGeneration by mutableIntStateOf(0)
  private var incomingTenantEntry by mutableStateOf<String?>(null)
  private fun acceptLink(value:android.content.Intent){
-  if(value.action==android.content.Intent.ACTION_VIEW){incomingTenantEntry=value.dataString?.takeIf(TenantEntry::isEntry);setIntent(android.content.Intent(android.content.Intent.ACTION_MAIN))}
+  if(value.action==android.content.Intent.ACTION_VIEW){incomingTenantEntry=value.dataString?.takeIf{TenantEntry.isEntry(it)||ReferralEntry.parse(it)!=null};setIntent(android.content.Intent(android.content.Intent.ACTION_MAIN))}
  }
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);acceptLink(intent);setContent{LoyableEntry(lockGeneration,incomingTenantEntry){incomingTenantEntry=null}}}
  override fun onNewIntent(intent:android.content.Intent){super.onNewIntent(intent);acceptLink(intent)}
@@ -75,7 +75,8 @@ class MainActivity:ComponentActivity(){
  var busy by remember{mutableStateOf(true)}
  var message by remember{mutableStateOf("")}
  var landlordFocus by remember{mutableStateOf<String?>(null)}
- LaunchedEffect(incomingTenantEntry){if(incomingTenantEntry!=null){landlordFocus=TenantEntry.landlordCode(incomingTenantEntry);recovery=false;onLinkConsumed()}}
+ var referralFocus by remember{mutableStateOf("")}
+ LaunchedEffect(incomingTenantEntry){if(incomingTenantEntry!=null){landlordFocus=TenantEntry.landlordCode(incomingTenantEntry);referralFocus=ReferralEntry.parse(incomingTenantEntry)?:"";recovery=false;onLinkConsumed()}}
  fun errorText()=when(locale){"en"->"Unable to complete your request. Please try again or contact support.";"ff-CM"->"Rutto to naatugol.";else->"Impossible de traiter votre demande. Réessayez ou contactez l’assistance."}
  fun persist(s:NativeSession){if(rememberMe)vault.save(s) else vault.clear();unlocked=null;session=s}
  LaunchedEffect(Unit){
@@ -142,7 +143,7 @@ class MainActivity:ComponentActivity(){
  }
  }else{
  if(biometric.available()){var opted by remember(localScope(s)){mutableStateOf(biometric.enabled(localScope(s)))};Row(verticalAlignment=Alignment.CenterVertically){Checkbox(opted,{biometric.set(localScope(s),it);opted=it});Text(if(locale=="en")"Enable biometrics" else if(locale=="ff-CM")"Kisal kaɓirgol" else "Activer la biométrie")}}
- if(!s.discoveryCompleted||!s.tourCompleted){val step=if(s.discoveryCompleted)"tour" else "discovery";Text(f.getValue(step),style=MaterialTheme.typography.titleLarge);Text(f.getValue(if(step=="tour")"tourText" else "discoveryText"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.onboard(s.access,step)};if(session==s)session=if(step=="tour")s.copy(tourCompleted=true)else s.copy(discoveryCompleted=true)}catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue("continue"))}}else{Text(f.getValue(s.role),style=MaterialTheme.typography.titleLarge);Text(tr("login_subtitle"));if(s.role=="owner")key(localScope(s),lockGeneration){BillingPanel(api,s,locale);OwnerAccounts(api,s,locale);TenantAccounts(api,s,locale)};if(s.role=="tenant")key(localScope(s),lockGeneration,landlordFocus){TenantMemberships(api,s,locale,landlordFocus){landlordFocus=null}};if(s.role=="support")key(localScope(s),lockGeneration){SupportAccounts(api,s,locale){verified->if(session==s){if(rememberMe)vault.save(verified) else vault.clear();session=verified}}}}
+ if(!s.discoveryCompleted||!s.tourCompleted){val step=if(s.discoveryCompleted)"tour" else "discovery";Text(f.getValue(step),style=MaterialTheme.typography.titleLarge);Text(f.getValue(if(step=="tour")"tourText" else "discoveryText"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.onboard(s.access,step)};if(session==s)session=if(step=="tour")s.copy(tourCompleted=true)else s.copy(discoveryCompleted=true)}catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue("continue"))}}else{Text(f.getValue(s.role),style=MaterialTheme.typography.titleLarge);Text(tr("login_subtitle"));if(s.role=="owner")key(localScope(s),lockGeneration){BillingPanel(api,s,locale,referralFocus);OwnerAccounts(api,s,locale);TenantAccounts(api,s,locale)};if(s.role=="tenant")key(localScope(s),lockGeneration,landlordFocus){TenantMemberships(api,s,locale,landlordFocus){landlordFocus=null}};if(s.role=="support")key(localScope(s),lockGeneration){SupportAccounts(api,s,locale){verified->if(session==s){if(rememberMe)vault.save(verified) else vault.clear();session=verified}}}}
  }
  if(s!=null)TextButton(onClick={if(!busy){busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
  if(message.isNotEmpty())Text(message)

@@ -1,5 +1,8 @@
 package cm.naxa.loyable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -19,16 +22,19 @@ private val billingCopy=mapOf(
  "en" to listOf("Subscription and referrals","View subscription","Managed rooms","Monthly amount","Expiry","Active","Expired or suspended","Renew","Monthly","Annual","Prepare renewal","Awaiting confirmation","No payment has been confirmed.","My referral code","Qualified referrals","Attach a code","Sponsor code","Unavailable","Try again","Period history","Rewards","Expiry reminders"),
  "ff-CM" to listOf("Joɓdi e ballal","Hollu joɓdi am","Cuɓi toppitaaɗi","Joɓdi lewru","Ñalngu timmugol","Huuwata","Timmii walla dartii","Hesɗitin","Lewru","Hitaande","Hebul hesɗitingol","Faddu tabbitinol","Joɓdi tabbitinaaka.","Kode ballal am","Ɓe tabbitinaaɓe","Jokkondir kode","Kode ballooɗo","Heɓotaako","Eto kadi","Aslol joɓdi","Njoɓdi ballal","Tintinol timmugol")
 )
-@Composable internal fun BillingPanel(api:LoyableAuth,s:NativeSession,locale:String){
- val t=billingCopy.getValue(locale);val scope=rememberCoroutineScope()
+@Composable internal fun BillingPanel(api:LoyableAuth,s:NativeSession,locale:String,initialReferral:String=""){
+ val t=billingCopy.getValue(locale);val scope=rememberCoroutineScope();val context=LocalContext.current
+ val share=if(locale=="en")listOf("Share referral link","Referral QR") else if(locale=="ff-CM")listOf("Lollin jokkol ballal","QR ballal") else listOf("Partager le lien de parrainage","QR de parrainage")
  var data by remember{mutableStateOf<JSONObject?>(null)}
  var intent by remember{mutableStateOf<JSONObject?>(null)}
- var code by remember{mutableStateOf("")};var mine by remember{mutableStateOf("")}
+ var code by remember(initialReferral){mutableStateOf(initialReferral)};var mine by remember{mutableStateOf("")}
  var cadence by remember{mutableStateOf("monthly")};var channel by remember{mutableStateOf("mtn_momo")}
  var reference by remember{mutableStateOf("")};var payer by remember{mutableStateOf("")};var occurred by remember{mutableStateOf("")}
  val declaration=when(locale){"en"->listOf("Payment reference","Payer phone number","Payment time (Douala, YYYY-MM-DD HH:mm)","Submit declaration");"ff-CM"->listOf("Innol joɓdi","Limoore telefoon","Waktu joɓdi (Douala, YYYY-MM-DD HH:mm)","Neldu hollirde");else->listOf("Référence du paiement","Numéro du payeur","Date et heure du paiement (Douala, AAAA-MM-JJ HH:mm)","Déclarer le paiement")}
  var requestId by remember{mutableStateOf<String?>(null)}
  var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)}
+ LaunchedEffect(mine,data?.optString("valid_until")){if(mine.isNotBlank()){val expiry=runCatching{java.time.Instant.parse(data?.getString("valid_until")).toEpochMilli()}.getOrNull();if(expiry!=null){kotlinx.coroutines.delay((expiry-System.currentTimeMillis()).coerceAtLeast(0));mine=""}}}
+ fun shareReferral(){if(busy||mine.isBlank())return;busy=true;scope.launch{try{val latest=withContext(Dispatchers.IO){api.billing(s,"billing_referral_code")};if(!latest.optBoolean("active")||latest.optString("code")!=mine){mine="";return@launch};context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT,ReferralEntry.link(mine)),share[0]))}catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}}}
  fun money(n:Long)=NumberFormat.getIntegerInstance(Locale.forLanguageTag(if(locale=="ff-CM")"fr-CM" else locale)).format(n)+" FCFA"
  fun action(name:String,body:JSONObject=JSONObject()){
   if(busy)return;busy=true;error=false;scope.launch{
@@ -64,7 +70,7 @@ private val billingCopy=mapOf(
     val iso=runCatching{java.time.LocalDateTime.parse(occurred.replace(" ","T")).atOffset(java.time.ZoneOffset.ofHours(1)).toInstant().toString()}.getOrNull()
     Button(enabled=!busy&&reference.filter{it in 'A'..'Z'||it in '0'..'9'}.length>=6&&payer.matches(Regex("6[0-9]{8}"))&&iso!=null,onClick={action("billing_declare_credit",JSONObject().put("intent_id",i.getString("id")).put("reference",reference).put("payer",payer).put("occurred_at",iso))}){Text(declaration[3])}
    }}
-   Button(enabled=!busy&&d.optBoolean("active"),onClick={action("billing_referral_code")}){Text(t[13])};if(mine.isNotBlank())Text(mine)
+   Button(enabled=!busy&&d.optBoolean("active"),onClick={action("billing_referral_code")}){Text(t[13])};if(mine.isNotBlank()&&d.optBoolean("active")){Text(mine);val qr=remember(mine){ReferralEntry.bitmap(mine).asImageBitmap()};Image(qr,share[1],Modifier.size(180.dp));Button(enabled=!busy,onClick={shareReferral()}){Text(share[0])}}
    val refs=d.getJSONObject("referrals");Text(t[14]+" : "+refs.getInt("qualified")+" — "+refs.getInt("progress")+"/3")
    OutlinedTextField(code,{code=it.uppercase().take(28)},label={Text(t[16])},enabled=!busy,modifier=Modifier.fillMaxWidth())
    Button(enabled=!busy&&code.matches(Regex("LYR-[A-F0-9]{24}")),onClick={action("billing_attach_referral",JSONObject().put("code",code))}){Text(t[15])}

@@ -1,15 +1,23 @@
 import React,{useState,useRef,useEffect} from "react";
 import {request} from "./session.mjs";
+import QRCode from "qrcode";
+import {referralLink,readReferral} from "./referral-link.mjs";
 const copy={
  fr:["Abonnement et parrainage","Consulter mon abonnement","Chambres en gestion","Montant mensuel","Échéance","Actif","Expiré ou suspendu","Renouveler","Mensuel","Annuel","Préparer le renouvellement","En attente de confirmation","Aucun paiement n’a été confirmé.","Mon code de parrainage","Filleuls qualifiés","Rattacher un code","Code du parrain","Indisponible","Réessayer","Historique des périodes","Récompenses","Rappels d’échéance","Le paiement devra être confirmé par le service de facturation."],
  en:["Subscription and referrals","View subscription","Managed rooms","Monthly amount","Expiry","Active","Expired or suspended","Renew","Monthly","Annual","Prepare renewal","Awaiting confirmation","No payment has been confirmed.","My referral code","Qualified referrals","Attach a code","Sponsor code","Unavailable","Try again","Period history","Rewards","Expiry reminders","Payment must be confirmed by the billing service."],
  "ff-CM":["Joɓdi e ballal","Hollu joɓdi am","Cuɓi toppitaaɗi","Joɓdi lewru","Ñalngu timmugol","Huuwata","Timmii walla dartii","Hesɗitin","Lewru","Hitaande","Hebul hesɗitingol","Faddu tabbitinol","Joɓdi tabbitinaaka.","Kode ballal am","Ɓe tabbitinaaɓe","Jokkondir kode","Kode ballooɗo","Heɓotaako","Eto kadi","Aslol joɓdi","Njoɓdi ballal","Tintinol timmugol","Joɓdi foti tabbitineede."]
 };
 export function BillingPanel({locale}:{locale:keyof typeof copy}){
- const t=copy[locale], [data,setData]=useState<any>(null),[intent,setIntent]=useState<any>(null),[cadence,setCadence]=useState("monthly"),[channel,setChannel]=useState("mtn_momo"),[code,setCode]=useState(""),[mine,setMine]=useState<string|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false);
+ const t=copy[locale], [data,setData]=useState<any>(null),[intent,setIntent]=useState<any>(null),[cadence,setCadence]=useState("monthly"),[channel,setChannel]=useState("mtn_momo"),[code,setCode]=useState(()=>readReferral(window.location.href)),[mine,setMine]=useState<string|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false);
  const [reference,setReference]=useState(""),[payer,setPayer]=useState(""),[occurred,setOccurred]=useState("");
  const declaration=locale==="en"?["Payment reference","Payer phone number","Payment time (Douala)","Submit declaration","Confirmed"]:locale==="ff-CM"?["Innol joɓdi","Limoore telefoon","Waktu joɓdi (Douala)","Neldu hollirde","Tabbitinaama"]:["Référence du paiement","Numéro du payeur","Date et heure du paiement (Douala)","Déclarer le paiement","Confirmé"];
  const id=useRef<string|null>(null);
+ const [qr,setQr]=useState(""),[shared,setShared]=useState(false);
+ const share=locale==="en"?["Copy referral link","Referral QR","Link copied"]:locale==="ff-CM"?["Nattin jokkol ballal","QR ballal","Jokkol nattaama"]:["Copier le lien de parrainage","QR de parrainage","Lien copié"];
+ useEffect(()=>{let live=true;setQr("");setShared(false);if(mine&&data?.active)QRCode.toDataURL(referralLink(mine),{width:512,margin:4,errorCorrectionLevel:"M"}).then((v:string)=>{if(live)setQr(v)}).catch(()=>{if(live)setError(true)});return()=>{live=false}},[mine,data?.active]);
+ useEffect(()=>{if(!mine||!data?.valid_until)return;const stop=()=>setMine(null);const delay=Math.max(0,Date.parse(data.valid_until)-Date.now());const timer=setTimeout(stop,Math.min(delay,2147483647));return()=>clearTimeout(timer)},[mine,data?.valid_until]);
+ async function shareReferral(){if(busy||!mine)return;setBusy(true);setShared(false);try{const latest=await request("billing_referral_code");if(!latest.active||latest.code!==mine){setMine(null);return}await navigator.clipboard.writeText(referralLink(mine));setShared(true)}catch{setError(true)}finally{setBusy(false)}}
+
  const money=(n:number)=>new Intl.NumberFormat(locale==="ff-CM"?"fr-CM":locale).format(n)+" FCFA";
  const date=(s:string)=>new Date(s).toLocaleString(locale==="ff-CM"?"fr-CM":locale,{timeZone:"Africa/Douala"});
  async function run(action:string,body:any={}){
@@ -19,14 +27,14 @@ export function BillingPanel({locale}:{locale:keyof typeof copy}){
    if(action==="billing_create_intent")setIntent(r.intent);
    if(action==="billing_declare_credit"){setIntent((i:any)=>i?{...i,status:r.status}:i);setReference("");setPayer("");setOccurred("");setData(await request("billing_status"));}
    if(action==="billing_referral_code")setMine(r.active?r.code:null);
-   if(action==="billing_attach_referral"){setCode("");setData(await request("billing_status"))}
+   if(action==="billing_attach_referral"){setCode("");if(window.location.pathname==="/parrainage")history.replaceState(null,"","/");setData(await request("billing_status"))}
   }catch{setError(true)}finally{setBusy(false)}
  }
  return <section aria-label={t[0]}><h3>{t[0]}</h3><button disabled={busy} onClick={()=>void run("billing_status")}>{t[1]}</button>{data&&(data.configured?<><p>{data.active?t[5]:t[6]}</p><p>{t[2]} : {data.rooms}</p><p>{t[3]} : {money(data.monthly_amount)}</p><p>{t[4]} : {data.valid_until?date(data.valid_until):"—"}</p>
  <h4>{t[7]}</h4><select aria-label={t[7]} value={cadence} onChange={e=>{setCadence(e.target.value);id.current=null;setIntent(null)}}><option value="monthly">{t[8]}</option>{data.annual_amount!==null&&<option value="annual">{t[9]} — {money(data.annual_amount)}</option>}</select>
  <select aria-label="Mobile Money" value={channel} onChange={e=>{setChannel(e.target.value);id.current=null;setIntent(null)}}><option value="mtn_momo">MTN MoMo</option><option value="orange_money">Orange Money</option></select>
  <button disabled={busy||data.rooms<1||data.suspended} onClick={()=>{id.current??=crypto.randomUUID();void run("billing_create_intent",{request_id:id.current,cadence,channel})}}>{t[10]}</button>{intent&&<div role="status"><p>{money(intent.amount)} — {intent.status==="pending"?t[11]:intent.status}</p><p>{intent.status==="pending"?t[12]:""}</p><p>{t[22]}</p>{intent.status==="pending"&&<form onSubmit={e=>{e.preventDefault();void run("billing_declare_credit",{intent_id:intent.id,reference,payer,occurred_at:new Date(occurred+":00+01:00").toISOString()})}}><label>{declaration[0]}<input required maxLength={100} value={reference} onChange={e=>setReference(e.target.value.toUpperCase())}/></label><label>{declaration[1]}<input required inputMode="numeric" maxLength={9} value={payer} onChange={e=>setPayer(e.target.value.replace(/\D/g,""))}/></label><label>{declaration[2]}<input required type="datetime-local" value={occurred} onChange={e=>setOccurred(e.target.value)}/></label><button disabled={busy||reference.replace(/[^A-Z0-9]/g,"").length<6||!/^6\d{8}$/.test(payer)||!occurred}>{declaration[3]}</button></form>}</div>}
- <h4>{t[13]}</h4><button disabled={busy||!data.active} onClick={()=>void run("billing_referral_code")}>{t[13]}</button>{mine&&<code>{mine}</code>}<p>{t[14]} : {data.referrals.qualified} — {data.referrals.progress}/3</p>
+ <h4>{t[13]}</h4><button disabled={busy||!data.active} onClick={()=>void run("billing_referral_code")}>{t[13]}</button>{mine&&data.active&&<><code>{mine}</code>{qr&&<img alt={share[1]} src={qr} style={{width:180,maxWidth:"100%"}}/>}<button disabled={busy} onClick={()=>void shareReferral()}>{share[0]}</button>{shared&&<p role="status">{share[2]}</p>}</>}<p>{t[14]} : {data.referrals.qualified} — {data.referrals.progress}/3</p>
  <label>{t[16]}<input value={code} maxLength={28} onChange={e=>setCode(e.target.value.toUpperCase())}/></label><button disabled={busy||!/^LYR-[A-F0-9]{24}$/.test(code)} onClick={()=>void run("billing_attach_referral",{code})}>{t[15]}</button>
  <h4>{t[19]}</h4>{data.history.map((p:any)=><p key={p.starts_at}>{date(p.starts_at)} – {date(p.ends_at)} · {p.rooms} · {money(p.amount)}</p>)}
  <h4>{t[20]}</h4>{data.referrals.rewards.map((r:any)=><p key={r.wave}>{r.wave} · {r.state}</p>)}

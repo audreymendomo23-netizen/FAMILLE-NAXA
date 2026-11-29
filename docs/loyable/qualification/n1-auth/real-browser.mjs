@@ -17,7 +17,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
     res.statusCode=response.status;for(const [k,v] of response.headers)if(k!=="set-cookie")res.setHeader(k,v);
     const cookie=response.headers.getSetCookie();if(cookie.length)res.setHeader("Set-Cookie",cookie);res.end(Buffer.from(await response.arrayBuffer()));return;
    }
-   const path=resolve(root,"."+ (["/","/locataire"].includes(url.pathname)?"/index.html":url.pathname));if(!path.startsWith(root+sep))throw Error("path");
+   const path=resolve(root,"."+ (["/","/locataire","/parrainage"].includes(url.pathname)?"/index.html":url.pathname));if(!path.startsWith(root+sep))throw Error("path");
    res.setHeader("Content-Type",mime[extname(path)]??"application/octet-stream");res.end(await readFile(path));
   }catch{res.statusCode=404;res.end("Not found")}
  });
@@ -72,6 +72,11 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   await page.getByRole("button",{name:"Réinitialiser le compte"}).click();await page.getByRole("heading",{name:"Identifiant et mot de passe temporaire"}).waitFor();
   await page.getByRole("button",{name:"Masquer définitivement"}).click();
   await page.getByRole("button",{name:"Afficher les demandes"}).click();await page.getByText("Aucune demande",{exact:true}).waitFor();
+  const billing=page.getByRole("region",{name:"Abonnement et parrainage"});
+  await billing.getByRole("button",{name:"Consulter mon abonnement"}).click();
+  await billing.getByRole("button",{name:"Mon code de parrainage",exact:true}).click();
+  await billing.getByRole("img",{name:"QR de parrainage"}).waitFor();assert.match(await billing.getByRole("img",{name:"QR de parrainage"}).getAttribute("src"),/^data:image\/png;base64,/);
+  console.log("LOYABLE_REFERRAL_SHARE_BROWSER_PASS: active server code rendered as QR");
   const tenantPanel=page.getByRole("region",{name:"Accès locataires"});
   const landlordQr=tenantPanel.getByRole("region",{name:"QR de mon écosystème locataire"});const qrResponse=page.waitForResponse(r=>new URL(r.url()).pathname==="/session/landlord_qr_generate");await landlordQr.getByRole("button",{name:"Générer mon QR bailleur"}).click();const qrResult=await qrResponse;assert.equal(qrResult.status(),200);const landlordCode=(await qrResult.json()).code;await landlordQr.getByRole("img",{name:"QR de mon écosystème locataire"}).waitFor();await landlordQr.getByRole("link",{name:"Télécharger le sticker (PNG)"}).waitFor();await landlordQr.getByRole("link",{name:"Télécharger le sticker (PDF)"}).waitFor();
   const download=page.waitForEvent("download");await landlordQr.getByRole("link",{name:"Télécharger le sticker (PNG)"}).click();assert.equal((await download).suggestedFilename(),"LOYABLE-sticker-bailleur.png");
