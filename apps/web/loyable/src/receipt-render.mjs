@@ -12,7 +12,7 @@ export function receiptFilename(r,ext){
 export async function receiptCanvas(r){
  const link=receiptLink(r);if(r.template_version!==1||!/^(LY-RCP|LY-QT|LY-CAU)-[0-9a-f]{32}$/i.test(r.number)||!(r.document_kind==="deposit"?r.channel==="unspecified":["cash","mtn_momo","orange_money"].includes(r.channel)))throw Error("invalid receipt");
  for(const k of ["arrears","rent","due_balance_before","total_before","paid","remaining"])if(!Number.isSafeInteger(r[k])||r[k]<0)throw Error("invalid amount");
- if(r.total_before!==r.arrears+r.due_balance_before||r.remaining!==r.total_before-r.paid||r.paid<1)throw Error("invalid totals");
+ if((r.document_kind==="deposit"?r.total_before!==r.paid||r.due_balance_before!==0:r.total_before!==r.arrears+r.due_balance_before)||r.remaining!==r.total_before-r.paid||r.paid<1)throw Error("invalid totals");
  const dep=r.document_kind==="deposit";if(dep&&(!Number.isSafeInteger(r.deposit_before)||r.deposit_before<0||r.deposit_after!==r.deposit_before+r.paid))throw Error("invalid deposit");
  const canvas=document.createElement("canvas");canvas.width=1055;canvas.height=1491;const x=canvas.getContext("2d",{alpha:false});if(!x)throw Error("canvas");
  const rect=(a,b,w,h,color)=>{x.fillStyle=color;x.fillRect(a,b,w,h)};

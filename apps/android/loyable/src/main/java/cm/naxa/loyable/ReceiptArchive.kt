@@ -34,7 +34,7 @@ internal object ReceiptRender{
  }
  fun compose(context:Context,r:JSONObject):Bitmap{
   val link=link(r);require(r.getInt("template_version")==1&&r.getString("number").matches(Regex("(LY-RCP|LY-QT|LY-CAU)-[a-f0-9]{32}")))
-  val arrears=r.getLong("arrears");val due=r.getLong("due_balance_before");val total=r.getLong("total_before");val paid=r.getLong("paid");val remaining=r.getLong("remaining");require(arrears>=0&&due>=0&&paid>0&&total==arrears+due&&remaining==total-paid&&remaining>=0)
+  val arrears=r.getLong("arrears");val due=r.getLong("due_balance_before");val total=r.getLong("total_before");val paid=r.getLong("paid");val remaining=r.getLong("remaining");require(arrears>=0&&due>=0&&paid>0&&(if(r.optString("document_kind")=="deposit")total==paid&&due==0L else total==arrears+due)&&remaining==total-paid&&remaining>=0)
   val dep=r.optString("document_kind")=="deposit";if(dep)require(r.getLong("deposit_before")>=0&&r.getLong("deposit_after")==r.getLong("deposit_before")+paid)
   val out=Bitmap.createBitmap(1055,1491,Bitmap.Config.ARGB_8888);val x=Canvas(out);val p=Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG);val yellow=Color.rgb(255,204,0)
   fun rect(a:Int,b:Int,w:Int,h:Int,color:Int){p.color=color;x.drawRect(a.toFloat(),b.toFloat(),(a+w).toFloat(),(b+h).toFloat(),p)}
