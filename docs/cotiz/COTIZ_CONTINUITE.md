@@ -151,3 +151,38 @@ Préparer les lots indépendants et lancer leurs recettes en parallèle lorsque 
 
 ### Journal — 29 novembre 2026
 Création du document de continuité, initialisation des 48 lots, des 14 critères B1, du registre de preuves et des contraintes de reprise. Base fonctionnelle inchangée (0 lot vert). Prochaine action de construction : vérifier les dépendances donneuses exactes et créer les contrats B1 isolés, puis qualifier les parcours selon §33. Aucun code ni donnée métier modifiés par cette opération documentaire.
+
+## 9. Reprise officielle et protocole maître — 29 novembre 2026
+**Références de reprise obligatoires :**
+- [Prompt maître COTIZ](COTIZ_PROMPT_MAITRE_EXECUTION.md), commit a9644ce48bf10f9caf830a0c7d3bc7f7a02e2676 ; [AGENTS.md](../../AGENTS.md), c8ba0a0d811fbb386bac268764e5be75af3f931c.
+- [Historique cumulatif des passes B1](COTIZ_CONTINUITE_B1_HISTORIQUE_2026-11-29.md), commit a1c989c02b110a6019a3ca59a79ac46e04f186f9. Les mentions « dépôt inchangé » décrivent les passes historiques, non la présente reprise.
+- [Candidat versionné B1](b1/candidat-2026-11-29/), commit 89e97a66a4a1c121c2cbb0e01bf40c7239335cd3 : 30 fichiers Android, Web/PWA, SQL, gateway, recette et preuve. Empreintes Git des 30 contenus locaux contrôlées avant création de l'arbre ; diff du commit limité au répertoire candidat, ref main vérifiée après mise à jour. Ce répertoire conserve un overlay, pas une intégration active aux chemins apps/ ; les composants communs restent aux chemins monorepo existants. Pas de remplacement des coquilles actives ni de déploiement implicite autorisé ; avant promotion, réconcilier les fichiers, vérifier les déclencheurs CI/Cloudflare et qualifier le banc isolé. Ne jamais exécuter automatiquement les SQL archivés sur la production.
+
+### 9.1 Avancement mesuré
+Départ : 0/14 lots B1 strictement verts, 14 partiels sur l'overlay local ; 0/48 strictement verts au global. Avant cette passe, 59/59 interactions HTTP simulées et 14/14 tests SQL correctifs historiques. Après : 30 fichiers candidats versionnés (contre zéro fichier de cet overlay versionné au départ), 69/69 interactions HTTP simulées, dont 10 cas supplémentaires ; 12/12 scénarios SQL de non-régression rejoués sur le backend hébergé. Les résultats historiques et les relances ne sont pas additionnés comme scénarios uniques.
+- Corrections transverses de la présente passe : la passerelle expose exclusivement des erreurs SQL allowlistées conflict/capacity_exceeded/invalid_capacity en HTTP 409, sans détails internes ; contrôle du sujet et de l'UUID de session, validation appareil avant Auth, rejet des payloads non objets ; les clients candidats interprètent le conflit, Android marque l'événement conflict, Web utilise la gestion existante ; cohérence action/groupe du brouillon à l'enqueue et au replay, garde de rafraîchissement Web après déconnexion. Ces corrections sont dans l'overlay versionné, non déployées. Syntaxe TSX et typage strict des modules autonomes/gateway contrôlés localement, pas de build complet.
+- Preuves : [campagne HTTP élargie](b1/candidat-2026-11-29/preuves/gateway-expanded-results.json), [script](b1/candidat-2026-11-29/preuves/gateway-expanded.cjs), [typage autonome](b1/candidat-2026-11-29/preuves/strict-typecheck.log). Les 69 contrôles HTTP utilisent le code candidat et un fournisseur simulé, pas la chaîne UI/Auth/SQL réelle.
+- Base FAMILLE-NAXA : quatre migrations confirmées (20261129135912 cotiz_b1_foundation ; 20261129140036 cotiz_b1_extension ; 20261129140045 cotiz_b1_private_storage ; 20261129143320 cotiz_b1_capacity_and_suspended_history), 20/20 tables RLS, trigger capacité actif, aucune Edge Function COTIZ identifiée. Aucun nouveau DDL ni déploiement.
+- Rejeu SQL groupé avec identités/sessions fictives et sous-transactions annulées : R01 profil, R02 appareils/révocation, R03 QR sélectif/révocation, R04 brouillon KYC vide/refus, R05 invitation/mandat, R06 candidature, R07 habilitation/AAL déclaré, R08 approbation/activation, R09 assistance, R10 idempotence/audit, R11 affiliation/isolation, R12 plafond/suspension. Marqueurs R01_PASS_ROLLED_BACK à R12_PASS_ROLLED_BACK observés, 12/12. Aucun vrai jeton Auth, challenge MFA ni pièce KYC ; fixtures non conservées. Postvol : zéro profil, groupe, membership, appareil, agent, KYC, audit, reçu et fichier Storage. Les scénarios SQL ne sont pas les mêmes appels que les interactions HTTP simulées.
+
+### 9.2 Registre B1 courant (distinct du registre initial §3)
+| Lot | Qualification stricte | Acquis actuels / manque discriminant |
+|---|---|---|
+| 01 | JAUNE | HTTP simulé ; vraie inscription/phone vérifié/récupération de bout en bout et consentements réels non prouvés. |
+| 02 | JAUNE | RPC révocation et erreurs de session vérifiées ; PIN, biométrie, verrou et vraie session multi-appareils non qualifiés. |
+| 03 | JAUNE | R01 préférences et nom ; avatar privé et UI intégrée non qualifiés. |
+| 04 | JAUNE/BLOQUÉ | R04 dossier vide et refus ; KYC réel interdit, décision humaine complète, pièces synthétiques isolées, rétention et GPS/alternative à qualifier. |
+| 05 | JAUNE | R03 partage/révocation ; rendu/scan réel et expiration à qualifier. |
+| 06 | JAUNE | R11/R12 appartenance, affiliation et séparation historique ; UI multi-groupe et portée de l'historique suspendu à confirmer. |
+| 07 | JAUNE | R05/R06/R12 adhésion/mandat/plafond ; liens/QR invitation, rôles personnalisés, délégations, vraie concurrence à terminer/qualifier. |
+| 08 | JAUNE | R07/R08 approbation distincte ; dossier partenaire et véritables preuves MFA/compléments à terminer. |
+| 09 | JAUNE | SQL séparation partielle et audit ; matrice exhaustive permissions et incompatibilités non fermée. |
+| 42 | JAUNE | FR/EN, préférences et réduction d'animation candidates ; couverture UI/accessibilité non démontrée ; voix selon B5. |
+| 45 | JAUNE | R09 assistance ; FAQ et Livechat/support central intégré à terminer/qualifier. |
+| 46 | JAUNE | RLS/stockage privé et quatre migrations ; vrais liens temporaires et restauration complète non prouvés. |
+| 47 | JAUNE | R10 et M15 historiques, conflits HTTP corrigés ; file client/Room/IndexedDB, reprise réseau et conflits réels non qualifiés. |
+| 48 | JAUNE | Overlay Android/PWA versionné ; intégration active, compilation, navigation Chromium/Android et CI exact SHA non démontrées. |
+
+### 9.3 Portes et blockers
+Construction : partielle, 14 lots candidats sur 14, 0 intégralement qualifié ; migrations existantes : 4/4 vert sur cible hébergée autorisée antérieurement ; E2E applicatif : bloqué ; E2E technique : partiel ; E2E métier : partiel (HTTP simulé + RPC réels non reliés) ; non-régression ciblée : verte dans ses périmètres, CI complète non prouvée. Dénominateurs inchangés : B1 0/14 strictement verts, global 0/48. Pas de B2.
+Le réseau du conteneur ne résout pas github.com et npm cache incomplet ; Gradle/SDK Android absents, restriction Chromium historique inchangée et pas de véritable gateway/GoTrue/Storage intégrés ni banc de restauration. Aucune tentative de contournement. Les sources sont désormais récupérables depuis GitHub et le prompt impose de reprendre sans refaire les acquis. Pour fermer B1 : obtenir un environnement isolé autorisé avec dépendances et SDK ; intégrer l'overlay avec garde anti-déploiement, terminer les exigences manquantes (priorités 01/04/07/09/46/47), lancer P3/P4/P5 en bulk, corriger et prouver les six portes. Aucun déploiement applicatif, collecte KYC, nouvelle migration, coût ou autre bulk engagé par la présente passe ; commits documentaires/candidats marqués skip ci, aucune CI déclenchée manuellement ni succès CI revendiqué.
