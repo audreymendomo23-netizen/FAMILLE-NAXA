@@ -30,3 +30,8 @@ for(const node of document.querySelectorAll('main .section, main .editorial-phot
 }
 
 const supportForm=document.querySelector('#central-support-form');if(supportForm)supportForm.addEventListener('submit',event=>{event.preventDefault();const product=document.querySelector('#chat-product').value,message=document.querySelector('#chat-message').value;const link=supportMailto(product,message,lang);document.querySelector('#chat-status').textContent=T('Le message n’a pas été envoyé par le portail. Vérifiez et envoyez-le depuis votre messagerie.');window.location.href=link;});
+
+// Defer large existing logos until their actual viewport proximity; independent of motion settings.
+const deferredLogos=[...document.querySelectorAll('img[data-gallery-src]')];
+const loadGalleryLogo=img=>{img.src=img.dataset.gallerySrc;delete img.dataset.gallerySrc;};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){loadGalleryLogo(e.target);io.unobserve(e.target);}},{rootMargin:'120px'});for(const img of deferredLogos)io.observe(img);}else deferredLogos.forEach(loadGalleryLogo);

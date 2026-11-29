@@ -37,7 +37,7 @@ for(const a of media.assets){
  if(gitHash!==a.gitBlob)throw Error('Media blob mismatch: '+a.id);
  await mkdir(path.join(dist,'media'),{recursive:true});await copyFile(path.join(root,a.file),path.join(dist,a.file));const [width,height]=nativeSize(bytes);if(!width||!height)throw Error('Invalid image size');mediaFiles.set(a.id,{...a,width,height});
 }
-function logo(id,lazy=false){const a=mediaFiles.get('brand-'+id);return a?'<img class="product-logo" src="/'+esc(a.file)+'" alt="'+esc(a.alt)+'" width="'+a.width+'" height="'+a.height+'" '+(lazy?'loading="lazy" ':'')+'decoding="async">':'';}
+function logo(id,lazy=false){const a=mediaFiles.get('brand-'+id);if(!a)return '';const attrs=' class="product-logo" alt="'+esc(a.alt)+'" width="'+a.width+'" height="'+a.height+'" decoding="async"';const full='<img'+attrs+' src="/'+esc(a.file)+'">';return lazy?'<img'+attrs+' data-gallery-src="/'+esc(a.file)+'"><noscript>'+full+'</noscript>':full;}
 function photo(id,animate=false,priority=false){const a=mediaFiles.get(id);if(!a||a.kind!=='visual')return '';return '<figure class="editorial-photo'+(animate?' motion':'')+'"><picture><img src="/'+esc(a.file)+'" width="'+a.width+'" height="'+a.height+'" alt="'+esc(a.alt)+'" '+(priority?'fetchpriority="high"':'loading="lazy"')+' decoding="async"></picture><figcaption>'+esc(a.alt)+'</figcaption></figure>';}
 function gallery(ids){const figures=ids.map(id=>photo(id,true)).filter(Boolean);return figures.length?'<div class="editorial-gallery">'+figures.join('')+'</div>':'';}
 function brandGallery(){return '<ul class="brand-gallery">'+products.filter(p=>mediaFiles.has('brand-'+p.slug)).map(p=>'<li><a href="/solutions/'+p.slug+'/" aria-label="'+esc(p.name)+'">'+logo(p.slug,true)+'</a></li>').join('')+'</ul>';}
