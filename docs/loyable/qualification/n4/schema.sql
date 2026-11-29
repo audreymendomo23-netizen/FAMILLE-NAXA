@@ -25,6 +25,7 @@ create table public.ly_property_finance_receipt(source_id uuid not null,kind tex
 create table public.ly_property_tenant_contact(
  membership_id uuid primary key references public.ly_auth_tenant_memberships(id),org_id uuid not null references public.ly_auth_orgs(id),
  phone text not null default '' check(phone='' or phone ~ '^[+]?[0-9]{7,15}$'),
+ email text not null default '' check(length(email)<=254 and (email='' or email ~ '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$')),civilite text not null default '' check(civilite in ('','m','mme')),
  contact_name text not null default '' check(length(contact_name)<=120),
  contact_phone text not null default '' check(contact_phone='' or contact_phone ~ '^[+]?[0-9]{7,15}$'),
  updated_by uuid not null references public.ly_auth_accounts(id),updated_at timestamptz not null default now(),
@@ -32,7 +33,7 @@ create table public.ly_property_tenant_contact(
 create table public.ly_property_event(org_id uuid not null,actor uuid not null,device uuid not null,event_id uuid not null,operation text not null,input jsonb not null,result jsonb not null,created_at timestamptz not null default now(),primary key(org_id,actor,device,event_id));
 do $ly$declare t text;begin foreach t in array array['ly_property_unit','ly_property_unit_photo','ly_property_month_target','ly_property_building','ly_property_unit_profile','ly_property_principal','ly_property_commission_agreement','ly_property_principal_assignment','ly_property_lease','ly_property_due','ly_property_payment','ly_property_receipt','ly_property_quittance','ly_property_charge','ly_property_deposit','ly_property_deposit_receipt','ly_property_finance_receipt','ly_property_tenant_contact','ly_property_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$ly$;
 grant update(label) on public.ly_property_unit to service_role;
-grant update(phone,contact_name,contact_phone,updated_by,updated_at) on public.ly_property_tenant_contact to service_role;
+grant update(phone,email,civilite,contact_name,contact_phone,updated_by,updated_at) on public.ly_property_tenant_contact to service_role;
 create function public.ly_property_workspace(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $ly$
 declare eid uuid; old public.ly_property_event%rowtype; u public.ly_property_unit%rowtype; l public.ly_property_lease%rowtype; d public.ly_property_due%rowtype; m public.ly_auth_tenant_memberships%rowtype; revision bigint; prior_count integer; total bigint; rent bigint; vdate date; enddate date; site uuid; label text; result jsonb; amt bigint; channel text; ref text; receipt jsonb; previous_balance bigint; due_balance bigint; daynum integer; month_start date; month_end date; generated integer:=0; candidate date; vkind text; vnote text; vquote uuid; event_input jsonb; phone_value text; contact_value text; contact_phone_value text;
 begin
@@ -51,6 +52,8 @@ begin
  'memberships',coalesce((select jsonb_agg(jsonb_build_object('id',tm.id,'site_id',tm.site_id,'name',a.display_name) order by a.display_name) from public.ly_auth_tenant_memberships tm join public.ly_auth_accounts a on a.id=tm.tenant_id where tm.landlord_org_id=p_org and tm.state='active' and a.active),'[]'::jsonb),
  'tenant_directory',coalesce((select jsonb_agg(jsonb_build_object('id',tm.id,'site_id',tm.site_id,'name',a.display_name,'state',tm.state,
  'phone',case when tm.state='active' and a.active then coalesce(tc.phone,'') else '' end,
+ 'email',case when tm.state='active' and a.active then coalesce(tc.email,'') else '' end,
+ 'civilite',case when tm.state='active' and a.active then coalesce(tc.civilite,'') else '' end,
  'contact_name',case when tm.state='active' and a.active then coalesce(tc.contact_name,'') else '' end,
  'contact_phone',case when tm.state='active' and a.active then coalesce(tc.contact_phone,'') else '' end,
  'editable',tm.state='active' and a.active) order by a.display_name,tm.id)
@@ -124,9 +127,10 @@ begin
   if jsonb_typeof(p_input->'phone') is distinct from 'string' or jsonb_typeof(p_input->'contact_name') is distinct from 'string' or jsonb_typeof(p_input->'contact_phone') is distinct from 'string' then return null;end if;
   phone_value:=trim(p_input->>'phone');contact_value:=trim(p_input->>'contact_name');contact_phone_value:=trim(p_input->>'contact_phone');
   if (phone_value<>'' and phone_value !~ '^[+]?[0-9]{7,15}$') or length(contact_value)>120 or (contact_phone_value<>'' and contact_phone_value !~ '^[+]?[0-9]{7,15}$') or (contact_value='')<>(contact_phone_value='') then return null;end if;
-  insert into public.ly_property_tenant_contact(membership_id,org_id,phone,contact_name,contact_phone,updated_by)
-   values(m.id,p_org,phone_value,contact_value,contact_phone_value,p_actor)
-   on conflict(membership_id) do update set phone=excluded.phone,contact_name=excluded.contact_name,contact_phone=excluded.contact_phone,updated_by=excluded.updated_by,updated_at=now()
+  if (p_input ? 'email' and (jsonb_typeof(p_input->'email') is distinct from 'string' or length(trim(p_input->>'email'))>254 or (trim(p_input->>'email')<>'' and trim(p_input->>'email') !~ '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$'))) or (p_input ? 'civilite' and (jsonb_typeof(p_input->'civilite') is distinct from 'string' or p_input->>'civilite' not in ('','m','mme'))) then return null;end if;
+  insert into public.ly_property_tenant_contact(membership_id,org_id,phone,email,civilite,contact_name,contact_phone,updated_by)
+   values(m.id,p_org,phone_value,trim(coalesce(p_input->>'email','')),coalesce(p_input->>'civilite',''),contact_value,contact_phone_value,p_actor)
+   on conflict(membership_id) do update set phone=excluded.phone,email=case when p_input ? 'email' then excluded.email else ly_property_tenant_contact.email end,civilite=case when p_input ? 'civilite' then excluded.civilite else ly_property_tenant_contact.civilite end,contact_name=excluded.contact_name,contact_phone=excluded.contact_phone,updated_by=excluded.updated_by,updated_at=now()
    where ly_property_tenant_contact.org_id=p_org;
   if not found then return null;end if;
  elsif p_operation='rename_unit' then
@@ -277,8 +281,12 @@ create table public.ly_property_lease_renewal(previous_id uuid primary key refer
 create table public.ly_property_journal_share(id uuid primary key,org_id uuid not null references public.ly_auth_orgs(id),actor uuid not null references public.ly_auth_accounts(id),device_id uuid not null references public.ly_auth_devices(id),token_hash text not null unique check(token_hash ~ '^[a-f0-9]{64}$'),month text not null check(month ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'),snapshot jsonb not null check(jsonb_typeof(snapshot)='object'),created_at timestamptz not null default now(),expires_at timestamptz not null check(expires_at>created_at and expires_at<=created_at+interval '72 hours'));
 create table public.ly_property_journal_share_revocation(share_id uuid primary key references public.ly_property_journal_share(id),actor uuid not null references public.ly_auth_accounts(id),revoked_at timestamptz not null default now());
 create table public.ly_property_reminder_external_attestation(id uuid primary key,org_id uuid not null references public.ly_auth_orgs(id),reminder_id uuid not null references public.ly_property_reminder(id),actor uuid not null references public.ly_auth_accounts(id),status text not null check(status in ('sent_reported','received_reported')),reference text not null check(length(trim(reference)) between 5 and 240),created_at timestamptz not null default now());
+create table public.ly_property_mail_job(id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_auth_orgs(id),membership_id uuid not null references public.ly_auth_tenant_memberships(id),due_id uuid not null references public.ly_property_due(id),receipt_lookup uuid references public.ly_property_receipt(lookup_id),kind text not null check(kind in ('due','receipt')),stage text not null check(stage in ('before3','due0','late3','late7','late15','manual','receipt')),source text not null check(source in ('automatic','manual')),request_id uuid not null default gen_random_uuid(),created_at timestamptz not null default now(),check((kind='receipt')=(receipt_lookup is not null)),unique(org_id,request_id));
+create unique index ly_property_mail_due_auto on public.ly_property_mail_job(due_id,stage) where source='automatic' and kind='due';
+create unique index ly_property_mail_receipt_auto on public.ly_property_mail_job(receipt_lookup) where source='automatic' and kind='receipt';
+create table public.ly_property_mail_sent(job_id uuid primary key references public.ly_property_mail_job(id),provider_message_id text not null check(length(provider_message_id) between 1 and 250),accepted_at timestamptz not null default now());
 create table public.ly_property_bulk_event(actor uuid not null,org_id uuid not null,device uuid not null,event_id uuid not null,operation text not null,input jsonb not null,result jsonb not null,primary key(actor,org_id,device,event_id));
-do $bulk$declare t text;begin foreach t in array array['ly_property_expense_proof','ly_property_contract','ly_property_contract_revocation','ly_property_declaration','ly_property_declaration_decision','ly_property_declaration_proof','ly_property_batch','ly_property_reminder','ly_property_reminder_decision','ly_property_rebill','ly_property_reminder_delivery','ly_property_reminder_read','ly_property_rebill_payment','ly_property_advance','ly_property_advance_refund','ly_property_advance_allocation','ly_property_lease_request','ly_property_lease_request_decision','ly_property_renewal_reminder','ly_property_lease_notice','ly_property_lease_close','ly_property_lease_renewal','ly_property_journal_share','ly_property_journal_share_revocation','ly_property_reminder_external_attestation','ly_property_bulk_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$bulk$;
+do $bulk$declare t text;begin foreach t in array array['ly_property_expense_proof','ly_property_contract','ly_property_contract_revocation','ly_property_declaration','ly_property_declaration_decision','ly_property_declaration_proof','ly_property_batch','ly_property_reminder','ly_property_reminder_decision','ly_property_rebill','ly_property_reminder_delivery','ly_property_reminder_read','ly_property_rebill_payment','ly_property_advance','ly_property_advance_refund','ly_property_advance_allocation','ly_property_lease_request','ly_property_lease_request_decision','ly_property_renewal_reminder','ly_property_lease_notice','ly_property_lease_close','ly_property_lease_renewal','ly_property_journal_share','ly_property_journal_share_revocation','ly_property_reminder_external_attestation','ly_property_mail_job','ly_property_mail_sent','ly_property_bulk_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$bulk$;
 create function public.ly_property_bulk(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $bulk$
 declare is_owner boolean;is_tenant boolean;eid uuid;old public.ly_property_bulk_event%rowtype;l public.ly_property_lease%rowtype;d public.ly_property_due%rowtype;ct public.ly_property_contract%rowtype;decl public.ly_property_declaration%rowtype;rem public.ly_property_reminder%rowtype;ex public.ly_property_charge%rowtype;rb public.ly_property_rebill%rowtype;av public.ly_property_advance%rowtype;target_org uuid;amt bigint;bal bigint;total bigint:=0;ch text;ref text;note text;choice text;lev integer;part jsonb;alloc jsonb:='[]';pid uuid;ids uuid[]:='{}';res jsonb;result jsonb;month text;site uuid;notice_date date;end_date date;
 begin
@@ -290,6 +298,7 @@ begin
   return jsonb_build_object('ok',true,'data',jsonb_build_object(
   'leases',coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'unit',u.label,'starts_on',x.starts_on,'ends_on',x.ends_on,'monthly_rent',x.monthly_rent,'closed_at',(select cl.closed_at from public.ly_property_lease_close cl where cl.lease_id=x.id),'renewed_to',(select rn.next_id from public.ly_property_lease_renewal rn where rn.previous_id=x.id)) order by x.starts_on,x.id) from public.ly_property_lease x join public.ly_property_unit u on u.id=x.unit_id join public.ly_auth_tenant_memberships m on m.id=x.membership_id where (is_owner and x.org_id=p_org) or (is_tenant and m.tenant_id=p_actor and m.state='active' and public.ly_bill_active(x.org_id))),'[]'::jsonb),
   'lease_requests',coalesce((select jsonb_agg(jsonb_build_object('id',q.id,'lease_id',q.lease_id,'kind',q.kind,'proposed_on',q.proposed_on,'note',q.note,'state',coalesce(v.decision,'pending'),'decision_note',v.note,'created_at',q.created_at) order by q.created_at,q.id) from public.ly_property_lease_request q left join public.ly_property_lease_request_decision v on v.request_id=q.id join public.ly_property_lease x on x.id=q.lease_id join public.ly_auth_tenant_memberships m on m.id=x.membership_id where (is_owner and q.org_id=p_org) or (is_tenant and q.tenant_id=p_actor and m.tenant_id=p_actor and m.state='active' and public.ly_bill_active(q.org_id))),'[]'::jsonb),
+  'mail_notifications',case when is_owner then coalesce((select jsonb_agg(jsonb_build_object('id',j.id,'kind',j.kind,'stage',j.stage,'source',j.source,'due_on',d.due_on,'tenant',a.display_name,'created_at',j.created_at,'sent_at',s.accepted_at,'has_email',coalesce(c.email,'')<>'') order by j.created_at desc,j.id) from (select * from public.ly_property_mail_job where org_id=p_org order by created_at desc limit 100)j join public.ly_property_due d on d.id=j.due_id and d.org_id=j.org_id join public.ly_auth_tenant_memberships m on m.id=j.membership_id and m.landlord_org_id=j.org_id join public.ly_auth_accounts a on a.id=m.tenant_id left join public.ly_property_tenant_contact c on c.membership_id=m.id and c.org_id=j.org_id left join public.ly_property_mail_sent s on s.job_id=j.id),'[]'::jsonb) else '[]'::jsonb end,
   'journal_shares',case when is_owner then coalesce((select jsonb_agg(jsonb_build_object('id',s.id,'month',s.month,'expires_at',s.expires_at,'revoked',exists(select 1 from public.ly_property_journal_share_revocation r where r.share_id=s.id)) order by s.created_at desc) from (select * from public.ly_property_journal_share where org_id=p_org order by created_at desc limit 50)s),'[]'::jsonb) else '[]'::jsonb end,
   'external_reminder_attestations',case when is_owner then coalesce((select jsonb_agg(jsonb_build_object('id',e.id,'reminder_id',e.reminder_id,'status',e.status,'reference',e.reference,'created_at',e.created_at) order by e.created_at,e.id) from public.ly_property_reminder_external_attestation e where e.org_id=p_org),'[]'::jsonb) else '[]'::jsonb end,
   'renewal_reminders',case when is_owner then coalesce((select jsonb_agg(to_jsonb(r) order by r.remind_on,r.id) from (select distinct on (p.lease_id) p.id,p.lease_id,p.remind_on from public.ly_property_renewal_reminder p join public.ly_property_lease l2 on l2.id=p.lease_id where p.org_id=p_org and not exists(select 1 from public.ly_property_lease_close c where c.lease_id=p.lease_id) and not exists(select 1 from public.ly_property_lease_renewal n where n.previous_id=p.lease_id) order by p.lease_id,p.created_at desc,p.id desc)r),'[]'::jsonb) else '[]'::jsonb end,
@@ -400,7 +409,20 @@ begin
  perform pg_advisory_xact_lock(hashtextextended('loyable-property:'||target_org::text,0));
  select * into old from public.ly_property_bulk_event where actor=p_actor and org_id=p_org and device=p_device and event_id=eid;
  if found then if old.operation=p_operation and old.input=p_input then return old.result;else return jsonb_build_object('ok',false,'error','event_conflict');end if;end if;
- if p_operation='create_journal_share' and is_owner then
+ if p_operation='queue_manual_reminder_email' and is_owner then
+  select * into rem from public.ly_property_reminder where id=(p_input->>'reminder_id')::uuid and org_id=p_org;
+  if not found or p_input->>'confirmed' is distinct from 'true' then return null;end if;
+  res:=public.ly_property_bulk(p_actor,p_org,p_device,'prepare_reminder_share',jsonb_build_object('reminder_id',rem.id));
+  if res->>'ok' is distinct from 'true' then return null;end if;
+  insert into public.ly_property_mail_job(org_id,membership_id,due_id,kind,stage,source,request_id)
+   select p_org,m.id,d.id,'due','manual','manual',eid from public.ly_property_due d join public.ly_property_lease l2 on l2.id=d.lease_id and l2.org_id=d.org_id join public.ly_auth_tenant_memberships m on m.id=l2.membership_id and m.landlord_org_id=d.org_id and m.state='active' join public.ly_property_tenant_contact c on c.membership_id=m.id and c.org_id=d.org_id and c.email<>'' where d.id=rem.due_id and d.org_id=p_org;
+  if not found then return null;end if;
+ elsif p_operation='queue_manual_receipt_email' and is_owner then
+  if p_input->>'confirmed' is distinct from 'true' then return null;end if;
+  insert into public.ly_property_mail_job(org_id,membership_id,due_id,receipt_lookup,kind,stage,source,request_id)
+   select p_org,m.id,d.id,r.lookup_id,'receipt','receipt','manual',eid from public.ly_property_receipt r join public.ly_property_payment p on p.id=r.id and p.org_id=r.org_id join public.ly_property_due d on d.id=p.due_id and d.org_id=p.org_id join public.ly_property_lease l2 on l2.id=d.lease_id and l2.org_id=d.org_id join public.ly_auth_tenant_memberships m on m.id=l2.membership_id and m.landlord_org_id=r.org_id and m.tenant_id=r.tenant_id and m.state='active' join public.ly_property_tenant_contact c on c.membership_id=m.id and c.org_id=r.org_id and c.email<>'' where r.lookup_id=(p_input->>'lookup_id')::uuid and r.org_id=p_org;
+  if not found then return null;end if;
+ elsif p_operation='create_journal_share' and is_owner then
   month:=p_input->>'month';lev:=(p_input->>'hours')::integer;ref:=p_input->>'token_hash';
   if p_input->>'confirmed' is distinct from 'true' or month is null or month !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or lev is null or lev not in (1,24,72) or ref is null or ref !~ '^[a-f0-9]{64}$' then return null;end if;
   res:=public.ly_property_bulk(p_actor,p_org,p_device,'accounting_journal',jsonb_build_object('month',month));
@@ -608,4 +630,38 @@ create function public.ly_property_journal_share_read(p_hash text) returns jsonb
 $journal_share$;
 revoke all on function public.ly_property_journal_share_read(text) from public,anon,authenticated;
 grant execute on function public.ly_property_journal_share_read(text) to service_role;
+create function public.ly_property_mail_on_receipt() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $mail_receipt$
+begin
+ insert into public.ly_property_mail_job(org_id,membership_id,due_id,receipt_lookup,kind,stage,source)
+ select new.org_id,m.id,d.id,new.lookup_id,'receipt','receipt','automatic'
+ from public.ly_property_payment p join public.ly_property_due d on d.id=p.due_id and d.org_id=p.org_id join public.ly_property_lease l on l.id=d.lease_id and l.org_id=d.org_id join public.ly_auth_tenant_memberships m on m.id=l.membership_id and m.landlord_org_id=new.org_id and m.tenant_id=new.tenant_id
+ where p.id=new.id and p.org_id=new.org_id on conflict do nothing;
+ return new;
+end$mail_receipt$;
+revoke all on function public.ly_property_mail_on_receipt() from public,anon,authenticated;
+grant execute on function public.ly_property_mail_on_receipt() to service_role;
+create trigger ly_property_mail_receipt_after_insert after insert on public.ly_property_receipt for each row execute function public.ly_property_mail_on_receipt();
+
+create function public.ly_property_mail_schedule() returns integer language plpgsql security invoker set search_path=pg_catalog,public as $mail_schedule$
+declare n integer;today date:=(now() at time zone 'Africa/Douala')::date;
+begin
+ insert into public.ly_property_mail_job(org_id,membership_id,due_id,kind,stage,source)
+ select d.org_id,m.id,d.id,'due',case today-d.due_on when -3 then 'before3' when 0 then 'due0' when 3 then 'late3' when 7 then 'late7' when 15 then 'late15' end,'automatic'
+ from public.ly_property_due d join public.ly_property_lease l on l.id=d.lease_id and l.org_id=d.org_id join public.ly_auth_tenant_memberships m on m.id=l.membership_id and m.landlord_org_id=d.org_id and m.state='active' join public.ly_auth_accounts a on a.id=m.tenant_id and a.active
+ where d.kind='rent' and today-d.due_on in (-3,0,3,7,15) and public.ly_bill_active(d.org_id)
+ and d.amount>coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=d.id and p.org_id=d.org_id),0)
+ on conflict do nothing;
+ get diagnostics n=row_count;return n;
+end$mail_schedule$;
+revoke all on function public.ly_property_mail_schedule() from public,anon,authenticated;
+grant execute on function public.ly_property_mail_schedule() to service_role;
+
+-- Revalidate live recipient and balance before a future transport reads a job. Never expose to app roles.
+create function public.ly_property_mail_prepare(p_job uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $mail_prepare$
+ select jsonb_build_object('id',j.id,'kind',j.kind,'stage',j.stage,'email',c.email,'civilite',c.civilite,'name',a.display_name,'locale',a.locale,'due_on',d.due_on,'due_id',d.id,'balance',d.amount-coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=d.id and p.org_id=d.org_id),0),'receipt',case when j.kind='receipt' then r.snapshot||jsonb_build_object('lookup_id',r.lookup_id,'issued_at',r.issued_at) else null end)
+ from public.ly_property_mail_job j join public.ly_property_due d on d.id=j.due_id and d.org_id=j.org_id join public.ly_property_lease l on l.id=d.lease_id and l.org_id=d.org_id join public.ly_auth_tenant_memberships m on m.id=j.membership_id and m.id=l.membership_id and m.landlord_org_id=j.org_id and m.state='active' join public.ly_auth_accounts a on a.id=m.tenant_id and a.active join public.ly_property_tenant_contact c on c.membership_id=m.id and c.org_id=j.org_id and c.email<>'' left join public.ly_property_receipt r on r.lookup_id=j.receipt_lookup and r.org_id=j.org_id and r.tenant_id=m.tenant_id
+ where j.id=p_job and public.ly_bill_active(j.org_id) and not exists(select 1 from public.ly_property_mail_sent s where s.job_id=j.id) and ((j.kind='receipt' and r.lookup_id is not null) or (j.kind='due' and d.amount>coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=d.id and p.org_id=d.org_id),0) and (j.source='manual' or (now() at time zone 'Africa/Douala')::date-j.created_at::date<=1)))
+$mail_prepare$;
+revoke all on function public.ly_property_mail_prepare(uuid) from public,anon,authenticated;
+grant execute on function public.ly_property_mail_prepare(uuid) to service_role;
 commit;

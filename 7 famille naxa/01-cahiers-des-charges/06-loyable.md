@@ -233,6 +233,8 @@ Cahier des charges — Loyable · v1.0 · 31 octobre 2026                       
      historique des quittances.
   - Relances graduées préparées en un clic : rappel amical, relance, mise en demeure à valider par le
      bailleur ; ton réglable ; journal des relances.
+  - [V — 29/11/2026] Relances email automatiques serveur, expéditeur contact@naxa.cm (à installer),
+    civilité déclarée M./Mme ou neutre, nom, échéance, montant restant, lien sécurisé LOYABLE de consultation et déclaration du règlement, invitation à contacter le bailleur. Sous le lien : bandeau « Ceci est un message automatique. Merci de ne pas répondre à cet email. Pour toute information, contactez votre bailleur. » Signature L’équipe NAXA et logo officiel NAXA en dessous ; même signature et bandeau pour le mail automatique après confirmation du paiement, reçu PDF en pièce jointe. Envoi manuel également possible. WhatsApp wa.me prérempli contact/message sans signature ni logo NAXA. Échéances notifiées au bailleur ; mention « email envoyé au locataire » uniquement après acceptation réelle par le service d’envoi. Cadence J-3/J/J+3/J+7/J+15, arrêt après solde, mise en demeure soumise à approbation. Fonctionne côté serveur indépendamment de la connexion du bailleur. Aucun encaissement API ajouté.
 
  L4. Charges, travaux et dépenses [V]
  - Charges par bien (eau, électricité, entretien, taxes) ; travaux et réparations avec devis, facture et
