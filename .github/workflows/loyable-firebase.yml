@@ -4,6 +4,7 @@ on:
     branches: [work/loyable-capitalisation-20261129]
     paths:
       - 'apps/android/loyable/**'
+      - 'docs/loyable/qualification/bulk-n0-n2.md'
       - '.github/workflows/loyable-firebase.yml'
   workflow_dispatch:
 permissions:
@@ -46,7 +47,21 @@ jobs:
       - name: Build configured Android client and run existing unit tests
         run: |
           set -euo pipefail
-          gradle --no-daemon :loyable:testDebugUnitTest :loyable:assembleDebug
+          gradle --no-daemon --stacktrace :loyable:testDebugUnitTest :loyable:assembleDebug
           test -s apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
-          echo 'PASS: configured APK built; FCM delivery and backend enrollment not tested'
+          apk=apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
+          # Assert packaged identity without printing resource values or credentials.
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -q "^package: name='cm.naxa.loyable'"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump resources "$apk" > "$RUNNER_TEMP/loyable-apk-resources.txt"
+          python3 - <<'PY'
+          import os, pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"loyable-apk-resources.txt"
+          try:
+              data=p.read_text()
+              for resource,env in (("google_app_id","APP_ID"),("gcm_defaultSenderId","SENDER"),("project_id","PROJECT"),("google_api_key","API_KEY")):
+                  assert "string/"+resource in data and os.environ["LOYABLE_FIREBASE_"+env] in data, "Missing or invalid packaged Firebase resource: "+resource
+          finally:
+              p.unlink(missing_ok=True)
+          PY
+          echo 'PASS: configured APK signed and packaged Firebase identity verified; FCM delivery and backend enrollment not tested'
