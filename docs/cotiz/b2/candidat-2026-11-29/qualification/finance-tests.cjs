@@ -360,3 +360,33 @@
  history=(await ok('b2_snapshot',g,uiToken)).discrepancy_events.filter(x=>x.reconciliation_id===row.id);assert.equal(history.length,3);assert(history.some(x=>x.kind==='resolved'&&Number(x.observed_xaf)===20));
  assert.equal((await ok('b2_snapshot',g,b2member)).discrepancy_events.length,0);
  });
+
+ await check('B2_28_RECURRING_CALENDAR_ANCHOR_AND_NEW_DRAFT',async()=>{
+ const g={group_id:b2group},payload={...g,label:'Fixture recurring January',mode:'fixed',amount_xaf:100,due:'2027-01-31',recurrence:'monthly'};
+ assert.notEqual((await gateway('b2_cycle_create',{...payload,recurrence:'weekly'},uiToken)).status,200);
+ const first=await ok('b2_cycle_create',payload,uiToken),c={...g,cycle_id:first.id};
+ assert.notEqual((await gateway('b2_cycle_next',{...c,label:'Too early'},uiToken)).status,200);
+ await ok('b2_parts_set',{...c,member_id:b2memberId,parts:1},uiToken);const turn=await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:1,position:1},uiToken);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===first.id);assert.equal(ob.due,'2027-01-31');
+ const d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:100,method:'bank',reference:'FIXTURE-RECURRENT-JAN'},b2member);await ok('b2_proof',{...c,id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...c,id:d.id,reason:'fixture'},uiToken);await ok('b2_reconcile',{...c,id:d.id,observed_xaf:100,reason:'fixture'},b2controller);await ok('b2_turn_remit',{...c,id:turn.id,reason:'fixture'},b2controller);await ok('b2_turn_ack',{...c,id:turn.id},b2member);await ok('b2_cycle_close_request',c,uiToken);await ok('b2_cycle_close',c,b2controller);
+ const next={...c,label:'Fixture recurring February'},req=crypto.randomUUID();
+ assert.notEqual((await gateway('b2_cycle_next',next,b2member)).status,200);
+ const feb=await ok('b2_cycle_next',next,uiToken,req);assert.deepEqual(await ok('b2_cycle_next',next,uiToken,req),feb);assert.notEqual((await gateway('b2_cycle_next',next,uiToken)).status,200);
+ const sn=await ok('b2_snapshot',g,uiToken),row=sn.cycles.find(x=>x.id===feb.id);assert.equal(row.state,'draft');assert.equal(row.due,'2027-02-28');assert.equal(row.calendar_anchor,'2027-01-31');assert.equal(row.previous_cycle_id,first.id);assert.equal(row.plan_approved_by,null);assert(!sn.obligations.some(x=>x.cycle_id===feb.id));assert(!sn.turns.some(x=>x.cycle_id===feb.id));assert.notEqual((await gateway('b2_cycle_open',{...g,cycle_id:feb.id},uiToken)).status,200);
+ });
+ await check('B2_29_PLAN_REOPEN_EDIT_AND_REAPPROVAL',async()=>{
+ const g={group_id:b2group},id=(await ok('b2_cycle_create',{...g,label:'Fixture editable plan',mode:'fixed',amount_xaf:100,due:'2027-01-01'},uiToken)).id,c={...g,cycle_id:id};
+ await ok('b2_parts_set',{...c,member_id:b2memberId,parts:2},uiToken);
+ const a=await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:1,position:1},uiToken),b=await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:2,position:2},uiToken);
+ const edit={...c,id:a.id,position:2,reason:'fixture correction'};await ok('b2_turn_plan_approve',c,b2controller);
+ assert.notEqual((await gateway('b2_turn_plan_edit',edit,uiToken)).status,200);assert.notEqual((await gateway('b2_turn_plan_reopen',{...c,reason:'fixture'},b2member)).status,200);
+ await ok('b2_turn_plan_reopen',{...c,reason:'fixture corrected order'},uiToken);assert.notEqual((await gateway('b2_cycle_open',c,uiToken)).status,200);
+ assert.notEqual((await gateway('b2_turn_plan_edit',edit,b2member)).status,200);await ok('b2_turn_plan_edit',edit,uiToken);
+ let sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.turns.find(x=>x.id===a.id).position,2);assert.equal(sn.turns.find(x=>x.id===b.id).position,1);
+ assert.notEqual((await gateway('b2_turn_plan_approve',c,uiToken)).status,200);await ok('b2_turn_plan_approve',c,b2controller);
+ const mandate=(await db.query("select id from public.cz_b1_mandates where group_id=$1 and member_id=$2 and role='controller' and state='accepted'",[b2group,b2controllerId])).rows[0].id;
+ await ok('mandate_revoke',{group_id:b2group,target:mandate},uiToken);assert.notEqual((await gateway('b2_cycle_open',c,uiToken)).status,200);
+ await ok('b2_turn_plan_reopen',{...c,reason:'fixture revoked reviewer'},uiToken);const m=await ok('mandate_offer',{group_id:b2group,target:b2controllerId,role:'controller'},uiToken);await ok('mandate_accept',{id:m.id,accept:true},b2controller);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ assert.notEqual((await gateway('b2_turn_plan_edit',edit,uiToken)).status,200);
+ assert.equal((await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===id).state,'open');
+ });
