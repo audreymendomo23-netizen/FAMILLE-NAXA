@@ -1,4 +1,4 @@
-import {supportMailto} from './support-contact.mjs';
+import {mountSupport} from './livechat-client.mjs';
 import {advise,normalize,tariffs,estimate} from './catalogue.mjs';import {tr,localizedPath} from './i18n.mjs';
 const lang=document.documentElement.lang,T=s=>tr(s,lang),url=s=>localizedPath(s,lang);
 const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
@@ -29,7 +29,7 @@ const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(
 for(const node of document.querySelectorAll('main .section, main .editorial-photo, main .page-intro'))observer.observe(node);
 }
 
-const supportForm=document.querySelector('#central-support-form');if(supportForm)supportForm.addEventListener('submit',event=>{event.preventDefault();const product=document.querySelector('#chat-product').value,message=document.querySelector('#chat-message').value;const link=supportMailto(product,message,lang);document.querySelector('#chat-status').textContent=T('Le message n’a pas été envoyé par le portail. Vérifiez et envoyez-le depuis votre messagerie.');window.location.href=link;});
+mountSupport({lang});
 
 // Defer large existing logos until their actual viewport proximity; independent of motion settings.
 const deferredLogos=[...document.querySelectorAll('img[data-gallery-src]')];

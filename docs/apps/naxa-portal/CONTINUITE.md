@@ -111,3 +111,6 @@ Run 46227216341 : static-contracts vert, browser en échec (1 674 974 octets > 7
 Run 46231064932 : navigateur encore rouge, transfert 1 675 397 octets. Le lazy loading natif ne suffit pas. Déclenchement explicite à 120px de la fenêtre, indépendamment des préférences de mouvement, fallback sans JavaScript et test de décodage après défilement. Budget toujours inchangé. Nouvelle CI à constater.
 
 Run 46231268804 : contrats verts; Chromium bloqué par waitForFunction et la CSP stricte. Remplacement par attente de locators Playwright (sans unsafe-eval), budget inchangé, nouvelle CI à constater.
+
+## Raccordement bidirectionnel — candidat
+Passerelle Cloudflare Pages /api/livechat, même origine, corps limité, whitelist produits, secret serveur uniquement, empreinte HMAC d'adresse pour quota SQL atomique. Widget: disponibilité vérifiée, historique et réponse par polling 5 s, identifiants idempotents et session navigateur, jamais d'envoi annoncé sans confirmation. Email reste accessible. Tests de contrat passerelle avec transport simulé; SQL sur branche CONTROL distincte. Activation refusée par défaut. Restent intégration avec base hébergée, provisionnement agent, secrets Cloudflare, qualification E2E réelle, politique de rétention et smoke avant publication.
