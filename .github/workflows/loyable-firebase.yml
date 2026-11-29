@@ -1,0 +1,52 @@
+name: LOYABLE — Firebase Android configured build
+on:
+  push:
+    branches: [work/loyable-capitalisation-20261129]
+    paths:
+      - 'apps/android/loyable/**'
+      - '.github/workflows/loyable-firebase.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: loyable-firebase-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  configured-android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      LOYABLE_FIREBASE_PROJECT: ${{ vars.LOYABLE_FIREBASE_PROJECT || secrets.LOYABLE_FIREBASE_PROJECT }}
+      LOYABLE_FIREBASE_SENDER: ${{ vars.LOYABLE_FIREBASE_SENDER || secrets.LOYABLE_FIREBASE_SENDER }}
+      LOYABLE_FIREBASE_APP_ID: ${{ vars.LOYABLE_FIREBASE_APP_ID || secrets.LOYABLE_FIREBASE_APP_ID }}
+      LOYABLE_FIREBASE_API_KEY: ${{ vars.LOYABLE_FIREBASE_API_KEY || secrets.LOYABLE_FIREBASE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate dedicated Firebase configuration without logging values
+        run: |
+          node --input-type=module <<'JS'
+          const e=process.env;
+          if(e.LOYABLE_FIREBASE_PROJECT!=='loyable-5a66e'||e.LOYABLE_FIREBASE_SENDER!=='389109647265'||e.LOYABLE_FIREBASE_APP_ID!=='1:389109647265:android:fb43e02c37dcf0f3042de0'||!/^AIza[0-9A-Za-z_-]{35}$/.test(e.LOYABLE_FIREBASE_API_KEY||''))throw Error('LOYABLE_FIREBASE_CONFIG_MISSING_OR_MISMATCH');
+          console.log('PASS: dedicated LOYABLE Android Firebase configuration matches');
+          JS
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build configured Android client and run existing unit tests
+        run: |
+          set -euo pipefail
+          gradle --no-daemon :loyable:testDebugUnitTest :loyable:assembleDebug
+          test -s apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
+          echo 'PASS: configured APK built; FCM delivery and backend enrollment not tested'
