@@ -528,3 +528,22 @@
  await ok('b2_receiver_notice_read',{...q,revision:2},uiToken);assert.equal((await notices(uiToken))[0].action_required,true);
  await ok('b2_sms_credit',{...c,id:d.id,method:'mtn_momo',consent:'yes',sms_text:credit},uiToken);rows=await notices(uiToken);assert.equal(rows.length,1);assert.equal(rows[0].action_required,false);assert.equal(rows[0].payment_state,'declared');assert(!JSON.stringify(rows).includes(debit));assert(!JSON.stringify(rows).includes('237000000901'));
  });
+
+ await check('B2_39_ARREARS_REOPEN_AND_SMS_EXPIRY_GUARD',async()=>{
+ const g=await collectiveFixture('fixed','Fixture rule','COTIZ:B2:sms_mtn=237000000901'),c=await planFixture(g,'fixed');
+ // Special draft obligations are not yet due in the operational register.
+ const yesterday=(await db.query("select ((now() at time zone 'Africa/Douala')::date-1)::text d")).rows[0].d;
+ const special=await ok('b2_extra_obligation',{...c,member_id:b2memberId,obligation_kind:'special',label:'Fixture arrears special',amount_xaf:100,due:yesterday},uiToken);
+ let sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===special.id).overdue,false);assert.equal(sn.obligations.find(x=>x.id===special.id).days_late,0);
+ await ok('b2_expiry_policy',{...c,expiry_days:1},uiToken);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===special.id).overdue,true);assert.equal(sn.obligations.find(x=>x.id===special.id).days_late,1);
+ const d=await ok('b2_declare',{...c,obligation_id:special.id,amount_xaf:100,method:'mtn_momo',reference:'FIXTURE-SMS-EXPIRY'},b2member),q={...c,id:d.id,reason:'Fixture independent review'};
+ const debit='Votre paiement de 100 FCFA a Fixture (237000000901) a ete finalise a 2026-01-01 10:00:00. Identifiant de transaction financiere: FIXTURE-SMS-EXPIRY';
+ await ok('b2_sms_debit',{...c,id:d.id,method:'mtn_momo',consent:'yes',sms_text:debit},b2member);
+ await db.query("update public.cz_b2_declarations set created_at=now()-interval '3 days' where id=$1",[d.id]);
+ assert.notEqual((await gateway('b2_expire',q,b2controller)).status,200);
+ await ok('b2_proof',q,b2member);await ok('b2_confirm',q,uiToken);
+ sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===special.id).overdue,false);assert.equal(Number(sn.obligations.find(x=>x.id===special.id).remaining_xaf),0);
+ await ok('b2_reverse',q,b2controller);sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===special.id).overdue,true);assert.equal(Number(sn.obligations.find(x=>x.id===special.id).remaining_xaf),100);assert.equal(sn.reminders.find(x=>x.id===special.id).stage,'overdue');
+ assert.equal((await ok('b2_snapshot',g,uiToken)).receiver_notices.find(x=>x.id===d.id).can_submit_credit,false);
+ });
