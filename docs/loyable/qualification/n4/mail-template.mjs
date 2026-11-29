@@ -17,7 +17,7 @@ export function composeLoyableMail(job,{logoPng,receiptPdf,receiptFilename}={}){
   body=t.receiptBody;link="https://loyable.naxa.cm/?receipt="+job.receipt.lookup_id;
  }else{
   if(!uuid.test(job.due_id??"")||!/^\d{4}-\d{2}-\d{2}$/.test(job.due_on??"")||!Number.isSafeInteger(job.balance)||job.balance<=0)throw Error("OUTSTANDING_DUE_REQUIRED");
-  body=t.dueBody+" "+job.due_on+" "+t.balance+" "+job.balance+" FCFA. "+t.action;link="https://loyable.naxa.cm/";
+  body=t.dueBody+" "+job.due_on+" "+t.balance+" "+job.balance+" FCFA. "+t.action;link="https://loyable.naxa.cm/?due="+job.due_id;
  }
  const salutation=[t.hello,job.civilite==="m"?t.m:job.civilite==="mme"?t.mme:"",job.name].filter(Boolean).join(" ")+",";
  const cta=receipt?t.receiptLink:t.link;
