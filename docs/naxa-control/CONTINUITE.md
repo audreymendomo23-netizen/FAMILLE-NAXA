@@ -8,3 +8,6 @@ Android reporté. Manifest installable, service worker sans cache des données e
 
 ## Correction CI — 29 novembre
 Run 46141860493 : web vert, SQL en échec de syntaxe sur les délimiteurs dollar de la validation de compte. Délimiteurs corrigés dans le draft et son scénario. Nouvelle campagne à constater; aucun SQL de production appliqué, livechat non raccordé.
+
+## Socle de chat central — candidat
+Tables privées RLS, conversation avec preuve de possession à secret haché, expiration d'accès 7 jours, messages limités et idempotents, accès visiteur exclusivement via rôle serveur, accès agent réservé au profil support avec AAL2/session active. Scénarios SQL de dialogue, rejeu, mauvais jeton et refus anon/finance/AAL1. Le client console dispose du contrat RPC. Reste à construire et qualifier le gateway public avec vérification anti-abus et quotas, l'interface agent/visiteur, la rétention/purge, le provisionnement réel et la qualification sur Supabase réel. Pas de migration ni de déploiement; le chat email reste le seul parcours disponible côté portail. Le test utilise PostgreSQL isolé et ne vaut pas test du gateway ou des JWT réels.
