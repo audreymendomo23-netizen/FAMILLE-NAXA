@@ -17,12 +17,13 @@ import javax.crypto.spec.GCMParameterSpec
  */
 class SessionVault(context: Context) {
     private val preferences = context.getSharedPreferences("loyable_secure_session", Context.MODE_PRIVATE)
-    fun save(refreshToken: String) {
+    internal fun save(session: NativeSession) {
+        val refreshToken = requireNotNull(session.refresh)
         require(refreshToken.length >= 20)
-        check(preferences.edit().putString("refresh", encrypt(refreshToken)).commit())
+        check(preferences.edit().putString("refresh", encrypt(org.json.JSONObject().put("token",refreshToken).put("member",session.member).put("org",session.org).put("device",session.device).toString())).commit())
     }
 
-    fun loadRefreshToken(): String? = preferences.getString("refresh", null)?.let(::decrypt)
+    internal fun loadBinding(): org.json.JSONObject? = runCatching { org.json.JSONObject(preferences.getString("refresh", null)?.let(::decrypt) ?: return null) }.getOrNull()
 
 
 

@@ -1,16 +1,17 @@
-// Adapted from ZIPPLE session.mjs. No token in persistent browser storage.
+// NAXA SERVICES action contract, bridged through same-origin HttpOnly session gateway.
 export function parseSession(j,now=Date.now()){
- if(!j||j.app_id!=="LOYABLE"||typeof j.member_id!=="string"||!j.member_id.trim()||typeof j.organization_id!=="string"||!j.organization_id.trim()||!["owner","manager","concierge","tenant","publisher","support"].includes(j.role)||!Number.isSafeInteger(j.expires_at)||j.expires_at<=now||!Array.isArray(j.sites)||j.sites.some(s=>!s||typeof s.id!=="string"||!s.id.trim()||typeof s.name!=="string")||new Set(j.sites.map(s=>s.id)).size!==j.sites.length||"refresh_token" in j||"access_token" in j)throw Error("invalid_session");
- return Object.freeze({app_id:j.app_id,member_id:j.member_id,organization_id:j.organization_id,role:j.role,expires_at:j.expires_at,sites:Object.freeze(j.sites.map(s=>Object.freeze({id:s.id,name:s.name})))});
+ const a=j?.account;
+ if(j?.app_code!=="loyable"||!a||typeof a.member_id!=="string"||!a.member_id.trim()||typeof a.organization_id!=="string"||!a.organization_id.trim()||!["owner","manager","concierge","tenant","publisher","support"].includes(a.role_code)||typeof j.device_id!=="string"||!j.device_id||!Number.isSafeInteger(j.expires_in)||j.expires_in<1||j.expires_in>86400||typeof j.require_password_change!=="boolean"||!Array.isArray(a.active_site_ids)||a.active_site_ids.some(x=>typeof x!=="string"||!x.trim())||new Set(a.active_site_ids).size!==a.active_site_ids.length||"refresh_token" in j||"access_token" in j)throw Error("invalid_session");
+ return Object.freeze({member_id:a.member_id,organization_id:a.organization_id,role:a.role_code,device_id:j.device_id,expires_at:now+j.expires_in*1000,require_password_change:j.require_password_change,legalAccepted:Array.isArray(a.accepted_legal_documents)&&["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))});
 }
 export async function request(action,body={},fetcher=fetch){
- if(!["login","refresh","logout","recovery"].includes(action))throw Error("invalid_action");
- const r=await fetcher("/session/"+action,{method:"POST",credentials:"same-origin",cache:"no-store",redirect:"error",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,app_id:"LOYABLE"})});
- if(!r.ok)throw Error("request_failed");
+ if(!["login","refresh","logout","request_recovery","change_password"].includes(action))throw Error("invalid_action");
+ const r=await fetcher("/session/"+action,{method:"POST",credentials:"same-origin",cache:"no-store",redirect:"error",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,action,app_code:"loyable"})});
+ if(!r.ok){const e=Error("request_failed");e.status=r.status;throw e}
  return r.status===204?null:r.json();
 }
 export async function login(identifier,password,remember,fetcher=fetch){
- if(!identifier.trim()||!password)throw Error("invalid_credentials");
- return parseSession(await request("login",{identifier:identifier.trim(),password,remember_device:remember===true},fetcher));
+ if(!/^LY-[A-Z0-9]{4,12}$/.test(identifier.trim().toUpperCase())||!password)throw Error("invalid_credentials");
+ return parseSession(await request("login",{identifier:identifier.trim().toUpperCase(),password,remember_device:remember===true},fetcher));
 }
 export async function restore(fetcher=fetch){return parseSession(await request("refresh",{},fetcher))}
