@@ -33,3 +33,32 @@ jobs:
           persist-credentials: false
       - name: LOYABLE isolated commercial and access contract
         run: node --test docs/loyable/qualification/policy.test.mjs
+
+  postgres-isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_n0
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_n0"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Isolated PostgreSQL 17 RLS and access contracts
+        run: docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n0 -v ON_ERROR_STOP=1 < docs/loyable/qualification/backend-isolation.sql
+  sla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Proposed SLA clock and acknowledgement tests
+        run: node --test docs/loyable/qualification/sla.test.mjs
