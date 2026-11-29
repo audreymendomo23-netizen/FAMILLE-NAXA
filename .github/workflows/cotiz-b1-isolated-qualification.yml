@@ -9,8 +9,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: cotiz-b1-isolated-qualification
-  cancel-in-progress: true
+  group: cotiz-b1-isolated-qualification-${{ github.sha }}
+  cancel-in-progress: false
 jobs:
   contracts:
     runs-on: ubuntu-24.04
@@ -136,11 +136,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+      - uses: android-actions/setup-android@v3
       - name: Préparer le build COTIZ seulement
         run: |
           set -euo pipefail
           bash docs/cotiz/b1/candidat-2026-11-29/qualification/prepare.sh "$RUNNER_TEMP/cotiz-lab"
-          sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
+          SDK_MANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDK_MANAGER" ]; then SDK_MANAGER="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}/cmdline-tools/latest/bin/sdkmanager"; fi
+          test -x "$SDK_MANAGER"
+          "$SDK_MANAGER" --install 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
           gradle -p "$RUNNER_TEMP/cotiz-lab" --no-daemon :cotiz:assembleDebug :cotiz:testDebugUnitTest
       - name: Activer KVM pour le runner éphémère
         run: |
