@@ -1,5 +1,15 @@
 import {detailEn,preparationEn} from './product-content.mjs';
 export const en = {...detailEn,...preparationEn,
+"Vous contactez le support client de l’entreprise NAXA, pour toutes ses solutions.":"You are contacting NAXA company customer support for all its solutions.",
+"Le chat en direct n’est pas encore disponible. Vous pouvez joindre le support central par e-mail.":"Live chat is not available yet. You can reach central support by email.",
+"Ouvrir mon logiciel de messagerie":"Open my email application",
+"Le message n’a pas été envoyé par le portail. Vérifiez et envoyez-le depuis votre messagerie.":"The portal has not sent the message. Review and send it from your email application.",
+"Support client de l’entreprise":"Company customer support",
+"Pour toute question concernant les solutions et services de l’entreprise NAXA :":"For questions about NAXA company solutions and services:",
+"Pour les demandes commerciales et les partenariats :":"For business enquiries and partnerships:",
+"Demande d’assistance":"Support enquiry",
+"Ne transmettez pas de mot de passe, code de paiement ou donnée médicale.":"Do not send passwords, payment codes or medical information.",
+
 "Découvrez nos solutions":"Explore our solutions",
 "Visuel NAXA : recherche de médicaments":"NAXA visual: medicine search",
 "Visuel NAXA : dispositifs médicaux":"NAXA visual: medical devices",

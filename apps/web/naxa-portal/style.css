@@ -29,3 +29,5 @@ main>.page-intro,main>.hero>div{animation:page-arrive .55s ease-out both}
 .site-footer{padding-bottom:110px}
 @media(max-width:760px){.editorial-gallery{grid-template-columns:1fr}.chat-widget{right:18px;bottom:18px}.chat-launch{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){.chat-wave,.reveal-visible,main>.page-intro,main>.hero>div{animation:none!important}}
+
+#central-support-form label{font-size:13px}#central-support-form select,#central-support-form textarea{margin:4px 0 10px;padding:8px;font-size:14px}.chat-send{font-size:14px;margin:0;width:100%;justify-content:center}.chat-address a{text-decoration:underline;overflow-wrap:anywhere}
