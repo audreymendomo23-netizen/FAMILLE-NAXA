@@ -104,6 +104,15 @@ class RealNativeJourneysTest{
   rule.onNodeWithTag("property-confirm").performScrollTo().performClick();click("Confirmer l’encaissement");visible("ANDROID-RENT-01 — 20000 FCFA")
   click("Loyers");visible("2026-12-05 — Solde : 30000 FCFA")
   assertEquals(30000L,api.property(s,"list").getJSONArray("dues").getJSONObject(0).getLong("balance"))
+  val lookup=api.property(s,"list").getJSONArray("payments").getJSONObject(0).getString("lookup_id")
+  val archived=api.receipt(s,lookup);assertEquals(20000L,archived.getLong("paid"));assertEquals(30000L,archived.getLong("remaining"))
+  click("Encaissements");click("Retrouver le reçu");visible("Télécharger le reçu (PNG)");visible("Télécharger le reçu (PDF)");visible("Partager le reçu (PNG)");visible("Partager le reçu (PDF)")
+  val bitmap=ReceiptRender.compose(rule.activity,archived)
+  val pixels=IntArray(255*255);bitmap.getPixels(pixels,0,255,705,1120,255,255)
+  assertEquals(ReceiptRender.link(archived),MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(255,255,pixels)))).text)
+  val png=java.io.ByteArrayOutputStream();LandlordSticker.png(bitmap,png);val decoded=android.graphics.BitmapFactory.decodeByteArray(png.toByteArray(),0,png.size());assertEquals(1055,decoded.width);assertEquals(1491,decoded.height);decoded.recycle()
+  val file=java.io.File.createTempFile("receipt-ci",".pdf",rule.activity.cacheDir);try{file.outputStream().use{LandlordSticker.pdf(bitmap,it)};android.graphics.pdf.PdfRenderer(android.os.ParcelFileDescriptor.open(file,android.os.ParcelFileDescriptor.MODE_READ_ONLY)).use{renderer->assertEquals(1,renderer.pageCount);renderer.openPage(0).use{page->assertEquals(595,page.width);assertEquals(842,page.height)}}}finally{file.delete();bitmap.recycle()}
+  assertEquals(archived.toString(),api.receipt(s,lookup).toString())
  }
  @Test fun tenantUniversalAccountAndMembership(){
   val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord")

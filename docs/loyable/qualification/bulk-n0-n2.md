@@ -43,3 +43,5 @@ N4 Compose connecté : 4e parcours obligatoire, création logement, bail, éché
 N4 reçu officiel : PNG/PDF partageables, QR opaque durable, archive immuable transactionnelle, accès authentifié propriétaire ou locataire historique y compris après suspension/fin rattachement. Reprise du moteur sticker PNG/PDF. Arriérés calculés à partir des soldes échus, sans double report. N3 : coroutine Compose stable pendant reprise ; pas d'écriture d'état en annulation. Recettes de stockage et export à confirmer.
 
 N4 : reprise d'arriérés historiques justifiés par période avant bail, refus doublons, archive antérieure immuable. Reçu Web/Android : PNG/PDF, partage système (Web fallback téléchargement), QR URL stable sans données nominatives, recettes Chromium téléchargement et lecture après navigation. Android FileProvider privé et export SAF. Aucun faux paiement ni quittance prématurée.
+
+N4 recettes supplémentaires : paiement final avec arriérés distincts, archive historique inchangée, projection arriérés 80 000, import historique UI Web, lecture QR natif ZXing, PNG décodé, PDF A4 ouvert par PdfRenderer, contrôles boutons téléchargement/partage. Lancement simultané.

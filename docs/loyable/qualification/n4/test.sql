@@ -40,6 +40,12 @@ begin
  if public.ly_property_workspace(a,o,dev,'import_arrears',inp)->>'ok' is distinct from 'true' then raise exception 'arrears import';end if;
  if public.ly_property_workspace(a,o,dev,'import_arrears',inp||jsonb_build_object('event_id',gen_random_uuid()))->>'error' is distinct from 'monthly_due_exists' then raise exception 'arrears duplicate';end if;
  if public.ly_property_receipt_read(a,o,dev,lookup) is distinct from arch then raise exception 'receipt changed after import';end if;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'amount',30000,'channel','orange_money','reference','TEST-SETTLE-02');
+ r:=public.ly_property_workspace(a,o,dev,'confirm_payment',inp);
+ if r->>'ok' is distinct from 'true' then raise exception 'final payment';end if;
+ if not exists(select 1 from public.ly_property_receipt where id=(inp->>'event_id')::uuid and snapshot->>'period_settled'='true' and snapshot->>'remaining'='80000' and snapshot->>'arrears'='80000') then raise exception 'receipt final balance';end if;
+ if public.ly_property_receipt_read(a,o,dev,lookup) is distinct from arch then raise exception 'receipt changed after later payment';end if;
+ if public.ly_property_workspace(a,o,dev,'list','{}')#>>'{data,arrears,0,outstanding}' is distinct from '80000' then raise exception 'arrears projection';end if;
  if has_table_privilege('service_role','public.ly_property_receipt','UPDATE') or has_table_privilege('authenticated','public.ly_property_receipt','SELECT') then raise exception 'archive immutability/acl';end if;
  if has_table_privilege('authenticated','public.ly_property_payment','SELECT') or has_function_privilege('anon','public.ly_property_workspace(uuid,uuid,uuid,text,jsonb)','EXECUTE') then raise exception 'direct acl';end if;
  update public.ly_auth_devices set revoked=true where id=dev;if public.ly_property_workspace(a,o,dev,'list','{}') is not null then raise exception 'revocation';end if;
