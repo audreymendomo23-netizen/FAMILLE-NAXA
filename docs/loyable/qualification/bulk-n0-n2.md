@@ -13,3 +13,6 @@ Un changement de ce fichier déclenche les sept workflows sur la même révision
 
 ## Recettes complémentaires non démontrées par les workflows
 N0 : compatibilité du schéma hébergé et isolation réelle entre applications. N1 : accès sur domaine réel et App Links, contrôle appareil physique. N2 : enrôlement et capture indépendante sur téléphone bénéficiaire réel, authenticité opérateur, livraison FCM H-72 et planification, quantité issue du patrimoine N4, garde des futurs écrans métier, revue/compensation administrative selon arbitrage, publication Marketplace réelle. Ne pas confondre les tests synthétiques avec ces preuves. Aucun paiement, frais ou mutation distante autorisé dans ce bulk.
+
+## Extension fonctionnelle prioritaire
+Chromium réel : presse-papier parrainage et bailleur, accusé de lecture H−72, choix Orange Money, déclaration invalide bloquée, invitation locataire existant et refus, annulation rotation QR, rotation et révocation. Android connecté : consultation, préparation, déclaration incomplète refusée, déclaration en attente, QR de parrainage, lecture rappel. Les sept workflows sont relancés par ce registre. Les preuves physiques/hébergées restent séparées.

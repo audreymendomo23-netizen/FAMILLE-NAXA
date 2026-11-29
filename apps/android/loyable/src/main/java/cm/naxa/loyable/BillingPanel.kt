@@ -3,6 +3,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -66,9 +67,9 @@ private val billingCopy=mapOf(
     action("billing_create_intent",JSONObject().put("request_id",id).put("cadence",cadence).put("channel",channel))
    }){Text(t[10])}
    intent?.let{i->Text(money(i.getLong("amount"))+" — "+if(i.getString("status")=="pending")t[11] else i.getString("status"));if(i.getString("status")=="pending"){
-    Text(t[12]);OutlinedTextField(reference,{reference=it.uppercase().take(100)},label={Text(declaration[0])},enabled=!busy,modifier=Modifier.fillMaxWidth())
-    OutlinedTextField(payer,{payer=it.filter{c->c in '0'..'9'}.take(9)},label={Text(declaration[1])},enabled=!busy,modifier=Modifier.fillMaxWidth())
-    OutlinedTextField(occurred,{occurred=it.take(16)},label={Text(declaration[2])},enabled=!busy,modifier=Modifier.fillMaxWidth())
+    Text(t[12]);OutlinedTextField(reference,{reference=it.uppercase().take(100)},label={Text(declaration[0])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("billing-reference"))
+    OutlinedTextField(payer,{payer=it.filter{c->c in '0'..'9'}.take(9)},label={Text(declaration[1])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("billing-payer"))
+    OutlinedTextField(occurred,{occurred=it.take(16)},label={Text(declaration[2])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("billing-time"))
     val iso=runCatching{java.time.LocalDateTime.parse(occurred.replace(" ","T")).atOffset(java.time.ZoneOffset.ofHours(1)).toInstant().toString()}.getOrNull()
     Button(enabled=!busy&&reference.filter{it in 'A'..'Z'||it in '0'..'9'}.length>=6&&payer.matches(Regex("6[0-9]{8}"))&&iso!=null,onClick={action("billing_declare_credit",JSONObject().put("intent_id",i.getString("id")).put("reference",reference).put("payer",payer).put("occurred_at",iso))}){Text(declaration[3])}
    }}

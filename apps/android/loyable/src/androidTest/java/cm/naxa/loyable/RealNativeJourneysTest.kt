@@ -69,6 +69,19 @@ class RealNativeJourneysTest{
   val resetId=text("central-login");val resetPw=text("central-password");assertTrue(resetId==landlord.getString("login"));assertTrue(api.login(resetId,resetPw,false).mustChange)
   click("Masquer définitivement")
  }
+ @Test fun billingRealOwnerInteractions(){
+  val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord");val s=api.login(landlord.getString("login"),landlord.getString("password"),true)
+  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){BillingPanel(api,s,"fr")}}}
+  click("Consulter mon abonnement");visible("Chambres en gestion : 1")
+  click("Préparer le renouvellement");visible("Aucun paiement n’a été confirmé.")
+  rule.onNodeWithText("Déclarer le paiement").assertIsNotEnabled()
+  fill("billing-reference","NATIVEBILL"+java.util.UUID.randomUUID().toString().replace("-","").take(12))
+  fill("billing-payer","699000002")
+  val time=java.time.LocalDateTime.now(java.time.ZoneId.of("Africa/Douala")).format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+  fill("billing-time",time);click("Déclarer le paiement");visible("Aucun paiement n’a été confirmé.")
+  click("Mon code de parrainage");rule.waitUntil(15000){rule.onAllNodesWithContentDescription("QR de parrainage").fetchSemanticsNodes().isNotEmpty()}
+  click("Marquer comme lu");visible("Lu")
+ }
  @Test fun tenantUniversalAccountAndMembership(){
   val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord")
   val initial=api.login(landlord.getString("login"),landlord.getString("password"),true)

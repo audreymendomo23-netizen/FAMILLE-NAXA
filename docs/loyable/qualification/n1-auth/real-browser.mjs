@@ -26,7 +26,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
  try{
   browser=await chromium.launch({headless:true});
   const context=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block",viewport:{width:390,height:844}});
-  const page=await context.newPage();await page.goto("https://127.0.0.1:4443/");
+  await context.grantPermissions(["clipboard-read","clipboard-write"]);const page=await context.newPage();await page.goto("https://127.0.0.1:4443/");
   await page.getByLabel("Identifiant LOYABLE").fill(identifier);await page.getByLabel("Mot de passe",{exact:true}).fill(password);
   await page.getByRole("checkbox").check();await page.getByRole("button",{name:"Se connecter",exact:true}).click();
   await page.getByRole("heading",{name:"Sécurise ton compte"}).waitFor();
@@ -76,6 +76,14 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   await billing.getByRole("button",{name:"Consulter mon abonnement"}).click();
   await billing.getByRole("button",{name:"Mon code de parrainage",exact:true}).click();
   await billing.getByRole("img",{name:"QR de parrainage"}).waitFor();assert.match(await billing.getByRole("img",{name:"QR de parrainage"}).getAttribute("src"),/^data:image\/png;base64,/);
+  await billing.getByRole("button",{name:"Copier le lien de parrainage"}).click();await billing.getByText("Lien copié",{exact:true}).waitFor();
+  assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/^https:\/\/loyable\.naxa\.cm\/parrainage\?/);
+  await billing.getByRole("button",{name:"Marquer comme lu"}).first().click();await billing.getByText("Lu",{exact:true}).first().waitFor();
+  await billing.getByLabel("Mobile Money").selectOption("orange_money");
+  const orangePromise=page.waitForResponse(r=>new URL(r.url()).pathname==="/session/billing_create_intent");
+  await billing.getByRole("button",{name:"Préparer le renouvellement"}).click();const orange=await orangePromise;assert.equal(orange.status(),200);assert.equal((await orange.json()).intent.channel,"orange_money");
+  assert.equal(await billing.getByRole("button",{name:"Déclarer le paiement"}).isEnabled(),false);
+  console.log("LOYABLE_BILLING_ACTIONS_PASS: reminder read, referral clipboard, Orange quote, invalid declaration disabled");
   console.log("LOYABLE_REFERRAL_SHARE_BROWSER_PASS: active server code rendered as QR");
   const tenantPanel=page.getByRole("region",{name:"Accès locataires"});
   const landlordQr=tenantPanel.getByRole("region",{name:"QR de mon écosystème locataire"});const qrResponse=page.waitForResponse(r=>new URL(r.url()).pathname==="/session/landlord_qr_generate");await landlordQr.getByRole("button",{name:"Générer mon QR bailleur"}).click();const qrResult=await qrResponse;assert.equal(qrResult.status(),200);const landlordCode=(await qrResult.json()).code;await landlordQr.getByRole("img",{name:"QR de mon écosystème locataire"}).waitFor();await landlordQr.getByRole("link",{name:"Télécharger le sticker (PNG)"}).waitFor();await landlordQr.getByRole("link",{name:"Télécharger le sticker (PDF)"}).waitFor();
@@ -95,7 +103,18 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   await tenantPage.getByRole("button",{name:"Continuer",exact:true}).click();await tenantPage.getByRole("heading",{name:"Découvrir LOYABLE"}).waitFor();await tenantPage.getByRole("button",{name:"Continuer",exact:true}).click();await tenantPage.getByRole("heading",{name:"Prise en main"}).waitFor();await tenantPage.getByRole("button",{name:"Continuer",exact:true}).click();await tenantPage.getByRole("heading",{name:"Espace locataire"}).waitFor();
   const memberships=tenantPage.getByRole("region",{name:"Mes rattachements"});await memberships.getByText("Espace de ce bailleur",{exact:true}).waitFor();await memberships.getByRole("button",{name:"Accepter",exact:true}).click();await memberships.getByText("Fixture — Fixture site — Actif",{exact:true}).waitFor();
   await tenantPanel.getByRole("button",{name:"Afficher les rattachements"}).click();const row=tenantPanel.locator("article").filter({hasText:access.login_id});await row.getByText(access.login_id+" — Browser fixture tenant — Fixture site — Actif",{exact:true}).waitFor();await row.getByRole("button",{name:"Terminer le rattachement",exact:true}).click();await row.getByRole("button",{name:"Terminer le rattachement",exact:true}).last().click();await row.getByText(access.login_id+" — Fixture site — Terminé",{exact:true}).waitFor();
-  await memberships.getByRole("button",{name:"Voir tous mes rattachements"}).click();await tenantPage.reload();await tenantPage.getByRole("heading",{name:"Espace locataire"}).waitFor();await memberships.getByText("Fixture — Fixture site — Terminé",{exact:true}).waitFor();await tenantContext.close();
+  await memberships.getByRole("button",{name:"Voir tous mes rattachements"}).click();await tenantPage.reload();await tenantPage.getByRole("heading",{name:"Espace locataire"}).waitFor();await memberships.getByText("Fixture — Fixture site — Terminé",{exact:true}).waitFor(); 
+  await tenantPanel.getByLabel("Identifiant LOYABLE du locataire").fill(access.login_id);
+  await tenantPanel.getByRole("button",{name:"Envoyer une invitation"}).click();await tenantPanel.getByText("Invitation enregistrée",{exact:true}).waitFor();
+  await memberships.getByRole("button",{name:"Afficher les rattachements"}).click();await memberships.getByRole("button",{name:"Refuser",exact:true}).click();
+  await memberships.getByText("Fixture — Fixture site — Refusé",{exact:true}).waitFor();
+  await tenantContext.close();
+  await landlordQr.getByRole("button",{name:"Copier le lien",exact:true}).click();await page.waitForFunction(code=>navigator.clipboard.readText().then(t=>t.endsWith(code)),landlordCode);
+  await landlordQr.getByRole("button",{name:"Renouveler le QR",exact:true}).click();await landlordQr.getByRole("button",{name:"Annuler",exact:true}).click();assert.equal(await landlordQr.getByText("https://loyable.naxa.cm/locataire?b="+landlordCode,{exact:true}).count(),1);
+  await landlordQr.getByRole("button",{name:"Renouveler le QR",exact:true}).click();const rotatePromise=page.waitForResponse(r=>new URL(r.url()).pathname==="/session/landlord_qr_rotate");await landlordQr.getByRole("button",{name:"Renouveler le QR",exact:true}).last().click();const rotated=await rotatePromise;assert.equal(rotated.status(),200);const rotatedCode=(await rotated.json()).code;assert.notEqual(rotatedCode,landlordCode);
+  await landlordQr.getByText("https://loyable.naxa.cm/locataire?b="+rotatedCode,{exact:true}).waitFor();
+  await landlordQr.getByRole("button",{name:"Désactiver le QR",exact:true}).click();await landlordQr.getByRole("button",{name:"Désactiver le QR",exact:true}).last().click();await landlordQr.getByText("QR non généré ou désactivé",{exact:true}).waitFor();assert.equal(await landlordQr.getByRole("link",{name:"Télécharger le sticker (PDF)"}).count(),0);
+  console.log("LOYABLE_QR_LIFECYCLE_AND_DECLINE_PASS: reinvite, decline, clipboard, cancel rotation, rotate, revoke");
   console.log("LOYABLE_TENANT_UNIVERSAL_BROWSER_PASS: public QR, personal sign-in, acceptance and ended relation preserve account");
   await page.getByRole("button",{name:"Se déconnecter"}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
   console.log("LOYABLE_OWNER_ACCOUNTS_BROWSER_PASS: authorized site selection, provisioning, one-time credential display and recovery list");

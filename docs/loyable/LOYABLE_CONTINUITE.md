@@ -844,3 +844,7 @@ Sur c7f8e2af : N0 46239341583, N1 fondation 46239341572, N2 PostgreSQL/parseur 4
 
 ## 37. Campagne bulk N0/N1/N2 — 29 novembre 2026
 Le propriétaire demande l'exécution de toutes les recettes disponibles en parallèle et la poursuite de la clôture. Registre `docs/loyable/qualification/bulk-n0-n2.md` ; les sept workflows LOYABLE écoutent désormais le même fichier de déclenchement, y compris N2 et sticker souvent absents d'un push ciblé. Ajout de la recette UI native de revue parrainage (opérateur MFA, résultat réel, refus bailleur), désactivation du champ pendant requête. Sur 32022ce8 : N0 46239683340 et fondation 46239683364 SUCCESS ; autres campagnes en cours au relevé. Sur 3e4c6f74 : six workflows SUCCESS, sticker non relancé sur ce SHA. Aucun vert hébergé ou physique déduit de la CI locale.
+
+
+## 38. Priorité aux interactions fonctionnelles
+Sur ff806131 : 7/7 workflows SUCCESS, dont sticker 46240011781, N1 natif 46240011746 et Auth 46240011737. Extension des parcours Chromium/Android réels (voir registre bulk) ; correction des changements de canal/cadence et saisies en vol, revalidation serveur avant copie du QR bailleur. Tests supplémentaires lancés sans présumer de leur succès. Les fonctions non construites, les validations opérateurs/FCM et l'hébergement restent des écarts documentés.
