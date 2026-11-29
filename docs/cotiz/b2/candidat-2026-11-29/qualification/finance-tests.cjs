@@ -1,0 +1,47 @@
+ let b2cycle,b2ob,b2decl,b2group,b2controller,b2member,b2memberId,b2controllerId;
+ await check('B2_01_SCOPE_CYCLE_PARTS_FROZEN',async()=>{
+ const a=await reg('108'),b=await reg('109');b2member=a.access_token;b2controller=b.access_token;b2memberId=jwt(b2member).sub;b2controllerId=jwt(b2controller).sub;
+ await db.query('update public.cz_b1_profiles set verified=true,phone_verified=true where id=any($1::uuid[])',[[b2memberId,b2controllerId]]);
+ b2group=(await ok('group_draft',{...dossier,name:'B2 Fixture',capacity_max:4,capacity_target:3},uiToken)).id;
+ await ok('group_submit',{group_id:b2group},uiToken);await db.query("update public.cz_b1_agents set role='groups' where id=$1",[agId]);
+ for(const state of ['completeness','analysis','approved'])await ok('group_review',{group_id:b2group,state,reason:'fixture'},adminToken);
+ await ok('group_activate',{group_id:b2group},uiToken);
+ for(const [id,t] of [[b2memberId,b2member],[b2controllerId,b2controller]]){const i=await ok('invite',{group_id:b2group,target:id},uiToken);await ok('invite_accept',{id:i.id,version:1,accept_rules:true},t)}
+ const m=await ok('mandate_offer',{group_id:b2group,target:b2controllerId,role:'controller'},uiToken);await ok('mandate_accept',{id:m.id,accept:true},b2controller);
+ const g={group_id:b2group};assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
+ b2cycle=(await ok('b2_cycle_create',{...g,label:'Fixture B2 cycle',mode:'fixed',amount_xaf:1000,due:'2027-01-01'},uiToken)).id;
+ const c={...g,cycle_id:b2cycle};await ok('b2_parts_set',{...c,member_id:b2memberId,parts:2},uiToken);await ok('b2_cycle_open',c,uiToken);
+ assert.notEqual((await gateway('b2_parts_set',{...c,member_id:b2memberId,parts:3},uiToken)).status,200);
+ const snap=await ok('b2_snapshot',g,b2member);assert.equal(snap.obligations.length,2);assert.equal(snap.obligations[0].amount_xaf,1000);b2ob=snap.obligations[0].id;
+ });
+ const bp=()=>({group_id:b2group,cycle_id:b2cycle});
+ await check('B2_02_PARTIAL_DECLARATION_RECEIPT_IDEMPOTENCY',async()=>{
+ const req=crypto.randomUUID(),payload={...bp(),obligation_id:b2ob,amount_xaf:400,method:'mtn_momo',reference:'FIXTURE-001'};
+ const d=await ok('b2_declare',payload,b2member,req);b2decl=d.id;assert.deepEqual(await ok('b2_declare',payload,b2member,req),d);
+ assert.notEqual((await gateway('b2_declare',{...payload,amount_xaf:700},b2member)).status,200);
+ assert.notEqual((await gateway('b2_declare',payload,b2member)).status,200);
+ const r=await ok('b2_receipt',{group_id:b2group,id:b2decl},b2member);assert.equal(r.state,'declared');assert.equal(r.custody,false);assert(!JSON.stringify(r).includes('FIXTURE-001'));
+ assert.notEqual((await gateway('b2_confirm',{...bp(),id:b2decl,reason:'fixture'},uiToken)).status,200);
+ await ok('b2_proof',{...bp(),id:b2decl,reason:'synthetic external proof note'},b2member);
+ assert.notEqual((await gateway('b2_confirm',{...bp(),id:b2decl,reason:'fixture'},b2member)).status,200);
+ await ok('b2_confirm',{...bp(),id:b2decl,reason:'fixture checked'},uiToken);
+ const s=await ok('b2_snapshot',{group_id:b2group},b2member);assert.equal(Number(s.obligations.find(x=>x.id===b2ob).confirmed_xaf),400);assert.equal(s.ledger.length,0);
+ });
+ await check('B2_03_LEDGER_RECONCILIATION_AND_CLOSURE',async()=>{
+ const x={...bp(),id:b2decl,reason:'external record fixture',observed_xaf:400};assert.notEqual((await gateway('b2_reconcile',x,uiToken)).status,200);
+ await ok('b2_reconcile',x,b2controller);assert.notEqual((await gateway('b2_reconcile',x,b2controller)).status,200);
+ await ok('b2_reverse',{...bp(),id:b2decl,reason:'fixture correction'},b2controller);
+ const r=await ok('b2_receipt',{group_id:b2group,id:b2decl},b2member);assert.equal(r.state,'reversed');assert.equal(r.corrections.length,2);assert.equal(r.corrections[0].amount_xaf,r.corrections[1].amount_xaf);
+ assert.notEqual((await gateway('b2_cycle_close',bp(),b2controller)).status,200);
+ });
+ await check('B2_04_TURNS_AND_PRIVATE_DOSSIERS_LOCKS',async()=>{
+ const t=await ok('b2_turn_designate',{...bp(),member_id:b2memberId,part_no:1,position:1},uiToken);assert.notEqual((await gateway('b2_turn_remit',{...bp(),id:t.id,reason:'fixture'},b2member)).status,200);
+ await ok('b2_turn_remit',{...bp(),id:t.id,reason:'external handover fixture'},b2controller);
+ for(const kind of ['goal','loan','solidarity']){const c=await ok('b2_case_create',{...bp(),kind,label:'Fixture only',amount_xaf:500,due:'2027-02-01',reviewer:b2controllerId},b2member);await ok('b2_case_submit',{...bp(),id:c.id},b2member);assert(!(await ok('b2_snapshot',{group_id:b2group},uiToken)).cases.some(x=>x.id===c.id));await ok('b2_case_review',{...bp(),id:c.id,state:'recorded'},b2controller);await ok('b2_case_close',{...bp(),id:c.id},b2member)}
+ const locked=await ok('b2_cycle_create',{group_id:b2group,label:'Draw locked',mode:'random',amount_xaf:1000,due:'2027-01-01'},uiToken);await ok('b2_parts_set',{group_id:b2group,cycle_id:locked.id,member_id:b2memberId,parts:1},uiToken);assert.notEqual((await gateway('b2_cycle_open',{group_id:b2group,cycle_id:locked.id},uiToken)).status,200);
+ });
+ await check('B2_05_BROWSER_FINANCE_AND_DIRECT_ACCESS_DENIAL',async()=>{
+ await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();await page.getByRole('heading',{name:'Cotisations et cycles',exact:true}).waitFor();await page.getByLabel('Tontine',{exact:true}).selectOption({label:'B2 Fixture'});await page.getByText('Fixture B2 cycle',{exact:false}).first().waitFor();
+ const r=await fetch(apiUrl+'/rest/v1/cz_b2_declarations?select=*',{headers:{apikey:process.env.ANON_KEY,Authorization:'Bearer '+b2member}});assert(!r.ok);
+ const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,8);
+ });

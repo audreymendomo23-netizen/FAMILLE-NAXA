@@ -1,0 +1,17 @@
+# COTIZ B2 — registre de construction initial
+Ouverture explicite par utilisateur malgré B1 partiel. Base B1 conservée. Candidat isolé, aucune migration hébergée, aucun déploiement. CDC §§6–7,9–12,24 et 33.4. Réutilisation réellement lue : ZIPPLE bulk3-ledger.sql (5bbc034), bulk3-treasury-reconciliation.sql (05c95d0) : source unique, débit/crédit, séparation et verrou par groupe ; GRILLAD pdf-export.mjs (5af50a2) : moteur PDF local, contenu COTIZ distinct ; BOOTIK payment-worker.mjs (c487665) : déduplication de référence, pas de capture SMS réutilisée. LOYABLE et NAXA SERVICES = modèles documentaires de l'audit, pas portage de code confirmé.
+|Lot|Candidat construit|Reste à qualifier/construire|
+|---|---|---|
+|10|obligations par part, échéance, reste/retard|relances, échéances multiples, toutes variantes|
+|11|déclaration séparée, note preuve, confirmation manuelle, contestation/rejet|pièces privées binaires, procédure complète|
+|12|hash référence, déduplication, rapprochement distinct|relevés, écarts et résolution; API prestataire verrouillée|
+|13|RPC reçu privé, PDF Web via GRILLAD|PDF Android, export/version/corrections exhaustifs|
+|14|cycle, parts gelées, obligations|calendrier, versions règlement et approbation gouvernance|
+|15|désignation fixe, remise distincte|ordre approuvé avant ouverture, permutations, report, vote/conditions|
+|16|configuration random et verrou d'ouverture|revue crypto spécialisée préalable obligatoire, moteur non construit|
+|20|ledger documentaire immuable, contrepassation, source unique|allocations/comptes paramétrables, toutes écritures|
+|21|rapprochement, clôture stricte|caisse, périodes, plan correction et double validation complète|
+|22|dossier objectif minimal|progression par contributions, échéancier et bilan|
+|23|dossier prêt minimal, décisions documentaires|garants/consentements, contrat, échéances, remboursements, juridique|
+|24|dossier solidarité confidentiel, examinateur désigné|décision collective, justificatifs, recours et remise|
+Choix candidats: XAF entier, plafond technique 1 milliard par opération, ordre fixe seulement, refus de doublon de référence global par mode (pas de paiement groupé), clôture stricte conservatrice, contrôle distinct par mandat controller. À arbitrer avant production; aucun fonds ou crédit activé. Les dossiers privés n'exposent pas les catégories sensibles hors propriétaire/examinateur. Le schéma ne prétend pas être un ERP financier complet. Les interfaces Web/Android sont des postes de travail initiaux, non UX finale. Aucun lot déclaré vert. CI dédiée sur runner jetable, six migrations B1 plus finance.sql, rejeu B1 et cinq scénarios B2. Le moteur Draw est volontairement verrouillé, conformément au CDC.
