@@ -308,9 +308,21 @@ begin
  if p_operation='prepare_reminder_share' and is_owner then
   select * into rem from public.ly_property_reminder where id=(p_input->>'reminder_id')::uuid and org_id=p_org;
   if not found or not exists(select 1 from public.ly_property_reminder_decision where reminder_id=rem.id and decision='approved') then return null;end if;
-  select z.amount-coalesce((select sum(pp.amount) from public.ly_property_payment pp where pp.due_id=z.id),0),z.due_on into bal,notice_date from public.ly_property_due z join public.ly_property_lease l2 on l2.id=z.lease_id join public.ly_auth_tenant_memberships m on m.id=l2.membership_id where z.id=rem.due_id and z.org_id=p_org and m.state='active';
+  select z.amount-coalesce((select sum(pp.amount) from public.ly_property_payment pp where pp.due_id=z.id),0),z.due_on,tc.phone,a.display_name into bal,notice_date,ref,note
+  from public.ly_property_due z join public.ly_property_lease l2 on l2.id=z.lease_id and l2.org_id=z.org_id
+  join public.ly_auth_tenant_memberships m on m.id=l2.membership_id and m.landlord_org_id=z.org_id
+  join public.ly_auth_accounts a on a.id=m.tenant_id and a.active
+  left join public.ly_property_tenant_contact tc on tc.membership_id=m.id and tc.org_id=z.org_id
+  where z.id=rem.due_id and z.org_id=p_org and m.state='active';
   if bal is null or bal<=0 or bal<>rem.balance then return null;end if;
-  return jsonb_build_object('ok',true,'data',jsonb_build_object('id',rem.id,'balance',bal,'due_on',notice_date,'tone',rem.tone,'level',rem.level,'message_locale',rem.message_locale));
+  -- A bare local Cameroonian number is normalized; other countries require an explicit international prefix.
+  -- Never substitute the emergency/contact-person phone for the actual tenant.
+  ref:=case when ref ~ '^\+[1-9][0-9]{6,14}$' then substring(ref from 2)
+            when ref ~ '^00[1-9][0-9]{6,13}$' then substring(ref from 3)
+            when ref ~ '^237[26][0-9]{8}$' then ref
+            when ref ~ '^[26][0-9]{8}$' then '237'||ref
+            else null end;
+  return jsonb_build_object('ok',true,'data',jsonb_build_object('id',rem.id,'balance',bal,'due_on',notice_date,'tone',rem.tone,'level',rem.level,'message_locale',rem.message_locale,'recipient_name',note,'whatsapp_phone',ref));
  end if;
  if p_operation='accounting_journal' and is_owner then
   month:=p_input->>'month';site:=nullif(p_input->>'site_id','')::uuid;
