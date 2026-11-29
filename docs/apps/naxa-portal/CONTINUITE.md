@@ -1,0 +1,32 @@
+# NAXA.CM — Continuité du projet
+Date : 29 novembre 2026. Branche main. Cahier de référence : [NAXA_CM_V1_0](../../cahiers-des-charges/NAXA_CM_V1_0.md).
+## Décisions
+- Charte NAXA : vert 30 %, jaune canari 30 %, blanc 15 %, noir 10 %, bleu 5 %, rouge canari 5 %, orange 5 %. HEX provisoires ; vert de travail #008C45.
+- Ville numérique différée (P14, CTY-01, R09), aucun écran ou développement dans la passe actuelle.
+- Hébergement cible Cloudflare Pages uniquement ; aucune publication ni modification DNS exécutée.
+## Preuves B0
+[Fichier Figma éditable](https://www.figma.com/design/sXFXjg0Pz0h9GpxtJXLf8B).
+| Route / modèle | Desktop | Tablette | Mobile |
+|---|---|---|---|
+| P01 Accueil | 1:7 | 1:59 | 1:111 |
+| P02 Catalogue | 3:44 | 6:673 | 3:124 |
+| P03 Univers restauration | 6:379 | 6:406 | 6:433 |
+| P04 Fiche BOOTIK | 3:204 | 6:753 | 3:233 |
+| P05 Builder | 3:262 | 6:788 | 3:293 |
+| P06 Experience | 5:379 | 5:410 | 5:441 |
+| P07 Store | 5:130 | 5:213 | 5:296 |
+| P08 Academy | 5:472 | 5:510 | 5:548 |
+| P09 Groupe | 5:700 | 5:730 | 5:760 |
+| P10 Assistance | 5:586 | 5:624 | 5:662 |
+| P11 Contact | 6:460 | 6:491 | 6:522 |
+| P12 Juridique | 6:553 | 6:580 | 6:607 |
+| P13 404 | 6:634 | 6:647 | 6:660 |
+Contrôle Figma : 39 frames de 1440/900/390 px ; 8 débordements textuels identifiés puis corrigés ; seconde lecture : 0 débordement parent/enfant (tolérance 1 px), famille Inter. Capture visuelle inspectée : Contact desktop (6:460). Les preuves sont des contrôles de maquettes, pas une recette logicielle ni une revue exhaustive de design.
+## Statut
+- VERT : couverture des 13 modèles de routes dans les trois tailles ; contrôle géométrique et police.
+- PARTIEL : charte appliquée mais distribution effective/contrastes à vérifier, qualité graphique, états des parcours et prototypes, univers/fiches dynamiques spécifiques.
+- BLOQUÉ pour clôture complète B0 : photos authentiques et droits, logo officiel confirmé, captures de produits vérifiées, textes juridiques et contenus commerciaux ; revue humaine et validation finale. Audit des chemins du dépôt main : logos historiques et produits repérés, aucun média documentaire officiel vérifié. Aucun contenu inventé comme preuve.
+- DIFFÉRÉ : ville numérique.
+- NON DÉMARRÉ : implémentation, recettes CI applicatives et Cloudflare.
+## Suite
+Confirmer ressources et droits ; compléter les états et contenus de référence, revoir les contrastes/espacements et compositions, obtenir validation artistique ; ensuite construire B1–B4 sur le périmètre autorisé. Ne pas intégrer la ville numérique sans nouvelle décision.
