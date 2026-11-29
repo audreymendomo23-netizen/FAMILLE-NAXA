@@ -1,5 +1,5 @@
 // Real GoTrue + REST + PostgreSQL, disposable local stack only.
-import assert from "node:assert/strict";import {createLoyableAuth} from "./adapter.mjs";
+import assert from "node:assert/strict";import {createHmac} from "node:crypto";import {createLoyableAuth} from "./adapter.mjs";
 const url=process.env.API_URL,key=process.env.SERVICE_ROLE_KEY,anon=process.env.ANON_KEY;
 assert.ok(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(url));assert.ok(key&&anon);
 async function call(path,body,k=key,method="POST"){const r=await fetch(url+path,{method,headers:{apikey:k,Authorization:"Bearer "+k,"Content-Type":"application/json",Prefer:"return=representation"},...(body===undefined?{}:{body:JSON.stringify(body)})});assert.ok(r.ok,path+" "+r.status);return r.json()}
@@ -45,7 +45,25 @@ const queue=await (await req("list_recovery_requests",{},ls.access_token,legalDe
 const reset=await req("complete_recovery",{request_id:queue.requests[0].id,identity_check_note:"Fixture identity verified"},ls.access_token,legalDevice);assert.equal(reset.status,200);const resetAccess=await reset.json();assert.equal((await req("refresh",{refresh_token:ms.refresh_token},"",managerDevice)).status,401);
 assert.equal((await req("login",{identifier:memberAccess.login_id,password:memberAccess.temporary_password},"",managerDevice)).status,401);
 const recovered=await req("login",{identifier:memberAccess.login_id,password:resetAccess.temporary_password},"",managerDevice);assert.equal(recovered.status,200);assert.equal((await recovered.json()).require_password_change,true);
-// N2 uses a real server-side organization projection; no self-declared client amount or quantity.
+// N1 operator uses actual GoTrue TOTP, never unsigned JWT fixtures.
+const opOrg=crypto.randomUUID(),opId=crypto.randomUUID(),opDevice=crypto.randomUUID(),opAlias="ly-"+crypto.randomUUID()+"@example.invalid",opPass="Operator!"+crypto.randomUUID();
+const opUser=await call("/auth/v1/admin/users",{email:opAlias,password:opPass,email_confirm:true});
+await call("/rest/v1/ly_auth_orgs",{id:opOrg,name:"Support fixture"});
+await call("/rest/v1/ly_auth_accounts",{id:opId,auth_user_id:opUser.id,login_id:"LY-OPTEST",auth_alias:opAlias,org_id:opOrg,display_name:"Support fixture",role_code:"support",password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]});
+await call("/rest/v1/ly_auth_operators",{account_id:opId});
+const opLogin=await req("login",{identifier:"LY-OPTEST",password:opPass,remember_device:true},"",opDevice);assert.equal(opLogin.status,200);const op=await opLogin.json();
+const ownerInput={organization_name:"Fixture new landlord organization",display_name:"Fixture new landlord",identity_check_note:"Identity checked fixture only"};
+assert.equal((await req("provision_owner",ownerInput,op.access_token,opDevice)).status,401);
+assert.equal((await req("provision_owner",ownerInput,ls.access_token,legalDevice)).status,401);
+const enrollment=await req("operator_mfa_setup",{},op.access_token,opDevice);assert.equal(enrollment.status,200);const e=await enrollment.json();assert.equal(e.enrollment_required,true);
+function totp(secret){let bits=0,value=0;const out=[];for(const ch of secret.toUpperCase().replace(/=+$/,"")){const n="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".indexOf(ch);assert.ok(n>=0);value=(value<<5)|n;bits+=5;if(bits>=8){out.push((value>>>(bits-8))&255);bits-=8}}const counter=Buffer.alloc(8);counter.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));const digest=createHmac("sha1",Buffer.from(out)).update(counter).digest();const off=digest[digest.length-1]&15;return String((digest.readUInt32BE(off)&0x7fffffff)%1000000).padStart(6,"0")}
+const mfa=await req("operator_mfa_verify",{factor_id:e.factors[0].id,code:totp(e.secret)},op.access_token,opDevice);assert.equal(mfa.status,200,"real operator TOTP");const m=await mfa.json();
+assert.equal((await req("provision_owner",ownerInput,m.access_token,otherDevice)).status,401);
+assert.equal((await req("provision_owner",ownerInput,op.access_token,opDevice)).status,401);
+const newOwner=await req("provision_owner",ownerInput,m.access_token,opDevice);assert.equal(newOwner.status,200);const newCred=await newOwner.json();
+const ownerLogin=await req("login",{identifier:newCred.login_id,password:newCred.temporary_password},"",crypto.randomUUID());assert.equal(ownerLogin.status,200);const ownerSession=await ownerLogin.json();assert.equal(ownerSession.account.role_code,"owner");assert.notEqual(ownerSession.account.organization_id,org);assert.equal(ownerSession.require_password_change,true);
+console.log("LOYABLE_OPERATOR_REAL_MFA_PASS: actual AAL2 TOTP, denied AAL1 and other device, isolated owner bootstrap");
+ // N2 uses a real server-side organization projection; no self-declared client amount or quantity.
 await call("/rest/v1/ly_bill_subscription",{org_id:org,room_count:3,paid_rooms:0});
 const stat=await req("billing_status",{},ls.access_token,legalDevice);assert.equal(stat.status,200);const bs=await stat.json();assert.equal(bs.monthly_amount,3000);assert.equal(bs.active,false);
 assert.equal((await req("billing_status",{organization_id:crypto.randomUUID()},ls.access_token,legalDevice)).status,401);

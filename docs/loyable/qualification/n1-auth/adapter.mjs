@@ -30,7 +30,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
   const a=await one("ly_auth_accounts?active=eq.true&auth_user_id=eq."+enc(u.id));await account(a.id);
   const sid=claim(bearer,"session_id");if(!uuid.test(sid)||claim(bearer,"sub")!==u.id)deny();
   const d=await one("ly_auth_devices?revoked=eq.false&account_id=eq."+enc(a.id)+"&installation_id=eq."+enc(installation)+"&session_id=eq."+enc(sid));
-  return {a,d};
+  return {a,d,u};
  }
  return async req=>{
   if(req.method!=="POST")return reply(405,{message:"Requête refusée."});
@@ -38,9 +38,45 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
   const installation=body.device.installation_id,action=body.action,id=String(body.identifier??"").trim().toUpperCase(),bearer=(req.headers.get("authorization")??"").replace(/^Bearer /i,"");
   let stage="dispatch";
   try{
+   if(["operator_mfa_setup","operator_mfa_verify","provision_owner"].includes(action)){
+    const {a,d,u}=await verified(bearer,installation);
+    if(a.role_code!=="support"||a.password_change_required||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))||(await rest("ly_auth_operators?active=eq.true&account_id=eq."+enc(a.id))).length!==1)deny();
+    if(action==="operator_mfa_setup"){
+     if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:operator-mfa-setup:"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
+     const factors=Array.isArray(u.factors)?u.factors:[];
+     const existing=factors.filter(f=>f.factor_type==="totp"&&f.status==="verified"&&uuid.test(f.id));
+     if(existing.length)return reply(200,{factors:existing.map(f=>({id:f.id})),enrollment_required:false});
+     // Avoid accumulating partially enrolled factors after an interrupted setup.
+     for(const f of factors.filter(f=>f.factor_type==="totp"&&f.status==="unverified"&&uuid.test(f.id)))await auth("factors/"+enc(f.id),undefined,bearer,"DELETE");
+     const enrolled=await auth("factors",{factor_type:"totp",friendly_name:"LOYABLE support"},bearer);
+     if(!uuid.test(enrolled?.id)||typeof enrolled?.totp?.secret!=="string")deny();
+     return reply(200,{factors:[{id:enrolled.id}],enrollment_required:true,secret:enrolled.totp.secret});
+    }
+    if(action==="operator_mfa_verify"){
+     if(!uuid.test(body.factor_id??"")||!/^\d{6}$/.test(body.code??"")||!Array.isArray(u.factors)||!u.factors.some(f=>f.id===body.factor_id&&f.factor_type==="totp"))deny();
+     if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:operator-mfa-verify:"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
+     const factor=enc(body.factor_id);const challenge=await auth("factors/"+factor+"/challenge",{},bearer);
+     if(!uuid.test(challenge?.id??""))deny();
+     const g=await auth("factors/"+factor+"/verify",{challenge_id:challenge.id,code:body.code},bearer);
+     if(claim(g.access_token,"sub")!==a.auth_user_id||claim(g.access_token,"session_id")!==d.session_id||claim(g.access_token,"aal")!=="aal2"||!validRefresh(g.refresh_token))deny();
+     const user=await auth("user",undefined,g.access_token,"GET");if(user.id!==a.auth_user_id)deny();
+     const rows=await rest("ly_auth_devices?id=eq."+enc(d.id)+"&revoked=eq.false&refresh_hash=eq."+enc(d.refresh_hash),{method:"PATCH",headers:{Prefer:"return=representation"},body:{refresh_hash:await hash(g.refresh_token)}});
+     if(rows?.length!==1)deny();return reply(200,await payload(a,rows[0],{...g,user}));
+    }
+    const amr=claim(bearer,"amr");if(claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
+    const orgName=String(body.organization_name??"").trim(),name=String(body.display_name??"").trim(),note=String(body.identity_check_note??"").trim();
+    if(!orgName||orgName.length>160||!name||name.length>120||note.length<10||note.length>500)deny();
+    if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:provision-owner:"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
+    const org=crypto.randomUUID(),id=crypto.randomUUID(),login="LY-"+id.replaceAll("-","").slice(0,12).toUpperCase(),alias="ly-"+id+"@example.invalid",password="Ly7!"+crypto.randomUUID()+crypto.randomUUID().slice(0,8);
+    const user=await call("/auth/v1/admin/users",{method:"POST",body:{email:alias,password,email_confirm:true}});if(!uuid.test(user.id??""))deny();
+    try{
+     if(!await rpc("ly_auth_bootstrap_owner",{p_actor:a.id,p_org:org,p_org_name:orgName,p_id:id,p_auth_id:user.id,p_login:login,p_alias:alias,p_name:name,p_note:note}))deny();
+     return reply(200,{login_id:login,temporary_password:password,require_password_change:true});
+    }catch{await call("/auth/v1/admin/users/"+enc(user.id),{method:"DELETE"}).catch(()=>{});deny()}
+   }
    if(billingActions.includes(action)){
     const {a}=await verified(bearer,installation);
-    return handleBillingAction({action,body,account:a,rpc,rest,reply,deny});
+    return await handleBillingAction({action,body,account:a,rpc,rest,reply,deny});
    }
    if(["get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery"].includes(action)){
     const {a}=await verified(bearer,installation);if(a.password_change_required||a.reset_pending)deny();
