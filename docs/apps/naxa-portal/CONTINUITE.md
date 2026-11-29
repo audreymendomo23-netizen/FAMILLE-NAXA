@@ -85,3 +85,6 @@ Run 46223265853, f2ddbb9 : 2/2 jobs success, 352 routes/tailles contrôlées (88
 
 ## Clôture de la passe précédente et nouvelle qualification
 Run 46223587502, f5191bb : 2/2 jobs success ; 352 contrôles routes/tailles ; axe dix routes, zéro violation relevée, transfert ressources 183033 octets (sans document HTML), headers et 404 prouvés en local. Nouvelle passe : périmètres métier différenciés des 13 produits, compléments Academy, information confidentialité factuelle (pas une politique juridique approuvée), registre signé d'admission Web/APK avec refus par défaut et tests négatifs ; aucune clé/manifest commercial ni APK inscrit. 90 routes prévues ; audit axe étendu à toutes les routes, budget inclut HTML. Pas de déploiement, pas de visuel nouveau. Réserves produit, juridique, FF, démos et support restent ouvertes. CI à constater.
+
+### Assistance du produit historique
+Sources NAXA main : src/lib/contact-naxa.ts, docs/legal/CGU-NAXA.md v1.0 05/11/2026 et politique de confidentialité. Réutilisation des liens documentés naxa.home@gmail.com et WhatsApp +237681972237, exclusivement pour le produit NAXA pharmacie/santé, sans transmission automatique du formulaire ni données médicales. Ne vaut pas validation de canal support transversal, ni test de réponse humaine. Les textes juridiques NAXA pharmacie ne sont pas copiés comme CGU du portail général. CI relancée.
