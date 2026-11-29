@@ -47,3 +47,5 @@ Cotisations spéciales, exceptionnelles et solidarité par membre/obligation dis
 
 ## Extension 11 — preuves de périodes, délégation et rapports
 E19 contrôle le responsable délégué non organisateur, séparation d'approbation et impossibilité d'écrire dans la caisse d'autrui. E20 initialise des constats historiques synthétiques (pas de rétrodatage par API), puis ferme les périodes semaine/mois via Auth/RPC et vérifie l'exclusion des mouvements ultérieurs dans le rapport historique. Exports PDF de clôture cycle et caisse Android via SAF, caisse Web, test PDF instrumenté supplémentaire. Restauration 42 tables candidates avec lecture de rappel et obligation spéciale. Aucun résultat anticipé.
+
+E21 — Chromium mobile 390×844 : authentification réelle du membre, choix groupe/cycle, ventilation via deux champs propres aux obligations, montant calculé et assertions sur requête réelle et DB, lecture de relance depuis UI et persistance, déconnexion. Pas de simulation et pas de collecte. Test lancé avec 41 scénarios prévus, résultat à vérifier. Android allocation groupée UI encore à qualifier.

@@ -239,3 +239,29 @@
  assert.equal(Number((await ok('b2_snapshot',g,uiToken)).cashboxes.find(x=>x.id===box).documented_balance_xaf),350);
  }
  });
+ await check('B2_21_BROWSER_GROUPED_ALLOCATION_AND_PRIVATE_REMINDER',async()=>{
+ const ctx=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844},acceptDownloads:true});try{
+ const p=await ctx.newPage();await p.goto('http://127.0.0.1:4173/');
+ await p.locator('input[name=phone]').first().fill('+237000000108');await p.locator('input[name=password]').fill(fixturePassword);
+ const auth=p.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');
+ await p.getByRole('button',{name:'Continuer',exact:true}).click();const login=await auth;assert.equal(login.status(),200);const tok=(await login.json()).access_token;
+ await p.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();
+ await p.getByTestId('cotiz-finance-group').selectOption(b2group);
+ const sn=await ok('b2_snapshot',{group_id:b2group},tok),cycle=sn.cycles.find(x=>x.label==='Variable fixture'),obs=sn.obligations.filter(x=>x.cycle_id===cycle.id);
+ assert.equal(obs.length,2);await p.getByTestId('cotiz-finance-cycle').selectOption(cycle.id);
+ await p.getByTestId('cotiz-finance-action').selectOption('b2_declare_grouped');
+ const form=p.locator('form').filter({has:p.getByRole('button',{name:'Enregistrer',exact:true})});
+ await form.locator('input[name="allocation:'+obs[0].id+'"]').fill('25');await form.locator('input[name="allocation:'+obs[1].id+'"]').fill('35');
+ await form.locator('select[name=method]').selectOption('bank');await form.locator('input[name=reference]').fill('FIXTURE-BROWSER-GROUPED-001');
+ const sent=p.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='b2_declare_grouped');
+ await form.getByRole('button',{name:'Enregistrer',exact:true}).click();const reply=await sent;assert.equal(reply.status(),200);const body=reply.request().postDataJSON().payload;assert.equal(body.amount_xaf,60);assert.equal(body.allocations.length,2);
+ const batch=(await reply.json()).id;await p.getByText('Enregistrement confirmé',{exact:true}).waitFor();
+ const after=await ok('b2_snapshot',{group_id:b2group},tok);assert.equal(Number(after.payment_batches.find(x=>x.id===batch).amount_xaf),60);assert.equal(after.declarations.filter(x=>x.batch_id===batch).length,2);
+ const unread=after.reminders.find(x=>!x.read);assert(unread);
+ const mark=p.getByRole('button',{name:'Marquer comme lu',exact:true}).first();
+ const reading=p.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='b2_reminder_read');
+ await mark.click();const rr=await reading;assert.equal(rr.status(),200);const readId=rr.request().postDataJSON().payload.id;
+ const final=await ok('b2_snapshot',{group_id:b2group},tok);assert.equal(final.reminders.find(x=>x.id===readId).read,true);
+ await p.getByRole('button',{name:'Déconnexion',exact:true}).click();await p.getByRole('heading',{name:'Connexion',exact:true}).waitFor();
+ }finally{await ctx.close()}
+ });
