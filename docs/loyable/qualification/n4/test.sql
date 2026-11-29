@@ -1,6 +1,6 @@
 begin;
 do $ly$
-declare o uuid:=gen_random_uuid();a uuid:=gen_random_uuid();au uuid:=gen_random_uuid();s uuid:=gen_random_uuid();dev uuid:=gen_random_uuid();personal uuid:=gen_random_uuid();tenant uuid:=gen_random_uuid();tu uuid:=gen_random_uuid();mem uuid:=gen_random_uuid();unit uuid:=gen_random_uuid();lease uuid:=gen_random_uuid();due uuid:=gen_random_uuid();pay uuid:=gen_random_uuid();inp jsonb;r jsonb;arch jsonb;lookup uuid;dep_lookup uuid;dep_arch jsonb;td uuid:=gen_random_uuid();
+declare o uuid:=gen_random_uuid();a uuid:=gen_random_uuid();au uuid:=gen_random_uuid();s uuid:=gen_random_uuid();dev uuid:=gen_random_uuid();personal uuid:=gen_random_uuid();tenant uuid:=gen_random_uuid();tu uuid:=gen_random_uuid();mem uuid:=gen_random_uuid();unit uuid:=gen_random_uuid();lease uuid:=gen_random_uuid();due uuid:=gen_random_uuid();pay uuid:=gen_random_uuid();inp jsonb;r jsonb;arch jsonb;lookup uuid;dep_lookup uuid;dep_arch jsonb;td uuid:=gen_random_uuid(); mail_id uuid; mail_token uuid:=gen_random_uuid(); bld uuid:=gen_random_uuid(); principal uuid:=gen_random_uuid(); profile_id uuid:=gen_random_uuid(); profile2 uuid:=gen_random_uuid(); other_site uuid:=gen_random_uuid();
 begin
  insert into auth.users values(au),(tu);
  insert into public.ly_auth_orgs(id,name) values(o,'Property owner'),(personal,'Personal tenant');
@@ -46,11 +46,15 @@ begin
  if exists(select 1 from public.ly_property_event where org_id=o and operation='save_tenant_contact' and (input ? 'phone' or input ? 'contact_name' or not (input ? 'digest'))) or has_table_privilege('authenticated','public.ly_property_tenant_contact','SELECT') or has_column_privilege('service_role','public.ly_property_tenant_contact','org_id','UPDATE') then raise exception 'contact privacy';end if;
  inp:=inp||jsonb_build_object('event_id',gen_random_uuid(),'phone','','contact_name','','contact_phone','');
  if public.ly_property_workspace(a,o,dev,'save_tenant_contact',inp)->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'list','{}')#>>'{data,tenant_directory,0,phone}' is distinct from '' then raise exception 'clear contacts';end if;
- inp:=inp||jsonb_build_object('event_id',gen_random_uuid(),'phone','699000004');
+ inp:=inp||jsonb_build_object('event_id',gen_random_uuid(),'phone','699000004','email','tenant@example.invalid','civilite','m');
  if public.ly_property_workspace(a,o,dev,'save_tenant_contact',inp)->>'ok' is distinct from 'true' then raise exception 'contact restore';end if;
  -- Separation regression: queue existing payment receipt before ending the relationship.
  if not exists(select 1 from public.ly_property_mail_job where membership_id=mem and kind='receipt') then raise exception 'receipt job missing before separation';end if;
+ select id into mail_id from public.ly_property_mail_job where membership_id=mem and kind='receipt' limit 1;
+ if public.ly_property_mail_claim(mail_id,mail_token)->>'email' is distinct from 'tenant@example.invalid' or public.ly_property_mail_claim(mail_id,gen_random_uuid()) is not null then raise exception 'exclusive claim and contact';end if;
  update public.ly_auth_tenant_memberships set state='ended' where id=mem;
+ if public.ly_property_mail_dispatch(mail_id,mail_token) is not null then raise exception 'separation between claim and send';end if;
+ if public.ly_property_bulk(a,o,dev,'queue_manual_receipt_email',jsonb_build_object('event_id',gen_random_uuid(),'lookup_id',lookup,'confirmed',true)) is not null then raise exception 'manual after separation';end if;
  if exists(select 1 from public.ly_property_mail_job j where j.membership_id=mem and not exists(select 1 from public.ly_property_mail_sent x where x.job_id=j.id) and not exists(select 1 from public.ly_property_mail_cancelled x where x.job_id=j.id and x.reason='membership_ended')) then raise exception 'separation must cancel unsent jobs';end if;
  if exists(select 1 from public.ly_property_mail_job j where j.membership_id=mem and public.ly_property_mail_prepare(j.id) is not null) then raise exception 'ended mail prepare refused';end if;
  if exists(select 1 from jsonb_array_elements(public.ly_property_bulk(a,o,dev,'bulk_list','{}')#>'{data,mail_notifications}') x join public.ly_property_mail_job j on j.id=(x->>'id')::uuid where j.membership_id=mem and x->>'sent_at' is null) then raise exception 'ended pending notifications hidden';end if;
@@ -66,6 +70,7 @@ begin
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'amount',30000,'channel','orange_money','reference','TEST-SETTLE-02');
  r:=public.ly_property_workspace(a,o,dev,'confirm_payment',inp);
  if r->>'ok' is distinct from 'true' then raise exception 'final payment';end if;
+ if exists(select 1 from public.ly_property_mail_job j join public.ly_property_receipt rr on rr.lookup_id=j.receipt_lookup where rr.id=(inp->>'event_id')::uuid) then raise exception 'late payment must not generate mail';end if;
  if not exists(select 1 from public.ly_property_receipt where id=(inp->>'event_id')::uuid and snapshot->>'period_settled'='true' and snapshot->>'remaining'='80000' and snapshot->>'arrears'='80000') then raise exception 'receipt final balance';end if;
  if public.ly_property_receipt_read(a,o,dev,lookup) is distinct from arch then raise exception 'receipt changed after later payment';end if;
  if not exists(select 1 from public.ly_property_quittance q where q.id=due and q.snapshot->>'document_kind'='quittance' and q.snapshot->>'paid'='50000' and q.snapshot->>'remaining'='0') then raise exception 'quittance missing or wrong period';end if;
@@ -292,6 +297,26 @@ begin
  if public.ly_property_bulk(a,o,dev,'expense_proof_get',jsonb_build_object('expense_id',pay,'proof_id',inp->>'event_id'))#>>'{data,sha256}' is distinct from repeat('a',64) or public.ly_property_bulk(tenant,personal,td,'expense_proof_get',jsonb_build_object('expense_id',pay,'proof_id',inp->>'event_id')) is not null then raise exception 'expense proof read';end if;
  if jsonb_array_length(public.ly_property_bulk(tenant,personal,td,'bulk_list','{}')#>'{data,expense_proofs}')<>0 or has_table_privilege('authenticated','public.ly_property_expense_proof','SELECT') or has_table_privilege('service_role','public.ly_property_expense_proof','UPDATE') then raise exception 'expense proof ACL';end if;
  if has_function_privilege('authenticated','public.ly_property_bulk(uuid,uuid,uuid,text,jsonb)','EXECUTE') or has_table_privilege('authenticated','public.ly_property_contract','SELECT') then raise exception 'advanced ACL';end if;
+ -- Dedicated assertions for previously unqualified N4 building/profile/target/principal/photo paths.
+ inp:=jsonb_build_object('event_id',bld,'site_id',s,'name','Immeuble fixture','address','Adresse fixture');
+ if public.ly_property_workspace(a,o,dev,'create_building',inp)->>'ok' is distinct from 'true' then raise exception 'building';end if;
+ inp:=jsonb_build_object('event_id',profile_id,'unit_id',unit,'building_id',bld,'address','Adresse logement','property_type','Studio','room_count',2,'equipment','Eau','neighborhood','Bonamoussadi');
+ if public.ly_property_workspace(a,o,dev,'save_unit_profile',inp)->>'ok' is distinct from 'true' then raise exception 'profile';end if;
+ if public.ly_property_workspace(a,o,dev,'save_unit_profile',inp||jsonb_build_object('event_id',profile2,'address','Adresse version deux'))->>'ok' is distinct from 'true' then raise exception 'profile history';end if;
+ insert into public.ly_auth_sites(id,org_id,name) values(other_site,o,'Other site fixture');
+ if public.ly_property_workspace(a,o,dev,'create_building',jsonb_build_object('event_id',gen_random_uuid(),'site_id',other_site,'name','Other building'))->>'ok' is distinct from 'true' then raise exception 'other building';end if;
+ if public.ly_property_workspace(a,o,dev,'save_unit_profile',inp||jsonb_build_object('event_id',gen_random_uuid(),'building_id',(select id from public.ly_property_building where site_id=other_site))) is not null then raise exception 'cross-site building';end if;
+ if public.ly_property_bulk(a,o,dev,'unit_photo_register',jsonb_build_object('event_id',gen_random_uuid(),'unit_id',unit,'mime','image/png','byte_count',128,'sha256',repeat('b',64)))->>'ok' is distinct from 'true' then raise exception 'unit photo';end if;
+ if public.ly_property_workspace(a,o,dev,'save_month_target',jsonb_build_object('event_id',gen_random_uuid(),'month','2026-12-01','rent_target',50000))->>'ok' is distinct from 'true' then raise exception 'month target';end if;
+ if public.ly_property_workspace(a,o,dev,'create_principal',jsonb_build_object('event_id',principal,'name','Principal fixture'))->>'ok' is distinct from 'true' then raise exception 'principal';end if;
+ if public.ly_property_workspace(a,o,dev,'assign_principal',jsonb_build_object('event_id',gen_random_uuid(),'unit_id',unit,'principal_id',principal,'effective_month','2026-12-01'))->>'ok' is distinct from 'true' then raise exception 'principal assignment';end if;
+ if public.ly_property_workspace(a,o,dev,'assign_principal',jsonb_build_object('event_id',gen_random_uuid(),'unit_id',unit,'principal_id',principal,'effective_month','2026-11-01')) is not null then raise exception 'retroactive assignment';end if;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'principal_id',principal,'month','2026-12-01','basis','cash_rent','value',500,'contract_reference','Convention fixture','confirmed',true);
+ if public.ly_property_workspace(a,o,dev,'record_commission_agreement',inp||'{"confirmed":false}') is not null or public.ly_property_workspace(a,o,dev,'record_commission_agreement',inp)->>'ok' is distinct from 'true' then raise exception 'commission confirmation';end if;
+ r:=public.ly_property_workspace(a,o,dev,'list','{}');
+ if not exists(select 1 from jsonb_array_elements(r#>'{data,unit_profile_history}') x where x->>'id'=profile_id::text and x->>'neighborhood'='Bonamoussadi' and x->>'room_count'='2' and x->>'equipment'='Eau') or not exists(select 1 from jsonb_array_elements(r#>'{data,unit_profile_history}') x where x->>'id'=profile2::text and x->>'address'='Adresse version deux') then raise exception 'profile history projection';end if;
+ if not exists(select 1 from jsonb_array_elements(r#>'{data,principal_assignments}') x where x->>'principal_id'=principal::text and x->>'unit_id'=unit::text) or not exists(select 1 from jsonb_array_elements(r#>'{data,commission_agreements}') x where x->>'principal_id'=principal::text and x->>'value'='500') or not exists(select 1 from jsonb_array_elements(r#>'{data,month_targets}') x where x->>'rent_target'='50000') then raise exception 'management projections';end if;
+ if not exists(select 1 from jsonb_array_elements(r#>'{data,unit_photos}') x where x->>'unit_id'=unit::text) or has_table_privilege('authenticated','public.ly_property_unit_photo','SELECT') then raise exception 'photo ACL and projection';end if;
 end$ly$;
 rollback;
 select 'LOYABLE_N4_PROPERTY_LEDGER_PASS' as proof;
