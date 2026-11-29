@@ -65,3 +65,5 @@ CAP-18 reçu de versement caution uniquement après enregistrement reçu ; archi
 Contrôle contradictoire reçu de caution : invariants séparés du loyer (montant reçu, dépôt avant/après, zéro dette locative) et assertion des trois préfixes fichiers réels, sans fausse échéance. Relance bulk.
 
 Historique des justificatifs owner/tenant, pagination 50, consultation après expiration/fin bail, projection minimale et contrôles d'identité serveur, aucune recherche publique. Recettes SQL/Web/Android. Ne pas exiger QR pour accéder aux propres documents.
+
+CAP-18 : affichage du solde de caution du bail sélectionné et filtrage de ses opérations sur Web/Android ; restitution/retenue au-delà de ce solde désactivée côté interface (contrôle SQL transactionnel inchangé). Recettes réelles renforcées sur 100000 puis 60000 FCFA et refus UI Web du dépassement ; relance des neuf workflows par ce registre.
