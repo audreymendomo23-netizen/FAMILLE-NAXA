@@ -18,9 +18,9 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
  private val prefs=context.getSharedPreferences("loyable_installation",Context.MODE_PRIVATE)
  private val installation=prefs.getString("id",null)?:UUID.randomUUID().toString().also{check(prefs.edit().putString("id",it).commit())}
  private fun device()=JSONObject().put("installation_id",installation).put("platform","android").put("label",android.os.Build.MODEL)
- fun login(identifier:String,password:String,remember:Boolean,entryToken:String=""):NativeSession{
+ fun login(identifier:String,password:String,remember:Boolean):NativeSession{
   require(identifier.trim().uppercase().matches(Regex("LY-[A-Z0-9]{4,12}"))&&password.isNotBlank())
-  require(entryToken.isEmpty()||entryToken.matches(Regex("[a-f0-9]{64}")));return parse(request("login",JSONObject().put("identifier",identifier.trim().uppercase()).put("password",password).put("remember_device",remember).put("entry_token",entryToken)))
+  return parse(request("login",JSONObject().put("identifier",identifier.trim().uppercase()).put("password",password).put("remember_device",remember)))
  }
  fun refresh(token:String):NativeSession{require(validRefresh(token));return parse(request("refresh",JSONObject().put("refresh_token",token).put("remember_device",true)))}
  fun recovery(identifier:String,note:String){require(identifier.isNotBlank());check(request("request_recovery",JSONObject().put("identifier",identifier.trim().uppercase()).put("request_note",note.take(500))).optBoolean("accepted"))}
@@ -83,11 +83,12 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
  }
  private fun requireOperator(s:NativeSession){require(s.role=="support"&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())}
  fun tenantAction(s:NativeSession,action:String,body:JSONObject=JSONObject()):JSONObject{
-  require(s.role=="owner"&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&action in setOf("tenant_create","tenant_list","tenant_link_rotate","tenant_link_revoke"))
+  val allowed=if(s.role=="owner")setOf("tenant_create","tenant_invite","tenant_list","tenant_membership_end")else if(s.role=="tenant")setOf("tenant_memberships","tenant_membership_accept","tenant_membership_decline","tenant_membership_end")else emptySet()
+  require(!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&action in allowed)
   val r=request(action,body,s.access)
-  if(action in setOf("tenant_create","tenant_link_rotate"))require(r.getString("entry_token").matches(Regex("[a-f0-9]{64}")))
-  if(action=="tenant_create"){UUID.fromString(r.getString("tenant_id"));require(r.getString("login_id").matches(Regex("LY-[A-Z0-9]{4,12}"))&&r.getString("temporary_password").length in 10..256&&r.getBoolean("require_password_change"))}
-  if(action=="tenant_link_revoke")check(r.getBoolean("revoked"))
+  if(action=="tenant_create")require(r.getString("login_id").matches(Regex("LY-[A-Z0-9]{4,12}"))&&r.getString("temporary_password").length in 10..256&&r.getBoolean("require_password_change"))
+  if(action=="tenant_invite")check(r.getBoolean("invited"))
+  if(action.startsWith("tenant_membership_"))check(r.getBoolean("changed"))
   return r
  }
  fun logout(token:String){request("logout",JSONObject(),token)}
