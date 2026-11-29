@@ -20,6 +20,13 @@ await post("/rest/v1/ly_auth_sites",{id:propertySite,org_id:propertyOwner.org,na
 await post("/rest/v1/ly_auth_personal_tenants",{account_id:propertyTenant.id,personal_org_id:propertyTenant.org});
 await post("/rest/v1/ly_auth_tenant_memberships",{id:propertyMembership,tenant_id:propertyTenant.id,landlord_org_id:propertyOwner.org,site_id:propertySite,created_by:propertyOwner.id,state:"active"});
 await post("/rest/v1/ly_bill_subscription",{org_id:propertyOwner.org,room_count:0,paid_rooms:0,valid_until:new Date(Date.now()+3600000).toISOString()});
+
+const architectureOwner=await member("owner","LY-NATIVEARC","Native architecture fixture"),arcSite=crypto.randomUUID(),arcOther=crypto.randomUUID();
+await post("/rest/v1/ly_auth_sites",[{id:arcSite,org_id:architectureOwner.org,name:"ARC site"},{id:arcOther,org_id:architectureOwner.org,name:"ARC private site"}]);
+await post("/rest/v1/ly_bill_subscription",{org_id:architectureOwner.org,room_count:0,paid_rooms:0,valid_until:new Date(Date.now()+3600000).toISOString()});
+await post("/rest/v1/ly_architecture",{org_id:architectureOwner.org,premium_entitled:true,multisite:true,multi_associate:true,multi_owner:true});
+async function staff(role,login,name){const id=crypto.randomUUID(),alias="ly-"+id+"@example.invalid",password="ArcNative!"+crypto.randomUUID(),u=await post("/auth/v1/admin/users",{email:alias,password,email_confirm:true});await post("/rest/v1/ly_auth_accounts",{id,org_id:architectureOwner.org,auth_user_id:u.id,login_id:login,auth_alias:alias,display_name:name,role_code:role,password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]});await post("/rest/v1/ly_auth_scopes",{account_id:id,org_id:architectureOwner.org,site_id:arcSite});return {id,login,password}}
+const arcManager=await staff("manager","LY-NATIVEARM","Native manager"),arcAssociate=await staff("associate","LY-NATIVEASC","Native associate");
 const handler=createLoyableAuth({url,anonKey:anon,serviceKey:key,diagnostic:s=>console.log("NATIVE_AUTH_STAGE",s)});
 const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),cert:await readFile(process.env.LOYABLE_TEST_TLS_CERT)},async(req,res)=>{
  try{if(req.url==="/ready"&&req.method==="GET"){res.end("ready");return}if(req.url!=="/auth"||req.method!=="POST"){res.statusCode=404;res.end();return}
@@ -28,5 +35,5 @@ const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),
  }catch{res.statusCode=400;res.end()}
 });
 await new Promise((ok,fail)=>{server.once("error",fail);server.listen(4444,"127.0.0.1",ok)});
-await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,property:{login:propertyOwner.login,password:propertyOwner.password,site:propertySite,emptySite,membership:propertyMembership,tenantLogin:propertyTenant.login,tenantPassword:propertyTenant.password},billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
+await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,architecture:{owner:architectureOwner,manager:arcManager,associate:arcAssociate,site:arcSite,other:arcOther},property:{login:propertyOwner.login,password:propertyOwner.password,site:propertySite,emptySite,membership:propertyMembership,tenantLogin:propertyTenant.login,tenantPassword:propertyTenant.password},billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
 console.log("LOYABLE_NATIVE_FIXTURE_READY");
