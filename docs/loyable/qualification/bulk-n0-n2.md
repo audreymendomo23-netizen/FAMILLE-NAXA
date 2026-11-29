@@ -67,3 +67,5 @@ Contrôle contradictoire reçu de caution : invariants séparés du loyer (monta
 Historique des justificatifs owner/tenant, pagination 50, consultation après expiration/fin bail, projection minimale et contrôles d'identité serveur, aucune recherche publique. Recettes SQL/Web/Android. Ne pas exiger QR pour accéder aux propres documents.
 
 CAP-18 : affichage du solde de caution du bail sélectionné et filtrage de ses opérations sur Web/Android ; restitution/retenue au-delà de ce solde désactivée côté interface (contrôle SQL transactionnel inchangé). Recettes réelles renforcées sur 100000 puis 60000 FCFA et refus UI Web du dépassement ; relance des neuf workflows par ce registre.
+
+CAP-19/22 : synthèse par site et mois, solde actuel des loyers du mois, arriérés du périmètre, logements sous bail pendant le mois (nombre distinct), fins de bail. Recettes SQL projection des jointures, Chromium/Compose changement mois/site. Natif 8658b590 échec facturation CalledFromWrongThreadException : callbacks et effets BillingPanel explicitement Main.immediate, IO réseau/Room conservé, aucun test supprimé. Nouvelle campagne globale.

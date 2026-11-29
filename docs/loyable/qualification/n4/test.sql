@@ -28,6 +28,7 @@ begin
  if r->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'confirm_payment',inp) is distinct from r then raise exception 'payment/replay';end if;
  if public.ly_property_workspace(a,o,dev,'confirm_payment',inp||jsonb_build_object('event_id',gen_random_uuid(),'amount',30001,'reference','TEST-02'))->>'error' is distinct from 'overpayment' then raise exception 'overpayment';end if;
  r:=public.ly_property_workspace(a,o,dev,'list','{}');if r#>>'{data,dues,0,balance}' is distinct from '30000' then raise exception 'balance %',r;end if;
+ if r#>>'{data,units,0,site_id}' is distinct from s::text or r#>>'{data,leases,0,unit_id}' is distinct from unit::text or r#>>'{data,dues,0,lease_id}' is distinct from lease::text or r#>>'{data,payments,0,due_id}' is distinct from due::text then raise exception 'report scope join projection';end if;
  select lookup_id into lookup from public.ly_property_receipt where id=pay;
  arch:=public.ly_property_receipt_read(a,o,dev,lookup);
  if arch->>'paid' is distinct from '20000' or arch->>'remaining' is distinct from '30000' or arch->>'period_settled' is distinct from 'false' then raise exception 'receipt snapshot %',arch;end if;

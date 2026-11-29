@@ -40,11 +40,11 @@ private val billingCopy=mapOf(
  var queued by remember(s.org,s.member,s.device){mutableIntStateOf(0)}
  var refused by remember{mutableStateOf(false)}
  val syncCopy=when(locale){"en"->listOf("Saved on this device — transmission pending","Retry transmission","Transmission refused; refresh the subscription.");"ff-CM"->listOf("Danndaama e kaɓirgol ngol — faddu neldugol","Eto neldugol kadi","Neldugol salaama.");else->listOf("Enregistré sur cet appareil — transmission en attente","Réessayer la transmission","Transmission refusée ; actualisez l’abonnement.")}
- LaunchedEffect(s.org,s.member,s.device){queued=withContext(Dispatchers.IO){outbox.events().pending(s.org,s.member,s.device).size}}
+ LaunchedEffect(s.org,s.member,s.device){val count=withContext(Dispatchers.IO){outbox.events().pending(s.org,s.member,s.device).size};withContext(Dispatchers.Main.immediate){queued=count}}
  fun syncRead(deadline:String?=null){
   if(busy||s.expiresAt<=System.currentTimeMillis())return
   busy=true;error=false;refused=false
-  scope.launch{
+  scope.launch(Dispatchers.Main.immediate){
    try{
     val result=withContext(Dispatchers.IO){
      val dao=outbox.events()
@@ -57,12 +57,12 @@ private val billingCopy=mapOf(
    finally{if(kotlinx.coroutines.currentCoroutineContext().isActive){queued=withContext(Dispatchers.IO){outbox.events().pending(s.org,s.member,s.device).size};busy=false}}
   }
  }
- LaunchedEffect(s.org,s.member,s.device){while(s.expiresAt>System.currentTimeMillis()){kotlinx.coroutines.delay(15000);if(queued>0&&!busy)syncRead()}}
- LaunchedEffect(mine,data?.optString("valid_until")){if(mine.isNotBlank()){val expiry=runCatching{java.time.Instant.parse(data?.getString("valid_until")).toEpochMilli()}.getOrNull();if(expiry!=null){kotlinx.coroutines.delay((expiry-System.currentTimeMillis()).coerceAtLeast(0));mine=""}}}
- fun shareReferral(){if(busy||mine.isBlank())return;busy=true;scope.launch{try{val latest=withContext(Dispatchers.IO){api.billing(s,"billing_referral_code")};if(!latest.optBoolean("active")||latest.optString("code")!=mine){mine="";return@launch};context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT,ReferralEntry.link(mine)),share[0]))}catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}}}
+ LaunchedEffect(s.org,s.member,s.device){while(s.expiresAt>System.currentTimeMillis()){kotlinx.coroutines.delay(15000);withContext(Dispatchers.Main.immediate){if(queued>0&&!busy)syncRead()}}}
+ LaunchedEffect(mine,data?.optString("valid_until")){if(mine.isNotBlank()){val expiry=runCatching{java.time.Instant.parse(data?.getString("valid_until")).toEpochMilli()}.getOrNull();if(expiry!=null){kotlinx.coroutines.delay((expiry-System.currentTimeMillis()).coerceAtLeast(0));withContext(Dispatchers.Main.immediate){mine=""}}}}
+ fun shareReferral(){if(busy||mine.isBlank())return;busy=true;scope.launch(Dispatchers.Main.immediate){try{val latest=withContext(Dispatchers.IO){api.billing(s,"billing_referral_code")};if(!latest.optBoolean("active")||latest.optString("code")!=mine){mine="";return@launch};context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT,ReferralEntry.link(mine)),share[0]))}catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}}}
  fun money(n:Long)=NumberFormat.getIntegerInstance(Locale.forLanguageTag(if(locale=="ff-CM")"fr-CM" else locale)).format(n)+" FCFA"
  fun action(name:String,body:JSONObject=JSONObject()){
-  if(busy)return;busy=true;error=false;scope.launch{
+  if(busy)return;busy=true;error=false;scope.launch(Dispatchers.Main.immediate){
    try{
     val r=withContext(Dispatchers.IO){api.billing(s,name,body)}
     when(name){
