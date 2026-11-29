@@ -1625,3 +1625,12 @@ Audit hébergé en lecture seule : projets FAMILLE-NAXA et NAXA actifs, PostgreS
 | LOYABLE N1 — Android device qualification | [46297560101](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560101) | in_progress |
 
 La veille corrective autonome horaire a été demandée mais sa création a échoué (limite de cinq tâches actives atteinte) ; aucune tâche existante désactivée sans arbitrage. Les comptes GoTrue dédiés sont des comptes réellement authentifiés sur environnement jetable, pas des comptes de production. Les validations hébergées/physiques et les cas positifs manquants restent ouverts ; ne pas entamer B5 avant qualification. Aucun déploiement ni envoi réel.
+
+
+### Première exécution immédiate de la veille corrective — 29 novembre 2026
+
+Veille LOYABLE horaire activée après mise en pause réversible du point hebdomadaire du portefeuille ; première exécution manuelle dans la conversation. SHA de qualification `0b73c7ec5f555ecb0c5cb97654577e11a707b5e2` : 6/10 SUCCESS, 4 non terminés, 0 terminés non réussis.
+- ACL corrigée et qualifiée : 1510 contrôles, 0 violation ([job 141454869885](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560179/job/141454869885)).
+- Les deux tests de concurrence sont à nouveau verts sur ce SHA ([job 141454869859](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297560179/job/141454869859)).
+- Campagne précédente `f49a818a` : 1364 réponses HTTP conformes, 0 échec d'assertion, mais deux cas de documents approuvés EN et FF indisponibles (503 attendu comme diagnostic, non comme qualification linguistique) ; [job 141454214975](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348357/job/141454214975).
+- Ne pas lancer de campagne en doublon tant que les recettes courantes sont actives ; aucune nouvelle correction fonctionnelle en l'absence d'échec avéré. Restent à compléter les cas positifs/UI, documents approuvés EN/FF, FCM physique, Gmail réel et backend hébergé. Aucun déploiement, aucun autre projet modifié. B5 demeure fermé.
