@@ -115,3 +115,5 @@ Natif : rafraîchissement et navigation avancés synchronisés sur état enabled
 CAP-17 règlement final après partiel, refus surpaiement, solde 0 bailleur et locataire ; CAP-13/22 conflit de renouvellement avec rollback atomique. Recettes SQL/Chromium/Compose étendues, relance globale.
 
 CAP-13/20 remboursement manuel d'avance non affectée : registre immuable, même verrou transactionnel que l'affectation, plafonds, référence unique, confirmation humaine, visibilité locataire et journal débit dette avance/crédit trésorerie. Recettes PostgreSQL, Chromium et Compose positives/négatives, relance des neuf workflows. Pas de remboursement automatique, de règlement externe, ni de certification comptable.
+
+CAP-13/15/17/18 : trois types de reçus privés immuables (avance, remboursement d'avance, règlement de charge), archives et QR authentifiés existants, PNG/PDF Web, rendu/QR Android, contrôles de portée et non-régression. Correction du doublon inverse remboursement → nouvelle avance, recette SQL négative. Relance des neuf workflows.

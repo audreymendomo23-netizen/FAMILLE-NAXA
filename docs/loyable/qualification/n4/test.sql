@@ -202,6 +202,16 @@ begin
  if public.ly_property_workspace(a,o,dev,'confirm_payment',jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'amount',1,'channel','cash','reference','ADVANCE-REFUND-N4'))->>'error' is distinct from 'duplicate_reference' then raise exception 'refund rent duplicate';end if;
  r:=public.ly_property_bulk(a,o,dev,'accounting_journal',jsonb_build_object('month',to_char(now() at time zone 'Africa/Douala','YYYY-MM'),'site_id',s));
  if not exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'reference'='ADVANCE-REFUND-N4' and x->>'cash_delta'='-3000' and x->>'debit_account'='ADVANCE_LIABILITY' and x->>'credit_account'='CASH' and x->>'entry_amount'='3000') or has_table_privilege('authenticated','public.ly_property_advance_refund','SELECT') or has_table_privilege('authenticated','public.ly_property_advance_refund','INSERT') then raise exception 'refund journal or ACL';end if;
+ -- Reverse collision: a refund reference cannot become a new advance.
+ if public.ly_property_bulk(a,o,dev,'receive_advance',jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'amount',1,'channel','cash','reference','ADVANCE-REFUND-N4','confirmed',true))->>'error' is distinct from 'duplicate_reference' then raise exception 'refund advance reverse collision';end if;
+ -- Archive snapshots remain unchanged after allocation/refund, visible to original tenant.
+ select lookup_id into lookup from public.ly_property_finance_receipt where kind='advance' and source_id=pay;
+ arch:=public.ly_property_receipt_read(a,o,dev,lookup);
+ if arch->>'document_kind' is distinct from 'advance' or arch->>'balance_after' is distinct from '15000' or arch->>'paid' is distinct from '15000' or public.ly_property_receipt_read(tenant,personal,td,lookup) is distinct from arch or public.ly_property_receipt_read(tenant,personal,dev,lookup) is not null then raise exception 'advance archive snapshot/scope';end if;
+ select lookup_id into lookup from public.ly_property_finance_receipt where kind='advance_refund' and source_id=(inp->>'event_id')::uuid;
+ arch:=public.ly_property_receipt_read(a,o,dev,lookup);
+ if arch->>'document_kind' is distinct from 'advance_refund' or arch->>'balance_before' is distinct from '10000' or arch->>'paid' is distinct from '3000' or arch->>'balance_after' is distinct from '7000' or public.ly_property_receipt_read(tenant,personal,td,lookup) is distinct from arch or public.ly_property_receipt_read(a,personal,dev,lookup) is not null then raise exception 'refund archive snapshot/scope';end if;
+ if (select count(*) from public.ly_property_finance_receipt where kind='advance_refund' and org_id=o)<>1 or has_table_privilege('authenticated','public.ly_property_finance_receipt','SELECT') or has_table_privilege('authenticated','public.ly_property_finance_receipt','INSERT') or has_table_privilege('service_role','public.ly_property_finance_receipt','UPDATE') then raise exception 'finance archive replay/ACL';end if;
  -- A private proof is not an encashment, and rejection keeps the audit reason.
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'amount',1000,'channel','cash','reference','PROOF-N4');
  r:=public.ly_property_bulk(tenant,personal,td,'declare_rent',inp);if r->>'ok' is distinct from 'true' then raise exception 'proof declaration';end if;
@@ -241,6 +251,10 @@ begin
  r:=public.ly_property_bulk(a,o,dev,'settle_rebill',inp);if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'settle_rebill',inp) is distinct from r then raise exception 'rebill final settlement';end if;
  if public.ly_property_bulk(a,o,dev,'bulk_list','{}')#>>'{data,rebills,0,balance}' is distinct from '0' or public.ly_property_bulk(tenant,personal,td,'bulk_list','{}')#>>'{data,rebills,0,balance}' is distinct from '0' then raise exception 'rebill zero balance';end if;
  if public.ly_property_bulk(a,o,dev,'settle_rebill',inp||jsonb_build_object('event_id',gen_random_uuid(),'amount',1,'reference','REBILL-PAY-EXCESS')) is not null then raise exception 'rebill after full settlement';end if;
+ if (select count(*) from public.ly_property_finance_receipt where kind='rebill' and org_id=o)<>2 then raise exception 'rebill receipt count';end if;
+ if not exists(select 1 from public.ly_property_finance_receipt where kind='rebill' and org_id=o and snapshot->>'balance_before'='10000' and snapshot->>'paid'='4000' and snapshot->>'balance_after'='6000') or not exists(select 1 from public.ly_property_finance_receipt where kind='rebill' and org_id=o and snapshot->>'balance_before'='6000' and snapshot->>'paid'='6000' and snapshot->>'balance_after'='0') then raise exception 'rebill receipts immutable balances';end if;
+ r:=public.ly_property_receipt_list(a,o,dev,0);
+ if public.ly_property_receipt_list(tenant,personal,td,0) is distinct from r or (select count(*) from jsonb_array_elements(r->'documents') x where x->>'kind' in ('advance','advance_refund','rebill'))<>4 then raise exception 'finance archive listing';end if;
  if has_function_privilege('authenticated','public.ly_property_bulk(uuid,uuid,uuid,text,jsonb)','EXECUTE') or has_table_privilege('authenticated','public.ly_property_contract','SELECT') then raise exception 'advanced ACL';end if;
 end$ly$;
 rollback;
