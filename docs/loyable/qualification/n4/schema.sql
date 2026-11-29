@@ -738,4 +738,37 @@ begin
 end$finish$;
 revoke all on function public.ly_property_mail_claim(uuid,uuid),public.ly_property_mail_dispatch(uuid,uuid),public.ly_property_mail_finish(uuid,uuid,text,text) from public,anon,authenticated;
 grant execute on function public.ly_property_mail_claim(uuid,uuid),public.ly_property_mail_dispatch(uuid,uuid),public.ly_property_mail_finish(uuid,uuid,text,text) to service_role;
+
+-- CAP-16/22: service-only notification candidates. One event per device and
+-- source version; accepted email is a distinct event from the pending due.
+-- No tenant names, amounts, addresses or contact details are sent to push transport.
+create function public.ly_property_owner_notification_candidates(p_limit integer default 100) returns table(event_key text,device_id uuid,account_id uuid,org_id uuid,kind text,locale text) language sql stable security invoker set search_path=pg_catalog,public as $notify$
+ with events as (
+  select j.org_id,'due:'||j.id::text||case when ms.job_id is not null then ':email_accepted' else ':pending' end as event_key,
+    case when ms.job_id is not null then 'due_email_accepted' else 'due_pending' end as kind
+  from public.ly_property_mail_job j
+  join public.ly_property_due z on z.id=j.due_id and z.org_id=j.org_id
+  left join public.ly_property_mail_sent ms on ms.job_id=j.id
+  where j.kind='due' and public.ly_property_mail_relation_active(j.due_id,j.membership_id,j.org_id)
+   and not exists(select 1 from public.ly_property_mail_cancelled c where c.job_id=j.id)
+   and (now() at time zone 'Africa/Douala')::date-(j.created_at at time zone 'Africa/Douala')::date between 0 and 1
+   and z.amount>coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=z.id and p.org_id=z.org_id),0)
+  union all
+  select p.org_id,'renewal:'||p.id::text,'renewal'
+  from (select distinct on (r.lease_id) r.* from public.ly_property_renewal_reminder r order by r.lease_id,r.created_at desc,r.id desc) p
+  join public.ly_property_lease l on l.id=p.lease_id and l.org_id=p.org_id
+  join public.ly_auth_tenant_memberships m on m.id=l.membership_id and m.landlord_org_id=l.org_id and m.state='active'
+  join public.ly_auth_accounts t on t.id=m.tenant_id and t.active
+  where p.remind_on<=(now() at time zone 'Africa/Douala')::date and l.ends_on>=(now() at time zone 'Africa/Douala')::date
+   and not exists(select 1 from public.ly_property_lease_close c where c.lease_id=l.id)
+   and not exists(select 1 from public.ly_property_lease_renewal n where n.previous_id=l.id)
+ )
+ select e.event_key,dv.id,a.id,e.org_id,e.kind,a.locale from events e
+ join public.ly_auth_accounts a on a.org_id=e.org_id and public.ly_bill_owner(a.id,e.org_id)
+ join public.ly_auth_devices dv on dv.account_id=a.id and not dv.revoked
+ where public.ly_bill_active(e.org_id)
+ order by e.event_key,dv.id limit greatest(0,least(coalesce(p_limit,100),1000))
+$notify$;
+revoke all on function public.ly_property_owner_notification_candidates(integer) from public,anon,authenticated;
+grant execute on function public.ly_property_owner_notification_candidates(integer) to service_role;
 commit;
