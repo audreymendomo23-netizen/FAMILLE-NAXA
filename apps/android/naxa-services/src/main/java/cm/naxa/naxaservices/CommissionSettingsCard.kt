@@ -5,6 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -78,18 +79,18 @@ private fun nsCommissionCatalog(raw:String):NsCommissionCatalog{
  return NsCommissionCatalog(enabled,revision,choices("sites"),choices("members"),choices("services"),policies)
 }
 @Composable
-private fun NsCommissionPicker(label:String,value:String,all:String,choices:List<NsCommissionChoice>,enabled:Boolean,change:(String)->Unit){
+private fun NsCommissionPicker(label:String,value:String,all:String,choices:List<NsCommissionChoice>,enabled:Boolean,tag:String,change:(String)->Unit){
  var expanded by remember{mutableStateOf(false)}
  Box{
-  OutlinedButton(onClick={expanded=true},enabled=enabled,modifier=Modifier.fillMaxWidth()){Text(label+" : "+(choices.firstOrNull{it.id==value}?.name?:all))}
+  OutlinedButton(onClick={expanded=true},enabled=enabled,modifier=Modifier.fillMaxWidth().testTag(tag)){Text(label+" : "+(choices.firstOrNull{it.id==value}?.name?:all))}
   DropdownMenu(expanded=expanded&&enabled,onDismissRequest={expanded=false}){
    DropdownMenuItem(text={Text(all)},onClick={change("");expanded=false})
-   choices.forEach{c->DropdownMenuItem(text={Text(c.name)},onClick={change(c.id);expanded=false})}
+   choices.forEach{c->DropdownMenuItem(text={Text(c.name)},onClick={change(c.id);expanded=false},modifier=Modifier.testTag(tag+"-"+c.id))}
   }
  }
 }
 @Composable
-internal fun CommissionSettingsCard(session:AuthSession){
+internal fun CommissionSettingsCard(session:AuthSession, rpcTransport:suspend (AuthSession,String,JSONObject)->String = { actor,name,body -> StaffRosterApi.call(actor,"rpc/"+name,body) }){
  if(!BuildConfig.COMMISSION_RECONCILIATION_ENABLED||session.account.roleCode!="promoter"||session.requirePasswordChange||session.accessToken.isBlank())return
  key(session.account.organizationId,session.account.memberId,session.deviceId,session.account.activityProfile){
   val current by rememberUpdatedState(session)
@@ -117,7 +118,7 @@ internal fun CommissionSettingsCard(session:AuthSession){
    busy=true;error=false
    running=scope.launch{
     try{
-     suspend fun rpc(name:String,body:JSONObject)=StaffRosterApi.call(actor,"rpc/"+name,body)
+     suspend fun rpc(name:String,body:JSONObject)=rpcTransport(actor,name,body)
      val org=actor.account.organizationId
      when(action){
       "toggle"->{val c=requireNotNull(snapshot);val expected=!c.enabled;val v=JSONObject(rpc("ns_set_automatic_commission_settings",JSONObject().put("p_org",org).put("p_enabled",expected).put("p_expected_revision",c.revision)));require(v.get("enabled")==expected&&v.getLong("revision")>c.revision)}
@@ -141,36 +142,36 @@ internal fun CommissionSettingsCard(session:AuthSession){
   Card(Modifier.fillMaxWidth()){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Text(tr("Paramètres des commissions","Commission settings","Teelte komiisiyoŋ"),style=MaterialTheme.typography.titleMedium)
    Text(tr("Facultatif. Sans règle applicable, aucune commission. Aucun versement automatique.","Optional. No applicable rule means no commission. No automatic payout.","Suɓaare. So alaa laawol, alaa komiisiyoŋ. Alaa njoɓdi otomatik."))
-   OutlinedButton(onClick={execute()},enabled=foreground&&!busy){Text(tr("Charger les paramètres","Load settings","Loow teelte"))}
+   OutlinedButton(onClick={execute()},enabled=foreground&&!busy,modifier=Modifier.testTag("commission-load")){Text(tr("Charger les paramètres","Load settings","Loow teelte"))}
    if(error)Text(tr("Modification non confirmée. Rechargez les paramètres.","Change unconfirmed. Reload settings.","Waylugol tabbitinaaka. Loow teelte."),color=MaterialTheme.colorScheme.error)
    catalog?.let{c->
     Text(if(c.enabled)tr("Activé","Enabled","Huɓɓiima") else tr("Désactivé","Disabled","Ñiftiima"))
-    OutlinedButton(onClick={execute("toggle")},enabled=!busy){Text(if(c.enabled)tr("Désactiver","Disable","Ñiftin") else tr("Activer","Enable","Huɓɓin"))}
+    OutlinedButton(onClick={execute("toggle")},enabled=!busy,modifier=Modifier.testTag("commission-toggle")){Text(if(c.enabled)tr("Désactiver","Disable","Ñiftin") else tr("Activer","Enable","Huɓɓin"))}
     Text(tr("Nouvelle règle","New rule","Laawol kesol"),style=MaterialTheme.typography.titleSmall)
-    OutlinedTextField(draft.code,{draft=draft.copy(code=it.take(80),approved=false)},Modifier.fillMaxWidth(),enabled=!busy,label={Text(tr("Code de règle","Rule code","Kod laawol"))})
-    OutlinedTextField(draft.version,{draft=draft.copy(version=it,approved=false)},Modifier.fillMaxWidth(),enabled=!busy,label={Text("Version")})
+    OutlinedTextField(draft.code,{draft=draft.copy(code=it.take(80),approved=false)},Modifier.fillMaxWidth().testTag("commission-code"),enabled=!busy,label={Text(tr("Code de règle","Rule code","Kod laawol"))})
+    OutlinedTextField(draft.version,{draft=draft.copy(version=it,approved=false)},Modifier.fillMaxWidth().testTag("commission-version"),enabled=!busy,label={Text("Version")})
     val all=tr("Tous","All","Fof")
-    NsCommissionPicker(tr("Établissement","Site","Nokku"),draft.site,all,c.sites,!busy){draft=draft.copy(site=it,service="",approved=false)}
-    NsCommissionPicker(tr("Collaborateur","Staff member","Gollotooɗo"),draft.member,all,c.members,!busy){draft=draft.copy(member=it,approved=false)}
-    NsCommissionPicker(tr("Prestation","Service","Gollal"),draft.service,all,c.services.filter{it.site==null||it.site==draft.site},!busy){draft=draft.copy(service=it,approved=false)}
-    Row{Checkbox(draft.activity,{draft=draft.copy(activity=it,approved=false)},enabled=!busy&&!session.account.activityProfile.isNullOrBlank());Text(tr("Limiter à mon activité","Limit to my activity","Heftin e golle am"))}
-    NsCommissionPicker(tr("Méthode","Method","Feere"),draft.method,"—",listOf(NsCommissionChoice("percent_bps",tr("Pourcentage","Percentage","Teemedere")),NsCommissionChoice("fixed_xaf",tr("Montant fixe FCFA","Fixed XAF","Ceede tabbitiiɗe"))),!busy){if(it.isNotEmpty())draft=draft.copy(method=it,amount="",approved=false)}
-    OutlinedTextField(draft.amount,{draft=draft.copy(amount=it,approved=false)},Modifier.fillMaxWidth(),enabled=!busy,label={Text(if(draft.method=="percent_bps")tr("Taux (%)","Rate (%)","Teemedere (%)")else tr("Montant FCFA","XAF amount","Ceede FCFA"))})
-    OutlinedTextField(draft.from,{draft=draft.copy(from=it,approved=false)},Modifier.fillMaxWidth(),enabled=!busy,label={Text(tr("Début AAAA-MM-JJ","Start YYYY-MM-DD","Fuɗɗorde YYYY-MM-DD"))})
-    OutlinedTextField(draft.until,{draft=draft.copy(until=it,approved=false)},Modifier.fillMaxWidth(),enabled=!busy,label={Text(tr("Fin facultative AAAA-MM-JJ","Optional end YYYY-MM-DD","Timmorde YYYY-MM-DD"))})
-    OutlinedTextField(draft.reference,{draft=draft.copy(reference=it.take(500),approved=false)},Modifier.fillMaxWidth(),enabled=!busy,label={Text(tr("Référence de décision","Decision reference","Winndannde kuugal"))})
-    Row{Checkbox(draft.approved,{draft=draft.copy(approved=it)},enabled=!busy);Text(tr("J’approuve cette règle","I approve this rule","Mi jaɓii laawol ngol"))}
-    Button(onClick={execute("publish")},enabled=!busy&&draft.approved){Text(tr("Publier la règle","Publish rule","Winndin laawol"))}
+    NsCommissionPicker(tr("Établissement","Site","Nokku"),draft.site,all,c.sites,!busy,"commission-site"){draft=draft.copy(site=it,service="",approved=false)}
+    NsCommissionPicker(tr("Collaborateur","Staff member","Gollotooɗo"),draft.member,all,c.members,!busy,"commission-member"){draft=draft.copy(member=it,approved=false)}
+    NsCommissionPicker(tr("Prestation","Service","Gollal"),draft.service,all,c.services.filter{it.site==null||it.site==draft.site},!busy,"commission-service"){draft=draft.copy(service=it,approved=false)}
+    Row{Checkbox(draft.activity,{draft=draft.copy(activity=it,approved=false)},enabled=!busy&&!session.account.activityProfile.isNullOrBlank(),modifier=Modifier.testTag("commission-activity"));Text(tr("Limiter à mon activité","Limit to my activity","Heftin e golle am"))}
+    NsCommissionPicker(tr("Méthode","Method","Feere"),draft.method,"—",listOf(NsCommissionChoice("percent_bps",tr("Pourcentage","Percentage","Teemedere")),NsCommissionChoice("fixed_xaf",tr("Montant fixe FCFA","Fixed XAF","Ceede tabbitiiɗe"))),!busy,"commission-method"){if(it.isNotEmpty())draft=draft.copy(method=it,amount="",approved=false)}
+    OutlinedTextField(draft.amount,{draft=draft.copy(amount=it,approved=false)},Modifier.fillMaxWidth().testTag("commission-amount"),enabled=!busy,label={Text(if(draft.method=="percent_bps")tr("Taux (%)","Rate (%)","Teemedere (%)")else tr("Montant FCFA","XAF amount","Ceede FCFA"))})
+    OutlinedTextField(draft.from,{draft=draft.copy(from=it,approved=false)},Modifier.fillMaxWidth().testTag("commission-from"),enabled=!busy,label={Text(tr("Début AAAA-MM-JJ","Start YYYY-MM-DD","Fuɗɗorde YYYY-MM-DD"))})
+    OutlinedTextField(draft.until,{draft=draft.copy(until=it,approved=false)},Modifier.fillMaxWidth().testTag("commission-until"),enabled=!busy,label={Text(tr("Fin facultative AAAA-MM-JJ","Optional end YYYY-MM-DD","Timmorde YYYY-MM-DD"))})
+    OutlinedTextField(draft.reference,{draft=draft.copy(reference=it.take(500),approved=false)},Modifier.fillMaxWidth().testTag("commission-reference"),enabled=!busy,label={Text(tr("Référence de décision","Decision reference","Winndannde kuugal"))})
+    Row{Checkbox(draft.approved,{draft=draft.copy(approved=it)},enabled=!busy,modifier=Modifier.testTag("commission-approve"));Text(tr("J’approuve cette règle","I approve this rule","Mi jaɓii laawol ngol"))}
+    Button(onClick={execute("publish")},enabled=!busy&&draft.approved,modifier=Modifier.testTag("commission-publish")){Text(tr("Publier la règle","Publish rule","Winndin laawol"))}
     c.policies.forEach{p->
      HorizontalDivider()
      Text(p.code+" · v"+p.version+" · "+p.value)
      Text(p.from+" — "+(p.until?:"…")+" · "+if(p.status=="approved")tr("Approuvée","Approved","Jaɓaama")else tr("Retirée","Retired","Ittaama"))
      Text(listOfNotNull(c.sites.firstOrNull{it.id==p.site}?.name,c.members.firstOrNull{it.id==p.member}?.name,c.services.firstOrNull{it.id==p.service}?.name,p.activity).joinToString(" · ").ifEmpty{all})
      Text(p.reference)
-     if(p.status=="approved")TextButton(onClick={confirmRetire=p.id},enabled=!busy){Text(tr("Retirer la règle","Retire rule","Ittu laawol"))}
+     if(p.status=="approved")TextButton(onClick={confirmRetire=p.id},enabled=!busy,modifier=Modifier.testTag("commission-retire-"+p.id)){Text(tr("Retirer la règle","Retire rule","Ittu laawol"))}
     }
    }
-   confirmRetire?.let{id->AlertDialog(onDismissRequest={confirmRetire=null},title={Text(tr("Retirer cette règle ?","Retire this rule?","Ittu laawol?"))},text={Text(tr("L’historique est conservé.","History is retained.","Aslol ena hisa."))},confirmButton={TextButton(onClick={confirmRetire=null;execute("retire",id)}){Text(tr("Confirmer","Confirm","Tabbitin"))}},dismissButton={TextButton(onClick={confirmRetire=null}){Text(tr("Annuler","Cancel","Haaytu"))}})}
+   confirmRetire?.let{id->AlertDialog(onDismissRequest={confirmRetire=null},title={Text(tr("Retirer cette règle ?","Retire this rule?","Ittu laawol?"))},text={Text(tr("L’historique est conservé.","History is retained.","Aslol ena hisa."))},confirmButton={TextButton(onClick={confirmRetire=null;execute("retire",id)},modifier=Modifier.testTag("commission-retire-confirm")){Text(tr("Confirmer","Confirm","Tabbitin"))}},dismissButton={TextButton(onClick={confirmRetire=null}){Text(tr("Annuler","Cancel","Haaytu"))}})}
   }}
  }
 }

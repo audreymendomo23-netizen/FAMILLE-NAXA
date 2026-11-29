@@ -2083,3 +2083,7 @@ Sur la branche explicitement autorisée `work/naxa-services-completion-20261120`
 
 
 Référence initiale : dernière campagne terminale 0a6af9d, 8/43 (B1 2, B2 1, B3 2, B4 2, B5 1, B6 0). Candidat natif commissions 969bc55, campagne [46226979613](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46226979613) non terminale au contrôle. Aucun nouveau PASS_SCOPED attribué à la rédaction de cette règle. La règle est normative pour la branche ; ne pas la confondre avec une clôture métier.
+
+
+### B4-03 — qualification native renforcée, 29 novembre
+Après contradiction de la compilation verte de 969bc55 : elle ne démontre pas le parcours utilisateur de configuration. Ajout de deux recettes Compose sur émulateur (promoteur : chargement, état désactivé, activation, quatre dimensions, approbation explicite, publication, retrait, désactivation ; salarié : aucun accès ni appel transport), activation du flag de commission uniquement sur instrumentation du Gate. Transport de test injecté, sans requête hébergée ; les preuves PostgreSQL et Chromium réelles restent séparées. Aucun nouveau PASS_SCOPED annoncé, aucune modification du verdict B4-03 avant qualification complète. L'ordre permanent de la passe reste applicable. Objectif 20 non atteint, pas de déploiement ni main.
