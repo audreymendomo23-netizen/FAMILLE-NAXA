@@ -391,3 +391,29 @@
  assert.notEqual((await gateway('b2_turn_plan_edit',edit,uiToken)).status,200);
  assert.equal((await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===id).state,'open');
  });
+
+ await check('B2_30_GOAL_PARTNER_CONSENT_ALLOCATION_AND_DOCUMENTARY_CLOSURE',async()=>{
+ const g={group_id:b2group},c=bp(),d=await ok('b2_case_create',{...c,kind:'goal',label:'Fixture collective goal',category:'collective',amount_xaf:300,due:'2027-04-01',reviewer:b2controllerId,goal_access_rule:'Owner and consenting participant',goal_withdrawal_rule:'No withdrawal against COTIZ'},b2member),q={...c,id:d.id};
+ assert.notEqual((await gateway('b2_goal_partner_offer',{...q,member_id:b2controllerId,partner_role:'both'},b2member)).status,200);
+ await ok('b2_goal_partner_offer',{...q,member_id:ownerId,partner_role:'both'},b2member);
+ assert.notEqual((await gateway('b2_case_submit',q,b2member)).status,200);assert.notEqual((await gateway('b2_goal_partner_decide',{...q,state:'accepted'},b2member)).status,200);
+ await ok('b2_goal_partner_decide',{...q,state:'accepted'},uiToken);
+ const own=await ok('b2_schedule_add',{...q,due:'2027-02-01',amount_xaf:100},b2member),partner=await ok('b2_schedule_add',{...q,due:'2027-03-01',amount_xaf:200,member_id:ownerId},b2member);
+ assert.notEqual((await gateway('b2_goal_partner_decide',{...q,state:'withdrawn'},uiToken)).status,200);
+ await ok('b2_case_submit',q,b2member);await ok('b2_case_review',{...q,state:'recorded'},b2controller);
+ const sn=await ok('b2_snapshot',g,uiToken);assert(sn.cases.some(x=>x.id===d.id&&x.goal_partner_state==='accepted'&&x.financial_activity_enabled===false));assert(sn.case_schedule.some(x=>x.id===partner.id));assert(!sn.case_schedule.some(x=>x.id===own.id));
+ assert.notEqual((await gateway('b2_schedule_declare',{...c,id:partner.id,amount_xaf:200},b2member)).status,200);
+ for(const [id,amount,actor] of [[own.id,100,b2member],[partner.id,200,uiToken]]){const e=await ok('b2_schedule_declare',{...c,id,amount_xaf:amount},actor);await ok('b2_schedule_review',{...c,id:e.id,state:'confirmed'},b2controller)}
+ await ok('b2_case_close',q,b2member);const row=(await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id);assert.equal(row.state,'closed');assert.equal(Number(row.progress_xaf),300);
+ assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
+ });
+ await check('B2_31_SOLIDARITY_PRIVATE_CATEGORY_AND_APPEAL_CONSENSUS',async()=>{
+ const g={group_id:b2group},c=bp(),d=await ok('b2_case_create',{...c,kind:'solidarity',label:'never expose this narrative',solidarity_category:'health',amount_xaf:500,due:'2027-04-01',reviewer:b2controllerId,second_reviewer:ownerId},b2member),q={...c,id:d.id};
+ await ok('b2_case_submit',q,b2member);await ok('b2_case_review',{...q,state:'recorded',amount_xaf:300},b2controller);await ok('b2_case_review',{...q,state:'refused',amount_xaf:0},uiToken);
+ await ok('b2_solidarity_appeal',q,b2member);assert.notEqual((await gateway('b2_solidarity_appeal_review',{...q,amount_xaf:250},b2member)).status,200);
+ await ok('b2_solidarity_appeal_review',{...q,amount_xaf:250},b2controller);assert.notEqual((await gateway('b2_solidarity_remit',{...q,amount_xaf:250},b2controller)).status,200);
+ await ok('b2_solidarity_appeal_review',{...q,amount_xaf:250},uiToken);
+ const row=(await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id);assert.equal(row.state,'recorded');assert.equal(row.solidarity_category,'health');assert.equal(row.label,'Demande confidentielle');assert.equal(row.first_decision,'recorded');assert.equal(row.second_decision,'refused');assert(row.appeal_resolved_at);assert.equal(Number(row.aid_amount_xaf),250);
+ await ok('b2_solidarity_remit',{...q,amount_xaf:250},b2controller);await ok('b2_solidarity_ack',q,b2member);await ok('b2_case_close',q,b2member);
+ assert.equal((await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id).state,'closed');
+ });
