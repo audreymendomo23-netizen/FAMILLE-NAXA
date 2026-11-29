@@ -25,7 +25,7 @@ export async function handleBrowserSession(req,{endpoint,publicKey,fetcher=fetch
   const j=await upstream.json();
   if(action==="request_recovery")return reply(j.accepted===true?200:503,{accepted:j.accepted===true});
   const a=j.account;
-  if(j.app_code!=="loyable"||typeof j.access_token!=="string"||j.access_token.length<20||j.access_token.length>3000||typeof j.refresh_token!=="string"||j.refresh_token.length<20||j.refresh_token.length>3000||!Number.isSafeInteger(j.expires_in)||j.expires_in<1||j.expires_in>86400||typeof j.device_id!=="string"||typeof j.require_password_change!=="boolean"||!a||!["owner","manager","concierge","tenant","publisher","support"].includes(a.role_code)||typeof a.member_id!=="string"||typeof a.organization_id!=="string"||!Array.isArray(a.active_site_ids)||!a.active_site_ids.every(x=>typeof x==="string"))throw Error("invalid response");
+  if(j.app_code!=="loyable"||typeof j.access_token!=="string"||j.access_token.length<20||j.access_token.length>3000||typeof j.refresh_token!=="string"||j.refresh_token.length===0||j.refresh_token.length>3000||/\s/.test(j.refresh_token)||!Number.isSafeInteger(j.expires_in)||j.expires_in<1||j.expires_in>86400||typeof j.device_id!=="string"||typeof j.require_password_change!=="boolean"||!a||!["owner","manager","concierge","tenant","publisher","support"].includes(a.role_code)||typeof a.member_id!=="string"||typeof a.organization_id!=="string"||!Array.isArray(a.active_site_ids)||!a.active_site_ids.every(x=>typeof x==="string"))throw Error("invalid response");
   // A non-remembered browser session cannot be restored by the refresh route.
   set(headers,names.access,j.access_token,j.expires_in);
   set(headers,names.refresh,j.refresh_token,remember?30*86400:undefined);

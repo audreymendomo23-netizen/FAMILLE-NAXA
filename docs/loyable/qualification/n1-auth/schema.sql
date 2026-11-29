@@ -17,7 +17,7 @@ insert into public.ly_auth_rate as w values(p_bucket,now(),1) on conflict(bucket
 $$;
 -- Compare-and-swap before calling GoTrue refresh. Failed/interrupted rotations require fresh login.
 create function public.ly_auth_claim_refresh(p_hash text,p_installation uuid,p_claim text) returns uuid language sql security invoker set search_path=pg_catalog,public as $$
-update public.ly_auth_devices d set refresh_hash=p_claim where d.refresh_hash=p_hash and d.installation_id=p_installation and not d.revoked and exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id where a.id=d.account_id and a.active and o.active) returning d.id
+update public.ly_auth_devices d set refresh_hash=p_claim where d.refresh_hash=p_hash and d.installation_id=p_installation and not d.revoked and d.remember_device and exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id where a.id=d.account_id and a.active and o.active) returning d.id
 $$;
 revoke all on function public.ly_auth_rate_limit(text),public.ly_auth_claim_refresh(text,uuid,text) from public,anon,authenticated;
 grant execute on function public.ly_auth_rate_limit(text),public.ly_auth_claim_refresh(text,uuid,text) to service_role;

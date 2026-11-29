@@ -19,7 +19,7 @@ class SessionVault(context: Context) {
     private val preferences = context.getSharedPreferences("loyable_secure_session", Context.MODE_PRIVATE)
     internal fun save(session: NativeSession) {
         val refreshToken = requireNotNull(session.refresh)
-        require(refreshToken.length >= 20)
+        require(validRefresh(refreshToken))
         check(preferences.edit().putString("refresh", encrypt(org.json.JSONObject().put("token",refreshToken).put("member",session.member).put("org",session.org).put("device",session.device).toString())).commit())
     }
 

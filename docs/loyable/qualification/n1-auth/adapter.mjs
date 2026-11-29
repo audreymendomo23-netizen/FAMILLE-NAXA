@@ -1,11 +1,12 @@
 // Adapted from NAXA SERVICES Auth API and ZIPPLE server-only adapter. No donor tables accessed.
 const enc=encodeURIComponent, deny=()=>{throw Error("DENIED")};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const validRefresh=x=>typeof x==="string"&&x.length>0&&x.length<=3000&&!/\s/.test(x);
 const idFormat=/^LY-[A-Z0-9]{4,12}$/;
 const hash=async x=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))).map(b=>b.toString(16).padStart(2,"0")).join("");
 const reply=(status,body)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
 function claim(token,key){try{const p=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(atob(p.padEnd(Math.ceil(p.length/4)*4,"=")))[key]}catch{return null}}
-export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch}){
+export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnostic=()=>{}}){
  if(!url||!anonKey||!serviceKey)throw Error("CONFIG");
  const base=url.replace(/\/$/,"");
  async function call(path,{key=serviceKey,bearer=key,method="GET",body,headers={}}={}){
@@ -17,7 +18,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch}){
  const one=async path=>{const rows=await rest(path);if(!Array.isArray(rows)||rows.length!==1)deny();return rows[0]};
  async function account(id){const a=await one("ly_auth_accounts?active=eq.true&id=eq."+enc(id));await one("ly_auth_orgs?active=eq.true&id=eq."+enc(a.org_id));return a}
  async function payload(a,d,g){
-  if(!a.active||!g?.access_token||!g?.refresh_token||!g?.user?.id||g.user.id!==a.auth_user_id||!uuid.test(d.session_id)||claim(g.access_token,"session_id")!==d.session_id)deny();
+  if(!a.active||!g?.access_token||!validRefresh(g?.refresh_token)||!g?.user?.id||g.user.id!==a.auth_user_id||!uuid.test(d.session_id)||claim(g.access_token,"session_id")!==d.session_id)deny();
   const scopes=await rest("ly_auth_scopes?select=site_id&account_id=eq."+enc(a.id)+"&org_id=eq."+enc(a.org_id));
   const sites=await rest("ly_auth_sites?select=id,name&active=eq.true&org_id=eq."+enc(a.org_id));
   const allowed=sites.filter(s=>a.role_code==="owner"||scopes.some(x=>x.site_id===s.id));
@@ -34,9 +35,10 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch}){
   if(req.method!=="POST")return reply(405,{message:"Requête refusée."});
   let body;try{const raw=await req.text();if(raw.length>8192)deny();body=JSON.parse(raw);if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
   const installation=body.device.installation_id,action=body.action,id=String(body.identifier??"").trim().toUpperCase(),bearer=(req.headers.get("authorization")??"").replace(/^Bearer /i,"");
+  let stage="dispatch";
   try{
    if(action==="login"||action==="request_recovery"){
-    if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:"+action+":"+id.slice(0,80))}))return reply(429,{message:"Réessayez plus tard."});
+    if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:installation:"+action+":"+installation)})||!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:"+action+":"+id.slice(0,80))}))return reply(429,{message:"Réessayez plus tard."});
     if(action==="request_recovery"){
      if(idFormat.test(id)){const rows=await rest("ly_auth_accounts?select=id&active=eq.true&login_id=eq."+enc(id));if(rows.length===1)await rest("ly_auth_recovery",{method:"POST",body:{account_id:rows[0].id,note:String(body.request_note??"").slice(0,500)}})}
      return reply(200,{accepted:true,message:"Demande reçue."});
@@ -49,11 +51,11 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch}){
     if(rows?.length!==1)deny();return reply(200,await payload(a,rows[0],g));
    }
    if(action==="refresh"){
-    if(typeof body.refresh_token!=="string"||body.refresh_token.length<20||body.refresh_token.length>4096)deny();
-    const reservation=await hash(crypto.randomUUID());const did=await rpc("ly_auth_claim_refresh",{p_hash:await hash(body.refresh_token),p_installation:installation,p_claim:reservation});if(!uuid.test(did))deny();
+    if(!validRefresh(body.refresh_token))deny();
+    stage="refresh_claim";const reservation=await hash(crypto.randomUUID());const did=await rpc("ly_auth_claim_refresh",{p_hash:await hash(body.refresh_token),p_installation:installation,p_claim:reservation});if(!uuid.test(did))deny();
     const d=await one("ly_auth_devices?id=eq."+enc(did)+"&revoked=eq.false&refresh_hash=eq."+enc(reservation));const a=await account(d.account_id);
-    const g=await auth("token?grant_type=refresh_token",{refresh_token:body.refresh_token});if(g.user?.id!==a.auth_user_id||claim(g.access_token,"session_id")!==d.session_id)deny();
-    const rows=await rest("ly_auth_devices?id=eq."+enc(did)+"&revoked=eq.false&refresh_hash=eq."+enc(reservation),{method:"PATCH",headers:{Prefer:"return=representation"},body:{refresh_hash:await hash(g.refresh_token)}});
+    stage="refresh_gotrue";const g=await auth("token?grant_type=refresh_token",{refresh_token:body.refresh_token});if(g.user?.id!==a.auth_user_id||claim(g.access_token,"session_id")!==d.session_id)deny();
+    stage="refresh_commit";const rows=await rest("ly_auth_devices?id=eq."+enc(did)+"&revoked=eq.false&refresh_hash=eq."+enc(reservation),{method:"PATCH",headers:{Prefer:"return=representation"},body:{refresh_hash:await hash(g.refresh_token)}});
     if(rows?.length!==1)deny();return reply(200,await payload(a,rows[0],g));
    }
    if(action==="logout"){
@@ -76,6 +78,6 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch}){
     if(rows?.length!==1)deny();return reply(200,await payload({...a,password_change_required:false},rows[0],g));
    }
    return reply(400,{message:"Requête refusée."});
-  }catch{return reply(401,{message:"Identifiant ou mot de passe incorrect, ou session expirée."})}
+  }catch{diagnostic(stage);return reply(401,{message:"Identifiant ou mot de passe incorrect, ou session expirée."})}
  };
 }

@@ -9,6 +9,7 @@ internal data class NativeSession(val member:String,val org:String,val role:Stri
 internal object NativeScope {
  fun valid(app:String,member:String,org:String,role:String,expiry:Long,now:Long)=app=="LOYABLE"&&member.isNotBlank()&&org.isNotBlank()&&role in setOf("owner","manager","concierge","tenant","publisher","support")&&expiry>now
 }
+internal fun validRefresh(token:String)=token.isNotEmpty()&&token.length<=3000&&!token.any{it.isWhitespace()}
 internal class AuthFailure(val status:Int):IllegalStateException("request_failed")
 internal class LoyableAuth(private val context:Context,private val endpoint:String=BuildConfig.LOYABLE_AUTH_URL,private val publicKey:String=BuildConfig.LOYABLE_PUBLIC_KEY){
  private val prefs=context.getSharedPreferences("loyable_installation",Context.MODE_PRIVATE)
@@ -18,7 +19,7 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   require(identifier.trim().uppercase().matches(Regex("LY-[A-Z0-9]{4,12}"))&&password.isNotBlank())
   return parse(request("login",JSONObject().put("identifier",identifier.trim().uppercase()).put("password",password).put("remember_device",remember)))
  }
- fun refresh(token:String):NativeSession{require(token.length>=20);return parse(request("refresh",JSONObject().put("refresh_token",token).put("remember_device",true)))}
+ fun refresh(token:String):NativeSession{require(validRefresh(token));return parse(request("refresh",JSONObject().put("refresh_token",token).put("remember_device",true)))}
  fun recovery(identifier:String,note:String){require(identifier.isNotBlank());check(request("request_recovery",JSONObject().put("identifier",identifier.trim().uppercase()).put("request_note",note.take(500))).optBoolean("accepted"))}
  fun changePassword(session:NativeSession,current:String,next:String,remember:Boolean):NativeSession{
   require(current.isNotBlank()&&next.length in 10..256)
@@ -33,7 +34,7 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   val sites=a.getJSONArray("active_site_ids");val ids=(0 until sites.length()).map{sites.getString(it)}
   require(ids.all{it.isNotBlank()}&&ids.distinct().size==ids.size)
   val access=j.getString("access_token");val refresh=j.getString("refresh_token");val device=j.getString("device_id")
-  require(access.length>=20&&refresh.length>=20&&device.isNotBlank())
+  require(access.length>=20&&validRefresh(refresh)&&device.isNotBlank())
   val legal=a.optJSONArray("accepted_legal_documents");val versions=(0 until (legal?.length()?:0)).map{legal!!.getString(it)}
   return NativeSession(member,org,role,expiry,access,refresh,device,j.getBoolean("require_password_change"),"terms:2026-11-v1" in versions&&"privacy:2026-11-v1" in versions)
  }
