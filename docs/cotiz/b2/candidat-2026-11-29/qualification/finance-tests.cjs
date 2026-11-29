@@ -41,6 +41,8 @@
  const locked=await ok('b2_cycle_create',{group_id:b2group,label:'Draw locked',mode:'random',amount_xaf:1000,due:'2027-01-01'},uiToken);await ok('b2_parts_set',{group_id:b2group,cycle_id:locked.id,member_id:b2memberId,parts:1},uiToken);assert.notEqual((await gateway('b2_cycle_open',{group_id:b2group,cycle_id:locked.id},uiToken)).status,200);
  });
  await check('B2_05_BROWSER_FINANCE_AND_DIRECT_ACCESS_DENIAL',async()=>{
+ // Reload authoritative group membership before selecting the newly created fixture.
+ await page.getByRole('button',{name:'Déconnexion',exact:true}).click();await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor();await page.locator('input[name=phone]').first().fill(phone);await page.locator('input[name=password]').fill(fixturePassword);await page.getByRole('button',{name:'Continuer',exact:true}).click();await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).waitFor();
  await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();await page.getByRole('heading',{name:'Cotisations et cycles',exact:true}).waitFor();await page.getByLabel('Tontine',{exact:true}).selectOption({label:'B2 Fixture'});await page.getByText('Fixture B2 cycle',{exact:false}).first().waitFor();
  const r=await fetch(apiUrl+'/rest/v1/cz_b2_declarations?select=*',{headers:{apikey:process.env.ANON_KEY,Authorization:'Bearer '+b2member}});assert(!r.ok);
  const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,8);

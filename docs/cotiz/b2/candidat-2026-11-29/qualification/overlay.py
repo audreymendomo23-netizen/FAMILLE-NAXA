@@ -5,12 +5,18 @@ def patch(path,old,new):
  p=root/path;s=p.read_text();assert s.count(old)==1,(path,old,s.count(old));p.write_text(s.replace(old,new))
 gw='docs/cotiz/b1/gateway/index.ts'
 patch(gw," if(action.startsWith('invite_link_')){", """ if(action.startsWith('b2_')){
+ const fields:Record<string,string[]>={b2_snapshot:[],b2_receipt:['id'],b2_cycle_create:['label','mode','amount_xaf','due'],b2_parts_set:['member_id','parts'],b2_cycle_open:[],b2_declare:['obligation_id','amount_xaf','method','reference'],b2_proof:['id','reason'],b2_confirm:['id','reason'],b2_contest:['id','reason'],b2_reject:['id','reason'],b2_reverse:['id','reason'],b2_reconcile:['id','observed_xaf','reason'],b2_turn_designate:['member_id','position','part_no'],b2_turn_remit:['id','reason'],b2_case_create:['kind','label','amount_xaf','due','reviewer'],b2_case_submit:['id'],b2_case_review:['id','state'],b2_case_close:['id'],b2_cycle_close:[]};
+ if(!Object.hasOwn(fields,action))return reply({error:'invalid_request'},400);
+ const clean:Record<string,unknown>={group_id:payload.group_id};
+ if(!['b2_snapshot','b2_receipt','b2_cycle_create'].includes(action))clean.cycle_id=payload.cycle_id;
+ for(const key of fields[action])if(Object.hasOwn(payload,key))clean[key]=payload[key];
+ if(action==='b2_case_create'&&clean.kind==='solidarity')clean.label='Demande confidentielle';
  if(action==='b2_declare'){
- const ref=String(payload.reference||'').trim().toUpperCase();
+ const ref=String(clean.reference||'').trim().toUpperCase();
  if(!/^[A-Z0-9 -]{4,80}$/.test(ref))return reply({error:'invalid_reference'},400);
- payload.reference_hash=await hash(ref);payload.reference_mask='••••'+ref.slice(-4);delete payload.reference;
+ clean.reference_hash=await hash(ref);clean.reference_mask='••••'+ref.slice(-4);delete clean.reference;
  }
- return reply(await rpc('cz_b2_action',{p_actor:user.id,p_session:claims.session_id,p_action:action,p_payload:payload,p_request:request_id}));
+ return reply(await rpc('cz_b2_action',{p_actor:user.id,p_session:claims.session_id,p_action:action,p_payload:clean,p_request:request_id}));
  }
  if(action.startsWith('invite_link_')){""")
 patch(gw,"path.startsWith('/rest/v1/rpc/cz_b1_')","(path.startsWith('/rest/v1/rpc/cz_b1_')||path==='/rest/v1/rpc/cz_b2_action')")
