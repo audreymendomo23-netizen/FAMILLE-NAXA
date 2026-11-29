@@ -1,3 +1,4 @@
+import {mountBrandCarousel} from './brand-carousel.mjs';
 import {mountSupport} from './livechat-client.mjs';
 import {advise,normalize,tariffs,estimate} from './catalogue.mjs';import {tr,localizedPath} from './i18n.mjs';
 const lang=document.documentElement.lang,T=s=>tr(s,lang),url=s=>localizedPath(s,lang);
@@ -29,6 +30,7 @@ const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(
 for(const node of document.querySelectorAll('main .section, main .editorial-photo, main .page-intro'))observer.observe(node);
 }
 
+mountBrandCarousel({lang,reduced});
 mountSupport({lang});
 
 // Defer large existing logos until their actual viewport proximity; independent of motion settings.

@@ -33,3 +33,27 @@ main>.page-intro,main>.hero>div{animation:page-arrive .55s ease-out both}
 #central-support-form label{font-size:13px}#central-support-form select,#central-support-form textarea{margin:4px 0 10px;padding:8px;font-size:14px}.chat-send{font-size:14px;margin:0;width:100%;justify-content:center}.chat-address a{text-decoration:underline;overflow-wrap:anywhere}
 
 #chat-transcript{max-height:180px;overflow:auto;list-style:none;padding:0}#chat-transcript li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}#chat-transcript p{white-space:pre-wrap;margin:4px 0}
+
+/* Motion direction: clear product storytelling, inspired by Suitch's logo carousel.
+   No third-party animation bundle, no colored cards, no duplicated content. */
+@keyframes editorial-enter{from{opacity:.7;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes editorial-photo-enter{from{transform:scale(1.045);opacity:.76;clip-path:inset(3% 3% 3% 3%)}to{transform:none;opacity:1;clip-path:inset(0)}}
+main>.hero>div,main>.page-intro{animation:none}
+main>.hero>div>* ,main>.page-intro>*{animation:editorial-enter .72s cubic-bezier(.2,.8,.2,1) both}
+main>.hero>div>*:nth-child(2),main>.page-intro>*:nth-child(2){animation-delay:.09s}
+main>.hero>div>*:nth-child(3),main>.page-intro>*:nth-child(3){animation-delay:.18s}
+main>.hero>div>*:nth-child(4){animation-delay:.27s}
+.motion img{animation:none}
+main>.hero .editorial-photo img,.editorial-photo.reveal-visible img{animation:editorial-photo-enter .95s cubic-bezier(.2,.8,.2,1) both}
+.section.reveal-visible{animation:none}
+.section.reveal-visible>h2,.section.reveal-visible>div:first-child>h2{animation:editorial-enter .72s cubic-bezier(.2,.8,.2,1) both}
+.section.reveal-visible>div:first-child>.lede,.section.reveal-visible>p:first-of-type{animation:editorial-enter .72s .12s cubic-bezier(.2,.8,.2,1) both}
+.brand-gallery.brand-track{display:grid;position:relative;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(116px,24vw,200px);gap:clamp(16px,3vw,32px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:12px 6px 22px;scrollbar-width:thin;max-width:100%}
+.brand-track li{scroll-snap-align:start;display:flex;align-items:center;justify-content:center;min-height:88px}
+.brand-track a{width:100%;padding:8px}
+.brand-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.brand-controls button{background:white;border:1px solid var(--line);min-height:44px;padding:8px 15px;margin:0;color:var(--ink);font-size:14px}
+.brand-controls button:disabled{opacity:.65;cursor:default}
+@media(hover:hover) and (pointer:fine){.action,.sector-row a,.directory-row a,.brand-track a{transition:transform .22s ease,opacity .22s ease}.action:hover{transform:translateY(-2px)}.sector-row a:hover,.directory-row a:hover{transform:translateX(3px)}.brand-track a:hover{transform:translateY(-3px)}}
+.motion-paused .action:hover,.motion-paused .sector-row a:hover,.motion-paused .directory-row a:hover,.motion-paused .brand-track a:hover{transform:none}
+@media(prefers-reduced-motion:reduce){.action:hover,.sector-row a:hover,.directory-row a:hover,.brand-track a:hover{transform:none}}
