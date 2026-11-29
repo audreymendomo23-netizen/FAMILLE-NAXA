@@ -101,6 +101,12 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
    if(action==="property_workspace"){
     const {a,d}=await verified(bearer,installation);
     if(body.organization_id!==undefined||body.member_id!==undefined||typeof body.operation!=="string"||!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
+    if(body.operation==="architecture_entitlement_set"){
+     const amr=claim(bearer,"amr"),input=body.input;
+     if(a.role_code!=="support"||claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30)||!idFormat.test(input.identifier??"")||typeof input.enabled!=="boolean"||typeof input.note!=="string")deny();
+     if(!await rpc("ly_arch_entitlement_set",{p_actor:a.id,p_login:input.identifier,p_enabled:input.enabled,p_note:input.note}))deny();
+     return reply(200,{ok:true,data:{saved:true}});
+    }
     const architectureOps=["architecture_status","architecture_members","architecture_save","member_active","member_sites","manager_grant","manager_assign_caretaker","manager_view","associate_share","associate_view","associate_payment","associate_payment_reverse"];
     if(architectureOps.includes(body.operation)){
      const result=await rpc("ly_arch_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation,p:body.input});
