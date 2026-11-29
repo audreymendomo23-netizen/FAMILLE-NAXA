@@ -1585,3 +1585,23 @@ La campagne rejoue les interactions déjà codifiées, positives et négatives. 
 ### Clôture de la campagne B4/N4 — 29 novembre 2026, 18:42:15 UTC
 
 🟢 10/10 workflows SUCCESS sur `0be9a786f410087528da055274cdd565e0d4a968`. Zéro échec, zéro workflow en cours. Dernier [run Android natif 46295514324](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46295514324), job 141448477136, marqueur `LOYABLE_NATIVE_REAL_JOURNEYS_PASS: five connected native journeys passed, none skipped` confirmé dans les logs. Progression 90% → 100%. Qualification de toutes les recettes automatisées existantes, et non certification exhaustive des interactions non codifiées ni de la production. Réserves FCM physique, Gmail réel, migrations hébergées, concurrence et couverture exhaustive maintenues. Aucun code modifié, aucun déploiement.
+
+
+## Campagne élargie B1–B4 — interactions et validation hébergée
+
+Demande du fondateur : compléter les recettes et les exécuter simultanément même au-delà de 1000. Révision commune `f49a818a5e70326b15fb79595c289c2e0b49d838`, première extension `0128b9b7` suivie de l'ajout de deux courses PostgreSQL. 38 actions protégées + 82 opérations de workspace recensées ; 1364 cas HTTP planifiés par rôles et accès négatifs, projections positives, disponibilité documents FR/EN/FF. L'ACL teste effectivement RLS et privilèges directs de chaque table et RPC LOYABLE installé. Deux tests concurrents : 60%+60% (un seul succès), double création idempotente d'un logement (une seule ligne). Les dix workflows historiques sont préservés, les jobs indépendants partent en parallèle sous réserve des runners. Ne pas compter les 1364 cas comme des succès avant le marqueur de fin ni comme 1364 fonctionnalités positives distinctes. Les 3 cas de documents 503 signalent une absence de documents approuvés, pas une qualification linguistique.
+
+| Workflow | Run | État initial |
+|---|---|---|
+| LOYABLE N2 — PostgreSQL commercial qualification | [46297348296](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348296) | success |
+| LOYABLE N1 — Android device qualification | [46297348313](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348313) | in_progress |
+| LOYABLE — Firebase Android configured build | [46297348361](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348361) | pending |
+| LOYABLE N1 — isolated foundation | [46297348285](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348285) | in_progress |
+| LOYABLE N1 — local Supabase Auth | [46297348357](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348357) | in_progress |
+| LOYABLE — exact marketing sticker qualification | [46297348295](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348295) | in_progress |
+| LOYABLE N1 — real native operator and tenant journeys | [46297348318](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348318) | in_progress |
+| LOYABLE N4 — real property rent ledger | [46297348420](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348420) | in_progress |
+| LOYABLE N0 — isolated qualification | [46297348342](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348342) | success |
+| LOYABLE N3 — isolated sync receipts | [46297348335](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46297348335) | success |
+
+Audit hébergé en lecture seule : projets FAMILLE-NAXA et NAXA actifs, PostgreSQL 17 ; aucun objet public table préfixé ly_ ou loyable dans les deux projets (requêtes catalogue), aucun Edge Function LOYABLE visible dans les listes retournées. Cela n'exclut pas des objets nommés autrement. Les contrats locaux ne sont pas déployés de façon démontrée ; aucune mutation distante effectuée. FCM : build Firebase précédent vert, enrôlement/livraison physique non démontrés, aucun appareil cible de test ni jeton disponible. Gmail : worker isolé, aucune preuve d'envoi réel vers une adresse de test autorisée. Migrations hébergées, App Links, distribution, parité exhaustive positive de chaque action, toutes interactions UI et langues restent non qualifiées. Ne pas modifier un environnement partagé ou envoyer à de vrais clients pour simuler une preuve. Aucune donnée utilisateur lue, aucun autre produit modifié. Prochaine reprise : contrôler tous les résultats de ce SHA, auditer les écarts par contradiction, corriger et relancer ; construire les variantes positives/UI manquantes et préparer qualification terrain sur environnement et destinataires de test dédiés.
