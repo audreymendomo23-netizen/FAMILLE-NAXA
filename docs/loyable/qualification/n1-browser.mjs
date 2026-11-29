@@ -16,6 +16,12 @@ try{
   if(action==="accept_legal_document"){assert.equal(body.accepted,true);return route.fulfill({json:{accepted:true}})}
   if(action==="complete_onboarding_step")return route.fulfill({json:{completed:true,step:body.step}});
   if(action==="landlord_qr_status")return route.fulfill({json:{code:null,funding_mode:"unconfirmed",sticker_name:null}});
+  if(action==="property_workspace"){
+   if(body.operation==="architecture_status")return route.fulfill({json:{ok:true,data:{premium_entitled:false,multisite:false,multi_owner:false,multi_associate:false,revision:0}}});
+   if(body.operation==="architecture_members")return route.fulfill({json:{ok:true,data:{members:[],sites:[],units:[],buildings:[],grants:[],hierarchy:[],shares:[],payments:[]}}});
+   if(body.operation==="supervision_tasks")return route.fulfill({json:{ok:true,data:{tasks:[]}}});
+   throw Error("unexpected property operation: "+body.operation);
+  }
   if(action==="logout")return route.fulfill({json:{signed_out:true}});
   throw Error("unexpected action");
  });
@@ -41,11 +47,13 @@ try{
  await page.getByRole("button",{name:"Enregistrer le nouveau mot de passe"}).click();
  await page.getByText("Conditions d’utilisation et confidentialité — acceptation requise.").waitFor();
  await page.getByRole("button",{name:"Lire les documents"}).click();await page.getByText("Synthetic fixture terms").waitFor();for(const checkbox of await page.getByRole("checkbox").all())await checkbox.check();await page.getByRole("button",{name:"Continuer",exact:true}).click();await page.getByRole("heading",{name:"Découvrir LOYABLE"}).waitFor();await page.getByRole("button",{name:"Continuer",exact:true}).click();await page.getByRole("heading",{name:"Prise en main"}).waitFor();await page.getByRole("button",{name:"Continuer",exact:true}).click();await page.getByRole("heading",{name:"Espace bailleur"}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.getByRole("region",{name:"Architecture du patrimoine"}).getByText("Droit Premium : Non activé",{exact:true}).waitFor();
+ const arc=page.getByRole("region",{name:"Architecture du patrimoine"});assert.ok(await arc.getByRole("checkbox",{name:"Multi-associés"}).isDisabled());await arc.getByRole("region",{name:"Tâches des concierges"}).waitFor();
  await page.getByRole("button",{name:"Se déconnecter"}).click();
  await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
  assert.ok(await page.evaluate(()=>!Object.keys(localStorage).some(k=>/token|password|refresh/i.test(k))));
  await page.setViewportSize({width:1280,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- assert.deepEqual(observed,["refresh","request_recovery","login","login","change_password","get_legal_documents","accept_legal_document","accept_legal_document","complete_onboarding_step","complete_onboarding_step","landlord_qr_status","logout"]);
+ assert.deepEqual(observed.filter(x=>x!=="property_workspace"),["refresh","request_recovery","login","login","change_password","get_legal_documents","accept_legal_document","accept_legal_document","complete_onboarding_step","complete_onboarding_step","landlord_qr_status","logout"]);assert.equal(observed.filter(x=>x==="property_workspace").length,3);
  console.log("LOYABLE_CHROMIUM_AUTH_UI_PASS: responsive FR EN FF, recovery, failed login, password visibility, forced password change, legal gate, logout; mocked gateway only");
 
  // Separate context: real service worker, no identity or mocked session.
