@@ -48,3 +48,85 @@ export const preparationEn = {
   "Identifiez si votre besoin concerne la recherche d’emploi ou le recrutement. Préparez les informations professionnelles utiles.": "Identify whether you need job search or recruitment support. Prepare the relevant professional information.",
   "Identifiez les organisateurs, les participants et les langues de travail nécessaires à vos réunions.": "Identify the organisers, participants and working languages required for your meetings."
 };
+
+// Source-backed positioning: intended use, not a claim that every function is released.
+export const stories={
+  "naxa": {
+    "headline": "Votre pharmacie, et la santé à portée de main.",
+    "promise": "Connecter la gestion des officines aux besoins des patients.",
+    "benefit": "Pour le pharmacien, l'objectif est de mieux organiser les stocks, la caisse et les équipes. Pour le particulier, NAXA facilite la recherche de médicaments et la réservation auprès des pharmacies participantes.",
+    "distinct": "Deux espaces complémentaires : les professionnels pilotent leur officine tandis que les particuliers recherchent les médicaments dont ils ont besoin."
+  },
+  "naxa-security": {
+    "headline": "Gardez une vision claire de vos sites.",
+    "promise": "La sécurité de vos locaux et le suivi de vos équipes dans une même démarche.",
+    "benefit": "Rapprochez les informations de surveillance, les alertes et le pointage pour mieux organiser les interventions et suivre les accès à vos établissements.",
+    "distinct": "Une approche qui associe sécurité physique, présence des équipes et supervision de plusieurs sites, plutôt que de traiter chaque besoin séparément."
+  },
+  "naxa-hotel": {
+    "headline": "Offrez un séjour mieux organisé, de l'arrivée au départ.",
+    "promise": "Une vision commune de vos chambres, réservations et séjours.",
+    "benefit": "Retrouvez les informations utiles à l'accueil des voyageurs, anticipez les arrivées et les départs et organisez la disponibilité de vos chambres.",
+    "distinct": "Une solution pensée pour le parcours hôtelier, de la réservation au pilotage de l'établissement, et non une simple caisse de vente."
+  },
+  "naxa-services": {
+    "headline": "Consacrez plus de temps à vos clients.",
+    "promise": "L'organisation de vos prestations et de votre activité au quotidien.",
+    "benefit": "Structurez vos rendez-vous, vos prestations, vos ventes et vos stocks. Retrouvez le suivi de vos clients et de vos équipes sans disperser les informations de votre activité.",
+    "distinct": "Une approche adaptée aux pressings, salons de coiffure et parfumeries, avec des besoins de prestation et de stock différents."
+  },
+  "zipple": {
+    "headline": "Servez mieux, gérez en toute sécurité.",
+    "promise": "De la commande du client à la gestion des approvisionnements.",
+    "benefit": "Organisez le service en salle, les commandes et les stocks pour que les équipes puissent mieux suivre le déroulement du service et les besoins de réapprovisionnement.",
+    "distinct": "ZIPPLE distingue les usages du restaurant et du Snack-Bar : le service à table et le comptoir répondent à des rythmes différents."
+  },
+  "grillad": {
+    "headline": "Maîtrisez chaque grillade, chaque vente.",
+    "promise": "Le suivi de vos grillades jusque dans la rentabilité.",
+    "benefit": "Organisez les commandes et les ventes de vos différentes familles de grillades. Suivez les coûts et les marges pour mieux comprendre ce que chaque activité rapporte.",
+    "distinct": "Une solution dédiée aux métiers de la braise, avec une lecture de l'activité par famille de grillades et une caisse commune."
+  },
+  "bootik": {
+    "headline": "Sachez ce que vous vendez et ce qu'il vous reste.",
+    "promise": "La caisse, les stocks et la gestion de votre commerce réunis.",
+    "benefit": "Suivez vos ventes et vos inventaires, organisez les approvisionnements et retrouvez les informations concernant vos fournisseurs et vos clients.",
+    "distinct": "Une approche commerciale qui relie les ventes à la gestion du stock et des fournisseurs, au-delà d'une simple caisse."
+  },
+  "loyable": {
+    "headline": "Retrouvez une vision claire de vos locations.",
+    "promise": "Logements, locataires et loyers dans un même environnement.",
+    "benefit": "Organisez les informations de vos biens, les échéances de loyer et les besoins de maintenance pour mieux suivre la relation avec vos locataires.",
+    "distinct": "Une solution centrée sur le quotidien du bailleur : les logements, les loyers et leur entretien, et non la seule publication d'annonces."
+  },
+  "kiosko": {
+    "headline": "Gardez la maîtrise de votre callbox.",
+    "promise": "Suivez vos opérations, vos soldes et votre caisse.",
+    "benefit": "Retrouvez une vue organisée des opérations de votre point de vente, des soldes et de la caisse. Identifiez les besoins de suivi quand plusieurs points de vente sont concernés.",
+    "distinct": "Une solution conçue pour la gestion du callbox et de ses soldes, sans se présenter comme un service de transfert d'argent."
+  },
+  "cotiz": {
+    "headline": "Faites avancer vos projets collectifs.",
+    "promise": "Une organisation plus claire pour vos tontines et cotisations.",
+    "benefit": "Retrouvez les règles de votre groupe, le suivi des contributions et les échéances pour faciliter la compréhension des engagements de chacun.",
+    "distinct": "Une approche centrée sur la vie du groupe et la gouvernance collective, plutôt que sur un simple relevé d'argent."
+  },
+  "campus237": {
+    "headline": "Rapprochez l'école et les familles.",
+    "promise": "Le suivi scolaire au service des établissements et des parents.",
+    "benefit": "Organisez le suivi des résultats scolaires et donnez aux parents une meilleure visibilité sur le parcours de leurs enfants, selon les informations mises à disposition par l'établissement.",
+    "distinct": "Deux publics complémentaires : l'établissement qui organise la scolarité et les parents qui souhaitent suivre les progrès de leurs enfants."
+  },
+  "jobly": {
+    "headline": "Rapprochez les talents et les opportunités.",
+    "promise": "Un espace consacré à l'emploi et au recrutement.",
+    "benefit": "JOBLY s'adresse aux personnes à la recherche d'un emploi et aux employeurs qui souhaitent rencontrer des candidats. Son ambition est de faciliter cette mise en relation.",
+    "distinct": "Un positionnement consacré aux besoins des candidats et des recruteurs, distinct des outils de gestion interne des entreprises."
+  },
+  "widemeet": {
+    "headline": "Faites avancer vos équipes, même à distance.",
+    "promise": "Des réunions professionnelles mieux organisées.",
+    "benefit": "Réunissez vos équipes autour d'échanges structurés et organisez vos réunions pour faciliter la collaboration, même lorsque les participants se trouvent dans des lieux différents.",
+    "distinct": "Une solution orientée vers les échanges professionnels et l'organisation des réunions, au-delà d'un simple appel vidéo."
+  }
+};
