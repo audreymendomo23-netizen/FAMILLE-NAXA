@@ -67,14 +67,14 @@ grant execute on function public.ly_auth_accept(uuid,text,text,text),public.ly_a
 
 -- Bootstrap is restricted to the server, after verified AAL2 and operator allowlist.
 alter table public.ly_auth_audit add column verification_note text;
-create function public.ly_auth_bootstrap_owner(p_actor uuid,p_org uuid,p_org_name text,p_id uuid,p_auth_id uuid,p_login text,p_alias text,p_name text,p_note text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $
+create function public.ly_auth_bootstrap_owner(p_actor uuid,p_org uuid,p_org_name text,p_id uuid,p_auth_id uuid,p_login text,p_alias text,p_name text,p_note text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
 begin
  if not exists(select 1 from public.ly_auth_accounts a join public.ly_auth_operators op on op.account_id=a.id join public.ly_auth_orgs o on o.id=a.org_id where a.id=p_actor and a.role_code='support' and a.active and o.active and op.active and not a.password_change_required and not a.reset_pending and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1']) or length(trim(p_org_name)) not between 1 and 160 or length(trim(p_name)) not between 1 and 120 or length(trim(p_note)) not between 10 and 500 then return false;end if;
  insert into public.ly_auth_orgs(id,name) values(p_org,p_org_name);
  insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code) values(p_id,p_auth_id,p_login,p_alias,p_org,p_name,'owner');
  insert into public.ly_auth_audit(actor_id,target_id,action,verification_note) values(p_actor,p_id,'provision.owner',p_note);
  return true;
-end$;
+end$$;
 revoke all on function public.ly_auth_bootstrap_owner(uuid,uuid,text,uuid,uuid,text,text,text,text) from public,anon,authenticated;
 grant execute on function public.ly_auth_bootstrap_owner(uuid,uuid,text,uuid,uuid,text,text,text,text) to service_role;
 commit;
