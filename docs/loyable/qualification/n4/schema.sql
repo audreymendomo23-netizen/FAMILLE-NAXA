@@ -151,7 +151,7 @@ begin
   insert into public.ly_property_lease values(eid,p_org,u.id,m.id,vdate,enddate,rent);
  elsif p_operation='create_due' then
   select * into l from public.ly_property_lease where id=(p_input->>'lease_id')::uuid and org_id=p_org;
-  if not found or exists(select 1 from public.ly_property_lease_close where lease_id=l.id) then return null;end if;
+  if not found or exists(select 1 from public.ly_property_lease_close where lease_id=l.id) or not exists(select 1 from public.ly_auth_tenant_memberships m2 where m2.id=l.membership_id and m2.landlord_org_id=p_org and m2.state='active') then return null;end if;
   vdate:=(p_input->>'due_on')::date;
   if vdate is null or vdate<l.starts_on or vdate>l.ends_on then return null;end if;
   -- Rent amount comes only from signed lease record; no free client amount.
@@ -159,7 +159,7 @@ begin
   insert into public.ly_property_due values(eid,p_org,l.id,vdate,l.monthly_rent);
  elsif p_operation='generate_schedule' then
   select * into l from public.ly_property_lease where id=(p_input->>'lease_id')::uuid and org_id=p_org;
-  if not found or exists(select 1 from public.ly_property_lease_close where lease_id=l.id) then return null;end if;
+  if not found or exists(select 1 from public.ly_property_lease_close where lease_id=l.id) or not exists(select 1 from public.ly_auth_tenant_memberships m2 where m2.id=l.membership_id and m2.landlord_org_id=p_org and m2.state='active') then return null;end if;
   vdate:=(p_input->>'from')::date;enddate:=(p_input->>'through')::date;daynum:=(p_input->>'day')::integer;
   if vdate is null or enddate is null or vdate>enddate or vdate<l.starts_on or enddate>l.ends_on or enddate>vdate+interval '5 years' or daynum is null or daynum not between 1 and 31 then return null;end if;
   month_start:=date_trunc('month',vdate::timestamp)::date;
@@ -695,4 +695,47 @@ create function public.ly_property_mail_prepare(p_job uuid) returns jsonb langua
 $mail_prepare$;
 revoke all on function public.ly_property_mail_prepare(uuid) from public,anon,authenticated;
 grant execute on function public.ly_property_mail_prepare(uuid) to service_role;
+
+-- Internal delivery state: provider acceptance is not inferred from a reservation.
+create table public.ly_property_mail_attempt(job_id uuid primary key references public.ly_property_mail_job(id),token uuid not null,phase text not null check(phase in ('reserved','dispatching','retry','unknown','accepted')),attempts integer not null check(attempts>0),lease_until timestamptz not null,next_try timestamptz not null default now());
+alter table public.ly_property_mail_attempt enable row level security;
+revoke all on public.ly_property_mail_attempt from public,anon,authenticated;
+grant select,insert,update on public.ly_property_mail_attempt to service_role;
+
+create function public.ly_property_mail_claim(p_job uuid,p_token uuid) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $claim$
+declare result jsonb;
+begin
+ if p_job is null or p_token is null then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended('loyable-mail:'||p_job::text,0));
+ result:=public.ly_property_mail_prepare(p_job);
+ if result is null then return null;end if;
+ insert into public.ly_property_mail_attempt(job_id,token,phase,attempts,lease_until)
+ values(p_job,p_token,'reserved',1,clock_timestamp()+interval '5 minutes')
+ on conflict(job_id) do update set token=excluded.token,phase='reserved',attempts=ly_property_mail_attempt.attempts+1,lease_until=excluded.lease_until
+ where ly_property_mail_attempt.attempts<5 and ((ly_property_mail_attempt.phase='reserved' and ly_property_mail_attempt.lease_until<clock_timestamp()) or (ly_property_mail_attempt.phase='retry' and ly_property_mail_attempt.next_try<=clock_timestamp()));
+ if not found then return null;end if;
+ return result;
+end$claim$;
+create function public.ly_property_mail_dispatch(p_job uuid,p_token uuid) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $dispatch$
+declare result jsonb;
+begin
+ perform pg_advisory_xact_lock(hashtextextended('loyable-mail:'||p_job::text,0));
+ result:=public.ly_property_mail_prepare(p_job);
+ if result is null then return null;end if;
+ update public.ly_property_mail_attempt set phase='dispatching' where job_id=p_job and token=p_token and phase='reserved' and lease_until>clock_timestamp();
+ if not found then return null;end if;
+ return result;
+end$dispatch$;
+create function public.ly_property_mail_finish(p_job uuid,p_token uuid,p_outcome text,p_provider_id text default null) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $finish$
+begin
+ if p_outcome is null or p_outcome not in ('accepted','retry','unknown') or (p_outcome='accepted' and (p_provider_id is null or length(p_provider_id) not between 1 and 250)) or (p_outcome<>'accepted' and p_provider_id is not null) then return false;end if;
+ perform pg_advisory_xact_lock(hashtextextended('loyable-mail:'||p_job::text,0));
+ update public.ly_property_mail_attempt set phase=p_outcome,next_try=clock_timestamp()+interval '15 minutes'
+ where job_id=p_job and token=p_token and (phase='dispatching' or (phase='reserved' and p_outcome='retry'));
+ if not found then return false;end if;
+ if p_outcome='accepted' then insert into public.ly_property_mail_sent(job_id,provider_message_id) values(p_job,p_provider_id) on conflict(job_id) do nothing;end if;
+ return true;
+end$finish$;
+revoke all on function public.ly_property_mail_claim(uuid,uuid),public.ly_property_mail_dispatch(uuid,uuid),public.ly_property_mail_finish(uuid,uuid,text,text) from public,anon,authenticated;
+grant execute on function public.ly_property_mail_claim(uuid,uuid),public.ly_property_mail_dispatch(uuid,uuid),public.ly_property_mail_finish(uuid,uuid,text,text) to service_role;
 commit;
