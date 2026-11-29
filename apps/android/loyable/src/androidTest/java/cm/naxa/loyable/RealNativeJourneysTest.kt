@@ -93,7 +93,7 @@ class RealNativeJourneysTest{
  }
  @Test fun propertyRealOwnerJourney(){
   val f=fixture();val api=api(f);val p=f.getJSONObject("property");val s=api.login(p.getString("login"),p.getString("password"),true)
-  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){PropertyWorkspace(api,s,"fr")}}}
+  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){PropertyWorkspace(api,s,"fr");PropertyAdvanced(api,s,"fr")}}}
   fun select(id:String){try{rule.waitUntil(20000){rule.onAllNodesWithTag("property-choice-"+id).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("Missing property selection: "+id,e)};rule.onNodeWithTag("property-choice-"+id).performScrollTo().performClick()}
   fun first(key:String)=api.property(s,"list").getJSONArray(key).getJSONObject(0).getString("id")
   click("Actualiser le patrimoine");select(p.getString("site"));fill("property-field-7","Studio Android");click("Ajouter le logement");visible("Studio Android")
@@ -132,10 +132,12 @@ class RealNativeJourneysTest{
   assertArrayEquals(bytes,android.util.Base64.decode(api.property(ts,"contract_get",JSONObject().put("contract_id",ct)).getString("content"),android.util.Base64.DEFAULT))
   api.property(s,"contract_revoke",event("contract_id" to ct));try{api.property(ts,"contract_get",JSONObject().put("contract_id",ct));fail("Revoked contract readable")}catch(_:Exception){}
   val dec=api.property(ts,"declare_rent",event("due_id" to ar,"amount" to 10000,"channel" to "cash","reference" to "NATIVE-DECL-01")).getString("id")
-  api.property(s,"decide_declaration",event("declaration_id" to dec,"decision" to "confirmed","confirmed" to true,"note" to "Native fixture actual receipt"))
-  val rem=api.property(s,"draft_reminder",event("due_id" to ar,"level" to 1)).getString("id");api.property(s,"decide_reminder",event("reminder_id" to rem,"decision" to "approved"))
-  api.property(s,"confirm_batch",event("lease_id" to lease,"amount" to 10000,"channel" to "cash","reference" to "NATIVE-BATCH-01","confirmed" to true,"allocations" to org.json.JSONArray(listOf(JSONObject().put("due_id",ar).put("amount",5000),JSONObject().put("due_id",jn).put("amount",5000)))))
-  val journal=api.property(s,"accounting_journal",JSONObject().put("month","2026-11"));assertTrue(journal.getJSONArray("rows").length()>0)
+  click("Actualiser les opérations");click("Déclarations locatives");visible("NATIVE-DECL-01 — 10000 FCFA — pending");fill("advanced-note","Native fixture actual receipt");rule.onNodeWithTag("advanced-confirm").performScrollTo().performClick();click("Confirmer la déclaration");visible("NATIVE-DECL-01 — 10000 FCFA — confirmed")
+  click("Relances des impayés");rule.onNodeWithTag("advanced-choice-Échéance-"+ar).performScrollTo().performClick();click("Préparer la relance");click("Approuver la relance");visible("Niveau de relance 1 — 70000 FCFA — approved")
+  click("Ventilation des loyers");rule.onNodeWithTag("advanced-choice-Bail-"+lease).performScrollTo().performClick();fill("advanced-ref","NATIVE-BATCH-01");rule.onNodeWithTag("advanced-choice-Échéance 1-"+ar).performScrollTo().performClick();fill("advanced-allocation-0","5000");rule.onNodeWithTag("advanced-choice-Échéance 2-"+jn).performScrollTo().performClick();fill("advanced-allocation-1","5000");rule.onNodeWithTag("advanced-confirm").performScrollTo().performClick();click("Confirmer la ventilation");visible("NATIVE-BATCH-01 — 10000 FCFA")
+  val prior=java.util.UUID.randomUUID().toString();api.property(s,"create_lease",JSONObject().put("event_id",prior).put("unit_id",unit).put("membership_id",p.getString("membership")).put("starts_on","2026-11-01").put("ends_on","2026-11-30").put("monthly_rent",50000))
+  val exp=api.property(s,"bulk_list").getJSONArray("expenses").getJSONObject(0).getString("id");click("Actualiser les opérations");click("Refacturation");rule.onNodeWithTag("advanced-choice-Dépense réelle-"+exp).performScrollTo().performClick();rule.onNodeWithTag("advanced-choice-Bail-"+prior).performScrollTo().performClick();fill("advanced-amount","10000");fill("advanced-note","Native fixture rebilling authorized");rule.onNodeWithTag("advanced-confirm").performScrollTo().performClick();click("Enregistrer la refacturation");visible("10000 FCFA — Native fixture rebilling authorized")
+  click("Journal de trésorerie");fill("advanced-month","2026-11");click("Charger le journal");visible("Exporter CSV");val journal=api.property(s,"accounting_journal",JSONObject().put("month","2026-11"));assertTrue(journal.getJSONArray("rows").length()>0)
   val qt=ReceiptRender.compose(rule.activity,discharge);try{val qPixels=IntArray(255*255);qt.getPixels(qPixels,0,255,705,1120,255,255);assertEquals(ReceiptRender.link(discharge),MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(255,255,qPixels)))).text)}finally{qt.recycle()}
  }
  @Test fun tenantUniversalAccountAndMembership(){

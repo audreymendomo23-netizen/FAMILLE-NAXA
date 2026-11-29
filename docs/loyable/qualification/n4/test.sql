@@ -122,6 +122,7 @@ begin
  if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'contract_register',inp) is distinct from r then raise exception 'contract register/replay';end if;
  if public.ly_property_bulk(tenant,personal,td,'contract_get',jsonb_build_object('contract_id',inp->>'event_id'))#>>'{data,id}' is distinct from inp->>'event_id' or public.ly_property_bulk(tenant,personal,dev,'contract_get',jsonb_build_object('contract_id',inp->>'event_id')) is not null then raise exception 'contract access';end if;
  if public.ly_property_bulk(a,o,dev,'contract_revoke',jsonb_build_object('event_id',gen_random_uuid(),'contract_id',inp->>'event_id'))->>'ok' is distinct from 'true' or public.ly_property_bulk(tenant,personal,td,'contract_get',jsonb_build_object('contract_id',inp->>'event_id')) is not null then raise exception 'contract revoke';end if;
+ if public.ly_property_bulk(a,o,dev,'contract_prepare',jsonb_build_object('lease_id',lease,'contract_id',inp->>'event_id')) is not null then raise exception 'revoked contract reupload';end if;
  select id into due from public.ly_property_due where lease_id=lease and kind='opening_arrears';
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'amount',10000,'channel','cash','reference','DECL-N4');
  r:=public.ly_property_bulk(tenant,personal,td,'declare_rent',inp);

@@ -48,12 +48,12 @@ import java.util.UUID
  val selectedLease=lease;val pair=withContext(Dispatchers.IO){val mime=ctx.contentResolver.getType(uri)?:error("mime");require(mime in setOf("application/pdf","image/png","image/jpeg"));val bytes=requireNotNull(ctx.contentResolver.openInputStream(uri)).use{stream->val out=java.io.ByteArrayOutputStream();val buffer=ByteArray(8192);while(true){val n=stream.read(buffer);if(n<0)break;require(out.size()+n<=2097152);out.write(buffer,0,n)};out.toByteArray()};require(bytes.isNotEmpty());mime to Base64.encodeToString(bytes,Base64.NO_WRAP)}
  busy=false;run("contract_put",json("lease_id" to selectedLease,"mime" to pair.first,"content" to pair.second))
  }catch(e:CancellationException){busy=false;throw e}catch(_:Exception){busy=false;msg=t[33]}}}}
- fun csv(v:Any?):String{val text=v?.toString()?:"";val safe=if(text.firstOrNull() in listOf('=','+','@','-'))"'"+text else text;return "\""+safe.replace("\"","\"\"")+"\""}
+ fun csv(v:Any?):String{val text=v?.toString()?:"";val safe=if(v !is Number&&text.firstOrNull() in listOf('=','+','@','-'))"'"+text else text;return "\""+safe.replace("\"","\"\"")+"\""}
  var exportBytes by remember{mutableStateOf<ByteArray?>(null)}
  val save=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")){uri->val bytes=exportBytes;exportBytes=null;if(uri!=null&&bytes!=null&&!busy){busy=true;scope.launch(Dispatchers.Main.immediate){try{withContext(Dispatchers.IO){requireNotNull(ctx.contentResolver.openOutputStream(uri)).use{it.write(bytes)}};msg=t[32]}catch(e:CancellationException){throw e}catch(_:Exception){msg=t[33]}finally{busy=false}}}}
- @Composable fun choices(label:String,items:List<JSONObject>,selected:String,set:(String)->Unit,display:(JSONObject)->String){Text(label);items.forEach{r->val id=r.getString("id");Row{RadioButton(selected==id,{set(id)},enabled=!busy);Text(display(r))}}}
+ @Composable fun choices(label:String,items:List<JSONObject>,selected:String,set:(String)->Unit,display:(JSONObject)->String){Text(label);items.forEach{r->val id=r.getString("id");Row{RadioButton(selected==id,{set(id)},enabled=!busy,modifier=Modifier.testTag("advanced-choice-"+label+"-"+id));Text(display(r))}}}
  @Composable fun field(label:String,tag:String,v:String,set:(String)->Unit){OutlinedTextField(v,set,label={Text(label)},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag(tag))}
- @Composable fun check(label:String){Row{Checkbox(confirmed,{confirmed=it},enabled=!busy);Text(label)}}
+ @Composable fun check(label:String){Row{Checkbox(confirmed,{confirmed=it},enabled=!busy,modifier=Modifier.testTag("advanced-confirm"));Text(label)}}
  @Composable fun channels(){Text(t[11]);listOf("cash","mtn_momo","orange_money").forEach{x->Row{RadioButton(channel==x,{channel=x},enabled=!busy);Text(x)}}}
  val leases=rows("leases");val dues=rows("dues").filter{it.getLong("balance")>0}
  fun leaseName(r:JSONObject)=r.getString("unit")+" — "+r.getString("starts_on")

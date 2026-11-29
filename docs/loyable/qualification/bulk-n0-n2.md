@@ -85,3 +85,5 @@ Bulk six axes : raccordement du RPC via passerelle réelle, Storage privé N3 r�
 Six axes : écran Web bailleur/locataire, contrat upload/download/révocation, déclaration et décision, affectations 2–24, brouillon de relance, créance de refacturation et CSV. Recette SQL déclaration séparée de l'assertion de persistance afin d'isoler l'échec. ACL restrictive Storage ajoutée au fixture natif.
 
 Bulk six axes : écran Compose natif bailleur/locataire, sélecteur système des contrats PDF/photo, téléchargement, déclarations, ventilation, relances, refacturation, CSV. E2E Chromium UI positif contrats/déclarations/allocations/relances/export, refus refacturation sans autorisation ; client natif HTTPS positif sur 5 modules, en complément des assertions SQL. Parcours natif UI avancé et refacturation positive restent à compléter.
+
+Bulk six axes : refacturation positive Web et Compose avec bail historique de fixture, refus sans autorisation, parcours Compose décision déclaration/relance/ventilation/refacturation/journal via vrai HTTPS, contrôle réimport contrat révoqué, montants CSV numériques. Relance sans retrait des tests.
