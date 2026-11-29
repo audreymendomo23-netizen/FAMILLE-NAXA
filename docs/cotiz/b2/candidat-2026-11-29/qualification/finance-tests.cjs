@@ -214,3 +214,28 @@
  assert(!(await ok('b2_snapshot',g,b2member)).reminders.some(x=>x.id===r.id));
  assert.equal((await db.query('select count(*)::int n from public.cz_b2_reminder_reads where obligation_id=$1',[r.id])).rows[0].n,1);
  });
+ await check('B2_19_DELEGATED_CASH_RESPONSIBILITY_AND_INDEPENDENT_REVIEW',async()=>{
+ const g={group_id:b2group},c=bp(),box=(await ok('b2_cash_create',{...c,label:'Delegated cash fixture',cash_kind:'solidarity',member_id:b2memberId},uiToken)).id;
+ const q={...c,cashbox_id:box,reason:'fixture delegated cash'};
+ const own=(await ok('b2_snapshot',g,b2member)).cashboxes;assert.equal(own.length,1);assert.equal(own[0].id,box);
+ const p=await ok('b2_cash_propose',{...q,movement_kind:'penalty',direction:'in',amount_xaf:50},b2member);
+ assert.notEqual((await gateway('b2_cash_review',{...q,id:p.id,state:'confirmed'},b2member)).status,200);await ok('b2_cash_review',{...q,id:p.id,state:'confirmed'},b2controller);
+ const other=(await ok('b2_snapshot',g,uiToken)).cashboxes.find(x=>x.id!==box);assert(other);
+ assert.notEqual((await gateway('b2_cash_propose',{...q,cashbox_id:other.id,movement_kind:'advance',direction:'in',amount_xaf:10},b2member)).status,200);
+ assert.equal(Number((await ok('b2_snapshot',g,b2member)).cashboxes.find(x=>x.id===box).documented_balance_xaf),50);
+ });
+ await check('B2_20_WEEK_MONTH_HISTORICAL_CLOSURE_AND_ARCHIVE',async()=>{
+ const g={group_id:b2group},c=bp();
+ const dates=(await db.query("select (date_trunc('week',now() at time zone 'Africa/Douala')::date-1)::text w,(date_trunc('month',now() at time zone 'Africa/Douala')::date-1)::text m")).rows[0];
+ for(const [kind,date] of [['week',dates.w],['month',dates.m]]){
+ const box=(await ok('b2_cash_create',{...c,label:'Historical '+kind,cash_kind:'ordinary',member_id:ownerId},uiToken)).id,q={...c,cashbox_id:box,reason:'fixture period history'};
+ // Historical inventory/movement fixture only; no production data and no clock bypass.
+ await db.query("insert into public.cz_b2_cash_movements(cashbox_id,kind,direction,amount_xaf,actor,approved_by,state,note,entry_date,decided_at) values($1,'advance','in',300,$2,$3,'confirmed','synthetic historical fixture',$4::date,now())",[box,ownerId,b2controllerId,date]);
+ await db.query("insert into public.cz_b2_cash_counts(cashbox_id,actor,verified_by,expected_xaf,observed_xaf,state,note,count_date,verified_at) values($1,$2,$3,300,300,'matched','synthetic historical fixture',$4::date,now())",[box,ownerId,b2controllerId,date]);
+ const current=await ok('b2_cash_propose',{...q,movement_kind:'regularization',direction:'in',amount_xaf:50},uiToken);await ok('b2_cash_review',{...q,id:current.id,state:'confirmed'},b2controller);
+ const p=await ok('b2_cash_period_request',{...q,period_kind:kind,due:date},uiToken);await ok('b2_cash_period_review',{...q,id:p.id},b2controller);
+ const report=(await ok('b2_snapshot',g,uiToken)).cash_periods.find(x=>x.id===p.id);assert.equal(report.state,'closed');assert.equal(report.through_date,date);assert.equal(Number(report.report.documented_balance_xaf),300);assert.equal(Number(report.report.in_xaf),300);
+ assert.notEqual((await gateway('b2_cash_period_request',{...q,period_kind:kind,due:date},uiToken)).status,200);
+ assert.equal(Number((await ok('b2_snapshot',g,uiToken)).cashboxes.find(x=>x.id===box).documented_balance_xaf),350);
+ }
+ });
