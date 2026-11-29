@@ -1,5 +1,6 @@
 // Adapted from NAXA SERVICES Auth API and ZIPPLE server-only adapter. No donor tables accessed.
 import {handleBillingAction,billingActions} from "../n2/billing-handler.mjs";
+import {parseSubscriptionCredit} from "../n2/subscription-credit.mjs";
 const enc=encodeURIComponent, deny=()=>{throw Error("DENIED")};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const validRefresh=x=>typeof x==="string"&&x.length>0&&x.length<=3000&&!/\s/.test(x);
@@ -75,6 +76,17 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      if(!await rpc("ly_auth_bootstrap_owner",{p_actor:a.id,p_org:org,p_org_name:orgName,p_id:id,p_auth_id:user.id,p_login:login,p_alias:alias,p_name:name,p_note:note}))deny();
      return reply(200,{login_id:login,temporary_password:password,require_password_change:true});
     }catch{await call("/auth/v1/admin/users/"+enc(user.id),{method:"DELETE"}).catch(()=>{});deny()}
+   }
+   if(action==="billing_capture_credit"){
+    const {a,d}=await verified(bearer,installation);
+    if(a.role_code!=="support"||a.password_change_required||body.capture_source!=="sms_receiver"||!["mtn_momo","orange_money"].includes(body.channel)||typeof body.captured_at!=="string")deny();
+    const channel=body.channel,sender=channel==="mtn_momo"?"MobileMoney":"OrangeMoney";
+    if(body.sender_origin_id!==sender)deny();
+    const capture=await one("ly_bill_beneficiary_device?device_id=eq."+enc(d.id)+"&session_id=eq."+enc(d.session_id)+"&channel=eq."+enc(channel)+"&active=eq.true");
+    const captured=new Date(body.captured_at);if(!Number.isFinite(captured.getTime())||captured.getTime()>Date.now()+300000||captured.getTime()<Date.now()-86400000)deny();
+    const proof=parseSubscriptionCredit(body.sms,channel,capture.destination,captured.toISOString());if(!proof)deny();
+    const status=await rpc("ly_bill_ingest_credit",{p_device:d.id,p_actor:a.id,p_session:d.session_id,p_channel:channel,p_ref:proof.ref,p_destination:proof.destination,p_amount:proof.amount,p_payer:proof.payer,p_occurred:proof.occurredAt,p_captured:captured.toISOString(),p_sha:await hash(body.sms)});
+    return reply(status==="denied"?409:200,{status});
    }
    if(billingActions.includes(action)){
     const {a}=await verified(bearer,installation);

@@ -1,5 +1,5 @@
 // All caller identity comes from verified N1 Auth, never from a client org or member field.
-export const billingActions=["billing_status","billing_create_intent","billing_referral_code","billing_attach_referral"];
+export const billingActions=["billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit"];
 const enc=encodeURIComponent;
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const codes=/^LYR-[A-F0-9]{24}$/;
@@ -26,6 +26,12 @@ export async function handleBillingAction({action,body,account:a,rpc,rest,reply,
   const rows=await rest("ly_bill_intent?id=eq."+enc(id)+"&org_id=eq."+enc(org)+"&select=id,rooms,unit_price,cadence,amount,channel,status");
   if(rows.length!==1)deny();
   return reply(200,{intent:rows[0]});
+ }
+ if(action==="billing_declare_credit"){
+  if(!uuid.test(body.intent_id??"")||typeof body.reference!=="string"||!/^6\d{8}$/.test(body.payer??"")||typeof body.occurred_at!=="string"||!Number.isFinite(Date.parse(body.occurred_at)))deny();
+  const reference=body.reference.toUpperCase().replace(/[^A-Z0-9]/g,"");if(!/^[A-Z0-9]{6,100}$/.test(reference))deny();
+  const status=await rpc("ly_bill_declare",{...scope,p_intent:body.intent_id,p_ref:reference,p_payer:body.payer,p_occurred:new Date(body.occurred_at).toISOString()});
+  return reply(status==="denied"?409:200,{status});
  }
  if(action==="billing_referral_code"){
   const code=await rpc("ly_bill_referral_get",scope);return reply(200,{active:typeof code==="string"&&codes.test(code),code:typeof code==="string"&&codes.test(code)?code:null});
