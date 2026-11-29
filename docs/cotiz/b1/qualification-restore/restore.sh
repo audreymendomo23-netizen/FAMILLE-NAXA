@@ -29,7 +29,7 @@ create table storage.objects(id uuid primary key,bucket_id text references stora
 alter table storage.objects enable row level security;
 insert into auth.users values ('11111111-1111-4111-8111-111111111111'),('22222222-2222-4222-8222-222222222222');
 SQL
- for m in schema.sql schema-extension.sql private-storage.sql; do psql -X -v ON_ERROR_STOP=1 -d "$d" -f "$base/$m"; done
+ for m in schema.sql schema-extension.sql private-storage.sql invitation-links.sql; do psql -X -v ON_ERROR_STOP=1 -d "$d" -f "$base/$m"; done
 done
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_source -f "$base/capacity-and-suspended-history.sql"
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_source <<'SQL'
@@ -43,6 +43,7 @@ insert into auth.sessions values ('44444444-4444-4444-8444-444444444444','111111
 insert into public.cz_b1_devices(session_id,member_id,device_id,label) values ('44444444-4444-4444-8444-444444444444','11111111-1111-4111-8111-111111111111','55555555-5555-4555-8555-555555555555','fixture');
 insert into public.cz_b1_shares(owner_id,token_hash,attributes,expires_at) values ('11111111-1111-4111-8111-111111111111',repeat('a',64),array['verified'],now()+interval '1 hour');
 insert into public.cz_b1_audit(actor,action,target,correlation) values ('11111111-1111-4111-8111-111111111111','fixture','33333333-3333-4333-8333-333333333333','66666666-6666-4666-8666-666666666666');
+insert into public.cz_b1_invitation_links(group_id,issuer,token_hash,version,expires_at) values ('33333333-3333-4333-8333-333333333333','11111111-1111-4111-8111-111111111111',repeat('b',64),1,now()+interval '1 hour');
 create table public.other_app_sentinel(secret text);
 insert into public.other_app_sentinel values ('synthetic-not-for-cotiz');
 SQL
@@ -50,7 +51,7 @@ SQL
 pg_dump -d cotiz_backup_source --format=custom --data-only --table='public.cz_b1_*' --no-owner --no-acl -f "$tmp/raw.dump"
 pg_restore --list "$tmp/raw.dump" > "$tmp/toc"
 if grep -Eq 'other_app_sentinel|TABLE DATA auth |TABLE DATA storage ' "$tmp/toc"; then exit 1; fi
-test "$(grep -c 'TABLE DATA public cz_b1_' "$tmp/toc")" = 20
+test "$(grep -c 'TABLE DATA public cz_b1_' "$tmp/toc")" = 21
 node "$0".cjs "$tmp"
 # Restore data before installing capacity trigger; FKs remain enabled. Historic suspended memberships must survive.
 pg_restore -d cotiz_backup_target --data-only --exit-on-error --no-owner --no-acl "$tmp/restored.dump"
@@ -63,18 +64,20 @@ select format('select %L || '':'' || md5(coalesce(string_agg(to_jsonb(t)::text,'
 SQL
 done
 cmp "$tmp/cotiz_backup_source.digest" "$tmp/cotiz_backup_target.digest"
-test "$(wc -l < "$tmp/cotiz_backup_target.digest")" = 20
+test "$(wc -l < "$tmp/cotiz_backup_target.digest")" = 21
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_target <<'SQL'
 begin;
 update public.cz_b1_devices set revoked_at=coalesce(revoked_at,now());
 update public.cz_b1_shares set revoked_at=coalesce(revoked_at,now());
+update public.cz_b1_invitation_links set revoked_at=coalesce(revoked_at,now()) where accepted_at is null;
 do $$
 begin
  if to_regclass('public.other_app_sentinel') is not null then raise exception 'foreign application restored'; end if;
- if (select count(*) from pg_tables where schemaname='public' and tablename like 'cz_b1_%' and rowsecurity)<>20 then raise exception 'RLS'; end if;
+ if (select count(*) from pg_tables where schemaname='public' and tablename like 'cz_b1_%' and rowsecurity)<>21 then raise exception 'RLS'; end if;
  if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname like 'cz_b1_%' and c.relkind='r' and (has_table_privilege('anon',c.oid,'SELECT') or has_table_privilege('authenticated',c.oid,'SELECT'))) then raise exception 'client privilege'; end if;
  if public.cz_b1_session_valid('11111111-1111-4111-8111-111111111111','44444444-4444-4444-8444-444444444444') then raise exception 'old session valid'; end if;
  if exists(select 1 from public.cz_b1_shares where revoked_at is null) then raise exception 'old share valid'; end if;
+ if (select count(*) from public.cz_b1_invitation_links where revoked_at is not null)<>1 then raise exception 'old invitation valid or missing'; end if;
  if (select count(*) from public.cz_b1_memberships where active)<>2 or (select count(*) from public.cz_b1_audit)<>1 then raise exception 'history lost'; end if;
  if (select count(*) from storage.buckets where id in ('cotiz-kyc-private','cotiz-avatar-private') and not public)<>2 then raise exception 'storage configuration'; end if;
  if not exists(select 1 from pg_trigger where tgname='cz_b1_capacity_guard' and tgenabled='O') then raise exception 'capacity guard missing'; end if;
@@ -82,4 +85,4 @@ begin
 end $$;
 commit;
 SQL
-echo COTIZ_SQL_RESTORE_PASS_20_TABLES
+echo COTIZ_SQL_RESTORE_PASS_21_TABLES
