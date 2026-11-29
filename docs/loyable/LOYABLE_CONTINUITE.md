@@ -1140,3 +1140,7 @@ Preuve Chromium 53d95f93 run 46259081727 SUCCESS : LOYABLE_N4_CONTRACT_E2E_PASS,
 
 ## 88. Compléments métiers N4 — relances, refacturation, comptabilité
 CAP-16 publication manuelle dans espace locataire et accusé de lecture réel (aucun SMS/FCM prétendu), uniquement après approbation et solde inchangé, adhésion active, journal immuable. CAP-17 encaissement réel manuel partiel/total de créance refacturée, solde contrôlé, visibilité limitée, références inter-registres protégées, distinct du loyer et cautions, aucune quittance de loyer générée. CAP-20 projection interne versionnée débit/crédit avec montant identique par mouvement de trésorerie (caution retenue en compte de transition, pas de qualification fiscale), pas de plan SYSCOHADA homologué. Recettes SQL et transport ; écrans et E2E à étendre. Aucun déploiement.
+
+
+## 89. Raccordement Web et Android des compléments CAP-16/17/20
+Relance et règlement via interfaces bailleur, relance publiée/lecture et solde de charge via espace locataire, export enrichi des comptes internes et montant. Tests Chromium publication/lecture via deux sessions, règlement partiel 4000 sur 10000 et solde 6000 visible locataire ; Android mêmes interactions bailleur et lecture/contrôle locataire par HTTPS. Pas de SMS/FCM, pas de reçu fiscal, pas de partage externe automatique. Six axes précédents et CAP-11 restent dans non-régression. Aucune qualification anticipée.
