@@ -2,5 +2,22 @@ import {createRecoveryClient} from '../../admin-console/src/zipple-recovery.mjs'
 export function createControlClient({url,key,fetcher=fetch}){
  const auth=createRecoveryClient({url,key,fetcher});
  async function rpc(name,body,token){if(!token)throw Error('ACCESS_DENIED');const r=await fetcher(url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('ACCESS_DENIED');return r.json()}
- return {chat:(token,action,thread=null,message=null,body=null)=>rpc('naxa_control_chat_agent',{p_action:action,p_thread:thread,p_message:message,p_body:body},token),login:auth.login,verify:auth.verify,logout:auth.logout,dashboard:(token,app=null)=>rpc('naxa_control_dashboard',{p_app:app},token),decide:(token,user,app,decision,reason)=>rpc('naxa_control_account_decide',{p_user:user,p_app:app,p_decision:decision,p_reason:reason},token),transition:(token,ticket,expected,next,reason)=>rpc('naxa_control_ticket_transition',{p_ticket:ticket,p_expected:expected,p_next:next,p_reason:reason},token)};
+ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+ async function authRequest(path,method,body,token){const r=await fetcher(url+'/auth/v1/'+path,{method,headers:{apikey:key,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},...(body===undefined?{}:{body:JSON.stringify(body)}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('ACCESS_DENIED');const raw=await r.text();return raw?JSON.parse(raw):null;}
+ async function login(email,password){
+  const session=await authRequest('token?grant_type=password','POST',{email,password});const token=session?.access_token;
+  if(typeof token!=='string'||!token)throw Error('ACCESS_DENIED');
+  try{
+   const user=await authRequest('user','GET',undefined,token);
+   const factors=(user?.factors??[]).filter(f=>f.factor_type==='totp'&&f.status==='verified'&&uuid.test(f.id)).map(f=>({id:f.id,name:f.friendly_name||'Authentificateur'}));
+   if(factors.length)return {token,factors};
+   if(await rpc('naxa_control_mfa_enrollment_allowed',{},token)!==true)throw Error('ACCESS_DENIED');
+   // Clear only abandoned, unverified enrollments from this console.
+   for(const f of user?.factors??[])if(f.factor_type==='totp'&&f.status==='unverified'&&f.friendly_name==='NAXA CONTROL'&&uuid.test(f.id))await authRequest('factors/'+f.id,'DELETE',undefined,token);
+   const f=await authRequest('factors','POST',{factor_type:'totp',friendly_name:'NAXA CONTROL',issuer:'NAXA CONTROL'},token);
+   if(!uuid.test(f?.id??'')||typeof f?.totp?.secret!=='string'||!/^[A-Z2-7]{16,128}$/i.test(f.totp.secret))throw Error('ACCESS_DENIED');
+   return {token,factors:[{id:f.id,name:'NAXA CONTROL'}],enrollmentSecret:f.totp.secret};
+  }catch(e){try{await auth.logout(token)}catch{}throw e;}
+ }
+ return {chat:(token,action,thread=null,message=null,body=null)=>rpc('naxa_control_chat_agent',{p_action:action,p_thread:thread,p_message:message,p_body:body},token),login,verify:auth.verify,logout:auth.logout,dashboard:(token,app=null)=>rpc('naxa_control_dashboard',{p_app:app},token),decide:(token,user,app,decision,reason)=>rpc('naxa_control_account_decide',{p_user:user,p_app:app,p_decision:decision,p_reason:reason},token),transition:(token,ticket,expected,next,reason)=>rpc('naxa_control_ticket_transition',{p_ticket:ticket,p_expected:expected,p_next:next,p_reason:reason},token)};
 }
