@@ -1,0 +1,153 @@
+# COTIZ 360° — Document de continuité du projet
+**Initialisation : 29 novembre 2026 (Africa/Douala).** Dépôt `audreymendomo23-netizen/FAMILLE-NAXA`, branche `main` conformément à AGENTS.md. Révision de départ `d2b2d6e955a8d349f25109cbfc8637217d2cb446`. Chantier exclusivement COTIZ.
+
+## 1. Référentiel intangible
+- [Cahier des charges COTIZ 360° V2.1](../cahiers-des-charges/COTIZ_360_V2_1.md), blob `2bf5f142ec887f99e6bd3e318555370bdf683e3b`, sections 1–41 : seule référence de périmètre.
+- [Audit contradictoire V2.1](../audits/COTIZ_AUDIT_CONTRADICTIONS_V2_1.md) : 50 contradictions documentées.
+- [Audit de capitalisation](../audits/COTIZ_AUDIT_CAPITALISATION_FAMILLE_2026-11-29.md), blob `5fc09108e3eaaf394aa87e6d90cdf65d6d571dc2` : 48 lots, six bulks, sources et deltas.
+- [Décisions](../DECISIONS.md) COT-001–024, FAM-014/017/018/019 ; [continuité Famille](../CONTINUITE_FAMILLE_NAXA.md).
+- La V1 et les prompts historiques restent archivés. En cas de contradiction, V2.1 et décisions explicites priment. Aucun élargissement fonctionnel, commercial ou technique gratuit du périmètre.
+
+## 2. État réel au point de départ
+Le contrôle de l'arbre main et les lectures antérieures de sources montrent les coquilles Android Compose et React/PWA, non un TMS opérationnel. `apps/android/cotiz/src/main/java/cm/naxa/cotiz/MainActivity.kt` : écran de socle ; `OfflineQueue.kt` : DAO Room minimal sans cloisonnement complet ni synchronisation métier ; `apps/web/cotiz/src/main.tsx` : shell ; `public/sw.js` : cache statique générique. Des artefacts historiques de build Android sont présents dans le dépôt ; ni leur présence ni un build seul ne prouvent une recette métier actuelle. Aucune branche COTIZ spécifique identifiée dans la liste consultée. Aucune nouvelle CI, migration, recette ou livraison APK n'est effectuée par la présente création documentaire.
+
+**Convention de statut :** 🟢 VERT = parcours COTIZ intégralement construit, réellement testé et prouvé pour son périmètre ; 🟡 JAUNE = candidat/partiel/non qualifié ; 🔴 ROUGE = non construit ou preuve absente ; [B] = activation bloquée par décision/avis juridique ou dépendance, à distinguer d'un échec. Une preuve documentaire n'est pas une preuve fonctionnelle. Les statuts de départ ci-dessous reflètent uniquement les preuves disponibles, et sont révisables sur preuve nouvelle.
+
+| Niveau | Vert | Jaune | Rouge | Total |
+|---|---:|---:|---:|---:|
+| Documentation de cadrage (CDC, contradiction, capitalisation) | 3 | 0 | 0 | 3 |
+| Lots fonctionnels de construction | 0 | 2 | 46 | 48 |
+| Bulk 1 (sous-ensemble) | 0 | 2 | 12 | 14 |
+
+Indicateur strict de conformité fonctionnelle : **0/48 lots prouvés verts**, soit 0 % sur ce registre ; ce n'est pas une estimation de lignes de code. Les deux jaunes correspondent aux coquilles et à la file minimale, pas à une intégration achevée. La documentation a avancé sans modification de la jauge métier.
+
+## 3. Registre des 48 lots
+Les identifiants sont repris sans création d'exigence. Sources et deltas détaillés dans l'audit de capitalisation. Le champ preuve est à compléter par SHA, URL de run et assertion/scénario réellement observé.
+| Lot | Bulk | Sections CDC | Fonction | Donneur indicatif | État | Preuve COTIZ |
+|---|---|---|---|---|---|---|
+| 01 | B1 | 3, 27 | Inscription, connexion, récupération et CGU/PC | NAXA SERVICES + NAXA + WideMeet | 🔴 | Non fournie |
+| 02 | B1 | 3, 29 | Session persistante, PIN local, biométrie et appareils | Socle commun + NAXA SERVICES | 🔴 | Non fournie |
+| 03 | B1 | 3, 27 | Profil, avatar privé et préférences | NAXA SERVICES + GRILLAD + WideMeet | 🔴 | Non fournie |
+| 04 | B1 | 3, 29 | Dossier KYC, documents, vérification et coche bleue | NAXA SERVICES + NAXA SECURITY + JOBLY | 🔴 | Non fournie |
+| 05 | B1 | 3, 8, 15 | QR COTIZ ID et partage sélectif révocable | JOBLY + GRILLAD | 🔴 | Non fournie |
+| 06 | B1 | 4, 5 | Organisations, affiliations et sélecteur multi-tontines | NAXA + ZIPPLE + BOOTIK | 🔴 | Non fournie |
+| 07 | B1 | 4, 5 | Invitations, adhésions, nominations et mandats | NAXA + NAXA SERVICES + WideMeet | 🔴 | Non fournie |
+| 08 | B1 | 4, 5, 28 | Approbation NAXA des tontines et partenaires | NAXA + LOYABLE | 🔴 | Non fournie |
+| 09 | B1 | 4, 13, 28 | RBAC, permissions, séparation des tâches et audit | NAXA + ZIPPLE + socle + NAXA SECURITY | 🔴 | Non fournie |
+| 10 | B2 | 6, 9 | Obligations et échéances, retards, relances | LOYABLE + CAMPUS237 (référence secondaire) | 🔴 | Non fournie |
+| 11 | B2 | 6, 9 | Déclaration, justificatif et validation manuelle | LOYABLE + NAXA + NAXA SERVICES | 🔴 | Non fournie |
+| 12 | B2 | 6, 9 | Rapprochement Mobile Money et déduplication | NAXA + BOOTIK + KIOSKO | 🔴 | Non fournie |
+| 13 | B2 | 6, 24 | Reçu PDF et export privé par membre | GRILLAD + BOOTIK + NAXA | 🔴 | Non fournie |
+| 14 | B2 | 4, 6, 7 | Cycles, parts multiples et obligations par part | COTIZ historique + V2.1 | 🔴 | Non fournie |
+| 15 | B2 | 7 | Ordre fixe, négocié, conditionnel et attribution de tours | COTIZ historique + WideMeet (vote seulement) | 🔴 | Non fournie |
+| 16 | B2 | 7 | Tirage aléatoire vérifiable et certificat | COTIZ ; WideMeet pour le rendu de PV | 🔴 | Non fournie |
+| 17 | B3 | 8 | Discipline, pénalités et recours | LOYABLE + WideMeet + NAXA SECURITY | 🔴 | Non fournie |
+| 18 | B3 | 8 | Score personnel Trust, score interne et partage | JOBLY + NAXA SECURITY (modèles seulement) | 🔴 | Non fournie |
+| 19 | B3 | 8, 24 | Certificats de cycle et de participation | WideMeet + GRILLAD + CAMPUS237 (référence secondaire) | 🔴 | Non fournie |
+| 20 | B2 | 9, 24 | Ledger, contrepassation et allocations | ZIPPLE + NAXA comptable | 🔴 | Non fournie |
+| 21 | B2 | 9 | Trésorerie, écarts, rapprochement et clôture | ZIPPLE + GRILLAD + NAXA | 🔴 | Non fournie |
+| 22 | B2 | 10 | Objectifs d'épargne documentaires | NAXA SERVICES + GRILLAD | 🔴 | Non fournie |
+| 23 | B2 | 11 | Dossiers de prêts, échéanciers et garanties | LOYABLE + BOOTIK + ZIPPLE | 🔴 | Non fournie |
+| 24 | B2 | 12 | Solidarité et aide confidentielle | COTIZ + LOYABLE (workflow dossier) | 🔴 | Non fournie |
+| 25 | B3 | 13, 20 | Agenda, réunions, convocations, récurrence, présences | WideMeet + NAXA SERVICES | 🔴 | Non fournie |
+| 26 | B3 | 13 | Vote, quorum, élections et résolutions | WideMeet | 🔴 | Non fournie |
+| 27 | B3 | 13, 22, 24 | Compte rendu, procès-verbal, synthèse assistée | WideMeet + NAXA SERVICES | 🔴 | Non fournie |
+| 28 | B3 | 14, 29 | Litiges, dossiers, médiation, signalement et appels | NAXA Support + NAXA SECURITY + LOYABLE | 🔴 | Non fournie |
+| 29 | B4 | 15 | Annuaire public et filtres géographiques | NAXA + LOYABLE + JOBLY | 🔴 | Non fournie |
+| 30 | B4 | 15 | Candidature, admission et Match | JOBLY + NAXA + BOOTIK | 🔴 | Non fournie |
+| 31 | B4 | 5, 15, 25 | Fédération et consolidation multi-groupes | ZIPPLE + BOOTIK + NAXA HOTEL + NAXA | 🔴 | Non fournie |
+| 32 | B4 | 19 | Chat privé, chat de groupe, réponses et mentions | WideMeet | 🔴 | Non fournie |
+| 33 | B4 | 19, 16 | Médias privés, fichiers et messages vocaux | WideMeet + NAXA SERVICES | 🔴 | Non fournie |
+| 34 | B4 | 16 | Statuts institutionnels 24 h | WideMeet + LOYABLE | 🔴 | Non fournie |
+| 35 | B4 | 16, 17 | Vues qualifiées, visiteurs uniques et carrousel animé | JOBLY + LOYABLE + design-system | 🔴 | Non fournie |
+| 36 | B4 | 18 | COTIZ Boost et campagnes sponsorisées | JOBLY + LOYABLE | 🔴 | Non fournie |
+| 37 | B5 | 20 | Audio/vidéo groupe, salle d'attente, modération et partage écran | WideMeet + NAXA + NAXA SERVICES | 🔴 | Non fournie |
+| 38 | B5 | 20, 22 | Enregistrement consenti et transcription | WideMeet + NAXA SERVICES | 🔴 | Non fournie |
+| 39 | B5 | 21 | Notifications, centre interne, planification et rappels | Socle commun + NAXA SERVICES + NAXA | 🔴 | Non fournie |
+| 40 | B5 | 21 | WhatsApp préparé et briefings | Socle commun | 🔴 | Non fournie |
+| 41 | B5 | 22, 34 | IA assistive, anomalies, tableaux de bord et rapports | Socle assistant + NAXA + GRILLAD + BOOTIK | 🔴 | Non fournie |
+| 42 | B1 | 23, 27 | FR/EN, thème, accessibilité, Fulfulde et voix | Socle commun + NAXA SERVICES + WideMeet + GRILLAD | 🔴 | Non fournie |
+| 43 | B6 | 25 | Abonnements, droits, facturation, renouvellement | Socle billing-core + NAXA + ZIPPLE + NAXA SERVICES | 🔴 | Non fournie |
+| 44 | B6 | 26 | Parrainage QR, code, lien, ledger de récompenses | GRILLAD + NAXA SERVICES + JOBLY + LOYABLE | 🔴 | Non fournie |
+| 45 | B1 | 28 | Administration centrale, FAQ, support et livechat | NAXA + NAXA SERVICES + GRILLAD + NAXA SECURITY | 🔴 | Non fournie |
+| 46 | B1 | 29, 30 | Stockage privé, audit, RLS, sauvegarde et restauration | NAXA + socle commun + NAXA SECURITY | 🔴 | Non fournie |
+| 47 | B1 | 30.4 | Offline Android/Web, idempotence et conflits | COTIZ existant + socle + NAXA SERVICES + BOOTIK | 🟡 | DAO Room minimal ; aucun E2E |
+| 48 | B1 | 27, 30–33 | Coquilles Android/PWA, design, tests et CI | COTIZ existant + socle + ZIPPLE + NAXA SERVICES + WideMeet | 🟡 | Coquilles Android/PWA ; aucun E2E |
+
+## 4. Reprise prioritaire B1 — 14 lots
+Audit documentaire précédent : parcours des 14 lots rapprochés des cahiers et continuités accessibles, y compris Campus237 V3.0 et le pack JOBLY de 135 pages (texte récupéré jusqu'à la dernière ligne). Les recherches ont couvert les principales versions et continuités retrouvées ; elles ne prouvent pas l'audit exhaustif de toute archive ou de tout historique. Les ZIP JOBLY ont été matérialisés, mais leur revue complète et l'identification vérifiée de toutes leurs continuités ne sont pas démontrées par les résultats disponibles. Ne pas inventer de preuve JOBLY de code. Les documents KIOSKO, NAXA HOTEL et CAMPUS237 sans continuité dédiée identifiée dans main sont complétés par les continuités communes.
+
+| Donneur | Révision et référence | Brique / écart |
+|---|---|---|
+| NAXA SERVICES | [ab29e110 — NAXA_SERVICES_CONTINUITY_2026-11-21.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/ab29e110e49ee7939ae0928244a80fe167a285f5/docs/naxa-services/NAXA_SERVICES_CONTINUITY_2026-11-21.md) | Auth, coffre, photo privée, GPS ponctuel, offline ; preuve laboratoire ≠ KYC. |
+| LOYABLE | [f8cce665 — LOYABLE_CONTINUITE.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/f8cce6655144c65ab0a87aeb92eb98703c52d0ee/docs/loyable/LOYABLE_CONTINUITE.md) | §27 : identité personnelle et memberships indépendants ; prioritaire pour 06/07, pas de création par bailleur dans COTIZ. |
+| BOOTIK | [bd14ed67 — BOOTIK_CONTINUITE.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/bd14ed67fd18d5593b5a30903af548ad26f0dc1b/docs/BOOTIK_CONTINUITE.md) | Bulk 01 : cache par organisation/membre/site, accusé serveur, conflits et abandon explicite. |
+| ZIPPLE | [e27e9e5a — CONTINUITE_ZIPPLE.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/e27e9e5a9b56fe507f1daa900e750daf8a1dc8fe/docs/apps/zipple/CONTINUITE_ZIPPLE.md) | N1 : Keystore/PIN et file scoped ; biométrie matérielle non démontrée dans cette recette historique. |
+| NAXA SECURITY | [59badbe4 — NAXA_SECURITY_CONTINUITE_2026-11-22.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/59badbe48f9d125db3d8e130cc881546b5f25bd5/docs/naxa-security/NAXA_SECURITY_CONTINUITE_2026-11-22.md) | NS-29/30/31 : révocation, journal et fichiers privés ; aucun transfert de matériel de sécurité. |
+| GRILLAD | [71dd4a1d — GRILLAD_CONTINUITE.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/71dd4a1d41a6578810a99ef6965b260df7125fdb/docs/grillad/GRILLAD_CONTINUITE.md) | Provisionnement et récupération ; ne pas importer OAuth/SSO ou essai étranger sans décision COTIZ. |
+| WideMeet | [c426ecda — CONTINUITE_WIDEMEET.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/c426ecda12f4eef13e3043969fedea990296275e/docs/widemeet/CONTINUITE_WIDEMEET.md) | Inscription autonome et conditions ; organisation auto-créée incompatible avec approbation COTIZ. B5/B6 support et restauration, réserves média. |
+| CAMPUS237 | [d2b2d6e9 — Cahier_des_charges_08_Campus237_V3.0.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/d2b2d6e955a8d349f25109cbfc8637217d2cb446/7%20famille%20naxa/Cahiers%20de%20charge/Cahier_des_charges_08_Campus237_V3.0.md) | §51 : RBAC, invitations et délégations, sync et tests ; référence documentaire, pas de preuve de portage. |
+| KIOSKO | [d2b2d6e9 — 01-kiosko-360.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/d2b2d6e955a8d349f25109cbfc8637217d2cb446/7%20famille%20naxa/01-cahiers-des-charges/01-kiosko-360.md) | Isolation, hors ligne, support ; règles historiques d'inscription et SMS écartées. |
+| NAXA HOTEL | [d2b2d6e9 — 07-naxa-hotel.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/d2b2d6e955a8d349f25109cbfc8637217d2cb446/7%20famille%20naxa/01-cahiers-des-charges/07-naxa-hotel.md) | Hiérarchie, QR et rôles ; aucun héritage automatique de droits parent. |
+| NAXA historique | [Identité et cumul](https://github.com/audreymendomo23-netizen/NAXA/blob/main/docs/IDENTITE_UNIQUE_CUMUL_ESPACES_SPEC_E2E.md), [assistance](https://github.com/audreymendomo23-netizen/NAXA/blob/main/docs/ASSISTANCE_CLIENT_NAXA.md), [sauvegardes](https://github.com/audreymendomo23-netizen/NAXA/blob/main/docs/SAUVEGARDES_INDEPENDANTES.md), [E2E](https://github.com/audreymendomo23-netizen/NAXA/blob/main/docs/E2E_CONTINUITE.md) | Approbations d'affectations, contexte actif, cloisonnement, support et sauvegarde. Auth B00 comporte des réserves historiques ; dump SQL seul exclut Auth/Storage. |
+| JOBLY | Pack_Documentaire_JOBLY_2026.pdf, 135 pages, document maître, dossier technique, cahier investisseur, documents spécialisés | ID/QR opaque et révocable, partage sélectif, KYC partenaire et journal ; aucun barème, portefeuille ou permission carrière importés. |
+
+### 4.1 Critères discriminants B1
+| Lot | Recettes minimales à rattacher au §33, sans élargir le CDC |
+|---|---|
+| 01 | Inscription gratuite sans CNI, vérification séparée, login/recovery et CGU/PC ; compte non vérifié limité aux surfaces publiques ; refus direct API des actions privées (KYC-01–03). |
+| 02 | Session persistante selon choix, verrou local distinct de l'Auth, biométrie système, nouvel appareil, révocation et limitation de tentatives ; seuils historiques non figés (SEC-11/12). |
+| 03 | Profil et préférences, séparation avatar public facultatif et portrait de vérification, permissions de modification, aucune fuite de justificatif. |
+| 04 | Dossier privé CNI recto/verso, photo, adresse, plan, GPS ponctuel avec alternative ; décision humaine, complément, refus, recours, expiration, audit d'accès ; activation réelle conditionnée à O-01 et aux procédures approuvées (KYC-04–10). |
+| 05 | QR opaque, portée/expiration/révocation et consentement ; aucune CNI, adresse ou position exacte dans le QR ou les réponses publiques. |
+| 06 | Identité unique au sein de COTIZ, deux tontines et deux rôles distincts, changement de contexte, révocation indépendante, refus croisé (GRP-07, ORG-03/04). |
+| 07 | Invitation nouveau/existant, vérification obligatoire, acceptation règlement/adhésion/mandat distincte, rejet replay/doublon, nomination/révocation historisée (GRP-05/06/08/10). |
+| 08 | Organisateur vérifié et habilité, dossier de création, contrôle NAXA explicite, partenaire intégré par NAXA uniquement, états et motifs distincts, aucune publication avant approbation (GRP-01–04, ORG-01/02/05/06). |
+| 09 | Rôles personnalisés selon CDC, moindre privilège, incompatibilités, séparation des tâches, contrôle serveur et audit, refus direct RLS/API même en falsifiant le contexte (SEC-01/03/04/09/10). |
+| 42 | FR/EN interface selon §23 et §27 ; thème, accessibilité, réduction des animations. Fulfulde prioritaire pour la voix, sans annoncer de couverture ASR/TTS avant qualification B5. |
+| 45 | FAQ, support/Livechat et console centrale selon habilitation ; agent non affecté refusé, accès limité, mutations auditées ; aucun accès global aux conversations, KYC ou opérations financières. |
+| 46 | Stockage privé isolé, URL temporaires, audit append-only, secrets serveur, backup/restore réellement vérifié, refus inter-app/inter-groupe et révocation ; pas de dump SQL présenté comme sauvegarde complète (SEC-01–08). |
+| 47 | File persistante scoped compte/groupe/appareil, rejeu idempotent, réponse perdue, conflit, droits réévalués et séparation caches après logout ; aucune confirmation financière offline (FIN-05). |
+| 48 | Android Kotlin/Compose et Web/PWA distincts, parcours réels, routes privées gardées, adaptation responsive, installation et cache sans fuite, CI exact SHA ; supprimer les textes de démonstration des surfaces commerciales. |
+ 
+## 5. Ordre des bulks et portes
+| Bulk | Lots | Porte de sortie | État initial |
+|---|---|---|---|
+| B1 identité, fondations | 01–09,42,45–48 | Auth/KYC/permissions/stockage/offline/navigation qualifiés | 🟡 |
+| B2 TMS, finance documentaire | 10–16,20–24 | Cycle complet, registre, tirage reproductible, clôture, aucune garde de fonds | 🔴 |
+| B3 gouvernance et réputation | 17–19,25–28 | Quorum, votes, PV, litiges, score explicable et recours | 🔴 |
+| B4 réseau et social | 29–36 | Annuaire, fédération, chat, statuts 24h, vues/Boost distincts | 🔴 |
+| B5 réunion, IA, communication | 37–41 | Média réel, consentement, notifications, IA assistive, langues qualifiées | 🔴 |
+| B6 commercial et qualification | 43–44 + requalification globale | Abonnements groupe/effectif, parrainage, tests intégrés et go/no-go | 🔴 |
+
+Préparer les lots indépendants et lancer leurs recettes en parallèle lorsque les prérequis sont disponibles. Ne pas activer les dépendances d'une porte non qualifiée. Les portes ne modifient ni J0–J8 ni les critères §33. Les cinq moteurs spécifiques restent cycles/parts, tours, tirage vérifiable, Trust et solidarité.
+
+## 6. Contraintes permanentes et contradictions à préserver
+- Périmètre V2.1 strict. Réutiliser par adaptateur/extraction ciblée, ne jamais modifier les donneurs ou fusionner leurs branches en masse.
+- Compte individuel gratuit ; non vérifié = consultation publique, aucune adhésion/candidature/cotisation/chat privé/création. Coche bleue gratuite, distincte de l'habilitation organisateur et de l'approbation de chaque tontine. Partenariat institutionnel intégré par NAXA.
+- Compte unique dans COTIZ uniquement. Administration dédiée, MFA pour agents habilités, cloisonnement serveur/RLS et droits révocables. Pas de secrets en clair, données personnelles réelles ou clé privilégiée dans APK/PWA/dépôt.
+- GPS de domicile et CNI privés, aucune réutilisation pour Discover ; position de recherche distincte. O-01 à O-24 restent ouverts. Aucune activation réelle KYC disproportionnée ni traitement financier réglementé avant validation requise.
+- Paiements métier documentaires : déclaration ≠ confirmation, pas de garde/transfert de fonds par COTIZ, pas de PIN/OTP Mobile Money ni lecture SMS automatique. Les paiements d'abonnements restent distincts.
+- Barème §25 groupe/effectif, mensuel/annuel et 15 % annuel ; ne pas importer 3/6 mois, tarifs ou récompenses d'autres apps. Seuils offline 7/14 jours et plafonds historiques d'appareils à ne pas figer sans validation.
+- Statuts uniquement institutionnels, 24h, visibles aux utilisateurs inscrits ; popularité organique, Boost sponsorisé et Trust séparés. Aucune décision sensible autonome de l'IA.
+- Sans migration Production, publication APK ni déploiement sans autorisation explicite distincte ; sans frais non approuvés.
+
+## 7. Méthode obligatoire de chaque passe
+1. Lire AGENTS, CDC, continuité et HEAD ; inventorier les écarts et préserver les preuves antérieures.
+2. Pour chaque échec : collecter résultat/log exact, hypothèses et probabilités qualitatives motivées, chercher une observation qui les réfute, isoler la cause racine avant correction. Ne jamais affaiblir une assertion pour obtenir le vert.
+3. Développer en bulk les exigences non vertes indépendantes ; réutiliser l'existant après revue de dépendances. Lancer simultanément les recettes techniques, métier, interactions, négatifs et non-régression applicables ; corriger puis relancer les échecs sur le SHA corrigé dans les limites de la session et des autorisations.
+4. Qualifier le backend de test isolé, SQL/RLS et Storage, API avec vrais comptes synthétiques, Android natif instrumenté et Web/PWA Playwright/Chromium. Tester concurrence, rejouabilité, perte réseau, révocation et changement de groupe. Les tests simulés ne prouvent pas un fournisseur externe ou un appareil physique.
+5. Actualiser cette continuité après chaque passe : avant/après en nombres de lots V/J/R, pourcentage strict V/48 et V/bulk, SHA exact, tests exécutés et résultats, écarts, corrections, décisions ouvertes et prochain objectif. Aucun changement de statut sans preuve. Une passe de développement vise un impact mesurable ; un blocage réel doit être nommé, sans faux vert.
+
+## 8. Registre initial des preuves et blocages
+| Objet | Résultat |
+|---|---|
+| Audit documentaire V1/V2.1 et capitalisation | Documents de référence présents sur main |
+| Audit B1 précédent | Correspondances documentaires sur les 14 lots ; exhaustivité de toutes archives/historiques non démontrée |
+| État Android/Web | Coquilles et DAO repérés/lus ; aucun parcours B1 complet prouvé |
+| CI COTIZ | Aucun run COTIZ vérifié dans cette passe ; aucun résultat inventé |
+| RLS, stockage, restauration, KYC | Non qualifiés sur COTIZ ; réserves O-01–24 |
+| Production | Aucun changement, migration ou déploiement dans cette passe |
+
+### Journal — 29 novembre 2026
+Création du document de continuité, initialisation des 48 lots, des 14 critères B1, du registre de preuves et des contraintes de reprise. Base fonctionnelle inchangée (0 lot vert). Prochaine action de construction : vérifier les dépendances donneuses exactes et créer les contrats B1 isolés, puis qualifier les parcours selon §33. Aucun code ni donnée métier modifiés par cette opération documentaire.
