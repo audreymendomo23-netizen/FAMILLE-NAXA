@@ -115,7 +115,8 @@ end$$;
 create function public.ly_bill_prepare_reminders() returns integer language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare n integer;
 begin
- insert into public.ly_bill_reminder(org_id,deadline,rooms,amount) select org_id,valid_until,room_count,room_count::bigint*1000*case when cadence='annual' and annual_eligible then 10 else 1 end from public.ly_bill_subscription where valid_until>now() and valid_until<=now()+interval '72 hours' and not administratively_suspended on conflict do nothing;
+ update public.ly_bill_reminder r set state='cancelled' where r.state in ('prepared','sent') and not exists(select 1 from public.ly_bill_subscription s join public.ly_auth_orgs o on o.id=s.org_id where s.org_id=r.org_id and o.active and not s.administratively_suspended and s.valid_until=r.deadline and s.valid_until>now());
+ insert into public.ly_bill_reminder(org_id,deadline,rooms,amount) select s.org_id,s.valid_until,s.room_count,s.room_count::bigint*1000*case when s.cadence='annual' and s.annual_eligible then 10 else 1 end from public.ly_bill_subscription s join public.ly_auth_orgs o on o.id=s.org_id where o.active and s.valid_until>now() and s.valid_until<=now()+interval '72 hours' and not s.administratively_suspended on conflict(org_id,deadline) do update set state='prepared',rooms=excluded.rooms,amount=excluded.amount where ly_bill_reminder.state='cancelled';
  get diagnostics n=row_count;return n;
 end$$;
 create function public.ly_bill_listing_visible(p_id uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $$
@@ -185,7 +186,8 @@ create function public.ly_bill_reminder_inbox(p_actor uuid,p_org uuid) returns j
 declare result jsonb;
 begin
  if not public.ly_bill_owner(p_actor,p_org) then return '[]'::jsonb;end if;
- insert into public.ly_bill_reminder(org_id,deadline,rooms,amount) select org_id,valid_until,room_count,room_count::bigint*1000*case when cadence='annual' and annual_eligible then 10 else 1 end from public.ly_bill_subscription where org_id=p_org and valid_until>now() and valid_until<=now()+interval '72 hours' and not administratively_suspended on conflict do nothing;
+ update public.ly_bill_reminder r set state='cancelled' where r.org_id=p_org and r.state in ('prepared','sent') and not exists(select 1 from public.ly_bill_subscription s where s.org_id=p_org and not s.administratively_suspended and s.valid_until=r.deadline and s.valid_until>now());
+ insert into public.ly_bill_reminder(org_id,deadline,rooms,amount) select org_id,valid_until,room_count,room_count::bigint*1000*case when cadence='annual' and annual_eligible then 10 else 1 end from public.ly_bill_subscription where org_id=p_org and valid_until>now() and valid_until<=now()+interval '72 hours' and not administratively_suspended on conflict(org_id,deadline) do update set state='prepared',rooms=excluded.rooms,amount=excluded.amount where ly_bill_reminder.state='cancelled';
  update public.ly_bill_reminder set state='sent' where org_id=p_org and state='prepared' and deadline>now() and exists(select 1 from public.ly_bill_subscription s where s.org_id=p_org and s.valid_until=deadline and not s.administratively_suspended);
  select coalesce(jsonb_agg(to_jsonb(x) order by x.deadline desc),'[]'::jsonb) into result from (select deadline,rooms,amount,state from public.ly_bill_reminder where org_id=p_org and state in ('sent','read') order by deadline desc limit 24)x;
  return result;
