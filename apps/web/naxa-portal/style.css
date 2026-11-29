@@ -57,3 +57,26 @@ main>.hero .editorial-photo img,.editorial-photo.reveal-visible img{animation:ed
 @media(hover:hover) and (pointer:fine){.action,.sector-row a,.directory-row a,.brand-track a{transition:transform .22s ease,opacity .22s ease}.action:hover{transform:translateY(-2px)}.sector-row a:hover,.directory-row a:hover{transform:translateX(3px)}.brand-track a:hover{transform:translateY(-3px)}}
 .motion-paused .action:hover,.motion-paused .sector-row a:hover,.motion-paused .directory-row a:hover,.motion-paused .brand-track a:hover{transform:none}
 @media(prefers-reduced-motion:reduce){.action:hover,.sector-row a:hover,.directory-row a:hover,.brand-track a:hover{transform:none}}
+
+/* NAXA editorial identity: broad flat color fields, never a card grid.
+   White space is the default; color marks a narrative moment, not every item. */
+:root{--forest:#073d2b;--sun-wash:#fff1ac;--forest-text:#f7fff9}
+.editorial-band{margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);border-bottom:0;border-radius:0;box-shadow:none}
+.tone-forest{background:var(--forest);color:var(--forest-text)}
+.tone-forest .eyebrow,.tone-forest .brand-dot{color:var(--yellow)}
+.tone-forest .lede{color:#e1f1e7}
+.tone-forest .editorial-photo figcaption{color:#e1f1e7}
+.tone-forest :is(a,button):focus-visible{outline-color:var(--yellow)}
+.tone-forest .action:focus-visible{outline-color:#fff}
+.tone-sun{background:var(--sun-wash);color:var(--ink)}
+.tone-sun .eyebrow{color:#31523d}
+.tone-sun .action{background:var(--forest);color:#fff}
+.tone-sun .editorial-photo picture{background:transparent}
+.hero.tone-forest{padding-block:clamp(64px,8vw,128px)}
+.hero.tone-forest .editorial-photo picture{background:transparent}
+.hero.tone-forest .editorial-photo img{margin-inline:auto}
+.section.tone-sun{align-items:center;padding-block:clamp(56px,8vw,112px)}
+.page-intro.editorial-band{padding-block:clamp(45px,7vw,100px)}
+.sector-section .sector-row a,.directory-row a{border-radius:0;box-shadow:none}
+.site-footer{background:#f3f6f3}
+@media(max-width:760px){.hero.tone-forest{padding-block:48px 58px}.section.tone-sun{padding-block:48px}}
