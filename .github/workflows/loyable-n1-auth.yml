@@ -26,10 +26,9 @@ jobs:
           version: 2.75.0
       - name: Prepare real Chromium and disposable HTTPS
         run: |
-          npm install --workspace @famille/loyable-web --include-workspace-root=false --ignore-scripts
-          npm install --no-save --ignore-scripts playwright@1.51.1
-          npm run build --workspace @famille/loyable-web
-          npx playwright install --with-deps chromium
+          bash docs/loyable/qualification/install-web-ci.sh
+                    npm --prefix apps/web/loyable --workspaces=false run build
+          apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
           openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj "/CN=localhost" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" -keyout "$RUNNER_TEMP/loyable-ci.key" -out "$RUNNER_TEMP/loyable-ci.crt" >/dev/null 2>&1
       - name: Start disposable local Supabase (no hosted access)
         run: |
@@ -69,5 +68,4 @@ jobs:
       - name: Stop only local stack
         if: always()
         run: |
-          cd "$RUNNER_TEMP/loyable-local"
-          supabase stop --no-backup
+          if test -d "$RUNNER_TEMP/loyable-local"; then cd "$RUNNER_TEMP/loyable-local"; supabase stop --no-backup; fi

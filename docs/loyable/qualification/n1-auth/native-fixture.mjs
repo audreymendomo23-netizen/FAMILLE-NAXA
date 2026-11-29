@@ -8,6 +8,8 @@ assert.ok(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(url)&&key&&anon);
 async function post(path,body){const r=await fetch(url+path,{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify(body)});assert.ok(r.ok,path+" "+r.status);return r.json()}
 async function member(role,login,name){const org=crypto.randomUUID(),id=crypto.randomUUID(),alias="ly-"+id+"@example.invalid",password="NativeFixture!"+crypto.randomUUID();const u=await post("/auth/v1/admin/users",{email:alias,password,email_confirm:true});await post("/rest/v1/ly_auth_orgs",{id:org,name});await post("/rest/v1/ly_auth_accounts",{id,org_id:org,auth_user_id:u.id,login_id:login,auth_alias:alias,display_name:name,role_code:role,password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]});return {org,id,login,password}}
 const operator=await member("support","LY-NATIVEOP","Native support fixture");await post("/rest/v1/ly_auth_operators",{account_id:operator.id});
+const billOwner=await member("owner","LY-NATIVEBILL","Native billing fixture");
+await post("/rest/v1/ly_bill_subscription",{org_id:billOwner.org,room_count:1,paid_rooms:1,valid_until:new Date(Date.now()+3600000).toISOString()});
 const landlord=await member("owner","LY-NATIVEOW","Native owner fixture"),recovery=await member("owner","LY-NATIVEREC","Native recovery fixture"),site=crypto.randomUUID();
 await post("/rest/v1/ly_auth_sites",{id:site,org_id:landlord.org,name:"Native fixture site"});
 await post("/rest/v1/ly_bill_subscription",{org_id:landlord.org,room_count:1,paid_rooms:1,valid_until:new Date(Date.now()+3600000).toISOString()});
@@ -20,5 +22,5 @@ const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),
  }catch{res.statusCode=400;res.end()}
 });
 await new Promise((ok,fail)=>{server.once("error",fail);server.listen(4444,"127.0.0.1",ok)});
-await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
+await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
 console.log("LOYABLE_NATIVE_FIXTURE_READY");

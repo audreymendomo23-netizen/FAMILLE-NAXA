@@ -70,7 +70,7 @@ class RealNativeJourneysTest{
   click("Masquer définitivement")
  }
  @Test fun billingRealOwnerInteractions(){
-  val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord");val s=api.login(landlord.getString("login"),landlord.getString("password"),true)
+  val f=fixture();val api=api(f);val landlord=f.getJSONObject("billing");val s=api.login(landlord.getString("login"),landlord.getString("password"),true)
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){BillingPanel(api,s,"fr")}}}
   click("Consulter mon abonnement");visible("Chambres en gestion : 1")
   click("Préparer le renouvellement");visible("Aucun paiement n’a été confirmé.")

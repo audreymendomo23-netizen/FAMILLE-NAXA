@@ -30,15 +30,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --workspace @famille/loyable-web --include-workspace-root=false --ignore-scripts
-      - run: npm run build --workspace @famille/loyable-web
+      - run: bash docs/loyable/qualification/install-web-ci.sh
+      - run: npm --prefix apps/web/loyable --workspaces=false run build
       - run: test -s apps/web/loyable/dist/loyable-sticker-v2.png
       - name: Real browser PNG and PDF composition
         run: |
-          npm install --no-save --ignore-scripts playwright@1.51.1
-          npx playwright install --with-deps chromium
+                    apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
           sudo apt-get update -qq
-          sudo apt-get install -y zbar-tools poppler-utils
+          sudo apt-get -o Acquire::Retries=4 install -y zbar-tools poppler-utils
           (cd apps/web/loyable && npx vite --host 127.0.0.1 --port 4174) >/tmp/loyable-sticker-vite.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
           node docs/loyable/qualification/sticker-browser.mjs
