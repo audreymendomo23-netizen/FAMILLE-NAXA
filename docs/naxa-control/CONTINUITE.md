@@ -17,3 +17,9 @@ Interface support: liste, historique, réponse idempotente, actualisation toutes
 
 ## Recette transverse navigateur
 Ajout d'une recette Chromium de bout en bout utilisant le portail à SHA 815e57a9, la console agent et PostgreSQL isolé avec les vraies fonctions SQL: démarrage visiteur, message visible agent, réponse, retour visiteur, reload et persistance. Auth et transport PostgREST simulés explicitement (aucune preuve d'identité ou service hébergé). Résultat CI à constater avant promotion.
+
+## Preuves de qualification du 29 novembre 2026
+- Portail 815e57a9, run [46232139767](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46232139767): 2/2 jobs verts, contrats de passerelle et recettes navigateur.
+- CONTROL 2cb2c436, run [46232313356](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46232313356): 2/2 jobs verts, SQL et Web. Log confirme visiteur -> PostgreSQL réel isolé -> interface agent -> réponse visiteur -> persistance après reload. Auth et transport HTTP vers SQL sont des adaptateurs de recette, non une qualification Supabase Auth/PostgREST hébergée.
+- Portail précédent run 46231914266 : 360 contrôles responsive, audit axe, transfert initial 266330 octets, widget/pause/scroll/keyboard verts. Pas de baisse du budget ni des visuels.
+- Inspection de FAMILLE-NAXA hébergé: tables naxa_control_private.operators et chat_threads absentes. 10 applications centrales, 0 actives à l'inspection. Aucun changement de production, aucun compte créé, aucune activation Cloudflare. Reste: qualification sur instance hébergée, agents nominatifs avec MFA, configuration des secrets et accès de déploiement, rétention/purge validée, smoke réel avant ouverture. La CI verte ne vaut pas disponibilité commerciale.
