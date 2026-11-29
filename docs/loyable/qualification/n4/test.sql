@@ -255,6 +255,23 @@ begin
  if not exists(select 1 from public.ly_property_finance_receipt where kind='rebill' and org_id=o and snapshot->>'balance_before'='10000' and snapshot->>'paid'='4000' and snapshot->>'balance_after'='6000') or not exists(select 1 from public.ly_property_finance_receipt where kind='rebill' and org_id=o and snapshot->>'balance_before'='6000' and snapshot->>'paid'='6000' and snapshot->>'balance_after'='0') then raise exception 'rebill receipts immutable balances';end if;
  r:=public.ly_property_receipt_list(a,o,dev,0);
  if public.ly_property_receipt_list(tenant,personal,td,0) is distinct from r or (select count(*) from jsonb_array_elements(r->'documents') x where x->>'kind' in ('advance','advance_refund','rebill'))<>4 then raise exception 'finance archive listing';end if;
+ -- CAP-22 tenant request and explicit owner answer are distinct from changing the lease.
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'kind','renewal','proposed_on','2028-11-30','note','Tenant requests renewal fixture');
+ if public.ly_property_bulk(a,o,dev,'submit_lease_request',inp) is not null or public.ly_property_bulk(tenant,personal,td,'submit_lease_request',inp||jsonb_build_object('lease_id',gen_random_uuid())) is not null or public.ly_property_bulk(tenant,personal,td,'submit_lease_request',inp||jsonb_build_object('proposed_on','2027-11-30')) is not null then raise exception 'lease request guards';end if;
+ r:=public.ly_property_bulk(tenant,personal,td,'submit_lease_request',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_bulk(tenant,personal,td,'submit_lease_request',inp) is distinct from r or public.ly_property_bulk(tenant,personal,td,'submit_lease_request',inp||jsonb_build_object('event_id',gen_random_uuid())) is not null then raise exception 'lease request replay/pending';end if;
+ pay:=(inp->>'event_id')::uuid;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'request_id',pay,'decision','approved','note','Owner answer only fixture');
+ if public.ly_property_bulk(tenant,personal,td,'decide_lease_request',inp) is not null then raise exception 'tenant decide denied';end if;
+ r:=public.ly_property_bulk(a,o,dev,'decide_lease_request',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'decide_lease_request',inp) is distinct from r or public.ly_property_bulk(a,o,dev,'decide_lease_request',inp||jsonb_build_object('event_id',gen_random_uuid(),'decision','rejected')) is not null then raise exception 'lease decision replay';end if;
+ if not exists(select 1 from jsonb_array_elements(public.ly_property_bulk(tenant,personal,td,'bulk_list','{}')#>'{data,lease_requests}') x where x->>'id'=pay::text and x->>'state'='approved') or exists(select 1 from public.ly_property_lease_renewal where previous_id=lease) or exists(select 1 from public.ly_property_lease_close where lease_id=lease) or (select ends_on from public.ly_property_lease where id=lease) is distinct from '2027-11-30'::date then raise exception 'request must not mutate contract';end if;
+ foreach pay in array array[gen_random_uuid(),gen_random_uuid()] loop
+  inp:=jsonb_build_object('event_id',pay,'lease_id',lease,'kind',case when exists(select 1 from public.ly_property_lease_request where lease_id=lease and kind='notice') then 'termination' else 'notice' end,'proposed_on','2027-06-30','note','Tenant requests end fixture');
+  if public.ly_property_bulk(tenant,personal,td,'submit_lease_request',inp)->>'ok' is distinct from 'true' then raise exception 'notice/termination submit';end if;
+  if public.ly_property_bulk(a,o,dev,'decide_lease_request',jsonb_build_object('event_id',gen_random_uuid(),'request_id',pay,'decision','rejected','note','Owner rejection fixture'))->>'ok' is distinct from 'true' then raise exception 'notice/termination reject';end if;
+ end loop;
+ if has_table_privilege('authenticated','public.ly_property_lease_request','SELECT') or has_table_privilege('authenticated','public.ly_property_lease_request_decision','INSERT') then raise exception 'lease request ACL';end if;
  if has_function_privilege('authenticated','public.ly_property_bulk(uuid,uuid,uuid,text,jsonb)','EXECUTE') or has_table_privilege('authenticated','public.ly_property_contract','SELECT') then raise exception 'advanced ACL';end if;
 end$ly$;
 rollback;
