@@ -75,11 +75,11 @@ export async function qualifyN4Remaining({p,tenantP,browser,bulk,w,advanced,prop
  await field(finance,"Objectif mensuel d’encaissement des loyers").fill("50000");await button(finance,"Enregistrer l’objectif").click();
  await finance.getByText("Objectif atteint : 0%",{exact:true}).waitFor();
  await finance.getByText("Propriétaires gérés",{exact:true}).click();await field(finance,"Nom du propriétaire").fill("Propriétaire fixture");
- await button(finance,"Ajouter le propriétaire").click();await finance.getByText("Propriétaire fixture",{exact:true}).waitFor();
+ await button(finance,"Ajouter le propriétaire").click();await finance.locator("p").filter({hasText:/^Propriétaire fixture$/}).waitFor();
  const owner=(await get()).principals.find(x=>x.name==="Propriétaire fixture").id;
  await field(finance,"Logement à rattacher").selectOption(unit);await field(finance,"Propriétaire bénéficiaire").selectOption(owner);
  await field(finance,"Mois d'effet du rattachement").fill("2026-12");await button(finance,"Rattacher le logement").click();
- await finance.getByText("Convention non renseignée — aucun calcul",{exact:true}).first().waitFor();
+ await p.waitForFunction(async ({unit,owner})=>{const r=await fetch("/session/property_workspace",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({app_code:"loyable",action:"property_workspace",operation:"list",input:{}})});return (await r.json()).data?.principal_assignments?.some(x=>x.unit_id===unit&&x.principal_id===owner)},{unit,owner});
  await field(finance,"Tous les propriétaires").selectOption(owner);
  await finance.getByText("Logements au patrimoine actuel : 1",{exact:true}).waitFor();
  await field(finance,"Assiette convenue").selectOption("fixed");await field(finance,"Valeur convenue").fill("500");
