@@ -1224,3 +1224,30 @@ Reprise du candidat d191f97b : 8/9 workflows SUCCESS au relevé, parcours natif 
 
 ## 105. CAP-22 — demandes contractuelles bailleur/locataire
 Conformément aux sections 1/2 du document et CAP-22 : demandes de renouvellement, préavis et résiliation, registre privé append-only, un dossier en attente par bail/type, décision motivée propriétaire, visibilité au locataire rattaché et contrôle du rôle/appareil/organisation. L'accord est une réponse explicite sans création de bail, clôture, révision de loyer ou modification d'échéance automatique ; exécution contractuelle reste un parcours distinct. Dates proposées dans bornes du contrat (renouvellement au-delà du terme), sans délai légal inventé. Interfaces Web/Compose FR/EN/ff-CM ; SQL trois types, rejeu/ACL/doublons/refus et invariance du bail ; Chromium soumission locataire et accord bailleur ; Compose décision bailleur et appel API locataire. Qualification Android UI locataire complète et cas abonnement suspendu restent à vérifier ; aucun frais ni déploiement. Précédent candidat 179b1499 SQL N4 46265726758 SUCCESS, autres workflows en cours/verts selon relevé suivant. Pas de promotion de CAP global sans preuves.
+
+
+## 106. Relevé de qualification — remboursements, reçus et demandes de bail
+Candidat d191f97b : 9/9 SUCCESS ; parcours natif 46265056535 job 141353096113, quatre tests terminés, build SUCCESS. Les 2 anciens échecs intermittents ne réapparaissent pas sur ce candidat. CAP-13 remboursement local qualifié par SQL/Web/Android. Candidat 179b1499 : SQL 46265726758 job 141355141709 SUCCESS, marqueur LOYABLE_N4_PROPERTY_LEDGER_PASS observé, snapshots et droits des trois nouveaux types de reçus et correction de collision inverse validés en PostgreSQL. Les campagnes des deux candidats suivants ont bien été déclenchées sur le registre bulk.
+
+179b14995636bec24960a4db17ded16e76c16053 : 6/9 SUCCESS, 3 en cours/attente.
+- LOYABLE N1 — Android device qualification : [46265726906](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265726906) in_progress/en cours
+- LOYABLE N1 — real native operator and tenant journeys : [46265726761](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265726761) in_progress/en cours
+- LOYABLE N1 — local Supabase Auth : [46265726744](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265726744) in_progress/en cours
+- LOYABLE N0 — isolated qualification : [46265726768](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265726768) completed/success
+- LOYABLE N2 — PostgreSQL commercial qualification : [46265726765](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265726765) completed/success
+- LOYABLE — exact marketing sticker qualification : [46265726790](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265726790) completed/success
+- LOYABLE N4 — real property rent ledger : [46265726758](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265726758) completed/success
+- LOYABLE N3 — isolated sync receipts : [46265726791](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265726791) completed/success
+- LOYABLE N1 — isolated foundation : [46265726766](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265726766) completed/success
+
+8eac25c3aecfcc24522f65af583eb1fa816f7aaf : 4/9 SUCCESS, 5 en cours/attente.
+- LOYABLE N1 — local Supabase Auth : [46265969066](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265969066) in_progress/en cours
+- LOYABLE — exact marketing sticker qualification : [46265969118](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265969118) in_progress/en cours
+- LOYABLE N1 — Android device qualification : [46265969113](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265969113) in_progress/en cours
+- LOYABLE N1 — isolated foundation : [46265969067](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265969067) in_progress/en cours
+- LOYABLE N1 — real native operator and tenant journeys : [46265969081](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265969081) in_progress/en cours
+- LOYABLE N3 — isolated sync receipts : [46265969099](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265969099) completed/success
+- LOYABLE N4 — real property rent ledger : [46265969255](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265969255) completed/success
+- LOYABLE N2 — PostgreSQL commercial qualification : [46265969089](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265969089) completed/success
+- LOYABLE N0 — isolated qualification : [46265969129](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46265969129) completed/success
+18 nouveaux workflows, deux commits applicatifs, périmètre CAP-13/15/17/18/22. Ne pas déclarer les campagnes suivantes vertes avant résultat ; 32/44 verts, 2 jaunes, 10 rouges conservés (registre de regroupements et non mesure exhaustive). Reprise : auditer les journaux des deux candidats, corriger par contradiction, compléter CAP-12 partage/conservation, CAP-14 sélecteur natif, CAP-16 envoi externe, CAP-17 pièces, CAP-19 rapports, CAP-20 rapprochement/plan, CAP-21 commissions ; règles de révision/résiliation effective à arbitrer. Aucune assertion retirée, aucun déploiement ni changement d'autre application, aucun frais.
