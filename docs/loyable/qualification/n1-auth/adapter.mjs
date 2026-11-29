@@ -19,16 +19,9 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
  const rpc=(name,body)=>rest("rpc/"+name,{method:"POST",body});
  const one=async path=>{const rows=await rest(path);if(!Array.isArray(rows)||rows.length!==1)deny();return rows[0]};
  async function account(id){const a=await one("ly_auth_accounts?active=eq.true&reset_pending=eq.false&id=eq."+enc(id));await one("ly_auth_orgs?active=eq.true&id=eq."+enc(a.org_id));return a}
- async function tenantLink(a,tokenHash){
-  if(a.role_code!=="tenant")return;
-  if(typeof tokenHash!=="string"||!/^[a-f0-9]{64}$/.test(tokenHash))deny();
-  const link=await one("ly_auth_tenant_links?account_id=eq."+enc(a.id)+"&org_id=eq."+enc(a.org_id)+"&active=eq.true&token_hash=eq."+enc(tokenHash));
-  await one("ly_auth_sites?active=eq.true&org_id=eq."+enc(a.org_id)+"&id=eq."+enc(link.site_id));
-  const scopes=await rest("ly_auth_scopes?account_id=eq."+enc(a.id)+"&org_id=eq."+enc(a.org_id));
-  if(scopes.length!==1||scopes[0].site_id!==link.site_id)deny();
- }
+ async function personalTenant(a){if(a.role_code==="tenant")await one("ly_auth_personal_tenants?account_id=eq."+enc(a.id)+"&personal_org_id=eq."+enc(a.org_id))}
  async function payload(a,d,g){
-  await tenantLink(a,d.tenant_link_hash);
+  await personalTenant(a);
   if(!a.active||a.reset_pending||!g?.access_token||!validRefresh(g?.refresh_token)||!g?.user?.id||g.user.id!==a.auth_user_id||!uuid.test(d.session_id)||claim(g.access_token,"session_id")!==d.session_id)deny();
   const scopes=await rest("ly_auth_scopes?select=site_id&account_id=eq."+enc(a.id)+"&org_id=eq."+enc(a.org_id));
   const sites=await rest("ly_auth_sites?select=id,name&active=eq.true&org_id=eq."+enc(a.org_id));
@@ -40,7 +33,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
   const a=await one("ly_auth_accounts?active=eq.true&auth_user_id=eq."+enc(u.id));await account(a.id);
   const sid=claim(bearer,"session_id");if(!uuid.test(sid)||claim(bearer,"sub")!==u.id)deny();
   const d=await one("ly_auth_devices?revoked=eq.false&account_id=eq."+enc(a.id)+"&installation_id=eq."+enc(installation)+"&session_id=eq."+enc(sid));
-  await tenantLink(a,d.tenant_link_hash);
+  await personalTenant(a);
   return {a,d,u};
  }
  return async req=>{
@@ -98,33 +91,47 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     const status=await rpc("ly_bill_ingest_credit",{p_device:d.id,p_actor:a.id,p_session:d.session_id,p_channel:channel,p_ref:proof.ref,p_destination:proof.destination,p_amount:proof.amount,p_payer:proof.payer,p_occurred:proof.occurredAt,p_captured:captured.toISOString(),p_sha:await hash(body.sms)});
     return reply(status==="denied"?409:200,{status});
    }
-   if(["tenant_create","tenant_link_rotate","tenant_link_revoke","tenant_list"].includes(action)){
+   if(["tenant_create","tenant_invite","tenant_membership_end","tenant_list","tenant_memberships","tenant_membership_accept","tenant_membership_decline"].includes(action)){
     const {a}=await verified(bearer,installation);
-    if(a.role_code!=="owner"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x)))deny();
-    if(!await rpc("ly_bill_active",{p_org:a.org_id}))deny();
-    if(action==="tenant_list"){
-     const rows=await rest("ly_auth_accounts?org_id=eq."+enc(a.org_id)+"&role_code=eq.tenant&active=eq.true&select=id,login_id,display_name");
-     const links=await rest("ly_auth_tenant_links?org_id=eq."+enc(a.org_id)+"&select=account_id,site_id,active");
-     return reply(200,{tenants:rows.map(r=>({id:r.id,login_id:r.login_id,display_name:r.display_name,site_id:links.find(x=>x.account_id===r.id)?.site_id??null,link_active:links.some(x=>x.account_id===r.id&&x.active)}))});
+    if(a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x)))deny();
+    const owner=a.role_code==="owner",tenant=a.role_code==="tenant";
+    if(!owner&&!tenant)deny();
+    if(owner&&!await rpc("ly_bill_active",{p_org:a.org_id}))deny();
+    if(action==="tenant_list"||action==="tenant_memberships"){
+     if(action==="tenant_list"&&!owner||action==="tenant_memberships"&&!tenant)deny();
+     const rows=await rest("ly_auth_tenant_memberships?"+(owner?"landlord_org_id=eq."+enc(a.org_id):"tenant_id=eq."+enc(a.id))+"&select=id,tenant_id,landlord_org_id,site_id,state,created_at&order=created_at.desc&limit=200");
+     const result=[];
+     for(const m of rows){
+      const site=await one("ly_auth_sites?id=eq."+enc(m.site_id)+"&org_id=eq."+enc(m.landlord_org_id));
+      if(owner){const t=await one("ly_auth_accounts?id=eq."+enc(m.tenant_id)+"&role_code=eq.tenant&select=login_id,display_name");result.push({id:m.id,login_id:t.login_id,display_name:m.state==="active"?t.display_name:null,site_name:site.name,state:m.state})}
+      else{const org=await one("ly_auth_orgs?id=eq."+enc(m.landlord_org_id)+"&select=name");result.push({id:m.id,landlord_name:org.name,site_name:site.name,state:m.state})}
+     }
+     return reply(200,{memberships:result});
     }
-    if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:tenant-link:"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
-    if(action!=="tenant_create"){
-     if(!uuid.test(body.tenant_id??""))deny();
-     const token=crypto.randomUUID().replaceAll("-","")+crypto.randomUUID().replaceAll("-","");
-     const revoke=action==="tenant_link_revoke";
-     if(!await rpc("ly_auth_tenant_link_change",{p_actor:a.id,p_target:body.tenant_id,p_hash:revoke?null:await hash(token),p_revoke:revoke}))deny();
-     return reply(200,revoke?{revoked:true}:{entry_token:token});
+    if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:"+action+":"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
+    if(action.startsWith("tenant_membership_")){
+     if(!uuid.test(body.membership_id??""))deny();
+     const transition=action.slice("tenant_membership_".length);
+     if(!await rpc("ly_auth_tenant_transition",{p_actor:a.id,p_membership:body.membership_id,p_action:transition}))deny();
+     return reply(200,{changed:true});
     }
-    const name=String(body.display_name??"").trim(),site=body.site_id;if(!name||name.length>120||!uuid.test(site??""))deny();
+    if(!owner)deny();
+    const site=body.site_id;if(!uuid.test(site??""))deny();
     await one("ly_auth_sites?active=eq.true&org_id=eq."+enc(a.org_id)+"&id=eq."+enc(site));
-    const id=crypto.randomUUID(),login="LY-"+id.replaceAll("-","").slice(0,12).toUpperCase(),alias="ly-"+id+"@example.invalid",password="Ly7!"+crypto.randomUUID()+crypto.randomUUID().slice(0,8),token=crypto.randomUUID().replaceAll("-","")+crypto.randomUUID().replaceAll("-","");
+    if(action==="tenant_invite"){
+     const login=String(body.identifier??"").trim().toUpperCase();if(!idFormat.test(login))deny();
+     const membership=await rpc("ly_auth_tenant_invite",{p_actor:a.id,p_site:site,p_login:login});
+     if(!uuid.test(membership??""))deny();
+     return reply(200,{invited:true});
+    }
+    const name=String(body.display_name??"").trim();if(!name||name.length>120)deny();
+    const id=crypto.randomUUID(),personal=crypto.randomUUID(),login="LY-"+id.replaceAll("-","").slice(0,12).toUpperCase(),alias="ly-"+id+"@example.invalid",password="Ly7!"+crypto.randomUUID()+crypto.randomUUID().slice(0,8);
     const u=await call("/auth/v1/admin/users",{method:"POST",body:{email:alias,password,email_confirm:true}});if(!uuid.test(u.id??""))deny();
     try{
-     await rest("ly_auth_accounts",{method:"POST",body:{id,auth_user_id:u.id,login_id:login,auth_alias:alias,org_id:a.org_id,display_name:name,role_code:"tenant",active:true}});
-     await rest("ly_auth_scopes",{method:"POST",body:{account_id:id,org_id:a.org_id,site_id:site}});
-     if(!await rpc("ly_auth_tenant_link_change",{p_actor:a.id,p_target:id,p_hash:await hash(token),p_revoke:false}))deny();
-     return reply(200,{tenant_id:id,login_id:login,temporary_password:password,entry_token:token,require_password_change:true});
-    }catch{await rest("ly_auth_accounts?id=eq."+enc(id),{method:"PATCH",body:{active:false}}).catch(()=>{});deny()}
+     const membership=await rpc("ly_auth_tenant_bootstrap",{p_actor:a.id,p_site:site,p_org:personal,p_id:id,p_auth:u.id,p_login:login,p_alias:alias,p_name:name});
+     if(!uuid.test(membership??""))deny();
+     return reply(200,{login_id:login,temporary_password:password,require_password_change:true});
+    }catch{await call("/auth/v1/admin/users/"+enc(u.id),{method:"DELETE"}).catch(()=>{});deny()}
    }
    if(billingActions.includes(action)){
     const {a}=await verified(bearer,installation);
@@ -153,17 +160,16 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     }
     if(!idFormat.test(id)||typeof body.password!=="string"||!body.password||body.password.length>256)deny();
     const a=await one("ly_auth_accounts?active=eq.true&login_id=eq."+enc(id));await account(a.id);
-    const linkHash=a.role_code==="tenant"&&typeof body.entry_token==="string"&&/^[a-f0-9]{64}$/.test(body.entry_token)?await hash(body.entry_token):null;
-    await tenantLink(a,linkHash);
+    await personalTenant(a);if(body.entry_token!==undefined&&body.entry_token!=="")deny();
     const g=await auth("token?grant_type=password",{email:a.auth_alias,password:body.password});
     if(g.user?.id!==a.auth_user_id)deny();const sid=claim(g.access_token,"session_id");if(!uuid.test(sid))deny();
-    const rows=await rest("ly_auth_devices?on_conflict=account_id,installation_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:{account_id:a.id,installation_id:installation,session_id:sid,refresh_hash:await hash(g.refresh_token),remember_device:body.remember_device===true,revoked:false,tenant_link_hash:linkHash}});
+    const rows=await rest("ly_auth_devices?on_conflict=account_id,installation_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:{account_id:a.id,installation_id:installation,session_id:sid,refresh_hash:await hash(g.refresh_token),remember_device:body.remember_device===true,revoked:false}});
     if(rows?.length!==1)deny();return reply(200,await payload(a,rows[0],g));
    }
    if(action==="refresh"){
     if(!validRefresh(body.refresh_token))deny();
     stage="refresh_claim";const reservation=await hash(crypto.randomUUID());const did=await rpc("ly_auth_claim_refresh",{p_hash:await hash(body.refresh_token),p_installation:installation,p_claim:reservation});if(!uuid.test(did))deny();
-    const d=await one("ly_auth_devices?id=eq."+enc(did)+"&revoked=eq.false&refresh_hash=eq."+enc(reservation));const a=await account(d.account_id);await tenantLink(a,d.tenant_link_hash);
+    const d=await one("ly_auth_devices?id=eq."+enc(did)+"&revoked=eq.false&refresh_hash=eq."+enc(reservation));const a=await account(d.account_id);await personalTenant(a);
     stage="refresh_gotrue";const g=await auth("token?grant_type=refresh_token",{refresh_token:body.refresh_token});if(g.user?.id!==a.auth_user_id||claim(g.access_token,"session_id")!==d.session_id)deny();
     stage="refresh_commit";const rows=await rest("ly_auth_devices?id=eq."+enc(did)+"&revoked=eq.false&refresh_hash=eq."+enc(reservation),{method:"PATCH",headers:{Prefer:"return=representation"},body:{refresh_hash:await hash(g.refresh_token)}});
     if(rows?.length!==1)deny();return reply(200,await payload(a,rows[0],g));

@@ -546,3 +546,7 @@ Le cahier détaillé `docs/loyable/LOYABLE_CAHIER_DES_CHARGES_CENTRE_MAINTENANCE
 ## 18. Correction de lisibilité et qualification du logo — 29 novembre 2026
 
 Logo historique inspecté : JPEG 1920×1280, deux copies de même blob c68a550b9b4bd52538975152b05fd55d4a0b180e. La palette reste inchangée. Correction de §15 : pour texte courant sur orange #FD6213 employer #111B3D (contraste 5,56:1), et non le bleu de marque #002C98 (3,82:1) ou blanc (3,03:1). Orange foncé #C94A06 autorisé sur blanc (4,70:1), pas sur #E8EEFC (4,05:1). Les rendus effectifs et icônes restent à qualifier. Voir cahier détaillé §34 pour 12 couples testés, inventaire du socle backend et contrôles N0/N1/N2.
+
+
+### Décision validée du 29 novembre 2026 — QR locataire universel
+Le lien https://loyable.naxa.cm/locataire et son QR public unique remplacent les QR locataires individuels. Identifiant personnel LOYABLE permanent, indépendant du bailleur ; premier provisionnement contrôlé puis invitations par identifiant acceptées par le locataire ; rattachements indépendants et révocables sans suppression du compte. Le QR de parrainage bailleur reste inchangé. Référence normative : cahier détaillé §39, CAP-23 et §37. Les dossiers/logements restent du périmètre N5.

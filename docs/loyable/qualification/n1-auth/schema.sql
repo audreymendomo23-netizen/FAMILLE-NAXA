@@ -78,30 +78,50 @@ end$$;
 revoke all on function public.ly_auth_bootstrap_owner(uuid,uuid,text,uuid,uuid,text,text,text,text) from public,anon,authenticated;
 grant execute on function public.ly_auth_bootstrap_owner(uuid,uuid,text,uuid,uuid,text,text,text,text) to service_role;
 
--- N1 private tenant entry; the actual lease/dossier relationship is qualified in N5.
-create table public.ly_auth_tenant_links(account_id uuid primary key,org_id uuid not null,site_id uuid not null,token_hash text not null unique check(token_hash ~ '^[a-f0-9]{64}$'),active boolean not null default true,changed_at timestamptz not null default now(),foreign key(account_id,org_id) references public.ly_auth_accounts(id,org_id),foreign key(site_id,org_id) references public.ly_auth_sites(id,org_id));
-alter table public.ly_auth_tenant_links enable row level security;
-revoke all on public.ly_auth_tenant_links from public,anon,authenticated;
-grant select,insert,update on public.ly_auth_tenant_links to service_role;
-alter table public.ly_auth_devices add column tenant_link_hash text;
-create function public.ly_auth_tenant_link_change(p_actor uuid,p_target uuid,p_hash text,p_revoke boolean) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
-declare a public.ly_auth_accounts%rowtype;t public.ly_auth_accounts%rowtype;site uuid;
+-- N1 universal tenant identity. The personal auth namespace is never a landlord organization.
+create table public.ly_auth_personal_tenants(account_id uuid primary key,personal_org_id uuid not null unique,foreign key(account_id,personal_org_id) references public.ly_auth_accounts(id,org_id));
+create table public.ly_auth_tenant_memberships(id uuid primary key default gen_random_uuid(),tenant_id uuid not null references public.ly_auth_personal_tenants(account_id),landlord_org_id uuid not null references public.ly_auth_orgs(id),site_id uuid not null,created_by uuid not null references public.ly_auth_accounts(id),state text not null default 'pending' check(state in ('pending','active','declined','ended')),created_at timestamptz not null default now(),changed_at timestamptz not null default now(),foreign key(site_id,landlord_org_id) references public.ly_auth_sites(id,org_id));
+create unique index ly_auth_tenant_membership_open on public.ly_auth_tenant_memberships(tenant_id,landlord_org_id,site_id) where state in ('pending','active');
+create index ly_auth_tenant_membership_owner on public.ly_auth_tenant_memberships(landlord_org_id,state);
+do $$declare t text;begin foreach t in array array['ly_auth_personal_tenants','ly_auth_tenant_memberships'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert,update on public.%I to service_role',t);end loop;end$$;
+create function public.ly_auth_tenant_invite(p_actor uuid,p_site uuid,p_login text) returns uuid language plpgsql security invoker set search_path=pg_catalog,public as $$
+declare o uuid;t uuid;mid uuid;
 begin
- select * into a from public.ly_auth_accounts where id=p_actor and role_code='owner' and active and not reset_pending and not password_change_required and discovery_completed and tour_completed and accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'];
+ select org_id into o from public.ly_auth_accounts where id=p_actor and role_code='owner' and active and not password_change_required and not reset_pending and discovery_completed and tour_completed and accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'];
+ if o is null or not public.ly_bill_active(o) or not exists(select 1 from public.ly_auth_sites where id=p_site and org_id=o and active) then return null;end if;
+ select a.id into t from public.ly_auth_accounts a join public.ly_auth_personal_tenants p on p.account_id=a.id and p.personal_org_id=a.org_id join public.ly_auth_orgs z on z.id=a.org_id where a.login_id=p_login and a.role_code='tenant' and a.active and z.active;
+ if t is null then return null;end if;
+ insert into public.ly_auth_tenant_memberships(tenant_id,landlord_org_id,site_id,created_by) values(t,o,p_site,p_actor) on conflict(tenant_id,landlord_org_id,site_id) where state in ('pending','active') do nothing returning id into mid;
+ if mid is null then select id into mid from public.ly_auth_tenant_memberships where tenant_id=t and landlord_org_id=o and site_id=p_site and state in ('pending','active');else insert into public.ly_auth_audit(actor_id,target_id,action) values(p_actor,t,'tenant.membership.invited');end if;
+ return mid;
+end$$;
+create function public.ly_auth_tenant_bootstrap(p_actor uuid,p_site uuid,p_org uuid,p_id uuid,p_auth uuid,p_login text,p_alias text,p_name text) returns uuid language plpgsql security invoker set search_path=pg_catalog,public as $$
+declare m uuid;
+begin
+ if length(trim(p_name)) not between 1 and 120 then return null;end if;
+ insert into public.ly_auth_orgs(id,name) values(p_org,'Espace personnel locataire');
+ insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code) values(p_id,p_auth,p_login,p_alias,p_org,trim(p_name),'tenant');
+ insert into public.ly_auth_personal_tenants(account_id,personal_org_id) values(p_id,p_org);
+ m=public.ly_auth_tenant_invite(p_actor,p_site,p_login);
+ if m is null then raise exception 'TENANT_PROVISION_DENIED';end if;
+ return m;
+end$$;
+create function public.ly_auth_tenant_transition(p_actor uuid,p_membership uuid,p_action text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
+declare a public.ly_auth_accounts%rowtype;m public.ly_auth_tenant_memberships%rowtype;next_state text;
+begin
+ select * into a from public.ly_auth_accounts where id=p_actor and active and not password_change_required and not reset_pending and discovery_completed and tour_completed and accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'];
  if not found then return false;end if;
- select * into t from public.ly_auth_accounts where id=p_target and role_code='tenant' and org_id=a.org_id and active for update;
+ select * into m from public.ly_auth_tenant_memberships where id=p_membership for update;
  if not found then return false;end if;
- select s.site_id into site from public.ly_auth_scopes s join public.ly_auth_sites z on z.id=s.site_id and z.org_id=s.org_id where s.account_id=t.id and s.org_id=t.org_id and z.active;
- if site is null or (select count(*) from public.ly_auth_scopes where account_id=t.id)<>1 then return false;end if;
- if p_revoke then update public.ly_auth_tenant_links set active=false,changed_at=now() where account_id=t.id;
- else
-  if p_hash is null or p_hash !~ '^[a-f0-9]{64}$' then return false;end if;
-  insert into public.ly_auth_tenant_links(account_id,org_id,site_id,token_hash) values(t.id,t.org_id,site,p_hash) on conflict(account_id) do update set token_hash=excluded.token_hash,site_id=excluded.site_id,active=true,changed_at=now();
- end if;
- update public.ly_auth_devices set revoked=true,remember_device=false where account_id=t.id;
- insert into public.ly_auth_audit(actor_id,target_id,action) values(a.id,t.id,case when p_revoke then 'tenant.link.revoked' else 'tenant.link.issued' end);
+ if a.role_code='tenant' and m.tenant_id=a.id and exists(select 1 from public.ly_auth_personal_tenants where account_id=a.id and personal_org_id=a.org_id) then
+  if p_action='accept' and m.state='pending' and public.ly_bill_active(m.landlord_org_id) and exists(select 1 from public.ly_auth_sites where id=m.site_id and org_id=m.landlord_org_id and active) then next_state='active';
+  elsif p_action='decline' and m.state='pending' then next_state='declined';
+  elsif p_action='end' and m.state='active' then next_state='ended';else return false;end if;
+ elsif a.role_code='owner' and m.landlord_org_id=a.org_id and public.ly_bill_active(a.org_id) and p_action='end' and m.state in ('pending','active') then next_state='ended';else return false;end if;
+ update public.ly_auth_tenant_memberships set state=next_state,changed_at=now() where id=m.id;
+ insert into public.ly_auth_audit(actor_id,target_id,action) values(a.id,m.tenant_id,'tenant.membership.'||next_state);
  return true;
 end$$;
-revoke all on function public.ly_auth_tenant_link_change(uuid,uuid,text,boolean) from public,anon,authenticated;
-grant execute on function public.ly_auth_tenant_link_change(uuid,uuid,text,boolean) to service_role;
+revoke all on function public.ly_auth_tenant_invite(uuid,uuid,text),public.ly_auth_tenant_bootstrap(uuid,uuid,uuid,uuid,uuid,text,text,text),public.ly_auth_tenant_transition(uuid,uuid,text) from public,anon,authenticated;
+grant execute on function public.ly_auth_tenant_invite(uuid,uuid,text),public.ly_auth_tenant_bootstrap(uuid,uuid,uuid,uuid,uuid,text,text,text),public.ly_auth_tenant_transition(uuid,uuid,text) to service_role;
 commit;
