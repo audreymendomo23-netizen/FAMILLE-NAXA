@@ -815,6 +815,7 @@ begin
  case
  when p_op in ('create_building','create_unit') then st:=(p->>'site_id')::uuid;cap:='property';
  when p_op in ('rename_unit','save_unit_profile','unit_photo_prepare','unit_photo_register','unit_photo_get') then uid:=(p->>'unit_id')::uuid;cap:='property';
+ when p_op='accounting_journal' then st:=nullif(p->>'site_id','')::uuid;cap:='report';if st is null then return false;end if;
  when p_op='save_tenant_contact' then select site_id into st from public.ly_auth_tenant_memberships where id=(p->>'membership_id')::uuid and landlord_org_id=p_org and state='active';cap:='tenant';
  when p_op='create_lease' then uid:=(p->>'unit_id')::uuid;cap:='lease';
  when p_op in ('create_due','generate_schedule','record_lease_notice','close_lease','renew_lease','save_renewal_reminder','contract_prepare','contract_register') then lid:=(p->>'lease_id')::uuid;cap:='lease';
@@ -838,7 +839,7 @@ begin
  if lid is not null then select unit_id into uid from public.ly_property_lease where id=lid and org_id=p_org;end if;
  if uid is not null then select site_id into st from public.ly_property_unit where id=uid and org_id=p_org;end if;
  if financial then amount_limit:=(p->>'amount')::bigint;if amount_limit is null then return false;end if;end if;
- return coalesce(public.ly_arch_manager_access(p_actor,p_org,st,cap,p_op not in ('unit_photo_get','expense_proof_get','contract_get','proof_get'),amount_limit),false);
+ return coalesce(public.ly_arch_manager_access(p_actor,p_org,st,cap,p_op not in ('unit_photo_get','expense_proof_get','contract_get','proof_get','accounting_journal'),amount_limit),false);
 exception when invalid_text_representation or numeric_value_out_of_range then return false;
 end $arc$;
 create function public.ly_arch_workspace(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $arc$
