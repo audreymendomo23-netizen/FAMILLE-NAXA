@@ -54,6 +54,17 @@ begin
  if public.ly_property_mail_claim(mail_id,mail_token)->>'email' is distinct from 'tenant@example.invalid' or public.ly_property_mail_claim(mail_id,gen_random_uuid()) is not null then raise exception 'exclusive claim and contact';end if;
  insert into public.ly_property_mail_job(org_id,membership_id,due_id,kind,stage,source) values(o,mem,due,'due','manual','manual');
  if not exists(select 1 from public.ly_property_owner_notification_candidates(100) c where c.org_id=o and c.device_id=dev and c.kind='due_pending') or exists(select 1 from public.ly_property_owner_notification_candidates(100) c where c.device_id=td or c.kind='due_email_accepted') then raise exception 'owner notification scope/pending';end if;
+ -- CAP-16 accepted state requires a successful dispatch reservation and provider acceptance.
+ select id into mail_id from public.ly_property_mail_job where membership_id=mem and kind='due' and source='manual' limit 1;
+ if public.ly_property_mail_claim(mail_id,mail_token) is null then raise exception 'due mail reservation';end if;
+ if public.ly_property_mail_finish(mail_id,mail_token,'accepted','synthetic-provider-id') then raise exception 'acceptance before dispatch';end if;
+ if public.ly_property_mail_dispatch(mail_id,mail_token) is null then raise exception 'due mail dispatch';end if;
+ if public.ly_property_mail_finish(mail_id,mail_token,'accepted',null) then raise exception 'missing provider proof';end if;
+ if not public.ly_property_mail_finish(mail_id,mail_token,'accepted','synthetic-provider-id') then raise exception 'accepted due proof';end if;
+ if not exists(select 1 from public.ly_property_owner_notification_candidates(100) c where c.org_id=o and c.kind='due_email_accepted' and c.device_id=dev) then raise exception 'accepted push projection';end if;
+ if not exists(select 1 from jsonb_array_elements(public.ly_property_bulk(a,o,dev,'bulk_list','{}')#>'{data,mail_notifications}') x where x->>'id'=mail_id::text and x->>'sent_at' is not null) then raise exception 'accepted owner display';end if;
+ -- Restore original receipt job to exercise separation between claim and dispatch.
+ select id into mail_id from public.ly_property_mail_job where membership_id=mem and kind='receipt' limit 1;
  update public.ly_auth_tenant_memberships set state='ended' where id=mem;
  if exists(select 1 from public.ly_property_owner_notification_candidates(100) c where c.org_id=o and c.kind='due_pending') then raise exception 'separation suppresses push candidate';end if;
  if public.ly_property_mail_dispatch(mail_id,mail_token) is not null then raise exception 'separation between claim and send';end if;
