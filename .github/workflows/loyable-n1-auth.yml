@@ -38,6 +38,17 @@ jobs:
           supabase init
           sed -i 's/^project_id = .*/project_id = "loyable-n1-ci"/' supabase/config.toml
           sed -i 's/^major_version = .*/major_version = 17/' supabase/config.toml
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("supabase/config.toml")
+          s=p.read_text()
+          section=r"(?m)^\[auth\.mfa\.totp\]\s*\n[^\[]*"
+          block="[auth.mfa.totp]\nenroll_enabled = true\nverify_enabled = true\n\n"
+          if re.search(section,s): s=re.sub(section,lambda _:block,s,count=1)
+          else: s+="\n"+block
+          p.write_text(s)
+          PY
           supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
           supabase status -o env > "$RUNNER_TEMP/loyable-local.env"
           chmod 600 "$RUNNER_TEMP/loyable-local.env"

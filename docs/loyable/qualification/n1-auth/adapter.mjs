@@ -12,7 +12,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
  const base=url.replace(/\/$/,"");
  async function call(path,{key=serviceKey,bearer=key,method="GET",body,headers={}}={}){
   const r=await fetcher(base+path,{method,headers:{apikey:key,Authorization:"Bearer "+bearer,"Content-Type":"application/json",...headers},...(body===undefined?{}:{body:JSON.stringify(body)}),redirect:"error",cache:"no-store"});
-  if(!r.ok)deny();const t=await r.text();return t?JSON.parse(t):null;
+  if(!r.ok){diagnostic("upstream:"+path.split("?")[0].replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi,"<id>")+":"+r.status);deny()}const t=await r.text();return t?JSON.parse(t):null;
  }
  const rest=(path,opts)=>call("/rest/v1/"+path,opts),auth=(path,body,bearer,method="POST")=>call("/auth/v1/"+path,{key:anonKey,bearer:bearer??anonKey,method,body});
  const rpc=(name,body)=>rest("rpc/"+name,{method:"POST",body});
@@ -42,22 +42,24 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     const {a,d,u}=await verified(bearer,installation);
     if(a.role_code!=="support"||a.password_change_required||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))||(await rest("ly_auth_operators?active=eq.true&account_id=eq."+enc(a.id))).length!==1)deny();
     if(action==="operator_mfa_setup"){
+     stage="operator_mfa_setup";
      if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:operator-mfa-setup:"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
      const factors=Array.isArray(u.factors)?u.factors:[];
      const existing=factors.filter(f=>f.factor_type==="totp"&&f.status==="verified"&&uuid.test(f.id));
      if(existing.length)return reply(200,{factors:existing.map(f=>({id:f.id})),enrollment_required:false});
      // Avoid accumulating partially enrolled factors after an interrupted setup.
      for(const f of factors.filter(f=>f.factor_type==="totp"&&f.status==="unverified"&&uuid.test(f.id)))await auth("factors/"+enc(f.id),undefined,bearer,"DELETE");
-     const enrolled=await auth("factors",{factor_type:"totp",friendly_name:"LOYABLE support"},bearer);
+     stage="operator_mfa_enroll";const enrolled=await auth("factors",{factor_type:"totp",friendly_name:"LOYABLE support"},bearer);
      if(!uuid.test(enrolled?.id)||typeof enrolled?.totp?.secret!=="string")deny();
      return reply(200,{factors:[{id:enrolled.id}],enrollment_required:true,secret:enrolled.totp.secret});
     }
     if(action==="operator_mfa_verify"){
+     stage="operator_mfa_verify";
      if(!uuid.test(body.factor_id??"")||!/^\d{6}$/.test(body.code??"")||!Array.isArray(u.factors)||!u.factors.some(f=>f.id===body.factor_id&&f.factor_type==="totp"))deny();
      if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:operator-mfa-verify:"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
-     const factor=enc(body.factor_id);const challenge=await auth("factors/"+factor+"/challenge",{},bearer);
+     stage="operator_mfa_challenge";const factor=enc(body.factor_id);const challenge=await auth("factors/"+factor+"/challenge",{},bearer);
      if(!uuid.test(challenge?.id??""))deny();
-     const g=await auth("factors/"+factor+"/verify",{challenge_id:challenge.id,code:body.code},bearer);
+     stage="operator_mfa_verify_upstream";const g=await auth("factors/"+factor+"/verify",{challenge_id:challenge.id,code:body.code},bearer);
      if(claim(g.access_token,"sub")!==a.auth_user_id||claim(g.access_token,"session_id")!==d.session_id||claim(g.access_token,"aal")!=="aal2"||!validRefresh(g.refresh_token))deny();
      const user=await auth("user",undefined,g.access_token,"GET");if(user.id!==a.auth_user_id)deny();
      const rows=await rest("ly_auth_devices?id=eq."+enc(d.id)+"&revoked=eq.false&refresh_hash=eq."+enc(d.refresh_hash),{method:"PATCH",headers:{Prefer:"return=representation"},body:{refresh_hash:await hash(g.refresh_token)}});
