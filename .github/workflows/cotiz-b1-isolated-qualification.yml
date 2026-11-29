@@ -59,12 +59,13 @@ jobs:
           bash docs/cotiz/b1/candidat-2026-11-29/qualification/prepare.sh "$RUNNER_TEMP/cotiz-lab"
           cd "$RUNNER_TEMP/cotiz-lab"
           npm install --prefix apps/web/cotiz --ignore-scripts --no-audit --no-fund
-          npm install --no-save --ignore-scripts --no-audit --no-fund pg@8.13.3 playwright@1.51.1
+          npm install --no-save --ignore-scripts --no-audit --no-fund pg@8.13.3 playwright@1.51.1 pngjs@7.0.0 jsqr@1.4.0
           ./node_modules/.bin/playwright install --with-deps chromium
           printf '<!doctype html><title>Fixture CGU</title>Conditions synthétiques du laboratoire seulement.' > apps/web/cotiz/public/terms.html
           cp apps/web/cotiz/public/terms.html apps/web/cotiz/public/privacy.html
           VITE_COTIZ_B1_API=https://127.0.0.1:4443/gateway VITE_COTIZ_TERMS_VERSION=fixture-b1 VITE_COTIZ_TERMS_URL=http://127.0.0.1:4173/terms.html VITE_COTIZ_PRIVACY_URL=http://127.0.0.1:4173/privacy.html npm run build --prefix apps/web/cotiz
           test -s apps/web/cotiz/dist/index.html
+          node qualification/prepare-browser-modules.cjs
       - name: Démarrer Supabase local jetable et configurer MFA de test
         shell: bash
         run: |
