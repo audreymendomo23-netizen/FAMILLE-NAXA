@@ -1,0 +1,78 @@
+name: NAXA PORTAL — immutable Cloudflare acceptance
+on:
+  push:
+    branches: [work/naxa-portal-motion-20261129]
+    paths:
+      - '.github/workflows/naxa-portal-cloudflare-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  checks: read
+jobs:
+  hosted-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 815e57a9d87a6424a779cd58c0928408f5d5a8df
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Identify exact deployed commit using NAXA SERVICES preflight pattern
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: 815e57a9d87a6424a779cd58c0928408f5d5a8df
+        run: |
+          set -euo pipefail
+          data="$(gh api "repos/$GITHUB_REPOSITORY/commits/$EXPECTED_SHA/check-runs?per_page=100" --jq '.check_runs | map(select(.app.id == 85455 and .app.slug == "cloudflare-workers-and-pages" and .name == "Cloudflare Pages: naxa-portal")) | sort_by(.id) | last // {}')"
+          [[ "$(jq -r .head_sha <<< "$data")" == "$EXPECTED_SHA" ]]
+          [[ "$(jq -r .conclusion <<< "$data")" == success ]]
+          origin="$(jq -r '.output.summary' <<< "$data" | grep -oE 'https://[0-9a-f]{8}\.naxa-portal\.pages\.dev' | head -1)"
+          [[ "$origin" =~ ^https://[0-9a-f]{8}\.naxa-portal\.pages\.dev$ ]]
+          echo "origin=$origin" >> "$GITHUB_OUTPUT"
+          echo "Verified exact Cloudflare preview: $origin"
+      - name: Compare served files to exact local build
+        working-directory: apps/web/naxa-portal
+        env:
+          ORIGIN: ${{ steps.pages.outputs.origin }}
+        run: |
+          set -euo pipefail
+          npm run build
+          node --input-type=module <<'NODE'
+          import {readdir,readFile} from 'node:fs/promises';
+          import {join} from 'node:path';
+          import assert from 'node:assert/strict';
+          const root='dist',origin=process.env.ORIGIN,files=[];
+          async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())await walk(p);else files.push(p);}}
+          await walk(root);
+          const served=files.filter(f=>f!=='dist/_headers'&&!f.endsWith('/404.html'));
+          const failures=[];let ok=0;
+          for(const file of served){
+            const p=file.slice(4).replace(/index\.html$/,'');
+            try{const r=await fetch(origin+p,{redirect:'follow',cache:'no-store',signal:AbortSignal.timeout(20000)});
+            assert.equal(new URL(r.url).origin,origin);assert.equal(r.status,200);assert.ok(Buffer.from(await r.arrayBuffer()).equals(await readFile(file)),'bytes differ');
+            if(file.endsWith('.html')){assert.match(r.headers.get('content-security-policy')??'',/frame-ancestors 'none'/);assert.match(r.headers.get('x-robots-tag')??'',/noindex/);}
+            ok++;}catch(e){failures.push(p+': '+e.message);}
+          }
+          console.log('Exact published files:',ok,'/',served.length);if(failures.length)console.error(failures.join('\n'));assert.equal(failures.length,0);
+          const missing=await fetch(origin+'/not-a-real-page-qualification/',{redirect:'manual'});assert.equal(missing.status,404);
+          NODE
+      - name: Verify hosted widget and gateway fail-closed or available
+        env:
+          ORIGIN: ${{ steps.pages.outputs.origin }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/portal-live" --no-save --ignore-scripts playwright@1.51.1
+          node "$RUNNER_TEMP/portal-live/node_modules/playwright/cli.js" install --with-deps chromium
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-live/node_modules/playwright" node <<'NODE'
+          const {chromium}=require(process.env.PLAYWRIGHT_MODULE);const assert=require('node:assert/strict');
+          (async()=>{const b=await chromium.launch();try{const p=await b.newPage({viewport:{width:390,height:844}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+          await p.goto(process.env.ORIGIN);await p.locator('#chat-launch').click();await p.locator('#chat-panel').waitFor({state:'visible'});await p.locator('#chat-product').selectOption('zipple');await p.locator('#chat-message').fill('Recette visuelle, aucun envoi');
+          const r=await p.request.get(process.env.ORIGIN+'/api/livechat');const d=await r.json();assert.ok((r.status()===503&&d.available===false)||(r.status()===200&&d.available===true));console.log('Hosted API status',r.status(),'available',d.available);
+          if(d.available){const denial=await p.request.post(process.env.ORIGIN+'/api/livechat',{headers:{origin:'https://untrusted.invalid'},data:{action:'read'}});assert.equal(denial.status(),403);}
+          else{await p.getByRole('button',{name:'Ouvrir mon logiciel de messagerie'}).waitFor();assert.equal(await p.locator('#chat-panel a[href="mailto:support@naxa.cm"]').count(),1);}
+          await p.keyboard.press('Escape');assert.equal(await p.locator('#chat-panel').isVisible(),false);assert.deepEqual(errors,[]);console.log('Hosted widget smoke PASS, no real message sent.');}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
