@@ -23,11 +23,18 @@ import kotlinx.coroutines.CancellationException
 private val copy=mapOf("fr" to mapOf("login_title" to "Bienvenue","login_subtitle" to "Connecte-toi à ton espace professionnel.","login_identifier" to "Identifiant LOYABLE","password" to "Mot de passe","remember_me" to "Rester connecté sur cet appareil","sign_in" to "Se connecter","sign_out" to "Se déconnecter","forgot_password" to "Mot de passe oublié ?","show" to "Afficher","hide" to "Masquer","recovery_title" to "Récupérer mon accès","recovery_explainer" to "Ton responsable t’aidera à retrouver ton accès après vérification de ton identité.","recovery_note" to "Note pour le responsable (facultatif)","send_recovery" to "Envoyer la demande","back_to_login" to "Retour à la connexion","change_password_title" to "Sécurise ton compte","change_password_explainer" to "Change le mot de passe temporaire avant de continuer.","current_password" to "Mot de passe temporaire / actuel","new_password" to "Nouveau mot de passe (10 caractères minimum)","confirm_password" to "Confirmer le nouveau mot de passe","save_password" to "Enregistrer le nouveau mot de passe"),
 "en" to mapOf("login_title" to "Welcome","login_subtitle" to "Sign in to your professional workspace.","login_identifier" to "LOYABLE ID","password" to "Password","remember_me" to "Stay signed in on this device","sign_in" to "Sign in","sign_out" to "Sign out","forgot_password" to "Forgot password?","show" to "Show","hide" to "Hide","recovery_title" to "Recover access","recovery_explainer" to "Your manager will help you regain access after verifying your identity.","recovery_note" to "Note for the manager (optional)","send_recovery" to "Submit request","back_to_login" to "Back to sign in","change_password_title" to "Secure your account","change_password_explainer" to "Change the temporary password before continuing.","current_password" to "Temporary / current password","new_password" to "New password (at least 10 characters)","confirm_password" to "Confirm new password","save_password" to "Save new password"),
 "ff-CM" to mapOf("login_title" to "A jaɓɓaama","login_subtitle" to "Naatu e nokkuure golle maa.","login_identifier" to "Innol LOYABLE","password" to "Finnde","remember_me" to "Heddo e naatugol e kaɓirgol ngol","sign_in" to "Naatu","sign_out" to "Yaltu","forgot_password" to "A yejjitii finnde maa?","show" to "Hollu","hide" to "Suuɗu","recovery_title" to "Heɓtu naatugol maa","recovery_explainer" to "Hooreejo maa maa wallu ma heɓtude naatugol maa.","recovery_note" to "Ɓatakuru to hooreejo (so a yiɗi)","send_recovery" to "Neldu ɗaɓɓitannde","back_to_login" to "Rutto to naatugol","change_password_title" to "Reenu konte maa","change_password_explainer" to "Waylu finnde arande hade naatugol.","current_password" to "Finnde jooni","new_password" to "Finnde hesere (binndi sappo walla ɓuri)","confirm_password" to "Tabbitin finnde hesere","save_password" to "Danndu finnde hesere"))
-class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{LoyableEntry()}}}
-@Composable private fun LoyableEntry(){
+private val pinCopy=mapOf("fr" to mapOf("local_pin_title" to "Protection de l’application","local_pin_setup_explainer" to "Crée un code personnel à 4 chiffres. Il sera demandé à chaque retour dans LOYABLE.","local_pin_unlock_explainer" to "Saisis ton code personnel pour retrouver ton espace sécurisé.","local_pin_entry" to "Code à 4 chiffres","local_pin_confirmation" to "Confirmer le code","local_pin_create" to "Enregistrer mon code","local_pin_unlock" to "Déverrouiller","local_pin_four_digits" to "Le code doit contenir exactement 4 chiffres.","local_pin_mismatch" to "Les deux codes ne correspondent pas.","local_pin_invalid_attempts" to "Code incorrect. Il reste %1\$d tentative(s) avant le blocage temporaire.","local_pin_blocked" to "Trop de tentatives. Réessaie dans %1\$d seconde(s).","local_pin_storage_error" to "Protection indisponible. Reconnectez-vous pour réinitialiser le code."),
+"en" to mapOf("local_pin_title" to "App protection","local_pin_setup_explainer" to "Create your personal 4-digit code. It will be requested whenever you return to LOYABLE.","local_pin_unlock_explainer" to "Enter your personal code to reopen your secure workspace.","local_pin_entry" to "4-digit code","local_pin_confirmation" to "Confirm code","local_pin_create" to "Save my code","local_pin_unlock" to "Unlock","local_pin_four_digits" to "The code must contain exactly 4 digits.","local_pin_mismatch" to "The two codes do not match.","local_pin_invalid_attempts" to "Incorrect code. %1\$d attempt(s) remain before a temporary lockout.","local_pin_blocked" to "Too many attempts. Try again in %1\$d second(s).","local_pin_storage_error" to "Protection unavailable. Sign in again to reset your code."),
+"ff-CM" to mapOf("local_pin_title" to "Kisal aplikasiyoŋ","local_pin_setup_explainer" to "Sos kode maa limoore nay. Ɗaɓɓetee nde a ruttata LOYABLE.","local_pin_unlock_explainer" to "Winndu kode maa ngam naatude e nokkuure maa.","local_pin_entry" to "Kode limoore nay","local_pin_confirmation" to "Tabbitin kode","local_pin_create" to "Danndu kode am","local_pin_unlock" to "Uddit","local_pin_four_digits" to "Kode ngol foti jogaade limoore nay tan.","local_pin_mismatch" to "Kode ɗiɗi ɗin nanndaani.","local_pin_invalid_attempts" to "Kode feewaani. A heddii e etaali %1\$d hade uddude seeɗa.","local_pin_blocked" to "Etaali ɓurii. Eto kadi caggal sekon %1\$d.","local_pin_storage_error" to "Kisal heɓotaako. Naatu kadi ngam waylude kode."))
+class MainActivity:ComponentActivity(){private var lockGeneration by mutableIntStateOf(0);override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{LoyableEntry(lockGeneration)}};override fun onStop(){lockGeneration++;super.onStop()}}
+@Composable private fun LoyableEntry(lockGeneration:Int){
  val context=LocalContext.current
  val api=remember{LoyableAuth(context)}
  val vault=remember{SessionVault(context)}
+ val pinManager=remember{LocalAccessPinManager(context)}
+ var unlocked by remember{mutableStateOf<String?>(null)}
+ LaunchedEffect(lockGeneration){unlocked=null}
+ fun localScope(s:NativeSession)=s.org+":"+s.member+":"+s.device
  val scope=rememberCoroutineScope()
  var locale by remember{mutableStateOf("fr")}
  val t=copy.getValue(locale)
@@ -45,7 +52,7 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
  var busy by remember{mutableStateOf(true)}
  var message by remember{mutableStateOf("")}
  fun errorText()=when(locale){"en"->"Unable to complete your request. Please try again or contact support.";"ff-CM"->"Rutto to naatugol.";else->"Impossible de traiter votre demande. Réessayez ou contactez l’assistance."}
- fun persist(s:NativeSession){if(rememberMe)vault.save(s) else vault.clear();session=s}
+ fun persist(s:NativeSession){if(rememberMe)vault.save(s) else vault.clear();unlocked=null;session=s}
  LaunchedEffect(Unit){
   try{val binding=withContext(Dispatchers.IO){vault.loadBinding()};if(binding!=null){
     val s=withContext(Dispatchers.IO){api.refresh(binding.getString("token"))}
@@ -79,10 +86,35 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
  }
  Button(onClick={submit()},enabled=!busy&&(if(s?.mustChange==true)password.isNotBlank()&&next.length>=10&&next==confirm else identifier.isNotBlank()&&(recovery||password.isNotBlank())),colors=ButtonDefaults.buttonColors(containerColor=Color(0xFFFD6213),contentColor=Color(0xFF111B3D)),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){if(busy)CircularProgressIndicator(Modifier.size(20.dp))else Text(tr(if(s?.mustChange==true)"save_password" else if(recovery)"send_recovery" else "sign_in"))}
  if(s==null)TextButton(onClick={recovery=!recovery;password="";message=""},enabled=!busy){Text(tr(if(recovery)"back_to_login" else "forgot_password"))}
+ }else if(s.legalAccepted&&unlocked!=localScope(s)){
+ LocalPinPanel(pinManager,localScope(s),locale){if(session==s&&s.expiresAt>System.currentTimeMillis())unlocked=localScope(s)}
  }else{
  // Legal/role gate: do not give access to business data until approved document flow exists.
  Text(if(s.legalAccepted)tr("login_title") else if(locale=="en")"Terms of use and privacy policy — acceptance required." else if(locale=="ff-CM")"Reenu konte maa" else "Conditions d’utilisation et confidentialité — acceptation requise.")
  }
- if(s!=null)TextButton(onClick={if(!busy){busy=true;session=null;scope.launch{try{withContext(Dispatchers.IO){vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
+ if(s!=null)TextButton(onClick={if(!busy){busy=true;session=null;unlocked=null;scope.launch{try{withContext(Dispatchers.IO){vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
  if(message.isNotEmpty())Text(message)
  }}}}
+
+@Composable private fun LocalPinPanel(manager:LocalAccessPinManager,memberScope:String,locale:String,onUnlocked:()->Unit){
+ val t=pinCopy.getValue(locale)
+ var enrolled by remember(memberScope){mutableStateOf(manager.isConfigured(memberScope))}
+ var pin by remember(memberScope){mutableStateOf("")}
+ var confirm by remember(memberScope){mutableStateOf("")}
+ var message by remember(memberScope){mutableStateOf("")}
+ Text(t.getValue("local_pin_title"),style=MaterialTheme.typography.titleLarge)
+ Text(t.getValue(if(enrolled)"local_pin_unlock_explainer" else "local_pin_setup_explainer"))
+ OutlinedTextField(pin,{pin=it.filter{c->c in '0'..'9'}.take(4)},label={Text(t.getValue("local_pin_entry"))},visualTransformation=PasswordVisualTransformation(),singleLine=true,modifier=Modifier.fillMaxWidth())
+ if(!enrolled)OutlinedTextField(confirm,{confirm=it.filter{c->c in '0'..'9'}.take(4)},label={Text(t.getValue("local_pin_confirmation"))},visualTransformation=PasswordVisualTransformation(),singleLine=true,modifier=Modifier.fillMaxWidth())
+ Button(enabled=LocalAccessPinPolicy.isValid(pin)&&(enrolled||pin==confirm),onClick={
+  val result=if(enrolled)manager.verify(memberScope,pin)else manager.enroll(memberScope,pin)
+  pin="";confirm=""
+  when(result.code){
+   LocalAccessPinCode.SUCCESS->{enrolled=true;message="";onUnlocked()}
+   LocalAccessPinCode.INVALID->message=String.format(t.getValue("local_pin_invalid_attempts"),result.attemptsRemaining)
+   LocalAccessPinCode.LOCKED->message=String.format(t.getValue("local_pin_blocked"),((result.retryAtMillis-System.currentTimeMillis()+999)/1000).coerceAtLeast(1))
+   else->message=t.getValue("local_pin_storage_error")
+  }
+ },modifier=Modifier.fillMaxWidth()){Text(t.getValue(if(enrolled)"local_pin_unlock" else "local_pin_create"))}
+ if(message.isNotBlank())Text(message,color=MaterialTheme.colorScheme.error)
+}
