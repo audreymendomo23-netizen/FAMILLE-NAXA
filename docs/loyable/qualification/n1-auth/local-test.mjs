@@ -44,3 +44,8 @@ assert.equal((await req("login",{identifier:memberAccess.login_id,password:membe
 const recovered=await req("login",{identifier:memberAccess.login_id,password:resetAccess.temporary_password},"",managerDevice);assert.equal(recovered.status,200);assert.equal((await recovered.json()).require_password_change,true);
 console.log("LOYABLE_REAL_LOCAL_ONBOARDING_PASS: versioned legal gate, discovery, provisioning, escalation denial, internal recovery, revoked device");
 console.log("LOYABLE_REAL_LOCAL_AUTH_PASS: internal alias, foreign app, wrong password, real signed token, device rotation, replay denial, recovery indistinguishable, private tables and logout");
+
+if(process.env.LOYABLE_REAL_BROWSER==="1"){
+ const {launchRealBrowserJourney}=await import("./real-browser.mjs");
+ await launchRealBrowserJourney({handler:h,anonKey:anon,identifier:memberAccess.login_id,password:resetAccess.temporary_password});
+}
