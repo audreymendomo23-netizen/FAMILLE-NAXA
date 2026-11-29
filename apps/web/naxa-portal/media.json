@@ -281,6 +281,62 @@
       "sourcePath": "apps/web/grillad/public/photos/atelier-table.jpg",
       "gitBlob": "905753d9f7497b4a9fba86cbac98c95222b698ad",
       "rights": "existing-visual-review"
+    },
+    {
+      "id": "brand-naxa-security",
+      "product": "naxa-security",
+      "kind": "logo",
+      "file": "media/naxa-security-logo.png",
+      "width": 1254,
+      "height": 1254,
+      "alt": "NAXA Security",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "55a599f088287f2b8f8037f5821c10f4ff490b28",
+      "sourcePath": "7 famille naxa/Les logos/Les logos/Image ChatGPT 29 nov. 2026, 09_19_44-1.png",
+      "gitBlob": "53a4aafe896eff95a839c155edea6241116baee9",
+      "rights": "existing-brand-user-upload"
+    },
+    {
+      "id": "brand-campus237",
+      "product": "campus237",
+      "kind": "logo",
+      "file": "media/campus237-logo.png",
+      "width": 1254,
+      "height": 1254,
+      "alt": "Campus237",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "55a599f088287f2b8f8037f5821c10f4ff490b28",
+      "sourcePath": "7 famille naxa/Les logos/Les logos/Image ChatGPT 29 nov. 2026, 09_19_46-2.png",
+      "gitBlob": "91eb613a5e77be5b7d27c6893367bca1b589d8f0",
+      "rights": "existing-brand-user-upload"
+    },
+    {
+      "id": "brand-grillad",
+      "product": "grillad",
+      "kind": "logo",
+      "file": "media/grillad-logo.png",
+      "width": 1254,
+      "height": 1254,
+      "alt": "GrillaD",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "55a599f088287f2b8f8037f5821c10f4ff490b28",
+      "sourcePath": "7 famille naxa/Les logos/Les logos/Image ChatGPT 29 nov. 2026, 09_19_49-3.png",
+      "gitBlob": "5d46dc1b7f762a4463955669de492b4b058988c4",
+      "rights": "existing-brand-user-upload"
+    },
+    {
+      "id": "brand-jobly",
+      "product": "jobly",
+      "kind": "logo",
+      "file": "media/jobly-logo.png",
+      "width": 1216,
+      "height": 832,
+      "alt": "JOBLY",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "55a599f088287f2b8f8037f5821c10f4ff490b28",
+      "sourcePath": "7 famille naxa/Les logos/Les logos/Jobly.png",
+      "gitBlob": "0d13346b9ceabd735cacce0549d1c2a8e2ae7b96",
+      "rights": "existing-brand-user-upload"
     }
   ]
 }
