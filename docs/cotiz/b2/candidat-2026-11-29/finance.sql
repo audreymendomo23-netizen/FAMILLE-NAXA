@@ -1,7 +1,7 @@
 -- B2 candidate: local qualification only. No custody, transfer, credit or provider activation.
 begin;
 create table public.cz_b2_cycles(id uuid primary key default gen_random_uuid(),group_id uuid not null references public.cz_b1_groups(id),label text not null check(length(label) between 1 and 120),mode text not null check(mode in ('fixed','random','vote','negotiated','conditional')),state text not null default 'draft' check(state in ('draft','open','closed')),rules_version int not null,unit_xaf bigint not null check(unit_xaf between 1 and 1000000000),due date not null,created_at timestamptz not null default now(),closed_at timestamptz);
-alter table public.cz_b2_cycles add column plan_approved_by uuid references public.cz_b1_profiles(id), add column plan_approved_at timestamptz, add column plan_mandate_id uuid references public.cz_b1_mandates(id), add column closure_requested_by uuid references public.cz_b1_profiles(id), add column closure_requested_at timestamptz;
+alter table public.cz_b2_cycles add column plan_approved_by uuid references public.cz_b1_profiles(id), add column plan_approved_at timestamptz, add column plan_mandate_id uuid references public.cz_b1_mandates(id), add column decision_policy text, add column decision_electorate jsonb not null default '[]'::jsonb, add column decision_ballots jsonb not null default '{}'::jsonb, add column decision_published_at timestamptz, add column decision_finalized_at timestamptz, add column decision_result jsonb, add column closure_requested_by uuid references public.cz_b1_profiles(id), add column closure_requested_at timestamptz;
 alter table public.cz_b2_cycles add column reminder_days int not null default 3 check(reminder_days between 0 and 30), add column declaration_expiry_days int check(declaration_expiry_days between 1 and 365), add column recurrence text check(recurrence in ('daily','weekly','monthly','quarterly','semiannual','annual')), add column calendar_anchor date, add column nominal_due date, add column calendar_exception_reason text check(length(calendar_exception_reason) between 3 and 250), add column calendar_exception_by uuid references public.cz_b1_profiles(id), add column calendar_exception_at timestamptz, add column previous_cycle_id uuid unique references public.cz_b2_cycles(id), add constraint cz_b2_recurrence_anchor check((recurrence is null)=(calendar_anchor is null));
 create table public.cz_b2_parts(cycle_id uuid references public.cz_b2_cycles(id),member_id uuid references public.cz_b1_profiles(id),parts int not null check(parts between 1 and 100),unit_override_xaf bigint check(unit_override_xaf between 1 and 1000000000),due_override date,primary key(cycle_id,member_id));
 create table public.cz_b2_obligations(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),member_id uuid not null references public.cz_b1_profiles(id),part_no int not null check(part_no>0),amount_xaf bigint not null check(amount_xaf>0),due date not null,kind text not null default 'ordinary' check(kind in ('ordinary','variable','special','exceptional','solidarity')),label text check(length(label) between 2 and 120),unique(cycle_id,member_id,part_no));
@@ -56,7 +56,7 @@ begin
  manager=g.creator=p_actor and exists(select 1 from public.cz_b1_profiles where id=p_actor and organizer);
  reviewer=exists(select 1 from public.cz_b1_mandates where group_id=gid and member_id=p_actor and state='accepted' and role='controller' and (expires_at is null or expires_at>now()));
  if p_action='b2_snapshot' then
- return jsonb_build_object('cycles',coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at) from public.cz_b2_cycles x where x.group_id=gid),'[]'),
+ return jsonb_build_object('cycles',coalesce((select jsonb_agg((to_jsonb(x)-'decision_ballots'-'decision_electorate')||jsonb_build_object('electorate_count',jsonb_array_length(x.decision_electorate),'vote_count',(select count(*) from jsonb_object_keys(x.decision_ballots)),'own_vote',x.decision_ballots->>p_actor::text) order by x.created_at) from public.cz_b2_cycles x where x.group_id=gid),'[]'),
  'obligations',coalesce((select jsonb_agg(to_jsonb(x)||jsonb_build_object('confirmed_xaf',coalesce((select sum(d1.amount_xaf) from public.cz_b2_declarations d1 where d1.obligation_id=x.id and d1.state='confirmed'),0),'declared_xaf',coalesce((select sum(d1.amount_xaf) from public.cz_b2_declarations d1 where d1.obligation_id=x.id and d1.state in ('declared','justified','confirmed','contested')),0),'overdue',x.due<business_day and coalesce((select sum(d1.amount_xaf) from public.cz_b2_declarations d1 where d1.obligation_id=x.id and d1.state='confirmed'),0)<x.amount_xaf)) from public.cz_b2_obligations x join public.cz_b2_cycles z on z.id=x.cycle_id where z.group_id=gid and (manager or reviewer or x.member_id=p_actor)),'[]'),
  'payment_batches',coalesce((select jsonb_agg((to_jsonb(x)-'reference_hash')||jsonb_build_object('allocation_count',a.n,'declared_xaf',a.declared,'confirmed_xaf',a.confirmed,'reconciled_xaf',a.reconciled,'expired_xaf',a.expired,'rejected_xaf',a.rejected,'reversed_xaf',a.reversed,'contested_xaf',a.contested,'unreconciled_xaf',a.confirmed-a.reconciled,'fully_reconciled',a.n>0 and a.reconciled=x.amount_xaf)) from public.cz_b2_payment_batches x join public.cz_b2_cycles z on z.id=x.cycle_id cross join lateral (select count(*) n,coalesce(sum(y.amount_xaf) filter(where y.state in ('declared','justified','confirmed','contested')),0) declared,coalesce(sum(y.amount_xaf) filter(where y.state='confirmed'),0) confirmed,coalesce(sum(y.amount_xaf) filter(where y.state='expired'),0) expired,coalesce(sum(y.amount_xaf) filter(where y.state='rejected'),0) rejected,coalesce(sum(y.amount_xaf) filter(where y.state='reversed'),0) reversed,coalesce(sum(y.amount_xaf) filter(where y.state='contested'),0) contested,coalesce(sum(y.amount_xaf) filter(where y.state='confirmed' and exists(select 1 from public.cz_b2_reconciliation r where r.declaration_id=y.id and (r.state='matched' or exists(select 1 from public.cz_b2_discrepancy_events e where e.reconciliation_id=r.id and e.kind='resolved')))),0) reconciled from public.cz_b2_declarations y where y.batch_id=x.id) a where z.group_id=gid and (manager or reviewer or x.actor=p_actor)),'[]'),
  'declarations',coalesce((select jsonb_agg(to_jsonb(x)-'reference_hash') from public.cz_b2_declarations x join public.cz_b2_obligations b on b.id=x.obligation_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer or b.member_id=p_actor)),'[]'),
@@ -108,6 +108,7 @@ begin
  select * into c from public.cz_b2_cycles where id=cid and group_id=gid for update;
  if not found or c.state='closed' then raise exception 'forbidden';end if;
  if c.closure_requested_by is not null and p_action not in ('b2_cycle_close','b2_cycle_close_cancel') then raise exception 'closure pending';end if;
+ if c.decision_published_at is not null and p_action in ('b2_parts_set','b2_extra_obligation','b2_calendar_exception','b2_reminder_policy','b2_expiry_policy','b2_turn_designate','b2_turn_plan_edit','b2_turn_plan_reopen') then raise exception 'decision frozen';end if;
  if p_action='b2_calendar_exception' then
  if not manager or c.state<>'draft' or c.rules_version<>g.version or c.plan_approved_by is not null or c.nominal_due is null or c.recurrence is null or length(trim(coalesce(p_payload->>'reason',''))) not between 3 and 250 then raise exception 'forbidden';end if;
  period_end=(p_payload->>'due')::date;
@@ -145,8 +146,10 @@ begin
  if not manager or c.state<>'draft' or c.rules_version<>g.version or not exists(select 1 from public.cz_b2_parts where cycle_id=cid) then raise exception 'forbidden';end if;
  if exists(select 1 from public.cz_b2_parts x where x.cycle_id=cid and not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id where m.group_id=gid and m.member_id=x.member_id and m.active and p.verified and p.phone_verified)) then raise exception 'forbidden';end if;
  if exists(select 1 from public.cz_b2_obligations b where b.cycle_id=cid and not exists(select 1 from public.cz_b2_parts p join public.cz_b1_memberships m on m.group_id=gid and m.member_id=p.member_id join public.cz_b1_profiles pp on pp.id=p.member_id where p.cycle_id=cid and p.member_id=b.member_id and m.active and pp.verified and pp.phone_verified)) then raise exception 'forbidden';end if;
- -- Only fixed and negotiated modes are enabled pending remaining governance.
- if c.mode not in ('fixed','negotiated') then raise exception 'mode not enabled';end if;
+ -- Draw remains locked before specialist review.
+ if c.mode not in ('fixed','negotiated','vote','conditional') or (c.mode in ('vote','conditional') and (c.decision_finalized_at is null or c.decision_result->>'approved' is distinct from 'true' or c.decision_policy is distinct from g.dossier->>'meeting_vote_rules' or c.mode is distinct from g.dossier->>'beneficiary_method')) then raise exception 'mode not enabled';end if;
+ if c.mode='conditional' and exists(select 1 from public.cz_b2_parts cp join public.cz_b2_obligations b on b.member_id=cp.member_id join public.cz_b2_cycles z on z.id=b.cycle_id where cp.cycle_id=cid and z.group_id=gid and z.id<>cid and b.due<business_day and b.amount_xaf>coalesce((select sum(y.amount_xaf) from public.cz_b2_declarations y where y.obligation_id=b.id and y.state='confirmed'),0)) then raise exception 'eligibility changed';end if;
+ if c.mode='vote' and c.decision_electorate is distinct from (select coalesce(jsonb_agg(m.member_id::text order by m.member_id),'[]'::jsonb) from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.active and pp.verified and pp.phone_verified) then raise exception 'electorate changed';end if;
  if c.plan_approved_by is null or c.plan_approved_by=p_actor or not exists(select 1 from public.cz_b1_mandates m join public.cz_b1_memberships mm on mm.group_id=m.group_id and mm.member_id=m.member_id join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=c.plan_approved_by and m.id=c.plan_mandate_id and m.role='controller' and m.state='accepted' and (m.expires_at is null or m.expires_at>now()) and mm.active and pp.verified and pp.phone_verified) or (select count(*) from public.cz_b2_turns where cycle_id=cid)<>(select coalesce(sum(parts),0) from public.cz_b2_parts where cycle_id=cid) then raise exception 'plan not approved';end if;
  insert into public.cz_b2_obligations(cycle_id,member_id,part_no,amount_xaf,due,kind) select cid,x.member_id,i,coalesce(x.unit_override_xaf,c.unit_xaf),coalesce(x.due_override,c.due),case when x.unit_override_xaf is null then 'ordinary' else 'variable' end from public.cz_b2_parts x cross join lateral generate_series(1,x.parts) i where x.cycle_id=cid;
  update public.cz_b2_cycles set state='open' where id=cid;tid=cid;
@@ -203,7 +206,7 @@ begin
  else raise exception 'forbidden';end if;
  end if;
  elsif p_action='b2_turn_designate' then
- if not manager or c.state<>'draft' or c.plan_approved_by is not null or c.mode not in ('fixed','negotiated') then raise exception 'forbidden';end if;
+ if not manager or c.state<>'draft' or c.plan_approved_by is not null or c.mode not in ('fixed','negotiated','vote','conditional') then raise exception 'forbidden';end if;
  target=(p_payload->>'member_id')::uuid;pos=(p_payload->>'position')::int;part=(p_payload->>'part_no')::int;
  if not exists(select 1 from public.cz_b2_parts where cycle_id=cid and member_id=target and part between 1 and parts) or pos not between 1 and (select coalesce(sum(parts),0) from public.cz_b2_parts where cycle_id=cid) then raise exception 'forbidden';end if;
  insert into public.cz_b2_turns(cycle_id,position,member_id,part_no) values(cid,pos,target,part) returning id into tid;
@@ -211,15 +214,315 @@ begin
  if not manager or c.state<>'draft' or c.rules_version<>g.version or c.plan_approved_by is null or length(trim(coalesce(p_payload->>'reason',''))) not between 3 and 250 then raise exception 'forbidden';end if;
  update public.cz_b2_cycles set plan_approved_by=null,plan_approved_at=null,plan_mandate_id=null where id=cid;tid=cid;
  elsif p_action='b2_turn_plan_edit' then
- if not manager or c.state<>'draft' or c.rules_version<>g.version or c.plan_approved_by is not null or c.mode not in ('fixed','negotiated') or length(trim(coalesce(p_payload->>'reason',''))) not between 3 and 250 then raise exception 'forbidden';end if;
+ if not manager or c.state<>'draft' or c.rules_version<>g.version or c.plan_approved_by is not null or c.mode not in ('fixed','negotiated','vote','conditional') or length(trim(coalesce(p_payload->>'reason',''))) not between 3 and 250 then raise exception 'forbidden';end if;
  select * into f from public.cz_b2_turns where id=(p_payload->>'id')::uuid and cycle_id=cid;
  if not found then raise exception 'forbidden';end if;
  pos=(p_payload->>'position')::int;if pos is null or pos not between 1 and (select coalesce(sum(parts),0) from public.cz_b2_parts where cycle_id=cid) or pos=f.position then raise exception 'forbidden';end if;
  select * into v from public.cz_b2_turns where cycle_id=cid and position=pos;
  if v.id is not null then update public.cz_b2_turns set position=(select max(x.position)+1 from public.cz_b2_turns x where x.cycle_id=cid) where id=f.id;update public.cz_b2_turns set position=f.position where id=v.id;end if;
  update public.cz_b2_turns set position=pos where id=f.id;tid=f.id;
+ elsif p_action='b2_decision_publish' then
+ if not manager or c.state<>'draft' or c.rules_version<>g.version or c.plan_approved_by is not null or c.decision_published_at is not null or c.mode not in ('vote','conditional') or c.mode is distinct from g.dossier->>'beneficiary_method' then raise exception 'forbidden';end if;
+ why=g.dossier->>'meeting_vote_rules';
+ if (c.mode='vote' and coalesce(why,'') !~ '^COTIZ:B2:quorum=([1-9]|[1-9][0-9]|100);majority=([1-9]|[1-9][0-9]|100)
+ if not reviewer or manager or c.state<>'draft' or c.plan_approved_by is not null or c.mode not in ('fixed','negotiated','vote','conditional') or c.rules_version<>g.version or (c.mode in ('vote','conditional') and (c.decision_finalized_at is null or c.decision_result->>'approved' is distinct from 'true')) then raise exception 'forbidden';end if;
+ if not exists(select 1 from public.cz_b2_parts where cycle_id=cid) or (select count(*) from public.cz_b2_turns where cycle_id=cid)<>(select coalesce(sum(parts),0) from public.cz_b2_parts where cycle_id=cid) then raise exception 'plan incomplete';end if;
+ if exists(select 1 from public.cz_b2_parts x where x.cycle_id=cid and not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=x.member_id and m.active and pp.verified and pp.phone_verified)) then raise exception 'forbidden';end if;
+ update public.cz_b2_cycles set plan_approved_by=p_actor,plan_approved_at=now(),plan_mandate_id=(select m.id from public.cz_b1_mandates m where m.group_id=gid and m.member_id=p_actor and m.role='controller' and m.state='accepted' and (m.expires_at is null or m.expires_at>now()) order by m.id limit 1) where id=cid;tid=cid;
+ elsif p_action in ('b2_swap_propose','b2_swap_decide','b2_swap_approve') then
+ if c.state<>'open' or c.mode<>'negotiated' then raise exception 'forbidden';end if;
+ if p_action='b2_swap_propose' then
+ select * into f from public.cz_b2_turns where cycle_id=cid and id=(p_payload->>'first_turn')::uuid and state='designated';
+ select * into v from public.cz_b2_turns where cycle_id=cid and id=(p_payload->>'second_turn')::uuid and state='designated';
+ if f.id is null or v.id is null or f.member_id=v.member_id or p_actor not in (f.member_id,v.member_id) or f.deferral_state in ('pending','approved') or v.deferral_state in ('pending','approved') then raise exception 'forbidden';end if;
+ if exists(select 1 from public.cz_b2_turn_swaps x where x.cycle_id=cid and x.state='pending' and (x.first_turn in (f.id,v.id) or x.second_turn in (f.id,v.id))) then raise exception 'conflict';end if;
+ insert into public.cz_b2_turn_swaps(cycle_id,first_turn,second_turn,first_member,second_member,first_position,second_position,proposer,first_consent,second_consent,reason) values(cid,f.id,v.id,f.member_id,v.member_id,f.position,v.position,p_actor,f.member_id=p_actor,v.member_id=p_actor,trim(p_payload->>'reason')) returning id into tid;
+ else
+ select * into sw from public.cz_b2_turn_swaps where id=(p_payload->>'id')::uuid and cycle_id=cid and state='pending' for update;
+ if not found then raise exception 'forbidden';end if;tid=sw.id;
+ select * into f from public.cz_b2_turns where id=sw.first_turn and cycle_id=cid and state='designated';
+ select * into v from public.cz_b2_turns where id=sw.second_turn and cycle_id=cid and state='designated';
+ if p_action='b2_swap_decide' then
+ if p_actor not in (sw.first_member,sw.second_member) or p_payload->>'state' not in ('consented','refused') then raise exception 'forbidden';end if;
+ if p_payload->>'state'='refused' then update public.cz_b2_turn_swaps set state='refused',decided_at=now() where id=tid;
+ else
+ if f.id is null or v.id is null or f.position<>sw.first_position or v.position<>sw.second_position then raise exception 'conflict';end if;
+ update public.cz_b2_turn_swaps set first_consent=first_consent or p_actor=first_member,second_consent=second_consent or p_actor=second_member where id=tid;
+ end if;
+ else
+ if not reviewer or p_actor in (sw.first_member,sw.second_member) or not sw.first_consent or not sw.second_consent or f.id is null or v.id is null or f.position<>sw.first_position or v.position<>sw.second_position then raise exception 'forbidden';end if;
+ if (select count(*) from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id in (sw.first_member,sw.second_member) and m.active and pp.verified and pp.phone_verified)<>2 then raise exception 'forbidden';end if;
+ -- Spare position is transaction-local; no observer sees intermediate state.
+ update public.cz_b2_turns set position=(select max(x.position)+1 from public.cz_b2_turns x where x.cycle_id=cid) where id=f.id;
+ update public.cz_b2_turns set position=sw.first_position where id=v.id;
+ update public.cz_b2_turns set position=sw.second_position where id=f.id;
+ update public.cz_b2_turn_swaps set state='approved',approved_by=p_actor,decided_at=now() where id=tid;
+ end if;
+ end if;
+ elsif p_action in ('b2_turn_defer_request','b2_turn_defer_review') then
+ if c.state<>'open' or c.mode not in ('fixed','negotiated') then raise exception 'forbidden';end if;
+ select * into f from public.cz_b2_turns where id=(p_payload->>'id')::uuid and cycle_id=cid and state='designated' for update;
+ if not found or exists(select 1 from public.cz_b2_turn_swaps x where x.state='pending' and (x.first_turn=f.id or x.second_turn=f.id)) then raise exception 'forbidden';end if;
+ why=trim(coalesce(p_payload->>'reason',''));if length(why) not between 3 and 250 then raise exception 'reason required';end if;
+ if p_action='b2_turn_defer_request' then
+ if f.member_id<>p_actor or f.deferral_state in ('pending','approved') or (p_payload->>'due') is null or (p_payload->>'due')::date<=business_day then raise exception 'forbidden';end if;
+ update public.cz_b2_turns set deferral_date=(p_payload->>'due')::date,deferral_state='pending',deferral_requested_by=p_actor,deferral_requested_at=now(),deferral_reviewed_by=null,deferral_reviewed_at=null where id=f.id;
+ else
+ if not reviewer or f.member_id=p_actor or f.deferral_state is distinct from 'pending' or coalesce(p_payload->>'state','') not in ('approved','refused') or (p_payload->>'state'='approved' and f.deferral_date<=business_day) then raise exception 'forbidden';end if;
+ if not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=f.member_id and m.active and pp.verified and pp.phone_verified) then raise exception 'forbidden';end if;
+ update public.cz_b2_turns set deferral_state=p_payload->>'state',deferral_reviewed_by=p_actor,deferral_reviewed_at=now() where id=f.id;
+ end if;tid=f.id;
+ elsif p_action='b2_turn_remit' then
+ if not reviewer or c.state<>'open' then raise exception 'forbidden';end if;why=trim(coalesce(p_payload->>'reason',''));if length(why) not between 3 and 250 then raise exception 'reason required';end if;
+ update public.cz_b2_turns set state='remitted',remittance_note=why,remittance_by=p_actor,remitted_at=now() where id=(p_payload->>'id')::uuid and cycle_id=cid and state='designated' and member_id<>p_actor and deferral_state is distinct from 'pending' and (deferral_state is distinct from 'approved' or deferral_date<=business_day) and not exists(select 1 from public.cz_b2_turn_swaps x where x.state='pending' and (x.first_turn=cz_b2_turns.id or x.second_turn=cz_b2_turns.id)) returning id into tid;
+ elsif p_action='b2_turn_ack' then
+ if c.state<>'open' then raise exception 'forbidden';end if;
+ update public.cz_b2_turns set acknowledged_at=now() where id=(p_payload->>'id')::uuid and cycle_id=cid and member_id=p_actor and state='remitted' and acknowledged_at is null returning id into tid;
+ elsif p_action='b2_case_create' then
+ if c.state<>'open' then raise exception 'forbidden';end if;kind=p_payload->>'kind';target=nullif(p_payload->>'reviewer','')::uuid;
+ if target is not null and not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id where m.group_id=gid and m.member_id=target and m.active and p.verified and p.phone_verified) then raise exception 'forbidden';end if;
+ -- No sensitive narrative or financial contract activation, only a documentary dossier.
+ batch=nullif(p_payload->>'second_reviewer','')::uuid;
+ if kind='solidarity' then
+  if target is null or batch is null or batch in (target,p_actor) or not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=batch and m.active and pp.verified and pp.phone_verified) then raise exception 'forbidden';end if;
+ elsif batch is not null then raise exception 'forbidden';end if;
+ if kind<>'goal' and nullif(p_payload->>'category','') is not null or kind<>'loan' and (nullif(p_payload->>'duration_months','') is not null or nullif(p_payload->>'contract_version','') is not null or nullif(p_payload->>'loan_conditions','') is not null or nullif(p_payload->>'loan_cost_xaf','') is not null or nullif(p_payload->>'loan_commission_xaf','') is not null or nullif(p_payload->>'recovery_terms','') is not null) then raise exception 'forbidden';end if;
+ insert into public.cz_b2_cases(cycle_id,owner,reviewer,kind,label,amount_xaf,due,category,duration_months,contract_version,loan_conditions,loan_cost_xaf,loan_commission_xaf,recovery_terms,second_reviewer,solidarity_category,goal_access_rule,goal_withdrawal_rule) values(cid,p_actor,target,kind,case when kind='solidarity' then 'Demande confidentielle' else trim(p_payload->>'label') end,(p_payload->>'amount_xaf')::bigint,(p_payload->>'due')::date,nullif(p_payload->>'category',''),nullif(p_payload->>'duration_months','')::int,nullif(p_payload->>'contract_version',''),nullif(trim(p_payload->>'loan_conditions'),''),nullif(p_payload->>'loan_cost_xaf','')::bigint,nullif(p_payload->>'loan_commission_xaf','')::bigint,nullif(trim(p_payload->>'recovery_terms'),''),batch,case when kind='solidarity' then coalesce(nullif(p_payload->>'solidarity_category',''),'other') end,case when kind='goal' then nullif(trim(p_payload->>'goal_access_rule'),'') end,case when kind='goal' then nullif(trim(p_payload->>'goal_withdrawal_rule'),'') end) returning id into tid;
+ elsif p_action in ('b2_case_submit','b2_case_review','b2_case_close','b2_solidarity_remit','b2_solidarity_ack','b2_solidarity_appeal','b2_solidarity_appeal_review','b2_goal_partner_offer','b2_goal_partner_decide','b2_guarantor_release') then
+ select * into k from public.cz_b2_cases where id=(p_payload->>'id')::uuid and cycle_id=cid for update;
+ if not found then raise exception 'forbidden';end if;tid=k.id;
+ if p_action='b2_goal_partner_offer' and k.kind='goal' and k.owner=p_actor and k.state='draft' and k.goal_partner is null then
+ target=(p_payload->>'member_id')::uuid;kind=p_payload->>'partner_role';
+ if kind is null or kind not in ('contributor','beneficiary','both') or target is null or target in (k.owner,k.reviewer) or k.goal_access_rule is null or k.goal_withdrawal_rule is null or not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=target and m.active and pp.verified and pp.phone_verified) then raise exception 'forbidden';end if;
+ update public.cz_b2_cases set goal_partner=target,goal_partner_role=p_payload->>'partner_role',goal_partner_state='pending' where id=tid;
+ elsif p_action='b2_goal_partner_decide' and k.kind='goal' and k.goal_partner=p_actor and k.state='draft' and ((k.goal_partner_state='pending' and p_payload->>'state' in ('accepted','refused')) or (k.goal_partner_state='accepted' and p_payload->>'state'='withdrawn' and not exists(select 1 from public.cz_b2_case_schedule q where q.case_id=k.id and q.contributor=p_actor))) then update public.cz_b2_cases set goal_partner_state=p_payload->>'state' where id=tid;
+ elsif p_action='b2_case_submit' and k.owner=p_actor and k.state='draft' and k.reviewer is not null and (k.kind<>'solidarity' or k.second_reviewer is not null) and (k.kind<>'goal' or k.goal_partner is null or k.goal_partner_state='accepted') and not exists(select 1 from public.cz_b2_guarantors q where q.case_id=k.id and q.state<>'consented') then update public.cz_b2_cases set state='submitted' where id=tid;
+ elsif p_action='b2_case_review' and k.kind='solidarity' and k.state='submitted' and p_actor in (k.reviewer,k.second_reviewer) and p_payload->>'state' in ('recorded','refused') then
+ amount=(p_payload->>'amount_xaf')::bigint;
+ if amount is null or amount<0 or amount>k.amount_xaf or (p_payload->>'state'='recorded' and amount=0) or (p_payload->>'state'='refused' and amount<>0) then raise exception 'invalid amount';end if;
+ if p_actor=k.reviewer and k.first_decision is null then update public.cz_b2_cases set first_decision=p_payload->>'state',first_amount_xaf=amount where id=tid;
+ elsif p_actor=k.second_reviewer and k.second_decision is null then update public.cz_b2_cases set second_decision=p_payload->>'state',second_amount_xaf=amount where id=tid;
+ else raise exception 'conflict';end if;
+ select * into k from public.cz_b2_cases where id=tid;
+ if k.first_decision is not null and k.second_decision is not null then
+  if (select count(*) from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id in (k.reviewer,k.second_reviewer) and m.active and pp.verified and pp.phone_verified)<>2 then raise exception 'forbidden';end if;
+  if k.first_decision=k.second_decision and k.first_amount_xaf=k.second_amount_xaf then update public.cz_b2_cases set state=k.first_decision,aid_amount_xaf=k.first_amount_xaf,review_note='Documentary dual review only' where id=tid;
+  else update public.cz_b2_cases set state='disputed',review_note='Documentary disagreement' where id=tid;end if;
+ end if;
+ elsif p_action='b2_solidarity_remit' and k.kind='solidarity' and k.state='recorded' and p_actor in (k.reviewer,k.second_reviewer) and k.remittance_at is null and (p_payload->>'amount_xaf')::bigint=k.aid_amount_xaf then update public.cz_b2_cases set remittance_by=p_actor,remittance_at=now() where id=tid;
+ elsif p_action='b2_solidarity_ack' and k.kind='solidarity' and k.state='recorded' and k.owner=p_actor and k.remittance_at is not null and k.received_at is null then update public.cz_b2_cases set received_at=now() where id=tid;
+ elsif p_action='b2_solidarity_appeal' and k.kind='solidarity' and k.owner=p_actor and k.state in ('refused','disputed') and k.appeal_at is null then update public.cz_b2_cases set appeal_at=now() where id=tid;
+ elsif p_action='b2_solidarity_appeal_review' and k.kind='solidarity' and k.state in ('refused','disputed') and k.appeal_at is not null and k.appeal_resolved_at is null and p_actor in (k.reviewer,k.second_reviewer) then
+ amount=(p_payload->>'amount_xaf')::bigint;if amount is null or amount<0 or amount>k.amount_xaf then raise exception 'invalid amount';end if;
+ if p_actor=k.reviewer and k.appeal_first_amount is null then update public.cz_b2_cases set appeal_first_amount=amount where id=tid;
+ elsif p_actor=k.second_reviewer and k.appeal_second_amount is null then update public.cz_b2_cases set appeal_second_amount=amount where id=tid;else raise exception 'conflict';end if;
+ select * into k from public.cz_b2_cases where id=tid;
+ if k.appeal_first_amount is not null and k.appeal_second_amount is not null then
+ if (select count(*) from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id in (k.reviewer,k.second_reviewer) and m.active and pp.verified and pp.phone_verified)<>2 then raise exception 'forbidden';end if;
+ if k.appeal_first_amount=k.appeal_second_amount then update public.cz_b2_cases set state=case when k.appeal_first_amount=0 then 'refused' else 'recorded' end,aid_amount_xaf=k.appeal_first_amount,appeal_resolved_at=now(),review_note='Documentary appeal consensus' where id=tid;else update public.cz_b2_cases set state='disputed',review_note='Documentary appeal disagreement' where id=tid;end if;end if;
+ elsif p_action='b2_guarantor_release' and k.kind='loan' and k.state='closed' and p_actor=k.reviewer then
+ update public.cz_b2_guarantors set state='released',decided_at=now() where case_id=k.id and member_id=(p_payload->>'member_id')::uuid and state='consented' returning id into tid;
+ elsif p_action='b2_case_review' and k.kind<>'solidarity' and k.reviewer=p_actor and k.state='submitted' and p_payload->>'state' in ('recorded','refused') and (p_payload->>'state'='refused' or not exists(select 1 from public.cz_b2_guarantors q where q.case_id=k.id and q.state<>'consented')) then update public.cz_b2_cases set state=p_payload->>'state',review_note='Documentary review only' where id=tid;
+ elsif p_action='b2_case_close' and k.owner=p_actor and k.state in ('recorded','refused') and (k.appeal_at is null or k.appeal_resolved_at is not null) and (k.kind<>'solidarity' or k.state='refused' or k.received_at is not null) and (k.state='refused' or (k.kind<>'goal' or k.goal_partner is null or k.amount_xaf=coalesce((select sum(q.amount_xaf) from public.cz_b2_case_schedule q where q.case_id=k.id),0)) and not exists(select 1 from public.cz_b2_case_schedule q where q.case_id=k.id and q.amount_xaf<>coalesce((select sum(e.amount_xaf) from public.cz_b2_case_events e where e.schedule_id=q.id and e.state='confirmed'),0))) then update public.cz_b2_cases set state='closed' where id=tid;
+ else raise exception 'forbidden';end if;
+ elsif p_action in ('b2_discrepancy_plan','b2_discrepancy_resolve') then
+ if c.state<>'open' or not (manager or reviewer) then raise exception 'forbidden';end if;
+ select y.* into d from public.cz_b2_reconciliation r join public.cz_b2_declarations y on y.id=r.declaration_id join public.cz_b2_obligations b on b.id=y.obligation_id where r.id=(p_payload->>'id')::uuid and r.state='difference' and b.cycle_id=cid;
+ if not found or d.state<>'confirmed' or d.actor=p_actor then raise exception 'forbidden';end if;
+ target=(p_payload->>'id')::uuid;why=trim(coalesce(p_payload->>'reason',''));
+ if exists(select 1 from public.cz_b2_discrepancy_events x where x.reconciliation_id=target and x.kind='resolved') then raise exception 'conflict';end if;
+ if p_action='b2_discrepancy_plan' then
+ if (p_payload->>'due') is null or (p_payload->>'due')::date<business_day then raise exception 'forbidden';end if;
+ kind=coalesce(nullif(p_payload->>'severity',''),'medium');batch=coalesce(nullif(p_payload->>'assignee','')::uuid,p_actor);
+ if kind not in ('low','medium','high','critical') or not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=batch and m.active and pp.verified and pp.phone_verified and ((batch=g.creator and pp.organizer) or exists(select 1 from public.cz_b1_mandates md where md.group_id=gid and md.member_id=batch and md.state='accepted' and md.role='controller' and (md.expires_at is null or md.expires_at>now())))) then raise exception 'forbidden';end if;
+ insert into public.cz_b2_discrepancy_events(reconciliation_id,actor,kind,note,due,severity,assignee) values(target,p_actor,'plan',why,(p_payload->>'due')::date,kind,batch) returning id into tid;
+ else
+ if not reviewer or d.verifier=p_actor or not exists(select 1 from public.cz_b2_discrepancy_events x where x.id=(select z.id from public.cz_b2_discrepancy_events z where z.reconciliation_id=target and z.kind='plan' order by z.created_at desc,z.id desc limit 1) and x.actor<>p_actor and x.assignee is distinct from p_actor) then raise exception 'forbidden';end if;
+ obs=(p_payload->>'observed_xaf')::bigint;if obs is distinct from d.amount_xaf then raise exception 'difference remains';end if;
+ insert into public.cz_b2_discrepancy_events(reconciliation_id,actor,kind,note,observed_xaf) values(target,p_actor,'resolved',why,obs) returning id into tid;
+ end if;
+ elsif p_action in ('b2_schedule_add','b2_guarantor_offer','b2_guarantor_decide','b2_schedule_declare','b2_schedule_review') then
+ if c.state<>'open' then raise exception 'forbidden';end if;
+ if p_action in ('b2_schedule_add','b2_guarantor_offer') then
+ select * into k from public.cz_b2_cases where id=(p_payload->>'id')::uuid and cycle_id=cid;
+ if not found or k.owner<>p_actor or k.state<>'draft' or k.kind not in ('goal','loan') then raise exception 'forbidden';end if;
+ if p_action='b2_schedule_add' then
+ amount=(p_payload->>'amount_xaf')::bigint;
+ if amount is null or amount<=0 or amount>k.amount_xaf-coalesce((select sum(q.amount_xaf) from public.cz_b2_case_schedule q where q.case_id=k.id),0) or (p_payload->>'due')::date>k.due then raise exception 'invalid amount';end if;
+ target=coalesce(nullif(p_payload->>'member_id','')::uuid,k.owner);
+ if target<>k.owner and (k.kind<>'goal' or target is distinct from k.goal_partner or k.goal_partner_state is distinct from 'accepted' or k.goal_partner_role not in ('contributor','both')) then raise exception 'forbidden';end if;
+ insert into public.cz_b2_case_schedule(case_id,due,amount_xaf,contributor) values(k.id,(p_payload->>'due')::date,amount,target) returning id into tid;
+ else
+ target=(p_payload->>'member_id')::uuid;
+ if k.kind<>'loan' or target=p_actor or target=k.reviewer or not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=target and m.active and pp.verified and pp.phone_verified) then raise exception 'forbidden';end if;
+ insert into public.cz_b2_guarantors(case_id,member_id) values(k.id,target) returning id into tid;
+ end if;
+ elsif p_action='b2_guarantor_decide' then
+ select k1.* into k from public.cz_b2_guarantors x join public.cz_b2_cases k1 on k1.id=x.case_id where x.id=(p_payload->>'id')::uuid and x.member_id=p_actor and k1.cycle_id=cid;
+ if not found or k.state not in ('draft','submitted') then raise exception 'forbidden';end if;
+ update public.cz_b2_guarantors set state=p_payload->>'state',decided_at=now() where id=(p_payload->>'id')::uuid and ((state='pending' and p_payload->>'state' in ('consented','refused')) or (state='consented' and p_payload->>'state'='withdrawn')) returning id into tid;
+ elsif p_action='b2_schedule_declare' then
+ select k1.* into k from public.cz_b2_case_schedule q join public.cz_b2_cases k1 on k1.id=q.case_id where q.id=(p_payload->>'id')::uuid and k1.cycle_id=cid;
+ if not found or k.state<>'recorded' or not exists(select 1 from public.cz_b2_case_schedule q where q.id=(p_payload->>'id')::uuid and coalesce(q.contributor,k.owner)=p_actor) or (k.owner<>p_actor and (k.kind<>'goal' or k.goal_partner is distinct from p_actor or k.goal_partner_state is distinct from 'accepted' or k.goal_partner_role not in ('contributor','both'))) then raise exception 'forbidden';end if;
+ target=(p_payload->>'id')::uuid;amount=(p_payload->>'amount_xaf')::bigint;
+ if amount is null or amount<=0 or amount>(select q.amount_xaf from public.cz_b2_case_schedule q where q.id=target)-coalesce((select sum(e.amount_xaf) from public.cz_b2_case_events e where e.schedule_id=target and e.state in ('declared','confirmed')),0) then raise exception 'invalid amount';end if;
+ insert into public.cz_b2_case_events(schedule_id,actor,amount_xaf) values(target,p_actor,amount) returning id into tid;
+ else
+ select k1.* into k from public.cz_b2_case_events e join public.cz_b2_case_schedule q on q.id=e.schedule_id join public.cz_b2_cases k1 on k1.id=q.case_id where e.id=(p_payload->>'id')::uuid and k1.cycle_id=cid;
+ if not found or k.reviewer is distinct from p_actor or k.state<>'recorded' or p_payload->>'state' not in ('confirmed','rejected') then raise exception 'forbidden';end if;
+ update public.cz_b2_case_events set state=p_payload->>'state',verifier=p_actor,verified_at=now() where id=(p_payload->>'id')::uuid and state='declared' and actor<>p_actor returning id into tid;
+ end if;
+ elsif p_action='b2_cash_create' then
+ if not manager or c.state<>'open' then raise exception 'forbidden';end if;
+ target=(p_payload->>'member_id')::uuid;
+ if not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id where m.group_id=gid and m.member_id=target and m.active and p.verified and p.phone_verified) then raise exception 'forbidden';end if;
+ insert into public.cz_b2_cashboxes(cycle_id,label,kind,responsible) values(cid,trim(p_payload->>'label'),p_payload->>'cash_kind',target) returning id into tid;
+ elsif p_action in ('b2_cash_propose','b2_cash_review','b2_cash_count','b2_cash_count_review','b2_cash_period_request','b2_cash_period_review','b2_cash_period_cancel') then
+ if c.state<>'open' then raise exception 'forbidden';end if;
+ select * into cash from public.cz_b2_cashboxes where id=(p_payload->>'cashbox_id')::uuid and cycle_id=cid for update;
+ if not found or not (manager or reviewer or cash.responsible=p_actor) then raise exception 'forbidden';end if;
+ select coalesce(sum(case when x.direction='in' then x.amount_xaf else -x.amount_xaf end),0) into balance from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='confirmed';
+ why=trim(coalesce(p_payload->>'reason',''));
+ if length(why) not between 3 and 250 then raise exception 'reason required';end if;
+ if p_action in ('b2_cash_propose','b2_cash_review') and (exists(select 1 from public.cz_b2_cash_periods x where x.cashbox_id=cash.id and x.state='pending') or exists(select 1 from public.cz_b2_cash_periods x where x.cashbox_id=cash.id and x.state='closed' and x.through_date>=business_day)) then raise exception 'period locked';end if;
+ if p_action='b2_cash_propose' then
+ if exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=cash.id and x.state='pending') then raise exception 'inventory pending';end if;
+ if not (manager or cash.responsible=p_actor) then raise exception 'forbidden';end if;
+ kind=p_payload->>'movement_kind';amount=(p_payload->>'amount_xaf')::bigint;target=nullif(p_payload->>'source_id','')::uuid;dir=p_payload->>'direction';
+ if kind='contribution' then
+ select y.* into d from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where y.id=target and b.cycle_id=cid and y.state='confirmed' and y.method='cash';
+ if not found or amount is distinct from d.amount_xaf or dir is distinct from 'in' then raise exception 'forbidden';end if;
+ elsif kind='reversal' then
+ select m.* into movement from public.cz_b2_cash_movements m where m.id=target and m.cashbox_id=cash.id and m.state='confirmed' and m.kind<>'reversal';
+ if not found or amount is distinct from movement.amount_xaf or dir is distinct from (case when movement.direction='in' then 'out' else 'in' end) then raise exception 'forbidden';end if;
+ elsif kind in ('expense','restitution') then
+ if target is not null or dir is distinct from 'out' then raise exception 'forbidden';end if;
+ elsif kind in ('penalty','advance','regularization') then
+ if target is not null or dir is distinct from 'in' then raise exception 'forbidden';end if;
+ else raise exception 'forbidden';end if;
+ insert into public.cz_b2_cash_movements(cashbox_id,kind,direction,amount_xaf,declaration_id,reverses_id,actor,note,entry_date) values(cash.id,kind,dir,amount,case when kind='contribution' then target end,case when kind='reversal' then target end,p_actor,why,business_day) returning id into tid;
+ elsif p_action='b2_cash_review' then
+ if not reviewer or cash.responsible=p_actor then raise exception 'forbidden';end if;
+ select * into movement from public.cz_b2_cash_movements where id=(p_payload->>'id')::uuid and cashbox_id=cash.id and state='pending';
+ if not found or movement.actor=p_actor or p_payload->>'state' not in ('confirmed','refused') then raise exception 'forbidden';end if;
+ if p_payload->>'state'='confirmed' then
+ if movement.direction='out' and movement.amount_xaf>balance then raise exception 'insufficient documented balance';end if;
+ if movement.declaration_id is not null and not exists(select 1 from public.cz_b2_declarations x where x.id=movement.declaration_id and x.state='confirmed') then raise exception 'forbidden';end if;
+ end if;
+ update public.cz_b2_cash_movements set state=p_payload->>'state',approved_by=p_actor,decided_at=now() where id=movement.id returning id into tid;
+ elsif p_action='b2_cash_count' then
+ if not (manager or cash.responsible=p_actor) or exists(select 1 from public.cz_b2_cash_periods x where x.cashbox_id=cash.id and x.state='pending') or exists(select 1 from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='pending') or exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=cash.id and x.state='pending') then raise exception 'forbidden';end if;
+ target=nullif(p_payload->>'source_id','')::uuid;
+ if target is not null and not exists(select 1 from public.cz_b2_cash_counts x where x.id=target and x.cashbox_id=cash.id and x.state='difference') then raise exception 'forbidden';end if;
+ insert into public.cz_b2_cash_counts(cashbox_id,actor,expected_xaf,observed_xaf,note,count_date,resolves_id) values(cash.id,p_actor,balance,(p_payload->>'observed_xaf')::bigint,why,business_day,target) returning id into tid;
+ elsif p_action='b2_cash_count_review' then
+ if not reviewer or cash.responsible=p_actor then raise exception 'forbidden';end if;
+ select * into count_row from public.cz_b2_cash_counts where id=(p_payload->>'id')::uuid and cashbox_id=cash.id and state='pending';
+ if not found or count_row.actor=p_actor or count_row.expected_xaf<>balance then raise exception 'conflict';end if;
+ update public.cz_b2_cash_counts set state=case when observed_xaf=expected_xaf then 'matched' else 'difference' end,verified_by=p_actor,verified_at=now() where id=count_row.id returning id into tid;
+ if count_row.resolves_id is not null and count_row.observed_xaf=count_row.expected_xaf then update public.cz_b2_cash_counts set state='resolved' where id=count_row.resolves_id and state='difference';end if;
+ elsif p_action='b2_cash_period_request' then
+ if not manager or exists(select 1 from public.cz_b2_cash_periods x where x.cashbox_id=cash.id and x.state='pending') then raise exception 'forbidden';end if;
+ period_end=(p_payload->>'due')::date;kind=p_payload->>'period_kind';
+ if period_end is null or period_end>business_day or kind not in ('day','week','month') then raise exception 'forbidden';end if;
+ period_start=case kind when 'day' then period_end when 'week' then date_trunc('week',period_end::timestamp)::date when 'month' then date_trunc('month',period_end::timestamp)::date end;
+ select coalesce(sum(case when x.direction='in' then x.amount_xaf else -x.amount_xaf end),0) into balance from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='confirmed' and x.entry_date<=period_end;
+ if (kind='week' and period_end<>period_start+6) or (kind='month' and period_end<>(period_start+interval '1 month - 1 day')::date) then raise exception 'invalid period end';end if;
+ if exists(select 1 from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='pending') or exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=cash.id and x.state in ('pending','difference')) or not exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=cash.id and x.state='matched' and x.count_date=period_end and x.expected_xaf=balance) then raise exception 'closure incomplete';end if;
+ insert into public.cz_b2_cash_periods(cashbox_id,kind,from_date,through_date,requested_by) values(cash.id,kind,period_start,period_end,p_actor) returning id into tid;
+ else
+ select * into period_row from public.cz_b2_cash_periods where id=(p_payload->>'id')::uuid and cashbox_id=cash.id and state='pending';
+ if not found then raise exception 'forbidden';end if;
+ if p_action='b2_cash_period_cancel' then
+ if not (manager or reviewer) then raise exception 'forbidden';end if;
+ update public.cz_b2_cash_periods set state='cancelled' where id=period_row.id returning id into tid;
+ else
+ if not reviewer or p_actor=period_row.requested_by or p_actor=cash.responsible then raise exception 'forbidden';end if;
+ select coalesce(sum(case when x.direction='in' then x.amount_xaf else -x.amount_xaf end),0) into balance from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='confirmed' and x.entry_date<=period_row.through_date;
+ if exists(select 1 from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='pending') or exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=cash.id and x.state in ('pending','difference')) or not exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=cash.id and x.state='matched' and x.count_date=period_row.through_date and x.expected_xaf=balance) then raise exception 'closure incomplete';end if;
+ update public.cz_b2_cash_periods set state='closed',approved_by=p_actor,closed_at=now(),report=jsonb_build_object('in_xaf',(select coalesce(sum(x.amount_xaf),0) from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='confirmed' and x.direction='in' and x.entry_date between period_row.from_date and period_row.through_date),'out_xaf',(select coalesce(sum(x.amount_xaf),0) from public.cz_b2_cash_movements x where x.cashbox_id=cash.id and x.state='confirmed' and x.direction='out' and x.entry_date between period_row.from_date and period_row.through_date),'documented_balance_xaf',balance,'custody',false) where id=period_row.id returning id into tid;
+ end if;
+ end if;
+ elsif p_action='b2_cycle_close_cancel' then
+ if c.state<>'open' or c.closure_requested_by is null or not (manager or reviewer) or length(trim(coalesce(p_payload->>'reason',''))) not between 3 and 250 then raise exception 'forbidden';end if;
+ update public.cz_b2_cycles set closure_requested_by=null,closure_requested_at=null where id=cid;tid=cid;
+ elsif p_action in ('b2_cycle_close_request','b2_cycle_close') then
+ if c.state<>'open' or (p_action='b2_cycle_close_request' and (not manager or c.closure_requested_by is not null)) or (p_action='b2_cycle_close' and (not reviewer or manager or c.closure_requested_by is null or c.closure_requested_by=p_actor)) then raise exception 'forbidden';end if;
+ if exists(select 1 from public.cz_b2_obligations b where b.cycle_id=cid and b.amount_xaf<>coalesce((select sum(x.amount_xaf) from public.cz_b2_declarations x where x.obligation_id=b.id and x.state='confirmed'),0))
+ or exists(select 1 from public.cz_b2_declarations x join public.cz_b2_obligations b on b.id=x.obligation_id where b.cycle_id=cid and (x.state in ('declared','justified','contested') or (x.state='confirmed' and not exists(select 1 from public.cz_b2_reconciliation r where r.declaration_id=x.id and (r.state='matched' or exists(select 1 from public.cz_b2_discrepancy_events e where e.reconciliation_id=r.id and e.kind='resolved'))))))
+ or (select count(*) from public.cz_b2_turns where cycle_id=cid and state='remitted' and acknowledged_at is not null)<>(select count(*) from public.cz_b2_obligations b where b.cycle_id=cid and b.kind in ('ordinary','variable'))
+ or exists(select 1 from public.cz_b2_cases where cycle_id=cid and state<>'closed') or exists(select 1 from public.cz_b2_turn_swaps where cycle_id=cid and state='pending') or exists(select 1 from public.cz_b2_cashboxes b where b.cycle_id=cid and (exists(select 1 from public.cz_b2_cash_movements x where x.cashbox_id=b.id and x.state='pending') or exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=b.id and x.state in ('pending','difference')) or exists(select 1 from public.cz_b2_cash_periods x where x.cashbox_id=b.id and x.state='pending'))) then raise exception 'closure incomplete';end if;
+ if p_action='b2_cycle_close_request' then update public.cz_b2_cycles set closure_requested_by=p_actor,closure_requested_at=now() where id=cid;
+ else
+ insert into public.cz_b2_closure_reports(cycle_id,requested_by,approved_by,rules_version,report) values(cid,c.closure_requested_by,p_actor,c.rules_version,jsonb_build_object('expected_xaf',(select coalesce(sum(b.amount_xaf),0) from public.cz_b2_obligations b where b.cycle_id=cid),'declared_xaf',(select coalesce(sum(y.amount_xaf),0) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where b.cycle_id=cid and y.state in ('declared','justified','confirmed','contested')),'confirmed_xaf',(select coalesce(sum(y.amount_xaf),0) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where b.cycle_id=cid and y.state='confirmed'),'reconciled_xaf',(select coalesce(sum(y.amount_xaf),0) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where b.cycle_id=cid and y.state='confirmed'),'turns_remitted',(select count(*) from public.cz_b2_turns where cycle_id=cid and state='remitted'),'unresolved_discrepancies',0,'custody',false,'closed_at',now()));
+ update public.cz_b2_cycles set state='closed',closed_at=now() where id=cid;
+ end if;tid=cid;
+ else raise exception 'forbidden';end if;
+ end if;
+ if tid is null then raise exception 'forbidden';end if;
+ outj=jsonb_build_object('id',tid,'state','acknowledged');
+ insert into public.cz_b1_audit(actor,action,target,correlation) values(p_actor,p_action,tid,p_request);
+ insert into public.cz_b1_receipts values(p_actor,p_request,p_action,p_payload,outj);
+ return outj;
+end $body$;
+revoke all on function public.cz_b2_action(uuid,uuid,text,jsonb,uuid) from public,anon,authenticated;
+grant execute on function public.cz_b2_action(uuid,uuid,text,jsonb,uuid) to service_role;
+create function public.cz_b2_evidence_access(p_actor uuid,p_session uuid,p_group uuid,p_id uuid,p_mode text,p_request uuid,p_key text default null,p_mime text default null,p_bytes int default null,p_sha text default null) returns jsonb
+language plpgsql security invoker set search_path=pg_catalog,public as $proof$
+declare g public.cz_b1_groups%rowtype; d public.cz_b2_declarations%rowtype; e public.cz_b2_evidence%rowtype; can_review boolean; tid uuid;
+begin
+ if p_request is null or not public.cz_b1_session_valid(p_actor,p_session) or not exists(select 1 from public.cz_b1_profiles where id=p_actor and verified and phone_verified) then raise exception 'forbidden';end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_actor::text,0));
+ select * into g from public.cz_b1_groups where id=p_group and state='active' for update;
+ if not found or not exists(select 1 from public.cz_b1_memberships where group_id=g.id and member_id=p_actor and active) then raise exception 'forbidden';end if;
+ can_review=(g.creator=p_actor and exists(select 1 from public.cz_b1_profiles where id=p_actor and organizer)) or exists(select 1 from public.cz_b1_mandates where group_id=g.id and member_id=p_actor and role='controller' and state='accepted' and (expires_at is null or expires_at>now()));
+ if p_mode='read' then
+ select ee.* into e from public.cz_b2_evidence ee join public.cz_b2_declarations dd on dd.id=ee.declaration_id join public.cz_b2_obligations b on b.id=dd.obligation_id join public.cz_b2_cycles z on z.id=b.cycle_id where ee.id=p_id and z.group_id=g.id and (b.member_id=p_actor or can_review);
+ if not found then raise exception 'forbidden';end if;
+ insert into public.cz_b1_audit(actor,action,target,correlation) values(p_actor,'b2_evidence_read',e.id,p_request);
+ return jsonb_build_object('key',e.object_key,'mime',e.mime,'bytes',e.bytes,'sha256',e.sha256);
+ end if;
+ if p_mode not in ('prepare','attach') then raise exception 'forbidden';end if;
+ select dd.* into d from public.cz_b2_declarations dd join public.cz_b2_obligations b on b.id=dd.obligation_id join public.cz_b2_cycles z on z.id=b.cycle_id where dd.id=p_id and z.group_id=g.id and z.state='open' and z.closure_requested_by is null and b.member_id=p_actor for update of dd;
+ if not found then raise exception 'forbidden';end if;
+ select * into e from public.cz_b2_evidence where owner=p_actor and request_id=p_request;
+ if found then
+ if e.declaration_id<>p_id or (e.mime,e.bytes,e.sha256) is distinct from (p_mime,p_bytes,p_sha) then raise exception 'conflict';end if;
+ return jsonb_build_object('state','acknowledged','id',e.id,'key',e.object_key);
+ end if;
+ if d.state not in ('declared','justified') or p_mime is null or p_mime not in ('image/jpeg','image/png','application/pdf') or p_bytes is null or p_bytes not between 1 and 5242880 or p_sha is null or p_sha !~ '^[0-9a-f]{64}$' then raise exception 'forbidden';end if;
+ if (select count(*) from public.cz_b2_evidence where declaration_id=p_id)>=5 then raise exception 'limit';end if;
+ if p_mode='prepare' then return jsonb_build_object('state','allowed');end if;
+ if p_key is null or p_key !~ ('^'||g.id::text||'/'||p_id::text||'/[0-9a-f-]{36}$') then raise exception 'forbidden';end if;
+ insert into public.cz_b2_evidence(declaration_id,owner,object_key,mime,bytes,sha256,request_id) values(p_id,p_actor,p_key,p_mime,p_bytes,p_sha,p_request) returning id into tid;
+ insert into public.cz_b1_audit(actor,action,target,correlation) values(p_actor,'b2_evidence_attach',tid,p_request);
+ return jsonb_build_object('state','acknowledged','id',tid,'key',p_key);
+end $proof$;
+revoke all on function public.cz_b2_evidence_access(uuid,uuid,uuid,uuid,text,uuid,text,text,int,text) from public,anon,authenticated;
+grant execute on function public.cz_b2_evidence_access(uuid,uuid,uuid,uuid,text,uuid,text,text,int,text) to service_role;
+commit;
+) or (c.mode='conditional' and why is distinct from 'COTIZ:B2:condition=no_overdue') then raise exception 'rule not approved';end if;
+ if not exists(select 1 from public.cz_b2_parts where cycle_id=cid) or (select count(*) from public.cz_b2_turns where cycle_id=cid)<>(select coalesce(sum(parts),0) from public.cz_b2_parts where cycle_id=cid) or exists(select 1 from public.cz_b2_parts x where x.cycle_id=cid and not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=x.member_id and m.active and pp.verified and pp.phone_verified)) then raise exception 'plan incomplete';end if;
+ if c.mode='conditional' and exists(select 1 from public.cz_b2_parts cp join public.cz_b2_obligations b on b.member_id=cp.member_id join public.cz_b2_cycles z on z.id=b.cycle_id where cp.cycle_id=cid and z.group_id=gid and z.id<>cid and b.due<business_day and b.amount_xaf>coalesce((select sum(y.amount_xaf) from public.cz_b2_declarations y where y.obligation_id=b.id and y.state='confirmed'),0)) then raise exception 'ineligible parts';end if;
+ outj=(select coalesce(jsonb_agg(m.member_id::text order by m.member_id),'[]'::jsonb) from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.active and pp.verified and pp.phone_verified);if c.mode='vote' and jsonb_array_length(outj)<2 then raise exception 'electorate incomplete';end if;
+ update public.cz_b2_cycles set decision_policy=why,decision_electorate=case when c.mode='vote' then outj else '[]'::jsonb end,decision_published_at=now() where id=cid;tid=cid;
+ elsif p_action='b2_decision_vote' then
+ if c.state<>'draft' or c.mode<>'vote' or c.rules_version<>g.version or c.decision_published_at is null or c.decision_finalized_at is not null or not (c.decision_electorate ? p_actor::text) or c.decision_ballots ? p_actor::text or coalesce(p_payload->>'state','') not in ('yes','no','abstain') then raise exception 'forbidden';end if;
+ update public.cz_b2_cycles set decision_ballots=c.decision_ballots||jsonb_build_object(p_actor::text,p_payload->>'state') where id=cid;tid=cid;
+ elsif p_action='b2_decision_finalize' then
+ if not reviewer or manager or c.state<>'draft' or c.rules_version<>g.version or c.decision_published_at is null or c.decision_finalized_at is not null or c.decision_policy is distinct from g.dossier->>'meeting_vote_rules' then raise exception 'forbidden';end if;
+ if c.mode='vote' then
+ if c.decision_electorate is distinct from (select coalesce(jsonb_agg(m.member_id::text order by m.member_id),'[]'::jsonb) from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.active and pp.verified and pp.phone_verified) then raise exception 'electorate changed';end if;
+ pos=jsonb_array_length(c.decision_electorate);select count(*),count(*) filter(where value='yes'),count(*) filter(where value='no') into part,amount,obs from jsonb_each_text(c.decision_ballots);
+ if part*100<pos*(substring(c.decision_policy from 'quorum=([0-9]+)'))::int then raise exception 'quorum not reached';end if;
+ outj=jsonb_build_object('approved',amount+obs>0 and amount>obs and amount*100>=(amount+obs)*(substring(c.decision_policy from 'majority=([0-9]+)'))::int,'electorate',pos,'participation',part,'yes',amount,'no',obs,'abstain',part-amount-obs);
+ elsif c.mode='conditional' then
+ if exists(select 1 from public.cz_b2_parts cp join public.cz_b2_obligations b on b.member_id=cp.member_id join public.cz_b2_cycles z on z.id=b.cycle_id where cp.cycle_id=cid and z.group_id=gid and z.id<>cid and b.due<business_day and b.amount_xaf>coalesce((select sum(y.amount_xaf) from public.cz_b2_declarations y where y.obligation_id=b.id and y.state='confirmed'),0)) then raise exception 'ineligible parts';end if;
+ outj=jsonb_build_object('approved',true,'criterion','no_overdue','checked_on',business_day);
+ else raise exception 'forbidden';end if;
+ update public.cz_b2_cycles set decision_finalized_at=now(),decision_result=outj where id=cid;tid=cid;
  elsif p_action='b2_turn_plan_approve' then
- if not reviewer or manager or c.state<>'draft' or c.plan_approved_by is not null or c.mode not in ('fixed','negotiated') or c.rules_version<>g.version then raise exception 'forbidden';end if;
+ if not reviewer or manager or c.state<>'draft' or c.plan_approved_by is not null or c.mode not in ('fixed','negotiated','vote','conditional') or c.rules_version<>g.version or (c.mode in ('vote','conditional') and (c.decision_finalized_at is null or c.decision_result->>'approved' is distinct from 'true')) then raise exception 'forbidden';end if;
  if not exists(select 1 from public.cz_b2_parts where cycle_id=cid) or (select count(*) from public.cz_b2_turns where cycle_id=cid)<>(select coalesce(sum(parts),0) from public.cz_b2_parts where cycle_id=cid) then raise exception 'plan incomplete';end if;
  if exists(select 1 from public.cz_b2_parts x where x.cycle_id=cid and not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=x.member_id and m.active and pp.verified and pp.phone_verified)) then raise exception 'forbidden';end if;
  update public.cz_b2_cycles set plan_approved_by=p_actor,plan_approved_at=now(),plan_mandate_id=(select m.id from public.cz_b1_mandates m where m.group_id=gid and m.member_id=p_actor and m.role='controller' and m.state='accepted' and (m.expires_at is null or m.expires_at>now()) order by m.id limit 1) where id=cid;tid=cid;

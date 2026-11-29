@@ -458,3 +458,25 @@
  const replacement=await ok('b2_declare',{...c,obligation_id:a.obligation_id,amount_xaf:100,method:'bank',reference:'FIXTURE-EXPIRY-NEW'},b2member);assert(replacement.id);assert.equal((await db.query("select count(*)::int n from public.cz_b2_ledger where source_id=$1",[a.id])).rows[0].n,0);
  assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
  });
+
+ async function collectiveFixture(mode,rule){
+ const group=(await ok('group_draft',{...dossier,name:'Fixture '+mode,capacity_max:3,capacity_target:3,beneficiary_method:mode,meeting_vote_rules:rule},uiToken)).id,g={group_id:group};
+ await ok('group_submit',g,uiToken);for(const state of ['completeness','analysis','approved'])await ok('group_review',{...g,state,reason:'fixture'},adminToken);await ok('group_activate',g,uiToken);
+ for(const [id,token] of [[b2memberId,b2member],[b2controllerId,b2controller]]){const i=await ok('invite',{...g,target:id},uiToken);await ok('invite_accept',{id:i.id,version:1,accept_rules:true},token)}
+ const m=await ok('mandate_offer',{...g,target:b2controllerId,role:'controller'},uiToken);await ok('mandate_accept',{id:m.id,accept:true},b2controller);return g;
+ }
+ async function planFixture(g,mode){const id=(await ok('b2_cycle_create',{...g,label:'Fixture '+mode,mode,amount_xaf:100,due:'2027-04-01'},uiToken)).id,c={...g,cycle_id:id};await ok('b2_parts_set',{...c,member_id:b2memberId,parts:1},uiToken);await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:1,position:1},uiToken);return c}
+ await check('B2_34_COLLECTIVE_VOTE_FROZEN_PLAN_AND_QUORUM',async()=>{
+ const g=await collectiveFixture('vote','COTIZ:B2:quorum=100;majority=67'),c=await planFixture(g,'vote');
+ assert.notEqual((await gateway('b2_turn_plan_approve',c,b2controller)).status,200);await ok('b2_decision_publish',c,uiToken);
+ assert.notEqual((await gateway('b2_parts_set',{...c,member_id:b2memberId,parts:2},uiToken)).status,200);assert.notEqual((await gateway('b2_decision_finalize',c,b2controller)).status,200);
+ for(const token of [uiToken,b2member,b2controller])await ok('b2_decision_vote',{...c,state:'yes'},token);
+ assert.notEqual((await gateway('b2_decision_vote',{...c,state:'no'},b2member)).status,200);assert.notEqual((await gateway('b2_decision_finalize',c,uiToken)).status,200);
+ await ok('b2_decision_finalize',c,b2controller);const row=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===c.cycle_id);assert.equal(row.decision_result.approved,true);assert.equal(row.decision_result.yes,3);assert.equal(row.own_vote,'yes');assert.equal(row.decision_ballots,undefined);
+ await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ });
+ await check('B2_35_CONDITIONAL_PUBLISHED_RULE',async()=>{
+ const g=await collectiveFixture('conditional','COTIZ:B2:condition=no_overdue'),c=await planFixture(g,'conditional');
+ assert.notEqual((await gateway('b2_cycle_open',c,uiToken)).status,200);await ok('b2_decision_publish',c,uiToken);await ok('b2_decision_finalize',c,b2controller);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const row=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===c.cycle_id);assert.equal(row.state,'open');assert.equal(row.decision_result.criterion,'no_overdue');
+ });
