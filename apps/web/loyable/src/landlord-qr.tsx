@@ -2,8 +2,7 @@ import React,{useEffect,useState} from "react";
 import QRCode from "qrcode";
 import {request} from "./session.mjs";
 const base="https://loyable.naxa.cm/locataire",valid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
-const candidate=new URLSearchParams(window.location.search).get("b")??"";
-export const initialLandlordCode=window.location.pathname==="/locataire"&&valid.test(candidate)?candidate:"";
+export function initialLandlordCode(){const candidate=new URLSearchParams(window.location.search).get("b")??"";return window.location.pathname==="/locataire"&&valid.test(candidate)?candidate:""}
 const copy={fr:["QR de mon écosystème locataire","Générer mon QR bailleur","Télécharger le QR (PNG)","Copier le lien","Renouveler le QR","Désactiver le QR","Confirmer cette action ? Les anciennes affiches ne seront plus utilisables.","Annuler","QR non généré ou désactivé","Impossible de traiter la demande.","À afficher dans vos locaux. Le locataire se connecte avec son compte personnel."],en:["My tenant ecosystem QR","Generate my landlord QR","Download QR (PNG)","Copy link","Replace QR","Deactivate QR","Confirm? Previous posters will no longer work.","Cancel","QR not generated or disabled","Unable to complete request.","Display in your premises. Tenants sign in with their personal accounts."],"ff-CM":["QR jooɗiiɓe am","Sos QR am","Aawto QR (PNG)","Nattin jokkol","Waylu QR","Ittu QR","Tabbitin? QR ɓooyɗo huuwataa.","Haaytu","QR sosaa walla ittinaama","Gollal ngal timmaaki","Hollu ɗum e nokkuure maa. Jooɗiiɗo naata e konte mum."]};
 export function LandlordQrPanel({locale}:{locale:keyof typeof copy}){
  const t=copy[locale],[code,setCode]=useState<string|null>(null),[qr,setQr]=useState(""),[busy,setBusy]=useState(true),[error,setError]=useState(false),[confirm,setConfirm]=useState("");
