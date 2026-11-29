@@ -1,4 +1,5 @@
 # Index documentaire
+- [COTIZ — audit de capitalisation inter-applications (29 novembre 2026)](audits/COTIZ_AUDIT_CAPITALISATION_FAMILLE_2026-11-29.md)
 - [Cahier des charges COTIZ 360° V2.1](cahiers-des-charges/COTIZ_360_V2_1.md)
 - [Audit contradictoire COTIZ 360° V2.1](audits/COTIZ_AUDIT_CONTRADICTIONS_V2_1.md)
 - [Cahier des charges NAXA SECURITY 360° V1.1](naxa-security/NAXA_SECURITY_CAHIER_DES_CHARGES_V1.1.md)
