@@ -113,6 +113,46 @@ begin
  if jsonb_array_length(r->'documents')<>4 or not exists(select 1 from jsonb_array_elements(r->'documents') x where x->>'lookup_id'=dep_lookup::text and x->>'kind'='deposit') then raise exception 'owner archive list %',r;end if;
  if public.ly_property_receipt_list(tenant,personal,td,0) is distinct from r or public.ly_property_receipt_list(tenant,personal,dev,0) is not null or public.ly_property_receipt_list(a,personal,dev,0) is not null then raise exception 'archive list scope';end if;
  if jsonb_array_length(public.ly_property_receipt_list(a,o,dev,50)->'documents')<>0 or has_function_privilege('authenticated','public.ly_property_receipt_list(uuid,uuid,uuid,integer)','EXECUTE') then raise exception 'archive list paging/acl';end if;
+
+ -- Advanced N4 slices: run after legacy archive counts and revocation checks.
+ update public.ly_bill_subscription set valid_until=now()+interval '1 day' where org_id=o;
+ update public.ly_auth_tenant_memberships set state='active' where id=mem;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'mime','application/pdf','byte_count',20,'sha256',repeat('a',64));
+ r:=public.ly_property_bulk(a,o,dev,'contract_register',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'contract_register',inp) is distinct from r then raise exception 'contract register/replay';end if;
+ if public.ly_property_bulk(tenant,personal,td,'contract_get',jsonb_build_object('contract_id',inp->>'event_id'))#>>'{data,id}' is distinct from inp->>'event_id' or public.ly_property_bulk(tenant,personal,dev,'contract_get',jsonb_build_object('contract_id',inp->>'event_id')) is not null then raise exception 'contract access';end if;
+ if public.ly_property_bulk(a,o,dev,'contract_revoke',jsonb_build_object('event_id',gen_random_uuid(),'contract_id',inp->>'event_id'))->>'ok' is distinct from 'true' or public.ly_property_bulk(tenant,personal,td,'contract_get',jsonb_build_object('contract_id',inp->>'event_id')) is not null then raise exception 'contract revoke';end if;
+ select id into due from public.ly_property_due where lease_id=lease and kind='opening_arrears';
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'amount',10000,'channel','cash','reference','DECL-N4');
+ r:=public.ly_property_bulk(tenant,personal,td,'declare_rent',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_bulk(tenant,personal,td,'declare_rent',inp) is distinct from r or exists(select 1 from public.ly_property_payment where reference='DECL-N4') then raise exception 'declaration pending/replay';end if;
+ if public.ly_property_bulk(a,o,dev,'decide_declaration',jsonb_build_object('event_id',gen_random_uuid(),'declaration_id',inp->>'event_id','decision','confirmed','note','Reviewed fixture receipt')) is not null then raise exception 'declaration implicit confirmation';end if;
+ if public.ly_property_bulk(a,o,dev,'decide_declaration',jsonb_build_object('event_id',gen_random_uuid(),'declaration_id',inp->>'event_id','decision','confirmed','confirmed',true,'note','Reviewed fixture receipt'))->>'ok' is distinct from 'true' or (select count(*) from public.ly_property_payment where reference='DECL-N4')<>1 then raise exception 'declaration confirmation';end if;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'level',1);r:=public.ly_property_bulk(a,o,dev,'draft_reminder',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'draft_reminder',inp) is distinct from r then raise exception 'reminder draft';end if;
+ if public.ly_property_bulk(a,o,dev,'draft_reminder',inp||jsonb_build_object('event_id',gen_random_uuid(),'level',2)) is not null then raise exception 'reminder escalation before approval';end if;
+ if public.ly_property_bulk(a,o,dev,'decide_reminder',jsonb_build_object('event_id',gen_random_uuid(),'reminder_id',inp->>'event_id','decision','approved'))->>'ok' is distinct from 'true' then raise exception 'reminder approve';end if;
+ if public.ly_property_bulk(a,o,dev,'draft_reminder',inp||jsonb_build_object('event_id',gen_random_uuid(),'level',2))->>'ok' is distinct from 'true' then raise exception 'reminder stage2';end if;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'amount',20000,'channel','cash','reference','BATCH-N4','confirmed',true,'allocations',jsonb_build_array(jsonb_build_object('due_id',due,'amount',10000),jsonb_build_object('due_id',(select id from public.ly_property_due where lease_id=lease and due_on='2027-01-31'),'amount',10000)));
+ r:=public.ly_property_bulk(a,o,dev,'confirm_batch',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'confirm_batch',inp) is distinct from r or (select sum(amount) from public.ly_property_payment where org_id=o and reference like 'ALLOC-%')<>20000 then raise exception 'batch/replay %',r;end if;
+ if public.ly_property_workspace(a,o,dev,'confirm_payment',jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'amount',1,'channel','cash','reference','BATCH-N4'))->>'error' is distinct from 'duplicate_reference' then raise exception 'batch duplicate direct';end if;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'unit_id',unit,'kind','expense','description','Repair fixture','occurred_on','2026-12-01','amount',20000,'reference','REBILL-EXP');
+ -- Existing expense dates precede the fixture lease. Create a distinct prior lease-independent test only if the date is not future.
+ if (now() at time zone 'Africa/Douala')::date>='2026-12-01'::date then
+  if public.ly_property_workspace(a,o,dev,'record_charge',inp)->>'ok' is distinct from 'true' then raise exception 'rebill expense';end if;
+  inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'expense_id',inp->>'event_id','amount',10000,'note','Authorized fixture charge','authorized',true);
+  if public.ly_property_bulk(a,o,dev,'record_rebill',inp)->>'ok' is distinct from 'true' then raise exception 'rebill';end if;
+ else
+  -- Move only the synthetic lease start, after legacy receipt checks, to make existing expense eligible.
+  update public.ly_property_lease set starts_on='2026-11-01' where id=lease;
+  inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'expense_id',(select id from public.ly_property_charge where org_id=o and reference='EXPENSE-1'),'amount',10000,'note','Authorized fixture charge','authorized',true);
+  if public.ly_property_bulk(a,o,dev,'record_rebill',inp)->>'ok' is distinct from 'true' then raise exception 'rebill';end if;
+ end if;
+ if public.ly_property_bulk(a,o,dev,'record_rebill',inp||jsonb_build_object('event_id',gen_random_uuid(),'amount',30000)) is not null then raise exception 'rebill overcharge';end if;
+ r:=public.ly_property_bulk(a,o,dev,'accounting_journal',jsonb_build_object('month','2026-11','site_id',s));
+ if not exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'category'='deposit_received' and x->>'deposit_delta'='100000') or exists(select 1 from jsonb_array_elements(r#>'{data,rows}') x where x->>'reference'='QUOTE-1') or public.ly_property_bulk(tenant,personal,td,'accounting_journal','{"month":"2026-11"}') is not null then raise exception 'journal separation';end if;
+ if has_function_privilege('authenticated','public.ly_property_bulk(uuid,uuid,uuid,text,jsonb)','EXECUTE') or has_table_privilege('authenticated','public.ly_property_contract','SELECT') then raise exception 'advanced ACL';end if;
 end$ly$;
 rollback;
 select 'LOYABLE_N4_PROPERTY_LEDGER_PASS' as proof;

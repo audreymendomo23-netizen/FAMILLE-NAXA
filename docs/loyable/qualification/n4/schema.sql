@@ -145,6 +145,7 @@ begin
   if amt is null or amt<=0 or channel is null or channel not in ('cash','mtn_momo','orange_money') or ref is null or length(ref) not between 1 and 120 then return null;end if;
   select coalesce(sum(amount),0) into total from public.ly_property_payment where due_id=d.id and org_id=p_org;
   if amt>d.amount-total then return jsonb_build_object('ok',false,'error','overpayment');end if;
+  if exists(select 1 from public.ly_property_batch b where b.org_id=p_org and b.channel=p_input->>'channel' and b.reference=ref) then return jsonb_build_object('ok',false,'error','duplicate_reference');end if;
   due_balance:=d.amount-total;
   select * into l from public.ly_property_lease where id=d.lease_id and org_id=p_org;
   select coalesce(sum(z.amount-coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=z.id and p.org_id=z.org_id),0)),0) into previous_balance from public.ly_property_due z where z.lease_id=l.id and z.org_id=p_org and z.due_on<d.due_on;
@@ -186,4 +187,135 @@ create function public.ly_property_receipt_list(p_actor uuid,p_org uuid,p_device
 $ly$;
 revoke all on function public.ly_property_receipt_list(uuid,uuid,uuid,integer) from public,anon,authenticated;
 grant execute on function public.ly_property_receipt_list(uuid,uuid,uuid,integer) to service_role;
+
+-- N4 advanced slices: independent private metadata, declarative receipts, allocations, reminder journal, expense claims and cash export.
+create table public.ly_property_contract(id uuid primary key,org_id uuid not null,lease_id uuid not null,uploaded_by uuid not null references public.ly_auth_accounts(id),mime text not null check(mime in ('application/pdf','image/jpeg','image/png')),byte_count integer not null check(byte_count between 1 and 2097152),sha256 text not null check(length(sha256)=64),created_at timestamptz not null default now(),foreign key(lease_id,org_id) references public.ly_property_lease(id,org_id));
+create table public.ly_property_contract_revocation(contract_id uuid primary key references public.ly_property_contract(id),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now());
+create table public.ly_property_declaration(id uuid primary key,org_id uuid not null,due_id uuid not null,tenant_id uuid not null references public.ly_auth_accounts(id),amount bigint not null check(amount between 1 and 1000000000),channel text not null check(channel in ('cash','mtn_momo','orange_money')),reference text not null check(length(trim(reference)) between 1 and 120),created_at timestamptz not null default now(),foreign key(due_id,org_id) references public.ly_property_due(id,org_id),unique(org_id,channel,reference));
+create table public.ly_property_declaration_decision(declaration_id uuid primary key references public.ly_property_declaration(id),actor uuid not null references public.ly_auth_accounts(id),decision text not null check(decision in ('confirmed','rejected')),payment_id uuid references public.ly_property_payment(id),note text not null check(length(trim(note)) between 10 and 500),created_at timestamptz not null default now(),check((decision='confirmed')=(payment_id is not null)));
+create table public.ly_property_batch(id uuid primary key,org_id uuid not null,lease_id uuid not null,amount bigint not null check(amount between 1 and 1000000000),channel text not null check(channel in ('cash','mtn_momo','orange_money')),reference text not null check(length(trim(reference)) between 1 and 120),allocations jsonb not null,actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),foreign key(lease_id,org_id) references public.ly_property_lease(id,org_id),unique(org_id,channel,reference));
+create table public.ly_property_reminder(id uuid primary key,org_id uuid not null,due_id uuid not null,level integer not null check(level between 1 and 3),balance bigint not null check(balance>0),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),foreign key(due_id,org_id) references public.ly_property_due(id,org_id),unique(due_id,level));
+create table public.ly_property_reminder_decision(reminder_id uuid primary key references public.ly_property_reminder(id),actor uuid not null references public.ly_auth_accounts(id),decision text not null check(decision in ('approved','dismissed')),created_at timestamptz not null default now());
+create table public.ly_property_rebill(id uuid primary key,org_id uuid not null,expense_id uuid not null unique references public.ly_property_charge(id),lease_id uuid not null,amount bigint not null check(amount between 1 and 1000000000),note text not null check(length(trim(note)) between 10 and 500),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now(),foreign key(lease_id,org_id) references public.ly_property_lease(id,org_id));
+create table public.ly_property_bulk_event(actor uuid not null,org_id uuid not null,device uuid not null,event_id uuid not null,operation text not null,input jsonb not null,result jsonb not null,primary key(actor,org_id,device,event_id));
+do $bulk$declare t text;begin foreach t in array array['ly_property_contract','ly_property_contract_revocation','ly_property_declaration','ly_property_declaration_decision','ly_property_batch','ly_property_reminder','ly_property_reminder_decision','ly_property_rebill','ly_property_bulk_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$bulk$;
+create function public.ly_property_bulk(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $bulk$
+declare is_owner boolean;is_tenant boolean;eid uuid;old public.ly_property_bulk_event%rowtype;l public.ly_property_lease%rowtype;d public.ly_property_due%rowtype;ct public.ly_property_contract%rowtype;decl public.ly_property_declaration%rowtype;rem public.ly_property_reminder%rowtype;ex public.ly_property_charge%rowtype;target_org uuid;amt bigint;bal bigint;total bigint:=0;ch text;ref text;note text;choice text;lev integer;part jsonb;alloc jsonb:='[]';pid uuid;ids uuid[]:='{}';res jsonb;result jsonb;month text;site uuid;
+begin
+ if jsonb_typeof(p_input) is distinct from 'object' or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) then return null;end if;
+ is_owner:=public.ly_bill_owner(p_actor,p_org) and public.ly_bill_active(p_org);
+ is_tenant:=exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id and o.active join public.ly_auth_personal_tenants pt on pt.account_id=a.id and pt.personal_org_id=a.org_id where a.id=p_actor and a.org_id=p_org and a.role_code='tenant' and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1']);
+ if not is_owner and not is_tenant then return null;end if;
+ if p_operation='bulk_list' then
+  return jsonb_build_object('ok',true,'data',jsonb_build_object(
+  'leases',coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'unit',u.label,'starts_on',x.starts_on,'ends_on',x.ends_on,'monthly_rent',x.monthly_rent) order by x.starts_on,x.id) from public.ly_property_lease x join public.ly_property_unit u on u.id=x.unit_id join public.ly_auth_tenant_memberships m on m.id=x.membership_id where (is_owner and x.org_id=p_org) or (is_tenant and m.tenant_id=p_actor and m.state='active' and public.ly_bill_active(x.org_id))),'[]'::jsonb),
+  'dues',coalesce((select jsonb_agg(jsonb_build_object('id',z.id,'lease_id',z.lease_id,'due_on',z.due_on,'balance',z.amount-coalesce((select sum(pp.amount) from public.ly_property_payment pp where pp.due_id=z.id),0)) order by z.due_on,z.id) from public.ly_property_due z join public.ly_property_lease x on x.id=z.lease_id join public.ly_auth_tenant_memberships m on m.id=x.membership_id where (is_owner and z.org_id=p_org) or (is_tenant and m.tenant_id=p_actor and m.state='active' and public.ly_bill_active(z.org_id))),'[]'::jsonb),
+  'contracts',coalesce((select jsonb_agg(jsonb_build_object('id',c.id,'lease_id',c.lease_id,'mime',c.mime,'byte_count',c.byte_count,'created_at',c.created_at,'revoked',v.contract_id is not null) order by c.created_at,c.id) from public.ly_property_contract c join public.ly_property_lease x on x.id=c.lease_id join public.ly_auth_tenant_memberships m on m.id=x.membership_id left join public.ly_property_contract_revocation v on v.contract_id=c.id where (is_owner and c.org_id=p_org) or (is_tenant and m.tenant_id=p_actor and m.state='active' and public.ly_bill_active(c.org_id) and v.contract_id is null)),'[]'::jsonb),
+  'declarations',coalesce((select jsonb_agg(jsonb_build_object('id',q.id,'due_id',q.due_id,'amount',q.amount,'channel',q.channel,'reference',q.reference,'state',coalesce(v.decision,'pending')) order by q.created_at,q.id) from public.ly_property_declaration q left join public.ly_property_declaration_decision v on v.declaration_id=q.id where (is_owner and q.org_id=p_org) or (is_tenant and q.tenant_id=p_actor)),'[]'::jsonb),
+  'expenses',case when is_owner then coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'reference',x.reference,'amount',x.amount,'description',x.description) order by x.occurred_on,x.id) from public.ly_property_charge x where x.org_id=p_org and x.kind='expense'),'[]'::jsonb) else '[]'::jsonb end,
+  'reminders',case when is_owner then coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'due_id',x.due_id,'level',x.level,'balance',x.balance,'state',coalesce(v.decision,'draft')) order by x.created_at,x.id) from public.ly_property_reminder x left join public.ly_property_reminder_decision v on v.reminder_id=x.id where x.org_id=p_org),'[]'::jsonb) else '[]'::jsonb end,
+  'rebills',case when is_owner then coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'expense_id',x.expense_id,'lease_id',x.lease_id,'amount',x.amount,'note',x.note) order by x.created_at,x.id) from public.ly_property_rebill x where x.org_id=p_org),'[]'::jsonb) else '[]'::jsonb end,
+  'batches',case when is_owner then coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'lease_id',x.lease_id,'amount',x.amount,'reference',x.reference,'allocations',x.allocations) order by x.created_at,x.id) from public.ly_property_batch x where x.org_id=p_org),'[]'::jsonb) else '[]'::jsonb end));
+ end if;
+ if p_operation='accounting_journal' and is_owner then
+  month:=p_input->>'month';site:=nullif(p_input->>'site_id','')::uuid;
+  if month is null or month !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or (site is not null and not exists(select 1 from public.ly_auth_sites where id=site and org_id=p_org)) then return null;end if;
+  return jsonb_build_object('ok',true,'data',jsonb_build_object('month',month,'rows',coalesce((select jsonb_agg(to_jsonb(j) order by j.day,j.source_id) from (
+   select p.id source_id,u.site_id,(p.confirmed_at at time zone 'Africa/Douala')::date day,'rent_collection' category,p.reference,p.amount cash_delta,0::bigint deposit_delta from public.ly_property_payment p join public.ly_property_due z on z.id=p.due_id join public.ly_property_lease x on x.id=z.lease_id join public.ly_property_unit u on u.id=x.unit_id where p.org_id=p_org
+   union all select x.id,u.site_id,x.occurred_on,'expense',x.reference,-x.amount,0::bigint from public.ly_property_charge x join public.ly_property_unit u on u.id=x.unit_id where x.org_id=p_org and x.kind='expense'
+   union all select x.id,u.site_id,x.occurred_on,'deposit_'||x.kind,x.reference,case x.kind when 'received' then x.amount when 'returned' then -x.amount else 0 end,case when x.kind='received' then x.amount else -x.amount end from public.ly_property_deposit x join public.ly_property_lease l2 on l2.id=x.lease_id join public.ly_property_unit u on u.id=l2.unit_id where x.org_id=p_org
+  )j where to_char(j.day,'YYYY-MM')=month and (site is null or j.site_id=site)),'[]'::jsonb)));
+ end if;
+ if p_operation in ('contract_get','contract_prepare') then
+  if p_operation='contract_prepare' and is_owner then
+   select * into l from public.ly_property_lease where id=(p_input->>'lease_id')::uuid and org_id=p_org;
+   if not found or (p_input->>'contract_id')::uuid is null then return null;end if;
+   return jsonb_build_object('ok',true,'data',jsonb_build_object('org_id',p_org,'lease_id',l.id,'uploaded_by',p_actor,'id',(p_input->>'contract_id')::uuid));
+  elsif p_operation='contract_get' then
+   select c.* into ct from public.ly_property_contract c join public.ly_property_lease x on x.id=c.lease_id join public.ly_auth_tenant_memberships m on m.id=x.membership_id where c.id=(p_input->>'contract_id')::uuid and not exists(select 1 from public.ly_property_contract_revocation v where v.contract_id=c.id) and ((is_owner and c.org_id=p_org) or (is_tenant and m.tenant_id=p_actor and m.state='active' and public.ly_bill_active(c.org_id)));
+   if not found then return null;end if;return jsonb_build_object('ok',true,'data',to_jsonb(ct));
+  end if;return null;
+ end if;
+ eid:=(p_input->>'event_id')::uuid;if eid is null then return null;end if;
+ target_org:=p_org;
+ if is_tenant then
+  if p_operation<>'declare_rent' then return null;end if;
+  select z.* into d from public.ly_property_due z join public.ly_property_lease x on x.id=z.lease_id join public.ly_auth_tenant_memberships m on m.id=x.membership_id where z.id=(p_input->>'due_id')::uuid and m.tenant_id=p_actor and m.state='active' and public.ly_bill_active(z.org_id);
+  if not found then return null;end if;target_org:=d.org_id;
+ end if;
+ perform pg_advisory_xact_lock(hashtextextended('loyable-property:'||target_org::text,0));
+ select * into old from public.ly_property_bulk_event where actor=p_actor and org_id=p_org and device=p_device and event_id=eid;
+ if found then if old.operation=p_operation and old.input=p_input then return old.result;else return jsonb_build_object('ok',false,'error','event_conflict');end if;end if;
+ if p_operation='declare_rent' and is_tenant then
+  amt:=(p_input->>'amount')::bigint;ch:=p_input->>'channel';ref:=trim(p_input->>'reference');
+  select d.amount-coalesce(sum(pp.amount),0) into bal from public.ly_property_payment pp where pp.due_id=d.id;
+  if amt is null or amt not between 1 and bal or ch is null or ch not in ('cash','mtn_momo','orange_money') or ref is null or length(ref) not between 1 and 120 then return null;end if;
+  if exists(select 1 from public.ly_property_payment pp where pp.org_id=target_org and pp.channel=ch and pp.reference=ref) or exists(select 1 from public.ly_property_batch b where b.org_id=target_org and b.channel=ch and b.reference=ref) then return jsonb_build_object('ok',false,'error','duplicate_reference');end if;
+  insert into public.ly_property_declaration values(eid,target_org,d.id,p_actor,amt,ch,ref);
+ elsif p_operation='decide_declaration' and is_owner then
+  select * into decl from public.ly_property_declaration where id=(p_input->>'declaration_id')::uuid and org_id=p_org;
+  choice:=p_input->>'decision';note:=trim(p_input->>'note');
+  if not found or choice is null or choice not in ('confirmed','rejected') or note is null or length(note) not between 10 and 500 or exists(select 1 from public.ly_property_declaration_decision where declaration_id=decl.id) then return null;end if;
+  if choice='confirmed' then
+   if p_input->>'confirmed' is distinct from 'true' then return null;end if;
+   pid:=gen_random_uuid();res:=public.ly_property_workspace(p_actor,p_org,p_device,'confirm_payment',jsonb_build_object('event_id',pid,'due_id',decl.due_id,'amount',decl.amount,'channel',decl.channel,'reference',decl.reference));
+   if res->>'ok' is distinct from 'true' then raise check_violation using message='declaration settlement refused';end if;
+  end if;
+  insert into public.ly_property_declaration_decision(declaration_id,actor,decision,payment_id,note) values(decl.id,p_actor,choice,pid,note);
+ elsif p_operation='confirm_batch' and is_owner then
+  select * into l from public.ly_property_lease where id=(p_input->>'lease_id')::uuid and org_id=p_org;
+  if not found or p_input->>'confirmed' is distinct from 'true' or jsonb_typeof(p_input->'allocations') is distinct from 'array' then return null;end if;
+  amt:=(p_input->>'amount')::bigint;ch:=p_input->>'channel';ref:=trim(p_input->>'reference');
+  if amt is null or amt not between 1 and 1000000000 or ch is null or ch not in ('cash','mtn_momo','orange_money') or ref is null or length(ref) not between 1 and 120 or jsonb_array_length(p_input->'allocations') not between 2 and 24 then return null;end if;
+  if exists(select 1 from public.ly_property_payment pp where pp.org_id=p_org and pp.channel=ch and pp.reference=ref) or exists(select 1 from public.ly_property_batch b where b.org_id=p_org and b.channel=ch and b.reference=ref) or exists(select 1 from public.ly_property_declaration q where q.org_id=p_org and q.channel=ch and q.reference=ref) then return jsonb_build_object('ok',false,'error','duplicate_reference');end if;
+  for part in select value from jsonb_array_elements(p_input->'allocations') loop
+   select * into d from public.ly_property_due where id=(part->>'due_id')::uuid and org_id=p_org and lease_id=l.id;
+   if not found or d.id=any(ids) or (part->>'amount')::bigint is null or (part->>'amount')::bigint not between 1 and 1000000000 then return null;end if;
+   ids:=array_append(ids,d.id);total:=total+(part->>'amount')::bigint;
+  end loop;
+  if total<>amt then return null;end if;
+  for part in select value from jsonb_array_elements(p_input->'allocations') loop
+   pid:=gen_random_uuid();res:=public.ly_property_workspace(p_actor,p_org,p_device,'confirm_payment',jsonb_build_object('event_id',pid,'due_id',part->>'due_id','amount',part->>'amount','channel',ch,'reference','ALLOC-'||replace(eid::text,'-','')||'-'||replace((part->>'due_id'),'-','')));
+   if res->>'ok' is distinct from 'true' then raise check_violation using message='batch allocation refused';end if;
+   alloc:=alloc||jsonb_build_array(part||jsonb_build_object('payment_id',pid));
+  end loop;
+  insert into public.ly_property_batch(id,org_id,lease_id,amount,channel,reference,allocations,actor) values(eid,p_org,l.id,amt,ch,ref,alloc,p_actor);
+ elsif p_operation='draft_reminder' and is_owner then
+  select * into d from public.ly_property_due where id=(p_input->>'due_id')::uuid and org_id=p_org;
+  if not found or d.due_on>=(now() at time zone 'Africa/Douala')::date then return null;end if;
+  lev:=(p_input->>'level')::integer;
+  select d.amount-coalesce(sum(pp.amount),0) into bal from public.ly_property_payment pp where pp.due_id=d.id;
+  if bal<=0 or lev is null or lev not between 1 and 3 or (lev>1 and not exists(select 1 from public.ly_property_reminder x join public.ly_property_reminder_decision v on v.reminder_id=x.id and v.decision='approved' where x.due_id=d.id and x.level=lev-1)) then return null;end if;
+  insert into public.ly_property_reminder(id,org_id,due_id,level,balance,actor) values(eid,p_org,d.id,lev,bal,p_actor);
+ elsif p_operation='decide_reminder' and is_owner then
+  select * into rem from public.ly_property_reminder where id=(p_input->>'reminder_id')::uuid and org_id=p_org;
+  if not found then return null;end if;choice:=p_input->>'decision';
+  select z.amount-coalesce((select sum(pp.amount) from public.ly_property_payment pp where pp.due_id=z.id),0) into bal from public.ly_property_due z where z.id=rem.due_id;
+  if choice is null or choice not in ('approved','dismissed') or (choice='approved' and (bal<=0 or bal<>rem.balance)) then return null;end if;
+  insert into public.ly_property_reminder_decision(reminder_id,actor,decision) values(rem.id,p_actor,choice);
+ elsif p_operation='record_rebill' and is_owner then
+  select * into ex from public.ly_property_charge where id=(p_input->>'expense_id')::uuid and org_id=p_org and kind='expense';
+  if not found then return null;end if;
+  select * into l from public.ly_property_lease where id=(p_input->>'lease_id')::uuid and org_id=p_org and unit_id=ex.unit_id and ex.occurred_on between starts_on and ends_on;
+  if not found then return null;end if;
+  amt:=(p_input->>'amount')::bigint;note:=trim(p_input->>'note');
+  if amt is null or amt not between 1 and ex.amount or note is null or length(note) not between 10 and 500 or p_input->>'authorized' is distinct from 'true' then return null;end if;
+  insert into public.ly_property_rebill(id,org_id,expense_id,lease_id,amount,note,actor) values(eid,p_org,ex.id,l.id,amt,note,p_actor);
+ elsif p_operation='contract_register' and is_owner then
+  select * into l from public.ly_property_lease where id=(p_input->>'lease_id')::uuid and org_id=p_org;
+  if not found then return null;end if;
+  insert into public.ly_property_contract(id,org_id,lease_id,uploaded_by,mime,byte_count,sha256) values(eid,p_org,l.id,p_actor,p_input->>'mime',(p_input->>'byte_count')::integer,p_input->>'sha256');
+ elsif p_operation='contract_revoke' and is_owner then
+  select * into ct from public.ly_property_contract where id=(p_input->>'contract_id')::uuid and org_id=p_org;
+  if not found then return null;end if;
+  insert into public.ly_property_contract_revocation(contract_id,actor) values(ct.id,p_actor);
+ else return null;end if;
+ result:=jsonb_build_object('ok',true,'data',jsonb_build_object('id',eid,'allocations',alloc));
+ insert into public.ly_property_bulk_event values(p_actor,p_org,p_device,eid,p_operation,p_input,result);
+ return result;
+exception when invalid_text_representation or datetime_field_overflow or invalid_datetime_format or numeric_value_out_of_range or not_null_violation or check_violation or unique_violation or foreign_key_violation then return jsonb_build_object('ok',false,'error','invalid_or_duplicate');
+end$bulk$;
+revoke all on function public.ly_property_bulk(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.ly_property_bulk(uuid,uuid,uuid,text,jsonb) to service_role;
+
 commit;
