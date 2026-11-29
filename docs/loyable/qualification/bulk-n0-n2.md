@@ -19,3 +19,5 @@ Chromium réel : presse-papier parrainage et bailleur, accusé de lecture H−72
 
 ## N3 simultané
 Le bulk déclenche aussi la qualification N3 isolée (rejeu des accusés de lecture H−72, collision, accès et révocation, refus des écritures directes). Le périmètre est CAP-07/39 ; notifications distantes et briefings complets restent N6 selon §33 du cahier.
+
+N3 Web : interaction réelle de lecture de rappel hors connexion, état local explicite, retour réseau, retry et accusé serveur. Le fixture Chromium active désormais les trois chambres effectivement payées avant le devis Orange ; le refus de renouvellement avec quantité divergente n'est pas supprimé.

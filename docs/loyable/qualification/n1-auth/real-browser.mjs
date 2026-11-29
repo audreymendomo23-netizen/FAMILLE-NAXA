@@ -78,7 +78,13 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   await billing.getByRole("img",{name:"QR de parrainage"}).waitFor();assert.match(await billing.getByRole("img",{name:"QR de parrainage"}).getAttribute("src"),/^data:image\/png;base64,/);
   await billing.getByRole("button",{name:"Copier le lien de parrainage"}).click();await billing.getByText("Lien copié",{exact:true}).waitFor();
   assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/^https:\/\/loyable\.naxa\.cm\/parrainage\?/);
-  await billing.getByRole("button",{name:"Marquer comme lu"}).first().click();await billing.getByText("Lu",{exact:true}).first().waitFor();
+  await context.setOffline(true);await billing.getByRole("button",{name:"Marquer comme lu"}).first().click();
+  await billing.getByText(/Enregistré sur cet appareil — transmission en attente/).waitFor();
+  assert.equal(await billing.getByText("Lu",{exact:true}).count(),0);
+  await context.setOffline(false);await billing.getByRole("button",{name:"Réessayer la transmission"}).click();
+  await billing.getByText("Lu",{exact:true}).first().waitFor();
+  assert.equal(await billing.getByText(/Enregistré sur cet appareil — transmission en attente/).count(),0);
+  console.log("LOYABLE_N3_OFFLINE_READ_PASS: persistent outbox, no false read, explicit retry, verified receipt");
   await billing.getByLabel("Mobile Money").selectOption("orange_money");
   const orangePromise=page.waitForResponse(r=>new URL(r.url()).pathname==="/session/billing_create_intent");
   await billing.getByRole("button",{name:"Préparer le renouvellement"}).click();const orange=await orangePromise;assert.equal(orange.status(),200);assert.equal((await orange.json()).intent.channel,"orange_money");

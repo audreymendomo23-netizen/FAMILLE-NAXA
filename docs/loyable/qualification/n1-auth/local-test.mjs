@@ -134,7 +134,7 @@ console.log("LOYABLE_REAL_LOCAL_AUTH_PASS: internal alias, foreign app, wrong pa
 
 if(process.env.LOYABLE_REAL_BROWSER==="1"){
  const {launchRealBrowserJourney}=await import("./real-browser.mjs");
- await launchRealBrowserJourney({handler:h,anonKey:anon,identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString()},key,"PATCH")}});
+ await launchRealBrowserJourney({handler:h,anonKey:anon,identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString(),paid_rooms:3},key,"PATCH")}});
 }
 
 // N2 authenticated matching of synthetic carrier messages, on a disposable stack.

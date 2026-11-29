@@ -1,5 +1,6 @@
 import React,{useState,useRef,useEffect} from "react";
 import {request} from "./session.mjs";
+import {queueRead,flushReads,pendingReads} from "./reminder-outbox.mjs";
 import QRCode from "qrcode";
 import {referralLink,readReferral} from "./referral-link.mjs";
 const copy={
@@ -7,12 +8,27 @@ const copy={
  en:["Subscription and referrals","View subscription","Managed rooms","Monthly amount","Expiry","Active","Expired or suspended","Renew","Monthly","Annual","Prepare renewal","Awaiting confirmation","No payment has been confirmed.","My referral code","Qualified referrals","Attach a code","Sponsor code","Unavailable","Try again","Period history","Rewards","Expiry reminders","Payment must be confirmed by the billing service."],
  "ff-CM":["Joɓdi e ballal","Hollu joɓdi am","Cuɓi toppitaaɗi","Joɓdi lewru","Ñalngu timmugol","Huuwata","Timmii walla dartii","Hesɗitin","Lewru","Hitaande","Hebul hesɗitingol","Faddu tabbitinol","Joɓdi tabbitinaaka.","Kode ballal am","Ɓe tabbitinaaɓe","Jokkondir kode","Kode ballooɗo","Heɓotaako","Eto kadi","Aslol joɓdi","Njoɓdi ballal","Tintinol timmugol","Joɓdi foti tabbitineede."]
 };
-export function BillingPanel({locale}:{locale:keyof typeof copy}){
+export function BillingPanel({locale,session}:{locale:keyof typeof copy,session:any}){
  const t=copy[locale], [data,setData]=useState<any>(null),[intent,setIntent]=useState<any>(null),[cadence,setCadence]=useState("monthly"),[channel,setChannel]=useState("mtn_momo"),[code,setCode]=useState(()=>readReferral(window.location.href)),[mine,setMine]=useState<string|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false);
  const [reference,setReference]=useState(""),[payer,setPayer]=useState(""),[occurred,setOccurred]=useState("");
  const declaration=locale==="en"?["Payment reference","Payer phone number","Payment time (Douala)","Submit declaration","Confirmed"]:locale==="ff-CM"?["Innol joɓdi","Limoore telefoon","Waktu joɓdi (Douala)","Neldu hollirde","Tabbitinaama"]:["Référence du paiement","Numéro du payeur","Date et heure du paiement (Douala)","Déclarer le paiement","Confirmé"];
  const details=locale==="en"?["Referral history","Pending","Qualified","Under review","Invalidated","Mark as read","Read","Monthly","Annual"]:locale==="ff-CM"?["Aslol ballal","Faddu","Tabbitinaama","Ena ƴeewtee","Ittinaama","Maandee jaŋngaama","Jaŋngaama","Lewru","Hitaande"]:["Historique des filleuls","En attente","Qualifié","En vérification","Invalidé","Marquer comme lu","Lu","Mensuel","Annuel"];
  const id=useRef<string|null>(null);
+ const [queued,setQueued]=useState(0),[syncRejected,setSyncRejected]=useState(false);
+ const live=useRef(true);const scope={organization_id:session.organization_id,member_id:session.member_id,device_id:session.device_id};
+ const syncCopy=locale==="en"?["Saved on this device — transmission pending","Retry transmission","Transmission refused; refresh the subscription."]:locale==="ff-CM"?["Danndaama e kaɓirgol ngol — faddu neldugol","Eto neldugol kadi","Neldugol salaama."]:["Enregistré sur cet appareil — transmission en attente","Réessayer la transmission","Transmission refusée ; actualisez l’abonnement."];
+ useEffect(()=>{live.current=true;pendingReads(scope).then(n=>{if(live.current)setQueued(n.length)}).catch(()=>{});return()=>{live.current=false}},[session.member_id,session.device_id,session.organization_id]);
+ async function syncRead(deadline?:string){
+  if(busy||session.expires_at<=Date.now())return;setBusy(true);setError(false);setSyncRejected(false);
+  try{
+   if(deadline)await queueRead(scope,deadline);
+   const result=await flushReads(scope,()=>live.current&&session.expires_at>Date.now(),request);
+   if(!live.current)return;
+   setQueued((await pendingReads(scope)).length);setSyncRejected(result.rejected>0);
+   if(result.acknowledged>0)setData(await request("billing_status"));
+  }catch{if(live.current){try{setQueued((await pendingReads(scope)).length)}catch{};setError(true)}}finally{if(live.current)setBusy(false)}
+ }
+
  const [qr,setQr]=useState(""),[shared,setShared]=useState(false);
  const share=locale==="en"?["Copy referral link","Referral QR","Link copied"]:locale==="ff-CM"?["Nattin jokkol ballal","QR ballal","Jokkol nattaama"]:["Copier le lien de parrainage","QR de parrainage","Lien copié"];
  useEffect(()=>{let live=true;setQr("");setShared(false);if(mine&&data?.active)QRCode.toDataURL(referralLink(mine),{width:512,margin:4,errorCorrectionLevel:"M"}).then((v:string)=>{if(live)setQr(v)}).catch(()=>{if(live)setError(true)});return()=>{live=false}},[mine,data?.active]);
@@ -41,5 +57,5 @@ export function BillingPanel({locale}:{locale:keyof typeof copy}){
  <h4>{details[0]}</h4>{data.referrals.members?.map((r:any,i:number)=><article key={r.attached_at+":"+i}><strong>{r.name}</strong><p>{date(r.attached_at)} — {details[({pending:1,qualified:2,review:3,invalidated:4} as any)[r.state]]}{r.cadence?" · "+details[r.cadence==="annual"?8:7]:""}</p>{r.qualified_at&&r.state==="qualified"&&<p>{date(r.qualified_at)}</p>}</article>)}
  <h4>{t[19]}</h4>{data.history.map((p:any)=><p key={p.starts_at}>{date(p.starts_at)} – {date(p.ends_at)} · {p.rooms} · {money(p.amount)}</p>)}
  <h4>{t[20]}</h4>{data.referrals.rewards.map((r:any)=><p key={r.wave}>{r.wave} · {r.state}</p>)}
- <h4>{t[21]}</h4>{data.reminders.map((r:any)=><article key={r.deadline}><p>{date(r.deadline)} · {r.rooms} · {money(r.amount)}</p>{r.state==="sent"?<button disabled={busy} onClick={()=>void run("billing_reminder_read",{deadline:r.deadline})}>{details[5]}</button>:<p>{details[6]}</p>}</article>)}</>:<p>{t[17]}</p>)}{error&&<p role="alert">{t[18]}</p>}</section>
+ <h4>{t[21]}</h4>{data.reminders.map((r:any)=><article key={r.deadline}><p>{date(r.deadline)} · {r.rooms} · {money(r.amount)}</p>{r.state==="sent"?<button disabled={busy} onClick={()=>void syncRead(r.deadline)}>{details[5]}</button>:<p>{details[6]}</p>}</article>)}</>:<p>{t[17]}</p>)}{queued>0&&<div role="status"><p>{syncCopy[0]} ({queued})</p><button disabled={busy} onClick={()=>void syncRead()}>{syncCopy[1]}</button></div>}{syncRejected&&<p role="alert">{syncCopy[2]}</p>}{error&&<p role="alert">{t[18]}</p>}</section>
 }
