@@ -377,6 +377,19 @@
  assert.notEqual((await gateway('b2_cycle_next',next,b2member)).status,200);
  const feb=await ok('b2_cycle_next',next,uiToken,req);assert.deepEqual(await ok('b2_cycle_next',next,uiToken,req),feb);assert.notEqual((await gateway('b2_cycle_next',next,uiToken)).status,200);
  const sn=await ok('b2_snapshot',g,uiToken),row=sn.cycles.find(x=>x.id===feb.id);assert.equal(row.state,'draft');assert.equal(row.due,'2027-02-28');assert.equal(row.calendar_anchor,'2027-01-31');assert.equal(row.previous_cycle_id,first.id);assert.equal(row.plan_approved_by,null);assert(!sn.obligations.some(x=>x.cycle_id===feb.id));assert(!sn.turns.some(x=>x.cycle_id===feb.id));assert.notEqual((await gateway('b2_cycle_open',{...g,cycle_id:feb.id},uiToken)).status,200);
+ // Exercise actual next-cycle transitions for all five other implemented frequencies.
+ for(const [frequency,from,to] of [['daily','2028-02-28','2028-02-29'],['weekly','2027-12-29','2028-01-05'],['quarterly','2027-01-31','2027-04-30'],['semiannual','2027-08-31','2028-02-29'],['annual','2028-02-29','2029-02-28']]){
+ const gg=await collectiveFixture('fixed','Fixture calendar '+frequency,'',frequency);
+ const first=await ok('b2_cycle_create',{...gg,label:'Frequency '+frequency,mode:'fixed',amount_xaf:100,due:from,recurrence:frequency},uiToken),cc={...gg,cycle_id:first.id};
+ await ok('b2_parts_set',{...cc,member_id:b2memberId,parts:1},uiToken);
+ const turn=await ok('b2_turn_designate',{...cc,member_id:b2memberId,part_no:1,position:1},uiToken);
+ await ok('b2_turn_plan_approve',cc,b2controller);await ok('b2_cycle_open',cc,uiToken);
+ const ob=(await ok('b2_snapshot',gg,b2member)).obligations.find(x=>x.cycle_id===first.id);assert.equal(ob.due,from);
+ const d=await ok('b2_declare',{...cc,obligation_id:ob.id,amount_xaf:100,method:'bank',reference:'FIXTURE-FREQ-'+frequency},b2member);
+ await ok('b2_proof',{...cc,id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...cc,id:d.id,reason:'fixture'},uiToken);await ok('b2_reconcile',{...cc,id:d.id,observed_xaf:100,reason:'fixture'},b2controller);await ok('b2_turn_remit',{...cc,id:turn.id,reason:'fixture'},b2controller);await ok('b2_turn_ack',{...cc,id:turn.id},b2member);await ok('b2_cycle_close_request',cc,uiToken);await ok('b2_cycle_close',cc,b2controller);
+ const next=await ok('b2_cycle_next',{...cc,label:'Next '+frequency},uiToken);
+ const snap=(await ok('b2_snapshot',gg,b2member)),row=snap.cycles.find(x=>x.id===next.id);assert.equal(row.due,to,frequency);assert.equal(row.state,'draft');assert.equal(row.calendar_anchor,from);assert.equal(row.previous_cycle_id,first.id);assert(!snap.obligations.some(x=>x.cycle_id===next.id));
+ }
  });
  await check('B2_29_PLAN_REOPEN_EDIT_AND_REAPPROVAL',async()=>{
  const g={group_id:b2group},id=(await ok('b2_cycle_create',{...g,label:'Fixture editable plan',mode:'fixed',amount_xaf:100,due:'2027-01-01'},uiToken)).id,c={...g,cycle_id:id};
@@ -468,8 +481,8 @@
  assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
  });
 
- async function collectiveFixture(mode,rule,extraRules=''){
- const group=(await ok('group_draft',{...dossier,name:'Fixture '+mode,capacity_max:3,capacity_target:3,beneficiary_method:mode,meeting_vote_rules:rule,rules:'Fixture rules; COTIZ:B2:substitution=consent; '+extraRules},uiToken)).id,g={group_id:group};
+ async function collectiveFixture(mode,rule,extraRules='',periodicity=dossier.periodicity){
+ const group=(await ok('group_draft',{...dossier,name:'Fixture '+mode,capacity_max:3,capacity_target:3,beneficiary_method:mode,periodicity,meeting_vote_rules:rule,rules:'Fixture rules; COTIZ:B2:substitution=consent; '+extraRules},uiToken)).id,g={group_id:group};
  await ok('group_submit',g,uiToken);for(const state of ['completeness','analysis','approved'])await ok('group_review',{...g,state,reason:'fixture'},adminToken);await ok('group_activate',g,uiToken);
  for(const [id,token] of [[b2memberId,b2member],[b2controllerId,b2controller]]){const i=await ok('invite',{...g,target:id},uiToken);await ok('invite_accept',{id:i.id,version:1,accept_rules:true},token)}
  const m=await ok('mandate_offer',{...g,target:b2controllerId,role:'controller'},uiToken);await ok('mandate_accept',{id:m.id,accept:true},b2controller);return g;
@@ -485,9 +498,15 @@
  await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
  const rejected=await planFixture(g,'vote');await ok('b2_decision_publish',rejected,uiToken);for(const [token,state] of [[uiToken,'no'],[b2member,'yes'],[b2controller,'abstain']])await ok('b2_decision_vote',{...rejected,state},token);await ok('b2_decision_finalize',rejected,b2controller);const rr=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===rejected.cycle_id);assert.equal(rr.decision_result.approved,false);assert.notEqual((await gateway('b2_turn_plan_approve',rejected,b2controller)).status,200);assert.notEqual((await gateway('b2_cycle_open',rejected,uiToken)).status,200);
  const bypass=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',bypass,b2controller);assert.notEqual((await gateway('b2_cycle_open',bypass,uiToken)).status,200);
+ // A group whose approved method is DRAW must not open a fixed cycle while the specialist review is absent.
+ const lockedGroup=await collectiveFixture('random','Fixture draw locked');const fixedBypass=await planFixture(lockedGroup,'fixed');
+ await ok('b2_turn_plan_approve',fixedBypass,b2controller);assert.notEqual((await gateway('b2_cycle_open',fixedBypass,uiToken)).status,200);
  });
  await check('B2_35_CONDITIONAL_PUBLISHED_RULE',async()=>{
- const g=await collectiveFixture('conditional','COTIZ:B2:condition=no_overdue'),c=await planFixture(g,'conditional');
+ const g=await collectiveFixture('conditional','COTIZ:B2:condition=no_overdue'),draft=await planFixture(g,'conditional');
+ const yesterday=(await db.query("select ((now() at time zone 'Africa/Douala')::date-1)::text d")).rows[0].d;
+ await ok('b2_extra_obligation',{...draft,member_id:b2memberId,obligation_kind:'special',label:'Fixture draft not operational',amount_xaf:100,due:yesterday},uiToken);
+ const c=await planFixture(g,'conditional');
  assert.notEqual((await gateway('b2_cycle_open',c,uiToken)).status,200);await ok('b2_decision_publish',c,uiToken);await ok('b2_decision_finalize',c,b2controller);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
  const row=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===c.cycle_id);assert.equal(row.state,'open');assert.equal(row.decision_result.criterion,'no_overdue');
  await db.query("update public.cz_b2_obligations set due=(now() at time zone 'Africa/Douala')::date-1 where cycle_id=$1",[c.cycle_id]);const late=await planFixture(g,'conditional');assert.notEqual((await gateway('b2_decision_publish',late,uiToken)).status,200);
