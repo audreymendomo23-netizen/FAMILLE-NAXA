@@ -39,3 +39,23 @@ test("definite rejection is recorded as retry, not as sent",async()=>{
 test("recipient and balance use refreshed dispatch data",async()=>{
  const f=fixture({dispatch:{...due,email:"new@example.invalid",balance:25000}});assert.equal(await processMailJob(id,f.opts),"accepted");assert.equal(f.sent[0].to,"new@example.invalid");assert.match(f.sent[0].text,/25000 FCFA/);
 });
+
+import {gmailRaw,createGmailTransport} from "./gmail-transport.mjs";
+test("Gmail MIME preserves official sender, inline logo and PDF",()=>{
+ const mail=composeLoyableMail(receipt,{logoPng,receiptPdf:pdf.bytes,receiptFilename:pdf.filename});
+ const mime=Buffer.from(gmailRaw(mail,id),"base64url").toString("utf8");
+ assert.match(mime,/From: contact@naxa\.cm/);assert.match(mime,/Content-ID: <naxa-official-logo>/);assert.match(mime,/filename="LOYABLE_Recu_fixture.pdf"/);
+ assert.throws(()=>gmailRaw({...mail,to:"a@example.invalid,b@example.invalid"},id),/INVALID_MAIL_HEADERS/);
+ assert.throws(()=>gmailRaw({...mail,from:"other@example.invalid"},id),/INVALID_MAIL_HEADERS/);
+});
+test("Gmail transport records acceptance only with returned message ID",async()=>{
+ const mail=composeLoyableMail(due,{logoPng});
+ const transport=createGmailTransport({getAccessToken:async()=>"fixture-only",fetchImpl:async(url,opts)=>{
+  assert.match(url,/users\/contact%40naxa.cm\/messages\/send$/);assert.equal(opts.headers.Authorization,"Bearer fixture-only");
+  assert.equal(typeof JSON.parse(opts.body).raw,"string");
+  return {ok:true,json:async()=>({id:"gmail-fixture"})};
+ }});
+ assert.deepEqual(await transport(mail,{jobId:id}),{outcome:"accepted",providerId:"gmail-fixture"});
+ for(const [status,expected] of [[429,"retry"],[503,"unknown"]]){const send=createGmailTransport({getAccessToken:async()=>"fixture-only",fetchImpl:async()=>({ok:false,status})});assert.equal((await send(mail,{jobId:id})).outcome,expected)}
+ const noToken=createGmailTransport({getAccessToken:async()=>null,fetchImpl:async()=>{throw Error("must not call")}});assert.equal((await noToken(mail,{jobId:id})).outcome,"retry");
+});
