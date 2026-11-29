@@ -1215,3 +1215,45 @@ Sources consultées : https://www.hotelia.cloud/ ; https://theafricanhotelier.co
 - Les quotas précis de comptes, appareils, sites, chambres, caméras, capteurs, stockage, rétention et volumes d'événements doivent être fixés à partir des coûts et capacités techniques réels ; aucun quota fictif n'est autorisé.
 - Un contrôle de marge/coût de service doit être conduit avant la mise en vente générale, à partir des coûts réels d'hébergement cloud, support, stockage, sécurité et intégrations.
 - Cette mise à jour est documentaire. Elle ne prouve pas que la facturation dynamique, les entitlements, le calcul automatique, les paiements, les contrats inter-applications, le portail QR ou les modules NAXA HOTEL soient implémentés, testés ou déployés.
+
+
+---
+
+## 25. Audit de réemploi inter-applications — 29 novembre 2026 [P : stratégie technique, qualification requise]
+
+Le périmètre des 20 domaines (§17) et les tarifs validés (§24) restent inchangés. Les sources ci-dessous constituent des candidats de réemploi, non des preuves de livraison. R = extraction/adaptation de logique générique ; I = intégration au service propriétaire ; N = logique hôtelière à construire.
+
+| Domaine hôtelier | Source prioritaire | Réemploi et reste spécifique |
+|---|---|---|
+| 1 Administration | NAXA, NAXA SERVICES, KIOSKO | R comptes internes, rôles, sites, admin central ; adapter établissement et postes |
+| 2 PMS | LOYABLE L1-L2/L5, NAXA prestations | R inventaire, calendrier, dossiers, cautions ; N nuitées, disponibilité atomique, check-in/out, no-show |
+| 3 Commercial/groupes | NAXA SERVICES, ZIPPLE | R agenda, devis, rendez-vous ; N allotements, séminaires, contrats groupes |
+| 4 Distribution | LOYABLE marketplace, NAXA marketplace | I publication et recherche ; N inventaire hôtelier, tarifs saisonniers, canaux et revenue management |
+| 5 CRM | BOOTIK B3, ZIPPLE, NAXA | R historique, fidélité, relances ; adapter consentement et séjour |
+| 6 Housekeeping | NAXA SERVICES pressing, LOYABLE maintenance | R tâches, statuts, affectations, consommables ; N rotation des chambres, contrôle gouvernante, linge |
+| 7 Restauration | ZIPPLE V2, GRILLAD Connect comme référence | I catalogue, QR, tickets, recettes, stock, caisse ; N validation idempotente de l'imputation au folio |
+| 8 Economat | BOOTIK B2/B4, NAXA stock, ZIPPLE | R lots, inventaire, achats, transferts, fournisseurs ; adapter unités et services |
+| 9 Services | NAXA SERVICES | I catalogue, disponibilité, prestations ; filtrer services absents de l'hôtel |
+| 10 Maintenance | LOYABLE centre de maintenance, NAXA SERVICES, NAXA SECURITY | R demandes, ordres, devis, photos, planning, contrôle ; I prestataires ; N indisponibilité chambre et patrimoine |
+| 11 RH | KIOSKO, ZIPPLE, GRILLAD, NAXA SECURITY | R postes, planning, pointage autorisé, affectations ; adapter équipes hôtelières |
+| 12 Finance | NAXA SYSCOHADA, BOOTIK, ZIPPLE | R journaux, exports, charges, coûts ; N mappings nuitées, acomptes, taxes de séjour |
+| 13 Caisse | NAXA POS/SMS, KIOSKO, CAMPUS237 Smart Payment | R rapprochement, reçus, clôtures ; N folio, paiements mixtes, caution, ventilation |
+| 14 Audit | NAXA, COTIZ, socle Famille | R journaux append-only, validations, séparation des tâches ; N registre voyageurs et contrôles métier |
+| 15 Sécurité | NAXA SECURITY | I caméras, incidents, alertes, présence, capteurs compatibles ; qualification matérielle obligatoire |
+| 16 Portail QR | ZIPPLE, LOYABLE, CAMPUS237 | R jetons QR révocables, parcours Web ; N exactement quatre entrées (§18), aucun compte client |
+| 17 Energie/eau | LOYABLE charges, NAXA SECURITY événements | R dépenses, alertes et maintenance ; N relevés, consommation et indicateurs spécifiques |
+| 18 BI/IA | NAXA rapports BI/IA, ZIPPLE, assistant Famille, JOBLY limité | R agrégats, explications, passerelle IA ; N RevPAR, ADR, occupation et prévisions |
+| 19 Livechat | NAXA messagerie, LOYABLE §25, NAXA SERVICES | R interfaces et conversations ; I support central, droits professionnels |
+| 20 Support | NAXA SERVICES, NAXA SECURITY LIVECARE, LOYABLE §27 | I tickets, FAQ, escalade ; adapter catégories hôtel, accès exceptionnel journalisé |
+
+### 25.1 Socle transversal
+Réutiliser packages/contracts, design-system, core-android, core-kotlin, offline-web, core-web, assistant, billing-core après inventaire et tests. Auth interne sans OTP/email, identité autonome par plateforme, profils, FR/EN/Fulfulde, mode nuit, notifications, pièces jointes, session et sauvegarde : reprendre les patterns NAXA SERVICES/NAXA/LOYABLE sans importer leurs identités. Le billing-core doit appliquer l'exception hôtel mensuelle et les planchers/plafonds du §24 ; aucune reprise des anciens paliers ou de l'annuel. Parrainage et sauvegarde Drive ne deviennent pas de nouvelles exigences commerciales hôtel par cet audit.
+
+### 25.2 Sources documentaires
+- FAMILLE-NAXA main : cahiers 01-kiosko-360, 02-bootik, 04-naxa-services, 06-loyable, 07-naxa-hotel ; docs/cahiers-des-charges/ZIPPLE_V2_0.md, COTIZ_360_V2_1.md, GRILLAD_V1_5.md ; CAMPUS237 V3.0 ; docs/loyable/LOYABLE_CAHIER_DES_CHARGES_CENTRE_MAINTENANCE_INTERCONNEXION.md ; docs/naxa-security/NAXA_SECURITY_CAHIER_DES_CHARGES_V1.1.md.
+- docs/audits/AUDIT_GLOBAL_SOURCES_NAXA_FAMILLE_ET_PRIORISATION_2026-11-20.md : inventaire NAXA historique, composants POS, SMS, stock, comptabilité, services, sécurité, BI/IA et restrictions JOBLY.
+- NAXA main : inventaire documentaire retrouvé (architecture, audit cycle réservation/ticket/caisse, synchronisation stock/caisse/marketplace, cahier comptable, rapports BI/IA, audits prestations domicile et sécurité). Leur lecture exhaustive et leur qualification actuelle restent à effectuer ; ne pas assimiler l'inventaire à un audit de code.
+- JOBLY : seulement patterns génériques AI Gateway et cloisonnement ; exclusion Partner, KYC partenaire, referral, commissions et payout.
+
+### 25.3 Plan de qualification
+B1 socle/administration ; B2 PMS/CRM/housekeeping ; B3 ZIPPLE/services/maintenance/QR ; B4 stock/RH/finance/caisse ; B5 sécurité/conformité/énergie ; B6 pilotage/support/qualification globale. Pour chaque reprise relever branche et SHA source, chemins effectifs, dépendances, contrat et tests ; vérifier absence de collision avec NAXA et autres apps ; adapter tenant, RLS, offline et droits ; exécuter tests unitaires, API, E2E Chromium/Playwright et Android selon cible, sur comptes de test. Aucune écriture directe inter-app, aucune copie de données réelles, aucun déploiement. Statut vert uniquement sur preuve. Audit documentaire ciblé, non exhaustif de toutes les branches ni de tous les fichiers ; aucun développement certifié.
