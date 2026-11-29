@@ -81,6 +81,12 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      return reply(200,{login_id:login,temporary_password:password,require_password_change:true});
     }catch{await call("/auth/v1/admin/users/"+enc(user.id),{method:"DELETE"}).catch(()=>{});deny()}
    }
+   if(action==="property_receipt"){
+    const {a,d}=await verified(bearer,installation);
+    if(!uuid.test(body.lookup_id??"")||body.organization_id!==undefined||body.member_id!==undefined)deny();
+    const data=await rpc("ly_property_receipt_read",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_lookup:body.lookup_id});
+    if(!data)deny();return reply(200,{receipt:data});
+   }
    if(action==="property_workspace"){
     const {a,d}=await verified(bearer,installation);
     if(body.organization_id!==undefined||body.member_id!==undefined||typeof body.operation!=="string"||!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();

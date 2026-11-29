@@ -4,10 +4,11 @@ create table public.ly_property_unit(id uuid primary key,org_id uuid not null,si
 create table public.ly_property_lease(id uuid primary key,org_id uuid not null,unit_id uuid not null,membership_id uuid not null references public.ly_auth_tenant_memberships(id),starts_on date not null,ends_on date not null,monthly_rent bigint not null check(monthly_rent between 1 and 1000000000),created_at timestamptz not null default now(),unique(id,org_id),foreign key(unit_id,org_id) references public.ly_property_unit(id,org_id),check(ends_on>=starts_on));
 create table public.ly_property_due(id uuid primary key,org_id uuid not null,lease_id uuid not null,due_on date not null,amount bigint not null check(amount between 1 and 1000000000),unique(lease_id,due_on),unique(id,org_id),foreign key(lease_id,org_id) references public.ly_property_lease(id,org_id));
 create table public.ly_property_payment(id uuid primary key,org_id uuid not null,due_id uuid not null,amount bigint not null check(amount between 1 and 1000000000),channel text not null check(channel in ('cash','mtn_momo','orange_money')),reference text not null check(length(trim(reference)) between 1 and 120),confirmed_by uuid not null references public.ly_auth_accounts(id),confirmed_at timestamptz not null default now(),unique(org_id,channel,reference),foreign key(due_id,org_id) references public.ly_property_due(id,org_id));
+create table public.ly_property_receipt(id uuid primary key references public.ly_property_payment(id),org_id uuid not null,tenant_id uuid not null references public.ly_auth_accounts(id),lookup_id uuid not null unique default gen_random_uuid(),snapshot jsonb not null,issued_at timestamptz not null default now());
 create table public.ly_property_event(org_id uuid not null,actor uuid not null,device uuid not null,event_id uuid not null,operation text not null,input jsonb not null,result jsonb not null,created_at timestamptz not null default now(),primary key(org_id,actor,device,event_id));
-do $ly$declare t text;begin foreach t in array array['ly_property_unit','ly_property_lease','ly_property_due','ly_property_payment','ly_property_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$ly$;
+do $ly$declare t text;begin foreach t in array array['ly_property_unit','ly_property_lease','ly_property_due','ly_property_payment','ly_property_receipt','ly_property_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert on public.%I to service_role',t);end loop;end$ly$;
 create function public.ly_property_workspace(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $ly$
-declare eid uuid; old public.ly_property_event%rowtype; u public.ly_property_unit%rowtype; l public.ly_property_lease%rowtype; d public.ly_property_due%rowtype; m public.ly_auth_tenant_memberships%rowtype; revision bigint; prior_count integer; total bigint; rent bigint; vdate date; enddate date; site uuid; label text; result jsonb; amt bigint; channel text; ref text;
+declare eid uuid; old public.ly_property_event%rowtype; u public.ly_property_unit%rowtype; l public.ly_property_lease%rowtype; d public.ly_property_due%rowtype; m public.ly_auth_tenant_memberships%rowtype; revision bigint; prior_count integer; total bigint; rent bigint; vdate date; enddate date; site uuid; label text; result jsonb; amt bigint; channel text; ref text; receipt jsonb; previous_balance bigint; due_balance bigint;
 begin
  if not public.ly_bill_owner(p_actor,p_org) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) or jsonb_typeof(p_input)<>'object' then return null;end if;
  if p_operation='list' then
@@ -17,7 +18,8 @@ begin
  'units',coalesce((select jsonb_agg(to_jsonb(x) order by x.label) from (select pu.id,pu.site_id,pu.label from public.ly_property_unit pu where pu.org_id=p_org)x),'[]'::jsonb),
  'leases',coalesce((select jsonb_agg(to_jsonb(x) order by x.starts_on) from (select id,unit_id,membership_id,starts_on,ends_on,monthly_rent from public.ly_property_lease where org_id=p_org)x),'[]'::jsonb),
  'dues',coalesce((select jsonb_agg(to_jsonb(x) order by x.due_on) from (select z.id,z.lease_id,z.due_on,z.amount,z.amount-coalesce(sum(p.amount),0) as balance from public.ly_property_due z left join public.ly_property_payment p on p.due_id=z.id and p.org_id=z.org_id where z.org_id=p_org group by z.id)x),'[]'::jsonb),
- 'payments',coalesce((select jsonb_agg(to_jsonb(x) order by x.confirmed_at) from (select pp.id,pp.due_id,pp.amount,pp.channel,pp.reference,pp.confirmed_at from public.ly_property_payment pp where pp.org_id=p_org)x),'[]'::jsonb)));
+ 'payments',coalesce((select jsonb_agg(to_jsonb(x) order by x.confirmed_at) from (select pp.id,pp.due_id,pp.amount,pp.channel,pp.reference,pp.confirmed_at,pr.lookup_id from public.ly_property_payment pp left join public.ly_property_receipt pr on pr.id=pp.id where pp.org_id=p_org)x),'[]'::jsonb),
+ 'arrears',coalesce((select jsonb_agg(to_jsonb(x) order by x.lease_id) from (select z.lease_id, sum(z.amount-coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=z.id and p.org_id=z.org_id),0)) as outstanding from public.ly_property_due z where z.org_id=p_org and z.due_on<(now() at time zone 'Africa/Douala')::date group by z.lease_id)x where x.outstanding>0),'[]'::jsonb)));
  end if;
  eid:=(p_input->>'event_id')::uuid;if eid is null then return null;end if;
  -- One organization transaction lock serializes inventory projection, lease and balance changes.
@@ -58,7 +60,13 @@ begin
   if amt is null or amt<=0 or channel is null or channel not in ('cash','mtn_momo','orange_money') or ref is null or length(ref) not between 1 and 120 then return null;end if;
   select coalesce(sum(amount),0) into total from public.ly_property_payment where due_id=d.id and org_id=p_org;
   if amt>d.amount-total then return jsonb_build_object('ok',false,'error','overpayment');end if;
+  due_balance:=d.amount-total;
+  select * into l from public.ly_property_lease where id=d.lease_id and org_id=p_org;
+  select coalesce(sum(z.amount-coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=z.id and p.org_id=z.org_id),0)),0) into previous_balance from public.ly_property_due z where z.lease_id=l.id and z.org_id=p_org and z.due_on<d.due_on;
   insert into public.ly_property_payment(id,org_id,due_id,amount,channel,reference,confirmed_by) values(eid,p_org,d.id,amt,channel,ref,p_actor);
+  select jsonb_build_object('number','LY-RCP-'||replace(eid::text,'-',''),'landlord',o.name,'tenant',a.display_name,'site',ss.name,'unit',uu.label,'due_on',d.due_on,'period',to_char(d.due_on,'YYYY-MM'),'arrears',previous_balance,'rent',d.amount,'due_balance_before',due_balance,'total_before',previous_balance+due_balance,'paid',amt,'remaining',previous_balance+due_balance-amt,'channel',pp.channel,'reference',pp.reference,'confirmed_by',actor.display_name,'confirmed_at',pp.confirmed_at,'period_settled',due_balance=amt,'template_version',1) into receipt
+  from public.ly_property_payment pp join public.ly_auth_orgs o on o.id=pp.org_id join public.ly_property_lease ll on ll.id=d.lease_id join public.ly_property_unit uu on uu.id=ll.unit_id join public.ly_auth_sites ss on ss.id=uu.site_id join public.ly_auth_tenant_memberships tm on tm.id=ll.membership_id join public.ly_auth_accounts a on a.id=tm.tenant_id join public.ly_auth_accounts actor on actor.id=pp.confirmed_by where pp.id=eid;
+  insert into public.ly_property_receipt(id,org_id,tenant_id,snapshot) select eid,p_org,tm.tenant_id,receipt from public.ly_auth_tenant_memberships tm where tm.id=l.membership_id;
  else return null;end if;
  result:=jsonb_build_object('ok',true,'data',jsonb_build_object('id',eid));
  insert into public.ly_property_event values(p_org,p_actor,p_device,eid,p_operation,p_input,result);
@@ -67,4 +75,15 @@ exception when invalid_text_representation or datetime_field_overflow or invalid
 end$ly$;
 revoke all on function public.ly_property_workspace(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
 grant execute on function public.ly_property_workspace(uuid,uuid,uuid,text,jsonb) to service_role;
+-- Archive read deliberately independent of subscription validity and ended membership.
+-- Access requires the original tenant account or owner of the original organization.
+create function public.ly_property_receipt_read(p_actor uuid,p_org uuid,p_device uuid,p_lookup uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $ly$
+ select r.snapshot||jsonb_build_object('lookup_id',r.lookup_id,'issued_at',r.issued_at) from public.ly_property_receipt r
+ join public.ly_auth_accounts a on a.id=p_actor and a.org_id=p_org
+ join public.ly_auth_orgs o on o.id=a.org_id and o.active
+ join public.ly_auth_devices d on d.id=p_device and d.account_id=a.id and not d.revoked
+ where r.lookup_id=p_lookup and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] and ((a.role_code='owner' and r.org_id=p_org) or (a.role_code='tenant' and r.tenant_id=p_actor));
+$ly$;
+revoke all on function public.ly_property_receipt_read(uuid,uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function public.ly_property_receipt_read(uuid,uuid,uuid,uuid) to service_role;
 commit;

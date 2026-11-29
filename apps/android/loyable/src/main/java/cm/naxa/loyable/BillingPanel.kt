@@ -10,6 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -53,10 +54,10 @@ private val billingCopy=mapOf(
     refused=result.second>0
     if(result.first>0)data=withContext(Dispatchers.IO){api.billing(s,"billing_status")}
    }catch(e:CancellationException){throw e}catch(e:Exception){error=true}
-   finally{try{queued=withContext(Dispatchers.IO){outbox.events().pending(s.org,s.member,s.device).size}}finally{busy=false}}
+   finally{if(kotlinx.coroutines.currentCoroutineContext().isActive){queued=withContext(Dispatchers.IO){outbox.events().pending(s.org,s.member,s.device).size};busy=false}}
   }
  }
- LaunchedEffect(queued,s.org,s.member,s.device){while(queued>0&&s.expiresAt>System.currentTimeMillis()){kotlinx.coroutines.delay(15000);if(!busy)syncRead()}}
+ LaunchedEffect(s.org,s.member,s.device){while(s.expiresAt>System.currentTimeMillis()){kotlinx.coroutines.delay(15000);if(queued>0&&!busy)syncRead()}}
  LaunchedEffect(mine,data?.optString("valid_until")){if(mine.isNotBlank()){val expiry=runCatching{java.time.Instant.parse(data?.getString("valid_until")).toEpochMilli()}.getOrNull();if(expiry!=null){kotlinx.coroutines.delay((expiry-System.currentTimeMillis()).coerceAtLeast(0));mine=""}}}
  fun shareReferral(){if(busy||mine.isBlank())return;busy=true;scope.launch{try{val latest=withContext(Dispatchers.IO){api.billing(s,"billing_referral_code")};if(!latest.optBoolean("active")||latest.optString("code")!=mine){mine="";return@launch};context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT,ReferralEntry.link(mine)),share[0]))}catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}}}
  fun money(n:Long)=NumberFormat.getIntegerInstance(Locale.forLanguageTag(if(locale=="ff-CM")"fr-CM" else locale)).format(n)+" FCFA"

@@ -1,6 +1,6 @@
 begin;
 do $ly$
-declare o uuid:=gen_random_uuid();a uuid:=gen_random_uuid();au uuid:=gen_random_uuid();s uuid:=gen_random_uuid();dev uuid:=gen_random_uuid();personal uuid:=gen_random_uuid();tenant uuid:=gen_random_uuid();tu uuid:=gen_random_uuid();mem uuid:=gen_random_uuid();unit uuid:=gen_random_uuid();lease uuid:=gen_random_uuid();due uuid:=gen_random_uuid();pay uuid:=gen_random_uuid();inp jsonb;r jsonb;
+declare o uuid:=gen_random_uuid();a uuid:=gen_random_uuid();au uuid:=gen_random_uuid();s uuid:=gen_random_uuid();dev uuid:=gen_random_uuid();personal uuid:=gen_random_uuid();tenant uuid:=gen_random_uuid();tu uuid:=gen_random_uuid();mem uuid:=gen_random_uuid();unit uuid:=gen_random_uuid();lease uuid:=gen_random_uuid();due uuid:=gen_random_uuid();pay uuid:=gen_random_uuid();inp jsonb;r jsonb;arch jsonb;lookup uuid;td uuid:=gen_random_uuid();
 begin
  insert into auth.users values(au),(tu);
  insert into public.ly_auth_orgs(id,name) values(o,'Property owner'),(personal,'Personal tenant');
@@ -28,10 +28,20 @@ begin
  if r->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'confirm_payment',inp) is distinct from r then raise exception 'payment/replay';end if;
  if public.ly_property_workspace(a,o,dev,'confirm_payment',inp||jsonb_build_object('event_id',gen_random_uuid(),'amount',30001,'reference','TEST-02'))->>'error' is distinct from 'overpayment' then raise exception 'overpayment';end if;
  r:=public.ly_property_workspace(a,o,dev,'list','{}');if r#>>'{data,dues,0,balance}' is distinct from '30000' then raise exception 'balance %',r;end if;
+ select lookup_id into lookup from public.ly_property_receipt where id=pay;
+ arch:=public.ly_property_receipt_read(a,o,dev,lookup);
+ if arch->>'paid' is distinct from '20000' or arch->>'remaining' is distinct from '30000' or arch->>'period_settled' is distinct from 'false' then raise exception 'receipt snapshot %',arch;end if;
+ if (select count(*) from public.ly_property_receipt where id=pay)<>1 then raise exception 'receipt duplication';end if;
+ insert into public.ly_auth_devices(id,account_id,installation_id,session_id,refresh_hash) values(td,tenant,gen_random_uuid(),gen_random_uuid(),'n4-tenant-fixture');
+ if public.ly_property_receipt_read(tenant,personal,td,lookup) is distinct from arch or public.ly_property_receipt_read(tenant,personal,dev,lookup) is not null then raise exception 'receipt scope';end if;
+ update public.ly_auth_tenant_memberships set state='ended' where id=mem;
+ if public.ly_property_receipt_read(tenant,personal,td,lookup) is distinct from arch then raise exception 'historical tenant';end if;
+ if has_table_privilege('service_role','public.ly_property_receipt','UPDATE') or has_table_privilege('authenticated','public.ly_property_receipt','SELECT') then raise exception 'archive immutability/acl';end if;
  if has_table_privilege('authenticated','public.ly_property_payment','SELECT') or has_function_privilege('anon','public.ly_property_workspace(uuid,uuid,uuid,text,jsonb)','EXECUTE') then raise exception 'direct acl';end if;
  update public.ly_auth_devices set revoked=true where id=dev;if public.ly_property_workspace(a,o,dev,'list','{}') is not null then raise exception 'revocation';end if;
  update public.ly_auth_devices set revoked=false where id=dev;update public.ly_bill_subscription set valid_until=null where org_id=o;
  if public.ly_property_workspace(a,o,dev,'list','{}') is not null then raise exception 'subscription';end if;
+ if public.ly_property_receipt_read(a,o,dev,lookup) is distinct from arch then raise exception 'historic owner';end if;
 end$ly$;
 rollback;
 select 'LOYABLE_N4_PROPERTY_LEDGER_PASS' as proof;
