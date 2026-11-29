@@ -1343,3 +1343,31 @@ Instruction utilisateur : développer N4, corriger les recettes déjà lancées 
 
 ## 113. Construction N4 CAP-10/17/19 sans extension des recettes
 Ajout des immeubles dans les sites existants, fiches logements versionnées (adresse, type, nombre de pièces, équipements, rattachement immeuble), contrôle même organisation/même site, sans créer de nouvelle unité facturable lors du rattachement. UI Web/Compose FR/EN/ff-CM. CAP-17 : catégorie de charge optionnelle et conservée sur devis/dépense, compatibilité des enregistrements existants. CAP-19 : filtre et comparaison par immeuble, agrégats dépenses par catégorie, filtres cumulables avec site/propriétaire. Aucun changement des recettes, aucune nouvelle assertion, aucun trigger push (skip ci). Photos de patrimoine, commission contractuelle et occupation par jour à compléter ; statut construit non qualifié, aucune promotion verte. Replay du run existant 46265726761 demandé uniquement pour son échec Maven HTTP 429, retour API success. Le run Chromium 46267106841 est corrigé dans le code mais son rerun GitHub sur SHA ancien ne contiendrait pas le correctif : validation reportée selon le gel des nouvelles campagnes. Le reçu de caution reste inchangé.
+
+
+## 114. Qualification ciblée des 16 sous-fonctionnalités des CAP-10/17/19/21 — 29 novembre 2026
+Périmètre autorisé : qualification existante uniquement ; aucun développement métier, aucune création de recette, aucune assertion supprimée, aucun workflow hors périmètre. Le replay Chromium 46270296102 (f09552d0, job 141369493188) est SUCCESS ; preuves SITE_REPORT_BROWSER_PASS, FINANCE_BROWSER_PASS, ADVANCE_REFUND_E2E_PASS, REBILL_FULL_SETTLEMENT_E2E_PASS, EXPENSE_PROOF_E2E_PASS, ACCOUNTING_E2E_PASS et REAL_CHROMIUM_PASS lues dans les journaux. Ce succès couvre les parcours historiques, pas une assertion dédiée aux nouvelles fonctionnalités. Replays existants SQL N4 et parcours natif uniquement sur 64b2388d (modifications de commentaires des deux workflows, aucun changement de comportement ni du code métier).
+
+- [46271523951](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46271523951) — LOYABLE N4 — real property rent ledger : completed/success.
+- [46271523931](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46271523931) — LOYABLE N1 — real native operator and tenant journeys : in_progress/en cours.
+
+| CAP | Sous-fonctionnalité | Statut | Motif et couverture |
+|---|---|---|---|
+| 10 | Création des immeubles | 🟡 | create_building absent des assertions existantes |
+| 10 | Rattachement logement/immeuble | 🟡 | save_unit_profile et contrôle même site non exercés |
+| 10 | Fiche détaillée du logement | 🟡 | lecture et persistance de unit_profiles non exercées |
+| 10 | Adresse, type, pièces, équipements | 🟡 | champs non vérifiés par recette |
+| 10 | Historique des fiches | 🟡 | versions successives non vérifiées |
+| 17 | Catégorisation des dépenses | 🟡 | devis et dépense vérifiés; catégorie non assertée |
+| 19 | Comparatif par logement | 🟡 | données sources et site vérifiés; agrégats par logement non assertés |
+| 19 | Comparatif par immeuble | 🟡 | agrégation par immeuble non exercée |
+| 19 | Rapport par propriétaire | 🟡 | filtre et totaux propriétaire non exercés |
+| 19 | Dépenses par catégorie | 🟡 | total dépenses vérifié; regroupement non asserté |
+| 19 | Logements vacants | 🟡 | nombre total et logements sous bail vérifiés; indicateur de vacance non asserté |
+| 19 | Proportion de logements loués | 🟡 | nombre sous bail vérifié; pourcentage non asserté |
+| 19 | Trésorerie nette enrichie | 🟡 | écritures avance/remboursement/refacturation testées historiquement; nouvelle synthèse non rapprochée |
+| 21 | Registre propriétaires gérés | 🟡 | create_principal non exercé |
+| 21 | Affectation des biens | 🟡 | assign_principal non exercé |
+| 21 | Historique des rattachements | 🟡 | dates d’effet et refus rétroactif non exercés |
+
+Bilan des 16 : 0 vert intégral, 16 jaunes (construites, qualification spécifique non démontrée), 0 rouge démontré sur ces sous-fonctionnalités. Les 9/9 derniers résultats historiques verts (révisions distinctes) ne signifient pas que ces 16 scénarios sont qualifiés. Aucune promotion automatique par succès des replays généraux ; couverture directe absente, non ajoutée conformément à l'interdiction. Les échecs éventuels de replays sont à relever sans attribuer arbitrairement leur cause à une fonctionnalité. Les autres écarts CAP et registre historique 32/44 inchangés. Aucune modification du cahier, aucun déploiement ni frais.
