@@ -49,10 +49,16 @@ export async function qualifyN4Remaining({p,tenantP,browser,bulk,w,advanced,prop
  await button(w,"Fiches locataires").click();const record=w.getByRole("region",{name:"Fiches locataires"});
  await field(record,"Dossier locataire").selectOption(propertyFixture.membership);
  await field(record,"Adresse email du locataire").fill("tenant-fixture@example.invalid");
- await field(record,"Civilité").selectOption("mme");
+ const civ=field(record,"Civilité");
+ assert.deepEqual(await civ.locator("option").allTextContents(),["Non renseignée","Monsieur","Madame","Mademoiselle"]);
+ await civ.selectOption("mlle");
+ await field(record,"Personne à contacter en cas d’urgence").fill("Contact urgence fixture");
+ await field(record,"Numéro de téléphone d’urgence").fill("");
+ assert.ok(await button(record,"Enregistrer les coordonnées").isDisabled());
+ await field(record,"Numéro de téléphone d’urgence").fill("699000002");
  await button(record,"Enregistrer les coordonnées").click();
  await record.getByRole("button",{name:"Enregistrer les coordonnées"}).waitFor();
- await p.waitForFunction(async membership=>{const r=await fetch("/session/property_workspace",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({app_code:"loyable",action:"property_workspace",operation:"list",input:{}})});return (await r.json()).data?.tenant_directory?.some(x=>x.id===membership&&x.email==="tenant-fixture@example.invalid"&&x.civilite==="mme")},propertyFixture.membership);
+ await p.waitForFunction(async membership=>{const r=await fetch("/session/property_workspace",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({app_code:"loyable",action:"property_workspace",operation:"list",input:{}})});return (await r.json()).data?.tenant_directory?.some(x=>x.id===membership&&x.email==="tenant-fixture@example.invalid"&&x.civilite==="mlle"&&x.contact_name==="Contact urgence fixture"&&x.contact_phone==="699000002")},propertyFixture.membership);
  console.log("LOYABLE_N4_CAP11_CONTACT_BROWSER_PASS");
  const finance=w.getByRole("region",{name:"Finances immobilières"});
  await button(finance,"Devis et dépenses").click();
