@@ -50,7 +50,8 @@ begin
  if i is null then raise exception 'sms intent';end if;
  if public.ly_bill_declare(owner_row.actor,owner_row.org,i,'SMSTEST01','699000002',now_at)<>'pending' or public.ly_bill_active(owner_row.org) then raise exception 'declaration alone';end if;
  if public.ly_bill_ingest_credit(dev,op.actor,gen_random_uuid(),'mtn_momo','SMSTEST01','699000001',2000,'699000002',now_at,now_at,repeat('a',64))<>'denied' then raise exception 'wrong receiver session';end if;
- if public.ly_bill_ingest_credit(dev,op.actor,sess,'mtn_momo','SMSTEST01','699000001',2000,'699000002',now_at,now_at,repeat('a',64))<>'confirmed' or not public.ly_bill_active(owner_row.org) then raise exception 'match';end if;
+ if public.ly_bill_ingest_credit(dev,op.actor,sess,'mtn_momo','SMSTEST01','699000001',2000,'699000002',now_at,now_at,repeat('a',64))<>'confirmed' then raise exception 'match result';end if;
+ if not public.ly_bill_active(owner_row.org) then raise exception 'match entitlement';end if;
  if public.ly_bill_ingest_credit(dev,op.actor,sess,'mtn_momo','SMSTEST01','699000001',2000,'699000002',now_at,now_at,repeat('a',64))<>'confirmed' or public.ly_bill_ingest_credit(dev,op.actor,sess,'mtn_momo','SMSTEST01','699000001',2001,'699000002',now_at,now_at,repeat('b',64))<>'denied' then raise exception 'replay';end if;
  if (select count(*) from public.ly_bill_period where org_id=owner_row.org)<>1 then raise exception 'duplicate payment';end if;
  if has_function_privilege('authenticated','public.ly_bill_ingest_credit(uuid,uuid,uuid,text,text,text,bigint,text,timestamptz,timestamptz,text)','EXECUTE') then raise exception 'capture ACL';end if;
