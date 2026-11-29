@@ -7,6 +7,8 @@ const copy={
 };
 export function BillingPanel({locale}:{locale:keyof typeof copy}){
  const t=copy[locale], [data,setData]=useState<any>(null),[intent,setIntent]=useState<any>(null),[cadence,setCadence]=useState("monthly"),[channel,setChannel]=useState("mtn_momo"),[code,setCode]=useState(""),[mine,setMine]=useState<string|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false);
+ const [reference,setReference]=useState(""),[payer,setPayer]=useState(""),[occurred,setOccurred]=useState("");
+ const declaration=locale==="en"?["Payment reference","Payer phone number","Payment time (Douala)","Submit declaration","Confirmed"]:locale==="ff-CM"?["Innol joɓdi","Limoore telefoon","Waktu joɓdi (Douala)","Neldu hollirde","Tabbitinaama"]:["Référence du paiement","Numéro du payeur","Date et heure du paiement (Douala)","Déclarer le paiement","Confirmé"];
  const id=useRef<string|null>(null);
  const money=(n:number)=>new Intl.NumberFormat(locale==="ff-CM"?"fr-CM":locale).format(n)+" FCFA";
  const date=(s:string)=>new Date(s).toLocaleString(locale==="ff-CM"?"fr-CM":locale,{timeZone:"Africa/Douala"});
@@ -15,6 +17,7 @@ export function BillingPanel({locale}:{locale:keyof typeof copy}){
   try{const r=await request(action,body);
    if(action==="billing_status"){setData(r);if(!r.active)setMine(null)}
    if(action==="billing_create_intent")setIntent(r.intent);
+   if(action==="billing_declare_credit"){setIntent((i:any)=>i?{...i,status:r.status}:i);setReference("");setPayer("");setOccurred("");setData(await request("billing_status"));}
    if(action==="billing_referral_code")setMine(r.active?r.code:null);
    if(action==="billing_attach_referral"){setCode("");setData(await request("billing_status"))}
   }catch{setError(true)}finally{setBusy(false)}
@@ -22,7 +25,7 @@ export function BillingPanel({locale}:{locale:keyof typeof copy}){
  return <section aria-label={t[0]}><h3>{t[0]}</h3><button disabled={busy} onClick={()=>void run("billing_status")}>{t[1]}</button>{data&&(data.configured?<><p>{data.active?t[5]:t[6]}</p><p>{t[2]} : {data.rooms}</p><p>{t[3]} : {money(data.monthly_amount)}</p><p>{t[4]} : {data.valid_until?date(data.valid_until):"—"}</p>
  <h4>{t[7]}</h4><select aria-label={t[7]} value={cadence} onChange={e=>{setCadence(e.target.value);id.current=null;setIntent(null)}}><option value="monthly">{t[8]}</option>{data.annual_amount!==null&&<option value="annual">{t[9]} — {money(data.annual_amount)}</option>}</select>
  <select aria-label="Mobile Money" value={channel} onChange={e=>{setChannel(e.target.value);id.current=null;setIntent(null)}}><option value="mtn_momo">MTN MoMo</option><option value="orange_money">Orange Money</option></select>
- <button disabled={busy||data.rooms<1||data.suspended} onClick={()=>{id.current??=crypto.randomUUID();void run("billing_create_intent",{request_id:id.current,cadence,channel})}}>{t[10]}</button>{intent&&<div role="status"><p>{money(intent.amount)} — {intent.status==="pending"?t[11]:intent.status}</p><p>{intent.status==="pending"?t[12]:""}</p><p>{t[22]}</p></div>}
+ <button disabled={busy||data.rooms<1||data.suspended} onClick={()=>{id.current??=crypto.randomUUID();void run("billing_create_intent",{request_id:id.current,cadence,channel})}}>{t[10]}</button>{intent&&<div role="status"><p>{money(intent.amount)} — {intent.status==="pending"?t[11]:intent.status}</p><p>{intent.status==="pending"?t[12]:""}</p><p>{t[22]}</p>{intent.status==="pending"&&<form onSubmit={e=>{e.preventDefault();void run("billing_declare_credit",{intent_id:intent.id,reference,payer,occurred_at:new Date(occurred+":00+01:00").toISOString()})}}><label>{declaration[0]}<input required maxLength={100} value={reference} onChange={e=>setReference(e.target.value.toUpperCase())}/></label><label>{declaration[1]}<input required inputMode="numeric" maxLength={9} value={payer} onChange={e=>setPayer(e.target.value.replace(/\D/g,""))}/></label><label>{declaration[2]}<input required type="datetime-local" value={occurred} onChange={e=>setOccurred(e.target.value)}/></label><button disabled={busy||reference.replace(/[^A-Z0-9]/g,"").length<6||!/^6\d{8}$/.test(payer)||!occurred}>{declaration[3]}</button></form>}</div>}
  <h4>{t[13]}</h4><button disabled={busy||!data.active} onClick={()=>void run("billing_referral_code")}>{t[13]}</button>{mine&&<code>{mine}</code>}<p>{t[14]} : {data.referrals.qualified} — {data.referrals.progress}/3</p>
  <label>{t[16]}<input value={code} maxLength={28} onChange={e=>setCode(e.target.value.toUpperCase())}/></label><button disabled={busy||!/^LYR-[A-F0-9]{24}$/.test(code)} onClick={()=>void run("billing_attach_referral",{code})}>{t[15]}</button>
  <h4>{t[19]}</h4>{data.history.map((p:any)=><p key={p.starts_at}>{date(p.starts_at)} – {date(p.ends_at)} · {p.rooms} · {money(p.amount)}</p>)}

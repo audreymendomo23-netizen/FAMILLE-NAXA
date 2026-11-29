@@ -7,7 +7,7 @@ const clear=h=>{for(const name of Object.values(names))set(h,name,"",0)};
 const reply=(status,body,h=new Headers())=>{h.set("Content-Type","application/json");h.set("Cache-Control","no-store");return new Response(JSON.stringify(body),{status,headers:h})};
 export async function handleBrowserSession(req,{endpoint,publicKey,fetcher=fetch}){
  const url=new URL(req.url);const action=url.pathname.split("/").pop();
- if(req.method!=="POST"||req.headers.get("origin")!==url.origin||req.headers.get("sec-fetch-site")==="cross-site"||!["login","refresh","logout","request_recovery","change_password","get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery","billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","operator_mfa_setup","operator_mfa_verify","provision_owner"].includes(action))return reply(403,{message:"Requête refusée."});
+ if(req.method!=="POST"||req.headers.get("origin")!==url.origin||req.headers.get("sec-fetch-site")==="cross-site"||!["login","refresh","logout","request_recovery","change_password","get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery","billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","operator_mfa_setup","operator_mfa_verify","provision_owner"].includes(action))return reply(403,{message:"Requête refusée."});
  let body;try{const raw=await req.text();if(raw.length>8192)throw Error();body=JSON.parse(raw);if(body.app_code!=="loyable"||body.action!==action)throw Error()}catch{return reply(400,{message:"Requête refusée."})}
  let api;try{api=new URL(endpoint);if(api.protocol!=="https:"||api.username||api.password||api.search||api.hash||!publicKey)throw Error()}catch{return reply(503,{message:"Service indisponible."})}
  const c=cookies(req),headers=new Headers(),isLogin=action==="login",remember=isLogin?body.remember_device===true:c.get(names.remember)==="yes";
@@ -16,11 +16,12 @@ export async function handleBrowserSession(req,{endpoint,publicKey,fetcher=fetch
  if(isLogin||action==="request_recovery"){input.identifier=String(body.identifier??"");if(isLogin)input.password=String(body.password??"");else input.request_note=String(body.request_note??"").slice(0,500)}
  if(action==="refresh"){if(!remember||!c.get(names.refresh))return reply(401,{message:"Session expirée."});input.refresh_token=c.get(names.refresh)}
  if(action==="change_password"){input.current_password=String(body.current_password??"");input.new_password=String(body.new_password??"");input.refresh_token=c.get(names.refresh)??""}
- const scoped=["change_password","logout","get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery","billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","operator_mfa_setup","operator_mfa_verify","provision_owner"].includes(action);if(action==="get_legal_documents"||action==="accept_legal_document")input.locale=body.locale;if(action==="accept_legal_document"){input.kind=body.kind;input.version=body.version;input.accepted=body.accepted===true}if(action==="complete_onboarding_step")input.step=body.step;
+ const scoped=["change_password","logout","get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery","billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","operator_mfa_setup","operator_mfa_verify","provision_owner"].includes(action);if(action==="get_legal_documents"||action==="accept_legal_document")input.locale=body.locale;if(action==="accept_legal_document"){input.kind=body.kind;input.version=body.version;input.accepted=body.accepted===true}if(action==="complete_onboarding_step")input.step=body.step;
  if(action==="provision_member"){input.role_code=body.role_code;input.organization_id=body.organization_id;input.display_name=body.display_name;input.site_ids=body.site_ids}
  if(action==="complete_recovery"){input.request_id=body.request_id;input.identity_check_note=body.identity_check_note}
  if(action==="billing_create_intent"){input.request_id=body.request_id;input.cadence=body.cadence;input.channel=body.channel}
  if(action==="billing_attach_referral")input.code=body.code;
+ if(action==="billing_declare_credit"){input.intent_id=body.intent_id;input.reference=body.reference;input.payer=body.payer;input.occurred_at=body.occurred_at;}
  if(action==="operator_mfa_verify"){input.factor_id=body.factor_id;input.code=body.code}
  if(action==="provision_owner"){input.organization_name=body.organization_name;input.display_name=body.display_name;input.identity_check_note=body.identity_check_note}
  const bearer=scoped?c.get(names.access):undefined;
@@ -48,6 +49,7 @@ export async function handleBrowserSession(req,{endpoint,publicKey,fetcher=fetch
   }
   if(action==="billing_referral_code"){if(typeof j.active!=="boolean"||j.active&&!/^LYR-[A-F0-9]{24}$/.test(j.code??""))throw Error("invalid referral");return reply(200,{active:j.active,code:j.active?j.code:null})}
   if(action==="billing_attach_referral")return reply(j.attached===true?200:409,{attached:j.attached===true});
+  if(action==="billing_declare_credit"){if(!["pending","confirmed"].includes(j.status))throw Error("invalid declaration");return reply(200,{status:j.status})}
   if(action==="operator_mfa_setup"){
    if(typeof j.enrollment_required!=="boolean"||!Array.isArray(j.factors)||!j.factors.length||j.factors.some(f=>!uuid.test(f.id??""))||j.enrollment_required&&(typeof j.secret!=="string"||!/^[A-Z2-7]+=*$/i.test(j.secret)))throw Error("invalid MFA setup");
    return reply(200,{enrollment_required:j.enrollment_required,factors:j.factors.map(f=>({id:f.id})),...(j.enrollment_required?{secret:j.secret}:{})});

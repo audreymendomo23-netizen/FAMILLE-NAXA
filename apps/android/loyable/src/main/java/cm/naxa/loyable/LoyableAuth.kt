@@ -51,7 +51,7 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   return NativeCredential(target.login,password)
  }
  fun billing(s:NativeSession,action:String,body:JSONObject=JSONObject()):JSONObject{
-  require(s.role=="owner"&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&action in setOf("billing_status","billing_create_intent","billing_referral_code","billing_attach_referral"))
+  require(s.role=="owner"&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&action in setOf("billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit"))
   val r=request(action,body,s.access)
   if(action=="billing_status"&&r.optBoolean("configured")){
    val rooms=r.getInt("rooms");require(rooms>=0&&r.getLong("monthly_amount")==rooms.toLong()*1000L)

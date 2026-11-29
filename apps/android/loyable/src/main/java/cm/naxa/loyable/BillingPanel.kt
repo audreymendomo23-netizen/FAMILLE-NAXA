@@ -25,6 +25,8 @@ private val billingCopy=mapOf(
  var intent by remember{mutableStateOf<JSONObject?>(null)}
  var code by remember{mutableStateOf("")};var mine by remember{mutableStateOf("")}
  var cadence by remember{mutableStateOf("monthly")};var channel by remember{mutableStateOf("mtn_momo")}
+ var reference by remember{mutableStateOf("")};var payer by remember{mutableStateOf("")};var occurred by remember{mutableStateOf("")}
+ val declaration=when(locale){"en"->listOf("Payment reference","Payer phone number","Payment time (Douala, YYYY-MM-DD HH:mm)","Submit declaration");"ff-CM"->listOf("Innol joɓdi","Limoore telefoon","Waktu joɓdi (Douala, YYYY-MM-DD HH:mm)","Neldu hollirde");else->listOf("Référence du paiement","Numéro du payeur","Date et heure du paiement (Douala, AAAA-MM-JJ HH:mm)","Déclarer le paiement")}
  var requestId by remember{mutableStateOf<String?>(null)}
  var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)}
  fun money(n:Long)=NumberFormat.getIntegerInstance(Locale.forLanguageTag(if(locale=="ff-CM")"fr-CM" else locale)).format(n)+" FCFA"
@@ -35,6 +37,7 @@ private val billingCopy=mapOf(
     when(name){
      "billing_status"->{data=r;if(!r.optBoolean("active"))mine=""}
      "billing_create_intent"->intent=r.getJSONObject("intent")
+     "billing_declare_credit"->{intent=intent?.let{JSONObject(it.toString()).put("status",r.getString("status"))};reference="";payer="";occurred="";data=withContext(Dispatchers.IO){api.billing(s,"billing_status")}}
      "billing_referral_code"->mine=if(r.optBoolean("active"))r.getString("code") else ""
      "billing_attach_referral"->{code="";data=withContext(Dispatchers.IO){api.billing(s,"billing_status")}}
     }
@@ -54,7 +57,13 @@ private val billingCopy=mapOf(
     val id=requestId?:UUID.randomUUID().toString().also{requestId=it}
     action("billing_create_intent",JSONObject().put("request_id",id).put("cadence",cadence).put("channel",channel))
    }){Text(t[10])}
-   intent?.let{i->Text(money(i.getLong("amount"))+" — "+if(i.getString("status")=="pending")t[11] else i.getString("status"));if(i.getString("status")=="pending")Text(t[12])}
+   intent?.let{i->Text(money(i.getLong("amount"))+" — "+if(i.getString("status")=="pending")t[11] else i.getString("status"));if(i.getString("status")=="pending"){
+    Text(t[12]);OutlinedTextField(reference,{reference=it.uppercase().take(100)},label={Text(declaration[0])},enabled=!busy,modifier=Modifier.fillMaxWidth())
+    OutlinedTextField(payer,{payer=it.filter{c->c in '0'..'9'}.take(9)},label={Text(declaration[1])},enabled=!busy,modifier=Modifier.fillMaxWidth())
+    OutlinedTextField(occurred,{occurred=it.take(16)},label={Text(declaration[2])},enabled=!busy,modifier=Modifier.fillMaxWidth())
+    val iso=runCatching{java.time.LocalDateTime.parse(occurred.replace(" ","T")).atOffset(java.time.ZoneOffset.ofHours(1)).toInstant().toString()}.getOrNull()
+    Button(enabled=!busy&&reference.filter{it in 'A'..'Z'||it in '0'..'9'}.length>=6&&payer.matches(Regex("6[0-9]{8}"))&&iso!=null,onClick={action("billing_declare_credit",JSONObject().put("intent_id",i.getString("id")).put("reference",reference).put("payer",payer).put("occurred_at",iso))}){Text(declaration[3])}
+   }}
    Button(enabled=!busy&&d.optBoolean("active"),onClick={action("billing_referral_code")}){Text(t[13])};if(mine.isNotBlank())Text(mine)
    val refs=d.getJSONObject("referrals");Text(t[14]+" : "+refs.getInt("qualified")+" — "+refs.getInt("progress")+"/3")
    OutlinedTextField(code,{code=it.uppercase().take(28)},label={Text(t[16])},enabled=!busy,modifier=Modifier.fillMaxWidth())
