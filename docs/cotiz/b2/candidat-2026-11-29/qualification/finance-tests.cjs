@@ -45,7 +45,7 @@
  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor();await page.locator('input[name=phone]').first().fill(phone);await page.locator('input[name=password]').fill(fixturePassword);const financeLogin=page.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');await page.getByRole('button',{name:'Continuer',exact:true}).click();const financeSession=await financeLogin;assert.equal(financeSession.status(),200);uiToken=(await financeSession.json()).access_token;await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).waitFor();
  await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();await page.getByRole('heading',{name:'Cotisations et cycles',exact:true}).waitFor();await page.getByTestId('cotiz-finance-group').selectOption({label:'B2 Fixture'});await page.getByText('Fixture B2 cycle',{exact:false}).first().waitFor();
  const r=await fetch(apiUrl+'/rest/v1/cz_b2_declarations?select=*',{headers:{apikey:process.env.ANON_KEY,Authorization:'Bearer '+b2member}});assert(!r.ok);
- const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,13);
+ const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,14);
  });
  await check('B2_06_DISCREPANCY_PLAN_AND_RESOLUTION',async()=>{
  const d=await ok('b2_declare',{...bp(),obligation_id:b2ob,amount_xaf:500,method:'cash',reference:'FIXTURE-DIFF-001'},b2member);await ok('b2_proof',{...bp(),id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...bp(),id:d.id,reason:'fixture'},uiToken);
@@ -79,4 +79,11 @@
  await ok('b2_swap_decide',{...c,id:sw.id,state:'consented'},b2member);await ok('b2_swap_approve',{...c,id:sw.id},b2controller);
  const sn=await ok('b2_snapshot',g,uiToken);assert.equal(sn.turns.find(x=>x.id===f.id).position,2);assert.equal(sn.turns.find(x=>x.id===v2.id).position,1);assert.equal(sn.turn_swaps.find(x=>x.id===sw.id).state,'approved');
  assert.notEqual((await gateway('b2_cycle_close_request',c,uiToken)).status,200);assert.notEqual((await gateway('b2_cycle_close',c,b2controller)).status,200);
+ });
+ await check('B2_09_PRIVATE_EVIDENCE_DEFAULT_LOCK_AND_STORAGE_ACL',async()=>{
+ const r=await gateway('b2_evidence_upload',{group_id:b2group,id:b2decl,mime:'application/pdf',data:'JVBERi0='},b2member);assert.equal(r.status,403);
+ const f=await gateway('b2_evidence_download',{group_id:b2group,id:crypto.randomUUID()},b2member);assert.equal(f.status,403);
+ const q=await db.query("select public,file_size_limit from storage.buckets where id='cotiz-b2-proof-private'");assert.equal(q.rows[0].public,false);assert.equal(Number(q.rows[0].file_size_limit),5242880);
+ const p=await db.query("select count(*)::int n from storage.objects where bucket_id='cotiz-b2-proof-private'");assert.equal(p.rows[0].n,0);
+ const a=await db.query("select has_function_privilege('authenticated','public.cz_b2_evidence_access(uuid,uuid,uuid,uuid,text,uuid,text,text,int,text)','EXECUTE') a,has_table_privilege('authenticated','public.cz_b2_evidence','SELECT') b");assert.equal(a.rows[0].a,false);assert.equal(a.rows[0].b,false);
  });

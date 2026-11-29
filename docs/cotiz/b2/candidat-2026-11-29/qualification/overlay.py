@@ -4,7 +4,35 @@ root=Path(sys.argv[1])
 def patch(path,old,new):
  p=root/path;s=p.read_text();assert s.count(old)==1,(path,old,s.count(old));p.write_text(s.replace(old,new))
 gw='docs/cotiz/b1/gateway/index.ts'
-patch(gw," if(action.startsWith('invite_link_')){", """ if(action.startsWith('b2_')){
+patch(gw," if(action.startsWith('invite_link_')){", """ if(action==='b2_evidence_upload'||action==='b2_evidence_download'){
+ if(Deno.env.get('COTIZ_B2_PROOF_APPROVED')!=='true')return reply({error:'proof_not_enabled'},403);
+ const gid=String(payload.group_id||''),id=String(payload.id||'');if(!uuid.test(gid)||!uuid.test(id))return reply({error:'invalid_request'},400);
+ const args={p_actor:user.id,p_session:claims.session_id,p_group:gid,p_id:id,p_request:request_id};
+ const digestBytes=async(d:Uint8Array)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new Uint8Array(d)))).map(x=>x.toString(16).padStart(2,'0')).join('');
+ if(action==='b2_evidence_download'){
+ const e=await rpc('cz_b2_evidence_access',{...args,p_mode:'read'});
+ const r=await fetch(base+'/storage/v1/object/authenticated/cotiz-b2-proof-private/'+e.key,{headers:{apikey:secret,Authorization:'Bearer '+secret}});
+ if(!r.ok)return reply({error:'document_unavailable'},404);
+ const bytes=new Uint8Array(await r.arrayBuffer());if(bytes.length!==e.bytes||await digestBytes(bytes)!==e.sha256)return reply({error:'integrity_failure'},409);
+ return new Response(bytes,{headers:{...headers,'Content-Type':e.mime,'Content-Disposition':'attachment','X-Content-Type-Options':'nosniff'}});
+ }
+ const mime=String(payload.mime||'');if(!['image/jpeg','image/png','application/pdf'].includes(mime))return reply({error:'invalid_document'},400);
+ const bytes=Uint8Array.from(atob(String(payload.data||'')),c=>c.charCodeAt(0));
+ const magic=mime==='image/jpeg'?bytes[0]===255&&bytes[1]===216&&bytes[2]===255:mime==='image/png'?bytes.slice(0,8).join(',')==='137,80,78,71,13,10,26,10':new TextDecoder().decode(bytes.slice(0,5))==='%PDF-';
+ if(!magic||bytes.length>5242880)return reply({error:'invalid_document'},400);
+ const meta={...args,p_mime:mime,p_bytes:bytes.length,p_sha:await digestBytes(bytes)};
+ const allowed=await rpc('cz_b2_evidence_access',{...meta,p_mode:'prepare'});
+ if(allowed.state==='acknowledged')return reply({state:'acknowledged',id:allowed.id});
+ const scanUrl=Deno.env.get('COTIZ_PRIVATE_SCANNER_URL')||'',scanToken=Deno.env.get('COTIZ_PRIVATE_SCANNER_TOKEN')||'';
+ if(!scanUrl.startsWith('https://')||!scanToken)return reply({error:'scanner_unavailable'},503);
+ const scan=await fetch(scanUrl,{method:'POST',headers:{Authorization:'Bearer '+scanToken,'Content-Type':mime},body:bytes});if(!scan.ok||(await scan.json()).clean!==true)return reply({error:'document_refused'},400);
+ const key=gid+'/'+id+'/'+crypto.randomUUID();
+ const up=await fetch(base+'/storage/v1/object/cotiz-b2-proof-private/'+key,{method:'POST',headers:{apikey:secret,Authorization:'Bearer '+secret,'Content-Type':mime},body:bytes});if(!up.ok)throw Error('storage');
+ // If SQL fails, remove only this newly written object; never delete a previous receipt.
+ const cleanup=async()=>{await fetch(base+'/storage/v1/object/cotiz-b2-proof-private',{method:'DELETE',headers:{apikey:secret,Authorization:'Bearer '+secret,'Content-Type':'application/json'},body:JSON.stringify({prefixes:[key]})}).catch(()=>{});};
+ try{const result=await rpc('cz_b2_evidence_access',{...meta,p_mode:'attach',p_key:key});if(result.key!==key)await cleanup();return reply({state:'acknowledged',id:result.id});}catch(e){await cleanup();throw e;}
+ }
+ if(action.startsWith('b2_')){
  const fields:Record<string,string[]>={b2_turn_plan_approve:[],b2_swap_propose:["first_turn","second_turn","reason"],b2_swap_decide:["id","state"],b2_swap_approve:["id"],b2_cycle_close_request:[],b2_discrepancy_plan:["id","reason","due"],b2_discrepancy_resolve:["id","reason","observed_xaf"],b2_schedule_add:["id","due","amount_xaf"],b2_guarantor_offer:["id","member_id"],b2_guarantor_decide:["id","state"],b2_schedule_declare:["id","amount_xaf"],b2_schedule_review:["id","state"],b2_snapshot:[],b2_receipt:['id'],b2_cycle_create:['label','mode','amount_xaf','due'],b2_parts_set:['member_id','parts'],b2_cycle_open:[],b2_declare:['obligation_id','amount_xaf','method','reference'],b2_proof:['id','reason'],b2_confirm:['id','reason'],b2_contest:['id','reason'],b2_reject:['id','reason'],b2_reverse:['id','reason'],b2_reconcile:['id','observed_xaf','reason'],b2_turn_designate:['member_id','position','part_no'],b2_turn_remit:['id','reason'],b2_case_create:['kind','label','amount_xaf','due','reviewer'],b2_case_submit:['id'],b2_case_review:['id','state'],b2_case_close:['id'],b2_cycle_close:[]};
  if(!Object.hasOwn(fields,action))return reply({error:'invalid_request'},400);
  const clean:Record<string,unknown>={group_id:payload.group_id};
@@ -19,7 +47,8 @@ patch(gw," if(action.startsWith('invite_link_')){", """ if(action.startsWith('b2
  return reply(await rpc('cz_b2_action',{p_actor:user.id,p_session:claims.session_id,p_action:action,p_payload:clean,p_request:request_id}));
  }
  if(action.startsWith('invite_link_')){""")
-patch(gw,"path.startsWith('/rest/v1/rpc/cz_b1_')","(path.startsWith('/rest/v1/rpc/cz_b1_')||path==='/rest/v1/rpc/cz_b2_action')")
+patch(gw,"path.startsWith('/rest/v1/rpc/cz_b1_')","(path.startsWith('/rest/v1/rpc/cz_b1_')||path.startsWith('/rest/v1/rpc/cz_b2_'))")
+patch(gw,"action!=='kyc_upload'&&raw.length>32768","!['kyc_upload','b2_evidence_upload'].includes(action)&&raw.length>32768")
 w='apps/web/cotiz/src/main.tsx'
 patch(w,"import {KycEditor}","import {Finance} from './Finance';import {KycEditor}")
 patch(w,"['groups',t('Mes tontines','My tontines')]","['finance',t('Cotisations et cycles','Contributions and cycles')],['groups',t('Mes tontines','My tontines')]")
@@ -31,4 +60,4 @@ patch(a,' when(page){',' when(page){\n "Finance"->FinanceWorkspace(me?.optJSONAr
 p=root/'qualification/local-live.cjs';s=p.read_text();tail="\n }catch(e){console.error(String(e));process.exitCode=1}finally"
 assert s.count(tail)==1 and 'result.length!==20' in s
 extra=Path(__file__).with_name('finance-tests.cjs').read_text()
-p.write_text(s.replace(tail,'\n'+extra+tail).replace('result.length!==20','result.length!==28'))
+p.write_text(s.replace(tail,'\n'+extra+tail).replace('result.length!==20','result.length!==29'))
