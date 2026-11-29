@@ -45,7 +45,7 @@
  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor();await page.locator('input[name=phone]').first().fill(phone);await page.locator('input[name=password]').fill(fixturePassword);const financeLogin=page.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');await page.getByRole('button',{name:'Continuer',exact:true}).click();const financeSession=await financeLogin;assert.equal(financeSession.status(),200);uiToken=(await financeSession.json()).access_token;await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).waitFor();
  await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();await page.getByRole('heading',{name:'Cotisations et cycles',exact:true}).waitFor();await page.getByTestId('cotiz-finance-group').selectOption({label:'B2 Fixture'});const cycleSelect=page.getByTestId('cotiz-finance-cycle');await cycleSelect.selectOption(b2cycle);assert.equal(await cycleSelect.inputValue(),b2cycle);assert.match(await cycleSelect.locator('option:checked').textContent(),/Fixture B2 cycle/);
  const r=await fetch(apiUrl+'/rest/v1/cz_b2_declarations?select=*',{headers:{apikey:process.env.ANON_KEY,Authorization:'Bearer '+b2member}});assert(!r.ok);
- const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,20);
+ const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,21);
  });
  await check('B2_06_DISCREPANCY_PLAN_AND_RESOLUTION',async()=>{
  const d=await ok('b2_declare',{...bp(),obligation_id:b2ob,amount_xaf:500,method:'cash',reference:'FIXTURE-DIFF-001'},b2member);await ok('b2_proof',{...bp(),id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...bp(),id:d.id,reason:'fixture'},uiToken);
@@ -190,4 +190,27 @@
  assert.deepEqual(await ok('b2_turn_ack',{...c,id:turn.id},b2member,req),ack);
  assert.notEqual((await gateway('b2_turn_ack',{...c,id:turn.id},b2member)).status,200);
  assert((await ok('b2_snapshot',g,b2member)).turns.find(x=>x.id===turn.id).acknowledged_at);
+ });
+ await check('B2_17_SPECIAL_OBLIGATIONS_FROZEN_WITHOUT_EXTRA_TURNS',async()=>{
+ const g={group_id:b2group},cid=(await ok('b2_cycle_create',{...g,label:'Special fixture',mode:'fixed',amount_xaf:100,due:'2027-01-01'},uiToken)).id,c={...g,cycle_id:cid};
+ const day=(await db.query("select (now() at time zone 'Africa/Douala')::date::text d")).rows[0].d;
+ await ok('b2_parts_set',{...c,member_id:b2memberId,parts:1},uiToken);
+ await ok('b2_reminder_policy',{...c,reminder_days:5},uiToken);
+ for(const kind of ['special','exceptional','solidarity'])await ok('b2_extra_obligation',{...c,member_id:b2memberId,obligation_kind:kind,label:'Fixture '+kind,amount_xaf:50,due:day},uiToken);
+ await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:1,position:1},uiToken);await ok('b2_turn_plan_approve',c,b2controller);
+ assert.notEqual((await gateway('b2_extra_obligation',{...c,member_id:b2memberId,obligation_kind:'special',label:'Late fixture',amount_xaf:50,due:day},uiToken)).status,200);
+ assert.notEqual((await gateway('b2_reminder_policy',{...c,reminder_days:10},uiToken)).status,200);
+ await ok('b2_cycle_open',c,uiToken);const sn=await ok('b2_snapshot',g,b2member);
+ assert.equal(sn.obligations.filter(x=>x.cycle_id===cid).length,4);assert.equal(sn.turns.filter(x=>x.cycle_id===cid).length,1);assert.equal(sn.reminders.filter(x=>x.cycle_id===cid).length,3);
+ });
+ await check('B2_18_PRIVATE_REMINDER_READ_STAGE_AND_SETTLEMENT',async()=>{
+ const g={group_id:b2group},sn=await ok('b2_snapshot',g,b2member),cy=sn.cycles.find(x=>x.label==='Special fixture'),c={...g,cycle_id:cy.id},r=sn.reminders.find(x=>x.cycle_id===cy.id);
+ assert.equal(r.stage,'due');assert.equal(r.read,false);
+ assert.notEqual((await gateway('b2_reminder_read',{...c,id:r.id,stage:r.stage},uiToken)).status,200);
+ assert.notEqual((await gateway('b2_reminder_read',{...c,id:r.id,stage:'overdue'},b2member)).status,200);
+ const req=crypto.randomUUID(),p={...c,id:r.id,stage:r.stage};const ack=await ok('b2_reminder_read',p,b2member,req);assert.deepEqual(await ok('b2_reminder_read',p,b2member,req),ack);
+ assert.equal((await ok('b2_snapshot',g,b2member)).reminders.find(x=>x.id===r.id).read,true);
+ const d=await ok('b2_declare',{...c,obligation_id:r.id,amount_xaf:50,method:'bank',reference:'FIXTURE-SPECIAL-001'},b2member);await ok('b2_proof',{...c,id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...c,id:d.id,reason:'fixture confirmed'},uiToken);
+ assert(!(await ok('b2_snapshot',g,b2member)).reminders.some(x=>x.id===r.id));
+ assert.equal((await db.query('select count(*)::int n from public.cz_b2_reminder_reads where obligation_id=$1',[r.id])).rows[0].n,1);
  });

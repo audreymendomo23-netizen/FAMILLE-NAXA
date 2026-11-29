@@ -2,8 +2,9 @@
 begin;
 create table public.cz_b2_cycles(id uuid primary key default gen_random_uuid(),group_id uuid not null references public.cz_b1_groups(id),label text not null check(length(label) between 1 and 120),mode text not null check(mode in ('fixed','random','vote','negotiated','conditional')),state text not null default 'draft' check(state in ('draft','open','closed')),rules_version int not null,unit_xaf bigint not null check(unit_xaf between 1 and 1000000000),due date not null,created_at timestamptz not null default now(),closed_at timestamptz);
 alter table public.cz_b2_cycles add column plan_approved_by uuid references public.cz_b1_profiles(id), add column plan_approved_at timestamptz, add column closure_requested_by uuid references public.cz_b1_profiles(id), add column closure_requested_at timestamptz;
+alter table public.cz_b2_cycles add column reminder_days int not null default 3 check(reminder_days between 0 and 30);
 create table public.cz_b2_parts(cycle_id uuid references public.cz_b2_cycles(id),member_id uuid references public.cz_b1_profiles(id),parts int not null check(parts between 1 and 100),unit_override_xaf bigint check(unit_override_xaf between 1 and 1000000000),due_override date,primary key(cycle_id,member_id));
-create table public.cz_b2_obligations(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),member_id uuid not null references public.cz_b1_profiles(id),part_no int not null check(part_no>0),amount_xaf bigint not null check(amount_xaf>0),due date not null,kind text not null default 'ordinary' check(kind in ('ordinary','variable')),unique(cycle_id,member_id,part_no));
+create table public.cz_b2_obligations(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),member_id uuid not null references public.cz_b1_profiles(id),part_no int not null check(part_no>0),amount_xaf bigint not null check(amount_xaf>0),due date not null,kind text not null default 'ordinary' check(kind in ('ordinary','variable','special','exceptional','solidarity')),label text check(length(label) between 2 and 120),unique(cycle_id,member_id,part_no));
 create table public.cz_b2_payment_batches(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),actor uuid not null references public.cz_b1_profiles(id),amount_xaf bigint not null check(amount_xaf between 1 and 1000000000),method text not null check(method in ('cash','mtn_momo','orange_money','bank')),reference_hash text not null check(length(reference_hash)=64 and reference_hash !~ '[^0-9a-f]'),reference_mask text not null check(length(reference_mask)<=12),created_at timestamptz not null default now(),unique(method,reference_hash));
 create table public.cz_b2_declarations(id uuid primary key default gen_random_uuid(),obligation_id uuid not null references public.cz_b2_obligations(id),actor uuid not null references public.cz_b1_profiles(id),amount_xaf bigint not null check(amount_xaf between 1 and 1000000000),method text not null check(method in ('cash','mtn_momo','orange_money','bank')),reference_hash text not null check(reference_hash ~ '^[0-9a-f]{64}$'),reference_mask text not null check(length(reference_mask)<=12),state text not null default 'declared' check(state in ('declared','justified','confirmed','rejected','contested','reversed')),proof_note text,verifier uuid references public.cz_b1_profiles(id),created_at timestamptz not null default now(),verified_at timestamptz,batch_id uuid references public.cz_b2_payment_batches(id));
 create unique index cz_b2_single_reference on public.cz_b2_declarations(method,reference_hash) where batch_id is null;
@@ -30,13 +31,14 @@ create table public.cz_b2_cash_counts(id uuid primary key default gen_random_uui
 create unique index cz_b2_cash_count_resolution on public.cz_b2_cash_counts(resolves_id) where resolves_id is not null and state in ('pending','matched');
 create table public.cz_b2_cash_periods(id uuid primary key default gen_random_uuid(),cashbox_id uuid not null references public.cz_b2_cashboxes(id),kind text not null check(kind in ('day','week','month')),from_date date not null,through_date date not null,requested_by uuid not null references public.cz_b1_profiles(id),approved_by uuid references public.cz_b1_profiles(id),state text not null default 'pending' check(state in ('pending','closed','cancelled')),report jsonb not null default '{}'::jsonb,created_at timestamptz not null default now(),closed_at timestamptz,check(from_date<=through_date),check(requested_by<>approved_by));
 create unique index cz_b2_cash_period_unique on public.cz_b2_cash_periods(cashbox_id,kind,from_date,through_date) where state<>'cancelled';
+create table public.cz_b2_reminder_reads(obligation_id uuid not null references public.cz_b2_obligations(id),member_id uuid not null references public.cz_b1_profiles(id),stage text not null check(stage in ('upcoming','due','overdue')),read_at timestamptz not null default now(),primary key(obligation_id,member_id,stage));
 do $acl$ declare t text; begin
- foreach t in array array['cycles','parts','obligations','payment_batches','declarations','ledger','reconciliation','turns','turn_swaps','cases','case_schedule','case_events','guarantors','discrepancy_events','evidence','closure_reports','cashboxes','cash_movements','cash_counts','cash_periods'] loop
+ foreach t in array array['cycles','parts','obligations','payment_batches','declarations','ledger','reconciliation','turns','turn_swaps','cases','case_schedule','case_events','guarantors','discrepancy_events','evidence','closure_reports','cashboxes','cash_movements','cash_counts','cash_periods','reminder_reads'] loop
  execute format('alter table public.%I enable row level security','cz_b2_'||t);
  execute format('revoke all on public.%I from public,anon,authenticated','cz_b2_'||t);
  execute format('grant select,insert,update on public.%I to service_role','cz_b2_'||t);
  end loop;
- revoke update,delete,truncate on public.cz_b2_ledger,public.cz_b2_discrepancy_events,public.cz_b2_evidence,public.cz_b2_closure_reports,public.cz_b2_payment_batches from service_role;
+ revoke update,delete,truncate on public.cz_b2_ledger,public.cz_b2_discrepancy_events,public.cz_b2_evidence,public.cz_b2_closure_reports,public.cz_b2_payment_batches,public.cz_b2_reminder_reads from service_role;
 end $acl$;
 create index cz_b2_obligation_member on public.cz_b2_obligations(cycle_id,member_id);
 create index cz_b2_declaration_obligation on public.cz_b2_declarations(obligation_id);
@@ -74,6 +76,7 @@ begin
  'cash_movements',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_cash_movements x join public.cz_b2_cashboxes b on b.id=x.cashbox_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer or b.responsible=p_actor)),'[]'),
  'cash_counts',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_cash_counts x join public.cz_b2_cashboxes b on b.id=x.cashbox_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer or b.responsible=p_actor)),'[]'),
  'cash_periods',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_cash_periods x join public.cz_b2_cashboxes b on b.id=x.cashbox_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer or b.responsible=p_actor)),'[]'),
+ 'reminders',coalesce((select jsonb_agg(jsonb_build_object('id',b.id,'cycle_id',b.cycle_id,'part_no',b.part_no,'due',b.due,'kind',b.kind,'remaining_xaf',b.amount_xaf-q.confirmed,'stage',q.stage,'read',exists(select 1 from public.cz_b2_reminder_reads rr where rr.obligation_id=b.id and rr.member_id=p_actor and rr.stage=q.stage)) order by b.due,b.id) from public.cz_b2_obligations b join public.cz_b2_cycles z on z.id=b.cycle_id cross join lateral (select coalesce((select sum(d1.amount_xaf) from public.cz_b2_declarations d1 where d1.obligation_id=b.id and d1.state='confirmed'),0) confirmed,case when b.due<business_day then 'overdue' when b.due=business_day then 'due' else 'upcoming' end stage) q where z.group_id=gid and z.state='open' and b.member_id=p_actor and b.due<=business_day+z.reminder_days and q.confirmed<b.amount_xaf),'[]'),
  'actor_id',p_actor,'manager',manager,'controller',reviewer,'custody',false);
  end if;
  if p_action='b2_receipt' then
@@ -92,7 +95,24 @@ begin
  select * into c from public.cz_b2_cycles where id=cid and group_id=gid for update;
  if not found or c.state='closed' then raise exception 'forbidden';end if;
  if c.closure_requested_by is not null and p_action not in ('b2_cycle_close','b2_cycle_close_cancel') then raise exception 'closure pending';end if;
- if p_action='b2_parts_set' then
+ if p_action='b2_reminder_policy' then
+ if not manager or c.state<>'draft' or c.plan_approved_by is not null then raise exception 'forbidden';end if;
+ update public.cz_b2_cycles set reminder_days=(p_payload->>'reminder_days')::int where id=cid;tid=cid;
+ elsif p_action='b2_extra_obligation' then
+ if not manager or c.state<>'draft' or c.plan_approved_by is not null or c.rules_version<>g.version then raise exception 'forbidden';end if;
+ target=(p_payload->>'member_id')::uuid;kind=p_payload->>'obligation_kind';why=trim(coalesce(p_payload->>'label',''));
+ if kind not in ('special','exceptional','solidarity') or length(why) not between 2 and 120 or not exists(select 1 from public.cz_b2_parts p join public.cz_b1_memberships m on m.group_id=gid and m.member_id=p.member_id join public.cz_b1_profiles pp on pp.id=p.member_id where p.cycle_id=cid and p.member_id=target and m.active and pp.verified and pp.phone_verified) then raise exception 'forbidden';end if;
+ select greatest(100,coalesce(max(b.part_no),100))+1 into pos from public.cz_b2_obligations b where b.cycle_id=cid and b.member_id=target;
+ amount=(p_payload->>'amount_xaf')::bigint;if amount is null or amount not between 1 and 1000000000 or pos>200 then raise exception 'invalid amount';end if;
+ insert into public.cz_b2_obligations(cycle_id,member_id,part_no,amount_xaf,due,kind,label) values(cid,target,pos,amount,(p_payload->>'due')::date,kind,why) returning id into tid;
+ elsif p_action='b2_reminder_read' then
+ if c.state<>'open' then raise exception 'forbidden';end if;
+ select * into o from public.cz_b2_obligations b where b.id=(p_payload->>'id')::uuid and b.cycle_id=cid and b.member_id=p_actor;
+ if not found or o.due>business_day+c.reminder_days or o.amount_xaf<=coalesce((select sum(x.amount_xaf) from public.cz_b2_declarations x where x.obligation_id=o.id and x.state='confirmed'),0) then raise exception 'forbidden';end if;
+ kind=case when o.due<business_day then 'overdue' when o.due=business_day then 'due' else 'upcoming' end;
+ if p_payload->>'stage' is distinct from kind then raise exception 'conflict';end if;
+ insert into public.cz_b2_reminder_reads(obligation_id,member_id,stage) values(o.id,p_actor,kind) on conflict do nothing;tid=o.id;
+ elsif p_action='b2_parts_set' then
  if not manager or c.state<>'draft' or c.plan_approved_by is not null or exists(select 1 from public.cz_b2_turns x where x.cycle_id=cid) then raise exception 'forbidden';end if;
  target=(p_payload->>'member_id')::uuid;
  if not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id where m.group_id=gid and m.member_id=target and m.active and p.verified and p.phone_verified) then raise exception 'forbidden';end if;
@@ -100,7 +120,8 @@ begin
  elsif p_action='b2_cycle_open' then
  if not manager or c.state<>'draft' or c.rules_version<>g.version or not exists(select 1 from public.cz_b2_parts where cycle_id=cid) then raise exception 'forbidden';end if;
  if exists(select 1 from public.cz_b2_parts x where x.cycle_id=cid and not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id where m.group_id=gid and m.member_id=x.member_id and m.active and p.verified and p.phone_verified)) then raise exception 'forbidden';end if;
- -- The complete governance approval is not yet available: only the fixed documentary mode in the candidate.
+ if exists(select 1 from public.cz_b2_obligations b where b.cycle_id=cid and not exists(select 1 from public.cz_b2_parts p join public.cz_b1_memberships m on m.group_id=gid and m.member_id=p.member_id join public.cz_b1_profiles pp on pp.id=p.member_id where p.cycle_id=cid and p.member_id=b.member_id and m.active and pp.verified and pp.phone_verified)) then raise exception 'forbidden';end if;
+ -- Only fixed and negotiated modes are enabled pending remaining governance.
  if c.mode not in ('fixed','negotiated') then raise exception 'mode not enabled';end if;
  if c.plan_approved_by is null or c.plan_approved_by=p_actor or not exists(select 1 from public.cz_b1_mandates m join public.cz_b1_memberships mm on mm.group_id=m.group_id and mm.member_id=m.member_id join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=c.plan_approved_by and m.role='controller' and m.state='accepted' and (m.expires_at is null or m.expires_at>now()) and mm.active and pp.verified and pp.phone_verified) or (select count(*) from public.cz_b2_turns where cycle_id=cid)<>(select coalesce(sum(parts),0) from public.cz_b2_parts where cycle_id=cid) then raise exception 'plan not approved';end if;
  insert into public.cz_b2_obligations(cycle_id,member_id,part_no,amount_xaf,due,kind) select cid,x.member_id,i,coalesce(x.unit_override_xaf,c.unit_xaf),coalesce(x.due_override,c.due),case when x.unit_override_xaf is null then 'ordinary' else 'variable' end from public.cz_b2_parts x cross join lateral generate_series(1,x.parts) i where x.cycle_id=cid;
@@ -354,7 +375,7 @@ begin
  if c.state<>'open' or (p_action='b2_cycle_close_request' and (not manager or c.closure_requested_by is not null)) or (p_action='b2_cycle_close' and (not reviewer or manager or c.closure_requested_by is null or c.closure_requested_by=p_actor)) then raise exception 'forbidden';end if;
  if exists(select 1 from public.cz_b2_obligations b where b.cycle_id=cid and b.amount_xaf<>coalesce((select sum(x.amount_xaf) from public.cz_b2_declarations x where x.obligation_id=b.id and x.state='confirmed'),0))
  or exists(select 1 from public.cz_b2_declarations x join public.cz_b2_obligations b on b.id=x.obligation_id where b.cycle_id=cid and (x.state in ('declared','justified','contested') or (x.state='confirmed' and not exists(select 1 from public.cz_b2_reconciliation r where r.declaration_id=x.id and (r.state='matched' or exists(select 1 from public.cz_b2_discrepancy_events e where e.reconciliation_id=r.id and e.kind='resolved'))))))
- or (select count(*) from public.cz_b2_turns where cycle_id=cid and state='remitted' and acknowledged_at is not null)<>(select count(*) from public.cz_b2_obligations where cycle_id=cid)
+ or (select count(*) from public.cz_b2_turns where cycle_id=cid and state='remitted' and acknowledged_at is not null)<>(select count(*) from public.cz_b2_obligations b where b.cycle_id=cid and b.kind in ('ordinary','variable'))
  or exists(select 1 from public.cz_b2_cases where cycle_id=cid and state<>'closed') or exists(select 1 from public.cz_b2_turn_swaps where cycle_id=cid and state='pending') or exists(select 1 from public.cz_b2_cashboxes b where b.cycle_id=cid and (exists(select 1 from public.cz_b2_cash_movements x where x.cashbox_id=b.id and x.state='pending') or exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=b.id and x.state in ('pending','difference')) or exists(select 1 from public.cz_b2_cash_periods x where x.cashbox_id=b.id and x.state='pending'))) then raise exception 'closure incomplete';end if;
  if p_action='b2_cycle_close_request' then update public.cz_b2_cycles set closure_requested_by=p_actor,closure_requested_at=now() where id=cid;
  else

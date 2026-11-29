@@ -3,7 +3,7 @@ import re,sys
 s=Path(sys.argv[1]).read_text()
 tables=re.findall(r'^create table public\.(cz_b2_\w+)\(',s,re.M)
 functions=re.findall(r'^create function public\.(cz_b2_\w+)\(',s,re.M)
-assert len(tables)==len(set(tables))==20,tables
+assert len(tables)==len(set(tables))==21,tables
 assert set(functions)=={'cz_b2_action','cz_b2_evidence_access'} and len(functions)==2,functions
 assert len(re.findall(r'^commit;',s,re.M))==1
 for tag in ('$acl$','$body$','$proof$'):
