@@ -1,4 +1,4 @@
-# Targeted replay of existing N4 qualification on current code; unchanged tests and execution steps.
+# Replay existing N4 technical PostgreSQL qualification on application-qualified code 60a5d16a; unchanged tests and execution steps.
 name: LOYABLE N4 — real property rent ledger
 on:
   push:
