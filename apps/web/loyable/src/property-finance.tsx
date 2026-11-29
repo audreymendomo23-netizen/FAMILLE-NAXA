@@ -5,9 +5,9 @@ export function PropertyFinance({data,locale,busy,run}:{data:any,locale:keyof ty
  const t=copy[locale], [tab,setTab]=useState(0),[unit,setUnit]=useState(""),[lease,setLease]=useState(""),[charge,setCharge]=useState("quote"),[deposit,setDeposit]=useState("received"),[description,setDescription]=useState(""),[date,setDate]=useState(""),[amount,setAmount]=useState(""),[ref,setRef]=useState(""),[quote,setQuote]=useState(""),[note,setNote]=useState(""),[month,setMonth]=useState(monthOf(new Date().toISOString()));
  const charges=data.charges??[],deposits=data.deposits??[];
  const valid=/^\d+$/.test(amount)&&Number(amount)>0&&Number(amount)<=1e9&&date&&ref.trim().length>=3;
- const input=(label:string,value:string,set:(x:string)=>void,type="text")=><label>{label}<input type={type} disabled={busy} value={value} onChange={e=>set(e.target.value)}/></label>;
- const choice=(label:string,value:string,set:(x:string)=>void,options:any[],name:(r:any)=>string)=><label>{label}<select value={value} disabled={busy} onChange={e=>set(e.target.value)}><option value="">{t[19]}</option>{options.map(r=><option key={r.id} value={r.id}>{name(r)}</option>)}</select></label>;
- const kinds=(value:string,set:(x:string)=>void,values:string[],names:string[])=><label>{t[6]}<select value={value} disabled={busy} onChange={e=>set(e.target.value)}>{values.map((v,i)=><option value={v} key={v}>{names[i]}</option>)}</select></label>;
+ const input=(label:string,value:string,set:(x:string)=>void,type="text")=><label>{label}<input aria-label={label} type={type} disabled={busy} value={value} onChange={e=>set(e.target.value)}/></label>;
+ const choice=(label:string,value:string,set:(x:string)=>void,options:any[],name:(r:any)=>string)=><label>{label}<select aria-label={label} value={value} disabled={busy} onChange={e=>set(e.target.value)}><option value="">{t[19]}</option>{options.map(r=><option key={r.id} value={r.id}>{name(r)}</option>)}</select></label>;
+ const kinds=(value:string,set:(x:string)=>void,values:string[],names:string[])=><label>{t[6]}<select aria-label={t[6]} value={value} disabled={busy} onChange={e=>set(e.target.value)}>{values.map((v,i)=><option value={v} key={v}>{names[i]}</option>)}</select></label>;
  const sum=(xs:any[])=>xs.reduce((a,r)=>a+Number(r.amount),0);
  const due=sum(data.dues.filter((r:any)=>r.kind==="rent"&&r.due_on.startsWith(month)));
  const received=sum(data.payments.filter((r:any)=>monthOf(r.confirmed_at)===month));

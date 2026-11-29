@@ -1,7 +1,7 @@
 // Actual browser + HTTPS cookie bridge + actual GoTrue/PostgreSQL, disposable CI only.
 import assert from "node:assert/strict";
 import {createServer} from "node:https";
-import {readFile} from "node:fs/promises";
+import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {resolve,extname,sep} from "node:path";
 import {chromium} from "playwright";
 import {handleBrowserSession} from "../../../../apps/web/loyable/src/session-bridge.mjs";
@@ -177,6 +177,17 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
    await w.getByLabel("Échéance à régler").selectOption({label:"2026-12-05 — 30000 FCFA"});await w.getByLabel("Montant reçu").fill("30000");await w.getByLabel("Référence d’encaissement").fill("BROWSER-RENT-02");await w.getByRole("checkbox",{name:"Je confirme avoir reçu le paiement"}).check();await w.getByRole("button",{name:"Confirmer l’encaissement"}).click();
    const qt=w.getByRole("region",{name:"Quittance de loyer"});await qt.getByRole("button",{name:"Retrouver la quittance"}).click();await qt.getByRole("img",{name:"Quittance de loyer"}).waitFor();
    const qp=p.waitForEvent("download");await qt.getByRole("button",{name:"Télécharger la quittance (PDF)"}).click();assert.match((await qp).suggestedFilename(),/^LY-QT-.*\.pdf$/);
+   if(process.env.LOYABLE_VISUAL_DIR){
+    const dir=process.env.LOYABLE_VISUAL_DIR;await mkdir(dir,{recursive:true});
+    for(const [panel,name,title] of [[receipt.first(),"recu","Reçu de paiement"],[qt,"quittance","Quittance de loyer"]]){
+     // Only synthetic fixture documents, never session storage or live data.
+     if(!(await panel.getByRole("img",{name:title,exact:true}).count())){await panel.getByRole("button",{name:name==="recu"?"Retrouver le reçu":"Retrouver la quittance"}).click()}
+     const img=panel.getByRole("img",{name:title,exact:true});await img.waitFor();
+     const src=await img.getAttribute("src");assert.ok(src.startsWith("data:image/png;base64,"));
+     await writeFile(resolve(dir,name+".png"),Buffer.from(src.split(",")[1],"base64"));
+     const pending=p.waitForEvent("download");await panel.getByRole("button",{name:name==="recu"?"Télécharger le reçu (PDF)":"Télécharger la quittance (PDF)"}).click();await (await pending).saveAs(resolve(dir,name+".pdf"));
+    }
+   }
    const finance=w.getByRole("region",{name:"Finances immobilières"});
    await finance.getByRole("button",{name:"Devis et dépenses"}).click();await finance.getByLabel("Logement").selectOption({label:"Studio E2E"});await finance.getByLabel("Type").selectOption("quote");await finance.getByLabel("Description").fill("Plomberie");await finance.getByLabel("Date",{exact:true}).fill("2026-11-01");await finance.getByLabel("Montant",{exact:true}).fill("25000");await finance.getByLabel("Référence",{exact:true}).fill("WEB-QUOTE-01");await finance.getByRole("button",{name:"Enregistrer",exact:true}).click();await finance.getByText(/WEB-QUOTE-01 — Devis/).waitFor();
    await finance.getByLabel("Type").selectOption("expense");await finance.getByLabel("Devis associé (facultatif)").selectOption({label:"WEB-QUOTE-01"});await finance.getByLabel("Montant",{exact:true}).fill("20000");await finance.getByLabel("Référence",{exact:true}).fill("WEB-EXPENSE-01");await finance.getByRole("button",{name:"Enregistrer",exact:true}).click();await finance.getByText(/WEB-EXPENSE-01 — Dépense/).waitFor();

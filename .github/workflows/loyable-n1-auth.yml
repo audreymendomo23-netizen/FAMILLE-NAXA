@@ -66,7 +66,15 @@ jobs:
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n3/storage.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
-          LOYABLE_REAL_BROWSER=1 LOYABLE_TEST_TLS_KEY="$RUNNER_TEMP/loyable-ci.key" LOYABLE_TEST_TLS_CERT="$RUNNER_TEMP/loyable-ci.crt" node docs/loyable/qualification/n1-auth/local-test.mjs
+          LOYABLE_VISUAL_DIR="$RUNNER_TEMP/loyable-documents-fixture" LOYABLE_REAL_BROWSER=1 LOYABLE_TEST_TLS_KEY="$RUNNER_TEMP/loyable-ci.key" LOYABLE_TEST_TLS_CERT="$RUNNER_TEMP/loyable-ci.crt" node docs/loyable/qualification/n1-auth/local-test.mjs
+      - name: Preserve synthetic receipt and discharge visuals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: loyable-recu-quittance-fixtures
+          path: ${{ runner.temp }}/loyable-documents-fixture/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Stop only local stack
         if: always()
         run: |

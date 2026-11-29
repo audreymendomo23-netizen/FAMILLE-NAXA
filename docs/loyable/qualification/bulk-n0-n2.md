@@ -53,3 +53,5 @@ Recettes N4 ajoutées : calendrier jour 31 et février, absence de quittance ava
 N4 CAP-17/18 tranches : registre devis/dépenses par logement, dépenses réelles séparées des devis, lien optionnel au devis même logement, caution reçue/restituée/retenue avec justification, contrôle solde et chronologie. UI Web/Compose, synthèse mensuelle de trésorerie hors caution et liste calendrier des échéances. Pas de refacturation, pièces privées, compte propriétaire/commission ou comptabilité complète prétendus terminés.
 
 N4 E2E finances : création devis, dépense réelle associée, caution reçue, restitution, synthèse séparée (montants réels) sur Chromium et Compose connecté. Contradictions SQL : accès étranger, doublon, solde négatif, retenue justifiée. Aucun test retiré.
+
+Correction Chromium finance : labels explicites sur les contrôles de formulaire, notamment Bail. Export artefact CI limité aux quatre fichiers PNG/PDF synthétiques des recettes. Aucun fichier de session ou donnée réelle.
