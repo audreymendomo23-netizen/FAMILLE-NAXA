@@ -1257,3 +1257,38 @@ Réutiliser packages/contracts, design-system, core-android, core-kotlin, offlin
 
 ### 25.3 Plan de qualification
 B1 socle/administration ; B2 PMS/CRM/housekeeping ; B3 ZIPPLE/services/maintenance/QR ; B4 stock/RH/finance/caisse ; B5 sécurité/conformité/énergie ; B6 pilotage/support/qualification globale. Pour chaque reprise relever branche et SHA source, chemins effectifs, dépendances, contrat et tests ; vérifier absence de collision avec NAXA et autres apps ; adapter tenant, RLS, offline et droits ; exécuter tests unitaires, API, E2E Chromium/Playwright et Android selon cible, sur comptes de test. Aucune écriture directe inter-app, aucune copie de données réelles, aucun déploiement. Statut vert uniquement sur preuve. Audit documentaire ciblé, non exhaustif de toutes les branches ni de tous les fichiers ; aucun développement certifié.
+
+
+### 25.4 Audit approfondi des références NAXA et Famille — 29 novembre 2026
+
+Inventaire main non tronqué : 191 fichiers documentaires NAXA et 124 Famille (MD/PDF/DOCX/TXT, hors dépendances/build). Lecture ciblée, non exhaustive. Les références suivantes ont été consultées ; leurs constats historiques ne prouvent pas le statut CI actuel.
+
+| Document source NAXA/main | Composant candidat | Adaptation hôtel |
+|---|---|---|
+| docs/AUDIT_CYCLE_RESERVATION_TICKET_CAISSE.md | vente_reservation_encaisser, vente_ticket, expiration | H2/H4 : ticket durable, liaison réservation-folio ; audit historique rouge |
+| docs/AUDIT_SYNCHRONISATION_STOCK_CAISSE_MARKETPLACE_2026-10-21.md | migrations 212–214, holds, verrouillage, inventaire de service | H2/H8 : disponibilité par chambre et intervalle de nuitées ; PASS historique partiel |
+| docs/CAHIER_DES_CHARGES_COMPTE_COMPTABLE.md | séparation caisse/comptable, délégation, mappings, exports | H4/H12 : acomptes, nuitées, taxes, folios ; exclure données médicales |
+| docs/architecture/RAPPORTS_BI_IA_NAXA.md | RapportsALaDemande, POST /api/rapports, agrégats RPC, PDF/CSV, AI Gateway | H14 : ADR, RevPAR, occupation ; IA facultative et chiffres déterministes |
+| docs/audits/AUDIT_360_PRESTATIONS_DOMICILE_2026-11-11.md | scheduled_at, confirm_home_service_appointment, rappels, outbox Push | H5/H6/services : planning et tâches ; source historiquement partielle |
+| docs/audits/AUDIT_360_IDENTITE_CUMUL_ESPACES_2026-11-16.md | contexte actif, affectations, révocation, verrou limité à l'espace | S1/S6/H9/H13 : garde-fous, sans importer les identités NAXA |
+| docs/audits/AUDIT_DETAILLE_ADMIN_ALERTES_JOURNAL_MESSAGERIE_2026-10-26.md | tickets, réponses serveur, alertes, journal | domaines 19–20 : garde admin stricte, pagination, limites cohérentes ; réserves historiques |
+
+| Document source FAMILLE-NAXA/main | Reprise ciblée |
+|---|---|
+| docs/architecture-360/NAXA_SERVICES_AUTH_API_CONTRACT.md | login, récupération interne sans OTP/email, refresh, logout, Keystore ; app_code hôtel imposé serveur |
+| docs/architecture-360/NAXA_SERVICES_ARCHITECTURE_MULTI_ENTITES.md | organisation → hôtel → service/poste ; pressing pour linge, agenda pour prestations |
+| docs/loyable/LOYABLE_CONTINUITE.md | patrimoine, calendrier, portail sans installation, maintenance, publication ; facturation hôtel §24 exclusivement |
+| docs/apps/zipple/CONTINUITE_ZIPPLE.md | N3–N5 QR, menu, tickets, caisse, stock, recettes ; N6 support/sécurité ; N7 IA ; plan et non preuve de réussite |
+| docs/cahiers-des-charges/COTIZ_360_V2_1.md | contrôle, échéances et gouvernance ; exclure tontines et notation sociale |
+| 7 famille naxa/Cahiers de charge/Cahier_des_charges_08_Campus237_V3.0.md | références paiement, QR, notifications ; exclure données scolaires |
+| docs/audits/AUDIT_GLOBAL_SOURCES_NAXA_FAMILLE_ET_PRIORISATION_2026-11-20.md | socle Android/Web, ONVIF/EDGE, POS, SMS, BI ; JOBLY limité aux patterns génériques |
+
+### 25.5 Correspondance avec les modules historiques
+
+H1 chambres/types/tarifs : LOYABLE inventaire + ZIPPLE catalogue ; tarifs nuitées spécifiques. H2 réservations : LOYABLE calendrier + NAXA holds ; exclusion atomique des chevauchements spécifique. H3 arrivée/départ : NAXA SERVICES transitions + LOYABLE dossiers ; check-in/out spécifique. H4 folio : NAXA POS + ZIPPLE caisse ; écritures folio et ventilation spécifiques. H5 ménage : pressing NAXA SERVICES + tâches LOYABLE ; rotation chambre propre/sale et contrôle gouvernante spécifiques. H6 maintenance : LOYABLE + NAXA SERVICES. H7 restauration : intégration ZIPPLE. H8 économat : BOOTIK + ZIPPLE + NAXA. H9 équipes : NAXA SERVICES + KIOSKO + GRILLAD + NAXA SECURITY. H10 CRM : BOOTIK + ZIPPLE. H11 distribution : LOYABLE ; canaux hôteliers spécifiques. H12 comptabilité : NAXA + BOOTIK + ZIPPLE. H13 multi-hôtels : NAXA SERVICES + KIOSKO. H14 pilotage : NAXA BI/IA + ZIPPLE. H15 sécurité : NAXA SECURITY.
+
+S1 comptes : NAXA SERVICES Auth ; S2 offline : socle Famille, conflits réservation arbitrés serveur ; S3 SMS : NAXA/KIOSKO, aucun PIN/OTP ; S4 notifications : NAXA outbox ; S5 WhatsApp/briefings : NAXA SERVICES/ZIPPLE ; S6 droits/audit : NAXA SERVICES/RLS ; S7 comptabilité/exports : NAXA ; S8 IA : NAXA BI et assistant commun ; S9 abonnement : LOYABLE quantité dynamique + NAXA paiement, exception mensuelle §24 ; S10 APK : core Android/Keystore et CI Famille ; S11 langues/ergonomie : NAXA SERVICES et design system.
+
+### 25.6 Qualification obligatoire
+
+Relever branche, commit et chemins de code avant extraction ; contrôler dépendances, contrats, migrations et tests. Isoler app_code hôtel et données ; ne jamais copier comptes/secrets ni modifier les applications sources. Tests négatifs inter-tenant, concurrence, idempotence, offline/reconnexion, restauration et E2E. ZIPPLE, LOYABLE, NAXA SERVICES et NAXA SECURITY restent propriétaires de leurs domaines ; contrats API sans double source de vérité. Portail client limité aux quatre entrées. Aucun changement de prix ni extension de périmètre. Les PDF binaires, branches de travail et archive JOBLY ne sont pas intégralement lus ici. Aucun statut vert ou pourcentage de code réutilisable n'est déduit de la documentation.
