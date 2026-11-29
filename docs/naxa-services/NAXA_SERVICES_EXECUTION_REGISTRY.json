@@ -308,5 +308,21 @@
         ".github/workflows/naxa-services-release-readiness.yml"
       ]
     }
-  ]
+  ],
+  "executionPolicy": {
+    "version": 1,
+    "adopted": "2026-11-29",
+    "branch": "work/naxa-services-completion-20261120",
+    "targetNewPassScopedPerPass": 20,
+    "minimumNetGainForSuccessfulPass": 1,
+    "partialCountedAsGreen": false,
+    "requiresContradiction": true,
+    "requiresExactShaTerminalEvidence": true,
+    "compareBeforeAfterByBulk": true,
+    "regressionAccounting": true,
+    "continueOnZeroImpactWhenAccessible": true,
+    "externalOrExecutionLimitMeansIncomplete": true,
+    "policyPath": "AGENTS.md",
+    "continuityPath": "docs/naxa-services/NAXA_SERVICES_CONTINUITY_2026-11-21.md"
+  }
 }
