@@ -127,7 +127,9 @@ begin
  r:=public.ly_property_bulk(tenant,personal,td,'declare_rent',inp);
  if r->>'ok' is distinct from 'true' or public.ly_property_bulk(tenant,personal,td,'declare_rent',inp) is distinct from r or exists(select 1 from public.ly_property_payment where reference='DECL-N4') then raise exception 'declaration pending/replay';end if;
  if public.ly_property_bulk(a,o,dev,'decide_declaration',jsonb_build_object('event_id',gen_random_uuid(),'declaration_id',inp->>'event_id','decision','confirmed','note','Reviewed fixture receipt')) is not null then raise exception 'declaration implicit confirmation';end if;
- if public.ly_property_bulk(a,o,dev,'decide_declaration',jsonb_build_object('event_id',gen_random_uuid(),'declaration_id',inp->>'event_id','decision','confirmed','confirmed',true,'note','Reviewed fixture receipt'))->>'ok' is distinct from 'true' or (select count(*) from public.ly_property_payment where reference='DECL-N4')<>1 then raise exception 'declaration confirmation';end if;
+ r:=public.ly_property_bulk(a,o,dev,'decide_declaration',jsonb_build_object('event_id',gen_random_uuid(),'declaration_id',inp->>'event_id','decision','confirmed','confirmed',true,'note','Reviewed fixture receipt'));
+ if r->>'ok' is distinct from 'true' then raise exception 'declaration confirmation RPC %',r;end if;
+ if (select count(*) from public.ly_property_payment where reference='DECL-N4')<>1 then raise exception 'declaration confirmation persisted count';end if;
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'level',1);r:=public.ly_property_bulk(a,o,dev,'draft_reminder',inp);
  if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'draft_reminder',inp) is distinct from r then raise exception 'reminder draft';end if;
  if public.ly_property_bulk(a,o,dev,'draft_reminder',inp||jsonb_build_object('event_id',gen_random_uuid(),'level',2)) is not null then raise exception 'reminder escalation before approval';end if;
