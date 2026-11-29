@@ -109,3 +109,5 @@ Audit branche work/naxa-control-20261128 (5c7c103) : console centrale authentifi
 Run 46227216341 : static-contracts vert, browser en échec (1 674 974 octets > 750 Kio). Les logos de galerie sont désormais chargés paresseusement, avec dimensions intrinsèques, sans modifier les images originales. Recette de décodage après défilement ajoutée. Budget inchangé; nouvelle CI à constater. Livechat réel et déploiement toujours non qualifiés.
 
 Run 46231064932 : navigateur encore rouge, transfert 1 675 397 octets. Le lazy loading natif ne suffit pas. Déclenchement explicite à 120px de la fenêtre, indépendamment des préférences de mouvement, fallback sans JavaScript et test de décodage après défilement. Budget toujours inchangé. Nouvelle CI à constater.
+
+Run 46231268804 : contrats verts; Chromium bloqué par waitForFunction et la CSP stricte. Remplacement par attente de locators Playwright (sans unsafe-eval), budget inchangé, nouvelle CI à constater.
