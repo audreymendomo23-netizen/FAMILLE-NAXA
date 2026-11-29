@@ -107,7 +107,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      if(!await rpc("ly_arch_entitlement_set",{p_actor:a.id,p_login:input.identifier,p_enabled:input.enabled,p_note:input.note}))deny();
      return reply(200,{ok:true,data:{saved:true}});
     }
-    const architectureOps=["architecture_status","architecture_members","architecture_save","architecture_site_create","member_active","member_sites","manager_grant","manager_assign_caretaker","manager_view","associate_share","associate_view","associate_payment","associate_payment_reverse","associate_scope_revoke","associate_proof_access","associate_close_month","associate_notification_read"];
+    const architectureOps=["architecture_status","architecture_members","architecture_save","architecture_site_create","member_active","member_sites","manager_grant","manager_assign_caretaker","manager_view","associate_share","associate_view","associate_payment","associate_payment_reverse","associate_scope_revoke","associate_proof_access","associate_close_month","associate_notification_read","supervision_tasks","supervision_task_create","supervision_task_state"];
     if(architectureOps.includes(body.operation)){
      const result=await rpc("ly_arch_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation,p:body.input});
      if(!result)deny();return reply(result.ok===true?200:409,result);
