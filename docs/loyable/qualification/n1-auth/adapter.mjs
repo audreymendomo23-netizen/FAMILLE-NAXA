@@ -98,6 +98,18 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     if(body.organization_id!==undefined||body.member_id!==undefined||typeof body.operation!=="string"||!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
     const bulk=(op,input)=>rpc("ly_property_bulk",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:op,p_input:input});
     if(["contract_register","contract_prepare","proof_register","proof_prepare"].includes(body.operation))deny();
+    if(["expense_proof_put","expense_proof_get"].includes(body.operation)){
+     const input=body.input,put=body.operation==="expense_proof_put";
+     if(!uuid.test(input.expense_id??"")||!uuid.test(input.proof_id??"")||put&&(typeof input.content!=="string"||input.content.length>2796204||!["application/pdf","image/jpeg","image/png"].includes(input.mime)))deny();
+     const key={expense_id:input.expense_id,proof_id:input.proof_id},authorization=await bulk(put?"expense_proof_prepare":"expense_proof_get",key);
+     if(authorization?.ok!==true)deny();const meta=authorization.data;
+     const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b))).map(x=>x.toString(16).padStart(2,"0")).join("");
+     const stored=await privateAttachment({action:put?"private_attachment_put":"private_attachment_get",body:{attachment_id:meta.id,content:input.content,mime:input.mime},account:{org_id:meta.org_id,id:meta.uploaded_by},membership:{id:"expense-proof-"+meta.expense_id},base,serviceKey,fetcher,reply,deny});
+     if(!stored.ok)return stored;const actual=await stored.json();
+     if(put){if(actual.stored!==true)deny();const bytes=Uint8Array.from(atob(input.content),x=>x.charCodeAt(0));const reg=await bulk("expense_proof_register",{event_id:meta.id,expense_id:meta.expense_id,mime:input.mime,byte_count:bytes.length,sha256:await sha(bytes)});if(reg?.ok!==true)deny();return reply(200,{ok:true,data:{id:meta.id}})}
+     const bytes=Uint8Array.from(atob(actual.content),x=>x.charCodeAt(0));if(actual.mime!==meta.mime||bytes.length!==meta.byte_count||await sha(bytes)!==meta.sha256||(await bulk("expense_proof_get",key))?.ok!==true)deny();
+     return reply(200,{ok:true,data:{id:meta.id,mime:meta.mime,content:actual.content}});
+    }
     if(["proof_put","proof_get"].includes(body.operation)){
      const input=body.input,put=body.operation==="proof_put";
      if(!uuid.test(input.declaration_id??"")||!uuid.test(input.proof_id??"")||put&&(typeof input.content!=="string"||input.content.length>2796204||!["application/pdf","image/jpeg","image/png"].includes(input.mime)))deny();

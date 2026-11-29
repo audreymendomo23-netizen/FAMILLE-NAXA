@@ -121,6 +121,9 @@ begin
  r:=public.ly_property_bulk(a,o,dev,'contract_register',inp);
  if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'contract_register',inp) is distinct from r then raise exception 'contract register/replay';end if;
  if public.ly_property_bulk(tenant,personal,td,'contract_get',jsonb_build_object('contract_id',inp->>'event_id'))#>>'{data,id}' is distinct from inp->>'event_id' or public.ly_property_bulk(tenant,personal,dev,'contract_get',jsonb_build_object('contract_id',inp->>'event_id')) is not null then raise exception 'contract access';end if;
+ update public.ly_bill_subscription set administratively_suspended=true where org_id=o;
+ if public.ly_property_bulk(tenant,personal,td,'contract_get',jsonb_build_object('contract_id',inp->>'event_id'))#>>'{data,id}' is distinct from inp->>'event_id' or not exists(select 1 from jsonb_array_elements(public.ly_property_bulk(tenant,personal,td,'bulk_list','{}')#>'{data,contracts}') x where x->>'id'=inp->>'event_id') or public.ly_property_bulk(a,o,dev,'contract_prepare',jsonb_build_object('lease_id',lease,'contract_id',gen_random_uuid())) is not null then raise exception 'contract access during suspension';end if;
+ update public.ly_bill_subscription set administratively_suspended=false where org_id=o;
  if public.ly_property_bulk(a,o,dev,'contract_revoke',jsonb_build_object('event_id',gen_random_uuid(),'contract_id',inp->>'event_id'))->>'ok' is distinct from 'true' or public.ly_property_bulk(tenant,personal,td,'contract_get',jsonb_build_object('contract_id',inp->>'event_id')) is not null then raise exception 'contract revoke';end if;
  if public.ly_property_bulk(a,o,dev,'contract_prepare',jsonb_build_object('lease_id',lease,'contract_id',inp->>'event_id')) is not null then raise exception 'revoked contract reupload';end if;
  select id into due from public.ly_property_due where lease_id=lease and kind='opening_arrears';
@@ -272,6 +275,14 @@ begin
   if public.ly_property_bulk(a,o,dev,'decide_lease_request',jsonb_build_object('event_id',gen_random_uuid(),'request_id',pay,'decision','rejected','note','Owner rejection fixture'))->>'ok' is distinct from 'true' then raise exception 'notice/termination reject';end if;
  end loop;
  if has_table_privilege('authenticated','public.ly_property_lease_request','SELECT') or has_table_privilege('authenticated','public.ly_property_lease_request_decision','INSERT') then raise exception 'lease request ACL';end if;
+ -- CAP-17 expense evidence, independent of cash ledger.
+ select id into pay from public.ly_property_charge where org_id=o and kind='expense' limit 1;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'expense_id',pay,'mime','application/pdf','byte_count',36,'sha256',repeat('a',64));
+ if public.ly_property_bulk(tenant,personal,td,'expense_proof_register',inp) is not null or public.ly_property_bulk(a,o,dev,'expense_proof_register',inp||jsonb_build_object('expense_id',gen_random_uuid())) is not null then raise exception 'expense proof scope';end if;
+ r:=public.ly_property_bulk(a,o,dev,'expense_proof_register',inp);
+ if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'expense_proof_register',inp) is distinct from r then raise exception 'expense proof replay';end if;
+ if public.ly_property_bulk(a,o,dev,'expense_proof_get',jsonb_build_object('expense_id',pay,'proof_id',inp->>'event_id'))#>>'{data,sha256}' is distinct from repeat('a',64) or public.ly_property_bulk(tenant,personal,td,'expense_proof_get',jsonb_build_object('expense_id',pay,'proof_id',inp->>'event_id')) is not null then raise exception 'expense proof read';end if;
+ if jsonb_array_length(public.ly_property_bulk(tenant,personal,td,'bulk_list','{}')#>'{data,expense_proofs}')<>0 or has_table_privilege('authenticated','public.ly_property_expense_proof','SELECT') or has_table_privilege('service_role','public.ly_property_expense_proof','UPDATE') then raise exception 'expense proof ACL';end if;
  if has_function_privilege('authenticated','public.ly_property_bulk(uuid,uuid,uuid,text,jsonb)','EXECUTE') or has_table_privilege('authenticated','public.ly_property_contract','SELECT') then raise exception 'advanced ACL';end if;
 end$ly$;
 rollback;

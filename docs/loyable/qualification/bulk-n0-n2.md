@@ -119,3 +119,5 @@ CAP-13/20 remboursement manuel d'avance non affectée : registre immuable, même
 CAP-13/15/17/18 : trois types de reçus privés immuables (avance, remboursement d'avance, règlement de charge), archives et QR authentifiés existants, PNG/PDF Web, rendu/QR Android, contrôles de portée et non-régression. Correction du doublon inverse remboursement → nouvelle avance, recette SQL négative. Relance des neuf workflows.
 
 CAP-22 demandes locataires de renouvellement, préavis et résiliation : soumission, arbitrage motivé du bailleur, rejouabilité, refus hors périmètre et absence de mutation contractuelle automatique. Recettes SQL, Chromium bailleur/locataire, Compose décision bailleur + API locataire. Relance neuf workflows.
+
+CAP-12 accès contrat actif conservé malgré suspension commerciale, contrôle de révocation/rattachement ; CAP-17 preuve de dépense privée (PDF/JPEG/PNG, 2 MiB, empreinte SHA256, accès bailleur, registre immuable), sans nouvelle écriture financière. Recettes SQL, Chromium et Compose/API.
