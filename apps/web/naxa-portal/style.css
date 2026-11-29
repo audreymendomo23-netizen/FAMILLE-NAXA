@@ -48,7 +48,7 @@ main>.hero .editorial-photo img,.editorial-photo.reveal-visible img{animation:ed
 .section.reveal-visible{animation:none}
 .section.reveal-visible>h2,.section.reveal-visible>div:first-child>h2{animation:editorial-enter .72s cubic-bezier(.2,.8,.2,1) both}
 .section.reveal-visible>div:first-child>.lede,.section.reveal-visible>p:first-of-type{animation:editorial-enter .72s .12s cubic-bezier(.2,.8,.2,1) both}
-.brand-gallery.brand-track{display:grid;position:relative;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(116px,24vw,200px);gap:clamp(16px,3vw,32px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:12px 6px 22px;scrollbar-width:thin;max-width:100%}
+.brand-gallery.brand-track{display:grid;position:relative;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(116px,24vw,200px);gap:clamp(16px,3vw,32px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:6px;padding:12px 6px 22px;scrollbar-width:thin;max-width:100%}
 .brand-track li{scroll-snap-align:start;display:flex;align-items:center;justify-content:center;min-height:88px}
 .brand-track a{width:100%;padding:8px}
 .brand-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
