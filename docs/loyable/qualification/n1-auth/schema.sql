@@ -77,4 +77,31 @@ begin
 end$$;
 revoke all on function public.ly_auth_bootstrap_owner(uuid,uuid,text,uuid,uuid,text,text,text,text) from public,anon,authenticated;
 grant execute on function public.ly_auth_bootstrap_owner(uuid,uuid,text,uuid,uuid,text,text,text,text) to service_role;
+
+-- N1 private tenant entry; the actual lease/dossier relationship is qualified in N5.
+create table public.ly_auth_tenant_links(account_id uuid primary key,org_id uuid not null,site_id uuid not null,token_hash text not null unique check(token_hash ~ '^[a-f0-9]{64}$'),active boolean not null default true,changed_at timestamptz not null default now(),foreign key(account_id,org_id) references public.ly_auth_accounts(id,org_id),foreign key(site_id,org_id) references public.ly_auth_sites(id,org_id));
+alter table public.ly_auth_tenant_links enable row level security;
+revoke all on public.ly_auth_tenant_links from public,anon,authenticated;
+grant select,insert,update on public.ly_auth_tenant_links to service_role;
+alter table public.ly_auth_devices add column tenant_link_hash text;
+create function public.ly_auth_tenant_link_change(p_actor uuid,p_target uuid,p_hash text,p_revoke boolean) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
+declare a public.ly_auth_accounts%rowtype;t public.ly_auth_accounts%rowtype;site uuid;
+begin
+ select * into a from public.ly_auth_accounts where id=p_actor and role_code='owner' and active and not reset_pending and not password_change_required and discovery_completed and tour_completed and accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'];
+ if not found then return false;end if;
+ select * into t from public.ly_auth_accounts where id=p_target and role_code='tenant' and org_id=a.org_id and active for update;
+ if not found then return false;end if;
+ select s.site_id into site from public.ly_auth_scopes s join public.ly_auth_sites z on z.id=s.site_id and z.org_id=s.org_id where s.account_id=t.id and s.org_id=t.org_id and z.active;
+ if site is null or (select count(*) from public.ly_auth_scopes where account_id=t.id)<>1 then return false;end if;
+ if p_revoke then update public.ly_auth_tenant_links set active=false,changed_at=now() where account_id=t.id;
+ else
+  if p_hash is null or p_hash !~ '^[a-f0-9]{64}$' then return false;end if;
+  insert into public.ly_auth_tenant_links(account_id,org_id,site_id,token_hash) values(t.id,t.org_id,site,p_hash) on conflict(account_id) do update set token_hash=excluded.token_hash,site_id=excluded.site_id,active=true,changed_at=now();
+ end if;
+ update public.ly_auth_devices set revoked=true,remember_device=false where account_id=t.id;
+ insert into public.ly_auth_audit(actor_id,target_id,action) values(a.id,t.id,case when p_revoke then 'tenant.link.revoked' else 'tenant.link.issued' end);
+ return true;
+end$$;
+revoke all on function public.ly_auth_tenant_link_change(uuid,uuid,text,boolean) from public,anon,authenticated;
+grant execute on function public.ly_auth_tenant_link_change(uuid,uuid,text,boolean) to service_role;
 commit;

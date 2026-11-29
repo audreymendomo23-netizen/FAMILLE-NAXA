@@ -74,6 +74,26 @@ const br=await req("billing_create_intent",{request_id:reqId,cadence:"monthly",c
 assert.equal((await (await req("billing_status",{},ls.access_token,legalDevice)).json()).active,false);
 assert.equal((await req("billing_referral_code",{},ls.access_token,legalDevice)).status,200);
 assert.equal((await req("billing_confirm",{intent_id:intent.id},ls.access_token,legalDevice)).status,400);
+// Tenant entry is independent of billing suspension after issuance.
+await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString()},key,"PATCH");
+const tc=await req("tenant_create",{display_name:"Fixture tenant",site_id:site},ls.access_token,legalDevice);assert.equal(tc.status,200);const tenant=await tc.json();
+const td=crypto.randomUUID();const tenantInput={identifier:tenant.login_id,password:tenant.temporary_password,remember_device:true};
+assert.equal((await req("login",tenantInput,"",td)).status,401);
+assert.equal((await req("login",{...tenantInput,entry_token:"a".repeat(64)},"",td)).status,401);
+const tr=await req("login",{...tenantInput,entry_token:tenant.entry_token},"",td);assert.equal(tr.status,200);const ts=await tr.json();assert.equal(ts.account.role_code,"tenant");assert.deepEqual(ts.account.active_site_ids,[site]);assert.equal(ts.require_password_change,true);
+assert.equal((await req("tenant_list",{},ts.access_token,td)).status,401);
+await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()-1000).toISOString()},key,"PATCH");
+const suspended=await req("refresh",{refresh_token:ts.refresh_token},"",td);assert.equal(suspended.status,200);const tenantRestored=await suspended.json();
+assert.equal((await req("tenant_link_rotate",{tenant_id:tenant.tenant_id},ls.access_token,legalDevice)).status,401);
+await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString()},key,"PATCH");
+const revoke=await req("tenant_link_revoke",{tenant_id:tenant.tenant_id},ls.access_token,legalDevice);assert.equal(revoke.status,200);
+assert.equal((await req("refresh",{refresh_token:tenantRestored.refresh_token},"",td)).status,401);
+assert.equal((await req("login",{...tenantInput,entry_token:tenant.entry_token},"",crypto.randomUUID())).status,401);
+const rotated=await req("tenant_link_rotate",{tenant_id:tenant.tenant_id},ls.access_token,legalDevice);assert.equal(rotated.status,200);const newLink=(await rotated.json()).entry_token;assert.notEqual(newLink,tenant.entry_token);
+const relog=await req("login",{...tenantInput,entry_token:newLink},"",crypto.randomUUID());assert.equal(relog.status,200);
+assert.equal((await req("tenant_link_revoke",{tenant_id:tenant.tenant_id},m.access_token,opDevice)).status,401);
+await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:null},key,"PATCH");
+console.log("LOYABLE_TENANT_ENTRY_PASS: account-bound QR token, wrong token denied, suspended landlord preserves tenant entry, revoke sessions and rotate");
 console.log("LOYABLE_N2_REAL_AUTH_PASS: JWT scoped quote, server amount, pending denies access, replay and client confirmation denied");
 console.log("LOYABLE_REAL_LOCAL_ONBOARDING_PASS: versioned legal gate, discovery, provisioning, escalation denial, internal recovery, revoked device");
 console.log("LOYABLE_REAL_LOCAL_AUTH_PASS: internal alias, foreign app, wrong password, real signed token, device rotation, replay denial, recovery indistinguishable, private tables and logout");
