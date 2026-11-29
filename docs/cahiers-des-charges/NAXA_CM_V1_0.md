@@ -36,7 +36,7 @@ Navigation principale : Solutions, Groupe, Assistance ; accès direct « Ouvrir 
 | P11 | /contact | Demandes commerciales et partenariats |
 | P12 | /legal/* | Mentions légales, confidentialité et conditions applicables |
 | P13 | /404 | Erreur utile et retour aux solutions |
-| P14 | /explorer | Ville numérique facultative, alternative textuelle équivalente |
+| P14 | /explorer | Ville numérique — HORS PÉRIMÈTRE de la passe actuelle, différée sur décision utilisateur |
 Chaque fiche produit doit être partageable et indexable, avec titre, description, URL canonique, visuels et liens contextualisés. Pas de pages factices ou de liens vers des fonctions indisponibles.
 
 ## 4. Accueil : storyboard imposé
@@ -47,7 +47,7 @@ Chaque fiche produit doit être partageable et indexable, avec titre, descriptio
 5. Business Builder : entrée par besoin concret, exemple de combinaison de produits, estimation uniquement si les prix sont validés.
 6. Produits en action : captures réelles et accès aux démos ; témoignages uniquement authentifiés et autorisés.
 7. Vision institutionnelle : aplat noir ou vert selon contraste, composition éditoriale et lien groupe.
-8. Accès Web/APK, assistance, formation puis pied de page. La ville interactive est accessible depuis un lien secondaire et ne ralentit pas l'accueil.
+8. Accès Web/APK, assistance, formation puis pied de page. La ville numérique est différée ; aucun lien ni écran public correspondant dans le périmètre actuel.
 
 ## 5. Catalogue initial et univers
 Le catalogue représente le portefeuille élargi évoqué pour le portail, sans modifier la gouvernance juridique ni le périmètre historique du monorepo. Aucun produit ne doit être déclaré commercialement disponible sans preuve de mise en service.
@@ -77,7 +77,7 @@ CAT-01 : registre versionné unique : slug, nom officiel, métiers, descriptions
 - ID-01 — NAXA ID : expérience d'orientation unifiée vers les comptes existants ; possibilité de connexion transversale seulement après arbitrage explicite et preuve de compatibilité avec FAM-014/FAM-018. Pas de nouvelle base d'identité, ni transfert silencieux de jetons, mots de passe, ou droits. Portail public sans compte obligatoire ; les produits conservent leur authentification et autorisations.
 - ACA-01 — NAXA Academy : guides par produit/métier, tutoriels, recherche, langue et accessibilité ; contenus et captures versionnés, pas de vidéos de formation fictives.
 - SUP-01 — NAXA Assistance : FAQ transversale et par produit, contact, orientation du ticket, accusé de réception lorsque le système existe ; réutiliser le support/Livechat existant si autorisé et qualifié ; sinon contact réel, pas de faux statut en ligne ni de promesse SLA non approuvée. Les coordonnées commerciales doivent être confirmées avant publication.
-- CTY-01 — Ville numérique : exploration optionnelle d'une composition urbaine éditoriale (commerce, restaurant, hôtel, école, bureau, etc.) ; chaque bâtiment ouvre sa fiche produit ; 2D légère prioritaire, 3D seulement si budget et performance validés ; navigation par clavier et liste équivalente. Pas de style futuriste générique ni de dépendance de navigation à une scène.
+- CTY-01 — Ville numérique — DIFFÉRÉE, ne pas construire ni qualifier dans la passe actuelle : exploration optionnelle d'une composition urbaine éditoriale (commerce, restaurant, hôtel, école, bureau, etc.) ; chaque bâtiment ouvre sa fiche produit ; 2D légère prioritaire, 3D seulement si budget et performance validés ; navigation par clavier et liste équivalente. Pas de style futuriste générique ni de dépendance de navigation à une scène.
 
 ## 7. Administration et données
 ADM-01 : catalogue, traductions, médias, guides et liens gérés en source versionnée via Git avec revue ; si interface d'administration requise, réutiliser la console interne existante après audit, sans construire un cockpit supplémentaire. Historiser auteur/date/version, séparer brouillon et publication, rollback.
@@ -100,7 +100,7 @@ TEC-08 : mesure commerciale limitée aux parcours utiles (fiche, recommandation,
 | B0 | Audit docs, registre produits, DNS et assets ; maquettes et design system | arbitrages documentés, maquettes revues, aucun faux asset |
 | B1 | Shell, accueil, navigation, univers, fiches, pages groupe/légales, i18n | parcours responsive, visuels et contenu conformes |
 | B2 | Catalogue, recherche, Business Builder, accès Web, Store | recommandations et tarifs testés, statut/URL/APK contrôlés |
-| B3 | Experience, Academy, support, contact, ville numérique légère ; NAXA ID limité à orientation | parcours de bout en bout, sécurité et alternatives accessibles |
+| B3 | Experience, Academy, support, contact (ville numérique exclue) ; NAXA ID limité à orientation | parcours de bout en bout, sécurité et alternatives accessibles |
 | B4 | SEO, performance, a11y, sécurité, CI, preview Cloudflare et documentation | preuves de qualification ; production seulement avec accord |
 Réutiliser les modules existants uniquement après audit de compatibilité. Exécuter en parallèle les travaux indépendants et les recettes ; traiter les causes racines, pas de suppression de contrôles pour obtenir du vert. Interdiction d'élargissement fonctionnel sans décision explicite.
 
@@ -116,7 +116,7 @@ Chaque ID d'exigence ci-dessus doit figurer dans une matrice de conformité reli
 | R06 | Démo isolée, reset, pas de compte/data de production, pas de transaction |
 | R07 | FAQ, Academy, formulaire, erreur réseau/validation, anti-spam, confirmation réelle ; aucun secret exposé |
 | R08 | Identité : pas de fuite de session ni de permission entre produits ; redirection autorisée |
-| R09 | Ville : clavier, liste alternative, réduction mouvement, pas de blocage sans scène |
+| R09 | Ville : DIFFÉRÉE, non applicable à la passe actuelle |
 | R10 | FR/EN/FF : couverture et relecture, absence de clés manquantes, formats locaux |
 | R11 | Accessibilité : axe + audit manuel, navigation clavier, zoom, contraste, lecteurs d'écran sur parcours critiques |
 | R12 | Performance : mesures reproductibles mobile et desktop, budget, images et fontes |
@@ -130,4 +130,4 @@ Critère de lancement : toutes les exigences du périmètre commercial prouvées
 Arbitrages : signature finale, nuances HEX exactes, assets et identité officielle, disponibilité effective et sous-domaines des 13 produits, tarifs et références, coordonnées et mentions légales, éventuelle authentification transversale (contradiction FAM-014/FAM-018), support réel et persistance, format final de la ville, choix de l'outillage et budget. Les propositions de nuances HEX, routes, noms de projet, seuils et lots sont des choix de cadrage révisables, pas des décisions commerciales supplémentaires.
 Livrables : cahier versionné, registre catalogue sourcé, maquettes et tokens, source Web, configuration Cloudflare non sensible, matrice recettes, preuves CI, rapport de qualification, guide publication/rollback et document de continuité du portail.
 Sources internes : [AGENTS](../../AGENTS.md), [décisions](../DECISIONS.md), [architecture](../ARCHITECTURE_CIBLE.md), [distribution APK](../../infra/RELEASE_MANIFEST.md), cahiers produits et décision conversationnelle du 29/11/2026 sur direction artistique et hébergement.
-**État B0 : PARTIEL.** Charte et proportions validées ; vert (non canari) confirmé le 29/11/2026 ; nuances HEX provisoires. Trois compositions éditables d’accueil (1440, 900, 390 px) adaptées à la nouvelle charte dans [Figma](https://www.figma.com/design/sXFXjg0Pz0h9GpxtJXLf8B), avec [planche chromatique](https://www.figma.com/design/sXFXjg0Pz0h9GpxtJXLf8B?node-id=2-62). Six compositions complémentaires réalisées : catalogue desktop/mobile (3:44, 3:124), fiche BOOTIK desktop/mobile (3:204, 3:233), Business Builder desktop/mobile (3:262, 3:293). Neuf maquettes éditables au total ; autres pages, variantes tablette, contrôle visuel, photos authentiques et validation humaine à réaliser. Le vert #008C45 reste une nuance de travail ; vérifier les contrastes avec noir ou blanc sur chaque fond. Aucun code, test, déploiement, DNS ou APK déclaré livré.
+**État B0 : PARTIEL — couverture structurelle qualifiée.** Décision 29/11/2026 : poursuivre tous les points sauf ville numérique (P14/CTY-01/R09 différés, aucune réalisation). 39 compositions éditables couvrant 13 familles de routes P01–P13, chacune en 1440/900/390 px. Les routes dynamiques sont représentées par des modèles métier/produit, pas 13 fiches finalisées séparément. [Figma](https://www.figma.com/design/sXFXjg0Pz0h9GpxtJXLf8B). Audit structurel des 39 frames : 8 débordements corrigés, 0 restant selon le contrôle des dimensions parent/enfant (tolérance 1 px), tous les textes Inter, composants éditables. Capture visuelle échantillon : [Contact desktop](https://www.figma.com/design/sXFXjg0Pz0h9GpxtJXLf8B?node-id=6-460). Pas de validation visuelle exhaustive ni de validation artistique humaine. Aucun média photo incorporé : le dépôt main contient des logos historiques et produits, mais l'audit des chemins d'assets n'établit pas la présence de photographies documentaires officielles, leurs droits ou les captures commerciales. Nuances HEX, logo, médias, textes légaux, URLs, tarifs et démonstrations réels à qualifier. Aucune mise en production ni CI applicative exécutée. Voir le document de continuité B0.
