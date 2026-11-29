@@ -351,6 +351,7 @@
  const row=(await ok('b2_snapshot',g,uiToken)).reconciliation.find(x=>x.declaration_id===d.id),q={...c,id:row.id,reason:'fixture correction',due:'2027-03-01',severity:'critical'};
  assert.notEqual((await gateway('b2_discrepancy_plan',{...q,severity:'unknown'},uiToken)).status,200);
  assert.notEqual((await gateway('b2_discrepancy_plan',{...q,assignee:'00000000-0000-4000-8000-000000000000'},uiToken)).status,200);
+ assert.notEqual((await gateway('b2_discrepancy_plan',{...q,assignee:b2memberId},uiToken)).status,200);
  await ok('b2_discrepancy_plan',{...q,assignee:b2controllerId},uiToken);
  assert.notEqual((await gateway('b2_discrepancy_resolve',{...q,observed_xaf:20},b2controller)).status,200);
  const plan=await ok('b2_discrepancy_plan',{...q,assignee:ownerId},uiToken);

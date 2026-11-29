@@ -277,7 +277,7 @@ begin
  if p_action='b2_discrepancy_plan' then
  if (p_payload->>'due') is null or (p_payload->>'due')::date<business_day then raise exception 'forbidden';end if;
  kind=coalesce(nullif(p_payload->>'severity',''),'medium');batch=coalesce(nullif(p_payload->>'assignee','')::uuid,p_actor);
- if kind not in ('low','medium','high','critical') or not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=batch and m.active and pp.verified and pp.phone_verified) then raise exception 'forbidden';end if;
+ if kind not in ('low','medium','high','critical') or not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=batch and m.active and pp.verified and pp.phone_verified and ((batch=g.creator and pp.organizer) or exists(select 1 from public.cz_b1_mandates md where md.group_id=gid and md.member_id=batch and md.state='accepted' and md.role='controller' and (md.expires_at is null or md.expires_at>now())))) then raise exception 'forbidden';end if;
  insert into public.cz_b2_discrepancy_events(reconciliation_id,actor,kind,note,due,severity,assignee) values(target,p_actor,'plan',why,(p_payload->>'due')::date,kind,batch) returning id into tid;
  else
  if not reviewer or d.verifier=p_actor or not exists(select 1 from public.cz_b2_discrepancy_events x where x.id=(select z.id from public.cz_b2_discrepancy_events z where z.reconciliation_id=target and z.kind='plan' order by z.created_at desc,z.id desc limit 1) and x.actor<>p_actor and x.assignee is distinct from p_actor) then raise exception 'forbidden';end if;
