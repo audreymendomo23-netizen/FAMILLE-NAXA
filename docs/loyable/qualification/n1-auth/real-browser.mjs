@@ -5,7 +5,7 @@ import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {resolve,extname,sep} from "node:path";
 import {chromium} from "playwright";
 import {handleBrowserSession} from "../../../../apps/web/loyable/src/session-bridge.mjs";
-export async function launchRealBrowserJourney({handler,anonKey,identifier,password,ownerIdentifier,ownerPassword,activateTenantFixture,propertyFixture}){
+export async function launchRealBrowserJourney({handler,anonKey,identifier,password,ownerIdentifier,ownerPassword,activateTenantFixture,propertyFixture,arcFixture}){
  const root=resolve("apps/web/loyable/dist");
  const mime={".js":"text/javascript",".css":"text/css",".html":"text/html; charset=utf-8",".jpg":"image/jpeg",".webmanifest":"application/manifest+json",".png":"image/png"};
  const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),cert:await readFile(process.env.LOYABLE_TEST_TLS_CERT)},async(req,res)=>{
@@ -25,6 +25,20 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
  let browser;
  try{
   browser=await chromium.launch({headless:true});
+
+  if(arcFixture){
+   for(const [role,expected] of [["manager","Espace responsable"],["associate","Espace associé — lecture seule"]]){
+    const ctx=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block"});try{
+     const pg=await ctx.newPage();await pg.goto("https://127.0.0.1:4443/");
+     await pg.getByLabel("Identifiant LOYABLE").fill(arcFixture[role].login);await pg.getByLabel("Mot de passe",{exact:true}).fill(arcFixture[role].pw);await pg.getByRole("button",{name:"Se connecter",exact:true}).click();
+     const panel=pg.getByRole("region",{name:expected,exact:true});await panel.waitFor();
+     if(role==="manager"){await panel.getByText("ARC site — ARC qualification unit",{exact:true}).waitFor();await panel.getByRole("region",{name:"Gestion déléguée"}).waitFor();}
+     else{await panel.getByText("Aucune opération de gestion autorisée.",{exact:true}).waitFor();await panel.getByRole("button",{name:"Télécharger le rapport CSV",exact:true}).waitFor();assert.equal(await panel.getByRole("button",{name:"Enregistrer",exact:true}).count(),0);assert.equal(await pg.getByRole("region",{name:"Gestion déléguée"}).count(),0);}
+     assert.equal(await pg.getByRole("region",{name:"Architecture du patrimoine"}).count(),0);
+    }finally{await ctx.close()}
+   }
+   console.log("LOYABLE_ARC_RES_ASC_REAL_CHROMIUM_PASS: scoped manager and read-only associate actual browser navigation");
+  }
   const context=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block",viewport:{width:390,height:844}});
   await context.grantPermissions(["clipboard-read","clipboard-write"]);const page=await context.newPage();await page.goto("https://127.0.0.1:4443/");
   await page.getByLabel("Identifiant LOYABLE").fill(identifier);await page.getByLabel("Mot de passe",{exact:true}).fill(password);
