@@ -10,7 +10,7 @@
  const m=await ok('mandate_offer',{group_id:b2group,target:b2controllerId,role:'controller'},uiToken);await ok('mandate_accept',{id:m.id,accept:true},b2controller);
  const g={group_id:b2group};assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
  b2cycle=(await ok('b2_cycle_create',{...g,label:'Fixture B2 cycle',mode:'fixed',amount_xaf:1000,due:'2027-01-01'},uiToken)).id;
- const c={...g,cycle_id:b2cycle};await ok('b2_parts_set',{...c,member_id:b2memberId,parts:2},uiToken);await ok('b2_cycle_open',c,uiToken);
+ const c={...g,cycle_id:b2cycle};await ok('b2_parts_set',{...c,member_id:b2memberId,parts:2},uiToken);assert.notEqual((await gateway('b2_cycle_open',c,uiToken)).status,200);await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:1,position:1},uiToken);assert.notEqual((await gateway('b2_turn_plan_approve',c,b2controller)).status,200);await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:2,position:2},uiToken);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
  assert.notEqual((await gateway('b2_parts_set',{...c,member_id:b2memberId,parts:3},uiToken)).status,200);
  const snap=await ok('b2_snapshot',g,b2member);assert.equal(snap.obligations.length,2);assert.equal(snap.obligations[0].amount_xaf,1000);b2ob=snap.obligations[0].id;
  });
@@ -35,7 +35,7 @@
  assert.notEqual((await gateway('b2_cycle_close',bp(),b2controller)).status,200);
  });
  await check('B2_04_TURNS_AND_PRIVATE_DOSSIERS_LOCKS',async()=>{
- const t=await ok('b2_turn_designate',{...bp(),member_id:b2memberId,part_no:1,position:1},uiToken);assert.notEqual((await gateway('b2_turn_remit',{...bp(),id:t.id,reason:'fixture'},b2member)).status,200);
+ const t=(await ok('b2_snapshot',{group_id:b2group},b2member)).turns.find(x=>x.cycle_id===b2cycle&&x.position===1);assert.notEqual((await gateway('b2_turn_remit',{...bp(),id:t.id,reason:'fixture'},b2member)).status,200);
  await ok('b2_turn_remit',{...bp(),id:t.id,reason:'external handover fixture'},b2controller);
  for(const kind of ['goal','loan','solidarity']){const c=await ok('b2_case_create',{...bp(),kind,label:'Fixture only',amount_xaf:500,due:'2027-02-01',reviewer:b2controllerId},b2member);await ok('b2_case_submit',{...bp(),id:c.id},b2member);assert(!(await ok('b2_snapshot',{group_id:b2group},uiToken)).cases.some(x=>x.id===c.id));await ok('b2_case_review',{...bp(),id:c.id,state:'recorded'},b2controller);await ok('b2_case_close',{...bp(),id:c.id},b2member)}
  const locked=await ok('b2_cycle_create',{group_id:b2group,label:'Draw locked',mode:'random',amount_xaf:1000,due:'2027-01-01'},uiToken);await ok('b2_parts_set',{group_id:b2group,cycle_id:locked.id,member_id:b2memberId,parts:1},uiToken);assert.notEqual((await gateway('b2_cycle_open',{group_id:b2group,cycle_id:locked.id},uiToken)).status,200);
@@ -45,7 +45,7 @@
  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor();await page.locator('input[name=phone]').first().fill(phone);await page.locator('input[name=password]').fill(fixturePassword);const financeLogin=page.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');await page.getByRole('button',{name:'Continuer',exact:true}).click();const financeSession=await financeLogin;assert.equal(financeSession.status(),200);uiToken=(await financeSession.json()).access_token;await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).waitFor();
  await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();await page.getByRole('heading',{name:'Cotisations et cycles',exact:true}).waitFor();await page.getByTestId('cotiz-finance-group').selectOption({label:'B2 Fixture'});await page.getByText('Fixture B2 cycle',{exact:false}).first().waitFor();
  const r=await fetch(apiUrl+'/rest/v1/cz_b2_declarations?select=*',{headers:{apikey:process.env.ANON_KEY,Authorization:'Bearer '+b2member}});assert(!r.ok);
- const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,12);
+ const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,13);
  });
  await check('B2_06_DISCREPANCY_PLAN_AND_RESOLUTION',async()=>{
  const d=await ok('b2_declare',{...bp(),obligation_id:b2ob,amount_xaf:500,method:'cash',reference:'FIXTURE-DIFF-001'},b2member);await ok('b2_proof',{...bp(),id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...bp(),id:d.id,reason:'fixture'},uiToken);
@@ -67,4 +67,16 @@
  assert.notEqual((await gateway('b2_case_close',{...bp(),id:c.id},b2member)).status,200);
  const f=await ok('b2_schedule_declare',{...bp(),id:q.id,amount_xaf:300},b2member);await ok('b2_schedule_review',{...bp(),id:f.id,state:'confirmed'},b2controller);await ok('b2_case_close',{...bp(),id:c.id},b2member);
  const snap=await ok('b2_snapshot',{group_id:b2group},b2member);assert.equal(Number(snap.case_schedule.find(x=>x.id===q.id).confirmed_xaf),600);assert.equal(snap.cases.find(x=>x.id===c.id).state,'closed');
+ });
+ await check('B2_08_FROZEN_NEGOTIATED_ORDER_AND_TWO_PARTY_SWAP',async()=>{
+ const g={group_id:b2group},id=(await ok('b2_cycle_create',{...g,label:'Negotiated fixture',mode:'negotiated',amount_xaf:100,due:'2027-01-01'},uiToken)).id,c={...g,cycle_id:id};
+ await ok('b2_parts_set',{...c,member_id:ownerId,parts:1},uiToken);await ok('b2_parts_set',{...c,member_id:b2memberId,parts:1},uiToken);
+ const f=await ok('b2_turn_designate',{...c,member_id:ownerId,part_no:1,position:1},uiToken),v2=await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:1,position:2},uiToken);
+ assert.notEqual((await gateway('b2_turn_plan_approve',c,uiToken)).status,200);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const sw=await ok('b2_swap_propose',{...c,first_turn:f.id,second_turn:v2.id,reason:'fixture mutual swap'},uiToken);
+ assert.notEqual((await gateway('b2_swap_approve',{...c,id:sw.id},b2controller)).status,200);
+ assert.notEqual((await gateway('b2_turn_remit',{...c,id:f.id,reason:'fixture'},b2controller)).status,200);
+ await ok('b2_swap_decide',{...c,id:sw.id,state:'consented'},b2member);await ok('b2_swap_approve',{...c,id:sw.id},b2controller);
+ const sn=await ok('b2_snapshot',g,uiToken);assert.equal(sn.turns.find(x=>x.id===f.id).position,2);assert.equal(sn.turns.find(x=>x.id===v2.id).position,1);assert.equal(sn.turn_swaps.find(x=>x.id===sw.id).state,'approved');
+ assert.notEqual((await gateway('b2_cycle_close_request',c,uiToken)).status,200);assert.notEqual((await gateway('b2_cycle_close',c,b2controller)).status,200);
  });
