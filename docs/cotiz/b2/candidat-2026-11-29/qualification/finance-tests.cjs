@@ -296,3 +296,33 @@
  const body=await pdf('cotiz-receipt-pdf-'+b2decl,'COTIZ-recu-'+b2decl+'.pdf',['state: reversed','currency: XAF','due: '+receipt.due,'reversal']);assert(!body.includes('FIXTURE-001'));
  }finally{await ctx.close()}
  });
+
+ await check('B2_24_DISPUTE_REOPEN_REQUIRES_FRESH_PROOF_AND_INDEPENDENT_REVIEW',async()=>{
+ const g={group_id:b2group},sn=await ok('b2_snapshot',g,b2member),cy=sn.cycles.find(x=>x.label==='Arrears fixture'),c={...g,cycle_id:cy.id},ob=sn.obligations.find(x=>x.cycle_id===cy.id&&x.kind==='ordinary');
+ const d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:40,method:'bank',reference:'FIXTURE-DISPUTE-001'},b2member),q={...c,id:d.id,reason:'fixture dispute'};
+ await ok('b2_proof',q,b2member);await ok('b2_contest',q,b2member);
+ assert.notEqual((await gateway('b2_confirm',q,uiToken)).status,200);assert.notEqual((await gateway('b2_contest_reopen',q,b2member)).status,200);assert.notEqual((await gateway('b2_contest_reopen',q,uiToken)).status,200);
+ const rid=crypto.randomUUID(),reopen=await ok('b2_contest_reopen',q,b2controller,rid);assert.deepEqual(await ok('b2_contest_reopen',q,b2controller,rid),reopen);
+ let row=(await ok('b2_snapshot',g,b2member)).declarations.find(x=>x.id===d.id);assert.equal(row.state,'declared');assert.equal(row.proof_note,null);assert.equal(row.contest_resolved_by,b2controllerId);assert(row.contest_at&&row.contest_resolved_at);
+ assert.notEqual((await gateway('b2_confirm',q,uiToken)).status,200);await ok('b2_proof',{...q,reason:'fresh fixture evidence'},b2member);await ok('b2_confirm',q,uiToken);
+ assert.equal((await ok('b2_snapshot',g,b2member)).declarations.find(x=>x.id===d.id).state,'confirmed');
+ const e=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:30,method:'bank',reference:'FIXTURE-DISPUTE-002'},b2member),v2={...q,id:e.id};await ok('b2_contest',v2,b2member);await ok('b2_reject',v2,b2controller);
+ row=(await ok('b2_snapshot',g,b2member)).declarations.find(x=>x.id===e.id);assert.equal(row.state,'rejected');assert.equal(row.contest_resolved_by,b2controllerId);assert.notEqual((await gateway('b2_confirm',v2,uiToken)).status,200);
+ assert.equal((await db.query("select count(*)::int n from public.cz_b2_ledger where source_id=$1",[e.id])).rows[0].n,0);
+ });
+ await check('B2_25_TURN_DEFERRAL_CONSENT_REVIEW_AND_REMITTANCE_LOCK',async()=>{
+ const g={group_id:b2group},sn=await ok('b2_snapshot',g,b2member),cy=sn.cycles.find(x=>x.label==='Arrears fixture'),c={...g,cycle_id:cy.id},turn=sn.turns.find(x=>x.cycle_id===cy.id);
+ const dates=(await db.query("select (now() at time zone 'Africa/Douala')::date::text today, ((now() at time zone 'Africa/Douala')::date+2)::text future")).rows[0];
+ const q={...c,id:turn.id,due:dates.future,reason:'fixture unavailable'};
+ assert.notEqual((await gateway('b2_turn_defer_request',q,uiToken)).status,200);
+ assert.notEqual((await gateway('b2_turn_defer_request',{...q,due:dates.today},b2member)).status,200);
+ await ok('b2_turn_defer_request',q,b2member);
+ assert.notEqual((await gateway('b2_turn_remit',q,b2controller)).status,200);
+ assert.notEqual((await gateway('b2_turn_defer_review',{...q,state:'approved'},b2member)).status,200);
+ await ok('b2_turn_defer_review',{...q,state:'refused'},b2controller);
+ await ok('b2_turn_defer_request',q,b2member);
+ const req=crypto.randomUUID(),decision={...q,state:'approved'},result=await ok('b2_turn_defer_review',decision,b2controller,req);assert.deepEqual(await ok('b2_turn_defer_review',decision,b2controller,req),result);
+ const t=(await ok('b2_snapshot',g,b2member)).turns.find(x=>x.id===turn.id);assert.equal(t.deferral_state,'approved');assert.equal(t.deferral_date,dates.future);assert.equal(t.deferral_reviewed_by,b2controllerId);assert.equal(t.position,turn.position);assert.equal(t.member_id,turn.member_id);
+ assert.notEqual((await gateway('b2_turn_remit',q,b2controller)).status,200);assert.notEqual((await gateway('b2_turn_defer_request',q,b2member)).status,200);assert.notEqual((await gateway('b2_turn_ack',q,b2member)).status,200);
+ assert.equal((await db.query("select count(*)::int n from public.cz_b1_audit where target=$1 and action='b2_turn_defer_review'",[turn.id])).rows[0].n,2);
+ });
