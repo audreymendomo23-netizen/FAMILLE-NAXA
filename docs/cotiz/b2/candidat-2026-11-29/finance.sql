@@ -18,13 +18,14 @@ create unique index cz_b2_one_discrepancy_resolution on public.cz_b2_discrepancy
 create table public.cz_b2_evidence(id uuid primary key default gen_random_uuid(),declaration_id uuid not null references public.cz_b2_declarations(id),owner uuid not null references public.cz_b1_profiles(id),object_key text not null unique,mime text not null check(mime in ('image/jpeg','image/png','application/pdf')),bytes int not null check(bytes between 1 and 5242880),sha256 text not null check(sha256 ~ '^[0-9a-f]{64}$'),request_id uuid not null,created_at timestamptz not null default now(),unique(owner,request_id));
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('cotiz-b2-proof-private','cotiz-b2-proof-private',false,5242880,array['image/jpeg','image/png','application/pdf']);
 create policy cotiz_b2_storage_deny_direct on storage.objects as restrictive for all to anon,authenticated using(bucket_id<>'cotiz-b2-proof-private') with check(bucket_id<>'cotiz-b2-proof-private');
+create table public.cz_b2_closure_reports(id uuid primary key default gen_random_uuid(),cycle_id uuid not null unique references public.cz_b2_cycles(id),requested_by uuid not null references public.cz_b1_profiles(id),approved_by uuid not null references public.cz_b1_profiles(id),rules_version int not null,report jsonb not null,created_at timestamptz not null default now(),check(requested_by<>approved_by));
 do $acl$ declare t text; begin
- foreach t in array array['cycles','parts','obligations','declarations','ledger','reconciliation','turns','turn_swaps','cases','case_schedule','case_events','guarantors','discrepancy_events','evidence'] loop
+ foreach t in array array['cycles','parts','obligations','declarations','ledger','reconciliation','turns','turn_swaps','cases','case_schedule','case_events','guarantors','discrepancy_events','evidence','closure_reports'] loop
  execute format('alter table public.%I enable row level security','cz_b2_'||t);
  execute format('revoke all on public.%I from public,anon,authenticated','cz_b2_'||t);
  execute format('grant select,insert,update on public.%I to service_role','cz_b2_'||t);
  end loop;
- revoke update,delete,truncate on public.cz_b2_ledger,public.cz_b2_discrepancy_events,public.cz_b2_evidence from service_role;
+ revoke update,delete,truncate on public.cz_b2_ledger,public.cz_b2_discrepancy_events,public.cz_b2_evidence,public.cz_b2_closure_reports from service_role;
 end $acl$;
 create index cz_b2_obligation_member on public.cz_b2_obligations(cycle_id,member_id);
 create index cz_b2_declaration_obligation on public.cz_b2_declarations(obligation_id);
@@ -55,6 +56,8 @@ begin
  'guarantors',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_guarantors x join public.cz_b2_cases k1 on k1.id=x.case_id join public.cz_b2_cycles z on z.id=k1.cycle_id where z.group_id=gid and (k1.owner=p_actor or k1.reviewer=p_actor or x.member_id=p_actor)),'[]'),
  'discrepancy_events',coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at) from public.cz_b2_discrepancy_events x join public.cz_b2_reconciliation r on r.id=x.reconciliation_id join public.cz_b2_declarations y on y.id=r.declaration_id join public.cz_b2_obligations b on b.id=y.obligation_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer)),'[]'),
  'evidence',coalesce((select jsonb_agg(to_jsonb(e)-'object_key'-'request_id') from public.cz_b2_evidence e join public.cz_b2_declarations y on y.id=e.declaration_id join public.cz_b2_obligations b on b.id=y.obligation_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer or b.member_id=p_actor)),'[]'),
+ 'closure_reports',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_closure_reports x join public.cz_b2_cycles z on z.id=x.cycle_id where z.group_id=gid and (manager or reviewer)),'[]'),
+ 'summaries',coalesce((select jsonb_agg(jsonb_build_object('cycle_id',z.id,'expected_xaf',coalesce((select sum(b.amount_xaf) from public.cz_b2_obligations b where b.cycle_id=z.id),0),'declared_xaf',coalesce((select sum(y.amount_xaf) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where b.cycle_id=z.id and y.state in ('declared','justified','confirmed','contested')),0),'confirmed_xaf',coalesce((select sum(y.amount_xaf) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where b.cycle_id=z.id and y.state='confirmed'),0),'reconciled_xaf',coalesce((select sum(y.amount_xaf) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id join public.cz_b2_reconciliation r on r.declaration_id=y.id where b.cycle_id=z.id and y.state='confirmed' and (r.state='matched' or exists(select 1 from public.cz_b2_discrepancy_events e where e.reconciliation_id=r.id and e.kind='resolved'))),0),'turns_remitted',(select count(*) from public.cz_b2_turns x where x.cycle_id=z.id and x.state='remitted'),'custody',false)) from public.cz_b2_cycles z where z.group_id=gid and (manager or reviewer)),'[]'),
  'manager',manager,'controller',reviewer,'custody',false);
  end if;
  if p_action='b2_receipt' then
@@ -72,6 +75,7 @@ begin
  cid=(p_payload->>'cycle_id')::uuid;
  select * into c from public.cz_b2_cycles where id=cid and group_id=gid for update;
  if not found or c.state='closed' then raise exception 'forbidden';end if;
+ if c.closure_requested_by is not null and p_action not in ('b2_cycle_close','b2_cycle_close_cancel') then raise exception 'closure pending';end if;
  if p_action='b2_parts_set' then
  if not manager or c.state<>'draft' or c.plan_approved_by is not null or exists(select 1 from public.cz_b2_turns x where x.cycle_id=cid) then raise exception 'forbidden';end if;
  target=(p_payload->>'member_id')::uuid;
@@ -82,7 +86,7 @@ begin
  if exists(select 1 from public.cz_b2_parts x where x.cycle_id=cid and not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id where m.group_id=gid and m.member_id=x.member_id and m.active and p.verified and p.phone_verified)) then raise exception 'forbidden';end if;
  -- The complete governance approval is not yet available: only the fixed documentary mode in the candidate.
  if c.mode not in ('fixed','negotiated') then raise exception 'mode not enabled';end if;
- if c.plan_approved_by is null or c.plan_approved_by=p_actor or (select count(*) from public.cz_b2_turns where cycle_id=cid)<>(select coalesce(sum(parts),0) from public.cz_b2_parts where cycle_id=cid) then raise exception 'plan not approved';end if;
+ if c.plan_approved_by is null or c.plan_approved_by=p_actor or not exists(select 1 from public.cz_b1_mandates m join public.cz_b1_memberships mm on mm.group_id=m.group_id and mm.member_id=m.member_id join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=c.plan_approved_by and m.role='controller' and m.state='accepted' and (m.expires_at is null or m.expires_at>now()) and mm.active and pp.verified and pp.phone_verified) or (select count(*) from public.cz_b2_turns where cycle_id=cid)<>(select coalesce(sum(parts),0) from public.cz_b2_parts where cycle_id=cid) then raise exception 'plan not approved';end if;
  insert into public.cz_b2_obligations(cycle_id,member_id,part_no,amount_xaf,due) select cid,x.member_id,i,c.unit_xaf,c.due from public.cz_b2_parts x cross join lateral generate_series(1,x.parts) i where x.cycle_id=cid;
  update public.cz_b2_cycles set state='open' where id=cid;tid=cid;
  elsif p_action in ('b2_declare','b2_proof','b2_confirm','b2_contest','b2_reject','b2_reverse','b2_reconcile') then
@@ -210,13 +214,20 @@ begin
  if not found or k.reviewer is distinct from p_actor or k.state<>'recorded' or p_payload->>'state' not in ('confirmed','rejected') then raise exception 'forbidden';end if;
  update public.cz_b2_case_events set state=p_payload->>'state',verifier=p_actor,verified_at=now() where id=(p_payload->>'id')::uuid and state='declared' and actor<>p_actor returning id into tid;
  end if;
+ elsif p_action='b2_cycle_close_cancel' then
+ if c.state<>'open' or c.closure_requested_by is null or not (manager or reviewer) or length(trim(coalesce(p_payload->>'reason',''))) not between 3 and 250 then raise exception 'forbidden';end if;
+ update public.cz_b2_cycles set closure_requested_by=null,closure_requested_at=null where id=cid;tid=cid;
  elsif p_action in ('b2_cycle_close_request','b2_cycle_close') then
  if c.state<>'open' or (p_action='b2_cycle_close_request' and (not manager or c.closure_requested_by is not null)) or (p_action='b2_cycle_close' and (not reviewer or manager or c.closure_requested_by is null or c.closure_requested_by=p_actor)) then raise exception 'forbidden';end if;
  if exists(select 1 from public.cz_b2_obligations b where b.cycle_id=cid and b.amount_xaf<>coalesce((select sum(x.amount_xaf) from public.cz_b2_declarations x where x.obligation_id=b.id and x.state='confirmed'),0))
  or exists(select 1 from public.cz_b2_declarations x join public.cz_b2_obligations b on b.id=x.obligation_id where b.cycle_id=cid and (x.state in ('declared','justified','contested') or (x.state='confirmed' and not exists(select 1 from public.cz_b2_reconciliation r where r.declaration_id=x.id and (r.state='matched' or exists(select 1 from public.cz_b2_discrepancy_events e where e.reconciliation_id=r.id and e.kind='resolved'))))))
  or (select count(*) from public.cz_b2_turns where cycle_id=cid and state='remitted')<>(select count(*) from public.cz_b2_obligations where cycle_id=cid)
- or exists(select 1 from public.cz_b2_cases where cycle_id=cid and state<>'closed') then raise exception 'closure incomplete';end if;
- if p_action='b2_cycle_close_request' then update public.cz_b2_cycles set closure_requested_by=p_actor,closure_requested_at=now() where id=cid;else update public.cz_b2_cycles set state='closed',closed_at=now() where id=cid;end if;tid=cid;
+ or exists(select 1 from public.cz_b2_cases where cycle_id=cid and state<>'closed') or exists(select 1 from public.cz_b2_turn_swaps where cycle_id=cid and state='pending') then raise exception 'closure incomplete';end if;
+ if p_action='b2_cycle_close_request' then update public.cz_b2_cycles set closure_requested_by=p_actor,closure_requested_at=now() where id=cid;
+ else
+ insert into public.cz_b2_closure_reports(cycle_id,requested_by,approved_by,rules_version,report) values(cid,c.closure_requested_by,p_actor,c.rules_version,jsonb_build_object('expected_xaf',(select coalesce(sum(b.amount_xaf),0) from public.cz_b2_obligations b where b.cycle_id=cid),'confirmed_xaf',(select coalesce(sum(y.amount_xaf),0) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where b.cycle_id=cid and y.state='confirmed'),'reconciled_xaf',(select coalesce(sum(y.amount_xaf),0) from public.cz_b2_declarations y join public.cz_b2_obligations b on b.id=y.obligation_id where b.cycle_id=cid and y.state='confirmed'),'turns_remitted',(select count(*) from public.cz_b2_turns where cycle_id=cid and state='remitted'),'unresolved_discrepancies',0,'custody',false,'closed_at',now()));
+ update public.cz_b2_cycles set state='closed',closed_at=now() where id=cid;
+ end if;tid=cid;
  else raise exception 'forbidden';end if;
  end if;
  if tid is null then raise exception 'forbidden';end if;

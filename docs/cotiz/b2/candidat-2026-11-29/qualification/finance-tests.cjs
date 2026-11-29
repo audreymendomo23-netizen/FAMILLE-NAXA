@@ -45,7 +45,7 @@
  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor();await page.locator('input[name=phone]').first().fill(phone);await page.locator('input[name=password]').fill(fixturePassword);const financeLogin=page.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');await page.getByRole('button',{name:'Continuer',exact:true}).click();const financeSession=await financeLogin;assert.equal(financeSession.status(),200);uiToken=(await financeSession.json()).access_token;await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).waitFor();
  await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();await page.getByRole('heading',{name:'Cotisations et cycles',exact:true}).waitFor();await page.getByTestId('cotiz-finance-group').selectOption({label:'B2 Fixture'});const cycleSelect=page.getByTestId('cotiz-finance-cycle');await cycleSelect.selectOption(b2cycle);assert.equal(await cycleSelect.inputValue(),b2cycle);assert.match(await cycleSelect.locator('option:checked').textContent(),/Fixture B2 cycle/);
  const r=await fetch(apiUrl+'/rest/v1/cz_b2_declarations?select=*',{headers:{apikey:process.env.ANON_KEY,Authorization:'Bearer '+b2member}});assert(!r.ok);
- const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,14);
+ const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,15);
  });
  await check('B2_06_DISCREPANCY_PLAN_AND_RESOLUTION',async()=>{
  const d=await ok('b2_declare',{...bp(),obligation_id:b2ob,amount_xaf:500,method:'cash',reference:'FIXTURE-DIFF-001'},b2member);await ok('b2_proof',{...bp(),id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...bp(),id:d.id,reason:'fixture'},uiToken);
@@ -86,4 +86,17 @@
  const q=await db.query("select public,file_size_limit from storage.buckets where id='cotiz-b2-proof-private'");assert.equal(q.rows[0].public,false);assert.equal(Number(q.rows[0].file_size_limit),5242880);
  const p=await db.query("select count(*)::int n from storage.objects where bucket_id='cotiz-b2-proof-private'");assert.equal(p.rows[0].n,0);
  const a=await db.query("select has_function_privilege('authenticated','public.cz_b2_evidence_access(uuid,uuid,uuid,uuid,text,uuid,text,text,int,text)','EXECUTE') a,has_table_privilege('authenticated','public.cz_b2_evidence','SELECT') b");assert.equal(a.rows[0].a,false);assert.equal(a.rows[0].b,false);
+ });
+ await check('B2_10_COMPLETE_CYCLE_DUAL_CLOSURE_AND_ARCHIVE',async()=>{
+ const g={group_id:b2group},cid=(await ok('b2_cycle_create',{...g,label:'Fixture closure',mode:'fixed',amount_xaf:200,due:'2027-01-01'},uiToken)).id,c={...g,cycle_id:cid};
+ await ok('b2_parts_set',{...c,member_id:b2memberId,parts:1},uiToken);const turn=await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:1,position:1},uiToken);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===cid);
+ const dec=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:200,method:'bank',reference:'FIXTURE-CLOSE-001'},b2member);await ok('b2_proof',{...c,id:dec.id,reason:'fixture evidence'},b2member);await ok('b2_confirm',{...c,id:dec.id,reason:'fixture verification'},uiToken);await ok('b2_reconcile',{...c,id:dec.id,observed_xaf:200,reason:'fixture reconciliation'},b2controller);await ok('b2_turn_remit',{...c,id:turn.id,reason:'fixture external handover'},b2controller);
+ assert.notEqual((await gateway('b2_cycle_close',c,b2controller)).status,200);
+ await ok('b2_cycle_close_request',c,uiToken);assert.notEqual((await gateway('b2_reverse',{...c,id:dec.id,reason:'fixture'},b2controller)).status,200);
+ await ok('b2_cycle_close_cancel',{...c,reason:'fixture review reopened'},b2controller);await ok('b2_cycle_close_request',c,uiToken);
+ assert.notEqual((await gateway('b2_cycle_close',c,uiToken)).status,200);const req=crypto.randomUUID();const closed=await ok('b2_cycle_close',c,b2controller,req);assert.deepEqual(await ok('b2_cycle_close',c,b2controller,req),closed);
+ const sn=await ok('b2_snapshot',g,uiToken);assert.equal(sn.cycles.find(x=>x.id===cid).state,'closed');const report=sn.closure_reports.find(x=>x.cycle_id===cid);assert.equal(Number(report.report.expected_xaf),200);assert.equal(Number(report.report.confirmed_xaf),200);assert.equal(Number(report.report.reconciled_xaf),200);assert.equal(report.report.custody,false);assert.equal(report.report.turns_remitted,1);
+ assert(!(await ok('b2_snapshot',g,b2member)).closure_reports.some(x=>x.cycle_id===cid));
+ const rights=await db.query("select has_table_privilege('service_role','public.cz_b2_closure_reports','UPDATE') as u,has_table_privilege('service_role','public.cz_b2_closure_reports','DELETE') as d");assert.equal(rights.rows[0].u,false);assert.equal(rights.rows[0].d,false);
  });
