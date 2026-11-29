@@ -195,7 +195,7 @@ end$$;
 create function public.ly_bill_reminder_read(p_actor uuid,p_org uuid,p_deadline timestamptz) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
 begin
  if not public.ly_bill_owner(p_actor,p_org) then return false;end if;
- update public.ly_bill_reminder set state='read' where org_id=p_org and deadline=p_deadline and state in ('sent','read');
+ update public.ly_bill_reminder r set state='read' where r.org_id=p_org and r.deadline=p_deadline and r.state in ('sent','read') and exists(select 1 from public.ly_bill_subscription s where s.org_id=p_org and not s.administratively_suspended and s.valid_until=r.deadline and s.valid_until>now());
  return found;
 end$$;
 -- Record a verified full refund; not a provider refund command. Preserve every prior event.

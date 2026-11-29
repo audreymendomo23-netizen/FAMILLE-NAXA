@@ -3,6 +3,7 @@ on:
   push:
     branches: [work/loyable-capitalisation-20261129]
     paths:
+      - 'docs/loyable/qualification/n2/**'
       - 'apps/android/loyable/**'
       - 'apps/web/loyable/**'
       - 'docs/loyable/qualification/n1*'

@@ -87,13 +87,14 @@ begin
  if (select count(*) from public.ly_bill_reward where parent_org=parent_row.org)<>1 then raise exception 'review creates reward';end if;
 end$$;
 -- Contradiction: suspension, reactivation and inactive organization must not leak stale unread reminders.
-do $declare x record; due timestamptz:=now()+interval '36 hours';
+do $$declare x record; due timestamptz:=now()+interval '36 hours';
 begin
  select * into x from f where idx=5;
  update public.ly_bill_subscription set valid_until=due,administratively_suspended=false where org_id=x.org;
  perform public.ly_bill_prepare_reminders();
  if jsonb_array_length(public.ly_bill_reminder_inbox(x.actor,x.org))<>1 then raise exception 'fresh reminder missing';end if;
  update public.ly_bill_subscription set administratively_suspended=true where org_id=x.org;
+ if public.ly_bill_reminder_read(x.actor,x.org,due) then raise exception 'suspended reminder read before refresh';end if;
  if jsonb_array_length(public.ly_bill_reminder_inbox(x.actor,x.org))<>0 then raise exception 'stale reminder after suspension';end if;
  if public.ly_bill_reminder_read(x.actor,x.org,due) then raise exception 'cancelled reminder read';end if;
  update public.ly_bill_subscription set administratively_suspended=false where org_id=x.org;
@@ -102,6 +103,6 @@ begin
  perform public.ly_bill_prepare_reminders();
  if (select state from public.ly_bill_reminder where org_id=x.org and deadline=due)<>'cancelled' then raise exception 'inactive org reminder';end if;
  if jsonb_array_length(public.ly_bill_reminder_inbox(x.actor,x.org))<>0 then raise exception 'inactive org inbox';end if;
-end$;
+end$$;
 rollback;
 select 'LOYABLE_N2_POSTGRES_PASS: server clock, quote snapshot, idempotent settlement, suspension, visibility, referral threshold, reward, reminder and ACL' as proof;
