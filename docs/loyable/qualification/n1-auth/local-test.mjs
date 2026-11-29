@@ -23,4 +23,24 @@ const known=await (await req("request_recovery",{identifier:"LY-TEST01",request_
 const direct=await fetch(url+"/rest/v1/ly_auth_accounts",{headers:{apikey:anon,Authorization:"Bearer "+next.access_token}});assert.ok(!direct.ok||!(await direct.json()).length);
 const changed=await req("change_password",{current_password:password,new_password:"Local-New!1234567",refresh_token:next.refresh_token},next.access_token);assert.equal(changed.status,200,"password change");const updated=await changed.json();assert.equal(updated.require_password_change,false);assert.equal(updated.account.member_id,member);assert.equal((await req("logout",{},next.access_token)).status,401);assert.equal((await req("logout",{},updated.access_token)).status,200);assert.equal((await req("refresh",{refresh_token:updated.refresh_token})).status,401);
 assert.equal((await req("refresh",{refresh_token:next.refresh_token})).status,401);
+// Only approved synthetic legal documents are inserted on this disposable stack.
+const legalDevice=crypto.randomUUID();
+let lr=await req("login",{identifier:"LY-TEST01",password:"Local-New!1234567",remember_device:true},"",legalDevice);assert.equal(lr.status,200);let ls=await lr.json();
+assert.equal((await req("get_legal_documents",{locale:"fr"},ls.access_token,legalDevice)).status,503);
+assert.equal((await req("complete_onboarding_step",{step:"discovery"},ls.access_token,legalDevice)).status,401);
+for(const kind of ["terms","privacy"])await call("/rest/v1/ly_auth_legal_documents",{kind,version:"2026-11-v1",locale:"fr",body:"Synthetic fixture "+kind,approved:true});
+assert.equal((await req("get_legal_documents",{locale:"fr"},ls.access_token,legalDevice)).status,200);
+for(const kind of ["terms","privacy"])assert.equal((await req("accept_legal_document",{kind,version:"2026-11-v1",locale:"fr",accepted:true},ls.access_token,legalDevice)).status,200);
+assert.equal((await req("complete_onboarding_step",{step:"tour"},ls.access_token,legalDevice)).status,401);
+assert.equal((await req("complete_onboarding_step",{step:"discovery"},ls.access_token,legalDevice)).status,200);
+assert.equal((await req("complete_onboarding_step",{step:"tour"},ls.access_token,legalDevice)).status,200);
+const provision=await req("provision_member",{role_code:"manager",organization_id:org,display_name:"Fixture manager",site_ids:[site]},ls.access_token,legalDevice);assert.equal(provision.status,200);const memberAccess=await provision.json();assert.ok(memberAccess.temporary_password&&memberAccess.require_password_change);
+const managerDevice=crypto.randomUUID();let mr=await req("login",{identifier:memberAccess.login_id,password:memberAccess.temporary_password,remember_device:true},"",managerDevice);assert.equal(mr.status,200);let ms=await mr.json();assert.deepEqual(ms.account.active_site_ids,[site]);assert.equal(ms.require_password_change,true);
+assert.equal((await req("provision_member",{role_code:"support",organization_id:org,display_name:"Escalation",site_ids:[]},ls.access_token,legalDevice)).status,401);
+assert.equal((await req("request_recovery",{identifier:memberAccess.login_id,request_note:"Fixture"}, "",managerDevice)).status,200);
+const queue=await (await req("list_recovery_requests",{},ls.access_token,legalDevice)).json();assert.equal(queue.requests.length,1);
+const reset=await req("complete_recovery",{request_id:queue.requests[0].id,identity_check_note:"Fixture identity verified"},ls.access_token,legalDevice);assert.equal(reset.status,200);const resetAccess=await reset.json();assert.equal((await req("refresh",{refresh_token:ms.refresh_token},"",managerDevice)).status,401);
+assert.equal((await req("login",{identifier:memberAccess.login_id,password:memberAccess.temporary_password},"",managerDevice)).status,401);
+const recovered=await req("login",{identifier:memberAccess.login_id,password:resetAccess.temporary_password},"",managerDevice);assert.equal(recovered.status,200);assert.equal((await recovered.json()).require_password_change,true);
+console.log("LOYABLE_REAL_LOCAL_ONBOARDING_PASS: versioned legal gate, discovery, provisioning, escalation denial, internal recovery, revoked device");
 console.log("LOYABLE_REAL_LOCAL_AUTH_PASS: internal alias, foreign app, wrong password, real signed token, device rotation, replay denial, recovery indistinguishable, private tables and logout");
