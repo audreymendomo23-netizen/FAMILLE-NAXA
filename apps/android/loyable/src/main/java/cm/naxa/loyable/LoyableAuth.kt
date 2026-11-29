@@ -75,7 +75,7 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   require(r.getString("lookup_id")==lookup&&r.getInt("template_version")==1);return r
  }
  fun property(s:NativeSession,operation:String,input:JSONObject=JSONObject()):JSONObject{
-  require((s.role=="owner"||(s.role=="tenant"&&operation in setOf("bulk_list","declare_rent","contract_get","read_rent_reminder","proof_put","proof_get")))&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())
+  require((s.role=="owner"||(s.role=="tenant"&&operation in setOf("bulk_list","declare_rent","contract_get","read_rent_reminder","proof_put","proof_get","submit_lease_request")))&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())
   val r=request("property_workspace",JSONObject().put("operation",operation).put("input",input),s.access)
   require(r.optBoolean("ok"));return r.getJSONObject("data")
  }

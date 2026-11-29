@@ -121,3 +121,5 @@ CAP-13/15/17/18 : trois types de reçus privés immuables (avance, remboursement
 CAP-22 demandes locataires de renouvellement, préavis et résiliation : soumission, arbitrage motivé du bailleur, rejouabilité, refus hors périmètre et absence de mutation contractuelle automatique. Recettes SQL, Chromium bailleur/locataire, Compose décision bailleur + API locataire. Relance neuf workflows.
 
 CAP-12 accès contrat actif conservé malgré suspension commerciale, contrôle de révocation/rattachement ; CAP-17 preuve de dépense privée (PDF/JPEG/PNG, 2 MiB, empreinte SHA256, accès bailleur, registre immuable), sans nouvelle écriture financière. Recettes SQL, Chromium et Compose/API.
+
+CAP-22 correction du garde client natif LoyableAuth.property : autoriser exclusivement submit_lease_request pour locataire, sans ajouter decide_lease_request ni expense_proof_* ; replay complet.
