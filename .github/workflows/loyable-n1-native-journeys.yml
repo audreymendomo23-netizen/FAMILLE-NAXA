@@ -61,6 +61,7 @@ jobs:
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n1-auth/schema.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n2/schema.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n3/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n4/schema.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
           openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" -keyout "$RUNNER_TEMP/loyable-native.key" -out "$RUNNER_TEMP/loyable-native.crt" >/dev/null 2>&1

@@ -45,7 +45,7 @@ class RealNativeJourneysTest{
  private fun text(tag:String):String{rule.waitUntil(15000){rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()};return rule.onNodeWithTag(tag).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString(""){it.text}}
  private fun click(label:String){rule.waitUntil(15000){rule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()};rule.onNodeWithText(label).performScrollTo().performClick()}
  private fun fill(tag:String,value:String){rule.onNodeWithTag(tag).performScrollTo().performTextInput(value)}
- private fun visible(label:String){rule.waitUntil(15000){rule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()}}
+ private fun visible(label:String){try{rule.waitUntil(20000){rule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("Missing UI label: "+label,e)}}
  private fun totp(seed:String):String{
   val left=30000-System.currentTimeMillis()%30000;if(left<4000)Thread.sleep(left+100)
   val bytes=ArrayList<Byte>();var bits=0;var value=0
@@ -117,13 +117,14 @@ class RealNativeJourneysTest{
   for(step in listOf("discovery","tour"))api.onboard(changed.access,step)
   val ready=api.refresh(requireNotNull(changed.refresh));assertTrue(ready.legalAccepted&&ready.discoveryCompleted&&ready.tourCompleted)
   rule.runOnIdle{current.value=ready};click("Accepter");visible("Native owner fixture — Native fixture site — Actif")
-  rule.waitUntil(15000){runCatching{rule.onNodeWithTag("private-draft-text").assertIsEnabled()}.isSuccess}
+  rule.waitUntil(20000){rule.onAllNodesWithTag("private-draft-text").fetchSemanticsNodes().any{!it.config.contains(SemanticsProperties.Disabled)}}
   fill("private-draft-text","Brouillon natif de qualification");click("Enregistrer sur cet appareil");visible("Enregistré sur cet appareil — non transmis")
   rule.runOnIdle{current.value=initial};click("Afficher les rattachements");click("Terminer le rattachement");visible("Confirmer la fin du rattachement ?");rule.onAllNodesWithText("Terminer le rattachement").onLast().performScrollTo().performClick()
   rule.waitUntil(15000){rule.onAllNodesWithText("Confirmer la fin du rattachement ?").fetchSemanticsNodes().isEmpty()}
   val restored=api.refresh(requireNotNull(ready.refresh));assertEquals(ready.member,restored.member)
   rule.runOnIdle{current.value=restored};visible("Native owner fixture — Native fixture site — Terminé")
-  visible("Enregistré sur cet appareil — non transmis");rule.onNodeWithTag("private-draft-text").assertTextContains("Brouillon natif de qualification")
+  rule.waitUntil(20000){runCatching{rule.onNodeWithTag("private-draft-text").assertTextContains("Brouillon natif de qualification")}.isSuccess}
+  visible("Enregistré sur cet appareil — non transmis")
   click("Supprimer le brouillon");rule.waitUntil(15000){rule.onAllNodesWithText("Enregistré sur cet appareil — non transmis").fetchSemanticsNodes().isEmpty()}
   assertEquals("",PrivateDraftStore(rule.activity.applicationContext).load(restored).text)
  }

@@ -81,6 +81,12 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      return reply(200,{login_id:login,temporary_password:password,require_password_change:true});
     }catch{await call("/auth/v1/admin/users/"+enc(user.id),{method:"DELETE"}).catch(()=>{});deny()}
    }
+   if(action==="property_workspace"){
+    const {a,d}=await verified(bearer,installation);
+    if(body.organization_id!==undefined||body.member_id!==undefined||typeof body.operation!=="string"||!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
+    const result=await rpc("ly_property_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation,p_input:body.input});
+    if(!result)deny();return reply(result.ok===true?200:409,result);
+   }
    if(privateActions.includes(action)){
     const {a,d}=await verified(bearer,installation);
     if(a.role_code!=="tenant"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))||!uuid.test(body.membership_id??"")||!uuid.test(body.attachment_id??"")||body.organization_id!==undefined||body.member_id!==undefined)deny();
