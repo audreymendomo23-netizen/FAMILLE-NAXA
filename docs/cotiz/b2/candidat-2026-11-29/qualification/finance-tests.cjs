@@ -92,6 +92,7 @@
  await ok('b2_parts_set',{...c,member_id:b2memberId,parts:1},uiToken);const turn=await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:1,position:1},uiToken);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
  const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===cid);
  const dec=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:200,method:'bank',reference:'FIXTURE-CLOSE-001'},b2member);await ok('b2_proof',{...c,id:dec.id,reason:'fixture evidence'},b2member);await ok('b2_confirm',{...c,id:dec.id,reason:'fixture verification'},uiToken);await ok('b2_reconcile',{...c,id:dec.id,observed_xaf:200,reason:'fixture reconciliation'},b2controller);await ok('b2_turn_remit',{...c,id:turn.id,reason:'fixture external handover'},b2controller);
+ assert.notEqual((await gateway('b2_cycle_close_request',c,uiToken)).status,200);assert.notEqual((await gateway('b2_turn_ack',{...c,id:turn.id},uiToken)).status,200);await ok('b2_turn_ack',{...c,id:turn.id},b2member);
  assert.notEqual((await gateway('b2_cycle_close',c,b2controller)).status,200);
  await ok('b2_cycle_close_request',c,uiToken);assert.notEqual((await gateway('b2_reverse',{...c,id:dec.id,reason:'fixture'},b2controller)).status,200);
  await ok('b2_cycle_close_cancel',{...c,reason:'fixture review reopened'},b2controller);await ok('b2_cycle_close_request',c,uiToken);
@@ -179,4 +180,13 @@
  const reversal=await ok('b2_cash_propose',{...q,movement_kind:'reversal',direction:'out',amount_xaf:100,source_id:linked.id},uiToken);await ok('b2_cash_review',{...q,id:reversal.id,state:'confirmed'},b2controller);
  await ok('b2_reverse',{...c,id:src.id,reason:'fixture reverse after cash correction'},b2controller);
  const end=await ok('b2_snapshot',g,uiToken);assert.equal(Number(end.cashboxes.find(x=>x.id===box).documented_balance_xaf),0);assert.equal(end.declarations.find(x=>x.id===src.id).state,'reversed');assert.equal(end.cash_movements.filter(x=>x.declaration_id===src.id).length,2);
+ });
+ await check('B2_16_BENEFICIARY_ACK_SEPARATE_AND_IDEMPOTENT',async()=>{
+ const g={group_id:b2group},c=bp(),turn=(await ok('b2_snapshot',g,b2member)).turns.find(x=>x.cycle_id===b2cycle&&x.position===1);
+ assert.equal(turn.state,'remitted');assert.equal(turn.acknowledged_at,null);
+ assert.notEqual((await gateway('b2_turn_ack',{...c,id:turn.id},b2controller)).status,200);
+ const req=crypto.randomUUID(),ack=await ok('b2_turn_ack',{...c,id:turn.id},b2member,req);
+ assert.deepEqual(await ok('b2_turn_ack',{...c,id:turn.id},b2member,req),ack);
+ assert.notEqual((await gateway('b2_turn_ack',{...c,id:turn.id},b2member)).status,200);
+ assert((await ok('b2_snapshot',g,b2member)).turns.find(x=>x.id===turn.id).acknowledged_at);
  });
