@@ -1,0 +1,32 @@
+name: LOYABLE N2 — PostgreSQL commercial qualification
+on:
+  push:
+    branches: [work/loyable-capitalisation-20261129]
+    paths:
+      - 'docs/loyable/qualification/n2/**'
+      - 'docs/loyable/qualification/n1-auth/schema.sql'
+      - '.github/workflows/loyable-n2.yml'
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_n2
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_n2"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build disposable auth schema boundary and N2 candidate
+        run: |
+          set -euo pipefail
+          { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n2/test.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n2 -v ON_ERROR_STOP=1
