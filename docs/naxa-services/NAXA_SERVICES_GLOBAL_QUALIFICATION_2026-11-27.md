@@ -17,7 +17,7 @@ Les sept workflows de qualification sont déclenchés sur le même commit par la
 | B1-02 | Planning, congés, remplacements, rotations et conflit concurrent | replay | replay-isolated | Deux comptes ; publication, accusé, justification, refus conflit, remplacement atomique, congé, modèle et archivage. |
 | B1-03 | Cache chiffré et reprise Android après redémarrage | partial | independent-reserves | Redémarrage OS émulateur ; journal intact, preuve ancienne rejetée ; reprise autorisée après preuve temps/session fiable reste à tester. |
 | B1-04 | Offline prolongé et révocation des droits | partial | replay-isolated | Déconnexion, perte de reçu, replay identique, scope B/C et droit révoqué ; compléter coupure longue et cache subordonné. |
-| B1-05 | GPS/selfie par site/poste/rôle, politique et historique | partial | replay-isolated | Preuve simulée, expiration, revue privée et anti-rejeu ; développer/qualifier héritage de politique par poste/rôle. |
+| B1-05 | GPS/selfie par site/poste/rôle, politique et historique | replay | replay-isolated | Preuve simulée, expiration, revue privée et anti-rejeu ; développer/qualifier héritage de politique par poste/rôle. |
 | B1-06 | Nettoyage automatique hébergé des preuves temporaires | external | replay-isolated | Staging jetable puis vérification du cron et objets orphelins sur cible autorisée ; aucune suppression réelle sans périmètre. |
 | B1-07 | Capteurs et permissions physiques | external | hosted-device-test | Deux téléphones autorisés ; refus permission, GPS mock, caméra avant, arrière-plan, reprise, révocation ; fournir logs expurgés. |
 | B2-01 | Agenda, récurrences, invitations et rappels | partial | replay-isolated | Deux JWT, création/rejeu, RSVP, modification, annulation ; compléter persistance native, calendrier, documents et remise réelle des rappels. |
@@ -73,3 +73,7 @@ Aucun PASS automatique. Voir le registre d'exécution distinct.
 ### Périmètre figé par les décisions validées (28 novembre)
 
 B3-07 : exclusivement le bilan intelligent du CDC §26/11 ; les rappels hebdomadaires à heure fixe ne sont pas une condition de fermeture. La preuve physique six voix est suivie en B3-08. Jour/semaine/mois/année, archives, rôle/scope, rubriques, trois moments de la journée, résumé/détaillé, notification à disponibilité et Q&A restent exigés. B4-04 : exclusivement l'addendum commissions du 27/11, y compris partage et extourne configurés ; fréquence technique non imposée, pas de taux ni décaissement automatique. Qualification au SHA exact obligatoire.
+
+
+### Revue B1-05 — 29 novembre
+Le replay terminal [46224459770/job 141226259145](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46224459770/job/141226259145) du SHA `a381466de0a9c193ca29d193f24d6d6520d8185f` démontre les huit conditions de preuve isolée B1-05 (voir collecte renforcée). `replay` signifie éligible à la qualification du candidat suivant, pas PASS_SCOPED anticipé. Les exigences B1-06 et B1-07 restent inchangées.

@@ -2036,3 +2036,16 @@ Acquis historiques prouvés sur `10bb1313248c607dc21fb2deb51ba92c10ff7bbb`, et u
 Candidat cumulatif c053319/e0e916a/0d6d234 : raccord LiveKit Web opt-in, adaptateur d'éviction SFU, garde extractive de comptes rendus, adaptateur Storage privé. Nouveau worker B3-02 : orchestration Egress audio-only sous consentement et notice, claim durable requis, vérification fournisseur, arrêt et mise en quarantaine en cas de retrait, finalisation uniquement sur preuve et validation du ledger. Sept assertions avec doubles synthétiques exécutées sur ce worker ; les 18 scénarios précédents restent des tests doubles, non des qualifications métier. Raccord ledger/RPC, fournisseur réel, présence effective, Android, rétention et tests E2E encore nécessaires. B3-04 traduction et B5-01 parité hébergée restent ouverts. B3-05 garde uniquement, modèle et publication non raccordés.
 
 Les nouveaux tests de contrats sont inclus dans le Gate existant, sans changer les statuts du registre ni les exigences de la matrice. Préfixe Cloudflare `[CF-Pages-Skip]` pour empêcher le déploiement automatique tout en lançant les Actions. La vérification de correspondance preview Cloudflare du nouveau SHA restera non prouvée sans déploiement autorisé ; ne pas contourner B5-08. Pas de migration hébergée, signature de release, paiement ni modification main. Le certificat approuvé reste à fournir. Aucun PASS_SCOPED anticipé ; distinguer résultat de CI du nouveau candidat et historique.
+
+
+### 29 novembre — preuve terminale B1-05, campagne a381466
+Sur le SHA exact `a381466de0a9c193ca29d193f24d6d6520d8185f`, le replay [46224459770/job 141226259145](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46224459770/job/141226259145) est SUCCESS. Huit marqueurs vérifiés directement dans les logs :
+- `PASS expired staged attendance rejected`
+- `PASS Bulk B real stage retry immutable UUID/time`
+- `PASS commercial proof review`
+- `PASS scoped additive attendance, anti-bypass, stale revision, manager authorization, history and mandatory GPS`
+- `PASS workstation-only operation, no site elevation, own pending selfie retry and expired/foreign denial`
+- `PASS advanced attendance policy: real manager browser role and workstation rules combine without weakening site baseline`
+- `PASS attendance proof candidate: real Chromium, simulated GPS/camera, private Storage and atomic receipt`
+- `PASS real staff attendance: arrival, break, resume and departure`
+Le périmètre isolé B1-05 (GPS/caméra simulés, RLS/Storage réels en laboratoire, historique et règles cumulatives site/rôle/poste) est démontré. Le registre passe de `partial` à `replay` pour ce seul critère et le collecteur exige les huit marqueurs au SHA courant ; aucune réduction des conditions, aucun PASS_SCOPED de la prochaine matrice attribué avant son résultat. B1-06 cron hébergé et B1-07 téléphones physiques restent ouverts. Les tests commission SQL et Web ont réussi, mais la preuve native reste insuffisante : aucun B4-03/04 déclaré vert. Gate Android encore non terminal à ce relevé. Backup, APK debug et PWA indépendants SUCCESS sur a381466 ; matrice 46224459818 en cours. Objectif 20 nouveaux critères : non atteint ; les contraintes de preuves externes et d'autorisation restent non substituables. Aucun main, déploiement, signature, migration hébergée ou paiement.

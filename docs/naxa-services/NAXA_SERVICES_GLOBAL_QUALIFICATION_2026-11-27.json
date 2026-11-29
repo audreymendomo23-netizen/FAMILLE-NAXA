@@ -57,8 +57,14 @@
       "bulk": "B1",
       "title": "GPS/selfie par site/poste/rôle, politique et historique",
       "workflow": "replay-isolated",
-      "status": "partial",
-      "acceptance": "Preuve simulée, expiration, revue privée et anti-rejeu ; développer/qualifier héritage de politique par poste/rôle."
+      "status": "replay",
+      "acceptance": "Preuve simulée, expiration, revue privée et anti-rejeu ; développer/qualifier héritage de politique par poste/rôle.",
+      "scopeReview": {
+        "reviewedCommit": "a381466de0a9c193ca29d193f24d6d6520d8185f",
+        "replayRun": 46224459770,
+        "replayJob": 141226259145,
+        "review": "All existing isolated B1-05 acceptance conditions evidenced in terminal replay; require eight explicit markers again on exact next SHA. B1-06/B1-07 external unchanged."
+      }
     },
     {
       "id": "B1-06",

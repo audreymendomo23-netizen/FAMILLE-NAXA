@@ -114,10 +114,15 @@ const evidence={
     {
       "job": "replay",
       "markers": [
-        "PASS expired staged attendance rejected",
-        "PASS Bulk B real stage retry immutable UUID/time",
-        "PASS commercial proof review"
-      ]
+          "PASS expired staged attendance rejected",
+          "PASS Bulk B real stage retry immutable UUID/time",
+          "PASS commercial proof review",
+          "PASS scoped additive attendance, anti-bypass, stale revision, manager authorization, history and mandatory GPS",
+          "PASS workstation-only operation, no site elevation, own pending selfie retry and expired/foreign denial",
+          "PASS advanced attendance policy: real manager browser role and workstation rules combine without weakening site baseline",
+          "PASS attendance proof candidate: real Chromium, simulated GPS/camera, private Storage and atomic receipt",
+          "PASS real staff attendance: arrival, break, resume and departure"
+]
     }
   ],
   "B1-06": [
