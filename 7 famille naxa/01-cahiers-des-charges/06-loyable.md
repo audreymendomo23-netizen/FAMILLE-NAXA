@@ -559,3 +559,6 @@ Le QR bailleur s'intègre exclusivement au visuel exact approuvé, photo inchang
 
 ### Sticker — signature et financement
 Logo LOYABLE officiel en tête, logo NAXA officiel discret en bas à droite, sans « By ». Nom de l'organisation uniquement si financement bailleur vérifié par l'administration centrale ; aucun nom en cas de financement NAXA ou non confirmé. Photo d'origine conservée, QR dynamique, exports PNG/PDF. Voir §39.3 du cahier détaillé.
+
+### Consolidation du 29 novembre — continuité et CAP-33
+Le §39.3 prévaut sur les anciennes versions de l'affiche. Le modèle v2, les logos officiels, le nom conditionnel et les exports sont la référence. Le QR/lien de parrainage distinct préremplit un code volontairement confirmé par un bailleur authentifié ; aucun accès ni attribution implicites, éligibilité serveur et seuil trois inchangés. Voir §23 complément CAP-33, §39.4 et continuité §31 pour les preuves et réserves.
