@@ -11,3 +11,6 @@ Run 46141860493 : web vert, SQL en échec de syntaxe sur les délimiteurs dollar
 
 ## Socle de chat central — candidat
 Tables privées RLS, conversation avec preuve de possession à secret haché, expiration d'accès 7 jours, messages limités et idempotents, accès visiteur exclusivement via rôle serveur, accès agent réservé au profil support avec AAL2/session active. Scénarios SQL de dialogue, rejeu, mauvais jeton et refus anon/finance/AAL1. Le client console dispose du contrat RPC. Reste à construire et qualifier le gateway public avec vérification anti-abus et quotas, l'interface agent/visiteur, la rétention/purge, le provisionnement réel et la qualification sur Supabase réel. Pas de migration ni de déploiement; le chat email reste le seul parcours disponible côté portail. Le test utilise PostgreSQL isolé et ne vaut pas test du gateway ou des JWT réels.
+
+## Qualification Livechat agent et quotas
+Interface support: liste, historique, réponse idempotente, actualisation toutes les 5 secondes, refus d'accès serveur inchangé. Quotas atomiques par empreinte et globalement, table privée RLS; seul rôle serveur. CI SQL et Web relancée. Choix technique: polling, pas de socket ni promesse de présence. Expiration conversation existante 7 jours; purge des messages et politique de conservation à valider avant production. Aucun provisionnement ni migration hébergée.

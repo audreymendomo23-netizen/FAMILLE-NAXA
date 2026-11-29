@@ -46,3 +46,5 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -c "create role service_role nologin"
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_chat.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_chat_assertions.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_chat_rate.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_chat_rate_assertions.sql
