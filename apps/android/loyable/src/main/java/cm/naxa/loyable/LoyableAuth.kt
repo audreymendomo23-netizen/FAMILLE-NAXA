@@ -83,11 +83,12 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
  }
  private fun requireOperator(s:NativeSession){require(s.role=="support"&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())}
  fun tenantAction(s:NativeSession,action:String,body:JSONObject=JSONObject()):JSONObject{
-  val allowed=if(s.role=="owner")setOf("tenant_create","tenant_invite","tenant_list","tenant_membership_end")else if(s.role=="tenant")setOf("tenant_memberships","tenant_membership_accept","tenant_membership_decline","tenant_membership_end")else emptySet()
+  val allowed=if(s.role=="owner")setOf("tenant_create","tenant_invite","tenant_list","tenant_membership_end","landlord_qr_status","landlord_qr_generate","landlord_qr_rotate","landlord_qr_revoke")else if(s.role=="tenant")setOf("tenant_memberships","tenant_membership_accept","tenant_membership_decline","tenant_membership_end")else emptySet()
   require(!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&action in allowed)
   val r=request(action,body,s.access)
   if(action=="tenant_create")require(r.getString("login_id").matches(Regex("LY-[A-Z0-9]{4,12}"))&&r.getString("temporary_password").length in 10..256&&r.getBoolean("require_password_change"))
   if(action=="tenant_invite")check(r.getBoolean("invited"))
+  if(action.startsWith("landlord_qr_")&&!r.isNull("code"))UUID.fromString(r.getString("code"))
   if(action.startsWith("tenant_membership_"))check(r.getBoolean("changed"))
   return r
  }
