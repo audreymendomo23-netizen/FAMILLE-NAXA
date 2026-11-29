@@ -2,9 +2,12 @@
 begin;
 create table public.cz_b2_cycles(id uuid primary key default gen_random_uuid(),group_id uuid not null references public.cz_b1_groups(id),label text not null check(length(label) between 1 and 120),mode text not null check(mode in ('fixed','random','vote','negotiated','conditional')),state text not null default 'draft' check(state in ('draft','open','closed')),rules_version int not null,unit_xaf bigint not null check(unit_xaf between 1 and 1000000000),due date not null,created_at timestamptz not null default now(),closed_at timestamptz);
 alter table public.cz_b2_cycles add column plan_approved_by uuid references public.cz_b1_profiles(id), add column plan_approved_at timestamptz, add column closure_requested_by uuid references public.cz_b1_profiles(id), add column closure_requested_at timestamptz;
-create table public.cz_b2_parts(cycle_id uuid references public.cz_b2_cycles(id),member_id uuid references public.cz_b1_profiles(id),parts int not null check(parts between 1 and 100),primary key(cycle_id,member_id));
-create table public.cz_b2_obligations(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),member_id uuid not null references public.cz_b1_profiles(id),part_no int not null check(part_no>0),amount_xaf bigint not null check(amount_xaf>0),due date not null,unique(cycle_id,member_id,part_no));
-create table public.cz_b2_declarations(id uuid primary key default gen_random_uuid(),obligation_id uuid not null references public.cz_b2_obligations(id),actor uuid not null references public.cz_b1_profiles(id),amount_xaf bigint not null check(amount_xaf between 1 and 1000000000),method text not null check(method in ('cash','mtn_momo','orange_money','bank')),reference_hash text not null check(reference_hash ~ '^[0-9a-f]{64}$'),reference_mask text not null check(length(reference_mask)<=12),state text not null default 'declared' check(state in ('declared','justified','confirmed','rejected','contested','reversed')),proof_note text,verifier uuid references public.cz_b1_profiles(id),created_at timestamptz not null default now(),verified_at timestamptz,unique(method,reference_hash));
+create table public.cz_b2_parts(cycle_id uuid references public.cz_b2_cycles(id),member_id uuid references public.cz_b1_profiles(id),parts int not null check(parts between 1 and 100),unit_override_xaf bigint check(unit_override_xaf between 1 and 1000000000),due_override date,primary key(cycle_id,member_id));
+create table public.cz_b2_obligations(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),member_id uuid not null references public.cz_b1_profiles(id),part_no int not null check(part_no>0),amount_xaf bigint not null check(amount_xaf>0),due date not null,kind text not null default 'ordinary' check(kind in ('ordinary','variable')),unique(cycle_id,member_id,part_no));
+create table public.cz_b2_payment_batches(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),actor uuid not null references public.cz_b1_profiles(id),amount_xaf bigint not null check(amount_xaf between 1 and 1000000000),method text not null check(method in ('cash','mtn_momo','orange_money','bank')),reference_hash text not null check(length(reference_hash)=64 and reference_hash !~ '[^0-9a-f]'),reference_mask text not null check(length(reference_mask)<=12),created_at timestamptz not null default now(),unique(method,reference_hash));
+create table public.cz_b2_declarations(id uuid primary key default gen_random_uuid(),obligation_id uuid not null references public.cz_b2_obligations(id),actor uuid not null references public.cz_b1_profiles(id),amount_xaf bigint not null check(amount_xaf between 1 and 1000000000),method text not null check(method in ('cash','mtn_momo','orange_money','bank')),reference_hash text not null check(reference_hash ~ '^[0-9a-f]{64}$'),reference_mask text not null check(length(reference_mask)<=12),state text not null default 'declared' check(state in ('declared','justified','confirmed','rejected','contested','reversed')),proof_note text,verifier uuid references public.cz_b1_profiles(id),created_at timestamptz not null default now(),verified_at timestamptz,batch_id uuid references public.cz_b2_payment_batches(id));
+create unique index cz_b2_single_reference on public.cz_b2_declarations(method,reference_hash) where batch_id is null;
+create unique index cz_b2_batch_obligation on public.cz_b2_declarations(batch_id,obligation_id) where batch_id is not null;
 create table public.cz_b2_ledger(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),source_id uuid not null references public.cz_b2_declarations(id),kind text not null check(kind in ('confirmation','reversal')),debit text not null,credit text not null,amount_xaf bigint not null check(amount_xaf>0),actor uuid not null references public.cz_b1_profiles(id),reason text not null,created_at timestamptz not null default now(),check(debit<>credit),unique(source_id,kind));
 create table public.cz_b2_reconciliation(id uuid primary key default gen_random_uuid(),declaration_id uuid not null unique references public.cz_b2_declarations(id),observed_xaf bigint not null check(observed_xaf>=0),state text not null check(state in ('matched','difference')),actor uuid not null references public.cz_b1_profiles(id),proof_note text not null,created_at timestamptz not null default now());
 create table public.cz_b2_turns(id uuid primary key default gen_random_uuid(),cycle_id uuid not null references public.cz_b2_cycles(id),position int not null check(position>0),member_id uuid not null references public.cz_b1_profiles(id),part_no int not null check(part_no>0),state text not null default 'designated' check(state in ('designated','remitted')),remittance_note text,remittance_by uuid references public.cz_b1_profiles(id),remitted_at timestamptz,unique(cycle_id,position),unique(cycle_id,member_id,part_no));
@@ -20,19 +23,19 @@ insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) v
 create policy cotiz_b2_storage_deny_direct on storage.objects as restrictive for all to anon,authenticated using(bucket_id<>'cotiz-b2-proof-private') with check(bucket_id<>'cotiz-b2-proof-private');
 create table public.cz_b2_closure_reports(id uuid primary key default gen_random_uuid(),cycle_id uuid not null unique references public.cz_b2_cycles(id),requested_by uuid not null references public.cz_b1_profiles(id),approved_by uuid not null references public.cz_b1_profiles(id),rules_version int not null,report jsonb not null,created_at timestamptz not null default now(),check(requested_by<>approved_by));
 do $acl$ declare t text; begin
- foreach t in array array['cycles','parts','obligations','declarations','ledger','reconciliation','turns','turn_swaps','cases','case_schedule','case_events','guarantors','discrepancy_events','evidence','closure_reports'] loop
+ foreach t in array array['cycles','parts','obligations','payment_batches','declarations','ledger','reconciliation','turns','turn_swaps','cases','case_schedule','case_events','guarantors','discrepancy_events','evidence','closure_reports'] loop
  execute format('alter table public.%I enable row level security','cz_b2_'||t);
  execute format('revoke all on public.%I from public,anon,authenticated','cz_b2_'||t);
  execute format('grant select,insert,update on public.%I to service_role','cz_b2_'||t);
  end loop;
- revoke update,delete,truncate on public.cz_b2_ledger,public.cz_b2_discrepancy_events,public.cz_b2_evidence,public.cz_b2_closure_reports from service_role;
+ revoke update,delete,truncate on public.cz_b2_ledger,public.cz_b2_discrepancy_events,public.cz_b2_evidence,public.cz_b2_closure_reports,public.cz_b2_payment_batches from service_role;
 end $acl$;
 create index cz_b2_obligation_member on public.cz_b2_obligations(cycle_id,member_id);
 create index cz_b2_declaration_obligation on public.cz_b2_declarations(obligation_id);
 create index cz_b2_cases_owner on public.cz_b2_cases(cycle_id,owner);
 create function public.cz_b2_action(p_actor uuid,p_session uuid,p_action text,p_payload jsonb,p_request uuid) returns jsonb
 language plpgsql security invoker set search_path=pg_catalog,public as $body$
-declare g public.cz_b1_groups%rowtype;c public.cz_b2_cycles%rowtype;o public.cz_b2_obligations%rowtype;d public.cz_b2_declarations%rowtype;k public.cz_b2_cases%rowtype;old public.cz_b1_receipts%rowtype;gid uuid;cid uuid;tid uuid;target uuid;amount bigint;obs bigint;why text;manager boolean;reviewer boolean;outj jsonb;mode text;kind text;pos int;part int;sw public.cz_b2_turn_swaps%rowtype;f public.cz_b2_turns%rowtype;v public.cz_b2_turns%rowtype;
+declare g public.cz_b1_groups%rowtype;c public.cz_b2_cycles%rowtype;o public.cz_b2_obligations%rowtype;d public.cz_b2_declarations%rowtype;k public.cz_b2_cases%rowtype;old public.cz_b1_receipts%rowtype;gid uuid;cid uuid;tid uuid;target uuid;amount bigint;obs bigint;why text;manager boolean;reviewer boolean;outj jsonb;mode text;kind text;pos int;part int;allocation jsonb;allocation_total bigint;batch uuid;sw public.cz_b2_turn_swaps%rowtype;f public.cz_b2_turns%rowtype;v public.cz_b2_turns%rowtype;
 begin
  if p_request is null or not public.cz_b1_session_valid(p_actor,p_session) then raise exception 'unauthorized';end if;
  if not exists(select 1 from public.cz_b1_profiles where id=p_actor and verified and phone_verified) then raise exception 'forbidden';end if;
@@ -45,6 +48,7 @@ begin
  if p_action='b2_snapshot' then
  return jsonb_build_object('cycles',coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at) from public.cz_b2_cycles x where x.group_id=gid),'[]'),
  'obligations',coalesce((select jsonb_agg(to_jsonb(x)||jsonb_build_object('confirmed_xaf',coalesce((select sum(d1.amount_xaf) from public.cz_b2_declarations d1 where d1.obligation_id=x.id and d1.state='confirmed'),0),'declared_xaf',coalesce((select sum(d1.amount_xaf) from public.cz_b2_declarations d1 where d1.obligation_id=x.id and d1.state in ('declared','justified','confirmed','contested')),0),'overdue',x.due<current_date and coalesce((select sum(d1.amount_xaf) from public.cz_b2_declarations d1 where d1.obligation_id=x.id and d1.state='confirmed'),0)<x.amount_xaf)) from public.cz_b2_obligations x join public.cz_b2_cycles z on z.id=x.cycle_id where z.group_id=gid and (manager or reviewer or x.member_id=p_actor)),'[]'),
+ 'payment_batches',coalesce((select jsonb_agg(to_jsonb(x)-'reference_hash') from public.cz_b2_payment_batches x join public.cz_b2_cycles z on z.id=x.cycle_id where z.group_id=gid and (manager or reviewer or x.actor=p_actor)),'[]'),
  'declarations',coalesce((select jsonb_agg(to_jsonb(x)-'reference_hash') from public.cz_b2_declarations x join public.cz_b2_obligations b on b.id=x.obligation_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer or b.member_id=p_actor)),'[]'),
  'ledger',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_ledger x join public.cz_b2_cycles z on z.id=x.cycle_id where z.group_id=gid and (manager or reviewer)),'[]'),
  'reconciliation',coalesce((select jsonb_agg(to_jsonb(x)) from public.cz_b2_reconciliation x join public.cz_b2_declarations y on y.id=x.declaration_id join public.cz_b2_obligations b on b.id=y.obligation_id join public.cz_b2_cycles z on z.id=b.cycle_id where z.group_id=gid and (manager or reviewer)),'[]'),
@@ -64,7 +68,7 @@ begin
  select x.* into d from public.cz_b2_declarations x join public.cz_b2_obligations b on b.id=x.obligation_id join public.cz_b2_cycles z on z.id=b.cycle_id where x.id=(p_payload->>'id')::uuid and z.group_id=gid and (manager or reviewer or b.member_id=p_actor);
  if not found then raise exception 'forbidden';end if;
  select * into o from public.cz_b2_obligations where id=d.obligation_id;
- return jsonb_build_object('id',d.id,'group_id',gid,'cycle_id',o.cycle_id,'member_id',o.member_id,'part_no',o.part_no,'amount_xaf',d.amount_xaf,'method',d.method,'state',d.state,'reference_mask',d.reference_mask,'actor',d.actor,'verifier',d.verifier,'created_at',d.created_at,'verified_at',d.verified_at,'custody',false,'corrections',coalesce((select jsonb_agg(to_jsonb(l)) from public.cz_b2_ledger l where l.source_id=d.id),'[]'));
+ return jsonb_build_object('id',d.id,'group_id',gid,'cycle_id',o.cycle_id,'member_id',o.member_id,'part_no',o.part_no,'amount_xaf',d.amount_xaf,'method',d.method,'state',d.state,'reference_mask',d.reference_mask,'actor',d.actor,'verifier',d.verifier,'created_at',d.created_at,'verified_at',d.verified_at,'custody',false,'batch_id',d.batch_id,'corrections',coalesce((select jsonb_agg(to_jsonb(l)) from public.cz_b2_ledger l where l.source_id=d.id),'[]'));
  end if;
  select * into old from public.cz_b1_receipts where actor=p_actor and request_id=p_request;
  if found then if old.action<>p_action or old.payload<>p_payload then raise exception 'conflict';end if;return old.result;end if;
@@ -80,15 +84,34 @@ begin
  if not manager or c.state<>'draft' or c.plan_approved_by is not null or exists(select 1 from public.cz_b2_turns x where x.cycle_id=cid) then raise exception 'forbidden';end if;
  target=(p_payload->>'member_id')::uuid;
  if not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id where m.group_id=gid and m.member_id=target and m.active and p.verified and p.phone_verified) then raise exception 'forbidden';end if;
- insert into public.cz_b2_parts values(cid,target,(p_payload->>'parts')::int) on conflict(cycle_id,member_id) do update set parts=excluded.parts;tid=cid;
+ insert into public.cz_b2_parts(cycle_id,member_id,parts,unit_override_xaf,due_override) values(cid,target,(p_payload->>'parts')::int,nullif(p_payload->>'unit_override_xaf','')::bigint,nullif(p_payload->>'due_override','')::date) on conflict(cycle_id,member_id) do update set parts=excluded.parts,unit_override_xaf=excluded.unit_override_xaf,due_override=excluded.due_override;tid=cid;
  elsif p_action='b2_cycle_open' then
  if not manager or c.state<>'draft' or c.rules_version<>g.version or not exists(select 1 from public.cz_b2_parts where cycle_id=cid) then raise exception 'forbidden';end if;
  if exists(select 1 from public.cz_b2_parts x where x.cycle_id=cid and not exists(select 1 from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id where m.group_id=gid and m.member_id=x.member_id and m.active and p.verified and p.phone_verified)) then raise exception 'forbidden';end if;
  -- The complete governance approval is not yet available: only the fixed documentary mode in the candidate.
  if c.mode not in ('fixed','negotiated') then raise exception 'mode not enabled';end if;
  if c.plan_approved_by is null or c.plan_approved_by=p_actor or not exists(select 1 from public.cz_b1_mandates m join public.cz_b1_memberships mm on mm.group_id=m.group_id and mm.member_id=m.member_id join public.cz_b1_profiles pp on pp.id=m.member_id where m.group_id=gid and m.member_id=c.plan_approved_by and m.role='controller' and m.state='accepted' and (m.expires_at is null or m.expires_at>now()) and mm.active and pp.verified and pp.phone_verified) or (select count(*) from public.cz_b2_turns where cycle_id=cid)<>(select coalesce(sum(parts),0) from public.cz_b2_parts where cycle_id=cid) then raise exception 'plan not approved';end if;
- insert into public.cz_b2_obligations(cycle_id,member_id,part_no,amount_xaf,due) select cid,x.member_id,i,c.unit_xaf,c.due from public.cz_b2_parts x cross join lateral generate_series(1,x.parts) i where x.cycle_id=cid;
+ insert into public.cz_b2_obligations(cycle_id,member_id,part_no,amount_xaf,due,kind) select cid,x.member_id,i,coalesce(x.unit_override_xaf,c.unit_xaf),coalesce(x.due_override,c.due),case when x.unit_override_xaf is null then 'ordinary' else 'variable' end from public.cz_b2_parts x cross join lateral generate_series(1,x.parts) i where x.cycle_id=cid;
  update public.cz_b2_cycles set state='open' where id=cid;tid=cid;
+ elsif p_action='b2_declare_grouped' then
+ if c.state<>'open' or jsonb_typeof(p_payload->'allocations') is distinct from 'array' then raise exception 'forbidden';end if;
+ if jsonb_array_length(p_payload->'allocations') not between 2 and 100 then raise exception 'invalid amount';end if;
+ if (select count(distinct x->>'obligation_id') from jsonb_array_elements(p_payload->'allocations') x)<>jsonb_array_length(p_payload->'allocations') then raise exception 'conflict';end if;
+ perform pg_advisory_xact_lock(hashtextextended('cotiz-b2-ref:'||(p_payload->>'method')||':'||(p_payload->>'reference_hash'),1));
+ if exists(select 1 from public.cz_b2_declarations x where x.method=p_payload->>'method' and x.reference_hash=p_payload->>'reference_hash') or exists(select 1 from public.cz_b2_payment_batches x where x.method=p_payload->>'method' and x.reference_hash=p_payload->>'reference_hash') then raise exception 'conflict';end if;
+ allocation_total=0;
+ for allocation in select value from jsonb_array_elements(p_payload->'allocations') loop
+  select * into o from public.cz_b2_obligations where id=(allocation->>'obligation_id')::uuid and cycle_id=cid;
+  if not found or o.member_id<>p_actor then raise exception 'forbidden';end if;
+  amount=(allocation->>'amount_xaf')::bigint;
+  if amount is null or amount<=0 or amount>1000000000 or amount>o.amount_xaf-coalesce((select sum(x.amount_xaf) from public.cz_b2_declarations x where x.obligation_id=o.id and x.state in ('declared','justified','confirmed','contested')),0) then raise exception 'invalid amount';end if;
+  allocation_total=allocation_total+amount;
+ end loop;
+ if allocation_total is distinct from (p_payload->>'amount_xaf')::bigint or allocation_total>1000000000 then raise exception 'invalid amount';end if;
+ insert into public.cz_b2_payment_batches(cycle_id,actor,amount_xaf,method,reference_hash,reference_mask) values(cid,p_actor,allocation_total,p_payload->>'method',p_payload->>'reference_hash',p_payload->>'reference_mask') returning id into batch;
+ for allocation in select value from jsonb_array_elements(p_payload->'allocations') loop
+  insert into public.cz_b2_declarations(obligation_id,actor,amount_xaf,method,reference_hash,reference_mask,batch_id) values((allocation->>'obligation_id')::uuid,p_actor,(allocation->>'amount_xaf')::bigint,p_payload->>'method',p_payload->>'reference_hash',p_payload->>'reference_mask',batch);
+ end loop;tid=batch;
  elsif p_action in ('b2_declare','b2_proof','b2_confirm','b2_contest','b2_reject','b2_reverse','b2_reconcile') then
  if c.state<>'open' then raise exception 'forbidden';end if;
  if p_action='b2_declare' then
@@ -96,6 +119,8 @@ begin
  if not found or o.member_id<>p_actor then raise exception 'forbidden';end if;
  amount=(p_payload->>'amount_xaf')::bigint;
  if amount is null or amount<=0 or amount>o.amount_xaf-coalesce((select sum(x.amount_xaf) from public.cz_b2_declarations x where x.obligation_id=o.id and x.state in ('declared','justified','confirmed','contested')),0) then raise exception 'invalid amount';end if;
+ perform pg_advisory_xact_lock(hashtextextended('cotiz-b2-ref:'||(p_payload->>'method')||':'||(p_payload->>'reference_hash'),1));
+ if exists(select 1 from public.cz_b2_payment_batches x where x.method=p_payload->>'method' and x.reference_hash=p_payload->>'reference_hash') then raise exception 'conflict';end if;
  insert into public.cz_b2_declarations(obligation_id,actor,amount_xaf,method,reference_hash,reference_mask) values(o.id,p_actor,amount,p_payload->>'method',p_payload->>'reference_hash',p_payload->>'reference_mask') returning id into tid;
  else
  select x.* into d from public.cz_b2_declarations x join public.cz_b2_obligations b on b.id=x.obligation_id where x.id=(p_payload->>'id')::uuid and b.cycle_id=cid for update of x;
