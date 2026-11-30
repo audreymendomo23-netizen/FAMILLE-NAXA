@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-30",
+  "status": "path_inventory_only",
+  "method": "Recursive Git tree at pinned app SHA; all eight trees non-truncated. Exclude generated directory names build,dist,node_modules,.gradle,coverage,.next. Counts include all tracked blobs under exact Android/Web/app prefixes; not LOC or function coverage. Backend/scripts/workflows name-based matches only: zero is not proof of absence. Content, imports, SQL semantics, actual entrypoints, tests and donor compatibility pending.",
+  "applications": [
+    {
+      "application": "NAXA SERVICES",
+      "sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "total_tree_entries": 9216,
+      "tree_truncated": false,
+      "android": 72,
+      "web": 65,
+      "product": 1,
+      "backend_named": 100,
+      "tests_named": 13,
+      "workflows_named": 10
+    },
+    {
+      "application": "ZIPPLE",
+      "sha": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "total_tree_entries": 9474,
+      "tree_truncated": false,
+      "android": 50,
+      "web": 91,
+      "product": 1,
+      "backend_named": 0,
+      "tests_named": 3,
+      "workflows_named": 14
+    },
+    {
+      "application": "LOYABLE",
+      "sha": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "total_tree_entries": 9167,
+      "tree_truncated": false,
+      "android": 57,
+      "web": 53,
+      "product": 11,
+      "backend_named": 0,
+      "tests_named": 0,
+      "workflows_named": 18
+    },
+    {
+      "application": "GRILLAD",
+      "sha": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "total_tree_entries": 9152,
+      "tree_truncated": false,
+      "android": 57,
+      "web": 99,
+      "product": 1,
+      "backend_named": 49,
+      "tests_named": 26,
+      "workflows_named": 6
+    },
+    {
+      "application": "WIDEMEET",
+      "sha": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "total_tree_entries": 9231,
+      "tree_truncated": false,
+      "android": 57,
+      "web": 81,
+      "product": 0,
+      "backend_named": 42,
+      "tests_named": 36,
+      "workflows_named": 10
+    },
+    {
+      "application": "BOOTIK",
+      "sha": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "total_tree_entries": 9032,
+      "tree_truncated": false,
+      "android": 51,
+      "web": 35,
+      "product": 1,
+      "backend_named": 14,
+      "tests_named": 0,
+      "workflows_named": 1
+    },
+    {
+      "application": "NAXA SECURITY",
+      "sha": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "total_tree_entries": 9107,
+      "tree_truncated": false,
+      "android": 44,
+      "web": 62,
+      "product": 1,
+      "backend_named": 0,
+      "tests_named": 0,
+      "workflows_named": 6
+    },
+    {
+      "application": "COTIZ",
+      "sha": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "total_tree_entries": 9226,
+      "tree_truncated": false,
+      "android": 17,
+      "web": 18,
+      "product": 1,
+      "backend_named": 8,
+      "tests_named": 0,
+      "workflows_named": 16
+    }
+  ]
+}
