@@ -48,6 +48,14 @@ begin
   if jsonb_array_length(r->'rows')<>1 or (r->'rows'->0) ?| array['org_id','unit_id','actor','address','tenant_id'] then raise exception 'market projection %',r;end if;
   if jsonb_array_length(public.ly_n5_market_search('{"max_rent":19999}')->'rows')<>0 then raise exception 'rent filter';end if;
   if jsonb_array_length(public.ly_n5_application(a,personal,d,'n5_marketplace_search','{}')->'rows')<>1 then raise exception 'authenticated marketplace';end if;
+  -- CAP-24 direct lookup and deterministic page boundaries share public visibility.
+  if jsonb_array_length(public.ly_n5_market_search('{"offset":0}')->'rows')<>1 then raise exception 'first page';end if;
+  if jsonb_array_length(public.ly_n5_market_search('{"offset":1}')->'rows')<>0 then raise exception 'second page';end if;
+  if jsonb_array_length(public.ly_n5_market_search('{"offset":-1}')->'rows')<>0 then raise exception 'negative offset';end if;
+  if jsonb_array_length(public.ly_n5_market_search('{"offset":"invalid"}')->'rows')<>0 then raise exception 'invalid offset';end if;
+  r:=public.ly_n5_market_search('{}');
+  if jsonb_array_length(public.ly_n5_market_search(jsonb_build_object('listing_id',r->'rows'->0->>'id'))->'rows')<>1 then raise exception 'direct visible listing';end if;
+  if jsonb_array_length(public.ly_n5_market_search(jsonb_build_object('listing_id',gen_random_uuid()))->'rows')<>0 then raise exception 'unknown listing';end if;
   update public.ly_bill_subscription set valid_until=now()-interval '1 hour' where org_id=o1;
   if jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>0 then raise exception 'expired listing visible';end if;
   update public.ly_bill_subscription set valid_until=now()+interval '1 hour' where org_id=o1;

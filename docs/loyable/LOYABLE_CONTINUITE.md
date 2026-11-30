@@ -1862,3 +1862,7 @@ Première recette dual-schema 46381686921 : transport signé vert, SQL bloqué a
 
 ### Qualification interproduits étendue — branche donneur dédiée
 87f487b0 : SQL interproduits et HMAC verts (marqueur DUAL_SCHEMA_PASS), LOYABLE applicatif 2/2 et bulk 11/11 verts ; build donneur rouge AAPT sur ancienne branche (14 chaînes non échappées et données Room absentes). Contradiction : branche NAXA SERVICES de référence ab29e110 contient les ressources corrigées, Room et session Web réelle. Portage ciblé sans modifier la branche de référence : work/naxa-services-loyable-bridge-20261130, SHA 13bdd4e686998d0b6f4c659a52e42c3a97d2ab6b, Web et Android + route auth, non déployés. Qualification donneur épinglée sur ce SHA. Nouveau candidat LOYABLE : messagerie bidirectionnelle et accusés de lecture explicites, conversation déterministe partagée, callback signé vers RPC, test SQL deux sens, catalogue 39 triggers avec contrôle exact. Aucune installation hébergée ni configuration prestataire réelle. Ne pas confondre compilation avec interactions prestataire qualifiées.
+
+
+### CAP-24 — pagination serveur et accès direct (30/11)
+Base 15cd23661bda378813d40b29009f5e69e9892f5c. Recherche publique et authentifiée : offset borné syntaxiquement, ordre stable existant, filtre listing_id soumis aux mêmes conditions de visibilité. Six assertions SQL supplémentaires, aucune modification CAP-28–30. Recette automatique à contrôler, UI pagination et tests >100 annonces restent ouverts. Aucun déploiement.
