@@ -56,7 +56,12 @@ do $fixture$ declare m uuid; o uuid; r uuid; begin
  update public.cz_b1_mandates set state='accepted' where group_id='90000000-0000-4000-8000-000000000001' and member_id=r;
  insert into public.cz_b2_cycles(id,group_id,label,mode,state,rules_version,unit_xaf,due,plan_approved_by,plan_approved_at) values('90000000-0000-4000-8000-000000000002','90000000-0000-4000-8000-000000000001','Native Finance Cycle','fixed','open',1,500,'2027-01-01',r,now());
  insert into public.cz_b2_parts values('90000000-0000-4000-8000-000000000002',m,1);
- insert into public.cz_b2_obligations(id,cycle_id,member_id,part_no,amount_xaf,due) values('90000000-0000-4000-8000-000000000003','90000000-0000-4000-8000-000000000002',m,1,500,'2027-01-01');
+ insert into public.cz_b2_obligations(id,cycle_id,member_id,part_no,amount_xaf,due) values('90000000-0000-4000-8000-000000000003','90000000-0000-4000-8000-000000000002',m,1,500,(now() at time zone 'Africa/Douala')::date-3);
+ insert into public.cz_b2_obligations(id,cycle_id,member_id,part_no,amount_xaf,due,kind,label) values
+ ('90000000-0000-4000-8000-000000000005','90000000-0000-4000-8000-000000000002',m,101,100,(now() at time zone 'Africa/Douala')::date,'special','Fixture échéance'),
+ ('90000000-0000-4000-8000-000000000006','90000000-0000-4000-8000-000000000002',m,102,100,(now() at time zone 'Africa/Douala')::date+1,'special','Fixture prochaine'),
+ ('90000000-0000-4000-8000-000000000007','90000000-0000-4000-8000-000000000002',r,103,100,(now() at time zone 'Africa/Douala')::date-2,'special','Fixture étrangère');
+ update public.cz_b2_cycles set reminder_days=3 where id='90000000-0000-4000-8000-000000000002';
  insert into public.cz_b2_turns(id,cycle_id,position,member_id,part_no) values('90000000-0000-4000-8000-000000000004','90000000-0000-4000-8000-000000000002',1,m,1);
 end $fixture$;
 SQL
@@ -81,9 +86,13 @@ do $assert$ begin
  if (select count(*) from public.cz_b2_turns where id='90000000-0000-4000-8000-000000000004' and deferral_state='approved' and deferral_requested_by<>deferral_reviewed_by and state='designated')<>1 then raise exception 'native deferral missing';end if;
  if (select count(*) from public.cz_b2_ledger where cycle_id='90000000-0000-4000-8000-000000000002' and amount_xaf=200 and kind='confirmation')<>1 then raise exception 'native ledger missing';end if;
  if (select count(*) from public.cz_b2_reconciliation where state='matched' and observed_xaf=200)<>1 then raise exception 'native reconciliation missing';end if;
+ if (select count(*) from public.cz_b2_reminder_reads where obligation_id in ('90000000-0000-4000-8000-000000000003','90000000-0000-4000-8000-000000000005','90000000-0000-4000-8000-000000000006') and revision=0)<>3 then raise exception 'native reminder reads missing';end if;
+ if exists(select 1 from public.cz_b2_reminder_reads where obligation_id='90000000-0000-4000-8000-000000000007') then raise exception 'foreign reminder read';end if;
  if exists(select 1 from public.cz_b1_devices where revoked_at is null) then raise exception 'sessions remain active';end if;
  if exists(select 1 from storage.objects where bucket_id in ('cotiz-kyc-private','cotiz-avatar-private','cotiz-b2-proof-private')) then raise exception 'unexpected document';end if;
 end $assert$;
 SQL
 echo COTIZ_B2_NATIVE_REAL_UI_DECLARATION_AND_RECONCILIATION_PASS
 echo COTIZ_B2_NATIVE_DISPUTE_AND_DEFERRAL_UI_PASS
+
+echo COTIZ_B2_NATIVE_ARREARS_AND_THREE_PRIVATE_REMINDER_STAGES_PASS

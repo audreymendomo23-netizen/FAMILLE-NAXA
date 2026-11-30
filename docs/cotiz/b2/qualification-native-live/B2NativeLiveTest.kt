@@ -43,6 +43,21 @@ class B2NativeLiveTest {
    api.call("b2_reconcile",args().put("id",id).put("observed_xaf",200).put("reason","fixture external reconciliation"),controller)
    compose.onNodeWithText("Actualiser",substring=false).performScrollTo().performClick()
    compose.waitUntil(45000){compose.onAllNodes(hasTestTag("finance-row-declarations-"+id) and hasText("confirmed",substring=true)).fetchSemanticsNodes().isNotEmpty()}
+   // Native UI proof: exact remaining amount, Douala day count, all three reminder stages and privacy.
+   waitTag("cotiz-arrears-"+obligation)
+   compose.onNodeWithTag("cotiz-arrears-"+obligation).assertTextContains("300 FCFA",substring=true).assertTextContains("3 jour(s) de retard",substring=true)
+   compose.onNodeWithTag("cotiz-arrears-90000000-0000-4000-8000-000000000007").assertDoesNotExist()
+   val reminders=snapshot(member).getJSONArray("reminders")
+   assertEquals(3,reminders.length())
+   assertEquals(setOf("overdue","due","upcoming"),(0 until reminders.length()).map{reminders.getJSONObject(it).getString("stage")}.toSet())
+   for(oid in listOf(obligation,"90000000-0000-4000-8000-000000000005","90000000-0000-4000-8000-000000000006")){
+    val tag="finance-reminder-"+oid
+    clickTag(tag)
+    compose.waitUntil(45000){compose.onAllNodes(hasTestTag(tag) and hasText("Lu",substring=false)).fetchSemanticsNodes().isNotEmpty()}
+    compose.onNodeWithTag(tag).assertIsNotEnabled()
+   }
+   compose.onNodeWithTag("finance-reminder-90000000-0000-4000-8000-000000000007").assertDoesNotExist()
+   assertTrue(runCatching{api.call("b2_reminder_read",args().put("id","90000000-0000-4000-8000-000000000007").put("stage","overdue"),member)}.isFailure)
    val receipt=api.call("b2_receipt",JSONObject().put("group_id",group).put("id",id),member) as JSONObject
    assertEquals("confirmed",receipt.getString("state"));assertEquals(200L,receipt.getLong("amount_xaf"));assertFalse(receipt.getBoolean("custody"));assertEquals("XAF",receipt.getString("currency"));assertTrue(receipt.getString("due").matches(Regex("\\d{4}-\\d{2}-\\d{2}")));assertTrue(cotizReceiptLines(receipt).any{it=="currency : XAF"});assertTrue(cotizReceiptLines(receipt).any{it=="due : "+receipt.getString("due")})
    val turn="90000000-0000-4000-8000-000000000004"
