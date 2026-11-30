@@ -192,8 +192,8 @@ create function public.ly_n5_market_search(p jsonb) returns jsonb language sql s
  where jsonb_typeof(p)='object' and x.skip is not null and x.take is not null
  and public.ly_n5_listing_visible(l.id)
  and (not(p ? 'listing_id') or l.id::text=p->>'listing_id')
- and (nullif(p->>'city','') is null or lower(l.city)=lower(p->>'city'))
- and (nullif(p->>'neighborhood','') is null or lower(l.neighborhood)=lower(p->>'neighborhood'))
+ and (nullif(p->>'city','') is null or translate(lower(l.city),'àâäáãåçéèêëíìîïóòôöõúùûüýÿñ','aaaaaaceeeeiiiiooooouuuuyyn')=translate(lower(p->>'city'),'àâäáãåçéèêëíìîïóòôöõúùûüýÿñ','aaaaaaceeeeiiiiooooouuuuyyn'))
+ and (nullif(p->>'neighborhood','') is null or translate(lower(l.neighborhood),'àâäáãåçéèêëíìîïóòôöõúùûüýÿñ','aaaaaaceeeeiiiiooooouuuuyyn')=translate(lower(p->>'neighborhood'),'àâäáãåçéèêëíìîïóòôöõúùûüýÿñ','aaaaaaceeeeiiiiooooouuuuyyn'))
  and (nullif(p->>'property_type','') is null or lower(l.property_type)=lower(p->>'property_type'))
  and (nullif(p->>'query','') is null or length(trim(p->>'query'))<=120 and (strpos(lower(l.title),lower(trim(p->>'query')))>0 or strpos(lower(l.description),lower(trim(p->>'query')))>0))
  and (nullif(p->>'min_rent','') is null or l.rent>=case when p->>'min_rent' ~ '^[0-9]{1,10}$' then (p->>'min_rent')::bigint else 1000000001 end)
