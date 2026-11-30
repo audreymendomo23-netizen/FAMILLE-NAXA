@@ -1,0 +1,147 @@
+{
+  "phase": 1,
+  "sourceCount": 14,
+  "sources": [
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/lib/geolocation.ts",
+      "blob": "8015c53c349c5c4815b8227a4b9b4f58abd56c0f",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/lib/geolocation.ts",
+      "bytes": 2208,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/lib/server/delivery-routing.ts",
+      "blob": "b29cdd7b29faab1155c8eeee5858e384828d81af",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/lib/server/delivery-routing.ts",
+      "bytes": 6727,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/lib/ocr.ts",
+      "blob": "f840a25c99e69c3a62592a8bc1bd6d8a72053ee0",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/lib/ocr.ts",
+      "bytes": 1749,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/lib/delivery-pricing.ts",
+      "blob": "a235f75446d9e0defdb2556305fb756500aaccb9",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/lib/delivery-pricing.ts",
+      "bytes": 4462,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/lib/promoteurPaymentProofOcr.ts",
+      "blob": "365c39401c23ce286bda851bb989cf6c650d423e",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/lib/promoteurPaymentProofOcr.ts",
+      "bytes": 4144,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/lib/promoteurPaymentSms.ts",
+      "blob": "ae01b896d276f905bbd68ee76eaa07702b82cdcd",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/lib/promoteurPaymentSms.ts",
+      "bytes": 10954,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/lib/promoteurPaymentSmsAI.ts",
+      "blob": "eedfde5879f82d8a3a65aa462bb5f1017002ac7e",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/lib/promoteurPaymentSmsAI.ts",
+      "bytes": 7604,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/components/DeliveryClientSignaturePad.tsx",
+      "blob": "82061d5f655778e18bc677d0f9dbd0c070f94dd5",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/components/DeliveryClientSignaturePad.tsx",
+      "bytes": 4626,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/components/pharmacie/LivreurWorkspaceClient.tsx",
+      "blob": "964857e627327beda83ca2d88b0b698ffb6ff2e5",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/components/pharmacie/LivreurWorkspaceClient.tsx",
+      "bytes": 24286,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/components/DeliveryTariffZoneConfig.tsx",
+      "blob": "71c0a0833dc9f0aa1a861cf65552d472bf5368f4",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/components/DeliveryTariffZoneConfig.tsx",
+      "bytes": 12120,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/components/pharmacie/LivreursAssignmentsManager.tsx",
+      "blob": "80943176adfd5320da18ee2f4cda37ef294232c7",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/components/pharmacie/LivreursAssignmentsManager.tsx",
+      "bytes": 7643,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/components/FaqInteractive.tsx",
+      "blob": "df555660ac3a0499ce88c18822cdfcf420fa5275",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/components/FaqInteractive.tsx",
+      "bytes": 16143,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/components/NaxaSupportWidget.tsx",
+      "blob": "36aaa8958990b4467d390939e05116c78992a5ad",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/components/NaxaSupportWidget.tsx",
+      "bytes": 24828,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "src/components/pharmacie/SecurityWhepPlayer.tsx",
+      "blob": "0ebf4e32f163f2d3d315255b7fedec1e9a5f12d2",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/components/pharmacie/SecurityWhepPlayer.tsx",
+      "bytes": 8171,
+      "status": "recovered_inert_unqualified"
+    }
+  ],
+  "errors": []
+}
