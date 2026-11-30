@@ -24,7 +24,9 @@ begin
   if domain='owner-tools' then
    if public.ly_n6_market_ai_take(repeat('a',64),'00000000-0000-4000-8000-000000000001')<>19 then raise exception 'market quota first';end if;
    if public.ly_n6_market_ai_take(repeat('a',64),'00000000-0000-4000-8000-000000000001')<>-1 then raise exception 'market quota replay';end if;
+   if public.ly_n6_market_ai_take(repeat('a',64),gen_random_uuid())<>-2 then raise exception 'market burst throttle';end if;
    for i in 2..20 loop
+    update public.ly_n6_market_ai_quota set last_message_at=clock_timestamp()-interval '3 seconds' where ip_key=repeat('a',64);
     if public.ly_n6_market_ai_take(repeat('a',64),('00000000-0000-4000-8000-'||lpad(i::text,12,'0'))::uuid)<>20-i then raise exception 'market quota count';end if;
    end loop;
    if public.ly_n6_market_ai_take(repeat('a',64),gen_random_uuid())<>-1 or public.ly_n6_market_ai_take(repeat('b',64),gen_random_uuid())<>19 then raise exception 'market quota isolation';end if;
