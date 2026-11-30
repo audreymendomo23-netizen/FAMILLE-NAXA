@@ -1,0 +1,79 @@
+-- Independent transactional fixtures, never hosted. Each domain is a separate CI job.
+begin;
+do $test$
+declare domain text:=current_setting('loyable.technical_domain'); o uuid:=gen_random_uuid(); other_org uuid:=gen_random_uuid(); support_org uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); agent uuid:=gen_random_uuid(); d uuid:=gen_random_uuid(); bd uuid:=gen_random_uuid(); ad uuid:=gen_random_uuid(); site uuid:=gen_random_uuid(); eid uuid:=gen_random_uuid(); tid uuid:=gen_random_uuid(); cid uuid:=gen_random_uuid(); att uuid:=gen_random_uuid(); g uuid:=gen_random_uuid(); attempt uuid:=gen_random_uuid(); z record; u uuid; r jsonb; p jsonb;
+begin
+ if domain='acl' then
+  for z in select c.oid,c.relname,c.relrowsecurity,c.relforcerowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and left(c.relname,6)='ly_n6_' loop
+   if not z.relrowsecurity or not z.relforcerowsecurity or has_table_privilege('anon',z.oid,'SELECT,INSERT,UPDATE,DELETE') or has_table_privilege('authenticated',z.oid,'SELECT,INSERT,UPDATE,DELETE') then raise exception 'N6 table ACL %',z.relname;end if;
+  end loop;
+  for z in select p.oid,p.proname,p.prosecdef from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and left(p.proname,6)='ly_n6_' loop
+   if z.prosecdef or has_function_privilege('anon',z.oid,'EXECUTE') or has_function_privilege('authenticated',z.oid,'EXECUTE') then raise exception 'N6 RPC ACL %',z.proname;end if;
+  end loop;
+  if (select count(*) from pg_proc where left(proname,6)='ly_n6_')<40 then raise exception 'N6 missing RPCs';end if;
+ else
+  insert into public.ly_auth_orgs(id,name) values(o,'Technical owner'),(other_org,'Technical foreign'),(support_org,'Technical support');
+  for z in select * from (values(a,o,d,'owner','T6OWN'),(b,other_org,bd,'owner','T6OTHER'),(agent,support_org,ad,'support','T6AGENT')) v(id,org,device,role,code) loop
+   u:=gen_random_uuid();insert into auth.users(id) values(u);
+   insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code,password_change_required,discovery_completed,tour_completed,accepted_legal_documents) values(z.id,u,'LY-'||z.code,z.code||'@example.invalid',z.org,z.code,z.role,false,true,true,array['terms:2026-11-v1','privacy:2026-11-v1']);
+   insert into public.ly_auth_devices(id,account_id,installation_id,session_id,refresh_hash) values(z.device,z.id,gen_random_uuid(),gen_random_uuid(),z.device::text);
+  end loop;
+  insert into public.ly_auth_operators(account_id) values(agent);
+  insert into public.ly_auth_sites(id,org_id,name) values(site,o,'Technical site');
+  if public.ly_n6_account(a,o,d) is distinct from true or public.ly_n6_account(a,o,bd) is distinct from false then raise exception 'device boundary';end if;
+  if domain='notifications' then
+   perform public.ly_n6_emit(eid,o,'rent.due',eid,site,null,null,null,array['owner']);
+   perform public.ly_n6_emit(eid,o,'rent.due',eid,site,null,null,null,array['owner']);
+   if (select count(*) from public.ly_n6_notification where event_id=eid)<>1 or (select count(*) from public.ly_n6_delivery where event_id=eid)<>1 then raise exception 'outbox dedup';end if;
+   r:=public.ly_n6_workspace(a,o,d,'n6_notification_list','{}');if r->>'unread' is distinct from '1' then raise exception 'unread %',r;end if;
+   if public.ly_n6_workspace(b,other_org,bd,'n6_notification_read',jsonb_build_object('event_id',eid)) is not null then raise exception 'foreign read mutation';end if;
+   r:=public.ly_n6_delivery_claim(attempt);if r->>'event_id' is distinct from eid::text or not public.ly_n6_delivery_authorize(attempt) then raise exception 'claim';end if;
+   perform public.ly_n6_workspace(a,o,d,'n6_notification_read',jsonb_build_object('event_id',eid));
+   if public.ly_n6_delivery_authorize(attempt) then raise exception 'read not revalidated';end if;
+   if not public.ly_n6_delivery_finish(attempt,'cancelled',null) or public.ly_n6_delivery_finish(attempt,'accepted','fixture') then raise exception 'delivery state';end if;
+   perform public.ly_n6_workspace(a,o,d,'n6_notification_archive',jsonb_build_object('event_id',eid));
+   if jsonb_array_length(public.ly_n6_workspace(a,o,d,'n6_notification_list','{}')->'rows')<>0 then raise exception 'archive';end if;
+   r:=public.ly_n6_workspace(a,o,d,'n6_notification_preferences','{"push_enabled":false,"quiet_start":"22:00","quiet_end":"06:00"}');if r->>'push_enabled' is distinct from 'false' then raise exception 'preferences';end if;
+  elsif domain in ('support','residual') then
+   p:=jsonb_build_object('event_id',tid,'category','technical','subject','Fixture ticket','message','Synthetic support request');
+   r:=public.ly_n6_workspace(a,o,d,'n6_support_create',p);if r->>'id' is distinct from tid::text then raise exception 'ticket create %',r;end if;
+   if public.ly_n6_workspace(a,o,d,'n6_support_create',p) is distinct from r then raise exception 'ticket replay';end if;
+   if public.ly_n6_workspace(b,other_org,bd,'n6_support_messages',jsonb_build_object('ticket_id',tid)) is not null then raise exception 'foreign ticket';end if;
+   if domain='support' then
+    r:=public.ly_n6_workspace(agent,support_org,ad,'n6_support_claim',jsonb_build_object('ticket_id',tid));if r->>'state' is distinct from 'assigned' then raise exception 'claim ticket';end if;
+    r:=public.ly_n6_support_call_action(a,o,d,'n6_call_request',jsonb_build_object('ticket_id',tid,'event_id',cid));if r->>'state' is distinct from 'requested' then raise exception 'call request';end if;
+    if public.ly_n6_support_call_action(b,other_org,bd,'n6_call_get',jsonb_build_object('call_id',cid)) is not null then raise exception 'foreign call';end if;
+    r:=public.ly_n6_support_call_action(agent,support_org,ad,'n6_call_transition',jsonb_build_object('call_id',cid,'action','accept'));if r->>'state' is distinct from 'accepted' then raise exception 'call accept';end if;
+    if public.ly_n6_support_call_action(a,o,d,'n6_share_start',jsonb_build_object('call_id',cid,'event_id',eid,'consent',true)) is not null then raise exception 'share before connected';end if;
+    if not public.ly_n6_call_connected(cid) then raise exception 'connect';end if;
+    if public.ly_n6_support_call_action(a,o,d,'n6_share_start',jsonb_build_object('call_id',cid,'event_id',eid,'consent',false)) is not null then raise exception 'consent';end if;
+    r:=public.ly_n6_support_call_action(a,o,d,'n6_share_start',jsonb_build_object('call_id',cid,'event_id',eid,'consent',true));if r->>'active' is distinct from 'true' then raise exception 'share start';end if;
+    if public.ly_n6_rtc(b,other_org,bd,'n6_rtc_poll',jsonb_build_object('call_id',cid)) is not null then raise exception 'foreign RTC';end if;
+    r:=public.ly_n6_support_call_action(a,o,d,'n6_call_transition',jsonb_build_object('call_id',cid,'action','end'));if r->>'state' is distinct from 'ended' or exists(select 1 from public.ly_n6_support_share where call_id=cid and stopped_at is null) then raise exception 'call termination';end if;
+   else
+    p:=jsonb_build_object('kind','support_attachment','object_id',tid,'attachment_id',att,'mime','application/pdf','content',encode(convert_to('%PDF-fixture','UTF8'),'base64'));
+    r:=public.ly_n6_attachment(a,o,d,'n6_attachment_put',p);if r->>'id' is distinct from att::text then raise exception 'attachment put';end if;
+    if public.ly_n6_attachment(b,other_org,bd,'n6_attachment_get',p) is not null then raise exception 'private attachment leak';end if;
+    r:=public.ly_n6_attachment(a,o,d,'n6_attachment_get',p);if r->>'content' is distinct from p->>'content' then raise exception 'attachment bytes';end if;
+    if public.ly_n6_attachment(a,o,d,'n6_attachment_put',p||'{"content":"YWJj"}'::jsonb) is not null then raise exception 'invalid MIME';end if;
+    if public.ly_n6_public_photo(gen_random_uuid(),att) is not null then raise exception 'private attachment public';end if;
+    r:=public.ly_n6_workspace(a,o,d,'n6_locale_set','{"locale":"ar"}');if r->>'locale' is distinct from 'ar' or (select locale from public.ly_auth_accounts where id=a)<>'ar' then raise exception 'AR persistence';end if;
+    if public.ly_n6_workspace(a,o,d,'n6_locale_set','{"locale":"xx"}') is not null then raise exception 'invalid locale';end if;
+   end if;
+  elsif domain='media' then
+   insert into public.ly_bill_subscription(org_id,room_count,paid_rooms,valid_until) values(o,1,1,now()+interval '1 day');
+   p:=jsonb_build_object('event_id',g,'site_id',site,'label','Fixture gateway','privacy_approved',true);
+   if public.ly_n6_workspace(b,other_org,bd,'n6_gateway_enroll',p) is not null then raise exception 'foreign gateway';end if;
+   if public.ly_n6_workspace(a,o,d,'n6_gateway_enroll',p||'{"privacy_approved":false}'::jsonb) is not null then raise exception 'privacy consent';end if;
+   r:=public.ly_n6_workspace(a,o,d,'n6_gateway_enroll',p);if r->>'id' is distinct from g::text or length(r->>'enrollment_secret')<>64 then raise exception 'gateway enrollment';end if;
+   if public.ly_n6_publish_authorize(g,r->>'enrollment_secret',gen_random_uuid()) then raise exception 'unlinked camera publication';end if;
+   if public.ly_n6_replay_authorize(repeat('a',64),gen_random_uuid()) then raise exception 'unknown replay';end if;
+   if public.ly_n6_workspace(a,o,d,'n6_camera_session',jsonb_build_object('link_id',gen_random_uuid(),'kind','live')) is not null then raise exception 'unqualified camera';end if;
+   r:=public.ly_n6_workspace(a,o,d,'n6_gateway_revoke',jsonb_build_object('gateway_id',g));if r->>'revoked' is distinct from 'true' then raise exception 'gateway revoke';end if;
+  else raise exception 'unknown domain';end if;
+  update public.ly_auth_devices set revoked=true where id=d;
+  if public.ly_n6_workspace(a,o,d,'n6_notification_list','{}') is not null then raise exception 'revoked device access';end if;
+ end if;
+ raise notice 'LOYABLE_N6_TECHNICAL_PASS %',domain;
+end $test$;
+rollback;

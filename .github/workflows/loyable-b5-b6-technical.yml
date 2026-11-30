@@ -1,0 +1,60 @@
+name: LOYABLE B5-B6 — bulk technical qualification
+on:
+  push:
+    branches: [work/loyable-capitalisation-20261129]
+    paths:
+      - '.github/workflows/loyable-b5-b6-technical.yml'
+      - 'docs/loyable/qualification/n6/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  database:
+    name: SQL — ${{ matrix.domain }}
+    strategy:
+      fail-fast: false
+      matrix:
+        domain: [acl, notifications, support, media, residual]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_n6
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_n6"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Apply complete unmodified schema and exercise domain
+        env:
+          DOMAIN: ${{ matrix.domain }}
+        run: |
+          set -euo pipefail
+          { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql docs/loyable/qualification/n6/schema.sql; printf "select set_config('loyable.technical_domain','%s',false);\n" "$DOMAIN"; cat docs/loyable/qualification/n6/technical-test.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n6 -v ON_ERROR_STOP=1
+  transport:
+    name: JS — ${{ matrix.domain }}
+    strategy:
+      fail-fast: false
+      matrix:
+        domain: [notification, fcm, bridge, worker]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Server transport and failure semantics without external traffic
+        env:
+          DOMAIN: ${{ matrix.domain }}
+        run: |
+          set -euo pipefail
+          if test "$DOMAIN" = notification; then node --test docs/loyable/qualification/n6/notification-catalog.test.mjs; else node --test --test-name-pattern="^$DOMAIN " docs/loyable/qualification/n6/technical-transport.test.mjs; fi
