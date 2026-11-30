@@ -1,0 +1,205 @@
+name: COTIZ - Authentification E2E uniquement
+on:
+  push:
+    branches: [cotiz-auth-only-20261130]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web-local-supabase:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.75.0
+      - name: Build Web/PWA candidat et navigateur
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash docs/cotiz/b1/candidat-2026-11-29/qualification/prepare.sh "$RUNNER_TEMP/cotiz-lab"
+          cd "$RUNNER_TEMP/cotiz-lab"
+          npm install --prefix apps/web/cotiz --ignore-scripts --no-audit --no-fund
+          npm install --no-save --ignore-scripts --no-audit --no-fund pg@8.13.3 playwright@1.51.1 pngjs@7.0.0 jsqr@1.4.0
+          ./node_modules/.bin/playwright install --with-deps chromium
+          printf '<!doctype html><title>Fixture CGU</title>Conditions synthétiques du laboratoire seulement.' > apps/web/cotiz/public/terms.html
+          cp apps/web/cotiz/public/terms.html apps/web/cotiz/public/privacy.html
+          VITE_COTIZ_B1_API=https://127.0.0.1:4443/gateway VITE_COTIZ_TERMS_VERSION=fixture-b1 VITE_COTIZ_TERMS_URL=http://127.0.0.1:4173/terms.html VITE_COTIZ_PRIVACY_URL=http://127.0.0.1:4173/privacy.html npm run build --prefix apps/web/cotiz
+          test -s apps/web/cotiz/dist/index.html
+          true # No non-auth browser modules needed
+      - name: Démarrer Supabase local jetable et configurer MFA de test
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cotiz-local"
+          cd "$RUNNER_TEMP/cotiz-local"
+          supabase init
+          sed -i 's/^project_id = .*/project_id = "cotiz-b1-ci"/' supabase/config.toml
+          sed -i 's/^major_version = .*/major_version = 17/' supabase/config.toml
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, tomllib
+          p=Path('supabase/config.toml'); s=p.read_text()
+          pat=r'(?m)^\[auth\.mfa\.totp\]\s*\n(?:(?!^\[)[^\n]*\n)*'
+          assert len(list(re.finditer(pat,s)))==1
+          s=re.sub(pat,'[auth.mfa.totp]\nenroll_enabled = true\nverify_enabled = true\n\n',s)
+          cfg=tomllib.loads(s);assert cfg['auth']['mfa']['totp']['verify_enabled'] is True
+          p.write_text(s)
+          PY
+          cat >> supabase/config.toml <<'TOML'
+          [functions.cotiz-b1]
+          verify_jwt = false
+          TOML
+          mkdir -p supabase/functions/cotiz-b1
+          cp "$RUNNER_TEMP/cotiz-lab/docs/cotiz/b1/gateway/index.ts" supabase/functions/cotiz-b1/index.ts
+          printf 'COTIZ_ALLOWED_ORIGINS=http://127.0.0.1:4173\nCOTIZ_TERMS_VERSION=fixture-b1\nCOTIZ_KYC_APPROVED=false\nCOTIZ_KYC_UPLOAD_APPROVED=false\n' > supabase/functions/.env
+          supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
+          supabase status -o env > "$RUNNER_TEMP/cotiz-local.env"
+          chmod 600 "$RUNNER_TEMP/cotiz-local.env"
+      - name: Six migrations candidates dans la base locale et E2E Web/Auth/SQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          set -a
+          source "$RUNNER_TEMP/cotiz-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1;; esac
+          case "$API_URL" in http://127.0.0.1:*|http://localhost:*) ;; *) exit 1;; esac
+          cd "$RUNNER_TEMP/cotiz-lab"
+          for migration in schema.sql schema-extension.sql private-storage.sql capacity-and-suspended-history.sql invitation-links.sql mandate-integrity.sql; do
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "docs/cotiz/b1/$migration"
+          done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj '/CN=localhost' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' -keyout "$RUNNER_TEMP/cotiz-ci.key" -out "$RUNNER_TEMP/cotiz-ci.crt" >/dev/null 2>&1
+          export COTIZ_TLS_KEY="$RUNNER_TEMP/cotiz-ci.key" COTIZ_TLS_CERT="$RUNNER_TEMP/cotiz-ci.crt"
+          node qualification/auth-only.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cotiz-b1-web-local-proof
+          path: ${{ runner.temp }}/cotiz-lab/qualification/auth-only-results.json
+          if-no-files-found: warn
+      - name: Arrêter uniquement le stack local
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/cotiz-local/supabase/config.toml" ]; then cd "$RUNNER_TEMP/cotiz-local"; supabase stop --no-backup; fi
+  android-live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.75.0
+      - name: Utiliser le SDK Android préinstallé du runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          test -d "$SDK_ROOT"
+          SDK_MANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDK_MANAGER" ]; then SDK_MANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -path '*/bin/sdkmanager' -print | sort -V | tail -1)"; fi
+          test -x "$SDK_MANAGER"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          printf '%s\n' "$(dirname "$SDK_MANAGER")" "$SDK_ROOT/platform-tools" "$SDK_ROOT/emulator" >> "$GITHUB_PATH"
+          if [ ! -f "$SDK_ROOT/platforms/android-35/android.jar" ] || [ ! -d "$SDK_ROOT/build-tools/35.0.0" ]; then "$SDK_MANAGER" --install 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'; fi
+          test -f "$SDK_ROOT/platforms/android-35/android.jar"
+      - name: Préparer le candidat dans le runner
+        run: |
+          set -euo pipefail
+          bash docs/cotiz/b1/candidat-2026-11-29/qualification/prepare.sh "$RUNNER_TEMP/cotiz-lab"
+          LAB="$RUNNER_TEMP/cotiz-lab"
+          cp docs/cotiz/b1/qualification-auth-only/B1NativeAuthOnlyTest.kt "$LAB/apps/android/cotiz/src/androidTest/java/cm/naxa/cotiz/"
+          openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj '/CN=localhost' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' -addext 'basicConstraints=critical,CA:TRUE' -keyout "$RUNNER_TEMP/cotiz-ci.key" -out "$RUNNER_TEMP/cotiz-ci.crt" >/dev/null 2>&1
+          mkdir -p "$LAB/apps/android/cotiz/src/debug/res/raw" "$LAB/apps/android/cotiz/src/debug/res/xml"
+          cp "$RUNNER_TEMP/cotiz-ci.crt" "$LAB/apps/android/cotiz/src/debug/res/raw/cotiz_ci_ca.pem"
+          cat > "$LAB/apps/android/cotiz/src/debug/res/xml/cotiz_ci_network.xml" <<'XML'
+          <network-security-config><domain-config cleartextTrafficPermitted="false"><domain includeSubdomains="false">127.0.0.1</domain><trust-anchors><certificates src="@raw/cotiz_ci_ca"/><certificates src="system"/></trust-anchors></domain-config></network-security-config>
+          XML
+          cat > "$LAB/apps/android/cotiz/src/debug/AndroidManifest.xml" <<'XML'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:networkSecurityConfig="@xml/cotiz_ci_network"/></manifest>
+          XML
+      - name: Démarrer Supabase local jetable et configurer MFA de test
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cotiz-local"
+          cd "$RUNNER_TEMP/cotiz-local"
+          supabase init
+          sed -i 's/^project_id = .*/project_id = "cotiz-b1-ci"/' supabase/config.toml
+          sed -i 's/^major_version = .*/major_version = 17/' supabase/config.toml
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, tomllib
+          p=Path('supabase/config.toml'); s=p.read_text()
+          pat=r'(?m)^\[auth\.mfa\.totp\]\s*\n(?:(?!^\[)[^\n]*\n)*'
+          assert len(list(re.finditer(pat,s)))==1
+          s=re.sub(pat,'[auth.mfa.totp]\nenroll_enabled = true\nverify_enabled = true\n\n',s)
+          cfg=tomllib.loads(s);assert cfg['auth']['mfa']['totp']['verify_enabled'] is True
+          p.write_text(s)
+          PY
+          cat >> supabase/config.toml <<'TOML'
+          [functions.cotiz-b1]
+          verify_jwt = false
+          TOML
+          mkdir -p supabase/functions/cotiz-b1
+          cp "$RUNNER_TEMP/cotiz-lab/docs/cotiz/b1/gateway/index.ts" supabase/functions/cotiz-b1/index.ts
+          printf 'COTIZ_ALLOWED_ORIGINS=http://127.0.0.1:4173\nCOTIZ_TERMS_VERSION=fixture-b1\nCOTIZ_KYC_APPROVED=false\nCOTIZ_KYC_UPLOAD_APPROVED=false\n' > supabase/functions/.env
+          supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
+          supabase status -o env > "$RUNNER_TEMP/cotiz-local.env"
+          chmod 600 "$RUNNER_TEMP/cotiz-local.env"
+      - name: Installer les six migrations candidates dans le laboratoire
+        run: |
+          set -euo pipefail
+          set -a
+          source "$RUNNER_TEMP/cotiz-local.env"
+          set +a
+          case "$DB_URL" in postgresql://*127.0.0.1:*|postgresql://*localhost:*) ;; *) exit 1;; esac
+          cd "$RUNNER_TEMP/cotiz-lab"
+          for migration in schema.sql schema-extension.sql private-storage.sql capacity-and-suspended-history.sql invitation-links.sql mandate-integrity.sql; do
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "docs/cotiz/b1/$migration"
+          done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+      - name: Activer KVM pour le runner éphémère
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Android natif + TLS + GoTrue + Edge + PostgreSQL
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash docs/cotiz/b1/qualification-auth-only/run-native.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cotiz-b1-native-live-proof
+          path: ${{ runner.temp }}/cotiz-lab/apps/android/cotiz/build/outputs/androidTest-results/**
+          if-no-files-found: warn
+      - name: Arrêter uniquement le stack local
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/cotiz-local/supabase/config.toml" ]; then cd "$RUNNER_TEMP/cotiz-local"; supabase stop --no-backup; fi

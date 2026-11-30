@@ -80,7 +80,12 @@ const origins=(Deno.env.get('COTIZ_ALLOWED_ORIGINS')||'').split(',').map(x=>x.tr
 const consent=Deno.env.get('COTIZ_TERMS_VERSION')||'';
 const request=async(path:string,method:string,body:unknown,key:string,token=key)=>{
  const r=await fetch(base+path,{method,headers:{apikey:key,Authorization:`Bearer ${token}`,'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});
- const text=await r.text(); if(!r.ok){let failure:any;try{failure=JSON.parse(text)}catch{};const allowed=['conflict','capacity exceeded','invalid capacity'];if((path.startsWith('/rest/v1/rpc/cz_b1_')||path.startsWith('/rest/v1/rpc/cz_b2_'))&&failure?.code==='P0001'&&allowed.includes(failure.message))throw new Error(failure.message);throw Error('upstream');}return text?JSON.parse(text):null;
+ const text=await r.text(); if(!r.ok){let failure:any;try{failure=JSON.parse(text)}catch{};const allowed=['conflict','capacity exceeded','invalid capacity'];if((path.startsWith('/rest/v1/rpc/cz_b1_')||path.startsWith('/rest/v1/rpc/cz_b2_'))&&failure?.code==='P0001'&&allowed.includes(failure.message))throw new Error(failure.message);throw Object.assign(Error('upstream'),{upstreamStatus:r.status});}return text?JSON.parse(text):null;
+};
+// Expected GoTrue credential refusals are not application failures; no upstream details exposed.
+const authToken=async(grant:'password'|'refresh_token',body:unknown)=>{
+ try{return await request('/auth/v1/token?grant_type='+grant,'POST',body,anon)}
+ catch(e){const status=(e as {upstreamStatus?:number})?.upstreamStatus;if(status===400||status===401||status===403)return null;throw e}
 };
 const admin=(path:string,method:string,body?:unknown)=>request(path,method,body,secret);
 const rpc=(name:string,body:unknown)=>admin('/rest/v1/rpc/'+name,'POST',body);
@@ -107,7 +112,8 @@ Deno.serve(async req=>{
  return reply({state:'received'});
  }
  if(action==='refresh'){
- const session=await request('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:payload.refresh_token},anon);
+ if(typeof payload.refresh_token!=='string'||!payload.refresh_token.trim()||payload.refresh_token.length>4096)return reply({error:'unauthorized'},401);
+ const session=await authToken('refresh_token',{refresh_token:payload.refresh_token});if(!session)return reply({error:'unauthorized'},401);
  const c=claimsOf(session.access_token); if(session.user?.app_metadata?.application!=='cotiz'||!uuid.test(session.user?.id||'')||c.sub!==session.user.id||!uuid.test(c.session_id||'')||!await rpc('cz_b1_session_valid',{p_actor:session.user.id,p_session:c.session_id}))return reply({error:'unauthorized'},401);
  return reply({access_token:session.access_token,refresh_token:session.refresh_token,expires_in:session.expires_in});
  }
@@ -124,7 +130,7 @@ Deno.serve(async req=>{
  try{await admin('/rest/v1/cz_b1_profiles','POST',{id:user.id,phone,name:String(payload.name).trim(),consent_version:consent});}
  catch(e){await admin('/auth/v1/admin/users/'+user.id,'DELETE').catch(()=>{});throw e;}
  }
- const session=await request('/auth/v1/token?grant_type=password','POST',{email,password},anon);
+ const session=await authToken('password',{email,password});if(!session)return reply({error:'invalid_credentials'},401);
  if(session.user?.app_metadata?.application!=='cotiz')return reply({error:'invalid_credentials'},401);
  const claims=claimsOf(session.access_token);if(claims.sub!==session.user.id||!uuid.test(session.user.id||'')||!uuid.test(claims.session_id)||!uuid.test(payload.device_id||''))return reply({error:'device_required'},400);
  await admin('/rest/v1/cz_b1_devices','POST',{session_id:claims.session_id,member_id:session.user.id,device_id:payload.device_id,label:String(payload.device_label||'COTIZ').slice(0,100)});
