@@ -41,3 +41,7 @@ mountSupport({lang});
 const deferredLogos=[...document.querySelectorAll('img[data-gallery-src]')];
 const loadGalleryLogo=img=>{img.src=img.dataset.gallerySrc;delete img.dataset.gallerySrc;};
 if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){loadGalleryLogo(e.target);io.unobserve(e.target);}},{rootMargin:'120px'});for(const img of deferredLogos)io.observe(img);}else deferredLogos.forEach(loadGalleryLogo);
+
+// Career filters: client-side only; no candidate data collected and no fictitious offers.
+const careerFilters=document.querySelector('#career-filters');
+if(careerFilters){careerFilters.hidden=false;const dept=document.querySelector('#career-department'),locationSelect=document.querySelector('#career-location'),rows=[...document.querySelectorAll('.career-opening')],count=document.querySelector('#career-count'),empty=document.querySelector('#career-empty');const filter=()=>{let n=0;for(const row of rows){row.hidden=(dept.value!=='all'&&row.dataset.careerDepartment!==dept.value)||(locationSelect.value!=='all'&&row.dataset.careerLocation!==locationSelect.value);if(!row.hidden)n++;}count.textContent=n+' '+T(n===1?'offre':'offres');empty.hidden=n>0;empty.textContent=T(rows.length?'Aucune offre ne correspond à ces filtres.':'Aucune offre NAXA publiée pour le moment.');};dept.addEventListener('change',filter);locationSelect.addEventListener('change',filter);filter();}
