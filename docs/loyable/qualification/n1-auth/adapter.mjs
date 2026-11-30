@@ -39,7 +39,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
  }
  return async req=>{
   if(req.method!=="POST")return reply(405,{message:"Requête refusée."});
-  let body;try{const raw=await req.text();if(raw.length>3*1024*1024)deny();body=JSON.parse(raw);if(raw.length>8192&&body.action!=="private_attachment_put"&&!(body.action==="property_workspace"&&["contract_put","proof_put","expense_proof_put","unit_photo_put"].includes(body.operation)))deny();if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
+  let body;try{const raw=await req.text();if(raw.length>3*1024*1024)deny();body=JSON.parse(raw);if(raw.length>8192&&body.action!=="private_attachment_put"&&!(body.action==="property_workspace"&&["contract_put","proof_put","expense_proof_put","unit_photo_put","n6_attachment_put"].includes(body.operation)))deny();if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
   const installation=body.device.installation_id,action=body.action,id=String(body.identifier??"").trim().toUpperCase(),bearer=(req.headers.get("authorization")??"").replace(/^Bearer /i,"");
   let stage="dispatch";
   try{
@@ -98,6 +98,16 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     const data=await rpc("ly_property_receipt_read",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_lookup:body.lookup_id});
     if(!data)deny();return reply(200,{receipt:data});
    }
+   if(action==="n6_public_photo"){
+    if(!uuid.test(body.input?.listing_id??"")||(body.input.photo_id!=null&&!uuid.test(body.input.photo_id)))deny();
+    const result=await rpc("ly_n6_public_photo",{p_listing:body.input.listing_id,p_photo:body.input.photo_id??null});
+    if(!result)deny();return reply(200,{ok:true,data:result});
+   }
+   if(action==="n6_gateway_report"){
+    if(!uuid.test(body.gateway_id??"")||! /^[a-f0-9]{64}$/.test(bearer)||!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
+    if(!await rpc("ly_n6_gateway_report",{p_gateway:body.gateway_id,p_secret:bearer,p:body.input}))deny();
+    return reply(200,{ok:true});
+   }
    if(action==="n5_marketplace_public"){
     if(!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
     const result=await rpc("ly_n5_market_search",{p:body.input});if(!result||!Array.isArray(result.rows))deny();return reply(200,{ok:true,data:result});
@@ -108,6 +118,13 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     if(body.operation.startsWith("n6_")){
      if(a.role_code==="support"){
       const amr=claim(bearer,"amr");if(claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
+     }
+     if(body.operation==="n6_maintenance_expense_link"){
+      if(!uuid.test(body.input.request_id??"")||!uuid.test(body.input.expense_id??"")||!await rpc("ly_n6_maintenance_expense_link",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_request:body.input.request_id,p_expense:body.input.expense_id}))deny();
+      return reply(200,{ok:true,data:{linked:true}});
+     }
+     if(["n6_attachment_put","n6_attachment_get","n6_attachment_list","n6_attachment_withdraw"].includes(body.operation)){
+      const result=await rpc("ly_n6_attachment",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
      }
      const result=await rpc("ly_n6_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});
      if(!result)deny();return reply(200,{ok:true,data:result});

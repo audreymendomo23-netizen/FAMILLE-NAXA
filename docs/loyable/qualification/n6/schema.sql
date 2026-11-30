@@ -256,3 +256,121 @@ do $f$ declare t text;f record;begin
  execute format('revoke all on function %s from public,anon,authenticated',f.sig);execute format('grant execute on function %s to service_role',f.sig);end loop;
 end $f$;
 commit;
+
+begin;
+-- Explicit current object permissions for B5 and support attachments.
+create function public.ly_n6_attachment_access(p_actor uuid,p_org uuid,p_kind text,p_object uuid,p_write boolean) returns boolean language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare a public.ly_auth_accounts; q record;
+begin
+ select * into a from public.ly_auth_accounts where id=p_actor and org_id=p_org and active;if not found then return false;end if;
+ if p_kind='listing_photo' then
+ return exists(select 1 from public.ly_n5_listing l where l.id=p_object and l.org_id=p_org and ((l.partner and a.role_code='owner' and public.ly_bill_active(p_org)) or (not l.partner and (a.role_code='publisher' and l.actor=p_actor or public.ly_n6_operator(p_actor)))));
+ elsif p_kind='maintenance_proof' then
+ select m.tenant_id,m.assignee_id,m.org_id,m.state,l.membership_id,u.site_id into q from public.ly_n5_maintenance_request m join public.ly_property_lease l on l.id=m.lease_id and l.org_id=m.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where m.id=p_object;if not found then return false;end if;
+ return (not p_write or q.state<>'closed') and ((a.role_code='tenant' and q.tenant_id=p_actor and exists(select 1 from public.ly_auth_tenant_memberships t where t.id=q.membership_id and t.tenant_id=p_actor and t.state='active')) or (q.org_id=p_org and public.ly_bill_active(p_org) and (a.role_code='owner' or a.role_code='manager' and public.ly_arch_manager_access(p_actor,p_org,q.site_id,'supervision',p_write) or a.role_code='concierge' and q.assignee_id=p_actor and exists(select 1 from public.ly_auth_scopes s where s.account_id=p_actor and s.org_id=p_org and s.site_id=q.site_id))));
+ elsif p_kind='message_attachment' then
+ return exists(select 1 from public.ly_n5_conversation c join public.ly_n5_mission mi on mi.id=c.mission_id and mi.provider_id=c.provider_id join public.ly_n5_maintenance_request m on m.id=mi.request_id and m.org_id=mi.org_id join public.ly_property_lease l on l.id=m.lease_id and l.org_id=m.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where c.id=p_object and c.active and mi.state='accepted' and mi.org_id=p_org and public.ly_bill_active(p_org) and (a.role_code='owner' or a.role_code='manager' and public.ly_arch_manager_access(p_actor,p_org,u.site_id,'supervision',p_write)));
+ elsif p_kind='support_attachment' then
+ return exists(select 1 from public.ly_n6_ticket t where t.id=p_object and (not p_write or t.state<>'closed') and (t.requester=p_actor or t.assigned_to=p_actor and public.ly_n6_operator(p_actor)));
+ end if;return false;
+end $f$;
+create function public.ly_n6_attachment(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare k text; obj uuid; eid uuid; content bytea; mt text; row_data public.ly_n6_media; target_org uuid; result jsonb;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or jsonb_typeof(p) is distinct from 'object' then return null;end if;
+ k:=p->>'kind';obj:=(p->>'object_id')::uuid;
+ if not public.ly_n6_attachment_access(p_actor,p_org,k,obj,p_op in ('n6_attachment_put','n6_attachment_withdraw')) then return null;end if;
+ if p_op='n6_attachment_list' then
+ select coalesce(jsonb_agg(jsonb_build_object('id',id,'mime',mime,'size',octet_length(bytes),'created_at',created_at) order by created_at,id),'[]'::jsonb) into result from public.ly_n6_media where kind=k and object_id=obj and not withdrawn;
+ return jsonb_build_object('rows',result);
+ end if;
+ eid:=(p->>'attachment_id')::uuid;
+ if p_op='n6_attachment_put' then
+ mt:=p->>'mime';if mt not in ('image/jpeg','image/png','application/pdf') or mt is null or k='listing_photo' and mt='application/pdf' or length(p->>'content')>2796204 then return null;end if;
+ content:=decode(p->>'content','base64');if content is null or octet_length(content) not between 1 and 2097152 then return null;end if;
+ if (mt='image/png' and substring(content from 1 for 8)<>decode('89504e470d0a1a0a','hex')) or (mt='image/jpeg' and substring(content from 1 for 3)<>decode('ffd8ff','hex')) or (mt='application/pdf' and substring(content from 1 for 5)<>convert_to('%PDF-','UTF8')) then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended(k||obj::text,0));
+ select * into row_data from public.ly_n6_media where id=eid;
+ if found then if row_data.actor<>p_actor or row_data.object_id<>obj or row_data.kind<>k or row_data.mime<>mt or row_data.bytes<>content or row_data.withdrawn then return null;end if;return jsonb_build_object('id',eid);end if;
+ if (select count(*) from public.ly_n6_media where object_id=obj and kind=k and not withdrawn)>=case when k='listing_photo' then 6 else 20 end then return null;end if;
+ target_org:=p_org;
+ if k='maintenance_proof' then select org_id into target_org from public.ly_n5_maintenance_request where id=obj;elsif k='support_attachment' then select org_id into target_org from public.ly_n6_ticket where id=obj;end if;
+ insert into public.ly_n6_media(id,org_id,object_id,kind,actor,mime,bytes) values(eid,target_org,obj,k,p_actor,mt,content);
+ return jsonb_build_object('id',eid,'sha256',encode(sha256(content),'hex'));
+ elsif p_op='n6_attachment_get' then
+ select * into row_data from public.ly_n6_media where id=eid and object_id=obj and kind=k and not withdrawn;if not found then return null;end if;
+ return jsonb_build_object('id',eid,'mime',row_data.mime,'content',encode(row_data.bytes,'base64'));
+ elsif p_op='n6_attachment_withdraw' then
+ update public.ly_n6_media set withdrawn=true where id=eid and object_id=obj and kind=k and actor=p_actor and not withdrawn;if not found then return null;end if;return jsonb_build_object('withdrawn',true);
+ end if;return null;
+exception when data_exception or check_violation or not_null_violation or foreign_key_violation then return null;
+end $f$;
+-- Public listing photos only if the listing is currently visible under its actual commercial rules.
+create function public.ly_n6_public_photo(p_listing uuid,p_photo uuid default null) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select case when p_photo is null then jsonb_build_object('rows',coalesce(jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime) order by m.created_at,m.id),'[]'::jsonb)) else (jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'content',encode(m.bytes,'base64')))->0) end
+ from public.ly_n6_media m join public.ly_n5_listing l on l.id=m.object_id join public.ly_auth_orgs o on o.id=l.org_id and o.active
+ where l.id=p_listing and m.kind='listing_photo' and not m.withdrawn and l.state='published' and (l.expires_at is null or l.expires_at>now()) and ((l.partner and public.ly_bill_active(l.org_id) and public.ly_n5_unit_available(l.unit_id,l.org_id)) or (not l.partner and l.expires_at>now())) and (p_photo is null or m.id=p_photo)
+$f$;
+-- Outbox delivery: claim with a lease, revalidate rights and quiet hours; ambiguous outcomes are not blindly replayed.
+create function public.ly_n6_delivery_claim(p_attempt uuid) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare x record; wall time:=(now() at time zone 'Africa/Douala')::time;
+begin
+ update public.ly_n6_delivery set state='unknown',changed_at=now() where state='dispatching' and changed_at<now()-interval '10 minutes';
+ select d.event_id,d.account_id,d.channel,e.kind,a.locale into x from public.ly_n6_delivery d join public.ly_n6_event e on e.id=d.event_id join public.ly_n6_notification n on n.event_id=d.event_id and n.account_id=d.account_id join public.ly_auth_accounts a on a.id=n.account_id left join public.ly_n6_notification_preference p on p.account_id=a.id
+ where d.state='queued' and d.channel='push' and n.archived_at is null and n.read_at is null and public.ly_n6_recipient(a.id,e,n.scope) and coalesce(p.push_enabled,true)
+ and (e.kind in ('camera.alert','account.security','camera.access') or p.quiet_start is null or p.quiet_start=p.quiet_end or not (case when p.quiet_start<p.quiet_end then wall>=p.quiet_start and wall<p.quiet_end else wall>=p.quiet_start or wall<p.quiet_end end))
+ order by e.created_at,d.event_id,d.account_id limit 1 for update of d skip locked;
+ if not found then return null;end if;
+ update public.ly_n6_delivery set state='dispatching',attempt_id=p_attempt,changed_at=now() where event_id=x.event_id and account_id=x.account_id and channel=x.channel;
+ return jsonb_build_object('event_id',x.event_id,'account_id',x.account_id,'channel',x.channel,'kind',x.kind,'locale',x.locale);
+end $f$;
+create function public.ly_n6_delivery_finish(p_attempt uuid,p_state text,p_provider text default null) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
+begin
+ if p_state not in ('accepted','failed','unknown','cancelled') or p_state is null or (p_state='accepted' and (p_provider is null or length(p_provider) not between 1 and 250)) then return false;end if;
+ update public.ly_n6_delivery set state=p_state,provider_ref=case when p_state='accepted' then p_provider else null end,changed_at=now() where attempt_id=p_attempt and state='dispatching';return found;
+end $f$;
+create function public.ly_n6_delivery_authorize(p_attempt uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select exists(select 1 from public.ly_n6_delivery d join public.ly_n6_notification n on n.event_id=d.event_id and n.account_id=d.account_id join public.ly_n6_event e on e.id=d.event_id left join public.ly_n6_notification_preference p on p.account_id=d.account_id where d.attempt_id=p_attempt and d.state='dispatching' and n.archived_at is null and n.read_at is null and coalesce(p.push_enabled,true) and public.ly_n6_recipient(d.account_id,e,n.scope))
+$f$;
+-- Maintenance expenses use the existing authoritative financial ledger rather than a second accounting system.
+create table public.ly_n6_maintenance_expense(request_id uuid not null references public.ly_n5_maintenance_request(id),expense_id uuid primary key references public.ly_property_charge(id),actor uuid not null references public.ly_auth_accounts(id),created_at timestamptz not null default now());
+create function public.ly_n6_maintenance_expense_link(p_actor uuid,p_org uuid,p_device uuid,p_request uuid,p_expense uuid) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare q record;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) then return false;end if;
+ select m.id,u.site_id,c.amount into q from public.ly_n5_maintenance_request m join public.ly_property_lease l on l.id=m.lease_id and l.org_id=m.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id join public.ly_property_charge c on c.unit_id=u.id and c.org_id=u.org_id and c.kind='expense' where m.id=p_request and m.org_id=p_org and c.id=p_expense;
+ if not found or not exists(select 1 from public.ly_auth_accounts a where a.id=p_actor and (a.role_code='owner' or a.role_code='manager' and public.ly_arch_manager_access(p_actor,p_org,q.site_id,'expense',true,q.amount))) then return false;end if;
+ insert into public.ly_n6_maintenance_expense values(p_request,p_expense,p_actor,now()) on conflict do nothing;
+ return exists(select 1 from public.ly_n6_maintenance_expense where request_id=p_request and expense_id=p_expense);
+end $f$;
+-- Real integration boundary, transport not fabricated. Only voluntary mission state changes create outbox rows.
+create table public.ly_n6_mission_outbox(id uuid primary key default gen_random_uuid(),mission_id uuid not null references public.ly_n5_mission(id),kind text not null check(kind in ('invite','publish','withdraw')),state text not null default 'queued' check(state in ('queued','dispatching','acknowledged','failed','unknown')),remote_ref text,created_at timestamptz not null default now());
+create function public.ly_n6_mission_event() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
+begin
+ if old.state=new.state then return new;end if;
+ if new.state='pending_transmission' and old.state='draft' then insert into public.ly_n6_mission_outbox(mission_id,kind) values(new.id,case when new.mode='direct' then 'invite' else 'publish' end);
+ elsif new.state='withdrawn' and old.state in ('pending_transmission','acknowledged','accepted') then insert into public.ly_n6_mission_outbox(mission_id,kind) values(new.id,'withdraw');end if;return new;
+end $f$;
+create trigger ly_n6_mission_outbox_trigger after update on public.ly_n5_mission for each row execute function public.ly_n6_mission_event();
+create function public.ly_n6_mission_claim() returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare x record;
+begin
+ select o.id,o.kind,m.id as mission_id,m.org_id,m.category,m.city,m.neighborhood,m.description,m.provider_id into x from public.ly_n6_mission_outbox o join public.ly_n5_mission m on m.id=o.mission_id where o.state='queued' and ((o.kind='withdraw' and m.state='withdrawn') or (o.kind<>'withdraw' and m.state='pending_transmission' and public.ly_bill_active(m.org_id))) order by o.created_at,o.id limit 1 for update of o skip locked;
+ if not found then return null;end if;update public.ly_n6_mission_outbox set state='dispatching' where id=x.id;
+ return to_jsonb(x)-'org_id';
+end $f$;
+create function public.ly_n6_mission_ack(p_id uuid,p_outcome text,p_remote_ref text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare x public.ly_n6_mission_outbox;m public.ly_n5_mission;
+begin
+ if p_outcome not in ('acknowledged','failed','unknown') or p_outcome is null or (p_outcome='acknowledged' and (p_remote_ref is null or length(p_remote_ref) not between 1 and 250)) then return false;end if;
+ select * into x from public.ly_n6_mission_outbox where id=p_id and state='dispatching' for update;if not found then return false;end if;
+ update public.ly_n6_mission_outbox set state=p_outcome,remote_ref=case when p_outcome='acknowledged' then p_remote_ref end where id=p_id;
+ if p_outcome='acknowledged' and x.kind<>'withdraw' then update public.ly_n5_mission set state='acknowledged',acknowledged_at=now() where id=x.mission_id and state='pending_transmission' returning * into m;
+ if found then perform public.ly_n6_emit(p_id,m.org_id,'mission.remote_status',m.id,null,null,null,null,array['owner']);end if;end if;return true;
+end $f$;
+do $f$ declare t text;f record;begin
+ foreach t in array array['ly_n6_maintenance_expense','ly_n6_mission_outbox'] loop
+ execute format('alter table public.%I enable row level security',t);execute format('alter table public.%I force row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert,update on public.%I to service_role',t);end loop;
+ for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and left(p.proname,6)='ly_n6_' loop execute format('revoke all on function %s from public,anon,authenticated',f.sig);execute format('grant execute on function %s to service_role',f.sig);end loop;
+end $f$;
+commit;
