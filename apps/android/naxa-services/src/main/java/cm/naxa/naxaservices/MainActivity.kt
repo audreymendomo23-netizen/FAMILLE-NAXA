@@ -1119,11 +1119,14 @@ private fun ErpScreen(
         )
     }
     val currentSpec = modules.firstOrNull { it.route == route }
+    var loyableOpen by remember(activeSession.account.memberId,activeSession.account.organizationId,offlineLocal){mutableStateOf(false)}
+    val loyableAllowed=!offlineLocal && !activeSession.requirePasswordChange && roleCode in listOf("promoter","network_manager","site_manager","workstation_manager")
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Column { Text("NAXA SERVICES", fontWeight = FontWeight.Black); Text(accountName, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) } },
                 actions = {
+                    if(loyableAllowed)TextButton(onClick={loyableOpen=!loyableOpen}){Text("LOYABLE")}
                     TextButton(onClick = { onNavigate(AppRoute.NOTIFICATIONS) }) { Text(localizedLabel("Alertes","Alerts","Tintine")) }
                     TextButton(onClick = { onNavigate(AppRoute.PROFILE) }) { Text(localizedLabel("Profil","Profile","Humpito am")) }
                     TextButton(onClick = onTheme) { Text(if (lightTheme) stringResource(R.string.dark_mode) else stringResource(R.string.light_mode)) }
@@ -1152,7 +1155,9 @@ private fun ErpScreen(
         },
         containerColor = MaterialTheme.colorScheme.background
     ) { padding ->
-        if (!canAccessConfiguredRoute(route, roleCode, activityProfile) || (offlineLocal && route !in offlineLocalRoutes)) {
+        if (loyableOpen && loyableAllowed) {
+            LoyableMissions(Modifier.padding(padding),authApi,activeSession){loyableOpen=false}
+        } else if (!canAccessConfiguredRoute(route, roleCode, activityProfile) || (offlineLocal && route !in offlineLocalRoutes)) {
             AccessDeniedContent(Modifier.padding(padding)) { onNavigate(AppRoute.DASHBOARD) }
         } else if (route == AppRoute.DASHBOARD) {
             DashboardContent(Modifier.padding(padding), accountName, roleCode, locale, activityProfile, localRepository, activeSession, onNavigate, onLogout, tourActive, tourStep, onTourNext, onTourSkip,offlineLocal)

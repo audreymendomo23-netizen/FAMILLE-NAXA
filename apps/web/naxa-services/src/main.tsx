@@ -1,3 +1,4 @@
+import LoyableMissions from "./erp/loyable-missions";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { SubscriptionPage } from "./erp/subscription";
 import { BillingPanel } from "./erp/billing-panel";
@@ -262,6 +263,14 @@ function App() {
     } catch {if(current())setAuthMessage("Impossible de modifier la langue.");}
   }
   const languagePicker=<label className="language-picker" aria-label={t("Langue")}><span>{t("Langue")}</span><select aria-label={t("Langue")} value={locale} onChange={e=>void changeLocale(localeOf(e.target.value))} disabled={busy}><option value="fr">Français</option><option value="en">English</option><option value="ff-CM">Fulfulde</option></select></label>;
+  async function requestLoyableMaintenance(operation:string,input:Record<string,unknown>) {
+    if(!authSession||preview||authSession.requirePasswordChange)throw Error("Connexion requise.");
+    const current=captureSession(authSession);const fresh=await ensureFreshSession(authSession);
+    if(!current())throw Error("Session expirée.");
+    const result=await authRequest({action:"loyable_maintenance",operation,input,device:webDevicePayload()},fresh.accessToken);
+    if(!current()||result.ok!==true||!result.data)throw Error("Opération non confirmée.");
+    return result.data;
+  }
   async function requestSubscription(payload:Record<string,unknown>) {
     if(!authSession)throw new Error("Connexion requise.");
     const current=captureSession(authSession);
@@ -1309,6 +1318,7 @@ function App() {
             </div>
           </div>
 
+          {active==="overview"&&authSession&&!preview&&!authSession.requirePasswordChange&&["promoter","network_manager","site_manager","workstation_manager"].includes(authSession.account.role_code)&&<LoyableMissions key={scopeOf(authSession)+":"+sessionFence.current.generation} call={requestLoyableMaintenance} locale={locale}/>}
           {active === "overview" ? <><Overview entries={entries} onNavigate={setActive} mode={mode} activity={authSession?.account.activity_profile} locale={locale} />{env.VITE_NAXA_SERVICES_TRANSVERSE_OPERATIONS_ENABLED==="true"&&authSession&&!preview&&!authSession.requirePasswordChange&&<TransverseOperations key={scopeOf(authSession)+":"+sessionFence.current.generation} account={authSession.account} siteId={activeSiteId||authSession.account.active_site_ids[0]||""} authEndpoint={authEndpoint} anonKey={anonKey} getToken={async()=>{const current=captureSession(authSession);const fresh=await ensureFreshSession(authSession);if(!current())throw new Error("SESSION_CHANGED");return fresh.accessToken;}}/>}{env.VITE_NAXA_SERVICES_BRIEFING_ENABLED==="true"&&authSession&&!preview&&!authSession.requirePasswordChange&&<DailyBriefing key={scopeOf(authSession)+":"+sessionFence.current.generation+":"+(activeSiteId||authSession.account.active_site_ids[0])} account={authSession.account} siteId={activeSiteId||authSession.account.active_site_ids[0]||""} authEndpoint={authEndpoint} anonKey={anonKey} getToken={async()=>{const current=captureSession(authSession);const fresh=await ensureFreshSession(authSession);if(!current())throw new Error("SESSION_CHANGED");return fresh.accessToken;}}/>}{env.VITE_NAXA_SERVICES_MEETINGS_ENABLED==="true"&&authSession&&!preview&&!authSession.requirePasswordChange&&rosterModeEnabled(authSession.account.business_mode)&&<InternalMeetings key={scopeOf(authSession)+":"+sessionFence.current.generation+":"+(activeSiteId||authSession.account.active_site_ids[0])} account={authSession.account} siteId={activeSiteId||authSession.account.active_site_ids[0]||""} authEndpoint={authEndpoint} anonKey={anonKey} getToken={async()=>{const current=captureSession(authSession);const fresh=await ensureFreshSession(authSession);if(!current())throw new Error("SESSION_CHANGED");return fresh.accessToken;}}/>}</> :
             active === "organization" ? <><OrganizationPage mode={mode} setMode={setMode} siteName={siteName} setSiteName={setSiteName} editable={preview || authSession?.account.role_code === "promoter"} onSave={saveWebOrganizationProfile} locale={authSession?.account.default_locale ?? "fr"} /><SubscriptionPage key={authSession?.account.organization_id+":"+authSession?.account.member_id+":"+authSession?.deviceId} canRead={Boolean(authSession&&!preview)} requiresPremium={Boolean(authSession&&authSession.account.business_mode!=="solo")} enabled={Boolean(authSession&&!preview&&authSession.account.role_code==="promoter")} request={requestSubscription}/>{env.VITE_NAXA_SERVICES_COMMISSION_CONFIG_ENABLED==="true"&&authSession&&!preview&&!authSession.requirePasswordChange&&authSession.account.role_code==="promoter"&&<CommissionSettings key={scopeOf(authSession)+":"+sessionFence.current.generation} account={authSession.account} authEndpoint={authEndpoint} anonKey={anonKey} getToken={async()=>{const current=captureSession(authSession);const fresh=await ensureFreshSession(authSession);if(!current())throw Error("SESSION_CHANGED");return fresh.accessToken;}}/>}</> :
             active === "network" || active === "sites" ? <SitesPage mode={mode} siteName={siteName} sites={authSession?.account.active_sites ?? []} canCreate={authSession?.account.role_code === "promoter"} onCreateSite={createWebSite} entries={entries.network ?? []} /> :
