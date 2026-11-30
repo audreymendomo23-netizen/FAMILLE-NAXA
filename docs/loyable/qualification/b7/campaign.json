@@ -27,5 +27,5 @@
     "CAP01–40 full evidence matrix and uncovered combinations",
     "real external and physical device evidence, B8 excluded"
   ],
-  "replay_reason": "B7 all fifteen common manifest triggers verified; fail-closed evidence selection and CAP36 completed-month comparison/quota optimization; CAP35/CAP36 non-regression"
+  "replay_reason": "B7 safe configuration contract and exact-revision evidence, CAP35/CAP36 non-regression; hosted credentials and deployment remain separately gated"
 }
