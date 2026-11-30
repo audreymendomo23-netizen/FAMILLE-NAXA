@@ -215,7 +215,8 @@
  assert.equal(r.stage,'due');assert.equal(r.read,false);
  assert.notEqual((await gateway('b2_reminder_read',{...c,id:r.id,stage:r.stage},uiToken)).status,200);
  assert.notEqual((await gateway('b2_reminder_read',{...c,id:r.id,stage:'overdue'},b2member)).status,200);
- const req=crypto.randomUUID(),p={...c,id:r.id,stage:r.stage};const ack=await ok('b2_reminder_read',p,b2member,req);assert.deepEqual(await ok('b2_reminder_read',p,b2member,req),ack);
+ const req=crypto.randomUUID(),p={...c,id:r.id,stage:r.stage};const ack=await ok('b2_reminder_read',p,b2member,req);assert.deepEqual(await ok('b2_reminder_read',p,b2member,req),ack);await ok('b2_reminder_read',p,b2member);
+ const acl=(await db.query("select has_table_privilege('service_role','public.cz_b2_reminder_reads','INSERT') as ins,has_table_privilege('service_role','public.cz_b2_reminder_reads','UPDATE') as upd,has_table_privilege('service_role','public.cz_b2_reminder_reads','DELETE') as del")).rows[0];assert.deepEqual(acl,{ins:true,upd:false,del:false});
  assert.equal((await ok('b2_snapshot',g,b2member)).reminders.find(x=>x.id===r.id).read,true);
  const d=await ok('b2_declare',{...c,obligation_id:r.id,amount_xaf:50,method:'bank',reference:'FIXTURE-SPECIAL-001'},b2member);await ok('b2_proof',{...c,id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...c,id:d.id,reason:'fixture confirmed'},uiToken);
  assert(!(await ok('b2_snapshot',g,b2member)).reminders.some(x=>x.id===r.id));
@@ -565,7 +566,8 @@
  let sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===special.id).overdue,false);assert.equal(sn.obligations.find(x=>x.id===special.id).days_late,0);
  await ok('b2_expiry_policy',{...c,expiry_days:1},uiToken);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
  sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===special.id).overdue,true);assert.equal(sn.obligations.find(x=>x.id===special.id).days_late,1);
- await ok('b2_reminder_read',{...c,id:special.id,stage:'overdue'},b2member);
+ const reminderPayload={...c,id:special.id,stage:'overdue'},firstReadRequest=crypto.randomUUID();
+ const firstRead=await ok('b2_reminder_read',reminderPayload,b2member,firstReadRequest);
  assert.equal((await ok('b2_snapshot',g,b2member)).reminders.find(x=>x.id===special.id).read,true);
  const d=await ok('b2_declare',{...c,obligation_id:special.id,amount_xaf:100,method:'mtn_momo',reference:'FIXTURE-SMS-EXPIRY'},b2member),q={...c,id:d.id,reason:'Fixture independent review'};
  const debit='Votre paiement de 100 FCFA a Fixture (237000000901) a ete finalise a 2026-01-01 10:00:00. Identifiant de transaction financiere: FIXTURE-SMS-EXPIRY';
@@ -576,7 +578,10 @@
  sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===special.id).overdue,false);assert.equal(Number(sn.obligations.find(x=>x.id===special.id).remaining_xaf),0);
  await ok('b2_reverse',q,b2controller);sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===special.id).overdue,true);assert.equal(Number(sn.obligations.find(x=>x.id===special.id).remaining_xaf),100);assert.equal(sn.reminders.find(x=>x.id===special.id).stage,'overdue');
  assert.equal(sn.reminders.find(x=>x.id===special.id).read,false);
- await ok('b2_reminder_read',{...c,id:special.id,stage:'overdue'},b2member);
+ assert.deepEqual(await ok('b2_reminder_read',reminderPayload,b2member,firstReadRequest),firstRead);
+ assert.equal((await ok('b2_snapshot',g,b2member)).reminders.find(x=>x.id===special.id).read,false);
+ await ok('b2_reminder_read',reminderPayload,b2member);await ok('b2_reminder_read',reminderPayload,b2member);
  assert.equal((await ok('b2_snapshot',g,b2member)).reminders.find(x=>x.id===special.id).read,true);
+ const events=(await db.query('select revision::int as revision from public.cz_b2_reminder_reads where obligation_id=$1 order by revision',[special.id])).rows;assert.deepEqual(events,[{revision:0},{revision:1}]);
  assert.equal((await ok('b2_snapshot',g,uiToken)).receiver_notices.find(x=>x.id===d.id).can_submit_credit,false);
  });
