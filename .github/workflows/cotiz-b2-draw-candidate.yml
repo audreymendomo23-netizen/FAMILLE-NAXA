@@ -31,3 +31,58 @@ jobs:
           node --check cli.mjs
           npm test
           echo COTIZ_DRAW_CANDIDATE_CRYPTO_AND_LIFECYCLE_PASS
+
+  draw-postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.75.0
+      - name: Prepare disposable COTIZ laboratory
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash docs/cotiz/b2/candidat-2026-11-29/qualification/prepare.sh "$RUNNER_TEMP/cotiz-draw-lab"
+          npm install --prefix docs/cotiz/b2/draw-candidate --ignore-scripts --no-audit --no-fund --omit=optional
+          mkdir -p "$RUNNER_TEMP/cotiz-draw-local"
+          cd "$RUNNER_TEMP/cotiz-draw-local"
+          supabase init
+          sed -i 's/^project_id = .*/project_id = "cotiz-b1-ci"/' supabase/config.toml
+          sed -i 's/^major_version = .*/major_version = 17/' supabase/config.toml
+          cat >> supabase/config.toml <<'TOML'
+          [functions.cotiz-b1]
+          verify_jwt = false
+          TOML
+          mkdir -p supabase/functions/cotiz-b1
+          cp "$RUNNER_TEMP/cotiz-draw-lab/docs/cotiz/b1/gateway/index.ts" supabase/functions/cotiz-b1/index.ts
+          printf 'COTIZ_ALLOWED_ORIGINS=http://127.0.0.1:4173\nCOTIZ_TERMS_VERSION=fixture-b1\nCOTIZ_KYC_APPROVED=false\nCOTIZ_KYC_UPLOAD_APPROVED=false\n' > supabase/functions/.env
+          supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
+          supabase status -o env > "$RUNNER_TEMP/cotiz-draw.env"
+          chmod 600 "$RUNNER_TEMP/cotiz-draw.env"
+      - name: Qualify real Auth, PostgreSQL, eligibility lock and draw lifecycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          set -a
+          source "$RUNNER_TEMP/cotiz-draw.env"
+          set +a
+          case "$DB_URL" in postgresql://*127.0.0.1:*|postgresql://*localhost:*) ;; *) exit 1;; esac
+          case "$API_URL" in http://127.0.0.1:*|http://localhost:*) ;; *) exit 1;; esac
+          for migration in schema.sql schema-extension.sql private-storage.sql capacity-and-suspended-history.sql invitation-links.sql mandate-integrity.sql finance.sql; do
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/cotiz-draw-lab/docs/cotiz/b1/$migration"
+          done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/cotiz/b2/draw-candidate/draw.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          node docs/cotiz/b2/draw-candidate/pg.test.mjs
+      - name: Destroy only the disposable COTIZ stack
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/cotiz-draw-local/supabase/config.toml" ]; then cd "$RUNNER_TEMP/cotiz-draw-local"; supabase stop --no-backup; fi

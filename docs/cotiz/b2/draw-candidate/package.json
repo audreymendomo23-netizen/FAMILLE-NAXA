@@ -10,6 +10,7 @@
     "test": "node --test draw.test.mjs"
   },
   "dependencies": {
-    "drand-client": "1.4.2"
+    "drand-client": "1.4.2",
+    "pg": "8.13.3"
   }
 }

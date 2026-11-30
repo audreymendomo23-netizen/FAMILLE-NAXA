@@ -1,0 +1,137 @@
+// Real COTIZ roles and PostgreSQL, candidate-only service adapter.
+// No production configuration, no external deployment, no direct client database privileges.
+import {createPublicKey,verify,sign,randomBytes} from 'node:crypto';
+import {isDeepStrictEqual} from 'node:util';
+import {VERSION,sha,makeManifest,commitment,validateTrust,checkApproval,validateReceipt,roundTime,makeCertificate,verifyCertificate,checkContest,checkResolution,fetchFixedBeacon} from './protocol.mjs';
+import {exportDocuments} from './report.mjs';
+const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+const ALIAS=/^[a-f0-9]{32}$/;
+const assert=(v,c)=>{if(!v)throw Error(c)};
+const uuid=x=>typeof x==='string'&&UUID.test(x);
+const compact=x=>x.replaceAll('-','');
+const encoded=x=>Buffer.from(JSON.stringify(x));
+function publicKey(pem){
+ assert(typeof pem==='string'&&pem.length<=256&&pem.startsWith('-----BEGIN PUBLIC KEY-----'),'INVALID_PUBLIC_KEY');
+ const k=createPublicKey(pem);assert(k.asymmetricKeyType==='ed25519','KEY_NOT_ED25519');
+ return {key:k,pem:k.export({type:'spki',format:'pem'}),fingerprint:sha(k.export({type:'spki',format:'der'}))};
+}
+const registrationMessage=(group,cycle,actor,fp)=>encoded([VERSION,'REGISTER',group,cycle,actor,fp]);
+export function signRegistration(group,cycle,actor,pem,key){
+ return sign(null,registrationMessage(group,cycle,actor,publicKey(pem).fingerprint),key).toString('hex');
+}
+export class PgDraw{
+ constructor(pool,{apiUrl,anonKey}){
+  const u=new URL(apiUrl);assert(u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname)&&!u.username&&!u.password&&!u.search&&!u.hash,'LOCAL_API_ONLY');
+  assert(typeof anonKey==='string'&&anonKey.length>10,'ANON_REQUIRED');this.pool=pool;this.apiUrl=u.origin;this.anonKey=anonKey;
+ }
+ async identity(token){
+  assert(typeof token==='string'&&token.length<16384&&token.split('.').length===3,'AUTH_REQUIRED');
+  const r=await fetch(this.apiUrl+'/auth/v1/user',{headers:{apikey:this.anonKey,Authorization:'Bearer '+token},signal:AbortSignal.timeout(8000)});
+  assert(r.ok,'AUTH_REQUIRED');const user=await r.json();const claims=JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString());
+  assert(user.app_metadata?.application==='cotiz'&&uuid(user.id)&&claims.sub===user.id&&uuid(claims.session_id),'AUTH_REQUIRED');
+  return {actor:user.id,session:claims.session_id};
+ }
+ async run(token,action,group,cycle,payload={}){
+  assert(uuid(group)&&uuid(cycle)&&payload&&typeof payload==='object'&&!Array.isArray(payload),'INVALID_REQUEST');
+  const {actor,session}=await this.identity(token);
+  const db=await this.pool.connect();
+  try{
+   await db.query('begin');await db.query('set local role service_role');
+   const result=await this._run(db,actor,session,action,group,cycle,payload);
+   await db.query('commit');return result;
+  }catch(e){await db.query('rollback');throw e}finally{db.release()}
+ }
+ async _run(db,actor,session,action,group,cycle,payload){
+  const q=async(sql,args=[])=> (await db.query(sql,args)).rows;
+  const one=async(sql,args=[])=> (await q(sql,args))[0];
+  const valid=await one('select public.cz_b1_session_valid($1,$2) ok',[actor,session]);assert(valid?.ok,'SESSION_REVOKED');
+  // Same group-row lock used by B2. Membership, cycle and snapshot checks occur inside this transaction.
+  const g=await one("select id,creator,version,dossier::text as rules, dossier->>'beneficiary_method' as method from public.cz_b1_groups where id=$1 and state='active' for update",[group]);
+  assert(g,'GROUP_FORBIDDEN');
+  const member=await one('select p.organizer from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id where m.group_id=$1 and m.member_id=$2 and m.active and p.verified and p.phone_verified',[group,actor]);assert(member,'GROUP_FORBIDDEN');
+  const c=await one('select id,state,mode,rules_version,unit_xaf::text,due::text,recurrence,nominal_due::text from public.cz_b2_cycles where id=$1 and group_id=$2 for update',[cycle,group]);
+  assert(c&&c.mode==='random','DRAW_CYCLE_REQUIRED');
+  const manager=g.creator===actor&&member.organizer===true;
+  const get=async key=>(await one('select data from public.cz_draw_events where cycle_id=$1 and event_key=$2',[cycle,key]))?.data??null;
+  const put=async(key,data)=>{
+   const old=await get(key);if(old){assert(isDeepStrictEqual(old,data),'IMMUTABLE_CONFLICT');return old}
+   await db.query('insert into public.cz_draw_events(cycle_id,event_key,actor,data) values($1,$2,$3,$4)',[cycle,key,actor,JSON.stringify(data)]);return data;
+  };
+  const now=async()=>Number((await one('select floor(extract(epoch from clock_timestamp())*1000)::bigint::text as t')).t);
+  const keyRow=await one('select alias,public_key,fingerprint from public.cz_draw_keys where cycle_id=$1 and member_id=$2',[cycle,actor]);
+  const frozen=await get('freeze');
+  const assertDraft=()=>assert(c.state==='draft'&&c.rules_version===g.version&&['random','draw'].includes(g.method),'DRAW_RULE_OR_STATE_CHANGED');
+  if(action==='register_key'){
+   assertDraft();const k=publicKey(payload.publicKey);
+   assert(typeof payload.signature==='string'&&/^[a-f0-9]{128}$/.test(payload.signature)&&verify(null,registrationMessage(group,cycle,actor,k.fingerprint),k.key,Buffer.from(payload.signature,'hex')),'BAD_KEY_PROOF');
+   if(keyRow){assert(keyRow.fingerprint===k.fingerprint,'KEY_REPLACEMENT_FORBIDDEN');return {alias:keyRow.alias}}
+   assert(!frozen,'DRAW_ALREADY_FROZEN');const alias=randomBytes(16).toString('hex');
+   await db.query('insert into public.cz_draw_keys(cycle_id,member_id,alias,public_key,fingerprint) values($1,$2,$3,$4,$5)',[cycle,actor,alias,k.pem,k.fingerprint]);return {alias};
+  }
+  const snapshot=async()=>{
+   assertDraft();
+   const members=await q('select m.member_id,k.alias,k.public_key,coalesce(p.parts,0)::int as parts,pr.organizer from public.cz_b1_memberships m join public.cz_b1_profiles pr on pr.id=m.member_id left join public.cz_draw_keys k on k.cycle_id=$2 and k.member_id=m.member_id left join public.cz_b2_parts p on p.cycle_id=$2 and p.member_id=m.member_id where m.group_id=$1 and m.active and pr.verified and pr.phone_verified order by m.member_id',[group,cycle]);
+   assert(members.length>=2&&members.length<=10000&&members.every(x=>x.alias&&x.public_key),'KEYS_OR_MEMBERS_INCOMPLETE');
+   const parts=await q('select member_id,parts,unit_override_xaf::text,due_override::text from public.cz_b2_parts where cycle_id=$1 order by member_id',[cycle]);
+   assert(parts.length>=2&&parts.every(p=>members.some(x=>x.member_id===p.member_id&&x.parts===p.parts)),'INELIGIBLE_PARTS');
+   const controller=await one("select distinct m.member_id from public.cz_b1_mandates m join public.cz_b1_memberships gm on gm.group_id=m.group_id and gm.member_id=m.member_id join public.cz_b1_profiles p on p.id=m.member_id where m.group_id=$1 and m.member_id<>$2 and m.role='controller' and m.state='accepted' and (m.expires_at is null or m.expires_at>clock_timestamp()) and gm.active and p.verified and p.phone_verified order by m.member_id limit 1",[group,g.creator]);
+   const owner=members.find(x=>x.member_id===g.creator&&x.organizer),review=members.find(x=>x.member_id===controller?.member_id);assert(owner&&review,'CONTROLLER_OR_ORGANIZER_MISSING');
+   // Bind all approved rules and economic configuration, but publish only their fingerprint.
+   const rulesHash=sha(encoded([g.version,g.rules,c.mode,c.unit_xaf,c.due,c.recurrence,c.nominal_due,parts.map(p=>[p.member_id,p.parts,p.unit_override_xaf,p.due_override])]));
+   const trust={group:compact(group),cycle:compact(cycle),rulesHash,organizer:{id:owner.alias,publicKey:owner.public_key},controller:{id:review.alias,publicKey:review.public_key},members:members.map(x=>({id:x.alias,publicKey:x.public_key,parts:x.parts}))};
+   const entries=trust.members.flatMap(x=>Array.from({length:x.parts},(_,i)=>[x.id,i+1]));
+   return {trust,input:{group:trust.group,cycle:trust.cycle,rulesHash,entries},controllerId:review.member_id};
+  };
+  if(action==='snapshot'){assert(manager,'MANAGER_REQUIRED');return snapshot().then(x=>({trust:x.trust,input:x.input}))}
+  if(action==='freeze'){
+   assert(manager,'MANAGER_REQUIRED');const live=await snapshot();
+   if(frozen){validateTrust(live.trust,frozen.manifest);return frozen}
+   const m=makeManifest(live.input,await now(),live.trust);return put('freeze',{manifest:m,trust:live.trust,commitment:commitment(m)});
+  }
+  if(action==='status'){
+   const result=await get('result'),approvals=await Promise.all(['organizer','controller'].map(get));
+   const events=await q("select event_key,data from public.cz_draw_events where cycle_id=$1 and event_key like 'contest:%' order by event_key",[cycle]);
+   const disputes=await Promise.all(events.map(async x=>({contest:x.data,resolution:await get('resolution:'+x.data.actor)})));
+   return {alias:keyRow?.alias??null,state:result?'RESULT_PUBLISHED':!frozen?'WAITING_FOR_FREEZE':approvals.every(Boolean)?'COMMITTED_WAITING_BEACON':await now()>roundTime(frozen.manifest.round)-120000?'EXPIRED_NO_REROLL':'FROZEN_WAITING_APPROVALS',frozen,approvals,disputes,official:false,financialActivity:false};
+  }
+  assert(frozen,'NOT_FROZEN');const {manifest:m,trust}=frozen;validateTrust(trust,m);assert(frozen.commitment===commitment(m),'INVALID_COMMITMENT');
+  const receipt=async()=>{const approvals=await Promise.all(['organizer','controller'].map(get));return validateReceipt({manifest:m,commitment:frozen.commitment,approvals},trust)};
+  if(action==='receipt')return receipt();
+  if(action==='approve'){
+   const live=await snapshot();validateTrust(live.trust,m);
+   const a=payload.approval;checkApproval(m,a,trust);assert(keyRow?.alias===a.actor&&(a.role==='organizer'?manager:actor===live.controllerId),'ROLE_FORBIDDEN');
+   const old=await get(a.role);if(old){assert(isDeepStrictEqual(old,a),'IMMUTABLE_CONFLICT');return old}
+   const time=await now();assert(a.at<=time&&time<=roundTime(m.round)-120000,'APPROVAL_DEADLINE');
+   if(a.role==='controller'){const o=await get('organizer');assert(o&&o.at<=a.at,'ORGANIZER_FIRST');checkApproval(m,o,trust)}
+   return put(a.role,a);
+  }
+  if(action==='finalize'){
+   const old=await get('result');
+   if(old){await verifyCertificate(old,trust);if(payload.beacon)assert(isDeepStrictEqual(old.beacon,payload.beacon),'IMMUTABLE_CONFLICT');return old}
+   const live=await snapshot();validateTrust(live.trust,m);
+   assert(await now()>=roundTime(m.round),'ROUND_NOT_AVAILABLE');
+   const proof=await makeCertificate(await receipt(),payload.beacon??await fetchFixedBeacon(m.round),trust);
+   // Result only: no insertion of official financial turns, no opening of a cycle.
+   return put('result',proof);
+  }
+  const result=await get('result');assert(result,'NO_RESULT');await verifyCertificate(result,trust);
+  if(action==='certificate')return result;
+  if(action==='verify')return verifyCertificate(result,trust,payload.retainedCommitment);
+  if(action==='export'){
+   const docs=await exportDocuments(result,trust,payload.retainedCommitment);
+   return docs.map(d=>({name:d.name,data:Buffer.from(d.bytes).toString('base64')}));
+  }
+  if(action==='contest'){
+   const contest=payload.contest;checkContest(m,contest,trust);assert(keyRow?.alias===contest.actor&&contest.at<=await now(),'CONTEST_FORBIDDEN');
+   return put('contest:'+contest.actor,contest);
+  }
+  if(action==='resolve'){
+   assert(typeof payload.member==='string'&&ALIAS.test(payload.member),'INVALID_MEMBER');
+   const contest=await get('contest:'+payload.member);assert(contest,'NO_CONTEST');
+   const r=payload.resolution;checkResolution(m,contest,r,trust);
+   const live=await snapshot();validateTrust(live.trust,m);assert(actor===live.controllerId&&keyRow?.alias===r.actor&&r.at<=await now(),'RESOLUTION_FORBIDDEN');
+   return put('resolution:'+contest.actor,r);
+  }
+  throw Error('INVALID_ACTION');
+ }
+}
