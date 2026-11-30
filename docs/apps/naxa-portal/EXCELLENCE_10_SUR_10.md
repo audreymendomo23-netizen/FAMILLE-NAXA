@@ -27,3 +27,5 @@ Méthode : auditer, construire en bulk, vérifier contrats/applicatif/technique/
 
 ## Passe 4 — Arabe et RTL
 B7 étendu FR/EN/AR/Fulfulde. Arabe ajouté sur 60 routes, traduction initiale des principaux parcours et 14 postes, suivi des chaînes non traduites. Pas de fermeture B7 tant que couverture intégrale et relecture humaine non démontrées. B8: trois campagnes précédentes vertes (39 statiques, 480 responsive, 720 multi-moteurs, 163/163 fichiers hébergés), nouvelles recettes 180 routes à constater. B1/B2/B3/B4/B5/B6/B9 restent ouverts sur les exigences résiduelles déjà identifiées. Aucune publication commerciale.
+
+- B4/B6/B7 : narrations/étapes/guide de préparation des 13 produits traduits en arabe; devis/démo/partenariat contextualisés et éditables localement FR/EN/AR. Passage à un envoi réel reste conditionné à une passerelle autorisée; traduction arabe relue et intégrale obligatoire avant publication. Première CI statique AR verte 40/40 sur 180 pages, toutes les chaînes résiduelles recensées par page. Nouvelle CI requise.

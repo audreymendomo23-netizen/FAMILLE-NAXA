@@ -86,3 +86,5 @@ html[dir=rtl] .hero-slide figcaption{direction:rtl}html[dir=rtl] input[type=emai
 html[dir=rtl] .identity-number,html[dir=rtl] .closing-spread>div+div,html[dir=rtl] .story-distinct,html[dir=rtl] .access-status,html[dir=rtl] .career-pending,html[dir=rtl] .experience-choices button[aria-pressed=true],html[dir=rtl] .industry-picker button[aria-pressed=true]{border-left:0;border-inline-start:3px solid var(--green);padding-inline-start:14px}
 html[dir=rtl] .chat-widget{right:20px;left:auto}html[dir=rtl] .languages{margin-inline-start:auto;margin-left:0}.translation-notice{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding:8px 0;margin:0;max-width:none}
 @media(max-width:820px){html[dir=rtl] .identity-number,html[dir=rtl] .closing-spread>div+div{border-inline-start:0;padding-inline-start:0}html[dir=rtl] .languages{margin-inline-start:0}}
+
+#enquiry>p{font-size:14px;color:var(--muted)}#enquiry-output #edit-enquiry{background:white;color:var(--forest);border:1px solid var(--green)}

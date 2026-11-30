@@ -25,3 +25,5 @@ Excellence B1–B4, première passe : accueil avec titre/CTA immédiats, diapora
 Excellence phase 2 : 28 fiches de poste localisées et partageables, filtre contrat explicite, présentation institutionnelle enrichie, matrice de recettes interactive pour les 13 solutions et 14 postes en FR/EN desktop/mobile. Aucun dossier RH collecté sans activation approuvée. 120 routes attendues.
 
 Arabic preview: 60 routes, RTL, language switch, dictionary and 14 role descriptions/missions/profiles. Coverage report arabic-coverage.local.json generated locally; incomplete translation is explicitly identified, no commercial approval implied.
+
+The three language previews share a context-aware quote/demo/partnership request preparation flow; no backend submission is enabled. Arabic adds all 13 product narratives, preparation and usage journeys; language-review gate remains closed.
