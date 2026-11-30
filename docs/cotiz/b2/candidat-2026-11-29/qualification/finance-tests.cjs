@@ -717,3 +717,26 @@
  assert.notEqual((await gateway('b2_sms_debit',p,b2member)).status,200);assert.equal((await ok('b2_snapshot',g,b2member)).sms_capture_enabled,false);assert.equal((await ok('b2_snapshot',g,b2member)).declarations.find(x=>x.id===d.id).sms_debit_received,false);
  await ok('b2_sms_debit',{...p,capture_source:'manual'},b2member);
  });
+
+ await check('B2_46_DRAW_MEETING_PHYSICAL_ASSISTED_PUBLICATION_AND_CONTEST',async()=>{
+ const g=await collectiveFixture('random','Fixture meeting decision');
+ for(const method of ['physical','assisted']){
+ const c={...g,cycle_id:(await ok('b2_cycle_create',{...g,label:'DRAW '+method,mode:'random',amount_xaf:100,due:'2027-04-01'},uiToken)).id};
+ await ok('b2_parts_set',{...c,member_id:b2memberId,parts:2},uiToken);await ok('b2_parts_set',{...c,member_id:b2controllerId,parts:1},uiToken);
+ assert.notEqual((await gateway('b2_cycle_open',c,uiToken)).status,200);await ok('b2_draw_freeze',c,uiToken);
+ assert.notEqual((await gateway('b2_parts_set',{...c,member_id:b2memberId,parts:3},uiToken)).status,200);
+ const order=[{member_id:b2controllerId,part_no:1},{member_id:b2memberId,part_no:2},{member_id:b2memberId,part_no:1}];
+ const payload={...c,draw_method:method,meeting_date:'2026-11-30',reason:'Decision verbale fixture',adopted:'yes',...(method==='physical'?{draw_order:order}:{})};
+ assert.notEqual((await gateway('b2_draw_record',{...payload,adopted:'no'},uiToken)).status,200);
+ if(method==='physical')assert.notEqual((await gateway('b2_draw_record',{...payload,draw_order:[order[0],order[0],order[1]]},uiToken)).status,200);
+ await ok('b2_draw_record',payload,uiToken);assert.notEqual((await gateway('b2_draw_record',payload,uiToken)).status,200);
+ assert.notEqual((await gateway('b2_draw_approve',c,uiToken)).status,200);await ok('b2_draw_contest',{...c,reason:'Fixture contest'},b2member);assert.notEqual((await gateway('b2_draw_approve',c,b2controller)).status,200);
+ const row=()=>ok('b2_snapshot',g,b2member).then(x=>x.cycles.find(y=>y.id===c.cycle_id));
+ const disputed=await row();await ok('b2_draw_resolve',{...c,id:disputed.draw_record.contests[0].id,reason:'Decision reunion fixture'},b2controller);
+ await ok('b2_draw_approve',c,b2controller);const final=await row();assert.equal(final.draw_record.state,'official');assert.equal(final.draw_record.order.length,3);
+ if(method==='physical')assert.deepEqual(final.draw_record.order.map(({member_id,part_no})=>({member_id,part_no})),order);
+ const actual=(await db.query('select member_id,part_no from public.cz_b2_turns where cycle_id=$1 order by position',[c.cycle_id])).rows;assert.deepEqual(actual,final.draw_record.order.map(({member_id,part_no})=>({member_id,part_no})));
+ await ok('b2_cycle_open',c,uiToken);assert.notEqual((await gateway('b2_draw_rectify',payload,uiToken)).status,200);assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
+ }
+ console.log('COTIZ_DRAW_INTERNAL_MEETING_PHYSICAL_ASSISTED_PUBLICATION_PASS');
+ });
