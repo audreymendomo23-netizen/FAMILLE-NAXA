@@ -337,7 +337,7 @@ begin
  select coalesce(sum(value::int),0) into pos from jsonb_each_text(c.decision_weights);
  if c.decision_policy like '%;scope=individual%' then
  select coalesce(sum((c.decision_weights->>key)::int),0) into part from jsonb_each(c.decision_ballots);
- if part*100<pos*(substring(c.decision_policy from 'quorum=([0-9]+)'))::int then raise exception 'quorum not reached';end if;
+ if part::bigint*100<pos::bigint*(substring(c.decision_policy from 'quorum=([0-9]+)'))::int then raise exception 'quorum not reached';end if;
  outj='[]'::jsonb;
  for allocation in select jsonb_build_object('id',t.id,'position',t.position) from public.cz_b2_turns t where t.cycle_id=cid order by t.position loop
  select coalesce(sum((c.decision_weights->>v.key)::bigint) filter(where v.value->>(allocation->>'id')='yes'),0),coalesce(sum((c.decision_weights->>v.key)::bigint) filter(where v.value->>(allocation->>'id')='no'),0) into amount,obs from jsonb_each(c.decision_ballots) v;
@@ -346,7 +346,7 @@ begin
  outj=jsonb_build_object('approved',jsonb_array_length(outj)>0 and not exists(select 1 from jsonb_array_elements(outj) x where x->>'approved' is distinct from 'true'),'scope','individual','electorate',pos,'participation',part,'by_turn',outj);
  else
  select coalesce(sum((c.decision_weights->>key)::int),0),coalesce(sum((c.decision_weights->>key)::bigint) filter(where value='yes'),0),coalesce(sum((c.decision_weights->>key)::bigint) filter(where value='no'),0) into part,amount,obs from jsonb_each_text(c.decision_ballots);
- if part*100<pos*(substring(c.decision_policy from 'quorum=([0-9]+)'))::int then raise exception 'quorum not reached';end if;
+ if part::bigint*100<pos::bigint*(substring(c.decision_policy from 'quorum=([0-9]+)'))::int then raise exception 'quorum not reached';end if;
  outj=jsonb_build_object('approved',amount+obs>0 and amount>obs and amount*100>=(amount+obs)*(substring(c.decision_policy from 'majority=([0-9]+)'))::int,'electorate',pos,'participation',part,'yes',amount,'no',obs,'abstain',part-amount-obs);
  end if;
  outj=outj||jsonb_build_object('weight_mode',case when c.decision_policy like '%;weight=parts' then 'parts' else 'member' end,'electorate_members',jsonb_array_length(c.decision_electorate),'participating_members',(select count(*) from jsonb_each(c.decision_ballots)));
@@ -484,6 +484,7 @@ begin
  select count(*),count(*) filter(where value->>'choice'<>'abstain'),count(*) filter(where value->>'choice'='no') into part,allocation_total,obs from jsonb_each(k.committee_ballots);
  if part*100<pos*split_part(split_part(k.committee_policy,'=',2),',',1)::int or allocation_total=0 then raise exception 'quorum not reached';end if;
  if k.kind='loan' then
+ if exists(select 1 from public.cz_b2_guarantors q where q.case_id=k.id and q.state<>'consented') then raise exception 'guarantor consent required';end if;
  select count(*) into amount from jsonb_each(k.committee_ballots) where value->>'choice'='yes';
  mode=case when amount>obs and amount*100>=allocation_total*split_part(split_part(k.committee_policy,'=',2),',',2)::int then 'recorded' when obs>amount and obs*100>=allocation_total*split_part(split_part(k.committee_policy,'=',2),',',2)::int then 'refused' else 'disputed' end;
  outj=jsonb_build_object('state',mode,'participation',part,'electorate',pos,'yes',amount,'no',obs,'abstain',part-allocation_total,'financial_activity_enabled',false);
@@ -701,6 +702,7 @@ begin
  else raise exception 'forbidden';end if;
  end if;
  if tid is null then raise exception 'forbidden';end if;
+ if p_action in ('b2_cycle_create','b2_cycle_next') and (select count(*) from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where split_part(trim(x.rule),'=',1)='COTIZ:B2:holiday_policy')>1 then raise exception 'conflicting holiday policy';end if;
  if p_action in ('b2_cycle_create','b2_cycle_next') and exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule)='COTIZ:B2:holiday_policy=next_open_day') then
   select * into c from public.cz_b2_cycles where id=tid;
   if c.recurrence is not null then
