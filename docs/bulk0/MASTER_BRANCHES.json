@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-30",
+  "baseline": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+  "method": "GitHub compare BASE...SHA; NAXA SERVICES short SHA accepted, full SHA returned 404; short tree result confirms full SHA.",
+  "status": "snapshot_verified_not_merge_authorization",
+  "limitations": [
+    "compare API files list may be capped at 300",
+    "ahead/behind are commit counts, not feature progress",
+    "complementary branches need comparison",
+    "refresh heads before writes"
+  ],
+  "applications": [
+    {
+      "application": "NAXA SERVICES",
+      "branch": "work/naxa-services-completion-20261120",
+      "sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "status": "diverged",
+      "ahead": 1244,
+      "behind": 470,
+      "merge_base": "439fa4186b602c45e9958cc264c42b0c9ee6fbb4",
+      "changed_files_returned": 300,
+      "compare": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/compare/0796ae6f633cbe373bb2b72709a7b9ea1438ef44...ab29e110e49ee7939ae0928244a80fe167a285f5"
+    },
+    {
+      "application": "ZIPPLE",
+      "branch": "work/zipple-completion-20261126",
+      "sha": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "status": "diverged",
+      "ahead": 263,
+      "behind": 304,
+      "merge_base": "8ab45776cd3606b43e97aae5d641fab7f89aa750",
+      "changed_files_returned": 300,
+      "compare": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/compare/0796ae6f633cbe373bb2b72709a7b9ea1438ef44...f376a4ec46201df7c458a0f42e6b29ea914ccd01"
+    },
+    {
+      "application": "LOYABLE",
+      "branch": "work/loyable-capitalisation-20261129",
+      "sha": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "status": "diverged",
+      "ahead": 591,
+      "behind": 276,
+      "merge_base": "a47c84956d25c67899ef83bc811b917b2cd066bd",
+      "changed_files_returned": 229,
+      "compare": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/compare/0796ae6f633cbe373bb2b72709a7b9ea1438ef44...71264df36d23806cc55e46e47427264d3a2126b3"
+    },
+    {
+      "application": "GRILLAD",
+      "branch": "work/grillad-foundation-20261127",
+      "sha": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "status": "diverged",
+      "ahead": 256,
+      "behind": 287,
+      "merge_base": "dbd4564bc6dd20b21a753ca9a2df59b0c57357ff",
+      "changed_files_returned": 247,
+      "compare": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/compare/0796ae6f633cbe373bb2b72709a7b9ea1438ef44...71dd4a1d41a6578810a99ef6965b260df7125fdb"
+    },
+    {
+      "application": "WIDEMEET",
+      "branch": "work/widemeet-central-naxa-20261128",
+      "sha": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "status": "diverged",
+      "ahead": 455,
+      "behind": 304,
+      "merge_base": "8ab45776cd3606b43e97aae5d641fab7f89aa750",
+      "changed_files_returned": 300,
+      "compare": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/compare/0796ae6f633cbe373bb2b72709a7b9ea1438ef44...dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5"
+    },
+    {
+      "application": "BOOTIK",
+      "branch": "work/bootik-n0-20261126",
+      "sha": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "status": "diverged",
+      "ahead": 106,
+      "behind": 304,
+      "merge_base": "8ab45776cd3606b43e97aae5d641fab7f89aa750",
+      "changed_files_returned": 132,
+      "compare": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/compare/0796ae6f633cbe373bb2b72709a7b9ea1438ef44...bd14ed67fd18d5593b5a30903af548ad26f0dc1b"
+    },
+    {
+      "application": "NAXA SECURITY",
+      "branch": "work/naxa-security-completion-20261128",
+      "sha": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "status": "diverged",
+      "ahead": 129,
+      "behind": 277,
+      "merge_base": "2fe794497cafee37133dcc28e3da7fa2f85f426f",
+      "changed_files_returned": 194,
+      "compare": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/compare/0796ae6f633cbe373bb2b72709a7b9ea1438ef44...59badbe48f9d125db3d8e130cc881546b5f25bd5"
+    },
+    {
+      "application": "COTIZ",
+      "branch": "cotiz-b1-closure-20261130",
+      "sha": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "status": "diverged",
+      "ahead": 18,
+      "behind": 1,
+      "merge_base": "656eba8962dffd9cf3523ef1984f01c30ece3b09",
+      "changed_files_returned": 53,
+      "compare": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/compare/0796ae6f633cbe373bb2b72709a7b9ea1438ef44...dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3"
+    }
+  ],
+  "complementary": [
+    {
+      "branch": "work/naxa-services-loyable-bridge-20261130",
+      "sha": "13bdd4e686998d0b6f4c659a52e42c3a97d2ab6b",
+      "status": "inventory_only"
+    },
+    {
+      "branch": "cotiz-auth-only-20261130",
+      "sha": "8906057598d29284fcd2e5175d02eed9f02c2905",
+      "status": "inventory_only"
+    }
+  ]
+}
