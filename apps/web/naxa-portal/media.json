@@ -197,6 +197,62 @@
       "sourcePath": "apps/web/widemeet/public/visuals/meeting.jpg",
       "gitBlob": "63b62a392834a30ff67eeab2a344b001812d8b15",
       "rights": "existing-visual-review"
+    },
+    {
+      "id": "magnific-home",
+      "product": "naxa",
+      "kind": "visual",
+      "file": "media/magnific-home.jpg",
+      "width": 1024,
+      "height": 576,
+      "gitBlob": "3b80f0c7e9abf7142c64494d16aa7f7d78025951",
+      "sourceRepo": "Magnific",
+      "sourceRef": "auto-1k",
+      "sourcePath": "LwmkYUkswO",
+      "alt": "Illustration d’une entrepreneuse dans une boutique",
+      "rights": "generated-magnific-review"
+    },
+    {
+      "id": "magnific-naxa",
+      "product": "naxa",
+      "kind": "visual",
+      "file": "media/magnific-naxa.jpg",
+      "width": 1024,
+      "height": 576,
+      "gitBlob": "7e6ceb617fa6abc7df1121f556fdfad4cc07d0d4",
+      "sourceRepo": "Magnific",
+      "sourceRef": "auto-1k",
+      "sourcePath": "u5Tv4rYQLD",
+      "alt": "Illustration d’une pharmacienne avec une tablette",
+      "rights": "generated-magnific-review"
+    },
+    {
+      "id": "magnific-grillad",
+      "product": "grillad",
+      "kind": "visual",
+      "file": "media/magnific-grillad.jpg",
+      "width": 1024,
+      "height": 576,
+      "gitBlob": "8c761e3ef2eb66f76d06bd612b5eeebe77804559",
+      "sourceRepo": "Magnific",
+      "sourceRef": "auto-1k",
+      "sourcePath": "tCAXS5lmZJ",
+      "alt": "Illustration du service dans un restaurant",
+      "rights": "generated-magnific-review"
+    },
+    {
+      "id": "magnific-widemeet",
+      "product": "widemeet",
+      "kind": "visual",
+      "file": "media/magnific-widemeet.jpg",
+      "width": 1024,
+      "height": 576,
+      "gitBlob": "8009e23e99f019b53ab15bdd026473e044865051",
+      "sourceRepo": "Magnific",
+      "sourceRef": "auto-1k",
+      "sourcePath": "5jdQR4FKxe",
+      "alt": "Illustration de professionnels en réunion",
+      "rights": "generated-magnific-review"
     }
   ]
 }
