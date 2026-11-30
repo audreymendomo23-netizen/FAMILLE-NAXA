@@ -1,7 +1,7 @@
 -- Independent transactional fixtures, never hosted. Each domain is a separate CI job.
 begin;
 do $test$
-declare domain text:=current_setting('loyable.technical_domain'); o uuid:=gen_random_uuid(); other_org uuid:=gen_random_uuid(); support_org uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); agent uuid:=gen_random_uuid(); d uuid:=gen_random_uuid(); bd uuid:=gen_random_uuid(); ad uuid:=gen_random_uuid(); site uuid:=gen_random_uuid(); eid uuid:=gen_random_uuid(); tid uuid:=gen_random_uuid(); cid uuid:=gen_random_uuid(); att uuid:=gen_random_uuid(); g uuid:=gen_random_uuid(); attempt uuid:=gen_random_uuid(); z record; u uuid; r jsonb; p jsonb; listing_id uuid:=gen_random_uuid(); unit_id uuid:=gen_random_uuid(); extra_id uuid; backup jsonb;
+declare domain text:=current_setting('loyable.technical_domain'); o uuid:=gen_random_uuid(); other_org uuid:=gen_random_uuid(); support_org uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); agent uuid:=gen_random_uuid(); d uuid:=gen_random_uuid(); bd uuid:=gen_random_uuid(); ad uuid:=gen_random_uuid(); site uuid:=gen_random_uuid(); eid uuid:=gen_random_uuid(); tid uuid:=gen_random_uuid(); cid uuid:=gen_random_uuid(); att uuid:=gen_random_uuid(); g uuid:=gen_random_uuid(); attempt uuid:=gen_random_uuid(); z record; u uuid; r jsonb; p jsonb; listing_id uuid:=gen_random_uuid(); unit_id uuid:=gen_random_uuid(); extra_id uuid; backup jsonb; target_id uuid:=gen_random_uuid(); profile_id uuid:=gen_random_uuid(); principal_id uuid:=gen_random_uuid();
 begin
  if domain='acl' then
   for z in select c.oid,c.relname,c.relrowsecurity,c.relforcerowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and left(c.relname,6)='ly_n6_' loop
@@ -28,7 +28,11 @@ begin
    r:=public.ly_n6_owner_tools(a,o,d,'n6_owner_insights','{"month":"2026-11"}');
    if r->>'expenses' is distinct from '2500' or r->>'units' is distinct from '1' or r->>'expected' is distinct from '0' or r->>'indicative_margin' is distinct from '-2500' or r->>'no_dues' is distinct from 'true' then raise exception 'insight aggregation %',r;end if;
    if public.ly_n6_owner_tools(a,o,bd,'n6_owner_insights','{"month":"2026-11"}') is not null or public.ly_n6_owner_tools(agent,support_org,ad,'n6_backup_snapshot','{}') is not null or public.ly_n6_owner_tools(b,other_org,bd,'n6_owner_insights',jsonb_build_object('month','2026-11','site_id',site)) is not null then raise exception 'owner tool ACL';end if;
+   insert into public.ly_property_month_target(id,org_id,month,rent_target,actor) values(target_id,o,date '2026-11-01',45000,a);
+   insert into public.ly_property_unit_profile(id,org_id,unit_id,address,property_type,room_count,equipment,actor) values(profile_id,o,unit_id,'Test address','studio',1,'fixture',a);
+   insert into public.ly_property_principal(id,org_id,name,actor) values(principal_id,o,'Fixture principal',a);
    r:=public.ly_n6_owner_tools(a,o,d,'n6_backup_snapshot','{}');
+   if r->>'coverage' is distinct from 'business_ledger_v2' or (select count(*) from jsonb_object_keys(r->'records'))<>45 or jsonb_array_length(r->'records'->'unit_profiles')<>1 then raise exception 'extended backup coverage';end if;
    if r->>'organization' is distinct from o::text or jsonb_array_length(r->'records'->'units')<>1 or r->'records' ?| array['auth','sessions','camera','tokens'] then raise exception 'backup projection';end if;
    backup:=r;p:=jsonb_build_object('organization',o,'digest',r->>'digest');
    if public.ly_n6_owner_tools(a,o,d,'n6_backup_compare',p)->>'same' is distinct from 'true' or public.ly_n6_owner_tools(b,other_org,bd,'n6_backup_compare',p) is not null then raise exception 'backup identity';end if;
@@ -38,13 +42,16 @@ begin
    if public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true}')->>'restore_allowed' is distinct from 'false' then raise exception 'newer row conflict';end if;
    delete from public.ly_property_unit where org_id=o and label='Newer fixture';
    delete from public.ly_property_charge where id=eid;
-   if public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_preview',backup)->>'missing' is distinct from '1' then raise exception 'business preview';end if;
+   delete from public.ly_property_month_target where id=target_id;
+   delete from public.ly_property_unit_profile where id=profile_id;
+   delete from public.ly_property_principal where id=principal_id;
+   if public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_preview',backup)->>'missing' is distinct from '4' then raise exception 'business preview';end if;
    if exists(select 1 from public.ly_property_charge where id=eid) then raise exception 'preview mutation';end if;
    if public.ly_n6_backup_business_restore(b,other_org,bd,'n6_backup_business_restore',backup||'{"confirmed":true}') is not null or public.ly_n6_backup_business_restore(a,o,bd,'n6_backup_business_restore',backup||'{"confirmed":true}') is not null or public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup) is not null or public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true,"records":{}}') is not null then raise exception 'business restore guards';end if;
    set local role service_role;
    r:=public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true}');
    reset role;
-   if r->>'restored' is distinct from '1' or not exists(select 1 from public.ly_property_charge where id=eid and amount=2500) then raise exception 'business recovery %',r;end if;
+   if r->>'restored' is distinct from '4' or not exists(select 1 from public.ly_property_charge where id=eid and amount=2500) or not exists(select 1 from public.ly_property_month_target where id=target_id and rent_target=45000) or not exists(select 1 from public.ly_property_unit_profile where id=profile_id and room_count=1) or not exists(select 1 from public.ly_property_principal where id=principal_id) then raise exception 'business recovery %',r;end if;
    if public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true}')->>'restored' is distinct from '0' then raise exception 'business replay';end if;
    if public.ly_n6_owner_tools(a,o,d,'n6_backup_compare',p)->>'same' is distinct from 'true' then raise exception 'business digest restored';end if;
    raise notice 'LOYABLE_CAP35_BUSINESS_RESTORE_PASS';
