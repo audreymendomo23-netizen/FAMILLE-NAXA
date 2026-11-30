@@ -141,6 +141,7 @@ export class PgDraw{
    return decision;
   }
   if(action==='proposed_turns'){
+   assert(manager||keyRow?.alias===trust.controller.id,'ROLE_FORBIDDEN');
    const result=await get('result');assert(result,'NO_RESULT');
    const live=await snapshot();validateTrust(live.trust,m);
    await verifyCertificate(result,trust,frozen.commitment);

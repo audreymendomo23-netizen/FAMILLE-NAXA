@@ -55,16 +55,23 @@ try{
  await pa.page.locator('#freeze').click();await waitText(pa.page,'#state','Liste figée');
  await pa.page.locator('#approve').click();await pa.page.locator('#approve').waitFor({state:'hidden'});
  await pb.page.locator('#refresh').click();await waitVisible(pb.page,'#approve');await pb.page.locator('#approve').click();await waitText(pb.page,'#state','Tirage en attente');
- for(const [p,n] of [[pa,2],[pb,1],[pc,1]]){
+ const replacementPhone=await phone(c);await replacementPhone.page.locator('#cycles').selectOption(live);await waitVisible(replacementPhone.page,'#recover');
+ await replacementPhone.page.locator('#recover').click();await waitText(replacementPhone.page,'#message','Demande de reprise enregistrée');
+ await pa.page.locator('#refresh').click();await pa.page.getByRole('button',{name:'Autoriser la reprise (organizer)'}).click();await waitText(pa.page,'#recoveries','en attente');
+ await pb.page.locator('#refresh').click();await pb.page.getByRole('button',{name:'Autoriser la reprise (controller)'}).click();await waitText(pb.page,'#recoveries','autorisée');
+ await replacementPhone.page.locator('#refresh').click();await waitText(replacementPhone.page,'#recoveries','autorisée');await waitVisible(replacementPhone.page,'#participate');
+ for(const [p,n] of [[pa,2],[pb,1],[replacementPhone,1]]){
   await p.page.locator('#refresh').click();await waitText(p.page,'#state','Tirage en attente');await waitVisible(p.page,'#participate');
   assert.equal(await p.page.locator('#own-entries li').count(),n);
   await p.page.locator('#participate').click();await waitText(p.page,'#message','Votre participation est enregistrée');
   await p.page.locator('#participate').waitFor({state:'hidden'});
-  const secure=await p.page.evaluate(async({actor,cycle})=>{const d=await new Promise((resolve,reject)=>{const r=indexedDB.open('cotiz-draw-device-v1',1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});const key=await new Promise(resolve=>{const r=d.transaction('records').objectStore('records').get(actor+':'+cycle+':key');r.onsuccess=()=>resolve(r.result)});d.close();return key.privateKey.extractable===false&&key.privateKey.type==='private'}, {actor:p.user.actor,cycle:live});assert.equal(secure,true);
+  const secure=await p.page.evaluate(async({actor,cycle,recovery})=>{const d=await new Promise((resolve,reject)=>{const r=indexedDB.open('cotiz-draw-device-v1',1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});const key=await new Promise(resolve=>{const r=d.transaction('records').objectStore('records').get(actor+':'+cycle+':key'+(recovery?':recovery':''));r.onsuccess=()=>resolve(r.result)});d.close();return key.privateKey.extractable===false&&key.privateKey.type==='private'}, {actor:p.user.actor,cycle:live,recovery:p===replacementPhone});assert.equal(secure,true);
  }
  assert.equal((await q("select count(*)::int n from public.cz_draw_events where cycle_id=$1 and event_key like 'participation:%'",[live]))[0].n,3);
  assert.equal((await draw.run(pc.token,'status',group,live)).acknowledgements.length,3);
- assert.equal(await pc.page.locator('#finalize').isVisible(),false);
+ await pc.page.locator('#refresh').click();await waitText(pc.page,'#recoveries','autorisée');assert.equal(await pc.page.locator('#participate').isVisible(),false);
+ assert.equal(await replacementPhone.page.locator('#finalize').isVisible(),false);
+ console.log('COTIZ_DRAW_MOBILE_NEW_PHONE_DUAL_APPROVAL_PARTICIPATION_PASS');
  const freezeDownload=pc.page.waitForEvent('download');await pc.page.locator('#save-freeze').click();const freezeFile=await freezeDownload;assert.match(freezeFile.suggestedFilename(),/^cotiz_draw_gel_/);const freezePath=await freezeFile.path();await pc.page.locator('#restore-freeze').setInputFiles(freezePath);await waitText(pc.page,'#message','Preuve comparée');
  await pc.page.locator('#restore-freeze').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{}')});await waitText(pc.page,'#message','Version de preuve inconnue');
  // Historical fixture uses the actual phone-generated keys. Only the test harness
