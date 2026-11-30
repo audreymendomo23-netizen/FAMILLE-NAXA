@@ -3,6 +3,7 @@ on:
   push:
     branches: [work/loyable-capitalisation-20261129]
     paths:
+      - 'docs/loyable/qualification/b7/campaign.json'
       - 'docs/loyable/qualification/bulk-n0-n2.md'
       - 'docs/loyable/qualification/n3/**'
       - '.github/workflows/loyable-n3.yml'
