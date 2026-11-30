@@ -35,3 +35,16 @@ done
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_source -f "$base/capacity-and-suspended-history.sql"
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_source -f "$base/mandate-integrity.sql"
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_source -f docs/cotiz/b2/qualification-draw-meeting/meeting.sql
+
+psql -X -v ON_ERROR_STOP=1 -d postgres -c 'create database cotiz_draw_restored'
+pg_dump -Fc --no-owner -d cotiz_backup_source -f "$tmp/draw.dump"
+pg_restore --exit-on-error --no-owner -d cotiz_draw_restored "$tmp/draw.dump"
+for d in cotiz_backup_source cotiz_draw_restored; do
+ psql -XAt -v ON_ERROR_STOP=1 -d "$d" <<'SQL' > "$tmp/$d.draw"
+select id::text||':'||md5(draw_record::text||draw_history::text) from public.cz_b2_cycles where mode='random' order by id;
+select cycle_id::text||':'||md5(string_agg(to_jsonb(t)::text,',' order by position)) from public.cz_b2_turns t group by cycle_id order by cycle_id;
+SQL
+done
+cmp "$tmp/cotiz_backup_source.draw" "$tmp/cotiz_draw_restored.draw"
+test "$(wc -l < "$tmp/cotiz_draw_restored.draw")" = 5
+echo COTIZ_DRAW_INTERNAL_RESTORE_HISTORY_AND_TURNS_PASS
