@@ -54,6 +54,10 @@ begin
    if r->>'restored' is distinct from '4' or not exists(select 1 from public.ly_property_charge where id=eid and amount=2500) or not exists(select 1 from public.ly_property_month_target where id=target_id and rent_target=45000) or not exists(select 1 from public.ly_property_unit_profile where id=profile_id and room_count=1) or not exists(select 1 from public.ly_property_principal where id=principal_id) then raise exception 'business recovery %',r;end if;
    if public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true}')->>'restored' is distinct from '0' then raise exception 'business replay';end if;
    if public.ly_n6_owner_tools(a,o,d,'n6_backup_compare',p)->>'same' is distinct from 'true' then raise exception 'business digest restored';end if;
+   insert into public.ly_property_unit_photo(id,org_id,unit_id,uploaded_by,mime,byte_count,sha256) values(gen_random_uuid(),o,unit_id,a,'image/jpeg',4,repeat('a',64));
+   r:=public.ly_n6_backup_n4_documents(a,o,d);
+   if jsonb_array_length(r->'items')<>1 or r->'items'->0->>'storage_scope' is distinct from 'unit-photo-'||unit_id::text or public.ly_n6_backup_n4_documents(a,o,bd) is not null or jsonb_array_length(public.ly_n6_backup_n4_documents(b,other_org,bd)->'items')<>0 then raise exception 'N4 document scope %',r;end if;
+   raise notice 'LOYABLE_CAP35_N4_DOCUMENT_SCOPE_PASS';
    raise notice 'LOYABLE_CAP35_BUSINESS_RESTORE_PASS';
    insert into public.ly_n5_listing(id,org_id,unit_id,actor,title,description,city,neighborhood,property_type,rent,partner,state) values(listing_id,o,unit_id,a,'Test listing','Fixture description','Douala','Akwa','studio',65000,true,'draft');
    insert into public.ly_n5_listing_view(event_id,listing_id) values(tid,listing_id);

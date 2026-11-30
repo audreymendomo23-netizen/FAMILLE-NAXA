@@ -1179,3 +1179,26 @@ end $f$;
 revoke all on function public.ly_n6_backup_business_restore(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
 grant execute on function public.ly_n6_backup_business_restore(uuid,uuid,uuid,text,jsonb) to service_role;
 commit;
+
+-- CAP35 N4 private storage recovery: metadata must still authorize the document.
+begin;
+create function public.ly_n6_backup_n4_documents(p_actor uuid,p_org uuid,p_device uuid)
+returns jsonb language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare items jsonb;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_accounts where id=p_actor and org_id=p_org and role_code='owner') then return null;end if;
+ select coalesce(jsonb_agg(to_jsonb(m) order by m.kind,m.id),'[]'::jsonb) into items from (
+ select 'unit_photo'::text kind,p.id,p.org_id,p.uploaded_by,'unit-photo-'||p.unit_id::text as storage_scope,p.mime,p.byte_count,p.sha256 from public.ly_property_unit_photo p join public.ly_property_unit u on u.id=p.unit_id and u.org_id=p.org_id where p.org_id=p_org
+ union all
+ select 'expense_proof',p.id,p.org_id,p.uploaded_by,'expense-proof-'||p.expense_id::text,p.mime,p.byte_count,p.sha256 from public.ly_property_expense_proof p join public.ly_property_charge c on c.id=p.expense_id and c.org_id=p.org_id where p.org_id=p_org
+ union all
+ select 'declaration_proof',p.id,d.org_id,d.tenant_id,'proof-'||p.declaration_id::text,p.mime,p.byte_count,p.sha256 from public.ly_property_declaration_proof p join public.ly_property_declaration d on d.id=p.declaration_id where d.org_id=p_org
+ union all
+ select 'contract',p.id,p.org_id,p.uploaded_by,'contract-'||p.lease_id::text,p.mime,p.byte_count,p.sha256 from public.ly_property_contract p join public.ly_property_lease l on l.id=p.lease_id and l.org_id=p.org_id where p.org_id=p_org and not exists(select 1 from public.ly_property_contract_revocation r where r.contract_id=p.id)
+ ) m;
+ if jsonb_array_length(items)>200 then return null;end if;
+ return jsonb_build_object('organization',p_org,'items',items);
+end $f$;
+revoke all on function public.ly_n6_backup_n4_documents(uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function public.ly_n6_backup_n4_documents(uuid,uuid,uuid) to service_role;
+commit;
