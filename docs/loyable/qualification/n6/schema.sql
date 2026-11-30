@@ -284,7 +284,7 @@ begin
  k:=p->>'kind';obj:=(p->>'object_id')::uuid;
  if not public.ly_n6_attachment_access(p_actor,p_org,k,obj,p_op in ('n6_attachment_put','n6_attachment_withdraw')) then return null;end if;
  if p_op='n6_attachment_list' then
- select coalesce(jsonb_agg(jsonb_build_object('id',id,'mime',mime,'size',octet_length(bytes),'created_at',created_at) order by created_at,id),'[]'::jsonb) into result from public.ly_n6_media where kind=k and object_id=obj and not withdrawn;
+ select coalesce(jsonb_agg(jsonb_build_object('id',id,'mime',mime,'size',octet_length(bytes),'created_at',created_at,'published',case when k='listing_photo' then published else null end) order by created_at,id),'[]'::jsonb) into result from public.ly_n6_media where kind=k and object_id=obj and not withdrawn;
  return jsonb_build_object('rows',result);
  end if;
  eid:=(p->>'attachment_id')::uuid;
