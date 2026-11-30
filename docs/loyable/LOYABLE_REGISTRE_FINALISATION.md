@@ -81,3 +81,5 @@ CAP-24 construction métier : édition versionnée, visibilité commune, retrait
 CAP-24 nouvelle direction validée §42 : fiche minimale, budget loyer/caution, GPS ponctuel automatique + confirmation, coordonnées publiques selon consentement, ouverture carte, WhatsApp contact/partage, appel dialer, propositions privées Oui/Non et notification, sticker QR recherche distinct. CAP-26 moteur commun ; critères métier/UI/recettes à construire. da10e9a0 N5 et technique verts, Auth navigateur rouge à auditer. QR canonique à confirmer avant impression ; aucune publication.
 
 Décision porteur : Marketplace public autonome /marketplace, navigation recherche uniquement, sans espace bailleur ni publication ni connexion sur cette page ; gestion et propositions dans espace privé. §42.7 du cahier maître. Implémentation engagée, non qualifiée ni publiée.
+
+CAP-24 candidat §42 : Web public dédié /marketplace sans accès gestion, formulaire privé GPS/conditions et propositions, SQL et notifications ; Android/parité, traduction, tests et QR public restent ouverts. Aucun déploiement.

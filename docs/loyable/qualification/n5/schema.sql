@@ -62,6 +62,9 @@ create table public.ly_n5_listing(
  city text not null check(length(trim(city)) between 1 and 120),neighborhood text not null check(length(neighborhood)<=120),property_type text not null default '' check(length(property_type)<=80),
  rent bigint check(rent between 1 and 1000000000),partner boolean not null,state text not null check(state in ('draft','published','withdrawn','under_review')),
  external_landlord_ref text check(length(external_landlord_ref) between 3 and 120),duration_days integer check(duration_days between 1 and 365),expires_at timestamptz,created_at timestamptz not null default now(),
+ caution bigint check(caution between 0 and 1000000000),advance_months integer check(advance_months between 1 and 120),
+ gps_lat numeric(9,6) check(gps_lat between -90 and 90),gps_lon numeric(9,6) check(gps_lon between -180 and 180),gps_mode text check(gps_mode in ('exact','approx')),gps_accuracy numeric check(gps_accuracy>=0),gps_confirmed_at timestamptz,
+ public_phone text check(public_phone ~ '^\+[1-9][0-9]{7,14}$'),public_whatsapp text check(public_whatsapp ~ '^\+[1-9][0-9]{7,14}$'),
  revision integer not null default 1 check(revision>0),updated_at timestamptz not null default now(),withdrawal_reason text check(withdrawal_reason in ('voluntary','occupied')),
  foreign key(unit_id,org_id) references public.ly_property_unit(id,org_id),
  check((partner and unit_id is not null and rent is not null and duration_days is null) or (not partner and unit_id is null and duration_days is not null))
@@ -182,8 +185,10 @@ create function public.ly_n5_market_search(p jsonb) returns jsonb language sql s
  select case when not(p ? 'offset') then 0 when p->>'offset' ~ '^[0-9]{1,6}$' then (p->>'offset')::integer end as skip,
  case when not(p ? 'limit') then 100 when p->>'limit' ~ '^[0-9]{1,3}$' then case when (p->>'limit')::integer between 1 and 100 then (p->>'limit')::integer end end as take
  ), matched as (
- select l.id,l.title,l.description,l.city,l.neighborhood,l.property_type,l.rent,'available'::text as availability,dist.km as distance_km,l.created_at
- from public.ly_n5_listing l join public.ly_auth_orgs o on o.id=l.org_id and o.active left join public.ly_n5_locality loc on loc.city=l.city and loc.neighborhood=l.neighborhood cross join lateral (select public.ly_n5_approx_distance(p,loc.latitude,loc.longitude) as km) dist cross join params x
+ select l.id,l.title,l.description,l.city,l.neighborhood,l.property_type,l.rent,l.caution,l.advance_months,l.revision,l.partner,
+ case when l.gps_mode='exact' then l.gps_lat when l.gps_mode='approx' then round(l.gps_lat,2) end as latitude,
+ case when l.gps_mode='exact' then l.gps_lon when l.gps_mode='approx' then round(l.gps_lon,2) end as longitude,l.gps_mode,l.public_phone,l.public_whatsapp,'available'::text as availability,dist.km as distance_km,l.created_at
+ from public.ly_n5_listing l join public.ly_auth_orgs o on o.id=l.org_id and o.active left join public.ly_n5_locality loc on loc.city=l.city and loc.neighborhood=l.neighborhood cross join lateral (select public.ly_n5_approx_distance(p,coalesce(round(l.gps_lat,2),loc.latitude),coalesce(round(l.gps_lon,2),loc.longitude)) as km) dist cross join params x
  where jsonb_typeof(p)='object' and x.skip is not null and x.take is not null
  and public.ly_n5_listing_visible(l.id)
  and (not(p ? 'listing_id') or l.id::text=p->>'listing_id')
@@ -192,6 +197,7 @@ create function public.ly_n5_market_search(p jsonb) returns jsonb language sql s
  and (nullif(p->>'property_type','') is null or lower(l.property_type)=lower(p->>'property_type'))
  and (nullif(p->>'query','') is null or length(trim(p->>'query'))<=120 and (strpos(lower(l.title),lower(trim(p->>'query')))>0 or strpos(lower(l.description),lower(trim(p->>'query')))>0))
  and (nullif(p->>'min_rent','') is null or l.rent>=case when p->>'min_rent' ~ '^[0-9]{1,10}$' then (p->>'min_rent')::bigint else 1000000001 end)
+ and (nullif(p->>'max_caution','') is null or l.caution<=case when p->>'max_caution' ~ '^[0-9]{1,10}$' then (p->>'max_caution')::bigint else -1 end)
  and (nullif(p->>'max_rent','') is null or l.rent<=case when p->>'max_rent' ~ '^[0-9]{1,10}$' then (p->>'max_rent')::bigint else 0 end)
  and (nullif(p->>'radius_km','') is null or dist.km<=case when p->>'radius_km' ~ '^[0-9]{1,3}$' then (p->>'radius_km')::numeric else -1 end)
  ), windowed as (
@@ -225,7 +231,7 @@ begin
  if not found then return null;end if;
  if p_operation='n5_marketplace_search' and role in ('owner','manager','tenant','publisher','support') then return public.ly_n5_market_search(p);end if;
  if p_operation='n5_listing_list' and role='owner' then
- select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'title',l.title,'description',l.description,'city',l.city,'neighborhood',l.neighborhood,'property_type',l.property_type,'rent',l.rent,'unit_id',l.unit_id,'state',l.state,'revision',l.revision,'updated_at',l.updated_at,'withdrawal_reason',l.withdrawal_reason,'available',public.ly_n5_unit_available(l.unit_id,p_org),'visibility',case when public.ly_n5_listing_visible(l.id) then 'visible' else 'hidden' end) order by l.created_at desc,l.id),'[]'::jsonb) into rows from public.ly_n5_listing l where l.org_id=p_org and l.partner;return jsonb_build_object('rows',rows);
+ select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'title',l.title,'description',l.description,'city',l.city,'neighborhood',l.neighborhood,'property_type',l.property_type,'rent',l.rent,'unit_id',l.unit_id,'state',l.state,'revision',l.revision,'updated_at',l.updated_at,'withdrawal_reason',l.withdrawal_reason,'caution',l.caution,'advance_months',l.advance_months,'gps_lat',l.gps_lat,'gps_lon',l.gps_lon,'gps_mode',l.gps_mode,'gps_accuracy',l.gps_accuracy,'gps_confirmed_at',l.gps_confirmed_at,'public_phone',l.public_phone,'public_whatsapp',l.public_whatsapp,'available',public.ly_n5_unit_available(l.unit_id,p_org),'visibility',case when public.ly_n5_listing_visible(l.id) then 'visible' else 'hidden' end) order by l.created_at desc,l.id),'[]'::jsonb) into rows from public.ly_n5_listing l where l.org_id=p_org and l.partner;return jsonb_build_object('rows',rows);
  end if;
  if p_operation='n5_assisted_listing_list' and role in ('publisher','support') then
  select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'title',l.title,'city',l.city,'state',l.state,'expires_at',l.expires_at) order by l.created_at desc),'[]'::jsonb) into rows from public.ly_n5_listing l where l.org_id=p_org and not l.partner and (l.actor=p_actor or role='support' and exists(select 1 from public.ly_auth_operators o where o.account_id=p_actor and o.active));return jsonb_build_object('rows',rows);
@@ -290,6 +296,12 @@ begin
  if p_operation='n5_listing_create' and role='owner' then
  if not exists(select 1 from public.ly_property_unit u join public.ly_auth_sites st on st.id=u.site_id and st.org_id=u.org_id and st.active where u.id=(p->>'unit_id')::uuid and u.org_id=p_org) then return null;end if;
  insert into public.ly_n5_listing(id,org_id,unit_id,actor,title,description,city,neighborhood,property_type,rent,partner,state) values(eid,p_org,(p->>'unit_id')::uuid,p_actor,trim(p->>'title'),trim(p->>'description'),trim(p->>'city'),coalesce(trim(p->>'neighborhood'),''),coalesce(trim(p->>'property_type'),''),(p->>'rent')::bigint,true,'draft');nxt:='draft';
+ elsif p_operation='n5_listing_configure' and role='owner' then
+ select * into r from public.ly_n5_listing where id=rid and org_id=p_org and partner for update;if not found then return null;end if;
+ if coalesce(p->>'expected_revision','') !~ '^[0-9]{1,9}$' or (p->>'expected_revision')::integer<>r.revision or p->'location_confirmed' is distinct from 'true'::jsonb or p->>'gps_mode' is null or p->>'gps_mode' not in ('exact','approx') or p->>'gps_lat' is null or p->>'gps_lon' is null or p->>'caution' is null or p->>'advance_months' is null then return null;end if;
+ if nullif(p->>'phone','') is not null and p->'phone_consent' is distinct from 'true'::jsonb or nullif(p->>'whatsapp','') is not null and p->'whatsapp_consent' is distinct from 'true'::jsonb then return null;end if;
+ update public.ly_n5_listing set caution=(p->>'caution')::bigint,advance_months=(p->>'advance_months')::integer,gps_lat=(p->>'gps_lat')::numeric,gps_lon=(p->>'gps_lon')::numeric,gps_mode=p->>'gps_mode',gps_accuracy=(p->>'gps_accuracy')::numeric,gps_confirmed_at=now(),public_phone=nullif(p->>'phone',''),public_whatsapp=nullif(p->>'whatsapp',''),revision=revision+1,updated_at=clock_timestamp() where id=rid;
+ nxt:=r.state;
  elsif p_operation='n5_listing_edit' and role='owner' then
  select * into r from public.ly_n5_listing where id=rid and org_id=p_org and partner for update;if not found then return null;end if;
  if coalesce(p->>'expected_revision','') !~ '^[0-9]{1,9}$' or (p->>'expected_revision')::integer<>r.revision or not (p ?| array['title','description','city','neighborhood','property_type','rent']) or p ?| array['unit_id','org_id','actor','partner','state','expires_at','duration_days','external_landlord_ref'] then return null;end if;
@@ -363,7 +375,7 @@ begin
  update public.ly_n5_camera_link set state='revoked' where id=rid and org_id=p_org and state<>'revoked';if not found then return null;end if;update public.ly_n5_camera_grant set active=false where link_id=rid;nxt:='revoked';
  else return null;end if;
  result:=jsonb_build_object('id',coalesce(rid,eid),'state',nxt);
- if p_operation in ('n5_listing_create','n5_listing_edit','n5_listing_publish','n5_listing_withdraw') then result:=result||jsonb_build_object('revision',(select revision from public.ly_n5_listing where id=coalesce(rid,eid)));end if;
+ if p_operation in ('n5_listing_create','n5_listing_edit','n5_listing_configure','n5_listing_publish','n5_listing_withdraw') then result:=result||jsonb_build_object('revision',(select revision from public.ly_n5_listing where id=coalesce(rid,eid)));end if;
  insert into public.ly_n5_app_event values(eid,p_org,p_actor,p_operation,p,result,now());return result;
 exception when invalid_text_representation or numeric_value_out_of_range or check_violation or not_null_violation or foreign_key_violation or unique_violation then return null;
 end $fn$;

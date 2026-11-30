@@ -170,6 +170,10 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     if(!await rpc("ly_n6_gateway_report",{p_gateway:body.gateway_id,p_secret:bearer,p:body.input}))deny();
     return reply(200,{ok:true});
    }
+   if(action==="n6_market_proposal"){
+    if(!body.input||!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:market-proposal:"+installation)}))return reply(429,{message:"Réessayez plus tard."});
+    const result=await rpc("ly_n6_market_submit",{p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
+   }
    if(action==="n5_marketplace_detail"){
     if(!uuid.test(body.input?.listing_id??"")||!uuid.test(body.input?.event_id??""))deny();
     const result=await rpc("ly_n5_market_detail",{p_listing:body.input.listing_id,p_event:body.input.event_id});
@@ -199,6 +203,9 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      if(["n6_tenant_archive","n6_publication_export"].includes(body.operation)){
       const offset=body.input.offset??0;if(!Number.isSafeInteger(offset)||offset<0||offset>10000)deny();
       const result=await rpc(body.operation==="n6_tenant_archive"?"ly_n6_tenant_archive":"ly_n6_publication_export",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_offset:offset});if(!result)deny();return reply(200,{ok:true,data:result});
+     }
+     if(["n6_market_proposals","n6_market_decide"].includes(body.operation)){
+      const result=await rpc("ly_n6_market_owner",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
      }
      if(["n6_maintenance_quote_list","n6_maintenance_quote_decide","n6_maintenance_quality"].includes(body.operation)){
       const result=await rpc("ly_n6_maintenance_review",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});

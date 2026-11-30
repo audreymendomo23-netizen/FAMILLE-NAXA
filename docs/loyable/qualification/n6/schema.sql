@@ -866,3 +866,62 @@ end $f$;
 revoke all on function public.ly_n6_maintenance_review(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
 grant execute on function public.ly_n6_maintenance_review(uuid,uuid,uuid,text,jsonb) to service_role;
 commit;
+
+-- CAP-24 proposal, private to the owning organization. The public endpoint returns only a receipt.
+begin;
+create table public.ly_n6_market_proposal(
+ id uuid primary key,listing_id uuid not null references public.ly_n5_listing(id),org_id uuid not null references public.ly_auth_orgs(id),
+ listing_revision integer not null,listing_title text not null,city text not null,neighborhood text not null,initial_rent bigint not null,caution bigint not null,initial_advance integer not null,
+ full_name text not null check(length(trim(full_name)) between 2 and 120),age integer not null check(age between 18 and 120),profession text not null check(length(trim(profession)) between 1 and 120),occupants integer not null check(occupants between 1 and 100),rent bigint not null check(rent between 1 and 1000000000),advance_months integer not null check(advance_months between 1 and 120),
+ whatsapp text not null check(whatsapp ~ '^\+[1-9][0-9]{7,14}$'),wait_hours integer not null check(wait_hours in (24,48,72)),created_at timestamptz not null default now(),expires_at timestamptz not null,
+ state text not null default 'pending' check(state in ('pending','interested','declined','expired','unavailable')),decision_at timestamptz,decision_actor uuid references public.ly_auth_accounts(id)
+);
+create index ly_n6_market_proposal_org on public.ly_n6_market_proposal(org_id,created_at desc,id);
+alter table public.ly_n6_market_proposal enable row level security;
+alter table public.ly_n6_market_proposal force row level security;
+revoke all on public.ly_n6_market_proposal from public,anon,authenticated;
+grant select,insert,update on public.ly_n6_market_proposal to service_role;
+create function public.ly_n6_market_submit(p jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare l public.ly_n5_listing; v public.ly_n6_market_proposal; eid uuid; hours integer; phone text; st uuid;
+begin
+ if jsonb_typeof(p) is distinct from 'object' or p->'consent' is distinct from 'true'::jsonb then return null;end if;
+ eid:=(p->>'event_id')::uuid;hours:=(p->>'wait_hours')::integer;phone:=p->>'whatsapp';
+ if eid is null or hours is null or hours not in (24,48,72) or phone is null or phone !~ '^\+[1-9][0-9]{7,14}$' then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended('ly-proposal:'||eid::text,0));
+ select * into l from public.ly_n5_listing where id=(p->>'listing_id')::uuid and partner for update;
+ if not found or not public.ly_n5_listing_visible(l.id) or l.caution is null or l.advance_months is null or l.revision is distinct from (p->>'listing_revision')::integer then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended('ly-proposal-phone:'||l.id::text||phone,0));
+ select * into v from public.ly_n6_market_proposal where id=eid;
+ if found then
+  if v.listing_id<>l.id or v.listing_revision<>l.revision or v.full_name is distinct from trim(p->>'full_name') or v.age is distinct from (p->>'age')::integer or v.profession is distinct from trim(p->>'profession') or v.occupants is distinct from (p->>'occupants')::integer or v.rent is distinct from (p->>'rent')::bigint or v.advance_months is distinct from (p->>'advance_months')::integer or v.whatsapp<>phone or v.wait_hours<>hours then return null;end if;
+  return jsonb_build_object('id',eid,'received',true,'expires_at',v.expires_at);
+ end if;
+ if exists(select 1 from public.ly_n6_market_proposal where listing_id=l.id and whatsapp=phone and state='pending' and expires_at>now()) then return null;end if;
+ if (select count(*) from public.ly_n6_market_proposal where listing_id=l.id and created_at>now()-interval '1 hour')>=100 then return null;end if;
+ insert into public.ly_n6_market_proposal(id,listing_id,org_id,listing_revision,listing_title,city,neighborhood,initial_rent,caution,initial_advance,full_name,age,profession,occupants,rent,advance_months,whatsapp,wait_hours,expires_at) values(eid,l.id,l.org_id,l.revision,l.title,l.city,l.neighborhood,l.rent,l.caution,l.advance_months,trim(p->>'full_name'),(p->>'age')::integer,trim(p->>'profession'),(p->>'occupants')::integer,(p->>'rent')::bigint,(p->>'advance_months')::integer,phone,hours,now()+make_interval(hours=>hours)) returning * into v;
+ select site_id into st from public.ly_property_unit where id=l.unit_id and org_id=l.org_id;
+ perform public.ly_n6_emit(eid,l.org_id,'market.proposal',eid,st,null,null,null,array['owner']);
+ return jsonb_build_object('id',eid,'received',true,'expires_at',v.expires_at);
+exception when data_exception or check_violation or not_null_violation or unique_violation or foreign_key_violation then return null;
+end $f$;
+create function public.ly_n6_market_owner(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare v public.ly_n6_market_proposal; l public.ly_n5_listing; r jsonb; decision text;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_accounts where id=p_actor and org_id=p_org and role_code='owner') then return null;end if;
+ if p_op='n6_market_proposals' then
+  update public.ly_n6_market_proposal x set state=case when x.expires_at<=now() then 'expired' else 'unavailable' end where x.org_id=p_org and x.state='pending' and (x.expires_at<=now() or not public.ly_n5_listing_visible(x.listing_id));
+  select jsonb_build_object('rows',coalesce(jsonb_agg(to_jsonb(z)),'[]'::jsonb)) into r from (select id,listing_id,listing_title,city,neighborhood,initial_rent,caution,initial_advance,full_name,age,profession,occupants,rent,advance_months,whatsapp,expires_at,state from public.ly_n6_market_proposal where org_id=p_org order by created_at desc,id limit 100)z;return r;
+ end if;
+ if p_op<>'n6_market_decide' or p->'confirmed' is distinct from 'true'::jsonb then return null;end if;
+ decision:=p->>'decision';if decision is null or decision not in ('interested','declined') then return null;end if;
+ select * into v from public.ly_n6_market_proposal where id=(p->>'id')::uuid and org_id=p_org for update;if not found then return null;end if;
+ select * into l from public.ly_n5_listing where id=v.listing_id and org_id=p_org for update;if not found then return null;end if;
+ if v.state=decision and v.decision_actor=p_actor then return jsonb_build_object('id',v.id,'state',v.state);end if;
+ if v.state<>'pending' or v.expires_at<=now() or not public.ly_n5_listing_visible(l.id) then return null;end if;
+ update public.ly_n6_market_proposal set state=decision,decision_at=now(),decision_actor=p_actor where id=v.id;
+ return jsonb_build_object('id',v.id,'state',decision);
+exception when data_exception or check_violation then return null;
+end $f$;
+revoke all on function public.ly_n6_market_submit(jsonb),public.ly_n6_market_owner(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.ly_n6_market_submit(jsonb),public.ly_n6_market_owner(uuid,uuid,uuid,text,jsonb) to service_role;
+commit;

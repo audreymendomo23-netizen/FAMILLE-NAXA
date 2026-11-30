@@ -412,6 +412,7 @@ export const EVENTS = Object.freeze([
       }
     ]
   },
+  {"event":"market.proposal","source":"ly_n6_market_proposal","category":"operation","recipients":[{"role":"owner","scope":"org"}]},
   {
     "event": "listing.changed",
     "source": "n5_listing_publish/withdraw or expiry",
