@@ -1725,3 +1725,43 @@ Révision corrective `af5034384ed7e110bd89449756499ed745119e0e`, 11 workflows d�
 Jobs N5 : postgres (141629926898) : success ; B5 CAP-26 — application functions (141629927138) : success ; B5 CAP-25 — application functions (141629927150) : success ; B5 CAP-24 — application functions (141629927162) : success ; B5 CAP-27 — application functions (141629927200) : success ; B5 CAP-29 — application functions (141629927221) : success ; B5 CAP-30 — application functions (141629927241) : success ; B5 CAP-28 — application functions (141629927253) : success.
 
 Prochaine reprise : vérifier les marqueurs de la matrice à sept rôles et du parcours positif, traiter les échecs terminaux, compléter les mutations UI/Compose non couvertes, les variantes manager/plafonds, publication assistée payée, GPS/distance, pièces jointes, passerelles NAXA SERVICES/SECURITY et validation FF/physique/hébergée. Gate B5 reste ouvert, aucun déploiement, aucun autre produit modifié.
+
+
+## Fermeture métier B5 — tranche résiduelle, 30 novembre 2026
+
+Référence précédente af503438 : 11/11 workflows SUCCESS, SQL B5 8/8, HTTP 1870/1870 et 38/38 contrôles complémentaires, Chromium vert et six parcours natifs connectés sans test ignoré ([run natif 46352804701](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352804701)). Le vert CI ne constituait pas un vert métier exhaustif.
+
+Travaux enregistrés sur la seule branche LOYABLE : `4e9e829f` historique privé par conversation (100 derniers messages), droit vidéo indépendant et révocable, nouveaux formulaires et mutations Chromium annonces/publication assistée/caméra ; `e08cd43b` proximité par centroïdes de quartiers, rayon, distance arrondie, point de recherche non conservé, position facultative Web et saisie Android ; `55ebe75e` registre privé des déclarations externes, contrôle humain support MFA, publication pour deux mois calendaires ; `37a00abfc` correction du schéma et allocation bornée des règlements (nombre de publications validées manuellement, référence du bailleur externe liée à la publication). Pas de collecte bancaire, pas de calcul automatique du quota ou du renouvellement : §6.2 conserve la décision ouverte cumulatif/simultané et règle de renouvellement. La procédure manuelle est une étape de contrôle, non une nouvelle tarification.
+
+Audit par contradiction : campagne e08cd43b run 46354668340, 8 jobs N5 bloqués sur création SQL, erreur `mismatched parentheses` à la fin de la projection. Inspection du fichier : substitution JavaScript interprétant les séquences dollar-apostrophe des regex a injecté des suffixes, 11 définitions de ly_n5_application au lieu d'une. La révision 55ebe75e héritait de cette anomalie. Reconstruction à partir du schéma sain 4e9e829f, remplacement par fonction de substitution littérale, contrôle du nombre de définitions (1) et de la taille (41361 caractères). Nouvelle campagne SQL [46355003052](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46355003052) : 8/8 SUCCESS, y compris CAP-25/26/29/30. Aucun assouplissement des assertions. La matrice HTTP étendue est planifiée, pas encore démontrée : 39 opérations, 7 rôles, 2148 cas matriciels prévus, en plus des parcours positifs et mutations UI.
+
+Audit hébergé en lecture seule du projet FAMILLE-NAXA : tables sec_devices, sec_sites, sec_organizations, sec_memberships, sec_site_memberships et politiques SELECT authenticated effectivement présentes. Le contrat donneur apps/web/naxa-security/src/security-api.ts expose REST filtré par site et session dédiée ; sec_devices contient id, organization_id, site_id, label, kind, observed_at, pas de jeton de flux. Aucun point d'entrée Edge LOYABLE ni table ly_ identifiés ; pas de contrat de missions Réparation/Menuiserie LOYABLE identifié dans les ressources inspectées. Ni comptes clients, ni clés secrètes, ni données caméra, ni diffusion de missions, ni déploiement/mutation hébergée. Pas d'accusé distant fabriqué. Le rapprochement identité/organisation/site SECURITY, la session émise par SECURITY, la livraison/accusé NAXA SERVICES, le direct/replay et matériel restent bloquants pour le vert intégral.
+
+### État de fermeture métier par CAP
+
+| CAP | Tranche disponible | Reste ouvert |
+|---|---|---|
+| 23 | Dossiers/QR et contrôle relation | Historique documentaire après fin de relation selon droits validés, mutations UI/Compose et preuve bout en bout |
+| 24 | Recherche et visibilité abonnement, mutations Chromium ajoutées | Photos publiées explicitement et sécurisées, pagination et accès direct, non-régression cache, mutations Compose |
+| 25 | Registre règlement déclaré, activation humaine bornée, deux mois | Quota cumulatif/simultané et grille renouvellement à valider, export, preuve de paiement/justificatifs, parcours support MFA UI/Compose |
+| 26 | Proximité par centroïdes et GPS Web facultatif | Référentiel de localités fiable à peupler, GPS Android facultatif, tests permission/refus et précision |
+| 27 | Maintenance locale, triage/affectation/devis/reprise/clôture | Preuves et pièces, dépenses/imputation, plafonds et parcours mutations UI/Compose |
+| 28 | Brouillons et états locaux en attente | Contrat et passerelle donneur réelle, sélection/acceptation/refus distante et accusés vérifiés |
+| 29 | Historique et révocation, statuts locaux | Pièces jointes privées, pagination, livraison/lecture distante, mutations UI/Compose |
+| 30 | Association locale, accès vidéo séparé | Authentification SECURITY, correspondance org/site/caméra distante, jetons temporaires, flux/replay/alertes, matériel |
+
+Révision corrective 37a00abfc078bd7a0280a81a081baa354a604ff5 : 7 workflows automatiquement déclenchés par les changements ciblés, 2 SUCCESS, 5 en cours, 0 en attente, 0 terminés non réussis au relevé. Ne pas présenter cette campagne comme 11/11 : les workflows B2/B3/B4/sticker n'ont pas été relancés sur cette révision ciblée. Dernier ensemble commun vert af503438.
+
+| Workflow | Run | État au relevé |
+|---|---|---|
+| LOYABLE N1 — Android device qualification | [46355002956](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46355002956) | in_progress |
+| LOYABLE N0 — isolated qualification | [46355002952](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46355002952) | success |
+| LOYABLE N1 — real native operator and tenant journeys | [46355002995](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46355002995) | in_progress |
+| LOYABLE N1 — isolated foundation | [46355003090](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46355003090) | in_progress |
+| LOYABLE N1 — local Supabase Auth | [46355002967](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46355002967) | in_progress |
+| LOYABLE — Firebase Android configured build | [46355002965](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46355002965) | in_progress |
+| LOYABLE N5 — tenant and maintenance foundation | [46355003052](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46355003052) | success |
+
+Jobs B5 : postgres (141636950047) success ; B5 CAP-27 — application functions (141636950177) success ; B5 CAP-24 — application functions (141636950338) success ; B5 CAP-26 — application functions (141636950362) success ; B5 CAP-29 — application functions (141636950429) success ; B5 CAP-30 — application functions (141636950430) success ; B5 CAP-25 — application functions (141636950444) success ; B5 CAP-28 — application functions (141636950458) success.
+
+Gate B5 ouvert. Les agents poursuivent uniquement leurs périmètres autorisés, avec priorité aux interfaces encore non couvertes et aux contrats donneurs ; pas de vert externe sans preuve, pas de frais ni publication non autorisés. FR/EN partiels et FF à valider ; ne pas assimiler la saisie manuelle à un GPS Android intégré.
