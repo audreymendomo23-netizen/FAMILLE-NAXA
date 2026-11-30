@@ -30,3 +30,32 @@ jobs:
         run: |
           set -euo pipefail
           { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql docs/loyable/qualification/n5/test.sql docs/loyable/qualification/n4/all-acl.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n5 -v ON_ERROR_STOP=1
+
+  application:
+    name: B5 CAP-${{ matrix.cap }} — application functions
+    strategy:
+      fail-fast: false
+      matrix:
+        cap: ['24','25','26','27','28','29','30']
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_n5
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_n5"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Execute isolated application functions and role boundaries
+        env:
+          CAP: ${{ matrix.cap }}
+        run: |
+          set -euo pipefail
+          { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql; printf "select set_config('loyable.test_cap','%s',false);\n" "$CAP"; cat docs/loyable/qualification/n5/application-test.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n5 -v ON_ERROR_STOP=1

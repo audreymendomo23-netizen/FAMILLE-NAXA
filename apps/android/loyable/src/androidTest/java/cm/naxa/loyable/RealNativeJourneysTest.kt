@@ -58,6 +58,20 @@ class RealNativeJourneysTest{
   return String.format(java.util.Locale.ROOT,"%06d",(ByteBuffer.wrap(digest,offset,4).int and Int.MAX_VALUE)%1000000)
  }
 
+
+ @Test fun b5OwnerPagesRealJourneys(){
+  val f=fixture();val a=f.getJSONObject("architecture");val api=api(f);val v=a.getJSONObject("owner")
+  val owner=api.login(v.getString("login"),v.getString("password"),false)
+  val ops=listOf("n5_marketplace_search","n5_listing_list","n5_provider_search","n5_maintenance_inbox","n5_mission_list","n5_conversation_list","n5_camera_list")
+  ops.forEach{op->assertNotNull(api.b5Page(owner,op,JSONObject()).getJSONArray("rows"))}
+  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){B5Pages(api,owner,"fr")}}}
+  visible("Services immobiliers")
+  for(label in listOf("Marketplace immobilière","Mes annonces immobilières","Recherche de prestataires","Centre de maintenance","Missions prestataires","Messagerie de mission","Vidéosurveillance NAXA SECURITY")){
+   click(label);visible("Rechercher / actualiser");click("Rechercher / actualiser")
+   rule.waitUntil(20000){rule.onAllNodesWithText("Rechercher / actualiser").fetchSemanticsNodes().isNotEmpty()&&rule.onAllNodesWithText("Aucun résultat").fetchSemanticsNodes().isNotEmpty()}
+   rule.onNodeWithText("Service indisponible ou accès refusé. Aucune opération n’est confirmée.").assertDoesNotExist()
+  }
+ }
  @Test fun architectureManagerAssociateRealJourneys(){
   val f=fixture();val a=f.getJSONObject("architecture");val api=api(f)
   fun login(k:String):NativeSession{val v=a.getJSONObject(k);return api.login(v.getString("login"),v.getString("password"),false)}

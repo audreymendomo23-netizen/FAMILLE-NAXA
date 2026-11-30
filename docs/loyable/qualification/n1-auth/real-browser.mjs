@@ -36,7 +36,32 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
     await panel.getByLabel("Titre du signalement").fill("Panne fixture navigateur");await panel.getByLabel("Détails du signalement").fill("Diagnostic synthétique navigateur");
     await panel.getByRole("button",{name:"Envoyer le signalement"}).click();await panel.getByText("Panne fixture navigateur",{exact:true}).waitFor();
    }finally{await ctx.close()}
+
    console.log("LOYABLE_N5_TENANT_CHROMIUM_PASS");
+   const pubCtx=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block"});try{
+    const pg=await pubCtx.newPage();await pg.goto("https://127.0.0.1:4443/");
+    const publicPage=pg.locator(".b5-page");await publicPage.getByLabel("Ville",{exact:true}).fill("Douala");await publicPage.getByRole("button",{name:"Rechercher / actualiser"}).click();await publicPage.getByText("N5 public fixture",{exact:false}).waitFor();
+   }finally{await pubCtx.close()}
+   for(const [login,labels] of [[n5Fixture.ownerLogin,["Marketplace immobilière","Mes annonces immobilières","Recherche de prestataires","Centre de maintenance","Missions prestataires","Messagerie de mission","Vidéosurveillance NAXA SECURITY"]],[n5Fixture.publisherLogin,["Marketplace immobilière","Publications assistées"]]]){
+    const cx=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block",viewport:{width:390,height:844}});try{
+     const pg=await cx.newPage();await pg.goto("https://127.0.0.1:4443/");
+     await pg.getByLabel("Identifiant LOYABLE").fill(login);await pg.getByLabel("Mot de passe",{exact:true}).fill(n5Fixture.password);await pg.getByRole("button",{name:"Se connecter",exact:true}).click();
+     const hub=pg.getByRole("region",{name:"Services immobiliers",exact:true});await hub.waitFor();
+     for(const label of labels){
+      await hub.getByRole("button",{name:label,exact:true}).click();
+      const page=hub.locator(".b5-page");await page.getByRole("heading",{name:label,exact:true}).waitFor();
+      const response=pg.waitForResponse(r=>r.url().endsWith("/session/property_workspace")&&r.request().method()==="POST");
+      await page.getByRole("button",{name:"Rechercher / actualiser"}).click();assert.equal((await response).status(),200,label);
+      await page.getByRole("button",{name:"Rechercher / actualiser"}).waitFor({state:"visible"});
+      if(label==="Mes annonces immobilières")await page.getByText("N5 public fixture",{exact:false}).waitFor();
+      if(label==="Publications assistées")await page.getByText("N5 assisted fixture",{exact:false}).waitFor();
+      if(label==="Centre de maintenance")await page.getByText("Fixture API",{exact:false}).waitFor();
+      assert.equal(await page.getByText("Service indisponible ou accès refusé.",{exact:false}).count(),0,label);
+     }
+    }finally{await cx.close()}
+   }
+   console.log("LOYABLE_N5_ALL_PAGES_CHROMIUM_PASS: public, tenant, owner and publisher actual navigation and server reads");
+
   }
   if(arcFixture){
    for(const [role,expected] of [["manager","Espace responsable"],["associate","Espace associé — lecture seule"]]){
