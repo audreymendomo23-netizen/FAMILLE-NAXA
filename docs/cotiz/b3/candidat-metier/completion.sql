@@ -102,7 +102,7 @@ begin
  and (x.dimension<>'commitment' or exists(select 1 from public.cz_b2_obligations o where o.id=x.source_id and (select coalesce(sum(d.amount_xaf),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and d.verified_at is not null)>=o.amount_xaf))
  and (x.dimension<>'discipline' or exists(select 1 from records rr where rr.id=x.source_id and rr.state='closed'))
  ), by_dim as (select dimension,count(*) n,sum(case when positive then 1 else 0 end) good,max(w) w from eligible group by dimension)
- select coalesce(sum(n),0),case when coalesce(sum(w),0)>0 then round(1000*sum(w*good/n)/sum(w),2) else null end,coalesce(jsonb_object_agg(dimension,jsonb_build_object('facts',n,'positive',good,'weight',w)),'{}') into n,v,components from by_dim;
+ select coalesce(sum(bd.n),0),case when coalesce(sum(bd.w),0)>0 then round(1000*sum(bd.w*bd.good/bd.n)/sum(bd.w),2) else null end,coalesce(jsonb_object_agg(bd.dimension,jsonb_build_object('facts',bd.n,'positive',bd.good,'weight',bd.w)),'{}') into n,v,components from by_dim bd;
  return jsonb_build_object('state',case when n<f.minimum_facts or v is null then 'insufficient' else 'calculated' end,'score',case when n>=f.minimum_facts then v else null end,'formula_version',f.version,'components',components,'window_days',f.window_days,'notice','Documentary indicator, no financial guarantee');
 end $$;
 create function public.cz_b3_complete(p_actor uuid,p_session uuid,p_action text,p_payload jsonb,p_request uuid) returns jsonb
@@ -120,7 +120,7 @@ begin
  if p_action='trust_resolve' then
  select s.owner into u from trust_shares s where s.group_id=g and s.id=(p_payload->>'id')::uuid and s.recipient=p_actor and s.expires_at>now() and s.revoked_at is null;
  if not found then raise exception 'forbidden';end if;
- return (select coalesce(jsonb_object_agg(q.key,q.value),'{}') from jsonb_each(facts(g,u)||score(g,u,false)) q where q.key=any((select attributes from trust_shares where id=(p_payload->>'id')::uuid)));
+ return (select coalesce(jsonb_object_agg(q.key,q.value),'{}') from jsonb_each(facts(g,u)||score(g,u,false)) q where q.key in (select unnest(s.attributes) from trust_shares s where s.id=(p_payload->>'id')::uuid and s.group_id=g and s.recipient=p_actor and s.revoked_at is null and s.expires_at>now()));
  end if;
  if p_action='case_read' then
  rid:=(p_payload->>'record_id')::uuid;select * into r from records where id=rid and group_id=g;
