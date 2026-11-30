@@ -27,5 +27,5 @@
     "CAP01–40 full evidence matrix and uncovered combinations",
     "real external and physical device evidence, B8 excluded"
   ],
-  "replay_reason": "Resolve SDK manager on hosted runner and verify server-confirmed asynchronous Arabic archive filter; same-SHA full replay"
+  "replay_reason": "Isolate tenant membership ending by server UUID and distinct Compose actions, prove cancellation and confirmed transition, replay all same-SHA dependencies"
 }

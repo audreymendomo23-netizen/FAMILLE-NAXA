@@ -268,8 +268,18 @@ class RealNativeJourneysTest{
   rule.runOnIdle{current.value=ready};click("Accepter");visible("Native owner fixture — Native fixture site — Actif")
   rule.waitUntil(20000){rule.onAllNodesWithTag("private-draft-text").fetchSemanticsNodes().any{!it.config.contains(SemanticsProperties.Disabled)}}
   fill("private-draft-text","Brouillon natif de qualification");click("Enregistrer sur cet appareil");visible("Enregistré sur cet appareil — non transmis")
-  rule.runOnIdle{current.value=initial};click("Afficher les rattachements");click("Terminer le rattachement");visible("Confirmer la fin du rattachement ?");rule.onAllNodesWithText("Terminer le rattachement").onLast().performScrollTo().performClick()
-  rule.waitUntil(15000){rule.onAllNodesWithText("Confirmer la fin du rattachement ?").fetchSemanticsNodes().isEmpty()}
+  fun ownerMembership():JSONObject{val rows=api.tenantAction(initial,"tenant_list").getJSONArray("memberships");val matches=(0 until rows.length()).map{rows.getJSONObject(it)}.filter{it.getString("login_id")==id};assertEquals("Exactly one membership for fixture tenant",1,matches.size);return matches.single()}
+  val membership=ownerMembership();val mid=membership.getString("id");assertEquals("active",membership.getString("state"))
+  val refresh="tenant-membership-refresh";val endTag="tenant-membership-end-"+mid;val question="tenant-membership-end-question-"+mid;val confirm="tenant-membership-end-confirm-"+mid;val cancel="tenant-membership-end-cancel-"+mid
+  fun tap(tag:String){readyTag(tag);rule.onNodeWithTag(tag).performScrollTo().assertIsEnabled().performClick()}
+  rule.runOnIdle{current.value=initial};tap(refresh);readyTag(endTag)
+  rule.onNodeWithTag(confirm).assertDoesNotExist()
+  tap(endTag);readyTag(confirm);rule.onNodeWithTag(question).assertTextContains("Confirmer la fin du rattachement ?")
+  assertEquals("active",ownerMembership().getString("state"))
+  tap(cancel);readyTag(endTag);rule.onNodeWithTag(confirm).assertDoesNotExist();assertEquals("active",ownerMembership().getString("state"))
+  tap(endTag);readyTag(confirm);tap(confirm)
+  rule.waitUntil(20000){rule.onAllNodesWithTag(question).fetchSemanticsNodes().isEmpty()&&rule.onAllNodesWithText("Terminé",substring=true).fetchSemanticsNodes().isNotEmpty()}
+  rule.onNodeWithText("Demande non aboutie").assertDoesNotExist();rule.onNodeWithTag(endTag).assertDoesNotExist();assertEquals("ended",ownerMembership().getString("state"))
   val restored=api.refresh(requireNotNull(ready.refresh));assertEquals(ready.member,restored.member)
   rule.runOnIdle{current.value=restored};visible("Native owner fixture — Native fixture site — Terminé")
   rule.waitUntil(20000){runCatching{rule.onNodeWithTag("private-draft-text").assertTextContains("Brouillon natif de qualification")}.isSuccess}
