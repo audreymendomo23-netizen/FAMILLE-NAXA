@@ -951,11 +951,13 @@
  const source=fs.readFileSync(path.resolve(__dirname,'../docs/cotiz/b1/gateway/index.ts'),'utf8');
  const js=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
  const settings={SUPABASE_URL:apiUrl,SUPABASE_SERVICE_ROLE_KEY:process.env.SERVICE_ROLE_KEY,SUPABASE_ANON_KEY:process.env.ANON_KEY,COTIZ_ALLOWED_ORIGINS:'http://127.0.0.1:4173',COTIZ_TERMS_VERSION:'fixture-b1',COTIZ_B2_PROOF_APPROVED:'true',COTIZ_PRIVATE_SCANNER_URL:fixture.url,COTIZ_PRIVATE_SCANNER_TOKEN:fixture.token};
- let handler,afterUpload=null;
- const actualFetch=async(url,init)=>{const r=await fetch(url,init);if(afterUpload&&r.ok&&init?.method==='POST'&&String(url).startsWith(apiUrl+'/storage/v1/object/cotiz-b2-proof-private/')){const hook=afterUpload;afterUpload=null;await hook()}return r};
+ let handler,afterUpload=null,corruptVerdict=false;
+ const actualFetch=async(url,init)=>{const r=await fetch(url,init);if(corruptVerdict&&String(url)===fixture.url&&r.ok){const verdict=await r.json();return new Response(JSON.stringify({...verdict,sha256:'0'.repeat(64)}),{status:200,headers:{'content-type':'application/json'}})}if(afterUpload&&r.ok&&init?.method==='POST'&&String(url).startsWith(apiUrl+'/storage/v1/object/cotiz-b2-proof-private/')){const hook=afterUpload;afterUpload=null;await hook()}return r};
  vm.runInNewContext(js,{Deno:{env:{get:k=>settings[k]},serve:f=>handler=f},Request,Response,Headers,URL,fetch:actualFetch,crypto,TextEncoder,TextDecoder,Uint8Array,Array,JSON,atob,btoa,AbortSignal,Blob,DecompressionStream,DataView});
  async function scanned(action,payload,token,request_id=crypto.randomUUID()){const r=await handler(new Request('http://localhost/fixture',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,payload,request_id})}));return {status:r.status,data:await r.json()}}
- const g=await collectiveFixture('fixed','Fixture private documents'),c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const g=await collectiveFixture('fixed','Fixture private documents','',dossier.periodicity,4);
+ const peer=await reg('291'),peerToken=peer.access_token,peerId=jwt(peerToken).sub;await db.query('update public.cz_b1_profiles set verified=true,phone_verified=true where id=$1',[peerId]);const invitation=await ok('invite',{...g,target:peerId},uiToken);await ok('invite_accept',{id:invitation.id,version:1,accept_rules:true},peerToken);
+ const c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
  const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===c.cycle_id);
  const d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:30,method:'cash',reference:'FIXTURE-PRIVATE-56'},b2member);
  const {pdfBytes}=await import(path.resolve(__dirname,'../apps/web/cotiz/src/pdf-export.mjs'));
@@ -969,6 +971,8 @@
  assert.equal(await count(),0);
  settings.COTIZ_PRIVATE_SCANNER_URL='https://localhost:1/scan';
  try{assert.equal((await scanned('b2_evidence_upload',payload,b2member)).status,503)}finally{settings.COTIZ_PRIVATE_SCANNER_URL=fixture.url}
+ assert.equal(await count(),0);
+ corruptVerdict=true;try{assert.equal((await scanned('b2_evidence_upload',payload,b2member)).status,400,'a clean verdict for another digest must not authorize upload')}finally{corruptVerdict=false}
  assert.equal(await count(),0);
  const rid=crypto.randomUUID(),upload=await scanned('b2_evidence_upload',payload,b2member,rid);assert.equal(upload.status,200,JSON.stringify(upload.data));
  const eid=upload.data.id;assert(eid);assert.equal(await count(),1);
@@ -993,9 +997,23 @@
  assert.notEqual((await scanned('b2_private_document_upload',{...g,kind:'case',id:goal.id,mime:'application/pdf',data:bytes.toString('base64')},uiToken)).status,200,'manager must not attach to a private goal');
  assert.equal((await scanned('b2_private_document_download',read,b2member)).status,200,'owner can read own private document');
  assert.notEqual((await scanned('b2_private_document_download',read,v.access_token)).status,200,'nonmember must not read a private goal');
+ assert.notEqual((await scanned('b2_private_document_download',read,peerToken)).status,200,'ordinary same-group member must not read private case');
+ await db.query('update public.cz_b1_memberships set active=false where group_id=$1 and member_id=$2',[g.group_id,b2controllerId]);try{assert.notEqual((await scanned('b2_private_document_download',read,b2controller)).status,200,'revoked examiner must not read')}finally{await db.query('update public.cz_b1_memberships set active=true where group_id=$1 and member_id=$2',[g.group_id,b2controllerId])}
+ assert.equal((await scanned('b2_private_document_download',read,b2controller)).status,200,'restored examiner must read');
  console.log('COTIZ_B2_56_PRIVATE_CASE_STRICT_NULL_ACL_PASS');
  await ok('b2_private_document_withdraw',{...c,id:doc,reason:'Fixture owner withdrawal'},b2member);
  assert.equal(Number((await db.query('select count(*) n from public.cz_b2_private_documents where id=$1 and withdrawn_at is not null',[doc])).rows[0].n),1,'withdrawal must persist');
  for(const token of [b2member,b2controller,uiToken])assert.notEqual((await scanned('b2_private_document_download',read,token)).status,200,'withdrawn document must be inaccessible to all');
  console.log('COTIZ_B2_56_PRIVATE_CASE_WITHDRAWAL_ACCESS_REVOKED_PASS');
+ const turn=(await ok('b2_snapshot',g,b2member)).turns.find(x=>x.cycle_id===c.cycle_id);assert(turn);
+ const turnPayload={...g,kind:'turn',id:turn.id,mime:'application/pdf',data:bytes.toString('base64')};
+ assert.notEqual((await scanned('b2_private_document_upload',turnPayload,peerToken)).status,200,'unassigned member must not attach to another turn');
+ const turnUpload=await scanned('b2_private_document_upload',turnPayload,b2member);assert.equal(turnUpload.status,200,JSON.stringify(turnUpload.data));
+ const turnRead={...g,kind:'turn',id:turnUpload.data.id};
+ for(const token of [b2member,b2controller,uiToken])assert.equal((await scanned('b2_private_document_download',turnRead,token)).status,200);
+ assert.notEqual((await scanned('b2_private_document_download',turnRead,peerToken)).status,200,'unassigned member must not read another turn');
+ await ok('b2_private_document_withdraw',{...c,id:turnUpload.data.id,reason:'Fixture turn attachment withdrawn'},b2member);
+ for(const token of [b2member,b2controller,uiToken,peerToken])assert.notEqual((await scanned('b2_private_document_download',turnRead,token)).status,200,'withdrawn turn attachment must not read');
+ await ok('logout',{},peerToken);
+ console.log('COTIZ_B2_56_PRIVATE_TURN_STRICT_NULL_ACL_PASS');
  });
