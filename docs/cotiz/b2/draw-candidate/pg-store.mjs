@@ -31,6 +31,16 @@ export class PgDraw{
   assert(user.app_metadata?.application==='cotiz'&&uuid(user.id)&&claims.sub===user.id&&uuid(claims.session_id),'AUTH_REQUIRED');
   return {actor:user.id,session:claims.session_id};
  }
+ async list(token){
+  const {actor,session}=await this.identity(token);
+  const db=await this.pool.connect();
+  try{
+   await db.query('begin');await db.query('set local role service_role');
+   assert((await db.query('select public.cz_b1_session_valid($1,$2) ok',[actor,session])).rows[0]?.ok,'SESSION_REVOKED');
+   const rows=(await db.query("select g.id as group_id,g.dossier->>'name' as group_name,c.id as cycle_id,c.label,c.due::text,coalesce(p.parts,0)::int as parts from public.cz_b1_memberships m join public.cz_b1_profiles pr on pr.id=m.member_id join public.cz_b1_groups g on g.id=m.group_id join public.cz_b2_cycles c on c.group_id=g.id left join public.cz_b2_parts p on p.cycle_id=c.id and p.member_id=m.member_id where m.member_id=$1 and m.active and pr.verified and pr.phone_verified and g.state='active' and c.mode='random' order by c.created_at desc",[actor])).rows;
+   await db.query('commit');return {actor,cycles:rows};
+  }catch(e){await db.query('rollback');throw e}finally{db.release()}
+ }
  async run(token,action,group,cycle,payload={}){
   assert(uuid(group)&&uuid(cycle)&&payload&&typeof payload==='object'&&!Array.isArray(payload),'INVALID_REQUEST');
   const {actor,session}=await this.identity(token);
@@ -92,11 +102,25 @@ export class PgDraw{
    const result=await get('result'),approvals=await Promise.all(['organizer','controller'].map(get));
    const events=await q("select event_key,data from public.cz_draw_events where cycle_id=$1 and event_key like 'contest:%' order by event_key",[cycle]);
    const disputes=await Promise.all(events.map(async x=>({contest:x.data,resolution:await get('resolution:'+x.data.actor)})));
-   return {alias:keyRow?.alias??null,state:result?'RESULT_PUBLISHED':!frozen?'WAITING_FOR_FREEZE':approvals.every(Boolean)?'COMMITTED_WAITING_BEACON':await now()>roundTime(frozen.manifest.round)-120000?'EXPIRED_NO_REROLL':'FROZEN_WAITING_APPROVALS',frozen,approvals,disputes,official:false,financialActivity:false};
+   const ownParts=(await one('select parts from public.cz_b2_parts where cycle_id=$1 and member_id=$2',[cycle,actor]))?.parts??0;
+   const counts=await one('select count(*)::int as members,count(k.member_id)::int as registered from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id left join public.cz_draw_keys k on k.cycle_id=$2 and k.member_id=m.member_id where m.group_id=$1 and m.active and p.verified and p.phone_verified',[group,cycle]);
+   const acknowledgements=await q("select data from public.cz_draw_events where cycle_id=$1 and event_key like 'participation:%' order by event_key",[cycle]);
+   const role=manager?'organizer':frozen?.trust?.controller?.id===keyRow?.alias?'controller':'member';
+   return {alias:keyRow?.alias??null,role,ownParts,counts,acknowledgements:acknowledgements.map(x=>x.data),serverTime:await now(),state:result?'RESULT_PUBLISHED':!frozen?'WAITING_FOR_FREEZE':approvals.every(Boolean)?'COMMITTED_WAITING_BEACON':await now()>roundTime(frozen.manifest.round)-120000?'EXPIRED_NO_REROLL':'FROZEN_WAITING_APPROVALS',frozen,approvals,disputes,official:false,financialActivity:false};
   }
   assert(frozen,'NOT_FROZEN');const {manifest:m,trust}=frozen;validateTrust(trust,m);assert(frozen.commitment===commitment(m),'INVALID_COMMITMENT');
   const receipt=async()=>{const approvals=await Promise.all(['organizer','controller'].map(get));return validateReceipt({manifest:m,commitment:frozen.commitment,approvals},trust)};
   if(action==='receipt')return receipt();
+  if(action==='participate'){
+   const a=payload.participation;
+   assert(a&&keyRow&&a.actor===keyRow.alias&&a.commitment===frozen.commitment&&Number.isSafeInteger(a.at)&&a.at>=m.frozenAt&&typeof a.signature==='string'&&/^[a-f0-9]{128}$/.test(a.signature),'PARTICIPATION_FORBIDDEN');
+   const expected=trust.members.find(x=>x.id===a.actor);assert(expected&&expected.parts>0,'NO_ELIGIBLE_PART');
+   assert(verify(null,encoded([VERSION,'PARTICIPATE',frozen.commitment,a.actor,a.at]),publicKey(expected.publicKey).key,Buffer.from(a.signature,'hex')),'BAD_PARTICIPATION_SIGNATURE');
+   const old=await get('participation:'+a.actor);
+   if(old){assert(isDeepStrictEqual(old,a),'IMMUTABLE_CONFLICT');return old}
+   const time=await now();assert(a.at<=time&&time<roundTime(m.round)&&!await get('result'),'PARTICIPATION_CLOSED');
+   return put('participation:'+a.actor,a);
+  }
   if(action==='approve'){
    const live=await snapshot();validateTrust(live.trust,m);
    const a=payload.approval;checkApproval(m,a,trust);assert(keyRow?.alias===a.actor&&(a.role==='organizer'?manager:actor===live.controllerId),'ROLE_FORBIDDEN');

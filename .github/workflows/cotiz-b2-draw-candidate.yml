@@ -81,6 +81,10 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/cotiz/b2/draw-candidate/draw.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           node docs/cotiz/b2/draw-candidate/pg.test.mjs
+          cd docs/cotiz/b2/draw-candidate
+          npm run build:mobile
+          ./node_modules/.bin/playwright install --with-deps chromium
+          node mobile.test.mjs
       - name: Destroy only the disposable COTIZ stack
         if: always()
         shell: bash

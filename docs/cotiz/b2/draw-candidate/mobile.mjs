@@ -1,0 +1,89 @@
+import {fetchBeacon} from 'drand-client';
+const VERSION='COTIZ-DRAW-v1',CHAIN={public_key:'868f005eb8e6e4ca0a47c8a77ceaa5309a47978a7c71bc5cce96366b5d7a569937c529eeda66c7293784a9402801af31',period:30,genesis_time:1595431050,hash:'8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce',groupHash:'176f93498eac9ca337150b46d21dd58673ea4e3581185f869672e59fa4cb390a',schemeID:'pedersen-bls-chained',metadata:{beaconID:'default'}};
+const enc=new TextEncoder(),bytes=v=>enc.encode(JSON.stringify(v)),hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join(''),unhex=s=>Uint8Array.from(s.match(/../g)||[],v=>parseInt(v,16));
+const hash=async b=>hex(await crypto.subtle.digest('SHA-256',b)),digest=v=>hash(bytes(v)),base64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ensure=(ok,message)=>{if(!ok)throw Error(message)};
+const roundTime=r=>(CHAIN.genesis_time+(r-1)*CHAIN.period)*1000;
+const commitment=m=>digest([VERSION,'COMMIT',m.chain,m.group,m.cycle,m.rulesHash,m.rule,m.frozenAt,m.round,m.entries,m.trustHash]);
+const spki=pem=>decode(pem.replace(/-----BEGIN PUBLIC KEY-----|-----END PUBLIC KEY-----|\s/g,''));
+const fingerprint=pem=>hash(spki(pem));
+const keyFor=pem=>crypto.subtle.importKey('spki',spki(pem),{name:'Ed25519'},false,['verify']);
+const sig=async (key,msg)=>hex(await crypto.subtle.sign('Ed25519',key,bytes(msg)));
+const signed=async(pem,msg,signature)=>/^[a-f0-9]{128}$/.test(signature)&&await crypto.subtle.verify('Ed25519',await keyFor(pem),unhex(signature),bytes(msg));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const compare=(a,b)=>a[0]===b[0]?a[1]-b[1]:a[0]<b[0]?-1:1;
+async function validateFrozen(f){
+ const {manifest:m,trust:t}=f;ensure(m.version===VERSION&&m.chain===CHAIN.hash&&m.rule==='ONE_ELIGIBLE_PART_ONE_ENTRY','Paramètres inconnus');
+ ensure(m.group===t.group&&m.cycle===t.cycle&&m.rulesHash===t.rulesHash&&Number.isSafeInteger(m.frozenAt)&&m.round===Math.ceil((m.frozenAt+600000-CHAIN.genesis_time*1000)/(CHAIN.period*1000))+1,'Paramètres modifiés');
+ ensure(t.organizer.id!==t.controller.id&&t.organizer.publicKey!==t.controller.publicKey,'Rôles non indépendants');
+ const members=await Promise.all(t.members.map(async a=>{ensure(/^[a-f0-9]{32}$/.test(a.id)&&Number.isSafeInteger(a.parts)&&a.parts>=0&&a.parts<=10000,'Part invalide');return [a.id,await fingerprint(a.publicKey),a.parts]}));
+ ensure(new Set(members.map(a=>a[0])).size===members.length&&new Set(members.map(a=>a[1])).size===members.length&&members.reduce((n,a)=>n+a[2],0)<=10000,'Registre invalide');
+ const expected=t.members.flatMap(a=>Array.from({length:a.parts},(_,i)=>[a.id,i+1])).sort(compare);
+ ensure(expected.length>=2&&new Set(expected.map(a=>a[0])).size>=2&&same(expected,m.entries),'Liste des parts modifiée');
+ const roles=await Promise.all([t.organizer,t.controller].map(async a=>[a.id,await fingerprint(a.publicKey)]));
+ ensure(roles.every(a=>members.some(b=>a[0]===b[0]&&a[1]===b[1])),'Clé de rôle modifiée');
+ const trustHash=await digest([VERSION,'TRUST',t.group,t.cycle,t.rulesHash,roles[0],roles[1],members.sort(compare)]);
+ ensure(trustHash===m.trustHash&&await commitment(m)===f.commitment,'Engagement modifié');return f;
+}
+async function verifyResult(proof,f){
+ await validateFrozen(f);const {manifest:m,approvals,commitment:c}=proof.receipt;
+ ensure(await commitment(m)===c&&c===f.commitment,'Le résultat ne correspond pas au gel conservé');
+ ensure(approvals.length===2&&approvals[0].role==='organizer'&&approvals[1].role==='controller'&&approvals[0].at<=approvals[1].at,'Approbations invalides');
+ for(const a of approvals){const role=f.trust[a.role];ensure(a.actor===role.id&&Number.isSafeInteger(a.at)&&a.at>=m.frozenAt&&a.at<=roundTime(m.round)-120000&&await signed(role.publicKey,[VERSION,'APPROVE',c,a.role,a.actor,a.at],a.signature),'Signature d’approbation invalide')}
+ const b=proof.beacon;ensure(b.round===m.round&&/^[a-f0-9]{192}$/.test(b.signature)&&/^[a-f0-9]{192}$/.test(b.previous_signature)&&await hash(unhex(b.signature))===b.randomness,'Balise modifiée');
+ await fetchBeacon({options:{disableBeaconVerification:false,noCache:true,chainVerificationParams:{chainHash:CHAIN.hash,publicKey:CHAIN.public_key}},chain:()=>({baseUrl:'https://drand.cloudflare.com/'+CHAIN.hash,info:async()=>CHAIN}),get:async()=>b,latest:async()=>{throw Error('LATEST_FORBIDDEN')}},m.round);
+ const hmac=async(key,data)=>{const k=await crypto.subtle.importKey('raw',key,{name:'HMAC',hash:'SHA-256'},false,['sign']);return new Uint8Array(await crypto.subtle.sign('HMAC',k,data))};
+ const seed=await hmac(unhex(b.randomness),bytes([VERSION,'SEED',c]));const out=m.entries.map(e=>[...e]);let counter=0n;const space=1n<<64n;
+ for(let i=out.length-1;i>0;i--){let x;const bound=BigInt(i+1),limit=space-space%bound;do{const prefix=enc.encode(VERSION+':SHUFFLE:'),msg=new Uint8Array(prefix.length+8);msg.set(prefix);new DataView(msg.buffer).setBigUint64(prefix.length,counter++);const result=await hmac(seed,msg);x=new DataView(result.buffer,result.byteOffset,result.byteLength).getBigUint64(0)}while(x>=limit);const j=Number(x%bound);[out[i],out[j]]=[out[j],out[i]]}
+ ensure(same(out,proof.order),'Ordre modifié');return true;
+}
+const db=()=>new Promise((resolve,reject)=>{const r=indexedDB.open('cotiz-draw-device-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('records');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+async function read(key){const d=await db();try{return await new Promise((resolve,reject)=>{const r=d.transaction('records').objectStore('records').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}finally{d.close()}}
+async function retain(key,value){const d=await db();try{await new Promise((resolve,reject)=>{const tx=d.transaction('records','readwrite'),s=tx.objectStore('records');s.add(value,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}finally{d.close()}}
+let token='',actor='',cycles=[],selected=null,state=null,busy=false,epoch=0;
+const $=id=>document.getElementById(id),msg=s=>$('message').textContent=s,show=(id,yes)=>$(id).hidden=!yes;
+const keyId=()=>actor+':'+selected.cycle_id+':key',receiptId=()=>actor+':'+selected.cycle_id+':freeze';
+async function api(path,data={}){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)});const x=await r.json();if(!r.ok)throw Error(x.error||'Opération refusée');return x}
+const call=(action,payload={})=>api('/api/draw',{action,group:selected.group_id,cycle:selected.cycle_id,payload});
+async function deviceKey(create=false){
+ let k=await read(keyId());if(k||!create)return k;
+ ensure(crypto.subtle&&isSecureContext,'Ce navigateur ne permet pas les signatures sécurisées');
+ const pair=await crypto.subtle.generateKey({name:'Ed25519'},false,['sign','verify']);
+ const raw=await crypto.subtle.exportKey('spki',pair.publicKey),pem='-----BEGIN PUBLIC KEY-----\n'+base64(raw)+'\n-----END PUBLIC KEY-----\n';
+ k={privateKey:pair.privateKey,pem};try{await retain(keyId(),k)}catch{const existing=await read(keyId());ensure(existing,'Impossible de conserver la clé sur cet appareil');return existing}return k;
+}
+async function keepFreeze(f){
+ await validateFrozen(f);const old=await read(receiptId());
+ if(old){ensure(old.frozen.commitment===f.commitment,'ALERTE : le gel a changé');return old}
+ const copy={frozen:f,observedAt:Date.now()};await retain(receiptId(),copy);return copy;
+}
+async function render(){
+ if(!selected)return;const current=epoch,s=await call('status');if(current!==epoch)return;state=s;show('draw-panel',true);
+ const labels={WAITING_FOR_FREEZE:'Inscription au tirage',FROZEN_WAITING_APPROVALS:'Liste figée — validation',COMMITTED_WAITING_BEACON:'Tirage en attente de la balise',RESULT_PUBLISHED:'Résultat publié',EXPIRED_NO_REROLL:'Délai expiré — aucun nouveau tirage'};
+ $('state').textContent=labels[s.state]||s.state;$('parts').textContent='Mes parts éligibles : '+s.ownParts;$('registered').textContent='Téléphones inscrits : '+s.counts.registered+' / '+s.counts.members;$('identity').textContent=s.alias?'Mon identifiant de tirage : '+s.alias:'Inscrivez votre téléphone avant le gel.';
+ $('timing').textContent=s.frozen?'Tirage prévu : '+new Date(roundTime(s.frozen.manifest.round)).toLocaleString('fr-FR'):'';$('commitment').textContent=s.frozen?'Engagement : '+s.frozen.commitment:'';
+ show('join',!s.alias&&!s.frozen);show('freeze',s.role==='organizer'&&!s.frozen);show('approve',s.state==='FROZEN_WAITING_APPROVALS'&&((s.role==='organizer'&&!s.approvals[0])||(s.role==='controller'&&s.approvals[0]&&!s.approvals[1])));
+ show('participate',!!s.frozen&&s.ownParts>0&&s.serverTime<roundTime(s.frozen.manifest.round)&&!s.acknowledgements.some(a=>a.actor===s.alias));show('finalize',s.state==='COMMITTED_WAITING_BEACON'&&s.serverTime>=roundTime(s.frozen.manifest.round));
+ show('roster',!!s.frozen);$('own-entries').replaceChildren();
+ if(s.frozen){await keepFreeze(s.frozen);for(const [alias,part] of s.frozen.manifest.entries.filter(e=>e[0]===s.alias)){const li=document.createElement('li');li.textContent='Part '+part;$('own-entries').append(li)}}
+ show('result-panel',s.state==='RESULT_PUBLISHED');$('order').replaceChildren();
+ if(s.state==='RESULT_PUBLISHED'){
+  const proof=await call('certificate'),saved=await keepFreeze(s.frozen);await verifyResult(proof,saved.frozen);
+  $('verification').textContent='Signature de la balise et ordre vérifiés sur ce téléphone.'+(saved.observedAt<roundTime(proof.receipt.manifest.round)?' Gel conservé sur cet appareil avant le tour selon son horloge.':' Gel obtenu après le tour : antériorité non prouvée.');
+  for(const [alias,part] of proof.order){const li=document.createElement('li');li.textContent=(alias===s.alias?'Moi':'Membre '+alias)+' — part '+part;$('order').append(li)}
+  show('contest',!s.disputes.some(d=>d.contest.actor===s.alias));
+ }
+ $('disputes').replaceChildren();for(const d of s.disputes){const p=document.createElement('p');p.textContent='Contestation '+d.contest.code+' · '+(d.resolution?d.resolution.decision:'En attente');$('disputes').append(p);if(s.role==='controller'&&s.alias!==d.contest.actor&&!d.resolution){for(const [decision,label] of [['REJECTED','Refuser le recours'],['UPHELD_MANUAL_REVIEW','Accepter pour revue manuelle']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>run(async()=>{const note=prompt('Motif de la décision');if(!note?.trim())return;const k=await deviceKey(),at=state.serverTime,contest=d.contest,noteHash=await hash(enc.encode(note)),ch=await digest([contest.actor,contest.code,contest.evidenceHash,contest.at,contest.signature]);await call('resolve',{member:contest.actor,resolution:{actor:s.alias,decision,noteHash,at,signature:await sig(k.privateKey,[VERSION,'RESOLVE',s.frozen.commitment,ch,s.alias,decision,noteHash,at])}});await render()});$('disputes').append(b)}}}
+}
+async function run(fn){if(busy)return;busy=true;msg('');try{await fn()}catch(e){msg('Opération non validée : '+e.message)}finally{busy=false}}
+$('login').onsubmit=e=>{e.preventDefault();void run(async()=>{const x=await api('/api/login',{phone:$('phone').value,password:$('password').value,device_id:crypto.randomUUID()});$('password').value='';token=x.access_token;const list=await api('/api/list');actor=list.actor;cycles=list.cycles;$('cycles').replaceChildren();for(const c of cycles){const o=document.createElement('option');o.value=c.cycle_id;o.textContent=c.group_name+' · '+c.label;$('cycles').append(o)}show('login-panel',false);show('workspace',true);selected=cycles[0]||null;epoch++;if(selected)await render();else msg('Aucune réunion avec tirage disponible.')})};
+$('cycles').onchange=()=>void run(async()=>{selected=cycles.find(x=>x.cycle_id===$('cycles').value);state=null;epoch++;await render()});
+$('refresh').onclick=()=>void run(render);
+$('join').onclick=()=>void run(async()=>{const k=await deviceKey(true),fp=await fingerprint(k.pem);await call('register_key',{publicKey:k.pem,signature:await sig(k.privateKey,[VERSION,'REGISTER',selected.group_id,selected.cycle_id,actor,fp])});await render();msg('Téléphone inscrit. Vos parts seront vérifiées au gel.')});
+$('freeze').onclick=()=>void run(async()=>{await call('freeze');await render()});
+$('approve').onclick=()=>void run(async()=>{const k=await deviceKey(),s=state;ensure(k,'Clé du téléphone indisponible');await keepFreeze(s.frozen);const a={role:s.role,actor:s.alias,at:s.serverTime};a.signature=await sig(k.privateKey,[VERSION,'APPROVE',s.frozen.commitment,a.role,a.actor,a.at]);await call('approve',{approval:a});await render()});
+$('participate').onclick=()=>void run(async()=>{const k=await deviceKey(),s=state;ensure(k,'Clé du téléphone indisponible');await keepFreeze(s.frozen);const a={actor:s.alias,commitment:s.frozen.commitment,at:s.serverTime};a.signature=await sig(k.privateKey,[VERSION,'PARTICIPATE',a.commitment,a.actor,a.at]);await call('participate',{participation:a});await render();msg('Votre participation est enregistrée.')});
+$('finalize').onclick=()=>void run(async()=>{await call('finalize');await render()});
+$('download').onclick=()=>void run(async()=>{const saved=await read(receiptId()),docs=await call('export',{retainedCommitment:saved?.frozen.commitment});for(const d of docs){const url=URL.createObjectURL(new Blob([decode(d.data)],{type:d.name.endsWith('.pdf')?'application/pdf':'application/json'}));const a=document.createElement('a');a.href=url;a.download=d.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}});
+$('contest').onclick=()=>void run(async()=>{const k=await deviceKey(),s=state;ensure(k&&$('contest-note').value.trim(),'Ajoutez les éléments justificatifs');const a={actor:s.alias,code:$('contest-code').value,evidenceHash:await hash(enc.encode($('contest-note').value)),at:s.serverTime};a.signature=await sig(k.privateKey,[VERSION,'CONTEST',s.frozen.commitment,a.actor,a.code,a.evidenceHash,a.at]);await call('contest',{contest:a});$('contest-note').value='';await render();msg('Contestation enregistrée. Le résultat reste immuable.')});
+$('logout').onclick=()=>void run(async()=>{try{await api('/api/logout')}finally{token='';actor='';selected=null;cycles=[];state=null;epoch++;show('workspace',false);show('draw-panel',false);show('login-panel',true)}});

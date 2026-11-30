@@ -11,7 +11,7 @@ create table public.cz_draw_keys(
 );
 create table public.cz_draw_events(
  cycle_id uuid not null references public.cz_b2_cycles(id),
- event_key text not null check(event_key ~ '^(freeze|organizer|controller|result|contest:[a-f0-9]{32}|resolution:[a-f0-9]{32})$'),
+ event_key text not null check(event_key ~ '^(freeze|organizer|controller|result|participation:[a-f0-9]{32}|contest:[a-f0-9]{32}|resolution:[a-f0-9]{32})$'),
  actor uuid not null references public.cz_b1_profiles(id),
  data jsonb not null check(jsonb_typeof(data)='object'),
  created_at timestamptz not null default now(),
