@@ -1,0 +1,24 @@
+{
+  "status": "plan_only",
+  "dimensions": [
+    "app boundary",
+    "organization/site/role",
+    "web/android parity",
+    "locale/theme/accessibility",
+    "auth/refresh/revocation",
+    "offline replay",
+    "SQL/RPC/storage",
+    "financial invariants",
+    "backup and restore",
+    "shared package compatibility"
+  ],
+  "strategy": "diff paths and imports -> impact graph -> targeted tests plus prior mandatory gates; cross-tenant negative tests; no suite removal, no inference from build. On shared code change run consumer contracts for every impacted app. Historical evidence must match code or be requalified.",
+  "evidence_required": [
+    "exact SHA",
+    "test assertion",
+    "terminal run",
+    "artifact or log",
+    "scope",
+    "counterexample"
+  ]
+}

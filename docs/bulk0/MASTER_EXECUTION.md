@@ -1,0 +1,6 @@
+# Protocole d'exécution — BULK 0
+Date : 01/12/2026. Préparation uniquement. Les propositions ne valent ni autorisation ni qualification.
+
+1. Charger MASTER_RESUME_EXECUTION.json, continuité et registres utiles, vérifier SHA et seulement deltas. 2. Préparer en parallèle huit fiches produit et un propriétaire des fichiers communs; aucune écriture métier pendant BULK0. 3. Pour chaque exigence atomique, rechercher donneur code+test+SHA; décider R/A/S avec delta et contre-exemples. 4. Plus tard, après GO explicite et autorisation de branches, construire uniquement les deltas indépendants; COTIZ respecte ses six portes et ordre de bulks. 5. CI future : unitaires/contrats ciblés puis suites impactées et gates complets sur SHA exact; pas de skip présenté vert. 6. Bloquer uniquement le lot dépendant d'un accès externe, continuer autres lots. 7. Un seul rapport court avant/après, evidence IDs, blocages et reprise machine. Ne jamais promettre durée/quota; stopper sur budget ou action interdite.
+
+Parallélisme proposé : lecteurs séparés (CDC, code, tests, infra), intégrateur documentaire unique; pas de merge ni modification de AGENTS. Un checkpoint atomique documents seulement, [skip ci] pour éviter recettes inutiles. Validation future des triggers externes requise.

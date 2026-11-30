@@ -1,0 +1,40 @@
+{
+  "status": "open",
+  "items": [
+    {
+      "id": "BL01",
+      "cause": "AGENTS main only vs app work branches",
+      "next": "explicit branch governance approval before Work writes"
+    },
+    {
+      "id": "BL02",
+      "cause": "branch protection read 403",
+      "next": "authorized read-only confirmation; no change"
+    },
+    {
+      "id": "BL03",
+      "cause": "WideMeet divergent and later descendants",
+      "next": "compare candidates and qualifications"
+    },
+    {
+      "id": "BL04",
+      "cause": "LOYABLE hosted 0/4 RPC historical; Gemini live and billing unknown",
+      "next": "read-only preflight; no migration or call"
+    },
+    {
+      "id": "BL05",
+      "cause": "Full CDC/continuity semantic audit, donors and actual tests unverified",
+      "next": "continue bounded line ranges and exact manifests"
+    },
+    {
+      "id": "BL06",
+      "cause": "external integrations/hardware and free quota unknown",
+      "next": "retain distinct evidence gates"
+    },
+    {
+      "id": "BL07",
+      "cause": "external Cloudflare automatic triggers not verified",
+      "next": "no release; inspect external settings without mutation"
+    }
+  ]
+}

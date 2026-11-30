@@ -99,5 +99,24 @@
       "tests_named": 0,
       "workflows_named": 16
     }
-  ]
+  ],
+  "manifests": {
+    "date": "2026-12-01",
+    "files": [
+      "evidence/source-manifest-01.json",
+      "evidence/source-manifest-02.json"
+    ],
+    "counts": [
+      189,
+      159,
+      139,
+      238,
+      226,
+      102,
+      113,
+      60
+    ],
+    "status": "exact paths/blobs at unchanged primary heads; selected paths not exhaustive semantic scope; common candidate lists include unassigned backend/workflow files",
+    "next": "resolve ownership via imports, SQL CREATE declarations and tests; compare secondary branches; do not read generated files"
+  }
 }

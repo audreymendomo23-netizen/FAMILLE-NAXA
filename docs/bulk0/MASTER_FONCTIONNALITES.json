@@ -1,0 +1,85 @@
+{
+  "status": "seed_not_exhaustive",
+  "schema": [
+    "id",
+    "application",
+    "cdc_ref",
+    "actor",
+    "state_transition",
+    "ui",
+    "api_rpc",
+    "storage",
+    "rights",
+    "donor",
+    "tests",
+    "status",
+    "evidence"
+  ],
+  "applications": [
+    {
+      "application": "NAXA SERVICES",
+      "cdc": {
+        "path": "7 famille naxa/01-cahiers-des-charges/04-naxa-services.md",
+        "blob": "a7565ecbe82134fdc63cf9c6d41b93bdf78e897a"
+      },
+      "status": "atomic_requirements_pending"
+    },
+    {
+      "application": "ZIPPLE",
+      "cdc": {
+        "path": "docs/cahiers-des-charges/ZIPPLE_V2_0.md",
+        "blob": "6d4437940555dc9a3bcf747955db649bdc3a08a5"
+      },
+      "status": "atomic_requirements_pending"
+    },
+    {
+      "application": "LOYABLE",
+      "cdc": {
+        "path": "7 famille naxa/01-cahiers-des-charges/06-loyable.md",
+        "blob": "058cc532f3c39da44efcaabad59ef922e2c2f52e"
+      },
+      "status": "atomic_requirements_pending"
+    },
+    {
+      "application": "GRILLAD",
+      "cdc": {
+        "path": "docs/cahiers-des-charges/GRILLAD_V1_5.md",
+        "blob": "13e7db9676b3b8d63bbaccc1fc9f68292bb52fdd"
+      },
+      "status": "atomic_requirements_pending"
+    },
+    {
+      "application": "WIDEMEET",
+      "cdc": {
+        "path": "7 famille naxa/01-cahiers-des-charges/12-widemeet.md",
+        "blob": "4694ce019488a72b050e678a9fb1d38c674b1731"
+      },
+      "status": "atomic_requirements_pending"
+    },
+    {
+      "application": "BOOTIK",
+      "cdc": {
+        "path": "docs/BOOTIK_CAHIER_DES_CHARGES_V1.1.md",
+        "blob": "fb685c0114dce8bdedc876651f415b6a262a638c"
+      },
+      "status": "atomic_requirements_pending"
+    },
+    {
+      "application": "NAXA SECURITY",
+      "cdc": {
+        "path": "docs/naxa-security/NAXA_SECURITY_CAHIER_DES_CHARGES_V1.1.md",
+        "blob": "cc8ae1703c0b91badd894c007a83a2e73a41ecc7"
+      },
+      "status": "atomic_requirements_pending"
+    },
+    {
+      "application": "COTIZ",
+      "cdc": {
+        "path": "docs/cahiers-des-charges/COTIZ_360_V2_1.md",
+        "blob": "02036c68145cdeeb9c16d7de6d02d1a3fd776dc2"
+      },
+      "status": "atomic_requirements_pending"
+    }
+  ],
+  "rule": "extract every validated requirement and exclusions; no functionality marked green from heading or historical CI"
+}

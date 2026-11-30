@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "date": "2026-11-30",
+  "version": 2,
+  "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
   "scope": [
@@ -17,37 +17,100 @@
     "8 primary heads recorded",
     "8 comparisons to pinned original main",
     "8 non-truncated application tree inventories",
-    "8 common package folders inventoried on pinned main"
+    "8 common package folders inventoried on pinned main",
+    "47 branch heads enumerated, eight primary unchanged, eight secondary comparisons",
+    "8 exact source manifests generated in two evidence files",
+    "16 normative files fetched/indexed, semantic review incomplete",
+    "AGENTS and GitHub permissions read; protection 403"
   ],
   "registers": [
     {
       "file": "MASTER_CONTINUITE.md",
-      "status": "created_and_maintained"
-    },
-    {
-      "file": "MASTER_BRANCHES.json",
-      "status": "initial_primary_snapshot_verified_complementary_pending"
-    },
-    {
-      "file": "MASTER_AUDIT_CODE.json",
-      "status": "path_counts_only"
-    },
-    {
-      "file": "MASTER_DEPENDANCES.json",
-      "status": "main_package_file_inventory_only"
+      "status": "created_or_preserved_not_full_qualification"
     },
     {
       "file": "MASTER_RESUME_EXECUTION.json",
-      "status": "initial_checkpoint"
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_BRANCHES.json",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_AUDIT_CODE.json",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_DEPENDANCES.json",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_CAHIERS_DES_CHARGES.md",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_DECISIONS.md",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_CONTRADICTIONS.md",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_EXECUTION.md",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_FONCTIONNALITES.json",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_RECUPERATION.json",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_SPECIFICITES.json",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_INFRASTRUCTURE.md",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_VARIABLES.md",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_SECURITE.md",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_RECETTES.json",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_NON_REGRESSION.json",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_BLOCAGES.json",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_PERMISSIONS.md",
+      "status": "created_or_preserved_not_full_qualification"
+    },
+    {
+      "file": "MASTER_DEFINITION_OF_DONE.md",
+      "status": "created_or_preserved_not_full_qualification"
     }
   ],
   "next": [
-    "Complete complementary branch comparison (especially WideMeet and NAXA SERVICES bridge)",
-    "Generate per-app manifest of exact source paths and blobs including app-local backend folders and SQL/RPC declarations, not just name matching",
-    "Read full normative documents in bounded chunks; preserve exact covered line ranges and decisions",
-    "Build feature-level donor and compatibility matrix using existing COTIZ and ZIPPLE registers",
-    "Audit imports, package differences, shared file ownership, env names and local CI fixtures",
-    "Prepare proposed governance clarification; obtain explicit authorization where required"
+    "Compare remaining relevant complementary branches, especially WideMeet descendants against each other; do not merge",
+    "Continue CDC and continuity line-range semantic reading incl LOYABLE addenda, COTIZ prompt end, WideMeet extension, historical donors",
+    "Resolve manifest paths to SQL/RPC declarations and imports, classify exact donor compatibility",
+    "Inventory tests and environment names using source not guesses; evaluate external permissions read-only",
+    "Close operation only on full proof; preserve atomic docs checkpoint"
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -57,17 +120,740 @@
   ],
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
-    "documentation": "open",
+    "documentation": "partial_20_registers_indexed_not_complete",
     "contradictions": "open",
-    "branches": "partial_primary_verified",
+    "branches": "partial_8_primary_current_47_refs_8_secondary_compared",
     "recovery": "open",
     "specificities": "open",
     "dependencies": "partial_main_inventory",
     "access_variables": "open",
     "recipes": "partial_historical_evidence",
     "security": "open",
-    "permissions": "open",
+    "permissions": "partial_AGENTS_read_protection_403",
     "non_regression": "open",
-    "persistent_resume": "verified_created"
+    "persistent_resume": "verified_created_checkpoint_prepared"
+  },
+  "checkpoint_parent": "f08eea258cd830e2ae86a89c81c9972fcd3b505a",
+  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion.",
+  "operations": [
+    {
+      "id": "A01",
+      "label": "Lire 8 CDC",
+      "status": "PARTIAL",
+      "evidence": "MASTER_CAHIERS_DES_CHARGES.md",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "A02",
+      "label": "Lire 8 continuités",
+      "status": "PARTIAL",
+      "evidence": "MASTER_CAHIERS_DES_CHARGES.md",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "A03",
+      "label": "NAXA/JOBLY",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "A04",
+      "label": "Décisions",
+      "status": "PARTIAL",
+      "evidence": "MASTER_DECISIONS.md",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "A05",
+      "label": "Contradictions",
+      "status": "PARTIAL",
+      "evidence": "MASTER_CONTRADICTIONS.md",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "A06",
+      "label": "Obsolescences",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "A07",
+      "label": "Exigences consolidées",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "A08",
+      "label": "Arbitrages",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "A09",
+      "label": "Exclusions",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "A10",
+      "label": "Index",
+      "status": "PARTIAL",
+      "evidence": "MASTER_CAHIERS_DES_CHARGES.md",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "A11",
+      "label": "Maître d'exécution",
+      "status": "PARTIAL",
+      "evidence": "MASTER_EXECUTION.md",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "A12",
+      "label": "AGENTS",
+      "status": "CLOSED",
+      "evidence": "MASTER_PERMISSIONS.md",
+      "criterion_or_limit": "AGENTS read, exact blob recorded; policy change separate"
+    },
+    {
+      "id": "B01",
+      "label": "SHA",
+      "status": "CLOSED",
+      "evidence": "MASTER_BRANCHES.json",
+      "criterion_or_limit": "8 primary exact heads unchanged, all 47 refs listed; branch relation separate C09"
+    },
+    {
+      "id": "B02",
+      "label": "Inventaire Web",
+      "status": "PARTIAL",
+      "evidence": "MASTER_AUDIT_CODE.json",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "B03",
+      "label": "Inventaire Android",
+      "status": "PARTIAL",
+      "evidence": "MASTER_AUDIT_CODE.json",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "B04",
+      "label": "Inventaire SQL",
+      "status": "PARTIAL",
+      "evidence": "MASTER_AUDIT_CODE.json",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "B05",
+      "label": "Inventaire Edge",
+      "status": "PARTIAL",
+      "evidence": "MASTER_AUDIT_CODE.json",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "B06",
+      "label": "Inventaire RPC",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "B07",
+      "label": "Opérationnel",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "B08",
+      "label": "Placeholders",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "B09",
+      "label": "Doublons",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "B10",
+      "label": "Obsolètes",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "B11",
+      "label": "Dépendances",
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "B12",
+      "label": "Meilleurs donneurs",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "B13",
+      "label": "Risques",
+      "status": "PARTIAL",
+      "evidence": "MASTER_CONTRADICTIONS.md",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "B14",
+      "label": "Compatibilité exhaustive",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "C01",
+      "label": "Frontières",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "C02",
+      "label": "Modules génériques",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "C03",
+      "label": "Modules adaptables",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "C04",
+      "label": "Modules spécifiques",
+      "status": "PARTIAL",
+      "evidence": "MASTER_SPECIFICITES.json",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "C05",
+      "label": "Dépendances",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "C06",
+      "label": "Cycles",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "C07",
+      "label": "Versions",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "C08",
+      "label": "Propriétaires",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "C09",
+      "label": "Branches",
+      "status": "PARTIAL",
+      "evidence": "MASTER_BRANCHES.json",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "C10",
+      "label": "Rollback",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "C11",
+      "label": "Parité",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "C12",
+      "label": "Hors périmètre",
+      "status": "CLOSED",
+      "evidence": "MASTER_CONTINUITE.md",
+      "criterion_or_limit": "explicit out-of-scope constraints documented"
+    },
+    {
+      "id": "D01",
+      "label": "GitHub",
+      "status": "PARTIAL",
+      "evidence": "MASTER_PERMISSIONS.md",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "D02",
+      "label": "Supabase",
+      "status": "PARTIAL",
+      "evidence": "MASTER_INFRASTRUCTURE.md",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "D03",
+      "label": "Firebase",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "D04",
+      "label": "Gemini",
+      "status": "PARTIAL",
+      "evidence": "MASTER_VARIABLES.md",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "D05",
+      "label": "Drive",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "D06",
+      "label": "Google Auth",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "D07",
+      "label": "Cloudflare",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "D08",
+      "label": "Android",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "D09",
+      "label": "Playwright",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "D10",
+      "label": "Administration",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "D11",
+      "label": "Support",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "D12",
+      "label": "WhatsApp",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E01",
+      "label": "Inventaire tests",
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECETTES.json",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "E02",
+      "label": "Redondances",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E03",
+      "label": "Couverture manquante",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E04",
+      "label": "Mapping code/tests",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E05",
+      "label": "Faux positifs",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E06",
+      "label": "Faux négatifs",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E07",
+      "label": "Fixtures",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E08",
+      "label": "Bancs SQL",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E09",
+      "label": "Android",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E10",
+      "label": "Caches",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E11",
+      "label": "Parallélisme",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E12",
+      "label": "Ports",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E13",
+      "label": "Réseau",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "E14",
+      "label": "Non-régression",
+      "status": "PARTIAL",
+      "evidence": "MASTER_NON_REGRESSION.json",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "E15",
+      "label": "Rapport",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F01",
+      "label": "Isolation app",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F02",
+      "label": "Isolation org",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F03",
+      "label": "Isolation site",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F04",
+      "label": "Rôles",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F05",
+      "label": "RLS",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F06",
+      "label": "RPC",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F07",
+      "label": "Storage",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F08",
+      "label": "Sessions",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F09",
+      "label": "Offline",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F10",
+      "label": "Idempotence",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F11",
+      "label": "Concurrence",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F12",
+      "label": "Finances",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F13",
+      "label": "Restauration",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F14",
+      "label": "IA/confidentialité",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "F15",
+      "label": "Audit",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "G01",
+      "label": "Périmètres",
+      "status": "CLOSED",
+      "evidence": "MASTER_CONTINUITE.md",
+      "criterion_or_limit": "explicit eight-app scope and exclusions"
+    },
+    {
+      "id": "G02",
+      "label": "Droits écriture",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "G03",
+      "label": "Droits lecture",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "G04",
+      "label": "Autonomie",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "G05",
+      "label": "Arbitrages",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "G06",
+      "label": "Blocages",
+      "status": "PARTIAL",
+      "evidence": "MASTER_BLOCAGES.json",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "G07",
+      "label": "Intégration",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "G08",
+      "label": "Clôture",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "G09",
+      "label": "Rapport",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "G10",
+      "label": "Reprise",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "H01",
+      "label": "Éviter relecture",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "H02",
+      "label": "Centraliser",
+      "status": "CLOSED",
+      "evidence": "MASTER_RESUME_EXECUTION.json",
+      "criterion_or_limit": "20 named master registers in atomic tree, index only"
+    },
+    {
+      "id": "H03",
+      "label": "Inventaire scripté",
+      "status": "CLOSED",
+      "evidence": "MASTER_AUDIT_CODE.json",
+      "criterion_or_limit": "two exact path/blob manifests generated from eight non-truncated trees; semantics separate"
+    },
+    {
+      "id": "H04",
+      "label": "Diff",
+      "status": "PARTIAL",
+      "evidence": "MASTER_BRANCHES.json",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "H05",
+      "label": "Doublons",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "H06",
+      "label": "Dépendances",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "H07",
+      "label": "CI",
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECETTES.json",
+      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+    },
+    {
+      "id": "H08",
+      "label": "Tests ciblés",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "H09",
+      "label": "Rapport court",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "H10",
+      "label": "Raisonnement adaptatif",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "H11",
+      "label": "Esthétique secondaire",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    },
+    {
+      "id": "H12",
+      "label": "Reprise",
+      "status": "OPEN",
+      "evidence": null,
+      "criterion_or_limit": "Proof pending"
+    }
+  ],
+  "counts": {
+    "CLOSED": 6,
+    "PARTIAL": 22,
+    "OPEN": 74
   }
 }

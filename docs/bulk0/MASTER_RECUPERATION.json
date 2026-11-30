@@ -1,0 +1,40 @@
+{
+  "status": "candidate_index_only",
+  "sources": [
+    {
+      "app": "ZIPPLE",
+      "path": "docs/apps/zipple/AUDIT_DE_RECUPERATION.md",
+      "blob": "f87e4c35dd44f2c090e44c8500658851d7ae3459",
+      "historical": "35/104 partial, 69 no new correction; 179 scenarios not closure"
+    },
+    {
+      "app": "COTIZ",
+      "path": "docs/audits/COTIZ_AUDIT_CAPITALISATION_FAMILLE_2026-11-29.md",
+      "blob": "5fc09108e3eaaf394aa87e6d90cdf65d6d571dc2",
+      "historical": "48 lots: 3 R, 40 A, 5 S per master"
+    }
+  ],
+  "candidates": [
+    "identity/session/local lock",
+    "offline/idempotence",
+    "billing document and QR",
+    "inventory/stock",
+    "support",
+    "notifications",
+    "backup/restore",
+    "media"
+  ],
+  "schema": [
+    "target_requirement",
+    "donor_ref",
+    "paths",
+    "blob",
+    "imports",
+    "donor_test",
+    "delta",
+    "negative_tests",
+    "R_A_S_or_reject",
+    "proof_status"
+  ],
+  "rule": "candidate names only; no donor certified compatible; inspect actual code and exact tests; no copying entire branches"
+}

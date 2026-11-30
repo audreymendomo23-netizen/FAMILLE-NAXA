@@ -1,0 +1,4 @@
+# Permissions et gouvernance — BULK 0
+Date : 01/12/2026. Préparation uniquement. Les propositions ne valent ni autorisation ni qualification.
+
+AGENTS.md vérifié au blob df5abeeae4200f278320d87cdc3bdb5a521c046c : main uniquement, pas de branche/PR sans demande explicite. GitHub get_repo retourne admin/maintain/pull/push/triage=true; API branch protection 403; rulesets visibles []. Ce ne sont pas des autorisations de production. BULK0 : lecture de toutes sources permises; écriture uniquement docs/bulk0 sur main selon mandat; donneurs et branches applicatives lecture seule. Work : proposition non approuvée de huit propriétaires par produit et un intégrateur commun, path allowlist, leases SHA, aucun force push, merge, publication, dépense ou migration production sans autorisation distincte. Vérifier règles réelles et autorisation avant activation.

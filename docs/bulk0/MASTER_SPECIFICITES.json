@@ -1,0 +1,42 @@
+{
+  "status": "preliminary_from_master_and_CDC_headings",
+  "entries": {
+    "NAXA SERVICES": [
+      "service-écart/planning",
+      "architectures B/C réunions"
+    ],
+    "ZIPPLE": [
+      "QR table sans compte",
+      "Restaurant vs Snack-Bar, livraison Restaurant",
+      "stock/consignes/production"
+    ],
+    "LOYABLE": [
+      "baux/cautions/quittances",
+      "marketplace et maintenance"
+    ],
+    "GRILLAD": [
+      "vente directe",
+      "ZIPPLE Connect seule exception",
+      "pas de production avancée"
+    ],
+    "WIDEMEET": [
+      "média/consentement",
+      "identité centrale",
+      "minutes/votes"
+    ],
+    "BOOTIK": [
+      "14 profils détaillants",
+      "univers distributeurs distinct"
+    ],
+    "NAXA SECURITY": [
+      "matériel virtuel vs physique",
+      "commandes sensibles/incendie"
+    ],
+    "COTIZ": [
+      "gestion documentaire, aucune garde de fonds",
+      "cycles/parts/tours/DRAW",
+      "Trust/solidarité/votes"
+    ]
+  },
+  "rule": "not exhaustive; use exact CDC references in next pass; no transfer of donor rights"
+}

@@ -110,5 +110,276 @@
       "sha": "8906057598d29284fcd2e5175d02eed9f02c2905",
       "status": "inventory_only"
     }
-  ]
+  ],
+  "refresh": {
+    "date": "2026-12-01",
+    "main": "f08eea258cd830e2ae86a89c81c9972fcd3b505a",
+    "all_heads": [
+      {
+        "branch": "cotiz-auth-only-20261130",
+        "sha": "8906057598d29284fcd2e5175d02eed9f02c2905"
+      },
+      {
+        "branch": "cotiz-b1-closure-20261130",
+        "sha": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3"
+      },
+      {
+        "branch": "docs/bootik-v1.1-2026-11-21",
+        "sha": "51a4f3fc0588e465c574027e723dfa774768c406"
+      },
+      {
+        "branch": "docs/widemeet-ecosystem-v2-20261127",
+        "sha": "4b4d212ffbcdb20e45517e1d5eb3065969e3e8f0"
+      },
+      {
+        "branch": "feat/bootik-retail-foundation-2026-11-22",
+        "sha": "24086e6b67f95844db1781a821ea6a9f42459ff3"
+      },
+      {
+        "branch": "feat/bootik-retail-foundation-mainline-2026-11-22",
+        "sha": "8ac6277e9da35b64477f1dca705655129674f069"
+      },
+      {
+        "branch": "fix/prompt-0-green-20261117",
+        "sha": "0d44b81524ee1359203d2d759bb6b75e71576aa6"
+      },
+      {
+        "branch": "main",
+        "sha": "f08eea258cd830e2ae86a89c81c9972fcd3b505a"
+      },
+      {
+        "branch": "test/widemeet-b4-qualification-20261127",
+        "sha": "08fc64e0facee125f93a3c010fb359305589674c"
+      },
+      {
+        "branch": "test/widemeet-b6-qualification-20261127",
+        "sha": "0963b9183fc13538ff5e3bfa6f37f422e9598e74"
+      },
+      {
+        "branch": "test/widemeet-bulk-metier-b2-20261127",
+        "sha": "2c4ae7c91a169e72d5974e643fe8583f823dcadf"
+      },
+      {
+        "branch": "test/widemeet-bulk-metier-b3-20261127",
+        "sha": "3adea3c56d9bbdada523b17977d572a87eb3d814"
+      },
+      {
+        "branch": "test/widemeet-bulk-metier-b4-20261127",
+        "sha": "a7a0a54f459e78614ebf609c64dbe7244be28f6a"
+      },
+      {
+        "branch": "test/widemeet-bulk-metier-b5-b6-20261127",
+        "sha": "57f0201c4d283323982067ea3f586e75e026e69c"
+      },
+      {
+        "branch": "test/widemeet-parallel-20261127",
+        "sha": "5fc10aacec3af0d0eab8728c11ea0329c4568e90"
+      },
+      {
+        "branch": "test/widemeet-product-bulk-20261128",
+        "sha": "28ca75671b3d8632819a286997a2a5904272752c"
+      },
+      {
+        "branch": "test/widemeet-qualification-20261126",
+        "sha": "b281845d6b0975694ebd07b45b5fcdc3ec127ff7"
+      },
+      {
+        "branch": "test/widemeet-wave02-20261127",
+        "sha": "c4092395e8257a3772fc55ef08ac37423b013383"
+      },
+      {
+        "branch": "test/widemeet-wave02-b3-20261127",
+        "sha": "b208644f5eeb9c17aea01ae5c8d0ddc8e472ff0c"
+      },
+      {
+        "branch": "test/widemeet-wave02-b5-20261127",
+        "sha": "6aacda4f237c41e129629a159b5ffb3972f3d884"
+      },
+      {
+        "branch": "test/widemeet-wave03-20261127",
+        "sha": "309e33e6f5a360ca2e126eb21d080be9d173b0a1"
+      },
+      {
+        "branch": "test/widemeet-wave04-20261127",
+        "sha": "82640a34a4a7750234ff17076c4560a67e655ab1"
+      },
+      {
+        "branch": "test/widemeet-wave05-20261127",
+        "sha": "b6efc772555e526200a5d108cf1aaf4b415ed68c"
+      },
+      {
+        "branch": "test/widemeet-wave06-20261127",
+        "sha": "a0d0432f2e4d9a4cdc440c4ad6d07f03f4f40bfb"
+      },
+      {
+        "branch": "test/widemeet-wave07-20261127",
+        "sha": "183ee2a87bf4ce0ba7c6f180b6b21d3c83f3efb9"
+      },
+      {
+        "branch": "work/bootik-n0-20261126",
+        "sha": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b"
+      },
+      {
+        "branch": "work/grillad-foundation-20261127",
+        "sha": "71dd4a1d41a6578810a99ef6965b260df7125fdb"
+      },
+      {
+        "branch": "work/loyable-capitalisation-20261129",
+        "sha": "71264df36d23806cc55e46e47427264d3a2126b3"
+      },
+      {
+        "branch": "work/loyable-continuity-20261121",
+        "sha": "877c895cf61e62d90d91e52d5606a8f136682e9b"
+      },
+      {
+        "branch": "work/naxa-control-20261128",
+        "sha": "740f63921108661b23227893535feaac029a016f"
+      },
+      {
+        "branch": "work/naxa-portal-motion-20261129",
+        "sha": "ef0181ccbb144ff1583d40229ce34eb7c4de7dd0"
+      },
+      {
+        "branch": "work/naxa-security-completion-20261128",
+        "sha": "59badbe48f9d125db3d8e130cc881546b5f25bd5"
+      },
+      {
+        "branch": "work/naxa-services-completion-20261120",
+        "sha": "ab29e110e49ee7939ae0928244a80fe167a285f5"
+      },
+      {
+        "branch": "work/naxa-services-loyable-bridge-20261130",
+        "sha": "13bdd4e686998d0b6f4c659a52e42c3a97d2ab6b"
+      },
+      {
+        "branch": "work/widemeet-b1-20261127",
+        "sha": "d37314c1b2469693fe228d394ea26291dc632910"
+      },
+      {
+        "branch": "work/widemeet-b3-ia-20261127",
+        "sha": "c6a273e38fd59eed9e55d34bc466f8f3c038592c"
+      },
+      {
+        "branch": "work/widemeet-b4-20261127",
+        "sha": "4a52d5e79be246078e3258e8a997eadc70354c68"
+      },
+      {
+        "branch": "work/widemeet-b5-20261127",
+        "sha": "4d2d563e1081ee12074a5d2585802129503f755a"
+      },
+      {
+        "branch": "work/widemeet-b6-20261127",
+        "sha": "120667064b84dff4fdfe95ff9168d6004ce85f26"
+      },
+      {
+        "branch": "work/widemeet-b6-campaign2-20261127",
+        "sha": "4a9b6c366f6a4e59f2cb1206d747c48ae2ab44e5"
+      },
+      {
+        "branch": "work/widemeet-central-naxa-20261128",
+        "sha": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5"
+      },
+      {
+        "branch": "work/widemeet-cloudflare-firebase-20261128",
+        "sha": "1b698123b31abd38a94e43bd508f04093007f27e"
+      },
+      {
+        "branch": "work/widemeet-integration-b1-b6-20261127",
+        "sha": "c426ecda12f4eef13e3043969fedea990296275e"
+      },
+      {
+        "branch": "work/widemeet-n0-20261126",
+        "sha": "12faba3c749f89036d7a2bf08de95834d0c70ea4"
+      },
+      {
+        "branch": "work/widemeet-v2-bulk01",
+        "sha": "a75468bacc86a7855773cccf8a0a1811460b59af"
+      },
+      {
+        "branch": "work/widemeet-visual-design-20261128",
+        "sha": "1fd38cba60709878c59904945483f8e51fc37ffb"
+      },
+      {
+        "branch": "work/zipple-completion-20261126",
+        "sha": "f376a4ec46201df7c458a0f42e6b29ea914ccd01"
+      }
+    ],
+    "primary_unchanged": true,
+    "pagination": "page 1 returned 47 branches; page 2 empty",
+    "comparisons": [
+      {
+        "branch": "work/naxa-services-loyable-bridge-20261130",
+        "base": "ab29e110",
+        "head": "13bdd4e686998d0b6f4c659a52e42c3a97d2ab6b",
+        "status": "ahead",
+        "ahead": 1,
+        "behind": 0,
+        "files": 7
+      },
+      {
+        "branch": "cotiz-auth-only-20261130",
+        "base": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+        "head": "8906057598d29284fcd2e5175d02eed9f02c2905",
+        "status": "behind",
+        "ahead": 0,
+        "behind": 17,
+        "files": 0
+      },
+      {
+        "branch": "work/widemeet-integration-b1-b6-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "c426ecda12f4eef13e3043969fedea990296275e",
+        "status": "ahead",
+        "ahead": 13,
+        "behind": 0,
+        "files": 58
+      },
+      {
+        "branch": "work/widemeet-cloudflare-firebase-20261128",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "1b698123b31abd38a94e43bd508f04093007f27e",
+        "status": "behind",
+        "ahead": 0,
+        "behind": 6,
+        "files": 0
+      },
+      {
+        "branch": "work/widemeet-visual-design-20261128",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "1fd38cba60709878c59904945483f8e51fc37ffb",
+        "status": "behind",
+        "ahead": 0,
+        "behind": 5,
+        "files": 0
+      },
+      {
+        "branch": "test/widemeet-product-bulk-20261128",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "28ca75671b3d8632819a286997a2a5904272752c",
+        "status": "ahead",
+        "ahead": 12,
+        "behind": 0,
+        "files": 64
+      },
+      {
+        "branch": "work/widemeet-b6-campaign2-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "4a9b6c366f6a4e59f2cb1206d747c48ae2ab44e5",
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 106,
+        "files": 26
+      },
+      {
+        "branch": "docs/widemeet-ecosystem-v2-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "4b4d212ffbcdb20e45517e1d5eb3065969e3e8f0",
+        "status": "diverged",
+        "ahead": 15,
+        "behind": 47,
+        "files": 5
+      }
+    ],
+    "remaining": "Compare other relevant complementary branches to product reference and compare both WideMeet descendants to each other. Branch name/date or ahead count does not establish canonical or qualified head. No merge authorized."
+  }
 }

@@ -1,0 +1,32 @@
+{
+  "status": "historical_index_not_requalified",
+  "source": "MASTER_CONTINUITE §2, §5 and source manifests",
+  "runs": [
+    46227531847,
+    46527273722,
+    46527273713,
+    46526267570,
+    46196534047,
+    46119148033,
+    46193377285,
+    46195417708,
+    46450613638,
+    46450613615
+  ],
+  "schema": [
+    "requirement_id",
+    "platform",
+    "scenario",
+    "fixture",
+    "assertions",
+    "positive_negative",
+    "commit",
+    "run_id",
+    "job_id",
+    "artifact",
+    "terminal_result",
+    "scope",
+    "limitations"
+  ],
+  "plan": "Deduplicate by assertion and invariant, not by test name. Map missing coverage; separate builds, local, integrated hosted and physical. Use local loopback only, unique ports and lock files, no paid jobs or dispatch during this pass. No new tests executed."
+}
