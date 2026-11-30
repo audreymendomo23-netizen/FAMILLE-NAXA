@@ -411,3 +411,7 @@ Sur e03a656 : 4/5 workflows SUCCESS, 8/9 jobs SUCCESS. E50–E54 Web PASS, E55 F
 
 ### Passe de fermeture §58 — 30 novembre 2026
 Rejeu 1dd7f407 : DRAW 3/3 SUCCESS, E55 franchit chiffrement/isolation/retour propriétaire puis échoue à perte d'accusé. 9c00753 corrige interception et sept diagnostics TypeScript COTIZ ; 0b69b6f ajoute preuves Android consentement SMS, double SMS, période registre et postcondition SQL d'unicité de l'outbox. B2-10.08,12.05,13.03,X.05 directement concernés, nouvelles recettes non terminales. Campagnes 46415566743/46415566834/46415566971/46415568165. Voir continuité §58. Les 24 réserves strictes restent ouvertes, dont X.07 cible hébergée non autorisée et X.08 qualification croisée B6. 37/61 V historiques, 24 J, aucun nouveau vert strict. B3 fermé.
+
+
+### Corrections prioritaires §59 — 30 novembre 2026
+E55 Web corrigé et 75/75 (55/55 B2), 24/24 mappés PASS sur 9c00753 et 0b69b6f. DRAW SUCCESS ; Android connecté 0b69b6f échec compilation corrigé 34017d99. 8e47d49 validation des périodes et PDF natif à partir du registre serveur, 79ffeb04 libellés FR/EN et accessibilité radio, 2b4b952 assertions et déclenchement natif. B2-13.03/X.05 renforcés ; B2-10.08/12.05 Android à qualifier. Runs 46417127967/46417128131/46417128123 non terminaux au contrôle. TypeScript COTIZ vert, erreurs SDK et SQL commun hors périmètre restent ouvertes. Aucun nouveau vert strict ; 37/61 historiques, 24 J. Voir continuité §59, B3 fermé.
