@@ -1,0 +1,65 @@
+name: COTIZ B3 — fonctionnalités métier et interactions
+on:
+  push:
+    branches: [cotiz-b1-closure-20261130]
+    paths:
+      - 'docs/cotiz/b3/qualification-metier/**'
+      - '.github/workflows/cotiz-b3-business.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  business:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [governance, elections, mandates, trust, cases]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.75.0
+      - name: Installer les candidats dans un environnement éphémère
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b3-local"
+          cd "$RUNNER_TEMP/b3-local"
+          supabase init
+          supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
+          supabase status -o env > "$RUNNER_TEMP/b3-local.env"
+          set -a; source "$RUNNER_TEMP/b3-local.env"; set +a
+          case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1;; esac
+          cd "$GITHUB_WORKSPACE"
+          for s in schema.sql schema-extension.sql private-storage.sql capacity-and-suspended-history.sql invitation-links.sql mandate-integrity.sql; do
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/$s"
+          done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/cotiz/b2/candidat-2026-11-29/finance.sql
+          for s in governance.sql completion.sql mandates-formula.sql residual-paths.sql secret-issuer.sql page-read-model.sql; do
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "docs/cotiz/b3/candidat-metier/$s"
+          done
+      - name: Exécuter les parcours métier indépendants et intermodules
+        shell: bash
+        run: |
+          set -euo pipefail
+          set -a; source "$RUNNER_TEMP/b3-local.env"; set +a
+          case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1;; esac
+          npm install --prefix "$RUNNER_TEMP/b3-business-tools" --no-save --ignore-scripts --no-audit --no-fund pg@8.13.3
+          NODE_PATH="$RUNNER_TEMP/b3-business-tools/node_modules" B3_BUSINESS_RESULT="$RUNNER_TEMP/b3-business-${{ matrix.suite }}.json" node docs/cotiz/b3/qualification-metier/business.cjs "${{ matrix.suite }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b3-business-${{ matrix.suite }}
+          path: ${{ runner.temp }}/b3-business-${{ matrix.suite }}.json
+          if-no-files-found: warn
+      - name: Arrêt local
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/b3-local/supabase/config.toml" ]; then cd "$RUNNER_TEMP/b3-local"; supabase stop --no-backup; fi

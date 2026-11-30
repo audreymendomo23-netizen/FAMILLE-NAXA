@@ -1,0 +1,132 @@
+{
+  "scenarios": [
+    {
+      "suite": "governance",
+      "scenario": "G01 réunion et convocations visibles uniquement aux destinataires"
+    },
+    {
+      "suite": "governance",
+      "scenario": "G02 présence représentée et mandataire invalide"
+    },
+    {
+      "suite": "governance",
+      "scenario": "G03 quorum vers PV, validation distincte, empreinte et gel"
+    },
+    {
+      "suite": "governance",
+      "scenario": "G04 présence attestée seulement après PV publié"
+    },
+    {
+      "suite": "governance",
+      "scenario": "G05 candidature propre et désistement"
+    },
+    {
+      "suite": "governance",
+      "scenario": "G06 modification de règlement, refus de membre ordinaire"
+    },
+    {
+      "suite": "elections",
+      "scenario": "E01 nomination à un tour, publication et observation"
+    },
+    {
+      "suite": "elections",
+      "scenario": "E02 double vote, rejeu et vote avant ouverture"
+    },
+    {
+      "suite": "elections",
+      "scenario": "E03 absence de quorum et refus de second tour"
+    },
+    {
+      "suite": "elections",
+      "scenario": "E04 deux tours, qualification et vote distinct par tour"
+    },
+    {
+      "suite": "elections",
+      "scenario": "E05 pondération issue des parts et changement après gel"
+    },
+    {
+      "suite": "elections",
+      "scenario": "E06 pondération réelle et majorité"
+    },
+    {
+      "suite": "elections",
+      "scenario": "E07 secret interdit tant que non qualifié"
+    },
+    {
+      "suite": "elections",
+      "scenario": "E08 recours électoral bloque mandat"
+    },
+    {
+      "suite": "mandates",
+      "scenario": "M01 élection, nomination, acceptation, validation et application"
+    },
+    {
+      "suite": "mandates",
+      "scenario": "M02 refus de mandat et validation impossible"
+    },
+    {
+      "suite": "mandates",
+      "scenario": "M03 passation, consentements, changement atomique et PV"
+    },
+    {
+      "suite": "mandates",
+      "scenario": "M04 passation du créateur doit rester bloquée"
+    },
+    {
+      "suite": "trust",
+      "scenario": "T01 pas de score sans formule approuvée, auto approbation refusée"
+    },
+    {
+      "suite": "trust",
+      "scenario": "T02 présence attestée vers indice interne"
+    },
+    {
+      "suite": "trust",
+      "scenario": "T03 cycle clôturé et certificat, empreinte et accès"
+    },
+    {
+      "suite": "trust",
+      "scenario": "T04 refus certificat cycle ouvert"
+    },
+    {
+      "suite": "trust",
+      "scenario": "T05 consentement, partage minimal, révocation"
+    },
+    {
+      "suite": "trust",
+      "scenario": "T06 faits engagements déduits des règlements confirmés"
+    },
+    {
+      "suite": "cases",
+      "scenario": "C01 signalement, affectation, réponses, médiation, décision, clôture"
+    },
+    {
+      "suite": "cases",
+      "scenario": "C02 contradictoire, conflit et version obsolète"
+    },
+    {
+      "suite": "cases",
+      "scenario": "C03 appel par les parties, autre décideur, clôture"
+    },
+    {
+      "suite": "cases",
+      "scenario": "C04 sanction et Trust seulement après clôture définitive"
+    },
+    {
+      "suite": "cases",
+      "scenario": "C05 coffre de preuve, refus faux fichier et autre membre"
+    },
+    {
+      "suite": "cases",
+      "scenario": "C06 preuve privée non liée au dossier refusée"
+    }
+  ],
+  "remaining": [
+    "Vote secret officiel bloqué : seule recette de refus à ce stade",
+    "Passation des droits historiques du créateur : refus attendu",
+    "Passation financière complète avec caisse et inventaire B2",
+    "Attache d'un fichier réellement scanné et transport anonyme",
+    "Toutes variantes des mandats, arbitrage des égalités et règles de Trust définitives",
+    "E2E UI → gateway réel → SQL pour les 75 actions ; campagne actuelle appelle directement les fonctions SQL"
+  ]
+}
