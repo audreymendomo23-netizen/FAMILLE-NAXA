@@ -47,7 +47,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
     const field=chat.getByRole("textbox",{name:"Votre message"}),send=chat.getByRole("button",{name:"Envoyer",exact:true});
     await field.fill("studio à Douala, quartier Akwa, moins de 25000");await send.click();
     await chat.getByText("N5 public fixture",{exact:true}).waitFor();await chat.getByText("Messages restants : 19",{exact:true}).waitFor();
-    await chat.getByRole("button",{name:"Consulter l’annonce"}).first().click();await market.locator("#annonce").getByRole("heading",{name:"N5 public fixture",exact:true}).waitFor();
+    await chat.locator("article").filter({hasText:"N5 public fixture"}).getByRole("button",{name:"Consulter l’annonce"}).click();await market.locator("#annonce").getByRole("heading",{name:"N5 public fixture",exact:true}).waitFor();
     await launcher.click();await field.fill("budget 1");await send.click();await chat.getByText("Messages restants : 18",{exact:true}).waitFor();await chat.getByText("Aucune correspondance trouvée",{exact:false}).waitFor();
     await pg.keyboard.press("Escape");assert.equal(await chat.count(),0);
     await pg.setViewportSize({width:390,height:844});await launcher.click();const box=await chat.boundingBox();assert.ok(box&&box.x>=0&&box.x+box.width<=391&&box.y>=0);await pg.keyboard.press("Escape");
