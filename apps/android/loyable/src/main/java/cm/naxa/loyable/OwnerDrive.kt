@@ -30,11 +30,12 @@ internal fun ownerDriveToken(result:AuthorizationResult):String {
 }
 internal data class OwnerDriveFile(val id:String,val name:String,val size:Long,val created:String)
 internal class OwnerDriveExpired:IllegalStateException("Google authorization expired")
-internal object OwnerDrive {
-    private const val base="https://www.googleapis.com/drive/v3/files"
-    private const val upload="https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,createdTime"
-    private const val limit=15000000
-    private const val folderQuery="trashed = false and mimeType = 'application/vnd.google-apps.folder' and appProperties has { key='loyable' and value='backup-folder-v1' }"
+internal object OwnerDrive : OwnerDriveClient()
+internal open class OwnerDriveClient(private val connection:(URL)->HttpURLConnection={it.openConnection() as HttpURLConnection}) {
+    private val base="https://www.googleapis.com/drive/v3/files"
+    private val upload="https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,createdTime"
+    private val limit=15000000
+    private val folderQuery="trashed = false and mimeType = 'application/vnd.google-apps.folder' and appProperties has { key='loyable' and value='backup-folder-v1' }"
     internal fun safeId(id:String):String { require(id.matches(Regex("[A-Za-z0-9_-]{1,200}")));return id }
     private fun enc(s:String)=URLEncoder.encode(s,"UTF-8")
     internal fun bounded(input:InputStream,max:Int):ByteArray=input.use { stream ->
@@ -45,7 +46,7 @@ internal object OwnerDrive {
     }
     private fun request(token:String,url:String,method:String="GET",type:String?=null,body:ByteArray?=null,max:Int=2*1024*1024):ByteArray {
         require(token.isNotBlank())
-        val c=URL(url).openConnection() as HttpURLConnection
+        val c=connection(URL(url))
         try {
             c.instanceFollowRedirects=false;c.connectTimeout=15000;c.readTimeout=30000;c.requestMethod=method
             c.setRequestProperty("Authorization","Bearer "+token)
@@ -82,7 +83,7 @@ internal object OwnerDrive {
     }
     fun put(token:String,archive:ByteArray):String {
         require(archive.size in 1..limit)
-        val a=JSONObject(archive.toString(Charsets.UTF_8));require(a.getString("format")=="LOYABLE-CORE-1"&&a.getString("ciphertext").isNotBlank()&&a.getString("kdf")=="PBKDF2-SHA256")
+        val a=JSONObject(archive.toString(Charsets.UTF_8));require(a.getString("format")=="LOYABLE-CORE-1"&&a.getString("ciphertext").isNotBlank()&&a.getString("kdf")=="PBKDF2-SHA256"&&a.getInt("iterations")==600000&&android.util.Base64.decode(a.getString("salt"),android.util.Base64.DEFAULT).size==16&&android.util.Base64.decode(a.getString("iv"),android.util.Base64.DEFAULT).size==12&&android.util.Base64.decode(a.getString("ciphertext"),android.util.Base64.DEFAULT).size>=16)
         val parent=requireNotNull(folder(token,true));val boundary="loyable_"+UUID.randomUUID()
         val name="LOYABLE-"+java.time.Instant.now().toString().replace(':','-').replace('.','-')+".lybackup"
         val meta=JSONObject().put("name",name).put("parents",org.json.JSONArray().put(parent)).put("mimeType","application/json").put("appProperties",JSONObject().put("loyable","encrypted-archive-v1"))
@@ -100,7 +101,7 @@ internal object OwnerDrive {
     // Token revocation does not require expanding scopes to obtain a Google account identity.
     fun revoke(token:String){
         require(token.isNotBlank())
-        val c=URL("https://oauth2.googleapis.com/revoke").openConnection() as HttpURLConnection
+        val c=connection(URL("https://oauth2.googleapis.com/revoke"))
         try{
             c.instanceFollowRedirects=false;c.connectTimeout=15000;c.readTimeout=15000;c.requestMethod="POST";c.doOutput=true
             c.setRequestProperty("Content-Type","application/x-www-form-urlencoded")

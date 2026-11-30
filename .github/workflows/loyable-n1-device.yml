@@ -49,6 +49,10 @@ jobs:
           passed={(c.get('classname'),c.get('name')) for f in files for c in ET.parse(f).getroot().iter('testcase') if not any(c.find(x) is not None for x in ['failure','error','skipped'])}
           assert ('cm.naxa.loyable.ReminderReadStoreTest','persistentScopeReplayAndInvalidReceipt') in passed,passed
           assert ('cm.naxa.loyable.PrivateDraftStoreTest','privateAttachmentPersistenceIsolationAndDeletion') in passed,passed
+          required={'emptyAndPaginatedList','folderCreationAndEncryptedUpload','plaintextAndMalformedArchivesRejectedBeforeNetwork','onlyListedFileAndSizeCanDownload','repeatedPagesAndDuplicateFoldersFailClosed','unauthorizedAndRedirectDoNotRetryOrLeak','revokeOnlyReportsSuccessOnConfirmedResponse','wrongPhraseAndTamperFail'}
+          actual={n for c,n in passed if c=='cm.naxa.loyable.OwnerDriveInstrumentedTest'}
+          assert required <= actual, (required-actual,passed)
+          print('LOYABLE_CAP35_NATIVE_DRIVE_PASS: 8/8 transport and archive scenarios passed without skip')
           print('LOYABLE_N3_NATIVE_STORE_PASS: both N3 instrumentation tests passed without skip')
           PY
       - uses: actions/upload-artifact@v4
