@@ -65,6 +65,7 @@ jobs:
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n3/schema.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n4/schema.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n5/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n6/schema.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n3/storage.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
