@@ -43,7 +43,7 @@ class RealNativeJourneysTest{
   return LoyableAuth(rule.activity,"https://localhost:4444/auth",f.getString("anon")){u->if(offline())throw java.io.IOException("Synthetic transport interruption");(u.openConnection() as HttpsURLConnection).apply{sslSocketFactory=ssl.socketFactory}}
  }
  private fun text(tag:String):String{rule.waitUntil(15000){rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()};return rule.onNodeWithTag(tag).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString(""){it.text}}
- private fun click(label:String){rule.waitUntil(15000){rule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()};rule.onNodeWithText(label).performScrollTo().performClick()}
+ private fun click(label:String){val matcher=hasText(label) and hasClickAction() and isEnabled();try{rule.waitUntil(15000){rule.onAllNodes(matcher).fetchSemanticsNodes().size==1}}catch(e:Exception){throw AssertionError("Missing enabled action: "+label,e)};rule.onNode(matcher).performScrollTo().assertIsEnabled().performClick()}
  private fun readyTag(tag:String){try{rule.waitUntil(20000){rule.onAllNodes(hasTestTag(tag) and isEnabled()).fetchSemanticsNodes().size==1}}catch(e:Exception){throw AssertionError("Missing enabled node: "+tag,e)}}
  private fun refreshAdvanced(){readyTag("advanced-refresh");rule.onNodeWithTag("advanced-refresh").assertIsEnabled().performScrollTo().performClick();readyTag("advanced-refresh");rule.onNodeWithText("Demande refusée ou indisponible").assertDoesNotExist()}
  private fun advancedTab(i:Int){val tag="advanced-tab-"+i;readyTag(tag);rule.onNodeWithTag(tag).assertIsEnabled().performScrollTo().performClick()}
@@ -105,7 +105,7 @@ class RealNativeJourneysTest{
   rule.onNodeWithText("Créer le compte bailleur").assertDoesNotExist()
   click("Configurer ou vérifier");val seed=text("central-totp-seed");fill("central-totp-code",totp(seed));click("Vérifier")
   visible("Créer le compte bailleur");fill("central-org","Android fixture organization");fill("central-name","Android fixture owner");fill("central-note","Identity checked by fixture only");click("Créer le compte bailleur")
-  val id=text("central-login");val pw=text("central-password");val newOwner=api.login(id,pw,false);assertTrue(newOwner.role=="owner"&&newOwner.mustChange&&newOwner.org!=initial.org)
+  rule.waitUntil(20000){rule.onAllNodesWithTag("central-login").fetchSemanticsNodes().isNotEmpty()||rule.onAllNodesWithText("Impossible de traiter la demande.").fetchSemanticsNodes().isNotEmpty()};rule.onNodeWithText("Impossible de traiter la demande.").assertDoesNotExist();val id=text("central-login");val pw=text("central-password");val newOwner=api.login(id,pw,false);assertTrue(newOwner.role=="owner"&&newOwner.mustChange&&newOwner.org!=initial.org)
   click("Masquer définitivement")
   fill("central-referral-review-id",id);click("Consulter le bailleur")
   assertTrue(text("central-referral-review-result").contains("none"))
