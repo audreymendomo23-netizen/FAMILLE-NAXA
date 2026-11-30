@@ -1,4 +1,5 @@
 // Adapted from NAXA SERVICES Auth API and ZIPPLE server-only adapter. No donor tables accessed.
+import {verifyNaxaEnvelope} from "../n6/naxa-envelope.mjs";
 import {handleBillingAction,billingActions} from "../n2/billing-handler.mjs";
 import {parseSubscriptionCredit} from "../n2/subscription-credit.mjs";
 import {privateAttachment,privateActions} from "../n3/private-storage.mjs";
@@ -9,7 +10,7 @@ const idFormat=/^LY-[A-Z0-9]{4,12}$/;
 const hash=async x=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))).map(b=>b.toString(16).padStart(2,"0")).join("");
 const reply=(status,body)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
 function claim(token,key){try{const p=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(atob(p.padEnd(Math.ceil(p.length/4)*4,"=")))[key]}catch{return null}}
-export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnostic=()=>{},mediaOrigin="",mediaAuthSecret="",recordingBucket="",turnUrls="",turnSecret=""}){
+export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnostic=()=>{},mediaOrigin="",mediaAuthSecret="",recordingBucket="",turnUrls="",turnSecret="",supportCallbackSecret="",servicesCallbackSecret=""}){
  if(!url||!anonKey||!serviceKey)throw Error("CONFIG");
  const base=url.replace(/\/$/,"");
  async function call(path,{key=serviceKey,bearer=key,method="GET",body,headers={}}={}){
@@ -44,6 +45,9 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
  const serviceHeaders={apikey:serviceKey,Authorization:"Bearer "+serviceKey};
  return async req=>{
   const routePath=new URL(req.url).pathname;
+  const cb=/\/integration\/(naxa_support|naxa_services)$/.exec(routePath);
+  if(cb){try{const source=cb[1],{id,body}=await verifyNaxaEnvelope(req,source==="naxa_support"?supportCallbackSecret:servicesCallbackSecret);if(!await rpc("ly_n6_remote_receive",{p_source:source,p_event:id,p:body}))return reply(409,{acknowledged:false});return reply(200,{acknowledged:true,idempotency_key:id,remote_ref:id})}catch{return reply(403,{acknowledged:false})}}
+
   const recordingMatch=/\/recording\/(upload|read)\/([0-9a-f-]{36})$/.exec(routePath);
   if(recordingMatch){
    if(!recordingReady||!uuid.test(recordingMatch[2]))return reply(503,{});

@@ -20,12 +20,14 @@ create table public.ly_n6_delivery(
  primary key(event_id,account_id,channel),foreign key(event_id,account_id) references public.ly_n6_notification(event_id,account_id)
 );
 create table public.ly_n6_ticket(
+ central_ref text unique,central_state text,
  id uuid primary key, requester uuid not null references public.ly_auth_accounts(id),org_id uuid not null references public.ly_auth_orgs(id),
  category text not null check(category in ('account','rent','subscription','documents','maintenance','camera','technical')),
  subject text not null check(length(trim(subject)) between 3 and 160),state text not null default 'open' check(state in ('open','assigned','waiting_customer','resolved','closed')),
  assigned_to uuid references public.ly_auth_accounts(id),created_at timestamptz not null default now(),updated_at timestamptz not null default now(),
  foreign key(requester,org_id) references public.ly_auth_accounts(id,org_id)
 );
+create table public.ly_n6_central_message(id uuid primary key,ticket_id uuid not null references public.ly_n6_ticket(id),body text not null check(length(trim(body)) between 1 and 2000),created_at timestamptz not null default now());
 create table public.ly_n6_ticket_message(
  id uuid primary key,ticket_id uuid not null references public.ly_n6_ticket(id),actor uuid not null references public.ly_auth_accounts(id),
  body text not null check(length(trim(body)) between 1 and 4000),internal boolean not null default false,created_at timestamptz not null default now()
@@ -178,20 +180,21 @@ begin
  if not exists(select 1 from public.ly_n6_ticket_message where id=eid and ticket_id=eid and actor=p_actor and body=trim(p->>'message')) then return null;end if;
  return jsonb_build_object('id',eid,'state',t.state);
  elsif p_op='n6_support_list' then
- select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) into rows from (select id,category,subject,state,created_at,updated_at from public.ly_n6_ticket where requester=p_actor or (public.ly_n6_operator(p_actor) and (assigned_to=p_actor or assigned_to is null and state='open')) order by updated_at desc limit 100) x;return jsonb_build_object('rows',rows);
+ select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) into rows from (select id,category,subject,coalesce(central_state,state) as state,central_ref,created_at,updated_at from public.ly_n6_ticket where requester=p_actor or (public.ly_n6_operator(p_actor) and (assigned_to=p_actor or assigned_to is null and state='open')) order by updated_at desc limit 100) x;return jsonb_build_object('rows',rows);
  elsif p_op in ('n6_support_claim','n6_support_messages','n6_support_reply','n6_support_status') then
  rid:=(p->>'ticket_id')::uuid;select * into t from public.ly_n6_ticket where id=rid for update;if not found then return null;end if;
- if p_op='n6_support_claim' then if not public.ly_n6_operator(p_actor) or t.assigned_to is not null or t.state<>'open' then return null;end if;update public.ly_n6_ticket set assigned_to=p_actor,state='assigned',updated_at=now() where id=rid;perform public.ly_n6_emit(gen_random_uuid(),t.org_id,'support.created',rid,null,null,null,null,array['ticket_agent']);return jsonb_build_object('id',rid,'state','assigned');end if;
+ if p_op='n6_support_claim' then if t.central_ref is not null or not public.ly_n6_operator(p_actor) or t.assigned_to is not null or t.state<>'open' then return null;end if;update public.ly_n6_ticket set assigned_to=p_actor,state='assigned',updated_at=now() where id=rid;perform public.ly_n6_emit(gen_random_uuid(),t.org_id,'support.created',rid,null,null,null,null,array['ticket_agent']);return jsonb_build_object('id',rid,'state','assigned');end if;
  if t.requester<>p_actor and not (t.assigned_to=p_actor and public.ly_n6_operator(p_actor)) then return null;end if;
- if p_op='n6_support_messages' then select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at,x.id),'[]'::jsonb) into rows from (select id,actor,body,internal,created_at from public.ly_n6_ticket_message where ticket_id=rid and (not internal or t.assigned_to=p_actor and public.ly_n6_operator(p_actor)) order by created_at desc,id desc limit 100 offset greatest(0,least(coalesce((p->>'offset')::integer,0),10000))) x;return jsonb_build_object('rows',rows);end if;
- if t.state='closed' then return null;end if;
+ if p_op='n6_support_messages' then select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at,x.id),'[]'::jsonb) into rows from (select * from (select id,actor,body,internal,created_at from public.ly_n6_ticket_message where ticket_id=rid and (not internal or t.assigned_to=p_actor and public.ly_n6_operator(p_actor)) union all select id,null::uuid as actor,body,false as internal,created_at from public.ly_n6_central_message where ticket_id=rid) combined order by created_at desc,id desc limit 100 offset greatest(0,least(coalesce((p->>'offset')::integer,0),10000))) x;return jsonb_build_object('rows',rows);end if;
+ if t.state='closed' or t.central_state='closed' or t.central_ref is not null and t.requester<>p_actor then return null;end if;
  if p_op='n6_support_reply' then
  flag:=coalesce((p->>'internal')::boolean,false);if flag and t.requester=p_actor then return null;end if;eid:=(p->>'event_id')::uuid;
  insert into public.ly_n6_ticket_message(id,ticket_id,actor,body,internal) values(eid,rid,p_actor,trim(p->>'message'),flag) on conflict do nothing;
  if not found then if not exists(select 1 from public.ly_n6_ticket_message where id=eid and ticket_id=rid and actor=p_actor and body=trim(p->>'message') and internal=flag) then return null;end if;return jsonb_build_object('id',eid);end if;
  if not flag then update public.ly_n6_ticket set updated_at=now(),state=case when t.requester=p_actor then case when assigned_to is null then 'open' else 'assigned' end else 'waiting_customer' end where id=rid;perform public.ly_n6_emit(eid,t.org_id,'support.reply',rid,null,null,null,null,case when t.requester=p_actor then array['ticket_agent'] else array['ticket_owner'] end);end if;return jsonb_build_object('id',eid);
  end if;
- nxt:=p->>'state';if not ((t.assigned_to=p_actor and public.ly_n6_operator(p_actor) and nxt in ('assigned','waiting_customer','resolved')) or (t.requester=p_actor and t.state='resolved' and nxt='closed')) then return null;end if;
+ nxt:=p->>'state';if t.central_ref is not null and not (t.requester=p_actor and t.central_state='resolved' and nxt='closed') then return null;end if;
+ if not ((t.assigned_to=p_actor and public.ly_n6_operator(p_actor) and nxt in ('assigned','waiting_customer','resolved')) or (t.requester=p_actor and coalesce(t.central_state,t.state)='resolved' and nxt='closed')) then return null;end if;
  if t.state<>nxt then update public.ly_n6_ticket set state=nxt,updated_at=now() where id=rid;perform public.ly_n6_emit(gen_random_uuid(),t.org_id,'support.status',rid,null,null,null,null,array['ticket_owner','ticket_agent']);end if;return jsonb_build_object('state',nxt);
  elsif p_op='n6_gateway_enroll' then
  if role<>'owner' or not public.ly_bill_active(p_org) or p->>'privacy_approved' is distinct from 'true' then return null;end if;rid:=(p->>'site_id')::uuid;
@@ -357,7 +360,7 @@ declare x record;
 begin
  select o.id,o.kind,m.id as mission_id,m.org_id,m.category,m.city,m.neighborhood,m.description,m.provider_id into x from public.ly_n6_mission_outbox o join public.ly_n5_mission m on m.id=o.mission_id where o.state='queued' and ((o.kind='withdraw' and m.state='withdrawn') or (o.kind<>'withdraw' and m.state='pending_transmission' and public.ly_bill_active(m.org_id))) order by o.created_at,o.id limit 1 for update of o skip locked;
  if not found then return null;end if;update public.ly_n6_mission_outbox set state='dispatching' where id=x.id;
- return to_jsonb(x)-'org_id';
+ return to_jsonb(x)-'org_id'||jsonb_build_object('app','loyable');
 end $f$;
 create function public.ly_n6_mission_ack(p_id uuid,p_outcome text,p_remote_ref text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
 declare x public.ly_n6_mission_outbox;m public.ly_n5_mission;
@@ -1126,15 +1129,15 @@ end $f$;
 -- Signed external integration queue. A local ticket/mission is never marked remotely accepted without an acknowledged transport.
 create table public.ly_n6_external_outbox(
  id uuid primary key default gen_random_uuid(),destination text not null check(destination in ('naxa_support','naxa_services')),kind text not null check(kind in ('ticket','ticket_reply','ticket_state','provider_message')),object_id uuid not null,event_id uuid not null,payload jsonb not null,
- state text not null default 'queued' check(state in ('queued','dispatching','acknowledged','failed','unknown')),remote_ref text,changed_at timestamptz not null default now(),unique(destination,kind,event_id)
+ state text not null default 'queued' check(state in ('queued','dispatching','acknowledged','failed','unknown')),remote_ref text,created_at timestamptz not null default clock_timestamp(),changed_at timestamptz not null default now(),unique(destination,kind,event_id)
 );
 create function public.ly_n6_external_event() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
 begin
  if TG_TABLE_NAME='ly_n6_ticket' then
- if TG_OP='INSERT' then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket',new.id,new.id,jsonb_build_object('app','loyable','ticket_id',new.id,'category',new.category,'subject',new.subject)) on conflict do nothing;
+ if TG_OP='INSERT' then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket',new.id,new.id,jsonb_build_object('app','loyable','ticket_id',new.id,'requester_id',new.requester,'org_id',new.org_id,'category',new.category,'subject',new.subject)) on conflict do nothing;
  elsif old.state<>new.state then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket_state',new.id,gen_random_uuid(),jsonb_build_object('app','loyable','ticket_id',new.id,'state',new.state));end if;
  elsif TG_TABLE_NAME='ly_n6_ticket_message' then
- if not new.internal then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket_reply',new.ticket_id,new.id,jsonb_build_object('app','loyable','ticket_id',new.ticket_id,'message_id',new.id,'body',new.body)) on conflict do nothing;end if;
+ if not new.internal and exists(select 1 from public.ly_n6_ticket where id=new.ticket_id and requester=new.actor) then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket_reply',new.ticket_id,new.id,jsonb_build_object('app','loyable','ticket_id',new.ticket_id,'message_id',new.id,'body',new.body)) on conflict do nothing;end if;
  elsif TG_TABLE_NAME='ly_n5_message' then
  if new.actor is not null and new.state='pending_transmission' then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_services','provider_message',new.conversation_id,new.id,jsonb_build_object('app','loyable','conversation_id',new.conversation_id,'message_id',new.id,'body',new.body)) on conflict do nothing;end if;
  end if;return new;
@@ -1146,7 +1149,7 @@ create function public.ly_n6_external_claim(p_destination text) returns jsonb la
 declare x public.ly_n6_external_outbox;
 begin
  update public.ly_n6_external_outbox set state='unknown',changed_at=now() where destination=p_destination and state='dispatching' and changed_at<now()-interval '10 minutes';
- select * into x from public.ly_n6_external_outbox o where o.destination=p_destination and o.state='queued' and (o.kind<>'provider_message' or exists(select 1 from public.ly_n5_conversation c join public.ly_n5_mission m on m.id=c.mission_id and m.provider_id=c.provider_id where c.id=o.object_id and c.active and m.state='accepted' and public.ly_bill_active(m.org_id))) and not exists(select 1 from public.ly_n6_external_outbox q where q.destination=o.destination and q.object_id=o.object_id and (q.changed_at,q.id)<(o.changed_at,o.id) and q.state in ('queued','dispatching','unknown')) order by o.changed_at,o.id limit 1 for update skip locked;
+ select * into x from public.ly_n6_external_outbox o where o.destination=p_destination and o.state='queued' and (o.kind<>'provider_message' or exists(select 1 from public.ly_n5_conversation c join public.ly_n5_mission m on m.id=c.mission_id and m.provider_id=c.provider_id where c.id=o.object_id and c.active and m.state='accepted' and public.ly_bill_active(m.org_id))) and not exists(select 1 from public.ly_n6_external_outbox q where q.destination=o.destination and q.object_id=o.object_id and (q.created_at,q.id)<(o.created_at,o.id) and q.state in ('queued','dispatching','unknown')) order by o.created_at,o.id limit 1 for update skip locked;
  if not found then return null;end if;update public.ly_n6_external_outbox set state='dispatching',changed_at=now() where id=x.id;return jsonb_build_object('id',x.id,'kind',x.kind,'payload',x.payload);
 end $f$;
 create function public.ly_n6_external_finish(p_id uuid,p_state text,p_ref text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
@@ -1154,8 +1157,63 @@ declare x public.ly_n6_external_outbox;
 begin
  if p_state not in ('acknowledged','failed','unknown') or p_state is null or p_state='acknowledged' and (p_ref is null or length(p_ref) not between 1 and 250) then return false;end if;
  update public.ly_n6_external_outbox set state=p_state,remote_ref=case when p_state='acknowledged' then p_ref end,changed_at=now() where id=p_id and state='dispatching' returning * into x;if not found then return false;end if;
+ if p_state='acknowledged' and x.kind='ticket' then update public.ly_n6_ticket set central_ref=p_ref,central_state='open' where id=x.object_id and central_ref is null;end if;
  if p_state='acknowledged' and x.kind='provider_message' then update public.ly_n5_message set state='server_received' where id=x.event_id and conversation_id=x.object_id and state='pending_transmission';end if;return true;
 end $f$;
 alter table public.ly_n6_external_outbox enable row level security;alter table public.ly_n6_external_outbox force row level security;revoke all on public.ly_n6_external_outbox from public,anon,authenticated;grant select,insert,update on public.ly_n6_external_outbox to service_role;
 do $f$ declare f record;begin for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and left(p.proname,6)='ly_n6_' loop execute format('revoke all on function %s from public,anon,authenticated',f.sig);execute format('grant execute on function %s to service_role',f.sig);end loop;end $f$;
+commit;
+
+begin;
+-- Explicit remote receipts, never a client assertion. Existing local data stays private.
+create table public.ly_n6_remote_event(id uuid primary key,source text not null check(source in ('naxa_support','naxa_services')),payload jsonb not null,received_at timestamptz not null default now());
+create function public.ly_n6_remote_receive(p_source text,p_event uuid,p jsonb) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare t public.ly_n6_ticket;m public.ly_n5_mission;c public.ly_n5_conversation;k text;remote text;provider uuid;next_state text;
+begin
+ if p_source not in ('naxa_support','naxa_services') or jsonb_typeof(p) is distinct from 'object' or p->>'app' is distinct from 'loyable' then return false;end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_event::text,0));
+ if exists(select 1 from public.ly_n6_remote_event where id=p_event) then return exists(select 1 from public.ly_n6_remote_event where id=p_event and source=p_source and payload=p);end if;
+ k:=p->>'kind';remote:=p->>'remote_ref';if remote is null or length(remote) not between 1 and 250 then return false;end if;
+ if p_source='naxa_support' then
+ select * into t from public.ly_n6_ticket where id=(p->>'ticket_id')::uuid and central_ref=remote for update;if not found then return false;end if;
+ if k='support_reply' then
+ if p->>'internal' is distinct from 'false' or t.state='closed' or length(trim(p->>'body')) not between 1 and 2000 then return false;end if;
+ insert into public.ly_n6_central_message(id,ticket_id,body) values(p_event,t.id,trim(p->>'body'));
+ update public.ly_n6_ticket set central_state='waiting_customer',updated_at=now() where id=t.id;
+ perform public.ly_n6_emit(p_event,t.org_id,'support.reply',t.id,null,null,null,null,array['ticket_owner']);
+ elsif k='support_state' then
+ next_state:=p->>'state';if next_state not in ('open','assigned','waiting_customer','resolved','closed') or next_state is null then return false;end if;
+ if t.central_state='closed' and next_state<>'closed' then return false;end if;
+ update public.ly_n6_ticket set central_state=next_state,updated_at=now() where id=t.id;
+ perform public.ly_n6_emit(p_event,t.org_id,'support.status',t.id,null,null,null,null,array['ticket_owner']);
+ else return false;end if;
+ else
+ select x.* into m from public.ly_n5_mission x where x.id=(p->>'mission_id')::uuid and exists(select 1 from public.ly_n6_mission_outbox o where o.mission_id=x.id and o.state='acknowledged' and o.remote_ref=remote and o.kind in ('invite','publish')) for update;
+ if not found or m.state in ('withdrawn','refused','completed') or not public.ly_bill_active(m.org_id) then return false;end if;
+ provider:=nullif(p->>'provider_id','')::uuid;
+ if provider is null or not exists(select 1 from public.ly_n5_provider v where v.id=provider and v.active and v.category=m.category and lower(v.city)=lower(m.city)) or m.provider_id is not null and m.provider_id<>provider then return false;end if;
+ if k='mission_state' then
+ next_state:=p->>'state';
+ if not ((m.state='acknowledged' and next_state in ('accepted','refused')) or (m.state='accepted' and next_state='completed')) then return false;end if;
+ update public.ly_n5_mission set state=next_state,provider_id=provider where id=m.id;
+ if next_state='accepted' then insert into public.ly_n5_conversation(id,mission_id,provider_id,active,authorized_at) select gen_random_uuid(),m.id,provider,true,now() where not exists(select 1 from public.ly_n5_conversation where mission_id=m.id and provider_id=provider);end if;
+ if next_state='completed' then update public.ly_n5_conversation set active=false where mission_id=m.id;end if;
+ elsif k='provider_quote' then
+ if m.state<>'accepted' or (p->>'amount')::bigint not between 1 and 1000000000 or (p->>'valid_until')::timestamptz<=now() then return false;end if;
+ insert into public.ly_n5_quote(id,mission_id,amount,state,valid_until,received_at) values(p_event,m.id,(p->>'amount')::bigint,'submitted',(p->>'valid_until')::timestamptz,now());
+ elsif k='provider_message' then
+ if m.state<>'accepted' or length(trim(p->>'body')) not between 1 and 2000 then return false;end if;
+ select * into c from public.ly_n5_conversation where mission_id=m.id and provider_id=provider and active and id=(p->>'conversation_id')::uuid;if not found then return false;end if;
+ insert into public.ly_n5_message(id,conversation_id,actor,body,state) values(p_event,c.id,null,trim(p->>'body'),'server_received');
+ elsif k='message_delivery' then
+ if m.state<>'accepted' or p->>'state' not in ('delivered','read') then return false;end if;
+ update public.ly_n5_message msg set state=p->>'state' from public.ly_n5_conversation conv where msg.id=(p->>'message_id')::uuid and msg.actor is not null and msg.conversation_id=conv.id and conv.mission_id=m.id and conv.provider_id=provider and conv.active and (msg.state='server_received' or msg.state='delivered' and p->>'state'='read');if not found then return false;end if;
+ else return false;end if;
+ end if;
+ insert into public.ly_n6_remote_event(id,source,payload) values(p_event,p_source,p);return true;
+exception when data_exception or check_violation or not_null_violation or unique_violation or foreign_key_violation then return false;
+end $f$;
+alter table public.ly_n6_remote_event enable row level security;alter table public.ly_n6_remote_event force row level security;revoke all on public.ly_n6_remote_event from public,anon,authenticated;grant select,insert on public.ly_n6_remote_event to service_role;
+alter table public.ly_n6_central_message enable row level security;alter table public.ly_n6_central_message force row level security;revoke all on public.ly_n6_central_message from public,anon,authenticated;grant select,insert on public.ly_n6_central_message to service_role;
+revoke all on function public.ly_n6_remote_receive(text,uuid,jsonb) from public,anon,authenticated;grant execute on function public.ly_n6_remote_receive(text,uuid,jsonb) to service_role;
 commit;
