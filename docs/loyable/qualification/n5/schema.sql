@@ -84,6 +84,15 @@ create table public.ly_n5_camera_link(
  id uuid primary key,org_id uuid not null,site_id uuid not null,camera_id uuid not null,actor uuid not null references public.ly_auth_accounts(id),
  state text not null check(state in ('pending_verification','verified','revoked')),last_seen_at timestamptz,created_at timestamptz not null default now(),foreign key(site_id,org_id) references public.ly_auth_sites(id,org_id)
 );
+-- Separate camera permission; ordinary property management rights never authorize camera access.
+create table public.ly_n5_camera_grant(
+ link_id uuid not null references public.ly_n5_camera_link(id),account_id uuid not null references public.ly_auth_accounts(id),
+ granted_by uuid not null references public.ly_auth_accounts(id),granted_at timestamptz not null default now(),active boolean not null default true,
+ primary key(link_id,account_id)
+);
+alter table public.ly_n5_camera_grant enable row level security;
+revoke all on public.ly_n5_camera_grant from public,anon,authenticated;
+grant select,insert,update on public.ly_n5_camera_grant to service_role;
 create table public.ly_n5_app_event(
  id uuid primary key,org_id uuid not null references public.ly_auth_orgs(id),actor uuid not null references public.ly_auth_accounts(id),operation text not null,input jsonb not null,result jsonb not null,created_at timestamptz not null default now()
 );
@@ -141,12 +150,12 @@ begin
  return jsonb_build_object('rows',rows);
  end if;
  if p_operation='n5_conversation_list' and role in ('owner','manager') then
- select coalesce(jsonb_agg(jsonb_build_object('id',c.id,'title',m.title,'state',mi.state,'last_message',(select msg.body from public.ly_n5_message msg where msg.conversation_id=c.id order by msg.created_at desc limit 1),'last_message_state',(select msg.state from public.ly_n5_message msg where msg.conversation_id=c.id order by msg.created_at desc limit 1),'unread_count',(select count(*) from public.ly_n5_message msg where msg.conversation_id=c.id and msg.actor is null and msg.created_at>coalesce((select mr.read_at from public.ly_n5_message_read mr where mr.conversation_id=c.id and mr.actor=p_actor),'-infinity'::timestamptz))) order by c.authorized_at desc),'[]'::jsonb) into rows
+ select coalesce(jsonb_agg(jsonb_build_object('id',c.id,'title',m.title,'state',mi.state,'last_message',(select msg.body from public.ly_n5_message msg where msg.conversation_id=c.id order by msg.created_at desc limit 1),'last_message_state',(select msg.state from public.ly_n5_message msg where msg.conversation_id=c.id order by msg.created_at desc limit 1),'messages',coalesce((select jsonb_agg(to_jsonb(z) order by z.created_at,z.id) from (select msg.id,msg.body,msg.state,msg.created_at,case when msg.actor is null then 'provider' else 'landlord' end as author_role from public.ly_n5_message msg where msg.conversation_id=c.id order by msg.created_at desc,msg.id desc limit 100) z),'[]'::jsonb),'unread_count',(select count(*) from public.ly_n5_message msg where msg.conversation_id=c.id and msg.actor is null and msg.created_at>coalesce((select mr.read_at from public.ly_n5_message_read mr where mr.conversation_id=c.id and mr.actor=p_actor),'-infinity'::timestamptz))) order by c.authorized_at desc),'[]'::jsonb) into rows
  from public.ly_n5_conversation c join public.ly_n5_mission mi on mi.id=c.mission_id and mi.provider_id=c.provider_id join public.ly_n5_maintenance_request m on m.id=mi.request_id and m.org_id=mi.org_id join public.ly_property_lease l on l.id=m.lease_id and l.org_id=m.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where mi.org_id=p_org and c.active and mi.state='accepted' and (role='owner' or public.ly_arch_manager_access(p_actor,p_org,u.site_id,'supervision',false));
  return jsonb_build_object('rows',rows);
  end if;
  if p_operation='n5_camera_list' and role in ('owner','manager') then
- select coalesce(jsonb_agg(jsonb_build_object('id',c.id,'name',c.camera_id,'site',st.name,'state',c.state,'last_seen_at',c.last_seen_at) order by c.created_at desc),'[]'::jsonb) into rows from public.ly_n5_camera_link c join public.ly_auth_sites st on st.id=c.site_id and st.org_id=c.org_id and st.active where c.org_id=p_org and (role='owner' or public.ly_arch_manager_access(p_actor,p_org,c.site_id,'property',false));
+ select coalesce(jsonb_agg(jsonb_build_object('id',c.id,'name',c.camera_id,'site',st.name,'state',c.state,'last_seen_at',c.last_seen_at) order by c.created_at desc),'[]'::jsonb) into rows from public.ly_n5_camera_link c join public.ly_auth_sites st on st.id=c.site_id and st.org_id=c.org_id and st.active where c.org_id=p_org and (role='owner' or (c.state<>'revoked' and exists(select 1 from public.ly_n5_camera_grant g join public.ly_auth_scopes sc on sc.account_id=g.account_id and sc.org_id=c.org_id and sc.site_id=c.site_id where g.link_id=c.id and g.account_id=p_actor and g.active)));
  return jsonb_build_object('rows',rows);
  end if;
  if p->'confirmed' is distinct from 'true'::jsonb then return null;end if;
@@ -217,8 +226,16 @@ begin
  site:=(p->>'site_id')::uuid;if not exists(select 1 from public.ly_auth_sites where id=site and org_id=p_org and active) then return null;end if;
  if exists(select 1 from public.ly_n5_camera_link where org_id=p_org and site_id=site and camera_id=(p->>'camera_id')::uuid and state<>'revoked') then return null;end if;
  insert into public.ly_n5_camera_link(id,org_id,site_id,camera_id,actor,state) values(eid,p_org,site,(p->>'camera_id')::uuid,p_actor,'pending_verification');nxt:='pending_verification';
+ elsif p_operation in ('n5_camera_grant','n5_camera_revoke_grant') and role='owner' then
+ select * into r from public.ly_n5_camera_link where id=rid and org_id=p_org and state<>'revoked' for update;
+ if not found or not exists(select 1 from public.ly_auth_accounts a join public.ly_auth_scopes sc on sc.account_id=a.id and sc.org_id=a.org_id where a.id=(p->>'account_id')::uuid and a.org_id=p_org and a.role_code='manager' and a.active and sc.site_id=r.site_id) then return null;end if;
+ if p_operation='n5_camera_grant' then
+  insert into public.ly_n5_camera_grant(link_id,account_id,granted_by,active) values(rid,(p->>'account_id')::uuid,p_actor,true) on conflict(link_id,account_id) do update set active=true,granted_by=excluded.granted_by,granted_at=now();nxt:='access_granted';
+ else
+  update public.ly_n5_camera_grant set active=false where link_id=rid and account_id=(p->>'account_id')::uuid and active;if not found then return null;end if;nxt:='access_revoked';
+ end if;
  elsif p_operation='n5_camera_unlink' and role='owner' then
- update public.ly_n5_camera_link set state='revoked' where id=rid and org_id=p_org and state<>'revoked';if not found then return null;end if;nxt:='revoked';
+ update public.ly_n5_camera_link set state='revoked' where id=rid and org_id=p_org and state<>'revoked';if not found then return null;end if;update public.ly_n5_camera_grant set active=false where link_id=rid;nxt:='revoked';
  else return null;end if;
  result:=jsonb_build_object('id',coalesce(rid,eid),'state',nxt);
  insert into public.ly_n5_app_event values(eid,p_org,p_actor,p_operation,p,result,now());return result;

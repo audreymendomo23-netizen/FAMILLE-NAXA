@@ -116,6 +116,7 @@ begin
   r:=public.ly_n5_application(owner,o1,own_d,'n5_message_send',p);perform pg_temp.expect_state(r,'pending_transmission','send pending');
   if public.ly_n5_application(owner,o1,own_d,'n5_message_send',p) is distinct from r then raise exception 'message replay';end if;
   if (select count(*) from public.ly_n5_message where conversation_id=conversation)<>1 then raise exception 'duplicate message';end if;
+  r:=public.ly_n5_application(owner,o1,own_d,'n5_conversation_list','{}');if jsonb_array_length(r->'rows'->0->'messages')<>1 or r->'rows'->0->'messages'->0->>'body'<>'Synthetic message fixture' then raise exception 'message history missing';end if;
   if public.ly_n5_application(owner2,o2,own2_d,'n5_message_send',p||jsonb_build_object('event_id',gen_random_uuid())) is not null then raise exception 'foreign conversation write';end if;
   perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_message_read',p||jsonb_build_object('event_id',gen_random_uuid())),'read_locally','read locally');
   update public.ly_n5_conversation set active=false where id=conversation;
@@ -129,6 +130,14 @@ begin
   if public.ly_n5_application(owner,o1,own_d,'n5_camera_link',p||jsonb_build_object('event_id',gen_random_uuid(),'site_id',s2)) is not null then raise exception 'foreign site';end if;
   r:=public.ly_n5_application(owner,o1,own_d,'n5_camera_list','{}');
   if jsonb_array_length(r->'rows')<>1 or r->'rows'->0->>'state'<>'pending_verification' or (r->'rows'->0) ?| array['token','stream_url','password'] then raise exception 'camera projection %',r;end if;
+  -- A manager with ordinary property permission still has no camera permission.
+  update public.ly_auth_accounts set role_code='manager' where id=staff;
+  insert into public.ly_manager_grant(org_id,account_id,site_id,capability,can_read,can_write) values(o1,staff,s1,'property',true,true);
+  if jsonb_array_length(public.ly_n5_application(staff,o1,staff_d,'n5_camera_list','{}')->'rows')<>0 then raise exception 'property permission leaked camera';end if;
+  perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_camera_grant',jsonb_build_object('confirmed',true,'event_id',gen_random_uuid(),'record_id',link,'account_id',staff)),'access_granted','explicit camera grant');
+  if jsonb_array_length(public.ly_n5_application(staff,o1,staff_d,'n5_camera_list','{}')->'rows')<>1 then raise exception 'camera grant not applied';end if;
+  perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_camera_revoke_grant',jsonb_build_object('confirmed',true,'event_id',gen_random_uuid(),'record_id',link,'account_id',staff)),'access_revoked','camera revoke grant');
+  if jsonb_array_length(public.ly_n5_application(staff,o1,staff_d,'n5_camera_list','{}')->'rows')<>0 then raise exception 'revoked camera grant leak';end if;
   perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_camera_unlink',jsonb_build_object('confirmed',true,'event_id',gen_random_uuid(),'record_id',link)||note),'revoked','camera revoke');
  else raise exception 'Unknown CAP %',cap;
  end if;

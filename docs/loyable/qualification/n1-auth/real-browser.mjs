@@ -57,6 +57,33 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
       if(label==="Publications assistées")await page.getByText("N5 assisted fixture",{exact:false}).waitFor();
       if(label==="Centre de maintenance")await page.getByText("Fixture API",{exact:false}).waitFor();
       assert.equal(await page.getByText("Service indisponible ou accès refusé.",{exact:false}).count(),0,label);
+      // Actual business forms and HTTP acknowledgments, not simulated UI.
+      async function action(name,fields,expected,record){
+       if(record){await page.locator(".b5-record").filter({hasText:record}).getByRole("button",{name:"Sélectionner",exact:true}).click()}
+       await page.getByRole("button",{name,exact:true}).click();
+       const form=page.locator("form");for(const [key,value] of Object.entries(fields)){await form.getByLabel(key,{exact:true}).fill(value)}
+       const submit=form.getByRole("button",{name,exact:true});if(await submit.isEnabled())throw Error("confirmation bypass "+name);
+       await form.getByLabel("Je confirme cette action",{exact:true}).check();
+       await submit.click();await page.getByRole("status").filter({hasText:expected}).waitFor();await page.getByRole("button",{name:"Rechercher / actualiser"}).waitFor();
+      }
+      if(label==="Mes annonces immobilières"){
+       await action("Créer un brouillon",{"Référence du logement":n5Fixture.vacant,"Titre":"B5 UI fixture","Description publique":"Description synthétique recette UI","Ville":"Douala","Quartier / zone approximative":"Akwa","Type de bien":"studio","Loyer (FCFA)":"22000"},"draft");
+       await page.getByText("B5 UI fixture",{exact:false}).waitFor();
+       await action("Publier",{},"published","B5 UI fixture");
+       await action("Retirer",{"Motif / précisions":"Retrait de la recette"},"withdrawn","B5 UI fixture");
+      }
+      if(label==="Publications assistées"){
+       await action("Créer un dossier",{"Titre":"B5 assisted UI fixture","Description publique":"Description synthétique publication","Ville":"Douala","Quartier / zone approximative":"Akwa","Durée (jours)":"7","Loyer (FCFA)":"21000","Type de bien":"studio"},"draft");
+       await page.getByText("B5 assisted UI fixture",{exact:false}).waitFor();
+       await action("Soumettre à validation",{},"under_review","B5 assisted UI fixture");
+       await action("Retirer",{"Motif / précisions":"Retrait de la recette"},"withdrawn","B5 assisted UI fixture");
+      }
+      if(label==="Vidéosurveillance NAXA SECURITY"){
+       const camera=crypto.randomUUID();await action("Associer une caméra",{"Référence site":n5Fixture.site,"Référence caméra NAXA SECURITY":camera},"pending_verification");
+       await page.getByText(camera,{exact:false}).waitFor();
+       await action("Révoquer l’association",{"Motif / précisions":"Révocation de la recette"},"revoked",camera);
+      }
+
      }
     }finally{await cx.close()}
    }
