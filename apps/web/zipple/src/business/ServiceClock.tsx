@@ -8,7 +8,7 @@ export function serviceClock(order:any,now:number){
 const duration=(s:number)=>{const n=Math.abs(s);return Math.floor(n/60)+" min "+String(n%60).padStart(2,"0")+" s"};
 export function ServiceClock({order,serverNow,en}:{order:any;serverNow?:string;en:boolean}){
  const [tick,T]=useState(performance.now()),[anchor,A]=useState<{server:number;mono:number}|null>(null);
- useEffect(()=>{const server=serverNow?Date.parse(serverNow):NaN;if(Number.isFinite(server)){const mono=performance.now();A({server,mono});T(mono)}},[serverNow]);
+ useEffect(()=>{const server=serverNow?Date.parse(serverNow):NaN;if(Number.isFinite(server)){const mono=performance.now();A({server,mono});T(mono)}else A(null)},[serverNow]);
  useEffect(()=>{const timer=setInterval(()=>T(performance.now()),1000);return()=>clearInterval(timer)},[]);
  const done=!!(order.guest_served_at??order.served_at),elapsed=anchor?Math.max(0,tick-anchor.mono):0,clock=anchor?anchor.server+elapsed:NaN;
  const x=serviceClock(order,clock);if(order.status==="cancelled"||!order.promised_at)return null;

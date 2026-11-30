@@ -1,3 +1,4 @@
+import {validEvidenceBytes} from "./recovery-guards.mjs";
 import React,{useEffect,useRef,useState} from "react";
 type Props={call:(action:string,body?:Record<string,unknown>)=>Promise<any>;disabled:boolean;en:boolean};
 const types:Record<string,string>={"application/pdf":"pdf","image/jpeg":"jpg","image/png":"png"};
@@ -11,12 +12,14 @@ export function FinanceDocuments({call,disabled,en}:Props){
  async function run(fn:()=>Promise<void>){if(lock)return;B(true);E("");try{await fn()}catch(e){E(e instanceof Error?e.message:"OPERATION_UNAVAILABLE")}finally{B(false)}}
  useEffect(()=>{let live=true;call("finance_documents_snapshot").then(v=>{if(live)D(v)}).catch(e=>{if(live)E(e instanceof Error?e.message:"OPERATION_UNAVAILABLE")});return()=>{live=false}},[]);
  async function upload(){if(!file||!selected||!types[file.type]||file.size>2097152||file.size<8)throw Error(t("PDF, JPG ou PNG de 2 Mo maximum.","PDF, JPG or PNG up to 2 MB."));
+  if(!validEvidenceBytes(new Uint8Array(await file.arrayBuffer()),file.type))throw Error("INVALID_DOCUMENT_SIGNATURE");
   if(key.current?.file!==file||key.current.source!==source||key.current.label!==label)key.current={file,source,label,id:crypto.randomUUID()};
   const base64=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.readAsDataURL(file)});
   await call("finance_document_add",{request_id:key.current.id,kind:selected.kind,source_id:selected.source_id,label,mime:file.type,base64});key.current=null;F(null);L("");if(input.current)input.current.value="";await load()
  }
  async function retrieve(x:any){const v=await call("finance_document_read",{document_id:x.id});if(v.id!==x.id||v.mime!==x.mime||v.sha256_hex!==x.sha256_hex||!types[v.mime])throw Error("INVALID_DOCUMENT");
- const bytes=Uint8Array.from(atob(v.base64),c=>c.charCodeAt(0));const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join("");if(digest!==x.sha256_hex)throw Error("DOCUMENT_INTEGRITY");
+ if(typeof v.base64!=="string"||v.base64.length>2796208)throw Error("INVALID_DOCUMENT");
+ const bytes=Uint8Array.from(atob(v.base64),c=>c.charCodeAt(0));if(!validEvidenceBytes(bytes,v.mime))throw Error("INVALID_DOCUMENT_SIGNATURE");const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join("");if(digest!==x.sha256_hex)throw Error("DOCUMENT_INTEGRITY");
  const url=URL.createObjectURL(new Blob([bytes],{type:"application/octet-stream"}));const a=document.createElement("a");a.href=url;a.download="zipple-"+x.id+"."+types[v.mime];document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  async function review(id:string,decision:string){const k=JSON.stringify([id,decision,reason]);if(reviewKey.current?.key!==k)reviewKey.current={key:k,id:crypto.randomUUID()};await call("finance_document_review",{document_id:id,decision,reason,request_id:reviewKey.current.id});reviewKey.current=null;R("");await load()}
  const kinds:Record<string,string>={supplier_return:t("Retour fournisseur","Supplier return"),supplier_refund:t("Remboursement fournisseur","Supplier refund"),expense:t("Dépense","Expense"),purchase_receipt:t("Réception achat","Purchase receipt"),supplier_payment:t("Règlement fournisseur","Supplier payment"),credit_payment:t("Règlement client","Customer payment"),sale:t("Vente","Sale"),credit_sale:t("Vente à crédit","Credit sale"),deposit_in:t("Consigne entrante","Deposit in"),deposit_out:t("Consigne sortante","Deposit out")};

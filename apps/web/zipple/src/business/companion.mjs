@@ -22,7 +22,7 @@ export function extractDocument(text){
  const totals=[];
  for(const line of lines){
   const m=line.match(/^(?:TOTAL\s*(?:TTC|A PAYER|À PAYER)?|NET\s*(?:A|À)\s*PAYER|AMOUNT\s*DUE|GRAND\s*TOTAL)\s*[:=]?\s*([\d][\d .\u00a0\u202f]*)(?:\s*(?:FCFA|XAF|F CFA))?\s*$/i);
-  if(m){const raw=m[1].trim();if(/\.\d{1,2}$/.test(raw))continue;const n=Number(raw.replace(/[ .\u00a0\u202f]/g,""));if(Number.isSafeInteger(n)&&n>0&&n<=2147483647)totals.push(n)}
+  if(m){const raw=m[1].trim().replace(/[\u00a0\u202f]/g," ");if(!/^(?:\d+|\d{1,3}(?: \d{3})+|\d{1,3}(?:\.\d{3})+)$/.test(raw))continue;const n=Number(raw.replace(/[ .]/g,""));if(Number.isSafeInteger(n)&&n>0&&n<=2147483647)totals.push(n)}
  }
  const refs=lines.flatMap(l=>{const m=l.match(/^(?:FACTURE|INVOICE|BON|REFERENCE|RÉFÉRENCE|REF)\s*(?:N[°ºo.]?\s*)?[:#]?\s*([A-Z0-9][A-Z0-9/_-]{3,79})$/i);return m?[m[1]]:[]});
  const dates=lines.flatMap(l=>{const m=l.match(/^DATE\s*[:]?\s*(\d{4}-\d{2}-\d{2})$/i);if(!m)return [];const n=Date.parse(m[1]+"T00:00:00Z");return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===m[1]?[m[1]]:[]});

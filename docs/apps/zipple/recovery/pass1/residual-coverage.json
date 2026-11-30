@@ -1,7 +1,7 @@
 {
   "phase": 1,
   "base": "2d7cee7d15c3d1791e6c7597e978c46b25f62593",
-  "sourceCount": 168,
+  "sourceCount": 180,
   "residualCount": 104,
   "items": [
     {
@@ -62,7 +62,8 @@
         "grillad",
         "loyable"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "server clock anchor invalidated if synchronization unavailable"
     },
     {
       "id": "B2-023",
@@ -273,7 +274,8 @@
         "loyable",
         "cotiz"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "bounded MIME signature validation on upload and download, not antivirus"
     },
     {
       "id": "B3-031",
@@ -358,7 +360,8 @@
         "loyable",
         "cotiz"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "discard cross-scope stale offline review results"
     },
     {
       "id": "B3-044",
@@ -477,7 +480,8 @@
         "services",
         "widemeet"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "received referral metrics with duplicate and type guards"
     },
     {
       "id": "B4-011",
@@ -854,7 +858,8 @@
         "services",
         "widemeet"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "known navigation target guard with existing authorization"
     },
     {
       "id": "B4-035",
@@ -1210,7 +1215,8 @@
         "widemeet",
         "grillad"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "strict OCR integer grouping, no guess on malformed amount"
     },
     {
       "id": "B5-024",
@@ -1510,7 +1516,8 @@
         "socle",
         "services"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "safe navigation and offline scope guard, not RLS closure"
     },
     {
       "id": "B6-019",
