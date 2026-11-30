@@ -7,6 +7,7 @@ create table public.cz_b1_join_requests(id uuid primary key default gen_random_u
 create table public.cz_b1_organizer_requests(id uuid primary key default gen_random_uuid(), member_id uuid not null references public.cz_b1_profiles(id), statement text not null, state text not null default 'pending' check(state in ('pending','complement','approved','refused')), reason text);
 create table public.cz_b1_support_messages(id uuid primary key default gen_random_uuid(), ticket_id uuid not null references public.cz_b1_support(id), sender uuid not null references auth.users(id), body text not null check(length(body) between 1 and 4000), created_at timestamptz not null default now());
 create table public.cz_b1_kyc_documents(id uuid primary key default gen_random_uuid(), dossier_id uuid not null references public.cz_b1_kyc(id), kind text not null check(kind in ('front','back','portrait','location_plan')), object_key text not null unique, created_at timestamptz not null default now(), unique(dossier_id,kind));
+alter table public.cz_b1_kyc_documents add column mime text check(mime in ('image/jpeg','image/png','application/pdf')), add column bytes int check(bytes between 1 and 5242880), add column sha256 text check(sha256 ~ '^[0-9a-f]{64}$'), add constraint cz_b1_kyc_integrity_metadata check((mime is null and bytes is null and sha256 is null) or (mime is not null and bytes is not null and sha256 is not null));
 alter table public.cz_b1_kyc add column details jsonb not null default '{}', add column decision_reason text, add column reviewer uuid references public.cz_b1_agents(id);
 -- Do not expose private KYC details in the existing `me` response.
 alter table public.cz_b1_profiles add column avatar_key text;
@@ -113,15 +114,31 @@ begin
 end $$;
 revoke all on function public.cz_b1_extended(uuid,text,uuid,text,jsonb,uuid) from public,anon,authenticated;
 grant execute on function public.cz_b1_extended(uuid,text,uuid,text,jsonb,uuid) to service_role;
-create function public.cz_b1_document_attach(p_actor uuid,p_session uuid,p_dossier uuid,p_kind text,p_key text,p_request uuid) returns void language plpgsql security invoker set search_path=pg_catalog,public as $$
+create function public.cz_b1_document_attach(p_actor uuid,p_session uuid,p_dossier uuid,p_kind text,p_key text,p_request uuid,p_mime text,p_bytes int,p_sha text) returns void language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare k public.cz_b1_kyc%rowtype;
 begin
  if not public.cz_b1_session_valid(p_actor,p_session) then raise exception 'unauthorized'; end if;
  select * into k from public.cz_b1_kyc where id=p_dossier for update;
  if not found or k.member_id<>p_actor or k.state not in ('draft','complement') or p_key not like p_actor::text||'/'||p_dossier::text||'/%' then raise exception 'forbidden'; end if;
- insert into public.cz_b1_kyc_documents(dossier_id,kind,object_key) values(p_dossier,p_kind,p_key);
+ if p_mime is null or p_bytes is null or p_sha is null then raise exception 'invalid metadata';end if;
+ insert into public.cz_b1_kyc_documents(dossier_id,kind,object_key,mime,bytes,sha256) values(p_dossier,p_kind,p_key,p_mime,p_bytes,p_sha);
  insert into public.cz_b1_audit(actor,action,target,correlation) values(p_actor,'kyc_document_attach',p_dossier,p_request);
 end $$;
-revoke all on function public.cz_b1_document_attach(uuid,uuid,uuid,text,text,uuid) from public,anon,authenticated;
-grant execute on function public.cz_b1_document_attach(uuid,uuid,uuid,text,text,uuid) to service_role;
+revoke all on function public.cz_b1_document_attach(uuid,uuid,uuid,text,text,uuid,text,int,text) from public,anon,authenticated;
+grant execute on function public.cz_b1_document_attach(uuid,uuid,uuid,text,text,uuid,text,int,text) to service_role;
+create function public.cz_b1_document_read(p_actor uuid,p_session uuid,p_aal text,p_document uuid,p_reason text,p_request uuid) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $kyc_read$
+declare k public.cz_b1_kyc%rowtype; d public.cz_b1_kyc_documents%rowtype; is_agent boolean;
+begin
+ if p_request is null or public.cz_b1_session_valid(p_actor,p_session) is not true then raise exception 'unauthorized';end if;
+ select * into d from public.cz_b1_kyc_documents where id=p_document;
+ if not found or d.sha256 is null or d.mime is null or d.bytes is null then raise exception 'forbidden';end if;
+ select * into k from public.cz_b1_kyc where id=d.dossier_id;
+ if not found then raise exception 'forbidden';end if;
+ is_agent=p_aal='aal2' and exists(select 1 from public.cz_b1_agents where id=p_actor and role='kyc' and active);
+ if k.member_id is distinct from p_actor and (is_agent is not true or k.state='draft' or length(trim(coalesce(p_reason,''))) not between 3 and 250) then raise exception 'forbidden';end if;
+ insert into public.cz_b1_audit(actor,action,target,reason,correlation) values(p_actor,'kyc_document_read',d.id,case when k.member_id<>p_actor then trim(p_reason) else null end,p_request);
+ return jsonb_build_object('key',d.object_key,'mime',d.mime,'bytes',d.bytes,'sha256',d.sha256);
+end $kyc_read$;
+revoke all on function public.cz_b1_document_read(uuid,uuid,text,uuid,text,uuid) from public,anon,authenticated;
+grant execute on function public.cz_b1_document_read(uuid,uuid,text,uuid,text,uuid) to service_role;
 commit;

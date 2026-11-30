@@ -138,6 +138,15 @@ Deno.serve(async req=>{
  if(!await rpc('cz_b1_session_valid',{p_actor:user.id,p_session:claims.session_id}))return reply({error:'unauthorized'},401);
  if(action==='logout'){await rpc('cz_b1_extended',{p_actor:user.id,p_aal:claims.aal||'aal1',p_session:claims.session_id,p_action:'device_revoke',p_payload:{id:claims.session_id},p_request:request_id});await request('/auth/v1/logout?scope=local','POST',{},anon,token);return reply({state:'signed_out'});}
  if(action.startsWith('kyc_')&&action!=='kyc_draft'&&Deno.env.get('COTIZ_KYC_APPROVED')!=='true')return reply({error:'kyc_not_enabled'},403);
+ if(action==='kyc_document_read'){
+ if(Deno.env.get('COTIZ_KYC_UPLOAD_APPROVED')!=='true')return reply({error:'upload_not_enabled'},403);
+ const id=String(payload.id||''),reason=String(payload.reason||'');if(!uuid.test(id)||reason.length>250)return reply({error:'invalid_request'},400);
+ const d=await rpc('cz_b1_document_read',{p_actor:user.id,p_session:claims.session_id,p_aal:claims.aal||'aal1',p_document:id,p_reason:reason,p_request:request_id});
+ const r=await fetch(base+'/storage/v1/object/authenticated/cotiz-kyc-private/'+d.key,{headers:{apikey:secret,Authorization:'Bearer '+secret}});if(!r.ok)return reply({error:'document_unavailable'},404);
+ const data=new Uint8Array(await r.arrayBuffer());const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data))).map(x=>x.toString(16).padStart(2,'0')).join('');
+ if(data.length!==d.bytes||sha!==d.sha256)return reply({error:'integrity_failure'},409);
+ let binary='';for(let i=0;i<data.length;i+=16384)binary+=String.fromCharCode(...data.subarray(i,i+16384));return reply({id,mime:d.mime,data:btoa(binary),bytes:d.bytes});
+ }
  if(action==='kyc_upload'){
  const id=String(payload.id||''),kind=String(payload.kind||''),mime=String(payload.mime||'');
  if(!uuid.test(id)||!['front','back','portrait','location_plan'].includes(kind)||!['image/jpeg','image/png','application/pdf'].includes(mime))return reply({error:'invalid_document'},400);
@@ -151,10 +160,12 @@ Deno.serve(async req=>{
  // Fail closed unless a configured private scanner returns an explicit clean verdict.
  const scanUrl=Deno.env.get('COTIZ_PRIVATE_SCANNER_URL')||'',scanToken=Deno.env.get('COTIZ_PRIVATE_SCANNER_TOKEN')||'';
  if(!scanUrl.startsWith('https://')||!scanToken)return reply({error:'scanner_unavailable'},503);
- const scan=await fetch(scanUrl,{method:'POST',headers:{Authorization:'Bearer '+scanToken,'Content-Type':mime},body:data});if(!scan.ok||(await scan.json()).clean!==true)return reply({error:'document_refused'},400);
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data))).map(x=>x.toString(16).padStart(2,'0')).join('');
+ let verdict:any;try{const scan=await fetch(scanUrl,{method:'POST',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{Authorization:'Bearer '+scanToken,'Content-Type':mime},body:data});if(!scan.ok)return reply({error:scan.status===422?'document_refused':'scanner_unavailable'},scan.status===422?400:503);verdict=await scan.json()}catch{return reply({error:'scanner_unavailable'},503)}
+ if(verdict?.clean!==true||verdict?.engine!=='clamav'||verdict?.sha256!==digest||verdict?.bytes!==data.length)return reply({error:'document_refused'},400);
  const objectKey=`${user.id}/${id}/${crypto.randomUUID()}`;
  const uploaded=await fetch(base+'/storage/v1/object/cotiz-kyc-private/'+objectKey,{method:'POST',headers:{apikey:secret,Authorization:'Bearer '+secret,'Content-Type':mime},body:data});if(!uploaded.ok)throw Error('storage');
- try{await rpc('cz_b1_document_attach',{p_actor:user.id,p_session:claims.session_id,p_dossier:id,p_kind:kind,p_key:objectKey,p_request:request_id});}catch(e){await fetch(base+'/storage/v1/object/cotiz-kyc-private/'+objectKey,{method:'DELETE',headers:{apikey:secret,Authorization:'Bearer '+secret}}).catch(()=>{});throw e;}
+ try{await rpc('cz_b1_document_attach',{p_actor:user.id,p_session:claims.session_id,p_dossier:id,p_kind:kind,p_key:objectKey,p_request:request_id,p_mime:mime,p_bytes:data.length,p_sha:digest});}catch(e){await fetch(base+'/storage/v1/object/cotiz-kyc-private',{method:'DELETE',headers:{apikey:secret,Authorization:'Bearer '+secret,'Content-Type':'application/json'},body:JSON.stringify({prefixes:[objectKey]})}).catch(()=>{});throw e;}
  return reply({state:'acknowledged'});
  }
  if(['b2_evidence_upload','b2_evidence_download','b2_evidence_download_json','b2_private_document_upload','b2_private_document_download'].includes(action)){

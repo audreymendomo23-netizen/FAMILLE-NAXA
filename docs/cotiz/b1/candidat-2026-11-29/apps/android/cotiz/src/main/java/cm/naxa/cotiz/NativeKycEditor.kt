@@ -2,6 +2,13 @@ package cm.naxa.cotiz
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.asImageBitmap
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.pdf.PdfRenderer
+import android.os.ParcelFileDescriptor
+import java.io.File
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
@@ -15,7 +22,10 @@ import java.io.ByteArrayOutputStream
  fun t(fr:String,eng:String)=if(en)eng else fr
  if(!BuildConfig.COTIZ_KYC_APPROVED){Text(t("Collecte et décision désactivées : autorisation et infrastructure privées requises.","Collection and review disabled: approval and private infrastructure required."));return}
  val ctx=LocalContext.current;val scope=rememberCoroutineScope()
- var data by remember(id){mutableStateOf<JSONObject?>(null)};var reason by remember(id){mutableStateOf("")};var address by remember(id){mutableStateOf("")};var note by remember(id){mutableStateOf("")};var consent by remember(id){mutableStateOf(false)};var feedback by remember(id){mutableStateOf("")};var kind by remember(id){mutableStateOf("")}
+ var data by remember(id){mutableStateOf<JSONObject?>(null)};var reason by remember(id){mutableStateOf("")};var address by remember(id){mutableStateOf("")};var note by remember(id){mutableStateOf("")};var consent by remember(id){mutableStateOf(false)};var feedback by remember(id){mutableStateOf("")};var kind by remember(id){mutableStateOf("")};var preview by remember(id){mutableStateOf<Bitmap?>(null)}
+ DisposableEffect(preview){val current=preview;onDispose{current?.recycle()}}
+ fun view(documentId:String){call("kyc_document_read",JSONObject().put("id",documentId).put("reason",reason)){value->scope.launch{try{preview=withContext(Dispatchers.IO){val r=value as JSONObject;val bytes=Base64.decode(r.getString("data"),Base64.DEFAULT);require(bytes.size in 1..5242880);if(r.getString("mime")=="application/pdf"){val tmp=File.createTempFile("cotiz-kyc-",".pdf",ctx.cacheDir);try{tmp.writeBytes(bytes);ParcelFileDescriptor.open(tmp,ParcelFileDescriptor.MODE_READ_ONLY).use{fd->PdfRenderer(fd).use{pdf->pdf.openPage(0).use{p->val scale=minOf(1f,1200f/maxOf(p.width,p.height));Bitmap.createBitmap(maxOf(1,(p.width*scale).toInt()),maxOf(1,(p.height*scale).toInt()),Bitmap.Config.ARGB_8888).also{p.render(it,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)}}}}}finally{tmp.delete()}}else{val bounds=BitmapFactory.Options().apply{inJustDecodeBounds=true};BitmapFactory.decodeByteArray(bytes,0,bytes.size,bounds);require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(maxOf(bounds.outWidth,bounds.outHeight)/sample>1600)sample*=2;BitmapFactory.decodeByteArray(bytes,0,bytes.size,BitmapFactory.Options().apply{inSampleSize=sample})?:error("invalid image")}}}catch(e:Exception){feedback=t("Document illisible.","Unreadable document.")}}}}
+
  fun load(){call("kyc_detail",JSONObject().put("id",id).put("reason",reason)){val d=it as JSONObject;data=d;address=d.optJSONObject("details")?.optString("address")?:"";note=d.optJSONObject("details")?.optString("location_note")?:"";consent=d.optJSONObject("details")?.optBoolean("consent")==true}}
  fun send(action:String,body:JSONObject){call(action,body.put("id",id)){load()}}
  val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
@@ -40,7 +50,7 @@ import java.io.ByteArrayOutputStream
   else Text(t("Dépôt de documents désactivé.","Document upload disabled."))
   Button(enabled=consent,onClick={send("kyc_submit",JSONObject())}){Text(t("Soumettre","Submit"))}
  }
- if(agent){Text(d.optJSONObject("details")?.optString("address")?:"");val docs=d.optJSONArray("documents");for(i in 0 until (docs?.length()?:0))Text(docs?.optJSONObject(i)?.optString("kind")?:"")
+ if(agent){Text(d.optJSONObject("details")?.optString("address")?:"");val docs=d.optJSONArray("documents");for(i in 0 until (docs?.length()?:0)){val doc=docs?.optJSONObject(i)?:continue;Text(doc.optString("kind"));Button(enabled=reason.trim().length>=3,onClick={view(doc.optString("id"))}){Text(t("Consulter","View"))}};preview?.let{Image(it.asImageBitmap(),contentDescription=t("Aperçu privé, première page PDF","Private preview, first PDF page"));Button(onClick={preview=null}){Text(t("Fermer","Close"))}}
   val states=when(d.optString("state")){"submitted","appeal"->listOf("review");"review"->listOf("approved","refused","complement");else->emptyList()}
   states.forEach{s->Button(enabled=reason.isNotBlank(),onClick={send("kyc_review",JSONObject().put("state",s).put("reason",reason))}){Text(s)}}}
  if(!agent&&d.optString("state")=="refused"){OutlinedTextField(reason,{reason=it},label={Text(t("Motif du recours","Appeal reason"))});Button(enabled=reason.isNotBlank(),onClick={send("kyc_appeal",JSONObject().put("reason",reason))}){Text(t("Soumettre le recours","Submit appeal"))}}
