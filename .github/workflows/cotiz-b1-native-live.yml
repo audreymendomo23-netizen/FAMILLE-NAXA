@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'docs/cotiz/b1/qualification-native-live/**'
+      - 'docs/cotiz/b1/candidat-2026-11-29/apps/android/cotiz/**'
+      - 'docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/**'
       - '.github/workflows/cotiz-b1-native-live.yml'
   workflow_dispatch:
 permissions:

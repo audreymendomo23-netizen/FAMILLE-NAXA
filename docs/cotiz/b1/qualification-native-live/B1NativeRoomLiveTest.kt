@@ -17,6 +17,10 @@ class B1NativeRoomLiveTest {
    val draft=sync.enqueue(member,device,null,"group_draft",JSONObject().put("name","Fixture Room Draft"))
    sync.close();sync=DraftSync(context,name);assertEquals(draft,sync.pending(member,device).single().eventId)
    assertEquals(0,sync.replay(member,device,CotizApi("https://127.0.0.1:4444/gateway"),token));assertEquals(draft,sync.pending(member,device).single().eventId)
+   assertTrue(sync.pending("foreign-member",device).isEmpty());assertTrue(sync.pending(member,"foreign-device").isEmpty())
+   var committed=false
+   assertEquals(0,sync.replayWith(member,device){action,payload,requestId->val receipt=api.call(action,payload,token,requestId) as JSONObject;committed=receipt.optString("state")=="acknowledged";throw java.io.IOException("synthetic lost acknowledgment after real commit")})
+   assertTrue(committed);assertEquals(draft,sync.pending(member,device).single().eventId)
    assertEquals(1,sync.replay(member,device,api,token));assertTrue(sync.pending(member,device).isEmpty())
    val rows=(api.call("me",token=token) as JSONObject).getJSONArray("groups");val group=(0 until rows.length()).map{rows.getJSONObject(it)}.single{it.getJSONObject("dossier").optString("name")=="Fixture Room Draft"};val id=group.getString("id")
    api.call("group_edit",JSONObject().put("group_id",id).put("version",1).put("dossier",JSONObject().put("name","Fixture server version")),token)
