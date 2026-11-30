@@ -50,6 +50,37 @@ create table public.zp_inbox_reads(
  org_id uuid not null,site_id uuid not null,member_id uuid not null,event_key text not null,read_at timestamptz not null default now(),
  primary key(member_id,site_id,event_key),foreign key(member_id,org_id) references public.zp_members(id,org_id),foreign key(site_id,org_id) references public.zp_sites(id,org_id));
 -- LOYABLE inbox preferences and reversible private archive; current authorization still governs visibility.
+-- LOYABLE external support outbox adapted to explicit requester consent.
+-- Existing internal tickets and notes are never automatically transmitted.
+create table public.zp_central_support_outbox(
+ id uuid primary key default gen_random_uuid(),work_id uuid not null,org_id uuid not null,site_id uuid not null,member_id uuid not null,
+ request_id uuid not null,payload jsonb not null,state text not null default 'queued' check(state in ('queued','dispatching','acknowledged','failed','unknown','cancelled')),
+ remote_ref text,created_at timestamptz not null default now(),changed_at timestamptz not null default now(),
+ unique(work_id),unique(member_id,request_id),foreign key(work_id,org_id,site_id) references public.zp_work_items(id,org_id,site_id),
+ foreign key(member_id,org_id) references public.zp_members(id,org_id));
+alter table public.zp_central_support_outbox enable row level security;
+revoke all on public.zp_central_support_outbox from public,anon,authenticated;
+grant select,insert,update on public.zp_central_support_outbox to service_role;
+create function public.zp_central_support_claim() returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $central$
+declare o public.zp_central_support_outbox;begin
+ update public.zp_central_support_outbox set state='unknown',changed_at=now() where state='dispatching' and changed_at<now()-interval '10 minutes';
+ update public.zp_central_support_outbox x set state='cancelled',changed_at=now() where x.state='queued' and not exists(
+ select 1 from public.zp_members m join public.zp_organizations g on g.id=m.org_id join public.zp_site_scopes sc on sc.member_id=m.id and sc.org_id=m.org_id join public.zp_sites s on s.id=sc.site_id and s.org_id=m.org_id join public.zp_work_items w on w.id=x.work_id and w.org_id=m.org_id and w.site_id=s.id
+ where m.id=x.member_id and m.active and not m.reset_pending and g.active and s.active and s.id=x.site_id and w.author_id=m.id and w.state in ('open','in_progress'));
+ select * into o from public.zp_central_support_outbox x where x.state='queued' and exists(
+ select 1 from public.zp_members m join public.zp_organizations g on g.id=m.org_id join public.zp_site_scopes sc on sc.member_id=m.id and sc.org_id=m.org_id join public.zp_sites s on s.id=sc.site_id and s.org_id=m.org_id join public.zp_work_items w on w.id=x.work_id and w.org_id=m.org_id and w.site_id=s.id
+ where m.id=x.member_id and m.active and not m.reset_pending and g.active and s.active and s.id=x.site_id and w.author_id=m.id and w.state in ('open','in_progress')) order by x.created_at,x.id limit 1 for update of x skip locked;
+ if not found then return null;end if;
+ update public.zp_central_support_outbox set state='dispatching',changed_at=now() where id=o.id;
+ return jsonb_build_object('id',o.id,'payload',o.payload);
+end $central$;
+create function public.zp_central_support_finish(p_id uuid,p_state text,p_ref text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $central$
+begin
+ if p_state not in ('acknowledged','failed','unknown') or (p_state='acknowledged' and length(trim(coalesce(p_ref,''))) not between 1 and 250) or (p_state<>'acknowledged' and p_ref is not null) then raise exception 'INVALID_INPUT';end if;
+ update public.zp_central_support_outbox set state=p_state,remote_ref=p_ref,changed_at=now() where id=p_id and state='dispatching';return found;
+end $central$;
+revoke all on function public.zp_central_support_claim(),public.zp_central_support_finish(uuid,text,text) from public,anon,authenticated;
+grant execute on function public.zp_central_support_claim(),public.zp_central_support_finish(uuid,text,text) to service_role;
 create table public.zp_inbox_preferences(
  org_id uuid not null,site_id uuid not null,member_id uuid not null,push_enabled boolean not null default true,quiet_start time,quiet_end time,
  updated_at timestamptz not null default now(),primary key(member_id,site_id),
@@ -102,6 +133,7 @@ declare m public.zp_members;manage boolean;kind_filter text;rows jsonb:='[]';mem
  kind_filter:=case p_page when 'planning' then 'shift' when 'objectives' then 'objective' when 'training' then 'training' when 'incidents' then 'incident' else 'ticket' end;
  select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at desc),'[]') into rows from (
  select w.id,w.title,w.detail,w.category,w.priority,w.state,w.starts_at,w.due_at,w.created_at,w.author_id,w.assignee_id,
+ case when w.kind='ticket' and w.author_id=m.id then (select jsonb_build_object('state',o.state,'remote_ref',o.remote_ref,'changed_at',o.changed_at) from public.zp_central_support_outbox o where o.work_id=w.id and o.org_id=m.org_id and o.site_id=p_site and o.member_id=m.id) else null end central_support,
  coalesce(p.display_name,u.login_id) assignee,coalesce((select jsonb_agg(jsonb_build_object('id',v.id,'body',v.body,'author',coalesce(dp.display_name,mu.login_id),'created_at',v.created_at) order by v.created_at,v.id) from (select * from public.zp_work_messages msg where msg.work_id=w.id order by msg.created_at desc limit 100)v join public.zp_members mu on mu.id=v.member_id left join public.zp_profile_details dp on dp.member_id=mu.id),'[]') messages
  from public.zp_work_items w left join public.zp_members u on u.id=w.assignee_id left join public.zp_profile_details p on p.member_id=w.assignee_id
  where w.org_id=m.org_id and w.site_id=p_site and w.kind=kind_filter and (manage or w.author_id=m.id or w.assignee_id=m.id) order by w.created_at desc limit 200)x;
@@ -176,6 +208,14 @@ declare m public.zp_members;manage boolean;old public.zp_workspace_requests;w pu
  if (p_payload->>'expected_state') is distinct from w.state or next_state is null or not ((w.state='open' and next_state in ('in_progress','cancelled')) or (w.state='in_progress' and next_state in ('done','cancelled'))) then raise exception 'INVALID_TRANSITION';end if;
  update public.zp_work_items set state=next_state,updated_at=clock_timestamp() where id=w.id;rid:=w.id;
  end if;
+ elsif p_action='support_forward' then
+ if p_payload->'consent' is distinct from 'true'::jsonb or (p_payload - array['work_id','consent'])<>'{}'::jsonb then raise exception 'INVALID_INPUT';end if;
+ target:=(p_payload->>'work_id')::uuid;
+ select * into w from public.zp_work_items where id=target and org_id=m.org_id and site_id=p_site and kind='ticket' and author_id=m.id for update;
+ if w.id is null or w.state not in ('open','in_progress') then raise exception 'DENIED';end if;
+ insert into public.zp_central_support_outbox(work_id,org_id,site_id,member_id,request_id,payload)
+ values(w.id,m.org_id,p_site,m.id,p_request,jsonb_build_object('app','zipple','kind','ticket','ticket_id',w.id,'requester_id',m.id,'org_id',m.org_id,'site_id',p_site,'category',w.category,'subject',w.title,'description',w.detail)) on conflict(work_id) do nothing;
+ select id into rid from public.zp_central_support_outbox where work_id=w.id and org_id=m.org_id and site_id=p_site and member_id=m.id;
  elsif p_action='inbox_preferences' then
  if jsonb_typeof(p_payload->'push_enabled') is distinct from 'boolean' or not (p_payload ? 'quiet_start' and p_payload ? 'quiet_end') or (p_payload - array['push_enabled','quiet_start','quiet_end'])<>'{}'::jsonb then raise exception 'INVALID_INPUT';end if;
  title:=p_payload->>'quiet_start';detail:=p_payload->>'quiet_end';
