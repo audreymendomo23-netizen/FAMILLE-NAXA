@@ -26,7 +26,7 @@ import java.util.UUID
   OutlinedTextField(value=title,onValueChange={title=it.take(120)},enabled=!busy,label={Text(t[3])},modifier=Modifier.testTag("n5-title"))
   OutlinedTextField(value=description,onValueChange={description=it.take(2000)},enabled=!busy,label={Text(t[4])},modifier=Modifier.testTag("n5-description"))
   Button(enabled=!busy&&title.isNotBlank()&&description.trim().length>=10,onClick={run{val k=org.json.JSONArray(listOf(selected,title.trim(),description.trim())).toString();if(pendingKey!=k||pending.isEmpty()){pending=UUID.randomUUID().toString();pendingKey=k};op("n5_maintenance_create",JSONObject().put("event_id",pending).put("lease_id",selected).put("title",title.trim()).put("description",description.trim()));reports=unpack(op("n5_maintenance_list",JSONObject().put("lease_id",selected)));pending="";pendingKey="";title="";description=""}},modifier=Modifier.testTag("n5-send")){Text(t[5])}
-  for(row in reports){Text(row.getString("title"));Text(row.getString("description"));Text(if(row.getString("state")=="received")t[6] else t[7])}
+  for(row in reports){Text(row.getString("title"));Text(row.getString("description"));Text(when(row.getString("state")){"received"->t[6];"awaiting_landlord_reactivation"->t[7];"qualified"->if(locale=="en")"Qualified" else "Qualifié";"clarification_requested"->if(locale=="en")"Clarification requested" else "Précisions demandées";"assigned"->if(locale=="en")"Assigned" else "Affecté";"in_progress"->if(locale=="en")"In progress" else "En cours";"work_completed"->if(locale=="en")"Work completed" else "Intervention terminée";"rework_requested"->if(locale=="en")"Rework requested" else "Reprise demandée";"closed"->if(locale=="en")"Closed" else "Clôturé";else->t[8]})}
  }
  if(error)Text(t[8])
 }

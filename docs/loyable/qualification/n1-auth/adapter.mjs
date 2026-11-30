@@ -98,6 +98,10 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     const data=await rpc("ly_property_receipt_read",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_lookup:body.lookup_id});
     if(!data)deny();return reply(200,{receipt:data});
    }
+   if(action==="n5_marketplace_public"){
+    if(!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
+    const result=await rpc("ly_n5_market_search",{p:body.input});if(!result||!Array.isArray(result.rows))deny();return reply(200,{ok:true,data:result});
+   }
    if(action==="property_workspace"){
     const {a,d}=await verified(bearer,installation);
     if(body.organization_id!==undefined||body.member_id!==undefined||typeof body.operation!=="string"||!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
@@ -106,6 +110,10 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      const result=await rpc("ly_n5_tenant_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation.slice(3),p_input:body.input});
      if(!result||result.ok!==true)deny();
      return reply(200,{ok:true,data:body.operation==="n5_maintenance_create"?{id:result.id,state:result.state}:{rows:result.data}});
+    }
+    if(body.operation.startsWith("n5_")){
+     const result=await rpc("ly_n5_application",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation,p:body.input});
+     if(!result)deny();return reply(200,{ok:true,data:result});
     }
     if(body.operation==="architecture_entitlement_set"){
      const amr=claim(bearer,"amr"),input=body.input;
