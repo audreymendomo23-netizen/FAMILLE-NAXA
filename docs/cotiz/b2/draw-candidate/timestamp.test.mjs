@@ -28,11 +28,17 @@ test('DRAW-06 RFC3161 signed imprint and timestamp window, pinned trust only',as
   await writeFile(join(d,'request.tsq'),await timestampRequest(receipt,trust));
   run('ts','-reply','-config','tsa.cnf','-queryfile','request.tsq','-out','reply.tsr');
   const der=await readFile(join(d,'reply.tsr')),ca=await readFile(join(d,'ca.pem'),'utf8');
+  // Surface only fixture diagnostics if the installed OpenSSL rejects a valid response.
+  const {anchorBytes}=await import('./timestamp.mjs');await writeFile(join(d,'verify.data'),anchorBytes(receipt,trust));
+  await import('node:fs/promises').then(fs=>fs.mkdir(join(d,'empty-trust')));
+  run('ts','-verify','-data','verify.data','-in','reply.tsr','-CAfile','ca.pem','-CApath','empty-trust');
   const proof=await verifyTimestamp(receipt,trust,der,ca);
   assert.equal(proof.official,false);assert.equal(proof.format,'RFC3161');assert.ok(proof.at>=now-999);
   const bad=Buffer.from(der);bad[bad.length-20]^=1;
   await assert.rejects(verifyTimestamp(receipt,trust,bad,ca));
   await assert.rejects(verifyTimestamp(receipt,trust,der,''));
+  run('req','-x509','-newkey','rsa:2048','-nodes','-days','1','-subj','/CN=UNRELATED LAB CA','-keyout','other.key','-out','other.pem','-addext','basicConstraints=critical,CA:TRUE');
+  await assert.rejects(verifyTimestamp(receipt,trust,der,await readFile(join(d,'other.pem'),'utf8')));
   const changed={...receipt,approvals:[receipt.approvals[0],signApproval(m,'controller',b.id,now+1,b.key)]};
   await assert.rejects(verifyTimestamp(changed,trust,der,ca));
   console.log('COTIZ_DRAW_RFC3161_FIXTURE_SIGNATURE_IMPRINT_WINDOW_PASS');

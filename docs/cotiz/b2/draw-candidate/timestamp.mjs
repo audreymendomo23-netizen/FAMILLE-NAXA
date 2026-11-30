@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import {VERSION,validateReceipt,roundTime,sha} from './protocol.mjs';
 const exec=promisify(execFile);
 const check=(v,c)=>{if(!v)throw Error(c)};
-const openssl=async(args)=>exec('openssl',args,{timeout:10000,maxBuffer:1024*1024,env:{...process.env,LC_ALL:'C',TZ:'UTC'}});
+const openssl=async(args,extraEnv={})=>exec('openssl',args,{timeout:10000,maxBuffer:1024*1024,env:{...process.env,LC_ALL:'C',TZ:'UTC',...extraEnv}});
 async function temp(fn){const d=await mkdtemp(join(tmpdir(),'cotiz-ts-'));try{return await fn(d)}finally{await rm(d,{recursive:true,force:true})}}
 export function anchorBytes(receipt,trust){
  validateReceipt(receipt,trust);
@@ -26,7 +26,7 @@ export async function verifyTimestamp(receipt,trust,der,caPem){
   await Promise.all([writeFile(path,data,{mode:0o600}),writeFile(reply,der,{mode:0o600}),writeFile(ca,caPem,{mode:0o600})]);
   let output;
   try{
-   await openssl(['ts','-verify','-data',path,'-in',reply,'-CAfile',ca,'-CApath',empty,'-CAstore','file:'+empty]);
+   await openssl(['ts','-verify','-data',path,'-in',reply,'-CAfile',ca,'-CApath',empty],{SSL_CERT_FILE:ca,SSL_CERT_DIR:empty});
    output=(await openssl(['ts','-reply','-in',reply,'-text'])).stdout;
   }catch{throw Error('TIMESTAMP_SIGNATURE_OR_IMPRINT_INVALID')}
   const stamp=output.match(/^Time stamp:\s*(.+)$/m)?.[1],status=output.match(/^Status:\s*(.+)$/m)?.[1];
