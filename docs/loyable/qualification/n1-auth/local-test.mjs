@@ -198,7 +198,7 @@ const n4membership=crypto.randomUUID();await call("/rest/v1/ly_auth_tenant_membe
  console.log("LOYABLE_ARC_RES_ASC_REAL_HTTP_PASS: authenticated roles, Premium, site-scoped mutation, read-only associate and revocation");
 
 
- await (await import("./interaction-matrix.mjs")).qualifyInteractions({req,owner:{token:arcOwner.access_token,device:arcDevice},manager:{token:arcManager.session.access_token,device:arcManager.installation},associate:{token:arcAssociate.session.access_token,device:arcAssociate.installation,id:arcAssociate.id},site:arcSite,unit:arcUnit,month:arcMonth});
+ 
 
 // Separate real tenant and landlord; no existing browser fixture state is altered.
 const n5Actor=crypto.randomUUID(),n5Org=crypto.randomUUID(),n5Owner=crypto.randomUUID(),n5Land=crypto.randomUUID(),n5Site=crypto.randomUUID(),n5Unit=crypto.randomUUID(),n5Member=crypto.randomUUID(),n5Lease=crypto.randomUUID(),n5Dev=crypto.randomUUID(),n5Pw="N5-fixture!"+crypto.randomUUID();
@@ -258,6 +258,7 @@ await call("/rest/v1/ly_auth_operators",{account_id:n5Support});
 const n5SupportLogin=await req("login",{identifier:"LY-N5SUPPORT",password:n5Pw},"",n5SupportDev);assert.equal(n5SupportLogin.status,200);const n5SS=await n5SupportLogin.json();
 const n5SupportVerified=await (await import("./b5-positive-interactions.mjs")).qualifyB5Positive({req,call,key,owner:{token:n5OS.access_token,device:n5OwnerDev},tenant:{token:n5S.access_token,device:n5Dev},staff:{token:n5CS.access_token,device:n5StaffDev,id:n5Staff},publisher:{token:n5PS.access_token,device:n5PublisherDev},support:{token:n5SS.access_token,device:n5SupportDev},org:n5Land,site:n5Site,lease:n5Lease,listing:n5List,assisted:n5Assisted.event_id,requestId:n5Event.event_id,totp});
 
+await (await import("./interaction-matrix.mjs")).qualifyInteractions({req,owner:{token:arcOwner.access_token,device:arcDevice},manager:{token:arcManager.session.access_token,device:arcManager.installation},associate:{token:arcAssociate.session.access_token,device:arcAssociate.installation,id:arcAssociate.id},additionalAccounts:{tenant:{token:n5S.access_token,device:n5Dev},publisher:{token:n5PS.access_token,device:n5PublisherDev},concierge:{token:n5CS.access_token,device:n5StaffDev},support:n5SupportVerified},site:arcSite,unit:arcUnit,month:arcMonth});
 await (await import("./b5-interaction-matrix.mjs")).qualifyB5Interactions({req,accounts:{owner:{token:n5OS.access_token,device:n5OwnerDev},tenant:{token:n5S.access_token,device:n5Dev},publisher:{token:n5PS.access_token,device:n5PublisherDev},manager:{token:arcManager.session.access_token,device:arcManager.installation},associate:{token:arcAssociate.session.access_token,device:arcAssociate.installation},concierge:{token:n5CS.access_token,device:n5StaffDev},support:n5SupportVerified},lease:n5Lease,listing:n5List,site:n5Site});
 
 

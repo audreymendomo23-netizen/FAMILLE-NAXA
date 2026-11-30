@@ -158,3 +158,7 @@ B5 CAP-23/27 : raccordement du socle locataire N5 à la passerelle authentifiée
 <!-- B5 proximity from public locality centroids, no address/GPS persistence. -->
 
 <!-- B5 manual external settlement review, two-calendar-month publication, expanded interaction matrix. -->
+
+
+### Veille centrale — extension B1–B4 des frontières de session
+Base `5360b796039c104f15326cac440b5c6fc117d745`. Matrice HTTP étendue de 3 à 7 rôles authentifiés (locataire, éditeur, concierge, support en plus du titulaire, responsable, associé) pour refus application étrangère, installation invalide et appareil non lié ; contrôle documents AR ajouté, 503 demeure réserve juridique et non preuve de traduction. Exécution déplacée après provisionnement des fixtures B5 et MFA support. 120 cibles environ, 12 refus supplémentaires par cible ; compteur exact à lire dans le journal. Aucun changement de droits métier. Gate B1–B7 ouvert, preuve du nouveau SHA attendue ; campagne automatique à contrôler sans doublon. Échec Web historique 46364351749/job 141666466216 à suivre par propriétaire B5/B6, pas de correction spéculative. Aucun déploiement.

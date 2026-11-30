@@ -1813,3 +1813,7 @@ Candidat 07cb9ce02583183341bd1ce9e1fbf04a044ddacf : [contrat notification 463565
 
 ### Reprise impérative
 Priorité : corriger les deux causes applicatives par contradiction, relancer les deux jobs dédiés et la non-régression Android impactée, vérifier logs et assertions terminales ; ensuite compléter les résiduels et qualifier le chemin réel avec autorisation avant fermeture. Ne pas transformer un échec en vert par changement d'exigence. Dans la présente passe, demande limitée au contrôle et à la mise à jour de continuité : aucune correction, relance manuelle ni mise en production.
+
+
+### Veille centrale — extension B1–B4 des frontières de session
+Base `5360b796039c104f15326cac440b5c6fc117d745`. Matrice HTTP étendue de 3 à 7 rôles authentifiés (locataire, éditeur, concierge, support en plus du titulaire, responsable, associé) pour refus application étrangère, installation invalide et appareil non lié ; contrôle documents AR ajouté, 503 demeure réserve juridique et non preuve de traduction. Exécution déplacée après provisionnement des fixtures B5 et MFA support. 120 cibles environ, 12 refus supplémentaires par cible ; compteur exact à lire dans le journal. Aucun changement de droits métier. Gate B1–B7 ouvert, preuve du nouveau SHA attendue ; campagne automatique à contrôler sans doublon. Échec Web historique 46364351749/job 141666466216 à suivre par propriétaire B5/B6, pas de correction spéculative. Aucun déploiement.
