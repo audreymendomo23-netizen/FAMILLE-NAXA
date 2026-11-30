@@ -1,6 +1,6 @@
 -- Independent disposable PostgreSQL qualification, no hosted mutations.
 begin;
-create function pg_temp.expect_state(actual jsonb, expected text, label text) returns void language plpgsql as $begin if actual->>'state' is distinct from expected then raise exception '% expected % got %',label,expected,actual;end if;end$;
+create function pg_temp.expect_state(actual jsonb, expected text, label text) returns void language plpgsql as $expect$begin if actual->>'state' is distinct from expected then raise exception '% expected % got %',label,expected,actual;end if;end $expect$;
 do $test$
 declare personal uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); d uuid:=gen_random_uuid(); other uuid:=gen_random_uuid(); op uuid:=gen_random_uuid(); od uuid:=gen_random_uuid(); o1 uuid:=gen_random_uuid(); o2 uuid:=gen_random_uuid(); s1 uuid:=gen_random_uuid(); s2 uuid:=gen_random_uuid(); owner uuid:=gen_random_uuid(); owner2 uuid:=gen_random_uuid(); u1 uuid:=gen_random_uuid(); u2 uuid:=gen_random_uuid(); m1 uuid:=gen_random_uuid(); m2 uuid:=gen_random_uuid(); l1 uuid:=gen_random_uuid(); l2 uuid:=gen_random_uuid(); e1 uuid:=gen_random_uuid(); e2 uuid:=gen_random_uuid(); z record; au uuid; p jsonb; r jsonb; cap text:=current_setting('loyable.test_cap'); own_d uuid:=gen_random_uuid(); own2_d uuid:=gen_random_uuid(); staff uuid:=gen_random_uuid(); staff_d uuid:=gen_random_uuid(); pub uuid:=gen_random_uuid(); pub_d uuid:=gen_random_uuid(); vacant uuid:=gen_random_uuid(); listing uuid:=gen_random_uuid(); assisted uuid:=gen_random_uuid(); provider uuid:=gen_random_uuid(); other_provider uuid:=gen_random_uuid(); mission uuid:=gen_random_uuid(); mission2 uuid:=gen_random_uuid(); conversation uuid:=gen_random_uuid(); quote1 uuid:=gen_random_uuid(); quote2 uuid:=gen_random_uuid(); cam uuid:=gen_random_uuid(); link uuid:=gen_random_uuid(); msg uuid:=gen_random_uuid(); q jsonb; note jsonb:='{"note":"Synthetic authorized fixture reason"}'; today date:=(now() at time zone 'Africa/Douala')::date;
 begin
@@ -32,6 +32,7 @@ begin
  if cap in ('27','28','29') then
   perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_maintenance_triage',p||'{"priority":"normal"}'),'qualified','triage');
  end if;
+ update public.ly_bill_subscription set valid_until=now()+interval '1 hour' where org_id=o2;
  if cap='24' then
   p:=jsonb_build_object('event_id',listing,'confirmed',true,'unit_id',vacant,'title','Fixture studio','description','Description publique fixture','city','Douala','neighborhood','Akwa','property_type','studio','rent',20000);
   r:=public.ly_n5_application(owner,o1,own_d,'n5_listing_create',p);perform pg_temp.expect_state(r,'draft','draft');

@@ -246,6 +246,7 @@ assert.equal((await n5Pub("n5_assisted_listing_create",n5Assisted)).status,200);
 assert.equal((await n5Pub("n5_assisted_listing_list")).status,200);assert.notEqual((await n5Own("n5_assisted_listing_list")).status,200);
 for(const operation of n5Read.filter(x=>x!=="n5_marketplace_search"))assert.notEqual((await n5Req(operation)).status,200,operation+" tenant isolation");
 console.log("LOYABLE_N5_APPLICATION_HTTP_PASS: public listings, real authenticated owner/publisher reads and writes, tenant/device boundaries");
+await (await import("./b5-interaction-matrix.mjs")).qualifyB5Interactions({req,accounts:{owner:{token:n5OS.access_token,device:n5OwnerDev},tenant:{token:n5S.access_token,device:n5Dev},publisher:{token:n5PS.access_token,device:n5PublisherDev},manager:{token:arcManager.session.access_token,device:arcManager.installation},associate:{token:arcAssociate.session.access_token,device:arcAssociate.installation}},lease:n5Lease,listing:n5List,site:n5Site});
 
 
  const {launchRealBrowserJourney}=await import("./real-browser.mjs");
