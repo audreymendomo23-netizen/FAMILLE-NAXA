@@ -62,13 +62,15 @@ class OwnerDriveUiTest {
     @Test fun encryptedDownloadPreviewAndExplicitRestore(){
         val p="fixture-password-2026"
         val media=JSONObject().put("organization",org).put("items",JSONArray().put(JSONObject().put("id","fixture")))
-        val raw=OwnerArchive.seal(archive().put("media",media),p)
+        val n4=JSONObject().put("organization",org).put("items",JSONArray().put(JSONObject().put("id","fixture-n4")))
+        val raw=OwnerArchive.seal(archive().put("media",media).put("n4_media",n4),p)
         val listing="""{"files":[{"id":"file_1","name":"archive.lybackup","size":"${raw.size}"}]}"""
         val f=OwnerDriveInstrumentedTest.Fixture(ok(folder),ok(listing),ok(folder),ok(listing),200 to raw)
         val ops=java.util.concurrent.CopyOnWriteArrayList<String>()
         show(fixture=f){op,body->ops.add(op);when(op){
             "n6_backup_compare"->{assertEquals(org,body.getString("organization"));JSONObject().put("same",true)}
             "n6_backup_media_restore"->{assertTrue(body.getBoolean("confirmed"));JSONObject().put("restored",1).put("skipped",0)}
+            "n6_backup_n4_restore"->{assertTrue(body.getBoolean("confirmed"));assertEquals(org,body.getString("organization"));JSONObject().put("restored",1).put("existing",0)}
             else->error("Unexpected backend operation")
         }}
         rule.onNodeWithText("Connecter Google Drive").performClick();waitFor("archive.lybackup")
@@ -80,6 +82,10 @@ class OwnerDriveUiTest {
         rule.onNodeWithText("Confirmer la restauration des pièces manquantes").performScrollTo().performClick()
         rule.onNodeWithText("Restaurer",substring=false).performScrollTo().performClick();waitFor("Restaurées / ignorées")
         assertEquals(listOf("n6_backup_compare","n6_backup_media_restore"),ops.toList())
+        rule.onNodeWithText("Restaurer les justificatifs N4").performScrollTo().assertIsNotEnabled()
+        rule.onNodeWithText("Confirmer la récupération des justificatifs").performScrollTo().performClick()
+        rule.onNodeWithText("Restaurer les justificatifs N4").performScrollTo().performClick();waitFor("Justificatifs restaurés / existants")
+        assertEquals(listOf("n6_backup_compare","n6_backup_media_restore","n6_backup_n4_restore"),ops.toList())
     }
 
     @Test fun encryptedUploadRequiresMatchingPassphrase(){
@@ -88,6 +94,7 @@ class OwnerDriveUiTest {
         show(fixture=f){op,_->ops.add(op);when(op){
             "n6_backup_snapshot"->archive()
             "n6_backup_media_export"->JSONObject().put("organization",org).put("items",JSONArray())
+            "n6_backup_n4_export"->JSONObject().put("organization",org).put("items",JSONArray())
             else->error("Unexpected operation")
         }}
         rule.onNodeWithText("Connecter Google Drive").performClick();waitFor("autorisation de session")
@@ -97,7 +104,7 @@ class OwnerDriveUiTest {
         rule.onNode(hasSetTextAction() and hasText("Confirmer")).performScrollTo().performTextInput(p)
         rule.onNodeWithText("Sauvegarder dans Google Drive").performScrollTo().performClick()
         waitFor("Archive chiffrée envoyée.")
-        assertEquals(listOf("n6_backup_snapshot","n6_backup_media_export"),ops.toList())
+        assertEquals(listOf("n6_backup_snapshot","n6_backup_media_export","n6_backup_n4_export"),ops.toList())
         assertTrue(f.calls[3].sent.toString("UTF-8").contains("ciphertext"))
         assertFalse(f.calls[3].sent.toString("UTF-8").contains("core_ledger_only"))
         rule.onNodeWithText("Sauvegarder dans Google Drive").assertIsNotEnabled()
