@@ -81,4 +81,42 @@ class OwnerDriveUiTest {
         rule.onNodeWithText("Restaurer",substring=false).performScrollTo().performClick();waitFor("Restaurées / ignorées")
         assertEquals(listOf("n6_backup_compare","n6_backup_media_restore"),ops.toList())
     }
+
+    @Test fun encryptedUploadRequiresMatchingPassphrase(){
+        val f=OwnerDriveInstrumentedTest.Fixture(ok(empty),ok(empty),ok("""{"id":"folder_1"}"""),ok("""{"id":"file_1","name":"saved.lybackup"}"""),ok(folder),ok(empty))
+        val ops=java.util.concurrent.CopyOnWriteArrayList<String>()
+        show(fixture=f){op,_->ops.add(op);when(op){
+            "n6_backup_snapshot"->archive()
+            "n6_backup_media_export"->JSONObject().put("organization",org).put("items",JSONArray())
+            else->error("Unexpected operation")
+        }}
+        rule.onNodeWithText("Connecter Google Drive").performClick();waitFor("autorisation de session")
+        val p="fixture-password-2026"
+        rule.onNode(hasSetTextAction() and hasText("Phrase secrète")).performScrollTo().performTextInput(p)
+        rule.onNodeWithText("Sauvegarder dans Google Drive").assertIsNotEnabled()
+        rule.onNode(hasSetTextAction() and hasText("Confirmer")).performScrollTo().performTextInput(p)
+        rule.onNodeWithText("Sauvegarder dans Google Drive").performScrollTo().performClick()
+        waitFor("Archive chiffrée envoyée.")
+        assertEquals(listOf("n6_backup_snapshot","n6_backup_media_export"),ops.toList())
+        assertTrue(f.calls[3].sent.toString("UTF-8").contains("ciphertext"))
+        assertFalse(f.calls[3].sent.toString("UTF-8").contains("core_ledger_only"))
+        rule.onNodeWithText("Sauvegarder dans Google Drive").assertIsNotEnabled()
+    }
+    @Test fun expirationClearsDriveActions(){
+        val f=OwnerDriveInstrumentedTest.Fixture(ok(empty),401 to byteArrayOf())
+        show(fixture=f)
+        rule.onNodeWithText("Connecter Google Drive").performClick();waitFor("autorisation de session")
+        rule.onNodeWithText("Actualiser les sauvegardes").performClick()
+        waitFor("Reconnectez Google Drive.")
+        rule.onNodeWithText("Sauvegarder dans Google Drive").assertDoesNotExist()
+        rule.onNodeWithText("Connecter Google Drive").assertIsEnabled()
+    }
+    @Test fun failedRevocationNeverClaimsSuccess(){
+        val f=OwnerDriveInstrumentedTest.Fixture(ok(empty),403 to byteArrayOf())
+        show(fixture=f)
+        rule.onNodeWithText("Connecter Google Drive").performClick();waitFor("autorisation de session")
+        rule.onNodeWithText("Déconnecter et révoquer").performClick();waitFor("Opération non confirmée.")
+        rule.onNodeWithText("Accès Google révoqué.").assertDoesNotExist()
+        rule.onNodeWithText("Fermer la session locale").assertExists()
+    }
 }

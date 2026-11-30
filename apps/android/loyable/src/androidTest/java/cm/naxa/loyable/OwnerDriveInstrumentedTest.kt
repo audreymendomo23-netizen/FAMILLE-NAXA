@@ -44,7 +44,7 @@ class OwnerDriveInstrumentedTest {
         val a=Fixture(ok(empty));assertTrue(a.client.list("fixture-token").isEmpty());assertEquals(1,a.calls.size)
         val f=Fixture(ok(folder),ok("""{"files":[{"id":"file_1","name":"first","size":"20"}],"nextPageToken":"page 2"}"""),ok("""{"files":[{"id":"file_2","name":"second","size":"21"}]}"""))
         assertEquals(listOf("file_1","file_2"),f.client.list("fixture-token").map{it.id})
-        assertTrue(URLDecoder.decode(f.calls.last().url.query,"UTF-8").contains("pageToken=page 2"))
+        assertTrue(URLDecoder.decode(f.calls.last().getURL().query,"UTF-8").contains("pageToken=page 2"))
         assertTrue(f.calls.all{it.auth=="Bearer fixture-token"&&it.closed&&!it.instanceFollowRedirects})
     }
     @Test fun folderCreationAndEncryptedUpload(){
@@ -62,7 +62,7 @@ class OwnerDriveInstrumentedTest {
     @Test fun onlyListedFileAndSizeCanDownload(){
         val f=Fixture(ok(folder),ok(one),ok("encrypted-content"))
         assertEquals("encrypted-content",f.client.get("fixture-token","file_1").toString(Charsets.UTF_8))
-        assertTrue(f.calls.last().url.path.endsWith("/file_1"))
+        assertTrue(f.calls.last().getURL().path.endsWith("/file_1"))
         val denied=Fixture(ok(folder),ok(one));failWith{denied.client.get("fixture-token","foreign")};assertEquals(2,denied.calls.size)
         val big=Fixture(ok(folder),ok(one.replace("20","15000001")));failWith{big.client.get("fixture-token","file_1")};assertEquals(2,big.calls.size)
     }
