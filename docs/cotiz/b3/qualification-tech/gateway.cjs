@@ -5,7 +5,7 @@ const member='00000000-0000-4000-8000-000000000001',session='00000000-0000-4000-
 const token='fixture.'+Buffer.from(JSON.stringify({sub:member,session_id:session,aal:'aal1'})).toString('base64url')+'.fake';
 const results=[];
 async function test(name,op,enabled,validSession,expected,body={group_id:group},auth=true){
- let handler;const trace=[];const env={SUPABASE_URL:'https://fixture.invalid',SUPABASE_SERVICE_ROLE_KEY:'fixture-server',SUPABASE_ANON_KEY:'fixture-anon',COTIZ_ALLOWED_ORIGINS:'https://cotiz.example.invalid',COTIZ_B3_BUSINESS_APPROVED:enabled?'true':'false'};
+ let handler;const trace=[];const env={SUPABASE_URL:'https://fixture.invalid',SUPABASE_SERVICE_ROLE_KEY:'fixture-server',SUPABASE_ANON_KEY:'fixture-anon',COTIZ_ALLOWED_ORIGINS:'https://cotiz.example.invalid',COTIZ_TERMS_VERSION:'fixture-b3',COTIZ_B3_BUSINESS_APPROVED:enabled?'true':'false'};
  async function upstream(url,opts={}){let path=new URL(url).pathname;let payload=opts.body?JSON.parse(opts.body):null;trace.push({path,payload});let value;if(path==='/auth/v1/user')value={id:member,app_metadata:{application:'cotiz'}};else if(path.endsWith('/cz_b1_session_valid'))value=validSession;else if(path.includes('/cz_b3_'))value={state:'fixture_rpc'};else throw Error('Unexpected path '+path);return new Response(JSON.stringify(value),{status:200,headers:{'Content-Type':'application/json'}})}
  vm.runInNewContext(js,{Deno:{env:{get:k=>env[k]},serve:f=>handler=f},Request,Response,Headers,fetch:upstream,crypto,TextEncoder,TextDecoder,Uint8Array,Array,JSON,atob});
  const headers={'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+token}:{})};

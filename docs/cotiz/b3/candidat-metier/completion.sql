@@ -127,7 +127,7 @@ begin
  if not found or not (r.owner=p_actor or r.reviewer is not distinct from p_actor or exists(select 1 from case_parties cp where cp.record_id=rid and cp.member_id=p_actor)) then raise exception 'forbidden';end if;
  return jsonb_build_object('record',to_jsonb(r),'responses',(select coalesce(jsonb_agg(to_jsonb(z)),'[]') from case_responses z where z.record_id=rid),'decisions',(select coalesce(jsonb_agg(to_jsonb(z)),'[]') from case_decisions z where z.record_id=rid));end if;
  if p_action='document_read' then
- select to_jsonb(x) into outj from documents x where x.id=(p_payload->>'id')::uuid and x.group_id=g and (x.kind='minutes' or privileged or exists(select 1 from handover_plans hp join handover_items hi on hi.plan_id=hp.id join public.cz_b1_mandates m on m.id=hi.old_mandate where hp.record_id=x.record_id and (hi.new_member=p_actor or m.member_id=p_actor)));
+ select to_jsonb(x) into outj from documents x where x.id=(p_payload->>'id')::uuid and x.group_id=g and (x.kind='minutes' or privileged or exists(select 1 from handover_plans plan_row join handover_items item_row on item_row.plan_id=plan_row.id join public.cz_b1_mandates m on m.id=item_row.old_mandate where plan_row.record_id=x.record_id and (item_row.new_member=p_actor or m.member_id=p_actor)));
  if not found then raise exception 'forbidden';end if;return outj;
  end if;
  if p_action='certificate_read' then

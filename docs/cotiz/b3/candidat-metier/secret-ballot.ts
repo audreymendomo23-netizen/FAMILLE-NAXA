@@ -26,7 +26,7 @@ function safePolicy(p:ElectionPolicy){validScope(p.scope);assert(Number.isSafeIn
 const scopeText=(s:Scope)=>JSON.stringify(["COTIZ-B3-SECRET-1",s.election,s.round,s.cohort,s.weight,s.keyId]);
 const hex=(b:Uint8Array)=>Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");
 const randomHex=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
-async function digest(b:Uint8Array){return hex(new Uint8Array(await crypto.subtle.digest("SHA-256",b)))}
+async function digest(b:Uint8Array){return hex(new Uint8Array(await crypto.subtle.digest("SHA-256",new Uint8Array(b))))}
 export function generateIssuerKeys(){return suite.generateKey({publicExponent:Uint8Array.from([1,0,1]),modulusLength:3072})}
 export async function prepareCredential(p:ElectionPolicy,key:CryptoKey){
  safePolicy(p);const nonce=randomHex();
@@ -66,7 +66,7 @@ export async function aggregateAfterClose(p:ElectionPolicy,tallyPrivate:CryptoKe
  // No output per ballot or cohort. The caller must combine cohorts before any release.
  assert(ciphertexts.length<=p.eligibleCount,"too_many_ballots");
  const counts:Record<string,number>={};let valid=0,invalid=0;
- for(const c of ciphertexts){try{const choice=dec.decode(await crypto.subtle.decrypt({name:"RSA-OAEP",label:enc.encode(scopeText(p.scope))},tallyPrivate,c));if(!validChoice(p,choice)){invalid++;continue}counts[choice]=(counts[choice]||0)+p.scope.weight;valid++}catch{invalid++}}
+ for(const c of ciphertexts){try{const choice=dec.decode(await crypto.subtle.decrypt({name:"RSA-OAEP",label:enc.encode(scopeText(p.scope))},tallyPrivate,new Uint8Array(c)));if(!validChoice(p,choice)){invalid++;continue}counts[choice]=(counts[choice]||0)+p.scope.weight;valid++}catch{invalid++}}
  return {valid,invalid,counts,weight:p.scope.weight};
 }
 // Deliberately not an official secret-election service: durable independent stores, key ceremony,

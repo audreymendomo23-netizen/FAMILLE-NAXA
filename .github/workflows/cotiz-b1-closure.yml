@@ -6,6 +6,7 @@ on:
       - 'docs/cotiz/b3/qualification-app/**'
       - 'docs/cotiz/b3/qualification-tech/**'
       - 'docs/cotiz/b3/qualification-metier/**'
+      - 'docs/cotiz/b3/candidat-metier/**'
       - '.github/workflows/cotiz-b3-business.yml'
       - 'apps/web/cotiz/src/B3Pages.tsx'
       - '.github/workflows/cotiz-b3-technical.yml'

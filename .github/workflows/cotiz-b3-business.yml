@@ -4,6 +4,7 @@ on:
     branches: [cotiz-b1-closure-20261130]
     paths:
       - 'docs/cotiz/b3/qualification-metier/**'
+      - 'docs/cotiz/b3/candidat-metier/**'
       - '.github/workflows/cotiz-b3-business.yml'
   workflow_dispatch:
 permissions:
