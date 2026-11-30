@@ -487,11 +487,11 @@ for (const [id, label, acronym] of apps) {
   put(webDir + "/package.json", json({
     name: "@famille/" + id + "-web", version: "0.1.0", private: true, type: "module",
     scripts: { dev: "next dev", build: "next build && serwist build", start: "next start", typecheck: "tsc --noEmit" },
-    dependencies: { "@famille/design-system": "workspace:*", next: "16.4.6", react: "19.3.0", "react-dom": "19.3.0" },
+    dependencies: { "@famille/design-system": "workspace:*", next: "16.4.6", react: "19.3.0", "react-dom": "19.3.0", ...(id === "cotiz" ? { qrcode: "1.5.4" } : {}) },
     devDependencies: {
       "@serwist/cli": "9.5.13", "@serwist/next": "9.5.13",
       "@types/node": "22.19.1", "@types/react": "19.2.7", "@types/react-dom": "19.2.3",
-      concurrently: "9.2.1", esbuild: "0.27.2", serwist: "9.5.13", typescript: "5.9.3",
+      concurrently: "9.2.1", esbuild: "0.27.2", serwist: "9.5.13", typescript: "5.9.3", ...(id === "cotiz" ? { "@types/qrcode": "1.5.5" } : {}),
     },
   }));
   put(webDir + "/next.config.ts", lines([
