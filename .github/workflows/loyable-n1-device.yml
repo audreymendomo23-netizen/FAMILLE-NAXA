@@ -7,6 +7,8 @@ on:
       - 'docs/loyable/qualification/bulk-n0-n2.md'
       - 'docs/loyable/qualification/n2/**'
       - 'apps/android/loyable/**'
+      - 'docs/loyable/qualification/n1-auth/prepare-native-build.sh'
+      - 'docs/loyable/qualification/n1-auth/central-alternate.init.gradle'
       - '.github/workflows/loyable-n1-device.yml'
 permissions:
   contents: read
@@ -37,11 +39,9 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: >-
-            bash -o pipefail -c 'log=$(mktemp); trap "rm -f $log" EXIT; for attempt in 1 2 3; do
-            if gradle --no-daemon :loyable:connectedDebugAndroidTest 2>&1 | tee "$log"; then exit 0; fi;
-            if ! grep -Eq "Received status code 429|HTTP.*429" "$log" || [ "$attempt" -eq 3 ]; then exit 1; fi;
-            echo "Maven throttling; bounded retry $attempt"; sleep "$((30 * attempt))"; done; exit 1'
+          script: |
+            bash docs/loyable/qualification/n1-auth/prepare-native-build.sh
+            bash -c 'args=(--no-daemon); if test -f "$RUNNER_TEMP/loyable-central-alternate"; then args+=(-I "$PWD/docs/loyable/qualification/n1-auth/central-alternate.init.gradle"); fi; gradle "${args[@]}" :loyable:connectedDebugAndroidTest'
       - name: Assert N3 instrumentation actually executed (not skipped)
         run: |
           python3 - <<'PY'
