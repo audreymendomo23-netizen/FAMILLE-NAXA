@@ -27,6 +27,9 @@ begin
    insert into public.ly_property_charge(id,org_id,unit_id,kind,description,occurred_on,amount,reference,actor) values(eid,o,unit_id,'expense','Test expense',date '2026-11-15',2500,'test-expense',a);
    r:=public.ly_n6_owner_tools(a,o,d,'n6_owner_insights','{"month":"2026-11"}');
    if r->>'expenses' is distinct from '2500' or r->>'units' is distinct from '1' or r->>'expected' is distinct from '0' or r->>'indicative_margin' is distinct from '-2500' or r->>'no_dues' is distinct from 'true' then raise exception 'insight aggregation %',r;end if;
+   r:=public.ly_n6_owner_tools(a,o,d,'n6_owner_insights',jsonb_build_object('month','2026-10','site_id',site));
+   if r->>'expenses' is distinct from '0' or r->>'indicative_margin' is distinct from '0' or r->>'units' is distinct from '1' then raise exception 'prior period site aggregation %',r;end if;
+   if public.ly_n6_owner_tools(a,o,d,'n6_owner_insights','{"month":"2026-13"}') is not null then raise exception 'invalid period';end if;
    if public.ly_n6_owner_tools(a,o,bd,'n6_owner_insights','{"month":"2026-11"}') is not null or public.ly_n6_owner_tools(agent,support_org,ad,'n6_backup_snapshot','{}') is not null or public.ly_n6_owner_tools(b,other_org,bd,'n6_owner_insights',jsonb_build_object('month','2026-11','site_id',site)) is not null then raise exception 'owner tool ACL';end if;
    insert into public.ly_property_month_target(id,org_id,month,rent_target,actor) values(target_id,o,date '2026-11-01',45000,a);
    insert into public.ly_property_unit_profile(id,org_id,unit_id,address,property_type,room_count,equipment,actor) values(profile_id,o,unit_id,'Test address','studio',1,'fixture',a);
@@ -66,6 +69,21 @@ begin
    reset role;
    if r->>'restored' is distinct from '1' or jsonb_array_length(public.ly_n6_backup_n4_documents(a,o,d)->'items')<>1 then raise exception 'N4 metadata recovery %',r;end if;
    if public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true}')->>'restored' is distinct from '0' then raise exception 'N4 metadata replay';end if;
+   -- Isolated loss of a whole site and its unit, then explicit re-provisioning.
+   extra_id:=gen_random_uuid();
+   insert into public.ly_auth_sites(id,org_id,name) values(extra_id,o,'Recovery dependency site');
+   insert into public.ly_property_unit(id,org_id,site_id,label) values(gen_random_uuid(),o,extra_id,'Dependency unit');
+   backup:=public.ly_n6_owner_tools(a,o,d,'n6_backup_snapshot','{}');
+   delete from public.ly_property_unit where site_id=extra_id;
+   delete from public.ly_auth_sites where id=extra_id;
+   if public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_preview',backup)->>'reason' is distinct from 'missing_identity_or_site_dependency' then raise exception 'missing site preview';end if;
+   if public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true}')->>'restore_allowed' is distinct from 'false' then raise exception 'missing site restore';end if;
+   insert into public.ly_auth_sites(id,org_id,name) values(extra_id,o,'Recovery dependency site');
+   set local role service_role;
+   r:=public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true}');
+   reset role;
+   if r->>'restored' is distinct from '1' then raise exception 'reconciled site restore %',r;end if;
+   raise notice 'LOYABLE_CAP35_DEPENDENCY_PREVIEW_PASS';
    raise notice 'LOYABLE_CAP35_N4_METADATA_RESTORE_PASS';
    raise notice 'LOYABLE_CAP35_N4_DOCUMENT_SCOPE_PASS';
    raise notice 'LOYABLE_CAP35_BUSINESS_RESTORE_PASS';

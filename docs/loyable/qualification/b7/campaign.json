@@ -26,5 +26,6 @@
     "CAP36 quantitative/UI coverage and language validation",
     "CAP01–40 full evidence matrix and uncovered combinations",
     "real external and physical device evidence, B8 excluded"
-  ]
+  ],
+  "replay_reason": "CAP35 dependency preview and media ordering; CAP36 Kotlin vocabulary and period tests"
 }

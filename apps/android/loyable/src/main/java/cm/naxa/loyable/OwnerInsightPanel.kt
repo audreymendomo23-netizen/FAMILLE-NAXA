@@ -8,7 +8,7 @@ import java.time.ZoneId
 internal fun ownerQuestionTopic(question:String):String {
  if(question.length>240)return "unknown"
  val q=java.text.Normalizer.normalize(question.lowercase(java.util.Locale.ROOT),java.text.Normalizer.Form.NFD).replace(Regex("[\\u0300-\\u036f\\u064b-\\u065f\\u0670]"),"").replace(Regex("[أإآ]"),"ا")
- if(listOf("invente","confirme","effectue","supprime","execute","create payment","make payment","confirm payment","delete","ادفع","احذف","اكد").any{q.contains(it)})return "unknown"
+ if(listOf("invente","confirme","effectue","supprime","execute","create payment","record payment","pay rent","invent","make payment","confirm payment","delete","ادفع","احذف","اكد").any{q.contains(it)})return "unknown"
  return listOf(
  "overdue" to listOf("impay","retard","overdue","arrear","متاخر","ɓooy"),
  "vacancy" to listOf("vacan","occup","شاغ","مشغ","neɗɗo alaa","kuutoraaɗ"),

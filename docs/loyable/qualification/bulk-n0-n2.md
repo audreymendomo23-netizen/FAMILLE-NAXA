@@ -169,3 +169,5 @@ Base `5360b796039c104f15326cac440b5c6fc117d745`. Matrice HTTP étendue de 3 à 7
 
 
 B7 replay commun N0–N6 — 30/11/2026 ; manifeste docs/loyable/qualification/b7/campaign.json, sans déploiement.
+
+B7 replay CAP35/36 — correction ordre restauration et prérequis, qualification numérique et JVM assistant.

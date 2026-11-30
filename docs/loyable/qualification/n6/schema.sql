@@ -1159,6 +1159,14 @@ begin
     or (spec.k='leases' and exists(select 1 from public.ly_n5_listing l where l.org_id=p_org and l.unit_id=(row_data->>'unit_id')::uuid and l.partner and l.state='published'))
    then return jsonb_build_object('restore_allowed',false,'reason','active_relationship_reconciliation_required','collection',spec.k,'restored',0);end if;
   end loop;
+  -- Prerequisite checks: no fabricated identity, site or provider. Internal ledger parents may themselves be restored.
+  for row_data in select a.value from jsonb_array_elements(snap->spec.k) a where not exists(select 1 from jsonb_array_elements(live) l where l.value=a.value) loop
+   if (row_data ? 'site_id' and row_data->>'site_id' is not null and not exists(select 1 from public.ly_auth_sites s where s.id=(row_data->>'site_id')::uuid and s.org_id=p_org))
+    or (spec.k='leases' and not exists(select 1 from public.ly_auth_tenant_memberships m where m.id=(row_data->>'membership_id')::uuid and m.landlord_org_id=p_org))
+    or (spec.k='missions' and row_data->>'provider_id' is not null and not exists(select 1 from public.ly_n5_provider v where v.id=(row_data->>'provider_id')::uuid))
+    or (row_data ? 'actor' and row_data->>'actor' is not null and not exists(select 1 from public.ly_auth_accounts a where a.id=(row_data->>'actor')::uuid))
+   then return jsonb_build_object('restore_allowed',false,'reason','missing_identity_or_site_dependency','collection',spec.k,'restored',0);end if;
+  end loop;
   count_missing:=jsonb_array_length(snap->spec.k)-jsonb_array_length(live);
   if count_missing<0 then return null;end if;
   missing:=missing+count_missing;existing_count:=existing_count+jsonb_array_length(live);per_table:=per_table||jsonb_build_object(spec.k,count_missing);
