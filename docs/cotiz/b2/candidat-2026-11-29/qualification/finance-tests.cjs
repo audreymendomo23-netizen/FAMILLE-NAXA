@@ -286,6 +286,27 @@
  assert.equal(sn.obligations.find(x=>x.id===past.id).overdue,true);assert.equal(sn.obligations.find(x=>x.id===today.id).overdue,false);
  assert.equal(sn.reminders.find(x=>x.id===past.id).stage,'overdue');assert.equal(sn.reminders.find(x=>x.id===today.id).stage,'due');
  assert(sn.reminders.some(x=>x.cycle_id===cid&&x.stage==='upcoming'));
+ // Same obligation, three independent read stages; emulate passage of days by shifting ONLY a synthetic fixture date.
+ const moving=sn.reminders.find(x=>x.cycle_id===cid&&x.stage==='upcoming'), originalDue=moving.due;
+ const future=(await db.query("select ((now() at time zone 'Africa/Douala')::date+4)::text d")).rows[0].d;
+ try{
+  await db.query('update public.cz_b2_obligations set due=$2 where id=$1',[moving.id,future]);
+  assert(!(await ok('b2_snapshot',g,b2member)).reminders.some(x=>x.id===moving.id));
+  assert.notEqual((await gateway('b2_reminder_read',{...c,id:moving.id,stage:'upcoming'},b2member)).status,200);
+  for(const [due,stage,previous] of [[originalDue,'upcoming',null],[dates.today,'due','upcoming'],[dates.yesterday,'overdue','due']]){
+   await db.query('update public.cz_b2_obligations set due=$2 where id=$1',[moving.id,due]);
+   const row=(await ok('b2_snapshot',g,b2member)).reminders.find(x=>x.id===moving.id);
+   assert.equal(row.stage,stage);assert.equal(row.read,false);
+   if(previous)assert.notEqual((await gateway('b2_reminder_read',{...c,id:moving.id,stage:previous},b2member)).status,200);
+   for(const actor of [uiToken,b2controller]){assert(!(await ok('b2_snapshot',g,actor)).reminders.some(x=>x.id===moving.id));assert.notEqual((await gateway('b2_reminder_read',{...c,id:moving.id,stage},actor)).status,200)}
+   await ok('b2_reminder_read',{...c,id:moving.id,stage},b2member);await ok('b2_reminder_read',{...c,id:moving.id,stage},b2member);
+   assert.equal((await ok('b2_snapshot',g,b2member)).reminders.find(x=>x.id===moving.id).read,true);
+  }
+  const reads=(await db.query('select stage,revision::int from public.cz_b2_reminder_reads where obligation_id=$1 order by stage',[moving.id])).rows;
+  assert.deepEqual(reads,[{stage:'due',revision:0},{stage:'overdue',revision:0},{stage:'upcoming',revision:0}]);
+ }finally{await db.query('update public.cz_b2_obligations set due=$2 where id=$1',[moving.id,originalDue])}
+ assert.notEqual((await gateway('b2_reminder_policy',{...c,reminder_days:0},uiToken)).status,200);
+ console.log('COTIZ_B2_REMINDER_STAGE_TRANSITIONS_HORIZON_ROLES_PASS');
  for(const [n,amount] of [[1,40],[2,60]]){const d=await ok('b2_declare',{...c,obligation_id:past.id,amount_xaf:amount,method:'bank',reference:'FIXTURE-ARREARS-'+n},b2member);await ok('b2_proof',{...c,id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...c,id:d.id,reason:'fixture'},uiToken);sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.obligations.find(x=>x.id===past.id).overdue,n===1);if(n===1)assert.equal(Number(sn.reminders.find(x=>x.id===past.id).remaining_xaf),60);else assert(!sn.reminders.some(x=>x.id===past.id));}
  });
  await check('B2_23_BROWSER_REAL_PRIVATE_PDF_DOWNLOADS',async()=>{
@@ -431,16 +452,51 @@
  assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
  });
  await check('B2_31_SOLIDARITY_PRIVATE_CATEGORY_AND_APPEAL_CONSENSUS',async()=>{
- const g={group_id:b2group},c=bp(),d=await ok('b2_case_create',{...c,kind:'solidarity',label:'never expose this narrative',solidarity_category:'health',amount_xaf:500,due:'2027-04-01',reviewer:b2controllerId,second_reviewer:ownerId},b2member),q={...c,id:d.id};
+ const g={group_id:b2group},c=bp();
+ const confidential={...c,kind:'solidarity',label:'never expose this narrative',solidarity_category:'health',amount_xaf:500,due:'2027-04-01',reviewer:b2controllerId,second_reviewer:ownerId};
+ for(const patch of [{reviewer:b2memberId},{second_reviewer:b2memberId},{second_reviewer:b2controllerId},{reviewer:jwt(v.access_token).sub},{second_reviewer:jwt(v.access_token).sub}])assert.notEqual((await gateway('b2_case_create',{...confidential,...patch},b2member)).status,200);
+ const d=await ok('b2_case_create',confidential,b2member),q={...c,id:d.id};
+ const outsider=await reg('197'),otherToken=outsider.access_token,otherId=jwt(otherToken).sub;
+ await db.query('update public.cz_b1_profiles set verified=true,phone_verified=true where id=$1',[otherId]);
+ await db.query('insert into public.cz_b1_memberships(group_id,member_id,active) values($1,$2,true)',[b2group,otherId]);
+ try{
+  for(const token of [b2member,b2controller,uiToken]){
+   const row=(await ok('b2_snapshot',g,token)).cases.find(x=>x.id===d.id);assert.equal(row.label,'Demande confidentielle');assert.equal(row.reviewer,b2controllerId);assert.equal(row.second_reviewer,ownerId);
+   assert(!JSON.stringify(row).includes(confidential.label));
+  }
+  assert(!(await ok('b2_snapshot',g,otherToken)).cases.some(x=>x.id===d.id));
+  for(const action of ['b2_case_submit','b2_case_review','b2_case_close','b2_solidarity_remit','b2_solidarity_ack','b2_solidarity_appeal','b2_solidarity_appeal_review'])assert.notEqual((await gateway(action,{...q,state:'recorded',amount_xaf:200},otherToken)).status,200);
+  assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
+ }finally{await db.query('update public.cz_b1_memberships set active=false where group_id=$1 and member_id=$2',[b2group,otherId]);await ok('logout',{},otherToken)}
+ console.log('COTIZ_B2_SOLIDARITY_EXAMINER_CHOICE_AND_MEMBER_CONFIDENTIALITY_PASS');
  await db.query('update public.cz_b1_memberships set active=false where group_id=$1 and member_id=$2',[b2group,ownerId]);
  try{assert.notEqual((await gateway('b2_case_submit',q,b2member)).status,200)}finally{await db.query('update public.cz_b1_memberships set active=true where group_id=$1 and member_id=$2',[b2group,ownerId])}
- await ok('b2_case_submit',q,b2member);await ok('b2_case_review',{...q,state:'recorded',amount_xaf:300},b2controller);await ok('b2_case_review',{...q,state:'refused',amount_xaf:0},uiToken);
+ await ok('b2_case_submit',q,b2member);
+ // A first vote must not be recorded when the second examiner has lost eligibility.
+ await db.query('update public.cz_b1_memberships set active=false where group_id=$1 and member_id=$2',[b2group,ownerId]);
+ try{assert.notEqual((await gateway('b2_case_review',{...q,state:'recorded',amount_xaf:300},b2controller)).status,200);assert.equal((await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id).first_decision,null)}finally{await db.query('update public.cz_b1_memberships set active=true where group_id=$1 and member_id=$2',[b2group,ownerId])}
+ await ok('b2_case_review',{...q,state:'recorded',amount_xaf:300},b2controller);await ok('b2_case_review',{...q,state:'refused',amount_xaf:0},uiToken);
  await ok('b2_solidarity_appeal',q,b2member);assert.notEqual((await gateway('b2_solidarity_appeal_review',{...q,amount_xaf:250},b2member)).status,200);
+ await db.query('update public.cz_b1_memberships set active=false where group_id=$1 and member_id=$2',[b2group,ownerId]);
+ try{assert.notEqual((await gateway('b2_solidarity_appeal_review',{...q,amount_xaf:250},b2controller)).status,200);assert.equal((await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id).appeal_first_amount,null)}finally{await db.query('update public.cz_b1_memberships set active=true where group_id=$1 and member_id=$2',[b2group,ownerId])}
  await ok('b2_solidarity_appeal_review',{...q,amount_xaf:250},b2controller);assert.notEqual((await gateway('b2_solidarity_remit',{...q,amount_xaf:250},b2controller)).status,200);
  await ok('b2_solidarity_appeal_review',{...q,amount_xaf:250},uiToken);
  const row=(await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id);assert.equal(row.state,'recorded');assert.equal(row.solidarity_category,'health');assert.equal(row.label,'Demande confidentielle');assert.equal(row.first_decision,'recorded');assert.equal(row.second_decision,'refused');assert(row.appeal_resolved_at);assert.equal(Number(row.aid_amount_xaf),250);
  await ok('b2_solidarity_remit',{...q,amount_xaf:250},b2controller);await ok('b2_solidarity_ack',q,b2member);await ok('b2_case_close',q,b2member);
  assert.equal((await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id).state,'closed');
+ // A second disagreement is a durable unresolved dispute, not a silently approved or refused aid.
+ const conflict=await ok('b2_case_create',{...confidential,solidarity_category:'other'},b2member),cq={...c,id:conflict.id};
+ await ok('b2_case_submit',cq,b2member);
+ await ok('b2_case_review',{...cq,state:'recorded',amount_xaf:300},b2controller);
+ await ok('b2_case_review',{...cq,state:'recorded',amount_xaf:200},uiToken);
+ await ok('b2_solidarity_appeal',cq,b2member);
+ await ok('b2_solidarity_appeal_review',{...cq,amount_xaf:100},b2controller);
+ await ok('b2_solidarity_appeal_review',{...cq,amount_xaf:150},uiToken);
+ const disputed=(await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===conflict.id);
+ assert.equal(disputed.state,'disputed');assert.equal(disputed.appeal_resolved_at,null);assert.equal(Number(disputed.first_amount_xaf),300);assert.equal(Number(disputed.second_amount_xaf),200);assert.equal(Number(disputed.appeal_first_amount),100);assert.equal(Number(disputed.appeal_second_amount),150);
+ for(const [action,token] of [['b2_case_close',b2member],['b2_solidarity_remit',b2controller],['b2_solidarity_ack',b2member],['b2_solidarity_appeal',b2member],['b2_solidarity_appeal_review',b2controller]])assert.notEqual((await gateway(action,{...cq,amount_xaf:100},token)).status,200);
+ assert.deepEqual((await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===conflict.id),disputed);
+ console.log('COTIZ_B2_SOLIDARITY_PERSISTENT_DISAGREEMENT_NO_REMIT_OR_CLOSE_PASS');
  });
 
  await check('B2_32_CALENDAR_EXCEPTION_FREEZE_AND_ANCHOR_NO_DRIFT',async()=>{
