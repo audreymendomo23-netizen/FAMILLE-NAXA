@@ -104,7 +104,7 @@ Les détails, états, critères d'acceptation et réserves sont définis dans `d
 | ID | Décision | État |
 |---|---|---|
 | COT-025 | Aucune API de paiement ; rapprochement SMS inspiré de NAXA, double preuve débit/crédit, contrôle documentaire et séparation des fonds ; sans PIN/OTP ni collecte par défaut. | VALIDÉ PAR LE PORTEUR (orientation) |
-| COT-026 | Draw : revue cryptographique préalable obligatoire. Propositions de protocole soumises à arbitrage ; aucune implémentation avant revue. | OUVERT |
+| COT-026 | Draw : construction du candidat laboratoire autorisée par le porteur le 30/11/2026. Revue cryptographique indépendante et preuves P1–P6 requises avant activation officielle ; aucune certification auto-attestée, aucun déploiement. | OUVERT — CANDIDAT EN QUALIFICATION |
 
 ## COTIZ — arbitrage Firebase 29 novembre 2026
 | ID | Décision | État |

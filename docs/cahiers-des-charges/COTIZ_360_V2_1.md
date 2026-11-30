@@ -599,7 +599,7 @@ Les critères doivent être connus avant le cycle et non modifiés rétroactivem
 8. Permettre à chaque membre de vérifier le résultat et de déposer une contestation.
 9. Interdire les relances silencieuses ou répétitions sans procédure exceptionnelle, motif, autorisation et conservation du résultat précédent.
 
-Le protocole cryptographique doit faire l'objet d'une revue spécialisée avant implémentation. Le document définit l'exigence de vérifiabilité, pas un algorithme technique déjà certifié.
+Décision porteur du 30 novembre 2026 : autorisation explicite de construction du candidat cryptographique en laboratoire par l'agent agissant comme architecte senior. Une revue spécialisée indépendante demeure une exigence avant activation officielle, et la qualification P1–P6 est obligatoire. Aucun avis indépendant ni certification ne peut être auto-attesté. Le document définit l'exigence de vérifiabilité ; le candidat, ses choix et ses limites sont consignés dans docs/cotiz/b2/draw-candidate/README.md.
 
 ## 7.4 Gestion des changements
 
