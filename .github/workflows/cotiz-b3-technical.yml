@@ -1,0 +1,131 @@
+name: COTIZ B3 — recettes techniques isolées
+on:
+  push:
+    branches: [cotiz-b1-closure-20261130]
+    paths:
+      - 'docs/cotiz/b3/qualification-tech/**'
+      - 'docs/cotiz/b3/candidat-metier/**'
+      - '.github/workflows/cotiz-b3-technical.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gateway-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Vérifier routage et garde B3
+        run: |
+          npm install --prefix "$RUNNER_TEMP/b3-tools" --no-save --ignore-scripts --no-audit --no-fund typescript@5.6.3
+          NODE_PATH="$RUNNER_TEMP/b3-tools/node_modules" B3_GATEWAY_RESULT="$RUNNER_TEMP/b3-gateway-results.json" node docs/cotiz/b3/qualification-tech/gateway.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b3-gateway-contracts
+          path: ${{ runner.temp }}/b3-gateway-results.json
+          if-no-files-found: warn
+  sql-identity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.75.0
+      - name: Base Supabase éphémère et installation des candidats
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b3-local"
+          cd "$RUNNER_TEMP/b3-local"
+          supabase init
+          supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
+          supabase status -o env > "$RUNNER_TEMP/b3-local.env"
+          set -a; source "$RUNNER_TEMP/b3-local.env"; set +a
+          case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1;; esac
+          cd "$GITHUB_WORKSPACE"
+          for s in schema.sql schema-extension.sql private-storage.sql capacity-and-suspended-history.sql invitation-links.sql mandate-integrity.sql; do
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/$s"
+          done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/cotiz/b2/candidat-2026-11-29/finance.sql
+          for s in governance.sql completion.sql mandates-formula.sql residual-paths.sql secret-issuer.sql page-read-model.sql; do
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "docs/cotiz/b3/candidat-metier/$s"
+          done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/cotiz/b3/qualification-tech/identity.sql 2>&1 | tee "$RUNNER_TEMP/b3-identity-proof.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b3-identity-sql
+          path: ${{ runner.temp }}/b3-identity-proof.log
+          if-no-files-found: warn
+      - name: Arrêt local
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/b3-local/supabase/config.toml" ]; then cd "$RUNNER_TEMP/b3-local"; supabase stop --no-backup; fi
+  sql-anonymous-collector:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: synthetic_fixture_only
+          POSTGRES_DB: b3_anonymous
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Base indépendante sans identité
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+          PGUSER: postgres
+          PGPASSWORD: synthetic_fixture_only
+          PGDATABASE: b3_anonymous
+        run: |
+          set -euo pipefail
+          psql -X -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role bypassrls;'
+          psql -X -v ON_ERROR_STOP=1 -f docs/cotiz/b3/candidat-metier/secret-collector.sql
+          psql -X -v ON_ERROR_STOP=1 -f docs/cotiz/b3/qualification-tech/collector.sql 2>&1 | tee "$RUNNER_TEMP/b3-collector-proof.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b3-collector-sql
+          path: ${{ runner.temp }}/b3-collector-proof.log
+          if-no-files-found: warn
+  secret-crypto:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.5.6
+      - name: Vérifier les primitives candidates
+        run: |
+          set -o pipefail
+          deno check docs/cotiz/b3/qualification-tech/crypto-test.ts
+          deno test docs/cotiz/b3/qualification-tech/crypto-test.ts 2>&1 | tee "$RUNNER_TEMP/b3-crypto-proof.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b3-secret-crypto
+          path: ${{ runner.temp }}/b3-crypto-proof.log
+          if-no-files-found: warn

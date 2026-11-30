@@ -1,0 +1,23 @@
+import {generateIssuerKeys,prepareCredential,issueCredential,finalizeCredential,sealBallot,acceptAnonymous,aggregateAfterClose} from "../candidat-metier/secret-ballot.ts";
+import {aggregateAll,assessAggregate} from "../candidat-metier/secret-stores.ts";
+const eq=(a:unknown,b:unknown)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error("assertion failed")};
+const rejected=async(f:()=>Promise<unknown>)=>{let ok=false;try{await f()}catch{ok=true}if(!ok)throw Error("expected rejection")};
+Deno.test("B3 blind signature, sealed ballot, scope, early count and aggregate",async()=>{
+ const choice="00000000-0000-4000-8000-000000000701";
+ const policy={scope:{election:"00000000-0000-4000-8000-000000000702",round:1 as const,cohort:"fixture",weight:1,keyId:"fixture"},issueFrom:0,issueUntil:10,voteFrom:10,voteUntil:20,eligibleCount:2,privacyMinimum:2,choices:[choice],allowBlank:true,allowAbstain:false};
+ const keys=await generateIssuerKeys();
+ const tally=await crypto.subtle.generateKey({name:"RSA-OAEP",modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["encrypt","decrypt"]) as CryptoKeyPair;
+ const p=await prepareCredential(policy,keys.publicKey);
+ const issued=await issueCredential(policy,keys.privateKey,{issueOnce:async(_input,sign)=>sign()},"synthetic","synthetic",p.blindedMsg,5);
+ const sig=await finalizeCredential(keys.publicKey,p.prepared,issued,p.inv);
+ const ciphertext=await sealBallot(policy,tally.publicKey,choice);
+ const store={insertOnce:async()=>({receipt:"fixture"})};
+ const input={prepared:p.prepared,signature:sig,ciphertext};
+ await rejected(()=>acceptAnonymous(policy,{signingPublic:keys.publicKey,tallyPublic:tally.publicKey},store,input,5));
+ const accepted=await acceptAnonymous(policy,{signingPublic:keys.publicKey,tallyPublic:tally.publicKey},store,input,15);eq(accepted.receipt,"fixture");
+ await rejected(()=>aggregateAfterClose(policy,tally.privateKey,[ciphertext],15));
+ const counted=await aggregateAfterClose(policy,tally.privateKey,[ciphertext],21);eq(counted.valid,1);eq(counted.counts[choice],1);
+ const a=aggregateAll([{eligible:2,minimum:2,weight:1,valid:2,invalid:0,counts:{[choice]:2}}]);
+ const result=assessAggregate(a,{quorumBasis:"persons",majorityBasis:"persons",quorumPercent:50,majorityPercent:50,countBlank:true,countAbstain:true,firstRoundConclusive:true,round:1,rounds:1});
+ if(result.state!=="result_candidate"||result.winner!==choice)throw Error("aggregate incorrect");
+});

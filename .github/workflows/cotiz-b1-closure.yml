@@ -4,6 +4,9 @@ on:
     branches: [cotiz-b1-closure-20261130]
     paths-ignore:
       - 'docs/cotiz/b3/qualification-app/**'
+      - 'docs/cotiz/b3/qualification-tech/**'
+      - 'apps/web/cotiz/src/B3Pages.tsx'
+      - '.github/workflows/cotiz-b3-technical.yml'
       - 'apps/android/cotiz/src/main/java/cm/naxa/cotiz/B3Pages.kt'
       - '.github/workflows/cotiz-b3-applicative.yml'
       - '.github/workflows/cotiz-b1-closure.yml'
