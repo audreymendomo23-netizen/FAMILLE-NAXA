@@ -601,6 +601,9 @@ Les critères doivent être connus avant le cycle et non modifiés rétroactivem
 
 Décision porteur du 30 novembre 2026 : autorisation explicite de construction du candidat cryptographique en laboratoire par l'agent agissant comme architecte senior. Une revue spécialisée indépendante demeure une exigence avant activation officielle, et la qualification P1–P6 est obligatoire. Aucun avis indépendant ni certification ne peut être auto-attesté. Le document définit l'exigence de vérifiabilité ; le candidat, ses choix et ses limites sont consignés dans docs/cotiz/b2/draw-candidate/README.md.
 
+### Participation individuelle à distance (décision du 30 novembre 2026)
+Chaque membre actif et vérifié doit pouvoir accéder au tirage de sa réunion depuis son téléphone : inscription sécurisée de son appareil, affichage des parts éligibles, accès à la liste figée, confirmation individuelle signée, résultat commun reproductible localement, preuves téléchargeables et contestation. L'absence physique ou l'absence de clic ne retire aucune part figée, aucun clic ne donne de chance additionnelle. Le candidat mobile utilise des clés privées non extractibles, P-256 pour la compatibilité ; l'accès Android/Web est réservé aux réunions autorisées. Aucun tirage définitif hors connexion, aucun lien porteur de jeton, aucune activation officielle sans qualification et revue indépendante. Prévoir une reprise sécurisée en cas d'appareil perdu sans possibilité de refaire le tirage.
+
 ## 7.4 Gestion des changements
 
 - échange de tour ;
