@@ -35,6 +35,16 @@ begin
    insert into public.ly_property_unit(id,org_id,site_id,label) values(gen_random_uuid(),o,site,'Newer fixture');
    r:=public.ly_n6_owner_tools(a,o,d,'n6_backup_compare',p);
    if r->>'same' is distinct from 'false' or r->>'restore_allowed' is distinct from 'false' then raise exception 'backup overwrite guard';end if;
+   insert into public.ly_n5_listing(id,org_id,unit_id,actor,title,description,city,neighborhood,property_type,rent,partner,state) values(listing_id,o,unit_id,a,'Test listing','Fixture description','Douala','Akwa','studio',65000,true,'draft');
+   insert into public.ly_n6_media(id,org_id,object_id,kind,actor,mime,bytes) values(att,o,listing_id,'listing_photo',a,'image/jpeg',decode('ffd8ff00','hex'));
+   p:=public.ly_n6_backup_media(a,o,d,'n6_backup_media_export','{}');
+   if jsonb_array_length(p->'items')<>1 or public.ly_n6_backup_media(agent,support_org,ad,'n6_backup_media_export','{}') is not null then raise exception 'media backup scope';end if;
+   p:=p||'{"confirmed":true}';
+   if public.ly_n6_backup_media(b,other_org,bd,'n6_backup_media_restore',p) is not null or public.ly_n6_backup_media(a,o,d,'n6_backup_media_restore',p||'{"confirmed":false}') is not null then raise exception 'restore ACL/consent';end if;
+   r:=public.ly_n6_backup_media(a,o,d,'n6_backup_media_restore',p);if r->>'restored' is distinct from '0' then raise exception 'restore overwrite';end if;
+   delete from public.ly_n6_media where id=att;
+   r:=public.ly_n6_backup_media(a,o,d,'n6_backup_media_restore',p);if r->>'restored' is distinct from '1' or not exists(select 1 from public.ly_n6_media where id=att and not published and not withdrawn) then raise exception 'restore missing media %',r;end if;
+   if public.ly_n6_backup_media(a,o,d,'n6_backup_media_restore',p||'{"items":[]}') is not null then raise exception 'tampered media manifest';end if;
    raise notice 'LOYABLE_CAP35_36_OWNER_TOOLS_PASS';
   elsif domain='marketplace' then
    insert into public.ly_bill_subscription(org_id,room_count,paid_rooms,valid_until) values(o,1,1,now()+interval '1 day'),(other_org,1,1,now()+interval '1 day');

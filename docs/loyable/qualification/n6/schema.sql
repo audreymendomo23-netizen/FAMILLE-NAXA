@@ -976,3 +976,51 @@ end $f$;
 revoke all on function public.ly_n6_owner_tools(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
 grant execute on function public.ly_n6_owner_tools(uuid,uuid,uuid,text,jsonb) to service_role;
 commit;
+
+begin;
+create table public.ly_n6_backup_media_manifest(
+ id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_auth_orgs(id),
+ digest text not null check(digest~'^[a-f0-9]{64}$'),created_at timestamptz not null default now(),unique(org_id,digest)
+);
+alter table public.ly_n6_backup_media_manifest enable row level security;
+alter table public.ly_n6_backup_media_manifest force row level security;
+revoke all on public.ly_n6_backup_media_manifest from public,anon,authenticated;
+grant select,insert on public.ly_n6_backup_media_manifest to service_role;
+create function public.ly_n6_backup_media(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb)
+returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare items jsonb; archive_digest text; x jsonb; row_id uuid; target_object uuid; k text; mt text; raw bytea; inserted integer:=0; skipped integer:=0; manifest_id uuid;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_accounts where id=p_actor and org_id=p_org and role_code='owner') or jsonb_typeof(p) is distinct from 'object' then return null;end if;
+ if p_op='n6_backup_media_export' then
+  -- Only currently authorized, non-withdrawn N6 attachments. Support and surveillance excluded.
+  if (select coalesce(sum(octet_length(m.bytes)),0) from public.ly_n6_media m where m.org_id=p_org and not m.withdrawn and m.kind in ('listing_photo','maintenance_proof','message_attachment') and public.ly_n6_attachment_access(p_actor,p_org,m.kind,m.object_id,false))>4194304 then return null;end if;
+  select coalesce(jsonb_agg(jsonb_build_object('id',m.id,'object_id',m.object_id,'kind',m.kind,'mime',m.mime,'content',encode(m.bytes,'base64'),'sha256',encode(sha256(m.bytes),'hex')) order by m.id),'[]'::jsonb) into items
+  from public.ly_n6_media m where m.org_id=p_org and not m.withdrawn and m.kind in ('listing_photo','maintenance_proof','message_attachment') and public.ly_n6_attachment_access(p_actor,p_org,m.kind,m.object_id,false);
+  archive_digest:=encode(sha256(convert_to(items::text,'UTF8')),'hex');
+  insert into public.ly_n6_backup_media_manifest(org_id,digest) values(p_org,archive_digest) on conflict(org_id,digest) do nothing;
+  select id into manifest_id from public.ly_n6_backup_media_manifest where org_id=p_org and ly_n6_backup_media_manifest.digest=encode(sha256(convert_to(items::text,'UTF8')),'hex');
+  return jsonb_build_object('organization',p_org,'manifest_id',manifest_id,'digest',archive_digest,'items',items);
+ end if;
+ if p_op<>'n6_backup_media_restore' or p->'confirmed' is distinct from 'true'::jsonb or p->>'organization' is distinct from p_org::text or jsonb_typeof(p->'items') is distinct from 'array' then return null;end if;
+ items:=p->'items';if jsonb_array_length(items)>200 or octet_length(convert_to(items::text,'UTF8'))>6000000 then return null;end if;
+ archive_digest:=encode(sha256(convert_to(items::text,'UTF8')),'hex');
+ if archive_digest is distinct from p->>'digest' or not exists(select 1 from public.ly_n6_backup_media_manifest m where m.id=(p->>'manifest_id')::uuid and m.org_id=p_org and m.digest=encode(sha256(convert_to(items::text,'UTF8')),'hex')) then return null;end if;
+ -- No replacement, no resurrection of existing withdrawn rows, no automatic publication.
+ perform pg_advisory_xact_lock(hashtextextended('loyable-backup-media:'||p_org::text,0));
+ for x in select value from jsonb_array_elements(items) loop
+  row_id:=(x->>'id')::uuid;target_object:=(x->>'object_id')::uuid;k:=x->>'kind';mt:=x->>'mime';
+  if exists(select 1 from public.ly_n6_media m where m.id=row_id) then skipped:=skipped+1;continue;end if;
+  if k not in ('listing_photo','maintenance_proof','message_attachment') or not public.ly_n6_attachment_access(p_actor,p_org,k,target_object,true) then skipped:=skipped+1;continue;end if;
+  raw:=decode(x->>'content','base64');
+  if octet_length(raw) not between 1 and 2097152 or encode(sha256(raw),'hex') is distinct from x->>'sha256' or mt not in ('image/jpeg','image/png','application/pdf') then raise exception 'invalid media';end if;
+  perform pg_advisory_xact_lock(hashtextextended(k||target_object::text,0));
+  if (select count(*) from public.ly_n6_media m where m.object_id=target_object and m.kind=k and not m.withdrawn)>=case when k='listing_photo' then 6 else 20 end then skipped:=skipped+1;continue;end if;
+  insert into public.ly_n6_media(id,org_id,object_id,kind,actor,mime,bytes,published) values(row_id,p_org,target_object,k,p_actor,mt,raw,false) on conflict(id) do nothing;
+  if found then inserted:=inserted+1;else skipped:=skipped+1;end if;
+ end loop;
+ return jsonb_build_object('restored',inserted,'skipped',skipped,'financial_writes',false);
+exception when data_exception or check_violation or foreign_key_violation then return null;
+end $f$;
+revoke all on function public.ly_n6_backup_media(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.ly_n6_backup_media(uuid,uuid,uuid,text,jsonb) to service_role;
+commit;
