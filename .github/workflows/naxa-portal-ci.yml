@@ -49,6 +49,7 @@ jobs:
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" node browser-test.cjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" AXE_SCRIPT="$RUNNER_TEMP/portal-browser/node_modules/axe-core/axe.min.js" node quality-test.cjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" node motion-test.cjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" node excellence-test.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

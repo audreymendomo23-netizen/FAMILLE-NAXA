@@ -12,3 +12,9 @@ Objectif adopté : aucun vert sans preuve, aucune moyenne ne masque une exigence
 | B8 | WCAG 2.2 AA auto/manuelle, Lighthouse ≥95 cible, LCP ≤2.5s, INP ≤200ms, CLS ≤0.1, navigateurs, sécurité, restauration, CI/CD | Ouvert; preuves CI précédentes conservées |
 | B9 | Captures réelles toutes pages, mesures couleurs, validation artistique humaine, parcours RH/commerciaux, comparaison hébergée, rollback, accord explicite | Ouvert |
 Méthode : auditer, construire en bulk, vérifier contrats/applicatif/technique/interactions, diagnostiquer les échecs, corriger, relancer et consigner preuves avant/après. Ne jamais assimiler une illustration à une capture réelle ou une CI à un accord artistique. Ne pas relier naxa.cm ni engager des frais sans autorisation.
+
+## Passe 2 — construction et preuves
+- B1/B4 : composition institutionnelle enrichie et fiches postes dédiées; B2 visuels authentiques toujours 3/13; B3 acquis conservés.
+- B5 : 14 postes × 2 langues, 28 fiches partageables, filtre contrat; dépôt et traitement RH non activés sans paramètres autorisés.
+- B7 : traduction des nouveaux libellés FR/EN, Fulfulde et revue humaine restent ouvertes.
+- B8/B9 : 120 routes prévues, nouvelle matrice de toutes les étapes produit/FAQ et fiches postes en FR/EN et deux résolutions. Captures et résultats CI à constater, validation humaine non acquise.
