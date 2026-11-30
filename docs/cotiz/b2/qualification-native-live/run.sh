@@ -50,7 +50,7 @@ do $fixture$ declare m uuid; o uuid; r uuid; begin
  select id into strict m from public.cz_b1_profiles where phone='+237000000211';
  select id into strict o from public.cz_b1_profiles where phone='+237000000212';
  select id into strict r from public.cz_b1_profiles where phone='+237000000213';
- insert into public.cz_b1_groups(id,creator,dossier,state) values('90000000-0000-4000-8000-000000000001',o,'{"name":"Native Finance Fixture","capacity_max":3,"visibility":"private"}','active');
+ insert into public.cz_b1_groups(id,creator,dossier,state) values('90000000-0000-4000-8000-000000000001',o,'{"name":"Native Finance Fixture","capacity_max":3,"visibility":"private","rules":"COTIZ:B2:sms_mtn=237000000901"}','active');
  insert into public.cz_b1_memberships values('90000000-0000-4000-8000-000000000001',m,true),('90000000-0000-4000-8000-000000000001',o,true),('90000000-0000-4000-8000-000000000001',r,true);
  insert into public.cz_b1_mandates(group_id,member_id,role,state) values('90000000-0000-4000-8000-000000000001',r,'controller','pending');
  update public.cz_b1_mandates set state='accepted' where group_id='90000000-0000-4000-8000-000000000001' and member_id=r;
@@ -123,6 +123,8 @@ do $assert$ begin
  if (select count(*) from public.cz_b2_payment_batches where cycle_id='90000000-0000-4000-8000-000000000002' and amount_xaf=30)<>1 then raise exception 'native grouped batch missing';end if;
  if (select count(*) from public.cz_b2_declarations d join public.cz_b2_payment_batches b on b.id=d.batch_id where b.cycle_id='90000000-0000-4000-8000-000000000002' and b.amount_xaf=30 and d.state='declared')<>2 then raise exception 'native grouped allocations missing';end if;
  if (select count(*) from public.cz_b2_cases where cycle_id='90000000-0000-4000-8000-000000000002' and kind='solidarity' and label='Demande confidentielle' and state='disputed' and first_amount_xaf=300 and second_amount_xaf=200 and appeal_first_amount=100 and appeal_second_amount=150 and appeal_resolved_at is null and remittance_at is null)<>1 then raise exception 'native solidarity dispute missing';end if;
+ if (select count(*) from public.cz_b2_payment_batches where cycle_id='90000000-0000-4000-8000-000000000002' and amount_xaf=23)<>1 then raise exception 'native offline batch missing or duplicated';end if;
+ if (select count(*) from public.cz_b2_declarations where obligation_id='90000000-0000-4000-8000-000000000003' and amount_xaf=20 and method='mtn_momo' and state='confirmed' and sms_debit is not null and sms_credit is not null and sms_reconciled_at is not null and actor<>verifier and verifier<>sms_reconciled_by)<>1 then raise exception 'native SMS documentary reconciliation missing';end if;
  if exists(select 1 from public.cz_b1_devices where revoked_at is null) then raise exception 'sessions remain active';end if;
  if exists(select 1 from storage.objects where bucket_id in ('cotiz-kyc-private','cotiz-avatar-private','cotiz-b2-proof-private')) then raise exception 'unexpected document';end if;
 end $assert$;
@@ -135,3 +137,6 @@ echo COTIZ_B2_NATIVE_ARREARS_AND_THREE_PRIVATE_REMINDER_STAGES_PASS
 echo COTIZ_B2_NATIVE_FULL_SETTLEMENT_REVERSAL_REMINDER_REVISION_PASS
 
 echo COTIZ_B2_NATIVE_GROUPED_ALLOCATION_AND_SOLIDARITY_APPEAL_PASS
+
+echo COTIZ_B2_NATIVE_ENCRYPTED_GROUPED_OFFLINE_PERSISTED_ONCE_PASS
+echo COTIZ_B2_NATIVE_VOLUNTARY_SMS_AND_RECEIPT_PERIOD_PASS

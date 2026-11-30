@@ -148,6 +148,37 @@ class B2NativeLiveTest {
    assertTrue(runCatching{api.call("b2_case_close",args().put("id",aid),member)}.isFailure)
    assertTrue(runCatching{api.call("b2_solidarity_remit",args().put("id",aid).put("amount_xaf",100),controller)}.isFailure)
    assertEquals("disputed",caseRow().getString("state"));assertTrue(caseRow().isNull("appeal_resolved_at"))
+   // Real native voluntary SMS entry: consent must be explicit, no SMS permission is granted.
+   clickTag("finance-action-b2_declare");field("obligation_id",obligation);field("amount_xaf","20");field("method","mtn_momo");field("reference","NATIVE-FIXTURE-SMS-56");clickTag("finance-submit")
+   var smsId:String?=null
+   for(i in 1..25){val rows=snapshot(member).getJSONArray("declarations");for(j in 0 until rows.length()){val x=rows.getJSONObject(j);if(x.optLong("amount_xaf")==20L&&x.optString("method")=="mtn_momo")smsId=x.getString("id")};if(smsId!=null)break;Thread.sleep(400)}
+   val sd=smsId?:error("Native SMS declaration missing")
+   fun smsRow():JSONObject{val rows=snapshot(member).getJSONArray("declarations");return (0 until rows.length()).map{rows.getJSONObject(it)}.single{it.getString("id")==sd}}
+   val debit="Votre paiement de 20 FCFA a Fixture (237000000901) a ete finalise a 2026-01-01 10:00:00. Identifiant de transaction financiere: NATIVE-FIXTURE-SMS-56"
+   val credit="Vous avez recu 20 FCFA de Fixture (237000000902) sur votre compte mobile money a 2026-01-01 10:00:00. Identifiant de transaction financiere: NATIVE-FIXTURE-SMS-56"
+   clickTag("finance-action-b2_sms_debit");field("id",sd);field("method","mtn_momo");field("sms_text",debit)
+   waitTag("finance-submit");compose.onNodeWithTag("finance-submit").assertIsNotEnabled()
+   clickTag("finance-sms-consent");compose.onNodeWithTag("finance-submit").assertIsEnabled();clickTag("finance-submit")
+   var debitSaved=false;for(i in 1..25){if(smsRow().optBoolean("sms_debit_received")){debitSaved=true;break};Thread.sleep(400)};assertTrue(debitSaved);assertEquals("declared",smsRow().getString("state"));assertFalse(smsRow().toString().contains(debit))
+   val q=args().put("id",sd).put("method","mtn_momo").put("sms_text",credit).put("consent","yes")
+   assertTrue(runCatching{api.call("b2_sms_credit",q,member)}.isFailure)
+   assertTrue(runCatching{api.call("b2_sms_reconcile",args().put("id",sd).put("reason","fixture premature"),controller)}.isFailure)
+   api.call("b2_sms_credit",q,manager);assertTrue(smsRow().optBoolean("sms_credit_received"));assertEquals("declared",smsRow().getString("state"))
+   clickTag("finance-action-b2_proof");field("id",sd);field("reason","fixture native SMS proof");clickTag("finance-submit")
+   var smsProof=false;for(i in 1..25){if(smsRow().getString("state")=="justified"){smsProof=true;break};Thread.sleep(400)};assertTrue(smsProof)
+   api.call("b2_confirm",args().put("id",sd).put("reason","fixture human SMS confirmation"),manager)
+   assertTrue(runCatching{api.call("b2_sms_reconcile",args().put("id",sd).put("reason","fixture self review"),manager)}.isFailure)
+   api.call("b2_sms_reconcile",args().put("id",sd).put("reason","fixture independent SMS review"),controller)
+   assertFalse(smsRow().isNull("sms_reconciled_at"));assertEquals("confirmed",smsRow().getString("state"))
+   val today=java.time.LocalDate.now(java.time.ZoneId.of("Africa/Douala")).toString()
+   val regArgs=JSONObject().put("group_id",group).put("from_date",today).put("through_date",today)
+   val register=api.call("b2_receipt_register",regArgs,member) as JSONObject
+   val registerRows=register.getJSONArray("rows");assertTrue((0 until registerRows.length()).any{registerRows.getJSONObject(it).getString("id")==sd});assertFalse(register.getBoolean("custody"));assertEquals("XAF",register.getString("currency"))
+   val tomorrow=java.time.LocalDate.parse(today).plusDays(1).toString()
+   assertTrue(runCatching{api.call("b2_receipt_register",JSONObject().put("group_id",group).put("from_date",tomorrow).put("through_date",today),member)}.isFailure)
+   val empty=api.call("b2_receipt_register",JSONObject().put("group_id",group).put("from_date",tomorrow).put("through_date",tomorrow),member) as JSONObject
+   assertEquals(0,empty.getJSONArray("rows").length)
+
   }finally{for(token in listOf(member,manager,controller))api.call("logout",token=token)}
   compose.onNodeWithText("Se déconnecter",substring=false).performScrollTo().performClick();visible("Connexion")
  }
