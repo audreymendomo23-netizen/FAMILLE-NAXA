@@ -23,3 +23,7 @@ Méthode : auditer, construire en bulk, vérifier contrats/applicatif/technique/
 ## Passe 3 — preuves et qualification
 - V2 dbd586b5 : statiques 39/39, responsive 480/480, axe 120/120, 160 étapes produit, 56 fiches RH, preview a3257d65. B4 parcours illustratifs et B5 fiches/filtrage qualifiés; B8 contrôles Chromium verts, B9 preuves CI acquises mais validation humaine ouverte.
 - Qualification hébergée de cette révision et matrice trois moteurs lancées, résultats non anticipés. B1/B2/B3/B4/B5/B6/B7/B8/B9 restent ouverts sur critères résiduels; aucune note 10/10 sans preuve. Publication stable non autorisée.
+
+
+## Passe 4 — Arabe et RTL
+B7 étendu FR/EN/AR/Fulfulde. Arabe ajouté sur 60 routes, traduction initiale des principaux parcours et 14 postes, suivi des chaînes non traduites. Pas de fermeture B7 tant que couverture intégrale et relecture humaine non démontrées. B8: trois campagnes précédentes vertes (39 statiques, 480 responsive, 720 multi-moteurs, 163/163 fichiers hébergés), nouvelles recettes 180 routes à constater. B1/B2/B3/B4/B5/B6/B9 restent ouverts sur les exigences résiduelles déjà identifiées. Aucune publication commerciale.

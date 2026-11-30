@@ -26,7 +26,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: naxa-portal-static
-          path: apps/web/naxa-portal/dist
+          path: |
+            apps/web/naxa-portal/dist
+            apps/web/naxa-portal/arabic-coverage.local.json
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

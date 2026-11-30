@@ -1,9 +1,10 @@
+import {tr} from './i18n.mjs';
 // Native media, explicit five-second cadence, incoming image moves from left to right.
 export function mountHeroCarousel({lang,reduced}){
  const area=document.querySelector('.hero-carousel');if(!area)return;
  const slides=[...area.querySelectorAll('[data-hero-slide]')],controls=area.querySelector('.hero-carousel-controls'),previous=area.querySelector('[data-hero-prev]'),next=area.querySelector('[data-hero-next]'),pause=area.querySelector('[data-hero-pause]'),position=area.querySelector('.hero-position');
  if(slides.length<2)return;controls.hidden=false;
- const en=lang==='en',L=(fr,eng)=>en?eng:fr;
+ const en=lang==='en',L=(fr,eng)=>lang==='ar'?tr(fr,'ar'):en?eng:fr;
  let index=0,timer=null,finishTimer=null,paused=false,hover=false,focus=false,visible=true,transitioning=false;
  const blocked=()=>reduced.matches||document.documentElement.classList.contains('motion-paused');
  const stop=()=>{if(timer!==null){clearInterval(timer);timer=null;}};

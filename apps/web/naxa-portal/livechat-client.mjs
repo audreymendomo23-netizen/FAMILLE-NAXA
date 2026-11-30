@@ -1,9 +1,10 @@
+import {tr} from './i18n.mjs';
 import {supportMailto} from './support-contact.mjs';
 const storageKey='naxa-chat-session-v1';
 export function mountSupport({lang}){
  const form=document.querySelector('#central-support-form');if(!form)return;
  const panel=document.querySelector('#chat-panel'),launch=document.querySelector('#chat-launch'),product=document.querySelector('#chat-product'),field=document.querySelector('#chat-message'),status=document.querySelector('#chat-status'),button=form.querySelector('button[type=submit]'),notice=document.querySelector('#chat-notice'),transcript=document.querySelector('#chat-transcript');
- const en=lang==='en',L=(fr,english)=>en?english:fr;
+ const en=lang==='en',L=(fr,english)=>lang==='ar'?tr(fr,'ar'):en?english:fr;
  let state=null,pending=null,ready=false,checked=false,busy=false,checking=false,reading=false;
  try{const s=JSON.parse(sessionStorage.getItem(storageKey)||'null');if(s?.thread&&s?.token){state=s;pending=s.pending??null;product.value=s.product;if(pending)field.value=pending.body;}}catch{}
  function save(){try{sessionStorage.setItem(storageKey,JSON.stringify({...state,pending}));}catch{}}

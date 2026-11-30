@@ -1,6 +1,7 @@
+import {tr} from './i18n.mjs';
 // Native scroll-snap enhancement: existing logos and links remain the source of truth.
 export function mountBrandCarousel({lang,reduced}){
- const en=lang==='en',L=(fr,eng)=>en?eng:fr;
+ const en=lang==='en',L=(fr,eng)=>lang==='ar'?tr(fr,'ar'):en?eng:fr;
  for(const [index,track] of [...document.querySelectorAll('.brand-gallery')].entries()){
   if(track.children.length<2)continue;
   const id='brand-track-'+index;track.id=id;track.classList.add('brand-track');
