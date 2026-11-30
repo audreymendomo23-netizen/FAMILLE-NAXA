@@ -25,11 +25,16 @@ const updateMotion=()=>{document.documentElement.classList.toggle('motion-paused
 motionButton.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('naxa-motion-paused',paused?'1':'0');}catch{}updateMotion();});
 }
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-if('IntersectionObserver' in window&&!reduced.matches&&!document.documentElement.classList.contains('motion-paused')){
-const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('reveal-visible');observer.unobserve(entry.target);}}, {threshold:0.12});
-for(const node of document.querySelectorAll('main .section, main .editorial-photo, main .page-intro'))observer.observe(node);
+const motionAllowed=()=>!reduced.matches&&!document.documentElement.classList.contains('motion-paused');
+const nav=document.querySelector('#primary-nav'),menu=document.querySelector('#mobile-menu'),explore=document.querySelector('.nav-explore');
+if(nav&&menu){const small=matchMedia('(max-width: 820px)');const setMenu=open=>{nav.hidden=small.matches&&!open;menu.setAttribute('aria-expanded',String(open));};const layout=()=>{menu.hidden=!small.matches;setMenu(!small.matches);};layout();small.addEventListener('change',layout);menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(explore?.open){explore.open=false;explore.querySelector('summary').focus();}else if(small.matches&&!nav.hidden){setMenu(false);menu.focus();}});document.addEventListener('pointerdown',e=>{if(explore?.open&&!explore.contains(e.target))explore.open=false;});}
+const picker=[...document.querySelectorAll('[data-industry]')],results=[...document.querySelectorAll('[data-industry-result]')];
+if(picker.length){const choose=id=>{for(const p of picker)p.setAttribute('aria-pressed',String(p.dataset.industry===id));for(const r of results)r.hidden=r.dataset.industryResult!==id;};choose(picker[0].dataset.industry);for(const p of picker)p.addEventListener('click',()=>choose(p.dataset.industry));}
+if('IntersectionObserver' in window){
+const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){if(motionAllowed())entry.target.classList.add('reveal-visible');observer.unobserve(entry.target);}}, {threshold:0.12});
+for(const node of document.querySelectorAll('main .section, main .editorial-photo, main .page-intro, main .product-opening'))observer.observe(node);
+const counters=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const node=entry.target,target=Number(node.dataset.count);counters.unobserve(node);if(!motionAllowed())continue;const start=performance.now();const tick=now=>{if(!motionAllowed()){node.textContent=target;return;}const t=Math.min(1,(now-start)/700);node.textContent=Math.round(target*(1-Math.pow(1-t,3)));if(t<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);}}, {threshold:.5});for(const node of document.querySelectorAll('[data-count]'))counters.observe(node);
 }
-
 mountBrandCarousel({lang,reduced});
 mountSupport({lang});
 
