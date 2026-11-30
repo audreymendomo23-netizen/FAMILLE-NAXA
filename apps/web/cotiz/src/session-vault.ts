@@ -1,0 +1,8 @@
+// Encrypted remembered session. No raw refresh token in localStorage. Explicit opt-in.
+const label='cotiz.b1.remembered';
+const bytes=(b:number[])=>new Uint8Array(b);
+const derive=async(pin:string,salt:Uint8Array)=>{const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])};
+export const hasRemembered=()=>Boolean(localStorage.getItem(label));
+export const forgetSession=()=>localStorage.removeItem(label);
+export async function rememberSession(member:string,refresh:string,passphrase:string){if(passphrase.length<12||!refresh||!member)throw Error('Phrase secrète de 12 caractères minimum');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(member)},await derive(passphrase,salt),new TextEncoder().encode(refresh));localStorage.setItem(label,JSON.stringify({member,salt:Array.from(salt),iv:Array.from(iv),data:Array.from(new Uint8Array(data))}));}
+export async function unlockSession(passphrase:string){const raw=localStorage.getItem(label);if(!raw)throw Error('Session non mémorisée');const e=JSON.parse(raw);const token=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(e.iv),additionalData:new TextEncoder().encode(e.member)},await derive(passphrase,bytes(e.salt)),bytes(e.data));return {member:e.member,refresh_token:new TextDecoder().decode(token)};}
