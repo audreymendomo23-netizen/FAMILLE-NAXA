@@ -66,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        domain: [notification, fcm, bridge, worker]
+        domain: [notification, fcm, bridge, worker, owner-tools]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -81,4 +81,4 @@ jobs:
           DOMAIN: ${{ matrix.domain }}
         run: |
           set -euo pipefail
-          if test "$DOMAIN" = notification; then node --test docs/loyable/qualification/n6/notification-catalog.test.mjs; else node --test --test-name-pattern="^$DOMAIN " docs/loyable/qualification/n6/technical-transport.test.mjs; fi
+          if test "$DOMAIN" = owner-tools; then node --test docs/loyable/qualification/n6/owner-tools.test.mjs; elif test "$DOMAIN" = notification; then node --test docs/loyable/qualification/n6/notification-catalog.test.mjs; else node --test --test-name-pattern="^$DOMAIN " docs/loyable/qualification/n6/technical-transport.test.mjs; fi
