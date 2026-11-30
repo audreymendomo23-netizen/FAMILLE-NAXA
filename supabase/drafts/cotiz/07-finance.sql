@@ -543,7 +543,7 @@ begin
  why=trim(coalesce(p_payload->>'reason',''));if length(why) not between 3 and 250 then raise exception 'reason required';end if;
  if p_action='b2_goal_withdraw_request' then
   select cc.* into k from public.cz_b2_cases cc where cc.id=(p_payload->>'id')::uuid and cc.cycle_id=cid and cc.kind='goal' and cc.state in ('draft','submitted','recorded') for update;
-  if not found or k.reviewer is null or k.goal_withdrawal_rule not in ('unpaid_only','settled_only','remaining_to_owner') or not ((k.goal_partner=p_actor and k.goal_partner_state='accepted') or exists(select 1 from public.cz_b2_goal_partners x where x.case_id=k.id and x.member_id=p_actor and x.state='accepted')) then raise exception 'forbidden';end if;
+  if not found or k.reviewer is null or coalesce(k.goal_withdrawal_rule,'') not in ('unpaid_only','settled_only','remaining_to_owner') or ((k.goal_partner=p_actor and k.goal_partner_state='accepted') or exists(select 1 from public.cz_b2_goal_partners x where x.case_id=k.id and x.member_id=p_actor and x.state='accepted')) is not true then raise exception 'forbidden';end if;
   insert into public.cz_b2_goal_withdrawals(case_id,member_id,policy,reason) values(k.id,p_actor,k.goal_withdrawal_rule,why) returning id into tid;
  else
   select w.* into withdrawal from public.cz_b2_goal_withdrawals w join public.cz_b2_cases a on a.id=w.case_id where w.id=(p_payload->>'id')::uuid and a.cycle_id=cid and w.state='pending' and a.state in ('draft','submitted','recorded') for update of w;
@@ -555,7 +555,7 @@ begin
   else
    if k.reviewer is distinct from p_actor or p_actor in (k.owner,withdrawal.member_id) or k.goal_withdrawal_rule is distinct from withdrawal.policy or coalesce(p_payload->>'state','') not in ('approved','refused') then raise exception 'forbidden';end if;
    if p_payload->>'state'='approved' then
-    if not ((k.goal_partner=withdrawal.member_id and k.goal_partner_state='accepted') or exists(select 1 from public.cz_b2_goal_partners gp where gp.case_id=k.id and gp.member_id=withdrawal.member_id and gp.state='accepted')) then raise exception 'engagement no longer active';end if;
+    if ((k.goal_partner=withdrawal.member_id and k.goal_partner_state='accepted') or exists(select 1 from public.cz_b2_goal_partners gp where gp.case_id=k.id and gp.member_id=withdrawal.member_id and gp.state='accepted')) is not true then raise exception 'engagement no longer active';end if;
     if not exists(select 1 from public.cz_b1_memberships mm join public.cz_b1_profiles pp on pp.id=mm.member_id where mm.group_id=gid and mm.member_id=k.owner and mm.active and pp.verified and pp.phone_verified) then raise exception 'owner not eligible';end if;
     if exists(select 1 from public.cz_b2_case_events e join public.cz_b2_case_schedule q on q.id=e.schedule_id where q.case_id=k.id and q.contributor=withdrawal.member_id and e.state='declared') then raise exception 'unresolved contribution';end if;
     outj='[]'::jsonb;
@@ -919,12 +919,12 @@ begin
  end if;
  if p_kind='case' then
  select a.* into k from public.cz_b2_cases a join public.cz_b2_cycles z on z.id=a.cycle_id where a.id=target and z.group_id=g.id;
- if not found or not (k.owner=p_actor or k.reviewer=p_actor or k.second_reviewer=p_actor or k.committee_electorate ? p_actor::text) then raise exception 'forbidden';end if;
+ if not found or (k.owner=p_actor or k.reviewer=p_actor or k.second_reviewer=p_actor or k.committee_electorate ? p_actor::text) is not true then raise exception 'forbidden';end if;
  select * into c from public.cz_b2_cycles where id=k.cycle_id;
  if p_mode<>'read' and (k.owner<>p_actor or k.state not in ('draft','submitted')) then raise exception 'forbidden';end if;
  else
  select a.* into t from public.cz_b2_turns a join public.cz_b2_cycles z on z.id=a.cycle_id where a.id=target and z.group_id=g.id and (z.mode<>'random' or z.draw_record->>'state'='official');
- if not found or not (t.member_id=p_actor or manager or reviewer or (t.substitution_state='approved' and t.substitute_member=p_actor)) then raise exception 'forbidden';end if;
+ if not found or (t.member_id=p_actor or manager or reviewer or (t.substitution_state='approved' and t.substitute_member=p_actor)) is not true then raise exception 'forbidden';end if;
  select * into c from public.cz_b2_cycles where id=t.cycle_id;
  if p_mode<>'read' and t.acknowledged_at is not null then raise exception 'forbidden';end if;
  end if;

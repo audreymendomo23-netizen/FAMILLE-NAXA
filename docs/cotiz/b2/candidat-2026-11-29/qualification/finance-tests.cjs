@@ -983,12 +983,19 @@
  try{const refused=await scanned('b2_evidence_upload',payload,b2member);assert.notEqual(refused.status,200);assert.equal(afterUpload,null);assert.equal(await count(),1)}finally{afterUpload=null;await db.query('update public.cz_b1_memberships set active=true where group_id=$1 and member_id=$2',[g.group_id,b2memberId])}
  assert.equal(Number((await db.query('select count(*) n from public.cz_b2_evidence where declaration_id=$1',[d.id])).rows[0].n),1);
  console.log('COTIZ_B2_56_REAL_STORAGE_CLEANUP_AFTER_REFUSAL_PASS');
- const goal=await ok('b2_case_create',{...c,kind:'goal',label:'Fixture private attachment',amount_xaf:100,due:'2027-04-01',reviewer:b2controllerId},b2member);
+ const goal=await ok('b2_case_create',{...c,kind:'goal',label:'Fixture private attachment',amount_xaf:100,due:'2027-04-01',reviewer:b2controllerId,goal_withdrawal_rule:'unpaid_only'},b2member);
+ assert.notEqual((await gateway('b2_goal_withdraw_request',{...c,id:goal.id,reason:'Fixture unrelated member'},uiToken)).status,200,'member with no accepted engagement must not withdraw');
+ assert.equal(Number((await db.query('select count(*) n from public.cz_b2_goal_withdrawals where case_id=$1',[goal.id])).rows[0].n),0);
  const privateUpload=await scanned('b2_private_document_upload',{...g,kind:'case',id:goal.id,mime:'application/pdf',data:bytes.toString('base64')},b2member);assert.equal(privateUpload.status,200,JSON.stringify(privateUpload.data));
  const doc=privateUpload.data.id,read={...g,kind:'case',id:doc};
  assert.equal((await scanned('b2_private_document_download',read,b2controller)).status,200);
- assert.notEqual((await scanned('b2_private_document_download',read,uiToken)).status,200);
+ assert.notEqual((await scanned('b2_private_document_download',read,uiToken)).status,200,'manager not designated as examiner must not read a private goal document');
+ assert.notEqual((await scanned('b2_private_document_upload',{...g,kind:'case',id:goal.id,mime:'application/pdf',data:bytes.toString('base64')},uiToken)).status,200,'manager must not attach to a private goal');
+ assert.equal((await scanned('b2_private_document_download',read,b2member)).status,200,'owner can read own private document');
+ assert.notEqual((await scanned('b2_private_document_download',read,v.access_token)).status,200,'nonmember must not read a private goal');
+ console.log('COTIZ_B2_56_PRIVATE_CASE_STRICT_NULL_ACL_PASS');
  await ok('b2_private_document_withdraw',{...c,id:doc,reason:'Fixture owner withdrawal'},b2member);
- for(const token of [b2member,b2controller,uiToken])assert.notEqual((await scanned('b2_private_document_download',read,token)).status,200);
+ assert.equal(Number((await db.query('select count(*) n from public.cz_b2_private_documents where id=$1 and withdrawn_at is not null',[doc])).rows[0].n),1,'withdrawal must persist');
+ for(const token of [b2member,b2controller,uiToken])assert.notEqual((await scanned('b2_private_document_download',read,token)).status,200,'withdrawn document must be inaccessible to all');
  console.log('COTIZ_B2_56_PRIVATE_CASE_WITHDRAWAL_ACCESS_REVOKED_PASS');
  });
