@@ -1,0 +1,13 @@
+// LOYABLE CI-only fallback: same Maven Central artifacts, alternate official host.
+// Applied only after a verified Maven Central 429; never alters checked-in project settings.
+gradle.settingsEvaluated { settings ->
+    def replaceCentral = { repositories ->
+        repositories.withType(org.gradle.api.artifacts.repositories.MavenArtifactRepository).configureEach { repo ->
+            if (repo.url?.host == 'repo.maven.apache.org' && repo.url.path.replaceAll('/+$', '') == '/maven2') {
+                repo.url = java.net.URI.create('https://repo1.maven.org/maven2/')
+            }
+        }
+    }
+    replaceCentral(settings.pluginManagement.repositories)
+    replaceCentral(settings.dependencyResolutionManagement.repositories)
+}
