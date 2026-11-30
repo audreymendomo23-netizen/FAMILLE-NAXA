@@ -475,3 +475,25 @@ begin update public.ly_n6_push_device set active=false,updated_at=now() where de
 revoke all on function public.ly_n6_push_registration(uuid,uuid,uuid,text,boolean),public.ly_n6_push_targets(uuid),public.ly_n6_push_invalid(uuid,text) from public,anon,authenticated;
 grant execute on function public.ly_n6_push_registration(uuid,uuid,uuid,text,boolean),public.ly_n6_push_targets(uuid),public.ly_n6_push_invalid(uuid,text) to service_role;
 commit;
+
+begin;
+-- Inventory of the owner's own gateways and support calls, without exposing stored credentials.
+create function public.ly_n6_lists(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare result jsonb;role text;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or jsonb_typeof(p) is distinct from 'object' then return null;end if;
+ select role_code into role from public.ly_auth_accounts where id=p_actor;
+ if p_op='n6_gateway_list' and role='owner' then
+ select coalesce(jsonb_agg(jsonb_build_object('id',id,'site_id',site_id,'label',label,'active',active,'last_seen_at',last_seen_at) order by created_at),'[]'::jsonb) into result from public.ly_n6_gateway where org_id=p_org;
+ elsif p_op='n6_camera_pending' and role='owner' then
+ select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'site_id',l.site_id,'camera_id',l.camera_id,'state',l.state) order by l.created_at),'[]'::jsonb) into result from public.ly_n5_camera_link l where l.org_id=p_org and l.state<>'revoked' and not exists(select 1 from public.ly_n6_camera c where c.link_id=l.id);
+ elsif p_op='n6_call_list' then
+ select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) into result from (select c.id,c.state,c.requested_at,c.ticket_id from public.ly_n6_support_call c join public.ly_n6_ticket t on t.id=c.ticket_id where c.ticket_id=(p->>'ticket_id')::uuid and (c.requester=p_actor or c.agent=p_actor and t.assigned_to=p_actor and public.ly_n6_operator(p_actor)) and (c.state='connected' or c.state in ('requested','accepted') and c.requested_at>=now()-interval '10 minutes') order by c.requested_at desc limit 1)x;
+ elsif p_op='n6_camera_events' then
+ if not public.ly_n6_video_access(p_actor,(p->>'link_id')::uuid) then return null;end if;
+ select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) into result from (select id,kind,occurred_at from public.ly_n6_camera_event where link_id=(p->>'link_id')::uuid order by occurred_at desc limit 100)x;
+ else return null;end if;return jsonb_build_object('rows',result);
+exception when data_exception then return null;
+end $f$;
+revoke all on function public.ly_n6_lists(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;grant execute on function public.ly_n6_lists(uuid,uuid,uuid,text,jsonb) to service_role;
+commit;

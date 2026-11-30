@@ -53,7 +53,7 @@ private fun eventId()=UUID.randomUUID().toString()
  "support"->key(tab){
  var rows by remember{mutableStateOf(emptyList<JSONObject>())};var selected by remember{mutableStateOf("")};var messages by remember{mutableStateOf(emptyList<JSONObject>())};var category by remember{mutableStateOf("account")};var subject by remember{mutableStateOf("")};var message by remember{mutableStateOf("")};var internal by remember{mutableStateOf(false)};var activeCall by remember{mutableStateOf<JSONObject?>(null)}
  suspend fun load(){rows=call("n6_support_list").rows()}
- suspend fun thread(id:String){selected=id;messages=call("n6_support_messages",data("ticket_id" to id)).rows()}
+ suspend fun thread(id:String){selected=id;messages=call("n6_support_messages",data("ticket_id" to id)).rows();activeCall=call("n6_call_list",data("ticket_id" to id)).rows().firstOrNull()}
  LaunchedEffect(Unit){run{load()}}
  Button(enabled=!busy,onClick={run{load();if(selected.isNotBlank())thread(selected)}}){Text(t[4])}
  if(s.role!="support"){
@@ -65,7 +65,7 @@ private fun eventId()=UUID.randomUUID().toString()
  if(selected.isNotBlank()){LoyableAttachments(api,s,locale,"support_attachment",selected);messages.forEach{m->Text(m.optString("body"));Text(m.optString("created_at")+(if(m.optBoolean("internal"))" 🔒" else ""))};OutlinedTextField(message,{message=it.take(4000)},label={Text(t[9])});if(s.role=="support")Row{Checkbox(checked=internal,onCheckedChange={internal=it});Text("🔒")}
  Button(enabled=!busy&&message.isNotBlank(),onClick={run{call("n6_support_reply",data("event_id" to eventId(),"ticket_id" to selected,"message" to message,"internal" to internal));message="";thread(selected);load()}}){Text(t[10])}
  if(s.role!="support")TextButton(enabled=!busy,onClick={run{activeCall=call("n6_call_request",data("event_id" to eventId(),"ticket_id" to selected))}}){Text(t[18])}
- activeCall?.let{c->Text(c.optString("state"));TextButton(enabled=!busy,onClick={run{activeCall=call("n6_call_get",data("call_id" to c.getString("id")))}}){Text(t[4])};if(c.optString("state") in setOf("requested","accepted","connected"))TextButton(enabled=!busy,onClick={run{activeCall=call("n6_call_transition",data("call_id" to c.getString("id"),"action" to if(c.optString("state")=="connected")"end" else "cancel"))}}){Text(t[17])}}
+ activeCall?.let{c->Text(c.optString("state"));TextButton(enabled=!busy,onClick={run{activeCall=call("n6_call_get",data("call_id" to c.getString("id")))}}){Text(t[4])};if(s.role=="support"&&c.optString("state")=="requested"){TextButton(enabled=!busy,onClick={run{activeCall=call("n6_call_transition",data("call_id" to c.getString("id"),"action" to "accept"))}}){Text(t[31])};TextButton(enabled=!busy,onClick={run{activeCall=call("n6_call_transition",data("call_id" to c.getString("id"),"action" to "decline"))}}){Text(t[17])}};if(s.role!="support"&&c.optString("state") in setOf("requested","accepted","connected"))TextButton(enabled=!busy,onClick={run{activeCall=call("n6_call_transition",data("call_id" to c.getString("id"),"action" to if(c.optString("state")=="connected")"end" else "cancel"))}}){Text(t[17])}}
  }
  }
  "security"->key(tab){
