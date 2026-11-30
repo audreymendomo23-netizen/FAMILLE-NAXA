@@ -24,3 +24,6 @@ button:active,.action:active{scale:.98}
 @media(max-width:820px){.motion-toggle{margin-left:auto;font-size:11px;max-width:120px}.site-header .languages{margin-left:0}}
 .motion-paused *,.motion-paused *::before,.motion-paused *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important;scale:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important;scale:none!important}}
+
+/* Scroll-driven photo choreography where supported, without changing layout or hiding content. */
+@supports (animation-timeline:view()){ @media(prefers-reduced-motion:no-preference){.motion-ready .showcase .editorial-photo img{animation:naxa-scroll-image linear both;animation-timeline:view();animation-range:entry 0% cover 35%}@keyframes naxa-scroll-image{from{scale:.965;opacity:.85}to{scale:1;opacity:1}}}}

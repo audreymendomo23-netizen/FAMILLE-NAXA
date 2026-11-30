@@ -1,0 +1,14 @@
+# NAXA DIGITAL EXPERIENCE — matrice de perfectionnement 10/10
+Objectif adopté : aucun vert sans preuve, aucune moyenne ne masque une exigence obligatoire; aucune promotion commerciale sans accord. Baseline 9898845f, 92 routes FR/EN, 37 tests, 368 contrôles, 30 médias, 3/13 produits illustrés, 14 postes preview.
+| Bulk | Exigences de fermeture | État initial / première passe |
+|---|---|---|
+| B1 | Typographie distinctive, charte globale, compositions par page, header/footer, contrastes, validation visuelle humaine | En cours : composition accueil, accents 13 produits, navigation, système typographique; police distinctive et revue visuelle ouvertes |
+| B2 | Inventaire de tous dépôts/branches pertinents, 13/13 visuels authentiques, HD/4K adaptée, diaporama 5s gauche-droite, médias droits validés, vidéo et optimisation | En cours : six images originales, 4 HD 1024×576 et 2 compactes natives; 3/13 visuels métier; droits et captures réelles ouverts |
+| B3 | Chorégraphie, scroll/parallaxe, transitions, micro-interactions, menus, filtres, tactile, pause globale et reduced-motion | En cours : parcours interactifs et reveal scroll; qualification et transitions avancées ouvertes |
+| B4 | Accueil, institutionnel, catalogue, 13 fiches distinctes, démos, FAQ, tarifs, accès, guides, assistance | En cours : 13 expériences illustratives et FAQ FR/EN; démos réelles et preuves métier ouvertes |
+| B5 | 14 postes, fiches partageables, recherche/contrat/lieu, candidature sécurisée, CV, accusé, espace RH et suivi, JOBLY, confidentialité | Ouvert; catalogue preview acquis |
+| B6 | Devis et suivi prospects, démos, partenariats, offres approuvées, support réel, notifications, mentions légales et confidentialité | Ouvert; pas de fausse activation |
+| B7 | Contenus propres, FR/EN/Fulfulde intégral, relecture humaine, chiffres vérifiés, métadonnées | Ouvert |
+| B8 | WCAG 2.2 AA auto/manuelle, Lighthouse ≥95 cible, LCP ≤2.5s, INP ≤200ms, CLS ≤0.1, navigateurs, sécurité, restauration, CI/CD | Ouvert; preuves CI précédentes conservées |
+| B9 | Captures réelles toutes pages, mesures couleurs, validation artistique humaine, parcours RH/commerciaux, comparaison hébergée, rollback, accord explicite | Ouvert |
+Méthode : auditer, construire en bulk, vérifier contrats/applicatif/technique/interactions, diagnostiquer les échecs, corriger, relancer et consigner preuves avant/après. Ne jamais assimiler une illustration à une capture réelle ou une CI à un accord artistique. Ne pas relier naxa.cm ni engager des frais sans autorisation.
