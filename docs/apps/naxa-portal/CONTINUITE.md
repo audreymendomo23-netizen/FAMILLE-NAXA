@@ -155,3 +155,7 @@ Baseline concurrente f2e3cc54bf56dc4a7e965f052df9526b4bdb8b97 / CI 46243018069 S
 
 ## Simplification éditoriale — 29 novembre 2026
 Sur décision utilisateur, retrait de la liste des domaines technologiques de l'accueil et de Qui sommes-nous, sans retirer l'identité panafricaine, la présentation de l'impact en prose, les 13 solutions, leurs logos et la fiche JOBLY enrichie. Dernier socle 9e8c280 / CI 46243303754 : 2/2 SUCCESS. Recettes adaptées pour vérifier l'absence de l'inventaire et la conservation du positionnement. Prévisualisation Cloudflare uniquement après qualification ; aucun changement aux gates commerciaux ni aux accès de production.
+
+
+## Refonte de découverte — 30 novembre 2026
+Baseline 62887b69 : CI 46243597889, 2/2 succès vérifiés. Refonte additive : accueil avec accès complémentaire au conseiller, navigation native Explorer NAXA, 13 parcours d’usage métier distincts FR/EN, centre d’accès Android/Web avec 13 marques et statut issu du registre signé. Préservation des 90 routes, médias, animations, support, tarification et refus par défaut des releases. Recettes statiques et navigateur enrichies ; résultats de cette révision à constater. Autorisation utilisateur limitée au déploiement de test ; naxa.cm et www restent détachés, aucun changement DNS ni promotion commerciale. Preview Pages automatique possible, non assimilable à accès privé.

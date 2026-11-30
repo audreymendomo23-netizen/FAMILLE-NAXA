@@ -5,3 +5,5 @@ Cloudflare Pages : root apps/web/naxa-portal ; build npm run build ; output dist
 Médias : 14 ressources existantes liées aux produits, copiées avec hash Git, source/ref/path dans media.json ; droits commerciaux à confirmer, résolution native, aucun hotlink ni nouvelle génération. Ville numérique exclue. Voir RELEASE_READINESS.md et le document de continuité. CI : contrats Node, Chromium 4 viewports, axe sur toutes les routes.
 
 Livechat candidat : Pages Functions dans functions/api/livechat.js ; root du projet inchangé. Activation uniquement après qualification et installation des RPC CONTROL : NAXA_CHAT_ENABLED=1, secrets serveur NAXA_CHAT_SERVICE_KEY et NAXA_CHAT_RATE_SECRET (32+ caractères). Ne jamais placer les secrets dans dist, Git ou variables frontend. La passerelle utilise uniquement FAMILLE-NAXA. Aucune activation effectuée.
+
+Refonte de découverte (30/11) : 13 parcours d’usage illustratifs FR/EN, menu natif, deuxième accès depuis le hero, espace Android/Web avec 13 lignes et logos authentiques. Aucun lien de release non admis. Tests de régression ajoutés. Aucune activation du domaine officiel.
