@@ -16,7 +16,8 @@
     "loyable-n5.yml",
     "loyable-n6-notifications.yml",
     "loyable-services-bridge.yml",
-    "loyable-sticker.yml"
+    "loyable-sticker.yml",
+    "loyable-interaction-matrix.yml"
   ],
   "excluded": [
     "loyable-signed-apk.yml"
@@ -25,7 +26,8 @@
     "CAP35 dependency reconciliation, fresh infrastructure, durable scheduling and exhaustive coverage",
     "CAP36 quantitative/UI coverage and language validation",
     "CAP01–40 full evidence matrix and uncovered combinations",
-    "real external and physical device evidence, B8 excluded"
+    "real external and physical device evidence, B8 excluded",
+    "Matrix covers enumerated browser navigation and negative boundary contracts; untested field values, positive stateful sequences and real external dependencies remain separately tracked"
   ],
-  "replay_reason": "Isolate tenant membership ending by server UUID and distinct Compose actions, prove cancellation and confirmed transition, replay all same-SHA dependencies"
+  "replay_reason": "Full existing LOYABLE business regression and four parallel Chromium interaction shards with actual local gateway, role/locale/device/theme/navigation and invalid boundary requests"
 }

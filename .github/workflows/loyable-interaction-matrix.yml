@@ -1,0 +1,103 @@
+name: LOYABLE — exhaustive Chromium interaction matrix
+on:
+  push:
+    branches: [work/loyable-capitalisation-20261129]
+    paths:
+      - 'docs/loyable/qualification/b7/campaign.json'
+      - 'docs/loyable/qualification/bulk-n0-n2.md'
+      - 'docs/loyable/qualification/n1-auth/**'
+      - 'docs/loyable/qualification/n2/**'
+      - 'docs/loyable/qualification/n3/**'
+      - 'docs/loyable/qualification/n4/**'
+      - 'docs/loyable/qualification/n5/**'
+      - 'docs/loyable/qualification/n6/schema.sql'
+      - 'apps/web/loyable/**'
+      - '.github/workflows/loyable-interaction-matrix.yml'
+permissions:
+  contents: read
+jobs:
+  chromium-interactions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      LOYABLE_AUTH_PHASE: interaction
+      LOYABLE_INTERACTION_SHARDS: '4'
+      LOYABLE_INTERACTION_SHARD: ${{ matrix.shard }}
+      LOYABLE_INTERACTION_EVIDENCE: ${{ runner.temp }}/loyable-interaction-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.75.0
+      - name: Prepare real Chromium and disposable HTTPS
+        run: |
+          bash docs/loyable/qualification/install-web-ci.sh
+          npm --prefix apps/web/loyable --workspaces=false run build
+          apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
+          openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj "/CN=localhost" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" -keyout "$RUNNER_TEMP/loyable-ci.key" -out "$RUNNER_TEMP/loyable-ci.crt" >/dev/null 2>&1
+      - name: Start disposable local Supabase (no hosted access)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/loyable-local"
+          cd "$RUNNER_TEMP/loyable-local"
+          supabase init
+          sed -i 's/^project_id = .*/project_id = "loyable-n1-ci"/' supabase/config.toml
+          sed -i 's/^major_version = .*/major_version = 17/' supabase/config.toml
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("supabase/config.toml")
+          s=p.read_text()
+          section=r"(?m)^\[auth\.mfa\.totp\]\s*\n[^\[]*"
+          block="[auth.mfa.totp]\nenroll_enabled = true\nverify_enabled = true\n\n"
+          if re.search(section,s): s=re.sub(section,lambda _:block,s,count=1)
+          else: s+="\n"+block
+          p.write_text(s)
+          PY
+          supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
+          supabase status -o env > "$RUNNER_TEMP/loyable-local.env"
+          chmod 600 "$RUNNER_TEMP/loyable-local.env"
+      - name: Apply isolated candidate and test real Auth REST
+        run: |
+          set -euo pipefail
+          set -a
+          source "$RUNNER_TEMP/loyable-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1;; esac
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n1-auth/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n2/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n3/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n4/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n5/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n6/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n3/storage.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          LOYABLE_VISUAL_DIR="$RUNNER_TEMP/loyable-documents-fixture" LOYABLE_REAL_BROWSER=1 LOYABLE_TEST_TLS_KEY="$RUNNER_TEMP/loyable-ci.key" LOYABLE_TEST_TLS_CERT="$RUNNER_TEMP/loyable-ci.crt" node docs/loyable/qualification/n1-auth/local-test.mjs
+      - name: Preserve individual interaction evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: loyable-interactions-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/loyable-interaction-evidence/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Summarize local GoTrue error status on failure (no payloads)
+        if: failure()
+        run: |
+          if docker inspect supabase_auth_loyable-n1-ci >/dev/null 2>&1; then
+            docker logs supabase_auth_loyable-n1-ci 2>&1 | python3 -c 'import sys,json,collections; c=collections.Counter(); exec("for line in sys.stdin:\n try:\n  j=json.loads(line); s=j.get(\"status\"); l=j.get(\"level\"); c[(str(s) if str(s).isdigit() else \"unknown\", l if l in (\"error\",\"fatal\",\"warn\",\"warning\") else \"other\")]+=1\n except (ValueError,AttributeError): pass"); print("GoTrue status/level counts:", dict(c))'
+          fi
+      - name: Stop only local stack
+        if: always()
+        run: |
+          if test -d "$RUNNER_TEMP/loyable-local"; then cd "$RUNNER_TEMP/loyable-local"; supabase stop --no-backup; fi

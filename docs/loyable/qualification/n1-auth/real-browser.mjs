@@ -5,12 +5,13 @@ import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {resolve,extname,sep} from "node:path";
 import {chromium} from "playwright";
 import {handleBrowserSession} from "../../../../apps/web/loyable/src/session-bridge.mjs";
-export async function launchRealBrowserJourney({handler,anonKey,identifier,password,ownerIdentifier,ownerPassword,activateTenantFixture,propertyFixture,arcFixture,n5Fixture}){
+export async function launchRealBrowserJourney({handler,anonKey,identifier,password,ownerIdentifier,ownerPassword,activateTenantFixture,propertyFixture,arcFixture,n5Fixture,matrixAccounts}){
  const root=resolve("apps/web/loyable/dist");
  const mime={".js":"text/javascript",".css":"text/css",".html":"text/html; charset=utf-8",".jpg":"image/jpeg",".webmanifest":"application/manifest+json",".png":"image/png"};
  const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),cert:await readFile(process.env.LOYABLE_TEST_TLS_CERT)},async(req,res)=>{
   try{
    const origin="https://127.0.0.1:4443",url=new URL(req.url,origin);
+   if(url.pathname==="/__matrix"&&matrixAccounts){res.setHeader("Content-Type","text/html; charset=utf-8");res.end("<!doctype html><title>Isolated LOYABLE qualification</title>");return;}
    if(url.pathname.startsWith("/session/")){
     const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>3*1024*1024)throw Error("body");chunks.push(chunk)}
     const response=await handleBrowserSession(new Request(url,{method:req.method,headers:{...req.headers,"cf-connecting-ip":"192.0.2.42"},body:Buffer.concat(chunks)}),{marketAiSecret:"local-ci-only-market-gateway-secret-2026",endpoint:"https://auth.local.test/loyable-auth",publicKey:anonKey,fetcher:(endpoint,init)=>handler(new Request(endpoint,init))});
@@ -25,6 +26,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
  let browser;
  try{
   browser=await chromium.launch({headless:true});
+  if(matrixAccounts){const {qualifyBrowserInteractionMatrix}=await import("./browser-interaction-matrix.mjs");await qualifyBrowserInteractionMatrix({browser,origin:"https://127.0.0.1:4443",accounts:matrixAccounts});return;}
 
   if(n5Fixture){
    const ctx=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block"});try{
