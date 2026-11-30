@@ -154,3 +154,5 @@ B5 CAP-23/27 : raccordement du socle locataire N5 à la passerelle authentifiée
 <!-- B5 expanded seven roles, real positive API journeys and exact replay authorization regression. -->
 
 <!-- B5 remaining UI mutations, conversation history and independent video rights. -->
+
+<!-- B5 proximity from public locality centroids, no address/GPS persistence. -->

@@ -63,6 +63,11 @@ begin
   if jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>0 then raise exception 'unapproved assisted leak';end if;
   perform pg_temp.expect_state(public.ly_n5_application(pub,o1,pub_d,'n5_assisted_listing_withdraw',p||jsonb_build_object('event_id',gen_random_uuid())||note),'withdrawn','assisted withdraw');
  elsif cap='26' then
+  insert into public.ly_n5_locality(city,neighborhood,latitude,longitude) values('Douala','Akwa',4.05,9.70);
+  r:=public.ly_n5_application(owner,o1,own_d,'n5_provider_search','{"latitude":"4.05","longitude":"9.70","radius_km":5}');
+  if jsonb_array_length(r->'rows')<>1 or (r->'rows'->0->>'distance_km')::numeric<>0 then raise exception 'proximity fixture %',r;end if;
+  if jsonb_array_length(public.ly_n5_application(owner,o1,own_d,'n5_provider_search','{"latitude":"99","longitude":"9.70","radius_km":5}')->'rows')<>0 then raise exception 'invalid coordinate accepted';end if;
+  if jsonb_array_length(public.ly_n5_application(owner,o1,own_d,'n5_provider_search','{"latitude":"4.05","longitude":"9.70","radius_km":1}')->'rows')<>1 then raise exception 'near radius';end if;
   r:=public.ly_n5_application(owner,o1,own_d,'n5_provider_search','{"category":"repair","city":"Douala","neighborhood":"Akwa","specialty":"Electronics"}');
   if jsonb_array_length(r->'rows')<>1 or r->'rows'->0->>'id'<>provider::text or (r->'rows'->0) ?| array['address','latitude','longitude','distance_label','tenant_id'] then raise exception 'provider filter/privacy %',r;end if;
   if jsonb_array_length(public.ly_n5_application(owner,o1,own_d,'n5_provider_search','{"category":"carpentry"}')->'rows')<>0 then raise exception 'unavailable provider';end if;
