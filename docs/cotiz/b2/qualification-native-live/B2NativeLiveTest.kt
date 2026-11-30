@@ -60,6 +60,28 @@ class B2NativeLiveTest {
    assertTrue(runCatching{api.call("b2_reminder_read",args().put("id","90000000-0000-4000-8000-000000000007").put("stage","overdue"),member)}.isFailure)
    val receipt=api.call("b2_receipt",JSONObject().put("group_id",group).put("id",id),member) as JSONObject
    assertEquals("confirmed",receipt.getString("state"));assertEquals(200L,receipt.getLong("amount_xaf"));assertFalse(receipt.getBoolean("custody"));assertEquals("XAF",receipt.getString("currency"));assertTrue(receipt.getString("due").matches(Regex("\\d{4}-\\d{2}-\\d{2}")));assertTrue(cotizReceiptLines(receipt).any{it=="currency : XAF"});assertTrue(cotizReceiptLines(receipt).any{it=="due : "+receipt.getString("due")})
+   // Settle the remaining balance in the real native UI, then independently reverse it.
+   clickTag("finance-action-b2_declare");field("obligation_id",obligation);field("amount_xaf","300");field("method","cash");field("reference","NATIVE-FIXTURE-SETTLE");clickTag("finance-submit")
+   var settlement:String?=null
+   for(i in 1..25){val ds=snapshot(member).getJSONArray("declarations");for(j in 0 until ds.length()){val d=ds.getJSONObject(j);if(d.getLong("amount_xaf")==300L)settlement=d.getString("id")};if(settlement!=null)break;Thread.sleep(400)}
+   val sid=settlement?:error("Settlement not persisted")
+   clickTag("finance-action-b2_proof");field("id",sid);field("reason","fixture native settlement");clickTag("finance-submit")
+   var ready=false;for(i in 1..25){val ds=snapshot(member).getJSONArray("declarations");if((0 until ds.length()).any{ds.getJSONObject(it).getString("id")==sid&&ds.getJSONObject(it).getString("state")=="justified"}){ready=true;break};Thread.sleep(400)};assertTrue(ready)
+   api.call("b2_confirm",args().put("id",sid).put("reason","fixture settlement"),manager)
+   compose.onNodeWithText("Actualiser",substring=false).performScrollTo().performClick()
+   compose.waitUntil(45000){compose.onAllNodesWithTag("cotiz-arrears-"+obligation).fetchSemanticsNodes().isEmpty()&&compose.onAllNodesWithTag("finance-reminder-"+obligation).fetchSemanticsNodes().isEmpty()}
+   assertTrue(runCatching{api.call("b2_reminder_read",args().put("id",obligation).put("stage","overdue"),member)}.isFailure)
+   assertTrue(runCatching{api.call("b2_reverse",args().put("id",sid).put("reason","self reversal"),manager)}.isFailure)
+   api.call("b2_reverse",args().put("id",sid).put("reason","fixture independent reversal"),controller)
+   compose.onNodeWithText("Actualiser",substring=false).performScrollTo().performClick()
+   waitTag("cotiz-arrears-"+obligation);compose.onNodeWithTag("cotiz-arrears-"+obligation).assertTextContains("300 FCFA",substring=true)
+   waitTag("finance-reminder-"+obligation);compose.onNodeWithTag("finance-reminder-"+obligation).assertIsEnabled()
+   clickTag("finance-reminder-"+obligation)
+   compose.waitUntil(45000){compose.onAllNodes(hasTestTag("finance-reminder-"+obligation) and hasText("Lu",substring=false)).fetchSemanticsNodes().isNotEmpty()}
+   compose.onNodeWithTag("finance-reminder-"+obligation).assertIsNotEnabled()
+   compose.onNodeWithText("Actualiser",substring=false).performScrollTo().performClick()
+   compose.waitUntil(45000){compose.onAllNodes(hasTestTag("finance-reminder-"+obligation) and hasText("Lu",substring=false)).fetchSemanticsNodes().isNotEmpty()}
+   assertTrue(runCatching{api.call("b2_reminder_read",args().put("id",obligation).put("stage","due"),member)}.isFailure)
    val turn="90000000-0000-4000-8000-000000000004"
    val due=java.time.LocalDate.now(java.time.ZoneId.of("Africa/Douala")).plusDays(7).toString()
    clickTag("finance-action-b2_turn_defer_request");field("id",turn);field("due",due);field("reason","fixture native unavailable");clickTag("finance-submit")

@@ -27,3 +27,5 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/cotiz-restore-tools" --no-save --ignore-scripts --no-audit --no-fund pg@8.13.3
       - name: Sauvegarde réelle, destruction du laboratoire, restauration et assertions
         run: bash docs/cotiz/b2/qualification-auth-storage/run.sh
+
+# Full COTIZ requalification: DRAW and B2 interaction expansion, 2026-11-30.

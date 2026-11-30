@@ -31,6 +31,20 @@ try{
  }
  async function register(id,x){return test.run(x.token,'register_key',group,id,{publicKey:x.publicKey,signature:signRegistration(group,id,x.actor,x.publicKey,x.key)})}
  const live=await cycle();
+ // Exhaustive endpoint inventory: every exposed DRAW action must refuse foreign and anonymous identities.
+ const actions=['status','register_key','freeze','approve','participate','receipt','recover_request','recover_approve','proposed_turns','timestamp_request','timestamp_submit','finalize','certificate','verify','export','contest','resolve'];
+ let denied=0;
+ for(const action of actions){
+  for(const token of [foreign.token,'invalid-token']){
+   await assert.rejects(test.run(token,action,group,live,{}));denied++;
+  }
+ }
+ // All post-freeze operations are refused before registration/freeze.
+ for(const action of actions.filter(x=>!['status','register_key','freeze'].includes(x))){
+  await assert.rejects(test.run(a.token,action,group,live,{}));denied++;
+ }
+ assert.equal((await q('select count(*)::int n from public.cz_draw_events where cycle_id=$1',[live]))[0].n,0);
+ console.log('COTIZ_DRAW_ENDPOINT_FOREIGN_ANONYMOUS_PRE_FREEZE_REFUSALS_PASS',denied);
  await assert.rejects(test.run(foreign.token,'status',group,live));
  await assert.rejects(test.run(a.token,'freeze',group,live));
  await assert.rejects(test.run(a.token,'register_key',group,live,{publicKey:a.publicKey,signature:'0'.repeat(128)}));
@@ -60,7 +74,16 @@ try{
  const fp=sha(replacement.publicKey.export({type:'spki',format:'der'}));
  const rm=kind=>Buffer.from(JSON.stringify(['COTIZ-DRAW-v1',kind,group,live,frozen.commitment,alias,fp]));
  const req={publicKey:replacementPem,signature:signMessage(replacement.privateKey,rm('RECOVER_REQUEST')).toString('hex')};
- await test.run(c.token,'recover_request',group,live,req);
+ await assert.rejects(test.run(a.token,'recover_request',group,live,req));
+ await assert.rejects(test.run(b.token,'recover_request',group,live,req));
+ await assert.rejects(test.run(c.token,'recover_request',group,live,{...req,signature:'0'.repeat(128)}));
+ const [request1,request2]=await Promise.all([test.run(c.token,'recover_request',group,live,req),test.run(c.token,'recover_request',group,live,req)]);
+ assert.deepEqual(request1,request2);
+ const another=generateKeyPairSync('ed25519'),anotherPem=another.publicKey.export({type:'spki',format:'pem'}),anotherFp=sha(another.publicKey.export({type:'spki',format:'der'}));
+ await assert.rejects(test.run(c.token,'recover_request',group,live,{publicKey:anotherPem,signature:signMessage(another.privateKey,Buffer.from(JSON.stringify(['COTIZ-DRAW-v1','RECOVER_REQUEST',group,live,frozen.commitment,alias,anotherFp]))).toString('hex')}));
+ await assert.rejects(test.run(b.token,'recover_approve',group,live,{role:'organizer',alias,signature:signMessage(b.key,rm('RECOVER_ORGANIZER')).toString('hex')}));
+ await assert.rejects(test.run(a.token,'timestamp_request',group,live));
+ await assert.rejects(test.run(a.token,'timestamp_submit',group,live,{response:'AAAA'}));
  await assert.rejects(test.run(c.token,'recover_approve',group,live,{role:'organizer',alias,signature:req.signature}));
  const approveRecovery=(x,role)=>test.run(x.token,'recover_approve',group,live,{role,alias,signature:signMessage(x.key,rm('RECOVER_'+role.toUpperCase())).toString('hex')});
  await approveRecovery(a,'organizer');
@@ -68,7 +91,11 @@ try{
  await assert.rejects(test.run(c.token,'participate',group,live,{participation:participation(replacement.privateKey)}));
  await approveRecovery(b,'controller');
  await assert.rejects(test.run(c.token,'participate',group,live,{participation:participation(c.key)}));
- await test.run(c.token,'participate',group,live,{participation:participation(replacement.privateKey)});
+ const ack=participation(replacement.privateKey);
+ const [ack1,ack2]=await Promise.all([test.run(c.token,'participate',group,live,{participation:ack}),test.run(c.token,'participate',group,live,{participation:ack})]);assert.deepEqual(ack1,ack2);
+ await assert.rejects(test.run(c.token,'participate',group,live,{participation:{...ack,commitment:'0'.repeat(64)}}));
+ await assert.rejects(test.run(a.token,'participate',group,live,{participation:ack}));
+ assert.equal((await q("select count(*)::int n from public.cz_draw_events where cycle_id=$1 and event_key='recovery_granted:'||$2",[live,alias]))[0].n,1);
  const after=await test.run(c.token,'status',group,live);assert.equal(after.frozen.commitment,original.frozen.commitment);assert.equal(after.acknowledgements.length,1);
  assert.equal(after.recovery[0].granted.fingerprint,fp);
  console.log('COTIZ_DRAW_RECOVERY_DUAL_APPROVAL_FROZEN_KEYS_UNCHANGED_PASS');
@@ -90,6 +117,17 @@ try{
  await test.run(b.token,'resolve',group,historical,{member:hc.alias,resolution});
  assert.equal((await test.run(c.token,'status',group,historical)).disputes[0].resolution.decision,'UPHELD_MANUAL_REVIEW');
  assert.deepEqual(await test.run(c.token,'certificate',group,historical),result);
+ const persisted=(await q('select count(*)::int n from public.cz_draw_events where cycle_id=$1',[historical]))[0].n;
+ await assert.rejects(test.run(c.token,'recover_request',group,historical,req));
+ await assert.rejects(test.run(c.token,'participate',group,historical,{participation:ack}));
+ await assert.rejects(test.run(c.token,'verify',group,historical,{retainedCommitment:'0'.repeat(64)}));
+ await assert.rejects(test.run(c.token,'contest',group,historical,{contest:{...dispute,code:'OTHER'}}));
+ await assert.rejects(test.run(b.token,'resolve',group,historical,{member:hc.alias,resolution:{...resolution,decision:'REJECTED'}}));
+ assert.deepEqual(await test.run(c.token,'contest',group,historical,{contest:dispute}),dispute);
+ assert.deepEqual(await test.run(b.token,'resolve',group,historical,{member:hc.alias,resolution}),resolution);
+ assert.deepEqual(await test.run(b.token,'finalize',group,historical,{beacon}),result);
+ assert.equal((await q('select count(*)::int n from public.cz_draw_events where cycle_id=$1',[historical]))[0].n,persisted);
+ console.log('COTIZ_DRAW_RECOVERY_CONCURRENT_REPLAY_RESULT_IMMUTABILITY_PASS');
  assert.equal((await q('select count(*)::int n from public.cz_b2_turns where cycle_id=$1',[historical]))[0].n,0);
  await q('update public.cz_b1_devices set revoked_at=now() where member_id=$1',[c.actor]);
  await assert.rejects(test.run(c.token,'certificate',group,historical));

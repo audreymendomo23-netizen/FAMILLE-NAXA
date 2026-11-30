@@ -89,6 +89,18 @@ try{
  await waitText(pc.page,'#verification','Signature de la balise et ordre vérifiés sur ce téléphone');
  for(const p of [pa,pb]){await p.page.locator('#refresh').click();await waitText(p.page,'#verification','Signature de la balise et ordre vérifiés sur ce téléphone')}
  for(const p of [pa,pb,pc]){assert.equal(await p.page.locator('#order li').count(),4);await waitText(p.page,'#verification','antériorité non prouvée')}
+ // Simulate transport-level corruption of the proof delivered to the phone.
+ // The UI must reject the reordered result independently of server verification.
+ await pc.page.route('**/api/draw',async route=>{
+  if(route.request().postDataJSON()?.action!=='certificate')return route.continue();
+  const response=await route.fetch(),proof=await response.json();proof.order.reverse();
+  await route.fulfill({response,json:proof});
+ });
+ await pc.page.locator('#refresh').click();await waitText(pc.page,'#message','Ordre modifié');
+ assert.equal(await pc.page.locator('#result-panel').isVisible(),false);
+ await pc.page.unroute('**/api/draw');
+ await pc.page.locator('#refresh').click();await waitText(pc.page,'#verification','Signature de la balise et ordre vérifiés sur ce téléphone');await waitVisible(pc.page,'#result-panel');
+ console.log('COTIZ_DRAW_MOBILE_TAMPERED_ORDER_FAIL_CLOSED_PASS');
  const dl=pc.page.waitForEvent('download');await pc.page.locator('#download').click();assert.match((await dl).suggestedFilename(),/^cotiz_draw_/);
  await pc.page.locator('#contest-note').fill('Une vérification documentaire est demandée.');await pc.page.locator('#contest').click();await waitText(pc.page,'#message','Contestation enregistrée');
  await pb.page.locator('#refresh').click();await pb.page.locator('#disputes button').first().waitFor({state:'visible',timeout:20000});pb.page.once('dialog',d=>d.accept('Revue documentaire indépendante'));await pb.page.getByRole('button',{name:'Accepter pour revue manuelle'}).click();await waitText(pb.page,'#disputes','UPHELD_MANUAL_REVIEW');

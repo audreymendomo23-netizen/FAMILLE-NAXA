@@ -48,3 +48,5 @@ jobs:
           echo "$RUNNER_TEMP/pg17-bin" >> "$GITHUB_PATH"
       - name: Backup chiffré, restauration et invariants
         run: bash docs/cotiz/b2/qualification-restore/restore.sh
+
+# Full COTIZ requalification: DRAW and B2 interaction expansion, 2026-11-30.

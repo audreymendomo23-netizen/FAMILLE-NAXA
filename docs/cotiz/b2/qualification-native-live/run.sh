@@ -88,6 +88,9 @@ do $assert$ begin
  if (select count(*) from public.cz_b2_reconciliation where state='matched' and observed_xaf=200)<>1 then raise exception 'native reconciliation missing';end if;
  if (select count(*) from public.cz_b2_reminder_reads where obligation_id in ('90000000-0000-4000-8000-000000000003','90000000-0000-4000-8000-000000000005','90000000-0000-4000-8000-000000000006') and revision=0)<>3 then raise exception 'native reminder reads missing';end if;
  if exists(select 1 from public.cz_b2_reminder_reads where obligation_id='90000000-0000-4000-8000-000000000007') then raise exception 'foreign reminder read';end if;
+ if (select count(*) from public.cz_b2_reminder_reads where obligation_id='90000000-0000-4000-8000-000000000003' and revision=1 and stage='overdue')<>1 then raise exception 'native reversal reminder revision missing';end if;
+ if (select count(*) from public.cz_b2_declarations where obligation_id='90000000-0000-4000-8000-000000000003' and state='reversed' and amount_xaf=300)<>1 then raise exception 'native settlement reversal missing';end if;
+ if (select count(*) from public.cz_b2_ledger where cycle_id='90000000-0000-4000-8000-000000000002' and amount_xaf=300 and kind in ('confirmation','reversal'))<>2 then raise exception 'native settlement ledger missing';end if;
  if exists(select 1 from public.cz_b1_devices where revoked_at is null) then raise exception 'sessions remain active';end if;
  if exists(select 1 from storage.objects where bucket_id in ('cotiz-kyc-private','cotiz-avatar-private','cotiz-b2-proof-private')) then raise exception 'unexpected document';end if;
 end $assert$;
@@ -96,3 +99,5 @@ echo COTIZ_B2_NATIVE_REAL_UI_DECLARATION_AND_RECONCILIATION_PASS
 echo COTIZ_B2_NATIVE_DISPUTE_AND_DEFERRAL_UI_PASS
 
 echo COTIZ_B2_NATIVE_ARREARS_AND_THREE_PRIVATE_REMINDER_STAGES_PASS
+
+echo COTIZ_B2_NATIVE_FULL_SETTLEMENT_REVERSAL_REMINDER_REVISION_PASS
