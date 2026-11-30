@@ -62,7 +62,7 @@ begin
    select gen_random_uuid(),o1,u.id,owner,u.label,'Synthetic public pagination description','Douala','Akwa','studio',20000,true,'published' from public.ly_property_unit u where u.org_id=o1 and u.label like 'Page fixture %';
   r:=public.ly_n5_market_search('{"limit":100}');q:=public.ly_n5_market_search('{"offset":100,"limit":100}');
   if jsonb_array_length(r->'rows')<>100 or r->>'next_offset' is distinct from '100' or r->>'has_more' is distinct from 'true' or jsonb_array_length(q->'rows')<>2 or q->>'has_more' is distinct from 'false' then raise exception 'pagination boundary';end if;
-  if exists(select 1 from jsonb_array_elements(r->'rows') a join jsonb_array_elements(q->'rows') b on a->>'id'=b->>'id') then raise exception 'overlapping pages';end if;
+  if exists(select 1 from jsonb_array_elements(r->'rows') as page_one(item) join jsonb_array_elements(q->'rows') as page_two(item) on page_one.item->>'id'=page_two.item->>'id') then raise exception 'overlapping pages';end if;
   if public.ly_n5_market_search('{"limit":100}') is distinct from r or jsonb_array_length(public.ly_n5_market_search('{"limit":101}')->'rows')<>0 or jsonb_array_length(public.ly_n5_market_search('{"offset":null}')->'rows')<>0 then raise exception 'unstable or invalid paging';end if;
   delete from public.ly_n5_listing where org_id=o1 and title like 'Page fixture %';
   delete from public.ly_property_unit where org_id=o1 and label like 'Page fixture %';
