@@ -55,8 +55,8 @@ jobs:
           version: 2.75.0
       - name: Installer ClamAV pour les pièces synthétiques B1
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clamav-daemon openssl
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -y --no-install-recommends install clamav-daemon openssl
       - name: Build Web/PWA candidat et navigateur
         shell: bash
         run: |
