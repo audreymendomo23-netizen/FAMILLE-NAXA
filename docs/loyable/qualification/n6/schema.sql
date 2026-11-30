@@ -1271,6 +1271,8 @@ grant execute on function public.ly_n6_ai_context(uuid,uuid,uuid,jsonb) to servi
 create table public.ly_n6_market_ai_quota(
  day date not null, ip_key text not null check(ip_key~'^[a-f0-9]{64}$'),
  nonces uuid[] not null check(cardinality(nonces) between 1 and 20),
+ provider_nonces uuid[] not null default '{}' check(cardinality(provider_nonces)<=20 and provider_nonces <@ nonces),
+ last_message_at timestamptz not null default clock_timestamp(),
  primary key(day,ip_key)
 );
 alter table public.ly_n6_market_ai_quota enable row level security;
@@ -1279,15 +1281,21 @@ revoke all on public.ly_n6_market_ai_quota from public,anon,authenticated;
 grant select,insert,update,delete on public.ly_n6_market_ai_quota to service_role;
 create function public.ly_n6_market_ai_take(p_key text,p_nonce uuid)
 returns integer language plpgsql volatile security invoker set search_path=pg_catalog,public as $f$
-declare d date:=(clock_timestamp() at time zone 'Africa/Douala')::date; n integer;
+declare t timestamptz:=clock_timestamp(); d date:=(t at time zone 'Africa/Douala')::date; n integer; prior public.ly_n6_market_ai_quota%rowtype;
 begin
  if p_key is null or p_key!~'^[a-f0-9]{64}$' or p_nonce is null then return -1;end if;
  delete from public.ly_n6_market_ai_quota where day<d-1;
- insert into public.ly_n6_market_ai_quota(day,ip_key,nonces) values(d,p_key,array[p_nonce])
- on conflict(day,ip_key) do update set nonces=ly_n6_market_ai_quota.nonces||p_nonce
- where cardinality(ly_n6_market_ai_quota.nonces)<20 and not(p_nonce=any(ly_n6_market_ai_quota.nonces))
+ -- Serialize a given day's IP quota, including the first concurrent insert.
+ perform pg_advisory_xact_lock(hashtextextended('loyable-market-ai:'||d::text||':'||p_key,0));
+ select * into prior from public.ly_n6_market_ai_quota where day=d and ip_key=p_key;
+ if found then
+  if cardinality(prior.nonces)>=20 or p_nonce=any(prior.nonces) then return -1;end if;
+  if prior.last_message_at>t-interval '2 seconds' then return -2;end if;
+ end if;
+ insert into public.ly_n6_market_ai_quota(day,ip_key,nonces,last_message_at) values(d,p_key,array[p_nonce],t)
+ on conflict(day,ip_key) do update set nonces=ly_n6_market_ai_quota.nonces||p_nonce,last_message_at=t
  returning cardinality(nonces) into n;
- return case when n is null then -1 else 20-n end;
+ return 20-n;
 end $f$;
 revoke all on function public.ly_n6_market_ai_take(text,uuid) from public,anon,authenticated;
 grant execute on function public.ly_n6_market_ai_take(text,uuid) to service_role;
@@ -1297,7 +1305,8 @@ create function public.ly_n6_market_ai_provider_reserve(p_key text,p_nonce uuid)
 returns boolean language plpgsql volatile security invoker set search_path=pg_catalog,public as $f$
 declare t timestamptz:=clock_timestamp(); d date:=(t at time zone 'UTC')::date; accepted boolean;
 begin
- if not exists(select 1 from public.ly_n6_market_ai_quota where day=(t at time zone 'Africa/Douala')::date and ip_key=p_key and p_nonce=any(nonces)) then return false;end if;
+ update public.ly_n6_market_ai_quota set provider_nonces=provider_nonces||p_nonce where day=(t at time zone 'Africa/Douala')::date and ip_key=p_key and p_nonce=any(nonces) and not(p_nonce=any(provider_nonces));
+ if not found then return false;end if;
  insert into public.ly_n6_ai_budget(id,day_utc,attempts,last_attempt) values(true,d,1,t)
  on conflict(id) do update set day_utc=d,attempts=case when ly_n6_ai_budget.day_utc=d then ly_n6_ai_budget.attempts+1 else 1 end,last_attempt=t
  where ly_n6_ai_budget.last_attempt<=t-interval '60 seconds' and (ly_n6_ai_budget.day_utc<d or (ly_n6_ai_budget.day_utc=d and ly_n6_ai_budget.attempts<20))
