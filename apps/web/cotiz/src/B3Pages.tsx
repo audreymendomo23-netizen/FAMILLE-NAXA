@@ -1,10 +1,14 @@
-import React,{useState} from 'react';
+import React,{useState,useEffect,useRef} from 'react';
 type Option={value:string;fr:string;en:string};
 type Field={id:string;fr:string;en:string;kind:string;options:Option[]};
 type Action={id:string;fr:string;en:string;fields:Field[]};
 type Page={id:string;fr:string;en:string;infoFr:string;infoEn:string;actions:Action[]};
 type Group={id:string;dossier?:{name?:string}};
 type Preview={title:string;fields:{label:string;value:string}[]};
+import {downloadPdf} from './pdf-export.mjs';
+type Call=(a:string,b:Record<string,unknown>,requestId?:string)=>Promise<any>;
+type Row={id:string;label:string;state?:string;round?:number;version?:number;mode?:string;election_id?:string;kind?:string;allow_blank?:boolean;allow_abstain?:boolean};
+type Snapshot=Record<string,Row[]>;
 const pages:Page[]=[
   {
     "id": "meetings",
@@ -82,6 +86,13 @@ const pages:Page[]=[
             "en": "Adopted rules version",
             "kind": "text",
             "options": []
+          },
+          {
+            "id": "cycle_id",
+            "fr": "Cycle associé (facultatif)",
+            "en": "Linked cycle (optional)",
+            "kind": "cycle_optional",
+            "options": []
           }
         ]
       },
@@ -99,9 +110,9 @@ const pages:Page[]=[
           },
           {
             "id": "recipients",
-            "fr": "Destinataires habilités",
-            "en": "Eligible recipients",
-            "kind": "area",
+            "fr": "Identifiants des destinataires séparés par virgules",
+            "en": "Recipient IDs separated by commas",
+            "kind": "ids",
             "options": []
           },
           {
@@ -129,16 +140,16 @@ const pages:Page[]=[
         "fields": [
           {
             "id": "event_id",
-            "fr": "Événement",
-            "en": "Event",
-            "kind": "text",
+            "fr": "Réunion",
+            "en": "Meeting",
+            "kind": "meeting",
             "options": []
           },
           {
             "id": "member_id",
-            "fr": "Membre concerné",
-            "en": "Member concerned",
-            "kind": "text",
+            "fr": "Membre",
+            "en": "Member",
+            "kind": "member",
             "options": []
           },
           {
@@ -214,6 +225,20 @@ const pages:Page[]=[
             "options": []
           }
         ]
+      },
+      {
+        "id": "attendance_facts",
+        "fr": "Attester la présence après publication du PV",
+        "en": "Attest attendance after published minutes",
+        "fields": [
+          {
+            "id": "meeting_id",
+            "fr": "Réunion",
+            "en": "Meeting",
+            "kind": "meeting",
+            "options": []
+          }
+        ]
       }
     ]
   },
@@ -226,20 +251,20 @@ const pages:Page[]=[
     "actions": [
       {
         "id": "election",
-        "fr": "Configurer le scrutin",
-        "en": "Configure ballot",
+        "fr": "Enregistrer les règles du scrutin",
+        "en": "Save election rules",
         "fields": [
           {
             "id": "event_id",
-            "fr": "Événement",
-            "en": "Event",
-            "kind": "text",
+            "fr": "Réunion",
+            "en": "Meeting",
+            "kind": "meeting",
             "options": []
           },
           {
             "id": "title",
-            "fr": "Objet de la décision",
-            "en": "Decision subject",
+            "fr": "Objet",
+            "en": "Subject",
             "kind": "text",
             "options": []
           },
@@ -252,9 +277,9 @@ const pages:Page[]=[
           },
           {
             "id": "rule_version",
-            "fr": "Version du règlement adopté",
-            "en": "Adopted rules version",
-            "kind": "text",
+            "fr": "Version du règlement",
+            "en": "Rules version",
+            "kind": "integer",
             "options": []
           },
           {
@@ -265,33 +290,22 @@ const pages:Page[]=[
             "options": [
               {
                 "value": "named",
-                "fr": "Public / nominatif",
+                "fr": "Nominatif",
                 "en": "Named"
               },
               {
                 "value": "secret",
-                "fr": "Secret",
-                "en": "Secret"
+                "fr": "Secret (non activable)",
+                "en": "Secret (not enabled)"
               }
             ]
           },
           {
             "id": "rounds",
-            "fr": "Nombre de tours",
+            "fr": "Tours",
             "en": "Rounds",
-            "kind": "select",
-            "options": [
-              {
-                "value": "1",
-                "fr": "Un tour",
-                "en": "One round"
-              },
-              {
-                "value": "2",
-                "fr": "Deux tours",
-                "en": "Two rounds"
-              }
-            ]
+            "kind": "integer",
+            "options": []
           },
           {
             "id": "weighting",
@@ -306,30 +320,73 @@ const pages:Page[]=[
               },
               {
                 "value": "shares",
-                "fr": "Nombre de parts admissibles",
+                "fr": "Parts admissibles",
                 "en": "Eligible shares"
               }
             ]
           },
           {
+            "id": "cycle_id",
+            "fr": "Cycle si pondération par parts",
+            "en": "Cycle if share-weighted",
+            "kind": "cycle_optional",
+            "options": []
+          },
+          {
             "id": "electorate",
-            "fr": "Électorat et représentation",
-            "en": "Electorate and representation",
-            "kind": "area",
+            "fr": "Identifiants des électeurs habilités",
+            "en": "Eligible voter IDs",
+            "kind": "ids",
             "options": []
           },
           {
-            "id": "quorum",
-            "fr": "Quorum et base",
-            "en": "Quorum and basis",
-            "kind": "text",
+            "id": "quorum_basis",
+            "fr": "Base du quorum",
+            "en": "Quorum basis",
+            "kind": "select",
+            "options": [
+              {
+                "value": "persons",
+                "fr": "Personnes",
+                "en": "Persons"
+              },
+              {
+                "value": "weight",
+                "fr": "Poids",
+                "en": "Weight"
+              }
+            ]
+          },
+          {
+            "id": "quorum_percent",
+            "fr": "Quorum (%)",
+            "en": "Quorum (%)",
+            "kind": "number",
             "options": []
           },
           {
-            "id": "majority",
-            "fr": "Majorité et base",
-            "en": "Majority and basis",
-            "kind": "text",
+            "id": "majority_basis",
+            "fr": "Base de majorité",
+            "en": "Majority basis",
+            "kind": "select",
+            "options": [
+              {
+                "value": "persons",
+                "fr": "Personnes",
+                "en": "Persons"
+              },
+              {
+                "value": "weight",
+                "fr": "Poids",
+                "en": "Weight"
+              }
+            ]
+          },
+          {
+            "id": "majority_percent",
+            "fr": "Majorité (%)",
+            "en": "Majority (%)",
+            "kind": "number",
             "options": []
           },
           {
@@ -347,31 +404,184 @@ const pages:Page[]=[
             "options": []
           },
           {
+            "id": "qualifies",
+            "fr": "Nombre qualifiés au second tour (si applicable)",
+            "en": "Runoff qualifiers if applicable",
+            "kind": "integer_optional",
+            "options": []
+          },
+          {
+            "id": "allow_blank",
+            "fr": "Vote blanc autorisé",
+            "en": "Allow blank",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          },
+          {
+            "id": "allow_abstain",
+            "fr": "Abstention autorisée",
+            "en": "Allow abstention",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          },
+          {
+            "id": "count_blank",
+            "fr": "Blanc compté dans la majorité",
+            "en": "Count blank in majority",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          },
+          {
+            "id": "count_abstain",
+            "fr": "Abstention comptée dans la majorité",
+            "en": "Count abstention in majority",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          },
+          {
+            "id": "first_round_conclusive",
+            "fr": "Premier tour peut conclure",
+            "en": "First round may conclude",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          },
+          {
             "id": "runoff",
-            "fr": "Conditions de second tour et nombre de qualifiés",
-            "en": "Runoff and qualifying count",
+            "fr": "Règle du second tour",
+            "en": "Runoff rules",
             "kind": "area",
             "options": []
           },
           {
             "id": "ties",
-            "fr": "Égalités, désistements, blancs et abstentions",
-            "en": "Ties, withdrawals, blanks and abstentions",
+            "fr": "Égalités et désistements",
+            "en": "Ties and withdrawals",
             "kind": "area",
             "options": []
           },
           {
             "id": "conflicts",
-            "fr": "Incompatibilités et conflits d'intérêts",
-            "en": "Incompatibilities and conflicts",
+            "fr": "Incompatibilités",
+            "en": "Conflicts",
             "kind": "area",
             "options": []
           },
           {
             "id": "appeal_rules",
-            "fr": "Procédure de contestation",
-            "en": "Appeal procedure",
+            "fr": "Recours",
+            "en": "Appeal rules",
             "kind": "area",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "election_open",
+        "fr": "Ouvrir le scrutin gelé",
+        "en": "Open frozen ballot",
+        "fields": [
+          {
+            "id": "election_id",
+            "fr": "Scrutin",
+            "en": "Election",
+            "kind": "election",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "election_close",
+        "fr": "Clôturer et dépouiller",
+        "en": "Close and count",
+        "fields": [
+          {
+            "id": "election_id",
+            "fr": "Scrutin",
+            "en": "Election",
+            "kind": "election",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "election_round2",
+        "fr": "Ouvrir le second tour",
+        "en": "Open runoff",
+        "fields": [
+          {
+            "id": "election_id",
+            "fr": "Scrutin",
+            "en": "Election",
+            "kind": "election",
+            "options": []
+          },
+          {
+            "id": "opens_at",
+            "fr": "Ouverture",
+            "en": "Opening",
+            "kind": "datetime-local",
+            "options": []
+          },
+          {
+            "id": "closes_at",
+            "fr": "Clôture",
+            "en": "Closing",
+            "kind": "datetime-local",
             "options": []
           }
         ]
@@ -421,29 +631,50 @@ const pages:Page[]=[
         ]
       },
       {
-        "id": "eligibility",
-        "fr": "Préparer une revue d'éligibilité",
-        "en": "Prepare eligibility review",
+        "id": "candidate_add",
+        "fr": "Inscrire une candidature au scrutin",
+        "en": "Add candidate to ballot",
         "fields": [
           {
-            "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
+            "id": "election_id",
+            "fr": "Scrutin",
+            "en": "Election",
+            "kind": "election",
+            "options": []
+          },
+          {
+            "id": "member_id",
+            "fr": "Membre candidat (vide pour résolution)",
+            "en": "Candidate (blank for resolution)",
+            "kind": "member_optional",
+            "options": []
+          },
+          {
+            "id": "label",
+            "fr": "Nom ou option de résolution",
+            "en": "Name or resolution choice",
             "kind": "text",
             "options": []
-          },
+          }
+        ]
+      },
+      {
+        "id": "candidate_qualify",
+        "fr": "Valider une candidature",
+        "en": "Qualify candidate",
+        "fields": [
           {
-            "id": "decision",
-            "fr": "Décision motivée",
-            "en": "Reasoned decision",
-            "kind": "area",
+            "id": "election_id",
+            "fr": "Scrutin",
+            "en": "Election",
+            "kind": "election",
             "options": []
           },
           {
-            "id": "evidence",
-            "fr": "Références de preuves privées",
-            "en": "Private evidence references",
-            "kind": "area",
+            "id": "candidate_id",
+            "fr": "Candidature",
+            "en": "Candidate",
+            "kind": "candidate",
             "options": []
           }
         ]
@@ -477,7 +708,54 @@ const pages:Page[]=[
     "en": "Ballot",
     "infoFr": "Un seul bulletin définitif par membre, poste et tour ; aucun vote officiel hors connexion. Aucun choix secret enregistré dans cet aperçu.",
     "infoEn": "One final ballot per member, office and round; no official offline voting. No secret choice stored in this preview.",
-    "actions": []
+    "actions": [
+      {
+        "id": "ballot",
+        "fr": "Déposer un bulletin nominatif définitif",
+        "en": "Cast final named ballot",
+        "fields": [
+          {
+            "id": "election_id",
+            "fr": "Scrutin",
+            "en": "Election",
+            "kind": "election",
+            "options": []
+          },
+          {
+            "id": "round",
+            "fr": "Tour",
+            "en": "Round",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "choice",
+            "fr": "Choix autorisé",
+            "en": "Allowed choice",
+            "kind": "choice",
+            "options": []
+          },
+          {
+            "id": "confirmed",
+            "fr": "Je confirme mon bulletin définitif",
+            "en": "I confirm my final ballot",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "results",
@@ -488,46 +766,21 @@ const pages:Page[]=[
     "actions": [
       {
         "id": "result_observation",
-        "fr": "Préparer une observation sur le dépouillement",
-        "en": "Prepare counting observation",
+        "fr": "Consigner une observation",
+        "en": "Record observation",
         "fields": [
           {
-            "id": "event_id",
-            "fr": "Événement",
-            "en": "Event",
-            "kind": "text",
-            "options": []
-          },
-          {
-            "id": "post",
-            "fr": "Poste ou résolution",
-            "en": "Office or resolution",
-            "kind": "text",
+            "id": "election_id",
+            "fr": "Scrutin",
+            "en": "Election",
+            "kind": "election",
             "options": []
           },
           {
             "id": "round",
             "fr": "Tour",
             "en": "Round",
-            "kind": "select",
-            "options": [
-              {
-                "value": "1",
-                "fr": "Premier tour",
-                "en": "First round"
-              },
-              {
-                "value": "2",
-                "fr": "Second tour",
-                "en": "Second round"
-              }
-            ]
-          },
-          {
-            "id": "evidence",
-            "fr": "Références de preuves privées",
-            "en": "Private evidence references",
-            "kind": "area",
+            "kind": "integer",
             "options": []
           },
           {
@@ -541,34 +794,27 @@ const pages:Page[]=[
       },
       {
         "id": "runoff_observation",
-        "fr": "Préparer le constat du second tour",
-        "en": "Prepare runoff record",
+        "fr": "Consigner une observation de second tour",
+        "en": "Record runoff observation",
         "fields": [
           {
-            "id": "event_id",
-            "fr": "Événement",
-            "en": "Event",
-            "kind": "text",
+            "id": "election_id",
+            "fr": "Scrutin",
+            "en": "Election",
+            "kind": "election",
             "options": []
           },
           {
-            "id": "post",
-            "fr": "Poste ou résolution",
-            "en": "Office or resolution",
-            "kind": "text",
+            "id": "round",
+            "fr": "Tour",
+            "en": "Round",
+            "kind": "integer",
             "options": []
           },
           {
-            "id": "rule_version",
-            "fr": "Version du règlement adopté",
-            "en": "Adopted rules version",
-            "kind": "text",
-            "options": []
-          },
-          {
-            "id": "evidence",
-            "fr": "Références de preuves privées",
-            "en": "Private evidence references",
+            "id": "reason",
+            "fr": "Motif",
+            "en": "Reason",
             "kind": "area",
             "options": []
           }
@@ -584,43 +830,127 @@ const pages:Page[]=[
     "infoEn": "Appeals under the rules; results and evidence remain versioned.",
     "actions": [
       {
-        "id": "appeal",
-        "fr": "Préparer un recours",
-        "en": "Prepare appeal",
+        "id": "election_appeal",
+        "fr": "Former un recours électoral",
+        "en": "Lodge election appeal",
         "fields": [
           {
-            "id": "event_id",
-            "fr": "Événement",
-            "en": "Event",
-            "kind": "text",
-            "options": []
-          },
-          {
-            "id": "post",
-            "fr": "Poste ou résolution",
-            "en": "Office or resolution",
-            "kind": "text",
+            "id": "election_id",
+            "fr": "Scrutin",
+            "en": "Election",
+            "kind": "election",
             "options": []
           },
           {
             "id": "round",
             "fr": "Tour",
             "en": "Round",
-            "kind": "select",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "statement",
+            "fr": "Observations",
+            "en": "Statement",
+            "kind": "area",
+            "options": []
+          },
+          {
+            "id": "evidence",
+            "fr": "Identifiants de preuves (séparés par virgules)",
+            "en": "Evidence IDs (comma separated)",
+            "kind": "ids_optional",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_read",
+        "fr": "Consulter les réponses et décisions",
+        "en": "Read responses and decisions",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_assign",
+        "fr": "Affecter le dossier et notifier les parties",
+        "en": "Assign case and notify parties",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "respondents",
+            "fr": "Identifiants des autres parties",
+            "en": "Other party IDs",
+            "kind": "ids_optional",
+            "options": []
+          },
+          {
+            "id": "no_conflict",
+            "fr": "Absence de conflit",
+            "en": "No conflict",
+            "kind": "boolean",
             "options": [
               {
-                "value": "1",
-                "fr": "Premier tour",
-                "en": "First round"
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
               },
               {
-                "value": "2",
-                "fr": "Second tour",
-                "en": "Second round"
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
               }
             ]
           },
           {
+            "id": "reason",
+            "fr": "Motif",
+            "en": "Reason",
+            "kind": "area",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_response",
+        "fr": "Déposer ma réponse contradictoire",
+        "en": "Submit my response",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
             "id": "statement",
             "fr": "Observations",
             "en": "Statement",
@@ -629,23 +959,30 @@ const pages:Page[]=[
           },
           {
             "id": "evidence",
-            "fr": "Références de preuves privées",
-            "en": "Private evidence references",
-            "kind": "area",
+            "fr": "Identifiants de preuves (séparés par virgules)",
+            "en": "Evidence IDs (comma separated)",
+            "kind": "ids_optional",
             "options": []
           }
         ]
       },
       {
-        "id": "appeal_response",
-        "fr": "Préparer une réponse",
-        "en": "Prepare response",
+        "id": "case_mediation",
+        "fr": "Consigner la médiation",
+        "en": "Record mediation",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           },
           {
@@ -654,26 +991,26 @@ const pages:Page[]=[
             "en": "Statement",
             "kind": "area",
             "options": []
-          },
-          {
-            "id": "evidence",
-            "fr": "Références de preuves privées",
-            "en": "Private evidence references",
-            "kind": "area",
-            "options": []
           }
         ]
       },
       {
-        "id": "appeal_review",
-        "fr": "Préparer une décision de recours",
-        "en": "Prepare appeal decision",
+        "id": "case_decision",
+        "fr": "Décider du recours",
+        "en": "Decide appeal",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           },
           {
@@ -681,6 +1018,200 @@ const pages:Page[]=[
             "fr": "Décision motivée",
             "en": "Reasoned decision",
             "kind": "area",
+            "options": []
+          },
+          {
+            "id": "outcome",
+            "fr": "Issue",
+            "en": "Outcome",
+            "kind": "select",
+            "options": [
+              {
+                "value": "upheld",
+                "fr": "Retenu",
+                "en": "Upheld"
+              },
+              {
+                "value": "dismissed",
+                "fr": "Rejeté",
+                "en": "Dismissed"
+              },
+              {
+                "value": "amended",
+                "fr": "Modifié",
+                "en": "Amended"
+              }
+            ]
+          },
+          {
+            "id": "rule_version",
+            "fr": "Version du règlement",
+            "en": "Rules version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "appeal_until",
+            "fr": "Date limite de recours",
+            "en": "Appeal deadline",
+            "kind": "datetime-local",
+            "options": []
+          },
+          {
+            "id": "no_conflict",
+            "fr": "Absence de conflit d'intérêts",
+            "en": "No conflict of interest",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "case_appeal",
+        "fr": "Former un recours",
+        "en": "Lodge appeal",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "reason",
+            "fr": "Motif",
+            "en": "Reason",
+            "kind": "area",
+            "options": []
+          },
+          {
+            "id": "evidence",
+            "fr": "Identifiants de preuves (séparés par virgules)",
+            "en": "Evidence IDs (comma separated)",
+            "kind": "ids_optional",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_appeal_decision",
+        "fr": "Statuer en appel",
+        "en": "Decide appeal review",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "decision",
+            "fr": "Décision motivée",
+            "en": "Reasoned decision",
+            "kind": "area",
+            "options": []
+          },
+          {
+            "id": "outcome",
+            "fr": "Issue",
+            "en": "Outcome",
+            "kind": "select",
+            "options": [
+              {
+                "value": "upheld",
+                "fr": "Retenu",
+                "en": "Upheld"
+              },
+              {
+                "value": "dismissed",
+                "fr": "Rejeté",
+                "en": "Dismissed"
+              },
+              {
+                "value": "amended",
+                "fr": "Modifié",
+                "en": "Amended"
+              }
+            ]
+          },
+          {
+            "id": "rule_version",
+            "fr": "Version du règlement",
+            "en": "Rules version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "appeal_until",
+            "fr": "Date limite de recours",
+            "en": "Appeal deadline",
+            "kind": "datetime-local",
+            "options": []
+          },
+          {
+            "id": "no_conflict",
+            "fr": "Absence de conflit d'intérêts",
+            "en": "No conflict of interest",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "case_finalize",
+        "fr": "Clôturer après délai de recours",
+        "en": "Finalize after appeal deadline",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           }
         ]
@@ -695,63 +1226,105 @@ const pages:Page[]=[
     "infoEn": "Renewal, revocation, delegation and explicit acceptance of responsibilities.",
     "actions": [
       {
-        "id": "mandate",
-        "fr": "Préparer une nomination ou un renouvellement",
-        "en": "Prepare appointment or renewal",
+        "id": "mandate_propose",
+        "fr": "Proposer un changement de mandat",
+        "en": "Propose mandate change",
         "fields": [
           {
-            "id": "event_id",
-            "fr": "Événement",
-            "en": "Event",
-            "kind": "text",
+            "id": "election_id",
+            "fr": "Scrutin",
+            "en": "Election",
+            "kind": "election",
             "options": []
           },
           {
-            "id": "post",
-            "fr": "Poste ou résolution",
-            "en": "Office or resolution",
-            "kind": "text",
-            "options": []
-          },
-          {
-            "id": "member_id",
-            "fr": "Membre concerné",
+            "id": "target_member",
+            "fr": "Titulaire concerné",
             "en": "Member concerned",
+            "kind": "member",
+            "options": []
+          },
+          {
+            "id": "old_mandate",
+            "fr": "Ancien mandat si nécessaire",
+            "en": "Old mandate if applicable",
+            "kind": "mandate_optional",
+            "options": []
+          },
+          {
+            "id": "role",
+            "fr": "Poste (code du règlement)",
+            "en": "Office (rules code)",
             "kind": "text",
             "options": []
+          },
+          {
+            "id": "kind",
+            "fr": "Type",
+            "en": "Type",
+            "kind": "select",
+            "options": [
+              {
+                "value": "appoint",
+                "fr": "Nomination",
+                "en": "Appointment"
+              },
+              {
+                "value": "renew",
+                "fr": "Renouvellement",
+                "en": "Renewal"
+              },
+              {
+                "value": "revoke",
+                "fr": "Révocation",
+                "en": "Revocation"
+              },
+              {
+                "value": "delegate",
+                "fr": "Délégation",
+                "en": "Delegation"
+              }
+            ]
           },
           {
             "id": "effective_at",
             "fr": "Date d'effet",
             "en": "Effective date",
-            "kind": "date",
+            "kind": "datetime-local",
             "options": []
           },
           {
-            "id": "rule_version",
-            "fr": "Version du règlement adopté",
-            "en": "Adopted rules version",
-            "kind": "text",
+            "id": "expires_at",
+            "fr": "Expiration facultative",
+            "en": "Optional expiration",
+            "kind": "datetime_optional",
+            "options": []
+          },
+          {
+            "id": "reason",
+            "fr": "Motif",
+            "en": "Reason",
+            "kind": "area",
             "options": []
           }
         ]
       },
       {
-        "id": "acceptance",
-        "fr": "Préparer la réponse au mandat",
-        "en": "Prepare mandate response",
+        "id": "mandate_acceptance",
+        "fr": "Répondre au mandat",
+        "en": "Respond to mandate",
         "fields": [
           {
-            "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "id": "id",
+            "fr": "Proposition",
+            "en": "Proposal",
+            "kind": "mandate_change",
             "options": []
           },
           {
             "id": "answer",
             "fr": "Réponse",
-            "en": "Response",
+            "en": "Answer",
             "kind": "select",
             "options": [
               {
@@ -765,58 +1338,51 @@ const pages:Page[]=[
                 "en": "Decline"
               }
             ]
-          },
-          {
-            "id": "reason",
-            "fr": "Motif",
-            "en": "Reason",
-            "kind": "area",
-            "options": []
           }
         ]
       },
       {
-        "id": "delegation",
-        "fr": "Préparer une délégation ou révocation",
-        "en": "Prepare delegation or revocation",
+        "id": "mandate_approve",
+        "fr": "Valider le mandat",
+        "en": "Approve mandate",
         "fields": [
           {
-            "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "id": "id",
+            "fr": "Proposition",
+            "en": "Proposal",
+            "kind": "mandate_change",
             "options": []
           },
           {
-            "id": "kind",
-            "fr": "Type",
-            "en": "Type",
-            "kind": "select",
+            "id": "conflicts_checked",
+            "fr": "Incompatibilités contrôlées",
+            "en": "Conflicts checked",
+            "kind": "boolean",
             "options": [
               {
-                "value": "delegate",
-                "fr": "Délégation",
-                "en": "Delegation"
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
               },
               {
-                "value": "revoke",
-                "fr": "Révocation",
-                "en": "Revocation"
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "mandate_apply",
+        "fr": "Appliquer à date d'effet",
+        "en": "Apply on effective date",
+        "fields": [
           {
-            "id": "scope",
-            "fr": "Droits concernés et durée",
-            "en": "Rights and duration",
-            "kind": "area",
-            "options": []
-          },
-          {
-            "id": "reason",
-            "fr": "Motif",
-            "en": "Reason",
-            "kind": "area",
+            "id": "id",
+            "fr": "Proposition",
+            "en": "Proposal",
+            "kind": "mandate_change",
             "options": []
           }
         ]
@@ -894,28 +1460,155 @@ const pages:Page[]=[
         ]
       },
       {
-        "id": "handover_review",
-        "fr": "Préparer la validation contradictoire",
-        "en": "Prepare joint review",
+        "id": "handover_propose",
+        "fr": "Préparer la bascule des postes",
+        "en": "Prepare office transfers",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "effective_at",
+            "fr": "Date d'effet",
+            "en": "Effective date",
+            "kind": "datetime-local",
+            "options": []
+          },
+          {
+            "id": "rule_version",
+            "fr": "Version du règlement",
+            "en": "Rules version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "items",
+            "fr": "Postes à basculer : ancien mandat, nouveau membre, scrutin (une ligne par poste)",
+            "en": "Transfers: old mandate, new member, election (one line per office)",
+            "kind": "handover_items",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "handover_consent",
+        "fr": "Accepter la passation",
+        "en": "Accept handover",
+        "fields": [
+          {
+            "id": "plan_id",
+            "fr": "Plan de passation",
+            "en": "Handover plan",
+            "kind": "plan",
+            "options": []
+          },
+          {
+            "id": "old_mandate",
+            "fr": "Mandat concerné",
+            "en": "Mandate",
+            "kind": "mandate",
+            "options": []
+          },
+          {
+            "id": "accept",
+            "fr": "J'accepte",
+            "en": "I accept",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "handover_approve",
+        "fr": "Valider inventaire et passation",
+        "en": "Approve inventory and handover",
+        "fields": [
+          {
+            "id": "plan_id",
+            "fr": "Plan de passation",
+            "en": "Handover plan",
+            "kind": "plan",
+            "options": []
+          },
+          {
+            "id": "conflicts_checked",
+            "fr": "Incompatibilités contrôlées",
+            "en": "Conflicts checked",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          },
+          {
+            "id": "cash_inventory",
+            "fr": "Inventaire : caisse, montant constaté, observation (une ligne par caisse)",
+            "en": "Inventory: cashbox, observed amount, note (one line per cashbox)",
+            "kind": "cash_items",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "handover_apply",
+        "fr": "Exécuter la bascule validée",
+        "en": "Apply approved handover",
+        "fields": [
+          {
+            "id": "plan_id",
+            "fr": "Plan de passation",
+            "en": "Handover plan",
+            "kind": "plan",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "handover_minutes",
+        "fr": "Publier le PV de passation",
+        "en": "Publish handover minutes",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           },
           {
             "id": "decision",
             "fr": "Décision motivée",
             "en": "Reasoned decision",
-            "kind": "area",
-            "options": []
-          },
-          {
-            "id": "evidence",
-            "fr": "Références de preuves privées",
-            "en": "Private evidence references",
             "kind": "area",
             "options": []
           }
@@ -1015,15 +1708,22 @@ const pages:Page[]=[
         ]
       },
       {
-        "id": "review",
-        "fr": "Préparer une revue du PV",
-        "en": "Prepare minutes review",
+        "id": "minutes_publish",
+        "fr": "Valider et publier le PV",
+        "en": "Approve and publish minutes",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           },
           {
@@ -1031,6 +1731,20 @@ const pages:Page[]=[
             "fr": "Décision motivée",
             "en": "Reasoned decision",
             "kind": "area",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "document_read",
+        "fr": "Consulter et télécharger le PV",
+        "en": "Read and download minutes",
+        "fields": [
+          {
+            "id": "id",
+            "fr": "Document",
+            "en": "Document",
+            "kind": "document",
             "options": []
           }
         ]
@@ -1080,15 +1794,89 @@ const pages:Page[]=[
         ]
       },
       {
-        "id": "discipline_response",
-        "fr": "Préparer une réponse contradictoire",
-        "en": "Prepare party response",
+        "id": "case_read",
+        "fr": "Consulter les réponses et décisions",
+        "en": "Read responses and decisions",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_assign",
+        "fr": "Affecter le dossier et notifier les parties",
+        "en": "Assign case and notify parties",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "respondents",
+            "fr": "Identifiants des autres parties",
+            "en": "Other party IDs",
+            "kind": "ids_optional",
+            "options": []
+          },
+          {
+            "id": "no_conflict",
+            "fr": "Absence de conflit",
+            "en": "No conflict",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          },
+          {
+            "id": "reason",
+            "fr": "Motif",
+            "en": "Reason",
+            "kind": "area",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_response",
+        "fr": "Déposer ma réponse contradictoire",
+        "en": "Submit my response",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           },
           {
@@ -1100,23 +1888,58 @@ const pages:Page[]=[
           },
           {
             "id": "evidence",
-            "fr": "Références de preuves privées",
-            "en": "Private evidence references",
+            "fr": "Identifiants de preuves (séparés par virgules)",
+            "en": "Evidence IDs (comma separated)",
+            "kind": "ids_optional",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_mediation",
+        "fr": "Consigner la médiation",
+        "en": "Record mediation",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "statement",
+            "fr": "Observations",
+            "en": "Statement",
             "kind": "area",
             "options": []
           }
         ]
       },
       {
-        "id": "discipline_decision",
-        "fr": "Préparer une décision",
-        "en": "Prepare decision",
+        "id": "case_decision",
+        "fr": "Statuer sur le dossier disciplinaire",
+        "en": "Decide disciplinary case",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           },
           {
@@ -1127,24 +1950,79 @@ const pages:Page[]=[
             "options": []
           },
           {
-            "id": "evidence",
-            "fr": "Références de preuves privées",
-            "en": "Private evidence references",
-            "kind": "area",
+            "id": "outcome",
+            "fr": "Issue",
+            "en": "Outcome",
+            "kind": "select",
+            "options": [
+              {
+                "value": "upheld",
+                "fr": "Retenu",
+                "en": "Upheld"
+              },
+              {
+                "value": "dismissed",
+                "fr": "Rejeté",
+                "en": "Dismissed"
+              },
+              {
+                "value": "amended",
+                "fr": "Modifié",
+                "en": "Amended"
+              }
+            ]
+          },
+          {
+            "id": "rule_version",
+            "fr": "Version du règlement",
+            "en": "Rules version",
+            "kind": "integer",
             "options": []
+          },
+          {
+            "id": "appeal_until",
+            "fr": "Date limite de recours",
+            "en": "Appeal deadline",
+            "kind": "datetime-local",
+            "options": []
+          },
+          {
+            "id": "no_conflict",
+            "fr": "Absence de conflit d'intérêts",
+            "en": "No conflict of interest",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
           }
         ]
       },
       {
-        "id": "discipline_appeal",
-        "fr": "Préparer une contestation",
-        "en": "Prepare appeal",
+        "id": "case_appeal",
+        "fr": "Former un recours",
+        "en": "Lodge appeal",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           },
           {
@@ -1152,6 +2030,117 @@ const pages:Page[]=[
             "fr": "Motif",
             "en": "Reason",
             "kind": "area",
+            "options": []
+          },
+          {
+            "id": "evidence",
+            "fr": "Identifiants de preuves (séparés par virgules)",
+            "en": "Evidence IDs (comma separated)",
+            "kind": "ids_optional",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_appeal_decision",
+        "fr": "Statuer en appel",
+        "en": "Decide appeal",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "decision",
+            "fr": "Décision motivée",
+            "en": "Reasoned decision",
+            "kind": "area",
+            "options": []
+          },
+          {
+            "id": "outcome",
+            "fr": "Issue",
+            "en": "Outcome",
+            "kind": "select",
+            "options": [
+              {
+                "value": "upheld",
+                "fr": "Retenu",
+                "en": "Upheld"
+              },
+              {
+                "value": "dismissed",
+                "fr": "Rejeté",
+                "en": "Dismissed"
+              },
+              {
+                "value": "amended",
+                "fr": "Modifié",
+                "en": "Amended"
+              }
+            ]
+          },
+          {
+            "id": "rule_version",
+            "fr": "Version du règlement",
+            "en": "Rules version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "appeal_until",
+            "fr": "Date limite de recours",
+            "en": "Appeal deadline",
+            "kind": "datetime-local",
+            "options": []
+          },
+          {
+            "id": "no_conflict",
+            "fr": "Absence de conflit d'intérêts",
+            "en": "No conflict of interest",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "case_finalize",
+        "fr": "Clôturer après délai de recours",
+        "en": "Finalize after appeal deadline",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           }
         ]
@@ -1165,6 +2154,12 @@ const pages:Page[]=[
     "infoFr": "Indice personnel et indice interne séparés. Historique insuffisant si aucun fait admissible ; formule non inventée ; aucune garantie financière.",
     "infoEn": "Separate personal and internal indexes. Insufficient history if no eligible facts; no invented formula; no financial guarantee.",
     "actions": [
+      {
+        "id": "trust_read",
+        "fr": "Consulter mes deux indices",
+        "en": "View my two indexes",
+        "fields": []
+      },
       {
         "id": "trust_correction",
         "fr": "Préparer une rectification",
@@ -1220,6 +2215,282 @@ const pages:Page[]=[
             "options": []
           }
         ]
+      },
+      {
+        "id": "case_read",
+        "fr": "Consulter les réponses et décisions",
+        "en": "Read responses and decisions",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_assign",
+        "fr": "Affecter le dossier et notifier les parties",
+        "en": "Assign case and notify parties",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "respondents",
+            "fr": "Identifiants des autres parties",
+            "en": "Other party IDs",
+            "kind": "ids_optional",
+            "options": []
+          },
+          {
+            "id": "no_conflict",
+            "fr": "Absence de conflit",
+            "en": "No conflict",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          },
+          {
+            "id": "reason",
+            "fr": "Motif",
+            "en": "Reason",
+            "kind": "area",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_response",
+        "fr": "Déposer ma réponse contradictoire",
+        "en": "Submit my response",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "statement",
+            "fr": "Observations",
+            "en": "Statement",
+            "kind": "area",
+            "options": []
+          },
+          {
+            "id": "evidence",
+            "fr": "Identifiants de preuves (séparés par virgules)",
+            "en": "Evidence IDs (comma separated)",
+            "kind": "ids_optional",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_mediation",
+        "fr": "Consigner la médiation",
+        "en": "Record mediation",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "statement",
+            "fr": "Observations",
+            "en": "Statement",
+            "kind": "area",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_decision",
+        "fr": "Statuer sur la rectification",
+        "en": "Decide correction",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "decision",
+            "fr": "Décision motivée",
+            "en": "Reasoned decision",
+            "kind": "area",
+            "options": []
+          },
+          {
+            "id": "outcome",
+            "fr": "Issue",
+            "en": "Outcome",
+            "kind": "select",
+            "options": [
+              {
+                "value": "upheld",
+                "fr": "Retenu",
+                "en": "Upheld"
+              },
+              {
+                "value": "dismissed",
+                "fr": "Rejeté",
+                "en": "Dismissed"
+              },
+              {
+                "value": "amended",
+                "fr": "Modifié",
+                "en": "Amended"
+              }
+            ]
+          },
+          {
+            "id": "rule_version",
+            "fr": "Version du règlement",
+            "en": "Rules version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "appeal_until",
+            "fr": "Date limite de recours",
+            "en": "Appeal deadline",
+            "kind": "datetime-local",
+            "options": []
+          },
+          {
+            "id": "no_conflict",
+            "fr": "Absence de conflit d'intérêts",
+            "en": "No conflict of interest",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "case_finalize",
+        "fr": "Clôturer après délai de recours",
+        "en": "Finalize after appeal deadline",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "trust_correct",
+        "fr": "Appliquer la rectification approuvée",
+        "en": "Apply approved correction",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "fact_id",
+            "fr": "Fait à rectifier",
+            "en": "Fact ID",
+            "kind": "text",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "commitment_facts",
+        "fr": "Attester les engagements confirmés",
+        "en": "Attest verified commitments",
+        "fields": [
+          {
+            "id": "cycle_id",
+            "fr": "Cycle clôturé",
+            "en": "Closed cycle",
+            "kind": "cycle",
+            "options": []
+          }
+        ]
       }
     ]
   },
@@ -1232,21 +2503,21 @@ const pages:Page[]=[
     "actions": [
       {
         "id": "share",
-        "fr": "Préparer un partage",
-        "en": "Prepare sharing",
+        "fr": "Autoriser le partage",
+        "en": "Authorize sharing",
         "fields": [
           {
             "id": "attributes",
-            "fr": "Attributs expressément consentis",
-            "en": "Explicitly consented attributes",
-            "kind": "area",
+            "fr": "Attributs : history, cycles, turns, score, formula_version, components",
+            "en": "Attributes: history, cycles, turns, score, formula_version, components",
+            "kind": "csv",
             "options": []
           },
           {
             "id": "recipient",
-            "fr": "Destinataire autorisé",
+            "fr": "Destinataire habilité",
             "en": "Authorized recipient",
-            "kind": "text",
+            "kind": "member",
             "options": []
           },
           {
@@ -1255,26 +2526,51 @@ const pages:Page[]=[
             "en": "Expiry",
             "kind": "datetime-local",
             "options": []
+          },
+          {
+            "id": "consent",
+            "fr": "Je consens explicitement",
+            "en": "I explicitly consent",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
           }
         ]
       },
       {
         "id": "revoke",
-        "fr": "Préparer une révocation",
-        "en": "Prepare revocation",
+        "fr": "Révoquer le partage",
+        "en": "Revoke share",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Partage émis",
+            "en": "Issued share",
+            "kind": "share",
             "options": []
-          },
+          }
+        ]
+      },
+      {
+        "id": "trust_resolve",
+        "fr": "Consulter un partage reçu",
+        "en": "View received share",
+        "fields": [
           {
-            "id": "reason",
-            "fr": "Motif",
-            "en": "Reason",
-            "kind": "area",
+            "id": "id",
+            "fr": "Partage reçu",
+            "en": "Received share",
+            "kind": "share_received",
             "options": []
           }
         ]
@@ -1290,62 +2586,55 @@ const pages:Page[]=[
     "actions": [
       {
         "id": "certificate",
-        "fr": "Préparer une demande de certificat",
-        "en": "Prepare certificate request",
+        "fr": "Générer un certificat de faits vérifiés",
+        "en": "Generate verified certificate",
         "fields": [
           {
             "id": "cycle_id",
             "fr": "Cycle clôturé",
             "en": "Closed cycle",
-            "kind": "text",
+            "kind": "cycle",
             "options": []
           },
           {
             "id": "member_id",
-            "fr": "Membre concerné",
-            "en": "Member concerned",
-            "kind": "text",
+            "fr": "Membre",
+            "en": "Member",
+            "kind": "member",
             "options": []
-          },
+          }
+        ]
+      },
+      {
+        "id": "certificate_read",
+        "fr": "Consulter et télécharger",
+        "en": "Read and download",
+        "fields": [
           {
-            "id": "facts",
-            "fr": "Faits vérifiés à attester",
-            "en": "Verified facts to attest",
-            "kind": "area",
-            "options": []
-          },
-          {
-            "id": "rule_version",
-            "fr": "Version du règlement adopté",
-            "en": "Adopted rules version",
-            "kind": "text",
-            "options": []
-          },
-          {
-            "id": "issuer",
-            "fr": "Émetteur habilité",
-            "en": "Authorized issuer",
-            "kind": "text",
+            "id": "id",
+            "fr": "Certificat",
+            "en": "Certificate",
+            "kind": "certificate",
             "options": []
           }
         ]
       },
       {
         "id": "verification",
-        "fr": "Préparer une vérification de certificat",
-        "en": "Prepare certificate verification",
+        "fr": "Vérifier une empreinte",
+        "en": "Verify fingerprint",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Certificat",
+            "en": "Certificate",
+            "kind": "certificate",
             "options": []
           },
           {
             "id": "fingerprint",
-            "fr": "Empreinte ou signature",
-            "en": "Fingerprint or signature",
+            "fr": "Empreinte",
+            "en": "Fingerprint",
             "kind": "text",
             "options": []
           }
@@ -1450,23 +2739,62 @@ const pages:Page[]=[
         ]
       },
       {
-        "id": "triage",
-        "fr": "Préparer un triage",
-        "en": "Prepare triage",
+        "id": "case_read",
+        "fr": "Consulter les réponses et décisions",
+        "en": "Read responses and decisions",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "case_assign",
+        "fr": "Affecter le dossier et notifier les parties",
+        "en": "Assign case and notify parties",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
             "options": []
           },
           {
-            "id": "parties",
-            "fr": "Parties et périmètre",
-            "en": "Parties and scope",
-            "kind": "area",
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
+          },
+          {
+            "id": "respondents",
+            "fr": "Identifiants des autres parties",
+            "en": "Other party IDs",
+            "kind": "ids_optional",
+            "options": []
+          },
+          {
+            "id": "no_conflict",
+            "fr": "Absence de conflit",
+            "en": "No conflict",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
           },
           {
             "id": "reason",
@@ -1479,14 +2807,21 @@ const pages:Page[]=[
       },
       {
         "id": "case_response",
-        "fr": "Préparer une réponse",
-        "en": "Prepare response",
+        "fr": "Déposer ma réponse contradictoire",
+        "en": "Submit my response",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           },
           {
@@ -1498,57 +2833,36 @@ const pages:Page[]=[
           },
           {
             "id": "evidence",
-            "fr": "Références de preuves privées",
-            "en": "Private evidence references",
-            "kind": "area",
+            "fr": "Identifiants de preuves (séparés par virgules)",
+            "en": "Evidence IDs (comma separated)",
+            "kind": "ids_optional",
             "options": []
           }
         ]
       },
       {
-        "id": "mediator",
-        "fr": "Préparer la déclaration du médiateur",
-        "en": "Prepare mediator disclosure",
+        "id": "case_mediation",
+        "fr": "Consigner la médiation",
+        "en": "Record mediation",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
             "options": []
           },
           {
-            "id": "conflicts",
-            "fr": "Conflits d'intérêts et indépendance",
-            "en": "Conflicts and independence",
-            "kind": "area",
-            "options": []
-          }
-        ]
-      },
-      {
-        "id": "mediation_record",
-        "fr": "Préparer le compte rendu de médiation",
-        "en": "Prepare mediation record",
-        "fields": [
-          {
-            "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           },
           {
             "id": "statement",
             "fr": "Observations",
             "en": "Statement",
-            "kind": "area",
-            "options": []
-          },
-          {
-            "id": "evidence",
-            "fr": "Références de preuves privées",
-            "en": "Private evidence references",
             "kind": "area",
             "options": []
           }
@@ -1556,14 +2870,21 @@ const pages:Page[]=[
       },
       {
         "id": "case_decision",
-        "fr": "Préparer une décision motivée",
-        "en": "Prepare reasoned decision",
+        "fr": "Rendre une décision motivée",
+        "en": "Make reasoned decision",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           },
           {
@@ -1572,19 +2893,81 @@ const pages:Page[]=[
             "en": "Reasoned decision",
             "kind": "area",
             "options": []
+          },
+          {
+            "id": "outcome",
+            "fr": "Issue",
+            "en": "Outcome",
+            "kind": "select",
+            "options": [
+              {
+                "value": "upheld",
+                "fr": "Retenu",
+                "en": "Upheld"
+              },
+              {
+                "value": "dismissed",
+                "fr": "Rejeté",
+                "en": "Dismissed"
+              },
+              {
+                "value": "amended",
+                "fr": "Modifié",
+                "en": "Amended"
+              }
+            ]
+          },
+          {
+            "id": "rule_version",
+            "fr": "Version du règlement",
+            "en": "Rules version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "appeal_until",
+            "fr": "Date limite de recours",
+            "en": "Appeal deadline",
+            "kind": "datetime-local",
+            "options": []
+          },
+          {
+            "id": "no_conflict",
+            "fr": "Absence de conflit d'intérêts",
+            "en": "No conflict of interest",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
           }
         ]
       },
       {
         "id": "case_appeal",
-        "fr": "Préparer un appel",
-        "en": "Prepare appeal",
+        "fr": "Former un recours",
+        "en": "Lodge appeal",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
             "options": []
           },
           {
@@ -1596,23 +2979,127 @@ const pages:Page[]=[
           },
           {
             "id": "evidence",
-            "fr": "Références de preuves privées",
-            "en": "Private evidence references",
-            "kind": "area",
+            "fr": "Identifiants de preuves (séparés par virgules)",
+            "en": "Evidence IDs (comma separated)",
+            "kind": "ids_optional",
             "options": []
           }
         ]
       },
       {
-        "id": "case_close",
-        "fr": "Préparer la clôture",
-        "en": "Prepare closure",
+        "id": "case_appeal_decision",
+        "fr": "Statuer en appel",
+        "en": "Decide appeal",
         "fields": [
           {
             "id": "record_id",
-            "fr": "Référence du dossier",
-            "en": "Record reference",
-            "kind": "text",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "decision",
+            "fr": "Décision motivée",
+            "en": "Reasoned decision",
+            "kind": "area",
+            "options": []
+          },
+          {
+            "id": "outcome",
+            "fr": "Issue",
+            "en": "Outcome",
+            "kind": "select",
+            "options": [
+              {
+                "value": "upheld",
+                "fr": "Retenu",
+                "en": "Upheld"
+              },
+              {
+                "value": "dismissed",
+                "fr": "Rejeté",
+                "en": "Dismissed"
+              },
+              {
+                "value": "amended",
+                "fr": "Modifié",
+                "en": "Amended"
+              }
+            ]
+          },
+          {
+            "id": "rule_version",
+            "fr": "Version du règlement",
+            "en": "Rules version",
+            "kind": "integer",
+            "options": []
+          },
+          {
+            "id": "appeal_until",
+            "fr": "Date limite de recours",
+            "en": "Appeal deadline",
+            "kind": "datetime-local",
+            "options": []
+          },
+          {
+            "id": "no_conflict",
+            "fr": "Absence de conflit d'intérêts",
+            "en": "No conflict of interest",
+            "kind": "boolean",
+            "options": [
+              {
+                "value": "true",
+                "fr": "Oui",
+                "en": "Yes"
+              },
+              {
+                "value": "false",
+                "fr": "Non",
+                "en": "No"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "case_finalize",
+        "fr": "Clôturer après délai de recours",
+        "en": "Finalize after appeal deadline",
+        "fields": [
+          {
+            "id": "record_id",
+            "fr": "Dossier",
+            "en": "Record",
+            "kind": "record",
+            "options": []
+          },
+          {
+            "id": "version",
+            "fr": "Version du dossier",
+            "en": "Record version",
+            "kind": "integer",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "evidence_withdraw",
+        "fr": "Retirer une preuve avec motif",
+        "en": "Withdraw evidence with reason",
+        "fields": [
+          {
+            "id": "id",
+            "fr": "Preuve privée",
+            "en": "Private evidence",
+            "kind": "evidence",
             "options": []
           },
           {
@@ -1627,25 +3114,52 @@ const pages:Page[]=[
     ]
   }
 ];
-export function B3Pages({groups,en}:{groups:Group[];en:boolean}){
+const lookupKinds=["member","meeting","record","election","candidate","choice","cycle","mandate","mandate_change","plan","document","share","share_received","certificate","evidence"];
+const routes:Record<string,string>={appeal:"election_appeal"};
+function convert(field:Field,raw:string):unknown{
+ const kind=field.kind.replace(/_optional$/,'');
+ if(!raw.trim()&&field.kind.endsWith('_optional'))return kind==='ids'?[]:undefined;
+ if(!raw.trim()&&kind==='cash_items')return [];
+ if(kind==='boolean')return raw==='true';
+ if(kind==='integer'||kind==='number'){const n=Number(raw);if(!raw.trim()||!Number.isFinite(n)||(kind==='integer'&&!Number.isInteger(n)))throw Error(field.fr);return n}
+ if(kind==='datetime-local'||kind==='datetime')return new Date(raw).toISOString();
+ if(kind==='csv'||kind==='ids')return raw.split(',').map(x=>x.trim()).filter(Boolean);
+ if(kind==='handover_items')return raw.split('\n').filter(x=>x.trim()).map(line=>{const [old_mandate,new_member,election_id,...rest]=line.split(',').map(x=>x.trim());if(!old_mandate||!new_member||!election_id||rest.length)throw Error(field.fr);return {old_mandate,new_member,election_id}});
+ if(kind==='cash_items')return raw.split('\n').filter(x=>x.trim()).map(line=>{const [cashbox_id,amount,...note]=line.split(',').map(x=>x.trim());if(!cashbox_id||!amount||!Number.isSafeInteger(Number(amount))||Number(amount)<0||!note.join(',').trim())throw Error(field.fr);return {cashbox_id,observed_xaf:Number(amount),note:note.join(',')}});
+ return raw.trim();
+}
+const label=(k:string)=>k.replace(/_/g,' ');
+function Data({value}:{value:any}){if(value===null||value===undefined)return <span>—</span>;if(Array.isArray(value))return <ul>{value.map((x,i)=><li key={i}><Data value={x}/></li>)}</ul>;if(typeof value==='object')return <dl>{Object.entries(value).map(([k,v])=><React.Fragment key={k}><dt>{label(k)}</dt><dd><Data value={v}/></dd></React.Fragment>)}</dl>;return <span>{String(value)}</span>}
+export function B3Pages({groups,en,call}:{groups:Group[];en:boolean;call:Call}){
  const t=(fr:string,eng:string)=>en?eng:fr;
- const [group,setGroup]=useState(''),[page,setPage]=useState(pages[0].id),[preview,setPreview]=useState<Preview|null>(null),[revision,setRevision]=useState(0);
- const selected=pages.find(p=>p.id===page)||pages[0];
- function reset(){setPreview(null);setRevision(n=>n+1)}
- return <section aria-labelledby="b3-title">
- <h2 id="b3-title">{t('Gouvernance COTIZ','COTIZ governance')}</h2>
- <p role="status">{t('Aperçu de construction B3 — aucune décision officielle, aucun envoi ni stockage.','B3 construction preview — no official decision, transmission or storage.')}</p>
- <label>{t('Tontine','Group')}<select value={group} onChange={e=>{setGroup(e.target.value);reset()}}><option value="">{t('Sélectionner une tontine','Select a group')}</option>{groups.map(g=><option key={g.id} value={g.id}>{g.dossier?.name||g.id}</option>)}</select></label>
- <nav aria-label={t('Pages de gouvernance','Governance pages')}>{pages.map(p=><button key={p.id} type="button" aria-current={p.id===page?'page':undefined} onClick={()=>{setPage(p.id);reset()}}>{en?p.en:p.fr}</button>)}</nav>
+ const [group,setGroup]=useState(''),[page,setPage]=useState(pages[0].id),[snapshot,setSnapshot]=useState<Snapshot>({}),[actionId,setActionId]=useState(''),[values,setValues]=useState<Record<string,string>>({}),[result,setResult]=useState<any>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[pending,setPending]=useState(false);
+ const lock=useRef(false),epoch=useRef(0),request=useRef<{key:string;id:string}|null>(null);
+ const selected=pages.find(p=>p.id===page)||pages[0];const action=selected.actions.find(a=>a.id===actionId)||selected.actions[0];
+ async function refresh(g:string,e:number){const data=await call('b3_page_read',{group_id:g});if(epoch.current===e)setSnapshot(data)}
+ function reset(){epoch.current++;setValues({});setResult(null);setError('');setPending(false);request.current=null}
+ useEffect(()=>{if(!group)return;const e=epoch.current;refresh(group,e).catch(()=>{if(epoch.current===e)setError(t('Données indisponibles : moteur B3 non activé ou accès refusé.','Data unavailable: B3 not enabled or access denied.'))});return()=>{epoch.current++}},[group]);
+ const setField=(f:Field,value:string)=>{setValues(v=>{const n={...v,[f.id]:value};if(f.id==='election_id'){delete n.choice;delete n.candidate_id;const e=snapshot.election?.find(x=>x.id===value);if(e?.round)n.round=String(e.round)}if(f.id==='record_id'){const r=snapshot.record?.find(x=>x.id===value);if(r?.version)n.version=String(r.version)}return n});setPending(false);request.current=null};
+ function options(f:Field):Row[]{const k=f.kind.replace(/_optional$/,'');if(k==='choice'){const el=snapshot.election?.find(x=>x.id===values.election_id);if(!el||el.mode!=='named'||el.state!=='open')return [];return [...(snapshot.candidate||[]).filter(c=>c.election_id===el.id&&c.state==='eligible'),...(el.allow_blank?[{id:'blank',label:t('Blanc','Blank')}]:[]),...(el.allow_abstain?[{id:'abstain',label:t('Abstention','Abstain')}]:[])]}if(k==='candidate')return (snapshot.candidate||[]).filter(x=>x.election_id===values.election_id);if(k==='record'&&page==='handover')return (snapshot.record||[]).filter(x=>x.kind==='handover');if(k==='record'&&page==='minutes')return (snapshot.record||[]).filter(x=>x.kind==='minutes');return snapshot[k]||[]}
+ async function submit(){if(!action||!group||lock.current)return;lock.current=true;setBusy(true);setError('');const e=epoch.current;
+ try{if(action.id==='ballot'&&(!navigator.onLine||values.confirmed!=='true'))throw Error(t('Connexion et confirmation obligatoires','Connection and confirmation required'));
+ const body:Record<string,unknown>={group_id:group};for(const f of action.fields){const v=convert(f,values[f.id]||'');if(v!==undefined)body[f.id]=v}
+ const name='b3_'+(routes[action.id]||action.id);const key=JSON.stringify([name,body]);if(request.current?.key!==key)request.current={key,id:crypto.randomUUID()};
+ const data=await call(name,body,request.current.id);if(epoch.current===e){setResult(data);setPending(false);setValues({});request.current=null;try{await refresh(group,e)}catch{setError(t('Action enregistrée ; actualisation indisponible.','Action recorded; refresh unavailable.'))}}}
+ catch(err){if(epoch.current===e)setError(err instanceof Error?err.message:t('Action refusée','Action refused'))}finally{lock.current=false;setBusy(false)}
+ }
+ const registerKeys:Record<string,string[]>={meetings:['meeting'],attendance:['meeting'],elections:['election'],candidates:['candidate'],ballot:['election'],results:['results'],appeals:['appeal'],mandates:['mandate','mandate_change'],handover:['plan'],minutes:['document'],discipline:['discipline_case'],trust:['trust'],trust_share:['share','share_received'],certificates:['certificate'],mediation:['case_report','evidence']};
+ const lists=registerKeys[page]||[];
+ return <section aria-labelledby="b3-title"><h2 id="b3-title">{t('Gouvernance COTIZ','COTIZ governance')}</h2><p role="status">{t('Parcours B3 conditionnés à la disponibilité du service autorisé. Aucun résultat simulé.','B3 workflows require the authorized service. No simulated results.')}</p>
+ <label>{t('Tontine','Group')}<select disabled={busy} value={group} onChange={e=>{reset();setSnapshot({});setGroup(e.target.value)}}><option value="">{t('Sélectionner une tontine','Select group')}</option>{groups.map(g=><option key={g.id} value={g.id}>{g.dossier?.name||g.id}</option>)}</select></label>
+ <nav aria-label={t('Pages de gouvernance','Governance pages')}>{pages.map(p=><button disabled={busy} key={p.id} type="button" aria-current={p.id===page?'page':undefined} onClick={()=>{reset();setPage(p.id);setActionId('')}}>{en?p.en:p.fr}</button>)}</nav>
  <h3>{en?selected.en:selected.fr}</h3><p>{en?selected.infoEn:selected.infoFr}</p>
- {page==='ballot'&&<section><h4>{t('Bulletin officiel','Official ballot')}</h4><p>{t('Électorat, candidatures, pondération et règles seront fournis par le scrutin gelé.','Electorate, candidates, weighting and rules will come from the frozen ballot.')}</p><label>{t('Scrutin / poste / tour','Ballot / office / round')}<select disabled><option>{t('Aucun scrutin ouvert','No open ballot')}</option></select></label><fieldset disabled><legend>{t('Choix du bulletin','Ballot choice')}</legend><label><input type="radio" name="ballot"/>{t('Candidat ou résolution selon scrutin','Candidate or resolution from ballot')}</label><label><input type="radio" name="ballot"/>{t('Blanc si autorisé','Blank if allowed')}</label><label><input type="radio" name="ballot"/>{t('Abstention si autorisée','Abstention if allowed')}</label><label><input type="checkbox"/>{t('Je confirme mon bulletin définitif','I confirm my final ballot')}</label><button>{t('Déposer mon bulletin','Submit ballot')}</button></fieldset></section>}
- {page==='trust'&&<section><h4>{t('Indice personnel','Personal index')}</h4><p>{t('Aucun résultat vérifié chargé','No verified result loaded')}</p><h4>{t('Indice interne de la tontine','Internal group index')}</h4><p>{t('Formule, version et faits vérifiés requis avant publication','Formula, version and verified facts required before publication')}</p></section>}
- {['results','minutes','certificates','mandates','handover','mediation','discipline','trust_share'].includes(page)&&<section><h4>{t('Registre et historique','Register and history')}</h4><p>{t('Aucun enregistrement officiel chargé dans cet aperçu.','No official record loaded in this preview.')}</p>{['minutes','certificates'].includes(page)&&<button disabled>{t('Télécharger le PDF officiel validé','Download approved official PDF')}</button>}</section>}
- <div key={page+'-'+revision}>{selected.actions.map(action=><form key={action.id} onSubmit={e=>{e.preventDefault();if(!group)return;const values=new FormData(e.currentTarget);setPreview({title:en?action.en:action.fr,fields:action.fields.map(f=>{const v=String(values.get(f.id)||'');const o=f.options.find(x=>x.value===v);return {label:en?f.en:f.fr,value:o?(en?o.en:o.fr):v}})})}}>
- <h4>{en?action.en:action.fr}</h4>
- {action.fields.map(field=><label key={field.id}>{en?field.en:field.fr}{field.kind==='select'?<select name={field.id} required defaultValue=""><option value="">{t('Choisir','Choose')}</option>{field.options.map(o=><option key={o.value} value={o.value}>{en?o.en:o.fr}</option>)}</select>:field.kind==='area'?<textarea name={field.id} required maxLength={4000}/>:<input name={field.id} type={field.kind==='date'||field.kind==='datetime-local'?field.kind:'text'} required={field.kind!=='optional'} maxLength={500}/>}</label>)}
- <button type="submit" disabled={!group}>{t('Prévisualiser le brouillon','Preview draft')}</button>
- </form>)}</div>
- {preview&&<section aria-live="polite"><h4>{preview.title} — {t('brouillon non enregistré','unsaved draft')}</h4><dl>{preview.fields.map((f,i)=><React.Fragment key={i}><dt>{f.label}</dt><dd>{f.value||'—'}</dd></React.Fragment>)}</dl><button onClick={reset}>{t('Effacer le brouillon','Clear draft')}</button></section>}
+ {error&&<p role="alert">{error}</p>}<button disabled={!group||busy} onClick={()=>refresh(group,epoch.current).catch(()=>setError(t('Actualisation refusée','Refresh refused')))}>{t('Actualiser','Refresh')}</button>
+ {group&&lists.map(k=><section key={k}><h4>{label(k)}</h4>{(snapshot[k]||[]).length===0?<p>{t('Aucun élément accessible','No accessible record')}</p>:(snapshot[k]||[]).map(r=><article key={r.id}><strong>{r.label}</strong> — {r.state||'—'}<Data value={r}/></article>)}</section>)}
+ {page==='ballot'&&<p>{t('Scrutin secret indisponible tant que le protocole n’est pas autorisé. Aucun vote hors connexion.','Secret voting unavailable until authorized. No offline voting.')}</p>}
+ {action&&<><label>{t('Action métier','Business action')}<select disabled={busy} value={action.id} onChange={e=>{reset();setActionId(e.target.value)}}>{selected.actions.map(a=><option key={a.id} value={a.id}>{en?a.en:a.fr}</option>)}</select></label>
+ <form onSubmit={e=>{e.preventDefault();if(group&&!busy)setPending(true)}}>{action.fields.map(f=>{const k=f.kind.replace(/_optional$/,'');const opts=lookupKinds.includes(k)?options(f).map(x=>({value:x.id,fr:x.label,en:x.label})):f.options;const isSelect=lookupKinds.includes(k)||f.kind==='select'||f.kind==='boolean';const optional=f.kind.endsWith('_optional')||f.kind==='cash_items'||f.kind==='optional';return <label key={f.id}>{en?f.en:f.fr}{isSelect?<select disabled={busy} required={!optional} value={values[f.id]||''} onChange={e=>setField(f,e.target.value)}><option value="">{t('Choisir','Choose')}</option>{opts.map(o=><option key={o.value} value={o.value}>{en?o.en:o.fr}</option>)}</select>:['area','ids','ids_optional','csv','handover_items','cash_items'].includes(f.kind)?<textarea disabled={busy} required={!optional} value={values[f.id]||''} onChange={e=>setField(f,e.target.value)} maxLength={4000}/>:<input disabled={busy} required={!optional} type={k==='datetime'||k==='datetime-local'?'datetime-local':k==='date'?'date':k==='number'||k==='integer'?'number':'text'} step={k==='number'?'any':undefined} value={values[f.id]||''} onChange={e=>setField(f,e.target.value)}/>}</label>})}
+ <button disabled={!group||busy||pending}>{t('Vérifier et confirmer','Review and confirm')}</button></form>
+ {pending&&<section><h4>{t('Confirmer cette action','Confirm this action')}</h4><Data value={values}/><button disabled={busy} onClick={submit}>{t('Confirmer','Confirm')}</button><button disabled={busy} onClick={()=>setPending(false)}>{t('Annuler','Cancel')}</button></section>}</>}
+ {result!==null&&<section aria-live="polite"><h4>{t('Réponse du service','Service response')}</h4><Data value={result}/>{(action?.id==='document_read'||action?.id==='certificate_read')&&result?.fingerprint&&result?.facts&&<button onClick={()=>downloadPdf('cotiz-'+result.id+'.pdf','COTIZ — '+(action.id==='document_read'?'PV':'Certificat'),[JSON.stringify(result.facts),String(result.fingerprint)])}>{t('Télécharger le PDF documentaire','Download documentary PDF')}</button>}</section>}
  </section>
 }
