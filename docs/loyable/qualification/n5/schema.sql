@@ -62,9 +62,21 @@ create table public.ly_n5_listing(
  city text not null check(length(trim(city)) between 1 and 120),neighborhood text not null check(length(neighborhood)<=120),property_type text not null default '' check(length(property_type)<=80),
  rent bigint check(rent between 1 and 1000000000),partner boolean not null,state text not null check(state in ('draft','published','withdrawn','under_review')),
  external_landlord_ref text check(length(external_landlord_ref) between 3 and 120),duration_days integer check(duration_days between 1 and 365),expires_at timestamptz,created_at timestamptz not null default now(),
+ revision integer not null default 1 check(revision>0),updated_at timestamptz not null default now(),withdrawal_reason text check(withdrawal_reason in ('voluntary','occupied')),
  foreign key(unit_id,org_id) references public.ly_property_unit(id,org_id),
  check((partner and unit_id is not null and rent is not null and duration_days is null) or (not partner and unit_id is null and duration_days is not null))
 );
+-- A partner can maintain drafts, but there cannot be two public ads for the same unit.
+create unique index ly_n5_listing_one_public_unit on public.ly_n5_listing(org_id,unit_id) where partner and state='published';
+create index ly_n5_listing_public_order on public.ly_n5_listing(created_at desc,id) where state='published';
+create index ly_n5_listing_unit on public.ly_n5_listing(org_id,unit_id) where partner;
+-- Explicit detail views, not unique persons, no IP/device/contact/identity retained.
+create table public.ly_n5_listing_view(event_id uuid primary key,listing_id uuid not null references public.ly_n5_listing(id),viewed_at timestamptz not null default clock_timestamp());
+create index ly_n5_listing_view_period on public.ly_n5_listing_view(listing_id,viewed_at);
+alter table public.ly_n5_listing_view enable row level security;
+alter table public.ly_n5_listing_view force row level security;
+revoke all on public.ly_n5_listing_view from public,anon,authenticated;
+grant select,insert on public.ly_n5_listing_view to service_role;
 -- These directories and acknowledgements are populated only by a trusted integration, never by a browser.
 -- Manual external settlement evidence; never a bank confirmation or automatic billing.
 create table public.ly_n5_assisted_settlement(
@@ -132,6 +144,20 @@ create function public.ly_n5_unit_available(p_unit uuid,p_org uuid) returns bool
  select exists(select 1 from public.ly_property_unit u join public.ly_auth_sites s on s.id=u.site_id and s.org_id=u.org_id and s.active where u.id=p_unit and u.org_id=p_org)
  and not exists(select 1 from public.ly_property_lease l where l.unit_id=p_unit and l.org_id=p_org and l.ends_on>=(now() at time zone 'Africa/Douala')::date and not exists(select 1 from public.ly_property_lease_close c where c.lease_id=l.id))
 $fn$;
+-- Single visibility rule reused for all public read paths, including images.
+create function public.ly_n5_listing_visible(p_listing uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $fn$
+ select exists(select 1 from public.ly_n5_listing l join public.ly_auth_orgs o on o.id=l.org_id and o.active where l.id=p_listing and l.state='published' and (l.expires_at is null or l.expires_at>now()) and ((l.partner and public.ly_bill_active(l.org_id) and public.ly_n5_unit_available(l.unit_id,l.org_id)) or (not l.partner and l.expires_at>now())))
+$fn$;
+-- A new unclosed lease retires an ad. Closure does not silently republish it.
+create function public.ly_n5_occupancy_withdraw() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $fn$
+begin
+ if new.ends_on>=(now() at time zone 'Africa/Douala')::date and not exists(select 1 from public.ly_property_lease_close c where c.lease_id=new.id) then
+  update public.ly_n5_listing set state='withdrawn',withdrawal_reason='occupied',revision=revision+1,updated_at=clock_timestamp() where org_id=new.org_id and unit_id=new.unit_id and partner and state='published';
+ end if;return new;
+end $fn$;
+create trigger ly_n5_listing_occupancy_withdraw after insert or update of unit_id,ends_on on public.ly_property_lease for each row execute function public.ly_n5_occupancy_withdraw();
+revoke all on function public.ly_n5_listing_visible(uuid),public.ly_n5_occupancy_withdraw() from public,anon,authenticated;
+grant execute on function public.ly_n5_listing_visible(uuid),public.ly_n5_occupancy_withdraw() to service_role;
 -- Approximate locality centroids; search point is not persisted.
 create table public.ly_n5_locality(
  city text not null,neighborhood text not null,latitude numeric(5,2) not null check(latitude between -90 and 90),
@@ -159,12 +185,13 @@ create function public.ly_n5_market_search(p jsonb) returns jsonb language sql s
  select l.id,l.title,l.description,l.city,l.neighborhood,l.property_type,l.rent,'available'::text as availability,dist.km as distance_km,l.created_at
  from public.ly_n5_listing l join public.ly_auth_orgs o on o.id=l.org_id and o.active left join public.ly_n5_locality loc on loc.city=l.city and loc.neighborhood=l.neighborhood cross join lateral (select public.ly_n5_approx_distance(p,loc.latitude,loc.longitude) as km) dist cross join params x
  where jsonb_typeof(p)='object' and x.skip is not null and x.take is not null
- and l.state='published' and (l.expires_at is null or l.expires_at>now())
- and ((l.partner and public.ly_bill_active(l.org_id) and public.ly_n5_unit_available(l.unit_id,l.org_id)) or (not l.partner and l.expires_at>now()))
+ and public.ly_n5_listing_visible(l.id)
  and (not(p ? 'listing_id') or l.id::text=p->>'listing_id')
  and (nullif(p->>'city','') is null or lower(l.city)=lower(p->>'city'))
  and (nullif(p->>'neighborhood','') is null or lower(l.neighborhood)=lower(p->>'neighborhood'))
  and (nullif(p->>'property_type','') is null or lower(l.property_type)=lower(p->>'property_type'))
+ and (nullif(p->>'query','') is null or length(trim(p->>'query'))<=120 and (strpos(lower(l.title),lower(trim(p->>'query')))>0 or strpos(lower(l.description),lower(trim(p->>'query')))>0))
+ and (nullif(p->>'min_rent','') is null or l.rent>=case when p->>'min_rent' ~ '^[0-9]{1,10}$' then (p->>'min_rent')::bigint else 1000000001 end)
  and (nullif(p->>'max_rent','') is null or l.rent<=case when p->>'max_rent' ~ '^[0-9]{1,10}$' then (p->>'max_rent')::bigint else 0 end)
  and (nullif(p->>'radius_km','') is null or dist.km<=case when p->>'radius_km' ~ '^[0-9]{1,3}$' then (p->>'radius_km')::numeric else -1 end)
  ), windowed as (
@@ -174,9 +201,23 @@ create function public.ly_n5_market_search(p jsonb) returns jsonb language sql s
  )
  select jsonb_build_object('rows',coalesce((select jsonb_agg(to_jsonb(v)-'created_at' order by v.distance_km nulls last,v.created_at desc,v.id) from page v),'[]'::jsonb),'has_more',(select count(*) from windowed)>coalesce(x.take,0),'next_offset',case when (select count(*) from windowed)>x.take and x.skip+x.take<=999999 then x.skip+x.take end) from params x
 $fn$;
+-- Separate intentional detail view: idempotent analytics, not a count of unique visitors.
+create function public.ly_n5_market_detail(p_listing uuid,p_event uuid) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $fn$
+declare result jsonb;
+begin
+ if p_listing is null or p_event is null then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended('loyable-listing-view:'||p_event::text,0));
+ if exists(select 1 from public.ly_n5_listing_view where event_id=p_event and listing_id<>p_listing) then return null;end if;
+ result:=public.ly_n5_market_search(jsonb_build_object('listing_id',p_listing,'limit',1))->'rows'->0;
+ if result is null then return null;end if;
+ insert into public.ly_n5_listing_view(event_id,listing_id) values(p_event,p_listing) on conflict do nothing;
+ return result;
+end $fn$;
+revoke all on function public.ly_n5_market_detail(uuid,uuid) from public,anon,authenticated;
+grant execute on function public.ly_n5_market_detail(uuid,uuid) to service_role;
 create function public.ly_n5_application(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p jsonb) returns jsonb
 language plpgsql security invoker set search_path=pg_catalog,public as $fn$
-declare role text; eid uuid; rid uuid; site uuid; r record; old public.ly_n5_app_event%rowtype; result jsonb; rows jsonb; nxt text; amount bigint;
+declare role text; eid uuid; rid uuid; site uuid; r record; old public.ly_n5_app_event%rowtype; result jsonb; rows jsonb; nxt text; amount bigint; since date; until_date date;
 begin
  if jsonb_typeof(p) is distinct from 'object' then return null;end if;
  select a.role_code into role from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id and o.active join public.ly_auth_devices d on d.account_id=a.id and d.id=p_device and not d.revoked
@@ -184,12 +225,19 @@ begin
  if not found then return null;end if;
  if p_operation='n5_marketplace_search' and role in ('owner','manager','tenant','publisher','support') then return public.ly_n5_market_search(p);end if;
  if p_operation='n5_listing_list' and role='owner' then
- select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'title',l.title,'city',l.city,'state',l.state,'visibility',case when l.state='published' and public.ly_bill_active(p_org) and public.ly_n5_unit_available(l.unit_id,p_org) then 'visible' else 'hidden' end) order by l.created_at desc),'[]'::jsonb) into rows from public.ly_n5_listing l where l.org_id=p_org and l.partner;return jsonb_build_object('rows',rows);
+ select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'title',l.title,'description',l.description,'city',l.city,'neighborhood',l.neighborhood,'property_type',l.property_type,'rent',l.rent,'unit_id',l.unit_id,'state',l.state,'revision',l.revision,'updated_at',l.updated_at,'withdrawal_reason',l.withdrawal_reason,'available',public.ly_n5_unit_available(l.unit_id,p_org),'visibility',case when public.ly_n5_listing_visible(l.id) then 'visible' else 'hidden' end) order by l.created_at desc,l.id),'[]'::jsonb) into rows from public.ly_n5_listing l where l.org_id=p_org and l.partner;return jsonb_build_object('rows',rows);
  end if;
  if p_operation='n5_assisted_listing_list' and role in ('publisher','support') then
  select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'title',l.title,'city',l.city,'state',l.state,'expires_at',l.expires_at) order by l.created_at desc),'[]'::jsonb) into rows from public.ly_n5_listing l where l.org_id=p_org and not l.partner and (l.actor=p_actor or role='support' and exists(select 1 from public.ly_auth_operators o where o.account_id=p_actor and o.active));return jsonb_build_object('rows',rows);
  end if;
  if role in ('owner','manager','concierge') and not public.ly_bill_active(p_org) then return null;end if;
+ if p_operation='n5_listing_stats' and role='owner' then
+  rid:=(p->>'record_id')::uuid;since:=coalesce((p->>'from')::date,(now() at time zone 'Africa/Douala')::date-29);until_date:=coalesce((p->>'to')::date,(now() at time zone 'Africa/Douala')::date);
+  if since>until_date or until_date-since>366 or not exists(select 1 from public.ly_n5_listing where id=rid and org_id=p_org and partner) then return null;end if;
+  with days as (select since+i as day from generate_series(0,until_date-since)i),counts as (select (v.viewed_at at time zone 'Africa/Douala')::date as day,count(*) as views from public.ly_n5_listing_view v where v.listing_id=rid and v.viewed_at>=since::timestamp at time zone 'Africa/Douala' and v.viewed_at<(until_date+1)::timestamp at time zone 'Africa/Douala' group by 1)
+  select jsonb_build_object('from',since,'to',until_date,'views',coalesce(sum(c.views),0),'daily',jsonb_agg(jsonb_build_object('day',d.day,'views',coalesce(c.views,0)) order by d.day),'metric','detail_views_not_unique_visitors') into result from days d left join counts c on c.day=d.day;
+  return result;
+ end if;
  if p_operation='n5_assisted_listing_settlements' and role='support' and exists(select 1 from public.ly_auth_operators where account_id=p_actor and active) then
  select coalesce(jsonb_agg(jsonb_build_object('id',z.id,'external_landlord_ref',z.external_landlord_ref,'payment_reference',z.payment_reference,'amount',z.amount,'approved_publications',z.approved_publications,'declared_on',z.declared_on,'channel',z.channel) order by z.created_at desc),'[]'::jsonb) into rows from public.ly_n5_assisted_settlement z where z.org_id=p_org;
  return jsonb_build_object('rows',rows);
@@ -242,10 +290,15 @@ begin
  if p_operation='n5_listing_create' and role='owner' then
  if not exists(select 1 from public.ly_property_unit u join public.ly_auth_sites st on st.id=u.site_id and st.org_id=u.org_id and st.active where u.id=(p->>'unit_id')::uuid and u.org_id=p_org) then return null;end if;
  insert into public.ly_n5_listing(id,org_id,unit_id,actor,title,description,city,neighborhood,property_type,rent,partner,state) values(eid,p_org,(p->>'unit_id')::uuid,p_actor,trim(p->>'title'),trim(p->>'description'),trim(p->>'city'),coalesce(trim(p->>'neighborhood'),''),coalesce(trim(p->>'property_type'),''),(p->>'rent')::bigint,true,'draft');nxt:='draft';
+ elsif p_operation='n5_listing_edit' and role='owner' then
+ select * into r from public.ly_n5_listing where id=rid and org_id=p_org and partner for update;if not found then return null;end if;
+ if coalesce(p->>'expected_revision','') !~ '^[0-9]{1,9}$' or (p->>'expected_revision')::integer<>r.revision or not (p ?| array['title','description','city','neighborhood','property_type','rent']) or p ?| array['unit_id','org_id','actor','partner','state','expires_at','duration_days','external_landlord_ref'] then return null;end if;
+ update public.ly_n5_listing set title=case when p ? 'title' then trim(p->>'title') else title end,description=case when p ? 'description' then trim(p->>'description') else description end,city=case when p ? 'city' then trim(p->>'city') else city end,neighborhood=case when p ? 'neighborhood' then trim(p->>'neighborhood') else neighborhood end,property_type=case when p ? 'property_type' then trim(p->>'property_type') else property_type end,rent=case when p ? 'rent' then (p->>'rent')::bigint else rent end,revision=revision+1,updated_at=clock_timestamp() where id=rid;
+ nxt:=r.state;
  elsif p_operation in ('n5_listing_publish','n5_listing_withdraw') and role='owner' then
  select * into r from public.ly_n5_listing where id=rid and org_id=p_org and partner for update;if not found then return null;end if;
- if p_operation='n5_listing_publish' and not public.ly_n5_unit_available(r.unit_id,p_org) then return null;end if;
- nxt:=case when p_operation='n5_listing_publish' then 'published' else 'withdrawn' end;update public.ly_n5_listing set state=nxt where id=rid;
+ if p_operation='n5_listing_publish' and (not public.ly_n5_unit_available(r.unit_id,p_org) or (r.expires_at is not null and r.expires_at<=now()) or exists(select 1 from public.ly_n5_listing l where l.org_id=p_org and l.unit_id=r.unit_id and l.partner and l.state='published' and l.id<>rid)) then return null;end if;
+ nxt:=case when p_operation='n5_listing_publish' then 'published' else 'withdrawn' end;update public.ly_n5_listing set state=nxt,withdrawal_reason=case when nxt='withdrawn' then 'voluntary' end,revision=revision+1,updated_at=clock_timestamp() where id=rid and state<>nxt;
  elsif p_operation='n5_assisted_listing_create' and role in ('publisher','support') then
  insert into public.ly_n5_listing(id,org_id,actor,title,description,city,neighborhood,property_type,rent,partner,state,duration_days) values(eid,p_org,p_actor,trim(p->>'title'),trim(p->>'description'),trim(p->>'city'),coalesce(trim(p->>'neighborhood'),''),coalesce(trim(p->>'property_type'),''),(p->>'rent')::bigint,false,'draft',(p->>'duration_days')::integer);nxt:='draft';
  elsif p_operation='n5_assisted_listing_declare_payment' and role='support' and exists(select 1 from public.ly_auth_operators where account_id=p_actor and active) then
@@ -310,6 +363,7 @@ begin
  update public.ly_n5_camera_link set state='revoked' where id=rid and org_id=p_org and state<>'revoked';if not found then return null;end if;update public.ly_n5_camera_grant set active=false where link_id=rid;nxt:='revoked';
  else return null;end if;
  result:=jsonb_build_object('id',coalesce(rid,eid),'state',nxt);
+ if p_operation in ('n5_listing_create','n5_listing_edit','n5_listing_publish','n5_listing_withdraw') then result:=result||jsonb_build_object('revision',(select revision from public.ly_n5_listing where id=coalesce(rid,eid)));end if;
  insert into public.ly_n5_app_event values(eid,p_org,p_actor,p_operation,p,result,now());return result;
 exception when invalid_text_representation or numeric_value_out_of_range or check_violation or not_null_violation or foreign_key_violation or unique_violation then return null;
 end $fn$;

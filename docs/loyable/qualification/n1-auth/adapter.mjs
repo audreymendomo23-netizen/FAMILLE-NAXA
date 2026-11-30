@@ -170,6 +170,11 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     if(!await rpc("ly_n6_gateway_report",{p_gateway:body.gateway_id,p_secret:bearer,p:body.input}))deny();
     return reply(200,{ok:true});
    }
+   if(action==="n5_marketplace_detail"){
+    if(!uuid.test(body.input?.listing_id??"")||!uuid.test(body.input?.event_id??""))deny();
+    const result=await rpc("ly_n5_market_detail",{p_listing:body.input.listing_id,p_event:body.input.event_id});
+    if(!result)deny();return reply(200,{ok:true,data:result});
+   }
    if(action==="n5_marketplace_public"){
     if(!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
     const result=await rpc("ly_n5_market_search",{p:body.input});if(!result||!Array.isArray(result.rows))deny();return reply(200,{ok:true,data:result});

@@ -66,10 +66,29 @@ begin
   if public.ly_n5_market_search('{"limit":100}') is distinct from r or jsonb_array_length(public.ly_n5_market_search('{"limit":101}')->'rows')<>0 or jsonb_array_length(public.ly_n5_market_search('{"offset":null}')->'rows')<>0 then raise exception 'unstable or invalid paging';end if;
   delete from public.ly_n5_listing where org_id=o1 and title like 'Page fixture %';
   delete from public.ly_property_unit where org_id=o1 and label like 'Page fixture %';
+  q:=jsonb_build_object('event_id',gen_random_uuid(),'confirmed',true,'record_id',listing,'expected_revision',2,'title','Updated fixture studio','rent',22000);
+  if public.ly_n5_application(owner2,o2,own2_d,'n5_listing_edit',q) is not null then raise exception 'foreign edit';end if;
+  r:=public.ly_n5_application(owner,o1,own_d,'n5_listing_edit',q);
+  if r->>'revision' is distinct from '3' or public.ly_n5_application(owner,o1,own_d,'n5_listing_edit',q) is distinct from r then raise exception 'edit/replay %',r;end if;
+  if public.ly_n5_application(owner,o1,own_d,'n5_listing_edit',q||jsonb_build_object('event_id',gen_random_uuid())) is not null then raise exception 'stale edit';end if;
+  if public.ly_n5_application(owner,o1,own_d,'n5_listing_edit',q||jsonb_build_object('event_id',gen_random_uuid(),'expected_revision',3,'unit_id',u1)) is not null then raise exception 'unit reassignment';end if;
+  if jsonb_array_length(public.ly_n5_market_search('{"query":"updated","min_rent":21000,"max_rent":23000}')->'rows')<>1 or jsonb_array_length(public.ly_n5_market_search('{"min_rent":23000}')->'rows')<>0 then raise exception 'new search filters';end if;
+  q:=jsonb_build_object('record_id',listing);
+  if public.ly_n5_application(owner2,o2,own2_d,'n5_listing_stats',q) is not null then raise exception 'foreign views';end if;
+  r:=public.ly_n5_market_detail(listing,quote1);
+  if r->>'rent' is distinct from '22000' or public.ly_n5_market_detail(listing,quote1) is distinct from r or public.ly_n5_market_detail(gen_random_uuid(),quote1) is not null then raise exception 'detail view/replay/collision';end if;
+  r:=public.ly_n5_application(owner,o1,own_d,'n5_listing_stats',q);
+  if r->>'views' is distinct from '1' or jsonb_array_length(r->'daily')<>30 then raise exception 'view count %',r;end if;
   update public.ly_bill_subscription set valid_until=now()-interval '1 hour' where org_id=o1;
-  if jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>0 then raise exception 'expired listing visible';end if;
+  if public.ly_n5_market_detail(listing,quote2) is not null or jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>0 then raise exception 'expired listing visible';end if;
   update public.ly_bill_subscription set valid_until=now()+interval '1 hour' where org_id=o1;
   if jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>1 then raise exception 'renewal did not restore';end if;
+  -- Occupancy is authoritative and vacancy does not itself republish a previously withdrawn listing.
+  insert into public.ly_property_lease(id,org_id,unit_id,membership_id,starts_on,ends_on,monthly_rent) values(quote2,o1,vacant,m1,today,today+30,22000);
+  if public.ly_n5_listing_visible(listing) or (select withdrawal_reason from public.ly_n5_listing where id=listing) is distinct from 'occupied' then raise exception 'occupied listing';end if;
+  insert into public.ly_property_lease_close(lease_id,actor,note) values(quote2,owner,'Synthetic closure fixture');
+  if public.ly_n5_listing_visible(listing) then raise exception 'silent republication';end if;
+  perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_listing_publish',p||jsonb_build_object('event_id',gen_random_uuid())),'published','explicit republication');
   perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_listing_withdraw',p||jsonb_build_object('event_id',gen_random_uuid())||note),'withdrawn','withdraw');
   if jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>0 then raise exception 'withdrawal visible';end if;
  elsif cap='25' then

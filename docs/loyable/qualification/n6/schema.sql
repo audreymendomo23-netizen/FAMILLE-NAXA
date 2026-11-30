@@ -441,7 +441,7 @@ end $f$;
 create or replace function public.ly_n6_public_photo(p_listing uuid,p_photo uuid default null) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $f$
  select case when p_photo is null then jsonb_build_object('rows',coalesce(jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime) order by m.created_at,m.id),'[]'::jsonb)) else (jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'content',encode(m.bytes,'base64')))->0) end
  from public.ly_n6_media m join public.ly_n5_listing l on l.id=m.object_id and l.org_id=m.org_id join public.ly_auth_orgs o on o.id=l.org_id and o.active
- where l.id=p_listing and m.kind='listing_photo' and m.published and not m.withdrawn and l.state='published' and (l.expires_at is null or l.expires_at>now()) and ((l.partner and public.ly_bill_active(l.org_id) and public.ly_n5_unit_available(l.unit_id,l.org_id)) or (not l.partner and l.expires_at>now())) and (p_photo is null or m.id=p_photo)
+ where l.id=p_listing and m.kind='listing_photo' and m.published and not m.withdrawn and public.ly_n5_listing_visible(l.id) and (p_photo is null or m.id=p_photo)
 $f$;
 -- Historical tenant dossier: metadata only for own archived receipts, independent of active relationship.
 create function public.ly_n6_tenant_archive(p_actor uuid,p_org uuid,p_device uuid,p_offset integer) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $f$

@@ -75,3 +75,5 @@ Marketplace CAP-24/25/26 engagé maintenant sur demande explicite, avant Drive e
 CAP-24 UI Web/Android : pagination, accès direct, accès aux pièces pour propriétaire/éditeur raccordés. Galerie publique dédiée, édition, qualification et autres exigences CAP-25/26 restent ouvertes.
 
 CAP-24 priorité métier exclusive avant modèle UI/UX. Recette 102 annonces et N5 8/8 vertes sur 1e910a21. CAP-25/26 différés pour cette passe ; aucune modification visuelle.
+
+CAP-24 construction métier : édition versionnée, visibilité commune, retrait occupation/republication volontaire, vues idempotentes/statistiques, recherche textuelle et loyer minimum ; tests SQL étendus. UI/UX inchangée en attente du modèle. Qualification du nouveau SHA et délégation publication/index/cache/charge restent ouvertes.

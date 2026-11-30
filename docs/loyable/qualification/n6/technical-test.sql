@@ -70,6 +70,7 @@ begin
     insert into public.ly_property_unit(id,org_id,site_id,label) values(unit_id,o,site,'Fixture unit');
     insert into public.ly_n5_listing(id,org_id,unit_id,actor,title,description,city,neighborhood,rent,partner,state) values(listing_id,o,unit_id,a,'Fixture listing','Technical photo quota','Douala','Fixture',10000,true,'draft');
     p:=jsonb_build_object('kind','listing_photo','object_id',listing_id,'mime','image/png','content',encode(decode('89504e470d0a1a0a','hex'),'base64'));
+    if jsonb_array_length(public.ly_n6_public_photo(listing_id)->'rows')<>0 then raise exception 'draft gallery leak';end if;
     for i in 1..6 loop
      extra_id:=gen_random_uuid();r:=public.ly_n6_attachment(a,o,d,'n6_attachment_put',p||jsonb_build_object('attachment_id',extra_id));
      if r->>'id' is distinct from extra_id::text then raise exception 'photo quota premature rejection %',i;end if;
