@@ -91,6 +91,9 @@ do $assert$ begin
  if (select count(*) from public.cz_b2_reminder_reads where obligation_id='90000000-0000-4000-8000-000000000003' and revision=1 and stage='overdue')<>1 then raise exception 'native reversal reminder revision missing';end if;
  if (select count(*) from public.cz_b2_declarations where obligation_id='90000000-0000-4000-8000-000000000003' and state='reversed' and amount_xaf=300)<>1 then raise exception 'native settlement reversal missing';end if;
  if (select count(*) from public.cz_b2_ledger where cycle_id='90000000-0000-4000-8000-000000000002' and amount_xaf=300 and kind in ('confirmation','reversal'))<>2 then raise exception 'native settlement ledger missing';end if;
+ if (select count(*) from public.cz_b2_payment_batches where cycle_id='90000000-0000-4000-8000-000000000002' and amount_xaf=30)<>1 then raise exception 'native grouped batch missing';end if;
+ if (select count(*) from public.cz_b2_declarations d join public.cz_b2_payment_batches b on b.id=d.batch_id where b.cycle_id='90000000-0000-4000-8000-000000000002' and b.amount_xaf=30 and d.state='declared')<>2 then raise exception 'native grouped allocations missing';end if;
+ if (select count(*) from public.cz_b2_cases where cycle_id='90000000-0000-4000-8000-000000000002' and kind='solidarity' and label='Demande confidentielle' and state='disputed' and first_amount_xaf=300 and second_amount_xaf=200 and appeal_first_amount=100 and appeal_second_amount=150 and appeal_resolved_at is null and remittance_at is null)<>1 then raise exception 'native solidarity dispute missing';end if;
  if exists(select 1 from public.cz_b1_devices where revoked_at is null) then raise exception 'sessions remain active';end if;
  if exists(select 1 from storage.objects where bucket_id in ('cotiz-kyc-private','cotiz-avatar-private','cotiz-b2-proof-private')) then raise exception 'unexpected document';end if;
 end $assert$;
@@ -101,3 +104,5 @@ echo COTIZ_B2_NATIVE_DISPUTE_AND_DEFERRAL_UI_PASS
 echo COTIZ_B2_NATIVE_ARREARS_AND_THREE_PRIVATE_REMINDER_STAGES_PASS
 
 echo COTIZ_B2_NATIVE_FULL_SETTLEMENT_REVERSAL_REMINDER_REVISION_PASS
+
+echo COTIZ_B2_NATIVE_GROUPED_ALLOCATION_AND_SOLIDARITY_APPEAL_PASS

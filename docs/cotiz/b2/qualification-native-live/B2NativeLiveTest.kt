@@ -90,6 +90,41 @@ class B2NativeLiveTest {
    api.call("b2_turn_defer_review",args().put("id",turn).put("state","approved").put("reason","fixture independent approval"),controller)
    compose.onNodeWithText("Actualiser",substring=false).performScrollTo().performClick()
    visible("Report: "+due+" · Approuvé")
+   // Real native grouped declaration, computed total and two distinct obligations.
+   val dueOb="90000000-0000-4000-8000-000000000005";val nextOb="90000000-0000-4000-8000-000000000006"
+   clickTag("finance-action-b2_declare_grouped")
+   field("allocation:"+dueOb,"10");field("allocation:"+nextOb,"20");field("method","bank");field("reference","NATIVE-FIXTURE-GROUPED");clickTag("finance-submit")
+   var grouped:String?=null
+   for(i in 1..25){val bs=snapshot(member).getJSONArray("payment_batches");for(j in 0 until bs.length()){val b=bs.getJSONObject(j);if(b.getLong("amount_xaf")==30L)grouped=b.getString("id")};if(grouped!=null)break;Thread.sleep(400)}
+   val batch=grouped?:error("Native grouped payment not persisted")
+   val ds=snapshot(member).getJSONArray("declarations");val allocations=(0 until ds.length()).map{ds.getJSONObject(it)}.filter{it.optString("batch_id")==batch}
+   assertEquals(mapOf(dueOb to 10L,nextOb to 20L),allocations.associate{it.getString("obligation_id") to it.getLong("amount_xaf")})
+   waitTag("finance-row-payment_batches-"+batch);compose.onNodeWithTag("finance-row-payment_batches-"+batch).assertTextContains("30 FCFA",substring=true)
+   // Solidarity: member creates and requests appeal through actual UI; independent examiners via real gateway.
+   fun actor(token:String)=JSONObject(String(android.util.Base64.decode(token.split(".")[1],android.util.Base64.URL_SAFE or android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING),Charsets.UTF_8)).getString("sub")
+   clickTag("finance-action-b2_case_create");field("kind","solidarity");field("label","Synthetic private narrative");field("amount_xaf","500");field("due",due);field("reviewer",actor(controller));field("second_reviewer",actor(manager));field("solidarity_category","other");clickTag("finance-submit")
+   var caseId:String?=null
+   for(i in 1..25){val cases=snapshot(member).getJSONArray("cases");if(cases.length()>0){caseId=cases.getJSONObject(0).getString("id");break};Thread.sleep(400)}
+   val aid=caseId?:error("Native solidarity case not persisted")
+   fun caseRow()=snapshot(member).getJSONArray("cases").getJSONObject(0)
+   waitTag("finance-row-cases-"+aid);compose.onNodeWithTag("finance-row-cases-"+aid).assertTextContains("Demande confidentielle",substring=true)
+   assertFalse(caseRow().toString().contains("Synthetic private narrative"))
+   clickTag("finance-action-b2_case_submit");field("id",aid);clickTag("finance-submit")
+   var submitted=false;for(i in 1..25){if(caseRow().getString("state")=="submitted"){submitted=true;break};Thread.sleep(400)};assertTrue(submitted)
+   api.call("b2_case_review",args().put("id",aid).put("state","recorded").put("amount_xaf",300),controller)
+   api.call("b2_case_review",args().put("id",aid).put("state","recorded").put("amount_xaf",200),manager)
+   compose.onNodeWithText("Actualiser",substring=false).performScrollTo().performClick()
+   compose.waitUntil(45000){compose.onAllNodes(hasTestTag("finance-row-cases-"+aid) and hasText("disputed",substring=true)).fetchSemanticsNodes().isNotEmpty()}
+   clickTag("finance-action-b2_solidarity_appeal");field("id",aid);clickTag("finance-submit")
+   var appealed=false;for(i in 1..25){if(!caseRow().isNull("appeal_at")){appealed=true;break};Thread.sleep(400)};assertTrue(appealed)
+   waitTag("finance-appeal-"+aid);compose.onNodeWithTag("finance-appeal-"+aid).assertTextEquals("Recours en attente")
+   api.call("b2_solidarity_appeal_review",args().put("id",aid).put("amount_xaf",100),controller)
+   api.call("b2_solidarity_appeal_review",args().put("id",aid).put("amount_xaf",150),manager)
+   compose.onNodeWithText("Actualiser",substring=false).performScrollTo().performClick()
+   compose.waitUntil(45000){compose.onAllNodes(hasTestTag("finance-appeal-"+aid) and hasText("Désaccord persistant — aucune remise autorisée",substring=false)).fetchSemanticsNodes().isNotEmpty()}
+   assertTrue(runCatching{api.call("b2_case_close",args().put("id",aid),member)}.isFailure)
+   assertTrue(runCatching{api.call("b2_solidarity_remit",args().put("id",aid).put("amount_xaf",100),controller)}.isFailure)
+   assertEquals("disputed",caseRow().getString("state"));assertTrue(caseRow().isNull("appeal_resolved_at"))
   }finally{for(token in listOf(member,manager,controller))api.call("logout",token=token)}
   compose.onNodeWithText("Se déconnecter",substring=false).performScrollTo().performClick();visible("Connexion")
  }

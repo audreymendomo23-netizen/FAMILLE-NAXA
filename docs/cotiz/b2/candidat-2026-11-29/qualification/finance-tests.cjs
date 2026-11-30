@@ -496,7 +496,21 @@
  assert.equal(disputed.state,'disputed');assert.equal(disputed.appeal_resolved_at,null);assert.equal(Number(disputed.first_amount_xaf),300);assert.equal(Number(disputed.second_amount_xaf),200);assert.equal(Number(disputed.appeal_first_amount),100);assert.equal(Number(disputed.appeal_second_amount),150);
  for(const [action,token] of [['b2_case_close',b2member],['b2_solidarity_remit',b2controller],['b2_solidarity_ack',b2member],['b2_solidarity_appeal',b2member],['b2_solidarity_appeal_review',b2controller]])assert.notEqual((await gateway(action,{...cq,amount_xaf:100},token)).status,200);
  assert.deepEqual((await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===conflict.id),disputed);
+ const mobileCtx=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844}});
+ try{
+  const p=await mobileCtx.newPage();await p.goto('http://127.0.0.1:4173/');
+  await p.locator('input[name=phone]').first().fill('+237000000108');await p.locator('input[name=password]').fill(fixturePassword);
+  const auth=p.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');
+  await p.getByRole('button',{name:'Continuer',exact:true}).click();assert.equal((await auth).status(),200);
+  await p.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();
+  await p.getByTestId('cotiz-finance-group').selectOption(b2group);await p.getByTestId('cotiz-finance-cycle').selectOption(c.cycle_id);
+  const appeal=p.getByTestId('finance-appeal-'+conflict.id);await appeal.waitFor();
+  assert.equal(await appeal.textContent(),'Désaccord persistant — aucune remise autorisée');
+  const card=appeal.locator('..');assert.match(await card.textContent(),/100 \/ 150 FCFA/);assert(!String(await card.textContent()).includes(confidential.label));
+  await p.getByRole('button',{name:'Déconnexion',exact:true}).click();await p.getByRole('heading',{name:'Connexion',exact:true}).waitFor();
+ }finally{await mobileCtx.close()}
  console.log('COTIZ_B2_SOLIDARITY_PERSISTENT_DISAGREEMENT_NO_REMIT_OR_CLOSE_PASS');
+ console.log('COTIZ_B2_WEB_SOLIDARITY_DISAGREEMENT_VISIBLE_PASS');
  });
 
  await check('B2_32_CALENDAR_EXCEPTION_FREEZE_AND_ANCHOR_NO_DRIFT',async()=>{
