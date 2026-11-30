@@ -1936,3 +1936,11 @@ Client OAuth Web public fourni et confirmé par le propriétaire, projet loyable
 
 ### Signature Android / OAuth Drive (30/11/2026)
 Révision 0381ba09 : six campagnes terminées SUCCESS (46416635312, 46416635287, 46416635411, 46416635296, 46416635466, 46416635320). La configuration Web est intégrée et qualifiée localement ; OAuth réel reste à démontrer. Firebase ne présente aucune empreinte SHA selon le propriétaire. Préparation Gradle de la signature release opt-in et workflow manuel de qualification de l'APK par comparaison du SHA-1 ; aucune clé générée ou installée, aucun secret ajouté, aucune signature réelle ni publication. Guide LOYABLE_SIGNATURE_ANDROID.md ; clé stable sous contrôle propriétaire, création après vérification d'une éventuelle clé antérieure. CI debug inchangée. Android Drive direct encore à intégrer.
+
+
+### Certificat public communiqué par le propriétaire — 30/11/2026
+Package : `cm.naxa.loyable` ; alias : `loyable` ; fichier privé local : `loyable-release.p12`.
+- SHA-1 : `B9:A6:13:99:39:A3:0B:A8:08:A0:09:8F:E7:BA:63:66:E2:EA:DE:44`
+- SHA-256 : `EE:4A:E5:8C:EE:D8:7F:DD:95:76:F0:37:F2:BD:3B:2D:EA:DC:01:35:05:1A:22:58:00:0C:31:B7:7B:86:F4:93`
+- Validité déclarée : 30/11/2026 au 17/04/2054.
+Empreintes publiques reçues, pas encore vérifiées sur APK signé. Inscription Firebase et client OAuth Android à confirmer. Clé privée et mots de passe non reçus : conservation propriétaire et secrets de l'environnement CI dédié, jamais dans le code ni dans la base ou le Storage Supabase. Aucun déploiement, aucune dépense.
