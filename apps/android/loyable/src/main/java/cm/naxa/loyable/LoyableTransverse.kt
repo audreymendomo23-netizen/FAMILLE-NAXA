@@ -34,10 +34,12 @@ private fun eventId()=UUID.randomUUID().toString()
  suspend fun call(op:String,input:JSONObject=JSONObject())=withContext(Dispatchers.IO){if(op.startsWith("n5_"))api.b5Page(s,op,input)else api.transverse(s,op,input)}
  fun run(block:suspend ()->Unit){if(busy)return;busy=true;error="";scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){error=t[7]}finally{busy=false}}}
  val tabs=mutableListOf("notifications" to t[0],"support" to t[1],"faq" to t[2]);if(s.role in setOf("owner","manager","concierge"))tabs.add("security" to t[3]);if(s.role in setOf("tenant","owner","manager","concierge","publisher","support"))tabs.add("archive" to t[21])
+ if(s.role=="owner")tabs.add("backup" to (if(locale=="ar")"النسخ الاحتياطي" else if(locale=="en")"Profile — Backup" else "Profil — Sauvegarde"))
  if(s.role=="owner")tabs.add("assistant" to (if(locale=="ar")"المساعد العقاري" else if(locale=="en")"Property assistant" else "Assistant immobilier"))
  tabs.forEach{(id,label)->TextButton(onClick={tab=if(tab==id)"" else id},enabled=!busy){Text(label)}}
  TextButton(enabled=!busy,onClick={run{call("n6_locale_set",data("locale" to locale))}}){Text(t[5]+" · "+t[25])}
  when(tab){
+ "backup"->OwnerBackupPanel(api,s,locale)
  "assistant"->OwnerInsightPanel(api,s,locale)
  "faq"->LoyableFaq(locale)
  "notifications"->key(tab){
