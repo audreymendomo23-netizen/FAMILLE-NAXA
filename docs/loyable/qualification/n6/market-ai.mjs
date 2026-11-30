@@ -1,0 +1,59 @@
+// Public marketplace assistant: bounded deterministic interpretation, no fabricated listings.
+const cities=["douala","yaoundé","yaounde","bafoussam","garoua","maroua","bamenda","kribi","limbé","limbe","buéa","buea","ngaoundéré","ngaoundere","bertoua","ebolowa","edéa","edea"];
+const norm=x=>String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const types={chambre:/\b(chambre|room)\b/,studio:/\bstudio\b/,appartement:/\b(appartement|apartment|flat)\b/,maison:/\b(maison|house)\b/,villa:/\bvilla\b/,commercial:/\b(local commercial|shop|commercial)\b/};
+const features={parking:/\b(parking|garage|stationnement)\b/,balcon:/\b(balcon|balcony)\b/,meuble:/\b(meuble|furnished)\b/,climatisation:/\b(climatisation|climatise|air conditioning)\b/};
+const textKeys=["city","neighborhood","property_type"];const numberKeys=["max_rent","max_caution","min_rent","bedrooms"];
+export function cleanCriteria(p={}){
+ if(!p||typeof p!=="object"||Array.isArray(p)||Object.keys(p).some(k=>![...textKeys,...numberKeys,"features"].includes(k)))throw Error("criteria");
+ const out={};
+ for(const k of textKeys)if(p[k]!==undefined){if(typeof p[k]!=="string"||!p[k].trim()||p[k].length>80||/[\r\n]/.test(p[k]))throw Error("criteria");out[k]=p[k].trim()}
+ if(out.property_type&&!Object.hasOwn(types,out.property_type))throw Error("type");
+ for(const k of numberKeys)if(p[k]!==undefined){if(!Number.isSafeInteger(p[k])||p[k]<1||p[k]>(k==="bedrooms"?20:1000000000))throw Error("amount");out[k]=p[k]}
+ if(out.min_rent&&out.max_rent&&out.min_rent>out.max_rent)throw Error("range");
+ if(p.features!==undefined){if(!Array.isArray(p.features)||p.features.length>4||p.features.some(k=>!Object.hasOwn(features,k)))throw Error("features");out.features=[...new Set(p.features)]}
+ return out;
+}
+export function interpret(message,previous={}){
+ if(typeof message!=="string"||!message.trim()||message.length>500)throw Error("message");
+ const q=norm(message),p=cleanCriteria(previous);
+ if(/\b(nouvelle recherche|recommencer|reset|start over)\b/.test(q))return {criteria:{},intent:"clarify"};
+ if(/\b(compar|compare|moins cher|cheapest|caution|avance|emmenager)\w*/.test(q)&&!/\b(cherche|search|maximum|max|moins de|budget)\b/.test(q))return {criteria:p,intent:"compare"};
+ const next={...p};let changed=false;
+ const city=cities.find(x=>new RegExp("\\b"+norm(x)+"\\b").test(q));if(city){if(norm(next.city)!==norm(city))delete next.neighborhood;next.city=city;changed=true}
+ const district=q.match(/(?:quartier|neighborhood)\s*[:=]?\s*([a-z][a-z -]{1,45}?)(?=\s+(?:avec|pour|a moins|moins de|budget|max|et|with|under|at)\b|[,.;!?]|$)/);
+ if(district){next.neighborhood=district[1].trim();changed=true}
+ // Explicit two-bedroom phrase is not a room rental.
+ const beds=q.match(/\b(\d{1,2}|une?|deux|trois|quatre|one|two|three|four)\s+(?:chambres?|bedrooms?)\b/);
+ if(beds){const words={un:1,une:1,deux:2,trois:3,quatre:4,one:1,two:2,three:3,four:4};next.bedrooms=words[beds[1]]??Number(beds[1]);changed=true}
+ for(const [k,re] of Object.entries(types))if(re.test(q)&&!(k==="chambre"&&beds)){next.property_type=k;changed=true;break}
+ const budget=q.match(/(?:budget(?: de)?|moins de|maximum|max(?:imum)?|under|up to|jusqu'a|loyer(?: de)?)\s*[:=]?\s*(\d[\d .]*)(?:\s*(k|mille|thousand))?/);
+ if(budget){const v=Number(budget[1].replace(/[ .]/g,""))*(budget[2]?1000:1);if(v>0&&v<=1000000000){next.max_rent=v;changed=true}}
+ const fs=Object.entries(features).filter(([,re])=>re.test(q)).map(([k])=>k);if(fs.length){next.features=[...new Set([...(next.features??[]),...fs])];changed=true}
+ // Never silently remove an explicit criterion. Unrecognized requests prompt clarification.
+ return {criteria:cleanCriteria(next),intent:changed?"search":"clarify"};
+}
+export function rankListings(rows,criteria){
+ const p=cleanCriteria(criteria);
+ if(!Array.isArray(rows))throw Error("catalog");
+ const valid=rows.filter(r=>{
+  if(!r||r.availability!=="available"||typeof r.id!=="string"||typeof r.title!=="string")return false;
+  const n=Number(r.rent);if(!Number.isFinite(n)||n<=0||p.max_rent&&n>p.max_rent||p.min_rent&&n<p.min_rent)return false;
+  if(p.city&&norm(r.city)!==norm(p.city)||p.neighborhood&&norm(r.neighborhood)!==norm(p.neighborhood)||p.property_type&&norm(r.property_type)!==norm(p.property_type))return false;
+  if(p.max_caution&&(r.caution==null||Number(r.caution)>p.max_caution))return false;
+  const text=norm(r.title+" "+r.description);
+  if(p.features?.some(k=>!features[k].test(text)||new RegExp("(?:sans|no|without|pas de)\\s+"+k).test(text)))return false;
+  if(p.bedrooms){const words=["","(?:1|une?|one)","(?:2|deux|two)","(?:3|trois|three)","(?:4|quatre|four)"];if(!new RegExp("\\b"+(words[p.bedrooms]??p.bedrooms)+"\\s+(?:chambres?|bedrooms?)\\b").test(text))return false}
+  return true;
+ }).sort((a,b)=>Number(a.rent)-Number(b.rent)||a.id.localeCompare(b.id));
+ return valid.slice(0,5).map(r=>{const rent=Number(r.rent),c=r.caution==null?null:Number(r.caution),a=r.advance_months==null?null:Number(r.advance_months),total=Number.isSafeInteger(rent)&&Number.isSafeInteger(c)&&c>=0&&Number.isSafeInteger(a)&&a>=1&&Number.isSafeInteger(rent*a+c)?rent*a+c:null;return {id:r.id,title:r.title,city:r.city,neighborhood:r.neighborhood,rent,caution:c,advance_months:a,entry_total:total}});
+}
+export async function marketReply(message,previous,search){
+ const parsed=interpret(message,previous);
+ if(parsed.intent==="clarify")return {...parsed,rows:[],partial:false};
+ const {features,bedrooms,...filters}=parsed.criteria;
+ if(!Object.keys(parsed.criteria).length)return {...parsed,intent:"clarify",rows:[],partial:false};
+ const result=await search({...filters,limit:100,offset:0});
+ if(!result||!Array.isArray(result.rows))throw Error("catalog");
+ return {...parsed,rows:rankListings(result.rows,parsed.criteria),partial:result.has_more===true};
+}
