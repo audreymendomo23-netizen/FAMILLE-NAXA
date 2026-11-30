@@ -1291,3 +1291,18 @@ begin
 end $f$;
 revoke all on function public.ly_n6_market_ai_take(text,uuid) from public,anon,authenticated;
 grant execute on function public.ly_n6_market_ai_take(text,uuid) to service_role;
+
+-- Same singleton global provider ceiling as authenticated owner assistant.
+create function public.ly_n6_market_ai_provider_reserve(p_key text,p_nonce uuid)
+returns boolean language plpgsql volatile security invoker set search_path=pg_catalog,public as $f$
+declare t timestamptz:=clock_timestamp(); d date:=(t at time zone 'UTC')::date; accepted boolean;
+begin
+ if not exists(select 1 from public.ly_n6_market_ai_quota where day=(t at time zone 'Africa/Douala')::date and ip_key=p_key and p_nonce=any(nonces)) then return false;end if;
+ insert into public.ly_n6_ai_budget(id,day_utc,attempts,last_attempt) values(true,d,1,t)
+ on conflict(id) do update set day_utc=d,attempts=case when ly_n6_ai_budget.day_utc=d then ly_n6_ai_budget.attempts+1 else 1 end,last_attempt=t
+ where ly_n6_ai_budget.last_attempt<=t-interval '60 seconds' and (ly_n6_ai_budget.day_utc<d or (ly_n6_ai_budget.day_utc=d and ly_n6_ai_budget.attempts<20))
+ returning true into accepted;
+ return coalesce(accepted,false);
+end $f$;
+revoke all on function public.ly_n6_market_ai_provider_reserve(text,uuid) from public,anon,authenticated;
+grant execute on function public.ly_n6_market_ai_provider_reserve(text,uuid) to service_role;
