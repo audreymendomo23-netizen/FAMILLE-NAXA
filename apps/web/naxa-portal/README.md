@@ -7,3 +7,5 @@ Médias : 14 ressources existantes liées aux produits, copiées avec hash Git, 
 Livechat candidat : Pages Functions dans functions/api/livechat.js ; root du projet inchangé. Activation uniquement après qualification et installation des RPC CONTROL : NAXA_CHAT_ENABLED=1, secrets serveur NAXA_CHAT_SERVICE_KEY et NAXA_CHAT_RATE_SECRET (32+ caractères). Ne jamais placer les secrets dans dist, Git ou variables frontend. La passerelle utilise uniquement FAMILLE-NAXA. Aucune activation effectuée.
 
 Refonte de découverte (30/11) : 13 parcours d’usage illustratifs FR/EN, menu natif, deuxième accès depuis le hero, espace Android/Web avec 13 lignes et logos authentiques. Aucun lien de release non admis. Tests de régression ajoutés. Aucune activation du domaine officiel.
+
+Refonte institutionnelle 30/11 : accueil en récit, vitrine de trois usages, navigation principale simplifiée, catalogue en compositions éditoriales, navigation d’ancrages sur chaque produit, 30 ressources dont 6 nouvelles copies exactes. Les 90 routes et l’admission des releases restent inchangées.
