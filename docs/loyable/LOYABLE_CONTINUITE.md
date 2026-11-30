@@ -1866,3 +1866,7 @@ Première recette dual-schema 46381686921 : transport signé vert, SQL bloqué a
 
 ### CAP-24 — pagination serveur et accès direct (30/11)
 Base 15cd23661bda378813d40b29009f5e69e9892f5c. Recherche publique et authentifiée : offset borné syntaxiquement, ordre stable existant, filtre listing_id soumis aux mêmes conditions de visibilité. Six assertions SQL supplémentaires, aucune modification CAP-28–30. Recette automatique à contrôler, UI pagination et tests >100 annonces restent ouverts. Aucun déploiement.
+
+
+### Reprise Marketplace demandée — 30 novembre 2026
+Tâches planifiées désactivées sur demande (5 actives suspendues, 0 active après vérification). Priorité CAP-24/25/26 désormais avant Drive et IA. 15cd2366 : 22/22 jobs, interconnexion 4/4 incluant build Android donneur. 1f1b42a0 : 10 rouges, erreur SQL ligne 168. Audit diff : +448 lignes provenant d'une expansion de remplacement avec le motif JavaScript dollar-apostrophe ; trois duplications du suffixe, deux regex tronquées, filtre ville coupé. Préfixe et suffixe final identiques à la base qualifiée. Reconstruction ciblée de la seule fonction de recherche, maintien intégral du reste N5 et des six tests du candidat ; pagination bornée (1–100), offset, next_offset, has_more, ordre stable, filtre identifiant soumis à la même visibilité. Recette 102 annonces et pages disjointes ajoutée. Aucun rollback de branche, aucune modification de la maintenance/Drive/IA. Qualification à vérifier.

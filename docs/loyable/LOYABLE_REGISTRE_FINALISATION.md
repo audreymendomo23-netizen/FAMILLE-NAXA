@@ -68,3 +68,6 @@ CAP-27 candidat devis détaillés, versions, décisions, transmission signée et
 CAP-27/28 : candidat réception missions et devis via identité native NAXA SERVICES, retour signé et clôture LOYABLE. Contrôle de l'autorisation côté serveur. Hébergement, cartographie des prestataires, configuration des deux secrets et endpoints, qualification réelle et Web donneur restent à confirmer. Correction Chromium en qualification.
 
 Interconnexion : SQL de bout en bout et retour HMAC prouvés sur 87f487b0. Nouveau candidat donneur 13bdd4e686998d0b6f4c659a52e42c3a97d2ab6b sur base récente, Web/Android, messagerie aller-retour et lecture ajoutées côté LOYABLE ; recettes en cours. Hébergement, configuration et interactions donneur réelles restent ouverts.
+
+## Priorité révisée 30/11
+Marketplace CAP-24/25/26 engagé maintenant sur demande explicite, avant Drive et IA. Corriger régression N5 issue de 1f1b42a0 et préserver interconnexion qualifiée 15cd2366. Première tranche : pagination serveur, accès direct, visibilité et test >100 annonces. Recettes en cours.

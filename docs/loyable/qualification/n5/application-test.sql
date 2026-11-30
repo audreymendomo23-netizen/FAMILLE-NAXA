@@ -56,6 +56,16 @@ begin
   r:=public.ly_n5_market_search('{}');
   if jsonb_array_length(public.ly_n5_market_search(jsonb_build_object('listing_id',r->'rows'->0->>'id'))->'rows')<>1 then raise exception 'direct visible listing';end if;
   if jsonb_array_length(public.ly_n5_market_search(jsonb_build_object('listing_id',gen_random_uuid()))->'rows')<>0 then raise exception 'unknown listing';end if;
+  -- More than 100 actual listings, stable order and no overlap, with strict input validation.
+  insert into public.ly_property_unit(id,org_id,site_id,label) select gen_random_uuid(),o1,s1,'Page fixture '||i from generate_series(1,101) i;
+  insert into public.ly_n5_listing(id,org_id,unit_id,actor,title,description,city,neighborhood,property_type,rent,partner,state)
+   select gen_random_uuid(),o1,u.id,owner,u.label,'Synthetic public pagination description','Douala','Akwa','studio',20000,true,'published' from public.ly_property_unit u where u.org_id=o1 and u.label like 'Page fixture %';
+  r:=public.ly_n5_market_search('{"limit":100}');q:=public.ly_n5_market_search('{"offset":100,"limit":100}');
+  if jsonb_array_length(r->'rows')<>100 or r->>'next_offset' is distinct from '100' or r->>'has_more' is distinct from 'true' or jsonb_array_length(q->'rows')<>2 or q->>'has_more' is distinct from 'false' then raise exception 'pagination boundary';end if;
+  if exists(select 1 from jsonb_array_elements(r->'rows') a join jsonb_array_elements(q->'rows') b on a->>'id'=b->>'id') then raise exception 'overlapping pages';end if;
+  if public.ly_n5_market_search('{"limit":100}') is distinct from r or jsonb_array_length(public.ly_n5_market_search('{"limit":101}')->'rows')<>0 or jsonb_array_length(public.ly_n5_market_search('{"offset":null}')->'rows')<>0 then raise exception 'unstable or invalid paging';end if;
+  delete from public.ly_n5_listing where org_id=o1 and title like 'Page fixture %';
+  delete from public.ly_property_unit where org_id=o1 and label like 'Page fixture %';
   update public.ly_bill_subscription set valid_until=now()-interval '1 hour' where org_id=o1;
   if jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>0 then raise exception 'expired listing visible';end if;
   update public.ly_bill_subscription set valid_until=now()+interval '1 hour' where org_id=o1;
