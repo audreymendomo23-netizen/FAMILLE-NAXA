@@ -53,7 +53,8 @@ create or replace function public.zp_workspace_inbox(p_access text,p_site uuid) 
 declare m public.zp_members;manage boolean;begin
  m:=public.zp_business_actor(p_access,p_site);manage:=m.role_code in ('promoteur','manager');
  return coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc,x.event_key) from (
- select q.*,exists(select 1 from public.zp_inbox_reads r where r.member_id=m.id and r.site_id=p_site and r.event_key=q.event_key) as is_read from (
+ select q.*,exists(select 1 from public.zp_inbox_reads r where r.member_id=m.id and r.site_id=p_site and r.event_key=q.event_key) as is_read,
+ coalesce((select a.archived from public.zp_inbox_archives a where a.org_id=m.org_id and a.member_id=m.id and a.site_id=p_site and a.event_key=q.event_key),false) as is_archived from (
  select 'work:'||w.id||':'||w.state||':'||extract(epoch from w.updated_at)::text event_key,w.kind code,w.title label,w.updated_at created_at,case w.kind when 'shift' then 'planning' when 'objective' then 'objectives' when 'training' then 'training' when 'incident' then 'incidents' else 'tickets' end target
  from public.zp_work_items w where w.org_id=m.org_id and w.site_id=p_site and (manage or w.author_id=m.id or w.assignee_id=m.id) and w.kind<>'ticket'
  union all select e.event_key,'ticket_'||e.state,w.title,e.created_at,'tickets' from public.zp_ticket_events e join public.zp_work_items w on (w.id,w.org_id,w.site_id)=(e.work_id,e.org_id,e.site_id) where e.org_id=m.org_id and e.site_id=p_site and (manage or w.author_id=m.id or w.assignee_id=m.id)
