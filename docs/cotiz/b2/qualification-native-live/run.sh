@@ -63,12 +63,31 @@ do $fixture$ declare m uuid; o uuid; r uuid; begin
  ('90000000-0000-4000-8000-000000000007','90000000-0000-4000-8000-000000000002',r,103,100,(now() at time zone 'Africa/Douala')::date-2,'special','Fixture étrangère');
  update public.cz_b2_cycles set reminder_days=3 where id='90000000-0000-4000-8000-000000000002';
  insert into public.cz_b2_turns(id,cycle_id,position,member_id,part_no) values('90000000-0000-4000-8000-000000000004','90000000-0000-4000-8000-000000000002',1,m,1);
+ if current_setting('server_version_num')::int<170000 then raise exception 'unexpected database';end if;
+ insert into public.cz_b1_groups(id,creator,dossier,state) values('90000000-0000-4000-8000-000000000011',o,'{"name":"Native DRAW Fixture","capacity_max":3,"visibility":"private","beneficiary_method":"random"}','active');
+ insert into public.cz_b1_memberships values('90000000-0000-4000-8000-000000000011',m,true),('90000000-0000-4000-8000-000000000011',o,true),('90000000-0000-4000-8000-000000000011',r,true);
+ insert into public.cz_b1_mandates(group_id,member_id,role,state) values('90000000-0000-4000-8000-000000000011',r,'controller','pending');
+ update public.cz_b1_mandates set state='accepted' where group_id='90000000-0000-4000-8000-000000000011' and member_id=r;
+ insert into public.cz_b2_cycles(id,group_id,label,mode,state,rules_version,unit_xaf,due) values('90000000-0000-4000-8000-000000000012','90000000-0000-4000-8000-000000000011','Native DRAW Cycle','random','draft',1,100,'2027-01-01');
+ insert into public.cz_b2_parts(cycle_id,member_id,parts) values('90000000-0000-4000-8000-000000000012',m,2),('90000000-0000-4000-8000-000000000012',r,1);
 end $fixture$;
 SQL
 # Recheck after fixture creation and restore the reverse mapping in case ADB reconnected.
 adb_ready
 adb reverse tcp:4443 tcp:4443
 adb reverse --list | grep -F 'tcp:4443 tcp:4443'
+if [ "${COTIZ_DRAW_ONLY:-0}" = 1 ]; then
+ gradle -p "$LAB" --no-daemon --max-workers=2 -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.DrawNativeLiveTest :cotiz:connectedDebugAndroidTest
+ psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+do $$begin
+ if (select draw_record->>'state' from public.cz_b2_cycles where id='90000000-0000-4000-8000-000000000012') is distinct from 'official' then raise exception 'native official missing';end if;
+ if (select count(*) from public.cz_b2_turns where cycle_id='90000000-0000-4000-8000-000000000012')<>3 then raise exception 'native turns missing';end if;
+ if (select jsonb_array_length(draw_record->'contests') from public.cz_b2_cycles where id='90000000-0000-4000-8000-000000000012')<>1 then raise exception 'native contest missing';end if;
+end $$;
+SQL
+ echo COTIZ_DRAW_NATIVE_REAL_THREE_ACTORS_MINUTES_PASS
+ exit 0
+fi
 if ! gradle -p "$LAB" --no-daemon --max-workers=2 -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.B2NativeLiveTest :cotiz:connectedDebugAndroidTest; then
   echo '::error::COTIZ_NATIVE_CONNECTED_TEST_FAILED'
   adb devices -l || true
