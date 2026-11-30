@@ -108,9 +108,10 @@ begin
  perform 1 from public.cz_b1_groups where id=g for update;
  privileged:=has_role(g,p_actor,array['president','secretary','meetings']);
  specialist:=has_role(g,p_actor,array['discipline','mediator']);
+ if p_action in ('case_response','case_appeal','case_close','case_decision','mediation_record','mediator','triage','discipline_response','discipline_decision','discipline_appeal','appeal_review','appeal_response','review','handover_review','acceptance','delegation','certificate','verification','trust_read','trust_resolve') then raise exception 'use_b3_finalization_domain';end if;
  if p_action='trust_read' then return jsonb_build_object('internal',facts(g,p_actor),'personal',(select jsonb_build_object('history',case when count(*)=0 then 'insufficient' else 'verified_facts' end,'cycles',count(*),'score',null,'formula_version',null) from public.cz_b2_cycles c join public.cz_b2_parts pp on pp.cycle_id=c.id where pp.member_id=p_actor and c.state='closed'));end if;
  if p_action='record_list' then
- return coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc) from (select * from records where group_id=g and (owner=p_actor or subject=p_actor or reviewer=p_actor or (privileged and kind in ('meeting','candidacy','mandate','handover','minutes','rules'))) order by created_at desc limit 100)x),'[]');end if;
+ return coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc) from (select rr.* from records rr where rr.group_id=g and (rr.owner=p_actor or rr.subject=p_actor or rr.reviewer=p_actor or (privileged and rr.kind in ('meeting','candidacy','mandate','handover','minutes','rules'))) order by rr.created_at desc limit 100)x),'[]');end if;
  if p_action='notices' then return coalesce((select jsonb_agg(to_jsonb(x)) from notices x where group_id=g and member_id=p_actor),'[]');end if;
  if p_action='results' then return coalesce((select jsonb_agg(jsonb_build_object('election_id',x.election_id,'round',x.round,'result',x.result)) from round_results x join elections e on e.id=x.election_id where e.group_id=g),'[]');end if;
  if p_action='certificate_list' then return coalesce((select jsonb_agg(to_jsonb(x)) from certificates x where group_id=g and (member_id=p_actor or issuer=p_actor)),'[]');end if;
