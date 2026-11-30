@@ -66,7 +66,8 @@
       "scenarios": [
         "B2_28_RECURRING_CALENDAR_ANCHOR_AND_NEW_DRAFT",
         "B2_32_CALENDAR_EXCEPTION_FREEZE_AND_ANCHOR_NO_DRIFT",
-        "B2_44_CM_HOLIDAY_AUTOMATION_AND_LUNAR_LOCK"
+        "B2_44_CM_HOLIDAY_AUTOMATION_AND_LUNAR_LOCK",
+        "B2_57_VERSIONED_NATIONAL_CALENDAR_UPDATE_AND_FROZEN_DRAFT"
       ],
       "residual": "External official calendar updates and variant dates"
     },

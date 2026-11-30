@@ -92,11 +92,21 @@ jobs:
           sed -i 's/^major_version = .*/major_version = 17/' supabase/config.toml
           python3 - <<'PY'
           from pathlib import Path
-          import re, tomllib
+          import re, tomllib, socket
           p=Path('supabase/config.toml'); s=p.read_text()
           pat=r'(?m)^\[auth\.mfa\.totp\]\s*\n(?:(?!^\[)[^\n]*\n)*'
           assert len(list(re.finditer(pat,s)))==1
           s=re.sub(pat,'[auth.mfa.totp]\nenroll_enabled = true\nverify_enabled = true\n\n',s)
+          # Avoid the default 54322 port (already occupied on a previous runner).
+          reserved=[]
+          try:
+              for section,key in [('api','port'),('db','port'),('db','shadow_port')]:
+                  sock=socket.socket();sock.bind(('127.0.0.1',0));reserved.append(sock)
+                  pattern=r'(?m)(^\['+re.escape(section)+r'\]\s*\n(?:(?!^\[)[^\n]*\n)*?^'+key+r'\s*=\s*)\d+'
+                  s,n=re.subn(pattern,lambda m:m.group(1)+str(sock.getsockname()[1]),s)
+                  assert n==1,(section,key)
+          finally:
+              for sock in reserved:sock.close()
           cfg=tomllib.loads(s);assert cfg['auth']['mfa']['totp']['verify_enabled'] is True
           p.write_text(s)
           PY

@@ -93,6 +93,7 @@ insert into public.cz_b2_cash_counts(cashbox_id,actor,verified_by,expected_xaf,o
 insert into public.cz_b2_cash_periods(cashbox_id,kind,from_date,through_date,requested_by,approved_by,state,report,closed_at) values ('88888888-8888-4888-8888-000000000019','day','2026-01-01','2026-01-01','11111111-1111-4111-8111-111111111111','77777777-7777-4777-8777-777777777777','closed','{"documented_balance_xaf":500,"custody":false}',now());
 insert into public.cz_b2_obligations(id,cycle_id,member_id,part_no,amount_xaf,due,kind,label) values ('88888888-8888-4888-8888-000000000021','88888888-8888-4888-8888-000000000015','11111111-1111-4111-8111-111111111111',101,50,'2026-01-01','special','Synthetic special contribution');
 insert into public.cz_b2_reminder_reads(obligation_id,member_id,stage) values ('88888888-8888-4888-8888-000000000021','11111111-1111-4111-8111-111111111111','overdue');
+insert into public.cz_b2_holiday_calendars(year,revision,official_source,confirmed_dates) values(2030,1,'SYNTHETIC RESTORE FIXTURE ONLY',array[date '2030-03-01',date '2030-06-01']);
 create table public.other_app_sentinel(secret text);
 insert into public.other_app_sentinel values ('synthetic-not-for-cotiz');
 SQL
@@ -101,7 +102,7 @@ pg_dump -d cotiz_backup_source --format=custom --data-only --table='public.cz_b1
 pg_restore --list "$tmp/raw.dump" > "$tmp/toc"
 if grep -Eq 'other_app_sentinel|TABLE DATA auth |TABLE DATA storage ' "$tmp/toc"; then exit 1; fi
 test "$(grep -c 'TABLE DATA public cz_b1_' "$tmp/toc")" = 21
-test "$(grep -c 'TABLE DATA public cz_b2_' "$tmp/toc")" = 28
+test "$(grep -c 'TABLE DATA public cz_b2_' "$tmp/toc")" = 29
 node "$0".cjs "$tmp"
 # Restore data before installing capacity trigger; FKs remain enabled. Historic suspended memberships must survive.
 pg_restore -d cotiz_backup_target --data-only --exit-on-error --no-owner --no-acl "$tmp/restored.dump"
@@ -115,7 +116,7 @@ select format('select %L || '':'' || md5(coalesce(string_agg(to_jsonb(t)::text,'
 SQL
 done
 cmp "$tmp/cotiz_backup_source.digest" "$tmp/cotiz_backup_target.digest"
-test "$(wc -l < "$tmp/cotiz_backup_target.digest")" = 49
+test "$(wc -l < "$tmp/cotiz_backup_target.digest")" = 50
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_target <<'SQL'
 begin;
 update public.cz_b1_devices set revoked_at=coalesce(revoked_at,now());
@@ -134,7 +135,8 @@ begin
  if (select count(*) from storage.buckets where id in ('cotiz-kyc-private','cotiz-avatar-private') and not public)<>2 then raise exception 'storage configuration'; end if;
  if not exists(select 1 from pg_trigger where tgname='cz_b1_capacity_guard' and tgenabled='O') then raise exception 'capacity guard missing'; end if;
  if has_table_privilege('service_role','public.cz_b1_audit','UPDATE,DELETE,TRUNCATE') then raise exception 'mutable audit'; end if;
- if (select count(*) from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity)<>28 then raise exception 'B2 RLS';end if;
+ if (select count(*) from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity)<>29 then raise exception 'B2 RLS';end if;
+ if (select count(*) from public.cz_b2_holiday_calendars where year=2030 and revision=1 and official_source='SYNTHETIC RESTORE FIXTURE ONLY')<>1 or has_table_privilege('service_role','public.cz_b2_holiday_calendars','INSERT,UPDATE,DELETE,TRUNCATE') then raise exception 'calendar revision integrity';end if;
  if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname like 'cz_b2_%' and c.relkind='r' and (has_table_privilege('anon',c.oid,'SELECT') or has_table_privilege('authenticated',c.oid,'SELECT'))) then raise exception 'B2 client privilege';end if;
  if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname in ('cz_b2_ledger','cz_b2_discrepancy_events','cz_b2_evidence','cz_b2_closure_reports','cz_b2_payment_batches','cz_b2_reminder_reads') and (has_table_privilege('service_role',c.oid,'UPDATE') or has_table_privilege('service_role',c.oid,'DELETE') or has_table_privilege('service_role',c.oid,'TRUNCATE'))) then raise exception 'B2 mutable register';end if;
  if (select sum(amount_xaf) from public.cz_b2_ledger)<>1000 or (select count(*) from public.cz_b2_closure_reports where report->>'custody'='false' and report->>'declared_xaf'='1000')<>1 then raise exception 'B2 archive lost';end if;
@@ -155,4 +157,4 @@ begin
 end $$;
 commit;
 SQL
-echo COTIZ_B1_B2_SQL_RESTORE_PASS_49_TABLES
+echo COTIZ_B1_B2_SQL_RESTORE_PASS_50_TABLES

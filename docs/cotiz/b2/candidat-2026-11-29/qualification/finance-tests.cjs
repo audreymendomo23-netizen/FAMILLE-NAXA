@@ -1017,3 +1017,25 @@
  await ok('logout',{},peerToken);
  console.log('COTIZ_B2_56_PRIVATE_TURN_STRICT_NULL_ACL_PASS');
  });
+
+ await check('B2_57_VERSIONED_NATIONAL_CALENDAR_UPDATE_AND_FROZEN_DRAFT',async()=>{
+ const g=await collectiveFixture('fixed','Fixture versioned national calendar','COTIZ:B2:holiday_policy=next_open_day; COTIZ:B2:holiday_calendar=CM','monthly');
+ const payload={...g,label:'Fixture future calendar',mode:'fixed',amount_xaf:100,due:'2030-03-01',recurrence:'monthly'};
+ assert.notEqual((await gateway('b2_cycle_create',payload,uiToken)).status,200,'no invented future calendar');
+ const acl=(await db.query("select has_table_privilege('authenticated','public.cz_b2_holiday_calendars','SELECT') a,has_table_privilege('service_role','public.cz_b2_holiday_calendars','INSERT,UPDATE,DELETE,TRUNCATE') b")).rows[0];assert.equal(acl.a,false);assert.equal(acl.b,false);
+ // These dates are deliberately synthetic and exist solely in the disposable test database.
+ await db.query("insert into public.cz_b2_holiday_calendars(year,revision,official_source,confirmed_dates) values(2030,1,'SYNTHETIC TEST ONLY - NOT OFFICIAL',array[date '2030-03-01',date '2030-06-01'])");
+ await assert.rejects(db.query("insert into public.cz_b2_holiday_calendars(year,revision,official_source,confirmed_dates) values(2030,2,'SYNTHETIC TEST INVALID',array[date '2031-03-01',date '2030-06-01'])"));
+ const first=(await ok('b2_cycle_create',payload,uiToken)).id;
+ const row=async id=>(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===id);
+ assert.equal((await row(first)).due,'2030-03-02');assert.equal((await row(first)).national_calendar_version,'CM-2030-r1');
+ const frozen=(await ok('b2_cycle_create',{...payload,label:'Fixture frozen revision'},uiToken)).id,c={...g,cycle_id:frozen};
+ await ok('b2_parts_set',{...c,member_id:b2memberId,parts:1},uiToken);await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:1,position:1},uiToken);await ok('b2_turn_plan_approve',c,b2controller);
+ await db.query("insert into public.cz_b2_holiday_calendars(year,revision,official_source,confirmed_dates) values(2030,2,'SYNTHETIC TEST REVISION ONLY',array[date '2030-03-02',date '2030-06-01'])");
+ assert.equal((await row(frozen)).due,'2030-03-02');assert.equal((await row(frozen)).national_calendar_version,'CM-2030-r1');
+ assert.notEqual((await gateway('b2_calendar_holiday',c,uiToken)).status,200,'approved plan cannot be changed');
+ assert.notEqual((await gateway('b2_calendar_holiday',{...g,cycle_id:first},b2member)).status,200,'member cannot refresh calendar');
+ await ok('b2_calendar_holiday',{...g,cycle_id:first},uiToken);const refreshed=await row(first);assert.equal(refreshed.due,'2030-03-01');assert.equal(refreshed.nominal_due,'2030-03-01');assert.equal(refreshed.calendar_anchor,'2030-03-01');assert.equal(refreshed.national_calendar_version,'CM-2030-r2');
+ const latest=(await ok('b2_cycle_create',{...payload,label:'Fixture latest revision'},uiToken)).id;assert.equal((await row(latest)).national_calendar_version,'CM-2030-r2');assert.equal((await row(latest)).due,'2030-03-01');
+ console.log('COTIZ_B2_57_CALENDAR_VERSION_UPDATE_FROZEN_PLAN_PASS');
+ });

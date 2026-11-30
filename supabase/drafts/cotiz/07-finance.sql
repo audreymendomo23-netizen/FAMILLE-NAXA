@@ -60,10 +60,33 @@ create index cz_b2_obligation_member on public.cz_b2_obligations(cycle_id,member
 create index cz_b2_declaration_obligation on public.cz_b2_declarations(obligation_id);
 create index cz_b2_cases_owner on public.cz_b2_cases(cycle_id,owner);
 -- CM-2026-11-30: Loi 73/5 modifiée 76/8; 2026 Ramadan: avis BVMAC 009/2026; Tabaski: https://www.bvm-ac.org/echos-du-marche/avis-n035-2026-bvmac-dg-relatif-a-la-journee-du-mercredi-27-mai-2026/ . Dates lunaires 2027 prévisionnelles, aucune automaticité avant confirmation.
+-- Annual calendar revisions: only an authorized database operator can register an official source.
+-- No dates are inferred and no existing calendar version can be overwritten by the gateway.
+create function public.cz_b2_calendar_dates_valid(p_year integer,p_dates date[]) returns boolean language sql immutable security invoker set search_path=pg_catalog as $valid$
+ select coalesce(cardinality(p_dates) between 2 and 40 and array_ndims(p_dates)=1 and not exists(select 1 from unnest(p_dates) as x(d) where d is null or extract(year from d)<>p_year) and (select count(distinct d) from unnest(p_dates) x(d))=cardinality(p_dates),false)
+$valid$;
+revoke all on function public.cz_b2_calendar_dates_valid(integer,date[]) from public,anon,authenticated;
+grant execute on function public.cz_b2_calendar_dates_valid(integer,date[]) to service_role;
+create table public.cz_b2_holiday_calendars(
+ year integer not null check(year between 2026 and 2100),
+ revision integer not null check(revision between 1 and 99999),
+ official_source text not null check(length(trim(official_source)) between 12 and 500),
+ confirmed_dates date[] not null check(public.cz_b2_calendar_dates_valid(year,confirmed_dates)),
+ registered_at timestamptz not null default now(),
+ primary key(year,revision)
+);
+alter table public.cz_b2_holiday_calendars enable row level security;
+revoke all on public.cz_b2_holiday_calendars from public,anon,authenticated,service_role;
+grant select on public.cz_b2_holiday_calendars to service_role;
+create function public.cz_b2_cm_revision(p_date date) returns text language sql stable security invoker set search_path=pg_catalog,public as $revision$
+ select 'CM-'||year::text||'-r'||revision::text from public.cz_b2_holiday_calendars where year=extract(year from p_date)::int order by revision desc limit 1
+$revision$;
+revoke all on function public.cz_b2_cm_revision(date) from public,anon,authenticated;
+grant execute on function public.cz_b2_cm_revision(date) to service_role;
 create function public.cz_b2_cm_holiday(p_date date,p_rules text) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $holiday$
  select exists(select 1 from unnest(string_to_array(coalesce(p_rules,''),';')) x(rule) where trim(x.rule)='COTIZ:B2:holiday='||to_char(p_date,'YYYY-MM-DD'))
  or (exists(select 1 from unnest(string_to_array(coalesce(p_rules,''),';')) x(rule) where trim(x.rule)='COTIZ:B2:holiday_calendar=CM')
- and (to_char(p_date,'MM-DD') in ('01-01','02-11','05-01','05-20','08-15','12-25') or p_date in (date '2026-03-20',date '2026-04-03',date '2026-05-14',date '2026-05-27',date '2027-03-26',date '2027-05-06')))
+ and (to_char(p_date,'MM-DD') in ('01-01','02-11','05-01','05-20','08-15','12-25') or case when public.cz_b2_cm_revision(p_date) is not null then exists(select 1 from public.cz_b2_holiday_calendars h where h.year=extract(year from p_date)::int and h.revision=(select max(r.revision) from public.cz_b2_holiday_calendars r where r.year=h.year) and p_date=any(h.confirmed_dates)) else p_date in (date '2026-03-20',date '2026-04-03',date '2026-05-14',date '2026-05-27',date '2027-03-26',date '2027-05-06') end))
 $holiday$;
 revoke all on function public.cz_b2_cm_holiday(date,text) from public,anon,authenticated;
 grant execute on function public.cz_b2_cm_holiday(date,text) to service_role;
@@ -216,9 +239,9 @@ begin
   update public.cz_b2_cycles set draw_record=draw_row,draw_history=c.draw_history||jsonb_build_array(jsonb_build_object('action',p_action,'actor',p_actor,'at',now(),'record',draw_row)) where id=cid;tid=cid;
  elsif p_action='b2_calendar_holiday' then
  if not manager or c.state<>'draft' or c.plan_approved_by is not null or c.nominal_due is null or exists(select 1 from public.cz_b2_obligations where cycle_id=cid) or exists(select 1 from public.cz_b2_parts where cycle_id=cid and due_override is not null) then raise exception 'forbidden';end if;
- if c.national_calendar_pending then
+ if c.national_calendar_pending or (c.national_calendar_version is not null and public.cz_b2_cm_revision(c.nominal_due) is not null and c.national_calendar_version is distinct from public.cz_b2_cm_revision(c.nominal_due)) then
   if c.rules_version>g.version or c.mode is distinct from g.dossier->>'beneficiary_method' or (c.recurrence is not null and c.recurrence is distinct from g.dossier->>'periodicity') or exists(select 1 from public.cz_b2_parts where cycle_id=cid) or exists(select 1 from public.cz_b2_turns where cycle_id=cid) or c.decision_published_at is not null then raise exception 'draft requires full rule review';end if;
-  if not exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule)='COTIZ:B2:holiday_calendar=CM') or not ((c.nominal_due between date '2027-03-09' and date '2027-03-11' and exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule) in ('COTIZ:B2:holiday=2027-03-09','COTIZ:B2:holiday=2027-03-10','COTIZ:B2:holiday=2027-03-11'))) or (c.nominal_due between date '2027-05-16' and date '2027-05-18' and exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule) in ('COTIZ:B2:holiday=2027-05-16','COTIZ:B2:holiday=2027-05-17','COTIZ:B2:holiday=2027-05-18')))) then raise exception 'national holiday confirmation pending';end if;
+  if not exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule)='COTIZ:B2:holiday_calendar=CM') or (public.cz_b2_cm_revision(c.nominal_due) is null and not ((c.nominal_due between date '2027-03-09' and date '2027-03-11' and exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule) in ('COTIZ:B2:holiday=2027-03-09','COTIZ:B2:holiday=2027-03-10','COTIZ:B2:holiday=2027-03-11'))) or (c.nominal_due between date '2027-05-16' and date '2027-05-18' and exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule) in ('COTIZ:B2:holiday=2027-05-16','COTIZ:B2:holiday=2027-05-17','COTIZ:B2:holiday=2027-05-18'))))) then raise exception 'national holiday confirmation pending';end if;
  elsif c.rules_version<>g.version then raise exception 'forbidden';end if;
  if not exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule)='COTIZ:B2:holiday_policy=next_open_day') then raise exception 'holiday policy missing';end if;
  period_end=c.nominal_due;
@@ -226,8 +249,8 @@ begin
  while public.cz_b2_cm_holiday(period_end,g.dossier->>'rules') loop
  period_end=period_end+1;if period_end>=period_start then raise exception 'holiday collision with next cycle';end if;
  end loop;
- if (period_end=c.nominal_due or period_end=c.due) and not c.national_calendar_pending then raise exception 'no holiday adjustment';end if;
- update public.cz_b2_cycles set due=period_end,rules_version=g.version,national_calendar_pending=false,calendar_exception_reason='Jour(s) non ouvré(s) inscrits au règlement',calendar_exception_by=p_actor,calendar_exception_at=now() where id=cid;tid=cid;
+ if (period_end=c.nominal_due or period_end=c.due) and not c.national_calendar_pending and (public.cz_b2_cm_revision(c.nominal_due) is null or c.national_calendar_version is not distinct from public.cz_b2_cm_revision(c.nominal_due)) then raise exception 'no holiday adjustment';end if;
+ update public.cz_b2_cycles set due=period_end,rules_version=g.version,national_calendar_version=case when c.national_calendar_version is not null then coalesce(public.cz_b2_cm_revision(c.nominal_due),c.national_calendar_version) end,national_calendar_pending=false,calendar_exception_reason='Jour(s) non ouvré(s) inscrits au règlement',calendar_exception_by=p_actor,calendar_exception_at=now() where id=cid;tid=cid;
  elsif p_action='b2_calendar_exception' then
  if not manager or c.state<>'draft' or c.rules_version<>g.version or c.plan_approved_by is not null or c.nominal_due is null or c.recurrence is null or length(trim(coalesce(p_payload->>'reason',''))) not between 3 and 250 then raise exception 'forbidden';end if;
  period_end=(p_payload->>'due')::date;
@@ -851,7 +874,7 @@ begin
  if p_action in ('b2_cycle_create','b2_cycle_next') and (select count(*) from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where split_part(trim(x.rule),'=',1)='COTIZ:B2:holiday_policy')>1 then raise exception 'conflicting holiday policy';end if;
  if p_action in ('b2_cycle_create','b2_cycle_next') and exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule)='COTIZ:B2:holiday_policy=next_open_day') then
   select * into c from public.cz_b2_cycles where id=tid;
-  if exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule)='COTIZ:B2:holiday_calendar=CM') then if extract(year from c.nominal_due) not between 2026 and 2027 then raise exception 'national calendar requires update';end if;update public.cz_b2_cycles set national_calendar_version='CM-2026-11-30',national_calendar_pending=(c.nominal_due between date '2027-03-09' and date '2027-03-11' and not exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule) in ('COTIZ:B2:holiday=2027-03-09','COTIZ:B2:holiday=2027-03-10','COTIZ:B2:holiday=2027-03-11'))) or (c.nominal_due between date '2027-05-16' and date '2027-05-18' and not exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule) in ('COTIZ:B2:holiday=2027-05-16','COTIZ:B2:holiday=2027-05-17','COTIZ:B2:holiday=2027-05-18'))) where id=tid;end if;
+  if exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule)='COTIZ:B2:holiday_calendar=CM') then if extract(year from c.nominal_due) not between 2026 and 2027 and public.cz_b2_cm_revision(c.nominal_due) is null then raise exception 'national calendar requires update';end if;update public.cz_b2_cycles set national_calendar_version=coalesce(public.cz_b2_cm_revision(c.nominal_due),'CM-2026-11-30'),national_calendar_pending=public.cz_b2_cm_revision(c.nominal_due) is null and ((c.nominal_due between date '2027-03-09' and date '2027-03-11' and not exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule) in ('COTIZ:B2:holiday=2027-03-09','COTIZ:B2:holiday=2027-03-10','COTIZ:B2:holiday=2027-03-11'))) or (c.nominal_due between date '2027-05-16' and date '2027-05-18' and not exists(select 1 from unnest(string_to_array(coalesce(g.dossier->>'rules',''),';')) x(rule) where trim(x.rule) in ('COTIZ:B2:holiday=2027-05-16','COTIZ:B2:holiday=2027-05-17','COTIZ:B2:holiday=2027-05-18')))) where id=tid;end if;
   if c.nominal_due is not null then
    period_end=c.nominal_due;
    if c.recurrence is null then period_start=c.nominal_due+31;elsif c.recurrence in ('daily','weekly') then period_start=c.nominal_due+case when c.recurrence='daily' then 1 else 7 end;else pos=case c.recurrence when 'monthly' then 1 when 'quarterly' then 3 when 'semiannual' then 6 else 12 end;period_start=(date_trunc('month',c.nominal_due)+make_interval(months=>pos))::date;period_start=least(period_start+(extract(day from c.calendar_anchor)::int-1),(period_start+interval '1 month - 1 day')::date);end if;
