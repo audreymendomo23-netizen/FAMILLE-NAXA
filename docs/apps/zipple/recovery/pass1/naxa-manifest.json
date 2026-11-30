@@ -1,6 +1,6 @@
 {
   "phase": 1,
-  "sourceCount": 14,
+  "sourceCount": 26,
   "sources": [
     {
       "group": "naxa",
@@ -140,6 +140,126 @@
       "blob": "0ebf4e32f163f2d3d315255b7fedec1e9a5f12d2",
       "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/src/components/pharmacie/SecurityWhepPlayer.tsx",
       "bytes": 8171,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "android/app/src/main/java/cm/naxa/app/NativeNotificationsRepository.kt",
+      "blob": "3abc215af5002a12fed0b7236dd1fe59bb916b38",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/android/app/src/main/java/cm/naxa/app/NativeNotificationsRepository.kt",
+      "bytes": 5850,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "android/app/src/main/java/cm/naxa/app/NativeSupportRepository.kt",
+      "blob": "d6b56027e55b00d8ef77afddd7fde5385d1ec01d",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/android/app/src/main/java/cm/naxa/app/NativeSupportRepository.kt",
+      "bytes": 10033,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsPaymentParser.kt",
+      "blob": "6e39255338db57262983da3c3331f2d51ba708b0",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsPaymentParser.kt",
+      "bytes": 3557,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "android/app/src/main/java/cm/naxa/app/NativeSupportRtcClient.kt",
+      "blob": "324b9f83f2e54a980106a830a3c773450247ee69",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/android/app/src/main/java/cm/naxa/app/NativeSupportRtcClient.kt",
+      "bytes": 19042,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsPaymentParserTest.kt",
+      "blob": "03d5b9c41583386ab073794a91759e734df183a4",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsPaymentParserTest.kt",
+      "bytes": 1721,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "supabase/migrations/20261113190429_delivery_payment_intent_destination_snapshot.sql",
+      "blob": "f78e12ca8e75249285874c5934c693b64ca980b5",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/migrations/20261113190429_delivery_payment_intent_destination_snapshot.sql",
+      "bytes": 20805,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "supabase/migrations/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+      "blob": "1475bdaa79de88ae3946230368d0b0763d053e75",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/migrations/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+      "bytes": 13505,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "supabase/migrations/20261115140000_delivery_driver_active_pharmacy_scope.sql",
+      "blob": "55c06e5bc1d7a6e2f98018036d30136801952df9",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/migrations/20261115140000_delivery_driver_active_pharmacy_scope.sql",
+      "bytes": 3822,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "supabase/tests/20261115140000_delivery_driver_active_pharmacy_scope.sql",
+      "blob": "b17f6579b040eff0234e4d1002cc4f0e4394af4b",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/tests/20261115140000_delivery_driver_active_pharmacy_scope.sql",
+      "bytes": 1895,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "supabase/migrations/20261106170000_livreur_stock_preparation_gate.sql",
+      "blob": "9a29e6f3804102bea98933c5609223699685764c",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/migrations/20261106170000_livreur_stock_preparation_gate.sql",
+      "bytes": 5655,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "supabase/tests/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+      "blob": "f1557fc1b4176007bd9de283cc9a724ecbabcedf",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/tests/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+      "bytes": 2565,
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "naxa",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+      "path": "supabase/tests/20261117144000_delivery_pos_stock_debit_replay.sql",
+      "blob": "44c7de758125da33449b76e4a72d4c35558a1fe9",
+      "dest": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/tests/20261117144000_delivery_pos_stock_debit_replay.sql",
+      "bytes": 11626,
       "status": "recovered_inert_unqualified"
     }
   ],
