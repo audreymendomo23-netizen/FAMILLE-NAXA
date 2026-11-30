@@ -1698,3 +1698,30 @@ Révision corrective commune `138421fdf1ba1e8260939c0bfb7c01e506c2b11f` — 11 w
 Jobs N5 au relevé : postgres 141628314127: success; B5 CAP-25 — application functions 141628314242: success; B5 CAP-30 — application functions 141628314266: success; B5 CAP-26 — application functions 141628314321: success; B5 CAP-29 — application functions 141628314346: success; B5 CAP-28 — application functions 141628314382: success; B5 CAP-24 — application functions 141628314443: success; B5 CAP-27 — application functions 141628314451: success.
 
 Suite : contrôler logs terminaux et marqueurs par CAP, diagnostiquer puis corriger les échecs effectivement constatés, compléter les parcours positifs UI/Compose et tous les rôles (concierge/support absents de la nouvelle matrice HTTP), concurrence et révocation des droits après replay, états externes, photos/pièces, validation publication/paiement non partenaire, GPS et flux caméra/jetons réels, FF et preuves physiques/hébergées. Aucun déploiement, aucun paiement/envoi réel, aucune autre application modifiée. Gate B5 ouvert.
+
+
+### Extension B5 — sept rôles, parcours positifs et révocation après replay
+
+Campagne 138421fd : 10/11 workflows SUCCESS, natif réel encore en cours au relevé. [Job HTTP/Chromium 141628314114](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352284793/job/141628314114) : marqueurs `LOYABLE_B5_INTERACTION_MATRIX {"operations":34,"roles":5,"planned":1346,"passed":1346,"failed":0}` et `LOYABLE_N5_ALL_PAGES_CHROMIUM_PASS`. Qualification SQL 8/8 confirmée. Le navigateur prouve les navigations et lectures, pas toutes les mutations UI.
+
+Audit par contradiction du replay : l'ancienne branche de retour idempotent pouvait renvoyer un reçu historique avant de contrôler la révocation de conversation ou du périmètre concierge/responsable. Correction serveur : vérification des droits et relations actuels avant retour d'un ancien résultat ; aucune neutralisation de l'idempotence autorisée. Recettes discriminantes supplémentaires CAP-27 et CAP-29 : même event_id après révocation de la portée ou conversation, refus attendu. Extension HTTP par comptes GoTrue réels isolés : concierge et support, 34 opérations × 7 rôles, 1870 cas matriciels programmés (contre 1346, +524), plus parcours positifs indépendants : maintenance complète et reprise, refus concierge clôture, retrait/republication, AAL1 interdit/AAL2 TOTP réel pour publication assistée support, mission en attente, envoi concurrent idempotent, révocation conversation et caméra. Les accusés externes sont des fixtures locales explicites et non des preuves terrain. Aucun compte client ni envoi réel.
+
+Révision corrective `af5034384ed7e110bd89449756499ed745119e0e`, 11 workflows déclenchés : 3 réussis, 8 en cours, 0 en attente, 0 terminés non réussis.
+
+| Workflow | Run | État |
+|---|---|---|
+| LOYABLE N1 — Android device qualification | [46352804780](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352804780) | in_progress |
+| LOYABLE N1 — isolated foundation | [46352804687](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352804687) | in_progress |
+| LOYABLE N1 — local Supabase Auth | [46352804665](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352804665) | in_progress |
+| LOYABLE N1 — real native operator and tenant journeys | [46352804701](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352804701) | in_progress |
+| LOYABLE — Firebase Android configured build | [46352804794](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352804794) | in_progress |
+| LOYABLE N3 — isolated sync receipts | [46352804720](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352804720) | in_progress |
+| LOYABLE N2 — PostgreSQL commercial qualification | [46352804774](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352804774) | success |
+| LOYABLE N5 — tenant and maintenance foundation | [46352804827](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352804827) | success |
+| LOYABLE — exact marketing sticker qualification | [46352804776](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352804776) | in_progress |
+| LOYABLE N0 — isolated qualification | [46352804796](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352804796) | success |
+| LOYABLE N4 — real property rent ledger | [46352804800](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46352804800) | in_progress |
+
+Jobs N5 : postgres (141629926898) : success ; B5 CAP-26 — application functions (141629927138) : success ; B5 CAP-25 — application functions (141629927150) : success ; B5 CAP-24 — application functions (141629927162) : success ; B5 CAP-27 — application functions (141629927200) : success ; B5 CAP-29 — application functions (141629927221) : success ; B5 CAP-30 — application functions (141629927241) : success ; B5 CAP-28 — application functions (141629927253) : success.
+
+Prochaine reprise : vérifier les marqueurs de la matrice à sept rôles et du parcours positif, traiter les échecs terminaux, compléter les mutations UI/Compose non couvertes, les variantes manager/plafonds, publication assistée payée, GPS/distance, pièces jointes, passerelles NAXA SERVICES/SECURITY et validation FF/physique/hébergée. Gate B5 reste ouvert, aucun déploiement, aucun autre produit modifié.
