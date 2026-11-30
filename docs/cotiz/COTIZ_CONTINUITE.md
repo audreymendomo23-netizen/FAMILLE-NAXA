@@ -623,3 +623,94 @@ Avant : 37 V / 22 J / 2 R ; après : mêmes statuts stricts historiques (60,66 %
 Compléter capture SMS directe facultative et consentement explicite par message, relevés CSV/XLSX et formats autorisés, articulation restitution/plan de comptes/obligation sans double écriture, retraits d'engagement et variantes de bénéficiaires, règles approuvées de remplacement non consensuel, calendrier national/source versionnée, intégration active, séparation abonnement/cotisations, parcours et permissions exhaustifs, scanner approuvé et réconciliation/effacement Storage selon règles de conservation. Les paramètres de recours et de poids proposés ne sont actifs que s'ils sont inscrits au règlement approuvé ; pas de seuil arbitraire. Les comités restent à une voix par membre dans le candidat actuel, sans secret garanti. Le scrutin B3, dont le secret effectif doit résister aux corrélations, n'est que spécifié. Toutes les portes P2–P6 et la promotion active restent interdites dans ce mandat. L'absence d'audit documentaire exhaustif et de fermeture P1 complète est explicitement reconnue. 
 
 **Rappel impératif : la fermeture intégrale de COTIZ reste conditionnée au déblocage officiel et à la qualification complète de DRAW (B2-16.01/02).**
+
+
+## 48. Bilan de fermeture B2 et requalification après raccordement actif — 30 novembre 2026
+
+Périmètre exclusif COTIZ B2. Référence de code contrôlée : [2fdd4617](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/2fdd46179ae9deab56cc10a9b240e5a3b6a41f20). Lecture du CDC V2.1 (structure et périmètre), de la continuité §45–47, de la matrice de fermeture (61 lignes distinctes) et des journaux des six jobs de la dernière campagne. Aucune modification métier, recette supplémentaire, migration hébergée, publication, dépense, Firebase, DRAW ou B3 dans cette passe de bilan.
+
+### 48.1. Construction depuis §47
+- f110a84 et b82850e : restitutions reliées à l'obligation, ledger et caisse, effet preserve/reopen ; trois variantes de retrait d'engagement avec historique, contrôle indépendant et blocage des contournements.
+- db03ecf, 860822b, 76688d2, 9a9f26a, 2a38c1e, c1c03cd : aperçu documentaire CSV/XLSX/JSON borné, contrôle du cycle et du rôle, capture SMS Android volontaire conditionnée par COTIZ_SMS_CAPTURE_APPROVED, consentement par message. Pas de lecture de fond ni de paiement automatique. Autorisation et qualification réelle restent requises.
+- 7348243, fe21dac : calendrier CM-2026-11-30, dates fixes et mobiles confirmées, blocage prévisionnel lunaire 2027 ; pas de flux officiel d'actualisation externe.
+- [7795550](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/77955501617097b876cd81b2bd20f883b29ab9c9) : 37 chemins actifs Web/Android/gateway et brouillons SQL raccordés ; [753df34](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/753df3497a72ca01815983d88308a9b9b269a24e) : garde de retrait et reconfirmation calendrier. Raccordement code != activation hébergée.
+- [991281e](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/991281ee9257b2335ea7661f19f62c3aa2001240) : 39 + 6 scénarios B2 (45 enregistrés), contrôles 28 tables B2, 5 fonctions, restaurations et quatre workflows. Première campagne 1/6 jobs verts, cinq rouges (SQL syntaxe dans quatre, TypeScript dans un).
+- 2fdd4617 : correction atomique des deux causes, candidat et chemins actifs, garde parenthèses. Aucun affaiblissement des contrôles. Déclenchement automatique additionnel de la validation famille par les chemins actifs, sans modification d'une autre application.
+
+### 48.2. Résultats terminaux sur 2fdd4617
+| Workflow / job | Résultat et preuve |
+|---|---|
+| [46372413209](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46372413209) contracts 141692065176 | SUCCESS 69/69 HTTP simulés, 23/23 offline, typage strict et garde source 28/5 |
+| 46372413209 android 141692254482 | SUCCESS build, unitaires et navigation émulateur isolée |
+| 46372413209 web-local-supabase 141692254486 | FAILURE : SQL installé, Web compilé ; 20 scénarios B1 réussis, B2_01_SCOPE_CYCLE_PARTS_FROZEN échoue b2_snapshot HTTP 400 request_refused ; 44 scénarios B2 suivants non atteints |
+| [46372413205](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46372413205) android-live 141692064460 | FAILURE : migrations et compilation réussies ; ComposeTimeoutException 45 s sur parcours déclaration/confirmation/rapprochement ; cause commune snapshot plausible mais à reproduire, non établie |
+| [46372413199](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46372413199) sql-restore 141692064722 | FAILURE : marqueur GCM/manifest réussi, installation SQL réussie, exit 1 ; garde résiduelle du digest =42 dans restore.sh alors que 21+28=49, anomalie source confirmée ; localiser précisément la première assertion échouée avant correction |
+| [46372413232](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46372413232) restore-auth-storage 141692064923 | FAILURE : migrations réussies, b2_snapshot du membre refusé avant restauration |
+
+Avant 1/6 SUCCESS (16,67 %) -> après 2/6 SUCCESS (33,33 %), 4/6 rouges, zéro en cours. Les deux défauts techniques initiaux ne se reproduisent plus. Nouvelle priorité P2/P5 : reproduire le refus snapshot via RPC en laboratoire et lire l'erreur PostgreSQL détaillée sans exposer de données sensibles ; vérifier si le timeout Android a la même cause ; compléter garde de 49 tables et assertions de conservation des nouvelles données. Pas de déduction de réussite pour les 45 scénarios B2 : 0/45 réussis observés sur cette révision, 1 échec et 44 non exécutés. La campagne de référence historique 41daca5 ne constitue pas une preuve de non-régression sur HEAD.
+
+### 48.3. Jauge et lots
+**37 V historiques / 22 J / 2 R DRAW sur 61 critères (60,66 % historique), 0/12 lots strictement clos.** Aucun nouveau VERT promu ; les verts historiques sont à revalider après régression actuelle (ne pas les déclarer verts sur HEAD). 11 lots partiels, lot 16 bloqué. Les huit critères transversaux ne constituent pas un treizième lot. Les six portes P1–P6 restent non conjointement satisfaites.
+
+| Lot | V historiques | J | R | Etat du lot |
+|---|---:|---:|---:|---|
+| 10 | 6 | 2 | 0 | Partiel |
+| 11 | 3 | 2 | 0 | Partiel |
+| 12 | 3 | 2 | 0 | Partiel |
+| 13 | 2 | 1 | 0 | Partiel |
+| 14 | 2 | 1 | 0 | Partiel |
+| 15 | 3 | 2 | 0 | Partiel |
+| 16 | 1 | 0 | 2 | BLOQUÉ |
+| 20 | 3 | 1 | 0 | Partiel |
+| 21 | 3 | 3 | 0 | Partiel |
+| 22 | 2 | 1 | 0 | Partiel |
+| 23 | 3 | 1 | 0 | Partiel |
+| 24 | 1 | 3 | 0 | Partiel |
+| X | 5 | 3 | 0 | Transversal partiel |
+
+### 48.4. Inventaire des 37 critères historiquement qualifiés (références détaillées dans la matrice)
+- 10 : B2-10.01 Obligation indépendante de déclaration, FIN-01 ; B2-10.02 Montants partiels, reste ; B2-10.03 Montant/échéance variable par part gelée ; B2-10.04 Arriérés et affichage retard ; B2-10.06 Relances échéances internes (sans Firebase) ; B2-10.07 Paiement groupé : total/allocation atomique, reste et rejeu.
+- 11 : B2-11.01 Déclaration cash/MM/banque sans transfert ; B2-11.02 Note de preuve distincte, confirmation humaine et refus auto-confirmation ; B2-11.04 ACL bucket privé et verrou scanner.
+- 12 : B2-12.01 Référence unique, masquage et idempotence ; B2-12.02 Rapprochement indépendant et écart conservé ; B2-12.03 Plan de correction et résolution concordante.
+- 13 : B2-13.01 Reçu privé et états réels, corrections ; B2-13.02 Génération PDF native locale.
+- 14 : B2-14.01 Création, parts multiples, gel et approbation indépendante ; B2-14.02 Version de règlement, contrôle de l'approbateur.
+- 15 : B2-15.01 Ordre fixe intégral avant ouverture ; B2-15.02 Ordre négocié, permutation bilatérale et contrôle distinct ; B2-15.03 Remise distincte de désignation.
+- 16 : B2-16.03 Refus d'ouverture mode non autorisé.
+- 20 : B2-20.01 Ledger source unique et écritures confirmation/contrepassation ; B2-20.02 ACL append-only et restauration ; B2-20.04 États déclaré/confirmé distincts, pas custody.
+- 21 : B2-21.01 Clôture cycle complète positive, gel et double validation ; B2-21.02 Rapport immuable, archive et accès restreint ; B2-21.03 Agrégats attendu/déclaré/confirmé/rapproché.
+- 22 : B2-22.01 Dossier objectif, échéancier, règlement vérifié ; B2-22.02 Catégorie, progression calculée.
+- 23 : B2-23.01 Dossier, échéancier, paiements partiels ; B2-23.02 Consentement/refus garant et garde de décision ; B2-23.03 Durée/version contrat, libération garantie.
+- 24 : B2-24.02 Double décision concordante, montant, remise et accusé.
+- X : B2-X.01 Isolation groupe / RLS et ACL tables B2 ; B2-X.02 Restauration SQL 21+16 tables ; B2-X.03 Restauration Auth et objets Storage ; B2-X.04 Qualification Android finance native réelle ; B2-X.06 Absence de transfert/custody/activation crédit.
+
+### 48.5. Les 22 critères restant à fermer hors DRAW
+| ID | Écart / preuve requise |
+|---|---|
+| B2-10.05 | Rejouer anticipation/régularisation/restitution, contrôler compte/obligation, variantes preserve/reopen et non-double-écriture. |
+| B2-10.08 | Synchronisation du brouillon groupé chiffré, rejet, rejeu/idempotence Web et Android offline. |
+| B2-11.03 | Recettes expiration/contestation/rejet, règles versionnées et parcours natif exhaustif. |
+| B2-11.05 | Scanner externe autorisé et qualifié, nettoyage Storage, intégrité, accès/retrait/lecture refusée, UI native. |
+| B2-12.04 | CSV/XLSX/JSON bornés construits ; valider formats réels acceptés, doublons, date/référence, lots partiels et rapprochement global. |
+| B2-12.05 | Capture Android facultative désactivée par défaut, consentement unitaire, provenance et refus sans habilitation, SMS groupés/débit/crédit, notifications persistantes, remboursements et essais natifs sur appareil autorisé ; pas d'API paiement. |
+| B2-13.03 | Registre PDF Web/Android, dates, droits, export/téléchargement, exactitude des états. |
+| B2-14.03 | Calendrier CM-2026-11-30 intégré, date fériée et ancre à tester ; dates lunaires 2027 non confirmées bloquées, actualisation externe officielle/version suivante non raccordée. |
+| B2-15.04 | Pièces privées, retrait, indisponibilité, report, substitution consensuelle, accusés et règle approuvée de remplacement non consensuel. |
+| B2-15.05 | Vote global/individuel, poids membre/parts gelé, anti-double et concurrence, quorum, refus, conditionnel et UI native ; élections secrètes B3 hors périmètre. |
+| B2-20.03 | Restitutions liées ledger/caisse, écritures uniques et net d'obligation ; valider dépenses/pénalités/avances/écarts, soldes et rapports bruts/nets. |
+| B2-21.04 | Passation, inventaires, contrôle indépendant, droits avant/après et soldes/caisse. |
+| B2-21.05 | Clôtures jour/semaine/mois, bilan conditionnel, refus anomalies, archivage et distinction intermédiaire/définitive. |
+| B2-21.06 | PDF cycle/caisse/conditionnel, litiges/votes/solidarité et contrôle des données privées sur Web/Android. |
+| B2-22.03 | Trois règles de retrait unpaid_only/settled_only/remaining_to_owner construites ; valider toutes variantes, consentement, annulation/refus, réaffectation, historique et bilan, pièces/bénéficiaires. |
+| B2-23.04 | Contrat/coûts/commission/recouvrement et décision comité/recours, garants, quorum et PDF ; crédit réel interdit. |
+| B2-24.01 | Requalification confidentialité, minimisation et permissions des examinateurs/comités, Web/Android. |
+| B2-24.03 | Rejeu désaccord, recours même/distinct comité, historique, refus et résolution selon règlement. |
+| B2-24.04 | Quorum/majorité, comité obligatoire si règlement, pièces/confidentialité, non-contournement et recours. |
+| B2-X.05 | Parité des nouveaux écrans et actions, navigation exhaustive, FR/EN, accessibilité et offline avec rejeux. |
+| B2-X.07 | 37 chemins actifs raccordés ; prouver parité, RPC/ACL et cible autorisée ; aucun déploiement ni migration hébergée. |
+| B2-X.08 | Frontière abonnement/cotisations ; préparer contrat de séparation et contrôles, qualification commerciale B6 différée, aucun démarrage B6. |
+
+### 48.6. Deux rouges cadenassés et ordre de fermeture
+- B2-16.01/02 : DRAW candidat historiquement testé, mais TSA indépendante, récupération des clés approbateurs et contestation après perte, raccordement officiel aux tours, configuration HTTPS et revue indépendante restent requis. B2-16.03 refus d'ouverture non autorisée historiquement qualifié. Ne pas activer DRAW.
+- Ordre proposé : (1) snapshot et restauration, preuve du passage des six jobs ; (2) finaliser les 22 écarts en bulk par familles financières, calendaires/votes/dossiers et transversales, scénarios positifs/négatifs, concurrence, permissions, offline, XLSX réel et trois retraits, puis non-régression ; (3) raccordement cible sous autorisation et séparation B6 à sa phase ; (4) déblocage DRAW sous conditions et revue ; (5) fermeture formelle seulement si les six portes sont vertes et preuves exactes à l'appui. Aucun B3 avant fermeture.
+
+**NO-GO B2 intégral. Ne pas confondre 60,66 % de couverture historique du registre et 33,33 % de réussite CI actuelle.** Pas de recette lancée dans cette passe de bilan. Rappel impératif : fermeture intégrale COTIZ conditionnée au déblocage officiel et à la qualification complète DRAW.
