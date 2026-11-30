@@ -1841,3 +1841,7 @@ Le 30 novembre, priorité explicite : CAP-27 maintenance, puis CAP-35 Google Dri
 
 ### Veille centrale — non-régression Auth sur schéma complet
 Base cfe19f8be559b5709ccde48959743d348f378f2d. Preuves 46e64014 : run 46369477676, job 141682726679 HTTP 2805/2805 B1–B4 et 2148/2148 B5 ; job 141682726327 Chromium réel réussi après séparation des piles. Baseline technique 8a0fa484 run 46373587456 success. Écart CI : Auth ne surveillait pas les modifications N3–N6 et installait seulement N1–N5 ; ajout de quatre filtres et installation N6 sur les deux piles isolées, sans retirer aucune assertion. CAP-27 reste candidat, preuve sur nouveau SHA attendue. Pas de replay manuel redondant. Documents EN/FF/AR et preuves externes restent ouverts ; aucun déploiement.
+
+
+### CAP-27 — poursuite construction métier et interfaces
+Preuve cfe19f8b : 11/11 bulk technique, Auth 2/2, N0 4/4, notification 1/1 ; natif encore en cours au relevé. Nouveau candidat : signalement enrichi (catégorie, urgence ressentie, constat, accès), recherche de doublons probables sans suppression, suivi d'étapes et preuves par phase liées à une pièce privée réelle, UI Web/Compose pour suivi et pièces avec droits serveur et refus, API similar réservée au locataire. Tests SQL étendus. Pas de vert applicatif avant preuve, traduction FF et libellés natifs AR résiduels, date ISO Android à améliorer. Devis détaillés/versionnés/avenants, indicateurs qualité et raccordement NAXA SERVICES réels encore ouverts ; ne pas simuler. Aucun autre chantier métier modifié.

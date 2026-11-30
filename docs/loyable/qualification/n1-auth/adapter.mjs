@@ -229,7 +229,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      const result=await rpc("ly_n6_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});
      if(!result)deny();return reply(200,{ok:true,data:result});
     }
-    if(["n5_dossiers","n5_maintenance_list","n5_maintenance_create"].includes(body.operation)){
+    if(["n5_dossiers","n5_maintenance_list","n5_maintenance_create","n5_maintenance_similar"].includes(body.operation)){
      if(a.role_code!=="tenant")deny();
      const result=await rpc("ly_n5_tenant_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation.slice(3),p_input:body.input});
      if(!result||result.ok!==true)deny();

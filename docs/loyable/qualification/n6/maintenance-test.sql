@@ -15,7 +15,9 @@ begin
  insert into public.ly_property_unit(id,org_id,site_id,label) values(unit_id,o,site,'Maintenance unit');
  insert into public.ly_property_lease(id,org_id,unit_id,membership_id,starts_on,ends_on,monthly_rent) values(lease_id,o,unit_id,mem,today-1,today+30,10000);
  insert into public.ly_bill_subscription(org_id,room_count,paid_rooms,valid_until) values(o,1,1,now()+interval '1 day'),(other_o,1,1,now()+interval '1 day');
- r:=public.ly_n5_tenant_workspace(t,personal,td,'maintenance_create',jsonb_build_object('event_id',req,'lease_id',lease_id,'title','Fixture leak','description','Synthetic fixture issue'));if r->>'state' is distinct from 'received' then raise exception 'fixture';end if;
+ r:=public.ly_n5_tenant_workspace(t,personal,td,'maintenance_create',jsonb_build_object('event_id',req,'lease_id',lease_id,'title','Fixture leak','description','Synthetic fixture issue','category','plumbing','perceived_urgency','urgent','observed_at',now()-interval '1 hour','access_availability','Morning'));if r->>'state' is distinct from 'received' then raise exception 'fixture';end if;
+ if jsonb_array_length(public.ly_n5_tenant_workspace(t,personal,td,'maintenance_similar',jsonb_build_object('lease_id',lease_id,'category','plumbing'))->'data')<>1 then raise exception 'similar report';end if;
+ if (select category from public.ly_n5_maintenance_request where id=req) is distinct from 'plumbing' then raise exception 'category persistence';end if;
  r:=public.ly_n5_application(a,o,ad,'n5_maintenance_clarify',jsonb_build_object('event_id',gen_random_uuid(),'record_id',req,'confirmed',true,'note','Clarification requested'));if r->>'state' is distinct from 'clarification_requested' then raise exception 'clarify';end if;
  e:=gen_random_uuid();p:=jsonb_build_object('request_id',req,'event_id',e,'kind','clarification_request','body','Please describe the leak','confirmed',true);
  r:=public.ly_n6_maintenance_followup(a,o,ad,'n6_maintenance_followup_add',p);if r->>'id' is distinct from e::text then raise exception 'request';end if;
@@ -32,6 +34,13 @@ begin
  if public.ly_n6_maintenance_followup(a,o,ad,'n6_maintenance_followup_add',p) is null then raise exception 'visit';end if;
  if public.ly_n6_maintenance_followup(a,o,ad,'n6_maintenance_followup_add',p||jsonb_build_object('event_id',gen_random_uuid())) is not null then raise exception 'duplicate visit';end if;
  if public.ly_n6_maintenance_followup(a,o,ad,'n6_maintenance_followup_add',p||jsonb_build_object('event_id',gen_random_uuid(),'kind','visit_cancel')) is null then raise exception 'visit cancel';end if;
+ p:=p||jsonb_build_object('event_id',gen_random_uuid(),'kind','proof_before','attachment_id',gen_random_uuid(),'body','Before fixture');
+ if public.ly_n6_maintenance_followup(a,o,ad,'n6_maintenance_followup_add',p) is not null then raise exception 'unverified proof';end if;
+ e:=gen_random_uuid();r:=public.ly_n6_attachment(a,o,ad,'n6_attachment_put',jsonb_build_object('kind','maintenance_proof','object_id',req,'attachment_id',e,'mime','image/png','content','iVBORw0KGgo='));
+ if r->>'id' is distinct from e::text then raise exception 'proof fixture';end if;
+ if public.ly_n6_maintenance_followup(a,o,ad,'n6_maintenance_followup_add',p||jsonb_build_object('attachment_id',e)) is null then raise exception 'before proof';end if;
+ update public.ly_n5_maintenance_request set state='in_progress' where id=req;
+ if public.ly_n6_maintenance_followup(a,o,ad,'n6_maintenance_followup_add',p||jsonb_build_object('event_id',gen_random_uuid(),'kind','work_step','body','Fixture work step')) is null then raise exception 'step';end if;
  p:=p||jsonb_build_object('event_id',gen_random_uuid(),'kind','tenant_report','body','Final fixture report');
  if public.ly_n6_maintenance_followup(a,o,ad,'n6_maintenance_followup_add',p) is not null then raise exception 'premature report';end if;
  -- Fixture only: closed state simulates the existing separately tested closure path.

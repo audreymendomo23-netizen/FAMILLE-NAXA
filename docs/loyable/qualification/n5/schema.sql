@@ -6,6 +6,7 @@ create table public.ly_n5_maintenance_request(
  title text not null check(length(trim(title)) between 1 and 120),
  description text not null check(length(trim(description)) between 10 and 2000),
  state text not null check(state in ('received','awaiting_landlord_reactivation')),
+ category text check(length(trim(category)) between 1 and 120), perceived_urgency text check(perceived_urgency in ('low','normal','urgent','critical')), observed_at timestamptz, access_availability text check(length(trim(access_availability)) between 1 and 500),
  created_at timestamptz not null default now(),
  foreign key(lease_id,org_id) references public.ly_property_lease(id,org_id)
 );
@@ -14,31 +15,36 @@ revoke all on public.ly_n5_maintenance_request from public,anon,authenticated;
 grant select,insert on public.ly_n5_maintenance_request to service_role;
 create function public.ly_n5_tenant_workspace(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb)
 returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $n5$
-declare l record; existing public.ly_n5_maintenance_request%rowtype; eid uuid; ttl text; descr text; next_state text;
+declare l record; existing public.ly_n5_maintenance_request%rowtype; eid uuid; ttl text; descr text; next_state text; cat text; urgency text; observed timestamptz; availability text; similar boolean;
 begin
  if not exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id and o.active join public.ly_auth_personal_tenants t on t.account_id=a.id and t.personal_org_id=a.org_id join public.ly_auth_devices d on d.account_id=a.id and d.id=p_device and not d.revoked where a.id=p_actor and a.org_id=p_org and a.role_code='tenant' and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1']) then return null; end if;
  if p_operation='dossiers' then
   return jsonb_build_object('ok',true,'data',coalesce((select jsonb_agg(jsonb_build_object('lease_id',x.id,'membership_id',m.id,'unit',u.label,'landlord',o.name,'site',s.name,'starts_on',x.starts_on,'ends_on',x.ends_on,'monthly_rent',x.monthly_rent,'subscription_active',public.ly_bill_active(x.org_id),'closed',exists(select 1 from public.ly_property_lease_close c where c.lease_id=x.id)) order by x.id) from public.ly_property_lease x join public.ly_auth_tenant_memberships m on m.id=x.membership_id and m.landlord_org_id=x.org_id join public.ly_property_unit u on u.id=x.unit_id and u.org_id=x.org_id and u.site_id=m.site_id join public.ly_auth_sites s on s.id=m.site_id and s.org_id=x.org_id and s.active join public.ly_auth_orgs o on o.id=x.org_id and o.active where m.tenant_id=p_actor and m.state='active'),'[]'::jsonb));
  end if;
- if p_operation not in ('maintenance_create','maintenance_list') or jsonb_typeof(p_input) is distinct from 'object' then return null; end if;
+ if p_operation not in ('maintenance_create','maintenance_list','maintenance_similar') or jsonb_typeof(p_input) is distinct from 'object' then return null; end if;
  if coalesce(p_input->>'lease_id','') !~ '^[0-9a-fA-F-]{36}$' then return null; end if;
  select x.id,x.org_id,x.ends_on,x.starts_on into l from public.ly_property_lease x join public.ly_auth_tenant_memberships m on m.id=x.membership_id and m.landlord_org_id=x.org_id join public.ly_property_unit u on u.id=x.unit_id and u.org_id=x.org_id and u.site_id=m.site_id join public.ly_auth_sites s on s.id=m.site_id and s.org_id=x.org_id and s.active join public.ly_auth_orgs o on o.id=x.org_id and o.active where x.id=(p_input->>'lease_id')::uuid and m.tenant_id=p_actor and m.state='active';
  if not found then return null; end if;
- if p_operation='maintenance_list' then return jsonb_build_object('ok',true,'data',coalesce((select jsonb_agg(jsonb_build_object('id',r.id,'title',r.title,'description',r.description,'state',r.state,'created_at',r.created_at) order by r.created_at,r.id) from public.ly_n5_maintenance_request r where r.lease_id=l.id and r.org_id=l.org_id and r.tenant_id=p_actor),'[]'::jsonb)); end if;
+ if p_operation='maintenance_similar' then
+  return jsonb_build_object('ok',true,'data',coalesce((select jsonb_agg(jsonb_build_object('id',r.id,'title',r.title,'state',r.state) order by r.created_at desc) from public.ly_n5_maintenance_request r where r.lease_id=l.id and r.tenant_id=p_actor and r.state<>'closed' and (lower(r.title)=lower(trim(p_input->>'title')) or (nullif(trim(p_input->>'category'),'') is not null and lower(r.category)=lower(trim(p_input->>'category'))))),'[]'::jsonb));
+ end if;
+ if p_operation='maintenance_list' then return jsonb_build_object('ok',true,'data',coalesce((select jsonb_agg(jsonb_build_object('id',r.id,'title',r.title,'description',r.description,'state',r.state,'created_at',r.created_at,'category',r.category,'perceived_urgency',r.perceived_urgency,'observed_at',r.observed_at,'access_availability',r.access_availability) order by r.created_at,r.id) from public.ly_n5_maintenance_request r where r.lease_id=l.id and r.org_id=l.org_id and r.tenant_id=p_actor),'[]'::jsonb)); end if;
  if l.starts_on>(now() at time zone 'Africa/Douala')::date or l.ends_on<(now() at time zone 'Africa/Douala')::date or exists(select 1 from public.ly_property_lease_close c where c.lease_id=l.id) then return null; end if;
  if coalesce(p_input->>'event_id','') !~ '^[0-9a-fA-F-]{36}$' then return null; end if;
  eid:=(p_input->>'event_id')::uuid; ttl:=trim(p_input->>'title'); descr:=trim(p_input->>'description');
  if ttl is null or descr is null or length(ttl) not between 1 and 120 or length(descr) not between 10 and 2000 then return null; end if;
+ cat:=nullif(trim(p_input->>'category'),'');urgency:=nullif(p_input->>'perceived_urgency','');observed:=nullif(p_input->>'observed_at','')::timestamptz;availability:=nullif(trim(p_input->>'access_availability'),'');
+ if length(cat)>120 or urgency not in ('low','normal','urgent','critical') or observed>now() or length(availability)>500 then return null;end if;
  perform pg_advisory_xact_lock(hashtextextended('loyable-n5:'||eid::text,0));
  select * into existing from public.ly_n5_maintenance_request where id=eid;
  if found then
-  if existing.tenant_id<>p_actor or existing.lease_id<>l.id or existing.title<>ttl or existing.description<>descr then return null; end if;
+  if existing.tenant_id<>p_actor or existing.lease_id<>l.id or existing.title<>ttl or existing.description<>descr or existing.category is distinct from cat or existing.perceived_urgency is distinct from urgency or existing.observed_at is distinct from observed or existing.access_availability is distinct from availability then return null; end if;
   return jsonb_build_object('ok',true,'id',existing.id,'state',existing.state);
  end if;
  next_state:=case when public.ly_bill_active(l.org_id) then 'received' else 'awaiting_landlord_reactivation' end;
- insert into public.ly_n5_maintenance_request(id,org_id,lease_id,tenant_id,title,description,state) values(eid,l.org_id,l.id,p_actor,ttl,descr,next_state);
+ insert into public.ly_n5_maintenance_request(id,org_id,lease_id,tenant_id,title,description,state,category,perceived_urgency,observed_at,access_availability) values(eid,l.org_id,l.id,p_actor,ttl,descr,next_state,cat,urgency,observed,availability);
  return jsonb_build_object('ok',true,'id',eid,'state',next_state);
-exception when invalid_text_representation then return null;
+exception when data_exception or check_violation then return null;
 end $n5$;
 revoke all on function public.ly_n5_tenant_workspace(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
 grant execute on function public.ly_n5_tenant_workspace(uuid,uuid,uuid,text,jsonb) to service_role;
@@ -183,7 +189,7 @@ begin
  return jsonb_build_object('rows',rows);
  end if;
  if p_operation='n5_maintenance_inbox' and role in ('owner','manager','concierge') then
- select coalesce(jsonb_agg(jsonb_build_object('id',m.id,'title',m.title,'unit',u.label,'description',m.description,'state',m.state,'priority',m.priority,'quote_amount',(select q.amount from public.ly_n5_quote q join public.ly_n5_mission mi on mi.id=q.mission_id where mi.request_id=m.id and q.state='submitted' order by q.received_at desc limit 1),'quote_id',(select q.id from public.ly_n5_quote q join public.ly_n5_mission mi on mi.id=q.mission_id where mi.request_id=m.id and q.state='submitted' order by q.received_at desc limit 1)) order by m.created_at desc),'[]'::jsonb) into rows
+ select coalesce(jsonb_agg(jsonb_build_object('id',m.id,'title',m.title,'unit',u.label,'description',m.description,'state',m.state,'priority',m.priority,'category',m.category,'perceived_urgency',m.perceived_urgency,'observed_at',m.observed_at,'access_availability',m.access_availability,'quote_amount',(select q.amount from public.ly_n5_quote q join public.ly_n5_mission mi on mi.id=q.mission_id where mi.request_id=m.id and q.state='submitted' order by q.received_at desc limit 1),'quote_id',(select q.id from public.ly_n5_quote q join public.ly_n5_mission mi on mi.id=q.mission_id where mi.request_id=m.id and q.state='submitted' order by q.received_at desc limit 1)) order by m.created_at desc),'[]'::jsonb) into rows
  from public.ly_n5_maintenance_request m join public.ly_property_lease l on l.id=m.lease_id and l.org_id=m.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id join public.ly_auth_sites st on st.id=u.site_id and st.org_id=u.org_id and st.active
  where m.org_id=p_org and (role='owner' or role='manager' and public.ly_arch_manager_access(p_actor,p_org,u.site_id,'supervision',false) or role='concierge' and m.assignee_id=p_actor and exists(select 1 from public.ly_auth_scopes sc where sc.account_id=p_actor and sc.org_id=p_org and sc.site_id=u.site_id));
  return jsonb_build_object('rows',rows);

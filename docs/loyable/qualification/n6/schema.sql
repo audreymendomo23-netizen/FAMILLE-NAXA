@@ -711,7 +711,7 @@ commit;
 begin;
 create table public.ly_n6_maintenance_followup(
  id uuid primary key,request_id uuid not null references public.ly_n5_maintenance_request(id),actor uuid not null references public.ly_auth_accounts(id),
- kind text not null check(kind in ('clarification_request','clarification_reply','internal_note','visit','visit_cancel','tenant_report')),
+ kind text not null check(kind in ('clarification_request','clarification_reply','internal_note','visit','visit_cancel','tenant_report','work_step','proof_before','proof_during','proof_after')),
  body text not null check(length(trim(body)) between 3 and 2000),starts_at timestamptz,ends_at timestamptz,
  input jsonb not null,created_at timestamptz not null default clock_timestamp(),
  check((kind='visit' and starts_at is not null and ends_at is not null and ends_at>starts_at) or (kind<>'visit' and starts_at is null and ends_at is null))
@@ -743,7 +743,7 @@ begin
  if p_op='n6_maintenance_history' then
   offst:=coalesce((p->>'offset')::integer,0);if offst not between 0 and 10000 then return null;end if;
   select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at desc,x.id),'[]'::jsonb) into rows from
-   (select id,kind,body,starts_at,ends_at,created_at from public.ly_n6_maintenance_followup f where f.request_id=req and (role<>'tenant' or f.kind<>'internal_note') order by created_at desc,id limit 100 offset offst) x;
+   (select id,kind,body,starts_at,ends_at,created_at,case when role<>'tenant' then input->>'attachment_id' end as attachment_id from public.ly_n6_maintenance_followup f where f.request_id=req and (role<>'tenant' or f.kind not in ('internal_note','work_step','proof_before','proof_during','proof_after')) order by created_at desc,id limit 100 offset offst) x;
   return jsonb_build_object('rows',rows,'state',q.state);
  end if;
  if p_op<>'n6_maintenance_followup_add' or p->'confirmed' is distinct from 'true'::jsonb then return null;end if;
@@ -751,9 +751,9 @@ begin
  if eid is null or k is null or note is null or length(note) not between 3 and 2000 then return null;end if;
  if role='tenant' then
   if k<>'clarification_reply' or today not between q.starts_on and q.ends_on or exists(select 1 from public.ly_property_lease_close c join public.ly_n5_maintenance_request m on m.lease_id=c.lease_id where m.id=req) then return null;end if;
- elsif role='concierge' and k not in ('clarification_request','internal_note') then return null;
+ elsif role='concierge' and k not in ('clarification_request','internal_note','work_step','proof_before','proof_during','proof_after') then return null;
  elsif role='manager' and k='tenant_report' then return null;end if;
- if role<>'tenant' and k not in ('clarification_request','internal_note','visit','visit_cancel','tenant_report') then return null;end if;
+ if role<>'tenant' and k not in ('clarification_request','internal_note','visit','visit_cancel','tenant_report','work_step','proof_before','proof_during','proof_after') then return null;end if;
  perform pg_advisory_xact_lock(hashtextextended('loyable-maintenance-followup:'||eid::text,0));
  select * into old from public.ly_n6_maintenance_followup where id=eid;
  if found then
@@ -767,6 +767,11 @@ begin
   if q.state<>'clarification_requested' then return null;end if;
  elsif k='clarification_reply' then
   if q.state<>'clarification_requested' then return null;end if;
+ elsif k='work_step' then
+  if q.state not in ('in_progress','rework_requested') then return null;end if;
+ elsif k in ('proof_before','proof_during','proof_after') then
+  if (k='proof_before' and q.state not in ('qualified','assigned','rework_requested')) or (k='proof_during' and q.state<>'in_progress') or (k='proof_after' and q.state not in ('in_progress','work_completed')) then return null;end if;
+  if not exists(select 1 from public.ly_n6_media m where m.id=(p->>'attachment_id')::uuid and m.object_id=req and m.org_id=q.org_id and m.kind='maintenance_proof' and not m.withdrawn) then return null;end if;
  elsif k in ('visit','visit_cancel') then
   if q.state not in ('qualified','assigned','in_progress','rework_requested') then return null;end if;
   select * into latest from public.ly_n6_maintenance_followup where request_id=req and kind in ('visit','visit_cancel') order by created_at desc,id limit 1;
