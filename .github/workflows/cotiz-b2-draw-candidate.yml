@@ -106,5 +106,15 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --ignore-scripts --no-audit --no-fund
-      - name: Commit and verify the actual future public round
+      - name: Commit and verify the actual future public round with independent timestamp
+        env:
+          DRAW_EVIDENCE_DIR: ${{ runner.temp }}/cotiz-draw-independent-evidence
         run: node live-beacon.test.mjs
+      - name: Retain synthetic timestamp and beacon evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cotiz-draw-independent-evidence
+          path: ${{ runner.temp }}/cotiz-draw-independent-evidence
+          if-no-files-found: warn
+          retention-days: 30
