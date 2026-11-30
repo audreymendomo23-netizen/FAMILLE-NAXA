@@ -10,7 +10,7 @@ await call("/rest/v1/ly_auth_orgs",{id:org,name:"Fixture"});
 await call("/rest/v1/ly_auth_accounts",{id:member,auth_user_id:user.id,login_id:"LY-TEST01",auth_alias:alias,org_id:org,display_name:"Fixture",role_code:"owner"});
 await call("/rest/v1/ly_auth_sites",{id:site,org_id:org,name:"Fixture site"});
 let simulatedAuthReadFailures=0,simulatedAuthReads=0;
-const h=createLoyableAuth({url,anonKey:anon,serviceKey:key,diagnostic:stage=>console.log("LOYABLE_AUTH_STAGE",stage),fetcher:async(target,init)=>{
+const h=createLoyableAuth({url,anonKey:anon,serviceKey:key,marketAiSecret:"local-ci-only-market-gateway-secret-2026",diagnostic:stage=>console.log("LOYABLE_AUTH_STAGE",stage),fetcher:async(target,init)=>{
  if(new URL(target).pathname==="/auth/v1/user"&&init?.method==="GET"&&simulatedAuthReadFailures>0){simulatedAuthReadFailures--;simulatedAuthReads++;return new Response(JSON.stringify({message:"Synthetic transient failure"}),{status:500,headers:{"Content-Type":"application/json"}})}
  return fetch(target,init);
 }});
