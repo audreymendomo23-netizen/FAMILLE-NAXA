@@ -19,7 +19,7 @@ class B2NativeLiveTest {
  @Test fun realNativeDeclarationThenIndependentConfirmationAndReconciliation(){
   visible("Connexion");compose.onAllNodes(hasSetTextAction())[0].performScrollTo().performTextInput("+237000000211");compose.onAllNodes(hasSetTextAction())[1].performScrollTo().performTextInput("Cotiz-fixture-only-123!");compose.onNodeWithText("Se connecter",substring=false).performScrollTo().performClick()
   visible("Identité contrôlée, sans garantie financière");compose.onNodeWithText("Finance",substring=false).performScrollTo().performClick()
-  clickTag("finance-group-"+group);clickTag("finance-cycle-"+cycle);clickTag("finance-action-b2_declare")
+  clickTag("finance-group-"+group);clickTag("finance-cycle-"+cycle);waitTag("finance-action-b2_declare");compose.onNodeWithTag("finance-action-b2_declare").assertContentDescriptionEquals("Déclarer une cotisation");clickTag("finance-action-b2_declare")
   field("obligation_id",obligation);field("amount_xaf","200");field("method","cash");field("reference","NATIVE-FIXTURE-211");clickTag("finance-submit")
   val member=login("+237000000211");val manager=login("+237000000212");val controller=login("+237000000213")
   try{

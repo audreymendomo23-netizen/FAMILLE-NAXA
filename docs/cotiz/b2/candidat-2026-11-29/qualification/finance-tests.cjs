@@ -926,6 +926,7 @@
  const logout=async()=>{await p.getByRole('button',{name:'Déconnexion',exact:true}).click();await p.getByRole('heading',{name:'Connexion',exact:true}).waitFor()};
  await login('108');await finance();
  const form=p.locator('form').filter({has:p.getByRole('button',{name:'Enregistrer',exact:true})});
+ assert.equal(await form.getByLabel('Mode de paiement',{exact:true}).count(),1);assert.equal(await form.getByLabel('Référence du paiement',{exact:true}).count(),1);
  await form.locator('input[name="allocation:'+obs[0].id+'"]').fill('20');await form.locator('input[name="allocation:'+obs[1].id+'"]').fill('30');await form.locator('select[name=method]').selectOption('bank');await form.locator('input[name=reference]').fill('FIXTURE-OFFLINE-055');
  await ctx.setOffline(true);await form.getByRole('button',{name:'Enregistrer',exact:true}).click();await p.getByText(/Brouillon enregistré, non confirmé/).waitFor();
  const rows=await p.evaluate(()=>new Promise((resolve,reject)=>{const q=indexedDB.open('cotiz-b1-outbox-v2',1);q.onsuccess=()=>{const d=q.result,req=d.transaction('events').objectStore('events').getAll();req.onsuccess=()=>{resolve(req.result.map(x=>({id:x.id,action:x.action,state:x.state,format:x.format,cipherBytes:x.cipher.byteLength,ivBytes:x.iv.byteLength,plaintext:JSON.stringify(x).includes('FIXTURE-OFFLINE-055'),hasPayload:'payload' in x})));d.close()};req.onerror=()=>reject(req.error)};q.onerror=()=>reject(q.error)}));
