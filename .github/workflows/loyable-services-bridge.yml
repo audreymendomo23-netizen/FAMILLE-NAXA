@@ -37,7 +37,12 @@ jobs:
           create function auth.uid() returns uuid language sql stable as $$select null::uuid$$;
           create function auth.jwt() returns jsonb language sql stable as $$select '{}'::jsonb$$;
           SQL
-          cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql docs/loyable/qualification/n6/schema.sql supabase/drafts/naxa_services_v1.sql docs/loyable/qualification/n6/naxa-services-receiver.sql docs/loyable/qualification/n6/services-bridge-test.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d bridge -v ON_ERROR_STOP=1
+          cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql docs/loyable/qualification/n6/schema.sql
+          # The donor draft intentionally ends with ROLLBACK; retain all DDL only inside this disposable CI database.
+          test "$(tail -n 1 supabase/drafts/naxa_services_v1.sql)" = 'rollback;'
+          sed '$s/^rollback;$/commit;/' supabase/drafts/naxa_services_v1.sql
+          echo "select to_regclass('public.ns_sites') as donor_schema_ready;"
+          cat docs/loyable/qualification/n6/naxa-services-receiver.sql docs/loyable/qualification/n6/services-bridge-test.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d bridge -v ON_ERROR_STOP=1
   signed-return:
     runs-on: ubuntu-latest
     steps:

@@ -124,4 +124,6 @@ do $f$ declare t text;begin foreach t in array array['ly_bridge_ns_provider','ly
 -- authenticated decision adapter with its own session verification before enabling provider access.
 revoke all on function public.ly_bridge_ns_receive(uuid,jsonb),public.ly_bridge_ns_workspace(uuid,text,text,text,jsonb),public.ly_bridge_ns_return_claim(),public.ly_bridge_ns_return_finish(uuid,text,text),public.ly_bridge_ns_quote_total(jsonb) from public,anon,authenticated;
 grant execute on function public.ly_bridge_ns_receive(uuid,jsonb),public.ly_bridge_ns_workspace(uuid,text,text,text,jsonb),public.ly_bridge_ns_return_claim(),public.ly_bridge_ns_return_finish(uuid,text,text),public.ly_bridge_ns_quote_total(jsonb) to service_role;
+-- The recipient workspace is invoker-only; explicit service grants avoid relying on hosted default ACLs.
+grant select on public.ns_accounts,public.ns_members,public.ns_devices,public.ns_member_scopes,public.ns_sites,public.ns_organizations to service_role;
 commit;

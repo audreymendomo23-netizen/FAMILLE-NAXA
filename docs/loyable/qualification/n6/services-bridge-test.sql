@@ -3,6 +3,7 @@ begin;
 do $test$
 declare o uuid:=gen_random_uuid(); po uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); t uuid:=gen_random_uuid(); ad uuid:=gen_random_uuid(); td uuid:=gen_random_uuid(); si uuid:=gen_random_uuid(); un uuid:=gen_random_uuid(); mem uuid:=gen_random_uuid(); le uuid:=gen_random_uuid(); req uuid:=gen_random_uuid(); mid uuid:=gen_random_uuid(); prov uuid:=gen_random_uuid(); no uuid:=gen_random_uuid(); ns uuid:=gen_random_uuid(); na uuid:=gen_random_uuid(); nm uuid:=gen_random_uuid(); au uuid:=gen_random_uuid(); foreign_au uuid:=gen_random_uuid(); z record; x uuid; p jsonb; r jsonb; j jsonb; quote_id uuid:=gen_random_uuid(); e uuid; detail jsonb; today date:=(now() at time zone 'Africa/Douala')::date;
 begin
+ if has_function_privilege('authenticated','public.ly_bridge_ns_workspace(uuid,text,text,text,jsonb)','EXECUTE') or has_function_privilege('anon','public.ly_bridge_ns_receive(uuid,jsonb)','EXECUTE') or not has_function_privilege('service_role','public.ly_bridge_ns_workspace(uuid,text,text,text,jsonb)','EXECUTE') or not has_table_privilege('service_role','public.ns_devices','SELECT') then raise exception 'bridge ACL';end if;
  insert into public.ly_auth_orgs(id,name) values(o,'Landlord fixture'),(po,'Tenant fixture');
  for z in select * from (values(a,o,ad,'owner','IXOWN'),(t,po,td,'tenant','IXTEN')) v(id,org,device,role,code) loop
   x:=gen_random_uuid();insert into auth.users(id) values(x);
