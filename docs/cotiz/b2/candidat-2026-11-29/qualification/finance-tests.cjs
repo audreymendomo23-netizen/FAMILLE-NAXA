@@ -736,6 +736,7 @@
  await ok('b2_draw_approve',c,b2controller);const final=await row();assert.equal(final.draw_record.state,'official');assert.equal(final.draw_record.order.length,3);
  if(method==='physical')assert.deepEqual(final.draw_record.order.map(({member_id,part_no})=>({member_id,part_no})),order);
  const actual=(await db.query('select member_id,part_no from public.cz_b2_turns where cycle_id=$1 order by position',[c.cycle_id])).rows;assert.deepEqual(actual,final.draw_record.order.map(({member_id,part_no})=>({member_id,part_no})));
+ if(method==='physical'){const revised=[order[2],order[0],order[1]];await ok('b2_draw_rectify',{...payload,draw_order:revised,reason:'Correction adoptee en reunion'},uiToken);assert.notEqual((await gateway('b2_cycle_open',c,uiToken)).status,200);await ok('b2_draw_approve',c,b2controller);const changed=await row();assert.equal(changed.draw_record.state,'official');assert.ok(changed.draw_history.some(x=>x.record.publication_id===final.draw_record.publication_id));assert.deepEqual(changed.draw_record.order.map(({member_id,part_no})=>({member_id,part_no})),revised);}else assert.notEqual((await gateway('b2_draw_rectify',payload,uiToken)).status,200);
  await ok('b2_cycle_open',c,uiToken);assert.notEqual((await gateway('b2_draw_rectify',payload,uiToken)).status,200);assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
  }
  console.log('COTIZ_DRAW_INTERNAL_MEETING_PHYSICAL_ASSISTED_PUBLICATION_PASS');
