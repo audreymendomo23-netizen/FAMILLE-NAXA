@@ -18,3 +18,7 @@ Adaptation de BOOTIK business-report.mjs (source confirmée, données absentes e
 
 ### Passe 1 — consolidation des adaptations pilotage
 Contrat SQL vérifié : zp_ledger_group_statement renvoie sites_included numérique et montants signés texte, cohérence des sommes groupe/détails contrôlée avant export. Export consolidation enrichi période et couverture. Comparaison satisfaction entre périodes égales, seuil de dix avis par période ; B5-011 touché partiellement. Sixième test unitaire et recette Chromium sur vraie Edge locale : comparaison et téléchargement PDF/CSV (preuves à produire). Cumul 33/104 partiellement corrigés, 71 restants. Aucun nouveau vert, aucune intégration externe activée, aucun autre projet modifié.
+
+
+### Passe 1 — donneur LOYABLE exclusivement
+Récupération du parcours manquant de parrainage professionnel (ReferralEntry / referral-link / billing review) : table de codes opaques ZIPPLE, génération idempotente, rattachement avant premier paiement, interdiction auto-parrainage/cycle/double rattachement, lecture des compteurs, profils Web et Android et partage du code. Le calcul existant des cinq filleuls et les paiements ne sont pas reconstruits. Recette Chromium ajoutée à la campagne existante ; qualification non encore acquise. B4-014 partiel ; aucun nouveau vert. Sauvegarde/restauration, notifications push et raccordement support central encore à reprendre ; aucune règle de location importée. 34/104 critères partiellement traités, 70 restants. Branche ZIPPLE inchangée, pas de migration distante ni déploiement.
