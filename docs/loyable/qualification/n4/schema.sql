@@ -676,6 +676,7 @@ revoke all on function public.ly_property_journal_share_read(text) from public,a
 grant execute on function public.ly_property_journal_share_read(text) to service_role;
 create function public.ly_property_mail_on_receipt() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $mail_receipt$
 begin
+ if current_setting('loyable.business_restore',true)='on' then return new;end if;
  insert into public.ly_property_mail_job(org_id,membership_id,due_id,receipt_lookup,kind,stage,source)
  select new.org_id,m.id,d.id,new.lookup_id,'receipt','receipt','automatic'
  from public.ly_property_payment p join public.ly_property_due d on d.id=p.due_id and d.org_id=p.org_id join public.ly_property_lease l on l.id=d.lease_id and l.org_id=d.org_id join public.ly_auth_tenant_memberships m on m.id=l.membership_id and m.landlord_org_id=new.org_id and m.tenant_id=new.tenant_id

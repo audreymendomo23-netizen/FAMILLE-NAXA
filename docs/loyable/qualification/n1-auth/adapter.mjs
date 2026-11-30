@@ -101,7 +101,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
   }
 
   if(req.method!=="POST")return reply(405,{message:"Requête refusée."});
-  let body;try{const raw=await req.text();if(raw.length>7*1024*1024)deny();body=JSON.parse(raw);if(raw.length>3*1024*1024&&!(body.action==="property_workspace"&&body.operation==="n6_backup_media_restore"))deny();if(raw.length>8192&&body.action!=="private_attachment_put"&&!(body.action==="property_workspace"&&["contract_put","proof_put","expense_proof_put","unit_photo_put","n6_attachment_put","n6_rtc_signal","n6_backup_media_restore"].includes(body.operation)))deny();if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
+  let body;try{const raw=await req.text();if(raw.length>7*1024*1024)deny();body=JSON.parse(raw);if(raw.length>3*1024*1024&&!(body.action==="property_workspace"&&["n6_backup_media_restore","n6_backup_business_preview","n6_backup_business_restore"].includes(body.operation)))deny();if(raw.length>8192&&body.action!=="private_attachment_put"&&!(body.action==="property_workspace"&&["contract_put","proof_put","expense_proof_put","unit_photo_put","n6_attachment_put","n6_rtc_signal","n6_backup_media_restore","n6_backup_business_preview","n6_backup_business_restore"].includes(body.operation)))deny();if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
   const installation=body.device.installation_id,action=body.action,id=String(body.identifier??"").trim().toUpperCase(),bearer=(req.headers.get("authorization")??"").replace(/^Bearer /i,"");
   let stage="dispatch";
   try{
@@ -192,6 +192,9 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      }
      if(["n6_backup_media_export","n6_backup_media_restore"].includes(body.operation)){
       if(a.role_code!=="owner")deny();const result=await rpc("ly_n6_backup_media",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
+     }
+     if(["n6_backup_business_preview","n6_backup_business_restore"].includes(body.operation)){
+      if(a.role_code!=="owner")deny();const result=await rpc("ly_n6_backup_business_restore",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
      }
      if(["n6_backup_snapshot","n6_backup_compare","n6_owner_insights"].includes(body.operation)){
       if(a.role_code!=="owner")deny();const result=await rpc("ly_n6_owner_tools",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
