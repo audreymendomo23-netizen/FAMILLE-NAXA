@@ -7,6 +7,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.launch
@@ -18,6 +20,181 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.provider.Telephony
 import android.provider.OpenableColumns
+private val financeActionLabels=mapOf(
+ "b2_cash_delegate_request" to ("Proposer une passation de caisse" to "Propose cash responsibility handover"),
+ "b2_cash_delegate_accept" to ("Accepter une responsabilité de caisse" to "Accept cash responsibility"),
+ "b2_cash_delegate_review" to ("Valider la passation de caisse" to "Review cash handover"),
+ "b2_restitution_request" to ("Demander une restitution documentaire" to "Request documentary restitution"),
+ "b2_goal_withdraw_request" to ("Demander le retrait d’un engagement" to "Request commitment withdrawal"),
+ "b2_goal_withdraw_review" to ("Statuer sur le retrait" to "Review withdrawal"),
+ "b2_goal_withdraw_cancel" to ("Annuler ma demande de retrait" to "Cancel my withdrawal request"),
+ "b2_restitution_review" to ("Statuer sur une restitution" to "Review restitution"),
+ "b2_decision_vote_individual" to ("Voter pour chaque tour" to "Vote on each turn"),
+ "b2_turn_incident_report" to ("Signaler une indisponibilité" to "Report unavailability"),
+ "b2_turn_incident_review" to ("Décider de la suspension" to "Review hold"),
+ "b2_case_committee_appeal" to ("Former un recours de comité" to "Appeal committee decision"),
+ "b2_private_document_withdraw" to ("Retirer une pièce privée" to "Withdraw private document"),
+ "b2_case_committee_publish" to ("Publier un comité documentaire" to "Publish documentary committee"),
+ "b2_case_committee_vote" to ("Voter au comité" to "Committee vote"),
+ "b2_case_committee_finalize" to ("Arrêter le résultat du comité" to "Finalize committee result"),
+ "b2_goal_add_participant" to ("Inviter un participant supplémentaire" to "Invite additional participant"),
+ "b2_goal_participant_decide" to ("Répondre à une invitation supplémentaire" to "Respond to additional invitation"),
+ "b2_conditional_close_request" to ("Proposer un bilan conditionnel" to "Propose conditional report"),
+ "b2_conditional_close_review" to ("Valider le bilan conditionnel" to "Review conditional report"),
+ "b2_calendar_holiday" to ("Appliquer les jours fériés du règlement" to "Apply approved holidays"),
+ "b2_statement_import" to ("Importer un relevé documentaire (CSV, Excel, JSON)" to "Import documentary statement (CSV, Excel, JSON)"),
+ "b2_sms_debit" to ("Partager le SMS de débit" to "Share debit SMS"),
+ "b2_sms_credit" to ("Partager le SMS de crédit" to "Share credit SMS"),
+ "b2_sms_reconcile" to ("Rapprocher les deux SMS" to "Reconcile both SMS"),
+ "b2_extra_obligation" to ("Ajouter une cotisation spéciale" to "Add special contribution"),
+ "b2_expiry_policy" to ("Configurer la durée de validité" to "Configure declaration validity"),
+ "b2_expire" to ("Constater une déclaration expirée" to "Record expired declaration"),
+ "b2_reminder_policy" to ("Configurer les relances" to "Configure reminders"),
+ "b2_cash_create" to ("Créer une caisse documentaire" to "Create documentary cashbox"),
+ "b2_cash_propose" to ("Proposer une écriture de caisse" to "Propose cash entry"),
+ "b2_cash_review" to ("Vérifier une écriture de caisse" to "Review cash entry"),
+ "b2_cash_count" to ("Inventorier une caisse" to "Record cash count"),
+ "b2_cash_count_review" to ("Vérifier un inventaire" to "Review cash count"),
+ "b2_cash_period_request" to ("Demander une clôture de période" to "Request period close"),
+ "b2_cash_period_review" to ("Valider une clôture de période" to "Approve period close"),
+ "b2_cash_period_cancel" to ("Annuler une demande de clôture" to "Cancel period close"),
+ "b2_solidarity_remit" to ("Attester une aide remise" to "Record aid handover"),
+ "b2_solidarity_ack" to ("Accuser réception de l’aide" to "Acknowledge aid receipt"),
+ "b2_goal_partner_offer" to ("Inviter un participant à un objectif" to "Invite goal participant"),
+ "b2_goal_partner_decide" to ("Répondre à une invitation objectif" to "Respond to goal invitation"),
+ "b2_solidarity_appeal_review" to ("Réexaminer un recours" to "Review aid appeal"),
+ "b2_solidarity_appeal" to ("Demander un recours" to "Request appeal"),
+ "b2_guarantor_release" to ("Libérer la garantie documentaire" to "Release documentary guarantee"),
+ "b2_declare_grouped" to ("Déclarer un paiement groupé" to "Declare grouped payment"),
+ "b2_cycle_close_cancel" to ("Annuler la demande de clôture" to "Cancel closure request"),
+ "b2_turn_plan_reopen" to ("Rouvrir un plan approuvé" to "Reopen approved plan"),
+ "b2_turn_plan_edit" to ("Modifier la position d’un tour" to "Edit turn position"),
+ "b2_decision_publish" to ("Publier le plan collectif" to "Publish collective plan"),
+ "b2_decision_vote" to ("Voter sur le plan" to "Vote on plan"),
+ "b2_decision_finalize" to ("Constater le résultat collectif" to "Finalize collective result"),
+ "b2_substitute_request" to ("Demander une substitution" to "Request substitution"),
+ "b2_substitute_decide" to ("Répondre à la substitution" to "Respond to substitution"),
+ "b2_substitute_review" to ("Valider la substitution" to "Review substitution"),
+ "b2_turn_plan_approve" to ("Approuver l’ordre des tours" to "Approve turn order"),
+ "b2_swap_propose" to ("Proposer une permutation" to "Propose swap"),
+ "b2_swap_decide" to ("Accepter ou refuser la permutation" to "Accept or refuse swap"),
+ "b2_swap_approve" to ("Valider la permutation" to "Approve swap"),
+ "b2_cycle_close_request" to ("Demander la clôture du cycle" to "Request cycle closure"),
+ "b2_discrepancy_plan" to ("Plan de correction" to "Correction plan"),
+ "b2_discrepancy_resolve" to ("Résoudre un écart" to "Resolve discrepancy"),
+ "b2_schedule_add" to ("Ajouter une échéance" to "Add instalment"),
+ "b2_guarantor_offer" to ("Proposer un garant" to "Invite guarantor"),
+ "b2_guarantor_decide" to ("Consentement du garant" to "Guarantor consent"),
+ "b2_schedule_declare" to ("Déclarer une échéance réglée" to "Declare instalment paid"),
+ "b2_schedule_review" to ("Vérifier une échéance" to "Review instalment"),
+ "b2_cycle_create" to ("Créer un cycle" to "Create cycle"),
+ "b2_cycle_next" to ("Préparer le prochain cycle" to "Prepare next cycle"),
+ "b2_calendar_exception" to ("Reporter une échéance exceptionnelle" to "Adjust exceptional due date"),
+ "b2_parts_set" to ("Attribuer des parts" to "Assign shares"),
+ "b2_cycle_open" to ("Ouvrir le cycle" to "Open cycle"),
+ "b2_declare" to ("Déclarer une cotisation" to "Declare contribution"),
+ "b2_proof" to ("Ajouter une note justificative" to "Add evidence note"),
+ "b2_confirm" to ("Confirmer après vérification" to "Confirm after review"),
+ "b2_contest" to ("Contester" to "Dispute"),
+ "b2_contest_reopen" to ("Rouvrir une contestation" to "Reopen disputed declaration"),
+ "b2_reject" to ("Rejeter" to "Reject"),
+ "b2_reverse" to ("Contrepasser" to "Reverse"),
+ "b2_reconcile" to ("Rapprocher" to "Reconcile"),
+ "b2_turn_designate" to ("Désigner un tour fixe" to "Designate fixed turn"),
+ "b2_turn_defer_request" to ("Demander un report de tour" to "Request turn deferral"),
+ "b2_turn_defer_review" to ("Décider du report" to "Review turn deferral"),
+ "b2_turn_remit" to ("Attester une remise" to "Record remittance"),
+ "b2_turn_ack" to ("Accuser réception de mon tour" to "Acknowledge my turn receipt"),
+ "b2_case_create" to ("Créer un dossier documentaire" to "Create documentary case"),
+ "b2_case_submit" to ("Soumettre un dossier" to "Submit case"),
+ "b2_case_review" to ("Enregistrer une décision documentaire" to "Record documentary decision"),
+ "b2_case_close" to ("Clôturer un dossier" to "Close case"),
+ "b2_cycle_close" to ("Clôturer le cycle" to "Close cycle")
+)
+private val financeFieldLabels=mapOf(
+ "allocations" to ("Ventilation" to "Allocation"),
+ "amount_xaf" to ("Montant (FCFA)" to "Amount (XAF)"),
+ "assignee" to ("Responsable désigné" to "Assigned reviewer"),
+ "cash_kind" to ("Type de caisse" to "Cashbox type"),
+ "cashbox_id" to ("Référence de la caisse" to "Cashbox reference"),
+ "category" to ("Catégorie" to "Category"),
+ "consent" to ("Consentement" to "Consent"),
+ "contract_version" to ("Version du contrat" to "Contract version"),
+ "direction" to ("Sens de l’écriture" to "Entry direction"),
+ "due" to ("Échéance" to "Due date"),
+ "due_override" to ("Échéance particulière" to "Specific due date"),
+ "duration_months" to ("Durée (mois)" to "Duration (months)"),
+ "effect" to ("Effet : conserver (preserve) ou rouvrir (reopen)" to "Effect: preserve or reopen"),
+ "entries" to ("Lignes du relevé" to "Statement rows"),
+ "expiry_days" to ("Validité (jours)" to "Validity (days)"),
+ "first_turn" to ("Premier tour" to "First turn"),
+ "goal_access_rule" to ("Règle d’accès à l’objectif" to "Goal access rule"),
+ "goal_withdrawal_rule" to ("Règle de retrait" to "Withdrawal rule"),
+ "id" to ("Référence du dossier ou de l’opération" to "Case or operation reference"),
+ "incident_kind" to ("Type d’indisponibilité" to "Unavailability type"),
+ "kind" to ("Type de dossier" to "Case type"),
+ "label" to ("Intitulé" to "Title"),
+ "loan_commission_xaf" to ("Commission (FCFA)" to "Commission (XAF)"),
+ "loan_conditions" to ("Conditions du prêt documentaire" to "Documentary loan terms"),
+ "loan_cost_xaf" to ("Coût (FCFA)" to "Cost (XAF)"),
+ "member_id" to ("Référence du membre" to "Member reference"),
+ "members" to ("Membres du comité" to "Committee members"),
+ "method" to ("Mode de paiement" to "Payment method"),
+ "mode" to ("Mode d’attribution des tours" to "Turn assignment mode"),
+ "movement_kind" to ("Nature du mouvement" to "Movement type"),
+ "obligation_id" to ("Référence de la cotisation attendue" to "Contribution reference"),
+ "obligation_kind" to ("Nature de la cotisation" to "Contribution type"),
+ "observed_xaf" to ("Montant constaté (FCFA)" to "Observed amount (XAF)"),
+ "part_no" to ("Numéro de part" to "Share number"),
+ "partner_role" to ("Rôle du participant" to "Participant role"),
+ "parts" to ("Nombre de parts" to "Number of shares"),
+ "period_kind" to ("Période" to "Period"),
+ "position" to ("Position du tour" to "Turn position"),
+ "reason" to ("Motif" to "Reason"),
+ "recovery_terms" to ("Conditions de recouvrement" to "Recovery terms"),
+ "recurrence" to ("Fréquence" to "Frequency"),
+ "reference" to ("Référence du paiement" to "Payment reference"),
+ "reminder_days" to ("Délai de relance (jours)" to "Reminder lead time (days)"),
+ "reviewer" to ("Premier examinateur" to "First reviewer"),
+ "second_reviewer" to ("Second examinateur" to "Second reviewer"),
+ "second_turn" to ("Second tour" to "Second turn"),
+ "severity" to ("Gravité" to "Severity"),
+ "sms_text" to ("Texte du SMS à transmettre" to "SMS text to submit"),
+ "solidarity_category" to ("Catégorie de solidarité" to "Solidarity category"),
+ "source_id" to ("Référence de l’écriture d’origine" to "Original entry reference"),
+ "state" to ("Décision" to "Decision"),
+ "unit_override_xaf" to ("Montant particulier (FCFA)" to "Specific amount (XAF)"),
+ "votes" to ("Bulletins par tour" to "Ballots by turn")
+)
+private val financeSectionLabels=mapOf(
+ "cycles" to ("Cycles" to "Cycles"),
+ "obligations" to ("Cotisations attendues" to "Expected contributions"),
+ "payment_batches" to ("Paiements groupés" to "Grouped payments"),
+ "declarations" to ("Déclarations" to "Declarations"),
+ "ledger" to ("Journal comptable" to "Ledger"),
+ "reconciliation" to ("Rapprochements" to "Reconciliations"),
+ "turns" to ("Tours" to "Turns"),
+ "turn_swaps" to ("Permutations de tours" to "Turn swaps"),
+ "cases" to ("Dossiers privés" to "Private cases"),
+ "case_schedule" to ("Échéanciers" to "Schedules"),
+ "case_events" to ("Règlements documentaires" to "Documentary settlements"),
+ "guarantors" to ("Garanties proposées" to "Proposed guarantees"),
+ "discrepancy_events" to ("Historique des écarts" to "Discrepancy history"),
+ "evidence" to ("Justificatifs privés" to "Private evidence"),
+ "cashboxes" to ("Caisses documentaires" to "Documentary cashboxes"),
+ "cash_movements" to ("Écritures de caisse" to "Cash entries"),
+ "cash_counts" to ("Inventaires de caisse" to "Cash counts"),
+ "cash_periods" to ("Clôtures périodiques" to "Period closures"),
+ "documentary_accounts" to ("Écritures documentaires par caisse" to "Documentary cash accounts"),
+ "goal_partners" to ("Participants aux objectifs" to "Goal participants"),
+ "conditional_reports" to ("Bilans conditionnels" to "Conditional reports"),
+ "turn_incidents" to ("Indisponibilités" to "Unavailability reports"),
+ "private_documents" to ("Pièces privées" to "Private documents"),
+ "restitutions" to ("Restitutions documentaires" to "Documentary restitutions"),
+ "cash_responsibility" to ("Passations de caisse" to "Cash responsibility handovers"),
+ "goal_withdrawals" to ("Retraits d’engagement" to "Commitment withdrawals")
+)
+private fun financeLabel(labels:Map<String,Pair<String,String>>,key:String,en:Boolean):String=labels[key]?.let{if(en)it.second else it.first}?:"Information"
 private data class CotizSmsChoice(val sender:String,val body:String,val date:Long)
 @Composable internal fun FinanceWorkspace(groups:JSONArray?,en:Boolean,call:(String,JSONObject,(Any)->Unit)->Unit){
  fun t(f:String,e:String)=if(en)e else f
@@ -80,13 +257,13 @@ private data class CotizSmsChoice(val sender:String,val body:String,val date:Lon
  val drawCycle=(0 until drawCycles.length()).mapNotNull{drawCycles.optJSONObject(it)}.firstOrNull{it.optString("id")==cid&&it.optString("mode")=="random"}
  if(drawCycle!=null)key(cid){MeetingDrawNative(drawCycle,data,en,{a,p->val selected=gid;p.put("group_id",gid).put("cycle_id",cid);call(a,p){if(gid==selected)load(selected)}},{pv->receipt=pv;picker.launch("COTIZ-DRAW-"+pv.optString("publication_id")+".pdf")})}
  val opts=actions.filterKeys{when(it){"b2_statement_import"->data.optBoolean("controller");"b2_restitution_review"->data.optBoolean("controller")&&!data.optBoolean("manager");"b2_goal_withdraw_review"->{val a=data.optJSONArray("cases")?:JSONArray();(0 until a.length()).any{n->a.optJSONObject(n)?.let{x->x.optString("reviewer")==data.optString("actor_id")&&x.optString("kind")=="goal"}==true}};else->data.optBoolean("manager")||data.optBoolean("controller")||(it.startsWith("b2_cash_")&&(data.optJSONArray("cashboxes")?.length()?:0)>0)||it in listOf("b2_cash_delegate_accept","b2_declare","b2_declare_grouped","b2_restitution_request","b2_goal_withdraw_request","b2_goal_withdraw_review","b2_goal_withdraw_cancel","b2_sms_debit","b2_turn_ack","b2_turn_defer_request","b2_decision_vote","b2_decision_vote_individual","b2_turn_incident_report","b2_substitute_request","b2_substitute_decide","b2_proof","b2_contest","b2_case_create","b2_private_document_withdraw","b2_case_committee_appeal","b2_case_committee_publish","b2_case_committee_vote","b2_case_committee_finalize","b2_case_submit","b2_case_review","b2_solidarity_remit","b2_solidarity_ack","b2_solidarity_appeal","b2_solidarity_appeal_review","b2_goal_partner_offer","b2_goal_partner_decide","b2_goal_add_participant","b2_goal_participant_decide","b2_guarantor_release","b2_case_close","b2_schedule_add","b2_guarantor_offer","b2_guarantor_decide","b2_swap_propose","b2_swap_decide","b2_schedule_declare","b2_schedule_review")}}
- opts.keys.forEach{k->Row{RadioButton(act==k,{act=k;fields.clear()},modifier=Modifier.testTag("finance-action-"+k));Text(when(k){"b2_turn_defer_request"->t("Demander un report de tour","Request turn deferral");"b2_turn_defer_review"->t("Décider du report","Review turn deferral");"b2_contest_reopen"->t("Rouvrir une contestation","Reopen disputed declaration");"b2_statement_import"->t("Importer un relevé CSV / Excel / JSON","Import CSV / Excel / JSON statement");"b2_goal_withdraw_request"->t("Demander un retrait d’engagement","Request commitment withdrawal");"b2_goal_withdraw_review"->t("Statuer sur le retrait","Review withdrawal");"b2_goal_withdraw_cancel"->t("Annuler ma demande de retrait","Cancel withdrawal request");else->k.removePrefix("b2_")})}}
+ opts.keys.forEach{k->val name=financeLabel(financeActionLabels,k,en);Row{RadioButton(act==k,{act=k;fields.clear()},modifier=Modifier.testTag("finance-action-"+k).semantics{contentDescription=name});Text(name)}}
  val allocationRows=(0 until obligations.length()).map{obligations.getJSONObject(it)}.filter{it.optString("cycle_id")==cid&&it.optString("member_id")==data.optString("actor_id")&&it.optLong("amount_xaf")>it.optLong("declared_xaf")}
  if(act=="b2_declare_grouped"){Text(t("Ventiler sur vos obligations","Allocate to your obligations"));allocationRows.forEach{x->val k="allocation:"+x.optString("id");val available=x.optLong("amount_xaf")-x.optLong("declared_xaf");OutlinedTextField(fields[k]?:"",{v->if(v.isEmpty()||v.toLongOrNull()?.let{it in 0..available}==true)fields[k]=v},label={Text(t("Part","Share")+" "+x.optString("part_no")+" / "+available+" FCFA")},modifier=Modifier.testTag("finance-field-"+k))}}
  val groupedRows=allocationRows.mapNotNull{x->val n=fields["allocation:"+x.optString("id")]?.toLongOrNull()?:0L;if(n>0)JSONObject().put("obligation_id",x.optString("id")).put("amount_xaf",n) else null}
  actions[act].orEmpty().filter{act!="b2_declare_grouped"||it !in listOf("allocations","amount_xaf")}.forEach{k->
  if(k=="consent"&&act in listOf("b2_sms_debit","b2_sms_credit"))Row{Checkbox(fields[k]=="yes",{fields[k]=if(it)"yes" else ""},modifier=Modifier.testTag("finance-sms-consent"));Text(t("Je consens à transmettre uniquement le SMS affiché","I consent to submit only the displayed SMS"))}
- else OutlinedTextField(fields[k]?:"",{fields[k]=it;if(k=="sms_text"){fields.remove("capture_source");fields.remove("consent")}},label={Text(if(k=="effect")t("Effet : preserve / reopen","Effect: preserve / reopen") else k)},modifier=Modifier.testTag("finance-field-"+k))
+ else OutlinedTextField(fields[k]?:"",{fields[k]=it;if(k=="sms_text"){fields.remove("capture_source");fields.remove("consent")}},label={Text(financeLabel(financeFieldLabels,k,en))},modifier=Modifier.testTag("finance-field-"+k))
  if(k in listOf("entries","sms_text"))TextButton(enabled=cid.isNotBlank(),onClick={importTarget=Triple(gid,cid,k);fields.remove(k);importPicker.launch(if(k=="entries")arrayOf("application/json","text/csv","text/plain","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") else arrayOf("text/plain"))}){Text(if(k=="entries")t("Choisir un relevé CSV, Excel ou JSON — aperçu serveur","Choose CSV, Excel or JSON — server preview") else t("Importer un SMS texte (facultatif)","Import a text SMS (optional)"))}
  }
  if(act in listOf("b2_sms_debit","b2_sms_credit")&&data.optBoolean("sms_capture_enabled")){
@@ -95,7 +272,7 @@ private data class CotizSmsChoice(val sender:String,val body:String,val date:Lon
   smsChoices.forEach{choice->TextButton(onClick={fields["sms_text"]=choice.body;fields["capture_source"]="device";fields.remove("consent");smsChoices=emptyList();smsConsent=false}){Text(choice.sender+" · "+java.text.DateFormat.getDateTimeInstance().format(java.util.Date(choice.date))+" · "+choice.body.take(120))}}
  }
  Button(enabled=act in opts&&(act=="b2_cycle_create"||cid.isNotBlank())&&(act!="b2_declare_grouped"||groupedRows.size>=2)&&(act !in listOf("b2_sms_debit","b2_sms_credit")||fields["consent"]=="yes")&&actions[act].orEmpty().filter{act!="b2_declare_grouped"||it !in listOf("allocations","amount_xaf")}.all{it in listOf("reviewer","unit_override_xaf","due_override","second_reviewer","category","duration_months","contract_version","source_id","severity","assignee","loan_conditions","loan_cost_xaf","loan_commission_xaf","recovery_terms","recurrence","solidarity_category","goal_access_rule","goal_withdrawal_rule","expiry_days","effect")||(act=="b2_schedule_add"&&it=="member_id")||(act in listOf("b2_case_review","b2_case_committee_vote")&&it=="amount_xaf")||!fields[it].isNullOrBlank()},onClick={val p=JSONObject().put("group_id",gid).put("cycle_id",cid);fields.forEach{(k,v)->if(!k.startsWith("allocation:"))p.put(k,v)};if(act=="b2_declare_grouped"){p.put("allocations",JSONArray(groupedRows));p.put("amount_xaf",groupedRows.sumOf{it.getLong("amount_xaf")})};call(act,p){r->fields.clear();if((r as? JSONObject)?.optString("state")=="queued")pdfMessage=t("Brouillon enregistré, non confirmé. Synchroniser depuis Tontines.","Draft queued, not confirmed. Sync from groups.") else load(gid)}},modifier=Modifier.testTag("finance-submit")){Text(t("Enregistrer","Save"))}
- listOf("obligations","payment_batches","declarations","ledger","reconciliation","turns","turn_swaps","cases","case_schedule","case_events","guarantors","discrepancy_events","evidence","cashboxes","cash_movements","cash_counts","cash_periods","documentary_accounts","goal_partners","conditional_reports","turn_incidents","private_documents","restitutions","cash_responsibility","goal_withdrawals").forEach{k->Text(k,style=MaterialTheme.typography.titleMedium);val rows=data.optJSONArray(k)?:JSONArray();for(i in 0 until rows.length()){val x=rows.getJSONObject(i);Text(x.optString("label",x.optString("id"))+" · "+x.optString("state")+" · "+x.optString("amount_xaf")+" FCFA",modifier=Modifier.testTag("finance-row-"+k+"-"+x.optString("id")));Text(x.optString("id"));if(k=="documentary_accounts")Text(t("Débit","Debit")+": "+x.optString("debit")+" · "+t("Crédit","Credit")+": "+x.optString("credit")+" · "+x.optString("entry_date"));if(k=="cash_responsibility")Text(x.optString("previous_member")+" → "+x.optString("next_member")+" · "+x.optString("state"));if(k=="restitutions")Text(t("Restitution documentaire — aucun transfert","Documentary restitution — no transfer")+" · "+x.optString("state"));if(k=="turn_incidents")Text(t("Indisponibilité signalée","Reported unavailability")+" · "+x.optString("category")+" · "+x.optString("state")+" · "+x.optString("reason"));if(k=="goal_partners")Text(x.optString("member_id")+" · "+x.optString("role")+" · "+x.optString("state"));if(k=="conditional_reports"){Text(t("Bilan provisoire, cycle encore ouvert","Provisional report, cycle remains open")+" · "+x.optString("state"));Button(onClick={receipt=x;picker.launch("COTIZ-bilan-conditionnel-"+x.optString("id")+".pdf")}){Text(t("Bilan PDF","PDF report"))}};if(x.has("documented_balance_xaf"))Text(t("Solde documentaire","Documented balance")+": "+x.optLong("documented_balance_xaf")+" FCFA");if(x.has("observed_xaf")&&x.has("expected_xaf"))Text(t("Attendu / constaté","Expected / observed")+": "+x.optLong("expected_xaf")+" / "+x.optLong("observed_xaf"));if(x.has("from_date"))Text(x.optString("from_date")+" → "+x.optString("through_date"));if(x.has("progress_xaf"))Text(t("Progression documentaire","Documentary progress")+": "+x.optLong("progress_xaf")+" / "+x.optLong("amount_xaf")+" FCFA");if(!x.isNull("aid_amount_xaf"))Text(t("Aide décidée","Recorded aid decision")+": "+x.optLong("aid_amount_xaf")+" FCFA");if(k=="cases"&&!x.isNull("committee_policy")){Text(t("Comité documentaire","Documentary committee")+" · "+x.optString("committee_policy")+" · "+t("Votes","Votes")+": "+x.optInt("committee_vote_count"));x.optJSONObject("committee_result")?.let{Text(t("Décision du comité","Committee decision")+": "+it.optString("state"))}};if(k=="cases"&&x.optString("kind")=="solidarity"){Text(t("Catégorie confidentielle","Private category")+": "+x.optString("solidarity_category"));if(!x.isNull("appeal_at")){val resolved=!x.isNull("appeal_resolved_at");val conflict=!resolved&&!x.isNull("appeal_first_amount")&&!x.isNull("appeal_second_amount");Text(if(resolved)t("Recours résolu","Appeal resolved") else if(conflict)t("Désaccord persistant — aucune remise autorisée","Persistent disagreement — no handover allowed") else t("Recours en attente","Appeal pending"),modifier=Modifier.testTag("finance-appeal-"+x.optString("id")));if(conflict)Text(t("Décisions de recours","Appeal decisions")+": "+x.optLong("appeal_first_amount")+" / "+x.optLong("appeal_second_amount")+" FCFA")}};if(x.has("position")){Text(t("Position","Position")+": "+x.optString("position"));if(x.optString("state")=="remitted")Text(if(x.isNull("acknowledged_at"))t("Réception à confirmer","Receipt pending") else t("Réception confirmée","Receipt acknowledged"))};if(!x.isNull("severity"))Text(t("Gravité","Severity")+": "+x.optString("severity")+" · "+t("Responsable","Assignee")+": "+x.optString("assignee"));if(k=="case_schedule"&&x.optBoolean("overdue"))Text(t("Échéance en retard","Overdue instalment")+" · "+x.optLong("remaining_xaf")+" FCFA");if(k=="cases"&&x.optString("kind")=="loan"){Text(t("Conditions proposées (documentaires)","Proposed documentary terms")+": "+x.optString("loan_conditions","—"));Text(t("Coût et commission proposés","Proposed cost and commission")+": "+x.optString("loan_cost_xaf","—")+" / "+x.optString("loan_commission_xaf","—")+" FCFA");Text(t("Recouvrement documentaire","Documentary recovery terms")+": "+x.optString("recovery_terms","—"));Text(t("Aucun crédit activé","No credit activated"))};if(!x.isNull("goal_partner"))Text(t("Participant","Participant")+": "+x.optString("goal_partner")+" · "+x.optString("goal_partner_role")+" · "+x.optString("goal_partner_state"));if(!x.isNull("goal_access_rule"))Text(t("Accès","Access")+": "+x.optString("goal_access_rule"));if(!x.isNull("goal_withdrawal_rule"))Text(t("Retrait documentaire","Documentary withdrawal")+": "+x.optString("goal_withdrawal_rule"));if(!x.isNull("solidarity_category"))Text(t("Catégorie confidentielle","Private category")+": "+x.optString("solidarity_category"));if(!x.isNull("appeal_at"))Text(t("Recours","Appeal")+": "+if(x.isNull("appeal_resolved_at"))t("En attente","Pending") else t("Résolu","Resolved"));if(!x.isNull("calendar_exception_reason"))Text(t("Échéance théorique","Nominal due")+": "+x.optString("nominal_due")+" · "+t("Exception","Exception")+": "+x.optString("calendar_exception_reason"));if(k=="payment_batches")Text(t("Déclaré / confirmé / rapproché","Declared / confirmed / reconciled")+": "+x.optLong("declared_xaf")+" / "+x.optLong("confirmed_xaf")+" / "+x.optLong("reconciled_xaf")+" FCFA · "+t("Expiré","Expired")+": "+x.optLong("expired_xaf")+" · "+t("Rejeté","Rejected")+": "+x.optLong("rejected_xaf")+" · "+t("Contrepassé","Reversed")+": "+x.optLong("reversed_xaf")+" · "+(if(x.optBoolean("fully_reconciled"))t("Lot rapproché","Batch reconciled") else t("Lot non intégralement rapproché","Batch not fully reconciled")));if(k=="declarations"&&(x.optBoolean("sms_debit_received")||x.optBoolean("sms_credit_received")))Text(t("SMS débit / crédit","Debit / credit SMS")+": "+(if(x.optBoolean("sms_debit_received"))"✓" else "—")+" / "+(if(x.optBoolean("sms_credit_received"))"✓" else "—"));if(!x.isNull("expiry_note"))Text(t("Expiration","Expiration")+": "+x.optString("expiry_note")+" · "+x.optString("expired_at"));if(!x.isNull("substitution_state"))Text(t("Substitution","Substitution")+": "+x.optString("substitute_member")+" · "+x.optString("substitution_state"));if(!x.isNull("deferral_state"))Text(t("Report","Deferral")+": "+x.optString("deferral_date")+" · "+when(x.optString("deferral_state")){"pending"->t("En attente","Pending");"approved"->t("Approuvé","Approved");else->t("Refusé","Refused")});if(!x.isNull("contest_note"))Text(t("Contestation","Dispute")+": "+x.optString("contest_note"));if(!x.isNull("contest_resolution_note"))Text(t("Résolution","Resolution")+": "+x.optString("contest_resolution_note"));if(x.has("first_position"))Text(x.optString("first_position")+" ↔ "+x.optString("second_position"));if(k=="cases"&&x.optString("kind") in listOf("goal","loan")&&data.optString("actor_id") in listOf(x.optString("owner"),x.optString("reviewer")))TextButton(onClick={val current=gid;call("b2_case_summary",JSONObject().put("group_id",current).put("id",x.optString("id"))){if(gid==current){receipt=it as JSONObject;picker.launch("COTIZ-dossier-"+x.optString("id")+".pdf")}}}){Text(t("Bilan privé PDF","Private PDF report"))};if(proofEnabled&&((k=="declarations"&&x.optString("state") in listOf("declared","justified"))||k in listOf("cases","turns")))TextButton(onClick={uploadTarget=Triple(gid,x.optString("id"),when(k){"cases"->"case";"turns"->"turn";else->"declaration"});privatePick.launch(arrayOf("image/jpeg","image/png","application/pdf"))}){Text(t("Ajouter une pièce privée","Attach private evidence"))};if(x.has("restituted_xaf"))Text(t("Restitué","Refunded")+": "+x.optLong("restituted_xaf")+" FCFA · "+t("Net imputé à l’obligation","Net applied to obligation")+": "+x.optLong("net_obligation_xaf")+" FCFA");if(x.optLong("released_xaf")>0)Text(t("Engagement réaffecté","Reassigned commitment")+": "+x.optLong("released_xaf")+" FCFA");if(k=="goal_withdrawals")Text(x.optString("policy")+" · "+x.optString("reason")+" · "+x.optString("review_note"));if(k=="private_documents"&&!x.isNull("withdrawn_at"))Text(t("Pièce retirée — historique conservé","Withdrawn evidence — history retained"));if(k=="cases"&&!x.isNull("committee_initial_result"))Text(t("Décision initiale du comité","Initial committee decision")+": "+x.optJSONObject("committee_initial_result"));if(proofEnabled&&k in listOf("evidence","private_documents")&&x.isNull("withdrawn_at"))TextButton(onClick={val current=gid;val q=JSONObject().put("group_id",current).put("id",x.optString("id"));if(k=="private_documents")q.put("kind",if(x.isNull("case_id"))"turn" else "case");call(if(k=="evidence")"b2_evidence_download_json" else "b2_private_document_download",q){v->if(gid==current){val d=v as JSONObject;val bytes=android.util.Base64.decode(d.getString("data"),android.util.Base64.DEFAULT);require(bytes.size==d.getInt("bytes"));privateBytes=bytes;val ext=when(d.optString("mime")){"application/pdf"->"pdf";"image/png"->"png";else->"jpg"};privateSave.launch("COTIZ-piece-"+x.optString("id")+"."+ext)}}}){Text(t("Télécharger la pièce privée","Download private evidence"))};if(k=="declarations")TextButton(onClick={val current=gid;call("b2_receipt",JSONObject().put("group_id",current).put("id",x.optString("id"))){if(gid==current){receipt=it as JSONObject;picker.launch("COTIZ-recu-"+receipt?.optString("id")+".pdf")}}}){Text(t("Reçu PDF","PDF receipt"))}}}
+ listOf("obligations","payment_batches","declarations","ledger","reconciliation","turns","turn_swaps","cases","case_schedule","case_events","guarantors","discrepancy_events","evidence","cashboxes","cash_movements","cash_counts","cash_periods","documentary_accounts","goal_partners","conditional_reports","turn_incidents","private_documents","restitutions","cash_responsibility","goal_withdrawals").forEach{k->Text(financeLabel(financeSectionLabels,k,en),style=MaterialTheme.typography.titleMedium);val rows=data.optJSONArray(k)?:JSONArray();for(i in 0 until rows.length()){val x=rows.getJSONObject(i);Text(x.optString("label",x.optString("id"))+" · "+x.optString("state")+" · "+x.optString("amount_xaf")+" FCFA",modifier=Modifier.testTag("finance-row-"+k+"-"+x.optString("id")));Text(x.optString("id"));if(k=="documentary_accounts")Text(t("Débit","Debit")+": "+x.optString("debit")+" · "+t("Crédit","Credit")+": "+x.optString("credit")+" · "+x.optString("entry_date"));if(k=="cash_responsibility")Text(x.optString("previous_member")+" → "+x.optString("next_member")+" · "+x.optString("state"));if(k=="restitutions")Text(t("Restitution documentaire — aucun transfert","Documentary restitution — no transfer")+" · "+x.optString("state"));if(k=="turn_incidents")Text(t("Indisponibilité signalée","Reported unavailability")+" · "+x.optString("category")+" · "+x.optString("state")+" · "+x.optString("reason"));if(k=="goal_partners")Text(x.optString("member_id")+" · "+x.optString("role")+" · "+x.optString("state"));if(k=="conditional_reports"){Text(t("Bilan provisoire, cycle encore ouvert","Provisional report, cycle remains open")+" · "+x.optString("state"));Button(onClick={receipt=x;picker.launch("COTIZ-bilan-conditionnel-"+x.optString("id")+".pdf")}){Text(t("Bilan PDF","PDF report"))}};if(x.has("documented_balance_xaf"))Text(t("Solde documentaire","Documented balance")+": "+x.optLong("documented_balance_xaf")+" FCFA");if(x.has("observed_xaf")&&x.has("expected_xaf"))Text(t("Attendu / constaté","Expected / observed")+": "+x.optLong("expected_xaf")+" / "+x.optLong("observed_xaf"));if(x.has("from_date"))Text(x.optString("from_date")+" → "+x.optString("through_date"));if(x.has("progress_xaf"))Text(t("Progression documentaire","Documentary progress")+": "+x.optLong("progress_xaf")+" / "+x.optLong("amount_xaf")+" FCFA");if(!x.isNull("aid_amount_xaf"))Text(t("Aide décidée","Recorded aid decision")+": "+x.optLong("aid_amount_xaf")+" FCFA");if(k=="cases"&&!x.isNull("committee_policy")){Text(t("Comité documentaire","Documentary committee")+" · "+x.optString("committee_policy")+" · "+t("Votes","Votes")+": "+x.optInt("committee_vote_count"));x.optJSONObject("committee_result")?.let{Text(t("Décision du comité","Committee decision")+": "+it.optString("state"))}};if(k=="cases"&&x.optString("kind")=="solidarity"){Text(t("Catégorie confidentielle","Private category")+": "+x.optString("solidarity_category"));if(!x.isNull("appeal_at")){val resolved=!x.isNull("appeal_resolved_at");val conflict=!resolved&&!x.isNull("appeal_first_amount")&&!x.isNull("appeal_second_amount");Text(if(resolved)t("Recours résolu","Appeal resolved") else if(conflict)t("Désaccord persistant — aucune remise autorisée","Persistent disagreement — no handover allowed") else t("Recours en attente","Appeal pending"),modifier=Modifier.testTag("finance-appeal-"+x.optString("id")));if(conflict)Text(t("Décisions de recours","Appeal decisions")+": "+x.optLong("appeal_first_amount")+" / "+x.optLong("appeal_second_amount")+" FCFA")}};if(x.has("position")){Text(t("Position","Position")+": "+x.optString("position"));if(x.optString("state")=="remitted")Text(if(x.isNull("acknowledged_at"))t("Réception à confirmer","Receipt pending") else t("Réception confirmée","Receipt acknowledged"))};if(!x.isNull("severity"))Text(t("Gravité","Severity")+": "+x.optString("severity")+" · "+t("Responsable","Assignee")+": "+x.optString("assignee"));if(k=="case_schedule"&&x.optBoolean("overdue"))Text(t("Échéance en retard","Overdue instalment")+" · "+x.optLong("remaining_xaf")+" FCFA");if(k=="cases"&&x.optString("kind")=="loan"){Text(t("Conditions proposées (documentaires)","Proposed documentary terms")+": "+x.optString("loan_conditions","—"));Text(t("Coût et commission proposés","Proposed cost and commission")+": "+x.optString("loan_cost_xaf","—")+" / "+x.optString("loan_commission_xaf","—")+" FCFA");Text(t("Recouvrement documentaire","Documentary recovery terms")+": "+x.optString("recovery_terms","—"));Text(t("Aucun crédit activé","No credit activated"))};if(!x.isNull("goal_partner"))Text(t("Participant","Participant")+": "+x.optString("goal_partner")+" · "+x.optString("goal_partner_role")+" · "+x.optString("goal_partner_state"));if(!x.isNull("goal_access_rule"))Text(t("Accès","Access")+": "+x.optString("goal_access_rule"));if(!x.isNull("goal_withdrawal_rule"))Text(t("Retrait documentaire","Documentary withdrawal")+": "+x.optString("goal_withdrawal_rule"));if(!x.isNull("solidarity_category"))Text(t("Catégorie confidentielle","Private category")+": "+x.optString("solidarity_category"));if(!x.isNull("appeal_at"))Text(t("Recours","Appeal")+": "+if(x.isNull("appeal_resolved_at"))t("En attente","Pending") else t("Résolu","Resolved"));if(!x.isNull("calendar_exception_reason"))Text(t("Échéance théorique","Nominal due")+": "+x.optString("nominal_due")+" · "+t("Exception","Exception")+": "+x.optString("calendar_exception_reason"));if(k=="payment_batches")Text(t("Déclaré / confirmé / rapproché","Declared / confirmed / reconciled")+": "+x.optLong("declared_xaf")+" / "+x.optLong("confirmed_xaf")+" / "+x.optLong("reconciled_xaf")+" FCFA · "+t("Expiré","Expired")+": "+x.optLong("expired_xaf")+" · "+t("Rejeté","Rejected")+": "+x.optLong("rejected_xaf")+" · "+t("Contrepassé","Reversed")+": "+x.optLong("reversed_xaf")+" · "+(if(x.optBoolean("fully_reconciled"))t("Lot rapproché","Batch reconciled") else t("Lot non intégralement rapproché","Batch not fully reconciled")));if(k=="declarations"&&(x.optBoolean("sms_debit_received")||x.optBoolean("sms_credit_received")))Text(t("SMS débit / crédit","Debit / credit SMS")+": "+(if(x.optBoolean("sms_debit_received"))"✓" else "—")+" / "+(if(x.optBoolean("sms_credit_received"))"✓" else "—"));if(!x.isNull("expiry_note"))Text(t("Expiration","Expiration")+": "+x.optString("expiry_note")+" · "+x.optString("expired_at"));if(!x.isNull("substitution_state"))Text(t("Substitution","Substitution")+": "+x.optString("substitute_member")+" · "+x.optString("substitution_state"));if(!x.isNull("deferral_state"))Text(t("Report","Deferral")+": "+x.optString("deferral_date")+" · "+when(x.optString("deferral_state")){"pending"->t("En attente","Pending");"approved"->t("Approuvé","Approved");else->t("Refusé","Refused")});if(!x.isNull("contest_note"))Text(t("Contestation","Dispute")+": "+x.optString("contest_note"));if(!x.isNull("contest_resolution_note"))Text(t("Résolution","Resolution")+": "+x.optString("contest_resolution_note"));if(x.has("first_position"))Text(x.optString("first_position")+" ↔ "+x.optString("second_position"));if(k=="cases"&&x.optString("kind") in listOf("goal","loan")&&data.optString("actor_id") in listOf(x.optString("owner"),x.optString("reviewer")))TextButton(onClick={val current=gid;call("b2_case_summary",JSONObject().put("group_id",current).put("id",x.optString("id"))){if(gid==current){receipt=it as JSONObject;picker.launch("COTIZ-dossier-"+x.optString("id")+".pdf")}}}){Text(t("Bilan privé PDF","Private PDF report"))};if(proofEnabled&&((k=="declarations"&&x.optString("state") in listOf("declared","justified"))||k in listOf("cases","turns")))TextButton(onClick={uploadTarget=Triple(gid,x.optString("id"),when(k){"cases"->"case";"turns"->"turn";else->"declaration"});privatePick.launch(arrayOf("image/jpeg","image/png","application/pdf"))}){Text(t("Ajouter une pièce privée","Attach private evidence"))};if(x.has("restituted_xaf"))Text(t("Restitué","Refunded")+": "+x.optLong("restituted_xaf")+" FCFA · "+t("Net imputé à l’obligation","Net applied to obligation")+": "+x.optLong("net_obligation_xaf")+" FCFA");if(x.optLong("released_xaf")>0)Text(t("Engagement réaffecté","Reassigned commitment")+": "+x.optLong("released_xaf")+" FCFA");if(k=="goal_withdrawals")Text(x.optString("policy")+" · "+x.optString("reason")+" · "+x.optString("review_note"));if(k=="private_documents"&&!x.isNull("withdrawn_at"))Text(t("Pièce retirée — historique conservé","Withdrawn evidence — history retained"));if(k=="cases"&&!x.isNull("committee_initial_result"))Text(t("Décision initiale du comité","Initial committee decision")+": "+x.optJSONObject("committee_initial_result"));if(proofEnabled&&k in listOf("evidence","private_documents")&&x.isNull("withdrawn_at"))TextButton(onClick={val current=gid;val q=JSONObject().put("group_id",current).put("id",x.optString("id"));if(k=="private_documents")q.put("kind",if(x.isNull("case_id"))"turn" else "case");call(if(k=="evidence")"b2_evidence_download_json" else "b2_private_document_download",q){v->if(gid==current){val d=v as JSONObject;val bytes=android.util.Base64.decode(d.getString("data"),android.util.Base64.DEFAULT);require(bytes.size==d.getInt("bytes"));privateBytes=bytes;val ext=when(d.optString("mime")){"application/pdf"->"pdf";"image/png"->"png";else->"jpg"};privateSave.launch("COTIZ-piece-"+x.optString("id")+"."+ext)}}}){Text(t("Télécharger la pièce privée","Download private evidence"))};if(k=="declarations")TextButton(onClick={val current=gid;call("b2_receipt",JSONObject().put("group_id",current).put("id",x.optString("id"))){if(gid==current){receipt=it as JSONObject;picker.launch("COTIZ-recu-"+receipt?.optString("id")+".pdf")}}}){Text(t("Reçu PDF","PDF receipt"))}}}
 }
 
 @Composable private fun MeetingDrawNative(c:JSONObject,s:JSONObject,en:Boolean,send:(String,JSONObject)->Unit,pdf:(JSONObject)->Unit){
