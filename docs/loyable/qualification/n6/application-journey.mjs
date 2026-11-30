@@ -121,7 +121,7 @@ let browser;try{
  await review.getByRole("button",{name:"Indicateurs du site",exact:true}).click();
  await review.getByText(/Demandes: 1/).waitFor();
  await review.getByRole("button",{name:"Décision",exact:true}).click();
- await review.getByLabel("Décision",{exact:true}).selectOption("approved");await review.getByLabel("Motif",{exact:true}).fill("Validation fixture détaillée");
+ const decisionSelect=review.getByRole("combobox",{name:"Décision",exact:true});await decisionSelect.waitFor({state:"visible"});await decisionSelect.selectOption("approved");assert.equal(await decisionSelect.inputValue(),"approved");await review.getByLabel("Motif",{exact:true}).fill("Validation fixture détaillée");
  await review.getByRole("button",{name:"Confirmer",exact:true}).click();
  await review.getByText("Transmission en attente",{exact:true}).waitFor();await review.getByText("Version 1 · approved",{exact:true}).waitFor();
  assert.equal(quoteFixture.transmission,"queued");checks.push("Maintenance follow-up, itemized quote approval, pending delivery and measured quality via Web UI");

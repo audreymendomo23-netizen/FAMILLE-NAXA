@@ -415,11 +415,12 @@ private fun ErpScreen(
     onDismissMessage: () -> Unit
 ) {
     val currentSpec = modules.firstOrNull { it.route == route }
+    var loyableOpen by remember(activeSession.account.memberId) { mutableStateOf(false) }
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Column { Text("NAXA SERVICES", fontWeight = FontWeight.Black); Text(accountName, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) } },
-                actions = { TextButton(onClick = onTheme) { Text(if (lightTheme) stringResource(R.string.dark_mode) else stringResource(R.string.light_mode)) } }
+                actions = { if (activeSession.account.roleCode in listOf("promoter","network_manager","site_manager","workstation_manager")) TextButton(onClick = { loyableOpen = !loyableOpen }) { Text("LOYABLE") }; TextButton(onClick = onTheme) { Text(if (lightTheme) stringResource(R.string.dark_mode) else stringResource(R.string.light_mode)) } }
             )
         },
         bottomBar = {
@@ -438,7 +439,9 @@ private fun ErpScreen(
         },
         containerColor = MaterialTheme.colorScheme.background
     ) { padding ->
-        if (route == AppRoute.DASHBOARD) {
+        if (loyableOpen) {
+            LoyableMissions(Modifier.padding(padding),authApi,activeSession){loyableOpen=false}
+        } else if (route == AppRoute.DASHBOARD) {
             DashboardContent(Modifier.padding(padding), accountName, roleCode, onNavigate, onLogout)
         } else if (route == AppRoute.MENU) {
             ModuleMenu(Modifier.padding(padding), onNavigate, onLogout)

@@ -201,6 +201,12 @@ class AuthApi(private val context: Context) {
         )
     }
 
+    suspend fun loyableMaintenance(session: AuthSession, operation: String, input: JSONObject = JSONObject()): JSONObject {
+        require(!session.requirePasswordChange && operation in setOf("missions", "decide", "quote"))
+        val r = request(JSONObject().put("action", "loyable_maintenance").put("app_code", "naxa-services").put("device", devicePayload()).put("operation", operation).put("input", input), session.accessToken)
+        require(r.optBoolean("ok"))
+        return r.getJSONObject("data")
+    }
     private suspend fun requestSession(body: JSONObject, bearer: String? = null): AuthSession {
         val json = request(body, bearer)
         val account = json.optJSONObject("account")

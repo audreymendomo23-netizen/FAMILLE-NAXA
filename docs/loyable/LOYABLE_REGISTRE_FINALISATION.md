@@ -64,3 +64,5 @@ Première tranche candidate : suivi immuable, clarification, notes internes, vis
 CAP-27 tranche suivante : champs de signalement, recherche de similarité, étapes et preuves de phase, raccordement suivi aux écrans existants Web/Android. Qualification du nouveau SHA à confirmer ; devis/avenants, qualité et interconnexion restent ouverts.
 
 CAP-27 candidat devis détaillés, versions, décisions, transmission signée et indicateurs du site ; qualification SQL et interfaces à confirmer. Raccordement réel prestataire non démontré, pas de feu vert de clôture.
+
+CAP-27/28 : candidat réception missions et devis via identité native NAXA SERVICES, retour signé et clôture LOYABLE. Contrôle de l'autorisation côté serveur. Hébergement, cartographie des prestataires, configuration des deux secrets et endpoints, qualification réelle et Web donneur restent à confirmer. Correction Chromium en qualification.

@@ -676,6 +676,20 @@ async function revokeDevice(body: Record<string, unknown>, token: string) {
   return { status: 200, body: { revoked: true } };
 }
 
+async function loyableMaintenance(body: Record<string, unknown>, token: string) {
+  const actor = await actorContext(token);
+  const device = body.device as Record<string, unknown> | undefined;
+  const installation = String(device?.installation_id ?? "");
+  const sid = jwtClaim(token, "session_id");
+  const operation = String(body.operation ?? "");
+  if (!actor || !sid || !installation || actor.account.password_change_required === true || !["missions","decide","quote"].includes(operation)) return {status:403,body:{message:"Accès non autorisé."}};
+  const input = body.input;
+  if (!input || typeof input !== "object" || Array.isArray(input)) return {status:400,body:{message:"Demande invalide."}};
+  const data = await rest("rpc/ly_bridge_ns_workspace", {method:"POST",headers:serviceHeaders(),body:JSON.stringify({p_auth_user:actor.authUserId,p_session:sid,p_installation:installation,p_operation:operation,p:input})});
+  if (!data || typeof data !== "object") return {status:403,body:{message:"Mission ou opération non autorisée."}};
+  return {status:200,body:{ok:true,data}};
+}
+
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get("origin");
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { "Access-Control-Allow-Origin": origin && (ALLOWED_ORIGINS.includes(origin) || ALLOWED_ORIGINS.includes("*")) ? origin : "null", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" } });
@@ -698,6 +712,7 @@ Deno.serve(async (request: Request) => {
     else if (action === "provision_member") result = await provisionMember(body, bearer);
     else if (action === "complete_recovery") result = await completeRecovery(body, bearer);
     else if (action === "revoke_device") result = await revokeDevice(body, bearer);
+    else if (action === "loyable_maintenance") result = await loyableMaintenance(body, bearer);
     else result = { status: 400, body: { message: "Action non reconnue." } };
 
     return response(result.status, result.body, origin);
