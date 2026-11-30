@@ -26,6 +26,138 @@ private val b5Pages=listOf(
  B5Page("cameras","Vidéosurveillance NAXA SECURITY","NAXA SECURITY cameras","Consulter les associations autorisées et leur état réel. Aucun flux ou accès n’est simulé.","View authorized links and their actual status. No feed or access is simulated.",setOf("owner","manager"),"n5_camera_list",listOf(),listOf(Triple("name","Caméra","Camera"),Triple("site","Site","Site"),Triple("state","État","Status"),Triple("last_seen_at","Dernier contact","Last seen")),listOf(B5Action("n5_camera_link","Associer une caméra","Link camera",listOf(B5Field("site_id","Référence site","Site reference","text",listOf()),B5Field("camera_id","Référence caméra NAXA SECURITY","NAXA SECURITY camera reference","text",listOf())),false),B5Action("n5_camera_unlink","Révoquer l’association","Revoke link",listOf(B5Field("note","Motif / précisions","Reason / details","long",listOf())),true),B5Action("n5_camera_grant","Autoriser un responsable","Grant manager access",listOf(B5Field("account_id","Référence du responsable","Manager reference","text",listOf())),true),B5Action("n5_camera_revoke_grant","Retirer le droit vidéo","Revoke video access",listOf(B5Field("account_id","Référence du responsable","Manager reference","text",listOf())),true))),
  B5Page("settlements","Règlements externes des publications","External listing settlements","Déclaration interne NAXA. Aucun encaissement bancaire ni calcul automatique du quota.","Internal NAXA declaration. No bank settlement or automatic quota billing.",setOf("support"),"n5_assisted_listing_settlements",listOf(),listOf(Triple("id","Référence du règlement","Settlement reference"),Triple("external_landlord_ref","Bailleur externe","External landlord"),Triple("payment_reference","Référence externe","External reference"),Triple("amount","Montant déclaré (FCFA)","Declared amount (XAF)"),Triple("approved_publications","Quota validé manuellement","Manually reviewed quota"),Triple("declared_on","Date du règlement déclaré","Declared date"),Triple("channel","Canal","Channel")),listOf(B5Action("n5_assisted_listing_declare_payment","Déclarer le règlement externe","Declare external payment",listOf(B5Field("external_landlord_ref","Référence bailleur externe","External landlord reference","text",listOf()),B5Field("payment_reference","Référence du règlement externe","External payment reference","text",listOf()),B5Field("amount","Montant déclaré (FCFA)","Declared amount (XAF)","number",listOf()),B5Field("approved_publications","Nombre de publications validées manuellement","Manually approved publication count","number",listOf()),B5Field("declared_on","Date du règlement déclaré","Declared date","date",listOf()),B5Field("channel","Canal","Channel","select",listOf(B5Option("cash","Espèces","Cash"),B5Option("mtn_momo","MTN MoMo","MTN MoMo"),B5Option("orange_money","Orange Money","Orange Money"),B5Option("bank","Banque","Bank"),B5Option("other","Autre","Other"))),B5Field("note","Justification du contrôle","Review justification","long",listOf())),false)))
 )
+private val b5Arabic=mapOf("Property marketplace" to "سوق العقارات",
+"Search available properties without exposing private addresses." to "ابحث عن العقارات المتاحة دون كشف العناوين الخاصة.",
+"City" to "المدينة",
+"Neighborhood / approximate area" to "الحي / المنطقة التقريبية",
+"Property type" to "نوع العقار",
+"Maximum rent (XAF)" to "الحد الأقصى للإيجار (XAF)",
+"Approximate latitude (optional)" to "خط العرض التقريبي (اختياري)",
+"Approximate longitude (optional)" to "خط الطول التقريبي (اختياري)",
+"Search radius (km)" to "نطاق البحث (كم)",
+"Listing" to "الإعلان",
+"Neighborhood" to "الحي",
+"Type" to "النوع",
+"Rent (XAF)" to "الإيجار (XAF)",
+"Availability" to "التوفر",
+"Description" to "الوصف",
+"Approximate distance (km)" to "المسافة التقريبية (كم)",
+"My property listings" to "إعلاناتي العقارية",
+"Create drafts, publish deliberately or withdraw. Visibility is controlled by the server." to "أنشئ مسودات وانشرها أو اسحبها بإرادتك. يتحكم الخادم في ظهورها.",
+"Status" to "الحالة",
+"Visibility" to "الظهور",
+"Create draft" to "إنشاء مسودة",
+"Property reference" to "مرجع العقار",
+"Title" to "العنوان",
+"Public description" to "الوصف العام",
+"Publish" to "نشر",
+"Withdraw" to "سحب",
+"Reason / details" to "السبب / التفاصيل",
+"Assisted listings" to "الإعلانات بمساعدة",
+"Non-partner listings: duration, approval and payment evidence separate from subscriptions." to "إعلانات غير الشركاء: المدة والموافقة وإثبات الدفع منفصلة عن الاشتراك.",
+"Expiry" to "انتهاء الصلاحية",
+"Create record" to "إنشاء سجل",
+"Duration (days)" to "المدة (أيام)",
+"Submit for review" to "إرسال للمراجعة",
+"Approve and publish for two months" to "اعتماد ونشر لمدة شهرين",
+"Declared settlement reference" to "مرجع التسوية المصرح بها",
+"External landlord reference" to "مرجع المؤجر الخارجي",
+"Review justification" to "تبرير المراجعة",
+"Manual tariff review completed" to "اكتملت مراجعة التعرفة يدويًا",
+"Yes, reviewed" to "نعم، تمت المراجعة",
+"Provider search" to "البحث عن مقدمي الخدمات",
+"Repair and carpentry only. Search by city without mandatory GPS; distance only when known." to "الإصلاح والنجارة فقط. البحث حسب المدينة دون إلزام بتحديد الموقع؛ تعرض المسافة عند توفرها.",
+"Category" to "الفئة",
+"Repair" to "إصلاح",
+"Carpentry" to "نجارة",
+"Specialty" to "التخصص",
+"Preferred date" to "التاريخ المفضل",
+"Provider" to "مقدم الخدمة",
+"Maintenance center" to "مركز الصيانة",
+"Triage, assign, review quotes, track work and control closure." to "فرز البلاغات وتعيينها ومراجعة عروض الأسعار ومتابعة العمل وإغلاقه.",
+"Report" to "البلاغ",
+"Property" to "العقار",
+"Priority" to "الأولوية",
+"Quote (XAF)" to "عرض السعر (XAF)",
+"Quote reference" to "مرجع عرض السعر",
+"Triage" to "فرز",
+"Low" to "منخفضة",
+"Normal" to "عادية",
+"Urgent" to "عاجلة",
+"Critical" to "حرجة",
+"Request clarification" to "طلب توضيح",
+"Assign internally" to "تعيين داخلي",
+"Staff reference" to "مرجع الموظف",
+"Start internal work" to "بدء العمل الداخلي",
+"Complete internal work" to "إتمام العمل الداخلي",
+"Approve quote" to "اعتماد عرض السعر",
+"Request revision" to "طلب مراجعة",
+"Request rework" to "طلب إعادة العمل",
+"Approve and close" to "اعتماد وإغلاق",
+"Provider work orders" to "مهام مقدمي الخدمات",
+"Invite or deliberately publish a qualified request. No automatic sending." to "ادعُ مقدم الخدمة أو انشر طلبًا مؤهلًا بإرادتك. لا يوجد إرسال تلقائي.",
+"Work order" to "مهمة",
+"Server acknowledgement" to "تأكيد استلام الخادم",
+"Prepare work order" to "إعداد المهمة",
+"Report reference" to "مرجع البلاغ",
+"Anonymized technical description" to "وصف فني مجهول الهوية",
+"Invite provider" to "دعوة مقدم الخدمة",
+"Provider reference" to "مرجع مقدم الخدمة",
+"Publish to providers" to "نشر لمقدمي الخدمات",
+"Withdraw work order" to "سحب المهمة",
+"Work order messages" to "رسائل المهمة",
+"Private communication per authorized order. Delivery and read status come from the server." to "مراسلة خاصة لكل مهمة مصرح بها. يحدد الخادم حالة التسليم والقراءة.",
+"Conversation" to "المحادثة",
+"Last message" to "آخر رسالة",
+"Unread" to "غير مقروء",
+"Last message status" to "حالة آخر رسالة",
+"Send message" to "إرسال رسالة",
+"Message" to "الرسالة",
+"Mark as read" to "تحديد كمقروء",
+"NAXA SECURITY cameras" to "كاميرات المراقبة NAXA",
+"View authorized links and their actual status. No feed or access is simulated." to "عرض الروابط المصرح بها وحالتها الفعلية. لا تتم محاكاة البث أو الوصول.",
+"Camera" to "الكاميرا",
+"Site" to "الموقع",
+"Last seen" to "آخر اتصال",
+"Link camera" to "ربط الكاميرا",
+"Site reference" to "مرجع الموقع",
+"NAXA SECURITY camera reference" to "مرجع كاميرا NAXA",
+"Revoke link" to "إلغاء الربط",
+"Grant manager access" to "منح المسؤول صلاحية",
+"Manager reference" to "مرجع المسؤول",
+"Revoke video access" to "إلغاء صلاحية الفيديو",
+"External listing settlements" to "تسويات الإعلانات الخارجية",
+"Internal NAXA declaration. No bank settlement or automatic quota billing." to "تصريح داخلي لدى NAXA. لا توجد تسوية مصرفية أو فوترة تلقائية للحصص.",
+"Settlement reference" to "مرجع التسوية",
+"External landlord" to "المؤجر الخارجي",
+"External reference" to "المرجع الخارجي",
+"Declared amount (XAF)" to "المبلغ المصرح به (XAF)",
+"Manually reviewed quota" to "الحصة المراجعة يدويًا",
+"Declared date" to "تاريخ التصريح",
+"Channel" to "القناة",
+"Declare external payment" to "التصريح بدفع خارجي",
+"External payment reference" to "مرجع الدفع الخارجي",
+"Manually approved publication count" to "عدد الإعلانات المعتمدة يدويًا",
+"Cash" to "نقدًا",
+"MTN MoMo" to "MTN MoMo",
+"Orange Money" to "Orange Money",
+"Bank" to "بنك",
+"Other" to "أخرى",
+"Property services" to "الخدمات العقارية",
+"Choose" to "اختر",
+"Search / refresh" to "بحث / تحديث",
+"Service unavailable or access denied. No operation is confirmed." to "الخدمة غير متاحة أو الوصول مرفوض. لم يتم تأكيد أي عملية.",
+"No results" to "لا توجد نتائج",
+"Select" to "تحديد",
+"I confirm this action" to "أؤكد هذه العملية",
+"Action confirmed by server" to "تم تأكيد العملية من الخادم",
+"Cancel" to "إلغاء",
+"Location unavailable; search by city." to "الموقع غير متاح؛ ابحث حسب المدينة.",
+"Location not shared; search by city." to "لم تتم مشاركة الموقع؛ ابحث حسب المدينة.",
+"Use my approximate location" to "استخدم موقعي التقريبي",
+"Message history" to "سجل الرسائل",
+"Landlord" to "المؤجر")
+private fun b5Label(locale:String,en:String,fr:String)=if(locale=="ar")b5Arabic[en]?:en else if(locale=="en")en else fr
 private fun b5ActionAllowed(role:String,op:String):Boolean {
  if(op in setOf("n5_assisted_listing_activate","n5_assisted_listing_declare_payment"))return role=="support"
  if(op in setOf("n5_camera_grant","n5_camera_revoke_grant","n5_mission_invite","n5_mission_publish","n5_mission_withdraw","n5_camera_link","n5_camera_unlink","n5_maintenance_quote_approve","n5_maintenance_quote_revise","n5_maintenance_close","n5_maintenance_rework"))return role=="owner"
@@ -36,34 +168,35 @@ internal fun b5PageAllowed(role:String,operation:String)=b5Pages.any{role in it.
 @Composable internal fun B5Pages(api:LoyableAuth,s:NativeSession,locale:String){
  val en=locale=="en";val pages=b5Pages.filter{s.role in it.roles}.map{p->p.copy(actions=p.actions.filter{b5ActionAllowed(s.role,it.op)})};var selected by remember{mutableStateOf("")}
  if(pages.isEmpty())return
- Text(if(en)"Property services" else "Services immobiliers",style=MaterialTheme.typography.titleLarge)
+ Text(b5Label(locale,"Property services","Services immobiliers"),style=MaterialTheme.typography.titleLarge)
  if(locale=="ff-CM")Text("Traduction Fulfulde de ces nouvelles pages à valider.")
- pages.forEach{p->TextButton(onClick={selected=p.id}){Text((if(en)p.en else p.fr)+(if(selected==p.id)" ✓" else ""))}}
- pages.find{it.id==selected}?.let{p->key(p.id){B5PageBody(api,s,p,en)}}
+ pages.forEach{p->TextButton(onClick={selected=p.id}){Text((b5Label(locale,p.en,p.fr))+(if(selected==p.id)" ✓" else ""))}}
+ pages.find{it.id==selected}?.let{p->key(p.id){B5PageBody(api,s,p,locale)}}
 }
-@Composable private fun B5Entry(f:B5Field,value:String,en:Boolean,change:(String)->Unit){
- Text(if(en)f.en else f.fr)
- if(f.kind=="select"){f.options.forEach{o->TextButton(onClick={change(o.value)}){Text((if(en)o.en else o.fr)+(if(value==o.value)" ✓" else ""))}}}
- else OutlinedTextField(value=value,onValueChange={change(it.take(if(f.kind=="long")2000 else 160))},label={Text(if(en)f.en else f.fr)},singleLine=f.kind!="long",modifier=Modifier.fillMaxWidth())
+@Composable private fun B5Entry(f:B5Field,value:String,locale:String,change:(String)->Unit){
+ Text(b5Label(locale,f.en,f.fr))
+ if(f.kind=="select"){f.options.forEach{o->TextButton(onClick={change(o.value)}){Text((b5Label(locale,o.en,o.fr))+(if(value==o.value)" ✓" else ""))}}}
+ else OutlinedTextField(value=value,onValueChange={change(it.take(if(f.kind=="long")2000 else 160))},label={Text(b5Label(locale,f.en,f.fr))},singleLine=f.kind!="long",modifier=Modifier.fillMaxWidth())
 }
 private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject{
  val j=JSONObject();fields.forEach{f->val v=values[f.key]?.trim().orEmpty();if(v.isNotEmpty())j.put(f.key,if(f.key=="manual_tariff_review")v=="true" else if(f.kind=="number")v.toLong() else v)};return j
 }
-@Composable private fun B5PageBody(api:LoyableAuth,s:NativeSession?,page:B5Page,en:Boolean){
+@Composable private fun B5PageBody(api:LoyableAuth,s:NativeSession?,page:B5Page,locale:String){
+ val en=locale=="en"
  val scope=rememberCoroutineScope();var filters by remember{mutableStateOf(emptyMap<String,String>())};var values by remember{mutableStateOf(emptyMap<String,String>())};var rows by remember{mutableStateOf(emptyList<JSONObject>())};var loaded by remember{mutableStateOf(false)};var selected by remember{mutableStateOf("")};var action by remember{mutableStateOf<B5Action?>(null)};var confirmed by remember{mutableStateOf(false)};var busy by remember{mutableStateOf(false)};var message by remember{mutableStateOf("")};var pendingKey by remember{mutableStateOf("")};var pendingId by remember{mutableStateOf("")}
  suspend fun call(op:String,input:JSONObject)=withContext(Dispatchers.IO){if(s==null)api.b5PublicMarketplace(input) else api.b5Page(s,op,input)}
  suspend fun load(){val result=call(page.op,b5Payload(page.filters,filters)).getJSONArray("rows");rows=(0 until result.length()).map{result.getJSONObject(it)}.filter{it.optString("id").isNotBlank()};loaded=true;selected="";action=null;values=emptyMap();confirmed=false}
- fun run(block:suspend ()->Unit){if(busy)return;busy=true;message="";scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){loaded=false;rows=emptyList();selected="";action=null;message=if(en)"Service unavailable or access denied. No operation is confirmed." else "Service indisponible ou accès refusé. Aucune opération n’est confirmée."}finally{busy=false}}}
- Text(if(en)page.en else page.fr,style=MaterialTheme.typography.titleMedium);Text(if(en)page.de else page.desc)
+ fun run(block:suspend ()->Unit){if(busy)return;busy=true;message="";scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){loaded=false;rows=emptyList();selected="";action=null;message=b5Label(locale,"Service unavailable or access denied. No operation is confirmed.","Service indisponible ou accès refusé. Aucune opération n’est confirmée.")}finally{busy=false}}}
+ Text(b5Label(locale,page.en,page.fr),style=MaterialTheme.typography.titleMedium);Text(b5Label(locale,page.de,page.desc))
  if(page.id in setOf("market","geo"))ApproximateLocationButton(en){lat,lon->filters=filters+mapOf("latitude" to lat,"longitude" to lon)}
- page.filters.forEach{f->B5Entry(f,filters[f.key].orEmpty(),en){filters=filters+(f.key to it)}}
- Button(enabled=!busy,onClick={run{load()}}){Text(if(en)"Search / refresh" else "Rechercher / actualiser")}
- if(loaded&&rows.isEmpty())Text(if(en)"No results" else "Aucun résultat")
- rows.forEach{r->Column(Modifier.fillMaxWidth().padding(8.dp)){page.columns.forEach{(k,fr,eg)->if(r.has(k)&&!r.isNull(k)&&(r.opt(k) is String||r.opt(k) is Number))Text((if(en)eg else fr)+": "+r.optString(k))};if(page.id=="messages"){val history=r.optJSONArray("messages");if(history!=null){Text(if(en)"Message history" else "Historique des messages");for(i in 0 until history.length()){val msg=history.getJSONObject(i);Text((if(msg.optString("author_role")=="provider"){if(en)"Provider" else "Prestataire"}else{if(en)"Landlord" else "Bailleur"})+": "+msg.optString("body"));Text(msg.optString("created_at")+" — "+msg.optString("state"))}}};if(page.actions.any{it.selected})TextButton(enabled=!busy,onClick={selected=r.getString("id");action=null;confirmed=false}){Text((if(en)"Select" else "Sélectionner")+(if(selected==r.getString("id"))" ✓" else ""))}}}
- if(loaded){page.actions.filter{!it.selected||selected.isNotBlank()}.forEach{a->TextButton(enabled=!busy,onClick={action=a;values=emptyMap();confirmed=false}){Text(if(en)a.en else a.fr)}}
- action?.let{a->Text(if(en)a.en else a.fr);a.fields.forEach{f->B5Entry(f,values[f.key].orEmpty(),en){values=values+(f.key to it);confirmed=false}};Row{Checkbox(checked=confirmed,onCheckedChange={confirmed=it});Text(if(en)"I confirm this action" else "Je confirme cette action")}
- Button(enabled=!busy&&confirmed&&a.fields.all{f->val v=values[f.key].orEmpty();v.isNotBlank()&&(f.kind!="number"||(v.toLongOrNull()?:0)>0)},onClick={run{val input=b5Payload(a.fields,values);if(a.selected)input.put("record_id",selected);val k=a.op+input.toString();if(pendingKey!=k||pendingId.isEmpty()){pendingKey=k;pendingId=UUID.randomUUID().toString()};val result=call(a.op,input.put("event_id",pendingId).put("confirmed",true));pendingId="";pendingKey="";message=(if(en)"Action confirmed by server" else "Action confirmée par le serveur")+": "+result.optString("state");try{load()}catch(e:CancellationException){throw e}catch(e:Exception){loaded=false;rows=emptyList();selected="";action=null}}}){Text(if(en)a.en else a.fr)};TextButton(onClick={action=null}){Text(if(en)"Cancel" else "Annuler")}}}
+ page.filters.forEach{f->B5Entry(f,filters[f.key].orEmpty(),locale){filters=filters+(f.key to it)}}
+ Button(enabled=!busy,onClick={run{load()}}){Text(b5Label(locale,"Search / refresh","Rechercher / actualiser"))}
+ if(loaded&&rows.isEmpty())Text(b5Label(locale,"No results","Aucun résultat"))
+ rows.forEach{r->Column(Modifier.fillMaxWidth().padding(8.dp)){page.columns.forEach{(k,fr,eg)->if(r.has(k)&&!r.isNull(k)&&(r.opt(k) is String||r.opt(k) is Number))Text((b5Label(locale,eg,fr))+": "+r.optString(k))};if(page.id=="messages"){val history=r.optJSONArray("messages");if(history!=null){Text(b5Label(locale,"Message history","Historique des messages"));for(i in 0 until history.length()){val msg=history.getJSONObject(i);Text((if(msg.optString("author_role")=="provider"){b5Label(locale,"Provider","Prestataire")}else{b5Label(locale,"Landlord","Bailleur")})+": "+msg.optString("body"));Text(msg.optString("created_at")+" — "+msg.optString("state"))}}};if(page.actions.any{it.selected})TextButton(enabled=!busy,onClick={selected=r.getString("id");action=null;confirmed=false}){Text((b5Label(locale,"Select","Sélectionner"))+(if(selected==r.getString("id"))" ✓" else ""))}}}
+ if(loaded){page.actions.filter{!it.selected||selected.isNotBlank()}.forEach{a->TextButton(enabled=!busy,onClick={action=a;values=emptyMap();confirmed=false}){Text(b5Label(locale,a.en,a.fr))}}
+ action?.let{a->Text(b5Label(locale,a.en,a.fr));a.fields.forEach{f->B5Entry(f,values[f.key].orEmpty(),locale){values=values+(f.key to it);confirmed=false}};Row{Checkbox(checked=confirmed,onCheckedChange={confirmed=it});Text(b5Label(locale,"I confirm this action","Je confirme cette action"))}
+ Button(enabled=!busy&&confirmed&&a.fields.all{f->val v=values[f.key].orEmpty();v.isNotBlank()&&(f.kind!="number"||(v.toLongOrNull()?:0)>0)},onClick={run{val input=b5Payload(a.fields,values);if(a.selected)input.put("record_id",selected);val k=a.op+input.toString();if(pendingKey!=k||pendingId.isEmpty()){pendingKey=k;pendingId=UUID.randomUUID().toString()};val result=call(a.op,input.put("event_id",pendingId).put("confirmed",true));pendingId="";pendingKey="";message=(b5Label(locale,"Action confirmed by server","Action confirmée par le serveur"))+": "+result.optString("state");try{load()}catch(e:CancellationException){throw e}catch(e:Exception){loaded=false;rows=emptyList();selected="";action=null}}}){Text(b5Label(locale,a.en,a.fr))};TextButton(onClick={action=null}){Text(b5Label(locale,"Cancel","Annuler"))}}}
  if(message.isNotEmpty())Text(message)
 }
 
-@Composable internal fun B5PublicMarketplace(api:LoyableAuth,locale:String){var open by remember{mutableStateOf(false)};TextButton(onClick={open=!open}){Text(if(locale=="en")"Property marketplace" else "Marketplace immobilière")};if(open){val p=b5Pages.first{it.id=="market"};B5PageBody(api,null,p,locale=="en")}}
+@Composable internal fun B5PublicMarketplace(api:LoyableAuth,locale:String){var open by remember{mutableStateOf(false)};TextButton(onClick={open=!open}){Text(b5Label(locale,"Property marketplace","Marketplace immobilière"))};if(open){val p=b5Pages.first{it.id=="market"};B5PageBody(api,null,p,locale)}}
