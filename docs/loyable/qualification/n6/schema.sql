@@ -374,3 +374,82 @@ do $f$ declare t text;f record;begin
  for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and left(p.proname,6)='ly_n6_' loop execute format('revoke all on function %s from public,anon,authenticated',f.sig);execute format('grant execute on function %s to service_role',f.sig);end loop;
 end $f$;
 commit;
+
+begin;
+-- Support calls: consent and state are authoritative; no media connection is claimed before transport confirmation.
+create table public.ly_n6_support_call(
+ id uuid primary key,ticket_id uuid not null references public.ly_n6_ticket(id),requester uuid not null references public.ly_auth_accounts(id),
+ agent uuid not null references public.ly_auth_accounts(id),state text not null default 'requested' check(state in ('requested','accepted','connected','declined','cancelled','ended','expired')),
+ requested_at timestamptz not null default now(),accepted_at timestamptz,connected_at timestamptz,ended_at timestamptz
+);
+create unique index ly_n6_one_open_call on public.ly_n6_support_call(ticket_id) where state in ('requested','accepted','connected');
+create table public.ly_n6_support_share(
+ id uuid primary key,call_id uuid not null references public.ly_n6_support_call(id),requester uuid not null references public.ly_auth_accounts(id),
+ started_at timestamptz not null default now(),stopped_at timestamptz
+);
+create unique index ly_n6_one_open_share on public.ly_n6_support_share(call_id) where stopped_at is null;
+create function public.ly_n6_support_call_action(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare t public.ly_n6_ticket;c public.ly_n6_support_call;eid uuid;action text;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or jsonb_typeof(p) is distinct from 'object' then return null;end if;
+ if p_op='n6_call_request' then
+ select * into t from public.ly_n6_ticket where id=(p->>'ticket_id')::uuid and requester=p_actor and state not in ('resolved','closed') and assigned_to is not null for update;
+ if not found or not public.ly_n6_operator(t.assigned_to) then return null;end if;
+ update public.ly_n6_support_call set state='expired',ended_at=now() where ticket_id=t.id and state in ('requested','accepted') and requested_at<now()-interval '10 minutes';
+ eid:=(p->>'event_id')::uuid;
+ select * into c from public.ly_n6_support_call where id=eid and ticket_id=t.id and requester=p_actor;
+ if found then return jsonb_build_object('id',c.id,'state',c.state);end if;
+ insert into public.ly_n6_support_call(id,ticket_id,requester,agent) values(eid,t.id,p_actor,t.assigned_to);return jsonb_build_object('id',eid,'state','requested');
+ end if;
+ select * into c from public.ly_n6_support_call where id=(p->>'call_id')::uuid for update;if not found then return null;end if;
+ select * into t from public.ly_n6_ticket where id=c.ticket_id;if not found then return null;end if;
+ if p_actor<>c.requester and not (p_actor=c.agent and t.assigned_to=p_actor and public.ly_n6_operator(p_actor)) then return null;end if;
+ if c.state in ('requested','accepted') and c.requested_at<now()-interval '10 minutes' then update public.ly_n6_support_call set state='expired',ended_at=now() where id=c.id;c.state:='expired';end if;
+ if p_op='n6_call_get' then return jsonb_build_object('id',c.id,'state',c.state,'screen_share',exists(select 1 from public.ly_n6_support_share where call_id=c.id and stopped_at is null));end if;
+ if p_op='n6_call_transition' then
+ action:=p->>'action';
+ if p_actor=c.agent and t.assigned_to=p_actor and public.ly_n6_operator(p_actor) and c.state='requested' and action in ('accept','decline') then
+ update public.ly_n6_support_call set state=case action when 'accept' then 'accepted' else 'declined' end,accepted_at=case when action='accept' then now() end,ended_at=case when action='decline' then now() end where id=c.id returning * into c;
+ elsif p_actor=c.requester and c.state in ('requested','accepted') and action='cancel' then update public.ly_n6_support_call set state='cancelled',ended_at=now() where id=c.id returning * into c;
+ elsif c.state in ('accepted','connected') and action='end' then update public.ly_n6_support_call set state='ended',ended_at=now() where id=c.id returning * into c;update public.ly_n6_support_share set stopped_at=now() where call_id=c.id and stopped_at is null;
+ else return null;end if;
+ return jsonb_build_object('id',c.id,'state',c.state);
+ elsif p_op='n6_share_start' then
+ if p_actor<>c.requester or c.state<>'connected' or p->>'consent' is distinct from 'true' or t.state='closed' or t.assigned_to is distinct from c.agent or not public.ly_n6_operator(c.agent) then return null;end if;
+ eid:=(p->>'event_id')::uuid;insert into public.ly_n6_support_share(id,call_id,requester) values(eid,c.id,p_actor) on conflict do nothing;
+ if not exists(select 1 from public.ly_n6_support_share where id=eid and call_id=c.id and requester=p_actor and stopped_at is null) then return null;end if;return jsonb_build_object('id',eid,'active',true);
+ elsif p_op='n6_share_stop' then update public.ly_n6_support_share set stopped_at=now() where call_id=c.id and stopped_at is null;return jsonb_build_object('active',false);
+ end if;return null;
+exception when data_exception or unique_violation or not_null_violation or foreign_key_violation then return null;
+end $f$;
+-- Service-only confirmation from the actual RTC transport, not from a client button.
+create function public.ly_n6_call_connected(p_call uuid) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
+begin
+ update public.ly_n6_support_call c set state='connected',connected_at=now() from public.ly_n6_ticket t where c.id=p_call and c.state='accepted' and c.requested_at>=now()-interval '10 minutes' and t.id=c.ticket_id and t.assigned_to=c.agent and t.state not in ('closed','resolved') and public.ly_n6_operator(c.agent) and exists(select 1 from public.ly_auth_accounts where id=c.requester and active and not reset_pending);return found;
+end $f$;
+-- Explicit publication of listing photos: private uploads do not automatically become public.
+alter table public.ly_n6_media add column published boolean not null default false;
+create function public.ly_n6_photo_publish(p_actor uuid,p_org uuid,p_device uuid,p_photo uuid,p_listing uuid,p_publish boolean) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
+begin
+ if p_publish is null or not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_n6_attachment_access(p_actor,p_org,'listing_photo',p_listing,true) then return false;end if;
+ update public.ly_n6_media set published=p_publish where id=p_photo and object_id=p_listing and kind='listing_photo' and org_id=p_org and not withdrawn;return found;
+end $f$;
+create or replace function public.ly_n6_public_photo(p_listing uuid,p_photo uuid default null) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select case when p_photo is null then jsonb_build_object('rows',coalesce(jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime) order by m.created_at,m.id),'[]'::jsonb)) else (jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'content',encode(m.bytes,'base64')))->0) end
+ from public.ly_n6_media m join public.ly_n5_listing l on l.id=m.object_id and l.org_id=m.org_id join public.ly_auth_orgs o on o.id=l.org_id and o.active
+ where l.id=p_listing and m.kind='listing_photo' and m.published and not m.withdrawn and l.state='published' and (l.expires_at is null or l.expires_at>now()) and ((l.partner and public.ly_bill_active(l.org_id) and public.ly_n5_unit_available(l.unit_id,l.org_id)) or (not l.partner and l.expires_at>now())) and (p_photo is null or m.id=p_photo)
+$f$;
+-- Historical tenant dossier: metadata only for own archived receipts, independent of active relationship.
+create function public.ly_n6_tenant_archive(p_actor uuid,p_org uuid,p_device uuid,p_offset integer) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select case when public.ly_n6_account(p_actor,p_org,p_device) and exists(select 1 from public.ly_auth_personal_tenants where account_id=p_actor and personal_org_id=p_org) then
+ jsonb_build_object('rows',coalesce((select jsonb_agg(to_jsonb(q)) from (select x.lookup_id,x.issued_at,x.kind from (select lookup_id,issued_at,'receipt'::text kind from public.ly_property_receipt where tenant_id=p_actor union all select lookup_id,issued_at,'discharge' from public.ly_property_quittance where tenant_id=p_actor union all select lookup_id,issued_at,'deposit' from public.ly_property_deposit_receipt where tenant_id=p_actor) x order by x.issued_at desc,x.lookup_id limit 100 offset greatest(0,least(coalesce(p_offset,0),10000))) q),'[]'::jsonb)) else null end
+$f$;
+-- Support-reviewed export of external settlement records, not a proof of actual bank settlement.
+create function public.ly_n6_publication_export(p_actor uuid,p_org uuid,p_device uuid,p_offset integer) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select case when public.ly_n6_account(p_actor,p_org,p_device) and public.ly_n6_operator(p_actor) then jsonb_build_object('rows',coalesce((select jsonb_agg(to_jsonb(x)) from (select id,external_landlord_ref,payment_reference,amount,approved_publications,declared_on,channel,created_at from public.ly_n5_assisted_settlement where org_id=p_org order by created_at desc,id limit 100 offset greatest(0,least(coalesce(p_offset,0),10000))) x),'[]'::jsonb)) else null end
+$f$;
+do $f$ declare t text;f record;begin
+ foreach t in array array['ly_n6_support_call','ly_n6_support_share'] loop execute format('alter table public.%I enable row level security',t);execute format('alter table public.%I force row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert,update on public.%I to service_role',t);end loop;
+ for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and left(p.proname,6)='ly_n6_' loop execute format('revoke all on function %s from public,anon,authenticated',f.sig);execute format('grant execute on function %s to service_role',f.sig);end loop;
+end $f$;
+commit;

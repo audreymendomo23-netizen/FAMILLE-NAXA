@@ -119,6 +119,17 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      if(a.role_code==="support"){
       const amr=claim(bearer,"amr");if(claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
      }
+     if(["n6_call_request","n6_call_get","n6_call_transition","n6_share_start","n6_share_stop"].includes(body.operation)){
+      const result=await rpc("ly_n6_support_call_action",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
+     }
+     if(body.operation==="n6_photo_publish"){
+      const x=body.input;if(!uuid.test(x.photo_id??"")||!uuid.test(x.listing_id??"")||typeof x.published!=="boolean"||!await rpc("ly_n6_photo_publish",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_photo:x.photo_id,p_listing:x.listing_id,p_publish:x.published}))deny();
+      return reply(200,{ok:true,data:{published:x.published}});
+     }
+     if(["n6_tenant_archive","n6_publication_export"].includes(body.operation)){
+      const offset=body.input.offset??0;if(!Number.isSafeInteger(offset)||offset<0||offset>10000)deny();
+      const result=await rpc(body.operation==="n6_tenant_archive"?"ly_n6_tenant_archive":"ly_n6_publication_export",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_offset:offset});if(!result)deny();return reply(200,{ok:true,data:result});
+     }
      if(body.operation==="n6_maintenance_expense_link"){
       if(!uuid.test(body.input.request_id??"")||!uuid.test(body.input.expense_id??"")||!await rpc("ly_n6_maintenance_expense_link",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_request:body.input.request_id,p_expense:body.input.expense_id}))deny();
       return reply(200,{ok:true,data:{linked:true}});
