@@ -11,7 +11,7 @@ internal fun cotizReceiptLines(r:JSONObject):List<String> = buildList{
  add(if(r.has("report"))"COTIZ — Rapport de clôture documentaire / Documentary closure report" else "COTIZ — Reçu documentaire / Documentary receipt")
  add("État / State : "+r.optString("state"))
  add("COTIZ ne détient aucun fonds / COTIZ holds no funds")
- listOf("id","group_id","cycle_id","member_id","part_no","due","currency","amount_xaf","method","reference_mask","actor","verifier","created_at","verified_at").forEach{k->add(k+" : "+r.optString(k,"—"))}
+ listOf("id","group_id","cycle_id","member_id","part_no","due","currency","purpose","payment_timing","amount_xaf","method","reference_mask","actor","verifier","created_at","verified_at").forEach{k->add(k+" : "+r.optString(k,"—"))}
  val report=r.optJSONObject("report");if(report!=null){listOf("cashbox_id","from_date","through_date","requested_by","approved_by","closed_at","created_at","rules_version").forEach{k->if(r.has(k))add(k+" : "+r.optString(k))};report.keys().asSequence().sorted().forEach{k->add(k+" : "+report.optString(k))}}
  val corrections=r.optJSONArray("corrections");for(i in 0 until (corrections?.length()?:0)){val x=corrections?.optJSONObject(i)?:continue;add(x.optString("kind")+" : "+x.optString("amount_xaf")+" XAF")}
 }
