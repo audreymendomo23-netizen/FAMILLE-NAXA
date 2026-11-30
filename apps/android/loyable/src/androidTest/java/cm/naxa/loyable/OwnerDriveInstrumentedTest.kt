@@ -13,7 +13,7 @@ import java.net.URLDecoder
 
 @RunWith(AndroidJUnit4::class)
 class OwnerDriveInstrumentedTest {
-    private class Wire(url:URL,private val status:Int,private val answer:ByteArray):HttpURLConnection(url){
+    internal class Wire(url:URL,private val status:Int,private val answer:ByteArray):HttpURLConnection(url){
         val sent=ByteArrayOutputStream()
         var auth:String?=null
         var mime:String?=null
@@ -26,7 +26,7 @@ class OwnerDriveInstrumentedTest {
         override fun getOutputStream()=sent
         override fun setRequestProperty(key:String,value:String){if(key=="Authorization")auth=value;if(key=="Content-Type")mime=value}
     }
-    private class Fixture(vararg answers:Pair<Int,ByteArray>){
+    internal class Fixture(vararg answers:Pair<Int,ByteArray>){
         val queue=java.util.ArrayDeque(answers.toList())
         val calls=mutableListOf<Wire>()
         val client=OwnerDriveClient{url->val a=queue.removeFirst();Wire(url,a.first,a.second).also{calls.add(it)}}

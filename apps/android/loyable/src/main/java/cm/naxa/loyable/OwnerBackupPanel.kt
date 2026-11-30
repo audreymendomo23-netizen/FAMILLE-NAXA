@@ -30,7 +30,7 @@ internal object OwnerArchive {
  fun seal(x:JSONObject,password:String):ByteArray{val raw=valid(x).toString().toByteArray(Charsets.UTF_8);require(raw.size<=9*1024*1024);val salt=ByteArray(16).also{SecureRandom().nextBytes(it)};val iv=ByteArray(12).also{SecureRandom().nextBytes(it)};val cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.ENCRYPT_MODE,key(password,salt),GCMParameterSpec(128,iv));cipher.updateAAD(magic.toByteArray());return JSONObject().put("format",magic).put("kdf","PBKDF2-SHA256").put("iterations",iterations).put("salt",b64(salt)).put("iv",b64(iv)).put("ciphertext",b64(cipher.doFinal(raw))).toString().toByteArray(Charsets.UTF_8)}
  fun open(raw:ByteArray,password:String):JSONObject{require(raw.size<=15000000);val a=JSONObject(raw.toString(Charsets.UTF_8));require(a.getString("format")==magic&&a.getString("kdf")=="PBKDF2-SHA256"&&a.getInt("iterations")==iterations);val salt=unb64(a.getString("salt"));val iv=unb64(a.getString("iv"));val bytes=unb64(a.getString("ciphertext"));require(salt.size==16&&iv.size==12&&bytes.size in 16..(9*1024*1024+16));val c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.DECRYPT_MODE,key(password,salt),GCMParameterSpec(128,iv));c.updateAAD(magic.toByteArray());return valid(JSONObject(c.doFinal(bytes).toString(Charsets.UTF_8)))}
 }
-@Composable internal fun OwnerBackupPanel(api:LoyableAuth,s:NativeSession,locale:String){
+@Composable internal fun OwnerBackupPanel(api:LoyableAuth,s:NativeSession,locale:String,driveClient:OwnerDriveClient=OwnerDrive,requestDrive:(suspend ()->com.google.android.gms.auth.api.identity.AuthorizationResult)?=null,clearDrive:((String)->Unit)?=null,backend:(suspend (String,JSONObject)->JSONObject)?=null){
  if(s.role!="owner")return
  val context=LocalContext.current;val scope=rememberCoroutineScope()
  fun t(fr:String,en:String,ar:String,ff:String=fr)=when(locale){"en"->en;"ar"->ar;"ff-CM"->ff;else->fr}
@@ -41,19 +41,22 @@ internal object OwnerArchive {
  var authPending by remember{mutableStateOf(false)}
  var filePending by remember{mutableStateOf(false)}
  val authorization=remember(context){Identity.getAuthorizationClient(context)}
- fun run(block:suspend ()->Unit){if(busy||authPending||filePending)return;busy=true;msg="";scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:OwnerDriveExpired){val expired=driveToken;driveToken=null;driveFiles=emptyList();driveLast="";preview="";media=null;restoreConfirm=false;if(expired!=null)authorization.clearToken(ClearTokenRequest.builder().setToken(expired).build());msg=t("Reconnectez Google Drive.","Reconnect Google Drive.","أعد الاتصال بـ Google Drive","Jokkondir kadi e Google Drive.")}catch(_:Exception){msg=t("Opération non confirmée.","Operation not confirmed.","لم يتم تأكيد العملية","Gollal tabbitinaaka.")}finally{password="";confirmation="";busy=false}}}
+ fun clear(token:String){if(clearDrive!=null)clearDrive(token) else authorization.clearToken(ClearTokenRequest.builder().setToken(token).build())}
+ suspend fun call(op:String,body:JSONObject=JSONObject()):JSONObject=withContext(Dispatchers.IO){if(backend!=null)backend(op,body) else api.transverse(s,op,body)}
+ fun run(block:suspend ()->Unit){if(busy||authPending||filePending)return;busy=true;msg="";scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:OwnerDriveExpired){val expired=driveToken;driveToken=null;driveFiles=emptyList();driveLast="";preview="";media=null;restoreConfirm=false;if(expired!=null)clear(expired);msg=t("Reconnectez Google Drive.","Reconnect Google Drive.","أعد الاتصال بـ Google Drive","Jokkondir kadi e Google Drive.")}catch(_:Exception){msg=t("Opération non confirmée.","Operation not confirmed.","لم يتم تأكيد العملية","Gollal tabbitinaaka.")}finally{password="";confirmation="";busy=false}}}
  val save=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")){uri->filePending=false;val data=encrypted;encrypted=null;if(uri!=null&&data!=null)run{withContext(Dispatchers.IO){requireNotNull(context.contentResolver.openOutputStream(uri)).use{it.write(data)}};msg=t("Archive chiffrée enregistrée dans le fournisseur choisi.","Encrypted archive saved to selected provider.","تم حفظ الأرشيف المشفر","Dannditol suuɗiingol danndaama e nokku cuɓaaɗo.")} }
  suspend fun inspect(raw:ByteArray,p:String){
     preview="";media=null;restoreConfirm=false
     val x=withContext(Dispatchers.IO){OwnerArchive.open(raw,p)}
-    val r=withContext(Dispatchers.IO){api.transverse(s,"n6_backup_compare",JSONObject().put("organization",x.getString("organization")).put("digest",x.getString("digest")))}
+    val r=call("n6_backup_compare",JSONObject().put("organization",x.getString("organization")).put("digest",x.getString("digest")))
+    require(x.getString("organization")==s.org)
     media=x.optJSONObject("media")?.takeIf{it.optString("organization")==x.getString("organization")}
     val rows=x.getJSONObject("records")
     preview=x.getString("created_at")+"\n"+rows.keys().asSequence().joinToString("\n"){it+": "+rows.getJSONArray(it).length()}+"\n"+if(r.optBoolean("same"))t("Empreinte identique. Aucune écriture.","Same fingerprint. No write.","بصمة مطابقة","Maandere wootere. Winndugol alaa.")else t("État différent : restauration du registre bloquée.","Different state: ledger restore blocked.","استعادة السجل محظورة","Keɓe ceerti: artirgol haɗaama.")
  }
  suspend fun archive(p:String)=withContext(Dispatchers.IO){
-    val snap=api.transverse(s,"n6_backup_snapshot");val attachments=api.transverse(s,"n6_backup_media_export")
-    require(attachments.getString("organization")==snap.getString("organization"))
+    val snap=call("n6_backup_snapshot");val attachments=call("n6_backup_media_export")
+    require(snap.getString("organization")==s.org&&attachments.getString("organization")==snap.getString("organization"))
     OwnerArchive.seal(snap.put("media",attachments),p)
  }
  val open=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->filePending=false;if(uri!=null)run{
@@ -66,46 +69,46 @@ internal object OwnerArchive {
     authPending=false
     if(result.resultCode==Activity.RESULT_OK&&result.data!=null)run{
         val token=ownerDriveToken(authorization.getAuthorizationResultFromIntent(requireNotNull(result.data)))
-        driveFiles=withContext(Dispatchers.IO){OwnerDrive.list(token)};driveToken=token
+        driveFiles=withContext(Dispatchers.IO){driveClient.list(token)};driveToken=token
         msg=t("Google Drive connecté.","Google Drive connected.","تم الاتصال بـ Google Drive","Google Drive jokkaa.")
     }else msg=t("Autorisation annulée.","Authorization cancelled.","تم إلغاء التفويض","Yamiroore haaytii.")
  }
  Text(t("Registre principal et pièces N6 autorisées. Google Drive direct ou fichier local.","Core ledger and authorized N6 attachments. Direct Google Drive or local file.","السجل الأساسي والمرفقات المصرح بها. Google Drive أو ملف محلي.","Deftere mawnde e ɗereeji N6 yamiraaɗi. Google Drive walla fiilde."))
  Button(enabled=!busy&&!filePending&&!authPending&&driveToken==null,onClick={run{
-    val result=authorization.authorize(AuthorizationRequest.builder().setRequestedScopes(listOf(Scope(ownerDriveScope))).build()).ownerAwait()
+    val result=if(requestDrive!=null)requestDrive() else authorization.authorize(AuthorizationRequest.builder().setRequestedScopes(listOf(Scope(ownerDriveScope))).build()).ownerAwait()
     if(result.hasResolution()){
         val pending=requireNotNull(result.pendingIntent);authPending=true
         try{consent.launch(IntentSenderRequest.Builder(pending.intentSender).build())}catch(e:Exception){authPending=false;throw e}
     }else{
-        val token=ownerDriveToken(result);driveFiles=withContext(Dispatchers.IO){OwnerDrive.list(token)};driveToken=token
+        val token=ownerDriveToken(result);driveFiles=withContext(Dispatchers.IO){driveClient.list(token)};driveToken=token
         msg=t("Google Drive connecté.","Google Drive connected.","تم الاتصال بـ Google Drive","Google Drive jokkaa.")
     }
  }}){Text(t("Connecter Google Drive","Connect Google Drive","اتصال Google Drive","Jokkondir Google Drive"))}
  driveToken?.let{token->
     Text(t("Google Drive connecté — autorisation de session.","Google Drive connected — session authorization.","Google Drive متصل","Google Drive jokkaa."))
     Button(enabled=!busy&&!filePending&&!authPending,onClick={run{
-        withContext(Dispatchers.IO){OwnerDrive.revoke(token)}
+        withContext(Dispatchers.IO){driveClient.revoke(token)}
         driveToken=null;driveFiles=emptyList();driveLast="";preview="";media=null;restoreConfirm=false
-        authorization.clearToken(ClearTokenRequest.builder().setToken(token).build())
+        clear(token)
         msg=t("Accès Google révoqué.","Google access revoked.","تم إلغاء الوصول","Yamiroore Google ittaama.")
     }}){Text(t("Déconnecter et révoquer","Disconnect and revoke","قطع الاتصال وإلغاء الوصول","Seerndu e ittu yamiroore"))}
-    TextButton(enabled=!busy&&!filePending&&!authPending,onClick={driveToken=null;driveFiles=emptyList();driveLast="";preview="";media=null;restoreConfirm=false;authorization.clearToken(ClearTokenRequest.builder().setToken(token).build());msg=t("Session locale fermée. Autorisation Google non révoquée.","Local session closed. Google grant not revoked.","تم إغلاق الجلسة المحلية دون إلغاء التفويض","Naatal ndee udditaama. Yamiroore Google ittaaka.")}){Text(t("Fermer la session locale","Close local session","إغلاق الجلسة المحلية","Udditu naatal") )}
-    Button(enabled=!busy&&!filePending&&!authPending,onClick={run{driveFiles=withContext(Dispatchers.IO){OwnerDrive.list(token)}}}){Text(t("Actualiser les sauvegardes","Refresh backups","تحديث النسخ الاحتياطية","Hesɗitin dannditooji"))}
+    TextButton(enabled=!busy&&!filePending&&!authPending,onClick={driveToken=null;driveFiles=emptyList();driveLast="";preview="";media=null;restoreConfirm=false;clear(token);msg=t("Session locale fermée. Autorisation Google non révoquée.","Local session closed. Google grant not revoked.","تم إغلاق الجلسة المحلية دون إلغاء التفويض","Naatal ndee udditaama. Yamiroore Google ittaaka.")}){Text(t("Fermer la session locale","Close local session","إغلاق الجلسة المحلية","Udditu naatal") )}
+    Button(enabled=!busy&&!filePending&&!authPending,onClick={run{driveFiles=withContext(Dispatchers.IO){driveClient.list(token)}}}){Text(t("Actualiser les sauvegardes","Refresh backups","تحديث النسخ الاحتياطية","Hesɗitin dannditooji"))}
     if(driveFiles.isEmpty())Text(t("Aucune archive visible.","No visible archive.","لا توجد أرشيفات","Dannditol alaa."))
     if(driveLast.isNotBlank())Text(t("Dernier envoi : ","Last upload: ","آخر تحميل: ","Neldol sakkitiingol: ")+driveLast)
     driveFiles.forEach{file->
         Text(file.name)
         TextButton(enabled=!busy&&!filePending&&!authPending&&password.length>=12,onClick={val p=password;run{
             preview="";media=null;restoreConfirm=false
-            val raw=withContext(Dispatchers.IO){OwnerDrive.get(token,file.id)}
+            val raw=withContext(Dispatchers.IO){driveClient.get(token,file.id)}
             inspect(raw,p)
         }}){Text(t("Vérifier cette archive","Verify this archive","التحقق من الأرشيف","Ƴeewto dannditol ngol"))}
     }
  }
  OutlinedTextField(password,{password=it.take(256)},enabled=!busy&&!filePending&&!authPending,label={Text(t("Phrase secrète","Passphrase","عبارة المرور","Kelme suuɗiiɗe"))},visualTransformation=PasswordVisualTransformation())
  OutlinedTextField(confirmation,{confirmation=it.take(256)},enabled=!busy&&!filePending&&!authPending,label={Text(t("Confirmer","Confirm","تأكيد","Tabbitin"))},visualTransformation=PasswordVisualTransformation())
- driveToken?.let{token->Button(enabled=!busy&&!filePending&&!authPending&&password.length>=12&&password==confirmation,onClick={val p=password;run{val raw=archive(p);driveLast=withContext(Dispatchers.IO){OwnerDrive.put(token,raw)};msg=t("Archive chiffrée envoyée.","Encrypted archive uploaded.","تم رفع الأرشيف المشفر","Dannditol suuɗiingol neldaama.");driveFiles=withContext(Dispatchers.IO){OwnerDrive.list(token)}}}){Text(t("Sauvegarder dans Google Drive","Back up to Google Drive","الحفظ في Google Drive","Danndu e Google Drive"))}}
+ driveToken?.let{token->Button(enabled=!busy&&!filePending&&!authPending&&password.length>=12&&password==confirmation,onClick={val p=password;run{val raw=archive(p);driveLast=withContext(Dispatchers.IO){driveClient.put(token,raw)};msg=t("Archive chiffrée envoyée.","Encrypted archive uploaded.","تم رفع الأرشيف المشفر","Dannditol suuɗiingol neldaama.");driveFiles=withContext(Dispatchers.IO){driveClient.list(token)}}}){Text(t("Sauvegarder dans Google Drive","Back up to Google Drive","الحفظ في Google Drive","Danndu e Google Drive"))}}
  Button(enabled=!busy&&!filePending&&!authPending&&password.length>=12&&password==confirmation,onClick={val p=password;run{encrypted=archive(p);filePending=true;try{save.launch("LOYABLE-"+java.time.LocalDate.now()+".lybackup")}catch(e:Exception){filePending=false;encrypted=null;throw e}}}){Text(t("Créer l’archive chiffrée","Create encrypted archive","إنشاء أرشيف مشفر","Sos dannditol suuɗiingol"))}
  Button(enabled=!busy&&!filePending&&!authPending&&password.length>=12,onClick={filePending=true;try{open.launch(arrayOf("application/json","application/octet-stream"))}catch(_:Exception){filePending=false;msg=t("Opération non confirmée.","Operation not confirmed.","لم يتم تأكيد العملية","Gollal tabbitinaaka.")}}){Text(t("Choisir et vérifier une archive","Choose and verify archive","اختيار الأرشيف والتحقق","Suɓo, ƴeewto dannditol"))}
- if(preview.isNotBlank())Text(preview);media?.let{m->Text(t("Pièces autorisées : ","Authorized attachments: ","المرفقات المصرح بها: ","Ɗereeji yamiraaɗi: ")+m.getJSONArray("items").length());TextButton(enabled=!busy&&!filePending&&!authPending,onClick={restoreConfirm=!restoreConfirm}){Text(t("Confirmer la restauration des pièces manquantes","Confirm missing attachment recovery","تأكيد استعادة المرفقات المفقودة","Tabbitin artirgol ɗereeji ɗi ngalaa")+if(restoreConfirm)" ✓" else "")};Button(enabled=!busy&&!filePending&&!authPending&&restoreConfirm,onClick={run{val out=withContext(Dispatchers.IO){api.transverse(s,"n6_backup_media_restore",JSONObject(m.toString()).put("confirmed",true))};msg=t("Restaurées / ignorées : ","Restored / skipped: ","المستعادة / المتخطاة: ","Artiraaɗi / accaaɗi: ")+out.optInt("restored")+" / "+out.optInt("skipped");media=null;restoreConfirm=false}}){Text(t("Restaurer","Restore","استعادة","Artir"))}};if(msg.isNotBlank())Text(msg)
+ if(preview.isNotBlank())Text(preview);media?.let{m->Text(t("Pièces autorisées : ","Authorized attachments: ","المرفقات المصرح بها: ","Ɗereeji yamiraaɗi: ")+m.getJSONArray("items").length());TextButton(enabled=!busy&&!filePending&&!authPending,onClick={restoreConfirm=!restoreConfirm}){Text(t("Confirmer la restauration des pièces manquantes","Confirm missing attachment recovery","تأكيد استعادة المرفقات المفقودة","Tabbitin artirgol ɗereeji ɗi ngalaa")+if(restoreConfirm)" ✓" else "")};Button(enabled=!busy&&!filePending&&!authPending&&restoreConfirm,onClick={run{val out=call("n6_backup_media_restore",JSONObject(m.toString()).put("confirmed",true));msg=t("Restaurées / ignorées : ","Restored / skipped: ","المستعادة / المتخطاة: ","Artiraaɗi / accaaɗi: ")+out.optInt("restored")+" / "+out.optInt("skipped");media=null;restoreConfirm=false}}){Text(t("Restaurer","Restore","استعادة","Artir"))}};if(msg.isNotBlank())Text(msg)
 }

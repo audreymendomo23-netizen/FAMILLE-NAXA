@@ -52,7 +52,10 @@ jobs:
           required={'emptyAndPaginatedList','folderCreationAndEncryptedUpload','plaintextAndMalformedArchivesRejectedBeforeNetwork','onlyListedFileAndSizeCanDownload','repeatedPagesAndDuplicateFoldersFailClosed','unauthorizedAndRedirectDoNotRetryOrLeak','revokeOnlyReportsSuccessOnConfirmedResponse','wrongPhraseAndTamperFail'}
           actual={n for c,n in passed if c=='cm.naxa.loyable.OwnerDriveInstrumentedTest'}
           assert required <= actual, (required-actual,passed)
-          print('LOYABLE_CAP35_NATIVE_DRIVE_PASS: 8/8 transport and archive scenarios passed without skip')
+          required_ui={'nonOwnerCannotAccessBackup','insufficientScopeIsDenied','connectRefreshCloseAndReconnect','encryptedDownloadPreviewAndExplicitRestore'}
+          actual_ui={n for c,n in passed if c=='cm.naxa.loyable.OwnerDriveUiTest'}
+          assert required_ui <= actual_ui, (required_ui-actual_ui,passed)
+          print('LOYABLE_CAP35_NATIVE_DRIVE_PASS: 8 transport + 4 UI scenarios passed without skip')
           print('LOYABLE_N3_NATIVE_STORE_PASS: both N3 instrumentation tests passed without skip')
           PY
       - uses: actions/upload-artifact@v4
