@@ -37,7 +37,7 @@ internal fun evidenceHash(bytes:ByteArray):String=MessageDigest.getInstance("SHA
  LaunchedEffect(session.member,site){try{load()}catch(c:CancellationException){throw c}catch(_:Exception){msg=tr("Données indisponibles","Data unavailable")}}
  val sources=data?.rows("sources").orEmpty();val chosen=sources.find{it.optString("kind")+":"+it.optString("source_id")==source}
  Text(tr("Pièces justificatives","Supporting documents"),style=MaterialTheme.typography.titleLarge)
- if(session.role=="promoteur")key(session.member,site){ZippleFinanceBackup(api,session,site,en)}
+ if(session.role=="promoteur")key(session.member,site){ZippleFinanceBackup(api,session,site,en);ZippleBusinessBackup(api,session,site,en)}
  Text(tr("PDF, JPG ou PNG — 2 Mio maximum.","PDF, JPG or PNG — maximum 2 MiB."))
  OutlinedButton(enabled=!busy&&allowed,onClick={run{load()}}){Text(tr("Actualiser les justificatifs","Refresh documents"))}
  Box{OutlinedButton(enabled=!busy&&sources.isNotEmpty(),onClick={open=true}){Text(tr("Opération à justifier","Source operation")+" : "+(chosen?.optString("label")?:"—"))}
