@@ -257,3 +257,25 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/zipple-business-local"
           supabase stop --no-backup
+
+  recovery-evidence:
+    name: ZIPPLE recovery — individual same-SHA evidence report (not closure)
+    needs: [local-business]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: zipple-workspace-evidence-wave*-business
+          path: recovery-evidence
+      - name: Reconcile all 179 individual outcomes without promoting partial evidence
+        run: python3 docs/apps/zipple/n2-n5/recovery-evidence.py recovery-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zipple-recovery-evidence
+          path: zipple-recovery-evidence.json
+          if-no-files-found: error

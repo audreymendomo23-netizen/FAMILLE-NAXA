@@ -78,3 +78,16 @@ export function anomalyReview(metrics){
  }
  return rows;
 }
+
+// Adaptation of NAXA SERVICES PerformanceEngine.kt comparable period / delta logic.
+// ZIPPLE's receipt history omits unobserved dates: never assume missing means zero.
+export function comparableWeeks(snapshot){
+ const today=dayNumber(snapshot?.today),history=snapshot?.history_28;
+ if(!Number.isFinite(today)||!Array.isArray(history)||history.length>28)return null;
+ const map=new Map();for(const row of history){const d=dayNumber(row?.day);if(!Number.isInteger(d)||d<today-28||d>=today||map.has(d)||!whole(row?.recorded_xaf))return null;map.set(d,row.recorded_xaf)}
+ const values=Array.from({length:14},(_,i)=>map.get(today-14+i));
+ if(!values.every(whole))return null;
+ const previous=values.slice(0,7).reduce((a,b)=>a+b,0),actual=values.slice(7).reduce((a,b)=>a+b,0);
+ if(!Number.isSafeInteger(previous)||!Number.isSafeInteger(actual))return null;
+ const delta=actual-previous;return {actual,previous,delta,deltaPercent:previous>0?Math.round(delta/previous*10000)/100:null};
+}

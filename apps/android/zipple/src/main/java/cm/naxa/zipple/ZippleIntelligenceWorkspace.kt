@@ -50,6 +50,9 @@ import kotlin.math.roundToLong
  val history=data["morning"]?.rows("history_28").orEmpty();val map=history.associate{it.optString("day") to it.optLong("recorded_xaf",-1)};val values=(28 downTo 1).map{map[today.minusDays(it.toLong()).toString()]}
  if(history.size==28&&values.all{it!=null&&it>=0}){val v=values.filterNotNull();val errors=(7..27).sumOf{i->abs(v.subList(i-7,i).average()-v[i])};val actual=v.drop(7).sum();Text(v.takeLast(7).average().roundToLong().toString()+" FCFA/j · "+t("Erreur absolue moyenne (21 prévisions)","Mean absolute error (21 forecasts)")+" : "+(errors/21).roundToLong()+" FCFA · WAPE "+(if(actual>0) "%.1f".format(java.util.Locale.ROOT,errors/actual*100)+" %" else "—"))}else Text(t("28 jours consécutifs observés nécessaires.","28 consecutive observed days required."))
  Text(t("Projection indicative, moyenne glissante 7 jours.","Indicative projection, 7-day rolling mean."))
+ Text(t("Comparaison des ventes — 7 jours clos","Recorded sales comparison — 7 completed days"),style=MaterialTheme.typography.titleMedium)
+ val weeks=zippleComparableWeeks(data["morning"])
+ if(weeks!=null){Text(t("7 derniers jours","Last 7 days")+" : "+weeks.actual+" FCFA · "+t("7 jours précédents","Previous 7 days")+" : "+weeks.previous+" FCFA");Text(t("Écart","Difference")+" : "+(weeks.actual-weeks.previous)+" FCFA ("+(if(weeks.previous>0) "%.2f".format(java.util.Locale.ROOT,(weeks.actual-weeks.previous).toDouble()/weeks.previous*100)+" %" else "—")+")")}else Text(t("14 jours consécutifs observés nécessaires ; aucune valeur manquante assimilée à zéro.","14 consecutive observed days required; missing values are not treated as zero."))
  Text(t("Simulateur de prix et marge","Price and margin simulator"),style=MaterialTheme.typography.titleMedium)
  OutlinedTextField(cost,{cost=it.filter(Char::isDigit).take(10)},label={Text(t("Coût complet unitaire FCFA","Full unit cost XAF"))},modifier=Modifier.fillMaxWidth())
  OutlinedTextField(price,{price=it.filter(Char::isDigit).take(10)},label={Text(t("Prix unitaire envisagé FCFA","Proposed unit price XAF"))},modifier=Modifier.fillMaxWidth())
@@ -59,4 +62,27 @@ import kotlin.math.roundToLong
  Text(t("Hypothèses manuelles, aucune modification automatique du catalogue.","Manual assumptions, no automatic catalogue change."))
  ZippleAdvancedIntelligence(data,today,en,mode)
  ZippleCompanion(api,session,site,en,data,today,mode)
+}
+
+// NAXA SERVICES comparable-period logic adapted to ZIPPLE's receipt snapshot; no imputation.
+private data class ZippleComparableWeeks(val actual:Long,val previous:Long)
+private fun zippleComparableWeeks(snapshot:JSONObject?):ZippleComparableWeeks? {
+ if(snapshot==null)return null
+ val today=runCatching{LocalDate.parse(snapshot.optString("today"))}.getOrNull()?:return null
+ val history=snapshot.optJSONArray("history_28")?:return null
+ if(history.length()>28)return null
+ val values=mutableMapOf<LocalDate,Long>()
+ val max=9007199254740991L
+ for(i in 0 until history.length()){
+  val row=history.optJSONObject(i)?:return null
+  val date=runCatching{LocalDate.parse(row.optString("day"))}.getOrNull()?:return null
+  val value=row.opt("recorded_xaf") as? Number?:return null
+  val amount=value.toLong()
+  if(date<today.minusDays(28)||date>=today||values.containsKey(date)||amount<0||amount>max||value.toDouble()!=amount.toDouble())return null
+  values[date]=amount
+ }
+ val days=(14 downTo 1).map{values[today.minusDays(it.toLong())]?:return null}
+ val prior=days.take(7).sum();val recent=days.takeLast(7).sum()
+ if(prior>max||recent>max)return null
+ return ZippleComparableWeeks(recent,prior)
 }

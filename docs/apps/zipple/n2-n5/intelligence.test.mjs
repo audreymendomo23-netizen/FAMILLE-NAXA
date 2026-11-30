@@ -15,3 +15,13 @@ import {questionTopic,answerRows,feedbackReasons,extractDocument} from "../../..
 test("B5-024 local read-only topics and unavailable metrics",()=>{assert.equal(questionTopic("Quel chiffre d’affaires ?"),"sales");assert.equal(questionTopic("Afficher les ventes du groupe"),null);assert.equal(questionTopic("Groupe"),"group");assert.equal(questionTopic("Supprimer les ventes"),null);assert.equal(answerRows("sales",{recorded_xaf:0})[0].value,"0");assert.equal(answerRows("sales",{})[0].value,null)});
 test("B5-022 scoped reason aggregates without comment data",()=>{assert.deepEqual(feedbackReasons({feedback_reasons:[{reason:"wait",count:2},{reason:"quality",count:3},{reason:"private",count:1}]}).map(x=>x.reason),["quality","wait"]);assert.equal(feedbackReasons({}),null)});
 test("B5-023 exact total and ambiguity, no inferred date",()=>{assert.deepEqual(extractDocument("FACTURE N°: F-2027\nDATE: 2026-11-27\nTOTAL TTC : 12 500 FCFA"),{amount:"12500",reference:"F-2027",date:"2026-11-27",ambiguous:false});assert.equal(extractDocument("TOTAL TTC : 1200\nNET A PAYER : 1300").ambiguous,true);assert.equal(extractDocument("TOTAL TTC : 12.50").amount,"");assert.equal(extractDocument("DATE: 2026-02-30").date,"")});
+
+import {comparableWeeks} from "../../../../apps/web/zipple/src/business/intelligence.mjs";
+test("ZIPPLE comparable weeks: missing days, duplicates, scope dates and zero baseline",()=>{
+ const today="2026-11-30";const history=Array.from({length:14},(_,i)=>({day:new Date(Date.parse(today)-(14-i)*86400000).toISOString().slice(0,10),recorded_xaf:i<7?100:150}));
+ assert.deepEqual(comparableWeeks({today,history_28:history}),{actual:1050,previous:700,delta:350,deltaPercent:50});
+ assert.equal(comparableWeeks({today,history_28:history.slice(1)}),null);
+ assert.equal(comparableWeeks({today,history_28:[...history,history[0]]}),null);
+ assert.equal(comparableWeeks({today,history_28:[...history,{day:today,recorded_xaf:100}]}),null);
+ assert.equal(comparableWeeks({today,history_28:history.map((x,i)=>({...x,recorded_xaf:i<7?0:150}))}).deltaPercent,null);
+});
