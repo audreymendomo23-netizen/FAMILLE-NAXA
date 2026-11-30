@@ -7,6 +7,8 @@ import {join} from 'node:path';
 import {CHAIN,sha,roundTime,makeManifest,commitment,signApproval,verifyBeacon,permutation,verifyCertificate,signContest,signResolution} from './protocol.mjs';
 import {DrawStore} from './store.mjs';
 import {exportDocuments} from './report.mjs';
+import pngjs from 'pngjs';
+import jsQR from 'jsqr';
 // Official drand-client historical default-chain v2 normalized round 1000 vector
 // source: https://github.com/drand/drand-client/blob/master/test/data.ts (blob bea8557d4fa975327609ea529580f3fb66ccb73e)
 const beacon={round:1000,randomness:'a40d3e0e7e3c71f28b7da2fd339f47f0bcf10910309f5253d7c323ec8cea3212',signature:'99bf96de133c3d3937293cfca10c8152b18ab2d034ccecf115658db324d2edc00a16a2044cd04a8a38e2a307e5ecff3511315be8d282079faf24098f283e0ed2c199663b334d2e84c55c032fe469b212c5c2087ebb83a5b25155c3283f5b79ac',previous_signature:'af0d93299a363735fe847f5ea241442c65843dc1bd3a7b79646b3b10072e908bf034d35cd69d378e3341f139100cd4cd03030399864ef8803a5a4f5e64fccc20bbae36d1ca22a6ddc43d2630c41105e90598fab11e5c7456df3925d4b577b113'};
@@ -68,7 +70,7 @@ test('DRAW-04 through DRAW-05 durable lifecycle, independent receipts, anti-repl
   assert.deepEqual(proof,proof2);
   const reopened=new DrawStore(root,trust,{clock:()=>clock});
   assert.deepEqual(await reopened.certificate(m.cycle),proof);
-  const documents=await exportDocuments(proof,trust,saved.commitment);assert.equal(documents.length,4);assert.deepEqual(JSON.parse(Buffer.from(documents[0].bytes).toString()),proof);for(const doc of documents.slice(1,3)){assert.match(doc.name,/\.pdf$/);assert.match(Buffer.from(doc.bytes).toString(),/^%PDF-1\.4/)}
+  const documents=await exportDocuments(proof,trust,saved.commitment);assert.equal(documents.length,4);const qr=pngjs.PNG.sync.read(Buffer.from(documents[3].bytes));const decoded=jsQR(new Uint8ClampedArray(qr.data),qr.width,qr.height);assert.equal(decoded?.data,'COTIZ-DRAW-v1:'+m.cycle+':'+saved.commitment+':'+sha(documents[0].bytes));assert.deepEqual(JSON.parse(Buffer.from(documents[0].bytes).toString()),proof);for(const doc of documents.slice(1,3)){assert.match(doc.name,/\.pdf$/);assert.match(Buffer.from(doc.bytes).toString(),/^%PDF-1\.4/)}
   assert.equal((await verifyCertificate(proof,trust,saved.commitment)).retainedCommitmentMatches,true);
   assert.equal((await verifyCertificate(proof,trust)).retainedCommitmentMatches,false);
   assert.equal((await verifyCertificate(proof,trust,saved.commitment)).independentTimestampProven,false);

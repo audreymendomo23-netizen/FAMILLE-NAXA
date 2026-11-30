@@ -4,6 +4,7 @@ import {createPublicKey,verify,sign,randomBytes} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import {allowedSigningKey,signMessage,verifyMessage,VERSION,sha,makeManifest,commitment,validateTrust,checkApproval,validateReceipt,roundTime,makeCertificate,verifyCertificate,checkContest,checkResolution,fetchFixedBeacon} from './protocol.mjs';
 import {exportDocuments} from './report.mjs';
+import {timestampRequest,verifyTimestamp} from './timestamp.mjs';
 const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 const ALIAS=/^[a-f0-9]{32}$/;
 const assert=(v,c)=>{if(!v)throw Error(c)};
@@ -20,9 +21,9 @@ export function signRegistration(group,cycle,actor,pem,key){
  return signMessage(key,registrationMessage(group,cycle,actor,publicKey(pem).fingerprint)).toString('hex');
 }
 export class PgDraw{
- constructor(pool,{apiUrl,anonKey}){
+ constructor(pool,{apiUrl,anonKey,timestampTrust=null}){
   const u=new URL(apiUrl);assert(u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname)&&!u.username&&!u.password&&!u.search&&!u.hash,'LOCAL_API_ONLY');
-  assert(typeof anonKey==='string'&&anonKey.length>10,'ANON_REQUIRED');this.pool=pool;this.apiUrl=u.origin;this.anonKey=anonKey;
+  assert(typeof anonKey==='string'&&anonKey.length>10,'ANON_REQUIRED');this.pool=pool;this.apiUrl=u.origin;this.anonKey=anonKey;this.timestampTrust=timestampTrust;
  }
  async identity(token){
   assert(typeof token==='string'&&token.length<16384&&token.split('.').length===3,'AUTH_REQUIRED');
@@ -106,11 +107,25 @@ export class PgDraw{
    const counts=await one('select count(*)::int as members,count(k.member_id)::int as registered from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id left join public.cz_draw_keys k on k.cycle_id=$2 and k.member_id=m.member_id where m.group_id=$1 and m.active and p.verified and p.phone_verified',[group,cycle]);
    const acknowledgements=await q("select data from public.cz_draw_events where cycle_id=$1 and event_key like 'participation:%' order by event_key",[cycle]);
    const role=manager?'organizer':keyRow&&frozen?.trust?.controller?.id===keyRow.alias?'controller':'member';
-   return {alias:keyRow?.alias??null,role,ownParts,counts,acknowledgements:acknowledgements.map(x=>x.data),serverTime:await now(),state:result?'RESULT_PUBLISHED':!frozen?'WAITING_FOR_FREEZE':approvals.every(Boolean)?'COMMITTED_WAITING_BEACON':await now()>roundTime(frozen.manifest.round)-120000?'EXPIRED_NO_REROLL':'FROZEN_WAITING_APPROVALS',frozen,approvals,disputes,official:false,financialActivity:false};
+   return {alias:keyRow?.alias??null,role,ownParts,counts,timestampConfigured:!!this.timestampTrust,timestamp:await get('timestamp'),acknowledgements:acknowledgements.map(x=>x.data),serverTime:await now(),state:result?'RESULT_PUBLISHED':!frozen?'WAITING_FOR_FREEZE':approvals.every(Boolean)?'COMMITTED_WAITING_BEACON':await now()>roundTime(frozen.manifest.round)-120000?'EXPIRED_NO_REROLL':'FROZEN_WAITING_APPROVALS',frozen,approvals,disputes,official:false,financialActivity:false};
   }
   assert(frozen,'NOT_FROZEN');const {manifest:m,trust}=frozen;validateTrust(trust,m);assert(frozen.commitment===commitment(m),'INVALID_COMMITMENT');
   const receipt=async()=>{const approvals=await Promise.all(['organizer','controller'].map(get));return validateReceipt({manifest:m,commitment:frozen.commitment,approvals},trust)};
   if(action==='receipt')return receipt();
+  if(action==='timestamp_request'){
+   assert(this.timestampTrust,'TIMESTAMP_TRUST_UNCONFIGURED');
+   assert(await now()<roundTime(m.round)-60000,'TIMESTAMP_OUTSIDE_WINDOW');
+   const request=await timestampRequest(await receipt(),trust);
+   return {data:request.toString('base64'),name:'cotiz_draw_'+m.cycle+'.tsq'};
+  }
+  if(action==='timestamp_submit'){
+   assert(this.timestampTrust,'TIMESTAMP_TRUST_UNCONFIGURED');
+   assert(typeof payload.response==='string'&&payload.response.length<=350000&&/^[A-Za-z0-9+/]+={0,2}$/.test(payload.response),'TIMESTAMP_INVALID');
+   const proof=await verifyTimestamp(await receipt(),trust,Buffer.from(payload.response,'base64'),this.timestampTrust);
+   const existing=await get('timestamp');
+   if(existing){assert(existing.response===proof.response,'IMMUTABLE_CONFLICT');return existing}
+   return put('timestamp',proof);
+  }
   if(action==='participate'){
    const live=await snapshot();validateTrust(live.trust,m);
    const a=payload.participation;

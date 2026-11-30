@@ -6,9 +6,9 @@ import {randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {dirname,join} from 'node:path';
 const directory=dirname(fileURLToPath(import.meta.url));
-const allowed=new Set(['status','register_key','freeze','approve','participate','receipt','finalize','certificate','verify','export','contest','resolve']);
+const allowed=new Set(['status','register_key','freeze','approve','participate','receipt','timestamp_request','timestamp_submit','finalize','certificate','verify','export','contest','resolve']);
 const staticFiles={'/':['mobile.html','text/html; charset=utf-8'],'/mobile.bundle.js':['mobile.bundle.js','text/javascript; charset=utf-8'],'/mobile.css':['mobile.css','text/css; charset=utf-8']};
-const safeCodes=new Set(['AUTH_REQUIRED','SESSION_REVOKED','GROUP_FORBIDDEN','DRAW_CYCLE_REQUIRED','INVALID_REQUEST','KEYS_OR_MEMBERS_INCOMPLETE','INELIGIBLE_PARTS','CONTROLLER_OR_ORGANIZER_MISSING','DRAW_RULE_OR_STATE_CHANGED','BAD_KEY_PROOF','KEY_REPLACEMENT_FORBIDDEN','DRAW_ALREADY_FROZEN','NOT_FROZEN','MANAGER_REQUIRED','ROLE_FORBIDDEN','ORGANIZER_FIRST','APPROVAL_DEADLINE','ROUND_NOT_AVAILABLE','APPROVALS_INCOMPLETE','PINNED_BEACON_UNAVAILABLE','IMMUTABLE_CONFLICT','NO_RESULT','NO_CONTEST','PARTICIPATION_CLOSED','PARTICIPATION_FORBIDDEN','BAD_PARTICIPATION_SIGNATURE','NO_ELIGIBLE_PART','CONTEST_FORBIDDEN','RESOLUTION_FORBIDDEN','TRUST_SNAPSHOT_MISMATCH','ELIGIBILITY_SNAPSHOT_MISMATCH']);
+const safeCodes=new Set(['AUTH_REQUIRED','SESSION_REVOKED','GROUP_FORBIDDEN','DRAW_CYCLE_REQUIRED','INVALID_REQUEST','KEYS_OR_MEMBERS_INCOMPLETE','INELIGIBLE_PARTS','CONTROLLER_OR_ORGANIZER_MISSING','DRAW_RULE_OR_STATE_CHANGED','BAD_KEY_PROOF','KEY_REPLACEMENT_FORBIDDEN','DRAW_ALREADY_FROZEN','NOT_FROZEN','MANAGER_REQUIRED','ROLE_FORBIDDEN','ORGANIZER_FIRST','APPROVAL_DEADLINE','ROUND_NOT_AVAILABLE','APPROVALS_INCOMPLETE','PINNED_BEACON_UNAVAILABLE','IMMUTABLE_CONFLICT','NO_RESULT','NO_CONTEST','PARTICIPATION_CLOSED','PARTICIPATION_FORBIDDEN','BAD_PARTICIPATION_SIGNATURE','NO_ELIGIBLE_PART','CONTEST_FORBIDDEN','RESOLUTION_FORBIDDEN','TRUST_SNAPSHOT_MISMATCH','ELIGIBILITY_SNAPSHOT_MISMATCH','TIMESTAMP_TRUST_UNCONFIGURED','TIMESTAMP_OUTSIDE_WINDOW','TIMESTAMP_INVALID','TIMESTAMP_SIGNATURE_OR_IMPRINT_INVALID']);
 export async function startMobile(draw,{fixtureBeacon=null}={}){
  const server=createServer(async(req,res)=>{
   const origin='http://127.0.0.1:'+server.address().port;
@@ -19,7 +19,7 @@ export async function startMobile(draw,{fixtureBeacon=null}={}){
    if(req.headers.host!=='127.0.0.1:'+server.address().port)return reply(403,{error:'INVALID_HOST'});
    if(req.method==='GET'&&Object.hasOwn(staticFiles,req.url)){const [file,type]=staticFiles[req.url];const data=await readFile(join(directory,file));res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});return res.end(data)}
    if(req.method!=='POST'||req.headers.origin!==origin||!String(req.headers['content-type']).startsWith('application/json'))return reply(403,{error:'INVALID_REQUEST'});
-   let body='';for await(const chunk of req){body+=chunk.toString();if(body.length>65536)return reply(413,{error:'INVALID_REQUEST'})}
+   let body='';for await(const chunk of req){body+=chunk.toString();if(body.length>400000)return reply(413,{error:'INVALID_REQUEST'})}
    const data=JSON.parse(body),token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
    if(req.url==='/api/login'||req.url==='/api/logout'){
     const action=req.url==='/api/login'?'login':'logout';
