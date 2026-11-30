@@ -1,0 +1,183 @@
+{
+  "date": "2026-11-30",
+  "reference": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+  "status": "package_path_inventory_only",
+  "method": "Read exact pinned main Git tree; no source semantics, dependencies or execution certified.",
+  "tree_truncated": false,
+  "packages": {
+    "README.md": [
+      {
+        "path": "packages/README.md",
+        "sha": "de18e4635465712487e463a5a66299c7799cdd87",
+        "size": 177
+      }
+    ],
+    "assistant": [
+      {
+        "path": "packages/assistant/package.json",
+        "sha": "da08422c1102dc1119569377decec685b131eef9",
+        "size": 243
+      },
+      {
+        "path": "packages/assistant/src/index.test.ts",
+        "sha": "18f62a1fc751be295755be82e784b602ef55af25",
+        "size": 313
+      },
+      {
+        "path": "packages/assistant/src/index.ts",
+        "sha": "0f25d722e955acb7504c9dee8ab06354daa4d44b",
+        "size": 417
+      }
+    ],
+    "billing-core": [
+      {
+        "path": "packages/billing-core/package.json",
+        "sha": "6d450438d4081a5dca2254c2860667136bed4639",
+        "size": 183
+      },
+      {
+        "path": "packages/billing-core/src/index.js",
+        "sha": "da850b2a141f8d78eeb3a09a92c3681e2da3382f",
+        "size": 1251
+      },
+      {
+        "path": "packages/billing-core/test/billing.test.js",
+        "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f",
+        "size": 1020
+      }
+    ],
+    "contracts": [
+      {
+        "path": "packages/contracts/package.json",
+        "sha": "09845cd70d695a75c68fa58958714fa3622a2835",
+        "size": 265
+      },
+      {
+        "path": "packages/contracts/src/index.test.ts",
+        "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3",
+        "size": 279
+      },
+      {
+        "path": "packages/contracts/src/index.ts",
+        "sha": "ebc8ab06bdc6cd455408368418d532efdf9db546",
+        "size": 1075
+      }
+    ],
+    "core-android": [
+      {
+        "path": "packages/core-android/build.gradle.kts",
+        "sha": "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652",
+        "size": 593
+      },
+      {
+        "path": "packages/core-android/src/main/AndroidManifest.xml",
+        "sha": "abe5f8c5e09df637512db5a9c5c2c94599a701e0",
+        "size": 151
+      },
+      {
+        "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingScheduler.kt",
+        "sha": "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9",
+        "size": 1135
+      },
+      {
+        "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingWorker.kt",
+        "sha": "6ba190ad9a3ecb28395fc1ac50720e36deacf91e",
+        "size": 806
+      },
+      {
+        "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/NotificationChannels.kt",
+        "sha": "db3bf1d6592d3b91b28014a85a4319d844519f1f",
+        "size": 1864
+      },
+      {
+        "path": "packages/core-android/src/main/java/cm/naxa/core/security/BiometricGate.kt",
+        "sha": "8c04e42911b9f026b84afe5511aa37daf6c187a1",
+        "size": 1444
+      },
+      {
+        "path": "packages/core-android/src/main/java/cm/naxa/core/security/LocalAppLock.kt",
+        "sha": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf",
+        "size": 3194
+      }
+    ],
+    "core-kotlin": [
+      {
+        "path": "packages/core-kotlin/src/main/kotlin/cm/naxa/core/ai/LocalInsights.kt",
+        "sha": "d849d10a3c2f9fffbc2957d7f2b6114d238b5e34",
+        "size": 1235
+      },
+      {
+        "path": "packages/core-kotlin/src/main/kotlin/cm/naxa/core/notifications/NotificationContract.kt",
+        "sha": "97907168930ff4531a1936fdf9591109704fa6af",
+        "size": 1417
+      },
+      {
+        "path": "packages/core-kotlin/src/main/kotlin/cm/naxa/core/offline/SyncContract.kt",
+        "sha": "c525ee77fdb1a6bce7a0063b8ef4d96ef276b971",
+        "size": 2622
+      }
+    ],
+    "core-web": [
+      {
+        "path": "packages/core-web/package.json",
+        "sha": "5b7949b01c9939d2c94cba549113eac41dc7d048",
+        "size": 143
+      },
+      {
+        "path": "packages/core-web/src/release/verifyManifest.js",
+        "sha": "624f51989e58ac4d8b1d2bc5cb8a6896c0a0902c",
+        "size": 842
+      },
+      {
+        "path": "packages/core-web/src/whatsapp/safeMessage.js",
+        "sha": "09bd99ccd4363da74ca288688bf7f2b483a1a52b",
+        "size": 575
+      },
+      {
+        "path": "packages/core-web/test/core.test.js",
+        "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab",
+        "size": 1316
+      }
+    ],
+    "design-system": [
+      {
+        "path": "packages/design-system/package.json",
+        "sha": "10e95f2306eb028c1cf096fc5a1478100dff7626",
+        "size": 138
+      },
+      {
+        "path": "packages/design-system/src/contrast.js",
+        "sha": "b63af4c132e28e68c5dccdec5401ac58e007c538",
+        "size": 405
+      },
+      {
+        "path": "packages/design-system/src/tokens.css",
+        "sha": "cc37d1d4541733ff3c31f85b39ceb0c200d9f5da",
+        "size": 1317
+      },
+      {
+        "path": "packages/design-system/test/contrast.test.js",
+        "sha": "750e5c45476205efde07f655a284f862e7e8b381",
+        "size": 774
+      }
+    ],
+    "offline-web": [
+      {
+        "path": "packages/offline-web/package.json",
+        "sha": "6557a6a50dfedf72b5d9fec8506d950c9b12547f",
+        "size": 143
+      },
+      {
+        "path": "packages/offline-web/src/index.ts",
+        "sha": "69aa55c246719d39538af7ab3f11f1bad7a54335",
+        "size": 1520
+      }
+    ]
+  },
+  "limitations": [
+    "main historical packages README says not implemented; existence is not qualification",
+    "application branches may have evolved copies",
+    "imports, contracts, versions, runtime and tests to audit",
+    "do not share app business data or permissions"
+  ]
+}
