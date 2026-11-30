@@ -77,3 +77,5 @@ CAP-24 UI Web/Android : pagination, accès direct, accès aux pièces pour propr
 CAP-24 priorité métier exclusive avant modèle UI/UX. Recette 102 annonces et N5 8/8 vertes sur 1e910a21. CAP-25/26 différés pour cette passe ; aucune modification visuelle.
 
 CAP-24 construction métier : édition versionnée, visibilité commune, retrait occupation/republication volontaire, vues idempotentes/statistiques, recherche textuelle et loyer minimum ; tests SQL étendus. UI/UX inchangée en attente du modèle. Qualification du nouveau SHA et délégation publication/index/cache/charge restent ouvertes.
+
+CAP-24 nouvelle direction validée §42 : fiche minimale, budget loyer/caution, GPS ponctuel automatique + confirmation, coordonnées publiques selon consentement, ouverture carte, WhatsApp contact/partage, appel dialer, propositions privées Oui/Non et notification, sticker QR recherche distinct. CAP-26 moteur commun ; critères métier/UI/recettes à construire. da10e9a0 N5 et technique verts, Auth navigateur rouge à auditer. QR canonique à confirmer avant impression ; aucune publication.
