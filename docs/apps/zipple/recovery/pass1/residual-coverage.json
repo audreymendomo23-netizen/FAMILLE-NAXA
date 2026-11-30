@@ -153,7 +153,8 @@
         "grillad",
         "loyable"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "period comparison and report on existing authorized performance screen; no complete station/cash parity"
     },
     {
       "id": "B3-003",
@@ -310,7 +311,8 @@
         "loyable",
         "cotiz"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "exact scoped receivable due/late totals and guarded manual CRM contact; automatic dispatch and persistent opt-out not implemented"
     },
     {
       "id": "B3-039",
@@ -344,7 +346,8 @@
         "loyable",
         "cotiz"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "scope-preserving site filters and exact signed integer validation of consolidation detail; no unverified site totals"
     },
     {
       "id": "B3-043",
@@ -414,7 +417,8 @@
         "loyable",
         "cotiz"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "CSV/PDF performance report using observed server period and explicit unknown fields; other document types unchanged"
     },
     {
       "id": "B4-004",
@@ -1060,7 +1064,8 @@
         "widemeet",
         "grillad"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "exact group result presentation and site comparison without mutation"
     },
     {
       "id": "B5-014",
@@ -1076,7 +1081,8 @@
         "widemeet",
         "grillad"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "previous equal-length period comparison in active performance view, source period and no invented data"
     },
     {
       "id": "B5-015",
@@ -1759,5 +1765,5 @@
     "KIOSKO/HOTEL/CAMPUS237 implementation not established",
     "23 external criteria remain conditional"
   ],
-  "note": "group mapping is candidate inventory, not proof of implementation | 30 Nov: 10 additional partial candidates, no closure; CI same SHA required. | Contract recheck: 26/104 partial candidates; 78 remaining; no closure."
+  "note": "group mapping is candidate inventory, not proof of implementation | 30 Nov: 10 additional partial candidates, no closure; CI same SHA required. | Contract recheck: 26/104 partial candidates; 78 remaining; no closure. | Recovery: reporting, CRM and consolidation adaptations; 32/104 partial, 72 remaining, no closure."
 }

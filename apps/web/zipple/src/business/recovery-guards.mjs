@@ -30,3 +30,32 @@ export function safePurchaseShare(phone,fields,text){
  for(const x of fields){if(typeof x!=="string"||!x.trim()||x.length>300||/[\u0000-\u001f\u007f]/.test(x)||secret.test(normalized(x)))return null}
  return "https://wa.me/"+phone+"?text="+encodeURIComponent(text);
 }
+
+// Shared WhatsApp safeMessage policy adapted for free-form customer text.
+// Explicit consent is a UI confirmation only; no delivery or stored consent claim.
+export function customerMessageLink(phone,text,consent){
+ if(consent!==true||typeof phone!=="string"||!/^237[67]\d{8}$/.test(phone)||typeof text!=="string"||!text.trim()||text.length>500)return null;
+ const q=normalized(text);
+ if(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(text)||/\b(?:pin|otp|one[- ]time password|code secret|verification code|mot de passe|password|access token|jeton d.acces|code de verification)\b/i.test(q)||/(?<!\d)\d{4,8}(?!\d)/.test(q))return null;
+ return "https://wa.me/"+phone+"?text="+encodeURIComponent(text.trim());
+}
+export function receivableTotals(rows,today){
+ if(!Array.isArray(rows)||typeof today!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(today))return null;
+ const validDay=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+"T00:00:00Z"))&&new Date(v+"T00:00:00Z").toISOString().slice(0,10)===v;
+ if(!validDay(today))return null;
+ const seen=new Set();let open=0n,late=0n,due=0n,openCount=0,lateCount=0,dueCount=0;
+ for(const r of rows){const n=exactInteger(r?.balance_xaf);if(!r||typeof r.id!=="string"||!r.id||seen.has(r.id)||n===null||!validDay(r.due_on))return null;seen.add(r.id);if(n===0)continue;open+=BigInt(n);openCount++;if(r.due_on<today){late+=BigInt(n);lateCount++}else if(r.due_on===today){due+=BigInt(n);dueCount++}}
+ return {open:open.toString(),late:late.toString(),due:due.toString(),openCount,lateCount,dueCount};
+}
+// Consolidated finance figures are exact signed integer strings; no conversion to JS float.
+export function exactLedgerAmount(v){
+ if(typeof v==="number"&&Number.isSafeInteger(v))return BigInt(v);
+ if(typeof v==="string"&&/^-?\d{1,30}$/.test(v))return BigInt(v);
+ return null;
+}
+export function groupResultRows(group){
+ if(!Array.isArray(group?.sites)||!Number.isSafeInteger(group.sites_included)||group.sites_included!==group.sites.length)return null;
+ const seen=new Set(),rows=[];
+ for(const x of group.sites){if(!x||typeof x.site_id!=="string"||!x.site_id||seen.has(x.site_id)||typeof x.site_name!=="string"||!x.site_name.trim())return null;seen.add(x.site_id);const r=exactLedgerAmount(x.revenue_xaf),e=exactLedgerAmount(x.expenses_xaf),n=exactLedgerAmount(x.result_xaf);if(r===null||e===null||n===null||r-e!==n)return null;rows.push({id:x.site_id,name:x.site_name,revenue:r.toString(),expenses:e.toString(),result:n.toString()})}
+ return rows;
+}
