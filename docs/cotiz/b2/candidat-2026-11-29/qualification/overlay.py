@@ -78,6 +78,9 @@ w='apps/web/cotiz/src/main.tsx'
 patch(w,"import {KycEditor}","import {Finance} from './Finance';import {KycEditor}")
 patch(w,"['groups',t('Mes tontines','My tontines')]","['finance',t('Cotisations et cycles','Contributions and cycles')],['groups',t('Mes tontines','My tontines')]")
 patch(w,"{page==='home'&&","{page==='finance'&&verified&&<Finance groups={data.groups||[]} en={language==='en'} call={(a,b)=>api(a,b,token)}/>}\n{page==='home'&&")
+# Draw opens the secure, independently authenticated mobile candidate only when a reviewed HTTPS endpoint is configured.
+gradle='apps/android/cotiz/build.gradle.kts'
+patch(gradle,'val terms=providers.gradleProperty("cotizTermsVersion")','val drawUrl=providers.gradleProperty("cotizDrawUrl").orElse("").get(); require(drawUrl.isEmpty() || runCatching { val u=java.net.URI(drawUrl); u.scheme=="https" && u.host!=null && u.userInfo==null && u.query==null && u.fragment==null }.getOrDefault(false)); buildConfigField("String","COTIZ_DRAW_URL",groovy.json.JsonOutput.toJson(drawUrl)); val terms=providers.gradleProperty("cotizTermsVersion")')
 a='apps/android/cotiz/src/main/java/cm/naxa/cotiz/MainActivity.kt'
 patch(a,'if(verified)routes.addAll(listOf("Tontines"','if(verified)routes.addAll(listOf("Finance","Tontines"')
 patch(a,' when(page){',' when(page){\n "Finance"->if(verified)FinanceWorkspace(me?.optJSONArray("groups"),en,{act,b,cb->val s=token;run{val r=api.call(act,b,s);runOnUiThread{busy=false;if(token==s)cb(r)}}})')

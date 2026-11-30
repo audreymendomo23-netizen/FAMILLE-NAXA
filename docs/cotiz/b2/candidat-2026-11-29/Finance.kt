@@ -1,5 +1,7 @@
 package cm.naxa.cotiz
 import androidx.compose.foundation.layout.*
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
@@ -24,6 +26,16 @@ import org.json.JSONArray
  (0 until (groups?.length()?:0)).mapNotNull{groups?.optJSONObject(it)}.filter{it.optString("state")=="active"}.forEach{g->Row{RadioButton(gid==g.optString("id"),{gid=g.optString("id");cid="";snap=null;receipt=null;fields.clear();load(gid)},modifier=Modifier.testTag("finance-group-"+g.optString("id")));Text(g.optJSONObject("dossier")?.optString("name")?:"")}}
  Button(enabled=gid.isNotBlank(),onClick={load(gid)}){Text(t("Actualiser","Refresh"))}
  val data=snap?:return
+ val drawCycles=data.optJSONArray("cycles")?:JSONArray()
+ if((0 until drawCycles.length()).any{drawCycles.optJSONObject(it)?.let{c->c.optString("id")==cid&&c.optString("mode")=="random"}==true}){
+  val drawUrl=BuildConfig.COTIZ_DRAW_URL
+  val parsed=runCatching{Uri.parse(drawUrl)}.getOrNull()
+  val enabled=parsed!=null&&parsed.scheme=="https"&&!parsed.host.isNullOrBlank()&&parsed.userInfo==null&&parsed.query==null&&parsed.fragment==null
+  Button(enabled=enabled,onClick={
+   if(enabled&&parsed!=null)runCatching{ctx.startActivity(Intent(Intent.ACTION_VIEW,parsed.buildUpon().fragment("cycle="+cid).build()))}.onFailure{pdfMessage=t("Ouverture DRAW indisponible","DRAW unavailable")}
+  },modifier=Modifier.testTag("cotiz-draw-mobile-entry")){Text(t("Participer au tirage COTIZ DRAW","Join COTIZ DRAW"))}
+  if(!enabled)Text(t("Tirage officiel non activé.","Official draw not enabled."))
+ }
  Text(t("Échéances et alertes","Due dates and alerts"),style=MaterialTheme.typography.titleMedium)
  val receiverNotices=data.optJSONArray("receiver_notices")?:JSONArray();Text(t("Notifications de réception","Receipt notifications"),style=MaterialTheme.typography.titleMedium);for(i in 0 until receiverNotices.length()){val x=receiverNotices.getJSONObject(i);Text(if(x.optBoolean("action_required"))t("Une déclaration ou preuve vous attend. Vérifiez la réception réelle.","A declaration or proof awaits you. Verify actual receipt.") else t("Notification archivée","Archived notification"),modifier=Modifier.testTag("receiver-notice-"+x.optString("id")));Text(x.optLong("amount_xaf").toString()+" FCFA · "+x.optString("method")+" · "+x.optString("reference_mask")+" · "+x.optString("payment_state"));if(x.optBoolean("can_submit_credit"))TextButton(onClick={cid=x.optString("cycle_id");act="b2_sms_credit";fields.clear();fields["id"]=x.optString("id");fields["method"]=x.optString("method")}){Text(t("Fournir le SMS de crédit","Provide credit SMS"))};TextButton(enabled=!x.optBoolean("read"),onClick={val current=gid;call("b2_receiver_notice_read",JSONObject().put("group_id",current).put("cycle_id",x.optString("cycle_id")).put("id",x.optString("id")).put("revision",x.optInt("revision"))){if(gid==current)load(current)}}){Text(if(x.optBoolean("read"))t("Lu — reste visible","Read — remains visible") else t("Marquer comme lu","Mark read"))}}
  val reminders=data.optJSONArray("reminders")?:JSONArray();for(i in 0 until reminders.length()){val x=reminders.getJSONObject(i);Text(x.optString("due")+" · "+x.optLong("remaining_xaf")+" FCFA · "+when(x.optString("stage")){"overdue"->t("En retard","Overdue");"due"->t("Échéance aujourd’hui","Due today");else->t("Échéance prochaine","Upcoming")});TextButton(enabled=!x.optBoolean("read"),onClick={val current=gid;call("b2_reminder_read",JSONObject().put("group_id",current).put("cycle_id",x.optString("cycle_id")).put("id",x.optString("id")).put("stage",x.optString("stage"))){if(gid==current)load(current)}}){Text(if(x.optBoolean("read"))t("Lu","Read") else t("Marquer comme lu","Mark read"))}}

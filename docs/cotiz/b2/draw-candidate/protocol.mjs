@@ -1,5 +1,5 @@
 // COTIZ DRAW v1 — deterministic, portable certificate; no money movement.
-import {createHash,createHmac,createPublicKey,sign,verify} from 'node:crypto';
+import {createHash,createHmac,createPublicKey,createPrivateKey,sign,verify} from 'node:crypto';
 import {fetchBeacon} from 'drand-client';
 export const VERSION='COTIZ-DRAW-v1';
 export const CHAIN=Object.freeze({
@@ -43,7 +43,7 @@ export function commitment(m){
 }
 export const allowedSigningKey=k=>k.asymmetricKeyType==='ed25519'||(k.asymmetricKeyType==='ec'&&k.asymmetricKeyDetails?.namedCurve==='prime256v1');
 const asPublic=key=>{const k=createPublicKey(key);insist(allowedSigningKey(k),'UNSUPPORTED_SIGNING_KEY');return k};
-export function signMessage(key,msg){insist(allowedSigningKey(key),'UNSUPPORTED_SIGNING_KEY');return key.asymmetricKeyType==='ed25519'?sign(null,msg,key):sign('sha256',msg,{key,dsaEncoding:'ieee-p1363'})}
+export function signMessage(key,msg){if(typeof key==='string'||Buffer.isBuffer(key))key=createPrivateKey(key);insist(allowedSigningKey(key),'UNSUPPORTED_SIGNING_KEY');return key.asymmetricKeyType==='ed25519'?sign(null,msg,key):sign('sha256',msg,{key,dsaEncoding:'ieee-p1363'})}
 export function verifyMessage(key,msg,signature){insist(allowedSigningKey(key),'UNSUPPORTED_SIGNING_KEY');if(signature.length!==64)return false;return key.asymmetricKeyType==='ed25519'?verify(null,msg,key,signature):verify('sha256',msg,{key,dsaEncoding:'ieee-p1363'},signature)}
 const keyId=k=>sha(asPublic(k).export({type:'spki',format:'der'}));
 // A trusted group snapshot binds every eligible part and every role/key, not just submitted entries.

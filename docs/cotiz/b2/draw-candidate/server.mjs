@@ -17,7 +17,7 @@ export async function startMobile(draw,{fixtureBeacon=null}={}){
   res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
   try{
    if(req.headers.host!=='127.0.0.1:'+server.address().port)return reply(403,{error:'INVALID_HOST'});
-   if(req.method==='GET'&&Object.hasOwn(staticFiles,req.url)){const [file,type]=staticFiles[req.url];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});return res.end(await readFile(join(directory,file)))}
+   if(req.method==='GET'&&Object.hasOwn(staticFiles,req.url)){const [file,type]=staticFiles[req.url];const data=await readFile(join(directory,file));res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});return res.end(data)}
    if(req.method!=='POST'||req.headers.origin!==origin||!String(req.headers['content-type']).startsWith('application/json'))return reply(403,{error:'INVALID_REQUEST'});
    let body='';for await(const chunk of req){body+=chunk.toString();if(body.length>65536)return reply(413,{error:'INVALID_REQUEST'})}
    const data=JSON.parse(body),token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
