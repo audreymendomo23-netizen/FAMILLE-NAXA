@@ -31,7 +31,9 @@ export function interpret(message,previous={}){
  // Explicit two-bedroom phrase is not a room rental.
  const beds=q.match(/\b(\d{1,2}|une?|deux|trois|quatre|one|two|three|four)\s+(?:chambres?|bedrooms?)\b/);
  if(beds){const words={un:1,une:1,deux:2,trois:3,quatre:4,one:1,two:2,three:3,four:4};next.bedrooms=words[beds[1]]??Number(beds[1]);changed=true}
- for(const [k,re] of Object.entries(types))if(re.test(q)&&!(k==="chambre"&&beds)){next.property_type=k;changed=true;break}
+ const requestedTypes=Object.entries(types).filter(([k,re])=>re.test(q)&&!(k==="chambre"&&beds)).map(([k])=>k);
+ if(requestedTypes.length>1)return {criteria:p,intent:"clarify"};
+ if(requestedTypes.length===1){next.property_type=requestedTypes[0];changed=true}
  const budgetPattern=/(budget(?: de)?|moins de|maximum|max(?:imum)?|under|up to|jusqu'a|loyer(?: de)?|rent|caution(?: de)?|deposit|minimum|min|au moins|at least)\s*[:=]?\s*(\d[\d .,]*)(?:\s*(k|mille|thousand))?/g;
  const matches=[...q.matchAll(budgetPattern)];
  for(const budget of matches){
@@ -53,15 +55,15 @@ export function rankListings(rows,criteria){
  if(!Array.isArray(rows))throw Error("catalog");
  const valid=rows.filter(r=>{
   if(!r||r.availability!=="available"||typeof r.id!=="string"||typeof r.title!=="string")return false;
-  const n=Number(r.rent);if(!Number.isFinite(n)||n<=0||p.max_rent&&n>p.max_rent||p.min_rent&&n<p.min_rent)return false;
+  const n=Number(r.rent);if(r.rent==null||r.rent===""||!Number.isSafeInteger(n)||n<=0||p.max_rent&&n>p.max_rent||p.min_rent&&n<p.min_rent)return false;
   if(p.city&&norm(r.city)!==norm(p.city)||p.neighborhood&&norm(r.neighborhood)!==norm(p.neighborhood)||p.property_type&&norm(r.property_type)!==norm(p.property_type))return false;
-  if(p.max_caution&&(r.caution==null||Number(r.caution)>p.max_caution))return false;
+  if(p.max_caution&&(r.caution==null||r.caution===""||!Number.isSafeInteger(Number(r.caution))||Number(r.caution)<0||Number(r.caution)>p.max_caution))return false;
   const text=norm(r.title+" "+r.description);
   if(p.features?.some(k=>!features[k].test(text)||new RegExp("(?:sans|no|without|pas de)\\s+(?:"+features[k].source.replace(/^\\b|\\b$/g,"")+")").test(text)))return false;
   if(p.bedrooms){const words=["","(?:1|une?|one)","(?:2|deux|two)","(?:3|trois|three)","(?:4|quatre|four)"];if(!new RegExp("\\b"+(words[p.bedrooms]??p.bedrooms)+"\\s+(?:chambres?|bedrooms?)\\b").test(text))return false}
   return true;
  }).sort((a,b)=>Number(a.rent)-Number(b.rent)||a.id.localeCompare(b.id));
- return valid.slice(0,5).map(r=>{const rent=Number(r.rent),c=r.caution==null?null:Number(r.caution),a=r.advance_months==null?null:Number(r.advance_months),total=Number.isSafeInteger(rent)&&Number.isSafeInteger(c)&&c>=0&&Number.isSafeInteger(a)&&a>=1&&Number.isSafeInteger(rent*a+c)?rent*a+c:null;return {id:r.id,title:r.title,city:r.city,neighborhood:r.neighborhood,rent,caution:c,advance_months:a,entry_total:total}});
+ return valid.slice(0,5).map(r=>{const rent=Number(r.rent),amount=v=>v==null||v===""||!Number.isSafeInteger(Number(v))||Number(v)<0?null:Number(v),c=amount(r.caution),a=amount(r.advance_months),total=Number.isSafeInteger(rent)&&Number.isSafeInteger(c)&&c>=0&&Number.isSafeInteger(a)&&a>=1&&Number.isSafeInteger(rent*a+c)?rent*a+c:null;return {id:r.id,title:r.title,city:r.city,neighborhood:r.neighborhood,rent,caution:c,advance_months:a,entry_total:total}});
 }
 export async function marketReply(message,previous,search){
  const parsed=interpret(message,previous);
