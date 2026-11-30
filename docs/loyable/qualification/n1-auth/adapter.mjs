@@ -190,6 +190,9 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      if(a.role_code==="support"){
       const amr=claim(bearer,"amr");if(claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
      }
+     if(["n6_backup_snapshot","n6_backup_compare","n6_owner_insights"].includes(body.operation)){
+      if(a.role_code!=="owner")deny();const result=await rpc("ly_n6_owner_tools",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
+     }
      if(["n6_push_register","n6_push_unregister"].includes(body.operation)){
       if(!await rpc("ly_n6_push_registration",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_token:body.operation==="n6_push_register"?body.input.token:null,p_enable:body.operation==="n6_push_register"}))deny();return reply(200,{ok:true,data:{saved:true}});
      }

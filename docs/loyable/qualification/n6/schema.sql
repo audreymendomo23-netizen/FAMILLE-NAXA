@@ -926,3 +926,52 @@ end $f$;
 revoke all on function public.ly_n6_market_submit(jsonb),public.ly_n6_market_owner(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
 grant execute on function public.ly_n6_market_submit(jsonb),public.ly_n6_market_owner(uuid,uuid,uuid,text,jsonb) to service_role;
 commit;
+
+-- CAP35/CAP36: owner-only read model. No session, camera credentials, bearer token or restoration write.
+begin;
+create function public.ly_n6_owner_tools(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb)
+returns jsonb language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare snap jsonb; digest text; start_on date; end_on date; as_of date:=(now() at time zone 'Africa/Douala')::date; expected numeric; allocated numeric; overdue numeric; charges numeric; units integer; occupied integer; site_filter uuid; horizon integer;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_accounts where id=p_actor and org_id=p_org and role_code='owner') or jsonb_typeof(p) is distinct from 'object' then return null;end if;
+ if p_op in ('n6_backup_snapshot','n6_backup_compare') then
+  -- Explicit business tables only. No auth, support, sessions, tokens, video, or secret tables.
+  snap:=jsonb_build_object(
+   'units',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_unit x where x.org_id=p_org),'[]'::jsonb),
+   'buildings',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_building x where x.org_id=p_org),'[]'::jsonb),
+   'leases',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_lease x where x.org_id=p_org),'[]'::jsonb),
+   'dues',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_due x where x.org_id=p_org),'[]'::jsonb),
+   'payments',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_payment x where x.org_id=p_org),'[]'::jsonb),
+   'charges',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_charge x where x.org_id=p_org),'[]'::jsonb),
+   'deposits',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_deposit x where x.org_id=p_org),'[]'::jsonb),
+   'receipts',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_receipt x where x.org_id=p_org),'[]'::jsonb),
+   'discharges',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_quittance x where x.org_id=p_org),'[]'::jsonb),
+   'advance_allocations',coalesce((select jsonb_agg(to_jsonb(x) order by x.payment_id) from public.ly_property_advance_allocation x join public.ly_property_payment pay on pay.id=x.payment_id and pay.org_id=p_org),'[]'::jsonb),
+   'advances',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_advance x where x.org_id=p_org),'[]'::jsonb));
+  digest:=encode(sha256(convert_to(snap::text,'UTF8')),'hex');
+  if p_op='n6_backup_compare' then
+   if p->>'organization' is distinct from p_org::text or coalesce(p->>'digest','')!~'^[a-f0-9]{64}$' then return null;end if;
+   return jsonb_build_object('same',digest=p->>'digest','restore_allowed',false,'reason',case when digest=p->>'digest' then 'identical_snapshot_no_write' else 'different_server_state_no_write' end);
+  end if;
+  if octet_length(convert_to(snap::text,'UTF8'))>8388608 then return null;end if;
+  return jsonb_build_object('format',1,'organization',p_org,'created_at',now(),'digest',digest,'coverage','core_ledger_only','records',snap);
+ end if;
+ if p_op<>'n6_owner_insights' or coalesce(p->>'month','')!~'^[0-9]{4}-(0[1-9]|1[0-2])$' then return null;end if;
+ start_on:=(p->>'month'||'-01')::date;end_on:=(start_on+interval '1 month')::date;
+ if start_on<date '2000-01-01' or start_on>date '2100-01-01' then return null;end if;
+ site_filter:=nullif(p->>'site_id','')::uuid;
+ if site_filter is not null and not exists(select 1 from public.ly_auth_sites where id=site_filter and org_id=p_org and active) then return null;end if;
+ with due_rows as (
+ select d.id,d.due_on,d.amount,coalesce((select sum(pay.amount) from public.ly_property_payment pay where pay.due_id=d.id and pay.org_id=p_org),0) paid
+ from public.ly_property_due d join public.ly_property_lease l on l.id=d.lease_id and l.org_id=d.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id
+ where d.org_id=p_org and d.due_on>=start_on and d.due_on<end_on and (site_filter is null or u.site_id=site_filter)
+ ) select coalesce(sum(amount),0),coalesce(sum(paid),0),coalesce(sum(greatest(amount-paid,0)) filter(where due_on<as_of),0) into expected,allocated,overdue from due_rows;
+ select coalesce(sum(c.amount),0) into charges from public.ly_property_charge c join public.ly_property_unit u on u.id=c.unit_id and u.org_id=c.org_id where c.org_id=p_org and c.kind='expense' and c.occurred_on>=start_on and c.occurred_on<end_on and (site_filter is null or u.site_id=site_filter);
+ select count(*),count(*) filter(where exists(select 1 from public.ly_property_lease l where l.unit_id=u.id and l.org_id=u.org_id and l.starts_on<=as_of and l.ends_on>=as_of and not exists(select 1 from public.ly_property_lease_close cl where cl.lease_id=l.id) and not exists(select 1 from public.ly_property_lease_renewal rn join public.ly_property_lease nx on nx.id=rn.next_id where rn.previous_id=l.id and nx.starts_on<=as_of))) into units,occupied from public.ly_property_unit u where u.org_id=p_org and (site_filter is null or u.site_id=site_filter);
+ select count(*) into horizon from public.ly_property_lease l join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where l.org_id=p_org and l.ends_on between as_of and as_of+30 and not exists(select 1 from public.ly_property_lease_close cl where cl.lease_id=l.id) and not exists(select 1 from public.ly_property_lease_renewal rn where rn.previous_id=l.id) and (site_filter is null or u.site_id=site_filter);
+ return jsonb_build_object('month',p->>'month','as_of',as_of,'expected',expected,'allocated',allocated,'overdue',overdue,'expenses',charges,'indicative_margin',allocated-charges,'units',units,'occupied',occupied,'vacant',units-occupied,'expiring_30d',horizon,'no_dues',expected=0,'method','due_cohort_not_cashflow','advice',jsonb_build_object('review_arrears',overdue>0,'review_vacancy',units>occupied,'review_expiring_leases',horizon>0,'review_expenses',charges>allocated and charges>0));
+exception when data_exception then return null;
+end $f$;
+revoke all on function public.ly_n6_owner_tools(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.ly_n6_owner_tools(uuid,uuid,uuid,text,jsonb) to service_role;
+commit;

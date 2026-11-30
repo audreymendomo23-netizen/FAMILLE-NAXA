@@ -21,7 +21,22 @@ begin
   insert into public.ly_auth_operators(account_id) values(agent);
   insert into public.ly_auth_sites(id,org_id,name) values(site,o,'Technical site');
   if public.ly_n6_account(a,o,d) is distinct from true or public.ly_n6_account(a,o,bd) is distinct from false then raise exception 'device boundary';end if;
-  if domain='marketplace' then
+  if domain='owner-tools' then
+   insert into public.ly_bill_subscription(org_id,room_count,paid_rooms,valid_until) values(o,1,1,now()+interval '1 day'),(other_org,1,1,now()+interval '1 day');
+   insert into public.ly_property_unit(id,org_id,site_id,label) values(unit_id,o,site,'Owner fixture');
+   insert into public.ly_property_charge(id,org_id,unit_id,kind,description,occurred_on,amount,reference,actor) values(eid,o,unit_id,'expense','Test expense',date '2026-11-15',2500,'test-expense',a);
+   r:=public.ly_n6_owner_tools(a,o,d,'n6_owner_insights','{"month":"2026-11"}');
+   if r->>'expenses' is distinct from '2500' or r->>'units' is distinct from '1' or r->>'expected' is distinct from '0' or r->>'indicative_margin' is distinct from '-2500' or r->>'no_dues' is distinct from 'true' then raise exception 'insight aggregation %',r;end if;
+   if public.ly_n6_owner_tools(a,o,bd,'n6_owner_insights','{"month":"2026-11"}') is not null or public.ly_n6_owner_tools(agent,support_org,ad,'n6_backup_snapshot','{}') is not null or public.ly_n6_owner_tools(b,other_org,bd,'n6_owner_insights',jsonb_build_object('month','2026-11','site_id',site)) is not null then raise exception 'owner tool ACL';end if;
+   r:=public.ly_n6_owner_tools(a,o,d,'n6_backup_snapshot','{}');
+   if r->>'organization' is distinct from o::text or jsonb_array_length(r->'records'->'units')<>1 or r->'records' ?| array['auth','sessions','camera','tokens'] then raise exception 'backup projection';end if;
+   p:=jsonb_build_object('organization',o,'digest',r->>'digest');
+   if public.ly_n6_owner_tools(a,o,d,'n6_backup_compare',p)->>'same' is distinct from 'true' or public.ly_n6_owner_tools(b,other_org,bd,'n6_backup_compare',p) is not null then raise exception 'backup identity';end if;
+   insert into public.ly_property_unit(id,org_id,site_id,label) values(gen_random_uuid(),o,site,'Newer fixture');
+   r:=public.ly_n6_owner_tools(a,o,d,'n6_backup_compare',p);
+   if r->>'same' is distinct from 'false' or r->>'restore_allowed' is distinct from 'false' then raise exception 'backup overwrite guard';end if;
+   raise notice 'LOYABLE_CAP35_36_OWNER_TOOLS_PASS';
+  elsif domain='marketplace' then
    insert into public.ly_bill_subscription(org_id,room_count,paid_rooms,valid_until) values(o,1,1,now()+interval '1 day'),(other_org,1,1,now()+interval '1 day');
    insert into public.ly_property_unit(id,org_id,site_id,label) values(unit_id,o,site,'Vacant test');
    insert into public.ly_n5_listing(id,org_id,unit_id,actor,title,description,city,neighborhood,property_type,rent,partner,state) values(listing_id,o,unit_id,a,'Studio test','Description fixture only','Douala','Akwa','studio',65000,true,'draft');
