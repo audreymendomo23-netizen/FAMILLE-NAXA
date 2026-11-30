@@ -5,7 +5,7 @@ import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {resolve,extname,sep} from "node:path";
 import {chromium} from "playwright";
 import {handleBrowserSession} from "../../../../apps/web/loyable/src/session-bridge.mjs";
-export async function launchRealBrowserJourney({handler,anonKey,identifier,password,ownerIdentifier,ownerPassword,activateTenantFixture,propertyFixture,arcFixture}){
+export async function launchRealBrowserJourney({handler,anonKey,identifier,password,ownerIdentifier,ownerPassword,activateTenantFixture,propertyFixture,arcFixture,n5Fixture}){
  const root=resolve("apps/web/loyable/dist");
  const mime={".js":"text/javascript",".css":"text/css",".html":"text/html; charset=utf-8",".jpg":"image/jpeg",".webmanifest":"application/manifest+json",".png":"image/png"};
  const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),cert:await readFile(process.env.LOYABLE_TEST_TLS_CERT)},async(req,res)=>{
@@ -26,6 +26,18 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
  try{
   browser=await chromium.launch({headless:true});
 
+  if(n5Fixture){
+   const ctx=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block"});try{
+    const pg=await ctx.newPage();await pg.goto("https://127.0.0.1:4443/");
+    await pg.getByLabel("Identifiant LOYABLE").fill(n5Fixture.login);await pg.getByLabel("Mot de passe",{exact:true}).fill(n5Fixture.password);await pg.getByRole("button",{name:"Se connecter",exact:true}).click();
+    const panel=pg.getByRole("region",{name:"Mes dossiers locatifs",exact:true});await panel.waitFor();
+    await panel.getByRole("button",{name:"Actualiser mes dossiers"}).click();await panel.getByLabel("Dossier concerné").selectOption(n5Fixture.lease);
+    await panel.getByRole("button",{name:"Voir les signalements"}).click();await panel.getByText("Fixture API",{exact:true}).waitFor();
+    await panel.getByLabel("Titre du signalement").fill("Panne fixture navigateur");await panel.getByLabel("Détails du signalement").fill("Diagnostic synthétique navigateur");
+    await panel.getByRole("button",{name:"Envoyer le signalement"}).click();await panel.getByText("Panne fixture navigateur",{exact:true}).waitFor();
+   }finally{await ctx.close()}
+   console.log("LOYABLE_N5_TENANT_CHROMIUM_PASS");
+  }
   if(arcFixture){
    for(const [role,expected] of [["manager","Espace responsable"],["associate","Espace associé — lecture seule"]]){
     const ctx=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block"});try{

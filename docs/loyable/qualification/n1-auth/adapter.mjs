@@ -101,6 +101,12 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
    if(action==="property_workspace"){
     const {a,d}=await verified(bearer,installation);
     if(body.organization_id!==undefined||body.member_id!==undefined||typeof body.operation!=="string"||!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
+    if(["n5_dossiers","n5_maintenance_list","n5_maintenance_create"].includes(body.operation)){
+     if(a.role_code!=="tenant")deny();
+     const result=await rpc("ly_n5_tenant_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation.slice(3),p_input:body.input});
+     if(!result||result.ok!==true)deny();
+     return reply(200,{ok:true,data:body.operation==="n5_maintenance_create"?{id:result.id,state:result.state}:{rows:result.data}});
+    }
     if(body.operation==="architecture_entitlement_set"){
      const amr=claim(bearer,"amr"),input=body.input;
      if(a.role_code!=="support"||claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30)||!idFormat.test(input.identifier??"")||typeof input.enabled!=="boolean"||typeof input.note!=="string")deny();

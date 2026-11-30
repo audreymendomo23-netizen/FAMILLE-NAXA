@@ -145,3 +145,6 @@ B1–B4 : correction du sélecteur de catalogue ACL après preuve du run 4629734
 
 
 B5/N5 première tranche CAP-23/27 : socle SQL de dossiers locataires par relation et signalement maintenance y compris suspension bailleur. Nouveau job PostgreSQL indépendant et replay commun des dix workflows existants. Aucun statut de réussite avant preuve.
+
+
+B5 CAP-23/27 : raccordement du socle locataire N5 à la passerelle authentifiée et aux écrans Web/Compose ; fixture réelle GoTrue, refus appareil/identifiant étranger, rejeu et parcours Chromium. Replay global, preuves terminales à contrôler.

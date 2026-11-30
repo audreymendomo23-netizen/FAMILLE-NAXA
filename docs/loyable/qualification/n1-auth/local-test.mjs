@@ -199,8 +199,34 @@ const n4membership=crypto.randomUUID();await call("/rest/v1/ly_auth_tenant_membe
 
 
  await (await import("./interaction-matrix.mjs")).qualifyInteractions({req,owner:{token:arcOwner.access_token,device:arcDevice},manager:{token:arcManager.session.access_token,device:arcManager.installation},associate:{token:arcAssociate.session.access_token,device:arcAssociate.installation,id:arcAssociate.id},site:arcSite,unit:arcUnit,month:arcMonth});
+
+// Separate real tenant and landlord; no existing browser fixture state is altered.
+const n5Actor=crypto.randomUUID(),n5Org=crypto.randomUUID(),n5Owner=crypto.randomUUID(),n5Land=crypto.randomUUID(),n5Site=crypto.randomUUID(),n5Unit=crypto.randomUUID(),n5Member=crypto.randomUUID(),n5Lease=crypto.randomUUID(),n5Dev=crypto.randomUUID(),n5Pw="N5-fixture!"+crypto.randomUUID();
+await call("/rest/v1/ly_auth_orgs",[{id:n5Org,name:"N5 personal"},{id:n5Land,name:"N5 landlord"}]);
+for(const [id,orgId,role,login] of [[n5Actor,n5Org,"tenant","LY-N5TENANT"],[n5Owner,n5Land,"owner","LY-N5OWNER"]]){
+ const email="ly-"+id+"@example.invalid",u=await call("/auth/v1/admin/users",{email,password:n5Pw,email_confirm:true});
+ await call("/rest/v1/ly_auth_accounts",{id,auth_user_id:u.id,login_id:login,auth_alias:email,org_id:orgId,display_name:login,role_code:role,password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]});
+}
+await call("/rest/v1/ly_auth_personal_tenants",{account_id:n5Actor,personal_org_id:n5Org});
+await call("/rest/v1/ly_auth_sites",{id:n5Site,org_id:n5Land,name:"N5 site"});
+await call("/rest/v1/ly_auth_tenant_memberships",{id:n5Member,tenant_id:n5Actor,landlord_org_id:n5Land,site_id:n5Site,created_by:n5Owner,state:"active"});
+await call("/rest/v1/ly_property_unit",{id:n5Unit,org_id:n5Land,site_id:n5Site,label:"Studio N5"});
+await call("/rest/v1/ly_property_lease",{id:n5Lease,org_id:n5Land,unit_id:n5Unit,membership_id:n5Member,starts_on:new Date(Date.now()-3*86400000).toISOString().slice(0,10),ends_on:new Date(Date.now()+30*86400000).toISOString().slice(0,10),monthly_rent:10000});
+await call("/rest/v1/ly_bill_subscription",{org_id:n5Land,room_count:1,paid_rooms:1,valid_until:new Date(Date.now()+3600000).toISOString()});
+const n5Login=await req("login",{identifier:"LY-N5TENANT",password:n5Pw},"",n5Dev);assert.equal(n5Login.status,200);const n5S=await n5Login.json();
+const n5Req=(operation,input={},token=n5S.access_token,dev=n5Dev)=>req("property_workspace",{operation,input},token,dev);
+const n5Rows=await n5Req("n5_dossiers");assert.equal(n5Rows.status,200);assert.deepEqual((await n5Rows.json()).data.rows.map(x=>x.lease_id),[n5Lease]);
+const n5Event={event_id:crypto.randomUUID(),lease_id:n5Lease,title:"Fixture API",description:"Diagnostic synthétique du logement"};
+const n5Create=await n5Req("n5_maintenance_create",n5Event);assert.equal(n5Create.status,200);const n5Saved=await n5Create.json();assert.equal(n5Saved.data.state,"received");assert.deepEqual(await (await n5Req("n5_maintenance_create",n5Event)).json(),n5Saved);
+assert.notEqual((await n5Req("n5_maintenance_create",{...n5Event,title:"Collision"})).status,200);
+assert.notEqual((await n5Req("n5_maintenance_list",{lease_id:crypto.randomUUID()})).status,200);
+assert.notEqual((await n5Req("n5_dossiers",{},n5S.access_token,crypto.randomUUID())).status,200);
+assert.notEqual((await n5Req("n5_dossiers",{},"")).status,200);
+assert.equal((await (await n5Req("n5_maintenance_list",{lease_id:n5Lease})).json()).data.rows.length,1);
+console.log("LOYABLE_N5_AUTHENTICATED_HTTP_PASS");
+
  const {launchRealBrowserJourney}=await import("./real-browser.mjs");
- await launchRealBrowserJourney({handler:h,anonKey:anon,arcFixture:{manager:arcManager,associate:arcAssociate},identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",propertyFixture:{login:n4login,password:n4pass,site:n4site,emptySite:n4empty,membership:n4membership,tenantLogin:tenant.login_id,tenantPassword},activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString(),paid_rooms:3},key,"PATCH")}});
+ await launchRealBrowserJourney({handler:h,anonKey:anon,n5Fixture:{login:"LY-N5TENANT",password:n5Pw,lease:n5Lease},arcFixture:{manager:arcManager,associate:arcAssociate},identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",propertyFixture:{login:n4login,password:n4pass,site:n4site,emptySite:n4empty,membership:n4membership,tenantLogin:tenant.login_id,tenantPassword},activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString(),paid_rooms:3},key,"PATCH")}});
 }
 
 // N2 authenticated matching of synthetic carrier messages, on a disposable stack.
