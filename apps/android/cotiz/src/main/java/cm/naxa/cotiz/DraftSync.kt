@@ -29,16 +29,17 @@ internal class DraftSync(context:Context, databaseName:String="cotiz-b1-scoped-o
  }
  suspend fun pending(member:String,device:String)=db.events().pending(member,device)
  suspend fun discard(member:String,device:String,id:String)=guard.withLock{check(db.events().discard(member,device,id)==1);vault.clear(member,device,id)}
- suspend fun replay(member:String,device:String,api:CotizApi,token:String):Int=replayWith(member,device){action,payload,id->api.call(action,payload,token,id) as JSONObject}
- internal suspend fun replayWith(member:String,device:String,send:(String,JSONObject,String)->JSONObject):Int=guard.withLock{
+ suspend fun replay(member:String,device:String,api:CotizApi,token:String,stillActive:()->Boolean={true}):Int=replayWith(member,device,stillActive){action,payload,id->api.call(action,payload,token,id) as JSONObject}
+ internal suspend fun replayWith(member:String,device:String,stillActive:()->Boolean={true},send:(String,JSONObject,String)->JSONObject):Int=guard.withLock{
   var done=0
   for(row in pending(member,device)){
-   if(row.state!="pending")break
+   if(!stillActive()||row.state!="pending")break
    val record=vault.load(member,device,row.eventId)?.let{runCatching{JSONObject(it)}.getOrNull()}
    val payload=record?.optJSONObject("payload")
    if(record==null||payload==null||record.optInt("format")!=3||record.optString("member")!=member||record.optString("device")!=device||record.optString("id")!=row.eventId||record.optString("action")!=row.action||(if(record.isNull("group"))null else record.optString("group"))!=row.groupId||!allowed(member,device,row.groupId,row.action,payload)){db.events().resolve(member,device,row.eventId,"conflict");break}
-   val receipt=try{send(row.action,payload,row.eventId)}catch(e:CotizConflict){db.events().resolve(member,device,row.eventId,"conflict");break}catch(e:Exception){break}
-   if(receipt.optString("state")!="acknowledged")break
+   if(!stillActive())break
+   val receipt=try{send(row.action,payload,row.eventId)}catch(e:CotizConflict){if(stillActive())db.events().resolve(member,device,row.eventId,"conflict");break}catch(e:Exception){break}
+   if(!stillActive()||receipt.optString("state")!="acknowledged")break
    check(db.events().resolve(member,device,row.eventId,"acknowledged")==1);vault.clear(member,device,row.eventId);done++
   };done
  }
