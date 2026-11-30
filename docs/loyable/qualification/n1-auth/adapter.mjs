@@ -190,6 +190,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     if(!p||typeof p!=="object"||Array.isArray(p)||Object.keys(p).some(k=>!["message","criteria","ai_consent"].includes(k))||typeof p.message!=="string"||!p.message.trim()||p.message.length>500||!await verifyMarket(marketAiSecret,body.market_proof,p))deny();
     const criteria=cleanCriteria(p.criteria??{});
     const left=await rpc("ly_n6_market_ai_take",{p_key:body.market_proof.key,p_nonce:body.market_proof.nonce});
+    if(left===-2)return reply(200,{ok:true,data:{intent:"throttle",criteria,rows:[],partial:false,retry_after:2}});
     if(!Number.isInteger(left)||left<0||left>19)return reply(429,{message:"Quota atteint."});
     let result=await marketReply(p.message,criteria,filters=>rpc("ly_n5_market_search",{p:filters}));
     if(result.intent==="clarify"&&p.ai_consent===true){const suggestion=await suggestCriteria(p.message,criteria,{enabled:geminiEnabled,apiKey:geminiApiKey,model:geminiModel,fetcher,reserve:async()=>await rpc("ly_n6_market_ai_provider_reserve",{p_key:body.market_proof.key,p_nonce:body.market_proof.nonce})===true});if(suggestion)result={criteria:suggestion,intent:"confirm",rows:[],partial:false};}
