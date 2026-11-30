@@ -763,3 +763,27 @@
  }finally{await member.x.close()}
  console.log('COTIZ_DRAW_BROWSER_MEETING_AND_PDF_PASS');
  });
+
+ await check('B2_48_REGISTER_DATE_SCOPE_AND_COMMERCIAL_SEPARATION',async()=>{
+ const g=await collectiveFixture('fixed','Fixture registry'),c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===c.cycle_id);
+ const d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:100,method:'cash',reference:'FIXTURE-REGISTRY-48'},b2member);
+ const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Douala',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const day={...g,from_date:date,through_date:date};
+ for(const token of [b2member,b2controller,uiToken]){const register=await ok('b2_receipt_register',day,token);assert.equal(register.purpose,'tontine_contribution');assert.equal(register.custody,false);assert(register.rows.some(x=>x.id===d.id));assert(!JSON.stringify(register).includes('FIXTURE-REGISTRY-48'))}
+ assert.notEqual((await gateway('b2_receipt_register',day,v.access_token)).status,200);
+ assert.notEqual((await gateway('b2_receipt_register',{...g,from_date:'2027-01-02',through_date:'2027-01-01'},b2member)).status,200);
+ assert.notEqual((await gateway('b2_receipt_register',{...g,from_date:'2024-01-01',through_date:'2027-01-01'},b2member)).status,200);
+ const empty=await ok('b2_receipt_register',{...g,from_date:'2000-01-01',through_date:'2000-01-01'},b2member);assert.equal(empty.rows.length,0);
+ const receipt=await ok('b2_receipt',{...g,id:d.id},b2member);assert.equal(receipt.purpose,'tontine_contribution');assert.equal(receipt.custody,false);assert.equal(receipt.payment_timing,'anticipated');
+ });
+ await check('B2_49_CONDITIONAL_INTERIM_CLOSURE_AND_INDEPENDENT_REVIEW',async()=>{
+ const g=await collectiveFixture('fixed','Fixture provisional closure','COTIZ:B2:conditional_close=yes'),c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ assert.notEqual((await gateway('b2_conditional_close_request',{...c,reason:'Fixture unauthorized member'},b2member)).status,200);
+ const d=await ok('b2_conditional_close_request',{...c,reason:'Fixture interim meeting report'},uiToken);
+ assert.notEqual((await gateway('b2_conditional_close_review',{...c,id:d.id,state:'approved',reason:'Self review forbidden'},uiToken)).status,200);
+ const s=await ok('b2_snapshot',g,b2controller);assert.equal(s.cycles.find(x=>x.id===c.cycle_id).state,'open');assert(s.conditional_reports.some(x=>x.id===d.id&&x.report.provisional===true&&x.report.custody===false&&x.report.unpaid_obligations.length>0));
+ assert.notEqual((await gateway('b2_cycle_close',c,b2controller)).status,200);
+ await ok('b2_conditional_close_review',{...c,id:d.id,state:'approved',reason:'Fixture independent interim review'},b2controller);
+ const z=await ok('b2_snapshot',g,b2controller);assert.equal(z.cycles.find(x=>x.id===c.cycle_id).state,'open');
+ });

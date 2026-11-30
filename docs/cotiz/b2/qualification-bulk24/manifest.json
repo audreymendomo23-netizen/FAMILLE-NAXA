@@ -1,0 +1,198 @@
+{
+  "scope": "24 yellow criteria, isolated qualification only",
+  "criteria": {
+    "B2-10.05": {
+      "scenarios": [
+        "B2_17_SPECIAL_OBLIGATIONS_FROZEN_WITHOUT_EXTRA_TURNS",
+        "B2_42_RESTITUTION_LEDGER_NET_OBLIGATION_AND_REPLAY",
+        "B2_48_REGISTER_DATE_SCOPE_AND_COMMERCIAL_SEPARATION"
+      ],
+      "residual": "All accounting allocations and restitution variants"
+    },
+    "B2-10.08": {
+      "scenarios": [
+        "B2_11_GROUPED_ALLOCATION_ATOMICITY_AND_SHARED_REFERENCE",
+        "B2_21_BROWSER_GROUPED_ALLOCATION_AND_PRIVATE_REMINDER"
+      ],
+      "residual": "Encrypted grouped offline sync/reject/replay on both platforms"
+    },
+    "B2-11.03": {
+      "scenarios": [
+        "B2_24_DISPUTE_REOPEN_REQUIRES_FRESH_PROOF_AND_INDEPENDENT_REVIEW",
+        "B2_33_DECLARATION_EXPIRY_OPT_IN_AND_BATCH_RECONCILIATION",
+        "B2_39_ARREARS_REOPEN_AND_SMS_EXPIRY_GUARD"
+      ],
+      "residual": "Native expiry and all approved rule variants"
+    },
+    "B2-11.05": {
+      "scenarios": [
+        "B2_09_PRIVATE_EVIDENCE_DEFAULT_LOCK_AND_STORAGE_ACL",
+        "B2_23_BROWSER_REAL_PRIVATE_PDF_DOWNLOADS"
+      ],
+      "residual": "Approved scanner integration and real private file/cleanup; default-denial only until approved"
+    },
+    "B2-12.04": {
+      "scenarios": [
+        "B2_06_DISCREPANCY_PLAN_AND_RESOLUTION",
+        "B2_11_GROUPED_ALLOCATION_ATOMICITY_AND_SHARED_REFERENCE",
+        "B2_27_DISCREPANCY_SEVERITY_ASSIGNEE_LATEST_PLAN_AND_CLOSURE",
+        "B2_33_DECLARATION_EXPIRY_OPT_IN_AND_BATCH_RECONCILIATION",
+        "B2_41_STATEMENT_CSV_PREVIEW_IMPORT_AND_PERMISSIONS"
+      ],
+      "residual": "Real XLSX and exhaustive statement formats/lots"
+    },
+    "B2-12.05": {
+      "scenarios": [
+        "B2_37_NAXA_DUAL_SMS_DOCUMENTARY_RECONCILIATION",
+        "B2_38_PERSISTENT_PRIVATE_RECEIVER_NOTICE_AND_REVISION",
+        "B2_39_ARREARS_REOPEN_AND_SMS_EXPIRY_GUARD",
+        "B2_42_RESTITUTION_LEDGER_NET_OBLIGATION_AND_REPLAY",
+        "B2_45_SMS_DEVICE_CAPTURE_DEFAULT_DENIAL"
+      ],
+      "residual": "Physical SMS permission/consent and native combinations; no payment API"
+    },
+    "B2-13.03": {
+      "scenarios": [
+        "B2_23_BROWSER_REAL_PRIVATE_PDF_DOWNLOADS",
+        "B2_48_REGISTER_DATE_SCOPE_AND_COMMERCIAL_SEPARATION"
+      ],
+      "residual": "All native dates/download interactions"
+    },
+    "B2-14.03": {
+      "scenarios": [
+        "B2_28_RECURRING_CALENDAR_ANCHOR_AND_NEW_DRAFT",
+        "B2_32_CALENDAR_EXCEPTION_FREEZE_AND_ANCHOR_NO_DRIFT",
+        "B2_44_CM_HOLIDAY_AUTOMATION_AND_LUNAR_LOCK"
+      ],
+      "residual": "External official calendar updates and variant dates"
+    },
+    "B2-15.04": {
+      "scenarios": [
+        "B2_16_BENEFICIARY_ACK_SEPARATE_AND_IDEMPOTENT",
+        "B2_25_TURN_DEFERRAL_CONSENT_REVIEW_AND_REMITTANCE_LOCK",
+        "B2_36_SUBSTITUTE_CONSENT_AND_INDEPENDENT_ACK"
+      ],
+      "residual": "Real private file and all nonconsensual rule variants"
+    },
+    "B2-15.05": {
+      "scenarios": [
+        "B2_34_COLLECTIVE_VOTE_FROZEN_PLAN_AND_QUORUM",
+        "B2_35_CONDITIONAL_PUBLISHED_RULE",
+        "B2_40_WEIGHTED_BALLOT_CONCURRENCY_AND_SCOPE"
+      ],
+      "residual": "Native/individual quorum and weighted variants"
+    },
+    "B2-16.01": {
+      "scenarios": [
+        "B2_46_DRAW_MEETING_PHYSICAL_ASSISTED_PUBLICATION_AND_CONTEST",
+        "B2_47_DRAW_BROWSER_OFFICIAL_MINUTES_AND_MEMBER_RIGHTS"
+      ],
+      "residual": "Dedicated UI, eligible roster and governance variations"
+    },
+    "B2-16.02": {
+      "scenarios": [
+        "B2_46_DRAW_MEETING_PHYSICAL_ASSISTED_PUBLICATION_AND_CONTEST",
+        "B2_47_DRAW_BROWSER_OFFICIAL_MINUTES_AND_MEMBER_RIGHTS"
+      ],
+      "residual": "Dedicated Web and native multi-actor/PV results"
+    },
+    "B2-20.03": {
+      "scenarios": [
+        "B2_14_CASHBOX_DOUBLE_REVIEW_COUNT_AND_PERIOD_LOCK",
+        "B2_15_CASH_SOURCE_UNIQUENESS_RETRY_AND_REVERSAL",
+        "B2_17_SPECIAL_OBLIGATIONS_FROZEN_WITHOUT_EXTRA_TURNS",
+        "B2_42_RESTITUTION_LEDGER_NET_OBLIGATION_AND_REPLAY"
+      ],
+      "residual": "Full account allocation and expense/penalty/advance/refund combinations"
+    },
+    "B2-21.04": {
+      "scenarios": [
+        "B2_14_CASHBOX_DOUBLE_REVIEW_COUNT_AND_PERIOD_LOCK",
+        "B2_19_DELEGATED_CASH_RESPONSIBILITY_AND_INDEPENDENT_REVIEW",
+        "B2_20_WEEK_MONTH_HISTORICAL_CLOSURE_AND_ARCHIVE"
+      ],
+      "residual": "Responsibility handover and all permissions"
+    },
+    "B2-21.05": {
+      "scenarios": [
+        "B2_10_COMPLETE_CYCLE_DUAL_CLOSURE_AND_ARCHIVE",
+        "B2_14_CASHBOX_DOUBLE_REVIEW_COUNT_AND_PERIOD_LOCK",
+        "B2_20_WEEK_MONTH_HISTORICAL_CLOSURE_AND_ARCHIVE",
+        "B2_49_CONDITIONAL_INTERIM_CLOSURE_AND_INDEPENDENT_REVIEW"
+      ],
+      "residual": "All conditional and period variants"
+    },
+    "B2-21.06": {
+      "scenarios": [
+        "B2_10_COMPLETE_CYCLE_DUAL_CLOSURE_AND_ARCHIVE",
+        "B2_13_SOLIDARITY_DUAL_DECISION_ACKNOWLEDGEMENT_AND_GOAL_PROGRESS",
+        "B2_20_WEEK_MONTH_HISTORICAL_CLOSURE_AND_ARCHIVE",
+        "B2_23_BROWSER_REAL_PRIVATE_PDF_DOWNLOADS",
+        "B2_31_SOLIDARITY_PRIVATE_CATEGORY_AND_APPEAL_CONSENSUS",
+        "B2_34_COLLECTIVE_VOTE_FROZEN_PLAN_AND_QUORUM",
+        "B2_35_CONDITIONAL_PUBLISHED_RULE",
+        "B2_49_CONDITIONAL_INTERIM_CLOSURE_AND_INDEPENDENT_REVIEW"
+      ],
+      "residual": "All PDF reports and native renderings"
+    },
+    "B2-22.03": {
+      "scenarios": [
+        "B2_13_SOLIDARITY_DUAL_DECISION_ACKNOWLEDGEMENT_AND_GOAL_PROGRESS",
+        "B2_30_GOAL_PARTNER_CONSENT_ALLOCATION_AND_DOCUMENTARY_CLOSURE",
+        "B2_43_GOAL_WITHDRAWAL_REASSIGNMENT_AND_ACCESS"
+      ],
+      "residual": "All participant withdrawal variants, beneficiary and PDF"
+    },
+    "B2-23.04": {
+      "scenarios": [
+        "B2_07_DOCUMENTARY_SCHEDULE_AND_GUARANTOR_CONSENT",
+        "B2_26_DOCUMENTARY_LOAN_TERMS_AND_OVERDUE_INSTALMENTS"
+      ],
+      "residual": "Committee contract/appeal/guarantor variants; no real credit"
+    },
+    "B2-24.01": {
+      "scenarios": [
+        "B2_13_SOLIDARITY_DUAL_DECISION_ACKNOWLEDGEMENT_AND_GOAL_PROGRESS",
+        "B2_31_SOLIDARITY_PRIVATE_CATEGORY_AND_APPEAL_CONSENSUS"
+      ],
+      "residual": "All committee examiner permissions and revocation"
+    },
+    "B2-24.03": {
+      "scenarios": [
+        "B2_31_SOLIDARITY_PRIVATE_CATEGORY_AND_APPEAL_CONSENSUS"
+      ],
+      "residual": "Same/new committee appeal variants"
+    },
+    "B2-24.04": {
+      "scenarios": [
+        "B2_13_SOLIDARITY_DUAL_DECISION_ACKNOWLEDGEMENT_AND_GOAL_PROGRESS",
+        "B2_31_SOLIDARITY_PRIVATE_CATEGORY_AND_APPEAL_CONSENSUS"
+      ],
+      "residual": "Mandatory committee/quorum and private evidence"
+    },
+    "B2-X.05": {
+      "scenarios": [
+        "B2_05_BROWSER_FINANCE_AND_DIRECT_ACCESS_DENIAL",
+        "B2_21_BROWSER_GROUPED_ALLOCATION_AND_PRIVATE_REMINDER",
+        "B2_23_BROWSER_REAL_PRIVATE_PDF_DOWNLOADS",
+        "B2_47_DRAW_BROWSER_OFFICIAL_MINUTES_AND_MEMBER_RIGHTS"
+      ],
+      "residual": "All UI accessibility, FR/EN, offline and native parity"
+    },
+    "B2-X.07": {
+      "scenarios": [
+        "B2_05_BROWSER_FINANCE_AND_DIRECT_ACCESS_DENIAL",
+        "B2_09_PRIVATE_EVIDENCE_DEFAULT_LOCK_AND_STORAGE_ACL",
+        "B2_46_DRAW_MEETING_PHYSICAL_ASSISTED_PUBLICATION_AND_CONTEST",
+        "B2_47_DRAW_BROWSER_OFFICIAL_MINUTES_AND_MEMBER_RIGHTS"
+      ],
+      "residual": "Hosted target not authorized; active parity and isolated permissions only"
+    },
+    "B2-X.08": {
+      "scenarios": [
+        "B2_48_REGISTER_DATE_SCOPE_AND_COMMERCIAL_SEPARATION"
+      ],
+      "residual": "Cross-subscription B6 not in scope; documentary separation only"
+    }
+  }
+}

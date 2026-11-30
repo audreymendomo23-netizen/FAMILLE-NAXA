@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/cotiz/b2/qualification-bulk24/**'
       - 'docs/cotiz/b2/candidat-2026-11-29/finance.sql'
       - 'docs/cotiz/b2/qualification-auth-storage/**'
       - '.github/workflows/cotiz-b2-auth-storage-restore.yml'

@@ -137,5 +137,9 @@ b2ids=re.findall(r"await check\('([^']+)'",extra)
 assert len(ids)==20 and len(set(ids+b2ids))==len(ids+b2ids)
 assert b2ids and all(x.startswith('B2_') for x in b2ids)
 expected=json.dumps(ids+b2ids)
+if os.environ.get('COTIZ_BULK24')=='1':
+    old="result.push({id,status:'FAIL',error:String(e)});throw e"
+    assert s.count(old)==1
+    s=s.replace(old,"result.push({id,status:'FAIL',error:String(e)});if(!id.startsWith('B2_'))throw e")
 guard='(result.length!=='+str(len(ids+b2ids))+'||new Set(result.map(x=>x.id)).size!==result.length||!'+expected+'.every(id=>result.some(x=>x.id===id)))'
 p.write_text(s.replace(tail,'\n'+extra+tail).replace('result.length!==20',guard))

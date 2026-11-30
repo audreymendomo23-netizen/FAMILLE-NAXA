@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/cotiz/b2/qualification-bulk24/**'
       - 'docs/cotiz/b2/candidat-2026-11-29/**'
       - 'docs/cotiz/b1/candidat-2026-11-29/apps/web/cotiz/package.json'
       - '.github/workflows/cotiz-b2-isolated-qualification.yml'
@@ -63,7 +64,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash docs/cotiz/b2/candidat-2026-11-29/qualification/prepare.sh "$RUNNER_TEMP/cotiz-lab"
+          COTIZ_BULK24=1 bash docs/cotiz/b2/candidat-2026-11-29/qualification/prepare.sh "$RUNNER_TEMP/cotiz-lab"
           cd "$RUNNER_TEMP/cotiz-lab"
           npm install --prefix apps/web/cotiz --ignore-scripts --no-audit --no-fund
           npm install --no-save --ignore-scripts --no-audit --no-fund pg@8.13.3 playwright@1.51.1 pngjs@7.0.0 jsqr@1.4.0
@@ -119,6 +120,15 @@ jobs:
           openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj '/CN=localhost' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' -keyout "$RUNNER_TEMP/cotiz-ci.key" -out "$RUNNER_TEMP/cotiz-ci.crt" >/dev/null 2>&1
           export COTIZ_TLS_KEY="$RUNNER_TEMP/cotiz-ci.key" COTIZ_TLS_CERT="$RUNNER_TEMP/cotiz-ci.crt"
           node qualification/local-live.cjs
+      - name: Bilan individuel des 24 critères jaunes, y compris non atteints
+        if: always()
+        run: node docs/cotiz/b2/qualification-bulk24/report.cjs "$RUNNER_TEMP/cotiz-lab/qualification/local-live-results.json" "$RUNNER_TEMP/cotiz-bulk24-results.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cotiz-bulk24-criteria-proof
+          path: ${{ runner.temp }}/cotiz-bulk24-results.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
