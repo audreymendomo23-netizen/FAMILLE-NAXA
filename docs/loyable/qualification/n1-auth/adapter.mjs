@@ -14,8 +14,22 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
  if(!url||!anonKey||!serviceKey)throw Error("CONFIG");
  const base=url.replace(/\/$/,"");
  async function call(path,{key=serviceKey,bearer=key,method="GET",body,headers={}}={}){
-  const r=await fetcher(base+path,{method,headers:{apikey:key,Authorization:"Bearer "+bearer,"Content-Type":"application/json",...headers},...(body===undefined?{}:{body:JSON.stringify(body)}),redirect:"error",cache:"no-store"});
-  if(!r.ok){diagnostic("upstream:"+path.split("?")[0].replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi,"<id>")+":"+r.status);deny()}const t=await r.text();return t?JSON.parse(t):null;
+  const verifyRead=method==="GET"&&path==="/auth/v1/user"&&body===undefined;
+  const options={method,headers:{apikey:key,Authorization:"Bearer "+bearer,"Content-Type":"application/json",...headers},...(body===undefined?{}:{body:JSON.stringify(body)}),redirect:"error",cache:"no-store"};
+  // Only authoritative read-only identity verification can be retried on transient 5xx.
+  // No retry of credentials, refresh rotation, writes, 401/403/429; no JWT-only authorization.
+  for(let attempt=0;;attempt++){
+   const r=await fetcher(base+path,options);
+   if(r.ok){const t=await r.text();return t?JSON.parse(t):null;}
+   diagnostic("upstream:"+path.split("?")[0].replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi,"<id>")+":"+r.status);
+   if(verifyRead&&[500,502,503,504].includes(r.status)){
+    if(attempt>=2)throw Error("AUTH_UPSTREAM_UNAVAILABLE");
+    try{await r.body?.cancel()}catch{}
+    diagnostic("auth_user_read_retry:"+String(attempt+1));
+    await new Promise(resolve=>setTimeout(resolve,attempt===0?250:750));continue;
+   }
+   deny();
+  }
  }
  const rest=(path,opts)=>call("/rest/v1/"+path,opts),auth=(path,body,bearer,method="POST")=>call("/auth/v1/"+path,{key:anonKey,bearer:bearer??anonKey,method,body});
  const rpc=(name,body)=>rest("rpc/"+name,{method:"POST",body});
@@ -487,6 +501,6 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     if(rows?.length!==1)deny();return reply(200,await payload({...a,password_change_required:false},rows[0],g));
    }
    return reply(400,{message:"Requête refusée."});
-  }catch{diagnostic(stage);return reply(401,{message:"Identifiant ou mot de passe incorrect, ou session expirée."})}
+  }catch(e){diagnostic(stage);if(e instanceof Error&&e.message==="AUTH_UPSTREAM_UNAVAILABLE")return reply(503,{message:"Authentification temporairement indisponible. Réessayez."});return reply(401,{message:"Identifiant ou mot de passe incorrect, ou session expirée."})}
  };
 }

@@ -9,7 +9,11 @@ const user=await call("/auth/v1/admin/users",{email:alias,password,email_confirm
 await call("/rest/v1/ly_auth_orgs",{id:org,name:"Fixture"});
 await call("/rest/v1/ly_auth_accounts",{id:member,auth_user_id:user.id,login_id:"LY-TEST01",auth_alias:alias,org_id:org,display_name:"Fixture",role_code:"owner"});
 await call("/rest/v1/ly_auth_sites",{id:site,org_id:org,name:"Fixture site"});
-const h=createLoyableAuth({url,anonKey:anon,serviceKey:key,diagnostic:stage=>console.log("LOYABLE_AUTH_STAGE",stage)});
+let simulatedAuthReadFailures=0,simulatedAuthReads=0;
+const h=createLoyableAuth({url,anonKey:anon,serviceKey:key,diagnostic:stage=>console.log("LOYABLE_AUTH_STAGE",stage),fetcher:async(target,init)=>{
+ if(new URL(target).pathname==="/auth/v1/user"&&init?.method==="GET"&&simulatedAuthReadFailures>0){simulatedAuthReadFailures--;simulatedAuthReads++;return new Response(JSON.stringify({message:"Synthetic transient failure"}),{status:500,headers:{"Content-Type":"application/json"}})}
+ return fetch(target,init);
+}});
 const req=(action,body={},token="",installation=device)=>h(new Request("http://localhost/loyable-auth",{method:"POST",headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify({app_code:"loyable",action,device:{installation_id:installation,platform:"android"},...body})}));
 assert.equal((await req("login",{identifier:"NS-TEST01",password})).status,401);
 assert.equal((await req("login",{app_code:"naxa-services",identifier:"LY-TEST01",password})).status,403);
@@ -32,7 +36,15 @@ for(const kind of ["terms","privacy"])await call("/rest/v1/ly_auth_legal_documen
 assert.equal((await req("get_legal_documents",{locale:"fr"},ls.access_token,legalDevice)).status,200);
 for(const kind of ["terms","privacy"])assert.equal((await req("accept_legal_document",{kind,version:"2026-11-v1",locale:"fr",accepted:true},ls.access_token,legalDevice)).status,200);
 assert.equal((await req("complete_onboarding_step",{step:"tour"},ls.access_token,legalDevice)).status,401);
+// Inject a transient identity-provider error on an authenticated onboarding operation.
+simulatedAuthReadFailures=1;
 assert.equal((await req("complete_onboarding_step",{step:"discovery"},ls.access_token,legalDevice)).status,200);
+assert.equal(simulatedAuthReads,1);assert.equal(simulatedAuthReadFailures,0);
+simulatedAuthReadFailures=3;
+assert.equal((await req("complete_onboarding_step",{step:"tour"},ls.access_token,legalDevice)).status,503);
+assert.equal(simulatedAuthReadFailures,0);
+const afterOutage=(await call("/rest/v1/ly_auth_accounts?id=eq."+member+"&select=tour_completed",undefined,key,"GET"))[0];assert.equal(afterOutage.tour_completed,false);
+console.log("LOYABLE_AUTH_TRANSIENT_READ_PASS: bounded real identity re-verification, persistent outage denied, no unauthorized onboarding write");
 assert.equal((await req("complete_onboarding_step",{step:"tour"},ls.access_token,legalDevice)).status,200);
 assert.equal((await req("verify_pin_reset",{current_password:"wrong"},ls.access_token,legalDevice)).status,401);
 assert.equal((await req("verify_pin_reset",{current_password:"Local-New!1234567"},ls.access_token,otherDevice)).status,401);
