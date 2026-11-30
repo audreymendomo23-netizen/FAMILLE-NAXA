@@ -22,6 +22,14 @@ begin
   insert into public.ly_auth_sites(id,org_id,name) values(site,o,'Technical site');
   if public.ly_n6_account(a,o,d) is distinct from true or public.ly_n6_account(a,o,bd) is distinct from false then raise exception 'device boundary';end if;
   if domain='owner-tools' then
+   r:=public.ly_n6_ai_context(a,o,d,'{"month":"2026-11"}');
+   if r is null or r->>'month' is distinct from '2026-11' or not (r ?& array['maintenance_requests','urgent_requests','draft_listings','submitted_quotes']) then raise exception 'AI scoped context';end if;
+   if public.ly_n6_ai_context(a,o,bd,'{"month":"2026-11"}') is not null or public.ly_n6_ai_context(b,other_org,bd,jsonb_build_object('month','2026-11','site_id',site)) is not null then raise exception 'AI context scope';end if;
+   if public.ly_n6_ai_reserve(a,o,bd) is distinct from false or public.ly_n6_ai_reserve(a,o,d) is distinct from true or public.ly_n6_ai_reserve(a,o,d) is distinct from false then raise exception 'AI global quota';end if;
+   update public.ly_n6_ai_budget set attempts=20,last_attempt=clock_timestamp()-interval '2 minutes' where id;
+   if public.ly_n6_ai_reserve(a,o,d) is distinct from false then raise exception 'AI daily quota';end if;
+   update public.ly_n6_ai_budget set day_utc=(clock_timestamp() at time zone 'UTC')::date-1 where id;
+   if public.ly_n6_ai_reserve(a,o,d) is distinct from true then raise exception 'AI quota day rollover';end if;
    insert into public.ly_bill_subscription(org_id,room_count,paid_rooms,valid_until) values(o,1,1,now()+interval '1 day'),(other_org,1,1,now()+interval '1 day');
    insert into public.ly_property_unit(id,org_id,site_id,label) values(unit_id,o,site,'Owner fixture');
    insert into public.ly_property_charge(id,org_id,unit_id,kind,description,occurred_on,amount,reference,actor) values(eid,o,unit_id,'expense','Test expense',date '2026-11-15',2500,'test-expense',a);
