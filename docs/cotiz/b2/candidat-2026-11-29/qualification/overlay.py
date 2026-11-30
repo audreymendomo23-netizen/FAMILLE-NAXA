@@ -28,7 +28,8 @@ patch(gw," if(action.startsWith('invite_link_')){", """ if(['b2_evidence_upload'
  if(allowed.state==='acknowledged')return reply({state:'acknowledged',id:allowed.id});
  const scanUrl=Deno.env.get('COTIZ_PRIVATE_SCANNER_URL')||'',scanToken=Deno.env.get('COTIZ_PRIVATE_SCANNER_TOKEN')||'';
  if(!scanUrl.startsWith('https://')||!scanToken)return reply({error:'scanner_unavailable'},503);
- const scan=await fetch(scanUrl,{method:'POST',headers:{Authorization:'Bearer '+scanToken,'Content-Type':mime},body:bytes});if(!scan.ok||(await scan.json()).clean!==true)return reply({error:'document_refused'},400);
+ let verdict:any;try{const scan=await fetch(scanUrl,{method:'POST',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{Authorization:'Bearer '+scanToken,'Content-Type':mime},body:bytes});if(!scan.ok)return reply({error:scan.status===422?'document_refused':'scanner_unavailable'},scan.status===422?400:503);verdict=await scan.json()}catch{return reply({error:'scanner_unavailable'},503)}
+ if(verdict?.clean!==true||verdict?.engine!=='clamav'||verdict?.sha256!==meta.p_sha||verdict?.bytes!==bytes.length)return reply({error:'document_refused'},400);
  const key=gid+'/'+id+'/'+crypto.randomUUID();
  const up=await fetch(base+'/storage/v1/object/cotiz-b2-proof-private/'+key,{method:'POST',headers:{apikey:secret,Authorization:'Bearer '+secret,'Content-Type':mime},body:bytes});if(!up.ok)throw Error('storage');
  // If SQL fails, remove only this newly written object; never delete a previous receipt.

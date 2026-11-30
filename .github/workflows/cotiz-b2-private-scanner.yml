@@ -1,0 +1,31 @@
+name: COTIZ B2 — scanner privé ClamAV
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'infra/cotiz/private-scanner/**'
+      - '.github/workflows/cotiz-b2-private-scanner.yml'
+      - 'supabase/functions/cotiz-gateway/index.ts'
+      - 'docs/cotiz/b2/candidat-2026-11-29/qualification/overlay.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scanner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Installer ClamAV sur le runner jetable
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clamav-daemon openssl
+          clamd --version
+      - name: Tester le moteur réel et le transport TLS
+        run: |
+          cd infra/cotiz/private-scanner
+          python3 -m py_compile scanner.py test_scanner.py
+          python3 test_scanner.py
+          echo COTIZ_PRIVATE_SCANNER_REAL_ENGINE_SYNTHETIC_SIGNATURE_PASS
