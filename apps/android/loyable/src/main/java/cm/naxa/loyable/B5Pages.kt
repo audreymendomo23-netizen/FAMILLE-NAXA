@@ -55,6 +55,7 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  suspend fun load(){val result=call(page.op,b5Payload(page.filters,filters)).getJSONArray("rows");rows=(0 until result.length()).map{result.getJSONObject(it)}.filter{it.optString("id").isNotBlank()};loaded=true;selected="";action=null;values=emptyMap();confirmed=false}
  fun run(block:suspend ()->Unit){if(busy)return;busy=true;message="";scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){loaded=false;rows=emptyList();selected="";action=null;message=if(en)"Service unavailable or access denied. No operation is confirmed." else "Service indisponible ou accès refusé. Aucune opération n’est confirmée."}finally{busy=false}}}
  Text(if(en)page.en else page.fr,style=MaterialTheme.typography.titleMedium);Text(if(en)page.de else page.desc)
+ if(page.id in setOf("market","geo"))ApproximateLocationButton(en){lat,lon->filters=filters+mapOf("latitude" to lat,"longitude" to lon)}
  page.filters.forEach{f->B5Entry(f,filters[f.key].orEmpty(),en){filters=filters+(f.key to it)}}
  Button(enabled=!busy,onClick={run{load()}}){Text(if(en)"Search / refresh" else "Rechercher / actualiser")}
  if(loaded&&rows.isEmpty())Text(if(en)"No results" else "Aucun résultat")

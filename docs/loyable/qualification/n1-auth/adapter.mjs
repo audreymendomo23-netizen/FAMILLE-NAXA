@@ -119,6 +119,9 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      if(a.role_code==="support"){
       const amr=claim(bearer,"amr");if(claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
      }
+     if(["n6_push_register","n6_push_unregister"].includes(body.operation)){
+      if(!await rpc("ly_n6_push_registration",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_token:body.operation==="n6_push_register"?body.input.token:null,p_enable:body.operation==="n6_push_register"}))deny();return reply(200,{ok:true,data:{saved:true}});
+     }
      if(["n6_call_request","n6_call_get","n6_call_transition","n6_share_start","n6_share_stop"].includes(body.operation)){
       const result=await rpc("ly_n6_support_call_action",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
      }

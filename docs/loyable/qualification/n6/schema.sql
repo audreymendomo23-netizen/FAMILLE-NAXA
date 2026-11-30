@@ -453,3 +453,25 @@ do $f$ declare t text;f record;begin
  for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and left(p.proname,6)='ly_n6_' loop execute format('revoke all on function %s from public,anon,authenticated',f.sig);execute format('grant execute on function %s to service_role',f.sig);end loop;
 end $f$;
 commit;
+
+begin;
+create table public.ly_n6_push_device(device_id uuid primary key references public.ly_auth_devices(id),account_id uuid not null references public.ly_auth_accounts(id),token text not null unique check(length(token) between 20 and 4096),active boolean not null default true,updated_at timestamptz not null default now());
+alter table public.ly_n6_push_device enable row level security;alter table public.ly_n6_push_device force row level security;revoke all on public.ly_n6_push_device from public,anon,authenticated;grant select,insert,update on public.ly_n6_push_device to service_role;
+create function public.ly_n6_push_registration(p_actor uuid,p_org uuid,p_device uuid,p_token text,p_enable boolean) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or p_enable is null then return false;end if;
+ if not p_enable then update public.ly_n6_push_device set active=false,updated_at=now() where device_id=p_device and account_id=p_actor;return true;end if;
+ if p_token is null or length(p_token) not between 20 and 4096 or p_token ~ '[[:space:]]' then return false;end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_token,0));
+ if exists(select 1 from public.ly_n6_push_device where token=p_token and device_id<>p_device and account_id<>p_actor and active) then return false;end if;
+ update public.ly_n6_push_device set active=false,token='revoked-'||device_id::text,updated_at=now() where token=p_token and device_id<>p_device;
+ insert into public.ly_n6_push_device(device_id,account_id,token) values(p_device,p_actor,p_token) on conflict(device_id) do update set token=excluded.token,active=true,updated_at=now() where ly_n6_push_device.account_id=p_actor;return found;
+end $f$;
+create function public.ly_n6_push_targets(p_attempt uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select coalesce(jsonb_agg(jsonb_build_object('device_id',x.device_id,'token',x.token)),'[]'::jsonb) from public.ly_n6_delivery d join public.ly_n6_push_device x on x.account_id=d.account_id and x.active join public.ly_auth_devices a on a.id=x.device_id and a.account_id=x.account_id and not a.revoked where d.attempt_id=p_attempt and d.state='dispatching' and public.ly_n6_delivery_authorize(p_attempt)
+$f$;
+create function public.ly_n6_push_invalid(p_device uuid,p_token text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
+begin update public.ly_n6_push_device set active=false,updated_at=now() where device_id=p_device and token=p_token;return found;end $f$;
+revoke all on function public.ly_n6_push_registration(uuid,uuid,uuid,text,boolean),public.ly_n6_push_targets(uuid),public.ly_n6_push_invalid(uuid,text) from public,anon,authenticated;
+grant execute on function public.ly_n6_push_registration(uuid,uuid,uuid,text,boolean),public.ly_n6_push_targets(uuid),public.ly_n6_push_invalid(uuid,text) to service_role;
+commit;
