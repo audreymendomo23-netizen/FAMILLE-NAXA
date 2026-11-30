@@ -62,7 +62,7 @@ begin
   p:=jsonb_build_object('event_id',gen_random_uuid(),'confirmed',true,'record_id',assisted);
   perform pg_temp.expect_state(public.ly_n5_application(pub,o1,pub_d,'n5_assisted_listing_submit',p),'under_review','assisted review');
   if jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>0 then raise exception 'unapproved assisted leak';end if;
-  q:=jsonb_build_object('confirmed',true,'event_id',settlement,'external_landlord_ref','LAND-TEST','payment_reference','EXTERNAL-FIXTURE','amount',2000,'declared_on',today,'channel','cash','note','Synthetic human external payment declaration');
+  q:=jsonb_build_object('confirmed',true,'event_id',settlement,'external_landlord_ref','LAND-TEST','payment_reference','EXTERNAL-FIXTURE','amount',2000,'approved_publications',6,'declared_on',today,'channel','cash','note','Synthetic human external payment declaration');
   if public.ly_n5_application(pub,o1,pub_d,'n5_assisted_listing_declare_payment',q) is not null then raise exception 'publisher attests payment';end if;
   perform pg_temp.expect_state(public.ly_n5_application(sup,o1,sup_d,'n5_assisted_listing_declare_payment',q),'external_payment_declared','external declaration');
   if jsonb_array_length(public.ly_n5_application(sup,o1,sup_d,'n5_assisted_listing_settlements','{}')->'rows')<>1 then raise exception 'settlement journal missing';end if;
