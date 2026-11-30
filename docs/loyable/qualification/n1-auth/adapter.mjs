@@ -112,6 +112,9 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      return reply(200,{ok:true,data:body.operation==="n5_maintenance_create"?{id:result.id,state:result.state}:{rows:result.data}});
     }
     if(body.operation.startsWith("n5_")){
+     if(a.role_code==="support"&&body.operation.startsWith("n5_assisted_listing_")&&body.operation!=="n5_assisted_listing_list"){
+      const amr=claim(bearer,"amr");if(claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
+     }
      const result=await rpc("ly_n5_application",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation,p:body.input});
      if(!result)deny();return reply(200,{ok:true,data:result});
     }

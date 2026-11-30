@@ -79,6 +79,9 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   val r=request("property_workspace",JSONObject().put("operation",operation).put("input",input),s.access)
   require(r.optBoolean("ok"));return r.getJSONObject("data")
  }
+ fun b5PublicMarketplace(input:JSONObject):JSONObject{
+  val r=request("n5_marketplace_public",JSONObject().put("input",input));require(r.optBoolean("ok"));return r.getJSONObject("data")
+ }
  fun b5Page(s:NativeSession,operation:String,input:JSONObject):JSONObject{
   require(b5PageAllowed(s.role,operation)&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())
   val r=request("property_workspace",JSONObject().put("operation",operation).put("input",input),s.access)
