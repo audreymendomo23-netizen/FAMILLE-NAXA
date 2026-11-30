@@ -1,5 +1,7 @@
 // Local laboratory operator CLI; role keys must be independently controlled.
-import {readFile} from 'node:fs/promises';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {join} from 'node:path';
+import {exportDocuments} from './report.mjs';
 import {DrawStore} from './store.mjs';
 import {commitment,signApproval,signContest,signResolution,verifyCertificate} from './protocol.mjs';
 const [cmd,root,trustPath,cycle,...args]=process.argv.slice(2);
@@ -13,6 +15,7 @@ try{
  case 'receipt': result=await store.receipt(cycle);break;
  case 'finalize': result=await store.finalize(cycle,args[0]?await json(args[0]):undefined);break;
  case 'certificate': result=await store.certificate(cycle);break;
+ case 'export': {const [directory,retained]=args;const docs=await exportDocuments(await store.certificate(cycle),trust,retained);await mkdir(directory,{recursive:true,mode:0o700});for(const doc of docs)await writeFile(join(directory,doc.name),doc.bytes,{flag:'wx',mode:0o600});result=docs.map(x=>x.name);break}
  case 'verify': result=await verifyCertificate(await json(args[0]),trust,args[1]);break;
  case 'contest': {const [actor,code,evidenceHash,keyFile]=args,m=await store.manifest(cycle);result=await store.contest(cycle,signContest(m,actor,code,evidenceHash,Date.now(),await key(keyFile)));break}
  case 'resolve': {const [actor,decision,noteHash,keyFile]=args,m=await store.manifest(cycle),c=await store.get(cycle,'contest-'+actor+'.json');result=await store.resolveContest(cycle,actor,signResolution(m,c,trust.controller.id,decision,noteHash,Date.now(),await key(keyFile)));break}
