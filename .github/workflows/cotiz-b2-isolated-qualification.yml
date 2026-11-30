@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'docs/cotiz/b2/candidat-2026-11-29/**'
+      - 'docs/cotiz/b1/candidat-2026-11-29/apps/web/cotiz/package.json'
       - '.github/workflows/cotiz-b2-isolated-qualification.yml'
   workflow_dispatch:
 permissions:
