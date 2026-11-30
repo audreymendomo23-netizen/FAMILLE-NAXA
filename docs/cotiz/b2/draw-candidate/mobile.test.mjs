@@ -65,6 +65,8 @@ try{
  assert.equal((await q("select count(*)::int n from public.cz_draw_events where cycle_id=$1 and event_key like 'participation:%'",[live]))[0].n,3);
  assert.equal((await draw.run(pc.token,'status',group,live)).acknowledgements.length,3);
  assert.equal(await pc.page.locator('#finalize').isVisible(),false);
+ const freezeDownload=pc.page.waitForEvent('download');await pc.page.locator('#save-freeze').click();const freezeFile=await freezeDownload;assert.match(freezeFile.suggestedFilename(),/^cotiz_draw_gel_/);const freezePath=await freezeFile.path();await pc.page.locator('#restore-freeze').setInputFiles(freezePath);await waitText(pc.page,'#message','Preuve comparée');
+ await pc.page.locator('#restore-freeze').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{}')});await waitText(pc.page,'#message','Version de preuve inconnue');
  // Historical fixture uses the actual phone-generated keys. Only the test harness
  // can seed past events and supply the authentic historical beacon; no public API accepts a clock.
  for(const p of [pa,pb,pc]){await p.page.locator('#cycles').selectOption(historical);await waitVisible(p.page,'#join');await p.page.locator('#join').click();await waitText(p.page,'#message','Téléphone inscrit')}

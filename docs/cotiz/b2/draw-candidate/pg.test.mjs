@@ -63,7 +63,7 @@ try{
  await assert.rejects(test.run(c.token,'finalize',group,historical,{beacon:{...beacon,randomness:'0'.repeat(64)}}));
  const [result,replay]=await Promise.all([test.run(c.token,'finalize',group,historical,{beacon}),test.run(b.token,'finalize',group,historical,{beacon})]);assert.deepEqual(result,replay);
  assert.equal(result.order.length,4);assert.equal((await test.run(a.token,'verify',group,historical,{retainedCommitment:f.commitment})).cryptographicResultVerified,true);
- const docs=await test.run(c.token,'export',group,historical,{retainedCommitment:f.commitment});assert.equal(docs.length,3);assert.match(Buffer.from(docs[1].data,'base64').toString(),/^%PDF/);
+ const docs=await test.run(c.token,'export',group,historical,{retainedCommitment:f.commitment});assert.equal(docs.length,4);assert.equal(Buffer.from(docs[3].data,'base64').subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.match(Buffer.from(docs[1].data,'base64').toString(),/^%PDF/);
  const dispute=signContest(m,hc.alias,'RESULT',sha('synthetic evidence'),Date.now(),c.key);
  await assert.rejects(test.run(a.token,'contest',group,historical,{contest:dispute}));
  await test.run(c.token,'contest',group,historical,{contest:dispute});

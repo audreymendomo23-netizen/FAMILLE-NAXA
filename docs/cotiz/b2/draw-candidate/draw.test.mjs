@@ -68,7 +68,7 @@ test('DRAW-04 through DRAW-05 durable lifecycle, independent receipts, anti-repl
   assert.deepEqual(proof,proof2);
   const reopened=new DrawStore(root,trust,{clock:()=>clock});
   assert.deepEqual(await reopened.certificate(m.cycle),proof);
-  const documents=await exportDocuments(proof,trust,saved.commitment);assert.equal(documents.length,3);assert.deepEqual(JSON.parse(Buffer.from(documents[0].bytes).toString()),proof);for(const doc of documents.slice(1)){assert.match(doc.name,/\.pdf$/);assert.match(Buffer.from(doc.bytes).toString(),/^%PDF-1\.4/)}
+  const documents=await exportDocuments(proof,trust,saved.commitment);assert.equal(documents.length,4);assert.deepEqual(JSON.parse(Buffer.from(documents[0].bytes).toString()),proof);for(const doc of documents.slice(1,3)){assert.match(doc.name,/\.pdf$/);assert.match(Buffer.from(doc.bytes).toString(),/^%PDF-1\.4/)}
   assert.equal((await verifyCertificate(proof,trust,saved.commitment)).retainedCommitmentMatches,true);
   assert.equal((await verifyCertificate(proof,trust)).retainedCommitmentMatches,false);
   assert.equal((await verifyCertificate(proof,trust,saved.commitment)).independentTimestampProven,false);
