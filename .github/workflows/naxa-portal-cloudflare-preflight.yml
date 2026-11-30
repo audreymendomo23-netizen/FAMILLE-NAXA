@@ -73,11 +73,12 @@ jobs:
           await p.goto(process.env.ORIGIN);assert.equal(await p.locator('.industry-picker button').count(),7);assert.equal(await p.locator('.brand-gallery > li').count(),13);await p.locator('[data-industry="commerce"]').click();assert.match(await p.locator('[data-industry-result]:visible').innerText(),/BOOTIK/);await p.locator('#motion-toggle').click();assert.equal(await p.locator('#motion-toggle').getAttribute('aria-pressed'),'true');assert.equal(await p.locator('.chat-wave').first().evaluate(n=>getComputedStyle(n).animationName),'none');await p.locator('#motion-toggle').click();await p.locator('#chat-launch').click();await p.locator('#chat-panel').waitFor({state:'visible'});await p.locator('#chat-product').selectOption('zipple');await p.locator('#chat-message').fill('Recette visuelle, aucun envoi');
           const r=await p.request.get(process.env.ORIGIN+'/api/livechat');const d=await r.json();assert.ok((r.status()===503&&d.available===false)||(r.status()===200&&d.available===true));console.log('Hosted API status',r.status(),'available',d.available);
           if(d.available){const denial=await p.request.post(process.env.ORIGIN+'/api/livechat',{headers:{origin:'https://untrusted.invalid'},data:{action:'read'}});assert.equal(denial.status(),403);}
-          else{await p.getByRole('button',{name:'Ouvrir mon logiciel de messagerie'}).waitFor();assert.equal(await p.locator('#chat-panel a[href="mailto:support@naxa.cm"]').count(),1);}
-          await p.keyboard.press('Escape');assert.equal(await p.locator('#chat-panel').isVisible(),false);assert.deepEqual(errors,[]);console.log('Hosted widget smoke PASS, no real message sent.');}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});
+          else{const fallback=p.getByRole('button',{name:'Écrire au service client',exact:true});await fallback.waitFor({state:'visible'});await p.waitForFunction(()=>!document.querySelector('#central-support-form button[type=submit]').disabled);assert.equal(await p.locator('#chat-panel a[href="mailto:support@naxa.cm"]').count(),1);assert.match(await p.locator('#chat-notice').innerText(),/indisponible/);console.log('Hosted fallback visible and enabled; no message sent.');}
+          await p.keyboard.press('Escape');assert.equal(await p.locator('#chat-panel').isVisible(),false);assert.deepEqual(errors,[]);console.log('Hosted widget smoke PASS, no real message sent.');await p.emulateMedia({reducedMotion:'reduce'});await p.screenshot({path:'hosted-mobile.png',fullPage:true});await p.setViewportSize({width:1440,height:1000});await p.goto(process.env.ORIGIN);await p.locator('.hero img').evaluate(i=>i.decode());await p.screenshot({path:'hosted-desktop.png',fullPage:true});await p.goto(process.env.ORIGIN+'/solutions/bootik/');await p.screenshot({path:'hosted-bootik.png',fullPage:true});}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});
           NODE
 
       - name: Record stable production drift without mutating deployment
+        if: always() && steps.pages.outcome == 'success'
         env:
           ORIGIN: ${{ steps.pages.outputs.origin }}
         run: |
@@ -93,5 +94,9 @@ jobs:
         if: always()
         with:
           name: naxa-portal-production-alignment
-          path: production-alignment.json
+          path: |
+            production-alignment.json
+            hosted-mobile.png
+            hosted-desktop.png
+            hosted-bootik.png
           if-no-files-found: ignore
