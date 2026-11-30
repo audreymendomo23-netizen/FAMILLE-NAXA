@@ -1,5 +1,7 @@
 package cm.naxa.cotiz
 import androidx.compose.ui.test.*
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import org.junit.Rule
 import org.junit.Test
@@ -18,11 +20,20 @@ class DrawNativeLiveTest {
  private fun visible(text:String){try{compose.waitUntil(45000){compose.onAllNodesWithText(text,substring=false).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("DRAW expected text "+text,e)}}
  private fun signIn(n:String){
   visible("Connexion")
-  compose.onAllNodes(hasSetTextAction())[0].performScrollTo().performTextInput("+237000000"+n);compose.onAllNodes(hasSetTextAction())[1].performScrollTo().performTextInput("Cotiz-fixture-only-123!");compose.onNodeWithText("Se connecter",substring=false).performScrollTo().performClick()
-  visible("Identité contrôlée, sans garantie financière");visible("Finance")
+  waitTag("cotiz-login-phone");waitTag("cotiz-login-password")
+  val phone=compose.onNodeWithTag("cotiz-login-phone");val password=compose.onNodeWithTag("cotiz-login-password")
+  // Both fields must be cleared by the actual application on account switch, before the test enters anything.
+  phone.assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString("")))
+  password.assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString("")))
+  input("cotiz-login-phone","+237000000"+n);input("cotiz-login-password","Cotiz-fixture-only-123!")
+  phone.assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString("+237000000"+n)))
+  val login=compose.onNodeWithText("Se connecter",substring=false);compose.waitUntil(45000){compose.onAllNodes(hasText("Se connecter",substring=false) and isEnabled()).fetchSemanticsNodes().isNotEmpty()};login.performScrollTo().performClick()
+  visible("Identité contrôlée, sans garantie financière")
+  visible("Fixture finance "+n)
+  visible("Finance")
   compose.onNodeWithText("Finance",substring=false).performScrollTo().performClick();click("finance-group-"+group);click("finance-cycle-"+cycle);waitTag("draw-state")
  }
- private fun signOut(){compose.onNodeWithText("Se déconnecter",substring=false).performScrollTo().performClick();visible("Connexion")}
+ private fun signOut(){val out=compose.onNodeWithText("Se déconnecter",substring=false);compose.waitUntil(45000){compose.onAllNodes(hasText("Se déconnecter",substring=false) and isEnabled()).fetchSemanticsNodes().isNotEmpty()};out.performScrollTo().performClick();visible("Connexion");compose.onNodeWithText("Finance",substring=false).assertDoesNotExist()}
  @Test fun drawMeetingActualNativeThreeActorsAndMinutes(){
   signIn("212");state("Préparation")
   input("draw-eligibility","Registre des parts validé en réunion");click("draw-freeze");state("Liste figée")
