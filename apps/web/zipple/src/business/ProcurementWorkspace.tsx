@@ -1,3 +1,4 @@
+import {exactMilli,matchesHelp} from "./recovery-guards.mjs";
 import {ConvertedPurchases} from "./ConvertedPurchases";
 import {InventoryGains} from "./InventoryGains";
 import {resolveInventoryScan} from "./inventory-scan";
@@ -8,7 +9,7 @@ import React,{useEffect,useState,useRef} from "react";
 type Props={ingredients:any[];lots:any[];call:(action:string,body?:Record<string,unknown>)=>Promise<any>;disabled:boolean;en:boolean;refreshStock:()=>Promise<void>;queueErp?:(action:string,payload:Record<string,unknown>)=>Promise<void>};
 const money=(n:number)=>new Intl.NumberFormat("fr-CM").format(n)+" FCFA";
 const qty=(n:number)=>String(n/1000);
-function milli(v:string){if(!/^\d{1,9}(\.\d{1,3})?$/.test(v))throw Error("INVALID_QUANTITY");return Math.round(Number(v)*1000)}
+function milli(v:string){return exactMilli(v)}
 function amount(v:string){if(!/^\d{1,10}$/.test(v)||Number(v)>2147483647)throw Error("INVALID_AMOUNT");return Number(v)}
 export function ProcurementWorkspace({ingredients,lots,call,disabled,en,refreshStock,queueErp}:Props){
  const t=(fr:string,eng:string)=>en?eng:fr;
@@ -32,7 +33,7 @@ export function ProcurementWorkspace({ingredients,lots,call,disabled,en,refreshS
  const lock=disabled||busy;
  const remaining=selected?Number(selected.qty_milli)-Number(selected.received_milli):0;
  const receiptValid=!!selected&&Number.isSafeInteger(remaining)&&remaining>0&&(()=>{try{const q=milli(received);return Number.isSafeInteger(q)&&q>0&&q<=remaining&&q<=1000000000}catch{return false}})();
- const filteredPurchases=purchases.filter(x=>{const rest=Number(x.qty_milli)-Number(x.received_milli);return (receiptFilter==="all"||(receiptFilter==="pending"?rest>0:rest===0))&&[purchaseLabel(x),suppliers.find(y=>y.id===x.supplier_id)?.name].some(v=>String(v??"").toLocaleLowerCase().includes(purchaseSearch.trim().toLocaleLowerCase()))});
+ const filteredPurchases=purchases.filter(x=>{const rest=Number(x.qty_milli)-Number(x.received_milli);return (receiptFilter==="all"||(receiptFilter==="pending"?rest>0:rest===0))&&[purchaseLabel(x),suppliers.find(y=>y.id===x.supplier_id)?.name].some(v=>matchesHelp(v,purchaseSearch))});
  const visiblePurchases=selected&&!filteredPurchases.some(x=>x.id===selected.id)?[selected,...filteredPurchases]:filteredPurchases;
  const selectedSupplier=suppliers.find(x=>x.id===selected?.supplier_id);
  const selectedBatch=batches.find(b=>b.purchase_ids.includes(purchase));
