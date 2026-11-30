@@ -1,3 +1,4 @@
+import {mountHeroCarousel} from './hero-carousel.mjs';
 import {mountMotion} from './motion.mjs';
 import {mountBrandCarousel} from './brand-carousel.mjs';
 import {mountSupport} from './livechat-client.mjs';
@@ -31,6 +32,7 @@ const nav=document.querySelector('#primary-nav'),menu=document.querySelector('#m
 if(nav&&menu){const small=matchMedia('(max-width: 820px)');const setMenu=open=>{nav.hidden=small.matches&&!open;menu.setAttribute('aria-expanded',String(open));};const layout=()=>{menu.hidden=!small.matches;setMenu(!small.matches);};layout();small.addEventListener('change',layout);menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(explore?.open){explore.open=false;explore.querySelector('summary').focus();}else if(small.matches&&!nav.hidden){setMenu(false);menu.focus();}});document.addEventListener('pointerdown',e=>{if(explore?.open&&!explore.contains(e.target))explore.open=false;});}
 const picker=[...document.querySelectorAll('[data-industry]')],results=[...document.querySelectorAll('[data-industry-result]')];
 if(picker.length){const choose=id=>{for(const p of picker)p.setAttribute('aria-pressed',String(p.dataset.industry===id));for(const r of results)r.hidden=r.dataset.industryResult!==id;};choose(picker[0].dataset.industry);for(const p of picker)p.addEventListener('click',()=>choose(p.dataset.industry));}
+mountHeroCarousel({lang,reduced});
 mountMotion({reduced});
 mountBrandCarousel({lang,reduced});
 mountSupport({lang});

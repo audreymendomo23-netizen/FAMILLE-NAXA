@@ -10,7 +10,7 @@
 .motion-ready .site-header .wordmark,.motion-ready .site-header #primary-nav>a,.motion-ready .site-header .nav-explore,.motion-ready .languages{animation:naxa-menu-in var(--motion-medium) var(--motion-ease)}
 .motion-ready .hero h1,.motion-ready .page-intro h1{animation:naxa-head-in var(--motion-long) var(--motion-ease)}
 .motion-ready .hero .eyebrow,.motion-ready .hero .lede,.motion-ready .hero-actions{animation:naxa-copy-in var(--motion-long) var(--motion-ease)}
-.motion-ready .hero>.editorial-photo{animation:naxa-media-in var(--motion-long) var(--motion-ease)}
+.motion-ready .hero-carousel{animation:naxa-media-in var(--motion-long) var(--motion-ease)}
 .motion-ready .motion-heading.reveal-visible{animation:naxa-head-in var(--motion-long) var(--motion-ease)}
 .motion-ready .motion-copy.reveal-visible{animation:naxa-copy-in var(--motion-medium) var(--motion-ease)}
 .motion-ready .motion-media.reveal-visible{animation:naxa-media-in var(--motion-long) var(--motion-ease)}

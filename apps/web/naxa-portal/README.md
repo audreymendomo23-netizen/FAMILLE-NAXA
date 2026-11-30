@@ -13,3 +13,5 @@ Refonte institutionnelle 30/11 : accueil en récit, vitrine de trois usages, nav
 Reconstruction V3 : feuille CSS entièrement remplacée, gabarits et menu mobile refondus, méga-menu produits, sélecteur de métier, compteur et nouveau moteur de mouvement. Les images originales et fonctions métier sont préservées. Validation esthétique humaine requise.
 
 Motion V4 : moteur dédié motion.mjs et motion.css, révélations des familles d’éléments, micro-interactions, transitions des panneaux, arrêt persistant synchronisé et reduced-motion. Contraste des légendes hero corrigé. Le contenu reste accessible sans JS.
+
+Accueil V5 : remplacement du fond vert par un diaporama de quatre couvertures NAXA natives 1024×576, mouvement gauche vers droite de 750 ms toutes les cinq secondes, pause/manuel/reduced-motion, texte sur blanc. Les autres compositions et médias restent inchangés.
