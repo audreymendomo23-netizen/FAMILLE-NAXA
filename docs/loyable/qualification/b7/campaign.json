@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "branch": "work/loyable-capitalisation-20261129",
+  "required_workflows": [
+    "loyable-app-interconnections-ar.yml",
+    "loyable-b5-b6-technical.yml",
+    "loyable-firebase.yml",
+    "loyable-n0-qualification.yml",
+    "loyable-n1-auth.yml",
+    "loyable-n1-device.yml",
+    "loyable-n1-native-journeys.yml",
+    "loyable-n1.yml",
+    "loyable-n2.yml",
+    "loyable-n3.yml",
+    "loyable-n4.yml",
+    "loyable-n5.yml",
+    "loyable-n6-notifications.yml",
+    "loyable-services-bridge.yml",
+    "loyable-sticker.yml"
+  ],
+  "excluded": [
+    "loyable-signed-apk.yml"
+  ],
+  "closure_reservations": [
+    "CAP35 dependency reconciliation, fresh infrastructure, durable scheduling and exhaustive coverage",
+    "CAP36 quantitative/UI coverage and language validation",
+    "CAP01–40 full evidence matrix and uncovered combinations",
+    "real external and physical device evidence, B8 excluded"
+  ]
+}

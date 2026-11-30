@@ -2,6 +2,7 @@ name: LOYABLE N6 — notification routing contract
 on:
   push:
     paths:
+      - 'docs/loyable/qualification/b7/campaign.json'
       - 'docs/loyable/qualification/n6/**'
       - '.github/workflows/loyable-n6-notifications.yml'
   workflow_dispatch:

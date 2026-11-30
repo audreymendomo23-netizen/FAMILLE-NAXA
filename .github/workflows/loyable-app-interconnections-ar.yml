@@ -3,6 +3,7 @@ on:
   push:
     branches: [work/loyable-capitalisation-20261129]
     paths:
+      - 'docs/loyable/qualification/b7/campaign.json'
       - '.github/workflows/loyable-app-interconnections-ar.yml'
       - 'docs/loyable/qualification/n6/application-journey.mjs'
 permissions:

@@ -166,3 +166,6 @@ Base `5360b796039c104f15326cac440b5c6fc117d745`. Matrice HTTP étendue de 3 à 7
 
 ### Veille centrale — contrôle 718146b8 et correction de fixture
 9/11 workflows success, 2 failures. HTTP B1–B4 2805/2805 (avant 1364, +1441), documents approuvés EN/FF/AR absents. B5 2148/2148 HTTP. Job 141671001821/run 46365770979 : architecture_members fixture ne fournit pas associate_scopes, proofs, proof_access exigés par le validateur; compléter fixture sans affaiblir validation. Job 141671001858/run 46365770940 : GoTrue /auth/v1/user 500 puis timeout découverte; ajouter assertion de réponse HTTP et contenu de l'accusé pour distinguer panne upstream et état UI, sans retry aveugle ni prétendre correction serveur. Gate ouvert; nouveau SHA à qualifier. Agents B5/B6 : conserver réserves externes; B7 : vérifier non-régression et juridique. Aucun déploiement.
+
+
+B7 replay commun N0–N6 — 30/11/2026 ; manifeste docs/loyable/qualification/b7/campaign.json, sans déploiement.

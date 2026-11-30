@@ -1,0 +1,31 @@
+name: LOYABLE B7 — common revision qualification gate
+on:
+  push:
+    branches: [work/loyable-capitalisation-20261129]
+    paths:
+      - 'docs/loyable/qualification/b7/**'
+      - '.github/workflows/loyable-b7.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  same-revision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect same-SHA isolated qualification evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node docs/loyable/qualification/b7/gate.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loyable-b7-evidence-${{ github.sha }}
+          path: loyable-b7-evidence.json
+          if-no-files-found: error
