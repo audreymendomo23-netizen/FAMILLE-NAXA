@@ -31,7 +31,7 @@ private fun eventId()=UUID.randomUUID().toString()
 }
 @Composable internal fun LoyableTransverse(api:LoyableAuth,s:NativeSession,locale:String){
  val t=words.getValue(locale);val scope=rememberCoroutineScope();var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf("")};var tab by remember{mutableStateOf("")}
- suspend fun call(op:String,input:JSONObject=JSONObject())=withContext(Dispatchers.IO){api.transverse(s,op,input)}
+ suspend fun call(op:String,input:JSONObject=JSONObject())=withContext(Dispatchers.IO){if(op.startsWith("n5_"))api.b5Page(s,op,input)else api.transverse(s,op,input)}
  fun run(block:suspend ()->Unit){if(busy)return;busy=true;error="";scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){error=t[7]}finally{busy=false}}}
  val tabs=mutableListOf("notifications" to t[0],"support" to t[1],"faq" to t[2]);if(s.role in setOf("owner","manager","concierge"))tabs.add("security" to t[3]);if(s.role in setOf("tenant","owner","manager","concierge","publisher","support"))tabs.add("archive" to t[21])
  tabs.forEach{(id,label)->TextButton(onClick={tab=if(tab==id)"" else id},enabled=!busy){Text(label)}}
@@ -55,6 +55,7 @@ private fun eventId()=UUID.randomUUID().toString()
  suspend fun load(){rows=call("n6_support_list").rows()}
  suspend fun thread(id:String){selected=id;messages=call("n6_support_messages",data("ticket_id" to id)).rows();activeCall=call("n6_call_list",data("ticket_id" to id)).rows().firstOrNull()}
  LaunchedEffect(Unit){run{load()}}
+ LaunchedEffect(selected){if(selected.isNotBlank()){while(true){kotlinx.coroutines.delay(6000);try{val id=selected;val d=call("n6_call_list",data("ticket_id" to id)).rows().firstOrNull();if(selected==id)activeCall=d}catch(e:CancellationException){throw e}catch(_:Exception){activeCall=null}}}}
  Button(enabled=!busy,onClick={run{load();if(selected.isNotBlank())thread(selected)}}){Text(t[4])}
  if(s.role!="support"){
  listOf("account","rent","subscription","documents","maintenance","camera","technical").forEach{c->TextButton(onClick={category=c}){Text(c+if(c==category)" ✓" else "")}}

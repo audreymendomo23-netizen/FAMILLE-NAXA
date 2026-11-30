@@ -1079,3 +1079,83 @@ do $f$ declare t text;f record;begin
 end $f$;
 grant usage,select on sequence public.ly_n6_rtc_signal_id_seq to service_role;
 commit;
+
+begin;
+-- Additional authoritative domain events, covering the remaining local sources.
+create function public.ly_n6_additional_event() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare j jsonb:=to_jsonb(new);oldj jsonb;org uuid;obj uuid;lease uuid;site uuid;membership uuid;subject uuid;kind text;cap text;scopes text[];mission uuid;
+begin
+ if TG_OP='UPDATE' then oldj:=to_jsonb(old);if oldj=j then return new;end if;end if;
+ org:=nullif(j->>'org_id','')::uuid;obj:=nullif(j->>'id','')::uuid;
+ case TG_TABLE_NAME
+ when 'ly_property_mail_attempt' then
+ if j->>'phase' not in ('retry','unknown') or TG_OP='UPDATE' and j->>'phase'=oldj->>'phase' and j->>'attempts'=oldj->>'attempts' then return new;end if;
+ obj:=(j->>'job_id')::uuid;select m.org_id,d.lease_id into org,lease from public.ly_property_mail_job m join public.ly_property_due d on d.id=m.due_id where m.id=obj;
+ kind:='mail.failed';cap:='reminder';scopes:=array['owner','manager'];
+ when 'ly_property_lease_renewal' then obj:=(j->>'next_id')::uuid;lease:=obj;select org_id into org from public.ly_property_lease where id=lease;kind:='lease.changed';cap:='lease';scopes:=array['owner','manager','tenant'];
+ when 'ly_property_lease_close' then lease:=(j->>'lease_id')::uuid;obj:=lease;select org_id into org from public.ly_property_lease where id=lease;kind:='lease.changed';cap:='lease';scopes:=array['owner','manager','tenant'];
+ when 'ly_property_lease_notice' then lease:=(j->>'lease_id')::uuid;kind:='lease.changed';cap:='lease';scopes:=array['owner','manager','tenant'];
+ when 'ly_property_advance_refund' then select a.lease_id into lease from public.ly_property_advance a where a.id=(j->>'advance_id')::uuid and a.org_id=org;kind:='advance.changed';cap:='payment';scopes:=array['owner','manager','tenant'];
+ when 'ly_property_advance_allocation' then obj:=(j->>'payment_id')::uuid;select a.org_id,a.lease_id into org,lease from public.ly_property_advance a where a.id=(j->>'advance_id')::uuid;kind:='advance.changed';cap:='payment';scopes:=array['owner','manager','tenant'];
+ when 'ly_n5_quote' then if TG_OP='UPDATE' and oldj->>'state'=j->>'state' then return new;end if;mission:=(j->>'mission_id')::uuid;kind:='maintenance.quote_review';cap:='supervision';scopes:=array['owner','manager'];
+ when 'ly_n5_mission' then if TG_OP='UPDATE' and oldj->>'state'=j->>'state' or j->>'state' not in ('accepted','refused','completed') then return new;end if;mission:=obj;kind:='mission.remote_status';cap:='supervision';scopes:=array['owner','manager'];
+ when 'ly_n5_message' then
+ if nullif(j->>'actor','') is not null or j->>'state' not in ('server_received','delivered','read') then return new;end if;
+ select c.mission_id into mission from public.ly_n5_conversation c where c.id=(j->>'conversation_id')::uuid and c.active;kind:='message.received';cap:='supervision';scopes:=array['owner','manager'];
+ when 'ly_auth_audit' then subject:=(j->>'target_id')::uuid;select org_id into org from public.ly_auth_accounts where id=subject;kind:='account.security';scopes:=array['owner','self'];
+ when 'ly_manager_grant' then subject:=(j->>'account_id')::uuid;obj:=subject;kind:='account.security';scopes:=array['owner','self'];site:=(j->>'site_id')::uuid;
+ when 'ly_n5_camera_grant' then
+ if TG_OP='UPDATE' and oldj->>'active'=j->>'active' then return new;end if;obj:=(j->>'link_id')::uuid;subject:=(j->>'account_id')::uuid;select org_id,site_id into org,site from public.ly_n5_camera_link where id=obj;kind:='camera.access';scopes:=array['owner','self'];
+ when 'ly_n5_listing' then
+ if j->>'partner'='true' or (TG_OP='UPDATE' and oldj->>'state'=j->>'state') then return new;end if;subject:=(j->>'actor')::uuid;kind:='publication.review';scopes:=array['self'];
+ else return new;end case;
+ if mission is not null then select m.org_id,r.lease_id into org,lease from public.ly_n5_mission m join public.ly_n5_maintenance_request r on r.id=m.request_id and r.org_id=m.org_id where m.id=mission;end if;
+ if lease is not null then select l.membership_id,u.site_id into membership,site from public.ly_property_lease l join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where l.id=lease and l.org_id=org;end if;
+ if obj is not null and org is not null and kind is not null then perform public.ly_n6_emit(gen_random_uuid(),org,kind,obj,site,subject,membership,cap,scopes);end if;return new;
+end $f$;
+do $f$ declare t text;begin
+ foreach t in array array['ly_property_lease_renewal','ly_property_lease_close','ly_property_lease_notice','ly_property_advance_refund','ly_property_advance_allocation','ly_auth_audit','ly_n5_message'] loop execute format('create trigger ly_n6_additional_notify after insert on public.%I for each row execute function public.ly_n6_additional_event()',t);end loop;
+ foreach t in array array['ly_property_mail_attempt','ly_n5_quote','ly_n5_mission','ly_manager_grant','ly_n5_camera_grant','ly_n5_listing'] loop execute format('create trigger ly_n6_additional_notify after insert or update on public.%I for each row execute function public.ly_n6_additional_event()',t);end loop;
+end $f$;
+create function public.ly_n6_schedule_lease() returns integer language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare x record;event_id uuid;n integer:=0;
+begin
+ for x in select r.id,r.org_id,r.lease_id,r.remind_on,l.membership_id,u.site_id from public.ly_property_renewal_reminder r join public.ly_property_lease l on l.id=r.lease_id and l.org_id=r.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where r.remind_on<=(now() at time zone 'Africa/Douala')::date and l.ends_on>=(now() at time zone 'Africa/Douala')::date and not exists(select 1 from public.ly_property_lease_close z where z.lease_id=l.id) and not exists(select 1 from public.ly_property_lease_renewal z where z.previous_id=l.id)
+ loop event_id:=md5('ly-lease:'||x.id::text)::uuid;if not exists(select 1 from public.ly_n6_event where id=event_id) then perform public.ly_n6_emit(event_id,x.org_id,'lease.expiring',x.lease_id,x.site_id,null,x.membership_id,'lease',array['owner','manager','tenant']);n:=n+1;end if;end loop;return n;
+end $f$;
+-- Signed external integration queue. A local ticket/mission is never marked remotely accepted without an acknowledged transport.
+create table public.ly_n6_external_outbox(
+ id uuid primary key default gen_random_uuid(),destination text not null check(destination in ('naxa_support','naxa_services')),kind text not null check(kind in ('ticket','ticket_reply','ticket_state','provider_message')),object_id uuid not null,event_id uuid not null,payload jsonb not null,
+ state text not null default 'queued' check(state in ('queued','dispatching','acknowledged','failed','unknown')),remote_ref text,changed_at timestamptz not null default now(),unique(destination,kind,event_id)
+);
+create function public.ly_n6_external_event() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
+begin
+ if TG_TABLE_NAME='ly_n6_ticket' then
+ if TG_OP='INSERT' then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket',new.id,new.id,jsonb_build_object('app','loyable','ticket_id',new.id,'category',new.category,'subject',new.subject)) on conflict do nothing;
+ elsif old.state<>new.state then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket_state',new.id,gen_random_uuid(),jsonb_build_object('app','loyable','ticket_id',new.id,'state',new.state));end if;
+ elsif TG_TABLE_NAME='ly_n6_ticket_message' then
+ if not new.internal then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket_reply',new.ticket_id,new.id,jsonb_build_object('app','loyable','ticket_id',new.ticket_id,'message_id',new.id,'body',new.body)) on conflict do nothing;end if;
+ elsif TG_TABLE_NAME='ly_n5_message' then
+ if new.actor is not null and new.state='pending_transmission' then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_services','provider_message',new.conversation_id,new.id,jsonb_build_object('app','loyable','conversation_id',new.conversation_id,'message_id',new.id,'body',new.body)) on conflict do nothing;end if;
+ end if;return new;
+end $f$;
+create trigger ly_n6_ticket_sync after insert or update on public.ly_n6_ticket for each row execute function public.ly_n6_external_event();
+create trigger ly_n6_ticket_message_sync after insert on public.ly_n6_ticket_message for each row execute function public.ly_n6_external_event();
+create trigger ly_n6_provider_message_sync after insert on public.ly_n5_message for each row execute function public.ly_n6_external_event();
+create function public.ly_n6_external_claim(p_destination text) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare x public.ly_n6_external_outbox;
+begin
+ update public.ly_n6_external_outbox set state='unknown',changed_at=now() where destination=p_destination and state='dispatching' and changed_at<now()-interval '10 minutes';
+ select * into x from public.ly_n6_external_outbox o where o.destination=p_destination and o.state='queued' and (o.kind<>'provider_message' or exists(select 1 from public.ly_n5_conversation c join public.ly_n5_mission m on m.id=c.mission_id and m.provider_id=c.provider_id where c.id=o.object_id and c.active and m.state='accepted' and public.ly_bill_active(m.org_id))) and not exists(select 1 from public.ly_n6_external_outbox q where q.destination=o.destination and q.object_id=o.object_id and (q.changed_at,q.id)<(o.changed_at,o.id) and q.state in ('queued','dispatching','unknown')) order by o.changed_at,o.id limit 1 for update skip locked;
+ if not found then return null;end if;update public.ly_n6_external_outbox set state='dispatching',changed_at=now() where id=x.id;return jsonb_build_object('id',x.id,'kind',x.kind,'payload',x.payload);
+end $f$;
+create function public.ly_n6_external_finish(p_id uuid,p_state text,p_ref text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare x public.ly_n6_external_outbox;
+begin
+ if p_state not in ('acknowledged','failed','unknown') or p_state is null or p_state='acknowledged' and (p_ref is null or length(p_ref) not between 1 and 250) then return false;end if;
+ update public.ly_n6_external_outbox set state=p_state,remote_ref=case when p_state='acknowledged' then p_ref end,changed_at=now() where id=p_id and state='dispatching' returning * into x;if not found then return false;end if;
+ if p_state='acknowledged' and x.kind='provider_message' then update public.ly_n5_message set state='server_received' where id=x.event_id and conversation_id=x.object_id and state='pending_transmission';end if;return true;
+end $f$;
+alter table public.ly_n6_external_outbox enable row level security;alter table public.ly_n6_external_outbox force row level security;revoke all on public.ly_n6_external_outbox from public,anon,authenticated;grant select,insert,update on public.ly_n6_external_outbox to service_role;
+do $f$ declare f record;begin for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and left(p.proname,6)='ly_n6_' loop execute format('revoke all on function %s from public,anon,authenticated',f.sig);execute format('grant execute on function %s to service_role',f.sig);end loop;end $f$;
+commit;

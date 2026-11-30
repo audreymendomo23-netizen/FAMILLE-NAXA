@@ -116,7 +116,7 @@ function rewriteServerResponse(raw, { remoteBase, localBase }) {
 function createRtspPublishProxy(publishUrl, options = {}) {
   const target = new URL(publishUrl);
   if (target.protocol !== "rtsps:" || !target.username || !target.password ||
-    !/^\/naxa\/[0-9a-f-]{36}\/[0-9a-f-]{36}$/i.test(target.pathname) ||
+    !/^\/loyable\/[0-9a-f-]{36}$/i.test(target.pathname) ||
     target.search || target.hash) {
     throw new Error("Ticket publisher RTSPS invalide.");
   }

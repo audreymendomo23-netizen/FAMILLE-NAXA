@@ -28,6 +28,6 @@ import java.net.URL
  delay(minOf(300000L,d.getLong("expires_in")*1000L));p.stop();failed=true
  }catch(e:CancellationException){throw e}catch(e:Exception){failed=true}finally{if(sid.isNotBlank())withContext(NonCancellable+Dispatchers.IO){runCatching{api.transverse(s,"n6_camera_session_revoke",JSONObject().put("session_id",sid))}}}}
  DisposableEffect(link,recording){onDispose{player?.release();player=null}}
- player?.let{p->AndroidView(factory={PlayerView(it).apply{player=p;useController=true}},modifier=Modifier.fillMaxWidth().height(240.dp))}
+ player?.let{p->AndroidView(factory={PlayerView(it).apply{this.player=p;useController=true}},modifier=Modifier.fillMaxWidth().height(240.dp))}
  if(failed)Text(when(locale){"ar"->"الفيديو غير متاح";"en"->"Video unavailable";else->"Vidéo indisponible"})
 }

@@ -18,3 +18,8 @@ export async function dispatchMission({rpc,transport}){
  if(await rpc("ly_n6_mission_ack",{p_id:job.id,p_outcome:state,p_remote_ref:accepted?result.remoteRef:null})!==true)throw Error("MISSION_STATE_NOT_RECORDED");
  return state;
 }
+
+export async function runBusinessCycle({rpc,sendPush,missionTransport,externalDispatch}){
+ const due=await rpc("ly_n6_schedule_due",{}),lease=await rpc("ly_n6_schedule_lease",{}),expired=await rpc("ly_n6_rtc_cleanup",{});
+ const [notifications,missions,support,messages]=await Promise.all([typeof sendPush==="function"?dispatchNotification({rpc,sendPush}):"not_configured",dispatchMission({rpc,transport:missionTransport}),typeof externalDispatch==="function"?externalDispatch("naxa_support"):"not_configured",typeof externalDispatch==="function"?externalDispatch("naxa_services"):"not_configured"]);return {due,lease,expired,notifications,missions,support,messages};
+}
