@@ -1,3 +1,4 @@
+import {verifyMarketChallenge} from "./market-ai-antibot.mjs";
 import {signMarket} from "./market-ai-proof.mjs";
 // LOYABLE same-origin browser session boundary; no credentials/tokens in JS or localStorage.
 const names={access:"__Host-ly-access",refresh:"__Host-ly-refresh",device:"__Host-ly-device",remember:"__Host-ly-remember"};
@@ -6,7 +7,7 @@ function cookies(req){const m=new Map();for(const part of (req.headers.get("cook
 function set(h,name,value,maxAge){h.append("Set-Cookie",name+"="+encodeURIComponent(value)+"; Path=/; Secure; HttpOnly; SameSite=Strict"+(maxAge===undefined?"":"; Max-Age="+maxAge))}
 const clear=h=>{for(const name of Object.values(names))set(h,name,"",0)};
 const reply=(status,body,h=new Headers())=>{h.set("Content-Type","application/json");h.set("Cache-Control","no-store");return new Response(JSON.stringify(body),{status,headers:h})};
-export async function handleBrowserSession(req,{endpoint,publicKey,marketAiSecret="",fetcher=fetch}){
+export async function handleBrowserSession(req,{endpoint,publicKey,marketAiSecret="",marketChallengeRequired=false,marketChallengeSecret="",challengeFetcher=fetch,fetcher=fetch}){
  const url=new URL(req.url);const action=url.pathname.split("/").pop();
  if(req.method!=="POST"||req.headers.get("origin")!==url.origin||req.headers.get("sec-fetch-site")==="cross-site"||!["login","refresh","logout","request_recovery","change_password","get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery","billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","billing_reminder_read","operator_mfa_setup","operator_mfa_verify","provision_owner","tenant_create","tenant_invite","tenant_membership_end","tenant_list","tenant_memberships","tenant_membership_accept","tenant_membership_decline","landlord_qr_status","landlord_qr_generate","landlord_qr_rotate","landlord_qr_revoke","sticker_funding_set","billing_referral_review","sync_reminder_read","property_workspace","property_receipt","property_receipt_list","property_journal_share_read","n5_marketplace_public","n5_marketplace_detail","n6_market_proposal","n6_public_photo","n6_market_ai"].includes(action))return reply(403,{message:"Requête refusée."});
  let body;try{const raw=await req.text();if(raw.length>3*1024*1024)throw Error();body=JSON.parse(raw);if(raw.length>8192&&!(action==="property_workspace"&&["contract_put","proof_put","unit_photo_put","expense_proof_put","n6_attachment_put","n6_rtc_signal"].includes(body.operation)))throw Error();if(body.app_code!=="loyable"||body.action!==action)throw Error()}catch{return reply(400,{message:"Requête refusée."})}
@@ -30,7 +31,7 @@ export async function handleBrowserSession(req,{endpoint,publicKey,marketAiSecre
  if(action==="property_receipt_list")input.offset=body.offset;
  if(action==="property_receipt")input.lookup_id=body.lookup_id;
  if(action==="property_workspace"){input.operation=body.operation;input.input=body.input}
- if(action==="n6_market_ai"){try{if(!body.input||typeof body.input.message!=="string"||body.input.message.length>500)return reply(400,{message:"Requête refusée."});input.input=body.input;input.market_proof=await signMarket(marketAiSecret,req.headers.get("cf-connecting-ip"),body.input)}catch{return reply(503,{message:"Assistant indisponible."})}}
+ if(action==="n6_market_ai"){try{if(!body.input||typeof body.input.message!=="string"||body.input.message.length>500)return reply(400,{message:"Requête refusée."});const {challenge_token,...chat}=body.input;if(marketChallengeRequired&&!marketChallengeSecret)return reply(503,{message:"Assistant indisponible."});if(marketChallengeRequired&&!await verifyMarketChallenge({secret:marketChallengeSecret,token:challenge_token,hostname:url.hostname,fetcher:challengeFetcher}))return reply(200,{ok:true,data:{intent:"challenge",rows:[],partial:false}});input.input=chat;input.market_proof=await signMarket(marketAiSecret,req.headers.get("cf-connecting-ip"),chat)}catch{return reply(503,{message:"Assistant indisponible."})}}
  if(action==="n5_marketplace_public"||action==="n5_marketplace_detail"||action==="n6_market_proposal"||action==="n6_public_photo")input.input=body.input;
  if(action==="sync_reminder_read"){input.event_id=body.event_id;input.deadline=body.deadline}
  if(action==="sticker_funding_set"){input.identifier=body.identifier;input.funding_mode=body.funding_mode;input.verification_note=body.verification_note}
