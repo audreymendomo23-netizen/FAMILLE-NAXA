@@ -20,15 +20,17 @@ export function interpret(message,previous={}){
  if(/\b(nouvelle recherche|recommencer|reset|start over)\b/.test(q))return {criteria:{},intent:"clarify"};
  if(/\b(compar|compare|moins cher|cheapest|caution|avance|emmenager)\w*/.test(q)&&!/\b(cherche|search|maximum|max|moins de|budget)\b/.test(q))return {criteria:p,intent:"compare"};
  const next={...p};let changed=false;
+ if(/\b(sans|without|no|pas de)\s+(parking|garage|balcon|balcony|meuble|furnished|climatisation)\b/.test(q))return {criteria:p,intent:"clarify"};
  const city=cities.find(x=>new RegExp("\\b"+norm(x)+"\\b").test(q));if(city){if(norm(next.city)!==norm(city))delete next.neighborhood;next.city=city;changed=true}
  const district=q.match(/(?:quartier|neighborhood)\s*[:=]?\s*([a-z][a-z -]{1,45}?)(?=\s+(?:avec|pour|a moins|moins de|budget|max|et|with|under|at)\b|[,.;!?]|$)/);
  if(district){next.neighborhood=district[1].trim();changed=true}
+ else {const loc=q.match(/\b(?:a|in)\s+([a-z][a-z -]{2,40}?)(?=\s+(?:avec|pour|a moins|moins de|budget|max|et|with|under|at)\b|[,.;!?]|$)/);if(loc&&!cities.some(x=>norm(x)===loc[1].trim())){next.neighborhood=loc[1].trim();changed=true}}
  // Explicit two-bedroom phrase is not a room rental.
  const beds=q.match(/\b(\d{1,2}|une?|deux|trois|quatre|one|two|three|four)\s+(?:chambres?|bedrooms?)\b/);
  if(beds){const words={un:1,une:1,deux:2,trois:3,quatre:4,one:1,two:2,three:3,four:4};next.bedrooms=words[beds[1]]??Number(beds[1]);changed=true}
  for(const [k,re] of Object.entries(types))if(re.test(q)&&!(k==="chambre"&&beds)){next.property_type=k;changed=true;break}
  const budget=q.match(/(?:budget(?: de)?|moins de|maximum|max(?:imum)?|under|up to|jusqu'a|loyer(?: de)?)\s*[:=]?\s*(\d[\d .]*)(?:\s*(k|mille|thousand))?/);
- if(budget){const v=Number(budget[1].replace(/[ .]/g,""))*(budget[2]?1000:1);if(v>0&&v<=1000000000){next.max_rent=v;changed=true}}
+ if(budget){const v=Number(budget[1].replace(/[ .]/g,""))*(budget[2]?1000:1);if(v>0&&v<=1000000000){if(/\bcaution\b/.test(q)&&!/\b(loyer|rent)\b/.test(q))next.max_caution=v;else next.max_rent=v;changed=true}}
  const fs=Object.entries(features).filter(([,re])=>re.test(q)).map(([k])=>k);if(fs.length){next.features=[...new Set([...(next.features??[]),...fs])];changed=true}
  // Never silently remove an explicit criterion. Unrecognized requests prompt clarification.
  return {criteria:cleanCriteria(next),intent:changed?"search":"clarify"};
