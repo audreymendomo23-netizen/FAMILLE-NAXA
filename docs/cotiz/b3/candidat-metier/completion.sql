@@ -119,14 +119,14 @@ begin
  if p_action='trust_resolve' then
  select s.owner into u from trust_shares s where s.group_id=g and s.id=(p_payload->>'id')::uuid and s.recipient=p_actor and s.expires_at>now() and s.revoked_at is null;
  if not found then raise exception 'forbidden';end if;
- return (select coalesce(jsonb_object_agg(q.key,q.value),'{}') from jsonb_each(facts(g,u)) q where q.key=any((select attributes from trust_shares where id=(p_payload->>'id')::uuid)));
+ return (select coalesce(jsonb_object_agg(q.key,q.value),'{}') from jsonb_each(facts(g,u)||score(g,u,false)) q where q.key=any((select attributes from trust_shares where id=(p_payload->>'id')::uuid)));
  end if;
  if p_action='case_read' then
  rid:=(p_payload->>'record_id')::uuid;select * into r from records where id=rid and group_id=g;
  if not found or not (r.owner=p_actor or r.reviewer is not distinct from p_actor or exists(select 1 from case_parties cp where cp.record_id=rid and cp.member_id=p_actor)) then raise exception 'forbidden';end if;
  return jsonb_build_object('record',to_jsonb(r),'responses',(select coalesce(jsonb_agg(to_jsonb(z)),'[]') from case_responses z where z.record_id=rid),'decisions',(select coalesce(jsonb_agg(to_jsonb(z)),'[]') from case_decisions z where z.record_id=rid));end if;
  if p_action='document_read' then
- select to_jsonb(x) into outj from documents x where x.id=(p_payload->>'id')::uuid and x.group_id=g;
+ select to_jsonb(x) into outj from documents x where x.id=(p_payload->>'id')::uuid and x.group_id=g and (x.kind='minutes' or privileged or exists(select 1 from handover_plans hp join handover_items hi on hi.plan_id=hp.id join public.cz_b1_mandates m on m.id=hi.old_mandate where hp.record_id=x.record_id and (hi.new_member=p_actor or m.member_id=p_actor)));
  if not found then raise exception 'forbidden';end if;return outj;
  end if;
  if p_action='certificate_read' then
@@ -150,6 +150,12 @@ begin
  update trust_formula set approved_by=p_actor,approved_at=now() where id=(p_payload->>'id')::uuid and group_id=g and proposed_by<>p_actor and approved_at is null returning id into target;
  if target is null then raise exception 'forbidden';end if;
  end if;
+ elsif p_action='election_appeal' then
+ eid:=(p_payload->>'election_id')::uuid;phase_no:=(p_payload->>'round')::int;
+ select * into el from elections where id=eid and group_id=g for update;
+ if not found or not exists(select 1 from electors where election_id=eid and member_id=p_actor) or not exists(select 1 from round_results where election_id=eid and round=phase_no) or coalesce(length(trim(p_payload->>'statement')),0)<3 or not exists(select 1 from records mm where mm.id=el.meeting_id and mm.group_id=g) then raise exception 'invalid_appeal';end if;
+ insert into records(group_id,kind,owner,parent_id,state,payload) values(g,'appeal',p_actor,el.meeting_id,'submitted',p_payload-'group_id') returning id into target;
+ insert into events(record_id,actor,action,version,detail) values(target,p_actor,p_action,1,jsonb_build_object('election_id',eid,'round',phase_no));
  elsif p_action in ('result_observation','runoff_observation') then
  eid:=(p_payload->>'election_id')::uuid;phase_no:=(p_payload->>'round')::int;
  if not exists(select 1 from elections x join round_results y on y.election_id=x.id where x.group_id=g and x.id=eid and y.round=phase_no) or coalesce(length(trim(p_payload->>'reason')),0)<3 then raise exception 'invalid_observation';end if;
@@ -195,6 +201,9 @@ begin
  select * into d from case_decisions x where x.record_id=rid order by phase desc limit 1;
  if not found or d.appeal_until>=now() then raise exception 'appeal_window_open';end if;
  newstate:='closed';
+ if r.kind='appeal' and d.outcome in ('upheld','amended') then
+ update elections set state='suspended' where group_id=g and id=(r.payload->>'election_id')::uuid and state in ('final','round_closed');
+ end if;
  if r.kind='discipline_case' and r.subject is not null and d.outcome='upheld' then
  insert into verified_facts(group_id,member_id,dimension,source_id,positive,occurred_at) values(g,r.subject,'discipline',rid,false,now()) on conflict do nothing;end if;
  else
@@ -242,7 +251,7 @@ begin
  insert into handover_plans(group_id,record_id,proposer,effective_at,rule_version) values(g,rid,p_actor,(p_payload->>'effective_at')::timestamptz,(p_payload->>'rule_version')::int) returning id into pid;
  for v in select value from jsonb_array_elements(j) loop
  mid:=(v->>'old_mandate')::uuid;u:=(v->>'new_member')::uuid;eid:=(v->>'election_id')::uuid;
- if not member_ok(g,u) or not exists(select 1 from public.cz_b1_mandates m join elections ee on ee.id=eid and ee.group_id=g and ee.post=m.role and ee.state='final' join round_results rr on rr.election_id=ee.id and rr.round=ee.round join candidates cc on cc.election_id=ee.id and cc.candidate_id::text=rr.result->>'winner' and cc.member_id=u where m.id=mid and m.group_id=g and m.state='accepted' and m.member_id<>u and (m.expires_at is null or m.expires_at>now())) then raise exception 'invalid_final_result';end if;
+ if not member_ok(g,u) or not exists(select 1 from public.cz_b1_mandates m join elections ee on ee.id=eid and ee.group_id=g and ee.post=m.role and ee.state='final' and not exists(select 1 from records ap where ap.group_id=g and ap.kind='appeal' and ap.payload->>'election_id'=ee.id::text and ap.state<>'closed') join round_results rr on rr.election_id=ee.id and rr.round=ee.round join candidates cc on cc.election_id=ee.id and cc.candidate_id::text=rr.result->>'winner' and cc.member_id=u where m.id=mid and m.group_id=g and m.state='accepted' and m.member_id<>u and (m.expires_at is null or m.expires_at>now())) then raise exception 'invalid_final_result';end if;
  insert into handover_items(plan_id,old_mandate,new_member,election_id) values(pid,mid,u,eid);
  end loop;
  target:=pid;
@@ -270,7 +279,7 @@ begin
  if hp.state<>'approved' or hp.effective_at>now() or not privileged or hp.reviewer is distinct from p_actor or not exists(select 1 from public.cz_b1_groups where id=g and version=hp.rule_version) then raise exception 'invalid_apply';end if;
  -- Existing B1 creator bypass and B2 responsibility transfers are deliberately fail-closed until their compatible domain rules exist.
  if exists(select 1 from handover_items x join public.cz_b1_mandates m on m.id=x.old_mandate join public.cz_b1_groups gg on gg.id=g where x.plan_id=pid and (m.member_id=gg.creator or m.role in ('treasurer','contributions'))) then raise exception 'legacy_or_financial_handover_requires_compatible_authorization';end if;
- if exists(select 1 from handover_items x join public.cz_b1_mandates m on m.id=x.old_mandate join elections ee on ee.id=x.election_id where x.plan_id=pid and (m.state<>'accepted' or coalesce(m.expires_at<=now(),false) or not member_ok(g,x.new_member) or ee.state<>'final' or not x.new_consent or not x.old_consent)) then raise exception 'stale_plan';end if;
+ if exists(select 1 from handover_items x join public.cz_b1_mandates m on m.id=x.old_mandate join elections ee on ee.id=x.election_id where x.plan_id=pid and (m.state<>'accepted' or coalesce(m.expires_at<=now(),false) or not member_ok(g,x.new_member) or ee.state<>'final' or exists(select 1 from records ap where ap.group_id=g and ap.kind='appeal' and ap.payload->>'election_id'=ee.id::text and ap.state<>'closed') or not x.new_consent or not x.old_consent)) then raise exception 'stale_plan';end if;
  if exists(select 1 from handover_items x join public.cz_b1_mandates m on m.id=x.old_mandate join public.cz_b1_mandates other on other.group_id=g and other.member_id=x.new_member and other.state='accepted' and (other.expires_at is null or other.expires_at>now()) where x.plan_id=pid and (other.role=m.role or (m.role='controller' and other.role in ('treasurer','contributions')) or (m.role in ('treasurer','contributions') and other.role='controller')) and not exists(select 1 from handover_items y where y.plan_id=pid and y.old_mandate=other.id)) then raise exception 'incompatible_roles';end if;
  if exists(select 1 from handover_items a join handover_items b on a.plan_id=b.plan_id and a.new_member=b.new_member and a.old_mandate<>b.old_mandate join public.cz_b1_mandates m on m.id=a.old_mandate join public.cz_b1_mandates n on n.id=b.old_mandate where a.plan_id=pid and (m.role=n.role or (m.role='controller' and n.role in ('treasurer','contributions')))) then raise exception 'incompatible_roles';end if;
  update public.cz_b1_mandates set state='revoked' where id in (select old_mandate from handover_items where plan_id=pid);

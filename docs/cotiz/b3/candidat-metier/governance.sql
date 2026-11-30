@@ -62,7 +62,7 @@ create table cotiz_b3_private.notices(
 );
 create table cotiz_b3_private.trust_shares(
  id uuid primary key default gen_random_uuid(), group_id uuid not null, owner uuid not null, recipient uuid not null,
- attributes text[] not null check(cardinality(attributes)>0 and attributes <@ array['history','cycles','turns']::text[]),
+ attributes text[] not null check(cardinality(attributes)>0 and attributes <@ array['history','cycles','turns','score','formula_version','components']::text[]),
  expires_at timestamptz not null, revoked_at timestamptz, check(owner<>recipient)
 );
 create table cotiz_b3_private.certificates(
