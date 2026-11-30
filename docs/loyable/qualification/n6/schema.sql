@@ -1014,7 +1014,7 @@ begin
   raw:=decode(x->>'content','base64');
   if octet_length(raw) not between 1 and 2097152 or encode(sha256(raw),'hex') is distinct from x->>'sha256' or mt not in ('image/jpeg','image/png','application/pdf') then raise exception 'invalid media';end if;
   perform pg_advisory_xact_lock(hashtextextended(k||target_object::text,0));
-  if (select count(*) from public.ly_n6_media m where m.object_id=target_object and m.kind=k and not m.withdrawn)>=case when k='listing_photo' then 6 else 20 end then skipped:=skipped+1;continue;end if;
+  if (select count(*) from public.ly_n6_media m where m.object_id=target_object and m.kind=k and not m.withdrawn)>=(case when k='listing_photo' then 6 else 20 end) then skipped:=skipped+1;continue;end if;
   insert into public.ly_n6_media(id,org_id,object_id,kind,actor,mime,bytes,published) values(row_id,p_org,target_object,k,p_actor,mt,raw,false) on conflict(id) do nothing;
   if found then inserted:=inserted+1;else skipped:=skipped+1;end if;
  end loop;
