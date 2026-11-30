@@ -39,7 +39,7 @@ private fun eventId()=UUID.randomUUID().toString()
  tabs.forEach{(id,label)->TextButton(onClick={tab=if(tab==id)"" else id},enabled=!busy){Text(label)}}
  TextButton(enabled=!busy,onClick={run{call("n6_locale_set",data("locale" to locale))}}){Text(t[5]+" · "+t[25])}
  when(tab){
- "backup"->OwnerBackupPanel(api,s,locale)
+ "backup"->key(s){OwnerBackupPanel(api,s,locale)}
  "assistant"->OwnerInsightPanel(api,s,locale)
  "faq"->LoyableFaq(locale)
  "notifications"->key(tab){
