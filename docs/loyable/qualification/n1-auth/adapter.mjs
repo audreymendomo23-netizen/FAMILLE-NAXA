@@ -3,6 +3,8 @@ import {verifyNaxaEnvelope} from "../n6/naxa-envelope.mjs";
 import {handleBillingAction,billingActions} from "../n2/billing-handler.mjs";
 import {parseSubscriptionCredit} from "../n2/subscription-credit.mjs";
 import {privateAttachment,privateActions} from "../n3/private-storage.mjs";
+import {marketReply,cleanCriteria} from "../n6/market-ai.mjs";
+import {verifyMarket} from "../n6/market-ai-proof.mjs";
 import {businessPlan,enhanceBusinessPlan} from "../n6/ai-business.mjs";
 import {createAiPriority} from "../n6/ai-priority.mjs";
 import {n4BackupStorage} from "../n6/n4-backup-storage.mjs";
@@ -13,7 +15,7 @@ const idFormat=/^LY-[A-Z0-9]{4,12}$/;
 const hash=async x=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))).map(b=>b.toString(16).padStart(2,"0")).join("");
 const reply=(status,body)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
 function claim(token,key){try{const p=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(atob(p.padEnd(Math.ceil(p.length/4)*4,"=")))[key]}catch{return null}}
-export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnostic=()=>{},mediaOrigin="",mediaAuthSecret="",recordingBucket="",turnUrls="",turnSecret="",supportCallbackSecret="",servicesCallbackSecret="",geminiApiKey="",geminiEnabled=false,geminiModel="gemini-2.5-flash-lite"}){
+export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnostic=()=>{},mediaOrigin="",mediaAuthSecret="",recordingBucket="",turnUrls="",turnSecret="",supportCallbackSecret="",servicesCallbackSecret="",geminiApiKey="",geminiEnabled=false,geminiModel="gemini-2.5-flash-lite",marketAiSecret=""}){
  if(!url||!anonKey||!serviceKey)throw Error("CONFIG");
  const prioritize=createAiPriority({apiKey:geminiApiKey,enabled:geminiEnabled,model:geminiModel,fetcher});
  const base=url.replace(/\/$/,"");
@@ -182,6 +184,15 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     if(!uuid.test(body.input?.listing_id??"")||!uuid.test(body.input?.event_id??""))deny();
     const result=await rpc("ly_n5_market_detail",{p_listing:body.input.listing_id,p_event:body.input.event_id});
     if(!result)deny();return reply(200,{ok:true,data:result});
+   }
+   if(action==="n6_market_ai"){
+    const p=body.input;
+    if(!p||typeof p!=="object"||Array.isArray(p)||Object.keys(p).some(k=>!["message","criteria"].includes(k))||typeof p.message!=="string"||!p.message.trim()||p.message.length>500||!await verifyMarket(marketAiSecret,body.market_proof,p))deny();
+    const criteria=cleanCriteria(p.criteria??{});
+    const left=await rpc("ly_n6_market_ai_take",{p_key:body.market_proof.key,p_nonce:body.market_proof.nonce});
+    if(!Number.isInteger(left)||left<0||left>19)return reply(429,{message:"Quota atteint."});
+    const result=await marketReply(p.message,criteria,filters=>rpc("ly_n5_market_search",{p:filters}));
+    return reply(200,{ok:true,data:{...result,remaining:left}});
    }
    if(action==="n5_marketplace_public"){
     if(!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
