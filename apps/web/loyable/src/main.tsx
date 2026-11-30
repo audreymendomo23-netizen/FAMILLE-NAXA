@@ -14,7 +14,7 @@ import {PrivateDraftPanel} from "./private-draft-panel";
 import {PropertyWorkspace} from "./property-workspace";
 import {TenantDossiers} from "./tenant-dossiers";
 import {B5Pages,PublicMarketplace} from "./b5-pages";
-import {Marketplace,LandlordMarketplace} from "./marketplace";
+import {Marketplace} from "./marketplace";
 import "./b5-pages.css";
 import {PropertyAdvanced} from "./property-advanced";
 import {ReceiptArchive,ReceiptHistory} from "./receipt-panel";

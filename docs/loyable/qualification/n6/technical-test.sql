@@ -21,7 +21,31 @@ begin
   insert into public.ly_auth_operators(account_id) values(agent);
   insert into public.ly_auth_sites(id,org_id,name) values(site,o,'Technical site');
   if public.ly_n6_account(a,o,d) is distinct from true or public.ly_n6_account(a,o,bd) is distinct from false then raise exception 'device boundary';end if;
-  if domain='notifications' then
+  if domain='marketplace' then
+   insert into public.ly_bill_subscription(org_id,room_count,paid_rooms,valid_until) values(o,1,1,now()+interval '1 day'),(other_org,1,1,now()+interval '1 day');
+   insert into public.ly_property_unit(id,org_id,site_id,label) values(unit_id,o,site,'Vacant test');
+   insert into public.ly_n5_listing(id,org_id,unit_id,actor,title,description,city,neighborhood,property_type,rent,partner,state) values(listing_id,o,unit_id,a,'Studio test','Description fixture only','Douala','Akwa','studio',65000,true,'draft');
+   p:=jsonb_build_object('record_id',listing_id,'expected_revision',1,'event_id',eid,'confirmed',true,'location_confirmed',true,'gps_mode','approx','gps_lat',4.085123,'gps_lon',9.745678,'gps_accuracy',8,'caution',50000,'advance_months',6,'phone','+237600000001','whatsapp','+237600000002','phone_consent',true,'whatsapp_consent',true);
+   if public.ly_n5_application(b,other_org,bd,'n5_listing_configure',p) is not null or public.ly_n5_application(a,o,d,'n5_listing_configure',p||'{"location_confirmed":false}') is not null or public.ly_n5_application(a,o,d,'n5_listing_configure',p||'{"whatsapp_consent":false}') is not null then raise exception 'GPS consent/ACL';end if;
+   r:=public.ly_n5_application(a,o,d,'n5_listing_configure',p);if r->>'revision' is distinct from '2' then raise exception 'GPS configuration %',r;end if;
+   r:=public.ly_n5_application(a,o,d,'n5_listing_publish',jsonb_build_object('record_id',listing_id,'event_id',gen_random_uuid(),'confirmed',true));if r->>'state' is distinct from 'published' then raise exception 'publish %',r;end if;
+   r:=public.ly_n5_market_search('{"max_rent":65000,"max_caution":50000}') ->'rows'->0;
+   if (r->>'latitude')::numeric is distinct from 4.09::numeric or (r->>'longitude')::numeric is distinct from 9.75::numeric or r ?| array['gps_lat','gps_lon','gps_accuracy','org_id','unit_id','actor'] or r->>'public_whatsapp' is distinct from '+237600000002' then raise exception 'GPS public projection %',r;end if;
+   if jsonb_array_length(public.ly_n5_market_search('{"max_caution":49999}')->'rows')<>0 then raise exception 'budget filter';end if;
+   p:=jsonb_build_object('event_id',tid,'listing_id',listing_id,'listing_revision',r->>'revision','consent',true,'full_name','Test Person','age',28,'profession','Test profession','occupants',2,'rent',60000,'advance_months',3,'whatsapp','+237600000003','wait_hours',48);
+   if public.ly_n6_market_submit(p||'{"consent":false}') is not null then raise exception 'proposal consent';end if;
+   r:=public.ly_n6_market_submit(p);if r->>'received' is distinct from 'true' or r ?| array['whatsapp','age','full_name','org_id'] or public.ly_n6_market_submit(p) is distinct from r then raise exception 'proposal receipt/replay %',r;end if;
+   if public.ly_n6_market_submit(p||jsonb_build_object('event_id',gen_random_uuid())) is not null or public.ly_n6_market_submit(p||'{"rent":55000}') is not null then raise exception 'proposal duplicate/collision';end if;
+   if (select count(*) from public.ly_n6_notification where event_id=tid and account_id=a)<>1 or exists(select 1 from public.ly_n6_notification where event_id=tid and account_id<>a) then raise exception 'proposal notification scope';end if;
+   r:=public.ly_n6_market_owner(b,other_org,bd,'n6_market_proposals','{}');if jsonb_array_length(r->'rows') is distinct from 0 then raise exception 'foreign proposal list';end if;
+   r:=public.ly_n6_market_owner(a,o,d,'n6_market_proposals','{}');if r->'rows'->0->>'full_name' is distinct from 'Test Person' then raise exception 'owner inbox %',r;end if;
+   p:=jsonb_build_object('id',tid,'decision','interested','confirmed',true);
+   if public.ly_n6_market_owner(b,other_org,bd,'n6_market_decide',p) is not null then raise exception 'foreign decision';end if;
+   r:=public.ly_n6_market_owner(a,o,d,'n6_market_decide',p);if r->>'state' is distinct from 'interested' or public.ly_n6_market_owner(a,o,d,'n6_market_decide',p) is distinct from r or public.ly_n6_market_owner(a,o,d,'n6_market_decide',p||'{"decision":"declined"}') is not null then raise exception 'decision replay/conflict';end if;
+   update public.ly_bill_subscription set valid_until=now()-interval '1 minute' where org_id=o;
+   if jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>0 or public.ly_n6_market_owner(a,o,d,'n6_market_proposals','{}') is not null then raise exception 'suspension';end if;
+   raise notice 'LOYABLE_MARKETPLACE_GPS_BUDGET_PROPOSAL_PASS';
+  elsif domain='notifications' then
    perform public.ly_n6_emit(eid,o,'rent.due',eid,site,null,null,null,array['owner']);
    perform public.ly_n6_emit(eid,o,'rent.due',eid,site,null,null,null,array['owner']);
    if (select count(*) from public.ly_n6_notification where event_id=eid)<>1 or (select count(*) from public.ly_n6_delivery where event_id=eid)<>1 then raise exception 'outbox dedup';end if;

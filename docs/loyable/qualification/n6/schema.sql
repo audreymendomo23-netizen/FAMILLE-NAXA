@@ -909,13 +909,14 @@ declare v public.ly_n6_market_proposal; l public.ly_n5_listing; r jsonb; decisio
 begin
  if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_accounts where id=p_actor and org_id=p_org and role_code='owner') then return null;end if;
  if p_op='n6_market_proposals' then
-  update public.ly_n6_market_proposal x set state=case when x.expires_at<=now() then 'expired' else 'unavailable' end where x.org_id=p_org and x.state='pending' and (x.expires_at<=now() or not public.ly_n5_listing_visible(x.listing_id));
+  update public.ly_n6_market_proposal x set state=case when x.expires_at<=now() then 'expired' else 'unavailable' end where x.org_id=p_org and x.state='pending' and (x.expires_at<=now() or exists(select 1 from public.ly_n5_listing l where l.id=x.listing_id and (l.state='withdrawn' or not public.ly_n5_unit_available(l.unit_id,l.org_id))));
   select jsonb_build_object('rows',coalesce(jsonb_agg(to_jsonb(z)),'[]'::jsonb)) into r from (select id,listing_id,listing_title,city,neighborhood,initial_rent,caution,initial_advance,full_name,age,profession,occupants,rent,advance_months,whatsapp,expires_at,state from public.ly_n6_market_proposal where org_id=p_org order by created_at desc,id limit 100)z;return r;
  end if;
  if p_op<>'n6_market_decide' or p->'confirmed' is distinct from 'true'::jsonb then return null;end if;
  decision:=p->>'decision';if decision is null or decision not in ('interested','declined') then return null;end if;
- select * into v from public.ly_n6_market_proposal where id=(p->>'id')::uuid and org_id=p_org for update;if not found then return null;end if;
+ select * into v from public.ly_n6_market_proposal where id=(p->>'id')::uuid and org_id=p_org;if not found then return null;end if;
  select * into l from public.ly_n5_listing where id=v.listing_id and org_id=p_org for update;if not found then return null;end if;
+ select * into v from public.ly_n6_market_proposal where id=v.id and org_id=p_org for update;if not found then return null;end if;
  if v.state=decision and v.decision_actor=p_actor then return jsonb_build_object('id',v.id,'state',v.state);end if;
  if v.state<>'pending' or v.expires_at<=now() or not public.ly_n5_listing_visible(l.id) then return null;end if;
  update public.ly_n6_market_proposal set state=decision,decision_at=now(),decision_actor=p_actor where id=v.id;

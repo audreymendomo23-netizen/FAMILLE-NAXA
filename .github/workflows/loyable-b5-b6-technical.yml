@@ -37,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        domain: [acl, notifications, support, media, residual, maintenance]
+        domain: [acl, notifications, support, media, residual, maintenance, marketplace]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     services:
