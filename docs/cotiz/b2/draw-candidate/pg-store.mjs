@@ -113,8 +113,10 @@ export class PgDraw{
    const acknowledgements=await q("select data from public.cz_draw_events where cycle_id=$1 and event_key like 'participation:%' order by event_key",[cycle]);
    const role=manager?'organizer':keyRow&&frozen?.trust?.controller?.id===keyRow.alias?'controller':'member';
    const requests=await q("select data from public.cz_draw_events where cycle_id=$1 and event_key like 'recovery_request:%' order by event_key",[cycle]);
+   const requests2=await q("select data from public.cz_draw_events where cycle_id=$1 and event_key like 'continuity_request:%' order by event_key",[cycle]);
+   const continuity=await Promise.all(requests2.map(async x=>({request:x.data,votes:(await q("select data from public.cz_draw_events where cycle_id=$1 and event_key like $2 order by event_key",[cycle,'continuity_vote:'+x.data.alias+':%'])).map(v=>v.data),granted:await get('continuity_granted:'+x.data.alias)})));
    const recoveries=await Promise.all(requests.map(async x=>({request:x.data,organizer:await get('recovery_organizer:'+x.data.alias),controller:await get('recovery_controller:'+x.data.alias),granted:await get('recovery_granted:'+x.data.alias)})));
-   return {alias:keyRow?.alias??null,role,ownParts,counts,timestampConfigured:!!this.timestampTrust,timestamp:await get('timestamp'),recovery:recoveries.filter(x=>x.request.alias===keyRow?.alias||role!=='member'),acknowledgements:acknowledgements.map(x=>x.data),serverTime:await now(),state:result?'RESULT_PUBLISHED':!frozen?'WAITING_FOR_FREEZE':approvals.every(Boolean)?'COMMITTED_WAITING_BEACON':await now()>roundTime(frozen.manifest.round)-120000?'EXPIRED_NO_REROLL':'FROZEN_WAITING_APPROVALS',frozen,approvals,disputes,official:!!official,officialPublication:official?{commitment:official.commitment,at:official.at,release:official.release}:null,officialReviewConfigured:!!this.officialRelease,financialActivity:false};
+   return {alias:keyRow?.alias??null,role,ownParts,counts,timestampConfigured:!!this.timestampTrust,timestamp:await get('timestamp'),continuity:continuity.filter(x=>x.request.alias===keyRow?.alias||!!frozen?.trust?.members.some(y=>y.id===keyRow?.alias&&y.parts>0)),recovery:recoveries.filter(x=>x.request.alias===keyRow?.alias||role!=='member'),acknowledgements:acknowledgements.map(x=>x.data),serverTime:await now(),state:result?'RESULT_PUBLISHED':!frozen?'WAITING_FOR_FREEZE':approvals.every(Boolean)?'COMMITTED_WAITING_BEACON':await now()>roundTime(frozen.manifest.round)-120000?'EXPIRED_NO_REROLL':'FROZEN_WAITING_APPROVALS',frozen,approvals,disputes,official:!!official,officialPublication:official?{commitment:official.commitment,at:official.at,release:official.release}:null,officialReviewConfigured:!!this.officialRelease,financialActivity:false};
   }
   assert(frozen,'NOT_FROZEN');const {manifest:m,trust}=frozen;validateTrust(trust,m);assert(frozen.commitment===commitment(m),'INVALID_COMMITMENT');
   const receipt=async()=>{const approvals=await Promise.all(['organizer','controller'].map(get));return validateReceipt({manifest:m,commitment:frozen.commitment,approvals},trust)};
@@ -141,6 +143,40 @@ export class PgDraw{
    const o=await get('recovery_organizer:'+req.alias),c=await get('recovery_controller:'+req.alias);
    if(o&&c)await put('recovery_granted:'+req.alias,{...req,organizer:o,controller:c});
    return decision;
+  }
+  // Recover future signing rights only after both original draw approvals exist.
+  // Never replace historical frozen keys, approvals, commitments or results.
+  const cm=(kind,req,witness='')=>encoded([VERSION,kind,group,cycle,frozen.commitment,req.alias,req.fingerprint,witness]);
+  const ck=async alias=>{
+   const grant=await get('continuity_granted:'+alias);if(!grant)return null;
+   const req=await get('continuity_request:'+alias);
+   assert(req&&req.alias===alias&&req.fingerprint===grant.fingerprint&&req.publicKey===grant.publicKey&&Array.isArray(grant.votes)&&grant.votes.length===2&&new Set(grant.votes.map(v=>v.witness)).size===2&&publicKey(grant.publicKey).fingerprint===grant.fingerprint,'BAD_RECOVERY_PROOF');
+   assert(grant.votes.every(v=>v.witness!==alias&&trust.members.some(t=>t.id===v.witness&&t.parts>0&&verifyMessage(publicKey(t.publicKey).key,cm('CONTINUITY_WITNESS',req,v.witness),Buffer.from(v.signature,'hex')))),'BAD_RECOVERY_PROOF');
+   return grant;
+  };
+  if(action==='continuity_request'){
+   assert(keyRow&&trust.members.some(t=>t.id===keyRow.alias),'RECOVERY_ROLE_FORBIDDEN');await receipt();
+   const live=await snapshot();validateTrust(live.trust,m);
+   const k=publicKey(payload.publicKey),req={alias:keyRow.alias,publicKey:k.pem,fingerprint:k.fingerprint};
+   assert(k.fingerprint!==keyRow.fingerprint&&typeof payload.signature==='string'&&/^[a-f0-9]{128}$/.test(payload.signature)&&verifyMessage(k.key,cm('CONTINUITY_REQUEST',req),Buffer.from(payload.signature,'hex')),'BAD_RECOVERY_PROOF');
+   assert(trust.members.filter(t=>t.id!==req.alias&&t.parts>0).length>=2,'CONTINUITY_WITNESSES_REQUIRED');
+   assert(!await one('select 1 from public.cz_draw_keys where cycle_id=$1 and fingerprint=$2',[cycle,k.fingerprint]),'RECOVERY_KEY_IN_USE');
+   assert(!await one("select 1 from public.cz_draw_events where cycle_id=$1 and (event_key like 'continuity_request:%' or event_key like 'recovery_request:%') and data->>'fingerprint'=$2 and data->>'alias'<>$3",[cycle,k.fingerprint,req.alias]),'RECOVERY_KEY_IN_USE');
+   return put('continuity_request:'+req.alias,req);
+  }
+  if(action==='continuity_vote'){
+   await receipt();const live=await snapshot();validateTrust(live.trust,m);
+   assert(keyRow&&trust.members.some(t=>t.id===keyRow.alias&&t.parts>0)&&payload.alias!==keyRow.alias&&ALIAS.test(payload.alias||''),'ROLE_FORBIDDEN');
+   const req=await get('continuity_request:'+payload.alias);assert(req,'BAD_RECOVERY_PROOF');
+   assert(!await get('continuity_granted:'+keyRow.alias)&&!recoveryGranted,'ROLE_FORBIDDEN');
+   const vote={witness:keyRow.alias,signature:payload.signature};
+   assert(typeof vote.signature==='string'&&/^[a-f0-9]{128}$/.test(vote.signature)&&verifyMessage(publicKey(keyRow.public_key).key,cm('CONTINUITY_WITNESS',req,vote.witness),Buffer.from(vote.signature,'hex')),'BAD_RECOVERY_PROOF');
+   const existing=await ck(req.alias);
+   if(existing){assert(existing.votes.some(v=>isDeepStrictEqual(v,vote)),'IMMUTABLE_CONFLICT');return existing}
+   await put('continuity_vote:'+req.alias+':'+vote.witness,vote);
+   const votes=(await q("select data from public.cz_draw_events where cycle_id=$1 and event_key like $2 order by event_key",[cycle,'continuity_vote:'+req.alias+':%'])).map(v=>v.data);
+   if(votes.length===2)return put('continuity_granted:'+req.alias,{...req,votes,at:await now()});
+   return {pending:true,witness:vote.witness};
   }
   if(action==='publish_official'){
    // No request field can supply trust, override evidence, or enable official mode.
@@ -229,14 +265,23 @@ export class PgDraw{
    return docs.map(d=>({name:d.name,data:Buffer.from(d.bytes).toString('base64')}));
   }
   if(action==='contest'){
-   const contest=payload.contest;checkContest(m,contest,trust);assert(keyRow?.alias===contest.actor&&contest.at<=await now(),'CONTEST_FORBIDDEN');
+   const contest=payload.contest;assert(contest&&keyRow?.alias===contest.actor&&contest.at<=await now(),'CONTEST_FORBIDDEN');
+   const old=await get('contest:'+contest.actor);if(old){assert(isDeepStrictEqual(old,contest),'IMMUTABLE_CONFLICT');return old}
+   const grant=await ck(contest.actor);if(grant)assert(contest.at>=grant.at,'BAD_RECOVERY_PROOF');
+   checkContest(m,contest,trust,grant?.publicKey);
+   if(grant)await put('contest_key:'+contest.actor,{fingerprint:grant.fingerprint});
    return put('contest:'+contest.actor,contest);
   }
   if(action==='resolve'){
    assert(typeof payload.member==='string'&&ALIAS.test(payload.member),'INVALID_MEMBER');
    const contest=await get('contest:'+payload.member);assert(contest,'NO_CONTEST');
-   const r=payload.resolution;checkResolution(m,contest,r,trust);
-   const live=await snapshot();validateTrust(live.trust,m);assert(actor===live.controllerId&&keyRow?.alias===r.actor&&r.at<=await now(),'RESOLUTION_FORBIDDEN');
+   const r=payload.resolution;const live=await snapshot();validateTrust(live.trust,m);assert(r&&actor===live.controllerId&&keyRow?.alias===r.actor&&r.at<=await now(),'RESOLUTION_FORBIDDEN');
+   const old=await get('resolution:'+contest.actor);if(old){assert(isDeepStrictEqual(old,r),'IMMUTABLE_CONFLICT');return old}
+   const stored=await get('contest_key:'+contest.actor),cg=stored?await ck(contest.actor):null;
+   if(stored)assert(cg&&cg.fingerprint===stored.fingerprint,'BAD_RECOVERY_PROOF');
+   const grant=await ck(r.actor);if(grant)assert(r.at>=grant.at,'BAD_RECOVERY_PROOF');
+   checkResolution(m,contest,r,trust,cg?.publicKey,grant?.publicKey);
+   if(grant)await put('resolution_key:'+contest.actor,{fingerprint:grant.fingerprint});
    return put('resolution:'+contest.actor,r);
   }
   throw Error('INVALID_ACTION');

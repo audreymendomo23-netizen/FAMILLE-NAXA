@@ -133,17 +133,17 @@ const challengeMessage=(m,actor,code,evidenceHash,at)=>pack([VERSION,'CONTEST',c
 export function signContest(m,actor,code,evidenceHash,at,key){
  return {actor,code,evidenceHash,at,signature:signMessage(key,challengeMessage(m,actor,code,evidenceHash,at)).toString('hex')};
 }
-export function checkContest(m,c,trust){
+export function checkContest(m,c,trust,authorizedKey=null){
  validateTrust(trust,m);const member=trust.members.find(a=>a.id===c?.actor);
  insist(exact(c,['actor','code','evidenceHash','at','signature'])&&member&&['ELIGIBILITY','COMMITMENT','RESULT','OTHER'].includes(c.code)&&isHash(c.evidenceHash)&&integer(c.at)&&c.at>=roundTime(m.round)&&isSig(c.signature),'INVALID_CONTEST');
- insist(verifyMessage(asPublic(member.publicKey),challengeMessage(m,c.actor,c.code,c.evidenceHash,c.at),Buffer.from(c.signature,'hex')),'BAD_CONTEST_SIGNATURE');return c;
+ insist(verifyMessage(asPublic(authorizedKey??member.publicKey),challengeMessage(m,c.actor,c.code,c.evidenceHash,c.at),Buffer.from(c.signature,'hex')),'BAD_CONTEST_SIGNATURE');return c;
 }
 const resolutionMessage=(m,c,actor,decision,noteHash,at)=>pack([VERSION,'RESOLVE',commitment(m),digest([c.actor,c.code,c.evidenceHash,c.at,c.signature]),actor,decision,noteHash,at]);
 export function signResolution(m,c,actor,decision,noteHash,at,key){
  return {actor,decision,noteHash,at,signature:signMessage(key,resolutionMessage(m,c,actor,decision,noteHash,at)).toString('hex')};
 }
-export function checkResolution(m,c,r,trust){
- checkContest(m,c,trust);
+export function checkResolution(m,c,r,trust,contestKey=null,resolutionKey=null){
+ checkContest(m,c,trust,contestKey);
  insist(exact(r,['actor','decision','noteHash','at','signature'])&&r.actor===trust.controller.id&&r.actor!==c.actor&&['REJECTED','UPHELD_MANUAL_REVIEW'].includes(r.decision)&&isHash(r.noteHash)&&integer(r.at)&&r.at>=c.at&&isSig(r.signature),'INVALID_RESOLUTION');
- insist(verifyMessage(asPublic(trust.controller.publicKey),resolutionMessage(m,c,r.actor,r.decision,r.noteHash,r.at),Buffer.from(r.signature,'hex')),'BAD_RESOLUTION_SIGNATURE');return r;
+ insist(verifyMessage(asPublic(resolutionKey??trust.controller.publicKey),resolutionMessage(m,c,r.actor,r.decision,r.noteHash,r.at),Buffer.from(r.signature,'hex')),'BAD_RESOLUTION_SIGNATURE');return r;
 }

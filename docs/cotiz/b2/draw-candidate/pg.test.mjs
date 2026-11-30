@@ -32,7 +32,7 @@ try{
  async function register(id,x){return test.run(x.token,'register_key',group,id,{publicKey:x.publicKey,signature:signRegistration(group,id,x.actor,x.publicKey,x.key)})}
  const live=await cycle();
  // Exhaustive endpoint inventory: every exposed DRAW action must refuse foreign and anonymous identities.
- const actions=['status','register_key','freeze','approve','participate','receipt','recover_request','recover_approve','proposed_turns','publish_official','timestamp_request','timestamp_submit','finalize','certificate','verify','export','contest','resolve'];
+ const actions=['status','register_key','freeze','approve','participate','receipt','recover_request','recover_approve','continuity_request','continuity_vote','proposed_turns','publish_official','timestamp_request','timestamp_submit','finalize','certificate','verify','export','contest','resolve'];
  let denied=0;
  for(const action of actions){
   for(const token of [foreign.token,'invalid-token']){
@@ -129,6 +129,9 @@ try{
  assert.equal((await q('select count(*)::int n from public.cz_draw_events where cycle_id=$1',[historical]))[0].n,persisted);
  console.log('COTIZ_DRAW_RECOVERY_CONCURRENT_REPLAY_RESULT_IMMUTABILITY_PASS');
  assert.equal((await q('select count(*)::int n from public.cz_b2_turns where cycle_id=$1',[historical]))[0].n,0);
+ // Separate synthetic cycle for continuity of controller and contestation after loss.
+ const {runContinuityRecipe}=await import('./continuity.test.mjs');
+ await runContinuityRecipe({q,test,group,cycle,register,a,b,c,foreign,beacon});
  // Qualification of official publication with synthetic independent-review key,
  // external timestamp, actual future beacon, and isolated database only.
  const {runOfficialPublicationRecipe}=await import('./official-publish.test.mjs');
