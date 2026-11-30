@@ -3,7 +3,7 @@ begin;
 create table public.ly_bridge_ns_provider(provider_id uuid primary key,org_id uuid not null,site_id uuid not null,category text not null check(category in ('repair','carpentry')),city text not null,active boolean not null default false,foreign key(site_id,org_id) references public.ns_sites(id,org_id));
 create table public.ly_bridge_ns_mission(id uuid primary key,mode text not null check(mode in ('invite','publish')),category text not null,city text not null,neighborhood text not null,description text not null check(length(trim(description)) between 10 and 2000),state text not null default 'offered' check(state in ('offered','accepted','refused','withdrawn','completed')),provider_id uuid references public.ly_bridge_ns_provider(provider_id),created_at timestamptz not null default now());
 create table public.ly_bridge_ns_offer(mission_id uuid not null references public.ly_bridge_ns_mission(id),provider_id uuid not null references public.ly_bridge_ns_provider(provider_id),primary key(mission_id,provider_id));
-create table public.ly_bridge_ns_message(id uuid primary key,mission_id uuid not null references public.ly_bridge_ns_mission(id),conversation_id uuid not null,body text not null check(length(trim(body)) between 1 and 2000),created_at timestamptz not null default now());
+create table public.ly_bridge_ns_message(id uuid primary key,mission_id uuid not null references public.ly_bridge_ns_mission(id),conversation_id uuid not null,body text not null check(length(trim(body)) between 1 and 2000),author_role text not null default 'landlord' check(author_role in ('landlord','provider')),read_at timestamptz,created_at timestamptz not null default now());
 create table public.ly_bridge_ns_quote(id uuid primary key,mission_id uuid not null references public.ly_bridge_ns_mission(id),provider_id uuid not null references public.ly_bridge_ns_provider(provider_id),version integer not null check(version>0),parent_id uuid references public.ly_bridge_ns_quote(id),detail jsonb not null,amount bigint not null check(amount between 1 and 1000000000),valid_until timestamptz not null,created_at timestamptz not null default now(),unique(mission_id,version));
 create table public.ly_bridge_ns_quote_decision(quote_id uuid primary key,mission_id uuid not null references public.ly_bridge_ns_mission(id),provider_id uuid not null references public.ly_bridge_ns_provider(provider_id),version integer not null check(version>0),decision text not null check(decision in ('approved','revision_requested','declined')),reason text not null check(length(trim(reason)) between 3 and 500),received_at timestamptz not null default now(),unique(mission_id,version));
 create table public.ly_bridge_ns_receipt(id uuid primary key,payload jsonb not null,remote_ref text not null,created_at timestamptz not null default now());
@@ -31,8 +31,13 @@ begin
  elsif k='provider_message' then
  msg:=(p->>'message_id')::uuid;provider:=(p->>'provider_id')::uuid;
  if not exists(select 1 from public.ly_bridge_ns_mission m join public.ly_bridge_ns_provider v on v.provider_id=m.provider_id and v.active where m.id=mid and m.provider_id=provider and m.state='accepted') or length(trim(p->>'body')) not between 1 and 2000 then return null;end if;
+ if (p->>'conversation_id')::uuid is distinct from md5('loyable:conversation:'||mid::text||':'||provider::text)::uuid then return null;end if;
  insert into public.ly_bridge_ns_message(id,mission_id,conversation_id,body) values(msg,mid,(p->>'conversation_id')::uuid,trim(p->>'body')) on conflict do nothing;
- if not exists(select 1 from public.ly_bridge_ns_message where id=msg and mission_id=mid and body=trim(p->>'body')) then return null;end if;
+ if not exists(select 1 from public.ly_bridge_ns_message where id=msg and mission_id=mid and author_role='landlord' and conversation_id=(p->>'conversation_id')::uuid and body=trim(p->>'body')) then return null;end if;
+ elsif k='provider_message_read' then
+ provider:=(p->>'provider_id')::uuid;msg:=(p->>'message_id')::uuid;
+ if not exists(select 1 from public.ly_bridge_ns_mission m join public.ly_bridge_ns_provider v on v.provider_id=m.provider_id and v.active where m.id=mid and m.provider_id=provider and m.state='accepted') then return null;end if;
+ update public.ly_bridge_ns_message set read_at=coalesce(read_at,now()) where id=msg and mission_id=mid and author_role='provider' and conversation_id=(p->>'conversation_id')::uuid;if not found then return null;end if;
  else return null;end if;
  ref:=mid::text;insert into public.ly_bridge_ns_receipt values(p_id,p,ref,now());return ref;
 exception when data_exception or check_violation or not_null_violation or foreign_key_violation then return null;
@@ -61,12 +66,13 @@ begin
  if p_operation='missions' then
   select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) into rows from (select m1.id,m1.category,m1.city,m1.neighborhood,m1.description,m1.state,v1.provider_id,v1.site_id,
   (select coalesce(jsonb_agg(jsonb_build_object('id',q.id,'version',q.version,'amount',q.amount,'valid_until',q.valid_until,'decision',d.decision,'reason',d.reason) order by q.version desc),'[]'::jsonb) from public.ly_bridge_ns_quote q left join public.ly_bridge_ns_quote_decision d on d.quote_id=q.id where q.mission_id=m1.id and q.provider_id=v1.provider_id) as quotes,
-  (select coalesce(jsonb_agg(jsonb_build_object('id',r.id,'kind',r.payload->>'kind','state',r.state) order by r.created_at desc),'[]'::jsonb) from public.ly_bridge_ns_return r where r.mission_id=m1.id and r.provider_id=v1.provider_id) as transmissions
+  (select coalesce(jsonb_agg(jsonb_build_object('id',r.id,'kind',r.payload->>'kind','state',r.state) order by r.created_at desc),'[]'::jsonb) from public.ly_bridge_ns_return r where r.mission_id=m1.id and r.provider_id=v1.provider_id) as transmissions,
+  (select coalesce(jsonb_agg(to_jsonb(z) order by z.created_at,z.id),'[]'::jsonb) from (select msg.id,msg.body,msg.author_role,msg.read_at is not null as read,msg.created_at from public.ly_bridge_ns_message msg where msg.mission_id=m1.id and m1.state='accepted' and m1.provider_id=v1.provider_id order by msg.created_at desc,msg.id limit 100) z) as messages
   from public.ly_bridge_ns_offer ofr join public.ly_bridge_ns_provider v1 on v1.provider_id=ofr.provider_id and v1.active join public.ns_sites st on st.id=v1.site_id and st.org_id=v1.org_id and st.status='active' join public.ly_bridge_ns_mission m1 on m1.id=ofr.mission_id
   where v1.org_id=actor.org_id and (m1.provider_id is null or m1.provider_id=v1.provider_id) and exists(select 1 from public.ns_member_scopes sc where sc.member_id=actor.member_id and sc.org_id=v1.org_id and sc.can_read and (sc.scope_type='organization' or sc.scope_type='site' and sc.site_id=v1.site_id)) order by m1.created_at desc,m1.id limit 100) x;
   return jsonb_build_object('rows',rows);
  end if;
- if p_operation not in ('decide','quote') or p->'confirmed' is distinct from 'true'::jsonb then return null;end if;
+ if p_operation not in ('decide','quote','message','message_read') or p->'confirmed' is distinct from 'true'::jsonb then return null;end if;
  eid:=(p->>'event_id')::uuid;mid:=(p->>'mission_id')::uuid;provider:=(p->>'provider_id')::uuid;
  if eid is null or mid is null or provider is null then return null;end if;
  select v1.* into v from public.ly_bridge_ns_provider v1 join public.ns_sites st on st.id=v1.site_id and st.org_id=v1.org_id and st.status='active' where v1.provider_id=provider and v1.org_id=actor.org_id and v1.active and exists(select 1 from public.ns_member_scopes sc where sc.member_id=actor.member_id and sc.org_id=v1.org_id and (sc.can_operate or sc.can_manage) and (sc.scope_type='organization' or sc.scope_type='site' and sc.site_id=v1.site_id));
@@ -77,8 +83,8 @@ begin
  if not found or m.provider_id is not null and m.provider_id<>provider or m.state='withdrawn' then return null;end if;
  select * into old from public.ly_bridge_ns_return where id=eid;
  if found then
-  if old.actor is distinct from actor.member_id or old.mission_id<>mid or old.provider_id<>provider or old.payload->>'kind' is distinct from (case when p_operation='quote' then 'provider_quote' else 'mission_state' end) then return null;end if;
-  if p_operation='decide' and (old.payload->>'state' is distinct from p->>'state' or old.payload->>'reason' is distinct from trim(p->>'reason')) or p_operation='quote' and (old.payload->'detail' is distinct from p->'detail' or (old.payload->>'valid_until')::timestamptz is distinct from (p->>'valid_until')::timestamptz) then return null;end if;
+  if old.actor is distinct from actor.member_id or old.mission_id<>mid or old.provider_id<>provider or old.payload->>'kind' is distinct from (case p_operation when 'quote' then 'provider_quote' when 'message' then 'provider_message' when 'message_read' then 'message_delivery' else 'mission_state' end) then return null;end if;
+  if p_operation='decide' and (old.payload->>'state' is distinct from p->>'state' or old.payload->>'reason' is distinct from trim(p->>'reason')) or p_operation='quote' and (old.payload->'detail' is distinct from p->'detail' or (old.payload->>'valid_until')::timestamptz is distinct from (p->>'valid_until')::timestamptz) or p_operation='message' and old.payload->>'body' is distinct from trim(p->>'body') or p_operation='message_read' and old.payload->>'message_id' is distinct from p->>'message_id' then return null;end if;
   return jsonb_build_object('id',eid,'transmission',old.state);
  end if;
  if p_operation='decide' then
@@ -89,6 +95,17 @@ begin
   if decision='completed' and not exists(select 1 from public.ly_bridge_ns_quote q join public.ly_bridge_ns_return r on r.id=q.id and r.state='acknowledged' join public.ly_bridge_ns_quote_decision d on d.quote_id=q.id and d.decision='approved' where q.mission_id=mid and q.provider_id=provider and q.version=(select max(version) from public.ly_bridge_ns_quote where mission_id=mid)) then return null;end if;
   update public.ly_bridge_ns_mission set state=decision,provider_id=provider where id=mid;
   payload:=jsonb_build_object('app','loyable','kind','mission_state','mission_id',mid,'remote_ref',mid::text,'provider_id',provider,'state',decision,'reason',reason);
+ elsif p_operation in ('message','message_read') then
+  if m.state<>'accepted' or m.provider_id<>provider then return null;end if;
+  if p_operation='message' then
+   reason:=trim(p->>'body');if reason is null or length(reason) not between 1 and 2000 then return null;end if;
+   insert into public.ly_bridge_ns_message(id,mission_id,conversation_id,body,author_role) values(eid,mid,md5('loyable:conversation:'||mid::text||':'||provider::text)::uuid,reason,'provider');
+   payload:=jsonb_build_object('app','loyable','kind','provider_message','mission_id',mid,'remote_ref',mid::text,'provider_id',provider,'conversation_id',md5('loyable:conversation:'||mid::text||':'||provider::text)::uuid,'body',reason);
+  else
+   update public.ly_bridge_ns_message set read_at=now() where id=(p->>'message_id')::uuid and mission_id=mid and author_role='landlord' and read_at is null;
+   if not found then return null;end if;
+   payload:=jsonb_build_object('app','loyable','kind','message_delivery','mission_id',mid,'remote_ref',mid::text,'provider_id',provider,'message_id',p->>'message_id','state','read');
+  end if;
  else
   if m.state<>'accepted' or m.provider_id<>provider then return null;end if;
   total:=public.ly_bridge_ns_quote_total(p->'detail');validity:=(p->>'valid_until')::timestamptz;

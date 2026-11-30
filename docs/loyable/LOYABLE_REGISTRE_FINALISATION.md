@@ -66,3 +66,5 @@ CAP-27 tranche suivante : champs de signalement, recherche de similarité, étap
 CAP-27 candidat devis détaillés, versions, décisions, transmission signée et indicateurs du site ; qualification SQL et interfaces à confirmer. Raccordement réel prestataire non démontré, pas de feu vert de clôture.
 
 CAP-27/28 : candidat réception missions et devis via identité native NAXA SERVICES, retour signé et clôture LOYABLE. Contrôle de l'autorisation côté serveur. Hébergement, cartographie des prestataires, configuration des deux secrets et endpoints, qualification réelle et Web donneur restent à confirmer. Correction Chromium en qualification.
+
+Interconnexion : SQL de bout en bout et retour HMAC prouvés sur 87f487b0. Nouveau candidat donneur 13bdd4e686998d0b6f4c659a52e42c3a97d2ab6b sur base récente, Web/Android, messagerie aller-retour et lecture ajoutées côté LOYABLE ; recettes en cours. Hébergement, configuration et interactions donneur réelles restent ouverts.

@@ -53,9 +53,12 @@ jobs:
       - run: node --test docs/loyable/qualification/n6/services-return.test.mjs
   native-provider-build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 13bdd4e686998d0b6f4c659a52e42c3a97d2ab6b
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -64,3 +67,16 @@ jobs:
         with:
           gradle-version: '8.7'
       - run: gradle --no-daemon :naxa-services:assembleDebug
+  web-provider-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 13bdd4e686998d0b6f4c659a52e42c3a97d2ab6b
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build --workspace @famille/naxa-services-web

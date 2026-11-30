@@ -1,3 +1,4 @@
+import {createNaxaReceiver} from "./naxa-envelope.mjs";
 // Recipient callback dispatcher: same signed HTTPS contract, independent of provider user sessions.
 import {createNaxaTransport} from "./naxa-transport.mjs";
 export async function dispatchServicesReturn({rpc,transport}){
@@ -12,4 +13,9 @@ export async function dispatchServicesReturn({rpc,transport}){
 export function servicesReturnCycle({rpc,url,secret,fetcher}){
  const transport=url&&secret?createNaxaTransport({url,secret,fetcher}):null;
  return ()=>dispatchServicesReturn({rpc,transport});
+}
+
+// Authenticated callback endpoint factory: persistence success is required before acknowledging.
+export function loyableServicesCallback({rpc,secret}){
+ return createNaxaReceiver({secret,receive:async(id,p)=>await rpc("ly_n6_remote_receive",{p_source:"naxa_services",p_event:id,p})===true?id:null});
 }

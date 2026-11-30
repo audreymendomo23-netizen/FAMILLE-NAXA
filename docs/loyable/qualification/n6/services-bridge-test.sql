@@ -44,6 +44,24 @@ begin
  if r->>'transmission' is distinct from 'queued' then raise exception 'accept %',r;end if;
  j:=public.ly_bridge_ns_return_claim();e:=(j->>'id')::uuid;
  if not public.ly_n6_remote_receive('naxa_services',e,j->'payload') or not public.ly_bridge_ns_return_finish(e,'acknowledged',e::text) then raise exception 'accepted exchange';end if;
+ -- Bidirectional message persistence and explicit read acknowledgement, no implicit read.
+ p:=jsonb_build_object('event_id',gen_random_uuid(),'record_id',md5('loyable:conversation:'||mid::text||':'||prov::text)::uuid,'message','Owner fixture message','confirmed',true);
+ r:=public.ly_n5_application(a,o,ad,'n5_message_send',p);if r->>'state' is distinct from 'pending_transmission' then raise exception 'owner message %',r;end if;
+ j:=public.ly_n6_external_claim('naxa_services');e:=(j->>'id')::uuid;
+ if public.ly_bridge_ns_receive(e,jsonb_build_object('kind',j->>'kind')||(j->'payload')) is distinct from mid::text or not public.ly_n6_external_finish(e,'acknowledged',mid::text) then raise exception 'owner message exchange';end if;
+ p:=jsonb_build_object('event_id',gen_random_uuid(),'mission_id',mid,'provider_id',prov,'message_id',p->>'event_id','confirmed',true);
+ r:=public.ly_bridge_ns_workspace(au,'fixture-session','fixture-install','message_read',p);if r->>'transmission' is distinct from 'queued' then raise exception 'provider read';end if;
+ j:=public.ly_bridge_ns_return_claim();e:=(j->>'id')::uuid;
+ if not public.ly_n6_remote_receive('naxa_services',e,j->'payload') or not public.ly_bridge_ns_return_finish(e,'acknowledged',e::text) then raise exception 'provider read exchange';end if;
+ if (select state from public.ly_n5_message where id=(p->>'message_id')::uuid) is distinct from 'read' then raise exception 'read persistence';end if;
+ p:=jsonb_build_object('event_id',gen_random_uuid(),'mission_id',mid,'provider_id',prov,'body','Provider fixture message','confirmed',true);
+ r:=public.ly_bridge_ns_workspace(au,'fixture-session','fixture-install','message',p);if r->>'transmission' is distinct from 'queued' then raise exception 'provider message';end if;
+ j:=public.ly_bridge_ns_return_claim();e:=(j->>'id')::uuid;
+ if not public.ly_n6_remote_receive('naxa_services',e,j->'payload') or not public.ly_bridge_ns_return_finish(e,'acknowledged',e::text) then raise exception 'provider message exchange';end if;
+ r:=public.ly_n5_application(a,o,ad,'n5_message_read',jsonb_build_object('event_id',gen_random_uuid(),'record_id',md5('loyable:conversation:'||mid::text||':'||prov::text)::uuid,'confirmed',true));if r->>'state' is distinct from 'read_locally' then raise exception 'owner read';end if;
+ j:=public.ly_n6_external_claim('naxa_services');e:=(j->>'id')::uuid;
+ if j->>'kind' is distinct from 'provider_message_read' or public.ly_bridge_ns_receive(e,jsonb_build_object('kind',j->>'kind')||(j->'payload')) is distinct from mid::text or not public.ly_n6_external_finish(e,'acknowledged',mid::text) then raise exception 'owner read exchange';end if;
+ if not exists(select 1 from public.ly_bridge_ns_message where id=(p->>'event_id')::uuid and read_at is not null) then raise exception 'owner read persistence';end if;
  detail:='{"diagnosis":"Leak fixture","scope":"Replace valve","duration":"1 day","warranty":"30 days","lines":[{"category":"labor","label":"Labor","quantity":1,"unit_price":5000},{"category":"parts","label":"Valve","quantity":2,"unit_price":2500}]}';
  p:=jsonb_build_object('event_id',quote_id,'mission_id',mid,'provider_id',prov,'detail',detail,'valid_until',now()+interval '1 day','confirmed',true);
  r:=public.ly_bridge_ns_workspace(au,'fixture-session','fixture-install','quote',p);

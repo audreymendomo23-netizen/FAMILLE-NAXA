@@ -5,7 +5,7 @@ begin
  select count(*) into table_count from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and left(c.relname,6)='ly_n6_';
  select count(*) into function_count from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and left(p.proname,6)='ly_n6_';
  select count(*) into trigger_count from pg_trigger trg join pg_proc p on p.oid=trg.tgfoid join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and left(p.proname,6)='ly_n6_' and not trg.tgisinternal;
- if table_count<>23 or function_count<>45 or trigger_count<>38 then raise exception 'N6 inventory mismatch tables %, functions %, triggers %',table_count,function_count,trigger_count;end if;
+ if table_count<>23 or function_count<>45 or trigger_count<>39 then raise exception 'N6 inventory mismatch tables %, functions %, triggers %',table_count,function_count,trigger_count;end if;
  -- Explicit reviewed inventory; event bitmask 5=AFTER ROW INSERT, 17=UPDATE, 21=INSERT OR UPDATE.
  with expected(rel,trg,fn,event_mask,enabled) as (values
   ('ly_property_declaration','ly_n6_notify','ly_n6_business_event',5,'O'),
@@ -45,7 +45,8 @@ begin
   ('ly_n5_mission','ly_n6_mission_outbox_trigger','ly_n6_mission_event',17,'O'),
   ('ly_n6_ticket','ly_n6_ticket_sync','ly_n6_external_event',21,'O'),
   ('ly_n6_ticket_message','ly_n6_ticket_message_sync','ly_n6_external_event',5,'O'),
-  ('ly_n5_message','ly_n6_provider_message_sync','ly_n6_external_event',5,'O')
+  ('ly_n5_message','ly_n6_provider_message_sync','ly_n6_external_event',5,'O'),
+  ('ly_n5_message_read','ly_n6_provider_read_sync','ly_n6_external_event',21,'O')
  ), actual as (
   select c.relname::text,trg.tgname::text,p.proname::text,trg.tgtype::integer,trg.tgenabled::text
   from pg_trigger trg join pg_proc p on p.oid=trg.tgfoid join pg_namespace n on n.oid=p.pronamespace join pg_class c on c.oid=trg.tgrelid join pg_namespace rel_ns on rel_ns.oid=c.relnamespace

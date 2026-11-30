@@ -617,7 +617,7 @@ begin
 end $f$;
 -- Signed external integration queue. A local ticket/mission is never marked remotely accepted without an acknowledged transport.
 create table public.ly_n6_external_outbox(
- id uuid primary key default gen_random_uuid(),destination text not null check(destination in ('naxa_support','naxa_services')),kind text not null check(kind in ('ticket','ticket_reply','ticket_state','provider_message','quote_decision')),object_id uuid not null,event_id uuid not null,payload jsonb not null,
+ id uuid primary key default gen_random_uuid(),destination text not null check(destination in ('naxa_support','naxa_services')),kind text not null check(kind in ('ticket','ticket_reply','ticket_state','provider_message','quote_decision','provider_message_read')),object_id uuid not null,event_id uuid not null,payload jsonb not null,
  state text not null default 'queued' check(state in ('queued','dispatching','acknowledged','failed','unknown')),remote_ref text,created_at timestamptz not null default clock_timestamp(),changed_at timestamptz not null default now(),unique(destination,kind,event_id)
 );
 create function public.ly_n6_external_event() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
@@ -627,6 +627,11 @@ begin
  elsif old.state<>new.state and new.state='closed' then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket_state',new.id,gen_random_uuid(),jsonb_build_object('app','loyable','ticket_id',new.id,'state',new.state));end if;
  elsif TG_TABLE_NAME='ly_n6_ticket_message' then
  if not new.internal and exists(select 1 from public.ly_n6_ticket where id=new.ticket_id and requester=new.actor) then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket_reply',new.ticket_id,new.id,jsonb_build_object('app','loyable','ticket_id',new.ticket_id,'message_id',new.id,'body',new.body)) on conflict do nothing;end if;
+ elsif TG_TABLE_NAME='ly_n5_message_read' then
+ insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload)
+ select 'naxa_services','provider_message_read',c.id,msg.id,jsonb_build_object('app','loyable','conversation_id',c.id,'mission_id',m.id,'provider_id',m.provider_id,'message_id',msg.id)
+ from public.ly_n5_conversation c join public.ly_n5_mission m on m.id=c.mission_id and m.provider_id=c.provider_id join public.ly_n5_message msg on msg.conversation_id=c.id and msg.actor is null
+ where c.id=new.conversation_id and c.active and m.state='accepted' and msg.created_at<=new.read_at on conflict do nothing;
  elsif TG_TABLE_NAME='ly_n5_message' then
  if new.actor is not null and new.state='pending_transmission' then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_services','provider_message',new.conversation_id,new.id,jsonb_build_object('app','loyable','conversation_id',new.conversation_id,'mission_id',(select mission_id from public.ly_n5_conversation where id=new.conversation_id),'provider_id',(select provider_id from public.ly_n5_conversation where id=new.conversation_id),'message_id',new.id,'body',new.body)) on conflict do nothing;end if;
  end if;return new;
@@ -634,11 +639,12 @@ end $f$;
 create trigger ly_n6_ticket_sync after insert or update on public.ly_n6_ticket for each row execute function public.ly_n6_external_event();
 create trigger ly_n6_ticket_message_sync after insert on public.ly_n6_ticket_message for each row execute function public.ly_n6_external_event();
 create trigger ly_n6_provider_message_sync after insert on public.ly_n5_message for each row execute function public.ly_n6_external_event();
+create trigger ly_n6_provider_read_sync after insert or update on public.ly_n5_message_read for each row execute function public.ly_n6_external_event();
 create function public.ly_n6_external_claim(p_destination text) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
 declare x public.ly_n6_external_outbox;
 begin
  update public.ly_n6_external_outbox set state='unknown',changed_at=now() where destination=p_destination and state='dispatching' and changed_at<now()-interval '10 minutes';
- select * into x from public.ly_n6_external_outbox o where o.destination=p_destination and o.state='queued' and (o.kind<>'provider_message' or exists(select 1 from public.ly_n5_conversation c join public.ly_n5_mission m on m.id=c.mission_id and m.provider_id=c.provider_id where c.id=o.object_id and c.active and m.state='accepted' and public.ly_bill_active(m.org_id))) and (o.kind<>'quote_decision' or exists(select 1 from public.ly_n5_mission m where m.id=o.object_id and m.state='accepted' and public.ly_bill_active(m.org_id))) and not exists(select 1 from public.ly_n6_external_outbox q where q.destination=o.destination and q.object_id=o.object_id and (q.created_at,q.id)<(o.created_at,o.id) and q.state in ('queued','dispatching','unknown')) order by o.created_at,o.id limit 1 for update skip locked;
+ select * into x from public.ly_n6_external_outbox o where o.destination=p_destination and o.state='queued' and (o.kind not in ('provider_message','provider_message_read') or exists(select 1 from public.ly_n5_conversation c join public.ly_n5_mission m on m.id=c.mission_id and m.provider_id=c.provider_id where c.id=o.object_id and c.active and m.state='accepted' and public.ly_bill_active(m.org_id))) and (o.kind<>'quote_decision' or exists(select 1 from public.ly_n5_mission m where m.id=o.object_id and m.state='accepted' and public.ly_bill_active(m.org_id))) and not exists(select 1 from public.ly_n6_external_outbox q where q.destination=o.destination and q.object_id=o.object_id and (q.created_at,q.id)<(o.created_at,o.id) and q.state in ('queued','dispatching','unknown')) order by o.created_at,o.id limit 1 for update skip locked;
  if not found then return null;end if;update public.ly_n6_external_outbox set state='dispatching',changed_at=now() where id=x.id;return jsonb_build_object('id',x.id,'kind',x.kind,'payload',x.payload);
 end $f$;
 create function public.ly_n6_external_finish(p_id uuid,p_state text,p_ref text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
@@ -699,7 +705,7 @@ begin
  if not ((m.state='acknowledged' and next_state in ('accepted','refused')) or (m.state='accepted' and next_state='completed')) then return false;end if;
  if next_state='completed' and not exists(select 1 from public.ly_n5_quote q join public.ly_n6_external_outbox o on o.object_id=m.id and o.kind='quote_decision' and o.state='acknowledged' and o.payload->>'quote_id'=q.id::text and o.payload->>'decision'='approved' where q.mission_id=m.id and q.version=(select max(version) from public.ly_n5_quote where mission_id=m.id) and q.state='approved') then return false;end if;
  update public.ly_n5_mission set state=next_state,provider_id=provider where id=m.id;
- if next_state='accepted' then insert into public.ly_n5_conversation(id,mission_id,provider_id,active,authorized_at) select gen_random_uuid(),m.id,provider,true,now() where not exists(select 1 from public.ly_n5_conversation where mission_id=m.id and provider_id=provider);end if;
+ if next_state='accepted' then insert into public.ly_n5_conversation(id,mission_id,provider_id,active,authorized_at) select md5('loyable:conversation:'||m.id::text||':'||provider::text)::uuid,m.id,provider,true,now() where not exists(select 1 from public.ly_n5_conversation where mission_id=m.id and provider_id=provider);end if;
  if next_state='completed' then update public.ly_n5_conversation set active=false where mission_id=m.id;update public.ly_n5_maintenance_request set state='work_completed' where id=m.request_id and org_id=m.org_id and state not in ('closed','awaiting_landlord_reactivation') and not exists(select 1 from public.ly_n5_mission other where other.request_id=m.request_id and other.id<>m.id and other.state not in ('draft','withdrawn','refused','completed'));end if;
  elsif k='provider_quote' then
  -- New external quotes must be itemized. Legacy local fixtures remain readable, never upgraded by inference.
