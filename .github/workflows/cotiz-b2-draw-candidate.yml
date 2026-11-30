@@ -1,0 +1,33 @@
+name: COTIZ B2 — DRAW candidat cryptographique isolé
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/cotiz/b2/draw-candidate/**'
+      - '.github/workflows/cotiz-b2-draw-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  draw-crypto:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: docs/cotiz/b2/draw-candidate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund --omit=optional
+      - name: Recettes cryptographiques et cycle complet historique
+        run: |
+          set -euo pipefail
+          node --check protocol.mjs
+          node --check store.mjs
+          node --check cli.mjs
+          npm test
+          echo COTIZ_DRAW_CANDIDATE_CRYPTO_AND_LIFECYCLE_PASS
