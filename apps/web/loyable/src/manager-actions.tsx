@@ -1,11 +1,12 @@
 import React,{useEffect,useState} from "react";
+import {arabicLabel} from "./arabic-legacy.mjs";
 import {request} from "./session.mjs";
 import {reminderMessage} from "./property-advanced";
-type Locale="fr"|"en"|"ff-CM";
+type Locale="fr"|"en"|"ff-CM"|"ar";
 type Choice={id:string,label:string};
 type Field={key:string,label:string,type?:"date"|"number"|"file"|"text",rows?:Choice[],optional?:boolean};
 type Action={id:string,label:string,cap:string,fields:Field[],constant?:Record<string,any>,confirm?:boolean,upload?:{key:string,idKey:string},download?:boolean};
-const tr=(locale:Locale,fr:string,en:string,ff:string)=>locale==="en"?en:locale==="ff-CM"?ff:fr;
+const tr=(locale:Locale,fr:string,en:string,ff:string)=>locale==="ar"?arabicLabel(en,fr):locale==="en"?en:locale==="ff-CM"?ff:fr;
 const call=async(op:string,input:any={})=>(await request("property_workspace",{operation:op,input})).data;
 const event=(input:any)=>({...input,event_id:crypto.randomUUID()});
 function download(r:any,name:string){const ext=r.mime==="application/pdf"?".pdf":r.mime==="image/png"?".png":".jpg";const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.content),x=>x.charCodeAt(0))],{type:r.mime}));const a=document.createElement("a");a.href=u;a.download=name+ext;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
