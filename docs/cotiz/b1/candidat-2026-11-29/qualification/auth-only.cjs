@@ -34,7 +34,10 @@ const check=(id,fn)=>Promise.resolve().then(fn).then(()=>{result.push({id,status
  const before=await page.evaluate(()=>localStorage.getItem('cotiz.b1.remembered'));assert(before);assert(!before.includes(logged.refresh_token));assert(!before.includes(pass));
  await page.reload();await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor();
  await page.locator('input[name=passphrase]').fill('wrong-local-phrase-123!');
- await page.getByRole('button',{name:'Déverrouiller la session',exact:true}).click();await page.getByRole('alert').waitFor();
+ let rejectedRefreshes=0;const observe=r=>{if(r.method()==='POST'&&r.url().includes(':4443/')&&r.postDataJSON()?.action==='refresh')rejectedRefreshes++};
+ page.on('request',observe);
+ try{await page.getByRole('button',{name:'Déverrouiller la session',exact:true}).click();await page.getByRole('alert').getByText('Phrase secrète refusée ou session locale illisible.',{exact:true}).waitFor();assert.equal(rejectedRefreshes,0);await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor()}finally{page.off('request',observe)}
+ 
  assert.equal(await page.evaluate(()=>localStorage.getItem('cotiz.b1.remembered')),before);
  await page.locator('input[name=passphrase]').fill(pass);
  const refreshResponse=page.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='refresh');
