@@ -11,6 +11,11 @@ const secret="LOYABLE-application-fixture-only-000000000000";
 const ids={owner:crypto.randomUUID(),org:crypto.randomUUID(),site:crypto.randomUUID(),device:crypto.randomUUID(),provider:crypto.randomUUID(),mission:crypto.randomUUID()};
 const tickets=[],messages=new Map(),missions=[{id:ids.mission,title:"مهمة اختبار",category:"repair",city:"Douala",state:"draft"}],receipts=new Map();
 let deliveryEnabled=false,malformedTasks=true;
+const maintenanceId=crypto.randomUUID(),quoteId=crypto.randomUUID();
+const maintenanceRows=[{id:maintenanceId,title:"Fixture maintenance",unit:"Studio fixture",description:"Fuite d'eau",state:"qualified",priority:"normal"}];
+const followups=[];
+const quoteFixture={id:quoteId,version:1,amount:10000,state:"submitted",valid_until:"2027-12-01T00:00:00Z",detail:{diagnosis:"Diagnostic fixture",scope:"Remplacement vanne",duration:"1 jour",warranty:"30 jours",lines:[{category:"labor",label:"Main d'œuvre",quantity:1,unit_price:5000},{category:"parts",label:"Vanne",quantity:2,unit_price:2500}]}};
+
 const notificationFixture={id:crypto.randomUUID(),kind:"rent.due",created_at:"2026-11-30T06:00:00Z",read_at:null,archived_at:null};
 const preferences={push_enabled:true,quiet_start:null,quiet_end:null};
 const offlineCamera={id:crypto.randomUUID(),label:"Fixture camera offline",state:"discovered",protocol:"onvif",capabilities:["live"]};
@@ -44,7 +49,13 @@ async function operation(op,p){
  if(op==="n6_locale_set"){locale=p.locale;return ok({locale});}
  if(op==="n5_mission_list")return ok({rows:missions});
  if(op==="n5_mission_invite"){const m=missions.find(x=>x.id===p.record_id);assert.ok(m);assert.equal(p.provider_id,ids.provider);m.state="pending_transmission";const d=await sendServices({app:"loyable",kind:"invite",mission_id:m.id,provider_id:p.provider_id,category:m.category,city:m.city,description:"Synthetic repair request"},{idempotencyKey:p.event_id});if(d.outcome==="acknowledged"){m.state="acknowledged";m.acknowledged_at=new Date().toISOString();}return ok({state:m.state});}
- if(["n6_attachment_list","n6_call_list","n6_notification_list","n6_tenant_archive","n5_listing_list","n5_provider_search","n5_maintenance_inbox","n5_conversation_list"].includes(op))return ok({rows:[],unread:0});
+ if(op==="n5_maintenance_inbox")return ok({rows:maintenanceRows});
+ if(op==="n6_maintenance_history"){assert.equal(p.request_id,maintenanceId);return ok({rows:followups,state:"qualified"});}
+ if(op==="n6_maintenance_followup_add"){assert.equal(p.request_id,maintenanceId);assert.equal(p.kind,"internal_note");assert.equal(p.confirmed,true);assert.ok(p.event_id);followups.push({id:p.event_id,kind:p.kind,body:p.body,created_at:new Date().toISOString()});return ok({id:p.event_id,kind:p.kind});}
+ if(op==="n6_maintenance_quote_list"){assert.equal(p.request_id,maintenanceId);return ok({rows:[quoteFixture]});}
+ if(op==="n6_maintenance_quality"){assert.equal(p.request_id,maintenanceId);return ok({requests:1,closed:0,reworked:0,triage_samples:1,closure_samples:0,avg_triage_hours:2,avg_closure_hours:null});}
+ if(op==="n6_maintenance_quote_decide"){assert.equal(p.request_id,maintenanceId);assert.equal(p.quote_id,quoteId);assert.equal(p.decision,"approved");assert.equal(p.confirmed,true);assert.ok(p.reason&&p.event_id);quoteFixture.state="approved";quoteFixture.transmission="queued";return ok({id:quoteId,state:"approved",transmission:"queued"});}
+ if(["n6_attachment_list","n6_call_list","n6_notification_list","n6_tenant_archive","n5_listing_list","n5_provider_search","n5_conversation_list"].includes(op))return ok({rows:[],unread:0});
  throw Error("Unexpected fixture operation: "+op);
 }
 const root=resolve("apps/web/loyable/dist"),mime={".js":"text/javascript",".css":"text/css",".html":"text/html; charset=utf-8",".jpg":"image/jpeg",".png":"image/png",".webmanifest":"application/manifest+json"};
@@ -95,5 +106,24 @@ let browser;try{
  deliveryEnabled=true;await p.getByLabel("الموضوع",{exact:true}).fill("طلب مؤكد");await p.getByLabel("الرسالة",{exact:true}).first().fill("رسالة اختبار ثانية");await p.getByRole("button",{name:"إنشاء طلب",exact:true}).click();await p.getByText("تم الاستلام لدى NAXA",{exact:true}).waitFor();const linked=tickets.find(x=>x.subject==="طلب مؤكد");assert.equal(linked.central_ref,linked.id);assert.ok(receipts.has(linked.id));messages.get(linked.id).push({id:crypto.randomUUID(),actor:null,body:"رد تجريبي من فريق NAXA",internal:false,created_at:new Date().toISOString()});await p.getByRole("button",{name:/طلب مؤكد/}).click();await p.getByText("رد تجريبي من فريق NAXA",{exact:true}).waitFor();checks.push("Signed support receipt and central reply displayed");
  await p.getByRole("button",{name:"مهام مقدمي الخدمات",exact:true}).click();const panel=p.locator(".b5-page");await panel.getByRole("button",{name:"بحث / تحديث",exact:true}).click();await panel.getByText("مهمة اختبار",{exact:false}).waitFor();await panel.getByRole("button",{name:"تحديد",exact:true}).click();await panel.getByRole("button",{name:"دعوة مقدم الخدمة",exact:true}).click();await panel.getByLabel("مرجع مقدم الخدمة",{exact:true}).fill(ids.provider);await panel.getByLabel("السبب / التفاصيل",{exact:true}).fill("إصلاح تجريبي");await panel.getByLabel("أؤكد هذه العملية").check();await panel.locator("form").getByRole("button",{name:"دعوة مقدم الخدمة",exact:true}).click();await panel.getByText(/acknowledged/).first().waitFor();assert.equal(missions[0].state,"acknowledged");assert.ok([...receipts.values()].some(x=>x.ref===ids.mission&&x.fn==="ly_bridge_ns_receive"));checks.push("Voluntary provider invitation and signed Services acknowledgement");
  const localeSave=p.waitForResponse(r=>r.url().endsWith("/session/property_workspace")&&r.request().postDataJSON().operation==="n6_locale_set");await p.getByRole("button",{name:"حفظ · اللغة",exact:true}).click();assert.equal((await localeSave).ok(),true);await p.reload();await p.getByRole("heading",{name:"مساحة المؤجر",exact:true}).waitFor();assert.equal(await p.locator("html").getAttribute("lang"),"ar");await p.getByLabel("FR / EN / FF / AR").selectOption("fr");await p.getByRole("heading",{name:"Espace bailleur",exact:true}).waitFor();assert.equal(await p.locator("html").getAttribute("dir"),"ltr");checks.push("Arabic preference and French non-regression");
+ await p.getByRole("button",{name:"Centre de maintenance",exact:true}).click();
+ const maintenance=p.locator(".b5-page");await maintenance.getByRole("button",{name:"Rechercher / actualiser",exact:true}).click();
+ await maintenance.getByText(/Fixture maintenance/).waitFor();await maintenance.getByRole("button",{name:"Actualiser le suivi",exact:true}).click();
+ const follow=maintenance.getByRole("heading",{name:"Suivi de maintenance",exact:true}).locator("..");
+ await follow.getByLabel("Suivi de maintenance",{exact:true}).selectOption("internal_note");
+ await follow.getByLabel("Description",{exact:true}).fill("Note confidentielle fixture");
+ await follow.locator("form").filter({has:p.getByLabel("Suivi de maintenance",{exact:true})}).getByRole("button",{name:"Confirmer",exact:true}).click();
+ await follow.getByText("Note confidentielle fixture",{exact:true}).waitFor();assert.equal(followups.length,1);
+ const review=maintenance.getByRole("heading",{name:"Devis et qualité",exact:true}).locator("..");
+ await review.getByRole("button",{name:"Actualiser les devis",exact:true}).click();
+ await review.getByText("Diagnostic: Diagnostic fixture",{exact:true}).waitFor();
+ await review.getByText("Vanne · 2 × 2500 FCFA",{exact:true}).waitFor();
+ await review.getByRole("button",{name:"Indicateurs du site",exact:true}).click();
+ await review.getByText(/Demandes: 1/).waitFor();
+ await review.getByRole("button",{name:"Décision",exact:true}).click();
+ await review.getByLabel("Décision",{exact:true}).selectOption("approved");await review.getByLabel("Motif",{exact:true}).fill("Validation fixture détaillée");
+ await review.getByRole("button",{name:"Confirmer",exact:true}).click();
+ await review.getByText("Transmission en attente",{exact:true}).waitFor();await review.getByText("Version 1 · approved",{exact:true}).waitFor();
+ assert.equal(quoteFixture.transmission,"queued");checks.push("Maintenance follow-up, itemized quote approval, pending delivery and measured quality via Web UI");
  assert.deepEqual(pageErrors,[],"No uncaught application exception");console.log("LOYABLE_APPLICATION_FIXTURES_PASS",JSON.stringify(checks));await cx.close();
 }finally{await browser?.close();await new Promise(ok=>server.close(ok))}
