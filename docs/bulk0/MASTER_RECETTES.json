@@ -28,5 +28,101 @@
     "scope",
     "limitations"
   ],
-  "plan": "Deduplicate by assertion and invariant, not by test name. Map missing coverage; separate builds, local, integrated hosted and physical. Use local loopback only, unique ports and lock files, no paid jobs or dispatch during this pass. No new tests executed."
+  "plan": "Deduplicate by assertion and invariant, not by test name. Map missing coverage; separate builds, local, integrated hosted and physical. Use local loopback only, unique ports and lock files, no paid jobs or dispatch during this pass. No new tests executed.",
+  "path_inventory": {
+    "file": "evidence/path-differential.json",
+    "counts": [
+      {
+        "app": "naxa-services",
+        "test_paths": 99,
+        "workflow_paths": 13
+      },
+      {
+        "app": "zipple",
+        "test_paths": 22,
+        "workflow_paths": 17
+      },
+      {
+        "app": "loyable",
+        "test_paths": 23,
+        "workflow_paths": 36
+      },
+      {
+        "app": "grillad",
+        "test_paths": 51,
+        "workflow_paths": 19
+      },
+      {
+        "app": "widemeet",
+        "test_paths": 55,
+        "workflow_paths": 25
+      },
+      {
+        "app": "bootik",
+        "test_paths": 19,
+        "workflow_paths": 14
+      },
+      {
+        "app": "naxa-security",
+        "test_paths": 14,
+        "workflow_paths": 19
+      },
+      {
+        "app": "cotiz",
+        "test_paths": 9,
+        "workflow_paths": 35
+      }
+    ],
+    "limitation": "shared/global candidates, counts not coverage. Reuse manifests and read individual assertions."
+  },
+  "declared_web_scripts": [
+    {
+      "app": "naxa-services",
+      "path": "apps/web/naxa-services/package.json",
+      "blob": "34712038944b13f8cc09b1e3ad0eadbca73c6a38",
+      "test": "vitest run src"
+    },
+    {
+      "app": "zipple",
+      "path": "apps/web/zipple/package.json",
+      "blob": "129cc406b49b49bcbf51edcdb8d8d18939c78701",
+      "test": null
+    },
+    {
+      "app": "loyable",
+      "path": "apps/web/loyable/package.json",
+      "blob": "1c91f4fe8bd135e34b1781d423b749065d4540d6",
+      "test": null
+    },
+    {
+      "app": "grillad",
+      "path": "apps/web/grillad/package.json",
+      "blob": "bee08b38988b1ed0f9b24148b855722101139fd3",
+      "test": "node --test src/*.test.mjs; playwright test"
+    },
+    {
+      "app": "widemeet",
+      "path": "apps/web/widemeet/package.json",
+      "blob": "de4ffd173a851de115d59ab234064b42c1fc124a",
+      "test": "node --test src/domain.test.mjs src/session.test.mjs ../../../packages/widemeet-domain/*.test.mjs"
+    },
+    {
+      "app": "bootik",
+      "path": "apps/web/bootik/package.json",
+      "blob": "df0a6913d0e37a46c85a4d3b1509688e3ca4060a",
+      "test": null
+    },
+    {
+      "app": "naxa-security",
+      "path": "apps/web/naxa-security/package.json",
+      "blob": "aef69c6e0361a14d4d37745fd876daeca3df5487",
+      "test": null
+    },
+    {
+      "app": "cotiz",
+      "path": "apps/web/cotiz/package.json",
+      "blob": "743083625da825a08e8966c4567d258d1d333c78",
+      "test": null
+    }
+  ]
 }

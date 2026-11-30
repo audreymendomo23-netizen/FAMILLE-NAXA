@@ -1,0 +1,5959 @@
+{
+  "status": "path-level differential only",
+  "source": "7f134aff8fc5c494162c4a350f5908f152e1b719",
+  "summary": [
+    {
+      "app": "naxa-services",
+      "ref": "ab29e110",
+      "web": 65,
+      "android": 72,
+      "sql_candidates": [
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4",
+          "size": 15413
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e",
+          "size": 11993
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba",
+          "size": 13321
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b",
+          "size": 15706
+        },
+        {
+          "path": "supabase/drafts/naxa_services_referrals_v1.sql",
+          "sha": "e39aef6bb114a23822c562bcb8465605cc9b6bc6",
+          "size": 8707
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "b78265df63da9cfd1ed7eabfe3f3f79bc31096c7",
+          "size": 46163
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v10_hierarchical_roster.sql",
+          "sha": "b38fa6861e53ba9a96085ecef99993628332f3e7",
+          "size": 14925
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v10_roster_service_comparison.sql",
+          "sha": "27024c92dbf7f1e4f2bb58b4df88e0d59963dafc",
+          "size": 30130
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v10_roster_targets.sql",
+          "sha": "d135ffa378b6b48edafcc9e04d982216e3bc61af",
+          "size": 938
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v11_meeting_briefing.sql",
+          "sha": "203beab8f8661617392681f07674b29b86cf9f26",
+          "size": 23798
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v12_media_grant.sql",
+          "sha": "fede221bb82125534c354046be3b377774ab3171",
+          "size": 1155
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v12_meeting_lifecycle.sql",
+          "sha": "d6e39923d8f5b18d0a5ab81bac3ddc537449f9f8",
+          "size": 8661
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v13_meeting_collaboration.sql",
+          "sha": "26dad00b6b1daf21c68ac9b7773bc7346a7ec677",
+          "size": 10452
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v14_recording_request.sql",
+          "sha": "1414e267c3949e399ff5c9717134fe5e7a5512ee",
+          "size": 5507
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v15_attendance_staging.sql",
+          "sha": "d372e6ee76ea43a1875a12138e370eaa22c9ff4b",
+          "size": 10372
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v16_attendance_review.sql",
+          "sha": "5f9e339e83ee9574aa21f0ded7b4e93416ad9a16",
+          "size": 4137
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v17_attendance_orphans.sql",
+          "sha": "581bbce44d3273e7817137d3f67299cc9ef19251",
+          "size": 1374
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v18_meeting_creation.sql",
+          "sha": "81e3752e21828d0f7fb73434a519010d77643388",
+          "size": 3950
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v19_meeting_series.sql",
+          "sha": "87128971ab209db30ae32eb2a5da9d4d2c450c0e",
+          "size": 15332
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v20_activity_field_parity.sql",
+          "sha": "f5f955d6fac8529b67215c27b175d6af94ba37c3",
+          "size": 7326
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v21_attendance_mandatory_gps.sql",
+          "sha": "b8eba4d9abf9d2868498a7ed6dc0bc1ba444f23b",
+          "size": 10470
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v22_first_password_gate.sql",
+          "sha": "c00ef1e1e29abe755e88c2ae05615fc0b9062dae",
+          "size": 667
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v23_erp_financial_consistency.sql",
+          "sha": "8e5a7423ad707649c51389728bcd8966c210aa1f",
+          "size": 27206
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v24_commission_configuration.sql",
+          "sha": "5ff136545d2c1156908e41a3d21ff88ba1f00351",
+          "size": 11690
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v25_commission_settlement.sql",
+          "sha": "06b30f6b7cd45530b3d7ae029b14c0066e4e89e2",
+          "size": 7220
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v26_transverse_operations.sql",
+          "sha": "cd33be43106bee024c044b6e80e4b744caf6f367",
+          "size": 9339
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v27_briefing_archive.sql",
+          "sha": "951fef0472e448b93388da5578972e0d69de0183",
+          "size": 7130
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v28_commission_multiline.sql",
+          "sha": "6fedb1b4d6b5f09b3529d949401347c647f648de",
+          "size": 20950
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v29_commission_deferred.sql",
+          "sha": "636c19f4265c4b2a5865de38ccc45891394f969e",
+          "size": 10825
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v2_activity_onboarding_management.sql",
+          "sha": "4903acdb59ff2d3ab11e45d6fe69e7e5e9f69810",
+          "size": 4340
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v30_commission_events.sql",
+          "sha": "9ebd09a78ddf8c615186aaf5a467f7dee0be7574",
+          "size": 75336
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v31_briefing_notifications.sql",
+          "sha": "4ca7620bab2bfab4fb3877bee22ce2e969c16502",
+          "size": 1244
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v32_briefing_reminders.sql",
+          "sha": "aa8ef919c4a8e21d3c7369f6a1695aed88311883",
+          "size": 7071
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v33_attendance_scoped_policy.sql",
+          "sha": "e2cda71e58808cea9f116fef4544d7f7a7e51008",
+          "size": 21578
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v3_operations_rewards_sync.sql",
+          "sha": "821bad70602a6a52b3329ab42262e89596079788",
+          "size": 22636
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v4_supplier_accounting_forecast.sql",
+          "sha": "76c3b53aa88d9a3d8988eb4050c48087ea6b13fd",
+          "size": 241203
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v5_customer_referrals_promotions.sql",
+          "sha": "40c6e8640f1eb6d1b066a8359a6e20431d04e24c",
+          "size": 29499
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v6_notifications.sql",
+          "sha": "6f00a48db612cd296af878f5ca264a7689892372",
+          "size": 14863
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v7_financial_controls.sql",
+          "sha": "6985c86d06128864be88c7c1d6d3c52397e08d06",
+          "size": 13321
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v8_subscription_payment.sql",
+          "sha": "1279bbbcd410e8f2c1596f38c3a4f04be25ba86c",
+          "size": 37684
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v9_attendance_evidence.sql",
+          "sha": "239b77b6666024f6220c2adb3597492e2b5fe92a",
+          "size": 12259
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v9_attendance_sync.sql",
+          "sha": "731a5a9ed1d4b6e255a8037eb2461e374fb4520e",
+          "size": 3855
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c",
+          "size": 1147
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf",
+          "size": 16724
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45",
+          "size": 8579
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02",
+          "size": 8445
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7",
+          "size": 5831
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c",
+          "size": 18313
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_activity_completion.sql",
+          "sha": "c27987bc65e0d9a569cf7b0ad4538e9ecc9718ba",
+          "size": 7436
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_activity_field_matrix.sql",
+          "sha": "20dd36e288bcfa844a1f417f653d79485594cdd2",
+          "size": 46848
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_evidence.sql",
+          "sha": "3fd090b93ab2ff36625dd5925723c22d8e27d2df",
+          "size": 6235
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_mandatory_gps.sql",
+          "sha": "4b8b0fd88cf5d8a43a294b1f6200d5c537fdb927",
+          "size": 3841
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_orphans.sql",
+          "sha": "6ba5244790e937478206640a46cfd4d1accfe94b",
+          "size": 48607
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_review.sql",
+          "sha": "072dba0d11f19493e18d5e3de1ff2db5751ff86f",
+          "size": 45445
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_scoped_policy.sql",
+          "sha": "9e2df751607ea049b606017b00c7b09afd0432dd",
+          "size": 9501
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_staging.sql",
+          "sha": "341ec7d05128adec960b518a3e7b05ec30ac3fa4",
+          "size": 37581
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_sync.sql",
+          "sha": "6ad5a79633c67050245db5f4c1aa4593824008a7",
+          "size": 24056
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_bound_push_tokens.sql",
+          "sha": "d5525439be72bb5703a7f5e61dd0b68925f8d006",
+          "size": 3938
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_configuration.sql",
+          "sha": "eba0b4fcef11a813b71cd67ffd00e995ed78a043",
+          "size": 7015
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_deferred.sql",
+          "sha": "0cad55e595909790c8cb56b9c54b4e246112ed19",
+          "size": 3594
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_events.sql",
+          "sha": "737b50ad62331f124445908f6ec374af0342eb21",
+          "size": 22035
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_multiline.sql",
+          "sha": "1b2af1151447442487e11865ff0685b04b64ddf1",
+          "size": 3854
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_settlement.sql",
+          "sha": "209ee87297367c8fb552fbba5925fcc05fa46cff",
+          "size": 6959
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_hierarchical_roster.sql",
+          "sha": "b85e9f17159a303ee1ec6a61775ff51733f824b9",
+          "size": 24926
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_briefing.sql",
+          "sha": "0b120cd15f901dce8d4373e82e17ef55838d45db",
+          "size": 43968
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_collaboration.sql",
+          "sha": "67c4912c5f0588b1e5953e4784d75574df8bbef3",
+          "size": 76412
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_creation.sql",
+          "sha": "b39725d9cfddf6ef57bc1dbe9f5e01422a5097b5",
+          "size": 93424
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_lifecycle.sql",
+          "sha": "d24a60c07b2592d5f68cf47d6c0662cdb67f9ebd",
+          "size": 56163
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_media_grant.sql",
+          "sha": "2f53f0b7ae955f164dada963c7ea122b9ed5c238",
+          "size": 58344
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_series.sql",
+          "sha": "f8e04d4d7c2289dd7ae96fbbf7915290d31241a2",
+          "size": 120986
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_notification_device_deliveries.sql",
+          "sha": "2f415f14156394db02c14a84913ab4522f8b13d6",
+          "size": 3925
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_postgres_bootstrap.sql",
+          "sha": "e2a9b6adcecb3447afe2b9dec238a8c505743c50",
+          "size": 1451
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_push_only_notifications.sql",
+          "sha": "1577728ae85da108a0d62f344dcc05ee42306c01",
+          "size": 2590
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_recording_request.sql",
+          "sha": "10f64e0f222036dfbf80e409b913f61d65700319",
+          "size": 86243
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_runtime_test.sql",
+          "sha": "8f9f50a735d0e5335414e9045a826c5828799528",
+          "size": 113971
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_roster_service_comparison.sql",
+          "sha": "31f709229b91ae37ea07c105c61d3e15b76cf051",
+          "size": 66724
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_strict_site_management_scope.sql",
+          "sha": "87e24c062d583418871506f1218e8e085c5883ee",
+          "size": 3889
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_subscription_payment.sql",
+          "sha": "c22ab19916ec1ba1b589ff708d63d93f358be438",
+          "size": 18038
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_transverse_operations.sql",
+          "sha": "99d9e9fb378f5eab51fa94325351219eb01c665e",
+          "size": 2639
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_unbound_session_guards.sql",
+          "sha": "8048fdb4fdd61c9162cc7957dbecbfac34a01249",
+          "size": 3311
+        }
+      ],
+      "edge_candidates": [
+        {
+          "path": "supabase/functions/_shared/naxa-services-device-session.ts",
+          "sha": "acedac55f27cb247a24dafc1e04dc79baa3f7dc6",
+          "size": 1340
+        },
+        {
+          "path": "supabase/functions/naxa-services-accounting/accounting_contract.ts",
+          "sha": "2574b15866b2bf99a2d0fbcd5d2dbedc543bbb6b",
+          "size": 4524
+        },
+        {
+          "path": "supabase/functions/naxa-services-accounting/contract_test.ts",
+          "sha": "74406978693ef5544fd909d9a8f4ad7438d16b44",
+          "size": 3325
+        },
+        {
+          "path": "supabase/functions/naxa-services-accounting/index.ts",
+          "sha": "845db2a1502c327b18433cc789db52b395efdc4a",
+          "size": 11493
+        },
+        {
+          "path": "supabase/functions/naxa-services-accounting/sync_contract.ts",
+          "sha": "8f505c5f475a0afa6cd4f1b1eaad0bf08a68b8a3",
+          "size": 19818
+        },
+        {
+          "path": "supabase/functions/naxa-services-accounting/sync_contract_test.ts",
+          "sha": "531cf427121604e668216f05c11025eab6ce0d14",
+          "size": 29983
+        },
+        {
+          "path": "supabase/functions/naxa-services-attendance-cleanup/contract.ts",
+          "sha": "df42d23e9a51c16c6e3d085d871f6ba1a673e86b",
+          "size": 2729
+        },
+        {
+          "path": "supabase/functions/naxa-services-attendance-cleanup/contract_test.ts",
+          "sha": "d09224fbbf93112c033494366837cc2735a81e2e",
+          "size": 2238
+        },
+        {
+          "path": "supabase/functions/naxa-services-attendance-cleanup/index.ts",
+          "sha": "bdfc0fe29d98818c04d304c630e51898e7352a80",
+          "size": 305
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67",
+          "size": 1369
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "c46cc3fb3e178864227a88efe0052b154cae891f",
+          "size": 6065
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "68e8dcf7af53997f1d6a2b7e60b5d355f3081151",
+          "size": 69857
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/scope_contract.ts",
+          "sha": "d67fbe60011e4b76f8b2ef60c3c12b80e8096c3b",
+          "size": 2987
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/subscription_credit_contract.ts",
+          "sha": "1930a75cdf6bb3fd5b4d1152570ecf9545747901",
+          "size": 1910
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/subscription_credit_contract_test.ts",
+          "sha": "136725ea39cdc860ffdd1f79244c7b21d1f16535",
+          "size": 1349
+        },
+        {
+          "path": "supabase/functions/naxa-services-customer-promotions/contract_test.ts",
+          "sha": "e24821f0ded0d74f6e01e6ec0bc3f89bd94fcf89",
+          "size": 4279
+        },
+        {
+          "path": "supabase/functions/naxa-services-customer-promotions/index.ts",
+          "sha": "1f5a179a573bef1ca93ec5ab1f6ed26129d02a17",
+          "size": 23058
+        },
+        {
+          "path": "supabase/functions/naxa-services-customer-promotions/promotion_contract.ts",
+          "sha": "4fd424f15d58ffa1a8778b184996bf4eb901b362",
+          "size": 6741
+        },
+        {
+          "path": "supabase/functions/naxa-services-meeting-media/contract_test.ts",
+          "sha": "6e44eb80e8fbc4cce1ed5eec6c401e6d268f38e9",
+          "size": 3737
+        },
+        {
+          "path": "supabase/functions/naxa-services-meeting-media/index.ts",
+          "sha": "0771c97ad0f371866ea2d47ce4154e26cda822ba",
+          "size": 2934
+        },
+        {
+          "path": "supabase/functions/naxa-services-meeting-media/media_contract.ts",
+          "sha": "5f177c1ea6f1db8ead826740442cbaeb40c6dc4b",
+          "size": 2664
+        },
+        {
+          "path": "supabase/functions/naxa-services-notifications/contract_test.ts",
+          "sha": "a41df9fce887e6f8a68b01badf9abf0458a05505",
+          "size": 6072
+        },
+        {
+          "path": "supabase/functions/naxa-services-notifications/index.ts",
+          "sha": "31957ae132ca8fcd01244a9c8f231948b29e70bb",
+          "size": 21207
+        },
+        {
+          "path": "supabase/functions/naxa-services-notifications/notification_contract.ts",
+          "sha": "eaacb7800bfcaf1ad3347e38c87241f9c89e70eb",
+          "size": 5237
+        },
+        {
+          "path": "supabase/functions/naxa-services-referrals/README.md",
+          "sha": "737326cc3c89b88c194063ff72ec7bdbba684b5a",
+          "size": 3200
+        },
+        {
+          "path": "supabase/functions/naxa-services-referrals/contract_test.ts",
+          "sha": "f5b093e6d756b2371cc5daa480b8609b9701cd2d",
+          "size": 1197
+        },
+        {
+          "path": "supabase/functions/naxa-services-referrals/index.ts",
+          "sha": "1a79a8a8cc52bc8040a12c84464e96b0b0db028a",
+          "size": 12359
+        },
+        {
+          "path": "supabase/functions/naxa-services-referrals/referral_contract.ts",
+          "sha": "4ef4cd845832f810c7326424128c7a76daad0833",
+          "size": 907
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02",
+          "size": 19419
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        }
+      ],
+      "workflow_candidates": [
+        {
+          "path": ".github/workflows/naxa-services-backup-restore.yml",
+          "sha": "75cc4bd34b0fb081467ba63c3d46d0985b10a20a",
+          "size": 2947
+        },
+        {
+          "path": ".github/workflows/naxa-services-cloudflare-preflight.yml",
+          "sha": "80b80ad3a71f65097791ed914e26af589d42e47d",
+          "size": 8576
+        },
+        {
+          "path": ".github/workflows/naxa-services-hosted-device-test.yml",
+          "sha": "5ec2c12c37a8842f29dcb64280ed0cd01ffb9b26",
+          "size": 4571
+        },
+        {
+          "path": ".github/workflows/naxa-services-independent-reserves.yml",
+          "sha": "fd6b8d76183e6082b06cba9977b329b9288ffce1",
+          "size": 4065
+        },
+        {
+          "path": ".github/workflows/naxa-services-individual-qualification.yml",
+          "sha": "2a9be760ac25bf65e0fd5d202f90f95067ca52d5",
+          "size": 3904
+        },
+        {
+          "path": ".github/workflows/naxa-services-release-readiness.yml",
+          "sha": "b04e46aa351fb949791f9b53dfc72e9da9f2420e",
+          "size": 5361
+        },
+        {
+          "path": ".github/workflows/naxa-services-release.yml",
+          "sha": "441bd6f0192ed338599a40a539e2cc52305c8f5c",
+          "size": 5945
+        },
+        {
+          "path": ".github/workflows/naxa-services-replay-isolated.yml",
+          "sha": "d965365c1f49bb2fedb9d5a3f2d5dfd93e1e3acb",
+          "size": 163278
+        },
+        {
+          "path": ".github/workflows/naxa-services-support-security-bridge.yml",
+          "sha": "62b8b0c32901a1c68eddde36f75d027f2f7a2d02",
+          "size": 3237
+        },
+        {
+          "path": ".github/workflows/naxa-services-technical-gate.yml",
+          "sha": "1fa08a502e5d73a9de7a519bf5e1c6daa479c054",
+          "size": 24433
+        },
+        {
+          "path": ".github/workflows/famille-technical-gate.yml",
+          "sha": "c4bf4485f987965f79218377adbfc7fe6fdee9a2",
+          "size": 8846
+        },
+        {
+          "path": ".github/workflows/prompt-03-rls.yml",
+          "sha": "f2b0e151535f7d94ac52c32684af2ff908255505",
+          "size": 3410
+        },
+        {
+          "path": ".github/workflows/prompt-04-accounts.yml",
+          "sha": "083bf15319e680a350f8413f77082672b5a21caf",
+          "size": 3657
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": ".github/workflows/naxa-services-hosted-device-test.yml",
+          "sha": "5ec2c12c37a8842f29dcb64280ed0cd01ffb9b26",
+          "size": 4571
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/AttendanceProofJournalInstrumentedTest.kt",
+          "sha": "d2ebc87d20b6ee76db7bebf2b48e19fcaa53e779",
+          "size": 2855
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/AttendanceRebootQualificationTest.kt",
+          "sha": "3957f0de7d4d35a4f70a53423e07646cb8675171",
+          "size": 2098
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/BriefingPayloadInstrumentedTest.kt",
+          "sha": "7c052e0d4088d205595f5ec272b6444c7d074f03",
+          "size": 2576
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/CommissionReconciliationInstrumentedTest.kt",
+          "sha": "be7cf905be4a475f0300a693841e1b9a59c2ac32",
+          "size": 1019
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/CommissionSettingsUiInstrumentedTest.kt",
+          "sha": "a16791493424377aaa276058658f94a062ba9295",
+          "size": 5877
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/LocalAccessPinManagerInstrumentedTest.kt",
+          "sha": "bc3438dbd230425308f2b0b92509525e8f54c7a0",
+          "size": 2527
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/LoginScreenUiInstrumentedTest.kt",
+          "sha": "a220acbb3936b02ff69600e277dd9327f97c32e5",
+          "size": 3328
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/OutboxMigrationAndOrderingInstrumentedTest.kt",
+          "sha": "e62b793ba59de7a457dc63ae508cdcd3e9abb636",
+          "size": 31422
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/PushTokenRegistryInstrumentedTest.kt",
+          "sha": "564e5ecd4d1bcb113294890f2ed62768c05c1beb",
+          "size": 1686
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/auth/OfflineSessionVaultInstrumentedTest.kt",
+          "sha": "5fa019e4ff7ab26da874d9d9b055d2f0bcb553fd",
+          "size": 7505
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/data/SecureLocalDatabaseInstrumentedTest.kt",
+          "sha": "fd8279636e16894ebfb6daf67e2ea5a57e3bff40",
+          "size": 10111
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/ActivityWorkflowCatalogTest.kt",
+          "sha": "27c1d7f3293596bb36b967c798b75363ac96adbc",
+          "size": 9904
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/BriefingDatePolicyTest.kt",
+          "sha": "68402d421d6ed9680911e5743daae41e872b02b8",
+          "size": 564
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/CommissionSettingsPolicyTest.kt",
+          "sha": "2a24e2f237671b14c183bb2e4028d54fba59530c",
+          "size": 1606
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/LocalAccessPinPolicyTest.kt",
+          "sha": "5ebb5956a07e3e7e69d62a7421356fe65e6686ed",
+          "size": 1884
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/NativeReportExportTest.kt",
+          "sha": "7b098f4c7a32102b7e86a4a9cb4072ea6d32eac1",
+          "size": 1026
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/PerformanceEngineTest.kt",
+          "sha": "d9741955c7ea4f8eefc9b84bd97ca147f09ecbeb",
+          "size": 14956
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/PressingDepositPolicyTest.kt",
+          "sha": "f9a78bfe8fa63b979fca469290a1c484248c25e6",
+          "size": 2138
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/PrivateProfilePhotoTest.kt",
+          "sha": "dbee04ccc4586c2424835b3675582e3c4e21ce4f",
+          "size": 1653
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/SupplierSyncCoordinatorTest.kt",
+          "sha": "1617f567c23a714cf10208366c5eec6bb778ac09",
+          "size": 6409
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/auth/OfflineSessionPolicyTest.kt",
+          "sha": "8a5349524a64d210a1890226fbf3004b30d04061",
+          "size": 3417
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/auth/RememberedSessionRecoveryTest.kt",
+          "sha": "82b5aa7be52f2cbdeeebf1a5e0f4419924f07de0",
+          "size": 530
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/auth/SubscriptionPayerActionTest.kt",
+          "sha": "398ba57e2af06238107244885243f82ab009565f",
+          "size": 740
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/auth/TemporarySessionFailureTest.kt",
+          "sha": "a1460bc8b5adaaf51a7d1526b7f8345fea61bbb8",
+          "size": 998
+        },
+        {
+          "path": "apps/web/naxa-services/e2e/naxa-services.spec.ts",
+          "sha": "db0f42a11e5849be6ee882351c8418d2d8ad1bce",
+          "size": 84542
+        },
+        {
+          "path": "apps/web/naxa-services/src/auth/session.test.ts",
+          "sha": "fb8a7b26f75e871bc2296d4ec1869f5c559188e2",
+          "size": 3745
+        },
+        {
+          "path": "apps/web/naxa-services/src/erp/activity-workflows.test.ts",
+          "sha": "a11fde7e501d7d5345e5d2ed04243d7fe7ff212e",
+          "size": 11000
+        },
+        {
+          "path": "apps/web/naxa-services/src/erp/b4-interactions.test.ts",
+          "sha": "d3f1d2a820977bdf703a4275751f5338f699c7f2",
+          "size": 1835
+        },
+        {
+          "path": "apps/web/naxa-services/src/erp/b4-planning.test.ts",
+          "sha": "45957aee49cac2d4a5df3290b4e6ac72b703f425",
+          "size": 3039
+        },
+        {
+          "path": "apps/web/naxa-services/src/erp/briefing-questions.test.ts",
+          "sha": "de9f981b6996170f1d05384f17b1dd4b2780932b",
+          "size": 832
+        },
+        {
+          "path": "apps/web/naxa-services/src/erp/calendar-export.test.ts",
+          "sha": "46befb58a1036690d3571f031dbceb8158f9336d",
+          "size": 928
+        },
+        {
+          "path": "apps/web/naxa-services/src/erp/commission-settings.test.ts",
+          "sha": "53aec5386773b4dd57df295ef009acc5608aa3fa",
+          "size": 3028
+        },
+        {
+          "path": "apps/web/naxa-services/src/erp/daily-briefing.test.ts",
+          "sha": "3a4ae63b46bc2141342f057f606d30d63d744ed5",
+          "size": 5317
+        },
+        {
+          "path": "apps/web/naxa-services/src/erp/inventory.test.ts",
+          "sha": "95fa08bb76888e079af905f3f20f27400728de52",
+          "size": 997
+        },
+        {
+          "path": "apps/web/naxa-services/src/erp/meeting-media-contract.test.ts",
+          "sha": "25f02daa52927b042915ea1677bf9bfc8283fada",
+          "size": 886
+        },
+        {
+          "path": "apps/web/naxa-services/src/erp/performance-export.test.ts",
+          "sha": "062e8e479cb6574e57f113395fb4ad4c195aee3b",
+          "size": 1118
+        },
+        {
+          "path": "apps/web/naxa-services/src/erp/private-request.test.ts",
+          "sha": "da0803f3b6cab6893f7bdf34e9b48c38b97f67fb",
+          "size": 2289
+        },
+        {
+          "path": "apps/web/naxa-services/src/erp/transverse-operations.test.ts",
+          "sha": "f06a85383b5ed638872d7f45d9e590918e8451aa",
+          "size": 1069
+        },
+        {
+          "path": "apps/web/naxa-services/src/locale.test.ts",
+          "sha": "031f69e71deb6f04c1b4ac6d41d8a91f42a74c46",
+          "size": 1118
+        },
+        {
+          "path": "apps/web/naxa-services/src/offline/indexeddb-sync.test.ts",
+          "sha": "772c6f90ad5b2180c783971e16aadc2c60790157",
+          "size": 14538
+        },
+        {
+          "path": "scripts/naxa-services/firebase-android-config.test.mjs",
+          "sha": "2b8c9d895bb04ae21e6789f2635b834de560e7ad",
+          "size": 1115
+        },
+        {
+          "path": "scripts/naxa-services/release-config.test.mjs",
+          "sha": "a0ebe1ed95b4ae98d029fab2c5f9e56fb501d2da",
+          "size": 4304
+        },
+        {
+          "path": "supabase/functions/naxa-services-accounting/contract_test.ts",
+          "sha": "74406978693ef5544fd909d9a8f4ad7438d16b44",
+          "size": 3325
+        },
+        {
+          "path": "supabase/functions/naxa-services-accounting/sync_contract_test.ts",
+          "sha": "531cf427121604e668216f05c11025eab6ce0d14",
+          "size": 29983
+        },
+        {
+          "path": "supabase/functions/naxa-services-attendance-cleanup/contract_test.ts",
+          "sha": "d09224fbbf93112c033494366837cc2735a81e2e",
+          "size": 2238
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "c46cc3fb3e178864227a88efe0052b154cae891f",
+          "size": 6065
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/subscription_credit_contract_test.ts",
+          "sha": "136725ea39cdc860ffdd1f79244c7b21d1f16535",
+          "size": 1349
+        },
+        {
+          "path": "supabase/functions/naxa-services-customer-promotions/contract_test.ts",
+          "sha": "e24821f0ded0d74f6e01e6ec0bc3f89bd94fcf89",
+          "size": 4279
+        },
+        {
+          "path": "supabase/functions/naxa-services-meeting-media/contract_test.ts",
+          "sha": "6e44eb80e8fbc4cce1ed5eec6c401e6d268f38e9",
+          "size": 3737
+        },
+        {
+          "path": "supabase/functions/naxa-services-notifications/contract_test.ts",
+          "sha": "a41df9fce887e6f8a68b01badf9abf0458a05505",
+          "size": 6072
+        },
+        {
+          "path": "supabase/functions/naxa-services-referrals/contract_test.ts",
+          "sha": "f5b093e6d756b2371cc5daa480b8609b9701cd2d",
+          "size": 1197
+        },
+        {
+          "path": "packages/assistant/src/index.test.ts",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25",
+          "size": 313
+        },
+        {
+          "path": "packages/billing-core/test/billing.test.js",
+          "sha": "e649cd0b386c07931153c3d4351963e41f8555d6",
+          "size": 8644
+        },
+        {
+          "path": "packages/contracts/src/index.test.ts",
+          "sha": "aeded70a6861c71e4879bd9c4f45d130e9721718",
+          "size": 2088
+        },
+        {
+          "path": "packages/core-web/test/core.test.js",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab",
+          "size": 1316
+        },
+        {
+          "path": "packages/design-system/test/contrast.test.js",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381",
+          "size": 774
+        },
+        {
+          "path": "packages/finance-core/test/finance.test.js",
+          "sha": "b3f6cd4b17b61d81ce8443168189baef0d4ec296",
+          "size": 15226
+        },
+        {
+          "path": "packages/media-core/naxa-services-lifecycle.test.mjs",
+          "sha": "7c79e91049e6e9fcf986dd89de7a06e0271f4baf",
+          "size": 2578
+        },
+        {
+          "path": "packages/media-core/naxa-services-recording-storage.test.mjs",
+          "sha": "ae87420add82086817b72028bc0697fd80c3f1ce",
+          "size": 2030
+        },
+        {
+          "path": "packages/media-core/naxa-services-recording-worker.test.mjs",
+          "sha": "df488f3ab4ac5b4615054519cfe36235121fdc5f",
+          "size": 2378
+        },
+        {
+          "path": "packages/media-core/naxa-services-signaling.test.mjs",
+          "sha": "0be7d318b7f35be7fce3babeb3179cdd013d2988",
+          "size": 2107
+        },
+        {
+          "path": "packages/offline-web/test/queue-policy.test.mjs",
+          "sha": "dd0fcd3a87fe7145610f3694125b50e84e3a8cfe",
+          "size": 3438
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_activity_completion.sql",
+          "sha": "c27987bc65e0d9a569cf7b0ad4538e9ecc9718ba",
+          "size": 7436
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_activity_field_matrix.sql",
+          "sha": "20dd36e288bcfa844a1f417f653d79485594cdd2",
+          "size": 46848
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_evidence.sql",
+          "sha": "3fd090b93ab2ff36625dd5925723c22d8e27d2df",
+          "size": 6235
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_mandatory_gps.sql",
+          "sha": "4b8b0fd88cf5d8a43a294b1f6200d5c537fdb927",
+          "size": 3841
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_orphans.sql",
+          "sha": "6ba5244790e937478206640a46cfd4d1accfe94b",
+          "size": 48607
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_review.sql",
+          "sha": "072dba0d11f19493e18d5e3de1ff2db5751ff86f",
+          "size": 45445
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_scoped_policy.sql",
+          "sha": "9e2df751607ea049b606017b00c7b09afd0432dd",
+          "size": 9501
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_staging.sql",
+          "sha": "341ec7d05128adec960b518a3e7b05ec30ac3fa4",
+          "size": 37581
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_sync.sql",
+          "sha": "6ad5a79633c67050245db5f4c1aa4593824008a7",
+          "size": 24056
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_bound_push_tokens.sql",
+          "sha": "d5525439be72bb5703a7f5e61dd0b68925f8d006",
+          "size": 3938
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_configuration.sql",
+          "sha": "eba0b4fcef11a813b71cd67ffd00e995ed78a043",
+          "size": 7015
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_deferred.sql",
+          "sha": "0cad55e595909790c8cb56b9c54b4e246112ed19",
+          "size": 3594
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_events.sql",
+          "sha": "737b50ad62331f124445908f6ec374af0342eb21",
+          "size": 22035
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_multiline.sql",
+          "sha": "1b2af1151447442487e11865ff0685b04b64ddf1",
+          "size": 3854
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_settlement.sql",
+          "sha": "209ee87297367c8fb552fbba5925fcc05fa46cff",
+          "size": 6959
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_hierarchical_roster.sql",
+          "sha": "b85e9f17159a303ee1ec6a61775ff51733f824b9",
+          "size": 24926
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_briefing.sql",
+          "sha": "0b120cd15f901dce8d4373e82e17ef55838d45db",
+          "size": 43968
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_collaboration.sql",
+          "sha": "67c4912c5f0588b1e5953e4784d75574df8bbef3",
+          "size": 76412
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_creation.sql",
+          "sha": "b39725d9cfddf6ef57bc1dbe9f5e01422a5097b5",
+          "size": 93424
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_lifecycle.sql",
+          "sha": "d24a60c07b2592d5f68cf47d6c0662cdb67f9ebd",
+          "size": 56163
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_media_grant.sql",
+          "sha": "2f53f0b7ae955f164dada963c7ea122b9ed5c238",
+          "size": 58344
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_series.sql",
+          "sha": "f8e04d4d7c2289dd7ae96fbbf7915290d31241a2",
+          "size": 120986
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_notification_device_deliveries.sql",
+          "sha": "2f415f14156394db02c14a84913ab4522f8b13d6",
+          "size": 3925
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_postgres_bootstrap.sql",
+          "sha": "e2a9b6adcecb3447afe2b9dec238a8c505743c50",
+          "size": 1451
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_push_only_notifications.sql",
+          "sha": "1577728ae85da108a0d62f344dcc05ee42306c01",
+          "size": 2590
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_recording_request.sql",
+          "sha": "10f64e0f222036dfbf80e409b913f61d65700319",
+          "size": 86243
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_runtime_test.sql",
+          "sha": "8f9f50a735d0e5335414e9045a826c5828799528",
+          "size": 113971
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_roster_service_comparison.sql",
+          "sha": "31f709229b91ae37ea07c105c61d3e15b76cf051",
+          "size": 66724
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_static_security_test.ts",
+          "sha": "cada9a7823147bf753441bb9e0a01465be6f7a27",
+          "size": 31770
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_strict_site_management_scope.sql",
+          "sha": "87e24c062d583418871506f1218e8e085c5883ee",
+          "size": 3889
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_subscription_payment.sql",
+          "sha": "c22ab19916ec1ba1b589ff708d63d93f358be438",
+          "size": 18038
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_transverse_operations.sql",
+          "sha": "99d9e9fb378f5eab51fa94325351219eb01c665e",
+          "size": 2639
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_unbound_session_guards.sql",
+          "sha": "8048fdb4fdd61c9162cc7957dbecbfac34a01249",
+          "size": 3311
+        }
+      ]
+    },
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "web": 91,
+      "android": 50,
+      "sql_candidates": [
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4",
+          "size": 15413
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e",
+          "size": 11993
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba",
+          "size": 13321
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b",
+          "size": 15706
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220",
+          "size": 45940
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c",
+          "size": 1147
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf",
+          "size": 16724
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45",
+          "size": 8579
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02",
+          "size": 8445
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7",
+          "size": 5831
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c",
+          "size": 18313
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ],
+      "edge_candidates": [
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02",
+          "size": 19419
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67",
+          "size": 1369
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "672c8f329dc61bd70db3082a897eca20b7aee882",
+          "size": 37649
+        }
+      ],
+      "workflow_candidates": [
+        {
+          "path": ".github/workflows/zipple-business-local.yml",
+          "sha": "2527c2638e10d588005c2dd63f7db82338d768da",
+          "size": 14993
+        },
+        {
+          "path": ".github/workflows/zipple-cloudflare-pages.yml",
+          "sha": "e2c80e984cef9dbaa8259a496a286de2eea0a514",
+          "size": 1143
+        },
+        {
+          "path": ".github/workflows/zipple-n0-audit.yml",
+          "sha": "71085a8fefb9d687849d66b29c1d8a8190df7ced",
+          "size": 1648
+        },
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "7db168535663901cfdbf3645a3c760265a618d93",
+          "size": 1509
+        },
+        {
+          "path": ".github/workflows/zipple-n1-device-handoff.yml",
+          "sha": "efa1b9d2bd659919b0d7cfea8c9cbc86a3760941",
+          "size": 1467
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-positive.yml",
+          "sha": "54e228c44d53fb538b2ee806b6cfe7a3ec977bac",
+          "size": 2311
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-smoke.yml",
+          "sha": "ce02d8b3c7660bbbf14eae88b946b3c8f768bbfb",
+          "size": 622
+        },
+        {
+          "path": ".github/workflows/zipple-n1-integration.yml",
+          "sha": "cbde20576bc8a3ddec0164e768c730eb70e53aeb",
+          "size": 1266
+        },
+        {
+          "path": ".github/workflows/zipple-n1-local-supabase.yml",
+          "sha": "aadb866f956d50e1be57afbeff7f15908e64984c",
+          "size": 6243
+        },
+        {
+          "path": ".github/workflows/zipple-n1-pages-live.yml",
+          "sha": "cf1589b5e627fe603af718658c0b91efc68de841",
+          "size": 753
+        },
+        {
+          "path": ".github/workflows/zipple-n1-pwa.yml",
+          "sha": "b1c148af0f7cda18f7cd434ecc147d84f73929a1",
+          "size": 1116
+        },
+        {
+          "path": ".github/workflows/zipple-n1-supabase.yml",
+          "sha": "cfb563c96e0ded9d0a31effd848babb2c4fa543b",
+          "size": 1658
+        },
+        {
+          "path": ".github/workflows/zipple-n1.yml",
+          "sha": "548b56890fe9de6ba29dc788438a3b8222627f51",
+          "size": 3583
+        },
+        {
+          "path": ".github/workflows/zipple-n2-n5.yml",
+          "sha": "978d012bcd7f5ce8b0f2b549eeb1e4ad2bad926c",
+          "size": 8110
+        },
+        {
+          "path": ".github/workflows/famille-technical-gate.yml",
+          "sha": "3b1562969ab15d97184d633aa19cab75d4af3d52",
+          "size": 8375
+        },
+        {
+          "path": ".github/workflows/prompt-03-rls.yml",
+          "sha": "f2b0e151535f7d94ac52c32684af2ff908255505",
+          "size": 3410
+        },
+        {
+          "path": ".github/workflows/prompt-04-accounts.yml",
+          "sha": "083bf15319e680a350f8413f77082672b5a21caf",
+          "size": 3657
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "apps/android/zipple/src/androidTest/java/cm/naxa/zipple/Bulk2LiveDeviceTest.kt",
+          "sha": "71fe6ed3cee1ab95b092e549428ecb0ab15f1f84",
+          "size": 29777
+        },
+        {
+          "path": "apps/android/zipple/src/androidTest/java/cm/naxa/zipple/Bulk3DeviceTest.kt",
+          "sha": "705e6389ea946f5e24541247e7116bd98da3a921",
+          "size": 3408
+        },
+        {
+          "path": "apps/android/zipple/src/androidTest/java/cm/naxa/zipple/N1DeviceTest.kt",
+          "sha": "b06f6de9a490c316165bb8a0f8d81b943a8ba5ab",
+          "size": 4763
+        },
+        {
+          "path": "apps/android/zipple/src/androidTest/java/cm/naxa/zipple/N1LiveDeviceTest.kt",
+          "sha": "efeb368ad0daf19e56b8f2ac069590d010896507",
+          "size": 2931
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/BiometricPolicyTest.kt",
+          "sha": "df1be2587556d72e1317f69c5988b8375bed5429",
+          "size": 571
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/BusinessPolicyTest.kt",
+          "sha": "f4f4e06b02da35cc469c8d086a4daba73da60999",
+          "size": 1176
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/ErpNumbersTest.kt",
+          "sha": "e86f893df50c617c14d8a4f0e9a42a0c759275c0",
+          "size": 1246
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/PinPolicyTest.kt",
+          "sha": "b09cf4fa06fce2815aa21ebed7cf536e099664d1",
+          "size": 648
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/ReceiptPolicyTest.kt",
+          "sha": "9de2a6c30f428a291aa85fd0390f9957e02c8fd4",
+          "size": 519
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/ScopeTest.kt",
+          "sha": "e2db6a5d7eb397547f40b6ab7bb4ee69d98c2a13",
+          "size": 471
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/ZippleBookingTimeTest.kt",
+          "sha": "5c4cd645bbaa50558dabebdcbe97d1f27a6680cf",
+          "size": 493
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/ZippleOpaqueQrTest.kt",
+          "sha": "f23da93c923370880bf628964c77d7afece638c9",
+          "size": 1065
+        },
+        {
+          "path": "scripts/zipple/cloudflare-pages-build.test.mjs",
+          "sha": "51d2e908d115c10bb0af91bd545e92983c2774dd",
+          "size": 795
+        },
+        {
+          "path": "packages/assistant/src/index.test.ts",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25",
+          "size": 313
+        },
+        {
+          "path": "packages/billing-core/test/billing.test.js",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f",
+          "size": 1020
+        },
+        {
+          "path": "packages/contracts/src/index.test.ts",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3",
+          "size": 279
+        },
+        {
+          "path": "packages/core-web/test/core.test.js",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab",
+          "size": 1316
+        },
+        {
+          "path": "packages/design-system/test/contrast.test.js",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381",
+          "size": 774
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ]
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "web": 53,
+      "android": 57,
+      "sql_candidates": [
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4",
+          "size": 15413
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e",
+          "size": 11993
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba",
+          "size": 13321
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b",
+          "size": 15706
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220",
+          "size": 45940
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c",
+          "size": 1147
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf",
+          "size": 16724
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45",
+          "size": 8579
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02",
+          "size": 8445
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7",
+          "size": 5831
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c",
+          "size": 18313
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ],
+      "edge_candidates": [
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02",
+          "size": 19419
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67",
+          "size": 1369
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "878a610a3b7c729e6493cccc4b39fc364d6857b9",
+          "size": 38837
+        }
+      ],
+      "workflow_candidates": [
+        {
+          "path": ".github/workflows/loyable-app-interconnections-ar.yml",
+          "sha": "0fc4535f03b71ceb3f839960f08c979e3df10cf7",
+          "size": 3940
+        },
+        {
+          "path": ".github/workflows/loyable-b5-b6-technical.yml",
+          "sha": "3b154e6826ee6f9385ba4a3e1fcd7df57a521084",
+          "size": 4215
+        },
+        {
+          "path": ".github/workflows/loyable-b7.yml",
+          "sha": "7bf9c187fd02c0831a77575e0d7a41f74275f092",
+          "size": 1079
+        },
+        {
+          "path": ".github/workflows/loyable-firebase.yml",
+          "sha": "ded353763f35835e0b80e18eddaa4bd5561a11a5",
+          "size": 4103
+        },
+        {
+          "path": ".github/workflows/loyable-interaction-matrix.yml",
+          "sha": "9af87ee0c5ffa039d2b93dbf0f1f16631441db23",
+          "size": 5206
+        },
+        {
+          "path": ".github/workflows/loyable-n0-qualification.yml",
+          "sha": "c6da9f6beff11aa24cc4df0a7a854fe5d63c5556",
+          "size": 2190
+        },
+        {
+          "path": ".github/workflows/loyable-n1-auth.yml",
+          "sha": "7f61ebae44cb7fcf08be4237297788af10afb924",
+          "size": 5137
+        },
+        {
+          "path": ".github/workflows/loyable-n1-device.yml",
+          "sha": "6c122ec1ebe377fec1bee545f35bd43ac8b45a9b",
+          "size": 3846
+        },
+        {
+          "path": ".github/workflows/loyable-n1-native-journeys.yml",
+          "sha": "419e9182734ea0d81ae10e40f21ccf4a674bd962",
+          "size": 4932
+        },
+        {
+          "path": ".github/workflows/loyable-n1.yml",
+          "sha": "09b37da76dc517d5b06783854d89e41e06deefd2",
+          "size": 2721
+        },
+        {
+          "path": ".github/workflows/loyable-n2.yml",
+          "sha": "320e18e152152a87b3abe6c4016bb684d7cb3c59",
+          "size": 1559
+        },
+        {
+          "path": ".github/workflows/loyable-n3.yml",
+          "sha": "e134cb150d669c8d577d122cae87023836bfca6f",
+          "size": 1379
+        },
+        {
+          "path": ".github/workflows/loyable-n4.yml",
+          "sha": "98a0ede86b4ca4f5203df83f4098080f642f9795",
+          "size": 5172
+        },
+        {
+          "path": ".github/workflows/loyable-n5.yml",
+          "sha": "16742bf9144da17b2720befc6f5344693271f1c8",
+          "size": 2973
+        },
+        {
+          "path": ".github/workflows/loyable-n6-notifications.yml",
+          "sha": "791b9f62dd171b3e135e50d317027be3b8554976",
+          "size": 544
+        },
+        {
+          "path": ".github/workflows/loyable-services-bridge.yml",
+          "sha": "77802b8a46b0c7a862d0afb202daf2cee9b03d99",
+          "size": 3455
+        },
+        {
+          "path": ".github/workflows/loyable-signed-apk.yml",
+          "sha": "04bceda40e8f4a92ad119e463cd6c7aca4c68e55",
+          "size": 2814
+        },
+        {
+          "path": ".github/workflows/loyable-sticker.yml",
+          "sha": "ca7af01fd0eecf2da605727eaf59de5a4bae3862",
+          "size": 3193
+        },
+        {
+          "path": ".github/workflows/famille-technical-gate.yml",
+          "sha": "340edb2398fbf58ba6810ec26dc13a1a9b8e0c85",
+          "size": 9483
+        },
+        {
+          "path": ".github/workflows/naxa-security-business.yml",
+          "sha": "31c5584a6c2c611268c91d16f05e03c36b2be278",
+          "size": 772
+        },
+        {
+          "path": ".github/workflows/naxa-security-db.yml",
+          "sha": "fcd6843692a78ded1784dcc5d18f89a2427156a5",
+          "size": 1107
+        },
+        {
+          "path": ".github/workflows/naxa-security-lots.yml",
+          "sha": "54c5223f7fa531524f73f8939d223e8d67429729",
+          "size": 1520
+        },
+        {
+          "path": ".github/workflows/naxa-security-replay.yml",
+          "sha": "55b696a070f62f0f895d8a769841afe693707ca3",
+          "size": 1290
+        },
+        {
+          "path": ".github/workflows/naxa-security-ui.yml",
+          "sha": "84068a39f1ca39302b01673d397599f91d3b380d",
+          "size": 1681
+        },
+        {
+          "path": ".github/workflows/prompt-03-rls.yml",
+          "sha": "f2b0e151535f7d94ac52c32684af2ff908255505",
+          "size": 3410
+        },
+        {
+          "path": ".github/workflows/prompt-04-accounts.yml",
+          "sha": "083bf15319e680a350f8413f77082672b5a21caf",
+          "size": 3657
+        },
+        {
+          "path": ".github/workflows/zipple-cloudflare-pages.yml",
+          "sha": "914aeccb150481162f6bfbddf0c584e59cf253bd",
+          "size": 1087
+        },
+        {
+          "path": ".github/workflows/zipple-n0-audit.yml",
+          "sha": "8b2d62c21c602337f4a7d8d5cb1634b9fe5a7cb1",
+          "size": 1621
+        },
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "e4eee94a1449ac3a00ed189ce5c484d081b1c9f9",
+          "size": 1386
+        },
+        {
+          "path": ".github/workflows/zipple-n1-device-handoff.yml",
+          "sha": "df174c23bd427cb5bfb427a5a27a3778eaf7c042",
+          "size": 1341
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-positive.yml",
+          "sha": "54e228c44d53fb538b2ee806b6cfe7a3ec977bac",
+          "size": 2311
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-smoke.yml",
+          "sha": "21309f8edd1a299d1dc29f6bdb43ca6fc469b1a4",
+          "size": 595
+        },
+        {
+          "path": ".github/workflows/zipple-n1-integration.yml",
+          "sha": "7a9899b8e488d25cf3bd7b379893cfde14c99870",
+          "size": 1239
+        },
+        {
+          "path": ".github/workflows/zipple-n1-local-supabase.yml",
+          "sha": "3e8b1f4843742f744718e6b35d60e2793201ddcb",
+          "size": 5918
+        },
+        {
+          "path": ".github/workflows/zipple-n1-supabase.yml",
+          "sha": "a62f5f4673a2b6eff726d195f80e75c25c11f186",
+          "size": 1631
+        },
+        {
+          "path": ".github/workflows/zipple-n1.yml",
+          "sha": "f4c66b3f850e9d98b17378f39294ef1515ca980b",
+          "size": 3388
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/ArabicApplicationJourneyTest.kt",
+          "sha": "7e21b1c001fa51283fb25656a1968e36b0f4bde7",
+          "size": 3979
+        },
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/LocalAccessPinManagerInstrumentedTest.kt",
+          "sha": "ee25d709c0c26a854a462cfbe47135cddd82f357",
+          "size": 2635
+        },
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/OwnerDriveInstrumentedTest.kt",
+          "sha": "aa5bc34e78a4f9e797f056a72010e849a13ce24c",
+          "size": 6295
+        },
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/OwnerDriveUiTest.kt",
+          "sha": "4de954a9b931aa3b00d158fa8b493b6ca145601e",
+          "size": 9128
+        },
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/PrivateDraftStoreTest.kt",
+          "sha": "79aff5ae5b3c7dd8b62d29c9417e1a8a2aed9f84",
+          "size": 1691
+        },
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/RealNativeJourneysTest.kt",
+          "sha": "261410a558a93488d1995ad5d46b33bba7294c62",
+          "size": 45672
+        },
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/ReminderReadStoreTest.kt",
+          "sha": "ada85b6304ed854757ce4a7112f9f0c5f814aa09",
+          "size": 1878
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/CentralPolicyTest.kt",
+          "sha": "a51a3a8f0fe4c0b0807f72658a2a662d0ec0d537",
+          "size": 360
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/N1BiometricPolicyTest.kt",
+          "sha": "0c15365b803be4040937c1e2a7a1ce5875a700ae",
+          "size": 574
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/N1ScopeTest.kt",
+          "sha": "ba022222d1473e678b79b5eab53655f9e88fd144",
+          "size": 1195
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/OwnerDriveTest.kt",
+          "sha": "7158bff3a5c3141266cbb1e1e7ef820514b4caf8",
+          "size": 1211
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/OwnerInsightTopicTest.kt",
+          "sha": "d62f37326fe81d820c1d1a853abe213789b60efe",
+          "size": 808
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/ReferralEntryTest.kt",
+          "sha": "ab9f6e3d9af06d39c1eb6095fc71752fe3bbacb1",
+          "size": 679
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/TenantEntryTest.kt",
+          "sha": "8998f6b0b96756df8e8ad4e4623a846283c4ea1b",
+          "size": 1180
+        },
+        {
+          "path": "packages/assistant/src/index.test.ts",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25",
+          "size": 313
+        },
+        {
+          "path": "packages/billing-core/test/billing.test.js",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f",
+          "size": 1020
+        },
+        {
+          "path": "packages/contracts/src/index.test.ts",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3",
+          "size": 279
+        },
+        {
+          "path": "packages/core-web/test/core.test.js",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab",
+          "size": 1316
+        },
+        {
+          "path": "packages/design-system/test/contrast.test.js",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381",
+          "size": 774
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ]
+    },
+    {
+      "app": "grillad",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "web": 99,
+      "android": 57,
+      "sql_candidates": [
+        {
+          "path": "scripts/grillad/configure-drive-cron.sql",
+          "sha": "f82ac2c4277731ef80a60d3cca91fca212ccc9eb",
+          "size": 1274
+        },
+        {
+          "path": "scripts/grillad/configure-push-cron.sql",
+          "sha": "b7bb5604b360937a8e587d5fb246da8bde922d0e",
+          "size": 1395
+        },
+        {
+          "path": "scripts/grillad/replay-business-archive.sql",
+          "sha": "3d173d40a4de1b9daf18d1e5717cb07b80252de9",
+          "size": 3922
+        },
+        {
+          "path": "supabase/drafts/grillad_attendance_v1.sql",
+          "sha": "5ace1306d37410264e294381443407370ecfcd61",
+          "size": 30313
+        },
+        {
+          "path": "supabase/drafts/grillad_auth_bridge_v1.sql",
+          "sha": "7165107a2025c63a913ec1d6703a185fe56cc770",
+          "size": 33054
+        },
+        {
+          "path": "supabase/drafts/grillad_business_v1.sql",
+          "sha": "4920eb4226776aacad2740a43ec7a6179ccaa4a2",
+          "size": 55308
+        },
+        {
+          "path": "supabase/drafts/grillad_capture_devices_v1.sql",
+          "sha": "d7267570c2b25d4448ec899c0434011b27890448",
+          "size": 11501
+        },
+        {
+          "path": "supabase/drafts/grillad_capture_match_v1.sql",
+          "sha": "76d5c98ece1704c6649b39f1e343f3f620d3c6a7",
+          "size": 6567
+        },
+        {
+          "path": "supabase/drafts/grillad_connect_pairs_v1.sql",
+          "sha": "1be4582e17bc087636bda4b6ba0b3b48561799d5",
+          "size": 3429
+        },
+        {
+          "path": "supabase/drafts/grillad_connect_tenders_v1.sql",
+          "sha": "e22dd33b5779b7dba8bf0b3bdda15dcf66ec2bfd",
+          "size": 5535
+        },
+        {
+          "path": "supabase/drafts/grillad_connect_v1.sql",
+          "sha": "d55a65a833906d33e4c45eedb3599cabfb975564",
+          "size": 19389
+        },
+        {
+          "path": "supabase/drafts/grillad_daily_v1.sql",
+          "sha": "498db3b54bf01bc92e39cd30a9425a46679d4dff",
+          "size": 19208
+        },
+        {
+          "path": "supabase/drafts/grillad_identity_review_v1.sql",
+          "sha": "e32a5ccee160d820ccd4cf04794e8715d120bd64",
+          "size": 3694
+        },
+        {
+          "path": "supabase/drafts/grillad_lifecycle_followup_v1.sql",
+          "sha": "0a2c07a3d81168aa3145841a49e5e34652d99e68",
+          "size": 8491
+        },
+        {
+          "path": "supabase/drafts/grillad_lifecycle_guards_v1.sql",
+          "sha": "da573b45df187ea48e648ed08f7b5cfe4495bdf4",
+          "size": 5971
+        },
+        {
+          "path": "supabase/drafts/grillad_manual_tenders_v1.sql",
+          "sha": "c88e8e33ab1df1ed1e37c9aa766629fa96e44b81",
+          "size": 53327
+        },
+        {
+          "path": "supabase/drafts/grillad_operations_v1.sql",
+          "sha": "ed8b8d392d71a99eaaafa4f018d8032d4e0967d0",
+          "size": 36936
+        },
+        {
+          "path": "supabase/drafts/grillad_pilotage_v1.sql",
+          "sha": "80b40bbd2df5bd52b798281678d243f0c15b027c",
+          "size": 12894
+        },
+        {
+          "path": "supabase/drafts/grillad_prediction_v1.sql",
+          "sha": "78ecb5e302ef3bd6ddc1c30202ad6a9c95c39502",
+          "size": 6063
+        },
+        {
+          "path": "supabase/drafts/grillad_profile_v1.sql",
+          "sha": "7d42d50491b98f0f2d33b52a0a38a6c2093aaa62",
+          "size": 3184
+        },
+        {
+          "path": "supabase/drafts/grillad_push_transport_v1.sql",
+          "sha": "c107696f6594944a20ca83092d55a61619972600",
+          "size": 7968
+        },
+        {
+          "path": "supabase/drafts/grillad_push_v1.sql",
+          "sha": "61ae967ff6916e5d4c18282fa3a95af3569a281c",
+          "size": 3096
+        },
+        {
+          "path": "supabase/drafts/grillad_security_v1.sql",
+          "sha": "a74c117c2d3f4d6df52945141105fb51c6554b7d",
+          "size": 4548
+        },
+        {
+          "path": "supabase/drafts/grillad_self_signup_v1.sql",
+          "sha": "1a3bd5a38566ca37547b9ca6a6c0bba052c414e5",
+          "size": 7284
+        },
+        {
+          "path": "supabase/drafts/grillad_subscription_claims_v1.sql",
+          "sha": "9cbb3c52ef3a9ed8583381062dad1cf4d6403611",
+          "size": 1697
+        },
+        {
+          "path": "supabase/drafts/grillad_subscription_proofs_v1.sql",
+          "sha": "49ffa7c623e9a5e5f94b77ac867b31b37b6be298",
+          "size": 13138
+        },
+        {
+          "path": "supabase/drafts/grillad_transverse_v1.sql",
+          "sha": "6513ebadd79b00856a1680909bfbb71a679fd710",
+          "size": 45785
+        },
+        {
+          "path": "supabase/local-tests/grillad_attendance_v1_assertions.sql",
+          "sha": "5d131f0ff371c68b881db2d0383bc6eb9c9c40dd",
+          "size": 13226
+        },
+        {
+          "path": "supabase/local-tests/grillad_auth_bridge_assertions.sql",
+          "sha": "463b8685a995719256a01e3f144225d126eb420d",
+          "size": 37080
+        },
+        {
+          "path": "supabase/local-tests/grillad_business_v1_assertions.sql",
+          "sha": "31c3c25e781b207368944ca00a83174543549bf4",
+          "size": 22592
+        },
+        {
+          "path": "supabase/local-tests/grillad_operations_assertions.sql",
+          "sha": "b6ac579960c5e9b9b6fdd0a6cee5dc8061a00afa",
+          "size": 19426
+        },
+        {
+          "path": "supabase/local-tests/grillad_product_race_setup.sql",
+          "sha": "eab2522486dbb7dbaf800706d5f92d39963ce246",
+          "size": 5698
+        },
+        {
+          "path": "supabase/local-tests/grillad_product_race_verify.sql",
+          "sha": "b295df6447ee9bc7a4e6c0a8a12677cf2bf53246",
+          "size": 1287
+        },
+        {
+          "path": "supabase/local-tests/grillad_product_race_worker.sql",
+          "sha": "dda873129ea2dcaf3b772da1fed48d7015e12978",
+          "size": 1553
+        },
+        {
+          "path": "supabase/local-tests/grillad_real_auth_seed.sql",
+          "sha": "d35726862d8853c2ff8b3cba004b22fd9738e9df",
+          "size": 2814
+        },
+        {
+          "path": "supabase/local-tests/grillad_transverse_assertions.sql",
+          "sha": "4e87a30bf70e1a483181d997322a633ceff80826",
+          "size": 25413
+        },
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4",
+          "size": 15413
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e",
+          "size": 11993
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba",
+          "size": 13321
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b",
+          "size": 15706
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220",
+          "size": 45940
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c",
+          "size": 1147
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf",
+          "size": 16724
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45",
+          "size": 8579
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02",
+          "size": 8445
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7",
+          "size": 5831
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c",
+          "size": 18313
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ],
+      "edge_candidates": [
+        {
+          "path": "supabase/functions/grillad-daily/index.ts",
+          "sha": "46497bc8a2c6efbdce94b3b8b99bb164375936f7",
+          "size": 1527
+        },
+        {
+          "path": "supabase/functions/grillad-drive/index.ts",
+          "sha": "5fa5bb856a9a99adda2d6e0dc06319ea56cd6344",
+          "size": 1541
+        },
+        {
+          "path": "supabase/functions/grillad-drive/worker.mjs",
+          "sha": "6371945ead191f5251927a357e79f1d79483ac94",
+          "size": 8820
+        },
+        {
+          "path": "supabase/functions/grillad-drive/worker.test.mjs",
+          "sha": "450e7a5d886cfabc238d99bafec153a2c96bfccd",
+          "size": 4673
+        },
+        {
+          "path": "supabase/functions/grillad-push/index.ts",
+          "sha": "ffd7e8a6ab7bdc3dc6a8dabd44b38cbae7ce6a7a",
+          "size": 253
+        },
+        {
+          "path": "supabase/functions/grillad-push/worker.mjs",
+          "sha": "d79f58e760eb9287af3b23b0b4495edcb331605c",
+          "size": 4124
+        },
+        {
+          "path": "supabase/functions/grillad-push/worker.test.mjs",
+          "sha": "143d9882725781aab2b4cf093b7919bf3d6bf332",
+          "size": 2778
+        },
+        {
+          "path": "supabase/functions/grillad/README.md",
+          "sha": "09f1ff46deeef86b81009b79483b64a52de03318",
+          "size": 1325
+        },
+        {
+          "path": "supabase/functions/grillad/handler.mjs",
+          "sha": "4247f141b7223f6a0c431e07fcab83ddaf6bd8be",
+          "size": 30432
+        },
+        {
+          "path": "supabase/functions/grillad/handler.test.mjs",
+          "sha": "185a7df62312a441cdcc144a07770834ae1786d0",
+          "size": 18560
+        },
+        {
+          "path": "supabase/functions/grillad/index.ts",
+          "sha": "a52b628594dfebac4b3bdb555396e4e96b59aac0",
+          "size": 829
+        },
+        {
+          "path": "supabase/functions/grillad/naxa-identity.mjs",
+          "sha": "a1a2cea64fbc6d7c02d600251088c60d9f596b3e",
+          "size": 994
+        },
+        {
+          "path": "supabase/functions/grillad/naxa-identity.test.mjs",
+          "sha": "204d0b8ee7516edd8027b1881a9998e4c72362e7",
+          "size": 1675
+        },
+        {
+          "path": "supabase/functions/grillad/naxa-payment-sms.ts",
+          "sha": "76c7ad6e1a28a7d6e142e09b0c606aaa3df53dfb",
+          "size": 11147
+        },
+        {
+          "path": "supabase/functions/grillad/naxa-session.mjs",
+          "sha": "732928c2c4ed484e6f624667e15b41abc064dcc4",
+          "size": 4322
+        },
+        {
+          "path": "supabase/functions/grillad/naxa-session.test.mjs",
+          "sha": "b31b6b6c694e31f6be7d200b6c10247142b9cd88",
+          "size": 3492
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02",
+          "size": 19419
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67",
+          "size": 1369
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "672c8f329dc61bd70db3082a897eca20b7aee882",
+          "size": 37649
+        }
+      ],
+      "workflow_candidates": [
+        {
+          "path": ".github/workflows/grillad-android-connected.yml",
+          "sha": "8d5e3248244a7ac415541d7a1a6ff4f4ed0f4b9c",
+          "size": 2504
+        },
+        {
+          "path": ".github/workflows/grillad-android-device.yml",
+          "sha": "6424c4184347d144b2be6d2ee1f3d27fa6437a4d",
+          "size": 1762
+        },
+        {
+          "path": ".github/workflows/grillad-firebase.yml",
+          "sha": "1f65e122f9d246cfc5a2a602fe91394af83655f3",
+          "size": 5610
+        },
+        {
+          "path": ".github/workflows/grillad-foundation.yml",
+          "sha": "f3c086c869dc46b1967897ea332ffc100edc02fe",
+          "size": 10032
+        },
+        {
+          "path": ".github/workflows/grillad-local-real.yml",
+          "sha": "7984819478eae47e8786de8acc953f7b7f530c1d",
+          "size": 2698
+        },
+        {
+          "path": ".github/workflows/grillad-naxa-replay.yml",
+          "sha": "75e0fb27fd979edb325cc1fc7bffa1b3a2ee6b84",
+          "size": 1830
+        },
+        {
+          "path": ".github/workflows/famille-technical-gate.yml",
+          "sha": "3b1562969ab15d97184d633aa19cab75d4af3d52",
+          "size": 8375
+        },
+        {
+          "path": ".github/workflows/prompt-03-rls.yml",
+          "sha": "f2b0e151535f7d94ac52c32684af2ff908255505",
+          "size": 3410
+        },
+        {
+          "path": ".github/workflows/prompt-04-accounts.yml",
+          "sha": "083bf15319e680a350f8413f77082672b5a21caf",
+          "size": 3657
+        },
+        {
+          "path": ".github/workflows/zipple-cloudflare-pages.yml",
+          "sha": "914aeccb150481162f6bfbddf0c584e59cf253bd",
+          "size": 1087
+        },
+        {
+          "path": ".github/workflows/zipple-n0-audit.yml",
+          "sha": "8b2d62c21c602337f4a7d8d5cb1634b9fe5a7cb1",
+          "size": 1621
+        },
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "e4eee94a1449ac3a00ed189ce5c484d081b1c9f9",
+          "size": 1386
+        },
+        {
+          "path": ".github/workflows/zipple-n1-device-handoff.yml",
+          "sha": "df174c23bd427cb5bfb427a5a27a3778eaf7c042",
+          "size": 1341
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-positive.yml",
+          "sha": "54e228c44d53fb538b2ee806b6cfe7a3ec977bac",
+          "size": 2311
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-smoke.yml",
+          "sha": "21309f8edd1a299d1dc29f6bdb43ca6fc469b1a4",
+          "size": 595
+        },
+        {
+          "path": ".github/workflows/zipple-n1-integration.yml",
+          "sha": "7a9899b8e488d25cf3bd7b379893cfde14c99870",
+          "size": 1239
+        },
+        {
+          "path": ".github/workflows/zipple-n1-local-supabase.yml",
+          "sha": "3e8b1f4843742f744718e6b35d60e2793201ddcb",
+          "size": 5918
+        },
+        {
+          "path": ".github/workflows/zipple-n1-supabase.yml",
+          "sha": "a62f5f4673a2b6eff726d195f80e75c25c11f186",
+          "size": 1631
+        },
+        {
+          "path": ".github/workflows/zipple-n1.yml",
+          "sha": "f4c66b3f850e9d98b17378f39294ef1515ca980b",
+          "size": 3388
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/NativeConnectedRecipeTest.kt",
+          "sha": "1060a869bf97a8f30a2e732bda48e150282c2916",
+          "size": 6072
+        },
+        {
+          "path": "apps/android/grillad/src/test/java/cm/naxa/grillad/GrilladDomainTest.kt",
+          "sha": "a93fba6f816fd04a4449b1fe0ce93c66e94cc534",
+          "size": 1563
+        },
+        {
+          "path": "apps/android/grillad/src/test/java/cm/naxa/grillad/GrilladReferralCodeTest.kt",
+          "sha": "9141f2d8d7d4112da8c264d524aa650060cd76f1",
+          "size": 1174
+        },
+        {
+          "path": "apps/android/grillad/src/test/java/cm/naxa/grillad/GrilladVideoTicketTest.kt",
+          "sha": "0120f685bb2b5cc8afc7db82da67857adaf988ed",
+          "size": 483
+        },
+        {
+          "path": "apps/android/grillad/src/test/java/cm/naxa/grillad/LocalAccessPinPolicyTest.kt",
+          "sha": "cb9b527a02f42fc9c6160e8a64f3e010aff1ba2a",
+          "size": 1879
+        },
+        {
+          "path": "apps/android/grillad/src/test/java/cm/naxa/grillad/OfflineCatalogPolicyTest.kt",
+          "sha": "2a70377689040fc5cc9744c4747af87ea8016947",
+          "size": 631
+        },
+        {
+          "path": "apps/web/grillad/e2e-connected/business.spec.ts",
+          "sha": "3f2acef3f2426a274dac193fb6328ccdf5300446",
+          "size": 31058
+        },
+        {
+          "path": "apps/web/grillad/e2e-connected/connected.spec.ts",
+          "sha": "56fdbfd2de79a83256a942bebaafc60951a4f7e4",
+          "size": 6325
+        },
+        {
+          "path": "apps/web/grillad/e2e-local-real/device.spec.ts",
+          "sha": "7c042b56e2213f8df85ef4dc39de12fcd583c521",
+          "size": 5306
+        },
+        {
+          "path": "apps/web/grillad/e2e-local-real/parallel.spec.ts",
+          "sha": "b5e771b96d820fdc9030523a9bd178a1a8d94e2a",
+          "size": 45510
+        },
+        {
+          "path": "apps/web/grillad/e2e-local-real/real.spec.ts",
+          "sha": "50a57a3750978670d07069298e6afcb5317c405f",
+          "size": 7231
+        },
+        {
+          "path": "apps/web/grillad/e2e-local-real/signup.spec.ts",
+          "sha": "8a64e7c449456103e783755632058a220a286c0b",
+          "size": 5106
+        },
+        {
+          "path": "apps/web/grillad/e2e-replay/real-accounts.spec.ts",
+          "sha": "fe9bc1ad01ef6288f979f4f16112df028ab0ef2b",
+          "size": 3549
+        },
+        {
+          "path": "apps/web/grillad/e2e/grillad.spec.ts",
+          "sha": "8c0eaaf7927b9479e7d17ec67270a068360220e4",
+          "size": 3732
+        },
+        {
+          "path": "apps/web/grillad/src/activity-series.test.mjs",
+          "sha": "d8f534ae70f2b460c925022015366e187a983d56",
+          "size": 655
+        },
+        {
+          "path": "apps/web/grillad/src/attendance-media.test.mjs",
+          "sha": "d913956c4f6fd30671a872f73eb7ca7b85a1530d",
+          "size": 825
+        },
+        {
+          "path": "apps/web/grillad/src/backup.test.mjs",
+          "sha": "6bef7b6f3ae9b8e2c8df4b594e457c790ffbed55",
+          "size": 4978
+        },
+        {
+          "path": "apps/web/grillad/src/connect-resume.test.mjs",
+          "sha": "52eaed38689e5e01c26840d38404aa4838b8506d",
+          "size": 951
+        },
+        {
+          "path": "apps/web/grillad/src/connected-api.test.mjs",
+          "sha": "1367f997ad620fe13718bc0cb20ee834621d68fb",
+          "size": 1033
+        },
+        {
+          "path": "apps/web/grillad/src/domain.test.mjs",
+          "sha": "a93b25bbab9ae667d3d600639a88eece6bc0b1c4",
+          "size": 3077
+        },
+        {
+          "path": "apps/web/grillad/src/forecast-advice.test.mjs",
+          "sha": "b91b966a52ec52cfebd93360c916f93227af16ed",
+          "size": 1021
+        },
+        {
+          "path": "apps/web/grillad/src/grillad-locale.test.mjs",
+          "sha": "d9cb1b30aca295d68f56dd139a3e37a8d35f9f1b",
+          "size": 1985
+        },
+        {
+          "path": "apps/web/grillad/src/media-attempt.test.mjs",
+          "sha": "c2e6dd43221ab3c3aeb4c1eaa45f670d82da9c69",
+          "size": 491
+        },
+        {
+          "path": "apps/web/grillad/src/offline-drafts.test.mjs",
+          "sha": "9cdde68db74365d8522793e42e96869008b30b23",
+          "size": 1027
+        },
+        {
+          "path": "apps/web/grillad/src/pdf-export.test.mjs",
+          "sha": "da64df86f6046ffefffdc3d6c6b455b639c5ff85",
+          "size": 1194
+        },
+        {
+          "path": "apps/web/grillad/src/referral-link.test.mjs",
+          "sha": "367a3f37a107de01ca4092eb86c17a17288e655d",
+          "size": 774
+        },
+        {
+          "path": "apps/web/grillad/src/security-center.test.mjs",
+          "sha": "b1914d22cf0160c845744f58eb67dd40346c4ced",
+          "size": 449
+        },
+        {
+          "path": "apps/web/grillad/src/uncertain-journal.test.mjs",
+          "sha": "847fb8be81388dad37a3b3065b6ed82dbce65c46",
+          "size": 582
+        },
+        {
+          "path": "apps/web/grillad/src/xlsx-export.test.mjs",
+          "sha": "7c929a38dcb9400d1df7ec1f6a4c61df39fab0d6",
+          "size": 1480
+        },
+        {
+          "path": "scripts/grillad/central-identity.test.mjs",
+          "sha": "22595578a656fabfecf1f4aac3122e9d6a162ac7",
+          "size": 2226
+        },
+        {
+          "path": "scripts/grillad/grillad-admin.test.mjs",
+          "sha": "a14f4ed2d94eeea549941b21867734b944f5abf7",
+          "size": 1465
+        },
+        {
+          "path": "scripts/grillad/infrastructure.test.mjs",
+          "sha": "aa24a2ad4aad121cd2bd4a1e92ec0dcaf94bc296",
+          "size": 1520
+        },
+        {
+          "path": "scripts/grillad/naxa-runner-reuse.test.mjs",
+          "sha": "5d63ed9649d25e4007c58ecf5f8451ecc0c21f09",
+          "size": 1791
+        },
+        {
+          "path": "scripts/grillad/recettes/lot-01.test.mjs",
+          "sha": "66b4099514ee999ef167c3f1b9f0890cd7f9f376",
+          "size": 3832
+        },
+        {
+          "path": "scripts/grillad/recettes/lot-02.test.mjs",
+          "sha": "d15c6bdddd28e11f0d2ac784513a127c5737c244",
+          "size": 2448
+        },
+        {
+          "path": "scripts/grillad/recettes/lot-03.test.mjs",
+          "sha": "5af489f671b9c18864eae509bca1b08e4e96c04c",
+          "size": 3137
+        },
+        {
+          "path": "scripts/grillad/recettes/lot-04.test.mjs",
+          "sha": "6f7a0cb3e84cfd1a1a3352e9e240714450422dc0",
+          "size": 2927
+        },
+        {
+          "path": "supabase/functions/grillad-drive/worker.test.mjs",
+          "sha": "450e7a5d886cfabc238d99bafec153a2c96bfccd",
+          "size": 4673
+        },
+        {
+          "path": "supabase/functions/grillad-push/worker.test.mjs",
+          "sha": "143d9882725781aab2b4cf093b7919bf3d6bf332",
+          "size": 2778
+        },
+        {
+          "path": "supabase/functions/grillad/handler.test.mjs",
+          "sha": "185a7df62312a441cdcc144a07770834ae1786d0",
+          "size": 18560
+        },
+        {
+          "path": "supabase/functions/grillad/naxa-identity.test.mjs",
+          "sha": "204d0b8ee7516edd8027b1881a9998e4c72362e7",
+          "size": 1675
+        },
+        {
+          "path": "supabase/functions/grillad/naxa-session.test.mjs",
+          "sha": "b31b6b6c694e31f6be7d200b6c10247142b9cd88",
+          "size": 3492
+        },
+        {
+          "path": "packages/assistant/src/index.test.ts",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25",
+          "size": 313
+        },
+        {
+          "path": "packages/billing-core/test/billing.test.js",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f",
+          "size": 1020
+        },
+        {
+          "path": "packages/contracts/src/index.test.ts",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3",
+          "size": 279
+        },
+        {
+          "path": "packages/core-web/test/core.test.js",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab",
+          "size": 1316
+        },
+        {
+          "path": "packages/design-system/test/contrast.test.js",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381",
+          "size": 774
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ]
+    },
+    {
+      "app": "widemeet",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "web": 81,
+      "android": 57,
+      "sql_candidates": [
+        {
+          "path": "supabase/drafts/widemeet_b6_audio_purge.sql",
+          "sha": "c5ea924ea8b38dead1268b2b37a322fec6081e3e",
+          "size": 2172
+        },
+        {
+          "path": "supabase/drafts/widemeet_b6_device_lease.sql",
+          "sha": "2b4db2df3191462df9081d2b1695e5efb78a506e",
+          "size": 3561
+        },
+        {
+          "path": "supabase/drafts/widemeet_b6_minutes_purge.sql",
+          "sha": "8da22b9974ea54cffdbbe6c51e1eb06334ba96b9",
+          "size": 1511
+        },
+        {
+          "path": "supabase/drafts/widemeet_central_naxa.sql",
+          "sha": "f62e8dd51235345664c4ea0cfc3d11cf983bc11c",
+          "size": 10544
+        },
+        {
+          "path": "supabase/drafts/widemeet_central_registry_prerequisite.sql",
+          "sha": "c858a42b89f389e088c7ba95f38ba0566041ee19",
+          "size": 969
+        },
+        {
+          "path": "supabase/drafts/widemeet_n1_billing.sql",
+          "sha": "3301bec4e28d02d7da777c45bd230d7363a6852d",
+          "size": 19998
+        },
+        {
+          "path": "supabase/drafts/widemeet_n1_identity.sql",
+          "sha": "d7c64365a0dd80de7345af0bedcf9521a701268a",
+          "size": 53167
+        },
+        {
+          "path": "supabase/drafts/widemeet_n2_expiry.sql",
+          "sha": "1fea435da74488b7f76745423f85ccb90790689c",
+          "size": 1180
+        },
+        {
+          "path": "supabase/drafts/widemeet_n2_external.sql",
+          "sha": "b1858b98c84bc2261ef34989cecda03a361c9747",
+          "size": 8261
+        },
+        {
+          "path": "supabase/drafts/widemeet_n2_n3_rooms.sql",
+          "sha": "f59e2584f7684b26139e8684b87dcfe7b0a739ea",
+          "size": 29420
+        },
+        {
+          "path": "supabase/drafts/widemeet_n2_series.sql",
+          "sha": "66bb126d5c810c7288a4b40a42561c34fb653b29",
+          "size": 4067
+        },
+        {
+          "path": "supabase/drafts/widemeet_n3_recording.sql",
+          "sha": "3d691c9c71e5a9809fefd4789bb2d0dece99a9ec",
+          "size": 8179
+        },
+        {
+          "path": "supabase/drafts/widemeet_n3_recording_archive.sql",
+          "sha": "580f63d68948a0557094aca550251fb63fcaac1c",
+          "size": 3491
+        },
+        {
+          "path": "supabase/drafts/widemeet_n4_minutes.sql",
+          "sha": "886f640e1c0175fcf1ecb0cef2083b63cc87a1f7",
+          "size": 15065
+        },
+        {
+          "path": "supabase/drafts/widemeet_n4_notifications.sql",
+          "sha": "16ba846c3b350b8979115ce8c628eea2134823fb",
+          "size": 15423
+        },
+        {
+          "path": "supabase/drafts/widemeet_n4_presence.sql",
+          "sha": "af45ee6baeebf2930210a486af0a0e72c3f91713",
+          "size": 6209
+        },
+        {
+          "path": "supabase/drafts/widemeet_n4_reports.sql",
+          "sha": "87c805f2ad62fd8ac2c678c5afedfc7b60d2761e",
+          "size": 6050
+        },
+        {
+          "path": "supabase/drafts/widemeet_n4_tasks.sql",
+          "sha": "5748aa2c5860c1baf56fdd5852f32d512974d067",
+          "size": 8503
+        },
+        {
+          "path": "supabase/drafts/widemeet_naxa_federation.sql",
+          "sha": "f51411c7a2a2826375da3592c70a3f0433b378be",
+          "size": 5272
+        },
+        {
+          "path": "supabase/drafts/widemeet_support.sql",
+          "sha": "1a3971feaa8310e518b67f628d7a4f2b69408534",
+          "size": 39874
+        },
+        {
+          "path": "supabase/drafts/widemeet_transcription.sql",
+          "sha": "ea5a85bb5b1b1c8c5021a999cc8d2a95d0b3778a",
+          "size": 23315
+        },
+        {
+          "path": "supabase/drafts/widemeet_workspace_centers.sql",
+          "sha": "9b2c242ab5f087a0286af84d2a7c1a5bf927f94b",
+          "size": 46295
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b2_communication.sql",
+          "sha": "63cb181bec3541caf1c4d089ba857fee454fb146",
+          "size": 23723
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b4.sql",
+          "sha": "3fe134c8fd4ce79aab150de8615eb2733cc118c9",
+          "size": 16074
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b6_audio_purge.sql",
+          "sha": "fe9034faed5bee533ba25a8eabdb3b422d2741d5",
+          "size": 3405
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b6_device_lease.sql",
+          "sha": "f063d593de6a21fb45a9ae0330d05e3a54742d76",
+          "size": 2903
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b6_minutes_purge.sql",
+          "sha": "aedaf91e0af580d0ab41e9bdf5a98c2c0fd5f7f3",
+          "size": 3392
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_billing.sql",
+          "sha": "f12c735d233dcc8ce33da62c7d2b9b9d687a8f61",
+          "size": 7795
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_central_fixture.sql",
+          "sha": "eedfe415664fafd51163d5dface6ca6cec0be6bd",
+          "size": 393
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_central_naxa.sql",
+          "sha": "ef0360cd5307de8c16a1881c7a54323e98a41aa1",
+          "size": 9426
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_expiry.sql",
+          "sha": "118a2e252405f920708805b928614412a6513e80",
+          "size": 3752
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_identity.sql",
+          "sha": "976d1bfe5af238490086d73c34a2debce3f0914b",
+          "size": 30120
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_minutes.sql",
+          "sha": "0135883e91c8da0e93066a15026f1bc59c0b9e82",
+          "size": 6009
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_recording.sql",
+          "sha": "1c6687c82d228cd5ba20b2390db4d62f9b7c5fb6",
+          "size": 3973
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_rooms.sql",
+          "sha": "ab11300bca84dd27ced8175dc470be5cfcdda44e",
+          "size": 7354
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_tasks.sql",
+          "sha": "9b903b8799ad68ea3750168be77bd033a3de05fb",
+          "size": 7562
+        },
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4",
+          "size": 15413
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e",
+          "size": 11993
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba",
+          "size": 13321
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b",
+          "size": 15706
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220",
+          "size": 45940
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c",
+          "size": 1147
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf",
+          "size": 16724
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45",
+          "size": 8579
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02",
+          "size": 8445
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7",
+          "size": 5831
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c",
+          "size": 18313
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ],
+      "edge_candidates": [
+        {
+          "path": "supabase/functions/widemeet-auth/chat-media.ts",
+          "sha": "dd857947f0a3c4228c95dfe078e6ae22b1f5dd57",
+          "size": 3827
+        },
+        {
+          "path": "supabase/functions/widemeet-auth/index.ts",
+          "sha": "bd29f8489f130f4cc696903b1b3bab5a9b88c61e",
+          "size": 41107
+        },
+        {
+          "path": "supabase/functions/widemeet-push-ci/index.ts",
+          "sha": "7d066cf39413a849231f31a1e5833e8457be20d5",
+          "size": 3046
+        },
+        {
+          "path": "supabase/functions/widemeet-push-ci/scope.ts",
+          "sha": "3c40ac39e4697123cab50269b4a34b2accfd0ec1",
+          "size": 172
+        },
+        {
+          "path": "supabase/functions/widemeet-push-scheduler/index.ts",
+          "sha": "42ff6c2942e5d1ef254fde3a648a95b7ef1de96a",
+          "size": 628
+        },
+        {
+          "path": "supabase/functions/widemeet-room/index.ts",
+          "sha": "6e454fd43c8579a50d72719b90deaabafb86a4e8",
+          "size": 20893
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02",
+          "size": 19419
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67",
+          "size": 1369
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "672c8f329dc61bd70db3082a897eca20b7aee882",
+          "size": 37649
+        }
+      ],
+      "workflow_candidates": [
+        {
+          "path": ".github/workflows/widemeet-b4-qualification.yml",
+          "sha": "56e095f0b247bd609655f714e0544bd73f50d32a",
+          "size": 15669
+        },
+        {
+          "path": ".github/workflows/widemeet-b5-recovery.yml",
+          "sha": "f54db2c157ad2a1083dbf91b2fae7cc4a8a0cfbd",
+          "size": 5890
+        },
+        {
+          "path": ".github/workflows/widemeet-b5-support-media.yml",
+          "sha": "9076324cfc49f55d0f420630729c723cf51fa326",
+          "size": 5673
+        },
+        {
+          "path": ".github/workflows/widemeet-b6-security.yml",
+          "sha": "2bf4d4bffac7879cd8a056940bf385ffd2db08a4",
+          "size": 23941
+        },
+        {
+          "path": ".github/workflows/widemeet-central-naxa.yml",
+          "sha": "94d88bc3aef9c5872f56e14e437c935ff34b18ce",
+          "size": 2389
+        },
+        {
+          "path": ".github/workflows/widemeet-cloudflare-pages.yml",
+          "sha": "a9b4fba2e2e34b2638c06f7db91909a516e9cfdc",
+          "size": 1792
+        },
+        {
+          "path": ".github/workflows/widemeet-fcm-live.yml",
+          "sha": "676436bb55490deacb30748a8ffacc4a9e07b275",
+          "size": 2934
+        },
+        {
+          "path": ".github/workflows/widemeet-gate.yml",
+          "sha": "496f9fdf212bb45b58f99e4741860aa28486ba5d",
+          "size": 10900
+        },
+        {
+          "path": ".github/workflows/widemeet-integration.yml",
+          "sha": "49ab7fb44b3f806436837533af73408371c79bd8",
+          "size": 2306
+        },
+        {
+          "path": ".github/workflows/widemeet-replay-isolated.yml",
+          "sha": "a4f6b9b064e04b22ebffa0e3191b15a5ce4ddf15",
+          "size": 5204
+        },
+        {
+          "path": ".github/workflows/famille-technical-gate.yml",
+          "sha": "3b1562969ab15d97184d633aa19cab75d4af3d52",
+          "size": 8375
+        },
+        {
+          "path": ".github/workflows/family-audio-replay.yml",
+          "sha": "f49dd37012fd9293275af591cee7167185da5a06",
+          "size": 11458
+        },
+        {
+          "path": ".github/workflows/family-media-replay.yml",
+          "sha": "069f94ff7208bb70acc295d85fac054b00278cb5",
+          "size": 5581
+        },
+        {
+          "path": ".github/workflows/prompt-03-rls.yml",
+          "sha": "f2b0e151535f7d94ac52c32684af2ff908255505",
+          "size": 3410
+        },
+        {
+          "path": ".github/workflows/prompt-04-accounts.yml",
+          "sha": "083bf15319e680a350f8413f77082672b5a21caf",
+          "size": 3657
+        },
+        {
+          "path": ".github/workflows/zipple-cloudflare-pages.yml",
+          "sha": "914aeccb150481162f6bfbddf0c584e59cf253bd",
+          "size": 1087
+        },
+        {
+          "path": ".github/workflows/zipple-n0-audit.yml",
+          "sha": "8b2d62c21c602337f4a7d8d5cb1634b9fe5a7cb1",
+          "size": 1621
+        },
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "e4eee94a1449ac3a00ed189ce5c484d081b1c9f9",
+          "size": 1386
+        },
+        {
+          "path": ".github/workflows/zipple-n1-device-handoff.yml",
+          "sha": "df174c23bd427cb5bfb427a5a27a3778eaf7c042",
+          "size": 1341
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-positive.yml",
+          "sha": "54e228c44d53fb538b2ee806b6cfe7a3ec977bac",
+          "size": 2311
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-smoke.yml",
+          "sha": "21309f8edd1a299d1dc29f6bdb43ca6fc469b1a4",
+          "size": 595
+        },
+        {
+          "path": ".github/workflows/zipple-n1-integration.yml",
+          "sha": "7a9899b8e488d25cf3bd7b379893cfde14c99870",
+          "size": 1239
+        },
+        {
+          "path": ".github/workflows/zipple-n1-local-supabase.yml",
+          "sha": "3e8b1f4843742f744718e6b35d60e2793201ddcb",
+          "size": 5918
+        },
+        {
+          "path": ".github/workflows/zipple-n1-supabase.yml",
+          "sha": "a62f5f4673a2b6eff726d195f80e75c25c11f186",
+          "size": 1631
+        },
+        {
+          "path": ".github/workflows/zipple-n1.yml",
+          "sha": "f4c66b3f850e9d98b17378f39294ef1515ca980b",
+          "size": 3388
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "apps/android/widemeet/src/androidTest/assets/b2-synthetic-silence.m4a",
+          "sha": "b995c8686e26b03d85be78d4f4844cd98b5ecf5e",
+          "size": 847
+        },
+        {
+          "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/B2CommunicationInstrumentedTest.kt",
+          "sha": "ca438d8fdb386b74d573a98da378f458b4d77d34",
+          "size": 9494
+        },
+        {
+          "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/B6SecureWindowTest.kt",
+          "sha": "11bdd3b4bcdb5296998f0414929d4f3b5b6aa845",
+          "size": 2455
+        },
+        {
+          "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/FoundationInstrumentedTest.kt",
+          "sha": "38c42f356bdda63bc0153250a28294d1c439d4e8",
+          "size": 6210
+        },
+        {
+          "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/LiveFcmInstrumentedTest.kt",
+          "sha": "945d8411e0b5f7abb3721f12a62e47cfee7cda6f",
+          "size": 3592
+        },
+        {
+          "path": "apps/android/widemeet/src/test/java/cm/naxa/widemeet/FoundationTest.kt",
+          "sha": "4b58b47d590e9a290d2891570387365ff69130af",
+          "size": 2030
+        },
+        {
+          "path": "apps/web/widemeet/e2e/n0.spec.mjs",
+          "sha": "72cba09c084404692245b03805c029f2607dc860",
+          "size": 4888
+        },
+        {
+          "path": "apps/web/widemeet/e2e/pages-proxy.test.mjs",
+          "sha": "807e1ccadc4095d2d6b85c1b7a506e7c5bed7d2e",
+          "size": 2919
+        },
+        {
+          "path": "apps/web/widemeet/e2e/visuals.spec.mjs",
+          "sha": "941a9c007e510b75cb4c62fad571a97a864e6b52",
+          "size": 4910
+        },
+        {
+          "path": "apps/web/widemeet/src/domain.test.mjs",
+          "sha": "ac188a329102625f60f23fb8fea8fcd3e6a7f24a",
+          "size": 2676
+        },
+        {
+          "path": "apps/web/widemeet/src/invitation-link.test.mjs",
+          "sha": "a1cb4d9c4a329d7a385033bc32f516fdd53c1fcf",
+          "size": 825
+        },
+        {
+          "path": "apps/web/widemeet/src/room-api.test.mjs",
+          "sha": "2215383a1f433639047d2c898245af2a135d072d",
+          "size": 1170
+        },
+        {
+          "path": "apps/web/widemeet/src/room-centers.test.mjs",
+          "sha": "c68cd7d5143f151bd056b89b87bee449c6f7055f",
+          "size": 855
+        },
+        {
+          "path": "apps/web/widemeet/src/session.test.mjs",
+          "sha": "462d292ab2ccb2398162e9a76ac5c381c43ee19b",
+          "size": 5585
+        },
+        {
+          "path": "scripts/widemeet/cloudflare-pages-build.test.mjs",
+          "sha": "f77d5388fe984ff24e907feac9ce5e5677a70533",
+          "size": 798
+        },
+        {
+          "path": "scripts/widemeet/visual-assets.test.mjs",
+          "sha": "b34a23d973c479ebcbe5c76d8d8e0e6ffa87c769",
+          "size": 799
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b2_communication.sql",
+          "sha": "63cb181bec3541caf1c4d089ba857fee454fb146",
+          "size": 23723
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b4.sql",
+          "sha": "3fe134c8fd4ce79aab150de8615eb2733cc118c9",
+          "size": 16074
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b6_audio_purge.sql",
+          "sha": "fe9034faed5bee533ba25a8eabdb3b422d2741d5",
+          "size": 3405
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b6_device_lease.sql",
+          "sha": "f063d593de6a21fb45a9ae0330d05e3a54742d76",
+          "size": 2903
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b6_minutes_purge.sql",
+          "sha": "aedaf91e0af580d0ab41e9bdf5a98c2c0fd5f7f3",
+          "size": 3392
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_billing.sql",
+          "sha": "f12c735d233dcc8ce33da62c7d2b9b9d687a8f61",
+          "size": 7795
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_central_fixture.sql",
+          "sha": "eedfe415664fafd51163d5dface6ca6cec0be6bd",
+          "size": 393
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_central_naxa.sql",
+          "sha": "ef0360cd5307de8c16a1881c7a54323e98a41aa1",
+          "size": 9426
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_expiry.sql",
+          "sha": "118a2e252405f920708805b928614412a6513e80",
+          "size": 3752
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_identity.sql",
+          "sha": "976d1bfe5af238490086d73c34a2debce3f0914b",
+          "size": 30120
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_minutes.sql",
+          "sha": "0135883e91c8da0e93066a15026f1bc59c0b9e82",
+          "size": 6009
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_recording.sql",
+          "sha": "1c6687c82d228cd5ba20b2390db4d62f9b7c5fb6",
+          "size": 3973
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_rooms.sql",
+          "sha": "ab11300bca84dd27ced8175dc470be5cfcdda44e",
+          "size": 7354
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_tasks.sql",
+          "sha": "9b903b8799ad68ea3750168be77bd033a3de05fb",
+          "size": 7562
+        },
+        {
+          "path": "packages/assistant/src/index.test.ts",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25",
+          "size": 313
+        },
+        {
+          "path": "packages/billing-core/test/billing.test.js",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f",
+          "size": 1020
+        },
+        {
+          "path": "packages/contracts/src/index.test.ts",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3",
+          "size": 279
+        },
+        {
+          "path": "packages/core-web/test/core.test.js",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab",
+          "size": 1316
+        },
+        {
+          "path": "packages/design-system/test/contrast.test.js",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381",
+          "size": 774
+        },
+        {
+          "path": "packages/media-core/widemeet-asr-loop.test.mjs",
+          "sha": "3f894032cc8b3b8cf3c5c1635bfa329aeeecbeef",
+          "size": 1345
+        },
+        {
+          "path": "packages/media-core/widemeet-b6-audio-purge.test.mjs",
+          "sha": "6898bb0d71ce23f25db19bf0139048a2a7b4db6e",
+          "size": 3245
+        },
+        {
+          "path": "packages/media-core/widemeet-b6-backup.test.mjs",
+          "sha": "f50b92497034c3a3b40f1f21433c876f95d12752",
+          "size": 2307
+        },
+        {
+          "path": "packages/media-core/widemeet-b6-restore-guard.test.mjs",
+          "sha": "6681eb70ec397c0ac7379d159dcfc14f35dcf319",
+          "size": 1999
+        },
+        {
+          "path": "packages/widemeet-domain/chat-media.test.mjs",
+          "sha": "96aba391b3cb8375fb2a8969b37027566960c9ab",
+          "size": 1426
+        },
+        {
+          "path": "packages/widemeet-domain/connect-transport.test.mjs",
+          "sha": "bf8c986a4047ef0125a8139e0b4405d4ec3b726f",
+          "size": 3069
+        },
+        {
+          "path": "packages/widemeet-domain/contrast.test.mjs",
+          "sha": "c53fff600f9aad2d2dbec94158fcdce0bd8ec9f1",
+          "size": 595
+        },
+        {
+          "path": "packages/widemeet-domain/meeting-clock.test.mjs",
+          "sha": "ba1ebf1a1bf7ba5ab79dc63ffca4371dd175647f",
+          "size": 4336
+        },
+        {
+          "path": "packages/widemeet-domain/presentation-display.test.mjs",
+          "sha": "a8d43b468ed76c0920b691381212c4c5546ad9d1",
+          "size": 5514
+        },
+        {
+          "path": "packages/widemeet-domain/pricing.test.mjs",
+          "sha": "6e8d7d9492ca2926c3c5e89e796ec8974b71b00f",
+          "size": 1959
+        },
+        {
+          "path": "packages/widemeet-domain/push-ci-oidc.test.mjs",
+          "sha": "ddcd4d0e5e17549a24ffa9eea5cb6893322722e7",
+          "size": 2399
+        },
+        {
+          "path": "packages/widemeet-domain/push-delivery.test.mjs",
+          "sha": "1ade42dbf8538cd4d94c230f5108795bcbd09d87",
+          "size": 2223
+        },
+        {
+          "path": "packages/widemeet-domain/push-scheduler.test.mjs",
+          "sha": "723a8a6eab961579704242ee37cb24a97d422a55",
+          "size": 3400
+        },
+        {
+          "path": "packages/widemeet-domain/room-policy.test.mjs",
+          "sha": "7197954cc16d17aef6ee95e32c396df9a63e29e6",
+          "size": 20056
+        },
+        {
+          "path": "packages/widemeet-domain/series.test.mjs",
+          "sha": "d419757c3f0347230ce65038b320a56224589a02",
+          "size": 684
+        },
+        {
+          "path": "packages/widemeet-domain/support-media-policy.test.mjs",
+          "sha": "fad9607002412e8ffd6434bc30f070f8bed9ab19",
+          "size": 4457
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ]
+    },
+    {
+      "app": "bootik",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "web": 35,
+      "android": 51,
+      "sql_candidates": [
+        {
+          "path": "supabase/drafts/bootik_auth.sql",
+          "sha": "642642d52e191a34862738b4f2e50f3e444a34f3",
+          "size": 52939
+        },
+        {
+          "path": "supabase/drafts/bootik_credit.sql",
+          "sha": "168d795d26a69478681367026d5e6937cc351b6d",
+          "size": 13544
+        },
+        {
+          "path": "supabase/drafts/bootik_engagement.sql",
+          "sha": "5315d46ebe1441c5b8c8a68fc3c30cf885a5d093",
+          "size": 6898
+        },
+        {
+          "path": "supabase/drafts/bootik_finance.sql",
+          "sha": "8309fba361843fd6888032e62db2e82e8574c2a1",
+          "size": 16303
+        },
+        {
+          "path": "supabase/drafts/bootik_loyalty.sql",
+          "sha": "4e852c385b7a0f30b8f9773ec8a897828e33d001",
+          "size": 19062
+        },
+        {
+          "path": "supabase/drafts/bootik_management.sql",
+          "sha": "0010ca372657843c9ae0bacd4f1f90098bf9eac1",
+          "size": 17916
+        },
+        {
+          "path": "supabase/drafts/bootik_operations.sql",
+          "sha": "b78ba8be1f12744c8ea2e365c1b4f1a33e1ed64f",
+          "size": 25390
+        },
+        {
+          "path": "supabase/drafts/bootik_payments.sql",
+          "sha": "78ef80949a3ea530cdf200a60ba212f805a1f5d9",
+          "size": 12449
+        },
+        {
+          "path": "supabase/drafts/bootik_people.sql",
+          "sha": "0ba031e9ecdf329cf45aa508528771be1952be98",
+          "size": 12003
+        },
+        {
+          "path": "supabase/drafts/bootik_returns.sql",
+          "sha": "3ebaa50358af94ac4d54744e9d81eea81dbf8dd4",
+          "size": 12671
+        },
+        {
+          "path": "supabase/drafts/bootik_staff.sql",
+          "sha": "252039459c3fae0ede0782e9a402a087e5b88787",
+          "size": 8048
+        },
+        {
+          "path": "supabase/drafts/bootik_stock_events.sql",
+          "sha": "ad86528469a4e59182dd33fa8133822046f61bda",
+          "size": 107946
+        },
+        {
+          "path": "supabase/drafts/bootik_v1.sql",
+          "sha": "a899768ecfde7357e77ef24b5847997da69c5489",
+          "size": 28596
+        },
+        {
+          "path": "supabase/tests/drafts/bootik_rls_contract.sql",
+          "sha": "25110ce065dab6ad347f3115eca718edaf4cc711",
+          "size": 2620
+        },
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4",
+          "size": 15413
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e",
+          "size": 11993
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba",
+          "size": 13321
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b",
+          "size": 15706
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220",
+          "size": 45940
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c",
+          "size": 1147
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf",
+          "size": 16724
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45",
+          "size": 8579
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02",
+          "size": 8445
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7",
+          "size": 5831
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c",
+          "size": 18313
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ],
+      "edge_candidates": [
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02",
+          "size": 19419
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67",
+          "size": 1369
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "672c8f329dc61bd70db3082a897eca20b7aee882",
+          "size": 37649
+        }
+      ],
+      "workflow_candidates": [
+        {
+          "path": ".github/workflows/bootik-n0.yml",
+          "sha": "179ac5327022aac6ce7d42c39a3b2f4771e58c2b",
+          "size": 8907
+        },
+        {
+          "path": ".github/workflows/famille-technical-gate.yml",
+          "sha": "3b1562969ab15d97184d633aa19cab75d4af3d52",
+          "size": 8375
+        },
+        {
+          "path": ".github/workflows/prompt-03-rls.yml",
+          "sha": "f2b0e151535f7d94ac52c32684af2ff908255505",
+          "size": 3410
+        },
+        {
+          "path": ".github/workflows/prompt-04-accounts.yml",
+          "sha": "083bf15319e680a350f8413f77082672b5a21caf",
+          "size": 3657
+        },
+        {
+          "path": ".github/workflows/zipple-cloudflare-pages.yml",
+          "sha": "914aeccb150481162f6bfbddf0c584e59cf253bd",
+          "size": 1087
+        },
+        {
+          "path": ".github/workflows/zipple-n0-audit.yml",
+          "sha": "8b2d62c21c602337f4a7d8d5cb1634b9fe5a7cb1",
+          "size": 1621
+        },
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "e4eee94a1449ac3a00ed189ce5c484d081b1c9f9",
+          "size": 1386
+        },
+        {
+          "path": ".github/workflows/zipple-n1-device-handoff.yml",
+          "sha": "df174c23bd427cb5bfb427a5a27a3778eaf7c042",
+          "size": 1341
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-positive.yml",
+          "sha": "54e228c44d53fb538b2ee806b6cfe7a3ec977bac",
+          "size": 2311
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-smoke.yml",
+          "sha": "21309f8edd1a299d1dc29f6bdb43ca6fc469b1a4",
+          "size": 595
+        },
+        {
+          "path": ".github/workflows/zipple-n1-integration.yml",
+          "sha": "7a9899b8e488d25cf3bd7b379893cfde14c99870",
+          "size": 1239
+        },
+        {
+          "path": ".github/workflows/zipple-n1-local-supabase.yml",
+          "sha": "3e8b1f4843742f744718e6b35d60e2793201ddcb",
+          "size": 5918
+        },
+        {
+          "path": ".github/workflows/zipple-n1-supabase.yml",
+          "sha": "a62f5f4673a2b6eff726d195f80e75c25c11f186",
+          "size": 1631
+        },
+        {
+          "path": ".github/workflows/zipple-n1.yml",
+          "sha": "f4c66b3f850e9d98b17378f39294ef1515ca980b",
+          "size": 3388
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "apps/android/bootik/src/androidTest/java/cm/naxa/bootik/AppShellInstrumentedTest.kt",
+          "sha": "e2bc5934d5dedf6434ebc349d0a19f09155aa98e",
+          "size": 2414
+        },
+        {
+          "path": "apps/android/bootik/src/androidTest/java/cm/naxa/bootik/BootikLocalSecurityInstrumentedTest.kt",
+          "sha": "79629fb5386db3cf6fb14340505f0e07bd083150",
+          "size": 2431
+        },
+        {
+          "path": "apps/android/bootik/src/androidTest/java/cm/naxa/bootik/BootikOutboxInstrumentedTest.kt",
+          "sha": "e9017d291fd0898214e79d03c05673d3249cfad9",
+          "size": 4485
+        },
+        {
+          "path": "apps/android/bootik/src/androidTest/java/cm/naxa/bootik/FirstUseInstrumentedTest.kt",
+          "sha": "5bfba3b5a7820bb13a45cd100f817fbb9be02508",
+          "size": 2621
+        },
+        {
+          "path": "apps/android/bootik/src/test/java/cm/naxa/bootik/BootikAccessTest.kt",
+          "sha": "d2ab523ad3d4efeeeb16cb1134bfb578a22d488b",
+          "size": 431
+        },
+        {
+          "path": "apps/android/bootik/src/test/java/cm/naxa/bootik/BootikReportExportTest.kt",
+          "sha": "2e8ad3d0e4b311123c28f403fe2bd6ece0ef3e3e",
+          "size": 1020
+        },
+        {
+          "path": "apps/android/bootik/src/test/java/cm/naxa/bootik/domain/BootikPolicyTest.kt",
+          "sha": "68f3e042824ff7e02a014924d6ae59d492317534",
+          "size": 606
+        },
+        {
+          "path": "apps/android/bootik/src/test/java/cm/naxa/bootik/domain/RetailProfileCodeTest.kt",
+          "sha": "706634d07deae02130833d9fb0dab35f0a465fbf",
+          "size": 947
+        },
+        {
+          "path": "apps/android/bootik/src/test/java/cm/naxa/bootik/domain/TradeOrderApprovalTest.kt",
+          "sha": "31b319bbbd97899354d2ff646ebd5e040791c7d5",
+          "size": 1109
+        },
+        {
+          "path": "supabase/tests/drafts/bootik_rls_contract.sql",
+          "sha": "25110ce065dab6ad347f3115eca718edaf4cc711",
+          "size": 2620
+        },
+        {
+          "path": "packages/assistant/src/index.test.ts",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25",
+          "size": 313
+        },
+        {
+          "path": "packages/billing-core/test/billing.test.js",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f",
+          "size": 1020
+        },
+        {
+          "path": "packages/contracts/src/index.test.ts",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3",
+          "size": 279
+        },
+        {
+          "path": "packages/core-web/test/core.test.js",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab",
+          "size": 1316
+        },
+        {
+          "path": "packages/design-system/test/contrast.test.js",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381",
+          "size": 774
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ]
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "web": 62,
+      "android": 44,
+      "sql_candidates": [
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4",
+          "size": 15413
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e",
+          "size": 11993
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba",
+          "size": 13321
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b",
+          "size": 15706
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220",
+          "size": 45940
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c",
+          "size": 1147
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "a259efd39bb3a14772576c601b1e1c93fa47a273",
+          "size": 16782
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45",
+          "size": 8579
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02",
+          "size": 8445
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7",
+          "size": 5831
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c",
+          "size": 18313
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ],
+      "edge_candidates": [
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02",
+          "size": 19419
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67",
+          "size": 1369
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "672c8f329dc61bd70db3082a897eca20b7aee882",
+          "size": 37649
+        }
+      ],
+      "workflow_candidates": [
+        {
+          "path": ".github/workflows/naxa-security-business.yml",
+          "sha": "0136a61111cdcf0895b820a6fba4206233fbb1c8",
+          "size": 1452
+        },
+        {
+          "path": ".github/workflows/naxa-security-db.yml",
+          "sha": "df268fb6eb8cdc46034c9e3d7296cc038bf7127e",
+          "size": 7153
+        },
+        {
+          "path": ".github/workflows/naxa-security-hardware.yml",
+          "sha": "5318b0e1bbc6f03723a2c3fd50c442926d8ac190",
+          "size": 5180
+        },
+        {
+          "path": ".github/workflows/naxa-security-lots.yml",
+          "sha": "84db8742c787d316747f42f261c26c35f005c492",
+          "size": 1819
+        },
+        {
+          "path": ".github/workflows/naxa-security-replay.yml",
+          "sha": "b28b5919b3cbf1cbdc8928bbe4f307d3c8f9f967",
+          "size": 1794
+        },
+        {
+          "path": ".github/workflows/naxa-security-ui.yml",
+          "sha": "208f8fd3ec239bbfd7406d9d745efda3aa6a13cf",
+          "size": 2361
+        },
+        {
+          "path": ".github/workflows/famille-technical-gate.yml",
+          "sha": "786a7fa2d386a52094e28b51a0edd6c87c4cbe99",
+          "size": 9510
+        },
+        {
+          "path": ".github/workflows/prompt-03-rls.yml",
+          "sha": "f2b0e151535f7d94ac52c32684af2ff908255505",
+          "size": 3410
+        },
+        {
+          "path": ".github/workflows/prompt-04-accounts.yml",
+          "sha": "083bf15319e680a350f8413f77082672b5a21caf",
+          "size": 3657
+        },
+        {
+          "path": ".github/workflows/zipple-cloudflare-pages.yml",
+          "sha": "914aeccb150481162f6bfbddf0c584e59cf253bd",
+          "size": 1087
+        },
+        {
+          "path": ".github/workflows/zipple-n0-audit.yml",
+          "sha": "8b2d62c21c602337f4a7d8d5cb1634b9fe5a7cb1",
+          "size": 1621
+        },
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "e4eee94a1449ac3a00ed189ce5c484d081b1c9f9",
+          "size": 1386
+        },
+        {
+          "path": ".github/workflows/zipple-n1-device-handoff.yml",
+          "sha": "df174c23bd427cb5bfb427a5a27a3778eaf7c042",
+          "size": 1341
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-positive.yml",
+          "sha": "54e228c44d53fb538b2ee806b6cfe7a3ec977bac",
+          "size": 2311
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-smoke.yml",
+          "sha": "21309f8edd1a299d1dc29f6bdb43ca6fc469b1a4",
+          "size": 595
+        },
+        {
+          "path": ".github/workflows/zipple-n1-integration.yml",
+          "sha": "7a9899b8e488d25cf3bd7b379893cfde14c99870",
+          "size": 1239
+        },
+        {
+          "path": ".github/workflows/zipple-n1-local-supabase.yml",
+          "sha": "3e8b1f4843742f744718e6b35d60e2793201ddcb",
+          "size": 5918
+        },
+        {
+          "path": ".github/workflows/zipple-n1-supabase.yml",
+          "sha": "a62f5f4673a2b6eff726d195f80e75c25c11f186",
+          "size": 1631
+        },
+        {
+          "path": ".github/workflows/zipple-n1.yml",
+          "sha": "f4c66b3f850e9d98b17378f39294ef1515ca980b",
+          "size": 3388
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "apps/android/naxa-security/src/androidTest/java/cm/naxa/naxasecurity/SecurityVirtualHardwareTest.kt",
+          "sha": "82e33f9f7acb299bde70274877f4d6f6198c968d",
+          "size": 6881
+        },
+        {
+          "path": "apps/android/naxa-security/src/test/java/cm/naxa/naxasecurity/SecurityDomainTest.kt",
+          "sha": "65bd52eaeaea71da4195653cb700cf5c4c6a1dad",
+          "size": 1854
+        },
+        {
+          "path": "apps/android/naxa-security/src/test/java/cm/naxa/naxasecurity/SecurityModuleRulesTest.kt",
+          "sha": "d330ccbf3d9981e48dab66a2019f8bb23f64939c",
+          "size": 1134
+        },
+        {
+          "path": "apps/android/naxa-security/src/test/java/cm/naxa/naxasecurity/SecurityNativeContractTest.kt",
+          "sha": "5a9c2aad390e76371d754f772f28f77479ff2ffe",
+          "size": 1011
+        },
+        {
+          "path": "apps/android/naxa-security/src/test/java/cm/naxa/naxasecurity/SecurityNativeFieldTest.kt",
+          "sha": "71a2042c92d1eb2801c7527ca9d62a2ff5503fdb",
+          "size": 1010
+        },
+        {
+          "path": "packages/assistant/src/index.test.ts",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25",
+          "size": 313
+        },
+        {
+          "path": "packages/billing-core/test/billing.test.js",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f",
+          "size": 1020
+        },
+        {
+          "path": "packages/contracts/src/index.test.ts",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3",
+          "size": 279
+        },
+        {
+          "path": "packages/core-web/test/core.test.js",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab",
+          "size": 1316
+        },
+        {
+          "path": "packages/design-system/test/contrast.test.js",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381",
+          "size": 774
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ]
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "web": 18,
+      "android": 17,
+      "sql_candidates": [
+        {
+          "path": "supabase/drafts/cotiz/01-schema.sql",
+          "sha": "fdaeef858643fe71be4f10e1137f87f061ceb1f1",
+          "size": 15557
+        },
+        {
+          "path": "supabase/drafts/cotiz/02-schema-extension.sql",
+          "sha": "ae727bd2cccb966bfa266fc9560ab2193ef9b968",
+          "size": 20472
+        },
+        {
+          "path": "supabase/drafts/cotiz/03-private-storage.sql",
+          "sha": "304992e0a55baa29b8977a006fd178aae3b2c08d",
+          "size": 769
+        },
+        {
+          "path": "supabase/drafts/cotiz/04-capacity-and-suspended-history.sql",
+          "sha": "4d8d0fc220b4dcaeec78fb25e44bbf3225f73d6b",
+          "size": 3425
+        },
+        {
+          "path": "supabase/drafts/cotiz/05-invitation-links.sql",
+          "sha": "6b44c535ce2e0b773995d5e5542ddc243408e20b",
+          "size": 6175
+        },
+        {
+          "path": "supabase/drafts/cotiz/06-mandate-integrity.sql",
+          "sha": "7d31f6774ce27ccb6ea52a553ee34a29b2ae1fa9",
+          "size": 3193
+        },
+        {
+          "path": "supabase/drafts/cotiz/07-finance.sql",
+          "sha": "f83246c75614097feda34770b6003c1fae7ba224",
+          "size": 197158
+        },
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4",
+          "size": 15413
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e",
+          "size": 11993
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba",
+          "size": 13321
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b",
+          "size": 15706
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220",
+          "size": 45940
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c",
+          "size": 1147
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf",
+          "size": 16724
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45",
+          "size": 8579
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02",
+          "size": 8445
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7",
+          "size": 5831
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c",
+          "size": 18313
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ],
+      "edge_candidates": [
+        {
+          "path": "supabase/functions/cotiz-gateway/index.ts",
+          "sha": "1f9f44ad01650c8f3242497baaf4b6fa3d0198fc",
+          "size": 42369
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02",
+          "size": 19419
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67",
+          "size": 1369
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "672c8f329dc61bd70db3082a897eca20b7aee882",
+          "size": 37649
+        }
+      ],
+      "workflow_candidates": [
+        {
+          "path": ".github/workflows/cotiz-auth-only.yml",
+          "sha": "a02e6da8e105a6260a6ad0f1a38e4aacd82ff0b4",
+          "size": 11049
+        },
+        {
+          "path": ".github/workflows/cotiz-b1-auth-storage-restore.yml",
+          "sha": "f8373407668cd40c263ec33a6430bfcb9041ca39",
+          "size": 1007
+        },
+        {
+          "path": ".github/workflows/cotiz-b1-closure.yml",
+          "sha": "11ce3ffc36b2343ee8b40b6fef080cafbda10108",
+          "size": 29454
+        },
+        {
+          "path": ".github/workflows/cotiz-b1-isolated-qualification.yml",
+          "sha": "ea33618fecdc2dc31e2c9bf5a4425b2c8b8022b1",
+          "size": 9688
+        },
+        {
+          "path": ".github/workflows/cotiz-b1-native-live.yml",
+          "sha": "6c7ac5f2af1da90721b2b886ea3f3c34a7752aa3",
+          "size": 6883
+        },
+        {
+          "path": ".github/workflows/cotiz-b1-restore.yml",
+          "sha": "047b1698751cbf3680defa5ed35dcf3b5e0cb6e1",
+          "size": 1707
+        },
+        {
+          "path": ".github/workflows/cotiz-b2-auth-storage-restore.yml",
+          "sha": "38be4937115131c3fb402e7d28bda626fe2e9015",
+          "size": 1187
+        },
+        {
+          "path": ".github/workflows/cotiz-b2-draw-candidate.yml",
+          "sha": "6217645d724beb0fb579cd49ee51b6f59a3e86cf",
+          "size": 4833
+        },
+        {
+          "path": ".github/workflows/cotiz-b2-isolated-qualification.yml",
+          "sha": "39b3904a7d5df8dfea865008cc1f95da049a3206",
+          "size": 11736
+        },
+        {
+          "path": ".github/workflows/cotiz-b2-native-live.yml",
+          "sha": "fa0917bee9591f9021efce0f63945042996c3925",
+          "size": 7463
+        },
+        {
+          "path": ".github/workflows/cotiz-b2-private-scanner.yml",
+          "sha": "e906925bea93d7b2f3ab21ed445dcc350a86de9b",
+          "size": 1002
+        },
+        {
+          "path": ".github/workflows/cotiz-b2-restore.yml",
+          "sha": "396815ba27780570f39579b0d56e833a1414e3a2",
+          "size": 1953
+        },
+        {
+          "path": ".github/workflows/cotiz-b3-applicative.yml",
+          "sha": "eef9acca064a92b814fdc9bf43c4a8bbaed05d18",
+          "size": 4587
+        },
+        {
+          "path": ".github/workflows/cotiz-b3-business.yml",
+          "sha": "1e3da1f8e27c70505e80f0fe347b4f38d4e59b71",
+          "size": 2928
+        },
+        {
+          "path": ".github/workflows/cotiz-b3-technical.yml",
+          "sha": "ee02212877b9e8a96cf3d6c9897e14ddf4684e71",
+          "size": 5118
+        },
+        {
+          "path": ".github/workflows/cotiz-draw-meeting.yml",
+          "sha": "4e0e03d728f934ef2298ca5f27cb46afb7ad8260",
+          "size": 13405
+        },
+        {
+          "path": ".github/workflows/famille-technical-gate.yml",
+          "sha": "340edb2398fbf58ba6810ec26dc13a1a9b8e0c85",
+          "size": 9483
+        },
+        {
+          "path": ".github/workflows/naxa-portal-ci.yml",
+          "sha": "5f3eda0fdba8ebe19290fc5886376de6d5863bf0",
+          "size": 1930
+        },
+        {
+          "path": ".github/workflows/naxa-security-business.yml",
+          "sha": "31c5584a6c2c611268c91d16f05e03c36b2be278",
+          "size": 772
+        },
+        {
+          "path": ".github/workflows/naxa-security-db.yml",
+          "sha": "fcd6843692a78ded1784dcc5d18f89a2427156a5",
+          "size": 1107
+        },
+        {
+          "path": ".github/workflows/naxa-security-lots.yml",
+          "sha": "54c5223f7fa531524f73f8939d223e8d67429729",
+          "size": 1520
+        },
+        {
+          "path": ".github/workflows/naxa-security-replay.yml",
+          "sha": "55b696a070f62f0f895d8a769841afe693707ca3",
+          "size": 1290
+        },
+        {
+          "path": ".github/workflows/naxa-security-ui.yml",
+          "sha": "84068a39f1ca39302b01673d397599f91d3b380d",
+          "size": 1681
+        },
+        {
+          "path": ".github/workflows/prompt-03-rls.yml",
+          "sha": "f2b0e151535f7d94ac52c32684af2ff908255505",
+          "size": 3410
+        },
+        {
+          "path": ".github/workflows/prompt-04-accounts.yml",
+          "sha": "083bf15319e680a350f8413f77082672b5a21caf",
+          "size": 3657
+        },
+        {
+          "path": ".github/workflows/zipple-cloudflare-pages.yml",
+          "sha": "914aeccb150481162f6bfbddf0c584e59cf253bd",
+          "size": 1087
+        },
+        {
+          "path": ".github/workflows/zipple-n0-audit.yml",
+          "sha": "8b2d62c21c602337f4a7d8d5cb1634b9fe5a7cb1",
+          "size": 1621
+        },
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "e4eee94a1449ac3a00ed189ce5c484d081b1c9f9",
+          "size": 1386
+        },
+        {
+          "path": ".github/workflows/zipple-n1-device-handoff.yml",
+          "sha": "df174c23bd427cb5bfb427a5a27a3778eaf7c042",
+          "size": 1341
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-positive.yml",
+          "sha": "54e228c44d53fb538b2ee806b6cfe7a3ec977bac",
+          "size": 2311
+        },
+        {
+          "path": ".github/workflows/zipple-n1-hosted-smoke.yml",
+          "sha": "21309f8edd1a299d1dc29f6bdb43ca6fc469b1a4",
+          "size": 595
+        },
+        {
+          "path": ".github/workflows/zipple-n1-integration.yml",
+          "sha": "7a9899b8e488d25cf3bd7b379893cfde14c99870",
+          "size": 1239
+        },
+        {
+          "path": ".github/workflows/zipple-n1-local-supabase.yml",
+          "sha": "3e8b1f4843742f744718e6b35d60e2793201ddcb",
+          "size": 5918
+        },
+        {
+          "path": ".github/workflows/zipple-n1-supabase.yml",
+          "sha": "a62f5f4673a2b6eff726d195f80e75c25c11f186",
+          "size": 1631
+        },
+        {
+          "path": ".github/workflows/zipple-n1.yml",
+          "sha": "f4c66b3f850e9d98b17378f39294ef1515ca980b",
+          "size": 3388
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "packages/assistant/src/index.test.ts",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25",
+          "size": 313
+        },
+        {
+          "path": "packages/billing-core/test/billing.test.js",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f",
+          "size": 1020
+        },
+        {
+          "path": "packages/contracts/src/index.test.ts",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3",
+          "size": 279
+        },
+        {
+          "path": "packages/core-web/test/core.test.js",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab",
+          "size": 1316
+        },
+        {
+          "path": "packages/design-system/test/contrast.test.js",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381",
+          "size": 774
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a",
+          "size": 988
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49",
+          "size": 1071
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c",
+          "size": 4693
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2",
+          "size": 2854
+        }
+      ]
+    }
+  ],
+  "package_variants": [
+    {
+      "path": "packages/README.md",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "de18e4635465712487e463a5a66299c7799cdd87"
+        },
+        {
+          "app": "zipple",
+          "sha": "de18e4635465712487e463a5a66299c7799cdd87"
+        },
+        {
+          "app": "loyable",
+          "sha": "de18e4635465712487e463a5a66299c7799cdd87"
+        },
+        {
+          "app": "grillad",
+          "sha": "de18e4635465712487e463a5a66299c7799cdd87"
+        },
+        {
+          "app": "widemeet",
+          "sha": "de18e4635465712487e463a5a66299c7799cdd87"
+        },
+        {
+          "app": "bootik",
+          "sha": "de18e4635465712487e463a5a66299c7799cdd87"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "de18e4635465712487e463a5a66299c7799cdd87"
+        },
+        {
+          "app": "cotiz",
+          "sha": "de18e4635465712487e463a5a66299c7799cdd87"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/assistant/package.json",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "da08422c1102dc1119569377decec685b131eef9"
+        },
+        {
+          "app": "zipple",
+          "sha": "da08422c1102dc1119569377decec685b131eef9"
+        },
+        {
+          "app": "loyable",
+          "sha": "da08422c1102dc1119569377decec685b131eef9"
+        },
+        {
+          "app": "grillad",
+          "sha": "da08422c1102dc1119569377decec685b131eef9"
+        },
+        {
+          "app": "widemeet",
+          "sha": "da08422c1102dc1119569377decec685b131eef9"
+        },
+        {
+          "app": "bootik",
+          "sha": "da08422c1102dc1119569377decec685b131eef9"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "da08422c1102dc1119569377decec685b131eef9"
+        },
+        {
+          "app": "cotiz",
+          "sha": "da08422c1102dc1119569377decec685b131eef9"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/assistant/src/index.test.ts",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25"
+        },
+        {
+          "app": "zipple",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25"
+        },
+        {
+          "app": "loyable",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25"
+        },
+        {
+          "app": "grillad",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25"
+        },
+        {
+          "app": "widemeet",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25"
+        },
+        {
+          "app": "bootik",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25"
+        },
+        {
+          "app": "cotiz",
+          "sha": "18f62a1fc751be295755be82e784b602ef55af25"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/assistant/src/index.ts",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "0f25d722e955acb7504c9dee8ab06354daa4d44b"
+        },
+        {
+          "app": "zipple",
+          "sha": "0f25d722e955acb7504c9dee8ab06354daa4d44b"
+        },
+        {
+          "app": "loyable",
+          "sha": "0f25d722e955acb7504c9dee8ab06354daa4d44b"
+        },
+        {
+          "app": "grillad",
+          "sha": "0f25d722e955acb7504c9dee8ab06354daa4d44b"
+        },
+        {
+          "app": "widemeet",
+          "sha": "0f25d722e955acb7504c9dee8ab06354daa4d44b"
+        },
+        {
+          "app": "bootik",
+          "sha": "0f25d722e955acb7504c9dee8ab06354daa4d44b"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "0f25d722e955acb7504c9dee8ab06354daa4d44b"
+        },
+        {
+          "app": "cotiz",
+          "sha": "0f25d722e955acb7504c9dee8ab06354daa4d44b"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/billing-core/package.json",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "6d450438d4081a5dca2254c2860667136bed4639"
+        },
+        {
+          "app": "zipple",
+          "sha": "6d450438d4081a5dca2254c2860667136bed4639"
+        },
+        {
+          "app": "loyable",
+          "sha": "6d450438d4081a5dca2254c2860667136bed4639"
+        },
+        {
+          "app": "grillad",
+          "sha": "6d450438d4081a5dca2254c2860667136bed4639"
+        },
+        {
+          "app": "widemeet",
+          "sha": "6d450438d4081a5dca2254c2860667136bed4639"
+        },
+        {
+          "app": "bootik",
+          "sha": "6d450438d4081a5dca2254c2860667136bed4639"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "6d450438d4081a5dca2254c2860667136bed4639"
+        },
+        {
+          "app": "cotiz",
+          "sha": "6d450438d4081a5dca2254c2860667136bed4639"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/billing-core/src/index.js",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "fd2ee40345230e59b76b949371a6b4ed7749fb00"
+        },
+        {
+          "app": "zipple",
+          "sha": "da850b2a141f8d78eeb3a09a92c3681e2da3382f"
+        },
+        {
+          "app": "loyable",
+          "sha": "da850b2a141f8d78eeb3a09a92c3681e2da3382f"
+        },
+        {
+          "app": "grillad",
+          "sha": "da850b2a141f8d78eeb3a09a92c3681e2da3382f"
+        },
+        {
+          "app": "widemeet",
+          "sha": "da850b2a141f8d78eeb3a09a92c3681e2da3382f"
+        },
+        {
+          "app": "bootik",
+          "sha": "da850b2a141f8d78eeb3a09a92c3681e2da3382f"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "da850b2a141f8d78eeb3a09a92c3681e2da3382f"
+        },
+        {
+          "app": "cotiz",
+          "sha": "da850b2a141f8d78eeb3a09a92c3681e2da3382f"
+        }
+      ],
+      "variants": 2
+    },
+    {
+      "path": "packages/billing-core/test/billing.test.js",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "e649cd0b386c07931153c3d4351963e41f8555d6"
+        },
+        {
+          "app": "zipple",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f"
+        },
+        {
+          "app": "loyable",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f"
+        },
+        {
+          "app": "grillad",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f"
+        },
+        {
+          "app": "widemeet",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f"
+        },
+        {
+          "app": "bootik",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f"
+        },
+        {
+          "app": "cotiz",
+          "sha": "aea333f9511b7c934206cfc272a60eeaa68e6c6f"
+        }
+      ],
+      "variants": 2
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "09845cd70d695a75c68fa58958714fa3622a2835"
+        },
+        {
+          "app": "zipple",
+          "sha": "09845cd70d695a75c68fa58958714fa3622a2835"
+        },
+        {
+          "app": "loyable",
+          "sha": "09845cd70d695a75c68fa58958714fa3622a2835"
+        },
+        {
+          "app": "grillad",
+          "sha": "09845cd70d695a75c68fa58958714fa3622a2835"
+        },
+        {
+          "app": "widemeet",
+          "sha": "09845cd70d695a75c68fa58958714fa3622a2835"
+        },
+        {
+          "app": "bootik",
+          "sha": "09845cd70d695a75c68fa58958714fa3622a2835"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "09845cd70d695a75c68fa58958714fa3622a2835"
+        },
+        {
+          "app": "cotiz",
+          "sha": "09845cd70d695a75c68fa58958714fa3622a2835"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/contracts/src/index.test.ts",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "aeded70a6861c71e4879bd9c4f45d130e9721718"
+        },
+        {
+          "app": "zipple",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3"
+        },
+        {
+          "app": "loyable",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3"
+        },
+        {
+          "app": "grillad",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3"
+        },
+        {
+          "app": "widemeet",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3"
+        },
+        {
+          "app": "bootik",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3"
+        },
+        {
+          "app": "cotiz",
+          "sha": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3"
+        }
+      ],
+      "variants": 2
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "fbd4449048f18e5b869c4996a899631d1d7b67f5"
+        },
+        {
+          "app": "zipple",
+          "sha": "ebc8ab06bdc6cd455408368418d532efdf9db546"
+        },
+        {
+          "app": "loyable",
+          "sha": "ebc8ab06bdc6cd455408368418d532efdf9db546"
+        },
+        {
+          "app": "grillad",
+          "sha": "ebc8ab06bdc6cd455408368418d532efdf9db546"
+        },
+        {
+          "app": "widemeet",
+          "sha": "ebc8ab06bdc6cd455408368418d532efdf9db546"
+        },
+        {
+          "app": "bootik",
+          "sha": "ebc8ab06bdc6cd455408368418d532efdf9db546"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "ebc8ab06bdc6cd455408368418d532efdf9db546"
+        },
+        {
+          "app": "cotiz",
+          "sha": "ebc8ab06bdc6cd455408368418d532efdf9db546"
+        }
+      ],
+      "variants": 2
+    },
+    {
+      "path": "packages/core-android/build.gradle.kts",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652"
+        },
+        {
+          "app": "zipple",
+          "sha": "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652"
+        },
+        {
+          "app": "loyable",
+          "sha": "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652"
+        },
+        {
+          "app": "grillad",
+          "sha": "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652"
+        },
+        {
+          "app": "widemeet",
+          "sha": "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652"
+        },
+        {
+          "app": "bootik",
+          "sha": "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652"
+        },
+        {
+          "app": "cotiz",
+          "sha": "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/core-android/src/main/AndroidManifest.xml",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "abe5f8c5e09df637512db5a9c5c2c94599a701e0"
+        },
+        {
+          "app": "zipple",
+          "sha": "abe5f8c5e09df637512db5a9c5c2c94599a701e0"
+        },
+        {
+          "app": "loyable",
+          "sha": "abe5f8c5e09df637512db5a9c5c2c94599a701e0"
+        },
+        {
+          "app": "grillad",
+          "sha": "abe5f8c5e09df637512db5a9c5c2c94599a701e0"
+        },
+        {
+          "app": "widemeet",
+          "sha": "abe5f8c5e09df637512db5a9c5c2c94599a701e0"
+        },
+        {
+          "app": "bootik",
+          "sha": "abe5f8c5e09df637512db5a9c5c2c94599a701e0"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "abe5f8c5e09df637512db5a9c5c2c94599a701e0"
+        },
+        {
+          "app": "cotiz",
+          "sha": "abe5f8c5e09df637512db5a9c5c2c94599a701e0"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingScheduler.kt",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "65cde676b1dcd5817e4019ed44c91a565e7c9e4e"
+        },
+        {
+          "app": "zipple",
+          "sha": "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9"
+        },
+        {
+          "app": "loyable",
+          "sha": "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9"
+        },
+        {
+          "app": "grillad",
+          "sha": "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9"
+        },
+        {
+          "app": "widemeet",
+          "sha": "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9"
+        },
+        {
+          "app": "bootik",
+          "sha": "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9"
+        },
+        {
+          "app": "cotiz",
+          "sha": "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9"
+        }
+      ],
+      "variants": 2
+    },
+    {
+      "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingWorker.kt",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "776bd05a4ef567c264d1679f8c1fdb54459a6533"
+        },
+        {
+          "app": "zipple",
+          "sha": "6ba190ad9a3ecb28395fc1ac50720e36deacf91e"
+        },
+        {
+          "app": "loyable",
+          "sha": "6ba190ad9a3ecb28395fc1ac50720e36deacf91e"
+        },
+        {
+          "app": "grillad",
+          "sha": "6ba190ad9a3ecb28395fc1ac50720e36deacf91e"
+        },
+        {
+          "app": "widemeet",
+          "sha": "6ba190ad9a3ecb28395fc1ac50720e36deacf91e"
+        },
+        {
+          "app": "bootik",
+          "sha": "6ba190ad9a3ecb28395fc1ac50720e36deacf91e"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "6ba190ad9a3ecb28395fc1ac50720e36deacf91e"
+        },
+        {
+          "app": "cotiz",
+          "sha": "6ba190ad9a3ecb28395fc1ac50720e36deacf91e"
+        }
+      ],
+      "variants": 2
+    },
+    {
+      "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/NotificationChannels.kt",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "db3bf1d6592d3b91b28014a85a4319d844519f1f"
+        },
+        {
+          "app": "zipple",
+          "sha": "db3bf1d6592d3b91b28014a85a4319d844519f1f"
+        },
+        {
+          "app": "loyable",
+          "sha": "db3bf1d6592d3b91b28014a85a4319d844519f1f"
+        },
+        {
+          "app": "grillad",
+          "sha": "db3bf1d6592d3b91b28014a85a4319d844519f1f"
+        },
+        {
+          "app": "widemeet",
+          "sha": "db3bf1d6592d3b91b28014a85a4319d844519f1f"
+        },
+        {
+          "app": "bootik",
+          "sha": "db3bf1d6592d3b91b28014a85a4319d844519f1f"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "db3bf1d6592d3b91b28014a85a4319d844519f1f"
+        },
+        {
+          "app": "cotiz",
+          "sha": "db3bf1d6592d3b91b28014a85a4319d844519f1f"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/core-android/src/main/java/cm/naxa/core/security/BiometricGate.kt",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "8c04e42911b9f026b84afe5511aa37daf6c187a1"
+        },
+        {
+          "app": "zipple",
+          "sha": "8c04e42911b9f026b84afe5511aa37daf6c187a1"
+        },
+        {
+          "app": "loyable",
+          "sha": "8c04e42911b9f026b84afe5511aa37daf6c187a1"
+        },
+        {
+          "app": "grillad",
+          "sha": "8c04e42911b9f026b84afe5511aa37daf6c187a1"
+        },
+        {
+          "app": "widemeet",
+          "sha": "8c04e42911b9f026b84afe5511aa37daf6c187a1"
+        },
+        {
+          "app": "bootik",
+          "sha": "8c04e42911b9f026b84afe5511aa37daf6c187a1"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "8c04e42911b9f026b84afe5511aa37daf6c187a1"
+        },
+        {
+          "app": "cotiz",
+          "sha": "8c04e42911b9f026b84afe5511aa37daf6c187a1"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/core-android/src/main/java/cm/naxa/core/security/LocalAppLock.kt",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf"
+        },
+        {
+          "app": "zipple",
+          "sha": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf"
+        },
+        {
+          "app": "loyable",
+          "sha": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf"
+        },
+        {
+          "app": "grillad",
+          "sha": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf"
+        },
+        {
+          "app": "widemeet",
+          "sha": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf"
+        },
+        {
+          "app": "bootik",
+          "sha": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf"
+        },
+        {
+          "app": "cotiz",
+          "sha": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/core-kotlin/src/main/kotlin/cm/naxa/core/ai/LocalInsights.kt",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "d849d10a3c2f9fffbc2957d7f2b6114d238b5e34"
+        },
+        {
+          "app": "zipple",
+          "sha": "d849d10a3c2f9fffbc2957d7f2b6114d238b5e34"
+        },
+        {
+          "app": "loyable",
+          "sha": "d849d10a3c2f9fffbc2957d7f2b6114d238b5e34"
+        },
+        {
+          "app": "grillad",
+          "sha": "d849d10a3c2f9fffbc2957d7f2b6114d238b5e34"
+        },
+        {
+          "app": "widemeet",
+          "sha": "d849d10a3c2f9fffbc2957d7f2b6114d238b5e34"
+        },
+        {
+          "app": "bootik",
+          "sha": "d849d10a3c2f9fffbc2957d7f2b6114d238b5e34"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "d849d10a3c2f9fffbc2957d7f2b6114d238b5e34"
+        },
+        {
+          "app": "cotiz",
+          "sha": "d849d10a3c2f9fffbc2957d7f2b6114d238b5e34"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/core-kotlin/src/main/kotlin/cm/naxa/core/notifications/NotificationContract.kt",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "97907168930ff4531a1936fdf9591109704fa6af"
+        },
+        {
+          "app": "zipple",
+          "sha": "97907168930ff4531a1936fdf9591109704fa6af"
+        },
+        {
+          "app": "loyable",
+          "sha": "97907168930ff4531a1936fdf9591109704fa6af"
+        },
+        {
+          "app": "grillad",
+          "sha": "97907168930ff4531a1936fdf9591109704fa6af"
+        },
+        {
+          "app": "widemeet",
+          "sha": "97907168930ff4531a1936fdf9591109704fa6af"
+        },
+        {
+          "app": "bootik",
+          "sha": "97907168930ff4531a1936fdf9591109704fa6af"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "97907168930ff4531a1936fdf9591109704fa6af"
+        },
+        {
+          "app": "cotiz",
+          "sha": "97907168930ff4531a1936fdf9591109704fa6af"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/core-kotlin/src/main/kotlin/cm/naxa/core/offline/SyncContract.kt",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "c525ee77fdb1a6bce7a0063b8ef4d96ef276b971"
+        },
+        {
+          "app": "zipple",
+          "sha": "c525ee77fdb1a6bce7a0063b8ef4d96ef276b971"
+        },
+        {
+          "app": "loyable",
+          "sha": "c525ee77fdb1a6bce7a0063b8ef4d96ef276b971"
+        },
+        {
+          "app": "grillad",
+          "sha": "c525ee77fdb1a6bce7a0063b8ef4d96ef276b971"
+        },
+        {
+          "app": "widemeet",
+          "sha": "c525ee77fdb1a6bce7a0063b8ef4d96ef276b971"
+        },
+        {
+          "app": "bootik",
+          "sha": "c525ee77fdb1a6bce7a0063b8ef4d96ef276b971"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "c525ee77fdb1a6bce7a0063b8ef4d96ef276b971"
+        },
+        {
+          "app": "cotiz",
+          "sha": "c525ee77fdb1a6bce7a0063b8ef4d96ef276b971"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/core-web/package.json",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "5b7949b01c9939d2c94cba549113eac41dc7d048"
+        },
+        {
+          "app": "zipple",
+          "sha": "5b7949b01c9939d2c94cba549113eac41dc7d048"
+        },
+        {
+          "app": "loyable",
+          "sha": "5b7949b01c9939d2c94cba549113eac41dc7d048"
+        },
+        {
+          "app": "grillad",
+          "sha": "5b7949b01c9939d2c94cba549113eac41dc7d048"
+        },
+        {
+          "app": "widemeet",
+          "sha": "5b7949b01c9939d2c94cba549113eac41dc7d048"
+        },
+        {
+          "app": "bootik",
+          "sha": "5b7949b01c9939d2c94cba549113eac41dc7d048"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "5b7949b01c9939d2c94cba549113eac41dc7d048"
+        },
+        {
+          "app": "cotiz",
+          "sha": "5b7949b01c9939d2c94cba549113eac41dc7d048"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/core-web/src/release/verifyManifest.js",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "624f51989e58ac4d8b1d2bc5cb8a6896c0a0902c"
+        },
+        {
+          "app": "zipple",
+          "sha": "624f51989e58ac4d8b1d2bc5cb8a6896c0a0902c"
+        },
+        {
+          "app": "loyable",
+          "sha": "624f51989e58ac4d8b1d2bc5cb8a6896c0a0902c"
+        },
+        {
+          "app": "grillad",
+          "sha": "624f51989e58ac4d8b1d2bc5cb8a6896c0a0902c"
+        },
+        {
+          "app": "widemeet",
+          "sha": "624f51989e58ac4d8b1d2bc5cb8a6896c0a0902c"
+        },
+        {
+          "app": "bootik",
+          "sha": "624f51989e58ac4d8b1d2bc5cb8a6896c0a0902c"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "624f51989e58ac4d8b1d2bc5cb8a6896c0a0902c"
+        },
+        {
+          "app": "cotiz",
+          "sha": "624f51989e58ac4d8b1d2bc5cb8a6896c0a0902c"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/core-web/src/whatsapp/safeMessage.js",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "09bd99ccd4363da74ca288688bf7f2b483a1a52b"
+        },
+        {
+          "app": "zipple",
+          "sha": "09bd99ccd4363da74ca288688bf7f2b483a1a52b"
+        },
+        {
+          "app": "loyable",
+          "sha": "09bd99ccd4363da74ca288688bf7f2b483a1a52b"
+        },
+        {
+          "app": "grillad",
+          "sha": "09bd99ccd4363da74ca288688bf7f2b483a1a52b"
+        },
+        {
+          "app": "widemeet",
+          "sha": "09bd99ccd4363da74ca288688bf7f2b483a1a52b"
+        },
+        {
+          "app": "bootik",
+          "sha": "09bd99ccd4363da74ca288688bf7f2b483a1a52b"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "09bd99ccd4363da74ca288688bf7f2b483a1a52b"
+        },
+        {
+          "app": "cotiz",
+          "sha": "09bd99ccd4363da74ca288688bf7f2b483a1a52b"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/core-web/test/core.test.js",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab"
+        },
+        {
+          "app": "zipple",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab"
+        },
+        {
+          "app": "loyable",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab"
+        },
+        {
+          "app": "grillad",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab"
+        },
+        {
+          "app": "widemeet",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab"
+        },
+        {
+          "app": "bootik",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab"
+        },
+        {
+          "app": "cotiz",
+          "sha": "88a25dfccc3dfd86e4d91d37a1b785f5f3fd7eab"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/design-system/package.json",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "10e95f2306eb028c1cf096fc5a1478100dff7626"
+        },
+        {
+          "app": "zipple",
+          "sha": "10e95f2306eb028c1cf096fc5a1478100dff7626"
+        },
+        {
+          "app": "loyable",
+          "sha": "10e95f2306eb028c1cf096fc5a1478100dff7626"
+        },
+        {
+          "app": "grillad",
+          "sha": "10e95f2306eb028c1cf096fc5a1478100dff7626"
+        },
+        {
+          "app": "widemeet",
+          "sha": "10e95f2306eb028c1cf096fc5a1478100dff7626"
+        },
+        {
+          "app": "bootik",
+          "sha": "10e95f2306eb028c1cf096fc5a1478100dff7626"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "10e95f2306eb028c1cf096fc5a1478100dff7626"
+        },
+        {
+          "app": "cotiz",
+          "sha": "10e95f2306eb028c1cf096fc5a1478100dff7626"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/design-system/src/contrast.js",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "b63af4c132e28e68c5dccdec5401ac58e007c538"
+        },
+        {
+          "app": "zipple",
+          "sha": "b63af4c132e28e68c5dccdec5401ac58e007c538"
+        },
+        {
+          "app": "loyable",
+          "sha": "b63af4c132e28e68c5dccdec5401ac58e007c538"
+        },
+        {
+          "app": "grillad",
+          "sha": "b63af4c132e28e68c5dccdec5401ac58e007c538"
+        },
+        {
+          "app": "widemeet",
+          "sha": "b63af4c132e28e68c5dccdec5401ac58e007c538"
+        },
+        {
+          "app": "bootik",
+          "sha": "b63af4c132e28e68c5dccdec5401ac58e007c538"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "b63af4c132e28e68c5dccdec5401ac58e007c538"
+        },
+        {
+          "app": "cotiz",
+          "sha": "b63af4c132e28e68c5dccdec5401ac58e007c538"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/design-system/src/tokens.css",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "cc37d1d4541733ff3c31f85b39ceb0c200d9f5da"
+        },
+        {
+          "app": "zipple",
+          "sha": "cc37d1d4541733ff3c31f85b39ceb0c200d9f5da"
+        },
+        {
+          "app": "loyable",
+          "sha": "cc37d1d4541733ff3c31f85b39ceb0c200d9f5da"
+        },
+        {
+          "app": "grillad",
+          "sha": "cc37d1d4541733ff3c31f85b39ceb0c200d9f5da"
+        },
+        {
+          "app": "widemeet",
+          "sha": "cc37d1d4541733ff3c31f85b39ceb0c200d9f5da"
+        },
+        {
+          "app": "bootik",
+          "sha": "cc37d1d4541733ff3c31f85b39ceb0c200d9f5da"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "cc37d1d4541733ff3c31f85b39ceb0c200d9f5da"
+        },
+        {
+          "app": "cotiz",
+          "sha": "cc37d1d4541733ff3c31f85b39ceb0c200d9f5da"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/design-system/test/contrast.test.js",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381"
+        },
+        {
+          "app": "zipple",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381"
+        },
+        {
+          "app": "loyable",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381"
+        },
+        {
+          "app": "grillad",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381"
+        },
+        {
+          "app": "widemeet",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381"
+        },
+        {
+          "app": "bootik",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381"
+        },
+        {
+          "app": "cotiz",
+          "sha": "750e5c45476205efde07f655a284f862e7e8b381"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/finance-core/package.json",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "9a8198f5fb0929613ae703904302f1be303ff30b"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/finance-core/src/index.js",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "f506dd6ce16a672a4793aeddb95a4728f9e3f365"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/finance-core/test/finance.test.js",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "b3f6cd4b17b61d81ce8443168189baef0d4ec296"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/naxa-services-lifecycle.mjs",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "e351539c4e7c329c2038284184cd7da0b1775efb"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/naxa-services-lifecycle.test.mjs",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "7c79e91049e6e9fcf986dd89de7a06e0271f4baf"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/naxa-services-recording-storage.mjs",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "1c9c49e1c38d9e78f7c52d5999dba1c1b43d13f0"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/naxa-services-recording-storage.test.mjs",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "ae87420add82086817b72028bc0697fd80c3f1ce"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/naxa-services-recording-worker.mjs",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "8696e0df3f32fee7ac963b8c0d9249561d055572"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/naxa-services-recording-worker.test.mjs",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "df488f3ab4ac5b4615054519cfe36235121fdc5f"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/naxa-services-signaling.test.mjs",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "0be7d318b7f35be7fce3babeb3179cdd013d2988"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/signaling-policy.mjs",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "fbfb75e7821a89a44644d10a0e3b67a88485ef1a"
+        },
+        {
+          "app": "widemeet",
+          "sha": "fbfb75e7821a89a44644d10a0e3b67a88485ef1a"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/offline-web/package.json",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "02e6ea578c2e13eb8167a53fa830bf0806fd7f02"
+        },
+        {
+          "app": "zipple",
+          "sha": "6557a6a50dfedf72b5d9fec8506d950c9b12547f"
+        },
+        {
+          "app": "loyable",
+          "sha": "6557a6a50dfedf72b5d9fec8506d950c9b12547f"
+        },
+        {
+          "app": "grillad",
+          "sha": "6557a6a50dfedf72b5d9fec8506d950c9b12547f"
+        },
+        {
+          "app": "widemeet",
+          "sha": "6557a6a50dfedf72b5d9fec8506d950c9b12547f"
+        },
+        {
+          "app": "bootik",
+          "sha": "6557a6a50dfedf72b5d9fec8506d950c9b12547f"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "6557a6a50dfedf72b5d9fec8506d950c9b12547f"
+        },
+        {
+          "app": "cotiz",
+          "sha": "6557a6a50dfedf72b5d9fec8506d950c9b12547f"
+        }
+      ],
+      "variants": 2
+    },
+    {
+      "path": "packages/offline-web/src/at-rest.ts",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "10c85dfb3d0bff63b94a9ffb9af3c3eea15c983e"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/offline-web/src/index.ts",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "df0d71efa0a50e472bae679f7b139bddc88efcd5"
+        },
+        {
+          "app": "zipple",
+          "sha": "69aa55c246719d39538af7ab3f11f1bad7a54335"
+        },
+        {
+          "app": "loyable",
+          "sha": "69aa55c246719d39538af7ab3f11f1bad7a54335"
+        },
+        {
+          "app": "grillad",
+          "sha": "69aa55c246719d39538af7ab3f11f1bad7a54335"
+        },
+        {
+          "app": "widemeet",
+          "sha": "69aa55c246719d39538af7ab3f11f1bad7a54335"
+        },
+        {
+          "app": "bootik",
+          "sha": "69aa55c246719d39538af7ab3f11f1bad7a54335"
+        },
+        {
+          "app": "naxa-security",
+          "sha": "69aa55c246719d39538af7ab3f11f1bad7a54335"
+        },
+        {
+          "app": "cotiz",
+          "sha": "69aa55c246719d39538af7ab3f11f1bad7a54335"
+        }
+      ],
+      "variants": 2
+    },
+    {
+      "path": "packages/offline-web/src/queue-policy.js",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "4a56b789dfa44659a000dddbfeb5761abd025499"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/offline-web/test/queue-policy.test.mjs",
+      "apps": [
+        {
+          "app": "naxa-services",
+          "sha": "dd0fcd3a87fe7145610f3694125b50e84e3a8cfe"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/signaling-proxy.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "df8b000ceb398ec4842513761e64f6d04e52cceb"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-admission.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "ad0b9fa58560be895effafbdfee82092942080ad"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-asr-loop.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "05595787ce0d751d7e1e8cc6300fe68a97e19039"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-asr-loop.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "3f894032cc8b3b8cf3c5c1635bfa329aeeecbeef"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-b6-audio-purge.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "0f674e3b7e23312ec6397170d6a32bb8e393f747"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-b6-audio-purge.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "6898bb0d71ce23f25db19bf0139048a2a7b4db6e"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-b6-backup.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "88b3090be2063acacd7f53cf1aa77e851a803fee"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-b6-backup.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "f50b92497034c3a3b40f1f21433c876f95d12752"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-b6-restore-guard.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "dcc461e184072ae6cef92ab821a83de31c824df1"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-b6-restore-guard.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "6681eb70ec397c0ac7379d159dcfc14f35dcf319"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-chat-media-purge.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "99248caa7ba1a29485ca5de05dd02ec5a5b33eb9"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-lifecycle.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "4b2c86d8e1901146de231be73ff6b9cc5a1a70f3"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-live-captions.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "159bee388553c967af2fd32a73944581d2c71167"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-presence.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "0b19ae2cea5236b4052efbe92ddb423b6184065a"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-receiver.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "bc9bcc1a5daa0c552637d662d0b63efe10ba8111"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-recorder.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "73f90bd64445cfb796e8a3fd23d97e804c1ed26d"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-recording-storage.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "1cccac267f9cbc257f2ebda949b1c4f6d426483f"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-support-admission.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "59c0979971c2e18034560e06c1a842ff1323330a"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/media-core/widemeet-transcription.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "7e782f98aff7ce497d00daf59677d5a81825069d"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/brand.json",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "5ea6c681091d7ba6c45f7ad5dbf7bf0a97471244"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/chat-media.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "ed142fb01327c5ed7334ed3f383307f3d3c468ff"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/chat-media.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "96aba391b3cb8375fb2a8969b37027566960c9ab"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/connect-transport.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "bf8c986a4047ef0125a8139e0b4405d4ec3b726f"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/contrast.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "c53fff600f9aad2d2dbec94158fcdce0bd8ec9f1"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/meeting-clock.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "16d4407f7979fc5b96d256db242b87dc0b26a2a0"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/meeting-clock.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "ba1ebf1a1bf7ba5ab79dc63ffca4371dd175647f"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/presentation-display.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "ceba9a91f4511f3eb0e89ed2c0f117d7ae85d534"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/presentation-display.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "a8d43b468ed76c0920b691381212c4c5546ad9d1"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/pricing.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "9808c82a429e05360c58663d0bdd1524c391c0cf"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/pricing.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "6e8d7d9492ca2926c3c5e89e796ec8974b71b00f"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/push-ci-oidc.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "8585bdc25a5f7980e85a8842f2fdf82e2d8dd336"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/push-ci-oidc.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "ddcd4d0e5e17549a24ffa9eea5cb6893322722e7"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/push-delivery.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "5a9400f202bda99904a167c0882da122f34dee3d"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/push-delivery.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "1ade42dbf8538cd4d94c230f5108795bcbd09d87"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/push-scheduler.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "cb2b6324921db5f0efb760753a13d7917791d4a7"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/push-scheduler.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "723a8a6eab961579704242ee37cb24a97d422a55"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/report-xlsx.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "8748f44987ebc252daf5105807d428f286b57088"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/room-policy.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "9239a91ab5b5397e020ab54d58540f34c1b8f7a8"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/room-policy.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "7197954cc16d17aef6ee95e32c396df9a63e29e6"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/series.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "adc6e03203557eb306ac04edd182d7e6e9ac66ab"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/series.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "d419757c3f0347230ce65038b320a56224589a02"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/support-media-policy.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "85779f17dccac5a6b02d25d78624f160ccb1680f"
+        }
+      ],
+      "variants": 1
+    },
+    {
+      "path": "packages/widemeet-domain/support-media-policy.test.mjs",
+      "apps": [
+        {
+          "app": "widemeet",
+          "sha": "fad9607002412e8ffd6434bc30f070f8bed9ab19"
+        }
+      ],
+      "variants": 1
+    }
+  ],
+  "limitations": [
+    "SQL/RPC ownership and declarations not parsed",
+    "test paths are candidates, not coverage or success",
+    "same blob implies identical bytes only; differing path blob requires compatibility check"
+  ]
+}

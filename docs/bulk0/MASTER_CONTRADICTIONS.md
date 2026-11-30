@@ -8,3 +8,12 @@ Reprendre C01–C10 de MASTER_CONTINUITE §4 sans les dupliquer. Éléments nouv
 - C14 : métadonnées GitHub push/admin positives mais lecture protection de main 403. Rulesets visibles vides ≠ branche non protégée. Autorisations effectives à confirmer.
 - C15 : inventaire par nom backend nul ≠ absence; manifestes candidats incluent tous packages/supabase/workflows. Déclarations SQL et appels réels restent à cartographier.
 - C16 : doc récupérée ≠ lue; distinguer index et analyse exhaustive. Tous ces points restent ouverts sauf constats factuels.
+
+## 01/12 — Contradictions vérifiées dans le code
+- C17 billing-core (blob da850b2a141f8d78eeb3a09a92c3681e2da3382f) accepte 3/6 mois et 10x annuel unique vs FAM-020 et exceptions GRD/COT. Ne pas copier brut; policy par produit et tests des périodes interdites.
+- C18 contrats communs historiques (ebc8ab06bdc6cd455408368418d532efdf9db546) sans WideMeet, mais les huit manifests Web les déclarent. Vérifier versions et imports avant adoption.
+- C19 offline-web historique (69aa55c246719d39538af7ab3f11f1bad7a54335) stocke eventId/payload sans tenant et put écrase; core-kotlin SyncOperation sans org/site/acteur. Aucun des deux ne prouve RLS ni idempotence serveur.
+- C20 FAM-012 Next/React19 vs huit package.json Vite/React18. Pas de refonte imposée; inventorier lockfiles et CI.
+- C21 COT-026 ancien vs arbitrage DRAW 30/11 dans prompt maître; respecter validation interne, P1–P6 et verrou B3; décision commerciale pas une preuve.
+- C22 WideMeet V2 +40 vs baseline, divergence +29/-2 et +29/-1 avec integration/product. Extension B7–B12 différée dans son propre CDC lignes 1–25. Ne pas activer de nouveaux modules par ancienneté du commit.
+- C23 87 chemins packages distincts, 8 avec blobs différents, 57 absents d'au moins une branche. Une égalité de nom n'est pas une égalité de code. Voir preuve différentielle et tests consommateurs.

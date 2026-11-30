@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -21,7 +21,11 @@
     "47 branch heads enumerated, eight primary unchanged, eight secondary comparisons",
     "8 exact source manifests generated in two evidence files",
     "16 normative files fetched/indexed, semantic review incomplete",
-    "AGENTS and GitHub permissions read; protection 403"
+    "AGENTS and GitHub permissions read; protection 403",
+    "35 complementary product comparisons total and 3 pairwise WideMeet",
+    "87 package path differential: 8 multiblob, 57 absent from at least one branch",
+    "8 common source files read fully and 8 app Web manifests reviewed",
+    "Central decisions and architecture read; COTIZ prompt end examined"
   ],
   "registers": [
     {
@@ -106,11 +110,11 @@
     }
   ],
   "next": [
-    "Compare remaining relevant complementary branches, especially WideMeet descendants against each other; do not merge",
-    "Continue CDC and continuity line-range semantic reading incl LOYABLE addenda, COTIZ prompt end, WideMeet extension, historical donors",
-    "Resolve manifest paths to SQL/RPC declarations and imports, classify exact donor compatibility",
-    "Inventory tests and environment names using source not guesses; evaluate external permissions read-only",
-    "Close operation only on full proof; preserve atomic docs checkpoint"
+    "Continue semantic CDC/continuity reading in exact line ranges; WideMeet extension remaining and LOYABLE addenda; donors NAXA/JOBLY read-only",
+    "Audit actual SQL/Edge/RPC declarations, names of env and roles; include app-local backend paths outside root candidates",
+    "Inspect Android Gradle, Web lockfiles and actual imports; compare eight variant package blobs and donor tests",
+    "Reconcile WideMeet canonical candidate and product extensions; never merge without authorization",
+    "Build requirements-to-test coverage and evidence, external read-only access checks; no cost or deployment"
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -121,20 +125,20 @@
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
     "documentation": "partial_20_registers_indexed_not_complete",
-    "contradictions": "open",
-    "branches": "partial_8_primary_current_47_refs_8_secondary_compared",
+    "contradictions": "partial_23_contradictions",
+    "branches": "inventory_relations_verified_canonical_selection_open",
     "recovery": "open",
     "specificities": "open",
-    "dependencies": "partial_main_inventory",
+    "dependencies": "partial_static_8_sources_8_web_manifests_variants",
     "access_variables": "open",
-    "recipes": "partial_historical_evidence",
+    "recipes": "partial_path_inventory_and_scripts",
     "security": "open",
     "permissions": "partial_AGENTS_read_protection_403",
     "non_regression": "open",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "f08eea258cd830e2ae86a89c81c9972fcd3b505a",
-  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion.",
+  "checkpoint_parent": "7f134aff8fc5c494162c4a350f5908f152e1b719",
+  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified.",
   "operations": [
     {
       "id": "A01",
@@ -174,30 +178,30 @@
     {
       "id": "A06",
       "label": "Obsolescences",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_CONTRADICTIONS.md",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "A07",
       "label": "Exigences consolidées",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DECISIONS.md",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "A08",
       "label": "Arbitrages",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DECISIONS.md",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "A09",
       "label": "Exclusions",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DECISIONS.md",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "A10",
@@ -230,16 +234,16 @@
     {
       "id": "B02",
       "label": "Inventaire Web",
-      "status": "PARTIAL",
+      "status": "CLOSED",
       "evidence": "MASTER_AUDIT_CODE.json",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "criterion_or_limit": "Exact 8 Web app root path/blob inventories, read back and classified; not semantic audit"
     },
     {
       "id": "B03",
       "label": "Inventaire Android",
-      "status": "PARTIAL",
+      "status": "CLOSED",
       "evidence": "MASTER_AUDIT_CODE.json",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "criterion_or_limit": "Exact 8 Android app root path/blob inventories, read back and classified; not semantic audit"
     },
     {
       "id": "B04",
@@ -272,23 +276,23 @@
     {
       "id": "B08",
       "label": "Placeholders",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "B09",
       "label": "Doublons",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "evidence/path-differential.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "B10",
       "label": "Obsolètes",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "B11",
@@ -300,9 +304,9 @@
     {
       "id": "B12",
       "label": "Meilleurs donneurs",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECUPERATION.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "B13",
@@ -321,23 +325,23 @@
     {
       "id": "C01",
       "label": "Frontières",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "C02",
       "label": "Modules génériques",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECUPERATION.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "C03",
       "label": "Modules adaptables",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECUPERATION.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "C04",
@@ -349,9 +353,9 @@
     {
       "id": "C05",
       "label": "Dépendances",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "C06",
@@ -363,9 +367,9 @@
     {
       "id": "C07",
       "label": "Versions",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "C08",
@@ -377,9 +381,9 @@
     {
       "id": "C09",
       "label": "Branches",
-      "status": "PARTIAL",
+      "status": "CLOSED",
       "evidence": "MASTER_BRANCHES.json",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "criterion_or_limit": "47 heads; 35 relevant complementary product branch comparisons and 3 pairwise; canonical selection separate"
     },
     {
       "id": "C10",
@@ -496,16 +500,16 @@
     {
       "id": "E02",
       "label": "Redondances",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECETTES.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "E03",
       "label": "Couverture manquante",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECETTES.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "E04",
@@ -643,23 +647,23 @@
     {
       "id": "F08",
       "label": "Sessions",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "F09",
       "label": "Offline",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "F10",
       "label": "Idempotence",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "F11",
@@ -671,9 +675,9 @@
     {
       "id": "F12",
       "label": "Finances",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DECISIONS.md",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "F13",
@@ -769,9 +773,9 @@
     {
       "id": "H01",
       "label": "Éviter relecture",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "CLOSED",
+      "evidence": "MASTER_AUDIT_CODE.json",
+      "criterion_or_limit": "Reused prior manifest blobs at unchanged refs, did not repeat Git tree inventory"
     },
     {
       "id": "H02",
@@ -797,16 +801,16 @@
     {
       "id": "H05",
       "label": "Doublons",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "evidence/path-differential.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "H06",
       "label": "Dépendances",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
     },
     {
       "id": "H07",
@@ -852,8 +856,8 @@
     }
   ],
   "counts": {
-    "CLOSED": 6,
-    "PARTIAL": 22,
-    "OPEN": 74
+    "CLOSED": 10,
+    "PARTIAL": 40,
+    "OPEN": 52
   }
 }

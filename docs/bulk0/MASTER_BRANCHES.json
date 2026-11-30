@@ -113,7 +113,7 @@
   ],
   "refresh": {
     "date": "2026-12-01",
-    "main": "f08eea258cd830e2ae86a89c81c9972fcd3b505a",
+    "main": "7f134aff8fc5c494162c4a350f5908f152e1b719",
     "all_heads": [
       {
         "branch": "cotiz-auth-only-20261130",
@@ -145,7 +145,7 @@
       },
       {
         "branch": "main",
-        "sha": "f08eea258cd830e2ae86a89c81c9972fcd3b505a"
+        "sha": "7f134aff8fc5c494162c4a350f5908f152e1b719"
       },
       {
         "branch": "test/widemeet-b4-qualification-20261127",
@@ -378,8 +378,285 @@
         "ahead": 15,
         "behind": 47,
         "files": 5
+      },
+      {
+        "branch": "test/widemeet-b4-qualification-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "08fc64e0facee125f93a3c010fb359305589674c",
+        "status": "diverged",
+        "ahead": 1,
+        "behind": 105,
+        "files": 1
+      },
+      {
+        "branch": "test/widemeet-b6-qualification-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "0963b9183fc13538ff5e3bfa6f37f422e9598e74",
+        "status": "behind",
+        "ahead": 0,
+        "behind": 106,
+        "files": 0
+      },
+      {
+        "branch": "test/widemeet-bulk-metier-b2-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "2c4ae7c91a169e72d5974e643fe8583f823dcadf",
+        "status": "diverged",
+        "ahead": 9,
+        "behind": 45,
+        "files": 39
+      },
+      {
+        "branch": "test/widemeet-bulk-metier-b3-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "3adea3c56d9bbdada523b17977d572a87eb3d814",
+        "status": "diverged",
+        "ahead": 50,
+        "behind": 105,
+        "files": 21
+      },
+      {
+        "branch": "test/widemeet-bulk-metier-b4-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "a7a0a54f459e78614ebf609c64dbe7244be28f6a",
+        "status": "diverged",
+        "ahead": 11,
+        "behind": 45,
+        "files": 44
+      },
+      {
+        "branch": "test/widemeet-bulk-metier-b5-b6-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "57f0201c4d283323982067ea3f586e75e026e69c",
+        "status": "diverged",
+        "ahead": 67,
+        "behind": 106,
+        "files": 31
+      },
+      {
+        "branch": "test/widemeet-parallel-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "5fc10aacec3af0d0eab8728c11ea0329c4568e90",
+        "status": "diverged",
+        "ahead": 2,
+        "behind": 45,
+        "files": 13
+      },
+      {
+        "branch": "test/widemeet-qualification-20261126",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "b281845d6b0975694ebd07b45b5fcdc3ec127ff7",
+        "status": "behind",
+        "ahead": 0,
+        "behind": 436,
+        "files": 0
+      },
+      {
+        "branch": "test/widemeet-wave02-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "c4092395e8257a3772fc55ef08ac37423b013383",
+        "status": "diverged",
+        "ahead": 2,
+        "behind": 45,
+        "files": 14
+      },
+      {
+        "branch": "test/widemeet-wave02-b3-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "b208644f5eeb9c17aea01ae5c8d0ddc8e472ff0c",
+        "status": "diverged",
+        "ahead": 44,
+        "behind": 105,
+        "files": 21
+      },
+      {
+        "branch": "test/widemeet-wave02-b5-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "6aacda4f237c41e129629a159b5ffb3972f3d884",
+        "status": "diverged",
+        "ahead": 61,
+        "behind": 106,
+        "files": 25
+      },
+      {
+        "branch": "test/widemeet-wave03-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "309e33e6f5a360ca2e126eb21d080be9d173b0a1",
+        "status": "diverged",
+        "ahead": 3,
+        "behind": 45,
+        "files": 21
+      },
+      {
+        "branch": "test/widemeet-wave04-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "82640a34a4a7750234ff17076c4560a67e655ab1",
+        "status": "diverged",
+        "ahead": 4,
+        "behind": 45,
+        "files": 28
+      },
+      {
+        "branch": "test/widemeet-wave05-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "b6efc772555e526200a5d108cf1aaf4b415ed68c",
+        "status": "diverged",
+        "ahead": 5,
+        "behind": 45,
+        "files": 32
+      },
+      {
+        "branch": "test/widemeet-wave06-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "a0d0432f2e4d9a4cdc440c4ad6d07f03f4f40bfb",
+        "status": "diverged",
+        "ahead": 8,
+        "behind": 45,
+        "files": 36
+      },
+      {
+        "branch": "test/widemeet-wave07-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "183ee2a87bf4ce0ba7c6f180b6b21d3c83f3efb9",
+        "status": "diverged",
+        "ahead": 6,
+        "behind": 45,
+        "files": 34
+      },
+      {
+        "branch": "work/widemeet-b1-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "d37314c1b2469693fe228d394ea26291dc632910",
+        "status": "diverged",
+        "ahead": 17,
+        "behind": 104,
+        "files": 3
+      },
+      {
+        "branch": "work/widemeet-b3-ia-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "c6a273e38fd59eed9e55d34bc466f8f3c038592c",
+        "status": "diverged",
+        "ahead": 47,
+        "behind": 105,
+        "files": 20
+      },
+      {
+        "branch": "work/widemeet-b4-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "4a52d5e79be246078e3258e8a997eadc70354c68",
+        "status": "diverged",
+        "ahead": 39,
+        "behind": 105,
+        "files": 27
+      },
+      {
+        "branch": "work/widemeet-b5-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "4d2d563e1081ee12074a5d2585802129503f755a",
+        "status": "diverged",
+        "ahead": 65,
+        "behind": 106,
+        "files": 29
+      },
+      {
+        "branch": "work/widemeet-b6-20261127",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "120667064b84dff4fdfe95ff9168d6004ce85f26",
+        "status": "diverged",
+        "ahead": 46,
+        "behind": 106,
+        "files": 33
+      },
+      {
+        "branch": "work/widemeet-n0-20261126",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "12faba3c749f89036d7a2bf08de95834d0c70ea4",
+        "status": "diverged",
+        "ahead": 4,
+        "behind": 35,
+        "files": 3
+      },
+      {
+        "branch": "work/widemeet-v2-bulk01",
+        "base": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "head": "a75468bacc86a7855773cccf8a0a1811460b59af",
+        "status": "ahead",
+        "ahead": 40,
+        "behind": 0,
+        "files": 84
+      },
+      {
+        "branch": "docs/bootik-v1.1-2026-11-21",
+        "base": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+        "head": "51a4f3fc0588e465c574027e723dfa774768c406",
+        "status": "diverged",
+        "ahead": 3,
+        "behind": 234,
+        "files": 2
+      },
+      {
+        "branch": "feat/bootik-retail-foundation-2026-11-22",
+        "base": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+        "head": "24086e6b67f95844db1781a821ea6a9f42459ff3",
+        "status": "diverged",
+        "ahead": 4,
+        "behind": 234,
+        "files": 21
+      },
+      {
+        "branch": "feat/bootik-retail-foundation-mainline-2026-11-22",
+        "base": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+        "head": "8ac6277e9da35b64477f1dca705655129674f069",
+        "status": "diverged",
+        "ahead": 2,
+        "behind": 170,
+        "files": 21
+      },
+      {
+        "branch": "work/loyable-continuity-20261121",
+        "base": "71264df36d23806cc55e46e47427264d3a2126b3",
+        "head": "877c895cf61e62d90d91e52d5606a8f136682e9b",
+        "status": "diverged",
+        "ahead": 335,
+        "behind": 785,
+        "files": 89
       }
     ],
-    "remaining": "Compare other relevant complementary branches to product reference and compare both WideMeet descendants to each other. Branch name/date or ahead count does not establish canonical or qualified head. No merge authorized."
+    "remaining": "35 complementary product branches compared against primary; 3 pairwise WideMeet. Canonical selection/semantic delta/proof remains open; excluded refs outside eight product branch comparison, potentially read-only dependency donors. No merge.",
+    "pairwise": [
+      {
+        "base": "c426ecda12f4eef13e3043969fedea990296275e",
+        "head": "28ca75671b3d8632819a286997a2a5904272752c",
+        "ahead": 1,
+        "behind": 2,
+        "files": 7,
+        "status": "diverged",
+        "merge_base": "93f269e763dd8be53f7f85990371393dc93ea940"
+      },
+      {
+        "base": "c426ecda12f4eef13e3043969fedea990296275e",
+        "head": "a75468bacc86a7855773cccf8a0a1811460b59af",
+        "ahead": 29,
+        "behind": 2,
+        "files": 38,
+        "status": "diverged",
+        "merge_base": "93f269e763dd8be53f7f85990371393dc93ea940"
+      },
+      {
+        "base": "28ca75671b3d8632819a286997a2a5904272752c",
+        "head": "a75468bacc86a7855773cccf8a0a1811460b59af",
+        "ahead": 29,
+        "behind": 1,
+        "files": 38,
+        "status": "diverged",
+        "merge_base": "93f269e763dd8be53f7f85990371393dc93ea940"
+      }
+    ],
+    "excluded_refs": [
+      "fix/prompt-0-green-20261117",
+      "work/naxa-control-20261128",
+      "work/naxa-portal-motion-20261129"
+    ]
   }
 }

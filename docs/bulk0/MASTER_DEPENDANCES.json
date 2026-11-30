@@ -179,5 +179,169 @@
     "application branches may have evolved copies",
     "imports, contracts, versions, runtime and tests to audit",
     "do not share app business data or permissions"
-  ]
+  ],
+  "static_review": {
+    "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+    "files": [
+      {
+        "path": "packages/assistant/src/index.ts",
+        "blob": "0f25d722e955acb7504c9dee8ab06354daa4d44b",
+        "observation": "pure threshold explanation, human decision mandatory; not Gemini or model",
+        "verdict": "candidate generic",
+        "proof": "full static source read; no runtime/test proof"
+      },
+      {
+        "path": "packages/billing-core/src/index.js",
+        "blob": "da850b2a141f8d78eeb3a09a92c3681e2da3382f",
+        "observation": "packagePrice accepts 3/6 months and assumes annual 10x; 3 gift cap and 24h provisional",
+        "verdict": "reject unadapted; FAM-020, GRD-014, COT-020; product policy",
+        "proof": "full static source read; no runtime/test proof"
+      },
+      {
+        "path": "packages/contracts/src/index.ts",
+        "blob": "ebc8ab06bdc6cd455408368418d532efdf9db546",
+        "observation": "AppId missing WideMeet, conflict policy and SyncEnvelope fields",
+        "verdict": "adapt and verify schema/tenant",
+        "proof": "full static source read; no runtime/test proof"
+      },
+      {
+        "path": "packages/core-android/src/main/java/cm/naxa/core/security/LocalAppLock.kt",
+        "blob": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf",
+        "observation": "Keystore HMAC, four-digit PIN, lock after 5 failures for 15 min; configure resets; wall-clock check",
+        "verdict": "candidate; verify auth separation/reset/clock manipulation and app scope",
+        "proof": "full static source read; no runtime/test proof"
+      },
+      {
+        "path": "packages/core-kotlin/src/main/kotlin/cm/naxa/core/offline/SyncContract.kt",
+        "blob": "c525ee77fdb1a6bce7a0063b8ef4d96ef276b971",
+        "observation": "SyncOperation lacks org/site/actor fields; fixed allowance constants 7/14 days; backward clock threshold",
+        "verdict": "adapt per target; no server proof",
+        "proof": "full static source read; no runtime/test proof"
+      },
+      {
+        "path": "packages/core-web/src/release/verifyManifest.js",
+        "blob": "624f51989e58ac4d8b1d2bc5cb8a6896c0a0902c",
+        "observation": "node:crypto digest; not signing verification or browser portable",
+        "verdict": "candidate Node only; no publication",
+        "proof": "full static source read; no runtime/test proof"
+      },
+      {
+        "path": "packages/design-system/src/contrast.js",
+        "blob": "b63af4c132e28e68c5dccdec5401ac58e007c538",
+        "observation": "pure WCAG contrast formula",
+        "verdict": "candidate generic; actual usage/tests not proven",
+        "proof": "full static source read; no runtime/test proof"
+      },
+      {
+        "path": "packages/offline-web/src/index.ts",
+        "blob": "69aa55c246719d39538af7ab3f11f1bad7a54335",
+        "observation": "IndexedDB fixed DB/store; eventId key put overwrites; queue items lack tenant fields",
+        "verdict": "adapt; origin alone insufficient if shared origin/account; no server idempotence",
+        "proof": "full static source read; no runtime/test proof"
+      }
+    ]
+  },
+  "web_declared": {
+    "common": [
+      "@famille/contracts file:../../../packages/contracts",
+      "@famille/design-system file:../../../packages/design-system",
+      "react ^18.3.1",
+      "react-dom ^18.3.1",
+      "vite ^5.4.10",
+      "typescript ^5.6.3",
+      "@vitejs/plugin-react ^4.3.3"
+    ],
+    "apps": [
+      {
+        "app": "naxa-services",
+        "path": "apps/web/naxa-services/package.json",
+        "blob": "34712038944b13f8cc09b1e3ad0eadbca73c6a38",
+        "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "extra": [
+          "offline-web",
+          "livekit-client@2.25.0"
+        ],
+        "test": "vitest run src"
+      },
+      {
+        "app": "zipple",
+        "path": "apps/web/zipple/package.json",
+        "blob": "129cc406b49b49bcbf51edcdb8d8d18939c78701",
+        "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+        "extra": [
+          "qrcode@1.5.4",
+          "jspdf@4.2.1",
+          "tesseract.js@6.0.1",
+          "tesseract.js-core@6.1.2",
+          "@tesseract.js-data/fra@1.0.0",
+          "@tesseract.js-data/eng@1.0.0"
+        ],
+        "test": null
+      },
+      {
+        "app": "loyable",
+        "path": "apps/web/loyable/package.json",
+        "blob": "1c91f4fe8bd135e34b1781d423b749065d4540d6",
+        "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+        "extra": [
+          "qrcode@1.5.4"
+        ],
+        "test": null
+      },
+      {
+        "app": "grillad",
+        "path": "apps/web/grillad/package.json",
+        "blob": "bee08b38988b1ed0f9b24148b855722101139fd3",
+        "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+        "extra": [
+          "qrcode@1.5.4"
+        ],
+        "test": "node --test src/*.test.mjs; playwright test"
+      },
+      {
+        "app": "widemeet",
+        "path": "apps/web/widemeet/package.json",
+        "blob": "de4ffd173a851de115d59ab234064b42c1fc124a",
+        "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "extra": [
+          "livekit-client@2.25.0",
+          "qrcode.react@4.2.0",
+          "pdfmake@0.2.22",
+          "firebase@12.1.0"
+        ],
+        "test": "node --test src/domain.test.mjs src/session.test.mjs ../../../packages/widemeet-domain/*.test.mjs"
+      },
+      {
+        "app": "bootik",
+        "path": "apps/web/bootik/package.json",
+        "blob": "df0a6913d0e37a46c85a4d3b1509688e3ca4060a",
+        "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+        "extra": [],
+        "test": null
+      },
+      {
+        "app": "naxa-security",
+        "path": "apps/web/naxa-security/package.json",
+        "blob": "aef69c6e0361a14d4d37745fd876daeca3df5487",
+        "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+        "extra": [
+          "qrcode@1.5.4",
+          "jsqr@1.4.0"
+        ],
+        "test": null
+      },
+      {
+        "app": "cotiz",
+        "path": "apps/web/cotiz/package.json",
+        "blob": "743083625da825a08e8966c4567d258d1d333c78",
+        "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+        "extra": [
+          "qrcode@1.5.4"
+        ],
+        "test": null
+      }
+    ],
+    "limitations": "All 8 package.json read; declared dependency not runtime import or lockfile proof; null test script does not mean tests absent."
+  },
+  "variant_evidence": "evidence/path-differential.json"
 }

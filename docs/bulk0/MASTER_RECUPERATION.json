@@ -36,5 +36,79 @@
     "R_A_S_or_reject",
     "proof_status"
   ],
-  "rule": "candidate names only; no donor certified compatible; inspect actual code and exact tests; no copying entire branches"
+  "rule": "candidate names only; no donor certified compatible; inspect actual code and exact tests; no copying entire branches Reject direct reuse of historical billing policy; do not treat deterministic assistant as LLM, local lock as Auth, local queue as server idempotence.",
+  "static_candidates": [
+    {
+      "path": "packages/assistant/src/index.ts",
+      "blob": "0f25d722e955acb7504c9dee8ab06354daa4d44b",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "observation": "pure threshold explanation, human decision mandatory; not Gemini or model",
+      "verdict": "candidate generic",
+      "status": "STATIC_ONLY",
+      "remaining": "compare target branch versions/imports and donor tests; negative and target tests required"
+    },
+    {
+      "path": "packages/billing-core/src/index.js",
+      "blob": "da850b2a141f8d78eeb3a09a92c3681e2da3382f",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "observation": "packagePrice accepts 3/6 months and assumes annual 10x; 3 gift cap and 24h provisional",
+      "verdict": "reject unadapted; FAM-020, GRD-014, COT-020; product policy",
+      "status": "STATIC_ONLY",
+      "remaining": "compare target branch versions/imports and donor tests; negative and target tests required"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "blob": "ebc8ab06bdc6cd455408368418d532efdf9db546",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "observation": "AppId missing WideMeet, conflict policy and SyncEnvelope fields",
+      "verdict": "adapt and verify schema/tenant",
+      "status": "STATIC_ONLY",
+      "remaining": "compare target branch versions/imports and donor tests; negative and target tests required"
+    },
+    {
+      "path": "packages/core-android/src/main/java/cm/naxa/core/security/LocalAppLock.kt",
+      "blob": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "observation": "Keystore HMAC, four-digit PIN, lock after 5 failures for 15 min; configure resets; wall-clock check",
+      "verdict": "candidate; verify auth separation/reset/clock manipulation and app scope",
+      "status": "STATIC_ONLY",
+      "remaining": "compare target branch versions/imports and donor tests; negative and target tests required"
+    },
+    {
+      "path": "packages/core-kotlin/src/main/kotlin/cm/naxa/core/offline/SyncContract.kt",
+      "blob": "c525ee77fdb1a6bce7a0063b8ef4d96ef276b971",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "observation": "SyncOperation lacks org/site/actor fields; fixed allowance constants 7/14 days; backward clock threshold",
+      "verdict": "adapt per target; no server proof",
+      "status": "STATIC_ONLY",
+      "remaining": "compare target branch versions/imports and donor tests; negative and target tests required"
+    },
+    {
+      "path": "packages/core-web/src/release/verifyManifest.js",
+      "blob": "624f51989e58ac4d8b1d2bc5cb8a6896c0a0902c",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "observation": "node:crypto digest; not signing verification or browser portable",
+      "verdict": "candidate Node only; no publication",
+      "status": "STATIC_ONLY",
+      "remaining": "compare target branch versions/imports and donor tests; negative and target tests required"
+    },
+    {
+      "path": "packages/design-system/src/contrast.js",
+      "blob": "b63af4c132e28e68c5dccdec5401ac58e007c538",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "observation": "pure WCAG contrast formula",
+      "verdict": "candidate generic; actual usage/tests not proven",
+      "status": "STATIC_ONLY",
+      "remaining": "compare target branch versions/imports and donor tests; negative and target tests required"
+    },
+    {
+      "path": "packages/offline-web/src/index.ts",
+      "blob": "69aa55c246719d39538af7ab3f11f1bad7a54335",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "observation": "IndexedDB fixed DB/store; eventId key put overwrites; queue items lack tenant fields",
+      "verdict": "adapt; origin alone insufficient if shared origin/account; no server idempotence",
+      "status": "STATIC_ONLY",
+      "remaining": "compare target branch versions/imports and donor tests; negative and target tests required"
+    }
+  ]
 }

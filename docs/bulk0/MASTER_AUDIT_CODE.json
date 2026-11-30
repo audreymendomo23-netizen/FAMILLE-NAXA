@@ -118,5 +118,14 @@
     ],
     "status": "exact paths/blobs at unchanged primary heads; selected paths not exhaustive semantic scope; common candidate lists include unassigned backend/workflow files",
     "next": "resolve ownership via imports, SQL CREATE declarations and tests; compare secondary branches; do not read generated files"
+  },
+  "differential": {
+    "file": "evidence/path-differential.json",
+    "blob": "3525118fc1ca59a1a0a4a0a9b71f24bd4d717bf3",
+    "method": "Reused pinned manifests, no tree re-fetch; deduplicate paths per app, classify SQL/Edge/workflow/test candidates by path; compare package path/blob across 8 refs.",
+    "package_paths": 87,
+    "paths_with_multiple_blobs": 8,
+    "paths_not_in_all_eight": 57,
+    "limitations": "Candidate counts include shared/global paths, not ownership nor functionality; backend outside selected prefixes may exist."
   }
 }
