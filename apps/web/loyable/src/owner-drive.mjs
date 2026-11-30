@@ -1,5 +1,7 @@
 // Google Identity Services: access token in memory only, least privilege drive.file.
 const scope="https://www.googleapis.com/auth/drive.file",base="https://www.googleapis.com/drive/v3/files";let loading;
+// Public OAuth Web identifier, not a credential secret. Environment override supports isolated builds.
+export const defaultWebClientId="389109647265-p3pmph4kcp7rbqgq3h2ejcdf13bfqa1p.apps.googleusercontent.com";
 export function configured(id){return typeof id==="string"&&/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(id)}
 function gis(){if(globalThis.google?.accounts?.oauth2)return Promise.resolve();if(!loading)loading=new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=()=>globalThis.google?.accounts?.oauth2?resolve():reject(Error("GIS"));s.onerror=()=>reject(Error("GIS"));document.head.append(s)}).catch(e=>{loading=null;throw e});return loading}
 export async function connectDrive(id){if(!configured(id))throw Error("configuration");await gis();return new Promise((resolve,reject)=>{const client=google.accounts.oauth2.initTokenClient({client_id:id,scope,callback:r=>{if(r.error||!r.access_token||!google.accounts.oauth2.hasGrantedAllScopes(r,scope)){reject(Error("consent"));return}resolve({token:r.access_token,expires:Date.now()+Number(r.expires_in)*1000})},error_callback:()=>reject(Error("connection"))});client.requestAccessToken({prompt:"consent"})})}

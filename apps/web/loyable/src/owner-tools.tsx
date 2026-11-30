@@ -2,14 +2,14 @@ import React,{useState,useEffect,useRef} from "react";
 import {priorMonth,topic,comparison} from "./owner-advice.mjs";
 import {request} from "./session.mjs";
 import {sealArchive,openArchive} from "./owner-archive.mjs";
-import {configured,connectDrive,disconnectDrive,listArchives,uploadArchive,downloadArchive} from "./owner-drive.mjs";
+import {defaultWebClientId,configured,connectDrive,disconnectDrive,listArchives,uploadArchive,downloadArchive} from "./owner-drive.mjs";
 type Locale="fr"|"en"|"ff-CM"|"ar";
 async function call(operation:string,input:any={}){const r=await request("property_workspace",{operation,input});if(!r?.ok||!r.data)throw Error("operation");return r.data}
 const money=(x:any)=>Number(x).toLocaleString("fr-CM")+" FCFA";
 const tr=(locale:Locale,fr:string,en:string,ar:string)=>locale==="en"?en:locale==="ar"?ar:fr;
 export function OwnerTools({locale,mode}:{locale:Locale,mode:"backup"|"assistant"}){const t=(fr:string,en:string,ar:string,ff:string=fr)=>locale==="ff-CM"?ff:tr(locale,fr,en,ar);
  const [busy,B]=useState(false),[msg,M]=useState(""),[month,Q]=useState(new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Douala",year:"numeric",month:"2-digit"}).format(new Date()).replace(/^(\d{2})\/(\d{4})$/,"$2-$1")),[report,R]=useState<any>(null),[password,P]=useState(""),[confirm,C]=useState(""),[file,F]=useState<File|null>(null),[preview,V]=useState<any>(null);
- const clientId=import.meta.env.VITE_LOYABLE_GOOGLE_DRIVE_CLIENT_ID??"";const [drive,Drive]=useState<any>(null),[archives,Archives]=useState<any[]>([]),[selected,Selected]=useState(""),[last,Last]=useState("");
+ const clientId=import.meta.env.VITE_LOYABLE_GOOGLE_DRIVE_CLIENT_ID??defaultWebClientId;const [drive,Drive]=useState<any>(null),[archives,Archives]=useState<any[]>([]),[selected,Selected]=useState(""),[last,Last]=useState("");
  const busyRef=useRef(false);busyRef.current=busy;
  const [mediaPreview,MediaPreview]=useState<any>(null),[restoreConfirm,RestoreConfirm]=useState(false),[period,Period]=useState(0),[scheduled,Schedule]=useState<any>(null);
  async function snapshot(){const s=await call("n6_backup_snapshot");const media=await call("n6_backup_media_export");if(media.organization!==s.organization)throw Error("scope");return {...s,media}}
