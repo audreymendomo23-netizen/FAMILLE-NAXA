@@ -180,7 +180,7 @@ begin
  if not exists(select 1 from public.ly_n6_ticket_message where id=eid and ticket_id=eid and actor=p_actor and body=trim(p->>'message')) then return null;end if;
  return jsonb_build_object('id',eid,'state',t.state);
  elsif p_op='n6_support_list' then
- select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) into rows from (select id,category,subject,coalesce(central_state,state) as state,central_ref,created_at,updated_at from public.ly_n6_ticket where requester=p_actor or (public.ly_n6_operator(p_actor) and (assigned_to=p_actor or assigned_to is null and state='open')) order by updated_at desc limit 100) x;return jsonb_build_object('rows',rows);
+ select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) into rows from (select id,category,subject,coalesce(central_state,state) as state,central_ref,created_at,updated_at from public.ly_n6_ticket where requester=p_actor or (public.ly_n6_operator(p_actor) and central_ref is null and (assigned_to=p_actor or assigned_to is null and state='open')) order by updated_at desc limit 100) x;return jsonb_build_object('rows',rows);
  elsif p_op in ('n6_support_claim','n6_support_messages','n6_support_reply','n6_support_status') then
  rid:=(p->>'ticket_id')::uuid;select * into t from public.ly_n6_ticket where id=rid for update;if not found then return null;end if;
  if p_op='n6_support_claim' then if t.central_ref is not null or not public.ly_n6_operator(p_actor) or t.assigned_to is not null or t.state<>'open' then return null;end if;update public.ly_n6_ticket set assigned_to=p_actor,state='assigned',updated_at=now() where id=rid;perform public.ly_n6_emit(gen_random_uuid(),t.org_id,'support.created',rid,null,null,null,null,array['ticket_agent']);return jsonb_build_object('id',rid,'state','assigned');end if;
@@ -1135,11 +1135,11 @@ create function public.ly_n6_external_event() returns trigger language plpgsql s
 begin
  if TG_TABLE_NAME='ly_n6_ticket' then
  if TG_OP='INSERT' then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket',new.id,new.id,jsonb_build_object('app','loyable','ticket_id',new.id,'requester_id',new.requester,'org_id',new.org_id,'category',new.category,'subject',new.subject)) on conflict do nothing;
- elsif old.state<>new.state then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket_state',new.id,gen_random_uuid(),jsonb_build_object('app','loyable','ticket_id',new.id,'state',new.state));end if;
+ elsif old.state<>new.state and new.state='closed' then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket_state',new.id,gen_random_uuid(),jsonb_build_object('app','loyable','ticket_id',new.id,'state',new.state));end if;
  elsif TG_TABLE_NAME='ly_n6_ticket_message' then
  if not new.internal and exists(select 1 from public.ly_n6_ticket where id=new.ticket_id and requester=new.actor) then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_support','ticket_reply',new.ticket_id,new.id,jsonb_build_object('app','loyable','ticket_id',new.ticket_id,'message_id',new.id,'body',new.body)) on conflict do nothing;end if;
  elsif TG_TABLE_NAME='ly_n5_message' then
- if new.actor is not null and new.state='pending_transmission' then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_services','provider_message',new.conversation_id,new.id,jsonb_build_object('app','loyable','conversation_id',new.conversation_id,'message_id',new.id,'body',new.body)) on conflict do nothing;end if;
+ if new.actor is not null and new.state='pending_transmission' then insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_services','provider_message',new.conversation_id,new.id,jsonb_build_object('app','loyable','conversation_id',new.conversation_id,'mission_id',(select mission_id from public.ly_n5_conversation where id=new.conversation_id),'provider_id',(select provider_id from public.ly_n5_conversation where id=new.conversation_id),'message_id',new.id,'body',new.body)) on conflict do nothing;end if;
  end if;return new;
 end $f$;
 create trigger ly_n6_ticket_sync after insert or update on public.ly_n6_ticket for each row execute function public.ly_n6_external_event();
@@ -1177,7 +1177,7 @@ begin
  if p_source='naxa_support' then
  select * into t from public.ly_n6_ticket where id=(p->>'ticket_id')::uuid and central_ref=remote for update;if not found then return false;end if;
  if k='support_reply' then
- if p->>'internal' is distinct from 'false' or t.state='closed' or length(trim(p->>'body')) not between 1 and 2000 then return false;end if;
+ if p->>'internal' is distinct from 'false' or t.state='closed' or p->>'body' is null or length(trim(p->>'body')) not between 1 and 2000 then return false;end if;
  insert into public.ly_n6_central_message(id,ticket_id,body) values(p_event,t.id,trim(p->>'body'));
  update public.ly_n6_ticket set central_state='waiting_customer',updated_at=now() where id=t.id;
  perform public.ly_n6_emit(p_event,t.org_id,'support.reply',t.id,null,null,null,null,array['ticket_owner']);
