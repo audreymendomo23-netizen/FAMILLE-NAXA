@@ -124,6 +124,12 @@ patch(a,'FinanceWorkspace(me?.optJSONArray("groups"),en,{act,b,cb->val s=token;r
 p=root/'qualification/local-live.cjs';s=p.read_text();tail="\n }catch(e){console.error(String(e));process.exitCode=1}finally"
 assert s.count(tail)==1 and 'result.length!==20' in s
 extra=Path(__file__).with_name('finance-tests.cjs').read_text()
+import os
+if os.environ.get('COTIZ_DRAW_ONLY')=='1':
+    setup=extra[:extra.index(" await check('B2_02_")]
+    helpers=extra[extra.index("async function collectiveFixture("):extra.index(" await check('B2_34_")]
+    draw=extra[extra.index(" await check('B2_46_"):]
+    extra=setup+'\n'+helpers+'\n'+draw
 import re,json
 # Guard exact registered IDs, not a stale hand-maintained total; fail on duplicates or absent scenarios.
 ids=re.findall(r"await check\('([^']+)'",s)

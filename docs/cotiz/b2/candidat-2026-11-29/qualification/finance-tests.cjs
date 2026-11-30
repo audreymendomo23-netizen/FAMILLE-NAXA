@@ -45,7 +45,7 @@
  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor();await page.locator('input[name=phone]').first().fill(phone);await page.locator('input[name=password]').fill(fixturePassword);const financeLogin=page.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');await page.getByRole('button',{name:'Continuer',exact:true}).click();const financeSession=await financeLogin;assert.equal(financeSession.status(),200);uiToken=(await financeSession.json()).access_token;await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).waitFor();
  await page.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();await page.getByRole('heading',{name:'Cotisations et cycles',exact:true}).waitFor();await page.getByTestId('cotiz-finance-group').selectOption({label:'B2 Fixture'});const cycleSelect=page.getByTestId('cotiz-finance-cycle');await cycleSelect.selectOption(b2cycle);assert.equal(await cycleSelect.inputValue(),b2cycle);assert.match(await cycleSelect.locator('option:checked').textContent(),/Fixture B2 cycle/);
  const r=await fetch(apiUrl+'/rest/v1/cz_b2_declarations?select=*',{headers:{apikey:process.env.ANON_KEY,Authorization:'Bearer '+b2member}});assert(!r.ok);
- const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,21);
+ const acl=await db.query("select count(*)::int as n from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity");assert.equal(acl.rows[0].n,28);
  });
  await check('B2_06_DISCREPANCY_PLAN_AND_RESOLUTION',async()=>{
  const d=await ok('b2_declare',{...bp(),obligation_id:b2ob,amount_xaf:500,method:'cash',reference:'FIXTURE-DIFF-001'},b2member);await ok('b2_proof',{...bp(),id:d.id,reason:'fixture'},b2member);await ok('b2_confirm',{...bp(),id:d.id,reason:'fixture'},uiToken);
@@ -740,4 +740,26 @@
  await ok('b2_cycle_open',c,uiToken);if(method==='physical'){await ok('b2_draw_rectify',{...payload,reason:'Rectification apres ouverture avant remise'},uiToken);await ok('b2_draw_approve',c,b2controller);}else assert.notEqual((await gateway('b2_draw_rectify',payload,uiToken)).status,200);assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
  }
  console.log('COTIZ_DRAW_INTERNAL_MEETING_PHYSICAL_ASSISTED_PUBLICATION_PASS');
+ });
+
+ await check('B2_47_DRAW_BROWSER_OFFICIAL_MINUTES_AND_MEMBER_RIGHTS',async()=>{
+ const g=await collectiveFixture('random','Fixture browser DRAW meeting');const c={...g,cycle_id:(await ok('b2_cycle_create',{...g,label:'DRAW browser',mode:'random',amount_xaf:100,due:'2027-04-01'},uiToken)).id};
+ await ok('b2_parts_set',{...c,member_id:b2memberId,parts:2},uiToken);await ok('b2_parts_set',{...c,member_id:b2controllerId,parts:1},uiToken);
+ async function drawPage(n){const x=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844},acceptDownloads:true});const p=await x.newPage();await p.goto('http://127.0.0.1:4173/');await p.locator('input[name=phone]').first().fill('+237000000'+n);await p.locator('input[name=password]').fill(fixturePassword);await p.getByRole('button',{name:'Continuer',exact:true}).click();await p.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();await p.getByTestId('cotiz-finance-group').selectOption(g.group_id);await p.getByTestId('cotiz-finance-cycle').selectOption(c.cycle_id);return {x,p,d:p.getByRole('region',{name:'COTIZ DRAW'})}}
+ const owner=await drawPage('101');try{
+  const section=owner.d;await section.getByLabel('Motif selon le règlement et la réunion').fill('Registre des parts adopté en réunion');await section.getByRole('button',{name:'Figer les parts',exact:true}).click();await section.getByText(/Liste figée/).waitFor();
+  const ranks=section.locator('input[type=number]');assert.equal(await ranks.count(),3);for(let i=0;i<3;i++)await ranks.nth(i).fill(String(i+1));
+  await section.getByLabel('Date de réunion').fill('2026-11-30');await section.getByLabel('Décision verbale / motif').fill('Tirage physique adopté en réunion');await section.getByRole('checkbox').check();await section.getByRole('button',{name:'Enregistrer pour validation',exact:true}).click();await section.getByText(/À valider/).waitFor();
+  assert.equal(await section.getByRole('button',{name:'Confirmer le résultat adopté en réunion et publier',exact:true}).count(),0);
+ }finally{await owner.x.close()}
+ const controller=await drawPage('109');try{
+  await controller.d.getByRole('button',{name:'Confirmer le résultat adopté en réunion et publier',exact:true}).click();await controller.d.getByText(/Officiel — validé en réunion/).waitFor();
+ }finally{await controller.x.close()}
+ const member=await drawPage('108');try{
+  await member.d.getByText(/Officiel — validé en réunion/).waitFor();
+  const downloadPromise=member.p.waitForEvent('download');await member.d.getByRole('button',{name:'Télécharger le PV',exact:true}).click();const download=await downloadPromise;assert.match(download.suggestedFilename(),/^COTIZ-DRAW-.*\.pdf$/);const saved=await download.path();assert.equal(fs.readFileSync(saved).subarray(0,4).toString(),'%PDF');
+  await member.d.getByLabel('Contestation').fill('Recours de réunion depuis un nouveau navigateur');await member.d.getByRole('button',{name:'Signaler une erreur',exact:true}).click();await member.d.getByText(/Recours de réunion depuis un nouveau navigateur/).waitFor();
+  assert.equal(await member.d.getByRole('button',{name:'Figer les parts',exact:true}).count(),0);
+ }finally{await member.x.close()}
+ console.log('COTIZ_DRAW_BROWSER_MEETING_AND_PDF_PASS');
  });
