@@ -115,7 +115,7 @@ select format('select %L || '':'' || md5(coalesce(string_agg(to_jsonb(t)::text,'
 SQL
 done
 cmp "$tmp/cotiz_backup_source.digest" "$tmp/cotiz_backup_target.digest"
-test "$(wc -l < "$tmp/cotiz_backup_target.digest")" = 42
+test "$(wc -l < "$tmp/cotiz_backup_target.digest")" = 49
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_target <<'SQL'
 begin;
 update public.cz_b1_devices set revoked_at=coalesce(revoked_at,now());
@@ -155,4 +155,4 @@ begin
 end $$;
 commit;
 SQL
-echo COTIZ_B1_B2_SQL_RESTORE_PASS_42_TABLES
+echo COTIZ_B1_B2_SQL_RESTORE_PASS_49_TABLES

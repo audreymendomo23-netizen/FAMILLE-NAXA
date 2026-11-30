@@ -30,6 +30,7 @@ begin
   perform public.cz_b2_action(owner_id,os,'b2_parts_set',c||jsonb_build_object('member_id',member_id,'parts',2),gen_random_uuid());
   perform public.cz_b2_action(owner_id,os,'b2_parts_set',c||jsonb_build_object('member_id',controller_id,'parts',1),gen_random_uuid());
   blocked:=false;begin perform public.cz_b2_action(owner_id,os,'b2_cycle_open',c,gen_random_uuid());exception when others then blocked:=true;end;if not blocked then raise exception 'opening bypass';end if;
+  blocked:=false;begin perform public.cz_b2_action(member_id,ms,'b2_draw_freeze',c,gen_random_uuid());exception when others then blocked:=true;end;if not blocked then raise exception 'member freeze bypass';end if;
   perform public.cz_b2_action(owner_id,os,'b2_draw_freeze',c,gen_random_uuid());
   blocked:=false;begin perform public.cz_b2_action(owner_id,os,'b2_parts_set',c||jsonb_build_object('member_id',member_id,'parts',3),gen_random_uuid());exception when others then blocked:=true;end;if not blocked then raise exception 'frozen shares changed';end if;
   order_rows:=jsonb_build_array(jsonb_build_object('member_id',controller_id,'part_no',1),jsonb_build_object('member_id',member_id,'part_no',2),jsonb_build_object('member_id',member_id,'part_no',1));
@@ -41,7 +42,8 @@ begin
   blocked:=false;begin perform public.cz_b2_action(controller_id,cs,'b2_draw_approve',c,gen_random_uuid());exception when others then blocked:=true;end;if not blocked then raise exception 'pending dispute bypass';end if;
   select draw_record->'contests'->0->>'id' into contest_id from public.cz_b2_cycles where id=cycle_uuid;
   perform public.cz_b2_action(controller_id,cs,'b2_draw_resolve',c||jsonb_build_object('id',contest_id,'reason','Fixture meeting decision'),gen_random_uuid());
-  perform public.cz_b2_action(controller_id,cs,'b2_draw_approve',c,gen_random_uuid());
+  nonce:=gen_random_uuid();result:=public.cz_b2_action(controller_id,cs,'b2_draw_approve',c,nonce);if public.cz_b2_action(controller_id,cs,'b2_draw_approve',c,nonce) is distinct from result then raise exception 'approval replay changed';end if;
+  blocked:=false;begin perform public.cz_b2_action(controller_id,cs,'b2_draw_approve',c,gen_random_uuid());exception when others then blocked:=true;end;if not blocked then raise exception 'duplicate publication';end if;
   select draw_record into record_row from public.cz_b2_cycles where id=cycle_uuid;
   if record_row->>'state' is distinct from 'official' or jsonb_array_length(record_row->'order')<>3 or record_row->>'adopted_verbally' is distinct from 'true' then raise exception 'publication invalid';end if;
   first_order:=record_row->'order';
