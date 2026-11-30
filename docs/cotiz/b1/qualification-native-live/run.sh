@@ -29,7 +29,14 @@ psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
 update public.cz_b1_profiles set verified=true,phone_verified=true where phone='+237000000203';
 update public.cz_b1_devices set revoked_at=now() where member_id=(select id from public.cz_b1_profiles where phone='+237000000203');
 SQL
-gradle -p "$LAB" --no-daemon -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.B1NativeLiveTest,cm.naxa.cotiz.B1NativeRoomLiveTest,cm.naxa.cotiz.B1NativeDraftUiTest :cotiz:connectedDebugAndroidTest
+# Independent synthetic QR owner; no real KYC is asserted.
+node -e 'const c=require("node:crypto");process.stdout.write(JSON.stringify({action:"register",request_id:c.randomUUID(),payload:{phone:"+237000000204",password:"Cotiz-fixture-only-123!",name:"Fixture QR owner",device_id:c.randomUUID(),accept_terms:true,terms_version:"fixture-b1"}}))' | curl --silent --show-error --fail --cacert "$COTIZ_TLS_CERT" -H 'Content-Type: application/json' --data-binary @- https://127.0.0.1:4443/gateway > "$RUNNER_TEMP/cotiz-qr-bootstrap.json"
+rm -f "$RUNNER_TEMP/cotiz-qr-bootstrap.json"
+psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+update public.cz_b1_profiles set verified=true,phone_verified=true where phone='+237000000204';
+update public.cz_b1_devices set revoked_at=now() where member_id=(select id from public.cz_b1_profiles where phone='+237000000204');
+SQL
+gradle -p "$LAB" --no-daemon -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.B1NativeLiveTest,cm.naxa.cotiz.B1NativeRoomLiveTest,cm.naxa.cotiz.B1NativeDraftUiTest,cm.naxa.cotiz.B1NativeQrLiveTest :cotiz:connectedDebugAndroidTest
 # The UI clears the session immediately; allow the asynchronous revocation request to finish.
 for i in $(seq 1 15); do
   if [ "$(psql "$DB_URL" -XAt -c "select count(*) from public.cz_b1_devices d join public.cz_b1_profiles p on p.id=d.member_id where p.phone='+237000000201' and d.revoked_at is null")" = 0 ]; then break; fi
@@ -65,3 +72,11 @@ do $form_assert$ declare u uuid; begin
 end $form_assert$;
 SQL
 echo COTIZ_B1_NATIVE_REAL_FORM_LOCAL_DRAFT_SYNC_PASS
+
+psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+do $qr_assert$ declare u uuid; begin
+ select id into u from public.cz_b1_profiles where phone='+237000000204';
+ if (select count(*) from public.cz_b1_shares where owner_id=u and revoked_at is not null and attributes=array['verified']::text[])<>1 then raise exception 'QR selective revocation not persisted';end if;
+end $qr_assert$;
+SQL
+echo COTIZ_B1_NATIVE_QR_REAL_DECODE_REVOKE_PASS

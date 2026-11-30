@@ -220,7 +220,7 @@ jobs:
           set -euo pipefail
           bash docs/cotiz/b1/candidat-2026-11-29/qualification/prepare.sh "$RUNNER_TEMP/cotiz-lab"
           LAB="$RUNNER_TEMP/cotiz-lab"
-          cp docs/cotiz/b1/qualification-native-live/B1NativeLiveTest.kt docs/cotiz/b1/qualification-native-live/B1NativeRoomLiveTest.kt docs/cotiz/b1/qualification-native-live/B1NativeDraftUiTest.kt "$LAB/apps/android/cotiz/src/androidTest/java/cm/naxa/cotiz/"
+          cp docs/cotiz/b1/qualification-native-live/B1NativeLiveTest.kt docs/cotiz/b1/qualification-native-live/B1NativeRoomLiveTest.kt docs/cotiz/b1/qualification-native-live/B1NativeDraftUiTest.kt docs/cotiz/b1/qualification-native-live/B1NativeQrLiveTest.kt "$LAB/apps/android/cotiz/src/androidTest/java/cm/naxa/cotiz/"
           openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj '/CN=localhost' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' -addext 'basicConstraints=critical,CA:TRUE' -keyout "$RUNNER_TEMP/cotiz-ci.key" -out "$RUNNER_TEMP/cotiz-ci.crt" >/dev/null 2>&1
           mkdir -p "$LAB/apps/android/cotiz/src/debug/res/raw" "$LAB/apps/android/cotiz/src/debug/res/xml"
           cp "$RUNNER_TEMP/cotiz-ci.crt" "$LAB/apps/android/cotiz/src/debug/res/raw/cotiz_ci_ca.pem"
