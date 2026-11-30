@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: '22'
       - name: Validate gate selection and trigger coverage
-        run: node --test docs/loyable/qualification/b7/evidence.test.mjs
+        run: node --test docs/loyable/qualification/b7/evidence.test.mjs docs/loyable/qualification/b7/config-contract.test.mjs
       - name: Collect same-SHA isolated qualification evidence
         env:
           GH_TOKEN: ${{ github.token }}
