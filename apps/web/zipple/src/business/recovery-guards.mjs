@@ -56,6 +56,8 @@ export function exactLedgerAmount(v){
 export function groupResultRows(group){
  if(!Array.isArray(group?.sites)||!Number.isSafeInteger(group.sites_included)||group.sites_included!==group.sites.length)return null;
  const seen=new Set(),rows=[];
- for(const x of group.sites){if(!x||typeof x.site_id!=="string"||!x.site_id||seen.has(x.site_id)||typeof x.site_name!=="string"||!x.site_name.trim())return null;seen.add(x.site_id);const r=exactLedgerAmount(x.revenue_xaf),e=exactLedgerAmount(x.expenses_xaf),n=exactLedgerAmount(x.result_xaf);if(r===null||e===null||n===null||r-e!==n)return null;rows.push({id:x.site_id,name:x.site_name,revenue:r.toString(),expenses:e.toString(),result:n.toString()})}
+ let revenue=0n,expenses=0n,result=0n;
+ for(const x of group.sites){if(!x||typeof x.site_id!=="string"||!x.site_id||seen.has(x.site_id)||typeof x.site_name!=="string"||!x.site_name.trim())return null;seen.add(x.site_id);const r=exactLedgerAmount(x.revenue_xaf),e=exactLedgerAmount(x.expenses_xaf),n=exactLedgerAmount(x.result_xaf);if(r===null||e===null||n===null||r-e!==n)return null;revenue+=r;expenses+=e;result+=n;rows.push({id:x.site_id,name:x.site_name,revenue:r.toString(),expenses:e.toString(),result:n.toString()})}
+ if(exactLedgerAmount(group.revenue_xaf)!==revenue||exactLedgerAmount(group.expenses_xaf)!==expenses||exactLedgerAmount(group.result_xaf)!==result)return null;
  return rows;
 }

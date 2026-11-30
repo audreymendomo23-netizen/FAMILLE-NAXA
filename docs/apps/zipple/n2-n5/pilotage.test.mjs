@@ -32,7 +32,14 @@ test("recovery credit exact aggregation and refusal of duplicated invalid rows",
 });
 test("recovery group statement exact signed integers and duplicate site guard",()=>{
  const x={site_id:"a",site_name:"Site A",revenue_xaf:"9007199254740993",expenses_xaf:"9007199254740995",result_xaf:"-2"};
- assert.equal(groupResultRows({sites_included:1,sites:[x]})[0].result,"-2");assert.equal(groupResultRows({sites_included:2,sites:[x,x]}),null);
- assert.equal(groupResultRows({sites_included:1,sites:[{...x,result_xaf:"0"}]}),null);
+ const totals={revenue_xaf:x.revenue_xaf,expenses_xaf:x.expenses_xaf,result_xaf:x.result_xaf};assert.equal(groupResultRows({...totals,sites_included:1,sites:[x]})[0].result,"-2");assert.equal(groupResultRows({...totals,sites_included:2,sites:[x,x]}),null);
+ assert.equal(groupResultRows({...totals,sites_included:1,sites:[{...x,result_xaf:"0"}]}),null);assert.equal(groupResultRows({...totals,result_xaf:"0",sites_included:1,sites:[x]}),null);
  assert.equal(exactLedgerAmount(9007199254740992),null);
+});
+
+import {feedbackComparison} from "../../../../apps/web/zipple/src/business/pilotage.mjs";
+test("recovery satisfaction trend requires ten reviews per comparable period",()=>{
+ const a={start:"2026-11-01",end:"2026-11-03",feedback_count:10,feedback_average:4.25},b={start:"2026-10-29",end:"2026-10-31",feedback_count:12,feedback_average:3.5};
+ assert.equal(feedbackComparison(a,b).delta,0.75);assert.equal(feedbackComparison(a,{...b,feedback_count:9}).delta,null);
+ assert.equal(feedbackComparison({...a,feedback_average:6},b),null);assert.equal(feedbackComparison(a,{...b,feedback_count:0,feedback_average:null}).sufficient,false);
 });

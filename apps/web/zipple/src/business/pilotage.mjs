@@ -52,3 +52,17 @@ export function pilotageReportRows(s,en){
  rows.push([t("Ventes nettes","Net sales"),value(confirmedNetSales(s),true)+" FCFA"],[t("Reçus sans coût","Receipts without cost"),value(s.uncosted_receipts)],[t("Stock au seuil — état courant","Low stock — current state"),value(s.current_low_stock)],[t("Retards — état courant","Overdue orders — current state"),value(s.current_late_orders)],[t("Document de gestion, ni clôture de caisse ni état réglementaire.","Management report, neither cash closing nor statutory statement.")]);
  return rows;
 }
+
+// NAXA SERVICES performance comparison: no conclusions from insufficient observations.
+export function feedbackComparison(current,prior){
+ const bounds=previousPeriod(current?.start,current?.end);
+ if(!bounds||prior?.start!==bounds.start||prior?.end!==bounds.end)return null;
+ const read=s=>{const count=s.feedback_count,average=s.feedback_average;
+  if(!nonNegative(count))return null;
+  if(count===0)return average==null?{count,average:null}:null;
+  return typeof average==="number"&&Number.isFinite(average)&&average>=1&&average<=5?{count,average}:null;
+ };
+ const a=read(current),b=read(prior);if(!a||!b)return null;
+ const sufficient=a.count>=10&&b.count>=10&&a.average!==null&&b.average!==null;
+ return {current:a,prior:b,sufficient,delta:sufficient?Math.round((a.average-b.average)*100)/100:null};
+}
