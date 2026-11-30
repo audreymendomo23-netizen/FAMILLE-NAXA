@@ -52,8 +52,11 @@ Base auditée : e865c6877054e50d1bbfd42583b052398b4bf528, 30 novembre 2026. Réf
 
 ## Ordre de fermeture / parallélisme
 P0 : compilation N6 et contrôle exact catalogue puis 5 SQL + 4 JS ; traiter échecs par contradiction.
-P1 simultané : Marketplace CAP-24/25/26 (chantier autonome, quatre parcours), locataire CAP-23, maintenance CAP-27, Drive CAP-35, IA CAP-36, compléments B1–B4 et 4 langues.
+P1 ordre validé par le porteur : maintenance CAP-27, puis Drive CAP-35, puis IA CAP-36 ; Marketplace CAP-24/25/26 autonome en dernier chantier métier. Les résiduels locataire CAP-23, B1–B4 et langues restent recensés ; ne pas anticiper la priorité suivante sans clôture/arbitrage.
 P2 simultané sous contrats stables : missions/messagerie CAP-28/29, vidéo CAP-30, notifications/briefings/mail CAP-08/09/16, support/admin CAP-34/37, intégrations externes avec environnement/destinataires de test autorisés.
 P3 : B7 parité et non-régression complète sur SHA commun ; B8 hébergement, restauration centrale, supervision, sécurité/signature, distribution et publication sous accord. Aucun frais ni déploiement non autorisé.
 ## Preuves de départ
 HTTP B1–B4 2805/2805 et B5 2148/2148 + 38 fixtures ; 42/42 contrat notification ; Auth local 2/2, Firebase build, 6 parcours natifs, Web/Android ciblés verts sur révisions antérieures. N6 compile intégralement sur e865c687/run 46371838186 ; 22 tables,42 fonctions,38 déclencheurs observés ; contrôle attendu 37 erroné ; neuf jobs non exécutés. Le registre n'est pas un nouveau verdict métier. Aucun contrôle de production effectué dans cet audit.
+
+## Reprise CAP-27
+Première tranche candidate : suivi immuable, clarification, notes internes, visites et compte rendu après clôture ; recette SQL isolée. API locale raccordée ; UI Web/Android et autres CM encore ouverts. Baseline précédente 15/15 jobs, non-régression du nouveau SHA à vérifier.

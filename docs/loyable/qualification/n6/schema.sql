@@ -706,3 +706,87 @@ alter table public.ly_n6_remote_event enable row level security;alter table publ
 alter table public.ly_n6_central_message enable row level security;alter table public.ly_n6_central_message force row level security;revoke all on public.ly_n6_central_message from public,anon,authenticated;grant select,insert on public.ly_n6_central_message to service_role;
 revoke all on function public.ly_n6_remote_receive(text,uuid,jsonb) from public,anon,authenticated;grant execute on function public.ly_n6_remote_receive(text,uuid,jsonb) to service_role;
 commit;
+
+-- CAP-27: immutable local maintenance follow-up, not a remote provider acknowledgement.
+begin;
+create table public.ly_n6_maintenance_followup(
+ id uuid primary key,request_id uuid not null references public.ly_n5_maintenance_request(id),actor uuid not null references public.ly_auth_accounts(id),
+ kind text not null check(kind in ('clarification_request','clarification_reply','internal_note','visit','visit_cancel','tenant_report')),
+ body text not null check(length(trim(body)) between 3 and 2000),starts_at timestamptz,ends_at timestamptz,
+ input jsonb not null,created_at timestamptz not null default clock_timestamp(),
+ check((kind='visit' and starts_at is not null and ends_at is not null and ends_at>starts_at) or (kind<>'visit' and starts_at is null and ends_at is null))
+);
+create index ly_n6_maintenance_followup_request_idx on public.ly_n6_maintenance_followup(request_id,created_at,id);
+alter table public.ly_n6_maintenance_followup enable row level security;
+alter table public.ly_n6_maintenance_followup force row level security;
+revoke all on public.ly_n6_maintenance_followup from public,anon,authenticated;
+grant select,insert on public.ly_n6_maintenance_followup to service_role;
+create function public.ly_n6_maintenance_followup(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb) returns jsonb
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare q record; role text; req uuid; eid uuid; k text; note text; start_time timestamptz; end_time timestamptz; old public.ly_n6_maintenance_followup; latest public.ly_n6_maintenance_followup; rows jsonb; offst integer; today date:=(now() at time zone 'Africa/Douala')::date;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or jsonb_typeof(p) is distinct from 'object' then return null;end if;
+ select role_code into role from public.ly_auth_accounts where id=p_actor;
+ req:=(p->>'request_id')::uuid;
+ select m.id,m.org_id,m.tenant_id,m.state,m.assignee_id,l.membership_id,l.starts_on,l.ends_on,u.site_id into q
+ from public.ly_n5_maintenance_request m join public.ly_property_lease l on l.id=m.lease_id and l.org_id=m.org_id
+ join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id join public.ly_auth_sites st on st.id=u.site_id and st.org_id=u.org_id and st.active
+ join public.ly_auth_orgs o on o.id=m.org_id and o.active where m.id=req for update of m;
+ if not found then return null;end if;
+ if role='tenant' then
+  if q.tenant_id<>p_actor or not exists(select 1 from public.ly_auth_personal_tenants t where t.account_id=p_actor and t.personal_org_id=p_org)
+  or not exists(select 1 from public.ly_auth_tenant_memberships m where m.id=q.membership_id and m.tenant_id=p_actor and m.landlord_org_id=q.org_id and m.site_id=q.site_id and m.state='active') then return null;end if;
+ elsif role in ('owner','manager','concierge') then
+  if q.org_id<>p_org or not public.ly_bill_active(p_org) or role='manager' and not public.ly_arch_manager_access(p_actor,p_org,q.site_id,'supervision',p_op<>'n6_maintenance_history')
+   or role='concierge' and (q.assignee_id is distinct from p_actor or not exists(select 1 from public.ly_auth_scopes sc where sc.account_id=p_actor and sc.org_id=p_org and sc.site_id=q.site_id)) then return null;end if;
+ else return null;end if;
+ if p_op='n6_maintenance_history' then
+  offst:=coalesce((p->>'offset')::integer,0);if offst not between 0 and 10000 then return null;end if;
+  select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at desc,x.id),'[]'::jsonb) into rows from
+   (select id,kind,body,starts_at,ends_at,created_at from public.ly_n6_maintenance_followup f where f.request_id=req and (role<>'tenant' or f.kind<>'internal_note') order by created_at desc,id limit 100 offset offst) x;
+  return jsonb_build_object('rows',rows,'state',q.state);
+ end if;
+ if p_op<>'n6_maintenance_followup_add' or p->'confirmed' is distinct from 'true'::jsonb then return null;end if;
+ k:=p->>'kind';eid:=(p->>'event_id')::uuid;note:=trim(p->>'body');
+ if eid is null or k is null or note is null or length(note) not between 3 and 2000 then return null;end if;
+ if role='tenant' then
+  if k<>'clarification_reply' or today not between q.starts_on and q.ends_on or exists(select 1 from public.ly_property_lease_close c join public.ly_n5_maintenance_request m on m.lease_id=c.lease_id where m.id=req) then return null;end if;
+ elsif role='concierge' and k not in ('clarification_request','internal_note') then return null;
+ elsif role='manager' and k='tenant_report' then return null;end if;
+ if role<>'tenant' and k not in ('clarification_request','internal_note','visit','visit_cancel','tenant_report') then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended('loyable-maintenance-followup:'||eid::text,0));
+ select * into old from public.ly_n6_maintenance_followup where id=eid;
+ if found then
+  if old.actor<>p_actor or old.request_id<>req or old.input<>p then return null;end if;
+  return jsonb_build_object('id',eid,'kind',old.kind);
+ end if;
+ if k='tenant_report' then
+  if role<>'owner' or q.state<>'closed' then return null;end if;
+ elsif q.state='closed' then return null;
+ elsif k='clarification_request' then
+  if q.state<>'clarification_requested' then return null;end if;
+ elsif k='clarification_reply' then
+  if q.state<>'clarification_requested' then return null;end if;
+ elsif k in ('visit','visit_cancel') then
+  if q.state not in ('qualified','assigned','in_progress','rework_requested') then return null;end if;
+  select * into latest from public.ly_n6_maintenance_followup where request_id=req and kind in ('visit','visit_cancel') order by created_at desc,id limit 1;
+  if k='visit_cancel' then
+   if not found or latest.kind<>'visit' then return null;end if;
+  else
+   start_time:=(p->>'starts_at')::timestamptz;end_time:=(p->>'ends_at')::timestamptz;
+   if start_time is null or end_time is null or start_time<now() or end_time<=start_time then return null;end if;
+   if found and latest.kind='visit' and latest.ends_at>now() then return null;end if;
+  end if;
+ end if;
+ insert into public.ly_n6_maintenance_followup(id,request_id,actor,kind,body,starts_at,ends_at,input) values(eid,req,p_actor,k,note,start_time,end_time,p);
+ if k in ('clarification_request','visit','visit_cancel','tenant_report') then
+  perform public.ly_n6_emit(eid,q.org_id,'maintenance.updated',req,q.site_id,q.assignee_id,q.membership_id,'supervision',array['tenant']);
+ elsif k='clarification_reply' then
+  perform public.ly_n6_emit(eid,q.org_id,'maintenance.updated',req,q.site_id,q.assignee_id,q.membership_id,'supervision',array['owner','manager','assigned']);
+ end if;
+ return jsonb_build_object('id',eid,'kind',k);
+exception when data_exception or check_violation or not_null_violation or foreign_key_violation or unique_violation then return null;
+end $f$;
+revoke all on function public.ly_n6_maintenance_followup(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.ly_n6_maintenance_followup(uuid,uuid,uuid,text,jsonb) to service_role;
+commit;

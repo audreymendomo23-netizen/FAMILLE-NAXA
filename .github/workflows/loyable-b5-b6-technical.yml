@@ -37,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        domain: [acl, notifications, support, media, residual]
+        domain: [acl, notifications, support, media, residual, maintenance]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     services:
@@ -59,7 +59,7 @@ jobs:
           DOMAIN: ${{ matrix.domain }}
         run: |
           set -euo pipefail
-          { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql docs/loyable/qualification/n6/schema.sql; printf "select set_config('loyable.technical_domain','%s',false);\n" "$DOMAIN"; cat docs/loyable/qualification/n6/technical-test.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n6 -v ON_ERROR_STOP=1
+          { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql docs/loyable/qualification/n6/schema.sql; printf "select set_config('loyable.technical_domain','%s',false);\n" "$DOMAIN"; if test "$DOMAIN" = maintenance; then cat docs/loyable/qualification/n6/maintenance-test.sql; else cat docs/loyable/qualification/n6/technical-test.sql; fi; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n6 -v ON_ERROR_STOP=1
   transport:
     needs: schema-preflight
     name: JS — ${{ matrix.domain }}
