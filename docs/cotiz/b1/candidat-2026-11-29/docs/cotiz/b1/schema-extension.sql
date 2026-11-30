@@ -6,7 +6,8 @@ create table public.cz_b1_shares(id uuid primary key default gen_random_uuid(), 
 create table public.cz_b1_join_requests(id uuid primary key default gen_random_uuid(), group_id uuid not null references public.cz_b1_groups(id), member_id uuid not null references public.cz_b1_profiles(id), state text not null default 'pending' check(state in ('pending','complement','waiting','approved','refused','withdrawn','accepted')), reason text, version int not null, unique(group_id,member_id));
 create table public.cz_b1_organizer_requests(id uuid primary key default gen_random_uuid(), member_id uuid not null references public.cz_b1_profiles(id), statement text not null, state text not null default 'pending' check(state in ('pending','complement','approved','refused')), reason text);
 create table public.cz_b1_support_messages(id uuid primary key default gen_random_uuid(), ticket_id uuid not null references public.cz_b1_support(id), sender uuid not null references auth.users(id), body text not null check(length(body) between 1 and 4000), created_at timestamptz not null default now());
-create table public.cz_b1_kyc_documents(id uuid primary key default gen_random_uuid(), dossier_id uuid not null references public.cz_b1_kyc(id), kind text not null check(kind in ('front','back','portrait','location_plan')), object_key text not null unique, created_at timestamptz not null default now(), unique(dossier_id,kind));
+create table public.cz_b1_kyc_documents(id uuid primary key default gen_random_uuid(), dossier_id uuid not null references public.cz_b1_kyc(id), kind text not null check(kind in ('front','back','portrait','location_plan')), object_key text not null unique, created_at timestamptz not null default now(), retired_at timestamptz, replaces_id uuid references public.cz_b1_kyc_documents(id), upload_request uuid unique);
+create unique index cz_b1_kyc_current_kind on public.cz_b1_kyc_documents(dossier_id,kind) where retired_at is null;
 alter table public.cz_b1_kyc_documents add column mime text check(mime in ('image/jpeg','image/png','application/pdf')), add column bytes int check(bytes between 1 and 5242880), add column sha256 text check(sha256 ~ '^[0-9a-f]{64}$'), add constraint cz_b1_kyc_integrity_metadata check((mime is null and bytes is null and sha256 is null) or (mime is not null and bytes is not null and sha256 is not null));
 alter table public.cz_b1_kyc add column details jsonb not null default '{}', add column decision_reason text, add column reviewer uuid references public.cz_b1_agents(id);
 -- Do not expose private KYC details in the existing `me` response.
@@ -42,7 +43,7 @@ begin
  select * into k from public.cz_b1_kyc where id=(p_payload->>'id')::uuid;
  if not found or not coalesce(k.member_id=p_actor or a='kyc',false) then raise exception 'forbidden'; end if;
  if a='kyc' then if nullif(trim(p_payload->>'reason'),'') is null then raise exception 'reason required'; end if; insert into public.cz_b1_audit(actor,action,target,reason,correlation) values(p_actor,p_action,k.id,p_payload->>'reason',p_request); end if;
- return jsonb_build_object('id',k.id,'state',k.state,'details',k.details,'reason',k.decision_reason,'documents',coalesce((select jsonb_agg(jsonb_build_object('id',d.id,'kind',d.kind)) from public.cz_b1_kyc_documents d where d.dossier_id=k.id),'[]'));
+ return jsonb_build_object('id',k.id,'state',k.state,'details',k.details,'reason',k.decision_reason,'documents',coalesce((select jsonb_agg(jsonb_build_object('id',d.id,'kind',d.kind)) from public.cz_b1_kyc_documents d where d.dossier_id=k.id and d.retired_at is null),'[]'));
  end if;
  if p_action='devices' then return coalesce((select jsonb_agg(jsonb_build_object('id',session_id,'label',label,'created_at',created_at,'revoked',revoked_at is not null,'current',session_id=p_session)) from public.cz_b1_devices where member_id=p_actor),'[]'); end if;
  if p_action='shares' then return coalesce((select jsonb_agg(jsonb_build_object('id',id,'attributes',attributes,'expires_at',expires_at,'revoked',revoked_at is not null)) from public.cz_b1_shares where owner_id=p_actor),'[]'); end if;
@@ -75,7 +76,7 @@ begin
  else
  if k.member_id<>p_actor then raise exception 'forbidden'; end if;
  if p_action='kyc_edit' then if k.state not in ('draft','complement') or length(trim(coalesce(p_payload->>'address',''))) not between 1 and 1000 or p_payload->>'consent' is distinct from 'true' then raise exception 'invalid'; end if; update public.cz_b1_kyc set details=jsonb_build_object('address',p_payload->>'address','location_note',p_payload->>'location_note','consent',true,'declared_at',now()) where id=k.id;
- elsif p_action='kyc_submit' then if k.state not in ('draft','complement') or k.details->>'consent' is distinct from 'true' or (select count(*) from public.cz_b1_kyc_documents where dossier_id=k.id)<>4 or not u.phone_verified then raise exception 'incomplete'; end if;update public.cz_b1_kyc set state='submitted' where id=k.id;
+ elsif p_action='kyc_submit' then if k.state not in ('draft','complement') or k.details->>'consent' is distinct from 'true' or (select count(*) from public.cz_b1_kyc_documents where dossier_id=k.id and retired_at is null and sha256 is not null)<>4 or not u.phone_verified then raise exception 'incomplete'; end if;update public.cz_b1_kyc set state='submitted' where id=k.id;
  else if k.state<>'refused' or why is null then raise exception 'forbidden'; end if;update public.cz_b1_kyc set state='appeal',decision_reason=why where id=k.id;end if;end if;tid=k.id;
  when 'device_revoke' then update public.cz_b1_devices set revoked_at=now() where member_id=p_actor and session_id=(p_payload->>'id')::uuid and revoked_at is null returning session_id into tid;
  when 'share_create' then
@@ -114,24 +115,29 @@ begin
 end $$;
 revoke all on function public.cz_b1_extended(uuid,text,uuid,text,jsonb,uuid) from public,anon,authenticated;
 grant execute on function public.cz_b1_extended(uuid,text,uuid,text,jsonb,uuid) to service_role;
-create function public.cz_b1_document_attach(p_actor uuid,p_session uuid,p_dossier uuid,p_kind text,p_key text,p_request uuid,p_mime text,p_bytes int,p_sha text) returns void language plpgsql security invoker set search_path=pg_catalog,public as $$
-declare k public.cz_b1_kyc%rowtype;
+create function public.cz_b1_document_attach(p_actor uuid,p_session uuid,p_dossier uuid,p_kind text,p_key text,p_request uuid,p_mime text,p_bytes int,p_sha text,p_replaces uuid default null) returns void language plpgsql security invoker set search_path=pg_catalog,public as $$
+declare k public.cz_b1_kyc%rowtype; previous public.cz_b1_kyc_documents%rowtype; new_id uuid;
 begin
  if not public.cz_b1_session_valid(p_actor,p_session) then raise exception 'unauthorized'; end if;
  select * into k from public.cz_b1_kyc where id=p_dossier for update;
  if not found or k.member_id<>p_actor or k.state not in ('draft','complement') or p_key not like p_actor::text||'/'||p_dossier::text||'/%' then raise exception 'forbidden'; end if;
  if p_mime is null or p_bytes is null or p_sha is null then raise exception 'invalid metadata';end if;
- insert into public.cz_b1_kyc_documents(dossier_id,kind,object_key,mime,bytes,sha256) values(p_dossier,p_kind,p_key,p_mime,p_bytes,p_sha);
- insert into public.cz_b1_audit(actor,action,target,correlation) values(p_actor,'kyc_document_attach',p_dossier,p_request);
+ if p_replaces is not null then
+  select * into previous from public.cz_b1_kyc_documents where id=p_replaces and dossier_id=k.id and kind=p_kind and retired_at is null for update;
+  if not found then raise exception 'conflict';end if;
+  update public.cz_b1_kyc_documents set retired_at=now() where id=previous.id;
+ elsif exists(select 1 from public.cz_b1_kyc_documents where dossier_id=k.id and kind=p_kind and retired_at is null) then raise exception 'conflict';end if;
+ insert into public.cz_b1_kyc_documents(dossier_id,kind,object_key,mime,bytes,sha256,replaces_id,upload_request) values(p_dossier,p_kind,p_key,p_mime,p_bytes,p_sha,p_replaces,p_request) returning id into new_id;
+ insert into public.cz_b1_audit(actor,action,target,correlation) values(p_actor,case when p_replaces is null then 'kyc_document_attach' else 'kyc_document_replace' end,new_id,p_request);
 end $$;
-revoke all on function public.cz_b1_document_attach(uuid,uuid,uuid,text,text,uuid,text,int,text) from public,anon,authenticated;
-grant execute on function public.cz_b1_document_attach(uuid,uuid,uuid,text,text,uuid,text,int,text) to service_role;
+revoke all on function public.cz_b1_document_attach(uuid,uuid,uuid,text,text,uuid,text,int,text,uuid) from public,anon,authenticated;
+grant execute on function public.cz_b1_document_attach(uuid,uuid,uuid,text,text,uuid,text,int,text,uuid) to service_role;
 create function public.cz_b1_document_read(p_actor uuid,p_session uuid,p_aal text,p_document uuid,p_reason text,p_request uuid) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $kyc_read$
 declare k public.cz_b1_kyc%rowtype; d public.cz_b1_kyc_documents%rowtype; is_agent boolean;
 begin
  if p_request is null or public.cz_b1_session_valid(p_actor,p_session) is not true then raise exception 'unauthorized';end if;
  select * into d from public.cz_b1_kyc_documents where id=p_document;
- if not found or d.sha256 is null or d.mime is null or d.bytes is null then raise exception 'forbidden';end if;
+ if not found or d.retired_at is not null or d.sha256 is null or d.mime is null or d.bytes is null then raise exception 'forbidden';end if;
  select * into k from public.cz_b1_kyc where id=d.dossier_id;
  if not found then raise exception 'forbidden';end if;
  is_agent=p_aal='aal2' and exists(select 1 from public.cz_b1_agents where id=p_actor and role='kyc' and active);
