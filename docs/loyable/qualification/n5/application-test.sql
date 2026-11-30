@@ -75,7 +75,11 @@ begin
   perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_maintenance_triage',p||jsonb_build_object('event_id',gen_random_uuid(),'priority','urgent')),'qualified','retriage');
   perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_maintenance_assign',p||jsonb_build_object('event_id',gen_random_uuid(),'assignee_id',staff)),'assigned','assign');
   if jsonb_array_length(public.ly_n5_application(staff,o1,staff_d,'n5_maintenance_inbox','{}')->'rows')<>1 then raise exception 'assigned inbox';end if;
-  perform pg_temp.expect_state(public.ly_n5_application(staff,o1,staff_d,'n5_maintenance_start',p||jsonb_build_object('event_id',gen_random_uuid())),'in_progress','start');
+  q:=p||jsonb_build_object('event_id',gen_random_uuid());
+  perform pg_temp.expect_state(public.ly_n5_application(staff,o1,staff_d,'n5_maintenance_start',q),'in_progress','start');
+  delete from public.ly_auth_scopes where account_id=staff and site_id=s1;
+  if public.ly_n5_application(staff,o1,staff_d,'n5_maintenance_start',q) is not null then raise exception 'revoked staff exact replay';end if;
+  insert into public.ly_auth_scopes(account_id,org_id,site_id) values(staff,o1,s1);
   perform pg_temp.expect_state(public.ly_n5_application(staff,o1,staff_d,'n5_maintenance_complete',p||jsonb_build_object('event_id',gen_random_uuid())),'work_completed','complete');
   if public.ly_n5_application(staff,o1,staff_d,'n5_maintenance_close',p||jsonb_build_object('event_id',gen_random_uuid())) is not null then raise exception 'concierge closure';end if;
   perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_maintenance_rework',p||jsonb_build_object('event_id',gen_random_uuid())),'rework_requested','rework');
@@ -115,6 +119,7 @@ begin
   if public.ly_n5_application(owner2,o2,own2_d,'n5_message_send',p||jsonb_build_object('event_id',gen_random_uuid())) is not null then raise exception 'foreign conversation write';end if;
   perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_message_read',p||jsonb_build_object('event_id',gen_random_uuid())),'read_locally','read locally');
   update public.ly_n5_conversation set active=false where id=conversation;
+  if public.ly_n5_application(owner,o1,own_d,'n5_message_send',p) is not null then raise exception 'revoked exact replay';end if;
   if public.ly_n5_application(owner,o1,own_d,'n5_message_send',p||jsonb_build_object('event_id',gen_random_uuid())) is not null then raise exception 'revoked send';end if;
   if jsonb_array_length(public.ly_n5_application(owner,o1,own_d,'n5_conversation_list','{}')->'rows')<>0 then raise exception 'revoked read';end if;
  elsif cap='30' then

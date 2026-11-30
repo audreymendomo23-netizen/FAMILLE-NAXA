@@ -246,7 +246,19 @@ assert.equal((await n5Pub("n5_assisted_listing_create",n5Assisted)).status,200);
 assert.equal((await n5Pub("n5_assisted_listing_list")).status,200);assert.notEqual((await n5Own("n5_assisted_listing_list")).status,200);
 for(const operation of n5Read.filter(x=>x!=="n5_marketplace_search"))assert.notEqual((await n5Req(operation)).status,200,operation+" tenant isolation");
 console.log("LOYABLE_N5_APPLICATION_HTTP_PASS: public listings, real authenticated owner/publisher reads and writes, tenant/device boundaries");
-await (await import("./b5-interaction-matrix.mjs")).qualifyB5Interactions({req,accounts:{owner:{token:n5OS.access_token,device:n5OwnerDev},tenant:{token:n5S.access_token,device:n5Dev},publisher:{token:n5PS.access_token,device:n5PublisherDev},manager:{token:arcManager.session.access_token,device:arcManager.installation},associate:{token:arcAssociate.session.access_token,device:arcAssociate.installation}},lease:n5Lease,listing:n5List,site:n5Site});
+
+const n5Staff=crypto.randomUUID(),n5StaffDev=crypto.randomUUID(),n5StaffEmail="ly-"+n5Staff+"@example.invalid",n5StaffAuth=await call("/auth/v1/admin/users",{email:n5StaffEmail,password:n5Pw,email_confirm:true});
+await call("/rest/v1/ly_auth_accounts",{id:n5Staff,auth_user_id:n5StaffAuth.id,login_id:"LY-N5STAFF",auth_alias:n5StaffEmail,org_id:n5Land,display_name:"N5 concierge",role_code:"concierge",password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]});
+await call("/rest/v1/ly_auth_scopes",{account_id:n5Staff,org_id:n5Land,site_id:n5Site});
+const n5StaffLogin=await req("login",{identifier:"LY-N5STAFF",password:n5Pw},"",n5StaffDev);assert.equal(n5StaffLogin.status,200);const n5CS=await n5StaffLogin.json();
+const n5Support=crypto.randomUUID(),n5SupportDev=crypto.randomUUID(),n5SupportOrg=crypto.randomUUID(),n5SupportEmail="ly-"+n5Support+"@example.invalid",n5SupportAuth=await call("/auth/v1/admin/users",{email:n5SupportEmail,password:n5Pw,email_confirm:true});
+await call("/rest/v1/ly_auth_orgs",{id:n5SupportOrg,name:"N5 support fixture"});
+await call("/rest/v1/ly_auth_accounts",{id:n5Support,auth_user_id:n5SupportAuth.id,login_id:"LY-N5SUPPORT",auth_alias:n5SupportEmail,org_id:n5SupportOrg,display_name:"N5 support",role_code:"support",password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]});
+await call("/rest/v1/ly_auth_operators",{account_id:n5Support});
+const n5SupportLogin=await req("login",{identifier:"LY-N5SUPPORT",password:n5Pw},"",n5SupportDev);assert.equal(n5SupportLogin.status,200);const n5SS=await n5SupportLogin.json();
+const n5SupportVerified=await (await import("./b5-positive-interactions.mjs")).qualifyB5Positive({req,call,key,owner:{token:n5OS.access_token,device:n5OwnerDev},tenant:{token:n5S.access_token,device:n5Dev},staff:{token:n5CS.access_token,device:n5StaffDev,id:n5Staff},publisher:{token:n5PS.access_token,device:n5PublisherDev},support:{token:n5SS.access_token,device:n5SupportDev},org:n5Land,site:n5Site,lease:n5Lease,listing:n5List,assisted:n5Assisted.event_id,requestId:n5Event.event_id,totp});
+
+await (await import("./b5-interaction-matrix.mjs")).qualifyB5Interactions({req,accounts:{owner:{token:n5OS.access_token,device:n5OwnerDev},tenant:{token:n5S.access_token,device:n5Dev},publisher:{token:n5PS.access_token,device:n5PublisherDev},manager:{token:arcManager.session.access_token,device:arcManager.installation},associate:{token:arcAssociate.session.access_token,device:arcAssociate.installation},concierge:{token:n5CS.access_token,device:n5StaffDev},support:n5SupportVerified},lease:n5Lease,listing:n5List,site:n5Site});
 
 
  const {launchRealBrowserJourney}=await import("./real-browser.mjs");
