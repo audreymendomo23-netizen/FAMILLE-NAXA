@@ -32,8 +32,18 @@ export function interpret(message,previous={}){
  const beds=q.match(/\b(\d{1,2}|une?|deux|trois|quatre|one|two|three|four)\s+(?:chambres?|bedrooms?)\b/);
  if(beds){const words={un:1,une:1,deux:2,trois:3,quatre:4,one:1,two:2,three:3,four:4};next.bedrooms=words[beds[1]]??Number(beds[1]);changed=true}
  for(const [k,re] of Object.entries(types))if(re.test(q)&&!(k==="chambre"&&beds)){next.property_type=k;changed=true;break}
- const budget=q.match(/(?:budget(?: de)?|moins de|maximum|max(?:imum)?|under|up to|jusqu'a|loyer(?: de)?|caution(?: de)?|deposit)\s*[:=]?\s*(\d[\d .,]*)(?:\s*(k|mille|thousand))?/);
- if(budget){const raw=budget[1].trim();if(!/^\d+$/.test(raw)&&!/^\d{1,3}(?:[ .,]\d{3})+$/.test(raw))return {criteria:p,intent:"clarify"};const v=Number(raw.replace(/[ .,]/g,""))*(budget[2]?1000:1);if(v>0&&v<=1000000000){if(/\b(caution|deposit)\b/.test(q)&&!/\b(loyer|rent)\b/.test(q))next.max_caution=v;else next.max_rent=v;changed=true}}
+ const budgetPattern=/(budget(?: de)?|moins de|maximum|max(?:imum)?|under|up to|jusqu'a|loyer(?: de)?|rent|caution(?: de)?|deposit|minimum|min|au moins|at least)\s*[:=]?\s*(\d[\d .,]*)(?:\s*(k|mille|thousand))?/g;
+ const matches=[...q.matchAll(budgetPattern)];
+ for(const budget of matches){
+  const raw=budget[2].trim().replace(/[.,]$/,"");if(!/^\d+$/.test(raw)&&!/^\d{1,3}(?:[ .,]\d{3})+$/.test(raw))return {criteria:p,intent:"clarify"};
+  const v=Number(raw.replace(/[ .,]/g,""))*(budget[3]?1000:1);
+  if(!Number.isSafeInteger(v)||v<1||v>1000000000)return {criteria:p,intent:"clarify"};
+  const label=budget[1],before=q.slice(Math.max(0,budget.index-24),budget.index);
+  const deposit=/^(caution|deposit)/.test(label)||/(?:caution|deposit)\s*$/.test(before);
+  const key=deposit?"max_caution":/^(minimum|min|au moins|at least)$/.test(label)?"min_rent":"max_rent";
+  next[key]=v;changed=true;
+ }
+ if(next.min_rent&&next.max_rent&&next.min_rent>next.max_rent)return {criteria:p,intent:"clarify"};
  const fs=Object.entries(features).filter(([,re])=>re.test(q)).map(([k])=>k);if(fs.length){next.features=[...new Set([...(next.features??[]),...fs])];changed=true}
  // Never silently remove an explicit criterion. Unrecognized requests prompt clarification.
  return {criteria:cleanCriteria(next),intent:changed?"search":"clarify"};
