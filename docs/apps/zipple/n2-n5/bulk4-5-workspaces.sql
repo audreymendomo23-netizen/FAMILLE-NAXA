@@ -88,63 +88,13 @@ declare m public.zp_members;manage boolean;old public.zp_workspace_requests;w pu
  if old.request_id is not null then if (old.site_id,old.action,old.payload) is distinct from (p_site,p_action,p_payload) then raise exception 'IDEMPOTENCY_CONFLICT';end if;return old.outcome;end if;
  if p_action in ('professional_referral_issue','professional_referral_attach') then
  if m.role_code<>'promoteur' then raise exception 'DENIED';end if;
- -- Serialize links globally to reject concurrent cycles; organization lock coordinates first paid confirmation.
  perform pg_advisory_xact_lock(932571,1);
  perform 1 from public.zp_organizations where id=m.org_id and active for update;if not found then raise exception 'DENIED';end if;
  if p_action='professional_referral_issue' then
  if p_payload<>'{}'::jsonb then raise exception 'INVALID_INPUT';end if;
  insert into public.zp_professional_referral_codes(org_id,code,issued_by) values(m.org_id,'ZPR-'||upper(replace(gen_random_uuid()::text,'-','')),m.id) on conflict(org_id) do nothing;rid:=m.org_id;
  else
- key_text:=p_payload->>'code';if key_text is null or key_text!~'^ZPR-[A-F0-9]{32}trim(coalesce(p_payload->>'display_name',''));detail:=trim(coalesce(p_payload->>'phone',''));k:=p_payload->>'language';
- if length(title) not between 1 and 120 or (detail<>'' and detail!~'^[0-9]{9,15}$') or k is null or k not in ('fr','en') then raise exception 'INVALID_INPUT';end if;
- insert into public.zp_profile_details(org_id,member_id,display_name,phone,language) values(m.org_id,m.id,title,detail,k) on conflict(member_id) do update set display_name=excluded.display_name,phone=excluded.phone,language=excluded.language,updated_at=now();rid:=m.id;
- elsif p_action='team_save' then
- if not manage then raise exception 'DENIED';end if;
- target:=(p_payload->>'member_id')::uuid;title:=trim(coalesce(p_payload->>'job_title',''));detail:=trim(coalesce(p_payload->>'skills',''));
- if not exists(select 1 from public.zp_site_scopes s join public.zp_members u on u.id=s.member_id and u.org_id=s.org_id where s.site_id=p_site and s.org_id=m.org_id and s.member_id=target and u.active and not u.reset_pending) then raise exception 'DENIED';end if;
- if length(title) not between 1 and 120 or length(detail)>500 then raise exception 'INVALID_INPUT';end if;
- insert into public.zp_team_details(org_id,site_id,member_id,job_title,skills) values(m.org_id,p_site,target,title,detail) on conflict(site_id,member_id) do update set job_title=excluded.job_title,skills=excluded.skills,updated_at=now();rid:=target;
- elsif p_action='work_create' then
- k:=p_payload->>'kind';title:=trim(coalesce(p_payload->>'title',''));detail:=trim(coalesce(p_payload->>'detail',''));category:=trim(coalesce(p_payload->>'category',''));priority:=p_payload->>'priority';
- if k is null or k not in ('ticket','shift','objective','training','incident') or length(title) not between 1 and 160 or length(detail) not between 1 and 1000 or length(category) not between 1 and 80 or priority is null or priority not in ('normal','urgent') then raise exception 'INVALID_INPUT';end if;
- if k<>'ticket' and not manage then raise exception 'DENIED';end if;
- target:=nullif(p_payload->>'assignee_id','')::uuid;st:=nullif(p_payload->>'starts_at','')::timestamptz;due:=nullif(p_payload->>'due_at','')::timestamptz;
- if target is not null and (not manage or not exists(select 1 from public.zp_site_scopes s join public.zp_members u on u.id=s.member_id and u.org_id=s.org_id where s.site_id=p_site and s.org_id=m.org_id and s.member_id=target and u.active and not u.reset_pending)) then raise exception 'DENIED';end if;
- if k<>'ticket' and target is null then raise exception 'INVALID_INPUT';end if;
- if k='shift' then
- perform 1 from public.zp_members where id=target and org_id=m.org_id for update;
- if st is null or due is null or due-st<interval '1 minute' or due-st>interval '24 hours' then raise exception 'INVALID_INPUT';end if;
- if exists(select 1 from public.zp_work_items x where x.org_id=m.org_id and x.assignee_id=target and x.kind='shift' and x.state<>'cancelled' and x.starts_at<due and x.due_at>st) then raise exception 'SHIFT_OVERLAP';end if;
- elsif st is not null or (k<>'ticket' and due is null) then raise exception 'INVALID_INPUT';end if;
- insert into public.zp_work_items(org_id,site_id,author_id,assignee_id,kind,title,detail,category,priority,starts_at,due_at) values(m.org_id,p_site,m.id,target,k,title,detail,category,priority,st,due) returning id into rid;
- elsif p_action='work_claim' then
- if not manage then raise exception 'DENIED';end if;
- target:=(p_payload->>'work_id')::uuid;select * into w from public.zp_work_items wi where wi.id=target and wi.org_id=m.org_id and wi.site_id=p_site and wi.kind='ticket' for update;
- if w.id is null then raise exception 'DENIED';end if;
- if w.state not in ('open','in_progress') or w.assignee_id is not null then raise exception 'INVALID_TRANSITION';end if;
- update public.zp_work_items set assignee_id=m.id,state='in_progress',updated_at=clock_timestamp() where id=w.id;rid:=w.id;
- elsif p_action in ('work_reply','work_state') then
- target:=(p_payload->>'work_id')::uuid;select * into w from public.zp_work_items where id=target and org_id=m.org_id and site_id=p_site for update;
- if w.id is null or (not manage and m.id<>w.author_id and m.id is distinct from w.assignee_id) then raise exception 'DENIED';end if;
- if p_action='work_reply' then
- detail:=trim(coalesce(p_payload->>'body',''));if length(detail) not between 1 and 1000 or w.state in ('done','cancelled') then raise exception 'INVALID_TRANSITION';end if;
- insert into public.zp_work_messages(work_id,org_id,site_id,member_id,body) values(w.id,m.org_id,p_site,m.id,detail) returning id into rid;
- else
- if not manage then raise exception 'DENIED';end if;
- next_state:=p_payload->>'state';
- if (p_payload->>'expected_state') is distinct from w.state or next_state is null or not ((w.state='open' and next_state in ('in_progress','cancelled')) or (w.state='in_progress' and next_state in ('done','cancelled'))) then raise exception 'INVALID_TRANSITION';end if;
- update public.zp_work_items set state=next_state,updated_at=clock_timestamp() where id=w.id;rid:=w.id;
- end if;
- elsif p_action='inbox_read' then
- key_text:=p_payload->>'event_key';if not exists(select 1 from jsonb_array_elements(public.zp_workspace_inbox(p_access,p_site)) q where q->>'event_key'=key_text) then raise exception 'DENIED';end if;
- insert into public.zp_inbox_reads(org_id,site_id,member_id,event_key) values(m.org_id,p_site,m.id,key_text) on conflict do nothing;
- else raise exception 'INVALID_INPUT';end if;
- outcome:=jsonb_build_object('id',rid,'confirmed',true);
- insert into public.zp_workspace_requests(member_id,org_id,site_id,request_id,action,payload,outcome) values(m.id,m.org_id,p_site,p_request,p_action,p_payload,outcome);return outcome;
-end $f$;
-do $g$ declare f record;begin for f in select p.oid::regprocedure sig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('zp_workspace_inbox','zp_workspace_snapshot','zp_workspace_write') loop execute format('revoke all on function %s from public,anon,authenticated',f.sig);execute format('grant execute on function %s to service_role',f.sig);end loop;end $g$;
-commit;
- or p_payload<>jsonb_build_object('code',key_text) then raise exception 'INVALID_INPUT';end if;
+ key_text:=p_payload->>'code';if key_text is null or key_text!~'^ZPR-[A-F0-9]{32}$' or p_payload<>jsonb_build_object('code',key_text) then raise exception 'INVALID_INPUT';end if;
  select c.org_id into target from public.zp_professional_referral_codes c join public.zp_organizations o on o.id=c.org_id and o.active where c.code=key_text;
  if target is null or target=m.org_id then raise exception 'DENIED';end if;
  if exists(select 1 from public.zp_referral_links where referred_org=m.org_id and referrer_org=target) then rid:=m.org_id;

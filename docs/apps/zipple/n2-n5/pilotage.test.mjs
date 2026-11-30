@@ -43,3 +43,14 @@ test("recovery satisfaction trend requires ten reviews per comparable period",()
  assert.equal(feedbackComparison(a,b).delta,0.75);assert.equal(feedbackComparison(a,{...b,feedback_count:9}).delta,null);
  assert.equal(feedbackComparison({...a,feedback_average:6},b),null);assert.equal(feedbackComparison(a,{...b,feedback_count:0,feedback_average:null}).sufficient,false);
 });
+
+import {sealFinanceArchive,openFinanceArchive,financeRestorePlan} from "../../../../apps/web/zipple/src/business/finance-backup.mjs";
+import {webcrypto as archiveCrypto} from "node:crypto";
+test("LOYABLE adapted encrypted ZIPPLE archive, wrong password, scope and repair-only plan",async()=>{
+ if(!globalThis.crypto)Object.defineProperty(globalThis,"crypto",{value:archiveCrypto});
+ const org="10000000-0000-4000-8000-000000000001",site="10000000-0000-4000-8000-000000000002",id="10000000-0000-4000-8000-000000000003",source="10000000-0000-4000-8000-000000000004";
+ const bytes=new TextEncoder().encode("%PDF-1.4");const sha=Buffer.from(await crypto.subtle.digest("SHA-256",bytes)).toString("hex");const doc={id,source_id:source,source_kind:"sale",label:"Test",mime:"application/pdf",sha256_hex:sha,size_bytes:bytes.length,integrity:true,base64:Buffer.from(bytes).toString("base64")};
+ const a={format:1,coverage:"finance_documents_only",organization:org,site,created_at:"2026-11-30T00:00:00Z",blocked_excluded:0,documents:[doc]};
+ const raw=await sealFinanceArchive(a,"test-password-123");assert.ok(!raw.includes(doc.base64));assert.deepEqual(await openFinanceArchive(raw,"test-password-123"),a);await assert.rejects(openFinanceArchive(raw,"incorrect-password"));
+ assert.equal(financeRestorePlan(a,{...a,documents:[{...doc,integrity:false}]}).repair.length,1);assert.equal(financeRestorePlan(a,{...a,documents:[doc]}).existing.length,1);assert.equal(financeRestorePlan(a,{...a,documents:[]}).unavailable.length,1);assert.throws(()=>financeRestorePlan(a,{...a,site:org}));await assert.rejects(sealFinanceArchive({...a,documents:[{...doc,sha256_hex:"0".repeat(64)}]},"test-password-123"));
+});
