@@ -13,7 +13,7 @@ class DrawNativeLiveTest {
  private val cycle="90000000-0000-4000-8000-000000000012"
  private fun waitTag(tag:String){compose.waitUntil(45000){compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()}}
  private fun click(tag:String){waitTag(tag);compose.onNodeWithTag(tag).performScrollTo().performClick()}
- private fun input(tag:String,value:String){waitTag(tag);compose.onNodeWithTag(tag).performScrollTo().performTextClearance().performTextInput(value)}
+ private fun input(tag:String,value:String){waitTag(tag);val node=compose.onNodeWithTag(tag);node.performScrollTo();node.performTextClearance();node.performTextInput(value)}
  private fun state(text:String){compose.waitUntil(45000){compose.onAllNodes(hasTestTag("draw-state") and hasText(text,substring=false)).fetchSemanticsNodes().isNotEmpty()}}
  private fun signIn(n:String){
   compose.waitUntil(45000){compose.onAllNodesWithText("Connexion",substring=false).fetchSemanticsNodes().isNotEmpty()}
