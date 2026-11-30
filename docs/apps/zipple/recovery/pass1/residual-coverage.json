@@ -867,7 +867,7 @@
         "widemeet"
       ],
       "state": "partial_active_correction_pending_ci",
-      "correction": "known navigation target guard with existing authorization"
+      "correction": "known navigation target guard with existing authorization; LOYABLE committed ticket event persistence with current scope checks, history and independent read states on Web/Android"
     },
     {
       "id": "B4-035",
@@ -1640,7 +1640,7 @@
         "services"
       ],
       "state": "partial_active_correction_pending_ci",
-      "correction": "LOYABLE finance document encrypted export and repair of corrupt existing bytes matching live metadata; owner-only, blocked omitted, explicit site scope, full business/Drive restore outstanding"
+      "correction": "LOYABLE finance document encrypted export and repair of corrupt existing bytes matching live metadata; owner-only, blocked omitted, explicit site scope, full business/Drive restore outstanding; Android cross-platform AES-GCM archive/SAF UI and disposable real SQL repair test"
     },
     {
       "id": "B6-025",
@@ -1768,5 +1768,5 @@
     "KIOSKO/HOTEL/CAMPUS237 implementation not established",
     "23 external criteria remain conditional"
   ],
-  "note": "group mapping is candidate inventory, not proof of implementation | 30 Nov: 10 additional partial candidates, no closure; CI same SHA required. | Contract recheck: 26/104 partial candidates; 78 remaining; no closure. | Recovery: reporting, CRM and consolidation adaptations; 32/104 partial, 72 remaining, no closure. | Cross-check of consolidation sums and satisfaction comparison: 33/104 partial, 71 remaining. | LOYABLE dedicated pass: professional referral missing entry integrated; 34/104 partial; 70 remaining, no closure. | LOYABLE: finance document backup recovery partial, 35/104. Repaired referral SQL replacement corruption."
+  "note": "group mapping is candidate inventory, not proof of implementation | 30 Nov: 10 additional partial candidates, no closure; CI same SHA required. | Contract recheck: 26/104 partial candidates; 78 remaining; no closure. | Recovery: reporting, CRM and consolidation adaptations; 32/104 partial, 72 remaining, no closure. | Cross-check of consolidation sums and satisfaction comparison: 33/104 partial, 71 remaining. | LOYABLE dedicated pass: professional referral missing entry integrated; 34/104 partial; 70 remaining, no closure. | LOYABLE: finance document backup recovery partial, 35/104. Repaired referral SQL replacement corruption. | LOYABLE: native document archive, persistent ticket events and real backup regression scenarios."
 }

@@ -19,6 +19,25 @@ create table public.zp_work_items(
  check(kind<>'shift' or (starts_at is not null and due_at>starts_at)),check(kind='ticket' or assignee_id is not null),
  unique(id,org_id,site_id),foreign key(site_id,org_id) references public.zp_sites(id,org_id),
  foreign key(author_id,org_id) references public.zp_members(id,org_id),foreign key(assignee_id,org_id) references public.zp_members(id,org_id));
+-- LOYABLE committed-event notification history: never trust recipient identities from clients.
+create table public.zp_ticket_events(
+ event_key text primary key,work_id uuid not null,org_id uuid not null,site_id uuid not null,
+ state text not null check(state in ('open','in_progress','done','cancelled')),created_at timestamptz not null,
+ foreign key(work_id,org_id,site_id) references public.zp_work_items(id,org_id,site_id));
+alter table public.zp_ticket_events enable row level security;
+revoke all on public.zp_ticket_events from public,anon,authenticated;
+grant select,insert on public.zp_ticket_events to service_role;
+create function public.zp_record_ticket_event() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $ticket$
+begin
+ if new.kind<>'ticket' then return new;end if;
+ if tg_op='UPDATE' then if (old.state,old.assignee_id) is not distinct from (new.state,new.assignee_id) then return new;end if;end if;
+ insert into public.zp_ticket_events(event_key,work_id,org_id,site_id,state,created_at)
+ values('work:'||new.id||':'||new.state||':'||extract(epoch from new.updated_at)::text,new.id,new.org_id,new.site_id,new.state,new.updated_at) on conflict do nothing;
+ return new;
+end $ticket$;
+revoke all on function public.zp_record_ticket_event() from public,anon,authenticated;
+grant execute on function public.zp_record_ticket_event() to service_role;
+create trigger zp_ticket_event_capture after insert or update of state,assignee_id on public.zp_work_items for each row execute function public.zp_record_ticket_event();
 create table public.zp_work_messages(
  id uuid primary key default gen_random_uuid(),work_id uuid not null,org_id uuid not null,site_id uuid not null,member_id uuid not null,
  body text not null check(length(body) between 1 and 1000),created_at timestamptz not null default now(),
@@ -45,7 +64,8 @@ declare m public.zp_members;manage boolean;begin
  return coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc,x.event_key) from (
  select q.*,exists(select 1 from public.zp_inbox_reads r where r.member_id=m.id and r.site_id=p_site and r.event_key=q.event_key) as is_read from (
  select 'work:'||w.id||':'||w.state||':'||extract(epoch from w.updated_at)::text event_key,w.kind code,w.title label,w.updated_at created_at
- from public.zp_work_items w where w.org_id=m.org_id and w.site_id=p_site and (manage or w.author_id=m.id or w.assignee_id=m.id)
+ from public.zp_work_items w where w.org_id=m.org_id and w.site_id=p_site and (manage or w.author_id=m.id or w.assignee_id=m.id) and w.kind<>'ticket'
+ union all select e.event_key,'ticket_'||e.state,w.title,e.created_at from public.zp_ticket_events e join public.zp_work_items w on (w.id,w.org_id,w.site_id)=(e.work_id,e.org_id,e.site_id) where e.org_id=m.org_id and e.site_id=p_site and (manage or w.author_id=m.id or w.assignee_id=m.id)
  union all select 'message:'||v.id,'message',w.title,v.created_at from public.zp_work_messages v join public.zp_work_items w on w.id=v.work_id where v.org_id=m.org_id and v.site_id=p_site and v.member_id<>m.id and (manage or w.author_id=m.id or w.assignee_id=m.id)
  union all select 'expense:'||e.id,'expense',e.label,e.created_at from public.zp_expense_requests e where manage and e.org_id=m.org_id and e.site_id=p_site and not exists(select 1 from public.zp_expense_decisions d where d.expense_request_id=e.id)
  union all select 'order:'||o.id||':late','late_order',left(o.id::text,8),o.promised_at from public.zp_orders o where manage and o.org_id=m.org_id and o.site_id=p_site and o.status not in ('served','cancelled') and o.promised_at<now()
