@@ -7,6 +7,7 @@ import android.graphics.pdf.PdfDocument
 import org.json.JSONObject
 import java.io.OutputStream
 internal fun cotizReceiptLines(r:JSONObject):List<String> = buildList{
+ if(r.has("rows")){add("COTIZ — Registre documentaire des reçus / Documentary receipt register");add(r.optString("from_date")+" / "+r.optString("through_date")+" · XAF");add("COTIZ ne détient aucun fonds / COTIZ holds no funds");val rows=r.optJSONArray("rows");for(i in 0 until (rows?.length()?:0)){val x=rows?.optJSONObject(i)?:continue;add(x.optString("id")+" · "+x.optString("state")+" · "+x.optString("amount_xaf")+" XAF");add(x.optString("created_at")+" · "+x.optString("method")+" · "+x.optString("reference_mask"));val cs=x.optJSONArray("corrections");for(j in 0 until (cs?.length()?:0)){val y=cs?.optJSONObject(j)?:continue;add(y.optString("kind")+" : "+y.optString("amount_xaf")+" XAF")}};return@buildList}
  add(if(r.has("report"))"COTIZ — Rapport de clôture documentaire / Documentary closure report" else "COTIZ — Reçu documentaire / Documentary receipt")
  add("État / State : "+r.optString("state"))
  add("COTIZ ne détient aucun fonds / COTIZ holds no funds")
