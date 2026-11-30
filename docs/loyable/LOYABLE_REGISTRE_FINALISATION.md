@@ -71,3 +71,5 @@ Interconnexion : SQL de bout en bout et retour HMAC prouvés sur 87f487b0. Nouve
 
 ## Priorité révisée 30/11
 Marketplace CAP-24/25/26 engagé maintenant sur demande explicite, avant Drive et IA. Corriger régression N5 issue de 1f1b42a0 et préserver interconnexion qualifiée 15cd2366. Première tranche : pagination serveur, accès direct, visibilité et test >100 annonces. Recettes en cours.
+
+CAP-24 UI Web/Android : pagination, accès direct, accès aux pièces pour propriétaire/éditeur raccordés. Galerie publique dédiée, édition, qualification et autres exigences CAP-25/26 restent ouvertes.
