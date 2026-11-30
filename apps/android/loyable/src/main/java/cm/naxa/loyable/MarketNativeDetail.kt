@@ -1,0 +1,71 @@
+package cm.naxa.loyable
+
+import android.content.Intent
+import android.net.Uri
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.util.Base64
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.util.UUID
+
+@Composable internal fun MarketNativeDetail(api:LoyableAuth,d:JSONObject,locale:String,onClose:()->Unit){
+ val context=LocalContext.current
+ val scope=rememberCoroutineScope()
+ fun t(fr:String,en:String,ar:String)=when(locale){"en"->en;"ar"->ar;else->fr}
+ var photos by remember{mutableStateOf<List<Bitmap>>(emptyList())}
+ var message by remember{mutableStateOf("")}
+ var opened by remember{mutableStateOf(false)}
+ var busy by remember{mutableStateOf(false)}
+ var consent by remember{mutableStateOf(false)}
+ var hours by remember{mutableStateOf(48)}
+ var fields by remember{mutableStateOf(mapOf("rent" to d.optString("rent"),"advance_months" to d.optString("advance_months","1")))}
+ var pending by remember{mutableStateOf<Pair<String,String>?>(null)}
+ val id=d.getString("id")
+ fun valOf(k:String)=if(d.isNull(k))"" else d.optString(k)
+ fun launchIntent(intent:Intent){try{context.startActivity(intent)}catch(_:Exception){message=t("Application indisponible.","Application unavailable.","التطبيق غير متاح")}}
+ fun wa(number:String,body:String)=Uri.parse("https://wa.me/"+number.filter{it in '0'..'9'}+"?text="+Uri.encode(body))
+ LaunchedEffect(id){
+  photos=withContext(Dispatchers.IO){try{val rows=api.marketPublicPhoto(id).getJSONArray("rows");(0 until minOf(rows.length(),6)).mapNotNull{i->try{val p=api.marketPublicPhoto(id,rows.getJSONObject(i).getString("id"));if(p.optString("mime") !in setOf("image/jpeg","image/png"))null else{val bytes=Base64.decode(p.getString("content"),Base64.DEFAULT);val opts=BitmapFactory.Options().apply{inSampleSize=2};BitmapFactory.decodeByteArray(bytes,0,bytes.size,opts)}}catch(e:CancellationException){throw e}catch(_:Exception){null}}}catch(e:CancellationException){throw e}catch(_:Exception){emptyList()}}
+ }
+ Column(Modifier.fillMaxWidth().padding(8.dp)){
+  TextButton(onClick=onClose){Text(t("Retour aux annonces","Back to listings","العودة إلى الإعلانات"))}
+  Text(d.optString("title"),style=MaterialTheme.typography.titleLarge)
+  photos.forEach{Image(it.asImageBitmap(),contentDescription=t("Photo du logement","Property photo","صورة المسكن"),modifier=Modifier.fillMaxWidth().heightIn(max=220.dp))}
+  Text(d.optString("rent")+" FCFA / "+t("mois","month","شهر"));Text(d.optString("city")+" · "+d.optString("neighborhood"))
+  if(valOf("caution").isNotEmpty())Text(t("Caution","Deposit","التأمين")+" : "+valOf("caution")+" FCFA")
+  if(valOf("advance_months").isNotEmpty())Text(t("Mois d’avance","Advance months","أشهر الدفع المسبق")+" : "+valOf("advance_months"))
+  Text(d.optString("description"))
+  val lat=valOf("latitude").toDoubleOrNull();val lon=valOf("longitude").toDoubleOrNull()
+  if(lat!=null&&lon!=null&&lat in -90.0..90.0&&lon in -180.0..180.0){
+   Text("$lat, $lon")
+   TextButton(onClick={try{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("geo:$lat,$lon?q=$lat,$lon")))}catch(_:Exception){launchIntent(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com/maps/search/?api=1&query="+Uri.encode("$lat,$lon"))))}}){Text(t("Ouvrir la carte","Open map","فتح الخريطة"))}
+  }
+  val phone=valOf("public_phone");if(phone.matches(Regex("\\+?[0-9]{7,15}")))TextButton(onClick={launchIntent(Intent(Intent.ACTION_DIAL,Uri.fromParts("tel",phone,null)))}){Text(t("Appeler","Call","اتصال"))}
+  val whatsapp=valOf("public_whatsapp");if(whatsapp.matches(Regex("\\+?[0-9]{7,15}")))TextButton(onClick={launchIntent(Intent(Intent.ACTION_VIEW,wa(whatsapp,t("Bonjour, j’ai découvert votre annonce sur LOYABLE. Est-elle toujours disponible ?","Hello, I found your listing on LOYABLE. Is it still available?","مرحبًا، وجدت إعلانك على LOYABLE. هل لا يزال متاحًا؟")+" "+d.optString("title"))))}){Text("WhatsApp")}
+  if(d.optBoolean("partner")&&valOf("caution").isNotEmpty()&&valOf("advance_months").isNotEmpty()){
+   TextButton(enabled=!busy,onClick={opened=!opened}){Text(t("Faire une proposition","Make an offer","تقديم عرض"))}
+   if(opened){
+    val labels=listOf(Triple("full_name","Nom et prénom","Full name"),Triple("age","Âge","Age"),Triple("profession","Profession","Occupation"),Triple("occupants","Nombre d’occupants","Occupants"),Triple("rent","Loyer proposé (FCFA)","Proposed rent (XAF)"),Triple("advance_months","Mois d’avance proposés","Proposed advance months"),Triple("whatsapp","WhatsApp (+237…)","WhatsApp (+237…)"))
+    val ar=listOf("الاسم الكامل","العمر","المهنة","عدد السكان","الإيجار المقترح","أشهر الدفع المسبق","واتساب")
+    labels.forEachIndexed{i,(k,fr,en)->OutlinedTextField(value=fields[k].orEmpty(),onValueChange={fields=fields+(k to it.take(120));consent=false},enabled=!busy,label={Text(t(fr,en,ar[i]))},modifier=Modifier.fillMaxWidth(),singleLine=true)}
+    Text(t("Délai de réponse","Response deadline","مهلة الرد"));Row{listOf(24,48,72).forEach{h->TextButton(enabled=!busy,onClick={hours=h}){Text("$h h"+if(hours==h)" ✓" else "")}}}
+    Row{Checkbox(checked=consent,onCheckedChange={consent=it},enabled=!busy);Text(t("J’autorise la transmission au bailleur concerné.","I consent to sharing with this landlord.","أوافق على إرسال المعلومات إلى المؤجر المعني"))}
+    val valid=labels.all{fields[it.first].orEmpty().isNotBlank()}&&(fields["age"]?.toIntOrNull()?:0)>=18&&listOf("occupants","rent","advance_months").all{(fields[it]?.toLongOrNull()?:0)>0}&&fields["whatsapp"].orEmpty().matches(Regex("\\+?[0-9]{7,15}"))
+    Button(enabled=!busy&&consent&&valid,onClick={busy=true;message="";scope.launch{try{val input=JSONObject().put("listing_id",id).put("listing_revision",d.getInt("revision")).put("consent",true).put("wait_hours",hours);fields.forEach{(k,v)->input.put(k,if(k in setOf("age","occupants","rent","advance_months"))v.toLong() else v.trim())};val k=input.toString();val token=pending?.takeIf{it.first==k}?.second?:UUID.randomUUID().toString();pending=k to token;val r=withContext(Dispatchers.IO){api.marketPublicProposal(input.put("event_id",token))};require(r.optBoolean("received"));pending=null;opened=false;consent=false;fields=emptyMap();message=t("Proposition transmise au bailleur.","Proposal delivered to the landlord.","تم إرسال العرض إلى المؤجر")}catch(e:CancellationException){throw e}catch(_:Exception){message=t("Proposition non confirmée.","Proposal not confirmed.","لم يتم تأكيد العرض")}finally{busy=false}}}){Text(t("Envoyer ma proposition","Send my offer","إرسال العرض"))}
+   }
+  }
+  if(message.isNotBlank())Text(message)
+ }
+}

@@ -17,7 +17,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
     res.statusCode=response.status;for(const [k,v] of response.headers)if(k!=="set-cookie")res.setHeader(k,v);
     const cookie=response.headers.getSetCookie();if(cookie.length)res.setHeader("Set-Cookie",cookie);res.end(Buffer.from(await response.arrayBuffer()));return;
    }
-   const path=resolve(root,"."+ (["/","/locataire","/parrainage"].includes(url.pathname)?"/index.html":url.pathname));if(!path.startsWith(root+sep))throw Error("path");
+   const path=resolve(root,"."+ (["/","/locataire","/parrainage","/marketplace"].includes(url.pathname)?"/index.html":url.pathname));if(!path.startsWith(root+sep))throw Error("path");
    res.setHeader("Content-Type",mime[extname(path)]??"application/octet-stream");res.end(await readFile(path));
   }catch{res.statusCode=404;res.end("Not found")}
  });
@@ -41,6 +41,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
    const pubCtx=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block"});try{
     const pg=await pubCtx.newPage();await pg.goto("https://127.0.0.1:4443/");
     const publicPage=pg.locator(".b5-page");await publicPage.getByLabel("Ville",{exact:true}).fill("Douala");await publicPage.getByRole("button",{name:"Rechercher / actualiser"}).click();await publicPage.getByText("N5 public fixture",{exact:false}).waitFor();
+    await pg.goto("https://127.0.0.1:4443/marketplace");const market=pg.locator(".market-root");await market.waitFor();assert.equal(await pg.getByLabel("Identifiant LOYABLE").count(),0);await market.getByLabel("Mot-clé").fill("N5 public fixture");await market.getByRole("button",{name:"Rechercher",exact:true}).click();const card=market.getByRole("button",{name:/N5 public fixture/});await card.waitFor();await card.click();await market.locator("#annonce").getByRole("heading",{name:"N5 public fixture",exact:true}).waitFor();const direct=pg.url();assert.ok(direct.includes("annonce="));await pg.reload();await market.locator("#annonce").getByRole("heading",{name:"N5 public fixture",exact:true}).waitFor();await market.getByRole("link",{name:"Partager sur WhatsApp"}).waitFor();assert.ok((await market.getByRole("link",{name:"Partager sur WhatsApp"}).getAttribute("href")).includes(encodeURIComponent(direct)));await market.getByRole("button",{name:"Retour aux annonces"}).click();await market.getByLabel("Mot-clé").fill("aucun-resultat-cap24-unique");await market.getByRole("button",{name:"Rechercher",exact:true}).click();await market.getByText("Aucun logement correspondant pour le moment.").waitFor();assert.equal(await market.locator(".market-card").count(),0);console.log("LOYABLE_CAP24_PUBLIC_ROUTE_CHROMIUM_PASS");
    }finally{await pubCtx.close()}
    for(const [login,labels] of [[n5Fixture.ownerLogin,["Marketplace immobilière","Mes annonces immobilières","Recherche de prestataires","Centre de maintenance","Missions prestataires","Messagerie de mission","Vidéosurveillance NAXA SECURITY"]],[n5Fixture.publisherLogin,["Marketplace immobilière","Publications assistées"]]]){
     const cx=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block",viewport:{width:390,height:844}});try{
