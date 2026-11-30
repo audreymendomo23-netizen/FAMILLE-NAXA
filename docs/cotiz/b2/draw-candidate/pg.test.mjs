@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {randomUUID,generateKeyPairSync} from 'node:crypto';
-import {Pool} from 'pg';
+import pg from 'pg';
+const {Pool} = pg;
 import {PgDraw,signRegistration} from './pg-store.mjs';
 import {makeManifest,commitment,roundTime,signApproval,signContest,signResolution,sha} from './protocol.mjs';
 import {historicalBeacon as beacon} from './historical-beacon.mjs';
