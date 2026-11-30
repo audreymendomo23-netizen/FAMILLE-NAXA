@@ -415,3 +415,7 @@ Rejeu 1dd7f407 : DRAW 3/3 SUCCESS, E55 franchit chiffrement/isolation/retour pro
 
 ### Corrections prioritaires §59 — 30 novembre 2026
 E55 Web corrigé et 75/75 (55/55 B2), 24/24 mappés PASS sur 9c00753 et 0b69b6f. DRAW SUCCESS ; Android connecté 0b69b6f échec compilation corrigé 34017d99. 8e47d49 validation des périodes et PDF natif à partir du registre serveur, 79ffeb04 libellés FR/EN et accessibilité radio, 2b4b952 assertions et déclenchement natif. B2-13.03/X.05 renforcés ; B2-10.08/12.05 Android à qualifier. Runs 46417127967/46417128131/46417128123 non terminaux au contrôle. TypeScript COTIZ vert, erreurs SDK et SQL commun hors périmètre restent ouvertes. Aucun nouveau vert strict ; 37/61 historiques, 24 J. Voir continuité §59, B3 fermé.
+
+
+### Scanner internalisé §60 — 30 novembre 2026
+17980dc moteur ClamAV et gateway B2 fermé en cas d'échec ; CI 46418174915 SUCCESS 4/4 (signature synthétique de test, TLS, verdict digest, refus/panne). f6397e3 E56 intégré au manifeste pour B2-11.05/15.04/24.04/X.07, qualification réelle locale Storage/Auth/SQL/ClamAV via adaptateur Node du gateway ; résultats en cours 46418698104, pas de preuve hébergée. Android connecté 46417127967 et DRAW 46417128123 SUCCESS ; Web 46417128131 E55 FAIL sur nouvelle assertion label, 16262978 correction aria-label en cours. 37 V historiques/24 J, aucune promotion stricte, voir §60 ; B3 fermé, aucun déploiement ni frais.
