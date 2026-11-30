@@ -867,6 +867,20 @@ Chaque vote précise :
 
 Le système n'invente pas le régime juridique du groupe. Il applique le règlement adopté et validé.
 
+## 13.1 Élections, votes et gouvernance — décision porteur du 30 novembre 2026
+
+Module central B3 (lot 26), capitalisant sur les mandats B1, les décisions B2 et les réunions WideMeet, sans ouvrir B3 avant la fermeture B2. Un événement peut élire le président, le vice-président, le secrétaire, le trésorier, le contrôleur et les autres postes du bureau, un seul poste ou tout le bureau. Il couvre également admissions, révocations, délégations, discipline, résolutions, modifications du règlement et autorisations collectives compatibles avec le CDC.
+
+- Configuration avant ouverture, conformément au règlement adopté : scrutin public/nominatif ou secret ; élection à **un tour ou à deux tours** au choix ; candidatures, postes, électeurs habilités, représentation, incompatibilités, dates, quorum, majorité, éventuelle pondération, conditions de second tour, nombre de qualifiés, traitement des égalités et des désistements, recours. Aucun seuil, nombre de qualifiés ou mode de départage implicite.
+- Un tour : proclamation uniquement si les conditions approuvées sont remplies. À défaut, constater l'absence de décision et appliquer la procédure approuvée, sans désigner arbitrairement un gagnant.
+- Deux tours : le premier tour peut conclure si le règlement le prévoit ; sinon ouverture du second tour avec les seuls candidats qualifiés selon les règles gelées. Conserver séparément listes, bulletins, participation, résultats et PV des deux tours. Aucun changement rétroactif des règles, aucune relance silencieuse.
+- Scrutin nominatif : choix individuel consultable par les seuls acteurs autorisés selon la règle publiée. Scrutin secret : dissociation effective entre identité/autorisation de voter et contenu du bulletin, y compris dans les journaux, exports et accès privilégiés ; preuve de participation sans révéler le choix ; architecture de confidentialité à qualifier, pas un simple masquage d'interface.
+- Vote unique par électeur/poste/tour, abstention et vote blanc selon règlement, gel de l'électorat et des candidatures, accès sur téléphone et Web, présence ou distance selon règlement. Aucun vote officiel final hors connexion. Dépouillement, quorum, résultat, contestations, notification et PV PDF horodaté ; contrôle indépendant et historique inviolable des décisions.
+- Passation : après résultat définitif et acceptation explicite du nouveau titulaire, plan de bascule des postes à date d'effet, validé selon le règlement. Révoquer les anciens droits sensibles et attribuer les nouveaux dans une opération atomique sans effacer les mandats historiques ; contrôler incompatibilités, séparation des tâches, rôles multiples et refus/vacance. Revalider les droits des sessions actives et les opérations en cours. Les membres peuvent échanger leurs postes conformément à une décision valide, sans transfert implicite de propriété du groupe ou des fonds.
+- Pour les postes financiers : PV de passation distinct, inventaire et soldes documentaires par caisse, anomalies, responsabilités, engagements et documents en cours, validation contradictoire des personnes habilitées. Aucun transfert réel de fonds par COTIZ.
+- Prévoir les écrans de création d'événement, candidatures, scrutin, résultats par tour, recours, mandats avant/après, passation, PV et historique ; notifications persistantes neutres (transport Firebase réservé B6).
+- Recettes futures B3 : chaque mode et combinaison un/deux tours × nominatif/secret, absence de quorum, égalité, désistement, vote multiple, électeur inéligible, révocation, rejeu, perte réseau, confidentialité y compris administrateur, passation simultanée et refus d'acceptation, droits avant/après, export et reprise. L'ajout au CDC n'est pas une preuve de construction ni une ouverture B3.
+
 # 14. Litiges, contestations et médiation
 
 Catégories :
