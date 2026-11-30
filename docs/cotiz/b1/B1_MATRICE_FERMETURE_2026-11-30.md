@@ -33,3 +33,12 @@ Périmètre exclusif B1, 14 lots du registre §3–4.1, sans B2/B3 ni autorisati
 Ne pas figer le statut jaune par script : la décision est individuelle, avec références et limites résiduelles. Ne pas promouvoir un lot si une preuve exigée manque, même avec Q1 vert. Chaque prochaine passe doit partir des écarts ci-dessus, les réduire, puis modifier ce registre à preuve terminale. Les conditions d'activation réelles ne doivent pas être confondues avec la qualification laboratoire : les inventorier séparément et ne pas inventer une autorisation.
 
 État strict initial et à ce contrôle : 0/14 V, 14 J, 0 R métier au niveau lot (des fonctions résiduelles restent non construites). Le passage B2 du 29 novembre était une dérogation et non une clôture. B2 mis en pause pendant la régularisation B1.
+
+
+## Passe §64 — résultats par exigence et écarts restant (30 novembre)
+| Lot | Nouvelle preuve terminale depuis §63 | Correction actuelle | Reste avant fermeture |
+|---|---|---|---|
+| 04 | E21 21/21 sur 38d410c : scanner réel, quatre fichiers privés, accès MFA/audit, recours et décision | 08bb2a9 remplacement versionné et PDF multipage ; e128db0 correctif de compilation | E21 enrichie/Android multipage terminales ; parcours UI KYC positif, GPS ponctuel sous verrou et alternative, notifications, expiration/suspension/réexamen, politique de conservation et autorisation réelle |
+| 46 | E21 ACL/audit, SQL 46424116281 SUCCESS avec historique de versions | 98bacc8 qualification dédiée B1 Auth/Storage | 46424116367 terminal, droit d'accès/rectification et conservation, cible autorisée |
+| 47 | E13 Web vrai commit/accusé perdu, Room connecté 46422747429 SUCCESS | 535a1b4 garde session, 0d7c083 formulaire local E22 et Compose | 46424511044/46424511049 terminaux, droits/revocation, cache autorisé et journal ; séparation offline des autres bulks |
+Matrice stricte 0/14 V, 14 J : aucune promotion non prouvée. Priorités et réserves précédentes des 11 autres lots maintenues. Les workflows B2 automatiquement déclenchés ne constituent pas une reprise du développement B2. Voir continuité §64.
