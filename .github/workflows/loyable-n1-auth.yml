@@ -7,6 +7,10 @@ on:
       - 'docs/loyable/qualification/bulk-n0-n2.md'
       - 'docs/loyable/qualification/n1-auth/**'
       - 'docs/loyable/qualification/n2/**'
+      - 'docs/loyable/qualification/n3/**'
+      - 'docs/loyable/qualification/n4/**'
+      - 'docs/loyable/qualification/n5/**'
+      - 'docs/loyable/qualification/n6/schema.sql'
       - 'apps/web/loyable/**'
       - '.github/workflows/loyable-n1-auth.yml'
 permissions:
@@ -71,6 +75,7 @@ jobs:
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n3/schema.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n4/schema.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n5/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n6/schema.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n3/storage.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
