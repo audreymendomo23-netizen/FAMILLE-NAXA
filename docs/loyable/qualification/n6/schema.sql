@@ -932,7 +932,14 @@ commit;
 -- CAP35/CAP36: owner-only read model. No session, camera credentials, bearer token or restoration write.
 begin;
 create table public.ly_n6_backup_business_manifest(
- id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_auth_orgs(id),digest text not null check(digest~'^[a-f0-9]{64}p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb)
+ id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_auth_orgs(id),digest text not null check(digest~'^[a-f0-9]{64}$'),created_at timestamptz not null default now(),restore_count integer not null default 0,last_restore_at timestamptz,last_restore_actor uuid references public.ly_auth_accounts(id),unique(org_id,digest)
+);
+alter table public.ly_n6_backup_business_manifest enable row level security;
+alter table public.ly_n6_backup_business_manifest force row level security;
+revoke all on public.ly_n6_backup_business_manifest from public,anon,authenticated;
+grant select,insert on public.ly_n6_backup_business_manifest to service_role;
+grant update(restore_count,last_restore_at,last_restore_actor) on public.ly_n6_backup_business_manifest to service_role;
+create function public.ly_n6_owner_tools(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb)
 returns jsonb language plpgsql volatile security invoker set search_path=pg_catalog,public as $f$
 declare snap jsonb; digest text; manifest_id uuid; start_on date; end_on date; as_of date:=(now() at time zone 'Africa/Douala')::date; expected numeric; allocated numeric; overdue numeric; charges numeric; units integer; occupied integer; site_filter uuid; horizon integer;
 begin
@@ -957,111 +964,9 @@ begin
    return jsonb_build_object('same',digest=p->>'digest','restore_allowed',false,'reason',case when digest=p->>'digest' then 'identical_snapshot_no_write' else 'different_server_state_no_write' end);
   end if;
   if octet_length(convert_to(snap::text,'UTF8'))>6000000 then return null;end if;
-  insert into public.ly_n6_backup_business_manifest(org_id,digest) values(p_org,digest) on conflict(org_id,digest) do nothing;
+  insert into public.ly_n6_backup_business_manifest(org_id,digest) values(p_org,digest) on conflict on constraint ly_n6_backup_business_manifest_org_id_digest_key do nothing;
   select m.id into manifest_id from public.ly_n6_backup_business_manifest m where m.org_id=p_org and m.digest=encode(sha256(convert_to(snap::text,'UTF8')),'hex');
   return jsonb_build_object('format',1,'organization',p_org,'created_at',now(),'digest',digest,'manifest_id',manifest_id,'coverage','core_ledger_only','records',snap);
- end if;
- if p_op='n6_owner_insights' and p->>'mode'='sites' then return jsonb_build_object('sites',coalesce((select jsonb_agg(jsonb_build_object('id',s.id,'name',s.name) order by s.name,s.id) from public.ly_auth_sites s where s.org_id=p_org and s.active),'[]'::jsonb));end if;
- if p_op<>'n6_owner_insights' or coalesce(p->>'month','')!~'^[0-9]{4}-(0[1-9]|1[0-2])$' then return null;end if;
- start_on:=(p->>'month'||'-01')::date;end_on:=(start_on+interval '1 month')::date;
- if start_on<date '2000-01-01' or start_on>date '2100-01-01' then return null;end if;
- site_filter:=nullif(p->>'site_id','')::uuid;
- if site_filter is not null and not exists(select 1 from public.ly_auth_sites where id=site_filter and org_id=p_org and active) then return null;end if;
- with due_rows as (
- select d.id,d.due_on,d.amount,coalesce((select sum(pay.amount) from public.ly_property_payment pay where pay.due_id=d.id and pay.org_id=p_org),0) paid
- from public.ly_property_due d join public.ly_property_lease l on l.id=d.lease_id and l.org_id=d.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id
- where d.org_id=p_org and d.due_on>=start_on and d.due_on<end_on and (site_filter is null or u.site_id=site_filter)
- ) select coalesce(sum(amount),0),coalesce(sum(paid),0),coalesce(sum(greatest(amount-paid,0)) filter(where due_on<as_of),0) into expected,allocated,overdue from due_rows;
- select coalesce(sum(c.amount),0) into charges from public.ly_property_charge c join public.ly_property_unit u on u.id=c.unit_id and u.org_id=c.org_id where c.org_id=p_org and c.kind='expense' and c.occurred_on>=start_on and c.occurred_on<end_on and (site_filter is null or u.site_id=site_filter);
- select count(*),count(*) filter(where exists(select 1 from public.ly_property_lease l where l.unit_id=u.id and l.org_id=u.org_id and l.starts_on<=as_of and l.ends_on>=as_of and not exists(select 1 from public.ly_property_lease_close cl where cl.lease_id=l.id) and not exists(select 1 from public.ly_property_lease_renewal rn join public.ly_property_lease nx on nx.id=rn.next_id where rn.previous_id=l.id and nx.starts_on<=as_of))) into units,occupied from public.ly_property_unit u where u.org_id=p_org and (site_filter is null or u.site_id=site_filter);
- select count(*) into horizon from public.ly_property_lease l join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where l.org_id=p_org and l.ends_on between as_of and as_of+30 and not exists(select 1 from public.ly_property_lease_close cl where cl.lease_id=l.id) and not exists(select 1 from public.ly_property_lease_renewal rn where rn.previous_id=l.id) and (site_filter is null or u.site_id=site_filter);
- return jsonb_build_object('month',p->>'month','as_of',as_of,'expected',expected,'allocated',allocated,'overdue',overdue,'expenses',charges,'indicative_margin',allocated-charges,'units',units,'occupied',occupied,'vacant',units-occupied,'expiring_30d',horizon,'no_dues',expected=0,'next_month_contractual',coalesce((select sum(l.monthly_rent) from public.ly_property_lease l join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where l.org_id=p_org and l.starts_on<=end_on and l.ends_on>=end_on and not exists(select 1 from public.ly_property_lease_close cl where cl.lease_id=l.id) and not exists(select 1 from public.ly_property_lease_renewal rn join public.ly_property_lease nx on nx.id=rn.next_id where rn.previous_id=l.id and nx.starts_on<=end_on) and (site_filter is null or u.site_id=site_filter)),0),'method','due_cohort_not_cashflow','advice',jsonb_build_object('review_arrears',overdue>0,'review_vacancy',units>occupied,'review_expiring_leases',horizon>0,'review_expenses',charges>allocated and charges>0));
-exception when data_exception then return null;
-end $f$;
-revoke all on function public.ly_n6_owner_tools(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
-grant execute on function public.ly_n6_owner_tools(uuid,uuid,uuid,text,jsonb) to service_role;
-commit;
-
-begin;
-create table public.ly_n6_backup_media_manifest(
- id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_auth_orgs(id),
- digest text not null check(digest~'^[a-f0-9]{64}$'),created_at timestamptz not null default now(),unique(org_id,digest)
-);
-alter table public.ly_n6_backup_media_manifest enable row level security;
-alter table public.ly_n6_backup_media_manifest force row level security;
-revoke all on public.ly_n6_backup_media_manifest from public,anon,authenticated;
-grant select,insert on public.ly_n6_backup_media_manifest to service_role;
-create function public.ly_n6_backup_media(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb)
-returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
-declare items jsonb; archive_digest text; x jsonb; row_id uuid; target_object uuid; k text; mt text; raw bytea; inserted integer:=0; skipped integer:=0; manifest_id uuid;
-begin
- if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_accounts where id=p_actor and org_id=p_org and role_code='owner') or jsonb_typeof(p) is distinct from 'object' then return null;end if;
- if p_op='n6_backup_media_export' then
-  -- Only currently authorized, non-withdrawn N6 attachments. Support and surveillance excluded.
-  if (select coalesce(sum(octet_length(m.bytes)),0) from public.ly_n6_media m where m.org_id=p_org and not m.withdrawn and m.kind in ('listing_photo','maintenance_proof','message_attachment') and public.ly_n6_attachment_access(p_actor,p_org,m.kind,m.object_id,false))>4194304 then return null;end if;
-  select coalesce(jsonb_agg(jsonb_build_object('id',m.id,'object_id',m.object_id,'kind',m.kind,'mime',m.mime,'content',encode(m.bytes,'base64'),'sha256',encode(sha256(m.bytes),'hex')) order by m.id),'[]'::jsonb) into items
-  from public.ly_n6_media m where m.org_id=p_org and not m.withdrawn and m.kind in ('listing_photo','maintenance_proof','message_attachment') and public.ly_n6_attachment_access(p_actor,p_org,m.kind,m.object_id,false);
-  archive_digest:=encode(sha256(convert_to(items::text,'UTF8')),'hex');
-  insert into public.ly_n6_backup_media_manifest(org_id,digest) values(p_org,archive_digest) on conflict(org_id,digest) do nothing;
-  select id into manifest_id from public.ly_n6_backup_media_manifest where org_id=p_org and ly_n6_backup_media_manifest.digest=encode(sha256(convert_to(items::text,'UTF8')),'hex');
-  return jsonb_build_object('organization',p_org,'manifest_id',manifest_id,'digest',archive_digest,'items',items);
- end if;
- if p_op<>'n6_backup_media_restore' or p->'confirmed' is distinct from 'true'::jsonb or p->>'organization' is distinct from p_org::text or jsonb_typeof(p->'items') is distinct from 'array' then return null;end if;
- items:=p->'items';if jsonb_array_length(items)>200 or octet_length(convert_to(items::text,'UTF8'))>6000000 then return null;end if;
- archive_digest:=encode(sha256(convert_to(items::text,'UTF8')),'hex');
- if archive_digest is distinct from p->>'digest' or not exists(select 1 from public.ly_n6_backup_media_manifest m where m.id=(p->>'manifest_id')::uuid and m.org_id=p_org and m.digest=encode(sha256(convert_to(items::text,'UTF8')),'hex')) then return null;end if;
- -- No replacement, no resurrection of existing withdrawn rows, no automatic publication.
- perform pg_advisory_xact_lock(hashtextextended('loyable-backup-media:'||p_org::text,0));
- for x in select value from jsonb_array_elements(items) loop
-  row_id:=(x->>'id')::uuid;target_object:=(x->>'object_id')::uuid;k:=x->>'kind';mt:=x->>'mime';
-  if exists(select 1 from public.ly_n6_media m where m.id=row_id) then skipped:=skipped+1;continue;end if;
-  if k not in ('listing_photo','maintenance_proof','message_attachment') or not public.ly_n6_attachment_access(p_actor,p_org,k,target_object,true) then skipped:=skipped+1;continue;end if;
-  raw:=decode(x->>'content','base64');
-  if octet_length(raw) not between 1 and 2097152 or encode(sha256(raw),'hex') is distinct from x->>'sha256' or mt not in ('image/jpeg','image/png','application/pdf') then raise exception 'invalid media';end if;
-  perform pg_advisory_xact_lock(hashtextextended(k||target_object::text,0));
-  if (select count(*) from public.ly_n6_media m where m.object_id=target_object and m.kind=k and not m.withdrawn)>=(case when k='listing_photo' then 6 else 20 end) then skipped:=skipped+1;continue;end if;
-  insert into public.ly_n6_media(id,org_id,object_id,kind,actor,mime,bytes,published) values(row_id,p_org,target_object,k,p_actor,mt,raw,false) on conflict(id) do nothing;
-  if found then inserted:=inserted+1;else skipped:=skipped+1;end if;
- end loop;
- return jsonb_build_object('restored',inserted,'skipped',skipped,'financial_writes',false);
-exception when data_exception or check_violation or foreign_key_violation then return null;
-end $f$;
-revoke all on function public.ly_n6_backup_media(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
-grant execute on function public.ly_n6_backup_media(uuid,uuid,uuid,text,jsonb) to service_role;
-commit;
-),created_at timestamptz not null default now(),restore_count integer not null default 0,last_restore_at timestamptz,last_restore_actor uuid references public.ly_auth_accounts(id),unique(org_id,digest)
-);
-alter table public.ly_n6_backup_business_manifest enable row level security;
-alter table public.ly_n6_backup_business_manifest force row level security;
-revoke all on public.ly_n6_backup_business_manifest from public,anon,authenticated;
-grant select,insert on public.ly_n6_backup_business_manifest to service_role;
-grant update(restore_count,last_restore_at,last_restore_actor) on public.ly_n6_backup_business_manifest to service_role;
-create function public.ly_n6_owner_tools(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb)
-returns jsonb language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
-declare snap jsonb; digest text; start_on date; end_on date; as_of date:=(now() at time zone 'Africa/Douala')::date; expected numeric; allocated numeric; overdue numeric; charges numeric; units integer; occupied integer; site_filter uuid; horizon integer;
-begin
- if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_accounts where id=p_actor and org_id=p_org and role_code='owner') or jsonb_typeof(p) is distinct from 'object' then return null;end if;
- if p_op in ('n6_backup_snapshot','n6_backup_compare') then
-  -- Explicit business tables only. No auth, support, sessions, tokens, video, or secret tables.
-  snap:=jsonb_build_object(
-   'units',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_unit x where x.org_id=p_org),'[]'::jsonb),
-   'buildings',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_building x where x.org_id=p_org),'[]'::jsonb),
-   'leases',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_lease x where x.org_id=p_org),'[]'::jsonb),
-   'dues',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_due x where x.org_id=p_org),'[]'::jsonb),
-   'payments',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_payment x where x.org_id=p_org),'[]'::jsonb),
-   'charges',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_charge x where x.org_id=p_org),'[]'::jsonb),
-   'deposits',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_deposit x where x.org_id=p_org),'[]'::jsonb),
-   'receipts',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_receipt x where x.org_id=p_org),'[]'::jsonb),
-   'discharges',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_quittance x where x.org_id=p_org),'[]'::jsonb),
-   'advance_allocations',coalesce((select jsonb_agg(to_jsonb(x) order by x.payment_id) from public.ly_property_advance_allocation x join public.ly_property_payment pay on pay.id=x.payment_id and pay.org_id=p_org),'[]'::jsonb),
-   'advances',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_advance x where x.org_id=p_org),'[]'::jsonb));
-  digest:=encode(sha256(convert_to(snap::text,'UTF8')),'hex');
-  if p_op='n6_backup_compare' then
-   if p->>'organization' is distinct from p_org::text or coalesce(p->>'digest','')!~'^[a-f0-9]{64}$' then return null;end if;
-   return jsonb_build_object('same',digest=p->>'digest','restore_allowed',false,'reason',case when digest=p->>'digest' then 'identical_snapshot_no_write' else 'different_server_state_no_write' end);
-  end if;
-  if octet_length(convert_to(snap::text,'UTF8'))>8388608 then return null;end if;
-  return jsonb_build_object('format',1,'organization',p_org,'created_at',now(),'digest',digest,'coverage','core_ledger_only','records',snap);
  end if;
  if p_op='n6_owner_insights' and p->>'mode'='sites' then return jsonb_build_object('sites',coalesce((select jsonb_agg(jsonb_build_object('id',s.id,'name',s.name) order by s.name,s.id) from public.ly_auth_sites s where s.org_id=p_org and s.active),'[]'::jsonb));end if;
  if p_op<>'n6_owner_insights' or coalesce(p->>'month','')!~'^[0-9]{4}-(0[1-9]|1[0-2])$' then return null;end if;
@@ -1134,6 +1039,13 @@ commit;
 
 -- CAP-35: server-attested recovery of the eleven core business collections. No replacement or external dispatch.
 begin;
+-- Narrow privilege bridge: static table locks only; no data access, dynamic SQL or mutation.
+create function public.ly_property_backup_lock() returns void language plpgsql security definer set search_path=pg_catalog,public as $lock$
+begin
+ lock table public.ly_property_building,public.ly_property_unit,public.ly_property_lease,public.ly_property_due,public.ly_property_advance,public.ly_property_payment,public.ly_property_advance_allocation,public.ly_property_charge,public.ly_property_deposit,public.ly_property_receipt,public.ly_property_quittance in share row exclusive mode nowait;
+end $lock$;
+revoke all on function public.ly_property_backup_lock() from public,anon,authenticated;
+grant execute on function public.ly_property_backup_lock() to service_role;
 create function public.ly_n6_backup_business_restore(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb)
 returns jsonb language plpgsql volatile security invoker set search_path=pg_catalog,public as $f$
 declare snap jsonb; h text; mid uuid; spec record; row_data jsonb; live jsonb; scope_sql text; missing integer:=0; existing_count integer:=0; inserted integer:=0; per_table jsonb:='{}'; count_missing integer; previous_setting text;
@@ -1145,7 +1057,7 @@ begin
  if octet_length(convert_to(snap::text,'UTF8'))>6000000 or h is distinct from p->>'digest' or not exists(select 1 from public.ly_n6_backup_business_manifest m where m.id=mid and m.org_id=p_org and m.digest=h) then return null;end if;
  if (select count(*) from jsonb_object_keys(snap))<>11 then return null;end if;
  -- All core mutations serialized against normal INSERT/UPDATE/DELETE; no destructive rollback to an older snapshot.
- lock table public.ly_property_building,public.ly_property_unit,public.ly_property_lease,public.ly_property_due,public.ly_property_advance,public.ly_property_payment,public.ly_property_advance_allocation,public.ly_property_charge,public.ly_property_deposit,public.ly_property_receipt,public.ly_property_quittance in share row exclusive mode;
+ perform public.ly_property_backup_lock();
  for spec in select * from (values
  ('buildings','ly_property_building','id'),('units','ly_property_unit','id'),('leases','ly_property_lease','id'),('dues','ly_property_due','id'),('advances','ly_property_advance','id'),('payments','ly_property_payment','id'),('advance_allocations','ly_property_advance_allocation','payment_id'),('charges','ly_property_charge','id'),('deposits','ly_property_deposit','id'),('receipts','ly_property_receipt','id'),('discharges','ly_property_quittance','id')
  ) v(k,t,pk) loop

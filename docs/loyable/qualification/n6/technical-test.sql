@@ -41,7 +41,9 @@ begin
    if public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_preview',backup)->>'missing' is distinct from '1' then raise exception 'business preview';end if;
    if exists(select 1 from public.ly_property_charge where id=eid) then raise exception 'preview mutation';end if;
    if public.ly_n6_backup_business_restore(b,other_org,bd,'n6_backup_business_restore',backup||'{"confirmed":true}') is not null or public.ly_n6_backup_business_restore(a,o,bd,'n6_backup_business_restore',backup||'{"confirmed":true}') is not null or public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup) is not null or public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true,"records":{}}') is not null then raise exception 'business restore guards';end if;
+   set local role service_role;
    r:=public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true}');
+   reset role;
    if r->>'restored' is distinct from '1' or not exists(select 1 from public.ly_property_charge where id=eid and amount=2500) then raise exception 'business recovery %',r;end if;
    if public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true}')->>'restored' is distinct from '0' then raise exception 'business replay';end if;
    if public.ly_n6_owner_tools(a,o,d,'n6_backup_compare',p)->>'same' is distinct from 'true' then raise exception 'business digest restored';end if;
