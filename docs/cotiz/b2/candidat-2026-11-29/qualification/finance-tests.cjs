@@ -912,3 +912,30 @@
  assert.equal(Number(report.expected_xaf),100);assert.equal(Number(report.confirmed_xaf),100);assert.equal(Number(report.reconciled_xaf),100);assert.equal(Number(report.gross_confirmed_xaf),130);assert.equal(Number(report.restituted_xaf),40);assert.equal(report.custody,false);
  console.log('COTIZ_B2_NET_CLOSURE_GROSS_AND_RESTITUTION_PASS');
  });
+
+ await check('B2_55_BROWSER_GROUPED_OFFLINE_ENCRYPTED_REPLAY',async()=>{
+ const g=await collectiveFixture('fixed','Fixture offline grouped'),c={...g,cycle_id:(await ok('b2_cycle_create',{...g,label:'Fixture offline cycle',mode:'fixed',amount_xaf:100,due:'2027-04-01'},uiToken)).id};await ok('b2_parts_set',{...c,member_id:b2memberId,parts:2},uiToken);for(let i=1;i<=2;i++)await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:i,position:i},uiToken);await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const obs=(await ok('b2_snapshot',g,b2member)).obligations.filter(x=>x.cycle_id===c.cycle_id);assert.equal(obs.length,2);
+ const ctx=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844}});try{
+ const p=await ctx.newPage();await p.goto('http://127.0.0.1:4173/');
+ const login=async(n)=>{await p.locator('input[name=phone]').first().fill('+237000000'+n);await p.locator('input[name=password]').fill(fixturePassword);await p.getByRole('button',{name:'Continuer',exact:true}).click();await p.getByRole('button',{name:'Cotisations et cycles',exact:true}).waitFor()};
+ const finance=async()=>{await p.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();await p.getByTestId('cotiz-finance-group').selectOption(g.group_id);await p.getByTestId('cotiz-finance-cycle').selectOption(c.cycle_id);await p.getByTestId('cotiz-finance-action').selectOption('b2_declare_grouped')};
+ const draftPage=async()=>{await p.getByRole('button',{name:'Mes tontines',exact:true}).click();await p.getByRole('button',{name:'Brouillons hors connexion',exact:true}).click()};
+ const logout=async()=>{await p.getByRole('button',{name:'Déconnexion',exact:true}).click();await p.getByRole('heading',{name:'Connexion',exact:true}).waitFor()};
+ await login('108');await finance();
+ const form=p.locator('form').filter({has:p.getByRole('button',{name:'Enregistrer',exact:true})});
+ await form.locator('input[name="allocation:'+obs[0].id+'"]').fill('20');await form.locator('input[name="allocation:'+obs[1].id+'"]').fill('30');await form.locator('select[name=method]').selectOption('bank');await form.locator('input[name=reference]').fill('FIXTURE-OFFLINE-055');
+ await ctx.setOffline(true);await form.getByRole('button',{name:'Enregistrer',exact:true}).click();await p.getByText(/Brouillon enregistré, non confirmé/).waitFor();
+ const rows=await p.evaluate(()=>new Promise((resolve,reject)=>{const q=indexedDB.open('cotiz-b1-outbox-v2',1);q.onsuccess=()=>{const d=q.result,req=d.transaction('events').objectStore('events').getAll();req.onsuccess=()=>{resolve(req.result.map(x=>({id:x.id,action:x.action,state:x.state,format:x.format,cipherBytes:x.cipher.byteLength,ivBytes:x.iv.byteLength,plaintext:JSON.stringify(x).includes('FIXTURE-OFFLINE-055'),hasPayload:'payload' in x})));d.close()};req.onerror=()=>reject(req.error)};q.onerror=()=>reject(q.error)}));
+ assert.equal(rows.length,1);assert.equal(rows[0].action,'b2_declare_grouped');assert.equal(rows[0].format,3);assert.equal(rows[0].ivBytes,12);assert(rows[0].cipherBytes>0);assert.equal(rows[0].plaintext,false);assert.equal(rows[0].hasPayload,false);assert.equal((await ok('b2_snapshot',g,b2member)).payment_batches.length,0);
+ await ctx.setOffline(false);await logout();await login('109');await draftPage();assert.equal(await p.getByText('b2_declare_grouped — pending',{exact:true}).count(),0);await p.getByRole('button',{name:'Synchroniser',exact:true}).click();await p.getByText(/0 brouillons synchronisés/).waitFor();assert.equal((await ok('b2_snapshot',g,b2member)).payment_batches.length,0);await logout();await login('108');await draftPage();await p.getByText('b2_declare_grouped — pending',{exact:true}).waitFor();
+ let firstId,secondId;const routePattern='**:4443/**';let drop=true;
+ const handler=async route=>{const req=route.request();let body;try{body=req.postDataJSON()}catch{}if(body?.action!=='b2_declare_grouped'){await route.continue();return}if(drop){firstId=body.request_id;const response=await route.fetch();assert.equal(response.status(),200);await route.abort('connectionreset');drop=false}else{secondId=body.request_id;await route.continue()}};
+ await p.route(routePattern,handler);
+ try{await p.getByRole('button',{name:'Synchroniser',exact:true}).click();await p.getByText(/0 brouillons synchronisés/).waitFor();assert.equal(firstId,rows[0].id);await p.getByText('b2_declare_grouped — pending',{exact:true}).waitFor();assert.equal((await ok('b2_snapshot',g,b2member)).payment_batches.length,1);
+ await p.getByRole('button',{name:'Synchroniser',exact:true}).click();await p.getByText(/1 brouillons synchronisés/).waitFor();assert.equal(secondId,firstId);assert.equal(await p.getByText('b2_declare_grouped — pending',{exact:true}).count(),0);
+ const final=await ok('b2_snapshot',g,b2member);assert.equal(final.payment_batches.length,1);assert.equal(Number(final.payment_batches[0].amount_xaf),50);assert.equal(final.declarations.filter(x=>x.batch_id===final.payment_batches[0].id).length,2);
+ }finally{await p.unroute(routePattern,handler)}
+ }finally{await ctx.setOffline(false);await ctx.close()}
+ console.log('COTIZ_B2_WEB_ENCRYPTED_GROUPED_OFFLINE_LOST_ACK_REPLAY_PASS');
+ });

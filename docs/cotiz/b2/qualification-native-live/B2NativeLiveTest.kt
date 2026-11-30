@@ -100,6 +100,29 @@ class B2NativeLiveTest {
    val ds=snapshot(member).getJSONArray("declarations");val allocations=(0 until ds.length()).map{ds.getJSONObject(it)}.filter{it.optString("batch_id")==batch}
    assertEquals(mapOf(dueOb to 10L,nextOb to 20L),allocations.associate{it.getString("obligation_id") to it.getLong("amount_xaf")})
    waitTag("finance-row-payment_batches-"+batch);compose.onNodeWithTag("finance-row-payment_batches-"+batch).assertTextContains("30 FCFA",substring=true)
+   // Durable encrypted native outbox: simulate loss of the response after a real committed request, not a mock receipt.
+   kotlinx.coroutines.runBlocking(kotlinx.coroutines.Dispatchers.IO){
+    val memberId=JSONObject(String(android.util.Base64.decode(member.split(".")[1],android.util.Base64.URL_SAFE or android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING),Charsets.UTF_8)).getString("sub")
+    val otherId=JSONObject(String(android.util.Base64.decode(controller.split(".")[1],android.util.Base64.URL_SAFE or android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING),Charsets.UTF_8)).getString("sub")
+    val device=UUID.randomUUID().toString();val name="cotiz-draw-offline-fixture-"+UUID.randomUUID()
+    val local=DraftSync(compose.activity.applicationContext,name)
+    try{
+     val payload=args().put("allocations",org.json.JSONArray().put(JSONObject().put("obligation_id",dueOb).put("amount_xaf",11)).put(JSONObject().put("obligation_id",nextOb).put("amount_xaf",12))).put("amount_xaf",23).put("method","bank").put("reference","NATIVE-FIXTURE-OFFLINE-55")
+     val id=local.enqueue(memberId,device,group,"b2_declare_grouped",payload)
+     assertEquals(1,local.pending(memberId,device).size);assertTrue(local.pending(otherId,device).isEmpty());assertEquals(0,local.replay(otherId,device,api,controller))
+     var committed:String?=null
+     assertEquals(0,local.replayWith(memberId,device){a,p,key->assertEquals(id,key);val receipt=api.call(a,p,member,key) as JSONObject;committed=receipt.getString("id");throw java.io.IOException("synthetic response loss after real commit")})
+     assertEquals(1,local.pending(memberId,device).size);assertNotNull(committed)
+     assertEquals(1,local.replayWith(memberId,device){a,p,key->assertEquals(id,key);val receipt=api.call(a,p,member,key) as JSONObject;assertEquals(committed,receipt.getString("id"));receipt})
+     assertTrue(local.pending(memberId,device).isEmpty())
+     val snap=snapshot(member);val batches=snap.getJSONArray("payment_batches");assertEquals(1,(0 until batches.length()).count{batches.getJSONObject(it).getString("id")==committed})
+     val invalid=JSONObject(payload.toString()).put("amount_xaf",999);assertTrue(runCatching{local.enqueue(memberId,device,group,"b2_declare_grouped",invalid)}.isFailure)
+     val blocked=JSONObject(payload.toString()).put("reference","NATIVE-FIXTURE-OFFLINE-INVALID").put("allocations",org.json.JSONArray().put(JSONObject().put("obligation_id",dueOb).put("amount_xaf",1000)).put(JSONObject().put("obligation_id",nextOb).put("amount_xaf",12))).put("amount_xaf",1012)
+     val blockedId=local.enqueue(memberId,device,group,"b2_declare_grouped",blocked);assertEquals(0,local.replay(memberId,device,api,member));assertEquals(1,local.pending(memberId,device).size);local.discard(memberId,device,blockedId);assertTrue(local.pending(memberId,device).isEmpty())
+    }finally{local.close();compose.activity.applicationContext.deleteDatabase(name)}
+   }
+   println("COTIZ_B2_NATIVE_ENCRYPTED_GROUPED_OFFLINE_LOST_ACK_REPLAY_PASS")
+
    // Solidarity: member creates and requests appeal through actual UI; independent examiners via real gateway.
    fun actor(token:String)=JSONObject(String(android.util.Base64.decode(token.split(".")[1],android.util.Base64.URL_SAFE or android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING),Charsets.UTF_8)).getString("sub")
    clickTag("finance-action-b2_case_create");field("kind","solidarity");field("label","Synthetic private narrative");field("amount_xaf","500");field("due",due);field("reviewer",actor(controller));field("second_reviewer",actor(manager));field("solidarity_category","other");clickTag("finance-submit")
