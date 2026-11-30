@@ -99,6 +99,7 @@ begin
  where x.member_id=u and (personal or x.group_id=g) and x.occurred_at>=now()-make_interval(days=>f.window_days)
  and f.weights ? x.dimension and not exists(select 1 from trust_corrections c where c.fact_id=x.id)
  and (x.dimension not in ('contribution','deadline') or exists(select 1 from public.cz_b2_obligations o where o.id=x.source_id and (select coalesce(sum(d.amount_xaf),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and d.verified_at is not null and (x.dimension='contribution' or d.verified_at::date<=o.due))>=o.amount_xaf))
+ and (x.dimension<>'commitment' or exists(select 1 from public.cz_b2_obligations o where o.id=x.source_id and (select coalesce(sum(d.amount_xaf),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and d.verified_at is not null)>=o.amount_xaf))
  and (x.dimension<>'discipline' or exists(select 1 from records rr where rr.id=x.source_id and rr.state='closed'))
  ), by_dim as (select dimension,count(*) n,sum(case when positive then 1 else 0 end) good,max(w) w from eligible group by dimension)
  select coalesce(sum(n),0),case when coalesce(sum(w),0)>0 then round(1000*sum(w*good/n)/sum(w),2) else null end,coalesce(jsonb_object_agg(dimension,jsonb_build_object('facts',n,'positive',good,'weight',w)),'{}') into n,v,components from by_dim;
@@ -179,6 +180,7 @@ begin
  if r.state not in ('assigned','responded','appealed','appeal_responded') or not exists(select 1 from case_parties x where x.record_id=rid and x.member_id=p_actor) then raise exception 'forbidden';end if;
  phase_no:=case when r.state in ('appealed','appeal_responded') then 2 else 1 end;
  evidence:=coalesce(p_payload->'evidence','[]');if jsonb_typeof(evidence)<>'array' then raise exception 'invalid_evidence';end if;
+ if exists(select 1 from jsonb_array_elements_text(evidence) v(value) where not exists(select 1 from cotiz_b3_private.evidence_items ei where ei.id::text=v.value and ei.record_id=rid and ei.group_id=g and ei.state='available' and ei.owner=p_actor)) then raise exception 'unverified_case_evidence';end if;
  insert into case_responses(record_id,member_id,phase,statement,evidence) values(rid,p_actor,phase_no,p_payload->>'statement',evidence);
  newstate:=case when phase_no=1 then 'responded' else 'appeal_responded' end;
  elsif p_action='case_mediation' then
