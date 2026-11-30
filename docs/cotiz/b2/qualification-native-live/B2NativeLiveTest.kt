@@ -177,7 +177,7 @@ class B2NativeLiveTest {
    val tomorrow=java.time.LocalDate.parse(today).plusDays(1).toString()
    assertTrue(runCatching{api.call("b2_receipt_register",JSONObject().put("group_id",group).put("from_date",tomorrow).put("through_date",today),member)}.isFailure)
    val empty=api.call("b2_receipt_register",JSONObject().put("group_id",group).put("from_date",tomorrow).put("through_date",tomorrow),member) as JSONObject
-   assertEquals(0,empty.getJSONArray("rows").length)
+   assertEquals(0,empty.getJSONArray("rows").length())
 
   }finally{for(token in listOf(member,manager,controller))api.call("logout",token=token)}
   compose.onNodeWithText("Se déconnecter",substring=false).performScrollTo().performClick();visible("Connexion")
