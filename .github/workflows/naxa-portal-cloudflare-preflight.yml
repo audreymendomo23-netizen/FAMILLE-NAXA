@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 815e57a9d87a6424a779cd58c0928408f5d5a8df
+          ref: 92d6049cc59a550015448e72dd2adbeaf6d1ad9f
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -24,7 +24,7 @@ jobs:
         id: pages
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED_SHA: 815e57a9d87a6424a779cd58c0928408f5d5a8df
+          EXPECTED_SHA: 92d6049cc59a550015448e72dd2adbeaf6d1ad9f
         run: |
           set -euo pipefail
           data="$(gh api "repos/$GITHUB_REPOSITORY/commits/$EXPECTED_SHA/check-runs?per_page=100" --jq '.check_runs | map(select(.app.id == 85455 and .app.slug == "cloudflare-workers-and-pages" and .name == "Cloudflare Pages: naxa-portal")) | sort_by(.id) | last // {}')"
@@ -70,9 +70,28 @@ jobs:
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-live/node_modules/playwright" node <<'NODE'
           const {chromium}=require(process.env.PLAYWRIGHT_MODULE);const assert=require('node:assert/strict');
           (async()=>{const b=await chromium.launch();try{const p=await b.newPage({viewport:{width:390,height:844}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
-          await p.goto(process.env.ORIGIN);await p.locator('#chat-launch').click();await p.locator('#chat-panel').waitFor({state:'visible'});await p.locator('#chat-product').selectOption('zipple');await p.locator('#chat-message').fill('Recette visuelle, aucun envoi');
+          await p.goto(process.env.ORIGIN);assert.equal(await p.locator('.industry-picker button').count(),7);assert.equal(await p.locator('.brand-gallery > li').count(),13);await p.locator('[data-industry="commerce"]').click();assert.match(await p.locator('[data-industry-result]:visible').innerText(),/BOOTIK/);await p.locator('#motion-toggle').click();assert.equal(await p.locator('#motion-toggle').getAttribute('aria-pressed'),'true');assert.equal(await p.locator('.chat-wave').first().evaluate(n=>getComputedStyle(n).animationName),'none');await p.locator('#motion-toggle').click();await p.locator('#chat-launch').click();await p.locator('#chat-panel').waitFor({state:'visible'});await p.locator('#chat-product').selectOption('zipple');await p.locator('#chat-message').fill('Recette visuelle, aucun envoi');
           const r=await p.request.get(process.env.ORIGIN+'/api/livechat');const d=await r.json();assert.ok((r.status()===503&&d.available===false)||(r.status()===200&&d.available===true));console.log('Hosted API status',r.status(),'available',d.available);
           if(d.available){const denial=await p.request.post(process.env.ORIGIN+'/api/livechat',{headers:{origin:'https://untrusted.invalid'},data:{action:'read'}});assert.equal(denial.status(),403);}
           else{await p.getByRole('button',{name:'Ouvrir mon logiciel de messagerie'}).waitFor();assert.equal(await p.locator('#chat-panel a[href="mailto:support@naxa.cm"]').count(),1);}
           await p.keyboard.press('Escape');assert.equal(await p.locator('#chat-panel').isVisible(),false);assert.deepEqual(errors,[]);console.log('Hosted widget smoke PASS, no real message sent.');}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});
           NODE
+
+      - name: Record stable production drift without mutating deployment
+        env:
+          ORIGIN: ${{ steps.pages.outputs.origin }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {writeFile} from 'node:fs/promises';
+          const stable='https://naxa-portal.pages.dev',preview=process.env.ORIGIN;
+          const paths=['/','/en/','/solutions/','/groupe/','/applications/','/style.css','/portal.mjs','/motion.css','/motion.mjs'];
+          const results=[];
+          for(const path of paths){try{const [a,b]=await Promise.all([fetch(stable+path,{cache:'no-store',signal:AbortSignal.timeout(20000)}),fetch(preview+path,{cache:'no-store',signal:AbortSignal.timeout(20000)})]);const equal=a.ok&&b.ok&&Buffer.from(await a.arrayBuffer()).equals(Buffer.from(await b.arrayBuffer()));results.push({path,production:a.status,preview:b.status,equal});}catch(e){results.push({path,error:e.message,equal:false});}}
+          const aligned=results.every(r=>r.equal);console.log('PRODUCTION_ALIGNMENT='+String(aligned));console.log(JSON.stringify(results,null,2));await writeFile('production-alignment.json',JSON.stringify({stable,preview,aligned,results},null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naxa-portal-production-alignment
+          path: production-alignment.json
+          if-no-files-found: ignore
