@@ -69,3 +69,10 @@ test("CAP36 complete report validation never invents missing numbers",()=>{
  for(const [k,v] of [["allocated",null],["vacant",3],["indicative_margin",0],["expected",-1],["overdue",120001],["no_dues",true],["expenses",1.5],["method","cashflow"]])assert.throws(()=>validateReport({...r,[k]:v},r.month),/report/);
  assert.throws(()=>validateReport(r,"2026-10"),/report/);
 });
+
+import {createAiPriority,eligiblePriorities} from "./ai-priority.mjs";
+const aiReport={method:"due_cohort_not_cashflow",owner:"PRIVATE_FIXTURE",expected:999999,advice:{review_arrears:true,review_vacancy:true,review_expiring_leases:false,review_expenses:false}};
+const aiResponse=values=>new Response(JSON.stringify({candidates:[{finishReason:"STOP",content:{parts:[{text:JSON.stringify(values)}]}}]}));
+test("CAP36 Gemini disabled by default; deterministic remains available",async()=>{const f=createAiPriority({apiKey:"fake",fetcher:()=>{throw Error("unexpected network")}});assert.deepEqual(await f(aiReport),{source:"deterministic",priorities:["arrears","vacancy"]});assert.throws(()=>eligiblePriorities({}));});
+test("CAP36 Gemini ranks only authorized generic categories, never sends financial data",async()=>{let calls=0;const f=createAiPriority({apiKey:"fake",enabled:true,fetcher:async(url,opts)=>{calls++;assert.ok(url.startsWith("https://generativelanguage.googleapis.com/"));assert.equal(opts.headers["x-goog-api-key"],"fake");assert.ok(!opts.body.includes("PRIVATE_FIXTURE")&&!opts.body.includes("999999"));return aiResponse(["vacancy","arrears"])}});assert.deepEqual(await f(aiReport),{source:"gemini",priorities:["vacancy","arrears"]});assert.equal((await f(aiReport)).source,"deterministic");assert.equal(calls,1)});
+test("CAP36 Gemini malformed, extra, duplicate, failed and unavailable outputs fall back",async()=>{for(const response of [()=>aiResponse(["arrears","invented"]),()=>aiResponse(["arrears","arrears"]),()=>new Response("",{status:429}),()=>new Response("bad json"),()=>{throw Error("offline")}]){const f=createAiPriority({apiKey:"fake",enabled:true,fetcher:response});assert.deepEqual(await f(aiReport),{source:"deterministic",priorities:["arrears","vacancy"]})}});
