@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --ignore-scripts --no-audit --no-fund --omit=optional
+      - run: npm install --ignore-scripts --no-audit --no-fund
       - name: Recettes cryptographiques et cycle complet historique
         run: |
           set -euo pipefail
@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           bash docs/cotiz/b2/candidat-2026-11-29/qualification/prepare.sh "$RUNNER_TEMP/cotiz-draw-lab"
-          npm install --prefix docs/cotiz/b2/draw-candidate --ignore-scripts --no-audit --no-fund --omit=optional
+          npm install --prefix docs/cotiz/b2/draw-candidate --ignore-scripts --no-audit --no-fund
           mkdir -p "$RUNNER_TEMP/cotiz-draw-local"
           cd "$RUNNER_TEMP/cotiz-draw-local"
           supabase init

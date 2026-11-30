@@ -105,13 +105,14 @@ export class PgDraw{
    const ownParts=(await one('select parts from public.cz_b2_parts where cycle_id=$1 and member_id=$2',[cycle,actor]))?.parts??0;
    const counts=await one('select count(*)::int as members,count(k.member_id)::int as registered from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id left join public.cz_draw_keys k on k.cycle_id=$2 and k.member_id=m.member_id where m.group_id=$1 and m.active and p.verified and p.phone_verified',[group,cycle]);
    const acknowledgements=await q("select data from public.cz_draw_events where cycle_id=$1 and event_key like 'participation:%' order by event_key",[cycle]);
-   const role=manager?'organizer':frozen?.trust?.controller?.id===keyRow?.alias?'controller':'member';
+   const role=manager?'organizer':keyRow&&frozen?.trust?.controller?.id===keyRow.alias?'controller':'member';
    return {alias:keyRow?.alias??null,role,ownParts,counts,acknowledgements:acknowledgements.map(x=>x.data),serverTime:await now(),state:result?'RESULT_PUBLISHED':!frozen?'WAITING_FOR_FREEZE':approvals.every(Boolean)?'COMMITTED_WAITING_BEACON':await now()>roundTime(frozen.manifest.round)-120000?'EXPIRED_NO_REROLL':'FROZEN_WAITING_APPROVALS',frozen,approvals,disputes,official:false,financialActivity:false};
   }
   assert(frozen,'NOT_FROZEN');const {manifest:m,trust}=frozen;validateTrust(trust,m);assert(frozen.commitment===commitment(m),'INVALID_COMMITMENT');
   const receipt=async()=>{const approvals=await Promise.all(['organizer','controller'].map(get));return validateReceipt({manifest:m,commitment:frozen.commitment,approvals},trust)};
   if(action==='receipt')return receipt();
   if(action==='participate'){
+   const live=await snapshot();validateTrust(live.trust,m);
    const a=payload.participation;
    assert(a&&keyRow&&a.actor===keyRow.alias&&a.commitment===frozen.commitment&&Number.isSafeInteger(a.at)&&a.at>=m.frozenAt&&typeof a.signature==='string'&&/^[a-f0-9]{128}$/.test(a.signature),'PARTICIPATION_FORBIDDEN');
    const expected=trust.members.find(x=>x.id===a.actor);assert(expected&&expected.parts>0,'NO_ELIGIBLE_PART');
