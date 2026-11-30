@@ -64,7 +64,7 @@ internal object OwnerArchive {
  val consent=rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()){result->
     authPending=false
     if(result.resultCode==Activity.RESULT_OK&&result.data!=null)run{
-        val token=ownerDriveToken(authorization.getAuthorizationResultFromIntent(result.data))
+        val token=ownerDriveToken(authorization.getAuthorizationResultFromIntent(requireNotNull(result.data)))
         driveFiles=withContext(Dispatchers.IO){OwnerDrive.list(token)};driveToken=token
         msg=t("Google Drive connecté.","Google Drive connected.","تم الاتصال بـ Google Drive","Google Drive jokkaa.")
     }else msg=t("Autorisation annulée.","Authorization cancelled.","تم إلغاء التفويض","Yamiroore haaytii.")
