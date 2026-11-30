@@ -9,7 +9,7 @@ const idFormat=/^LY-[A-Z0-9]{4,12}$/;
 const hash=async x=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))).map(b=>b.toString(16).padStart(2,"0")).join("");
 const reply=(status,body)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
 function claim(token,key){try{const p=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(atob(p.padEnd(Math.ceil(p.length/4)*4,"=")))[key]}catch{return null}}
-export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnostic=()=>{},mediaOrigin="",mediaAuthSecret=""}){
+export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnostic=()=>{},mediaOrigin="",mediaAuthSecret="",recordingBucket="",turnUrls="",turnSecret=""}){
  if(!url||!anonKey||!serviceKey)throw Error("CONFIG");
  const base=url.replace(/\/$/,"");
  async function call(path,{key=serviceKey,bearer=key,method="GET",body,headers={}}={}){
@@ -38,18 +38,49 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
   return {a,d,u};
  }
  const mediaBase=(()=>{try{const u=new URL(mediaOrigin);return u.protocol==="https:"&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==="/"?u.origin:""}catch{return ""}})();
+ const recordingReady=/^[a-z0-9-]{3,63}$/.test(recordingBucket)&&recordingBucket==="loyable-recordings";
+ const turns=String(turnUrls).split(",").map(x=>x.trim()).filter(x=>/^turns?:[^\s]+$/.test(x));
+ const recordPath=id=>base+"/storage/v1/object/"+recordingBucket+"/"+id+".mp4";
+ const serviceHeaders={apikey:serviceKey,Authorization:"Bearer "+serviceKey};
  return async req=>{
+  const routePath=new URL(req.url).pathname;
+  const recordingMatch=/\/recording\/(upload|read)\/([0-9a-f-]{36})$/.exec(routePath);
+  if(recordingMatch){
+   if(!recordingReady||!uuid.test(recordingMatch[2]))return reply(503,{});
+   const id=recordingMatch[2],token=(req.headers.get("authorization")??"").replace(/^Bearer /i,"");
+   if(!/^[a-f0-9]{64}$/.test(token))return reply(403,{});
+   try{
+    if(recordingMatch[1]==="upload"&&req.method==="PUT"){
+     const gateway=req.headers.get("x-loyable-gateway"),sha=req.headers.get("x-content-sha256"),length=Number(req.headers.get("content-length"));
+     if(!uuid.test(gateway??"")||!/^[a-f0-9]{64}$/.test(sha??"")||!Number.isSafeInteger(length)||length<1||length>33554432||!await rpc("ly_n6_recording_upload_authorize",{p_gateway:gateway,p_secret:token,p_recording:id,p_sha:sha}))deny();
+     const bytes=await req.arrayBuffer();if(bytes.byteLength!==length||Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))).map(b=>b.toString(16).padStart(2,"0")).join("")!==sha)deny();
+     const stored=await fetcher(recordPath(id),{method:"POST",headers:{...serviceHeaders,"Content-Type":"video/mp4","x-upsert":"true"},body:bytes,redirect:"error"});
+     if(!stored.ok||!await rpc("ly_n6_recording_stored",{p_gateway:gateway,p_secret:token,p_recording:id,p_sha:sha}))deny();return reply(200,{ok:true});
+    }
+    if(recordingMatch[1]==="read"&&req.method==="GET"){
+     if(!await rpc("ly_n6_replay_authorize",{p_token:token,p_recording:id}))deny();
+     const range=req.headers.get("range");if(range&&!/^bytes=\d*-\d*$/.test(range))deny();
+     const source=await fetcher(recordPath(id),{headers:{...serviceHeaders,...(range?{Range:range}:{})},redirect:"error",cache:"no-store"});
+     if(![200,206].includes(source.status))return reply(404,{});
+     const headers=new Headers({"Content-Type":"video/mp4","Cache-Control":"private, no-store","Accept-Ranges":"bytes","X-Content-Type-Options":"nosniff"});for(const key of ["content-range","content-length"])if(source.headers.has(key))headers.set(key,source.headers.get(key));
+     return new Response(source.body,{status:source.status,headers});
+    }
+   }catch{return reply(403,{})}return reply(405,{});
+  }
+
   // A separate, server-authenticated MediaMTX callback; no browser access to service_role.
   if(new URL(req.url).pathname.endsWith("/media-auth")){
    if(req.method!=="POST"||!mediaAuthSecret||mediaAuthSecret.length<32||req.headers.get("authorization")!=="Bearer "+mediaAuthSecret)return reply(403,{});
    try{const raw=await req.text();if(raw.length>8192)deny();const p=JSON.parse(raw),match=/^loyable\/([a-f0-9-]{36})$/.exec(p.path??"");
-    if(p.action!=="read"||p.protocol!=="webrtc"||!match||!uuid.test(match[1])||p.user!=="loyable"||! /^[a-f0-9]{64}$/.test(p.password??""))deny();
+    if(!match||!uuid.test(match[1]))deny();
+    if(p.action==="publish"&&p.protocol==="rtsp"){if(!uuid.test(p.user??"")||! /^[a-f0-9]{64}$/.test(p.password??"")||!await rpc("ly_n6_publish_authorize",{p_gateway:p.user,p_secret:p.password,p_link:match[1]}))deny();return reply(200,{});}
+    if(p.action!=="read"||!["webrtc","hls"].includes(p.protocol)||p.user!=="loyable"||! /^[a-f0-9]{64}$/.test(p.password??""))deny();
     if(!await rpc("ly_n6_media_authorize",{p_token:p.password,p_link:match[1],p_kind:"live"}))deny();return reply(200,{});
    }catch{return reply(403,{})}
   }
 
   if(req.method!=="POST")return reply(405,{message:"Requête refusée."});
-  let body;try{const raw=await req.text();if(raw.length>3*1024*1024)deny();body=JSON.parse(raw);if(raw.length>8192&&body.action!=="private_attachment_put"&&!(body.action==="property_workspace"&&["contract_put","proof_put","expense_proof_put","unit_photo_put","n6_attachment_put"].includes(body.operation)))deny();if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
+  let body;try{const raw=await req.text();if(raw.length>3*1024*1024)deny();body=JSON.parse(raw);if(raw.length>8192&&body.action!=="private_attachment_put"&&!(body.action==="property_workspace"&&["contract_put","proof_put","expense_proof_put","unit_photo_put","n6_attachment_put","n6_rtc_signal"].includes(body.operation)))deny();if(body.app_code!=="loyable"||!uuid.test(body.device?.installation_id??""))deny()}catch{return reply(403,{message:"Requête refusée."})}
   const installation=body.device.installation_id,action=body.action,id=String(body.identifier??"").trim().toUpperCase(),bearer=(req.headers.get("authorization")??"").replace(/^Bearer /i,"");
   let stage="dispatch";
   try{
@@ -153,10 +184,23 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      if(["n6_gateway_list","n6_camera_pending","n6_call_list","n6_camera_events"].includes(body.operation)){
       const result=await rpc("ly_n6_lists",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
      }
+     if(["n6_rtc_signal","n6_rtc_poll","n6_rtc_presence","n6_rtc_ice"].includes(body.operation)){
+      if(!uuid.test(body.input.call_id??""))deny();
+      const result=await rpc("ly_n6_rtc",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();
+      if(body.operation==="n6_rtc_ice"){
+       if(!turns.length||turnSecret.length<24)return reply(503,{message:"Relais audio indisponible."});
+       const username=(Math.floor(Date.now()/1000)+600)+":"+a.id;
+       const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(turnSecret),{name:"HMAC",hash:"SHA-1"},false,["sign"]);
+       const credential=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(username)))));
+       return reply(200,{ok:true,data:{iceServers:[{urls:turns,username,credential}]}});
+      }return reply(200,{ok:true,data:result});
+     }
      if(body.operation==="n6_camera_session"){
-      if(body.input.kind!=="live"||!mediaBase||!uuid.test(body.input.link_id??""))return reply(503,{message:"Flux vidéo indisponible."});
+      if(!["live","replay"].includes(body.input.kind)||!uuid.test(body.input.link_id??""))deny();
+      if(body.input.kind==="live"&&!mediaBase||body.input.kind==="replay"&&!recordingReady)return reply(503,{message:"Flux vidéo indisponible."});
+      if(body.input.kind==="replay"&&(!uuid.test(body.input.recording_id??"")||!await rpc("ly_n6_replay_available",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_link:body.input.link_id,p_recording:body.input.recording_id})))deny();
       const result=await rpc("ly_n6_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();
-      return reply(200,{ok:true,data:{...result,whep_url:mediaBase+"/loyable/"+body.input.link_id+"/whep"}});
+      return reply(200,{ok:true,data:{...result,...(body.input.kind==="live"?{whep_url:mediaBase+"/loyable/"+body.input.link_id+"/whep",hls_url:mediaBase+"/loyable/"+body.input.link_id+"/index.m3u8"}:{recording_id:body.input.recording_id})}});
      }
      const result=await rpc("ly_n6_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});
      if(!result)deny();return reply(200,{ok:true,data:result});

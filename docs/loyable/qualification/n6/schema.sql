@@ -497,3 +497,73 @@ exception when data_exception then return null;
 end $f$;
 revoke all on function public.ly_n6_lists(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;grant execute on function public.ly_n6_lists(uuid,uuid,uuid,text,jsonb) to service_role;
 commit;
+
+begin;
+-- Scoped relay credentials, recordings and WebRTC signalling. No donor tables or public buckets.
+create function public.ly_n6_publish_authorize(p_gateway uuid,p_secret text,p_link uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select exists(select 1 from public.ly_n6_gateway g join public.ly_n6_camera c on c.gateway_id=g.id join public.ly_n5_camera_link l on l.id=c.link_id and l.org_id=g.org_id and l.site_id=g.site_id join public.ly_auth_sites s on s.id=g.site_id and s.org_id=g.org_id and s.active where g.id=p_gateway and g.active and g.secret_hash=sha256(convert_to(p_secret,'UTF8')) and c.link_id=p_link and c.privacy_approved and l.state<>'revoked' and public.ly_bill_active(g.org_id) and g.last_seen_at>=now()-interval '2 minutes')
+$f$;
+alter table public.ly_n6_recording add column stored_at timestamptz;
+create function public.ly_n6_recording_upload_authorize(p_gateway uuid,p_secret text,p_recording uuid,p_sha text) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select exists(select 1 from public.ly_n6_recording r where r.id=p_recording and r.sha256=p_sha and public.ly_n6_publish_authorize(p_gateway,p_secret,r.link_id))
+$f$;
+create function public.ly_n6_recording_stored(p_gateway uuid,p_secret text,p_recording uuid,p_sha text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
+begin
+ if not public.ly_n6_recording_upload_authorize(p_gateway,p_secret,p_recording,p_sha) then return false;end if;
+ update public.ly_n6_recording set stored_at=coalesce(stored_at,now()) where id=p_recording and sha256=p_sha;return found;
+end $f$;
+create function public.ly_n6_replay_authorize(p_token text,p_recording uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select exists(select 1 from public.ly_n6_recording r where r.id=p_recording and r.stored_at is not null and public.ly_n6_media_authorize(p_token,r.link_id,'replay'))
+$f$;
+create function public.ly_n6_replay_available(p_actor uuid,p_org uuid,p_device uuid,p_link uuid,p_recording uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select public.ly_n6_account(p_actor,p_org,p_device) and public.ly_n6_video_access(p_actor,p_link) and exists(select 1 from public.ly_n6_recording r where r.id=p_recording and r.link_id=p_link and r.stored_at is not null)
+$f$;
+-- Signalling messages are private to the two participants and expire with the call.
+create table public.ly_n6_rtc_signal(id bigint generated always as identity primary key,call_id uuid not null references public.ly_n6_support_call(id),sender uuid not null references public.ly_auth_accounts(id),kind text not null check(kind in ('ready','offer','answer','candidate','share_started','share_stopped')),payload jsonb not null,created_at timestamptz not null default now());
+create index ly_n6_rtc_signal_call_idx on public.ly_n6_rtc_signal(call_id,id);
+create table public.ly_n6_rtc_presence(call_id uuid not null references public.ly_n6_support_call(id),account_id uuid not null references public.ly_auth_accounts(id),last_seen timestamptz not null default now(),connected boolean not null default false,primary key(call_id,account_id));
+create function public.ly_n6_rtc(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare c public.ly_n6_support_call;t public.ly_n6_ticket;k text;other uuid;result jsonb;cursor_id bigint;connected_now boolean;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or jsonb_typeof(p) is distinct from 'object' then return null;end if;
+ select * into c from public.ly_n6_support_call where id=(p->>'call_id')::uuid for update;if not found or c.state not in ('accepted','connected') then return null;end if;
+ select * into t from public.ly_n6_ticket where id=c.ticket_id and assigned_to=c.agent and state not in ('closed','resolved');if not found or not public.ly_n6_operator(c.agent) or not exists(select 1 from public.ly_auth_accounts where id=c.requester and active and not reset_pending) or p_actor not in (c.requester,c.agent) then return null;end if;
+ if c.state='accepted' and c.requested_at<now()-interval '10 minutes' then return null;end if;
+ other:=case when p_actor=c.agent then c.requester else c.agent end;
+ if p_op='n6_rtc_signal' then
+ k:=p->>'kind';if k is null or k not in ('ready','offer','answer','candidate','share_started','share_stopped') or length(coalesce(p->'payload','{}'::jsonb)::text)>60000 then return null;end if;
+ if (k='offer' and p_actor<>c.agent) or (k='answer' and p_actor<>c.requester) or (k in ('share_started','share_stopped') and p_actor<>c.requester) then return null;end if;
+ if k in ('offer','answer') and (jsonb_typeof(p->'payload'->'sdp') is distinct from 'string' or length(p->'payload'->>'sdp') not between 1 and 55000) then return null;end if;
+ if k='candidate' and (jsonb_typeof(p->'payload'->'candidate') is distinct from 'object' or length((p->'payload'->'candidate')::text)>10000) then return null;end if;
+ if k='share_started' and not exists(select 1 from public.ly_n6_support_share where call_id=c.id and requester=p_actor and stopped_at is null) then return null;end if;
+ if (select count(*) from public.ly_n6_rtc_signal where call_id=c.id and sender=p_actor and created_at>=now()-interval '1 minute')>=300 then return null;end if;
+ insert into public.ly_n6_rtc_signal(call_id,sender,kind,payload) values(c.id,p_actor,k,coalesce(p->'payload','{}'::jsonb));return jsonb_build_object('accepted',true);
+ elsif p_op='n6_rtc_poll' then
+ cursor_id:=greatest(0,coalesce((p->>'after')::bigint,0));
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.id),'[]'::jsonb) into result from (select id,kind,payload from public.ly_n6_rtc_signal where call_id=c.id and sender=other and id>cursor_id and created_at>=now()-interval '15 minutes' order by id limit 100)x;
+ return jsonb_build_object('rows',result,'state',c.state,'screen_share',exists(select 1 from public.ly_n6_support_share where call_id=c.id and stopped_at is null));
+ elsif p_op='n6_rtc_presence' then
+ connected_now:=coalesce((p->>'connected')::boolean,false);
+ insert into public.ly_n6_rtc_presence(call_id,account_id,connected) values(c.id,p_actor,connected_now) on conflict(call_id,account_id) do update set last_seen=now(),connected=excluded.connected;
+ -- Both authenticated endpoints must report their own RTC connection. This is peer confirmation, not independent network attestation.
+ if c.state='accepted' and (select count(*) from public.ly_n6_rtc_presence where call_id=c.id and connected and last_seen>=now()-interval '45 seconds')=2 then update public.ly_n6_support_call set state='connected',connected_at=now() where id=c.id;c.state:='connected';end if;
+ return jsonb_build_object('state',c.state);
+ elsif p_op='n6_rtc_ice' then return jsonb_build_object('allowed',true);
+ end if;return null;
+exception when data_exception or check_violation or not_null_violation then return null;
+end $f$;
+create function public.ly_n6_rtc_cleanup() returns integer language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare n integer;
+begin
+ update public.ly_n6_support_call c set state='expired',ended_at=now() where c.state in ('accepted','connected') and (c.state='accepted' and c.requested_at<now()-interval '10 minutes' or c.state='connected' and (select count(*) from public.ly_n6_rtc_presence p where p.call_id=c.id and p.last_seen>=now()-interval '90 seconds')<2);
+ get diagnostics n=row_count;
+ update public.ly_n6_support_share s set stopped_at=now() from public.ly_n6_support_call c where c.id=s.call_id and c.state not in ('accepted','connected') and s.stopped_at is null;
+ delete from public.ly_n6_rtc_signal where created_at<now()-interval '15 minutes';
+ return n;
+end $f$;
+do $f$ declare t text;f record;begin
+ foreach t in array array['ly_n6_rtc_signal','ly_n6_rtc_presence'] loop execute format('alter table public.%I enable row level security',t);execute format('alter table public.%I force row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert,update,delete on public.%I to service_role',t);end loop;
+ for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and left(p.proname,6)='ly_n6_' loop execute format('revoke all on function %s from public,anon,authenticated',f.sig);execute format('grant execute on function %s to service_role',f.sig);end loop;
+end $f$;
+grant usage,select on sequence public.ly_n6_rtc_signal_id_seq to service_role;
+commit;
