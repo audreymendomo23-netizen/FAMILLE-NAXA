@@ -566,7 +566,7 @@ Le règlement de l'abonnement COTIZ à NAXA est une transaction commerciale dist
 | Mode | Règle |
 |---|---|
 | Ordre prédéfini | Séquence approuvée au démarrage du cycle |
-| Tirage au sort | Attribution aléatoire avec preuve vérifiable |
+| Tirage au sort | Tirage physique enregistré ou tirage assisté interne, résultat adopté et historisé par la réunion |
 | Vote collectif | Choix soumis au quorum et à la majorité du règlement |
 | Ordre négocié | Échange ou permutation acceptés par toutes les parties requises et tracés |
 | Ordre conditionnel | Éligibilité dépendant de critères publiés dans le règlement |
@@ -587,22 +587,20 @@ Le calcul prend en compte les règles du groupe :
 
 Les critères doivent être connus avant le cycle et non modifiés rétroactivement pour favoriser un membre.
 
-## 7.3 Tirage vérifiable (COTIZ Draw)
+## 7.3 Tirage et décisions de réunion (COTIZ DRAW) — arbitrage porteur du 30 novembre 2026
 
-1. Figer la liste des membres et parts éligibles.
-2. Publier les paramètres du tirage et la règle d'éligibilité.
-3. Générer un engagement cryptographique avant le tirage (hash des paramètres et engagement sur la graine).
-4. Utiliser un générateur aléatoire cryptographiquement sûr, exécuté côté serveur.
-5. Enregistrer algorithme, version, paramètres, horodatage serveur, acteur et preuve.
-6. Publier au moment approprié la graine ou les éléments de vérification permettant de reproduire le résultat sans permettre une manipulation préalable.
-7. Générer un procès-verbal et un certificat du tirage.
-8. Permettre à chaque membre de vérifier le résultat et de déposer une contestation.
-9. Interdire les relances silencieuses ou répétitions sans procédure exceptionnelle, motif, autorisation et conservation du résultat précédent.
+COTIZ est un registre et un outil d'assistance de la réunion, pas l'autorité décisionnelle. Le tirage est officiel **au sens du règlement du groupe** quand les membres l'ont adopté en réunion et que la décision est enregistrée et validée par les rôles habilités du groupe. Aucun certificat d'audit externe, TSA RFC 3161, service d'aléa externe, signature cryptographique par appareil ou spécialiste indépendant n'est un prérequis métier. Cet arbitrage remplace les conditions externes antérieures. Les contrôles internes, sécurité, obligations légales applicables et qualification P1–P6 demeurent.
 
-Décision porteur du 30 novembre 2026 : autorisation explicite de construction du candidat cryptographique en laboratoire par l'agent agissant comme architecte senior. Une revue spécialisée indépendante demeure une exigence avant activation officielle, et la qualification P1–P6 est obligatoire. Aucun avis indépendant ni certification ne peut être auto-attesté. Le document définit l'exigence de vérifiabilité ; le candidat, ses choix et ses limites sont consignés dans docs/cotiz/b2/draw-candidate/README.md.
+Parcours cible simple :
+1. Sélectionner la réunion et le cycle, figer la liste des membres/parts éligibles à partir du registre et du règlement approuvé. Montrer la liste au groupe ; consigner exclusions motivées selon le règlement avant le tirage.
+2. Enregistrer un tirage effectué physiquement en réunion (ordre issu de la décision verbale), ou proposer, si le groupe choisit cette modalité, un tirage assisté par COTIZ utilisant un générateur interne côté serveur, sans service extérieur. Le mode doit être visible et conservé ; le tirage physique ne doit jamais être présenté comme une génération cryptographiquement vérifiée. Ne pas imposer l'option assistée.
+3. Saisir l'ordre des bénéficiaires/parts, la date de réunion, la mention de l'adoption verbale, les éventuelles réserves et le mode de décision. Les règles de quorum/majorité applicables restent celles du règlement ; aucune unanimité ni seuil inventé. Ne pas fabriquer la présence, le vote, le consentement ou l'accusé individuel d'un membre. Le procès-verbal ou une pièce existante peut être joint facultativement selon les droits.
+4. L'organisateur enregistre ; un autre membre habilité selon le règlement (contrôleur ou rôle de validation prévu) confirme la conformité de la saisie à la décision réellement adoptée. Cette proposition de séparation interne capitalise sur les rôles B2 ; toute variante de gouvernance doit être explicitement approuvée. Validation idempotente et transactionnelle, une seule séquence officielle par cycle, aucune remise automatique de fonds.
+5. Publier l'ordre dans le calendrier des tours B2, avec PV interne téléchargeable et référence unique, date d'enregistrement serveur, auteurs et historique append-only. L'empreinte interne permet de détecter une altération de la copie ; elle ne prouve pas l'antériorité indépendante ni l'équité d'un tirage physique. Le PV est un constat interne de réunion, pas un certificat externe ou une certification juridique.
+6. Chaque membre autorisé peut consulter le résultat, signaler une erreur, contester et retrouver les preuves avec son compte sur un autre téléphone. Aucun téléphone, clé spéciale, clic ou présence physique obligatoire pour conserver les parts éligibles. Les confirmations individuelles restent facultatives, distinctes de la décision collective et traçables si effectuées.
+7. Une rectification ou annulation décidée en réunion doit être motivée, enregistrée et validée selon les droits/règlement ; conserver l'ordre initial et les versions, bloquer les modifications silencieuses et les doubles publications. Le tirage assisté ne peut pas être relancé silencieusement ; conserver l'aléa et l'ordre généré avec version et preuve reproductible interne, sans prétendre à une indépendance externe. Brouillon local possible, publication officielle uniquement après synchronisation et contrôle serveur.
 
-### Participation individuelle à distance (décision du 30 novembre 2026)
-Chaque membre actif et vérifié doit pouvoir accéder au tirage de sa réunion depuis son téléphone : inscription sécurisée de son appareil, affichage des parts éligibles, accès à la liste figée, confirmation individuelle signée, résultat commun reproductible localement, preuves téléchargeables et contestation. L'absence physique ou l'absence de clic ne retire aucune part figée, aucun clic ne donne de chance additionnelle. Le candidat mobile utilise des clés privées non extractibles, P-256 pour la compatibilité ; l'accès Android/Web est réservé aux réunions autorisées. Aucun tirage définitif hors connexion, aucun lien porteur de jeton, aucune activation officielle sans qualification et revue indépendante. Prévoir une reprise sécurisée en cas d'appareil perdu sans possibilité de refaire le tirage.
+L'application ne décide pas de l'attribution définitive à la place du groupe. Elle ne certifie pas la réalité des déclarations verbales ; les auteurs les attestent selon le règlement. Aucun service externe DRAW requis. Le candidat cryptographique historique et ses preuves sont conservés comme archive technique, non comme parcours obligatoire. Pas de promotion de statut avant intégration Web/Android, permissions, recettes métier/techniques/interaction, non-régression et qualification P1–P6.
 
 ## 7.4 Gestion des changements
 
@@ -1850,7 +1848,7 @@ La réalisation suit une progression qui respecte les dépendances métier. Les 
 - Aucun compte non vérifié n'accède aux espaces privés.
 - Aucun statut ne peut être publié par un compte personnel.
 - Aucun module financier sensible n'est activé sans avis juridique.
-- Aucun tirage officiel n'est lancé sans protocole reproductible et audité.
+- Aucun résultat de tirage n'est officiel sans décision de réunion enregistrée, validation interne habilitée, intégrité et qualification du parcours selon §7.3.
 - Aucun score n'est publié sans formule expliquée, consentement et recours.
 - Aucun appel/recording n'est présenté comme opérationnel sans fournisseur validé et politique de consentement.
 - Aucun paiement n'est marqué confirmé sans source vérifiable.
@@ -1914,7 +1912,7 @@ La recette doit couvrir les scénarios suivants au minimum. Une fonctionnalité 
 
 - **DRAW-01** : les cinq méthodes sont disponibles selon le type de cycle.
 - **DRAW-02** : la liste des éligibles est figée et archivée.
-- **DRAW-03** : le tirage est reproductible à partir des preuves publiées.
+- **DRAW-03** : l'ordre adopté en réunion est reconstituable à partir du PV et des preuves internes ; pour un tirage assisté, le résultat généré est reproductible selon les paramètres conservés, sans prétention de certification externe.
 - **DRAW-04** : un administrateur ne peut pas relancer silencieusement un tirage.
 - **DRAW-05** : un échange d'ordre est accepté par les parties requises et historisé.
 - **TRUST-01** : absence d'historique = statut insuffisant, pas score négatif.
@@ -2039,7 +2037,7 @@ Aucun objectif numérique de croissance ou de rentabilité n'est inventé dans c
 | Utilisateur usurpé malgré la coche | Procédure de contestation, réexamen, suspension contrôlée |
 | Fausse impression de garantie | Badge explicite, avertissement et séparation vérification/solvabilité |
 | Fraude sur paiements | Déclaration distincte, confirmation partenaire ou double contrôle et idempotence |
-| Manipulation de tirage | Engagement cryptographique, preuve vérifiable et impossibilité de relancer silencieusement |
+| Manipulation de tirage | Gel des parts, décision de réunion, validation interne distincte, preuve et historique, impossibilité de relancer ou modifier silencieusement |
 | Score injuste | Explicabilité, recours, versionnage, pas de défaut automatique en litige |
 | Groupe frauduleux | Vérification NAXA, règles, signalement et suspension encadrée |
 | Violation des données parent/enfant | Isolation RLS et délégations par périmètre |
@@ -2269,4 +2267,4 @@ Dès réception d'une déclaration, des données ou d'une preuve de l'envoyeur, 
 Décision explicite du porteur : repousser toute intégration Firebase au dernier bulk B6. Inclut configuration projet/app Android, empreintes, jetons FCM, permissions push, livraison en arrière-plan et tests réels Firebase. B2 conserve événements métier, persistance, isolation, lecture, traitement et relances internes calculées sans Firebase ; B5 conserve centre transversal et planification métier indépendante du transport. La livraison push hors application et son ordonnanceur de transport sont évalués en B6, pas comme échec de B2. Aucune suppression de fonctionnalité ni transfert de la restauration Supabase Auth/Storage, du scanner ou des critères Draw. Le dénominateur de 61 critères B2 est conservé ; seul le sous-périmètre FCM de B2-10.06 est transféré. Pas de vert automatique.
 
 ### Condition impérative de fermeture de COTIZ — décision du porteur (30 novembre 2026)
-La fermeture intégrale de COTIZ reste impérativement conditionnée au déblocage officiel de DRAW et à sa qualification de bout en bout (B2-16.01 et B2-16.02). Rappeler cette condition à chaque bilan de progression, chaque passe de continuité et chaque décision de livraison. Aucun statut 100 %, prêt pour fermeture ou passage à B3 ne peut être attribué tant que DRAW est bloqué ; 59/61 est un jalon intermédiaire, non une clôture. Déblocage = intégration effective du parcours de chaque membre sur téléphone, preuve d'intégrité et d'antériorité indépendante, gestion des incidents/appareils perdus, revue spécialisée indépendante et qualification P1–P6, configuration officielle autorisée. Aucune dépense, publication ni migration hébergée implicitement autorisée. Conserver le dénominateur 61, cible 61/61.
+La fermeture intégrale de COTIZ reste impérativement conditionnée au déblocage officiel de DRAW et à sa qualification de bout en bout (B2-16.01 et B2-16.02). Rappeler cette condition à chaque bilan de progression, chaque passe de continuité et chaque décision de livraison. Aucun statut 100 %, prêt pour fermeture ou passage à B3 ne peut être attribué tant que DRAW est bloqué ; 59/61 est un jalon intermédiaire, non une clôture. Déblocage = décision de réunion numérisée, gel et intégrité internes, validation par les rôles habilités, publication unique des tours, consultation/recours depuis tout appareil connecté au compte, gestion des incidents, qualification P1–P6 et configuration autorisée. Selon l'arbitrage porteur du 30 novembre 2026, aucune TSA ni revue indépendante externe ni balise externe obligatoire. Aucune dépense, publication ni migration hébergée implicitement autorisée. Conserver le dénominateur 61, cible 61/61.

@@ -39,8 +39,8 @@ Référence normative CDC V2.1 §§6,7,9,10,11,12,24,33.4,33.5 et 33.9. Ce regis
 | B2-15.03 | Remise distincte de désignation | VERT | W32 B2_04/10, preuve textuelle synthétique |
 | B2-15.04 | Preuve privée, accusé du bénéficiaire, report/remplacement/indisponibilité | JAUNE | W36 E10/E16 : accusé du bénéficiaire prouvé, idempotence et refus clôture avant accusé ; W45 E25 et N 46292562868 verts : report et validation indépendante, blocage de remise ; preuve privée et indisponibilité complète ouvertes ; candidat b388eff/025fec4 : substitution consensuelle, titulaire/part conservés, validation distincte, accusé du substitut ; W56 E36 SUCCESS ; P1 novembre 30 : Signalement indisponibilité/décès/incapacité, suspension conservatrice de remise, pièce privée, contrôle indépendant ; règles validées de levée et remplacement non consensuel restent ouvertes.  ; P1 30 novembre 07h : Retrait contrôlé de pièce avant remise, non effacement ; remplacement non consensuel toujours soumis au règlement. Aucun nouveau test. |
 | B2-15.05 | Vote collectif et conditionnel, critères publiés, quorum | JAUNE | W56 E34/E35 SUCCESS sur 025fec4 : vote plan gelé, quorum, rejet, condition absence d'arriérés et refus contournement ; scrutin individuel/variantes et qualification native complète ouverts. ; P1 novembre 30 : Vote nominatif par tour et agrégation quorum/majorité sur plan gelé, candidat non testé ; ne pas confondre avec élection B3.  ; P1 30 novembre 07h : Vote nominatif unique par acteur et cycle, poids serveur figé par parts ou par membre, contrôle électorat et résultats pondérés. Mode secret/élections B3 seulement spécifiés. Aucun nouveau test. |
-| B2-16.01 | Figer liste/paramètres Draw et engagement | ROUGE / BLOQUÉ | Candidat gel/parts/signatures, récupération de participation et balise future qualifiés, 46356623125 3/3 SUCCESS ; TSA RFC3161 test local seulement, preuve d'antériorité indépendante en exploitation et activation officielle non qualifiées. |
-| B2-16.02 | Générateur, reproduction, PV/certificat, contestation et anti-relance | ROUGE / BLOQUÉ | 46356623125 3/3 SUCCESS : balise future réelle, mobile multi-acteurs, refus de preuve altérée, recours et restauration composant. Intégration officielle des tours, reprise approbateurs/recours après perte, revue indépendante et portes complètes encore ouvertes. |
+| B2-16.01 | Liste/parts éligibles, règle et gel interne de la réunion | ROUGE | Arbitrage porteur 30 novembre : suppression TSA/revue externe obligatoire. Candidat historique gel/parts testé ; nouveau parcours de réunion à raccorder et qualifier, inclure membres sans téléphone/clic, exclusions selon règlement. |
+| B2-16.02 | Enregistrement du tirage physique ou assisté interne, validation, publication tours, PV, recours et anti-relance | ROUGE | Arbitrage porteur 30 novembre : résultat officiel au sens de la réunion, pas de spécialiste/TSA/drand requis. Candidat historique 3/3 sur c09dd02 conservé. Nouveau parcours à construire/qualifier Web Android/RPC/restauration, validation interne distincte, rectification versionnée et aucun transfert. |
 | B2-16.03 | Refus d'ouverture mode non autorisé | VERT | W32 B2_04 (verrou, pas Draw) |
 | B2-20.01 | Ledger source unique et écritures confirmation/contrepassation | VERT | W32 B2_03/11 |
 | B2-20.02 | ACL append-only et restauration | VERT | R37 |
@@ -87,7 +87,7 @@ P1 construction, P2 migrations laboratoire, P3 applicatif, P4 technique, P5 mét
 | 22 | J | J | J | J | J | J | J |
 | 23 | J | J | J | J | J | J | J |
 | 24 | J | J | J | J | J | J | J |
-Conclusion actuelle : NO-GO B2 intégral ; 0/12 lots verts, 11/12 partiels, 1/12 DRAW construit en candidat et bloqué pour activation officielle. Ne pas assimiler couverture des scénarios à complétude du CDC. Aucun B3.
+Conclusion actuelle : NO-GO B2 intégral ; 0/12 lots verts, 11/12 partiels, 1/12 DRAW à reconstruire et qualifier selon l'arbitrage porteur 30 novembre, sans blocage externe obligatoire. Ne pas assimiler couverture des scénarios à complétude du CDC. Aucun B3.
 
 Contrôle terminal complémentaire : [46288135967](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46288135967) sur 05b5ec2, 3/3 SUCCESS, Web 32/32, zéro échec (job 141425349895). Le contrôle négatif explicite d'accès étranger de B2_11 est donc acquis. Le dernier SHA 1a27318 et la relance Android native restent en cours au contrôle.
 
@@ -358,3 +358,7 @@ Matrice enrichie pour chacune des 22 lignes jaunes. Le code couvre de nouveaux p
 
 ### Passe P1 — 30 novembre 2026, reprise après §46
 13 lignes jaunes enrichies par construction candidate ; les 9 autres conservent leurs réserves. 37 V / 22 J / 2 R historiques, 0/12 lots strictement fermés. Pas de recette, migration, déploiement, Firebase ou démarrage B3. DRAW reste verrouillé. Ne pas confondre code candidat et qualification.
+
+
+### Arbitrage porteur — 30 novembre 2026 : DRAW internalisé
+Le parcours de réunion du CDC §7.3 remplace les exigences d'activation externe antérieures. Les mentions TSA/revue indépendante des sections historiques ne sont plus normatives. B2-16.01/02 restent ROUGE constructible (non qualifié), non cadenassés par un prestataire. 37 V historiques/22 J/2 R sur 61, 0/12 lots fermés. Aucun changement de code ni de preuve par cet arbitrage documentaire. Le verrou random existant ne sera levé qu'avec l'intégration et les recettes complètes du nouveau parcours.
