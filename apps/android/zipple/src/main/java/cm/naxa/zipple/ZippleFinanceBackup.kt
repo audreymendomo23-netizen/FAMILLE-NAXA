@@ -1,5 +1,10 @@
 package cm.naxa.zipple
 import android.util.Base64
+import android.app.Activity
+import androidx.activity.result.IntentSenderRequest
+import com.google.android.gms.auth.api.identity.Identity
+import com.google.android.gms.auth.api.identity.AuthorizationRequest
+import com.google.android.gms.common.api.Scope
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -38,17 +43,32 @@ internal object ZippleFinanceArchive {
  if(session.role!="promoteur"||!session.permits(site))return
  val t:(String,String)->String={fr,eng->if(en)eng else fr};val ctx=LocalContext.current;val scope=rememberCoroutineScope()
  var password by remember{mutableStateOf("")};var confirmation by remember{mutableStateOf("")};var busy by remember{mutableStateOf(false)};var pending by remember{mutableStateOf(false)};var msg by remember{mutableStateOf("")};var raw by remember{mutableStateOf<ByteArray?>(null)};var sealed by remember{mutableStateOf<ByteArray?>(null)};var archive by remember{mutableStateOf<JSONObject?>(null)};var plan by remember{mutableStateOf<ZippleFinanceArchive.Plan?>(null)};var ack by remember{mutableStateOf(false)}
+ var driveToken by remember{mutableStateOf<String?>(null)};var driveFiles by remember{mutableStateOf<List<ZippleFinanceDriveFile>>(emptyList())};var drivePending by remember{mutableStateOf(false)}
+ val authorization=remember(ctx){Identity.getAuthorizationClient(ctx)}
  fun clear(){archive=null;plan=null;raw=null;ack=false;password="";confirmation=""}
- fun run(block:suspend()->Unit){if(busy||pending)return;busy=true;msg="";scope.launch{try{block()}catch(c:CancellationException){throw c}catch(_:Exception){msg=t("Opération non confirmée","Operation unconfirmed")}finally{password="";confirmation="";busy=false}}}
+ fun closeDrive(){driveToken=null;driveFiles=emptyList();clear()}
+ fun run(block:suspend()->Unit){if(busy||pending||drivePending)return;busy=true;msg="";scope.launch{try{block()}catch(c:CancellationException){throw c}catch(_:ZippleFinanceDriveExpired){closeDrive();msg=t("Reconnectez Google Drive.","Reconnect Google Drive.")}catch(_:Exception){msg=t("Opération non confirmée","Operation unconfirmed")}finally{password="";confirmation="";busy=false}}}
  suspend fun call(action:String,payload:JSONObject=JSONObject())=api.call(session,site,action,payload)
  val saver=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")){uri->pending=false;val b=sealed;sealed=null;if(uri!=null&&b!=null)run{withContext(Dispatchers.IO){requireNotNull(ctx.contentResolver.openOutputStream(uri)).use{it.write(b)}};msg=t("Archive chiffrée enregistrée","Encrypted archive saved")}}
  val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->pending=false;if(uri!=null)run{clear();raw=withContext(Dispatchers.IO){requireNotNull(ctx.contentResolver.openInputStream(uri)).use{stream->val out=java.io.ByteArrayOutputStream();val buffer=ByteArray(8192);var count=0;while(true){val n=stream.read(buffer);if(n<0)break;count+=n;require(count<=9000000);out.write(buffer,0,n)};out.toByteArray()}};msg=t("Archive sélectionnée","Archive selected")}}
- val enabled=!busy&&!pending
+ suspend fun connect(result:com.google.android.gms.auth.api.identity.AuthorizationResult){val token=zippleFinanceDriveToken(result);val rows=withContext(Dispatchers.IO){ZippleFinanceDrive.list(token)};driveToken=token;driveFiles=rows;msg=t("Google Drive connecté.","Google Drive connected.")}
+ val consent=rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()){result->drivePending=false;if(result.resultCode==Activity.RESULT_OK&&result.data!=null)run{connect(authorization.getAuthorizationResultFromIntent(requireNotNull(result.data)))}else msg=t("Autorisation annulée.","Authorization cancelled.")}
+ val enabled=!busy&&!pending&&!drivePending
  Text(t("Sauvegarde chiffrée des justificatifs","Encrypted supporting-document backup"),style=MaterialTheme.typography.titleMedium)
  Text(t("Établissement courant, 200 pièces / 4 Mio maximum. Pièces bloquées exclues. Pas de sauvegarde intégrale.","Current site, maximum 200 documents / 4 MiB. Blocked documents excluded. Not a complete backup."))
  OutlinedTextField(password,{password=it.take(256)},label={Text(t("Mot de passe de l’archive (12 caractères minimum)","Archive password (minimum 12 characters)"))},visualTransformation=PasswordVisualTransformation(),enabled=enabled,modifier=Modifier.fillMaxWidth())
  OutlinedTextField(confirmation,{confirmation=it.take(256)},label={Text(t("Confirmer pour créer une archive","Confirm to create archive"))},visualTransformation=PasswordVisualTransformation(),enabled=enabled,modifier=Modifier.fillMaxWidth())
  Button(enabled=enabled&&password.length>=12&&password==confirmation,onClick={run{archive=null;plan=null;ack=false;val x=call("finance_backup_export") as JSONObject;sealed=withContext(Dispatchers.Default){ZippleFinanceArchive.seal(x,password)};pending=true;try{saver.launch("zipple-justificatifs.zipple.json")}catch(e:Exception){pending=false;sealed=null;throw e}}}){Text(t("Enregistrer la sauvegarde chiffrée","Save encrypted backup"))}
+ Text("Google Drive",style=MaterialTheme.typography.titleMedium)
+ Text(t("Autorisation Google indépendante du compte ZIPPLE. Seules les archives chiffrées sont envoyées.","Google authorization is separate from ZIPPLE. Only encrypted archives are uploaded."))
+ if(driveToken==null)Button(enabled=enabled,onClick={run{val result=authorization.authorize(AuthorizationRequest.builder().setRequestedScopes(listOf(Scope(zippleFinanceDriveScope))).build()).zippleDriveAwait();if(result.hasResolution()){drivePending=true;try{consent.launch(IntentSenderRequest.Builder(requireNotNull(result.pendingIntent).intentSender).build())}catch(e:Exception){drivePending=false;throw e}}else connect(result)}}){Text(t("Connecter Google Drive","Connect Google Drive"))}
+ driveToken?.let{token->
+ OutlinedButton(enabled=enabled,onClick={run{driveFiles=withContext(Dispatchers.IO){ZippleFinanceDrive.list(token)}}}){Text(t("Actualiser les archives Drive","Refresh Drive archives"))}
+ Button(enabled=enabled&&password.length>=12&&password==confirmation,onClick={run{archive=null;plan=null;ack=false;val x=call("finance_backup_export") as JSONObject;val encrypted=withContext(Dispatchers.Default){ZippleFinanceArchive.seal(x,password)};val name=withContext(Dispatchers.IO){ZippleFinanceDrive.put(token,encrypted)};msg=t("Archive chiffrée envoyée : ","Encrypted archive uploaded: ")+name;driveFiles=withContext(Dispatchers.IO){ZippleFinanceDrive.list(token)}}}){Text(t("Sauvegarder dans Google Drive","Back up to Google Drive"))}
+ for(file in driveFiles){Text(file.name+" · "+file.created);OutlinedButton(enabled=enabled&&password.length>=12&&file.size in 1L..9000000L,onClick={run{archive=null;plan=null;ack=false;val bytes=withContext(Dispatchers.IO){ZippleFinanceDrive.get(token,file.id)};val x=withContext(Dispatchers.Default){ZippleFinanceArchive.open(bytes,password)};plan=ZippleFinanceArchive.plan(x,call("finance_backup_manifest") as JSONObject);archive=x;msg=t("Archive Drive vérifiée.","Drive archive verified.")}}){Text(t("Vérifier et préparer depuis Drive","Verify and prepare from Drive"))}}
+ OutlinedButton(enabled=enabled,onClick={closeDrive()}){Text(t("Fermer la session Drive locale","Close local Drive session"))}
+ OutlinedButton(enabled=enabled,onClick={run{withContext(Dispatchers.IO){ZippleFinanceDrive.revoke(token)};closeDrive();msg=t("Autorisation Google révoquée.","Google authorization revoked.")}}){Text(t("Révoquer l’accès Google Drive","Revoke Google Drive access"))}
+ }
  OutlinedButton(enabled=enabled,onClick={pending=true;try{picker.launch(arrayOf("application/json","application/octet-stream"))}catch(_:Exception){pending=false;msg=t("Fichier indisponible","File unavailable")}}){Text(t("Choisir une archive","Choose archive"))}
  Button(enabled=enabled&&raw!=null&&password.length>=12,onClick={run{archive=null;plan=null;ack=false;val x=withContext(Dispatchers.Default){ZippleFinanceArchive.open(requireNotNull(raw),password)};val m=call("finance_backup_manifest") as JSONObject;plan=ZippleFinanceArchive.plan(x,m);archive=x}}){Text(t("Vérifier et préparer la restauration","Verify and prepare restoration"))}
  plan?.let{q->Text(t("Intacts","Intact")+" : "+q.existing+" · "+t("Réparables","Repairable")+" : "+q.repair.size+" · "+t("Indisponibles ou bloqués","Unavailable or blocked")+" : "+q.unavailable)
