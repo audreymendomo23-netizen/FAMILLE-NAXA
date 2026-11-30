@@ -1,0 +1,54 @@
+name: LOYABLE — validations applicatives interconnexions et arabe
+on:
+  push:
+    branches: [work/loyable-capitalisation-20261129]
+    paths:
+      - '.github/workflows/loyable-app-interconnections-ar.yml'
+      - 'docs/loyable/qualification/n6/application-journey.mjs'
+permissions:
+  contents: read
+jobs:
+  web-application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser preparation
+        run: |
+          bash docs/loyable/qualification/install-web-ci.sh
+          npm --prefix apps/web/loyable --workspaces=false run build
+          apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
+      - name: Real browser application journeys with isolated integration fixtures
+        run: node docs/loyable/qualification/n6/application-journey.mjs
+  android-application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Android Compose application journey
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: gradle --no-daemon :loyable:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.loyable.ArabicApplicationJourneyTest"
