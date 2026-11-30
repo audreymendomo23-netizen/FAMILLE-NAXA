@@ -29,7 +29,8 @@
     "B2-11.05": {
       "scenarios": [
         "B2_09_PRIVATE_EVIDENCE_DEFAULT_LOCK_AND_STORAGE_ACL",
-        "B2_23_BROWSER_REAL_PRIVATE_PDF_DOWNLOADS"
+        "B2_23_BROWSER_REAL_PRIVATE_PDF_DOWNLOADS",
+        "B2_56_REAL_PRIVATE_SCANNER_STORAGE_AND_REVOCATION"
       ],
       "residual": "Approved scanner integration and real private file/cleanup; default-denial only until approved"
     },
@@ -73,7 +74,8 @@
       "scenarios": [
         "B2_16_BENEFICIARY_ACK_SEPARATE_AND_IDEMPOTENT",
         "B2_25_TURN_DEFERRAL_CONSENT_REVIEW_AND_REMITTANCE_LOCK",
-        "B2_36_SUBSTITUTE_CONSENT_AND_INDEPENDENT_ACK"
+        "B2_36_SUBSTITUTE_CONSENT_AND_INDEPENDENT_ACK",
+        "B2_56_REAL_PRIVATE_SCANNER_STORAGE_AND_REVOCATION"
       ],
       "residual": "Real private file and all nonconsensual rule variants"
     },
@@ -179,7 +181,8 @@
       "scenarios": [
         "B2_13_SOLIDARITY_DUAL_DECISION_ACKNOWLEDGEMENT_AND_GOAL_PROGRESS",
         "B2_31_SOLIDARITY_PRIVATE_CATEGORY_AND_APPEAL_CONSENSUS",
-        "B2_52_COMMITTEE_QUORUM_PRIVACY_AND_BOTH_APPEAL_MODES"
+        "B2_52_COMMITTEE_QUORUM_PRIVACY_AND_BOTH_APPEAL_MODES",
+        "B2_56_REAL_PRIVATE_SCANNER_STORAGE_AND_REVOCATION"
       ],
       "residual": "Mandatory committee/quorum and private evidence"
     },
@@ -198,7 +201,8 @@
         "B2_05_BROWSER_FINANCE_AND_DIRECT_ACCESS_DENIAL",
         "B2_09_PRIVATE_EVIDENCE_DEFAULT_LOCK_AND_STORAGE_ACL",
         "B2_46_DRAW_MEETING_PHYSICAL_ASSISTED_PUBLICATION_AND_CONTEST",
-        "B2_47_DRAW_BROWSER_OFFICIAL_MINUTES_AND_MEMBER_RIGHTS"
+        "B2_47_DRAW_BROWSER_OFFICIAL_MINUTES_AND_MEMBER_RIGHTS",
+        "B2_56_REAL_PRIVATE_SCANNER_STORAGE_AND_REVOCATION"
       ],
       "residual": "Hosted target not authorized; active parity and isolated permissions only"
     },

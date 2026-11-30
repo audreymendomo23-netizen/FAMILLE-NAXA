@@ -942,3 +942,53 @@
  }finally{await ctx.setOffline(false);await ctx.close()}
  console.log('COTIZ_B2_WEB_ENCRYPTED_GROUPED_OFFLINE_LOST_ACK_REPLAY_PASS');
  });
+
+ await check('B2_56_REAL_PRIVATE_SCANNER_STORAGE_AND_REVOCATION',async()=>{
+ const fixture=JSON.parse(fs.readFileSync(process.env.COTIZ_SCANNER_FIXTURE_FILE,'utf8'));
+ assert.equal(new URL(fixture.url).hostname,'localhost');assert.equal(new URL(fixture.url).protocol,'https:');
+ assert(process.env.SERVICE_ROLE_KEY&&process.env.ANON_KEY);
+ const vm=require('node:vm'),ts=require(path.resolve(__dirname,'../apps/web/cotiz/node_modules/typescript'));
+ const source=fs.readFileSync(path.resolve(__dirname,'../docs/cotiz/b1/gateway/index.ts'),'utf8');
+ const js=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
+ const settings={SUPABASE_URL:apiUrl,SUPABASE_SERVICE_ROLE_KEY:process.env.SERVICE_ROLE_KEY,SUPABASE_ANON_KEY:process.env.ANON_KEY,COTIZ_ALLOWED_ORIGINS:'http://127.0.0.1:4173',COTIZ_TERMS_VERSION:'fixture-b1',COTIZ_B2_PROOF_APPROVED:'true',COTIZ_PRIVATE_SCANNER_URL:fixture.url,COTIZ_PRIVATE_SCANNER_TOKEN:fixture.token};
+ let handler,afterUpload=null;
+ const actualFetch=async(url,init)=>{const r=await fetch(url,init);if(afterUpload&&r.ok&&init?.method==='POST'&&String(url).startsWith(apiUrl+'/storage/v1/object/cotiz-b2-proof-private/')){const hook=afterUpload;afterUpload=null;await hook()}return r};
+ vm.runInNewContext(js,{Deno:{env:{get:k=>settings[k]},serve:f=>handler=f},Request,Response,Headers,URL,fetch:actualFetch,crypto,TextEncoder,TextDecoder,Uint8Array,Array,JSON,atob,btoa,AbortSignal,Blob,DecompressionStream,DataView});
+ async function scanned(action,payload,token,request_id=crypto.randomUUID()){const r=await handler(new Request('http://localhost/fixture',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,payload,request_id})}));return {status:r.status,data:await r.json()}}
+ const g=await collectiveFixture('fixed','Fixture private documents'),c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===c.cycle_id);
+ const d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:30,method:'cash',reference:'FIXTURE-PRIVATE-56'},b2member);
+ const {pdfBytes}=await import(path.resolve(__dirname,'../apps/web/cotiz/src/pdf-export.mjs'));
+ const bytes=Buffer.from(pdfBytes('Fixture only',['No real member data']));
+ const marker=Buffer.from('COTIZ_SYNTHETIC_BLOCKED_FILE_TEST_ONLY_20261130');
+ const payload={...g,id:d.id,mime:'application/pdf',data:bytes.toString('base64')};
+ const count=async()=>Number((await db.query("select count(*) n from storage.objects where bucket_id='cotiz-b2-proof-private' and name like $1",[g.group_id+'/%'])).rows[0].n);
+ assert.equal(await count(),0);
+ assert.notEqual((await scanned('b2_evidence_upload',payload,v.access_token)).status,200);
+ assert.equal((await scanned('b2_evidence_upload',{...payload,data:Buffer.concat([bytes,marker]).toString('base64')},b2member)).status,400);
+ assert.equal(await count(),0);
+ settings.COTIZ_PRIVATE_SCANNER_URL='https://localhost:1/scan';
+ try{assert.equal((await scanned('b2_evidence_upload',payload,b2member)).status,503)}finally{settings.COTIZ_PRIVATE_SCANNER_URL=fixture.url}
+ assert.equal(await count(),0);
+ const rid=crypto.randomUUID(),upload=await scanned('b2_evidence_upload',payload,b2member,rid);assert.equal(upload.status,200,JSON.stringify(upload.data));
+ const eid=upload.data.id;assert(eid);assert.equal(await count(),1);
+ assert.deepEqual(await scanned('b2_evidence_upload',payload,b2member,rid),upload);assert.equal(await count(),1);
+ for(const token of [b2member,b2controller,uiToken]){const download=await scanned('b2_evidence_download_json',{...g,id:eid},token);assert.equal(download.status,200);assert.deepEqual(Buffer.from(download.data.data,'base64'),bytes)}
+ assert.notEqual((await scanned('b2_evidence_download_json',{...g,id:eid},v.access_token)).status,200);
+ const key=(await db.query('select object_key from public.cz_b2_evidence where id=$1',[eid])).rows[0].object_key;
+ const direct=await fetch(apiUrl+'/storage/v1/object/authenticated/cotiz-b2-proof-private/'+key,{headers:{apikey:process.env.ANON_KEY,Authorization:'Bearer '+v.access_token}});assert(!direct.ok);
+ console.log('COTIZ_B2_56_SCANNED_EVIDENCE_STORAGE_ACL_PASS');
+ // Force a real authorization change between storage write and attachment, then verify cleanup.
+ afterUpload=()=>db.query('update public.cz_b1_memberships set active=false where group_id=$1 and member_id=$2',[g.group_id,b2memberId]);
+ try{const refused=await scanned('b2_evidence_upload',payload,b2member);assert.notEqual(refused.status,200);assert.equal(afterUpload,null);assert.equal(await count(),1)}finally{afterUpload=null;await db.query('update public.cz_b1_memberships set active=true where group_id=$1 and member_id=$2',[g.group_id,b2memberId])}
+ assert.equal(Number((await db.query('select count(*) n from public.cz_b2_evidence where declaration_id=$1',[d.id])).rows[0].n),1);
+ console.log('COTIZ_B2_56_REAL_STORAGE_CLEANUP_AFTER_REFUSAL_PASS');
+ const goal=await ok('b2_case_create',{...c,kind:'goal',label:'Fixture private attachment',amount_xaf:100,due:'2027-04-01',reviewer:b2controllerId},b2member);
+ const privateUpload=await scanned('b2_private_document_upload',{...g,kind:'case',id:goal.id,mime:'application/pdf',data:bytes.toString('base64')},b2member);assert.equal(privateUpload.status,200,JSON.stringify(privateUpload.data));
+ const doc=privateUpload.data.id,read={...g,kind:'case',id:doc};
+ assert.equal((await scanned('b2_private_document_download',read,b2controller)).status,200);
+ assert.notEqual((await scanned('b2_private_document_download',read,uiToken)).status,200);
+ await ok('b2_private_document_withdraw',{...c,id:doc,reason:'Fixture owner withdrawal'},b2member);
+ for(const token of [b2member,b2controller,uiToken])assert.notEqual((await scanned('b2_private_document_download',read,token)).status,200);
+ console.log('COTIZ_B2_56_PRIVATE_CASE_WITHDRAWAL_ACCESS_REVOKED_PASS');
+ });

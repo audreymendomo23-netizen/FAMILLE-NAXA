@@ -42,7 +42,8 @@ class ScannerTest(unittest.TestCase):
         tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         tls.minimum_version = ssl.TLSVersion.TLSv1_2
         tls.load_cert_chain(cert, key)
-        cls.context = ssl.create_default_context(cafile=str(cert))
+        cls.cert = str(cert)
+        cls.context = ssl.create_default_context(cafile=cls.cert)
         cls.token = secrets.token_hex(32)
         cls.server = ScannerServer(("127.0.0.1", 0), cls.token, cls.sock, tls)
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
@@ -84,4 +85,21 @@ class ScannerTest(unittest.TestCase):
             self.server.socket_path = previous
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "--serve-fixture":
+        import signal
+        ScannerTest.setUpClass()
+        try:
+            def terminate(signum, frame):
+                raise SystemExit(0)
+            signal.signal(signal.SIGTERM, terminate)
+            ready = Path(sys.argv[2])
+            fd = os.open(ready, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, "w") as f:
+                json.dump({"url": "https://localhost:" + str(ScannerTest.server.server_port) + "/scan", "token": ScannerTest.token, "ca": ScannerTest.cert}, f)
+            while True:
+                time.sleep(1)
+        finally:
+            ScannerTest.tearDownClass()
+    else:
+        unittest.main(verbosity=2)
