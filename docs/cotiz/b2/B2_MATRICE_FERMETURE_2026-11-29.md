@@ -399,3 +399,7 @@ Web 69/69, B2 49/49, 24/24 scénarios mappés par critère au vert, 8/9 jobs ver
 | B2-X.08 | 48 | PASS | Séparation documentaire des cotisations prouvée par E48 ; qualification croisée de l'abonnement en B6, arbitrage explicite de l'acceptation B2 provisoire ou de la fermeture strictement conjointe. Ne pas construire B6 en B2. |
 
 Voir COTIZ_CONTINUITE.md §53 et les cinq runs de fea6b99. Aucun B3, aucune dépense ni migration hébergée.
+
+
+### Reprise résiduelle §55 — 30 novembre 2026
+DRAW SQL/Web/Android 3/3 SUCCESS sur bc6f8f4, preuve native trois acteurs. Les deux critères DRAW restent jaunes stricts pour variantes et portes résiduelles, pas pour un échec natif de ce SHA. B2 Web 49/49 et 24/24 mappés PASS sur bc6f8f4. Révisions 88bac75/e03a656 : E50–E55, 55 scénarios B2, 13 critères renforcés (10.05,10.08,12.04,20.03,21.04,21.05,21.06,22.03,23.04,24.01,24.03,24.04,X.05), aucun nouveau vert strict en attente de résultats. Les preuves des anciennes révisions restent historiques. Voir continuité §55 pour runs, échec groupé et résidus. 37 V/24 J, 61 critères, aucune promotion ni ouverture B3.
