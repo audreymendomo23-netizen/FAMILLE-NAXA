@@ -176,7 +176,7 @@ internal fun b5PageAllowed(role:String,operation:String)=b5Pages.any{role in it.
  Text(b5Label(locale,"Property services","Services immobiliers"),style=MaterialTheme.typography.titleLarge)
  if(locale=="ff-CM")Text("Traduction Fulfulde de ces nouvelles pages à valider.")
  pages.forEach{p->TextButton(onClick={selected=p.id}){Text((b5Label(locale,p.en,p.fr))+(if(selected==p.id)" ✓" else ""))}}
- pages.find{it.id==selected}?.let{p->key(p.id){B5PageBody(api,s,p,locale)}}
+ pages.find{it.id==selected}?.let{p->key(p.id){B5PageBody(api,s,p,locale);if(p.id=="listings"&&s.role=="owner")MarketOwnerPanel(api,s,locale)}}
 }
 @Composable private fun B5Entry(f:B5Field,value:String,locale:String,change:(String)->Unit){
  if(f.kind=="select"){Text(b5Label(locale,f.en,f.fr));f.options.forEach{o->TextButton(onClick={change(o.value)}){Text((b5Label(locale,o.en,o.fr))+(if(value==o.value)" ✓" else ""))}}}

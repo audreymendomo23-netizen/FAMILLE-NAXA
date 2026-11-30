@@ -90,6 +90,9 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
  fun marketPublicDetail(id:String,event:String):JSONObject{UUID.fromString(id);UUID.fromString(event);val r=request("n5_marketplace_detail",JSONObject().put("input",JSONObject().put("listing_id",id).put("event_id",event)));require(r.optBoolean("ok"));return r.getJSONObject("data")}
  fun marketPublicPhoto(id:String,photo:String?=null):JSONObject{UUID.fromString(id);val input=JSONObject().put("listing_id",id);if(photo!=null){UUID.fromString(photo);input.put("photo_id",photo)};val r=request("n6_public_photo",JSONObject().put("input",input));require(r.optBoolean("ok"));return r.getJSONObject("data")}
  fun marketPublicProposal(input:JSONObject):JSONObject{val r=request("n6_market_proposal",JSONObject().put("input",input));require(r.optBoolean("ok"));return r.getJSONObject("data")}
+ fun marketOwner(s:NativeSession,operation:String,input:JSONObject=JSONObject()):JSONObject{
+ require(s.role=="owner"&&operation in setOf("n5_listing_list","n5_listing_configure","n5_listing_edit","n5_listing_stats","n6_market_proposals","n6_market_decide")&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis());val r=request("property_workspace",JSONObject().put("operation",operation).put("input",input),s.access);require(r.optBoolean("ok"));return r.getJSONObject("data")
+ }
  fun b5Page(s:NativeSession,operation:String,input:JSONObject):JSONObject{
   require(b5PageAllowed(s.role,operation)&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())
   val r=request("property_workspace",JSONObject().put("operation",operation).put("input",input),s.access)
