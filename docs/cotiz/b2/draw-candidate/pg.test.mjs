@@ -3,7 +3,7 @@ import {randomUUID,generateKeyPairSync} from 'node:crypto';
 import pg from 'pg';
 const {Pool} = pg;
 import {PgDraw,signRegistration} from './pg-store.mjs';
-import {makeManifest,commitment,roundTime,signApproval,signContest,signResolution,sha} from './protocol.mjs';
+import {signMessage,makeManifest,commitment,roundTime,signApproval,signContest,signResolution,sha} from './protocol.mjs';
 import {historicalBeacon as beacon} from './historical-beacon.mjs';
 const api=process.env.API_URL,anon=process.env.ANON_KEY,dbUrl=process.env.DB_URL;
 assert.match(dbUrl,/^postgresql:\/\/[^@]+@(127\.0\.0\.1|localhost):/);
@@ -55,6 +55,23 @@ try{
  const acl=(await q("select has_table_privilege('anon','public.cz_draw_events','SELECT') a,has_table_privilege('authenticated','public.cz_draw_events','SELECT') b,has_table_privilege('service_role','public.cz_draw_events','UPDATE') u,has_table_privilege('service_role','public.cz_draw_events','DELETE') d,has_table_privilege('service_role','public.cz_draw_events','INSERT') i"))[0];assert.deepEqual(acl,{a:false,b:false,u:false,d:false,i:true});
  // Historic public beacon test: privileged fixture seeds the prior commitment only in the disposable lab.
  // The live route never accepts a client clock or externally supplied roster.
+ const original=await test.run(c.token,'status',group,live),alias=original.alias;
+ const replacement=generateKeyPairSync('ec',{namedCurve:'prime256v1'}),replacementPem=replacement.publicKey.export({type:'spki',format:'pem'});
+ const fp=sha(replacement.publicKey.export({type:'spki',format:'der'}));
+ const rm=kind=>Buffer.from(JSON.stringify(['COTIZ-DRAW-v1',kind,group,live,frozen.commitment,alias,fp]));
+ const req={publicKey:replacementPem,signature:signMessage(replacement.privateKey,rm('RECOVER_REQUEST')).toString('hex')};
+ await test.run(c.token,'recover_request',group,live,req);
+ await assert.rejects(test.run(c.token,'recover_approve',group,live,{role:'organizer',alias,signature:req.signature}));
+ const approveRecovery=(x,role)=>test.run(x.token,'recover_approve',group,live,{role,alias,signature:signMessage(x.key,rm('RECOVER_'+role.toUpperCase())).toString('hex')});
+ await approveRecovery(a,'organizer');
+ const participation=key=>{const at=Date.now();return {actor:alias,commitment:frozen.commitment,at,signature:signMessage(key,Buffer.from(JSON.stringify(['COTIZ-DRAW-v1','PARTICIPATE',frozen.commitment,alias,at]))).toString('hex')}};
+ await assert.rejects(test.run(c.token,'participate',group,live,{participation:participation(replacement.privateKey)}));
+ await approveRecovery(b,'controller');
+ await assert.rejects(test.run(c.token,'participate',group,live,{participation:participation(c.key)}));
+ await test.run(c.token,'participate',group,live,{participation:participation(replacement.privateKey)});
+ const after=await test.run(c.token,'status',group,live);assert.equal(after.frozen.commitment,original.frozen.commitment);assert.equal(after.acknowledgements.length,1);
+ assert.equal(after.recovery[0].granted.fingerprint,fp);
+ console.log('COTIZ_DRAW_RECOVERY_DUAL_APPROVAL_FROZEN_KEYS_UNCHANGED_PASS');
  const historical=await cycle(),ha=await register(historical,a),hb=await register(historical,b),hc=await register(historical,c);
  const snap=await test.run(a.token,'snapshot',group,historical),at=roundTime(beacon.round)-600000;
  const m=makeManifest(snap.input,at,snap.trust),f={manifest:m,trust:snap.trust,commitment:commitment(m)};
@@ -62,6 +79,7 @@ try{
  await assert.rejects(test.run(foreign.token,'finalize',group,historical,{beacon}));
  await assert.rejects(test.run(c.token,'finalize',group,historical,{beacon:{...beacon,randomness:'0'.repeat(64)}}));
  const [result,replay]=await Promise.all([test.run(c.token,'finalize',group,historical,{beacon}),test.run(b.token,'finalize',group,historical,{beacon})]);assert.deepEqual(result,replay);
+ const projected=await test.run(c.token,'proposed_turns',group,historical);assert.equal(projected.turns.length,4);assert.equal(projected.official,false);assert.deepEqual(projected.turns.map(x=>x.position),[1,2,3,4]);assert.equal(new Set(projected.turns.map(x=>x.member_id+':'+x.part_no)).size,4);
  assert.equal(result.order.length,4);assert.equal((await test.run(a.token,'verify',group,historical,{retainedCommitment:f.commitment})).cryptographicResultVerified,true);
  const docs=await test.run(c.token,'export',group,historical,{retainedCommitment:f.commitment});assert.equal(docs.length,4);assert.equal(Buffer.from(docs[3].data,'base64').subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.match(Buffer.from(docs[1].data,'base64').toString(),/^%PDF/);
  const dispute=signContest(m,hc.alias,'RESULT',sha('synthetic evidence'),Date.now(),c.key);

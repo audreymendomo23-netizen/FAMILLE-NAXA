@@ -52,12 +52,13 @@ const $=id=>document.getElementById(id),msg=s=>$('message').textContent=s,show=(
 const keyId=()=>actor+':'+selected.cycle_id+':key',receiptId=()=>actor+':'+selected.cycle_id+':freeze';
 async function api(path,data={}){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)});const x=await r.json();if(!r.ok)throw Error(x.error||'Opération refusée');return x}
 const call=(action,payload={})=>api('/api/draw',{action,group:selected.group_id,cycle:selected.cycle_id,payload});
-async function deviceKey(create=false){
- let k=await read(keyId());if(k||!create)return k;
+async function deviceKey(create=false,recovery=false){
+ const storageKey=keyId()+(recovery?':recovery':'');
+ let k=await read(storageKey);if(k||!create)return k;
  ensure(crypto.subtle&&isSecureContext,'Ce navigateur ne permet pas les signatures sécurisées');
  const pair=await crypto.subtle.generateKey(p256,false,['sign','verify']);
  const raw=await crypto.subtle.exportKey('spki',pair.publicKey),pem='-----BEGIN PUBLIC KEY-----\n'+base64(raw)+'\n-----END PUBLIC KEY-----\n';
- k={privateKey:pair.privateKey,pem};try{await retain(keyId(),k)}catch{const existing=await read(keyId());ensure(existing,'Impossible de conserver la clé sur cet appareil');return existing}return k;
+ k={privateKey:pair.privateKey,pem};try{await retain(storageKey,k)}catch{const existing=await read(storageKey);ensure(existing,'Impossible de conserver la clé sur cet appareil');return existing}return k;
 }
 async function keepFreeze(f){
  await validateFrozen(f);const old=await read(receiptId());
@@ -71,6 +72,11 @@ async function render(){
  $('timing').textContent=s.frozen?'Tirage prévu : '+new Date(roundTime(s.frozen.manifest.round)).toLocaleString('fr-FR'):'';$('commitment').textContent=s.frozen?'Engagement : '+s.frozen.commitment:'';
  show('join',!s.alias&&!s.frozen);show('freeze',s.role==='organizer'&&!s.frozen);show('approve',s.state==='FROZEN_WAITING_APPROVALS'&&((s.role==='organizer'&&!s.approvals[0])||(s.role==='controller'&&s.approvals[0]&&!s.approvals[1])));
  show('participate',!!s.frozen&&s.ownParts>0&&s.serverTime<roundTime(s.frozen.manifest.round)&&!s.acknowledgements.some(a=>a.actor===s.alias));show('finalize',s.state==='COMMITTED_WAITING_BEACON'&&s.serverTime>=roundTime(s.frozen.manifest.round));
+ const recovery=s.recovery?.find(x=>x.request.alias===s.alias),localKey=await deviceKey(),recoveredKey=await deviceKey(false,true);
+ show('recover',!!s.frozen&&s.role==='member'&&!!s.alias&&!localKey&&!recovery&&s.serverTime<roundTime(s.frozen.manifest.round));
+ $('recoveries').replaceChildren();
+ for(const item of s.recovery||[]){const p=document.createElement('p');p.textContent='Reprise appareil '+item.request.alias+' : '+(item.granted?'autorisée':'en attente des deux validations');$('recoveries').append(p);if(['organizer','controller'].includes(s.role)&&!item[s.role]&&s.serverTime<roundTime(s.frozen.manifest.round)){const b=document.createElement('button');b.textContent='Autoriser la reprise ('+s.role+')';b.onclick=()=>void run(async()=>{const key=await deviceKey();ensure(key,'Clé de validation indisponible');const req=item.request;await call('recover_approve',{role:s.role,alias:req.alias,signature:await sig(key.privateKey,[VERSION,'RECOVER_'+s.role.toUpperCase(),selected.group_id,selected.cycle_id,s.frozen.commitment,req.alias,req.fingerprint])});await render()});$('recoveries').append(b)}}
+ if(recovery?.granted)show('participate',s.ownParts>0&&!!recoveredKey&&s.serverTime<roundTime(s.frozen.manifest.round)&&!s.acknowledgements.some(a=>a.actor===s.alias));
  show('roster',!!s.frozen);$('own-entries').replaceChildren();
  if(s.frozen){const retained=await keepFreeze(s.frozen);$('proof-origin').textContent=retained.origin==='imported'?'Preuve importée : antériorité indépendante non prouvée.':'Preuve conservée sur ce téléphone. Téléchargez-en une copie.';ensure(s.frozen.manifest.entries.filter(e=>e[0]===s.alias).length===s.ownParts,'ALERTE : mes parts ne correspondent pas au gel');for(const [alias,part] of s.frozen.manifest.entries.filter(e=>e[0]===s.alias)){const li=document.createElement('li');li.textContent='Part '+part;$('own-entries').append(li)}}
  show('result-panel',s.state==='RESULT_PUBLISHED');$('order').replaceChildren();
@@ -89,7 +95,8 @@ $('refresh').onclick=()=>void run(render);
 $('join').onclick=()=>void run(async()=>{const k=await deviceKey(true),fp=await fingerprint(k.pem);await call('register_key',{publicKey:k.pem,signature:await sig(k.privateKey,[VERSION,'REGISTER',selected.group_id,selected.cycle_id,actor,fp])});await render();msg('Téléphone inscrit. Vos parts seront vérifiées au gel.')});
 $('freeze').onclick=()=>void run(async()=>{await call('freeze');await render()});
 $('approve').onclick=()=>void run(async()=>{const k=await deviceKey(),s=state;ensure(k,'Clé du téléphone indisponible');await keepFreeze(s.frozen);const a={role:s.role,actor:s.alias,at:s.serverTime};a.signature=await sig(k.privateKey,[VERSION,'APPROVE',s.frozen.commitment,a.role,a.actor,a.at]);await call('approve',{approval:a});await render()});
-$('participate').onclick=()=>void run(async()=>{const k=await deviceKey(),s=state;ensure(k,'Clé du téléphone indisponible');await keepFreeze(s.frozen);const a={actor:s.alias,commitment:s.frozen.commitment,at:s.serverTime};a.signature=await sig(k.privateKey,[VERSION,'PARTICIPATE',a.commitment,a.actor,a.at]);await call('participate',{participation:a});await render();msg('Votre participation est enregistrée.')});
+$('recover').onclick=()=>void run(async()=>{const s=state,k=await deviceKey(true,true),fp=await fingerprint(k.pem);await call('recover_request',{publicKey:k.pem,signature:await sig(k.privateKey,[VERSION,'RECOVER_REQUEST',selected.group_id,selected.cycle_id,s.frozen.commitment,s.alias,fp])});await render();msg('Demande de reprise enregistrée. Deux validations sont nécessaires.')});
+$('participate').onclick=()=>void run(async()=>{const s=state,granted=s.recovery?.some(x=>x.request.alias===s.alias&&x.granted),k=await deviceKey(false,!!granted);ensure(k,'Clé du téléphone indisponible');await keepFreeze(s.frozen);const a={actor:s.alias,commitment:s.frozen.commitment,at:s.serverTime};a.signature=await sig(k.privateKey,[VERSION,'PARTICIPATE',a.commitment,a.actor,a.at]);await call('participate',{participation:a});await render();msg('Votre participation est enregistrée.')});
 $('finalize').onclick=()=>void run(async()=>{await call('finalize');await render()});
 function downloadBlob(data,name,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 $('save-freeze').onclick=()=>void run(async()=>{const saved=await read(receiptId());ensure(saved,'Aucune preuve de gel');downloadBlob(JSON.stringify({version:VERSION,frozen:saved.frozen},null,2),'cotiz_draw_gel_'+selected.cycle_id+'.json','application/json')});

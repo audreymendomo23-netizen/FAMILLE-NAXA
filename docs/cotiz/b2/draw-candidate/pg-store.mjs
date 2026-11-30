@@ -71,6 +71,9 @@ export class PgDraw{
   const now=async()=>Number((await one('select floor(extract(epoch from clock_timestamp())*1000)::bigint::text as t')).t);
   const keyRow=await one('select alias,public_key,fingerprint from public.cz_draw_keys where cycle_id=$1 and member_id=$2',[cycle,actor]);
   const frozen=await get('freeze');
+  // Recovery is an append-only authorization, never a replacement of a frozen identity.
+  const recoveryRequest=keyRow?await get('recovery_request:'+keyRow.alias):null;
+  const recoveryGranted=keyRow?await get('recovery_granted:'+keyRow.alias):null;
   const assertDraft=()=>assert(c.state==='draft'&&c.rules_version===g.version&&['random','draw'].includes(g.method),'DRAW_RULE_OR_STATE_CHANGED');
   if(action==='register_key'){
    assertDraft();const k=publicKey(payload.publicKey);
@@ -107,11 +110,46 @@ export class PgDraw{
    const counts=await one('select count(*)::int as members,count(k.member_id)::int as registered from public.cz_b1_memberships m join public.cz_b1_profiles p on p.id=m.member_id left join public.cz_draw_keys k on k.cycle_id=$2 and k.member_id=m.member_id where m.group_id=$1 and m.active and p.verified and p.phone_verified',[group,cycle]);
    const acknowledgements=await q("select data from public.cz_draw_events where cycle_id=$1 and event_key like 'participation:%' order by event_key",[cycle]);
    const role=manager?'organizer':keyRow&&frozen?.trust?.controller?.id===keyRow.alias?'controller':'member';
-   return {alias:keyRow?.alias??null,role,ownParts,counts,timestampConfigured:!!this.timestampTrust,timestamp:await get('timestamp'),acknowledgements:acknowledgements.map(x=>x.data),serverTime:await now(),state:result?'RESULT_PUBLISHED':!frozen?'WAITING_FOR_FREEZE':approvals.every(Boolean)?'COMMITTED_WAITING_BEACON':await now()>roundTime(frozen.manifest.round)-120000?'EXPIRED_NO_REROLL':'FROZEN_WAITING_APPROVALS',frozen,approvals,disputes,official:false,financialActivity:false};
+   const requests=await q("select data from public.cz_draw_events where cycle_id=$1 and event_key like 'recovery_request:%' order by event_key",[cycle]);
+   const recoveries=await Promise.all(requests.map(async x=>({request:x.data,organizer:await get('recovery_organizer:'+x.data.alias),controller:await get('recovery_controller:'+x.data.alias),granted:await get('recovery_granted:'+x.data.alias)})));
+   return {alias:keyRow?.alias??null,role,ownParts,counts,timestampConfigured:!!this.timestampTrust,timestamp:await get('timestamp'),recovery:recoveries.filter(x=>x.request.alias===keyRow?.alias||role!=='member'),acknowledgements:acknowledgements.map(x=>x.data),serverTime:await now(),state:result?'RESULT_PUBLISHED':!frozen?'WAITING_FOR_FREEZE':approvals.every(Boolean)?'COMMITTED_WAITING_BEACON':await now()>roundTime(frozen.manifest.round)-120000?'EXPIRED_NO_REROLL':'FROZEN_WAITING_APPROVALS',frozen,approvals,disputes,official:false,financialActivity:false};
   }
   assert(frozen,'NOT_FROZEN');const {manifest:m,trust}=frozen;validateTrust(trust,m);assert(frozen.commitment===commitment(m),'INVALID_COMMITMENT');
   const receipt=async()=>{const approvals=await Promise.all(['organizer','controller'].map(get));return validateReceipt({manifest:m,commitment:frozen.commitment,approvals},trust)};
   if(action==='receipt')return receipt();
+  const recoveryMessage=(kind,req)=>encoded([VERSION,kind,group,cycle,frozen.commitment,req.alias,req.fingerprint]);
+  if(action==='recover_request'){
+   assert(keyRow&&keyRow.alias!==trust.organizer.id&&keyRow.alias!==trust.controller.id,'RECOVERY_ROLE_FORBIDDEN');
+   const k=publicKey(payload.publicKey),req={alias:keyRow.alias,publicKey:k.pem,fingerprint:k.fingerprint};
+   assert(k.fingerprint!==keyRow.fingerprint&&typeof payload.signature==='string'&&/^[a-f0-9]{128}$/.test(payload.signature)&&verifyMessage(k.key,recoveryMessage('RECOVER_REQUEST',req),Buffer.from(payload.signature,'hex')),'BAD_RECOVERY_PROOF');
+   assert(!await get('result')&&await now()<roundTime(m.round),'PARTICIPATION_CLOSED');
+   const duplicate=await one('select 1 from public.cz_draw_keys where cycle_id=$1 and fingerprint=$2',[cycle,k.fingerprint]);assert(!duplicate,'RECOVERY_KEY_IN_USE');
+   const other=await one("select 1 from public.cz_draw_events where cycle_id=$1 and event_key like 'recovery_request:%' and data->>'fingerprint'=$2 and data->>'alias'<>$3",[cycle,k.fingerprint,keyRow.alias]);assert(!other,'RECOVERY_KEY_IN_USE');
+   return put('recovery_request:'+keyRow.alias,req);
+  }
+  if(action==='recover_approve'){
+   const live=await snapshot();validateTrust(live.trust,m);
+   const role=payload.role;
+   assert(['organizer','controller'].includes(role)&&keyRow?.alias===trust[role].id&&(role==='organizer'?manager:actor===live.controllerId),'ROLE_FORBIDDEN');
+   assert(typeof payload.alias==='string'&&ALIAS.test(payload.alias),'INVALID_MEMBER');
+   const req=await get('recovery_request:'+payload.alias);assert(req&&req.alias!==trust.organizer.id&&req.alias!==trust.controller.id,'RECOVERY_ROLE_FORBIDDEN');
+   assert(!await get('result')&&await now()<roundTime(m.round),'PARTICIPATION_CLOSED');
+   assert(typeof payload.signature==='string'&&/^[a-f0-9]{128}$/.test(payload.signature)&&verifyMessage(publicKey(trust[role].publicKey).key,recoveryMessage('RECOVER_'+role.toUpperCase(),req),Buffer.from(payload.signature,'hex')),'BAD_RECOVERY_PROOF');
+   const decision=await put('recovery_'+role+':'+req.alias,{role,signature:payload.signature});
+   const o=await get('recovery_organizer:'+req.alias),c=await get('recovery_controller:'+req.alias);
+   if(o&&c)await put('recovery_granted:'+req.alias,{...req,organizer:o,controller:c});
+   return decision;
+  }
+  if(action==='proposed_turns'){
+   const result=await get('result');assert(result,'NO_RESULT');
+   const live=await snapshot();validateTrust(live.trust,m);
+   await verifyCertificate(result,trust,frozen.commitment);
+   const rows=await q('select alias,member_id from public.cz_draw_keys where cycle_id=$1',[cycle]);
+   const byAlias=new Map(rows.map(x=>[x.alias,x.member_id]));
+   const turns=result.order.map(([alias,part],index)=>({position:index+1,member_id:byAlias.get(alias),part_no:part}));
+   assert(turns.every(x=>uuid(x.member_id)),'ELIGIBILITY_SNAPSHOT_MISMATCH');
+   return {cycle_id:cycle,commitment:frozen.commitment,turns,official:false,financialActivity:false};
+  }
   if(action==='timestamp_request'){
    assert(this.timestampTrust,'TIMESTAMP_TRUST_UNCONFIGURED');
    assert(await now()<roundTime(m.round)-60000,'TIMESTAMP_OUTSIDE_WINDOW');
@@ -131,7 +169,9 @@ export class PgDraw{
    const a=payload.participation;
    assert(a&&keyRow&&a.actor===keyRow.alias&&a.commitment===frozen.commitment&&Number.isSafeInteger(a.at)&&a.at>=m.frozenAt&&typeof a.signature==='string'&&/^[a-f0-9]{128}$/.test(a.signature),'PARTICIPATION_FORBIDDEN');
    const expected=trust.members.find(x=>x.id===a.actor);assert(expected&&expected.parts>0,'NO_ELIGIBLE_PART');
-   assert(verifyMessage(publicKey(expected.publicKey).key,encoded([VERSION,'PARTICIPATE',frozen.commitment,a.actor,a.at]),Buffer.from(a.signature,'hex')),'BAD_PARTICIPATION_SIGNATURE');
+   const signingKey=recoveryGranted?.publicKey??expected.publicKey;
+   if(recoveryGranted){const req=recoveryRequest;assert(req&&req.fingerprint===recoveryGranted.fingerprint&&req.publicKey===recoveryGranted.publicKey&&verifyMessage(publicKey(trust.organizer.publicKey).key,recoveryMessage('RECOVER_ORGANIZER',req),Buffer.from(recoveryGranted.organizer.signature,'hex'))&&verifyMessage(publicKey(trust.controller.publicKey).key,recoveryMessage('RECOVER_CONTROLLER',req),Buffer.from(recoveryGranted.controller.signature,'hex')),'BAD_RECOVERY_PROOF');}
+   assert(verifyMessage(publicKey(signingKey).key,encoded([VERSION,'PARTICIPATE',frozen.commitment,a.actor,a.at]),Buffer.from(a.signature,'hex')),'BAD_PARTICIPATION_SIGNATURE');
    const old=await get('participation:'+a.actor);
    if(old){assert(isDeepStrictEqual(old,a),'IMMUTABLE_CONFLICT');return old}
    const time=await now();assert(a.at<=time&&time<roundTime(m.round)&&!await get('result'),'PARTICIPATION_CLOSED');
