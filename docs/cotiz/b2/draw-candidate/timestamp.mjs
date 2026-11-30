@@ -1,7 +1,7 @@
 // RFC 3161 timestamp verification; trust comes from server configuration, never the response.
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
-import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,writeFile,readFile,rm,mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {VERSION,validateReceipt,roundTime,sha} from './protocol.mjs';
@@ -22,11 +22,11 @@ export async function verifyTimestamp(receipt,trust,der,caPem){
  check(Buffer.isBuffer(der)&&der.length>0&&der.length<=256*1024,'TIMESTAMP_INVALID');
  check(typeof caPem==='string'&&caPem.includes('-----BEGIN CERTIFICATE-----')&&caPem.length<128*1024,'TIMESTAMP_TRUST_UNCONFIGURED');
  return temp(async d=>{
-  const path=join(d,'data'),reply=join(d,'response.tsr'),ca=join(d,'trust.pem');
+  const path=join(d,'data'),reply=join(d,'response.tsr'),ca=join(d,'trust.pem'),empty=join(d,'empty-trust');await mkdir(empty,{mode:0o700});
   await Promise.all([writeFile(path,data,{mode:0o600}),writeFile(reply,der,{mode:0o600}),writeFile(ca,caPem,{mode:0o600})]);
   let output;
   try{
-   await openssl(['ts','-verify','-data',path,'-in',reply,'-CAfile',ca,'-no-CApath','-no-CAstore']);
+   await openssl(['ts','-verify','-data',path,'-in',reply,'-CAfile',ca,'-CApath',empty,'-CAstore','file:'+empty]);
    output=(await openssl(['ts','-reply','-in',reply,'-text'])).stdout;
   }catch{throw Error('TIMESTAMP_SIGNATURE_OR_IMPRINT_INVALID')}
   const stamp=output.match(/^Time stamp:\s*(.+)$/m)?.[1],status=output.match(/^Status:\s*(.+)$/m)?.[1];

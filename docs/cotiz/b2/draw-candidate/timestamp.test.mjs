@@ -20,7 +20,7 @@ test('DRAW-06 RFC3161 signed imprint and timestamp window, pinned trust only',as
   await writeFile(join(d,'ext.cnf'),'basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=critical,timeStamping\n');
   run('x509','-req','-in','tsa.csr','-CA','ca.pem','-CAkey','ca.key','-CAcreateserial','-days','1','-extfile','ext.cnf','-out','tsa.pem');
   await writeFile(join(d,'serial'),'01\n');
-  await writeFile(join(d,'tsa.cnf'),'[tsa]\ndefault_tsa=fixture\n[fixture]\nserial=serial\ncrypto_device=builtin\nsigner_cert=tsa.pem\ncerts=ca.pem\nsigner_key=tsa.key\nsigner_digest=sha256\ndefault_policy=1.2.3.4.5\nother_policies=1.2.3.4.6\ndigests=sha256\naccuracy=secs:1\nordering=yes\ntsa_name=yes\ness_cert_id_chain=no\n');
+  await writeFile(join(d,'tsa.cnf'),'[tsa]\ndefault_tsa=fixture\n[fixture]\nserial=serial\ncrypto_device=builtin\nsigner_cert=tsa.pem\ncerts=ca.pem\nsigner_key=tsa.key\nsigner_digest=sha256\ndefault_policy=1.2.3.4.5\nother_policies=1.2.3.4.6\ndigests=sha256\naccuracy=secs:1\nordering=yes\ntsa_name=yes\ness_cert_id_chain=no\ness_cert_id_alg=sha256\n');
   const a=actor(1),b=actor(2),trust={group:id(10),cycle:id(20),rulesHash:sha('rules'),organizer:pub(a),controller:pub(b),members:[{...pub(a),parts:1},{...pub(b),parts:1}]};
   const now=Date.now()-1000;
   const m=makeManifest({group:trust.group,cycle:trust.cycle,rulesHash:trust.rulesHash,entries:[[a.id,1],[b.id,1]]},now,trust);
