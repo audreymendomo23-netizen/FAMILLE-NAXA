@@ -11,6 +11,10 @@ const secret="LOYABLE-application-fixture-only-000000000000";
 const ids={owner:crypto.randomUUID(),org:crypto.randomUUID(),site:crypto.randomUUID(),device:crypto.randomUUID(),provider:crypto.randomUUID(),mission:crypto.randomUUID()};
 const tickets=[],messages=new Map(),missions=[{id:ids.mission,title:"مهمة اختبار",category:"repair",city:"Douala",state:"draft"}],receipts=new Map();
 let deliveryEnabled=false,malformedTasks=true;
+const notificationFixture={id:crypto.randomUUID(),kind:"rent.due",created_at:"2026-11-30T06:00:00Z",read_at:null,archived_at:null};
+const preferences={push_enabled:true,quiet_start:null,quiet_end:null};
+const offlineCamera={id:crypto.randomUUID(),label:"Fixture camera offline",state:"discovered",protocol:"onvif",capabilities:["live"]};
+
 const destination=kind=>destinationReceiver({destination:kind,secret,rpc:async(fn,{p_id,p})=>{
  if(!deliveryEnabled)return null;const remote=kind==="naxa_support"?p.ticket_id:p.mission_id;
  if(!remote)return null;const old=receipts.get(p_id);if(old)return old.payload===JSON.stringify(p)?old.ref:null;
@@ -26,6 +30,13 @@ async function operation(op,p){
  if(op==="architecture_status")return ok({premium_entitled:false,multisite:false,multi_owner:false,multi_associate:false,revision:0});
  if(op==="architecture_members")return ok({members:[],sites:[{id:ids.site,name:"Fixture"}],units:[],buildings:[],grants:[],associate_scopes:[],proofs:[],proof_access:[],hierarchy:[],shares:[],payments:[]});
  if(op==="supervision_tasks"){if(malformedTasks){malformedTasks=false;return ok({rows:[]});}return ok({tasks:[]});}
+ if(op==="n6_notification_list"){assert.ok(Number.isInteger(p.offset));return ok({rows:Boolean(p.archived)===Boolean(notificationFixture.archived_at)?[notificationFixture]:[],unread:notificationFixture.read_at?0:1});}
+ if(op==="n6_notification_read"){assert.equal(p.event_id,notificationFixture.id);notificationFixture.read_at=new Date().toISOString();return ok({id:p.event_id});}
+ if(op==="n6_notification_archive"){assert.equal(p.event_id,notificationFixture.id);notificationFixture.archived_at=new Date().toISOString();return ok({id:p.event_id});}
+ if(op==="n6_notification_preferences"){if(Object.hasOwn(p,"push_enabled"))Object.assign(preferences,p);return ok(preferences);}
+ if(op==="n6_camera_inventory")return ok({rows:[offlineCamera]});
+ if(op==="n6_gateway_list"||op==="n6_camera_pending")return ok({rows:[]});
+ if(op==="n6_camera_history"){assert.equal(p.link_id,offlineCamera.id);return ok({rows:[]});}
  if(op==="n6_support_list")return ok({rows:tickets});
  if(op==="n6_support_create"){const t={id:p.event_id,subject:p.subject,category:p.category,state:"open",central_ref:null};tickets.push(t);messages.set(t.id,[{id:t.id,actor:ids.owner,body:p.message,internal:false,created_at:new Date().toISOString()}]);const d=await sendSupport({app:"loyable",kind:"ticket",ticket_id:t.id,requester_id:ids.owner,org_id:ids.org,subject:t.subject,category:t.category},{idempotencyKey:t.id});if(d.outcome==="acknowledged")t.central_ref=d.remoteRef;return ok({id:t.id,state:t.state});}
  if(op==="n6_support_messages")return ok({rows:messages.get(p.ticket_id)||[]});
@@ -55,6 +66,31 @@ let browser;try{
  await p.goto("http://127.0.0.1:4486/");await p.getByLabel("FR / EN / FF / AR").selectOption("ar");await p.getByText("سوق العقارات",{exact:true}).waitFor();assert.equal(await p.locator("html").getAttribute("dir"),"rtl");await p.getByLabel("معرّف LOYABLE").fill("LY-TEST01");await p.getByLabel("كلمة المرور",{exact:true}).fill("FixtureOnly123!");await p.getByRole("button",{name:"تسجيل الدخول",exact:true}).click();await p.getByRole("heading",{name:"مساحة المؤجر",exact:true}).waitFor();
  const taskPanel=p.getByRole("region",{name:/Tâches des concierges|مهام المشرفين|Caretaker tasks/});await taskPanel.getByRole("alert").waitFor();assert.equal(malformedTasks,false);await taskPanel.getByRole("button").first().click();await taskPanel.getByRole("alert").waitFor({state:"hidden"});assert.deepEqual(pageErrors,[],"Malformed supervision response must fail locally without destroying the workspace");checks.push("Invalid supervision response rejected and recovered");
  for(const label of ["إعلاناتي العقارية","البحث عن مقدمي الخدمات","مركز الصيانة","مهام مقدمي الخدمات","رسائل المهمة","كاميرات المراقبة NAXA"]){await p.getByRole("button",{name:label,exact:true}).click();await p.getByRole("heading",{name:label,exact:true}).waitFor();}assert.deepEqual(pageErrors,[],"Arabic render must remain exception-free");checks.push("Arabic RTL and six owner B5 destinations");
+ await p.getByRole("button",{name:"الإشعارات",exact:true}).click();
+ await p.getByRole("heading",{name:"الإشعارات (1)",exact:true}).waitFor();
+ const notifications=p.getByRole("heading",{name:/الإشعارات \(/}).locator("..");
+ await notifications.getByRole("button",{name:"تحديد كمقروء",exact:true}).click();
+ await p.getByRole("heading",{name:"الإشعارات (0)",exact:true}).waitFor();assert.ok(notificationFixture.read_at);
+ await notifications.getByRole("button",{name:"أرشفة",exact:true}).click();
+ await notifications.getByText("لا توجد نتائج",{exact:true}).waitFor();assert.ok(notificationFixture.archived_at);
+ await notifications.getByRole("checkbox",{name:"أرشفة",exact:true}).check();
+ await notifications.locator("article").waitFor();assert.equal(await notifications.getByRole("button",{name:"تحديد كمقروء",exact:true}).count(),0);
+ await notifications.getByRole("checkbox",{name:"إشعارات الهاتف",exact:true}).uncheck();
+ await notifications.locator('input[type="time"]').nth(0).fill("22:00");
+ assert.equal(await notifications.getByRole("button",{name:"حفظ",exact:true}).isDisabled(),true);
+ await notifications.locator('input[type="time"]').nth(1).fill("06:00");
+ const preferenceResponse=p.waitForResponse(r=>r.url().endsWith("/session/property_workspace")&&r.request().postDataJSON().operation==="n6_notification_preferences"&&r.request().postDataJSON().input.push_enabled===false);
+ await notifications.getByRole("button",{name:"حفظ",exact:true}).click();assert.equal((await preferenceResponse).ok(),true);assert.deepEqual(preferences,{push_enabled:false,quiet_start:"22:00",quiet_end:"06:00"});
+ checks.push("Notification read, archive, preferences and quiet hours through UI");
+ await p.getByRole("button",{name:"الأسئلة الشائعة",exact:true}).click();
+ const faq=p.getByRole("region",{name:"الأسئلة الشائعة",exact:true});
+ await faq.getByLabel("بحث",{exact:true}).fill("كيف أدخل");
+ await faq.getByText("كيف أدخل إلى حسابي؟",{exact:true}).click();await faq.getByText(/استخدم معرّف LOYABLE/).waitFor();checks.push("Arabic FAQ search and answer");
+ await p.getByRole("button",{name:"المراقبة بالفيديو",exact:true}).click();
+ const camera=p.getByText(offlineCamera.label,{exact:true}).locator("..");await camera.waitFor();
+ assert.equal(await camera.getByRole("button",{name:"مباشر",exact:true}).count(),0,"Unqualified camera must not show live playback");
+ const historyResponse=p.waitForResponse(r=>r.url().endsWith("/session/property_workspace")&&r.request().postDataJSON().operation==="n6_camera_history");
+ await camera.getByRole("button",{name:"السجل",exact:true}).click();assert.equal((await historyResponse).ok(),true);checks.push("Camera inventory, no false live for unqualified equipment, history request");
  await p.getByRole("button",{name:"الدعم",exact:true}).click();await p.getByLabel("الموضوع",{exact:true}).fill("طلب غير مؤكد");await p.getByLabel("الرسالة",{exact:true}).first().fill("رسالة اختبار أولى");await p.getByRole("button",{name:"إنشاء طلب",exact:true}).click();await p.getByText("بانتظار تأكيد NAXA",{exact:true}).waitFor();assert.equal(receipts.size,0);checks.push("No false support receipt while unavailable");
  deliveryEnabled=true;await p.getByLabel("الموضوع",{exact:true}).fill("طلب مؤكد");await p.getByLabel("الرسالة",{exact:true}).first().fill("رسالة اختبار ثانية");await p.getByRole("button",{name:"إنشاء طلب",exact:true}).click();await p.getByText("تم الاستلام لدى NAXA",{exact:true}).waitFor();const linked=tickets.find(x=>x.subject==="طلب مؤكد");assert.equal(linked.central_ref,linked.id);assert.ok(receipts.has(linked.id));messages.get(linked.id).push({id:crypto.randomUUID(),actor:null,body:"رد تجريبي من فريق NAXA",internal:false,created_at:new Date().toISOString()});await p.getByRole("button",{name:/طلب مؤكد/}).click();await p.getByText("رد تجريبي من فريق NAXA",{exact:true}).waitFor();checks.push("Signed support receipt and central reply displayed");
  await p.getByRole("button",{name:"مهام مقدمي الخدمات",exact:true}).click();const panel=p.locator(".b5-page");await panel.getByRole("button",{name:"بحث / تحديث",exact:true}).click();await panel.getByText("مهمة اختبار",{exact:false}).waitFor();await panel.getByRole("button",{name:"تحديد",exact:true}).click();await panel.getByRole("button",{name:"دعوة مقدم الخدمة",exact:true}).click();await panel.getByLabel("مرجع مقدم الخدمة",{exact:true}).fill(ids.provider);await panel.getByLabel("السبب / التفاصيل",{exact:true}).fill("إصلاح تجريبي");await panel.getByLabel("أؤكد هذه العملية").check();await panel.locator("form").getByRole("button",{name:"دعوة مقدم الخدمة",exact:true}).click();await panel.getByText(/acknowledged/).first().waitFor();assert.equal(missions[0].state,"acknowledged");assert.ok([...receipts.values()].some(x=>x.ref===ids.mission&&x.fn==="ly_bridge_ns_receive"));checks.push("Voluntary provider invitation and signed Services acknowledgement");
