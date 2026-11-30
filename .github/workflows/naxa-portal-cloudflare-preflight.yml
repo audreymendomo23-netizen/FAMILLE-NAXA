@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 92d6049cc59a550015448e72dd2adbeaf6d1ad9f
+          ref: dbd586b5a2f825fcc49541b863550422a7008f4b
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -24,7 +24,7 @@ jobs:
         id: pages
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED_SHA: 92d6049cc59a550015448e72dd2adbeaf6d1ad9f
+          EXPECTED_SHA: dbd586b5a2f825fcc49541b863550422a7008f4b
         run: |
           set -euo pipefail
           data="$(gh api "repos/$GITHUB_REPOSITORY/commits/$EXPECTED_SHA/check-runs?per_page=100" --jq '.check_runs | map(select(.app.id == 85455 and .app.slug == "cloudflare-workers-and-pages" and .name == "Cloudflare Pages: naxa-portal")) | sort_by(.id) | last // {}')"
@@ -74,7 +74,7 @@ jobs:
           const r=await p.request.get(process.env.ORIGIN+'/api/livechat');const d=await r.json();assert.ok((r.status()===503&&d.available===false)||(r.status()===200&&d.available===true));console.log('Hosted API status',r.status(),'available',d.available);
           if(d.available){const denial=await p.request.post(process.env.ORIGIN+'/api/livechat',{headers:{origin:'https://untrusted.invalid'},data:{action:'read'}});assert.equal(denial.status(),403);}
           else{const fallback=p.getByRole('button',{name:'Écrire au service client',exact:true});await fallback.waitFor({state:'visible'});await p.waitForFunction(()=>!document.querySelector('#central-support-form button[type=submit]').disabled);assert.equal(await p.locator('#chat-panel a[href="mailto:support@naxa.cm"]').count(),1);assert.match(await p.locator('#chat-notice').innerText(),/indisponible/);console.log('Hosted fallback visible and enabled; no message sent.');}
-          await p.keyboard.press('Escape');assert.equal(await p.locator('#chat-panel').isVisible(),false);assert.deepEqual(errors,[]);console.log('Hosted widget smoke PASS, no real message sent.');await p.emulateMedia({reducedMotion:'reduce'});await p.screenshot({path:'hosted-mobile.png',fullPage:true});await p.setViewportSize({width:1440,height:1000});await p.goto(process.env.ORIGIN);await p.locator('.hero img').evaluate(i=>i.decode());await p.screenshot({path:'hosted-desktop.png',fullPage:true});await p.goto(process.env.ORIGIN+'/solutions/bootik/');await p.screenshot({path:'hosted-bootik.png',fullPage:true});}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});
+          await p.keyboard.press('Escape');assert.equal(await p.locator('#chat-panel').isVisible(),false);assert.deepEqual(errors,[]);await p.goto(process.env.ORIGIN+'/carriere/');assert.equal(await p.locator('.career-opening:visible').count(),14);await p.locator('#career-department').selectOption('engineering');assert.equal(await p.locator('#career-count').innerText(),'1 offre');await p.goto(process.env.ORIGIN+'/en/carriere/developer/');assert.equal(await p.locator('main h1').innerText(),'Developer');assert.equal(await p.locator('main input[type=file]').count(),0);await p.goto(process.env.ORIGIN+'/solutions/bootik/');await p.locator('[data-experience-step="1"]').click();assert.equal(await p.locator('[data-experience-panel]:visible').getAttribute('data-experience-panel'),'1');assert.deepEqual(errors,[]);console.log('Hosted widget smoke PASS, no real message sent.');await p.emulateMedia({reducedMotion:'reduce'});await p.screenshot({path:'hosted-mobile.png',fullPage:true});await p.setViewportSize({width:1440,height:1000});await p.goto(process.env.ORIGIN);await p.locator('.hero-slide[data-active=true] img').evaluate(i=>i.decode());await p.screenshot({path:'hosted-desktop.png',fullPage:true});await p.goto(process.env.ORIGIN+'/solutions/bootik/');await p.screenshot({path:'hosted-bootik.png',fullPage:true});}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});
           NODE
 
       - name: Record stable production drift without mutating deployment

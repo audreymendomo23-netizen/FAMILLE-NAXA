@@ -18,3 +18,8 @@ Méthode : auditer, construire en bulk, vérifier contrats/applicatif/technique/
 - B5 : 14 postes × 2 langues, 28 fiches partageables, filtre contrat; dépôt et traitement RH non activés sans paramètres autorisés.
 - B7 : traduction des nouveaux libellés FR/EN, Fulfulde et revue humaine restent ouvertes.
 - B8/B9 : 120 routes prévues, nouvelle matrice de toutes les étapes produit/FAQ et fiches postes en FR/EN et deux résolutions. Captures et résultats CI à constater, validation humaine non acquise.
+
+
+## Passe 3 — preuves et qualification
+- V2 dbd586b5 : statiques 39/39, responsive 480/480, axe 120/120, 160 étapes produit, 56 fiches RH, preview a3257d65. B4 parcours illustratifs et B5 fiches/filtrage qualifiés; B8 contrôles Chromium verts, B9 preuves CI acquises mais validation humaine ouverte.
+- Qualification hébergée de cette révision et matrice trois moteurs lancées, résultats non anticipés. B1/B2/B3/B4/B5/B6/B7/B8/B9 restent ouverts sur critères résiduels; aucune note 10/10 sans preuve. Publication stable non autorisée.
