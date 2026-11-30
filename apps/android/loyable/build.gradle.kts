@@ -16,5 +16,23 @@ if (loyableFirebaseConfigured) {
     }
 }
 
-android { sourceSets.getByName("main").assets.srcDir("../../web/loyable/public"); namespace="cm.naxa.loyable"; compileSdk=35; defaultConfig { if (loyableFirebaseConfigured) { resValue("string", "google_app_id", loyableFirebase.getValue("APP_ID")); resValue("string", "gcm_defaultSenderId", loyableFirebase.getValue("SENDER")); resValue("string", "project_id", loyableFirebase.getValue("PROJECT")); resValue("string", "google_api_key", loyableFirebase.getValue("API_KEY")) }; applicationId="cm.naxa.loyable"; minSdk=26; targetSdk=35; versionCode=1; versionName="0.1.0"; testInstrumentationRunner="androidx.test.runner.AndroidJUnitRunner"; buildConfigField("String","LOYABLE_AUTH_URL",configString(System.getenv("LOYABLE_AUTH_URL") ?: "")); buildConfigField("String","LOYABLE_PUBLIC_KEY",configString(System.getenv("LOYABLE_PUBLIC_KEY") ?: "")); buildConfigField("String","LOYABLE_MARKETPLACE_URL",configString(System.getenv("LOYABLE_MARKETPLACE_URL") ?: "")) }; compileOptions { sourceCompatibility=JavaVersion.VERSION_17; targetCompatibility=JavaVersion.VERSION_17 }; kotlinOptions { jvmTarget="17" }; buildFeatures { compose=true; buildConfig=true } }
+// Permanent release signing is opt-in; debug CI continues to use its isolated certificate.
+val loyableSigning = listOf("STORE_FILE", "STORE_PASSWORD", "KEY_ALIAS", "KEY_PASSWORD")
+    .associateWith { providers.environmentVariable("LOYABLE_SIGNING_" + it).orElse("").get() }
+val loyableSigningConfigured = loyableSigning.values.any { it.isNotBlank() }
+if (loyableSigningConfigured) {
+    require(loyableSigning.values.all { it.isNotBlank() }) { "Incomplete LOYABLE release signing configuration" }
+    require(file(loyableSigning.getValue("STORE_FILE")).isFile) { "LOYABLE release keystore unavailable" }
+}
+android {
+    if (loyableSigningConfigured) {
+        val permanent = signingConfigs.create("loyablePermanent") {
+            storeFile = file(loyableSigning.getValue("STORE_FILE"))
+            storePassword = loyableSigning.getValue("STORE_PASSWORD")
+            keyAlias = loyableSigning.getValue("KEY_ALIAS")
+            keyPassword = loyableSigning.getValue("KEY_PASSWORD")
+        }
+        buildTypes.getByName("release").signingConfig = permanent
+    }
+    sourceSets.getByName("main").assets.srcDir("../../web/loyable/public"); namespace="cm.naxa.loyable"; compileSdk=35; defaultConfig { if (loyableFirebaseConfigured) { resValue("string", "google_app_id", loyableFirebase.getValue("APP_ID")); resValue("string", "gcm_defaultSenderId", loyableFirebase.getValue("SENDER")); resValue("string", "project_id", loyableFirebase.getValue("PROJECT")); resValue("string", "google_api_key", loyableFirebase.getValue("API_KEY")) }; applicationId="cm.naxa.loyable"; minSdk=26; targetSdk=35; versionCode=1; versionName="0.1.0"; testInstrumentationRunner="androidx.test.runner.AndroidJUnitRunner"; buildConfigField("String","LOYABLE_AUTH_URL",configString(System.getenv("LOYABLE_AUTH_URL") ?: "")); buildConfigField("String","LOYABLE_PUBLIC_KEY",configString(System.getenv("LOYABLE_PUBLIC_KEY") ?: "")); buildConfigField("String","LOYABLE_MARKETPLACE_URL",configString(System.getenv("LOYABLE_MARKETPLACE_URL") ?: "")) }; compileOptions { sourceCompatibility=JavaVersion.VERSION_17; targetCompatibility=JavaVersion.VERSION_17 }; kotlinOptions { jvmTarget="17" }; buildFeatures { compose=true; buildConfig=true } }
 dependencies { implementation("io.github.webrtc-sdk:android:150.7871.08"); implementation("androidx.media3:media3-exoplayer:1.5.1"); implementation("androidx.media3:media3-exoplayer-hls:1.5.1"); implementation("androidx.media3:media3-ui:1.5.1"); implementation(platform("com.google.firebase:firebase-bom:33.7.0")); implementation("com.google.firebase:firebase-messaging"); androidTestImplementation("androidx.test.ext:junit:1.2.1"); androidTestImplementation("androidx.test:runner:1.6.2"); androidTestImplementation("androidx.test:core:1.6.1"); androidTestImplementation(platform("androidx.compose:compose-bom:2024.10.01")); androidTestImplementation("androidx.compose.ui:ui-test-junit4"); debugImplementation("androidx.compose.ui:ui-test-manifest"); implementation("com.google.zxing:core:3.5.3"); implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"); testImplementation("junit:junit:4.13.2"); implementation(platform("androidx.compose:compose-bom:2024.10.01")); implementation("androidx.activity:activity-compose:1.9.3"); implementation("androidx.compose.ui:ui"); implementation("androidx.compose.material3:material3"); implementation(project(":core-android")); implementation("androidx.room:room-runtime:2.6.1"); implementation("androidx.room:room-ktx:2.6.1"); kapt("androidx.room:room-compiler:2.6.1") }

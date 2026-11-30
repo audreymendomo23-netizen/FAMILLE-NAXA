@@ -1932,3 +1932,7 @@ Révision 694b6238, campagne 46411522546 : 14/14 jobs SUCCESS, dont PostgreSQL p
 
 ### CAP-35 — configuration OAuth Web (30/11/2026)
 Client OAuth Web public fourni et confirmé par le propriétaire, projet loyable-5a66e : intégré comme valeur par défaut de la configuration Web, remplaçable par VITE_LOYABLE_GOOGLE_DRIVE_CLIENT_ID. Google Drive API activée, audience de test et scope drive.file confirmés par le propriétaire. Identifiant public uniquement, aucun secret ni jeton ajouté. Origine HTTPS autorisée et consentement/transfert réel encore à vérifier ; Android direct nécessite client distinct lié au certificat de signature réel (SHA-1), non attesté dans le dépôt. Aucun déploiement, aucune facturation, aucune modification Auth LOYABLE. Test de format ajouté.
+
+
+### Signature Android / OAuth Drive (30/11/2026)
+Révision 0381ba09 : six campagnes terminées SUCCESS (46416635312, 46416635287, 46416635411, 46416635296, 46416635466, 46416635320). La configuration Web est intégrée et qualifiée localement ; OAuth réel reste à démontrer. Firebase ne présente aucune empreinte SHA selon le propriétaire. Préparation Gradle de la signature release opt-in et workflow manuel de qualification de l'APK par comparaison du SHA-1 ; aucune clé générée ou installée, aucun secret ajouté, aucune signature réelle ni publication. Guide LOYABLE_SIGNATURE_ANDROID.md ; clé stable sous contrôle propriétaire, création après vérification d'une éventuelle clé antérieure. CI debug inchangée. Android Drive direct encore à intégrer.

@@ -1,0 +1,62 @@
+name: LOYABLE — signed APK private qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signed-apk:
+    if: github.ref == 'refs/heads/work/loyable-capitalisation-20261129'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: loyable-signing
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+          cache-disabled: true
+      - name: Build and verify release certificate
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.LOYABLE_SIGNING_KEYSTORE_B64 }}
+          LOYABLE_SIGNING_STORE_PASSWORD: ${{ secrets.LOYABLE_SIGNING_STORE_PASSWORD }}
+          LOYABLE_SIGNING_KEY_ALIAS: ${{ secrets.LOYABLE_SIGNING_KEY_ALIAS }}
+          LOYABLE_SIGNING_KEY_PASSWORD: ${{ secrets.LOYABLE_SIGNING_KEY_PASSWORD }}
+          EXPECTED_SHA1: ${{ vars.LOYABLE_SIGNING_SHA1 }}
+          LOYABLE_AUTH_URL: ${{ vars.LOYABLE_AUTH_URL }}
+          LOYABLE_PUBLIC_KEY: ${{ secrets.LOYABLE_PUBLIC_KEY }}
+          LOYABLE_MARKETPLACE_URL: ${{ vars.LOYABLE_MARKETPLACE_URL }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$KEYSTORE_B64"
+          test -n "$LOYABLE_SIGNING_STORE_PASSWORD"
+          test -n "$LOYABLE_SIGNING_KEY_ALIAS"
+          test -n "$LOYABLE_SIGNING_KEY_PASSWORD"
+          test -n "$EXPECTED_SHA1"
+          export LOYABLE_SIGNING_STORE_FILE="$RUNNER_TEMP/loyable-release.p12"
+          trap 'rm -f "$LOYABLE_SIGNING_STORE_FILE"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$LOYABLE_SIGNING_STORE_FILE"
+          unset KEYSTORE_B64
+          gradle --no-daemon :loyable:assembleRelease
+          apk=apps/android/loyable/build/outputs/apk/release/loyable-release.apk
+          test -s "$apk"
+          signer="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$signer"
+          "$signer" verify --print-certs "$apk" > "$RUNNER_TEMP/loyable-cert.txt"
+          actual="$(sed -n 's/^Signer #1 certificate SHA-1 digest: //p' "$RUNNER_TEMP/loyable-cert.txt" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          expected="$(printf '%s' "$EXPECTED_SHA1" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          [[ "$expected" =~ ^[A-F0-9]{40}$ && "$actual" == "$expected" ]]
+          grep -E '^Signer #1 certificate SHA-(1|256) digest:' "$RUNNER_TEMP/loyable-cert.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loyable-signed-apk
+          path: apps/android/loyable/build/outputs/apk/release/loyable-release.apk
+          if-no-files-found: error
+          retention-days: 3
