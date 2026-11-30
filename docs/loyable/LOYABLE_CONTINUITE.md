@@ -9,6 +9,8 @@
 
 ## 0. POINT DE REPRISE OBLIGATOIRE — 29 novembre 2026
 
+> **Dernier relevé vérifié (30 novembre 2026, révision 36d65060) :** 5/8 workflows verts, 2 rouge(s), 1 en cours. Campagne interconnexions/arabe 0/2 jobs, gate B5/B6 ouvert. Voir la section « Relevé de continuité — 30 novembre 2026 — qualification de 36d65060 » en fin de document ; elle prévaut sur les états historiques ci-dessous.
+
 **Lire cette section avant toute reprise IA. Règle impérative validée le 29 novembre : traiter chaque point rouge directement jusqu'au VERT démontré (code, interface si applicable, persistance, droits, recettes fonctionnelles positives et négatives, CI). Le jaune est un état transitoire, jamais un objectif de passe ni un motif de demander une nouvelle relance. Pendant les CI, traiter les autres écarts ; à chaque résultat disponible, examiner les journaux, corriger et relancer sans régression. Ne pas inventer de verdict, déclarer explicitement les dépendances ou blocages externes.** Elle remplace les anciens statuts de progression (les sections historiques restent des preuves). Branche active `work/loyable-capitalisation-20261129`, référence de base intégralement verte `3f4b92c9fdf405f4e96c2d5ba00840df98d3ceb4` ; extension N3 Storage/Web qualifiée sur `4924868b2adeece21c27dae453031714b7b53caf`. Ne jamais reconstruire un point vert ; seulement rejouer la non-régression. Si un échec apparaît, lire son journal, localiser l'assertion et corriger uniquement l'écart démontré. Ne jamais convertir un test local en validation de production. Un point jaune n'est pas terminé. Un point rouge est à construire ou reste bloqué sur le périmètre indiqué.
 
 | ID | Niveau / fonctionnalité | État | Preuve ou reprise exacte |
@@ -1775,3 +1777,39 @@ Contrôle direct de 37a00abfc : 7/7 workflows, 18/18 jobs, 2148/2148 HTTP B5, 38
 
 ### Qualification initiale du registre N6
 Candidat 07cb9ce02583183341bd1ce9e1fbf04a044ddacf : [contrat notification 46356516579](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46356516579) SUCCESS ; [N0 46356516474](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46356516474) 4/4 jobs SUCCESS. Le contrat testé est un planificateur sur candidats déjà autorisés, pas un résolveur serveur ni une livraison effective. Gate B6 ouvert ; ne pas déclarer CAP-08/09/34 ou CAP-30 verts. Aucun envoi réel ni déploiement.
+
+
+## Relevé de continuité — 30 novembre 2026 — qualification de 36d65060
+
+**Gate B5/B6 OUVERT.** Révision de code examinée : `36d65060c71d3f56c9374a4c195b0b01742361a8`. Vérification directe de GitHub Actions et des journaux, distincte de la couverture métier et des résultats historiques. Relevé actualisé : 5/8 workflows SUCCESS, 2 échec(s), 1 non terminés ; 62.5% de workflows réussis, **pas** un pourcentage de complétude B5. La campagne dédiée interconnexions/arabe est rouge (0/2 jobs).
+
+| Campagne | Preuve GitHub | État observé |
+|---|---|---|
+| Six parcours natifs historiques | [46363133225](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133225) | in_progress |
+| N0 | [46363133240](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133240) | success |
+| N6 contrat de routage | [46363133362](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133362) | success |
+| N1 fondation Web/Android | [46363133342](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133342) | success |
+| Firebase Android build | [46363133199](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133199) | success |
+| Campagne applicative ciblée (Web + Android) | [46363133368](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133368) | failure |
+| N1 Auth local / HTTP / Chromium | [46363133233](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133233) | success |
+| Android émulateur général | [46363133253](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133253) | failure |
+
+### Preuves positives, périmètre exact
+- Job [141662616286](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133362/job/141662616286) : 42 tests / 42 pass / 0 fail du registre N6. Contrat de routage pur, non preuve de persistance ou d'envoi réel.
+- Job [141662615914](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133233/job/141662615914) : SUCCESS ; `LOYABLE_B5_INTERACTION_MATRIX {"operations":39,"roles":7,"planned":2148,"passed":2148,"failed":0}` ; `LOYABLE_B5_POSITIVE_HTTP_PASS {"checks":38,"externalFixtures":true}`. Navigation Chromium B5 (public, locataire, bailleur, éditeur), responsable/associé, parcours historiques N2–N4, contrats, déclarations, relances, avances, refacturation, justificatifs, reçus, cautions, quittances, exports et authentification HTTPS réels sur pile locale. Le workflow applique N1–N5, pas le schéma N6 : ne pas étendre ce vert aux nouvelles fonctions SQL N6 ou aux fournisseurs réels. Les 2148 et 38 ne s'additionnent pas au nombre de workflows.
+- Fondation N1 : 2 jobs réussis ; N0 : 4 jobs réussis ; build Android Firebase : réussi, pas preuve d'une notification livrée.
+
+### Rouges — causes observées, hypothèses à départager
+1. [Web 141662616219](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133368/job/141662616219) : Vite/Chromium préparés ; script application-journey.mjs ligne 51, timeout 30 s sur bouton exact arabe « إعلاناتي العقارية ». Élément trouvé puis détaché du DOM. Vérifier événements React, session/rafraîchissement, erreurs console/pageerror et réponses fixture ; ne pas conclure à une simple temporisation ou masquer le problème en forçant le clic. Rejouer la navigation, vérifier le maintien de la session et du composant, puis poursuivre toutes les assertions de la campagne.
+2. [Android 141662616468](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133368/job/141662616468) : marketplaceArabicAndFaq, 1 test exécuté, échec ; assertion assertExists attend un nœud et en trouve deux pour Text + EditableText contenant « المدينة ». Hypothèse prioritaire : sélecteur trop large (libellé + champ). Inspecter arbre sémantique Compose, identifier le champ par rôle/testTag ou assertion exacte de sa fonction, ne pas supprimer une assertion ni déclarer le parcours vert. FAQ et autres assertions postérieures non démontrées.
+3. [Android général 141662616050](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46363133253/job/141662616050) : 12 tests démarrés, 1 échec signalé, même marketplaceArabicAndFaq et même assertion. Ce rouge est une conséquence de la même anomalie, pas une troisième cause indépendante. Ne pas affirmer 11 pass sans décompte XML des succès/skips.
+- 1 workflow(s) non terminé(s) au relevé ; aucun résultat anticipé.
+
+### Capitalisation des constructions depuis le précédent relevé
+- Commits `b60e5a31`, `cbda5452`, `983c0ba6`, `63ad36fa`, `beae2321`, `a2a6666c`, `cbb2102f`, `e8f2196e`, `33e6c601`, `e98e4c66`, `b48f0a08` : candidats N6, interfaces Web/Android, notifications, passerelle et vidéo (module interne NAXA), replay, RTC, partage d'écran consenti, pièces jointes, GPS et files externes. Construction != qualification.
+- `c451c95a`, `e19c0172`, `75b94b8d`, `36d65060` : dictionnaires arabes Web (370 entrées au relevé précédent, pas une mesure de traduction exhaustive), 9 pages du catalogue B5 sur Web et Android, 35 libellés historiques Android supplémentaires, RTL. Traductions historiques résiduelles, PDF et CGU/confidentialité arabes approuvées encore ouverts.
+- `3ca3d0f0`, `6b809ea7` : candidats émetteur/récepteur signés, reçus du support central, états de missions, devis et messages NAXA SERVICES. Adaptateurs destinataires stockés sur branche LOYABLE ; pas installés sur NAXA/NAXA SERVICES. Mapping réel des identités et prestataires, secrets/URL, autorisations réelles, remontée effective des réponses/états, interface du destinataire et preuve d'accusé réel non démontrés. Campagne ciblée repose sur fixtures synthétiques, n'a pas atteint ses validations d'interconnexion. Pas de faux accusé, pas de déploiement.
+- N6 SQL complet, worker, appareils physiques, push réellement reçu, RTC/replay réels et toutes les interactions nouvelles restent à qualifier. Les recettes techniques dédiées n'ont pas été volontairement lancées dans la passe de construction précédente ; workflows automatiques préexistants distincts.
+
+### Reprise impérative
+Priorité : corriger les deux causes applicatives par contradiction, relancer les deux jobs dédiés et la non-régression Android impactée, vérifier logs et assertions terminales ; ensuite compléter les résiduels et qualifier le chemin réel avec autorisation avant fermeture. Ne pas transformer un échec en vert par changement d'exigence. Dans la présente passe, demande limitée au contrôle et à la mise à jour de continuité : aucune correction, relance manuelle ni mise en production.
