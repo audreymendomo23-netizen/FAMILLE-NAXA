@@ -11,17 +11,18 @@ class DrawNativeLiveTest {
  @get:Rule val compose=createAndroidComposeRule<MainActivity>()
  private val group="90000000-0000-4000-8000-000000000011"
  private val cycle="90000000-0000-4000-8000-000000000012"
- private fun waitTag(tag:String){compose.waitUntil(45000){compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()}}
+ private fun waitTag(tag:String){try{compose.waitUntil(45000){compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("DRAW missing tag "+tag,e)}}
  private fun click(tag:String){waitTag(tag);compose.onNodeWithTag(tag).performScrollTo().performClick()}
  private fun input(tag:String,value:String){waitTag(tag);val node=compose.onNodeWithTag(tag);node.performScrollTo();node.performTextClearance();node.performTextInput(value)}
- private fun state(text:String){compose.waitUntil(45000){compose.onAllNodes(hasTestTag("draw-state") and hasText(text,substring=false)).fetchSemanticsNodes().isNotEmpty()}}
+ private fun state(text:String){try{compose.waitUntil(45000){compose.onAllNodes(hasTestTag("draw-state") and hasText(text,substring=false)).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("DRAW expected state "+text,e)}}
+ private fun visible(text:String){try{compose.waitUntil(45000){compose.onAllNodesWithText(text,substring=false).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("DRAW expected text "+text,e)}}
  private fun signIn(n:String){
-  compose.waitUntil(45000){compose.onAllNodesWithText("Connexion",substring=false).fetchSemanticsNodes().isNotEmpty()}
+  visible("Connexion")
   compose.onAllNodes(hasSetTextAction())[0].performScrollTo().performTextInput("+237000000"+n);compose.onAllNodes(hasSetTextAction())[1].performScrollTo().performTextInput("Cotiz-fixture-only-123!");compose.onNodeWithText("Se connecter",substring=false).performScrollTo().performClick()
-  compose.waitUntil(45000){compose.onAllNodesWithText("Finance",substring=false).fetchSemanticsNodes().isNotEmpty()}
+  visible("Identité contrôlée, sans garantie financière");visible("Finance")
   compose.onNodeWithText("Finance",substring=false).performScrollTo().performClick();click("finance-group-"+group);click("finance-cycle-"+cycle);waitTag("draw-state")
  }
- private fun signOut(){compose.onNodeWithText("Se déconnecter",substring=false).performScrollTo().performClick();compose.waitUntil(45000){compose.onAllNodesWithText("Connexion",substring=false).fetchSemanticsNodes().isNotEmpty()}}
+ private fun signOut(){compose.onNodeWithText("Se déconnecter",substring=false).performScrollTo().performClick();visible("Connexion")}
  @Test fun drawMeetingActualNativeThreeActorsAndMinutes(){
   signIn("212");state("Préparation")
   input("draw-eligibility","Registre des parts validé en réunion");click("draw-freeze");state("Liste figée")
@@ -32,7 +33,7 @@ class DrawNativeLiveTest {
   signIn("211");state("Officiel — validé en réunion");waitTag("draw-pv");compose.onNodeWithTag("draw-pv").assertIsEnabled()
   compose.onNodeWithTag("draw-freeze").assertDoesNotExist()
   input("draw-contest-note","Recours native DRAW depuis mon compte");click("draw-contest")
-  compose.waitUntil(45000){compose.onAllNodesWithText("Recours native DRAW depuis mon compte — pending",substring=false).fetchSemanticsNodes().isNotEmpty()}
+  visible("Recours native DRAW depuis mon compte — pending")
   signOut()
   // Verify the actual saved official result with a separately authenticated member session.
   val api=CotizApi(BuildConfig.COTIZ_B1_ENDPOINT)

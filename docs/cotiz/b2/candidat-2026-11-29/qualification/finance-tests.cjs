@@ -657,8 +657,9 @@
  });
 
  await check('B2_40_WEIGHTED_BALLOT_CONCURRENCY_AND_SCOPE',async()=>{
- const g=await collectiveFixture('vote','COTIZ:B2:quorum=100;majority=60;weight=parts'),c=await planFixture(g,'vote');
- await ok('b2_parts_set',{...c,member_id:b2controllerId,parts:2},uiToken);
+ const g=await collectiveFixture('vote','COTIZ:B2:quorum=100;majority=60;weight=parts'),c={...g,cycle_id:(await ok('b2_cycle_create',{...g,label:'Fixture weighted vote',mode:'vote',amount_xaf:100,due:'2027-04-01'},uiToken)).id};
+ await ok('b2_parts_set',{...c,member_id:b2memberId,parts:1},uiToken);await ok('b2_parts_set',{...c,member_id:b2controllerId,parts:2},uiToken);await ok('b2_turn_designate',{...c,member_id:b2memberId,part_no:1,position:1},uiToken);
+ assert.notEqual((await gateway('b2_parts_set',{...c,member_id:b2controllerId,parts:3},uiToken)).status,200);
  for(let n=1;n<=2;n++)await ok('b2_turn_designate',{...c,member_id:b2controllerId,part_no:n,position:n+1},uiToken);
  await ok('b2_decision_publish',c,uiToken);
  assert.notEqual((await gateway('b2_decision_vote',{...c,state:'yes'},uiToken)).status,200);
@@ -668,6 +669,7 @@
  assert.notEqual((await gateway('b2_decision_vote',{...c,state:'yes'},b2member)).status,200);
  await ok('b2_decision_finalize',c,b2controller);
  const row=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===c.cycle_id);assert.equal(Number(row.total_vote_weight),3);assert.equal(Number(row.cast_vote_weight),3);assert.equal(Number(row.decision_result.yes),2);assert.equal(row.decision_ballots,undefined);assert.equal(row.decision_weights,undefined);
+ await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);const opened=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===c.cycle_id);assert.equal(opened.state,'open');
  });
  await check('B2_41_STATEMENT_CSV_PREVIEW_IMPORT_AND_PERMISSIONS',async()=>{
  const g=await collectiveFixture('fixed','Fixture rule'),c=await planFixture(g,'fixed');
@@ -698,6 +700,7 @@
  const d=await ok('b2_case_create',{...c,kind:'goal',label:'Fixture withdrawal',category:'collective',amount_xaf:100,due:'2027-04-01',reviewer:b2controllerId,goal_access_rule:'Owner and partner',goal_withdrawal_rule:'remaining_to_owner'},b2member),q={...c,id:d.id};
  await ok('b2_goal_partner_offer',{...q,member_id:ownerId,partner_role:'both'},b2member);await ok('b2_goal_partner_decide',{...q,state:'accepted'},uiToken);
  const schedule=await ok('b2_schedule_add',{...q,due:'2027-03-01',amount_xaf:100,member_id:ownerId},b2member);
+ assert.notEqual((await gateway('b2_goal_withdraw_request',{...q,reason:'Owner cannot withdraw partner'},b2member)).status,200);
  const w=await ok('b2_goal_withdraw_request',{...q,reason:'Fixture withdrawal'},uiToken),review={...c,id:w.id,state:'approved',reason:'Fixture independent review'};
  assert.notEqual((await gateway('b2_goal_withdraw_review',review,b2member)).status,200);assert.notEqual((await gateway('b2_case_submit',q,b2member)).status,200);
  await ok('b2_goal_withdraw_review',review,b2controller);

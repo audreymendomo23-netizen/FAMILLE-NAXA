@@ -77,7 +77,17 @@ adb_ready
 adb reverse tcp:4443 tcp:4443
 adb reverse --list | grep -F 'tcp:4443 tcp:4443'
 if [ "${COTIZ_DRAW_ONLY:-0}" = 1 ]; then
- gradle -p "$LAB" --no-daemon --max-workers=2 -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.DrawNativeLiveTest :cotiz:connectedDebugAndroidTest
+ if ! gradle -p "$LAB" --no-daemon --max-workers=2 -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.DrawNativeLiveTest :cotiz:connectedDebugAndroidTest; then
+  python3 - "$LAB/apps/android/cotiz/build/outputs/androidTest-results" <<'PY'
+import pathlib,sys,xml.etree.ElementTree as ET
+for p in pathlib.Path(sys.argv[1]).rglob('TEST-*.xml'):
+    for f in ET.parse(p).getroot().iter('failure'):
+        print('DRAW_NATIVE_FIXTURE_FAILURE',f.get('type',''),f.get('message',''))
+        for line in (f.text or '').splitlines():
+            if 'DrawNativeLiveTest.kt:' in line: print(line)
+PY
+  exit 1
+ fi
  psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
 do $$begin
  if (select draw_record->>'state' from public.cz_b2_cycles where id='90000000-0000-4000-8000-000000000012') is distinct from 'official' then raise exception 'native official missing';end if;
