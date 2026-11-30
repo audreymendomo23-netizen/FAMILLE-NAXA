@@ -1,4 +1,5 @@
 import {fetchBeacon} from 'drand-client';
+import {ed25519} from '@noble/curves/ed25519';
 const VERSION='COTIZ-DRAW-v1',CHAIN={public_key:'868f005eb8e6e4ca0a47c8a77ceaa5309a47978a7c71bc5cce96366b5d7a569937c529eeda66c7293784a9402801af31',period:30,genesis_time:1595431050,hash:'8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce',groupHash:'176f93498eac9ca337150b46d21dd58673ea4e3581185f869672e59fa4cb390a',schemeID:'pedersen-bls-chained',metadata:{beaconID:'default'}};
 const enc=new TextEncoder(),bytes=v=>enc.encode(JSON.stringify(v)),hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join(''),unhex=s=>Uint8Array.from(s.match(/../g)||[],v=>parseInt(v,16));
 const hash=async b=>hex(await crypto.subtle.digest('SHA-256',b)),digest=v=>hash(bytes(v)),base64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -7,9 +8,15 @@ const roundTime=r=>(CHAIN.genesis_time+(r-1)*CHAIN.period)*1000;
 const commitment=m=>digest([VERSION,'COMMIT',m.chain,m.group,m.cycle,m.rulesHash,m.rule,m.frozenAt,m.round,m.entries,m.trustHash]);
 const spki=pem=>decode(pem.replace(/-----BEGIN PUBLIC KEY-----|-----END PUBLIC KEY-----|\s/g,''));
 const fingerprint=pem=>hash(spki(pem));
-const keyFor=pem=>crypto.subtle.importKey('spki',spki(pem),{name:'Ed25519'},false,['verify']);
-const sig=async (key,msg)=>hex(await crypto.subtle.sign('Ed25519',key,bytes(msg)));
-const signed=async(pem,msg,signature)=>/^[a-f0-9]{128}$/.test(signature)&&await crypto.subtle.verify('Ed25519',await keyFor(pem),unhex(signature),bytes(msg));
+const p256={name:'ECDSA',namedCurve:'P-256'},p256Sign={name:'ECDSA',hash:'SHA-256'};
+const sig=async (key,msg)=>hex(await crypto.subtle.sign(key.algorithm.name==='ECDSA'?p256Sign:'Ed25519',key,bytes(msg)));
+const signed=async(pem,msg,signature)=>{
+ if(!/^[a-f0-9]{128}$/.test(signature))return false;
+ const der=spki(pem),head=hex(der.subarray(0,12));
+ // Ed25519 verification only: older browsers do not need to store an Ed25519 private key.
+ if(der.length===44&&head==='302a300506032b6570032100')return ed25519.verify(unhex(signature),bytes(msg),der.subarray(12),{zip215:false});
+ try{return await crypto.subtle.verify(p256Sign,await crypto.subtle.importKey('spki',der,p256,false,['verify']),unhex(signature),bytes(msg))}catch{return false}
+};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const compare=(a,b)=>a[0]===b[0]?a[1]-b[1]:a[0]<b[0]?-1:1;
 async function validateFrozen(f){
@@ -48,7 +55,7 @@ const call=(action,payload={})=>api('/api/draw',{action,group:selected.group_id,
 async function deviceKey(create=false){
  let k=await read(keyId());if(k||!create)return k;
  ensure(crypto.subtle&&isSecureContext,'Ce navigateur ne permet pas les signatures sécurisées');
- const pair=await crypto.subtle.generateKey({name:'Ed25519'},false,['sign','verify']);
+ const pair=await crypto.subtle.generateKey(p256,false,['sign','verify']);
  const raw=await crypto.subtle.exportKey('spki',pair.publicKey),pem='-----BEGIN PUBLIC KEY-----\n'+base64(raw)+'\n-----END PUBLIC KEY-----\n';
  k={privateKey:pair.privateKey,pem};try{await retain(keyId(),k)}catch{const existing=await read(keyId());ensure(existing,'Impossible de conserver la clé sur cet appareil');return existing}return k;
 }

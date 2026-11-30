@@ -41,7 +41,10 @@ export function validateManifest(m){
 export function commitment(m){
  validateManifest(m);return digest([VERSION,'COMMIT',m.chain,m.group,m.cycle,m.rulesHash,m.rule,m.frozenAt,m.round,m.entries,m.trustHash]);
 }
-const asPublic=key=>{const k=createPublicKey(key);insist(k.asymmetricKeyType==='ed25519','KEY_NOT_ED25519');return k};
+export const allowedSigningKey=k=>k.asymmetricKeyType==='ed25519'||(k.asymmetricKeyType==='ec'&&k.asymmetricKeyDetails?.namedCurve==='prime256v1');
+const asPublic=key=>{const k=createPublicKey(key);insist(allowedSigningKey(k),'UNSUPPORTED_SIGNING_KEY');return k};
+export function signMessage(key,msg){insist(allowedSigningKey(key),'UNSUPPORTED_SIGNING_KEY');return key.asymmetricKeyType==='ed25519'?sign(null,msg,key):sign('sha256',msg,{key,dsaEncoding:'ieee-p1363'})}
+export function verifyMessage(key,msg,signature){insist(allowedSigningKey(key),'UNSUPPORTED_SIGNING_KEY');if(signature.length!==64)return false;return key.asymmetricKeyType==='ed25519'?verify(null,msg,key,signature):verify('sha256',msg,{key,dsaEncoding:'ieee-p1363'},signature)}
 const keyId=k=>sha(asPublic(k).export({type:'spki',format:'der'}));
 // A trusted group snapshot binds every eligible part and every role/key, not just submitted entries.
 export function trustDigest(trust){
@@ -65,12 +68,12 @@ export function validateTrust(trust,m){
 const approvalMessage=(m,role,actor,at)=>pack([VERSION,'APPROVE',commitment(m),role,actor,at]);
 export function signApproval(m,role,actor,at,privateKey){
  insist(['organizer','controller'].includes(role)&&isId(actor)&&integer(at),'INVALID_APPROVAL');
- return {role,actor,at,signature:sign(null,approvalMessage(m,role,actor,at),privateKey).toString('hex')};
+ return {role,actor,at,signature:signMessage(privateKey,approvalMessage(m,role,actor,at)).toString('hex')};
 }
 export function checkApproval(m,a,trust){
  validateTrust(trust,m);
  insist(exact(a,['role','actor','at','signature'])&&['organizer','controller'].includes(a.role)&&trust[a.role].id===a.actor&&integer(a.at)&&a.at>=m.frozenAt&&a.at<=roundTime(m.round)-APPROVAL_MARGIN&&isSig(a.signature),'INVALID_OR_LATE_APPROVAL');
- insist(verify(null,approvalMessage(m,a.role,a.actor,a.at),asPublic(trust[a.role].publicKey),Buffer.from(a.signature,'hex')),'BAD_APPROVAL_SIGNATURE');
+ insist(verifyMessage(asPublic(trust[a.role].publicKey),approvalMessage(m,a.role,a.actor,a.at),Buffer.from(a.signature,'hex')),'BAD_APPROVAL_SIGNATURE');
  return a;
 }
 export function validateReceipt(receipt,trust){
@@ -128,19 +131,19 @@ export async function verifyCertificate(c,trust,retainedCommitment){
 }
 const challengeMessage=(m,actor,code,evidenceHash,at)=>pack([VERSION,'CONTEST',commitment(m),actor,code,evidenceHash,at]);
 export function signContest(m,actor,code,evidenceHash,at,key){
- return {actor,code,evidenceHash,at,signature:sign(null,challengeMessage(m,actor,code,evidenceHash,at),key).toString('hex')};
+ return {actor,code,evidenceHash,at,signature:signMessage(key,challengeMessage(m,actor,code,evidenceHash,at)).toString('hex')};
 }
 export function checkContest(m,c,trust){
  validateTrust(trust,m);const member=trust.members.find(a=>a.id===c?.actor);
  insist(exact(c,['actor','code','evidenceHash','at','signature'])&&member&&['ELIGIBILITY','COMMITMENT','RESULT','OTHER'].includes(c.code)&&isHash(c.evidenceHash)&&integer(c.at)&&c.at>=roundTime(m.round)&&isSig(c.signature),'INVALID_CONTEST');
- insist(verify(null,challengeMessage(m,c.actor,c.code,c.evidenceHash,c.at),asPublic(member.publicKey),Buffer.from(c.signature,'hex')),'BAD_CONTEST_SIGNATURE');return c;
+ insist(verifyMessage(asPublic(member.publicKey),challengeMessage(m,c.actor,c.code,c.evidenceHash,c.at),Buffer.from(c.signature,'hex')),'BAD_CONTEST_SIGNATURE');return c;
 }
 const resolutionMessage=(m,c,actor,decision,noteHash,at)=>pack([VERSION,'RESOLVE',commitment(m),digest([c.actor,c.code,c.evidenceHash,c.at,c.signature]),actor,decision,noteHash,at]);
 export function signResolution(m,c,actor,decision,noteHash,at,key){
- return {actor,decision,noteHash,at,signature:sign(null,resolutionMessage(m,c,actor,decision,noteHash,at),key).toString('hex')};
+ return {actor,decision,noteHash,at,signature:signMessage(key,resolutionMessage(m,c,actor,decision,noteHash,at)).toString('hex')};
 }
 export function checkResolution(m,c,r,trust){
  checkContest(m,c,trust);
  insist(exact(r,['actor','decision','noteHash','at','signature'])&&r.actor===trust.controller.id&&r.actor!==c.actor&&['REJECTED','UPHELD_MANUAL_REVIEW'].includes(r.decision)&&isHash(r.noteHash)&&integer(r.at)&&r.at>=c.at&&isSig(r.signature),'INVALID_RESOLUTION');
- insist(verify(null,resolutionMessage(m,c,r.actor,r.decision,r.noteHash,r.at),asPublic(trust.controller.publicKey),Buffer.from(r.signature,'hex')),'BAD_RESOLUTION_SIGNATURE');return r;
+ insist(verifyMessage(asPublic(trust.controller.publicKey),resolutionMessage(m,c,r.actor,r.decision,r.noteHash,r.at),Buffer.from(r.signature,'hex')),'BAD_RESOLUTION_SIGNATURE');return r;
 }

@@ -2,7 +2,7 @@
 // No production configuration, no external deployment, no direct client database privileges.
 import {createPublicKey,verify,sign,randomBytes} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
-import {VERSION,sha,makeManifest,commitment,validateTrust,checkApproval,validateReceipt,roundTime,makeCertificate,verifyCertificate,checkContest,checkResolution,fetchFixedBeacon} from './protocol.mjs';
+import {allowedSigningKey,signMessage,verifyMessage,VERSION,sha,makeManifest,commitment,validateTrust,checkApproval,validateReceipt,roundTime,makeCertificate,verifyCertificate,checkContest,checkResolution,fetchFixedBeacon} from './protocol.mjs';
 import {exportDocuments} from './report.mjs';
 const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 const ALIAS=/^[a-f0-9]{32}$/;
@@ -12,12 +12,12 @@ const compact=x=>x.replaceAll('-','');
 const encoded=x=>Buffer.from(JSON.stringify(x));
 function publicKey(pem){
  assert(typeof pem==='string'&&pem.length<=256&&pem.startsWith('-----BEGIN PUBLIC KEY-----'),'INVALID_PUBLIC_KEY');
- const k=createPublicKey(pem);assert(k.asymmetricKeyType==='ed25519','KEY_NOT_ED25519');
+ const k=createPublicKey(pem);assert(allowedSigningKey(k),'UNSUPPORTED_SIGNING_KEY');
  return {key:k,pem:k.export({type:'spki',format:'pem'}),fingerprint:sha(k.export({type:'spki',format:'der'}))};
 }
 const registrationMessage=(group,cycle,actor,fp)=>encoded([VERSION,'REGISTER',group,cycle,actor,fp]);
 export function signRegistration(group,cycle,actor,pem,key){
- return sign(null,registrationMessage(group,cycle,actor,publicKey(pem).fingerprint),key).toString('hex');
+ return signMessage(key,registrationMessage(group,cycle,actor,publicKey(pem).fingerprint)).toString('hex');
 }
 export class PgDraw{
  constructor(pool,{apiUrl,anonKey}){
@@ -73,7 +73,7 @@ export class PgDraw{
   const assertDraft=()=>assert(c.state==='draft'&&c.rules_version===g.version&&['random','draw'].includes(g.method),'DRAW_RULE_OR_STATE_CHANGED');
   if(action==='register_key'){
    assertDraft();const k=publicKey(payload.publicKey);
-   assert(typeof payload.signature==='string'&&/^[a-f0-9]{128}$/.test(payload.signature)&&verify(null,registrationMessage(group,cycle,actor,k.fingerprint),k.key,Buffer.from(payload.signature,'hex')),'BAD_KEY_PROOF');
+   assert(typeof payload.signature==='string'&&/^[a-f0-9]{128}$/.test(payload.signature)&&verifyMessage(k.key,registrationMessage(group,cycle,actor,k.fingerprint),Buffer.from(payload.signature,'hex')),'BAD_KEY_PROOF');
    if(keyRow){assert(keyRow.fingerprint===k.fingerprint,'KEY_REPLACEMENT_FORBIDDEN');return {alias:keyRow.alias}}
    assert(!frozen,'DRAW_ALREADY_FROZEN');const alias=randomBytes(16).toString('hex');
    await db.query('insert into public.cz_draw_keys(cycle_id,member_id,alias,public_key,fingerprint) values($1,$2,$3,$4,$5)',[cycle,actor,alias,k.pem,k.fingerprint]);return {alias};
@@ -116,7 +116,7 @@ export class PgDraw{
    const a=payload.participation;
    assert(a&&keyRow&&a.actor===keyRow.alias&&a.commitment===frozen.commitment&&Number.isSafeInteger(a.at)&&a.at>=m.frozenAt&&typeof a.signature==='string'&&/^[a-f0-9]{128}$/.test(a.signature),'PARTICIPATION_FORBIDDEN');
    const expected=trust.members.find(x=>x.id===a.actor);assert(expected&&expected.parts>0,'NO_ELIGIBLE_PART');
-   assert(verify(null,encoded([VERSION,'PARTICIPATE',frozen.commitment,a.actor,a.at]),publicKey(expected.publicKey).key,Buffer.from(a.signature,'hex')),'BAD_PARTICIPATION_SIGNATURE');
+   assert(verifyMessage(publicKey(expected.publicKey).key,encoded([VERSION,'PARTICIPATE',frozen.commitment,a.actor,a.at]),Buffer.from(a.signature,'hex')),'BAD_PARTICIPATION_SIGNATURE');
    const old=await get('participation:'+a.actor);
    if(old){assert(isDeepStrictEqual(old,a),'IMMUTABLE_CONFLICT');return old}
    const time=await now();assert(a.at<=time&&time<roundTime(m.round)&&!await get('result'),'PARTICIPATION_CLOSED');
