@@ -55,7 +55,7 @@ async function statementXlsx(bytes:Uint8Array):Promise<string[][]>{
    if(type==='s'){if(!/^\d+$/.test(val)||Number(val)>=shared.length)statementFail();value=shared[Number(val)]}else if(type==='inlineStr'){value=statementText(inner)}else if(type===''||type==='n'||type==='str'||type==='d'){value=statementXmlText(val)}else if(val)statementFail();
    if(col>=5){if(value.trim())statementFail();continue}if(seen.has(col))statementFail();seen.add(col);row[col]=value;
   }
-  if(row.some(x=>x.trim())){if(rows.length&&/^\d{1,6}$/.test(row[3])){const n=Number(row[3]);if(n<61)statementFail();row[3]=new Date(Date.UTC(is1904?1904:1899,is1904?0:11,is1904?1:30)+n*86400000).toISOString().slice(0,10)}else if(rows.length&&/^\d{4}-\d{2}-\d{2}T00:00:00(?:\.000)?Z?$/.test(row[3]))row[3]=row[3].slice(0,10);rows.push(row);if(rows.length>101)statementFail()}
+  if(row.some(x=>x.trim())){if(rows.length&&/^\d{1,6}$/.test(row[3])){const n=Number(row[3]);if(!is1904&&n===60)statementFail();row[3]=new Date(Date.UTC(is1904?1904:1899,is1904?0:11,is1904?1:n<60?31:30)+n*86400000).toISOString().slice(0,10)}else if(rows.length&&/^\d{4}-\d{2}-\d{2}T00:00:00(?:\.000)?Z?$/.test(row[3]))row[3]=row[3].slice(0,10);rows.push(row);if(rows.length>101)statementFail()}
  }return rows
 }
 type CotizStatementRow={id:string;reference:string;observed_xaf:number;statement_date:string;proof_note:string};

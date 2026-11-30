@@ -552,8 +552,8 @@
  assert.notEqual((await gateway('b2_snapshot',g,v.access_token)).status,200);
  });
 
- async function collectiveFixture(mode,rule,extraRules='',periodicity=dossier.periodicity){
- const group=(await ok('group_draft',{...dossier,name:'Fixture '+mode,capacity_max:3,capacity_target:3,beneficiary_method:mode,periodicity,meeting_vote_rules:rule,rules:'Fixture rules; COTIZ:B2:substitution=consent; '+extraRules},uiToken)).id,g={group_id:group};
+ async function collectiveFixture(mode,rule,extraRules='',periodicity=dossier.periodicity,capacity=3){
+ const group=(await ok('group_draft',{...dossier,name:'Fixture '+mode,capacity_max:capacity,capacity_target:capacity,beneficiary_method:mode,periodicity,meeting_vote_rules:rule,rules:'Fixture rules; COTIZ:B2:substitution=consent; '+extraRules},uiToken)).id,g={group_id:group};
  await ok('group_submit',g,uiToken);for(const state of ['completeness','analysis','approved'])await ok('group_review',{...g,state,reason:'fixture'},adminToken);await ok('group_activate',g,uiToken);
  for(const [id,token] of [[b2memberId,b2member],[b2controllerId,b2controller]]){const i=await ok('invite',{...g,target:id},uiToken);await ok('invite_accept',{id:i.id,version:1,accept_rules:true},token)}
  const m=await ok('mandate_offer',{...g,target:b2controllerId,role:'controller'},uiToken);await ok('mandate_accept',{id:m.id,accept:true},b2controller);return g;
@@ -789,4 +789,126 @@
  assert.notEqual((await gateway('b2_cycle_close',c,b2controller)).status,200);
  await ok('b2_conditional_close_review',{...c,id:d.id,state:'approved',reason:'Fixture independent interim review'},b2controller);
  const z=await ok('b2_snapshot',g,b2controller);assert.equal(z.cycles.find(x=>x.id===c.cycle_id).state,'open');
+ });
+
+ await check('B2_50_REAL_XLSX_JSON_AND_REJECT_UNSAFE_WORKBOOK',async()=>{
+ const g=await collectiveFixture('fixed','Fixture spreadsheet'),c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===c.cycle_id);
+ const d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:100,method:'bank',reference:'FIXTURE-XLSX-050'},b2member);await ok('b2_proof',{...c,id:d.id,reason:'Fixture proof'},b2member);await ok('b2_confirm',{...c,id:d.id,reason:'Fixture confirmation'},uiToken);
+ const row={id:d.id,reference:'FIXTURE-XLSX-050',observed_xaf:100,statement_date:'2026-01-01',proof_note:'Fixture Excel row'};
+ const make=(flag='ok',date1904=false)=>require('node:child_process').execFileSync('python3',['-c',[
+ 'import io,sys,json,zipfile,datetime,xml.sax.saxutils as u',
+ 'r=json.loads(sys.argv[1]); flag=sys.argv[2]; old=sys.argv[3]=="true"; b=io.BytesIO()',
+ 'names=["id","reference","observed_xaf","statement_date","proof_note"]',
+ 'def cell(a,v): return "<c r=\\""+a+"\\" t=\\"inlineStr\\"><is><t>"+u.escape(str(v))+"</t></is></c>"',
+ 'head="".join(cell(chr(65+i)+"1",v) for i,v in enumerate(names))',
+ 'n=(datetime.date.fromisoformat(r["statement_date"])-datetime.date(1904,1,1) if old else datetime.date.fromisoformat(r["statement_date"])-datetime.date(1899,12,30)).days',
+ 'cells=cell("A2",r["id"])+cell("B2",r["reference"])+"<c r=\\"C2\\">"+("<f>50+50</f>" if flag=="formula" else "")+"<v>100</v></c><c r=\\"D2\\"><v>"+str(n)+"</v></c>"+cell("E2",r["proof_note"])',
+ 'sheet="<worksheet xmlns=\\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\\"><sheetData><row r=\\"1\\">"+head+"</row><row r=\\"2\\">"+cells+"</row>"+("<row r=\\"3\\">"+cells.replace("2\\"","3\\"")+"</row>" if flag=="duplicate" else "")+"</sheetData></worksheet>"',
+ 'with zipfile.ZipFile(b,"w",zipfile.ZIP_DEFLATED) as z:',
+ ' z.writestr("[Content_Types].xml","<Types xmlns=\\"http://schemas.openxmlformats.org/package/2006/content-types\\"><Default Extension=\\"rels\\" ContentType=\\"application/vnd.openxmlformats-package.relationships+xml\\"/><Default Extension=\\"xml\\" ContentType=\\"application/xml\\"/><Override PartName=\\"/xl/workbook.xml\\" ContentType=\\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\\"/><Override PartName=\\"/xl/worksheets/sheet1.xml\\" ContentType=\\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\\"/></Types>")',
+ ' z.writestr("_rels/.rels","<Relationships xmlns=\\"http://schemas.openxmlformats.org/package/2006/relationships\\"><Relationship Id=\\"rId1\\" Type=\\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\\" Target=\\"xl/workbook.xml\\"/></Relationships>")',
+ ' z.writestr("xl/workbook.xml","<workbook xmlns=\\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\\" xmlns:r=\\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\\"><workbookPr date1904=\\""+("1" if old else "0")+"\\"/><sheets><sheet name=\\"Statement\\" sheetId=\\"1\\" r:id=\\"rId1\\"/></sheets></workbook>")',
+ ' z.writestr("xl/_rels/workbook.xml.rels","<Relationships xmlns=\\"http://schemas.openxmlformats.org/package/2006/relationships\\"><Relationship Id=\\"rId1\\" Type=\\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\\" Target=\\"worksheets/sheet1.xml\\"/></Relationships>")',
+ ' z.writestr("xl/worksheets/sheet1.xml",sheet)',
+ 'sys.stdout.buffer.write(b.getvalue())'].join('\n'),JSON.stringify(row),flag,String(date1904)]).toString('base64');
+ const file={...c,file_name:'fixture.xlsx',file_data:make()};
+ for(const token of [uiToken,b2member,v.access_token])assert.notEqual((await gateway('b2_statement_preview',file,token)).status,200);
+ for(const flag of ['formula','duplicate'])assert.notEqual((await gateway('b2_statement_preview',{...file,file_data:make(flag)},b2controller)).status,200);
+ const preview=await ok('b2_statement_preview',file,b2controller);assert.deepEqual(preview.entries,[row]);
+ assert.deepEqual((await ok('b2_statement_preview',{...file,file_data:make('ok',true)},b2controller)).entries,[row]);
+ assert.deepEqual((await ok('b2_statement_preview',{...file,file_name:'fixture.json',file_data:Buffer.from(JSON.stringify([row])).toString('base64')},b2controller)).entries,[row]);
+ assert(!(await ok('b2_snapshot',g,b2controller)).reconciliation.some(x=>x.declaration_id===d.id));
+ await ok('b2_statement_import',{...c,entries:preview.entries},b2controller);
+ assert((await ok('b2_snapshot',g,b2controller)).reconciliation.some(x=>x.declaration_id===d.id&&x.state==='matched'));
+ console.log('COTIZ_B2_REAL_XLSX_1900_1904_JSON_AND_NEGATIVE_PASS');
+ });
+ await check('B2_51_CASH_HANDOVER_FRESH_INVENTORY_AND_ACCOUNT_MAPPING',async()=>{
+ const g=await collectiveFixture('fixed','Fixture handover'),c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const box=(await ok('b2_cash_create',{...c,label:'Fixture handover',cash_kind:'ordinary',member_id:ownerId},uiToken)).id,q={...c,cashbox_id:box,reason:'Fixture cash handover'};
+ const expected=[];
+ for(const [kind,dir,amount,debit,credit] of [['advance','in',100,'cash_documentary','advances_received'],['penalty','in',20,'cash_documentary','penalties'],['regularization','in',30,'cash_documentary','regularizations_received'],['expense','out',10,'expenses','cash_documentary']]){
+ const z=await ok('b2_cash_propose',{...q,movement_kind:kind,direction:dir,amount_xaf:amount},uiToken);await ok('b2_cash_review',{...q,id:z.id,state:'confirmed'},b2controller);expected.push({id:z.id,debit,credit,amount});
+ }
+ const p=await ok('b2_cash_delegate_request',{...q,member_id:b2memberId},uiToken);
+ assert.notEqual((await gateway('b2_cash_delegate_accept',{...c,id:p.id,state:'accepted'},uiToken)).status,200);
+ await ok('b2_cash_delegate_accept',{...c,id:p.id,state:'accepted'},b2member);
+ assert.notEqual((await gateway('b2_cash_delegate_review',{...c,id:p.id,state:'approved'},b2controller)).status,200);
+ const count=await ok('b2_cash_count',{...q,observed_xaf:140},uiToken);await ok('b2_cash_count_review',{...q,id:count.id},b2controller);
+ assert.notEqual((await gateway('b2_cash_delegate_review',{...c,id:p.id,state:'approved'},uiToken)).status,200);
+ await ok('b2_cash_delegate_review',{...c,id:p.id,state:'approved'},b2controller);
+ const sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.cashboxes.find(x=>x.id===box).responsible,b2memberId);assert.equal(Number(sn.cashboxes.find(x=>x.id===box).documented_balance_xaf),140);
+ for(const e of expected){const z=sn.documentary_accounts.find(x=>x.id===e.id);assert(z);assert.equal(z.debit,e.debit);assert.equal(z.credit,e.credit);assert.equal(Number(z.amount_xaf),e.amount);assert.equal(z.custody,false)}
+ assert.notEqual((await gateway('b2_cash_delegate_review',{...c,id:p.id,state:'approved'},b2controller)).status,200);
+ const movement=await ok('b2_cash_propose',{...q,movement_kind:'expense',direction:'out',amount_xaf:5},b2member);await ok('b2_cash_review',{...q,id:movement.id,state:'confirmed'},b2controller);
+ assert.equal(Number((await ok('b2_snapshot',g,b2member)).cashboxes.find(x=>x.id===box).documented_balance_xaf),135);
+ console.log('COTIZ_B2_HANDOVER_AND_DOCUMENTARY_ACCOUNT_MAPPING_PASS');
+ });
+ await check('B2_52_COMMITTEE_QUORUM_PRIVACY_AND_BOTH_APPEAL_MODES',async()=>{
+ const extra=[];for(const n of ['281','282','283']){const a=await reg(n),token=a.access_token,id=jwt(token).sub;await db.query('update public.cz_b1_profiles set verified=true,phone_verified=true where id=$1',[id]);extra.push({id,token})}
+ try{for(const [kind,policy] of [['loan','independent_committee'],['solidarity','same_committee']]){
+ const g=await collectiveFixture('fixed','Fixture committee','COTIZ:B2:'+kind+'_committee=100,60; COTIZ:B2:committee_appeal='+policy,dossier.periodicity,6);
+ for(const a of extra){const i=await ok('invite',{...g,target:a.id},uiToken);await ok('invite_accept',{id:i.id,version:1,accept_rules:true},a.token)}
+ const c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const payload={...c,kind,label:'Fixture committee',amount_xaf:100,due:'2027-04-01',reviewer:b2controllerId,...(kind==='loan'?{duration_months:2,contract_version:'fixture-v3',loan_conditions:'Documentary conditions',loan_cost_xaf:0,loan_commission_xaf:0,recovery_terms:'Documentary recovery'}:{second_reviewer:ownerId,solidarity_category:'other'})};
+ const d=await ok('b2_case_create',payload,b2member),q={...c,id:d.id};
+ if(kind==='loan')await ok('b2_schedule_add',{...q,due:'2027-03-01',amount_xaf:100},b2member);
+ assert.notEqual((await gateway('b2_case_submit',q,b2member)).status,200);
+ const first=[ownerId,extra[0].id],next=policy==='same_committee'?first:[extra[1].id,extra[2].id];
+ assert.notEqual((await gateway('b2_case_committee_publish',{...q,members:[ownerId,b2controllerId]},b2member)).status,200);
+ await ok('b2_case_committee_publish',{...q,members:first},b2member);await ok('b2_case_submit',q,b2member);
+ assert.notEqual((await gateway('b2_case_review',{...q,state:'recorded',...(kind==='solidarity'?{amount_xaf:50}:{})},b2controller)).status,200);
+ assert(!(await ok('b2_snapshot',g,extra[1].token)).cases.some(x=>x.id===d.id));
+ assert.notEqual((await gateway('b2_case_committee_vote',{...q,state:'yes'},extra[1].token)).status,200);
+ await ok('b2_case_committee_vote',{...q,state:'no',...(kind==='solidarity'?{amount_xaf:0}:{})},uiToken);
+ assert.notEqual((await gateway('b2_case_committee_finalize',q,b2controller)).status,200);
+ await db.query('update public.cz_b1_memberships set active=false where group_id=$1 and member_id=$2',[g.group_id,extra[0].id]);
+ try{assert.notEqual((await gateway('b2_case_committee_finalize',q,b2controller)).status,200)}finally{await db.query('update public.cz_b1_memberships set active=true where group_id=$1 and member_id=$2',[g.group_id,extra[0].id])}
+ await ok('b2_case_committee_vote',{...q,state:'yes',...(kind==='solidarity'?{amount_xaf:50}:{})},extra[0].token);
+ await ok('b2_case_committee_finalize',q,b2controller);
+ let row=(await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id);assert.equal(row.state,'disputed');const initial=row.committee_result;assert.equal(initial.financial_activity_enabled,false);assert.equal(row.committee_ballots,undefined);
+ assert.notEqual((await gateway('b2_case_committee_appeal',{...q,members:policy==='same_committee'?[extra[1].id,extra[2].id]:first},b2member)).status,200);
+ await ok('b2_case_committee_appeal',{...q,members:next},b2member);
+ if(policy==='independent_committee')assert(!(await ok('b2_snapshot',g,extra[0].token)).cases.some(x=>x.id===d.id));
+ const voters=policy==='same_committee'?[uiToken,extra[0].token]:[extra[1].token,extra[2].token];
+ for(const token of voters)await ok('b2_case_committee_vote',{...q,state:'yes',...(kind==='solidarity'?{amount_xaf:50}:{})},token);
+ await ok('b2_case_committee_finalize',q,b2controller);row=(await ok('b2_snapshot',g,b2member)).cases.find(x=>x.id===d.id);assert.equal(row.state,'recorded');assert.deepEqual(row.committee_initial_result,initial);assert.equal(row.financial_activity_enabled,false);assert(row.appeal_resolved_at);
+ assert.notEqual((await gateway('b2_case_committee_appeal',{...q,members:next},b2member)).status,200);
+ }}finally{for(const a of extra)await ok('logout',{},a.token)}
+ console.log('COTIZ_B2_COMMITTEE_QUORUM_REVOKED_MEMBER_SAME_AND_NEW_APPEAL_PASS');
+ });
+ await check('B2_53_WITHDRAWAL_POLICIES_AND_HISTORY',async()=>{
+ const g=await collectiveFixture('fixed','Fixture withdrawals'),c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ for(const policy of ['unpaid_only','settled_only']){
+ const d=await ok('b2_case_create',{...c,kind:'goal',label:'Fixture '+policy,category:'collective',amount_xaf:100,due:'2027-04-01',reviewer:b2controllerId,goal_access_rule:'Owner and partner',goal_withdrawal_rule:policy},b2member),q={...c,id:d.id};
+ await ok('b2_goal_partner_offer',{...q,member_id:ownerId,partner_role:'both'},b2member);await ok('b2_goal_partner_decide',{...q,state:'accepted'},uiToken);
+ const sch=await ok('b2_schedule_add',{...q,due:'2027-03-01',amount_xaf:100,member_id:ownerId},b2member);
+ const request=()=>ok('b2_goal_withdraw_request',{...q,reason:'Fixture withdrawal policy'},uiToken);
+ const cancelled=await request();await ok('b2_goal_withdraw_cancel',{...c,id:cancelled.id,reason:'Fixture cancelled'},uiToken);
+ if(policy==='settled_only'){
+ const premature=await request();assert.notEqual((await gateway('b2_goal_withdraw_review',{...c,id:premature.id,state:'approved',reason:'Fixture premature'},b2controller)).status,200);
+ await ok('b2_goal_withdraw_review',{...c,id:premature.id,state:'refused',reason:'Fixture refused'},b2controller);
+ await ok('b2_case_submit',q,b2member);await ok('b2_case_review',{...q,state:'recorded'},b2controller);
+ const ev=await ok('b2_schedule_declare',{...c,id:sch.id,amount_xaf:100},uiToken);await ok('b2_schedule_review',{...c,id:ev.id,state:'confirmed'},b2controller);
+ }
+ const req=await request();await ok('b2_goal_withdraw_review',{...c,id:req.id,state:'approved',reason:'Fixture approved'},b2controller);
+ const sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.cases.find(x=>x.id===d.id).goal_partner_state,'withdrawn');assert.equal(Number(sn.case_schedule.find(x=>x.id===sch.id).released_xaf),policy==='settled_only'?0:100);
+ assert.equal(Number(sn.case_schedule.find(x=>x.id===sch.id).confirmed_xaf),policy==='settled_only'?100:0);
+ assert(!(await ok('b2_snapshot',g,uiToken)).cases.some(x=>x.id===d.id));assert.notEqual((await gateway('b2_case_summary',q,uiToken)).status,200);
+ }
+ console.log('COTIZ_B2_GOAL_UNPAID_AND_SETTLED_WITHDRAWAL_PASS');
+ });
+ await check('B2_54_CLOSURE_RESTITUTION_NET_AND_GROSS_REPORT',async()=>{
+ const g=await collectiveFixture('fixed','Fixture net closure','COTIZ:B2:restitution=documentary; COTIZ:B2:restitution_effect=reopen'),c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===c.cycle_id);
+ async function declare(n,ref){const d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:n,method:'bank',reference:ref},b2member);await ok('b2_proof',{...c,id:d.id,reason:'Fixture proof'},b2member);await ok('b2_confirm',{...c,id:d.id,reason:'Fixture confirm'},uiToken);await ok('b2_reconcile',{...c,id:d.id,observed_xaf:n,reason:'Fixture bank reconciliation'},b2controller);return d}
+ const d=await declare(100,'FIXTURE-NET-054-A');for(const [effect,n] of [['preserve',10],['reopen',30]]){const rr=await ok('b2_restitution_request',{...c,id:d.id,amount_xaf:n,reason:'Fixture restitution',effect},b2member);await ok('b2_restitution_review',{...c,id:rr.id,state:'recorded',reason:'Fixture independent review'},b2controller)}
+ assert.equal(Number((await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.id===ob.id).remaining_xaf),30);
+ assert.notEqual((await gateway('b2_cycle_close_request',c,uiToken)).status,200);
+ await declare(30,'FIXTURE-NET-054-B');
+ const turn=(await ok('b2_snapshot',g,b2member)).turns.find(x=>x.cycle_id===c.cycle_id);await ok('b2_turn_remit',{...c,id:turn.id,reason:'Fixture handover'},b2controller);await ok('b2_turn_ack',{...c,id:turn.id},b2member);
+ await ok('b2_cycle_close_request',c,uiToken);await ok('b2_cycle_close',c,b2controller);
+ const report=(await ok('b2_snapshot',g,uiToken)).closure_reports.find(x=>x.cycle_id===c.cycle_id).report;
+ assert.equal(Number(report.expected_xaf),100);assert.equal(Number(report.confirmed_xaf),100);assert.equal(Number(report.reconciled_xaf),100);assert.equal(Number(report.gross_confirmed_xaf),130);assert.equal(Number(report.restituted_xaf),40);assert.equal(report.custody,false);
+ console.log('COTIZ_B2_NET_CLOSURE_GROSS_AND_RESTITUTION_PASS');
  });

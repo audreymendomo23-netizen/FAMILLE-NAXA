@@ -128,7 +128,7 @@ import os
 if os.environ.get('COTIZ_DRAW_ONLY')=='1':
     setup=extra[:extra.index(" await check('B2_02_")]
     helpers=extra[extra.index("async function collectiveFixture("):extra.index(" await check('B2_34_")]
-    draw=extra[extra.index(" await check('B2_46_"):]
+    draw=extra[extra.index(" await check('B2_46_"):extra.index(" await check('B2_50_")]
     extra=setup+'\n'+helpers+'\n'+draw
 import re,json
 # Guard exact registered IDs, not a stale hand-maintained total; fail on duplicates or absent scenarios.
