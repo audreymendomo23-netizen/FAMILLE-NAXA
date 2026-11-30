@@ -20,6 +20,13 @@ internal fun ownerQuestionTopic(question:String):String {
  "rent" to listOf("loyer","rent","ايجار","yoɓde cuudi")
  ).firstOrNull{(_,keys)->keys.any{q.contains(it)}}?.first?:"unknown"
 }
+internal fun validatedOwnerReport(r:JSONObject,month:String):JSONObject {
+ require(r.optString("month")==month&&r.optString("as_of").matches(Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}"))&&r.optString("method")=="due_cohort_not_cashflow"&&r.opt("no_dues") is Boolean)
+ val keys=listOf("expected","allocated","overdue","expenses","indicative_margin","units","occupied","vacant","expiring_30d","next_month_contractual")
+ val v=keys.associateWith{k->val raw=r.get(k);require(raw is Number||raw is String);val str=raw.toString();require(str.matches(Regex("-?[0-9]+")));str.toLong().also{require(it in -9007199254740991L..9007199254740991L);require(k=="indicative_margin"||it>=0)}}
+ require(v.getValue("occupied")+v.getValue("vacant")==v.getValue("units")&&v.getValue("allocated")-v.getValue("expenses")==v.getValue("indicative_margin")&&v.getValue("overdue")<=v.getValue("expected")&&r.getBoolean("no_dues")== (v.getValue("expected")==0L))
+ return r
+}
 @Composable internal fun OwnerInsightPanel(api:LoyableAuth,s:NativeSession,locale:String){
  if(s.role!="owner")return
  fun t(fr:String,en:String,ar:String,ff:String=fr)=when(locale){"en"->en;"ar"->ar;"ff-CM"->ff;else->fr}
@@ -29,7 +36,7 @@ internal fun ownerQuestionTopic(question:String):String {
  TextButton(enabled=!busy,onClick={site="";result=null;previous=null;answer=""}){Text(t("Tous les sites","All sites","جميع المواقع","Nokkuuji fuu")+if(site.isEmpty())" ✓" else "")}
  sites.forEach{x->TextButton(enabled=!busy,onClick={site=x.getString("id");result=null;previous=null;answer=""}){Text(x.getString("name")+if(site==x.getString("id"))" ✓" else "")}}
  OutlinedTextField(month,{month=it.take(7);result=null;previous=null;answer=""},enabled=!busy,label={Text(t("Mois (AAAA-MM)","Month (YYYY-MM)","الشهر","Lewru (YYYY-MM)"))})
- Button(enabled=!busy&&month.matches(Regex("[0-9]{4}-(0[1-9]|1[0-2])")),onClick={busy=true;msg="";result=null;scope.launch{try{val pair=withContext(Dispatchers.IO){val input:(String)->JSONObject={m->JSONObject().put("month",m).also{if(site.isNotBlank())it.put("site_id",site)}};api.transverse(s,"n6_owner_insights",input(month)) to api.transverse(s,"n6_owner_insights",input(YearMonth.parse(month).minusMonths(1).toString()))};result=pair.first;previous=pair.second;answer=""}catch(e:CancellationException){throw e}catch(_:Exception){msg=t("Analyse indisponible.","Analysis unavailable.","التحليل غير متاح","Ƴeewtagol heɓaaka.")}finally{busy=false}}}){Text(t("Analyser","Analyze","تحليل","Ƴeewto"))}
+ Button(enabled=!busy&&month.matches(Regex("[0-9]{4}-(0[1-9]|1[0-2])")),onClick={busy=true;msg="";result=null;scope.launch{try{val pair=withContext(Dispatchers.IO){val input:(String)->JSONObject={m->JSONObject().put("month",m).also{if(site.isNotBlank())it.put("site_id",site)}};api.transverse(s,"n6_owner_insights",input(month)) to api.transverse(s,"n6_owner_insights",input(YearMonth.parse(month).minusMonths(1).toString()))};val checked=validatedOwnerReport(pair.first,month);val prior=validatedOwnerReport(pair.second,YearMonth.parse(month).minusMonths(1).toString());result=checked;previous=prior;answer=""}catch(e:CancellationException){throw e}catch(_:Exception){msg=t("Analyse indisponible.","Analysis unavailable.","التحليل غير متاح","Ƴeewtagol heɓaaka.")}finally{busy=false}}}){Text(t("Analyser","Analyze","تحليل","Ƴeewto"))}
  result?.let{r->
   Text(r.optString("month")+" · "+r.optString("as_of"))
   listOf("expected" to t("Loyers attendus","Rent due","الإيجار المستحق","Yoɓde cuudi fadduɗe"),"allocated" to t("Loyers imputés","Allocated rent","الإيجار المخصص","Yoɓde cuudi winnditaaɗe"),"overdue" to t("Impayés échus","Overdue balances","المتأخرات","Yoɓde ɓooynde"),"expenses" to t("Dépenses enregistrées","Recorded expenses","النفقات","Kuutorgol ceede winnditaangol"),"indicative_margin" to t("Marge indicative (pas la trésorerie)","Indicative margin (not cash flow)","هامش تقديري","Keɓal miijo (wonaa ceede e juuɗe)")).forEach{(k,label)->Text(label+" : "+r.optString(k)+" FCFA")}

@@ -27,5 +27,5 @@
     "CAP01–40 full evidence matrix and uncovered combinations",
     "real external and physical device evidence, B8 excluded"
   ],
-  "replay_reason": "CAP35 dependency preview and media ordering; CAP36 Kotlin vocabulary and period tests"
+  "replay_reason": "CAP35 coherent snapshots, preflight conflicts and resume, strict 58 collections; CAP36 complete numeric report validation"
 }

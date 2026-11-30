@@ -4,3 +4,12 @@ const topics=[["overdue",["impay","retard","overdue","arrear","متاخر","ɓoo
 const blocked=["invente","confirme","effectue","supprime","execute","create payment","record payment","pay rent","invent","make payment","confirm payment","delete","ادفع","احذف","اكد"];
 export function topic(question){if(typeof question!=="string"||question.length>240)return "unknown";const q=normalizeQuestion(question);if(blocked.some(k=>q.includes(k)))return "unknown";return topics.find(([,keys])=>keys.some(k=>q.includes(k)))?.[0]??"unknown"}
 export function comparison(current,previous){if(!current||!previous||current.month===previous.month)throw Error("period");const delta={};for(const k of ["expected","allocated","overdue","expenses","indicative_margin"]){const read=x=>typeof x==="number"?x:typeof x==="string"&&/^-?\d+$/.test(x)?Number(x):NaN;const a=read(current[k]),b=read(previous[k]);if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||!Number.isSafeInteger(a-b))throw Error("number");delta[k]=a-b}return delta}
+
+export function validateReport(report,month){
+ const whole=x=>typeof x==="number"?x:typeof x==="string"&&/^-?\d+$/.test(x)?Number(x):NaN;
+ if(!report||report.month!==month||!/^\d{4}-\d{2}-\d{2}$/.test(report.as_of??"")||report.method!=="due_cohort_not_cashflow"||typeof report.no_dues!=="boolean")throw Error("report");
+ const keys=["expected","allocated","overdue","expenses","indicative_margin","units","occupied","vacant","expiring_30d","next_month_contractual"];
+ const v=Object.fromEntries(keys.map(k=>[k,whole(report[k])]));
+ if(keys.some(k=>!Number.isSafeInteger(v[k])||(k!=="indicative_margin"&&v[k]<0))||v.occupied+v.vacant!==v.units||v.allocated-v.expenses!==v.indicative_margin||v.overdue>v.expected||report.no_dues!==(v.expected===0))throw Error("report");
+ return {...report,...v};
+}

@@ -1012,6 +1012,7 @@ declare snap jsonb; digest text; manifest_id uuid; spec record; extra_rows jsonb
 begin
  if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_accounts where id=p_actor and org_id=p_org and role_code='owner') or jsonb_typeof(p) is distinct from 'object' then return null;end if;
  if p_op in ('n6_backup_snapshot','n6_backup_compare') then
+  perform public.ly_property_backup_lock();
   -- Explicit business tables only. No auth, support, sessions, tokens, video, or secret tables.
   snap:=jsonb_build_object(
    'units',coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ly_property_unit x where x.org_id=p_org),'[]'::jsonb),
@@ -1065,7 +1066,7 @@ begin
  select count(*),count(*) filter(where exists(select 1 from public.ly_property_lease l where l.unit_id=u.id and l.org_id=u.org_id and l.starts_on<=as_of and l.ends_on>=as_of and not exists(select 1 from public.ly_property_lease_close cl where cl.lease_id=l.id) and not exists(select 1 from public.ly_property_lease_renewal rn join public.ly_property_lease nx on nx.id=rn.next_id where rn.previous_id=l.id and nx.starts_on<=as_of))) into units,occupied from public.ly_property_unit u where u.org_id=p_org and (site_filter is null or u.site_id=site_filter);
  select count(*) into horizon from public.ly_property_lease l join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where l.org_id=p_org and l.ends_on between as_of and as_of+30 and not exists(select 1 from public.ly_property_lease_close cl where cl.lease_id=l.id) and not exists(select 1 from public.ly_property_lease_renewal rn where rn.previous_id=l.id) and (site_filter is null or u.site_id=site_filter);
  return jsonb_build_object('month',p->>'month','as_of',as_of,'expected',expected,'allocated',allocated,'overdue',overdue,'expenses',charges,'indicative_margin',allocated-charges,'units',units,'occupied',occupied,'vacant',units-occupied,'expiring_30d',horizon,'no_dues',expected=0,'next_month_contractual',coalesce((select sum(l.monthly_rent) from public.ly_property_lease l join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where l.org_id=p_org and l.starts_on<=end_on and l.ends_on>=end_on and not exists(select 1 from public.ly_property_lease_close cl where cl.lease_id=l.id) and not exists(select 1 from public.ly_property_lease_renewal rn join public.ly_property_lease nx on nx.id=rn.next_id where rn.previous_id=l.id and nx.starts_on<=end_on) and (site_filter is null or u.site_id=site_filter)),0),'method','due_cohort_not_cashflow','advice',jsonb_build_object('review_arrears',overdue>0,'review_vacancy',units>occupied,'review_expiring_leases',horizon>0,'review_expenses',charges>allocated and charges>0));
-exception when data_exception then return null;
+exception when data_exception or lock_not_available then return null;
 end $f$;
 revoke all on function public.ly_n6_owner_tools(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
 grant execute on function public.ly_n6_owner_tools(uuid,uuid,uuid,text,jsonb) to service_role;

@@ -14,6 +14,9 @@ export async function n4BackupStorage({organization,load,transfer,items,mode}){
  if(mode!=="restore"||!Array.isArray(items)||items.length>200)throw Error("request");
  const seen=new Set(),plan=[];
  for(const x of items){if(!x||seen.has(key(x)))throw Error("duplicate");seen.add(key(x));const m=current.get(key(x));if(!m||x.sha256!==m.sha256)throw Error("unavailable");total+=await verify(x,m);if(total>MAX)throw Error("capacity");plan.push([x,m])}
- let restored=0,existing=0;for(const [x,m] of plan){const live=(await get()).get(key(m));if(JSON.stringify(live)!==JSON.stringify(m))throw Error("changed");const old=await transfer("get",m);if(old){await verify(old,m);existing++;continue}await transfer("put",m,x);const actual=await transfer("get",m);if(!actual)throw Error("not confirmed");await verify(actual,m);restored++}
+ // Preflight every currently present object before any write. On an interrupted upload,
+ // the next explicit restore verifies existing bytes and resumes only missing objects.
+ for(const [,m] of plan){const live=(await get()).get(key(m));if(JSON.stringify(live)!==JSON.stringify(m))throw Error("changed");const old=await transfer("get",m);if(old)await verify(old,m)}
+ let restored=0,existing=0;for(const [x,m] of plan){const live=(await get()).get(key(m));if(JSON.stringify(live)!==JSON.stringify(m))throw Error("changed");const old=await transfer("get",m);if(old){await verify(old,m);existing++;continue}await transfer("put",m,x);const actual=await transfer("get",m);if(!actual)throw Error("not confirmed");await verify(actual,m);const after=(await get()).get(key(m));if(JSON.stringify(after)!==JSON.stringify(m))throw Error("changed");restored++}
  return {restored,existing};
 }
