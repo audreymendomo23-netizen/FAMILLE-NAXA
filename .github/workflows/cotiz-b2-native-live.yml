@@ -128,3 +128,5 @@ jobs:
         if: always()
         run: |
           if [ -f "$RUNNER_TEMP/cotiz-local/supabase/config.toml" ]; then cd "$RUNNER_TEMP/cotiz-local"; supabase stop --no-backup; fi
+
+# Requalification B2 hors DRAW : HEAD 753df349, 2026-11-30.

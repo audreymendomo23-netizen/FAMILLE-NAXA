@@ -655,3 +655,65 @@
  const events=(await db.query('select revision::int as revision from public.cz_b2_reminder_reads where obligation_id=$1 order by revision',[special.id])).rows;assert.deepEqual(events,[{revision:0},{revision:1}]);
  assert.equal((await ok('b2_snapshot',g,uiToken)).receiver_notices.find(x=>x.id===d.id).can_submit_credit,false);
  });
+
+ await check('B2_40_WEIGHTED_BALLOT_CONCURRENCY_AND_SCOPE',async()=>{
+ const g=await collectiveFixture('vote','COTIZ:B2:quorum=100;majority=60;weight=parts'),c=await planFixture(g,'vote');
+ await ok('b2_parts_set',{...c,member_id:b2controllerId,parts:2},uiToken);
+ for(let n=1;n<=2;n++)await ok('b2_turn_designate',{...c,member_id:b2controllerId,part_no:n,position:n+1},uiToken);
+ await ok('b2_decision_publish',c,uiToken);
+ assert.notEqual((await gateway('b2_decision_vote',{...c,state:'yes'},uiToken)).status,200);
+ const votes=await Promise.all([gateway('b2_decision_vote',{...c,state:'yes'},b2controller),gateway('b2_decision_vote',{...c,state:'yes'},b2controller)]);
+ assert.equal(votes.filter(x=>x.status===200).length,1);
+ await ok('b2_decision_vote',{...c,state:'no'},b2member);
+ assert.notEqual((await gateway('b2_decision_vote',{...c,state:'yes'},b2member)).status,200);
+ await ok('b2_decision_finalize',c,b2controller);
+ const row=(await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===c.cycle_id);assert.equal(Number(row.total_vote_weight),3);assert.equal(Number(row.cast_vote_weight),3);assert.equal(Number(row.decision_result.yes),2);assert.equal(row.decision_ballots,undefined);assert.equal(row.decision_weights,undefined);
+ });
+ await check('B2_41_STATEMENT_CSV_PREVIEW_IMPORT_AND_PERMISSIONS',async()=>{
+ const g=await collectiveFixture('fixed','Fixture rule'),c=await planFixture(g,'fixed');
+ await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===c.cycle_id);
+ const d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:100,method:'bank',reference:'FIXTURE-CSV-001'},b2member);await ok('b2_proof',{...c,id:d.id,reason:'Fixture proof'},b2member);await ok('b2_confirm',{...c,id:d.id,reason:'Fixture confirmation'},uiToken);
+ const row=d.id+',FIXTURE-CSV-001,100,2026-01-01,"Fixture, verified"';
+ const csv='id,reference,observed_xaf,statement_date,proof_note\n'+row+'\n',p={...c,file_name:'fixture.csv',file_data:Buffer.from(csv).toString('base64')};
+ assert.notEqual((await gateway('b2_statement_preview',p,b2member)).status,200);
+ const result=await ok('b2_statement_preview',p,b2controller);assert.equal(result.entries.length,1);assert.equal(result.entries[0].observed_xaf,100);
+ assert.notEqual((await gateway('b2_statement_preview',{...p,file_data:Buffer.from(csv+row+'\n').toString('base64')},b2controller)).status,200);
+ assert(!(await ok('b2_snapshot',g,b2controller)).reconciliation.some(x=>x.declaration_id===d.id));
+ await ok('b2_statement_import',{...c,entries:result.entries},b2controller);assert((await ok('b2_snapshot',g,b2controller)).reconciliation.some(x=>x.declaration_id===d.id&&x.state==='matched'));
+ });
+ await check('B2_42_RESTITUTION_LEDGER_NET_OBLIGATION_AND_REPLAY',async()=>{
+ const g=await collectiveFixture('fixed','Fixture rule','COTIZ:B2:restitution=documentary; COTIZ:B2:restitution_effect=reopen'),c=await planFixture(g,'fixed');
+ await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===c.cycle_id);
+ const d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:100,method:'bank',reference:'FIXTURE-REFUND-001'},b2member);await ok('b2_proof',{...c,id:d.id,reason:'Fixture proof'},b2member);await ok('b2_confirm',{...c,id:d.id,reason:'Fixture confirmation'},uiToken);
+ const req=await ok('b2_restitution_request',{...c,id:d.id,amount_xaf:30,reason:'Fixture refund',effect:'reopen'},b2member);
+ const p={...c,id:req.id,state:'recorded',reason:'Fixture independent review'},id=crypto.randomUUID();assert.notEqual((await gateway('b2_restitution_review',p,uiToken)).status,200);
+ const ack=await ok('b2_restitution_review',p,b2controller,id);assert.deepEqual(await ok('b2_restitution_review',p,b2controller,id),ack);
+ const sn=await ok('b2_snapshot',g,b2controller);assert.equal(Number(sn.obligations.find(x=>x.id===ob.id).remaining_xaf),30);assert.equal(sn.ledger.filter(x=>x.restitution_id===req.id).length,1);assert.equal(Number(sn.declarations.find(x=>x.id===d.id).restituted_xaf),30);
+ assert.notEqual((await gateway('b2_restitution_request',{...c,id:d.id,amount_xaf:71,reason:'Fixture exceeds maximum'},b2member)).status,200);
+ });
+ await check('B2_43_GOAL_WITHDRAWAL_REASSIGNMENT_AND_ACCESS',async()=>{
+ const g=await collectiveFixture('fixed','Fixture rule'),c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const d=await ok('b2_case_create',{...c,kind:'goal',label:'Fixture withdrawal',category:'collective',amount_xaf:100,due:'2027-04-01',reviewer:b2controllerId,goal_access_rule:'Owner and partner',goal_withdrawal_rule:'remaining_to_owner'},b2member),q={...c,id:d.id};
+ await ok('b2_goal_partner_offer',{...q,member_id:ownerId,partner_role:'both'},b2member);await ok('b2_goal_partner_decide',{...q,state:'accepted'},uiToken);
+ const schedule=await ok('b2_schedule_add',{...q,due:'2027-03-01',amount_xaf:100,member_id:ownerId},b2member);
+ const w=await ok('b2_goal_withdraw_request',{...q,reason:'Fixture withdrawal'},uiToken),review={...c,id:w.id,state:'approved',reason:'Fixture independent review'};
+ assert.notEqual((await gateway('b2_goal_withdraw_review',review,b2member)).status,200);assert.notEqual((await gateway('b2_case_submit',q,b2member)).status,200);
+ await ok('b2_goal_withdraw_review',review,b2controller);
+ const sn=await ok('b2_snapshot',g,b2member);assert.equal(sn.cases.find(x=>x.id===d.id).goal_partner_state,'withdrawn');assert.equal(Number(sn.case_schedule.find(x=>x.id===schedule.id).released_xaf),100);assert(sn.case_schedule.some(x=>x.case_id===d.id&&x.contributor===b2memberId&&Number(x.amount_xaf)===100));
+ });
+ await check('B2_44_CM_HOLIDAY_AUTOMATION_AND_LUNAR_LOCK',async()=>{
+ const g=await collectiveFixture('fixed','Fixture rule','COTIZ:B2:holiday_policy=next_open_day; COTIZ:B2:holiday_calendar=CM','monthly');
+ const id=(await ok('b2_cycle_create',{...g,label:'Fixture national holiday',mode:'fixed',amount_xaf:100,due:'2027-05-20',recurrence:'monthly'},uiToken)).id;
+ const sn=await ok('b2_snapshot',g,b2member),row=sn.cycles.find(x=>x.id===id);assert.equal(row.nominal_due,'2027-05-20');assert.equal(row.due,'2027-05-21');assert.equal(row.national_calendar_version,'CM-2026-11-30');
+ const lunar=(await ok('b2_cycle_create',{...g,label:'Fixture lunar pending',mode:'fixed',amount_xaf:100,due:'2027-03-10',recurrence:'monthly'},uiToken)).id;
+ assert.equal((await ok('b2_snapshot',g,b2member)).cycles.find(x=>x.id===lunar).national_calendar_pending,true);assert.notEqual((await gateway('b2_cycle_open',{...g,cycle_id:lunar},uiToken)).status,200);
+ });
+ await check('B2_45_SMS_DEVICE_CAPTURE_DEFAULT_DENIAL',async()=>{
+ const g=await collectiveFixture('fixed','Fixture rule','COTIZ:B2:sms_mtn=237000000901'),c=await planFixture(g,'fixed');await ok('b2_turn_plan_approve',c,b2controller);await ok('b2_cycle_open',c,uiToken);
+ const ob=(await ok('b2_snapshot',g,b2member)).obligations.find(x=>x.cycle_id===c.cycle_id),d=await ok('b2_declare',{...c,obligation_id:ob.id,amount_xaf:100,method:'mtn_momo',reference:'FIXTURE-SMS-DEVICE'},b2member);
+ const p={...c,id:d.id,method:'mtn_momo',capture_source:'device',consent:'yes',sms_text:'Votre paiement de 100 FCFA a Fixture (237000000901) a ete finalise a 2026-01-01 10:00:00. Identifiant de transaction financiere: FIXTURE-SMS-DEVICE'};
+ assert.notEqual((await gateway('b2_sms_debit',p,b2member)).status,200);assert.equal((await ok('b2_snapshot',g,b2member)).sms_capture_enabled,false);assert.equal((await ok('b2_snapshot',g,b2member)).declarations.find(x=>x.id===d.id).sms_debit_received,false);
+ await ok('b2_sms_debit',{...p,capture_source:'manual'},b2member);
+ });

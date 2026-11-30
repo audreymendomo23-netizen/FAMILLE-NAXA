@@ -101,7 +101,7 @@ pg_dump -d cotiz_backup_source --format=custom --data-only --table='public.cz_b1
 pg_restore --list "$tmp/raw.dump" > "$tmp/toc"
 if grep -Eq 'other_app_sentinel|TABLE DATA auth |TABLE DATA storage ' "$tmp/toc"; then exit 1; fi
 test "$(grep -c 'TABLE DATA public cz_b1_' "$tmp/toc")" = 21
-test "$(grep -c 'TABLE DATA public cz_b2_' "$tmp/toc")" = 21
+test "$(grep -c 'TABLE DATA public cz_b2_' "$tmp/toc")" = 28
 node "$0".cjs "$tmp"
 # Restore data before installing capacity trigger; FKs remain enabled. Historic suspended memberships must survive.
 pg_restore -d cotiz_backup_target --data-only --exit-on-error --no-owner --no-acl "$tmp/restored.dump"
@@ -134,7 +134,7 @@ begin
  if (select count(*) from storage.buckets where id in ('cotiz-kyc-private','cotiz-avatar-private') and not public)<>2 then raise exception 'storage configuration'; end if;
  if not exists(select 1 from pg_trigger where tgname='cz_b1_capacity_guard' and tgenabled='O') then raise exception 'capacity guard missing'; end if;
  if has_table_privilege('service_role','public.cz_b1_audit','UPDATE,DELETE,TRUNCATE') then raise exception 'mutable audit'; end if;
- if (select count(*) from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity)<>21 then raise exception 'B2 RLS';end if;
+ if (select count(*) from pg_tables where schemaname='public' and tablename like 'cz_b2_%' and rowsecurity)<>28 then raise exception 'B2 RLS';end if;
  if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname like 'cz_b2_%' and c.relkind='r' and (has_table_privilege('anon',c.oid,'SELECT') or has_table_privilege('authenticated',c.oid,'SELECT'))) then raise exception 'B2 client privilege';end if;
  if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname in ('cz_b2_ledger','cz_b2_discrepancy_events','cz_b2_evidence','cz_b2_closure_reports','cz_b2_payment_batches','cz_b2_reminder_reads') and (has_table_privilege('service_role',c.oid,'UPDATE') or has_table_privilege('service_role',c.oid,'DELETE') or has_table_privilege('service_role',c.oid,'TRUNCATE'))) then raise exception 'B2 mutable register';end if;
  if (select sum(amount_xaf) from public.cz_b2_ledger)<>1000 or (select count(*) from public.cz_b2_closure_reports where report->>'custody'='false' and report->>'declared_xaf'='1000')<>1 then raise exception 'B2 archive lost';end if;
