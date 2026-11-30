@@ -13,7 +13,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
    const origin="https://127.0.0.1:4443",url=new URL(req.url,origin);
    if(url.pathname.startsWith("/session/")){
     const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>3*1024*1024)throw Error("body");chunks.push(chunk)}
-    const response=await handleBrowserSession(new Request(url,{method:req.method,headers:req.headers,body:Buffer.concat(chunks)}),{endpoint:"https://auth.local.test/loyable-auth",publicKey:anonKey,fetcher:(endpoint,init)=>handler(new Request(endpoint,init))});
+    const response=await handleBrowserSession(new Request(url,{method:req.method,headers:{...req.headers,"cf-connecting-ip":"192.0.2.42"},body:Buffer.concat(chunks)}),{marketAiSecret:"local-ci-only-market-gateway-secret-2026",endpoint:"https://auth.local.test/loyable-auth",publicKey:anonKey,fetcher:(endpoint,init)=>handler(new Request(endpoint,init))});
     res.statusCode=response.status;for(const [k,v] of response.headers)if(k!=="set-cookie")res.setHeader(k,v);
     const cookie=response.headers.getSetCookie();if(cookie.length)res.setHeader("Set-Cookie",cookie);res.end(Buffer.from(await response.arrayBuffer()));return;
    }
@@ -42,6 +42,16 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
     const pg=await pubCtx.newPage();await pg.goto("https://127.0.0.1:4443/");
     const publicPage=pg.locator(".b5-page");await publicPage.getByLabel("Ville",{exact:true}).fill("Douala");await publicPage.getByRole("button",{name:"Rechercher / actualiser"}).click();await publicPage.getByText("N5 public fixture",{exact:false}).waitFor();
     await pg.goto("https://127.0.0.1:4443/marketplace");const market=pg.locator(".market-root");await market.waitFor();assert.equal(await pg.getByLabel("Identifiant LOYABLE").count(),0);await market.getByLabel("Mot-clé").fill("N5 public fixture");await market.getByRole("button",{name:"Rechercher",exact:true}).click();const card=market.getByRole("button",{name:/N5 public fixture/});await card.waitFor();await card.click();await market.locator("#annonce").getByRole("heading",{name:"N5 public fixture",exact:true}).waitFor();const direct=pg.url();assert.ok(direct.includes("annonce="));await pg.reload();await market.locator("#annonce").getByRole("heading",{name:"N5 public fixture",exact:true}).waitFor();await market.getByRole("link",{name:"Partager sur WhatsApp"}).waitFor();assert.ok((await market.getByRole("link",{name:"Partager sur WhatsApp"}).getAttribute("href")).includes(encodeURIComponent(direct)));await market.getByRole("button",{name:"Retour aux annonces"}).click();await market.getByLabel("Mot-clé").fill("aucun-resultat-cap24-unique");await market.getByRole("button",{name:"Rechercher",exact:true}).click();await market.getByText("Aucun logement correspondant pour le moment.").waitFor();assert.equal(await market.locator(".market-card").count(),0);console.log("LOYABLE_CAP24_PUBLIC_ROUTE_CHROMIUM_PASS");
+    const launcher=market.getByRole("button",{name:"Trouvez plus facilement ici"});
+    await launcher.click();const chat=market.getByRole("region",{name:"Assistant immobilier",exact:true});await chat.waitFor();
+    const field=chat.getByRole("textbox",{name:"Votre message"}),send=chat.getByRole("button",{name:"Envoyer",exact:true});
+    await field.fill("studio à Douala, quartier Akwa, moins de 25000");await send.click();
+    await chat.getByText("N5 public fixture",{exact:true}).waitFor();await chat.getByText("Messages restants : 19",{exact:true}).waitFor();
+    await chat.getByRole("button",{name:"Consulter l’annonce"}).first().click();await market.locator("#annonce").getByRole("heading",{name:"N5 public fixture",exact:true}).waitFor();
+    await launcher.click();await field.fill("budget 1");await send.click();await chat.getByText("Messages restants : 18",{exact:true}).waitFor();await chat.getByText("Aucune correspondance trouvée",{exact:false}).waitFor();
+    await pg.keyboard.press("Escape");assert.equal(await chat.count(),0);
+    await pg.setViewportSize({width:390,height:844});await launcher.click();const box=await chat.boundingBox();assert.ok(box&&box.x>=0&&box.x+box.width<=391&&box.y>=0);await pg.keyboard.press("Escape");
+    console.log("LOYABLE_CAP36_MARKET_CHAT_CHROMIUM_PASS");
    }finally{await pubCtx.close()}
    for(const [login,labels] of [[n5Fixture.ownerLogin,["Marketplace immobilière","Mes annonces immobilières","Recherche de prestataires","Centre de maintenance","Missions prestataires","Messagerie de mission","Vidéosurveillance NAXA SECURITY"]],[n5Fixture.publisherLogin,["Marketplace immobilière","Publications assistées"]]]){
     const cx=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block",viewport:{width:390,height:844}});try{
