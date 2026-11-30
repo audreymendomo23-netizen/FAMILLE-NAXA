@@ -3,6 +3,7 @@ on:
   push:
     branches: [work/loyable-capitalisation-20261129]
     paths:
+      - 'docs/loyable/qualification/b7/campaign.json'
       - 'docs/loyable/qualification/bulk-n0-n2.md'
       - 'apps/web/loyable/public/loyable-sticker-v2.png'
       - 'apps/web/loyable/src/landlord-sticker.mjs'
