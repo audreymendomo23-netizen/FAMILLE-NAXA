@@ -22,6 +22,12 @@ begin
   insert into public.ly_auth_sites(id,org_id,name) values(site,o,'Technical site');
   if public.ly_n6_account(a,o,d) is distinct from true or public.ly_n6_account(a,o,bd) is distinct from false then raise exception 'device boundary';end if;
   if domain='owner-tools' then
+   if public.ly_n6_market_ai_take(repeat('a',64),'00000000-0000-4000-8000-000000000001')<>19 then raise exception 'market quota first';end if;
+   if public.ly_n6_market_ai_take(repeat('a',64),'00000000-0000-4000-8000-000000000001')<>-1 then raise exception 'market quota replay';end if;
+   for i in 2..20 loop
+    if public.ly_n6_market_ai_take(repeat('a',64),('00000000-0000-4000-8000-'||lpad(i::text,12,'0'))::uuid)<>20-i then raise exception 'market quota count';end if;
+   end loop;
+   if public.ly_n6_market_ai_take(repeat('a',64),gen_random_uuid())<>-1 or public.ly_n6_market_ai_take(repeat('b',64),gen_random_uuid())<>19 then raise exception 'market quota isolation';end if;
    r:=public.ly_n6_ai_context(a,o,d,'{"month":"2026-11"}');
    if r is null or r->>'month' is distinct from '2026-11' or not (r ?& array['maintenance_requests','urgent_requests','draft_listings','submitted_quotes']) then raise exception 'AI scoped context';end if;
    if public.ly_n6_ai_context(a,o,bd,'{"month":"2026-11"}') is not null or public.ly_n6_ai_context(b,other_org,bd,jsonb_build_object('month','2026-11','site_id',site)) is not null then raise exception 'AI context scope';end if;
