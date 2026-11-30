@@ -6,6 +6,10 @@ on:
       - 'docs/loyable/qualification/b7/campaign.json'
       - '.github/workflows/loyable-app-interconnections-ar.yml'
       - 'docs/loyable/qualification/n6/application-journey.mjs'
+      - 'docs/loyable/qualification/n1-auth/prepare-android35-image.sh'
+      - 'docs/loyable/qualification/n1-auth/prepare-native-build.sh'
+      - 'docs/loyable/qualification/n1-auth/central-alternate.init.gradle'
+      - 'apps/android/loyable/src/androidTest/java/cm/naxa/loyable/ArabicApplicationJourneyTest.kt'
 permissions:
   contents: read
 jobs:
@@ -45,6 +49,8 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: Prepare and verify Android 35 image before instrumentation
+        run: bash docs/loyable/qualification/n1-auth/prepare-android35-image.sh
       - name: Android Compose application journey
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -52,4 +58,24 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: gradle --no-daemon :loyable:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.loyable.ArabicApplicationJourneyTest"
+          script: |
+            bash docs/loyable/qualification/n1-auth/prepare-native-build.sh
+            bash -c 'args=(--no-daemon); if test -f "$RUNNER_TEMP/loyable-central-alternate"; then args+=(-I "$PWD/docs/loyable/qualification/n1-auth/central-alternate.init.gradle"); fi; gradle "${args[@]}" :loyable:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.loyable.ArabicApplicationJourneyTest"'
+      - name: Assert both Arabic and interconnection scenarios actually passed
+        run: |
+          python3 - <<'PY'
+          import glob,xml.etree.ElementTree as ET
+          files=glob.glob('apps/android/loyable/build/outputs/androidTest-results/connected/**/*.xml',recursive=True)
+          cases=[c for f in files for c in ET.parse(f).getroot().iter('testcase') if c.get('classname')=='cm.naxa.loyable.ArabicApplicationJourneyTest']
+          required={'maintenanceQuoteReview','marketplaceArabicAndFaq'}
+          assert {c.get('name') for c in cases}==required and len(cases)==2, 'Missing or duplicate application scenarios'
+          assert all(not any(c.find(k) is not None for k in ('failure','error','skipped')) for c in cases), 'Application scenario not passed'
+          print('LOYABLE_AR_INTERCONNECTIONS_NATIVE_PASS: 2/2 executed, zero failures or skips')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loyable-ar-interconnections-android-evidence
+          path: apps/android/loyable/build/outputs/androidTest-results/connected/
+          if-no-files-found: warn
+
