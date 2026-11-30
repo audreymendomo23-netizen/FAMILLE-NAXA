@@ -3,6 +3,7 @@ import {verifyNaxaEnvelope} from "../n6/naxa-envelope.mjs";
 import {handleBillingAction,billingActions} from "../n2/billing-handler.mjs";
 import {parseSubscriptionCredit} from "../n2/subscription-credit.mjs";
 import {privateAttachment,privateActions} from "../n3/private-storage.mjs";
+import {createAiPriority} from "../n6/ai-priority.mjs";
 import {n4BackupStorage} from "../n6/n4-backup-storage.mjs";
 const enc=encodeURIComponent, deny=()=>{throw Error("DENIED")};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -11,8 +12,9 @@ const idFormat=/^LY-[A-Z0-9]{4,12}$/;
 const hash=async x=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))).map(b=>b.toString(16).padStart(2,"0")).join("");
 const reply=(status,body)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
 function claim(token,key){try{const p=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(atob(p.padEnd(Math.ceil(p.length/4)*4,"=")))[key]}catch{return null}}
-export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnostic=()=>{},mediaOrigin="",mediaAuthSecret="",recordingBucket="",turnUrls="",turnSecret="",supportCallbackSecret="",servicesCallbackSecret=""}){
+export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnostic=()=>{},mediaOrigin="",mediaAuthSecret="",recordingBucket="",turnUrls="",turnSecret="",supportCallbackSecret="",servicesCallbackSecret="",geminiApiKey="",geminiEnabled=false,geminiModel="gemini-2.5-flash-lite"}){
  if(!url||!anonKey||!serviceKey)throw Error("CONFIG");
+ const prioritize=createAiPriority({apiKey:geminiApiKey,enabled:geminiEnabled,model:geminiModel,fetcher});
  const base=url.replace(/\/$/,"");
  async function call(path,{key=serviceKey,bearer=key,method="GET",body,headers={}}={}){
   const verifyRead=method==="GET"&&path==="/auth/v1/user"&&body===undefined;
@@ -205,6 +207,13 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      }
      if(["n6_backup_business_preview","n6_backup_business_restore"].includes(body.operation)){
       if(a.role_code!=="owner")deny();const result=await rpc("ly_n6_backup_business_restore",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
+     }
+     if(body.operation==="n6_ai_priorities"){
+      if(a.role_code!=="owner"||a.password_change_required===true||a.discovery_completed!==true||a.tour_completed!==true)deny();
+      const p=body.input;if(Object.keys(p).some(k=>!["month","site_id"].includes(k))||typeof p.month!=="string"||!/^\d{4}-(0[1-9]|1[0-2])$/.test(p.month)||(p.site_id!==undefined&&!uuid.test(p.site_id)))deny();
+      const report=await rpc("ly_n6_owner_tools",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:"n6_owner_insights",p});
+      if(!report||report.month!==p.month)deny();
+      return reply(200,{ok:true,data:await prioritize(report)});
      }
      if(["n6_backup_snapshot","n6_backup_compare","n6_owner_insights"].includes(body.operation)){
       if(a.role_code!=="owner")deny();const result=await rpc("ly_n6_owner_tools",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
