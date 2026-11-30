@@ -178,6 +178,13 @@ class B2NativeLiveTest {
    assertTrue(runCatching{api.call("b2_receipt_register",JSONObject().put("group_id",group).put("from_date",tomorrow).put("through_date",today),member)}.isFailure)
    val empty=api.call("b2_receipt_register",JSONObject().put("group_id",group).put("from_date",tomorrow).put("through_date",tomorrow),member) as JSONObject
    assertEquals(0,empty.getJSONArray("rows").length())
+   // A real server register is rendered as a local PDF; validate the UI's date guard separately.
+   val bytes=java.io.ByteArrayOutputStream();writeCotizReceiptStream(bytes,register);assertTrue(bytes.toByteArray().decodeToString().startsWith("%PDF"));assertTrue(cotizReceiptLines(register).any{it.contains(sd)});assertTrue(cotizReceiptLines(register).any{it.contains(today)})
+   fun registerField(tag:String,value:String){waitTag(tag);compose.onNodeWithTag(tag).performScrollTo().performTextClearance();compose.onNodeWithTag(tag).performTextInput(value)}
+   registerField("finance-register-from",tomorrow);registerField("finance-register-through",today);compose.onNodeWithTag("finance-register-download").assertIsNotEnabled()
+   registerField("finance-register-from","2027-02-30");registerField("finance-register-through","2027-03-01");compose.onNodeWithTag("finance-register-download").assertIsNotEnabled()
+   registerField("finance-register-from",today);registerField("finance-register-through",today);compose.onNodeWithTag("finance-register-download").assertIsEnabled()
+
 
   }finally{for(token in listOf(member,manager,controller))api.call("logout",token=token)}
   compose.onNodeWithText("Se déconnecter",substring=false).performScrollTo().performClick();visible("Connexion")
