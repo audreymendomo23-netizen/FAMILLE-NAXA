@@ -36,3 +36,45 @@ import {validEvidenceBytes,knownTarget,referralMetrics} from "../../../../apps/w
 test("recovery B3-027 evidence signatures are bounded and not malware clearance",()=>{assert.equal(validEvidenceBytes(Uint8Array.from([37,80,68,70,45,49,46,52]),"application/pdf"),true);assert.equal(validEvidenceBytes(new Uint8Array(8),"application/pdf"),false);assert.equal(validEvidenceBytes(new Uint8Array(2097153),"image/png"),false);assert.equal(validEvidenceBytes(Uint8Array.from([137,80,78,71,13,10,26,10]),"image/png"),true)});
 test("recovery B4-008 referral snapshot rejects duplicate or invalid observations",()=>{assert.deepEqual(referralMetrics([{id:"a",qualified:true},{id:"b",qualified:false}]),{total:2,qualified:1,pending:1,conversion:50});assert.equal(referralMetrics([{id:"a",qualified:true},{id:"a",qualified:false}]),null);assert.equal(referralMetrics([{id:"a",qualified:"false"}]),null);assert.equal(referralMetrics([]).conversion,null)});
 test("recovery B4-034 safe target and B5-023 OCR rejects malformed amounts",()=>{assert.equal(knownTarget("erp",["erp"]),true);assert.equal(knownTarget("//evil.example",["erp"]),false);assert.equal(extractDocument("TOTAL TTC : 1.2.345 FCFA").amount,"");assert.equal(extractDocument("TOTAL TTC : 12.500 FCFA").amount,"12500");assert.equal(extractDocument("TOTAL TTC : 1 23 FCFA").amount,"")});
+
+import {weekdayForecast,fefoEstimate,shiftConflicts} from "../../../../apps/web/zipple/src/business/intelligence.mjs";
+import {resolveScopedScan,safePurchaseShare} from "../../../../apps/web/zipple/src/business/recovery-guards.mjs";
+test("recovery weekday forecast requires complete unique dated history",()=>{
+ const today="2026-11-30",history_28=Array.from({length:28},(_,i)=>({day:new Date(Date.parse(today)-(28-i)*86400000).toISOString().slice(0,10),recorded_xaf:1000+i%7*100}));
+ assert.deepEqual(weekdayForecast({today,history_28}),{daily:1000,mae:0,wape:0,observations:14});
+ assert.equal(weekdayForecast({today,history_28:history_28.slice(1)}),null);
+ assert.equal(weekdayForecast({today,history_28:[...history_28.slice(1),history_28[1]]}),null);
+ assert.equal(weekdayForecast({today:"2026-02-30",history_28}),null);
+});
+test("recovery FEFO estimate uses earliest expiry then entry and refuses missing lot coverage",()=>{
+ const today="2026-11-30",now=Date.parse(today+"T10:00:00Z"),lots=[{id:"late",created_at:"2026-11-20",remaining_milli:1000,remaining_cost:900,expires_on:"2026-12-10"},{id:"early",created_at:"2026-11-21",remaining_milli:1000,remaining_cost:200,expires_on:"2026-12-01"}];
+ assert.equal(fefoEstimate(lots,2000,1500,today,now),650);
+ assert.equal(fefoEstimate(lots,3000,1500,today,now),null);
+ assert.equal(fefoEstimate([...lots,lots[0]],3000,1500,today,now),null);
+ assert.equal(fefoEstimate([{...lots[0],expires_on:"2026-02-30"}],1000,500,today,now),null);
+});
+test("recovery planning overlapping shifts not adjacent or cancelled",()=>{
+ const rows=[{assignee_id:"a",state:"open",starts_at:"2026-11-30T08:00:00Z",due_at:"2026-11-30T10:00:00Z"},{assignee_id:"a",state:"cancelled",starts_at:"2026-11-30T10:00:00Z",due_at:"2026-11-30T12:00:00Z"}];
+ assert.equal(shiftConflicts(rows,"a","2026-11-30T09:00:00Z","2026-11-30T11:00:00Z"),1);
+ assert.equal(shiftConflicts(rows,"a","2026-11-30T10:00:00Z","2026-11-30T11:00:00Z"),0);
+ assert.equal(shiftConflicts(rows,"b","2026-11-30T09:00:00Z","2026-11-30T11:00:00Z"),0);
+});
+test("recovery scoped scan rejects ambiguous SKU and lot, allows unique normalized barcode",()=>{
+ const lots=[{id:"1",lot_label:"lot-a",ingredient_id:"i"}],ingredients=[{id:"i",sku:"sku-a"}];
+ assert.equal(resolveScopedScan(" sku-a ",lots,ingredients),"1");
+ assert.equal(resolveScopedScan("sku-a",lots,[...ingredients,{id:"j",sku:"SKU-A"}]),null);
+ assert.equal(resolveScopedScan("lot-a",[...lots,lots[0]],ingredients),null);
+ assert.equal(resolveScopedScan("lot\n-a",lots,ingredients),null);
+});
+test("recovery supplier share allows exact XAF amounts but refuses secret-labelled structured fields",()=>{
+ assert.equal(safePurchaseShare("237699000000",["BON-1234","Farine"],"Total 12500 FCFA"),"https://wa.me/237699000000?text=Total%2012500%20FCFA");
+ assert.equal(safePurchaseShare("237699000000",["OTP 1234"],"Total 12500 FCFA"),null);
+ assert.equal(safePurchaseShare("https://example.com",["Farine"],"Total 12500 FCFA"),null);
+});
+test("recovery companion refuses unsafe or impossible metrics, keeps signed margin",()=>{
+ assert.equal(answerRows("sales",{recorded_xaf:1.5})[0].value,null);
+ assert.equal(answerRows("sales",{recorded_xaf:-1})[0].value,null);
+ assert.equal(answerRows("sales",{recorded_xaf:"9007199254740992"})[0].value,null);
+ assert.equal(answerRows("margin",{gross_margin_xaf:-500})[1].value,"-500");
+ assert.equal(answerRows("feedback",{feedback_average:6})[1].value,null);
+});

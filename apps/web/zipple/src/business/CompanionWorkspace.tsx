@@ -8,8 +8,9 @@ export function CompanionWorkspace({call,data,day,en,online,mode}:Props){
  const t=(fr:string,eng:string)=>en?eng:fr;
  const [question,Q]=useState(""),[from,F]=useState(day),[to,T]=useState(day),[busy,B]=useState(false),[message,M]=useState(""),[answer,A]=useState<{topic:string,rows:{key:string,value:string|null}[],scope:string,from:string,to:string}|null>(null),[listening,L]=useState(false);
  const gen=useRef(0),speech=useRef<any>(null);
- useEffect(()=>()=>{gen.current++;speech.current?.abort()},[]);
- useEffect(()=>{gen.current++;A(null);B(false)},[online]);
+ const speechEpoch=useRef(0),dictating=useRef(false);
+ useEffect(()=>()=>{gen.current++;speechEpoch.current++;speech.current?.abort()},[]);
+ useEffect(()=>{gen.current++;speechEpoch.current++;speech.current?.abort();speech.current=null;dictating.current=false;L(false);A(null);B(false)},[online]);
  const valid=from&&to&&from<=to&&to<=day&&(Date.parse(to)-Date.parse(from))/86400000<=365;
  async function ask(){if(!online||busy||!valid)return;const topic=questionTopic(question);if(!topic){A(null);M(t("Question non reconnue ou ambiguë. Choisir un seul sujet ; aucune modification autorisée.","Unknown or ambiguous question. Choose one topic; no changes allowed."));return}const g=++gen.current;B(true);A(null);M("");try{
  const v=topic==="group"?await call("ledger_group_statement",{from,to}):topic==="credit"?receivables(await call("credit_snapshot"),day):await call("pilotage",{start:from,end:to});
@@ -17,11 +18,13 @@ export function CompanionWorkspace({call,data,day,en,online,mode}:Props){
  A({topic,rows:answerRows(topic,v),scope:topic==="group"?t("Périmètre comptable autorisé ; consolidation potentiellement incomplète","Authorized accounting scope; consolidation may be incomplete"):t("Établissement courant","Current site"),from:topic==="credit"||topic==="stock"?day:from,to:topic==="credit"||topic==="stock"?day:to});
  }catch{if(g===gen.current)M(t("Source indisponible ou non autorisée.","Source unavailable or unauthorized."))}finally{if(g===gen.current)B(false)}}
  async function dictate(){
+  if(dictating.current||busy)return;const version=++speechEpoch.current;
   const C=(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition;const lang=en?"en-US":"fr-FR";
   if(!C||typeof C.available!=="function"){M(t("Reconnaissance vocale locale indisponible. Saisie écrite possible.","On-device speech recognition unavailable. Type instead."));return}
-  try{if(await C.available({langs:[lang],processLocally:true})!=="available"){M(t("Modèle vocal local indisponible.","Local speech model unavailable."));return}
+  dictating.current=true;L(true);
+  try{const available=await C.available({langs:[lang],processLocally:true});if(version!==speechEpoch.current)return;if(available!=="available"){dictating.current=false;L(false);M(t("Modèle vocal local indisponible.","Local speech model unavailable."));return}
   const r=new C();if(!("processLocally" in r))throw Error("LOCAL_UNAVAILABLE");r.processLocally=true;r.lang=lang;r.interimResults=false;r.maxAlternatives=1;
-  speech.current=r;r.onresult=(e:any)=>Q(String(e.results[0][0].transcript).slice(0,300));r.onerror=()=>M(t("Dictée non disponible.","Dictation unavailable."));r.onend=()=>{L(false);speech.current=null};L(true);r.start()}catch{L(false);M(t("Dictée locale indisponible.","Local dictation unavailable."))}
+  speech.current=r;r.onresult=(e:any)=>{if(version===speechEpoch.current){Q(String(e.results[0][0].transcript).slice(0,300));A(null)}};r.onerror=()=>{if(version===speechEpoch.current)M(t("Dictée non disponible.","Dictation unavailable."))};r.onend=()=>{if(version===speechEpoch.current){dictating.current=false;L(false);speech.current=null}};r.start()}catch{if(version===speechEpoch.current){dictating.current=false;L(false);M(t("Dictée locale indisponible.","Local dictation unavailable."))}}
  }
  const m=data[mode],reasons=feedbackReasons(m);
  return <section data-testid="companion-workspace"><h4>{t("Feedback Intelligence — motifs des avis","Feedback Intelligence — review reasons")}</h4>
@@ -29,9 +32,9 @@ export function CompanionWorkspace({call,data,day,en,online,mode}:Props){
  <p>{t("Examiner les motifs récurrents avec l’équipe. Pas de classement si moins de 10 avis, ni analyse des commentaires personnels.","Review recurring reasons with the team. No ranking below 10 reviews, no analysis of personal comments.")}</p>
  <h4>{t("Business Companion — assistant de pilotage","Business Companion — business assistant")}</h4>
  <p>{t("Assistant local à règles : ventes, caisse, marge, stock, créances, avis ou groupe. Aucun ordre de modification, aucune IA générative connectée.","Local rule-based assistant: sales, cash, margin, stock, receivables, reviews or group. No mutations or connected generative AI.")}</p>
- <label>{t("Question métier","Business question")}<input value={question} maxLength={300} onChange={e=>{Q(e.target.value);A(null)}}/></label><button disabled={listening||busy} onClick={dictate}>{t("Dicter localement","Dictate locally")}</button>
- <label>{t("Période assistant — début","Assistant period — start")}<input type="date" value={from} max={day} onChange={e=>{F(e.target.value);A(null)}}/></label><label>{t("Période assistant — fin","Assistant period — end")}<input type="date" value={to} max={day} onChange={e=>{T(e.target.value);A(null)}}/></label>
- <button disabled={!online||busy||!valid||!question.trim()} onClick={ask}>{t("Interroger ZIPPLE","Ask ZIPPLE")}</button>{message&&<p role="status">{message}</p>}
+ <label>{t("Question métier","Business question")}<input value={question} maxLength={300} disabled={busy||listening} onChange={e=>{Q(e.target.value);A(null)}}/></label><button disabled={listening||busy} onClick={dictate}>{t("Dicter localement","Dictate locally")}</button>
+ <label>{t("Période assistant — début","Assistant period — start")}<input type="date" value={from} max={day} disabled={busy} onChange={e=>{F(e.target.value);A(null)}}/></label><label>{t("Période assistant — fin","Assistant period — end")}<input type="date" value={to} max={day} disabled={busy} onChange={e=>{T(e.target.value);A(null)}}/></label>
+ <button disabled={!online||busy||listening||!valid||!question.trim()} onClick={ask}>{t("Interroger ZIPPLE","Ask ZIPPLE")}</button>{message&&<p role="status">{message}</p>}
  {answer&&<div data-testid="companion-answer"><p>{answer.scope} · {answer.from} — {answer.to}</p><p>{t("Source","Source")} : {answer.topic==="group"?"ledger_group_statement":answer.topic==="credit"?"credit_snapshot":"pilotage"}</p>{answer.rows.map(x=><p key={x.key}>{labels[x.key]?.[en?1:0]??x.key} : {x.value??"—"}{x.value!=null&&x.key.endsWith("_xaf")?" FCFA":""}</p>)}</div>}
  </section>
 }

@@ -1,6 +1,6 @@
 // Read-only planning on authorized ZIPPLE snapshots. No external AI, no automatic writes.
 const whole=v=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0;
-const dayNumber=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)?Date.parse(s+"T00:00:00Z")/86400000:NaN;
+const dayNumber=s=>{if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return NaN;const ms=Date.parse(s+"T00:00:00Z");return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===s?ms/86400000:NaN};
 export function stockPlan(erp,today,days=7){
  const now=dayNumber(today);if(!Array.isArray(erp?.ingredients)||!Array.isArray(erp?.lots)||!Number.isFinite(now)||!Number.isInteger(days)||days<0||days>30)return null;
  const items=new Map(erp.ingredients.map(i=>[i.id,i]));
@@ -90,4 +90,47 @@ export function comparableWeeks(snapshot){
  const previous=values.slice(0,7).reduce((a,b)=>a+b,0),actual=values.slice(7).reduce((a,b)=>a+b,0);
  if(!Number.isSafeInteger(previous)||!Number.isSafeInteger(actual))return null;
  const delta=actual-previous;return {actual,previous,delta,deltaPercent:previous>0?Math.round(delta/previous*10000)/100:null};
+}
+
+/** Weekly seasonality only, from observed same-weekday sales. No missing-day imputation.
+ * Adaptation of NAXA SERVICES PerformanceEngine comparable-day logic.
+ */
+export function weekdayForecast(snapshot){
+ const today=dayNumber(snapshot?.today),history=snapshot?.history_28;
+ if(!Number.isFinite(today)||!Array.isArray(history)||history.length!==28)return null;
+ const observed=new Map();
+ for(const r of history){const day=dayNumber(r?.day);if(!Number.isInteger(day)||day<today-28||day>=today||observed.has(day)||!whole(r?.recorded_xaf))return null;observed.set(day,r.recorded_xaf)}
+ const values=Array.from({length:28},(_,i)=>observed.get(today-28+i));
+ if(!values.every(whole))return null;
+ let error=0,actual=0;
+ for(let i=14;i<28;i++){const sum=values[i-7]+values[i-14];if(!Number.isSafeInteger(sum))return null;error+=Math.abs(sum/2-values[i]);actual+=values[i];if(!Number.isSafeInteger(Math.round(error))||!Number.isSafeInteger(actual))return null}
+ const next=values[0]+values[7]+values[14]+values[21];if(!Number.isSafeInteger(next))return null;
+ return {daily:Math.round(next/4),mae:Math.round(error/14),wape:actual?Math.round(error/actual*1000)/10:null,observations:14};
+}
+/** Visible-lot FEFO estimate. No write, no stock reservation, no authoritative accounting cost. */
+export function fefoEstimate(lots,available,needed,today,now){
+ if(!Array.isArray(lots)||!whole(available)||!whole(needed)||needed<1||available<needed||!Number.isFinite(dayNumber(today))||!Number.isFinite(now))return null;
+ const seen=new Set(),usable=[];
+ for(const l of lots){
+  if(!l||typeof l.id!=="string"||!l.id||seen.has(l.id)||!whole(l.remaining_milli)||!whole(l.remaining_cost))return null;
+  seen.add(l.id);if(l.remaining_milli===0)continue;
+  const day=l.expires_on?dayNumber(l.expires_on):Infinity;
+  const timed=l.usable_until?Date.parse(l.usable_until):Infinity;
+  if(Number.isNaN(day)||Number.isNaN(timed))return null;
+  if(day<dayNumber(today)||timed<=now)continue;
+  const expiry=Math.min(day===Infinity?Infinity:(day+1)*86400000-3600000,timed);
+  const created=Date.parse(l.created_at??"");if(!Number.isFinite(created))return null;
+  usable.push({l,expiry,created});
+ }
+ const total=usable.reduce((n,x)=>n+x.l.remaining_milli,0);if(!Number.isSafeInteger(total)||total!==available)return null;
+ usable.sort((a,b)=>a.expiry-b.expiry||a.created-b.created||a.l.id.localeCompare(b.l.id));
+ let left=needed,cost=0n;
+ for(const {l} of usable){if(!left)break;const take=Math.min(left,l.remaining_milli);const q=BigInt(l.remaining_milli);cost+=(BigInt(l.remaining_cost)*BigInt(take)+q/2n)/q;left-=take}
+ return left===0&&cost<=BigInt(Number.MAX_SAFE_INTEGER)?Number(cost):null;
+}
+/** Overlapping intervals, not adjacent intervals. Only records in the received authorized snapshot. */
+export function shiftConflicts(rows,assignee,start,end){
+ const a=Date.parse(start),b=Date.parse(end);
+ if(!Array.isArray(rows)||typeof assignee!=="string"||!assignee||!Number.isFinite(a)||!Number.isFinite(b)||b<=a)return null;
+ return rows.filter(r=>r?.assignee_id===assignee&&["open","in_progress","done"].includes(r.state)&&Number.isFinite(Date.parse(r.starts_at))&&Number.isFinite(Date.parse(r.due_at))&&Date.parse(r.due_at)>Date.parse(r.starts_at)&&Date.parse(r.starts_at)<b&&Date.parse(r.due_at)>a).length;
 }

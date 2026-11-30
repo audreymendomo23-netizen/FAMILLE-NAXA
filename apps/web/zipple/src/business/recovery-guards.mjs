@@ -11,3 +11,22 @@ export function validEvidenceBytes(bytes,mime){if(!(bytes instanceof Uint8Array)
 export function knownTarget(target,ids){return typeof target==="string"&&Array.isArray(ids)&&ids.includes(target)}
 // Preserve the distinction between observed qualifications and missing/invalid data.
 export function referralMetrics(rows){if(!Array.isArray(rows))return null;const ids=new Set();let qualified=0;for(const x of rows){if(typeof x.id!=="string"||!x.id||ids.has(x.id)||typeof x.qualified!=="boolean")return null;ids.add(x.id);if(x.qualified)qualified++}return {total:ids.size,qualified,pending:ids.size-qualified,conversion:ids.size?qualified/ids.size*100:null}}
+
+/** Scoped article/lot resolution: refuse ambiguous or malformed identifiers. */
+export function resolveScopedScan(raw,lots,ingredients){
+ if(typeof raw!=="string"||!Array.isArray(lots)||!Array.isArray(ingredients))return null;
+ const code=raw.trim().toUpperCase();if(!code||code.length>100||/[\u0000-\u001f\u007f]/.test(code))return null;
+ const norm=v=>typeof v==="string"?v.trim().toUpperCase():"";
+ const sku=new Set(ingredients.filter(i=>i&&norm(i.sku)===code&&typeof i.id==="string"&&i.id).map(i=>i.id));
+ if(sku.size>1)return null;
+ const matches=lots.filter(l=>l&&typeof l.id==="string"&&l.id&&(norm(l.id)===code||norm(l.lot_label)===code||sku.has(l.ingredient_id)));
+ return matches.length===1?matches[0].id:null;
+}
+/** Adapted from shared WhatsApp safeMessage: use structured purchase fields rather than
+ * rejecting legitimate 4–8 digit XAF totals. No claim of WhatsApp delivery or consent. */
+export function safePurchaseShare(phone,fields,text){
+ if(typeof phone!=="string"||!/^\d{9,15}$/.test(phone)||!Array.isArray(fields)||typeof text!=="string"||!text.trim()||text.length>12000)return null;
+ const secret=/\b(?:pin|otp|one[- ]time password|code secret|verification code|mot de passe|password|access token|jeton d.acces|code de verification)\b/i;
+ for(const x of fields){if(typeof x!=="string"||!x.trim()||x.length>300||/[\u0000-\u001f\u007f]/.test(x)||secret.test(normalized(x)))return null}
+ return "https://wa.me/"+phone+"?text="+encodeURIComponent(text);
+}

@@ -1,3 +1,4 @@
+import {safePurchaseShare} from "./recovery-guards.mjs";
 export type PurchaseOrderLine={name:string;unit:string;qtyMilli:number;totalXaf:number;receivedMilli:number};
 export type PurchaseOrderDocument={reference:string;supplier:string;lines:PurchaseOrderLine[]};
 export function purchaseOrderText(order:PurchaseOrderDocument,en:boolean){
@@ -8,8 +9,7 @@ export function purchaseOrderText(order:PurchaseOrderDocument,en:boolean){
  return ["ZIPPLE - "+t("Bon de commande fournisseur","Supplier purchase order"),t("Référence : ","Reference: ")+clean(order.reference),t("Fournisseur : ","Supplier: ")+clean(order.supplier),...lines.map(l=>clean(l.name)+" - "+l.qtyMilli/1000+" "+clean(l.unit)+" - "+l.totalXaf+" FCFA - "+t("Reçu : ","Received: ")+l.receivedMilli/1000+" "+clean(l.unit)+" - "+t("Reste : ","Remaining: ")+(l.qtyMilli-l.receivedMilli)/1000+" "+clean(l.unit)),t("Total commande : ","Order total: ")+lines.reduce((sum,l)=>sum+l.totalXaf,0)+" FCFA",t("Bon de commande, non une facture ni une preuve de paiement.","Purchase order, not an invoice or payment receipt.")].join("\n");
 }
 export function purchaseWhatsAppLink(phone:string,order:PurchaseOrderDocument,en:boolean){
- if(!/^[0-9]{9,15}$/.test(phone))return null;
- return "https://wa.me/"+phone+"?text="+encodeURIComponent(purchaseOrderText(order,en));
+ return safePurchaseShare(phone,[order.reference,order.supplier,...order.lines.flatMap(l=>[l.name,l.unit])],purchaseOrderText(order,en));
 }
 export async function downloadPurchaseOrder(order:PurchaseOrderDocument,en:boolean){
  const content=purchaseOrderText(order,en);const {jsPDF}=await import("jspdf");

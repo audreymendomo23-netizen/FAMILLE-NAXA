@@ -10,7 +10,7 @@ export function questionTopic(question){
 export function answerRows(topic,source){
  const fields={sales:["recorded_xaf","refunds_xaf","credit_notes_xaf","receipts"],cash:["collected_xaf","absolute_cash_variance_xaf"],margin:["known_cost_xaf","gross_margin_xaf","uncosted_receipts","expenses_xaf"],stock:["current_low_stock"],credit:["due","late","count"],feedback:["feedback_count","feedback_average"],group:["sites_included","sites_total","revenue_xaf","expenses_xaf","result_xaf","unclassified","pending_sources","unknown_cost_receipts"]}[topic];
  if(!fields)return [];
- return fields.map(key=>{const v=source?.[key];return {key,value:typeof v==="number"&&Number.isFinite(v)||typeof v==="string"&&/^-?\d+(?:\.\d+)?$/.test(v)?String(v):null}});
+ return fields.map(key=>{const v=source?.[key];const n=typeof v==="number"?v:typeof v==="string"&&/^-?\d{1,16}(?:\.\d{1,4})?$/.test(v)?Number(v):NaN;const signed=["gross_margin_xaf","result_xaf"].includes(key);const valid=key==="feedback_average"?Number.isFinite(n)&&n>=0&&n<=5:Number.isSafeInteger(n)&&(signed||n>=0);return {key,value:valid?String(n):null}});
 }
 export function feedbackReasons(metrics){
  if(!Array.isArray(metrics?.feedback_reasons))return null;

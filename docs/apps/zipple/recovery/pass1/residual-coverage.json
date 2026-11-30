@@ -223,7 +223,8 @@
         "loyable",
         "cotiz"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "visible lot FEFO cost estimate, not production debit or authoritative cost"
     },
     {
       "id": "B3-019",
@@ -378,7 +379,8 @@
         "loyable",
         "cotiz"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "strict scoped SKU/lot ambiguity guard, no physical camera proof"
     },
     {
       "id": "B3-045",
@@ -893,7 +895,8 @@
         "services",
         "widemeet"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "structured supplier WhatsApp share guard; no external delivery or consent proof"
     },
     {
       "id": "B5-001",
@@ -926,7 +929,8 @@
         "widemeet",
         "grillad"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "visible planning overlap warning; no server concurrency or cross-site closure"
     },
     {
       "id": "B5-005",
@@ -1087,7 +1091,8 @@
         "widemeet",
         "grillad"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "same-weekday forecast on complete observed 28-day history, 14-point backtest"
     },
     {
       "id": "B5-016",
@@ -1119,7 +1124,8 @@
         "widemeet",
         "grillad"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "FEFO planning estimate on complete visible lot snapshot; no authoritative costing"
     },
     {
       "id": "B5-018",
@@ -1232,7 +1238,8 @@
         "widemeet",
         "grillad"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "disable edits during in-flight assistant query and validate metric bounds"
     },
     {
       "id": "B5-025",
@@ -1248,7 +1255,8 @@
         "widemeet",
         "grillad"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "local speech epoch and single activation; no external/native speech proof"
     },
     {
       "id": "B5-026",
@@ -1296,7 +1304,8 @@
         "widemeet",
         "grillad"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "reject invalid assistant values and distinguish indicative FEFO/weekly estimates"
     },
     {
       "id": "B5-029",
@@ -1312,7 +1321,8 @@
         "widemeet",
         "grillad"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "reject unsafe numeric assistant metrics; read-only scope unchanged"
     },
     {
       "id": "B6-007",
@@ -1748,5 +1758,5 @@
     "KIOSKO/HOTEL/CAMPUS237 implementation not established",
     "23 external criteria remain conditional"
   ],
-  "note": "group mapping is candidate inventory, not proof of implementation"
+  "note": "group mapping is candidate inventory, not proof of implementation | 30 Nov: 10 additional partial candidates, no closure; CI same SHA required."
 }
