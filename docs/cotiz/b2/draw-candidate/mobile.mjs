@@ -52,6 +52,7 @@ const $=id=>document.getElementById(id),msg=s=>$('message').textContent=s,show=(
 const keyId=()=>actor+':'+selected.cycle_id+':key',receiptId=()=>actor+':'+selected.cycle_id+':freeze';
 async function api(path,data={}){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)});const x=await r.json();if(!r.ok)throw Error(x.error||'Opération refusée');return x}
 const call=(action,payload={})=>api('/api/draw',{action,group:selected.group_id,cycle:selected.cycle_id,payload});
+$('official-publish').onclick=()=>void run(async()=>{await call('publish_official');await render()});
 async function deviceKey(create=false,recovery=false){
  const storageKey=keyId()+(recovery?':recovery':'');
  let k=await read(storageKey);if(k||!create)return k;
@@ -68,7 +69,10 @@ async function keepFreeze(f){
 async function render(){
  if(!selected)return;const current=epoch,s=await call('status');if(current!==epoch)return;state=s;show('draw-panel',true);
  const labels={WAITING_FOR_FREEZE:'Inscription au tirage',FROZEN_WAITING_APPROVALS:'Liste figée — validation',COMMITTED_WAITING_BEACON:'Tirage en attente de la balise',RESULT_PUBLISHED:'Résultat publié',EXPIRED_NO_REROLL:'Délai expiré — aucun nouveau tirage'};
- $('state').textContent=labels[s.state]||s.state;$('parts').textContent='Mes parts éligibles : '+s.ownParts;$('registered').textContent='Téléphones inscrits : '+s.counts.registered+' / '+s.counts.members;$('identity').textContent=s.alias?'Mon identifiant de tirage : '+s.alias:'Inscrivez votre téléphone avant le gel.';
+ $('state').textContent=s.official?'Tirage officiel — ordre publié':labels[s.state]||s.state;
+ $('official-status').textContent=s.official?'Ordre officiel enregistré · aucune remise de fonds':'Tirage non officiel — preuve indépendante et revue requises';
+ $('official-proof').textContent=s.officialPublication?'Référence : '+s.officialPublication.commitment:'';
+ show('official-publish',s.state==='RESULT_PUBLISHED'&&!s.official&&s.role==='controller'&&s.officialReviewConfigured&&!!s.timestamp);$('parts').textContent='Mes parts éligibles : '+s.ownParts;$('registered').textContent='Téléphones inscrits : '+s.counts.registered+' / '+s.counts.members;$('identity').textContent=s.alias?'Mon identifiant de tirage : '+s.alias:'Inscrivez votre téléphone avant le gel.';
  $('timing').textContent=s.frozen?'Tirage prévu : '+new Date(roundTime(s.frozen.manifest.round)).toLocaleString('fr-FR'):'';$('commitment').textContent=s.frozen?'Engagement : '+s.frozen.commitment:'';
  show('join',!s.alias&&!s.frozen);show('freeze',s.role==='organizer'&&!s.frozen);show('approve',s.state==='FROZEN_WAITING_APPROVALS'&&((s.role==='organizer'&&!s.approvals[0])||(s.role==='controller'&&s.approvals[0]&&!s.approvals[1])));
  show('participate',!!s.frozen&&s.ownParts>0&&s.serverTime<roundTime(s.frozen.manifest.round)&&!s.acknowledgements.some(a=>a.actor===s.alias));show('finalize',s.state==='COMMITTED_WAITING_BEACON'&&s.serverTime>=roundTime(s.frozen.manifest.round));

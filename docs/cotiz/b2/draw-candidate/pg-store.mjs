@@ -5,6 +5,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {allowedSigningKey,signMessage,verifyMessage,VERSION,sha,makeManifest,commitment,validateTrust,checkApproval,validateReceipt,roundTime,makeCertificate,verifyCertificate,checkContest,checkResolution,fetchFixedBeacon} from './protocol.mjs';
 import {exportDocuments} from './report.mjs';
 import {timestampRequest,verifyTimestamp} from './timestamp.mjs';
+import {officialReleaseDigest,verifyOfficialRelease} from './official-release.mjs';
 const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 const ALIAS=/^[a-f0-9]{32}$/;
 const assert=(v,c)=>{if(!v)throw Error(c)};
@@ -21,9 +22,9 @@ export function signRegistration(group,cycle,actor,pem,key){
  return signMessage(key,registrationMessage(group,cycle,actor,publicKey(pem).fingerprint)).toString('hex');
 }
 export class PgDraw{
- constructor(pool,{apiUrl,anonKey,timestampTrust=null}){
+ constructor(pool,{apiUrl,anonKey,timestampTrust=null,officialRelease=null}){
   const u=new URL(apiUrl);assert(u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname)&&!u.username&&!u.password&&!u.search&&!u.hash,'LOCAL_API_ONLY');
-  assert(typeof anonKey==='string'&&anonKey.length>10,'ANON_REQUIRED');this.pool=pool;this.apiUrl=u.origin;this.anonKey=anonKey;this.timestampTrust=timestampTrust;
+  assert(typeof anonKey==='string'&&anonKey.length>10,'ANON_REQUIRED');this.pool=pool;this.apiUrl=u.origin;this.anonKey=anonKey;this.timestampTrust=timestampTrust;this.officialRelease=officialRelease?structuredClone(officialRelease):null;
  }
  async identity(token){
   assert(typeof token==='string'&&token.length<16384&&token.split('.').length===3,'AUTH_REQUIRED');
@@ -71,6 +72,7 @@ export class PgDraw{
   const now=async()=>Number((await one('select floor(extract(epoch from clock_timestamp())*1000)::bigint::text as t')).t);
   const keyRow=await one('select alias,public_key,fingerprint from public.cz_draw_keys where cycle_id=$1 and member_id=$2',[cycle,actor]);
   const frozen=await get('freeze');
+  const official=await get('official_publication');
   // Recovery is an append-only authorization, never a replacement of a frozen identity.
   const recoveryRequest=keyRow?await get('recovery_request:'+keyRow.alias):null;
   const recoveryGranted=keyRow?await get('recovery_granted:'+keyRow.alias):null;
@@ -112,7 +114,7 @@ export class PgDraw{
    const role=manager?'organizer':keyRow&&frozen?.trust?.controller?.id===keyRow.alias?'controller':'member';
    const requests=await q("select data from public.cz_draw_events where cycle_id=$1 and event_key like 'recovery_request:%' order by event_key",[cycle]);
    const recoveries=await Promise.all(requests.map(async x=>({request:x.data,organizer:await get('recovery_organizer:'+x.data.alias),controller:await get('recovery_controller:'+x.data.alias),granted:await get('recovery_granted:'+x.data.alias)})));
-   return {alias:keyRow?.alias??null,role,ownParts,counts,timestampConfigured:!!this.timestampTrust,timestamp:await get('timestamp'),recovery:recoveries.filter(x=>x.request.alias===keyRow?.alias||role!=='member'),acknowledgements:acknowledgements.map(x=>x.data),serverTime:await now(),state:result?'RESULT_PUBLISHED':!frozen?'WAITING_FOR_FREEZE':approvals.every(Boolean)?'COMMITTED_WAITING_BEACON':await now()>roundTime(frozen.manifest.round)-120000?'EXPIRED_NO_REROLL':'FROZEN_WAITING_APPROVALS',frozen,approvals,disputes,official:false,financialActivity:false};
+   return {alias:keyRow?.alias??null,role,ownParts,counts,timestampConfigured:!!this.timestampTrust,timestamp:await get('timestamp'),recovery:recoveries.filter(x=>x.request.alias===keyRow?.alias||role!=='member'),acknowledgements:acknowledgements.map(x=>x.data),serverTime:await now(),state:result?'RESULT_PUBLISHED':!frozen?'WAITING_FOR_FREEZE':approvals.every(Boolean)?'COMMITTED_WAITING_BEACON':await now()>roundTime(frozen.manifest.round)-120000?'EXPIRED_NO_REROLL':'FROZEN_WAITING_APPROVALS',frozen,approvals,disputes,official:!!official,officialPublication:official?{commitment:official.commitment,at:official.at,release:official.release}:null,officialReviewConfigured:!!this.officialRelease,financialActivity:false};
   }
   assert(frozen,'NOT_FROZEN');const {manifest:m,trust}=frozen;validateTrust(trust,m);assert(frozen.commitment===commitment(m),'INVALID_COMMITMENT');
   const receipt=async()=>{const approvals=await Promise.all(['organizer','controller'].map(get));return validateReceipt({manifest:m,commitment:frozen.commitment,approvals},trust)};
@@ -140,6 +142,30 @@ export class PgDraw{
    if(o&&c)await put('recovery_granted:'+req.alias,{...req,organizer:o,controller:c});
    return decision;
   }
+  if(action==='publish_official'){
+   // No request field can supply trust, override evidence, or enable official mode.
+   assert(Object.keys(payload).length===0,'INVALID_REQUEST');
+   const live=await snapshot();validateTrust(live.trust,m);
+   assert(!manager&&actor===live.controllerId&&keyRow?.alias===trust.controller.id,'ROLE_FORBIDDEN');
+   const result=await get('result');assert(result,'NO_RESULT');
+   const checked=await verifyCertificate(result,trust,frozen.commitment);assert(checked.cryptographicResultVerified,'INVALID_COMMITMENT');
+   if(official)return official;
+   const stamp=await get('timestamp');assert(stamp&&this.timestampTrust,'OFFICIAL_TIMESTAMP_REQUIRED');
+   const release=verifyOfficialRelease(this.officialRelease,await officialReleaseDigest(),this.timestampTrust,await now());
+   const verified=await verifyTimestamp(await receipt(),trust,Buffer.from(stamp.response,'base64'),this.timestampTrust);
+   assert(isDeepStrictEqual(verified,stamp)&&verified.trustFingerprint===release.tsaFingerprint,'OFFICIAL_TIMESTAMP_REQUIRED');
+   const disputes=await q("select event_key,data from public.cz_draw_events where cycle_id=$1 and event_key like 'contest:%'",[cycle]);
+   for(const d of disputes){const resolution=await get('resolution:'+d.data.actor);assert(resolution?.decision==='REJECTED','OFFICIAL_DISPUTE_PENDING');}
+   assert(!(await one('select 1 from public.cz_b2_turns where cycle_id=$1 limit 1',[cycle])),'OFFICIAL_TURNS_EXIST');
+   const rows=await q('select alias,member_id from public.cz_draw_keys where cycle_id=$1',[cycle]);
+   const byAlias=new Map(rows.map(x=>[x.alias,x.member_id]));
+   const turns=result.order.map(([alias,part],index)=>({position:index+1,member_id:byAlias.get(alias),part_no:part}));
+   assert(turns.length===m.entries.length&&turns.every(x=>uuid(x.member_id)),'ELIGIBILITY_SNAPSHOT_MISMATCH');
+   const publication={cycle_id:cycle,commitment:frozen.commitment,certificateDigest:sha(encoded(result)),at:await now(),release,turns,official:true,financialActivity:false};
+   await put('official_publication',publication);
+   for(const t of turns)await db.query('insert into public.cz_b2_turns(cycle_id,position,member_id,part_no) values($1,$2,$3,$4)',[cycle,t.position,t.member_id,t.part_no]);
+   return publication;
+  }
   if(action==='proposed_turns'){
    assert(manager||keyRow?.alias===trust.controller.id,'ROLE_FORBIDDEN');
    const result=await get('result');assert(result,'NO_RESULT');
@@ -149,7 +175,7 @@ export class PgDraw{
    const byAlias=new Map(rows.map(x=>[x.alias,x.member_id]));
    const turns=result.order.map(([alias,part],index)=>({position:index+1,member_id:byAlias.get(alias),part_no:part}));
    assert(turns.every(x=>uuid(x.member_id)),'ELIGIBILITY_SNAPSHOT_MISMATCH');
-   return {cycle_id:cycle,commitment:frozen.commitment,turns,official:false,financialActivity:false};
+   return {cycle_id:cycle,commitment:frozen.commitment,turns,official:!!official,financialActivity:false};
   }
   if(action==='timestamp_request'){
    assert(this.timestampTrust,'TIMESTAMP_TRUST_UNCONFIGURED');
