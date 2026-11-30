@@ -1,4 +1,481 @@
 {
   "version": 1,
-  "openings": []
+  "openings": [
+    {
+      "id": "corporate-sales-officer",
+      "department": "business",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Chargé des ventes entreprises",
+        "en": "Corporate Sales Officer"
+      },
+      "description": {
+        "fr": "Développer le portefeuille B2B de NAXA et accompagner les entreprises dans le choix des solutions adaptées à leurs activités.",
+        "en": "Grow NAXA’s B2B portfolio and help companies select solutions suited to their operations."
+      },
+      "missions": {
+        "fr": [
+          "Prospecter et qualifier les entreprises, organiser des démonstrations et préparer les propositions commerciales.",
+          "Négocier les offres dans le cadre tarifaire approuvé et assurer le suivi des ventes jusqu’à la prise en main.",
+          "Tenir à jour le portefeuille, les prévisions et les retours clients."
+        ],
+        "en": [
+          "Prospect and qualify companies, organise demonstrations and prepare proposals.",
+          "Negotiate within approved pricing and follow sales through onboarding.",
+          "Maintain pipeline, forecasts and customer feedback."
+        ]
+      },
+      "profile": {
+        "fr": "Aisance commerciale B2B, écoute, négociation, organisation et compréhension des solutions numériques.",
+        "en": "B2B sales skills, listening, negotiation, organisation and understanding of digital solutions."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "regional-business-development-manager",
+      "department": "business",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Responsable régional du développement commercial",
+        "en": "Regional Business Development Manager"
+      },
+      "description": {
+        "fr": "Piloter le développement de NAXA sur un territoire et construire une croissance durable de son réseau commercial.",
+        "en": "Lead NAXA’s development across a territory and build sustainable growth in its commercial network."
+      },
+      "missions": {
+        "fr": [
+          "Établir le plan de développement régional à partir des marchés et besoins locaux.",
+          "Structurer les partenariats, les canaux d’acquisition et le suivi des équipes commerciales.",
+          "Analyser les résultats, les risques et les opportunités, puis proposer les actions correctives."
+        ],
+        "en": [
+          "Build the regional development plan around local markets and needs.",
+          "Structure partnerships, acquisition channels and sales-team follow-up.",
+          "Analyse performance, risks and opportunities and recommend corrective actions."
+        ]
+      },
+      "profile": {
+        "fr": "Expérience en développement commercial, management, analyse de marché et pilotage d’objectifs.",
+        "en": "Experience in business development, management, market analysis and performance management."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "chief-finance-officer",
+      "department": "finance",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Directeur financier",
+        "en": "Chief Finance Officer"
+      },
+      "description": {
+        "fr": "Structurer la fonction financière de NAXA et éclairer les décisions de croissance par une gestion rigoureuse des ressources.",
+        "en": "Build NAXA’s finance function and support growth decisions through rigorous resource management."
+      },
+      "missions": {
+        "fr": [
+          "Piloter les budgets, la trésorerie, les prévisions et le reporting financier.",
+          "Organiser la clôture, le contrôle interne et le suivi des obligations comptables et fiscales avec les professionnels compétents.",
+          "Évaluer la rentabilité des solutions et accompagner les décisions d’investissement et de financement."
+        ],
+        "en": [
+          "Lead budgets, cash management, forecasts and financial reporting.",
+          "Organise closing, internal controls and accounting and tax compliance with qualified professionals.",
+          "Evaluate product profitability and support investment and funding decisions."
+        ]
+      },
+      "profile": {
+        "fr": "Expérience confirmée en finance, comptabilité, contrôle de gestion et gouvernance financière.",
+        "en": "Substantial experience in finance, accounting, management control and financial governance."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "customer-support-officer",
+      "department": "support",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Chargé du support client",
+        "en": "Customer Support Officer"
+      },
+      "description": {
+        "fr": "Accompagner les utilisateurs des solutions NAXA et contribuer à une assistance fiable, claire et humaine.",
+        "en": "Support NAXA solution users and contribute to reliable, clear and human assistance."
+      },
+      "missions": {
+        "fr": [
+          "Qualifier les demandes, résoudre les incidents courants et orienter les cas complexes vers les équipes compétentes.",
+          "Assurer le suivi des tickets et communiquer clairement sur leur résolution.",
+          "Enrichir la base de connaissances et transmettre les problèmes récurrents aux équipes produit."
+        ],
+        "en": [
+          "Triage requests, resolve common issues and escalate complex cases.",
+          "Track tickets and communicate clearly on resolution.",
+          "Improve the knowledge base and share recurring issues with product teams."
+        ]
+      },
+      "profile": {
+        "fr": "Sens du service, pédagogie, maîtrise des outils numériques, discrétion et rigueur dans le suivi.",
+        "en": "Service mindset, clear communication, digital literacy, discretion and disciplined follow-up."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "brand-ambassador",
+      "department": "marketing",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Ambassadeur de marque",
+        "en": "Brand Ambassador"
+      },
+      "description": {
+        "fr": "Représenter NAXA auprès des communautés et faire découvrir ses solutions à travers des actions de proximité.",
+        "en": "Represent NAXA in communities and introduce its solutions through local engagement."
+      },
+      "missions": {
+        "fr": [
+          "Présenter les produits de façon exacte lors d’animations, événements et démonstrations.",
+          "Créer des relations de confiance avec les communautés et recueillir leurs retours.",
+          "Relayer les campagnes approuvées et rendre compte des contacts et actions réalisés."
+        ],
+        "en": [
+          "Present products accurately at activations, events and demonstrations.",
+          "Build trusted community relationships and collect feedback.",
+          "Share approved campaigns and report outreach and activities."
+        ]
+      },
+      "profile": {
+        "fr": "Excellente communication, sens du contact, fiabilité et respect de l’image de marque.",
+        "en": "Excellent communication, interpersonal skills, reliability and respect for brand identity."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "ecosystem-manager-fintech",
+      "department": "fintech",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Responsable de l’écosystème FinTech",
+        "en": "Ecosystem Manager – FinTech"
+      },
+      "description": {
+        "fr": "Développer et coordonner l’écosystème FinTech de NAXA, notamment COTIZ et KIOSKO, en cohérence avec les besoins des utilisateurs et les exigences applicables.",
+        "en": "Develop and coordinate NAXA’s FinTech ecosystem, including COTIZ and KIOSKO, in line with user needs and applicable requirements."
+      },
+      "missions": {
+        "fr": [
+          "Identifier les besoins des réseaux d’agents, associations et partenaires de services financiers.",
+          "Coordonner la feuille de route commerciale et opérationnelle avec les équipes produit et les partenaires autorisés.",
+          "Suivre l’adoption, la qualité des rapprochements et les risques opérationnels, sans supposer une activité réglementée non autorisée."
+        ],
+        "en": [
+          "Identify the needs of agent networks, associations and financial-service partners.",
+          "Coordinate the commercial and operational roadmap with product teams and authorised partners.",
+          "Monitor adoption, reconciliation quality and operational risk without assuming unauthorised regulated activity."
+        ]
+      },
+      "profile": {
+        "fr": "Connaissance des services financiers numériques, des partenariats, de la gestion produit et du contrôle des risques.",
+        "en": "Knowledge of digital financial services, partnerships, product management and risk control."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "brand-manager",
+      "department": "marketing",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Responsable de marque",
+        "en": "Brand Manager"
+      },
+      "description": {
+        "fr": "Définir et protéger la cohérence de NAXA et de ses marques produits sur tous les points de contact.",
+        "en": "Define and protect the consistency of NAXA and its product brands across touchpoints."
+      },
+      "missions": {
+        "fr": [
+          "Construire le positionnement, les messages et les plans de communication des marques.",
+          "Coordonner les campagnes, contenus et supports avec les équipes créatives et commerciales.",
+          "Mesurer la notoriété, l’engagement et la perception, puis améliorer les actions."
+        ],
+        "en": [
+          "Develop brand positioning, messaging and communication plans.",
+          "Coordinate campaigns, content and materials with creative and commercial teams.",
+          "Measure awareness, engagement and perception and improve initiatives."
+        ]
+      },
+      "profile": {
+        "fr": "Expérience en stratégie de marque, communication, coordination créative et analyse de performance.",
+        "en": "Experience in brand strategy, communications, creative coordination and performance analysis."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "general-manager-law-audit-corporate-affairs",
+      "department": "legal",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Directeur général adjoint – juridique, audit et affaires institutionnelles",
+        "en": "General Manager – Law, Audit and Corporate Affairs"
+      },
+      "description": {
+        "fr": "Piloter les fonctions juridiques, d’audit et d’affaires institutionnelles de NAXA, dans le respect des délégations de gouvernance.",
+        "en": "Lead NAXA’s legal, audit and corporate affairs functions within delegated governance authority."
+      },
+      "missions": {
+        "fr": [
+          "Coordonner la revue des contrats, les obligations juridiques et le recours aux conseils habilités.",
+          "Organiser la cartographie des risques, les plans d’audit et le suivi des recommandations avec indépendance appropriée.",
+          "Accompagner la gouvernance, les relations institutionnelles et la documentation des décisions."
+        ],
+        "en": [
+          "Coordinate contract review, legal obligations and qualified external counsel.",
+          "Organise risk mapping, audit plans and recommendation tracking with appropriate independence.",
+          "Support governance, institutional relationships and decision documentation."
+        ]
+      },
+      "profile": {
+        "fr": "Expérience confirmée en droit des affaires, audit, conformité et gouvernance ; qualifications professionnelles selon les responsabilités exercées.",
+        "en": "Substantial experience in business law, audit, compliance and governance; professional qualifications as required for the responsibilities."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "social-media-coordinator",
+      "department": "marketing",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Coordinateur des réseaux sociaux",
+        "en": "Social Media Coordinator"
+      },
+      "description": {
+        "fr": "Animer les communautés numériques de NAXA et assurer une présence éditoriale régulière et cohérente.",
+        "en": "Engage NAXA’s online communities and maintain a consistent editorial presence."
+      },
+      "missions": {
+        "fr": [
+          "Planifier le calendrier de publication et coordonner la diffusion des contenus approuvés.",
+          "Modérer les échanges, répondre aux demandes simples et orienter les cas sensibles vers le support.",
+          "Analyser les performances des publications et identifier les pistes d’amélioration."
+        ],
+        "en": [
+          "Plan the publishing calendar and coordinate approved content distribution.",
+          "Moderate interactions, answer basic enquiries and route sensitive cases to support.",
+          "Analyse post performance and identify improvements."
+        ]
+      },
+      "profile": {
+        "fr": "Maîtrise des réseaux sociaux, rédaction, modération, organisation et analyse des indicateurs.",
+        "en": "Social-media literacy, writing, moderation, organisation and analytics."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "digital-content-creator-officer",
+      "department": "marketing",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Chargé de création digitale et de contenus",
+        "en": "Digital and Content Creator Officer"
+      },
+      "description": {
+        "fr": "Produire des contenus numériques qui expliquent les solutions NAXA et valorisent leurs usages réels.",
+        "en": "Create digital content that explains NAXA solutions and highlights real-world use cases."
+      },
+      "missions": {
+        "fr": [
+          "Concevoir des visuels, vidéos courtes, textes et tutoriels adaptés aux différents canaux.",
+          "Respecter les chartes graphiques, les droits des médias et l’exactitude des informations produits.",
+          "Adapter les formats à leur audience et mesurer les résultats avec l’équipe communication."
+        ],
+        "en": [
+          "Create visuals, short videos, copy and tutorials for different channels.",
+          "Respect brand guidelines, media rights and product accuracy.",
+          "Adapt formats to audiences and measure results with the communications team."
+        ]
+      },
+      "profile": {
+        "fr": "Compétences en rédaction, design visuel, montage vidéo et création de contenus ; portfolio apprécié.",
+        "en": "Skills in writing, visual design, video editing and content creation; a portfolio is welcome."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "relationship-officer",
+      "department": "business",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Chargé des relations clients et partenaires",
+        "en": "Relationship Officer"
+      },
+      "description": {
+        "fr": "Développer et entretenir les relations avec les clients et partenaires de NAXA pour favoriser leur satisfaction et leur fidélisation.",
+        "en": "Develop and maintain relationships with NAXA customers and partners to support satisfaction and retention."
+      },
+      "missions": {
+        "fr": [
+          "Organiser les échanges de suivi, identifier les besoins et coordonner les réponses internes.",
+          "Accompagner les renouvellements, les évolutions de besoins et les opportunités de collaboration.",
+          "Documenter les engagements, alertes et retours afin d’améliorer la relation."
+        ],
+        "en": [
+          "Organise follow-up, identify needs and coordinate internal responses.",
+          "Support renewals, evolving needs and collaboration opportunities.",
+          "Document commitments, risks and feedback to improve relationships."
+        ]
+      },
+      "profile": {
+        "fr": "Écoute, diplomatie, organisation, communication professionnelle et aptitude au suivi de portefeuille.",
+        "en": "Listening, diplomacy, organisation, professional communication and portfolio follow-up skills."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "trade-marketing-officer",
+      "department": "marketing",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Chargé du marketing opérationnel",
+        "en": "Trade Marketing Officer"
+      },
+      "description": {
+        "fr": "Déployer des actions marketing de terrain qui renforcent la visibilité et l’adoption des solutions NAXA auprès des points de vente et partenaires.",
+        "en": "Deliver field marketing initiatives that increase visibility and adoption of NAXA solutions among outlets and partners."
+      },
+      "missions": {
+        "fr": [
+          "Préparer les campagnes terrain, supports de vente et démonstrations avec les équipes commerciales.",
+          "Coordonner les activations, la visibilité des marques et le suivi des partenaires.",
+          "Mesurer les résultats des actions et proposer des améliorations adaptées aux réalités locales."
+        ],
+        "en": [
+          "Prepare field campaigns, sales materials and demonstrations with sales teams.",
+          "Coordinate activations, brand visibility and partner follow-up.",
+          "Measure results and recommend improvements suited to local conditions."
+        ]
+      },
+      "profile": {
+        "fr": "Expérience en marketing opérationnel, activation terrain, coordination commerciale et mesure des résultats.",
+        "en": "Experience in field marketing, activations, commercial coordination and performance measurement."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "human-resources-assistant",
+      "department": "hr",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Assistant ressources humaines",
+        "en": "Human Resources Assistant"
+      },
+      "description": {
+        "fr": "Accompagner la gestion administrative des ressources humaines et le suivi des parcours collaborateurs de NAXA.",
+        "en": "Support NAXA’s HR administration and employee journey processes."
+      },
+      "missions": {
+        "fr": [
+          "Assister la préparation des recrutements, l’accueil et le suivi administratif des collaborateurs.",
+          "Tenir les dossiers, plannings et documents RH à jour dans le respect de la confidentialité.",
+          "Contribuer à la coordination des formations et au suivi des procédures internes."
+        ],
+        "en": [
+          "Assist recruitment preparation, onboarding and employee administration.",
+          "Maintain files, schedules and HR documents with confidentiality.",
+          "Help coordinate training and track internal procedures."
+        ]
+      },
+      "profile": {
+        "fr": "Organisation, discrétion, maîtrise bureautique et notions de gestion RH et de droit du travail applicable.",
+        "en": "Organisation, discretion, office-software proficiency and basic HR and applicable labour-law knowledge."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    },
+    {
+      "id": "developer",
+      "department": "engineering",
+      "status": "preview-approved",
+      "title": {
+        "fr": "Développeur logiciel",
+        "en": "Developer"
+      },
+      "description": {
+        "fr": "Concevoir, maintenir et améliorer les applications NAXA, avec une attention particulière à la fiabilité, à la sécurité et à l’expérience utilisateur.",
+        "en": "Design, maintain and improve NAXA applications, with particular attention to reliability, security and user experience."
+      },
+      "missions": {
+        "fr": [
+          "Développer des fonctionnalités Android, web ou backend selon les besoins du projet et les standards existants.",
+          "Écrire des tests, participer aux revues de code et corriger les anomalies sans régression.",
+          "Documenter les décisions techniques et collaborer sur la qualité, les performances et la protection des données."
+        ],
+        "en": [
+          "Develop Android, web or backend features according to project needs and existing standards.",
+          "Write tests, participate in code reviews and fix defects without regressions.",
+          "Document technical decisions and collaborate on quality, performance and data protection."
+        ]
+      },
+      "profile": {
+        "fr": "Maîtrise de la programmation, Git et des tests ; connaissance de Kotlin, du web ou de SQL selon la spécialité, et capacité à apprendre.",
+        "en": "Programming, Git and testing skills; knowledge of Kotlin, web development or SQL depending on specialisation, and ability to learn."
+      },
+      "location": "À confirmer",
+      "contract": null,
+      "publishedAt": null,
+      "closesAt": null,
+      "approvalReference": "Demande utilisateur du 30 novembre 2026 — intégration des 14 postes en prévisualisation; conditions de candidature non définies"
+    }
+  ]
 }

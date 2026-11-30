@@ -17,3 +17,5 @@ Motion V4 : moteur dédié motion.mjs et motion.css, révélations des familles 
 Accueil V5 : remplacement du fond vert par un diaporama de quatre couvertures NAXA natives 1024×576, mouvement gauche vers droite de 750 ms toutes les cinq secondes, pause/manuel/reduced-motion, texte sur blanc. Les autres compositions et médias restent inchangés.
 
 Carrière FR/EN : navigation principale et footer, mission, principes, domaines, filtres, registre d’offres approuvées (vide), lien JOBLY distinct. 92 routes. Aucun CV collecté ni offre inventée. Revue RH et canal candidature nécessaires avant publication d’offres.
+
+14 profils de recrutement demandés : titres anglais normalisés, équivalents FR, missions et profils bilingues, recherche/filtre et détails dépliables. Statut preview-approved distinct du registre commercial approved; aucun contrat, lieu, délai ou canal de candidature inventé.
