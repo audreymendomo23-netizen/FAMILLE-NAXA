@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "date": "2026-11-30",
+  "phase": "BULK0_PREPARATION",
+  "status": "OPEN",
+  "scope": [
+    "NAXA SERVICES",
+    "ZIPPLE",
+    "LOYABLE",
+    "GRILLAD",
+    "WIDEMEET",
+    "BOOTIK",
+    "NAXA SECURITY",
+    "COTIZ"
+  ],
+  "completed_evidence": [
+    "8 primary heads recorded",
+    "8 comparisons to pinned original main",
+    "8 non-truncated application tree inventories",
+    "8 common package folders inventoried on pinned main"
+  ],
+  "registers": [
+    {
+      "file": "MASTER_CONTINUITE.md",
+      "status": "created_and_maintained"
+    },
+    {
+      "file": "MASTER_BRANCHES.json",
+      "status": "initial_primary_snapshot_verified_complementary_pending"
+    },
+    {
+      "file": "MASTER_AUDIT_CODE.json",
+      "status": "path_counts_only"
+    },
+    {
+      "file": "MASTER_DEPENDANCES.json",
+      "status": "main_package_file_inventory_only"
+    },
+    {
+      "file": "MASTER_RESUME_EXECUTION.json",
+      "status": "initial_checkpoint"
+    }
+  ],
+  "next": [
+    "Complete complementary branch comparison (especially WideMeet and NAXA SERVICES bridge)",
+    "Generate per-app manifest of exact source paths and blobs including app-local backend folders and SQL/RPC declarations, not just name matching",
+    "Read full normative documents in bounded chunks; preserve exact covered line ranges and decisions",
+    "Build feature-level donor and compatibility matrix using existing COTIZ and ZIPPLE registers",
+    "Audit imports, package differences, shared file ownership, env names and local CI fixtures",
+    "Prepare proposed governance clarification; obtain explicit authorization where required"
+  ],
+  "blocked": [
+    "No merge, branch policy change, production deployment/migration or additional expense authorized",
+    "No exhaustive source-semantic review or full CDC reading proven",
+    "No fresh CI or runtime test performed by this bulk",
+    "No quota duration/completion guarantee"
+  ],
+  "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
+  "gates": {
+    "documentation": "open",
+    "contradictions": "open",
+    "branches": "partial_primary_verified",
+    "recovery": "open",
+    "specificities": "open",
+    "dependencies": "partial_main_inventory",
+    "access_variables": "open",
+    "recipes": "partial_historical_evidence",
+    "security": "open",
+    "permissions": "open",
+    "non_regression": "open",
+    "persistent_resume": "verified_created"
+  }
+}
