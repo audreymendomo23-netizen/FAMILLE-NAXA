@@ -21,7 +21,7 @@ export function interpret(message,previous={}){
  if(/\b(compar|compare|moins cher|cheapest|caution|avance|emmenager)\w*/.test(q)&&!/\b(cherche|search|maximum|max|moins de|budget)\b/.test(q))return {criteria:p,intent:"compare"};
  const next={...p};let changed=false;
  if(/\b(sans|without|no|pas de)\s+(parking|garage|balcon|balcony|meuble|furnished|climatisation)\b/.test(q))return {criteria:p,intent:"clarify"};
- const city=cities.find(x=>new RegExp("\\b"+norm(x)+"\\b").test(q));if(city){if(norm(next.city)!==norm(city))delete next.neighborhood;next.city=city;changed=true}
+ const city=cities.find(x=>new RegExp("\\b"+norm(x)+"\\b").test(q));if(city){if(next.city&&norm(next.city)!==norm(city))delete next.neighborhood;next.city=city;changed=true}
  const district=q.match(/(?:quartier|neighborhood)\s*[:=]?\s*([a-z][a-z -]{1,45}?)(?=\s+(?:avec|pour|a moins|moins de|budget|max|et|with|under|at)\b|[,.;!?]|$)/);
  if(district){next.neighborhood=district[1].trim();changed=true}
  else {const loc=q.match(/\b(?:a|in)\s+([a-z][a-z -]{2,40}?)(?=\s+(?:avec|pour|a moins|moins de|budget|max|et|with|under|at)\b|[,.;!?]|$)/);if(loc&&!cities.some(x=>norm(x)===loc[1].trim())){next.neighborhood=loc[1].trim();changed=true}}
@@ -44,7 +44,7 @@ export function rankListings(rows,criteria){
   if(p.city&&norm(r.city)!==norm(p.city)||p.neighborhood&&norm(r.neighborhood)!==norm(p.neighborhood)||p.property_type&&norm(r.property_type)!==norm(p.property_type))return false;
   if(p.max_caution&&(r.caution==null||Number(r.caution)>p.max_caution))return false;
   const text=norm(r.title+" "+r.description);
-  if(p.features?.some(k=>!features[k].test(text)||new RegExp("(?:sans|no|without|pas de)\\s+"+k).test(text)))return false;
+  if(p.features?.some(k=>!features[k].test(text)||new RegExp("(?:sans|no|without|pas de)\\s+(?:"+features[k].source.replace(/^\\b|\\b$/g,"")+")").test(text)))return false;
   if(p.bedrooms){const words=["","(?:1|une?|one)","(?:2|deux|two)","(?:3|trois|three)","(?:4|quatre|four)"];if(!new RegExp("\\b"+(words[p.bedrooms]??p.bedrooms)+"\\s+(?:chambres?|bedrooms?)\\b").test(text))return false}
   return true;
  }).sort((a,b)=>Number(a.rent)-Number(b.rent)||a.id.localeCompare(b.id));
