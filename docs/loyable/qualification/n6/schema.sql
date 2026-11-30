@@ -1221,3 +1221,48 @@ end $f$;
 revoke all on function public.ly_n6_backup_n4_documents(uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function public.ly_n6_backup_n4_documents(uuid,uuid,uuid) to service_role;
 commit;
+
+-- CAP36 technical quota: singleton, never part of customer archives. Atomic cross-instance global cap.
+create table public.ly_n6_ai_budget(
+ id boolean primary key default true check(id),
+ day_utc date not null, attempts integer not null check(attempts between 0 and 20),
+ last_attempt timestamptz not null
+);
+alter table public.ly_n6_ai_budget enable row level security;
+alter table public.ly_n6_ai_budget force row level security;
+revoke all on public.ly_n6_ai_budget from public,anon,authenticated;
+grant select,insert,update on public.ly_n6_ai_budget to service_role;
+create function public.ly_n6_ai_reserve(p_actor uuid,p_org uuid,p_device uuid)
+returns boolean language plpgsql volatile security invoker set search_path=pg_catalog,public as $f$
+declare t timestamptz:=clock_timestamp(); d date:=(t at time zone 'UTC')::date; accepted boolean;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_accounts where id=p_actor and org_id=p_org and role_code='owner') then return false;end if;
+ insert into public.ly_n6_ai_budget(id,day_utc,attempts,last_attempt) values(true,d,1,t)
+ on conflict(id) do update set day_utc=d,attempts=case when ly_n6_ai_budget.day_utc=d then ly_n6_ai_budget.attempts+1 else 1 end,last_attempt=t
+ where ly_n6_ai_budget.last_attempt<=t-interval '60 seconds' and (ly_n6_ai_budget.day_utc<d or (ly_n6_ai_budget.day_utc=d and ly_n6_ai_budget.attempts<20))
+ returning true into accepted;
+ return coalesce(accepted,false);
+end $f$;
+revoke all on function public.ly_n6_ai_reserve(uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function public.ly_n6_ai_reserve(uuid,uuid,uuid) to service_role;
+
+-- Only scoped counts; no identities, free text, documents or external communications.
+create function public.ly_n6_ai_context(p_actor uuid,p_org uuid,p_device uuid,p jsonb)
+returns jsonb language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare start_on date; end_on date; site_filter uuid; n integer; urgent integer; listings integer; quotes integer;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_accounts where id=p_actor and org_id=p_org and role_code='owner') or jsonb_typeof(p) is distinct from 'object' or coalesce(p->>'month','')!~'^[0-9]{4}-(0[1-9]|1[0-2])$' then return null;end if;
+ start_on:=(p->>'month'||'-01')::date; end_on:=(start_on+interval '1 month')::date;
+ if start_on<date '2000-01-01' or start_on>date '2100-01-01' then return null;end if;
+ site_filter:=nullif(p->>'site_id','')::uuid;
+ if site_filter is not null and not exists(select 1 from public.ly_auth_sites where id=site_filter and org_id=p_org and active) then return null;end if;
+ select count(*),count(*) filter(where r.perceived_urgency in ('urgent','critical')) into n,urgent
+ from public.ly_n5_maintenance_request r join public.ly_property_lease l on l.id=r.lease_id and l.org_id=r.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id
+ where r.org_id=p_org and (r.created_at at time zone 'Africa/Douala')::date>=start_on and (r.created_at at time zone 'Africa/Douala')::date<end_on and (site_filter is null or u.site_id=site_filter);
+ select count(*) into listings from public.ly_n5_listing x join public.ly_property_unit u on u.id=x.unit_id and u.org_id=x.org_id where x.org_id=p_org and x.partner and x.state='draft' and (site_filter is null or u.site_id=site_filter);
+ select count(*) into quotes from public.ly_n5_quote q join public.ly_n5_mission m on m.id=q.mission_id join public.ly_n5_maintenance_request r on r.id=m.request_id and r.org_id=m.org_id join public.ly_property_lease l on l.id=r.lease_id and l.org_id=r.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where m.org_id=p_org and q.state='submitted' and q.valid_until>now() and m.state not in ('completed','withdrawn','refused') and (site_filter is null or u.site_id=site_filter);
+ return jsonb_build_object('month',p->>'month','maintenance_requests',n,'urgent_requests',urgent,'draft_listings',listings,'submitted_quotes',quotes);
+exception when data_exception then return null;
+end $f$;
+revoke all on function public.ly_n6_ai_context(uuid,uuid,uuid,jsonb) from public,anon,authenticated;
+grant execute on function public.ly_n6_ai_context(uuid,uuid,uuid,jsonb) to service_role;
