@@ -419,3 +419,7 @@ E55 Web corrigé et 75/75 (55/55 B2), 24/24 mappés PASS sur 9c00753 et 0b69b6f.
 
 ### Scanner internalisé §60 — 30 novembre 2026
 17980dc moteur ClamAV et gateway B2 fermé en cas d'échec ; CI 46418174915 SUCCESS 4/4 (signature synthétique de test, TLS, verdict digest, refus/panne). f6397e3 E56 intégré au manifeste pour B2-11.05/15.04/24.04/X.07, qualification réelle locale Storage/Auth/SQL/ClamAV via adaptateur Node du gateway ; résultats en cours 46418698104, pas de preuve hébergée. Android connecté 46417127967 et DRAW 46417128123 SUCCESS ; Web 46417128131 E55 FAIL sur nouvelle assertion label, 16262978 correction aria-label en cours. 37 V historiques/24 J, aucune promotion stricte, voir §60 ; B3 fermé, aucun déploiement ni frais.
+
+
+### Passe §61 — 30 novembre 2026
+E55 Web 75/75 sur 16262978, DRAW/SQL/Auth-Storage/scanner verts sur f6397e3. E56 75/76 global, marqueurs dépôt/ACL justificatif et rollback Storage acquis, dernière étape accès dossier privé en échec. 575a1fd corrige défaut d'autorisation nullable dossier/tour et retrait épargne ; 60437728 renforce preuve empreinte, membre ordinaire, révocation examinateur et retrait tour. SQL restore 46419580500 SUCCESS ; E56 46419580469/46419810109 non terminales. B2-11.05/15.04/24.04/X.07 toujours jaunes stricts ; 37 V/24 J, aucune promotion, B3 fermé. Voir continuité §61.
