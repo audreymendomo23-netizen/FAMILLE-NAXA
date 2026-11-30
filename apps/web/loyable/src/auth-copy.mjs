@@ -67,5 +67,28 @@ export const authCopy={
     "new_password": "Finnde hesere (binndi sappo walla ɓuri)",
     "confirm_password": "Tabbitin finnde hesere",
     "save_password": "Danndu finnde hesere"
-  }
+  },
+  "ar": {
+  "login_title": "مرحبًا",
+  "login_subtitle": "سجّل الدخول إلى مساحتك المهنية.",
+  "login_identifier": "معرّف LOYABLE",
+  "password": "كلمة المرور",
+  "remember_me": "البقاء متصلًا على هذا الجهاز",
+  "sign_in": "تسجيل الدخول",
+  "sign_out": "تسجيل الخروج",
+  "forgot_password": "نسيت كلمة المرور؟",
+  "show": "إظهار",
+  "hide": "إخفاء",
+  "recovery_title": "استعادة الوصول",
+  "recovery_explainer": "سيساعدك المسؤول على استعادة الوصول بعد التحقق من هويتك.",
+  "recovery_note": "ملاحظة للمسؤول (اختيارية)",
+  "send_recovery": "إرسال الطلب",
+  "back_to_login": "العودة إلى تسجيل الدخول",
+  "change_password_title": "أمّن حسابك",
+  "change_password_explainer": "غيّر كلمة المرور المؤقتة قبل المتابعة.",
+  "current_password": "كلمة المرور المؤقتة أو الحالية",
+  "new_password": "كلمة مرور جديدة (10 أحرف على الأقل)",
+  "confirm_password": "تأكيد كلمة المرور الجديدة",
+  "save_password": "حفظ كلمة المرور الجديدة"
+}
 };

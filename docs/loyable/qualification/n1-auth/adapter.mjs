@@ -105,6 +105,13 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
    if(action==="property_workspace"){
     const {a,d}=await verified(bearer,installation);
     if(body.organization_id!==undefined||body.member_id!==undefined||typeof body.operation!=="string"||!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
+    if(body.operation.startsWith("n6_")){
+     if(a.role_code==="support"){
+      const amr=claim(bearer,"amr");if(claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
+     }
+     const result=await rpc("ly_n6_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});
+     if(!result)deny();return reply(200,{ok:true,data:result});
+    }
     if(["n5_dossiers","n5_maintenance_list","n5_maintenance_create"].includes(body.operation)){
      if(a.role_code!=="tenant")deny();
      const result=await rpc("ly_n5_tenant_workspace",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation.slice(3),p_input:body.input});
@@ -317,7 +324,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
    }
    if(["get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery"].includes(action)){
     const {a}=await verified(bearer,installation);if(a.password_change_required||a.reset_pending)deny();
-    const locale=String(body.locale??a.locale);if(!["fr","en","ff-CM"].includes(locale))deny();
+    const locale=String(body.locale??a.locale);if(!["fr","en","ff-CM","ar"].includes(locale))deny();
     const legalReady=["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x));
     if(action==="get_legal_documents"){const docs=await rest("ly_auth_legal_documents?select=kind,version,locale,body&approved=eq.true&version=eq.2026-11-v1&locale=eq."+enc(locale));if(docs.length!==2)return reply(503,{message:"Documents indisponibles."});return reply(200,{documents:docs})}
     if(action==="accept_legal_document"){if(body.accepted!==true||!["terms","privacy"].includes(body.kind)||body.version!=="2026-11-v1"||!await rpc("ly_auth_accept",{p_account:a.id,p_kind:body.kind,p_version:body.version,p_locale:locale}))deny();return reply(200,{accepted:true})}

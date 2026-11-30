@@ -1,0 +1,258 @@
+-- LOYABLE isolated candidate. Apply after N1/N2/N3/N4/N5, never directly to shared production.
+begin;
+create table public.ly_n6_event(
+ id uuid primary key,org_id uuid not null references public.ly_auth_orgs(id),kind text not null,object_id uuid not null,
+ site_id uuid,subject_id uuid references public.ly_auth_accounts(id),membership_id uuid references public.ly_auth_tenant_memberships(id),
+ capability text,created_at timestamptz not null default now(),foreign key(site_id,org_id) references public.ly_auth_sites(id,org_id)
+);
+create table public.ly_n6_notification(
+ event_id uuid not null references public.ly_n6_event(id),account_id uuid not null references public.ly_auth_accounts(id),
+ scope text not null,read_at timestamptz,archived_at timestamptz,primary key(event_id,account_id)
+);
+create table public.ly_n6_notification_preference(
+ account_id uuid primary key references public.ly_auth_accounts(id),push_enabled boolean not null default true,
+ quiet_start time,quiet_end time,check((quiet_start is null)=(quiet_end is null))
+);
+create table public.ly_n6_delivery(
+ event_id uuid not null,account_id uuid not null,channel text not null check(channel in ('push','mail')),
+ state text not null default 'queued' check(state in ('queued','dispatching','accepted','failed','unknown','cancelled')),
+ attempt_id uuid,provider_ref text,changed_at timestamptz not null default now(),
+ primary key(event_id,account_id,channel),foreign key(event_id,account_id) references public.ly_n6_notification(event_id,account_id)
+);
+create table public.ly_n6_ticket(
+ id uuid primary key, requester uuid not null references public.ly_auth_accounts(id),org_id uuid not null references public.ly_auth_orgs(id),
+ category text not null check(category in ('account','rent','subscription','documents','maintenance','camera','technical')),
+ subject text not null check(length(trim(subject)) between 3 and 160),state text not null default 'open' check(state in ('open','assigned','waiting_customer','resolved','closed')),
+ assigned_to uuid references public.ly_auth_accounts(id),created_at timestamptz not null default now(),updated_at timestamptz not null default now(),
+ foreign key(requester,org_id) references public.ly_auth_accounts(id,org_id)
+);
+create table public.ly_n6_ticket_message(
+ id uuid primary key,ticket_id uuid not null references public.ly_n6_ticket(id),actor uuid not null references public.ly_auth_accounts(id),
+ body text not null check(length(trim(body)) between 1 and 4000),internal boolean not null default false,created_at timestamptz not null default now()
+);
+create table public.ly_n6_gateway(
+ id uuid primary key,org_id uuid not null,site_id uuid not null,label text not null check(length(trim(label)) between 1 and 100),
+ secret_hash bytea not null,active boolean not null default true,last_seen_at timestamptz,created_at timestamptz not null default now(),
+ foreign key(site_id,org_id) references public.ly_auth_sites(id,org_id)
+);
+create table public.ly_n6_camera(
+ link_id uuid primary key references public.ly_n5_camera_link(id),gateway_id uuid not null references public.ly_n6_gateway(id),
+ label text not null check(length(trim(label)) between 1 and 120),zone text not null check(zone in ('entrance','parking','corridor','common_area','perimeter')),
+ protocol text not null check(protocol in ('onvif','rtsp','rtsps','nvr_channel','analog_encoder','https_api','vendor_sdk','cloud_api')),
+ model text not null default '',firmware text not null default '',capabilities text[] not null default '{}'
+ check(capabilities <@ array['live','replay','ptz','audio','events','recording','io']),
+ state text not null default 'testing' check(state in ('testing','connected','limited','unsupported','failed','disabled')),
+ last_seen_at timestamptz,privacy_approved boolean not null default false
+);
+create table public.ly_n6_camera_session(
+ id uuid primary key default gen_random_uuid(),link_id uuid not null references public.ly_n6_camera(link_id),
+ account_id uuid not null references public.ly_auth_accounts(id),device_id uuid not null references public.ly_auth_devices(id),
+ token_hash bytea not null unique,kind text not null check(kind in ('live','replay')),expires_at timestamptz not null,revoked boolean not null default false
+);
+create table public.ly_n6_camera_event(
+ id uuid primary key,link_id uuid not null references public.ly_n6_camera(link_id),kind text not null check(kind in ('motion','tamper','offline','online','alarm','smoke','fire','other')),
+ occurred_at timestamptz not null,received_at timestamptz not null default now()
+);
+create table public.ly_n6_recording(
+ id uuid primary key,link_id uuid not null references public.ly_n6_camera(link_id),starts_at timestamptz not null,ends_at timestamptz not null,
+ sha256 text not null check(sha256 ~ '^[0-9a-f]{64}$'),check(ends_at>starts_at),unique(link_id,starts_at,ends_at)
+);
+create table public.ly_n6_media(
+ id uuid primary key,org_id uuid not null references public.ly_auth_orgs(id),object_id uuid not null,kind text not null check(kind in ('listing_photo','maintenance_proof','message_attachment','support_attachment')),
+ actor uuid not null references public.ly_auth_accounts(id),mime text not null check(mime in ('image/jpeg','image/png','application/pdf')),
+ bytes bytea not null check(octet_length(bytes) between 1 and 2097152),created_at timestamptz not null default now(),withdrawn boolean not null default false
+);
+create index ly_n6_notification_account_idx on public.ly_n6_notification(account_id,event_id);
+create index ly_n6_ticket_requester_idx on public.ly_n6_ticket(requester,updated_at);
+create index ly_n6_recording_camera_idx on public.ly_n6_recording(link_id,starts_at);
+create index ly_n6_media_object_idx on public.ly_n6_media(kind,object_id);
+create function public.ly_n6_account(p_actor uuid,p_org uuid,p_device uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id and o.active join public.ly_auth_devices d on d.account_id=a.id and d.id=p_device and not d.revoked
+ where a.id=p_actor and a.org_id=p_org and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'])
+$f$;
+create function public.ly_n6_operator(p_actor uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select exists(select 1 from public.ly_auth_operators x join public.ly_auth_accounts a on a.id=x.account_id where x.account_id=p_actor and x.active and a.active and a.role_code='support')
+$f$;
+create function public.ly_n6_video_access(p_actor uuid,p_link uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select exists(select 1 from public.ly_n5_camera_link l join public.ly_auth_sites s on s.id=l.site_id and s.org_id=l.org_id and s.active
+ join public.ly_auth_accounts a on a.id=p_actor and a.org_id=l.org_id and a.active
+ join public.ly_auth_orgs o on o.id=a.org_id and o.active
+ where l.id=p_link and l.state<>'revoked' and public.ly_bill_active(l.org_id)
+ and (a.role_code='owner' or (a.role_code in ('manager','concierge') and exists(select 1 from public.ly_n5_camera_grant g join public.ly_auth_scopes sc on sc.account_id=g.account_id and sc.org_id=l.org_id and sc.site_id=l.site_id where g.link_id=l.id and g.account_id=a.id and g.active))))
+$f$;
+create function public.ly_n6_recipient(p_actor uuid,e public.ly_n6_event,p_scope text) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id and o.active where a.id=p_actor and a.active and not a.reset_pending
+ and case p_scope
+ when 'owner' then a.org_id=e.org_id and a.role_code='owner'
+ when 'manager' then a.org_id=e.org_id and a.role_code='manager' and public.ly_arch_manager_access(a.id,e.org_id,e.site_id,e.capability,false)
+ when 'tenant' then a.role_code='tenant' and exists(select 1 from public.ly_auth_tenant_memberships m where m.id=e.membership_id and m.tenant_id=a.id and m.landlord_org_id=e.org_id and m.state='active' and m.site_id=e.site_id)
+ when 'self' then a.id=e.subject_id
+ when 'assigned' then a.id=e.subject_id and a.role_code='concierge' and a.org_id=e.org_id and exists(select 1 from public.ly_auth_scopes s where s.account_id=a.id and s.org_id=e.org_id and s.site_id=e.site_id) and (e.kind='supervision.assigned' and exists(select 1 from public.ly_manager_task t where t.id=e.object_id and t.caretaker_id=a.id) or e.kind<>'supervision.assigned' and exists(select 1 from public.ly_n5_maintenance_request t where t.id=e.object_id and t.assignee_id=a.id))
+ when 'video' then public.ly_n6_video_access(a.id,e.object_id)
+ when 'ticket_owner' then exists(select 1 from public.ly_n6_ticket t where t.id=e.object_id and t.requester=a.id)
+ when 'ticket_agent' then public.ly_n6_operator(a.id) and exists(select 1 from public.ly_n6_ticket t where t.id=e.object_id and t.assigned_to=a.id)
+ else false end)
+$f$;
+create function public.ly_n6_emit(p_id uuid,p_org uuid,p_kind text,p_object uuid,p_site uuid,p_subject uuid,p_membership uuid,p_cap text,p_scopes text[]) returns void language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare e public.ly_n6_event; s text;
+begin
+ insert into public.ly_n6_event(id,org_id,kind,object_id,site_id,subject_id,membership_id,capability) values(p_id,p_org,p_kind,p_object,p_site,p_subject,p_membership,p_cap) on conflict(id) do nothing returning * into e;
+ if not found then return;end if;
+ foreach s in array p_scopes loop
+  insert into public.ly_n6_notification(event_id,account_id,scope) select e.id,a.id,s from public.ly_auth_accounts a where public.ly_n6_recipient(a.id,e,s) on conflict do nothing;
+ end loop;
+ insert into public.ly_n6_delivery(event_id,account_id,channel) select n.event_id,n.account_id,'push' from public.ly_n6_notification n left join public.ly_n6_notification_preference p on p.account_id=n.account_id where n.event_id=e.id and coalesce(p.push_enabled,true) on conflict do nothing;
+end $f$;
+-- Actual committed domain rows drive notifications; not arbitrary client-supplied event names.
+create function public.ly_n6_business_event() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare j jsonb:=to_jsonb(new); oldj jsonb; org uuid; obj uuid; ev uuid; l uuid; d uuid; s uuid; m uuid; subject uuid; k text; cap text; scopes text[]; q record;
+begin
+ if TG_OP='UPDATE' then oldj:=to_jsonb(old);if oldj=j then return new;end if;end if;
+ org:=nullif(j->>'org_id','')::uuid;obj:=nullif(j->>'id','')::uuid;
+ case TG_TABLE_NAME
+ when 'ly_property_declaration' then k:='rent.declared';d:=(j->>'due_id')::uuid;cap:='payment';scopes:=array['owner','manager'];
+ when 'ly_property_payment' then k:='rent.confirmed';d:=(j->>'due_id')::uuid;cap:='payment';scopes:=array['owner','manager','tenant'];
+ when 'ly_property_receipt' then k:='rent.receipt_available';select due_id into d from public.ly_property_payment where id=obj;scopes:=array['tenant'];
+ when 'ly_property_quittance' then k:='rent.discharge_available';d:=obj;scopes:=array['tenant'];
+ when 'ly_property_declaration_decision' then if j->>'decision'<>'rejected' then return new;end if;obj:=(j->>'declaration_id')::uuid;select org_id,due_id into org,d from public.ly_property_declaration where id=obj;k:='rent.rejected';scopes:=array['tenant'];
+ when 'ly_property_contract' then k:='lease.contract_available';l:=(j->>'lease_id')::uuid;scopes:=array['tenant'];
+ when 'ly_property_deposit' then k:='deposit.changed';l:=(j->>'lease_id')::uuid;cap:='deposit';scopes:=array['owner','manager','tenant'];
+ when 'ly_property_advance' then k:='advance.changed';l:=(j->>'lease_id')::uuid;cap:='payment';scopes:=array['owner','manager','tenant'];
+ when 'ly_property_rebill' then k:='charge.rebilled';l:=(j->>'lease_id')::uuid;cap:='expense';scopes:=array['owner','manager','tenant'];
+ when 'ly_property_lease_request' then k:='lease.requested';l:=(j->>'lease_id')::uuid;cap:='lease';scopes:=array['owner','manager'];
+ when 'ly_property_lease_request_decision' then obj:=(j->>'request_id')::uuid;select org_id,lease_id into org,l from public.ly_property_lease_request where id=obj;k:='lease.decided';scopes:=array['tenant'];
+ when 'ly_property_reminder_delivery' then obj:=(j->>'reminder_id')::uuid;select org_id,due_id into org,d from public.ly_property_reminder where id=obj;k:='rent.reminder_published';scopes:=array['tenant'];
+ when 'ly_property_mail_sent' then obj:=(j->>'job_id')::uuid;select org_id,due_id into org,d from public.ly_property_mail_job where id=obj;k:='mail.accepted';cap:='reminder';scopes:=array['owner','manager'];
+ when 'ly_bill_reminder' then obj:=org;k:='subscription.expiring';scopes:=array['owner'];
+ when 'ly_bill_subscription' then if TG_OP='UPDATE' and oldj->'valid_until'=j->'valid_until' and oldj->'administratively_suspended'=j->'administratively_suspended' then return new;end if;obj:=org;k:='subscription.changed';scopes:=array['owner'];
+ when 'ly_bill_reward' then org:=(j->>'parent_org')::uuid;obj:=org;k:='referral.changed';scopes:=array['owner'];
+ when 'ly_n5_maintenance_request' then l:=(j->>'lease_id')::uuid;subject:=nullif(j->>'assignee_id','')::uuid;cap:='supervision';if TG_OP='INSERT' then k:='maintenance.created';scopes:=array['owner','manager'];elsif oldj->'assignee_id' is distinct from j->'assignee_id' and subject is not null then k:='maintenance.assigned';scopes:=array['assigned','manager','tenant','owner'];elsif oldj->'state' is distinct from j->'state' then k:='maintenance.updated';scopes:=array['owner','manager','tenant','assigned'];else return new;end if;
+ when 'ly_n5_listing' then if TG_OP='UPDATE' and oldj->'state'=j->'state' then return new;end if;if j->>'partner'='true' then k:='listing.changed';scopes:=array['owner'];else return new;end if;
+ when 'ly_associate_notice' then subject:=(j->>'account_id')::uuid;k:='associate.changed';scopes:=array['self','owner'];
+ when 'ly_manager_task' then subject:=(j->>'caretaker_id')::uuid;s:=(j->>'site_id')::uuid;k:='supervision.assigned';scopes:=array['assigned'];
+ when 'ly_auth_tenant_memberships' then org:=(j->>'landlord_org_id')::uuid;subject:=(j->>'tenant_id')::uuid;s:=(j->>'site_id')::uuid;k:='tenant.membership';scopes:=array['self','owner'];if TG_OP='UPDATE' and oldj->'state'=j->'state' then return new;end if;
+ else return new;end case;
+ if d is not null then select lease_id into l from public.ly_property_due where id=d and org_id=org;end if;
+ if l is not null then select x.membership_id,u.site_id into m,s from public.ly_property_lease x join public.ly_property_unit u on u.id=x.unit_id and u.org_id=x.org_id where x.id=l and x.org_id=org;end if;
+ if org is null or obj is null then return new;end if;
+ ev:=gen_random_uuid();
+ perform public.ly_n6_emit(ev,org,k,obj,s,subject,m,cap,scopes);return new;
+end $f$;
+do $f$ declare t text;begin
+ foreach t in array array['ly_property_declaration','ly_property_payment','ly_property_receipt','ly_property_quittance','ly_property_declaration_decision','ly_property_contract','ly_property_deposit','ly_property_advance','ly_property_rebill','ly_property_lease_request','ly_property_lease_request_decision','ly_property_reminder_delivery','ly_property_mail_sent','ly_bill_reminder','ly_associate_notice','ly_manager_task'] loop
+ execute format('create trigger ly_n6_notify after insert on public.%I for each row execute function public.ly_n6_business_event()',t);end loop;
+ foreach t in array array['ly_bill_subscription','ly_bill_reward','ly_n5_maintenance_request','ly_n5_listing','ly_auth_tenant_memberships'] loop
+ execute format('create trigger ly_n6_notify after insert or update on public.%I for each row execute function public.ly_n6_business_event()',t);end loop;
+end $f$;
+-- Scheduler is service-only; durable dedup by due/stage, independent of Gmail availability.
+create function public.ly_n6_schedule_due() returns integer language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare q record;n integer:=0;stage integer;key uuid;
+begin
+ for q in select d.id,d.org_id,d.due_on,l.membership_id,u.site_id from public.ly_property_due d join public.ly_property_lease l on l.id=d.lease_id and l.org_id=d.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id join public.ly_auth_tenant_memberships m on m.id=l.membership_id and m.state='active' where not exists(select 1 from public.ly_property_lease_close c where c.lease_id=l.id) and d.amount>coalesce((select sum(p.amount) from public.ly_property_payment p where p.due_id=d.id),0)
+ loop
+ stage:=(now() at time zone 'Africa/Douala')::date-q.due_on;
+ if stage in (-3,0,3,7,15) then key:=md5('ly-due:'||q.id::text||':'||stage::text)::uuid;
+ if not exists(select 1 from public.ly_n6_event where id=key) then perform public.ly_n6_emit(key,q.org_id,case when stage>0 then 'rent.overdue' else 'rent.due' end,q.id,q.site_id,null,q.membership_id,'reminder',array['owner','manager','tenant']);n:=n+1;end if;end if;
+ end loop;return n;
+end $f$;
+-- Authenticated application actions. Actor and organization are derived by the existing GoTrue adapter.
+create function public.ly_n6_workspace(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare role text; rid uuid; eid uuid; t public.ly_n6_ticket; g public.ly_n6_gateway; c public.ly_n6_camera; l public.ly_n5_camera_link; tok text; rows jsonb; flag boolean; nxt text; chosen_locale text;
+begin
+ if jsonb_typeof(p) is distinct from 'object' or not public.ly_n6_account(p_actor,p_org,p_device) then return null;end if;
+ select role_code into role from public.ly_auth_accounts where id=p_actor;
+ if p_op='n6_notification_list' then
+ select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) into rows from (select e.id,e.kind,e.object_id,e.created_at,n.read_at,n.archived_at from public.ly_n6_notification n join public.ly_n6_event e on e.id=n.event_id where n.account_id=p_actor and public.ly_n6_recipient(p_actor,e,n.scope) and (coalesce((p->>'archived')::boolean,false) or n.archived_at is null) order by e.created_at desc,e.id limit 100 offset greatest(0,least(coalesce((p->>'offset')::integer,0),10000))) x;
+ return jsonb_build_object('rows',rows,'unread',(select count(*) from public.ly_n6_notification n join public.ly_n6_event e on e.id=n.event_id where n.account_id=p_actor and n.read_at is null and n.archived_at is null and public.ly_n6_recipient(p_actor,e,n.scope)));
+ elsif p_op in ('n6_notification_read','n6_notification_archive') then
+ update public.ly_n6_notification n set read_at=case when p_op='n6_notification_read' then coalesce(n.read_at,now()) else n.read_at end,archived_at=case when p_op='n6_notification_archive' then coalesce(n.archived_at,now()) else n.archived_at end from public.ly_n6_event e where n.event_id=e.id and n.account_id=p_actor and e.id=(p->>'event_id')::uuid and public.ly_n6_recipient(p_actor,e,n.scope);if not found then return null;end if;return jsonb_build_object('saved',true);
+ elsif p_op='n6_notification_preferences' then
+ if p ? 'push_enabled' then if jsonb_typeof(p->'push_enabled')<>'boolean' then return null;end if;insert into public.ly_n6_notification_preference(account_id,push_enabled,quiet_start,quiet_end) values(p_actor,(p->>'push_enabled')::boolean,(p->>'quiet_start')::time,(p->>'quiet_end')::time) on conflict(account_id) do update set push_enabled=excluded.push_enabled,quiet_start=excluded.quiet_start,quiet_end=excluded.quiet_end;end if;
+ return coalesce((select to_jsonb(x)-'account_id' from public.ly_n6_notification_preference x where account_id=p_actor),jsonb_build_object('push_enabled',true));
+ elsif p_op='n6_locale_set' then chosen_locale:=p->>'locale';if chosen_locale not in ('fr','en','ff-CM','ar') or chosen_locale is null then return null;end if;update public.ly_auth_accounts set locale=chosen_locale where id=p_actor;return jsonb_build_object('locale',chosen_locale);
+ elsif p_op='n6_support_create' then
+ if role='support' then return null;end if;eid:=(p->>'event_id')::uuid;
+ insert into public.ly_n6_ticket(id,requester,org_id,category,subject) values(eid,p_actor,p_org,p->>'category',trim(p->>'subject')) on conflict do nothing;
+ select * into t from public.ly_n6_ticket where id=eid and requester=p_actor and org_id=p_org and category=p->>'category' and subject=trim(p->>'subject');if not found then return null;end if;
+ insert into public.ly_n6_ticket_message(id,ticket_id,actor,body) values(eid,eid,p_actor,trim(p->>'message')) on conflict do nothing;
+ if not exists(select 1 from public.ly_n6_ticket_message where id=eid and ticket_id=eid and actor=p_actor and body=trim(p->>'message')) then return null;end if;
+ return jsonb_build_object('id',eid,'state',t.state);
+ elsif p_op='n6_support_list' then
+ select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) into rows from (select id,category,subject,state,created_at,updated_at from public.ly_n6_ticket where requester=p_actor or (public.ly_n6_operator(p_actor) and (assigned_to=p_actor or assigned_to is null and state='open')) order by updated_at desc limit 100) x;return jsonb_build_object('rows',rows);
+ elsif p_op in ('n6_support_claim','n6_support_messages','n6_support_reply','n6_support_status') then
+ rid:=(p->>'ticket_id')::uuid;select * into t from public.ly_n6_ticket where id=rid for update;if not found then return null;end if;
+ if p_op='n6_support_claim' then if not public.ly_n6_operator(p_actor) or t.assigned_to is not null or t.state<>'open' then return null;end if;update public.ly_n6_ticket set assigned_to=p_actor,state='assigned',updated_at=now() where id=rid;perform public.ly_n6_emit(gen_random_uuid(),t.org_id,'support.created',rid,null,null,null,null,array['ticket_agent']);return jsonb_build_object('id',rid,'state','assigned');end if;
+ if t.requester<>p_actor and not (t.assigned_to=p_actor and public.ly_n6_operator(p_actor)) then return null;end if;
+ if p_op='n6_support_messages' then select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at,x.id),'[]'::jsonb) into rows from (select id,actor,body,internal,created_at from public.ly_n6_ticket_message where ticket_id=rid and (not internal or t.assigned_to=p_actor and public.ly_n6_operator(p_actor)) order by created_at desc,id desc limit 100 offset greatest(0,least(coalesce((p->>'offset')::integer,0),10000))) x;return jsonb_build_object('rows',rows);end if;
+ if t.state='closed' then return null;end if;
+ if p_op='n6_support_reply' then
+ flag:=coalesce((p->>'internal')::boolean,false);if flag and t.requester=p_actor then return null;end if;eid:=(p->>'event_id')::uuid;
+ insert into public.ly_n6_ticket_message(id,ticket_id,actor,body,internal) values(eid,rid,p_actor,trim(p->>'message'),flag) on conflict do nothing;
+ if not found then if not exists(select 1 from public.ly_n6_ticket_message where id=eid and ticket_id=rid and actor=p_actor and body=trim(p->>'message') and internal=flag) then return null;end if;return jsonb_build_object('id',eid);end if;
+ if not flag then update public.ly_n6_ticket set updated_at=now(),state=case when t.requester=p_actor then case when assigned_to is null then 'open' else 'assigned' end else 'waiting_customer' end where id=rid;perform public.ly_n6_emit(eid,t.org_id,'support.reply',rid,null,null,null,null,case when t.requester=p_actor then array['ticket_agent'] else array['ticket_owner'] end);end if;return jsonb_build_object('id',eid);
+ end if;
+ nxt:=p->>'state';if not ((t.assigned_to=p_actor and public.ly_n6_operator(p_actor) and nxt in ('assigned','waiting_customer','resolved')) or (t.requester=p_actor and t.state='resolved' and nxt='closed')) then return null;end if;
+ if t.state<>nxt then update public.ly_n6_ticket set state=nxt,updated_at=now() where id=rid;perform public.ly_n6_emit(gen_random_uuid(),t.org_id,'support.status',rid,null,null,null,null,array['ticket_owner','ticket_agent']);end if;return jsonb_build_object('state',nxt);
+ elsif p_op='n6_gateway_enroll' then
+ if role<>'owner' or not public.ly_bill_active(p_org) or p->>'privacy_approved' is distinct from 'true' then return null;end if;rid:=(p->>'site_id')::uuid;
+ if not exists(select 1 from public.ly_auth_sites where id=rid and org_id=p_org and active) then return null;end if;
+ tok:=replace(gen_random_uuid()::text,'-','')||replace(gen_random_uuid()::text,'-','');eid:=(p->>'event_id')::uuid;
+ insert into public.ly_n6_gateway(id,org_id,site_id,label,secret_hash) values(eid,p_org,rid,trim(p->>'label'),sha256(convert_to(tok,'UTF8'))) on conflict do nothing;if not found then return null;end if;return jsonb_build_object('id',eid,'enrollment_secret',tok);
+ elsif p_op='n6_gateway_revoke' then
+ if role<>'owner' then return null;end if;update public.ly_n6_gateway set active=false where id=(p->>'gateway_id')::uuid and org_id=p_org and active;if not found then return null;end if;return jsonb_build_object('revoked',true);
+ elsif p_op='n6_camera_register' then
+ if role<>'owner' or not public.ly_bill_active(p_org) or p->>'privacy_approved' is distinct from 'true' then return null;end if;
+ select * into l from public.ly_n5_camera_link where id=(p->>'link_id')::uuid and org_id=p_org and state<>'revoked';if not found then return null;end if;
+ select * into g from public.ly_n6_gateway where id=(p->>'gateway_id')::uuid and org_id=p_org and site_id=l.site_id and active;if not found then return null;end if;
+ insert into public.ly_n6_camera(link_id,gateway_id,label,zone,protocol,model,firmware,privacy_approved) values(l.id,g.id,trim(p->>'label'),p->>'zone',p->>'protocol',left(coalesce(p->>'model',''),120),left(coalesce(p->>'firmware',''),120),true) on conflict do nothing;if not found then return null;end if;return jsonb_build_object('id',l.id,'state','testing');
+ elsif p_op='n6_camera_inventory' then
+ select coalesce(jsonb_agg(jsonb_build_object('id',x.link_id,'label',x.label,'zone',x.zone,'protocol',x.protocol,'model',x.model,'firmware',x.firmware,'capabilities',x.capabilities,'state',case when not g.active or g.last_seen_at is null or g.last_seen_at<now()-interval '2 minutes' or x.last_seen_at is null or x.last_seen_at<now()-interval '15 minutes' then 'offline' else x.state end,'site_id',g.site_id)),'[]'::jsonb) into rows from public.ly_n6_camera x join public.ly_n6_gateway g on g.id=x.gateway_id where public.ly_n6_video_access(p_actor,x.link_id);return jsonb_build_object('rows',rows);
+ elsif p_op in ('n6_camera_session','n6_camera_history') then
+ rid:=(p->>'link_id')::uuid;if not public.ly_n6_video_access(p_actor,rid) then return null;end if;
+ select * into c from public.ly_n6_camera where link_id=rid and privacy_approved;if not found then return null;end if;
+ if p_op='n6_camera_history' then select coalesce(jsonb_agg(to_jsonb(x)),'[]'::jsonb) into rows from (select id,starts_at,ends_at from public.ly_n6_recording where link_id=rid order by starts_at desc limit 100 offset greatest(0,least(coalesce((p->>'offset')::integer,0),10000))) x;return jsonb_build_object('rows',rows);end if;
+ nxt:=p->>'kind';if nxt not in ('live','replay') or nxt is null or not nxt=any(c.capabilities) or c.state not in ('connected','limited') or c.last_seen_at is null or c.last_seen_at<now()-interval '15 minutes' or not exists(select 1 from public.ly_n6_gateway where id=c.gateway_id and active and last_seen_at>=now()-interval '2 minutes') then return null;end if;
+ tok:=replace(gen_random_uuid()::text,'-','')||replace(gen_random_uuid()::text,'-','');
+ insert into public.ly_n6_camera_session(link_id,account_id,device_id,token_hash,kind,expires_at) values(rid,p_actor,p_device,sha256(convert_to(tok,'UTF8')),nxt,now()+interval '5 minutes') returning id into eid;return jsonb_build_object('session_id',eid,'token',tok,'expires_in',300,'kind',nxt);
+ elsif p_op='n6_camera_session_revoke' then update public.ly_n6_camera_session set revoked=true where id=(p->>'session_id')::uuid and account_id=p_actor and device_id=p_device;return jsonb_build_object('revoked',found);
+ end if;return null;
+exception when invalid_text_representation or check_violation or not_null_violation or foreign_key_violation or numeric_value_out_of_range or invalid_datetime_format then return null;
+end $f$;
+-- A trusted media proxy must call this for every authorization, never accept client assertions.
+create function public.ly_n6_media_authorize(p_token text,p_link uuid,p_kind text) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $f$
+ select exists(select 1 from public.ly_n6_camera_session s join public.ly_n6_camera c on c.link_id=s.link_id join public.ly_n6_gateway g on g.id=c.gateway_id join public.ly_auth_accounts a on a.id=s.account_id where s.link_id=p_link and s.kind=p_kind and s.token_hash=sha256(convert_to(p_token,'UTF8')) and not s.revoked and s.expires_at>now() and public.ly_n6_account(s.account_id,a.org_id,s.device_id) and public.ly_n6_video_access(s.account_id,s.link_id) and c.privacy_approved and c.state in ('connected','limited') and s.kind=any(c.capabilities) and g.active and g.last_seen_at>=now()-interval '2 minutes' and c.last_seen_at>=now()-interval '15 minutes')
+$f$;
+-- Gateway reports are authenticated with the enrolled site secret; no credentials or stream URLs stored.
+create function public.ly_n6_gateway_report(p_gateway uuid,p_secret text,p jsonb) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare g public.ly_n6_gateway;c public.ly_n6_camera;caps text[];event_kind text;eid uuid;at_time timestamptz;nxt text;
+begin
+ if jsonb_typeof(p) is distinct from 'object' then return false;end if;
+ select * into g from public.ly_n6_gateway where id=p_gateway and active and secret_hash=sha256(convert_to(p_secret,'UTF8')) for update;if not found then return false;end if;
+ if not public.ly_bill_active(g.org_id) or not exists(select 1 from public.ly_auth_sites where id=g.site_id and org_id=g.org_id and active) then return false;end if;
+ if p->>'type'='heartbeat' then update public.ly_n6_gateway set last_seen_at=now() where id=g.id;return true;end if;
+ select x.* into c from public.ly_n6_camera x join public.ly_n5_camera_link l on l.id=x.link_id and l.org_id=g.org_id and l.site_id=g.site_id and l.state<>'revoked' where x.link_id=(p->>'link_id')::uuid and x.gateway_id=g.id and x.privacy_approved for update of x;if not found then return false;end if;
+ if p->>'type'='camera_health' then
+ select coalesce(array_agg(distinct v),'{}') into caps from jsonb_array_elements_text(p->'capabilities') v;
+ nxt:=p->>'state';if nxt not in ('connected','limited','unsupported','failed') or nxt is null or not caps<@array['live','replay','ptz','audio','events','recording','io'] or (nxt in ('connected','limited') and cardinality(caps)=0) then return false;end if;
+ update public.ly_n6_camera set state=nxt,capabilities=caps,last_seen_at=now() where link_id=c.link_id;
+ update public.ly_n5_camera_link set state=case when nxt in ('connected','limited') then 'verified' else 'pending_verification' end,last_seen_at=now() where id=c.link_id;
+ if c.state<>nxt then perform public.ly_n6_emit(gen_random_uuid(),g.org_id,'camera.health',c.link_id,g.site_id,null,null,null,array['video']);end if;return true;
+ elsif p->>'type'='event' then
+ eid:=(p->>'event_id')::uuid;event_kind:=p->>'kind';at_time:=(p->>'occurred_at')::timestamptz;if at_time>now()+interval '30 seconds' then return false;end if;
+ insert into public.ly_n6_camera_event(id,link_id,kind,occurred_at) values(eid,c.link_id,event_kind,at_time) on conflict do nothing;
+ if found then perform public.ly_n6_emit(eid,g.org_id,'camera.alert',c.link_id,g.site_id,null,null,null,array['video']);end if;
+ return exists(select 1 from public.ly_n6_camera_event where id=eid and link_id=c.link_id and ly_n6_camera_event.kind=event_kind and occurred_at=at_time);
+ elsif p->>'type'='recording' then
+ if not 'recording'=any(c.capabilities) then return false;end if;
+ eid:=(p->>'event_id')::uuid;insert into public.ly_n6_recording(id,link_id,starts_at,ends_at,sha256) values(eid,c.link_id,(p->>'starts_at')::timestamptz,(p->>'ends_at')::timestamptz,p->>'sha256') on conflict do nothing;
+ return exists(select 1 from public.ly_n6_recording x where x.id=eid and x.link_id=c.link_id and x.sha256=p->>'sha256');
+ end if;return false;
+exception when invalid_text_representation or check_violation or not_null_violation or invalid_datetime_format then return false;
+end $f$;
+do $f$ declare t text;f record;begin
+ foreach t in array array['ly_n6_event','ly_n6_notification','ly_n6_notification_preference','ly_n6_delivery','ly_n6_ticket','ly_n6_ticket_message','ly_n6_gateway','ly_n6_camera','ly_n6_camera_session','ly_n6_camera_event','ly_n6_recording','ly_n6_media'] loop
+ execute format('alter table public.%I enable row level security',t);execute format('alter table public.%I force row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert,update on public.%I to service_role',t);end loop;
+ for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and left(p.proname,6)='ly_n6_' loop
+ execute format('revoke all on function %s from public,anon,authenticated',f.sig);execute format('grant execute on function %s to service_role',f.sig);end loop;
+end $f$;
+commit;
