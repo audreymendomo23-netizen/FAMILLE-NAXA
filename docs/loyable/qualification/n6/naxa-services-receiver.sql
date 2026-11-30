@@ -77,7 +77,7 @@ begin
  if not found or m.provider_id is not null and m.provider_id<>provider or m.state='withdrawn' then return null;end if;
  select * into old from public.ly_bridge_ns_return where id=eid;
  if found then
-  if old.actor is distinct from actor.member_id or old.mission_id<>mid or old.provider_id<>provider or old.payload->>'kind' is distinct from case when p_operation='quote' then 'provider_quote' else 'mission_state' end then return null;end if;
+  if old.actor is distinct from actor.member_id or old.mission_id<>mid or old.provider_id<>provider or old.payload->>'kind' is distinct from (case when p_operation='quote' then 'provider_quote' else 'mission_state' end) then return null;end if;
   if p_operation='decide' and (old.payload->>'state' is distinct from p->>'state' or old.payload->>'reason' is distinct from trim(p->>'reason')) or p_operation='quote' and (old.payload->'detail' is distinct from p->'detail' or (old.payload->>'valid_until')::timestamptz is distinct from (p->>'valid_until')::timestamptz) then return null;end if;
   return jsonb_build_object('id',eid,'transmission',old.state);
  end if;
@@ -86,7 +86,7 @@ begin
   if decision is null or decision not in ('accepted','refused','completed') or reason is null or length(reason) not between 3 and 500 then return null;end if;
   if decision='refused' and m.mode='publish' then return null;end if;
   if not ((m.state='offered' and decision in ('accepted','refused')) or (m.state='accepted' and m.provider_id=provider and decision='completed')) then return null;end if;
-  if decision='completed' and not exists(select 1 from public.ly_bridge_ns_quote q join public.ly_bridge_ns_quote_decision d on d.quote_id=q.id and d.decision='approved' where q.mission_id=mid and q.provider_id=provider and q.version=(select max(version) from public.ly_bridge_ns_quote where mission_id=mid)) then return null;end if;
+  if decision='completed' and not exists(select 1 from public.ly_bridge_ns_quote q join public.ly_bridge_ns_return r on r.id=q.id and r.state='acknowledged' join public.ly_bridge_ns_quote_decision d on d.quote_id=q.id and d.decision='approved' where q.mission_id=mid and q.provider_id=provider and q.version=(select max(version) from public.ly_bridge_ns_quote where mission_id=mid)) then return null;end if;
   update public.ly_bridge_ns_mission set state=decision,provider_id=provider where id=mid;
   payload:=jsonb_build_object('app','loyable','kind','mission_state','mission_id',mid,'remote_ref',mid::text,'provider_id',provider,'state',decision,'reason',reason);
  else
@@ -95,7 +95,7 @@ begin
   if total is null or validity is null or validity<=now() then return null;end if;
   select * into last_quote from public.ly_bridge_ns_quote where mission_id=mid order by version desc limit 1;
   if found then
-   if not exists(select 1 from public.ly_bridge_ns_quote_decision where quote_id=last_quote.id) then return null;end if;
+   if not exists(select 1 from public.ly_bridge_ns_quote_decision d join public.ly_bridge_ns_return r on r.id=d.quote_id and r.state='acknowledged' where d.quote_id=last_quote.id) then return null;end if;
    version_no:=last_quote.version+1;parent:=last_quote.id;
   else version_no:=1;end if;
   insert into public.ly_bridge_ns_quote(id,mission_id,provider_id,version,parent_id,detail,amount,valid_until) values(eid,mid,provider,version_no,parent,p->'detail',total,validity);

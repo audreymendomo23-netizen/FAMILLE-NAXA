@@ -1,0 +1,61 @@
+name: LOYABLE — NAXA SERVICES dual application bridge
+on:
+  push:
+    branches: [work/loyable-capitalisation-20261129]
+    paths:
+      - '.github/workflows/loyable-services-bridge.yml'
+      - 'docs/loyable/qualification/n6/**'
+      - 'supabase/functions/naxa-services-auth/**'
+      - 'apps/android/naxa-services/src/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dual-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: bridge
+        options: >-
+          --health-cmd "pg_isready -U postgres -d bridge"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Apply actual donor and recipient schemas and exercise mission lifecycle
+        run: |
+          set -euo pipefail
+          { cat <<'SQL'
+          create role anon;create role authenticated;create role service_role bypassrls;
+          create schema auth;create table auth.users(id uuid primary key);
+          create function auth.uid() returns uuid language sql stable as $$select null::uuid$$;
+          create function auth.jwt() returns jsonb language sql stable as $$select '{}'::jsonb$$;
+          SQL
+          cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql docs/loyable/qualification/n6/schema.sql supabase/drafts/naxa_services_v1.sql docs/loyable/qualification/n6/naxa-services-receiver.sql docs/loyable/qualification/n6/services-bridge-test.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d bridge -v ON_ERROR_STOP=1
+  signed-return:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test docs/loyable/qualification/n6/services-return.test.mjs
+  native-provider-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: gradle --no-daemon :naxa-services:assembleDebug
