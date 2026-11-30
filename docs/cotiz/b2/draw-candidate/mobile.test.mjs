@@ -12,7 +12,8 @@ assert.match(api,/^http:\/\/(127\.0\.0\.1|localhost):/);
 const pool=new pg.Pool({connectionString:dbUrl}),draw=new PgDraw(pool,{apiUrl:api,anonKey:anon});
 const q=async(sql,args=[]) => (await pool.query(sql,args)).rows;
 const password='Cotiz-draw-mobile-lab-123!';
-const waitText=async(page,locator,part)=>{await page.waitForFunction(([id,needle])=>document.querySelector(id)?.textContent?.includes(needle),[locator,part],{timeout:20000});};
+// Keep the actual browser CSP intact. Poll locators from Node instead of page.waitForFunction's eval.
+const waitText=async(page,locator,part)=>{const deadline=Date.now()+20000;let actual='';while(Date.now()<deadline){actual=await page.locator(locator).textContent({timeout:2000}).catch(()=>null);if(actual?.includes(part))return;await new Promise(r=>setTimeout(r,150))}throw Error('WAIT_TEXT '+locator+' expected '+part+' got '+actual+' / '+await page.locator('#message').textContent())};
 const waitVisible=async(page,id)=>page.locator(id).waitFor({state:'visible',timeout:20000});
 async function account(n){
  const phone='+237000000'+n,r=await fetch(api+'/functions/v1/cotiz-b1',{method:'POST',headers:{'Content-Type':'application/json',apikey:anon},body:JSON.stringify({action:'register',request_id:randomUUID(),payload:{phone,password,name:'Synthetic mobile '+n,device_id:randomUUID(),device_label:'Mobile bootstrap',accept_terms:true,terms_version:'fixture-b1'}})});
@@ -81,7 +82,7 @@ try{
  for(const p of [pa,pb,pc]){assert.equal(await p.page.locator('#order li').count(),4);await waitText(p.page,'#verification','antériorité non prouvée')}
  const dl=pc.page.waitForEvent('download');await pc.page.locator('#download').click();assert.match((await dl).suggestedFilename(),/^cotiz_draw_/);
  await pc.page.locator('#contest-note').fill('Une vérification documentaire est demandée.');await pc.page.locator('#contest').click();await waitText(pc.page,'#message','Contestation enregistrée');
- await pb.page.locator('#refresh').click();await waitVisible(pb.page,'#disputes button');pb.page.once('dialog',d=>d.accept('Revue documentaire indépendante'));await pb.page.getByRole('button',{name:'Accepter pour revue manuelle'}).click();await waitText(pb.page,'#disputes','UPHELD_MANUAL_REVIEW');
+ await pb.page.locator('#refresh').click();await pb.page.locator('#disputes button').first().waitFor({state:'visible',timeout:20000});pb.page.once('dialog',d=>d.accept('Revue documentaire indépendante'));await pb.page.getByRole('button',{name:'Accepter pour revue manuelle'}).click();await waitText(pb.page,'#disputes','UPHELD_MANUAL_REVIEW');
  await pc.page.locator('#refresh').click();await waitText(pc.page,'#disputes','UPHELD_MANUAL_REVIEW');
  // A revoked device cannot continue even with the browser session.
  await q('update public.cz_b1_devices set revoked_at=now() where member_id=$1',[c.actor]);await pc.page.locator('#refresh').click();await waitText(pc.page,'#message','SESSION_REVOKED');

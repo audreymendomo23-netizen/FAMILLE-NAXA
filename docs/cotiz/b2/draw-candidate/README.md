@@ -18,3 +18,5 @@ Parcours mobile responsive isolé, connecté au vrai Auth COTIZ local : découve
 
 ## Accès depuis l'application COTIZ
 Le candidat Finance Web et Android ajoute une entrée pour le cycle random sélectionné. Elle n'ouvre qu'une URL HTTPS configurée explicitement (VITE_COTIZ_DRAW_URL ou propriété cotizDrawUrl), sans jeton ni identifiant de session. Le fragment cycle permet de sélectionner uniquement le cycle autorisé après connexion. Par défaut aucune URL n'est configurée, l'entrée reste inactive ; le navigateur mobile candidat reste en laboratoire loopback. Ce raccordement est un accès au parcours Web sécurisé depuis Android, pas une implémentation cryptographique native Kotlin. Aucun SSO ni déploiement effectué.
+
+Qualification du navigateur : CSP script-src self sans unsafe-eval préservée. Le banc Playwright attend les textes via locators et non via waitForFunction évaluant une chaîne. L'ancien échec esbuild (dépendances optionnelles de plateforme omises) a été corrigé par installation des paquets optionnels nécessaires.
