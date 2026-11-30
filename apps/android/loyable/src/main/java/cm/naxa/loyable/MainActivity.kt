@@ -18,6 +18,8 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -75,6 +77,7 @@ class MainActivity:ComponentActivity(){
  var reveal by remember{mutableStateOf(false)}
  var recovery by remember{mutableStateOf(false)}
  var session by remember{mutableStateOf<NativeSession?>(null)}
+ var assistantOpen by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(false)}
  var busy by remember{mutableStateOf(true)}
  var message by remember{mutableStateOf("")}
  var landlordFocus by remember{mutableStateOf<String?>(null)}
@@ -104,7 +107,7 @@ class MainActivity:ComponentActivity(){
   }catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{password="";next="";confirm="";busy=false}
  }}
  val colors=if(dark)darkColorScheme(primary=Color(0xFFB4CCE4),background=Color(0xFF0A1650),surface=Color(0xFF14286E))else lightColorScheme(primary=Color(0xFF002C98),background=Color(0xFFE8EEFC),surface=Color.White)
- CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors){Surface(Modifier.fillMaxSize(),color=colors.background){Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(24.dp),horizontalAlignment=Alignment.CenterHorizontally){
+ CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors){Surface(Modifier.fillMaxSize(),color=colors.background){Box(Modifier.fillMaxSize()){Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(24.dp),horizontalAlignment=Alignment.CenterHorizontally){
  Image(painterResource(R.drawable.loyable_logo),"LOYABLE",modifier=Modifier.width(180.dp).height(120.dp))
  Row{TextButton(onClick={dark=!dark}){Text(if(dark)"☀" else "☾")};listOf("fr","en","ff-CM","ar").forEach{l->TextButton(onClick={locale=l;message=""},enabled=locale!=l){Text(if(l=="ff-CM")"FF" else l.uppercase())}}}
  val s=session
@@ -158,6 +161,9 @@ class MainActivity:ComponentActivity(){
  }
  if(s!=null)TextButton(onClick={if(!busy){busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){runCatching{api.transverse(s,"n6_push_unregister")};vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
  if(message.isNotEmpty())Text(message)
+ }
+ val assistantOwner=session?.takeIf{it.role=="owner"&&!it.mustChange&&it.legalAccepted&&it.discoveryCompleted&&it.tourCompleted&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
+ if(assistantOwner!=null){val label=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"};FloatingActionButton(onClick={assistantOpen=true},modifier=Modifier.align(Alignment.BottomEnd).padding(16.dp),containerColor=Color(0xFFFFDF00),contentColor=Color(0xFF161616)){Text("IA",modifier=Modifier.padding(8.dp))};if(assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(label,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}}
  }}}}}
 
 @Composable private fun LocalPinPanel(manager:LocalAccessPinManager,memberScope:String,locale:String,onUnlocked:()->Unit){
