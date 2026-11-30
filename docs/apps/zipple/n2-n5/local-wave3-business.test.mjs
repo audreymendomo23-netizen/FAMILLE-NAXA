@@ -78,6 +78,8 @@ test("B5-003 concurrent shift overlap, replay and authorized cancellation",async
  const {org,site,ok,b}=await fixture();const staff=await actor(org,site,"staff"),manager=await actor(org,site,"manager");
  const write=(operation,payload,request_id=id())=>({operation,payload,request_id});
  const shift={kind:"shift",title:"QA planning",detail:"Service prévu",category:"service",priority:"normal",assignee_id:staff.member,starts_at:"2027-05-01T07:00:00Z",due_at:"2027-05-01T11:00:00Z"};
+ const tooShort={...shift,due_at:new Date(Date.parse(shift.starts_at)+30000).toISOString()};
+ const rejected=await b("workspace_write",write("work_create",tooShort));assert.notEqual(rejected.status,200);assert.equal(rejected.body.error,"INVALID_INPUT");
  const a=write("work_create",shift),other=write("work_create",{...shift,title:"Chevauchement"});
  assert.equal((await staff.b("workspace_write",a)).status,403);
  const replies=await Promise.all([b("workspace_write",a),manager.b("workspace_write",other)]);assert.deepEqual(replies.map(x=>x.status).sort(),[200,409]);

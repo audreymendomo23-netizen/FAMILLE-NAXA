@@ -105,7 +105,7 @@ declare m public.zp_members;manage boolean;old public.zp_workspace_requests;w pu
  if k<>'ticket' and target is null then raise exception 'INVALID_INPUT';end if;
  if k='shift' then
  perform 1 from public.zp_members where id=target and org_id=m.org_id for update;
- if st is null or due is null or due<=st or due-st>interval '24 hours' then raise exception 'INVALID_INPUT';end if;
+ if st is null or due is null or due-st<interval '1 minute' or due-st>interval '24 hours' then raise exception 'INVALID_INPUT';end if;
  if exists(select 1 from public.zp_work_items x where x.org_id=m.org_id and x.assignee_id=target and x.kind='shift' and x.state<>'cancelled' and x.starts_at<due and x.due_at>st) then raise exception 'SHIFT_OVERLAP';end if;
  elsif st is not null or (k<>'ticket' and due is null) then raise exception 'INVALID_INPUT';end if;
  insert into public.zp_work_items(org_id,site_id,author_id,assignee_id,kind,title,detail,category,priority,starts_at,due_at) values(m.org_id,p_site,m.id,target,k,title,detail,category,priority,st,due) returning id into rid;

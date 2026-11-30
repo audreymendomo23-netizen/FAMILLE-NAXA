@@ -47,7 +47,7 @@ test("recovery weekday forecast requires complete unique dated history",()=>{
  assert.equal(weekdayForecast({today:"2026-02-30",history_28}),null);
 });
 test("recovery FEFO estimate uses earliest expiry then entry and refuses missing lot coverage",()=>{
- const today="2026-11-30",now=Date.parse(today+"T10:00:00Z"),lots=[{id:"late",created_at:"2026-11-20",remaining_milli:1000,remaining_cost:900,expires_on:"2026-12-10"},{id:"early",created_at:"2026-11-21",remaining_milli:1000,remaining_cost:200,expires_on:"2026-12-01"}];
+ const today="2026-11-30",now=Date.parse(today+"T10:00:00Z"),lots=[{id:"late",received_at:"2026-11-20",remaining_milli:1000,remaining_cost:900,expires_on:"2026-12-10"},{id:"early",received_at:"2026-11-21",remaining_milli:1000,remaining_cost:200,expires_on:"2026-12-01"}];
  assert.equal(fefoEstimate(lots,2000,1500,today,now),650);
  assert.equal(fefoEstimate(lots,3000,1500,today,now),null);
  assert.equal(fefoEstimate([...lots,lots[0]],3000,1500,today,now),null);

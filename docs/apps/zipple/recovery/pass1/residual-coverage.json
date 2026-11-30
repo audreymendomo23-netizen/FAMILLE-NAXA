@@ -224,7 +224,7 @@
         "cotiz"
       ],
       "state": "partial_active_correction_pending_ci",
-      "correction": "visible lot FEFO cost estimate, not production debit or authoritative cost"
+      "correction": "visible lot FEFO cost estimate using received_at snapshot contract, not production debit or authoritative cost"
     },
     {
       "id": "B3-019",
@@ -448,7 +448,8 @@
         "services",
         "widemeet"
       ],
-      "state": "pending_exact_adaptation_or_proof"
+      "state": "partial_active_correction_pending_ci",
+      "correction": "loyalty award arithmetic promoted to bigint before multiplication; qualification rules unchanged"
     },
     {
       "id": "B4-007",
@@ -930,7 +931,7 @@
         "grillad"
       ],
       "state": "partial_active_correction_pending_ci",
-      "correction": "visible planning overlap warning; no server concurrency or cross-site closure"
+      "correction": "visible shift overlap warning, existing organization-wide locked server check, enforce 1-minute minimum server side and negative real Edge test"
     },
     {
       "id": "B5-005",
@@ -1758,5 +1759,5 @@
     "KIOSKO/HOTEL/CAMPUS237 implementation not established",
     "23 external criteria remain conditional"
   ],
-  "note": "group mapping is candidate inventory, not proof of implementation | 30 Nov: 10 additional partial candidates, no closure; CI same SHA required."
+  "note": "group mapping is candidate inventory, not proof of implementation | 30 Nov: 10 additional partial candidates, no closure; CI same SHA required. | Contract recheck: 26/104 partial candidates; 78 remaining; no closure."
 }

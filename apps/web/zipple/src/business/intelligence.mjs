@@ -119,7 +119,7 @@ export function fefoEstimate(lots,available,needed,today,now){
   if(Number.isNaN(day)||Number.isNaN(timed))return null;
   if(day<dayNumber(today)||timed<=now)continue;
   const expiry=Math.min(day===Infinity?Infinity:(day+1)*86400000-3600000,timed);
-  const created=Date.parse(l.created_at??"");if(!Number.isFinite(created))return null;
+  const created=Date.parse(l.received_at??"");if(!Number.isFinite(created))return null;
   usable.push({l,expiry,created});
  }
  const total=usable.reduce((n,x)=>n+x.l.remaining_milli,0);if(!Number.isSafeInteger(total)||total!==available)return null;

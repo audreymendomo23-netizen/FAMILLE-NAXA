@@ -152,7 +152,7 @@ declare m public.zp_members;old public.zp_workspace_requests;pol public.zp_loyal
  if cid is null or not public.zp_loyalty_eligible(r.id) then raise exception 'INVALID_REFERRAL';end if;
  select * into pol from public.zp_loyalty_policies where org_id=m.org_id and site_id=p_site and created_at<=r.created_at order by version desc limit 1;
  if pol.enabled is distinct from true then raise exception 'LOYALTY_DISABLED';end if;
- earned:=(r.amount_xaf/pol.step_xaf)*pol.points_per_step;
+ earned:=(r.amount_xaf::bigint/pol.step_xaf::bigint)*pol.points_per_step::bigint;
  if earned>0 then insert into public.zp_loyalty_awards(org_id,site_id,receipt_id,beneficiary_id,policy_id,kind,points) values(m.org_id,p_site,r.id,cid,pol.id,'purchase',earned) on conflict(receipt_id,kind) do nothing;end if;
  select r0.id into first_receipt from public.zp_cash_receipts r0 join public.zp_customer_order_links l on l.order_id=r0.order_id where l.org_id=m.org_id and l.customer_id=cid and public.zp_loyalty_eligible(r0.id) order by r0.created_at,r0.id limit 1;
  select * into ref from public.zp_loyalty_referrals where referred_id=cid and org_id=m.org_id and created_at<=r.created_at;
