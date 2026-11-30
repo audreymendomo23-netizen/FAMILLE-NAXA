@@ -1,0 +1,35 @@
+# B1 — matrice différentielle de fermeture, reprise 30 novembre 2026
+
+Périmètre exclusif B1, 14 lots du registre §3–4.1, sans B2/B3 ni autorisation de déploiement. Vert = P1–P6 prouvées sur le périmètre autorisé ; un verrou juridique requis n'est pas un défaut d'implémentation, mais sa levée n'est pas prétendue. Les résultats historiques ne prouvent pas les nouveaux commits. Aucun dénominateur arbitraire ajouté.
+
+## Références terminales
+- Q1 : [B1 46415258080](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46415258080), 9c00753, contrats/Web/Android SUCCESS. E01–E20.
+- N1 : [Android connecté 46284006556](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46284006556), ec65ee4, Auth/profil/brouillon/reconnexion et Room réel.
+- R1 : [restauration B1 46283966708](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46283966708), 21 tables.
+- R2 : [restauration SQL 46420649578](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46420649578), 50 tables B1+B2.
+- R3 : [Auth/Storage 46419580290](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46419580290), données synthétiques.
+- Q2 : [B1 46422747399](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46422747399), 38d410c, en cours au contrôle ; N2 [46422747429](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46422747429), en cours.
+
+## Fermeture par lot (preuves historiques vs reste précis)
+
+| Lot | État strict | Preuves acquises | Reste à fermer / preuve discriminante |
+|---|---|---|---|
+| 01 Auth | J | Q1 E01,E03,E08,E09 ; N1 | Récupération complète avec revue NAXA et réinitialisation, CGU/PC réelles et distinction des surfaces publiques B4 ; rejet session révoquée. |
+| 02 Sécurité locale | J | Q1 E04,E12 ; N1 | PIN/biométrie et politique appareil sur Android réel, persistance/choix, révocations et cas limites ; signature/version officielle condition livraison, non autorisée ici. |
+| 03 Profil | J | Q1 E02 ; N1 | Avatar privé facultatif réellement déposé/lu et isolé, préférences et parité. |
+| 04 KYC | J | Q1 E03/E10 verrou, MFA E04 ; construction 951aa1d et E21 6e5ee53 | E21 terminal, consultation UI des 4 pièces sur Web/Android, PDF Android actuellement première page, correction/remplacement sous conservation, GPS alternatif et décision/notification/recours/expiration ; conditions juridiques de collecte réelle maintenues. |
+| 05 QR ID | J | Q1 E07/E11 | QR natif effectivement généré/décodé, expiration et partage sélectif vérifié sur Android, refus après révocation. |
+| 06 Multi-tontines | J | Q1 E05/E06/E08/E15/E18–20 | Deux groupes simultanés, contexte et rôles indépendants, changement de groupe dans les deux UI, aucun accès financier hérité. |
+| 07 Invitations et mandats | J | Q1 E06/E15/E18–20 | Parcours Android invitation/acceptation/révocation et variantes d'admission, refus/doublons/échéance, audit des mandats. |
+| 08 Approbation NAXA | J | Q1 E04/E05 | Cycle complément/refus/reprise et partenaire : création agent, mandat représentant, suspension/résiliation avec historique ; distinguer fédération B4. |
+| 09 RBAC | J | Q1 E04/E09/E15/E16/E20 | Catalogue personnalisé, incompatibilités, délégations, séparation des fonctions et audit des droits sensibles, tests négatifs réels. |
+| 42 Langue/UI | J | Q1 navigation FR, builds | FR/EN complet, thème, réduction animations, accessibilité Web/Android ; voix Fulfulde B5 explicitement hors fermeture de B1. |
+| 45 Support | J | Q1 E16 | FAQ et conversation agent affecté depuis les deux UI, transfert/révocation, administration NAXA ; intégrations futures séparées. |
+| 46 Sécurité/restore | J | Q1 E09/E10, R1/R2/R3 | Rejouer RLS/restore après métadonnées KYC, consultation auditable E21, restauration du contenu et empreinte, politique accès/rectification ; aucun secret client. |
+| 47 Offline | J | Q1 E13/E14/E17, N1 Room | 38d410c ajoute accusé perdu après vrai commit, rejeu unique et isolation Android ; résultat Q2/N2, interactions UI et droits réévalués à clôture. |
+| 48 Socle | J | Q1 3/3, N1 | Parité active/candidat, navigation/installation et responsive, accessibilité et CI du SHA exact, gates de livraison séparés. |
+
+## Règle de clôture
+Ne pas figer le statut jaune par script : la décision est individuelle, avec références et limites résiduelles. Ne pas promouvoir un lot si une preuve exigée manque, même avec Q1 vert. Chaque prochaine passe doit partir des écarts ci-dessus, les réduire, puis modifier ce registre à preuve terminale. Les conditions d'activation réelles ne doivent pas être confondues avec la qualification laboratoire : les inventorier séparément et ne pas inventer une autorisation.
+
+État strict initial et à ce contrôle : 0/14 V, 14 J, 0 R métier au niveau lot (des fonctions résiduelles restent non construites). Le passage B2 du 29 novembre était une dérogation et non une clôture. B2 mis en pause pendant la régularisation B1.
