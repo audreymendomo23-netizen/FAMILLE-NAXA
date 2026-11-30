@@ -47,7 +47,18 @@ jobs:
       - name: Build configured Android client and run existing unit tests
         run: |
           set -euo pipefail
-          gradle --no-daemon --stacktrace :loyable:testDebugUnitTest :loyable:assembleDebug
+          log="$(mktemp "$RUNNER_TEMP/loyable-gradle.XXXXXX")"
+          trap 'rm -f "$log"' EXIT
+          for attempt in 1 2 3; do
+            set +e
+            gradle --no-daemon --stacktrace :loyable:testDebugUnitTest :loyable:assembleDebug 2>&1 | tee "$log"
+            status=${PIPESTATUS[0]}
+            set -e
+            if test "$status" -eq 0; then break; fi
+            if test "$attempt" -eq 3 || ! grep -Eq 'repo\.maven\.apache\.org/.*(429|Too Many Requests)' "$log"; then exit "$status"; fi
+            echo "LOYABLE_MAVEN_429_RETRY: transient Maven Central dependency download; attempt $attempt/3"
+            sleep "$((attempt * 20))"
+          done
           test -s apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
           apk=apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk

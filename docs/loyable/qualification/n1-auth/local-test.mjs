@@ -270,12 +270,17 @@ await call("/rest/v1/ly_auth_operators",{account_id:n5Support});
 const n5SupportLogin=await req("login",{identifier:"LY-N5SUPPORT",password:n5Pw},"",n5SupportDev);assert.equal(n5SupportLogin.status,200);const n5SS=await n5SupportLogin.json();
 const n5SupportVerified=await (await import("./b5-positive-interactions.mjs")).qualifyB5Positive({req,call,key,owner:{token:n5OS.access_token,device:n5OwnerDev},tenant:{token:n5S.access_token,device:n5Dev},staff:{token:n5CS.access_token,device:n5StaffDev,id:n5Staff},publisher:{token:n5PS.access_token,device:n5PublisherDev},support:{token:n5SS.access_token,device:n5SupportDev},org:n5Land,site:n5Site,lease:n5Lease,listing:n5List,assisted:n5Assisted.event_id,requestId:n5Event.event_id,totp});
 
-await (await import("./interaction-matrix.mjs")).qualifyInteractions({req,owner:{token:arcOwner.access_token,device:arcDevice},manager:{token:arcManager.session.access_token,device:arcManager.installation},associate:{token:arcAssociate.session.access_token,device:arcAssociate.installation,id:arcAssociate.id},additionalAccounts:{tenant:{token:n5S.access_token,device:n5Dev},publisher:{token:n5PS.access_token,device:n5PublisherDev},concierge:{token:n5CS.access_token,device:n5StaffDev},support:n5SupportVerified},site:arcSite,unit:arcUnit,month:arcMonth});
+// Run the full HTTP stress matrix and full Chromium journey on independent disposable stacks in CI.
+ // Default "all" preserves the existing local developer invocation.
+ const phase=process.env.LOYABLE_AUTH_PHASE||"all";assert.ok(["all","http","browser"].includes(phase));
+ if(phase!=="browser"){
+ await (await import("./interaction-matrix.mjs")).qualifyInteractions({req,owner:{token:arcOwner.access_token,device:arcDevice},manager:{token:arcManager.session.access_token,device:arcManager.installation},associate:{token:arcAssociate.session.access_token,device:arcAssociate.installation,id:arcAssociate.id},additionalAccounts:{tenant:{token:n5S.access_token,device:n5Dev},publisher:{token:n5PS.access_token,device:n5PublisherDev},concierge:{token:n5CS.access_token,device:n5StaffDev},support:n5SupportVerified},site:arcSite,unit:arcUnit,month:arcMonth});
 await (await import("./b5-interaction-matrix.mjs")).qualifyB5Interactions({req,accounts:{owner:{token:n5OS.access_token,device:n5OwnerDev},tenant:{token:n5S.access_token,device:n5Dev},publisher:{token:n5PS.access_token,device:n5PublisherDev},manager:{token:arcManager.session.access_token,device:arcManager.installation},associate:{token:arcAssociate.session.access_token,device:arcAssociate.installation},concierge:{token:n5CS.access_token,device:n5StaffDev},support:n5SupportVerified},lease:n5Lease,listing:n5List,site:n5Site});
-
-
+ }
+ if(phase!=="http"){
  const {launchRealBrowserJourney}=await import("./real-browser.mjs");
  await launchRealBrowserJourney({handler:h,anonKey:anon,n5Fixture:{login:"LY-N5TENANT",password:n5Pw,lease:n5Lease,ownerLogin:"LY-N5OWNER",publisherLogin:"LY-N5PUB",site:n5Site,vacant:n5Vacant,requestId:n5Event.event_id},arcFixture:{manager:arcManager,associate:arcAssociate},identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",propertyFixture:{login:n4login,password:n4pass,site:n4site,emptySite:n4empty,membership:n4membership,tenantLogin:tenant.login_id,tenantPassword},activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString(),paid_rooms:3},key,"PATCH")}});
+ }
 }
 
 // N2 authenticated matching of synthetic carrier messages, on a disposable stack.

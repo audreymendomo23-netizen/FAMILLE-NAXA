@@ -14,7 +14,13 @@ permissions:
 jobs:
   real-local-auth:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [http, browser]
+    env:
+      LOYABLE_AUTH_PHASE: ${{ matrix.phase }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,13 +76,19 @@ jobs:
           sleep 3
           LOYABLE_VISUAL_DIR="$RUNNER_TEMP/loyable-documents-fixture" LOYABLE_REAL_BROWSER=1 LOYABLE_TEST_TLS_KEY="$RUNNER_TEMP/loyable-ci.key" LOYABLE_TEST_TLS_CERT="$RUNNER_TEMP/loyable-ci.crt" node docs/loyable/qualification/n1-auth/local-test.mjs
       - name: Preserve synthetic receipt and discharge visuals
-        if: always()
+        if: always() && matrix.phase == 'browser'
         uses: actions/upload-artifact@v4
         with:
-          name: loyable-recu-quittance-fixtures
+          name: loyable-recu-quittance-fixtures-${{ matrix.phase }}
           path: ${{ runner.temp }}/loyable-documents-fixture/
           if-no-files-found: warn
           retention-days: 30
+      - name: Summarize local GoTrue error status on failure (no payloads)
+        if: failure()
+        run: |
+          if docker inspect supabase_auth_loyable-n1-ci >/dev/null 2>&1; then
+            docker logs supabase_auth_loyable-n1-ci 2>&1 | python3 -c 'import sys,json,collections; c=collections.Counter(); exec("for line in sys.stdin:\n try:\n  j=json.loads(line); s=j.get(\"status\"); l=j.get(\"level\"); c[(str(s) if str(s).isdigit() else \"unknown\", l if l in (\"error\",\"fatal\",\"warn\",\"warning\") else \"other\")]+=1\n except (ValueError,AttributeError): pass"); print("GoTrue status/level counts:", dict(c))'
+          fi
       - name: Stop only local stack
         if: always()
         run: |

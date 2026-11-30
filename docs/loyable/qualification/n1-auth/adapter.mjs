@@ -21,10 +21,13 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
   for(let attempt=0;;attempt++){
    const r=await fetcher(base+path,options);
    if(r.ok){const t=await r.text();return t?JSON.parse(t):null;}
-   diagnostic("upstream:"+path.split("?")[0].replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi,"<id>")+":"+r.status);
+   // Drain unsuccessful upstream responses too; leaving bodies unread under bulk CI can exhaust connections.
+   // Never log response bodies, credentials, or user data.
+   let errorCode="";
+   try{const raw=await r.text();if(path.startsWith("/auth/v1/")){const j=JSON.parse(raw);const c=j.error_code??j.code;if(typeof c==="string"&&/^[a-z_]{1,64}$/.test(c))errorCode=":"+c;}}catch{}
+   diagnostic("upstream:"+path.split("?")[0].replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi,"<id>")+":"+r.status+errorCode);
    if(verifyRead&&[500,502,503,504].includes(r.status)){
     if(attempt>=2)throw Error("AUTH_UPSTREAM_UNAVAILABLE");
-    try{await r.body?.cancel()}catch{}
     diagnostic("auth_user_read_retry:"+String(attempt+1));
     await new Promise(resolve=>setTimeout(resolve,attempt===0?250:750));continue;
    }
