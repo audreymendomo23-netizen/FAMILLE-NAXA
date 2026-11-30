@@ -79,6 +79,11 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   val r=request("property_workspace",JSONObject().put("operation",operation).put("input",input),s.access)
   require(r.optBoolean("ok"));return r.getJSONObject("data")
  }
+ fun b5Page(s:NativeSession,operation:String,input:JSONObject):JSONObject{
+  require(b5PageAllowed(s.role,operation)&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis())
+  val r=request("property_workspace",JSONObject().put("operation",operation).put("input",input),s.access)
+  require(r.optBoolean("ok"));return r.getJSONObject("data")
+ }
  fun syncReminderRead(s:NativeSession,event:ReminderReadEvent):JSONObject{
   require(s.role=="owner"&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis()&&event.org==s.org&&event.member==s.member&&event.device==s.device)
   return request("sync_reminder_read",JSONObject().put("event_id",event.eventId).put("deadline",event.deadline),s.access)
