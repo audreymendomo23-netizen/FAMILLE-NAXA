@@ -1,6 +1,8 @@
 // Public marketplace assistant: bounded deterministic interpretation, no fabricated listings.
 const cities=["douala","yaoundé","yaounde","bafoussam","garoua","maroua","bamenda","kribi","limbé","limbe","buéa","buea","ngaoundéré","ngaoundere","bertoua","ebolowa","edéa","edea"];
-const norm=x=>String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const norm=x=>String(x??"").normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g,"").replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[أإآ]/g,"ا").toLowerCase();
+const languageAliases=[["دوالا","douala"],["ياوندي","yaoundé"],["شقة","appartement"],["استوديو","studio"],["غرفة","chambre"],["منزل","maison"],["فيلا","villa"],["موقف سيارات","parking"],["شرفة","balcon"],["مفروش","meuble"],["اقل من","moins de"],["ميزانية","budget"],["حي ","quartier "],["saare douala","douala"],["suudu","maison"],["ceede","budget"]];
+const interpretText=message=>{let q=norm(message);for(const [a,b] of languageAliases)q=q.replaceAll(norm(a),b);return q};
 const types={chambre:/\b(chambre|room)\b/,studio:/\bstudio\b/,appartement:/\b(appartement|apartment|flat)\b/,maison:/\b(maison|house)\b/,villa:/\bvilla\b/,commercial:/\b(local commercial|shop|commercial)\b/};
 const features={parking:/\b(parking|garage|stationnement)\b/,balcon:/\b(balcon|balcony)\b/,meuble:/\b(meuble|furnished)\b/,climatisation:/\b(climatisation|climatise|air conditioning)\b/};
 const textKeys=["city","neighborhood","property_type"];const numberKeys=["max_rent","max_caution","min_rent","bedrooms"];
@@ -16,9 +18,9 @@ export function cleanCriteria(p={}){
 }
 export function interpret(message,previous={}){
  if(typeof message!=="string"||!message.trim()||message.length>500)throw Error("message");
- const q=norm(message),p=cleanCriteria(previous);
- if(/^(confirmer|confirmer les criteres|confirm|confirm criteria)$/.test(q)&&Object.keys(p).length)return {criteria:p,intent:"search"};
- if(/\b(nouvelle recherche|recommencer|reset|start over)\b/.test(q))return {criteria:{},intent:"clarify"};
+ const q=interpretText(message),p=cleanCriteria(previous);
+ if(/^(confirmer|confirmer les criteres|confirm|confirm criteria|تاكيد|اكد|tabbitin)$/.test(q)&&Object.keys(p).length)return {criteria:p,intent:"search"};
+ if(/\b(nouvelle recherche|recommencer|reset|start over)\b/.test(q)||q==="بحث جديد")return {criteria:{},intent:"clarify"};
  if(/\b(compar|compare|moins cher|cheapest|caution|avance|emmenager)\w*/.test(q)&&!/\b(cherche|search|maximum|max|moins de|budget)\b/.test(q))return {criteria:p,intent:"compare"};
  const next={...p};let changed=false;
  if(/\b(sans|without|no|pas de)\s+(parking|garage|balcon|balcony|meuble|furnished|climatisation)\b/.test(q))return {criteria:p,intent:"clarify"};
@@ -56,9 +58,16 @@ export async function marketReply(message,previous,search){
  if(parsed.intent==="clarify")return {...parsed,rows:[],partial:false};
  const {features,bedrooms,...filters}=parsed.criteria;
  if(!Object.keys(parsed.criteria).length)return {...parsed,intent:"clarify",rows:[],partial:false};
- const result=await search({...filters,limit:100,offset:0});
- if(!result||!Array.isArray(result.rows))throw Error("catalog");
- return {...parsed,rows:rankListings(result.rows,parsed.criteria),partial:result.has_more===true};
+ let rows=[],offset=0,partial=false;const seen=new Set();
+ for(let page=0;page<3;page++){
+  const result=await search({...filters,limit:100,offset});
+  if(!result||!Array.isArray(result.rows)||result.rows.length>100)throw Error("catalog");
+  for(const row of result.rows)if(row&&typeof row.id==="string"&&!seen.has(row.id)){seen.add(row.id);rows.push(row)}
+  partial=result.has_more===true;if(!partial)break;
+  if(!Number.isSafeInteger(result.next_offset)||result.next_offset!==offset+100)break;
+  offset=result.next_offset;
+ }
+ return {...parsed,rows:rankListings(rows,parsed.criteria),partial};
 }
 
 // Optional provider interprets difficult messages only with explicit user consent.
