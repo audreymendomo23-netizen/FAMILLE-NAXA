@@ -7,6 +7,28 @@ set +a
 case "$DB_URL" in postgresql://*127.0.0.1:*|postgresql://*localhost:*) ;; *) exit 1;; esac
 case "$API_URL" in http://127.0.0.1:*|http://localhost:*) ;; *) exit 1;; esac
 LAB="$RUNNER_TEMP/cotiz-lab"
+# Require a stable boot and package manager, not merely the emulator-runner's boot flag.
+# Reconnect only before instrumentation; never replay a partly executed financial test.
+adb_ready() {
+  local i stable=0
+  for i in $(seq 1 30); do
+    if [ "$(timeout 5s adb get-state 2>/dev/null || true)" = device ] &&
+       [ "$(timeout 5s adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" = 1 ] &&
+       timeout 5s adb shell pm path android 2>/dev/null | grep -q '^package:'; then
+      stable=$((stable+1))
+      if [ "$stable" -ge 3 ]; then echo COTIZ_NATIVE_ADB_READY; return 0; fi
+    else
+      stable=0
+      timeout 5s adb reconnect offline >/dev/null 2>&1 || true
+    fi
+    sleep 2
+  done
+  echo '::error::COTIZ_NATIVE_ADB_NOT_READY'
+  adb devices -l || true
+  free -m || true
+  return 1
+}
+adb_ready
 export COTIZ_TLS_KEY="$RUNNER_TEMP/cotiz-ci.key" COTIZ_TLS_CERT="$RUNNER_TEMP/cotiz-ci.crt"
 node "$GITHUB_WORKSPACE/docs/cotiz/b1/qualification-native-live/proxy.cjs" > "$RUNNER_TEMP/cotiz-native-proxy.log" 2>&1 &
 proxy=$!
@@ -38,7 +60,16 @@ do $fixture$ declare m uuid; o uuid; r uuid; begin
  insert into public.cz_b2_turns(id,cycle_id,position,member_id,part_no) values('90000000-0000-4000-8000-000000000004','90000000-0000-4000-8000-000000000002',1,m,1);
 end $fixture$;
 SQL
-gradle -p "$LAB" --no-daemon -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.B2NativeLiveTest :cotiz:connectedDebugAndroidTest
+# Recheck after fixture creation and restore the reverse mapping in case ADB reconnected.
+adb_ready
+adb reverse tcp:4443 tcp:4443
+adb reverse --list | grep -F 'tcp:4443 tcp:4443'
+if ! gradle -p "$LAB" --no-daemon --max-workers=2 -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.B2NativeLiveTest :cotiz:connectedDebugAndroidTest; then
+  echo '::error::COTIZ_NATIVE_CONNECTED_TEST_FAILED'
+  adb devices -l || true
+  free -m || true
+  exit 1
+fi
 for i in $(seq 1 15); do
  if [ "$(psql "$DB_URL" -XAt -c "select count(*) from public.cz_b1_devices where revoked_at is null")" = 0 ]; then break; fi
  sleep 1

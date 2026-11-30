@@ -59,6 +59,11 @@ jobs:
           cat > "$LAB/apps/android/cotiz/src/debug/AndroidManifest.xml" <<'XML'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:networkSecurityConfig="@xml/cotiz_ci_network"/></manifest>
           XML
+      - name: Précompiler les APK COTIZ et instrumentation avant le stack et l'émulateur
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p "$RUNNER_TEMP/cotiz-lab" --no-daemon --max-workers=2 -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 :cotiz:assembleDebug :cotiz:assembleDebugAndroidTest
       - name: Démarrer Supabase local jetable et configurer MFA de test
         shell: bash
         run: |
