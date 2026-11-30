@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Validate gate selection and trigger coverage
+        run: node --test docs/loyable/qualification/b7/evidence.test.mjs
       - name: Collect same-SHA isolated qualification evidence
         env:
           GH_TOKEN: ${{ github.token }}
