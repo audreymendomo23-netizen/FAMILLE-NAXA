@@ -2171,3 +2171,27 @@ Run 46479896298 : Android job 142064046531 échoue avant acquisition de l'image 
 5. Capitalisation : NAXA SERVICES CommissionSettingsUiInstrumentedTest.kt blob a16791493424377aaa276058658f94a062ba9295 (commission-retire-confirm, tags et waitForIdle) ; ZIPPLE Bulk3DeviceTest.kt 705e6389ea946f5e24541247e7116bd98da3a921 (action active et preuve de confirmation serveur) ; GRILLAD NativeConnectedRecipeTest.kt 1060a869bf97a8f30a2e732bda48e150282c2916 (attente de l'état réel de session). Branches sources lues sans modification. 
 6. Contradiction : accepter une mutation non confirmée ou augmenter simplement le délai ne démontre pas la clôture ; conserver refus et confirmation, prouver absence de changement avant confirmation et après annulation, puis état ended sur serveur et Terminé côté locataire, persistance du brouillon intacte. Le timeout exact reste à confirmer sur replay. 
 7. Correction : tags refresh/end/question/confirm/cancel par UUID ; une seule action de fin proposée pendant confirmation, annulation désactivée pendant traitement. Recette distingue les deux étapes, prouve état active avant/après annulation, ended après confirmation et conserve toutes les assertions suivantes. Aucun changement de politique serveur. Rejeu 15 dépendances + B7 via manifeste sur même SHA. Pas de preuve Android nouvelle avant résultat CI, aucune autre application, main ou déploiement modifiés. Réserves CAP35/CAP36 et B8 distinctes.
+
+### Relevé de qualification c899766b — 30/11/2026
+Contrôle GitHub Actions par head_sha exact c899766b7360fcd4d1aed457e085261c7b82080e, 16/16 workflows déclenchés. Résultat au contrôle : 8 SUCCESS, 0 échec(s), 8 non terminés. Jauge CI 50 %, distincte de la complétude métier.
+
+| Workflow | Run | État |
+|---|---|---|
+| LOYABLE — validations applicatives interconnexions et arabe | 46484205374 | in_progress |
+| LOYABLE N1 — real native operator and tenant journeys | 46484205378 | in_progress |
+| LOYABLE N1 — Android device qualification | 46484205281 | in_progress |
+| LOYABLE — Firebase Android configured build | 46484205456 | in_progress |
+| LOYABLE N1 — local Supabase Auth | 46484205305 | in_progress |
+| LOYABLE N6 — notification routing contract | 46484205736 | success |
+| LOYABLE B7 — common revision qualification gate | 46484205323 | in_progress |
+| LOYABLE N3 — isolated sync receipts | 46484205317 | success |
+| LOYABLE N1 — isolated foundation | 46484205514 | in_progress |
+| LOYABLE N2 — PostgreSQL commercial qualification | 46484205722 | success |
+| LOYABLE N4 — real property rent ledger | 46484205555 | success |
+| LOYABLE N0 — isolated qualification | 46484205366 | success |
+| LOYABLE — NAXA SERVICES dual application bridge | 46484205704 | in_progress |
+| LOYABLE N5 — tenant and maintenance foundation | 46484205696 | success |
+| LOYABLE — exact marketing sticker qualification | 46484205641 | success |
+| LOYABLE B5-B6 — bulk technical qualification | 46484205646 | success |
+
+Preuves intermédiaires vérifiées dans les jobs : interconnexions/arabe Web 142079273119 SUCCESS ; Android 142079273620 préparation image SDK 35 SUCCESS puis Compose en cours au contrôle ; parcours natifs 142079272474 préparation GoTrue/HTTPS en cours au contrôle, pas encore de résultat sur le rattachement ; B7 142079275166 sélection et couverture des déclencheurs SUCCESS, collecte des preuves même SHA en cours au contrôle. L'ancien échec locataire ne peut être déclaré résolu sans succès du parcours réel. Aucune recette supplémentaire lancée, aucun code métier modifié lors de ce relevé. Mise à jour documentaire seule [skip ci] ; la qualification porte sur c899766b, non sur le commit documentaire suivant. Réserves CAP35/CAP36, matrice exhaustive, preuves externes et B8 distinctes et inchangées.
