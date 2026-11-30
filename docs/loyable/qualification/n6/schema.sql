@@ -1266,3 +1266,28 @@ exception when data_exception then return null;
 end $f$;
 revoke all on function public.ly_n6_ai_context(uuid,uuid,uuid,jsonb) from public,anon,authenticated;
 grant execute on function public.ly_n6_ai_context(uuid,uuid,uuid,jsonb) to service_role;
+
+-- Public conversation quota; no raw IP or message persistence.
+create table public.ly_n6_market_ai_quota(
+ day date not null, ip_key text not null check(ip_key~'^[a-f0-9]{64}$'),
+ nonces uuid[] not null check(cardinality(nonces) between 1 and 20),
+ primary key(day,ip_key)
+);
+alter table public.ly_n6_market_ai_quota enable row level security;
+alter table public.ly_n6_market_ai_quota force row level security;
+revoke all on public.ly_n6_market_ai_quota from public,anon,authenticated;
+grant select,insert,update,delete on public.ly_n6_market_ai_quota to service_role;
+create function public.ly_n6_market_ai_take(p_key text,p_nonce uuid)
+returns integer language plpgsql volatile security invoker set search_path=pg_catalog,public as $f$
+declare d date:=(clock_timestamp() at time zone 'Africa/Douala')::date; n integer;
+begin
+ if p_key is null or p_key!~'^[a-f0-9]{64}$' or p_nonce is null then return -1;end if;
+ delete from public.ly_n6_market_ai_quota where day<d-1;
+ insert into public.ly_n6_market_ai_quota(day,ip_key,nonces) values(d,p_key,array[p_nonce])
+ on conflict(day,ip_key) do update set nonces=ly_n6_market_ai_quota.nonces||p_nonce
+ where cardinality(ly_n6_market_ai_quota.nonces)<20 and not(p_nonce=any(ly_n6_market_ai_quota.nonces))
+ returning cardinality(nonces) into n;
+ return case when n is null then -1 else 20-n end;
+end $f$;
+revoke all on function public.ly_n6_market_ai_take(text,uuid) from public,anon,authenticated;
+grant execute on function public.ly_n6_market_ai_take(text,uuid) to service_role;
