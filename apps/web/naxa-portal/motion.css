@@ -27,3 +27,6 @@ button:active,.action:active{scale:.98}
 
 /* Scroll-driven photo choreography where supported, without changing layout or hiding content. */
 @supports (animation-timeline:view()){ @media(prefers-reduced-motion:no-preference){.motion-ready .showcase .editorial-photo img{animation:naxa-scroll-image linear both;animation-timeline:view();animation-range:entry 0% cover 35%}@keyframes naxa-scroll-image{from{scale:.965;opacity:.85}to{scale:1;opacity:1}}}}
+
+/* Cross-document motion is progressive enhancement only, with OS and persistent pause respected. */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:naxa-page-out 150ms ease both}::view-transition-new(root){animation:naxa-page-in 240ms ease both}@keyframes naxa-page-out{to{opacity:.72}}@keyframes naxa-page-in{from{opacity:.72}to{opacity:1}}}.motion-paused::view-transition-old(root),.motion-paused::view-transition-new(root){animation:none!important}@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}}

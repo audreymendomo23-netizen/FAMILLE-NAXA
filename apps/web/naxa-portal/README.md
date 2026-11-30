@@ -27,3 +27,5 @@ Excellence phase 2 : 28 fiches de poste localisées et partageables, filtre cont
 Arabic preview: 60 routes, RTL, language switch, dictionary and 14 role descriptions/missions/profiles. Coverage report arabic-coverage.local.json generated locally; incomplete translation is explicitly identified, no commercial approval implied.
 
 The three language previews share a context-aware quote/demo/partnership request preparation flow; no backend submission is enabled. Arabic adds all 13 product narratives, preparation and usage journeys; language-review gate remains closed.
+
+13 offline illustrative product scenarios, 14 local candidate preparation checklists per language; neither collects data nor simulates commercial release. Page transitions are progressive and pause-aware. Arabic coverage report includes remaining attributes.
