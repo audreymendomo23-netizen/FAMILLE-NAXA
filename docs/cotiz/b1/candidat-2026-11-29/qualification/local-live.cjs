@@ -113,4 +113,15 @@ const check=(id,fn)=>Promise.resolve().then(fn).then(()=>{result.push({id,status
 
  // Dedicated B1-only synthetic KYC chain; the B2 overlay keeps the original baseline 20 checks.
  if(process.env.COTIZ_B1_KYC_FIXTURE_FILE){const test=require('./kyc-live.cjs');await check(test.id,()=>test.run({db,apiUrl,reg,jwt,ok,adminToken,agentToken:agent.access_token,agentId:agId,foreignToken:v.access_token}));}
- }catch(e){console.error(String(e));process.exitCode=1}finally{fs.writeFileSync(path.join(__dirname,'local-live-results.json'),JSON.stringify(result,null,2));if(browser)await browser.close();if(db)await db.end();if(srv)await new Promise(r=>srv.close(r));if(staticServer)await new Promise(r=>staticServer.close(r));console.log(JSON.stringify({total:result.length,passed:result.filter(x=>x.status==='PASS').length,failed:result.filter(x=>x.status==='FAIL')},null,2));if((process.env.COTIZ_B1_KYC_FIXTURE_FILE?result.length!==21:result.length!==20)||result.some(x=>x.status==='FAIL'))process.exitCode=1}})();
+ if(process.env.COTIZ_B1_KYC_FIXTURE_FILE)await check('E22_BROWSER_GROUP_FORM_LOCAL_DRAFT_AND_SYNC',async()=>{
+ await page.getByRole('button',{name:'Mes tontines',exact:true}).click();await page.getByRole('button',{name:'Nouveau dossier',exact:true}).click();
+ const form=page.locator('form').filter({has:page.getByRole('button',{name:'Enregistrer localement',exact:true})});await form.waitFor();
+ const name='Fixture Web local form';
+ for(const [k,value] of Object.entries({...dossier,name}))if(typeof value!=='boolean'&&k!=='visibility'){const input=form.locator('input[name="'+k+'"]');if(await input.count())await input.fill(String(value))}
+ await form.locator('select[name=visibility]').selectOption('private');await form.locator('input[name=no_custody]').check();await form.locator('input[name=terms]').check();
+ await ctx.setOffline(true);try{await form.getByRole('button',{name:'Enregistrer localement',exact:true}).click();await page.getByText('Brouillon enregistré, en attente',{exact:true}).waitFor();assert.equal(Number((await db.query("select count(*) n from public.cz_b1_groups where creator=$1 and dossier->>'name'=$2",[ownerId,name])).rows[0].n),0);await page.getByText('Nouveau dossier — En attente de synchronisation',{exact:true}).waitFor()}finally{await ctx.setOffline(false)}
+ await page.getByRole('button',{name:'Synchroniser',exact:true}).click();await page.getByText('1 brouillons synchronisés',{exact:true}).waitFor();await page.getByRole('button',{name:name+' — draft',exact:true}).waitFor();
+ assert.equal(Number((await db.query("select count(*) n from public.cz_b1_groups where creator=$1 and dossier->>'name'=$2",[ownerId,name])).rows[0].n),1);console.log('COTIZ_B1_WEB_REAL_FORM_LOCAL_DRAFT_SYNC_PASS');
+ });
+
+ }catch(e){console.error(String(e));process.exitCode=1}finally{fs.writeFileSync(path.join(__dirname,'local-live-results.json'),JSON.stringify(result,null,2));if(browser)await browser.close();if(db)await db.end();if(srv)await new Promise(r=>srv.close(r));if(staticServer)await new Promise(r=>staticServer.close(r));console.log(JSON.stringify({total:result.length,passed:result.filter(x=>x.status==='PASS').length,failed:result.filter(x=>x.status==='FAIL')},null,2));if((process.env.COTIZ_B1_KYC_FIXTURE_FILE?result.length!==22:result.length!==20)||result.some(x=>x.status==='FAIL'))process.exitCode=1}})();
