@@ -3,6 +3,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
@@ -174,9 +175,8 @@ internal fun b5PageAllowed(role:String,operation:String)=b5Pages.any{role in it.
  pages.find{it.id==selected}?.let{p->key(p.id){B5PageBody(api,s,p,locale)}}
 }
 @Composable private fun B5Entry(f:B5Field,value:String,locale:String,change:(String)->Unit){
- Text(b5Label(locale,f.en,f.fr))
- if(f.kind=="select"){f.options.forEach{o->TextButton(onClick={change(o.value)}){Text((b5Label(locale,o.en,o.fr))+(if(value==o.value)" ✓" else ""))}}}
- else OutlinedTextField(value=value,onValueChange={change(it.take(if(f.kind=="long")2000 else 160))},label={Text(b5Label(locale,f.en,f.fr))},singleLine=f.kind!="long",modifier=Modifier.fillMaxWidth())
+ if(f.kind=="select"){Text(b5Label(locale,f.en,f.fr));f.options.forEach{o->TextButton(onClick={change(o.value)}){Text((b5Label(locale,o.en,o.fr))+(if(value==o.value)" ✓" else ""))}}}
+ else OutlinedTextField(value=value,onValueChange={change(it.take(if(f.kind=="long")2000 else 160))},label={Text(b5Label(locale,f.en,f.fr))},singleLine=f.kind!="long",modifier=Modifier.fillMaxWidth().testTag("b5-field-"+f.key))
 }
 private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject{
  val j=JSONObject();fields.forEach{f->val v=values[f.key]?.trim().orEmpty();if(v.isNotEmpty())j.put(f.key,if(f.key=="manual_tariff_review")v=="true" else if(f.kind=="number")v.toLong() else v)};return j

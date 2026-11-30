@@ -21,7 +21,8 @@ class ArabicApplicationJourneyTest{
   val api=LoyableAuth(rule.activity)
   rule.setContent{MaterialTheme{CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl){Column(Modifier.verticalScroll(rememberScrollState())){B5PublicMarketplace(api,"ar");LoyableFaq("ar")}}}}
   rule.onNodeWithText("سوق العقارات",true).performClick()
-  rule.onNodeWithText("المدينة",true).assertExists()
+  rule.onNodeWithTag("b5-field-city").assertExists().performScrollTo().performTextInput("Douala")
+  rule.onNodeWithTag("b5-field-city").assertTextContains("Douala")
   rule.onNodeWithText("بحث / تحديث",true).assertExists()
   rule.onNodeWithText("الأسئلة الشائعة",true).performScrollTo().performClick()
   rule.onNodeWithText("كيف أدخل إلى حسابي؟",true).performScrollTo().performClick()
