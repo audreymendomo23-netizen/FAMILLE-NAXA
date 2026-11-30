@@ -47,6 +47,9 @@ insert into public.cz_b1_devices(session_id,member_id,device_id,label) values ('
 insert into public.cz_b1_shares(owner_id,token_hash,attributes,expires_at) values ('11111111-1111-4111-8111-111111111111',repeat('a',64),array['verified'],now()+interval '1 hour');
 insert into public.cz_b1_audit(actor,action,target,correlation) values ('11111111-1111-4111-8111-111111111111','fixture','33333333-3333-4333-8333-333333333333','66666666-6666-4666-8666-666666666666');
 insert into public.cz_b1_invitation_links(group_id,issuer,token_hash,version,expires_at) values ('33333333-3333-4333-8333-333333333333','11111111-1111-4111-8111-111111111111',repeat('b',64),1,now()+interval '1 hour');
+insert into public.cz_b1_kyc(id,member_id) values('77777777-7777-4777-8777-777777777777','22222222-2222-4222-8222-222222222222');
+insert into public.cz_b1_kyc_documents(id,dossier_id,kind,object_key,mime,bytes,sha256,retired_at) values('88888888-8888-4888-8888-888888888888','77777777-7777-4777-8777-777777777777','front','fixture/old','image/png',10,repeat('a',64),now());
+insert into public.cz_b1_kyc_documents(dossier_id,kind,object_key,mime,bytes,sha256,replaces_id) values('77777777-7777-4777-8777-777777777777','front','fixture/new','image/png',11,repeat('b',64),'88888888-8888-4888-8888-888888888888');
 create table public.other_app_sentinel(secret text);
 insert into public.other_app_sentinel values ('synthetic-not-for-cotiz');
 SQL
@@ -84,6 +87,8 @@ begin
  if (select count(*) from public.cz_b1_invitation_links where revoked_at is not null)<>1 then raise exception 'old invitation valid or missing'; end if;
  if (select count(*) from public.cz_b1_mandates where state='revoked')<>1 then raise exception 'mandate history lost'; end if;
  if (select count(*) from public.cz_b1_memberships where active)<>2 or (select count(*) from public.cz_b1_audit)<>1 then raise exception 'history lost'; end if;
+ if (select count(*) from public.cz_b1_kyc_documents where retired_at is not null and sha256=repeat('a',64))<>1 or (select count(*) from public.cz_b1_kyc_documents where retired_at is null and replaces_id='88888888-8888-4888-8888-888888888888' and sha256=repeat('b',64))<>1 then raise exception 'KYC history lost'; end if;
+ if has_function_privilege('authenticated','public.cz_b1_document_read(uuid,uuid,text,uuid,text,uuid)','EXECUTE') then raise exception 'direct private read allowed'; end if;
  if (select count(*) from storage.buckets where id in ('cotiz-kyc-private','cotiz-avatar-private') and not public)<>2 then raise exception 'storage configuration'; end if;
  if not exists(select 1 from pg_trigger where tgname='cz_b1_capacity_guard' and tgenabled='O') then raise exception 'capacity guard missing'; end if;
  if has_table_privilege('service_role','public.cz_b1_audit','UPDATE,DELETE,TRUNCATE') then raise exception 'mutable audit'; end if;

@@ -1,0 +1,31 @@
+name: COTIZ B1-X.03 — restauration Auth et Storage réelle
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/cotiz/b1/qualification-auth-storage/**'
+      - 'docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/**'
+      - '.github/workflows/cotiz-b1-auth-storage-restore.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restore-auth-storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.75.0
+      - name: Installer uniquement le client PostgreSQL JS
+        run: npm install --prefix "$RUNNER_TEMP/cotiz-restore-tools" --no-save --ignore-scripts --no-audit --no-fund pg@8.13.3
+      - name: Sauvegarde réelle, destruction du laboratoire, restauration et assertions
+        run: bash docs/cotiz/b1/qualification-auth-storage/run.sh
+
+
