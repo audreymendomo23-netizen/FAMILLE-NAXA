@@ -27,7 +27,6 @@ jobs:
       LOYABLE_AUTH_PHASE: interaction
       LOYABLE_INTERACTION_SHARDS: '4'
       LOYABLE_INTERACTION_SHARD: ${{ matrix.shard }}
-      LOYABLE_INTERACTION_EVIDENCE: ${{ runner.temp }}/loyable-interaction-evidence
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,6 +66,8 @@ jobs:
           supabase status -o env > "$RUNNER_TEMP/loyable-local.env"
           chmod 600 "$RUNNER_TEMP/loyable-local.env"
       - name: Apply isolated candidate and test real Auth REST
+        env:
+          LOYABLE_INTERACTION_EVIDENCE: ${{ runner.temp }}/loyable-interaction-evidence
         run: |
           set -euo pipefail
           set -a
