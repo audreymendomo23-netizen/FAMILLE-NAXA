@@ -423,3 +423,7 @@ E55 Web corrigé et 75/75 (55/55 B2), 24/24 mappés PASS sur 9c00753 et 0b69b6f.
 
 ### Passe §61 — 30 novembre 2026
 E55 Web 75/75 sur 16262978, DRAW/SQL/Auth-Storage/scanner verts sur f6397e3. E56 75/76 global, marqueurs dépôt/ACL justificatif et rollback Storage acquis, dernière étape accès dossier privé en échec. 575a1fd corrige défaut d'autorisation nullable dossier/tour et retrait épargne ; 60437728 renforce preuve empreinte, membre ordinaire, révocation examinateur et retrait tour. SQL restore 46419580500 SUCCESS ; E56 46419580469/46419810109 non terminales. B2-11.05/15.04/24.04/X.07 toujours jaunes stricts ; 37 V/24 J, aucune promotion, B3 fermé. Voir continuité §61.
+
+
+### Passe §62 — 30 novembre 2026
+575a1fd : B2 76/76 Web et 56/56 B2, E56 quatre marqueurs PASS, Android connecté et deux restaurations SUCCESS. 60437728 rejeu renforcé Web non atteint (port PostgreSQL occupé), DRAW 3/3 vert. 89f3028 ajoute calendrier annuel versionné B2-14.03, E57 et ports locaux disponibles, restauration 50 tables SUCCESS. 23ec501 actualise inventaire statique 29 tables/7 fonctions et ACL ; B2 46420788219 non terminal. Aucune nouvelle date officielle ni activation hébergée. Registre 37/61 V historiques, 24 J ; voir §62. B3 fermé.
