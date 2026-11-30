@@ -1,0 +1,96 @@
+name: COTIZ B3 — recette applicative uniquement
+on:
+  push:
+    branches: [cotiz-b1-closure-20261130]
+    paths:
+      - 'docs/cotiz/b3/qualification-app/**'
+      - 'apps/web/cotiz/src/B3Pages.tsx'
+      - 'apps/android/cotiz/src/main/java/cm/naxa/cotiz/B3Pages.kt'
+      - '.github/workflows/cotiz-b3-applicative.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web-app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build actif et Chromium sur service synthétique
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash docs/cotiz/b3/qualification-app/prepare.sh
+          cd "$RUNNER_TEMP/cotiz-b3-lab"
+          npm install --prefix apps/web/cotiz --ignore-scripts --no-audit --no-fund
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          ./node_modules/.bin/playwright install --with-deps chromium
+          VITE_COTIZ_B3_PAGE_PREVIEW=true npm run build --prefix apps/web/cotiz
+          cd apps/web/cotiz
+          ./node_modules/.bin/vite --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/cotiz-b3-vite.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/b3-fixture.html >/dev/null 2>&1 && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/b3-fixture.html >/dev/null
+          cd "$RUNNER_TEMP/cotiz-b3-lab"
+          TZ=UTC B3_RESULT="$RUNNER_TEMP/b3-web-results.json" node web.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b3-web-app-results
+          path: |
+            ${{ runner.temp }}/b3-web-results.json
+            ${{ runner.temp }}/cotiz-b3-vite.log
+          if-no-files-found: warn
+  android-app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Préparer sources actives et SDK
+        run: |
+          set -euo pipefail
+          bash docs/cotiz/b3/qualification-app/prepare.sh
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          SDK_MANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDK_MANAGER" ]; then SDK_MANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -path '*/bin/sdkmanager' -print | sort -V | tail -1)"; fi
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          printf '%s\n' "$(dirname "$SDK_MANAGER")" "$SDK_ROOT/platform-tools" "$SDK_ROOT/emulator" >> "$GITHUB_PATH"
+          if [ ! -f "$SDK_ROOT/platforms/android-35/android.jar" ] || [ ! -d "$SDK_ROOT/build-tools/35.0.0" ]; then "$SDK_MANAGER" --install 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'; fi
+          gradle -p "$RUNNER_TEMP/cotiz-b3-lab" --no-daemon -PcotizB3PagePreview=true :cotiz:assembleDebug :cotiz:assembleDebugAndroidTest
+      - name: Activer KVM du runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: 15 pages et 75 actions Compose sur émulateur
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: gradle -p "$RUNNER_TEMP/cotiz-b3-lab" --no-daemon -PcotizB3PagePreview=true -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.cotiz.B3ApplicationTest :cotiz:connectedDebugAndroidTest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b3-android-app-results
+          path: |
+            ${{ runner.temp }}/cotiz-b3-lab/apps/android/cotiz/build/outputs/androidTest-results/**
+            ${{ runner.temp }}/cotiz-b3-lab/apps/android/cotiz/build/reports/androidTests/**
+          if-no-files-found: warn

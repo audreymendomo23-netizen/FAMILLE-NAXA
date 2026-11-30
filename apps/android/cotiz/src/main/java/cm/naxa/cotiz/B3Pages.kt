@@ -3,6 +3,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import org.json.JSONObject
 import org.json.JSONArray
 import java.util.UUID
@@ -59,29 +60,29 @@ private fun convertB3(f:B3Field,raw:String):Any?{
  Text(tr("Gouvernance COTIZ","COTIZ governance"),style=MaterialTheme.typography.headlineSmall)
  Text(tr("Service B3 autorisé requis. Aucun résultat simulé.","Authorized B3 service required. No simulated results."))
  val available=(0 until (groups?.length()?:0)).mapNotNull{groups?.optJSONObject(it)}
- available.forEach{g->val id=g.optString("id");Row{RadioButton(group==id,{reset();snap=JSONObject();group=id;refresh()},enabled=!busy);Text(g.optJSONObject("dossier")?.optString("name")?.ifBlank{id}?:id)}}
- b3Pages.forEach{p->TextButton(enabled=!busy,onClick={reset();pageId=p.id;actionId=""}){Text((if(p.id==pageId)"• " else "")+tr(p.fr,p.en))}}
+ available.forEach{g->val id=g.optString("id");Row{RadioButton(group==id,{reset();snap=JSONObject();group=id;refresh()},enabled=!busy,modifier=Modifier.testTag("b3-group-"+id));Text(g.optJSONObject("dossier")?.optString("name")?.ifBlank{id}?:id)}}
+ b3Pages.forEach{p->TextButton(enabled=!busy,onClick={reset();pageId=p.id;actionId=""},modifier=Modifier.testTag("b3-page-"+p.id)){Text((if(p.id==pageId)"• " else "")+tr(p.fr,p.en))}}
  HorizontalDivider();Text(tr(page.fr,page.en),style=MaterialTheme.typography.titleLarge);Text(tr(page.infoFr,page.infoEn))
  if(error.isNotBlank())Text(error,color=MaterialTheme.colorScheme.error)
  Button(enabled=group.isNotBlank()&&!busy,onClick={refresh()}){Text(tr("Actualiser","Refresh"))}
  val keys=when(pageId){"meetings","attendance"->listOf("meeting");"elections","ballot"->listOf("election");"candidates"->listOf("candidate");"results"->listOf("results");"appeals"->listOf("appeal");"mandates"->listOf("mandate","mandate_change");"handover"->listOf("plan");"minutes"->listOf("document");"discipline"->listOf("discipline_case");"trust"->listOf("trust");"trust_share"->listOf("share","share_received");"certificates"->listOf("certificate");"mediation"->listOf("case_report","evidence");else->emptyList()}
  if(group.isNotBlank())keys.forEach{k->Text(k.replace('_',' '),style=MaterialTheme.typography.titleMedium);val list=rows(snap,k);if(list.isEmpty())Text(tr("Aucun élément accessible","No accessible record"));list.forEach{B3Data(it)}}
  if(pageId=="ballot")Text(tr("Scrutin secret indisponible avant autorisation. Aucun vote officiel hors connexion.","Secret ballot unavailable before authorization. No official offline voting."))
- page.actions.forEach{a->Row{RadioButton(a.id==action?.id,{reset();actionId=a.id},enabled=!busy);Text(tr(a.fr,a.en))}}
+ page.actions.forEach{a->Row{RadioButton(a.id==action?.id,{reset();actionId=a.id},enabled=!busy,modifier=Modifier.testTag("b3-action-"+a.id));Text(tr(a.fr,a.en))}}
  if(action!=null){Text(tr(action.fr,action.en),style=MaterialTheme.typography.titleMedium)
  action.fields.forEach{f->val k=f.kind.removeSuffix("_optional");val label=tr(f.fr,f.en)
  val options=when{
  k=="choice"->{val el=rows(snap,"election").firstOrNull{it.optString("id")==values["election_id"]};if(el==null||el.optString("mode")!="named"||el.optString("state")!="open")emptyList() else rows(snap,"candidate").filter{it.optString("election_id")==el.optString("id")&&it.optString("state")=="eligible"}.map{B3Option(it.optString("id"),it.optString("label"),it.optString("label"))}+listOfNotNull(if(el.optBoolean("allow_blank"))B3Option("blank","Blanc","Blank")else null,if(el.optBoolean("allow_abstain"))B3Option("abstain","Abstention","Abstain")else null)}
  k in b3Lookups->rows(snap,k).filter{(k!="candidate"||it.optString("election_id")==values["election_id"])&&(k!="record"||pageId!="handover"||it.optString("kind")=="handover")&&(k!="record"||pageId!="minutes"||it.optString("kind")=="minutes")}.map{B3Option(it.optString("id"),it.optString("label"),it.optString("label"))}
  else->f.options}
- if(k in b3Lookups||k in setOf("select","boolean")){Text(label);options.forEach{o->Row{RadioButton(values[f.id]==o.value,{setValue(f,o.value)},enabled=!busy);Text(tr(o.fr,o.en))}};if(f.kind.endsWith("_optional"))TextButton(enabled=!busy,onClick={setValue(f,"")}){Text(tr("Aucun","None"))}}
- else OutlinedTextField(value=values[f.id].orEmpty(),onValueChange={if(it.length<=4000)setValue(f,it)},enabled=!busy,label={Text(label)},supportingText=if(k.startsWith("datetime")){{Text("AAAA-MM-JJTHH:MM")}}else null,singleLine=k !in setOf("area","ids","csv","handover_items","cash_items"),modifier=Modifier.fillMaxWidth())
+ if(k in b3Lookups||k in setOf("select","boolean")){Text(label);options.forEach{o->Row{RadioButton(values[f.id]==o.value,{setValue(f,o.value)},enabled=!busy,modifier=Modifier.testTag("b3-field-"+f.id+"-"+o.value));Text(tr(o.fr,o.en))}};if(f.kind.endsWith("_optional"))TextButton(enabled=!busy,onClick={setValue(f,"")}){Text(tr("Aucun","None"))}}
+ else OutlinedTextField(value=values[f.id].orEmpty(),onValueChange={if(it.length<=4000)setValue(f,it)},enabled=!busy,label={Text(label)},supportingText=if(k.startsWith("datetime")){{Text("AAAA-MM-JJTHH:MM")}}else null,singleLine=k !in setOf("area","ids","csv","handover_items","cash_items"),modifier=Modifier.fillMaxWidth().testTag("b3-field-"+f.id))
  }
  val valid=group.isNotBlank()&&action.fields.all{it.kind.endsWith("_optional")||it.kind in setOf("optional","cash_items")||!values[it.id].isNullOrBlank()}
- Button(enabled=valid&&!busy&&!pending,onClick={pending=true}){Text(tr("Vérifier et confirmer","Review and confirm"))}
+ Button(enabled=valid&&!busy&&!pending,onClick={pending=true},modifier=Modifier.testTag("b3-review")){Text(tr("Vérifier et confirmer","Review and confirm"))}
  if(pending){Text(tr("Confirmer cette action","Confirm action"));values.forEach{(k,v)->Text(k+": "+v)}
- Button(enabled=!busy,onClick={try{if(action.id=="ballot"&&values["confirmed"]!="true")throw IllegalArgumentException("confirmation_required");val p=JSONObject().put("group_id",group);action.fields.forEach{f->convertB3(f,values[f.id].orEmpty())?.let{p.put(f.id,it)}};val key=action.id+p.toString();if(requestKey!=key){requestKey=key;requestId=UUID.randomUUID().toString()};call("b3_"+action.id,p,requestId,{result=it;pending=false;values.clear();requestKey="";requestId="";refresh()},{error=tr("Action refusée ou indisponible","Action refused or unavailable")})}catch(e:Exception){error=tr("Vérifier les champs","Check fields")}}){Text(tr("Confirmer","Confirm"))}
- TextButton(enabled=!busy,onClick={pending=false}){Text(tr("Annuler","Cancel"))}}
+ Button(modifier=Modifier.testTag("b3-confirm"),enabled=!busy,onClick={try{if(action.id=="ballot"&&values["confirmed"]!="true")throw IllegalArgumentException("confirmation_required");val p=JSONObject().put("group_id",group);action.fields.forEach{f->convertB3(f,values[f.id].orEmpty())?.let{p.put(f.id,it)}};val key=action.id+p.toString();if(requestKey!=key){requestKey=key;requestId=UUID.randomUUID().toString()};call("b3_"+action.id,p,requestId,{result=it;pending=false;values.clear();requestKey="";requestId="";refresh()},{error=tr("Action refusée ou indisponible","Action refused or unavailable")})}catch(e:Exception){error=tr("Vérifier les champs","Check fields")}}){Text(tr("Confirmer","Confirm"))}
+ TextButton(enabled=!busy,onClick={pending=false},modifier=Modifier.testTag("b3-cancel")){Text(tr("Annuler","Cancel"))}}
  }
  result?.let{Text(tr("Réponse du service","Service response"),style=MaterialTheme.typography.titleMedium);B3Data(it)}
 }

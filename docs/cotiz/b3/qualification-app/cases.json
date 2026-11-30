@@ -1,0 +1,2661 @@
+{
+  "groups": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "dossier": {
+        "name": "Tontine de recette A"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "dossier": {
+        "name": "Tontine de recette B"
+      }
+    }
+  ],
+  "fixture": {
+    "member": [
+      {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "label": "Membre de recette",
+        "state": "fixture"
+      }
+    ],
+    "meeting": [
+      {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "label": "Réunion de recette",
+        "state": "fixture",
+        "kind": "meeting"
+      }
+    ],
+    "record": [
+      {
+        "id": "00000000-0000-4000-8000-000000000016",
+        "label": "Dossier de recette",
+        "state": "fixture",
+        "kind": "case_report",
+        "version": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000017",
+        "label": "Passation de recette",
+        "state": "fixture",
+        "kind": "handover",
+        "version": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000018",
+        "label": "PV de recette",
+        "state": "fixture",
+        "kind": "minutes",
+        "version": 3
+      }
+    ],
+    "election": [
+      {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "label": "Scrutin nominatif de recette",
+        "state": "open",
+        "mode": "named",
+        "round": 1,
+        "allow_blank": true,
+        "allow_abstain": true
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000019",
+        "label": "Scrutin secret de recette",
+        "state": "open",
+        "mode": "secret",
+        "round": 1
+      }
+    ],
+    "candidate": [
+      {
+        "id": "00000000-0000-4000-8000-000000000006",
+        "label": "Candidat de recette",
+        "state": "eligible",
+        "election_id": "00000000-0000-4000-8000-000000000005"
+      }
+    ],
+    "cycle": [
+      {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "label": "Cycle de recette",
+        "state": "closed"
+      }
+    ],
+    "mandate": [
+      {
+        "id": "00000000-0000-4000-8000-000000000008",
+        "label": "Mandat de recette",
+        "state": "fixture"
+      }
+    ],
+    "mandate_change": [
+      {
+        "id": "00000000-0000-4000-8000-000000000009",
+        "label": "Proposition de recette",
+        "state": "fixture"
+      }
+    ],
+    "plan": [
+      {
+        "id": "00000000-0000-4000-8000-000000000010",
+        "label": "Plan de recette",
+        "state": "fixture"
+      }
+    ],
+    "document": [
+      {
+        "id": "00000000-0000-4000-8000-000000000011",
+        "label": "Document de recette",
+        "state": "fixture"
+      }
+    ],
+    "share": [
+      {
+        "id": "00000000-0000-4000-8000-000000000012",
+        "label": "Partage de recette",
+        "state": "fixture"
+      }
+    ],
+    "share_received": [
+      {
+        "id": "00000000-0000-4000-8000-000000000013",
+        "label": "Partage reçu de recette",
+        "state": "fixture"
+      }
+    ],
+    "certificate": [
+      {
+        "id": "00000000-0000-4000-8000-000000000014",
+        "label": "Certificat de recette",
+        "state": "fixture"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "00000000-0000-4000-8000-000000000015",
+        "label": "Pièce de recette",
+        "state": "fixture"
+      }
+    ],
+    "results": [
+      {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "label": "Résultats de recette",
+        "state": "fixture"
+      }
+    ],
+    "appeal": [
+      {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "label": "Recours de recette",
+        "state": "fixture"
+      }
+    ],
+    "discipline_case": [
+      {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "label": "Discipline de recette",
+        "state": "fixture"
+      }
+    ],
+    "case_report": [
+      {
+        "id": "00000000-0000-4000-8000-000000000016",
+        "label": "Litige de recette",
+        "state": "fixture"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "meetings",
+      "fr": "Assemblées et réunions",
+      "en": "Assemblies and meetings",
+      "actions": [
+        {
+          "id": "meeting",
+          "fr": "Préparer une réunion",
+          "fields": [
+            {
+              "id": "title",
+              "kind": "text",
+              "fr": "Intitulé",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "kind",
+              "kind": "select",
+              "fr": "Type",
+              "raw": "ordinary",
+              "select": true
+            },
+            {
+              "id": "starts_at",
+              "kind": "datetime-local",
+              "fr": "Date et heure",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "location",
+              "kind": "text",
+              "fr": "Lieu ou lien",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "agenda",
+              "kind": "area",
+              "fr": "Ordre du jour",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "recurrence",
+              "kind": "optional",
+              "fr": "Récurrence éventuelle",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "rule_version",
+              "kind": "text",
+              "fr": "Version du règlement adopté",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "cycle_id",
+              "kind": "cycle_optional",
+              "fr": "Cycle associé (facultatif)",
+              "raw": "00000000-0000-4000-8000-000000000007",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "notice",
+          "fr": "Préparer les convocations",
+          "fields": [
+            {
+              "id": "event_id",
+              "kind": "text",
+              "fr": "Événement",
+              "raw": "00000000-0000-4000-8000-000000000004",
+              "select": false
+            },
+            {
+              "id": "recipients",
+              "kind": "ids",
+              "fr": "Identifiants des destinataires séparés par virgules",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            },
+            {
+              "id": "notice",
+              "kind": "area",
+              "fr": "Convocation",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attendance",
+      "fr": "Présences et quorum",
+      "en": "Attendance and quorum",
+      "actions": [
+        {
+          "id": "attendance",
+          "fr": "Préparer le relevé de présence",
+          "fields": [
+            {
+              "id": "event_id",
+              "kind": "meeting",
+              "fr": "Réunion",
+              "raw": "00000000-0000-4000-8000-000000000004",
+              "select": true
+            },
+            {
+              "id": "member_id",
+              "kind": "member",
+              "fr": "Membre",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": true
+            },
+            {
+              "id": "state",
+              "kind": "select",
+              "fr": "Présence",
+              "raw": "present",
+              "select": true
+            },
+            {
+              "id": "proxy",
+              "kind": "optional",
+              "fr": "Mandataire éventuel",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "quorum",
+          "fr": "Préparer le constat du quorum",
+          "fields": [
+            {
+              "id": "event_id",
+              "kind": "text",
+              "fr": "Événement",
+              "raw": "00000000-0000-4000-8000-000000000004",
+              "select": false
+            },
+            {
+              "id": "rule_version",
+              "kind": "text",
+              "fr": "Version du règlement adopté",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "basis",
+              "kind": "text",
+              "fr": "Base du quorum",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "area",
+              "fr": "Références de preuves privées",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "attendance_facts",
+          "fr": "Attester la présence après publication du PV",
+          "fields": [
+            {
+              "id": "meeting_id",
+              "kind": "meeting",
+              "fr": "Réunion",
+              "raw": "00000000-0000-4000-8000-000000000004",
+              "select": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elections",
+      "fr": "Élections et résolutions",
+      "en": "Elections and resolutions",
+      "actions": [
+        {
+          "id": "election",
+          "fr": "Enregistrer les règles du scrutin",
+          "fields": [
+            {
+              "id": "event_id",
+              "kind": "meeting",
+              "fr": "Réunion",
+              "raw": "00000000-0000-4000-8000-000000000004",
+              "select": true
+            },
+            {
+              "id": "title",
+              "kind": "text",
+              "fr": "Objet",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "post",
+              "kind": "text",
+              "fr": "Poste ou résolution",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "rule_version",
+              "kind": "integer",
+              "fr": "Version du règlement",
+              "raw": "2",
+              "select": false
+            },
+            {
+              "id": "mode",
+              "kind": "select",
+              "fr": "Mode",
+              "raw": "named",
+              "select": true
+            },
+            {
+              "id": "rounds",
+              "kind": "integer",
+              "fr": "Tours",
+              "raw": "2",
+              "select": false
+            },
+            {
+              "id": "weighting",
+              "kind": "select",
+              "fr": "Pondération",
+              "raw": "person",
+              "select": true
+            },
+            {
+              "id": "cycle_id",
+              "kind": "cycle_optional",
+              "fr": "Cycle si pondération par parts",
+              "raw": "00000000-0000-4000-8000-000000000007",
+              "select": true
+            },
+            {
+              "id": "electorate",
+              "kind": "ids",
+              "fr": "Identifiants des électeurs habilités",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            },
+            {
+              "id": "quorum_basis",
+              "kind": "select",
+              "fr": "Base du quorum",
+              "raw": "persons",
+              "select": true
+            },
+            {
+              "id": "quorum_percent",
+              "kind": "number",
+              "fr": "Quorum (%)",
+              "raw": "60",
+              "select": false
+            },
+            {
+              "id": "majority_basis",
+              "kind": "select",
+              "fr": "Base de majorité",
+              "raw": "persons",
+              "select": true
+            },
+            {
+              "id": "majority_percent",
+              "kind": "number",
+              "fr": "Majorité (%)",
+              "raw": "60",
+              "select": false
+            },
+            {
+              "id": "opens_at",
+              "kind": "datetime-local",
+              "fr": "Ouverture",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "closes_at",
+              "kind": "datetime-local",
+              "fr": "Clôture",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "qualifies",
+              "kind": "integer_optional",
+              "fr": "Nombre qualifiés au second tour (si applicable)",
+              "raw": "2",
+              "select": false
+            },
+            {
+              "id": "allow_blank",
+              "kind": "boolean",
+              "fr": "Vote blanc autorisé",
+              "raw": "true",
+              "select": true
+            },
+            {
+              "id": "allow_abstain",
+              "kind": "boolean",
+              "fr": "Abstention autorisée",
+              "raw": "true",
+              "select": true
+            },
+            {
+              "id": "count_blank",
+              "kind": "boolean",
+              "fr": "Blanc compté dans la majorité",
+              "raw": "true",
+              "select": true
+            },
+            {
+              "id": "count_abstain",
+              "kind": "boolean",
+              "fr": "Abstention comptée dans la majorité",
+              "raw": "true",
+              "select": true
+            },
+            {
+              "id": "first_round_conclusive",
+              "kind": "boolean",
+              "fr": "Premier tour peut conclure",
+              "raw": "true",
+              "select": true
+            },
+            {
+              "id": "runoff",
+              "kind": "area",
+              "fr": "Règle du second tour",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "ties",
+              "kind": "area",
+              "fr": "Égalités et désistements",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "conflicts",
+              "kind": "area",
+              "fr": "Incompatibilités",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "appeal_rules",
+              "kind": "area",
+              "fr": "Recours",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "election_open",
+          "fr": "Ouvrir le scrutin gelé",
+          "fields": [
+            {
+              "id": "election_id",
+              "kind": "election",
+              "fr": "Scrutin",
+              "raw": "00000000-0000-4000-8000-000000000005",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "election_close",
+          "fr": "Clôturer et dépouiller",
+          "fields": [
+            {
+              "id": "election_id",
+              "kind": "election",
+              "fr": "Scrutin",
+              "raw": "00000000-0000-4000-8000-000000000005",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "election_round2",
+          "fr": "Ouvrir le second tour",
+          "fields": [
+            {
+              "id": "election_id",
+              "kind": "election",
+              "fr": "Scrutin",
+              "raw": "00000000-0000-4000-8000-000000000005",
+              "select": true
+            },
+            {
+              "id": "opens_at",
+              "kind": "datetime-local",
+              "fr": "Ouverture",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "closes_at",
+              "kind": "datetime-local",
+              "fr": "Clôture",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "candidates",
+      "fr": "Candidatures et électorat",
+      "en": "Candidates and electorate",
+      "actions": [
+        {
+          "id": "candidacy",
+          "fr": "Préparer une candidature",
+          "fields": [
+            {
+              "id": "event_id",
+              "kind": "text",
+              "fr": "Événement",
+              "raw": "00000000-0000-4000-8000-000000000004",
+              "select": false
+            },
+            {
+              "id": "post",
+              "kind": "text",
+              "fr": "Poste ou résolution",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "member_id",
+              "kind": "text",
+              "fr": "Membre concerné",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            },
+            {
+              "id": "statement",
+              "kind": "area",
+              "fr": "Observations",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "candidate_add",
+          "fr": "Inscrire une candidature au scrutin",
+          "fields": [
+            {
+              "id": "election_id",
+              "kind": "election",
+              "fr": "Scrutin",
+              "raw": "00000000-0000-4000-8000-000000000005",
+              "select": true
+            },
+            {
+              "id": "member_id",
+              "kind": "member_optional",
+              "fr": "Membre candidat (vide pour résolution)",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": true
+            },
+            {
+              "id": "label",
+              "kind": "text",
+              "fr": "Nom ou option de résolution",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "candidate_qualify",
+          "fr": "Valider une candidature",
+          "fields": [
+            {
+              "id": "election_id",
+              "kind": "election",
+              "fr": "Scrutin",
+              "raw": "00000000-0000-4000-8000-000000000005",
+              "select": true
+            },
+            {
+              "id": "candidate_id",
+              "kind": "candidate",
+              "fr": "Candidature",
+              "raw": "00000000-0000-4000-8000-000000000006",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "withdraw",
+          "fr": "Préparer un désistement",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "text",
+              "fr": "Référence du dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": false
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ballot",
+      "fr": "Bulletin de vote",
+      "en": "Ballot",
+      "actions": [
+        {
+          "id": "ballot",
+          "fr": "Déposer un bulletin nominatif définitif",
+          "fields": [
+            {
+              "id": "election_id",
+              "kind": "election",
+              "fr": "Scrutin",
+              "raw": "00000000-0000-4000-8000-000000000005",
+              "select": true
+            },
+            {
+              "id": "round",
+              "kind": "integer",
+              "fr": "Tour",
+              "raw": "1",
+              "select": false
+            },
+            {
+              "id": "choice",
+              "kind": "choice",
+              "fr": "Choix autorisé",
+              "raw": "00000000-0000-4000-8000-000000000006",
+              "select": true
+            },
+            {
+              "id": "confirmed",
+              "kind": "boolean",
+              "fr": "Je confirme mon bulletin définitif",
+              "raw": "true",
+              "select": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "fr": "Résultats par tour",
+      "en": "Round results",
+      "actions": [
+        {
+          "id": "result_observation",
+          "fr": "Consigner une observation",
+          "fields": [
+            {
+              "id": "election_id",
+              "kind": "election",
+              "fr": "Scrutin",
+              "raw": "00000000-0000-4000-8000-000000000005",
+              "select": true
+            },
+            {
+              "id": "round",
+              "kind": "integer",
+              "fr": "Tour",
+              "raw": "1",
+              "select": false
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "runoff_observation",
+          "fr": "Consigner une observation de second tour",
+          "fields": [
+            {
+              "id": "election_id",
+              "kind": "election",
+              "fr": "Scrutin",
+              "raw": "00000000-0000-4000-8000-000000000005",
+              "select": true
+            },
+            {
+              "id": "round",
+              "kind": "integer",
+              "fr": "Tour",
+              "raw": "1",
+              "select": false
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "appeals",
+      "fr": "Recours électoraux",
+      "en": "Election appeals",
+      "actions": [
+        {
+          "id": "election_appeal",
+          "fr": "Former un recours électoral",
+          "fields": [
+            {
+              "id": "election_id",
+              "kind": "election",
+              "fr": "Scrutin",
+              "raw": "00000000-0000-4000-8000-000000000005",
+              "select": true
+            },
+            {
+              "id": "round",
+              "kind": "integer",
+              "fr": "Tour",
+              "raw": "1",
+              "select": false
+            },
+            {
+              "id": "statement",
+              "kind": "area",
+              "fr": "Observations",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "ids_optional",
+              "fr": "Identifiants de preuves (séparés par virgules)",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_read",
+          "fr": "Consulter les réponses et décisions",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "case_assign",
+          "fr": "Affecter le dossier et notifier les parties",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "respondents",
+              "kind": "ids_optional",
+              "fr": "Identifiants des autres parties",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            },
+            {
+              "id": "no_conflict",
+              "kind": "boolean",
+              "fr": "Absence de conflit",
+              "raw": "true",
+              "select": true
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_response",
+          "fr": "Déposer ma réponse contradictoire",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "statement",
+              "kind": "area",
+              "fr": "Observations",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "ids_optional",
+              "fr": "Identifiants de preuves (séparés par virgules)",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_mediation",
+          "fr": "Consigner la médiation",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "statement",
+              "kind": "area",
+              "fr": "Observations",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_decision",
+          "fr": "Décider du recours",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "decision",
+              "kind": "area",
+              "fr": "Décision motivée",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "outcome",
+              "kind": "select",
+              "fr": "Issue",
+              "raw": "upheld",
+              "select": true
+            },
+            {
+              "id": "rule_version",
+              "kind": "integer",
+              "fr": "Version du règlement",
+              "raw": "2",
+              "select": false
+            },
+            {
+              "id": "appeal_until",
+              "kind": "datetime-local",
+              "fr": "Date limite de recours",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "no_conflict",
+              "kind": "boolean",
+              "fr": "Absence de conflit d'intérêts",
+              "raw": "true",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "case_appeal",
+          "fr": "Former un recours",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "ids_optional",
+              "fr": "Identifiants de preuves (séparés par virgules)",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_appeal_decision",
+          "fr": "Statuer en appel",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "decision",
+              "kind": "area",
+              "fr": "Décision motivée",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "outcome",
+              "kind": "select",
+              "fr": "Issue",
+              "raw": "upheld",
+              "select": true
+            },
+            {
+              "id": "rule_version",
+              "kind": "integer",
+              "fr": "Version du règlement",
+              "raw": "2",
+              "select": false
+            },
+            {
+              "id": "appeal_until",
+              "kind": "datetime-local",
+              "fr": "Date limite de recours",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "no_conflict",
+              "kind": "boolean",
+              "fr": "Absence de conflit d'intérêts",
+              "raw": "true",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "case_finalize",
+          "fr": "Clôturer après délai de recours",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mandates",
+      "fr": "Mandats et délégations",
+      "en": "Mandates and delegation",
+      "actions": [
+        {
+          "id": "mandate_propose",
+          "fr": "Proposer un changement de mandat",
+          "fields": [
+            {
+              "id": "election_id",
+              "kind": "election",
+              "fr": "Scrutin",
+              "raw": "00000000-0000-4000-8000-000000000005",
+              "select": true
+            },
+            {
+              "id": "target_member",
+              "kind": "member",
+              "fr": "Titulaire concerné",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": true
+            },
+            {
+              "id": "old_mandate",
+              "kind": "mandate_optional",
+              "fr": "Ancien mandat si nécessaire",
+              "raw": "00000000-0000-4000-8000-000000000008",
+              "select": true
+            },
+            {
+              "id": "role",
+              "kind": "text",
+              "fr": "Poste (code du règlement)",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "kind",
+              "kind": "select",
+              "fr": "Type",
+              "raw": "appoint",
+              "select": true
+            },
+            {
+              "id": "effective_at",
+              "kind": "datetime-local",
+              "fr": "Date d'effet",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "expires_at",
+              "kind": "datetime_optional",
+              "fr": "Expiration facultative",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "mandate_acceptance",
+          "fr": "Répondre au mandat",
+          "fields": [
+            {
+              "id": "id",
+              "kind": "mandate_change",
+              "fr": "Proposition",
+              "raw": "00000000-0000-4000-8000-000000000009",
+              "select": true
+            },
+            {
+              "id": "answer",
+              "kind": "select",
+              "fr": "Réponse",
+              "raw": "accept",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "mandate_approve",
+          "fr": "Valider le mandat",
+          "fields": [
+            {
+              "id": "id",
+              "kind": "mandate_change",
+              "fr": "Proposition",
+              "raw": "00000000-0000-4000-8000-000000000009",
+              "select": true
+            },
+            {
+              "id": "conflicts_checked",
+              "kind": "boolean",
+              "fr": "Incompatibilités contrôlées",
+              "raw": "true",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "mandate_apply",
+          "fr": "Appliquer à date d'effet",
+          "fields": [
+            {
+              "id": "id",
+              "kind": "mandate_change",
+              "fr": "Proposition",
+              "raw": "00000000-0000-4000-8000-000000000009",
+              "select": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handover",
+      "fr": "Passation du bureau",
+      "en": "Office handover",
+      "actions": [
+        {
+          "id": "handover",
+          "fr": "Préparer une passation",
+          "fields": [
+            {
+              "id": "event_id",
+              "kind": "text",
+              "fr": "Événement",
+              "raw": "00000000-0000-4000-8000-000000000004",
+              "select": false
+            },
+            {
+              "id": "post",
+              "kind": "text",
+              "fr": "Poste ou résolution",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "previous_holder",
+              "kind": "text",
+              "fr": "Ancien titulaire",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            },
+            {
+              "id": "next_holder",
+              "kind": "text",
+              "fr": "Nouveau titulaire",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            },
+            {
+              "id": "effective_at",
+              "kind": "date",
+              "fr": "Date d'effet",
+              "raw": "2027-01-15",
+              "select": false
+            },
+            {
+              "id": "rights",
+              "kind": "area",
+              "fr": "Droits avant/après et incompatibilités",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "inventory",
+              "kind": "area",
+              "fr": "Inventaire, soldes documentaires, anomalies et engagements (si financier)",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "area",
+              "fr": "Références de preuves privées",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "handover_propose",
+          "fr": "Préparer la bascule des postes",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000017",
+              "select": true
+            },
+            {
+              "id": "effective_at",
+              "kind": "datetime-local",
+              "fr": "Date d'effet",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "rule_version",
+              "kind": "integer",
+              "fr": "Version du règlement",
+              "raw": "2",
+              "select": false
+            },
+            {
+              "id": "items",
+              "kind": "handover_items",
+              "fr": "Postes à basculer : ancien mandat, nouveau membre, scrutin (une ligne par poste)",
+              "raw": "00000000-0000-4000-8000-000000000008,00000000-0000-4000-8000-000000000003,00000000-0000-4000-8000-000000000005",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "handover_consent",
+          "fr": "Accepter la passation",
+          "fields": [
+            {
+              "id": "plan_id",
+              "kind": "plan",
+              "fr": "Plan de passation",
+              "raw": "00000000-0000-4000-8000-000000000010",
+              "select": true
+            },
+            {
+              "id": "old_mandate",
+              "kind": "mandate",
+              "fr": "Mandat concerné",
+              "raw": "00000000-0000-4000-8000-000000000008",
+              "select": true
+            },
+            {
+              "id": "accept",
+              "kind": "boolean",
+              "fr": "J'accepte",
+              "raw": "true",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "handover_approve",
+          "fr": "Valider inventaire et passation",
+          "fields": [
+            {
+              "id": "plan_id",
+              "kind": "plan",
+              "fr": "Plan de passation",
+              "raw": "00000000-0000-4000-8000-000000000010",
+              "select": true
+            },
+            {
+              "id": "conflicts_checked",
+              "kind": "boolean",
+              "fr": "Incompatibilités contrôlées",
+              "raw": "true",
+              "select": true
+            },
+            {
+              "id": "cash_inventory",
+              "kind": "cash_items",
+              "fr": "Inventaire : caisse, montant constaté, observation (une ligne par caisse)",
+              "raw": "",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "handover_apply",
+          "fr": "Exécuter la bascule validée",
+          "fields": [
+            {
+              "id": "plan_id",
+              "kind": "plan",
+              "fr": "Plan de passation",
+              "raw": "00000000-0000-4000-8000-000000000010",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "handover_minutes",
+          "fr": "Publier le PV de passation",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000017",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "decision",
+              "kind": "area",
+              "fr": "Décision motivée",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minutes",
+      "fr": "Procès-verbaux et registre",
+      "en": "Minutes and decision register",
+      "actions": [
+        {
+          "id": "minutes",
+          "fr": "Préparer le procès-verbal",
+          "fields": [
+            {
+              "id": "event_id",
+              "kind": "text",
+              "fr": "Événement",
+              "raw": "00000000-0000-4000-8000-000000000004",
+              "select": false
+            },
+            {
+              "id": "rule_version",
+              "kind": "text",
+              "fr": "Version du règlement adopté",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "attendance",
+              "kind": "area",
+              "fr": "Présences et quorum",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "discussion",
+              "kind": "area",
+              "fr": "Compte rendu",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "resolutions",
+              "kind": "area",
+              "fr": "Résolutions, votes et résultats",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "area",
+              "fr": "Références de preuves privées",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "fr": "Préparer une modification du règlement",
+          "fields": [
+            {
+              "id": "event_id",
+              "kind": "text",
+              "fr": "Événement",
+              "raw": "00000000-0000-4000-8000-000000000004",
+              "select": false
+            },
+            {
+              "id": "rule_version",
+              "kind": "text",
+              "fr": "Version du règlement adopté",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "amendment",
+              "kind": "area",
+              "fr": "Texte adopté proposé",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "area",
+              "fr": "Références de preuves privées",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "minutes_publish",
+          "fr": "Valider et publier le PV",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000018",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "decision",
+              "kind": "area",
+              "fr": "Décision motivée",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "document_read",
+          "fr": "Consulter et télécharger le PV",
+          "fields": [
+            {
+              "id": "id",
+              "kind": "document",
+              "fr": "Document",
+              "raw": "00000000-0000-4000-8000-000000000011",
+              "select": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discipline",
+      "fr": "Discipline et pénalités",
+      "en": "Discipline and penalties",
+      "actions": [
+        {
+          "id": "discipline_case",
+          "fr": "Préparer un dossier disciplinaire",
+          "fields": [
+            {
+              "id": "member_id",
+              "kind": "text",
+              "fr": "Membre concerné",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            },
+            {
+              "id": "rule_version",
+              "kind": "text",
+              "fr": "Version du règlement adopté",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "facts",
+              "kind": "area",
+              "fr": "Faits documentés",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "area",
+              "fr": "Références de preuves privées",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_read",
+          "fr": "Consulter les réponses et décisions",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "case_assign",
+          "fr": "Affecter le dossier et notifier les parties",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "respondents",
+              "kind": "ids_optional",
+              "fr": "Identifiants des autres parties",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            },
+            {
+              "id": "no_conflict",
+              "kind": "boolean",
+              "fr": "Absence de conflit",
+              "raw": "true",
+              "select": true
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_response",
+          "fr": "Déposer ma réponse contradictoire",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "statement",
+              "kind": "area",
+              "fr": "Observations",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "ids_optional",
+              "fr": "Identifiants de preuves (séparés par virgules)",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_mediation",
+          "fr": "Consigner la médiation",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "statement",
+              "kind": "area",
+              "fr": "Observations",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_decision",
+          "fr": "Statuer sur le dossier disciplinaire",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "decision",
+              "kind": "area",
+              "fr": "Décision motivée",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "outcome",
+              "kind": "select",
+              "fr": "Issue",
+              "raw": "upheld",
+              "select": true
+            },
+            {
+              "id": "rule_version",
+              "kind": "integer",
+              "fr": "Version du règlement",
+              "raw": "2",
+              "select": false
+            },
+            {
+              "id": "appeal_until",
+              "kind": "datetime-local",
+              "fr": "Date limite de recours",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "no_conflict",
+              "kind": "boolean",
+              "fr": "Absence de conflit d'intérêts",
+              "raw": "true",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "case_appeal",
+          "fr": "Former un recours",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "ids_optional",
+              "fr": "Identifiants de preuves (séparés par virgules)",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_appeal_decision",
+          "fr": "Statuer en appel",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "decision",
+              "kind": "area",
+              "fr": "Décision motivée",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "outcome",
+              "kind": "select",
+              "fr": "Issue",
+              "raw": "upheld",
+              "select": true
+            },
+            {
+              "id": "rule_version",
+              "kind": "integer",
+              "fr": "Version du règlement",
+              "raw": "2",
+              "select": false
+            },
+            {
+              "id": "appeal_until",
+              "kind": "datetime-local",
+              "fr": "Date limite de recours",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "no_conflict",
+              "kind": "boolean",
+              "fr": "Absence de conflit d'intérêts",
+              "raw": "true",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "case_finalize",
+          "fr": "Clôturer après délai de recours",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "fr": "COTIZ Trust",
+      "en": "COTIZ Trust",
+      "actions": [
+        {
+          "id": "trust_read",
+          "fr": "Consulter mes deux indices",
+          "fields": []
+        },
+        {
+          "id": "trust_correction",
+          "fr": "Préparer une rectification",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "text",
+              "fr": "Référence du dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": false
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "area",
+              "fr": "Références de preuves privées",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "trust_appeal",
+          "fr": "Préparer un recours",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "text",
+              "fr": "Référence du dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": false
+            },
+            {
+              "id": "statement",
+              "kind": "area",
+              "fr": "Observations",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "area",
+              "fr": "Références de preuves privées",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_read",
+          "fr": "Consulter les réponses et décisions",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "case_assign",
+          "fr": "Affecter le dossier et notifier les parties",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "respondents",
+              "kind": "ids_optional",
+              "fr": "Identifiants des autres parties",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            },
+            {
+              "id": "no_conflict",
+              "kind": "boolean",
+              "fr": "Absence de conflit",
+              "raw": "true",
+              "select": true
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_response",
+          "fr": "Déposer ma réponse contradictoire",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "statement",
+              "kind": "area",
+              "fr": "Observations",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "ids_optional",
+              "fr": "Identifiants de preuves (séparés par virgules)",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_mediation",
+          "fr": "Consigner la médiation",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "statement",
+              "kind": "area",
+              "fr": "Observations",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_decision",
+          "fr": "Statuer sur la rectification",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "decision",
+              "kind": "area",
+              "fr": "Décision motivée",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "outcome",
+              "kind": "select",
+              "fr": "Issue",
+              "raw": "upheld",
+              "select": true
+            },
+            {
+              "id": "rule_version",
+              "kind": "integer",
+              "fr": "Version du règlement",
+              "raw": "2",
+              "select": false
+            },
+            {
+              "id": "appeal_until",
+              "kind": "datetime-local",
+              "fr": "Date limite de recours",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "no_conflict",
+              "kind": "boolean",
+              "fr": "Absence de conflit d'intérêts",
+              "raw": "true",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "case_finalize",
+          "fr": "Clôturer après délai de recours",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "trust_correct",
+          "fr": "Appliquer la rectification approuvée",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "fact_id",
+              "kind": "text",
+              "fr": "Fait à rectifier",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "commitment_facts",
+          "fr": "Attester les engagements confirmés",
+          "fields": [
+            {
+              "id": "cycle_id",
+              "kind": "cycle",
+              "fr": "Cycle clôturé",
+              "raw": "00000000-0000-4000-8000-000000000007",
+              "select": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trust_share",
+      "fr": "Passeport de discipline et partage",
+      "en": "Discipline passport and sharing",
+      "actions": [
+        {
+          "id": "share",
+          "fr": "Autoriser le partage",
+          "fields": [
+            {
+              "id": "attributes",
+              "kind": "csv",
+              "fr": "Attributs : history, cycles, turns, score, formula_version, components",
+              "raw": "history,cycles",
+              "select": false
+            },
+            {
+              "id": "recipient",
+              "kind": "member",
+              "fr": "Destinataire habilité",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": true
+            },
+            {
+              "id": "expires_at",
+              "kind": "datetime-local",
+              "fr": "Expiration",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "consent",
+              "kind": "boolean",
+              "fr": "Je consens explicitement",
+              "raw": "true",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "revoke",
+          "fr": "Révoquer le partage",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "share",
+              "fr": "Partage émis",
+              "raw": "00000000-0000-4000-8000-000000000012",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "trust_resolve",
+          "fr": "Consulter un partage reçu",
+          "fields": [
+            {
+              "id": "id",
+              "kind": "share_received",
+              "fr": "Partage reçu",
+              "raw": "00000000-0000-4000-8000-000000000013",
+              "select": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "certificates",
+      "fr": "Certificats de cycle et participation",
+      "en": "Cycle and participation certificates",
+      "actions": [
+        {
+          "id": "certificate",
+          "fr": "Générer un certificat de faits vérifiés",
+          "fields": [
+            {
+              "id": "cycle_id",
+              "kind": "cycle",
+              "fr": "Cycle clôturé",
+              "raw": "00000000-0000-4000-8000-000000000007",
+              "select": true
+            },
+            {
+              "id": "member_id",
+              "kind": "member",
+              "fr": "Membre",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "certificate_read",
+          "fr": "Consulter et télécharger",
+          "fields": [
+            {
+              "id": "id",
+              "kind": "certificate",
+              "fr": "Certificat",
+              "raw": "00000000-0000-4000-8000-000000000014",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "verification",
+          "fr": "Vérifier une empreinte",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "certificate",
+              "fr": "Certificat",
+              "raw": "00000000-0000-4000-8000-000000000014",
+              "select": true
+            },
+            {
+              "id": "fingerprint",
+              "kind": "text",
+              "fr": "Empreinte",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mediation",
+      "fr": "Litiges et médiation",
+      "en": "Disputes and mediation",
+      "actions": [
+        {
+          "id": "case_report",
+          "fr": "Préparer un signalement",
+          "fields": [
+            {
+              "id": "category",
+              "kind": "select",
+              "fr": "Catégorie",
+              "raw": "contribution",
+              "select": true
+            },
+            {
+              "id": "statement",
+              "kind": "area",
+              "fr": "Observations",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "area",
+              "fr": "Références de preuves privées",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_read",
+          "fr": "Consulter les réponses et décisions",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "case_assign",
+          "fr": "Affecter le dossier et notifier les parties",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "respondents",
+              "kind": "ids_optional",
+              "fr": "Identifiants des autres parties",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            },
+            {
+              "id": "no_conflict",
+              "kind": "boolean",
+              "fr": "Absence de conflit",
+              "raw": "true",
+              "select": true
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_response",
+          "fr": "Déposer ma réponse contradictoire",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "statement",
+              "kind": "area",
+              "fr": "Observations",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "ids_optional",
+              "fr": "Identifiants de preuves (séparés par virgules)",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_mediation",
+          "fr": "Consigner la médiation",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "statement",
+              "kind": "area",
+              "fr": "Observations",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_decision",
+          "fr": "Rendre une décision motivée",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "decision",
+              "kind": "area",
+              "fr": "Décision motivée",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "outcome",
+              "kind": "select",
+              "fr": "Issue",
+              "raw": "upheld",
+              "select": true
+            },
+            {
+              "id": "rule_version",
+              "kind": "integer",
+              "fr": "Version du règlement",
+              "raw": "2",
+              "select": false
+            },
+            {
+              "id": "appeal_until",
+              "kind": "datetime-local",
+              "fr": "Date limite de recours",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "no_conflict",
+              "kind": "boolean",
+              "fr": "Absence de conflit d'intérêts",
+              "raw": "true",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "case_appeal",
+          "fr": "Former un recours",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "evidence",
+              "kind": "ids_optional",
+              "fr": "Identifiants de preuves (séparés par virgules)",
+              "raw": "00000000-0000-4000-8000-000000000003",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "case_appeal_decision",
+          "fr": "Statuer en appel",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            },
+            {
+              "id": "decision",
+              "kind": "area",
+              "fr": "Décision motivée",
+              "raw": "Valeur de recette",
+              "select": false
+            },
+            {
+              "id": "outcome",
+              "kind": "select",
+              "fr": "Issue",
+              "raw": "upheld",
+              "select": true
+            },
+            {
+              "id": "rule_version",
+              "kind": "integer",
+              "fr": "Version du règlement",
+              "raw": "2",
+              "select": false
+            },
+            {
+              "id": "appeal_until",
+              "kind": "datetime-local",
+              "fr": "Date limite de recours",
+              "raw": "2027-01-15T10:30",
+              "select": false
+            },
+            {
+              "id": "no_conflict",
+              "kind": "boolean",
+              "fr": "Absence de conflit d'intérêts",
+              "raw": "true",
+              "select": true
+            }
+          ]
+        },
+        {
+          "id": "case_finalize",
+          "fr": "Clôturer après délai de recours",
+          "fields": [
+            {
+              "id": "record_id",
+              "kind": "record",
+              "fr": "Dossier",
+              "raw": "00000000-0000-4000-8000-000000000016",
+              "select": true
+            },
+            {
+              "id": "version",
+              "kind": "integer",
+              "fr": "Version du dossier",
+              "raw": "3",
+              "select": false
+            }
+          ]
+        },
+        {
+          "id": "evidence_withdraw",
+          "fr": "Retirer une preuve avec motif",
+          "fields": [
+            {
+              "id": "id",
+              "kind": "evidence",
+              "fr": "Preuve privée",
+              "raw": "00000000-0000-4000-8000-000000000015",
+              "select": true
+            },
+            {
+              "id": "reason",
+              "kind": "area",
+              "fr": "Motif",
+              "raw": "Valeur de recette",
+              "select": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
