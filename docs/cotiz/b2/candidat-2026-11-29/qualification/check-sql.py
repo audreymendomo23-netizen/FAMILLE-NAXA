@@ -10,4 +10,13 @@ for tag in ('$acl$','$body$','$proof$','$doc$','$holiday$','$net$'):
  assert s.count(tag)==2,(tag,s.count(tag))
 assert s.count("^[0-9a-f]{64}$")==5
 assert len(s)<220000
+# Detect unbalanced SQL parentheses outside quoted strings and line comments.
+depth=0
+for n,line in enumerate(s.splitlines(),1):
+ clean=re.sub(r"'(?:''|[^'])*'", "''", line).split('--',1)[0]
+ for char in clean:
+  if char=='(': depth+=1
+  elif char==')': depth-=1
+  assert depth>=0,(n,'unexpected closing parenthesis')
+assert depth==0,('unclosed parentheses',depth)
 print("COTIZ_B2_SQL_SOURCE_INTEGRITY_PASS",len(tables),len(functions))

@@ -1,6 +1,6 @@
 // COTIZ documentary statement preview. No mutation or payment confirmation.
 const statementColumns=['id','reference','observed_xaf','statement_date','proof_note'] as const;
-const statementFail=():never=>{throw Error('invalid_statement')};
+function statementFail():never{throw Error('invalid_statement')}
 function statementCsv(text:string):string[][]{
  text=text.replace(/^\uFEFF/,''); const first=text.split(/\r?\n/,1)[0];const delimiters=[',',';','\t'].filter(d=>first.includes(d));if(delimiters.length!==1)statementFail();
  const sep=delimiters[0],rows:string[][]=[];let row:string[]=[],field='',quoted=false,ended=false;
@@ -58,15 +58,16 @@ async function statementXlsx(bytes:Uint8Array):Promise<string[][]>{
   if(row.some(x=>x.trim())){if(rows.length&&/^\d{1,6}$/.test(row[3])){const n=Number(row[3]);if(n<61)statementFail();row[3]=new Date(Date.UTC(is1904?1904:1899,is1904?0:11,is1904?1:30)+n*86400000).toISOString().slice(0,10)}else if(rows.length&&/^\d{4}-\d{2}-\d{2}T00:00:00(?:\.000)?Z?$/.test(row[3]))row[3]=row[3].slice(0,10);rows.push(row);if(rows.length>101)statementFail()}
  }return rows
 }
-async function cotizStatementPreview(name:string,encoded:string){
+type CotizStatementRow={id:string;reference:string;observed_xaf:number;statement_date:string;proof_note:string};
+async function cotizStatementPreview(name:string,encoded:string):Promise<CotizStatementRow[]>{
  if(encoded.length>350000||!/^[A-Za-z0-9+/]*={0,2}$/.test(encoded))statementFail();const bytes=Uint8Array.from(atob(encoded),x=>x.charCodeAt(0));if(bytes.length>262144)statementFail();
  let raw:unknown;
  if(/\.xlsx$/i.test(name))raw=await statementXlsx(bytes);else if(/\.csv$/i.test(name))raw=statementCsv(new TextDecoder('utf-8',{fatal:true}).decode(bytes));else if(/\.json$/i.test(name))raw=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));else statementFail();
  if(!Array.isArray(raw)||!raw.length)statementFail();
  if(Array.isArray(raw[0])){const [head,...rows]=raw;if(head.length!==5||statementColumns.some((k,i)=>String(head[i]).trim()!==k)||rows.some(r=>!Array.isArray(r)||r.length!==5))statementFail();raw=rows.map(r=>Object.fromEntries(statementColumns.map((k,i)=>[k,r[i]])))}
  if(!Array.isArray(raw)||raw.length<1||raw.length>100)statementFail();
- const ids=new Set<string>();return raw.map(x=>{
- if(!x||typeof x!=='object'||Array.isArray(x))statementFail();const id=String(x.id||'').trim().toLowerCase(),reference=String(x.reference||'').trim().toUpperCase(),n=String(x.observed_xaf??'').trim(),statement_date=String(x.statement_date||'').trim(),proof_note=String(x.proof_note||'').trim();
+ const ids=new Set<string>();return raw.map((value:unknown)=>{
+ if(!value||typeof value!=='object'||Array.isArray(value))statementFail();const x=value as Record<string,unknown>;const id=String(x.id||'').trim().toLowerCase(),reference=String(x.reference||'').trim().toUpperCase(),n=String(x.observed_xaf??'').trim(),statement_date=String(x.statement_date||'').trim(),proof_note=String(x.proof_note||'').trim();
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)||ids.has(id)||!/^[A-Z0-9 .-]{4,80}$/.test(reference)||!/^\d{1,10}$/.test(n)||Number(n)>1000000000||!/^\d{4}-\d{2}-\d{2}$/.test(statement_date)||!Number.isFinite(Date.parse(statement_date))||new Date(statement_date).toISOString().slice(0,10)!==statement_date||proof_note.length<3||proof_note.length>250)statementFail();ids.add(id);return {id,reference,observed_xaf:Number(n),statement_date,proof_note}
  })
 }
