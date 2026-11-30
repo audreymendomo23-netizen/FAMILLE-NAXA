@@ -32,7 +32,7 @@ begin
    insert into public.ly_property_unit_profile(id,org_id,unit_id,address,property_type,room_count,equipment,actor) values(profile_id,o,unit_id,'Test address','studio',1,'fixture',a);
    insert into public.ly_property_principal(id,org_id,name,actor) values(principal_id,o,'Fixture principal',a);
    r:=public.ly_n6_owner_tools(a,o,d,'n6_backup_snapshot','{}');
-   if r->>'coverage' is distinct from 'business_ledger_v3' or (select count(*) from jsonb_object_keys(r->'records'))<>53 or jsonb_array_length(r->'records'->'unit_profiles')<>1 then raise exception 'extended backup coverage';end if;
+   if r->>'coverage' is distinct from 'business_ledger_v4' or (select count(*) from jsonb_object_keys(r->'records'))<>58 or jsonb_array_length(r->'records'->'unit_profiles')<>1 then raise exception 'extended backup coverage';end if;
    if r->>'organization' is distinct from o::text or jsonb_array_length(r->'records'->'units')<>1 or r->'records' ?| array['auth','sessions','camera','tokens'] then raise exception 'backup projection';end if;
    backup:=r;p:=jsonb_build_object('organization',o,'digest',r->>'digest');
    if public.ly_n6_owner_tools(a,o,d,'n6_backup_compare',p)->>'same' is distinct from 'true' or public.ly_n6_owner_tools(b,other_org,bd,'n6_backup_compare',p) is not null then raise exception 'backup identity';end if;
@@ -57,6 +57,16 @@ begin
    insert into public.ly_property_unit_photo(id,org_id,unit_id,uploaded_by,mime,byte_count,sha256) values(gen_random_uuid(),o,unit_id,a,'image/jpeg',4,repeat('a',64));
    r:=public.ly_n6_backup_n4_documents(a,o,d);
    if jsonb_array_length(r->'items')<>1 or r->'items'->0->>'storage_scope' is distinct from 'unit-photo-'||unit_id::text or public.ly_n6_backup_n4_documents(a,o,bd) is not null or jsonb_array_length(public.ly_n6_backup_n4_documents(b,other_org,bd)->'items')<>0 then raise exception 'N4 document scope %',r;end if;
+   backup:=public.ly_n6_owner_tools(a,o,d,'n6_backup_snapshot','{}');
+   if jsonb_array_length(backup->'records'->'unit_photos')<>1 then raise exception 'N4 metadata archive';end if;
+   delete from public.ly_property_unit_photo where org_id=o;
+   if public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_preview',backup)->>'missing' is distinct from '1' then raise exception 'N4 metadata preview';end if;
+   set local role service_role;
+   r:=public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true}');
+   reset role;
+   if r->>'restored' is distinct from '1' or jsonb_array_length(public.ly_n6_backup_n4_documents(a,o,d)->'items')<>1 then raise exception 'N4 metadata recovery %',r;end if;
+   if public.ly_n6_backup_business_restore(a,o,d,'n6_backup_business_restore',backup||'{"confirmed":true}')->>'restored' is distinct from '0' then raise exception 'N4 metadata replay';end if;
+   raise notice 'LOYABLE_CAP35_N4_METADATA_RESTORE_PASS';
    raise notice 'LOYABLE_CAP35_N4_DOCUMENT_SCOPE_PASS';
    raise notice 'LOYABLE_CAP35_BUSINESS_RESTORE_PASS';
    insert into public.ly_n5_listing(id,org_id,unit_id,actor,title,description,city,neighborhood,property_type,rent,partner,state) values(listing_id,o,unit_id,a,'Test listing','Fixture description','Douala','Akwa','studio',65000,true,'draft');

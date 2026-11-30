@@ -38,3 +38,5 @@ test("N4 private storage backup restores missing content without overwrite and r
  stored={mime:meta.mime,content:"AAAA"};await assert.rejects(n4BackupStorage({...opts,mode:"restore",items}));assert.equal(writes,1);
  const bundle={organization:org,items};assert.deepEqual(await openArchive(await sealArchive({...sample,n4_media:bundle},"fixture document phrase"),"fixture document phrase"),{...sample,n4_media:bundle});
 });
+
+test("CAP36 grounded topic parity vocabulary and invalid comparison",()=>{for(const [q,k] of [["Yoɓde ɓooynde","overdue"],["Cuudi ɗi neɗɗo alaa","vacancy"],["Kuutorgol ceede","expenses"],["Konngoluuji","leases"],["Lewru arooru","forecast"],["Yerondiral","compare"],["Keɓal miijo","margin"],["Yoɓde cuudi","rent"],["ما الإيجار","rent"],["rentabilité","margin"],["confirme le loyer","unknown"],["invent a payment","unknown"]])assert.equal(topic(q),k);const a={month:"2026-11",expected:10,allocated:8,overdue:2,expenses:3,indicative_margin:5};assert.throws(()=>comparison(a,{...a,month:"2026-10",allocated:null}),/number/);assert.throws(()=>comparison(a,{...a,month:"2026-10",allocated:""}),/number/)});

@@ -5,6 +5,21 @@ import kotlinx.coroutines.*
 import org.json.JSONObject
 import java.time.YearMonth
 import java.time.ZoneId
+internal fun ownerQuestionTopic(question:String):String {
+ if(question.length>240)return "unknown"
+ val q=java.text.Normalizer.normalize(question.lowercase(java.util.Locale.ROOT),java.text.Normalizer.Form.NFD).replace(Regex("[\\u0300-\\u036f\\u064b-\\u065f\\u0670]"),"").replace(Regex("[أإآ]"),"ا")
+ if(listOf("invente","confirme","effectue","supprime","execute","create payment","make payment","confirm payment","delete","ادفع","احذف","اكد").any{q.contains(it)})return "unknown"
+ return listOf(
+ "overdue" to listOf("impay","retard","overdue","arrear","متاخر","ɓooy"),
+ "vacancy" to listOf("vacan","occup","شاغ","مشغ","neɗɗo alaa","kuutoraaɗ"),
+ "expenses" to listOf("depens","charge","expense","نفق","kuutorgol ceede"),
+ "leases" to listOf("bail","lease","عقد","عقود","konngol"),
+ "forecast" to listOf("prev","forecast","prochain","next","توقع","القادم","lewru arooru"),
+ "compare" to listOf("compar","evol","تطور","مقارن","yerondir","seertugol"),
+ "margin" to listOf("marge","margin","rentabil","profit","هامش","ربح","keɓal miijo"),
+ "rent" to listOf("loyer","rent","ايجار","yoɓde cuudi")
+ ).firstOrNull{(_,keys)->keys.any{q.contains(it)}}?.first?:"unknown"
+}
 @Composable internal fun OwnerInsightPanel(api:LoyableAuth,s:NativeSession,locale:String){
  if(s.role!="owner")return
  fun t(fr:String,en:String,ar:String,ff:String=fr)=when(locale){"en"->en;"ar"->ar;"ff-CM"->ff;else->fr}
@@ -25,7 +40,7 @@ import java.time.ZoneId
   Text(t("Loyers contractuels au début du mois suivant, non garantis","Contractual rent at next month start, not guaranteed","إيجار تعاقدي غير مضمون","Yoɓde cuudi e fuɗɗoode lewru arooru, tabbitinaaka")+" : "+r.optString("next_month_contractual")+" FCFA")
   previous?.let{p->Text(t("Écart des loyers imputés","Allocated rent change","تغير الإيجار المخصص","Seertugol yoɓde cuudi winnditaaɗe")+" : "+(r.optLong("allocated")-p.optLong("allocated"))+" FCFA")}
   OutlinedTextField(question,{question=it.take(240);answer=""},label={Text(t("Votre question","Your question","سؤالك","Naamnal maa"))})
-  TextButton(enabled=question.isNotBlank(),onClick={val q=question.lowercase();answer=when{listOf("impay","retard","overdue","arrear","متأخر").any{q.contains(it)}->t("Impayés : ","Overdue: ","المتأخرات: ","Yoɓde ɓooynde: ")+r.optString("overdue")+" FCFA";listOf("vacan","occup","شاغ").any{q.contains(it)}->t("Vacants : ","Vacant: ","شاغر: ","Cuudi ɗi neɗɗo alaa: ")+r.optString("vacant");listOf("dépens","depens","charge","expense","نفق").any{q.contains(it)}->t("Dépenses : ","Expenses: ","النفقات: ","Kuutorgol ceede: ")+r.optString("expenses")+" FCFA";listOf("bail","lease","عقد").any{q.contains(it)}->t("Baux sous 30 jours : ","Leases within 30 days: ","عقود خلال 30 يوماً: ","Konngoluuji cuudi e balɗe 30: ")+r.optString("expiring_30d");listOf("prévi","previ","prochain","forecast","next","توقع").any{q.contains(it)}->t("Contractuel non garanti : ","Contractual, not guaranteed: ","تعاقدي غير مضمون: ","Yoɓde konngol tabbitinaaka: ")+r.optString("next_month_contractual")+" FCFA";listOf("compar","évol","مقارن").any{q.contains(it)}->t("Écart imputé : ","Allocated change: ","التغير: ","Seertugol winnditaangol: ")+(r.optLong("allocated")-(previous?.optLong("allocated")?:r.optLong("allocated")))+" FCFA";listOf("loyer","rent","إيجار").any{q.contains(it)}->t("Attendu / imputé : ","Expected / allocated: ","المستحق / المخصص: ","Faddugol / winnditaangol: ")+r.optString("expected")+" / "+r.optString("allocated")+" FCFA";else->t("Question non couverte.","Unsupported question.","سؤال غير مدعوم","Naamnal ngal alaa jaabawol.")}}){Text(t("Répondre","Answer","إجابة","Jaabo"))};if(answer.isNotBlank())Text(answer)
+  TextButton(enabled=question.isNotBlank(),onClick={val q=ownerQuestionTopic(question);answer=when{q=="overdue"->t("Impayés : ","Overdue: ","المتأخرات: ","Yoɓde ɓooynde: ")+r.optString("overdue")+" FCFA";q=="vacancy"->t("Vacants : ","Vacant: ","شاغر: ","Cuudi ɗi neɗɗo alaa: ")+r.optString("vacant");q=="expenses"->t("Dépenses : ","Expenses: ","النفقات: ","Kuutorgol ceede: ")+r.optString("expenses")+" FCFA";q=="leases"->t("Baux sous 30 jours : ","Leases within 30 days: ","عقود خلال 30 يوماً: ","Konngoluuji cuudi e balɗe 30: ")+r.optString("expiring_30d");q=="forecast"->t("Contractuel non garanti : ","Contractual, not guaranteed: ","تعاقدي غير مضمون: ","Yoɓde konngol tabbitinaaka: ")+r.optString("next_month_contractual")+" FCFA";q=="compare"->previous?.let{p->t("Écart imputé : ","Allocated change: ","التغير: ","Seertugol winnditaangol: ")+(r.getLong("allocated")-p.getLong("allocated"))+" FCFA"}?:t("Comparatif indisponible.","Comparison unavailable.","المقارنة غير متاحة","Yerondiral heɓaaka.");q=="margin"->t("Marge indicative, pas la trésorerie : ","Indicative margin, not cash flow: ","هامش تقديري وليس التدفق النقدي: ","Keɓal miijo: ")+r.optString("indicative_margin")+" FCFA";q=="rent"->t("Attendu / imputé : ","Expected / allocated: ","المستحق / المخصص: ","Faddugol / winnditaangol: ")+r.optString("expected")+" / "+r.optString("allocated")+" FCFA";else->t("Question non couverte.","Unsupported question.","سؤال غير مدعوم","Naamnal ngal alaa jaabawol.")}}){Text(t("Répondre","Answer","إجابة","Jaabo"))};if(answer.isNotBlank())Text(answer)
   Text(t("Conseils fondés sur le registre, aucune action automatique.","Ledger-based advice, no automatic action.","نصائح من السجل دون إجراء تلقائي","Waajuuji iwdi e deftere, gollal automatique alaa."))
  }
  if(msg.isNotEmpty())Text(msg)
