@@ -62,3 +62,5 @@ HTTP B1–B4 2805/2805 et B5 2148/2148 + 38 fixtures ; 42/42 contrat notificatio
 Première tranche candidate : suivi immuable, clarification, notes internes, visites et compte rendu après clôture ; recette SQL isolée. API locale raccordée ; UI Web/Android et autres CM encore ouverts. Baseline précédente 15/15 jobs, non-régression du nouveau SHA à vérifier.
 
 CAP-27 tranche suivante : champs de signalement, recherche de similarité, étapes et preuves de phase, raccordement suivi aux écrans existants Web/Android. Qualification du nouveau SHA à confirmer ; devis/avenants, qualité et interconnexion restent ouverts.
+
+CAP-27 candidat devis détaillés, versions, décisions, transmission signée et indicateurs du site ; qualification SQL et interfaces à confirmer. Raccordement réel prestataire non démontré, pas de feu vert de clôture.

@@ -95,7 +95,8 @@ create table public.ly_n5_mission(
  state text not null check(state in ('draft','pending_transmission','acknowledged','accepted','refused','withdrawn','completed')),mode text check(mode in ('direct','network')),acknowledged_at timestamptz,created_at timestamptz not null default now()
 );
 create table public.ly_n5_quote(
- id uuid primary key,mission_id uuid not null references public.ly_n5_mission(id),amount bigint not null check(amount between 1 and 1000000000),state text not null check(state in ('submitted','approved','revision_requested')),valid_until timestamptz not null,received_at timestamptz not null
+ id uuid primary key,mission_id uuid not null references public.ly_n5_mission(id),amount bigint not null check(amount between 1 and 1000000000),state text not null check(state in ('submitted','approved','revision_requested','declined','superseded')),valid_until timestamptz not null,received_at timestamptz not null,
+ version integer check(version>0),parent_id uuid references public.ly_n5_quote(id),detail jsonb,check((version is null and parent_id is null and detail is null) or (version is not null and detail is not null and ((version=1 and parent_id is null) or (version>1 and parent_id is not null)))),unique(mission_id,version)
 );
 create table public.ly_n5_conversation(
  id uuid primary key,mission_id uuid not null references public.ly_n5_mission(id),provider_id uuid not null references public.ly_n5_provider(id),active boolean not null default false,authorized_at timestamptz not null
@@ -268,7 +269,7 @@ begin
  elsif p_operation='n5_maintenance_rework' and r.state='work_completed' and role='owner' then nxt:='rework_requested';
  elsif p_operation='n5_maintenance_close' and r.state='work_completed' and role='owner' and not exists(select 1 from public.ly_n5_mission mi where mi.request_id=rid and mi.state not in ('draft','withdrawn','refused')) then nxt:='closed';
  elsif p_operation in ('n5_maintenance_quote_approve','n5_maintenance_quote_revise') and role='owner' and r.state not in ('closed','received','awaiting_landlord_reactivation') then
- select q.amount into amount from public.ly_n5_quote q join public.ly_n5_mission mi on mi.id=q.mission_id where q.id=(p->>'quote_id')::uuid and mi.request_id=rid and mi.org_id=p_org and mi.state='accepted' and q.state='submitted' and q.valid_until>now() for update of q;if not found then return null;end if;
+ select q.amount into amount from public.ly_n5_quote q join public.ly_n5_mission mi on mi.id=q.mission_id where q.id=(p->>'quote_id')::uuid and mi.request_id=rid and mi.org_id=p_org and mi.state='accepted' and q.state='submitted' and q.version is null and q.valid_until>now() for update of q;if not found then return null;end if;
  update public.ly_n5_quote set state=case when p_operation='n5_maintenance_quote_approve' then 'approved' else 'revision_requested' end where id=(p->>'quote_id')::uuid;nxt:=r.state;
  else return null;end if;
  update public.ly_n5_maintenance_request set state=nxt where id=rid;

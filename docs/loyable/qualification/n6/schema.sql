@@ -617,7 +617,7 @@ begin
 end $f$;
 -- Signed external integration queue. A local ticket/mission is never marked remotely accepted without an acknowledged transport.
 create table public.ly_n6_external_outbox(
- id uuid primary key default gen_random_uuid(),destination text not null check(destination in ('naxa_support','naxa_services')),kind text not null check(kind in ('ticket','ticket_reply','ticket_state','provider_message')),object_id uuid not null,event_id uuid not null,payload jsonb not null,
+ id uuid primary key default gen_random_uuid(),destination text not null check(destination in ('naxa_support','naxa_services')),kind text not null check(kind in ('ticket','ticket_reply','ticket_state','provider_message','quote_decision')),object_id uuid not null,event_id uuid not null,payload jsonb not null,
  state text not null default 'queued' check(state in ('queued','dispatching','acknowledged','failed','unknown')),remote_ref text,created_at timestamptz not null default clock_timestamp(),changed_at timestamptz not null default now(),unique(destination,kind,event_id)
 );
 create function public.ly_n6_external_event() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
@@ -638,7 +638,7 @@ create function public.ly_n6_external_claim(p_destination text) returns jsonb la
 declare x public.ly_n6_external_outbox;
 begin
  update public.ly_n6_external_outbox set state='unknown',changed_at=now() where destination=p_destination and state='dispatching' and changed_at<now()-interval '10 minutes';
- select * into x from public.ly_n6_external_outbox o where o.destination=p_destination and o.state='queued' and (o.kind<>'provider_message' or exists(select 1 from public.ly_n5_conversation c join public.ly_n5_mission m on m.id=c.mission_id and m.provider_id=c.provider_id where c.id=o.object_id and c.active and m.state='accepted' and public.ly_bill_active(m.org_id))) and not exists(select 1 from public.ly_n6_external_outbox q where q.destination=o.destination and q.object_id=o.object_id and (q.created_at,q.id)<(o.created_at,o.id) and q.state in ('queued','dispatching','unknown')) order by o.created_at,o.id limit 1 for update skip locked;
+ select * into x from public.ly_n6_external_outbox o where o.destination=p_destination and o.state='queued' and (o.kind<>'provider_message' or exists(select 1 from public.ly_n5_conversation c join public.ly_n5_mission m on m.id=c.mission_id and m.provider_id=c.provider_id where c.id=o.object_id and c.active and m.state='accepted' and public.ly_bill_active(m.org_id))) and (o.kind<>'quote_decision' or exists(select 1 from public.ly_n5_mission m where m.id=o.object_id and m.state='accepted' and public.ly_bill_active(m.org_id))) and not exists(select 1 from public.ly_n6_external_outbox q where q.destination=o.destination and q.object_id=o.object_id and (q.created_at,q.id)<(o.created_at,o.id) and q.state in ('queued','dispatching','unknown')) order by o.created_at,o.id limit 1 for update skip locked;
  if not found then return null;end if;update public.ly_n6_external_outbox set state='dispatching',changed_at=now() where id=x.id;return jsonb_build_object('id',x.id,'kind',x.kind,'payload',x.payload);
 end $f$;
 create function public.ly_n6_external_finish(p_id uuid,p_state text,p_ref text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
@@ -656,8 +656,21 @@ commit;
 begin;
 -- Explicit remote receipts, never a client assertion. Existing local data stays private.
 create table public.ly_n6_remote_event(id uuid primary key,source text not null check(source in ('naxa_support','naxa_services')),payload jsonb not null,received_at timestamptz not null default now());
+create function public.ly_n6_quote_total(p jsonb) returns bigint language plpgsql immutable security invoker set search_path=pg_catalog,public as $f$
+declare x jsonb; qty bigint; price bigint; total numeric:=0;
+begin
+ if jsonb_typeof(p->'lines') is distinct from 'array' or jsonb_array_length(p->'lines') not between 1 and 100 or coalesce(length(trim(p->>'diagnosis')),0) not between 3 and 2000 or coalesce(length(trim(p->>'scope')),0) not between 3 and 2000 or coalesce(length(trim(p->>'duration')),0) not between 1 and 160 or coalesce(length(p->>'warranty'),0)>500 then return null;end if;
+ for x in select value from jsonb_array_elements(p->'lines') loop
+  if jsonb_typeof(x) is distinct from 'object' or coalesce(x->>'category','') not in ('labor','parts','consumables','travel') or coalesce(length(trim(x->>'label')),0) not between 1 and 160 or jsonb_typeof(x->'quantity') is distinct from 'number' or jsonb_typeof(x->'unit_price') is distinct from 'number' or coalesce(x->>'quantity','') !~ '^[0-9]{1,6}$' or coalesce(x->>'unit_price','') !~ '^[0-9]{1,10}$' then return null;end if;
+  qty:=(x->>'quantity')::bigint;price:=(x->>'unit_price')::bigint;
+  if qty<1 or price<0 or price>1000000000 then return null;end if;
+  total:=total+qty::numeric*price;if total>1000000000 then return null;end if;
+ end loop;
+ if total<1 then return null;end if;return total::bigint;
+exception when data_exception then return null;
+end $f$;
 create function public.ly_n6_remote_receive(p_source text,p_event uuid,p jsonb) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
-declare t public.ly_n6_ticket;m public.ly_n5_mission;c public.ly_n5_conversation;k text;remote text;provider uuid;next_state text;
+declare t public.ly_n6_ticket;m public.ly_n5_mission;c public.ly_n5_conversation;k text;remote text;provider uuid;next_state text;v integer;parent uuid;last_quote public.ly_n5_quote;total bigint;
 begin
  if p_source not in ('naxa_support','naxa_services') or jsonb_typeof(p) is distinct from 'object' or p->>'app' is distinct from 'loyable' then return false;end if;
  perform pg_advisory_xact_lock(hashtextextended(p_event::text,0));
@@ -684,12 +697,21 @@ begin
  if k='mission_state' then
  next_state:=p->>'state';
  if not ((m.state='acknowledged' and next_state in ('accepted','refused')) or (m.state='accepted' and next_state='completed')) then return false;end if;
+ if next_state='completed' and not exists(select 1 from public.ly_n5_quote q join public.ly_n6_external_outbox o on o.object_id=m.id and o.kind='quote_decision' and o.state='acknowledged' and o.payload->>'quote_id'=q.id::text and o.payload->>'decision'='approved' where q.mission_id=m.id and q.version=(select max(version) from public.ly_n5_quote where mission_id=m.id) and q.state='approved') then return false;end if;
  update public.ly_n5_mission set state=next_state,provider_id=provider where id=m.id;
  if next_state='accepted' then insert into public.ly_n5_conversation(id,mission_id,provider_id,active,authorized_at) select gen_random_uuid(),m.id,provider,true,now() where not exists(select 1 from public.ly_n5_conversation where mission_id=m.id and provider_id=provider);end if;
  if next_state='completed' then update public.ly_n5_conversation set active=false where mission_id=m.id;end if;
  elsif k='provider_quote' then
- if m.state<>'accepted' or (p->>'amount')::bigint not between 1 and 1000000000 or (p->>'valid_until')::timestamptz<=now() then return false;end if;
- insert into public.ly_n5_quote(id,mission_id,amount,state,valid_until,received_at) values(p_event,m.id,(p->>'amount')::bigint,'submitted',(p->>'valid_until')::timestamptz,now());
+ -- New external quotes must be itemized. Legacy local fixtures remain readable, never upgraded by inference.
+ if m.state<>'accepted' or coalesce(p->>'version','') !~ '^[0-9]{1,6}$' or (p->>'valid_until')::timestamptz<=now() then return false;end if;
+ v:=(p->>'version')::integer;parent:=nullif(p->>'parent_id','')::uuid;total:=public.ly_n6_quote_total(p->'detail');
+ if total is null or total is distinct from (p->>'amount')::bigint then return false;end if;
+ select * into last_quote from public.ly_n5_quote where mission_id=m.id and version is not null order by version desc limit 1 for update;
+ if not found then if v<>1 or parent is not null then return false;end if;
+ else
+  if v<>last_quote.version+1 or parent is distinct from last_quote.id or last_quote.state not in ('approved','revision_requested','declined') then return false;end if;
+ end if;
+ insert into public.ly_n5_quote(id,mission_id,amount,state,valid_until,received_at,version,parent_id,detail) values(p_event,m.id,total,'submitted',(p->>'valid_until')::timestamptz,now(),v,parent,p->'detail');
  elsif k='provider_message' then
  if m.state<>'accepted' or length(trim(p->>'body')) not between 1 and 2000 then return false;end if;
  select * into c from public.ly_n5_conversation where mission_id=m.id and provider_id=provider and active and id=(p->>'conversation_id')::uuid;if not found then return false;end if;
@@ -704,7 +726,7 @@ exception when data_exception or check_violation or not_null_violation or unique
 end $f$;
 alter table public.ly_n6_remote_event enable row level security;alter table public.ly_n6_remote_event force row level security;revoke all on public.ly_n6_remote_event from public,anon,authenticated;grant select,insert on public.ly_n6_remote_event to service_role;
 alter table public.ly_n6_central_message enable row level security;alter table public.ly_n6_central_message force row level security;revoke all on public.ly_n6_central_message from public,anon,authenticated;grant select,insert on public.ly_n6_central_message to service_role;
-revoke all on function public.ly_n6_remote_receive(text,uuid,jsonb) from public,anon,authenticated;grant execute on function public.ly_n6_remote_receive(text,uuid,jsonb) to service_role;
+revoke all on function public.ly_n6_remote_receive(text,uuid,jsonb),public.ly_n6_quote_total(jsonb) from public,anon,authenticated;grant execute on function public.ly_n6_remote_receive(text,uuid,jsonb),public.ly_n6_quote_total(jsonb) to service_role;
 commit;
 
 -- CAP-27: immutable local maintenance follow-up, not a remote provider acknowledgement.
@@ -794,4 +816,47 @@ exception when data_exception or check_violation or not_null_violation or foreig
 end $f$;
 revoke all on function public.ly_n6_maintenance_followup(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
 grant execute on function public.ly_n6_maintenance_followup(uuid,uuid,uuid,text,jsonb) to service_role;
+commit;
+
+-- CAP-27 quote review and quality: local decision distinct from remote delivery.
+begin;
+create function public.ly_n6_maintenance_review(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb) returns jsonb
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare role text; req uuid; site uuid; q public.ly_n5_quote; m public.ly_n5_mission; st text; decision text; reason text; eid uuid; old public.ly_n5_app_event; rows jsonb; result jsonb; since date; until_date date;
+begin
+ if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) or jsonb_typeof(p) is distinct from 'object' then return null;end if;
+ select role_code into role from public.ly_auth_accounts where id=p_actor;
+ if role not in ('owner','manager') then return null;end if;
+ req:=(p->>'request_id')::uuid;
+ select u.site_id,r.state into site,st from public.ly_n5_maintenance_request r join public.ly_property_lease l on l.id=r.lease_id and l.org_id=r.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=r.org_id join public.ly_auth_sites x on x.id=u.site_id and x.org_id=u.org_id and x.active where r.id=req and r.org_id=p_org;
+ if not found or role='manager' and not public.ly_arch_manager_access(p_actor,p_org,site,'supervision',false) then return null;end if;
+ if p_op='n6_maintenance_quote_list' then
+  select coalesce(jsonb_agg(to_jsonb(x) order by x.received_at desc,x.id),'[]'::jsonb) into rows from (select q1.id,q1.mission_id,q1.version,q1.parent_id,q1.detail,q1.amount,q1.state,q1.valid_until,q1.received_at,(select o.state from public.ly_n6_external_outbox o where o.kind='quote_decision' and o.payload->>'quote_id'=q1.id::text order by o.created_at desc limit 1) as transmission from public.ly_n5_quote q1 join public.ly_n5_mission m1 on m1.id=q1.mission_id where m1.request_id=req and m1.org_id=p_org order by q1.received_at desc limit 100) x;
+  return jsonb_build_object('rows',rows);
+ elsif p_op='n6_maintenance_quality' then
+  since:=coalesce((p->>'from')::date,(now() at time zone 'Africa/Douala')::date-30);until_date:=coalesce((p->>'to')::date,(now() at time zone 'Africa/Douala')::date);
+  if since>until_date or until_date-since>366 then return null;end if;
+  with scoped as (select r.id,r.state,r.created_at from public.ly_n5_maintenance_request r join public.ly_property_lease l on l.id=r.lease_id and l.org_id=r.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=r.org_id where r.org_id=p_org and u.site_id=site and (r.created_at at time zone 'Africa/Douala')::date between since and until_date),
+  measures as (select x.*, (select min(e.created_at) from public.ly_n5_app_event e where e.org_id=p_org and e.operation='n5_maintenance_triage' and e.input->>'record_id'=x.id::text) as triaged,(select min(e.created_at) from public.ly_n5_app_event e where e.org_id=p_org and e.operation='n5_maintenance_close' and e.input->>'record_id'=x.id::text) as closed_at,exists(select 1 from public.ly_n5_app_event e where e.org_id=p_org and e.operation='n5_maintenance_rework' and e.input->>'record_id'=x.id::text) as reworked from scoped x)
+  select jsonb_build_object('from',since,'to',until_date,'site_id',site,'requests',count(*),'closed',count(*) filter(where state='closed'),'open',count(*) filter(where state<>'closed'),'reworked',count(*) filter(where reworked),'triage_samples',count(triaged),'closure_samples',count(closed_at),'avg_triage_hours',round(avg(extract(epoch from (triaged-created_at))/3600),2),'avg_closure_hours',round(avg(extract(epoch from (closed_at-created_at))/3600),2)) into result from measures;
+  return result;
+ end if;
+ if p_op<>'n6_maintenance_quote_decide' or role<>'owner' or p->'confirmed' is distinct from 'true'::jsonb then return null;end if;
+ decision:=p->>'decision';reason:=trim(p->>'reason');eid:=(p->>'event_id')::uuid;
+ if decision is null or decision not in ('approved','revision_requested','declined') or reason is null or length(reason) not between 3 and 500 or eid is null then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended('loyable-quote-decision:'||eid::text,0));
+ select * into old from public.ly_n5_app_event where id=eid;
+ if found then if old.actor=p_actor and old.org_id=p_org and old.operation=p_op and old.input=p then return old.result;end if;return null;end if;
+ select m1.* into m from public.ly_n5_mission m1 join public.ly_n5_quote q1 on q1.mission_id=m1.id where q1.id=(p->>'quote_id')::uuid and m1.request_id=req and m1.org_id=p_org and m1.state='accepted' for update of m1;
+ if not found or st in ('received','awaiting_landlord_reactivation','closed') then return null;end if;
+ select * into q from public.ly_n5_quote where id=(p->>'quote_id')::uuid and mission_id=m.id for update;
+ if not found or q.version is null or q.version is distinct from (select max(version) from public.ly_n5_quote where mission_id=m.id) or q.state<>'submitted' or q.valid_until<=now() then return null;end if;
+ update public.ly_n5_quote set state=decision where id=q.id;
+ insert into public.ly_n6_external_outbox(destination,kind,object_id,event_id,payload) values('naxa_services','quote_decision',m.id,eid,jsonb_build_object('app','loyable','mission_id',m.id,'provider_id',m.provider_id,'quote_id',q.id,'version',q.version,'decision',decision,'reason',reason));
+ result:=jsonb_build_object('id',q.id,'state',decision,'transmission','queued');
+ insert into public.ly_n5_app_event values(eid,p_org,p_actor,p_op,p,result,now());return result;
+exception when data_exception or check_violation or unique_violation or foreign_key_violation then return null;
+end $f$;
+revoke all on function public.ly_n6_maintenance_review(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.ly_n6_maintenance_review(uuid,uuid,uuid,text,jsonb) to service_role;
 commit;
