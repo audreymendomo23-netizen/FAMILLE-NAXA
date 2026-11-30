@@ -150,6 +150,8 @@ begin
    r:=public.ly_n5_market_search('{"max_rent":65000,"max_caution":50000}') ->'rows'->0;
    if (r->>'latitude')::numeric is distinct from 4.09::numeric or (r->>'longitude')::numeric is distinct from 9.75::numeric or r ?| array['gps_lat','gps_lon','gps_accuracy','org_id','unit_id','actor'] or r->>'public_whatsapp' is distinct from '+237600000002' then raise exception 'GPS public projection %',r;end if;
    if jsonb_array_length(public.ly_n5_market_search('{"max_caution":49999}')->'rows')<>0 then raise exception 'budget filter';end if;
+   if public.ly_n5_market_search('{"city":"Dóuala","neighborhood":"Àkwa","max_rent":65000}')->'rows'->0->>'id' is distinct from listing_id::text then raise exception 'accent-insensitive public locality filter';end if;
+   if jsonb_array_length(public.ly_n5_market_search('{"city":"Yaoundé","neighborhood":"Àkwa"}')->'rows')<>0 then raise exception 'foreign city leaked';end if;
    p:=jsonb_build_object('event_id',tid,'listing_id',listing_id,'listing_revision',r->>'revision','consent',true,'full_name','Test Person','age',28,'profession','Test profession','occupants',2,'rent',60000,'advance_months',3,'whatsapp','+237600000003','wait_hours',48);
    if public.ly_n6_market_submit(p||'{"consent":false}') is not null then raise exception 'proposal consent';end if;
    r:=public.ly_n6_market_submit(p);if r->>'received' is distinct from 'true' or r ?| array['whatsapp','age','full_name','org_id'] or public.ly_n6_market_submit(p) is distinct from r then raise exception 'proposal receipt/replay %',r;end if;
