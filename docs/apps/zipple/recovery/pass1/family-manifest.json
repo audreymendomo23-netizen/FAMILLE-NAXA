@@ -1,0 +1,1558 @@
+{
+  "phase": 1,
+  "base": "41f374ba3cd0d67d5e68bf917be653b7c6ac6e20",
+  "counts": {
+    "services": 36,
+    "bootik": 16,
+    "grillad": 39,
+    "loyable": 19,
+    "security": 21,
+    "widemeet": 11,
+    "cotiz": 5,
+    "socle": 7
+  },
+  "sources": [
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/android/bootik/src/main/java/cm/naxa/bootik/BootikBusinessReport.kt",
+      "blob": "6b1abe0406bf465cc46355c1e73a988cbb76562b",
+      "bytes": 1672,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/android/bootik/src/main/java/cm/naxa/bootik/BootikBusinessReport.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/android/bootik/src/main/java/cm/naxa/bootik/BootikPurchasePanel.kt",
+      "blob": "b03e12f9cc8ce504e7a5a1a4c8c379d6d76ae306",
+      "bytes": 8202,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/android/bootik/src/main/java/cm/naxa/bootik/BootikPurchasePanel.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/android/bootik/src/main/java/cm/naxa/bootik/BootikReportExport.kt",
+      "blob": "c0a479822fc351bbf3b8dcda9f7bf78cb5205ceb",
+      "bytes": 4692,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/android/bootik/src/main/java/cm/naxa/bootik/BootikReportExport.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/android/bootik/src/main/java/cm/naxa/bootik/ScopedOffline.kt",
+      "blob": "62ae11676afbf6a0e6d4f2bdf044d69315b95546",
+      "bytes": 2596,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/android/bootik/src/main/java/cm/naxa/bootik/ScopedOffline.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/android/bootik/src/main/java/cm/naxa/bootik/SmsPaymentParser.kt",
+      "blob": "3278e27ef2a3a2e057b350f48a94cd9d62287367",
+      "bytes": 3580,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/android/bootik/src/main/java/cm/naxa/bootik/SmsPaymentParser.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/android/bootik/src/test/java/cm/naxa/bootik/BootikReportExportTest.kt",
+      "blob": "2e8ad3d0e4b311123c28f403fe2bd6ece0ef3e3e",
+      "bytes": 1020,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/android/bootik/src/test/java/cm/naxa/bootik/BootikReportExportTest.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/server/bootik/payment-index.mjs",
+      "blob": "3a0df25db9140e1de775895e567d530f9efa5047",
+      "bytes": 2109,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/server/bootik/payment-index.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/server/bootik/payment-worker.mjs",
+      "blob": "c487665d9ea55a9f37af5d2304cb27fc23c3bc9f",
+      "bytes": 1853,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/server/bootik/payment-worker.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/server/bootik/stock-import.mjs",
+      "blob": "c4ae200e0b502f17d2c388445d7c5d04eeb34127",
+      "bytes": 5525,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/server/bootik/stock-import.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/web/bootik/src/business-report.mjs",
+      "blob": "119605661a0a502eded8954f337d27072af26481",
+      "bytes": 1503,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/web/bootik/src/business-report.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/web/bootik/src/CrmProfilesPanel.tsx",
+      "blob": "addaca1fdb347a0e8f0d4161d3134a128df957b7",
+      "bytes": 4752,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/web/bootik/src/CrmProfilesPanel.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/web/bootik/src/PaymentPanel.tsx",
+      "blob": "2de8a8ad2332f203fff8a68579e8fadbe0043d81",
+      "bytes": 4493,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/web/bootik/src/PaymentPanel.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/web/bootik/src/pdf-export.mjs",
+      "blob": "4399f8dd05aa75773aa45abd3795cf706575f19f",
+      "bytes": 1868,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/web/bootik/src/pdf-export.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/web/bootik/src/PurchasePanel.tsx",
+      "blob": "74452be4a4703caf9977d252159eda68ae2a3141",
+      "bytes": 7215,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/web/bootik/src/PurchasePanel.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "docs/bootik-n0/business-report.test.mjs",
+      "blob": "a5781af1ae9e64122e77f1908d295ca460a2a424",
+      "bytes": 1562,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/docs/bootik-n0/business-report.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "bootik",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "docs/bootik-n0/payment-grants.sql",
+      "blob": "2d2fc7b417a2d1377c63c7bf1f180b7e6a55f1d4",
+      "bytes": 2761,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/bootik/docs/bootik-n0/payment-grants.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "cotiz",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "path": "apps/android/cotiz/src/main/java/cm/naxa/cotiz/ScopedDraftVault.kt",
+      "blob": "73ea8a827d873e99edb03b6166fe44e233ee2c0b",
+      "bytes": 2211,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/cotiz/apps/android/cotiz/src/main/java/cm/naxa/cotiz/ScopedDraftVault.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "cotiz",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "path": "apps/web/cotiz/src/offline.ts",
+      "blob": "5d46ff699eb606f614dcabcb0b01d918abf9378a",
+      "bytes": 5353,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/cotiz/apps/web/cotiz/src/offline.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "cotiz",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "path": "apps/web/cotiz/src/pdf-export.mjs",
+      "blob": "955c199fba7fc758711e3156a3f95be81924cb3b",
+      "bytes": 1752,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/cotiz/apps/web/cotiz/src/pdf-export.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "cotiz",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "path": "apps/web/cotiz/src/session-vault.ts",
+      "blob": "6915c3f49ab4b322318433057499ee385d6a704d",
+      "bytes": 1638,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/cotiz/apps/web/cotiz/src/session-vault.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "cotiz",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "path": "docs/cotiz/b2/draw-candidate/restore.test.mjs",
+      "blob": "cda326808b9fcd90666524dda4d2f0c598ab4392",
+      "bytes": 6226,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/cotiz/docs/cotiz/b2/draw-candidate/restore.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladAttendancePolicy.kt",
+      "blob": "97fa51a779a7299589ff80d74f6908496ba81bc7",
+      "bytes": 2055,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladAttendancePolicy.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupCenter.kt",
+      "blob": "4d8124d73cfe2136c22141d8adabef163a2940b9",
+      "bytes": 10692,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupCenter.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladConnectSettings.kt",
+      "blob": "f9b26ccb39cab9a259f43ce3d778ac3c78c474fe",
+      "bytes": 1552,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladConnectSettings.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladNativeSupportCall.kt",
+      "blob": "9205ee6d9666d21a8efa997e291949cbe740ca55",
+      "bytes": 11674,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladNativeSupportCall.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladNativeWhepPlayer.kt",
+      "blob": "6781aa01460c32430267c50b2bfbe8ff78906e53",
+      "bytes": 7262,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladNativeWhepPlayer.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladOfflineBatch.kt",
+      "blob": "afd4c15ba5806405a271e6806a2dfa51caddd664",
+      "bytes": 2427,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladOfflineBatch.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPurchases.kt",
+      "blob": "abf5ee2a686c39b9478660628924633685426a6c",
+      "bytes": 2089,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPurchases.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladReferral.kt",
+      "blob": "6e7734e501f513956f97e3183a7cbe2cbbd9da2c",
+      "bytes": 3103,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladReferral.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladReferralCode.kt",
+      "blob": "d5fefbd9afd3591687a15f94df640df9ef67cf9a",
+      "bytes": 1176,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladReferralCode.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladReportFilters.kt",
+      "blob": "341b0da188880b193b0ae98019d86780d063c204",
+      "bytes": 5598,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladReportFilters.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSupportCenter.kt",
+      "blob": "0a65996a8d6822333f6331f04ce6bf359cf22841",
+      "bytes": 3799,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSupportCenter.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSupportThread.kt",
+      "blob": "b282dc74bc5d33bbb1fd41e8b470ec186478026f",
+      "bytes": 2504,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSupportThread.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/OfflineCatalogPolicy.kt",
+      "blob": "07a0fe27e58e994a8ebf11e5ba58e04acc7f7992",
+      "bytes": 311,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/main/java/cm/naxa/grillad/OfflineCatalogPolicy.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/test/java/cm/naxa/grillad/GrilladReferralCodeTest.kt",
+      "blob": "9141f2d8d7d4112da8c264d524aa650060cd76f1",
+      "bytes": 1174,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/test/java/cm/naxa/grillad/GrilladReferralCodeTest.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/src/test/java/cm/naxa/grillad/OfflineCatalogPolicyTest.kt",
+      "blob": "2a70377689040fc5cc9744c4747af87ea8016947",
+      "bytes": 631,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/android/grillad/src/test/java/cm/naxa/grillad/OfflineCatalogPolicyTest.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/AttendancePolicy.tsx",
+      "blob": "d380948fb1065097ff51137b92f90daa456d8d14",
+      "bytes": 1533,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/AttendancePolicy.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/backup.mjs",
+      "blob": "e9dc9b406ff07a9f72e7ed90654312e8e879643e",
+      "bytes": 4647,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/backup.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/backup.test.mjs",
+      "blob": "6bef7b6f3ae9b8e2c8df4b594e457c790ffbed55",
+      "bytes": 4978,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/backup.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/BackupCenter.tsx",
+      "blob": "98f97f89d66cb015ce65887764884abb3e0a210c",
+      "bytes": 5550,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/BackupCenter.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/connect-resume.mjs",
+      "blob": "4fa5b19b98f062a73d180eb1d580f51c7e4418c5",
+      "bytes": 3728,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/connect-resume.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/connect-resume.test.mjs",
+      "blob": "52eaed38689e5e01c26840d38404aa4838b8506d",
+      "bytes": 951,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/connect-resume.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/ConnectCustomer.tsx",
+      "blob": "d44617b4ed1c0dc1bd0ee963e06d0983e544b10f",
+      "bytes": 4952,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/ConnectCustomer.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/ConnectDuo.tsx",
+      "blob": "59bb070f0a68acdba3d8248bdb6c7e1f444b90f2",
+      "bytes": 1538,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/ConnectDuo.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/ConnectSettings.tsx",
+      "blob": "b8d8300da87a8bd39d56a0cf2a6bda652a8a07a9",
+      "bytes": 1409,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/ConnectSettings.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/GrilladWhepPlayer.tsx",
+      "blob": "8ec47229fd1db1f32edc9c3a2663e32b22436023",
+      "bytes": 4178,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/GrilladWhepPlayer.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/offline-drafts.mjs",
+      "blob": "fba3f7c8345b4d8f5c7a6f9e3df29b8d9db0d13e",
+      "bytes": 5897,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/offline-drafts.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/offline-drafts.test.mjs",
+      "blob": "9cdde68db74365d8522793e42e96869008b30b23",
+      "bytes": 1027,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/offline-drafts.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/OfflineBatch.tsx",
+      "blob": "4e89a7b3f1230b6f71696e5d32bc84e9c4ad9704",
+      "bytes": 2330,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/OfflineBatch.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/pdf-export.mjs",
+      "blob": "5af50a21edcfa06f282c943f72523f50f04696c3",
+      "bytes": 4178,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/pdf-export.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/pdf-export.test.mjs",
+      "blob": "da64df86f6046ffefffdc3d6c6b455b639c5ff85",
+      "bytes": 1194,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/pdf-export.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/referral-link.mjs",
+      "blob": "2d3fb9da316e191c399f617bb6ff36319fcf44a7",
+      "bytes": 411,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/referral-link.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/referral-link.test.mjs",
+      "blob": "367a3f37a107de01ca4092eb86c17a17288e655d",
+      "bytes": 774,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/referral-link.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/ReferralCenter.tsx",
+      "blob": "240160a55a8292b918a94ea152f3cbf8e3608b0b",
+      "bytes": 2916,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/ReferralCenter.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/ReportFilters.tsx",
+      "blob": "6dd2cce9f092bfb01903a85f4d11f4ecdb799eda",
+      "bytes": 3685,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/ReportFilters.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/SupportCenter.tsx",
+      "blob": "ab55d49a7eccc3bb78d2691b08edb502bb5f9563",
+      "bytes": 3932,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/SupportCenter.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/SupportThread.tsx",
+      "blob": "f6a435cd05c12a31f5c07ab3f5c6ae6f4cd66d15",
+      "bytes": 2684,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/apps/web/grillad/src/SupportThread.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "supabase/drafts/grillad_connect_pairs_v1.sql",
+      "blob": "1be4582e17bc087636bda4b6ba0b3b48561799d5",
+      "bytes": 3429,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/supabase/drafts/grillad_connect_pairs_v1.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "supabase/drafts/grillad_connect_tenders_v1.sql",
+      "blob": "e22dd33b5779b7dba8bf0b3bdda15dcf66ec2bfd",
+      "bytes": 5535,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/supabase/drafts/grillad_connect_tenders_v1.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "grillad",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "supabase/drafts/grillad_connect_v1.sql",
+      "blob": "d55a65a833906d33e4c45eedb3599cabfb975564",
+      "bytes": 19389,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/grillad/supabase/drafts/grillad_connect_v1.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "apps/android/loyable/src/main/java/cm/naxa/loyable/LoyableAuth.kt",
+      "blob": "abf715cfff825772568aa1de5440d5af77b265ee",
+      "bytes": 17430,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/apps/android/loyable/src/main/java/cm/naxa/loyable/LoyableAuth.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "apps/android/loyable/src/main/java/cm/naxa/loyable/LoyableSupportMedia.kt",
+      "blob": "ef37eb1792f7d418ac24727257d59676315c8e8a",
+      "bytes": 5607,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/apps/android/loyable/src/main/java/cm/naxa/loyable/LoyableSupportMedia.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "apps/android/loyable/src/main/java/cm/naxa/loyable/LoyableSupportRtcClient.kt",
+      "blob": "c046b08ec41a96895fae8b80009170bf600ca8bd",
+      "bytes": 21915,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/apps/android/loyable/src/main/java/cm/naxa/loyable/LoyableSupportRtcClient.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "apps/android/loyable/src/main/java/cm/naxa/loyable/OwnerBackupPanel.kt",
+      "blob": "04bbd9c65498deb178899e669c8a8043f103d3b2",
+      "bytes": 19877,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/apps/android/loyable/src/main/java/cm/naxa/loyable/OwnerBackupPanel.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "apps/android/loyable/src/main/java/cm/naxa/loyable/ReferralEntry.kt",
+      "blob": "9f650bdc8945c4afc7f3441c5ca7685b06bb967b",
+      "bytes": 796,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/apps/android/loyable/src/main/java/cm/naxa/loyable/ReferralEntry.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "apps/android/loyable/src/main/java/cm/naxa/loyable/SupportAccounts.kt",
+      "blob": "1222aa1d372f48bbeec6582a2973d3492e885814",
+      "bytes": 9128,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/apps/android/loyable/src/main/java/cm/naxa/loyable/SupportAccounts.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/ReferralEntryTest.kt",
+      "blob": "ab9f6e3d9af06d39c1eb6095fc71752fe3bbacb1",
+      "bytes": 679,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/apps/android/loyable/src/test/java/cm/naxa/loyable/ReferralEntryTest.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "apps/web/loyable/src/loyable-support-media.tsx",
+      "blob": "15d97bf90e47a6729a6c74e47015e73e32f91834",
+      "bytes": 7552,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/apps/web/loyable/src/loyable-support-media.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "apps/web/loyable/src/referral-link.mjs",
+      "blob": "f151629ba956ec384b2c1754c2aeec474fdbedf2",
+      "bytes": 462,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/apps/web/loyable/src/referral-link.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "apps/web/loyable/src/support-accounts.tsx",
+      "blob": "489515f0e8db038a997e5459080a96b9b1f92021",
+      "bytes": 8410,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/apps/web/loyable/src/support-accounts.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "docs/loyable/qualification/b7/evidence.mjs",
+      "blob": "27bf1b363a9391629d500a1b48016bdb9025afd4",
+      "bytes": 1446,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/docs/loyable/qualification/b7/evidence.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "docs/loyable/qualification/b7/evidence.test.mjs",
+      "blob": "e2a9ae59463490a151fa5cdc542bd05f74eb6321",
+      "bytes": 2614,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/docs/loyable/qualification/b7/evidence.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "docs/loyable/qualification/n1-auth/b5-interaction-matrix.mjs",
+      "blob": "267acf666757c0e00a8f407b46aea115fb054fe3",
+      "bytes": 4148,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/docs/loyable/qualification/n1-auth/b5-interaction-matrix.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "docs/loyable/qualification/n1-auth/b5-positive-interactions.mjs",
+      "blob": "9c6504565cb0dadee78eae267cc9836f81c3fec6",
+      "bytes": 6792,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/docs/loyable/qualification/n1-auth/b5-positive-interactions.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "docs/loyable/qualification/n1-auth/interaction-matrix.mjs",
+      "blob": "539176cc2f0e803eb6f52b26f2d37c212342289a",
+      "bytes": 5417,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/docs/loyable/qualification/n1-auth/interaction-matrix.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "docs/loyable/qualification/n6/delivery-worker.mjs",
+      "blob": "55b94a4c54c8e82ba717286526f2809ab3242fcd",
+      "bytes": 2455,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/docs/loyable/qualification/n6/delivery-worker.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "docs/loyable/qualification/n6/n4-backup-storage.mjs",
+      "blob": "8be47f52f8a3e3eee97741c8a20b8e0aeb0df3a8",
+      "bytes": 3487,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/docs/loyable/qualification/n6/n4-backup-storage.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "docs/loyable/qualification/n6/notification-catalog.mjs",
+      "blob": "bd67473fb8a00323b98f8de2a93876912460b1b7",
+      "bytes": 14773,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/docs/loyable/qualification/n6/notification-catalog.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0b51ec602037fc4943ae340b533c4420477a1428",
+      "path": "docs/loyable/qualification/n6/notification-catalog.test.mjs",
+      "blob": "7630eaa25d041d64aea51fd3f48966ddba30ac72",
+      "bytes": 1709,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/loyable/docs/loyable/qualification/n6/notification-catalog.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "apps/android/naxa-security/src/androidTest/java/cm/naxa/naxasecurity/SecurityVirtualHardwareTest.kt",
+      "blob": "82e33f9f7acb299bde70274877f4d6f6198c968d",
+      "bytes": 6881,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/apps/android/naxa-security/src/androidTest/java/cm/naxa/naxasecurity/SecurityVirtualHardwareTest.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityAttendanceCapture.kt",
+      "blob": "169f0184ee6c0f303208b4e278175fce20457474",
+      "bytes": 4546,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityAttendanceCapture.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityHardwarePrimitives.kt",
+      "blob": "6586edb3a9ec994b0e9d840809ea12c686bfca37",
+      "bytes": 1619,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityHardwarePrimitives.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeEvidencePolicy.kt",
+      "blob": "c705744a88dd24c917d4270e77f3036e87a792ea",
+      "bytes": 2319,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeEvidencePolicy.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeEvidenceShare.kt",
+      "blob": "685b988e27560086ab2a822017a91d126002e504",
+      "bytes": 4662,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeEvidenceShare.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeSupportAttachments.kt",
+      "blob": "18c5bbf906ab8a3ae79d8eb7c57edb2a11e09550",
+      "bytes": 5060,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeSupportAttachments.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/activity-notifications-assertions.sql",
+      "blob": "350d956795ead92188092e4bfb934062b29a06f9",
+      "bytes": 5895,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/activity-notifications-assertions.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/activity-notifications-candidate.sql",
+      "blob": "15d660b61d718cbabbc339a23e1cf5d9d3d9cc4d",
+      "bytes": 11893,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/activity-notifications-candidate.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/attendance-assertions.sql",
+      "blob": "754f7f38d291b8c3edb8584fd226163b5e85508a",
+      "bytes": 5103,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/attendance-assertions.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/attendance-candidate.sql",
+      "blob": "dc6dcf91437cf90a0eb99d6158ec960199e2b136",
+      "bytes": 2385,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/attendance-candidate.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/evidence-policy-assertions.sql",
+      "blob": "faaf79472d4fe7c207056279f30baea809f90226",
+      "bytes": 4123,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/evidence-policy-assertions.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/evidence-policy-candidate.sql",
+      "blob": "67bcef267157aeb4045926f1cffc78cb27e09b4b",
+      "bytes": 5590,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/evidence-policy-candidate.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/evidence-share-assertions.sql",
+      "blob": "f91241a362cfd6fa49cca6d5c439e9a8db1b2b43",
+      "bytes": 4173,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/evidence-share-assertions.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/evidence-share-candidate.sql",
+      "blob": "f8a48464b30c19a2c65540dc70204bc9e002689d",
+      "bytes": 8145,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/evidence-share-candidate.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/gateway-contract.mjs",
+      "blob": "b25e948c6a38efa78aad51063ea0ba668cc077d3",
+      "bytes": 2494,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/gateway-contract.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/gateway-contract.test.mjs",
+      "blob": "ca06d580115e2e3b77f0d09a2291bf748eb55540",
+      "bytes": 2022,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/gateway-contract.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/gateway-ingest-assertions.sql",
+      "blob": "0ee2f48ab82c968f31b02d75b034dee4695de0e9",
+      "bytes": 5754,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/gateway-ingest-assertions.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/gateway-ingest-candidate.sql",
+      "blob": "65b696e73e032039122654bb813f213ddce19432",
+      "bytes": 6698,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/gateway-ingest-candidate.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/hardware-lab/camera.mjs",
+      "blob": "df304f258353a6239af628dec48f49f8e062dd7d",
+      "bytes": 4671,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/hardware-lab/camera.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/support-attachment-assertions.sql",
+      "blob": "ea17aca19924c9c6831aa7e0b1a330f409b18a4f",
+      "bytes": 5923,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/support-attachment-assertions.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "security",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/support-attachment-candidate.sql",
+      "blob": "bf06444d95ea2e294ff603f47dcacb3bc47b6a1c",
+      "bytes": 6101,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/support-attachment-candidate.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/AttendanceProofJournalInstrumentedTest.kt",
+      "blob": "d2ebc87d20b6ee76db7bebf2b48e19fcaa53e779",
+      "bytes": 2855,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/AttendanceProofJournalInstrumentedTest.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/AttendanceEvidenceCard.kt",
+      "blob": "5835da1fb2b45d7a7385b2737d529f3940e46311",
+      "bytes": 34651,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/AttendanceEvidenceCard.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/AttendanceProofJournal.kt",
+      "blob": "d4a9356ebff779fff7f2d6eb35ab5f5f87b27de3",
+      "bytes": 4460,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/AttendanceProofJournal.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/auth/OfflineSessionPolicy.kt",
+      "blob": "68cbd126b6df0b9c6cffb13297a2bda539e612de",
+      "bytes": 2735,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/auth/OfflineSessionPolicy.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/auth/RememberedSessionRecovery.kt",
+      "blob": "9c1c2e89ba38e2f6bb41421b6ffe9411a705f6d6",
+      "bytes": 560,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/auth/RememberedSessionRecovery.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/CommissionReconciliationCard.kt",
+      "blob": "f50956d9ed890c8cf8cab26a026d4dbafec59147",
+      "bytes": 13688,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/CommissionReconciliationCard.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/CommissionSettingsCard.kt",
+      "blob": "3674716585b293e37754ec464e0b0f6996da657e",
+      "bytes": 15205,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/CommissionSettingsCard.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/NativeReportExport.kt",
+      "blob": "98ef568891cd2779ffbba3565061a68f97a0de67",
+      "bytes": 4501,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/NativeReportExport.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/NotificationInboxContent.kt",
+      "blob": "eaa6ae45f60c7eb78b70b384afc21356a910c7f2",
+      "bytes": 18872,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/NotificationInboxContent.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/PerformanceEngine.kt",
+      "blob": "f125b2f310987b037e1ba489a858a781d1e1a2f2",
+      "bytes": 21782,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/PerformanceEngine.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/ReferralScreen.kt",
+      "blob": "86ab86efcb938e23e9738de4194b236f8880ea25",
+      "bytes": 15934,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/ReferralScreen.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/StaffRosterCard.kt",
+      "blob": "79104e7964d342016689d7d2186bc4df8bb8158c",
+      "bytes": 35237,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/StaffRosterCard.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/SupplierSyncCoordinator.kt",
+      "blob": "ca298c6ca88cfac13197dc4461ce96fc5ec4fdc1",
+      "bytes": 30354,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/SupplierSyncCoordinator.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/auth/OfflineSessionPolicyTest.kt",
+      "blob": "8a5349524a64d210a1890226fbf3004b30d04061",
+      "bytes": 3417,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/auth/OfflineSessionPolicyTest.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/auth/RememberedSessionRecoveryTest.kt",
+      "blob": "82b5aa7be52f2cbdeeebf1a5e0f4419924f07de0",
+      "bytes": 530,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/auth/RememberedSessionRecoveryTest.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/NativeReportExportTest.kt",
+      "blob": "7b098f4c7a32102b7e86a4a9cb4072ea6d32eac1",
+      "bytes": 1026,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/NativeReportExportTest.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/PerformanceEngineTest.kt",
+      "blob": "d9741955c7ea4f8eefc9b84bd97ca147f09ecbeb",
+      "bytes": 14956,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/PerformanceEngineTest.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/SupplierSyncCoordinatorTest.kt",
+      "blob": "1617f567c23a714cf10208366c5eec6bb778ac09",
+      "bytes": 6409,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/SupplierSyncCoordinatorTest.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/web/naxa-services/src/erp/attendance-proof.tsx",
+      "blob": "d59ae71411ba8f30b4e007b185105dc5f10a3a93",
+      "bytes": 23401,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/web/naxa-services/src/erp/attendance-proof.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/web/naxa-services/src/erp/commission-plans.tsx",
+      "blob": "bb76b10dba9cb573a74126d4d95785b1fbe3efab",
+      "bytes": 10091,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/web/naxa-services/src/erp/commission-plans.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/web/naxa-services/src/erp/commission-review.tsx",
+      "blob": "c030bf7edfbd9a3e8c9d8f8025f624300a83e907",
+      "bytes": 7755,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/web/naxa-services/src/erp/commission-review.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/web/naxa-services/src/erp/commission-settings.test.ts",
+      "blob": "53aec5386773b4dd57df295ef009acc5608aa3fa",
+      "bytes": 3028,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/web/naxa-services/src/erp/commission-settings.test.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/web/naxa-services/src/erp/commission-settings.tsx",
+      "blob": "d1dad1bd79fdcb0fdf09a8dcc03f4442210926a6",
+      "bytes": 21324,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/web/naxa-services/src/erp/commission-settings.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/web/naxa-services/src/erp/performance-export.test.ts",
+      "blob": "062e8e479cb6574e57f113395fb4ad4c195aee3b",
+      "bytes": 1118,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/web/naxa-services/src/erp/performance-export.test.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/web/naxa-services/src/erp/performance-export.ts",
+      "blob": "ea9bb3bd53d5f9fa6d048ae9640f60d9a220ae5d",
+      "bytes": 6272,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/web/naxa-services/src/erp/performance-export.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/web/naxa-services/src/erp/staff-roster.tsx",
+      "blob": "34b80644443ba19b654d4ec308a6a3c8c5c2609e",
+      "bytes": 32282,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/web/naxa-services/src/erp/staff-roster.tsx",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/web/naxa-services/src/offline/indexeddb-sync.test.ts",
+      "blob": "772c6f90ad5b2180c783971e16aadc2c60790157",
+      "bytes": 14538,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/apps/web/naxa-services/src/offline/indexeddb-sync.test.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "docs/naxa-services/NAXA_SERVICES_SUPPORT_SECURITY_BRIDGE_CANDIDATE.sql",
+      "blob": "6da43cd25623c37016126c51028567d9062e46d9",
+      "bytes": 5953,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/docs/naxa-services/NAXA_SERVICES_SUPPORT_SECURITY_BRIDGE_CANDIDATE.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "docs/naxa-services/NAXA_SERVICES_SUPPORT_SECURITY_BRIDGE_TEST.sql",
+      "blob": "c9d369fe5eeffae2784cf57abbad6b41e3b1a69a",
+      "bytes": 7195,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/docs/naxa-services/NAXA_SERVICES_SUPPORT_SECURITY_BRIDGE_TEST.sql",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "supabase/functions/naxa-services-attendance-cleanup/contract_test.ts",
+      "blob": "d09224fbbf93112c033494366837cc2735a81e2e",
+      "bytes": 2238,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-attendance-cleanup/contract_test.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "supabase/functions/naxa-services-attendance-cleanup/contract.ts",
+      "blob": "df42d23e9a51c16c6e3d085d871f6ba1a673e86b",
+      "bytes": 2729,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-attendance-cleanup/contract.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "supabase/functions/naxa-services-auth/scope_contract.ts",
+      "blob": "d67fbe60011e4b76f8b2ef60c3c12b80e8096c3b",
+      "bytes": 2987,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-auth/scope_contract.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "supabase/functions/naxa-services-auth/subscription_credit_contract_test.ts",
+      "blob": "136725ea39cdc860ffdd1f79244c7b21d1f16535",
+      "bytes": 1349,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-auth/subscription_credit_contract_test.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "supabase/functions/naxa-services-auth/subscription_credit_contract.ts",
+      "blob": "1930a75cdf6bb3fd5b4d1152570ecf9545747901",
+      "bytes": 1910,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-auth/subscription_credit_contract.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "supabase/functions/naxa-services-notifications/notification_contract.ts",
+      "blob": "eaacb7800bfcaf1ad3347e38c87241f9c89e70eb",
+      "bytes": 5237,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-notifications/notification_contract.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "supabase/functions/naxa-services-referrals/referral_contract.ts",
+      "blob": "4ef4cd845832f810c7326424128c7a76daad0833",
+      "bytes": 907,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-referrals/referral_contract.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "socle",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "path": "packages/assistant/src/index.ts",
+      "blob": "0f25d722e955acb7504c9dee8ab06354daa4d44b",
+      "bytes": 417,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/socle/packages/assistant/src/index.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "socle",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "path": "packages/billing-core/src/index.js",
+      "blob": "da850b2a141f8d78eeb3a09a92c3681e2da3382f",
+      "bytes": 1251,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/socle/packages/billing-core/src/index.js",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "socle",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "path": "packages/core-android/src/main/java/cm/naxa/core/security/BiometricGate.kt",
+      "blob": "8c04e42911b9f026b84afe5511aa37daf6c187a1",
+      "bytes": 1444,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/socle/packages/core-android/src/main/java/cm/naxa/core/security/BiometricGate.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "socle",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "path": "packages/core-android/src/main/java/cm/naxa/core/security/LocalAppLock.kt",
+      "blob": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf",
+      "bytes": 3194,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/socle/packages/core-android/src/main/java/cm/naxa/core/security/LocalAppLock.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "socle",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "path": "packages/core-kotlin/src/main/kotlin/cm/naxa/core/offline/SyncContract.kt",
+      "blob": "c525ee77fdb1a6bce7a0063b8ef4d96ef276b971",
+      "bytes": 2622,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/socle/packages/core-kotlin/src/main/kotlin/cm/naxa/core/offline/SyncContract.kt",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "socle",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "path": "packages/core-web/src/whatsapp/safeMessage.js",
+      "blob": "09bd99ccd4363da74ca288688bf7f2b483a1a52b",
+      "bytes": 575,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/socle/packages/core-web/src/whatsapp/safeMessage.js",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "socle",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+      "path": "packages/offline-web/src/index.ts",
+      "blob": "69aa55c246719d39538af7ab3f11f1bad7a54335",
+      "bytes": 1520,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/socle/packages/offline-web/src/index.ts",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "widemeet",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "packages/media-core/widemeet-b6-backup.mjs",
+      "blob": "88b3090be2063acacd7f53cf1aa77e851a803fee",
+      "bytes": 3208,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/widemeet/packages/media-core/widemeet-b6-backup.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "widemeet",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "packages/media-core/widemeet-b6-backup.test.mjs",
+      "blob": "f50b92497034c3a3b40f1f21433c876f95d12752",
+      "bytes": 2307,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/widemeet/packages/media-core/widemeet-b6-backup.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "widemeet",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "packages/media-core/widemeet-b6-restore-guard.mjs",
+      "blob": "dcc461e184072ae6cef92ab821a83de31c824df1",
+      "bytes": 1598,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/widemeet/packages/media-core/widemeet-b6-restore-guard.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "widemeet",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "packages/media-core/widemeet-b6-restore-guard.test.mjs",
+      "blob": "6681eb70ec397c0ac7379d159dcfc14f35dcf319",
+      "bytes": 1999,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/widemeet/packages/media-core/widemeet-b6-restore-guard.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "widemeet",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "packages/widemeet-domain/push-delivery.mjs",
+      "blob": "5a9400f202bda99904a167c0882da122f34dee3d",
+      "bytes": 6441,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/widemeet/packages/widemeet-domain/push-delivery.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "widemeet",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "packages/widemeet-domain/push-delivery.test.mjs",
+      "blob": "1ade42dbf8538cd4d94c230f5108795bcbd09d87",
+      "bytes": 2223,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/widemeet/packages/widemeet-domain/push-delivery.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "widemeet",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "packages/widemeet-domain/report-xlsx.mjs",
+      "blob": "8748f44987ebc252daf5105807d428f286b57088",
+      "bytes": 6526,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/widemeet/packages/widemeet-domain/report-xlsx.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "widemeet",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "packages/widemeet-domain/support-media-policy.mjs",
+      "blob": "85779f17dccac5a6b02d25d78624f160ccb1680f",
+      "bytes": 3486,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/widemeet/packages/widemeet-domain/support-media-policy.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "widemeet",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "packages/widemeet-domain/support-media-policy.test.mjs",
+      "blob": "fad9607002412e8ffd6434bc30f070f8bed9ab19",
+      "bytes": 4457,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/widemeet/packages/widemeet-domain/support-media-policy.test.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "widemeet",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "scripts/widemeet/b6-postgres-restore.mjs",
+      "blob": "4467b929b42817cb5645b76900bbfe668373dce8",
+      "bytes": 2787,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/widemeet/scripts/widemeet/b6-postgres-restore.mjs",
+      "status": "recovered_inert_unqualified"
+    },
+    {
+      "group": "widemeet",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "scripts/widemeet/qualification-wave-report.mjs",
+      "blob": "2fb11436070a927f68291a0120c09a82783f4a6a",
+      "bytes": 1983,
+      "dest": "docs/apps/zipple/recovery/pass1/sources/widemeet/scripts/widemeet/qualification-wave-report.mjs",
+      "status": "recovered_inert_unqualified"
+    }
+  ],
+  "errors": [],
+  "gate": "not_closed"
+}

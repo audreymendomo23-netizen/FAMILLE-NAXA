@@ -1,0 +1,2 @@
+# ZIPPLE — passe 1
+154 fichiers donneurs récupérés par blob Git, non exécutables depuis cet espace. Aucune migration à lancer ici, aucune route active. Provenance family-manifest.json. Revue de contenu et dépendances avant adaptation; pas de qualification héritée. Passe 1 récupération/correction, passe 2 nettoyage, passe 3 correction et qualification. Une seule branche et un seul bulk. NAXA historique et archive JOBLY à traiter séparément dans la même passe. Aucun fichier de configuration volontairement repris.
