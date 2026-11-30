@@ -84,7 +84,10 @@ let browser;try{
  await p.getByRole("heading",{name:"الإشعارات (0)",exact:true}).waitFor();assert.ok(notificationFixture.read_at);
  await notifications.getByRole("button",{name:"أرشفة",exact:true}).click();
  await notifications.getByText("لا توجد نتائج",{exact:true}).waitFor();assert.ok(notificationFixture.archived_at);
- await notifications.getByRole("checkbox",{name:"أرشفة",exact:true}).check();
+ const archiveFilter=notifications.getByRole("checkbox",{name:"أرشفة",exact:true});
+ const archiveResponse=p.waitForResponse(r=>r.url().endsWith("/session/property_workspace")&&r.request().postDataJSON().operation==="n6_notification_list"&&r.request().postDataJSON().input.archived===true);
+ await archiveFilter.click();assert.equal((await archiveResponse).ok(),true);
+ await p.waitForFunction(()=>Array.from(document.querySelectorAll("label")).some(el=>el.textContent.trim()==="أرشفة"&&el.querySelector("input[type=checkbox]")?.checked));assert.equal(await archiveFilter.isChecked(),true);
  await notifications.locator("article").waitFor();assert.equal(await notifications.getByRole("button",{name:"تحديد كمقروء",exact:true}).count(),0);
  await notifications.getByRole("checkbox",{name:"إشعارات الهاتف",exact:true}).uncheck();
  await notifications.locator('input[type="time"]').nth(0).fill("22:00");
