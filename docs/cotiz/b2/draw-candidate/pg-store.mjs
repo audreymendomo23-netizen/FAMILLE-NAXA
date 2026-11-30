@@ -22,8 +22,8 @@ export function signRegistration(group,cycle,actor,pem,key){
  return signMessage(key,registrationMessage(group,cycle,actor,publicKey(pem).fingerprint)).toString('hex');
 }
 export class PgDraw{
- constructor(pool,{apiUrl,anonKey,timestampTrust=null,officialRelease=null}){
-  const u=new URL(apiUrl);assert(u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname)&&!u.username&&!u.password&&!u.search&&!u.hash,'LOCAL_API_ONLY');
+ constructor(pool,{apiUrl,anonKey,timestampTrust=null,officialRelease=null,hostedApiOrigin=null}){
+  const u=new URL(apiUrl);assert(!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/'&&((u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname)&&!hostedApiOrigin)||(u.protocol==='https:'&&hostedApiOrigin===u.origin&&!!officialRelease)),'LOCAL_OR_APPROVED_API_ONLY');
   assert(typeof anonKey==='string'&&anonKey.length>10,'ANON_REQUIRED');this.pool=pool;this.apiUrl=u.origin;this.anonKey=anonKey;this.timestampTrust=timestampTrust;this.officialRelease=officialRelease?structuredClone(officialRelease):null;
  }
  async identity(token){

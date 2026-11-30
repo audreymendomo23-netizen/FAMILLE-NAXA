@@ -2,7 +2,7 @@
 import {readFile} from 'node:fs/promises';
 import {createPublicKey,verify} from 'node:crypto';
 import {sha,VERSION} from './protocol.mjs';
-export const officialFiles=['protocol.mjs','pg-store.mjs','timestamp.mjs','draw.sql','server.mjs','mobile.mjs','mobile.html','report.mjs','official-release.mjs','package.json','../candidat-2026-11-29/finance.sql'];
+export const officialFiles=['protocol.mjs','pg-store.mjs','timestamp.mjs','draw.sql','server.mjs','mobile.mjs','mobile.html','report.mjs','official-release.mjs','official-server.mjs','mobile.css','package.json','../candidat-2026-11-29/finance.sql'];
 const hash=/^[a-f0-9]{64}$/;
 const required=['independent-timestamp','key-recovery','post-loss-contestation','official-turns','https-and-restoration','independent-review'];
 const check=(ok,code)=>{if(!ok)throw Error(code)};

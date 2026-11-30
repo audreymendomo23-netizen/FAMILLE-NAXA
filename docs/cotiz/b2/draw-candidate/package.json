@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test draw.test.mjs timestamp.test.mjs official-release.test.mjs",
+    "test": "node --test draw.test.mjs timestamp.test.mjs official-release.test.mjs https.test.mjs",
     "build:mobile": "esbuild mobile.mjs --bundle --platform=browser --format=esm --target=es2022 --outfile=mobile.bundle.js"
   },
   "dependencies": {
