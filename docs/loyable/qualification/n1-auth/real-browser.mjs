@@ -49,7 +49,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
      const hub=pg.getByRole("region",{name:"Services immobiliers",exact:true});await hub.waitFor();
      for(const label of labels){
       await hub.getByRole("button",{name:label,exact:true}).click();
-      const page=hub.locator(".b5-page");await page.getByRole("heading",{name:label,exact:true}).waitFor();
+      const page=hub.locator(".b5-page").filter({has:pg.getByRole("heading",{name:label,exact:true})});await page.getByRole("heading",{name:label,exact:true}).waitFor();
       const response=pg.waitForResponse(r=>r.url().endsWith("/session/property_workspace")&&r.request().method()==="POST");
       await page.getByRole("button",{name:"Rechercher / actualiser"}).click();assert.equal((await response).status(),200,label);
       await page.getByRole("button",{name:"Rechercher / actualiser"}).waitFor({state:"visible"});

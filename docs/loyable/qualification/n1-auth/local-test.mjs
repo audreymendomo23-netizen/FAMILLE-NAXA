@@ -245,13 +245,15 @@ await call("/rest/v1/ly_auth_orgs",{id:n5PublisherOrg,name:"N5 publisher"});
 await call("/rest/v1/ly_auth_accounts",{id:n5Publisher,auth_user_id:n5PU.id,login_id:"LY-N5PUB",auth_alias:n5PublisherEmail,org_id:n5PublisherOrg,display_name:"Publisher fixture",role_code:"publisher",password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]});
 const n5PubLogin=await req("login",{identifier:"LY-N5PUB",password:n5Pw},"",n5PublisherDev);assert.equal(n5PubLogin.status,200);const n5PS=await n5PubLogin.json();
 const n5Pub=(operation,input={})=>n5Req(operation,input,n5PS.access_token,n5PublisherDev);
-const n5Vacant=crypto.randomUUID();await call("/rest/v1/ly_property_unit",{id:n5Vacant,org_id:n5Land,site_id:n5Site,label:"N5 vacant fixture"});
+const n5Vacant=crypto.randomUUID(),n5BrowserVacant=crypto.randomUUID();await call("/rest/v1/ly_property_unit",{id:n5Vacant,org_id:n5Land,site_id:n5Site,label:"N5 vacant fixture"});await call("/rest/v1/ly_property_unit",{id:n5BrowserVacant,org_id:n5Land,site_id:n5Site,label:"N5 vacant browser fixture"});
 const n5List=crypto.randomUUID(), n5Confirm=(data={})=>({event_id:crypto.randomUUID(),confirmed:true,...data});
 const n5Read=["n5_marketplace_search","n5_listing_list","n5_provider_search","n5_maintenance_inbox","n5_mission_list","n5_conversation_list","n5_camera_list"];
 for(const operation of n5Read){const res=await n5Own(operation);assert.equal(res.status,200,operation);assert.ok(Array.isArray((await res.json()).data.rows));assert.notEqual((await n5Req(operation,{},n5OS.access_token,crypto.randomUUID())).status,200,operation+" wrong device")}
 const draft=n5Confirm({event_id:n5List,unit_id:n5Vacant,title:"N5 public fixture",description:"Public synthetic property description",city:"Douala",neighborhood:"Akwa",property_type:"studio",rent:20000});
 assert.equal((await n5Own("n5_listing_create",draft)).status,200);
 assert.equal((await n5Own("n5_listing_publish",n5Confirm({record_id:n5List}))).status,200);
+// The same unit must never have two published listings; exercise real HTTP denial before the browser success fixture.
+const n5Duplicate=n5Confirm({...draft,event_id:crypto.randomUUID(),title:"N5 duplicate fixture"});assert.equal((await n5Own("n5_listing_create",n5Duplicate)).status,200);assert.notEqual((await n5Own("n5_listing_publish",n5Confirm({record_id:n5Duplicate.event_id}))).status,200);assert.equal((await n5Own("n5_listing_withdraw",n5Confirm({record_id:n5Duplicate.event_id,note:"Synthetic duplicate denied"}))).status,200);console.log("LOYABLE_MARKETPLACE_DUPLICATE_PUBLICATION_DENIED");
 const n5Public=await req("n5_marketplace_public",{input:{city:"Douala"}});assert.equal(n5Public.status,200);const n5PublicData=(await n5Public.json()).data.rows;assert.ok(n5PublicData.some(x=>x.id===n5List));assert.ok(n5PublicData.every(x=>!x.org_id&&!x.unit_id&&!x.actor&&!x.address));
 const n5Assisted=n5Confirm({title:"N5 assisted fixture",description:"Assisted synthetic listing description",city:"Douala",neighborhood:"Akwa",property_type:"studio",rent:21000,duration_days:7});
 assert.equal((await n5Pub("n5_assisted_listing_create",n5Assisted)).status,200);assert.equal((await n5Pub("n5_assisted_listing_submit",n5Confirm({record_id:n5Assisted.event_id}))).status,200);
@@ -279,7 +281,7 @@ await (await import("./b5-interaction-matrix.mjs")).qualifyB5Interactions({req,a
  }
  if(phase!=="http"){
  const {launchRealBrowserJourney}=await import("./real-browser.mjs");
- await launchRealBrowserJourney({handler:h,anonKey:anon,n5Fixture:{login:"LY-N5TENANT",password:n5Pw,lease:n5Lease,ownerLogin:"LY-N5OWNER",publisherLogin:"LY-N5PUB",site:n5Site,vacant:n5Vacant,requestId:n5Event.event_id},arcFixture:{manager:arcManager,associate:arcAssociate},identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",propertyFixture:{login:n4login,password:n4pass,site:n4site,emptySite:n4empty,membership:n4membership,tenantLogin:tenant.login_id,tenantPassword},activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString(),paid_rooms:3},key,"PATCH")}});
+ await launchRealBrowserJourney({handler:h,anonKey:anon,n5Fixture:{login:"LY-N5TENANT",password:n5Pw,lease:n5Lease,ownerLogin:"LY-N5OWNER",publisherLogin:"LY-N5PUB",site:n5Site,vacant:n5BrowserVacant,requestId:n5Event.event_id},arcFixture:{manager:arcManager,associate:arcAssociate},identifier:memberAccess.login_id,password:resetAccess.temporary_password,ownerIdentifier:"LY-TEST01",ownerPassword:"Local-New!1234567",propertyFixture:{login:n4login,password:n4pass,site:n4site,emptySite:n4empty,membership:n4membership,tenantLogin:tenant.login_id,tenantPassword},activateTenantFixture:async()=>{await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString(),paid_rooms:3},key,"PATCH")}});
  }
 }
 

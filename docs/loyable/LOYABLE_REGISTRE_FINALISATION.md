@@ -83,3 +83,5 @@ CAP-24 nouvelle direction validée §42 : fiche minimale, budget loyer/caution, 
 Décision porteur : Marketplace public autonome /marketplace, navigation recherche uniquement, sans espace bailleur ni publication ni connexion sur cette page ; gestion et propositions dans espace privé. §42.7 du cahier maître. Implémentation engagée, non qualifiée ni publiée.
 
 CAP-24 candidat §42 : Web public dédié /marketplace sans accès gestion, formulaire privé GPS/conditions et propositions, SQL et notifications ; Android/parité, traduction, tests et QR public restent ouverts. Aucun déploiement.
+
+478c12d4 : 22/25, trois échecs audités (alias SQL, fixture double publication Chromium, Maven 429). Correctifs ciblés sans perte de contrôles ; qualification nouvelle révision à vérifier.
