@@ -2,7 +2,7 @@
 begin;
 create function pg_temp.expect_state(actual jsonb, expected text, label text) returns void language plpgsql as $expect$begin if actual->>'state' is distinct from expected then raise exception '% expected % got %',label,expected,actual;end if;end $expect$;
 do $test$
-declare personal uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); d uuid:=gen_random_uuid(); other uuid:=gen_random_uuid(); op uuid:=gen_random_uuid(); od uuid:=gen_random_uuid(); o1 uuid:=gen_random_uuid(); o2 uuid:=gen_random_uuid(); s1 uuid:=gen_random_uuid(); s2 uuid:=gen_random_uuid(); owner uuid:=gen_random_uuid(); owner2 uuid:=gen_random_uuid(); u1 uuid:=gen_random_uuid(); u2 uuid:=gen_random_uuid(); m1 uuid:=gen_random_uuid(); m2 uuid:=gen_random_uuid(); l1 uuid:=gen_random_uuid(); l2 uuid:=gen_random_uuid(); e1 uuid:=gen_random_uuid(); e2 uuid:=gen_random_uuid(); z record; au uuid; p jsonb; r jsonb; cap text:=current_setting('loyable.test_cap'); own_d uuid:=gen_random_uuid(); own2_d uuid:=gen_random_uuid(); staff uuid:=gen_random_uuid(); staff_d uuid:=gen_random_uuid(); pub uuid:=gen_random_uuid(); pub_d uuid:=gen_random_uuid(); vacant uuid:=gen_random_uuid(); listing uuid:=gen_random_uuid(); assisted uuid:=gen_random_uuid(); provider uuid:=gen_random_uuid(); other_provider uuid:=gen_random_uuid(); mission uuid:=gen_random_uuid(); mission2 uuid:=gen_random_uuid(); conversation uuid:=gen_random_uuid(); quote1 uuid:=gen_random_uuid(); quote2 uuid:=gen_random_uuid(); cam uuid:=gen_random_uuid(); link uuid:=gen_random_uuid(); msg uuid:=gen_random_uuid(); q jsonb; note jsonb:='{"note":"Synthetic authorized fixture reason"}'; today date:=(now() at time zone 'Africa/Douala')::date;
+declare personal uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); d uuid:=gen_random_uuid(); other uuid:=gen_random_uuid(); op uuid:=gen_random_uuid(); od uuid:=gen_random_uuid(); o1 uuid:=gen_random_uuid(); o2 uuid:=gen_random_uuid(); s1 uuid:=gen_random_uuid(); s2 uuid:=gen_random_uuid(); owner uuid:=gen_random_uuid(); owner2 uuid:=gen_random_uuid(); u1 uuid:=gen_random_uuid(); u2 uuid:=gen_random_uuid(); m1 uuid:=gen_random_uuid(); m2 uuid:=gen_random_uuid(); l1 uuid:=gen_random_uuid(); l2 uuid:=gen_random_uuid(); e1 uuid:=gen_random_uuid(); e2 uuid:=gen_random_uuid(); z record; au uuid; p jsonb; r jsonb; cap text:=current_setting('loyable.test_cap'); own_d uuid:=gen_random_uuid(); own2_d uuid:=gen_random_uuid(); staff uuid:=gen_random_uuid(); staff_d uuid:=gen_random_uuid(); pub uuid:=gen_random_uuid(); pub_d uuid:=gen_random_uuid(); sup uuid:=gen_random_uuid(); sup_d uuid:=gen_random_uuid(); settlement uuid:=gen_random_uuid(); vacant uuid:=gen_random_uuid(); listing uuid:=gen_random_uuid(); assisted uuid:=gen_random_uuid(); provider uuid:=gen_random_uuid(); other_provider uuid:=gen_random_uuid(); mission uuid:=gen_random_uuid(); mission2 uuid:=gen_random_uuid(); conversation uuid:=gen_random_uuid(); quote1 uuid:=gen_random_uuid(); quote2 uuid:=gen_random_uuid(); cam uuid:=gen_random_uuid(); link uuid:=gen_random_uuid(); msg uuid:=gen_random_uuid(); q jsonb; note jsonb:='{"note":"Synthetic authorized fixture reason"}'; today date:=(now() at time zone 'Africa/Douala')::date;
 begin
  insert into public.ly_auth_orgs(id,name) values(personal,'Personal'),(op,'Other personal'),(o1,'Landlord one'),(o2,'Landlord two');
  for z in select * from (values(a,personal,'tenant','TEN01'),(other,op,'tenant','TEN02'),(owner,o1,'owner','OWN01'),(owner2,o2,'owner','OWN02')) v(id,org,role,code) loop
@@ -18,12 +18,13 @@ begin
  insert into public.ly_bill_subscription(org_id,room_count,paid_rooms,valid_until) values(o1,1,1,now()+interval '1 day'),(o2,1,1,now()-interval '1 day');
 
  insert into public.ly_auth_devices(id,account_id,installation_id,session_id,refresh_hash) values(own_d,owner,gen_random_uuid(),gen_random_uuid(),own_d::text),(own2_d,owner2,gen_random_uuid(),gen_random_uuid(),own2_d::text);
- for z in select * from (values(staff,'concierge','STAFF',staff_d),(pub,'publisher','PUB',pub_d)) v(id,role,code,device) loop
+ for z in select * from (values(staff,'concierge','STAFF',staff_d),(pub,'publisher','PUB',pub_d),(sup,'support','SUP',sup_d)) v(id,role,code,device) loop
   au:=gen_random_uuid();insert into auth.users(id) values(au);
   insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code,password_change_required,discovery_completed,tour_completed,accepted_legal_documents) values(z.id,au,'LY-N5'||z.code,z.code||'@example.invalid',o1,z.code,z.role,false,true,true,array['terms:2026-11-v1','privacy:2026-11-v1']);
   insert into public.ly_auth_devices(id,account_id,installation_id,session_id,refresh_hash) values(z.device,z.id,gen_random_uuid(),gen_random_uuid(),z.device::text);
  end loop;
  insert into public.ly_auth_scopes(account_id,org_id,site_id) values(staff,o1,s1);
+ insert into public.ly_auth_operators(account_id) values(sup);
  insert into public.ly_property_unit(id,org_id,site_id,label) values(vacant,o1,s1,'Vacant fixture');
  insert into public.ly_n5_provider(id,name,category,city,neighborhood,specialty,active,available,verified_at) values(provider,'Repair fixture','repair','Douala','Akwa','Electronics',true,true,now()),(other_provider,'Other fixture','carpentry','Yaounde','Centre','Wood',true,false,now());
  p:=jsonb_build_object('event_id',e1,'lease_id',l1,'title','Fixture problem','description','Synthetic diagnostic only');
@@ -61,6 +62,16 @@ begin
   p:=jsonb_build_object('event_id',gen_random_uuid(),'confirmed',true,'record_id',assisted);
   perform pg_temp.expect_state(public.ly_n5_application(pub,o1,pub_d,'n5_assisted_listing_submit',p),'under_review','assisted review');
   if jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>0 then raise exception 'unapproved assisted leak';end if;
+  q:=jsonb_build_object('confirmed',true,'event_id',settlement,'external_landlord_ref','LAND-TEST','payment_reference','EXTERNAL-FIXTURE','amount',2000,'declared_on',today,'channel','cash','note','Synthetic human external payment declaration');
+  if public.ly_n5_application(pub,o1,pub_d,'n5_assisted_listing_declare_payment',q) is not null then raise exception 'publisher attests payment';end if;
+  perform pg_temp.expect_state(public.ly_n5_application(sup,o1,sup_d,'n5_assisted_listing_declare_payment',q),'external_payment_declared','external declaration');
+  if jsonb_array_length(public.ly_n5_application(sup,o1,sup_d,'n5_assisted_listing_settlements','{}')->'rows')<>1 then raise exception 'settlement journal missing';end if;
+  q:=jsonb_build_object('confirmed',true,'event_id',gen_random_uuid(),'record_id',assisted,'settlement_id',settlement,'external_landlord_ref','LAND-TEST','note','Synthetic manual tariff approval');
+  if public.ly_n5_application(sup,o1,sup_d,'n5_assisted_listing_activate',q) is not null then raise exception 'missing tariff review';end if;
+  perform pg_temp.expect_state(public.ly_n5_application(sup,o1,sup_d,'n5_assisted_listing_activate',q||'{"manual_tariff_review":true}'),'published','assisted manual publish');
+  if (select expires_at from public.ly_n5_listing where id=assisted) is distinct from now()+interval '2 months' then raise exception 'assisted duration';end if;
+  if jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>1 then raise exception 'approved assisted missing';end if;
+
   perform pg_temp.expect_state(public.ly_n5_application(pub,o1,pub_d,'n5_assisted_listing_withdraw',p||jsonb_build_object('event_id',gen_random_uuid())||note),'withdrawn','assisted withdraw');
  elsif cap='26' then
   insert into public.ly_n5_locality(city,neighborhood,latitude,longitude) values('Douala','Akwa',4.05,9.70);

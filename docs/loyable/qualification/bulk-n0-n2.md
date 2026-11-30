@@ -156,3 +156,5 @@ B5 CAP-23/27 : raccordement du socle locataire N5 à la passerelle authentifiée
 <!-- B5 remaining UI mutations, conversation history and independent video rights. -->
 
 <!-- B5 proximity from public locality centroids, no address/GPS persistence. -->
+
+<!-- B5 manual external settlement review, two-calendar-month publication, expanded interaction matrix. -->

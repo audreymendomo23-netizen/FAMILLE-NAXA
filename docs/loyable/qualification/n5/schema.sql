@@ -60,6 +60,26 @@ create table public.ly_n5_listing(
  check((partner and unit_id is not null and rent is not null and duration_days is null) or (not partner and unit_id is null and duration_days is not null))
 );
 -- These directories and acknowledgements are populated only by a trusted integration, never by a browser.
+-- Manual external settlement evidence; never a bank confirmation or automatic billing.
+create table public.ly_n5_assisted_settlement(
+ id uuid primary key,org_id uuid not null references public.ly_auth_orgs(id),
+ external_landlord_ref text not null check(length(trim(external_landlord_ref)) between 3 and 120),
+ payment_reference text not null check(length(trim(payment_reference)) between 3 and 160),
+ amount bigint not null check(amount>=500 and amount<=1000000000 and amount%500=0),
+ declared_on date not null,channel text not null check(channel in ('cash','mtn_momo','orange_money','bank','other')),
+ declared_by uuid not null references public.ly_auth_accounts(id),
+ validation_note text not null check(length(trim(validation_note)) between 10 and 500),
+ created_at timestamptz not null default now(),unique(org_id,payment_reference)
+);
+create table public.ly_n5_assisted_activation(
+ id uuid primary key,listing_id uuid not null references public.ly_n5_listing(id),settlement_id uuid not null references public.ly_n5_assisted_settlement(id),
+ actor uuid not null references public.ly_auth_accounts(id),started_at timestamptz not null,expires_at timestamptz not null,
+ note text not null check(length(trim(note)) between 10 and 500),unique(listing_id,settlement_id)
+);
+alter table public.ly_n5_assisted_settlement enable row level security;
+alter table public.ly_n5_assisted_activation enable row level security;
+revoke all on public.ly_n5_assisted_settlement,public.ly_n5_assisted_activation from public,anon,authenticated;
+grant select,insert on public.ly_n5_assisted_settlement,public.ly_n5_assisted_activation to service_role;
 create table public.ly_n5_provider(
  id uuid primary key,name text not null,category text not null check(category in ('repair','carpentry')),city text not null,neighborhood text not null default '',specialty text not null default '',active boolean not null default false,available boolean not null default false,verified_at timestamptz not null
 );
@@ -142,9 +162,13 @@ begin
  select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'title',l.title,'city',l.city,'state',l.state,'visibility',case when l.state='published' and public.ly_bill_active(p_org) and public.ly_n5_unit_available(l.unit_id,p_org) then 'visible' else 'hidden' end) order by l.created_at desc),'[]'::jsonb) into rows from public.ly_n5_listing l where l.org_id=p_org and l.partner;return jsonb_build_object('rows',rows);
  end if;
  if p_operation='n5_assisted_listing_list' and role in ('publisher','support') then
- select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'title',l.title,'city',l.city,'state',l.state,'expires_at',l.expires_at) order by l.created_at desc),'[]'::jsonb) into rows from public.ly_n5_listing l where l.org_id=p_org and not l.partner and l.actor=p_actor;return jsonb_build_object('rows',rows);
+ select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'title',l.title,'city',l.city,'state',l.state,'expires_at',l.expires_at) order by l.created_at desc),'[]'::jsonb) into rows from public.ly_n5_listing l where l.org_id=p_org and not l.partner and (l.actor=p_actor or role='support' and exists(select 1 from public.ly_auth_operators o where o.account_id=p_actor and o.active));return jsonb_build_object('rows',rows);
  end if;
  if role in ('owner','manager','concierge') and not public.ly_bill_active(p_org) then return null;end if;
+ if p_operation='n5_assisted_listing_settlements' and role='support' and exists(select 1 from public.ly_auth_operators where account_id=p_actor and active) then
+ select coalesce(jsonb_agg(jsonb_build_object('id',z.id,'external_landlord_ref',z.external_landlord_ref,'payment_reference',z.payment_reference,'amount',z.amount,'declared_on',z.declared_on,'channel',z.channel) order by z.created_at desc),'[]'::jsonb) into rows from public.ly_n5_assisted_settlement z where z.org_id=p_org;
+ return jsonb_build_object('rows',rows);
+ end if;
  if p_operation='n5_provider_search' and role in ('owner','manager') then
  select coalesce(jsonb_agg(to_jsonb(v)),'[]'::jsonb) into rows from (select pr.id,pr.name,pr.category,pr.city,pr.neighborhood,pr.specialty,case when pr.available then 'declared_available' else 'unknown' end as availability,dist.km as distance_km from public.ly_n5_provider pr left join public.ly_n5_locality loc on loc.city=pr.city and loc.neighborhood=pr.neighborhood cross join lateral (select public.ly_n5_approx_distance(p,loc.latitude,loc.longitude) as km) dist where pr.active and pr.available and (nullif(p->>'category','') is null or pr.category=p->>'category') and (nullif(p->>'city','') is null or lower(pr.city)=lower(p->>'city')) and (nullif(p->>'neighborhood','') is null or lower(pr.neighborhood)=lower(p->>'neighborhood')) and (nullif(p->>'specialty','') is null or lower(pr.specialty)=lower(p->>'specialty')) and nullif(p->>'available_on','') is null and (nullif(p->>'radius_km','') is null or dist.km<=case when p->>'radius_km' ~ '^[0-9]{1,3}) v;
  return jsonb_build_object('rows',rows);
@@ -185,7 +209,7 @@ begin
    if role='concierge' and (r.assignee_id is distinct from p_actor or p_operation not in ('n5_maintenance_start','n5_maintenance_complete','n5_maintenance_clarify') or not exists(select 1 from public.ly_auth_scopes sc where sc.account_id=p_actor and sc.org_id=p_org and sc.site_id=r.site_id)) then return null;end if;
    if p_operation in ('n5_maintenance_close','n5_maintenance_rework','n5_maintenance_quote_approve','n5_maintenance_quote_revise') and role<>'owner' then return null;end if;
   elsif p_operation like 'n5_assisted_listing_%' then
-   if role not in ('publisher','support') then return null;end if;
+   if role not in ('publisher','support') or p_operation in ('n5_assisted_listing_declare_payment','n5_assisted_listing_activate') and (role<>'support' or not exists(select 1 from public.ly_auth_operators where account_id=p_actor and active)) then return null;end if;
   elsif role<>'owner' then return null;
   end if;
   return old.result;
@@ -199,8 +223,19 @@ begin
  nxt:=case when p_operation='n5_listing_publish' then 'published' else 'withdrawn' end;update public.ly_n5_listing set state=nxt where id=rid;
  elsif p_operation='n5_assisted_listing_create' and role in ('publisher','support') then
  insert into public.ly_n5_listing(id,org_id,actor,title,description,city,neighborhood,property_type,rent,partner,state,duration_days) values(eid,p_org,p_actor,trim(p->>'title'),trim(p->>'description'),trim(p->>'city'),coalesce(trim(p->>'neighborhood'),''),coalesce(trim(p->>'property_type'),''),(p->>'rent')::bigint,false,'draft',(p->>'duration_days')::integer);nxt:='draft';
+ elsif p_operation='n5_assisted_listing_declare_payment' and role='support' and exists(select 1 from public.ly_auth_operators where account_id=p_actor and active) then
+ if (p->>'declared_on')::date>(now() at time zone 'Africa/Douala')::date then return null;end if;
+ insert into public.ly_n5_assisted_settlement(id,org_id,external_landlord_ref,payment_reference,amount,declared_on,channel,declared_by,validation_note) values(eid,p_org,trim(p->>'external_landlord_ref'),trim(p->>'payment_reference'),(p->>'amount')::bigint,(p->>'declared_on')::date,p->>'channel',p_actor,trim(p->>'note'));nxt:='external_payment_declared';
+ elsif p_operation='n5_assisted_listing_activate' and role='support' and exists(select 1 from public.ly_auth_operators where account_id=p_actor and active) then
+ select * into r from public.ly_n5_listing where id=rid and org_id=p_org and not partner for update;
+ if not found or not (r.state='under_review' or r.state='published' and r.expires_at<=now()) or r.rent is null then return null;end if;
+ if not exists(select 1 from public.ly_n5_assisted_settlement z where z.id=(p->>'settlement_id')::uuid and z.org_id=p_org and z.external_landlord_ref=trim(p->>'external_landlord_ref')) then return null;end if;
+ -- Explicit human attestation is required. This does not implement the undecided six-listing counting or renewal tariff.
+ if p->'manual_tariff_review' is distinct from 'true'::jsonb then return null;end if;
+ insert into public.ly_n5_assisted_activation(id,listing_id,settlement_id,actor,started_at,expires_at,note) values(eid,rid,(p->>'settlement_id')::uuid,p_actor,now(),now()+interval '2 months',trim(p->>'note'));
+ update public.ly_n5_listing set state='published',expires_at=now()+interval '2 months' where id=rid;nxt:='published';
  elsif p_operation in ('n5_assisted_listing_submit','n5_assisted_listing_withdraw') and role in ('publisher','support') then
- select * into r from public.ly_n5_listing where id=rid and org_id=p_org and actor=p_actor and not partner for update;if not found then return null;end if;
+ select * into r from public.ly_n5_listing where id=rid and org_id=p_org and not partner and (actor=p_actor or role='support' and exists(select 1 from public.ly_auth_operators where account_id=p_actor and active)) for update;if not found then return null;end if;
  if p_operation='n5_assisted_listing_submit' and r.state not in ('draft','withdrawn') then return null;end if;
  nxt:=case when p_operation='n5_assisted_listing_submit' then 'under_review' else 'withdrawn' end;update public.ly_n5_listing set state=nxt where id=rid;
  elsif p_operation in ('n5_maintenance_triage','n5_maintenance_clarify','n5_maintenance_assign','n5_maintenance_start','n5_maintenance_complete','n5_maintenance_quote_approve','n5_maintenance_quote_revise','n5_maintenance_rework','n5_maintenance_close') and role in ('owner','manager','concierge') then
