@@ -11,3 +11,5 @@ Refonte de découverte (30/11) : 13 parcours d’usage illustratifs FR/EN, menu 
 Refonte institutionnelle 30/11 : accueil en récit, vitrine de trois usages, navigation principale simplifiée, catalogue en compositions éditoriales, navigation d’ancrages sur chaque produit, 30 ressources dont 6 nouvelles copies exactes. Les 90 routes et l’admission des releases restent inchangées.
 
 Reconstruction V3 : feuille CSS entièrement remplacée, gabarits et menu mobile refondus, méga-menu produits, sélecteur de métier, compteur et nouveau moteur de mouvement. Les images originales et fonctions métier sont préservées. Validation esthétique humaine requise.
+
+Motion V4 : moteur dédié motion.mjs et motion.css, révélations des familles d’éléments, micro-interactions, transitions des panneaux, arrêt persistant synchronisé et reduced-motion. Contraste des légendes hero corrigé. Le contenu reste accessible sans JS.

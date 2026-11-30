@@ -1,3 +1,4 @@
+import {mountMotion} from './motion.mjs';
 import {mountBrandCarousel} from './brand-carousel.mjs';
 import {mountSupport} from './livechat-client.mjs';
 import {advise,normalize,tariffs,estimate} from './catalogue.mjs';import {tr,localizedPath} from './i18n.mjs';
@@ -21,20 +22,16 @@ const academy=document.querySelector('#academy-search');if(academy){const rows=[
 const chat=document.querySelector('#chat-launch'),panel=document.querySelector('#chat-panel'),closeChat=document.querySelector('#chat-close'),motionButton=document.querySelector('#chat-motion');
 if(chat&&panel){chat.hidden=false;const toggle=open=>{panel.hidden=!open;chat.setAttribute('aria-expanded',String(open));if(open)closeChat.focus();else chat.focus();};chat.addEventListener('click',()=>toggle(panel.hidden));closeChat.addEventListener('click',()=>toggle(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();toggle(false);}});
 let paused=false;try{paused=localStorage.getItem('naxa-motion-paused')==='1';}catch{}
-const updateMotion=()=>{document.documentElement.classList.toggle('motion-paused',paused);motionButton.setAttribute('aria-pressed',String(paused));motionButton.textContent=T(paused?'Reprendre l’animation':'Suspendre l’animation');};updateMotion();
-motionButton.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('naxa-motion-paused',paused?'1':'0');}catch{}updateMotion();});
+const globalMotion=document.querySelector('#motion-toggle');const buttons=[motionButton,globalMotion].filter(Boolean);if(globalMotion)globalMotion.hidden=false;
+const updateMotion=()=>{document.documentElement.classList.toggle('motion-paused',paused);for(const button of buttons){button.setAttribute('aria-pressed',String(paused));button.textContent=T(paused?'Reprendre l’animation':'Suspendre l’animation');}};updateMotion();
+for(const button of buttons)button.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('naxa-motion-paused',paused?'1':'0');}catch{}updateMotion();});
 }
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-const motionAllowed=()=>!reduced.matches&&!document.documentElement.classList.contains('motion-paused');
 const nav=document.querySelector('#primary-nav'),menu=document.querySelector('#mobile-menu'),explore=document.querySelector('.nav-explore');
 if(nav&&menu){const small=matchMedia('(max-width: 820px)');const setMenu=open=>{nav.hidden=small.matches&&!open;menu.setAttribute('aria-expanded',String(open));};const layout=()=>{menu.hidden=!small.matches;setMenu(!small.matches);};layout();small.addEventListener('change',layout);menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(explore?.open){explore.open=false;explore.querySelector('summary').focus();}else if(small.matches&&!nav.hidden){setMenu(false);menu.focus();}});document.addEventListener('pointerdown',e=>{if(explore?.open&&!explore.contains(e.target))explore.open=false;});}
 const picker=[...document.querySelectorAll('[data-industry]')],results=[...document.querySelectorAll('[data-industry-result]')];
 if(picker.length){const choose=id=>{for(const p of picker)p.setAttribute('aria-pressed',String(p.dataset.industry===id));for(const r of results)r.hidden=r.dataset.industryResult!==id;};choose(picker[0].dataset.industry);for(const p of picker)p.addEventListener('click',()=>choose(p.dataset.industry));}
-if('IntersectionObserver' in window){
-const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){if(motionAllowed())entry.target.classList.add('reveal-visible');observer.unobserve(entry.target);}}, {threshold:0.12});
-for(const node of document.querySelectorAll('main .section, main .editorial-photo, main .page-intro, main .product-opening'))observer.observe(node);
-const counters=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const node=entry.target,target=Number(node.dataset.count);counters.unobserve(node);if(!motionAllowed())continue;const start=performance.now();const tick=now=>{if(!motionAllowed()){node.textContent=target;return;}const t=Math.min(1,(now-start)/700);node.textContent=Math.round(target*(1-Math.pow(1-t,3)));if(t<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);}}, {threshold:.5});for(const node of document.querySelectorAll('[data-count]'))counters.observe(node);
-}
+mountMotion({reduced});
 mountBrandCarousel({lang,reduced});
 mountSupport({lang});
 
