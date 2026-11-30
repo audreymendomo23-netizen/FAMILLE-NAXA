@@ -1,7 +1,7 @@
 -- Independent transactional fixtures, never hosted. Each domain is a separate CI job.
 begin;
 do $test$
-declare domain text:=current_setting('loyable.technical_domain'); o uuid:=gen_random_uuid(); other_org uuid:=gen_random_uuid(); support_org uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); agent uuid:=gen_random_uuid(); d uuid:=gen_random_uuid(); bd uuid:=gen_random_uuid(); ad uuid:=gen_random_uuid(); site uuid:=gen_random_uuid(); eid uuid:=gen_random_uuid(); tid uuid:=gen_random_uuid(); cid uuid:=gen_random_uuid(); att uuid:=gen_random_uuid(); g uuid:=gen_random_uuid(); attempt uuid:=gen_random_uuid(); z record; u uuid; r jsonb; p jsonb;
+declare domain text:=current_setting('loyable.technical_domain'); o uuid:=gen_random_uuid(); other_org uuid:=gen_random_uuid(); support_org uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); agent uuid:=gen_random_uuid(); d uuid:=gen_random_uuid(); bd uuid:=gen_random_uuid(); ad uuid:=gen_random_uuid(); site uuid:=gen_random_uuid(); eid uuid:=gen_random_uuid(); tid uuid:=gen_random_uuid(); cid uuid:=gen_random_uuid(); att uuid:=gen_random_uuid(); g uuid:=gen_random_uuid(); attempt uuid:=gen_random_uuid(); z record; u uuid; r jsonb; p jsonb; listing_id uuid:=gen_random_uuid(); unit_id uuid:=gen_random_uuid(); extra_id uuid;
 begin
  if domain='acl' then
   for z in select c.oid,c.relname,c.relrowsecurity,c.relforcerowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and left(c.relname,6)='ly_n6_' loop
@@ -57,6 +57,25 @@ begin
     r:=public.ly_n6_attachment(a,o,d,'n6_attachment_get',p);if r->>'content' is distinct from p->>'content' then raise exception 'attachment bytes';end if;
     if public.ly_n6_attachment(a,o,d,'n6_attachment_put',p||'{"content":"YWJj"}'::jsonb) is not null then raise exception 'invalid MIME';end if;
     if public.ly_n6_public_photo(gen_random_uuid(),att) is not null then raise exception 'private attachment public';end if;
+    -- Exact quota boundaries, idempotency at capacity and release after withdrawal.
+    for i in 2..20 loop
+     extra_id:=gen_random_uuid();r:=public.ly_n6_attachment(a,o,d,'n6_attachment_put',p||jsonb_build_object('attachment_id',extra_id));
+     if r->>'id' is distinct from extra_id::text then raise exception 'support quota premature rejection %',i;end if;
+    end loop;
+    if public.ly_n6_attachment(a,o,d,'n6_attachment_put',p||jsonb_build_object('attachment_id',gen_random_uuid())) is not null then raise exception 'support quota 21';end if;
+    if public.ly_n6_attachment(a,o,d,'n6_attachment_put',p)->>'id' is distinct from att::text then raise exception 'support quota idempotency';end if;
+    if public.ly_n6_attachment(a,o,d,'n6_attachment_withdraw',p)->>'withdrawn' is distinct from 'true' then raise exception 'support withdrawal';end if;
+    extra_id:=gen_random_uuid();if public.ly_n6_attachment(a,o,d,'n6_attachment_put',p||jsonb_build_object('attachment_id',extra_id))->>'id' is distinct from extra_id::text then raise exception 'support quota release';end if;
+    insert into public.ly_bill_subscription(org_id,room_count,paid_rooms,valid_until) values(o,1,1,now()+interval '1 day');
+    insert into public.ly_property_unit(id,org_id,site_id,label) values(unit_id,o,site,'Fixture unit');
+    insert into public.ly_n5_listing(id,org_id,unit_id,actor,title,description,city,neighborhood,rent,partner,state) values(listing_id,o,unit_id,a,'Fixture listing','Technical photo quota','Douala','Fixture',10000,true,'draft');
+    p:=jsonb_build_object('kind','listing_photo','object_id',listing_id,'mime','image/png','content',encode(decode('89504e470d0a1a0a','hex'),'base64'));
+    for i in 1..6 loop
+     extra_id:=gen_random_uuid();r:=public.ly_n6_attachment(a,o,d,'n6_attachment_put',p||jsonb_build_object('attachment_id',extra_id));
+     if r->>'id' is distinct from extra_id::text then raise exception 'photo quota premature rejection %',i;end if;
+    end loop;
+    if public.ly_n6_attachment(a,o,d,'n6_attachment_put',p||jsonb_build_object('attachment_id',gen_random_uuid())) is not null then raise exception 'photo quota 7';end if;
+    if public.ly_n6_attachment(a,o,d,'n6_attachment_put',p||jsonb_build_object('attachment_id',extra_id))->>'id' is distinct from extra_id::text then raise exception 'photo quota idempotency';end if;
     r:=public.ly_n6_workspace(a,o,d,'n6_locale_set','{"locale":"ar"}');if r->>'locale' is distinct from 'ar' or (select locale from public.ly_auth_accounts where id=a)<>'ar' then raise exception 'AR persistence';end if;
     if public.ly_n6_workspace(a,o,d,'n6_locale_set','{"locale":"xx"}') is not null then raise exception 'invalid locale';end if;
    end if;

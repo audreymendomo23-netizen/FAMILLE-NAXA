@@ -278,7 +278,7 @@ begin
  end if;return false;
 end $f$;
 create function public.ly_n6_attachment(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
-declare k text; obj uuid; eid uuid; content bytea; mt text; row_data public.ly_n6_media; target_org uuid; result jsonb;
+declare k text; obj uuid; eid uuid; content bytea; mt text; row_data public.ly_n6_media; target_org uuid; result jsonb; attachment_limit integer;
 begin
  if not public.ly_n6_account(p_actor,p_org,p_device) or jsonb_typeof(p) is distinct from 'object' then return null;end if;
  k:=p->>'kind';obj:=(p->>'object_id')::uuid;
@@ -295,7 +295,8 @@ begin
  perform pg_advisory_xact_lock(hashtextextended(k||obj::text,0));
  select * into row_data from public.ly_n6_media where id=eid;
  if found then if row_data.actor<>p_actor or row_data.object_id<>obj or row_data.kind<>k or row_data.mime<>mt or row_data.bytes<>content or row_data.withdrawn then return null;end if;return jsonb_build_object('id',eid);end if;
- if (select count(*) from public.ly_n6_media where object_id=obj and kind=k and not withdrawn)>=case when k='listing_photo' then 6 else 20 end then return null;end if;
+ attachment_limit:=case when k='listing_photo' then 6 else 20 end;
+ if (select count(*) from public.ly_n6_media where object_id=obj and kind=k and not withdrawn)>=attachment_limit then return null;end if;
  target_org:=p_org;
  if k='maintenance_proof' then select org_id into target_org from public.ly_n5_maintenance_request where id=obj;elsif k='support_attachment' then select org_id into target_org from public.ly_n6_ticket where id=obj;end if;
  insert into public.ly_n6_media(id,org_id,object_id,kind,actor,mime,bytes) values(eid,target_org,obj,k,p_actor,mt,content);

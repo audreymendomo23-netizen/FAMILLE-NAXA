@@ -9,7 +9,30 @@ on:
 permissions:
   contents: read
 jobs:
+  schema-preflight:
+    name: PostgreSQL 17 — compile N1-N6 and inspect catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_n6
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_n6"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile full schema and verify object inventory and access boundaries
+        run: |
+          set -euo pipefail
+          { echo 'set check_function_bodies=on; create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql docs/loyable/qualification/n6/schema.sql docs/loyable/qualification/n6/schema-preflight.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n6 -v ON_ERROR_STOP=1
   database:
+    needs: schema-preflight
     name: SQL — ${{ matrix.domain }}
     strategy:
       fail-fast: false
@@ -38,6 +61,7 @@ jobs:
           set -euo pipefail
           { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql docs/loyable/qualification/n6/schema.sql; printf "select set_config('loyable.technical_domain','%s',false);\n" "$DOMAIN"; cat docs/loyable/qualification/n6/technical-test.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n6 -v ON_ERROR_STOP=1
   transport:
+    needs: schema-preflight
     name: JS — ${{ matrix.domain }}
     strategy:
       fail-fast: false
