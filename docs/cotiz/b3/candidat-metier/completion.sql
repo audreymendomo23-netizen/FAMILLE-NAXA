@@ -235,7 +235,7 @@ begin
  select jsonb_build_object('cycle_id',cy.id,'rules_version',cy.rules_version,'member_id',u,'issuer',p_actor,'closed_at',cy.closed_at,
  'obligations',(select count(*) from public.cz_b2_obligations o where o.cycle_id=eid and o.member_id=u),
  'paid_on_time',(select count(*) from public.cz_b2_obligations o where o.cycle_id=eid and o.member_id=u and (select coalesce(sum(x.amount_xaf),0) from public.cz_b2_declarations x where x.obligation_id=o.id and x.state='confirmed' and x.verified_at::date<=o.due)>=o.amount_xaf),
- 'honoured_turns',(select count(*) from public.cz_b2_turns x where x.cycle_id=eid and x.member_id=u and x.state='remitted' and x.acknowledged_at is not null),'notice','Attestation documentaire, aucune garantie financière') into j from public.cz_b2_cycles cy where cy.id=eid;
+ 'honoured_turns',(select count(*) from public.cz_b2_turns x where x.cycle_id=eid and x.member_id=u and x.state='remitted' and x.acknowledged_at is not null),'meetings_attended',(select count(*) from attendance aa join records mm on mm.id=aa.meeting_id join documents dd on dd.record_id in (select id from records where parent_id=mm.id and kind='minutes') where mm.group_id=g and aa.member_id=u and aa.state='present' and mm.payload->>'cycle_id'=eid::text),'notice','Attestation documentaire, aucune garantie financière') into j from public.cz_b2_cycles cy where cy.id=eid;
  j:=j||jsonb_build_object('on_time_percent',case when (j->>'obligations')::int>0 then round(100.0*(j->>'paid_on_time')::int/(j->>'obligations')::int,2) else null end,'issued_at',now());
  insert into certificates(group_id,cycle_id,member_id,issuer,facts,fingerprint) values(g,eid,u,p_actor,j,encode(sha256(convert_to(j::text,'UTF8')),'hex')) on conflict(cycle_id,member_id) do nothing returning id into target;
  if target is null then select id into target from certificates where cycle_id=eid and member_id=u;end if;
@@ -264,7 +264,7 @@ begin
  where x.plan_id=pid and x.old_mandate=mid and (x.new_member=p_actor or exists(select 1 from public.cz_b1_mandates m where m.id=x.old_mandate and m.member_id=p_actor));
  if not found then raise exception 'forbidden';end if;
  elsif p_action='handover_approve' then
- if hp.state<>'pending' or not privileged or hp.proposer=p_actor or exists(select 1 from handover_items x join public.cz_b1_mandates m on m.id=x.old_mandate where x.plan_id=pid and (not x.old_consent or not x.new_consent or x.new_member=p_actor or m.member_id=p_actor)) or p_payload->>'conflicts_checked' is distinct from 'true' then raise exception 'forbidden';end if;
+ if hp.state<>'pending' or not (privileged or has_role(g,p_actor,array['controller','auditor'])) or hp.proposer=p_actor or exists(select 1 from handover_items x join public.cz_b1_mandates m on m.id=x.old_mandate where x.plan_id=pid and (not x.old_consent or not x.new_consent or x.new_member=p_actor or m.member_id=p_actor)) or p_payload->>'conflicts_checked' is distinct from 'true' then raise exception 'forbidden';end if;
  j:=coalesce(p_payload->'cash_inventory','[]');if jsonb_typeof(j)<>'array' then raise exception 'invalid_inventory';end if;
  for v in select value from jsonb_array_elements(j) loop
  mid:=(v->>'cashbox_id')::uuid;
@@ -276,12 +276,31 @@ begin
  if exists(select 1 from public.cz_b2_cashboxes b join public.cz_b2_cycles cy on cy.id=b.cycle_id join public.cz_b1_mandates m on m.member_id=b.responsible join handover_items h on h.old_mandate=m.id where cy.group_id=g and cy.state='open' and h.plan_id=pid and m.role in ('treasurer','contributions') and not exists(select 1 from handover_cash x where x.plan_id=pid and x.cashbox_id=b.id)) then raise exception 'missing_cash_inventory';end if;
  update handover_plans set state='approved',reviewer=p_actor,approved_at=now() where id=pid;
  else
- if hp.state<>'approved' or hp.effective_at>now() or not privileged or hp.reviewer is distinct from p_actor or not exists(select 1 from public.cz_b1_groups where id=g and version=hp.rule_version) then raise exception 'invalid_apply';end if;
- -- Existing B1 creator bypass and B2 responsibility transfers are deliberately fail-closed until their compatible domain rules exist.
- if exists(select 1 from handover_items x join public.cz_b1_mandates m on m.id=x.old_mandate join public.cz_b1_groups gg on gg.id=g where x.plan_id=pid and (m.member_id=gg.creator or m.role in ('treasurer','contributions'))) then raise exception 'legacy_or_financial_handover_requires_compatible_authorization';end if;
+ if hp.state<>'approved' or hp.effective_at>now() or not (privileged or has_role(g,p_actor,array['controller','auditor'])) or hp.reviewer is distinct from p_actor or not exists(select 1 from public.cz_b1_groups where id=g and version=hp.rule_version) then raise exception 'invalid_apply';end if;
+ -- B1 creator bypass cannot be revoked by a mandate mutation alone. Do not claim its transfer.
+ if exists(select 1 from handover_items x join public.cz_b1_mandates m on m.id=x.old_mandate join public.cz_b1_groups gg on gg.id=g where x.plan_id=pid and m.member_id=gg.creator) then raise exception 'legacy_creator_authorization_requires_b1_arbitration';end if;
  if exists(select 1 from handover_items x join public.cz_b1_mandates m on m.id=x.old_mandate join elections ee on ee.id=x.election_id where x.plan_id=pid and (m.state<>'accepted' or coalesce(m.expires_at<=now(),false) or not member_ok(g,x.new_member) or ee.state<>'final' or exists(select 1 from records ap where ap.group_id=g and ap.kind='appeal' and ap.payload->>'election_id'=ee.id::text and ap.state<>'closed') or not x.new_consent or not x.old_consent)) then raise exception 'stale_plan';end if;
  if exists(select 1 from handover_items x join public.cz_b1_mandates m on m.id=x.old_mandate join public.cz_b1_mandates other on other.group_id=g and other.member_id=x.new_member and other.state='accepted' and (other.expires_at is null or other.expires_at>now()) where x.plan_id=pid and (other.role=m.role or (m.role='controller' and other.role in ('treasurer','contributions')) or (m.role in ('treasurer','contributions') and other.role='controller')) and not exists(select 1 from handover_items y where y.plan_id=pid and y.old_mandate=other.id)) then raise exception 'incompatible_roles';end if;
  if exists(select 1 from handover_items a join handover_items b on a.plan_id=b.plan_id and a.new_member=b.new_member and a.old_mandate<>b.old_mandate join public.cz_b1_mandates m on m.id=a.old_mandate join public.cz_b1_mandates n on n.id=b.old_mandate where a.plan_id=pid and (m.role=n.role or (m.role='controller' and n.role in ('treasurer','contributions')))) then raise exception 'incompatible_roles';end if;
+ -- Finance rows are locked and rechecked in the same transaction as the office transfer.
+ -- Reuse B2's responsibility table; never change balances or move money.
+ for hi in select b.id cashbox_id,b.responsible,h.new_member,m.member_id previous_member,cy.id cycle_id,cy.rules_version,cy.state cycle_state
+ from public.cz_b2_cashboxes b join public.cz_b2_cycles cy on cy.id=b.cycle_id
+ join public.cz_b1_mandates m on m.member_id=b.responsible join handover_items h on h.old_mandate=m.id
+ where cy.group_id=g and cy.state='open' and h.plan_id=pid and m.role in ('treasurer','contributions')
+ order by b.id for update of b,cy loop
+ if hi.rules_version<>hp.rule_version or not has_role(g,p_actor,array['controller','auditor']) or has_role(g,p_actor,array['president','treasurer','contributions']) or p_actor in (hp.proposer,hi.previous_member,hi.new_member) then raise exception 'financial_reviewer_required';end if;
+ if (select count(distinct x.new_member) from handover_items x join public.cz_b1_mandates mm on mm.id=x.old_mandate where x.plan_id=pid and mm.member_id=hi.previous_member and mm.role in ('treasurer','contributions'))<>1 then raise exception 'ambiguous_cash_assignment';end if;
+ if not exists(select 1 from public.cz_b1_profiles p where p.id=hi.new_member and p.verified and p.phone_verified) then raise exception 'financial_holder_unverified';end if;
+ if exists(select 1 from public.cz_b2_cash_movements x where x.cashbox_id=hi.cashbox_id and x.state='pending') or exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=hi.cashbox_id and x.state in ('pending','difference')) or exists(select 1 from public.cz_b2_cash_periods x where x.cashbox_id=hi.cashbox_id and x.state='pending') or exists(select 1 from public.cz_b2_cash_responsibility x where x.cashbox_id=hi.cashbox_id and x.state in ('pending','accepted')) then raise exception 'cash_work_pending';end if;
+ select coalesce(sum(case when x.direction='in' then x.amount_xaf else -x.amount_xaf end),0) into amount from public.cz_b2_cash_movements x where x.cashbox_id=hi.cashbox_id and x.state='confirmed';
+ if not exists(select 1 from handover_cash hc where hc.plan_id=pid and hc.cashbox_id=hi.cashbox_id and hc.expected_xaf=amount and hc.observed_xaf=amount)
+ or not exists(select 1 from public.cz_b2_cash_counts x where x.cashbox_id=hi.cashbox_id and x.state='matched' and x.expected_xaf=amount and x.observed_xaf=amount and x.verified_at>=coalesce((select max(y.decided_at) from public.cz_b2_cash_movements y where y.cashbox_id=hi.cashbox_id and y.state='confirmed'),'-infinity'::timestamptz)) then raise exception 'cash_inventory_stale';end if;
+ insert into public.cz_b2_cash_responsibility(cashbox_id,previous_member,next_member,proposed_by,reason,accepted_at,reviewed_by,reviewed_at,state)
+ values(hi.cashbox_id,hi.previous_member,hi.new_member,hp.proposer,'Passation B3 '||pid::text,hp.approved_at,p_actor,now(),'approved');
+ update public.cz_b2_cashboxes set responsible=hi.new_member where id=hi.cashbox_id and responsible=hi.previous_member;
+ if not found then raise exception 'cash_holder_changed';end if;
+ end loop;
  update public.cz_b1_mandates set state='revoked' where id in (select old_mandate from handover_items where plan_id=pid);
  for hi in select x.*,m.role,m.expires_at from handover_items x join public.cz_b1_mandates m on m.id=x.old_mandate where x.plan_id=pid loop
  insert into public.cz_b1_mandates(group_id,member_id,role,state,expires_at) values(g,hi.new_member,hi.role,'accepted',hi.expires_at) returning id into mid;

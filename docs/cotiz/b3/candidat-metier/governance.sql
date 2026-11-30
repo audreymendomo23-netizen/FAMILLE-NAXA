@@ -165,7 +165,7 @@ begin
  elsif p_action='notice' or p_action='attendance' or p_action='quorum' then
  if not privileged then raise exception 'forbidden';end if;
  mid:=(p_payload->>'event_id')::uuid;select * into r from records where id=mid and group_id=g and records.kind='meeting' for update;
- if not found or r.state not in ('draft','scheduled','held') then raise exception 'invalid_meeting';end if;
+ if not found or r.state not in ('draft','scheduled','held') or exists(select 1 from records z where z.parent_id=mid and z.kind='minutes' and z.state='published') then raise exception 'invalid_or_finalized_meeting';end if;
  if p_action='notice' then
  if jsonb_typeof(p_payload->'recipients') is distinct from 'array' or jsonb_array_length(p_payload->'recipients')=0 then raise exception 'invalid_recipients';end if;
  for c_id in select value::uuid from jsonb_array_elements_text(p_payload->'recipients') loop
