@@ -184,3 +184,62 @@ Contrôle 112631a1 : B5–B6 46438187206, 14/14 jobs SUCCESS (SQL owner-tools 14
 
 ### CAP-35/CAP-36/B7 — cohérence et reprise (30/11/2026)
 Contrôle b09d3efe : huit workflows terminés SUCCESS, huit en cours, aucun nouveau échec ; B5–B6 46439534349 14/14 jobs SUCCESS, SQL owner-tools 141920766197, JS 141920766059. Candidat : export/comparaison registre verrouillé sur les 58 tables comme restauration, refus si contention NOWAIT ; préflight N4 de tous fichiers existants avant la première écriture, vérification métadonnées après écriture, tests interruption/reprise sans doublon ni écrasement, test rejet de chacune des 58 collections manquantes et des sessions étrangères. CAP-36 : validation des types, cohérence agrégats/marge/occupation et période sur Web/Android ; aucune donnée manquante remplacée par zéro ; tests JS chiffres et valeurs invalides. Relance B7 via marqueurs ; nouveau SHA à qualifier. Limites persistantes : restauration intégrale sur infrastructure neuve (attestation et identités), réconciliation des droits actifs, volumétrie au-delà des plafonds, planification durable autorisée, recette réelle Drive, relecture Fulfulde et exhaustivité CAP-01–40. Pas de vert intégral, pas de B8 ni déploiement ni nouveaux frais.
+
+
+## SYNTHÈSE DES ACQUIS VALIDÉS — contrôle du 30/11/2026
+
+**Règle de continuité : conserver les acquis verts, ne pas les reconstruire et ne pas confondre recette réussie avec couverture exhaustive.** Les preuves ci-dessous sont attachées à leur SHA exact ; une campagne plus récente encore en cours ne supprime pas une preuve historique, mais ne permet pas non plus de déclarer la nouvelle révision entièrement verte.
+
+### 1. Référence commune de qualification B7 — 16ad2483
+Les 15 workflows de qualification requis ont tous atteint SUCCESS sur la même révision 16ad248385f8de12112ed3f7841604937b7b1570. Le gate d'agrégation est distinct et son état figure ci-dessous ; le vert global B7 reste conditionné à la couverture résiduelle, même si le replay passe.
+
+| Workflow | Preuve GitHub | Statut observé |
+|---|---|---|
+| LOYABLE N6 — notification routing contract | [46438957380](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438957380) | VERT — SUCCESS |
+| LOYABLE N5 — tenant and maintenance foundation | [46438957104](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438957104) | VERT — SUCCESS |
+| LOYABLE N4 — real property rent ledger | [46438957176](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438957176) | VERT — SUCCESS |
+| LOYABLE — Firebase Android configured build | [46438956959](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438956959) | VERT — SUCCESS |
+| LOYABLE — exact marketing sticker qualification | [46438956916](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438956916) | VERT — SUCCESS |
+| LOYABLE B5-B6 — bulk technical qualification | [46438958972](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438958972) | VERT — SUCCESS |
+| LOYABLE N1 — isolated foundation | [46438957713](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438957713) | VERT — SUCCESS |
+| LOYABLE — NAXA SERVICES dual application bridge | [46438956843](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438956843) | VERT — SUCCESS |
+| LOYABLE N3 — isolated sync receipts | [46438957052](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438957052) | VERT — SUCCESS |
+| LOYABLE N2 — PostgreSQL commercial qualification | [46438957287](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438957287) | VERT — SUCCESS |
+| LOYABLE N0 — isolated qualification | [46438957125](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438957125) | VERT — SUCCESS |
+| LOYABLE — validations applicatives interconnexions et arabe | [46438957029](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438957029) | VERT — SUCCESS |
+| LOYABLE N1 — Android device qualification | [46438957188](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438957188) | VERT — SUCCESS |
+| LOYABLE N1 — local Supabase Auth | [46438956794](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438956794) | VERT — SUCCESS |
+| LOYABLE N1 — real native operator and tenant journeys | [46438957059](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438957059) | VERT — SUCCESS |
+| LOYABLE B7 — common revision qualification gate | [46438957156](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46438957156) | VERT — SUCCESS |
+
+### 2. Acquis CAP-35/CAP-36 à préserver
+- VERT technique sur b09d3efe : B5–B6 [46439534349](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46439534349), 14/14 jobs SUCCESS, compilation PostgreSQL et huit domaines SQL, cinq domaines JS, dont owner-tools SQL 141920766197 et JS 141920766059. Registre v4 de 58 collections, attestation, contrôle ACL, aperçu et restauration non destructive, rejet archive modifiée, rejeu sans doublon ; métadonnées photo N4 et dépendance site récupérées sur fixtures ; garde des relations actives et accès tiers ; tests de projection des pièces et récupération privée N4/N6 sur périmètre testé. Ce n'est pas une preuve positive individuelle des 58 collections.
+- Marqueurs SQL effectivement relevés : NOTICE:  LOYABLE_CAP35_DEPENDENCY_PREVIEW_PASS ; NOTICE:  LOYABLE_CAP35_N4_METADATA_RESTORE_PASS ; NOTICE:  LOYABLE_CAP35_N4_DOCUMENT_SCOPE_PASS ; NOTICE:  LOYABLE_CAP35_BUSINESS_RESTORE_PASS ; NOTICE:  LOYABLE_CAP35_MARKET_RESTORE_PASS ; NOTICE:  LOYABLE_CAP35_36_OWNER_TOOLS_PASS.
+- JS owner-tools : tests 16 ; pass 16 ; fail 0 ; skipped 0.
+- VERT Android Drive sur 84beb5be : 46436637531 / 141910275051, 8 scénarios transport + 7 UI sans skip, Google simulé ; Firebase et parcours natifs SUCCESS sur cette référence. Ne pas confondre avec Google OAuth réel ni APK signé permanent.
+- VERT CAP-36 technique : agrégats de période/site, comparaison, marge indicative distincte de trésorerie, refus période invalide, vocabulaire FR/EN/AR/FF candidat, refus des demandes d'action et données invalides, calculs déterministes. Qualification SQL/JS ciblée réussie ; relecture linguistique et exhaustivité applicative restent distinctes.
+
+### 3. Révision de développement courante 9d10f66f — 8/16 SUCCESS, 8 non terminés, 0 non verts terminés
+| Workflow | Preuve GitHub | Statut observé |
+|---|---|---|
+| LOYABLE N1 — Android device qualification | [46440411030](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440411030) | JAUNE — in_progress |
+| LOYABLE — validations applicatives interconnexions et arabe | [46440411045](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440411045) | JAUNE — in_progress |
+| LOYABLE N1 — local Supabase Auth | [46440411114](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440411114) | JAUNE — in_progress |
+| LOYABLE N1 — real native operator and tenant journeys | [46440410930](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440410930) | JAUNE — in_progress |
+| LOYABLE — exact marketing sticker qualification | [46440411039](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440411039) | VERT — SUCCESS |
+| LOYABLE B7 — common revision qualification gate | [46440410719](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440410719) | JAUNE — in_progress |
+| LOYABLE N6 — notification routing contract | [46440410810](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440410810) | VERT — SUCCESS |
+| LOYABLE — Firebase Android configured build | [46440411010](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440411010) | JAUNE — in_progress |
+| LOYABLE N2 — PostgreSQL commercial qualification | [46440410943](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440410943) | VERT — SUCCESS |
+| LOYABLE N1 — isolated foundation | [46440411278](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440411278) | JAUNE — in_progress |
+| LOYABLE N0 — isolated qualification | [46440410731](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440410731) | VERT — SUCCESS |
+| LOYABLE N3 — isolated sync receipts | [46440410976](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440410976) | VERT — SUCCESS |
+| LOYABLE N4 — real property rent ledger | [46440410875](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440410875) | VERT — SUCCESS |
+| LOYABLE — NAXA SERVICES dual application bridge | [46440411040](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440411040) | JAUNE — in_progress |
+| LOYABLE N5 — tenant and maintenance foundation | [46440410872](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440410872) | VERT — SUCCESS |
+| LOYABLE B5-B6 — bulk technical qualification | [46440410774](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46440410774) | VERT — SUCCESS |
+
+Les nouveaux contrôles de cohérence du snapshot, reprise après interruption, couverture structurelle de 58 collections et validation chiffrée sont construits, mais ne sont verts qu'après preuve sur cette révision. Révision b09d3efe : 13/16 SUCCESS, 2 non terminés, 1 non verts terminés ; fondation Android 46439534471 relancée tentative 2 après saturation Maven 429, gate 46439534387 en échec à la suite de ce rouge. Ne pas présenter la relance comme réussite.
+
+### 4. Reste à fermer sans régression
+CAP-35 : restauration sur infrastructure neuve, attestations et identités, réconciliation des droits actifs, planification durable sans export de secrets, archives au-delà des plafonds, parcours réels OAuth/Drive et interopérabilité, couverture positive de toutes les collections et interactions. CAP-36 : qualification numérique/UI exhaustive, contrôle des périodes et sites, validation humaine des langues. B7 : traçabilité CAP-01–40, interactions non couvertes et preuves de parité. B8 distinct : signature permanente et preuves externes reportées conformément à l'arbitrage propriétaire ; aucune publication autorisée. Cette mise à jour est documentaire uniquement, sans modification de code, relance manuelle ni frais supplémentaires.
