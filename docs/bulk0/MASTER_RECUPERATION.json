@@ -905,5 +905,88 @@
       }
     ],
     "rule": "Conserver la liste positive V1.0, exceptions explicites et CDC historique; aucun cumul de SHA ni portage en BULK0."
+  },
+  "continuity_checkpoint_31": {
+    "evidence": "evidence/continuity-review-31.json",
+    "full": 8,
+    "total": 8,
+    "remaining": [],
+    "new_reviews": [
+      {
+        "app": "LOYABLE",
+        "path": "docs/loyable/LOYABLE_CONTINUITE.md",
+        "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+        "blob": "1ccb2706152114389a822bf8eeb362f1080b3fb5",
+        "lines": 2216,
+        "full_ranges": [
+          [
+            1,
+            100
+          ],
+          [
+            101,
+            300
+          ],
+          [
+            301,
+            500
+          ],
+          [
+            501,
+            700
+          ],
+          [
+            701,
+            850
+          ],
+          [
+            851,
+            1000
+          ],
+          [
+            1001,
+            1150
+          ],
+          [
+            1151,
+            1300
+          ],
+          [
+            1301,
+            1450
+          ],
+          [
+            1451,
+            1600
+          ],
+          [
+            1601,
+            1750
+          ],
+          [
+            1751,
+            1900
+          ],
+          [
+            1901,
+            2050
+          ],
+          [
+            2051,
+            2216
+          ]
+        ],
+        "findings": [
+          "L1–500 : quatre espaces, locative externe déclarée et confirmation humaine, reçu chaque règlement confirmé/quittance période soldée; maintenance affectée volontairement seulement Réparation/Menuiserie, données minimales et identités indépendantes, étapes et devis versionnés. Aucun état des lieux. Publication non partenaire assistée 2000/6 +500, deux mois calendaires, quota cumulatif/simultané et renouvellement non arbitrés.",
+          "L501–850 : une souscription par organisation, 1000 FCFA/chambre, suspension sans grâce, alerte H−72, maintien accès locataire et maintenance en attente; 3 filleuls payés distincts = mois crédit non monétaire, QR referral actif seulement abonnement actif. SLA validé §19, capacité réelle distincte. QR universel public et QR bailleur stable filtre, aucun secret/PII ni authentification; identité locataire personnelle, invitation et fin de relation sans déconnexion des autres. Auth interne sans OTP/email, AAL2 opérateur distinct.",
+          "L851–1300 : sticker officiel sans By, nom bailleur si financement attesté. N4 archives immuables reçus/quittances/cautions/avances/remboursements/charges distincts, preuve privée et ACL, pas de double encaissement ni fiscalité certifiée. 44 lignes historiques ne sont pas le dénominateur du CDC. Contrats versionnés et révocables, maintien lecture autorisée lors suspension; stockage et preuves physiques/hébergées distincts.",
+          "L1301–1600 : 16 sous-fonctions initialement sans assertion dédiée malgré replays verts; extension des preuves ultérieures. Commission seulement convention approuvée, forfait ou taux contractuel, pas de transfert. WhatsApp wa.me manuel sans signature NAXA ni promesse livraison, contact locataire et non contact urgence. Email contact@naxa.cm, signature/logo NAXA, PDF et cadence J−3/J/J+3/J+7/J+15, arrêt à séparation par relation y compris retry/late paiement; conservation archives. §128/129 : 8 architectures indépendantes, Access monosite simple, Premium multisite ou option, tarif Premium non arbitré; manager limité actions/site, associé lecture seule métier, parts <=100%, fonds tiers/cautions exclus.",
+          "L1601–1900 : matrices historiques 2805 HTTP B1–4, 2148 B5 et 38 complémentaires avec fixtures externes; pas de qualification hébergée ni couverture intégrale. NAXA module vidéo interne supplante intégration obligatoire à l'app SECURITY autonome; 4 langues FR/EN/FF/AR RTL, documents EN/FF/AR manquants au relevé. Pont prestataire signé et SQL dual-schema, branche dédiée 13bdd4e6, ne pas écraser v41 hébergée. Aucun transport réel. Les cinq tâches ont été désactivées sur ordre. Marketplace public /marketplace autonome, GPS facultatif confirmé et confidentialité, budget caution, proposition privée Oui/Non sans engagement, WhatsApp manuel, publication explicite, pas de favoris/réservation/comparateur. Protection serveur métadonnées avant exposition.",
+          "L1901–2050 : 28/28 jobs historiques répartis entre 6c43e3ab/20445079, non SHA unique; acquis CAP24–30 locaux conservés. CAP35 Drive personnel chiffré AES-GCM/PBKDF2, v1 11, v2 45, v3 53, v4 58 collections; restauration attestée non destructive, pièces N4/N6, garde de droits. Infrastructure neuve, identités/permissions, volumes/planification et preuve réelle encore distincts. Android 8 transport+7 UI simulés, OAuth réel et signature permanente reportés B8, ne pas régénérer clé.",
+          "L2051–2216 : 9d10f66f 16/16 workflows/49 jobs historiques et c899766b 16/16, nouvelle matrice 17 workflows; dernier état 4ea5f488 15/17, 228 échecs GET shard0 (banc Request GET/HEAD avec body), correction e015f4a8 sans résultat terminal dans source. CAP36 déterministe 12 signaux, Gemini facultatif codes seulement pour bailleur, quota atomique 1/min et 20/j UTC; public 20 messages/IP/j Africa/Douala, HMAC, nonce, consentement, anti-rafale/Turnstile et recherche réelle bornée. Pas de données inventées ni mutations financières. Secret déclaré par porteur non vérifié; 0/4 RPC préflight historique, aucune Edge LOYABLE, pas d'installation aveugle, gratuité non démontrée. Configuration noms/statuts seulement."
+        ]
+      }
+    ],
+    "rule": "Préserver les décisions les plus récentes, les périmètres exacts des preuves et les réserves externes; aucune reconstruction ni qualification par cumul."
   }
 }

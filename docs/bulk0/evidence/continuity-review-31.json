@@ -1,0 +1,551 @@
+{
+  "date": "2026-12-01",
+  "parent": "435c12d762fdbfd862af1914d37351808eada805",
+  "method": "Lecture de plages contiguës; sorties longues WIDEMEET/COTIZ/SECURITY bornées, une sortie SECURITY tronquée relue sur la plage manquante; liens répétitifs et SHA parfois abrégés à l'affichage, références source originales immuables. BOOTIK acquis au checkpoint 27.; checkpoint29: GRILLAD et ZIPPLE lus par plages contiguës, liens répétitifs et SHA abrégés à l'affichage, sens et états conservés.; checkpoint30: NAXA SERVICES lu par plages contiguës; relecture L1290–1335 pour sortie tronquée, liens GitHub répétitifs et SHA longs abrégés seulement à l'affichage.; checkpoint31: LOYABLE L1–2216 lues par plages contiguës; L2115–2158 relues après troncature, liens répétitifs abrégés seulement à l'affichage.",
+  "rows": [
+    {
+      "app": "NAXA SERVICES",
+      "blob": "2f9db4349c7aa079859bf52e31e2ab08fdc0390e",
+      "lines": 2090,
+      "scan_range": [
+        1,
+        2068
+      ],
+      "candidates": 298,
+      "headings": 250,
+      "semantic_status": "FULL_TEXT_REVIEWED",
+      "full_ranges": [
+        [
+          1,
+          110
+        ],
+        [
+          111,
+          240
+        ],
+        [
+          241,
+          380
+        ],
+        [
+          381,
+          500
+        ],
+        [
+          501,
+          650
+        ],
+        [
+          651,
+          770
+        ],
+        [
+          771,
+          875
+        ],
+        [
+          876,
+          1000
+        ],
+        [
+          1001,
+          1120
+        ],
+        [
+          1121,
+          1240
+        ],
+        [
+          1241,
+          1360
+        ],
+        [
+          1361,
+          1460
+        ],
+        [
+          1461,
+          1560
+        ],
+        [
+          1561,
+          1660
+        ],
+        [
+          1661,
+          1760
+        ],
+        [
+          1761,
+          1840
+        ],
+        [
+          1841,
+          1920
+        ],
+        [
+          1921,
+          2000
+        ],
+        [
+          2001,
+          2090
+        ]
+      ],
+      "findings": [
+        "L1–650 : conserver les 55 points outbox et leur classification, 92 actions Android/Edge (93 avec cash_register.created Web), N1/N2/N3 historiques qualifiés; receipt transactionnel, UUID stable et idempotence, advance pressing cash lié à session de caisse, pas de CA avant prestation. N4 et qualification cible distinctes.",
+        "L651–1240 : paiement client externe manuel, abonnement seul numérique par double preuve indépendante sans API de collecte client, pas de transfert ni frais automatiques; séparation pharmacie/FAMILLE-NAXA, historique RLS/Storage/FCM validate_only et restaurations isolées, pas de preuve actuelle hébergée. Auth interne, protection des générations, trilingue non certifié intégralement, empreinte de signature indépendante et ancienne clé exposée non réutilisable.",
+        "L1241–1760 : GPS B/C arrivée/départ obligatoire, selfie selon politique cumulée, poste et rôle limités, anti-rejeu/staging privé, aucune surveillance continue; planning autorisé, revue RH sans sanction ni paiement automatique; média et consentement distincts; offline chiffré sans réattribuer propriétaire et sans extrapoler après reboot; 39/39 cycles 13 profils x 3 modes, 10 contrôles confidentialité rémunérations, règles commissions explicites facultatives, jamais de taux imposé.",
+        "L1761–1920 : v24–v32 commission paramétrable, rapprochement différé, allocations multiligne/partage, extournes plafonnées, traitement événementiel candidat; bilan jour/semaine/mois/année et trois moments, archives privées, Q&A local déterministe, pas de faux zéro ni IA simulée. Ne pas compter ces candidats comme qualifiés; tests historiques distincts et réserves de parité/native/cible.",
+        "L1921–2090 : décision 28/11 gel V1.0 sur liste positive des parcours prouvés, reports V1.1 sans supprimer CDC/43 réserves/tests; exceptions explicites pointage avancé, FAQ interactive trilingue, support central bidirectionnel consenti et SECURITY; réunions internes demeurent reportées. B1-05 isolé qualifié sur a381466 et 0a6af9d, nettoyage cible et deux téléphones physiques ouverts. Matrice 0a6af9d 8/43 (B1 2, B2 1, B3 2, B4 2, B5 1, B6 0), B5-08 perdu vs ancien SHA; 9 critères distincts historiques ≠ 9 verts sur SHA. Natif B4-03 candidat non terminal. Objectif 20 nouveaux PASS_SCOPED est règle de branche de construction, pas une autorisation de CI ni de développement en BULK0."
+      ],
+      "path": "docs/naxa-services/NAXA_SERVICES_CONTINUITY_2026-11-21.md",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5"
+    },
+    {
+      "app": "ZIPPLE",
+      "blob": "c01a6e3b6f009fa41555c72530991c712a244930",
+      "lines": 959,
+      "scan_range": [
+        1,
+        932
+      ],
+      "candidates": 160,
+      "headings": 138,
+      "semantic_status": "FULL_TEXT_REVIEWED",
+      "full_ranges": [
+        [
+          1,
+          100
+        ],
+        [
+          101,
+          200
+        ],
+        [
+          201,
+          275
+        ],
+        [
+          276,
+          350
+        ],
+        [
+          351,
+          435
+        ],
+        [
+          436,
+          520
+        ],
+        [
+          521,
+          610
+        ],
+        [
+          611,
+          690
+        ],
+        [
+          691,
+          770
+        ],
+        [
+          771,
+          850
+        ],
+        [
+          851,
+          959
+        ]
+      ],
+      "findings": [
+        "Auth locale GoTrue/Edge/PG, PIN/Room/WorkManager, MFA recovery AAL2, Cloudflare Pages uniquement, cookie HttpOnly Secure SameSite Strict; hébergé négatif ≠ positif. Access 5000/50000 mono-compte, Premium 18000/180000; 5 paiements filleuls qualifiés.",
+        "Stock FEFO, coût exact/inconnu explicite, version recette, consigne physique vs financière, transferts, crédit/retour, revue offline append-only, fiscalité configurée sans taux inventé; scan matériel et comptabilité réglementaire non validés.",
+        "Restaurant livraison externe distincte du Snack-Bar remis sur place par personnel autorisé. QR anonyme scopé, carte fidélité et parrainage séparés, reçu PDF après règlement intégral et jeton valide, aucun accès tiers. be602278 gate local B2 vérifié historiquement, 46/46 SQL; preuve physique externe distincte.",
+        "RH GPS ponctuel, approbations séparées, pas paie/virement; fidélité non financière, annulation/restauration append-only; OCR image local et correction humaine, assistant règles sans génération, dictée locale sans cloud; support humain interne non Livechat central. Livraison pilote sans commande/encaissement réel.",
+        "179 scénarios distincts, 75 V/71 P/10 A/23 D historiques; dernier rapport 134 NO_INDEPENDENT_SCENARIO +21 PARTIAL+1 INTEGRATED_SUITE+23 BLOCKED_EXTERNAL, bulk_closed=false. 180 fichiers donneurs matérialisés (154 Famille+26 NAXA), 35/104 critères partiels, 69 restants; 23 externes inclus; ne pas assimiler source à intégration.",
+        "Dernier contrôle historique b057bd08, 6/7 workflows, 46504107376 9/14 jobs, API1–4 matrice oublie finance_backup_manifest/export/restore, Web notifications timeout relatif non prouvé; 53/53 isolé, marqueur ZIPPLE_LOYABLE_FINANCE_BACKUP_REPAIR_PASS. Archive limitée justificatifs 200/4Mio; pas métier global/Drive. Passe 1 ouverte, 2/3 non lancées. Ne pas corriger ni relancer en BULK0."
+      ],
+      "path": "docs/apps/zipple/CONTINUITE_ZIPPLE.md",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01"
+    },
+    {
+      "app": "LOYABLE",
+      "blob": "1ccb2706152114389a822bf8eeb362f1080b3fb5",
+      "lines": 2216,
+      "scan_range": [
+        1,
+        2174
+      ],
+      "candidates": 312,
+      "headings": 285,
+      "semantic_status": "FULL_TEXT_REVIEWED",
+      "full_ranges": [
+        [
+          1,
+          100
+        ],
+        [
+          101,
+          300
+        ],
+        [
+          301,
+          500
+        ],
+        [
+          501,
+          700
+        ],
+        [
+          701,
+          850
+        ],
+        [
+          851,
+          1000
+        ],
+        [
+          1001,
+          1150
+        ],
+        [
+          1151,
+          1300
+        ],
+        [
+          1301,
+          1450
+        ],
+        [
+          1451,
+          1600
+        ],
+        [
+          1601,
+          1750
+        ],
+        [
+          1751,
+          1900
+        ],
+        [
+          1901,
+          2050
+        ],
+        [
+          2051,
+          2216
+        ]
+      ],
+      "findings": [
+        "L1–500 : quatre espaces, locative externe déclarée et confirmation humaine, reçu chaque règlement confirmé/quittance période soldée; maintenance affectée volontairement seulement Réparation/Menuiserie, données minimales et identités indépendantes, étapes et devis versionnés. Aucun état des lieux. Publication non partenaire assistée 2000/6 +500, deux mois calendaires, quota cumulatif/simultané et renouvellement non arbitrés.",
+        "L501–850 : une souscription par organisation, 1000 FCFA/chambre, suspension sans grâce, alerte H−72, maintien accès locataire et maintenance en attente; 3 filleuls payés distincts = mois crédit non monétaire, QR referral actif seulement abonnement actif. SLA validé §19, capacité réelle distincte. QR universel public et QR bailleur stable filtre, aucun secret/PII ni authentification; identité locataire personnelle, invitation et fin de relation sans déconnexion des autres. Auth interne sans OTP/email, AAL2 opérateur distinct.",
+        "L851–1300 : sticker officiel sans By, nom bailleur si financement attesté. N4 archives immuables reçus/quittances/cautions/avances/remboursements/charges distincts, preuve privée et ACL, pas de double encaissement ni fiscalité certifiée. 44 lignes historiques ne sont pas le dénominateur du CDC. Contrats versionnés et révocables, maintien lecture autorisée lors suspension; stockage et preuves physiques/hébergées distincts.",
+        "L1301–1600 : 16 sous-fonctions initialement sans assertion dédiée malgré replays verts; extension des preuves ultérieures. Commission seulement convention approuvée, forfait ou taux contractuel, pas de transfert. WhatsApp wa.me manuel sans signature NAXA ni promesse livraison, contact locataire et non contact urgence. Email contact@naxa.cm, signature/logo NAXA, PDF et cadence J−3/J/J+3/J+7/J+15, arrêt à séparation par relation y compris retry/late paiement; conservation archives. §128/129 : 8 architectures indépendantes, Access monosite simple, Premium multisite ou option, tarif Premium non arbitré; manager limité actions/site, associé lecture seule métier, parts <=100%, fonds tiers/cautions exclus.",
+        "L1601–1900 : matrices historiques 2805 HTTP B1–4, 2148 B5 et 38 complémentaires avec fixtures externes; pas de qualification hébergée ni couverture intégrale. NAXA module vidéo interne supplante intégration obligatoire à l'app SECURITY autonome; 4 langues FR/EN/FF/AR RTL, documents EN/FF/AR manquants au relevé. Pont prestataire signé et SQL dual-schema, branche dédiée 13bdd4e6, ne pas écraser v41 hébergée. Aucun transport réel. Les cinq tâches ont été désactivées sur ordre. Marketplace public /marketplace autonome, GPS facultatif confirmé et confidentialité, budget caution, proposition privée Oui/Non sans engagement, WhatsApp manuel, publication explicite, pas de favoris/réservation/comparateur. Protection serveur métadonnées avant exposition.",
+        "L1901–2050 : 28/28 jobs historiques répartis entre 6c43e3ab/20445079, non SHA unique; acquis CAP24–30 locaux conservés. CAP35 Drive personnel chiffré AES-GCM/PBKDF2, v1 11, v2 45, v3 53, v4 58 collections; restauration attestée non destructive, pièces N4/N6, garde de droits. Infrastructure neuve, identités/permissions, volumes/planification et preuve réelle encore distincts. Android 8 transport+7 UI simulés, OAuth réel et signature permanente reportés B8, ne pas régénérer clé.",
+        "L2051–2216 : 9d10f66f 16/16 workflows/49 jobs historiques et c899766b 16/16, nouvelle matrice 17 workflows; dernier état 4ea5f488 15/17, 228 échecs GET shard0 (banc Request GET/HEAD avec body), correction e015f4a8 sans résultat terminal dans source. CAP36 déterministe 12 signaux, Gemini facultatif codes seulement pour bailleur, quota atomique 1/min et 20/j UTC; public 20 messages/IP/j Africa/Douala, HMAC, nonce, consentement, anti-rafale/Turnstile et recherche réelle bornée. Pas de données inventées ni mutations financières. Secret déclaré par porteur non vérifié; 0/4 RPC préflight historique, aucune Edge LOYABLE, pas d'installation aveugle, gratuité non démontrée. Configuration noms/statuts seulement."
+      ],
+      "path": "docs/loyable/LOYABLE_CONTINUITE.md",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3"
+    },
+    {
+      "app": "GRILLAD",
+      "blob": "07a8f00ad43258969bec19819e379fc544e8231e",
+      "lines": 886,
+      "scan_range": [
+        1,
+        851
+      ],
+      "candidates": 164,
+      "headings": 150,
+      "semantic_status": "FULL_TEXT_REVIEWED",
+      "full_ranges": [
+        [
+          1,
+          105
+        ],
+        [
+          106,
+          190
+        ],
+        [
+          191,
+          280
+        ],
+        [
+          281,
+          370
+        ],
+        [
+          371,
+          470
+        ],
+        [
+          471,
+          570
+        ],
+        [
+          571,
+          670
+        ],
+        [
+          671,
+          780
+        ],
+        [
+          781,
+          886
+        ]
+      ],
+      "findings": [
+        "5 familles, commerce direct sauf Connect Snack-Bar séparé; Access 2000/24000 et Premium 6000/60000, exception annuelle explicite; QR/paiement/stock isolés.",
+        "§30 ventes sans API de collecte, cash/MTN/Orange et rapprochement distinct; abonnement externe centre, double preuve indépendante, référence commune et secours manuel; aucun PIN/OTP ni SMS brut persistant.",
+        "§55 B7–B13 obligatoires; support AAL2, Luciole, FR/EN/ff-CM, IA assistive, parrainage récompense en attente, Drive; archive v3 22 tables portables exclut secrets/photos et n'est pas tenant intégral.",
+        "§91.4 interne sans email/SMS/OTP, hybride Google via infrastructure NAXA et SSO NAXA, deux projets, exchange serveur unique issuer/subject, 72 h essai; pas de mélange des identités ni prétention OAuth réelle. L'Atelier photo originale + fumée, logo 5.",
+        "Historique 960/1040 local, 960/1300 opérationnel, autre 94% non comparable; 08d282f9 Android 46194133701 vert et build 46194133627 15/15, Web 46194133675 18/19, 46196534047 lancé non terminal dans source. FCM validate_only, WHEP, Drive, physique et comptes restent distincts. Aucun portage des politiques locales sans validation."
+      ],
+      "path": "docs/grillad/GRILLAD_CONTINUITE.md",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb"
+    },
+    {
+      "app": "WIDEMEET",
+      "blob": "315155ea78027b304c57335f3215551071722c3f",
+      "lines": 495,
+      "scan_range": [
+        1,
+        454
+      ],
+      "candidates": 83,
+      "headings": 75,
+      "semantic_status": "FULL_TEXT_REVIEWED",
+      "full_ranges": [
+        [
+          1,
+          60
+        ],
+        [
+          61,
+          115
+        ],
+        [
+          116,
+          170
+        ],
+        [
+          171,
+          225
+        ],
+        [
+          226,
+          285
+        ],
+        [
+          286,
+          345
+        ],
+        [
+          346,
+          400
+        ],
+        [
+          401,
+          454
+        ],
+        [
+          455,
+          495
+        ]
+      ],
+      "findings": [
+        "L1–430: 46 blocs, 269 recettes; B1 dédié e9d70dc et 13/13 jobs historiques non transférables à l'intégration. Conserver port mail dynamique, ASR épinglé/préflight offline, retry Maven borné, regex Connect, login valide sans assouplir rate limit.",
+        "L431–454: 315 IDs uniques 7 vagues mais 94/269 recettes avec marqueur, 175 sans marqueur; complete:true configuration non preuve. 30/46 hybride et non intégré. Variantes propriétaires complémentaires, ne pas écraser les fichiers communs.",
+        "L431–454: B2 WorkspaceCenters reply/pagination (84f6279), B4 rapports périodiques (ff67cc2); commun af20a08; SQL B2 435fa36 vs B4 c5b999f. B3 revue sélective et annotation humaine (d56a994/ea5a85b); B4 SQL abstention/majorité (87c805f2ad62); B5/B6 confidentialité et reviewers (29c2d2b/1a3971f); B6 lease 2b4db2df3191 et backup 88b3090be206 absents commun. Comparer par hunks et préserver propriétaires.",
+        "L455–495: V2 B7–B12 différée, signup autonome particulier/entreprise, FR/EN et visuel, support central scoped, fédération NAXA HMAC seulement candidate; aucune preuve liaison réelle. Consentement, éviction et matériel audio/FCM indépendants."
+      ],
+      "path": "docs/widemeet/CONTINUITE_WIDEMEET.md",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5"
+    },
+    {
+      "app": "BOOTIK",
+      "blob": "a01a08c6012fca50ce4d2d9381f72a669948230e",
+      "lines": 564,
+      "scan_range": [
+        1,
+        533
+      ],
+      "candidates": 89,
+      "headings": 85,
+      "semantic_status": "FULL_TEXT_REVIEWED",
+      "full_ranges": [
+        [
+          1,
+          65
+        ],
+        [
+          66,
+          150
+        ],
+        [
+          151,
+          230
+        ],
+        [
+          231,
+          300
+        ],
+        [
+          301,
+          370
+        ],
+        [
+          371,
+          450
+        ],
+        [
+          451,
+          533
+        ],
+        [
+          534,
+          564
+        ]
+      ],
+      "findings": [
+        "L1–230 V1.1, 14+8 profils, 2 univers, 72h serveur, 1/12 mois, 4 prix, B2B validation humaine, RLS/offline; BK-PAY-20261201 prévaut sur anciennes API/webhooks",
+        "L231–370 progression N0–N12 et B01, PIN/Keystore, sessions opaques, double SMS, worker Room/IndexedDB repris de ZIPPLE, droits activité; ne pas reconstruire les briques qualifiées sur leur périmètre historique",
+        "L371–450 stock FEFO, imports CSV (pas XLSX natif), inventaire 1–30, transferts départ/réception, coût figé, achats, caisse, rôle admin séparé, provisionnement et bail 1–15 min spécifique, pas de 7/14 jours importé",
+        "L451–533 affectations cumulatives, approbation finance et reprise, notifications privées, droits caisse/poste/zone, première connexion, juridique non approuvé, achats multilignes, PDF/Excel, comptabilité, objectifs/RH, CRM et ventilation cash vs déclaré",
+        "L534–564 crédit, reçu, retours cash seulement, fidélité avec validation humaine, RH, support brouillon et conseils déterministes; 46193377285 5/5 historique ne clôt pas 22 profils ni hébergé/physique; garder points exacts"
+      ]
+    },
+    {
+      "app": "NAXA SECURITY",
+      "blob": "038474825b1f00c7b5a885cc0283f2f8f99a19c3",
+      "lines": 730,
+      "scan_range": [
+        1,
+        699
+      ],
+      "candidates": 117,
+      "headings": 101,
+      "semantic_status": "FULL_TEXT_REVIEWED",
+      "full_ranges": [
+        [
+          1,
+          90
+        ],
+        [
+          91,
+          180
+        ],
+        [
+          181,
+          280
+        ],
+        [
+          281,
+          365
+        ],
+        [
+          366,
+          440
+        ],
+        [
+          441,
+          510
+        ],
+        [
+          511,
+          580
+        ],
+        [
+          581,
+          629
+        ],
+        [
+          630,
+          681
+        ],
+        [
+          682,
+          730
+        ]
+      ],
+      "findings": [
+        "L1–365: 35 modules, 3 formules (Essentiel mono-site; Business/Professional multisite), pas de matériel fourni; centrale incendie locale certifiée indépendante, fumée/incendie distincts, aucun acquittement logiciel ne commande extinction/reset. 181 panneaux/543 navigations non qualification fonctionnelle.",
+        "L366–580: barème fixe 0/25/50/75/100, 35 jaunes=50% historique; source gateway HMAC/idempotence, diagnostics lecture seule, GPS ponctuel déclaratif, QR et reçus, support PostgreSQL isolé, notifications internes distinctes de livraison externe; 35 réserves dominantes listées.",
+        "L581–681: audit paginé stable, export borné refus explicite, pas de contenu privé, conservation gelée sans purge; Media URL grant court/révocation vs flux réel, Edge durable signé, stock/ERP, abonnement unique par organisation, QR entrée transactionnel/consommation unique, transfert Livecare et pièces jointes scoped; pas d'accès central implicite.",
+        "L682–730: 504 runs anciens non actuels, concurrence CI par ref. Tests EDGE 7/7 historiques; labo Android virtuel et matériel physique distincts. d240bc09 run 46195331537 succès QR vacation PostgreSQL/Chromium; GPS virtuel 6695cd10 et matériel physique réservés. Pas de requalification ou déclaration nouveau vert."
+      ],
+      "path": "docs/naxa-security/NAXA_SECURITY_CONTINUITE_2026-11-22.md",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5"
+    },
+    {
+      "app": "COTIZ",
+      "blob": "d2d70da1b725d73eae96fabb46d9b1d669dbb212",
+      "lines": 852,
+      "scan_range": [
+        1,
+        825
+      ],
+      "candidates": 147,
+      "headings": 136,
+      "semantic_status": "FULL_TEXT_REVIEWED",
+      "full_ranges": [
+        [
+          1,
+          110
+        ],
+        [
+          111,
+          210
+        ],
+        [
+          211,
+          300
+        ],
+        [
+          301,
+          390
+        ],
+        [
+          391,
+          485
+        ],
+        [
+          486,
+          580
+        ],
+        [
+          581,
+          670
+        ],
+        [
+          671,
+          750
+        ],
+        [
+          751,
+          852
+        ]
+      ],
+      "findings": [
+        "L1–485: 48 lots, 14 B1, 61 B2; preuves strictes P1–P6 séparées. Données synthétiques, KYC et Auth/Storage/MFA réels en labo avec sessions révoquées ne prouvent pas production. SMS volontaire par message, crédit indépendant et validation humaine; Firebase B6, aucune API de paiement.",
+        "§49: DRAW interne remplace ancien projet TSA/drand/revue externe; gel parts/règlement, décision de réunion, physique ou assisté choisi, approbation distincte, publication transactionnelle, PV interne, rectifications immuables; après remise pas de réécriture ni fonds. Ne pas ajouter dépendance cryptographique historique.",
+        "§54–55: trois acteurs natifs corrigés, 46409381726 3/3. E55 perte d'ACK chiffrée groupée 46415258204 75/75. §61: E56 ClamAV réel labo, Storage ACL nettoyage, contre-exemple NULL corrigé IS NOT TRUE; 575a1fd 46419580469 76/76.",
+        "§62: calendrier versionné 29 B2+21 B1 tables, restauration SQL 50 tables; E57 non conclu au constat, dates lunaires incertaines. Dernier historique 37 V/24 J/0 R sur 61, 0/12 lots complets. B1 14 J; 153bfad 46429253936 8/8 puis nouveau masque QR à qualifier. Aucune extrapolation, pas d'activation externe."
+      ],
+      "path": "docs/cotiz/COTIZ_CONTINUITE.md",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3"
+    }
+  ],
+  "full_continuities": 8,
+  "remaining_full_semantic_reviews": 0,
+  "limits": [
+    "Les huit continuités principales sont lues sémantiquement sur blobs épinglés; ni preuve de code ni requalification des recettes. Audit donneur NAXA A03 distinct, encore partiel."
+  ],
+  "remaining_apps": []
+}
