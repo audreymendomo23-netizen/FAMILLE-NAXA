@@ -142,5 +142,30 @@
       "authorized production rollout"
     ],
     "rule": "Use separate W and E subproofs per original requirement; never skip feasible assertions or equate mock with live; external pending is not code green until local requirements are proven and handover complete."
+  },
+  "bootik_payment_arbitration": {
+    "source": "docs/BOOTIK_ARBITRAGE_PAIEMENTS_SMS_2026-12-01.md",
+    "anchors": [
+      "BK-PAY-01",
+      "BK-PAY-02",
+      "BK-PAY-03",
+      "BK-PAY-04",
+      "BK-PAY-05",
+      "BK-PAY-06",
+      "BK-PAY-07",
+      "BK-PAY-08"
+    ],
+    "required": [
+      "no external payment provider API/SDK/webhook",
+      "manual configuration and manual entry without raw",
+      "customer vs subscription independent receiver/scope",
+      "pending no new entitlement",
+      "duplicate/concurrent/conflict",
+      "no PIN/OTP/raw",
+      "mixed cash/mobile and offline",
+      "Web Android SQL API"
+    ],
+    "status": "PLANNED_NOT_RUN",
+    "note": "replace provider webhook assertion by duplicate reconciliation event, preserve original requirement IDs"
   }
 }

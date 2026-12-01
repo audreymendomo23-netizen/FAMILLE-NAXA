@@ -623,3 +623,6 @@ Cahier des charges — Bootik · v1.0 · 31 octobre 2026                        
 
 
 Cahier des charges — Bootik · v1.0 · 31 octobre 2026                                                                   Page 9
+
+## 01/12/2026 — Arbitrage propriétaire BK-PAY-20261201
+Aucune API de paiement prestataire BOOTIK (ventes clients et abonnement). Rapprochement SMS modèle NAXA, configuration et saisie manuelles, deux bénéficiaires distincts et confirmation indépendante; aucun PIN/OTP, aucun transfert de fonds par BOOTIK. Voir [addendum normatif](../../docs/BOOTIK_ARBITRAGE_PAIEMENTS_SMS_2026-12-01.md), qui prévaut sur clauses contradictoires; tarifs et autres règles inchangés. Construction non engagée.

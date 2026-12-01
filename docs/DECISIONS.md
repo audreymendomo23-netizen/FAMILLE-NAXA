@@ -110,3 +110,6 @@ Les détails, états, critères d'acceptation et réserves sont définis dans `d
 | ID | Décision | État |
 |---|---|---|
 | COT-027 | Firebase/FCM uniquement B6 ; B2 conserve notifications persistantes, relances internes et rapprochement ; B5 centre transversal sans Firebase. | VALIDÉ PAR LE PORTEUR |
+
+## BOOTIK — Arbitrage 01/12/2026
+| BK-PAY-20261201 | VALIDÉ PAR LE PORTEUR | Aucune API de paiement prestataire; ventes clients et abonnements via modèle NAXA rapprochement SMS avec configuration/saisie manuelles, circuits bénéficiaires distincts, confirmation indépendante, aucun PIN/OTP. Voir [complément CDC](BOOTIK_ARBITRAGE_PAIEMENTS_SMS_2026-12-01.md). Aucun changement de tarifs ni activation. |

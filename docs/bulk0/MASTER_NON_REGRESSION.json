@@ -63,5 +63,15 @@
       "single writer shared paths",
       "resource-aware concurrency"
     ]
-  }
+  },
+  "bootik_payment_invariants": [
+    "existing price and trial unchanged",
+    "subscription separate from merchant sales",
+    "cash drawer cash only",
+    "no duplicate sale/stock/payment/period",
+    "manual without raw SMS",
+    "independent receipt verification",
+    "no external payment provider API",
+    "no secret capture"
+  ]
 }

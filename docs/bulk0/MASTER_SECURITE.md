@@ -5,3 +5,6 @@ Règles de préparation : tenant/app/org/site/poste isolés, RBAC serveur, RLS d
 
 ## 01/12 — Catalogue réel et échantillon statique
 RLS activée sur 182/182 tables public et quatre vues présentes : examiner ACL et security_invoker; aucune garantie de couverture des policies. Le fichier GRILLAD business_v1 présente cinq occurrences SECURITY DEFINER (lexical); revoir rôle effectif, search_path, REVOKE EXECUTE, auth et contrôle tenant. Ne jamais importer la clé serveur NS dans les clients. LOYABLE ASC-02/05 : concurrence des parts, aucune mutation métier associé, projections privées serveur, révocation cache; ASC-06/07 exclure cautions, fonds tiers, et doublons. Voir MASTER_FONCTIONNALITES et evidence/backend-lexical-sample.json. Pas de verdict de vulnérabilité ou de sécurité à partir de regex seule. Prochain contrôle : policies effectives, grants, vues et fonctions privilégiées à partir des catalogues, sans données réelles.
+
+## BOOTIK — BK-PAY-20261201
+No payment API. Consent/device/role gating, server-side destination scope, separate payer/receiver and circuits, no raw SMS or PIN/OTP, immutable audit, pending does not grant entitlements, manual authorized confirmation based on independent actual evidence, no duplicate or false cash. See addendum and exact static review; no actual vulnerability or qualification inferred.

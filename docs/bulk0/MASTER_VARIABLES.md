@@ -8,3 +8,6 @@ Les deux preuves Gradle (evidence/android-gradle-declarations.json, evidence/and
 
 ## 01/12 — Remise externe et échantillon workflows
 Voir [workflow-env-sample.json](evidence/workflow-env-sample.json) : huit fichiers workflow à SHA exact, noms secrets/vars/env extraits sans valeurs; BOOTIK variables de banc local ne sont pas nécessairement des secrets de production. Rapprocher noms dynamiques Gradle, front et serveur avant instructions finales. Pour chaque variable réellement exigée : nom EXACT, type public/secret/flag, source de valeur, destination précise (GitHub vars/secrets, Supabase Edge secrets, Cloudflare Pages, Firebase, etc.), environnement, app, référence code, présence et validité distinctes. Ne jamais donner une valeur inventée ou recopier service_role côté client. Fiches candidates dans evidence/external-handover.json.
+
+## BOOTIK — external handover correction
+No payment provider API key, webhook secret or account setup required for BK-PAY-20261201. Record authorized manual merchant and NAXA beneficiary/device configuration separately; exact internal config fields/roles to audit. No sensitive values in public repo. Supabase/Cloudflare etc. remain separate if required.

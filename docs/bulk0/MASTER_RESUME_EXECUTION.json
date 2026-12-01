@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -38,7 +38,9 @@
     "WideMeet primary CDC lines 1–113 and extension 1–98 semantically read; 25 modules and addenda indexed",
     "LOYABLE maintenance lines 1544–1601 examined; marketplace W/E subproofs indexed",
     "5 full NAXA donor source/test files and 1 partial older SQL read; exact blobs and limits",
-    "Eight app-root path ownership proposal and rollback/restart/CI isolation procedures"
+    "Eight app-root path ownership proposal and rollback/restart/CI isolation procedures",
+    "BOOTIK user decision BK-PAY-20261201 recorded on main, no provider payment API, separate circuits with manual fallback",
+    "BOOTIK subscription SQL and native SMS parser full source read; selected client panel and CDC sections reviewed; manual raw dependency identified"
   ],
   "registers": [
     {
@@ -123,6 +125,7 @@
     }
   ],
   "next": [
+    "Apply BK-PAY-20261201 as normative overlay on pinned BOOTIK branch; audit client payment/cash APIs and manual fallback without constructing during BULK0",
     "Continue remaining 7 primary CDCs and 8 continuities exact line ranges; LOYABLE maintenance missing ranges and COTIZ prompt full coverage",
     "Resolve actual code imports, SQL/RPC/Edge definitions, lockfiles/root Gradle, donor variants/tests and JOBLY location",
     "Inspect WideMeet V2 continuity and plan, master visual reference, exact branch deltas and qualification; no merge",
@@ -138,7 +141,7 @@
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
     "documentation": "partial_widemeet_cdc_extension_full_loyable_sections",
-    "contradictions": "partial_34_contradictions",
+    "contradictions": "partial_38_contradictions",
     "branches": "inventory_relations_verified_canonical_selection_open",
     "recovery": "partial_naxa_static_donors_with_test_assertions",
     "specificities": "open",
@@ -150,8 +153,8 @@
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "11437abfda9ad99b6372d80380b6c30b12de1090",
-  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators.",
+  "checkpoint_parent": "a48b4cc9d8328aa05c7de185a6b6905985dad3e3",
+  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator.",
   "operations": [
     {
       "id": "A01",
@@ -534,16 +537,16 @@
     {
       "id": "E05",
       "label": "Faux positifs",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECETTES.json",
+      "criterion_or_limit": "BOOTIK payment counterexamples specified from source; exhaustive assertion audit pending"
     },
     {
       "id": "E06",
       "label": "Faux négatifs",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECETTES.json",
+      "criterion_or_limit": "BOOTIK payment counterexamples specified from source; exhaustive assertion audit pending"
     },
     {
       "id": "E07",
@@ -870,8 +873,8 @@
   ],
   "counts": {
     "CLOSED": 17,
-    "PARTIAL": 74,
-    "OPEN": 11
+    "PARTIAL": 76,
+    "OPEN": 9
   },
   "work_scope_policy": {
     "decision_id": "BULK0-EXT-001",

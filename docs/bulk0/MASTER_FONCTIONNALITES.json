@@ -358,5 +358,62 @@
         "external": "canonical domain and authorized publication/physical scan"
       }
     ]
+  },
+  "bootik_payment_arbitration": {
+    "id": "BK-PAY-20261201",
+    "source": "docs/BOOTIK_ARBITRAGE_PAIEMENTS_SMS_2026-12-01.md",
+    "baseline": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+    "status": "NORMATIVE_ONLY",
+    "requirements": [
+      {
+        "id": "BK-PAY-01",
+        "status": "NORMATIVE_ONLY",
+        "mapping": "retain existing CDC IDs; no new denominator",
+        "proof": "local code and assertions required"
+      },
+      {
+        "id": "BK-PAY-02",
+        "status": "NORMATIVE_ONLY",
+        "mapping": "retain existing CDC IDs; no new denominator",
+        "proof": "local code and assertions required"
+      },
+      {
+        "id": "BK-PAY-03",
+        "status": "NORMATIVE_ONLY",
+        "mapping": "retain existing CDC IDs; no new denominator",
+        "proof": "local code and assertions required"
+      },
+      {
+        "id": "BK-PAY-04",
+        "status": "NORMATIVE_ONLY",
+        "mapping": "retain existing CDC IDs; no new denominator",
+        "proof": "local code and assertions required"
+      },
+      {
+        "id": "BK-PAY-05",
+        "status": "NORMATIVE_ONLY",
+        "mapping": "retain existing CDC IDs; no new denominator",
+        "proof": "local code and assertions required"
+      },
+      {
+        "id": "BK-PAY-06",
+        "status": "NORMATIVE_ONLY",
+        "mapping": "retain existing CDC IDs; no new denominator",
+        "proof": "local code and assertions required"
+      },
+      {
+        "id": "BK-PAY-07",
+        "status": "NORMATIVE_ONLY",
+        "mapping": "retain existing CDC IDs; no new denominator",
+        "proof": "local code and assertions required"
+      },
+      {
+        "id": "BK-PAY-08",
+        "status": "NORMATIVE_ONLY",
+        "mapping": "retain existing CDC IDs; no new denominator",
+        "proof": "local code and assertions required"
+      }
+    ],
+    "external_only": "owner manual actual destinations/device bindings and real evidence; no payment API account"
   }
 }

@@ -177,5 +177,37 @@
       "ZIPPLE/BOOTIK/GRILLAD scoped offline inventory where CDC permits"
     ],
     "status": "STATIC_SOURCE_AND_TEST_ASSERTIONS_ONLY_NO_RUN"
+  },
+  "bootik_payment_delta": {
+    "source": "docs/BOOTIK_ARBITRAGE_PAIEMENTS_SMS_2026-12-01.md",
+    "baseline": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+    "files": [
+      {
+        "path": "supabase/drafts/bootik_payments.sql",
+        "blob": "78ef80949a3ea530cdf200a60ba212f805a1f5d9",
+        "coverage": "full",
+        "delta": "adapt existing subscription intent and reconciliation, separate merchant scope"
+      },
+      {
+        "path": "apps/android/bootik/src/main/java/cm/naxa/bootik/SmsPaymentParser.kt",
+        "blob": "3278e27ef2a3a2e057b350f48a94cd9d62287367",
+        "coverage": "full",
+        "delta": "adapt parser, secret prefilter and amount validation to verify"
+      },
+      {
+        "path": "apps/android/bootik/src/main/java/cm/naxa/bootik/BootikPaymentPanel.kt",
+        "blob": "073966a52ae8e25fa8cc0b04e2398540be998e81",
+        "coverage": "selected",
+        "delta": "manual without raw blocked by button guard"
+      },
+      {
+        "path": "apps/web/bootik/src/PaymentPanel.tsx",
+        "blob": "2de8a8ad2332f203fff8a68579e8fadbe0043d81",
+        "coverage": "selected",
+        "delta": "audit full Web manual path"
+      }
+    ],
+    "donor": "NAXA historical SMS gates and classifiers; exact prior blobs; roles not portable",
+    "status": "STATIC_ONLY"
   }
 }

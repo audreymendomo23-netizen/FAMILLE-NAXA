@@ -34,3 +34,9 @@ La décision BULK0-EXT-001 lève l'obligation d'activer les consoles externes av
 - C32 : Mon entreprise vs Actualités, appliquer L92–97 de l'extension; moteur unique, Annonces rubrique. Master visuel original reste intact, pas d'approximation autonome.
 - C33 : NAXA SMS donneur autorise admin/pharmacie/partenaire, refuse client/promoteur; ne jamais copier ces rôles ni permissions dans les huit produits. Identifiant expéditeur allowlist ≠ preuve de paiement, contrôler double preuve et consentement.
 - C34 : migration NAXA 056 historique laisse insertion client; migration 186 ultérieure retire les écritures directes et rend payload immuable. Utiliser le pattern récent après audit des migrations postérieures, pas le SQL pharmacie brut. LOYABLE GPS/WhatsApp standard ne nécessite pas d'API payante/Business par défaut.
+
+## C35–C38 — BOOTIK
+- C35 : CDC V1.1 §8.5/23.3/26.6 et continuité L294 évoquent intégrations/API/webhook; arbitrage BK-PAY-20261201 supprime API prestataire, pas API interne ni preuve indépendante.
+- C36 : moteur abonnement existant (bootik_payments.sql) et paiement caisse déclaré mixte distincts; ne jamais confondre destinations NAXA et commerçant ou refaire moteur. Rapprochement client à compléter.
+- C37 : panneau Android exige raw SMS pour soumission; contraire au secours manuel autonome demandé. Garder parsing facultatif et preuve crédit/contrôle habilité indépendant.
+- C38 : parseur débit ne montre pas de filtre PIN/OTP explicite et retire caractères non numériques du montant; audit garde amont, formats ambigus et crédit. Absence dans fichier ≠ absence globale; ne pas déclarer vulnérabilité confirmée sans vérification.
