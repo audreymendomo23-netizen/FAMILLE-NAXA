@@ -1,0 +1,160 @@
+{
+  "status": "full_main_CDC_text_read_for_three_additional_apps_not_atomic_mapping_or_qualification",
+  "checkpoint_parent": "0fbbaa8c544be56c38941f0e70bb3501e450511f",
+  "sources": [
+    {
+      "app": "GRILLAD",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "docs/cahiers-des-charges/GRILLAD_V1_5.md",
+      "blob": "13e7db9676b3b8d63bbaccc1fc9f68292bb52fdd",
+      "lines": 724,
+      "ranges": [
+        [
+          1,
+          250
+        ],
+        [
+          251,
+          500
+        ],
+        [
+          501,
+          724
+        ]
+      ],
+      "principles": [
+        "Cinq familles de vente strictes; catalogue et disponibilité réels; activation par site non présumée.",
+        "Vente directe seulement, exception ZIPPLE Snack-Bar Connect isolée par commande, caisse, reçu, stock et droits.",
+        "Pas d'ERP restaurant, réservation, livraison, production industrielle, comptabilité générale ou paie avancée.",
+        "Architectures A-D et vendeurs multiples; indépendance des sites même en pilotage central.",
+        "Quantités préparées/vendues/restantes; pas de stock négatif sans dérogation explicite et audit; coût estimé signalé.",
+        "Accès 2 000/mois 24 000/an; Premium 6 000/mois 60 000/an; exception annuelle Accès 12x, Premium 10x; aucune durée 3/6 mois.",
+        "§18 28/11: existence assistant étendu, parrainage, FR/EN/FF, administration centrale, support audio/écran et thèmes validée; paramètres non arbitrés restent ouverts.",
+        "§19: sauvegarde Drive chiffrée manuelle et planifiée; restauration isolée et intégrité, aucun secret exporté.",
+        "NAXA SECURITY en multiniveau: scopes, aucune vidéo vendeur par défaut, pas d'audio/biométrie, pas de secrets caméra."
+      ],
+      "open": [
+        "Barème parrainage et plafonds non fixés",
+        "Paramètres offline, coût, moyens de paiement et configurations matérielles à vérifier",
+        "O-07/08/09 principe arbitré; O-01/02/10 existence de module supersédée par §18; paramètres restent ouverts"
+      ],
+      "recipe": "§17 REC-01 à REC-39, §18-19 exigences additionnelles à mapper; conserver IDs source"
+    },
+    {
+      "app": "BOOTIK",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "docs/BOOTIK_CAHIER_DES_CHARGES_V1.1.md",
+      "blob": "fb685c0114dce8bdedc876651f415b6a262a638c",
+      "lines": 1144,
+      "ranges": [
+        [
+          1,
+          300
+        ],
+        [
+          301,
+          600
+        ],
+        [
+          601,
+          900
+        ],
+        [
+          901,
+          1144
+        ]
+      ],
+      "principles": [
+        "14 profils détaillants et 8 secteurs distributeurs; pas de petite pharmacie; priorité détaillants sans supprimer contrats B2B ni ERP/CRM distributeurs.",
+        "Séparation organisation/univers/activité/site/caisse et permissions; aucune fusion implicite des opérations.",
+        "72h d'essai serveur une fois; Accès/Premium détaillants 4k/10k mensuels, 40k/100k annuels; distributeurs 10k/25k mensuels, 100k/250k annuels; une souscription organisation/univers, combinaison non arbitrée.",
+        "Commande automatique désactivée par défaut, proposition soumise au distributeur, acceptation humaine obligatoire; modifications essentielles soumises à accord détaillant.",
+        "Inventaire import avec aperçu, contrôle et mouvements auditables; recherche 5000 fiches; brocante article unique sans double vente.",
+        "Consignes, cautions et fonds tiers distincts du CA; hors ligne brouillon/en attente pas confirmation serveur; preuve livraison distincte paiement.",
+        "§8.5/23.3/26.6: ancien paiement fournisseur API/webhook corrigé par décision BK-PAY-20261201: aucun API prestataire, rapprochement SMS NAXA avec secours manuel et confirmation indépendante, deux circuits vente/abonnement; préserver idempotence.",
+        "§30: Security et support audio/vidéo/écran consentis, révocables, scope site/tenant, aucun contrôle distant implicite."
+      ],
+      "open": [
+        "Compatibilité partenaires/zone",
+        "Seuils auto-soumission",
+        "Facturation univers mixtes",
+        "Validation fiscale/comptable/réglementaire",
+        "Matériel réellement supporté"
+      ],
+      "recipe": "§26.1–26.7 et §30; huit phases §27; pas de confusion construction/qualification"
+    },
+    {
+      "app": "ZIPPLE",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "path": "docs/cahiers-des-charges/ZIPPLE_V2_0.md",
+      "blob": "6d4437940555dc9a3bcf747955db649bdc3a08a5",
+      "lines": 2114,
+      "ranges": [
+        [
+          1,
+          300
+        ],
+        [
+          301,
+          600
+        ],
+        [
+          601,
+          900
+        ],
+        [
+          901,
+          1200
+        ],
+        [
+          1201,
+          1500
+        ],
+        [
+          1501,
+          1800
+        ],
+        [
+          1801,
+          2114
+        ]
+      ],
+      "principles": [
+        "Deux espaces seulement Restaurant et Snack-Bar; Bar option Restaurant; remise à table Snack-Bar obligatoire, pas de coursier externe hors Restaurant.",
+        "Client invité sans compte ni téléphone obligatoire à table; QR opaque lié à session active, clôture invalide commande, reçu propre accessible jusqu'à expiration sans réactiver session.",
+        "Disponibilité vérifiée à soumission; dernière portion concurrente atomique; réservation stock distincte consommation; délai serveur commun, retard après zéro, confirmation client/employé distincte.",
+        "Recettes versionnées, FEFO, stocks bruts/préparés/emballages, rendement braiseur, achats/réceptions/OCR validé humain, transferts jamais ventes.",
+        "Multi-caisses et paiements mixtes, ardoise pas trésorerie, annulation distincte remboursement; écritures, achats vs coût ventes, clôture et correction auditables.",
+        "Livraison Restaurant activable par site; GPS volontaire corrigible et adresse manuelle, zones/frais, missions livreur limitées; contrat NAXA courant à prouver sans nouveau prestataire.",
+        "Personnel, compétences JOBLY sans recrutement, feedback poste avec taille échantillon et aucune sanction automatique; Security scope strict pas de flux public.",
+        "IA assistive explicable, base métier sans IA en ligne; support professionnel distinct assistance invité; offline pro avec synchronisation idempotente, QR/disponibilité/paiement confirmé en ligne.",
+        "Accès 5k/mois 50k/an, Premium 18k/mois 180k/an, annuel 10 mensualités pour 12 mois; aucun troisième pack ni 3/6 mois.",
+        "Parrainage consommateur distinct professionnel; consommateur première commande réglée/terminée, récompense et montant non arbitrés; pro 5 filleuls distincts premier abonnement payé = mois gratuit/extension, aucun double crédit.",
+        "§24.2 GRILLAD Connect bilatéral séparé, NAXA HOTEL folio sur validation; pas d'activation automatique.",
+        "Addendum 27/11 reçu PDF uniquement intégralement confirmé, QR natif export/renouvellement sur table fermée, reçu non présumé facture fiscale."
+      ],
+      "open": [
+        "Entitlements détaillés Accès/Premium et quotas",
+        "Contrat paiement/livraison NAXA exact et sécurité vidéo",
+        "Barème récompenses consommateurs",
+        "Validation fiscalité et conservation",
+        "JOBLY access et compatibilité"
+      ],
+      "recipe": "§23.1–23.11, recettes additionnelles §17.8/23 et addenda 26–27/11; conserver numérotation section/item"
+    }
+  ],
+  "coverage": {
+    "main_CDC_read_total": 6,
+    "main_CDC_total": 8,
+    "remaining": [
+      "NAXA SECURITY",
+      "COTIZ"
+    ],
+    "previous": [
+      "NAXA SERVICES",
+      "LOYABLE",
+      "WIDEMEET"
+    ]
+  },
+  "rule": "Read-only semantic extraction; source blobs pinned; original requirements remain authoritative. No code/donor execution/proof claimed."
+}

@@ -107,5 +107,30 @@
       "preserve all 43 criteria and split W/E; 8 success historical only"
     ],
     "status": "prepared not executed"
+  },
+  "additional_normative_guards": {
+    "source": "evidence/semantic-cdc-review-22.json",
+    "GRILLAD": [
+      "catalogue cinq familles et isolation Connect",
+      "annual exception Accès",
+      "aucun module validé perdu par réemploi"
+    ],
+    "BOOTIK": [
+      "univers/site/caisse distincts",
+      "preuve paiement vs livraison",
+      "validation humaine B2B et aucun double stock",
+      "recherche 5000 fiches",
+      "absence API prestataire"
+    ],
+    "ZIPPLE": [
+      "public invité/token scope",
+      "session clôturée et lecture reçu seule",
+      "concurrence dernière portion",
+      "Snack-Bar remise vs coursier",
+      "parrainages séparés",
+      "annulation vs remboursement",
+      "coût vente vs achat"
+    ],
+    "status": "assertions_to_map_to_existing_tests_not_executed"
   }
 }

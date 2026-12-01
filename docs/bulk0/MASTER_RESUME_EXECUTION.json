@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -56,7 +56,8 @@
     "Supabase read-only 434 exact SQL signatures across five schemas, aggregate ACL/RLS/policy checks; no business data or mutation",
     "8 web entrypoints and 8 workflows static scan; minified-import counterexample corrected by synthetic fixture; 118 imports/97 relative all candidate paths resolved",
     "Existing candidate corpus dedup queue 2312 occurrences, 1803 unique blobs; 478 text refetches avoidable; 28 multiblob paths; no conflicts",
-    "10 nontruncated Git trees; full exact path/blob/mode diffs for eight app refs vs original and checkpoint main, no 300-file cap"
+    "10 nontruncated Git trees; full exact path/blob/mode diffs for eight app refs vs original and checkpoint main, no 300-file cap",
+    "evidence/semantic-cdc-review-22.json"
   ],
   "registers": [
     {
@@ -141,10 +142,9 @@
     }
   ],
   "next": [
-    "Semantic read remaining 5 principal CDCs and 8 continuities, plus uncovered addenda; use indexed lines and preserve original IDs; no repeated full reads of NS/LOYABLE/WM main CDC.",
-    "Process unique text blobs via evidence/blob-dedup-queue.json and exact diffs; prioritize shared imports/RPC/test assertions and code compatibility, no duplicate reads.",
-    "Compare live exact signatures with actual SQL declarations/callers; review tenant predicates, role/Storage/ACL and external config names without mutation.",
-    "Resolve canonical branches/permissions, JOBLY source, W/E/R denominators and complete external handover; no GO before critical prerequisites proven/arbitrated."
+    "Read remaining principal CDC NAXA SECURITY and COTIZ in bounded line ranges, then continuities/addenda.",
+    "Reuse checkpoint21 dedup/trees; map exact donor imports, SQL calls, tenant guards and original recipes; reconcile historical evidence.",
+    "Resolve explicit branch authority, JOBLY access and external/release configuration without mutation."
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -154,11 +154,11 @@
   ],
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
-    "documentation": "partial_3_of_8_main_CDC_full_text_reviewed_19_document_line_index",
-    "contradictions": "partial_60_recorded",
+    "documentation": "partial_6_of_8_main_CDC_full_text_reviewed_continuities_addenda_mapping_pending",
+    "contradictions": "partial_70_recorded",
     "branches": "full_exact_tree_diff_ready_canonical_selection_and_authorization_open",
     "recovery": "partial_transversal_static_donors",
-    "specificities": "open",
+    "specificities": "partial_6_main_CDC_semantic_review_not_exhaustive",
     "dependencies": "partial_8_entrypoint_imports_resolved_candidate_paths_transitive_pending",
     "access_variables": "partial_8_additional_workflow_scans_external_handover_not_complete",
     "recipes": "partial_all_43_failed_job_logs_diagnosed_success_logs_artifacts_and_full_mapping_pending",
@@ -167,15 +167,15 @@
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "1a6cc9d1bc97b34c57a543f7566e0c57772baa1d",
+  "checkpoint_parent": "0fbbaa8c544be56c38941f0e70bb3501e450511f",
   "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification. Checkpoint v10: all 43 previously observed failed-job logs diagnosed; partial operations enriched, no additional full closure. Checkpoint v11: A10 exact source index, H04 full tree diff and H05 exact-blob dedup optimization closed; no global semantic or application qualification.",
   "operations": [
     {
       "id": "A01",
       "label": "Lire 8 CDC",
       "status": "PARTIAL",
-      "evidence": "evidence/normative-line-index.json",
-      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+      "evidence": "evidence/semantic-cdc-review-22.json",
+      "criterion_or_limit": "6/8 principal CDC full read; NAXA SECURITY and COTIZ outstanding"
     },
     {
       "id": "A02",
@@ -216,8 +216,8 @@
       "id": "A07",
       "label": "Exigences consolidées",
       "status": "PARTIAL",
-      "evidence": "evidence/normative-line-index.json",
-      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+      "evidence": "evidence/semantic-cdc-review-22.json",
+      "criterion_or_limit": "Three additional CDC semantic summaries, atomic source/test mapping outstanding"
     },
     {
       "id": "A08",

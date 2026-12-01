@@ -149,5 +149,14 @@
     "branch_authorization": "AGENTS main-only versus active branches still unresolved; no implicit GO",
     "work_denominator": "not yet fixed; source requirements and external actions not fully reconciled",
     "status": "open"
+  },
+  "normative_review_progress": {
+    "source": "evidence/semantic-cdc-review-22.json",
+    "main_CDC_full": 6,
+    "remaining_main_CDC": [
+      "NAXA SECURITY",
+      "COTIZ"
+    ],
+    "other_remaining": "full continuities/addenda, source-consumer mapping, proofs, authorizations"
   }
 }

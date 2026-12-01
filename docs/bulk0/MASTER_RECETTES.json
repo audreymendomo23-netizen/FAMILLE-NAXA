@@ -303,5 +303,25 @@
     "entrypoints": 8,
     "blob_match": 16,
     "limits": "lexical trigger/runner/cache/localdb/emulator/env and direct command markers; zero direct deployment regex matches does not certify safety; release/signing workflows require semantic review and explicit authorization; no dispatch"
+  },
+  "additional_CDC_recipe_anchors": {
+    "source": "evidence/semantic-cdc-review-22.json",
+    "apps": [
+      {
+        "app": "GRILLAD",
+        "anchor": "§17 REC-01 à REC-39, §18-19 exigences additionnelles à mapper; conserver IDs source",
+        "status": "requirements_only_not_executed"
+      },
+      {
+        "app": "BOOTIK",
+        "anchor": "§26.1–26.7 et §30; huit phases §27; pas de confusion construction/qualification",
+        "status": "requirements_only_not_executed"
+      },
+      {
+        "app": "ZIPPLE",
+        "anchor": "§23.1–23.11, recettes additionnelles §17.8/23 et addenda 26–27/11; conserver numérotation section/item",
+        "status": "requirements_only_not_executed"
+      }
+    ]
   }
 }

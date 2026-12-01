@@ -70,3 +70,17 @@ La décision BULK0-EXT-001 lève l'obligation d'activer les consoles externes av
 - C58 : import minifié sans espaces sous-compté par premier extracteur (ZIPPLE, WIDEMEET, BOOTIK). Fixture cinq formes puis 8 entrées corrigées; evidence/web-entrypoint-imports-corrected.json prime sur comptages imports de evidence/web-entrypoint-workflow-scan.json. Aucun test de résolution transitive.
 - C59 : comparaison API plafonnée 300 fichiers vs 8 diffs exacts par arbre non tronqué; les suppressions d'anciennes branches ne sont pas une autorisation de supprimer main. Voir evidence/full-tree-diff-index.json.
 - C60 : mêmes chemins ou mêmes versions ≠ même code; evidence/blob-dedup-queue.json conserve 28 chemins multiblob et toutes occurrences; même blob lu une fois mais adaptation/qualification par consommateur obligatoire. 478 refetches textuels évitables dans ce corpus, pas mesure de tokens Work.
+
+
+## Checkpoint 22 — contradictions C61–C70 (préparatoires, correction non lancée)
+- C61 GRILLAD [O] ancien sur existence module vs §18 validé: appliquer décision postérieure; paramètres non arbitrés restent ouverts.
+- C62 GRILLAD annuel Accès 12× vs règle portefeuille 10×: exception explicite, Premium 10×; ne pas uniformiser le package billing.
+- C63 GRILLAD Connect vs vente directe seule: exception partenaire bilatérale, pas de fusion caisse/stock/commande.
+- C64 BOOTIK ancien API/webhook vs BK-PAY-20261201: aucun API prestataire; preuve indépendante, pas de confirmation sur déclaration seule.
+- C65 BOOTIK priorité détaillants vs ERP distributeurs complet: séquencer, ne pas retirer deuxième univers; conserver contrats interconnexion.
+- C66 BOOTIK automatisation de commande vs engagement humain: proposition bornée, acceptation distributeur et accord détaillant en cas de modification essentielle.
+- C67 ZIPPLE ancienne absence de remise Snack-Bar vs décision 26/11: remettre sur place, sans coursier externe.
+- C68 ZIPPLE session invitée expirée vs reçu après clôture: autoriser seulement lecture propre jusqu'à expiration du jeton, jamais nouvelle commande.
+- C69 ZIPPLE parrainage client vs professionnel: seuil cinq exclusivement pro; consommateur aucune extension abonnement ni barème inventé.
+- C70 ZIPPLE Bar option vs troisième espace: deux espaces, séparation analytique et consolidation autorisée; pas de livraison Bar autonome.
+Preuves normatives evidence/semantic-cdc-review-22.json; code et tests à confronter.

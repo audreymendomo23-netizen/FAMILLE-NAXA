@@ -220,5 +220,55 @@
       ],
       "status": "main CDC read; detailed maintenance addendum and continuity semantic review remain"
     }
+  },
+  "additional_main_CDC_semantic_review": {
+    "source": "evidence/semantic-cdc-review-22.json",
+    "apps": [
+      {
+        "app": "GRILLAD",
+        "principles": [
+          "Cinq familles de vente strictes; catalogue et disponibilité réels; activation par site non présumée.",
+          "Vente directe seulement, exception ZIPPLE Snack-Bar Connect isolée par commande, caisse, reçu, stock et droits.",
+          "Pas d'ERP restaurant, réservation, livraison, production industrielle, comptabilité générale ou paie avancée.",
+          "Architectures A-D et vendeurs multiples; indépendance des sites même en pilotage central.",
+          "Quantités préparées/vendues/restantes; pas de stock négatif sans dérogation explicite et audit; coût estimé signalé.",
+          "Accès 2 000/mois 24 000/an; Premium 6 000/mois 60 000/an; exception annuelle Accès 12x, Premium 10x; aucune durée 3/6 mois.",
+          "§18 28/11: existence assistant étendu, parrainage, FR/EN/FF, administration centrale, support audio/écran et thèmes validée; paramètres non arbitrés restent ouverts.",
+          "§19: sauvegarde Drive chiffrée manuelle et planifiée; restauration isolée et intégrité, aucun secret exporté.",
+          "NAXA SECURITY en multiniveau: scopes, aucune vidéo vendeur par défaut, pas d'audio/biométrie, pas de secrets caméra."
+        ]
+      },
+      {
+        "app": "BOOTIK",
+        "principles": [
+          "14 profils détaillants et 8 secteurs distributeurs; pas de petite pharmacie; priorité détaillants sans supprimer contrats B2B ni ERP/CRM distributeurs.",
+          "Séparation organisation/univers/activité/site/caisse et permissions; aucune fusion implicite des opérations.",
+          "72h d'essai serveur une fois; Accès/Premium détaillants 4k/10k mensuels, 40k/100k annuels; distributeurs 10k/25k mensuels, 100k/250k annuels; une souscription organisation/univers, combinaison non arbitrée.",
+          "Commande automatique désactivée par défaut, proposition soumise au distributeur, acceptation humaine obligatoire; modifications essentielles soumises à accord détaillant.",
+          "Inventaire import avec aperçu, contrôle et mouvements auditables; recherche 5000 fiches; brocante article unique sans double vente.",
+          "Consignes, cautions et fonds tiers distincts du CA; hors ligne brouillon/en attente pas confirmation serveur; preuve livraison distincte paiement.",
+          "§8.5/23.3/26.6: ancien paiement fournisseur API/webhook corrigé par décision BK-PAY-20261201: aucun API prestataire, rapprochement SMS NAXA avec secours manuel et confirmation indépendante, deux circuits vente/abonnement; préserver idempotence.",
+          "§30: Security et support audio/vidéo/écran consentis, révocables, scope site/tenant, aucun contrôle distant implicite."
+        ]
+      },
+      {
+        "app": "ZIPPLE",
+        "principles": [
+          "Deux espaces seulement Restaurant et Snack-Bar; Bar option Restaurant; remise à table Snack-Bar obligatoire, pas de coursier externe hors Restaurant.",
+          "Client invité sans compte ni téléphone obligatoire à table; QR opaque lié à session active, clôture invalide commande, reçu propre accessible jusqu'à expiration sans réactiver session.",
+          "Disponibilité vérifiée à soumission; dernière portion concurrente atomique; réservation stock distincte consommation; délai serveur commun, retard après zéro, confirmation client/employé distincte.",
+          "Recettes versionnées, FEFO, stocks bruts/préparés/emballages, rendement braiseur, achats/réceptions/OCR validé humain, transferts jamais ventes.",
+          "Multi-caisses et paiements mixtes, ardoise pas trésorerie, annulation distincte remboursement; écritures, achats vs coût ventes, clôture et correction auditables.",
+          "Livraison Restaurant activable par site; GPS volontaire corrigible et adresse manuelle, zones/frais, missions livreur limitées; contrat NAXA courant à prouver sans nouveau prestataire.",
+          "Personnel, compétences JOBLY sans recrutement, feedback poste avec taille échantillon et aucune sanction automatique; Security scope strict pas de flux public.",
+          "IA assistive explicable, base métier sans IA en ligne; support professionnel distinct assistance invité; offline pro avec synchronisation idempotente, QR/disponibilité/paiement confirmé en ligne.",
+          "Accès 5k/mois 50k/an, Premium 18k/mois 180k/an, annuel 10 mensualités pour 12 mois; aucun troisième pack ni 3/6 mois.",
+          "Parrainage consommateur distinct professionnel; consommateur première commande réglée/terminée, récompense et montant non arbitrés; pro 5 filleuls distincts premier abonnement payé = mois gratuit/extension, aucun double crédit.",
+          "§24.2 GRILLAD Connect bilatéral séparé, NAXA HOTEL folio sur validation; pas d'activation automatique.",
+          "Addendum 27/11 reçu PDF uniquement intégralement confirmé, QR natif export/renouvellement sur table fermée, reçu non présumé facture fiscale."
+        ]
+      }
+    ],
+    "status": "source_verified_not_exhaustive"
   }
 }
