@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose"); id("org.jetbrains.kotlin.kapt") }
 fun configString(value:String):String = "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 // Firebase configuration is injected by CI; never commit the service-account JSON.
@@ -35,10 +37,10 @@ if (loyableHostedBuild || loyableSigningConfigured) {
     val claims = runCatching {
         val parts = publicKey.split(".")
         require(parts.size == 3)
-        val payload = String(java.util.Base64.getUrlDecoder().decode(parts[1]), Charsets.UTF_8)
+        val payload = String(Base64.getUrlDecoder().decode(parts[1]), Charsets.UTF_8)
         groovy.json.JsonSlurper().parseText(payload) as Map<*, *>
     }.getOrNull()
-    require(claims?.get("role") == "anon" && claims["ref"] == "idupfjbkwjcavyisxteo") { "LOYABLE public anon key required; never use service_role" }
+    require(claims?.get("role") == "anon" && claims?.get("ref") == "idupfjbkwjcavyisxteo") { "LOYABLE public anon key required; never use service_role" }
     require(market == "https://loyable-r0g.pages.dev" || market == "https://loyable-r0g.pages.dev/") { "LOYABLE hosted Marketplace URL required" }
 }
 
