@@ -28,3 +28,9 @@ Reprendre C01–C10 de MASTER_CONTINUITE §4 sans les dupliquer. Éléments nouv
 
 ## C30 — Arbitrage périmètre Work vs intégration réelle
 La décision BULK0-EXT-001 lève l'obligation d'activer les consoles externes avant le 100 % Work; elle ne lève pas les obligations de construction, sécurité, qualification locale ni preuve réelle distincte. Un 100 % W avec E non terminé signifie prêt à configurer, pas livré. Les contraintes propres au CDC, notamment DRAW et Firebase COTIZ, restent applicables aux preuves maîtrisables et à la livraison réelle. Les verrous de production et absence de dépenses restent inchangés.
+
+## C31–C34
+- C31 : ancien cadrage WideMeet B7–B12 vs quatre bulks V2 validés, code déjà présent en branche V2 ≠ GO implicite; préserver B1–B6 et vérifier la continuité V2.
+- C32 : Mon entreprise vs Actualités, appliquer L92–97 de l'extension; moteur unique, Annonces rubrique. Master visuel original reste intact, pas d'approximation autonome.
+- C33 : NAXA SMS donneur autorise admin/pharmacie/partenaire, refuse client/promoteur; ne jamais copier ces rôles ni permissions dans les huit produits. Identifiant expéditeur allowlist ≠ preuve de paiement, contrôler double preuve et consentement.
+- C34 : migration NAXA 056 historique laisse insertion client; migration 186 ultérieure retire les écritures directes et rend payload immuable. Utiliser le pattern récent après audit des migrations postérieures, pas le SQL pharmacie brut. LOYABLE GPS/WhatsApp standard ne nécessite pas d'API payante/Business par défaut.

@@ -28,5 +28,40 @@
     "tenant/role boundary enforced",
     "retry and idempotence after configuration",
     "no false green or disabled assertion"
-  ]
+  ],
+  "rollback_protocol": {
+    "status": "PREPARED_NOT_EXECUTED",
+    "source": "MASTER_EXECUTION.md",
+    "pre": [
+      "exact head and paths",
+      "consumer impact",
+      "synthetic fixture backup or reproducible reset",
+      "predefined assertions"
+    ],
+    "failure": [
+      "stop promotion",
+      "record evidence",
+      "isolate failing lot",
+      "targeted revert or forward fix on authorized branch after dependency check",
+      "rerun impacted existing gates"
+    ],
+    "prohibited": [
+      "force push",
+      "destructive reset",
+      "production migration/restore",
+      "skip failed assertion"
+    ],
+    "external": "separate release authorization"
+  },
+  "parallel_isolation": {
+    "status": "PREPARED_NOT_EXECUTED",
+    "require": [
+      "unique ports/temp/DB/fixtures",
+      "cache keyed lockfile and toolchain",
+      "no real tenant data",
+      "deny paid or live external calls",
+      "single writer shared paths",
+      "resource-aware concurrency"
+    ]
+  }
 }

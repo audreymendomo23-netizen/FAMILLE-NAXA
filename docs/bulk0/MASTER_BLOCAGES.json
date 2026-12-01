@@ -61,6 +61,16 @@
       "id": "BL10",
       "cause": "écarts SDK/versions et SQL local hors racine",
       "next": "résoudre versions et inventaire sémantique sans upgrade"
+    },
+    {
+      "id": "BL11",
+      "cause": "WideMeet exact visual master not accessed; normative text and SHA declaration only; V2 selection unarbitrated",
+      "next": "read actual master and V2 continuity and candidate delta; do not redesign or activate"
+    },
+    {
+      "id": "BL12",
+      "cause": "NAXA offline later migrations and source consumers not fully analyzed; JOBLY unresolved",
+      "next": "continue donor source/test comparisons"
     }
   ],
   "external_policy": {

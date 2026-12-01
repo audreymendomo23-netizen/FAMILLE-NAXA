@@ -200,5 +200,163 @@
         "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
       }
     ]
+  },
+  "widemeet_normative": {
+    "source": {
+      "path": "7 famille naxa/01-cahiers-des-charges/12-widemeet.md",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "blob": "4694ce019488a72b050e678a9fb1d38c674b1731",
+      "lines": "1-113"
+    },
+    "extension": {
+      "path": "7 famille naxa/01-cahiers-des-charges/12-bis-widemeet-extension-entreprise.md",
+      "ref": "a75468bacc86a7855773cccf8a0a1811460b59af",
+      "blob": "cfe96b3595d4456f0369ba64f6bf8f43f2e827e9",
+      "lines": "1-98"
+    },
+    "modules": [
+      {
+        "bulk": "N1",
+        "modules": [
+          "01 Auth",
+          "02 profil",
+          "03 entreprises",
+          "04 contacts",
+          "05 dashboard",
+          "23 abonnements/paiements"
+        ],
+        "status": "NORMATIVE_ONLY"
+      },
+      {
+        "bulk": "N2",
+        "modules": [
+          "06 agenda",
+          "07 invitations",
+          "08 média",
+          "09 simultanéité",
+          "10 messagerie",
+          "11 modération"
+        ],
+        "status": "NORMATIVE_ONLY"
+      },
+      {
+        "bulk": "N3",
+        "modules": [
+          "12 votes",
+          "13 enquêtes",
+          "14 enregistrement",
+          "22 sécurité"
+        ],
+        "status": "NORMATIVE_ONLY"
+      },
+      {
+        "bulk": "N4",
+        "modules": [
+          "15 langues",
+          "16 transcription/minutes",
+          "17 validation",
+          "18 tâches",
+          "19 présences",
+          "20 archives",
+          "21 rapports"
+        ],
+        "status": "NORMATIVE_ONLY"
+      },
+      {
+        "bulk": "N5",
+        "modules": [
+          "24 support",
+          "25 admin/interconnexion"
+        ],
+        "status": "NORMATIVE_ONLY"
+      }
+    ],
+    "addenda": [
+      {
+        "id": "WM-CDC-18",
+        "scope": "duration alert 5 min, 15/30/60/custom extension, server expiry and replay",
+        "work": "local API/clock/concurrency/UI proof",
+        "external": "actual SFU termination if external activation required"
+      },
+      {
+        "id": "WM-CDC-19",
+        "scope": "Connect approved display receiver, no second identity or media publishing; quality low/medium/high",
+        "work": "pairing ACL, token contract, client and server code, local tests",
+        "external": "physical TV/audio network/media proof"
+      },
+      {
+        "id": "WM-CDC-112",
+        "scope": "autonomous individual and enterprise signup; existing NAXA central admin, aggregates only",
+        "work": "roles, contracts and local E2E",
+        "external": "authorized real central integration proof"
+      }
+    ],
+    "v2": {
+      "status": "scope_read_not_construction_authorization",
+      "bulks": [
+        "V2-01 graphics/Meet/directory",
+        "V2-02 Chat",
+        "V2-03 Actualités/Annonces",
+        "V2-04 mail/documents/integration"
+      ],
+      "excluded_unconfirmed": [
+        "autonomous Drive",
+        "coediting",
+        "extended enterprise AI",
+        "other unconfirmed B7-B12 ideas"
+      ],
+      "last_decisions": [
+        "Actualités single feed, Annonces section",
+        "six reactions, one per account/publication",
+        "professional title and profile",
+        "Chat text, voice message, audio call, video call; read/delete/presence controls"
+      ],
+      "local_proof_required": "all applicable local code and assertions; preserve B1-B6 coverage; visual source access and branch choice open"
+    }
+  },
+  "loyable_marketplace_normative": {
+    "source": {
+      "path": "docs/loyable/LOYABLE_CAHIER_DES_CHARGES_CENTRE_MAINTENANCE_INTERCONNEXION.md",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "blob": "9a63e2fc2a6c207b1d7c931aa3059697a9a29d28",
+      "lines": "1575-1601"
+    },
+    "requirements": [
+      {
+        "id": "CAP-24",
+        "scope": "public search and separate private management; no login on marketplace",
+        "status": "NORMATIVE_ONLY",
+        "work": "server authorization and Web/Android local proof",
+        "external": "only actual device/external activation where necessary"
+      },
+      {
+        "id": "CAP-26",
+        "scope": "confirmed point, privacy choice, permission fallback; no continuous tracking or paid Maps API",
+        "status": "NORMATIVE_ONLY",
+        "work": "server authorization and Web/Android local proof",
+        "external": "only actual device/external activation where necessary"
+      },
+      {
+        "id": "CAP-25",
+        "scope": "preserve assisted listing and subscription/occupation lifecycle",
+        "status": "NORMATIVE_ONLY",
+        "work": "server authorization and Web/Android local proof",
+        "external": "only actual device/external activation where necessary"
+      },
+      {
+        "id": "CAP-24-proposition",
+        "scope": "private data, consent, expiry, idempotent Yes/No, user-initiated WhatsApp; no reservation/payment",
+        "status": "NORMATIVE_ONLY",
+        "work": "server authorization and Web/Android local proof",
+        "external": "only actual device/external activation where necessary"
+      },
+      {
+        "id": "CAP-24-sticker",
+        "scope": "generic search QR, PNG/PDF, actual decoding; canonical URL pending",
+        "status": "NORMATIVE_ONLY",
+        "work": "server authorization and Web/Android local proof",
+        "external": "canonical domain and authorized publication/physical scan"
+      }
+    ]
   }
 }

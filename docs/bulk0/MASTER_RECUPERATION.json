@@ -121,5 +121,61 @@
     "evidence": "evidence/naxa-donor-paths.json",
     "status": "read_only_path_inventory_not_compatibility",
     "next": "read normative and source candidates, locate JOBLY within family docs or other authorized source; no modifications to donor"
+  },
+  "historical_static_donors": {
+    "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+    "repo": "audreymendomo23-netizen/NAXA",
+    "files": [
+      {
+        "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsCaptureGate.kt",
+        "blob": "519f4c3faa4dfb4bce64e9f37abf609d7fe6a12a",
+        "lines": "1-20",
+        "verdict": "ADAPT",
+        "invariants": "explicit consent + runtime permission + role allowlist + allowed channel",
+        "limits": "pharmacy/partner/admin roles not portable; role and device authorization server-side required"
+      },
+      {
+        "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsOriginClassifier.kt",
+        "blob": "b3c4240dede9277aa4327e9c7e3f95981bf47a06",
+        "lines": "1-14",
+        "verdict": "ADAPT",
+        "invariants": "trim then exact case-sensitive known sender IDs",
+        "limits": "sender not authenticity or debit/credit proof"
+      },
+      {
+        "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsCaptureGateTest.kt",
+        "blob": "607d16c27599f90cb62af79bf1ba839b89c0d6b6",
+        "lines": "1-46",
+        "verdict": "ADAPT_TESTS",
+        "assertions": "role denial, missing consent/permission, unknown channel"
+      },
+      {
+        "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsOriginClassifierTest.kt",
+        "blob": "652d83d7aeef5299b4dd2c636f991efa48310b48",
+        "lines": "full visible",
+        "verdict": "ADAPT_TESTS",
+        "assertions": "case variants, punctuation, numeric/unknown senders rejected"
+      },
+      {
+        "path": "supabase/migration_056_offline_idempotence.sql",
+        "blob": "6c5c545be0f8711e0257ff52dc248e2694132de8",
+        "lines": "1-65 of 202",
+        "verdict": "HISTORICAL_NOT_DIRECT_REUSE",
+        "limits": "older client insert privileges, later migration removes"
+      },
+      {
+        "path": "supabase/migration_186_offline_operation_server_owned.sql",
+        "blob": "7303676db5b36fe97581d3336bffea38e487bd15",
+        "lines": "1-80",
+        "verdict": "ADAPT",
+        "invariants": "server-owned operation, scoped actor, lock/unique ID, immutable request, terminal replay, optimistic revision, no lotized stock bypass, revoke default execute",
+        "limits": "pharmacy-specific scope and schema, later migrations 220/231/268+ not yet read; no direct copy or execution"
+      }
+    ],
+    "target_candidates": [
+      "COTIZ SMS where explicitly authorized",
+      "ZIPPLE/BOOTIK/GRILLAD scoped offline inventory where CDC permits"
+    ],
+    "status": "STATIC_SOURCE_AND_TEST_ASSERTIONS_ONLY_NO_RUN"
   }
 }

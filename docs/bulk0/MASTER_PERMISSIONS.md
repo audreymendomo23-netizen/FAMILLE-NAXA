@@ -5,3 +5,7 @@ AGENTS.md vérifié au blob df5abeeae4200f278320d87cdc3bdb5a521c046c : main uniq
 
 ## Répartition des responsabilités approuvée BULK0-EXT-001
 Work futur : code, migrations versionnées non appliquées en production, fichiers de configuration, qualification locale/CI autorisée et instructions. Porteur : consoles externes, clés/variables réelles, liaisons de comptes, configuration DNS/OAuth/FCM, matériel et autorisation explicite de publication/migration. Interdiction de changer AGENTS, de créer/fusionner des branches, de déployer ou de dépenser sans mandat distinct; aucun secret public. L'accès GitHub nécessaire à Work et les droits d'écriture restent des préconditions d'exécution, pas une excuse pour annoncer du code non écrit.
+
+## Protocole préparé — propriété, intégration et retour arrière
+Proposition de mise en œuvre, sans autorisation de branche ni lancement. Référence [path-ownership.json](evidence/path-ownership.json) : racines Web/Android exactes des huit produits et listes candidates communes. Un seul rédacteur par racine à un instant donné; pour packages, supabase, workflows, Gradle racine, lockfiles et docs transverses, un intégrateur unique, allowlist exacte et contrôle des consommateurs. Tout chemin hors allowlist est refusé; backend spécifique hors racines doit être explicitement attribué par chemin après audit. Pas de copie de branche entière. AGENTS main-only demeure prioritaire tant que porteur n'arbitre pas; préparation d'alternatives (intégration séquentielle main, ou branches existantes expressément autorisées) sans choix autonome.
+
