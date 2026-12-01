@@ -53,6 +53,7 @@ insert into public.cz_b1_kyc_documents(dossier_id,kind,object_key,mime,bytes,sha
 create table public.other_app_sentinel(secret text);
 insert into public.other_app_sentinel values ('synthetic-not-for-cotiz');
 SQL
+psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_source -f "$(dirname "$0")/qr-contract.sql"
 # Snapshot only explicitly scoped COTIZ relations. No cross-application data.
 pg_dump -d cotiz_backup_source --format=custom --data-only --table='public.cz_b1_*' --no-owner --no-acl -f "$tmp/raw.dump"
 pg_restore --list "$tmp/raw.dump" > "$tmp/toc"
