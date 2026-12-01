@@ -33,3 +33,32 @@ test("oversized archive or non-archive is denied without upstream request",async
   assert.equal((await handleBrowserSession(req("property_workspace",{operation,input:{fixture:"x".repeat(n)}},headers),env)).status,400);
  }
 });
+
+// Simulate an older Workers runtime that rejects RequestInit.cache before sending the POST.
+test("Pages relay works without cache compatibility flag and preserves no-store",async()=>{
+ let calls=0;
+ const res=await handleBrowserSession(req("n5_marketplace_public",{input:{limit:1}}),{...cfg,fetcher:async(url,init)=>{
+  if("cache" in init)throw TypeError("The cache field on RequestInitializerDict is not implemented in fetch");
+  calls++;assert.equal(init.method,"POST");assert.equal(init.redirect,"error");assert.equal(init.headers["Cache-Control"],"no-store");assert.equal(init.headers.Authorization,"Bearer public-test");assert.equal(init.headers.apikey,"public-test");
+  return Response.json({ok:true,data:{rows:[],has_more:false}});
+ }});
+ assert.equal(calls,1);assert.equal(res.status,200);assert.equal(res.headers.get("Cache-Control"),"no-store");assert.deepEqual((await res.json()).data.rows,[]);
+});
+test("publishable key is apikey only for public calls; private calls keep session JWT",async()=>{
+ const key="sb_publishable_fixture",seen=[];
+ const env={...cfg,publicKey:key,fetcher:async(_,init)=>{seen.push(init.headers);return Response.json({ok:true,data:{rows:[]}})}};
+ assert.equal((await handleBrowserSession(req("n5_marketplace_public",{input:{limit:1}}),env)).status,200);
+ assert.equal((await handleBrowserSession(req("property_workspace",{operation:"list",input:{}},{cookie:"__Host-ly-access=fixture-session"}),env)).status,200);
+ assert.equal(seen[0].apikey,key);assert.equal(seen[0].Authorization,undefined);assert.equal(seen[1].Authorization,"Bearer fixture-session");
+});
+test("diagnostics classify failure without credentials or response body",async()=>{
+ const events=[],diagnostic=(...args)=>events.push(args);const request=()=>req("n5_marketplace_public",{input:{limit:1}});
+ assert.equal((await handleBrowserSession(request(),{...cfg,endpoint:"",diagnostic})).status,503);
+ assert.equal((await handleBrowserSession(request(),{...cfg,diagnostic,fetcher:async()=>{throw Error("private fixture")}})).status,503);
+ assert.equal((await handleBrowserSession(request(),{...cfg,diagnostic,fetcher:async()=>new Response("private fixture",{status:502})})).status,503);
+ assert.equal((await handleBrowserSession(request(),{...cfg,diagnostic,fetcher:async()=>new Response("private fixture",{status:200})})).status,503);
+ assert.deepEqual(events,[["config",undefined],["upstream_fetch",undefined],["upstream_status",502],["upstream_response",undefined]]);
+});
+test("Turnstile uses portable POST and no-store header",async()=>{
+ const now=Date.now();assert.equal(await verifyMarketChallenge({secret:"fixture",token:"fixture",hostname:"loyable.test",now,fetcher:async(_,init)=>{if("cache" in init)throw Error("unsupported");assert.equal(init.headers["Cache-Control"],"no-store");assert.equal(init.redirect,"error");return Response.json({success:true,hostname:"loyable.test",action:"loyable_market_ai",challenge_ts:new Date(now).toISOString()})}}),true);
+});

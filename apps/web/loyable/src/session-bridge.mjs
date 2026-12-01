@@ -7,11 +7,12 @@ function cookies(req){const m=new Map();for(const part of (req.headers.get("cook
 function set(h,name,value,maxAge){h.append("Set-Cookie",name+"="+encodeURIComponent(value)+"; Path=/; Secure; HttpOnly; SameSite=Strict"+(maxAge===undefined?"":"; Max-Age="+maxAge))}
 const clear=h=>{for(const name of Object.values(names))set(h,name,"",0)};
 const reply=(status,body,h=new Headers())=>{h.set("Content-Type","application/json");h.set("Cache-Control","no-store");return new Response(JSON.stringify(body),{status,headers:h})};
-export async function handleBrowserSession(req,{endpoint,publicKey,marketAiSecret="",marketChallengeRequired=false,marketChallengeSecret="",challengeFetcher=fetch,fetcher=fetch}){
+export async function handleBrowserSession(req,{endpoint,publicKey,marketAiSecret="",marketChallengeRequired=false,marketChallengeSecret="",challengeFetcher=fetch,fetcher=fetch,diagnostic=()=>{}}){
+ const report=(stage,status)=>{try{diagnostic(stage,status)}catch{}};
  const url=new URL(req.url);const action=url.pathname.split("/").pop();
  if(req.method!=="POST"||req.headers.get("origin")!==url.origin||req.headers.get("sec-fetch-site")==="cross-site"||!["login","refresh","logout","request_recovery","change_password","get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery","billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","billing_reminder_read","operator_mfa_setup","operator_mfa_verify","provision_owner","tenant_create","tenant_invite","tenant_membership_end","tenant_list","tenant_memberships","tenant_membership_accept","tenant_membership_decline","landlord_qr_status","landlord_qr_generate","landlord_qr_rotate","landlord_qr_revoke","sticker_funding_set","billing_referral_review","sync_reminder_read","property_workspace","property_receipt","property_receipt_list","property_journal_share_read","n5_marketplace_public","n5_marketplace_detail","n6_market_proposal","n6_public_photo","n6_market_ai"].includes(action))return reply(403,{message:"Requête refusée."});
  let body;try{const raw=await req.text();if(raw.length>7*1024*1024)throw Error();body=JSON.parse(raw);const archive=action==="property_workspace"&&["n6_backup_media_restore","n6_backup_business_preview","n6_backup_business_restore","n6_backup_n4_restore"].includes(body.operation);if(raw.length>3*1024*1024&&!archive)throw Error();if(raw.length>8192&&!archive&&!(action==="property_workspace"&&["contract_put","proof_put","unit_photo_put","expense_proof_put","n6_attachment_put","n6_rtc_signal"].includes(body.operation)))throw Error();if(body.app_code!=="loyable"||body.action!==action)throw Error()}catch{return reply(400,{message:"Requête refusée."})}
- let api;try{api=new URL(endpoint);if(api.protocol!=="https:"||api.username||api.password||api.search||api.hash||!publicKey)throw Error()}catch{return reply(503,{message:"Service indisponible."})}
+ let api;try{api=new URL(endpoint);if(api.protocol!=="https:"||api.username||api.password||api.search||api.hash||!publicKey)throw Error()}catch{report("config");return reply(503,{message:"Service indisponible."})}
  const c=cookies(req),headers=new Headers(),isLogin=action==="login",remember=isLogin?body.remember_device===true:c.get(names.remember)==="yes";
  let installation=c.get(names.device);if(!uuid.test(installation??""))installation=crypto.randomUUID();
  const input={app_code:"loyable",action,device:{installation_id:installation,platform:"web",label:"Web"},remember_device:remember};
@@ -42,9 +43,15 @@ export async function handleBrowserSession(req,{endpoint,publicKey,marketAiSecre
  if(["tenant_membership_end","tenant_membership_accept","tenant_membership_decline"].includes(action))input.membership_id=body.membership_id;
  const bearer=scoped?c.get(names.access):undefined;
  if(scoped&&!bearer){if(action==="logout")clear(headers);return reply(401,{message:"Session expirée."},headers)}
+ let stage="upstream_fetch";
  try{
   const encoded=JSON.stringify(input);if(encoded.length>7*1024*1024)return reply(400,{message:"Requête refusée."},headers);
-  const upstream=await fetcher(api,{method:"POST",headers:{apikey:publicKey,Authorization:"Bearer "+(bearer??publicKey),"Content-Type":"application/json"},body:encoded,redirect:"error",cache:"no-store"});
+  // POST is not cacheable by default. Explicit headers keep credentials and session replies out of caches,
+  // without RequestInit.cache (unsupported by older Cloudflare compatibility dates).
+  const authorization=bearer??(publicKey.startsWith("sb_publishable_")?undefined:publicKey);
+  const upstream=await fetcher(api,{method:"POST",headers:{apikey:publicKey,...(authorization?{Authorization:"Bearer "+authorization}:{}),"Content-Type":"application/json","Cache-Control":"no-store"},body:encoded,redirect:"error"});
+  stage="upstream_response";
+  if(!upstream.ok)report("upstream_status",upstream.status);
   if(action==="logout"){clear(headers);return reply(upstream.ok?200:401,{signed_out:upstream.ok},headers)}
   if(!upstream.ok){if(action==="refresh"&&(upstream.status===401||upstream.status===403))clear(headers);return reply(upstream.status===429?429:upstream.status===401||upstream.status===403?401:503,{message:"Demande non aboutie."},headers)}
   const j=await upstream.json();
@@ -96,5 +103,5 @@ export async function handleBrowserSession(req,{endpoint,publicKey,marketAiSecre
   set(headers,names.device,installation,remember?30*86400:undefined);
   set(headers,names.remember,remember?"yes":"no",remember?30*86400:undefined);
   return reply(200,{app_code:"loyable",device_id:j.device_id,expires_in:j.expires_in,require_password_change:j.require_password_change,account:{member_id:a.member_id,organization_id:a.organization_id,role_code:a.role_code,default_locale:["fr","en","ff-CM","ar"].includes(a.default_locale)?a.default_locale:"fr",discovery_completed:a.discovery_completed===true,tour_completed:a.tour_completed===true,active_site_ids:a.active_site_ids,active_sites:Array.isArray(a.active_sites)?a.active_sites.filter(s=>a.active_site_ids.includes(s.id)&&typeof s.name==="string").map(s=>({id:s.id,name:s.name})):[],accepted_legal_documents:Array.isArray(a.accepted_legal_documents)?a.accepted_legal_documents.filter(x=>typeof x==="string"):[]}},headers)
- }catch{if(action==="logout")clear(headers);return reply(503,{message:"Service indisponible."},headers)}
+ }catch{report(stage);if(action==="logout")clear(headers);return reply(503,{message:"Service indisponible."},headers)}
 }
