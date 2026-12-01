@@ -78,8 +78,18 @@ export async function qualifyN4Remaining({p,tenantP,browser,bulk,w,advanced,prop
  const rentDueIds=new Set(cashSnapshot.dues.filter(x=>x.kind==="rent").map(x=>x.id));
  const rentPayments=cashSnapshot.payments.filter(x=>rentDueIds.has(x.due_id));
  const direct=rentPayments.filter(x=>!x.from_advance);
- assert.deepEqual(direct.map(x=>Number(x.amount)).sort((a,b)=>a-b),[5000,5000,10000,20000,30000],"five real cash allocations from the earlier fixture operations");
- assert.equal(rentPayments.filter(x=>x.from_advance).reduce((n,x)=>n+Number(x.amount),0),5000,"advance allocation must not count as new rent cash");
+ // Opening arrears are a separate ledger category, on both Web and Android.
+ const opening=cashSnapshot.dues.find(x=>x.id===arrear);
+ assert.equal(opening?.kind,"opening_arrears");
+ assert.equal(Number(opening.balance),60000,"80k opening balance less 15k direct cash and 5k allocated advance");
+ const arrearsPayments=cashSnapshot.payments.filter(x=>x.due_id===arrear);
+ const sortedAmounts=rows=>rows.map(x=>Number(x.amount)).sort((a,b)=>a-b);
+ assert.deepEqual(sortedAmounts(direct),[5000,20000,30000],"ordinary rent cash: two receipts plus the January allocation");
+ assert.deepEqual(sortedAmounts(arrearsPayments.filter(x=>!x.from_advance)),[5000,10000],"opening arrears cash: declaration and first batch allocation");
+ assert.deepEqual(sortedAmounts(arrearsPayments.filter(x=>x.from_advance)),[5000],"opening arrears advance allocation");
+ assert.equal(rentPayments.filter(x=>x.from_advance).length,0,"ordinary rent fixture contains no advance allocations");
+ assert.equal(cashSnapshot.payments.filter(x=>!x.from_advance).reduce((n,x)=>n+Number(x.amount),0),70000,"total direct cash across ordinary rent and opening arrears");
+ assert.equal(cashSnapshot.payments.filter(x=>x.from_advance).reduce((n,x)=>n+Number(x.amount),0),5000,"allocated advance must never be counted twice");
  const cashByMonth=new Map();
  const calendar=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Douala",year:"numeric",month:"2-digit"});
  for(const payment of direct){
@@ -87,7 +97,7 @@ export async function qualifyN4Remaining({p,tenantP,browser,bulk,w,advanced,prop
   const period=parts.year+"-"+parts.month;
   cashByMonth.set(period,(cashByMonth.get(period)??0)+Number(payment.amount));
  }
- assert.equal([...cashByMonth.values()].reduce((a,b)=>a+b,0),70000);
+ assert.equal([...cashByMonth.values()].reduce((a,b)=>a+b,0),55000,"ordinary rent cash only");
  const lastMonth=[...cashByMonth.keys()].sort().at(-1);
  const [year,monthNumber]=lastMonth.split("-").map(Number);
  const emptyMonth=new Date(Date.UTC(year,monthNumber,1)).toISOString().slice(0,7);
