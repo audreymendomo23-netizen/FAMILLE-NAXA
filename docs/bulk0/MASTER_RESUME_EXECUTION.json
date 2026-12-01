@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -60,7 +60,8 @@
     "evidence/semantic-cdc-review-22.json",
     "A01 closed: eight primary CDCs full text reviewed (9398 lines); additional LOYABLE 1602-line detailed complement and 63-line notification/security/support/language contract; evidence/semantic-cdc-review-23.json; normative integration matrix evidence/CDC_INTEGRATION_MATRIX.md; all eight source heads unchanged",
     "evidence/continuity-source-crosswalk-24.json",
-    "evidence/historical-security-jobly-reconciliation-24.json"
+    "evidence/historical-security-jobly-reconciliation-24.json",
+    "BULK0-SCOPE-20261201: eight targets plus NAXA donor; other non-target audits not mandatory; JOBLY missing code nonblocking"
   ],
   "registers": [
     {
@@ -145,9 +146,9 @@
     }
   ],
   "next": [
-    "Read remaining semantic ranges of eight continuities; JOBLY pack remaining text and direct donor code if authorized; preserve historical SECURITY text comparison without refetch.",
-    "Atomic CDC→code→test→consumer mapping with exact blob/symbol and scope; verify false coverage pairs, W/E/R denominator and branch authority.",
-    "No new recipes or external changes under BULK0."
+    "Complete eight target continuities and targeted NAXA donor source/test audit; no exhaustive audit of other portfolio products required.",
+    "Map atomic requirements to exact source/test/consumer, W/E/R and permissions; preserve already verified evidence and existing inter-app contracts.",
+    "No new recipes, publication, production migration or external mutations under BULK0."
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -157,7 +158,7 @@
   ],
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
-    "documentation": "A01_closed_8_primary_CDC; 8_continuities_scanned_semantic_review_partial; historical_SECURITY_PDF_text_reconciled; JOBLY_master_read_pack_partial_code_missing",
+    "documentation": "A01 closed; eight continuity semantic reviews and NAXA donor audit pending; JOBLY optional nonblocking",
     "contradictions": "partial_96_recorded",
     "branches": "full_exact_tree_diff_ready_canonical_selection_and_authorization_open",
     "recovery": "8_static_targeted_crosswalks_no_exhaustive_compatibility",
@@ -170,7 +171,7 @@
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "0edcabeb7aa1f4d5c6629ee1313dda07e0ebfb38",
+  "checkpoint_parent": "8c9df8685e55c776d4a0c87835c0ad405125903c",
   "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification. Checkpoint v10: all 43 previously observed failed-job logs diagnosed; partial operations enriched, no additional full closure. Checkpoint v11: A10 exact source index, H04 full tree diff and H05 exact-blob dedup optimization closed; no global semantic or application qualification.",
   "operations": [
     {
@@ -191,8 +192,8 @@
       "id": "A03",
       "label": "NAXA/JOBLY",
       "status": "PARTIAL",
-      "evidence": "evidence/historical-security-jobly-reconciliation-24.json",
-      "criterion_or_limit": "Historical Security PDF 7 pages decoded/reconciled in text; JOBLY master full, pack partial, direct JOBLY source and broader NAXA audit pending"
+      "evidence": "MASTER_DECISIONS.md",
+      "criterion_or_limit": "NAXA donor audit remains partial; historical SECURITY text reconciliation and JOBLY documentary references retained; JOBLY direct code/pack not a mandatory gate under BULK0-SCOPE-20261201."
     },
     {
       "id": "A04",
@@ -905,5 +906,36 @@
     "handover": "evidence/external-handover.json",
     "production_authorized": false,
     "construction_authorized_in_bulk0": false
+  },
+  "donor_scope": {
+    "id": "BULK0-SCOPE-20261201",
+    "date": "2026-12-01",
+    "targets": [
+      "NAXA SERVICES",
+      "ZIPPLE",
+      "LOYABLE",
+      "GRILLAD",
+      "WIDEMEET",
+      "BOOTIK",
+      "NAXA SECURITY",
+      "COTIZ"
+    ],
+    "required_additional_donor": {
+      "name": "NAXA",
+      "repository": "audreymendomo23-netizen/NAXA",
+      "mode": "read-only audit, source/test compatibility before recovery"
+    },
+    "not_required": [
+      "NAXA HOTEL",
+      "KIOSKO",
+      "CAMPUS237"
+    ],
+    "jobly": {
+      "status": "optional_documentary_only_unless_explicitly_requested_or_code_supplied",
+      "blocking": false,
+      "rule": "Preserve already acquired references and any existing target CDC contract; no further ZIP request or full donor audit as prerequisite."
+    },
+    "interpretation": "NAXA explicitly eligible; other non-target solutions not mandatory for BULK 0. JOBLY prior references retained without treating missing source as a mandatory gate.",
+    "limits": "Eight targets only; no changes to NAXA repository, product code, CI dispatch, deployment, production migration or additional spend."
   }
 }

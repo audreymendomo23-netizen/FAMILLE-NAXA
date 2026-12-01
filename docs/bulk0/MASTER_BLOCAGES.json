@@ -165,5 +165,36 @@
     "jobly": "master text available and pack partial, direct source missing",
     "continuities": "eight full text fetch and exact hash/length scan; semantic read remaining",
     "mapping": "8 anchors partial; 2 explicit non-equivalent tests; exhaustive mapping and branch authority pending"
+  },
+  "donor_scope_checkpoint_25": {
+    "id": "BULK0-SCOPE-20261201",
+    "date": "2026-12-01",
+    "targets": [
+      "NAXA SERVICES",
+      "ZIPPLE",
+      "LOYABLE",
+      "GRILLAD",
+      "WIDEMEET",
+      "BOOTIK",
+      "NAXA SECURITY",
+      "COTIZ"
+    ],
+    "required_additional_donor": {
+      "name": "NAXA",
+      "repository": "audreymendomo23-netizen/NAXA",
+      "mode": "read-only audit, source/test compatibility before recovery"
+    },
+    "not_required": [
+      "NAXA HOTEL",
+      "KIOSKO",
+      "CAMPUS237"
+    ],
+    "jobly": {
+      "status": "optional_documentary_only_unless_explicitly_requested_or_code_supplied",
+      "blocking": false,
+      "rule": "Preserve already acquired references and any existing target CDC contract; no further ZIP request or full donor audit as prerequisite."
+    },
+    "interpretation": "NAXA explicitly eligible; other non-target solutions not mandatory for BULK 0. JOBLY prior references retained without treating missing source as a mandatory gate.",
+    "limits": "Eight targets only; no changes to NAXA repository, product code, CI dispatch, deployment, production migration or additional spend."
   }
 }

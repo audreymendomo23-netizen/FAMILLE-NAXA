@@ -39,3 +39,7 @@ A01 clos (8/8 CDC, 9 398 lignes). Document de travail evidence/CDC_INTEGRATION_M
 
 ## Checkpoint 24 — méthode de reprise sans doublon
 Réutiliser evidence/continuity-source-crosswalk-24.json et evidence/historical-security-jobly-reconciliation-24.json. Récupération des huit continuités et scan complet acquis; ne lire que plages sémantiques non examinées, pas de re-fetch si blob inchangé. PDF SECURITY rapprochement textuel terminé (rendu visuel non disponible); JOBLY maître lu, pack partiel et code non accessible. Enchaîner A02/A03/A07 et E04 sur critères atomiques, pas sur libellés de tests; conserver C93/C94 comme contre-exemples. Ne pas relancer les anciennes campagnes. Aucun GO Work sur preuve partielle.
+
+
+## Checkpoint 25 — arbitrage de périmètre donneurs (01/12/2026)
+BULK0-SCOPE-20261201 : huit applications cibles inchangées; NAXA est explicitement éligible comme source d'intégration supplémentaire, à auditer en lecture seule (code, contrats, tests et compatibilité). NAXA HOTEL, KIOSKO, CAMPUS237 : aucun audit exhaustif requis. JOBLY : conserver les références documentaires déjà acquises et les contrats prévus par les CDC cibles; son ZIP/code et un nouvel audit complet ne constituent pas un prérequis du BULK 0. Si une source JOBLY est fournie ou expressément demandée, examiner seulement les briques utiles. Aucun effacement d'exigence métier ou d'interconnexion d'un CDC cible. Cette décision prévaut sur l'ancienne demande d'audit des 13 solutions et les mentions JOBLY bloquantes. NAXA reste donneur uniquement, pas neuvième cible de construction.
