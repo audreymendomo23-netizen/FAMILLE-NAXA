@@ -1,0 +1,589 @@
+{
+  "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+  "rows": [
+    {
+      "path": "docs/CAHIER_DES_CHARGES_CAISSE_CAISSIERE.md",
+      "blob": "213946fc9220ed84624e442b2f0fae04f29a6258",
+      "lines": 560,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 1,
+          "excerpt": "# NAXA ERP — Compte Caissière"
+        },
+        {
+          "line": 2,
+          "excerpt": "## Partie 1 : Cahier des charges + Design"
+        },
+        {
+          "line": 8,
+          "excerpt": "## 0. Principes non négociables"
+        },
+        {
+          "line": 14,
+          "excerpt": "5. **Réservation et retrait en boutique uniquement.** Aucune livraison."
+        },
+        {
+          "line": 19,
+          "excerpt": "## 1. Contexte et périmètre"
+        },
+        {
+          "line": 29,
+          "excerpt": "## 2. Rôles et permissions"
+        },
+        {
+          "line": 549,
+          "excerpt": "## Mise à jour métier — arbitrages du fondateur du 02/11/2026"
+        },
+        {
+          "line": 555,
+          "excerpt": "3. **Solde crédit :** afficher uniquement les crédits de la session."
+        },
+        {
+          "line": 559,
+          "excerpt": "**Crédit au comptoir :** les rôles autorisés et les limites sont consignés dans le registre fondateur. La portée de la mention « Promoteur uniquement » dans la "
+        }
+      ],
+      "disposition": "Domain specification, use only scope/cash separation; target CDC controls."
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES_COMPTE_COMPTABLE.md",
+      "blob": "72c10e1276597b2e426de4ff062f404c8608f136",
+      "lines": 300,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 1,
+          "excerpt": "# NAXA — Cahier des charges du compte Comptable"
+        },
+        {
+          "line": 10,
+          "excerpt": "## 1. Objectif du poste"
+        },
+        {
+          "line": 16,
+          "excerpt": "## 2. Principes non négociables"
+        },
+        {
+          "line": 21,
+          "excerpt": "4. **Lecture seule par défaut, avec délégation comptable ciblée.** Les fiches assureurs, fournisseurs, commandes, clôtures, journal d’audit, reçus d’abonnement "
+        },
+        {
+          "line": 24,
+          "excerpt": "7. **Source unique.** Les données affichées proviennent des enregistrements NAXA existants ; aucune valeur de vente, taxe, marge, paiement ou créance ne doit êt"
+        },
+        {
+          "line": 27,
+          "excerpt": "## 3. Navigation principale"
+        },
+        {
+          "line": 282,
+          "excerpt": "- les permissions sont appliquées et testées côté serveur ;"
+        },
+        {
+          "line": 290,
+          "excerpt": "## 9. Délégation du plan comptable et des mappings — décision du 12 novembre 2026"
+        },
+        {
+          "line": 293,
+          "excerpt": "- Le Promoteur peut partager le droit d'écriture au Comptable affecté à une pharmacie. Ce droit autorise uniquement la configuration et la validation du plan co"
+        }
+      ],
+      "disposition": "Domain specification, adapt accounting authorization concepts only, no donor accounting policy."
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES_MULTICOMPTE.md",
+      "blob": "ca79cc03b526f9d5dc5cd2477e6dc8de0923d638",
+      "lines": 669,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 1,
+          "excerpt": "# NAXA — Cahier des charges multicompte"
+        },
+        {
+          "line": 3,
+          "excerpt": "> **Addendum prioritaire du 02/11/2026 :** les décisions plus récentes sur le cumul des fonctions, l'espace actif unique, le périmètre du Responsable et les aff"
+        },
+        {
+          "line": 16,
+          "excerpt": "## 1. Règles impératives du chantier"
+        },
+        {
+          "line": 20,
+          "excerpt": "3. **Pas de commits de code ni de série de commits.** L’autorisation présente porte sur l’enregistrement de ce document uniquement. Toute modification de code, "
+        },
+        {
+          "line": 29,
+          "excerpt": "## 2. Travaux déjà réalisés — base à ne pas recommencer sans contradiction"
+        },
+        {
+          "line": 31,
+          "excerpt": "### 2.1 Premier incrément d’identité commune — présent dans l’historique de main"
+        },
+        {
+          "line": 639,
+          "excerpt": "## 12.6 — Clôture des gardes Stock restantes (2026-10-23)"
+        },
+        {
+          "line": 657,
+          "excerpt": "## Mise à jour métier — décisions du fondateur du 02/11/2026"
+        },
+        {
+          "line": 662,
+          "excerpt": "- Le Responsable est autorisé uniquement dans les architectures PARENTS_AINES_CADETS et HYBRIDE ; son périmètre peut couvrir plusieurs pharmacies du même Promot"
+        }
+      ],
+      "disposition": "Domain specification, target-specific workspace/authority rules take precedence."
+    },
+    {
+      "path": "android/app/src/main/java/cm/naxa/app/NativeNotificationsScreen.kt",
+      "blob": "c997fe6a80ce2f709693cdafaeb1625f440c8498",
+      "lines": 241,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 28,
+          "excerpt": "import androidx.compose.runtime.rememberCoroutineScope"
+        },
+        {
+          "line": 51,
+          "excerpt": "val scope = rememberCoroutineScope()"
+        },
+        {
+          "line": 110,
+          "excerpt": "OutlinedButton(onClick = { scope.launch { refresh() } }, enabled = !loading) {"
+        },
+        {
+          "line": 126,
+          "excerpt": "onClick = { scope.launch { refresh() } },"
+        },
+        {
+          "line": 134,
+          "excerpt": "if (loading && items.isEmpty()) {"
+        },
+        {
+          "line": 141,
+          "excerpt": "} else if (items.isEmpty() && error == null) {"
+        },
+        {
+          "line": 205,
+          "excerpt": "if (marked) {"
+        },
+        {
+          "line": 207,
+          "excerpt": "if (row.id == item.id) row.copy(readAt = \"lu\") else row"
+        },
+        {
+          "line": 221,
+          "excerpt": "} else if (item.readAt == null) {"
+        }
+      ],
+      "disposition": "Presentation pattern only; native repository and scoped backend preferred."
+    },
+    {
+      "path": "src/app/notifications/page.tsx",
+      "blob": "312c23248555a934f742847ca353b3290da64ed3",
+      "lines": 9,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 8,
+          "excerpt": "export default function NotificationsPage(){const {items,nonLus,loading,erreur,marquerLue}=useNotifications();const [fil,setFil]=useState<string|null>(null);ret"
+        }
+      ],
+      "disposition": "Web notification UX candidate, backend rights must be target-owned."
+    },
+    {
+      "path": "src/components/BoutonNotifications.tsx",
+      "blob": "6e369b5355993546e5ddfda3b8840f57b3097538",
+      "lines": 59,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 11,
+          "excerpt": "return { id: index, dx: `${Math.cos(angle) * distance}px`, dy: `${Math.sin(angle) * distance}px`, rotate: `${(index % 2 ? 1 : -1) * (180 + (index * 29) % 540)}d"
+        },
+        {
+          "line": 22,
+          "excerpt": "useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);"
+        },
+        {
+          "line": 24,
+          "excerpt": "if (nonLus > precedentNonLus.current && nonLus > 0) {"
+        },
+        {
+          "line": 28,
+          "excerpt": "return () => window.clearTimeout(id);"
+        },
+        {
+          "line": 35,
+          "excerpt": "if (explosion) return;"
+        },
+        {
+          "line": 40,
+          "excerpt": "return <>"
+        }
+      ],
+      "disposition": "Notification badge/read UI only; target design and canonical state."
+    },
+    {
+      "path": "src/components/NotificationGlobale.tsx",
+      "blob": "4fbe6041defd2c14a393ebb14467555ad2954fbf",
+      "lines": 59,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 6,
+          "excerpt": "if (typeof window === \"undefined\" || !message.trim()) return;"
+        },
+        {
+          "line": 20,
+          "excerpt": "if (!message) return;"
+        },
+        {
+          "line": 22,
+          "excerpt": "if (activeRef.current) queue.current.push(item);"
+        },
+        {
+          "line": 26,
+          "excerpt": "return () => window.removeEventListener(\"naxa:notification\", receive);"
+        },
+        {
+          "line": 31,
+          "excerpt": "const selector = '[role=\"alert\"], [aria-live=\"assertive\"], p.text-red-700, p.text-red-600, p.text-red-500, span.text-red-700, span.text-red-600, span.text-red-5"
+        },
+        {
+          "line": 33,
+          "excerpt": "if (element.dataset.naxaToast !== undefined || element.closest(\"[data-naxa-toast]\")) return;"
+        },
+        {
+          "line": 49,
+          "excerpt": "if (!active) return;"
+        },
+        {
+          "line": 55,
+          "excerpt": "return () => window.clearTimeout(timer);"
+        },
+        {
+          "line": 57,
+          "excerpt": "return active ? <BulleErreur key={active.id} message={active.message} /> : null;"
+        }
+      ],
+      "disposition": "Notification display candidate; no raw personal data in UI or push."
+    },
+    {
+      "path": "supabase/migrations/20261026230000_fix_promoteur_reglement_notifications.sql",
+      "blob": "28859a300c2d265232ea5ac8639d004d6f06932b",
+      "lines": 52,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 2,
+          "excerpt": "create or replace function public.admin_enregistrer_reglement_promoteur(p_promoteur uuid,p_montant integer,p_canal text,p_canal_autre text,p_reference text,p_pa"
+        },
+        {
+          "line": 3,
+          "excerpt": "returns uuid language plpgsql security definer set search_path = ''"
+        },
+        {
+          "line": 7,
+          "excerpt": "if not exists(select 1 from public.profiles where id=p_admin and role::text='admin' and actif=true) then raise exception 'Accès administrateur actif requis'; en"
+        },
+        {
+          "line": 8,
+          "excerpt": "if p_promoteur is null or not exists(select 1 from public.profiles where id=p_promoteur and role::text='promoteur') then raise exception 'Promoteur introuvable'"
+        },
+        {
+          "line": 9,
+          "excerpt": "if p_montant is null or p_montant<=0 or p_canal not in ('especes','orange_money','mtn_momo','virement','depot_bancaire','autre') then raise exception 'Montant o"
+        },
+        {
+          "line": 10,
+          "excerpt": "if p_canal='autre' and length(trim(coalesce(p_canal_autre,''))) not between 2 and 80 then raise exception 'Précisez le canal de paiement'; end if;"
+        },
+        {
+          "line": 36,
+          "excerpt": "if not found then raise exception 'Convention incohérente'; end if;"
+        },
+        {
+          "line": 37,
+          "excerpt": "if r.montant <> c.montant_mensuel or a.montant_mensuel <> c.montant_mensuel then raise exception 'Le montant enregistré ne correspond pas au tarif conventionné'"
+        },
+        {
+          "line": 51,
+          "excerpt": "return jsonb_build_object('id',r.id,'numero_recu',v_recu,'periode_du',v_debut,'periode_au',v_fin,'deja_confirme',false);"
+        }
+      ],
+      "disposition": "Payment notification recipient correction, no copied pharmacy role."
+    },
+    {
+      "path": "supabase/migrations/20261027012000_include_promoter_in_payment_notifications.sql",
+      "blob": "8071409b3a4033c92c5e6fb5a89fbd10a124946d",
+      "lines": 47,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 1,
+          "excerpt": "create or replace function public.promoteur_soumettre_reglement("
+        },
+        {
+          "line": 4,
+          "excerpt": ") returns uuid language plpgsql security definer set search_path = ''"
+        },
+        {
+          "line": 14,
+          "excerpt": "if p_promoteur is null or not exists(select 1 from public.profiles where id=p_promoteur and role::text='promoteur') then raise exception 'Promoteur introuvable'"
+        },
+        {
+          "line": 15,
+          "excerpt": "if p_montant is null or p_montant<=0 then raise exception 'Montant invalide'; end if;"
+        },
+        {
+          "line": 16,
+          "excerpt": "if p_canal not in ('orange_money','mtn_momo','virement','depot_bancaire','especes','autre') then raise exception 'Canal de paiement invalide'; end if;"
+        },
+        {
+          "line": 17,
+          "excerpt": "if p_canal='autre' and length(trim(coalesce(p_canal_autre,''))) not between 2 and 80 then raise exception 'Précisez le canal de paiement'; end if;"
+        },
+        {
+          "line": 44,
+          "excerpt": "return v_id;"
+        },
+        {
+          "line": 46,
+          "excerpt": "revoke all on function public.promoteur_soumettre_reglement(uuid,integer,text,text,text,text,timestamptz,text) from public,anon,authenticated;"
+        },
+        {
+          "line": 47,
+          "excerpt": "grant execute on function public.promoteur_soumettre_reglement(uuid,integer,text,text,text,text,timestamptz,text) to service_role;"
+        }
+      ],
+      "disposition": "Recipient routing only after verified business event."
+    },
+    {
+      "path": "supabase/migrations/20261029120000_promoteur_notifications_include_pharmacies.sql",
+      "blob": "1a7e9a69200ef660cbf123f2883119decac659ca",
+      "lines": 134,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 5,
+          "excerpt": "create or replace function public.promoteur_soumettre_reglement("
+        },
+        {
+          "line": 8,
+          "excerpt": ") returns uuid language plpgsql security definer set search_path = ''"
+        },
+        {
+          "line": 19,
+          "excerpt": "if p_promoteur is null or not exists(select 1 from public.profiles where id=p_promoteur and role::text='promoteur') then raise exception 'Promoteur introuvable'"
+        },
+        {
+          "line": 20,
+          "excerpt": "if p_montant is null or p_montant<=0 then raise exception 'Montant invalide'; end if;"
+        },
+        {
+          "line": 21,
+          "excerpt": "if p_canal not in ('orange_money','mtn_momo','virement','depot_bancaire','especes','autre') then raise exception 'Canal de paiement invalide'; end if;"
+        },
+        {
+          "line": 22,
+          "excerpt": "if p_canal='autre' and length(trim(coalesce(p_canal_autre,''))) not between 2 and 80 then raise exception 'Précisez le canal de paiement'; end if;"
+        },
+        {
+          "line": 126,
+          "excerpt": "return v_count;"
+        },
+        {
+          "line": 130,
+          "excerpt": "revoke all on function public.generer_rappels_echeance_promoteurs() from public, anon, authenticated;"
+        },
+        {
+          "line": 131,
+          "excerpt": "grant execute on function public.generer_rappels_echeance_promoteurs() to service_role;"
+        }
+      ],
+      "disposition": "Legacy network recipients; target permission resolver required."
+    },
+    {
+      "path": "supabase/tests/20261029120000_promoteur_notifications_include_pharmacies.sql",
+      "blob": "364f1b3c10a64b71054869a997ee0869e5e57f0f",
+      "lines": 53,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 24,
+          "excerpt": "raise exception 'RPC de déclaration ou de rappel absente';"
+        },
+        {
+          "line": 27,
+          "excerpt": "raise exception 'Les fonctions de notification doivent conserver SECURITY DEFINER';"
+        },
+        {
+          "line": 32,
+          "excerpt": "raise exception 'La notification de déclaration de paiement ne nomme pas les pharmacies';"
+        },
+        {
+          "line": 37,
+          "excerpt": "raise exception 'Le rappel J-5 doit inclure le réseau pharmacie et respecter le verrou de rappel';"
+        },
+        {
+          "line": 42,
+          "excerpt": "raise exception 'Les droits de la RPC de déclaration ont changé';"
+        },
+        {
+          "line": 47,
+          "excerpt": "raise exception 'Les droits du job de rappel ont changé';"
+        }
+      ],
+      "disposition": "Source assertion for routing only; no target result."
+    },
+    {
+      "path": "supabase/tests/260_promoteur_j5_notification_runtime.sql",
+      "blob": "19aaff8e45b4eaabb413f887e8cedb4eb14924c9",
+      "lines": 40,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 2,
+          "excerpt": "-- Base de test uniquement; toutes les fixtures/notifications sont annulées."
+        },
+        {
+          "line": 29,
+          "excerpt": "if v_count<>1 then raise exception 'Expected one J-5 reminder, got %',v_count; end if;"
+        },
+        {
+          "line": 32,
+          "excerpt": "if v_msg is null or position('Test Promoteur' in v_msg)=0 or position('Pharmacie test J5' in v_msg)=0 then raise exception 'Promoter notification missing identi"
+        },
+        {
+          "line": 33,
+          "excerpt": "if v_admin_msg is null or position('Test Promoteur' in v_admin_msg)=0 or position('Pharmacie test J5' in v_admin_msg)=0 then raise exception 'Admin notification"
+        },
+        {
+          "line": 35,
+          "excerpt": "if v_second<>0 then raise exception 'Reminder duplicate guard failed: second count %',v_second; end if;"
+        }
+      ],
+      "disposition": "Runtime fixture example for deadline notifications, not executed."
+    },
+    {
+      "path": "scripts/test-pharmacy-lot-expiry-notifications.cjs",
+      "blob": "9c6e3693d04a9299c4052c62287dced79b75f46c",
+      "lines": 94,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 4,
+          "excerpt": "const assert = require(\"node:assert/strict\");"
+        },
+        {
+          "line": 32,
+          "excerpt": "assert.match(migration, new RegExp(\"\\\\b\" + offset + \"\\\\b\"));"
+        },
+        {
+          "line": 33,
+          "excerpt": "assert.match(sqlTest, new RegExp(\"\\\\b\" + offset + \"\\\\b\"));"
+        },
+        {
+          "line": 35,
+          "excerpt": "assert.match(migration, /Africa\\/Douala/);"
+        },
+        {
+          "line": 36,
+          "excerpt": "assert.match(batchMigration, /\\*\\/10 \\* \\* \\* \\*/);"
+        },
+        {
+          "line": 37,
+          "excerpt": "assert.match(migration, /private\\.dispatch_pharmacy_lot_expiry_alerts/);"
+        },
+        {
+          "line": 87,
+          "excerpt": "assert.equal(stockUi.includes(\"toISOString().slice(0,10)\"), false);"
+        },
+        {
+          "line": 91,
+          "excerpt": "assert.ok(notificationsUi.includes('n.type===\"lot_expiry_reminder\"'));"
+        },
+        {
+          "line": 92,
+          "excerpt": "assert.ok(notificationsUi.includes('href=\"/pharmacie/gestionnaire-stock/lots-peremptions\"'));"
+        }
+      ],
+      "disposition": "Candidate structural test for lot expiry where target has lots."
+    },
+    {
+      "path": "public/offline.html",
+      "blob": "d9b5985cf118f291acab8cf9a906fd0985074b9d",
+      "lines": 84,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 31,
+          "excerpt": "statusText.textContent = texte || (enLigne ? \"Connexion Internet disponible\" : \"Hors ligne\");"
+        },
+        {
+          "line": 39,
+          "excerpt": "return response.ok;"
+        },
+        {
+          "line": 40,
+          "excerpt": "} catch { return false; }"
+        },
+        {
+          "line": 52,
+          "excerpt": "if (\"serviceWorker\" in navigator) {"
+        },
+        {
+          "line": 56,
+          "excerpt": "if (\"caches\" in window) {"
+        },
+        {
+          "line": 63,
+          "excerpt": "if (ok) {"
+        },
+        {
+          "line": 80,
+          "excerpt": "window.addEventListener(\"offline\", () => afficherEtat(false, \"Pas de réseau détecté\"), { passive: true });"
+        }
+      ],
+      "disposition": "Fallback UI only, no offline authentication or persistence proof."
+    },
+    {
+      "path": "src/lib/auth/password-security-client.ts",
+      "blob": "3ca0d6eb73956d0f2790e6e624d3f960f8e3e5c1",
+      "lines": 42,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 16,
+          "excerpt": "if (response.ok) {"
+        },
+        {
+          "line": 17,
+          "excerpt": "return { ok: true, compromised: false, message: \"\" };"
+        },
+        {
+          "line": 21,
+          "excerpt": "if (response.status === 409 || result?.code === \"PASSWORD_COMPROMISED\") {"
+        },
+        {
+          "line": 22,
+          "excerpt": "return {"
+        },
+        {
+          "line": 29,
+          "excerpt": "return {"
+        },
+        {
+          "line": 35,
+          "excerpt": "return {"
+        }
+      ],
+      "disposition": "Client check candidate; backend remains authoritative; external service not mandatory."
+    }
+  ],
+  "limits": "Selected source anchors only, no full normative reading or test execution claimed."
+}

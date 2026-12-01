@@ -445,5 +445,177 @@
       "historical Auth ancestor rejection != family revocation"
     ],
     "status": "not executed"
+  },
+  "naxa_donor_checkpoint_33": {
+    "evidence": "evidence/naxa-donor-closure-33.json",
+    "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+    "status": "A03_CLOSED_SCOPED_DONOR_AUDIT",
+    "counts": {
+      "REVIEW_RECORDED": 139,
+      "NOT_SELECTED_SCOPE": 23,
+      "PRIOR_REVIEW_RECORDED": 45,
+      "NOT_SELECTED_LEXICAL_ONLY": 3
+    },
+    "inventory": 210,
+    "limits": [
+      "187 paths with prior or new review/scan records including 3 lexical-only not selected; 23 scope decisions without source reading in this pass. Full vs targeted distinction preserved. Counts are paths, not distinct code blobs or qualified modules.",
+      "Current NAXA CDC full 2733-line reading not established; selected portions and complementary documentary anchors only, donor CDC non-normative for eight targets.",
+      "No test, source mutation, production, deployment, external activation, or cost. A03 closure is donor selection/audit, not A07/B14/C/E/F or Work GO. All candidate adaptations must be checked against exact target contracts and tested later."
+    ],
+    "source_tests": [
+      {
+        "target": "NAXA SERVICES",
+        "tests": [
+          {
+            "path": "scripts/test-auth-session-lifecycle.cjs",
+            "blob": "634c23dc5d0cdd2de23cc25d49f3987d5cac918f"
+          },
+          {
+            "path": "supabase/tests/20261118_naxa_support_agent_message_author_and_reply_flow.sql",
+            "blob": "6b7b36b6de560a6613bf5cbd3a0529593fd5514e"
+          },
+          {
+            "path": "supabase/tests/20261112234500_notification_phone_push_and_availability.sql",
+            "blob": "3f054511a03df77448b14a82349f79679ee0ddf4"
+          }
+        ],
+        "status": "SOURCE_ONLY_NOT_EXECUTED"
+      },
+      {
+        "target": "ZIPPLE",
+        "tests": [
+          {
+            "path": "supabase/tests/277_offline_cashier_scope.sql",
+            "blob": "776cd5c5b99439db8818ffb8225915ddb74d9b25"
+          },
+          {
+            "path": "supabase/tests/283_offline_shared_device_sequence.sql",
+            "blob": "2e03293c8e04a8b50230aec32d6869f4cbff27ed"
+          },
+          {
+            "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+            "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b"
+          },
+          {
+            "path": "supabase/tests/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+            "blob": "f1557fc1b4176007bd9de283cc9a724ecbabcedf"
+          }
+        ],
+        "status": "SOURCE_ONLY_NOT_EXECUTED"
+      },
+      {
+        "target": "LOYABLE",
+        "tests": [
+          {
+            "path": "scripts/test-payment-sms-proof-gating.cjs",
+            "blob": "21ca379e7457c7ab0df0917b3baabf06507ea197"
+          },
+          {
+            "path": "supabase/tests/20261102105229_notification_email_outbox_lifecycle.sql",
+            "blob": "614b7553ee2f4c7dc329db31bc25de128d801976"
+          },
+          {
+            "path": "supabase/tests/262_notification_email_outbox_contract.sql",
+            "blob": "dbfac58ccb62a2156827e9c1a5ef9630620003ba"
+          }
+        ],
+        "status": "SOURCE_ONLY_NOT_EXECUTED"
+      },
+      {
+        "target": "GRILLAD",
+        "tests": [
+          {
+            "path": "supabase/tests/077_oauth_google_onboarding.sql",
+            "blob": "d3429c8681512d2a782c62599983f36a8e109ba7"
+          },
+          {
+            "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+            "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b"
+          },
+          {
+            "path": "scripts/test-auth-path-contract.cjs",
+            "blob": "2cf5bb0688c4a72f0aa61923f3523394037567f6"
+          }
+        ],
+        "status": "SOURCE_ONLY_NOT_EXECUTED"
+      },
+      {
+        "target": "WIDEMEET",
+        "tests": [
+          {
+            "path": "scripts/e2e/verify-auth-session-lifecycle.cjs",
+            "blob": "21d3039b8a6ea2281c67138b01a55ad63715b3b9"
+          },
+          {
+            "path": "scripts/test-security-live-stream-auth.cjs",
+            "blob": "67e91b29d8dcabc792be8f6fff186f50ce2cdd1b"
+          },
+          {
+            "path": "supabase/tests/075_messagerie_notifications_preferences.sql",
+            "blob": "2d8bff7f9b2602169dc4922077bcd85eb7174f63"
+          }
+        ],
+        "status": "SOURCE_ONLY_NOT_EXECUTED"
+      },
+      {
+        "target": "BOOTIK",
+        "tests": [
+          {
+            "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsCaptureGateTest.kt",
+            "blob": "607d16c27599f90cb62af79bf1ba839b89c0d6b6"
+          },
+          {
+            "path": "scripts/test-payment-sms-proof-gating.cjs",
+            "blob": "21ca379e7457c7ab0df0917b3baabf06507ea197"
+          },
+          {
+            "path": "supabase/tests/274_offline_stock_view_and_edit_guard.sql",
+            "blob": "ddb90f13074d3cd5abb3ff048082664f007219f0"
+          },
+          {
+            "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+            "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b"
+          }
+        ],
+        "status": "SOURCE_ONLY_NOT_EXECUTED"
+      },
+      {
+        "target": "NAXA SECURITY",
+        "tests": [
+          {
+            "path": "scripts/test-security-live-stream-auth.cjs",
+            "blob": "67e91b29d8dcabc792be8f6fff186f50ce2cdd1b"
+          },
+          {
+            "path": "scripts/test-auth-session-lifecycle.cjs",
+            "blob": "634c23dc5d0cdd2de23cc25d49f3987d5cac918f"
+          },
+          {
+            "path": "supabase/tests/20261118_naxa_support_agent_message_author_and_reply_flow.sql",
+            "blob": "6b7b36b6de560a6613bf5cbd3a0529593fd5514e"
+          }
+        ],
+        "status": "SOURCE_ONLY_NOT_EXECUTED"
+      },
+      {
+        "target": "COTIZ",
+        "tests": [
+          {
+            "path": "scripts/test-payment-sms-proof-gating.cjs",
+            "blob": "21ca379e7457c7ab0df0917b3baabf06507ea197"
+          },
+          {
+            "path": "supabase/tests/221_offline_device_sync_mutations.sql",
+            "blob": "793d684d81d8a7235d71b7ab04b988ae762d1020"
+          },
+          {
+            "path": "supabase/tests/283_offline_shared_device_sequence.sql",
+            "blob": "2e03293c8e04a8b50230aec32d6869f4cbff27ed"
+          }
+        ],
+        "status": "SOURCE_ONLY_NOT_EXECUTED"
+      }
+    ],
+    "rule": "No CI launched or historical green transferred. Structural and runtime fixture sources distinguished."
   }
 }

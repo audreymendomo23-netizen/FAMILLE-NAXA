@@ -1,0 +1,759 @@
+{
+  "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+  "rows": [
+    {
+      "path": "AGENTS.md",
+      "blob": "1fd2e029fdb44371ff53b7c9885902859287c0d0",
+      "lines": 70,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 5,
+          "excerpt": "## Objectif unique"
+        },
+        {
+          "line": 7,
+          "excerpt": "Construire et corriger NAXA jusqu’à ce que les fonctionnalités prévues soient réellement implémentées, intégrées et testables. Un déploiement en Production n’est jamais a"
+        },
+        {
+          "line": 14,
+          "excerpt": "4. **Exécution de bout en bout :** inspecter le code pertinent, identifier la cause réelle, modifier le code, exécuter les tests pertinents et corriger les échecs. Prépar"
+        },
+        {
+          "line": 17,
+          "excerpt": "7. **Production et données :** ne jamais exposer de secrets. Ne jamais écrire dans la base Supabase Production ni exécuter une migration destructive sans disposer d’une a"
+        },
+        {
+          "line": 20,
+          "excerpt": "10. **Audit utile seulement :** ne pas recommencer un audit général à chaque tour. Lire les fichiers et l’historique uniquement dans la mesure nécessaire à l’objectif cou"
+        },
+        {
+          "line": 21,
+          "excerpt": "11. **Priorité unique :** traiter le blocage qui empêche le plus directement l’objectif courant. Finir le chantier demandé avant de passer à un autre, sauf blocage démont"
+        },
+        {
+          "line": 22,
+          "excerpt": "12. **Documentation :** mettre à jour les documents racine qui prescrivent encore un workflow interdit par ce protocole, lorsqu’ils sont touchés ou manifestement contradi"
+        },
+        {
+          "line": 46,
+          "excerpt": "3. **Est-ce connecté ?** Vérifier le raccordement réel aux données, à l'identité connectée, au périmètre pharmacie et aux contrôles serveur/RPC/RLS concernés. Ne jamais d"
+        },
+        {
+          "line": 67,
+          "excerpt": "- Regrouper CI/build/lint/typecheck en fin de lot; utiliser GitLab lorsque le runner de validation est disponible, sans déclencher de déploiement. Si la CI n’est pas acce"
+        },
+        {
+          "line": 68,
+          "excerpt": "- Aucun déploiement sans autorisation explicite. Aucune écriture dans Supabase Production."
+        }
+      ],
+      "disposition": "Donor repository rules read only; no edits or execution on donor."
+    },
+    {
+      "path": "src/app/api/auth/admin-bootstrap/route.ts",
+      "blob": "0bb309c1001f7a05ff2ab422ebdca9c0c79d8bf8",
+      "lines": 85,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 11,
+          "excerpt": "if (!provided || !expected) return false;"
+        },
+        {
+          "line": 14,
+          "excerpt": "return providedBytes.length === expectedBytes.length"
+        },
+        {
+          "line": 20,
+          "excerpt": "if (!expectedSecret) {"
+        },
+        {
+          "line": 21,
+          "excerpt": "return NextResponse.json("
+        },
+        {
+          "line": 26,
+          "excerpt": "if (!secretMatches("
+        },
+        {
+          "line": 30,
+          "excerpt": "return NextResponse.json({ error: \"Accès refusé.\" }, { status: 401 });"
+        },
+        {
+          "line": 37,
+          "excerpt": "return NextResponse.json({ error: \"Requête invalide.\" }, { status: 400 });"
+        },
+        {
+          "line": 77,
+          "excerpt": "return NextResponse.json({ error: \"Adresse non autorisée.\" }, { status: 403 });"
+        },
+        {
+          "line": 79,
+          "excerpt": "return NextResponse.json({ error: \"Bootstrap administrateur impossible.\" }, { status: 500 });"
+        },
+        {
+          "line": 83,
+          "excerpt": "return NextResponse.json({ ok: true, message: \"Premier administrateur NAXA créé.\" });"
+        }
+      ],
+      "disposition": "Privileged bootstrap not imported; adapt only authorization/initialization controls, no automatic elevation."
+    },
+    {
+      "path": "src/app/api/auth/update-password/route.ts",
+      "blob": "595cb5d3e1b19cddc14107ce5029154189c828dc",
+      "lines": 67,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 5,
+          "excerpt": "import { rateLimit, tooManyAttempts, trustedRequestIp } from \"@/lib/pharmacie-rate-limit\";"
+        },
+        {
+          "line": 10,
+          "excerpt": "if (!pharmacyId) {"
+        },
+        {
+          "line": 12,
+          "excerpt": "clearPharmacyCookie(response); return response;"
+        },
+        {
+          "line": 19,
+          "excerpt": "if (!username || !currentPassword || newPassword.length < 8) return NextResponse.json({ error: \"Nom d'utilisateur, mot de passe actuel et nouveau mot de passe (8 caractèr"
+        },
+        {
+          "line": 21,
+          "excerpt": "const ipGate = await rateLimit(\"ip_password\", ip, \"attempt\", 5, 600, 30, 900);"
+        },
+        {
+          "line": 22,
+          "excerpt": "if (!ipGate.allowed) return tooManyAttempts(ipGate.retryAfter);"
+        },
+        {
+          "line": 23,
+          "excerpt": "const userGate = await rateLimit(\"password_user\", userKey, \"attempt\", 20, 3600, 900, 900);"
+        },
+        {
+          "line": 60,
+          "excerpt": "await rateLimit(\"password_user\", userKey, \"success\", 20, 3600, 900, 900);"
+        },
+        {
+          "line": 61,
+          "excerpt": "return NextResponse.json({ ok: true });"
+        },
+        {
+          "line": 64,
+          "excerpt": "return NextResponse.json({ error: \"Mise à jour momentanément indisponible.\" }, { status: 503 });"
+        }
+      ],
+      "disposition": "Credential lifecycle candidate; target internal Auth only, no inherited mail/OTP."
+    },
+    {
+      "path": "src/app/api/auth/update-promoteur-password/route.ts",
+      "blob": "c52cae44b621ff076f34c111464b8db70817a226",
+      "lines": 77,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 3,
+          "excerpt": "import { rateLimit, tooManyAttempts, trustedRequestIp } from \"@/lib/pharmacie-rate-limit\";"
+        },
+        {
+          "line": 10,
+          "excerpt": "if (authError || !auth.user) {"
+        },
+        {
+          "line": 11,
+          "excerpt": "return NextResponse.json({ error: \"Session expirée. Reconnectez-vous.\" }, { status: 401 });"
+        },
+        {
+          "line": 20,
+          "excerpt": "if (profileError || !profile || profile.role !== \"promoteur\" || profile.actif !== true) {"
+        },
+        {
+          "line": 21,
+          "excerpt": "return NextResponse.json({ error: \"Ce compte ne peut pas modifier ce mot de passe.\" }, { status: 403 });"
+        },
+        {
+          "line": 27,
+          "excerpt": "if (!currentPassword || newPassword.length < 8 || newPassword.length > 1024) {"
+        },
+        {
+          "line": 28,
+          "excerpt": "return NextResponse.json({"
+        },
+        {
+          "line": 71,
+          "excerpt": "await rateLimit(\"password_user\", userKey, \"success\", 20, 3600, 900, 900);"
+        },
+        {
+          "line": 72,
+          "excerpt": "return NextResponse.json({ ok: true });"
+        },
+        {
+          "line": 74,
+          "excerpt": "return NextResponse.json({ error: \"Mise à jour momentanément indisponible.\" }, { status: 503 });"
+        }
+      ],
+      "disposition": "Promoter-specific variant; no donor role transplant, revocation principle only."
+    },
+    {
+      "path": "src/app/api/auth/username-availability/route.ts",
+      "blob": "a07792f2d52515bd2173b9efcfbd7c9700c12b53",
+      "lines": 43,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 10,
+          "excerpt": "if (!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(username)) {"
+        },
+        {
+          "line": 11,
+          "excerpt": "return NextResponse.json({ valid: false, available: false });"
+        },
+        {
+          "line": 21,
+          "excerpt": "if (error) {"
+        },
+        {
+          "line": 23,
+          "excerpt": "return NextResponse.json({ valid: true, available: false }, { status: 500 });"
+        },
+        {
+          "line": 25,
+          "excerpt": "if (!profile) return NextResponse.json({ valid: true, available: true });"
+        },
+        {
+          "line": 28,
+          "excerpt": "if (userError) {"
+        },
+        {
+          "line": 30,
+          "excerpt": "return NextResponse.json({ valid: true, available: false }, { status: 503 });"
+        },
+        {
+          "line": 35,
+          "excerpt": "return NextResponse.json({ valid: true, available: true, pendingSignup: true });"
+        },
+        {
+          "line": 38,
+          "excerpt": "return NextResponse.json({ valid: true, available: false });"
+        },
+        {
+          "line": 40,
+          "excerpt": "return NextResponse.json({ valid: false, available: false }, { status: 400 });"
+        }
+      ],
+      "disposition": "Exact normalized identifier and enumeration/rate-limit controls candidate."
+    },
+    {
+      "path": "src/app/api/auth/username-recognition/route.ts",
+      "blob": "a9a4afa80d4cc014563c49a01cae80e1bf845f8e",
+      "lines": 54,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 9,
+          "excerpt": "if (!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(username)) {"
+        },
+        {
+          "line": 10,
+          "excerpt": "return NextResponse.json({ recognized: false });"
+        },
+        {
+          "line": 20,
+          "excerpt": "if (profileError) {"
+        },
+        {
+          "line": 22,
+          "excerpt": "return NextResponse.json({ recognized: false }, { status: 503 });"
+        },
+        {
+          "line": 24,
+          "excerpt": "if (profiles && profiles.length === 1) {"
+        },
+        {
+          "line": 27,
+          "excerpt": "if (userError || !userData.user || !isFinalizedNaxaProfile(profile, userData.user)) {"
+        },
+        {
+          "line": 28,
+          "excerpt": "return NextResponse.json({ recognized: false });"
+        },
+        {
+          "line": 46,
+          "excerpt": "return NextResponse.json({ recognized: false });"
+        },
+        {
+          "line": 49,
+          "excerpt": "return NextResponse.json({ recognized: true });"
+        },
+        {
+          "line": 51,
+          "excerpt": "return NextResponse.json({ recognized: false }, { status: 400 });"
+        }
+      ],
+      "disposition": "Recognition pattern subject to anti-enumeration; no donor workspace data."
+    },
+    {
+      "path": "src/app/auth/callback/route.ts",
+      "blob": "a7ae6cb18023976c115dce997e2fb201ecf208ca",
+      "lines": 102,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 5,
+          "excerpt": "if (!value || !value.startsWith(\"/\")) return \"/\";"
+        },
+        {
+          "line": 8,
+          "excerpt": "return target.origin === \"https://naxa.invalid\""
+        },
+        {
+          "line": 12,
+          "excerpt": "return \"/\";"
+        },
+        {
+          "line": 17,
+          "excerpt": "return /^\\/invitation\\/personnel-examen\\?token=[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);"
+        },
+        {
+          "line": 27,
+          "excerpt": "if (!code && !(tokenHash && (tokenType === \"signup\" || tokenType === \"email\"))) {"
+        },
+        {
+          "line": 28,
+          "excerpt": "return NextResponse.redirect(new URL(\"/connexion?erreur=oauth\", url.origin));"
+        },
+        {
+          "line": 31,
+          "excerpt": "// Une réponse unique permet de conserver les cookies de session."
+        },
+        {
+          "line": 79,
+          "excerpt": "if (isGoogleUser) {"
+        },
+        {
+          "line": 86,
+          "excerpt": "} else if (next === \"/\" || next === \"/connexion?redirectionRole=1\") {"
+        },
+        {
+          "line": 100,
+          "excerpt": "return response;"
+        }
+      ],
+      "disposition": "OAuth callback only for targets with approved Google auth, not general internal login."
+    },
+    {
+      "path": "src/lib/auth/pwned-passwords.ts",
+      "blob": "2224c79727c77fd7b1eb084460d46c95021bb500",
+      "lines": 50,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 9,
+          "excerpt": "if (typeof password !== \"string\" || password.length === 0 || password.length > 1024) {"
+        },
+        {
+          "line": 10,
+          "excerpt": "throw new Error(\"Invalid password input\");"
+        },
+        {
+          "line": 27,
+          "excerpt": "if (!response.ok) {"
+        },
+        {
+          "line": 28,
+          "excerpt": "throw new Error(`Pwned Passwords unavailable (HTTP ${response.status})`);"
+        },
+        {
+          "line": 32,
+          "excerpt": "if (body.length > 1_000_000) {"
+        },
+        {
+          "line": 33,
+          "excerpt": "throw new Error(\"Pwned Passwords response exceeded the expected size\");"
+        },
+        {
+          "line": 38,
+          "excerpt": "if (separator <= 0) continue;"
+        },
+        {
+          "line": 44,
+          "excerpt": "if (!Number.isFinite(count) || count < 0) throw new Error(\"Invalid Pwned Passwords response\");"
+        },
+        {
+          "line": 45,
+          "excerpt": "return { compromised: count > 0, prevalence: count };"
+        },
+        {
+          "line": 48,
+          "excerpt": "return { compromised: false, prevalence: 0 };"
+        }
+      ],
+      "disposition": "External password check is optional, no external call/secret required by BULK0."
+    },
+    {
+      "path": "supabase/migration_033_caisse_reactivation_authorization.sql",
+      "blob": "1c7f8b74e90d8df1d046849e579c1b4ce6a0920c",
+      "lines": 54,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 2,
+          "excerpt": "-- Le moteur d'autorisation ne doit pas exiger que la cible soit active"
+        },
+        {
+          "line": 5,
+          "excerpt": "create or replace function public.naxa_can("
+        },
+        {
+          "line": 13,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 22,
+          "excerpt": "if uid is null then return false; end if;"
+        },
+        {
+          "line": 23,
+          "excerpt": "if p_privilege is null or not exists(select 1 from public.naxa_privileges where code=p_privilege) then return false; end if;"
+        },
+        {
+          "line": 25,
+          "excerpt": "if v_fn is null then return false; end if;"
+        },
+        {
+          "line": 26,
+          "excerpt": "if v_fn='admin' or exists(select 1 from public.profiles where id=uid and role::text='admin' and actif) then return true; end if;"
+        },
+        {
+          "line": 48,
+          "excerpt": "return true;"
+        },
+        {
+          "line": 52,
+          "excerpt": "revoke all on function public.naxa_can(text,uuid,uuid) from public,anon;"
+        },
+        {
+          "line": 53,
+          "excerpt": "grant execute on function public.naxa_can(text,uuid,uuid) to authenticated;"
+        }
+      ],
+      "disposition": "Cash register reactivation must be role/site scoped, no pharmacy-specific policy reuse."
+    },
+    {
+      "path": "supabase/migration_034_promoteur_caisses_authorization.sql",
+      "blob": "e0b1028d065d6014a6ad39b473f7dfad74285b12",
+      "lines": 84,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 1,
+          "excerpt": "-- NAXA 034 — autorisations Promoteur/Caisses alignées sur le schéma réellement déployé"
+        },
+        {
+          "line": 3,
+          "excerpt": "-- toutes passer par le même moteur d'autorisation DB."
+        },
+        {
+          "line": 6,
+          "excerpt": "create or replace function public.naxa_can("
+        },
+        {
+          "line": 14,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 23,
+          "excerpt": "return false;"
+        },
+        {
+          "line": 33,
+          "excerpt": "return false;"
+        },
+        {
+          "line": 37,
+          "excerpt": "return true;"
+        },
+        {
+          "line": 78,
+          "excerpt": "return false;"
+        },
+        {
+          "line": 82,
+          "excerpt": "revoke all on function public.naxa_can(text,uuid,uuid) from public, anon;"
+        },
+        {
+          "line": 83,
+          "excerpt": "grant execute on function public.naxa_can(text,uuid,uuid) to authenticated;"
+        }
+      ],
+      "disposition": "Network register permission candidate, target role/site mapping."
+    },
+    {
+      "path": "supabase/migration_082_offline_foundation_draft.sql",
+      "blob": "4f1f8f219b221d830a9a44986f6a8452d630da9f",
+      "lines": 276,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 18,
+          "excerpt": "RAISE EXCEPTION 'NAXA schema check: table public.pharmacies introuvable; aucune modification poursuivie.';"
+        },
+        {
+          "line": 25,
+          "excerpt": "RAISE EXCEPTION 'NAXA schema check: public.pharmacies doit contenir id UUID et nom.';"
+        },
+        {
+          "line": 36,
+          "excerpt": "IF v_link_count <> 1 OR v_profile_link IS DISTINCT FROM 'pharmacie_id' THEN"
+        },
+        {
+          "line": 37,
+          "excerpt": "RAISE EXCEPTION 'NAXA schema check: liaison profiles -> pharmacies absente ou ambiguë (attendu profiles.pharmacie_id -> pharmacies.id).';"
+        },
+        {
+          "line": 49,
+          "excerpt": "CREATE UNIQUE INDEX IF NOT EXISTS pharmacies_code_pharmacie_uidx"
+        },
+        {
+          "line": 52,
+          "excerpt": "-- Attribution uniquement aux lignes sans code; codes existants ne sont jamais modifiés."
+        },
+        {
+          "line": 62,
+          "excerpt": "IF v_tries >= 20000 THEN RAISE EXCEPTION 'NAXA code allocation: espace de codes 4 chiffres insuffisant; transaction annulée.'; END IF;"
+        },
+        {
+          "line": 268,
+          "excerpt": "RAISE EXCEPTION 'NAXA offline sync: type d’opération non pris en charge: %',p_type;"
+        },
+        {
+          "line": 271,
+          "excerpt": "REVOKE ALL ON FUNCTION public.naxa_apply_offline_operation_v1(uuid,uuid,text,jsonb,bigint) FROM PUBLIC,anon,authenticated;"
+        },
+        {
+          "line": 272,
+          "excerpt": "GRANT EXECUTE ON FUNCTION public.naxa_apply_offline_operation_v1(uuid,uuid,text,jsonb,bigint) TO service_role;"
+        }
+      ],
+      "disposition": "Draft superseded by current offline sequence and guards; no direct copy."
+    },
+    {
+      "path": "supabase/migration_188_stock_manager_reservation_notification.sql",
+      "blob": "ee4483693c0242ede4f84b60c60702d59de79fc0",
+      "lines": 107,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 20,
+          "excerpt": "create unique index if not exists notifications_reservation_initiale_uq"
+        },
+        {
+          "line": 28,
+          "excerpt": "create or replace function private.actualiser_notification_reservation_gestion_stock()"
+        },
+        {
+          "line": 31,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 44,
+          "excerpt": "if tg_op='DELETE' then return old; else return new; end if;"
+        },
+        {
+          "line": 81,
+          "excerpt": "on conflict(reservation_id,type) where reservation_id is not null and type='reservation'"
+        },
+        {
+          "line": 84,
+          "excerpt": "if tg_op='DELETE' then return old; else return new; end if;"
+        },
+        {
+          "line": 88,
+          "excerpt": "revoke all on function private.actualiser_notification_reservation_gestion_stock() from public,anon,authenticated;"
+        }
+      ],
+      "disposition": "Reservation notification pattern, not pharmacy workflow."
+    },
+    {
+      "path": "supabase/tests/188_stock_manager_reservation_notification.sql",
+      "blob": "a8bc070c4183c10851f28eb09ee66a53407c089e",
+      "lines": 69,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 14,
+          "excerpt": "raise exception 'Une table requise pour la réservation/stock/notification est absente';"
+        },
+        {
+          "line": 24,
+          "excerpt": "raise exception 'Les colonnes de localisation stock/lot sont absentes';"
+        },
+        {
+          "line": 31,
+          "excerpt": "raise exception 'Le lien notification -> réservation est absent';"
+        },
+        {
+          "line": 45,
+          "excerpt": "or position('on conflict' in lower(v_fn))=0 then"
+        },
+        {
+          "line": 46,
+          "excerpt": "raise exception 'La notification ne regroupe pas les lignes et les informations de stock/lot ou ne protège pas les doublons';"
+        },
+        {
+          "line": 57,
+          "excerpt": "raise exception 'Le déclencheur doit actualiser le dossier lors des mutations de ses lignes produits';"
+        },
+        {
+          "line": 62,
+          "excerpt": "raise exception 'La fonction interne du déclencheur ne doit pas être appelable par les rôles applicatifs';"
+        }
+      ],
+      "disposition": "Test source for scoped notifications, not execution."
+    },
+    {
+      "path": "supabase/migrations/20261113183255_delivery_dual_sms_matcher.sql",
+      "blob": "fe0457391ea96ec59a68ee7f693ddba20fefad7f",
+      "lines": 214,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 19,
+          "excerpt": "create unique index if not exists naxa_delivery_payment_merchant_sms_evidence_unique"
+        },
+        {
+          "line": 24,
+          "excerpt": "CREATE OR REPLACE FUNCTION public.naxa_match_delivery_payment_sms("
+        },
+        {
+          "line": 29,
+          "excerpt": "SECURITY DEFINER"
+        },
+        {
+          "line": 45,
+          "excerpt": "if v_uid_role <> 'service_role' then raise exception 'Service interne NAXA requis'; end if;"
+        },
+        {
+          "line": 47,
+          "excerpt": "raise exception 'Pharmacie ou ID de transaction invalide';"
+        },
+        {
+          "line": 55,
+          "excerpt": "if v_record_count=0 then return jsonb_build_object('status','waiting_for_payer_declaration'); end if;"
+        },
+        {
+          "line": 62,
+          "excerpt": "return jsonb_build_object('status','ambiguous_payment_reference');"
+        },
+        {
+          "line": 165,
+          "excerpt": "STABLE SECURITY DEFINER"
+        },
+        {
+          "line": 173,
+          "excerpt": "raise exception 'La liste des paiements est réservée à la Caisse active de cette pharmacie';"
+        },
+        {
+          "line": 209,
+          "excerpt": "return v_result;"
+        }
+      ],
+      "disposition": "Earlier matcher version; later 185938/191614/192546 take precedence."
+    },
+    {
+      "path": "supabase/migrations/20261113183419_delivery_dual_sms_matcher.sql",
+      "blob": "fce4cb353358699f47083201c365567cf3618e66",
+      "lines": 305,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 20,
+          "excerpt": "create unique index if not exists naxa_delivery_payment_merchant_sms_evidence_unique"
+        },
+        {
+          "line": 25,
+          "excerpt": "CREATE OR REPLACE FUNCTION public.naxa_match_delivery_payment_sms("
+        },
+        {
+          "line": 30,
+          "excerpt": "SECURITY DEFINER"
+        },
+        {
+          "line": 45,
+          "excerpt": "if auth.role() <> 'service_role' then raise exception 'Service interne NAXA requis'; end if;"
+        },
+        {
+          "line": 47,
+          "excerpt": "raise exception 'Pharmacie ou ID de transaction invalide';"
+        },
+        {
+          "line": 54,
+          "excerpt": "if v_record_count=0 then return jsonb_build_object('status','waiting_for_payer_declaration'); end if;"
+        },
+        {
+          "line": 61,
+          "excerpt": "return jsonb_build_object('status','ambiguous_payment_reference');"
+        },
+        {
+          "line": 254,
+          "excerpt": "STABLE SECURITY DEFINER"
+        },
+        {
+          "line": 262,
+          "excerpt": "raise exception 'La liste des paiements est réservée à la Caisse active de cette pharmacie';"
+        },
+        {
+          "line": 300,
+          "excerpt": "return v_result;"
+        }
+      ],
+      "disposition": "Earlier matcher version; later corrections take precedence."
+    },
+    {
+      "path": "supabase/migrations/20261113193150_delivery_confirmation_notifications.sql",
+      "blob": "984e5d8fa0b140e051ca530031d30ea93dfe069b",
+      "lines": 51,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 9,
+          "excerpt": "return jsonb_build_object("
+        },
+        {
+          "line": 40,
+          "excerpt": "return jsonb_build_object("
+        },
+        {
+          "line": 46,
+          "excerpt": "raise exception 'Bloc d''insertion notification non trouvé dans le matcher';"
+        }
+      ],
+      "disposition": "Delivery confirmation notification pattern only, after proof."
+    },
+    {
+      "path": "supabase/tests/20261113193150_delivery_confirmation_notifications.sql",
+      "blob": "65736770ea9113d67704e10675fcc04508447f90",
+      "lines": 24,
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "anchors": [
+        {
+          "line": 10,
+          "excerpt": "raise exception 'Le matcher ne notifie pas les deux côtés après confirmation';"
+        },
+        {
+          "line": 15,
+          "excerpt": "raise exception 'La notification Client ne référence pas le reçu NAXA';"
+        },
+        {
+          "line": 20,
+          "excerpt": "raise exception 'La notification ne suit pas la création de la confirmation durable';"
+        }
+      ],
+      "disposition": "Candidate notification assertion after confirmation; not executed."
+    }
+  ],
+  "limits": "Source anchors only; no tests executed, no credentials read or copied, no direct reuse certified."
+}

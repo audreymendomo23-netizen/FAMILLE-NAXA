@@ -1,0 +1,773 @@
+{
+  "date": "2026-12-01",
+  "parent": "01247f87757df1ea8f33b12e8f73010d901c122a",
+  "donor_ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+  "rows": [
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/NotificationCaptureGate.kt",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "b5781bf06afb53fddf453a1f2750cb275a4828ca",
+      "lines": 13,
+      "reviewed": "full",
+      "observation": "consent/role/package gate"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/PaymentNotificationSourceClassifier.kt",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "c1d56bcc3b1d144ccf2d872e54f87aba58266bb1",
+      "lines": 15,
+      "reviewed": "full",
+      "observation": "exact package mapping not proof"
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/NotificationCaptureGateTest.kt",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "a9d03b1bbfe27e9ed6a72332ef22abe7ac96a9a6",
+      "lines": 28,
+      "reviewed": "full",
+      "observation": "role/consent/unknown package assertions"
+    },
+    {
+      "path": "src/app/api/paiements/android-device/sms-consent/route.ts",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "a44afb0ca672b93a2e5c23622d126d2082c9458c",
+      "lines": 60,
+      "reviewed": "full",
+      "observation": "session device token active membership"
+    },
+    {
+      "path": "src/app/api/paiements/android-notifications/route.ts",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "9a180354cd8bdff07b24ebcba74f367b44a6a509",
+      "lines": 96,
+      "reviewed": "full",
+      "observation": "manual review, consent and digest"
+    },
+    {
+      "path": "src/app/api/paiements/android-sms/route.ts",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "44b49b608ee4736e99f28a76df5fc2cc2259dac4",
+      "lines": 123,
+      "reviewed": "27–108",
+      "observation": "session consent scope and duplicate"
+    },
+    {
+      "path": "supabase/migration_268_offline_stock_lww_chronology.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "6e84962dd0ebbaee8b29b35425f125872f3c2194",
+      "lines": 508,
+      "reviewed": "7–144",
+      "observation": "migration prerequisites and sequence uniqueness"
+    },
+    {
+      "path": "supabase/migration_269_offline_lww_server_tie_priority.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "1a02ca6b49a0e5cc280747750349cd0e3c96e2e9",
+      "lines": 221,
+      "reviewed": "4–142",
+      "observation": "device lock sequence terminal replay; superseded guard"
+    },
+    {
+      "path": "android/app/src/main/java/cm/naxa/app/AuthRepository.kt",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "7520a816bdbab58f06f819697daa50cd54c0edec",
+      "lines": 208,
+      "reviewed": "64–204",
+      "observation": "refresh logout active profile"
+    },
+    {
+      "path": "src/app/api/v1/auth/session/route.ts",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "c1d00a1ae444ecf098bf2b7c7c9107c58b404af0",
+      "lines": 181,
+      "reviewed": "37–178",
+      "observation": "no-store and denial paths"
+    },
+    {
+      "path": "scripts/e2e/verify-auth-session-lifecycle.cjs",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "21d3039b8a6ea2281c67138b01a55ad63715b3b9",
+      "lines": 305,
+      "reviewed": "16–56,279–304",
+      "observation": "session identity replay and cleanup"
+    },
+    {
+      "path": "supabase/migration_020_authorisation_architecture_privileges.sql",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "d3d8a465b96d1e7a6f706a7c95324c22dcf6a822",
+      "lines": 539,
+      "reviewed": "297–325,522–538",
+      "observation": "scoped privilege engine, target role mapping"
+    },
+    {
+      "path": "supabase/tests/020_authorisation_architecture_privileges.sql",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "2023f6f45c04af40a21a45b13470d56a7fcd063f",
+      "lines": 116,
+      "reviewed": "24–60,103–109",
+      "observation": "responsible scope and denial"
+    },
+    {
+      "path": "supabase/migration_270_offline_stock_lww_role_guard.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "7557dbecf1bb7dbc2dedc4ca3686d1e527535007",
+      "lines": 226,
+      "reviewed": "4–146,222–223",
+      "observation": "service-only and restrictive scope later superseded"
+    },
+    {
+      "path": "supabase/tests/270_offline_lww_role_guard.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "3242e71d1e26c440eb6203f71223d765b72ea6e3",
+      "lines": 24,
+      "reviewed": "10–19",
+      "observation": "structural guards"
+    },
+    {
+      "path": "supabase/migration_271_offline_stock_privilege_guard.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "a3df57680ccb872ff36b9b84f28e3c22a0783110",
+      "lines": 327,
+      "reviewed": "4–38,200–247,323–324",
+      "observation": "privilege and delegated scope"
+    },
+    {
+      "path": "supabase/tests/271_offline_stock_privilege_guard.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "9a443f4f67499ce12d35b41f16bf5957468e6c3e",
+      "lines": 31,
+      "reviewed": "9–25",
+      "observation": "explicit terminal denial and ACL"
+    },
+    {
+      "path": "supabase/migration_281_offline_pos_sales.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "e79f5875fda7fea9b061d327942dd659c982180c",
+      "lines": 301,
+      "reviewed": "31–109,252–298",
+      "observation": "server ledger, immutable payload and finalization"
+    },
+    {
+      "path": "supabase/tests/281_offline_pos_sales_contract.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "c14d1b466cb32125607d64e87fd2e8ef1aa135a5",
+      "lines": 53,
+      "reviewed": "12–47",
+      "observation": "structural ACL and canonical POS"
+    },
+    {
+      "path": "src/lib/offline-db.ts",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "33e5c6038597bea38bd9cd6be408b359ab3bdb4b",
+      "lines": 424,
+      "reviewed": "8–34,100–127,361–417",
+      "observation": "cache invalidation and terminal state; PIN policy not portable"
+    },
+    {
+      "path": "supabase/tests/268_offline_stock_lww_chronology.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "2bb93f9b9c6805304fb2a600943c94f067a7570f",
+      "lines": 64,
+      "reviewed": "5–59",
+      "observation": "sequence, journal, RLS structural"
+    },
+    {
+      "path": "supabase/tests/269_offline_lww_server_tie_priority.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "2ba7de85b79734651d16f6a455beec9a6ee8d259",
+      "lines": 22,
+      "reviewed": "8–17",
+      "observation": "server tie and no UUID tie"
+    },
+    {
+      "path": "supabase/migrations/20261113152922_payment_sms_declarations_and_dual_proof_guard.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "a874a146e2ebfb4ebafb7380d63a047a294b457b",
+      "lines": 174,
+      "reviewed": "29–66,133–171",
+      "observation": "manual entry or shared SMS and scoped list"
+    },
+    {
+      "path": "supabase/migrations/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "1475bdaa79de88ae3946230368d0b0763d053e75",
+      "lines": 271,
+      "reviewed": "49–120,185,267–268",
+      "observation": "lock and expected amount, server ACL"
+    },
+    {
+      "path": "supabase/migrations/20261113192546_delivery_reject_reused_confirmed_sms.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "448e1eaacd5333aa9e7357572184be0f36348379",
+      "lines": 17,
+      "reviewed": "12",
+      "observation": "text patch anti-reuse; no direct copy"
+    },
+    {
+      "path": "supabase/tests/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "f1557fc1b4176007bd9de283cc9a724ecbabcedf",
+      "lines": 57,
+      "reviewed": "8–53",
+      "observation": "double receipt guard, no premature POS"
+    },
+    {
+      "path": "supabase/migrations/20261113193801_partner_universe_reservation_dual_sms_payment.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "ed996461bd156c44434c1906d37d319888dc7de6",
+      "lines": 555,
+      "reviewed": "58–118,544–553",
+      "observation": "private intent and receipt lifecycle"
+    },
+    {
+      "path": "supabase/tests/20261113193801_partner_universe_reservation_dual_sms_payment.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "19a119375f7c752551a533d69d3a43956e74f2ae",
+      "lines": 79,
+      "reviewed": "15–75",
+      "observation": "scope, frozen beneficiary, reuse, cancellation"
+    },
+    {
+      "path": "supabase/migrations/20261116191809_naxa_cumulative_notification_recipient_fix.sql",
+      "group": "notifications_support",
+      "status": "LEXICAL_ONLY",
+      "blob": "eb54d08d934c3f22e5f5e0d4a8a2d3c106d0b5ab",
+      "lines": 20,
+      "reviewed": "lexical scan only",
+      "observation": "no matched anchors; not selected without semantic review"
+    },
+    {
+      "path": "supabase/migrations/20261116192448_naxa_cumulative_request_authority_guard.sql",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "d5125457f01f381207cdfa5a6eec7442caf3abef",
+      "lines": 67,
+      "reviewed": "9–61",
+      "observation": "network/active destination and privilege"
+    },
+    {
+      "path": "supabase/migrations/20261116195628_naxa_list_authorized_spd_workspaces.sql",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "6b4c4aceedeefbcd5cbe82499c695dff056d4489",
+      "lines": 30,
+      "reviewed": "2–27",
+      "observation": "membership bound auth.uid and ACL"
+    },
+    {
+      "path": "supabase/tests/20261112234500_notification_phone_push_and_availability.sql",
+      "group": "notifications_support",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "3f054511a03df77448b14a82349f79679ee0ddf4",
+      "lines": 47,
+      "reviewed": "7–41",
+      "observation": "outbox and trigger structure"
+    },
+    {
+      "path": "supabase/migrations/20261109115710_rls_auth_initplan_policy_optimization_v2.sql",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "9fb5d5aea7d9de2a6d57f0b4f44042d0671f29ae",
+      "lines": 96,
+      "reviewed": "1–92",
+      "observation": "31 policy migration exact baseline"
+    },
+    {
+      "path": "supabase/tests/316_rls_auth_initplan_policy_optimization.sql",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "43617c6f8152f8afa09b78aa6ae87255d3374e7b",
+      "lines": 119,
+      "reviewed": "1–112",
+      "observation": "31 policies metadata and 24 RLS tables"
+    },
+    {
+      "path": "supabase/tests/262_notification_email_outbox_contract.sql",
+      "group": "notifications_support",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "dbfac58ccb62a2156827e9c1a5ef9630620003ba",
+      "lines": 51,
+      "reviewed": "7–44",
+      "observation": "private queue dedup and ACL"
+    },
+    {
+      "path": "supabase/tests/053_offline_idempotence.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "c3ec77fda70d8178069750908be529105af361d8",
+      "lines": 71,
+      "reviewed": "7–66",
+      "observation": "operation PK, no direct writes"
+    },
+    {
+      "path": ".github/workflows/naxa-independent-backup.yml",
+      "group": "backup_storage",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "955387f874a171f1dfeb037f0f8009bb07c4ead1",
+      "lines": 183,
+      "reviewed": "4–5,22–172",
+      "observation": "schedule/secrets/pooler; do not activate"
+    },
+    {
+      "path": ".github/workflows/naxa-storage-backup-replay.yml",
+      "group": "backup_storage",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "7054a4c27f6c8256674bb2b5e2c643fc086fdfad",
+      "lines": 94,
+      "reviewed": "4,25–68",
+      "observation": "manual workflow, commands not executed"
+    },
+    {
+      "path": "src/app/api/cron/notifications/push/route.ts",
+      "group": "notifications_support",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "2df5b94855ec8a45239da4bd4da68300faf68af4",
+      "lines": 195,
+      "reviewed": "21–38,181–187",
+      "observation": "payload redaction and finish outcome"
+    },
+    {
+      "path": "android/app/src/main/java/cm/naxa/app/NativeNotificationsRepository.kt",
+      "group": "notifications_support",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "3abc215af5002a12fed0b7236dd1fe59bb916b38",
+      "lines": 148,
+      "reviewed": "60–147",
+      "observation": "UUID validation, active token, missing config"
+    },
+    {
+      "path": "supabase/migration_274_offline_stock_view_and_edit_guard.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "4d8596460573b3f10f1660dd71e550bcd8e7a74d",
+      "lines": 335,
+      "reviewed": "4–30,308–332",
+      "observation": "view plus edit guard and conflict"
+    },
+    {
+      "path": "supabase/tests/274_offline_stock_view_and_edit_guard.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "ddb90f13074d3cd5abb3ff048082664f007219f0",
+      "lines": 30,
+      "reviewed": "11–24",
+      "observation": "view/edit and ACL assertions"
+    },
+    {
+      "path": "supabase/migration_277_offline_cashier_scope.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "95127b8951d167b47003a47aae1091b078c05ad1",
+      "lines": 392,
+      "reviewed": "4–31,370–389",
+      "observation": "cashier scope, inactive device no view/edit"
+    },
+    {
+      "path": "supabase/tests/277_offline_cashier_scope.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "776cd5c5b99439db8818ffb8225915ddb74d9b25",
+      "lines": 22,
+      "reviewed": "11–16",
+      "observation": "canonical privilege in three paths"
+    },
+    {
+      "path": "supabase/migration_285_offline_pos_sales_user_index.sql",
+      "group": "offline_stock",
+      "status": "LEXICAL_ONLY",
+      "blob": "886cfdcac485989d631338446cef5deb5b75e5ec",
+      "lines": 6,
+      "reviewed": "lexical scan only",
+      "observation": "no matched anchors, index not portable"
+    },
+    {
+      "path": "supabase/migration_280_lots_manager_authorization.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "717bc0bde72bc20331ab20c6ac6a86b87a26c760",
+      "lines": 135,
+      "reviewed": "4–20,119–132",
+      "observation": "cashier denied lot management"
+    },
+    {
+      "path": "supabase/tests/280_lots_manager_authorization.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "35ca1a19125e9ef31ce8cf09412a890cf4a89be1",
+      "lines": 44,
+      "reviewed": "13–38",
+      "observation": "canonical helper/RLS/ACL"
+    },
+    {
+      "path": "scripts/test-auth-path-contract.cjs",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "2cf5bb0688c4a72f0aa61923f3523394037567f6",
+      "lines": 92,
+      "reviewed": "24–25,87–90",
+      "observation": "exact username and revoke order structural"
+    },
+    {
+      "path": "scripts/test-auth-workspace-parity.cjs",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "8c283dad83f1f75c80bfe489144234e121c14659",
+      "lines": 90,
+      "reviewed": "13–20,85–88",
+      "observation": "role parity; target roles differ"
+    },
+    {
+      "path": "scripts/test-security-live-stream-auth.cjs",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "67e91b29d8dcabc792be8f6fff186f50ce2cdd1b",
+      "lines": 92,
+      "reviewed": "15–17,76–90",
+      "observation": "hashed token, RLS, origin, no RTSP credentials"
+    },
+    {
+      "path": "scripts/test-android-notification-capture.cjs",
+      "group": "notifications_support",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "b9cef3cb3a91d2a6d267693f074033a667f7a142",
+      "lines": 57,
+      "reviewed": "23–26,51–54",
+      "observation": "static capture and ACL"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/NaxaNotificationListenerService.kt",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "0d53a9637d985a719398b4966edc3a566001747b",
+      "lines": 58,
+      "reviewed": "20–44",
+      "observation": "recheck consent before dispatch"
+    },
+    {
+      "path": "src/app/api/partenaire/paiements/notification-candidate/route.ts",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "4423d74bc7785df04821e3b70546c515e493e5a2",
+      "lines": 120,
+      "reviewed": "26–54,97–117",
+      "observation": "device and pending membership; not confirmation"
+    },
+    {
+      "path": "src/app/api/promoteur/paiements/notification-candidate/route.ts",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "b556ec23bfc8e2c517a87ce3465c0132de5e764c",
+      "lines": 88,
+      "reviewed": "25–44,71–85",
+      "observation": "active promoter, candidate only"
+    },
+    {
+      "path": "src/lib/promoteurPaymentSmsAI.ts",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "eedfde5879f82d8a3a65aa462bb5f1017002ac7e",
+      "lines": 135,
+      "reviewed": "18–30,117–133",
+      "observation": "raw reference validator, external AI fallback not authorized"
+    },
+    {
+      "path": "supabase/migrations/20261111022000_promoteur_payment_admin_sms_auto_confirm.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "24faf49bd81d2867deb15d3f0e27d9e08addcf25",
+      "lines": 80,
+      "reviewed": "3–77",
+      "observation": "server-only evidence and unique reference"
+    },
+    {
+      "path": "supabase/migrations/20261111022500_promoteur_payment_admin_sms_auto_confirm_rpc.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "dda221f6a5f45b9930e47c5e049949845720dcfe",
+      "lines": 138,
+      "reviewed": "1–30,97–137",
+      "observation": "lock, matched capture, replay"
+    },
+    {
+      "path": "supabase/migrations/20261111023000_promoteur_payment_declaration_sms_received_at_fix.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "f6bfaa4d4ee86db75ee2174a4045268d398351a2",
+      "lines": 131,
+      "reviewed": "1–42,115–129",
+      "observation": "declared payer reference and manual review"
+    },
+    {
+      "path": "supabase/migrations/20261111024000_promoteur_payment_admin_sms_time_guard.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "dda221f6a5f45b9930e47c5e049949845720dcfe",
+      "lines": 138,
+      "reviewed": "same blob as 022500",
+      "observation": "identical content, dedup review"
+    },
+    {
+      "path": "supabase/migrations/20261113170158_partner_payment_notification_capture.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "07ee2612f36258e6a36f6dce836dcb362ffcad12",
+      "lines": 56,
+      "reviewed": "9–50",
+      "observation": "token digest and unique scoped payload"
+    },
+    {
+      "path": "supabase/migrations/20261113170204_promoteur_payment_notification_candidates.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "ec551e35eea193fe4027d19a7f0875e9cb9d902b",
+      "lines": 36,
+      "reviewed": "20–30",
+      "observation": "candidate dedup and ACL"
+    },
+    {
+      "path": "supabase/migrations/20261113193819_partner_universe_reject_reused_sms.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "64c789afcf8db66480c4c0ddfeec3492149d452a",
+      "lines": 32,
+      "reviewed": "16–27",
+      "observation": "anti-reuse text patch not direct copy"
+    },
+    {
+      "path": "supabase/tests/promoteur_payment_admin_sms_auto_confirm.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "fede9fee0bc51481ddf17304bf0e465d8c43779a",
+      "lines": 124,
+      "reviewed": "17–49,113–117",
+      "observation": "RLS and reference index assertions"
+    },
+    {
+      "path": "supabase/tests/261_promoteur_payment_submission_notification_runtime.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "e329d2ad0a6d10df158fcda3b1e5880f0897c036",
+      "lines": 37,
+      "reviewed": "2,15,30–32",
+      "observation": "runtime fixture source, not executed"
+    },
+    {
+      "path": "supabase/migration_231_assignment_offline_stock_sync.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "e81d0cf4e76df7276dd508f78e6d5715c4ff47ab",
+      "lines": 108,
+      "reviewed": "5–33,93–105",
+      "observation": "older scope and revision, superseded"
+    },
+    {
+      "path": "supabase/migration_209_reservation_expiry_stock_restore.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "0e5e430cd2998e65667bfbefc8fb4c9fbf607139",
+      "lines": 50,
+      "reviewed": "3–34",
+      "observation": "skip locked expiry, server only"
+    },
+    {
+      "path": "supabase/tests/209_reservation_expiry_stock_restore.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "889c174b15581bda6b9342b6ea11afc2003bd6f6",
+      "lines": 11,
+      "reviewed": "4–7",
+      "observation": "structural expiry ACL"
+    },
+    {
+      "path": "src/app/api/auth/login/route.ts",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "bb0cd3bdd0efdc40d1ac55e5dead30cbe143649c",
+      "lines": 231,
+      "reviewed": "27–47,210–228",
+      "observation": "IP/user throttling and workspace denial"
+    },
+    {
+      "path": "src/app/api/auth/password-security/route.ts",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "10573aa3dbf9808330c2cd92c217f761e993327b",
+      "lines": 57,
+      "reviewed": "13–50",
+      "observation": "bounded password and rate limiting; external check not imported"
+    },
+    {
+      "path": "src/app/api/auth/update-user-password/route.ts",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "b50e5d09366c002f660744faccce38d1c04e1898",
+      "lines": 101,
+      "reviewed": "14–34,77–94",
+      "observation": "email-confirmed prerequisite incompatible with internal Auth; revocation principle"
+    },
+    {
+      "path": "src/app/api/auth/google/route.ts",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "21567ec5f3f7dcdb2a8c6f3c3af840129389e7d3",
+      "lines": 52,
+      "reviewed": "5–50",
+      "observation": "same-origin redirect only where authorized"
+    },
+    {
+      "path": "src/lib/auth/finalized-profile.ts",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "7b0939cc0895f53f10f31930396c1db64de1fa04",
+      "lines": 33,
+      "reviewed": "22–31",
+      "observation": "pending signup and confirmed email not portable"
+    },
+    {
+      "path": "supabase/migration_087_pending_signup_session_flag_authoritative.sql",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "c7eae63536afd4ae1655204b8494e8314f74f28f",
+      "lines": 29,
+      "reviewed": "4–27",
+      "observation": "pending flag, session count ACL"
+    },
+    {
+      "path": "supabase/migration_075_messagerie_notifications_preferences.sql",
+      "group": "notifications_support",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "f0c9021cc24f2c0602943097b21247cf53d73067",
+      "lines": 172,
+      "reviewed": "26,81–86,159–161",
+      "observation": "message writes via RPC"
+    },
+    {
+      "path": "supabase/tests/075_messagerie_notifications_preferences.sql",
+      "group": "notifications_support",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "2d8bff7f9b2602169dc4922077bcd85eb7174f63",
+      "lines": 32,
+      "reviewed": "10–27",
+      "observation": "RLS/search_path and no direct writes"
+    },
+    {
+      "path": "supabase/migration_115_mark_user_notification_read.sql",
+      "group": "notifications_support",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "6bc619c1de264c8187748a64b1cbbf6d82b847e1",
+      "lines": 38,
+      "reviewed": "4–35",
+      "observation": "authenticated mark-read"
+    },
+    {
+      "path": "supabase/migration_20261029_notification_email_outbox_delivery.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "2888732d7f21fe7457b794a63c40423d52b26774",
+      "lines": 139,
+      "reviewed": "19–44,136–138",
+      "observation": "unique notification/channel, private claim/finish"
+    },
+    {
+      "path": "supabase/migrations/20261115141000_expiry_dispatcher_auth_role_guard.sql",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "bb3eb5bc9f27534552f3376d0eca8b16c6897870",
+      "lines": 32,
+      "reviewed": "6–28",
+      "observation": "server expiry dispatcher scope"
+    },
+    {
+      "path": "supabase/migration_276_restore_first_lot_guard_trigger.sql",
+      "group": "documentation_or_other",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "24cb30dd99db073b3736a0cd8d286bff14aa20a8",
+      "lines": 45,
+      "reviewed": "4–36",
+      "observation": "no first lot before old reservation regularized"
+    },
+    {
+      "path": "supabase/tests/276_restore_first_lot_guard_trigger.sql",
+      "group": "documentation_or_other",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "d53e9466fb894bcc9bde921b444a5737c2769a28",
+      "lines": 25,
+      "reviewed": "12–19",
+      "observation": "before insert and limited guard"
+    },
+    {
+      "path": "supabase/migrations/20261113185202_delivery_sms_pair_arrival_triggers.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "02a5684268635978a8a921c897cad85cae9a437a",
+      "lines": 63,
+      "reviewed": "3–41",
+      "observation": "arrival trigger; later revised"
+    },
+    {
+      "path": "supabase/migrations/20261113185938_delivery_sms_optional_payer_identity.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "524afdd3c85665526ab15d1038984174880bea2b",
+      "lines": 233,
+      "reviewed": "3–47,213–230",
+      "observation": "waiting/ambiguous; later revised"
+    },
+    {
+      "path": "supabase/migrations/20261113190601_delivery_sms_trigger_submits_intent_before_match.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "5522af672a3b6c582241a20ad66e8ca8d55f1a16",
+      "lines": 51,
+      "reviewed": "3–48",
+      "observation": "revised trigger"
+    },
+    {
+      "path": "supabase/tests/20261113185938_delivery_sms_optional_payer_identity.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "84d5edf8c56abcffef3b6fcb068aaf10fa54e2fa",
+      "lines": 32,
+      "reviewed": "9–28",
+      "observation": "optional phone and amount consistency"
+    },
+    {
+      "path": "supabase/tests/020_architecture_authorization_dependencies.sql",
+      "group": "identity_permissions",
+      "status": "LEXICAL_ONLY",
+      "blob": "dad205f68828ee1f7b1f02526022075a1c21dc13",
+      "lines": 9,
+      "reviewed": "lexical scan only",
+      "observation": "no anchors, not selected without review"
+    }
+  ],
+  "limits": "Full only where marked; ranges are anchor envelopes, not continuous reading; no execution, compatibility or source qualification."
+}

@@ -999,5 +999,378 @@
     "pending": 165,
     "status": "PARTIAL",
     "next": "Review remaining relevant candidates and justify domain-specific exclusions; exact target code/test compatibility remains separate."
+  },
+  "naxa_donor_checkpoint_33": {
+    "evidence": "evidence/naxa-donor-closure-33.json",
+    "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+    "status": "A03_CLOSED_SCOPED_DONOR_AUDIT",
+    "counts": {
+      "REVIEW_RECORDED": 139,
+      "NOT_SELECTED_SCOPE": 23,
+      "PRIOR_REVIEW_RECORDED": 45,
+      "NOT_SELECTED_LEXICAL_ONLY": 3
+    },
+    "inventory": 210,
+    "limits": [
+      "187 paths with prior or new review/scan records including 3 lexical-only not selected; 23 scope decisions without source reading in this pass. Full vs targeted distinction preserved. Counts are paths, not distinct code blobs or qualified modules.",
+      "Current NAXA CDC full 2733-line reading not established; selected portions and complementary documentary anchors only, donor CDC non-normative for eight targets.",
+      "No test, source mutation, production, deployment, external activation, or cost. A03 closure is donor selection/audit, not A07/B14/C/E/F or Work GO. All candidate adaptations must be checked against exact target contracts and tested later."
+    ],
+    "consumer_routing": [
+      {
+        "target": "NAXA SERVICES",
+        "requirements": "S1–S11, architectures A/B/C, solo restrictions and support",
+        "donor": [
+          {
+            "path": "src/lib/supabase/bearer-auth.ts",
+            "blob": "46a37a0ff012461c0454f99d5adafd89d79bfaf6"
+          },
+          {
+            "path": "supabase/migrations/20261120110000_guard_suspended_profiles_in_authorization_helpers.sql",
+            "blob": "2adee0dd10309da3254a6ab0969c824e077e4153"
+          },
+          {
+            "path": "src/lib/support/agent-auth.ts",
+            "blob": "06b34efe7029d1c67f56e7368bd562d6bc52c71a"
+          },
+          {
+            "path": "supabase/migrations/20261118211804_naxa_support_agent_message_author_and_reply_flow.sql",
+            "blob": "3bebeefd50038b2dd3852d2c47fd99855e708cda"
+          },
+          {
+            "path": "supabase/migrations/20261112233000_naxa_notification_phone_push.sql",
+            "blob": "c08f89de50e0abf0e06142d8e8ca22b5a67a062d"
+          }
+        ],
+        "tests": [
+          {
+            "path": "scripts/test-auth-session-lifecycle.cjs",
+            "blob": "634c23dc5d0cdd2de23cc25d49f3987d5cac918f"
+          },
+          {
+            "path": "supabase/tests/20261118_naxa_support_agent_message_author_and_reply_flow.sql",
+            "blob": "6b7b36b6de560a6613bf5cbd3a0529593fd5514e"
+          },
+          {
+            "path": "supabase/tests/20261112234500_notification_phone_push_and_availability.sql",
+            "blob": "3f054511a03df77448b14a82349f79679ee0ddf4"
+          }
+        ],
+        "adapt": "Scope app/org/site/post and A/B/C; deny solo hierarchy, cross-tenant support, suspended actor, stale device and unintended notification.",
+        "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+        "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+      },
+      {
+        "target": "ZIPPLE",
+        "requirements": "Stock, caisse, livraison Restaurant, commandes et abonnements",
+        "donor": [
+          {
+            "path": "supabase/migration_277_offline_cashier_scope.sql",
+            "blob": "95127b8951d167b47003a47aae1091b078c05ad1"
+          },
+          {
+            "path": "supabase/migration_281_offline_pos_sales.sql",
+            "blob": "e79f5875fda7fea9b061d327942dd659c982180c"
+          },
+          {
+            "path": "supabase/migration_283_offline_sequence_shared_with_pos.sql",
+            "blob": "31e481c9b47f802816782327bd0587e58327aa55"
+          },
+          {
+            "path": "supabase/migration_209_reservation_expiry_stock_restore.sql",
+            "blob": "0e5e430cd2998e65667bfbefc8fb4c9fbf607139"
+          },
+          {
+            "path": "supabase/migrations/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+            "blob": "1475bdaa79de88ae3946230368d0b0763d053e75"
+          },
+          {
+            "path": "supabase/migrations/20261113192546_delivery_reject_reused_confirmed_sms.sql",
+            "blob": "448e1eaacd5333aa9e7357572184be0f36348379"
+          }
+        ],
+        "tests": [
+          {
+            "path": "supabase/tests/277_offline_cashier_scope.sql",
+            "blob": "776cd5c5b99439db8818ffb8225915ddb74d9b25"
+          },
+          {
+            "path": "supabase/tests/283_offline_shared_device_sequence.sql",
+            "blob": "2e03293c8e04a8b50230aec32d6869f4cbff27ed"
+          },
+          {
+            "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+            "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b"
+          },
+          {
+            "path": "supabase/tests/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+            "blob": "f1557fc1b4176007bd9de283cc9a724ecbabcedf"
+          }
+        ],
+        "adapt": "Separate restaurant/snack/bar option, authorized delivery only Restaurant, no copied pharmacy schemas; payment and POS closure distinct; no duplicate replay/receipt.",
+        "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+        "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+      },
+      {
+        "target": "LOYABLE",
+        "requirements": "CAP-35/36, subscription, support, QR, roles and private docs",
+        "donor": [
+          {
+            "path": "supabase/migrations/20261117061242_partner_subscription_paired_sms_verification.sql",
+            "blob": "7bfecaff12cc681156c6e38b8a64915af5349a5e"
+          },
+          {
+            "path": "supabase/migrations/20261117061423_partner_subscription_sms_distinct_actor_guard.sql",
+            "blob": "3d756922a4f358a4330bfb648cb33715a8c10693"
+          },
+          {
+            "path": "scripts/backup-storage.cjs",
+            "blob": "6be400b9fe3b585f2829148b394a802406f4f33d"
+          },
+          {
+            "path": "supabase/migrations/20261105140000_restore_required_storage_buckets_and_policies.sql",
+            "blob": "60358a2ee4bd389041f0423517979714021ba43c"
+          },
+          {
+            "path": "supabase/migrations/20261102105229_notification_email_outbox_delivery.sql",
+            "blob": "b9124bd8cd27a2bc280c8589c77ef9c6ad224af7"
+          }
+        ],
+        "tests": [
+          {
+            "path": "scripts/test-payment-sms-proof-gating.cjs",
+            "blob": "21ca379e7457c7ab0df0917b3baabf06507ea197"
+          },
+          {
+            "path": "supabase/tests/20261102105229_notification_email_outbox_lifecycle.sql",
+            "blob": "614b7553ee2f4c7dc329db31bc25de128d801976"
+          },
+          {
+            "path": "supabase/tests/262_notification_email_outbox_contract.sql",
+            "blob": "dbfac58ccb62a2156827e9c1a5ef9630620003ba"
+          }
+        ],
+        "adapt": "Subscription SMS only where approved; rent manual, owner expiry preserves tenant access, associates read-only, WhatsApp manual, private backup and user-owned Drive distinct, no new AI provider.",
+        "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+        "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+      },
+      {
+        "target": "GRILLAD",
+        "requirements": "Three Auth paths, direct sales, stock simple, Connect only approved bridge",
+        "donor": [
+          {
+            "path": "src/app/api/auth/google/route.ts",
+            "blob": "21567ec5f3f7dcdb2a8c6f3c3af840129389e7d3"
+          },
+          {
+            "path": "src/app/auth/callback/route.ts",
+            "blob": "a7ae6cb18023976c115dce997e2fb201ecf208ca"
+          },
+          {
+            "path": "supabase/migration_077_oauth_google_onboarding.sql",
+            "blob": "54b1b020f991ad3a3513bc73c8377113fe3ae6bd"
+          },
+          {
+            "path": "supabase/migration_281_offline_pos_sales.sql",
+            "blob": "e79f5875fda7fea9b061d327942dd659c982180c"
+          },
+          {
+            "path": "supabase/migrations/20261118193000_naxa_professional_support_notifications.sql",
+            "blob": "fcc2787d26f469f14e3648bdc19349055bc5ea98"
+          }
+        ],
+        "tests": [
+          {
+            "path": "supabase/tests/077_oauth_google_onboarding.sql",
+            "blob": "d3429c8681512d2a782c62599983f36a8e109ba7"
+          },
+          {
+            "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+            "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b"
+          },
+          {
+            "path": "scripts/test-auth-path-contract.cjs",
+            "blob": "2cf5bb0688c4a72f0aa61923f3523394037567f6"
+          }
+        ],
+        "adapt": "Google only approved path, no generic email/OTP; maintain 72h and own billing, direct sale, no restaurant delivery/ERP, no unauthorized integration.",
+        "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+        "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+      },
+      {
+        "target": "WIDEMEET",
+        "requirements": "Session, enterprise scope, media, consent, chat/notification",
+        "donor": [
+          {
+            "path": "android/app/src/main/java/cm/naxa/app/AuthRepository.kt",
+            "blob": "7520a816bdbab58f06f819697daa50cd54c0edec"
+          },
+          {
+            "path": "src/app/api/v1/auth/session/route.ts",
+            "blob": "c1d00a1ae444ecf098bf2b7c7c9107c58b404af0"
+          },
+          {
+            "path": "src/app/api/security/mediamtx/auth/route.ts",
+            "blob": "6704e38e9b602f81cd2529c5d09116ebca12785f"
+          },
+          {
+            "path": "supabase/migration_075_messagerie_notifications_preferences.sql",
+            "blob": "f0c9021cc24f2c0602943097b21247cf53d73067"
+          },
+          {
+            "path": "src/app/api/notifications/fcm/register/route.ts",
+            "blob": "65105a88c446a7eea74210eaeab498602bf42da9"
+          }
+        ],
+        "tests": [
+          {
+            "path": "scripts/e2e/verify-auth-session-lifecycle.cjs",
+            "blob": "21d3039b8a6ea2281c67138b01a55ad63715b3b9"
+          },
+          {
+            "path": "scripts/test-security-live-stream-auth.cjs",
+            "blob": "67e91b29d8dcabc792be8f6fff186f50ce2cdd1b"
+          },
+          {
+            "path": "supabase/tests/075_messagerie_notifications_preferences.sql",
+            "blob": "2d8bff7f9b2602169dc4922077bcd85eb7174f63"
+          }
+        ],
+        "adapt": "Media authorization concept only; no camera surveillance rights, no fake audio/transcription; session expiry and membership revalidated, consent separate.",
+        "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+        "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+      },
+      {
+        "target": "BOOTIK",
+        "requirements": "BK-PAY-20261201; 14 retail profiles, 8 distributor sectors, stock/caisse",
+        "donor": [
+          {
+            "path": "src/app/api/paiements/android-device/sms-consent/route.ts",
+            "blob": "a44afb0ca672b93a2e5c23622d126d2082c9458c"
+          },
+          {
+            "path": "src/app/api/paiements/android-sms/route.ts",
+            "blob": "44b49b608ee4736e99f28a76df5fc2cc2259dac4"
+          },
+          {
+            "path": "supabase/migrations/20261113152922_payment_sms_declarations_and_dual_proof_guard.sql",
+            "blob": "a874a146e2ebfb4ebafb7380d63a047a294b457b"
+          },
+          {
+            "path": "supabase/migrations/20261117061423_partner_subscription_sms_distinct_actor_guard.sql",
+            "blob": "3d756922a4f358a4330bfb648cb33715a8c10693"
+          },
+          {
+            "path": "supabase/migration_277_offline_cashier_scope.sql",
+            "blob": "95127b8951d167b47003a47aae1091b078c05ad1"
+          },
+          {
+            "path": "supabase/migration_281_offline_pos_sales.sql",
+            "blob": "e79f5875fda7fea9b061d327942dd659c982180c"
+          }
+        ],
+        "tests": [
+          {
+            "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsCaptureGateTest.kt",
+            "blob": "607d16c27599f90cb62af79bf1ba839b89c0d6b6"
+          },
+          {
+            "path": "scripts/test-payment-sms-proof-gating.cjs",
+            "blob": "21ca379e7457c7ab0df0917b3baabf06507ea197"
+          },
+          {
+            "path": "supabase/tests/274_offline_stock_view_and_edit_guard.sql",
+            "blob": "ddb90f13074d3cd5abb3ff048082664f007219f0"
+          },
+          {
+            "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+            "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b"
+          }
+        ],
+        "adapt": "Independent sales/subscription circuits; manual entry, no payment API, no OTP/PIN, independent evidence, idempotent transactions, cash/site rights and no pharmacy profile.",
+        "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+        "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+      },
+      {
+        "target": "NAXA SECURITY",
+        "requirements": "NS-01–35, scoped sessions, approved video/support, distinct physical proof",
+        "donor": [
+          {
+            "path": "src/app/api/security/mediamtx/auth/route.ts",
+            "blob": "6704e38e9b602f81cd2529c5d09116ebca12785f"
+          },
+          {
+            "path": "src/lib/supabase/bearer-auth.ts",
+            "blob": "46a37a0ff012461c0454f99d5adafd89d79bfaf6"
+          },
+          {
+            "path": "supabase/migrations/20261120110000_guard_suspended_profiles_in_authorization_helpers.sql",
+            "blob": "2adee0dd10309da3254a6ab0969c824e077e4153"
+          },
+          {
+            "path": "src/lib/support/agent-auth.ts",
+            "blob": "06b34efe7029d1c67f56e7368bd562d6bc52c71a"
+          }
+        ],
+        "tests": [
+          {
+            "path": "scripts/test-security-live-stream-auth.cjs",
+            "blob": "67e91b29d8dcabc792be8f6fff186f50ce2cdd1b"
+          },
+          {
+            "path": "scripts/test-auth-session-lifecycle.cjs",
+            "blob": "634c23dc5d0cdd2de23cc25d49f3987d5cac918f"
+          },
+          {
+            "path": "supabase/tests/20261118_naxa_support_agent_message_author_and_reply_flow.sql",
+            "blob": "6b7b36b6de560a6613bf5cbd3a0529593fd5514e"
+          }
+        ],
+        "adapt": "No unauthorized feed, credentials, camera scope expansion, automated serious physical action or fake hardware proof; no live deployment.",
+        "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+        "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+      },
+      {
+        "target": "COTIZ",
+        "requirements": "B1/B2/DRAW/P1–P6, contribution/manual ledger, SMS where permitted; Firebase B6",
+        "donor": [
+          {
+            "path": "supabase/migrations/20261113152922_payment_sms_declarations_and_dual_proof_guard.sql",
+            "blob": "a874a146e2ebfb4ebafb7380d63a047a294b457b"
+          },
+          {
+            "path": "supabase/migrations/20261117061423_partner_subscription_sms_distinct_actor_guard.sql",
+            "blob": "3d756922a4f358a4330bfb648cb33715a8c10693"
+          },
+          {
+            "path": "supabase/migration_220_offline_device_sync_contract.sql",
+            "blob": "5cb5b5ed531349e7b72c737f16aeeb302f4e9d6b"
+          },
+          {
+            "path": "supabase/migrations/20261120110000_guard_suspended_profiles_in_authorization_helpers.sql",
+            "blob": "2adee0dd10309da3254a6ab0969c824e077e4153"
+          }
+        ],
+        "tests": [
+          {
+            "path": "scripts/test-payment-sms-proof-gating.cjs",
+            "blob": "21ca379e7457c7ab0df0917b3baabf06507ea197"
+          },
+          {
+            "path": "supabase/tests/221_offline_device_sync_mutations.sql",
+            "blob": "793d684d81d8a7235d71b7ab04b988ae762d1020"
+          },
+          {
+            "path": "supabase/tests/283_offline_shared_device_sequence.sql",
+            "blob": "2e03293c8e04a8b50230aec32d6869f4cbff27ed"
+          }
+        ],
+        "adapt": "No custody, no external DRAW authority, no final offline vote, no automatic confirmation from a single SMS, no premature B3/Firebase; target group/cycle/part scope.",
+        "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+        "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+      }
+    ],
+    "jobly": "Existing documentation and approved target contracts preserved; code ZIP not mandatory; no new audit.",
+    "next": "Target contract mapping, effective SQL and dependency graph, target positive/negative execution later; no direct reuse."
   }
 }

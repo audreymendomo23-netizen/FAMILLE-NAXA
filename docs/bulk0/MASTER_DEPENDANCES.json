@@ -439,5 +439,23 @@
   "naxa_donor_checkpoint_26": {
     "evidence": "evidence/naxa-donor-audit-26.json",
     "rule": "Adapt only product-approved SMS/offline/auth/support/backup; follow imports and current SQL before porting."
+  },
+  "naxa_donor_checkpoint_33": {
+    "evidence": "evidence/naxa-donor-closure-33.json",
+    "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+    "status": "A03_CLOSED_SCOPED_DONOR_AUDIT",
+    "counts": {
+      "REVIEW_RECORDED": 139,
+      "NOT_SELECTED_SCOPE": 23,
+      "PRIOR_REVIEW_RECORDED": 45,
+      "NOT_SELECTED_LEXICAL_ONLY": 3
+    },
+    "inventory": 210,
+    "limits": [
+      "187 paths with prior or new review/scan records including 3 lexical-only not selected; 23 scope decisions without source reading in this pass. Full vs targeted distinction preserved. Counts are paths, not distinct code blobs or qualified modules.",
+      "Current NAXA CDC full 2733-line reading not established; selected portions and complementary documentary anchors only, donor CDC non-normative for eight targets.",
+      "No test, source mutation, production, deployment, external activation, or cost. A03 closure is donor selection/audit, not A07/B14/C/E/F or Work GO. All candidate adaptations must be checked against exact target contracts and tested later."
+    ],
+    "rule": "Donor ref fixed; dependencies and effective SQL/ACL of target to verify under B14/C; no copy of legacy schemas, schedules or external services."
   }
 }

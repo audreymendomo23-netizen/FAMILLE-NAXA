@@ -143,3 +143,14 @@ Références evidence/continuity-review-27.json, evidence/naxa-donor-audit-27.js
 
 ## Checkpoint 28 — confirmation des contradictions déjà recensées
 WIDEMEET marqueurs et variantes de fichiers distincts d'une qualification intégrée; COTIZ ancien protocole externe supersédé; SECURITY QR virtuel et matériel physique distincts, couverture navigation non métier. Rattachements et ancres dans evidence/continuity-review-28.json. Pas de nouveau numéro sans dédoublonnage.
+
+## Checkpoint 33 — donneur NAXA
+- C110: 270 requires fixed pharmacy profile; 271 revises delegated privilege; 274 adds view+edit, 277 selects POSTE_CAISSE. Do not copy an intermediate migration or LWW for financial records.
+- C111: Notification package/source or parser success is not payment confirmation; candidate routes return review, server verifies active device and consent, distinguish SMS and notification. No raw external AI fallback, no OTP/PIN.
+- C112: Legacy Auth requires confirmed email/OTP and age >=18; internal target Auth and approved per-target Google path prevail. Do not import generic age/email prerequisites or donor workspace/role.
+- C113: 022500 and 024000 promoteur RPC have identical blob; deduplicate analysis, not migration history. Later delivery/partner anti-reuse patches must not be copied as text patches.
+- C114: Structural SQL/regex assertions do not establish runtime; distinguish 221/284 and 260/261 runtime fixture source from actual executed proof.
+- C115: Scheduled donor backup and push workflows are not authorization to schedule or activate target services; require isolated restore, current target scope, redacted payload and owner-approved external setup.
+- C116: Per-user recipient corrections and dedup event+recipient cannot be replaced by multi-recipient broadcast or donor pharmacy roles.
+- C117: RLS InitPlan optimization changes 31 donor policies, no direct copy or proof of target tenant isolation; verify semantics with effective target role/policy and negative tests.
+Source : evidence/naxa-donor-closure-33.json. Résolution préparatoire : règles d'adaptation et exclusions; aucune correction de code ni qualification exécutée.

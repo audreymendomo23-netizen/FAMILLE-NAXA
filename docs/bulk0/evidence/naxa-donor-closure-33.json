@@ -1,0 +1,2222 @@
+{
+  "date": "2026-12-01",
+  "parent": "01247f87757df1ea8f33b12e8f73010d901c122a",
+  "donor_repo": "audreymendomo23-netizen/NAXA",
+  "donor_ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+  "donor_head_verified": true,
+  "tree": {
+    "truncated": false,
+    "entries": 3003
+  },
+  "scope_decision": "BULK0-SCOPE-20261201",
+  "criterion": "A03 scoped donor identification, relevance decisions for all 210 candidate paths, useful source/contracts/test anchor audit and eight consumer routes. Not exhaustive semantic qualification of every NAXA file nor proof of compatibility; deeper target mapping remains separate.",
+  "counts": {
+    "REVIEW_RECORDED": 139,
+    "NOT_SELECTED_SCOPE": 23,
+    "PRIOR_REVIEW_RECORDED": 45,
+    "NOT_SELECTED_LEXICAL_ONLY": 3
+  },
+  "inventory": 210,
+  "additional_inspections": 142,
+  "review_artifacts": [
+    "evidence/naxa-donor-review-33a.json",
+    "evidence/naxa-donor-review-33b.json",
+    "evidence/naxa-donor-review-33c.json",
+    "evidence/naxa-donor-review-33d.json",
+    "evidence/naxa-donor-review-33e.json"
+  ],
+  "queue": [
+    {
+      "path": ".github/workflows/naxa-independent-backup.yml",
+      "group": "backup_storage",
+      "status": "REVIEW_RECORDED",
+      "blob": "955387f874a171f1dfeb037f0f8009bb07c4ead1",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "4–5,22–172",
+      "disposition": "schedule/secrets/pooler; do not activate"
+    },
+    {
+      "path": ".github/workflows/naxa-storage-backup-replay.yml",
+      "group": "backup_storage",
+      "status": "REVIEW_RECORDED",
+      "blob": "7054a4c27f6c8256674bb2b5e2c643fc086fdfad",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "4,25–68",
+      "disposition": "manual workflow, commands not executed"
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/GRILLAD-DEMARRAGE-CONSTRUCTION.md",
+      "group": "documentation_or_other",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "e060fd686717325eefb89555843134247d233fb2",
+      "disposition": "Historical kit, superseded by eight current target CDC/continuities and integration matrix; not a selected source of NAXA code.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/continuite-projet-au-10-novembre-2026.md",
+      "group": "documentation_or_other",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "5d60d8098675c435fcb27e463d6f99c6227a353f",
+      "disposition": "Historical kit, superseded by eight current target CDC/continuities and integration matrix; not a selected source of NAXA code.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/lisez-moi-kit-de-construction.md",
+      "group": "documentation_or_other",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "93183713353d4178947b94f52d566b5363dfebf5",
+      "disposition": "Historical kit, superseded by eight current target CDC/continuities and integration matrix; not a selected source of NAXA code.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/passation-kit-de-construction.md",
+      "group": "documentation_or_other",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "45c67d08e66c82c8779046d325925dd9611df825",
+      "disposition": "Historical kit, superseded by eight current target CDC/continuities and integration matrix; not a selected source of NAXA code.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/resultat-des-tests.md",
+      "group": "documentation_or_other",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "52576d046e66ed91c6fec464c285cb072bb24938",
+      "disposition": "Historical kit, superseded by eight current target CDC/continuities and integration matrix; not a selected source of NAXA code.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "AGENTS.md",
+      "group": "documentation_or_other",
+      "status": "REVIEW_RECORDED",
+      "blob": "1fd2e029fdb44371ff53b7c9885902859287c0d0",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Donor repository rules read only; no edits or execution on donor."
+    },
+    {
+      "path": "Cahier_des_charges_08_Campus237.pdf",
+      "group": "historical_asset",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "48962047b9fb6c49ae522e7f9f48a1c4c2506bec",
+      "disposition": "CAMPUS237 outside mandatory donor scope per BULK0-SCOPE-20261201.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "Cahier_des_charges_09_NAXA_Security.pdf",
+      "group": "historical_asset",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "7997b33c11d8136009f04b0382416bfae350e7a3",
+      "disposition": "Historical SECURITY document, current V1.1 target CDC and seven-page textual reconciliation checkpoint 24 prevail; not a selected code donor.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "NAXA_Cahier_des_charges-1.md",
+      "group": "documentation_or_other",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "258a51b2df5dd0bfaa87281b7be378eeb84f186c",
+      "verdict": "HISTORICAL_ONLY",
+      "coverage": "full"
+    },
+    {
+      "path": "android/app/src/main/java/cm/naxa/app/AuthRepository.kt",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "7520a816bdbab58f06f819697daa50cd54c0edec",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "64–204",
+      "disposition": "refresh logout active profile"
+    },
+    {
+      "path": "android/app/src/main/java/cm/naxa/app/NativeNotificationsRepository.kt",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "3abc215af5002a12fed0b7236dd1fe59bb916b38",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "60–147",
+      "disposition": "UUID validation, active token, missing config"
+    },
+    {
+      "path": "android/app/src/main/java/cm/naxa/app/NativeNotificationsScreen.kt",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "c997fe6a80ce2f709693cdafaeb1625f440c8498",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Presentation pattern only; native repository and scoped backend preferred."
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/NaxaNotificationListenerService.kt",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "0d53a9637d985a719398b4966edc3a566001747b",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "20–44",
+      "disposition": "recheck consent before dispatch"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/NotificationCaptureGate.kt",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "b5781bf06afb53fddf453a1f2750cb275a4828ca",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "full",
+      "disposition": "consent/role/package gate"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/PaymentNotificationSourceClassifier.kt",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "c1d56bcc3b1d144ccf2d872e54f87aba58266bb1",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "full",
+      "disposition": "exact package mapping not proof"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsCaptureGate.kt",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "519f4c3faa4dfb4bce64e9f37abf609d7fe6a12a",
+      "verdict": "ADAPT",
+      "coverage": "historical_static"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsOriginClassifier.kt",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "b3c4240dede9277aa4327e9c7e3f95981bf47a06",
+      "verdict": "ADAPT",
+      "coverage": "historical_static"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsPaymentParser.kt",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "6e39255338db57262983da3c3331f2d51ba708b0",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsReceiver.kt",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "d20df435a727e5200a502dd3d22f7ef35992df0e",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/NotificationCaptureGateTest.kt",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "a9d03b1bbfe27e9ed6a72332ef22abe7ac96a9a6",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "full",
+      "disposition": "role/consent/unknown package assertions"
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsCaptureGateTest.kt",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "607d16c27599f90cb62af79bf1ba839b89c0d6b6",
+      "verdict": "ADAPT_TESTS",
+      "coverage": "historical_static"
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsOriginClassifierTest.kt",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "652d83d7aeef5299b4dd2c636f991efa48310b48",
+      "verdict": "ADAPT_TESTS",
+      "coverage": "historical_static"
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsPaymentParserTest.kt",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "03d5b9c41583386ab073794a91759e734df183a4",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "docs/AUTH_WELCOME_EMAIL.md",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "9b707b5df619ae996931a1a849d729f4d81852bd",
+      "disposition": "Historical email/OTP auth variant incompatible with default internal Auth; no direct reuse; approved target email notification/Google OAuth separate.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES.md",
+      "group": "documentation_or_other",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "5fcbe74bc997f9eca9af6ff85e41bcb2aa7bdea7",
+      "verdict": "NORMATIVE_DONOR_ONLY",
+      "coverage": "targeted"
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES_CAISSE_CAISSIERE.md",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "213946fc9220ed84624e442b2f0fae04f29a6258",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Domain specification, use only scope/cash separation; target CDC controls."
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES_COMPTE_COMPTABLE.md",
+      "group": "documentation_or_other",
+      "status": "REVIEW_RECORDED",
+      "blob": "72c10e1276597b2e426de4ff062f404c8608f136",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Domain specification, adapt accounting authorization concepts only, no donor accounting policy."
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES_MULTICOMPTE.md",
+      "group": "documentation_or_other",
+      "status": "REVIEW_RECORDED",
+      "blob": "ca79cc03b526f9d5dc5cd2477e6dc8de0923d638",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Domain specification, target-specific workspace/authority rules take precedence."
+    },
+    {
+      "path": "docs/CONTINUITE_IA_NAXA.md",
+      "group": "documentation_or_other",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "9bc27b6a7cbbca9ebfe6f5a4edd9b5dd8dfc1b77",
+      "verdict": "HISTORICAL_LIMIT",
+      "coverage": "targeted"
+    },
+    {
+      "path": "docs/E2E_CONTINUITE.md",
+      "group": "documentation_or_other",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "5950bbe071468c74b114a05645daf750cbae6df4",
+      "verdict": "HISTORICAL_LIMIT",
+      "coverage": "targeted"
+    },
+    {
+      "path": "docs/recettes/client/RECETTE_08_MESSAGERIE_NOTIFICATIONS_POSOLOGIE_HISTORIQUES.md",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "16192b5d32c84a3eea103a4bb1924c49a2cfd1af",
+      "disposition": "Pharmacy/health-specific historical recipe; generic messaging/notifications covered by migration 075, tests 075, support and outbox contracts, no medical workflow imported.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "public/couvertures/notifications.webp",
+      "group": "historical_asset",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "927a6bde50443453765558f8ab2d69b9f0ef6f96",
+      "disposition": "Presentation image, not code/contract/test, target branding is separate.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "public/offline.html",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "d9b5985cf118f291acab8cf9a906fd0985074b9d",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Fallback UI only, no offline authentication or persistence proof."
+    },
+    {
+      "path": "scripts/backup-storage.cjs",
+      "group": "backup_storage",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "6be400b9fe3b585f2829148b394a802406f4f33d",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "coverage": "selected"
+    },
+    {
+      "path": "scripts/e2e/verify-auth-session-lifecycle.cjs",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "21d3039b8a6ea2281c67138b01a55ad63715b3b9",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "16–56,279–304",
+      "disposition": "session identity replay and cleanup"
+    },
+    {
+      "path": "scripts/test-android-notification-capture.cjs",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "b9cef3cb3a91d2a6d267693f074033a667f7a142",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "23–26,51–54",
+      "disposition": "static capture and ACL"
+    },
+    {
+      "path": "scripts/test-auth-path-contract.cjs",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "2cf5bb0688c4a72f0aa61923f3523394037567f6",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "24–25,87–90",
+      "disposition": "exact username and revoke order structural"
+    },
+    {
+      "path": "scripts/test-auth-session-lifecycle.cjs",
+      "group": "identity_permissions",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "634c23dc5d0cdd2de23cc25d49f3987d5cac918f",
+      "verdict": "ADAPT_TEST",
+      "coverage": "selected"
+    },
+    {
+      "path": "scripts/test-auth-workspace-parity.cjs",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "8c283dad83f1f75c80bfe489144234e121c14659",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "13–20,85–88",
+      "disposition": "role parity; target roles differ"
+    },
+    {
+      "path": "scripts/test-payment-sms-proof-gating.cjs",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "21ca379e7457c7ab0df0917b3baabf06507ea197",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "scripts/test-pharmacy-lot-expiry-notifications.cjs",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "9c6e3693d04a9299c4052c62287dced79b75f46c",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Candidate structural test for lot expiry where target has lots."
+    },
+    {
+      "path": "scripts/test-security-live-stream-auth.cjs",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "67e91b29d8dcabc792be8f6fff186f50ce2cdd1b",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "15–17,76–90",
+      "disposition": "hashed token, RLS, origin, no RTSP credentials"
+    },
+    {
+      "path": "src/app/(auth)/connexion/page.tsx",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "648e0d14abdda9b470add3881f27418cdde1763d",
+      "disposition": "NAXA-specific Auth UI/onboarding variant not selected; use target UI and approved internal Auth, session/permission and OAuth safety source reviewed separately; no legacy design or mandatory email/OTP imported.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/app/(auth)/creation-compte/page.tsx",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "c566a4bd589d4909645c38bb828addee9839d219",
+      "disposition": "NAXA-specific Auth UI/onboarding variant not selected; use target UI and approved internal Auth, session/permission and OAuth safety source reviewed separately; no legacy design or mandatory email/OTP imported.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/app/(auth)/layout.tsx",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "82f1d560ade827d91dee95101598cd382cb59d1f",
+      "disposition": "NAXA-specific Auth UI/onboarding variant not selected; use target UI and approved internal Auth, session/permission and OAuth safety source reviewed separately; no legacy design or mandatory email/OTP imported.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/app/(auth)/mot-de-passe-oublie/page.tsx",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "2b463cd253bc8d0270ac2dd4b611157b02a6280c",
+      "disposition": "NAXA-specific Auth UI/onboarding variant not selected; use target UI and approved internal Auth, session/permission and OAuth safety source reviewed separately; no legacy design or mandatory email/OTP imported.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/app/(auth)/nouveau-mot-de-passe/page.tsx",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "65761955f48e15da024423035f4e7b8b71d2c904",
+      "disposition": "NAXA-specific Auth UI/onboarding variant not selected; use target UI and approved internal Auth, session/permission and OAuth safety source reviewed separately; no legacy design or mandatory email/OTP imported.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/app/(auth)/template.tsx",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "9bb6993e96f285ec40531e95e00359f2659a66d6",
+      "disposition": "NAXA-specific Auth UI/onboarding variant not selected; use target UI and approved internal Auth, session/permission and OAuth safety source reviewed separately; no legacy design or mandatory email/OTP imported.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/app/api/auth/admin-bootstrap/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "0bb309c1001f7a05ff2ab422ebdca9c0c79d8bf8",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Privileged bootstrap not imported; adapt only authorization/initialization controls, no automatic elevation."
+    },
+    {
+      "path": "src/app/api/auth/complete-signup/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "762b51efc594506829cf1332417d55a29d670500",
+      "evidence": "evidence/naxa-donor-review-33e.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Profile completion pattern; reject email/OTP requirement where target uses internal Auth."
+    },
+    {
+      "path": "src/app/api/auth/forgot-password/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "8c1346750423e4868ebb341930426f8b219507e2",
+      "evidence": "evidence/naxa-donor-review-33e.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Email-based recovery not a default target requirement; only throttling/response patterns."
+    },
+    {
+      "path": "src/app/api/auth/forgot-password/verify/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "c8401ba960fcc4ee169e75e364fd3a71b64ac536",
+      "evidence": "evidence/naxa-donor-review-33e.json",
+      "coverage": "targeted anchor review",
+      "disposition": "OTP recovery incompatible with generic internal Auth; no import."
+    },
+    {
+      "path": "src/app/api/auth/google/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "21567ec5f3f7dcdb2a8c6f3c3af840129389e7d3",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "5–50",
+      "disposition": "same-origin redirect only where authorized"
+    },
+    {
+      "path": "src/app/api/auth/login/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "bb0cd3bdd0efdc40d1ac55e5dead30cbe143649c",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "27–47,210–228",
+      "disposition": "IP/user throttling and workspace denial"
+    },
+    {
+      "path": "src/app/api/auth/password-security/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "10573aa3dbf9808330c2cd92c217f761e993327b",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "13–50",
+      "disposition": "bounded password and rate limiting; external check not imported"
+    },
+    {
+      "path": "src/app/api/auth/signup-availability/route.ts",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "fb13ede9977052445a2ea392f4f6edd9ec562d09",
+      "disposition": "Alternative signup flow not selected; exact username normalization and anti-enumeration already addressed via username endpoints and auth contract test; target registration contract prevails.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/app/api/auth/signup-otp/route.ts",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "47222ba5d78cff84158f8d91b2d23978690d2375",
+      "disposition": "Historical email/OTP auth variant incompatible with default internal Auth; no direct reuse; approved target email notification/Google OAuth separate.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/app/api/auth/signup-otp/verify/route.ts",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "c1c90ef017697bf5e5da6e1e877d2f843fa77b13",
+      "disposition": "Historical email/OTP auth variant incompatible with default internal Auth; no direct reuse; approved target email notification/Google OAuth separate.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/app/api/auth/update-password/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "595cb5d3e1b19cddc14107ce5029154189c828dc",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Credential lifecycle candidate; target internal Auth only, no inherited mail/OTP."
+    },
+    {
+      "path": "src/app/api/auth/update-promoteur-password/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "c52cae44b621ff076f34c111464b8db70817a226",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Promoter-specific variant; no donor role transplant, revocation principle only."
+    },
+    {
+      "path": "src/app/api/auth/update-user-password/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "b50e5d09366c002f660744faccce38d1c04e1898",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "14–34,77–94",
+      "disposition": "email-confirmed prerequisite incompatible with internal Auth; revocation principle"
+    },
+    {
+      "path": "src/app/api/auth/username-availability/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "a07792f2d52515bd2173b9efcfbd7c9700c12b53",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Exact normalized identifier and enumeration/rate-limit controls candidate."
+    },
+    {
+      "path": "src/app/api/auth/username-recognition/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "a9a4afa80d4cc014563c49a01cae80e1bf845f8e",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Recognition pattern subject to anti-enumeration; no donor workspace data."
+    },
+    {
+      "path": "src/app/api/auth/verify-age/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "b5ada8b9fee844377267ddf2d91cfd2ff13b71e8",
+      "evidence": "evidence/naxa-donor-review-33e.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Age verification domain rule not copied into targets, except target-specific age requirement."
+    },
+    {
+      "path": "src/app/api/auth/welcome-email/route.ts",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "aa0414d4854b6c5a3f960fd8007c1e169f4dad2d",
+      "disposition": "Historical email/OTP auth variant incompatible with default internal Auth; no direct reuse; approved target email notification/Google OAuth separate.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/app/api/cron/notifications/push/route.ts",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "2df5b94855ec8a45239da4bd4da68300faf68af4",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "21–38,181–187",
+      "disposition": "payload redaction and finish outcome"
+    },
+    {
+      "path": "src/app/api/notifications/fcm/register/route.ts",
+      "group": "notifications_support",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "65105a88c446a7eea74210eaeab498602bf42da9",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "src/app/api/paiements/android-device/sms-consent/route.ts",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "a44afb0ca672b93a2e5c23622d126d2082c9458c",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "full",
+      "disposition": "session device token active membership"
+    },
+    {
+      "path": "src/app/api/paiements/android-notifications/route.ts",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "9a180354cd8bdff07b24ebcba74f367b44a6a509",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "full",
+      "disposition": "manual review, consent and digest"
+    },
+    {
+      "path": "src/app/api/paiements/android-sms/route.ts",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "44b49b608ee4736e99f28a76df5fc2cc2259dac4",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "27–108",
+      "disposition": "session consent scope and duplicate"
+    },
+    {
+      "path": "src/app/api/partenaire/paiements/notification-candidate/route.ts",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "4423d74bc7785df04821e3b70546c515e493e5a2",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "26–54,97–117",
+      "disposition": "device and pending membership; not confirmation"
+    },
+    {
+      "path": "src/app/api/promoteur/paiements/notification-candidate/route.ts",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "b556ec23bfc8e2c517a87ce3465c0132de5e764c",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "25–44,71–85",
+      "disposition": "active promoter, candidate only"
+    },
+    {
+      "path": "src/app/api/security/mediamtx/auth/route.ts",
+      "group": "identity_permissions",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "6704e38e9b602f81cd2529c5d09116ebca12785f",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "src/app/api/v1/auth/session/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "c1d00a1ae444ecf098bf2b7c7c9107c58b404af0",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "37–178",
+      "disposition": "no-store and denial paths"
+    },
+    {
+      "path": "src/app/auth/callback/route.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "a7ae6cb18023976c115dce997e2fb201ecf208ca",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "OAuth callback only for targets with approved Google auth, not general internal login."
+    },
+    {
+      "path": "src/app/notifications/page.tsx",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "312c23248555a934f742847ca353b3290da64ed3",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Web notification UX candidate, backend rights must be target-owned."
+    },
+    {
+      "path": "src/components/BoutonNotifications.tsx",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "6e369b5355993546e5ddfda3b8840f57b3097538",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Notification badge/read UI only; target design and canonical state."
+    },
+    {
+      "path": "src/components/BullesAuthentification.tsx",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "3e9ce98a8a9bd5c32d6e1f54a56f92abf92fdfa3",
+      "disposition": "NAXA-specific Auth UI/onboarding variant not selected; use target UI and approved internal Auth, session/permission and OAuth safety source reviewed separately; no legacy design or mandatory email/OTP imported.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/components/NotificationGlobale.tsx",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "4fbe6041defd2c14a393ebb14467555ad2954fbf",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Notification display candidate; no raw personal data in UI or push."
+    },
+    {
+      "path": "src/components/auth/AuthDraftContext.tsx",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "fc78f86a453afa583d1b66312b928d64bd3b25b5",
+      "disposition": "NAXA-specific Auth UI/onboarding variant not selected; use target UI and approved internal Auth, session/permission and OAuth safety source reviewed separately; no legacy design or mandatory email/OTP imported.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/components/auth/AuthShell.tsx",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_SCOPE",
+      "blob": "3a1e4d640df4449d18aca7eae4b5e56d360f831d",
+      "disposition": "NAXA-specific Auth UI/onboarding variant not selected; use target UI and approved internal Auth, session/permission and OAuth safety source reviewed separately; no legacy design or mandatory email/OTP imported.",
+      "coverage": "scope decision only; source not read in this pass"
+    },
+    {
+      "path": "src/lib/auth/finalized-profile.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "7b0939cc0895f53f10f31930396c1db64de1fa04",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "22–31",
+      "disposition": "pending signup and confirmed email not portable"
+    },
+    {
+      "path": "src/lib/auth/password-security-client.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "3ca0d6eb73956d0f2790e6e624d3f960f8e3e5c1",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Client check candidate; backend remains authoritative; external service not mandatory."
+    },
+    {
+      "path": "src/lib/auth/pwned-passwords.ts",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "2224c79727c77fd7b1eb084460d46c95021bb500",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "External password check is optional, no external call/secret required by BULK0."
+    },
+    {
+      "path": "src/lib/offline-db.ts",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "33e5c6038597bea38bd9cd6be408b359ab3bdb4b",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "8–34,100–127,361–417",
+      "disposition": "cache invalidation and terminal state; PIN policy not portable"
+    },
+    {
+      "path": "src/lib/promoteurPaymentSms.ts",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "ae01b896d276f905bbd68ee76eaa07702b82cdcd",
+      "verdict": "ADAPT",
+      "coverage": "selected"
+    },
+    {
+      "path": "src/lib/promoteurPaymentSmsAI.ts",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "eedfde5879f82d8a3a65aa462bb5f1017002ac7e",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "18–30,117–133",
+      "disposition": "raw reference validator, external AI fallback not authorized"
+    },
+    {
+      "path": "src/lib/supabase/bearer-auth.ts",
+      "group": "identity_permissions",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "46a37a0ff012461c0454f99d5adafd89d79bfaf6",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "src/lib/support/agent-auth.ts",
+      "group": "identity_permissions",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "06b34efe7029d1c67f56e7368bd562d6bc52c71a",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migration_006_auth_profile_age_gate.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "c656b3dd35f0b776b8ad205885e4714b43a04e54",
+      "evidence": "evidence/naxa-donor-review-33e.json",
+      "coverage": "targeted anchor review",
+      "disposition": "NAXA age gate not universal target eligibility; preserve explicit target rules only."
+    },
+    {
+      "path": "supabase/migration_020_authorisation_architecture_privileges.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "d3d8a465b96d1e7a6f706a7c95324c22dcf6a822",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "297–325,522–538",
+      "disposition": "scoped privilege engine, target role mapping"
+    },
+    {
+      "path": "supabase/migration_033_caisse_reactivation_authorization.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "1c7f8b74e90d8df1d046849e579c1b4ce6a0920c",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Cash register reactivation must be role/site scoped, no pharmacy-specific policy reuse."
+    },
+    {
+      "path": "supabase/migration_034_promoteur_caisses_authorization.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "e0b1028d065d6014a6ad39b473f7dfad74285b12",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Network register permission candidate, target role/site mapping."
+    },
+    {
+      "path": "supabase/migration_056_offline_idempotence.sql",
+      "group": "offline_stock",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "6c5c545be0f8711e0257ff52dc248e2694132de8",
+      "verdict": "HISTORICAL_NOT_DIRECT_REUSE",
+      "coverage": "historical_static"
+    },
+    {
+      "path": "supabase/migration_075_messagerie_notifications_preferences.sql",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "f0c9021cc24f2c0602943097b21247cf53d73067",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "26,81–86,159–161",
+      "disposition": "message writes via RPC"
+    },
+    {
+      "path": "supabase/migration_077_oauth_google_onboarding.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "54b1b020f991ad3a3513bc73c8377113fe3ae6bd",
+      "evidence": "evidence/naxa-donor-review-33e.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Google onboarding candidate for GRILLAD/other explicitly authorized target only; no email gate on internal Auth."
+    },
+    {
+      "path": "supabase/migration_078_oauth_profile_legacy_completion.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "5c8ff3bcd635d2f4b0ca9b770470aa9be52e8291",
+      "evidence": "evidence/naxa-donor-review-33e.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Legacy OAuth completion historical; no default role or profile mapping copied."
+    },
+    {
+      "path": "supabase/migration_082_offline_foundation_draft.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "4f1f8f219b221d830a9a44986f6a8452d630da9f",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Draft superseded by current offline sequence and guards; no direct copy."
+    },
+    {
+      "path": "supabase/migration_087_pending_signup_session_flag_authoritative.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "c7eae63536afd4ae1655204b8494e8314f74f28f",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "4–27",
+      "disposition": "pending flag, session count ACL"
+    },
+    {
+      "path": "supabase/migration_114_home_service_notifications.sql",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "d7406bfc0a5dd050d1e400566b19324b3e82d41b",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Service notification pattern only, not home/health service model."
+    },
+    {
+      "path": "supabase/migration_115_mark_user_notification_read.sql",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "6bc619c1de264c8187748a64b1cbbf6d82b847e1",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "4–35",
+      "disposition": "authenticated mark-read"
+    },
+    {
+      "path": "supabase/migration_117_home_service_offer_notifications.sql",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "c026eda086bd3b3e7c5804398939e2e1ede07c1e",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Offer notification pattern only, no donor service workflow."
+    },
+    {
+      "path": "supabase/migration_186_offline_operation_server_owned.sql",
+      "group": "offline_stock",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "7303676db5b36fe97581d3336bffea38e487bd15",
+      "verdict": "ADAPT",
+      "coverage": "historical_static"
+    },
+    {
+      "path": "supabase/migration_188_stock_manager_reservation_notification.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "ee4483693c0242ede4f84b60c60702d59de79fc0",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Reservation notification pattern, not pharmacy workflow."
+    },
+    {
+      "path": "supabase/migration_20261029_notification_email_outbox_delivery.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "2888732d7f21fe7457b794a63c40423d52b26774",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "19–44,136–138",
+      "disposition": "unique notification/channel, private claim/finish"
+    },
+    {
+      "path": "supabase/migration_209_reservation_expiry_stock_restore.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "0e5e430cd2998e65667bfbefc8fb4c9fbf607139",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "3–34",
+      "disposition": "skip locked expiry, server only"
+    },
+    {
+      "path": "supabase/migration_220_offline_device_sync_contract.sql",
+      "group": "offline_stock",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "5cb5b5ed531349e7b72c737f16aeeb302f4e9d6b",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migration_231_assignment_offline_stock_sync.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "e81d0cf4e76df7276dd508f78e6d5715c4ff47ab",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "5–33,93–105",
+      "disposition": "older scope and revision, superseded"
+    },
+    {
+      "path": "supabase/migration_268_offline_stock_lww_chronology.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "6e84962dd0ebbaee8b29b35425f125872f3c2194",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "7–144",
+      "disposition": "migration prerequisites and sequence uniqueness"
+    },
+    {
+      "path": "supabase/migration_269_offline_lww_server_tie_priority.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "1a02ca6b49a0e5cc280747750349cd0e3c96e2e9",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "4–142",
+      "disposition": "device lock sequence terminal replay; superseded guard"
+    },
+    {
+      "path": "supabase/migration_270_offline_stock_lww_role_guard.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "7557dbecf1bb7dbc2dedc4ca3686d1e527535007",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "4–146,222–223",
+      "disposition": "service-only and restrictive scope later superseded"
+    },
+    {
+      "path": "supabase/migration_271_offline_stock_privilege_guard.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "a3df57680ccb872ff36b9b84f28e3c22a0783110",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "4–38,200–247,323–324",
+      "disposition": "privilege and delegated scope"
+    },
+    {
+      "path": "supabase/migration_272_offline_device_permission_snapshot.sql",
+      "group": "offline_stock",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "c75eea0ab754e013a354623da0e871e7dd311b06",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migration_274_offline_stock_view_and_edit_guard.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "4d8596460573b3f10f1660dd71e550bcd8e7a74d",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "4–30,308–332",
+      "disposition": "view plus edit guard and conflict"
+    },
+    {
+      "path": "supabase/migration_276_restore_first_lot_guard_trigger.sql",
+      "group": "documentation_or_other",
+      "status": "REVIEW_RECORDED",
+      "blob": "24cb30dd99db073b3736a0cd8d286bff14aa20a8",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "4–36",
+      "disposition": "no first lot before old reservation regularized"
+    },
+    {
+      "path": "supabase/migration_277_offline_cashier_scope.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "95127b8951d167b47003a47aae1091b078c05ad1",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "4–31,370–389",
+      "disposition": "cashier scope, inactive device no view/edit"
+    },
+    {
+      "path": "supabase/migration_280_lots_manager_authorization.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "717bc0bde72bc20331ab20c6ac6a86b87a26c760",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "4–20,119–132",
+      "disposition": "cashier denied lot management"
+    },
+    {
+      "path": "supabase/migration_281_offline_pos_sales.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "e79f5875fda7fea9b061d327942dd659c982180c",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "31–109,252–298",
+      "disposition": "server ledger, immutable payload and finalization"
+    },
+    {
+      "path": "supabase/migration_282_offline_pos_sales_conflict.sql",
+      "group": "offline_stock",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "c9530adf3bc2b87a6344cacea27050c0fbc1be9e",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migration_283_offline_sequence_shared_with_pos.sql",
+      "group": "offline_stock",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "31e481c9b47f802816782327bd0587e58327aa55",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migration_285_offline_pos_sales_user_index.sql",
+      "group": "offline_stock",
+      "status": "NOT_SELECTED_LEXICAL_ONLY",
+      "blob": "886cfdcac485989d631338446cef5deb5b75e5ec",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "lexical scan only",
+      "disposition": "no matched anchors, index not portable"
+    },
+    {
+      "path": "supabase/migrations/20261026194000_bebe_maman_catalogue_auth_search_path_fix.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "34fd7afd4001d0200d28722eb1ddac4d9f2239f0",
+      "evidence": "evidence/naxa-donor-review-33e.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Domain-specific catalog correction; search_path invariant captured in generic permission audit."
+    },
+    {
+      "path": "supabase/migrations/20261026230000_fix_promoteur_reglement_notifications.sql",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "28859a300c2d265232ea5ac8639d004d6f06932b",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Payment notification recipient correction, no copied pharmacy role."
+    },
+    {
+      "path": "supabase/migrations/20261027012000_include_promoter_in_payment_notifications.sql",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "8071409b3a4033c92c5e6fb5a89fbd10a124946d",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Recipient routing only after verified business event."
+    },
+    {
+      "path": "supabase/migrations/20261029120000_promoteur_notifications_include_pharmacies.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "1a7e9a69200ef660cbf123f2883119decac659ca",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Legacy network recipients; target permission resolver required."
+    },
+    {
+      "path": "supabase/migrations/20261102105229_notification_email_outbox_delivery.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "b9124bd8cd27a2bc280c8589c77ef9c6ad224af7",
+      "verdict": "ADAPT",
+      "coverage": "targeted"
+    },
+    {
+      "path": "supabase/migrations/20261105140000_restore_required_storage_buckets_and_policies.sql",
+      "group": "backup_storage",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "60358a2ee4bd389041f0423517979714021ba43c",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261106160000_livreur_invite_acceptance_and_notifications.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "4aea812d541c4898b39f47549d259cbf742c328c",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Invited courier scope and acceptance, ZIPPLE Restaurant only."
+    },
+    {
+      "path": "supabase/migrations/20261106172000_livreur_client_notification_recipient.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "9ee99bb95a3d82efd3a8b7c7b011249764955cfb",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Client recipient routing only, no pharmacy mapping."
+    },
+    {
+      "path": "supabase/migrations/20261106172100_livreur_dispatch_notification_recipient.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "594214d5f68d2541d2f0eba8db3149dea3c5606a",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Dispatch routing pattern only; ZIPPLE Restaurant candidate."
+    },
+    {
+      "path": "supabase/migrations/20261106172200_livreur_reoffer_notification_recipient.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "47dce8321ac910a75471fc611abcae1384cb6a29",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Reoffer routing pattern only; check target authorization and order state."
+    },
+    {
+      "path": "supabase/migrations/20261106172300_livreur_invite_notification_recipient.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "82a0a8339d3d4ffc1d1608cff922adcc4777709c",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Invitation recipient pattern, no donor scope."
+    },
+    {
+      "path": "supabase/migrations/20261109115431_rls_auth_initplan_policy_optimization.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "787adebbbc2099163c22899e49d620c26d80e03f",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Earlier policy optimization; use final v2 and 316 assertions, never apply donor policy list."
+    },
+    {
+      "path": "supabase/migrations/20261109115710_rls_auth_initplan_policy_optimization_v2.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "9fb5d5aea7d9de2a6d57f0b4f44042d0671f29ae",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "1–92",
+      "disposition": "31 policy migration exact baseline"
+    },
+    {
+      "path": "supabase/migrations/20261109212710_pharmacies_admin_dml_authenticated_only_20261109.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "62eb63edb6779738844f2498094fe33bf5123a95",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "RLS privilege distinction only; no pharmacy data or roles."
+    },
+    {
+      "path": "supabase/migrations/20261109212829_pharmacies_public_authenticated_read_split_20261109.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "136f57e3bffcc51224e7c029502c587ecf6cd81d",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Public/authenticated read split, map to target public surfaces only."
+    },
+    {
+      "path": "supabase/migrations/20261111022000_promoteur_payment_admin_sms_auto_confirm.sql",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "24faf49bd81d2867deb15d3f0e27d9e08addcf25",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "3–77",
+      "disposition": "server-only evidence and unique reference"
+    },
+    {
+      "path": "supabase/migrations/20261111022500_promoteur_payment_admin_sms_auto_confirm_rpc.sql",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "dda221f6a5f45b9930e47c5e049949845720dcfe",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "1–30,97–137",
+      "disposition": "lock, matched capture, replay"
+    },
+    {
+      "path": "supabase/migrations/20261111023000_promoteur_payment_declaration_sms_received_at_fix.sql",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "f6bfaa4d4ee86db75ee2174a4045268d398351a2",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "1–42,115–129",
+      "disposition": "declared payer reference and manual review"
+    },
+    {
+      "path": "supabase/migrations/20261111024000_promoteur_payment_admin_sms_time_guard.sql",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "dda221f6a5f45b9930e47c5e049949845720dcfe",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "same blob as 022500",
+      "disposition": "identical content, dedup review"
+    },
+    {
+      "path": "supabase/migrations/20261112173000_home_service_reminder_notification_cleanup.sql",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "52cd0ab040678cf75449ab75aca994001537c51f",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Cancellation/reminder cleanup pattern only; manual/no automation when target requires."
+    },
+    {
+      "path": "supabase/migrations/20261112233000_naxa_notification_phone_push.sql",
+      "group": "notifications_support",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "c08f89de50e0abf0e06142d8e8ca22b5a67a062d",
+      "verdict": "ADAPT",
+      "coverage": "targeted"
+    },
+    {
+      "path": "supabase/migrations/20261113090000_naxa_delivery_team_phone_notifications.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "a2459596d26b17bea1c95623fcb952155bad5967",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Team phone notifications only where target supports delivery and user consent."
+    },
+    {
+      "path": "supabase/migrations/20261113152922_payment_sms_declarations_and_dual_proof_guard.sql",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "a874a146e2ebfb4ebafb7380d63a047a294b457b",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "29–66,133–171",
+      "disposition": "manual entry or shared SMS and scoped list"
+    },
+    {
+      "path": "supabase/migrations/20261113152925_promoteur_payment_require_dual_sms_proofs.sql",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "393533fe89897010291b6b893f38b81d0b5a88a9",
+      "verdict": "HISTORICAL_SUPERSEDED_IN_PART",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261113170158_partner_payment_notification_capture.sql",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "07ee2612f36258e6a36f6dce836dcb362ffcad12",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "9–50",
+      "disposition": "token digest and unique scoped payload"
+    },
+    {
+      "path": "supabase/migrations/20261113170204_promoteur_payment_notification_candidates.sql",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "ec551e35eea193fe4027d19a7f0875e9cb9d902b",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "20–30",
+      "disposition": "candidate dedup and ACL"
+    },
+    {
+      "path": "supabase/migrations/20261113172126_naxa_payment_notification_evidence.sql",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "4a95d8ac3446575d1a28cb5a206ebfab2d6ca729",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261113180351_professional_sms_receiver_capture.sql",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "3bc037f82f09367e42c709540dbc8ecc4782848e",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261113181944_promoteur_dual_sms_same_transaction_id.sql",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "042392b90e385701ba67b2a0b866bf69d5a59cde",
+      "verdict": "ADAPT",
+      "coverage": "selected"
+    },
+    {
+      "path": "supabase/migrations/20261113183255_delivery_dual_sms_matcher.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "fe0457391ea96ec59a68ee7f693ddba20fefad7f",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Earlier matcher version; later 185938/191614/192546 take precedence."
+    },
+    {
+      "path": "supabase/migrations/20261113183419_delivery_dual_sms_matcher.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "fce4cb353358699f47083201c365567cf3618e66",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Earlier matcher version; later corrections take precedence."
+    },
+    {
+      "path": "supabase/migrations/20261113185202_delivery_sms_pair_arrival_triggers.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "02a5684268635978a8a921c897cad85cae9a437a",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "3–41",
+      "disposition": "arrival trigger; later revised"
+    },
+    {
+      "path": "supabase/migrations/20261113185938_delivery_sms_optional_payer_identity.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "524afdd3c85665526ab15d1038984174880bea2b",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "3–47,213–230",
+      "disposition": "waiting/ambiguous; later revised"
+    },
+    {
+      "path": "supabase/migrations/20261113190601_delivery_sms_trigger_submits_intent_before_match.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "5522af672a3b6c582241a20ad66e8ca8d55f1a16",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "3–48",
+      "disposition": "revised trigger"
+    },
+    {
+      "path": "supabase/migrations/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "1475bdaa79de88ae3946230368d0b0763d053e75",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "49–120,185,267–268",
+      "disposition": "lock and expected amount, server ACL"
+    },
+    {
+      "path": "supabase/migrations/20261113192546_delivery_reject_reused_confirmed_sms.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "448e1eaacd5333aa9e7357572184be0f36348379",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "12",
+      "disposition": "text patch anti-reuse; no direct copy"
+    },
+    {
+      "path": "supabase/migrations/20261113193150_delivery_confirmation_notifications.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "984e5d8fa0b140e051ca530031d30ea93dfe069b",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Delivery confirmation notification pattern only, after proof."
+    },
+    {
+      "path": "supabase/migrations/20261113193801_partner_universe_reservation_dual_sms_payment.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "ed996461bd156c44434c1906d37d319888dc7de6",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "58–118,544–553",
+      "disposition": "private intent and receipt lifecycle"
+    },
+    {
+      "path": "supabase/migrations/20261113193819_partner_universe_reject_reused_sms.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "64c789afcf8db66480c4c0ddfeec3492149d452a",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "16–27",
+      "disposition": "anti-reuse text patch not direct copy"
+    },
+    {
+      "path": "supabase/migrations/20261114094919_security_invoker_guarded_authenticated_wrappers.sql",
+      "group": "identity_permissions",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "1769fdcda6ee9b8bd5db3d8ed4d0b0d306919ac0",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261115141000_expiry_dispatcher_auth_role_guard.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "bb3eb5bc9f27534552f3376d0eca8b16c6897870",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "6–28",
+      "disposition": "server expiry dispatcher scope"
+    },
+    {
+      "path": "supabase/migrations/20261116191809_naxa_cumulative_notification_recipient_fix.sql",
+      "group": "notifications_support",
+      "status": "NOT_SELECTED_LEXICAL_ONLY",
+      "blob": "eb54d08d934c3f22e5f5e0d4a8a2d3c106d0b5ab",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "lexical scan only",
+      "disposition": "no matched anchors; not selected without semantic review"
+    },
+    {
+      "path": "supabase/migrations/20261116192448_naxa_cumulative_request_authority_guard.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "d5125457f01f381207cdfa5a6eec7442caf3abef",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "9–61",
+      "disposition": "network/active destination and privilege"
+    },
+    {
+      "path": "supabase/migrations/20261116195628_naxa_list_authorized_spd_workspaces.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "6b4c4aceedeefbcd5cbe82499c695dff056d4489",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "2–27",
+      "disposition": "membership bound auth.uid and ACL"
+    },
+    {
+      "path": "supabase/migrations/20261117061242_partner_subscription_paired_sms_verification.sql",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "7bfecaff12cc681156c6e38b8a64915af5349a5e",
+      "verdict": "ADAPT",
+      "coverage": "targeted"
+    },
+    {
+      "path": "supabase/migrations/20261117061423_partner_subscription_sms_distinct_actor_guard.sql",
+      "group": "payment",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "3d756922a4f358a4330bfb648cb33715a8c10693",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261118193000_naxa_professional_support_notifications.sql",
+      "group": "notifications_support",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "fcc2787d26f469f14e3648bdc19349055bc5ea98",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261118211804_naxa_support_agent_message_author_and_reply_flow.sql",
+      "group": "identity_permissions",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "3bebeefd50038b2dd3852d2c47fd99855e708cda",
+      "verdict": "ADAPT",
+      "coverage": "targeted"
+    },
+    {
+      "path": "supabase/migrations/20261120110000_guard_suspended_profiles_in_authorization_helpers.sql",
+      "group": "identity_permissions",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "2adee0dd10309da3254a6ab0969c824e077e4153",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/tests/020_architecture_authorization_dependencies.sql",
+      "group": "identity_permissions",
+      "status": "NOT_SELECTED_LEXICAL_ONLY",
+      "blob": "dad205f68828ee1f7b1f02526022075a1c21dc13",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "lexical scan only",
+      "disposition": "no anchors, not selected without review"
+    },
+    {
+      "path": "supabase/tests/020_authorisation_architecture_privileges.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "2023f6f45c04af40a21a45b13470d56a7fcd063f",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "24–60,103–109",
+      "disposition": "responsible scope and denial"
+    },
+    {
+      "path": "supabase/tests/053_offline_idempotence.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "c3ec77fda70d8178069750908be529105af361d8",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "7–66",
+      "disposition": "operation PK, no direct writes"
+    },
+    {
+      "path": "supabase/tests/075_messagerie_notifications_preferences.sql",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "2d8bff7f9b2602169dc4922077bcd85eb7174f63",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "10–27",
+      "disposition": "RLS/search_path and no direct writes"
+    },
+    {
+      "path": "supabase/tests/077_oauth_google_onboarding.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "d3429c8681512d2a782c62599983f36a8e109ba7",
+      "evidence": "evidence/naxa-donor-review-33e.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Google onboarding test design, not executed, target-only auth contracts."
+    },
+    {
+      "path": "supabase/tests/078_oauth_profile_legacy_completion.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "114b88f42752e505d915ca58723af41899f9bc2f",
+      "evidence": "evidence/naxa-donor-review-33e.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Legacy OAuth profile test design; no target qualification."
+    },
+    {
+      "path": "supabase/tests/113_117_home_services_security_notifications.sql",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "51e0879e6da9832a6cf8a09b3290626fc74450ff",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Service notification/security test candidate, no imported health data."
+    },
+    {
+      "path": "supabase/tests/188_stock_manager_reservation_notification.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "a8bc070c4183c10851f28eb09ee66a53407c089e",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Test source for scoped notifications, not execution."
+    },
+    {
+      "path": "supabase/tests/20261029120000_promoteur_notifications_include_pharmacies.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "364f1b3c10a64b71054869a997ee0869e5e57f0f",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Source assertion for routing only; no target result."
+    },
+    {
+      "path": "supabase/tests/20261102105229_notification_email_outbox_lifecycle.sql",
+      "group": "notifications_support",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "614b7553ee2f4c7dc329db31bc25de128d801976",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/tests/20261109212829_pharmacies_public_authenticated_read_split.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "79fd7986d9a3ef710dd90ce8bd68237741200201",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Negative access test candidate, not proof of target RLS."
+    },
+    {
+      "path": "supabase/tests/20261112234500_notification_phone_push_and_availability.sql",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "3f054511a03df77448b14a82349f79679ee0ddf4",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "7–41",
+      "disposition": "outbox and trigger structure"
+    },
+    {
+      "path": "supabase/tests/20261113090000_naxa_delivery_team_phone_notifications.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "971160502a45a5798cd1cd96aff97450bb00df1d",
+      "evidence": "evidence/naxa-donor-review-33c.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Recipient tests candidate, not executed."
+    },
+    {
+      "path": "supabase/tests/20261113185938_delivery_sms_optional_payer_identity.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "84d5edf8c56abcffef3b6fcb068aaf10fa54e2fa",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "9–28",
+      "disposition": "optional phone and amount consistency"
+    },
+    {
+      "path": "supabase/tests/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "f1557fc1b4176007bd9de283cc9a724ecbabcedf",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "8–53",
+      "disposition": "double receipt guard, no premature POS"
+    },
+    {
+      "path": "supabase/tests/20261113193150_delivery_confirmation_notifications.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "65736770ea9113d67704e10675fcc04508447f90",
+      "evidence": "evidence/naxa-donor-review-33b.json",
+      "coverage": "targeted lexical anchor review, not full semantic reading",
+      "disposition": "Candidate notification assertion after confirmation; not executed."
+    },
+    {
+      "path": "supabase/tests/20261113193801_partner_universe_reservation_dual_sms_payment.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "REVIEW_RECORDED",
+      "blob": "19a119375f7c752551a533d69d3a43956e74f2ae",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "15–75",
+      "disposition": "scope, frozen beneficiary, reuse, cancellation"
+    },
+    {
+      "path": "supabase/tests/20261118_naxa_support_agent_message_author_and_reply_flow.sql",
+      "group": "identity_permissions",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "6b7b36b6de560a6613bf5cbd3a0529593fd5514e",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/tests/209_reservation_expiry_stock_restore.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "889c174b15581bda6b9342b6ea11afc2003bd6f6",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "4–7",
+      "disposition": "structural expiry ACL"
+    },
+    {
+      "path": "supabase/tests/220_offline_device_sync_contract.sql",
+      "group": "offline_stock",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "0acf0cd2b867ae760d825b85d3158de06ded2a22",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/tests/221_offline_device_sync_mutations.sql",
+      "group": "offline_stock",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "793d684d81d8a7235d71b7ab04b988ae762d1020",
+      "verdict": "ADAPT_TEST",
+      "coverage": "targeted"
+    },
+    {
+      "path": "supabase/tests/260_promoteur_j5_notification_runtime.sql",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "19aaff8e45b4eaabb413f887e8cedb4eb14924c9",
+      "evidence": "evidence/naxa-donor-review-33d.json",
+      "coverage": "targeted anchor review",
+      "disposition": "Runtime fixture example for deadline notifications, not executed."
+    },
+    {
+      "path": "supabase/tests/261_promoteur_payment_submission_notification_runtime.sql",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "e329d2ad0a6d10df158fcda3b1e5880f0897c036",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "2,15,30–32",
+      "disposition": "runtime fixture source, not executed"
+    },
+    {
+      "path": "supabase/tests/262_notification_email_outbox_contract.sql",
+      "group": "notifications_support",
+      "status": "REVIEW_RECORDED",
+      "blob": "dbfac58ccb62a2156827e9c1a5ef9630620003ba",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "7–44",
+      "disposition": "private queue dedup and ACL"
+    },
+    {
+      "path": "supabase/tests/268_offline_stock_lww_chronology.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "2bb93f9b9c6805304fb2a600943c94f067a7570f",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "5–59",
+      "disposition": "sequence, journal, RLS structural"
+    },
+    {
+      "path": "supabase/tests/269_offline_lww_server_tie_priority.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "2ba7de85b79734651d16f6a455beec9a6ee8d259",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "8–17",
+      "disposition": "server tie and no UUID tie"
+    },
+    {
+      "path": "supabase/tests/270_offline_lww_role_guard.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "3242e71d1e26c440eb6203f71223d765b72ea6e3",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "10–19",
+      "disposition": "structural guards"
+    },
+    {
+      "path": "supabase/tests/271_offline_stock_privilege_guard.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "9a443f4f67499ce12d35b41f16bf5957468e6c3e",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "9–25",
+      "disposition": "explicit terminal denial and ACL"
+    },
+    {
+      "path": "supabase/tests/272_offline_device_permission_snapshot.sql",
+      "group": "offline_stock",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "0b7883efbc46b41c171851dd9007b1882a4a2f5c",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/tests/274_offline_stock_view_and_edit_guard.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "ddb90f13074d3cd5abb3ff048082664f007219f0",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "11–24",
+      "disposition": "view/edit and ACL assertions"
+    },
+    {
+      "path": "supabase/tests/276_restore_first_lot_guard_trigger.sql",
+      "group": "documentation_or_other",
+      "status": "REVIEW_RECORDED",
+      "blob": "d53e9466fb894bcc9bde921b444a5737c2769a28",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "12–19",
+      "disposition": "before insert and limited guard"
+    },
+    {
+      "path": "supabase/tests/277_offline_cashier_scope.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "776cd5c5b99439db8818ffb8225915ddb74d9b25",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "11–16",
+      "disposition": "canonical privilege in three paths"
+    },
+    {
+      "path": "supabase/tests/280_lots_manager_authorization.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "35ca1a19125e9ef31ce8cf09412a890cf4a89be1",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "13–38",
+      "disposition": "canonical helper/RLS/ACL"
+    },
+    {
+      "path": "supabase/tests/281_offline_pos_sales_contract.sql",
+      "group": "offline_stock",
+      "status": "REVIEW_RECORDED",
+      "blob": "c14d1b466cb32125607d64e87fd2e8ef1aa135a5",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "12–47",
+      "disposition": "structural ACL and canonical POS"
+    },
+    {
+      "path": "supabase/tests/283_offline_shared_device_sequence.sql",
+      "group": "offline_stock",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "2e03293c8e04a8b50230aec32d6869f4cbff27ed",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+      "group": "offline_stock",
+      "status": "PRIOR_REVIEW_RECORDED",
+      "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b",
+      "verdict": "ADAPT_TEST",
+      "coverage": "targeted"
+    },
+    {
+      "path": "supabase/tests/316_rls_auth_initplan_policy_optimization.sql",
+      "group": "identity_permissions",
+      "status": "REVIEW_RECORDED",
+      "blob": "43617c6f8152f8afa09b78aa6ae87255d3374e7b",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "1–112",
+      "disposition": "31 policies metadata and 24 RLS tables"
+    },
+    {
+      "path": "supabase/tests/promoteur_payment_admin_sms_auto_confirm.sql",
+      "group": "payment",
+      "status": "REVIEW_RECORDED",
+      "blob": "fede9fee0bc51481ddf17304bf0e465d8c43779a",
+      "evidence": "evidence/naxa-donor-review-33a.json",
+      "coverage": "17–49,113–117",
+      "disposition": "RLS and reference index assertions"
+    }
+  ],
+  "consumer_routing": [
+    {
+      "target": "NAXA SERVICES",
+      "requirements": "S1–S11, architectures A/B/C, solo restrictions and support",
+      "donor": [
+        {
+          "path": "src/lib/supabase/bearer-auth.ts",
+          "blob": "46a37a0ff012461c0454f99d5adafd89d79bfaf6"
+        },
+        {
+          "path": "supabase/migrations/20261120110000_guard_suspended_profiles_in_authorization_helpers.sql",
+          "blob": "2adee0dd10309da3254a6ab0969c824e077e4153"
+        },
+        {
+          "path": "src/lib/support/agent-auth.ts",
+          "blob": "06b34efe7029d1c67f56e7368bd562d6bc52c71a"
+        },
+        {
+          "path": "supabase/migrations/20261118211804_naxa_support_agent_message_author_and_reply_flow.sql",
+          "blob": "3bebeefd50038b2dd3852d2c47fd99855e708cda"
+        },
+        {
+          "path": "supabase/migrations/20261112233000_naxa_notification_phone_push.sql",
+          "blob": "c08f89de50e0abf0e06142d8e8ca22b5a67a062d"
+        }
+      ],
+      "tests": [
+        {
+          "path": "scripts/test-auth-session-lifecycle.cjs",
+          "blob": "634c23dc5d0cdd2de23cc25d49f3987d5cac918f"
+        },
+        {
+          "path": "supabase/tests/20261118_naxa_support_agent_message_author_and_reply_flow.sql",
+          "blob": "6b7b36b6de560a6613bf5cbd3a0529593fd5514e"
+        },
+        {
+          "path": "supabase/tests/20261112234500_notification_phone_push_and_availability.sql",
+          "blob": "3f054511a03df77448b14a82349f79679ee0ddf4"
+        }
+      ],
+      "adapt": "Scope app/org/site/post and A/B/C; deny solo hierarchy, cross-tenant support, suspended actor, stale device and unintended notification.",
+      "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+      "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+    },
+    {
+      "target": "ZIPPLE",
+      "requirements": "Stock, caisse, livraison Restaurant, commandes et abonnements",
+      "donor": [
+        {
+          "path": "supabase/migration_277_offline_cashier_scope.sql",
+          "blob": "95127b8951d167b47003a47aae1091b078c05ad1"
+        },
+        {
+          "path": "supabase/migration_281_offline_pos_sales.sql",
+          "blob": "e79f5875fda7fea9b061d327942dd659c982180c"
+        },
+        {
+          "path": "supabase/migration_283_offline_sequence_shared_with_pos.sql",
+          "blob": "31e481c9b47f802816782327bd0587e58327aa55"
+        },
+        {
+          "path": "supabase/migration_209_reservation_expiry_stock_restore.sql",
+          "blob": "0e5e430cd2998e65667bfbefc8fb4c9fbf607139"
+        },
+        {
+          "path": "supabase/migrations/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+          "blob": "1475bdaa79de88ae3946230368d0b0763d053e75"
+        },
+        {
+          "path": "supabase/migrations/20261113192546_delivery_reject_reused_confirmed_sms.sql",
+          "blob": "448e1eaacd5333aa9e7357572184be0f36348379"
+        }
+      ],
+      "tests": [
+        {
+          "path": "supabase/tests/277_offline_cashier_scope.sql",
+          "blob": "776cd5c5b99439db8818ffb8225915ddb74d9b25"
+        },
+        {
+          "path": "supabase/tests/283_offline_shared_device_sequence.sql",
+          "blob": "2e03293c8e04a8b50230aec32d6869f4cbff27ed"
+        },
+        {
+          "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+          "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b"
+        },
+        {
+          "path": "supabase/tests/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+          "blob": "f1557fc1b4176007bd9de283cc9a724ecbabcedf"
+        }
+      ],
+      "adapt": "Separate restaurant/snack/bar option, authorized delivery only Restaurant, no copied pharmacy schemas; payment and POS closure distinct; no duplicate replay/receipt.",
+      "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+      "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+    },
+    {
+      "target": "LOYABLE",
+      "requirements": "CAP-35/36, subscription, support, QR, roles and private docs",
+      "donor": [
+        {
+          "path": "supabase/migrations/20261117061242_partner_subscription_paired_sms_verification.sql",
+          "blob": "7bfecaff12cc681156c6e38b8a64915af5349a5e"
+        },
+        {
+          "path": "supabase/migrations/20261117061423_partner_subscription_sms_distinct_actor_guard.sql",
+          "blob": "3d756922a4f358a4330bfb648cb33715a8c10693"
+        },
+        {
+          "path": "scripts/backup-storage.cjs",
+          "blob": "6be400b9fe3b585f2829148b394a802406f4f33d"
+        },
+        {
+          "path": "supabase/migrations/20261105140000_restore_required_storage_buckets_and_policies.sql",
+          "blob": "60358a2ee4bd389041f0423517979714021ba43c"
+        },
+        {
+          "path": "supabase/migrations/20261102105229_notification_email_outbox_delivery.sql",
+          "blob": "b9124bd8cd27a2bc280c8589c77ef9c6ad224af7"
+        }
+      ],
+      "tests": [
+        {
+          "path": "scripts/test-payment-sms-proof-gating.cjs",
+          "blob": "21ca379e7457c7ab0df0917b3baabf06507ea197"
+        },
+        {
+          "path": "supabase/tests/20261102105229_notification_email_outbox_lifecycle.sql",
+          "blob": "614b7553ee2f4c7dc329db31bc25de128d801976"
+        },
+        {
+          "path": "supabase/tests/262_notification_email_outbox_contract.sql",
+          "blob": "dbfac58ccb62a2156827e9c1a5ef9630620003ba"
+        }
+      ],
+      "adapt": "Subscription SMS only where approved; rent manual, owner expiry preserves tenant access, associates read-only, WhatsApp manual, private backup and user-owned Drive distinct, no new AI provider.",
+      "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+      "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+    },
+    {
+      "target": "GRILLAD",
+      "requirements": "Three Auth paths, direct sales, stock simple, Connect only approved bridge",
+      "donor": [
+        {
+          "path": "src/app/api/auth/google/route.ts",
+          "blob": "21567ec5f3f7dcdb2a8c6f3c3af840129389e7d3"
+        },
+        {
+          "path": "src/app/auth/callback/route.ts",
+          "blob": "a7ae6cb18023976c115dce997e2fb201ecf208ca"
+        },
+        {
+          "path": "supabase/migration_077_oauth_google_onboarding.sql",
+          "blob": "54b1b020f991ad3a3513bc73c8377113fe3ae6bd"
+        },
+        {
+          "path": "supabase/migration_281_offline_pos_sales.sql",
+          "blob": "e79f5875fda7fea9b061d327942dd659c982180c"
+        },
+        {
+          "path": "supabase/migrations/20261118193000_naxa_professional_support_notifications.sql",
+          "blob": "fcc2787d26f469f14e3648bdc19349055bc5ea98"
+        }
+      ],
+      "tests": [
+        {
+          "path": "supabase/tests/077_oauth_google_onboarding.sql",
+          "blob": "d3429c8681512d2a782c62599983f36a8e109ba7"
+        },
+        {
+          "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+          "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b"
+        },
+        {
+          "path": "scripts/test-auth-path-contract.cjs",
+          "blob": "2cf5bb0688c4a72f0aa61923f3523394037567f6"
+        }
+      ],
+      "adapt": "Google only approved path, no generic email/OTP; maintain 72h and own billing, direct sale, no restaurant delivery/ERP, no unauthorized integration.",
+      "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+      "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+    },
+    {
+      "target": "WIDEMEET",
+      "requirements": "Session, enterprise scope, media, consent, chat/notification",
+      "donor": [
+        {
+          "path": "android/app/src/main/java/cm/naxa/app/AuthRepository.kt",
+          "blob": "7520a816bdbab58f06f819697daa50cd54c0edec"
+        },
+        {
+          "path": "src/app/api/v1/auth/session/route.ts",
+          "blob": "c1d00a1ae444ecf098bf2b7c7c9107c58b404af0"
+        },
+        {
+          "path": "src/app/api/security/mediamtx/auth/route.ts",
+          "blob": "6704e38e9b602f81cd2529c5d09116ebca12785f"
+        },
+        {
+          "path": "supabase/migration_075_messagerie_notifications_preferences.sql",
+          "blob": "f0c9021cc24f2c0602943097b21247cf53d73067"
+        },
+        {
+          "path": "src/app/api/notifications/fcm/register/route.ts",
+          "blob": "65105a88c446a7eea74210eaeab498602bf42da9"
+        }
+      ],
+      "tests": [
+        {
+          "path": "scripts/e2e/verify-auth-session-lifecycle.cjs",
+          "blob": "21d3039b8a6ea2281c67138b01a55ad63715b3b9"
+        },
+        {
+          "path": "scripts/test-security-live-stream-auth.cjs",
+          "blob": "67e91b29d8dcabc792be8f6fff186f50ce2cdd1b"
+        },
+        {
+          "path": "supabase/tests/075_messagerie_notifications_preferences.sql",
+          "blob": "2d8bff7f9b2602169dc4922077bcd85eb7174f63"
+        }
+      ],
+      "adapt": "Media authorization concept only; no camera surveillance rights, no fake audio/transcription; session expiry and membership revalidated, consent separate.",
+      "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+      "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+    },
+    {
+      "target": "BOOTIK",
+      "requirements": "BK-PAY-20261201; 14 retail profiles, 8 distributor sectors, stock/caisse",
+      "donor": [
+        {
+          "path": "src/app/api/paiements/android-device/sms-consent/route.ts",
+          "blob": "a44afb0ca672b93a2e5c23622d126d2082c9458c"
+        },
+        {
+          "path": "src/app/api/paiements/android-sms/route.ts",
+          "blob": "44b49b608ee4736e99f28a76df5fc2cc2259dac4"
+        },
+        {
+          "path": "supabase/migrations/20261113152922_payment_sms_declarations_and_dual_proof_guard.sql",
+          "blob": "a874a146e2ebfb4ebafb7380d63a047a294b457b"
+        },
+        {
+          "path": "supabase/migrations/20261117061423_partner_subscription_sms_distinct_actor_guard.sql",
+          "blob": "3d756922a4f358a4330bfb648cb33715a8c10693"
+        },
+        {
+          "path": "supabase/migration_277_offline_cashier_scope.sql",
+          "blob": "95127b8951d167b47003a47aae1091b078c05ad1"
+        },
+        {
+          "path": "supabase/migration_281_offline_pos_sales.sql",
+          "blob": "e79f5875fda7fea9b061d327942dd659c982180c"
+        }
+      ],
+      "tests": [
+        {
+          "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsCaptureGateTest.kt",
+          "blob": "607d16c27599f90cb62af79bf1ba839b89c0d6b6"
+        },
+        {
+          "path": "scripts/test-payment-sms-proof-gating.cjs",
+          "blob": "21ca379e7457c7ab0df0917b3baabf06507ea197"
+        },
+        {
+          "path": "supabase/tests/274_offline_stock_view_and_edit_guard.sql",
+          "blob": "ddb90f13074d3cd5abb3ff048082664f007219f0"
+        },
+        {
+          "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+          "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b"
+        }
+      ],
+      "adapt": "Independent sales/subscription circuits; manual entry, no payment API, no OTP/PIN, independent evidence, idempotent transactions, cash/site rights and no pharmacy profile.",
+      "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+      "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+    },
+    {
+      "target": "NAXA SECURITY",
+      "requirements": "NS-01–35, scoped sessions, approved video/support, distinct physical proof",
+      "donor": [
+        {
+          "path": "src/app/api/security/mediamtx/auth/route.ts",
+          "blob": "6704e38e9b602f81cd2529c5d09116ebca12785f"
+        },
+        {
+          "path": "src/lib/supabase/bearer-auth.ts",
+          "blob": "46a37a0ff012461c0454f99d5adafd89d79bfaf6"
+        },
+        {
+          "path": "supabase/migrations/20261120110000_guard_suspended_profiles_in_authorization_helpers.sql",
+          "blob": "2adee0dd10309da3254a6ab0969c824e077e4153"
+        },
+        {
+          "path": "src/lib/support/agent-auth.ts",
+          "blob": "06b34efe7029d1c67f56e7368bd562d6bc52c71a"
+        }
+      ],
+      "tests": [
+        {
+          "path": "scripts/test-security-live-stream-auth.cjs",
+          "blob": "67e91b29d8dcabc792be8f6fff186f50ce2cdd1b"
+        },
+        {
+          "path": "scripts/test-auth-session-lifecycle.cjs",
+          "blob": "634c23dc5d0cdd2de23cc25d49f3987d5cac918f"
+        },
+        {
+          "path": "supabase/tests/20261118_naxa_support_agent_message_author_and_reply_flow.sql",
+          "blob": "6b7b36b6de560a6613bf5cbd3a0529593fd5514e"
+        }
+      ],
+      "adapt": "No unauthorized feed, credentials, camera scope expansion, automated serious physical action or fake hardware proof; no live deployment.",
+      "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+      "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+    },
+    {
+      "target": "COTIZ",
+      "requirements": "B1/B2/DRAW/P1–P6, contribution/manual ledger, SMS where permitted; Firebase B6",
+      "donor": [
+        {
+          "path": "supabase/migrations/20261113152922_payment_sms_declarations_and_dual_proof_guard.sql",
+          "blob": "a874a146e2ebfb4ebafb7380d63a047a294b457b"
+        },
+        {
+          "path": "supabase/migrations/20261117061423_partner_subscription_sms_distinct_actor_guard.sql",
+          "blob": "3d756922a4f358a4330bfb648cb33715a8c10693"
+        },
+        {
+          "path": "supabase/migration_220_offline_device_sync_contract.sql",
+          "blob": "5cb5b5ed531349e7b72c737f16aeeb302f4e9d6b"
+        },
+        {
+          "path": "supabase/migrations/20261120110000_guard_suspended_profiles_in_authorization_helpers.sql",
+          "blob": "2adee0dd10309da3254a6ab0969c824e077e4153"
+        }
+      ],
+      "tests": [
+        {
+          "path": "scripts/test-payment-sms-proof-gating.cjs",
+          "blob": "21ca379e7457c7ab0df0917b3baabf06507ea197"
+        },
+        {
+          "path": "supabase/tests/221_offline_device_sync_mutations.sql",
+          "blob": "793d684d81d8a7235d71b7ab04b988ae762d1020"
+        },
+        {
+          "path": "supabase/tests/283_offline_shared_device_sequence.sql",
+          "blob": "2e03293c8e04a8b50230aec32d6869f4cbff27ed"
+        }
+      ],
+      "adapt": "No custody, no external DRAW authority, no final offline vote, no automatic confirmation from a single SMS, no premature B3/Firebase; target group/cycle/part scope.",
+      "status": "DONOR_CANDIDATE_ADAPT_ONLY",
+      "remaining": "Exact target contracts, transitive dependencies, effective SQL versions, negative tests and runtime on target SHA tracked under A07/B/C/E/F; no integration yet."
+    }
+  ],
+  "contradictions": [
+    "C110: 270 requires fixed pharmacy profile; 271 revises delegated privilege; 274 adds view+edit, 277 selects POSTE_CAISSE. Do not copy an intermediate migration or LWW for financial records.",
+    "C111: Notification package/source or parser success is not payment confirmation; candidate routes return review, server verifies active device and consent, distinguish SMS and notification. No raw external AI fallback, no OTP/PIN.",
+    "C112: Legacy Auth requires confirmed email/OTP and age >=18; internal target Auth and approved per-target Google path prevail. Do not import generic age/email prerequisites or donor workspace/role.",
+    "C113: 022500 and 024000 promoteur RPC have identical blob; deduplicate analysis, not migration history. Later delivery/partner anti-reuse patches must not be copied as text patches.",
+    "C114: Structural SQL/regex assertions do not establish runtime; distinguish 221/284 and 260/261 runtime fixture source from actual executed proof.",
+    "C115: Scheduled donor backup and push workflows are not authorization to schedule or activate target services; require isolated restore, current target scope, redacted payload and owner-approved external setup.",
+    "C116: Per-user recipient corrections and dedup event+recipient cannot be replaced by multi-recipient broadcast or donor pharmacy roles.",
+    "C117: RLS InitPlan optimization changes 31 donor policies, no direct copy or proof of target tenant isolation; verify semantics with effective target role/policy and negative tests."
+  ],
+  "jobly": "Existing documentation and approved target contracts preserved; code ZIP not mandatory; no new audit.",
+  "limits": [
+    "187 paths with prior or new review/scan records including 3 lexical-only not selected; 23 scope decisions without source reading in this pass. Full vs targeted distinction preserved. Counts are paths, not distinct code blobs or qualified modules.",
+    "Current NAXA CDC full 2733-line reading not established; selected portions and complementary documentary anchors only, donor CDC non-normative for eight targets.",
+    "No test, source mutation, production, deployment, external activation, or cost. A03 closure is donor selection/audit, not A07/B14/C/E/F or Work GO. All candidate adaptations must be checked against exact target contracts and tested later."
+  ]
+}

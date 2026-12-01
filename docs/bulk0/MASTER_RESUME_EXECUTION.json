@@ -1,5 +1,5 @@
 {
-  "version": 22,
+  "version": 23,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -70,7 +70,13 @@
     "evidence/continuity-review-29.json",
     "evidence/continuity-review-30.json",
     "evidence/continuity-review-31.json",
-    "evidence/naxa-donor-audit-32.json"
+    "evidence/naxa-donor-audit-32.json",
+    "evidence/naxa-donor-closure-33.json",
+    "evidence/naxa-donor-review-33a.json",
+    "evidence/naxa-donor-review-33b.json",
+    "evidence/naxa-donor-review-33c.json",
+    "evidence/naxa-donor-review-33d.json",
+    "evidence/naxa-donor-review-33e.json"
   ],
   "registers": [
     {
@@ -155,12 +161,12 @@
     }
   ],
   "next": [
-    "Finish A03 only: resolve remaining candidate scope and review relevant NAXA sources/tests, no other mandatory donors.",
-    "Do not move to next preparation point until A03 closed on proof."
+    "Point 1 A01/A02/A03 closed on scoped documentary proof. Resume A04–A09/A11, atomic target requirements and source/test compatibility, permissions and external handover in independent parallel preparation only.",
+    "Use evidence/remaining-operations-33.json; do not repeat prior source review unless relevant SHA changes. No Work construction GO."
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
-    "No exhaustive source-semantic review or full CDC reading proven",
+    "Eight principal target CDCs and continuities fully read on pinned refs; exhaustive target source semantics, donor CDC full reading and target compatibility not proven",
     "No fresh CI or runtime test performed by this bulk",
     "No quota duration/completion guarantee"
   ],
@@ -179,8 +185,8 @@
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "f4324325990d8d9963614ac8c58bfd356bf268c5",
-  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification. Checkpoint v10: all 43 previously observed failed-job logs diagnosed; partial operations enriched, no additional full closure. Checkpoint v11: A10 exact source index, H04 full tree diff and H05 exact-blob dedup optimization closed; no global semantic or application qualification.",
+  "checkpoint_parent": "01247f87757df1ea8f33b12e8f73010d901c122a",
+  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification. Checkpoint v10: all 43 previously observed failed-job logs diagnosed; partial operations enriched, no additional full closure. Checkpoint v11: A10 exact source index, H04 full tree diff and H05 exact-blob dedup optimization closed; no global semantic or application qualification. Checkpoint 33: A03 scoped donor selection closed (210 dispositions and eight consumer routes); no target qualification, no new runtime evidence.",
   "operations": [
     {
       "id": "A01",
@@ -199,9 +205,9 @@
     {
       "id": "A03",
       "label": "NAXA/JOBLY",
-      "status": "PARTIAL",
-      "evidence": "evidence/naxa-donor-audit-32.json",
-      "criterion_or_limit": "14 additional NAXA files (12 full/2 targeted); 45/210 inventory paths with source review recorded; 165 pending scope or source review. Relevant donor semantic audit and target mapping incomplete; JOBLY optional."
+      "status": "CLOSED",
+      "evidence": "evidence/naxa-donor-closure-33.json",
+      "criterion_or_limit": "210/210 candidate paths dispositioned at pinned NAXA SHA; 45 prior + 139 new documented reviews (full only when marked), 3 lexical-only non-selected, 23 scope exclusions; eight source/test/target routes. Scoped donor selection audit under owner scope; target compatibility and runtime remain A07/B/C/E/F, JOBLY optional. No full NAXA CDC reading or product qualification claimed."
     },
     {
       "id": "A04",
@@ -898,8 +904,8 @@
     }
   ],
   "counts": {
-    "CLOSED": 24,
-    "PARTIAL": 78,
+    "CLOSED": 25,
+    "PARTIAL": 77,
     "OPEN": 0
   },
   "work_scope_policy": {
@@ -946,5 +952,5 @@
     "interpretation": "NAXA explicitly eligible; other non-target solutions not mandatory for BULK 0. JOBLY prior references retained without treating missing source as a mandatory gate.",
     "limits": "Eight targets only; no changes to NAXA repository, product code, CI dispatch, deployment, production migration or additional spend."
   },
-  "remaining_plan": "evidence/remaining-operations-26.json"
+  "remaining_plan": "evidence/remaining-operations-33.json"
 }

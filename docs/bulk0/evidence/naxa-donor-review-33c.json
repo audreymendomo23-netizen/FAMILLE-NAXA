@@ -1,0 +1,629 @@
+{
+  "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+  "rows": [
+    {
+      "path": "supabase/migrations/20261109115431_rls_auth_initplan_policy_optimization.sql",
+      "blob": "787adebbbc2099163c22899e49d620c26d80e03f",
+      "lines": 64,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 22,
+          "excerpt": "'avis_rappels_lots_destinataires|avis_rappels_lots_destinataires_read'"
+        },
+        {
+          "line": 26,
+          "excerpt": "v_policy_name text;"
+        },
+        {
+          "line": 27,
+          "excerpt": "v_policy record;"
+        },
+        {
+          "line": 34,
+          "excerpt": "v_policy_name := split_part(v_pair, '|', 2);"
+        },
+        {
+          "line": 35,
+          "excerpt": "SELECT * INTO STRICT v_policy FROM pg_policies"
+        },
+        {
+          "line": 36,
+          "excerpt": "WHERE schemaname='public' AND tablename=v_table AND policyname=v_policy_name;"
+        },
+        {
+          "line": 38,
+          "excerpt": "v_using := v_policy.qual;"
+        },
+        {
+          "line": 39,
+          "excerpt": "v_check := v_policy.with_check;"
+        },
+        {
+          "line": 57,
+          "excerpt": "v_statement := format('ALTER POLICY %I ON public.%I',v_policy_name,v_table);"
+        }
+      ],
+      "disposition": "Earlier policy optimization; use final v2 and 316 assertions, never apply donor policy list."
+    },
+    {
+      "path": "supabase/migrations/20261109212710_pharmacies_admin_dml_authenticated_only_20261109.sql",
+      "blob": "62eb63edb6779738844f2498094fe33bf5123a95",
+      "lines": 28,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 3,
+          "excerpt": "drop policy if exists pharmacies_admin_insert on public.pharmacies;"
+        },
+        {
+          "line": 4,
+          "excerpt": "drop policy if exists pharmacies_admin_update on public.pharmacies;"
+        },
+        {
+          "line": 5,
+          "excerpt": "drop policy if exists pharmacies_admin_delete on public.pharmacies;"
+        },
+        {
+          "line": 7,
+          "excerpt": "create policy pharmacies_admin_insert"
+        },
+        {
+          "line": 14,
+          "excerpt": "create policy pharmacies_admin_update"
+        },
+        {
+          "line": 17,
+          "excerpt": "for update"
+        },
+        {
+          "line": 22,
+          "excerpt": "create policy pharmacies_admin_delete"
+        }
+      ],
+      "disposition": "RLS privilege distinction only; no pharmacy data or roles."
+    },
+    {
+      "path": "supabase/migrations/20261109212829_pharmacies_public_authenticated_read_split_20261109.sql",
+      "blob": "136f57e3bffcc51224e7c029502c587ecf6cd81d",
+      "lines": 19,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 4,
+          "excerpt": "drop policy if exists pharmacies_read on public.pharmacies;"
+        },
+        {
+          "line": 6,
+          "excerpt": "create policy pharmacies_read_anon"
+        },
+        {
+          "line": 13,
+          "excerpt": "create policy pharmacies_read_authenticated"
+        }
+      ],
+      "disposition": "Public/authenticated read split, map to target public surfaces only."
+    },
+    {
+      "path": "supabase/tests/20261109212829_pharmacies_public_authenticated_read_split.sql",
+      "blob": "79fd7986d9a3ef710dd90ce8bd68237741200201",
+      "lines": 105,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 10,
+          "excerpt": "if v_rls_enabled is distinct from true then"
+        },
+        {
+          "line": 11,
+          "excerpt": "raise exception 'RLS must remain enabled on public.pharmacies';"
+        },
+        {
+          "line": 17,
+          "excerpt": "and policyname in ('pharmacies_read','pharmacies_admin')"
+        },
+        {
+          "line": 19,
+          "excerpt": "raise exception 'Legacy overlapping pharmacy policies must be removed';"
+        },
+        {
+          "line": 25,
+          "excerpt": "and policyname='pharmacies_read_anon'"
+        },
+        {
+          "line": 31,
+          "excerpt": "raise exception 'Anonymous pharmacy read must filter active rows without calling private.is_admin';"
+        },
+        {
+          "line": 90,
+          "excerpt": "raise exception 'Admin UPDATE must remain guarded in USING and WITH CHECK';"
+        },
+        {
+          "line": 96,
+          "excerpt": "and policyname='pharmacies_admin_delete'"
+        },
+        {
+          "line": 101,
+          "excerpt": "raise exception 'Admin DELETE must be limited to authenticated admins';"
+        }
+      ],
+      "disposition": "Negative access test candidate, not proof of target RLS."
+    },
+    {
+      "path": "supabase/migrations/20261106160000_livreur_invite_acceptance_and_notifications.sql",
+      "blob": "4aea812d541c4898b39f47549d259cbf742c328c",
+      "lines": 179,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 4,
+          "excerpt": "create or replace function public.naxa_accept_livreur_invite(p_token uuid)"
+        },
+        {
+          "line": 7,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 18,
+          "excerpt": "if v_uid is null then raise exception 'Connectez-vous au compte qui recevra le poste Livreur'; end if;"
+        },
+        {
+          "line": 22,
+          "excerpt": "raise exception 'Confirmez l’adresse e-mail de votre compte avant d’accepter l’invitation';"
+        },
+        {
+          "line": 26,
+          "excerpt": "where token=p_token for update;"
+        },
+        {
+          "line": 29,
+          "excerpt": "raise exception 'Invitation invalide, expirée, déjà utilisée ou destinée à une autre adresse';"
+        },
+        {
+          "line": 172,
+          "excerpt": "return true;"
+        },
+        {
+          "line": 175,
+          "excerpt": "revoke all on function public.naxa_delivery_report_issue(uuid,text,text) from public,anon;"
+        },
+        {
+          "line": 176,
+          "excerpt": "grant execute on function public.naxa_delivery_report_issue(uuid,text,text) to authenticated;"
+        }
+      ],
+      "disposition": "Invited courier scope and acceptance, ZIPPLE Restaurant only."
+    },
+    {
+      "path": "supabase/migrations/20261106172000_livreur_client_notification_recipient.sql",
+      "blob": "9ee99bb95a3d82efd3a8b7c7b011249764955cfb",
+      "lines": 34,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 1,
+          "excerpt": "-- NAXA — le destinataire d'une notification Client est exclusivement user_id."
+        },
+        {
+          "line": 4,
+          "excerpt": "create or replace function private.naxa_delivery_client_notification()"
+        },
+        {
+          "line": 7,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 15,
+          "excerpt": "if new.event_type in ('location','ready','reoffered') then return new; end if;"
+        },
+        {
+          "line": 28,
+          "excerpt": "return new;"
+        },
+        {
+          "line": 31,
+          "excerpt": "revoke all on function private.naxa_delivery_client_notification() from public,anon,authenticated;"
+        }
+      ],
+      "disposition": "Client recipient routing only, no pharmacy mapping."
+    },
+    {
+      "path": "supabase/migrations/20261106172100_livreur_dispatch_notification_recipient.sql",
+      "blob": "594214d5f68d2541d2f0eba8db3149dea3c5606a",
+      "lines": 68,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 1,
+          "excerpt": "-- NAXA — notification aux livreurs : chaque notification a un destinataire utilisateur unique."
+        },
+        {
+          "line": 3,
+          "excerpt": "create or replace function public.naxa_delivery_make_available(p_reservation uuid)"
+        },
+        {
+          "line": 6,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 16,
+          "excerpt": "if v_uid is null then raise exception 'Connexion requise'; end if;"
+        },
+        {
+          "line": 17,
+          "excerpt": "select * into v_r from public.reservations where id=p_reservation for update;"
+        },
+        {
+          "line": 18,
+          "excerpt": "if not found or v_r.mode<>'commande' then raise exception 'Commande de livraison introuvable'; end if;"
+        },
+        {
+          "line": 62,
+          "excerpt": "return v_mission;"
+        },
+        {
+          "line": 65,
+          "excerpt": "revoke all on function public.naxa_delivery_make_available(uuid) from public,anon;"
+        },
+        {
+          "line": 66,
+          "excerpt": "grant execute on function public.naxa_delivery_make_available(uuid) to authenticated;"
+        }
+      ],
+      "disposition": "Dispatch routing pattern only; ZIPPLE Restaurant candidate."
+    },
+    {
+      "path": "supabase/migrations/20261106172200_livreur_reoffer_notification_recipient.sql",
+      "blob": "47dce8321ac910a75471fc611abcae1384cb6a29",
+      "lines": 61,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 3,
+          "excerpt": "create or replace function public.naxa_delivery_reoffer(p_mission uuid,p_note text)"
+        },
+        {
+          "line": 6,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 15,
+          "excerpt": "raise exception 'Motif de réaffectation invalide';"
+        },
+        {
+          "line": 17,
+          "excerpt": "select * into v_m from public.naxa_delivery_missions where id=p_mission for update;"
+        },
+        {
+          "line": 18,
+          "excerpt": "if not found then raise exception 'Mission introuvable'; end if;"
+        },
+        {
+          "line": 19,
+          "excerpt": "if not public.naxa_scope_allows(v_uid,v_m.pharmacie_id,'PHARMACIE') then raise exception 'Mission hors périmètre'; end if;"
+        },
+        {
+          "line": 55,
+          "excerpt": "return true;"
+        },
+        {
+          "line": 58,
+          "excerpt": "revoke all on function public.naxa_delivery_reoffer(uuid,text) from public,anon;"
+        },
+        {
+          "line": 59,
+          "excerpt": "grant execute on function public.naxa_delivery_reoffer(uuid,text) to authenticated;"
+        }
+      ],
+      "disposition": "Reoffer routing pattern only; check target authorization and order state."
+    },
+    {
+      "path": "supabase/migrations/20261106172300_livreur_invite_notification_recipient.sql",
+      "blob": "82a0a8339d3d4ffc1d1608cff922adcc4777709c",
+      "lines": 91,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 1,
+          "excerpt": "-- NAXA — notification de poste attribué envoyée au titulaire, sans destinataire pharmacie simultané."
+        },
+        {
+          "line": 3,
+          "excerpt": "create or replace function public.naxa_accept_livreur_invite(p_token uuid)"
+        },
+        {
+          "line": 6,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 17,
+          "excerpt": "if v_uid is null then raise exception 'Connectez-vous au compte qui recevra le poste Livreur'; end if;"
+        },
+        {
+          "line": 21,
+          "excerpt": "raise exception 'Confirmez l’adresse e-mail de votre compte avant d’accepter l’invitation';"
+        },
+        {
+          "line": 25,
+          "excerpt": "where token=p_token for update;"
+        },
+        {
+          "line": 85,
+          "excerpt": "return jsonb_build_object('accepted',true,'role','livreur','pharmacie_id',v_invite.pharmacie_id,'assignment_id',v_assignment);"
+        },
+        {
+          "line": 88,
+          "excerpt": "revoke all on function public.naxa_accept_livreur_invite(uuid) from public,anon;"
+        },
+        {
+          "line": 89,
+          "excerpt": "grant execute on function public.naxa_accept_livreur_invite(uuid) to authenticated;"
+        }
+      ],
+      "disposition": "Invitation recipient pattern, no donor scope."
+    },
+    {
+      "path": "supabase/migrations/20261113090000_naxa_delivery_team_phone_notifications.sql",
+      "blob": "a2459596d26b17bea1c95623fcb952155bad5967",
+      "lines": 82,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 6,
+          "excerpt": "recipient_user_id uuid not null references auth.users(id) on delete cascade,"
+        },
+        {
+          "line": 8,
+          "excerpt": "primary key(event_id,recipient_user_id)"
+        },
+        {
+          "line": 11,
+          "excerpt": "revoke all on private.naxa_delivery_event_notification_dedup from public,anon,authenticated,service_role;"
+        },
+        {
+          "line": 13,
+          "excerpt": "create or replace function private.naxa_delivery_notify_pharmacy_team()"
+        },
+        {
+          "line": 16,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 22,
+          "excerpt": "v_recipient uuid;"
+        },
+        {
+          "line": 67,
+          "excerpt": "v_recipient,'delivery_status',v_title,v_body,new.reservation_id,new.mission_id"
+        },
+        {
+          "line": 72,
+          "excerpt": "return new;"
+        },
+        {
+          "line": 75,
+          "excerpt": "revoke all on function private.naxa_delivery_notify_pharmacy_team() from public,anon,authenticated,service_role;"
+        }
+      ],
+      "disposition": "Team phone notifications only where target supports delivery and user consent."
+    },
+    {
+      "path": "supabase/tests/20261113090000_naxa_delivery_team_phone_notifications.sql",
+      "blob": "971160502a45a5798cd1cd96aff97450bb00df1d",
+      "lines": 37,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 7,
+          "excerpt": "raise exception 'File push globale absente';"
+        },
+        {
+          "line": 11,
+          "excerpt": "raise exception 'Fonctions de cycle de vie push absentes';"
+        },
+        {
+          "line": 15,
+          "excerpt": "raise exception 'Les notifications métier ne sont pas raccordées au téléphone';"
+        },
+        {
+          "line": 20,
+          "excerpt": "raise exception 'Les tables d''alerte de disponibilité sont incomplètes';"
+        },
+        {
+          "line": 24,
+          "excerpt": "raise exception 'Le journal de stock ne déclenche pas les alertes';"
+        },
+        {
+          "line": 28,
+          "excerpt": "raise exception 'Les événements de livraison ne notifient pas l''équipe pharmacie';"
+        },
+        {
+          "line": 31,
+          "excerpt": "raise exception 'RLS absent sur les abonnements de disponibilité';"
+        }
+      ],
+      "disposition": "Recipient tests candidate, not executed."
+    },
+    {
+      "path": "supabase/migration_114_home_service_notifications.sql",
+      "blob": "d7406bfc0a5dd050d1e400566b19324b3e82d41b",
+      "lines": 95,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 6,
+          "excerpt": "create or replace function public.notify_home_service_request_created()"
+        },
+        {
+          "line": 9,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 24,
+          "excerpt": "return new;"
+        },
+        {
+          "line": 33,
+          "excerpt": "create or replace function public.notify_home_service_request_status()"
+        },
+        {
+          "line": 36,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 43,
+          "excerpt": "if new.status is not distinct from old.status then return new; end if;"
+        },
+        {
+          "line": 82,
+          "excerpt": "return new;"
+        },
+        {
+          "line": 91,
+          "excerpt": "revoke all on function public.notify_home_service_request_created() from public,anon,authenticated;"
+        },
+        {
+          "line": 92,
+          "excerpt": "revoke all on function public.notify_home_service_request_status() from public,anon,authenticated;"
+        }
+      ],
+      "disposition": "Service notification pattern only, not home/health service model."
+    },
+    {
+      "path": "supabase/migration_117_home_service_offer_notifications.sql",
+      "blob": "c026eda086bd3b3e7c5804398939e2e1ede07c1e",
+      "lines": 72,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 4,
+          "excerpt": "create or replace function public.notify_home_service_offer_created()"
+        },
+        {
+          "line": 7,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 20,
+          "excerpt": "return new;"
+        },
+        {
+          "line": 29,
+          "excerpt": "create or replace function public.notify_home_service_offer_status()"
+        },
+        {
+          "line": 32,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 37,
+          "excerpt": "if new.status is not distinct from old.status then return new; end if;"
+        },
+        {
+          "line": 59,
+          "excerpt": "return new;"
+        },
+        {
+          "line": 68,
+          "excerpt": "revoke all on function public.notify_home_service_offer_created() from public,anon,authenticated;"
+        },
+        {
+          "line": 69,
+          "excerpt": "revoke all on function public.notify_home_service_offer_status() from public,anon,authenticated;"
+        }
+      ],
+      "disposition": "Offer notification pattern only, no donor service workflow."
+    },
+    {
+      "path": "supabase/tests/113_117_home_services_security_notifications.sql",
+      "blob": "51e0879e6da9832a6cf8a09b3290626fc74450ff",
+      "lines": 108,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 5,
+          "excerpt": "policy_check text;"
+        },
+        {
+          "line": 13,
+          "excerpt": "raise exception 'RLS absente home_service_offers';"
+        },
+        {
+          "line": 16,
+          "excerpt": "raise exception 'RLS absente home_service_requests';"
+        },
+        {
+          "line": 19,
+          "excerpt": "raise exception 'RLS absente home_service_request_addresses';"
+        },
+        {
+          "line": 22,
+          "excerpt": "if exists(select 1 from pg_policies where schemaname='public' and tablename='home_service_offers' and policyname='home_service_offers_partner_manage') then"
+        },
+        {
+          "line": 23,
+          "excerpt": "raise exception 'Ancienne politique partenaire trop permissive encore présente';"
+        },
+        {
+          "line": 90,
+          "excerpt": "raise exception 'Le rôle anon peut marquer une notification comme lue';"
+        },
+        {
+          "line": 93,
+          "excerpt": "raise exception 'Le rôle authenticated ne peut pas marquer sa notification comme lue';"
+        },
+        {
+          "line": 103,
+          "excerpt": "if trigger_count <> 4 then raise exception 'Déclencheurs de notification manquants : %/4',trigger_count; end if;"
+        }
+      ],
+      "disposition": "Service notification/security test candidate, no imported health data."
+    },
+    {
+      "path": "supabase/migrations/20261112173000_home_service_reminder_notification_cleanup.sql",
+      "blob": "52cd0ab040678cf75449ab75aca994001537c51f",
+      "lines": 179,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 6,
+          "excerpt": "create or replace function public.sync_home_service_reminder_user_scope("
+        },
+        {
+          "line": 11,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 34,
+          "excerpt": "and d.recipient_id=p_user_id"
+        },
+        {
+          "line": 35,
+          "excerpt": "and n.related_entity_id=d.id and n.user_id=d.recipient_id"
+        },
+        {
+          "line": 42,
+          "excerpt": "and d.recipient_id=p_user_id and d.state in ('pending','processing');"
+        },
+        {
+          "line": 55,
+          "excerpt": "and d.recipient_id=p_user_id"
+        },
+        {
+          "line": 156,
+          "excerpt": "and n.user_id=d.recipient_id"
+        },
+        {
+          "line": 171,
+          "excerpt": "return new;"
+        },
+        {
+          "line": 176,
+          "excerpt": "revoke all on function public.sync_home_service_reminder_lifecycle() from public,anon,authenticated;"
+        }
+      ],
+      "disposition": "Cancellation/reminder cleanup pattern only; manual/no automation when target requires."
+    }
+  ],
+  "limits": "Source anchors only; no runtime tests, no direct reuse."
+}

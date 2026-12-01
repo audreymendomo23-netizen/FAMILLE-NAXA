@@ -1,0 +1,408 @@
+{
+  "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+  "rows": [
+    {
+      "path": "supabase/migration_077_oauth_google_onboarding.sql",
+      "blob": "54b1b020f991ad3a3513bc73c8377113fe3ae6bd",
+      "lines": 136,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 4,
+          "excerpt": "create or replace function public.handle_new_user()"
+        },
+        {
+          "line": 7,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 8,
+          "excerpt": "set search_path = ''"
+        },
+        {
+          "line": 26,
+          "excerpt": "return new;"
+        },
+        {
+          "line": 31,
+          "excerpt": "raise exception 'Nom d''utilisateur invalide';"
+        },
+        {
+          "line": 34,
+          "excerpt": "raise exception 'Nom d''utilisateur déjà pris';"
+        },
+        {
+          "line": 126,
+          "excerpt": "return true;"
+        },
+        {
+          "line": 130,
+          "excerpt": "revoke all on function public.naxa_complete_google_profile(text,text,text,text,text,date,boolean)"
+        },
+        {
+          "line": 132,
+          "excerpt": "grant execute on function public.naxa_complete_google_profile(text,text,text,text,text,date,boolean)"
+        }
+      ],
+      "disposition": "Google onboarding candidate for GRILLAD/other explicitly authorized target only; no email gate on internal Auth."
+    },
+    {
+      "path": "supabase/migration_078_oauth_profile_legacy_completion.sql",
+      "blob": "5c8ff3bcd635d2f4b0ca9b770470aa9be52e8291",
+      "lines": 99,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 4,
+          "excerpt": "create or replace function public.naxa_complete_google_profile("
+        },
+        {
+          "line": 15,
+          "excerpt": "security definer"
+        },
+        {
+          "line": 16,
+          "excerpt": "set search_path = ''"
+        },
+        {
+          "line": 29,
+          "excerpt": "if v_user is null then raise exception 'Connexion requise'; end if;"
+        },
+        {
+          "line": 31,
+          "excerpt": "raise exception 'Cette procédure est réservée aux comptes Google';"
+        },
+        {
+          "line": 43,
+          "excerpt": "raise exception 'Seul un profil client peut être complété ici';"
+        },
+        {
+          "line": 89,
+          "excerpt": "return true;"
+        },
+        {
+          "line": 93,
+          "excerpt": "revoke all on function public.naxa_complete_google_profile(text,text,text,text,text,date,boolean)"
+        },
+        {
+          "line": 95,
+          "excerpt": "grant execute on function public.naxa_complete_google_profile(text,text,text,text,text,date,boolean)"
+        }
+      ],
+      "disposition": "Legacy OAuth completion historical; no default role or profile mapping copied."
+    },
+    {
+      "path": "supabase/tests/077_oauth_google_onboarding.sql",
+      "blob": "d3429c8681512d2a782c62599983f36a8e109ba7",
+      "lines": 31,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 11,
+          "excerpt": "if fn is null then raise exception 'RPC onboarding Google absente'; end if;"
+        },
+        {
+          "line": 13,
+          "excerpt": "if not coalesce(v_def,false) then raise exception 'RPC onboarding sans SECURITY DEFINER'; end if;"
+        },
+        {
+          "line": 14,
+          "excerpt": "if not coalesce(v_config @> array['search_path=\"\"']::text[],false) then"
+        },
+        {
+          "line": 15,
+          "excerpt": "raise exception 'search_path RPC onboarding non vide ou non fixé: %',v_config;"
+        },
+        {
+          "line": 17,
+          "excerpt": "if has_function_privilege('anon',fn,'EXECUTE') then raise exception 'RPC onboarding exécutable par anon'; end if;"
+        },
+        {
+          "line": 18,
+          "excerpt": "if not has_function_privilege('authenticated',fn,'EXECUTE') then raise exception 'RPC onboarding non exécutable par authenticated'; end if;"
+        },
+        {
+          "line": 21,
+          "excerpt": "raise exception 'Déclencheur ne distingue pas Google OAuth';"
+        },
+        {
+          "line": 25,
+          "excerpt": "raise exception 'Contrôles âge/consentement absents du déclencheur';"
+        }
+      ],
+      "disposition": "Google onboarding test design, not executed, target-only auth contracts."
+    },
+    {
+      "path": "supabase/tests/078_oauth_profile_legacy_completion.sql",
+      "blob": "114b88f42752e505d915ca58723af41899f9bc2f",
+      "lines": 25,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 10,
+          "excerpt": "raise exception 'RPC ne permet pas de compléter un profil client historique';"
+        },
+        {
+          "line": 13,
+          "excerpt": "raise exception 'RPC ne permet pas de créer un profil OAuth absent';"
+        },
+        {
+          "line": 16,
+          "excerpt": "raise exception 'Horodatage du consentement absent';"
+        },
+        {
+          "line": 19,
+          "excerpt": "raise exception 'Validation d''âge absente';"
+        }
+      ],
+      "disposition": "Legacy OAuth profile test design; no target qualification."
+    },
+    {
+      "path": "src/app/api/auth/complete-signup/route.ts",
+      "blob": "762b51efc594506829cf1332417d55a29d670500",
+      "lines": 202,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 7,
+          "excerpt": "if (Number.isNaN(birth.getTime()) || birth.toISOString().slice(0, 10) !== dateOfBirth) return false;"
+        },
+        {
+          "line": 10,
+          "excerpt": "if (now.getUTCMonth() < birth.getUTCMonth() || (now.getUTCMonth() === birth.getUTCMonth() && now.getUTCDate() < birth.getUTCDate())) age -= 1;"
+        },
+        {
+          "line": 11,
+          "excerpt": "return age >= 18;"
+        },
+        {
+          "line": 24,
+          "excerpt": "if (!accessToken) {"
+        },
+        {
+          "line": 25,
+          "excerpt": "return NextResponse.json({ ok: false, error: \"Session invalide. Reconnectez-vous pour terminer l’inscription.\" }, { status: 401 });"
+        },
+        {
+          "line": 31,
+          "excerpt": "if (authError || !user || !user.email_confirmed_at) {"
+        },
+        {
+          "line": 194,
+          "excerpt": "return NextResponse.json({ ok: false, error: \"Impossible de finaliser le compte. Réessayez sans quitter le formulaire.\" }, { status: 503 });"
+        },
+        {
+          "line": 197,
+          "excerpt": "return NextResponse.json({ ok: true });"
+        },
+        {
+          "line": 199,
+          "excerpt": "return NextResponse.json({ ok: false, error: \"Impossible de terminer l’inscription. Réessayez.\" }, { status: 400 });"
+        }
+      ],
+      "disposition": "Profile completion pattern; reject email/OTP requirement where target uses internal Auth."
+    },
+    {
+      "path": "src/app/api/auth/forgot-password/route.ts",
+      "blob": "8c1346750423e4868ebb341930426f8b219507e2",
+      "lines": 71,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 6,
+          "excerpt": "const GENERIC = \"Si ce nom d'utilisateur existe, un code OTP a été envoyé à l'adresse e-mail associée.\";"
+        },
+        {
+          "line": 10,
+          "excerpt": "return NextResponse.json("
+        },
+        {
+          "line": 19,
+          "excerpt": "if (Number.isFinite(contentLength) && contentLength > 2048) {"
+        },
+        {
+          "line": 20,
+          "excerpt": "return NextResponse.json({ ok: false, error: \"Demande invalide.\" }, { status: 413 });"
+        },
+        {
+          "line": 25,
+          "excerpt": "if (!USERNAME_PATTERN.test(username)) return genericResponse();"
+        },
+        {
+          "line": 30,
+          "excerpt": "if (!ipGate.allowed) return tooManyAttempts(ipGate.retryAfter);"
+        },
+        {
+          "line": 60,
+          "excerpt": "console.error(\"NAXA_PASSWORD_RESET_OTP_FAILED\", { code: error.code, status: error.status });"
+        },
+        {
+          "line": 63,
+          "excerpt": "return genericResponse();"
+        },
+        {
+          "line": 65,
+          "excerpt": "return NextResponse.json("
+        }
+      ],
+      "disposition": "Email-based recovery not a default target requirement; only throttling/response patterns."
+    },
+    {
+      "path": "src/app/api/auth/forgot-password/verify/route.ts",
+      "blob": "c8401ba960fcc4ee169e75e364fd3a71b64ac536",
+      "lines": 43,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 11,
+          "excerpt": "if (!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(normalized) || !/^\\d{6}$/.test(code)) {"
+        },
+        {
+          "line": 12,
+          "excerpt": "return NextResponse.json({ error: \"Code incorrect ou expiré.\" }, { status: 400 });"
+        },
+        {
+          "line": 21,
+          "excerpt": "if (!profile) return NextResponse.json({ error: \"Code incorrect ou expiré.\" }, { status: 400 });"
+        },
+        {
+          "line": 24,
+          "excerpt": "const email = userData.user?.email;"
+        },
+        {
+          "line": 25,
+          "excerpt": "if (!email || !isFinalizedNaxaProfile(profile, userData.user)) {"
+        },
+        {
+          "line": 26,
+          "excerpt": "return NextResponse.json({ error: \"Code incorrect ou expiré.\" }, { status: 400 });"
+        },
+        {
+          "line": 35,
+          "excerpt": "return NextResponse.json({ error: \"Code incorrect ou expiré.\" }, { status: 400 });"
+        },
+        {
+          "line": 38,
+          "excerpt": "return response;"
+        },
+        {
+          "line": 40,
+          "excerpt": "return NextResponse.json({ error: \"Code incorrect ou expiré.\" }, { status: 400 });"
+        }
+      ],
+      "disposition": "OTP recovery incompatible with generic internal Auth; no import."
+    },
+    {
+      "path": "supabase/migration_006_auth_profile_age_gate.sql",
+      "blob": "c656b3dd35f0b776b8ad205885e4714b43a04e54",
+      "lines": 58,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 11,
+          "excerpt": "create unique index if not exists profiles_username_lower_unique"
+        },
+        {
+          "line": 15,
+          "excerpt": "create or replace function public.handle_new_user()"
+        },
+        {
+          "line": 16,
+          "excerpt": "returns trigger language plpgsql security definer set search_path=''"
+        },
+        {
+          "line": 27,
+          "excerpt": "if v_username is null or v_username!~'^[a-z0-9][a-z0-9._-]{2,29}$' then raise exception 'Nom d''utilisateur invalide'; end if;"
+        },
+        {
+          "line": 28,
+          "excerpt": "if exists(select 1 from public.profiles where lower(username)=v_username) then raise exception 'Nom d''utilisateur déjà pris'; end if;"
+        },
+        {
+          "line": 29,
+          "excerpt": "if v_first_name is null or length(v_first_name)<2 or length(v_first_name)>80 then raise exception 'Prénom invalide'; end if;"
+        },
+        {
+          "line": 54,
+          "excerpt": "create or replace function public.is_age_verified()"
+        },
+        {
+          "line": 55,
+          "excerpt": "returns boolean language sql stable security definer set search_path=''"
+        },
+        {
+          "line": 57,
+          "excerpt": "revoke execute on function public.is_age_verified() from public,anon,authenticated;"
+        }
+      ],
+      "disposition": "NAXA age gate not universal target eligibility; preserve explicit target rules only."
+    },
+    {
+      "path": "src/app/api/auth/verify-age/route.ts",
+      "blob": "b5ada8b9fee844377267ddf2d91cfd2ff13b71e8",
+      "lines": 39,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 8,
+          "excerpt": "if (!auth.user) return NextResponse.json({ error: \"Connexion requise.\" }, { status: 401 });"
+        },
+        {
+          "line": 13,
+          "excerpt": "if (policiesAccepted.length !== 3 || policiesAccepted.some((item: unknown) => item !== true)) {"
+        },
+        {
+          "line": 14,
+          "excerpt": "return NextResponse.json({ error: \"Veuillez lire et accepter les trois documents avant de continuer.\" }, { status: 400 });"
+        },
+        {
+          "line": 18,
+          "excerpt": "if (!value || Number.isNaN(dob.getTime()) || dob > new Date()) {"
+        },
+        {
+          "line": 19,
+          "excerpt": "return NextResponse.json({ error: \"Date de naissance invalide.\" }, { status: 400 });"
+        },
+        {
+          "line": 25,
+          "excerpt": "if (month < 0 || (month === 0 && today.getUTCDate() < dob.getUTCDate())) age--;"
+        },
+        {
+          "line": 33,
+          "excerpt": "if (error) return NextResponse.json({ error: \"Validation impossible.\" }, { status: 500 });"
+        },
+        {
+          "line": 34,
+          "excerpt": "return NextResponse.json({ ok:true });"
+        },
+        {
+          "line": 36,
+          "excerpt": "return NextResponse.json({ error:\"Validation impossible.\" }, { status:500 });"
+        }
+      ],
+      "disposition": "Age verification domain rule not copied into targets, except target-specific age requirement."
+    },
+    {
+      "path": "supabase/migrations/20261026194000_bebe_maman_catalogue_auth_search_path_fix.sql",
+      "blob": "34fd7afd4001d0200d28722eb1ddac4d9f2239f0",
+      "lines": 10,
+      "coverage": "targeted anchor review",
+      "anchors": [
+        {
+          "line": 5,
+          "excerpt": "alter function public.get_universe_catalog(text) set search_path = '';"
+        },
+        {
+          "line": 6,
+          "excerpt": "alter function public.reserve_universe_products(uuid,text,jsonb,text) set search_path = 'auth';"
+        },
+        {
+          "line": 7,
+          "excerpt": "alter function public.get_universe_reservation_receipt(uuid) set search_path = 'auth';"
+        }
+      ],
+      "disposition": "Domain-specific catalog correction; search_path invariant captured in generic permission audit."
+    }
+  ],
+  "limits": "Targeted source inspection only, no credentials, no execution or target qualification."
+}
