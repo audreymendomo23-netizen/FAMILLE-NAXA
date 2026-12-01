@@ -167,5 +167,21 @@
       "existing pricing/72h trial",
       "no operator PIN/OTP"
     ]
+  },
+  "cotiz_master_constraints": {
+    "source": "MASTER_CAHIERS_DES_CHARGES.md",
+    "exclusive": [
+      "cycles/parts/tours",
+      "meeting decision DRAW",
+      "Trust and solidarity"
+    ],
+    "guards": [
+      "no custody",
+      "no provider payment API",
+      "DRAW actual B2 closure before B3",
+      "Firebase B6 only",
+      "offline draft/cache only; no official decision/payment confirmation"
+    ],
+    "status": "normative prompt read; main CDC and continuity still pending"
   }
 }

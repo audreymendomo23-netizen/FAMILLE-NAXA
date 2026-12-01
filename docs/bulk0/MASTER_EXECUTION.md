@@ -21,3 +21,6 @@ Contrôle CI futur : réutiliser commandes existantes, dédupliquer par assertio
 
 ## Capitalisation des recettes historiques
 Priorité échecs identifiés sur ZIPPLE Edge/UI et APK, SECURITY Android lab, COTIZ Trust, NS campagne critères. Reprendre assertion exacte et cause plutôt que multiplier les lancements. Ne pas requalifier un SHA actuel par job historique sans SHA de run, logs, assertions, pagination et artefacts. Comparer code donneur/cible; traiter les recettes manquantes dans le cadre futur autorisé. BK-PAY-20261201 demeure norme BOOTIK: aucune API de paiement prestataire.
+
+## Réutilisation obligatoire du diagnostic CI — 01/12
+Le fichier evidence/historical-failure-diagnostics.json est la file de correction ciblée pour les échecs historiques déjà inspectés. ZIPPLE : une seule cause de précontrôle pour 4 shards, traiter la couverture 186/180 avant tout nouveau lancement; UI séparée et APK préconditions distinctes. SECURITY : préflight émulateur avant recettes. COTIZ : vérifier alias/variable du T06 uniquement lorsque B3 permis; ne pas ajouter une colonne déjà déclarée, ne pas contourner DRAW. NS : décomposer chaque statut historique en sous-preuves W et E, conserver la preuve constructible. Ne pas relire les mêmes logs si le run/attempt est inchangé. Une hypothèse statique n'est pas une correction; aucune CI lancée en BULK0.

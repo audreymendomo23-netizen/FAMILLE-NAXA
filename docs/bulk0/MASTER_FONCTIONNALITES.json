@@ -415,5 +415,32 @@
       }
     ],
     "external_only": "owner manual actual destinations/device bindings and real evidence; no payment API account"
+  },
+  "cotiz_master_execution": {
+    "source": {
+      "path": "docs/cotiz/COTIZ_PROMPT_MAITRE_EXECUTION.md",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "blob": "2db0e818738b92b6e54b97f6e68631e38829e2e7",
+      "lines": "1-89"
+    },
+    "lots": [
+      14,
+      12,
+      7,
+      8,
+      5,
+      2
+    ],
+    "matrix_denominator": 61,
+    "gate_order": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "hard_prerequisite": "DRAW B2-16.01 and B2-16.02; no B3 until actual B1/B2 closure; Firebase only B6",
+    "status": "normative_method_only_no_product_qualification"
   }
 }

@@ -89,5 +89,23 @@
       "evidence/android-assertion-sample.json"
     ],
     "method": "Map each original requirement to Web and Android actual assertions, server permission/negative cases and exact proof. Mark absent/untested distinctly. No physical claim from emulator."
+  },
+  "historical_failure_followup": {
+    "file": "evidence/historical-failure-diagnostics.json",
+    "zipple": [
+      "all 186 exposed actions exactly once, <=50 per wave",
+      "backup authorization and restore scope, ticket status/read/unread/deep link",
+      "deterministic Gradle resolution then APK build"
+    ],
+    "security": [
+      "emulator preflight then actual hardware-boundary tests"
+    ],
+    "cotiz": [
+      "T06 plus T01-T05, partial/confirmed/reversed/contested settlement and wrong group/role, no bypass DRAW"
+    ],
+    "naxa_services": [
+      "preserve all 43 criteria and split W/E; 8 success historical only"
+    ],
+    "status": "prepared not executed"
   }
 }

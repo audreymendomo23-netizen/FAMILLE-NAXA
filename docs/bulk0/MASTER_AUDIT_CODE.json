@@ -215,5 +215,11 @@
     },
     "status": "PATH_INVENTORY_COMPLETE_FOR_DEFINED_PATTERNS",
     "limits": "counts per snapshot including shared paths, not unique files or product-owned objects; SQL embedded in other source formats and RPC calls/definitions, ownership, permissions and execution remain separate"
+  },
+  "failure_source_mapping": {
+    "file": "evidence/historical-failure-diagnostics.json",
+    "zipple": "gateway and wave manifest exact static difference, test lines 1-35 and UI lines 47-58",
+    "cotiz": "finance schema and residual alias/variable exact source lines; static candidate",
+    "status": "targeted_not_exhaustive"
   }
 }

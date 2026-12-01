@@ -28,3 +28,6 @@ Compléments prioritaires : deux CDC LOYABLE, extension WideMeet (branche docs),
 
 ## 01/12 — BOOTIK décision BK-PAY-20261201
 Addendum normatif [../BOOTIK_ARBITRAGE_PAIEMENTS_SMS_2026-12-01.md](../BOOTIK_ARBITRAGE_PAIEMENTS_SMS_2026-12-01.md) sur main, référence prioritaire pour le CDC V1.1 à bd14ed67fd18d5593b5a30903af548ad26f0dc1b. Sections V1.1 L173–185,397–404,908–943,1085–1100 examinées; continuité passages paiement L294,311,324,528–529,535,541. Lecture complète des deux documents reste ouverte. Ne pas modifier branche de travail sans autorisation. Reporter complément à la première intégration autorisée.
+
+## 01/12 — COTIZ prompt maître entièrement examiné
+`docs/cotiz/COTIZ_PROMPT_MAITRE_EXECUTION.md` @ dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3, blob 2db0e818738b92b6e54b97f6e68631e38829e2e7, 89 lignes, texte complet examiné. §§1–13 et compléments DRAW : P1 construction, P2 migrations isolées, P3 E2E applicatif, P4 technique, P5 métier/interactions, P6 corrections/non-régression; ordre B1–B6, lots 14/12/7/8/5/2 =48; matrice 61 distincte; B2-16.01/02 avant B3; Firebase B6 seulement. Aucun vert sur présence de code, pas de nouvelle exigence. CDC principal et continuité restent non intégralement analysés.

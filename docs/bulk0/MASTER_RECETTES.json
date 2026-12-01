@@ -273,5 +273,28 @@
       "failure": 43
     },
     "limits": "10 run metadata exact; expanded NS page full; other job pages from earlier checkpoint, logs/artifacts and assertions not examined; no new runs. Only six run heads match pinned target; no general operational proof."
+  },
+  "failed_job_diagnostics": {
+    "file": "evidence/historical-failure-diagnostics.json",
+    "failed_logs": 43,
+    "ns_criteria": {
+      "success": 8,
+      "failure": 35,
+      "noncriterion_success": 1,
+      "category_counts": {
+        "BLOCKED_EXTERNAL": 14,
+        "PARTIAL_PROOF": 12,
+        "BLOCKED_DEVELOPMENT": 7,
+        "FAILED_OR_UNVERIFIED": 2
+      }
+    },
+    "zipple": {
+      "shared_assertion_jobs": 4,
+      "exposed": 186,
+      "registered": 180,
+      "missing": 6
+    },
+    "cotiz": "T06 alias collision candidate; preserve T01-T05 and gate DRAW",
+    "limits": "Historical bounded logs and static source analysis only; no new test."
   }
 }

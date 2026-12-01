@@ -1,0 +1,386 @@
+{
+  "date": "2026-12-01",
+  "scope": "read-only historical CI logs for all 43 failed jobs in the 10 previously indexed runs, no dispatch or new runtime qualification",
+  "method": "Read decoded logs; extract bounded diagnostics; line numbers in raw split LF. No raw logs or secrets persisted. Run head from historical-ci-run-heads.json. Diagnostic labels are historical assertions, not present qualification.",
+  "ns": {
+    "run": 46227531847,
+    "sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+    "total_jobs": 44,
+    "criterion_jobs": 43,
+    "criterion_success": 8,
+    "criterion_failure": 35,
+    "noncriterion_success": "Collect exact candidate evidence",
+    "category_counts": {
+      "BLOCKED_EXTERNAL": 14,
+      "PARTIAL_PROOF": 12,
+      "BLOCKED_DEVELOPMENT": 7,
+      "FAILED_OR_UNVERIFIED": 2
+    },
+    "failed": [
+      {
+        "criterion": "B1-07",
+        "job": 141238049341,
+        "line": 228,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Two authorized devices; denied permission, mock GPS, front camera, background, recovery and revocation"
+      },
+      {
+        "criterion": "B1-03",
+        "job": 141238049347,
+        "line": 228,
+        "classification": "PARTIAL_PROOF",
+        "diagnostic": "OS restart; journal intact, stale proof rejected; reliable time/session recovery remains"
+      },
+      {
+        "criterion": "B3-02",
+        "job": 141238049352,
+        "line": 228,
+        "classification": "BLOCKED_DEVELOPMENT",
+        "diagnostic": "Recording starts only after agreement; actual stop and verifiable mixed file"
+      },
+      {
+        "criterion": "B3-07",
+        "job": 141238049354,
+        "line": 228,
+        "classification": "PARTIAL_PROOF",
+        "diagnostic": "Authorized consolidated sections, archive, notification, voice; no invented data"
+      },
+      {
+        "criterion": "B2-01",
+        "job": 141238049372,
+        "line": 228,
+        "classification": "PARTIAL_PROOF",
+        "diagnostic": "Two JWTs, creation/replay, RSVP, edit/cancel; native persistence/calendar/documents/reminders missing"
+      },
+      {
+        "criterion": "B1-01",
+        "job": 141238049376,
+        "line": 228,
+        "classification": "PARTIAL_PROOF",
+        "diagnostic": "JWT each role, two sites/posts, scoped reads/writes/counts; complete post/DAO matrix"
+      },
+      {
+        "criterion": "B3-05",
+        "job": 141238049377,
+        "line": 228,
+        "classification": "BLOCKED_DEVELOPMENT",
+        "diagnostic": "Source-grounded editable summary, human validation, consent/isolation"
+      },
+      {
+        "criterion": "B3-08",
+        "job": 141238049380,
+        "line": 220,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Local voices, background stop, consent, missing voice indication, Fulfulde review"
+      },
+      {
+        "criterion": "B2-05",
+        "job": 141238049382,
+        "line": 227,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Two actual devices/browser, network interruption, media and resource use; transport dependency"
+      },
+      {
+        "criterion": "B2-03",
+        "job": 141238049388,
+        "line": 228,
+        "classification": "BLOCKED_DEVELOPMENT",
+        "diagnostic": "WideMeet donor compatibility, ICE/relay, audio/video and leave"
+      },
+      {
+        "criterion": "B4-03",
+        "job": 141238049406,
+        "line": 286,
+        "classification": "PARTIAL_PROOF",
+        "diagnostic": "Promoter-only commission rules by collaborator/service/activity/site; no implicit default"
+      },
+      {
+        "criterion": "B1-04",
+        "job": 141238049415,
+        "line": 227,
+        "classification": "PARTIAL_PROOF",
+        "diagnostic": "Logout, receipt loss, replay, scopes and revoked rights; long outage/cache pending"
+      },
+      {
+        "criterion": "B1-06",
+        "job": 141238049419,
+        "line": 228,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Disposable staging, cron and orphan objects; no real purge"
+      },
+      {
+        "criterion": "B3-04",
+        "job": 141238049423,
+        "line": 220,
+        "classification": "BLOCKED_DEVELOPMENT",
+        "diagnostic": "FR/EN/FF/ES/IT/Mandarin, source, streaming, latency/quality/consent"
+      },
+      {
+        "criterion": "B3-03",
+        "job": 141238049457,
+        "line": 228,
+        "classification": "BLOCKED_DEVELOPMENT",
+        "diagnostic": "Actual file, tenant, short URL, withdrawal/expiry/retention and client playback; egress dependency"
+      },
+      {
+        "criterion": "B2-04",
+        "job": 141238049497,
+        "line": 228,
+        "classification": "BLOCKED_DEVELOPMENT",
+        "diagnostic": "Actual stream removal, publishing restrictions, reconnection and active revocation"
+      },
+      {
+        "criterion": "B6-06",
+        "job": 141238049550,
+        "line": 228,
+        "classification": "FAILED_OR_UNVERIFIED",
+        "diagnostic": "Vault presence and independent fingerprint; no self-approved certificate"
+      },
+      {
+        "criterion": "B5-01",
+        "job": 141238049570,
+        "line": 211,
+        "classification": "BLOCKED_DEVELOPMENT",
+        "diagnostic": "Diff source/deployed, authorized alignment/authenticated check; OPTIONS not parity"
+      },
+      {
+        "criterion": "B4-05",
+        "job": 141238049579,
+        "line": 237,
+        "classification": "PARTIAL_PROOF",
+        "diagnostic": "Build/Chromium/instrumentation exist; role/mode/post operations, native exports and conflicts"
+      },
+      {
+        "criterion": "B5-02",
+        "job": 141238049581,
+        "line": 228,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Local Admin Auth proven in historical message; authorized hosted account, rotation/revocation/separation"
+      },
+      {
+        "criterion": "B5-03",
+        "job": 141238049584,
+        "line": 275,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Contracts/intentions; authorized merchant sandbox/callbacks/amount/destination; no real money/PIN/OTP; check NS-specific decision before retaining API"
+      },
+      {
+        "criterion": "B5-05",
+        "job": 141238049597,
+        "line": 228,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Authorized hardware/accounts, permission, alert/escalation/message/sharing"
+      },
+      {
+        "criterion": "B5-04",
+        "job": 141238049604,
+        "line": 215,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Existing registration/contracts; two devices, physical receipt, denied permission, reassigned token, logout/targeted notification"
+      },
+      {
+        "criterion": "B6-01",
+        "job": 141238049606,
+        "line": 231,
+        "classification": "PARTIAL_PROOF",
+        "diagnostic": "Catalog/resources/placeholders; indirect texts, PDF/errors, voice and linguistic review"
+      },
+      {
+        "criterion": "B6-02",
+        "job": 141238049614,
+        "line": 220,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Legal FR/EN/FF review, implement FF version and acceptance path if absent"
+      },
+      {
+        "criterion": "B6-05",
+        "job": 141238049618,
+        "line": 220,
+        "classification": "PARTIAL_PROOF",
+        "diagnostic": "Debug APK hash/commit; physical installation/acceptance distinct"
+      },
+      {
+        "criterion": "B5-07",
+        "job": 141238049624,
+        "line": 220,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Authorized target backup and separate restore, objects/ACL/encryption; no production destruction"
+      },
+      {
+        "criterion": "B6-07",
+        "job": 141238049626,
+        "line": 219,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Commercial signing and controlled distribution only after approval"
+      },
+      {
+        "criterion": "B5-08",
+        "job": 141238049636,
+        "line": 229,
+        "classification": "FAILED_OR_UNVERIFIED",
+        "diagnostic": "Exact build, preview/alias, official CORS and third-party rejection; hosted business untested"
+      },
+      {
+        "criterion": "B4-07",
+        "job": 141238049639,
+        "line": 228,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Dated professional approval, approved accounts/rates; tests not certification"
+      },
+      {
+        "criterion": "B4-06",
+        "job": 141238049641,
+        "line": 228,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "PDF/receipt, real printer/Bluetooth, no loss/duplicate, totals/native exports"
+      },
+      {
+        "criterion": "B6-03",
+        "job": 141238049643,
+        "line": 228,
+        "classification": "PARTIAL_PROOF",
+        "diagnostic": "Playwright/public shell/sizes/nav; screen reader, contrast, focus, touch and real devices"
+      },
+      {
+        "criterion": "B5-09",
+        "job": 141238049652,
+        "line": 227,
+        "classification": "BLOCKED_EXTERNAL",
+        "diagnostic": "Local contracts/isolation; applicable legal approval, authorized activation/target path, no expense"
+      },
+      {
+        "criterion": "B4-04",
+        "job": 141238049653,
+        "line": 293,
+        "classification": "PARTIAL_PROOF",
+        "diagnostic": "Completed + confirmed payment + explicit allocation; idempotence/concurrency/reversal; no universal rate"
+      },
+      {
+        "criterion": "B6-04",
+        "job": 141238049660,
+        "line": 220,
+        "classification": "PARTIAL_PROOF",
+        "diagnostic": "13 jobs/RLS/session/SQL/build; load, measurements, complete CDC coverage and independent audit"
+      }
+    ],
+    "limit": "BLOCKED_EXTERNAL may include constructible/local subproofs. Split by actual CDC and W/E/R, never automatically exclude. Success logs not inspected."
+  },
+  "zipple": {
+    "sha": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+    "run": 46527273722,
+    "api_jobs": [
+      {
+        "id": 142231511696,
+        "line": 2955
+      },
+      {
+        "id": 142231511774,
+        "line": 2987
+      },
+      {
+        "id": 142231511855,
+        "line": 2851
+      },
+      {
+        "id": 142231512150,
+        "line": 2963
+      }
+    ],
+    "assertion": "Every exposed action appears exactly once in waves",
+    "static_comparison": {
+      "test": {
+        "path": "docs/apps/zipple/n2-n5/local-api-boundaries.test.mjs",
+        "blob": "a86ac36a376b4e25016e8888a66f0347d2e74306",
+        "lines": "1-35"
+      },
+      "gateway": {
+        "path": "docs/apps/zipple/n2-n5/business-gateway.mjs",
+        "blob": "9e4f9912dc386be2719168db357640f82f75ee43"
+      },
+      "manifest": {
+        "path": "docs/apps/zipple/n2-n5/qa-waves.json",
+        "blob": "bb003af19b558997f9448b7701b11a47f3775d58"
+      },
+      "exposed": 186,
+      "registered": 180,
+      "missing": [
+        "finance_backup_manifest",
+        "finance_backup_export",
+        "finance_backup_restore",
+        "business_backup_snapshot",
+        "business_backup_preview",
+        "business_backup_restore"
+      ],
+      "unexpected": [],
+      "duplicates": [],
+      "next": "Future authorized work: add exactly six actions to appropriate waves <=50; assert coverage and uniqueness, test restore positive/negative scope/permissions; rerun affected shards only after manifest fixed. No test weakening."
+    },
+    "ui": {
+      "job": 142231512144,
+      "lines": "3276-3286",
+      "test": {
+        "path": "docs/apps/zipple/n2-n5/local-workspaces.test.mjs",
+        "blob": "a18ddf927268ad3abcb1f5360851338ccd95313e",
+        "lines": "47-58"
+      },
+      "diagnostic": "Timeout at line 56 for notification Ticket terminé, after exact API history assertion. UI/read-model mismatch or selector/rendering race; root cause not yet proven.",
+      "next": "Compare code and API data, assert rendered label/state and read/unread/navigation; do not blindly increase timeout."
+    },
+    "apk": {
+      "run": 46527273713,
+      "job": 142231511137,
+      "lines": "849-905",
+      "diagnostic": "Gradle cannot resolve multiple dependencies including ASM 9.6; build failed before APK.",
+      "next": "Inspect repository/network responses, pinned dependency resolution and caches; no version upgrade or blind rerun."
+    }
+  },
+  "security": {
+    "run": 46195417708,
+    "sha": "6695cd101d573862052a1beb3b35d1602d652fbd",
+    "job": 141135755353,
+    "lines": "2180-2224",
+    "diagnostic": "ADB emulator-5554 missing; TCP connection refused; timeout waiting for boot. Historical SHA, not current.",
+    "next": "Verify KVM/emulator launch output, process health, boot completion and current runner; hardware assertion not reached; no blind rerun."
+  },
+  "cotiz": {
+    "run": 46450613615,
+    "sha": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+    "job": 141959789676,
+    "lines": "2241-2247",
+    "observed_passes": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05"
+    ],
+    "failed": "T06",
+    "diagnostic": "record \"o\" has no field \"cycle_id\"",
+    "static_sources": [
+      {
+        "path": "docs/cotiz/b3/candidat-metier/residual-paths.sql",
+        "blob": "3d8990280202b1b7bd990fb6caa12adf73edba4e",
+        "lines": "68,72,81-89",
+        "finding": "PL/pgSQL variable o receipts%rowtype shadows SQL alias o in obligation join; direct cause candidate strongly supported; confirm in isolated bench."
+      },
+      {
+        "path": "docs/cotiz/b2/candidat-2026-11-29/finance.sql",
+        "blob": "f83246c75614097feda34770b6003c1fae7ba224",
+        "lines": "7-9",
+        "finding": "Obligations table actually declares cycle_id, member_id; do not invent migration for missing column."
+      },
+      {
+        "path": "docs/cotiz/b3/candidat-metier/completion.sql",
+        "blob": "9225f23b5a57c2a03f7213308aebbf3d509722e7",
+        "lines": "77-82,110,238-239",
+        "finding": "Other obligation references to audit for alias conflicts."
+      }
+    ],
+    "next": "Only when COTIZ B3 authorized after B1/B2/DRAW: rename receipt variable and/or alias distinctly, verify unchanged semantics; isolated T06 plus T01-T05, idempotence, partially paid, reversed/contested and wrong group/role; no global conflict setting change."
+  },
+  "limitations": [
+    "No new test, migration, payment, hosted action or product code change.",
+    "No actual proof of correction; successful job logs and artifacts not inspected; historical NS labels not current proof.",
+    "COTIZ B3 evidence does not authorize bypass of DRAW B2 or any preceding gate."
+  ]
+}

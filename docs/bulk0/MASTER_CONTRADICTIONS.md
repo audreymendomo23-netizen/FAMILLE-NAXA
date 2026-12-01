@@ -53,3 +53,11 @@ La décision BULK0-EXT-001 lève l'obligation d'activer les consoles externes av
 - C45 : expanded contracts runtime validator still excludes WideMeet; UUID syntax ≠ authorization; do not copy blanket acceptance.
 - C46 : offline-web 0.1.0 same version but different code/exports (6 vs 352 lines), protected scope and lease plus NS-specific subscription hold. Inspect dependencies, consumers and receipt scope before adaptation.
 - C47 : root settings four variants; WideMeet registration only own snapshot; no exact standard lockfile/wrapper path detected, so dependency reproducibility not proven. Scheduler unique name uses channel/hour/minute not tenant/account; validate revocation and cancellation.
+
+## C48–C53 — Journaux historiques et code exact
+- C48 : NAXA SERVICES 44 jobs = 43 critères + collecte verte; 8/43 critères verts, 35 échecs. BLOCKED_EXTERNAL n'exonère pas W des sous-preuves constructibles. Voir evidence/historical-failure-diagnostics.json.
+- C49 : ZIPPLE gateway 186 actions vs 180 dans qa-waves; six actions de sauvegarde absentes. Quatre shards s'arrêtent au même précontrôle; aucune preuve de 4 défauts Edge distincts. Ne pas affaiblir assertion.
+- C50 : ZIPPLE API historique vérifie ticket_done/ticket_in_progress/ticket_open avant timeout UI; inspecter projection et rendu, pas de simple hausse du délai.
+- C51 : ZIPPLE APK dépendances non résolues et SECURITY émulateur absent; échecs préconditions distincts du métier, pas de vert par défaut ni montée de version aveugle.
+- C52 : COTIZ T06 record o sans cycle_id vs colonne déclarée dans finance.sql; residual-paths.sql alias o et variable o receipts%rowtype. Hypothèse fortement étayée, à confirmer localement après GO B3, sans migration inutile.
+- C53 : prompt maître COTIZ impose 48 lots et matrice 61 critères, six portes; 5 assertions Trust vertes historiques ne lèvent ni T06 ni DRAW ni B1/B2. Aucune extension de périmètre.

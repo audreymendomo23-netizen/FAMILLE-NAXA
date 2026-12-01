@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -47,7 +47,10 @@
     "7 complete static files for admin/support/restore and assertions; exact blobs, limitations and donor adaptation",
     "Exact full SQL/Edge/Pages path inventories for 8 nontruncated snapshots: 519 SQL, 88 Supabase function-root and 3 Pages function-root entries; counts per snapshot, not unique modules",
     "10 run-level exact SHA, 6 matching pinned heads, 4 historical; NS 44 jobs 9/35; 108 observed jobs total 65/43",
-    "8 variant package paths, 16 blobs lexical exports/tests; selected semantic review contracts/briefing/billing/offline; 8 root settings 4 distinct blobs"
+    "8 variant package paths, 16 blobs lexical exports/tests; selected semantic review contracts/briefing/billing/offline; 8 root settings 4 distinct blobs",
+    "43 failed-job logs inspected by bounded diagnostics: all 35 NS criterion failures plus 8 other failed jobs; NS 8/43 criteria successful + collection job",
+    "ZIPPLE gateway/waves exact static diff 186 exposed vs 180 registered; six backup actions missing; four shards share preflight assertion; UI locator, APK dependency and SECURITY boot diagnostics",
+    "COTIZ Trust T06 exact log and SQL alias collision candidate; finance declares cycle_id; full COTIZ master prompt 89 lines read"
   ],
   "registers": [
     {
@@ -132,11 +135,10 @@
     }
   ],
   "next": [
-    "Read remaining CDC/continuity exact line ranges and consolidate requirements by original ID; prioritize actual closure not more indexes",
-    "Complete semantic SQL/RPC/Edge declarations and roles; match exact live catalogue signatures without mutation",
-    "Audit source imports and consumer compatibility for 8 package variants; lockfile/toolchain and root Gradle reproducibility",
-    "Read existing failed-run logs and assertions, map requirement to code and existing tests; no dispatch",
-    "Finalize external handover W/E/R, permission/branch governance, WideMeet master/branch and JOBLY sources"
+    "Continue uncovered CDC/continuity line ranges; consolidate original requirement IDs and W/E/R, do not reread unchanged COTIZ master prompt",
+    "Map remaining source imports, contracts, SQL/RPC signatures, effective grants and exact live catalogue without mutation",
+    "Use historical-failure-diagnostics.json as targeted future correction plan; do not dispatch in BULK0 or reopen COTIZ B3 before DRAW and preceding gates",
+    "Complete donor compatibility, external handover and branch governance; no GO until critical prerequisites closed or explicitly arbitrated"
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -146,21 +148,21 @@
   ],
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
-    "documentation": "partial_widemeet_cdc_extension_full_loyable_sections",
+    "documentation": "partial_widemeet_and_cotiz_prompt_full_remaining_cdc_continuity_open",
     "contradictions": "partial_47_contradictions",
     "branches": "inventory_relations_verified_canonical_selection_open",
     "recovery": "partial_transversal_static_donors",
     "specificities": "open",
     "dependencies": "partial_variant_exports_and_root_settings",
     "access_variables": "partial_external_handover_and_workflow_env_sample",
-    "recipes": "partial_exact_run_heads_ns_full_pagination_assertions_pending",
+    "recipes": "partial_all_43_failed_job_logs_diagnosed_success_logs_artifacts_and_full_mapping_pending",
     "security": "partial_admin_support_restore_contracts",
     "permissions": "partial_path_ownership_proposed_branch_authorization_pending",
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "91fff96f39a6946c5578662654396e57c9d2fd9a",
-  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification.",
+  "checkpoint_parent": "29a0d8eae238f59cafce861e70c07826535a22ad",
+  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification. Checkpoint v10: all 43 previously observed failed-job logs diagnosed; partial operations enriched, no additional full closure.",
   "operations": [
     {
       "id": "A01",
@@ -194,8 +196,8 @@
       "id": "A05",
       "label": "Contradictions",
       "status": "PARTIAL",
-      "evidence": "MASTER_CONTRADICTIONS.md",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "A06",
@@ -334,8 +336,8 @@
       "id": "B13",
       "label": "Risques",
       "status": "PARTIAL",
-      "evidence": "MASTER_CONTRADICTIONS.md",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "B14",
@@ -523,36 +525,36 @@
       "id": "E02",
       "label": "Redondances",
       "status": "PARTIAL",
-      "evidence": "MASTER_RECETTES.json",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "E03",
       "label": "Couverture manquante",
       "status": "PARTIAL",
-      "evidence": "MASTER_RECETTES.json",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "E04",
       "label": "Mapping code/tests",
       "status": "PARTIAL",
-      "evidence": "MASTER_FONCTIONNALITES.json",
-      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "E05",
       "label": "Faux positifs",
       "status": "PARTIAL",
-      "evidence": "MASTER_RECETTES.json",
-      "criterion_or_limit": "BOOTIK payment counterexamples specified from source; exhaustive assertion audit pending"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "E06",
       "label": "Faux négatifs",
       "status": "PARTIAL",
-      "evidence": "MASTER_RECETTES.json",
-      "criterion_or_limit": "BOOTIK payment counterexamples specified from source; exhaustive assertion audit pending"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "E07",
@@ -565,15 +567,15 @@
       "id": "E08",
       "label": "Bancs SQL",
       "status": "PARTIAL",
-      "evidence": "evidence/backend-lexical-sample.json",
-      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "E09",
       "label": "Android",
       "status": "PARTIAL",
-      "evidence": "evidence/android-assertion-sample.json",
-      "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "E10",
@@ -607,15 +609,15 @@
       "id": "E14",
       "label": "Non-régression",
       "status": "PARTIAL",
-      "evidence": "MASTER_NON_REGRESSION.json",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "E15",
       "label": "Rapport",
       "status": "PARTIAL",
-      "evidence": "evidence/historical-ci-jobs.json",
-      "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "F01",
@@ -698,8 +700,8 @@
       "id": "F12",
       "label": "Finances",
       "status": "PARTIAL",
-      "evidence": "MASTER_DECISIONS.md",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "F13",
@@ -838,15 +840,15 @@
       "id": "H07",
       "label": "CI",
       "status": "PARTIAL",
-      "evidence": "MASTER_RECETTES.json",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "H08",
       "label": "Tests ciblés",
       "status": "PARTIAL",
-      "evidence": "MASTER_EXECUTION.md",
-      "criterion_or_limit": "Prepared policy or path list only; actual authorization/coverage/CI proof pending"
+      "evidence": "evidence/historical-failure-diagnostics.json",
+      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
     },
     {
       "id": "H09",

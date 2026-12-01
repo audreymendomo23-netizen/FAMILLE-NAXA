@@ -103,5 +103,42 @@
     "handover": "evidence/external-handover.json",
     "work_count": "External manual activation only outside W; all implementable/local proof remains W",
     "release_status": "separate, unknown until actual proof"
+  },
+  "historical_diagnostics": {
+    "file": "evidence/historical-failure-diagnostics.json",
+    "items": [
+      {
+        "app": "ZIPPLE",
+        "cause": "six backup actions absent from wave manifest",
+        "status": "static_cause_confirmed",
+        "next": "add actions and qualify all affected assertions only after GO"
+      },
+      {
+        "app": "ZIPPLE",
+        "cause": "notification DOM timeout after API history assertion",
+        "status": "root_cause_pending"
+      },
+      {
+        "app": "ZIPPLE",
+        "cause": "Gradle dependency resolution",
+        "status": "environment_cause_pending_detail"
+      },
+      {
+        "app": "NAXA SECURITY",
+        "cause": "emulator boot timeout",
+        "status": "historical_environment_failure"
+      },
+      {
+        "app": "COTIZ",
+        "cause": "PL/pgSQL receipt variable and obligation alias collision",
+        "status": "strong_static_candidate",
+        "next": "confirm after B1/B2/DRAW and B3 authorization"
+      },
+      {
+        "app": "NAXA SERVICES",
+        "cause": "35 historical criterion statuses classified",
+        "status": "W/E split pending"
+      }
+    ]
   }
 }
