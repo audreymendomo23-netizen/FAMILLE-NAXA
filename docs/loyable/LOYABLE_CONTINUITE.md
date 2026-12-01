@@ -2237,3 +2237,30 @@ Révision b82ff9b3 : 4/4 campagnes correctives Android/Web/Firebase/émulateur/n
 
 ### N4 — correction de l'assertion de ventilation — 01/12/2026
 Révision 2039eaec : 10/11 jobs SUCCESS, 1 FAILURE (browser 142897905804, run 46718722948), aucun en cours. N0 4/4, Chromium 4/4, natif 1/1, HTTP 1/1. Le journal confirme actual [5000,20000,30000], expected [5000,5000,10000,20000,30000]. Contradiction isolée : schema.sql sépare kind='rent' et kind='opening_arrears' ; property-finance.tsx et PropertyFinance.kt filtrent tous deux les échéances kind='rent' pour le KPI mensuel. Le scénario paie 10k déclaration et 5k ventilation sur arriéré d'ouverture, 5k ventilation sur loyer ordinaire de janvier, 20k+30k sur loyer décembre ; avance affectée 5k sur arriéré d'ouverture. Total 70k cash, dont 55k loyers ordinaires (110% si même mois) et 15k arriérés ; 5k d'avance sans nouveau cash. Assertion corrigée par catégorie, solde arriéré 60k, contrôle de total, conservation des contrôles calendrier/UI/persistance. Aucune modification métier, SQL ou Cloudflare. Relance par push, pas de vert anticipé.
+
+
+## État de référence CTO — clôture qualification N4 — 01/12/2026
+Cette synthèse de reprise prévaut sur les couleurs historiques pour les points explicitement requalifiés ci-dessous. Révision qualifiée 0bb6f43ddeb0cdad6814aa9922ac2b1800a345c8. Les quatre campagnes sont terminées SUCCESS : N0 46721572636 (4/4), N1 Auth 46721572314 (2/2), Chromium 46721572313 (4/4), natif réel 46721572622 (1/1). Total 11/11 verts, 0 jaunes, 0 rouges dans cette campagne. Journal navigateur 142908096925 : LOYABLE_N4_MONTH_TARGET_CLOCK_INDEPENDENT_PASS à 19:08:28Z, LOYABLE_N4_CAP17_19_21_REPORT_BROWSER_PASS, LOYABLE_N4_CAP16_DUE_WHATSAPP_BROWSER_PASS, LOYABLE_N4_CAP22_RENEWAL_BROWSER_PASS, LOYABLE_N4_CAP20_JOURNAL_SHARE_BROWSER_PASS, LOYABLE_N4_BROWSER_PASS à 19:08:32Z. Le défaut de recette financière est fermé ; le KPI conserve la distinction loyers ordinaires 55k / arriérés 15k, 5k d'avance affectée sans nouvel encaissement. Aucun changement métier ni Cloudflare.
+
+### Registre opérationnel des couleurs (périmètres distincts)
+| Point | Couleur | Preuve / condition restante |
+|---|---|---|
+| N0 isolation, SLA, politiques, non-régression | 🟢 | 4/4 sur 0bb6f43d |
+| N1 Auth HTTP et navigateur | 🟢 | 2/2 sur 0bb6f43d, environnement local |
+| N4 recette financière et objectif mensuel | 🟢 | marqueurs ci-dessus, job 142908096925 |
+| Matrice Chromium | 🟢 | 4/4 sur 0bb6f43d |
+| Parcours natifs Android | 🟢 | 1/1 sur 0bb6f43d |
+| Fondation Web/Android, Firebase compilation, émulateur | 🟢 | campagne corrective b82ff9b3, 4/4 workflows historiques ; pas de preuve de livraison signée |
+| Socle PostgreSQL hébergé, ACL/RLS | 🟢 | dernier audit 137 tables, 115 fonctions, 44 triggers, zéro table sans RLS |
+| Infrastructure Storage privée | 🟢 | 2 buckets privés et restrictions vérifiées, distinct de la recette réelle des octets |
+| Edge loyable-auth et Marketplace direct | 🟢 | HTTP 200 dernier contrôle, requête 47 ; qualification directe 4/4 |
+| Raccordement Cloudflare Pages production | 🔴 | dernier contrôle HTTP 503 requête 46 ; deux variables existantes selon porteur, cause exacte non établie ; non retesté dans cette passe |
+| Textes légaux et premier opérateur hébergé | 🟡 | 0/8 documents approuvés et 0 opérateur au dernier audit, bootstrap préparé non exécuté |
+| Authentification réelle Web/Android hébergée | 🟡 | dépend du raccordement et de l'initialisation ; tests locaux verts distincts |
+| CAP35 Drive et restauration hébergée réelle | 🟡 | acquis locaux conservés ; OAuth réel, octets Storage et restauration effective à qualifier |
+| CAP36 Gemini et widget IA hébergés | 🟡 | déterministe qualifié historiquement ; activation Gemini désactivée au dernier déploiement, fournisseur et secrets à vérifier |
+| Notifications FCM/mail, transports NAXA, RTC/TURN | 🟡 | code/recettes locales acquis selon périmètre ; livraison et configurations externes non qualifiées en réel |
+| B7 global rejoué sur révision finale | 🟡 | acquis historiques conservés, pas de campagne B7 complète sur 0bb6f43d |
+| B8 APK signé permanent | 🟡 | preuve de signature/livraison réelle non acquise |
+
+Conclusion : clôture 100% de la campagne corrective N4/CI, pas de clôture intégrale de l'installation production. Ne pas confondre les 11 jobs CI avec l'ensemble des critères du cahier des charges ou les qualifications externes. Aucune intervention sur les autres produits. Prochain point rouge : Cloudflare, sans rouvrir N4 qualifié.
