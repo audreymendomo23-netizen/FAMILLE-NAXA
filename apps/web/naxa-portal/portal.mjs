@@ -16,4 +16,76 @@ const faq=document.querySelector('#faq-search');if(faq){const entries=[...docume
 
 const academy=document.querySelector('#academy-search');if(academy){const rows=[...document.querySelectorAll('#academy-guides li')],status=document.querySelector('#academy-count');academy.addEventListener('input',()=>{let n=0;for(const row of rows){row.hidden=!normalize(row.textContent).includes(normalize(academy.value));if(!row.hidden)n++;}status.textContent=n?n+' '+T(n===1?'guide':'guides'):T('Aucun guide trouvé.');});}
 
-const track=document.querySelector('.showcase-track');if(track){const links=[...document.querySelectorAll('.showcase-nav a')];const panels=[...track.children];const update=()=>{let closest=panels.reduce((a,b)=>Math.abs(b.getBoundingClientRect().left-track.getBoundingClientRect().left)<Math.abs(a.getBoundingClientRect().left-track.getBoundingClientRect().left)?b:a);links.forEach(a=>a.getAttribute('href')==='#'+closest.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));};links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const panel=document.getElementById(a.hash.slice(1));if(panel){track.scrollTo({left:panel.offsetLeft-track.firstElementChild.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}));track.addEventListener('scroll',update,{passive:true});update();}if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal-in');observer.unobserve(e.target);}}),{threshold:.15});document.querySelectorAll('main .section').forEach(s=>observer.observe(s));}
+const track=document.querySelector('.showcase-track');if(track){const links=[...document.querySelectorAll('.showcase-nav a')];const panels=[...track.children];const update=()=>{let closest=panels.reduce((a,b)=>Math.abs(b.getBoundingClientRect().left-track.getBoundingClientRect().left)<Math.abs(a.getBoundingClientRect().left-track.getBoundingClientRect().left)?b:a);links.forEach(a=>a.getAttribute('href')==='#'+closest.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));};links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const panel=document.getElementById(a.hash.slice(1));if(panel){track.scrollTo({left:panel.offsetLeft-track.firstElementChild.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}));track.addEventListener('scroll',update,{passive:true});update();}
+// Individual editorial reveals, adapted from the approved CEO site.
+// Different start times; softer motion, no layout changes or nested animations.
+(()=>{
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  if(motion.matches||!('IntersectionObserver' in window)||typeof Element.prototype.animate!=='function')return;
+  const DURATION=750, STAGGER=180, SHIFT=8;
+  const candidates=[...document.querySelectorAll('main h1,main h2,main h3,main p,main figure,main .directory-row,main .sector-row,main .guide-list>li,main details,main .action,main .showcase-nav a,main .product-logo')]
+    .filter(el=>!el.closest('form,[aria-live],[role="status"]'));
+  const targets=candidates.filter(el=>!candidates.some(parent=>parent!==el&&parent.contains(el)));
+  const pending=new Map(), running=new Map();
+  let observer, timer=0, frame=0, nextStart=0, disabled=false;
+  const visible=el=>{
+    if(el.closest('[hidden]'))return false;
+    const r=el.getBoundingClientRect();
+    const top=Math.max(0,document.querySelector('.site-header')?.getBoundingClientRect().bottom||0);
+    if(!(r.width>0&&r.height>0&&r.bottom>top&&r.top<innerHeight&&r.right>0&&r.left<innerWidth))return false;
+    const track=el.closest('.showcase-track');
+    if(!track)return true;
+    const t=track.getBoundingClientRect();
+    return r.right>t.left&&r.left<t.right&&r.bottom>t.top&&r.top<t.bottom;
+  };
+  const showNow=el=>{
+    const a=pending.get(el)||running.get(el);
+    pending.delete(el);running.delete(el);observer?.unobserve(el);
+    a?.cancel();
+  };
+  function disable(){
+    if(disabled)return;
+    disabled=true;clearTimeout(timer);if(frame)cancelAnimationFrame(frame);
+    observer?.disconnect();
+    for(const el of [...pending.keys(),...running.keys()])showNow(el);
+    window.removeEventListener('scroll',schedule,true);
+    window.removeEventListener('resize',schedule);
+    document.removeEventListener('focusin',onFocus);
+    motion.removeEventListener?.('change',onMotion);
+  }
+  function onMotion(){if(motion.matches)disable();}
+  function onFocus(e){for(const el of [...pending.keys(),...running.keys()])if(el.contains(e.target))showNow(el);}
+  function schedule(){
+    if(disabled||frame)return;
+    frame=requestAnimationFrame(()=>{frame=0;pump()});
+  }
+  function pump(){
+    if(disabled)return;
+    if(motion.matches){disable();return;}
+    clearTimeout(timer);timer=0;
+    for(const el of running.keys())if(!visible(el))showNow(el);
+    const next=targets.find(el=>pending.has(el)&&visible(el));
+    if(!next)return;
+    const now=performance.now();
+    if(now<nextStart){timer=setTimeout(schedule,Math.max(16,nextStart-now));return;}
+    const a=pending.get(next);pending.delete(next);running.set(next,a);observer.unobserve(next);
+    a.onfinish=()=>{if(running.get(next)===a){running.delete(next);a.cancel();}};
+    a.play();nextStart=now+STAGGER;
+    timer=setTimeout(schedule,STAGGER);
+  }
+  try{
+    observer=new IntersectionObserver(schedule,{threshold:0});
+    for(const el of targets){
+      // The paused effect keeps the underlying DOM and focus order intact.
+      const a=el.animate([{opacity:0,transform:'translateY('+SHIFT+'px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:DURATION,easing:'cubic-bezier(.25,.46,.45,.94)',fill:'both'});
+      pending.set(el,a);a.pause();a.currentTime=0;observer.observe(el);
+    }
+    window.addEventListener('scroll',schedule,{capture:true,passive:true});
+    window.addEventListener('resize',schedule,{passive:true});
+    document.addEventListener('focusin',onFocus);
+    motion.addEventListener?.('change',onMotion);
+    schedule();
+  }catch(error){disable();}
+})();
+
