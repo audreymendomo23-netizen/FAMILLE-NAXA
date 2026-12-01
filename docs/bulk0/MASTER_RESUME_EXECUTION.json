@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -63,7 +63,9 @@
     "evidence/historical-security-jobly-reconciliation-24.json",
     "BULK0-SCOPE-20261201: eight targets plus NAXA donor; other non-target audits not mandatory; JOBLY missing code nonblocking",
     "evidence/naxa-donor-audit-26.json",
-    "evidence/remaining-operations-26.json"
+    "evidence/remaining-operations-26.json",
+    "evidence/continuity-review-27.json",
+    "evidence/naxa-donor-audit-27.json"
   ],
   "registers": [
     {
@@ -148,9 +150,9 @@
     }
   ],
   "next": [
-    "Read remaining continuity semantic ranges and complete NAXA donor exact source/test review; do not require JOBLY.",
-    "Use remaining-operations-26.json for all 79 partial IDs; perform source/test mapping and external handover in independent batches; freeze W/E/R denominators.",
-    "Resolve branch/path authority, release guards and WideMeet selection; no Work GO until preparation gates are satisfied or explicitly arbitrated."
+    "Complete semantic review of seven remaining continuity documents, bounded exact ranges; BOOTIK already fully read.",
+    "Complete NAXA donor relevant current normative/source/test review using prior 210-path inventory and checkpoint26/27 evidence, not other portfolio apps.",
+    "Then finish atomic CDC-to-code/test mapping, W/E/R and governance; no CI, construction, publication, migration or spend."
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -160,10 +162,10 @@
   ],
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
-    "documentation": "A01 closed; eight continuity semantic reviews and NAXA donor audit pending; JOBLY optional nonblocking",
-    "contradictions": "partial_102_recorded",
+    "documentation": "A01 closed; BOOTIK continuity full semantic 1/8; seven remaining targeted; NAXA donor 12 additional static sources and historical limits; JOBLY optional",
+    "contradictions": "partial_109_recorded",
     "branches": "full_exact_tree_diff_ready_canonical_selection_and_authorization_open",
-    "recovery": "8_targeted_crosswalks_plus_13_NAXA_donor_files_static_no_exhaustive_compatibility",
+    "recovery": "partial_BOOTIK_full_continuity_and_12_additional_NAXA_sources",
     "specificities": "eight_primary_CDC_normative_routing_recorded_technical_mapping_pending",
     "dependencies": "partial_8_entrypoint_imports_resolved_candidate_paths_transitive_pending",
     "access_variables": "partial_8_additional_workflow_scans_external_handover_not_complete",
@@ -173,7 +175,7 @@
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "5a0165ef2d03779ab145827716b65e00c50df946",
+  "checkpoint_parent": "bfed45cffc079018a7a5e77a99d93923eeaea2a1",
   "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification. Checkpoint v10: all 43 previously observed failed-job logs diagnosed; partial operations enriched, no additional full closure. Checkpoint v11: A10 exact source index, H04 full tree diff and H05 exact-blob dedup optimization closed; no global semantic or application qualification.",
   "operations": [
     {
@@ -187,15 +189,15 @@
       "id": "A02",
       "label": "Lire 8 continuités",
       "status": "PARTIAL",
-      "evidence": "evidence/continuity-source-crosswalk-24.json",
-      "criterion_or_limit": "8 full continuity texts fetched and scanned, 8792 lines, pinned blobs match; selected final excerpts examined, full semantic read pending"
+      "evidence": "evidence/continuity-review-27.json",
+      "criterion_or_limit": "BOOTIK 564/564 full semantic read; seven other continuities exact lexical scan and targeted excerpts, full semantic review pending"
     },
     {
       "id": "A03",
       "label": "NAXA/JOBLY",
       "status": "PARTIAL",
-      "evidence": "evidence/naxa-donor-audit-26.json",
-      "criterion_or_limit": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains."
+      "evidence": "evidence/naxa-donor-audit-27.json",
+      "criterion_or_limit": "12 additional NAXA donor files inspected, 5 full and 7 targeted; actual donor semantic corpus and consumer mapping incomplete; JOBLY nonblocking"
     },
     {
       "id": "A04",
@@ -208,15 +210,15 @@
       "id": "A05",
       "label": "Contradictions",
       "status": "PARTIAL",
-      "evidence": "evidence/naxa-donor-audit-26.json",
-      "criterion_or_limit": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains."
+      "evidence": "evidence/continuity-review-27.json",
+      "criterion_or_limit": "109 contradictions recorded; remaining audit pending"
     },
     {
       "id": "A06",
       "label": "Obsolescences",
       "status": "PARTIAL",
-      "evidence": "evidence/naxa-donor-audit-26.json",
-      "criterion_or_limit": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains."
+      "evidence": "evidence/naxa-donor-audit-27.json",
+      "criterion_or_limit": "Historical NAXA CDC precedence and later donor evolutions reconciled in targeted scope"
     },
     {
       "id": "A07",
@@ -341,8 +343,8 @@
       "id": "B12",
       "label": "Meilleurs donneurs",
       "status": "PARTIAL",
-      "evidence": "evidence/naxa-donor-audit-26.json",
-      "criterion_or_limit": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains."
+      "evidence": "evidence/naxa-donor-audit-27.json",
+      "criterion_or_limit": "Prior donor source/test candidate coverage enriched, full compatibility pending"
     },
     {
       "id": "B13",
@@ -355,8 +357,8 @@
       "id": "B14",
       "label": "Compatibilité exhaustive",
       "status": "PARTIAL",
-      "evidence": "evidence/naxa-donor-audit-26.json",
-      "criterion_or_limit": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains."
+      "evidence": "evidence/naxa-donor-audit-27.json",
+      "criterion_or_limit": "Consumer compatibility not certified"
     },
     {
       "id": "C01",
@@ -551,8 +553,8 @@
       "id": "E04",
       "label": "Mapping code/tests",
       "status": "PARTIAL",
-      "evidence": "evidence/naxa-donor-audit-26.json",
-      "criterion_or_limit": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains."
+      "evidence": "evidence/naxa-donor-audit-27.json",
+      "criterion_or_limit": "Additional donor assertions 221/284, support structural and security source; no execution"
     },
     {
       "id": "E05",
@@ -684,8 +686,8 @@
       "id": "F08",
       "label": "Sessions",
       "status": "PARTIAL",
-      "evidence": "evidence/naxa-donor-audit-26.json",
-      "criterion_or_limit": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains."
+      "evidence": "evidence/naxa-donor-audit-27.json",
+      "criterion_or_limit": "Historical Auth revocation counterexample and bearer scope remain to map"
     },
     {
       "id": "F09",
@@ -712,8 +714,8 @@
       "id": "F12",
       "label": "Finances",
       "status": "PARTIAL",
-      "evidence": "evidence/naxa-donor-audit-26.json",
-      "criterion_or_limit": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains."
+      "evidence": "evidence/naxa-donor-audit-27.json",
+      "criterion_or_limit": "Distinct actor vs device and dual SMS evidence, target-specific mapping pending"
     },
     {
       "id": "F13",

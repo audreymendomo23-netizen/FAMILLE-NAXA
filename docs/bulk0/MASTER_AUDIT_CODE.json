@@ -250,5 +250,17 @@
     "evidence": "evidence/naxa-donor-audit-26.json",
     "files": 13,
     "status": "source and test assertions inspected, no runtime proof"
+  },
+  "donor_and_continuity_checkpoint_27": {
+    "sources": [
+      "evidence/continuity-review-27.json",
+      "evidence/naxa-donor-audit-27.json"
+    ],
+    "continuities_full": 1,
+    "remaining": 7,
+    "additional_naxa_files": 12,
+    "naxa_full": 5,
+    "naxa_targeted": 7,
+    "status": "partial"
   }
 }

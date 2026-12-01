@@ -434,5 +434,16 @@
       "storage export not restore"
     ],
     "status": "not executed"
+  },
+  "donor_assertion_checkpoint_27": {
+    "source": "evidence/naxa-donor-audit-27.json",
+    "assertions": [
+      "221 stock mutation and role tests stronger than structural 220",
+      "284 POS side effects and idempotent conflicts",
+      "support agent test structural only",
+      "MediaMTX source no physical or active eviction proof",
+      "historical Auth ancestor rejection != family revocation"
+    ],
+    "status": "not executed"
   }
 }

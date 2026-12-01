@@ -47,3 +47,7 @@ BULK0-SCOPE-20261201 : huit applications cibles inchangées; NAXA est explicitem
 
 ## Checkpoint 26 — plan de clôture du BULK 0
 evidence/remaining-operations-26.json est la file des 79 opérations restantes, IDs exacts et preuves de fermeture attendues. Priorités proposées P0 critique, P1 préparation parallèle. Traiter A02/A03, audit source/test et remise externe en parallèle logique; converger vers A07, C/E/F et G. Les configurations manuelles E ne bloquent pas W si fiche et preuve locale complètes. Ne pas relire les 8 CDC ni les fichiers NAXA déjà couverts; reprendre evidence/naxa-donor-audit-26.json. Pas de changement de statut faute de preuve terminale.
+
+
+## Checkpoint 27 — point 1 reprise exacte
+Ne pas relire BOOTIK continuité blob a01a08c6012fca50ce4d2d9381f72a669948230e ni les huit CDC principaux. evidence/continuity-review-27.json identifie les sept continuités encore partielles et le scan de leurs préfixes; lire les plages restantes sémantiquement en petits lots non tronqués. evidence/naxa-donor-audit-27.json fournit 12 sources NAXA additionnelles, poursuivre uniquement les candidats utiles non couverts, pas d'audit autres solutions. A02/A03 encore PARTIAL; aucune promesse de 100% sur lexical. Aucun CI ou code métier.

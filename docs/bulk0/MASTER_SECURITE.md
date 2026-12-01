@@ -26,3 +26,7 @@ evidence/historical-security-jobly-reconciliation-24.json. Préserver les garde-
 
 ## Checkpoint 26 — NAXA donneur
 evidence/naxa-donor-audit-26.json : bearer vérifié serveur et client RLS sans fallback service-role; ajouter preuve app/session/device. Agent actif/consentement/grant ne remplace pas scope ticket/app/org ni MFA. Offline revalidation droits et immutabilité du payload; tests structurels 220/272 non assimilés à preuve complète. SMS double source indépendante, pas de SMS brut, revue manuelle pour preuve incomplète; dernier contrat et arbitrage cible prévalent.
+
+
+## Checkpoint 27 — NAXA : indépendance preuve et média
+evidence/naxa-donor-audit-27.json : rapprochement SMS NAXA 17/11 deux flux, ref normalisée, hash distinct, bénéficiaire et fenêtre, acteurs distincts; corps du trigger ne suffit pas à prouver matériel distinct. Ne pas importer durée/periodicité ni automatique si CDC cible demande décision humaine. MediaMTX : publication distincte lecture, token hash/expiration/chemin, fraîcheur gateway, installation et droits; adapter pharmacie à org/site/zone, vérifier active eviction et matériel. Support notifications neutres, auteur distinct, affectation; test structurel non runtime. Ancienne révocation famille refresh à prouver sur consommateur; aucun appel réseau/media/test lancé.

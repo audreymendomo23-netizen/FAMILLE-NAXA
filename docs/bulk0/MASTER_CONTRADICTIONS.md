@@ -128,3 +128,14 @@ Sources evidence/historical-security-jobly-reconciliation-24.json, evidence/cont
 - C101 : permission agent générale ne prouve pas droit sur ticket et tenant; pas d'héritage Gmail.
 - C102 : export Storage avec empreintes mais restore_tested=false ne prouve pas restauration; ne jamais exécuter export global en BULK0.
 Preuves evidence/naxa-donor-audit-26.json.
+
+
+## Checkpoint 27 — C103–C109
+- C103 : historique BOOTIK inventaire JOBLY/anciens prérequis vs BULK0-SCOPE-20261201 : pas de ZIP obligatoire, aucune suppression d'exigence cible.
+- C104 : BOOTIK offline 1–15 min vs NAXA 7j : respecter politique cible et revalidation, pas de durée donneur par défaut.
+- C105 : NAXA ancien CDC contient clause de préséance mais en-tête l'abroge explicitement; ne pas importer OTP/pharmacie/exclusion livraison historique.
+- C106 : trigger NAXA distinct actor parle de deux appareils; le corps contrôle les identités d'acteurs, pas identité physique; vérifier indépendance réelle dans chaîne complète, ne pas déduire preuve appareil du texte d'erreur.
+- C107 : 221 et 284 fournissent des assertions mutations/effets/rejeu là où 220/272 sont surtout structurels; conserver tous sans déduire succès d'exécution.
+- C108 : NAXA Replay ancien rejet refresh ancêtre sans révocation descendante vs test de paire valide/HTTP; tester famille de session et nettoyage, ne pas attribuer ancien défaut au HEAD actuel sans preuve.
+- C109 : MediaMTX autorisation publication/lecture et installation approuvée ne prouvent ni éviction active ni matériel réel; adapter scopes et tests LOYABLE, pas d'activation automatique.
+Références evidence/continuity-review-27.json, evidence/naxa-donor-audit-27.json.

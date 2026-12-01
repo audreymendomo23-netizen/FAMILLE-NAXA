@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-01",
+  "repo": "audreymendomo23-netizen/NAXA",
+  "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+  "rows": [
+    {
+      "path": "NAXA_Cahier_des_charges-1.md",
+      "blob": "258a51b2df5dd0bfaa87281b7be378eeb84f186c",
+      "lines": 116,
+      "reviewed": "1–116",
+      "coverage": "full",
+      "verdict": "HISTORICAL_ONLY",
+      "observation": "Header expressly supersedes older normative authority; no old OTP/email, no delivery, pharmacy/price/medical policy transferred to targets."
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES.md",
+      "blob": "5fcbe74bc997f9eca9af6ff85e41bcb2aa7bdea7",
+      "lines": 2733,
+      "reviewed": "1,11,16–22,28,46,65,93,97–162,2696–2727 selected",
+      "coverage": "targeted",
+      "verdict": "NORMATIVE_DONOR_ONLY",
+      "observation": "ERP primary, stock single truth, role isolation, Gmail support optional specifically approved in NAXA; not normative for targets."
+    },
+    {
+      "path": "docs/CONTINUITE_IA_NAXA.md",
+      "blob": "9bc27b6a7cbbca9ebfe6f5a4edd9b5dd8dfc1b77",
+      "lines": 1227,
+      "reviewed": "1185–1227 plus heading samples",
+      "coverage": "targeted",
+      "verdict": "HISTORICAL_LIMIT",
+      "observation": "18/11 Replay rejection ancestor refresh did not revoke current refresh, obsolete session cap trigger absent migration and test cleanup incomplete. Real auth/signup/recovery/OAuth not certified. No assertion current defect persists."
+    },
+    {
+      "path": "docs/E2E_CONTINUITE.md",
+      "blob": "5950bbe071468c74b114a05645daf750cbae6df4",
+      "lines": 1701,
+      "reviewed": "1650–1701 plus headings",
+      "coverage": "targeted",
+      "verdict": "HISTORICAL_LIMIT",
+      "observation": "28/11 Vercel READY and 637 tests on documented revision do not certify Go Live; HTTP external unavailable; B00 Auth revocation/push, B01 browser, B02 multi-org historical reserves."
+    },
+    {
+      "path": "supabase/migrations/20261117061242_partner_subscription_paired_sms_verification.sql",
+      "blob": "7bfecaff12cc681156c6e38b8a64915af5349a5e",
+      "lines": 486,
+      "reviewed": "85–145,290–370,430–486",
+      "coverage": "targeted",
+      "verdict": "ADAPT",
+      "observation": "Two active independently scoped evidence streams, normalized ref/amount/merchant destination/time/payee, distinct hashes, ambiguity pending, manual confirmation cannot appropriate evidence, no repeat ref; period and windows target-specific."
+    },
+    {
+      "path": "supabase/migrations/20261117061423_partner_subscription_sms_distinct_actor_guard.sql",
+      "blob": "3d756922a4f358a4330bfb648cb33715a8c10693",
+      "lines": 36,
+      "reviewed": "1–36",
+      "coverage": "full",
+      "verdict": "ADAPT",
+      "observation": "Trigger rejects same payer/confirming actor and inconsistent admin; message mentions two devices, body checks actors only. Separately verify actual device identity, independence and all call paths; no inference of defect in whole donor."
+    },
+    {
+      "path": "supabase/tests/221_offline_device_sync_mutations.sql",
+      "blob": "793d684d81d8a7235d71b7ab04b988ae762d1020",
+      "lines": 219,
+      "reviewed": "34–91,204–212 selected",
+      "coverage": "targeted",
+      "verdict": "ADAPT_TEST",
+      "observation": "Actual mutation candidate assertions with rollback fixture, positive permission, valid stock, unauthorized role rejected without operation; stronger than 220 structural alone, not new execution."
+    },
+    {
+      "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+      "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b",
+      "lines": 238,
+      "reviewed": "41–152,189–227 selected",
+      "coverage": "targeted",
+      "verdict": "ADAPT_TEST",
+      "observation": "Replay fixture asserts sale and stock/cash side effects, duplicate identical, price and insufficient stock conflict, no mutation on failure, closure; do not run on production or copy pharmacy fixture."
+    },
+    {
+      "path": "supabase/migrations/20261118193000_naxa_professional_support_notifications.sql",
+      "blob": "fcc2787d26f469f14e3648bdc19349055bc5ea98",
+      "lines": 37,
+      "reviewed": "1–37",
+      "coverage": "full",
+      "verdict": "ADAPT",
+      "observation": "Neutral notification for new central support ticket and requester reply; old admin recipient scope must be app/tenant/assignment correct in targets."
+    },
+    {
+      "path": "supabase/migrations/20261118211804_naxa_support_agent_message_author_and_reply_flow.sql",
+      "blob": "3bebeefd50038b2dd3852d2c47fd99855e708cda",
+      "lines": 142,
+      "reviewed": "17,41–46,93–120,136 selected",
+      "coverage": "targeted",
+      "verdict": "ADAPT",
+      "observation": "Agent permission and assignment checked; source separate author identity, private notification trigger; exact runtime not established."
+    },
+    {
+      "path": "supabase/tests/20261118_naxa_support_agent_message_author_and_reply_flow.sql",
+      "blob": "6b7b36b6de560a6613bf5cbd3a0529593fd5514e",
+      "lines": 40,
+      "reviewed": "1–40",
+      "coverage": "full",
+      "verdict": "ADAPT_TEST",
+      "observation": "Structural columns, constraint, function markers, grants and trigger; no real two agents, assignment revocation or delivery proof."
+    },
+    {
+      "path": "src/app/api/security/mediamtx/auth/route.ts",
+      "blob": "6704e38e9b602f81cd2529c5d09116ebca12785f",
+      "lines": 164,
+      "reviewed": "1–164",
+      "coverage": "full",
+      "verdict": "ADAPT",
+      "observation": "Separate publish/read, opaque hashed tokens, exact path, expiry, online gateway and connection freshness, approved legal/privacy installation and active promoter assignment. No pharmacy-specific IDs/visibility rules ported to LOYABLE; adapt to org/site/zone and verify revalidation/active eviction and physical device independently."
+    }
+  ],
+  "full": 5,
+  "targeted": 7,
+  "prior": "evidence/naxa-donor-audit-26.json",
+  "limits": [
+    "Not exhaustive donor audit; current NAXA normative 2733 lines and remaining donor sources not fully semantically reviewed. No evidence of new execution.",
+    "Do not transfer pharmacy commercial/medical rules, fixed periods, roles, external configurations or old OTP. No NAXA write."
+  ]
+}

@@ -544,5 +544,91 @@
     "scope": "read-only exact pinned NAXA ref",
     "status": "targeted not exhaustive",
     "next": "remaining donor candidates, later SMS/offline migrations and target compatibility; use existing queue."
+  },
+  "continuity_donor_checkpoint_27": {
+    "continuity": "evidence/continuity-review-27.json",
+    "naxa": "evidence/naxa-donor-audit-27.json",
+    "status": "PARTIAL_SEMANTIC_AND_DONOR_REVIEW",
+    "already_recovered_bootik": [
+      "ZIPPLE sync worker and session/PIN patterns",
+      "NAXA FEFO, stock normalization/inventory/transfers/cost, SMS dual evidence",
+      "NS scopes, session and accounting, CRM/attendance/notification/approvals",
+      "GRILLAD PDF/XLSX engines"
+    ],
+    "rule": "Verify existing target implementation and exact assertion coverage before reusing; do not reconstruct historical qualified subset. BOOTIK complete continuity; seven other continuities only selected semantic review.",
+    "naxa_candidates": [
+      {
+        "path": "NAXA_Cahier_des_charges-1.md",
+        "blob": "258a51b2df5dd0bfaa87281b7be378eeb84f186c",
+        "verdict": "HISTORICAL_ONLY",
+        "limit": "Header expressly supersedes older normative authority; no old OTP/email, no delivery, pharmacy/price/medical policy transferred to targets."
+      },
+      {
+        "path": "docs/CAHIER_DES_CHARGES.md",
+        "blob": "5fcbe74bc997f9eca9af6ff85e41bcb2aa7bdea7",
+        "verdict": "NORMATIVE_DONOR_ONLY",
+        "limit": "ERP primary, stock single truth, role isolation, Gmail support optional specifically approved in NAXA; not normative for targets."
+      },
+      {
+        "path": "docs/CONTINUITE_IA_NAXA.md",
+        "blob": "9bc27b6a7cbbca9ebfe6f5a4edd9b5dd8dfc1b77",
+        "verdict": "HISTORICAL_LIMIT",
+        "limit": "18/11 Replay rejection ancestor refresh did not revoke current refresh, obsolete session cap trigger absent migration and test cleanup incomplete. Real auth/signup/recovery/OAuth not certified. No assertion current defect persists."
+      },
+      {
+        "path": "docs/E2E_CONTINUITE.md",
+        "blob": "5950bbe071468c74b114a05645daf750cbae6df4",
+        "verdict": "HISTORICAL_LIMIT",
+        "limit": "28/11 Vercel READY and 637 tests on documented revision do not certify Go Live; HTTP external unavailable; B00 Auth revocation/push, B01 browser, B02 multi-org historical reserves."
+      },
+      {
+        "path": "supabase/migrations/20261117061242_partner_subscription_paired_sms_verification.sql",
+        "blob": "7bfecaff12cc681156c6e38b8a64915af5349a5e",
+        "verdict": "ADAPT",
+        "limit": "Two active independently scoped evidence streams, normalized ref/amount/merchant destination/time/payee, distinct hashes, ambiguity pending, manual confirmation cannot appropriate evidence, no repeat ref; period and windows target-specific."
+      },
+      {
+        "path": "supabase/migrations/20261117061423_partner_subscription_sms_distinct_actor_guard.sql",
+        "blob": "3d756922a4f358a4330bfb648cb33715a8c10693",
+        "verdict": "ADAPT",
+        "limit": "Trigger rejects same payer/confirming actor and inconsistent admin; message mentions two devices, body checks actors only. Separately verify actual device identity, independence and all call paths; no inference of defect in whole donor."
+      },
+      {
+        "path": "supabase/tests/221_offline_device_sync_mutations.sql",
+        "blob": "793d684d81d8a7235d71b7ab04b988ae762d1020",
+        "verdict": "ADAPT_TEST",
+        "limit": "Actual mutation candidate assertions with rollback fixture, positive permission, valid stock, unauthorized role rejected without operation; stronger than 220 structural alone, not new execution."
+      },
+      {
+        "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+        "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b",
+        "verdict": "ADAPT_TEST",
+        "limit": "Replay fixture asserts sale and stock/cash side effects, duplicate identical, price and insufficient stock conflict, no mutation on failure, closure; do not run on production or copy pharmacy fixture."
+      },
+      {
+        "path": "supabase/migrations/20261118193000_naxa_professional_support_notifications.sql",
+        "blob": "fcc2787d26f469f14e3648bdc19349055bc5ea98",
+        "verdict": "ADAPT",
+        "limit": "Neutral notification for new central support ticket and requester reply; old admin recipient scope must be app/tenant/assignment correct in targets."
+      },
+      {
+        "path": "supabase/migrations/20261118211804_naxa_support_agent_message_author_and_reply_flow.sql",
+        "blob": "3bebeefd50038b2dd3852d2c47fd99855e708cda",
+        "verdict": "ADAPT",
+        "limit": "Agent permission and assignment checked; source separate author identity, private notification trigger; exact runtime not established."
+      },
+      {
+        "path": "supabase/tests/20261118_naxa_support_agent_message_author_and_reply_flow.sql",
+        "blob": "6b7b36b6de560a6613bf5cbd3a0529593fd5514e",
+        "verdict": "ADAPT_TEST",
+        "limit": "Structural columns, constraint, function markers, grants and trigger; no real two agents, assignment revocation or delivery proof."
+      },
+      {
+        "path": "src/app/api/security/mediamtx/auth/route.ts",
+        "blob": "6704e38e9b602f81cd2529c5d09116ebca12785f",
+        "verdict": "ADAPT",
+        "limit": "Separate publish/read, opaque hashed tokens, exact path, expiry, online gateway and connection freshness, approved legal/privacy installation and active promoter assignment. No pharmacy-specific IDs/visibility rules ported to LOYABLE; adapt to org/site/zone and verify revalidation/active eviction and physical device independently."
+      }
+    ]
   }
 }

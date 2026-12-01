@@ -49,3 +49,7 @@ BULK0-SCOPE-20261201 : huit applications cibles inchangées; NAXA est explicitem
 
 ## 10. Checkpoint 26 — donneur NAXA et file de clôture
 evidence/naxa-donor-audit-26.json : 13 fichiers ciblés, dont 9 lus intégralement et 4 par ancres, 6 contradictions supplémentaires. Récupération conceptuelle/adaptation seulement; 220/272/282 offline, SMS versionné, bearer, support, sauvegarde. Les candidats ne sont pas automatiquement qualifiés. evidence/remaining-operations-26.json répartit les 79 opérations ouvertes partielles en huit groupes sans doublon; W/E/R et permissions restent à fixer.
+
+
+## 11. Checkpoint 27 — continuité BOOTIK et donneur NAXA
+evidence/continuity-review-27.json et evidence/naxa-donor-audit-27.json. BOOTIK L1–564 complètement lu; reprendre seulement écarts réels des portages historiques (worker ZIPPLE, stock NAXA, scopes NS et moteurs export GRILLAD). Sept autres continuités restent en lecture sémantique partielle; l'extraction de marqueurs ne vaut pas lecture intégrale. 12 sources NAXA supplémentaires (5 complètes, 7 ciblées). Priorités SMS preuves indépendantes et actor/device, tests 221/284 offline/POS, support et autorisation vidéo MediaMTX avec scope cible. Ne pas déduire qualification de la source ni de tests structurels.

@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-01",
+  "parent": "bfed45cffc079018a7a5e77a99d93923eeaea2a1",
+  "method": "For eight pinned continuity blobs, scan previously unreviewed prefix line by line for headings and decision/residual markers; verify exact blob and line count; inspect selected extracted anchors; BOOTIK separately read fully in eight nonoverlapping ranges with no truncation. WideMeet long output truncated, not counted as full reading.",
+  "rows": [
+    {
+      "app": "NAXA SERVICES",
+      "blob": "2f9db4349c7aa079859bf52e31e2ab08fdc0390e",
+      "lines": 2090,
+      "scan_range": [
+        1,
+        2068
+      ],
+      "candidates": 298,
+      "headings": 250,
+      "semantic_status": "TARGETED_EXCERPTS_ONLY",
+      "full_ranges": [],
+      "findings": [
+        "L1771 commissions rapprochement dossier/paiement/exécutants, extournes et Android encore ouverts au constat",
+        "L1926 décision de conserver exclusivement fonctionnalités qualifiées, différer autres; réconcilier date et périmètre avec CDC avant exclusion, pas de reprise automatique",
+        "L1965 FAQ trilingue, support bidirectionnel et SECURITY contractualisés"
+      ]
+    },
+    {
+      "app": "ZIPPLE",
+      "blob": "c01a6e3b6f009fa41555c72530991c712a244930",
+      "lines": 959,
+      "scan_range": [
+        1,
+        932
+      ],
+      "candidates": 160,
+      "headings": 138,
+      "semantic_status": "TARGETED_EXCERPTS_ONLY",
+      "full_ranges": [],
+      "findings": [
+        "L529 partage créance/encaissement, un seul reçu vente/coût; trésorerie sur règlements réels",
+        "L709 livraison publique et vidéo dépendantes de contrats exacts",
+        "L734 deux QR opaques fidélité/parrainage, ne pas fusionner",
+        "L779 Maven 429 ancien APK; L908 trois passes et branche unique, pas de clôture par CI seule"
+      ]
+    },
+    {
+      "app": "LOYABLE",
+      "blob": "1ccb2706152114389a822bf8eeb362f1080b3fb5",
+      "lines": 2216,
+      "scan_range": [
+        1,
+        2174
+      ],
+      "candidates": 312,
+      "headings": 285,
+      "semantic_status": "TARGETED_EXCERPTS_ONLY",
+      "full_ranges": [],
+      "findings": [
+        "L1472 fin relation arrête communications; L1888 marketplace autonome sans espace bailleur dans page publique",
+        "L1916 CAP35/36 après acquis verts; L1980 preuve SHA256 serveur archives par organisation",
+        "L2100 widget recherche public, annonces réelles; L2135 limites accès console/secret, présence non présumée"
+      ]
+    },
+    {
+      "app": "GRILLAD",
+      "blob": "07a8f00ad43258969bec19819e379fc544e8231e",
+      "lines": 886,
+      "scan_range": [
+        1,
+        851
+      ],
+      "candidates": 164,
+      "headings": 150,
+      "semantic_status": "TARGETED_EXCERPTS_ONLY",
+      "full_ranges": [],
+      "findings": [
+        "L424 encaissement externe déclaré, aucune API marchand/collecte",
+        "L781 photo originale fixe sans carrousel; L817 difficulté appareil non reproduite, vert local ne lève pas incident",
+        "L825 essai 72h, ancienne absence Google à rapprocher des trois voies ultérieures déjà recensées"
+      ]
+    },
+    {
+      "app": "WIDEMEET",
+      "blob": "315155ea78027b304c57335f3215551071722c3f",
+      "lines": 495,
+      "scan_range": [
+        1,
+        454
+      ],
+      "candidates": 83,
+      "headings": 75,
+      "semantic_status": "TARGETED_EXCERPTS_ONLY",
+      "full_ranges": [],
+      "findings": [
+        "L1–159 extraits substantiels: historique N0, pricing, session, durée, Connect, recettes locales, ne pas additionner harnais/Node redondants; affichage 1–230 tronqué, pas de plage intégrale déclarée",
+        "L368 extension B7–B12 différée et branche documentaire distincte; L419/431 périmètre v1 exclusif; ne pas activer extension sans arbitrage",
+        "ASR réel, média, support, consentement et révocation distincts de preuve d'interface"
+      ]
+    },
+    {
+      "app": "BOOTIK",
+      "blob": "a01a08c6012fca50ce4d2d9381f72a669948230e",
+      "lines": 564,
+      "scan_range": [
+        1,
+        533
+      ],
+      "candidates": 89,
+      "headings": 85,
+      "semantic_status": "FULL_TEXT_REVIEWED",
+      "full_ranges": [
+        [
+          1,
+          65
+        ],
+        [
+          66,
+          150
+        ],
+        [
+          151,
+          230
+        ],
+        [
+          231,
+          300
+        ],
+        [
+          301,
+          370
+        ],
+        [
+          371,
+          450
+        ],
+        [
+          451,
+          533
+        ],
+        [
+          534,
+          564
+        ]
+      ],
+      "findings": [
+        "L1–230 V1.1, 14+8 profils, 2 univers, 72h serveur, 1/12 mois, 4 prix, B2B validation humaine, RLS/offline; BK-PAY-20261201 prévaut sur anciennes API/webhooks",
+        "L231–370 progression N0–N12 et B01, PIN/Keystore, sessions opaques, double SMS, worker Room/IndexedDB repris de ZIPPLE, droits activité; ne pas reconstruire les briques qualifiées sur leur périmètre historique",
+        "L371–450 stock FEFO, imports CSV (pas XLSX natif), inventaire 1–30, transferts départ/réception, coût figé, achats, caisse, rôle admin séparé, provisionnement et bail 1–15 min spécifique, pas de 7/14 jours importé",
+        "L451–533 affectations cumulatives, approbation finance et reprise, notifications privées, droits caisse/poste/zone, première connexion, juridique non approuvé, achats multilignes, PDF/Excel, comptabilité, objectifs/RH, CRM et ventilation cash vs déclaré",
+        "L534–564 crédit, reçu, retours cash seulement, fidélité avec validation humaine, RH, support brouillon et conseils déterministes; 46193377285 5/5 historique ne clôt pas 22 profils ni hébergé/physique; garder points exacts"
+      ]
+    },
+    {
+      "app": "NAXA SECURITY",
+      "blob": "038474825b1f00c7b5a885cc0283f2f8f99a19c3",
+      "lines": 730,
+      "scan_range": [
+        1,
+        699
+      ],
+      "candidates": 117,
+      "headings": 101,
+      "semantic_status": "TARGETED_EXCERPTS_ONLY",
+      "full_ranges": [],
+      "findings": [
+        "L634/645 QR décodé et consommation unique; échec Maven historique distinct",
+        "L675/691 réserves NS-05 NFC/RFID/BLE et physiques, NS-13 visiteurs, NS-30 Auth et transport média réels",
+        "L695 backlog runners ancien, non statut actuel"
+      ]
+    },
+    {
+      "app": "COTIZ",
+      "blob": "d2d70da1b725d73eae96fabb46d9b1d669dbb212",
+      "lines": 852,
+      "scan_range": [
+        1,
+        825
+      ],
+      "candidates": 147,
+      "headings": 136,
+      "semantic_status": "TARGETED_EXCERPTS_ONLY",
+      "full_ranges": [],
+      "findings": [
+        "L489–518 ancien laboratoire cryptographique/TSA, remplacé par décision interne DRAW §7.3 30/11, ne pas imposer certificateur",
+        "L630 B2 référence historique, L728 variantes règlement, exclusions, présence, contestation et restauration restent à rapprocher des preuves exactes"
+      ]
+    }
+  ],
+  "total_candidates": 1370,
+  "total_headings": 1220,
+  "full_continuities": 1,
+  "remaining_full_semantic_reviews": 7,
+  "limits": [
+    "No requalification of historical CI. No assertion of complete semantic reading for seven other documents; lexical selection is not a substitute.",
+    "No product work or new tests."
+  ]
+}

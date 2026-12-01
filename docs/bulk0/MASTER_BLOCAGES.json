@@ -243,5 +243,15 @@
         "count": 3
       }
     ]
+  },
+  "checkpoint27": {
+    "source": [
+      "evidence/continuity-review-27.json",
+      "evidence/naxa-donor-audit-27.json"
+    ],
+    "continuity": "BOOTIK full semantic read; seven remaining, no new A02 closure",
+    "naxa": "12 additional files inspected; current main CDC, remaining relevant code/test and compatibility remain partial",
+    "jobly": "nonblocking by BULK0-SCOPE-20261201",
+    "remaining": "A02/A03/A07 and B/C/E/F coverage remain open"
   }
 }
