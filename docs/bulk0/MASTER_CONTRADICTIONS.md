@@ -139,3 +139,7 @@ Preuves evidence/naxa-donor-audit-26.json.
 - C108 : NAXA Replay ancien rejet refresh ancêtre sans révocation descendante vs test de paire valide/HTTP; tester famille de session et nettoyage, ne pas attribuer ancien défaut au HEAD actuel sans preuve.
 - C109 : MediaMTX autorisation publication/lecture et installation approuvée ne prouvent ni éviction active ni matériel réel; adapter scopes et tests LOYABLE, pas d'activation automatique.
 Références evidence/continuity-review-27.json, evidence/naxa-donor-audit-27.json.
+
+
+## Checkpoint 28 — confirmation des contradictions déjà recensées
+WIDEMEET marqueurs et variantes de fichiers distincts d'une qualification intégrée; COTIZ ancien protocole externe supersédé; SECURITY QR virtuel et matériel physique distincts, couverture navigation non métier. Rattachements et ancres dans evidence/continuity-review-28.json. Pas de nouveau numéro sans dédoublonnage.
