@@ -223,5 +223,18 @@
       }
     ],
     "status": "normative guard candidates, map to exact existing assertions, no new tests executed"
+  },
+  "historical_security_and_false_coverage_24": {
+    "source": [
+      "evidence/continuity-source-crosswalk-24.json",
+      "evidence/historical-security-jobly-reconciliation-24.json"
+    ],
+    "guards": [
+      "no interception, no facial identification, no covert audio, no automated dangerous door/siren/fire commands, preserve human confirmation and safe egress",
+      "No donor score or commercial plan transfer",
+      "Guest receipt ≠ synchronization receipt",
+      "RLS test ≠ payment evidence",
+      "CI job green ≠ requirement green"
+    ]
   }
 }

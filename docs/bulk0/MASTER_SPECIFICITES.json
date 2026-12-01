@@ -335,5 +335,31 @@
       }
     ],
     "status": "normative source verified, technical qualification not done"
+  },
+  "historical_security_and_jobly_24": {
+    "source": "evidence/historical-security-jobly-reconciliation-24.json",
+    "security": "preserve historical safeguards not superseded, new plans and scoped identity govern",
+    "jobly": [
+      [
+        "COTIZ",
+        "opaque revocable QR, selective share, provenance, declared vs verified",
+        "No career identity/score = financial Trust, no personal profile exposed and no account merge"
+      ],
+      [
+        "LOYABLE",
+        "provider/partner onboarding, reference/QR, documented attribution, consent",
+        "No commission or payout transfer; no automatic provider certification, no Jobly tariff"
+      ],
+      [
+        "ZIPPLE",
+        "skills/professional progression models and explicit provenance",
+        "No recruitment/ATS or automatic personnel sanction"
+      ],
+      [
+        "All",
+        "modular versioned assistant, cost limits, cache/dedup/async, human consent before action, permissions and audit",
+        "JOBLY tech stack NestJS/Prisma/Redis is documentary, do not import incompatible infrastructure or promise working code"
+      ]
+    ]
   }
 }

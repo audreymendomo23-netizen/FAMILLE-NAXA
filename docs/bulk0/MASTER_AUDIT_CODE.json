@@ -235,5 +235,15 @@
     "conflicts": 0,
     "scope": "existing eight app and NAXA donor candidate manifests; not complete source-semantic corpus",
     "rule": "read once by immutable blob and reuse verified ranges; consumer-specific adaptation separately; never read metadata-only sensitive files automatically"
+  },
+  "targeted_crosswalk_24": {
+    "source": "evidence/continuity-source-crosswalk-24.json",
+    "exact_files": 16,
+    "apps": 8,
+    "method": "Fetched all 16 by exact path/ref, SHA matched indexed blob; selected regex lines inspected; not exhaustive semantics or actual execution",
+    "non_equivalent_pairs": [
+      "ZIPPLE ReceiptPolicyTest vs guest PDF",
+      "BOOTIK RLS contract vs SMS"
+    ]
   }
 }

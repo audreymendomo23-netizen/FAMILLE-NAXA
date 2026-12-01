@@ -382,5 +382,129 @@
       "widemeet": "25 modules plus approved extension 4 bulks"
     },
     "next": "Map each atomic requirement to actual path, exact SHA/symbol/imports/test, delta, negative proof; use prior dedup queue; no blind copy or status green."
+  },
+  "historical_reconciliation_24": {
+    "source": "evidence/historical-security-jobly-reconciliation-24.json",
+    "jobly_status": "DOCUMENTARY_ACCESS_RESTORED; direct source repository/archive still unverified; no library identifiers or raw private PDF content published",
+    "security_status": "TEXT_RECONCILED_PAGE_BY_PAGE_NOT_VISUALLY_VERIFIED_OR_CODE_QUALIFIED",
+    "rule": "Documentary patterns only until exact donor source/tests and target delta verified; don't import JOBLY stack or historical SECURITY billing."
+  },
+  "targeted_code_test_crosswalk_24": {
+    "source": "evidence/continuity-source-crosswalk-24.json",
+    "applications": [
+      {
+        "app": "NAXA SERVICES",
+        "requirement": "B4-03 / commissions",
+        "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "source": "apps/web/naxa-services/src/erp/commission-settings.tsx",
+        "source_blob": "d1dad1bd79fdcb0fdf09a8dcc03f4442210926a6",
+        "source_lines": "8–15,103–109",
+        "test": "apps/web/naxa-services/src/erp/commission-settings.test.ts",
+        "test_blob": "53aec5386773b4dd57df295ef009acc5608aa3fa",
+        "test_lines": "6–16",
+        "observation": "Direct import commissionPolicyPayload/validateCommissionCatalog; exact amount, date, approval and no widening; server/natif permissions and exact terminal run not proved",
+        "status": "DIRECT_STATIC_TEST_LINK",
+        "execution": "NOT_RUN_IN_BULK0"
+      },
+      {
+        "app": "ZIPPLE",
+        "requirement": "CDC 27/11 guest PDF confirmed receipt",
+        "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+        "source": "apps/web/zipple/src/business/GuestReceipt.ts",
+        "source_blob": "6e51efc4b0ebb70e24e90850f0b4833242543f05",
+        "source_lines": "1–3,9–20",
+        "test": "apps/android/zipple/src/test/java/cm/naxa/zipple/ReceiptPolicyTest.kt",
+        "test_blob": "9de2a6c30f428a291aa85fd0390f9957e02c8fd4",
+        "test_lines": "5–7",
+        "observation": "Test is sync ack scope, not payment receipt eligibility; source checks positive paid and available, full settlement and server token scope require separate proof",
+        "status": "NON_EQUIVALENT_TEST",
+        "execution": "NOT_RUN_IN_BULK0"
+      },
+      {
+        "app": "LOYABLE",
+        "requirement": "CM-006/010/019/023–025; CAP-27–29",
+        "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+        "source": "docs/loyable/qualification/n6/naxa-services-receiver.sql",
+        "source_blob": "ae1cb481b13795480842fcbaab3a92eef4147e9d",
+        "source_lines": "3–8,15,129–139",
+        "test": "docs/loyable/qualification/n6/services-bridge-test.sql",
+        "test_blob": "9694f01801737f45f3e18547177c35c8c5d0a859",
+        "test_lines": "6,20–32,84–89",
+        "observation": "Repair/carpentry candidate, mission invite/publish, explicit ack, rollback fixture and revoked device/owner closure; contract test not production/actual NS branch compatibility",
+        "status": "CONTRACT_CANDIDATE",
+        "execution": "NOT_RUN_IN_BULK0"
+      },
+      {
+        "app": "GRILLAD",
+        "requirement": "Auth hybrid decision 28/11",
+        "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+        "source": "supabase/functions/grillad/naxa-session.mjs",
+        "source_blob": "732928c2c4ed484e6f624667e15b41abc064dcc4",
+        "source_lines": "5–15,34,43–46",
+        "test": "supabase/functions/grillad/naxa-session.test.mjs",
+        "test_blob": "b31b6b6c694e31f6be7d200b6c10247142b9cd88",
+        "test_lines": "1,12–17",
+        "observation": "Direct import, issuer-subject alias, invalid upstream/metadata/device denied, trial provisioning; mocked transport does not establish real OAuth/SSO",
+        "status": "DIRECT_STATIC_TEST_LINK",
+        "execution": "NOT_RUN_IN_BULK0"
+      },
+      {
+        "app": "WIDEMEET",
+        "requirement": "WM-CDC-18 meeting deadline",
+        "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "source": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingClock.kt",
+        "source_blob": "b476ef796be1e4daaf2dea4be76af28139722425",
+        "source_lines": "3–4",
+        "test": "scripts/widemeet/MeetingClockCheck.kt",
+        "test_blob": "5cf4427102b61d4b5ce42fd563133dcab42c833c",
+        "test_lines": "5–15",
+        "observation": "Client countdown only, warning threshold 300 seconds, permissions, expiry, extension display; no server/SFU expiry or concurrent extension proof",
+        "status": "PARTIAL_STATIC_TEST_LINK",
+        "execution": "NOT_RUN_IN_BULK0"
+      },
+      {
+        "app": "BOOTIK",
+        "requirement": "BK-PAY-20261201",
+        "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+        "source": "apps/android/bootik/src/main/java/cm/naxa/bootik/SmsPaymentParser.kt",
+        "source_blob": "3278e27ef2a3a2e057b350f48a94cd9d62287367",
+        "source_lines": "18–19,28–37,65–69",
+        "test": "supabase/tests/drafts/bootik_rls_contract.sql",
+        "test_blob": "25110ce065dab6ad347f3115eca718edaf4cc711",
+        "test_lines": "no matching payment markers in 39 lines",
+        "observation": "Parser extracts positive bounded amount, source claims local preview; no verified independent merchant proof and manual flow from RLS test, no exhaustive parser guard/negative test proof",
+        "status": "NON_EQUIVALENT_TEST",
+        "execution": "NOT_RUN_IN_BULK0"
+      },
+      {
+        "app": "NAXA SECURITY",
+        "requirement": "NS-18/30/32 gateway event",
+        "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+        "source": "docs/naxa-security/contracts/gateway-ingest-candidate.sql",
+        "source_blob": "65b696e73e032039122654bb813f213ddce19432",
+        "source_lines": "1–8,58–66",
+        "test": "docs/naxa-security/contracts/gateway-ingest-assertions.sql",
+        "test_blob": "0ee2f48ab82c968f31b02d75b034dee4695de0e9",
+        "test_lines": "3–15,30–34",
+        "observation": "Scoped nologin ingestion, recorded receipt physical_action false, cross-site denial and disabled binding; no proof of actual relay, signature or certified fire device",
+        "status": "CONTRACT_CANDIDATE",
+        "execution": "NOT_RUN_IN_BULK0"
+      },
+      {
+        "app": "COTIZ",
+        "requirement": "B2-16.01/02 DRAW §7.3",
+        "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+        "source": "supabase/drafts/cotiz/07-finance.sql",
+        "source_blob": "f83246c75614097feda34770b6003c1fae7ba224",
+        "source_lines": "17–30,51,961–966 (sample only)",
+        "test": "docs/cotiz/b2/qualification-draw-meeting/meeting.sql",
+        "test_blob": "6f41d5095abe18f26e98ef025ae4f66fea6671d2",
+        "test_lines": "32–38,71–74",
+        "observation": "Assertions freeze/role/replay/distinct cancellation/record; full 974-line finance source not semantically audited, no P1–P6 or complete official DRAW qualification",
+        "status": "CANDIDATE_LINK_NOT_FULLY_RESOLVED",
+        "execution": "NOT_RUN_IN_BULK0"
+      }
+    ],
+    "status": "8 targeted anchors, no certification of donors or consumers"
   }
 }

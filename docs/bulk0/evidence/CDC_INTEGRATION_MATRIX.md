@@ -37,3 +37,7 @@ W : tout code constructible, migrations versionnées, contrats, adaptateurs, ét
 
 ## 8. Points résiduels
 8/8 têtes principales recontrôlées inchangées. A01 clos uniquement comme lecture des 8 principaux. Continuités A02, source JOBLY/NAXA A03, réconciliation PDF SECURITY historique, audit source/test des donneurs, paramètres ouverts et sélection des branches/permissions demeurent. Cartographie atomique A07, validation C01–C08 et dénominateur W restent partiels. Aucun changement métier, recette CI, publication, migration ou dépense autorisé.
+
+
+## 9. Checkpoint 24 — rapprochements vérifiés
+evidence/continuity-source-crosswalk-24.json : huit continuités récupérées et analysées par scan exhaustif et extraits récents; 16 fichiers code/test inspectés par ancres, huit rapprochements candidats, dont deux contre-exemples de couverture. evidence/historical-security-jobly-reconciliation-24.json : PDF SECURITY historique 7 pages textuellement rapprochées, ancien compte partagé/quatre packs et garde-fous historiques, JOBLY maître documentaire retrouvé. Ne pas assimiler source/doc/job vert à qualification. Les lignes explicitement inspectées et limites sont enregistrées; A02/A03/A07 encore partiels. Reprendre les plages de continuité non lues sémantiquement et les références code/test non qualifiées.

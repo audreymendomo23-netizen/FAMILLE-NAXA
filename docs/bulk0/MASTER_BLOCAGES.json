@@ -155,5 +155,15 @@
     "main_CDC_full": 8,
     "remaining_main_CDC": [],
     "other_remaining": "A02 continuities, A03 NAXA/JOBLY, SECURITY historical PDF reconciliation, additional normative discovery if found, atomic requirements and exact source/test compatibility, branch authorization and W/E/R denominator; no product status qualification."
+  },
+  "checkpoint24": {
+    "source": [
+      "evidence/continuity-source-crosswalk-24.json",
+      "evidence/historical-security-jobly-reconciliation-24.json"
+    ],
+    "historical_security": "Text extracted all seven pages; visual validation unavailable; historical reconciliation text done",
+    "jobly": "master text available and pack partial, direct source missing",
+    "continuities": "eight full text fetch and exact hash/length scan; semantic read remaining",
+    "mapping": "8 anchors partial; 2 explicit non-equivalent tests; exhaustive mapping and branch authority pending"
   }
 }

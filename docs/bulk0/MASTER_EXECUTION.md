@@ -35,3 +35,7 @@ Réutiliser les six lectures sémantiques complètes et le corpus dédupliqué c
 
 ## Checkpoint 23 — intégration normative
 A01 clos (8/8 CDC, 9 398 lignes). Document de travail evidence/CDC_INTEGRATION_MATRIX.md actualise MASTER_RECUPERATION et les frontières de dépendances. Garder tous IDs et décisions; source d'origine par blob; ne pas recopier les politiques tarifaires/droits du donneur. Reprise : A02/A03 et audit source/recettes atomique, en utilisant queue/diffs déjà établis. A07 et C01–C08 restent partiels. Pas de GO Work global sur seule lecture des CDC.
+
+
+## Checkpoint 24 — méthode de reprise sans doublon
+Réutiliser evidence/continuity-source-crosswalk-24.json et evidence/historical-security-jobly-reconciliation-24.json. Récupération des huit continuités et scan complet acquis; ne lire que plages sémantiques non examinées, pas de re-fetch si blob inchangé. PDF SECURITY rapprochement textuel terminé (rendu visuel non disponible); JOBLY maître lu, pack partiel et code non accessible. Enchaîner A02/A03/A07 et E04 sur critères atomiques, pas sur libellés de tests; conserver C93/C94 comme contre-exemples. Ne pas relancer les anciennes campagnes. Aucun GO Work sur preuve partielle.

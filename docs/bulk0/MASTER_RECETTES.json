@@ -353,5 +353,75 @@
       }
     ],
     "no_new_CI": true
+  },
+  "targeted_source_assertion_crosswalk_24": {
+    "source": "evidence/continuity-source-crosswalk-24.json",
+    "mappings": [
+      {
+        "app": "NAXA SERVICES",
+        "requirement": "B4-03 / commissions",
+        "source": "apps/web/naxa-services/src/erp/commission-settings.tsx",
+        "test": "apps/web/naxa-services/src/erp/commission-settings.test.ts",
+        "status": "DIRECT_STATIC_TEST_LINK",
+        "limit": "Direct import commissionPolicyPayload/validateCommissionCatalog; exact amount, date, approval and no widening; server/natif permissions and exact terminal run not proved"
+      },
+      {
+        "app": "ZIPPLE",
+        "requirement": "CDC 27/11 guest PDF confirmed receipt",
+        "source": "apps/web/zipple/src/business/GuestReceipt.ts",
+        "test": "apps/android/zipple/src/test/java/cm/naxa/zipple/ReceiptPolicyTest.kt",
+        "status": "NON_EQUIVALENT_TEST",
+        "limit": "Test is sync ack scope, not payment receipt eligibility; source checks positive paid and available, full settlement and server token scope require separate proof"
+      },
+      {
+        "app": "LOYABLE",
+        "requirement": "CM-006/010/019/023–025; CAP-27–29",
+        "source": "docs/loyable/qualification/n6/naxa-services-receiver.sql",
+        "test": "docs/loyable/qualification/n6/services-bridge-test.sql",
+        "status": "CONTRACT_CANDIDATE",
+        "limit": "Repair/carpentry candidate, mission invite/publish, explicit ack, rollback fixture and revoked device/owner closure; contract test not production/actual NS branch compatibility"
+      },
+      {
+        "app": "GRILLAD",
+        "requirement": "Auth hybrid decision 28/11",
+        "source": "supabase/functions/grillad/naxa-session.mjs",
+        "test": "supabase/functions/grillad/naxa-session.test.mjs",
+        "status": "DIRECT_STATIC_TEST_LINK",
+        "limit": "Direct import, issuer-subject alias, invalid upstream/metadata/device denied, trial provisioning; mocked transport does not establish real OAuth/SSO"
+      },
+      {
+        "app": "WIDEMEET",
+        "requirement": "WM-CDC-18 meeting deadline",
+        "source": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingClock.kt",
+        "test": "scripts/widemeet/MeetingClockCheck.kt",
+        "status": "PARTIAL_STATIC_TEST_LINK",
+        "limit": "Client countdown only, warning threshold 300 seconds, permissions, expiry, extension display; no server/SFU expiry or concurrent extension proof"
+      },
+      {
+        "app": "BOOTIK",
+        "requirement": "BK-PAY-20261201",
+        "source": "apps/android/bootik/src/main/java/cm/naxa/bootik/SmsPaymentParser.kt",
+        "test": "supabase/tests/drafts/bootik_rls_contract.sql",
+        "status": "NON_EQUIVALENT_TEST",
+        "limit": "Parser extracts positive bounded amount, source claims local preview; no verified independent merchant proof and manual flow from RLS test, no exhaustive parser guard/negative test proof"
+      },
+      {
+        "app": "NAXA SECURITY",
+        "requirement": "NS-18/30/32 gateway event",
+        "source": "docs/naxa-security/contracts/gateway-ingest-candidate.sql",
+        "test": "docs/naxa-security/contracts/gateway-ingest-assertions.sql",
+        "status": "CONTRACT_CANDIDATE",
+        "limit": "Scoped nologin ingestion, recorded receipt physical_action false, cross-site denial and disabled binding; no proof of actual relay, signature or certified fire device"
+      },
+      {
+        "app": "COTIZ",
+        "requirement": "B2-16.01/02 DRAW §7.3",
+        "source": "supabase/drafts/cotiz/07-finance.sql",
+        "test": "docs/cotiz/b2/qualification-draw-meeting/meeting.sql",
+        "status": "CANDIDATE_LINK_NOT_FULLY_RESOLVED",
+        "limit": "Assertions freeze/role/replay/distinct cancellation/record; full 974-line finance source not semantically audited, no P1–P6 or complete official DRAW qualification"
+      }
+    ],
+    "rule": "Source/test association only; two explicit non-equivalent pairs; no new CI or reclassification."
   }
 }

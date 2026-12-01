@@ -105,3 +105,16 @@ Preuves normatives evidence/semantic-cdc-review-22.json; code et tests à confro
 - C86 : LOYABLE prior complete access vs §40/41 Premium and associate read-only → Geography/options independently configured, no tariff invention, owner controls shares/ledger, no associate business mutation.
 - C87 : LOYABLE 40 events and language selector vs effective notification/RTL → Recipient policy revalidated at server; delivery/read proof distinct, AR allowlist and legal docs plus bidi PDF and UI tests, no false qualification.
 Contradictions normatives documentées, non corrections applicatives. Sources evidence/semantic-cdc-review-23.json, evidence/CDC_INTEGRATION_MATRIX.md.
+
+
+## Checkpoint 24 — C88–C96
+- C88 : V1.0 Security quatre packs/compte commun vs V1.1 trois plans et identité app-scoped : ne pas reprendre ancien billing ni ancien accès partagé.
+- C89 : ancien SMS mobile-money proposé vs V1.1 webhook et règle famille : arbitrage SECURITY propre requis avant adaptateur/activation, aucune hypothèse.
+- C90 : sirène confirmée en deux étapes V1.0 vs double-validation configurable V1.1 : ne pas supprimer la confirmation humaine ni la seconde étape historique sans décision explicite; aucune commande dangereuse.
+- C91 : objectifs historiques 4 flux/80% utiles vs quotas/SLO non arrêtés : conserver comme hypothèses à mesurer, pas comme promesses/limites commerciales.
+- C92 : identité/recommandation/score JOBLY vs KYC et Trust COTIZ : provenance et consentement seulement; aucun transfert de score ou de garantie.
+- C93 : ReceiptPolicyTest ZIPPLE ≠ reçu client PDF réglé : test de sync ack non équivalent, couverture spécifique à prouver.
+- C94 : RLS BOOTIK ≠ preuve rapprochement SMS : pas d'inférence, tests paiement client/abonnement séparés.
+- C95 : 8/8 jobs B1 COTIZ ou 5/5 BOOTIK ≠ tous lots strictement clos; garder critères originaux, exact SHA, limites.
+- C96 : simulateur EDGE/QR SECURITY ≠ matériel/centrale certifiés; aucun statut matériel sur simulation.
+Sources evidence/historical-security-jobly-reconciliation-24.json, evidence/continuity-source-crosswalk-24.json; contradictions normatives/statique uniquement, non corrigées en code.

@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-01",
+  "checkpoint": 24,
+  "historical_security": {
+    "repo": "audreymendomo23-netizen/NAXA",
+    "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+    "path": "Cahier_des_charges_09_NAXA_Security.pdf",
+    "blob": "7997b33c11d8136009f04b0382416bfae350e7a3",
+    "bytes": 69202,
+    "pages": 7,
+    "operators_per_page": [
+      86,
+      91,
+      98,
+      99,
+      97,
+      85,
+      49
+    ],
+    "decoded_text_operators": 605,
+    "TJ_arrays": 0,
+    "method": "GitHub base64 file response, decoded bytes, 27 PDF objects; ASCII85 and zlib/DEFLATE for page streams, zlib Adler-32 verified, two ToUnicode font maps (128 entries each); all Tj operators matched; seven text pages examined. No rendered visual comparison (container DNS unavailable); no binary or complete copyrighted/private document recopied.",
+    "comparison": [
+      {
+        "page": 1,
+        "legacy": "physical security software, detection to proof, human confirmation, no manufacturer lock-in; proposed free software",
+        "current": "V1.1 §§1–3 expanded software catalogue and new paid plans; no hardware or human monitoring by NAXA; privacy and human decision retained"
+      },
+      {
+        "page": 2,
+        "legacy": "provisioned access only; isolated roles, local NVR, low resolution streams, relay, local resilience",
+        "current": "V1.1 §§5–6,21–22; retain scope and local-first; confirm latest provisioning rule before enabling signup, no assumption from other app; old SMS backup proposal not blanket automatic paid channel"
+      },
+      {
+        "page": 3,
+        "legacy": "acoustic events only, mobile video sources conditional, urgent human call, second confirmation of remote siren, exit always available, biometric consent/alternative",
+        "current": "V1.1 §§7–14,20,27–28; preserve explicit human-confirmation, no covert audio, safe egress and nonbiometric alternative; no drone pilot or unauthorized surveillance; manufacturer compatibility and approved configuration; do not silently weaken second-step confirmation on remote siren; audio and biometric conditionals not default"
+      },
+      {
+        "page": 4,
+        "legacy": "incident integrity; events linked to video, common account/subscription, four older plans 25000/50000/150000/180000 and setup fees; mobile-money SMS proposal; explicit prohibited interception",
+        "current": "V1.1 §§3,18,23,27 and family app-scoped identity: current 3 plans 5000/20000/50000, independent scope, old setup prices NOT ported; preserve scoped event-video linkage and exclusions; historical SMS vs current older webhook language requires explicit product-specific arbitration before choice"
+      },
+      {
+        "page": 5,
+        "legacy": "no facial recognition, no automatic police call, GPS only authorized, no covert conversations, no phone identifiers; IA detects objects not intentions; suggested 4-stream phone limit and 80% useful alert goal",
+        "current": "V1.1 §§8,12,15,20–22,27,31; preserve prohibitions and explainability; 4 streams and 80% are historical proposed constraints/targets, not validated quotas/SLO; no external calls automatically without explicit lawful approved contract"
+      },
+      {
+        "page": 6,
+        "legacy": "S0–S10 roadmap, backup power/4G, on-site proof, compliance, installation fees and risk",
+        "current": "V1.1 §29 lots 0–10 expanded and §28; preserve field proof and degraded mode; no NAXA hardware sale/installation or emergency service; operational commercial and legal parameters not invented"
+      },
+      {
+        "page": 7,
+        "legacy": "acceptance examples: after-hours alert/ack/escalation, human two-step siren, safe door, tamper, evidence integrity/export, per-site isolation, no facial/interception/audio recording, local resilience, emergency sheet manual",
+        "current": "map to NS-02/07/08/09/11/18/30/31/32 and §28; explicit residual acceptance checks include no facial recognition, no covert conversation/interception, no automatic authorities notification, safe egress, two-step siren; no certificate of implementation."
+      }
+    ],
+    "status": "TEXT_RECONCILED_PAGE_BY_PAGE_NOT_VISUALLY_VERIFIED_OR_CODE_QUALIFIED"
+  },
+  "jobly": {
+    "sources": [
+      {
+        "title": "00_ECOSYSTEME_JOBLY_DOCUMENT_MAITRE_V2.pdf",
+        "pages": 8,
+        "lines": 166,
+        "coverage": "full parsed text reviewed lines 1–166"
+      },
+      {
+        "title": "Pack_Documentaire_JOBLY_2026.pdf",
+        "pages": 135,
+        "lines": 2589,
+        "coverage": "parsed text lines 1–100 and 167–416 reviewed; overlap of master document known; remainder not examined"
+      }
+    ],
+    "repo_search": "installed repositories search JOBLY returned 0, not evidence repository does not exist",
+    "reuse": [
+      [
+        "COTIZ",
+        "opaque revocable QR, selective share, provenance, declared vs verified",
+        "No career identity/score = financial Trust, no personal profile exposed and no account merge"
+      ],
+      [
+        "LOYABLE",
+        "provider/partner onboarding, reference/QR, documented attribution, consent",
+        "No commission or payout transfer; no automatic provider certification, no Jobly tariff"
+      ],
+      [
+        "ZIPPLE",
+        "skills/professional progression models and explicit provenance",
+        "No recruitment/ATS or automatic personnel sanction"
+      ],
+      [
+        "All",
+        "modular versioned assistant, cost limits, cache/dedup/async, human consent before action, permissions and audit",
+        "JOBLY tech stack NestJS/Prisma/Redis is documentary, do not import incompatible infrastructure or promise working code"
+      ]
+    ],
+    "status": "DOCUMENTARY_ACCESS_RESTORED; direct source repository/archive still unverified; no library identifiers or raw private PDF content published"
+  },
+  "limits": [
+    "No actual JOBLY source/archive verified; no binary published. Historical PDF comparison is textual; visual layout inspection remains unavailable. New requirements/quotas not invented."
+  ]
+}

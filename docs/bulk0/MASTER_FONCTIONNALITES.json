@@ -609,5 +609,46 @@
       }
     ],
     "status": "full_primary_read_atomic_mapping_pending"
+  },
+  "continuity_crosswalk_24": {
+    "source": "evidence/continuity-source-crosswalk-24.json",
+    "main_CDC_A01": "CLOSED",
+    "continuity_A02": "PARTIAL",
+    "total_continuity_lines": 8792,
+    "notes": [
+      {
+        "app": "NAXA SERVICES",
+        "findings": "B4-03 commissions; 8/43 PASS_SCOPED on historical 0a6af9d; 20 additional closures target is product execution method not permission to dispatch CI; no cumulative greens."
+      },
+      {
+        "app": "ZIPPLE",
+        "findings": "Pass 1 LOYABLE recovery; run 46504107376 9/14 success; 4 API jobs and web-workspaces failed historically; 179 coverage report 134 none/21 partial/1 integrated/23 external; 35/104 partial is not completion. Restore proof covers attachments only."
+      },
+      {
+        "app": "LOYABLE",
+        "findings": "Historical c899766b 16/16, later 4ea5f488 15/17; 228 GET failures in shard 0; Gemini secret user-confirmed only, hosted function/ly objects absent in historical precheck, no claim of current activation."
+      },
+      {
+        "app": "GRILLAD",
+        "findings": "3 Auth pathways; internal no OTP/email supersedes earlier Mailpit; issuer-subject dedicated binding, trial once; historical native connected success, Web 18/19 on 08d282f9 then correction; not real OAuth proof."
+      },
+      {
+        "app": "WIDEMEET",
+        "findings": "Original login photo/logo preserved; FR/EN and autonomous individual/enterprise signup; central NAXA console and support with explicit scoped server federation; historical branches and partial CI do not grant permission."
+      },
+      {
+        "app": "BOOTIK",
+        "findings": "Historical 1a455291 5/5 isolated jobs; returns cash-only scoped with original cost and ledger, referral human verified, 22 profiles/support/external limits; latest BK-PAY-20261201 still governs."
+      },
+      {
+        "app": "NAXA SECURITY",
+        "findings": "QR vacation PostgreSQL/Chromium 46195331537 historical success; virtual GPS/EDGE versus device/physical independent proof. Preserve actual decoded QR and server receipt checks."
+      },
+      {
+        "app": "COTIZ",
+        "findings": "Historical 153bfad 8/8 jobs, B1 14 strict lot gates remain independently assessed; E22, AUTH06 and QR masking corrections not all criteria. B2 DRAW P1–P6 B2-16.01/02 and 61 denominator, Firebase B6 retained."
+      }
+    ],
+    "historical_source": "evidence/historical-security-jobly-reconciliation-24.json"
   }
 }

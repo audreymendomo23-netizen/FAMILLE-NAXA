@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -58,7 +58,9 @@
     "Existing candidate corpus dedup queue 2312 occurrences, 1803 unique blobs; 478 text refetches avoidable; 28 multiblob paths; no conflicts",
     "10 nontruncated Git trees; full exact path/blob/mode diffs for eight app refs vs original and checkpoint main, no 300-file cap",
     "evidence/semantic-cdc-review-22.json",
-    "A01 closed: eight primary CDCs full text reviewed (9398 lines); additional LOYABLE 1602-line detailed complement and 63-line notification/security/support/language contract; evidence/semantic-cdc-review-23.json; normative integration matrix evidence/CDC_INTEGRATION_MATRIX.md; all eight source heads unchanged"
+    "A01 closed: eight primary CDCs full text reviewed (9398 lines); additional LOYABLE 1602-line detailed complement and 63-line notification/security/support/language contract; evidence/semantic-cdc-review-23.json; normative integration matrix evidence/CDC_INTEGRATION_MATRIX.md; all eight source heads unchanged",
+    "evidence/continuity-source-crosswalk-24.json",
+    "evidence/historical-security-jobly-reconciliation-24.json"
   ],
   "registers": [
     {
@@ -143,9 +145,9 @@
     }
   ],
   "next": [
-    "A02: read remaining eight continuities, A03 historical NAXA/JOBLY sources and reconcile any newer normative amendments without rereading unchanged CDCs; SECURITY PDF historical reserve remains.",
-    "A07 and C01–C08: map each original requirement to exact source/test/consumer, classify R/A/S/I/REJECT and fix W/E/R denominator; use existing dedup and full-tree diffs.",
-    "Resolve branch permissions and external configuration handover separately; no Work GO on normative read alone."
+    "Read remaining semantic ranges of eight continuities; JOBLY pack remaining text and direct donor code if authorized; preserve historical SECURITY text comparison without refetch.",
+    "Atomic CDC→code→test→consumer mapping with exact blob/symbol and scope; verify false coverage pairs, W/E/R denominator and branch authority.",
+    "No new recipes or external changes under BULK0."
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -155,10 +157,10 @@
   ],
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
-    "documentation": "8_of_8_primary_CDC_full_text_read_A01_closed_continuities_historical_sources_atomic_mapping_pending",
-    "contradictions": "partial_87_recorded",
+    "documentation": "A01_closed_8_primary_CDC; 8_continuities_scanned_semantic_review_partial; historical_SECURITY_PDF_text_reconciled; JOBLY_master_read_pack_partial_code_missing",
+    "contradictions": "partial_96_recorded",
     "branches": "full_exact_tree_diff_ready_canonical_selection_and_authorization_open",
-    "recovery": "normative_integration_updated_candidate_donors_not_certified",
+    "recovery": "8_static_targeted_crosswalks_no_exhaustive_compatibility",
     "specificities": "eight_primary_CDC_normative_routing_recorded_technical_mapping_pending",
     "dependencies": "partial_8_entrypoint_imports_resolved_candidate_paths_transitive_pending",
     "access_variables": "partial_8_additional_workflow_scans_external_handover_not_complete",
@@ -168,7 +170,7 @@
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "e0db6be28ccac905b70b8632ae8e1cbcd79b0b27",
+  "checkpoint_parent": "0edcabeb7aa1f4d5c6629ee1313dda07e0ebfb38",
   "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification. Checkpoint v10: all 43 previously observed failed-job logs diagnosed; partial operations enriched, no additional full closure. Checkpoint v11: A10 exact source index, H04 full tree diff and H05 exact-blob dedup optimization closed; no global semantic or application qualification.",
   "operations": [
     {
@@ -182,15 +184,15 @@
       "id": "A02",
       "label": "Lire 8 continuités",
       "status": "PARTIAL",
-      "evidence": "evidence/normative-line-index.json",
-      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+      "evidence": "evidence/continuity-source-crosswalk-24.json",
+      "criterion_or_limit": "8 full continuity texts fetched and scanned, 8792 lines, pinned blobs match; selected final excerpts examined, full semantic read pending"
     },
     {
       "id": "A03",
       "label": "NAXA/JOBLY",
       "status": "PARTIAL",
-      "evidence": "MASTER_INFRASTRUCTURE.md",
-      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+      "evidence": "evidence/historical-security-jobly-reconciliation-24.json",
+      "criterion_or_limit": "Historical Security PDF 7 pages decoded/reconciled in text; JOBLY master full, pack partial, direct JOBLY source and broader NAXA audit pending"
     },
     {
       "id": "A04",
@@ -203,22 +205,22 @@
       "id": "A05",
       "label": "Contradictions",
       "status": "PARTIAL",
-      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
-      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
+      "evidence": "evidence/historical-security-jobly-reconciliation-24.json",
+      "criterion_or_limit": "96 documented contradictions, further source/continuity conflicts and verification pending"
     },
     {
       "id": "A06",
       "label": "Obsolescences",
       "status": "PARTIAL",
-      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
-      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
+      "evidence": "evidence/historical-security-jobly-reconciliation-24.json",
+      "criterion_or_limit": "Historical Security superseded rules reconciled text; all-source obsolescence audit pending"
     },
     {
       "id": "A07",
       "label": "Exigences consolidées",
       "status": "PARTIAL",
-      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
-      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
+      "evidence": "evidence/continuity-source-crosswalk-24.json",
+      "criterion_or_limit": "8 exact target source/test anchors, atomic mapping remains incomplete"
     },
     {
       "id": "A08",
@@ -336,8 +338,8 @@
       "id": "B12",
       "label": "Meilleurs donneurs",
       "status": "PARTIAL",
-      "evidence": "MASTER_RECUPERATION.json",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/historical-security-jobly-reconciliation-24.json",
+      "criterion_or_limit": "JOBLY documentary sources restored; actual code compatibility pending"
     },
     {
       "id": "B13",
@@ -546,8 +548,8 @@
       "id": "E04",
       "label": "Mapping code/tests",
       "status": "PARTIAL",
-      "evidence": "evidence/web-entrypoint-imports-corrected.json",
-      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+      "evidence": "evidence/continuity-source-crosswalk-24.json",
+      "criterion_or_limit": "16 exact blob-verified candidate files, 8 anchors including 2 non-equivalent assertions; no new execution"
     },
     {
       "id": "E05",
