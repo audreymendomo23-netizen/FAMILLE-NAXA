@@ -183,5 +183,42 @@
       "offline draft/cache only; no official decision/payment confirmation"
     ],
     "status": "normative prompt read; main CDC and continuity still pending"
+  },
+  "main_cdc_semantic_read": {
+    "naxa_services": {
+      "source": {
+        "blob": "a7565ecbe82134fdc63cf9c6d41b93bdf78e897a",
+        "lines": "1-569"
+      },
+      "historical_profile_scope": "pressing and salon replaced/extended by validated 13 activities in 26/11 addendum",
+      "specific": [
+        "solo A no hierarchy/planning attendance proof/service discrepancy or hierarchical meetings; commercial agenda separate",
+        "B/C subordinate acknowledges own current immutable schedule version, night shifts and cross-site overlap denial, configurable GPS/selfie, no automatic sanction or pay change",
+        "meetings individual invites, scope, six spoken languages, original track, explicit audio consent and private archive",
+        "intelligent balance all modes according to role and confirmed/pending/unavailable distinction; six spoken languages and no fake zero"
+      ],
+      "open": [
+        "commission rules",
+        "garment retention",
+        "keystore",
+        "professional/legal review",
+        "actual supplier/free tier"
+      ],
+      "status": "main CDC read, later continuities and full source mapping pending"
+    },
+    "loyable": {
+      "source": {
+        "blob": "058cc532f3c39da44efcaabad59ef922e2c2f52e",
+        "lines": "1-574"
+      },
+      "specific": [
+        "historical tiers, automatic rent SMS confirmation and inspections overridden by addendum §17: 1000 FCFA/chamber reference, no inspections, retain deposits and manual confirmed receipts",
+        "one organization subscription, Access/Premium independent of owner/associate counts, no new Premium price fixed",
+        "universal tenant link, organization QR restricted existing attachments, referral QR distinct, original sticker asset and conditional funding name",
+        "automatic server email cadences and payment PDF, WhatsApp manual without NAXA signature; no false sent state",
+        "marketplace assistant 20 messages per pseudonymized IP per Africa/Douala day, deterministic first, Gemini optional and no invented catalog"
+      ],
+      "status": "main CDC read; detailed maintenance addendum and continuity semantic review remain"
+    }
   }
 }

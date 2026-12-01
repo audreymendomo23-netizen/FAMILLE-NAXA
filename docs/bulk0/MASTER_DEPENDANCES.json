@@ -389,5 +389,15 @@
       ],
       "limits": "no Gradle resolution, dependencies installed or builds performed"
     }
+  },
+  "web_entrypoint_imports": {
+    "file": "evidence/web-entrypoint-imports-corrected.json",
+    "supersedes_import_counts_in": "evidence/web-entrypoint-workflow-scan.json",
+    "total_detected": 118,
+    "relative_detected": 97,
+    "relative_unresolved": 0,
+    "status": "8 entrypoints lexical only",
+    "fixture": "5/5 synthetic import forms including minified",
+    "limits": "not transitive graph, not actual module resolution or product qualification"
   }
 }

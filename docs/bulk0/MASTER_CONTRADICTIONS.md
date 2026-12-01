@@ -61,3 +61,12 @@ La décision BULK0-EXT-001 lève l'obligation d'activer les consoles externes av
 - C51 : ZIPPLE APK dépendances non résolues et SECURITY émulateur absent; échecs préconditions distincts du métier, pas de vert par défaut ni montée de version aveugle.
 - C52 : COTIZ T06 record o sans cycle_id vs colonne déclarée dans finance.sql; residual-paths.sql alias o et variable o receipts%rowtype. Hypothèse fortement étayée, à confirmer localement après GO B3, sans migration inutile.
 - C53 : prompt maître COTIZ impose 48 lots et matrice 61 critères, six portes; 5 assertions Trust vertes historiques ne lèvent ni T06 ni DRAW ni B1/B2. Aucune extension de périmètre.
+
+## C54–C60 — Contradictions normatives, catalogue et économie du quota
+- C54 : NS historique deux profils vs addendum 13 activités; ne pas limiter la cible au pressing/coiffure ni introduire hiérarchie en solo.
+- C55 : LOYABLE historique paliers, état des lieux et SMS auto vs §17 plus récent; supprimer uniquement exigences remplacées, garder caution/reçu/quittance et secours documentaires. Aucun nouveau prix Premium inventé.
+- C56 : LOYABLE rappel WhatsApp manuel vs email serveur automatique distinct dans L3; ne pas conclure que toute relance doit être manuelle ni que clic signifie envoi réel.
+- C57 : RLS activée et aucune policy sur 114 tables public ne signifie pas automatiquement faille: peut être deny-by-default service-only. Catalogue: 4/4 vues security_invoker, 157 SECURITY DEFINER public dont 74 EXECUTE authenticated; zéro anon execute dans cinq schémas, chemin fixé pour toutes les routines definer recensées. Préserver revue droits et corps/tenant, aucun vert sécurité.
+- C58 : import minifié sans espaces sous-compté par premier extracteur (ZIPPLE, WIDEMEET, BOOTIK). Fixture cinq formes puis 8 entrées corrigées; evidence/web-entrypoint-imports-corrected.json prime sur comptages imports de evidence/web-entrypoint-workflow-scan.json. Aucun test de résolution transitive.
+- C59 : comparaison API plafonnée 300 fichiers vs 8 diffs exacts par arbre non tronqué; les suppressions d'anciennes branches ne sont pas une autorisation de supprimer main. Voir evidence/full-tree-diff-index.json.
+- C60 : mêmes chemins ou mêmes versions ≠ même code; evidence/blob-dedup-queue.json conserve 28 chemins multiblob et toutes occurrences; même blob lu une fois mais adaptation/qualification par consommateur obligatoire. 478 refetches textuels évitables dans ce corpus, pas mesure de tokens Work.

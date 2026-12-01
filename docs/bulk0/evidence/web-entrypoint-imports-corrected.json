@@ -1,0 +1,802 @@
+{
+  "date": "2026-12-01",
+  "method": "Correct earlier whitespace-dependent regex after direct counterexample from ZIPPLE/WIDEMEET/BOOTIK minified imports. Accept import{...}from and import'...'; synthetic five-import fixture passed; run static extraction on exact eight Web entrypoints. Relative path candidates resolved against prior selected manifest, no tree re-inventory.",
+  "fixture": {
+    "expected": [
+      "./style.css",
+      "./x",
+      "./y",
+      "./z",
+      "react-dom/client"
+    ],
+    "actual": [
+      "./style.css",
+      "./x",
+      "./y",
+      "./z",
+      "react-dom/client"
+    ],
+    "passed": true
+  },
+  "rows": [
+    {
+      "app": "naxa-services",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/web/naxa-services/src/main.tsx",
+      "blob": "daf7acc26845f1821a6a7b58bd71f0e6aeb34283",
+      "imports": [
+        {
+          "specifier": "react",
+          "line": 1,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "./erp/subscription",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/subscription.tsx"
+        },
+        {
+          "specifier": "./erp/billing-panel",
+          "line": 3,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/billing-panel.tsx"
+        },
+        {
+          "specifier": "./erp/b4-planning-panel",
+          "line": 4,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/b4-planning-panel.tsx"
+        },
+        {
+          "specifier": "./erp/b4-interactions-panel",
+          "line": 5,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/b4-interactions-panel.tsx"
+        },
+        {
+          "specifier": "./erp/b4-planning",
+          "line": 6,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/b4-planning.ts"
+        },
+        {
+          "specifier": "@famille/offline-web",
+          "line": 7,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "./erp/inventory",
+          "line": 8,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/inventory.ts"
+        },
+        {
+          "specifier": "./erp/performance-export",
+          "line": 9,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/performance-export.ts"
+        },
+        {
+          "specifier": "./erp/shared-operations",
+          "line": 10,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/shared-operations.tsx"
+        },
+        {
+          "specifier": "./erp/activity-workflows",
+          "line": 14,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/activity-workflows.ts"
+        },
+        {
+          "specifier": "./auth/session",
+          "line": 18,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/auth/session.ts"
+        },
+        {
+          "specifier": "./auth/profile-photo",
+          "line": 19,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/auth/profile-photo.tsx"
+        },
+        {
+          "specifier": "./erp/staff-roster",
+          "line": 20,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/staff-roster.tsx"
+        },
+        {
+          "specifier": "./erp/daily-briefing",
+          "line": 21,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/daily-briefing.tsx"
+        },
+        {
+          "specifier": "./erp/transverse-operations",
+          "line": 22,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/transverse-operations.tsx"
+        },
+        {
+          "specifier": "./erp/commission-settings",
+          "line": 23,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/commission-settings.tsx"
+        },
+        {
+          "specifier": "./erp/internal-meetings",
+          "line": 24,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/internal-meetings.tsx"
+        },
+        {
+          "specifier": "./erp/attendance-proof",
+          "line": 25,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/erp/attendance-proof.tsx"
+        },
+        {
+          "specifier": "./business-visuals",
+          "line": 26,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/business-visuals.tsx"
+        },
+        {
+          "specifier": "./locale",
+          "line": 27,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/locale.ts"
+        },
+        {
+          "specifier": "react-dom/client",
+          "line": 28,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "@famille/design-system/tokens.css",
+          "line": 29,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "./naxa-services.css",
+          "line": 30,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-services/src/naxa-services.css"
+        }
+      ],
+      "total": 24,
+      "relative": 20,
+      "unresolved": []
+    },
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "path": "apps/web/zipple/src/main.tsx",
+      "blob": "930c27a373ff4bd388ff6f3134885109e01d6e83",
+      "imports": [
+        {
+          "specifier": "./business/client",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/zipple/src/business/client.ts"
+        },
+        {
+          "specifier": "./business/DeliveryPublic",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/zipple/src/business/DeliveryPublic.tsx"
+        },
+        {
+          "specifier": "./business/GuestWorkspace",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/zipple/src/business/GuestWorkspace.tsx"
+        },
+        {
+          "specifier": "./business/OfflineReview",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/zipple/src/business/OfflineReview.tsx"
+        },
+        {
+          "specifier": "./business/Workspace",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/zipple/src/business/Workspace.tsx"
+        },
+        {
+          "specifier": "./outbox",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/zipple/src/outbox.ts"
+        },
+        {
+          "specifier": "./session.mjs",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/zipple/src/session.mjs"
+        },
+        {
+          "specifier": "./zipple.css",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/zipple/src/zipple.css"
+        },
+        {
+          "specifier": "react",
+          "line": 1,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "react-dom/client",
+          "line": 1,
+          "kind": "bare_or_alias"
+        }
+      ],
+      "total": 10,
+      "relative": 8,
+      "unresolved": []
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "path": "apps/web/loyable/src/main.tsx",
+      "blob": "7dc9383e4dde8f165e7720b385d03b67a289e31a",
+      "imports": [
+        {
+          "specifier": "react",
+          "line": 1,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "react-dom/client",
+          "line": 2,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "./session.mjs",
+          "line": 3,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/session.mjs"
+        },
+        {
+          "specifier": "./auth-copy.mjs",
+          "line": 4,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/auth-copy.mjs"
+        },
+        {
+          "specifier": "./style.css",
+          "line": 5,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/style.css"
+        },
+        {
+          "specifier": "./transverse-hub",
+          "line": 6,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/transverse-hub.tsx"
+        },
+        {
+          "specifier": "./owner-accounts",
+          "line": 7,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/owner-accounts.tsx"
+        },
+        {
+          "specifier": "./architecture-panel",
+          "line": 8,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/architecture-panel.tsx"
+        },
+        {
+          "specifier": "./manager-actions",
+          "line": 9,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/manager-actions.tsx"
+        },
+        {
+          "specifier": "./billing-panel",
+          "line": 10,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/billing-panel.tsx"
+        },
+        {
+          "specifier": "./support-accounts",
+          "line": 11,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/support-accounts.tsx"
+        },
+        {
+          "specifier": "./tenant-accounts",
+          "line": 12,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/tenant-accounts.tsx"
+        },
+        {
+          "specifier": "./private-draft-panel",
+          "line": 13,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/private-draft-panel.tsx"
+        },
+        {
+          "specifier": "./property-workspace",
+          "line": 14,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/property-workspace.tsx"
+        },
+        {
+          "specifier": "./tenant-dossiers",
+          "line": 15,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/tenant-dossiers.tsx"
+        },
+        {
+          "specifier": "./b5-pages",
+          "line": 16,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/b5-pages.tsx"
+        },
+        {
+          "specifier": "./marketplace",
+          "line": 17,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/marketplace.tsx"
+        },
+        {
+          "specifier": "./b5-pages.css",
+          "line": 18,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/b5-pages.css"
+        },
+        {
+          "specifier": "./property-advanced",
+          "line": 19,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/property-advanced.tsx"
+        },
+        {
+          "specifier": "./receipt-panel",
+          "line": 20,
+          "kind": "relative",
+          "resolved": "apps/web/loyable/src/receipt-panel.tsx"
+        }
+      ],
+      "total": 20,
+      "relative": 18,
+      "unresolved": []
+    },
+    {
+      "app": "grillad",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/main.tsx",
+      "blob": "ddcf44b879794369287e1f26489d621a4b83dd39",
+      "imports": [
+        {
+          "specifier": "./GrilladBrand",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/grillad/src/GrilladBrand.tsx"
+        },
+        {
+          "specifier": "./ConnectDuo",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/grillad/src/ConnectDuo.tsx"
+        },
+        {
+          "specifier": "./ConnectCustomer",
+          "line": 3,
+          "kind": "relative",
+          "resolved": "apps/web/grillad/src/ConnectCustomer.tsx"
+        },
+        {
+          "specifier": "./connected-api.mjs",
+          "line": 3,
+          "kind": "relative",
+          "resolved": "apps/web/grillad/src/connected-api.mjs"
+        },
+        {
+          "specifier": "./ConnectedApp",
+          "line": 3,
+          "kind": "relative",
+          "resolved": "apps/web/grillad/src/ConnectedApp.tsx"
+        },
+        {
+          "specifier": "./domain.mjs",
+          "line": 3,
+          "kind": "relative",
+          "resolved": "apps/web/grillad/src/domain.mjs"
+        },
+        {
+          "specifier": "./style.css",
+          "line": 3,
+          "kind": "relative",
+          "resolved": "apps/web/grillad/src/style.css"
+        },
+        {
+          "specifier": "react",
+          "line": 3,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "react-dom/client",
+          "line": 3,
+          "kind": "bare_or_alias"
+        }
+      ],
+      "total": 9,
+      "relative": 7,
+      "unresolved": []
+    },
+    {
+      "app": "widemeet",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "apps/web/widemeet/src/main.tsx",
+      "blob": "ba1f2ff60decf7b79f2d4e5d9bb6132d52832b3f",
+      "imports": [
+        {
+          "specifier": "./Visual",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/Visual.tsx"
+        },
+        {
+          "specifier": "./visual-assets.mjs",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/visual-assets.mjs"
+        },
+        {
+          "specifier": "./ChangePassword",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/ChangePassword.tsx"
+        },
+        {
+          "specifier": "./Connect",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/Connect.tsx"
+        },
+        {
+          "specifier": "./domain.mjs",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/domain.mjs"
+        },
+        {
+          "specifier": "./HelpCenter",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/HelpCenter.tsx"
+        },
+        {
+          "specifier": "./IdentityPanel",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/IdentityPanel.tsx"
+        },
+        {
+          "specifier": "./invitation-link.mjs",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/invitation-link.mjs"
+        },
+        {
+          "specifier": "./LanguageCenter",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/LanguageCenter.tsx"
+        },
+        {
+          "specifier": "./MinutesPanel",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/MinutesPanel.tsx"
+        },
+        {
+          "specifier": "./NoticeInbox",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/NoticeInbox.tsx"
+        },
+        {
+          "specifier": "./RoomPanel",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/RoomPanel.tsx"
+        },
+        {
+          "specifier": "./session.mjs",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/session.mjs"
+        },
+        {
+          "specifier": "./SignIn",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/SignIn.tsx"
+        },
+        {
+          "specifier": "./style.css",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/style.css"
+        },
+        {
+          "specifier": "./SupportCenter",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/SupportCenter.tsx"
+        },
+        {
+          "specifier": "./TasksPanel",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/TasksPanel.tsx"
+        },
+        {
+          "specifier": "./TranscriptionPanel",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/TranscriptionPanel.tsx"
+        },
+        {
+          "specifier": "./WorkspaceCenters",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/widemeet/src/WorkspaceCenters.tsx"
+        },
+        {
+          "specifier": "@famille/design-system/tokens.css",
+          "line": 2,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "react",
+          "line": 2,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "react-dom/client",
+          "line": 2,
+          "kind": "bare_or_alias"
+        }
+      ],
+      "total": 22,
+      "relative": 19,
+      "unresolved": []
+    },
+    {
+      "app": "bootik",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/web/bootik/src/main.tsx",
+      "blob": "b53395b656f9539ce50f948ee1242d597c6951d1",
+      "imports": [
+        {
+          "specifier": "./AttendancePanel",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/bootik/src/AttendancePanel.tsx"
+        },
+        {
+          "specifier": "./bootik.css",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/bootik/src/bootik.css"
+        },
+        {
+          "specifier": "./CashPanel",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/bootik/src/CashPanel.tsx"
+        },
+        {
+          "specifier": "./domain.mjs",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/bootik/src/domain.mjs"
+        },
+        {
+          "specifier": "./EngagementPanel",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/bootik/src/EngagementPanel.tsx"
+        },
+        {
+          "specifier": "./FirstUse",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/bootik/src/FirstUse.tsx"
+        },
+        {
+          "specifier": "./MasterPanel",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/bootik/src/MasterPanel.tsx"
+        },
+        {
+          "specifier": "./operations.mjs",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/bootik/src/operations.mjs"
+        },
+        {
+          "specifier": "./PaymentPanel",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/bootik/src/PaymentPanel.tsx"
+        },
+        {
+          "specifier": "./SalesPanel",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/bootik/src/SalesPanel.tsx"
+        },
+        {
+          "specifier": "./SecurityPanel",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/bootik/src/SecurityPanel.tsx"
+        },
+        {
+          "specifier": "./session.mjs",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/bootik/src/session.mjs"
+        },
+        {
+          "specifier": "@famille/design-system/tokens.css",
+          "line": 1,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "react",
+          "line": 1,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "react-dom/client",
+          "line": 1,
+          "kind": "bare_or_alias"
+        }
+      ],
+      "total": 15,
+      "relative": 12,
+      "unresolved": []
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "apps/web/naxa-security/src/main.tsx",
+      "blob": "5cbd4b622d3500c72670c72fb94742c159a752e0",
+      "imports": [
+        {
+          "specifier": "react",
+          "line": 1,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "react-dom/client",
+          "line": 2,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "./screens.json",
+          "line": 3,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-security/src/screens.json"
+        },
+        {
+          "specifier": "./security.css",
+          "line": 4,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-security/src/security.css"
+        },
+        {
+          "specifier": "./BusinessPanel",
+          "line": 5,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-security/src/BusinessPanel.tsx"
+        },
+        {
+          "specifier": "./navigation-i18n.mjs",
+          "line": 6,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-security/src/navigation-i18n.mjs"
+        },
+        {
+          "specifier": "./SessionWorkspace",
+          "line": 6,
+          "kind": "relative",
+          "resolved": "apps/web/naxa-security/src/SessionWorkspace.tsx"
+        }
+      ],
+      "total": 7,
+      "relative": 5,
+      "unresolved": []
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "path": "apps/web/cotiz/src/main.tsx",
+      "blob": "9d4b2122c907faa3f330b511b84d101080e8bd99",
+      "imports": [
+        {
+          "specifier": "./B3Pages",
+          "line": 1,
+          "kind": "relative",
+          "resolved": "apps/web/cotiz/src/B3Pages.tsx"
+        },
+        {
+          "specifier": "./cotiz.css",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/cotiz/src/cotiz.css"
+        },
+        {
+          "specifier": "./extension",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/cotiz/src/extension.tsx"
+        },
+        {
+          "specifier": "./Finance",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/cotiz/src/Finance.tsx"
+        },
+        {
+          "specifier": "./invite-links",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/cotiz/src/invite-links.tsx"
+        },
+        {
+          "specifier": "./kyc",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/cotiz/src/kyc.tsx"
+        },
+        {
+          "specifier": "./offline",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/cotiz/src/offline.ts"
+        },
+        {
+          "specifier": "./session-vault",
+          "line": 2,
+          "kind": "relative",
+          "resolved": "apps/web/cotiz/src/session-vault.ts"
+        },
+        {
+          "specifier": "@famille/design-system/tokens.css",
+          "line": 2,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "react",
+          "line": 2,
+          "kind": "bare_or_alias"
+        },
+        {
+          "specifier": "react-dom/client",
+          "line": 2,
+          "kind": "bare_or_alias"
+        }
+      ],
+      "total": 11,
+      "relative": 8,
+      "unresolved": []
+    }
+  ],
+  "limits": [
+    "Lexical scanner not TypeScript parser, dynamic values/aliases and indirect dependencies remain open; not all source imports audited.",
+    "Fixture verifies only extractor behavior, not an application recipe."
+  ]
+}

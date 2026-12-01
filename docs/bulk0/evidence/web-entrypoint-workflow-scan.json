@@ -1,0 +1,1322 @@
+{
+  "date": "2026-12-01",
+  "method": "Full file text processed lexically, exact 8 Web entrypoints plus 8 selected workflows, verify blobs against previous path manifests. Relative import candidates resolved against selected paths, not full TS resolver. Workflow marker locations only, no command contents, values, secret or real endpoint included. No execution.",
+  "rows": [
+    {
+      "app": "naxa-services",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": "apps/web/naxa-services/src/main.tsx",
+      "type": "entrypoint",
+      "expected_blob": "daf7acc26845f1821a6a7b58bd71f0e6aeb34283",
+      "blob": "daf7acc26845f1821a6a7b58bd71f0e6aeb34283",
+      "blob_matches": true,
+      "lines": 1822,
+      "imports": [
+        {
+          "name": "react",
+          "line": 1,
+          "kind": "bare_or_alias"
+        },
+        {
+          "name": "./erp/subscription",
+          "line": 2,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/subscription.tsx"
+        },
+        {
+          "name": "./erp/billing-panel",
+          "line": 3,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/billing-panel.tsx"
+        },
+        {
+          "name": "./erp/b4-planning-panel",
+          "line": 4,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/b4-planning-panel.tsx"
+        },
+        {
+          "name": "./erp/b4-interactions-panel",
+          "line": 5,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/b4-interactions-panel.tsx"
+        },
+        {
+          "name": "./erp/b4-planning",
+          "line": 6,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/b4-planning.ts"
+        },
+        {
+          "name": "@famille/offline-web",
+          "line": 7,
+          "kind": "bare_or_alias"
+        },
+        {
+          "name": "./erp/inventory",
+          "line": 8,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/inventory.ts"
+        },
+        {
+          "name": "./erp/performance-export",
+          "line": 9,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/performance-export.ts"
+        },
+        {
+          "name": "./erp/shared-operations",
+          "line": 10,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/shared-operations.tsx"
+        },
+        {
+          "name": "./erp/activity-workflows",
+          "line": 14,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/activity-workflows.ts"
+        },
+        {
+          "name": "./auth/session",
+          "line": 18,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/auth/session.ts"
+        },
+        {
+          "name": "./auth/profile-photo",
+          "line": 19,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/auth/profile-photo.tsx"
+        },
+        {
+          "name": "./erp/staff-roster",
+          "line": 20,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/staff-roster.tsx"
+        },
+        {
+          "name": "./erp/daily-briefing",
+          "line": 21,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/daily-briefing.tsx"
+        },
+        {
+          "name": "./erp/transverse-operations",
+          "line": 22,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/transverse-operations.tsx"
+        },
+        {
+          "name": "./erp/commission-settings",
+          "line": 23,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/commission-settings.tsx"
+        },
+        {
+          "name": "./erp/internal-meetings",
+          "line": 24,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/internal-meetings.tsx"
+        },
+        {
+          "name": "./erp/attendance-proof",
+          "line": 25,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/erp/attendance-proof.tsx"
+        },
+        {
+          "name": "./business-visuals",
+          "line": 26,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/business-visuals.tsx"
+        },
+        {
+          "name": "./locale",
+          "line": 27,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/locale.ts"
+        },
+        {
+          "name": "react-dom/client",
+          "line": 28,
+          "kind": "bare_or_alias"
+        },
+        {
+          "name": "@famille/design-system/tokens.css",
+          "line": 29,
+          "kind": "bare_or_alias"
+        },
+        {
+          "name": "./naxa-services.css",
+          "line": 30,
+          "kind": "relative",
+          "match": "apps/web/naxa-services/src/naxa-services.css"
+        }
+      ],
+      "env": [],
+      "secrets": [],
+      "variables": [],
+      "rpc": []
+    },
+    {
+      "app": "naxa-services",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "path": ".github/workflows/naxa-services-release.yml",
+      "type": "workflow",
+      "blob": "441bd6f0192ed338599a40a539e2cc52305c8f5c",
+      "blob_matches": true,
+      "lines": 107,
+      "imports": [
+        {
+          "name": "./scripts/naxa-services/release-config.mjs",
+          "line": 43,
+          "kind": "relative",
+          "match": null
+        },
+        {
+          "name": "./scripts/naxa-services/release-config.mjs",
+          "line": 69,
+          "kind": "relative",
+          "match": null
+        }
+      ],
+      "env": [
+        "EXPECTED_FINGERPRINT",
+        "GITHUB_ENV"
+      ],
+      "secrets": [
+        "NAXA_SERVICES_RELEASE_KEYSTORE_BASE64",
+        "NAXA_SERVICES_RELEASE_KEY_ALIAS",
+        "NAXA_SERVICES_RELEASE_KEY_PASSWORD",
+        "NAXA_SERVICES_RELEASE_STORE_PASSWORD",
+        "NAXA_SERVICES_SUPABASE_ANON_KEY"
+      ],
+      "variables": [
+        "NAXA_SERVICES_APPROVED_SIGNER_SHA256",
+        "NAXA_SERVICES_FIREBASE_API_KEY"
+      ],
+      "rpc": [],
+      "markers": {
+        "deployment": [],
+        "external_service": [],
+        "runner": [
+          15
+        ],
+        "environment": [],
+        "trigger": [
+          3,
+          4,
+          5
+        ],
+        "gradle": [
+          71,
+          73,
+          85
+        ],
+        "cache": [],
+        "localdb": [],
+        "emulator": []
+      },
+      "env_keys": [
+        "EXPECTED_FINGERPRINT",
+        "NAXA_SERVICES_RELEASE_KEY_ALIAS",
+        "NAXA_SERVICES_RELEASE_KEY_PASSWORD",
+        "NAXA_SERVICES_RELEASE_STORE_FILE",
+        "NAXA_SERVICES_RELEASE_STORE_PASSWORD",
+        "NS_ANON_KEY",
+        "NS_FIREBASE_API_KEY",
+        "NS_FIREBASE_APP_ID",
+        "NS_FIREBASE_PROJECT_ID",
+        "NS_FIREBASE_SENDER_ID",
+        "NS_PROJECT_REF",
+        "RELEASE_KEYSTORE",
+        "RELEASE_KEY_ALIAS",
+        "RELEASE_KEY_PASSWORD",
+        "RELEASE_STORE_PASSWORD"
+      ]
+    },
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "path": "apps/web/zipple/src/main.tsx",
+      "type": "entrypoint",
+      "expected_blob": "930c27a373ff4bd388ff6f3134885109e01d6e83",
+      "blob": "930c27a373ff4bd388ff6f3134885109e01d6e83",
+      "blob_matches": true,
+      "lines": 4,
+      "imports": [
+        {
+          "name": "react",
+          "line": 1,
+          "kind": "bare_or_alias"
+        }
+      ],
+      "env": [
+        "DEV",
+        "PROD",
+        "VITE_ZIPPLE_API_URL",
+        "VITE_ZIPPLE_BUSINESS_API_URL"
+      ],
+      "secrets": [],
+      "variables": [],
+      "rpc": []
+    },
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "path": ".github/workflows/zipple-business-local.yml",
+      "type": "workflow",
+      "blob": "2527c2638e10d588005c2dd63f7db82338d768da",
+      "blob_matches": true,
+      "lines": 282,
+      "imports": [
+        {
+          "name": "playwright",
+          "line": 145,
+          "kind": "bare_or_alias"
+        }
+      ],
+      "env": [],
+      "secrets": [],
+      "variables": [],
+      "rpc": [],
+      "markers": {
+        "deployment": [],
+        "external_service": [
+          84,
+          148,
+          212
+        ],
+        "runner": [
+          15,
+          39,
+          265
+        ],
+        "environment": [],
+        "trigger": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ],
+        "gradle": [
+          57,
+          60
+        ],
+        "cache": [],
+        "localdb": [
+          85,
+          259
+        ],
+        "emulator": [
+          223
+        ]
+      },
+      "env_keys": [
+        "ZIPPLE_SUITE"
+      ]
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "path": "apps/web/loyable/src/main.tsx",
+      "type": "entrypoint",
+      "expected_blob": "7dc9383e4dde8f165e7720b385d03b67a289e31a",
+      "blob": "7dc9383e4dde8f165e7720b385d03b67a289e31a",
+      "blob_matches": true,
+      "lines": 40,
+      "imports": [
+        {
+          "name": "react",
+          "line": 1,
+          "kind": "bare_or_alias"
+        },
+        {
+          "name": "react-dom/client",
+          "line": 2,
+          "kind": "bare_or_alias"
+        },
+        {
+          "name": "./session.mjs",
+          "line": 3,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/session.mjs"
+        },
+        {
+          "name": "./auth-copy.mjs",
+          "line": 4,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/auth-copy.mjs"
+        },
+        {
+          "name": "./transverse-hub",
+          "line": 5,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/transverse-hub.tsx"
+        },
+        {
+          "name": "./owner-accounts",
+          "line": 7,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/owner-accounts.tsx"
+        },
+        {
+          "name": "./architecture-panel",
+          "line": 8,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/architecture-panel.tsx"
+        },
+        {
+          "name": "./manager-actions",
+          "line": 9,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/manager-actions.tsx"
+        },
+        {
+          "name": "./billing-panel",
+          "line": 10,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/billing-panel.tsx"
+        },
+        {
+          "name": "./support-accounts",
+          "line": 11,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/support-accounts.tsx"
+        },
+        {
+          "name": "./tenant-accounts",
+          "line": 12,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/tenant-accounts.tsx"
+        },
+        {
+          "name": "./private-draft-panel",
+          "line": 13,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/private-draft-panel.tsx"
+        },
+        {
+          "name": "./property-workspace",
+          "line": 14,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/property-workspace.tsx"
+        },
+        {
+          "name": "./tenant-dossiers",
+          "line": 15,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/tenant-dossiers.tsx"
+        },
+        {
+          "name": "./b5-pages",
+          "line": 16,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/b5-pages.tsx"
+        },
+        {
+          "name": "./marketplace",
+          "line": 17,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/marketplace.tsx"
+        },
+        {
+          "name": "./property-advanced",
+          "line": 18,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/property-advanced.tsx"
+        },
+        {
+          "name": "./receipt-panel",
+          "line": 20,
+          "kind": "relative",
+          "match": "apps/web/loyable/src/receipt-panel.tsx"
+        }
+      ],
+      "env": [],
+      "secrets": [],
+      "variables": [],
+      "rpc": []
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "path": ".github/workflows/loyable-signed-apk.yml",
+      "type": "workflow",
+      "blob": "04bceda40e8f4a92ad119e463cd6c7aca4c68e55",
+      "blob_matches": true,
+      "lines": 63,
+      "imports": [],
+      "env": [],
+      "secrets": [
+        "LOYABLE_PUBLIC_KEY",
+        "LOYABLE_SIGNING_KEYSTORE_B64",
+        "LOYABLE_SIGNING_KEY_ALIAS",
+        "LOYABLE_SIGNING_KEY_PASSWORD",
+        "LOYABLE_SIGNING_STORE_PASSWORD"
+      ],
+      "variables": [
+        "LOYABLE_AUTH_URL",
+        "LOYABLE_MARKETPLACE_URL",
+        "LOYABLE_SIGNING_SHA1"
+      ],
+      "rpc": [],
+      "markers": {
+        "deployment": [],
+        "external_service": [],
+        "runner": [
+          9
+        ],
+        "environment": [
+          11
+        ],
+        "trigger": [
+          2,
+          3
+        ],
+        "gradle": [
+          20,
+          22,
+          47
+        ],
+        "cache": [],
+        "localdb": [],
+        "emulator": []
+      },
+      "env_keys": [
+        "EXPECTED_SHA1",
+        "KEYSTORE_B64",
+        "LOYABLE_AUTH_URL",
+        "LOYABLE_MARKETPLACE_URL",
+        "LOYABLE_PUBLIC_KEY",
+        "LOYABLE_SIGNING_KEY_ALIAS",
+        "LOYABLE_SIGNING_KEY_PASSWORD",
+        "LOYABLE_SIGNING_STORE_PASSWORD"
+      ]
+    },
+    {
+      "app": "grillad",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/web/grillad/src/main.tsx",
+      "type": "entrypoint",
+      "expected_blob": "ddcf44b879794369287e1f26489d621a4b83dd39",
+      "blob": "ddcf44b879794369287e1f26489d621a4b83dd39",
+      "blob_matches": true,
+      "lines": 41,
+      "imports": [
+        {
+          "name": "./GrilladBrand",
+          "line": 1,
+          "kind": "relative",
+          "match": "apps/web/grillad/src/GrilladBrand.tsx"
+        },
+        {
+          "name": "./ConnectDuo",
+          "line": 2,
+          "kind": "relative",
+          "match": "apps/web/grillad/src/ConnectDuo.tsx"
+        },
+        {
+          "name": "react",
+          "line": 3,
+          "kind": "bare_or_alias"
+        },
+        {
+          "name": "./ConnectedApp",
+          "line": 3,
+          "kind": "relative",
+          "match": "apps/web/grillad/src/ConnectedApp.tsx"
+        },
+        {
+          "name": "./ConnectCustomer",
+          "line": 3,
+          "kind": "relative",
+          "match": "apps/web/grillad/src/ConnectCustomer.tsx"
+        },
+        {
+          "name": "./connected-api.mjs",
+          "line": 3,
+          "kind": "relative",
+          "match": "apps/web/grillad/src/connected-api.mjs"
+        },
+        {
+          "name": "./domain.mjs",
+          "line": 3,
+          "kind": "relative",
+          "match": "apps/web/grillad/src/domain.mjs"
+        }
+      ],
+      "env": [
+        "DEV",
+        "PROD",
+        "VITE_GRILLAD_API_URL",
+        "VITE_GRILLAD_DEMO",
+        "VITE_GRILLAD_PUBLIC_KEY"
+      ],
+      "secrets": [],
+      "variables": [],
+      "rpc": []
+    },
+    {
+      "app": "grillad",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": ".github/workflows/grillad-foundation.yml",
+      "type": "workflow",
+      "blob": "f3c086c869dc46b1967897ea332ffc100edc02fe",
+      "blob_matches": true,
+      "lines": 214,
+      "imports": [],
+      "env": [],
+      "secrets": [
+        "GRILLAD_FIREBASE_API_KEY",
+        "GRILLAD_FIREBASE_APP_ID",
+        "GRILLAD_FIREBASE_PROJECT",
+        "GRILLAD_FIREBASE_SENDER"
+      ],
+      "variables": [
+        "GRILLAD_FIREBASE_API_KEY",
+        "GRILLAD_FIREBASE_APP_ID",
+        "GRILLAD_FIREBASE_PROJECT",
+        "GRILLAD_FIREBASE_SENDER"
+      ],
+      "rpc": [],
+      "markers": {
+        "deployment": [],
+        "external_service": [
+          64
+        ],
+        "runner": [
+          25,
+          42,
+          80,
+          115,
+          189,
+          205
+        ],
+        "environment": [],
+        "trigger": [
+          2,
+          3,
+          4,
+          5,
+          20
+        ],
+        "gradle": [
+          6,
+          89,
+          91,
+          102
+        ],
+        "cache": [],
+        "localdb": [
+          118
+        ],
+        "emulator": []
+      },
+      "env_keys": [
+        "GRILLAD_FIREBASE_API_KEY",
+        "GRILLAD_FIREBASE_APP_ID",
+        "GRILLAD_FIREBASE_PROJECT",
+        "GRILLAD_FIREBASE_SENDER",
+        "PGDATABASE",
+        "PGHOST",
+        "PGPASSWORD",
+        "PGPORT",
+        "PGUSER",
+        "POSTGRES_DB",
+        "POSTGRES_PASSWORD",
+        "POSTGRES_USER",
+        "VITE_GRILLAD_API_URL",
+        "VITE_GRILLAD_PUBLIC_KEY"
+      ]
+    },
+    {
+      "app": "widemeet",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "apps/web/widemeet/src/main.tsx",
+      "type": "entrypoint",
+      "expected_blob": "ba1f2ff60decf7b79f2d4e5d9bb6132d52832b3f",
+      "blob": "ba1f2ff60decf7b79f2d4e5d9bb6132d52832b3f",
+      "blob_matches": true,
+      "lines": 24,
+      "imports": [
+        {
+          "name": "react",
+          "line": 2,
+          "kind": "bare_or_alias"
+        }
+      ],
+      "env": [
+        "PROD",
+        "VITE_WIDEMEET_AUTH_URL",
+        "VITE_WIDEMEET_CONNECT_ENABLED",
+        "VITE_WIDEMEET_EXTERNAL_ENABLED",
+        "VITE_WIDEMEET_MINUTES_ENABLED",
+        "VITE_WIDEMEET_NOTICES_ENABLED",
+        "VITE_WIDEMEET_PAGES_PROXY"
+      ],
+      "secrets": [],
+      "variables": [],
+      "rpc": []
+    },
+    {
+      "app": "widemeet",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": ".github/workflows/widemeet-gate.yml",
+      "type": "workflow",
+      "blob": "496f9fdf212bb45b58f99e4741860aa28486ba5d",
+      "blob_matches": true,
+      "lines": 204,
+      "imports": [
+        {
+          "name": "@playwright/test",
+          "line": 61,
+          "kind": "bare_or_alias"
+        }
+      ],
+      "env": [],
+      "secrets": [],
+      "variables": [],
+      "rpc": [],
+      "markers": {
+        "deployment": [],
+        "external_service": [
+          101,
+          103
+        ],
+        "runner": [
+          33,
+          43,
+          68,
+          146,
+          197
+        ],
+        "environment": [],
+        "trigger": [
+          2,
+          4,
+          5,
+          6,
+          21,
+          22,
+          24,
+          25
+        ],
+        "gradle": [
+          12,
+          75,
+          77,
+          86,
+          94,
+          99,
+          101,
+          103,
+          107,
+          108,
+          111,
+          137
+        ],
+        "cache": [],
+        "localdb": [
+          149
+        ],
+        "emulator": [
+          124
+        ]
+      },
+      "env_keys": [
+        "PGDATABASE",
+        "PGHOST",
+        "PGPASSWORD",
+        "PGPORT",
+        "PGUSER",
+        "POSTGRES_PASSWORD"
+      ]
+    },
+    {
+      "app": "bootik",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/web/bootik/src/main.tsx",
+      "type": "entrypoint",
+      "expected_blob": "b53395b656f9539ce50f948ee1242d597c6951d1",
+      "blob": "b53395b656f9539ce50f948ee1242d597c6951d1",
+      "blob_matches": true,
+      "lines": 12,
+      "imports": [
+        {
+          "name": "react",
+          "line": 1,
+          "kind": "bare_or_alias"
+        },
+        {
+          "name": "./bootik.css",
+          "line": 1,
+          "kind": "relative",
+          "match": "apps/web/bootik/src/bootik.css"
+        }
+      ],
+      "env": [
+        "VITE_BOOTIK_API_URL"
+      ],
+      "secrets": [],
+      "variables": [],
+      "rpc": []
+    },
+    {
+      "app": "bootik",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": ".github/workflows/bootik-n0.yml",
+      "type": "workflow",
+      "blob": "179ac5327022aac6ce7d42c39a3b2f4771e58c2b",
+      "blob_matches": true,
+      "lines": 167,
+      "imports": [],
+      "env": [],
+      "secrets": [],
+      "variables": [],
+      "rpc": [],
+      "markers": {
+        "deployment": [],
+        "external_service": [
+          74,
+          81
+        ],
+        "runner": [
+          10,
+          84,
+          114,
+          125,
+          134
+        ],
+        "environment": [],
+        "trigger": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "gradle": [
+          93,
+          95,
+          102,
+          104
+        ],
+        "cache": [],
+        "localdb": [
+          13,
+          56,
+          68
+        ],
+        "emulator": [
+          147,
+          155,
+          156,
+          157
+        ]
+      },
+      "env_keys": [
+        "BOOTIK_DATABASE_URL",
+        "BOOTIK_PROVISION_DATABASE_URL",
+        "BOOTIK_SECURITY_DATABASE_URL",
+        "BOOTIK_TEST_ADMIN_URL",
+        "BOOTIK_TEST_PAYMENT_URL",
+        "BOOTIK_TEST_REFUND_URL",
+        "PGPASSWORD",
+        "POSTGRES_PASSWORD",
+        "VITE_BOOTIK_API_URL"
+      ]
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "apps/web/naxa-security/src/main.tsx",
+      "type": "entrypoint",
+      "expected_blob": "5cbd4b622d3500c72670c72fb94742c159a752e0",
+      "blob": "5cbd4b622d3500c72670c72fb94742c159a752e0",
+      "blob_matches": true,
+      "lines": 22,
+      "imports": [
+        {
+          "name": "react",
+          "line": 1,
+          "kind": "bare_or_alias"
+        },
+        {
+          "name": "react-dom/client",
+          "line": 2,
+          "kind": "bare_or_alias"
+        },
+        {
+          "name": "./screens.json",
+          "line": 3,
+          "kind": "relative",
+          "match": "apps/web/naxa-security/src/screens.json"
+        },
+        {
+          "name": "./BusinessPanel",
+          "line": 4,
+          "kind": "relative",
+          "match": "apps/web/naxa-security/src/BusinessPanel.tsx"
+        },
+        {
+          "name": "./SessionWorkspace",
+          "line": 6,
+          "kind": "relative",
+          "match": "apps/web/naxa-security/src/SessionWorkspace.tsx"
+        },
+        {
+          "name": "./navigation-i18n.mjs",
+          "line": 6,
+          "kind": "relative",
+          "match": "apps/web/naxa-security/src/navigation-i18n.mjs"
+        }
+      ],
+      "env": [],
+      "secrets": [],
+      "variables": [],
+      "rpc": []
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": ".github/workflows/naxa-security-hardware.yml",
+      "type": "workflow",
+      "blob": "5318b0e1bbc6f03723a2c3fd50c442926d8ac190",
+      "blob_matches": true,
+      "lines": 135,
+      "imports": [],
+      "env": [],
+      "secrets": [],
+      "variables": [],
+      "rpc": [],
+      "markers": {
+        "deployment": [],
+        "external_service": [
+          125,
+          126
+        ],
+        "runner": [
+          18,
+          74,
+          98
+        ],
+        "environment": [],
+        "trigger": [
+          2,
+          3,
+          4,
+          5,
+          9
+        ],
+        "gradle": [
+          33,
+          35
+        ],
+        "cache": [],
+        "localdb": [],
+        "emulator": [
+          51
+        ]
+      },
+      "env_keys": [
+        "SECURITY_VIRTUAL_LAB",
+        "VITE_SECURITY_FIELD_ENABLED",
+        "VITE_SECURITY_PUBLISHABLE_KEY",
+        "VITE_SECURITY_TRUST_ENABLED"
+      ]
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "path": "apps/web/cotiz/src/main.tsx",
+      "type": "entrypoint",
+      "expected_blob": "9d4b2122c907faa3f330b511b84d101080e8bd99",
+      "blob": "9d4b2122c907faa3f330b511b84d101080e8bd99",
+      "blob_matches": true,
+      "lines": 29,
+      "imports": [
+        {
+          "name": "./B3Pages",
+          "line": 1,
+          "kind": "relative",
+          "match": "apps/web/cotiz/src/B3Pages.tsx"
+        },
+        {
+          "name": "react",
+          "line": 2,
+          "kind": "bare_or_alias"
+        },
+        {
+          "name": "./invite-links",
+          "line": 2,
+          "kind": "relative",
+          "match": "apps/web/cotiz/src/invite-links.tsx"
+        },
+        {
+          "name": "./Finance",
+          "line": 2,
+          "kind": "relative",
+          "match": "apps/web/cotiz/src/Finance.tsx"
+        },
+        {
+          "name": "./kyc",
+          "line": 2,
+          "kind": "relative",
+          "match": "apps/web/cotiz/src/kyc.tsx"
+        },
+        {
+          "name": "./extension",
+          "line": 2,
+          "kind": "relative",
+          "match": "apps/web/cotiz/src/extension.tsx"
+        },
+        {
+          "name": "./session-vault",
+          "line": 2,
+          "kind": "relative",
+          "match": "apps/web/cotiz/src/session-vault.ts"
+        },
+        {
+          "name": "./offline",
+          "line": 2,
+          "kind": "relative",
+          "match": "apps/web/cotiz/src/offline.ts"
+        }
+      ],
+      "env": [],
+      "secrets": [],
+      "variables": [],
+      "rpc": []
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "path": ".github/workflows/cotiz-b3-business.yml",
+      "type": "workflow",
+      "blob": "1e3da1f8e27c70505e80f0fe347b4f38d4e59b71",
+      "blob_matches": true,
+      "lines": 67,
+      "imports": [],
+      "env": [],
+      "secrets": [],
+      "variables": [],
+      "rpc": [],
+      "markers": {
+        "deployment": [],
+        "external_service": [],
+        "runner": [
+          18
+        ],
+        "environment": [],
+        "trigger": [
+          2,
+          3,
+          4,
+          5,
+          9
+        ],
+        "gradle": [],
+        "cache": [],
+        "localdb": [
+          37,
+          66
+        ],
+        "emulator": []
+      },
+      "env_keys": []
+    }
+  ],
+  "summary": [
+    {
+      "app": "naxa-services",
+      "type": "entrypoint",
+      "blob_matches": true,
+      "lines": 1822,
+      "imports": 24,
+      "relative": 20,
+      "relative_unresolved": 0,
+      "env": 0,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": []
+    },
+    {
+      "app": "naxa-services",
+      "type": "workflow",
+      "blob_matches": true,
+      "lines": 107,
+      "imports": 2,
+      "relative": 2,
+      "relative_unresolved": 2,
+      "env": 2,
+      "secrets": 5,
+      "variables": 2,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "app": "zipple",
+      "type": "entrypoint",
+      "blob_matches": true,
+      "lines": 4,
+      "imports": 1,
+      "relative": 0,
+      "relative_unresolved": 0,
+      "env": 4,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": []
+    },
+    {
+      "app": "zipple",
+      "type": "workflow",
+      "blob_matches": true,
+      "lines": 282,
+      "imports": 1,
+      "relative": 0,
+      "relative_unresolved": 0,
+      "env": 0,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": [
+        2,
+        3,
+        4,
+        5,
+        10
+      ]
+    },
+    {
+      "app": "loyable",
+      "type": "entrypoint",
+      "blob_matches": true,
+      "lines": 40,
+      "imports": 18,
+      "relative": 16,
+      "relative_unresolved": 0,
+      "env": 0,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": []
+    },
+    {
+      "app": "loyable",
+      "type": "workflow",
+      "blob_matches": true,
+      "lines": 63,
+      "imports": 0,
+      "relative": 0,
+      "relative_unresolved": 0,
+      "env": 0,
+      "secrets": 5,
+      "variables": 3,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": [
+        2,
+        3
+      ]
+    },
+    {
+      "app": "grillad",
+      "type": "entrypoint",
+      "blob_matches": true,
+      "lines": 41,
+      "imports": 7,
+      "relative": 6,
+      "relative_unresolved": 0,
+      "env": 5,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": []
+    },
+    {
+      "app": "grillad",
+      "type": "workflow",
+      "blob_matches": true,
+      "lines": 214,
+      "imports": 0,
+      "relative": 0,
+      "relative_unresolved": 0,
+      "env": 0,
+      "secrets": 4,
+      "variables": 4,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": [
+        2,
+        3,
+        4,
+        5,
+        20
+      ]
+    },
+    {
+      "app": "widemeet",
+      "type": "entrypoint",
+      "blob_matches": true,
+      "lines": 24,
+      "imports": 1,
+      "relative": 0,
+      "relative_unresolved": 0,
+      "env": 7,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": []
+    },
+    {
+      "app": "widemeet",
+      "type": "workflow",
+      "blob_matches": true,
+      "lines": 204,
+      "imports": 1,
+      "relative": 0,
+      "relative_unresolved": 0,
+      "env": 0,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": [
+        2,
+        4,
+        5,
+        6,
+        21,
+        22,
+        24,
+        25
+      ]
+    },
+    {
+      "app": "bootik",
+      "type": "entrypoint",
+      "blob_matches": true,
+      "lines": 12,
+      "imports": 2,
+      "relative": 1,
+      "relative_unresolved": 0,
+      "env": 1,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": []
+    },
+    {
+      "app": "bootik",
+      "type": "workflow",
+      "blob_matches": true,
+      "lines": 167,
+      "imports": 0,
+      "relative": 0,
+      "relative_unresolved": 0,
+      "env": 0,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "app": "naxa-security",
+      "type": "entrypoint",
+      "blob_matches": true,
+      "lines": 22,
+      "imports": 6,
+      "relative": 4,
+      "relative_unresolved": 0,
+      "env": 0,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": []
+    },
+    {
+      "app": "naxa-security",
+      "type": "workflow",
+      "blob_matches": true,
+      "lines": 135,
+      "imports": 0,
+      "relative": 0,
+      "relative_unresolved": 0,
+      "env": 0,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": [
+        2,
+        3,
+        4,
+        5,
+        9
+      ]
+    },
+    {
+      "app": "cotiz",
+      "type": "entrypoint",
+      "blob_matches": true,
+      "lines": 29,
+      "imports": 8,
+      "relative": 7,
+      "relative_unresolved": 0,
+      "env": 0,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": []
+    },
+    {
+      "app": "cotiz",
+      "type": "workflow",
+      "blob_matches": true,
+      "lines": 67,
+      "imports": 0,
+      "relative": 0,
+      "relative_unresolved": 0,
+      "env": 0,
+      "secrets": 0,
+      "variables": 0,
+      "rpc": 0,
+      "publication_markers": 0,
+      "trigger_lines": [
+        2,
+        3,
+        4,
+        5,
+        9
+      ]
+    }
+  ],
+  "limits": [
+    "Imports can be dynamic, comments or alias-driven, lexical absence is not proof.",
+    "Workflow trigger markers require YAML semantic review and external automatic deployment settings not verified. No workflow invoked.",
+    "No assertion that all app env/SQL/RPC references were captured; follow imports and full source audit later."
+  ]
+}

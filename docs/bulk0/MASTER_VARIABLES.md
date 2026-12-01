@@ -11,3 +11,6 @@ Voir [workflow-env-sample.json](evidence/workflow-env-sample.json) : huit fichie
 
 ## BOOTIK — external handover correction
 No payment provider API key, webhook secret or account setup required for BK-PAY-20261201. Record authorized manual merchant and NAXA beneficiary/device configuration separately; exact internal config fields/roles to audit. No sensitive values in public repo. Supabase/Cloudflare etc. remain separate if required.
+
+## 01/12 — Inventaire statique de huit points d'entrée et huit workflows
+evidence/web-entrypoint-workflow-scan.json : noms de variables env/secrets/vars et lignes de marqueurs uniquement, blobs exacts des 16 fichiers. Aucun secret, URL privée ou valeur copiée. Les noms détectés ne sont pas preuve de configuration; les imports corrigés sont dans evidence/web-entrypoint-imports-corrected.json. Ne pas déduire absence de variable des points d'entrée sans suivre les imports. Release NS et signed APK LOYABLE à exclure des déclenchements Work tant que publication/signature non autorisées. Handover exact par fonctionnalité reste ouvert; aucun réglage console activé.

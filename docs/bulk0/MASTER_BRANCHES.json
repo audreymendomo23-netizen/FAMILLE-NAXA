@@ -658,5 +658,65 @@
       "work/naxa-control-20261128",
       "work/naxa-portal-motion-20261129"
     ]
+  },
+  "full_tree_diff": {
+    "file": "evidence/full-tree-diff-index.json",
+    "original_main": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+    "checkpoint_main": "1a6cc9d1bc97b34c57a543f7566e0c57772baa1d",
+    "nontruncated_trees": 10,
+    "original_main_paths": 6295,
+    "checkpoint_main_paths": 6336,
+    "main_delta": 43,
+    "app_files": [
+      {
+        "app": "naxa-services",
+        "file": "evidence/full-tree-diff-naxa-services.json",
+        "blob": "31377fbd2f9bc3d29c253adad89e2876b6bbe977",
+        "changed_paths_against_checkpoint": 793
+      },
+      {
+        "app": "zipple",
+        "file": "evidence/full-tree-diff-zipple.json",
+        "blob": "15b59371dcac0e0efcae5749b5f380c02a5bf5a8",
+        "changed_paths_against_checkpoint": 734
+      },
+      {
+        "app": "loyable",
+        "file": "evidence/full-tree-diff-loyable.json",
+        "blob": "25f117a66d110b4c53f050704efa514e3ef3904e",
+        "changed_paths_against_checkpoint": 497
+      },
+      {
+        "app": "grillad",
+        "file": "evidence/full-tree-diff-grillad.json",
+        "blob": "c2e0e2b9be1f79a5e571702ab67864172bde9b9e",
+        "changed_paths_against_checkpoint": 560
+      },
+      {
+        "app": "widemeet",
+        "file": "evidence/full-tree-diff-widemeet.json",
+        "blob": "91b530c26da66625631f429c2b8a6b29b89c4738",
+        "changed_paths_against_checkpoint": 628
+      },
+      {
+        "app": "bootik",
+        "file": "evidence/full-tree-diff-bootik.json",
+        "blob": "e71d916abb4b9d1cd72671470439a576ba5a247e",
+        "changed_paths_against_checkpoint": 452
+      },
+      {
+        "app": "naxa-security",
+        "file": "evidence/full-tree-diff-naxa-security.json",
+        "blob": "7c9df868eb86479d4238d1bd4a19ffdf338c14a3",
+        "changed_paths_against_checkpoint": 461
+      },
+      {
+        "app": "cotiz",
+        "file": "evidence/full-tree-diff-cotiz.json",
+        "blob": "ce0683d3bc526139d6aa919eff77846b30eb5a9e",
+        "changed_paths_against_checkpoint": 105
+      }
+    ],
+    "status": "exact_full_tree_diff_complete_no_merge_authorization"
   }
 }

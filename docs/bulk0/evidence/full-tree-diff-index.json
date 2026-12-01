@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-01",
+  "method": "Non-truncated full Git tree comparisons against pinned original main and checkpoint main, path SHA and mode including gitlinks; this overcomes compare API 300-file cap. No file content fetched, no branch merge.",
+  "original_main": {
+    "ref": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+    "tree_sha": "0796ae6f633cbe373bb2b72709a7b9ea1438ef44",
+    "paths": 6295
+  },
+  "checkpoint_main": {
+    "ref": "1a6cc9d1bc97b34c57a543f7566e0c57772baa1d",
+    "tree_sha": "1a6cc9d1bc97b34c57a543f7566e0c57772baa1d",
+    "paths": 6336
+  },
+  "main_delta_counts": {
+    "added": 41,
+    "deleted": 0,
+    "modified": 2,
+    "total": 43
+  },
+  "apps": [
+    {
+      "app": "naxa-services",
+      "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "blob": "31377fbd2f9bc3d29c253adad89e2876b6bbe977",
+      "source_count": 6320,
+      "original": {
+        "added": 357,
+        "deleted": 332,
+        "modified": 62,
+        "total": 751
+      },
+      "checkpoint": {
+        "added": 357,
+        "deleted": 373,
+        "modified": 63,
+        "total": 793
+      }
+    },
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "blob": "15b59371dcac0e0efcae5749b5f380c02a5bf5a8",
+      "source_count": 6425,
+      "original": {
+        "added": 380,
+        "deleted": 250,
+        "modified": 62,
+        "total": 692
+      },
+      "checkpoint": {
+        "added": 380,
+        "deleted": 291,
+        "modified": 63,
+        "total": 734
+      }
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "blob": "25f117a66d110b4c53f050704efa514e3ef3904e",
+      "source_count": 6299,
+      "original": {
+        "added": 215,
+        "deleted": 211,
+        "modified": 29,
+        "total": 455
+      },
+      "checkpoint": {
+        "added": 215,
+        "deleted": 252,
+        "modified": 30,
+        "total": 497
+      }
+    },
+    {
+      "app": "grillad",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "blob": "c2e0e2b9be1f79a5e571702ab67864172bde9b9e",
+      "source_count": 6283,
+      "original": {
+        "added": 235,
+        "deleted": 247,
+        "modified": 36,
+        "total": 518
+      },
+      "checkpoint": {
+        "added": 235,
+        "deleted": 288,
+        "modified": 37,
+        "total": 560
+      }
+    },
+    {
+      "app": "widemeet",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "blob": "91b530c26da66625631f429c2b8a6b29b89c4738",
+      "source_count": 6347,
+      "original": {
+        "added": 302,
+        "deleted": 250,
+        "modified": 34,
+        "total": 586
+      },
+      "checkpoint": {
+        "added": 302,
+        "deleted": 291,
+        "modified": 35,
+        "total": 628
+      }
+    },
+    {
+      "app": "bootik",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "blob": "e71d916abb4b9d1cd72671470439a576ba5a247e",
+      "source_count": 6169,
+      "original": {
+        "added": 124,
+        "deleted": 250,
+        "modified": 36,
+        "total": 410
+      },
+      "checkpoint": {
+        "added": 124,
+        "deleted": 291,
+        "modified": 37,
+        "total": 452
+      }
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "blob": "7c9df868eb86479d4238d1bd4a19ffdf338c14a3",
+      "source_count": 6253,
+      "original": {
+        "added": 167,
+        "deleted": 209,
+        "modified": 43,
+        "total": 419
+      },
+      "checkpoint": {
+        "added": 167,
+        "deleted": 250,
+        "modified": 44,
+        "total": 461
+      }
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "blob": "ce0683d3bc526139d6aa919eff77846b30eb5a9e",
+      "source_count": 6331,
+      "original": {
+        "added": 40,
+        "deleted": 4,
+        "modified": 18,
+        "total": 62
+      },
+      "checkpoint": {
+        "added": 40,
+        "deleted": 45,
+        "modified": 20,
+        "total": 105
+      }
+    }
+  ],
+  "limits": [
+    "No rename inference, semantic diff or merge authorization.",
+    "Use these exact deltas and preserve current main decisions; docs/bulk0 are not candidate product deletions. Work must refresh only changed HEADs."
+  ]
+}

@@ -1,0 +1,3186 @@
+{
+  "date": "2026-12-01",
+  "scope": "existing FAMILLE-NAXA project, five named schemas; pg_catalog SELECT metadata only, no business rows, no function bodies, no credentials or defaults, no mutations",
+  "queries": [
+    "select n.nspname as schema, p.proname as name, pg_get_function_identity_arguments(p.oid) as arguments, pg_get_function_result(p.oid) as result_type, p.prokind as kind from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname in ('public','famille_core','famille_private','grillad_private','ns_private') and p.prokind in ('f','p') order by n.nspname,p.proname,pg_get_function_identity_arguments(p.oid)",
+    "select n.nspname as schema, count(*)::int as routines, count(*) filter (where p.prosecdef)::int as security_definer, count(*) filter (where p.prosecdef and has_function_privilege('anon',p.oid,'EXECUTE'))::int as definer_anon_execute, count(*) filter (where p.prosecdef and has_function_privilege('authenticated',p.oid,'EXECUTE'))::int as definer_authenticated_execute, count(*) filter (where p.prosecdef and not exists(select 1 from unnest(coalesce(p.proconfig,array[]::text[])) s where s like 'search_path=%'))::int as definer_no_fixed_path from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname in ('public','famille_core','famille_private','grillad_private','ns_private') and p.prokind in ('f','p') group by n.nspname order by n.nspname",
+    "select n.nspname as schema, c.relkind, count(*)::int as objects, count(*) filter(where c.relrowsecurity)::int as rls, count(*) filter(where has_table_privilege('anon',c.oid,'SELECT'))::int as anon_select, count(*) filter(where has_table_privilege('authenticated',c.oid,'SELECT'))::int as authenticated_select, count(*) filter(where c.relkind in ('r','p') and c.relrowsecurity and not exists(select 1 from pg_policy p where p.polrelid=c.oid))::int as rls_no_policy, count(*) filter(where c.relkind='v' and coalesce(c.reloptions,array[]::text[]) @> array['security_invoker=true'])::int as invoker_views from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','famille_core','famille_private','grillad_private','ns_private') and c.relkind in ('r','p','v','m') group by n.nspname,c.relkind order by n.nspname,c.relkind",
+    "select n.nspname as schema, count(*)::int as policies, count(*) filter(where p.polcmd='w')::int as update_policies, count(*) filter(where p.polcmd='w' and p.polwithcheck is null)::int as update_without_explicit_check, count(*) filter(where p.polcmd='*')::int as all_policies from pg_policy p join pg_class c on c.oid=p.polrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','famille_core','famille_private','grillad_private','ns_private','storage') group by n.nspname order by n.nspname"
+  ],
+  "expected_routines": 434,
+  "routine_rows": 434,
+  "complete_for_query": true,
+  "signatures": [
+    {
+      "schema": "famille_core",
+      "name": "can_access_outlet",
+      "arguments": "p_org uuid, p_app uuid, p_loc uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_core",
+      "name": "can_manage_billing",
+      "arguments": "p_org uuid, p_app uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_core",
+      "name": "can_manage_billing_for_intent",
+      "arguments": "p_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_core",
+      "name": "can_read_financial_aggregates",
+      "arguments": "p_org uuid, p_app uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_core",
+      "name": "can_read_transaction_details",
+      "arguments": "p_org uuid, p_app uuid, p_loc uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_core",
+      "name": "can_write_transactions",
+      "arguments": "p_org uuid, p_app uuid, p_loc uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_core",
+      "name": "current_app_id",
+      "arguments": "",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_core",
+      "name": "has_organization_access",
+      "arguments": "p_org uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_core",
+      "name": "is_admin",
+      "arguments": "",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_core",
+      "name": "outlet_ids",
+      "arguments": "",
+      "result_type": "SETOF uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_core",
+      "name": "submit_payment_intent",
+      "arguments": "p_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_core",
+      "name": "subscription_allows_workspace",
+      "arguments": "p_org uuid, p_app uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_private",
+      "name": "bind_auth_session",
+      "arguments": "p_user_id uuid, p_session_id uuid, p_app_code text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_private",
+      "name": "clear_login_failures",
+      "arguments": "p_login_hash text, p_app_code text",
+      "result_type": "void",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_private",
+      "name": "login_is_locked",
+      "arguments": "p_login_hash text, p_app_code text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_private",
+      "name": "record_login_failure",
+      "arguments": "p_login_hash text, p_app_code text",
+      "result_type": "timestamp with time zone",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_private",
+      "name": "register_device",
+      "arguments": "p_user_id uuid, p_app_code text, p_organization_id uuid, p_location_id uuid, p_installation_id text, p_auth_session_id uuid, p_platform text, p_device_label text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "famille_private",
+      "name": "revoke_device",
+      "arguments": "p_device_id uuid, p_actor_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "agent_allowed",
+      "arguments": "p_permission text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "attendance_capture",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_kind text, p_at timestamp with time zone, p_lat double precision, p_lon double precision, p_accuracy double precision, p_photo text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "attendance_correct",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_action text, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "attendance_photo",
+      "arguments": "p_org uuid, p_site uuid, p_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "attendance_status",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "auth_begin",
+      "arguments": "p_hash text, p_recovery boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "auth_finish",
+      "arguments": "p_hash text, p_user uuid, p_session uuid, p_installation uuid, p_platform text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "backup_data",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "business_scope_base",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "text",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "capture_context",
+      "arguments": "p_request uuid, p_actor uuid, p_session uuid, p_device uuid, p_hash text, p_level smallint",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "capture_device_set",
+      "arguments": "p_device uuid, p_actor uuid, p_hash text, p_channel text, p_destination text, p_enabled boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "capture_match",
+      "arguments": "p_actor uuid, p_session uuid, p_device uuid, p_hash text, p_channel text, p_reference text, p_amount bigint, p_payer text, p_occurred timestamp with time zone",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "capture_submit",
+      "arguments": "p_request uuid, p_actor uuid, p_session uuid, p_device uuid, p_hash text, p_level smallint, p_reference text, p_amount bigint, p_payer text, p_destination text, p_occurred timestamp with time zone, p_evidence text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "central_employee",
+      "arguments": "p_request uuid, p_operator uuid, p_user uuid, p_acceptance_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "central_overview",
+      "arguments": "",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "central_provision",
+      "arguments": "p_event uuid, p_operator uuid, p_user uuid, p_phone text, p_org_name text, p_site_name text, p_plan text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "central_reconcile",
+      "arguments": "p_limit integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "central_request",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_action text, p_payload jsonb, p_billing_only boolean",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "central_resolve",
+      "arguments": "p_request uuid, p_status text, p_reference text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "connect_active",
+      "arguments": "p_link uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "connect_configure",
+      "arguments": "p_org uuid, p_site uuid, p_action text, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "connect_list",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "connect_pair_check",
+      "arguments": "p_hash text, p_zipple_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "connect_pair_set",
+      "arguments": "p_link uuid, p_zipple_hash text, p_operator uuid, p_proof text, p_enabled boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "connect_public_catalog",
+      "arguments": "p_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "connect_public_status",
+      "arguments": "p_hash text, p_order uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "connect_qr",
+      "arguments": "p_hash text",
+      "result_type": "grillad_private.connect_links",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "connect_submit",
+      "arguments": "p_hash text, p_order uuid, p_lines jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "connect_transition",
+      "arguments": "p_org uuid, p_site uuid, p_order uuid, p_event uuid, p_next text, p_received bigint, p_reason text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "connect_transition_method",
+      "arguments": "p_org uuid, p_site uuid, p_order uuid, p_event uuid, p_next text, p_received bigint, p_reason text, p_method text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "daily_list",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "daily_tick",
+      "arguments": "p_limit integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "drive_owner",
+      "arguments": "o uuid, s uuid, u uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "employee_accept",
+      "arguments": "p_request uuid, p_token text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "generate_daily",
+      "arguments": "p_org uuid, p_site uuid, p_day date",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "identity_review",
+      "arguments": "p_event uuid, p_operator uuid, p_user uuid, p_phone_hash text, p_proof_hash text, p_kind text, p_request uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "invite_rotate",
+      "arguments": "p_request uuid, p_operator uuid, p_new_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "missing_arrival",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_action text, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "missing_departure",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_action text, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "notice_ack",
+      "arguments": "p_org uuid, p_site uuid, p_id text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "notice_feed",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "notice_set",
+      "arguments": "p_org uuid, p_site uuid, p_category text, p_enabled boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "offline_batch",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_day date, p_cash uuid, p_lines jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "offline_cancel",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_day date, p_cash uuid, p_lines jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "partner_approval",
+      "arguments": "p_kind text, p_org uuid, p_site uuid, p_partner_org uuid, p_partner_site uuid, p_operator uuid, p_grillad_proof text, p_partner_proof text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "partner_zipple",
+      "arguments": "p_id uuid, p_org uuid, p_site uuid, p_zipple_org uuid, p_zipple_site uuid, p_hash text, p_expires timestamp with time zone",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "payment_confirm",
+      "arguments": "p_request uuid, p_operator uuid, p_reference text, p_amount bigint, p_occurred timestamp with time zone, p_evidence_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "payment_prepare",
+      "arguments": "p_request uuid, p_channel text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "payment_quote",
+      "arguments": "p_org uuid, p_site uuid, p_request uuid, p_channel text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "payment_reissue",
+      "arguments": "p_event uuid, p_request uuid, p_operator uuid, p_channel text, p_proof text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "pilotage_status",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "prediction",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "profile_get",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "profile_set",
+      "arguments": "p_org uuid, p_site uuid, p_name text, p_revision integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "purge_attendance_photos",
+      "arguments": "",
+      "result_type": "bigint",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "push_claim",
+      "arguments": "p_limit integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "push_feed",
+      "arguments": "p_device uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "push_finish",
+      "arguments": "p_id uuid, p_status text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "push_register",
+      "arguments": "p_org uuid, p_site uuid, p_token text, p_project text, p_enabled boolean",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "push_register_base",
+      "arguments": "p_org uuid, p_site uuid, p_token text, p_project text, p_enabled boolean",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "push_start",
+      "arguments": "p_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "receipt",
+      "arguments": "p_org uuid, p_site uuid, p_sale uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "renewal_action",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_action text, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "renewal_guard",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "void",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "renewal_status",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "renewal_workspace",
+      "arguments": "",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "report",
+      "arguments": "p_org uuid, p_site uuid, p_from date, p_to date, p_network boolean, p_family text, p_actor uuid, p_item uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "run",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_action text, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "scope",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "text",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "security_bind",
+      "arguments": "p_org uuid, p_site uuid, p_security_org uuid, p_security_site uuid, p_source_org uuid, p_source_site uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "security_list",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "security_project",
+      "arguments": "p_org uuid, p_site uuid, p_source_org uuid, p_source_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "security_tick",
+      "arguments": "p_limit integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "service_boundary",
+      "arguments": "p_org uuid, p_site uuid, p_day date",
+      "result_type": "timestamp with time zone",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "set_attendance_policy",
+      "arguments": "p_org uuid, p_site uuid, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "set_site_enabled",
+      "arguments": "p_org uuid, p_anchor uuid, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "set_team_assignment",
+      "arguments": "p_org uuid, p_site uuid, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "snapshot",
+      "arguments": "p_org uuid, p_site uuid, p_from date, p_to date",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "subscription_declare",
+      "arguments": "p_org uuid, p_site uuid, p_request uuid, p_reference text, p_amount bigint, p_payer text, p_occurred timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "subscription_destination",
+      "arguments": "p_intent uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "subscription_destination_set",
+      "arguments": "p_channel text, p_beneficiary text, p_reference text, p_enabled boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "subscription_proof",
+      "arguments": "p_request uuid, p_level smallint, p_actor uuid, p_reference text, p_amount bigint, p_payer text, p_destination text, p_occurred timestamp with time zone, p_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "subscription_reference_claim",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "support_call",
+      "arguments": "p_ticket uuid, p_action text, p_sdp text, p_screen boolean, p_org uuid, p_site uuid, p_agent boolean",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "support_list",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "support_open",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_subject text, p_description text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "grillad_private",
+      "name": "workspace",
+      "arguments": "",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "ns_private",
+      "name": "enqueue_notification_dispatch",
+      "arguments": "p_force boolean",
+      "result_type": "bigint",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "cz_b1_action",
+      "arguments": "p_actor uuid, p_aal text, p_action text, p_payload jsonb, p_request uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "cz_b1_document_attach",
+      "arguments": "p_actor uuid, p_session uuid, p_dossier uuid, p_kind text, p_key text, p_request uuid",
+      "result_type": "void",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "cz_b1_extended",
+      "arguments": "p_actor uuid, p_aal text, p_session uuid, p_action text, p_payload jsonb, p_request uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "cz_b1_rate_limit",
+      "arguments": "p_bucket text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "cz_b1_session_valid",
+      "arguments": "p_actor uuid, p_session uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_action",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_action text, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_agent_call",
+      "arguments": "p_ticket uuid, p_action text, p_sdp text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_agent_queue",
+      "arguments": "",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_agent_thread",
+      "arguments": "p_ticket uuid, p_action text, p_event uuid, p_body text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_attendance_capture",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_kind text, p_at timestamp with time zone, p_lat double precision, p_lon double precision, p_accuracy double precision, p_photo text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_attendance_photo",
+      "arguments": "p_org uuid, p_site uuid, p_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_attendance_status",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_auth_begin",
+      "arguments": "p_hash text, p_recovery boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_auth_finish",
+      "arguments": "p_hash text, p_user uuid, p_session uuid, p_installation uuid, p_platform text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_backup_export",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_backup_preferences",
+      "arguments": "p_org uuid, p_site uuid, p_frequency text, p_minute integer, p_weekday integer, p_monthday integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_capture_context",
+      "arguments": "p_request uuid, p_actor uuid, p_session uuid, p_device uuid, p_hash text, p_level smallint",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_capture_device_set",
+      "arguments": "p_device uuid, p_actor uuid, p_hash text, p_channel text, p_destination text, p_enabled boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_capture_match",
+      "arguments": "p_actor uuid, p_session uuid, p_device uuid, p_hash text, p_channel text, p_reference text, p_amount bigint, p_payer text, p_occurred timestamp with time zone",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_capture_submit",
+      "arguments": "p_request uuid, p_actor uuid, p_session uuid, p_device uuid, p_hash text, p_level smallint, p_reference text, p_amount bigint, p_payer text, p_destination text, p_occurred timestamp with time zone, p_evidence text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_central_agent_access",
+      "arguments": "p_agent uuid, p_enabled boolean, p_reason text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_central_client_state",
+      "arguments": "p_org uuid, p_expected text, p_next text, p_reason text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_central_clients",
+      "arguments": "",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_central_employee",
+      "arguments": "p_request uuid, p_operator uuid, p_user uuid, p_acceptance_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_central_overview",
+      "arguments": "",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_central_provision",
+      "arguments": "p_event uuid, p_operator uuid, p_user uuid, p_phone text, p_org_name text, p_site_name text, p_plan text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_central_queue",
+      "arguments": "p_limit integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_central_reconcile",
+      "arguments": "p_limit integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_central_resolve",
+      "arguments": "p_request uuid, p_status text, p_reference text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_connect_catalog",
+      "arguments": "p_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_connect_list",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_connect_pair_check",
+      "arguments": "p_hash text, p_zipple_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_connect_pair_set",
+      "arguments": "p_link uuid, p_zipple_hash text, p_operator uuid, p_proof text, p_enabled boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_connect_status",
+      "arguments": "p_hash text, p_order uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_connect_submit",
+      "arguments": "p_hash text, p_order uuid, p_lines jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_connect_transition",
+      "arguments": "p_org uuid, p_site uuid, p_order uuid, p_event uuid, p_next text, p_received bigint, p_reason text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_connect_transition_method",
+      "arguments": "p_org uuid, p_site uuid, p_order uuid, p_event uuid, p_next text, p_received bigint, p_reason text, p_method text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_customer_call",
+      "arguments": "p_org uuid, p_site uuid, p_ticket uuid, p_action text, p_sdp text, p_screen boolean",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_daily_list",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_daily_tick",
+      "arguments": "p_limit integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_drive_begin",
+      "arguments": "p_org uuid, p_site uuid, p_hash text, p_sealed text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_drive_claim",
+      "arguments": "",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_drive_connect",
+      "arguments": "p_org uuid, p_site uuid, p_actor uuid, p_sealed text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_drive_consume",
+      "arguments": "p_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_drive_control",
+      "arguments": "p_org uuid, p_site uuid, p_action text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_drive_finish",
+      "arguments": "p_org uuid, p_site uuid, p_actor uuid, p_lease uuid, p_slot text, p_ok boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_drive_payload",
+      "arguments": "p_org uuid, p_site uuid, p_actor uuid, p_lease uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_employee_accept",
+      "arguments": "p_request uuid, p_token text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_identity_review",
+      "arguments": "p_event uuid, p_operator uuid, p_user uuid, p_phone_hash text, p_proof_hash text, p_kind text, p_request uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_invite_rotate",
+      "arguments": "p_request uuid, p_operator uuid, p_new_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_notice_ack",
+      "arguments": "p_org uuid, p_site uuid, p_id text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_notice_feed",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_notice_set",
+      "arguments": "p_org uuid, p_site uuid, p_category text, p_enabled boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_offline_batch",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_day date, p_cash uuid, p_lines jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_offline_cancel",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_day date, p_cash uuid, p_lines jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_partner_approval",
+      "arguments": "p_kind text, p_org uuid, p_site uuid, p_partner_org uuid, p_partner_site uuid, p_operator uuid, p_grillad_proof text, p_partner_proof text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_partner_zipple",
+      "arguments": "p_id uuid, p_org uuid, p_site uuid, p_zipple_org uuid, p_zipple_site uuid, p_hash text, p_expires timestamp with time zone",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_payment_confirm",
+      "arguments": "p_request uuid, p_operator uuid, p_reference text, p_amount bigint, p_occurred timestamp with time zone, p_evidence_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_payment_prepare",
+      "arguments": "p_request uuid, p_channel text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_payment_quote",
+      "arguments": "p_org uuid, p_site uuid, p_request uuid, p_channel text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_payment_reissue",
+      "arguments": "p_event uuid, p_request uuid, p_operator uuid, p_channel text, p_proof text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_pilotage_status",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_prediction",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_profile_get",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_profile_set",
+      "arguments": "p_org uuid, p_site uuid, p_name text, p_revision integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_purge_attendance_photos",
+      "arguments": "",
+      "result_type": "bigint",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_push_claim",
+      "arguments": "p_limit integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_push_finish",
+      "arguments": "p_id uuid, p_status text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_push_register",
+      "arguments": "p_org uuid, p_site uuid, p_token text, p_project text, p_enabled boolean",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_push_start",
+      "arguments": "p_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_receipt",
+      "arguments": "p_org uuid, p_site uuid, p_sale uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_referral",
+      "arguments": "p_org uuid, p_site uuid, p_action text, p_code text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_renewal_action",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_action text, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_renewal_status",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_renewal_workspace",
+      "arguments": "",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_report",
+      "arguments": "p_org uuid, p_site uuid, p_from date, p_to date, p_network boolean, p_family text, p_actor uuid, p_item uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_security_bind",
+      "arguments": "p_org uuid, p_site uuid, p_security_org uuid, p_security_site uuid, p_source_org uuid, p_source_site uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_security_list",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_security_project",
+      "arguments": "p_org uuid, p_site uuid, p_source_org uuid, p_source_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_security_tick",
+      "arguments": "p_limit integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_snapshot",
+      "arguments": "p_org uuid, p_site uuid, p_from date, p_to date",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_subscription_declare",
+      "arguments": "p_org uuid, p_site uuid, p_request uuid, p_reference text, p_amount bigint, p_payer text, p_occurred timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_subscription_destination_set",
+      "arguments": "p_channel text, p_beneficiary text, p_reference text, p_enabled boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_subscription_proof",
+      "arguments": "p_request uuid, p_level smallint, p_actor uuid, p_reference text, p_amount bigint, p_payer text, p_destination text, p_occurred timestamp with time zone, p_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_support_call_purge",
+      "arguments": "",
+      "result_type": "integer",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_support_list",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_support_open",
+      "arguments": "p_org uuid, p_site uuid, p_event uuid, p_subject text, p_description text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_support_thread",
+      "arguments": "p_org uuid, p_site uuid, p_ticket uuid, p_event uuid, p_body text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "grillad_workspace",
+      "arguments": "",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "naxa_control_account_decide",
+      "arguments": "p_user uuid, p_app uuid, p_decision text, p_reason text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "naxa_control_chat_agent",
+      "arguments": "p_action text, p_thread uuid, p_message uuid, p_body text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "naxa_control_chat_rate_take",
+      "arguments": "p_key text, p_action text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "naxa_control_chat_visitor",
+      "arguments": "p_action text, p_thread uuid, p_token text, p_product text, p_message uuid, p_body text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "naxa_control_dashboard",
+      "arguments": "p_app uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "naxa_control_mfa_enrollment_allowed",
+      "arguments": "",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "naxa_control_ticket_transition",
+      "arguments": "p_ticket uuid, p_expected text, p_next text, p_reason text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_ack_roster_shift",
+      "arguments": "p_id uuid, p_revision bigint",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_activity_workflow_fields_valid",
+      "arguments": "p text, f jsonb",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_activity_workflow_transition_allowed",
+      "arguments": "p text, f text, t text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_apply_customer_referral_code",
+      "arguments": "p_org_id uuid, p_referred_site_id uuid, p_referred_customer_id uuid, p_code text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_apply_sync_event",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_workstation_id uuid, p_device_id uuid, p_event_id uuid, p_device_sequence bigint, p_aggregate_type text, p_aggregate_id text, p_action_code text, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_archive_roster_template",
+      "arguments": "p_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_attendance_guard",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_attendance_history_trigger",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_attendance_policy_version",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_attendance_review",
+      "arguments": "p_org uuid, p_site uuid, p_before timestamp with time zone, p_limit integer",
+      "result_type": "TABLE(event_id uuid, member_name text, event_type text, occurred_at timestamp with time zone, required_gps boolean, required_selfie boolean, latitude double precision, longitude double precision, accuracy_m double precision, gps_captured_at timestamp with time zone, selfie_path text, selfie_captured_at timestamp with time zone, policy_revision bigint)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_attendance_review_allowed",
+      "arguments": "p_event uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_attendance_selfie_read_allowed",
+      "arguments": "p_name text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_attendance_selfie_upload_allowed",
+      "arguments": "p_name text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_auth_is_limited",
+      "arguments": "p_login_hash text, p_ip_hash text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_auth_record_attempt",
+      "arguments": "p_login_hash text, p_ip_hash text, p_succeeded boolean",
+      "result_type": "void",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_can_access_cash_register",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_register_id uuid, p_operate boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_can_access_payment",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_sale_id uuid, p_pressing_order_id uuid, p_operate boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_can_access_pressing_order",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_order_id uuid, p_operate boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_can_access_profile_photo",
+      "arguments": "p_name text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_can_access_site",
+      "arguments": "p_org_id uuid, p_site_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_can_access_workstation",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_workstation_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_can_manage_member",
+      "arguments": "p_target_member_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_can_manage_org",
+      "arguments": "p_org_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_can_manage_site",
+      "arguments": "p_org_id uuid, p_site_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_can_operate_site",
+      "arguments": "p_org_id uuid, p_site_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_can_operate_workstation",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_workstation_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_cancel_meeting_series",
+      "arguments": "p_id uuid, p_expected jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_cancel_pending_mobile_money_sale",
+      "arguments": "p_sale_id uuid, p_org_id uuid, p_site_id uuid, p_expected_status text, p_reason text, p_cancelled_at timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_claim_notification_batch",
+      "arguments": "p_limit integer",
+      "result_type": "TABLE(id uuid, org_id uuid, site_id uuid, recipient_member_id uuid, event_code text, idempotency_key text, payload_redacted jsonb, attempts integer, claim_token uuid)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_close_cash_session",
+      "arguments": "p_cash_session_id uuid, p_org_id uuid, p_site_id uuid, p_counted_close_xaf bigint, p_variance_reason text, p_closed_at timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_complete_customer_followup",
+      "arguments": "p_followup_id uuid, p_org_id uuid, p_site_id uuid, p_event_id uuid, p_completed_at timestamp with time zone, p_next_due_at timestamp with time zone, p_completion_note text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_consume_notification_dispatch_ticket",
+      "arguments": "p_ticket text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_convert_waitlist_to_appointment",
+      "arguments": "p_appointment_id uuid, p_org_id uuid, p_site_id uuid, p_waitlist_record_id uuid, p_workstation_id uuid, p_starts_at timestamp with time zone, p_duration_minutes integer, p_deposit_xaf bigint, p_reason text, p_assigned_member_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_create_appointment",
+      "arguments": "p_appointment_id uuid, p_org_id uuid, p_site_id uuid, p_workstation_id uuid, p_customer_reference_or_name text, p_service_reference_or_name text, p_assigned_member_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_deposit_xaf bigint, p_status text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_create_cash_register",
+      "arguments": "p_register_id uuid, p_org_id uuid, p_site_id uuid, p_code text, p_name text, p_workstation_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_create_customer",
+      "arguments": "p_customer_id uuid, p_org_id uuid, p_site_id uuid, p_display_name text, p_phone_contact text, p_contact_consent boolean, p_address_line text, p_neighborhood text, p_landmark text, p_latitude numeric, p_longitude numeric, p_location_consent_at timestamp with time zone, p_notes_private text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_create_customer_followup",
+      "arguments": "p_followup_id uuid, p_org_id uuid, p_site_id uuid, p_customer_id uuid, p_title text, p_frequency text, p_channel text, p_notes text, p_next_due_at timestamp with time zone, p_status text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_create_inventory_transfer",
+      "arguments": "p_transfer_id uuid, p_org_id uuid, p_source_site_id uuid, p_destination_site_id uuid, p_inventory_item_id uuid, p_sku_snapshot text, p_unit text, p_quantity numeric, p_reference text, p_requested_at timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_create_management_record",
+      "arguments": "p_record_id uuid, p_org_id uuid, p_site_id uuid, p_workstation_id uuid, p_record_type text, p_reference text, p_title text, p_counterparty text, p_amount_xaf bigint, p_paid_xaf bigint, p_due_at timestamp with time zone, p_status text, p_metadata_json jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_create_performance_objective",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_period_type text, p_period_start date, p_period_end date, p_target_revenue_xaf bigint, p_reason text",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_create_pressing_order",
+      "arguments": "p_order_id uuid, p_org_id uuid, p_site_id uuid, p_workstation_id uuid, p_ticket_number text, p_customer_name text, p_customer_phone text, p_items_summary text, p_total_xaf bigint, p_deposit_xaf bigint, p_deposit_payment_method text, p_cash_session_id uuid, p_promised_at timestamp with time zone, p_event_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_create_sale",
+      "arguments": "p_sale_id uuid, p_org_id uuid, p_site_id uuid, p_workstation_id uuid, p_cash_session_id uuid, p_sale_number text, p_description text, p_total_xaf bigint, p_payment_method text, p_expected_status text, p_inventory_item_id uuid, p_stock_quantity numeric, p_created_at timestamp with time zone, p_event_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_create_service",
+      "arguments": "p_service_id uuid, p_org_id uuid, p_site_id uuid, p_code text, p_activity text, p_name text, p_duration_minutes integer, p_price_xaf bigint, p_active boolean, p_category text, p_description text, p_provider_member_ids jsonb, p_required_workstation_kinds jsonb, p_package_sessions integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_create_supplier_purchase",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_supplier_id uuid, p_reference text, p_supplier_invoice_number text, p_idempotency_key uuid, p_payload_sha256 text, p_lines jsonb, p_recoverable_tax_xaf bigint, p_non_recoverable_tax_xaf bigint, p_shipping_xaf bigint, p_other_fees_xaf bigint, p_due_at timestamp with time zone, p_notes text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_create_support_request",
+      "arguments": "p_request_id uuid, p_org_id uuid, p_site_id uuid, p_subject text, p_description text, p_priority text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_current_account_id",
+      "arguments": "",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_current_member_id",
+      "arguments": "p_org_id uuid",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_daily_briefing",
+      "arguments": "p_org uuid, p_site uuid, p_day date",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_deactivate_recurring_charge",
+      "arguments": "p_charge_id uuid, p_org_id uuid, p_site_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_decide_roster_availability",
+      "arguments": "p_id uuid, p_status text, p_reason text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_decide_roster_justification",
+      "arguments": "p_shift uuid, p_revision bigint, p_decision text, p_reason text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_enforce_activity_profile_once",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_erp_access_reason",
+      "arguments": "p_org uuid",
+      "result_type": "text",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_fail_notification_send",
+      "arguments": "p_notification_id uuid, p_claim_token uuid, p_error_code text, p_retryable boolean",
+      "result_type": "text",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_finish_notification_send",
+      "arguments": "p_notification_id uuid, p_claim_token uuid, p_provider_reference text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_is_org_member",
+      "arguments": "p_org_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_live_push_tokens",
+      "arguments": "p_org_id uuid, p_member_id uuid",
+      "result_type": "TABLE(id uuid, token_ciphertext text, token_iv text)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_mark_customer_referral_reward_issued",
+      "arguments": "p_reward_id uuid, p_external_ledger_reference text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_mark_referral_reward_applied",
+      "arguments": "p_reward_id uuid, p_entitlement_reference text, p_applied_at timestamp with time zone",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_meeting_action",
+      "arguments": "p_id uuid, p_event uuid, p_action text, p_value text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_meeting_attach_series",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_meeting_can_host",
+      "arguments": "p_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_meeting_can_interact",
+      "arguments": "p_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_meeting_can_read",
+      "arguments": "p_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_meeting_history_trigger",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_meeting_media_grant",
+      "arguments": "p_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_meeting_participants",
+      "arguments": "p_id uuid",
+      "result_type": "TABLE(member_id uuid, display_name text, hand_raised_at timestamp with time zone, screen_allowed boolean, chat_allowed boolean, mic_muted_by_host boolean)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_meeting_recording_consent_ok",
+      "arguments": "p_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_meeting_reminder_trigger",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_meeting_scope_valid",
+      "arguments": "p_org uuid, p_site uuid, p_post uuid, p_member uuid, p_manage boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_moderate_meeting",
+      "arguments": "p_id uuid, p_event uuid, p_target uuid, p_action text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_open_cash_session",
+      "arguments": "p_cash_session_id uuid, p_org_id uuid, p_site_id uuid, p_register_id uuid, p_register_name text, p_opening_float_xaf bigint, p_opened_at timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_pending_push_targets",
+      "arguments": "p_notification_id uuid, p_claim_token uuid",
+      "result_type": "TABLE(id uuid, token_ciphertext text, token_iv text)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_post_accounting_entry",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_source_type text, p_source_id uuid, p_event_code text, p_debit_account text, p_credit_account text, p_amount_xaf bigint, p_description text",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_post_sale_inventory",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_sale_id uuid, p_inventory_posting_key uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_prevent_approved_financial_policy_mutation",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_publish_roster_batch",
+      "arguments": "p_commands jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_publish_roster_shift",
+      "arguments": "p_id uuid, p_org uuid, p_site uuid, p_post uuid, p_member uuid, p_starts timestamp with time zone, p_ends timestamp with time zone, p_break integer, p_tolerance integer, p_status text, p_expected_revision bigint, p_reason text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_pull_sync_changes",
+      "arguments": "p_org_id uuid, p_device_id uuid, p_after_cursor bigint, p_limit integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_purge_expired_attendance_staging",
+      "arguments": "p_limit integer",
+      "result_type": "integer",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_push_delivery_summary",
+      "arguments": "p_notification_id uuid, p_claim_token uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_receive_inventory_transfer",
+      "arguments": "p_transfer_id uuid, p_org_id uuid, p_source_site_id uuid, p_destination_site_id uuid, p_inventory_item_id uuid, p_destination_inventory_item_id uuid, p_sku_snapshot text, p_unit text, p_quantity numeric, p_expected_version integer, p_reason text, p_received_at timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_receive_supplier_purchase_line",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_purchase_id uuid, p_line_id uuid, p_quantity numeric, p_idempotency_key uuid, p_payload_sha256 text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_record_attendance_sync",
+      "arguments": "p_org uuid, p_site uuid, p_event_type text, p_payload jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_record_charge_payment",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_charge_id uuid, p_amount_xaf bigint, p_idempotency_key uuid, p_payment_method text, p_payment_reference text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_record_customer_referral_first_paid_sale",
+      "arguments": "p_sale_id uuid, p_provider_event_id text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_record_expense",
+      "arguments": "p_expense_id uuid, p_org_id uuid, p_site_id uuid, p_cash_session_id uuid, p_category text, p_description text, p_amount_xaf bigint, p_occurred_at timestamp with time zone, p_idempotency_key uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_record_inventory_movement",
+      "arguments": "p_movement_id uuid, p_org_id uuid, p_site_id uuid, p_inventory_item_id uuid, p_movement_type text, p_quantity_delta numeric, p_reason text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_record_loyalty_activity",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_program_id uuid, p_customer_id uuid, p_amount_xaf bigint, p_idempotency_key uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_record_push_device_outcome",
+      "arguments": "p_notification_id uuid, p_claim_token uuid, p_token_id uuid, p_outcome text, p_provider_reference text, p_error_code text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_record_referral_first_subscription",
+      "arguments": "p_referred_org_id uuid, p_provider_event_id text, p_subscription_id text, p_paid_at timestamp with time zone, p_referrer_plan_cadence text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_record_staff_time_event",
+      "arguments": "p_time_event_id uuid, p_org_id uuid, p_site_id uuid, p_workstation_id uuid, p_staff_member_id uuid, p_staff_name_snapshot text, p_event_type text, p_occurred_at timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_record_staff_time_with_evidence",
+      "arguments": "p_event_id uuid, p_org_id uuid, p_site_id uuid, p_workstation_id uuid, p_event_type text, p_occurred_at timestamp with time zone, p_policy_revision bigint, p_latitude double precision, p_longitude double precision, p_accuracy_m double precision, p_gps_captured_at timestamp with time zone, p_selfie_captured_at timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_record_supplier_payment",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_purchase_id uuid, p_amount_xaf bigint, p_payment_method text, p_cash_session_id uuid, p_payment_reference text, p_idempotency_key uuid, p_payload_sha256 text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_recording_cancel_on_close",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_recording_cancel_on_consent",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_redeem_loyalty_reward",
+      "arguments": "p_org_id uuid, p_site_id uuid, p_event_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_refresh_meeting_reminders",
+      "arguments": "p_id uuid",
+      "result_type": "void",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_register_bound_push_token",
+      "arguments": "p_org_id uuid, p_member_id uuid, p_device_id uuid, p_session_id text, p_platform text, p_ciphertext text, p_iv text, p_fingerprint text, p_tail text",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_replace_roster_shift",
+      "arguments": "p_shift uuid, p_revision bigint, p_new_shift uuid, p_member uuid, p_reason text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_request_meeting_recording",
+      "arguments": "p_id uuid, p_request uuid, p_action text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_request_roster_availability",
+      "arguments": "p_id uuid, p_org uuid, p_site uuid, p_post uuid, p_start timestamp with time zone, p_end timestamp with time zone, p_kind text, p_reason text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_reschedule_appointment",
+      "arguments": "p_appointment_id uuid, p_org_id uuid, p_site_id uuid, p_workstation_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_assigned_member_id uuid, p_expected_version integer, p_reason text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_respond_meeting_invitation",
+      "arguments": "p_id uuid, p_revision integer, p_response text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_revise_internal_meeting",
+      "arguments": "p_id uuid, p_revision integer, p_title text, p_at timestamp with time zone, p_agenda text, p_duration integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_revise_meeting_invitees",
+      "arguments": "p_id uuid, p_revision integer, p_title text, p_at timestamp with time zone, p_agenda text, p_duration integer, p_members uuid[]",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_roster_alerts",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "TABLE(shift_id uuid, revision bigint, unacknowledged_due boolean, appointment_conflicts bigint)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_roster_can_manage",
+      "arguments": "p_org uuid, p_site uuid, p_post uuid, p_member uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_roster_can_read",
+      "arguments": "p_org uuid, p_site uuid, p_post uuid, p_member uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_roster_enabled",
+      "arguments": "p_org uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_roster_guard_availability",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_roster_link_clock",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_roster_own_posts",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "TABLE(workstation_id uuid, workstation_name text)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_roster_rank",
+      "arguments": "p_role text",
+      "result_type": "integer",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_roster_schedule_reminders",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_roster_targets",
+      "arguments": "p_org uuid, p_site uuid",
+      "result_type": "TABLE(member_id uuid, display_name text, workstation_id uuid, workstation_name text)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_save_inventory_item",
+      "arguments": "p_inventory_item_id uuid, p_org_id uuid, p_site_id uuid, p_sku text, p_name text, p_unit text, p_reorder_level numeric, p_supplier_whatsapp text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_save_roster_template",
+      "arguments": "p_id uuid, p_org uuid, p_site uuid, p_post uuid, p_member uuid, p_name text, p_start integer, p_duration integer, p_break integer, p_tolerance integer, p_step integer, p_count integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_save_supplier",
+      "arguments": "p_supplier_id uuid, p_org_id uuid, p_site_id uuid, p_name text, p_phone text, p_whatsapp text, p_email text, p_address text, p_payment_terms_days integer, p_notes text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_schedule_internal_meeting",
+      "arguments": "p_id uuid, p_org uuid, p_site uuid, p_post uuid, p_title text, p_at timestamp with time zone, p_members uuid[]",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_schedule_internal_meeting_details",
+      "arguments": "p_id uuid, p_org uuid, p_site uuid, p_post uuid, p_title text, p_at timestamp with time zone, p_members uuid[], p_agenda text, p_duration integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_schedule_meeting_series",
+      "arguments": "p_id uuid, p_org uuid, p_site uuid, p_post uuid, p_title text, p_at timestamp with time zone, p_members uuid[], p_agenda text, p_duration integer, p_frequency text, p_count integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_set_attendance_policy",
+      "arguments": "p_org uuid, p_site uuid, p_event text, p_revision bigint, p_gps boolean, p_selfie boolean",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_set_meeting_listener",
+      "arguments": "p_id uuid, p_locale text, p_consent boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_spin_promotion_wheel",
+      "arguments": "p_campaign_id uuid, p_customer_id uuid, p_attempt_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_stage_attendance_proof",
+      "arguments": "p_event_id uuid, p_org uuid, p_site uuid, p_post uuid, p_event text, p_occurred timestamp with time zone, p_revision bigint, p_latitude double precision, p_longitude double precision, p_accuracy double precision, p_gps_at timestamp with time zone, p_selfie_at timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_submit_roster_justification",
+      "arguments": "p_shift uuid, p_revision bigint, p_explanation text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_access_state",
+      "arguments": "p_org uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_amount",
+      "arguments": "p_plan text, p_months integer, p_start date",
+      "result_type": "bigint",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_can_manage",
+      "arguments": "p_org uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_cancel",
+      "arguments": "p_id uuid, p_not_paid boolean",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_confirm_credit",
+      "arguments": "p_id uuid, p_device uuid, p_admin uuid, p_session text, p_channel text, p_ref text, p_destination text, p_amount bigint, p_payer text, p_occurred timestamp with time zone, p_captured timestamp with time zone, p_sha text, p_sender text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_create",
+      "arguments": "p_org uuid, p_plan text, p_months integer, p_channel text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_declare",
+      "arguments": "p_id uuid, p_ref text, p_payer text, p_occurred timestamp with time zone, p_sha text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_declare_sms",
+      "arguments": "p_id uuid, p_sms text, p_payer text, p_occurred timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_ingest_credit",
+      "arguments": "p_device uuid, p_admin uuid, p_session text, p_channel text, p_ref text, p_destination text, p_amount bigint, p_payer text, p_occurred timestamp with time zone, p_captured timestamp with time zone, p_sha text, p_sender text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_list",
+      "arguments": "p_org uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_public_intent",
+      "arguments": "p_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_review_list",
+      "arguments": "p_device uuid, p_admin uuid, p_session text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_review_reject",
+      "arguments": "p_device uuid, p_admin uuid, p_session text, p_candidate uuid, p_reason text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_subscription_try_match",
+      "arguments": "p_intent uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_sync_redact_payload",
+      "arguments": "p_value jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_transition_appointment",
+      "arguments": "p_appointment_id uuid, p_org_id uuid, p_site_id uuid, p_from_status text, p_to_status text, p_reason text, p_expected_version integer, p_transitioned_at timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_transition_internal_meeting",
+      "arguments": "p_id uuid, p_revision integer, p_next text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_transition_management_record",
+      "arguments": "p_record_id uuid, p_org_id uuid, p_site_id uuid, p_workstation_id uuid, p_record_type text, p_from_status text, p_to_status text, p_reason text, p_expected_version integer, p_metadata_json_delta jsonb, p_transitioned_at timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_transition_pressing_order",
+      "arguments": "p_order_id uuid, p_org_id uuid, p_site_id uuid, p_from_status text, p_to_status text, p_reason text, p_expected_version integer, p_transitioned_at timestamp with time zone",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_update_customer",
+      "arguments": "p_customer_id uuid, p_org_id uuid, p_site_id uuid, p_display_name text, p_phone_contact text, p_contact_consent boolean, p_address_line text, p_neighborhood text, p_landmark text, p_latitude numeric, p_longitude numeric, p_location_consent_at timestamp with time zone, p_notes_private text, p_expected_version integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_update_service",
+      "arguments": "p_service_id uuid, p_org_id uuid, p_site_id uuid, p_code text, p_activity text, p_name text, p_duration_minutes integer, p_price_xaf bigint, p_active boolean, p_expected_version integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_update_service_configuration",
+      "arguments": "p_service_id uuid, p_org_id uuid, p_site_id uuid, p_category text, p_description text, p_provider_member_ids jsonb, p_required_workstation_kinds jsonb, p_package_sessions integer, p_expected_version integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_upsert_inventory_valuation",
+      "arguments": "p_valuation_id uuid, p_org_id uuid, p_site_id uuid, p_inventory_item_id uuid, p_unit_cost_xaf bigint, p_selling_price_xaf bigint, p_expected_version integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_upsert_loyalty_program",
+      "arguments": "p_program_id uuid, p_org_id uuid, p_activity_profile text, p_program_code text, p_name text, p_description text, p_metric_code text, p_unit_amount_xaf bigint, p_target_value bigint, p_reward_description text, p_window_days integer, p_active boolean",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "ns_upsert_recurring_charge",
+      "arguments": "p_charge_id uuid, p_org_id uuid, p_site_id uuid, p_name text, p_category text, p_amount_xaf bigint, p_recurrence text, p_next_due_at timestamp with time zone, p_reminder_days integer, p_active boolean",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_attach_refresh",
+      "arguments": "p_hash text, p_refresh_hash text, p_remember boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_begin_key_recovery",
+      "arguments": "p_identifier text, p_key_hash text, p_request uuid, p_commitment text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_begin_password_change",
+      "arguments": "p_hash text, p_request uuid, p_epoch bigint",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_billing_action",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_chat_media_action",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_chat_media_purge_ack",
+      "arguments": "p_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_chat_media_purge_candidates",
+      "arguments": "p_limit integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_close_due_rooms",
+      "arguments": "p_limit integer",
+      "result_type": "TABLE(room_id uuid)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_display_action",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_display_context",
+      "arguments": "p_id uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_display_room_fence",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_display_transport_revoke",
+      "arguments": "p_id uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_enroll_recovery_key",
+      "arguments": "p_hash text, p_key_hash text, p_epoch bigint",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_external_guest_valid",
+      "arguments": "p_room uuid, p_account uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_external_invite",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_finish_key_recovery",
+      "arguments": "p_account uuid, p_key_hash text, p_request uuid, p_commitment text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_finish_password_change",
+      "arguments": "p_hash text, p_request uuid",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_group_chat",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_guard_member_capacity",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_identity_action",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_issue_device_session",
+      "arguments": "p_account uuid, p_installation uuid, p_workspace uuid, p_hash text",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_issue_verified_session",
+      "arguments": "p_account uuid, p_installation uuid, p_workspace uuid, p_hash text, p_epoch bigint",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_lock_room_actor_for",
+      "arguments": "p_hash text, p_room uuid",
+      "result_type": "TABLE(account_id uuid, workspace_id uuid, role text, plan text, entitlement_end_ms bigint)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_minutes_action",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_minutes_on_close",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_notices",
+      "arguments": "p_hash text, p_read text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_pass_actor",
+      "arguments": "p_hash text, p_intent uuid",
+      "result_type": "TABLE(account_id uuid, workspace_id uuid, role text, plan text, entitlement_end_ms bigint, capacity integer)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_pass_list",
+      "arguments": "p_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_pass_room_create",
+      "arguments": "p_hash text, p_intent uuid, p_state jsonb",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_prepare_key_recovery_write",
+      "arguments": "p_account uuid, p_key_hash text, p_request uuid, p_commitment text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_presence_record",
+      "arguments": "p_room uuid, p_sample uuid, p_accounts uuid[]",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_presence_report",
+      "arguments": "p_hash text, p_room uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_profile_photo",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_push_claim",
+      "arguments": "p_limit integer",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_push_device_action",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_push_finish",
+      "arguments": "p_id uuid, p_claim uuid, p_status text, p_reference text, p_error text, p_revoke boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_push_scheduler_enqueue",
+      "arguments": "p_mode text",
+      "result_type": "bigint",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_push_scheduler_finish",
+      "arguments": "p_id uuid, p_outcome text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_push_scheduler_take",
+      "arguments": "p_hash text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_push_target",
+      "arguments": "p_id uuid, p_claim uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_quote",
+      "arguments": "p_kind text, p_offer text, p_period text, p_capacity integer",
+      "result_type": "integer",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_recording_archive",
+      "arguments": "p_hash text, p_room uuid, p_action text, p_recording uuid, p_request uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_recording_claim",
+      "arguments": "p_room uuid, p_request uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_recording_policy",
+      "arguments": "p_room uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_recording_room_guard",
+      "arguments": "",
+      "result_type": "trigger",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_recording_status",
+      "arguments": "p_hash text, p_room uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_register_account",
+      "arguments": "p_installation uuid, p_request uuid, p_auth_user uuid, p_login text, p_alias text, p_display text, p_kind text, p_workspace text, p_terms text, p_privacy text",
+      "result_type": "text",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_report_export",
+      "arguments": "p_hash text, p_room uuid, p_request uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_request_recovery",
+      "arguments": "p_identifier text",
+      "result_type": "void",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_reserve_auth_attempt",
+      "arguments": "p_identifier_hash text, p_installation_hash text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_room_actor",
+      "arguments": "p_hash text",
+      "result_type": "TABLE(account_id uuid, workspace_id uuid, role text, plan text, entitlement_end_ms bigint)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_room_actor_for",
+      "arguments": "p_hash text, p_room uuid",
+      "result_type": "TABLE(account_id uuid, workspace_id uuid, role text, plan text, entitlement_end_ms bigint)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_room_contacts",
+      "arguments": "p_hash text",
+      "result_type": "TABLE(member_id uuid, display_name text, role text)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_room_create",
+      "arguments": "p_hash text, p_state jsonb",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_room_creation_replay",
+      "arguments": "p_hash text, p_room uuid, p_digest text, p_intent uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_room_list",
+      "arguments": "p_hash text",
+      "result_type": "TABLE(id uuid, title text, status text, scheduled_ms bigint, duration_minutes integer, revision bigint, host_id uuid, response text)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_room_read",
+      "arguments": "p_hash text, p_room uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_room_write",
+      "arguments": "p_hash text, p_room uuid, p_expected bigint, p_role text, p_plan text, p_state jsonb",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_rotate_refresh",
+      "arguments": "p_old text, p_installation uuid, p_access text, p_refresh text",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_series_cancel",
+      "arguments": "p_hash text, p_series uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_series_create",
+      "arguments": "p_hash text, p_series uuid, p_states jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_session_context",
+      "arguments": "p_hash text",
+      "result_type": "TABLE(session_id uuid, account_id uuid, installation_id uuid, workspace_id uuid, expires_at timestamp with time zone, password_change_required boolean)",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_settle_verified_receipt",
+      "arguments": "p_id uuid, p_channel text, p_reference text, p_amount integer, p_currency text, p_proof_hash text, p_paid_at timestamp with time zone",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_support_action",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_switch_workspace",
+      "arguments": "p_old_hash text, p_workspace uuid, p_new_hash text",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_task_action",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_transcription_action",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_transcription_source",
+      "arguments": "p_recording uuid, p_room uuid, p_requester uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_transcription_worker",
+      "arguments": "p_action text, p_recording uuid, p_lease uuid, p_result jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "wm_workspace_center",
+      "arguments": "p_hash text, p_action text, p_data jsonb",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "zp_admin_recovery_begin",
+      "arguments": "p_operator uuid, p_request uuid, p_reason text, p_attempt uuid",
+      "result_type": "uuid",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "zp_admin_recovery_finish",
+      "arguments": "p_operator uuid, p_request uuid, p_attempt uuid, p_success boolean",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "zp_admin_recovery_list",
+      "arguments": "p_operator uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "zp_identity",
+      "arguments": "p_member uuid",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "zp_issue",
+      "arguments": "p_member uuid, p_auth_user uuid, p_epoch integer, p_access text, p_refresh text",
+      "result_type": "jsonb",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "zp_probe_receipt",
+      "arguments": "p_access text, p_org uuid, p_member uuid, p_site uuid, p_event text, p_digest text",
+      "result_type": "text",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "zp_rate_limit",
+      "arguments": "p_bucket text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "zp_recovery",
+      "arguments": "p_login text",
+      "result_type": "void",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "zp_revoke",
+      "arguments": "p_access text",
+      "result_type": "boolean",
+      "kind": "f"
+    },
+    {
+      "schema": "public",
+      "name": "zp_rotate",
+      "arguments": "p_previous text, p_access text, p_refresh text",
+      "result_type": "jsonb",
+      "kind": "f"
+    }
+  ],
+  "routine_acl_aggregate": [
+    {
+      "schema": "famille_core",
+      "routines": 12,
+      "security_definer": 12,
+      "definer_anon_execute": 0,
+      "definer_authenticated_execute": 0,
+      "definer_no_fixed_path": 0
+    },
+    {
+      "schema": "famille_private",
+      "routines": 6,
+      "security_definer": 6,
+      "definer_anon_execute": 0,
+      "definer_authenticated_execute": 0,
+      "definer_no_fixed_path": 0
+    },
+    {
+      "schema": "grillad_private",
+      "routines": 87,
+      "security_definer": 86,
+      "definer_anon_execute": 0,
+      "definer_authenticated_execute": 32,
+      "definer_no_fixed_path": 0
+    },
+    {
+      "schema": "ns_private",
+      "routines": 1,
+      "security_definer": 1,
+      "definer_anon_execute": 0,
+      "definer_authenticated_execute": 0,
+      "definer_no_fixed_path": 0
+    },
+    {
+      "schema": "public",
+      "routines": 328,
+      "security_definer": 157,
+      "definer_anon_execute": 0,
+      "definer_authenticated_execute": 74,
+      "definer_no_fixed_path": 0
+    }
+  ],
+  "relation_acl_aggregate": [
+    {
+      "schema": "famille_core",
+      "relkind": "r",
+      "objects": 22,
+      "rls": 22,
+      "anon_select": 0,
+      "authenticated_select": 0,
+      "rls_no_policy": 1,
+      "invoker_views": 0
+    },
+    {
+      "schema": "famille_private",
+      "relkind": "r",
+      "objects": 6,
+      "rls": 6,
+      "anon_select": 0,
+      "authenticated_select": 0,
+      "rls_no_policy": 6,
+      "invoker_views": 0
+    },
+    {
+      "schema": "grillad_private",
+      "relkind": "r",
+      "objects": 59,
+      "rls": 59,
+      "anon_select": 0,
+      "authenticated_select": 0,
+      "rls_no_policy": 59,
+      "invoker_views": 0
+    },
+    {
+      "schema": "ns_private",
+      "relkind": "r",
+      "objects": 1,
+      "rls": 1,
+      "anon_select": 0,
+      "authenticated_select": 0,
+      "rls_no_policy": 1,
+      "invoker_views": 0
+    },
+    {
+      "schema": "public",
+      "relkind": "r",
+      "objects": 182,
+      "rls": 182,
+      "anon_select": 0,
+      "authenticated_select": 67,
+      "rls_no_policy": 114,
+      "invoker_views": 0
+    },
+    {
+      "schema": "public",
+      "relkind": "v",
+      "objects": 4,
+      "rls": 0,
+      "anon_select": 0,
+      "authenticated_select": 4,
+      "rls_no_policy": 0,
+      "invoker_views": 4
+    }
+  ],
+  "policy_aggregate": [
+    {
+      "schema": "famille_core",
+      "policies": 23,
+      "update_policies": 1,
+      "update_without_explicit_check": 0,
+      "all_policies": 0
+    },
+    {
+      "schema": "public",
+      "policies": 100,
+      "update_policies": 5,
+      "update_without_explicit_check": 0,
+      "all_policies": 11
+    },
+    {
+      "schema": "storage",
+      "policies": 14,
+      "update_policies": 2,
+      "update_without_explicit_check": 0,
+      "all_policies": 4
+    }
+  ],
+  "limits": [
+    "Exact live catalogue for queried schemas only; repository drafts and Edge calls not mapped exhaustively.",
+    "Effective EXECUTE and SELECT counts do not establish Data API exposure or tenant authorization; no individual privileged grant mapping published.",
+    "RLS enabled with no policy can be intentional default deny for service-only tables, not a defect by itself.",
+    "Explicit UPDATE policies with checks and security_invoker views are structural observations; ALL policies, predicates, underlying relations and cross-tenant scenarios still require review."
+  ]
+}

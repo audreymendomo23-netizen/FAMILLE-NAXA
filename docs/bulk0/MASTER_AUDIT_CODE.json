@@ -221,5 +221,19 @@
     "zipple": "gateway and wave manifest exact static difference, test lines 1-35 and UI lines 47-58",
     "cotiz": "finance schema and residual alias/variable exact source lines; static candidate",
     "status": "targeted_not_exhaustive"
+  },
+  "quota_read_queue": {
+    "file": "evidence/blob-dedup-queue.json",
+    "occurrences": 2312,
+    "unique_blobs": 1803,
+    "avoided_duplicate_occurrences": 509,
+    "unique_text_blobs": 1732,
+    "text_occurrences": 2210,
+    "avoided_text_refetches": 478,
+    "metadata_only_blobs": 71,
+    "versioned_paths": 28,
+    "conflicts": 0,
+    "scope": "existing eight app and NAXA donor candidate manifests; not complete source-semantic corpus",
+    "rule": "read once by immutable blob and reuse verified ranges; consumer-specific adaptation separately; never read metadata-only sensitive files automatically"
   }
 }

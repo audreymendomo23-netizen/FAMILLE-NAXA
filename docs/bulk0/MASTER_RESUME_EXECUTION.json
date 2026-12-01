@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -50,7 +50,13 @@
     "8 variant package paths, 16 blobs lexical exports/tests; selected semantic review contracts/briefing/billing/offline; 8 root settings 4 distinct blobs",
     "43 failed-job logs inspected by bounded diagnostics: all 35 NS criterion failures plus 8 other failed jobs; NS 8/43 criteria successful + collection job",
     "ZIPPLE gateway/waves exact static diff 186 exposed vs 180 registered; six backup actions missing; four shards share preflight assertion; UI locator, APK dependency and SECURITY boot diagnostics",
-    "COTIZ Trust T06 exact log and SQL alias collision candidate; finance declares cycle_id; full COTIZ master prompt 89 lines read"
+    "COTIZ Trust T06 exact log and SQL alias collision candidate; finance declares cycle_id; full COTIZ master prompt 89 lines read",
+    "19 normative files indexed line-by-line: 19,930 lines, 2,201 spans; 16 primary and 2 Loyable addendum exact blobs and lengths; known additional normative refs preserved",
+    "NAXA SERVICES and LOYABLE principal CDC full text reviewed; three of eight main CDCs now fully reviewed (WideMeet previously)",
+    "Supabase read-only 434 exact SQL signatures across five schemas, aggregate ACL/RLS/policy checks; no business data or mutation",
+    "8 web entrypoints and 8 workflows static scan; minified-import counterexample corrected by synthetic fixture; 118 imports/97 relative all candidate paths resolved",
+    "Existing candidate corpus dedup queue 2312 occurrences, 1803 unique blobs; 478 text refetches avoidable; 28 multiblob paths; no conflicts",
+    "10 nontruncated Git trees; full exact path/blob/mode diffs for eight app refs vs original and checkpoint main, no 300-file cap"
   ],
   "registers": [
     {
@@ -135,10 +141,10 @@
     }
   ],
   "next": [
-    "Continue uncovered CDC/continuity line ranges; consolidate original requirement IDs and W/E/R, do not reread unchanged COTIZ master prompt",
-    "Map remaining source imports, contracts, SQL/RPC signatures, effective grants and exact live catalogue without mutation",
-    "Use historical-failure-diagnostics.json as targeted future correction plan; do not dispatch in BULK0 or reopen COTIZ B3 before DRAW and preceding gates",
-    "Complete donor compatibility, external handover and branch governance; no GO until critical prerequisites closed or explicitly arbitrated"
+    "Semantic read remaining 5 principal CDCs and 8 continuities, plus uncovered addenda; use indexed lines and preserve original IDs; no repeated full reads of NS/LOYABLE/WM main CDC.",
+    "Process unique text blobs via evidence/blob-dedup-queue.json and exact diffs; prioritize shared imports/RPC/test assertions and code compatibility, no duplicate reads.",
+    "Compare live exact signatures with actual SQL declarations/callers; review tenant predicates, role/Storage/ACL and external config names without mutation.",
+    "Resolve canonical branches/permissions, JOBLY source, W/E/R denominators and complete external handover; no GO before critical prerequisites proven/arbitrated."
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -148,35 +154,35 @@
   ],
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
-    "documentation": "partial_widemeet_and_cotiz_prompt_full_remaining_cdc_continuity_open",
-    "contradictions": "partial_47_contradictions",
-    "branches": "inventory_relations_verified_canonical_selection_open",
+    "documentation": "partial_3_of_8_main_CDC_full_text_reviewed_19_document_line_index",
+    "contradictions": "partial_60_recorded",
+    "branches": "full_exact_tree_diff_ready_canonical_selection_and_authorization_open",
     "recovery": "partial_transversal_static_donors",
     "specificities": "open",
-    "dependencies": "partial_variant_exports_and_root_settings",
-    "access_variables": "partial_external_handover_and_workflow_env_sample",
+    "dependencies": "partial_8_entrypoint_imports_resolved_candidate_paths_transitive_pending",
+    "access_variables": "partial_8_additional_workflow_scans_external_handover_not_complete",
     "recipes": "partial_all_43_failed_job_logs_diagnosed_success_logs_artifacts_and_full_mapping_pending",
-    "security": "partial_admin_support_restore_contracts",
+    "security": "partial_live_catalogue_signatures_aggregate_acl_RLS_and_views_no_tenant_proof",
     "permissions": "partial_path_ownership_proposed_branch_authorization_pending",
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "29a0d8eae238f59cafce861e70c07826535a22ad",
-  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification. Checkpoint v10: all 43 previously observed failed-job logs diagnosed; partial operations enriched, no additional full closure.",
+  "checkpoint_parent": "1a6cc9d1bc97b34c57a543f7566e0c57772baa1d",
+  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification. Checkpoint v10: all 43 previously observed failed-job logs diagnosed; partial operations enriched, no additional full closure. Checkpoint v11: A10 exact source index, H04 full tree diff and H05 exact-blob dedup optimization closed; no global semantic or application qualification.",
   "operations": [
     {
       "id": "A01",
       "label": "Lire 8 CDC",
       "status": "PARTIAL",
-      "evidence": "MASTER_CAHIERS_DES_CHARGES.md",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "evidence": "evidence/normative-line-index.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "A02",
       "label": "Lire 8 continuités",
       "status": "PARTIAL",
-      "evidence": "MASTER_CAHIERS_DES_CHARGES.md",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "evidence": "evidence/normative-line-index.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "A03",
@@ -190,14 +196,14 @@
       "label": "Décisions",
       "status": "PARTIAL",
       "evidence": "MASTER_DECISIONS.md",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "A05",
       "label": "Contradictions",
       "status": "PARTIAL",
-      "evidence": "evidence/historical-failure-diagnostics.json",
-      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+      "evidence": "MASTER_CONTRADICTIONS.md",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "A06",
@@ -210,15 +216,15 @@
       "id": "A07",
       "label": "Exigences consolidées",
       "status": "PARTIAL",
-      "evidence": "MASTER_DECISIONS.md",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/normative-line-index.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "A08",
       "label": "Arbitrages",
       "status": "PARTIAL",
       "evidence": "MASTER_DECISIONS.md",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "A09",
@@ -230,9 +236,9 @@
     {
       "id": "A10",
       "label": "Index",
-      "status": "PARTIAL",
-      "evidence": "MASTER_CAHIERS_DES_CHARGES.md",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "status": "CLOSED",
+      "evidence": "evidence/normative-line-index.json",
+      "criterion_or_limit": "Complete exact source/line index of explicitly referenced 16 primary files and three supplements, with other known indexed addenda referenced; semantic reading separate A01/A02/A07."
     },
     {
       "id": "A11",
@@ -287,8 +293,8 @@
       "id": "B06",
       "label": "Inventaire RPC",
       "status": "PARTIAL",
-      "evidence": "evidence/backend-lexical-sample.json",
-      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+      "evidence": "evidence/hosted-catalogue-signatures.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "B07",
@@ -308,8 +314,8 @@
       "id": "B09",
       "label": "Doublons",
       "status": "PARTIAL",
-      "evidence": "evidence/path-differential.json",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/blob-dedup-queue.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "B10",
@@ -322,8 +328,8 @@
       "id": "B11",
       "label": "Dépendances",
       "status": "PARTIAL",
-      "evidence": "MASTER_DEPENDANCES.json",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "evidence": "evidence/web-entrypoint-imports-corrected.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "B12",
@@ -336,15 +342,15 @@
       "id": "B13",
       "label": "Risques",
       "status": "PARTIAL",
-      "evidence": "evidence/historical-failure-diagnostics.json",
-      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+      "evidence": "evidence/hosted-catalogue-signatures.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "B14",
       "label": "Compatibilité exhaustive",
       "status": "PARTIAL",
-      "evidence": "MASTER_RECUPERATION.json",
-      "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
+      "evidence": "evidence/web-entrypoint-imports-corrected.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "C01",
@@ -378,8 +384,8 @@
       "id": "C05",
       "label": "Dépendances",
       "status": "PARTIAL",
-      "evidence": "MASTER_DEPENDANCES.json",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/web-entrypoint-imports-corrected.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "C06",
@@ -392,8 +398,8 @@
       "id": "C07",
       "label": "Versions",
       "status": "PARTIAL",
-      "evidence": "MASTER_DEPENDANCES.json",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/blob-dedup-queue.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "C08",
@@ -441,36 +447,36 @@
       "id": "D02",
       "label": "Supabase",
       "status": "PARTIAL",
-      "evidence": "MASTER_INFRASTRUCTURE.md",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "evidence": "evidence/hosted-catalogue-signatures.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "D03",
       "label": "Firebase",
       "status": "PARTIAL",
-      "evidence": "MASTER_DEPENDANCES.json",
-      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "D04",
       "label": "Gemini",
       "status": "PARTIAL",
-      "evidence": "MASTER_VARIABLES.md",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "D05",
       "label": "Drive",
       "status": "PARTIAL",
-      "evidence": "MASTER_VARIABLES.md",
-      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "D06",
       "label": "Google Auth",
       "status": "PARTIAL",
-      "evidence": "MASTER_DEPENDANCES.json",
-      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "D07",
@@ -483,15 +489,15 @@
       "id": "D08",
       "label": "Android",
       "status": "PARTIAL",
-      "evidence": "MASTER_DEPENDANCES.json",
-      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "D09",
       "label": "Playwright",
       "status": "PARTIAL",
-      "evidence": "MASTER_RECETTES.json",
-      "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "D10",
@@ -518,29 +524,29 @@
       "id": "E01",
       "label": "Inventaire tests",
       "status": "PARTIAL",
-      "evidence": "MASTER_RECETTES.json",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "E02",
       "label": "Redondances",
       "status": "PARTIAL",
-      "evidence": "evidence/historical-failure-diagnostics.json",
-      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+      "evidence": "evidence/blob-dedup-queue.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "E03",
       "label": "Couverture manquante",
       "status": "PARTIAL",
-      "evidence": "evidence/historical-failure-diagnostics.json",
-      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "E04",
       "label": "Mapping code/tests",
       "status": "PARTIAL",
-      "evidence": "evidence/historical-failure-diagnostics.json",
-      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+      "evidence": "evidence/web-entrypoint-imports-corrected.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "E05",
@@ -581,29 +587,29 @@
       "id": "E10",
       "label": "Caches",
       "status": "PARTIAL",
-      "evidence": "MASTER_NON_REGRESSION.json",
-      "criterion_or_limit": "Prepared policy or path list only; actual authorization/coverage/CI proof pending"
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "E11",
       "label": "Parallélisme",
       "status": "PARTIAL",
-      "evidence": "MASTER_NON_REGRESSION.json",
-      "criterion_or_limit": "Prepared policy or path list only; actual authorization/coverage/CI proof pending"
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "E12",
       "label": "Ports",
       "status": "PARTIAL",
-      "evidence": "MASTER_NON_REGRESSION.json",
-      "criterion_or_limit": "Prepared policy or path list only; actual authorization/coverage/CI proof pending"
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "E13",
       "label": "Réseau",
       "status": "PARTIAL",
-      "evidence": "MASTER_NON_REGRESSION.json",
-      "criterion_or_limit": "Prepared policy or path list only; actual authorization/coverage/CI proof pending"
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "E14",
@@ -651,22 +657,22 @@
       "id": "F05",
       "label": "RLS",
       "status": "PARTIAL",
-      "evidence": "MASTER_SECURITE.md",
-      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+      "evidence": "evidence/hosted-catalogue-signatures.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "F06",
       "label": "RPC",
       "status": "PARTIAL",
-      "evidence": "evidence/backend-lexical-sample.json",
-      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+      "evidence": "evidence/hosted-catalogue-signatures.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "F07",
       "label": "Storage",
       "status": "PARTIAL",
-      "evidence": "MASTER_FONCTIONNALITES.json",
-      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+      "evidence": "evidence/hosted-catalogue-signatures.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "F08",
@@ -764,7 +770,7 @@
       "label": "Blocages",
       "status": "PARTIAL",
       "evidence": "MASTER_BLOCAGES.json",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "G07",
@@ -818,37 +824,37 @@
     {
       "id": "H04",
       "label": "Diff",
-      "status": "PARTIAL",
-      "evidence": "MASTER_BRANCHES.json",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "status": "CLOSED",
+      "evidence": "evidence/full-tree-diff-index.json",
+      "criterion_or_limit": "Full exact path/blob/mode diffs of eight app snapshots against original and checkpoint main, ten nontruncated trees; not merge or semantic proof."
     },
     {
       "id": "H05",
       "label": "Doublons",
-      "status": "PARTIAL",
-      "evidence": "evidence/path-differential.json",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "status": "CLOSED",
+      "evidence": "evidence/blob-dedup-queue.json",
+      "criterion_or_limit": "Exact blob-based duplicate-read optimization complete for existing candidate manifests; 478 avoided text refetches; B09 semantic duplicates and B14 compatibility remain partial."
     },
     {
       "id": "H06",
       "label": "Dépendances",
       "status": "PARTIAL",
-      "evidence": "MASTER_DEPENDANCES.json",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/web-entrypoint-imports-corrected.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "H07",
       "label": "CI",
       "status": "PARTIAL",
-      "evidence": "evidence/historical-failure-diagnostics.json",
-      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+      "evidence": "evidence/web-entrypoint-workflow-scan.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "H08",
       "label": "Tests ciblés",
       "status": "PARTIAL",
-      "evidence": "evidence/historical-failure-diagnostics.json",
-      "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+      "evidence": "evidence/blob-dedup-queue.json",
+      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
     },
     {
       "id": "H09",
@@ -880,8 +886,8 @@
     }
   ],
   "counts": {
-    "CLOSED": 19,
-    "PARTIAL": 83,
+    "CLOSED": 22,
+    "PARTIAL": 80,
     "OPEN": 0
   },
   "work_scope_policy": {

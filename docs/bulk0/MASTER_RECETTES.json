@@ -296,5 +296,12 @@
     },
     "cotiz": "T06 alias collision candidate; preserve T01-T05 and gate DRAW",
     "limits": "Historical bounded logs and static source analysis only; no new test."
+  },
+  "workflow_static_scan": {
+    "file": "evidence/web-entrypoint-workflow-scan.json",
+    "workflows": 8,
+    "entrypoints": 8,
+    "blob_match": 16,
+    "limits": "lexical trigger/runner/cache/localdb/emulator/env and direct command markers; zero direct deployment regex matches does not certify safety; release/signing workflows require semantic review and explicit authorization; no dispatch"
   }
 }

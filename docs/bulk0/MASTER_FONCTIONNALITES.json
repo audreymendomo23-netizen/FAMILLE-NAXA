@@ -442,5 +442,24 @@
     ],
     "hard_prerequisite": "DRAW B2-16.01 and B2-16.02; no B3 until actual B1/B2 closure; Firebase only B6",
     "status": "normative_method_only_no_product_qualification"
+  },
+  "normative_source_index": {
+    "file": "evidence/normative-line-index.json",
+    "documents": 19,
+    "lines": 19930,
+    "sections": 2201,
+    "primary_16_blob_and_length_match": true,
+    "known_addenda_indexed_separately": [
+      "WideMeet extension",
+      "COTIZ execution master",
+      "central decisions and architecture"
+    ],
+    "semantic_main_cdc_fully_read": [
+      "NAXA SERVICES",
+      "LOYABLE",
+      "WIDEMEET"
+    ],
+    "status": "index_complete_for_explicit_primary_corpus_and_known_supplements_not_semantic_completion",
+    "remaining": "five principal CDCs, eight continuities and remaining addenda require semantic/atomic analysis; original IDs retained"
   }
 }
