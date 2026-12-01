@@ -24,6 +24,9 @@ begin
  if (select amount from public.ly_property_due where id=due)<>50000 then raise exception 'client amount accepted';end if;
  if public.ly_property_workspace(a,o,dev,'create_due',inp||jsonb_build_object('event_id',gen_random_uuid(),'due_on','2026-12-20'))->>'error' is distinct from 'monthly_due_exists' then raise exception 'duplicate month';end if;
  inp:=jsonb_build_object('event_id',pay,'due_id',due,'amount',20000,'channel','cash','reference','TEST-01');
+ -- Execute payment RPCs with the gateway's database role, using the fixture owner only for setup.
+ set local role service_role;
+ if has_any_column_privilege(current_user,'public.ly_property_due','UPDATE') then raise exception 'unnecessary due UPDATE privilege';end if;
  r:=public.ly_property_workspace(a,o,dev,'confirm_payment',inp);
  if r->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'confirm_payment',inp) is distinct from r then raise exception 'payment/replay';end if;
  if public.ly_property_workspace(a,o,dev,'confirm_payment',inp||jsonb_build_object('event_id',gen_random_uuid(),'amount',30001,'reference','TEST-02'))->>'error' is distinct from 'overpayment' then raise exception 'overpayment';end if;
@@ -34,8 +37,12 @@ begin
  if arch->>'paid' is distinct from '20000' or arch->>'remaining' is distinct from '30000' or arch->>'period_settled' is distinct from 'false' then raise exception 'receipt snapshot %',arch;end if;
  if exists(select 1 from public.ly_property_quittance where id=due) then raise exception 'premature quittance';end if;
  if (select count(*) from public.ly_property_receipt where id=pay)<>1 then raise exception 'receipt duplication';end if;
+ reset role;
  insert into public.ly_auth_devices(id,account_id,installation_id,session_id,refresh_hash) values(td,tenant,gen_random_uuid(),gen_random_uuid(),'n4-tenant-fixture');
+ set local role service_role;
+ if public.ly_property_workspace(tenant,personal,td,'confirm_payment',inp||jsonb_build_object('event_id',gen_random_uuid(),'reference','TENANT-DENIED')) is not null then raise exception 'tenant confirmation';end if;
  if public.ly_property_receipt_read(tenant,personal,td,lookup) is distinct from arch or public.ly_property_receipt_read(tenant,personal,dev,lookup) is not null then raise exception 'receipt scope';end if;
+ reset role;
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'membership_id',mem,'phone','+237699000001','contact_name','Contact fixture','contact_phone','699000002');
  r:=public.ly_property_workspace(a,o,dev,'save_tenant_contact',inp);
  if r->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'save_tenant_contact',inp) is distinct from r then raise exception 'contact save/replay';end if;
@@ -91,6 +98,7 @@ begin
  if public.ly_property_workspace(a,o,dev,'import_arrears',inp||jsonb_build_object('event_id',gen_random_uuid()))->>'error' is distinct from 'monthly_due_exists' then raise exception 'arrears duplicate';end if;
  if public.ly_property_receipt_read(a,o,dev,lookup) is distinct from arch then raise exception 'receipt changed after import';end if;
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'amount',30000,'channel','orange_money','reference','TEST-SETTLE-02');
+ set local role service_role;
  r:=public.ly_property_workspace(a,o,dev,'confirm_payment',inp);
  if r->>'ok' is distinct from 'true' then raise exception 'final payment';end if;
  if exists(select 1 from public.ly_property_mail_job j join public.ly_property_receipt rr on rr.lookup_id=j.receipt_lookup where rr.id=(inp->>'event_id')::uuid) then raise exception 'late payment must not generate mail';end if;
@@ -99,6 +107,7 @@ begin
  if not exists(select 1 from public.ly_property_quittance q where q.id=due and q.snapshot->>'document_kind'='quittance' and q.snapshot->>'paid'='50000' and q.snapshot->>'remaining'='0') then raise exception 'quittance missing or wrong period';end if;
  if (select public.ly_property_receipt_read(tenant,personal,td,q.lookup_id)->>'document_kind' from public.ly_property_quittance q where q.id=due) is distinct from 'quittance' then raise exception 'tenant historical quittance';end if;
  if has_table_privilege('service_role','public.ly_property_quittance','UPDATE') or has_table_privilege('authenticated','public.ly_property_quittance','SELECT') then raise exception 'quittance acl';end if;
+ reset role;
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'from','2026-12-01','through','2027-03-31','day',31);
  r:=public.ly_property_workspace(a,o,dev,'generate_schedule',inp);
  if r#>>'{data,generated}' is distinct from '3' then raise exception 'schedule %',r;end if;
@@ -164,12 +173,14 @@ begin
  if public.ly_property_bulk(a,o,dev,'contract_prepare',jsonb_build_object('lease_id',lease,'contract_id',inp->>'event_id')) is not null then raise exception 'revoked contract reupload';end if;
  select id into due from public.ly_property_due where lease_id=lease and kind='opening_arrears';
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'amount',10000,'channel','cash','reference','DECL-N4');
+ set local role service_role;
  r:=public.ly_property_bulk(tenant,personal,td,'declare_rent',inp);
  if r->>'ok' is distinct from 'true' or public.ly_property_bulk(tenant,personal,td,'declare_rent',inp) is distinct from r or exists(select 1 from public.ly_property_payment where reference='DECL-N4') then raise exception 'declaration pending/replay';end if;
  if public.ly_property_bulk(a,o,dev,'decide_declaration',jsonb_build_object('event_id',gen_random_uuid(),'declaration_id',inp->>'event_id','decision','confirmed','note','Reviewed fixture receipt')) is not null then raise exception 'declaration implicit confirmation';end if;
  r:=public.ly_property_bulk(a,o,dev,'decide_declaration',jsonb_build_object('event_id',gen_random_uuid(),'declaration_id',inp->>'event_id','decision','confirmed','confirmed',true,'note','Reviewed fixture receipt'));
  if r->>'ok' is distinct from 'true' then raise exception 'declaration confirmation RPC %',r;end if;
  if (select count(*) from public.ly_property_payment where reference='DECL-N4')<>1 then raise exception 'declaration confirmation persisted count';end if;
+ reset role;
  inp:=jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'level',1);r:=public.ly_property_bulk(a,o,dev,'draft_reminder',inp);
  if r->>'ok' is distinct from 'true' or public.ly_property_bulk(a,o,dev,'draft_reminder',inp) is distinct from r then raise exception 'reminder draft';end if;
  if public.ly_property_bulk(a,o,dev,'draft_reminder',inp||jsonb_build_object('event_id',gen_random_uuid(),'level',2)) is not null then raise exception 'reminder escalation before approval';end if;

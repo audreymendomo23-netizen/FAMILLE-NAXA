@@ -213,7 +213,8 @@ begin
   if exists(select 1 from public.ly_property_due z where z.lease_id=l.id and date_trunc('month',z.due_on::timestamp)=date_trunc('month',vdate::timestamp)) then return jsonb_build_object('ok',false,'error','monthly_due_exists');end if;
   insert into public.ly_property_due(id,org_id,lease_id,due_on,amount,kind,evidence_note) values(eid,p_org,l.id,vdate,amt,'opening_arrears',ref);
  elsif p_operation='confirm_payment' then
-  select * into d from public.ly_property_due where id=(p_input->>'due_id')::uuid and org_id=p_org for update;
+  -- The organization lock above serializes payment writes. The due remains read-only here.
+  select * into d from public.ly_property_due where id=(p_input->>'due_id')::uuid and org_id=p_org;
   if not found then return null;end if;
   amt:=(p_input->>'amount')::bigint;channel:=p_input->>'channel';ref:=trim(p_input->>'reference');
   if amt is null or amt<=0 or channel is null or channel not in ('cash','mtn_momo','orange_money') or ref is null or length(ref) not between 1 and 120 then return null;end if;
