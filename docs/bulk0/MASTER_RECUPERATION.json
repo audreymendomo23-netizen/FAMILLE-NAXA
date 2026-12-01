@@ -537,5 +537,12 @@
     },
     "interpretation": "NAXA explicitly eligible; other non-target solutions not mandatory for BULK 0. JOBLY prior references retained without treating missing source as a mandatory gate.",
     "limits": "Eight targets only; no changes to NAXA repository, product code, CI dispatch, deployment, production migration or additional spend."
+  },
+  "naxa_donor_checkpoint_26": {
+    "evidence": "evidence/naxa-donor-audit-26.json",
+    "files": 13,
+    "scope": "read-only exact pinned NAXA ref",
+    "status": "targeted not exhaustive",
+    "next": "remaining donor candidates, later SMS/offline migrations and target compatibility; use existing queue."
   }
 }

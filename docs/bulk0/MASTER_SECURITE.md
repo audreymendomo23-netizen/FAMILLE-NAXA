@@ -22,3 +22,7 @@ SECURITY : matériel/firmware/fonction prouvés séparément, centrale incendie 
 
 ## Checkpoint 24 — historique SECURITY V1.0 rapproché
 evidence/historical-security-jobly-reconciliation-24.json. Préserver les garde-fous explicites non abrogés : aucune interception des identifiants téléphone ou données de passants, aucune reconnaissance faciale, aucune écoute discrète des conversations, biométrie tiers conditionnée à base/consentement approprié et alternative, aucune porte qui enferme ni commande automatique grave, sirène distante confirmation humaine en deux étapes, issue toujours libre; fiche d'urgence et appel humain par défaut. Protection locale autonome; preuve physique et simulation distinctes. Pas de déduction d'une compatibilité matérielle à partir des protocoles. Aucune nouvelle fonction de surveillance introduite.
+
+
+## Checkpoint 26 — NAXA donneur
+evidence/naxa-donor-audit-26.json : bearer vérifié serveur et client RLS sans fallback service-role; ajouter preuve app/session/device. Agent actif/consentement/grant ne remplace pas scope ticket/app/org ni MFA. Offline revalidation droits et immutabilité du payload; tests structurels 220/272 non assimilés à preuve complète. SMS double source indépendante, pas de SMS brut, revue manuelle pour preuve incomplète; dernier contrat et arbitrage cible prévalent.

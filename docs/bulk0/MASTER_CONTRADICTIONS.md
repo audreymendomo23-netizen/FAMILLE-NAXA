@@ -118,3 +118,13 @@ Contradictions normatives documentées, non corrections applicatives. Sources ev
 - C95 : 8/8 jobs B1 COTIZ ou 5/5 BOOTIK ≠ tous lots strictement clos; garder critères originaux, exact SHA, limites.
 - C96 : simulateur EDGE/QR SECURITY ≠ matériel/centrale certifiés; aucun statut matériel sur simulation.
 Sources evidence/historical-security-jobly-reconciliation-24.json, evidence/continuity-source-crosswalk-24.json; contradictions normatives/statique uniquement, non corrigées en code.
+
+
+## Checkpoint 26 — C97–C102
+- C97 : NAXA SMS 15:29 autorisait références différentes; migration 18:19 du 13/11 exige même ID normalisé avec deux sources distinctes. Examiner dernières versions et adapter selon CDC, pas de copie ancienne.
+- C98 : test SQL 220 vérifie appareil inconnu et grants, pas synchronisation positive ni concurrence.
+- C99 : test 272 inspecte texte/grants, pas révocation effective; revalidation par app/site/acteur nécessaire.
+- C100 : HTTP 200 refresh sans paire de jetons ne prouve pas session, ni révocation réelle par test unitaire.
+- C101 : permission agent générale ne prouve pas droit sur ticket et tenant; pas d'héritage Gmail.
+- C102 : export Storage avec empreintes mais restore_tested=false ne prouve pas restauration; ne jamais exécuter export global en BULK0.
+Preuves evidence/naxa-donor-audit-26.json.

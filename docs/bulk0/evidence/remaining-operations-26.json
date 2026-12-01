@@ -1,0 +1,754 @@
+{
+  "date": "2026-12-01",
+  "parent": "5a0165ef2d03779ab145827716b65e00c50df946",
+  "counts": {
+    "CLOSED": 23,
+    "PARTIAL": 79,
+    "OPEN": 0
+  },
+  "blocks": [
+    {
+      "group": "A",
+      "title": "Référentiel et décisions",
+      "priority": "P0",
+      "ids": [
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A11"
+      ],
+      "acceptance": "Lectures sémantiques résiduelles sur blobs exacts; inventaire atomique avec IDs, décisions prévalentes, exclusions et contradictions; protocole de lancement et critères W/E/R signés par preuve. NAXA seul donneur supplémentaire obligatoire; JOBLY facultatif.",
+      "remaining": 9,
+      "operations": [
+        {
+          "id": "A02",
+          "label": "Lire 8 continuités",
+          "status": "PARTIAL",
+          "evidence": "evidence/continuity-source-crosswalk-24.json",
+          "criterion_or_limit": "8 full continuity texts fetched and scanned, 8792 lines, pinned blobs match; selected final excerpts examined, full semantic read pending"
+        },
+        {
+          "id": "A03",
+          "label": "NAXA/JOBLY",
+          "status": "PARTIAL",
+          "evidence": "MASTER_DECISIONS.md",
+          "criterion_or_limit": "NAXA donor audit remains partial; historical SECURITY text reconciliation and JOBLY documentary references retained; JOBLY direct code/pack not a mandatory gate under BULK0-SCOPE-20261201."
+        },
+        {
+          "id": "A04",
+          "label": "Décisions",
+          "status": "PARTIAL",
+          "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+          "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
+        },
+        {
+          "id": "A05",
+          "label": "Contradictions",
+          "status": "PARTIAL",
+          "evidence": "evidence/historical-security-jobly-reconciliation-24.json",
+          "criterion_or_limit": "96 documented contradictions, further source/continuity conflicts and verification pending"
+        },
+        {
+          "id": "A06",
+          "label": "Obsolescences",
+          "status": "PARTIAL",
+          "evidence": "evidence/historical-security-jobly-reconciliation-24.json",
+          "criterion_or_limit": "Historical Security superseded rules reconciled text; all-source obsolescence audit pending"
+        },
+        {
+          "id": "A07",
+          "label": "Exigences consolidées",
+          "status": "PARTIAL",
+          "evidence": "evidence/continuity-source-crosswalk-24.json",
+          "criterion_or_limit": "8 exact target source/test anchors, atomic mapping remains incomplete"
+        },
+        {
+          "id": "A08",
+          "label": "Arbitrages",
+          "status": "PARTIAL",
+          "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+          "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
+        },
+        {
+          "id": "A09",
+          "label": "Exclusions",
+          "status": "PARTIAL",
+          "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+          "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
+        },
+        {
+          "id": "A11",
+          "label": "Maître d'exécution",
+          "status": "PARTIAL",
+          "evidence": "MASTER_EXECUTION.md",
+          "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+        }
+      ]
+    },
+    {
+      "group": "B",
+      "title": "Audit de code et récupération",
+      "priority": "P0",
+      "ids": [
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14"
+      ],
+      "acceptance": "Identifier RPC effectives, code connecté vs placeholder, doublons sémantiques et versions obsolètes; graphe imports/contrats et tests; donneur, chemin/symbole/SHA, différence métier, contre-exemple et compatibilité par consommateur. Distinguer absent, non audité et non qualifié.",
+      "remaining": 9,
+      "operations": [
+        {
+          "id": "B06",
+          "label": "Inventaire RPC",
+          "status": "PARTIAL",
+          "evidence": "evidence/hosted-catalogue-signatures.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "B07",
+          "label": "Opérationnel",
+          "status": "PARTIAL",
+          "evidence": "evidence/historical-ci-jobs.json",
+          "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
+        },
+        {
+          "id": "B08",
+          "label": "Placeholders",
+          "status": "PARTIAL",
+          "evidence": "MASTER_DEPENDANCES.json",
+          "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+        },
+        {
+          "id": "B09",
+          "label": "Doublons",
+          "status": "PARTIAL",
+          "evidence": "evidence/blob-dedup-queue.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "B10",
+          "label": "Obsolètes",
+          "status": "PARTIAL",
+          "evidence": "MASTER_DEPENDANCES.json",
+          "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+        },
+        {
+          "id": "B11",
+          "label": "Dépendances",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-imports-corrected.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "B12",
+          "label": "Meilleurs donneurs",
+          "status": "PARTIAL",
+          "evidence": "evidence/historical-security-jobly-reconciliation-24.json",
+          "criterion_or_limit": "JOBLY documentary sources restored; actual code compatibility pending"
+        },
+        {
+          "id": "B13",
+          "label": "Risques",
+          "status": "PARTIAL",
+          "evidence": "evidence/hosted-catalogue-signatures.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "B14",
+          "label": "Compatibilité exhaustive",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-imports-corrected.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        }
+      ]
+    },
+    {
+      "group": "C",
+      "title": "Architecture et intégration",
+      "priority": "P0",
+      "ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C11"
+      ],
+      "acceptance": "Matrice R/A/S/I/REJECT au niveau des exigences; dépendances réelles, cycles, propriétaire de chaque chemin, versions et parité Web/Compose; aucune fusion aveugle. Autorisations G02/G03 distinctes.",
+      "remaining": 9,
+      "operations": [
+        {
+          "id": "C01",
+          "label": "Frontières",
+          "status": "PARTIAL",
+          "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+          "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
+        },
+        {
+          "id": "C02",
+          "label": "Modules génériques",
+          "status": "PARTIAL",
+          "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+          "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
+        },
+        {
+          "id": "C03",
+          "label": "Modules adaptables",
+          "status": "PARTIAL",
+          "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+          "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
+        },
+        {
+          "id": "C04",
+          "label": "Modules spécifiques",
+          "status": "PARTIAL",
+          "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+          "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
+        },
+        {
+          "id": "C05",
+          "label": "Dépendances",
+          "status": "PARTIAL",
+          "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+          "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
+        },
+        {
+          "id": "C06",
+          "label": "Cycles",
+          "status": "PARTIAL",
+          "evidence": "evidence/declared-package-graph.json",
+          "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
+        },
+        {
+          "id": "C07",
+          "label": "Versions",
+          "status": "PARTIAL",
+          "evidence": "evidence/blob-dedup-queue.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "C08",
+          "label": "Propriétaires",
+          "status": "PARTIAL",
+          "evidence": "evidence/path-ownership.json",
+          "criterion_or_limit": "Prepared policy or path list only; actual authorization/coverage/CI proof pending"
+        },
+        {
+          "id": "C11",
+          "label": "Parité",
+          "status": "PARTIAL",
+          "evidence": "evidence/android-admin-support-restore-index.json",
+          "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
+        }
+      ]
+    },
+    {
+      "group": "D",
+      "title": "Infrastructure et remise externe",
+      "priority": "P1",
+      "ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "acceptance": "Pour chaque app et service: variable exacte/type/source/destination, projet, état connu ou inconnu, configuration et preuve locale, test après activation, retour arrière et coût. Séparer préparation W de configuration E; pas d'activation.",
+      "remaining": 12,
+      "operations": [
+        {
+          "id": "D01",
+          "label": "GitHub",
+          "status": "PARTIAL",
+          "evidence": "MASTER_PERMISSIONS.md",
+          "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+        },
+        {
+          "id": "D02",
+          "label": "Supabase",
+          "status": "PARTIAL",
+          "evidence": "evidence/hosted-catalogue-signatures.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "D03",
+          "label": "Firebase",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "D04",
+          "label": "Gemini",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "D05",
+          "label": "Drive",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "D06",
+          "label": "Google Auth",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "D07",
+          "label": "Cloudflare",
+          "status": "PARTIAL",
+          "evidence": "MASTER_INFRASTRUCTURE.md",
+          "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
+        },
+        {
+          "id": "D08",
+          "label": "Android",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "D09",
+          "label": "Playwright",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "D10",
+          "label": "Administration",
+          "status": "PARTIAL",
+          "evidence": "MASTER_RECUPERATION.json",
+          "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
+        },
+        {
+          "id": "D11",
+          "label": "Support",
+          "status": "PARTIAL",
+          "evidence": "MASTER_RECUPERATION.json",
+          "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
+        },
+        {
+          "id": "D12",
+          "label": "WhatsApp",
+          "status": "PARTIAL",
+          "evidence": "evidence/external-handover.json",
+          "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
+        }
+      ]
+    },
+    {
+      "group": "E",
+      "title": "Recettes et CI",
+      "priority": "P0",
+      "ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15"
+      ],
+      "acceptance": "Inventaire complet assertions, fixtures, couverture originale et négatifs; rattacher runs/artefacts au SHA, réutiliser preuves valides, isoler SQL/Android/Chromium, caches/ports/réseau et règles de rapport. Aucune recette métier nouvelle en BULK0.",
+      "remaining": 15,
+      "operations": [
+        {
+          "id": "E01",
+          "label": "Inventaire tests",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "E02",
+          "label": "Redondances",
+          "status": "PARTIAL",
+          "evidence": "evidence/blob-dedup-queue.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "E03",
+          "label": "Couverture manquante",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "E04",
+          "label": "Mapping code/tests",
+          "status": "PARTIAL",
+          "evidence": "evidence/continuity-source-crosswalk-24.json",
+          "criterion_or_limit": "16 exact blob-verified candidate files, 8 anchors including 2 non-equivalent assertions; no new execution"
+        },
+        {
+          "id": "E05",
+          "label": "Faux positifs",
+          "status": "PARTIAL",
+          "evidence": "evidence/historical-failure-diagnostics.json",
+          "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+        },
+        {
+          "id": "E06",
+          "label": "Faux négatifs",
+          "status": "PARTIAL",
+          "evidence": "evidence/historical-failure-diagnostics.json",
+          "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+        },
+        {
+          "id": "E07",
+          "label": "Fixtures",
+          "status": "PARTIAL",
+          "evidence": "MASTER_NON_REGRESSION.json",
+          "criterion_or_limit": "Prepared policy or path list only; actual authorization/coverage/CI proof pending"
+        },
+        {
+          "id": "E08",
+          "label": "Bancs SQL",
+          "status": "PARTIAL",
+          "evidence": "evidence/historical-failure-diagnostics.json",
+          "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+        },
+        {
+          "id": "E09",
+          "label": "Android",
+          "status": "PARTIAL",
+          "evidence": "evidence/historical-failure-diagnostics.json",
+          "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+        },
+        {
+          "id": "E10",
+          "label": "Caches",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "E11",
+          "label": "Parallélisme",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "E12",
+          "label": "Ports",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "E13",
+          "label": "Réseau",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "E14",
+          "label": "Non-régression",
+          "status": "PARTIAL",
+          "evidence": "evidence/historical-failure-diagnostics.json",
+          "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+        },
+        {
+          "id": "E15",
+          "label": "Rapport",
+          "status": "PARTIAL",
+          "evidence": "evidence/historical-failure-diagnostics.json",
+          "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+        }
+      ]
+    },
+    {
+      "group": "F",
+      "title": "Sécurité et invariants métier",
+      "priority": "P0",
+      "ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15"
+      ],
+      "acceptance": "Cartographier isolation app/org/site, rôles, RLS/RPC/Storage, session, offline, idempotence, concurrence, finances, restauration, IA et audit; source+assertion négative+preuve existante ou recette future explicitement manquante; pas de nouveau vert produit.",
+      "remaining": 15,
+      "operations": [
+        {
+          "id": "F01",
+          "label": "Isolation app",
+          "status": "PARTIAL",
+          "evidence": "MASTER_SECURITE.md",
+          "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+        },
+        {
+          "id": "F02",
+          "label": "Isolation org",
+          "status": "PARTIAL",
+          "evidence": "MASTER_SECURITE.md",
+          "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+        },
+        {
+          "id": "F03",
+          "label": "Isolation site",
+          "status": "PARTIAL",
+          "evidence": "MASTER_SECURITE.md",
+          "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+        },
+        {
+          "id": "F04",
+          "label": "Rôles",
+          "status": "PARTIAL",
+          "evidence": "MASTER_SECURITE.md",
+          "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+        },
+        {
+          "id": "F05",
+          "label": "RLS",
+          "status": "PARTIAL",
+          "evidence": "evidence/hosted-catalogue-signatures.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "F06",
+          "label": "RPC",
+          "status": "PARTIAL",
+          "evidence": "evidence/hosted-catalogue-signatures.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "F07",
+          "label": "Storage",
+          "status": "PARTIAL",
+          "evidence": "evidence/hosted-catalogue-signatures.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "F08",
+          "label": "Sessions",
+          "status": "PARTIAL",
+          "evidence": "MASTER_DEPENDANCES.json",
+          "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+        },
+        {
+          "id": "F09",
+          "label": "Offline",
+          "status": "PARTIAL",
+          "evidence": "MASTER_DEPENDANCES.json",
+          "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+        },
+        {
+          "id": "F10",
+          "label": "Idempotence",
+          "status": "PARTIAL",
+          "evidence": "MASTER_DEPENDANCES.json",
+          "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+        },
+        {
+          "id": "F11",
+          "label": "Concurrence",
+          "status": "PARTIAL",
+          "evidence": "MASTER_FONCTIONNALITES.json",
+          "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+        },
+        {
+          "id": "F12",
+          "label": "Finances",
+          "status": "PARTIAL",
+          "evidence": "evidence/historical-failure-diagnostics.json",
+          "criterion_or_limit": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending."
+        },
+        {
+          "id": "F13",
+          "label": "Restauration",
+          "status": "PARTIAL",
+          "evidence": "MASTER_NON_REGRESSION.json",
+          "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
+        },
+        {
+          "id": "F14",
+          "label": "IA/confidentialité",
+          "status": "PARTIAL",
+          "evidence": "MASTER_INFRASTRUCTURE.md",
+          "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+        },
+        {
+          "id": "F15",
+          "label": "Audit",
+          "status": "PARTIAL",
+          "evidence": "MASTER_SECURITE.md",
+          "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
+        }
+      ]
+    },
+    {
+      "group": "G",
+      "title": "Autonomie et gouvernance",
+      "priority": "P0",
+      "ids": [
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "acceptance": "Autoriser lecture/écriture et arbitrer main-only vs branches; allowlist par propriétaire, règles d'intégration, arrêts bloquants, arbitrages et critères GO; remise des actions E au porteur sans bloquer W lorsque préparation complète.",
+      "remaining": 7,
+      "operations": [
+        {
+          "id": "G02",
+          "label": "Droits écriture",
+          "status": "PARTIAL",
+          "evidence": "MASTER_PERMISSIONS.md",
+          "criterion_or_limit": "Prepared policy or path list only; actual authorization/coverage/CI proof pending"
+        },
+        {
+          "id": "G03",
+          "label": "Droits lecture",
+          "status": "PARTIAL",
+          "evidence": "MASTER_PERMISSIONS.md",
+          "criterion_or_limit": "Prepared policy or path list only; actual authorization/coverage/CI proof pending"
+        },
+        {
+          "id": "G04",
+          "label": "Autonomie",
+          "status": "PARTIAL",
+          "evidence": "MASTER_EXECUTION.md",
+          "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
+        },
+        {
+          "id": "G05",
+          "label": "Arbitrages",
+          "status": "PARTIAL",
+          "evidence": "MASTER_DECISIONS.md",
+          "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
+        },
+        {
+          "id": "G06",
+          "label": "Blocages",
+          "status": "PARTIAL",
+          "evidence": "MASTER_BLOCAGES.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "G07",
+          "label": "Intégration",
+          "status": "PARTIAL",
+          "evidence": "MASTER_EXECUTION.md",
+          "criterion_or_limit": "Prepared policy or path list only; actual authorization/coverage/CI proof pending"
+        },
+        {
+          "id": "G08",
+          "label": "Clôture",
+          "status": "PARTIAL",
+          "evidence": "MASTER_DEFINITION_OF_DONE.md",
+          "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
+        }
+      ]
+    },
+    {
+      "group": "H",
+      "title": "Optimisation du quota",
+      "priority": "P1",
+      "ids": [
+        "H06",
+        "H07",
+        "H08"
+      ],
+      "acceptance": "Terminer graphe d'impact, sélection CI par delta et assertions, réutilisation preuves exactes, lots indépendants et caches; aucune promesse de gain de quota non mesurée.",
+      "remaining": 3,
+      "operations": [
+        {
+          "id": "H06",
+          "label": "Dépendances",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-imports-corrected.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "H07",
+          "label": "CI",
+          "status": "PARTIAL",
+          "evidence": "evidence/web-entrypoint-workflow-scan.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        },
+        {
+          "id": "H08",
+          "label": "Tests ciblés",
+          "status": "PARTIAL",
+          "evidence": "evidence/blob-dedup-queue.json",
+          "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+        }
+      ]
+    }
+  ],
+  "sequence": {
+    "parallel_preparation": [
+      "A02/A03",
+      "B06–B14 and E01–E04 source/test inventory",
+      "D01–D12 read-only handover",
+      "G02/G03 actual authorization evidence"
+    ],
+    "join": [
+      "A07 atomic denominator",
+      "C01–C11 consumer compatibility",
+      "E/F negative proof plan",
+      "G04–G08 master GO decision"
+    ],
+    "rule": "Priority P0/P1 is proposed scheduling, not authority to close by documentation alone; independent prep may proceed, no business construction. External activation properly handed over not launch blocker."
+  },
+  "hard_blockers": [
+    "AGENTS main-only vs work branches: explicit branch/path write mandate still needed",
+    "Branch protection API previously 403; effective guard unknown",
+    "External Cloudflare auto triggers not verified; no unsafe publication",
+    "W/E/R denominators not frozen; exact atomic coverage missing",
+    "WideMeet branch/version selection and remaining consumer compatibility"
+  ],
+  "excluded": "JOBLY ZIP and exhaustive other portfolio donor audits not required; preserve actual target CDC requirements."
+}

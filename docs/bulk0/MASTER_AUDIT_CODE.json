@@ -245,5 +245,10 @@
       "ZIPPLE ReceiptPolicyTest vs guest PDF",
       "BOOTIK RLS contract vs SMS"
     ]
+  },
+  "naxa_donor_checkpoint_26": {
+    "evidence": "evidence/naxa-donor-audit-26.json",
+    "files": 13,
+    "status": "source and test assertions inspected, no runtime proof"
   }
 }

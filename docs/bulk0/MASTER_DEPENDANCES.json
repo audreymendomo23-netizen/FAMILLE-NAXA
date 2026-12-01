@@ -435,5 +435,9 @@
       }
     ],
     "status": "normative only, actual imports/rpc/consumer tests pending"
+  },
+  "naxa_donor_checkpoint_26": {
+    "evidence": "evidence/naxa-donor-audit-26.json",
+    "rule": "Adapt only product-approved SMS/offline/auth/support/backup; follow imports and current SQL before porting."
   }
 }

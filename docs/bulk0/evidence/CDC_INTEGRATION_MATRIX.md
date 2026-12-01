@@ -45,3 +45,7 @@ evidence/continuity-source-crosswalk-24.json : huit continuités récupérées e
 
 ## Checkpoint 25 — arbitrage de périmètre donneurs (01/12/2026)
 BULK0-SCOPE-20261201 : huit applications cibles inchangées; NAXA est explicitement éligible comme source d'intégration supplémentaire, à auditer en lecture seule (code, contrats, tests et compatibilité). NAXA HOTEL, KIOSKO, CAMPUS237 : aucun audit exhaustif requis. JOBLY : conserver les références documentaires déjà acquises et les contrats prévus par les CDC cibles; son ZIP/code et un nouvel audit complet ne constituent pas un prérequis du BULK 0. Si une source JOBLY est fournie ou expressément demandée, examiner seulement les briques utiles. Aucun effacement d'exigence métier ou d'interconnexion d'un CDC cible. Cette décision prévaut sur l'ancienne demande d'audit des 13 solutions et les mentions JOBLY bloquantes. NAXA reste donneur uniquement, pas neuvième cible de construction.
+
+
+## 10. Checkpoint 26 — donneur NAXA et file de clôture
+evidence/naxa-donor-audit-26.json : 13 fichiers ciblés, dont 9 lus intégralement et 4 par ancres, 6 contradictions supplémentaires. Récupération conceptuelle/adaptation seulement; 220/272/282 offline, SMS versionné, bearer, support, sauvegarde. Les candidats ne sont pas automatiquement qualifiés. evidence/remaining-operations-26.json répartit les 79 opérations ouvertes partielles en huit groupes sans doublon; W/E/R et permissions restent à fixer.

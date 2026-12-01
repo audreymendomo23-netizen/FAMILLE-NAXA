@@ -55,7 +55,8 @@
     {
       "id": "BL09",
       "cause": "JOBLY aucun dépôt distinct visible dans liste/recherche",
-      "next": "rechercher fichiers historiques incorporés; accès à confirmer"
+      "next": "No JOBLY ZIP or exhaustive audit required; keep documentary references and existing CDC contracts.",
+      "classification": "NONBLOCKING_OUT_OF_REQUIRED_DONOR_SCOPE"
     },
     {
       "id": "BL10",
@@ -69,8 +70,8 @@
     },
     {
       "id": "BL12",
-      "cause": "NAXA offline later migrations and source consumers not fully analyzed; JOBLY unresolved",
-      "next": "continue donor source/test comparisons"
+      "cause": "NAXA donor later offline/SMS migrations and consumer mapping incomplete",
+      "next": "Continue exact source/test audit per evidence/naxa-donor-audit-26.json"
     },
     {
       "id": "BL13",
@@ -196,5 +197,51 @@
     },
     "interpretation": "NAXA explicitly eligible; other non-target solutions not mandatory for BULK 0. JOBLY prior references retained without treating missing source as a mandatory gate.",
     "limits": "Eight targets only; no changes to NAXA repository, product code, CI dispatch, deployment, production migration or additional spend."
+  },
+  "remaining_operations": {
+    "file": "evidence/remaining-operations-26.json",
+    "count": 79,
+    "groups": [
+      {
+        "group": "A",
+        "title": "Référentiel et décisions",
+        "count": 9
+      },
+      {
+        "group": "B",
+        "title": "Audit de code et récupération",
+        "count": 9
+      },
+      {
+        "group": "C",
+        "title": "Architecture et intégration",
+        "count": 9
+      },
+      {
+        "group": "D",
+        "title": "Infrastructure et remise externe",
+        "count": 12
+      },
+      {
+        "group": "E",
+        "title": "Recettes et CI",
+        "count": 15
+      },
+      {
+        "group": "F",
+        "title": "Sécurité et invariants métier",
+        "count": 15
+      },
+      {
+        "group": "G",
+        "title": "Autonomie et gouvernance",
+        "count": 7
+      },
+      {
+        "group": "H",
+        "title": "Optimisation du quota",
+        "count": 3
+      }
+    ]
   }
 }

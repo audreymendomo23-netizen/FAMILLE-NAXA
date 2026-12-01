@@ -423,5 +423,16 @@
       }
     ],
     "rule": "Source/test association only; two explicit non-equivalent pairs; no new CI or reclassification."
+  },
+  "naxa_donor_test_limits_26": {
+    "evidence": "evidence/naxa-donor-audit-26.json",
+    "limits": [
+      "220 unknown-device negative only",
+      "272 text/grants only",
+      "SMS eligibility/route regex not dual confirmation",
+      "auth token pair not actual revocation",
+      "storage export not restore"
+    ],
+    "status": "not executed"
   }
 }

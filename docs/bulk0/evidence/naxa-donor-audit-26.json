@@ -1,0 +1,135 @@
+{
+  "repo": "audreymendomo23-netizen/NAXA",
+  "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+  "head_verified_unchanged": true,
+  "date": "2026-12-01",
+  "rows": [
+    {
+      "path": "supabase/migration_220_offline_device_sync_contract.sql",
+      "blob": "5cb5b5ed531349e7b72c737f16aeeb302f4e9d6b",
+      "lines": "1–144",
+      "review": "full",
+      "verdict": "ADAPT",
+      "observation": "Server-owned device check, actor/pharmacy, immutable payload, terminal replay, optimistic stock conflict and lotized refusal. Later revisions not fully reconciled."
+    },
+    {
+      "path": "supabase/migration_272_offline_device_permission_snapshot.sql",
+      "blob": "c75eea0ab754e013a354623da0e871e7dd311b06",
+      "lines": "1–56",
+      "review": "full",
+      "verdict": "ADAPT",
+      "observation": "Recompute current permissions per sync, active device and 7-day historical bound; pharmacy roles and JWT claim impersonation not portable; verify restoration/error behavior."
+    },
+    {
+      "path": "supabase/tests/220_offline_device_sync_contract.sql",
+      "blob": "0acf0cd2b867ae760d825b85d3158de06ded2a22",
+      "lines": "1–51",
+      "review": "full",
+      "verdict": "ADAPT_TEST",
+      "observation": "Structure, service-only and unknown device refusal without row. No successful stock mutation/replay/concurrency proof."
+    },
+    {
+      "path": "supabase/tests/272_offline_device_permission_snapshot.sql",
+      "blob": "0b7883efbc46b41c171851dd9007b1882a4a2f5c",
+      "lines": "1–21",
+      "review": "full",
+      "verdict": "ADAPT_TEST",
+      "observation": "Function text markers and grants; does not demonstrate actual revoked permission behavior."
+    },
+    {
+      "path": "scripts/test-payment-sms-proof-gating.cjs",
+      "blob": "21ca379e7457c7ab0df0917b3baabf06507ea197",
+      "lines": "1–103",
+      "review": "full",
+      "verdict": "ADAPT_TEST",
+      "observation": "Incomplete amount/ref, wrong direction, manual edits rejected for automatic match; Orange date exception. Some route checks regex only, not real financial confirmation."
+    },
+    {
+      "path": "supabase/migrations/20261113152925_promoteur_payment_require_dual_sms_proofs.sql",
+      "blob": "393533fe89897010291b6b893f38b81d0b5a88a9",
+      "lines": "1–146",
+      "review": "full",
+      "verdict": "HISTORICAL_SUPERSEDED_IN_PART",
+      "observation": "Earlier different reference allowed; later 181944 same transaction ID migration changes rule. Do not copy legacy direct confirm."
+    },
+    {
+      "path": "src/lib/support/agent-auth.ts",
+      "blob": "06b34efe7029d1c67f56e7368bd562d6bc52c71a",
+      "lines": "1–59",
+      "review": "full",
+      "verdict": "ADAPT",
+      "observation": "GetUser, active agent, rotation/consent and nonrevoked grant. Ticket scope, assignment, org/app and MFA checked separately; no donor Gmail grants by default."
+    },
+    {
+      "path": "src/lib/supabase/bearer-auth.ts",
+      "blob": "46a37a0ff012461c0454f99d5adafd89d79bfaf6",
+      "lines": "1–65",
+      "review": "full",
+      "verdict": "ADAPT",
+      "observation": "Only Authorization header, verified getUser, user JWT/anon key RLS, no cookie/service fallback. Target app session/device/revocation and correct project still needed."
+    },
+    {
+      "path": "supabase/migrations/20261113181944_promoteur_dual_sms_same_transaction_id.sql",
+      "blob": "042392b90e385701ba67b2a0b866bf69d5a59cde",
+      "lines": "1,10–34,95–125,230–253,398–404,451–452",
+      "review": "selected",
+      "verdict": "ADAPT",
+      "observation": "Later evidence table separates payer/merchant sources under same normalized ref, independent evidence hash, no raw SMS retained, service-only. Reconcile still later migrations; no global forced rule beyond product decisions."
+    },
+    {
+      "path": "supabase/migration_282_offline_pos_sales_conflict.sql",
+      "blob": "c9530adf3bc2b87a6344cacea27050c0fbc1be9e",
+      "lines": "1–19",
+      "review": "full",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "observation": "Distinguish price/total conflict from generic failure; reject direct fragile text patch against different consumer definition."
+    },
+    {
+      "path": "scripts/test-auth-session-lifecycle.cjs",
+      "blob": "634c23dc5d0cdd2de23cc25d49f3987d5cac918f",
+      "lines": "8–66",
+      "review": "selected",
+      "verdict": "ADAPT_TEST",
+      "observation": "HTTP 200 without token pair invalid; token rotation/session errors. Unit assertions not real session revocation proof."
+    },
+    {
+      "path": "scripts/backup-storage.cjs",
+      "blob": "6be400b9fe3b585f2829148b394a802406f4f33d",
+      "lines": "54–122,168–205",
+      "review": "selected",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "observation": "Path guards, recursive storage inventory and SHA256 manifest; explicitly restore_tested=false. Do not execute all-bucket export or copy plaintext archive into user backup."
+    },
+    {
+      "path": "src/lib/promoteurPaymentSms.ts",
+      "blob": "ae01b896d276f905bbd68ee76eaa07702b82cdcd",
+      "lines": "69–120,134–158",
+      "review": "selected",
+      "verdict": "ADAPT",
+      "observation": "Debit/credit classification, amount/ref/time quality and edited-proof exclusion; source filter not authenticity; independent receiver and manual review still mandatory."
+    }
+  ],
+  "targets": {
+    "sms": [
+      "BOOTIK sales/subscription separately",
+      "COTIZ contributions/subscription separately",
+      "Other apps only where explicit CDC permits"
+    ],
+    "offline": [
+      "ZIPPLE",
+      "BOOTIK",
+      "GRILLAD",
+      "NAXA SERVICES and other permitted drafts"
+    ],
+    "auth_support": [
+      "all eight subject to app scope"
+    ],
+    "backup": [
+      "isolated approved owner archive only"
+    ]
+  },
+  "limits": [
+    "13 files inspected, 9 complete and 4 targeted; no new test executed, no source copied, no external query, not exhaustive NAXA audit.",
+    "Do not port pharmacy roles, 7-day duration, prices, scope, raw SMS, secrets, or automatic confirmation without target CDC and current proof."
+  ]
+}
