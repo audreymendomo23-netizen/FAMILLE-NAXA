@@ -21,3 +21,6 @@ NAXA historique : accès lecture confirmé par GitHub, main c340b905fbb29ba412ad
 
 ## Nouvelle frontière de responsabilité
 Le registre machine [external-handover.json](evidence/external-handover.json) contient dix familles candidates de remise externe. Elles ne sont ni dix actions définitives ni des configurations déjà faites. Compléter les fiches exactes par app à partir du code préparé; fournir liens directs de console, instructions, noms et source de valeur, test et retour arrière. Les valeurs secrètes ne vont jamais dans GitHub public. Les preuves hébergées sont indépendantes du compteur Work. Les services absents du CDC sont écartés. Aucun nouveau service ni frais.
+
+## 01/12 — Transverses administration/support/restauration
+Index exact evidence/android-admin-support-restore-index.json : candidats par application issus des manifestes immuables; chemins communs répétés ne prouvent pas raccordement. Sources 0004 et support WideMeet examinées, restent routes réelles, RLS/ACL, attribution agent, transport et parité de chaque produit. Configuration externe séparée W/E/R; ne pas créer deuxième administration. Aucun appel live ni activation.

@@ -146,5 +146,13 @@
     "edge_files": 1,
     "status": "lexical_only",
     "limitations": "Names/line anchors; regex not SQL AST; dynamic SQL, policies elsewhere, comments, aliases and grants require manual review; do not infer lack of RLS from absent match."
+  },
+  "transversal_index": {
+    "file": "evidence/android-admin-support-restore-index.json",
+    "status": "PATH_ONLY",
+    "android_assertion_sample": "evidence/android-assertion-sample.json",
+    "declared_graph": "evidence/declared-package-graph.json",
+    "historical_jobs": "evidence/historical-ci-jobs.json",
+    "limitations": "no full parity, operational or compatibility proof"
   }
 }

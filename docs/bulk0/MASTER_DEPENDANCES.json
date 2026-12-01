@@ -362,5 +362,13 @@
       "webRTC": "150.7871.08 LOYABLE vs 125.6422.07 GRILLAD; WIDEMEET LiveKit Android 2.11.0"
     },
     "limitations": "Declared versions only; root build/lockfiles/resolved graph/runtime unverified. Do not upgrade libraries in BULK0."
+  },
+  "declared_cycle_check": {
+    "file": "evidence/declared-package-graph.json",
+    "unique_manifests": 8,
+    "app_snapshots": 8,
+    "cycles_detected": 0,
+    "unresolved_declared_edges": 0,
+    "limits": "Scope restricted to indexed package.json; no declared internal edges found. Actual source imports/dynamic modules, root lockfiles, Gradle, SQL and service dependency graph still pending; cannot close C06."
   }
 }

@@ -73,5 +73,21 @@
     "independent receipt verification",
     "no external payment provider API",
     "no secret capture"
-  ]
+  ],
+  "transversal_restore_invariants": [
+    "verify authenticated archive and digest",
+    "derive current organization/site/account rights server side",
+    "do not restore deleted/purged/revoked data from historical ledger",
+    "no OAuth secrets or unnecessary personal content in archive",
+    "preflight not full restore",
+    "recheck during restoration; compensate safely or block promotion",
+    "local isolated restore proof with counts/hash/references required; live integration separate"
+  ],
+  "android_parity_plan": {
+    "evidence": [
+      "evidence/android-admin-support-restore-index.json",
+      "evidence/android-assertion-sample.json"
+    ],
+    "method": "Map each original requirement to Web and Android actual assertions, server permission/negative cases and exact proof. Mark absent/untested distinctly. No physical claim from emulator."
+  }
 }

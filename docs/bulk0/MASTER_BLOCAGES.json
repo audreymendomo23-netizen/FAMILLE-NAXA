@@ -71,6 +71,21 @@
       "id": "BL12",
       "cause": "NAXA offline later migrations and source consumers not fully analyzed; JOBLY unresolved",
       "next": "continue donor source/test comparisons"
+    },
+    {
+      "id": "BL13",
+      "cause": "10 historiques jobs metadata first page no head_sha, not current qualification; NS campaign truncated",
+      "next": "get run-level head and all pages/log/assertions before proof"
+    },
+    {
+      "id": "BL14",
+      "cause": "old central admin fixture expects 10 apps; actual app registry and effective permissions unverified",
+      "next": "reconcile exact roster and current contract without modifying prod"
+    },
+    {
+      "id": "BL15",
+      "cause": "declared dependency graph no cycles, imports/service graph incomplete; restore preflight not actual replay",
+      "next": "audit import edges, actual assertions and isolated restore prerequisites"
     }
   ],
   "external_policy": {

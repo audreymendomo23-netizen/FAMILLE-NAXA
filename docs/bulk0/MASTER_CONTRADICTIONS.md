@@ -40,3 +40,9 @@ La décision BULK0-EXT-001 lève l'obligation d'activer les consoles externes av
 - C36 : moteur abonnement existant (bootik_payments.sql) et paiement caisse déclaré mixte distincts; ne jamais confondre destinations NAXA et commerçant ou refaire moteur. Rapprochement client à compléter.
 - C37 : panneau Android exige raw SMS pour soumission; contraire au secours manuel autonome demandé. Garder parsing facultatif et preuve crédit/contrôle habilité indépendant.
 - C38 : parseur débit ne montre pas de filtre PIN/OTP explicite et retire caractères non numériques du montant; audit garde amont, formats ambigus et crédit. Absence dans fichier ≠ absence globale; ne pas déclarer vulnérabilité confirmée sans vérification.
+
+## C39–C42 — Recettes et transverses
+- C39 : 0004 assertion historique attend 10 apps; ne pas assimiler roster historique au périmètre actuel des huit cibles ni élargir admin. Vérifier registres et versions actuels.
+- C40 : support pure policy/lease et preuve réelle de révocation transport distinctes; ne pas présenter un test d'état comme un appel réussi.
+- C41 : GRILLAD archive vérifiée renvoie restorable=false; WideMeet guard exige registre de purge courant. Preflight/backup ne vaut pas restauration métier, ne pas ressusciter données supprimées.
+- C42 : 10 runs historiques retournent 94 jobs première page (65 success/29 failure), pas de head_sha dans résultat job; NS pagination 30. Ne pas additionner jobs comme exigences ni extrapoler à la branche actuelle. COTIZ aucun fichier test Android dans racines indexées mais workflow natif présent, vérifier assertions réellement lancées. Les huit graphes déclarés sans cycle ne couvrent pas imports et services.

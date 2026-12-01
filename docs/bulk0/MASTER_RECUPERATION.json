@@ -209,5 +209,66 @@
     ],
     "donor": "NAXA historical SMS gates and classifiers; exact prior blobs; roles not portable",
     "status": "STATIC_ONLY"
+  },
+  "transversal_static_sources": {
+    "status": "STATIC_ONLY",
+    "sources": [
+      {
+        "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+        "ref": "ab29e110",
+        "blob": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba",
+        "lines": "1-262",
+        "analysis": "single active admin, app-scoped normal identities, private profiles and support, aggregate-only central access, append-only mutation audit; old 10-app context and security definer grants to reconcile"
+      },
+      {
+        "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+        "ref": "ab29e110",
+        "blob": "42e3590c3d9614dc99b00dc927afa2708595ef02",
+        "lines": "1-146",
+        "analysis": "synthetic transaction rolled back; single active admin, metadata count 10, no transaction/profile read, cross-app denial, unassigned denied, audit tamper denied; not execution evidence"
+      },
+      {
+        "path": "packages/widemeet-domain/support-media-policy.mjs",
+        "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "blob": "85779f17dccac5a6b02d25d78624f160ccb1680f",
+        "lines": "1-10",
+        "analysis": "ticket/session/device/assignment version, explicit requester screen consent, bilateral heartbeat and expiry; pure policy not transport"
+      },
+      {
+        "path": "packages/widemeet-domain/support-media-policy.test.mjs",
+        "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "blob": "fad9607002412e8ffd6434bc30f070f8bed9ab19",
+        "lines": "1-6",
+        "analysis": "negative tests on outsider/revoked/wrong device/assignment/consent/heartbeat; local unit assertions only"
+      },
+      {
+        "path": "packages/media-core/widemeet-b6-restore-guard.mjs",
+        "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "blob": "dcc461e184072ae6cef92ab821a83de31c824df1",
+        "lines": "1-27",
+        "analysis": "preflight current retention ledger and digest, recheck during restore, compensating deletion on revocation; storage adapter and cross-tenant authorization must be independently proven; 90-day policy product-specific"
+      },
+      {
+        "path": "packages/media-core/widemeet-b6-restore-guard.test.mjs",
+        "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+        "blob": "6681eb70ec397c0ac7379d159dcfc14f35dcf319",
+        "lines": "1-16",
+        "analysis": "four tests purged file, offline/digest mismatch no write, revocation during upload, valid file"
+      },
+      {
+        "path": "apps/web/grillad/src/backup.test.mjs",
+        "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+        "blob": "6bef7b6f3ae9b8e2c8df4b594e457c790ffbed55",
+        "lines": "1-11",
+        "analysis": "five tests encrypted archive, incorrect password, scope/completeness, version compatibility, no photos or OAuth secrets, preflight explicitly restorable=false"
+      }
+    ],
+    "adaptations": [
+      "central metadata/admin separate from business roles, actual app roster and later controls required",
+      "support consent and leases may be adapted, no shared implicit content access",
+      "restore guard current ledger revalidation, no resurrection of purged data, never copy fixed media retention into unrelated products",
+      "GRILLAD preflight/export tests not proof of restore"
+    ],
+    "limits": "seven files read in full; no test execution, no donor qualification"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -40,7 +40,11 @@
     "5 full NAXA donor source/test files and 1 partial older SQL read; exact blobs and limits",
     "Eight app-root path ownership proposal and rollback/restart/CI isolation procedures",
     "BOOTIK user decision BK-PAY-20261201 recorded on main, no provider payment API, separate circuits with manual fallback",
-    "BOOTIK subscription SQL and native SMS parser full source read; selected client panel and CDC sections reviewed; manual raw dependency identified"
+    "BOOTIK subscription SQL and native SMS parser full source read; selected client panel and CDC sections reviewed; manual raw dependency identified",
+    "All nine previously untouched operations now have bounded initial evidence: 43 unit and 32 instrumented Android files in indexed roots, 8 samples incl COTIZ workflow",
+    "10 historical runs first-page 94 job rows, 65 success 29 failure, no returned head_sha; no current qualification",
+    "8 unique indexed package manifests, 8 snapshot graphs, no declared internal cycle; actual imports pending",
+    "7 complete static files for admin/support/restore and assertions; exact blobs, limitations and donor adaptation"
   ],
   "registers": [
     {
@@ -125,12 +129,11 @@
     }
   ],
   "next": [
-    "Apply BK-PAY-20261201 as normative overlay on pinned BOOTIK branch; audit client payment/cash APIs and manual fallback without constructing during BULK0",
-    "Continue remaining 7 primary CDCs and 8 continuities exact line ranges; LOYABLE maintenance missing ranges and COTIZ prompt full coverage",
-    "Resolve actual code imports, SQL/RPC/Edge definitions, lockfiles/root Gradle, donor variants/tests and JOBLY location",
-    "Inspect WideMeet V2 continuity and plan, master visual reference, exact branch deltas and qualification; no merge",
-    "Populate exact W/E requirements and external handover actions; distinguish wa.me/tel and map links without setup",
-    "Verify CI trigger safeguards, actual permissions/branch governance, complete path allowlists and preparation gates; no code construction until GO"
+    "Focus on completing 85 PARTIAL operations, not creating new indexes alone; prioritize exact normative coverage 7 remaining CDC and 8 continuities, with chunked line evidence",
+    "Complete actual imports/Gradle/SQL/RPC and branch-specific lockfiles; check shared package variants and donor compatibility",
+    "Get run-level SHA/full pagination and assertion/log evidence for existing recipes; map each CDC ID to code and coverage, no new test dispatch in BULK0",
+    "Audit admin/support/backup/restore effective per-app routes and permissions; prepare exact external handover W/E/R incl BOOTIK no payment API",
+    "Resolve branch governance and master visual/JOBLY access; no GO construction while constructible prerequisites incomplete"
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -141,20 +144,20 @@
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
     "documentation": "partial_widemeet_cdc_extension_full_loyable_sections",
-    "contradictions": "partial_38_contradictions",
+    "contradictions": "partial_42_contradictions",
     "branches": "inventory_relations_verified_canonical_selection_open",
-    "recovery": "partial_naxa_static_donors_with_test_assertions",
+    "recovery": "partial_transversal_static_donors",
     "specificities": "open",
-    "dependencies": "partial_android_web_declared_and_package_differential",
+    "dependencies": "partial_declared_graph_no_cycles_source_imports_pending",
     "access_variables": "partial_external_handover_and_workflow_env_sample",
-    "recipes": "partial_path_inventory_and_scripts",
-    "security": "partial_catalogue_RLS_not_policy_qualification",
+    "recipes": "partial_historical_job_metadata_android_inventory_assertion_sample",
+    "security": "partial_admin_support_restore_contracts",
     "permissions": "partial_path_ownership_proposed_branch_authorization_pending",
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "a48b4cc9d8328aa05c7de185a6b6905985dad3e3",
-  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator.",
+  "checkpoint_parent": "ff8e85bb77c9345c38d58c3476dde4805321152b",
+  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed.",
   "operations": [
     {
       "id": "A01",
@@ -285,9 +288,9 @@
     {
       "id": "B07",
       "label": "Opérationnel",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "evidence/historical-ci-jobs.json",
+      "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
     },
     {
       "id": "B08",
@@ -334,9 +337,9 @@
     {
       "id": "B14",
       "label": "Compatibilité exhaustive",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECUPERATION.json",
+      "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
     },
     {
       "id": "C01",
@@ -376,9 +379,9 @@
     {
       "id": "C06",
       "label": "Cycles",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "evidence/declared-package-graph.json",
+      "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
     },
     {
       "id": "C07",
@@ -411,9 +414,9 @@
     {
       "id": "C11",
       "label": "Parité",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "evidence/android-admin-support-restore-index.json",
+      "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
     },
     {
       "id": "C12",
@@ -488,16 +491,16 @@
     {
       "id": "D10",
       "label": "Administration",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECUPERATION.json",
+      "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
     },
     {
       "id": "D11",
       "label": "Support",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECUPERATION.json",
+      "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
     },
     {
       "id": "D12",
@@ -565,9 +568,9 @@
     {
       "id": "E09",
       "label": "Android",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "evidence/android-assertion-sample.json",
+      "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
     },
     {
       "id": "E10",
@@ -607,9 +610,9 @@
     {
       "id": "E15",
       "label": "Rapport",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "evidence/historical-ci-jobs.json",
+      "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
     },
     {
       "id": "F01",
@@ -698,9 +701,9 @@
     {
       "id": "F13",
       "label": "Restauration",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_NON_REGRESSION.json",
+      "criterion_or_limit": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending"
     },
     {
       "id": "F14",
@@ -873,8 +876,8 @@
   ],
   "counts": {
     "CLOSED": 17,
-    "PARTIAL": 76,
-    "OPEN": 9
+    "PARTIAL": 85,
+    "OPEN": 0
   },
   "work_scope_policy": {
     "decision_id": "BULK0-EXT-001",

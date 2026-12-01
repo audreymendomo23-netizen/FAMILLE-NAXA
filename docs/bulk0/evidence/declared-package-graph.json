@@ -1,0 +1,184 @@
+{
+  "method": "declared internal package dependency graph per pinned app snapshot, path/blob dedup; no imports, transitive resolution or runtime; no lockfile claim",
+  "rows": [
+    {
+      "path": "packages/assistant/package.json",
+      "sha": "da08422c1102dc1119569377decec685b131eef9",
+      "ref": "ab29e110",
+      "apps": [
+        "naxa-services",
+        "zipple",
+        "loyable",
+        "grillad",
+        "widemeet",
+        "bootik",
+        "naxa-security",
+        "cotiz"
+      ],
+      "actual_blob": "da08422c1102dc1119569377decec685b131eef9",
+      "name": "@famille/assistant-rules",
+      "internal_dependencies": []
+    },
+    {
+      "path": "packages/billing-core/package.json",
+      "sha": "6d450438d4081a5dca2254c2860667136bed4639",
+      "ref": "ab29e110",
+      "apps": [
+        "naxa-services",
+        "zipple",
+        "loyable",
+        "grillad",
+        "widemeet",
+        "bootik",
+        "naxa-security",
+        "cotiz"
+      ],
+      "actual_blob": "6d450438d4081a5dca2254c2860667136bed4639",
+      "name": "@famille/billing-core",
+      "internal_dependencies": []
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "sha": "09845cd70d695a75c68fa58958714fa3622a2835",
+      "ref": "ab29e110",
+      "apps": [
+        "naxa-services",
+        "zipple",
+        "loyable",
+        "grillad",
+        "widemeet",
+        "bootik",
+        "naxa-security",
+        "cotiz"
+      ],
+      "actual_blob": "09845cd70d695a75c68fa58958714fa3622a2835",
+      "name": "@famille/contracts",
+      "internal_dependencies": []
+    },
+    {
+      "path": "packages/core-web/package.json",
+      "sha": "5b7949b01c9939d2c94cba549113eac41dc7d048",
+      "ref": "ab29e110",
+      "apps": [
+        "naxa-services",
+        "zipple",
+        "loyable",
+        "grillad",
+        "widemeet",
+        "bootik",
+        "naxa-security",
+        "cotiz"
+      ],
+      "actual_blob": "5b7949b01c9939d2c94cba549113eac41dc7d048",
+      "name": "@naxa/core-web",
+      "internal_dependencies": []
+    },
+    {
+      "path": "packages/design-system/package.json",
+      "sha": "10e95f2306eb028c1cf096fc5a1478100dff7626",
+      "ref": "ab29e110",
+      "apps": [
+        "naxa-services",
+        "zipple",
+        "loyable",
+        "grillad",
+        "widemeet",
+        "bootik",
+        "naxa-security",
+        "cotiz"
+      ],
+      "actual_blob": "10e95f2306eb028c1cf096fc5a1478100dff7626",
+      "name": "@famille/design-system",
+      "internal_dependencies": []
+    },
+    {
+      "path": "packages/finance-core/package.json",
+      "sha": "9a8198f5fb0929613ae703904302f1be303ff30b",
+      "ref": "ab29e110",
+      "apps": [
+        "naxa-services"
+      ],
+      "actual_blob": "9a8198f5fb0929613ae703904302f1be303ff30b",
+      "name": "@famille/finance-core",
+      "internal_dependencies": []
+    },
+    {
+      "path": "packages/offline-web/package.json",
+      "sha": "02e6ea578c2e13eb8167a53fa830bf0806fd7f02",
+      "ref": "ab29e110",
+      "apps": [
+        "naxa-services"
+      ],
+      "actual_blob": "02e6ea578c2e13eb8167a53fa830bf0806fd7f02",
+      "name": "@famille/offline-web",
+      "internal_dependencies": []
+    },
+    {
+      "path": "packages/offline-web/package.json",
+      "sha": "6557a6a50dfedf72b5d9fec8506d950c9b12547f",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "apps": [
+        "zipple",
+        "loyable",
+        "grillad",
+        "widemeet",
+        "bootik",
+        "naxa-security",
+        "cotiz"
+      ],
+      "actual_blob": "6557a6a50dfedf72b5d9fec8506d950c9b12547f",
+      "name": "@famille/offline-web",
+      "internal_dependencies": []
+    }
+  ],
+  "cycles": [
+    {
+      "app": "naxa-services",
+      "nodes": 7,
+      "cycles": [],
+      "unresolved": []
+    },
+    {
+      "app": "zipple",
+      "nodes": 6,
+      "cycles": [],
+      "unresolved": []
+    },
+    {
+      "app": "loyable",
+      "nodes": 6,
+      "cycles": [],
+      "unresolved": []
+    },
+    {
+      "app": "grillad",
+      "nodes": 6,
+      "cycles": [],
+      "unresolved": []
+    },
+    {
+      "app": "widemeet",
+      "nodes": 6,
+      "cycles": [],
+      "unresolved": []
+    },
+    {
+      "app": "bootik",
+      "nodes": 6,
+      "cycles": [],
+      "unresolved": []
+    },
+    {
+      "app": "naxa-security",
+      "nodes": 6,
+      "cycles": [],
+      "unresolved": []
+    },
+    {
+      "app": "cotiz",
+      "nodes": 6,
+      "cycles": [],
+      "unresolved": []
+    }
+  ]
+}

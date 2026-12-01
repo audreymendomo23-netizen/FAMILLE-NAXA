@@ -1,0 +1,807 @@
+{
+  "source": "existing pinned manifest blobs; no tree reread",
+  "rows": [
+    {
+      "app": "naxa-services",
+      "ref": "ab29e110",
+      "web_paths": 65,
+      "android_paths": 72,
+      "android_unit": [
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/ActivityWorkflowCatalogTest.kt",
+          "sha": "27c1d7f3293596bb36b967c798b75363ac96adbc",
+          "size": 9904
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/BriefingDatePolicyTest.kt",
+          "sha": "68402d421d6ed9680911e5743daae41e872b02b8",
+          "size": 564
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/CommissionSettingsPolicyTest.kt",
+          "sha": "2a24e2f237671b14c183bb2e4028d54fba59530c",
+          "size": 1606
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/LocalAccessPinPolicyTest.kt",
+          "sha": "5ebb5956a07e3e7e69d62a7421356fe65e6686ed",
+          "size": 1884
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/NativeReportExportTest.kt",
+          "sha": "7b098f4c7a32102b7e86a4a9cb4072ea6d32eac1",
+          "size": 1026
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/PerformanceEngineTest.kt",
+          "sha": "d9741955c7ea4f8eefc9b84bd97ca147f09ecbeb",
+          "size": 14956
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/PressingDepositPolicyTest.kt",
+          "sha": "f9a78bfe8fa63b979fca469290a1c484248c25e6",
+          "size": 2138
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/PrivateProfilePhotoTest.kt",
+          "sha": "dbee04ccc4586c2424835b3675582e3c4e21ce4f",
+          "size": 1653
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/SupplierSyncCoordinatorTest.kt",
+          "sha": "1617f567c23a714cf10208366c5eec6bb778ac09",
+          "size": 6409
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/auth/OfflineSessionPolicyTest.kt",
+          "sha": "8a5349524a64d210a1890226fbf3004b30d04061",
+          "size": 3417
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/auth/RememberedSessionRecoveryTest.kt",
+          "sha": "82b5aa7be52f2cbdeeebf1a5e0f4419924f07de0",
+          "size": 530
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/auth/SubscriptionPayerActionTest.kt",
+          "sha": "398ba57e2af06238107244885243f82ab009565f",
+          "size": 740
+        },
+        {
+          "path": "apps/android/naxa-services/src/test/java/cm/naxa/naxaservices/auth/TemporarySessionFailureTest.kt",
+          "sha": "a1460bc8b5adaaf51a7d1526b7f8345fea61bbb8",
+          "size": 998
+        }
+      ],
+      "android_instrumented": [
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/AttendanceProofJournalInstrumentedTest.kt",
+          "sha": "d2ebc87d20b6ee76db7bebf2b48e19fcaa53e779",
+          "size": 2855
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/AttendanceRebootQualificationTest.kt",
+          "sha": "3957f0de7d4d35a4f70a53423e07646cb8675171",
+          "size": 2098
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/BriefingPayloadInstrumentedTest.kt",
+          "sha": "7c052e0d4088d205595f5ec272b6444c7d074f03",
+          "size": 2576
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/CommissionReconciliationInstrumentedTest.kt",
+          "sha": "be7cf905be4a475f0300a693841e1b9a59c2ac32",
+          "size": 1019
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/CommissionSettingsUiInstrumentedTest.kt",
+          "sha": "a16791493424377aaa276058658f94a062ba9295",
+          "size": 5877
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/LocalAccessPinManagerInstrumentedTest.kt",
+          "sha": "bc3438dbd230425308f2b0b92509525e8f54c7a0",
+          "size": 2527
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/LoginScreenUiInstrumentedTest.kt",
+          "sha": "a220acbb3936b02ff69600e277dd9327f97c32e5",
+          "size": 3328
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/OutboxMigrationAndOrderingInstrumentedTest.kt",
+          "sha": "e62b793ba59de7a457dc63ae508cdcd3e9abb636",
+          "size": 31422
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/PushTokenRegistryInstrumentedTest.kt",
+          "sha": "564e5ecd4d1bcb113294890f2ed62768c05c1beb",
+          "size": 1686
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/auth/OfflineSessionVaultInstrumentedTest.kt",
+          "sha": "5fa019e4ff7ab26da874d9d9b055d2f0bcb553fd",
+          "size": 7505
+        },
+        {
+          "path": "apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/data/SecureLocalDatabaseInstrumentedTest.kt",
+          "sha": "fd8279636e16894ebfb6daf67e2ea5a57e3bff40",
+          "size": 10111
+        }
+      ],
+      "admin_support_restore_candidates": [
+        {
+          "path": ".github/workflows/naxa-services-backup-restore.yml",
+          "sha": "75cc4bd34b0fb081467ba63c3d46d0985b10a20a"
+        },
+        {
+          "path": ".github/workflows/naxa-services-support-security-bridge.yml",
+          "sha": "62b8b0c32901a1c68eddde36f75d027f2f7a2d02"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        }
+      ],
+      "status": "PATH_INDEX_ONLY_NOT_PARITY_OR_QUALIFICATION"
+    },
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "web_paths": 91,
+      "android_paths": 50,
+      "android_unit": [
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/BiometricPolicyTest.kt",
+          "sha": "df1be2587556d72e1317f69c5988b8375bed5429",
+          "size": 571
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/BusinessPolicyTest.kt",
+          "sha": "f4f4e06b02da35cc469c8d086a4daba73da60999",
+          "size": 1176
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/ErpNumbersTest.kt",
+          "sha": "e86f893df50c617c14d8a4f0e9a42a0c759275c0",
+          "size": 1246
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/PinPolicyTest.kt",
+          "sha": "b09cf4fa06fce2815aa21ebed7cf536e099664d1",
+          "size": 648
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/ReceiptPolicyTest.kt",
+          "sha": "9de2a6c30f428a291aa85fd0390f9957e02c8fd4",
+          "size": 519
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/ScopeTest.kt",
+          "sha": "e2db6a5d7eb397547f40b6ab7bb4ee69d98c2a13",
+          "size": 471
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/ZippleBookingTimeTest.kt",
+          "sha": "5c4cd645bbaa50558dabebdcbe97d1f27a6680cf",
+          "size": 493
+        },
+        {
+          "path": "apps/android/zipple/src/test/java/cm/naxa/zipple/ZippleOpaqueQrTest.kt",
+          "sha": "f23da93c923370880bf628964c77d7afece638c9",
+          "size": 1065
+        }
+      ],
+      "android_instrumented": [
+        {
+          "path": "apps/android/zipple/src/androidTest/java/cm/naxa/zipple/Bulk2LiveDeviceTest.kt",
+          "sha": "71fe6ed3cee1ab95b092e549428ecb0ab15f1f84",
+          "size": 29777
+        },
+        {
+          "path": "apps/android/zipple/src/androidTest/java/cm/naxa/zipple/Bulk3DeviceTest.kt",
+          "sha": "705e6389ea946f5e24541247e7116bd98da3a921",
+          "size": 3408
+        },
+        {
+          "path": "apps/android/zipple/src/androidTest/java/cm/naxa/zipple/N1DeviceTest.kt",
+          "sha": "b06f6de9a490c316165bb8a0f8d81b943a8ba5ab",
+          "size": 4763
+        },
+        {
+          "path": "apps/android/zipple/src/androidTest/java/cm/naxa/zipple/N1LiveDeviceTest.kt",
+          "sha": "efeb368ad0daf19e56b8f2ac069590d010896507",
+          "size": 2931
+        }
+      ],
+      "admin_support_restore_candidates": [
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "7db168535663901cfdbf3645a3c760265a618d93"
+        },
+        {
+          "path": "apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleBusinessBackup.kt",
+          "sha": "2afa3a4dfc68ad69b3338693c3f729082381dc9b"
+        },
+        {
+          "path": "apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleFinanceBackup.kt",
+          "sha": "4ca6797a85d9469cfde22615d2d42cb3b35a8b70"
+        },
+        {
+          "path": "apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleNativeOrderSupport.kt",
+          "sha": "fb745b11cf429ac76cec47ebf04efbdaae8caace"
+        },
+        {
+          "path": "apps/web/zipple/src/business/BusinessBackup.tsx",
+          "sha": "414dc1dca1b470ec17ae32869ab1a1dae386b4c5"
+        },
+        {
+          "path": "apps/web/zipple/src/business/DeliveryPilotAdmin.tsx",
+          "sha": "dbfb53ff9b6df213366688070a14d2f4eb712dbc"
+        },
+        {
+          "path": "apps/web/zipple/src/business/FinanceBackup.tsx",
+          "sha": "30c918cf2bc47b6ae410fce8d0562238afa267f2"
+        },
+        {
+          "path": "apps/web/zipple/src/business/OrderSupport.tsx",
+          "sha": "7e99eb062f433332a93477205ba767dc7fbd15ba"
+        },
+        {
+          "path": "apps/web/zipple/src/business/SupportGuide.tsx",
+          "sha": "9439ca3f722c200895ceadbc996a549b07fd926c"
+        },
+        {
+          "path": "apps/web/zipple/src/business/business-backup.mjs",
+          "sha": "9a6db070be28a98a47255371d17f6795c446b040"
+        },
+        {
+          "path": "apps/web/zipple/src/business/finance-backup.mjs",
+          "sha": "5070ed63f253a24de514012c3b6a1a7f00c6dc6a"
+        },
+        {
+          "path": "scripts/zipple/admin-cloudflare-build.mjs",
+          "sha": "bcc7696a3760a3860086d0c1743d77e940107bff"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        }
+      ],
+      "status": "PATH_INDEX_ONLY_NOT_PARITY_OR_QUALIFICATION"
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "web_paths": 53,
+      "android_paths": 57,
+      "android_unit": [
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/CentralPolicyTest.kt",
+          "sha": "a51a3a8f0fe4c0b0807f72658a2a662d0ec0d537",
+          "size": 360
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/N1BiometricPolicyTest.kt",
+          "sha": "0c15365b803be4040937c1e2a7a1ce5875a700ae",
+          "size": 574
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/N1ScopeTest.kt",
+          "sha": "ba022222d1473e678b79b5eab53655f9e88fd144",
+          "size": 1195
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/OwnerDriveTest.kt",
+          "sha": "7158bff3a5c3141266cbb1e1e7ef820514b4caf8",
+          "size": 1211
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/OwnerInsightTopicTest.kt",
+          "sha": "d62f37326fe81d820c1d1a853abe213789b60efe",
+          "size": 808
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/ReferralEntryTest.kt",
+          "sha": "ab9f6e3d9af06d39c1eb6095fc71752fe3bbacb1",
+          "size": 679
+        },
+        {
+          "path": "apps/android/loyable/src/test/java/cm/naxa/loyable/TenantEntryTest.kt",
+          "sha": "8998f6b0b96756df8e8ad4e4623a846283c4ea1b",
+          "size": 1180
+        }
+      ],
+      "android_instrumented": [
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/ArabicApplicationJourneyTest.kt",
+          "sha": "7e21b1c001fa51283fb25656a1968e36b0f4bde7",
+          "size": 3979
+        },
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/LocalAccessPinManagerInstrumentedTest.kt",
+          "sha": "ee25d709c0c26a854a462cfbe47135cddd82f357",
+          "size": 2635
+        },
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/OwnerDriveInstrumentedTest.kt",
+          "sha": "aa5bc34e78a4f9e797f056a72010e849a13ce24c",
+          "size": 6295
+        },
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/OwnerDriveUiTest.kt",
+          "sha": "4de954a9b931aa3b00d158fa8b493b6ca145601e",
+          "size": 9128
+        },
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/PrivateDraftStoreTest.kt",
+          "sha": "79aff5ae5b3c7dd8b62d29c9417e1a8a2aed9f84",
+          "size": 1691
+        },
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/RealNativeJourneysTest.kt",
+          "sha": "261410a558a93488d1995ad5d46b33bba7294c62",
+          "size": 45672
+        },
+        {
+          "path": "apps/android/loyable/src/androidTest/java/cm/naxa/loyable/ReminderReadStoreTest.kt",
+          "sha": "ada85b6304ed854757ce4a7112f9f0c5f814aa09",
+          "size": 1878
+        }
+      ],
+      "admin_support_restore_candidates": [
+        {
+          "path": "apps/android/loyable/src/main/java/cm/naxa/loyable/LoyableSupportMedia.kt",
+          "sha": "ef37eb1792f7d418ac24727257d59676315c8e8a"
+        },
+        {
+          "path": "apps/android/loyable/src/main/java/cm/naxa/loyable/LoyableSupportRtcClient.kt",
+          "sha": "c046b08ec41a96895fae8b80009170bf600ca8bd"
+        },
+        {
+          "path": "apps/android/loyable/src/main/java/cm/naxa/loyable/OwnerBackupPanel.kt",
+          "sha": "04bbd9c65498deb178899e669c8a8043f103d3b2"
+        },
+        {
+          "path": "apps/android/loyable/src/main/java/cm/naxa/loyable/SupportAccounts.kt",
+          "sha": "1222aa1d372f48bbeec6582a2973d3492e885814"
+        },
+        {
+          "path": "apps/web/loyable/src/loyable-support-media.tsx",
+          "sha": "15d97bf90e47a6729a6c74e47015e73e32f91834"
+        },
+        {
+          "path": "apps/web/loyable/src/support-accounts.tsx",
+          "sha": "489515f0e8db038a997e5459080a96b9b1f92021"
+        },
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "e4eee94a1449ac3a00ed189ce5c484d081b1c9f9"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        }
+      ],
+      "status": "PATH_INDEX_ONLY_NOT_PARITY_OR_QUALIFICATION"
+    },
+    {
+      "app": "grillad",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "web_paths": 99,
+      "android_paths": 57,
+      "android_unit": [
+        {
+          "path": "apps/android/grillad/src/test/java/cm/naxa/grillad/GrilladDomainTest.kt",
+          "sha": "a93fba6f816fd04a4449b1fe0ce93c66e94cc534",
+          "size": 1563
+        },
+        {
+          "path": "apps/android/grillad/src/test/java/cm/naxa/grillad/GrilladReferralCodeTest.kt",
+          "sha": "9141f2d8d7d4112da8c264d524aa650060cd76f1",
+          "size": 1174
+        },
+        {
+          "path": "apps/android/grillad/src/test/java/cm/naxa/grillad/GrilladVideoTicketTest.kt",
+          "sha": "0120f685bb2b5cc8afc7db82da67857adaf988ed",
+          "size": 483
+        },
+        {
+          "path": "apps/android/grillad/src/test/java/cm/naxa/grillad/LocalAccessPinPolicyTest.kt",
+          "sha": "cb9b527a02f42fc9c6160e8a64f3e010aff1ba2a",
+          "size": 1879
+        },
+        {
+          "path": "apps/android/grillad/src/test/java/cm/naxa/grillad/OfflineCatalogPolicyTest.kt",
+          "sha": "2a70377689040fc5cc9744c4747af87ea8016947",
+          "size": 631
+        }
+      ],
+      "android_instrumented": [
+        {
+          "path": "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/NativeConnectedRecipeTest.kt",
+          "sha": "1060a869bf97a8f30a2e732bda48e150282c2916",
+          "size": 6072
+        }
+      ],
+      "admin_support_restore_candidates": [
+        {
+          "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupCenter.kt",
+          "sha": "4d8124d73cfe2136c22141d8adabef163a2940b9"
+        },
+        {
+          "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladNativeSupportCall.kt",
+          "sha": "9205ee6d9666d21a8efa997e291949cbe740ca55"
+        },
+        {
+          "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSupportCenter.kt",
+          "sha": "0a65996a8d6822333f6331f04ce6bf359cf22841"
+        },
+        {
+          "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSupportThread.kt",
+          "sha": "b282dc74bc5d33bbb1fd41e8b470ec186478026f"
+        },
+        {
+          "path": "apps/web/grillad/src/BackupCenter.tsx",
+          "sha": "98f97f89d66cb015ce65887764884abb3e0a210c"
+        },
+        {
+          "path": "apps/web/grillad/src/SupportCenter.tsx",
+          "sha": "ab55d49a7eccc3bb78d2691b08edb502bb5f9563"
+        },
+        {
+          "path": "apps/web/grillad/src/SupportThread.tsx",
+          "sha": "f6a435cd05c12a31f5c07ab3f5c6ae6f4cd66d15"
+        },
+        {
+          "path": "apps/web/grillad/src/backup.mjs",
+          "sha": "e9dc9b406ff07a9f72e7ed90654312e8e879643e"
+        },
+        {
+          "path": "apps/web/grillad/src/backup.test.mjs",
+          "sha": "6bef7b6f3ae9b8e2c8df4b594e457c790ffbed55"
+        },
+        {
+          "path": "scripts/grillad/backup-restore-drill.sh",
+          "sha": "6bec93c5aae1ad985510672a13875ba76d115a05"
+        },
+        {
+          "path": "scripts/grillad/grillad-admin.test.mjs",
+          "sha": "a14f4ed2d94eeea549941b21867734b944f5abf7"
+        },
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "e4eee94a1449ac3a00ed189ce5c484d081b1c9f9"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        }
+      ],
+      "status": "PATH_INDEX_ONLY_NOT_PARITY_OR_QUALIFICATION"
+    },
+    {
+      "app": "widemeet",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "web_paths": 81,
+      "android_paths": 57,
+      "android_unit": [
+        {
+          "path": "apps/android/widemeet/src/test/java/cm/naxa/widemeet/FoundationTest.kt",
+          "sha": "4b58b47d590e9a290d2891570387365ff69130af",
+          "size": 2030
+        }
+      ],
+      "android_instrumented": [
+        {
+          "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/B2CommunicationInstrumentedTest.kt",
+          "sha": "ca438d8fdb386b74d573a98da378f458b4d77d34",
+          "size": 9494
+        },
+        {
+          "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/B6SecureWindowTest.kt",
+          "sha": "11bdd3b4bcdb5296998f0414929d4f3b5b6aa845",
+          "size": 2455
+        },
+        {
+          "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/FoundationInstrumentedTest.kt",
+          "sha": "38c42f356bdda63bc0153250a28294d1c439d4e8",
+          "size": 6210
+        },
+        {
+          "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/LiveFcmInstrumentedTest.kt",
+          "sha": "945d8411e0b5f7abb3721f12a62e47cfee7cda6f",
+          "size": 3592
+        }
+      ],
+      "admin_support_restore_candidates": [
+        {
+          "path": ".github/workflows/widemeet-b5-support-media.yml",
+          "sha": "9076324cfc49f55d0f420630729c723cf51fa326"
+        },
+        {
+          "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SupportCenter.kt",
+          "sha": "6a653c40e404fe95e5eea1fc55648680ace146d5"
+        },
+        {
+          "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SupportFilters.kt",
+          "sha": "9f3e3bf4c587f69c88b4127f97ddb26c89e2ae68"
+        },
+        {
+          "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SupportMediaPanel.kt",
+          "sha": "cac9e4de071fd3067efd438460d463a385b2c07d"
+        },
+        {
+          "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SupportRecoveryReview.kt",
+          "sha": "53e391c852ae240a2d1ee9f449ae44d6b417e8a1"
+        },
+        {
+          "path": "apps/web/widemeet/src/SupportCenter.tsx",
+          "sha": "cf18caa409e12ddbc95f259af622fdaf4c798cd6"
+        },
+        {
+          "path": "apps/web/widemeet/src/SupportMediaPanel.tsx",
+          "sha": "7819ded1bdd7cd95e7c40df5fd20e5ca9340d2a4"
+        },
+        {
+          "path": "apps/web/widemeet/src/SupportRecoveryReview.tsx",
+          "sha": "a35186bafd176059c6fdbb83f6dca23eaf87370b"
+        },
+        {
+          "path": "scripts/widemeet/b6-postgres-restore.mjs",
+          "sha": "4467b929b42817cb5645b76900bbfe668373dce8"
+        },
+        {
+          "path": "scripts/widemeet/central-admin-browser.mjs",
+          "sha": "7e4c4fb08628704abb8f489daf3ccc1f900a1112"
+        },
+        {
+          "path": "scripts/widemeet/support-media-replay.mjs",
+          "sha": "74d2c9d2e4bd1ccae52a06e42b4525a59b12dbbd"
+        },
+        {
+          "path": "scripts/widemeet/support-recovery-replay.mjs",
+          "sha": "0d2bf981bdfac1e527538fc8d2c2b9c64839159f"
+        },
+        {
+          "path": "supabase/drafts/widemeet_support.sql",
+          "sha": "1a3971feaa8310e518b67f628d7a4f2b69408534"
+        },
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "e4eee94a1449ac3a00ed189ce5c484d081b1c9f9"
+        },
+        {
+          "path": "packages/media-core/widemeet-b6-backup.mjs",
+          "sha": "88b3090be2063acacd7f53cf1aa77e851a803fee"
+        },
+        {
+          "path": "packages/media-core/widemeet-b6-backup.test.mjs",
+          "sha": "f50b92497034c3a3b40f1f21433c876f95d12752"
+        },
+        {
+          "path": "packages/media-core/widemeet-b6-restore-guard.mjs",
+          "sha": "dcc461e184072ae6cef92ab821a83de31c824df1"
+        },
+        {
+          "path": "packages/media-core/widemeet-b6-restore-guard.test.mjs",
+          "sha": "6681eb70ec397c0ac7379d159dcfc14f35dcf319"
+        },
+        {
+          "path": "packages/media-core/widemeet-support-admission.mjs",
+          "sha": "59c0979971c2e18034560e06c1a842ff1323330a"
+        },
+        {
+          "path": "packages/widemeet-domain/support-media-policy.mjs",
+          "sha": "85779f17dccac5a6b02d25d78624f160ccb1680f"
+        },
+        {
+          "path": "packages/widemeet-domain/support-media-policy.test.mjs",
+          "sha": "fad9607002412e8ffd6434bc30f070f8bed9ab19"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        }
+      ],
+      "status": "PATH_INDEX_ONLY_NOT_PARITY_OR_QUALIFICATION"
+    },
+    {
+      "app": "bootik",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "web_paths": 35,
+      "android_paths": 51,
+      "android_unit": [
+        {
+          "path": "apps/android/bootik/src/test/java/cm/naxa/bootik/BootikAccessTest.kt",
+          "sha": "d2ab523ad3d4efeeeb16cb1134bfb578a22d488b",
+          "size": 431
+        },
+        {
+          "path": "apps/android/bootik/src/test/java/cm/naxa/bootik/BootikReportExportTest.kt",
+          "sha": "2e8ad3d0e4b311123c28f403fe2bd6ece0ef3e3e",
+          "size": 1020
+        },
+        {
+          "path": "apps/android/bootik/src/test/java/cm/naxa/bootik/domain/BootikPolicyTest.kt",
+          "sha": "68f3e042824ff7e02a014924d6ae59d492317534",
+          "size": 606
+        },
+        {
+          "path": "apps/android/bootik/src/test/java/cm/naxa/bootik/domain/RetailProfileCodeTest.kt",
+          "sha": "706634d07deae02130833d9fb0dab35f0a465fbf",
+          "size": 947
+        },
+        {
+          "path": "apps/android/bootik/src/test/java/cm/naxa/bootik/domain/TradeOrderApprovalTest.kt",
+          "sha": "31b319bbbd97899354d2ff646ebd5e040791c7d5",
+          "size": 1109
+        }
+      ],
+      "android_instrumented": [
+        {
+          "path": "apps/android/bootik/src/androidTest/java/cm/naxa/bootik/AppShellInstrumentedTest.kt",
+          "sha": "e2bc5934d5dedf6434ebc349d0a19f09155aa98e",
+          "size": 2414
+        },
+        {
+          "path": "apps/android/bootik/src/androidTest/java/cm/naxa/bootik/BootikLocalSecurityInstrumentedTest.kt",
+          "sha": "79629fb5386db3cf6fb14340505f0e07bd083150",
+          "size": 2431
+        },
+        {
+          "path": "apps/android/bootik/src/androidTest/java/cm/naxa/bootik/BootikOutboxInstrumentedTest.kt",
+          "sha": "e9017d291fd0898214e79d03c05673d3249cfad9",
+          "size": 4485
+        },
+        {
+          "path": "apps/android/bootik/src/androidTest/java/cm/naxa/bootik/FirstUseInstrumentedTest.kt",
+          "sha": "5bfba3b5a7820bb13a45cd100f817fbb9be02508",
+          "size": 2621
+        }
+      ],
+      "admin_support_restore_candidates": [
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "e4eee94a1449ac3a00ed189ce5c484d081b1c9f9"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        }
+      ],
+      "status": "PATH_INDEX_ONLY_NOT_PARITY_OR_QUALIFICATION"
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "web_paths": 62,
+      "android_paths": 44,
+      "android_unit": [
+        {
+          "path": "apps/android/naxa-security/src/test/java/cm/naxa/naxasecurity/SecurityDomainTest.kt",
+          "sha": "65bd52eaeaea71da4195653cb700cf5c4c6a1dad",
+          "size": 1854
+        },
+        {
+          "path": "apps/android/naxa-security/src/test/java/cm/naxa/naxasecurity/SecurityModuleRulesTest.kt",
+          "sha": "d330ccbf3d9981e48dab66a2019f8bb23f64939c",
+          "size": 1134
+        },
+        {
+          "path": "apps/android/naxa-security/src/test/java/cm/naxa/naxasecurity/SecurityNativeContractTest.kt",
+          "sha": "5a9c2aad390e76371d754f772f28f77479ff2ffe",
+          "size": 1011
+        },
+        {
+          "path": "apps/android/naxa-security/src/test/java/cm/naxa/naxasecurity/SecurityNativeFieldTest.kt",
+          "sha": "71a2042c92d1eb2801c7527ca9d62a2ff5503fdb",
+          "size": 1010
+        }
+      ],
+      "android_instrumented": [
+        {
+          "path": "apps/android/naxa-security/src/androidTest/java/cm/naxa/naxasecurity/SecurityVirtualHardwareTest.kt",
+          "sha": "82e33f9f7acb299bde70274877f4d6f6198c968d",
+          "size": 6881
+        }
+      ],
+      "admin_support_restore_candidates": [
+        {
+          "path": "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeSupportAttachments.kt",
+          "sha": "18c5bbf906ab8a3ae79d8eb7c57edb2a11e09550"
+        },
+        {
+          "path": "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeSupportRoster.kt",
+          "sha": "fb53395c80c720386e114b079b67223f42ac6dc8"
+        },
+        {
+          "path": "apps/web/naxa-security/src/SupportAttachments.tsx",
+          "sha": "ace40f4a2ccae4bd577b4c3eaa424f9370dc80ee"
+        },
+        {
+          "path": "apps/web/naxa-security/src/SupportRoster.tsx",
+          "sha": "48ad32e5402a21b6a0c8f8b715f4b7e36f19ff85"
+        },
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "e4eee94a1449ac3a00ed189ce5c484d081b1c9f9"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        }
+      ],
+      "status": "PATH_INDEX_ONLY_NOT_PARITY_OR_QUALIFICATION"
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "web_paths": 18,
+      "android_paths": 17,
+      "android_unit": [],
+      "android_instrumented": [],
+      "admin_support_restore_candidates": [
+        {
+          "path": ".github/workflows/cotiz-b1-auth-storage-restore.yml",
+          "sha": "f8373407668cd40c263ec33a6430bfcb9041ca39"
+        },
+        {
+          "path": ".github/workflows/cotiz-b1-restore.yml",
+          "sha": "047b1698751cbf3680defa5ed35dcf3b5e0cb6e1"
+        },
+        {
+          "path": ".github/workflows/cotiz-b2-auth-storage-restore.yml",
+          "sha": "38be4937115131c3fb402e7d28bda626fe2e9015"
+        },
+        {
+          "path": ".github/workflows/cotiz-b2-restore.yml",
+          "sha": "396815ba27780570f39579b0d56e833a1414e3a2"
+        },
+        {
+          "path": ".github/workflows/zipple-n1-admin.yml",
+          "sha": "e4eee94a1449ac3a00ed189ce5c484d081b1c9f9"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        }
+      ],
+      "status": "PATH_INDEX_ONLY_NOT_PARITY_OR_QUALIFICATION"
+    }
+  ],
+  "limits": "counts not exhaustive outside indexed roots, no tests executed; common candidate paths can repeat"
+}
