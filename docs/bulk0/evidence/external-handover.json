@@ -277,5 +277,18 @@
       "local_proof": null,
       "external_proof": null
     }
-  ]
+  ],
+  "cto_checkpoint_34": {
+    "status": "WORK_COMPLETES_EXACT_HANDOVER_OWNER_ACTIVATES",
+    "families": {
+      "D03": "Firebase/FCM",
+      "D04": "Gemini",
+      "D05": "Google Drive",
+      "D06": "Google Auth",
+      "D07": "Cloudflare Pages"
+    },
+    "rule": "D03-D07 route to handover, not actual actions count; all 10 previous candidate families retained conditionally, no deletion; exact code/env fields completed by Work, owner action separate.",
+    "known_missing": "LOYABLE 4 RPC historically absent; local implementation/qualification remains W. Real OAuth/Drive/FCM/Gemini/Cloudflare config not verified.",
+    "activation_authorized": false
+  }
 }

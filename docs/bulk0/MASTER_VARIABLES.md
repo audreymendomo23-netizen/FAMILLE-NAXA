@@ -14,3 +14,6 @@ No payment provider API key, webhook secret or account setup required for BK-PAY
 
 ## 01/12 — Inventaire statique de huit points d'entrée et huit workflows
 evidence/web-entrypoint-workflow-scan.json : noms de variables env/secrets/vars et lignes de marqueurs uniquement, blobs exacts des 16 fichiers. Aucun secret, URL privée ou valeur copiée. Les noms détectés ne sont pas preuve de configuration; les imports corrigés sont dans evidence/web-entrypoint-imports-corrected.json. Ne pas déduire absence de variable des points d'entrée sans suivre les imports. Release NS et signed APK LOYABLE à exclure des déclenchements Work tant que publication/signature non autorisées. Handover exact par fonctionnalité reste ouvert; aucun réglage console activé.
+
+## Recentrage CTO — variables et remise
+Les cinq dossiers D03–D07 sont transférés en remise externe (Firebase, Gemini, Drive, Google Auth, Cloudflare), sans exclusion du code et tests locaux. Supabase/GitHub et autres familles applicables restent dans evidence/external-handover.json. Compléter uniquement noms exacts attestés par le code réellement raccordé, au contact du lot; vérifier présence sans valeur, aucun secret en clair. Pas de nouveau compte/projet/API ni appel payant. Les fiches non finalisées ne sont pas présentées comme configurations faites.

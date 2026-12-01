@@ -13,3 +13,6 @@ Remise finale obligatoire : pour chaque action extérieure, ID, app(s), fonction
 
 ## Règle de qualification préparatoire
 Le plan de rollback, la règle de reprise, le rapport court, le raisonnement adaptatif et la priorité fonctionnelle sont des livrables documentaires de préparation; leur validation de procédure ne vaut pas qualification d'exécution. Propriétaires effectifs, CI et intégration réels restent soumis aux permissions et preuves. Aucune exigence visuelle validée n'est exclue de W.
+
+## Recentrage CTO — readiness distincte de qualification
+Cinq portes de lancement L1–L5 dans evidence/cto-final-routing-34.json. Les douze portes historiques demeurent des obligations à satisfaire à l'étape pertinente de qualification, pas un prétexte à refaire tous les audits avant Work. Conserver 102 IDs, états réels et preuve exigée; 50 transférés à Work et 5 dossiers externes, pas fermés. A07 fixe W/E/R et couverture atomique avant écritures métier au démarrage Work. GO conditionnel au mandat et prévol, non au vert artificiel des 102; aucune dérogation sécurité, CDC, preuves techniques ou production. Une preuve runtime exigible reste ouverte si non exécutée. A11 clos sur prompt uniquement.

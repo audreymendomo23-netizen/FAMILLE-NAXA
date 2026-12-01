@@ -1,0 +1,985 @@
+{
+  "id": "BULK0-CTO-20261201",
+  "date": "2026-12-01",
+  "parent": "3716f20b2f469d421a9512d110cd115934a4f644",
+  "decision": "Unique final preparation pass requested; replace pre-launch exhaustive audits with scoped operational readiness; preserve all 102 IDs and original evidence/criteria; transferred is not closed.",
+  "status": "PREPARATION_PACKAGE_READY_CONDITIONAL_GO",
+  "original_allocation": {
+    "already_closed": 25,
+    "PREPARATION_FINAL": 22,
+    "WORK_EXECUTION": 50,
+    "EXTERNAL_HANDOVER": 5
+  },
+  "routing": [
+    {
+      "id": "A04",
+      "label": "Décisions",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P1",
+      "readiness": "DOCUMENTED",
+      "action": "Decisions normatives consolidées par priorité; conflit métier non arbitré isolé sans décision inventée.",
+      "original_criterion": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending.",
+      "original_evidence": "evidence/CDC_INTEGRATION_MATRIX.md"
+    },
+    {
+      "id": "A05",
+      "label": "Contradictions",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P1",
+      "readiness": "DOCUMENTED",
+      "action": "117 contradictions conservées; contradictions techniques à résoudre au contact du code, conflit métier remonte au porteur.",
+      "original_criterion": "109 contradictions recorded; remaining audit pending",
+      "original_evidence": "evidence/continuity-review-27.json"
+    },
+    {
+      "id": "A06",
+      "label": "Obsolescences",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P1",
+      "readiness": "DOCUMENTED",
+      "action": "Sources actuelles et addenda priment; ancien code/CDC donneur non normatif, aucune suppression avant preuve.",
+      "original_criterion": "Historical NAXA CDC precedence and later donor evolutions reconciled in targeted scope",
+      "original_evidence": "evidence/naxa-donor-audit-27.json"
+    },
+    {
+      "id": "A07",
+      "label": "Exigences consolidées",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "8 exact target source/test anchors, atomic mapping remains incomplete",
+      "original_evidence": "evidence/continuity-source-crosswalk-24.json"
+    },
+    {
+      "id": "A08",
+      "label": "Arbitrages",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P1",
+      "readiness": "DOCUMENTED",
+      "action": "Arbitrages valides conservés, inconnus délimités; aucune modification de prix ou de périmètre.",
+      "original_criterion": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending.",
+      "original_evidence": "evidence/CDC_INTEGRATION_MATRIX.md"
+    },
+    {
+      "id": "A09",
+      "label": "Exclusions",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P1",
+      "readiness": "DOCUMENTED",
+      "action": "Exclusions explicites: hors huit cibles, production, frais, API paiement non autorisée, secrets, extension non approuvée.",
+      "original_criterion": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending.",
+      "original_evidence": "evidence/CDC_INTEGRATION_MATRIX.md"
+    },
+    {
+      "id": "A11",
+      "label": "Maître d'exécution",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P4",
+      "readiness": "READY",
+      "action": "Prompt maître complet evidence/WORK_LAUNCH.md et état machine; procédure prête.",
+      "original_criterion": "Initial evidence only; verify full criterion before closure",
+      "original_evidence": "MASTER_EXECUTION.md"
+    },
+    {
+      "id": "B06",
+      "label": "Inventaire RPC",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/hosted-catalogue-signatures.json"
+    },
+    {
+      "id": "B07",
+      "label": "Opérationnel",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending",
+      "original_evidence": "evidence/historical-ci-jobs.json"
+    },
+    {
+      "id": "B08",
+      "label": "Placeholders",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Static/path evidence or initial rule only; full criterion pending",
+      "original_evidence": "MASTER_DEPENDANCES.json"
+    },
+    {
+      "id": "B09",
+      "label": "Doublons",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/blob-dedup-queue.json"
+    },
+    {
+      "id": "B10",
+      "label": "Obsolètes",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains.",
+      "original_evidence": "evidence/naxa-donor-audit-26.json"
+    },
+    {
+      "id": "B11",
+      "label": "Dépendances",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-imports-corrected.json"
+    },
+    {
+      "id": "B12",
+      "label": "Meilleurs donneurs",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Prior donor source/test candidate coverage enriched, full compatibility pending",
+      "original_evidence": "evidence/naxa-donor-audit-27.json"
+    },
+    {
+      "id": "B13",
+      "label": "Risques",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/hosted-catalogue-signatures.json"
+    },
+    {
+      "id": "B14",
+      "label": "Compatibilité exhaustive",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Consumer compatibility not certified",
+      "original_evidence": "evidence/naxa-donor-audit-27.json"
+    },
+    {
+      "id": "C01",
+      "label": "Frontières",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P3",
+      "readiness": "DOCUMENTED",
+      "action": "Frontières app/tenant/serveur, composants communs seulement après test; exact interfaces au démarrage de chaque lot.",
+      "original_criterion": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending.",
+      "original_evidence": "evidence/CDC_INTEGRATION_MATRIX.md"
+    },
+    {
+      "id": "C02",
+      "label": "Modules génériques",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending.",
+      "original_evidence": "evidence/CDC_INTEGRATION_MATRIX.md"
+    },
+    {
+      "id": "C03",
+      "label": "Modules adaptables",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending.",
+      "original_evidence": "evidence/CDC_INTEGRATION_MATRIX.md"
+    },
+    {
+      "id": "C04",
+      "label": "Modules spécifiques",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending.",
+      "original_evidence": "evidence/CDC_INTEGRATION_MATRIX.md"
+    },
+    {
+      "id": "C05",
+      "label": "Dépendances",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending.",
+      "original_evidence": "evidence/CDC_INTEGRATION_MATRIX.md"
+    },
+    {
+      "id": "C06",
+      "label": "Cycles",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending",
+      "original_evidence": "evidence/declared-package-graph.json"
+    },
+    {
+      "id": "C07",
+      "label": "Versions",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/blob-dedup-queue.json"
+    },
+    {
+      "id": "C08",
+      "label": "Propriétaires",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P3",
+      "readiness": "START_CHECK",
+      "action": "Propriété logique 8 racines, un intégrateur partagé; effectivité Work et allowlist à confirmer.",
+      "original_criterion": "Prepared policy or path list only; actual authorization/coverage/CI proof pending",
+      "original_evidence": "evidence/path-ownership.json"
+    },
+    {
+      "id": "C11",
+      "label": "Parité",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending",
+      "original_evidence": "evidence/android-admin-support-restore-index.json"
+    },
+    {
+      "id": "D01",
+      "label": "GitHub",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P2",
+      "readiness": "START_CHECK",
+      "action": "GitHub connecteur pull/push attesté, huit SHA inchangés; identité/droits Work et CI non attestés.",
+      "original_criterion": "Initial evidence only; verify full criterion before closure",
+      "original_evidence": "MASTER_PERMISSIONS.md"
+    },
+    {
+      "id": "D02",
+      "label": "Supabase",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P2",
+      "readiness": "START_CHECK",
+      "action": "Catalogue Supabase précédemment contrôlé; isoler DB locale/synthétique, jamais production; disponibilité du banc Work à confirmer.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/hosted-catalogue-signatures.json"
+    },
+    {
+      "id": "D03",
+      "label": "Firebase",
+      "original_status": "PARTIAL",
+      "track": "EXTERNAL_HANDOVER",
+      "deliverable": "P2_EXT",
+      "readiness": "HANDOVER_PENDING_FINAL_CODE",
+      "action": "Work prépare code/contrat/tests isolés et fiche exacte; porteur réalise configuration réelle; aucun frais ni activation.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "D04",
+      "label": "Gemini",
+      "original_status": "PARTIAL",
+      "track": "EXTERNAL_HANDOVER",
+      "deliverable": "P2_EXT",
+      "readiness": "HANDOVER_PENDING_FINAL_CODE",
+      "action": "Work prépare code/contrat/tests isolés et fiche exacte; porteur réalise configuration réelle; aucun frais ni activation.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "D05",
+      "label": "Drive",
+      "original_status": "PARTIAL",
+      "track": "EXTERNAL_HANDOVER",
+      "deliverable": "P2_EXT",
+      "readiness": "HANDOVER_PENDING_FINAL_CODE",
+      "action": "Work prépare code/contrat/tests isolés et fiche exacte; porteur réalise configuration réelle; aucun frais ni activation.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "D06",
+      "label": "Google Auth",
+      "original_status": "PARTIAL",
+      "track": "EXTERNAL_HANDOVER",
+      "deliverable": "P2_EXT",
+      "readiness": "HANDOVER_PENDING_FINAL_CODE",
+      "action": "Work prépare code/contrat/tests isolés et fiche exacte; porteur réalise configuration réelle; aucun frais ni activation.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "D07",
+      "label": "Cloudflare",
+      "original_status": "PARTIAL",
+      "track": "EXTERNAL_HANDOVER",
+      "deliverable": "P2_EXT",
+      "readiness": "HANDOVER_PENDING_FINAL_CODE",
+      "action": "Work prépare code/contrat/tests isolés et fiche exacte; porteur réalise configuration réelle; aucun frais ni activation.",
+      "original_criterion": "Initial explicit policy/template or evidence, full preparation remains",
+      "original_evidence": "MASTER_INFRASTRUCTURE.md"
+    },
+    {
+      "id": "D08",
+      "label": "Android",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P2",
+      "readiness": "START_CHECK",
+      "action": "SDK, JDK, Gradle, ADB, émulateur et dépendances à tester en lecture locale Work; pas de nouvelle installation payante.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "D09",
+      "label": "Playwright",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P2",
+      "readiness": "START_CHECK",
+      "action": "Node, Playwright/Chromium, scripts et navigateur à confirmer dans Work; port isolé.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "D10",
+      "label": "Administration",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending",
+      "original_evidence": "MASTER_RECUPERATION.json"
+    },
+    {
+      "id": "D11",
+      "label": "Support",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Concrete source or historical metadata indexed; exhaustive coverage and terminal exact proof pending",
+      "original_evidence": "MASTER_RECUPERATION.json"
+    },
+    {
+      "id": "D12",
+      "label": "WhatsApp",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Initial explicit policy/template or evidence, full preparation remains",
+      "original_evidence": "evidence/external-handover.json"
+    },
+    {
+      "id": "E01",
+      "label": "Inventaire tests",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "E02",
+      "label": "Redondances",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/blob-dedup-queue.json"
+    },
+    {
+      "id": "E03",
+      "label": "Couverture manquante",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "E04",
+      "label": "Mapping code/tests",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Additional donor assertions 221/284, support structural and security source; no execution",
+      "original_evidence": "evidence/naxa-donor-audit-27.json"
+    },
+    {
+      "id": "E05",
+      "label": "Faux positifs",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains.",
+      "original_evidence": "evidence/naxa-donor-audit-26.json"
+    },
+    {
+      "id": "E06",
+      "label": "Faux négatifs",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending.",
+      "original_evidence": "evidence/historical-failure-diagnostics.json"
+    },
+    {
+      "id": "E07",
+      "label": "Fixtures",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Prepared policy or path list only; actual authorization/coverage/CI proof pending",
+      "original_evidence": "MASTER_NON_REGRESSION.json"
+    },
+    {
+      "id": "E08",
+      "label": "Bancs SQL",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending.",
+      "original_evidence": "evidence/historical-failure-diagnostics.json"
+    },
+    {
+      "id": "E09",
+      "label": "Android",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending.",
+      "original_evidence": "evidence/historical-failure-diagnostics.json"
+    },
+    {
+      "id": "E10",
+      "label": "Caches",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "E11",
+      "label": "Parallélisme",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P3",
+      "readiness": "DOCUMENTED",
+      "action": "Parallélisme borné par CPU/RAM/CI et fichiers; planifier DAG, single writer par fichier, pas de promesse huit agents.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "E12",
+      "label": "Ports",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P3",
+      "readiness": "DOCUMENTED",
+      "action": "Ports et dossiers uniques par banc, collision -> replanifier, pas de port production.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "E13",
+      "label": "Réseau",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P2",
+      "readiness": "START_CHECK",
+      "action": "Connecteur actuel OK, ancien DNS clone KO; vérifier Git et réseau autorisé du runtime, aucun secret ni trafic live par défaut.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "E14",
+      "label": "Non-régression",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending.",
+      "original_evidence": "evidence/historical-failure-diagnostics.json"
+    },
+    {
+      "id": "E15",
+      "label": "Rapport",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Historical failure diagnostics and selected exact source counterexamples; full criterion coverage, runtime proof or authorization remains pending.",
+      "original_evidence": "evidence/historical-failure-diagnostics.json"
+    },
+    {
+      "id": "F01",
+      "label": "Isolation app",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Source or read-only metadata evidence, full coverage and qualification pending",
+      "original_evidence": "MASTER_SECURITE.md"
+    },
+    {
+      "id": "F02",
+      "label": "Isolation org",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Source or read-only metadata evidence, full coverage and qualification pending",
+      "original_evidence": "MASTER_SECURITE.md"
+    },
+    {
+      "id": "F03",
+      "label": "Isolation site",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Source or read-only metadata evidence, full coverage and qualification pending",
+      "original_evidence": "MASTER_SECURITE.md"
+    },
+    {
+      "id": "F04",
+      "label": "Rôles",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Source or read-only metadata evidence, full coverage and qualification pending",
+      "original_evidence": "MASTER_SECURITE.md"
+    },
+    {
+      "id": "F05",
+      "label": "RLS",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/hosted-catalogue-signatures.json"
+    },
+    {
+      "id": "F06",
+      "label": "RPC",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/hosted-catalogue-signatures.json"
+    },
+    {
+      "id": "F07",
+      "label": "Storage",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/hosted-catalogue-signatures.json"
+    },
+    {
+      "id": "F08",
+      "label": "Sessions",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Historical Auth revocation counterexample and bearer scope remain to map",
+      "original_evidence": "evidence/naxa-donor-audit-27.json"
+    },
+    {
+      "id": "F09",
+      "label": "Offline",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains.",
+      "original_evidence": "evidence/naxa-donor-audit-26.json"
+    },
+    {
+      "id": "F10",
+      "label": "Idempotence",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains.",
+      "original_evidence": "evidence/naxa-donor-audit-26.json"
+    },
+    {
+      "id": "F11",
+      "label": "Concurrence",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Source or read-only metadata evidence, full coverage and qualification pending",
+      "original_evidence": "MASTER_FONCTIONNALITES.json"
+    },
+    {
+      "id": "F12",
+      "label": "Finances",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Distinct actor vs device and dual SMS evidence, target-specific mapping pending",
+      "original_evidence": "evidence/naxa-donor-audit-27.json"
+    },
+    {
+      "id": "F13",
+      "label": "Restauration",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "NAXA donor exact static sources/selected assertions enriched; full semantic donor/consumer compatibility or required preparation proof remains.",
+      "original_evidence": "evidence/naxa-donor-audit-26.json"
+    },
+    {
+      "id": "F14",
+      "label": "IA/confidentialité",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Source or read-only metadata evidence, full coverage and qualification pending",
+      "original_evidence": "MASTER_INFRASTRUCTURE.md"
+    },
+    {
+      "id": "F15",
+      "label": "Audit",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "Source or read-only metadata evidence, full coverage and qualification pending",
+      "original_evidence": "MASTER_SECURITE.md"
+    },
+    {
+      "id": "G02",
+      "label": "Droits écriture",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P3",
+      "readiness": "OWNER_LAUNCH_AUTH",
+      "action": "Autorisation explicite requise pour branches existantes; aucun push avant revue de déclencheurs et droit effectif.",
+      "original_criterion": "Prepared policy or path list only; actual authorization/coverage/CI proof pending",
+      "original_evidence": "MASTER_PERMISSIONS.md"
+    },
+    {
+      "id": "G03",
+      "label": "Droits lecture",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P3",
+      "readiness": "START_CHECK",
+      "action": "Donneurs lecture seule, accès réel Work à vérifier; ne jamais lire secrets/PII.",
+      "original_criterion": "Prepared policy or path list only; actual authorization/coverage/CI proof pending",
+      "original_evidence": "MASTER_PERMISSIONS.md"
+    },
+    {
+      "id": "G04",
+      "label": "Autonomie",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P4",
+      "readiness": "DOCUMENTED",
+      "action": "Autonomie déterministe: agir sur périmètre approuvé, consigner exception, poursuivre autres lots, pas de confirmations répétées.",
+      "original_criterion": "Initial explicit policy/template or evidence, full preparation remains",
+      "original_evidence": "MASTER_EXECUTION.md"
+    },
+    {
+      "id": "G05",
+      "label": "Arbitrages",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P1",
+      "readiness": "DOCUMENTED",
+      "action": "Décisions techniques réversibles déléguées, décisions métier non autorisées et effets externes restent porteur.",
+      "original_criterion": "Initial explicit policy/template or evidence, full preparation remains",
+      "original_evidence": "MASTER_DECISIONS.md"
+    },
+    {
+      "id": "G06",
+      "label": "Blocages",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P4",
+      "readiness": "DOCUMENTED",
+      "action": "Blocage local au lot, cause/proof/action, poursuivre indépendant; arrêt uniquement risque global ou quota.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "MASTER_BLOCAGES.json"
+    },
+    {
+      "id": "G07",
+      "label": "Intégration",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P3",
+      "readiness": "DOCUMENTED",
+      "action": "Portage sélectif, intégrateur unique, consommateurs et non-régression, pas de merge entier.",
+      "original_criterion": "Prepared policy or path list only; actual authorization/coverage/CI proof pending",
+      "original_evidence": "MASTER_EXECUTION.md"
+    },
+    {
+      "id": "G08",
+      "label": "Clôture",
+      "original_status": "PARTIAL",
+      "track": "PREPARATION_FINAL",
+      "deliverable": "P4",
+      "readiness": "DOCUMENTED",
+      "action": "Critères W/E/R, preuve terminale par SHA, journal de reprise et remise; aucun 100% inventé.",
+      "original_criterion": "Initial explicit policy/template or evidence, full preparation remains",
+      "original_evidence": "MASTER_DEFINITION_OF_DONE.md"
+    },
+    {
+      "id": "H06",
+      "label": "Dépendances",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-imports-corrected.json"
+    },
+    {
+      "id": "H07",
+      "label": "CI",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/web-entrypoint-workflow-scan.json"
+    },
+    {
+      "id": "H08",
+      "label": "Tests ciblés",
+      "original_status": "PARTIAL",
+      "track": "WORK_EXECUTION",
+      "deliverable": "WORK",
+      "readiness": "TRANSFERRED_NOT_CLOSED",
+      "action": "Work traite dans le lot dépendant, réutilise preuves et conserve critère d'origine; ne pas clôturer sans preuve.",
+      "original_criterion": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers.",
+      "original_evidence": "evidence/blob-dedup-queue.json"
+    }
+  ],
+  "launch_gates": [
+    {
+      "id": "L1",
+      "label": "Référentiels",
+      "status": "READY",
+      "proof": [
+        "MASTER_CAHIERS_DES_CHARGES.md",
+        "evidence/continuity-review-31.json"
+      ]
+    },
+    {
+      "id": "L2",
+      "label": "Sources et baselines",
+      "status": "READY",
+      "proof": [
+        "MASTER_BRANCHES.json",
+        "evidence/naxa-donor-closure-33.json"
+      ]
+    },
+    {
+      "id": "L3",
+      "label": "Périmètre et arbitrages",
+      "status": "READY_WITH_SCOPED_EXCEPTIONS",
+      "proof": [
+        "MASTER_DECISIONS.md",
+        "evidence/CDC_INTEGRATION_MATRIX.md"
+      ],
+      "limits": "Conflits métier non tranchés, WideMeet V2, prix et variantes non approuvés: isoler, ne pas inventer; pas de blocage des autres lots."
+    },
+    {
+      "id": "L4",
+      "label": "Environnement, permissions et absence de publication",
+      "status": "CONDITIONAL_AT_LAUNCH",
+      "proof": [
+        "MASTER_PERMISSIONS.md",
+        "MASTER_INFRASTRUCTURE.md"
+      ],
+      "conditions": [
+        "Mandat explicite du porteur pour Work sur huit branches existantes; aucune autorisation par ce commit.",
+        "Prévol réel Work (identité, checkout SHA, runtime et banc isolé). Si pas de Git local, ne pas prétendre qualification; vérifier voie de travail sûre.",
+        "Aucun push distant avant contrôle des workflows sur branche exacte et déclencheurs externes (Cloudflare, etc.); sinon commits locaux et journal/diff récupérable. Aucun merge ni publication."
+      ]
+    },
+    {
+      "id": "L5",
+      "label": "Prompt et mécanisme de reprise",
+      "status": "READY",
+      "proof": [
+        "evidence/WORK_LAUNCH.md",
+        "MASTER_RESUME_EXECUTION.json"
+      ]
+    }
+  ],
+  "baselines": [
+    {
+      "app": "NAXA SERVICES",
+      "branch": "work/naxa-services-completion-20261120",
+      "sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "observed_unchanged": true
+    },
+    {
+      "app": "ZIPPLE",
+      "branch": "work/zipple-completion-20261126",
+      "sha": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "observed_unchanged": true
+    },
+    {
+      "app": "LOYABLE",
+      "branch": "work/loyable-capitalisation-20261129",
+      "sha": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "observed_unchanged": true
+    },
+    {
+      "app": "GRILLAD",
+      "branch": "work/grillad-foundation-20261127",
+      "sha": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "observed_unchanged": true
+    },
+    {
+      "app": "WIDEMEET",
+      "branch": "work/widemeet-central-naxa-20261128",
+      "sha": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "observed_unchanged": true
+    },
+    {
+      "app": "BOOTIK",
+      "branch": "work/bootik-n0-20261126",
+      "sha": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "observed_unchanged": true
+    },
+    {
+      "app": "NAXA SECURITY",
+      "branch": "work/naxa-security-completion-20261128",
+      "sha": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "observed_unchanged": true
+    },
+    {
+      "app": "COTIZ",
+      "branch": "cotiz-b1-closure-20261130",
+      "sha": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "observed_unchanged": true
+    }
+  ],
+  "environment_observation": {
+    "github_connector": {
+      "public_repo": true,
+      "default_branch": "main",
+      "metadata_pull_push": true,
+      "branch_protection_detail": "403; listed branches report protected=false; rulesets visible [] not authoritative",
+      "actions_settings_runners_secret_variable_listing": "not accessible via connector"
+    },
+    "supabase": "prior read-only catalogue; no new access attempted, no isolated project verified",
+    "work_runtime": "not accessible in this conversation; verify at start",
+    "external_triggers": "not verified, no remote product push until safety established"
+  },
+  "start_command": "Je donne le GO Work pour l'exécution unique des huit applications NAXA FAMILLE conformément à docs/bulk0/evidence/WORK_LAUNCH.md (BULK0-CTO-20261201). Je t'autorise à construire, corriger et tester en environnement isolé sur les huit branches existantes listées, par dérogation explicite limitée à AGENTS main-only; aucun nouveau dépôt/branche distante/PR, aucun merge ou force-push. Commence par le prévol réel, puis exécute en autonomie les lots indépendants. Push distant uniquement si droits vérifiés et absence de déclencheur de publication, migration ou dépense démontrée; sinon conserver les commits/diffs localement. Aucune publication, migration production, activation extérieure ou dépense supplémentaire. Remets les configurations externes séparément, et maintiens les preuves W/E/R et la continuité.",
+  "work_prompt": "evidence/WORK_LAUNCH.md",
+  "limits": [
+    "No product construction or runtime qualification performed. No change to W/E/R denominator until A07 performed at launch.",
+    "Branch authority not assumed from final-preparation instruction; explicit start command grants limited exception.",
+    "Five service families transferred to handover; not a count of actual manual actions; code and local tests remain W."
+  ],
+  "rule": "Earlier 12 gates remain qualification obligations; readiness for launch is distinct from original operation closure. A04–A09/etc unresolved technical evidence carried forward, not erased."
+}

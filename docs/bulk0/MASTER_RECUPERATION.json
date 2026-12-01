@@ -1372,5 +1372,11 @@
     ],
     "jobly": "Existing documentation and approved target contracts preserved; code ZIP not mandatory; no new audit.",
     "next": "Target contract mapping, effective SQL and dependency graph, target positive/negative execution later; no direct reuse."
+  },
+  "cto_checkpoint_34": {
+    "decision": "BULK0-CTO-20261201",
+    "status": "DONOR_SELECTION_READY_TARGET_COMPATIBILITY_AT_EXECUTION",
+    "source": "evidence/naxa-donor-closure-33.json",
+    "rule": "Reuse existing donor map, evaluate compatible contract/test at point of use; never blanket port or inherited green. No additional exhaustive donor audit prior to launch."
   }
 }

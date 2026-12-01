@@ -271,5 +271,65 @@
       "No test, source mutation, production, deployment, external activation, or cost. A03 closure is donor selection/audit, not A07/B14/C/E/F or Work GO. All candidate adaptations must be checked against exact target contracts and tested later."
     ],
     "remaining": "A03 donor selection no longer a preparatory blocker; A04–A09/A11, target compatibility, source/test coverage, W/E/R and branch authority remain open. No GO Work."
+  },
+  "cto_checkpoint_34": {
+    "decision": "BULK0-CTO-20261201",
+    "status": "PREPARATION_PACKAGE_READY_CONDITIONAL_GO",
+    "gates": [
+      {
+        "id": "L1",
+        "label": "Référentiels",
+        "status": "READY",
+        "proof": [
+          "MASTER_CAHIERS_DES_CHARGES.md",
+          "evidence/continuity-review-31.json"
+        ]
+      },
+      {
+        "id": "L2",
+        "label": "Sources et baselines",
+        "status": "READY",
+        "proof": [
+          "MASTER_BRANCHES.json",
+          "evidence/naxa-donor-closure-33.json"
+        ]
+      },
+      {
+        "id": "L3",
+        "label": "Périmètre et arbitrages",
+        "status": "READY_WITH_SCOPED_EXCEPTIONS",
+        "proof": [
+          "MASTER_DECISIONS.md",
+          "evidence/CDC_INTEGRATION_MATRIX.md"
+        ],
+        "limits": "Conflits métier non tranchés, WideMeet V2, prix et variantes non approuvés: isoler, ne pas inventer; pas de blocage des autres lots."
+      },
+      {
+        "id": "L4",
+        "label": "Environnement, permissions et absence de publication",
+        "status": "CONDITIONAL_AT_LAUNCH",
+        "proof": [
+          "MASTER_PERMISSIONS.md",
+          "MASTER_INFRASTRUCTURE.md"
+        ],
+        "conditions": [
+          "Mandat explicite du porteur pour Work sur huit branches existantes; aucune autorisation par ce commit.",
+          "Prévol réel Work (identité, checkout SHA, runtime et banc isolé). Si pas de Git local, ne pas prétendre qualification; vérifier voie de travail sûre.",
+          "Aucun push distant avant contrôle des workflows sur branche exacte et déclencheurs externes (Cloudflare, etc.); sinon commits locaux et journal/diff récupérable. Aucun merge ni publication."
+        ]
+      },
+      {
+        "id": "L5",
+        "label": "Prompt et mécanisme de reprise",
+        "status": "READY",
+        "proof": [
+          "evidence/WORK_LAUNCH.md",
+          "MASTER_RESUME_EXECUTION.json"
+        ]
+      }
+    ],
+    "nonblocking": "Historical donor/semantic/compatibility/recette gaps transferred to exact Work lots, not erased. No JOBLY ZIP.",
+    "blocking": "Owner mandate and real runtime preflight; remote push safety independently required. A07 before product writes; affected normative conflicts only.",
+    "proof": "evidence/cto-final-routing-34.json"
   }
 }
