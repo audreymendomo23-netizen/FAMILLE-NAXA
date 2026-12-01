@@ -8,7 +8,7 @@ on:
       - 'supabase/drafts/grillad*.sql'
       - 'apps/web/admin-console/src/GrilladAdmin.tsx'
       - 'supabase/local-tests/grillad_transverse_assertions.sql'
-      - '.github/workflows/grillad-local-real.yml'
+      - '.github/workflows/grillad-*.yml'
       - 'scripts/grillad/local-real-*'
       - 'apps/web/grillad/e2e-local-real/**'
       - 'apps/web/grillad/playwright.local-real.config.ts'
@@ -18,6 +18,7 @@ on:
       - 'supabase/functions/grillad-drive/**'
       - 'apps/web/grillad/src/**'
       - 'scripts/grillad/replay-business-archive.sql'
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

@@ -12,8 +12,10 @@ on:
       - 'supabase/local-tests/grillad_transverse_assertions.sql'
       - 'apps/android/grillad/**'
       - 'scripts/grillad/android-connected-recipe.sh'
-      - '.github/workflows/grillad-android-connected.yml'
+      - '.github/workflows/grillad-*.yml'
+      - 'apps/web/grillad/e2e-local-real/**'
       - 'scripts/grillad/local-real-*'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

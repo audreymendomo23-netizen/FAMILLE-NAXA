@@ -12,8 +12,10 @@ on:
       - 'apps/web/admin-console/src/GrilladAdmin.tsx'
       - 'supabase/local-tests/grillad_transverse_assertions.sql'
       - 'apps/android/grillad/**'
-      - '.github/workflows/grillad-android-device.yml'
+      - '.github/workflows/grillad-*.yml'
+      - 'apps/web/grillad/e2e-local-real/**'
       - 'scripts/grillad/android-device-smoke.sh'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

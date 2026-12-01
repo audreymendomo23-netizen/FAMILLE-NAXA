@@ -16,7 +16,8 @@ on:
       - 'supabase/functions/grillad-drive/**'
       - 'supabase/drafts/grillad*.sql'
       - 'supabase/local-tests/grillad*.sql'
-      - '.github/workflows/grillad-foundation.yml'
+      - '.github/workflows/grillad-*.yml'
+      - 'apps/web/grillad/e2e-local-real/**'
   workflow_dispatch:
 permissions:
   contents: read
