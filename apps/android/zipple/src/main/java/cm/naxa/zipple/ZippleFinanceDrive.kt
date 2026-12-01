@@ -6,6 +6,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import org.json.JSONObject
+import org.json.JSONArray
 import java.io.InputStream
 import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
@@ -62,7 +63,8 @@ internal open class ZippleFinanceDriveClient(private val connection:(URL)->HttpU
         var page="";val all=mutableListOf<JSONObject>();val seen=mutableSetOf<String>()
         do {
             val url=base+"?q="+enc(q)+"&fields="+enc("nextPageToken,files(id,name,createdTime,size,mimeType,appProperties)")+"&pageSize=100&spaces=drive&orderBy="+enc("createdTime desc")+(if(page.isEmpty())"" else "&pageToken="+enc(page))
-            val j=json(token,url);val rows=j.getJSONArray("files")
+            val j=json(token,url)
+            val rows=if(j.has("files")) j.getJSONArray("files") else JSONArray()
             for(i in 0 until rows.length()){all.add(rows.getJSONObject(i));require(all.size<=2000)}
             page=j.optString("nextPageToken","");require(page.isEmpty()||seen.add(page));require(seen.size<=20)
         }while(page.isNotEmpty())

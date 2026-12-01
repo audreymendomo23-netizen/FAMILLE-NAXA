@@ -145,7 +145,7 @@ values
  (52,'zp_braise_losses','x.org_id=$1 and x.site_id=$2',false),
  (53,'zp_preparation_expiry_policies','x.org_id=$1 and x.site_id=$2',false),
  (54,'zp_expired_preparation_losses','x.org_id=$1 and x.site_id=$2',false),
- (55,'zp_prepared_transfers','x.org_id=$1 and x.site_id=$2',false),
+ (55,'zp_prepared_transfers','x.org_id=$1 and (x.source_site=$2 or x.destination_site=$2)',false),
  (56,'zp_direct_sale_rules','x.org_id=$1 and x.site_id=$2',false),
  (57,'zp_direct_sale_allocations','x.org_id=$1 and x.site_id=$2',false),
  (58,'zp_credit_accounts','x.org_id=$1 and x.site_id=$2',false),

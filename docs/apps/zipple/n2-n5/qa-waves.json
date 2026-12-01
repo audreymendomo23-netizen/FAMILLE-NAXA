@@ -198,7 +198,13 @@
         "hr_write",
         "guest_support_read",
         "guest_support_create",
-        "guest_loyalty_attach"
+        "guest_loyalty_attach",
+        "finance_backup_manifest",
+        "finance_backup_export",
+        "finance_backup_restore",
+        "business_backup_snapshot",
+        "business_backup_preview",
+        "business_backup_restore"
       ]
     }
   ]

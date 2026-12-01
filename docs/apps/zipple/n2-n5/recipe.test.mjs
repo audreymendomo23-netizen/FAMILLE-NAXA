@@ -1,6 +1,7 @@
 import test from "node:test";import assert from "node:assert/strict";import pg from "pg";import {randomUUID,createHash} from "node:crypto";
 import {quote,referralWave} from "../contracts/zipple-policy.mjs";
 import {packagePrice} from "../../../../packages/billing-core/src/index.js";
+import {runZippleSupportOnce} from "./central-support-worker.mjs";
 const db=new pg.Pool({connectionString:process.env.DATABASE_URL});
 const uid=()=>randomUUID(),hash=()=>createHash("sha256").update(uid()).digest("hex");
 const scalar=async(sql,args=[])=>Object.values((await db.query(sql,args)).rows[0]??{})[0];
@@ -439,6 +440,43 @@ test("N2 through N4 real PostgreSQL: reuse commercial policy, isolation, stock a
  assert.equal(Number(await scalar("select remaining_cost_xaf from zp_production_batches where id=$1",[prepBatch.id]))+prepSentCost,prepBatch.cost_xaf);
  await assert.rejects(scalar("select zp_prepared_transfer_snapshot($1,$2)",[b.access,a.site]),/DENIED/);
  console.log("ZIPPLE_BULK3_PREPARED_TRANSFER_PASS");
+ const backup=(access,site,op,payload={})=>scalar("select zp_business_backup($1,$2,$3,$4)",[access,site,op,JSON.stringify(payload)]);
+ const unrelatedSite=uid();
+ await db.query("insert into zp_sites values($1,$2,'Site sans transfert',true)",[unrelatedSite,a.org]);
+ await db.query("insert into zp_site_scopes values($1,$2,$3)",[a.member,a.org,unrelatedSite]);
+ const supplierToRestore=await scalar("select zp_supplier_add($1,$2,'Fournisseur à restaurer','','',30)",[a.access,a.site]);
+ const sourceArchive=await backup(a.access,a.site,"snapshot");
+ const destinationArchive=await backup(a.access,dest,"snapshot");
+ const unrelatedArchive=await backup(a.access,unrelatedSite,"snapshot");
+ const transferIds=archive=>JSON.parse(archive.records_text).zp_prepared_transfers.map(row=>row.id);
+ assert.deepEqual(transferIds(sourceArchive),[prepTransfer]);
+ assert.deepEqual(transferIds(destinationArchive),[prepTransfer]);
+ assert.deepEqual(transferIds(unrelatedArchive),[]);
+ await assert.rejects(backup(b.access,b.site,"preview",sourceArchive),/DENIED/);
+ await assert.rejects(backup(a.access,a.site,"preview",{...sourceArchive,records_text:sourceArchive.records_text+" "}),/DOCUMENT_INTEGRITY/);
+ await db.query("delete from zp_suppliers where id=$1",[supplierToRestore]);
+ const restorationPlan=await backup(a.access,a.site,"preview",sourceArchive);
+ assert.equal(restorationPlan.restore_allowed,true);
+ assert.equal(restorationPlan.collections.zp_suppliers,1);
+ await assert.rejects(backup(a.access,a.site,"restore",sourceArchive),/INVALID_INPUT/);
+ const restoredArchive=await backup(a.access,a.site,"restore",{...sourceArchive,confirmed:true});
+ assert.equal(restoredArchive.restored,1);
+ assert.equal(restoredArchive.notifications_replayed,false);
+ assert.equal((await backup(a.access,a.site,"restore",{...sourceArchive,confirmed:true})).restored,0);
+ assert.equal(await scalar("select name from zp_suppliers where id=$1",[supplierToRestore]),"Fournisseur à restaurer");
+ const restoreClient=await db.connect();
+ try{
+  await restoreClient.query("begin");
+  await restoreClient.query("delete from zp_prepared_transfers where id=$1",[prepTransfer]);
+  const blockedRestore=await restoreClient.query("select zp_business_backup($1,$2,'restore',$3) as result",[a.access,a.site,JSON.stringify({...sourceArchive,confirmed:true})]);
+  assert.equal(blockedRestore.rows[0].result.reason,"operational_reconciliation_required");
+  assert.ok(blockedRestore.rows[0].result.blocked.includes("zp_prepared_transfers"));
+  assert.equal(blockedRestore.rows[0].result.restored,0);
+ }finally{
+  await restoreClient.query("rollback");
+  restoreClient.release();
+ }
+ console.log("ZIPPLE_BUSINESS_BACKUP_RESTORE_SCOPE_PASS");
  const creditAccount=await scalar("select zp_credit_account_add($1,$2,$3,1500)",[a.access,a.site,customer]);
  const creditItem=await add(a,"Ardoise recette","kitchen",1000,3);
  const creditOrder=await order(a,"counter",[{item_id:creditItem,qty:1}]);
@@ -499,6 +537,36 @@ test("N2 through N4 real PostgreSQL: reuse commercial policy, isolation, stock a
  await assert.rejects(scalar("select zp_finance_document_read($1,$2,$3)",[b.access,b.site,proofId]),/DOCUMENT_BLOCKED/);
  await reviewDoc("reviewed",uid());assert.equal((await scalar("select zp_finance_document_read($1,$2,$3)",[b.access,b.site,proofId])).base64,proofPng);
  const reviewedDoc=(await scalar("select zp_finance_documents_snapshot($1,$2)",[b.access,b.site])).documents.find(x=>x.id===proofId);assert.equal(reviewedDoc.review_state,"reviewed");assert.equal(Number(reviewedDoc.download_count),2);
+ const financeDb=await db.connect();
+ try{
+  await financeDb.query("set role service_role");
+  const archive=async(includeBytes)=>(await financeDb.query("select public.zp_finance_backup_snapshot($1,$2,$3) as value",[b.access,b.site,includeBytes])).rows[0].value;
+  const repair=async(access,site,content)=>(await financeDb.query("select public.zp_finance_backup_restore($1,$2,$3,$4) as value",[access,site,proofId,content])).rows[0].value;
+  const exported=(await archive(true)).documents.find(x=>x.id===proofId);
+  assert.equal(exported.base64,proofPng);
+  assert.equal(exported.sha256_hex,proof.sha256_hex);
+  await assert.rejects(repair(a.access,a.site,proofPng),/DENIED/);
+  await reviewDoc("blocked",uid());
+  const excluded=await archive(true);
+  assert.equal(excluded.blocked_excluded,1);
+  assert.equal(excluded.documents.some(x=>x.id===proofId),false);
+  await assert.rejects(repair(b.access,b.site,proofPng),/DOCUMENT_BLOCKED/);
+  await reviewDoc("reviewed",uid());
+  assert.equal(await repair(b.access,b.site,proofPng),"existing");
+  await db.query("update zp_finance_documents set content=$2 where id=$1",[proofId,Buffer.from("corrupted fixture")]);
+  await assert.rejects(archive(true),/DOCUMENT_INTEGRITY/);
+  const damaged=(await archive(false)).documents.find(x=>x.id===proofId);
+  assert.equal(damaged.integrity,false);
+  assert.equal(Object.hasOwn(damaged,"base64"),false);
+  await assert.rejects(repair(b.access,b.site,Buffer.from("invalid proof").toString("base64")),/DOCUMENT_INTEGRITY/);
+  assert.equal(await repair(b.access,b.site,proofPng),"restored");
+  assert.equal(await repair(b.access,b.site,proofPng),"existing");
+  assert.equal((await archive(false)).documents.find(x=>x.id===proofId).integrity,true);
+  assert.equal(Number(await scalar("select count(*) from zp_finance_document_events where document_id=$1 and action='restore'",[proofId])),1);
+ }finally{
+  financeDb.release(true);
+ }
+ console.log("ZIPPLE_FINANCE_BACKUP_POSTGRES_PASS");
  console.log("ZIPPLE_BULK3_DOCUMENT_REVIEW_AUDIT_PASS");
  console.log("ZIPPLE_BULK3_SCOPED_DOCUMENT_EVIDENCE_PASS");
  const thirdLedgerAccount=await scalar("select zp_ledger_account_add($1,$2,'TEST-S','Caisse test','Trésorerie')",[b.access,b.site]);
@@ -863,7 +931,38 @@ test("N2 through N4 real PostgreSQL: reuse commercial policy, isolation, stock a
  await write("team_save",{member_id:a.member,job_title:"Responsable",skills:"Service et caisse"});assert.equal((await portal("team")).rows.find(x=>x.id===a.member).job_title,"Responsable");
  await assert.rejects(write("team_save",{member_id:b.member,job_title:"Interdit",skills:""}),/DENIED/);
  const ticket=await write("work_create",{kind:"ticket",title:"Support recette",detail:"Demande réelle",category:"technical",priority:"normal"});
- await write("work_reply",{work_id:ticket.id,body:"Réponse interne"});await write("work_state",{work_id:ticket.id,expected_state:"open",state:"in_progress"});
+ await write("work_reply",{work_id:ticket.id,body:"Réponse interne"});
+ const forward={work_id:ticket.id,consent:true};
+ await assert.rejects(write("support_forward",{...forward,consent:false}),/INVALID_INPUT/);
+ await assert.rejects(write("support_forward",forward,uid(),b),/DENIED/);
+ const queued=await write("support_forward",forward);
+ assert.equal((await write("support_forward",forward)).id,queued.id);
+ const ticketSupport=async()=>(await portal("tickets")).rows.find(x=>x.id===ticket.id).central_support;
+ const workerDb=await db.connect();
+ try{
+  await workerDb.query("set role service_role");
+  assert.equal(await runZippleSupportOnce({db:workerDb}),"not_configured");
+  assert.equal((await ticketSupport()).state,"queued");
+  const deliveries=[];
+  const transport=async(payload,options)=>{
+   deliveries.push({payload,options});
+   return {outcome:"acknowledged",remoteRef:"synthetic-support-receipt"};
+  };
+  assert.equal(await runZippleSupportOnce({db:workerDb,transport}),"acknowledged");
+  assert.equal(await runZippleSupportOnce({db:workerDb,transport}),"empty");
+  assert.equal(deliveries.length,1);
+  assert.equal(deliveries[0].options.idempotencyKey,queued.id);
+  assert.equal(deliveries[0].payload.ticket_id,ticket.id);
+  assert.equal(deliveries[0].payload.description,"Demande réelle");
+  assert.equal(Object.hasOwn(deliveries[0].payload,"messages"),false);
+  const support=await ticketSupport();
+  assert.equal(support.state,"acknowledged");
+  assert.equal(support.remote_ref,"synthetic-support-receipt");
+ }finally{
+  workerDb.release(true);
+ }
+ console.log("ZIPPLE_BULK4_CENTRAL_SUPPORT_WORKER_PASS");
+ await write("work_state",{work_id:ticket.id,expected_state:"open",state:"in_progress"});
  await write("work_state",{work_id:ticket.id,expected_state:"in_progress",state:"done"});const tr=(await portal("tickets")).rows.find(x=>x.id===ticket.id);assert.equal(tr.state,"done");assert.equal(tr.messages[0].body,"Réponse interne");
  await assert.rejects(write("work_reply",{work_id:ticket.id,body:"cross scope"},uid(),b),/DENIED/);
  const shift={kind:"shift",title:"Service matin",detail:"Préparation",category:"cuisine",priority:"normal",assignee_id:a.member,starts_at:"2027-01-01T08:00:00+01:00",due_at:"2027-01-01T12:00:00+01:00"};
