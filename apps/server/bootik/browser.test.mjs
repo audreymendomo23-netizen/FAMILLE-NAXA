@@ -205,9 +205,28 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  await page.getByRole('button',{name:'Clôturer la caisse',exact:true}).click();await page.getByText('Caisse clôturée. Écart : -50 FCFA',{exact:true}).waitFor();
  await page.getByLabel('Canal',{exact:true}).selectOption('orange_money');await page.getByRole('button',{name:'Préparer le paiement',exact:true}).click();await page.getByText('Destination : '+dest,{exact:true}).waitFor();
  const ref='BROWSER-'+randomUUID().slice(0,8).toUpperCase(),when=new Date().toISOString();
- await page.getByLabel('SMS de débit volontairement partagé (sans PIN ni OTP)').fill('SMS de test de paiement '+ref);
+ const smsField=page.getByLabel('SMS de débit volontairement partagé (sans PIN ni OTP)');
+ const pasteSms=async text=>{
+  const allowed=await smsField.evaluate((field,value)=>{
+   const clipboardData=new DataTransfer();clipboardData.setData('text/plain',value);
+   return field.dispatchEvent(new ClipboardEvent('paste',{bubbles:true,cancelable:true,clipboardData}));
+  },text);
+  assert.equal(allowed,false);
+ };
+ const notification='SMS de test de paiement '+ref;
  await page.getByLabel('Identifiant de transaction figurant sur le SMS').fill(ref);await page.getByLabel('Montant figurant sur le SMS').fill('4000');await page.getByLabel('Destination figurant sur le SMS').fill(dest);await page.getByLabel('Date et heure du paiement (Douala)').fill(when);
- await page.getByRole('button',{name:'Déclarer la preuve de débit'}).click();await page.getByText('État : En vérification',{exact:true}).waitFor();
+ const submitDebit=page.getByRole('button',{name:'Déclarer la preuve de débit'});
+ await pasteSms(notification);await page.getByText('SMS préparé pour la déclaration.',{exact:true}).waitFor();
+ await pasteSms('Votre code de vérification est 000000');await page.getByText(/^SMS refusé\./).waitFor();
+ assert.equal(await smsField.inputValue(),'');assert.equal(await submitDebit.isDisabled(),true);
+ await pasteSms(notification);await page.getByText('SMS préparé pour la déclaration.',{exact:true}).waitFor();
+ assert.equal(await smsField.inputValue(),'');
+ const sentDebit=page.waitForRequest(request=>request.method()==='POST'&&request.url().endsWith('/operation')&&request.postDataJSON().action==='payment-debit');
+ await submitDebit.click();
+ const debitRequest=(await sentDebit).postDataJSON().payload;
+ assert.deepEqual(Object.keys(debitRequest).sort(),['amount_fcfa','destination','direction','evidence_sha','intent_id','provider_at','reference','success']);
+ assert.equal(debitRequest.evidence_sha,createHash('sha256').update(notification).digest('hex'));
+ await page.getByText('État : En vérification',{exact:true}).waitFor();
  await captureCredit(paymentDb,device,{channel:'orange_money',direction:'merchant_credit',success:true,sender_origin_id:'OrangeMoney',reference:ref,amount_fcfa:4000,destination:dest,provider_at:when,evidence_sha:createHash('sha256').update('merchant test '+ref).digest('hex')});assert.equal(await reconcilePending(paymentDb),1);
  await page.getByRole('button',{name:'Vérifier le statut',exact:true}).click();await page.getByText('État : Confirmé',{exact:true}).waitFor();
  assert.equal(await page.getByRole('button',{name:'Visioconférence',exact:true}).isDisabled(),true);await page.getByLabel('Je consens à demander une session multimédia').check();await page.getByRole('button',{name:'Visioconférence',exact:true}).click();await page.getByText('Demande enregistrée, flux non démarré',{exact:true}).waitFor();await page.getByRole('button',{name:'Annuler la demande',exact:true}).click();await page.getByText('Demande annulée',{exact:true}).waitFor();

@@ -1,4 +1,24 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {operation,syncEvent} from '../../apps/web/bootik/src/operations.mjs';
+import {createHash} from 'node:crypto';
+import {fingerprintPaymentSms,parsePaymentAmount,parsePaymentDate} from '../../apps/web/bootik/src/payment-evidence.mjs';
+
+test('subscription SMS proof returns a fingerprint and rejects secret markers before hashing',async(t)=>{
+ const notification='Paiement de 4000 FCFA. Code transaction: TEST-PAYMENT.';
+ assert.equal(await fingerprintPaymentSms(` ${notification} `),createHash('sha256').update(notification).digest('hex'));
+ const digest=t.mock.method(crypto.subtle,'digest');
+ for(const text of ['Votre code de vérification : 000000','Code à usage unique : 000000','Your one-time code is 000000','Ne communiquez jamais le P.I.N. de votre compte','Vérifiez avec cet ＯＴＰ : 000000','N’utilisez pas ce mot de passe','Code d’authentification : 000000','Code P\u200bIN : 000000','123','x'.repeat(8001)]){
+  await assert.rejects(fingerprintPaymentSms(text),{message:'INVALID_PAYMENT_SMS'});
+ }
+ assert.equal(digest.mock.callCount(),0);
+});
+
+test('subscription declaration rejects ambiguous amounts and nonexistent calendar dates',()=>{
+ assert.equal(parsePaymentAmount(' 4000 '),4000);
+ for(const value of ['4e3','0xfa0','4 000','4,000','4000.00','-4000','0','9007199254740992'])assert.equal(parsePaymentAmount(value),null);
+ assert.equal(parsePaymentDate('2024-02-29 15:00'),'2024-02-29T14:00:00.000Z');
+ assert.equal(parsePaymentDate('2026-11-26T15:00:20.123Z'),'2026-11-26T15:00:20.123Z');
+ for(const value of ['2026-02-29 15:00','2026-04-31T15:00:00+01:00','2026-03-01T24:00:00Z','2026-03-01T15:00:00+25:00','2026-03-01',''])assert.throws(()=>parsePaymentDate(value),{message:'INVALID_PAYMENT_DATE'});
+});
 const s={app_id:'BOOTIK',organization_id:'o',member_id:'m',access_token:'test-token',expires_at:Date.now()+600000,sites:[{id:'s'}]};
 const receipt={app_id:'BOOTIK',organization_id:'o',member_id:'m',site_id:'s',action:'trial',state:'acknowledged',result:{expires_at:'test'}};
 test('accepts scoped receipt',async()=>{const v=await operation('https://example.test',s,'s','trial',{universe:'retailer'},async(url,opts)=>{assert.equal(opts.headers.Authorization,'Bearer test-token');assert.equal(JSON.parse(opts.body).site_id,'s');return {ok:true,json:async()=>receipt}});assert.equal(v.expires_at,'test')});
