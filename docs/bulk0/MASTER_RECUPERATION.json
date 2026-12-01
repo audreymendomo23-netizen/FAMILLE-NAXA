@@ -802,5 +802,108 @@
       }
     ],
     "rule": "Conserver portées et réserves; sources matérialisées ≠ intégration; résultats historiques ≠ requalification; aucun portage pendant BULK0."
+  },
+  "continuity_checkpoint_30": {
+    "evidence": "evidence/continuity-review-30.json",
+    "full": 7,
+    "total": 8,
+    "remaining": [
+      "LOYABLE"
+    ],
+    "new_reviews": [
+      {
+        "app": "NAXA SERVICES",
+        "path": "docs/naxa-services/NAXA_SERVICES_CONTINUITY_2026-11-21.md",
+        "ref": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "blob": "2f9db4349c7aa079859bf52e31e2ab08fdc0390e",
+        "lines": 2090,
+        "full_ranges": [
+          [
+            1,
+            110
+          ],
+          [
+            111,
+            240
+          ],
+          [
+            241,
+            380
+          ],
+          [
+            381,
+            500
+          ],
+          [
+            501,
+            650
+          ],
+          [
+            651,
+            770
+          ],
+          [
+            771,
+            875
+          ],
+          [
+            876,
+            1000
+          ],
+          [
+            1001,
+            1120
+          ],
+          [
+            1121,
+            1240
+          ],
+          [
+            1241,
+            1360
+          ],
+          [
+            1361,
+            1460
+          ],
+          [
+            1461,
+            1560
+          ],
+          [
+            1561,
+            1660
+          ],
+          [
+            1661,
+            1760
+          ],
+          [
+            1761,
+            1840
+          ],
+          [
+            1841,
+            1920
+          ],
+          [
+            1921,
+            2000
+          ],
+          [
+            2001,
+            2090
+          ]
+        ],
+        "findings": [
+          "L1–650 : conserver les 55 points outbox et leur classification, 92 actions Android/Edge (93 avec cash_register.created Web), N1/N2/N3 historiques qualifiés; receipt transactionnel, UUID stable et idempotence, advance pressing cash lié à session de caisse, pas de CA avant prestation. N4 et qualification cible distinctes.",
+          "L651–1240 : paiement client externe manuel, abonnement seul numérique par double preuve indépendante sans API de collecte client, pas de transfert ni frais automatiques; séparation pharmacie/FAMILLE-NAXA, historique RLS/Storage/FCM validate_only et restaurations isolées, pas de preuve actuelle hébergée. Auth interne, protection des générations, trilingue non certifié intégralement, empreinte de signature indépendante et ancienne clé exposée non réutilisable.",
+          "L1241–1760 : GPS B/C arrivée/départ obligatoire, selfie selon politique cumulée, poste et rôle limités, anti-rejeu/staging privé, aucune surveillance continue; planning autorisé, revue RH sans sanction ni paiement automatique; média et consentement distincts; offline chiffré sans réattribuer propriétaire et sans extrapoler après reboot; 39/39 cycles 13 profils x 3 modes, 10 contrôles confidentialité rémunérations, règles commissions explicites facultatives, jamais de taux imposé.",
+          "L1761–1920 : v24–v32 commission paramétrable, rapprochement différé, allocations multiligne/partage, extournes plafonnées, traitement événementiel candidat; bilan jour/semaine/mois/année et trois moments, archives privées, Q&A local déterministe, pas de faux zéro ni IA simulée. Ne pas compter ces candidats comme qualifiés; tests historiques distincts et réserves de parité/native/cible.",
+          "L1921–2090 : décision 28/11 gel V1.0 sur liste positive des parcours prouvés, reports V1.1 sans supprimer CDC/43 réserves/tests; exceptions explicites pointage avancé, FAQ interactive trilingue, support central bidirectionnel consenti et SECURITY; réunions internes demeurent reportées. B1-05 isolé qualifié sur a381466 et 0a6af9d, nettoyage cible et deux téléphones physiques ouverts. Matrice 0a6af9d 8/43 (B1 2, B2 1, B3 2, B4 2, B5 1, B6 0), B5-08 perdu vs ancien SHA; 9 critères distincts historiques ≠ 9 verts sur SHA. Natif B4-03 candidat non terminal. Objectif 20 nouveaux PASS_SCOPED est règle de branche de construction, pas une autorisation de CI ni de développement en BULK0."
+        ]
+      }
+    ],
+    "rule": "Conserver la liste positive V1.0, exceptions explicites et CDC historique; aucun cumul de SHA ni portage en BULK0."
   }
 }

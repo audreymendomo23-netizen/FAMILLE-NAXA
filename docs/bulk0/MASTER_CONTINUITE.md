@@ -175,3 +175,7 @@ Parent 16af3b440cb085bf88d17cb20ba83e28ed98fa35. evidence/continuity-review-28.j
 
 ## Checkpoint 29 — point 1, six continuités intégrales (01/12/2026)
 Parent e93e0c470d3e448043a02855230e3a6d3d475911. GRILLAD 886 lignes et ZIPPLE 959 lignes lues intégralement par plages contiguës, preuves evidence/continuity-review-29.json. Total 6/8. GRILLAD hybride 3 voies, pas d'API collecte, 72h essai, archive limitée et preuves locales distinctes. ZIPPLE 179 scénarios, récupération 180 fichiers ≠ intégration, 35/104 partiels; dernier rapport individuel bulk_closed=false, 5 jobs rouges historiques b057bd08, aucun correctif lancé. MASTER_RECUPERATION enrichi. Restent NAXA SERVICES, LOYABLE et donneur NAXA; A02/A03 PARTIAL, 23 CLOSED/79 PARTIAL/0 OPEN. Aucun code, nouvelle recette, CI lancée, migration, déploiement ni dépense. [skip ci].
+
+
+## Checkpoint 30 — point 1, sept continuités intégrales (01/12/2026)
+Parent ff366e7708d251f7ea50a6777ff3f04b4b44d5e2. NAXA SERVICES 2090 lignes lues intégralement, dont relecture L1290–1335 après troncature; evidence/continuity-review-30.json. Total 7/8. Gel V1.0 et exceptions pointage, FAQ, Livechat central, SECURITY préservés; 8/43 sur SHA 0a6af9d, non taux CDC, 9 historiques non cumulables. Contrats et preuves isolées distincts du déploiement/physique. MASTER_RECUPERATION enrichi. LOYABLE et audit NAXA restent ouverts; A02/A03 PARTIAL, 23 CLOSED/79 PARTIAL/0 OPEN. Aucun changement produit, CI, migration, déploiement ni dépense. [skip ci].
