@@ -677,5 +677,130 @@
       "GRILLAD"
     ],
     "qualification": "historical document only, atomic code/test crosswalk still required"
+  },
+  "continuity_checkpoint_29": {
+    "evidence": "evidence/continuity-review-29.json",
+    "full": 6,
+    "total": 8,
+    "remaining": [
+      "NAXA SERVICES",
+      "LOYABLE"
+    ],
+    "new_reviews": [
+      {
+        "app": "GRILLAD",
+        "path": "docs/grillad/GRILLAD_CONTINUITE.md",
+        "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+        "blob": "07a8f00ad43258969bec19819e379fc544e8231e",
+        "lines": 886,
+        "full_ranges": [
+          [
+            1,
+            105
+          ],
+          [
+            106,
+            190
+          ],
+          [
+            191,
+            280
+          ],
+          [
+            281,
+            370
+          ],
+          [
+            371,
+            470
+          ],
+          [
+            471,
+            570
+          ],
+          [
+            571,
+            670
+          ],
+          [
+            671,
+            780
+          ],
+          [
+            781,
+            886
+          ]
+        ],
+        "findings": [
+          "5 familles, commerce direct sauf Connect Snack-Bar séparé; Access 2000/24000 et Premium 6000/60000, exception annuelle explicite; QR/paiement/stock isolés.",
+          "§30 ventes sans API de collecte, cash/MTN/Orange et rapprochement distinct; abonnement externe centre, double preuve indépendante, référence commune et secours manuel; aucun PIN/OTP ni SMS brut persistant.",
+          "§55 B7–B13 obligatoires; support AAL2, Luciole, FR/EN/ff-CM, IA assistive, parrainage récompense en attente, Drive; archive v3 22 tables portables exclut secrets/photos et n'est pas tenant intégral.",
+          "§91.4 interne sans email/SMS/OTP, hybride Google via infrastructure NAXA et SSO NAXA, deux projets, exchange serveur unique issuer/subject, 72 h essai; pas de mélange des identités ni prétention OAuth réelle. L'Atelier photo originale + fumée, logo 5.",
+          "Historique 960/1040 local, 960/1300 opérationnel, autre 94% non comparable; 08d282f9 Android 46194133701 vert et build 46194133627 15/15, Web 46194133675 18/19, 46196534047 lancé non terminal dans source. FCM validate_only, WHEP, Drive, physique et comptes restent distincts. Aucun portage des politiques locales sans validation."
+        ]
+      },
+      {
+        "app": "ZIPPLE",
+        "path": "docs/apps/zipple/CONTINUITE_ZIPPLE.md",
+        "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+        "blob": "c01a6e3b6f009fa41555c72530991c712a244930",
+        "lines": 959,
+        "full_ranges": [
+          [
+            1,
+            100
+          ],
+          [
+            101,
+            200
+          ],
+          [
+            201,
+            275
+          ],
+          [
+            276,
+            350
+          ],
+          [
+            351,
+            435
+          ],
+          [
+            436,
+            520
+          ],
+          [
+            521,
+            610
+          ],
+          [
+            611,
+            690
+          ],
+          [
+            691,
+            770
+          ],
+          [
+            771,
+            850
+          ],
+          [
+            851,
+            959
+          ]
+        ],
+        "findings": [
+          "Auth locale GoTrue/Edge/PG, PIN/Room/WorkManager, MFA recovery AAL2, Cloudflare Pages uniquement, cookie HttpOnly Secure SameSite Strict; hébergé négatif ≠ positif. Access 5000/50000 mono-compte, Premium 18000/180000; 5 paiements filleuls qualifiés.",
+          "Stock FEFO, coût exact/inconnu explicite, version recette, consigne physique vs financière, transferts, crédit/retour, revue offline append-only, fiscalité configurée sans taux inventé; scan matériel et comptabilité réglementaire non validés.",
+          "Restaurant livraison externe distincte du Snack-Bar remis sur place par personnel autorisé. QR anonyme scopé, carte fidélité et parrainage séparés, reçu PDF après règlement intégral et jeton valide, aucun accès tiers. be602278 gate local B2 vérifié historiquement, 46/46 SQL; preuve physique externe distincte.",
+          "RH GPS ponctuel, approbations séparées, pas paie/virement; fidélité non financière, annulation/restauration append-only; OCR image local et correction humaine, assistant règles sans génération, dictée locale sans cloud; support humain interne non Livechat central. Livraison pilote sans commande/encaissement réel.",
+          "179 scénarios distincts, 75 V/71 P/10 A/23 D historiques; dernier rapport 134 NO_INDEPENDENT_SCENARIO +21 PARTIAL+1 INTEGRATED_SUITE+23 BLOCKED_EXTERNAL, bulk_closed=false. 180 fichiers donneurs matérialisés (154 Famille+26 NAXA), 35/104 critères partiels, 69 restants; 23 externes inclus; ne pas assimiler source à intégration.",
+          "Dernier contrôle historique b057bd08, 6/7 workflows, 46504107376 9/14 jobs, API1–4 matrice oublie finance_backup_manifest/export/restore, Web notifications timeout relatif non prouvé; 53/53 isolé, marqueur ZIPPLE_LOYABLE_FINANCE_BACKUP_REPAIR_PASS. Archive limitée justificatifs 200/4Mio; pas métier global/Drive. Passe 1 ouverte, 2/3 non lancées. Ne pas corriger ni relancer en BULK0."
+        ]
+      }
+    ],
+    "rule": "Conserver portées et réserves; sources matérialisées ≠ intégration; résultats historiques ≠ requalification; aucun portage pendant BULK0."
   }
 }
