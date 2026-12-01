@@ -270,5 +270,70 @@
       }
     ],
     "status": "source_verified_not_exhaustive"
+  },
+  "final_main_CDC_semantic_review": {
+    "source": "evidence/semantic-cdc-review-23.json",
+    "matrix": "evidence/CDC_INTEGRATION_MATRIX.md",
+    "apps": [
+      {
+        "app": "NAXA SECURITY",
+        "path": "docs/naxa-security/NAXA_SECURITY_CAHIER_DES_CHARGES_V1.1.md",
+        "principles": [
+          "35 modules NS-01–NS-35; software SaaS/ERP and local EDGE, not hardware supplier, installation contractor, human monitoring or emergency response.",
+          "Identity app-scoped; tenant/site/building/zone/object/action RBAC, no inherited permission from another product; central admin aggregates only; exceptional support access limited, time-bound and audited.",
+          "Essentiel 5000/month 60000/year (12x), Business 20000/month 200000/year (10x), Professional 50000/month 500000/year (10x); trial 14 days; one organization subscription; +20% per extension per defined unit, quotas/installation fees still open.",
+          "Hardware compatibility by model/firmware/function, unknown hardware discovery only; no universal compatibility from protocol label; virtual simulation and real device proof separate.",
+          "EDGE local processing and secure relay, signed commands/events, expiry and replay protection; command sent/received/executed confirmed distinct; dual validation for critical actions where configured.",
+          "Certified local fire controller autonomous; no cloud/AI downgrade/delay, no ordinary fire disable/reset/isolating/extinction commands; acknowledgement not silencing; qualified installation and physical tests remain separate.",
+          "Audio off by default; GPS mission/SOS scope; no voice identification or blanket surveillance; proof of attendance and proximity not interchangeable.",
+          "FR/EN/FF, approved critical messages; actual languages, recording, storage, support and push proof distinct.",
+          "Security source of truth for authorized inter-app integrations under §23; no mass-copy video, secrets, metadata or implicit entitlement. LOYABLE later exception selects NAXA internal module, not automatic SECURITY account requirement."
+        ]
+      },
+      {
+        "app": "COTIZ",
+        "path": "docs/cahiers-des-charges/COTIZ_360_V2_1.md",
+        "principles": [
+          "Six univers and 18 business domains; free personal signup and KYC; nonverified public read only; one personal identity inside COTIZ, no family identity merge; NAXA separately approves each tontine and institutional partnership.",
+          "KYC CNI/precise home GPS private and separate, necessity/legal review before activation, no public/member access, no data used for AI training. Blue identity, green partner, violet approved group not financial guarantee.",
+          "Independent group/cycle/parts/mandates; acceptance of role explicit, separation of duties; parent federation no implicit finance rights.",
+          "No custody/transfer/credit or payment service; document ledger with expected/declared/verified/received/reconciled distinct, compensating corrections; regulated savings/credit/guarantees gated by legal authorization.",
+          "§42 supersedes old payment API/webhook options incl subscription: NAXA debit/credit SMS concordance, voluntary sharing first, optional capture after consent, independent human review, no isolated SMS truth, raw SMS/PIN/OTP not persisted; receiver persistent private notification, read != handled.",
+          "§7.3 DRAW official within group rules after meeting adoption/internal validation, physical recorded or internal assisted mode; no external TSA/randomness/certifier; freeze eligibility, one official order/cycle, append-only corrections, account-based consultation on any phone, no obligatory device or click; P1–P6 and B2-16.01/02 mandatory.",
+          "§13.1 B3 public/secret one or two rounds; one final ballot per stable voter/post/round, optional frozen share-weight (one ballot of weight N), no admin proxy, no final offline vote, effective secrecy incl privileged access and correlation; atomic mandate transition after acceptance, no fund transfer.",
+          "Trust personal versus internal, no score for insufficient history, no accusation as proof, consent/recourse, not credit score; popularity/sponsored views independent. Institutional status 24h, no personal public status, private chat not official ledger/vote.",
+          "Group active member-count billing free 5, 1000/10, 2000/25, 3500/50, 6000/100, 10000/250, federation quote; annual 15% (10200/20400/35700/61200/102000), pilot grid and quotas not commercial proof.",
+          "§41 48 lots 3 R/40 A/5 S historical candidates, 6 bulks 14/12/7/8/5/2; five specific engines 14/15/16/18/24; §7.3 overrides historic lot16 external certificate; keep 61 B2 criteria and B2-16.01/02; no B3 progression/closure without B1/B2 and DRAW gate. §42.2 Firebase B6 only, internal notifications B2 and B5 independent."
+        ]
+      },
+      {
+        "app": "LOYABLE",
+        "path": "docs/loyable/LOYABLE_CAHIER_DES_CHARGES_CENTRE_MAINTENANCE_INTERCONNEXION.md",
+        "principles": [
+          "Only Réparation/Menuiserie; provider profile not qualification, voluntary mission publication or direct invitation, privacy before assignment; LOYABLE owns property/order/approval/closure, NS owns provider work and quote; separate identity, private mission chat, signed versioned events/outbox/inbox, real ack only.",
+          "CM-001–033, SUB/MKT/REF/PROV/MSG/SEC/CS/TEN/AUTH/SES/BAK criteria, CAP-01–40; keep distinct original IDs and not counted as independent atomic requirements yet.",
+          "§22 dynamic quantity 1000/chamber, one organization subscription, 72h expiry alert, server lock no default grace, pending not unlock; tenant retained limited rights, new maintenance queued no assignment or financial commitment; listings hidden and only eligible republished.",
+          "§23 referral 3 distinct paid landlords per month of service, code inactive on suspension and restored if eligible; fraud-revoked never auto-restored; no donor five threshold.",
+          "§27.3 SLA validated §36 despite §30/31/33/Q12 historical pending statements; operational capacity/calendar/convention still required. No human 24/7 promise.",
+          "§28 personal encrypted Drive archive, separate central backup and session, preview integrity/scope and conflict protection, no auth/secret export.",
+          "§37 internal Auth without OTP/email/Google Sign-in; remember opt-in, web HttpOnly cookie and explicit remember gate, no app identity fusion; §39 permanent tenant QR universal and org shortcut, neither grants access; referral QR separate; preserve source sticker and conditional name, no invented asset.",
+          "§39 end of relationship stops notifications before dispatch; emergency contact never used for rent messages, consent and neutral civility.",
+          "§40–41 geography and ownership/associate independent axes; Premium if multisite/options, no price invented, shares <=100% same basis/period, owner only changes shares and manual disbursements, associate business read-only incl API/offline, manager delegated not financial owner.",
+          "§42 public independent Marketplace no landlord login or private management, GPS confirmed/approximate default, manual fallback, contacts and proposal noncontractual, no payment/booking; CAP-36 public assistant separate scope and rate limits.",
+          "Later 30/11 extension: internal NAXA security module selected, not autonomous SECURITY account; qualified hardware only, private zones forbidden, no audio by default; FR/EN/FF/AR RTL."
+        ]
+      },
+      {
+        "app": "LOYABLE",
+        "path": "docs/loyable/LOYABLE_NOTIFICATIONS_SECURITE_SUPPORT_LANGUES.md",
+        "principles": [
+          "40 initial notification event candidates, each scoped by actual effective right, not role alone; revalidate at read/push/replay, no private content in lock-screen push; delivery/read distinct.",
+          "Use internal NAXA camera module donor, migration_302_security_camera_universal_connectivity.sql, not mandatory autonomous SECURITY account; adapt pharmacy_id to org/site and qualify physical hardware.",
+          "Support FAQ/tickets/private attachments, agent claim, SLA approved, consent audio/screen; account admin/MFA not livechat.",
+          "Arabic RTL Web/Compose, server language allowlist/legal documents/PDF shaping; no visual-only translation proof; legal EN/FF and actual AR resources require verification."
+        ]
+      }
+    ],
+    "status": "normative source verified, technical qualification not done"
   }
 }

@@ -151,12 +151,9 @@
     "status": "open"
   },
   "normative_review_progress": {
-    "source": "evidence/semantic-cdc-review-22.json",
-    "main_CDC_full": 6,
-    "remaining_main_CDC": [
-      "NAXA SECURITY",
-      "COTIZ"
-    ],
-    "other_remaining": "full continuities/addenda, source-consumer mapping, proofs, authorizations"
+    "source": "evidence/semantic-cdc-review-23.json",
+    "main_CDC_full": 8,
+    "remaining_main_CDC": [],
+    "other_remaining": "A02 continuities, A03 NAXA/JOBLY, SECURITY historical PDF reconciliation, additional normative discovery if found, atomic requirements and exact source/test compatibility, branch authorization and W/E/R denominator; no product status qualification."
   }
 }

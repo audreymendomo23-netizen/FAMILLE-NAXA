@@ -132,5 +132,96 @@
       "coût vente vs achat"
     ],
     "status": "assertions_to_map_to_existing_tests_not_executed"
+  },
+  "final_normative_guards": {
+    "source": "evidence/CDC_INTEGRATION_MATRIX.md",
+    "contradictions": [
+      {
+        "id": "C71",
+        "contradiction": "SECURITY three plans and Essentiel annual 12x vs generic annual 10x",
+        "guard": "Use exact product policy; no fourth plan; preserve 14-day trial and explicit extension unit, never generic donor trial."
+      },
+      {
+        "id": "C72",
+        "contradiction": "SECURITY professional all products/services vs entire portfolio or unlimited capacities",
+        "guard": "Limit to SECURITY catalogue; no invented quotas, no free other-app entitlement."
+      },
+      {
+        "id": "C73",
+        "contradiction": "Device protocol support or virtual proof vs physical compatibility",
+        "guard": "Separate model/firmware/function and actual device evidence; unknown model discovery only."
+      },
+      {
+        "id": "C74",
+        "contradiction": "Cloud/AI/acknowledgement vs certified fire protection",
+        "guard": "Autonomous local controller remains authoritative; no downgrade, delay, ordinary reset/disable/extinction. W local code/test; E installer/physical proof."
+      },
+      {
+        "id": "C75",
+        "contradiction": "Command submitted vs device execution",
+        "guard": "Expire sensitive commands on offline/reconnect; separate receipt and confirmed execution, no replay, critical double approval where configured."
+      },
+      {
+        "id": "C76",
+        "contradiction": "SECURITY older provider/webhook vs product-specific SMS decisions",
+        "guard": "Do not generalize BOOTIK/COTIZ restrictions without SECURITY-specific decision; audit latest central policy before any payment adapter."
+      },
+      {
+        "id": "C77",
+        "contradiction": "COTIZ admin-only historical signup vs free public account + KYC",
+        "guard": "Separate unverified public view, free verification and group-specific approval; no admin-only import or KYC disclosure."
+      },
+      {
+        "id": "C78",
+        "contradiction": "COTIZ old external DRAW proof vs 30/11 meeting decision",
+        "guard": "Internal adoption/validation with P1–P6 and B2-16.01/02; archive old external candidate, no external gate required."
+      },
+      {
+        "id": "C79",
+        "contradiction": "COTIZ §25.7 old payment aggregator vs §42 no API",
+        "guard": "Both contribution and subscription without payment API/webhook; different beneficiaries, independent review; Firebase exclusively B6."
+      },
+      {
+        "id": "C80",
+        "contradiction": "COTIZ parts vs multiple ballots / hidden UI vs secret vote",
+        "guard": "One identity one final ballot per scope; optional frozen weight; no correlation through privileged exports/logs; one/two-round rule explicit."
+      },
+      {
+        "id": "C81",
+        "contradiction": "COTIZ ledger/certificate/Trust vs wallet/credit guarantee",
+        "guard": "No custody/financial transfer, no credit scoring; legal gated features; blue/green/violet distinct, views/Boost not trust."
+      },
+      {
+        "id": "C82",
+        "contradiction": "LOYABLE historical SLA pending vs §36 approved",
+        "guard": "Approval closed, operational calendar, staffed capacity and proof still pending; no 24/7."
+      },
+      {
+        "id": "C83",
+        "contradiction": "LOYABLE older autonomous SECURITY dependency vs 30/11 internal NAXA module",
+        "guard": "Adapt internal module scoped property/site; no compulsory autonomous app account or duplicated video engine."
+      },
+      {
+        "id": "C84",
+        "contradiction": "LOYABLE automatic mission diffusion vs §24 voluntary publication",
+        "guard": "Only explicit owner publish or direct invite; minimal data until assignment, quote version/approval and closure owner."
+      },
+      {
+        "id": "C85",
+        "contradiction": "LOYABLE archived contract/tenant QR vs revoked relation and owner suspension",
+        "guard": "Stop messages at queue/dispatch after relation ends; limited tenant archive/access and pending maintenance remain; universal QR independent, org QR shortcut only."
+      },
+      {
+        "id": "C86",
+        "contradiction": "LOYABLE prior complete access vs §40/41 Premium and associate read-only",
+        "guard": "Geography/options independently configured, no tariff invention, owner controls shares/ledger, no associate business mutation."
+      },
+      {
+        "id": "C87",
+        "contradiction": "LOYABLE 40 events and language selector vs effective notification/RTL",
+        "guard": "Recipient policy revalidated at server; delivery/read proof distinct, AR allowlist and legal docs plus bidi PDF and UI tests, no false qualification."
+      }
+    ],
+    "status": "normative guard candidates, map to exact existing assertions, no new tests executed"
   }
 }

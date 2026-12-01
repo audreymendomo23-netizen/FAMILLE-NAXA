@@ -399,5 +399,41 @@
     "status": "8 entrypoints lexical only",
     "fixture": "5/5 synthetic import forms including minified",
     "limits": "not transitive graph, not actual module resolution or product qualification"
+  },
+  "normative_integration_boundaries": {
+    "source": "evidence/CDC_INTEGRATION_MATRIX.md",
+    "contracts": [
+      {
+        "from": "LOYABLE",
+        "to": "NAXA SERVICES",
+        "scope": "voluntary repair/carpentry work orders with authorized minimal payload and ack; no account merge"
+      },
+      {
+        "from": "LOYABLE",
+        "to": "NAXA internal video module",
+        "scope": "latest 30/11 decision; no mandatory autonomous SECURITY account; site/zone ACL and hardware evidence"
+      },
+      {
+        "from": "ZIPPLE Snack-Bar",
+        "to": "GRILLAD Connect",
+        "scope": "bilateral partnership, separate cart/receipt/cash/stock, real ack"
+      },
+      {
+        "from": "ZIPPLE Restaurant",
+        "to": "NAXA delivery",
+        "scope": "authorized contract, guest location voluntary, no courier for Snack-Bar"
+      },
+      {
+        "from": "COTIZ",
+        "to": "WideMeet candidate",
+        "scope": "reuse meeting/vote transport but governance and secret ballot are distinct; B3 hard gate"
+      },
+      {
+        "from": "other authorized apps",
+        "to": "NAXA SECURITY",
+        "scope": "explicit scoped contract, SECURITY source of truth, no implicit permissions"
+      }
+    ],
+    "status": "normative only, actual imports/rpc/consumer tests pending"
   }
 }

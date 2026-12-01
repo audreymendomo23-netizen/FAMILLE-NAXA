@@ -84,3 +84,24 @@ La décision BULK0-EXT-001 lève l'obligation d'activer les consoles externes av
 - C69 ZIPPLE parrainage client vs professionnel: seuil cinq exclusivement pro; consommateur aucune extension abonnement ni barème inventé.
 - C70 ZIPPLE Bar option vs troisième espace: deux espaces, séparation analytique et consolidation autorisée; pas de livraison Bar autonome.
 Preuves normatives evidence/semantic-cdc-review-22.json; code et tests à confronter.
+
+
+## Checkpoint 23 — C71–C87
+- C71 : SECURITY three plans and Essentiel annual 12x vs generic annual 10x → Use exact product policy; no fourth plan; preserve 14-day trial and explicit extension unit, never generic donor trial.
+- C72 : SECURITY professional all products/services vs entire portfolio or unlimited capacities → Limit to SECURITY catalogue; no invented quotas, no free other-app entitlement.
+- C73 : Device protocol support or virtual proof vs physical compatibility → Separate model/firmware/function and actual device evidence; unknown model discovery only.
+- C74 : Cloud/AI/acknowledgement vs certified fire protection → Autonomous local controller remains authoritative; no downgrade, delay, ordinary reset/disable/extinction. W local code/test; E installer/physical proof.
+- C75 : Command submitted vs device execution → Expire sensitive commands on offline/reconnect; separate receipt and confirmed execution, no replay, critical double approval where configured.
+- C76 : SECURITY older provider/webhook vs product-specific SMS decisions → Do not generalize BOOTIK/COTIZ restrictions without SECURITY-specific decision; audit latest central policy before any payment adapter.
+- C77 : COTIZ admin-only historical signup vs free public account + KYC → Separate unverified public view, free verification and group-specific approval; no admin-only import or KYC disclosure.
+- C78 : COTIZ old external DRAW proof vs 30/11 meeting decision → Internal adoption/validation with P1–P6 and B2-16.01/02; archive old external candidate, no external gate required.
+- C79 : COTIZ §25.7 old payment aggregator vs §42 no API → Both contribution and subscription without payment API/webhook; different beneficiaries, independent review; Firebase exclusively B6.
+- C80 : COTIZ parts vs multiple ballots / hidden UI vs secret vote → One identity one final ballot per scope; optional frozen weight; no correlation through privileged exports/logs; one/two-round rule explicit.
+- C81 : COTIZ ledger/certificate/Trust vs wallet/credit guarantee → No custody/financial transfer, no credit scoring; legal gated features; blue/green/violet distinct, views/Boost not trust.
+- C82 : LOYABLE historical SLA pending vs §36 approved → Approval closed, operational calendar, staffed capacity and proof still pending; no 24/7.
+- C83 : LOYABLE older autonomous SECURITY dependency vs 30/11 internal NAXA module → Adapt internal module scoped property/site; no compulsory autonomous app account or duplicated video engine.
+- C84 : LOYABLE automatic mission diffusion vs §24 voluntary publication → Only explicit owner publish or direct invite; minimal data until assignment, quote version/approval and closure owner.
+- C85 : LOYABLE archived contract/tenant QR vs revoked relation and owner suspension → Stop messages at queue/dispatch after relation ends; limited tenant archive/access and pending maintenance remain; universal QR independent, org QR shortcut only.
+- C86 : LOYABLE prior complete access vs §40/41 Premium and associate read-only → Geography/options independently configured, no tariff invention, owner controls shares/ledger, no associate business mutation.
+- C87 : LOYABLE 40 events and language selector vs effective notification/RTL → Recipient policy revalidated at server; delivery/read proof distinct, AR allowlist and legal docs plus bidi PDF and UI tests, no false qualification.
+Contradictions normatives documentées, non corrections applicatives. Sources evidence/semantic-cdc-review-23.json, evidence/CDC_INTEGRATION_MATRIX.md.

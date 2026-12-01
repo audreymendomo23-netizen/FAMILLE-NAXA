@@ -311,5 +311,76 @@
         "detail": "notification ID channel/hour-minute; no fresh session authorization visible in worker; verify consumer policy before port"
       }
     ]
+  },
+  "normative_integration_checkpoint_23": {
+    "status": "NORMATIVE_CANDIDATE_ROUTING_NOT_COMPATIBILITY",
+    "document": "evidence/CDC_INTEGRATION_MATRIX.md",
+    "source": "evidence/semantic-cdc-review-23.json",
+    "applications": [
+      {
+        "app": "NAXA SERVICES",
+        "anchors": "S1–S11/V1–V6 + 26/11 addenda",
+        "donors": "NAXA auth/session/support/BI; core; ZIPPLE Web/PWA; WideMeet media patterns",
+        "delta": "13 activities, architecture A/B/C; solo has commercial agenda only, no hierarchy/roster/attendance proof/team meeting; versioned B/C planning/acknowledgement and scoped six spoken-language meetings/bilan; no automatic pay/sanction.",
+        "reject": "Reject pressing tickets as external order; no donor prices/scopes or fake audio proof."
+      },
+      {
+        "app": "ZIPPLE",
+        "anchors": "§1–25 + 26–27/11",
+        "donors": "NS ERP/CRM/permissions, NAXA payment/delivery/BI, BOOTIK stock, LOYABLE receipts, GRILLAD Connect, SECURITY contract, JOBLY competence documentary",
+        "delta": "Two spaces Restaurant/Snack-Bar; Bar option; table guest QR/session and atomic availability; Restaurant-only courier; on-site Snack-Bar handoff; two distinct referral programs; confirmed payment receipt read only after closure; stock/recipe/ledger",
+        "reject": "No guest login, no Bar third space, no duplicate cashier/stock, no Connect merged carts, no 3/6 month offers."
+      },
+      {
+        "app": "LOYABLE",
+        "anchors": "L1–L7/S1–S11; CM-001–033; CAP-01–40; ARC/RES/ASC; §39–42",
+        "donors": "NS Auth/ERP/maintenance; NAXA session/SMS billing, support, internal video/BI/geolocation; ZIPPLE Web/PWA/QR, WideMeet messaging, BOOTIK accounting, Drive adapter",
+        "delta": "Property/tenant/lease/caution, manual rent confirmation, receipt vs discharge; 1000/chamber one subscription, 3 referrals, retained tenant access on owner expiry; voluntary missions only 2 categories; exact QR/sticker; owner/manager/associate rights; public Marketplace/proposals/20/IP/day assistant; Arabic RTL.",
+        "reject": "No inspections, auto rent payment, provider access to rent/bail, mandatory SECURITY account, associate write, invented Premium price, automatic WhatsApp."
+      },
+      {
+        "app": "GRILLAD",
+        "anchors": "§1–19; REC-01–39",
+        "donors": "NS Auth/attendance; ZIPPLE POS/Connect; BOOTIK stock/cost candidate; NAXA support/admin; SECURITY authorized video",
+        "delta": "Five families, simple prepared/sold/remaining, direct sales except bilateral Connect; separate accounts, A–D architecture, light pilotage, approved assistant/referral existence, personal Drive; Access annual 12x and Premium 10x.",
+        "reject": "No reservations/delivery/restaurant ERP, no payroll/general accounting, no sixth family or copied referral threshold."
+      },
+      {
+        "app": "WIDEMEET",
+        "anchors": "25 modules; §18/19; enterprise extension §3.7–3.8",
+        "donors": "NS Auth/meetings, NAXA support/media, shared billing/permissions; BOOTIK session; COTIZ governance only after qualification",
+        "delta": "Native real audio/video, roles/scope, consent, recording/transcription/translation, meeting timer/Connect and enterprise V2 four bulks; Actualités and Annonces, six reactions; base B1–B6 kept.",
+        "reject": "No unconfirmed Drive/coediting/extended AI; no fake ASR, physical screen or external provider proof; no V2 merge by assumption."
+      },
+      {
+        "app": "BOOTIK",
+        "anchors": "§1–30; BK-PAY-20261201",
+        "donors": "NS Auth and organization; ZIPPLE inventory/finance; NAXA double SMS and offline, LOYABLE documents/ledger; SECURITY/RTC authorized",
+        "delta": "14 retailers + 8 distributor sectors, independent activity/site/cash/stock; ERP/CRM B2B with human acceptance; import preview; unique brocante stock; separate sales/subscription SMS/manual evidence, no API provider; exact 4 plan prices and trial.",
+        "reject": "No pharmacy profile, no automated irreversible B2B order/payment, no webhook/provider API for either payment circuit, no implicit price plan/limits."
+      },
+      {
+        "app": "NAXA SECURITY",
+        "anchors": "NS-01–NS-35; §3, §13–14, §20–23, §28–31",
+        "donors": "core/NAXA sessions/admin/permissions/support; NS roster; WideMeet RTC candidate; own EDGE and hardware adapters",
+        "delta": "Independent certified local fire systems; exact hardware registry; secure relays/expiry/dual-validation; no implicit inter-app video; 3 tiers, Essentiel 12x and Business/Professional 10x, trial 14 days; own limits.",
+        "reject": "No equipment supply or human monitoring, no unknown-device command, no cloud fire override, no real hardware proof from simulation, no provider activation or quota invented."
+      },
+      {
+        "app": "COTIZ",
+        "anchors": "18 domains/6 univers; §7.3/13.1/25/41/42; 48 lots and 61 B2 criteria",
+        "donors": "NS/NAXA Auth/offline/admin/SMS, ZIPPLE/GRILLAD ledger, LOYABLE obligations, BOOTIK reconciliation, WideMeet meetings/votes, JOBLY documentary ID",
+        "delta": "Distinct KYC approval, group/cycle/parts, manual financial ledger, official internal DRAW, secret/public 1/2-round vote and atomic role transfer, Trust and solidarity engines, institutional 24h statuses, isolated group subscription; Firebase B6.",
+        "reject": "No fund custody, payment API, raw SMS/OTP/PIN, financial activation without legal go, no external DRAW certification requirement, no final offline vote, no B3 progression while B2/DRAW unqualified."
+      }
+    ],
+    "preserved_matrices": {
+      "cotiz": "48 lots, 3 R/40 A/5 S; 61 B2 original criteria; DRAW B2-16.01/02",
+      "loyable": "CAP-01–40, CM-001–033, §29, ARC/RES/ASC, 40 notification events",
+      "security": "NS-01–35",
+      "grillad": "REC-01–39",
+      "widemeet": "25 modules plus approved extension 4 bulks"
+    },
+    "next": "Map each atomic requirement to actual path, exact SHA/symbol/imports/test, delta, negative proof; use prior dedup queue; no blind copy or status green."
   }
 }

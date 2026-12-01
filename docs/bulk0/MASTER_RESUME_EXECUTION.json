@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -57,7 +57,8 @@
     "8 web entrypoints and 8 workflows static scan; minified-import counterexample corrected by synthetic fixture; 118 imports/97 relative all candidate paths resolved",
     "Existing candidate corpus dedup queue 2312 occurrences, 1803 unique blobs; 478 text refetches avoidable; 28 multiblob paths; no conflicts",
     "10 nontruncated Git trees; full exact path/blob/mode diffs for eight app refs vs original and checkpoint main, no 300-file cap",
-    "evidence/semantic-cdc-review-22.json"
+    "evidence/semantic-cdc-review-22.json",
+    "A01 closed: eight primary CDCs full text reviewed (9398 lines); additional LOYABLE 1602-line detailed complement and 63-line notification/security/support/language contract; evidence/semantic-cdc-review-23.json; normative integration matrix evidence/CDC_INTEGRATION_MATRIX.md; all eight source heads unchanged"
   ],
   "registers": [
     {
@@ -142,9 +143,9 @@
     }
   ],
   "next": [
-    "Read remaining principal CDC NAXA SECURITY and COTIZ in bounded line ranges, then continuities/addenda.",
-    "Reuse checkpoint21 dedup/trees; map exact donor imports, SQL calls, tenant guards and original recipes; reconcile historical evidence.",
-    "Resolve explicit branch authority, JOBLY access and external/release configuration without mutation."
+    "A02: read remaining eight continuities, A03 historical NAXA/JOBLY sources and reconcile any newer normative amendments without rereading unchanged CDCs; SECURITY PDF historical reserve remains.",
+    "A07 and C01–C08: map each original requirement to exact source/test/consumer, classify R/A/S/I/REJECT and fix W/E/R denominator; use existing dedup and full-tree diffs.",
+    "Resolve branch permissions and external configuration handover separately; no Work GO on normative read alone."
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -154,11 +155,11 @@
   ],
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
-    "documentation": "partial_6_of_8_main_CDC_full_text_reviewed_continuities_addenda_mapping_pending",
-    "contradictions": "partial_70_recorded",
+    "documentation": "8_of_8_primary_CDC_full_text_read_A01_closed_continuities_historical_sources_atomic_mapping_pending",
+    "contradictions": "partial_87_recorded",
     "branches": "full_exact_tree_diff_ready_canonical_selection_and_authorization_open",
-    "recovery": "partial_transversal_static_donors",
-    "specificities": "partial_6_main_CDC_semantic_review_not_exhaustive",
+    "recovery": "normative_integration_updated_candidate_donors_not_certified",
+    "specificities": "eight_primary_CDC_normative_routing_recorded_technical_mapping_pending",
     "dependencies": "partial_8_entrypoint_imports_resolved_candidate_paths_transitive_pending",
     "access_variables": "partial_8_additional_workflow_scans_external_handover_not_complete",
     "recipes": "partial_all_43_failed_job_logs_diagnosed_success_logs_artifacts_and_full_mapping_pending",
@@ -167,15 +168,15 @@
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "0fbbaa8c544be56c38941f0e70bb3501e450511f",
+  "checkpoint_parent": "e0db6be28ccac905b70b8632ae8e1cbcd79b0b27",
   "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification. Checkpoint v10: all 43 previously observed failed-job logs diagnosed; partial operations enriched, no additional full closure. Checkpoint v11: A10 exact source index, H04 full tree diff and H05 exact-blob dedup optimization closed; no global semantic or application qualification.",
   "operations": [
     {
       "id": "A01",
       "label": "Lire 8 CDC",
-      "status": "PARTIAL",
-      "evidence": "evidence/semantic-cdc-review-22.json",
-      "criterion_or_limit": "6/8 principal CDC full read; NAXA SECURITY and COTIZ outstanding"
+      "status": "CLOSED",
+      "evidence": "evidence/semantic-cdc-review-23.json",
+      "criterion_or_limit": "8/8 principal CDCs full text actually reviewed at pinned unchanged refs, 9398 lines; complementary/historical corpus and continuity separate; no implementation qualification"
     },
     {
       "id": "A02",
@@ -195,43 +196,43 @@
       "id": "A04",
       "label": "Décisions",
       "status": "PARTIAL",
-      "evidence": "MASTER_DECISIONS.md",
-      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
     },
     {
       "id": "A05",
       "label": "Contradictions",
       "status": "PARTIAL",
-      "evidence": "MASTER_CONTRADICTIONS.md",
-      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
     },
     {
       "id": "A06",
       "label": "Obsolescences",
       "status": "PARTIAL",
-      "evidence": "MASTER_CONTRADICTIONS.md",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
     },
     {
       "id": "A07",
       "label": "Exigences consolidées",
       "status": "PARTIAL",
-      "evidence": "evidence/semantic-cdc-review-22.json",
-      "criterion_or_limit": "Three additional CDC semantic summaries, atomic source/test mapping outstanding"
+      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
     },
     {
       "id": "A08",
       "label": "Arbitrages",
       "status": "PARTIAL",
-      "evidence": "MASTER_DECISIONS.md",
-      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
     },
     {
       "id": "A09",
       "label": "Exclusions",
       "status": "PARTIAL",
-      "evidence": "MASTER_DECISIONS.md",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
     },
     {
       "id": "A10",
@@ -356,36 +357,36 @@
       "id": "C01",
       "label": "Frontières",
       "status": "PARTIAL",
-      "evidence": "MASTER_DEPENDANCES.json",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
     },
     {
       "id": "C02",
       "label": "Modules génériques",
       "status": "PARTIAL",
-      "evidence": "MASTER_RECUPERATION.json",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
     },
     {
       "id": "C03",
       "label": "Modules adaptables",
       "status": "PARTIAL",
-      "evidence": "MASTER_RECUPERATION.json",
-      "criterion_or_limit": "Static/path evidence or initial rule only; full criterion pending"
+      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
     },
     {
       "id": "C04",
       "label": "Modules spécifiques",
       "status": "PARTIAL",
-      "evidence": "MASTER_SPECIFICITES.json",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
     },
     {
       "id": "C05",
       "label": "Dépendances",
       "status": "PARTIAL",
-      "evidence": "evidence/web-entrypoint-imports-corrected.json",
-      "criterion_or_limit": "New exact source/index/catalogue or workflow evidence in checkpoint 21; complete semantic mapping, authorization or terminal criterion remains pending. Prior evidence preserved in registers."
+      "evidence": "evidence/CDC_INTEGRATION_MATRIX.md",
+      "criterion_or_limit": "Normative integration updated checkpoint 23; complete atomic mapping, technical evidence or unresolved arbitration remains pending."
     },
     {
       "id": "C06",
@@ -886,8 +887,8 @@
     }
   ],
   "counts": {
-    "CLOSED": 22,
-    "PARTIAL": 80,
+    "CLOSED": 23,
+    "PARTIAL": 79,
     "OPEN": 0
   },
   "work_scope_policy": {

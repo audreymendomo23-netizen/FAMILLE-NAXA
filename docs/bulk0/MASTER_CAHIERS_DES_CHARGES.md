@@ -1,7 +1,7 @@
 # Index normatif — BULK 0
 Date : 01/12/2026. Préparation uniquement. Les propositions ne valent ni autorisation ni qualification.
 
-Statut : 16 fichiers récupérés intégralement par API et indexés; titres CDC et fins de continuité examinés, lecture sémantique intégrale NON prouvée. Chaque nombre est le nombre de lignes après split LF (dernière ligne vide possible). Reprendre les plages non analysées; ne pas déclarer A01/A02 clos.
+Statut courant (checkpoint 23) : lecture intégrale des 8 CDC principaux clôturée A01, 9 398 lignes; continuités A02 encore partielles. Les mentions historiques ci-dessous conservent leur date et sont supersédées par les checkpoints suivants. Chaque nombre est le nombre de lignes après split LF (dernière ligne vide possible).
 
 | App | Ref | CDC (blob, lignes) | Continuité (blob, lignes) |
 |---|---|---|---|
@@ -44,3 +44,11 @@ evidence/normative-line-index.json : 19 documents (8 CDC + 8 continuités + 3 co
 - BOOTIK: docs/BOOTIK_CAHIER_DES_CHARGES_V1.1.md, ref bd14ed67fd18d5593b5a30903af548ad26f0dc1b, blob fb685c0114dce8bdedc876651f415b6a262a638c, L1–1144, plages 1–300, 301–600, 601–900, 901–1144.
 - ZIPPLE: docs/cahiers-des-charges/ZIPPLE_V2_0.md, ref f376a4ec46201df7c458a0f42e6b29ea914ccd01, blob 6d4437940555dc9a3bcf747955db649bdc3a08a5, L1–2114, plages 1–300, 301–600, 601–900, 901–1200, 1201–1500, 1501–1800, 1801–2114.
 Total CDC principaux intégralement lus: 6/8. NAXA SECURITY et COTIZ restent à lire; les continuités et addenda restants ne sont pas réputés intégralement audités. Matrice de synthèse: evidence/semantic-cdc-review-22.json.
+
+
+## Checkpoint 23 — clôture A01 et compléments
+- NAXA SECURITY : docs/naxa-security/NAXA_SECURITY_CAHIER_DES_CHARGES_V1.1.md @ 59badbe48f9d125db3d8e130cc881546b5f25bd5, blob cc8ae1703c0b91badd894c007a83a2e73a41ecc7, 1889 lignes, couverture 1–300, 301–600, 601–900, 901–1200, 1201–1500, 1501–1889 ; full text.
+- COTIZ : docs/cahiers-des-charges/COTIZ_360_V2_1.md @ dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3, blob 02036c68145cdeeb9c16d7de6d02d1a3fd776dc2, 2271 lignes, couverture 1–300, 301–600, 601–900, 901–1200, 1201–1500, 1501–1800, 1801–2100, 2101–2271 ; full text.
+- LOYABLE : docs/loyable/LOYABLE_CAHIER_DES_CHARGES_CENTRE_MAINTENANCE_INTERCONNEXION.md @ 71264df36d23806cc55e46e47427264d3a2126b3, blob 9a63e2fc2a6c207b1d7c931aa3059697a9a29d28, 1602 lignes, couverture 1–200, 201–400, 401–600, 601–800, 801–1000, 1001–1200, 1201–1400, 1401–1470, 1470–1543, 1544–1601 ; full substantive text: earlier 1544–1601 review reused; overlap intentional to recover truncated output; final LF empty.
+- LOYABLE : docs/loyable/LOYABLE_NOTIFICATIONS_SECURITE_SUPPORT_LANGUES.md @ 71264df36d23806cc55e46e47427264d3a2126b3, blob c0f91e7fbc39ea1355f4c2c2a900769337ce05d6, 63 lignes, couverture 1–63 ; full text.
+Les huit CDC principaux (9 398 lignes) sont effectivement lus; A01 clos. Les complémentaires LOYABLE architecture (97), WideMeet entreprise (98), COTIZ prompt (89) et BOOTIK SMS (41) déjà examinés sont conservés; complément LOYABLE maintenance/interconnexion entièrement couvert et contrat notifications lu 63 lignes. La source historique SECURITY PDF non rapprochée reste une réserve documentaire, pas une preuve d'omission ou de conformité. A02/03/07 restent ouverts/partiels; aucune affirmation d'audit de toutes les annexes historiques. Voir evidence/semantic-cdc-review-23.json et evidence/CDC_INTEGRATION_MATRIX.md.

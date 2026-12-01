@@ -31,3 +31,7 @@ Avant tout lot Work autorisé : lire le dernier état machine, l'index de lignes
 
 ## Checkpoint 22 — ordre de reprise
 Réutiliser les six lectures sémantiques complètes et le corpus dédupliqué checkpoint 21. Lire NAXA SECURITY et COTIZ principaux avant A01; poursuivre continuités/addenda et mapping atomic CDC→source→test. Préserver C61–C70 et les garde-fous de evidence/semantic-cdc-review-22.json. Aucune exécution métier ni déploiement.
+
+
+## Checkpoint 23 — intégration normative
+A01 clos (8/8 CDC, 9 398 lignes). Document de travail evidence/CDC_INTEGRATION_MATRIX.md actualise MASTER_RECUPERATION et les frontières de dépendances. Garder tous IDs et décisions; source d'origine par blob; ne pas recopier les politiques tarifaires/droits du donneur. Reprise : A02/A03 et audit source/recettes atomique, en utilisant queue/diffs déjà établis. A07 et C01–C08 restent partiels. Pas de GO Work global sur seule lecture des CDC.

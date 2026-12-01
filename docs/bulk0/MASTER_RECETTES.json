@@ -323,5 +323,35 @@
         "status": "requirements_only_not_executed"
       }
     ]
+  },
+  "final_CDC_recipe_anchors": {
+    "source": "evidence/semantic-cdc-review-23.json",
+    "apps": [
+      {
+        "app": "NAXA SECURITY",
+        "path": "docs/naxa-security/NAXA_SECURITY_CAHIER_DES_CHARGES_V1.1.md",
+        "anchor": "§28.1–28.5, 11 lots §29; separate W isolated software proof and E real equipment/installation/physical evidence, R release; do not conflate simulated tests with certification.",
+        "status": "normative, not run"
+      },
+      {
+        "app": "COTIZ",
+        "path": "docs/cahiers-des-charges/COTIZ_360_V2_1.md",
+        "anchor": "§33.1–33.9 original KYC/GRP/ORG/FIN/DRAW/TRUST/SOC/MEET/AI/SUB/SEC IDs; §7.3, §13.1, §42 additions and P1–P6; 61 B2 denominator unchanged.",
+        "status": "normative, not run"
+      },
+      {
+        "app": "LOYABLE",
+        "path": "docs/loyable/LOYABLE_CAHIER_DES_CHARGES_CENTRE_MAINTENANCE_INTERCONNEXION.md",
+        "anchor": "§15–16, §29, CAP-01–40 §33, Q01–Q13, ARC/RES/ASC companion, §39–42 and 30/11 extension; prior evidence scope only.",
+        "status": "normative, not run"
+      },
+      {
+        "app": "LOYABLE",
+        "path": "docs/loyable/LOYABLE_NOTIFICATIONS_SECURITE_SUPPORT_LANGUES.md",
+        "anchor": "CAP-05/08/09/16/30/34; B5 video, B6 notifications/support, languages non-regression; no activation or new run.",
+        "status": "normative, not run"
+      }
+    ],
+    "no_new_CI": true
   }
 }
