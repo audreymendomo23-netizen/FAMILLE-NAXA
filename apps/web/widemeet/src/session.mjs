@@ -11,11 +11,14 @@ export function parseSession(j,now=Date.now(),mono=performance.now()){
  if(new Set(workspaces.map(w=>w.id)).size!==workspaces.length||!workspaces.some(w=>w.id===j.active_workspace_id))throw Error("INVALID_SCOPE");
  return Object.freeze({app_id:"WIDEMEET",access_token:j.access_token,member_id:j.member_id,device_id:j.device_id,expires_at:j.expires_at,server_now:j.server_now,observed_wall:now,observed_mono:mono,active_workspace_id:j.active_workspace_id,require_password_change:j.require_password_change,refresh_available:j.refresh_available===true,workspaces:Object.freeze(workspaces)});
 }
-export function leaseValid(session,now=Date.now(),mono=performance.now()){
- if(!session||!Number.isSafeInteger(now)||!Number.isFinite(mono))return false;
+export function leaseRemaining(session,now=Date.now(),mono=performance.now()){
+ if(!session||!Number.isSafeInteger(now)||!Number.isFinite(mono))return 0;
  const elapsed=mono-session.observed_mono;
- if(!Number.isFinite(elapsed)||elapsed<0||now+5000<session.observed_wall+elapsed)return false;
- return now<session.expires_at&&session.server_now+elapsed<session.expires_at;
+ if(!Number.isFinite(elapsed)||elapsed<0||now+5000<session.observed_wall+elapsed)return 0;
+ return Math.max(0,Math.min(session.expires_at-now,session.expires_at-session.server_now-elapsed));
+}
+export function leaseValid(session,now=Date.now(),mono=performance.now()){
+ return leaseRemaining(session,now,mono)>0;
 }
 export function workspaceAccess(session,id,now=Date.now(),mono=performance.now()){
  if(!leaseValid(session,now,mono)||session.require_password_change||session.active_workspace_id!==id)return null;
