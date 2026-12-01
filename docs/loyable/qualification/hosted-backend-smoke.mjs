@@ -1,0 +1,27 @@
+// Read-only hosted smoke. No credentials, data mutation, provider traffic or fixture accounts.
+import assert from "node:assert/strict";
+const mode=process.argv[2];
+if(!["edge","web"].includes(mode))throw Error("Use edge or web");
+const edge="https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/loyable-auth";
+const web="https://loyable-r0g.pages.dev";
+const device={installation_id:"dbfae2ec-79cd-4d6f-9230-c67a2c6b2571"};
+const cases=mode==="edge"?[
+ ["market-public",edge,{app_code:"loyable",device,action:"n5_marketplace_public",input:{limit:1}},200],
+ ["foreign-app",edge,{app_code:"invalid-app",device,action:"n5_marketplace_public",input:{limit:1}},403],
+ ["private-anonymous",edge,{app_code:"loyable",device,action:"property_workspace",operation:"n6_notification_list",input:{}},401],
+ ["invalid-request",edge,{},403]
+]:[
+ ["market-public",web+"/session/n5_marketplace_public",{app_code:"loyable",action:"n5_marketplace_public",input:{limit:1}},200,web],
+ ["private-anonymous",web+"/session/property_workspace",{app_code:"loyable",action:"property_workspace",operation:"n6_notification_list",input:{}},401,web],
+ ["cross-origin",web+"/session/n5_marketplace_public",{app_code:"loyable",action:"n5_marketplace_public",input:{limit:1}},403,"https://example.invalid"],
+ ["invalid-request",web+"/session/n5_marketplace_public",{},400,web]
+];
+const results=await Promise.all(cases.map(async([id,url,body,expected,origin])=>{
+ try{const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",...(origin?{Origin:origin,"Sec-Fetch-Site":origin===web?"same-origin":"cross-site"}:{})},body:JSON.stringify(body),redirect:"error",signal:AbortSignal.timeout(15000)});
+ const payload=await res.json().catch(()=>null);
+ const pass=res.status===expected&&(expected!==200||payload?.ok===true&&Array.isArray(payload?.data?.rows));
+ return {id,status:res.status,expected,pass};
+ }catch{return {id,status:"network_error",expected,pass:false};}
+}));
+for(const row of results)console.log(JSON.stringify(row));
+assert.ok(results.every(x=>x.pass),"Hosted smoke did not pass");

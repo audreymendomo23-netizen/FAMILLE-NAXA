@@ -24,6 +24,24 @@ if (loyableSigningConfigured) {
     require(loyableSigning.values.all { it.isNotBlank() }) { "Incomplete LOYABLE release signing configuration" }
     require(file(loyableSigning.getValue("STORE_FILE")).isFile) { "LOYABLE release keystore unavailable" }
 }
+// Explicit hosted build and permanently signed delivery must have the real public client config.
+// Debug/isolated CI remains offline by default. No secret or endpoint fallback is committed.
+val loyableHostedBuild = providers.environmentVariable("LOYABLE_HOSTED_BUILD").orElse("false").get() == "true"
+if (loyableHostedBuild || loyableSigningConfigured) {
+    val endpoint = providers.environmentVariable("LOYABLE_AUTH_URL").orElse("").get()
+    val publicKey = providers.environmentVariable("LOYABLE_PUBLIC_KEY").orElse("").get()
+    val market = providers.environmentVariable("LOYABLE_MARKETPLACE_URL").orElse("").get()
+    require(endpoint == "https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/loyable-auth") { "LOYABLE hosted endpoint required" }
+    val claims = runCatching {
+        val parts = publicKey.split(".")
+        require(parts.size == 3)
+        val payload = String(java.util.Base64.getUrlDecoder().decode(parts[1]), Charsets.UTF_8)
+        groovy.json.JsonSlurper().parseText(payload) as Map<*, *>
+    }.getOrNull()
+    require(claims?.get("role") == "anon" && claims["ref"] == "idupfjbkwjcavyisxteo") { "LOYABLE public anon key required; never use service_role" }
+    require(market == "https://loyable-r0g.pages.dev" || market == "https://loyable-r0g.pages.dev/") { "LOYABLE hosted Marketplace URL required" }
+}
+
 android {
     if (loyableSigningConfigured) {
         val permanent = signingConfigs.create("loyablePermanent") {

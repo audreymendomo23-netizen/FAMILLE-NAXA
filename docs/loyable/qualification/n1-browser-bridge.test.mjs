@@ -16,3 +16,20 @@ test("market AI requires genuine challenge before upstream and strips provider t
  const accepted=await handleBrowserSession(req("n6_market_ai",{input},headers),env);assert.equal(accepted.status,200);assert.equal((await accepted.json()).data.remaining,19);assert.equal(forwarded,1);
 });
 test("market challenge rejects wrong host/action/expiry and unavailable provider",async()=>{const now=Date.now(),base={success:true,hostname:"loyable.test",action:"loyable_market_ai",challenge_ts:new Date(now).toISOString()},opts={secret:"fixture",token:"token",hostname:"loyable.test",now};for(const patch of [{hostname:"foreign.test"},{action:"login"},{challenge_ts:new Date(now-300001).toISOString()},{success:false}])assert.equal(await verifyMarketChallenge({...opts,fetcher:async()=>Response.json({...base,...patch})}),false);assert.equal(await verifyMarketChallenge({...opts,fetcher:async()=>{throw Error("offline")}}),false);assert.equal(await verifyMarketChallenge({...opts,fetcher:async()=>Response.json(base)}),true)});
+
+// Hosted bridge / Edge archive envelope parity; synthetic payload, no real storage or credentials.
+test("four authorized backup envelopes reach the server unchanged, with session required",async()=>{
+ const headers={cookie:"__Host-ly-access=fixture"};
+ for(const operation of ["n6_backup_media_restore","n6_backup_business_preview","n6_backup_business_restore","n6_backup_n4_restore"]){
+  const input={fixture:"x".repeat(3*1024*1024+32)};let calls=0;
+  const env={...cfg,fetcher:async(_,o)=>{calls++;const j=JSON.parse(o.body);assert.equal(j.operation,operation);assert.equal(j.input.fixture.length,input.fixture.length);return Response.json({ok:true,data:{validated:true}})}};
+  assert.equal((await handleBrowserSession(req("property_workspace",{operation,input}),env)).status,401);assert.equal(calls,0);
+  assert.equal((await handleBrowserSession(req("property_workspace",{operation,input},headers),env)).status,200);assert.equal(calls,1);
+ }
+});
+test("oversized archive or non-archive is denied without upstream request",async()=>{
+ const headers={cookie:"__Host-ly-access=fixture"};const env={...cfg,fetcher:async()=>{assert.fail("unexpected upstream")}};
+ for(const [operation,n] of [["n6_backup_n4_restore",7*1024*1024],["contract_put",3*1024*1024],["n6_notification_list",8192]]){
+  assert.equal((await handleBrowserSession(req("property_workspace",{operation,input:{fixture:"x".repeat(n)}},headers),env)).status,400);
+ }
+});
