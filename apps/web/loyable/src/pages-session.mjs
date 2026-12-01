@@ -1,0 +1,32 @@
+// Server-only Pages configuration boundary. Never log a binding, JWT or response body.
+import {handleBrowserSession} from "./session-bridge.mjs";
+export const relayRevision="cf-relay-v3";
+const project="idupfjbkwjcavyisxteo";
+const expected="https://"+project+".supabase.co/functions/v1/loyable-auth";
+function publicKey(value){
+ if(typeof value!=="string")return "";
+ const key=value.trim();
+ if(/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))return key;
+ try{
+  const parts=key.split(".");
+  if(parts.length!==3||parts.some(p=>!p||!/^[A-Za-z0-9_-]+$/.test(p)))return "";
+  const claims=JSON.parse(atob(parts[1].replace(/-/g,"+").replace(/_/g,"/")));
+  return claims.role==="anon"&&claims.ref===project?key:"";
+ }catch{return ""}
+}
+export async function handlePagesSession(request,env={},{
+ fetcher=(url,init)=>globalThis.fetch(String(url),init),
+ challengeFetcher=(url,init)=>globalThis.fetch(String(url),init),
+ diagnostic=(stage,status)=>console.warn(JSON.stringify({app:"loyable",component:"session-bridge",stage,...(typeof status==="number"?{status}:{})}))
+}={}){
+ const endpoint=typeof env.LOYABLE_AUTH_URL==="string"?env.LOYABLE_AUTH_URL.trim():"";
+ const response=await handleBrowserSession(request,{
+  endpoint:endpoint===expected||endpoint===expected+"/"?expected:"",
+  publicKey:publicKey(env.LOYABLE_PUBLIC_KEY),marketAiSecret:env.LOYABLE_MARKET_AI_GATEWAY_SECRET,
+  marketChallengeRequired:true,marketChallengeSecret:env.LOYABLE_MARKET_AI_TURNSTILE_SECRET,
+  fetcher,challengeFetcher,diagnostic
+ });
+ // Non-sensitive artifact identity. Same-origin checks, no-store and cookies remain intact.
+ response.headers.set("X-Loyable-Relay-Revision",relayRevision);
+ return response;
+}

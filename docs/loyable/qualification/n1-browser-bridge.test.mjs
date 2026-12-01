@@ -62,3 +62,32 @@ test("diagnostics classify failure without credentials or response body",async()
 test("Turnstile uses portable POST and no-store header",async()=>{
  const now=Date.now();assert.equal(await verifyMarketChallenge({secret:"fixture",token:"fixture",hostname:"loyable.test",now,fetcher:async(_,init)=>{if("cache" in init)throw Error("unsupported");assert.equal(init.headers["Cache-Control"],"no-store");assert.equal(init.redirect,"error");return Response.json({success:true,hostname:"loyable.test",action:"loyable_market_ai",challenge_ts:new Date(now).toISOString()})}}),true);
 });
+
+import {handlePagesSession,relayRevision} from "../../../apps/web/loyable/src/pages-session.mjs";
+const productionEndpoint="https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/loyable-auth";
+const productionConfig={LOYABLE_AUTH_URL:productionEndpoint,LOYABLE_PUBLIC_KEY:"sb_publishable_fixture"};
+test("actual Pages handler validates binding and marks deployment without caching or exposing keys",async()=>{
+ const publicRequest=()=>req("n5_marketplace_public",{input:{limit:1}});
+ const config={...productionConfig,LOYABLE_AUTH_URL:" "+productionEndpoint+"/ ",LOYABLE_PUBLIC_KEY:" sb_publishable_fixture "};
+ let called=0;const res=await handlePagesSession(publicRequest(),config,{fetcher:async(url,init)=>{
+  called++;assert.equal(String(url),productionEndpoint);assert.equal(init.headers.apikey,"sb_publishable_fixture");
+  assert.equal(init.headers.Authorization,undefined);assert.equal(init.headers["Cache-Control"],"no-store");
+  assert.equal(init.redirect,"error");assert.ok(!("cache" in init));return Response.json({ok:true,data:{rows:[]}});
+ }});
+ assert.equal(called,1);assert.equal(res.status,200);assert.equal(res.headers.get("X-Loyable-Relay-Revision"),relayRevision);assert.equal(res.headers.get("Cache-Control"),"no-store");assert.ok(!JSON.stringify(await res.json()).includes("sb_publishable"));
+});
+test("Pages rejects wrong project, secret role and missing bindings before fetch",async()=>{
+ const fakeJwt=claims=>"e30."+Buffer.from(JSON.stringify(claims)).toString("base64url")+".fixture";
+ const invalid=[{...productionConfig,LOYABLE_AUTH_URL:"https://other.supabase.co/functions/v1/loyable-auth"},{...productionConfig,LOYABLE_PUBLIC_KEY:"sb_secret_fixture"},{...productionConfig,LOYABLE_PUBLIC_KEY:fakeJwt({role:"service_role",ref:"idupfjbkwjcavyisxteo"})},{...productionConfig,LOYABLE_PUBLIC_KEY:fakeJwt({role:"anon",ref:"wrong-project"})},{}];
+ for(const env of invalid){let called=0;const res=await handlePagesSession(req("n5_marketplace_public",{input:{limit:1}}),env,{diagnostic:()=>{},fetcher:async()=>{called++;throw Error("unexpected request")}});assert.equal(called,0);assert.equal(res.status,503);assert.equal(res.headers.get("X-Loyable-Relay-Revision"),relayRevision);}
+});
+test("Pages keeps legacy anon and private session semantics",async()=>{
+ const key="e30."+Buffer.from(JSON.stringify({role:"anon",ref:"idupfjbkwjcavyisxteo"})).toString("base64url")+".fixture";
+ const seen=[];const opts={fetcher:async(_,init)=>{seen.push(init.headers);return Response.json({ok:true,data:{rows:[]}})}};
+ const env={...productionConfig,LOYABLE_PUBLIC_KEY:key};
+ assert.equal((await handlePagesSession(req("n5_marketplace_public",{input:{limit:1}}),env,opts)).status,200);
+ assert.equal((await handlePagesSession(req("property_workspace",{operation:"list",input:{}}),env,opts)).status,401);
+ assert.equal((await handlePagesSession(req("property_workspace",{operation:"list",input:{}},{cookie:"__Host-ly-access=fixture-session"}),env,opts)).status,200);
+ assert.equal((await handlePagesSession(req("n5_marketplace_public",{input:{limit:1}},{origin:"https://other.test"}),env,opts)).status,403);
+ assert.equal(seen.length,2);assert.equal(seen[0].Authorization,"Bearer "+key);assert.equal(seen[1].Authorization,"Bearer fixture-session");
+});

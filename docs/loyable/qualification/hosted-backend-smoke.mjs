@@ -19,8 +19,10 @@ const cases=mode==="edge"?[
 const results=await Promise.all(cases.map(async([id,url,body,expected,origin])=>{
  try{const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",...(origin?{Origin:origin,"Sec-Fetch-Site":origin===web?"same-origin":"cross-site"}:{})},body:JSON.stringify(body),redirect:"error",signal:AbortSignal.timeout(15000)});
  const payload=await res.json().catch(()=>null);
- const pass=res.status===expected&&(expected!==200||payload?.ok===true&&Array.isArray(payload?.data?.rows));
- return {id,status:res.status,expected,pass};
+ const revision=mode==="web"?res.headers.get("X-Loyable-Relay-Revision"):null;
+ const expectedRevision=mode==="web"?"cf-relay-v3":null;
+ const pass=res.status===expected&&(expected!==200||payload?.ok===true&&Array.isArray(payload?.data?.rows))&&(mode!=="web"||revision===expectedRevision);
+ return {id,status:res.status,expected,...(mode==="web"?{revision,expectedRevision}:{}),pass};
  }catch{return {id,status:"network_error",expected,pass:false};}
 }));
 for(const row of results)console.log(JSON.stringify(row));
