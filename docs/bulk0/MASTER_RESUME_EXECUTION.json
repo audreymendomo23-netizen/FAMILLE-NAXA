@@ -1,5 +1,5 @@
 {
-  "version": 25,
+  "version": 26,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "PREPARATION_PACKAGE_READY_CONDITIONAL_GO",
@@ -80,7 +80,8 @@
     "evidence/WORK_LAUNCH.md",
     "evidence/cto-final-routing-34.json",
     "evidence/work-env-optimization-35.json",
-    "evidence/WORK_ENV_OPTIMIZATION.md"
+    "evidence/WORK_ENV_OPTIMIZATION.md",
+    "evidence/WORK_RESUME_PROTOCOL.md"
   ],
   "registers": [
     {
@@ -165,8 +166,8 @@
     }
   ],
   "next": [
-    "Owner sends launch mandate in Work; read WORK_LAUNCH.md and WORK_ENV_OPTIMIZATION.md. One real preflight, then A07 and independent work per routes.",
-    "No new general preparation; no unsafe remote push; preserve 102 criteria, W/E/R, COTIZ gates and all external restrictions."
+    "Porter le mandat explicite dans Work, GPT-6.2 Sol Medium Standard si disponible. Charger WORK_LAUNCH.md, WORK_ENV_OPTIMIZATION.md et WORK_RESUME_PROTOCOL.md; prévol réel unique, A07 avant écriture, poursuivre tous lots prêts jusqu'à W=100% si possible au premier cycle.",
+    "Checkpoint durable delta par delta; aucun report volontaire, reprise au dernier COMMITTED seulement en cas d'interruption réelle. Aucun nouveau BULK0 ni push dangereux."
   ],
   "blocked": [
     "Owner explicit limited branch/construction mandate required; Work runtime and safe remote push not verified",
@@ -189,7 +190,7 @@
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "81070b03c0a38e5d73f1c9b136be66590f931892",
+  "checkpoint_parent": "9ea9b8bb27a64cb9d757bb7ffa477920251064ea",
   "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification. Checkpoint v10: all 43 previously observed failed-job logs diagnosed; partial operations enriched, no additional full closure. Checkpoint v11: A10 exact source index, H04 full tree diff and H05 exact-blob dedup optimization closed; no global semantic or application qualification. Checkpoint 33: A03 scoped donor selection closed (210 dispositions and eight consumer routes); no target qualification, no new runtime evidence. Checkpoint 34: only A11 documentary criterion closed; all other partial statuses retained, 77 prior residual IDs assigned 22/50/5 without erasing obligations. Launch readiness separate.",
   "operations": [
     {
@@ -1232,7 +1233,8 @@
         "conditions": [
           "Mandat explicite du porteur pour Work sur huit branches existantes; aucune autorisation par ce commit.",
           "Prévol réel Work (identité, checkout SHA, runtime et banc isolé). Si pas de Git local, ne pas prétendre qualification; vérifier voie de travail sûre.",
-          "Aucun push distant avant contrôle des workflows sur branche exacte et déclencheurs externes (Cloudflare, etc.); sinon commits locaux et journal/diff récupérable. Aucun merge ni publication."
+          "Aucun push distant avant contrôle des workflows sur branche exacte et déclencheurs externes (Cloudflare, etc.); sinon commits locaux et journal/diff récupérable. Aucun merge ni publication.",
+          "Vérifier un canal de persistance récupérable (GitHub autorisé/sûr ou export durable) au prévol; ne pas promettre reprise à l'instruction exacte."
         ]
       },
       {
@@ -1253,7 +1255,7 @@
       "WORK_EXECUTION": 50,
       "EXTERNAL_HANDOVER": 5
     },
-    "command": "Je donne le GO Work pour l'exécution unique des huit applications NAXA FAMILLE conformément à docs/bulk0/evidence/WORK_LAUNCH.md (BULK0-CTO-20261201). Je t'autorise à construire, corriger et tester en environnement isolé sur les huit branches existantes listées, par dérogation explicite limitée à AGENTS main-only; aucun nouveau dépôt/branche distante/PR, aucun merge ou force-push. Commence par le prévol réel, puis exécute en autonomie les lots indépendants. Push distant uniquement si droits vérifiés et absence de déclencheur de publication, migration ou dépense démontrée; sinon conserver les commits/diffs localement. Aucune publication, migration production, activation extérieure ou dépense supplémentaire. Remets les configurations externes séparément, et maintiens les preuves W/E/R et la continuité."
+    "command": "Je donne le GO Work pour l'exécution unique des huit applications NAXA FAMILLE conformément à docs/bulk0/evidence/WORK_LAUNCH.md (BULK0-CTO-20261201). Je t'autorise à construire, corriger et tester en environnement isolé sur les huit branches existantes listées, par dérogation explicite limitée à AGENTS main-only; aucun nouveau dépôt/branche distante/PR, aucun merge ou force-push. Commence par le prévol réel, puis exécute en autonomie les lots indépendants. Push distant uniquement si droits vérifiés et absence de déclencheur de publication, migration ou dépense démontrée; sinon conserver les commits/diffs localement. Aucune publication, migration production, activation extérieure ou dépense supplémentaire. Remets les configurations externes séparément, et maintiens les preuves W/E/R et la continuité. Je t'autorise aussi à sauvegarder l'état dans docs/bulk0 sur main uniquement si le push est sûr et les droits vérifiés, ou dans un espace durable autorisé effectivement récupérable. Applique WORK_RESUME_PROTOCOL.md. Termine les huit applications dans le premier cycle de quota, sans report volontaire; la reprise n'est qu'un filet de sécurité. Ne dépense rien."
   },
   "cto_environment": {
     "decision": "BULK0-CTO-ENV-20261201",
@@ -1264,5 +1266,42 @@
     "failed_logs_reused": 43,
     "runtime_verified": false,
     "quota_verified": false
+  },
+  "cto_resilience": {
+    "decision": "BULK0-CTO-RESUME-20261201",
+    "protocol": "evidence/WORK_RESUME_PROTOCOL.md",
+    "status": "DOCUMENTED_RUNTIME_PERSISTENCE_UNVERIFIED",
+    "first_cycle_goal": "W=100% each of eight apps before first quota interruption; no voluntary deferral; never false green",
+    "recovery": "last COMMITTED durable checkpoint; code first, manifest last; reconcile orphan commits and run IDs; no re-audit; explicit owner resume after quota actually available",
+    "checkpoint_states": [
+      "PENDING",
+      "COMMITTED"
+    ],
+    "storage": {
+      "preferred": "authorized safe existing GitHub refs and docs/bulk0 main",
+      "fallback": "verified hash bundle/patch and manifest in authorized durable folder/export accessible at restart",
+      "runtime_verified": false
+    },
+    "model": {
+      "recommendation": "GPT-6.2 Sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "alternative": "GPT-6.1 Sol if unavailable; GPT-6.2 Astra for exceptionally difficult task only as owner choice",
+      "platform": "Work mandate; Codex specialized coding alternative, shared allowance",
+      "account_verified": false,
+      "quota_verified": false,
+      "no_additional_spend": true
+    },
+    "sources": [
+      "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol",
+      "https://learn.chatgpt.com/docs/pricing",
+      "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex",
+      "https://help.openai.com/fr-fr/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex",
+      "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+    ],
+    "limitations": [
+      "No NAXA benchmark or real Work runtime test. No guarantee of first-cycle completion or automatic resume.",
+      "No multi-ref atomic transaction. Uncheckpointed delta may be lost."
+    ]
   }
 }

@@ -66,3 +66,6 @@ Les commandes sont des ancres de reprise, pas des suites suffisantes à elles se
 
 ## 5. Ordonnancement adaptatif
 Après prévol + A07 W/E/R avant écriture: préparer huit files d'exigences avec source/target/test; priorité aux dépendances communes, contrats/Auth/RLS/offline et bancs réutilisables. Intégrateur unique pour chemins partagés. En parallèle, lots indépendants prêts selon ressources mesurées, pas huit émulateurs par défaut. NS/WIDEMEET média, NS/LOYABLE bridge, GRILLAD/ZIPPLE Connect: vérifier contrat, permissions et version avant réutilisation, aucune dépendance forcée. BOOTIK/COTIZ SMS/paiements restent distincts, pas d'API prestataire. Respecter séquences métier et verrous. En fin de lot, preuve exacte, checkpoint compact, poursuivre immédiatement. Aucune nouvelle passe de BULK0 requise. L4 demeure conditionnelle: machine Work et quota non accessibles ici, autorisation branches et sûreté push non démontrées.
+
+## Checkpoint 36 — rendement et résilience
+Prévol L4 inclut maintenant contrôle d'un canal durable de sauvegarde/restauration, non campagne de recettes. Appliquer WORK_RESUME_PROTOCOL.md: checkpoint delta sans rebuild, code durable avant manifeste, reprise par preuves et run IDs. Priorité premier cycle; aucun report volontaire. GPT-6.2 Sol Medium Standard recommandé, modèle et quota réels via UI porteur; pas de test de modèle coûteux.

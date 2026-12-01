@@ -16,3 +16,6 @@ Le plan de rollback, la règle de reprise, le rapport court, le raisonnement ada
 
 ## Recentrage CTO — readiness distincte de qualification
 Cinq portes de lancement L1–L5 dans evidence/cto-final-routing-34.json. Les douze portes historiques demeurent des obligations à satisfaire à l'étape pertinente de qualification, pas un prétexte à refaire tous les audits avant Work. Conserver 102 IDs, états réels et preuve exigée; 50 transférés à Work et 5 dossiers externes, pas fermés. A07 fixe W/E/R et couverture atomique avant écritures métier au démarrage Work. GO conditionnel au mandat et prévol, non au vert artificiel des 102; aucune dérogation sécurité, CDC, preuves techniques ou production. Une preuve runtime exigible reste ouverte si non exécutée. A11 clos sur prompt uniquement.
+
+## Premier cycle et reprise — checkpoint 36
+Cible W=100% sur huit apps avant première interruption du quota; ne pas prévoir un report volontaire. Continuer tous lots autorisés prêts. Une limite réelle n'autorise pas de déclarer un vert non prouvé. Le checkpoint doit être COMMITTED avec code/preuves durables, sinon PENDING; dernière instruction exacte non garantie. Reprise par delta selon WORK_RESUME_PROTOCOL.md; aucun changement de W/E/R, portes CDC ou preuve finale.
