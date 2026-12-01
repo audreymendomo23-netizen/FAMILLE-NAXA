@@ -72,8 +72,38 @@ export async function qualifyN4Remaining({p,tenantP,browser,bulk,w,advanced,prop
  await finance.getByText("Entretien : 1200 FCFA",{exact:true}).waitFor();await finance.getByText("Dépenses réelles : 21200 FCFA",{exact:true}).waitFor();
  await field(finance,"Mois").fill("2026-12");await finance.getByText("Taux d’occupation en jours (parc actuel) : 100%",{exact:true}).waitFor();
  await finance.getByText("Logements vacants pendant tout le mois : 0",{exact:true}).waitFor();
- await field(finance,"Objectif mensuel d’encaissement des loyers").fill("50000");await button(finance,"Enregistrer l’objectif").click();
- await finance.getByText("Objectif atteint : 0%",{exact:true}).waitFor();
+ // Confirmations use the real server clock, not the fixed lease/due dates.
+ // Prove the independent fixture cash ledger before deriving its accounting months.
+ const cashSnapshot=await get();
+ const rentDueIds=new Set(cashSnapshot.dues.filter(x=>x.kind==="rent").map(x=>x.id));
+ const rentPayments=cashSnapshot.payments.filter(x=>rentDueIds.has(x.due_id));
+ const direct=rentPayments.filter(x=>!x.from_advance);
+ assert.deepEqual(direct.map(x=>Number(x.amount)).sort((a,b)=>a-b),[5000,5000,10000,20000,30000],"five real cash allocations from the earlier fixture operations");
+ assert.equal(rentPayments.filter(x=>x.from_advance).reduce((n,x)=>n+Number(x.amount),0),5000,"advance allocation must not count as new rent cash");
+ const cashByMonth=new Map();
+ const calendar=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Douala",year:"numeric",month:"2-digit"});
+ for(const payment of direct){
+  const parts=Object.fromEntries(calendar.formatToParts(new Date(payment.confirmed_at)).map(x=>[x.type,x.value]));
+  const period=parts.year+"-"+parts.month;
+  cashByMonth.set(period,(cashByMonth.get(period)??0)+Number(payment.amount));
+ }
+ assert.equal([...cashByMonth.values()].reduce((a,b)=>a+b,0),70000);
+ const lastMonth=[...cashByMonth.keys()].sort().at(-1);
+ const [year,monthNumber]=lastMonth.split("-").map(Number);
+ const emptyMonth=new Date(Date.UTC(year,monthNumber,1)).toISOString().slice(0,7);
+ assert.ok(!cashByMonth.has(emptyMonth));
+ // Retain the original December assertion, add all actual cash months and a proven empty month.
+ for(const period of new Set(["2026-12",...cashByMonth.keys(),emptyMonth])){
+  const cash=cashByMonth.get(period)??0;
+  await field(finance,"Mois").fill(period);
+  await finance.getByText("Loyers réellement encaissés hors avances : "+cash+" FCFA",{exact:true}).waitFor();
+  await field(finance,"Objectif mensuel d’encaissement des loyers").fill("50000");
+  await button(finance,"Enregistrer l’objectif").click();
+  await finance.getByText("Objectif atteint : "+Math.round(100*cash/50000)+"%",{exact:true}).waitFor();
+  assert.ok((await get()).month_targets.some(x=>x.month.slice(0,7)===period&&Number(x.rent_target)===50000),"target persisted for "+period);
+ }
+ console.log("LOYABLE_N4_MONTH_TARGET_CLOCK_INDEPENDENT_PASS");
+ await field(finance,"Mois").fill("2026-12");
  await finance.getByText("Propriétaires gérés",{exact:true}).click();await field(finance,"Nom du propriétaire").fill("Propriétaire fixture");
  await button(finance,"Ajouter le propriétaire").click();await finance.locator("p").filter({hasText:/^Propriétaire fixture$/}).waitFor();
  const owner=(await get()).principals.find(x=>x.name==="Propriétaire fixture").id;
