@@ -1,0 +1,1128 @@
+{
+  "method": "targeted delta search beyond previous app roots, path-only; not SQL semantics",
+  "result": [
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "truncated": false,
+      "paths": [
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-assertions.sql",
+          "sha": "c0ceb9296e05e8e68b555ad7453e6e2fe14f72fe",
+          "size": 4173
+        },
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-schema.sql",
+          "sha": "0b486a1f4d5f564503fc319122aa9a09d8b6a4c5",
+          "size": 6268
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/RACCORDEMENT_HEBERGE.md",
+          "sha": "92db166cc92536aebe66b98a46dfc60dba411905",
+          "size": 13529
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/README.md",
+          "sha": "d6441716393ef54451a9401936a511f7287559ce",
+          "size": 7186
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/adapter.mjs",
+          "sha": "131a791c28880a0132ed77a506e7ef4bee9feed4",
+          "size": 7084
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/adapter.test.mjs",
+          "sha": "688b2a5afa90fe8f0667b5fac7e9ddd6f5cbb557",
+          "size": 9002
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/local-device.sh",
+          "sha": "5a756f7d09511d24e73acdd4b09aa976acd6a69f",
+          "size": 299
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/local-index.ts",
+          "sha": "88924768284c10a3b14dfca9c9f702844d9233a2",
+          "size": 427
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/local-live.test.mjs",
+          "sha": "9759d1804d17cfad83b500e821946bb25b40fe47",
+          "size": 22437
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/schema.sql",
+          "sha": "72a3b4a5770e4d7a4d47febf021de03ea02fb8ea",
+          "size": 11984
+        },
+        {
+          "path": "docs/apps/zipple/n1/hosted/rollback-recipe.sql",
+          "sha": "bd325ff2a219e70ee179033c033d2c56f6c88105",
+          "size": 8488
+        },
+        {
+          "path": "docs/apps/zipple/n1/postgres-fixture.sql",
+          "sha": "44ee7f01039b9a61c35ed5c487ff4491d32bf759",
+          "size": 1497
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk1-boundary.sql",
+          "sha": "fed4bf8b8c7f63c0d42f61aaa7fdf330292201fd",
+          "size": 3067
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk2-choices-pricing.sql",
+          "sha": "2d61475aef62d82a137eeb62ea966924f03f1960",
+          "size": 28124
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk2-core.sql",
+          "sha": "179a3ffca1d83b0a785f35c2b8840920fe002912",
+          "size": 35899
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk2-formulas.sql",
+          "sha": "d3cb99f5abec86a170e0b1da3910a74807b68a14",
+          "size": 20847
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk2-group-pay.sql",
+          "sha": "c79b81e993c7fe5de82f23a9b7daa83f626e0cf5",
+          "size": 7510
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk2-operational-roles.sql",
+          "sha": "8679b4930be102deb9196082a7451677036da78c",
+          "size": 47493
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk2-queue.sql",
+          "sha": "74d5b92ede62796d9064aa906276730f8336bd7d",
+          "size": 14622
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-braise.sql",
+          "sha": "9e1e4cbc64a5b0807502db4d48291cd0b7c9cda5",
+          "size": 11209
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-cash.sql",
+          "sha": "db5e5e00fe389e332e14b5cbabda4b20dee1b001",
+          "size": 19477
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-commercial-notes.sql",
+          "sha": "f7b27d1114f16ba0d6832bf440dac0174dd1087a",
+          "size": 28385
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-controls.sql",
+          "sha": "83c753441a26e6748f98b225ff113dff0fd2a228",
+          "size": 19817
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-credit.sql",
+          "sha": "e78fc206c590a44f0f9452b54ee0ae22416be840",
+          "size": 41128
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-direct-sale.sql",
+          "sha": "5dc9c849c285248c20a66e2cc41a4318f92e6f4f",
+          "size": 11422
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-documents.sql",
+          "sha": "e257fb2a2f385c850f496b0a790c08b4660cdf8b",
+          "size": 13260
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-expiry.sql",
+          "sha": "6904b7030b6d68c50733c88cc7a67cac077bc7a8",
+          "size": 17411
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-financial-statements.sql",
+          "sha": "66763c477d70fb575c490d814d0553a0a566a89c",
+          "size": 16457
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-intermediates.sql",
+          "sha": "30109f620edb4ed96fb302f5f7114b250e4aff2f",
+          "size": 6151
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-inventory-gains.sql",
+          "sha": "9862e0e4b2faaf351afdde73b5025d0fdc6dd46b",
+          "size": 9905
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-ledger-split.sql",
+          "sha": "e80baab8937b02bab2ac70ed387ab943062e85c5",
+          "size": 9963
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-ledger.sql",
+          "sha": "5bbc03436a8cad73d4202049148ff8fd07433498",
+          "size": 11304
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-offline.sql",
+          "sha": "9ab9102973e239547ce246933afd2b1c0e734248",
+          "size": 8287
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-outflows.sql",
+          "sha": "c617750247d85843fde297ef8a47b2b2dd582ba6",
+          "size": 19804
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-prepared-transfer.sql",
+          "sha": "998f3976197b748d27582c95b5f09344c6fb535a",
+          "size": 12090
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-purchase-consolidation.sql",
+          "sha": "1d150238a8e1efa5c268ee87247d1d3ea293d546",
+          "size": 14688
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-supplier-returns.sql",
+          "sha": "91543b13a2d980ba8e0aeae378d44c5cb3275b71",
+          "size": 15951
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-tax.sql",
+          "sha": "510787b42e88a04114da9aa129a7f2b201d92767",
+          "size": 8055
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-treasury-reconciliation.sql",
+          "sha": "05c95d090c9c7de2604fe4e32c1ccbb56a52d5bf",
+          "size": 6670
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-weighted-preparation.sql",
+          "sha": "7b9cd60be86ca20f00b418b0d1ddcd060e0148db",
+          "size": 9151
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk4-5-workspaces.sql",
+          "sha": "7a5fc356cedc83a88d8f199f7f6a18760323062b",
+          "size": 29417
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk4-commerce.sql",
+          "sha": "fb7472e46941f1f2eeac3310e117b76f6de6dd1a",
+          "size": 59891
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk5-hr.sql",
+          "sha": "21a51a3786bd66d82c10184ef7f84f2088c469d5",
+          "size": 27877
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/containers.sql",
+          "sha": "094dde67d3619233b252bc96caed006b39fbb167",
+          "size": 10921
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/customer-service.sql",
+          "sha": "eefe0ced41a034f70823070eee552ceb503f5547",
+          "size": 15529
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/guest-receipt.sql",
+          "sha": "f9013afeda5adf2e53a146dda37314aaf7073f1c",
+          "size": 3309
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/inventory-finance.sql",
+          "sha": "1f7446bc350a9314896be8d9a4e38c9ffb839fc4",
+          "size": 28950
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/operations.sql",
+          "sha": "62e91877d65b841b46bb7835ed731e9958cdc8f0",
+          "size": 18177
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/pilotage.sql",
+          "sha": "b0dbb91230210989506a3b8b891c614d6790d667",
+          "size": 4375
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/procurement.sql",
+          "sha": "c310724710e800e0efdc2180b9102dcc3c5d6beb",
+          "size": 17257
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/schema.sql",
+          "sha": "5d6c345c0f21d0ab8a773a20778bbf5023964dda",
+          "size": 21881
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/transfers.sql",
+          "sha": "3822f302a0ac5cebe6d1b7cbf6bfa960cb8e98b9",
+          "size": 11039
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/server/bootik/payment-index.mjs",
+          "sha": "3a0df25db9140e1de775895e567d530f9efa5047",
+          "size": 2109
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/server/bootik/payment-worker.mjs",
+          "sha": "c487665d9ea55a9f37af5d2304cb27fc23c3bc9f",
+          "size": 1853
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/bootik/apps/server/bootik/stock-import.mjs",
+          "sha": "c4ae200e0b502f17d2c388445d7c5d04eeb34127",
+          "size": 5525
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/bootik/docs/bootik-n0/payment-grants.sql",
+          "sha": "2d2fc7b417a2d1377c63c7bf1f180b7e6a55f1d4",
+          "size": 2761
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/grillad/supabase/drafts/grillad_connect_pairs_v1.sql",
+          "sha": "1be4582e17bc087636bda4b6ba0b3b48561799d5",
+          "size": 3429
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/grillad/supabase/drafts/grillad_connect_tenders_v1.sql",
+          "sha": "e22dd33b5779b7dba8bf0b3bdda15dcf66ec2bfd",
+          "size": 5535
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/grillad/supabase/drafts/grillad_connect_v1.sql",
+          "sha": "d55a65a833906d33e4c45eedb3599cabfb975564",
+          "size": 19389
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/src/lib/server/delivery-routing.ts",
+          "sha": "b29cdd7b29faab1155c8eeee5858e384828d81af",
+          "size": 6731
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/migrations/20261106170000_livreur_stock_preparation_gate.sql",
+          "sha": "9a29e6f3804102bea98933c5609223699685764c",
+          "size": 5697
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/migrations/20261113190429_delivery_payment_intent_destination_snapshot.sql",
+          "sha": "f78e12ca8e75249285874c5934c693b64ca980b5",
+          "size": 20843
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/migrations/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+          "sha": "1475bdaa79de88ae3946230368d0b0763d053e75",
+          "size": 13505
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/migrations/20261115140000_delivery_driver_active_pharmacy_scope.sql",
+          "sha": "55c06e5bc1d7a6e2f98018036d30136801952df9",
+          "size": 3844
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/tests/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+          "sha": "f1557fc1b4176007bd9de283cc9a724ecbabcedf",
+          "size": 2577
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/tests/20261115140000_delivery_driver_active_pharmacy_scope.sql",
+          "sha": "b17f6579b040eff0234e4d1002cc4f0e4394af4b",
+          "size": 1903
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/tests/20261117144000_delivery_pos_stock_debit_replay.sql",
+          "sha": "44c7de758125da33449b76e4a72d4c35558a1fe9",
+          "size": 11697
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/activity-notifications-assertions.sql",
+          "sha": "350d956795ead92188092e4bfb934062b29a06f9",
+          "size": 5895
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/activity-notifications-candidate.sql",
+          "sha": "15d660b61d718cbabbc339a23e1cf5d9d3d9cc4d",
+          "size": 11893
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/attendance-assertions.sql",
+          "sha": "754f7f38d291b8c3edb8584fd226163b5e85508a",
+          "size": 5103
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/attendance-candidate.sql",
+          "sha": "dc6dcf91437cf90a0eb99d6158ec960199e2b136",
+          "size": 2385
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/evidence-policy-assertions.sql",
+          "sha": "faaf79472d4fe7c207056279f30baea809f90226",
+          "size": 4123
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/evidence-policy-candidate.sql",
+          "sha": "67bcef267157aeb4045926f1cffc78cb27e09b4b",
+          "size": 5590
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/evidence-share-assertions.sql",
+          "sha": "f91241a362cfd6fa49cca6d5c439e9a8db1b2b43",
+          "size": 4173
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/evidence-share-candidate.sql",
+          "sha": "f8a48464b30c19a2c65540dc70204bc9e002689d",
+          "size": 8145
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/gateway-ingest-assertions.sql",
+          "sha": "0ee2f48ab82c968f31b02d75b034dee4695de0e9",
+          "size": 5754
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/gateway-ingest-candidate.sql",
+          "sha": "65b696e73e032039122654bb813f213ddce19432",
+          "size": 6698
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/support-attachment-assertions.sql",
+          "sha": "ea17aca19924c9c6831aa7e0b1a330f409b18a4f",
+          "size": 5923
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/support-attachment-candidate.sql",
+          "sha": "bf06444d95ea2e294ff603f47dcacb3bc47b6a1c",
+          "size": 6101
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/services/docs/naxa-services/NAXA_SERVICES_SUPPORT_SECURITY_BRIDGE_CANDIDATE.sql",
+          "sha": "6da43cd25623c37016126c51028567d9062e46d9",
+          "size": 5953
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/services/docs/naxa-services/NAXA_SERVICES_SUPPORT_SECURITY_BRIDGE_TEST.sql",
+          "sha": "c9d369fe5eeffae2784cf57abbad6b41e3b1a69a",
+          "size": 7195
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-attendance-cleanup/contract.ts",
+          "sha": "df42d23e9a51c16c6e3d085d871f6ba1a673e86b",
+          "size": 2729
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-attendance-cleanup/contract_test.ts",
+          "sha": "d09224fbbf93112c033494366837cc2735a81e2e",
+          "size": 2238
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-auth/scope_contract.ts",
+          "sha": "d67fbe60011e4b76f8b2ef60c3c12b80e8096c3b",
+          "size": 2987
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-auth/subscription_credit_contract.ts",
+          "sha": "1930a75cdf6bb3fd5b4d1152570ecf9545747901",
+          "size": 1910
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-auth/subscription_credit_contract_test.ts",
+          "sha": "136725ea39cdc860ffdd1f79244c7b21d1f16535",
+          "size": 1349
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-notifications/notification_contract.ts",
+          "sha": "eaacb7800bfcaf1ad3347e38c87241f9c89e70eb",
+          "size": 5237
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/services/supabase/functions/naxa-services-referrals/referral_contract.ts",
+          "sha": "4ef4cd845832f810c7326424128c7a76daad0833",
+          "size": 907
+        }
+      ]
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "truncated": false,
+      "paths": [
+        {
+          "path": "apps/web/loyable/functions/recording/[id].ts",
+          "sha": "4a7da5e363c546366b8a9100d63b4b2bf572865c",
+          "size": 1152
+        },
+        {
+          "path": "apps/web/loyable/functions/session/[action].ts",
+          "sha": "1374609d86a1bb5402200342c6797983f0a70854",
+          "size": 545
+        },
+        {
+          "path": "docs/loyable/qualification/backend-isolation.sql",
+          "sha": "eefd4c2e94616f3c43c79f841aa468b2c4620d54",
+          "size": 6661
+        },
+        {
+          "path": "docs/loyable/qualification/n1-auth/schema.sql",
+          "sha": "d1a63df19cd673c573c35d30f7a68ebe9bd0ce39",
+          "size": 21393
+        },
+        {
+          "path": "docs/loyable/qualification/n2/schema.sql",
+          "sha": "8c701f561e58854047c4dc0c7a501ad59cbee879",
+          "size": 30473
+        },
+        {
+          "path": "docs/loyable/qualification/n2/test.sql",
+          "sha": "d7fa461e6f8026cafd853760d5a0afa8ae47f245",
+          "size": 12629
+        },
+        {
+          "path": "docs/loyable/qualification/n3/schema.sql",
+          "sha": "7f98baea3d7a5eee4ef16851e2da2649c6ead6f6",
+          "size": 2144
+        },
+        {
+          "path": "docs/loyable/qualification/n3/storage.sql",
+          "sha": "c8a35e6b71ce7faa333bcfcab5693f476ad6b710",
+          "size": 392
+        },
+        {
+          "path": "docs/loyable/qualification/n3/test.sql",
+          "sha": "32c5c143ac615af36b7863cc7458b50d54963e69",
+          "size": 2347
+        },
+        {
+          "path": "docs/loyable/qualification/n4/all-acl.sql",
+          "sha": "8859a65ec401e63eeeb3d68ca30a847f2afa71c4",
+          "size": 1589
+        },
+        {
+          "path": "docs/loyable/qualification/n4/schema.sql",
+          "sha": "22204b1472935a709d9be96e1f7b18bfb1851967",
+          "size": 186346
+        },
+        {
+          "path": "docs/loyable/qualification/n4/test.sql",
+          "sha": "3b930884f703b6a1043d627db7878ee9324a6cca",
+          "size": 79508
+        },
+        {
+          "path": "docs/loyable/qualification/n5/application-test.sql",
+          "sha": "64f43e7e1f914e4f6b52d3d52ea9e712fcbf601a",
+          "size": 29752
+        },
+        {
+          "path": "docs/loyable/qualification/n5/schema.sql",
+          "sha": "356a728b5ccbed85ac6d4d07deaa04e9809a52eb",
+          "size": 54490
+        },
+        {
+          "path": "docs/loyable/qualification/n5/test.sql",
+          "sha": "0af4f934aeb102592d06fa01a48f4d9ea2cf5267",
+          "size": 5112
+        },
+        {
+          "path": "docs/loyable/qualification/n6/gemini-hosted-preflight.sql",
+          "sha": "b3d5f7d148b98fc38c28f8aee0c1fa7a2e8548f8",
+          "size": 1085
+        },
+        {
+          "path": "docs/loyable/qualification/n6/maintenance-test.sql",
+          "sha": "167f7d7fedc6462a21f5e712ce5fe0ee524e9666",
+          "size": 11404
+        },
+        {
+          "path": "docs/loyable/qualification/n6/naxa-central-receiver.sql",
+          "sha": "c764ed35dc26f042cb54e15f307abdf285800b5f",
+          "size": 6079
+        },
+        {
+          "path": "docs/loyable/qualification/n6/naxa-services-receiver.sql",
+          "sha": "ae1cb481b13795480842fcbaab3a92eef4147e9d",
+          "size": 22164
+        },
+        {
+          "path": "docs/loyable/qualification/n6/schema-preflight.sql",
+          "sha": "92a079c94fe80932d97102138f44c4947deacaf2",
+          "size": 6194
+        },
+        {
+          "path": "docs/loyable/qualification/n6/schema.sql",
+          "sha": "635741b60dccfc1ad5973ccadce55f44f4241d59",
+          "size": 159393
+        },
+        {
+          "path": "docs/loyable/qualification/n6/services-bridge-test.sql",
+          "sha": "9694f01801737f45f3e18547177c35c8c5d0a859",
+          "size": 12202
+        },
+        {
+          "path": "docs/loyable/qualification/n6/technical-test.sql",
+          "sha": "e31dff900f22159372f4eccb2592572b48c6ac05",
+          "size": 32893
+        }
+      ]
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "truncated": false,
+      "paths": [
+        {
+          "path": "docs/naxa-security/contracts/activity-notifications-assertions.sql",
+          "sha": "350d956795ead92188092e4bfb934062b29a06f9",
+          "size": 5895
+        },
+        {
+          "path": "docs/naxa-security/contracts/activity-notifications-candidate.sql",
+          "sha": "15d660b61d718cbabbc339a23e1cf5d9d3d9cc4d",
+          "size": 11893
+        },
+        {
+          "path": "docs/naxa-security/contracts/alarm-assertions.sql",
+          "sha": "cce5a1064d2771f67e570bd7f04b8464677e7da1",
+          "size": 4167
+        },
+        {
+          "path": "docs/naxa-security/contracts/alarm-candidate.sql",
+          "sha": "68779f630d876643c9d07bce10252e43c06f344a",
+          "size": 8491
+        },
+        {
+          "path": "docs/naxa-security/contracts/asset-tracker-assertions.sql",
+          "sha": "e03f1713434937c24564edc3ac542c19615b14fa",
+          "size": 4289
+        },
+        {
+          "path": "docs/naxa-security/contracts/asset-tracker-candidate.sql",
+          "sha": "9b5b57084af7b4e097f01b7c9dd9d6bcf479fb96",
+          "size": 10422
+        },
+        {
+          "path": "docs/naxa-security/contracts/attendance-assertions.sql",
+          "sha": "754f7f38d291b8c3edb8584fd226163b5e85508a",
+          "size": 5103
+        },
+        {
+          "path": "docs/naxa-security/contracts/attendance-candidate.sql",
+          "sha": "dc6dcf91437cf90a0eb99d6158ec960199e2b136",
+          "size": 2385
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-access-assertions.sql",
+          "sha": "39c2bc376cffa214c4f957b4f57c732a95e03856",
+          "size": 4603
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-access-candidate.sql",
+          "sha": "f673ce62ae504592b4c4d0612c40a31a7e5a43d2",
+          "size": 6471
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-export-candidate.sql",
+          "sha": "7aa9ff27c0f71420b5183796f4c369872e18725c",
+          "size": 3167
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-page-assertions.sql",
+          "sha": "63734e0e9193fe9532eb61f80b2a27b2ed905637",
+          "size": 3873
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-page-candidate.sql",
+          "sha": "22081590ccb50384d6d827f627f8c82e066206cb",
+          "size": 2341
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-retention-assertions.sql",
+          "sha": "dba1a87a4df102e1044d2a0815dcadf40cc6f1ff",
+          "size": 3133
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-retention-candidate.sql",
+          "sha": "0ee38d0a7de31e1a51326b4e32ad2c83e678f62a",
+          "size": 3618
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-timeline-assertions.sql",
+          "sha": "a444cee01080683a79f24c8c30123fe75911cb27",
+          "size": 2867
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-timeline-candidate.sql",
+          "sha": "7880eb65700c9492a547fdf8a3204734082a2c46",
+          "size": 1251
+        },
+        {
+          "path": "docs/naxa-security/contracts/backend-assertions.sql",
+          "sha": "955689fede5177095cda065d3a44569545ac7348",
+          "size": 2436
+        },
+        {
+          "path": "docs/naxa-security/contracts/backend-candidate.sql",
+          "sha": "3f437d637cd6efdf9c5f30917a12f580e71e8599",
+          "size": 4409
+        },
+        {
+          "path": "docs/naxa-security/contracts/billing-status-assertions.sql",
+          "sha": "b24130fc7b3e9f76e292443cfb6930e4d973a1de",
+          "size": 3814
+        },
+        {
+          "path": "docs/naxa-security/contracts/billing-status-candidate.sql",
+          "sha": "10b3736a4dfda865bb7965b8b4849be5df160c05",
+          "size": 2967
+        },
+        {
+          "path": "docs/naxa-security/contracts/browser-db-fixture.sql",
+          "sha": "f9c386af596a49a83afd0eae4d13e9336cbb775a",
+          "size": 10518
+        },
+        {
+          "path": "docs/naxa-security/contracts/business-catalog-assertions.sql",
+          "sha": "54886b9b0be56734351f84bc75507c749616421b",
+          "size": 4210
+        },
+        {
+          "path": "docs/naxa-security/contracts/business-catalog-candidate.sql",
+          "sha": "8e8b36d40d15cdb4583d1b62e3a986f2547cb54f",
+          "size": 10464
+        },
+        {
+          "path": "docs/naxa-security/contracts/case-report-assertions.sql",
+          "sha": "9a6d8e51b14e816a00b19ee202d2a31a41485bf8",
+          "size": 6487
+        },
+        {
+          "path": "docs/naxa-security/contracts/case-report-candidate.sql",
+          "sha": "81096286e1b04d226e1c2f00e51b6da2603d0851",
+          "size": 13784
+        },
+        {
+          "path": "docs/naxa-security/contracts/control-environment-assertions.sql",
+          "sha": "33a67f19f53f41785463e822a143df46d74639ef",
+          "size": 2893
+        },
+        {
+          "path": "docs/naxa-security/contracts/control-environment-candidate.sql",
+          "sha": "67e316893fe6f231cb4b891dced282e5de1117c7",
+          "size": 5799
+        },
+        {
+          "path": "docs/naxa-security/contracts/db-fixture.sql",
+          "sha": "be8fbb82ca69bc347169d65e615cb81aab43818e",
+          "size": 375
+        },
+        {
+          "path": "docs/naxa-security/contracts/device-provision-assertions.sql",
+          "sha": "bf777098e6056d705cfbb6051b13cfe0cf681f7a",
+          "size": 4048
+        },
+        {
+          "path": "docs/naxa-security/contracts/device-provision-candidate.sql",
+          "sha": "3ac8ebf90ef16f06ba372da145aaccc86cd35175",
+          "size": 8542
+        },
+        {
+          "path": "docs/naxa-security/contracts/diagnostic-correlation-assertions.sql",
+          "sha": "4245f7115a456a9e96a696d268147072e24f0430",
+          "size": 5604
+        },
+        {
+          "path": "docs/naxa-security/contracts/diagnostic-correlation-candidate.sql",
+          "sha": "8c846e5e5c6af8d2429f72abfaa78d411ee98fb6",
+          "size": 8735
+        },
+        {
+          "path": "docs/naxa-security/contracts/erp-execution-assertions.sql",
+          "sha": "6864312a200ded4d3b8f67ff00863aa17df864e7",
+          "size": 7156
+        },
+        {
+          "path": "docs/naxa-security/contracts/erp-execution-candidate.sql",
+          "sha": "500c533a088512189f5ed6807d2550916d7e17ea",
+          "size": 12142
+        },
+        {
+          "path": "docs/naxa-security/contracts/evidence-inventory-assertions.sql",
+          "sha": "2bfae9781cdef749999caa4317d35ae348ac8b85",
+          "size": 3623
+        },
+        {
+          "path": "docs/naxa-security/contracts/evidence-inventory-candidate.sql",
+          "sha": "70e8dad398abdd214fe31a355729ce34ec753aca",
+          "size": 3975
+        },
+        {
+          "path": "docs/naxa-security/contracts/evidence-policy-assertions.sql",
+          "sha": "faaf79472d4fe7c207056279f30baea809f90226",
+          "size": 4123
+        },
+        {
+          "path": "docs/naxa-security/contracts/evidence-policy-candidate.sql",
+          "sha": "67bcef267157aeb4045926f1cffc78cb27e09b4b",
+          "size": 5590
+        },
+        {
+          "path": "docs/naxa-security/contracts/evidence-share-assertions.sql",
+          "sha": "f91241a362cfd6fa49cca6d5c439e9a8db1b2b43",
+          "size": 4173
+        },
+        {
+          "path": "docs/naxa-security/contracts/evidence-share-candidate.sql",
+          "sha": "f8a48464b30c19a2c65540dc70204bc9e002689d",
+          "size": 8145
+        },
+        {
+          "path": "docs/naxa-security/contracts/extended-report-assertions.sql",
+          "sha": "15afca282742fdf2ed4c82d1ad366d75b0acd630",
+          "size": 3998
+        },
+        {
+          "path": "docs/naxa-security/contracts/extended-report-candidate.sql",
+          "sha": "fec05e59bfe13125b075e2e6aa5821596800075d",
+          "size": 12784
+        },
+        {
+          "path": "docs/naxa-security/contracts/field-operations-assertions.sql",
+          "sha": "6b589f9c028f5ee4af0caa3d4afaaec49e0aa80e",
+          "size": 11619
+        },
+        {
+          "path": "docs/naxa-security/contracts/field-operations-candidate.sql",
+          "sha": "370f38942e8543b890e3f2e268c3d152dd0e9c86",
+          "size": 20008
+        },
+        {
+          "path": "docs/naxa-security/contracts/gateway-ingest-assertions.sql",
+          "sha": "0ee2f48ab82c968f31b02d75b034dee4695de0e9",
+          "size": 5754
+        },
+        {
+          "path": "docs/naxa-security/contracts/gateway-ingest-candidate.sql",
+          "sha": "65b696e73e032039122654bb813f213ddce19432",
+          "size": 6698
+        },
+        {
+          "path": "docs/naxa-security/contracts/integration-boundary-assertions.sql",
+          "sha": "3e3e3adea92516bc07bedbcda92369f63a534006",
+          "size": 3864
+        },
+        {
+          "path": "docs/naxa-security/contracts/integration-boundary-candidate.sql",
+          "sha": "584d5a9a98af3efbe28d0e9e6151be1cc3266bc6",
+          "size": 2301
+        },
+        {
+          "path": "docs/naxa-security/contracts/livecare-assertions.sql",
+          "sha": "a694f7d793285090b0ef9fedafb4328b6f336404",
+          "size": 8849
+        },
+        {
+          "path": "docs/naxa-security/contracts/livecare-candidate.sql",
+          "sha": "82365ea4d607ff41fd97de1c5126110c16a2ac88",
+          "size": 13291
+        },
+        {
+          "path": "docs/naxa-security/contracts/media-issue-assertions.sql",
+          "sha": "9fc785050ba3e4115cf7b723d1e06331d304454d",
+          "size": 5324
+        },
+        {
+          "path": "docs/naxa-security/contracts/media-issue-candidate.sql",
+          "sha": "16c1872b296238fceb7a735c7a7854c2685f8a89",
+          "size": 4681
+        },
+        {
+          "path": "docs/naxa-security/contracts/media-manage-assertions.sql",
+          "sha": "a738ba4f1f0e54c7398ff62bbe883187fa3c9773",
+          "size": 4014
+        },
+        {
+          "path": "docs/naxa-security/contracts/media-manage-candidate.sql",
+          "sha": "09affeb8080de1d4abeec70b826eb2595dbc53b7",
+          "size": 4882
+        },
+        {
+          "path": "docs/naxa-security/contracts/module-requests-assertions.sql",
+          "sha": "d4bbfa0072d5f27f9bdbd8acdb681d930fe5edc6",
+          "size": 8675
+        },
+        {
+          "path": "docs/naxa-security/contracts/module-requests-candidate.sql",
+          "sha": "c3148f4d468433c5b4a85ea0cda7561c3390c50e",
+          "size": 5411
+        },
+        {
+          "path": "docs/naxa-security/contracts/module-review-assertions.sql",
+          "sha": "0b1e0e2d4b0786fd2fa172ffe25b093c958fbda0",
+          "size": 4820
+        },
+        {
+          "path": "docs/naxa-security/contracts/module-review-candidate.sql",
+          "sha": "3db59475d4e4801c2a4bc156bc2c917490849d9f",
+          "size": 3788
+        },
+        {
+          "path": "docs/naxa-security/contracts/operations-assertions.sql",
+          "sha": "3bf0667f86ff6795930f14023c1055294d79ea33",
+          "size": 3703
+        },
+        {
+          "path": "docs/naxa-security/contracts/operations-candidate.sql",
+          "sha": "71c4a2b4548f8f3a395c73fa0d4a71113461714e",
+          "size": 2698
+        },
+        {
+          "path": "docs/naxa-security/contracts/presence-exception-assertions.sql",
+          "sha": "db0d83f1aab9e5e69534436eb65a56d651ceee1d",
+          "size": 5637
+        },
+        {
+          "path": "docs/naxa-security/contracts/presence-exception-candidate.sql",
+          "sha": "fd4ab63498daab290d12edfab14527ba87503782",
+          "size": 6861
+        },
+        {
+          "path": "docs/naxa-security/contracts/presence-qr-assertions.sql",
+          "sha": "494e49786f808d9b4af677164fc38137f937e487",
+          "size": 4452
+        },
+        {
+          "path": "docs/naxa-security/contracts/presence-qr-candidate.sql",
+          "sha": "80304e71582b7c00a75e552dbedbb2930c33244d",
+          "size": 8478
+        },
+        {
+          "path": "docs/naxa-security/contracts/presence-report-assertions.sql",
+          "sha": "3268a5d99f2113dbd76fd7ed75a69462725a5540",
+          "size": 5592
+        },
+        {
+          "path": "docs/naxa-security/contracts/presence-report-candidate.sql",
+          "sha": "505bf1b322f9c3532bb674278967be92e146e1ef",
+          "size": 6177
+        },
+        {
+          "path": "docs/naxa-security/contracts/safety-source-assertions.sql",
+          "sha": "cbf1621a4e6a9d32e1f7ec4fbf4c3a0f07000111",
+          "size": 5969
+        },
+        {
+          "path": "docs/naxa-security/contracts/safety-source-candidate.sql",
+          "sha": "1eeaa519521efa5112d62303e5377dbfce1e3b24",
+          "size": 9940
+        },
+        {
+          "path": "docs/naxa-security/contracts/service-execution-assertions.sql",
+          "sha": "885d4381465a3c24bc89a5e94924240137d57e7c",
+          "size": 9483
+        },
+        {
+          "path": "docs/naxa-security/contracts/service-execution-candidate.sql",
+          "sha": "e5da38324813b2a6986a0c612c598b00bb36a706",
+          "size": 11799
+        },
+        {
+          "path": "docs/naxa-security/contracts/support-attachment-assertions.sql",
+          "sha": "ea17aca19924c9c6831aa7e0b1a330f409b18a4f",
+          "size": 5923
+        },
+        {
+          "path": "docs/naxa-security/contracts/support-attachment-candidate.sql",
+          "sha": "bf06444d95ea2e294ff603f47dcacb3bc47b6a1c",
+          "size": 6101
+        },
+        {
+          "path": "docs/naxa-security/contracts/support-roster-assertions.sql",
+          "sha": "f87bbe10aaa5a36f18efe0f1cfaca4def7c257c2",
+          "size": 5175
+        },
+        {
+          "path": "docs/naxa-security/contracts/support-roster-candidate.sql",
+          "sha": "0e7890fb19825859b5d1c1c6d34e99bab2f2b3b3",
+          "size": 3369
+        },
+        {
+          "path": "docs/naxa-security/contracts/trust-services-assertions.sql",
+          "sha": "79dc594bf5bf34922520bbb51dac10ce173aa235",
+          "size": 9169
+        },
+        {
+          "path": "docs/naxa-security/contracts/trust-services-candidate.sql",
+          "sha": "9bddcd9e8a22618ada06d2017adc0c6b95b0b705",
+          "size": 16802
+        },
+        {
+          "path": "docs/naxa-security/contracts/visitor-lifecycle-assertions.sql",
+          "sha": "c65cba694d05858aeddb64bed8e7c26e59304974",
+          "size": 6572
+        },
+        {
+          "path": "docs/naxa-security/contracts/visitor-lifecycle-candidate.sql",
+          "sha": "f2529769e5ba1857adfe7e91f4713562db716c10",
+          "size": 5759
+        },
+        {
+          "path": "docs/naxa-security/contracts/visitor-pass-assertions.sql",
+          "sha": "7ecba953b86bf76c2b9b9d0ef39f13397a730ca4",
+          "size": 8310
+        },
+        {
+          "path": "docs/naxa-security/contracts/visitor-pass-candidate.sql",
+          "sha": "5297e3f6142af50f6bc792f55b80319cb824acc1",
+          "size": 7729
+        }
+      ]
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "truncated": false,
+      "paths": [
+        {
+          "path": "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/capacity-and-suspended-history.sql",
+          "sha": "4d8d0fc220b4dcaeec78fb25e44bbf3225f73d6b",
+          "size": 3425
+        },
+        {
+          "path": "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/invitation-links.sql",
+          "sha": "6b44c535ce2e0b773995d5e5542ddc243408e20b",
+          "size": 6175
+        },
+        {
+          "path": "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/mandate-integrity.sql",
+          "sha": "7d31f6774ce27ccb6ea52a553ee34a29b2ae1fa9",
+          "size": 3193
+        },
+        {
+          "path": "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/private-storage.sql",
+          "sha": "304992e0a55baa29b8977a006fd178aae3b2c08d",
+          "size": 769
+        },
+        {
+          "path": "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/schema-extension.sql",
+          "sha": "ae727bd2cccb966bfa266fc9560ab2193ef9b968",
+          "size": 20472
+        },
+        {
+          "path": "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/schema.sql",
+          "sha": "fdaeef858643fe71be4f10e1137f87f061ceb1f1",
+          "size": 15557
+        },
+        {
+          "path": "docs/cotiz/b2/candidat-2026-11-29/finance.sql",
+          "sha": "f83246c75614097feda34770b6003c1fae7ba224",
+          "size": 197158
+        },
+        {
+          "path": "docs/cotiz/b2/draw-candidate/draw.sql",
+          "sha": "93882b22c5a1f916a08efb43615452e459d2963e",
+          "size": 4291
+        },
+        {
+          "path": "docs/cotiz/b2/qualification-draw-meeting/meeting.sql",
+          "sha": "6f41d5095abe18f26e98ef025ae4f66fea6671d2",
+          "size": 9972
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/completion.sql",
+          "sha": "9225f23b5a57c2a03f7213308aebbf3d509722e7",
+          "size": 37986
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/governance.sql",
+          "sha": "2f626227c112e6ae0ac4808ed05484490a0a2480",
+          "size": 31961
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/mandates-formula.sql",
+          "sha": "f292d0d3243d3b230c287dbb7aa3b38074b9c677",
+          "size": 9961
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/page-read-model.sql",
+          "sha": "428624558f7d021870e9d8a010f631c4d5314e69",
+          "size": 5771
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/residual-paths.sql",
+          "sha": "3d8990280202b1b7bd990fb6caa12adf73edba4e",
+          "size": 9667
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/secret-collector.sql",
+          "sha": "c7dcbc371e1a1124c303987bcf67fe8affeb1ce5",
+          "size": 4320
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/secret-issuer.sql",
+          "sha": "b195dce8d4f58843c559df55e3357e8e0cdc9af6",
+          "size": 5241
+        },
+        {
+          "path": "docs/cotiz/b3/qualification-metier/seed.sql",
+          "sha": "bd00815ae7a8b4e6a963d89e3162e5774675c508",
+          "size": 2192
+        },
+        {
+          "path": "docs/cotiz/b3/qualification-tech/collector.sql",
+          "sha": "61231d1b169f0f1dbbfbe648fdf6c6f4014f190c",
+          "size": 1743
+        },
+        {
+          "path": "docs/cotiz/b3/qualification-tech/identity.sql",
+          "sha": "b32d027c47e6e56d199583853db305074b176cf8",
+          "size": 7124
+        },
+        {
+          "path": "supabase/drafts/cotiz/01-schema.sql",
+          "sha": "fdaeef858643fe71be4f10e1137f87f061ceb1f1",
+          "size": 15557
+        },
+        {
+          "path": "supabase/drafts/cotiz/02-schema-extension.sql",
+          "sha": "ae727bd2cccb966bfa266fc9560ab2193ef9b968",
+          "size": 20472
+        },
+        {
+          "path": "supabase/drafts/cotiz/03-private-storage.sql",
+          "sha": "304992e0a55baa29b8977a006fd178aae3b2c08d",
+          "size": 769
+        },
+        {
+          "path": "supabase/drafts/cotiz/04-capacity-and-suspended-history.sql",
+          "sha": "4d8d0fc220b4dcaeec78fb25e44bbf3225f73d6b",
+          "size": 3425
+        },
+        {
+          "path": "supabase/drafts/cotiz/05-invitation-links.sql",
+          "sha": "6b44c535ce2e0b773995d5e5542ddc243408e20b",
+          "size": 6175
+        },
+        {
+          "path": "supabase/drafts/cotiz/06-mandate-integrity.sql",
+          "sha": "7d31f6774ce27ccb6ea52a553ee34a29b2ae1fa9",
+          "size": 3193
+        },
+        {
+          "path": "supabase/drafts/cotiz/07-finance.sql",
+          "sha": "f83246c75614097feda34770b6003c1fae7ba224",
+          "size": 197158
+        },
+        {
+          "path": "supabase/functions/cotiz-gateway/index.ts",
+          "sha": "1f9f44ad01650c8f3242497baaf4b6fa3d0198fc",
+          "size": 42369
+        }
+      ]
+    }
+  ]
+}

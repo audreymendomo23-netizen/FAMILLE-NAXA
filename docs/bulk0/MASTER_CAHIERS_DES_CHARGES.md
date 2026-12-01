@@ -15,3 +15,8 @@ Statut : 16 fichiers récupérés intégralement par API et indexés; titres CDC
 | COTIZ | dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3 | docs/cahiers-des-charges/COTIZ_360_V2_1.md — 02036c68145cdeeb9c16d7de6d02d1a3fd776dc2, 2271 | docs/cotiz/COTIZ_CONTINUITE.md — d2d70da1b725d73eae96fabb46d9b1d669dbb212, 852 |
 
 Compléments prioritaires : deux CDC LOYABLE, extension WideMeet (branche docs), COTIZ prompt maître (blob 2db0e818738b92b6e54b97f6e68631e38829e2e7, 89 lignes, lecture partielle à finir), registre des décisions, continuité famille, NAXA historique et JOBLY. Consigner plages effectivement analysées et exigences atomiques, sans recopier les sources.
+
+## 01/12 — Compléments LOYABLE/WIDEMEET
+- LOYABLE architectures/responsables/associés : docs/loyable/LOYABLE_CAHIER_DES_CHARGES_ARCHITECTURES_RESPONSABLES_ASSOCIES.md, SHA app 71264df36d23806cc55e46e47427264d3a2126b3, blob a89abbd8ff3303a8ac72b33f1f4e8d90e01caf64, lignes 1–97 lues intégralement. ARC-01–04, RES-01–06, ASC-01–08, matrice serveur §6 et sept groupes de recettes §8; architecture indépendante des parts, titulaire seul habilité à créer/déléguer, associé lecture seule, plafonds/assiette/Premium non inventés.
+- LOYABLE maintenance/interconnexion : même SHA, blob 9a63e2fc2a6c207b1d7c931aa3059697a9a29d28, 1602 lignes; index des titres récupéré (pas de lecture intégrale). Priorités §11 contrats, §28 Drive, §37 Auth, §40–42 architecture et marketplace.
+- WIDEMEET extension entreprise : a75468bacc86a7855773cccf8a0a1811460b59af, blob cfe96b3595d4456f0369ba64f6bf8f43f2e827e9, 98 lignes; titres restants indexés seulement. Arbitrages postérieurs 28/11 à lire avant choix V2. Aucune extension activée.

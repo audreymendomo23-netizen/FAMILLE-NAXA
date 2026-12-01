@@ -1,0 +1,704 @@
+{
+  "date": "2026-12-01",
+  "method": "static Gradle declarations; no credentials or env values retained; no build executed",
+  "results": [
+    {
+      "app": "naxa-services",
+      "ref": "ab29e110",
+      "path": "apps/android/naxa-services/build.gradle.kts",
+      "blob": "7e5bfce9682c58ab4b852670f31fc291a4ec35a2",
+      "lines": 117,
+      "matches": [
+        {
+          "line": 2,
+          "code": "id(\"com.android.application\")"
+        },
+        {
+          "line": 3,
+          "code": "id(\"org.jetbrains.kotlin.android\")"
+        },
+        {
+          "line": 4,
+          "code": "id(\"org.jetbrains.kotlin.plugin.compose\")"
+        },
+        {
+          "line": 5,
+          "code": "id(\"com.google.devtools.ksp\")"
+        },
+        {
+          "line": 9,
+          "code": "namespace = \"cm.naxa.naxaservices\""
+        },
+        {
+          "line": 10,
+          "code": "compileSdk = 35"
+        },
+        {
+          "line": 13,
+          "code": "applicationId = \"cm.naxa.naxaservices\""
+        },
+        {
+          "line": 14,
+          "code": "minSdk = 26"
+        },
+        {
+          "line": 15,
+          "code": "targetSdk = 35"
+        },
+        {
+          "line": 16,
+          "code": "versionCode = 2"
+        },
+        {
+          "line": 17,
+          "code": "versionName = \"0.2.0\""
+        },
+        {
+          "line": 18,
+          "code": "testInstrumentationRunner = \"androidx.test.runner.AndroidJUnitRunner\""
+        },
+        {
+          "line": 27,
+          "code": "buildConfigField(\"String\", \"AUTH_FUNCTION_URL\", \"\\\"\" + authUrl + \"\\\"\")"
+        },
+        {
+          "line": 28,
+          "code": "buildConfigField(\"String\", \"REFERRALS_FUNCTION_URL\", \"\\\"\" + referralsUrl + \"\\\"\")"
+        },
+        {
+          "line": 29,
+          "code": "buildConfigField(\"String\", \"ACCOUNTING_FUNCTION_URL\", \"\\\"\" + accountingUrl + \"\\\"\")"
+        },
+        {
+          "line": 30,
+          "code": "buildConfigField(\"String\", \"SUPABASE_ANON_KEY\", \"\\\"\" + anonKey + \"\\\"\")"
+        },
+        {
+          "line": 40,
+          "code": "buildConfigField(\"String\", \"FIREBASE_APP_ID\", \"\\\"\" + firebaseAppId + \"\\\"\")"
+        },
+        {
+          "line": 41,
+          "code": "buildConfigField(\"String\", \"FIREBASE_PROJECT_ID\", \"\\\"\" + firebaseProjectId + \"\\\"\")"
+        },
+        {
+          "line": 42,
+          "code": "buildConfigField(\"String\", \"FIREBASE_SENDER_ID\", \"\\\"\" + firebaseSenderId + \"\\\"\")"
+        },
+        {
+          "line": 45,
+          "code": "buildConfigField(\"boolean\", \"SUPPLIER_SYNC_ENABLED\", supplierSyncEnabled.toString())"
+        },
+        {
+          "line": 47,
+          "code": "buildConfigField(\"boolean\", \"ROSTER_ENABLED\", rosterEnabled.toString())"
+        },
+        {
+          "line": 48,
+          "code": "buildConfigField(\"boolean\", \"COMMISSION_RECONCILIATION_ENABLED\", ((project.findProperty(\"NS_ENABLE_COMMISSION_RECONCILIATION\") as? String ?: \"false\").equals(\"true\", ignoreCase = true)).toString())"
+        },
+        {
+          "line": 50,
+          "code": "buildConfigField(\"boolean\", \"BRIEFING_ENABLED\", briefingEnabled.toString())"
+        },
+        {
+          "line": 52,
+          "code": "buildConfigField(\"boolean\", \"MEETINGS_ENABLED\", meetingsEnabled.toString())"
+        },
+        {
+          "line": 54,
+          "code": "buildConfigField(\"boolean\", \"ATTENDANCE_ENABLED\", attendanceEnabled.toString())"
+        },
+        {
+          "line": 55,
+          "code": "buildConfigField(\"boolean\", \"BILLING_SETTLEMENT_ENABLED\", ((project.findProperty(\"NS_ENABLE_BILLING_V23\") as? String ?: \"false\").equals(\"true\", ignoreCase = true)).toString())"
+        },
+        {
+          "line": 60,
+          "code": "buildConfigField(\"String\", \"SUPABASE_PROJECT_REF\", \"\\\"\" + configuredProjectRef + \"\\\"\")"
+        },
+        {
+          "line": 61,
+          "code": "buildConfigField(\"String\", \"FAMILY_SUPABASE_PROJECT_REF\", \"\\\"\" + familyProjectRef + \"\\\"\")"
+        },
+        {
+          "line": 65,
+          "code": "sourceCompatibility = JavaVersion.VERSION_17"
+        },
+        {
+          "line": 66,
+          "code": "targetCompatibility = JavaVersion.VERSION_17"
+        },
+        {
+          "line": 81,
+          "code": "buildConfigField(\"boolean\", \"ATTENDANCE_ENABLED\", \"true\")"
+        },
+        {
+          "line": 83,
+          "code": "buildConfigField(\"boolean\", feature, \"false\")"
+        },
+        {
+          "line": 88,
+          "code": "compose = true"
+        },
+        {
+          "line": 89,
+          "code": "buildConfig = true"
+        },
+        {
+          "line": 95,
+          "code": "implementation(platform(\"androidx.compose:compose-bom:2024.10.01\"))"
+        },
+        {
+          "line": 96,
+          "code": "implementation(\"androidx.activity:activity-compose:1.9.3\")"
+        },
+        {
+          "line": 97,
+          "code": "implementation(\"androidx.compose.ui:ui\")"
+        },
+        {
+          "line": 98,
+          "code": "implementation(\"androidx.compose.ui:ui-tooling-preview\")"
+        },
+        {
+          "line": 99,
+          "code": "implementation(\"androidx.compose.material3:material3\")"
+        },
+        {
+          "line": 100,
+          "code": "implementation(project(\":core-android\"))"
+        },
+        {
+          "line": 101,
+          "code": "implementation(platform(\"com.google.firebase:firebase-bom:35.2.0\"))"
+        },
+        {
+          "line": 102,
+          "code": "implementation(\"com.google.firebase:firebase-messaging\")"
+        },
+        {
+          "line": 103,
+          "code": "implementation(\"androidx.room:room-runtime:2.8.5\")"
+        },
+        {
+          "line": 104,
+          "code": "implementation(\"net.zetetic:sqlcipher-android:4.10.0\")"
+        },
+        {
+          "line": 105,
+          "code": "implementation(\"androidx.room:room-ktx:2.8.5\")"
+        },
+        {
+          "line": 106,
+          "code": "implementation(\"androidx.work:work-runtime-ktx:2.9.1\")"
+        },
+        {
+          "line": 107,
+          "code": "implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1\")"
+        },
+        {
+          "line": 108,
+          "code": "ksp(\"androidx.room:room-compiler:2.8.5\")"
+        },
+        {
+          "line": 109,
+          "code": "testImplementation(\"junit:junit:4.13.2\")"
+        },
+        {
+          "line": 110,
+          "code": "testImplementation(\"org.json:json:20240303\")"
+        },
+        {
+          "line": 111,
+          "code": "androidTestImplementation(\"androidx.test.ext:junit:1.2.1\")"
+        },
+        {
+          "line": 112,
+          "code": "androidTestImplementation(\"androidx.test:runner:1.6.2\")"
+        },
+        {
+          "line": 113,
+          "code": "androidTestImplementation(platform(\"androidx.compose:compose-bom:2024.10.01\"))"
+        },
+        {
+          "line": 114,
+          "code": "androidTestImplementation(\"androidx.compose.ui:ui-test-junit4\")"
+        },
+        {
+          "line": 115,
+          "code": "androidTestImplementation(\"androidx.test:core-ktx:1.6.1\")"
+        }
+      ],
+      "vars": [
+        {
+          "line": 19,
+          "name": "NS_AUTH_FUNCTION_URL"
+        },
+        {
+          "line": 21,
+          "name": "NS_SUPABASE_ANON_KEY"
+        },
+        {
+          "line": 23,
+          "name": "NS_REFERRALS_FUNCTION_URL"
+        },
+        {
+          "line": 25,
+          "name": "NS_ACCOUNTING_FUNCTION_URL"
+        },
+        {
+          "line": 31,
+          "name": "NS_FIREBASE_API_KEY"
+        },
+        {
+          "line": 33,
+          "name": "NS_FIREBASE_APP_ID"
+        },
+        {
+          "line": 35,
+          "name": "NS_FIREBASE_PROJECT_ID"
+        },
+        {
+          "line": 37,
+          "name": "NS_FIREBASE_SENDER_ID"
+        },
+        {
+          "line": 43,
+          "name": "NS_ENABLE_SUPPLIER_SYNC"
+        },
+        {
+          "line": 46,
+          "name": "NS_ENABLE_ROSTER"
+        },
+        {
+          "line": 48,
+          "name": "NS_ENABLE_COMMISSION_RECONCILIATION"
+        },
+        {
+          "line": 49,
+          "name": "NS_ENABLE_BRIEFING"
+        },
+        {
+          "line": 51,
+          "name": "NS_ENABLE_MEETINGS"
+        },
+        {
+          "line": 53,
+          "name": "NS_ENABLE_ATTENDANCE"
+        },
+        {
+          "line": 55,
+          "name": "NS_ENABLE_BILLING_V23"
+        },
+        {
+          "line": 56,
+          "name": "NS_SUPABASE_PROJECT_REF"
+        },
+        {
+          "line": 58,
+          "name": "NS_FAMILY_SUPABASE_PROJECT_REF"
+        },
+        {
+          "line": 71,
+          "name": "NAXA_SERVICES_RELEASE_STORE_FILE"
+        },
+        {
+          "line": 72,
+          "name": "NAXA_SERVICES_RELEASE_STORE_PASSWORD"
+        },
+        {
+          "line": 73,
+          "name": "NAXA_SERVICES_RELEASE_KEY_ALIAS"
+        },
+        {
+          "line": 74,
+          "name": "NAXA_SERVICES_RELEASE_KEY_PASSWORD"
+        }
+      ]
+    },
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "path": "apps/android/zipple/build.gradle.kts",
+      "blob": "c1b60e40bcde205cd1b7a7eed3c0ed878a413468",
+      "lines": 13,
+      "matches": [],
+      "vars": [
+        {
+          "line": 2,
+          "name": "ZIPPLE_API_URL"
+        },
+        {
+          "line": 2,
+          "name": "ZIPPLE_BUSINESS_API_URL"
+        }
+      ]
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "path": "apps/android/loyable/build.gradle.kts",
+      "blob": "e6321964596b79dfa0551c8b674a4fecb5272764",
+      "lines": 38,
+      "matches": [],
+      "vars": [
+        {
+          "line": 7,
+          "name": "LOYABLE_FIREBASE_"
+        },
+        {
+          "line": 21,
+          "name": "LOYABLE_SIGNING_"
+        },
+        {
+          "line": 37,
+          "name": "LOYABLE_AUTH_URL"
+        },
+        {
+          "line": 37,
+          "name": "LOYABLE_PUBLIC_KEY"
+        },
+        {
+          "line": 37,
+          "name": "LOYABLE_MARKETPLACE_URL"
+        }
+      ]
+    },
+    {
+      "app": "grillad",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/build.gradle.kts",
+      "blob": "a023f29a0a9e53f712855fd79bf8e849b435d1ea",
+      "lines": 20,
+      "matches": [],
+      "vars": [
+        {
+          "line": 3,
+          "name": "GRILLAD_LOCAL_RECIPE"
+        },
+        {
+          "line": 4,
+          "name": "GITHUB_ACTIONS"
+        },
+        {
+          "line": 4,
+          "name": "GITHUB_REPOSITORY"
+        },
+        {
+          "line": 4,
+          "name": "GITHUB_REF"
+        },
+        {
+          "line": 4,
+          "name": "GRILLAD_CI_LOCAL"
+        },
+        {
+          "line": 5,
+          "name": "GRILLAD_API_URL"
+        },
+        {
+          "line": 6,
+          "name": "GRILLAD_PUBLIC_KEY"
+        },
+        {
+          "line": 7,
+          "name": "GRILLAD_DISTRIBUTION"
+        },
+        {
+          "line": 11,
+          "name": "GRILLAD_FIREBASE_PROJECT"
+        },
+        {
+          "line": 12,
+          "name": "GRILLAD_FIREBASE_SENDER"
+        },
+        {
+          "line": 13,
+          "name": "GRILLAD_FIREBASE_APP_ID"
+        },
+        {
+          "line": 14,
+          "name": "GRILLAD_FIREBASE_API_KEY"
+        }
+      ]
+    },
+    {
+      "app": "widemeet",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "apps/android/widemeet/build.gradle.kts",
+      "blob": "ff2ec8accf54b9dd03d56d3944ac3f5846373ea9",
+      "lines": 3,
+      "matches": [],
+      "vars": [
+        {
+          "line": 2,
+          "name": "WM_AUTH_FUNCTION_URL"
+        },
+        {
+          "line": 2,
+          "name": "WM_MEDIA_ENABLED"
+        },
+        {
+          "line": 2,
+          "name": "WM_CONNECT_ENABLED"
+        },
+        {
+          "line": 2,
+          "name": "WM_PUSH_ENABLED"
+        },
+        {
+          "line": 2,
+          "name": "WM_FIREBASE_"
+        },
+        {
+          "line": 2,
+          "name": "WM_CHAT_MEDIA_ENABLED"
+        },
+        {
+          "line": 2,
+          "name": "WM_SIGNUP_TEST"
+        },
+        {
+          "line": 2,
+          "name": "WM_SUPPORT_RECOVERY_ENABLED"
+        },
+        {
+          "line": 2,
+          "name": "WM_RECOVERY_ENABLED"
+        },
+        {
+          "line": 2,
+          "name": "WM_REPORTS_ENABLED"
+        },
+        {
+          "line": 2,
+          "name": "WM_EXTERNAL_ENABLED"
+        },
+        {
+          "line": 2,
+          "name": "WM_NOTICES_ENABLED"
+        },
+        {
+          "line": 2,
+          "name": "WM_PRESENCE_ENABLED"
+        },
+        {
+          "line": 2,
+          "name": "WM_RECORDING_STORAGE_ENABLED"
+        },
+        {
+          "line": 2,
+          "name": "WM_SERIES_ENABLED"
+        },
+        {
+          "line": 2,
+          "name": "WM_MINUTES_ENABLED"
+        }
+      ]
+    },
+    {
+      "app": "bootik",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "apps/android/bootik/build.gradle.kts",
+      "blob": "3714cedc7651a685cde6a3b857c92517459aab7f",
+      "lines": 53,
+      "matches": [
+        {
+          "line": 2,
+          "code": "id(\"com.android.application\")"
+        },
+        {
+          "line": 3,
+          "code": "id(\"org.jetbrains.kotlin.android\")"
+        },
+        {
+          "line": 4,
+          "code": "id(\"org.jetbrains.kotlin.plugin.compose\")"
+        },
+        {
+          "line": 5,
+          "code": "id(\"org.jetbrains.kotlin.kapt\")"
+        },
+        {
+          "line": 9,
+          "code": "namespace = \"cm.naxa.bootik\""
+        },
+        {
+          "line": 10,
+          "code": "compileSdk = 35"
+        },
+        {
+          "line": 13,
+          "code": "applicationId = \"cm.naxa.bootik\""
+        },
+        {
+          "line": 14,
+          "code": "minSdk = 26"
+        },
+        {
+          "line": 15,
+          "code": "targetSdk = 35"
+        },
+        {
+          "line": 18,
+          "code": "buildConfigField(\"String\", \"BOOTIK_API_URL\", \"\\\"$apiUrl\\\"\")"
+        },
+        {
+          "line": 19,
+          "code": "versionCode = 1"
+        },
+        {
+          "line": 20,
+          "code": "versionName = \"0.1.0\""
+        },
+        {
+          "line": 21,
+          "code": "testInstrumentationRunner = \"androidx.test.runner.AndroidJUnitRunner\""
+        },
+        {
+          "line": 25,
+          "code": "sourceCompatibility = JavaVersion.VERSION_17"
+        },
+        {
+          "line": 26,
+          "code": "targetCompatibility = JavaVersion.VERSION_17"
+        },
+        {
+          "line": 34,
+          "code": "implementation(platform(\"androidx.compose:compose-bom:2024.10.01\"))"
+        },
+        {
+          "line": 35,
+          "code": "implementation(\"androidx.activity:activity-compose:1.9.3\")"
+        },
+        {
+          "line": 36,
+          "code": "implementation(\"androidx.compose.ui:ui\")"
+        },
+        {
+          "line": 37,
+          "code": "implementation(\"androidx.compose.ui:ui-tooling-preview\")"
+        },
+        {
+          "line": 38,
+          "code": "implementation(\"androidx.compose.material3:material3\")"
+        },
+        {
+          "line": 39,
+          "code": "implementation(project(\":core-android\"))"
+        },
+        {
+          "line": 40,
+          "code": "implementation(\"androidx.work:work-runtime-ktx:2.9.1\")"
+        },
+        {
+          "line": 41,
+          "code": "implementation(\"androidx.room:room-runtime:2.6.1\")"
+        },
+        {
+          "line": 42,
+          "code": "implementation(\"androidx.room:room-ktx:2.6.1\")"
+        },
+        {
+          "line": 43,
+          "code": "implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\")"
+        },
+        {
+          "line": 46,
+          "code": "testImplementation(\"junit:junit:4.13.2\")"
+        },
+        {
+          "line": 47,
+          "code": "androidTestImplementation(platform(\"androidx.compose:compose-bom:2024.10.01\"))"
+        },
+        {
+          "line": 48,
+          "code": "androidTestImplementation(\"androidx.test.ext:junit:1.2.1\")"
+        },
+        {
+          "line": 49,
+          "code": "androidTestImplementation(\"androidx.test:runner:1.6.2\")"
+        },
+        {
+          "line": 50,
+          "code": "androidTestImplementation(\"androidx.compose.ui:ui-test-junit4\")"
+        }
+      ],
+      "vars": [
+        {
+          "line": 16,
+          "name": "bootikApiUrl"
+        }
+      ]
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "apps/android/naxa-security/build.gradle.kts",
+      "blob": "59f916ff6aba5345c5350528f4a8bf81b4846a16",
+      "lines": 7,
+      "matches": [],
+      "vars": [
+        {
+          "line": 2,
+          "name": "securityPublishableKey"
+        },
+        {
+          "line": 4,
+          "name": "securityMediaOrigin"
+        }
+      ]
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "path": "apps/android/cotiz/build.gradle.kts",
+      "blob": "04017c6401bcab43d412e1ed2a6b460aba4554de",
+      "lines": 8,
+      "matches": [],
+      "vars": [
+        {
+          "line": 4,
+          "name": "cotizB1Endpoint"
+        },
+        {
+          "line": 4,
+          "name": "cotizDrawUrl"
+        },
+        {
+          "line": 4,
+          "name": "cotizTermsVersion"
+        },
+        {
+          "line": 4,
+          "name": "cotizInviteUrl"
+        },
+        {
+          "line": 4,
+          "name": "cotizKycApproved"
+        },
+        {
+          "line": 4,
+          "name": "cotizKycUploadApproved"
+        },
+        {
+          "line": 4,
+          "name": "cotizB3PagePreview"
+        },
+        {
+          "line": 4,
+          "name": "cotizPinMin"
+        },
+        {
+          "line": 4,
+          "name": "cotizPinAttempts"
+        },
+        {
+          "line": 4,
+          "name": "cotizPinLockMs"
+        }
+      ]
+    }
+  ]
+}

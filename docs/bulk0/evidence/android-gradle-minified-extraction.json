@@ -1,0 +1,436 @@
+{
+  "method": "token extraction independent of minified Gradle line layout; names only; not runtime proof",
+  "results": [
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "path": "apps/android/zipple/build.gradle.kts",
+      "blob": "c1b60e40bcde205cd1b7a7eed3c0ed878a413468",
+      "matches": [
+        [
+          "namespace",
+          "cm.naxa.zipple"
+        ],
+        [
+          "compileSdk",
+          "35"
+        ],
+        [
+          "applicationId",
+          "cm.naxa.zipple"
+        ],
+        [
+          "minSdk",
+          "26"
+        ],
+        [
+          "targetSdk",
+          "35"
+        ],
+        [
+          "versionCode",
+          "1"
+        ],
+        [
+          "versionName",
+          "0.1.0"
+        ]
+      ],
+      "deps": [
+        "androidx.compose:compose-bom:2024.10.01",
+        "androidx.activity:activity-compose:1.9.3",
+        "androidx.compose.ui:ui",
+        "androidx.compose.material3:material3",
+        "com.google.zxing:core:3.5.3",
+        "androidx.room:room-runtime:2.6.1",
+        "androidx.room:room-ktx:2.6.1",
+        "androidx.room:room-compiler:2.6.1",
+        "junit:junit:4.13.2",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1",
+        "androidx.fragment:fragment-ktx:1.8.5",
+        "androidx.work:work-runtime-ktx:2.9.1",
+        "androidx.compose.ui:ui-test-junit4",
+        "androidx.test.ext:junit:1.2.1",
+        "androidx.test:runner:1.6.2",
+        "com.google.mlkit:text-recognition:16.0.1",
+        "com.google.android.gms:play-services-auth:22.0.0"
+      ],
+      "builds": [
+        "ZIPPLE_API_URL",
+        "ZIPPLE_BUSINESS_API_URL"
+      ],
+      "properties": [
+        "ZIPPLE_API_URL",
+        "ZIPPLE_BUSINESS_API_URL"
+      ]
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "path": "apps/android/loyable/build.gradle.kts",
+      "blob": "e6321964596b79dfa0551c8b674a4fecb5272764",
+      "matches": [
+        [
+          "namespace",
+          "cm.naxa.loyable"
+        ],
+        [
+          "compileSdk",
+          "35"
+        ],
+        [
+          "applicationId",
+          "cm.naxa.loyable"
+        ],
+        [
+          "minSdk",
+          "26"
+        ],
+        [
+          "targetSdk",
+          "35"
+        ],
+        [
+          "versionCode",
+          "1"
+        ],
+        [
+          "versionName",
+          "0.1.0"
+        ]
+      ],
+      "deps": [
+        "com.google.android.gms:play-services-auth:22.0.0",
+        "io.github.webrtc-sdk:android:150.7871.08",
+        "androidx.media3:media3-exoplayer:1.5.1",
+        "androidx.media3:media3-exoplayer-hls:1.5.1",
+        "androidx.media3:media3-ui:1.5.1",
+        "com.google.firebase:firebase-bom:33.7.0",
+        "com.google.firebase:firebase-messaging",
+        "androidx.test.ext:junit:1.2.1",
+        "androidx.test:runner:1.6.2",
+        "androidx.test:core:1.6.1",
+        "androidx.compose:compose-bom:2024.10.01",
+        "androidx.compose.ui:ui-test-junit4",
+        "com.google.zxing:core:3.5.3",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1",
+        "junit:junit:4.13.2",
+        "androidx.activity:activity-compose:1.9.3",
+        "androidx.compose.ui:ui",
+        "androidx.compose.material3:material3",
+        "androidx.room:room-runtime:2.6.1",
+        "androidx.room:room-ktx:2.6.1",
+        "androidx.room:room-compiler:2.6.1"
+      ],
+      "builds": [
+        "LOYABLE_GOOGLE_DRIVE_ANDROID_CLIENT_ID",
+        "LOYABLE_AUTH_URL",
+        "LOYABLE_PUBLIC_KEY",
+        "LOYABLE_MARKETPLACE_URL"
+      ],
+      "properties": [
+        "LOYABLE_FIREBASE_",
+        "LOYABLE_SIGNING_",
+        "LOYABLE_AUTH_URL",
+        "LOYABLE_PUBLIC_KEY",
+        "LOYABLE_MARKETPLACE_URL"
+      ]
+    },
+    {
+      "app": "grillad",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "apps/android/grillad/build.gradle.kts",
+      "blob": "a023f29a0a9e53f712855fd79bf8e849b435d1ea",
+      "matches": [
+        [
+          "namespace",
+          "cm.naxa.grillad"
+        ],
+        [
+          "compileSdk",
+          "35"
+        ],
+        [
+          "applicationId",
+          "cm.naxa.grillad"
+        ],
+        [
+          "minSdk",
+          "26"
+        ],
+        [
+          "targetSdk",
+          "35"
+        ],
+        [
+          "versionCode",
+          "1"
+        ],
+        [
+          "versionName",
+          "0.1.0"
+        ]
+      ],
+      "deps": [
+        "com.google.zxing:core:3.5.3",
+        "io.github.webrtc-sdk:android:125.6422.07",
+        "com.google.firebase:firebase-bom:35.2.0",
+        "com.google.firebase:firebase-messaging",
+        "androidx.compose:compose-bom:2024.10.01",
+        "androidx.activity:activity-compose:1.9.3",
+        "androidx.fragment:fragment-ktx:1.8.5",
+        "androidx.compose.ui:ui",
+        "androidx.compose.material3:material3",
+        "androidx.room:room-runtime:2.8.5",
+        "androidx.room:room-ktx:2.8.5",
+        "androidx.room:room-compiler:2.8.5",
+        "junit:junit:4.13.2",
+        "androidx.test.ext:junit:1.2.1",
+        "androidx.test:runner:1.6.2",
+        "androidx.compose.ui:ui-test-junit4"
+      ],
+      "builds": [
+        "GRILLAD_LOCAL_RECIPE",
+        "GRILLAD_FIREBASE_PROJECT",
+        "GRILLAD_FIREBASE_SENDER",
+        "GRILLAD_FIREBASE_APP_ID",
+        "GRILLAD_FIREBASE_API_KEY",
+        "GRILLAD_API_URL",
+        "GRILLAD_PUBLIC_KEY"
+      ],
+      "properties": [
+        "GRILLAD_LOCAL_RECIPE",
+        "GITHUB_ACTIONS",
+        "GITHUB_REPOSITORY",
+        "GITHUB_REF",
+        "GRILLAD_CI_LOCAL",
+        "GRILLAD_API_URL",
+        "GRILLAD_PUBLIC_KEY",
+        "GRILLAD_DISTRIBUTION",
+        "GRILLAD_FIREBASE_PROJECT",
+        "GRILLAD_FIREBASE_SENDER",
+        "GRILLAD_FIREBASE_APP_ID",
+        "GRILLAD_FIREBASE_API_KEY"
+      ]
+    },
+    {
+      "app": "widemeet",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "apps/android/widemeet/build.gradle.kts",
+      "blob": "ff2ec8accf54b9dd03d56d3944ac3f5846373ea9",
+      "matches": [
+        [
+          "namespace",
+          "cm.naxa.widemeet"
+        ],
+        [
+          "compileSdk",
+          "35"
+        ],
+        [
+          "applicationId",
+          "cm.naxa.widemeet"
+        ],
+        [
+          "minSdk",
+          "26"
+        ],
+        [
+          "targetSdk",
+          "35"
+        ],
+        [
+          "versionCode",
+          "1"
+        ],
+        [
+          "versionName",
+          "0.1.0"
+        ]
+      ],
+      "deps": [
+        "com.google.firebase:firebase-bom:35.2.0",
+        "com.google.firebase:firebase-messaging",
+        "com.journeyapps:zxing-android-embedded:4.3.0",
+        "io.livekit:livekit-android:2.11.0",
+        "androidx.compose:compose-bom:2024.10.01",
+        "androidx.activity:activity-compose:1.9.3",
+        "androidx.compose.ui:ui",
+        "androidx.compose.material3:material3",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1",
+        "junit:junit:4.13.2",
+        "androidx.test.ext:junit:1.2.1",
+        "androidx.test:runner:1.6.2",
+        "androidx.test:core-ktx:1.6.1",
+        "androidx.compose.ui:ui-test-junit4"
+      ],
+      "builds": [
+        "WIDEMEET_AUTH_URL",
+        "WIDEMEET_MEDIA_ENABLED",
+        "WIDEMEET_CONNECT_ENABLED",
+        "WIDEMEET_PUSH_ENABLED",
+        "WM_FIREBASE_",
+        "WIDEMEET_CHAT_MEDIA_ENABLED",
+        "WIDEMEET_SIGNUP_TEST",
+        "WIDEMEET_SUPPORT_RECOVERY_ENABLED",
+        "WIDEMEET_RECOVERY_ENABLED",
+        "WIDEMEET_REPORTS_ENABLED",
+        "WIDEMEET_EXTERNAL_ENABLED",
+        "WIDEMEET_NOTICES_ENABLED",
+        "WIDEMEET_PRESENCE_ENABLED",
+        "WIDEMEET_RECORDING_STORAGE_ENABLED",
+        "WIDEMEET_SERIES_ENABLED",
+        "WIDEMEET_MINUTES_ENABLED"
+      ],
+      "properties": [
+        "WM_AUTH_FUNCTION_URL",
+        "WM_MEDIA_ENABLED",
+        "WM_CONNECT_ENABLED",
+        "WM_PUSH_ENABLED",
+        "WM_FIREBASE_",
+        "WM_CHAT_MEDIA_ENABLED",
+        "WM_SIGNUP_TEST",
+        "WM_SUPPORT_RECOVERY_ENABLED",
+        "WM_RECOVERY_ENABLED",
+        "WM_REPORTS_ENABLED",
+        "WM_EXTERNAL_ENABLED",
+        "WM_NOTICES_ENABLED",
+        "WM_PRESENCE_ENABLED",
+        "WM_RECORDING_STORAGE_ENABLED",
+        "WM_SERIES_ENABLED",
+        "WM_MINUTES_ENABLED"
+      ]
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "apps/android/naxa-security/build.gradle.kts",
+      "blob": "59f916ff6aba5345c5350528f4a8bf81b4846a16",
+      "matches": [
+        [
+          "namespace",
+          "cm.naxa.naxasecurity"
+        ],
+        [
+          "compileSdk",
+          "35"
+        ],
+        [
+          "applicationId",
+          "cm.naxa.naxasecurity"
+        ],
+        [
+          "minSdk",
+          "26"
+        ],
+        [
+          "targetSdk",
+          "35"
+        ],
+        [
+          "versionCode",
+          "1"
+        ],
+        [
+          "versionName",
+          "0.1.0"
+        ]
+      ],
+      "deps": [
+        "androidx.test:runner:1.6.2",
+        "androidx.test.ext:junit:1.2.1",
+        "junit:junit:4.13.2",
+        "androidx.compose:compose-bom:2024.10.01",
+        "androidx.activity:activity-compose:1.9.3",
+        "androidx.compose.ui:ui",
+        "androidx.compose.material3:material3",
+        "com.journeyapps:zxing-android-embedded:4.3.0",
+        "androidx.room:room-runtime:2.6.1",
+        "androidx.room:room-ktx:2.6.1",
+        "androidx.room:room-compiler:2.6.1"
+      ],
+      "builds": [
+        "SECURITY_MEDIA_ORIGIN",
+        "SECURITY_PUBLISHABLE_KEY"
+      ],
+      "properties": [
+        "securityPublishableKey",
+        "securityMediaOrigin"
+      ]
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "path": "apps/android/cotiz/build.gradle.kts",
+      "blob": "04017c6401bcab43d412e1ed2a6b460aba4554de",
+      "matches": [
+        [
+          "namespace",
+          "cm.naxa.cotiz"
+        ],
+        [
+          "compileSdk",
+          "35"
+        ],
+        [
+          "applicationId",
+          "cm.naxa.cotiz"
+        ],
+        [
+          "minSdk",
+          "26"
+        ],
+        [
+          "targetSdk",
+          "35"
+        ],
+        [
+          "versionCode",
+          "1"
+        ],
+        [
+          "versionName",
+          "0.1.0"
+        ]
+      ],
+      "deps": [
+        "androidx.compose:compose-bom:2024.10.01",
+        "androidx.activity:activity-compose:1.9.3",
+        "androidx.compose.ui:ui",
+        "androidx.compose.material3:material3",
+        "com.google.zxing:core:3.5.3",
+        "androidx.biometric:biometric:1.1.0",
+        "androidx.room:room-runtime:2.6.1",
+        "androidx.room:room-ktx:2.6.1",
+        "androidx.room:room-compiler:2.6.1",
+        "androidx.compose.ui:ui-test-junit4",
+        "androidx.test:runner:1.6.2",
+        "androidx.test.ext:junit:1.2.1"
+      ],
+      "builds": [
+        "COTIZ_B1_ENDPOINT",
+        "COTIZ_DRAW_URL",
+        "COTIZ_INVITE_URL",
+        "COTIZ_KYC_APPROVED",
+        "COTIZ_KYC_UPLOAD_APPROVED",
+        "COTIZ_TERMS_VERSION",
+        "COTIZ_B3_PAGE_PREVIEW",
+        "COTIZ_PIN_MIN",
+        "COTIZ_PIN_ATTEMPTS",
+        "COTIZ_PIN_LOCK_MS"
+      ],
+      "properties": [
+        "cotizB1Endpoint",
+        "cotizDrawUrl",
+        "cotizTermsVersion",
+        "cotizInviteUrl",
+        "cotizKycApproved",
+        "cotizKycUploadApproved",
+        "cotizB3PagePreview",
+        "cotizPinMin",
+        "cotizPinAttempts",
+        "cotizPinLockMs"
+      ]
+    }
+  ]
+}

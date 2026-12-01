@@ -17,3 +17,11 @@ Reprendre C01–C10 de MASTER_CONTINUITE §4 sans les dupliquer. Éléments nouv
 - C21 COT-026 ancien vs arbitrage DRAW 30/11 dans prompt maître; respecter validation interne, P1–P6 et verrou B3; décision commerciale pas une preuve.
 - C22 WideMeet V2 +40 vs baseline, divergence +29/-2 et +29/-1 avec integration/product. Extension B7–B12 différée dans son propre CDC lignes 1–25. Ne pas activer de nouveaux modules par ancienneté du commit.
 - C23 87 chemins packages distincts, 8 avec blobs différents, 57 absents d'au moins une branche. Une égalité de nom n'est pas une égalité de code. Voir preuve différentielle et tests consommateurs.
+
+## 01/12 — Contradictions complémentaires
+- C24 : Android FAM-011 cible API37/BOM 2026.09.00 vs huit Gradle API35/min26/BOM 2024.10.01; conserver l'existant et vérifier résolution/tests avant migration, aucune montée de version BULK0.
+- C25 : Room/Firebase/WebRTC versions différentes entre cibles; éviter un alignement aveugle, inspecter contracts et compatibilité ABI.
+- C26 : l'ancien inventaire par racines omettait du SQL dans docs/apps/zipple, docs/loyable/qualification, docs/naxa-security/contracts et docs/cotiz. Voir evidence/backend-extended-paths.json; ne pas prendre les candidats locaux pour migrations déployées.
+- C27 : hébergé 182/182 tables public RLS activées ≠ permissions correctes; 4 vues à auditer, fonctions SECURITY DEFINER et grants à contrôler. Absence de match lexical RLS n'est pas preuve d'absence.
+- C28 : 0 routine prefix cotiz_/zipple_ malgré migrations/Edge ZIPPLE et migrations B1 COTIZ : nommage non exhaustif, qualifier signatures et schémas, pas d'inférence par préfixe.
+- C29 : LOYABLE CAP-36 0/4 RPC hébergées confirmé, pas de déploiement ni appel Gemini.

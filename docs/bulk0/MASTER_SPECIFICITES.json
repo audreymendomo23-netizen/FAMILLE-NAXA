@@ -38,5 +38,26 @@
       "Trust/solidarité/votes"
     ]
   },
-  "rule": "not exhaustive; use exact CDC references in next pass; no transfer of donor rights"
+  "rule": "not exhaustive; use exact CDC references in next pass; no transfer of donor rights",
+  "loyable_addendum": {
+    "source": {
+      "path": "docs/loyable/LOYABLE_CAHIER_DES_CHARGES_ARCHITECTURES_RESPONSABLES_ASSOCIES.md",
+      "sha": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "blob": "a89abbd8ff3303a8ac72b33f1f4e8d90e01caf64",
+      "lines": "1-97"
+    },
+    "axes": [
+      "mono/multi site",
+      "multi owners",
+      "multi associates"
+    ],
+    "manager": "existing manager role adapted with explicit delegation",
+    "associate": "Premium optional, business read-only, own financial projection only",
+    "pricing": "no new price until arbitrated",
+    "not_shared": [
+      "financial participation rules",
+      "tenant privacy",
+      "role and site scope"
+    ]
+  }
 }

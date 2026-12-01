@@ -1,0 +1,937 @@
+{
+  "method": "static lexical extraction of selected exact files; names and lines only; no runtime execution",
+  "result": [
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "path": "docs/apps/zipple/n1/backend/schema.sql",
+      "blob": "72a3b4a5770e4d7a4d47febf021de03ea02fb8ea",
+      "lines": 93,
+      "tables": [
+        {
+          "name": "public.zp_organizations",
+          "line": 3
+        },
+        {
+          "name": "public.zp_members",
+          "line": 4
+        },
+        {
+          "name": "public.zp_sites",
+          "line": 5
+        },
+        {
+          "name": "public.zp_site_scopes",
+          "line": 6
+        },
+        {
+          "name": "public.zp_sessions",
+          "line": 7
+        },
+        {
+          "name": "public.zp_rate_windows",
+          "line": 8
+        },
+        {
+          "name": "public.zp_recovery_requests",
+          "line": 9
+        },
+        {
+          "name": "public.zp_n1_receipts",
+          "line": 10
+        },
+        {
+          "name": "public.zp_recovery_operators",
+          "line": 11
+        },
+        {
+          "name": "public.zp_recovery_audit",
+          "line": 12
+        }
+      ],
+      "functions": [
+        {
+          "name": "public.zp_rate_limit",
+          "line": 21
+        },
+        {
+          "name": "public.zp_identity",
+          "line": 26
+        },
+        {
+          "name": "public.zp_issue",
+          "line": 30
+        },
+        {
+          "name": "public.zp_rotate",
+          "line": 37
+        },
+        {
+          "name": "public.zp_revoke",
+          "line": 44
+        },
+        {
+          "name": "public.zp_recovery",
+          "line": 47
+        },
+        {
+          "name": "public.zp_probe_receipt",
+          "line": 51
+        },
+        {
+          "name": "public.zp_admin_recovery_list",
+          "line": 59
+        },
+        {
+          "name": "public.zp_admin_recovery_begin",
+          "line": 64
+        },
+        {
+          "name": "public.zp_admin_recovery_finish",
+          "line": 77
+        }
+      ],
+      "policies": [],
+      "rls": [],
+      "rpc_calls": [],
+      "env_names": [],
+      "security_definer_count": 0,
+      "limitations": "lexical regex; dynamic names, comments, SQL overloads and definitions elsewhere not resolved"
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "path": "docs/loyable/qualification/n1-auth/schema.sql",
+      "blob": "d1a63df19cd673c573c35d30f7a68ebe9bd0ce39",
+      "lines": 171,
+      "tables": [
+        {
+          "name": "public.ly_auth_orgs",
+          "line": 3
+        },
+        {
+          "name": "public.ly_auth_accounts",
+          "line": 4
+        },
+        {
+          "name": "public.ly_auth_sites",
+          "line": 5
+        },
+        {
+          "name": "public.ly_auth_scopes",
+          "line": 6
+        },
+        {
+          "name": "public.ly_auth_devices",
+          "line": 7
+        },
+        {
+          "name": "public.ly_auth_rate",
+          "line": 8
+        },
+        {
+          "name": "public.ly_auth_recovery",
+          "line": 9
+        },
+        {
+          "name": "public.ly_auth_operators",
+          "line": 26
+        },
+        {
+          "name": "public.ly_auth_legal_documents",
+          "line": 27
+        },
+        {
+          "name": "public.ly_auth_legal_acceptances",
+          "line": 28
+        },
+        {
+          "name": "public.ly_auth_audit",
+          "line": 32
+        },
+        {
+          "name": "public.ly_auth_personal_tenants",
+          "line": 82
+        },
+        {
+          "name": "public.ly_auth_tenant_memberships",
+          "line": 83
+        },
+        {
+          "name": "public.ly_auth_landlord_qr",
+          "line": 128
+        },
+        {
+          "name": "public.ly_auth_sticker_funding",
+          "line": 154
+        }
+      ],
+      "functions": [
+        {
+          "name": "public.ly_auth_rate_limit",
+          "line": 15
+        },
+        {
+          "name": "public.ly_auth_claim_refresh",
+          "line": 19
+        },
+        {
+          "name": "public.ly_auth_accept",
+          "line": 38
+        },
+        {
+          "name": "public.ly_auth_recovery_begin",
+          "line": 45
+        },
+        {
+          "name": "public.ly_auth_recovery_finish",
+          "line": 56
+        },
+        {
+          "name": "public.ly_auth_bootstrap_owner",
+          "line": 70
+        },
+        {
+          "name": "public.ly_auth_tenant_invite",
+          "line": 87
+        },
+        {
+          "name": "public.ly_auth_tenant_bootstrap",
+          "line": 98
+        },
+        {
+          "name": "public.ly_auth_tenant_transition",
+          "line": 109
+        },
+        {
+          "name": "public.ly_auth_landlord_qr_change",
+          "line": 132
+        },
+        {
+          "name": "public.ly_auth_sticker_funding_set",
+          "line": 158
+        }
+      ],
+      "policies": [],
+      "rls": [
+        {
+          "name": "public.ly_auth_landlord_qr",
+          "line": 129
+        },
+        {
+          "name": "public.ly_auth_sticker_funding",
+          "line": 155
+        }
+      ],
+      "rpc_calls": [],
+      "env_names": [],
+      "security_definer_count": 0,
+      "limitations": "lexical regex; dynamic names, comments, SQL overloads and definitions elsewhere not resolved"
+    },
+    {
+      "app": "grillad",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": "supabase/drafts/grillad_business_v1.sql",
+      "blob": "4920eb4226776aacad2740a43ec7a6179ccaa4a2",
+      "lines": 476,
+      "tables": [
+        {
+          "name": "grillad_private.enabled_sites",
+          "line": 7
+        },
+        {
+          "name": "grillad_private.items",
+          "line": 17
+        },
+        {
+          "name": "grillad_private.cash",
+          "line": 27
+        },
+        {
+          "name": "grillad_private.cash_recounts",
+          "line": 34
+        },
+        {
+          "name": "grillad_private.preparations",
+          "line": 42
+        },
+        {
+          "name": "grillad_private.stock_adjustments",
+          "line": 47
+        },
+        {
+          "name": "grillad_private.sales",
+          "line": 50
+        },
+        {
+          "name": "grillad_private.cash_receipts",
+          "line": 59
+        },
+        {
+          "name": "grillad_private.expenses",
+          "line": 66
+        },
+        {
+          "name": "grillad_private.purchases",
+          "line": 74
+        },
+        {
+          "name": "grillad_private.events",
+          "line": 83
+        },
+        {
+          "name": "grillad_private.targets",
+          "line": 88
+        },
+        {
+          "name": "grillad_private.dimension_targets",
+          "line": 96
+        }
+      ],
+      "functions": [
+        {
+          "name": "grillad_private.scope",
+          "line": 104
+        },
+        {
+          "name": "grillad_private.run",
+          "line": 133
+        },
+        {
+          "name": "grillad_private.snapshot",
+          "line": 401
+        },
+        {
+          "name": "grillad_private.workspace",
+          "line": 429
+        },
+        {
+          "name": "public.grillad_workspace",
+          "line": 438
+        },
+        {
+          "name": "public.grillad_action",
+          "line": 440
+        },
+        {
+          "name": "public.grillad_snapshot",
+          "line": 442
+        },
+        {
+          "name": "grillad_private.receipt",
+          "line": 453
+        },
+        {
+          "name": "public.grillad_receipt",
+          "line": 470
+        }
+      ],
+      "policies": [],
+      "rls": [
+        {
+          "name": "grillad_private.enabled_sites",
+          "line": 8
+        },
+        {
+          "name": "grillad_private.cash_recounts",
+          "line": 40
+        },
+        {
+          "name": "grillad_private.cash_receipts",
+          "line": 65
+        },
+        {
+          "name": "grillad_private.purchases",
+          "line": 82
+        },
+        {
+          "name": "grillad_private.items",
+          "line": 89
+        },
+        {
+          "name": "grillad_private.cash",
+          "line": 90
+        },
+        {
+          "name": "grillad_private.preparations",
+          "line": 91
+        },
+        {
+          "name": "grillad_private.stock_adjustments",
+          "line": 92
+        },
+        {
+          "name": "grillad_private.sales",
+          "line": 93
+        },
+        {
+          "name": "grillad_private.expenses",
+          "line": 94
+        },
+        {
+          "name": "grillad_private.events",
+          "line": 95
+        },
+        {
+          "name": "grillad_private.dimension_targets",
+          "line": 100
+        },
+        {
+          "name": "grillad_private.targets",
+          "line": 101
+        }
+      ],
+      "rpc_calls": [],
+      "env_names": [],
+      "security_definer_count": 5,
+      "limitations": "lexical regex; dynamic names, comments, SQL overloads and definitions elsewhere not resolved"
+    },
+    {
+      "app": "widemeet",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": "supabase/drafts/widemeet_n1_identity.sql",
+      "blob": "d7c64365a0dd80de7345af0bedcf9521a701268a",
+      "lines": 647,
+      "tables": [
+        {
+          "name": "public.wm_accounts",
+          "line": 5
+        },
+        {
+          "name": "public.wm_workspaces",
+          "line": 15
+        },
+        {
+          "name": "public.wm_memberships",
+          "line": 21
+        },
+        {
+          "name": "public.wm_device_sessions",
+          "line": 29
+        },
+        {
+          "name": "public.wm_auth_attempt_buckets",
+          "line": 102
+        },
+        {
+          "name": "public.wm_recovery_requests",
+          "line": 130
+        },
+        {
+          "name": "public.wm_registration_receipts",
+          "line": 153
+        },
+        {
+          "name": "public.wm_favorites",
+          "line": 257
+        },
+        {
+          "name": "public.wm_membership_invites",
+          "line": 264
+        },
+        {
+          "name": "public.wm_contact_groups",
+          "line": 281
+        },
+        {
+          "name": "public.wm_manager_assignments",
+          "line": 298
+        },
+        {
+          "name": "public.wm_profile_photos",
+          "line": 524
+        },
+        {
+          "name": "public.wm_recovery_keys",
+          "line": 565
+        }
+      ],
+      "functions": [
+        {
+          "name": "public.wm_issue_device_session",
+          "line": 53
+        },
+        {
+          "name": "public.wm_session_context",
+          "line": 67
+        },
+        {
+          "name": "public.wm_switch_workspace",
+          "line": 81
+        },
+        {
+          "name": "public.wm_reserve_auth_attempt",
+          "line": 110
+        },
+        {
+          "name": "public.wm_request_recovery",
+          "line": 140
+        },
+        {
+          "name": "public.wm_register_account",
+          "line": 170
+        },
+        {
+          "name": "public.wm_issue_verified_session",
+          "line": 200
+        },
+        {
+          "name": "public.wm_begin_password_change",
+          "line": 209
+        },
+        {
+          "name": "public.wm_finish_password_change",
+          "line": 229
+        },
+        {
+          "name": "public.wm_identity_action",
+          "line": 311
+        },
+        {
+          "name": "public.wm_attach_refresh",
+          "line": 485
+        },
+        {
+          "name": "public.wm_rotate_refresh",
+          "line": 502
+        },
+        {
+          "name": "public.wm_profile_photo",
+          "line": 532
+        },
+        {
+          "name": "public.wm_enroll_recovery_key",
+          "line": 582
+        },
+        {
+          "name": "public.wm_begin_key_recovery",
+          "line": 598
+        },
+        {
+          "name": "public.wm_prepare_key_recovery_write",
+          "line": 621
+        },
+        {
+          "name": "public.wm_finish_key_recovery",
+          "line": 631
+        }
+      ],
+      "policies": [],
+      "rls": [
+        {
+          "name": "public.wm_accounts",
+          "line": 46
+        },
+        {
+          "name": "public.wm_workspaces",
+          "line": 47
+        },
+        {
+          "name": "public.wm_memberships",
+          "line": 48
+        },
+        {
+          "name": "public.wm_device_sessions",
+          "line": 49
+        },
+        {
+          "name": "public.wm_auth_attempt_buckets",
+          "line": 107
+        },
+        {
+          "name": "public.wm_recovery_requests",
+          "line": 137
+        },
+        {
+          "name": "public.wm_registration_receipts",
+          "line": 167
+        },
+        {
+          "name": "public.wm_favorites",
+          "line": 276
+        },
+        {
+          "name": "public.wm_membership_invites",
+          "line": 277
+        },
+        {
+          "name": "public.wm_contact_groups",
+          "line": 290
+        },
+        {
+          "name": "public.wm_manager_assignments",
+          "line": 307
+        },
+        {
+          "name": "public.wm_profile_photos",
+          "line": 529
+        },
+        {
+          "name": "public.wm_recovery_keys",
+          "line": 579
+        }
+      ],
+      "rpc_calls": [],
+      "env_names": [],
+      "security_definer_count": 0,
+      "limitations": "lexical regex; dynamic names, comments, SQL overloads and definitions elsewhere not resolved"
+    },
+    {
+      "app": "bootik",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": "supabase/drafts/bootik_auth.sql",
+      "blob": "642642d52e191a34862738b4f2e50f3e444a34f3",
+      "lines": 434,
+      "tables": [
+        {
+          "name": "bootik.bk_credentials",
+          "line": 3
+        },
+        {
+          "name": "bootik.bk_sessions",
+          "line": 10
+        },
+        {
+          "name": "bootik.bk_recovery_requests",
+          "line": 17
+        },
+        {
+          "name": "bootik.bk_security_settings",
+          "line": 29
+        },
+        {
+          "name": "bootik.bk_security_audit",
+          "line": 33
+        },
+        {
+          "name": "bootik.bk_admin_receipts",
+          "line": 36
+        },
+        {
+          "name": "bootik.bk_password_controls",
+          "line": 42
+        },
+        {
+          "name": "bootik.bk_member_functions",
+          "line": 63
+        },
+        {
+          "name": "bootik.bk_member_resource_rules",
+          "line": 69
+        },
+        {
+          "name": "bootik.bk_workstations",
+          "line": 74
+        },
+        {
+          "name": "bootik.bk_territories",
+          "line": 78
+        },
+        {
+          "name": "bootik.bk_site_device_policy",
+          "line": 107
+        },
+        {
+          "name": "bootik.bk_device_site_bindings",
+          "line": 111
+        },
+        {
+          "name": "bootik.bk_member_profiles",
+          "line": 258
+        },
+        {
+          "name": "bootik.bk_member_requests",
+          "line": 262
+        },
+        {
+          "name": "bootik.bk_family_provision_events",
+          "line": 267
+        },
+        {
+          "name": "bootik.bk_notification_reads",
+          "line": 394
+        },
+        {
+          "name": "bootik.bk_notification_preferences",
+          "line": 399
+        },
+        {
+          "name": "bootik.bk_onboarding",
+          "line": 407
+        },
+        {
+          "name": "bootik.bk_legal_acceptances",
+          "line": 413
+        }
+      ],
+      "functions": [
+        {
+          "name": "bootik.bk_issue_session",
+          "line": 47
+        },
+        {
+          "name": "bootik.bk_scope_stamp",
+          "line": 84
+        },
+        {
+          "name": "bootik.bk_permits_operation",
+          "line": 90
+        },
+        {
+          "name": "bootik.bk_bind_device_site",
+          "line": 119
+        },
+        {
+          "name": "bootik.bk_admin_action",
+          "line": 138
+        },
+        {
+          "name": "bootik.bk_complete_recovery",
+          "line": 224
+        },
+        {
+          "name": "bootik.bk_change_password",
+          "line": 243
+        },
+        {
+          "name": "bootik.bk_request_member",
+          "line": 271
+        },
+        {
+          "name": "bootik.bk_family_provision",
+          "line": 290
+        },
+        {
+          "name": "bootik.bk_onboarding_step",
+          "line": 420
+        }
+      ],
+      "policies": [],
+      "rls": [
+        {
+          "name": "bootik.bk_password_controls",
+          "line": 46
+        },
+        {
+          "name": "bootik.bk_member_functions",
+          "line": 67
+        },
+        {
+          "name": "bootik.bk_site_device_policy",
+          "line": 116
+        },
+        {
+          "name": "bootik.bk_device_site_bindings",
+          "line": 117
+        }
+      ],
+      "rpc_calls": [],
+      "env_names": [],
+      "security_definer_count": 0,
+      "limitations": "lexical regex; dynamic names, comments, SQL overloads and definitions elsewhere not resolved"
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": "docs/naxa-security/contracts/backend-candidate.sql",
+      "blob": "3f437d637cd6efdf9c5f30917a12f580e71e8599",
+      "lines": 24,
+      "tables": [
+        {
+          "name": "public.sec_organizations",
+          "line": 3
+        },
+        {
+          "name": "public.sec_memberships",
+          "line": 4
+        },
+        {
+          "name": "public.sec_sites",
+          "line": 5
+        },
+        {
+          "name": "public.sec_site_memberships",
+          "line": 6
+        },
+        {
+          "name": "public.sec_devices",
+          "line": 7
+        },
+        {
+          "name": "public.sec_incidents",
+          "line": 8
+        }
+      ],
+      "functions": [],
+      "policies": [
+        {
+          "name": "sec_member_self",
+          "line": 17
+        },
+        {
+          "name": "sec_org_member",
+          "line": 18
+        },
+        {
+          "name": "sec_site_member_self",
+          "line": 19
+        },
+        {
+          "name": "sec_site_read",
+          "line": 20
+        },
+        {
+          "name": "sec_device_read",
+          "line": 21
+        },
+        {
+          "name": "sec_incident_read",
+          "line": 22
+        }
+      ],
+      "rls": [
+        {
+          "name": "public.sec_organizations",
+          "line": 9
+        },
+        {
+          "name": "public.sec_memberships",
+          "line": 10
+        },
+        {
+          "name": "public.sec_sites",
+          "line": 11
+        },
+        {
+          "name": "public.sec_site_memberships",
+          "line": 12
+        },
+        {
+          "name": "public.sec_devices",
+          "line": 13
+        },
+        {
+          "name": "public.sec_incidents",
+          "line": 14
+        }
+      ],
+      "rpc_calls": [],
+      "env_names": [],
+      "security_definer_count": 0,
+      "limitations": "lexical regex; dynamic names, comments, SQL overloads and definitions elsewhere not resolved"
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "path": "supabase/drafts/cotiz/01-schema.sql",
+      "blob": "fdaeef858643fe71be4f10e1137f87f061ceb1f1",
+      "lines": 126,
+      "tables": [
+        {
+          "name": "public.cz_b1_profiles",
+          "line": 4
+        },
+        {
+          "name": "public.cz_b1_agents",
+          "line": 9
+        },
+        {
+          "name": "public.cz_b1_groups",
+          "line": 10
+        },
+        {
+          "name": "public.cz_b1_partners",
+          "line": 12
+        },
+        {
+          "name": "public.cz_b1_affiliations",
+          "line": 13
+        },
+        {
+          "name": "public.cz_b1_memberships",
+          "line": 14
+        },
+        {
+          "name": "public.cz_b1_invites",
+          "line": 15
+        },
+        {
+          "name": "public.cz_b1_mandates",
+          "line": 16
+        },
+        {
+          "name": "public.cz_b1_kyc",
+          "line": 17
+        },
+        {
+          "name": "public.cz_b1_support",
+          "line": 18
+        },
+        {
+          "name": "public.cz_b1_audit",
+          "line": 19
+        },
+        {
+          "name": "public.cz_b1_receipts",
+          "line": 20
+        },
+        {
+          "name": "public.cz_b1_rate",
+          "line": 21
+        }
+      ],
+      "functions": [
+        {
+          "name": "public.cz_b1_rate_limit",
+          "line": 30
+        },
+        {
+          "name": "public.cz_b1_action",
+          "line": 35
+        }
+      ],
+      "policies": [],
+      "rls": [],
+      "rpc_calls": [],
+      "env_names": [],
+      "security_definer_count": 0,
+      "limitations": "lexical regex; dynamic names, comments, SQL overloads and definitions elsewhere not resolved"
+    },
+    {
+      "app": "naxa-services",
+      "ref": "ab29e110",
+      "path": "supabase/functions/naxa-services-auth/index.ts",
+      "blob": "68e8dcf7af53997f1d6a2b7e60b5d355f3081151",
+      "lines": 1252,
+      "tables": [],
+      "functions": [],
+      "policies": [],
+      "rls": [],
+      "rpc_calls": [],
+      "env_names": [
+        {
+          "name": "SUPABASE_URL",
+          "line": 7
+        },
+        {
+          "name": "SUPABASE_ANON_KEY",
+          "line": 8
+        },
+        {
+          "name": "SUPABASE_SERVICE_ROLE_KEY",
+          "line": 9
+        },
+        {
+          "name": "NS_ALLOWED_ORIGINS",
+          "line": 10
+        },
+        {
+          "name": "NS_AUTH_ALIAS_DOMAIN",
+          "line": 877
+        }
+      ],
+      "security_definer_count": 0,
+      "limitations": "lexical regex; dynamic names, comments, SQL overloads and definitions elsewhere not resolved"
+    }
+  ]
+}

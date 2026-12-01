@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -25,7 +25,12 @@
     "35 complementary product comparisons total and 3 pairwise WideMeet",
     "87 package path differential: 8 multiblob, 57 absent from at least one branch",
     "8 common source files read fully and 8 app Web manifests reviewed",
-    "Central decisions and architecture read; COTIZ prompt end examined"
+    "Central decisions and architecture read; COTIZ prompt end examined",
+    "8 Android Gradle declarations extracted, minified token extraction for 6",
+    "targeted backend path extensions 219 candidates across four apps; 8 source files lexical sample",
+    "Supabase project read-only catalogue: 48 migrations, 12 active Edge Functions, public RLS 182/182, LOYABLE 0/4 RPC",
+    "NAXA donor main ref confirmed; no distinct JOBLY repo returned by owner list/search",
+    "LOYABLE N4 addendum lines 1–97 read and 18 requirement IDs extracted"
   ],
   "registers": [
     {
@@ -110,11 +115,11 @@
     }
   ],
   "next": [
-    "Continue semantic CDC/continuity reading in exact line ranges; WideMeet extension remaining and LOYABLE addenda; donors NAXA/JOBLY read-only",
-    "Audit actual SQL/Edge/RPC declarations, names of env and roles; include app-local backend paths outside root candidates",
-    "Inspect Android Gradle, Web lockfiles and actual imports; compare eight variant package blobs and donor tests",
-    "Reconcile WideMeet canonical candidate and product extensions; never merge without authorization",
-    "Build requirements-to-test coverage and evidence, external read-only access checks; no cost or deployment"
+    "Read full CDC and continuity ranges, especially WideMeet extension later decisions and LOYABLE maintenance; record exact covered lines",
+    "Audit remaining SQL, dynamic RPC calls/Edge contracts including local qualification folders and reconcile live catalog signatures/grants without data",
+    "Compare root Gradle and lockfiles, actual imports and test assertions; variants and consumer compatibility",
+    "Read NAXA donor tree and locate embedded JOBLY; evidence donor selection",
+    "Prepare autonomous execution path ownership, rollback, CI isolation and targeted validation; no construction/production/cost"
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -124,21 +129,21 @@
   ],
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
-    "documentation": "partial_20_registers_indexed_not_complete",
+    "documentation": "partial_loyable_N4_addendum_read",
     "contradictions": "partial_23_contradictions",
     "branches": "inventory_relations_verified_canonical_selection_open",
     "recovery": "open",
     "specificities": "open",
-    "dependencies": "partial_static_8_sources_8_web_manifests_variants",
-    "access_variables": "open",
+    "dependencies": "partial_android_web_declared_and_package_differential",
+    "access_variables": "partial_readonly_supabase_catalogue_android_env_names",
     "recipes": "partial_path_inventory_and_scripts",
-    "security": "open",
+    "security": "partial_catalogue_RLS_not_policy_qualification",
     "permissions": "partial_AGENTS_read_protection_403",
     "non_regression": "open",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "7f134aff8fc5c494162c4a350f5908f152e1b719",
-  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified.",
+  "checkpoint_parent": "40c48ab983f651a9a89401b46f7d50ae674abeb6",
+  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone.",
   "operations": [
     {
       "id": "A01",
@@ -157,9 +162,9 @@
     {
       "id": "A03",
       "label": "NAXA/JOBLY",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_INFRASTRUCTURE.md",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "A04",
@@ -262,9 +267,9 @@
     {
       "id": "B06",
       "label": "Inventaire RPC",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "evidence/backend-lexical-sample.json",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "B07",
@@ -423,9 +428,9 @@
     {
       "id": "D03",
       "label": "Firebase",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "D04",
@@ -437,16 +442,16 @@
     {
       "id": "D05",
       "label": "Drive",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_VARIABLES.md",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "D06",
       "label": "Google Auth",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "D07",
@@ -458,9 +463,9 @@
     {
       "id": "D08",
       "label": "Android",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEPENDANCES.json",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "D09",
@@ -514,9 +519,9 @@
     {
       "id": "E04",
       "label": "Mapping code/tests",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_FONCTIONNALITES.json",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "E05",
@@ -542,9 +547,9 @@
     {
       "id": "E08",
       "label": "Bancs SQL",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "evidence/backend-lexical-sample.json",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "E09",
@@ -598,51 +603,51 @@
     {
       "id": "F01",
       "label": "Isolation app",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_SECURITE.md",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "F02",
       "label": "Isolation org",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_SECURITE.md",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "F03",
       "label": "Isolation site",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_SECURITE.md",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "F04",
       "label": "Rôles",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_SECURITE.md",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "F05",
       "label": "RLS",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_SECURITE.md",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "F06",
       "label": "RPC",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "evidence/backend-lexical-sample.json",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "F07",
       "label": "Storage",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_FONCTIONNALITES.json",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "F08",
@@ -668,9 +673,9 @@
     {
       "id": "F11",
       "label": "Concurrence",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_FONCTIONNALITES.json",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "F12",
@@ -689,16 +694,16 @@
     {
       "id": "F14",
       "label": "IA/confidentialité",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_INFRASTRUCTURE.md",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "F15",
       "label": "Audit",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_SECURITE.md",
+      "criterion_or_limit": "Source or read-only metadata evidence, full coverage and qualification pending"
     },
     {
       "id": "G01",
@@ -857,7 +862,7 @@
   ],
   "counts": {
     "CLOSED": 10,
-    "PARTIAL": 40,
-    "OPEN": 52
+    "PARTIAL": 58,
+    "OPEN": 34
   }
 }

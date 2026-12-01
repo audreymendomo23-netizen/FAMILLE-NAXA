@@ -343,5 +343,24 @@
     ],
     "limitations": "All 8 package.json read; declared dependency not runtime import or lockfile proof; null test script does not mean tests absent."
   },
-  "variant_evidence": "evidence/path-differential.json"
+  "variant_evidence": "evidence/path-differential.json",
+  "android_declared": {
+    "files": [
+      "evidence/android-gradle-declarations.json",
+      "evidence/android-gradle-minified-extraction.json"
+    ],
+    "apps": 8,
+    "common": {
+      "compileSdk": 35,
+      "targetSdk": 35,
+      "minSdk": 26,
+      "composeBom": "2024.10.01"
+    },
+    "variants": {
+      "room": "2.6.1 vs 2.8.5 (not all apps declare Room)",
+      "firebaseBom": "33.7.0 LOYABLE vs 35.2.0 NAXA SERVICES/GRILLAD/WIDEMEET",
+      "webRTC": "150.7871.08 LOYABLE vs 125.6422.07 GRILLAD; WIDEMEET LiveKit Android 2.11.0"
+    },
+    "limitations": "Declared versions only; root build/lockfiles/resolved graph/runtime unverified. Do not upgrade libraries in BULK0."
+  }
 }

@@ -35,6 +35,21 @@
       "id": "BL07",
       "cause": "external Cloudflare automatic triggers not verified",
       "next": "no release; inspect external settings without mutation"
+    },
+    {
+      "id": "BL08",
+      "cause": "LOYABLE 0/4 RPC confirmées dans catalogue réel; absence Edge LOYABLE constatée",
+      "next": "préparer matrice dépendances SQL et qualification isolée; aucune migration ni appel Gemini"
+    },
+    {
+      "id": "BL09",
+      "cause": "JOBLY aucun dépôt distinct visible dans liste/recherche",
+      "next": "rechercher fichiers historiques incorporés; accès à confirmer"
+    },
+    {
+      "id": "BL10",
+      "cause": "écarts SDK/versions et SQL local hors racine",
+      "next": "résoudre versions et inventaire sémantique sans upgrade"
     }
   ]
 }

@@ -81,5 +81,124 @@
       "status": "atomic_requirements_pending"
     }
   ],
-  "rule": "extract every validated requirement and exclusions; no functionality marked green from heading or historical CI"
+  "rule": "extract every validated requirement and exclusions; no functionality marked green from heading or historical CI",
+  "normative_addendum": {
+    "application": "LOYABLE",
+    "source": {
+      "path": "docs/loyable/LOYABLE_CAHIER_DES_CHARGES_ARCHITECTURES_RESPONSABLES_ASSOCIES.md",
+      "sha": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "blob": "a89abbd8ff3303a8ac72b33f1f4e8d90e01caf64",
+      "lines": "1-97"
+    },
+    "requirements": [
+      {
+        "id": "ARC-01",
+        "summary": "geography and financial options independently selectable; no fictitious site",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "ARC-02",
+        "summary": "owner controls architecture; manager optional, eligibility open",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "ARC-03",
+        "summary": "server entitlement; downgrade preserves history",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "ARC-04",
+        "summary": "one subscription; no new premium price",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "RES-01",
+        "summary": "reuse provisioning and local lock; recovery",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "RES-02",
+        "summary": "owner account management and session revocation",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "RES-03",
+        "summary": "separate read/write granular permissions",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "RES-04",
+        "summary": "server-filtered dashboard",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "RES-05",
+        "summary": "explicit delegation, limits if required",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "RES-06",
+        "summary": "scoped supervision, no account/scope grant",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "ASC-01",
+        "summary": "owner creates eligible Premium associate",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "ASC-02",
+        "summary": "scope and basis points 0-10000, serialized sum <=10000",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "ASC-03",
+        "summary": "version and effective date, no retroactivity",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "ASC-04",
+        "summary": "read-only filtered projection, no private tenant info/camera",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "ASC-05",
+        "summary": "deny all business mutations, only personal settings/support",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "ASC-06",
+        "summary": "explicit validated financial base, no refundable deposit/distribution conflation",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "ASC-07",
+        "summary": "manual payment record, idempotent, no payment API",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      },
+      {
+        "id": "ASC-08",
+        "summary": "personal filtered export, revoke/invalidate cache",
+        "status": "NORMATIVE_ONLY",
+        "proof_required": "server SQL/ACL, API, Web and Android, negative and concurrency, exact SHA"
+      }
+    ]
+  }
 }

@@ -127,5 +127,24 @@
     "paths_with_multiple_blobs": 8,
     "paths_not_in_all_eight": 57,
     "limitations": "Candidate counts include shared/global paths, not ownership nor functionality; backend outside selected prefixes may exist."
+  },
+  "backend_extended": {
+    "file": "evidence/backend-extended-paths.json",
+    "counts": {
+      "zipple": 88,
+      "loyable": 23,
+      "naxa-security": 81,
+      "cotiz": 27
+    },
+    "method": "targeted path matching beyond prior selected roots; count includes docs, tests, candidates, not all sources or functions",
+    "status": "partial_path_inventory"
+  },
+  "lexical_sample": {
+    "file": "evidence/backend-lexical-sample.json",
+    "sample_files": 8,
+    "sql_files": 7,
+    "edge_files": 1,
+    "status": "lexical_only",
+    "limitations": "Names/line anchors; regex not SQL AST; dynamic SQL, policies elsewhere, comments, aliases and grants require manual review; do not infer lack of RLS from absent match."
   }
 }
