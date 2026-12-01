@@ -1,0 +1,1393 @@
+{
+  "date": "2026-12-01",
+  "parent": "f4324325990d8d9963614ac8c58bfd356bf268c5",
+  "repo": "audreymendomo23-netizen/NAXA",
+  "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+  "observed_head": "c340b905fbb29ba412ad95b132cf91371f79605f",
+  "head_unchanged": true,
+  "rows": [
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsPaymentParser.kt",
+      "blob": "6e39255338db57262983da3c3331f2d51ba708b0",
+      "lines": 84,
+      "reviewed": "1–84",
+      "coverage": "full",
+      "verdict": "ADAPT",
+      "observation": "Preview only, server reparses raw shared text; Douala dates, payer debit, reference, amount. Amount strips punctuation, ambiguous fractional formats not qualified; absent date/ref not proof; no OTP/PIN."
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsReceiver.kt",
+      "blob": "d20df435a727e5200a502dd3d22f7ef35992df0e",
+      "lines": 66,
+      "reviewed": "1–66",
+      "coverage": "full",
+      "verdict": "ADAPT",
+      "observation": "Consent/role/permission rechecked before send, exact channel and multipart consistency; transmits raw SMS to backend in transient request, no proof of server minimization or no logging. Do not copy error text logging indiscriminately; voluntary/manual first per target."
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsPaymentParserTest.kt",
+      "blob": "03d5b9c41583386ab073794a91759e734df183a4",
+      "lines": 37,
+      "reviewed": "1–37",
+      "coverage": "full",
+      "verdict": "ADAPT_TEST",
+      "observation": "Four tests, Orange amount/ref and absent date, MTN date in UTC, unknown/wrong channel rejection, manual local date; not proof of payment or source authenticity."
+    },
+    {
+      "path": "supabase/migrations/20261113172126_naxa_payment_notification_evidence.sql",
+      "blob": "4a95d8ac3446575d1a28cb5a206ebfab2d6ca729",
+      "lines": 63,
+      "reviewed": "1–63",
+      "coverage": "full",
+      "verdict": "ADAPT",
+      "observation": "Structured evidence only, hash, active paired devices and scoped user/workspace, RLS and service role only. Intake unique device+hash not global transaction dedup; manual_review/coherent_unconfirmed never confirmation."
+    },
+    {
+      "path": "supabase/migrations/20261113180351_professional_sms_receiver_capture.sql",
+      "blob": "3bc037f82f09367e42c709540dbc8ecc4782848e",
+      "lines": 39,
+      "reviewed": "1–39",
+      "coverage": "full",
+      "verdict": "ADAPT",
+      "observation": "Separate explicit revocable SMS consent and notification consent, exact source_sender constraints; sender identifier is filter not authenticity; single event never confirms."
+    },
+    {
+      "path": "supabase/migrations/20261120110000_guard_suspended_profiles_in_authorization_helpers.sql",
+      "blob": "2adee0dd10309da3254a6ab0969c824e077e4153",
+      "lines": 130,
+      "reviewed": "1–130",
+      "coverage": "full",
+      "verdict": "ADAPT",
+      "observation": "Reject global suspended profile even admin shortcut; scoped privilege catalogue, role/architecture and custom role. Donor admin global bypass and pharmacy/accounting privileges not portable; enforce target app/org/site and explicit grants."
+    },
+    {
+      "path": "supabase/migrations/20261114094919_security_invoker_guarded_authenticated_wrappers.sql",
+      "blob": "1769fdcda6ee9b8bd5db3d8ed4d0b0d306919ac0",
+      "lines": 18,
+      "reviewed": "1–18",
+      "coverage": "full",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "observation": "Thin invoker wrappers over private helper, grant narrowly to authenticated. Do not copy grants or infer schema unexposed without target catalogue."
+    },
+    {
+      "path": "supabase/migration_283_offline_sequence_shared_with_pos.sql",
+      "blob": "31e481c9b47f802816782327bd0587e58327aa55",
+      "lines": 26,
+      "reviewed": "1–26",
+      "coverage": "full",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "observation": "Shared monotonic sequence across inventory and sale; text replacement aborts if old signature absent, not portable migration; require atomic sequence, device and concurrency proof."
+    },
+    {
+      "path": "supabase/tests/283_offline_shared_device_sequence.sql",
+      "blob": "2e03293c8e04a8b50230aec32d6869f4cbff27ed",
+      "lines": 29,
+      "reviewed": "1–29",
+      "coverage": "full",
+      "verdict": "ADAPT_TEST",
+      "observation": "Text markers in two functions, no interleaved concurrent execution, not evidence of monotonicity at runtime."
+    },
+    {
+      "path": "supabase/migrations/20261102105229_notification_email_outbox_delivery.sql",
+      "blob": "b9124bd8cd27a2bc280c8589c77ef9c6ad224af7",
+      "lines": 139,
+      "reviewed": "selected 6–23,25–48,55–98,100–138",
+      "coverage": "targeted",
+      "verdict": "ADAPT",
+      "observation": "Private outbox, SKIP LOCKED, stale lease and bounded backoff, provider message field; finish accepts ID/status without claim fencing in displayed lines. LOYABLE requires relation eligibility recheck before transmission, no sent without verified provider ack, race/retry/duplicate proof."
+    },
+    {
+      "path": "supabase/tests/20261102105229_notification_email_outbox_lifecycle.sql",
+      "blob": "614b7553ee2f4c7dc329db31bc25de128d801976",
+      "lines": 67,
+      "reviewed": "1–67",
+      "coverage": "full",
+      "verdict": "ADAPT_TEST",
+      "observation": "Transactional enqueue claim finish with fake provider ID and rollback; no actual email or late separation/concurrent worker proof."
+    },
+    {
+      "path": "src/app/api/notifications/fcm/register/route.ts",
+      "blob": "65105a88c446a7eea74210eaeab498602bf42da9",
+      "lines": 44,
+      "reviewed": "1–44",
+      "coverage": "full",
+      "verdict": "ADAPT",
+      "observation": "Verified bearer user, token format, scoped delete. Upsert by token alone may change owner, no app/device scope in route; target must isolate app/device/tenant, logout and revocation. No FCM delivery evidence."
+    },
+    {
+      "path": "supabase/migrations/20261112233000_naxa_notification_phone_push.sql",
+      "blob": "c08f89de50e0abf0e06142d8e8ca22b5a67a062d",
+      "lines": 175,
+      "reviewed": "selected 8–26,28–67,73–109,114–147",
+      "coverage": "targeted",
+      "verdict": "ADAPT",
+      "observation": "Private outbox, dedup intent, scoped recipient, deactivate suspended accounts, SKIP LOCKED and backoff. No guarantee actual device delivery or late relation exclusion, finish fencing and app-specific token ownership."
+    },
+    {
+      "path": "supabase/migrations/20261105140000_restore_required_storage_buckets_and_policies.sql",
+      "blob": "60358a2ee4bd389041f0423517979714021ba43c",
+      "lines": 119,
+      "reviewed": "1–119",
+      "coverage": "full",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "observation": "Two explicitly public image buckets, policies path/active promoter-pharmacy association, MIME/size. Never transfer public flag to tenant contracts, private proofs or backup; verify restrictive existing policies because create-if-absent does not replace divergent policy."
+    }
+  ],
+  "full": 12,
+  "targeted": 2,
+  "additional_documentary_ranges": [
+    {
+      "path": "docs/CAHIER_DES_CHARGES.md",
+      "blob": "5fcbe74bc997f9eca9af6ff85e41bcb2aa7bdea7",
+      "reviewed": "178–247,276–351; 2682+ excerpt (output truncated; not full)",
+      "finding": "FEFO/stock, caisse/clôture, approval workflow, private docs, offline, backup; old API Mobile Money and pharmacy pricing superseded/irrelevant to target, do not import."
+    },
+    {
+      "path": "docs/E2E_CONTINUITE.md",
+      "blob": "5950bbe071468c74b114a05645daf750cbae6df4",
+      "reviewed": "263–347,724–788",
+      "finding": "Support central consent, stop/revocation/no automatic capture or remote control, exact source proof, Web/PWA/Android separate, offline revalidation."
+    }
+  ],
+  "candidate_queue": [
+    {
+      "path": ".github/workflows/naxa-independent-backup.yml",
+      "group": "backup_storage",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": ".github/workflows/naxa-storage-backup-replay.yml",
+      "group": "backup_storage",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/GRILLAD-DEMARRAGE-CONSTRUCTION.md",
+      "group": "documentation_or_other",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/continuite-projet-au-10-novembre-2026.md",
+      "group": "documentation_or_other",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/lisez-moi-kit-de-construction.md",
+      "group": "documentation_or_other",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/passation-kit-de-construction.md",
+      "group": "documentation_or_other",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/resultat-des-tests.md",
+      "group": "documentation_or_other",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "AGENTS.md",
+      "group": "documentation_or_other",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "Cahier_des_charges_08_Campus237.pdf",
+      "group": "historical_asset",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "Cahier_des_charges_09_NAXA_Security.pdf",
+      "group": "historical_asset",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "NAXA_Cahier_des_charges-1.md",
+      "group": "documentation_or_other",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "258a51b2df5dd0bfaa87281b7be378eeb84f186c",
+      "verdict": "HISTORICAL_ONLY",
+      "coverage": "full"
+    },
+    {
+      "path": "android/app/src/main/java/cm/naxa/app/AuthRepository.kt",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "android/app/src/main/java/cm/naxa/app/NativeNotificationsRepository.kt",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "android/app/src/main/java/cm/naxa/app/NativeNotificationsScreen.kt",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/NaxaNotificationListenerService.kt",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/NotificationCaptureGate.kt",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/PaymentNotificationSourceClassifier.kt",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsCaptureGate.kt",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "519f4c3faa4dfb4bce64e9f37abf609d7fe6a12a",
+      "verdict": "ADAPT",
+      "coverage": "historical_static"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsOriginClassifier.kt",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "b3c4240dede9277aa4327e9c7e3f95981bf47a06",
+      "verdict": "ADAPT",
+      "coverage": "historical_static"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsPaymentParser.kt",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "6e39255338db57262983da3c3331f2d51ba708b0",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsReceiver.kt",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "d20df435a727e5200a502dd3d22f7ef35992df0e",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/NotificationCaptureGateTest.kt",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsCaptureGateTest.kt",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "607d16c27599f90cb62af79bf1ba839b89c0d6b6",
+      "verdict": "ADAPT_TESTS",
+      "coverage": "historical_static"
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsOriginClassifierTest.kt",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "652d83d7aeef5299b4dd2c636f991efa48310b48",
+      "verdict": "ADAPT_TESTS",
+      "coverage": "historical_static"
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsPaymentParserTest.kt",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "03d5b9c41583386ab073794a91759e734df183a4",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "docs/AUTH_WELCOME_EMAIL.md",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES.md",
+      "group": "documentation_or_other",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "5fcbe74bc997f9eca9af6ff85e41bcb2aa7bdea7",
+      "verdict": "NORMATIVE_DONOR_ONLY",
+      "coverage": "targeted"
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES_CAISSE_CAISSIERE.md",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES_COMPTE_COMPTABLE.md",
+      "group": "documentation_or_other",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES_MULTICOMPTE.md",
+      "group": "documentation_or_other",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "docs/CONTINUITE_IA_NAXA.md",
+      "group": "documentation_or_other",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "9bc27b6a7cbbca9ebfe6f5a4edd9b5dd8dfc1b77",
+      "verdict": "HISTORICAL_LIMIT",
+      "coverage": "targeted"
+    },
+    {
+      "path": "docs/E2E_CONTINUITE.md",
+      "group": "documentation_or_other",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "5950bbe071468c74b114a05645daf750cbae6df4",
+      "verdict": "HISTORICAL_LIMIT",
+      "coverage": "targeted"
+    },
+    {
+      "path": "docs/recettes/client/RECETTE_08_MESSAGERIE_NOTIFICATIONS_POSOLOGIE_HISTORIQUES.md",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "public/couvertures/notifications.webp",
+      "group": "historical_asset",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "public/offline.html",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "scripts/backup-storage.cjs",
+      "group": "backup_storage",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "6be400b9fe3b585f2829148b394a802406f4f33d",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "coverage": "selected"
+    },
+    {
+      "path": "scripts/e2e/verify-auth-session-lifecycle.cjs",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "scripts/test-android-notification-capture.cjs",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "scripts/test-auth-path-contract.cjs",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "scripts/test-auth-session-lifecycle.cjs",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "634c23dc5d0cdd2de23cc25d49f3987d5cac918f",
+      "verdict": "ADAPT_TEST",
+      "coverage": "selected"
+    },
+    {
+      "path": "scripts/test-auth-workspace-parity.cjs",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "scripts/test-payment-sms-proof-gating.cjs",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "21ca379e7457c7ab0df0917b3baabf06507ea197",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "scripts/test-pharmacy-lot-expiry-notifications.cjs",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "scripts/test-security-live-stream-auth.cjs",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/(auth)/connexion/page.tsx",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/(auth)/creation-compte/page.tsx",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/(auth)/layout.tsx",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/(auth)/mot-de-passe-oublie/page.tsx",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/(auth)/nouveau-mot-de-passe/page.tsx",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/(auth)/template.tsx",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/admin-bootstrap/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/complete-signup/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/forgot-password/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/forgot-password/verify/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/google/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/login/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/password-security/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/signup-availability/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/signup-otp/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/signup-otp/verify/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/update-password/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/update-promoteur-password/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/update-user-password/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/username-availability/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/username-recognition/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/verify-age/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/auth/welcome-email/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/cron/notifications/push/route.ts",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/notifications/fcm/register/route.ts",
+      "group": "notifications_support",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "65105a88c446a7eea74210eaeab498602bf42da9",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "src/app/api/paiements/android-device/sms-consent/route.ts",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/paiements/android-notifications/route.ts",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/paiements/android-sms/route.ts",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/partenaire/paiements/notification-candidate/route.ts",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/promoteur/paiements/notification-candidate/route.ts",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/api/security/mediamtx/auth/route.ts",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "6704e38e9b602f81cd2529c5d09116ebca12785f",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "src/app/api/v1/auth/session/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/auth/callback/route.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/app/notifications/page.tsx",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/components/BoutonNotifications.tsx",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/components/BullesAuthentification.tsx",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/components/NotificationGlobale.tsx",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/components/auth/AuthDraftContext.tsx",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/components/auth/AuthShell.tsx",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/lib/auth/finalized-profile.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/lib/auth/password-security-client.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/lib/auth/pwned-passwords.ts",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/lib/offline-db.ts",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/lib/promoteurPaymentSms.ts",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "ae01b896d276f905bbd68ee76eaa07702b82cdcd",
+      "verdict": "ADAPT",
+      "coverage": "selected"
+    },
+    {
+      "path": "src/lib/promoteurPaymentSmsAI.ts",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "src/lib/supabase/bearer-auth.ts",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "46a37a0ff012461c0454f99d5adafd89d79bfaf6",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "src/lib/support/agent-auth.ts",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "06b34efe7029d1c67f56e7368bd562d6bc52c71a",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migration_006_auth_profile_age_gate.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_020_authorisation_architecture_privileges.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_033_caisse_reactivation_authorization.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_034_promoteur_caisses_authorization.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_056_offline_idempotence.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "6c5c545be0f8711e0257ff52dc248e2694132de8",
+      "verdict": "HISTORICAL_NOT_DIRECT_REUSE",
+      "coverage": "historical_static"
+    },
+    {
+      "path": "supabase/migration_075_messagerie_notifications_preferences.sql",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_077_oauth_google_onboarding.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_078_oauth_profile_legacy_completion.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_082_offline_foundation_draft.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_087_pending_signup_session_flag_authoritative.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_114_home_service_notifications.sql",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_115_mark_user_notification_read.sql",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_117_home_service_offer_notifications.sql",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_186_offline_operation_server_owned.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "7303676db5b36fe97581d3336bffea38e487bd15",
+      "verdict": "ADAPT",
+      "coverage": "historical_static"
+    },
+    {
+      "path": "supabase/migration_188_stock_manager_reservation_notification.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_20261029_notification_email_outbox_delivery.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_209_reservation_expiry_stock_restore.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_220_offline_device_sync_contract.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "5cb5b5ed531349e7b72c737f16aeeb302f4e9d6b",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migration_231_assignment_offline_stock_sync.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_268_offline_stock_lww_chronology.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_269_offline_lww_server_tie_priority.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_270_offline_stock_lww_role_guard.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_271_offline_stock_privilege_guard.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_272_offline_device_permission_snapshot.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "c75eea0ab754e013a354623da0e871e7dd311b06",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migration_274_offline_stock_view_and_edit_guard.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_276_restore_first_lot_guard_trigger.sql",
+      "group": "documentation_or_other",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_277_offline_cashier_scope.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_280_lots_manager_authorization.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_281_offline_pos_sales.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migration_282_offline_pos_sales_conflict.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "c9530adf3bc2b87a6344cacea27050c0fbc1be9e",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migration_283_offline_sequence_shared_with_pos.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "31e481c9b47f802816782327bd0587e58327aa55",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migration_285_offline_pos_sales_user_index.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261026194000_bebe_maman_catalogue_auth_search_path_fix.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261026230000_fix_promoteur_reglement_notifications.sql",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261027012000_include_promoter_in_payment_notifications.sql",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261029120000_promoteur_notifications_include_pharmacies.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261102105229_notification_email_outbox_delivery.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "b9124bd8cd27a2bc280c8589c77ef9c6ad224af7",
+      "verdict": "ADAPT",
+      "coverage": "targeted"
+    },
+    {
+      "path": "supabase/migrations/20261105140000_restore_required_storage_buckets_and_policies.sql",
+      "group": "backup_storage",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "60358a2ee4bd389041f0423517979714021ba43c",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261106160000_livreur_invite_acceptance_and_notifications.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261106172000_livreur_client_notification_recipient.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261106172100_livreur_dispatch_notification_recipient.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261106172200_livreur_reoffer_notification_recipient.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261106172300_livreur_invite_notification_recipient.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261109115431_rls_auth_initplan_policy_optimization.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261109115710_rls_auth_initplan_policy_optimization_v2.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261109212710_pharmacies_admin_dml_authenticated_only_20261109.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261109212829_pharmacies_public_authenticated_read_split_20261109.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261111022000_promoteur_payment_admin_sms_auto_confirm.sql",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261111022500_promoteur_payment_admin_sms_auto_confirm_rpc.sql",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261111023000_promoteur_payment_declaration_sms_received_at_fix.sql",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261111024000_promoteur_payment_admin_sms_time_guard.sql",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261112173000_home_service_reminder_notification_cleanup.sql",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261112233000_naxa_notification_phone_push.sql",
+      "group": "notifications_support",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "c08f89de50e0abf0e06142d8e8ca22b5a67a062d",
+      "verdict": "ADAPT",
+      "coverage": "targeted"
+    },
+    {
+      "path": "supabase/migrations/20261113090000_naxa_delivery_team_phone_notifications.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113152922_payment_sms_declarations_and_dual_proof_guard.sql",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113152925_promoteur_payment_require_dual_sms_proofs.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "393533fe89897010291b6b893f38b81d0b5a88a9",
+      "verdict": "HISTORICAL_SUPERSEDED_IN_PART",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261113170158_partner_payment_notification_capture.sql",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113170204_promoteur_payment_notification_candidates.sql",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113172126_naxa_payment_notification_evidence.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "4a95d8ac3446575d1a28cb5a206ebfab2d6ca729",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261113180351_professional_sms_receiver_capture.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "3bc037f82f09367e42c709540dbc8ecc4782848e",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261113181944_promoteur_dual_sms_same_transaction_id.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "042392b90e385701ba67b2a0b866bf69d5a59cde",
+      "verdict": "ADAPT",
+      "coverage": "selected"
+    },
+    {
+      "path": "supabase/migrations/20261113183255_delivery_dual_sms_matcher.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113183419_delivery_dual_sms_matcher.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113185202_delivery_sms_pair_arrival_triggers.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113185938_delivery_sms_optional_payer_identity.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113190601_delivery_sms_trigger_submits_intent_before_match.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113192546_delivery_reject_reused_confirmed_sms.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113193150_delivery_confirmation_notifications.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113193801_partner_universe_reservation_dual_sms_payment.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261113193819_partner_universe_reject_reused_sms.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261114094919_security_invoker_guarded_authenticated_wrappers.sql",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "1769fdcda6ee9b8bd5db3d8ed4d0b0d306919ac0",
+      "verdict": "ADAPT_CONCEPT_ONLY",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261115141000_expiry_dispatcher_auth_role_guard.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261116191809_naxa_cumulative_notification_recipient_fix.sql",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261116192448_naxa_cumulative_request_authority_guard.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261116195628_naxa_list_authorized_spd_workspaces.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/migrations/20261117061242_partner_subscription_paired_sms_verification.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "7bfecaff12cc681156c6e38b8a64915af5349a5e",
+      "verdict": "ADAPT",
+      "coverage": "targeted"
+    },
+    {
+      "path": "supabase/migrations/20261117061423_partner_subscription_sms_distinct_actor_guard.sql",
+      "group": "payment",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "3d756922a4f358a4330bfb648cb33715a8c10693",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261118193000_naxa_professional_support_notifications.sql",
+      "group": "notifications_support",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "fcc2787d26f469f14e3648bdc19349055bc5ea98",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/migrations/20261118211804_naxa_support_agent_message_author_and_reply_flow.sql",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "3bebeefd50038b2dd3852d2c47fd99855e708cda",
+      "verdict": "ADAPT",
+      "coverage": "targeted"
+    },
+    {
+      "path": "supabase/migrations/20261120110000_guard_suspended_profiles_in_authorization_helpers.sql",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "2adee0dd10309da3254a6ab0969c824e077e4153",
+      "verdict": "ADAPT",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/tests/020_architecture_authorization_dependencies.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/020_authorisation_architecture_privileges.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/053_offline_idempotence.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/075_messagerie_notifications_preferences.sql",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/077_oauth_google_onboarding.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/078_oauth_profile_legacy_completion.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/113_117_home_services_security_notifications.sql",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/188_stock_manager_reservation_notification.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/20261029120000_promoteur_notifications_include_pharmacies.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/20261102105229_notification_email_outbox_lifecycle.sql",
+      "group": "notifications_support",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "614b7553ee2f4c7dc329db31bc25de128d801976",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/tests/20261109212829_pharmacies_public_authenticated_read_split.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/20261112234500_notification_phone_push_and_availability.sql",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/20261113090000_naxa_delivery_team_phone_notifications.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/20261113185938_delivery_sms_optional_payer_identity.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/20261113193150_delivery_confirmation_notifications.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/20261113193801_partner_universe_reservation_dual_sms_payment.sql",
+      "group": "domain_specific_review_before_exclusion",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/20261118_naxa_support_agent_message_author_and_reply_flow.sql",
+      "group": "identity_permissions",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "6b7b36b6de560a6613bf5cbd3a0529593fd5514e",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/tests/209_reservation_expiry_stock_restore.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/220_offline_device_sync_contract.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "0acf0cd2b867ae760d825b85d3158de06ded2a22",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/tests/221_offline_device_sync_mutations.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "793d684d81d8a7235d71b7ab04b988ae762d1020",
+      "verdict": "ADAPT_TEST",
+      "coverage": "targeted"
+    },
+    {
+      "path": "supabase/tests/260_promoteur_j5_notification_runtime.sql",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/261_promoteur_payment_submission_notification_runtime.sql",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/262_notification_email_outbox_contract.sql",
+      "group": "notifications_support",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/268_offline_stock_lww_chronology.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/269_offline_lww_server_tie_priority.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/270_offline_lww_role_guard.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/271_offline_stock_privilege_guard.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/272_offline_device_permission_snapshot.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "0b7883efbc46b41c171851dd9007b1882a4a2f5c",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/tests/274_offline_stock_view_and_edit_guard.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/276_restore_first_lot_guard_trigger.sql",
+      "group": "documentation_or_other",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/277_offline_cashier_scope.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/280_lots_manager_authorization.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/281_offline_pos_sales_contract.sql",
+      "group": "offline_stock",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/283_offline_shared_device_sequence.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "2e03293c8e04a8b50230aec32d6869f4cbff27ed",
+      "verdict": "ADAPT_TEST",
+      "coverage": "full"
+    },
+    {
+      "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+      "group": "offline_stock",
+      "status": "SOURCE_REVIEW_RECORDED",
+      "blob": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b",
+      "verdict": "ADAPT_TEST",
+      "coverage": "targeted"
+    },
+    {
+      "path": "supabase/tests/316_rls_auth_initplan_policy_optimization.sql",
+      "group": "identity_permissions",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    },
+    {
+      "path": "supabase/tests/promoteur_payment_admin_sms_auto_confirm.sql",
+      "group": "payment",
+      "status": "PENDING_SCOPE_OR_SOURCE_REVIEW"
+    }
+  ],
+  "coverage": {
+    "inventory": 210,
+    "source_review_recorded": 45,
+    "pending_scope_or_source_review": 165,
+    "unique_review_records": 45
+  },
+  "consumer_routing": [
+    {
+      "module": "SMS evidence",
+      "targets": [
+        "BOOTIK",
+        "COTIZ",
+        "NAXA SERVICES",
+        "GRILLAD"
+      ],
+      "rule": "Only where target permits; separate subscription and sales/contribution, no API payment, no OTP/PIN, manual and independent double evidence."
+    },
+    {
+      "module": "Offline sequence/stock",
+      "targets": [
+        "ZIPPLE",
+        "BOOTIK",
+        "GRILLAD",
+        "NAXA SERVICES"
+      ],
+      "rule": "Reuse contracts after target scope/actual code comparison, no pharmacy business rule or text patch."
+    },
+    {
+      "module": "Identity/RLS",
+      "targets": [
+        "all eight"
+      ],
+      "rule": "App+org+site+role+device isolation, no global admin grant or inherited auth flow."
+    },
+    {
+      "module": "Outbox/notifications/support",
+      "targets": [
+        "all eight where CDC permits"
+      ],
+      "rule": "Separate recipient eligibility, lease fencing, actual provider ack vs local status, revocation and manual WhatsApp."
+    },
+    {
+      "module": "Storage",
+      "targets": [
+        "LOYABLE",
+        "all others where CDC permits"
+      ],
+      "rule": "Private by default, never use public product bucket for proofs."
+    }
+  ],
+  "limits": [
+    "All 210 candidate paths classified for next review, not full semantic analysis. Review counts include full and selected historical inspections, not qualification.",
+    "No new tests, no donor writes, no migrations or deployments. A03 remains PARTIAL: relevant remaining NAXA donor source and test mapping not complete. JOBLY optional."
+  ]
+}

@@ -988,5 +988,16 @@
       }
     ],
     "rule": "Préserver les décisions les plus récentes, les périmètres exacts des preuves et les réserves externes; aucune reconstruction ni qualification par cumul."
+  },
+  "naxa_donor_checkpoint_32": {
+    "evidence": "evidence/naxa-donor-audit-32.json",
+    "additional_files": 14,
+    "full": 12,
+    "targeted": 2,
+    "inventory": 210,
+    "reviewed": 45,
+    "pending": 165,
+    "status": "PARTIAL",
+    "next": "Review remaining relevant candidates and justify domain-specific exclusions; exact target code/test compatibility remains separate."
   }
 }
