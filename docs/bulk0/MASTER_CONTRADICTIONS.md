@@ -46,3 +46,10 @@ La décision BULK0-EXT-001 lève l'obligation d'activer les consoles externes av
 - C40 : support pure policy/lease et preuve réelle de révocation transport distinctes; ne pas présenter un test d'état comme un appel réussi.
 - C41 : GRILLAD archive vérifiée renvoie restorable=false; WideMeet guard exige registre de purge courant. Preflight/backup ne vaut pas restauration métier, ne pas ressusciter données supprimées.
 - C42 : 10 runs historiques retournent 94 jobs première page (65 success/29 failure), pas de head_sha dans résultat job; NS pagination 30. Ne pas additionner jobs comme exigences ni extrapoler à la branche actuelle. COTIZ aucun fichier test Android dans racines indexées mais workflow natif présent, vérifier assertions réellement lancées. Les huit graphes déclarés sans cycle ne couvrent pas imports et services.
+
+## C43–C47 — révisions et composants partagés
+- C43 : 10 run-level SHA now verified; six match pinned product heads, four older (LOYABLE, GRILLAD, BOOTIK, SECURITY); current qualification cannot inherit older evidence without delta. NS 44 jobs 9 success/35 failure incl synthesis, not 43 criteria count.
+- C44 : new billing-core catalog retains generic annual x10, automatic maturity and no BOOTIK distributor differentiation/WideMeet; latest product CDC and BK-PAY-20261201 prevail, no price change or external payment API.
+- C45 : expanded contracts runtime validator still excludes WideMeet; UUID syntax ≠ authorization; do not copy blanket acceptance.
+- C46 : offline-web 0.1.0 same version but different code/exports (6 vs 352 lines), protected scope and lease plus NS-specific subscription hold. Inspect dependencies, consumers and receipt scope before adaptation.
+- C47 : root settings four variants; WideMeet registration only own snapshot; no exact standard lockfile/wrapper path detected, so dependency reproducibility not proven. Scheduler unique name uses channel/hour/minute not tenant/account; validate revocation and cancellation.

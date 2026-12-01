@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -44,7 +44,10 @@
     "All nine previously untouched operations now have bounded initial evidence: 43 unit and 32 instrumented Android files in indexed roots, 8 samples incl COTIZ workflow",
     "10 historical runs first-page 94 job rows, 65 success 29 failure, no returned head_sha; no current qualification",
     "8 unique indexed package manifests, 8 snapshot graphs, no declared internal cycle; actual imports pending",
-    "7 complete static files for admin/support/restore and assertions; exact blobs, limitations and donor adaptation"
+    "7 complete static files for admin/support/restore and assertions; exact blobs, limitations and donor adaptation",
+    "Exact full SQL/Edge/Pages path inventories for 8 nontruncated snapshots: 519 SQL, 88 Supabase function-root and 3 Pages function-root entries; counts per snapshot, not unique modules",
+    "10 run-level exact SHA, 6 matching pinned heads, 4 historical; NS 44 jobs 9/35; 108 observed jobs total 65/43",
+    "8 variant package paths, 16 blobs lexical exports/tests; selected semantic review contracts/briefing/billing/offline; 8 root settings 4 distinct blobs"
   ],
   "registers": [
     {
@@ -129,11 +132,11 @@
     }
   ],
   "next": [
-    "Focus on completing 85 PARTIAL operations, not creating new indexes alone; prioritize exact normative coverage 7 remaining CDC and 8 continuities, with chunked line evidence",
-    "Complete actual imports/Gradle/SQL/RPC and branch-specific lockfiles; check shared package variants and donor compatibility",
-    "Get run-level SHA/full pagination and assertion/log evidence for existing recipes; map each CDC ID to code and coverage, no new test dispatch in BULK0",
-    "Audit admin/support/backup/restore effective per-app routes and permissions; prepare exact external handover W/E/R incl BOOTIK no payment API",
-    "Resolve branch governance and master visual/JOBLY access; no GO construction while constructible prerequisites incomplete"
+    "Read remaining CDC/continuity exact line ranges and consolidate requirements by original ID; prioritize actual closure not more indexes",
+    "Complete semantic SQL/RPC/Edge declarations and roles; match exact live catalogue signatures without mutation",
+    "Audit source imports and consumer compatibility for 8 package variants; lockfile/toolchain and root Gradle reproducibility",
+    "Read existing failed-run logs and assertions, map requirement to code and existing tests; no dispatch",
+    "Finalize external handover W/E/R, permission/branch governance, WideMeet master/branch and JOBLY sources"
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -144,20 +147,20 @@
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
     "documentation": "partial_widemeet_cdc_extension_full_loyable_sections",
-    "contradictions": "partial_42_contradictions",
+    "contradictions": "partial_47_contradictions",
     "branches": "inventory_relations_verified_canonical_selection_open",
     "recovery": "partial_transversal_static_donors",
     "specificities": "open",
-    "dependencies": "partial_declared_graph_no_cycles_source_imports_pending",
+    "dependencies": "partial_variant_exports_and_root_settings",
     "access_variables": "partial_external_handover_and_workflow_env_sample",
-    "recipes": "partial_historical_job_metadata_android_inventory_assertion_sample",
+    "recipes": "partial_exact_run_heads_ns_full_pagination_assertions_pending",
     "security": "partial_admin_support_restore_contracts",
     "permissions": "partial_path_ownership_proposed_branch_authorization_pending",
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "ff8e85bb77c9345c38d58c3476dde4805321152b",
-  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed.",
+  "checkpoint_parent": "91fff96f39a6946c5578662654396e57c9d2fd9a",
+  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification.",
   "operations": [
     {
       "id": "A01",
@@ -267,16 +270,16 @@
     {
       "id": "B04",
       "label": "Inventaire SQL",
-      "status": "PARTIAL",
-      "evidence": "MASTER_AUDIT_CODE.json",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "status": "CLOSED",
+      "evidence": "evidence/full-sql-edge-lock-paths.json",
+      "criterion_or_limit": "Complete exact path/blob inventory of all .sql files across eight nontruncated trees; SQL semantic/RPC/ownership/permissions separate"
     },
     {
       "id": "B05",
       "label": "Inventaire Edge",
-      "status": "PARTIAL",
-      "evidence": "MASTER_AUDIT_CODE.json",
-      "criterion_or_limit": "Initial evidence only; verify full criterion before closure"
+      "status": "CLOSED",
+      "evidence": "evidence/full-sql-edge-lock-paths.json",
+      "criterion_or_limit": "Complete exact path/blob inventory under all Supabase functions and Pages functions roots, across eight nontruncated trees; runtime/semantic and other server routes separate"
     },
     {
       "id": "B06",
@@ -875,8 +878,8 @@
     }
   ],
   "counts": {
-    "CLOSED": 17,
-    "PARTIAL": 85,
+    "CLOSED": 19,
+    "PARTIAL": 83,
     "OPEN": 0
   },
   "work_scope_policy": {

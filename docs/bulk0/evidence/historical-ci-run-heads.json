@@ -1,0 +1,553 @@
+{
+  "method": "historical run-level REST read and expanded NS jobs page; no dispatch, no log contents",
+  "rows": [
+    {
+      "id": 46227531847,
+      "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "head_branch": "work/naxa-services-completion-20261120",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "name": "NAXA SERVICES — 43 individual qualification criteria",
+      "workflow_id": 432929208,
+      "created_at": "2026-11-29T05:04:24Z",
+      "updated_at": "2026-11-29T05:15:01Z"
+    },
+    {
+      "id": 46527273722,
+      "head_sha": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "head_branch": "work/zipple-completion-20261126",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "name": "ZIPPLE business — real local Supabase",
+      "workflow_id": 431836481,
+      "created_at": "2026-11-30T22:27:27Z",
+      "updated_at": "2026-11-30T22:38:34Z"
+    },
+    {
+      "id": 46527273713,
+      "head_sha": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "head_branch": "work/zipple-completion-20261126",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "name": "ZIPPLE N1 — hosted Android debug handoff",
+      "workflow_id": 431580872,
+      "created_at": "2026-11-30T22:27:27Z",
+      "updated_at": "2026-11-30T22:30:58Z"
+    },
+    {
+      "id": 46526267570,
+      "head_sha": "e015f4a8a3ed2bc6db5b1cfed7123d22fd53318e",
+      "head_branch": "work/loyable-capitalisation-20261129",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "name": "LOYABLE — exhaustive Chromium interaction matrix",
+      "workflow_id": 436108047,
+      "created_at": "2026-11-30T22:21:34Z",
+      "updated_at": "2026-11-30T22:26:07Z"
+    },
+    {
+      "id": 46196534047,
+      "head_sha": "a8e562c8fcaccad3976317bcd4b10195ecd500ff",
+      "head_branch": "work/grillad-foundation-20261127",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "name": "GRILLAD — isolated real Auth E2E (local, public runner)",
+      "workflow_id": 433311090,
+      "created_at": "2026-11-28T22:24:54Z",
+      "updated_at": "2026-11-28T22:29:45Z"
+    },
+    {
+      "id": 46119148033,
+      "head_sha": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "head_branch": "work/widemeet-central-naxa-20261128",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "name": "WideMeet — Central NAXA administration and support",
+      "workflow_id": 433488385,
+      "created_at": "2026-11-28T07:00:07Z",
+      "updated_at": "2026-11-28T07:06:35Z"
+    },
+    {
+      "id": 46193377285,
+      "head_sha": "1a45529150544b405dfd27f1fe6d61b7532ca98a",
+      "head_branch": "work/bootik-n0-20261126",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "name": "BOOTIK N0 isolated qualification",
+      "workflow_id": 431679718,
+      "created_at": "2026-11-28T21:47:35Z",
+      "updated_at": "2026-11-28T22:09:18Z"
+    },
+    {
+      "id": 46195417708,
+      "head_sha": "6695cd101d573862052a1beb3b35d1602d652fbd",
+      "head_branch": "work/naxa-security-completion-20261128",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "name": "NAXA SECURITY — virtual hardware laboratory",
+      "workflow_id": 433406901,
+      "created_at": "2026-11-28T22:11:45Z",
+      "updated_at": "2026-11-28T22:35:19Z"
+    },
+    {
+      "id": 46450613638,
+      "head_sha": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "head_branch": "cotiz-b1-closure-20261130",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "name": "COTIZ B3 — recettes techniques isolées",
+      "workflow_id": 435821191,
+      "created_at": "2026-11-30T15:27:52Z",
+      "updated_at": "2026-11-30T15:34:40Z"
+    },
+    {
+      "id": 46450613615,
+      "head_sha": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "head_branch": "cotiz-b1-closure-20261130",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "name": "COTIZ B3 — fonctionnalités métier et interactions",
+      "workflow_id": 435833409,
+      "created_at": "2026-11-30T15:27:52Z",
+      "updated_at": "2026-11-30T15:35:21Z"
+    }
+  ],
+  "ns_jobs": {
+    "total": 44,
+    "returned": 44,
+    "items": [
+      {
+        "id": 141235834243,
+        "name": "Collect exact candidate evidence",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "success",
+        "status": "completed",
+        "failed_steps": []
+      },
+      {
+        "id": 141238049341,
+        "name": "B1-07",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049347,
+        "name": "B1-03",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049352,
+        "name": "B3-02",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049354,
+        "name": "B3-07",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049370,
+        "name": "B2-02",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "success",
+        "status": "completed",
+        "failed_steps": []
+      },
+      {
+        "id": 141238049372,
+        "name": "B2-01",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049376,
+        "name": "B1-01",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049377,
+        "name": "B3-05",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049380,
+        "name": "B3-08",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049381,
+        "name": "B1-05",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "success",
+        "status": "completed",
+        "failed_steps": []
+      },
+      {
+        "id": 141238049382,
+        "name": "B2-05",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049388,
+        "name": "B2-03",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049393,
+        "name": "B4-02",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "success",
+        "status": "completed",
+        "failed_steps": []
+      },
+      {
+        "id": 141238049397,
+        "name": "B3-01",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "success",
+        "status": "completed",
+        "failed_steps": []
+      },
+      {
+        "id": 141238049406,
+        "name": "B4-03",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049407,
+        "name": "B1-02",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "success",
+        "status": "completed",
+        "failed_steps": []
+      },
+      {
+        "id": 141238049415,
+        "name": "B1-04",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049419,
+        "name": "B1-06",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049423,
+        "name": "B3-04",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049439,
+        "name": "B4-01",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "success",
+        "status": "completed",
+        "failed_steps": []
+      },
+      {
+        "id": 141238049456,
+        "name": "B3-06",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "success",
+        "status": "completed",
+        "failed_steps": []
+      },
+      {
+        "id": 141238049457,
+        "name": "B3-03",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049497,
+        "name": "B2-04",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049550,
+        "name": "B6-06",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049568,
+        "name": "B5-06",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "success",
+        "status": "completed",
+        "failed_steps": []
+      },
+      {
+        "id": 141238049570,
+        "name": "B5-01",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049579,
+        "name": "B4-05",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049581,
+        "name": "B5-02",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049584,
+        "name": "B5-03",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049597,
+        "name": "B5-05",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049604,
+        "name": "B5-04",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049606,
+        "name": "B6-01",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049614,
+        "name": "B6-02",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049618,
+        "name": "B6-05",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049624,
+        "name": "B5-07",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049626,
+        "name": "B6-07",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049636,
+        "name": "B5-08",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049639,
+        "name": "B4-07",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049641,
+        "name": "B4-06",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049643,
+        "name": "B6-03",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049652,
+        "name": "B5-09",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049653,
+        "name": "B4-04",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      },
+      {
+        "id": 141238049660,
+        "name": "B6-04",
+        "head_sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+        "conclusion": "failure",
+        "status": "completed",
+        "failed_steps": [
+          "Execute isolated criterion and verify exact campaign evidence"
+        ]
+      }
+    ]
+  }
+}

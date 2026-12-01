@@ -1,0 +1,709 @@
+{
+  "method": "all 16 exact variant blobs; exports/test labels/import lexical inventory, no runtime, source semantics partially reviewed separately",
+  "rows": [
+    {
+      "path": "packages/billing-core/src/index.js",
+      "versions": [
+        {
+          "ref": "ab29e110",
+          "blob": "fd2ee40345230e59b76b949371a6b4ed7749fb00",
+          "lines": 373,
+          "exports": [
+            {
+              "line": 1,
+              "name": "validateMonthlyPrice"
+            },
+            {
+              "line": 2,
+              "name": "roundDownToHundred"
+            },
+            {
+              "line": 3,
+              "name": "packagePrice"
+            },
+            {
+              "line": 4,
+              "name": "upgradeProrata"
+            },
+            {
+              "line": 5,
+              "name": "giftMonthsAllowed"
+            },
+            {
+              "line": 6,
+              "name": "provisionalAccessUntil"
+            },
+            {
+              "line": 13,
+              "name": "MATURITY_EFFECTIVE_DATE"
+            },
+            {
+              "line": 14,
+              "name": "MATURITY_TIME_ZONE"
+            },
+            {
+              "line": 16,
+              "name": "NAXA_FAMILY_CATALOG"
+            },
+            {
+              "line": 129,
+              "name": "NAXA_FAMILY_MATURITY_SCHEDULE"
+            },
+            {
+              "line": 144,
+              "name": "getNaxaFamilyMaturitySchedule"
+            },
+            {
+              "line": 163,
+              "name": "catalogVersionAt"
+            },
+            {
+              "line": 173,
+              "name": "resolveNaxaFamilySubscriptionPrice"
+            },
+            {
+              "line": 314,
+              "name": "resolveRenewalPrice"
+            },
+            {
+              "line": 337,
+              "name": "localCalendarDateInZone"
+            },
+            {
+              "line": 352,
+              "name": "resolveRenewalPriceAtInstant"
+            },
+            {
+              "line": 361,
+              "name": "trialDurationForNaxaFamily"
+            }
+          ],
+          "test_cases": [],
+          "imports": []
+        },
+        {
+          "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+          "blob": "da850b2a141f8d78eeb3a09a92c3681e2da3382f",
+          "lines": 7,
+          "exports": [
+            {
+              "line": 1,
+              "name": "validateMonthlyPrice"
+            },
+            {
+              "line": 2,
+              "name": "roundDownToHundred"
+            },
+            {
+              "line": 3,
+              "name": "packagePrice"
+            },
+            {
+              "line": 4,
+              "name": "upgradeProrata"
+            },
+            {
+              "line": 5,
+              "name": "giftMonthsAllowed"
+            },
+            {
+              "line": 6,
+              "name": "provisionalAccessUntil"
+            }
+          ],
+          "test_cases": [],
+          "imports": []
+        }
+      ]
+    },
+    {
+      "path": "packages/billing-core/test/billing.test.js",
+      "versions": [
+        {
+          "ref": "ab29e110",
+          "blob": "e649cd0b386c07931153c3d4351963e41f8555d6",
+          "lines": 128,
+          "exports": [],
+          "test_cases": [
+            {
+              "line": 11,
+              "name": "3-month offer discounted 10%, rounded down to 100 FCFA"
+            },
+            {
+              "line": 12,
+              "name": "6 and 12 months charge 5 and 10 months"
+            },
+            {
+              "line": 13,
+              "name": "upgrade example 1000 to 3000 with 15 days left"
+            },
+            {
+              "line": 14,
+              "name": "upgrade minimum is 100 FCFA"
+            },
+            {
+              "line": 15,
+              "name": "gift ceiling is 3 months per year"
+            },
+            {
+              "line": 16,
+              "name": "24-hour provisional access can be issued only once"
+            },
+            {
+              "line": 18,
+              "name": "all ten apps have a launch and maturity catalog and effective date is 1 May 2027"
+            },
+            {
+              "line": 28,
+              "name": "catalog selection uses Douala local calendar date, with exact boundary"
+            },
+            {
+              "line": 33,
+              "name": "launch and maturity prices for tiered organization apps"
+            },
+            {
+              "line": 41,
+              "name": "annual subscriptions pay 10 monthly amounts for 12 months"
+            },
+            {
+              "line": 46,
+              "name": "COTIZ uses one tier price per active cotisation and waives eligible president"
+            },
+            {
+              "line": 52,
+              "name": "LOYABLE applies progressive unit pricing, not retroactive tier pricing"
+            },
+            {
+              "line": 57,
+              "name": "NAXA HOTEL price multiplies active rooms"
+            },
+            {
+              "line": 60,
+              "name": "GRILLAD network tiers use total active outlet count"
+            },
+            {
+              "line": 65,
+              "name": "CAMPUS237 protects essential parent access and institution thresholds"
+            },
+            {
+              "line": 74,
+              "name": "existing paid period is not repriced; new renewal after maturity uses mature price"
+            },
+            {
+              "line": 83,
+              "name": "maturity boundary follows Africa/Douala midnight, not UTC midnight"
+            },
+            {
+              "line": 91,
+              "name": "NAXA SECURITY applies +20% per capacity extension in launch and maturity catalogs"
+            },
+            {
+              "line": 105,
+              "name": "Campus237 school trial is 30 days, parent essential remains free, other trials are 72 hours"
+            },
+            {
+              "line": 112,
+              "name": "all ten application subscriptions have an explicit 1 May 2027 maturity schedule"
+            }
+          ],
+          "imports": [
+            {
+              "line": 1,
+              "statement": "import test from \"node:test\";"
+            },
+            {
+              "line": 2,
+              "statement": "import assert from \"node:assert/strict\";"
+            },
+            {
+              "line": 3,
+              "statement": "import {"
+            }
+          ]
+        },
+        {
+          "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+          "blob": "aea333f9511b7c934206cfc272a60eeaa68e6c6f",
+          "lines": 8,
+          "exports": [],
+          "test_cases": [
+            {
+              "line": 2,
+              "name": "3-month offer discounted 10%, rounded down to 100 FCFA"
+            },
+            {
+              "line": 3,
+              "name": "6 and 12 months charge 5 and 10 months"
+            },
+            {
+              "line": 4,
+              "name": "upgrade example 1000 to 3000 with 15 days left"
+            },
+            {
+              "line": 5,
+              "name": "upgrade minimum is 100 FCFA"
+            },
+            {
+              "line": 6,
+              "name": "gift ceiling is 3 months per year"
+            },
+            {
+              "line": 7,
+              "name": "24-hour provisional access can be issued only once"
+            }
+          ],
+          "imports": [
+            {
+              "line": 1,
+              "statement": "import test from \"node:test\";import assert from \"node:assert/strict\";import {packagePrice,upgradeProrata,giftMonthsAllowed,provisionalAccessUntil} from \"../src/index.js\";"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/contracts/src/index.test.ts",
+      "versions": [
+        {
+          "ref": "ab29e110",
+          "blob": "aeded70a6861c71e4879bd9c4f45d130e9721718",
+          "lines": 49,
+          "exports": [
+            {
+              "line": 45,
+              "name": "payloads"
+            }
+          ],
+          "test_cases": [
+            {
+              "line": 21,
+              "name": "requires review for money-bearing domain conflicts"
+            },
+            {
+              "line": 26,
+              "name": "compensates stock conflicts and accepts identical versions"
+            },
+            {
+              "line": 31,
+              "name": "validates complete cross-application synchronization envelope"
+            },
+            {
+              "line": 34,
+              "name": "rejects invalid tenant, sequence, device and timestamp metadata"
+            },
+            {
+              "line": 45,
+              "name": "rejects oversized and non-object payloads"
+            }
+          ],
+          "imports": [
+            {
+              "line": 1,
+              "statement": "import { it, expect } from \"vitest\";"
+            },
+            {
+              "line": 2,
+              "statement": "import { decideConflict, validateSyncEnvelope } from \"./index\";"
+            }
+          ]
+        },
+        {
+          "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+          "blob": "0c14b40d6965da6c0c9fa1f4f9977386220d5fb3",
+          "lines": 1,
+          "exports": [],
+          "test_cases": [
+            {
+              "line": 1,
+              "name": "requires review for financial conflicts"
+            },
+            {
+              "line": 1,
+              "name": "compensates stock conflicts"
+            }
+          ],
+          "imports": [
+            {
+              "line": 1,
+              "statement": "import {it,expect} from \"vitest\";import {decideConflict} from \"./index\";it(\"requires review for financial conflicts\",()=>expect(decideConflict(\"payment\",1,2)).toBe(\"manual_review\"));it(\"compensates st"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "versions": [
+        {
+          "ref": "ab29e110",
+          "blob": "fbd4449048f18e5b869c4996a899631d1d7b67f5",
+          "lines": 113,
+          "exports": [
+            {
+              "line": 1,
+              "name": "AppId"
+            },
+            {
+              "line": 5,
+              "name": "DomainKind"
+            },
+            {
+              "line": 13,
+              "name": "ConflictDecision"
+            },
+            {
+              "line": 24,
+              "name": "decideConflict"
+            },
+            {
+              "line": 31,
+              "name": "PaymentState"
+            },
+            {
+              "line": 32,
+              "name": "NotificationState"
+            },
+            {
+              "line": 33,
+              "name": "SyncReceiptState"
+            },
+            {
+              "line": 35,
+              "name": "SyncEnvelope"
+            },
+            {
+              "line": 52,
+              "name": "SyncEnvelopeError"
+            },
+            {
+              "line": 73,
+              "name": "validateSyncEnvelope"
+            }
+          ],
+          "test_cases": [],
+          "imports": []
+        },
+        {
+          "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+          "blob": "ebc8ab06bdc6cd455408368418d532efdf9db546",
+          "lines": 8,
+          "exports": [
+            {
+              "line": 1,
+              "name": "AppId"
+            },
+            {
+              "line": 2,
+              "name": "DomainKind"
+            },
+            {
+              "line": 3,
+              "name": "ConflictDecision"
+            },
+            {
+              "line": 4,
+              "name": "decideConflict"
+            },
+            {
+              "line": 5,
+              "name": "PaymentState"
+            },
+            {
+              "line": 6,
+              "name": "NotificationState"
+            },
+            {
+              "line": 7,
+              "name": "SyncEnvelope"
+            }
+          ],
+          "test_cases": [],
+          "imports": []
+        }
+      ]
+    },
+    {
+      "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingScheduler.kt",
+      "versions": [
+        {
+          "ref": "ab29e110",
+          "blob": "65cde676b1dcd5817e4019ed44c91a565e7c9e4e",
+          "lines": 22,
+          "exports": [
+            {
+              "line": 8,
+              "name": "BriefingScheduler"
+            },
+            {
+              "line": 9,
+              "name": "schedule"
+            }
+          ],
+          "test_cases": [],
+          "imports": [
+            {
+              "line": 2,
+              "statement": "import android.content.Context"
+            },
+            {
+              "line": 3,
+              "statement": "import androidx.work.*"
+            },
+            {
+              "line": 4,
+              "statement": "import java.time.Duration"
+            },
+            {
+              "line": 5,
+              "statement": "import java.time.LocalDateTime"
+            },
+            {
+              "line": 6,
+              "statement": "import java.time.LocalTime"
+            },
+            {
+              "line": 7,
+              "statement": "import java.util.concurrent.TimeUnit"
+            }
+          ]
+        },
+        {
+          "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+          "blob": "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9",
+          "lines": 18,
+          "exports": [
+            {
+              "line": 8,
+              "name": "BriefingScheduler"
+            },
+            {
+              "line": 9,
+              "name": "schedule"
+            }
+          ],
+          "test_cases": [],
+          "imports": [
+            {
+              "line": 2,
+              "statement": "import android.content.Context"
+            },
+            {
+              "line": 3,
+              "statement": "import androidx.work.*"
+            },
+            {
+              "line": 4,
+              "statement": "import java.time.Duration"
+            },
+            {
+              "line": 5,
+              "statement": "import java.time.LocalDateTime"
+            },
+            {
+              "line": 6,
+              "statement": "import java.time.LocalTime"
+            },
+            {
+              "line": 7,
+              "statement": "import java.util.concurrent.TimeUnit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingWorker.kt",
+      "versions": [
+        {
+          "ref": "ab29e110",
+          "blob": "776bd05a4ef567c264d1679f8c1fdb54459a6533",
+          "lines": 15,
+          "exports": [
+            {
+              "line": 5,
+              "name": "BriefingWorker"
+            },
+            {
+              "line": 6,
+              "name": "doWork"
+            }
+          ],
+          "test_cases": [],
+          "imports": [
+            {
+              "line": 2,
+              "statement": "import android.content.Context"
+            },
+            {
+              "line": 3,
+              "statement": "import androidx.work.Worker"
+            },
+            {
+              "line": 4,
+              "statement": "import androidx.work.WorkerParameters"
+            }
+          ]
+        },
+        {
+          "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+          "blob": "6ba190ad9a3ecb28395fc1ac50720e36deacf91e",
+          "lines": 15,
+          "exports": [
+            {
+              "line": 5,
+              "name": "BriefingWorker"
+            },
+            {
+              "line": 6,
+              "name": "doWork"
+            }
+          ],
+          "test_cases": [],
+          "imports": [
+            {
+              "line": 2,
+              "statement": "import android.content.Context"
+            },
+            {
+              "line": 3,
+              "statement": "import androidx.work.Worker"
+            },
+            {
+              "line": 4,
+              "statement": "import androidx.work.WorkerParameters"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/offline-web/package.json",
+      "versions": [
+        {
+          "ref": "ab29e110",
+          "blob": "02e6ea578c2e13eb8167a53fa830bf0806fd7f02",
+          "lines": 13,
+          "exports": [],
+          "test_cases": [],
+          "imports": []
+        },
+        {
+          "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+          "blob": "6557a6a50dfedf72b5d9fec8506d950c9b12547f",
+          "lines": 9,
+          "exports": [],
+          "test_cases": [],
+          "imports": []
+        }
+      ]
+    },
+    {
+      "path": "packages/offline-web/src/index.ts",
+      "versions": [
+        {
+          "ref": "ab29e110",
+          "blob": "df0d71efa0a50e472bae679f7b139bddc88efcd5",
+          "lines": 352,
+          "exports": [
+            {
+              "line": 8,
+              "name": "QueueState"
+            },
+            {
+              "line": 9,
+              "name": "QueueItem"
+            },
+            {
+              "line": 71,
+              "name": "WebSyncChange"
+            },
+            {
+              "line": 95,
+              "name": "QueueLease"
+            },
+            {
+              "line": 121,
+              "name": "enqueue"
+            },
+            {
+              "line": 169,
+              "name": "applySyncPage"
+            },
+            {
+              "line": 187,
+              "name": "listAppEvents"
+            },
+            {
+              "line": 196,
+              "name": "getSyncCursor"
+            },
+            {
+              "line": 199,
+              "name": "listSyncChanges"
+            },
+            {
+              "line": 203,
+              "name": "listQueued"
+            },
+            {
+              "line": 221,
+              "name": "acquireDueBatch"
+            },
+            {
+              "line": 267,
+              "name": "applyServerReceipt"
+            },
+            {
+              "line": 298,
+              "name": "scheduleRetry"
+            },
+            {
+              "line": 331,
+              "name": "setQueueState"
+            }
+          ],
+          "test_cases": [],
+          "imports": [
+            {
+              "line": 1,
+              "statement": "import {"
+            },
+            {
+              "line": 6,
+              "statement": "import { seal, unseal, digest, type SealedValue } from \"./at-rest\";"
+            }
+          ]
+        },
+        {
+          "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+          "blob": "69aa55c246719d39538af7ab3f11f1bad7a54335",
+          "lines": 6,
+          "exports": [
+            {
+              "line": 1,
+              "name": "QueueState"
+            },
+            {
+              "line": 1,
+              "name": "QueueItem"
+            },
+            {
+              "line": 3,
+              "name": "enqueue"
+            },
+            {
+              "line": 4,
+              "name": "listQueued"
+            },
+            {
+              "line": 5,
+              "name": "setQueueState"
+            }
+          ],
+          "test_cases": [],
+          "imports": []
+        }
+      ]
+    }
+  ]
+}

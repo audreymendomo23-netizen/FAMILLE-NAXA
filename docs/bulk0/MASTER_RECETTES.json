@@ -254,5 +254,24 @@
       "lines": "1-11",
       "analysis": "five tests encrypted archive, incorrect password, scope/completeness, version compatibility, no photos or OAuth secrets, preflight explicitly restorable=false"
     }
-  ]
+  ],
+  "historical_run_head_reconciliation": {
+    "file": "evidence/historical-ci-run-heads.json",
+    "runs": 10,
+    "exact_run_heads": 10,
+    "matching_pinned_heads": 6,
+    "older_heads": 4,
+    "ns_jobs": {
+      "total": 44,
+      "success": 9,
+      "failure": 35,
+      "criteria": "43 + synthesis; do not interpret jobs as criteria"
+    },
+    "aggregate_returned_jobs": {
+      "total": 108,
+      "success": 65,
+      "failure": 43
+    },
+    "limits": "10 run metadata exact; expanded NS page full; other job pages from earlier checkpoint, logs/artifacts and assertions not examined; no new runs. Only six run heads match pinned target; no general operational proof."
+  }
 }

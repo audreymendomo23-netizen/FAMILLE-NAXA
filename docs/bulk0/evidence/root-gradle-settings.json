@@ -1,0 +1,193 @@
+{
+  "method": "root Gradle settings declarations read, no Gradle resolution; app include string matching only",
+  "rows": [
+    {
+      "app": "naxa-services",
+      "ref": "ab29e110",
+      "blob": "5d8a3ae8ae1c6c693d76a7a444ce3124b75224a7",
+      "lines": 19,
+      "includes": [
+        "\":core-android\", \":kiosko\", \":bootik\", \":zipple\", \":naxa-services\", \":cotiz\", \":loyable\", \":naxa-hotel\", \":campus237\", \":naxa-security\", \":grillad\"",
+        "\":naxa-services-beneficiary\""
+      ],
+      "project_paths": [
+        "project(\":kiosko\").projectDir = file(\"apps/android/kiosko\")",
+        "project(\":bootik\").projectDir = file(\"apps/android/bootik\")",
+        "project(\":zipple\").projectDir = file(\"apps/android/zipple\")",
+        "project(\":naxa-services\").projectDir = file(\"apps/android/naxa-services\")",
+        "project(\":cotiz\").projectDir = file(\"apps/android/cotiz\")",
+        "project(\":loyable\").projectDir = file(\"apps/android/loyable\")",
+        "project(\":naxa-hotel\").projectDir = file(\"apps/android/naxa-hotel\")",
+        "project(\":campus237\").projectDir = file(\"apps/android/campus237\")",
+        "project(\":naxa-security\").projectDir = file(\"apps/android/naxa-security\")",
+        "project(\":grillad\").projectDir = file(\"apps/android/grillad\")",
+        "project(\":core-android\").projectDir = file(\"packages/core-android\")",
+        "project(\":naxa-services-beneficiary\").projectDir = file(\"apps/android/naxa-services-beneficiary\")"
+      ],
+      "containsOwn": true
+    },
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "blob": "e20d3cf63c253f25a315f27a515263def5867e39",
+      "lines": 16,
+      "includes": [
+        "\":core-android\", \":kiosko\", \":bootik\", \":zipple\", \":naxa-services\", \":cotiz\", \":loyable\", \":naxa-hotel\", \":campus237\", \":naxa-security\", \":grillad\""
+      ],
+      "project_paths": [
+        "project(\":kiosko\").projectDir = file(\"apps/android/kiosko\")",
+        "project(\":bootik\").projectDir = file(\"apps/android/bootik\")",
+        "project(\":zipple\").projectDir = file(\"apps/android/zipple\")",
+        "project(\":naxa-services\").projectDir = file(\"apps/android/naxa-services\")",
+        "project(\":cotiz\").projectDir = file(\"apps/android/cotiz\")",
+        "project(\":loyable\").projectDir = file(\"apps/android/loyable\")",
+        "project(\":naxa-hotel\").projectDir = file(\"apps/android/naxa-hotel\")",
+        "project(\":campus237\").projectDir = file(\"apps/android/campus237\")",
+        "project(\":naxa-security\").projectDir = file(\"apps/android/naxa-security\")",
+        "project(\":grillad\").projectDir = file(\"apps/android/grillad\")",
+        "project(\":core-android\").projectDir = file(\"packages/core-android\")"
+      ],
+      "containsOwn": true
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "blob": "e20d3cf63c253f25a315f27a515263def5867e39",
+      "lines": 16,
+      "includes": [
+        "\":core-android\", \":kiosko\", \":bootik\", \":zipple\", \":naxa-services\", \":cotiz\", \":loyable\", \":naxa-hotel\", \":campus237\", \":naxa-security\", \":grillad\""
+      ],
+      "project_paths": [
+        "project(\":kiosko\").projectDir = file(\"apps/android/kiosko\")",
+        "project(\":bootik\").projectDir = file(\"apps/android/bootik\")",
+        "project(\":zipple\").projectDir = file(\"apps/android/zipple\")",
+        "project(\":naxa-services\").projectDir = file(\"apps/android/naxa-services\")",
+        "project(\":cotiz\").projectDir = file(\"apps/android/cotiz\")",
+        "project(\":loyable\").projectDir = file(\"apps/android/loyable\")",
+        "project(\":naxa-hotel\").projectDir = file(\"apps/android/naxa-hotel\")",
+        "project(\":campus237\").projectDir = file(\"apps/android/campus237\")",
+        "project(\":naxa-security\").projectDir = file(\"apps/android/naxa-security\")",
+        "project(\":grillad\").projectDir = file(\"apps/android/grillad\")",
+        "project(\":core-android\").projectDir = file(\"packages/core-android\")"
+      ],
+      "containsOwn": true
+    },
+    {
+      "app": "grillad",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "blob": "e20d3cf63c253f25a315f27a515263def5867e39",
+      "lines": 16,
+      "includes": [
+        "\":core-android\", \":kiosko\", \":bootik\", \":zipple\", \":naxa-services\", \":cotiz\", \":loyable\", \":naxa-hotel\", \":campus237\", \":naxa-security\", \":grillad\""
+      ],
+      "project_paths": [
+        "project(\":kiosko\").projectDir = file(\"apps/android/kiosko\")",
+        "project(\":bootik\").projectDir = file(\"apps/android/bootik\")",
+        "project(\":zipple\").projectDir = file(\"apps/android/zipple\")",
+        "project(\":naxa-services\").projectDir = file(\"apps/android/naxa-services\")",
+        "project(\":cotiz\").projectDir = file(\"apps/android/cotiz\")",
+        "project(\":loyable\").projectDir = file(\"apps/android/loyable\")",
+        "project(\":naxa-hotel\").projectDir = file(\"apps/android/naxa-hotel\")",
+        "project(\":campus237\").projectDir = file(\"apps/android/campus237\")",
+        "project(\":naxa-security\").projectDir = file(\"apps/android/naxa-security\")",
+        "project(\":grillad\").projectDir = file(\"apps/android/grillad\")",
+        "project(\":core-android\").projectDir = file(\"packages/core-android\")"
+      ],
+      "containsOwn": true
+    },
+    {
+      "app": "widemeet",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "blob": "45d9a7c0c34de8ba92bc9f26be7a5c0c22b36cb4",
+      "lines": 19,
+      "includes": [
+        "\":core-android\", \":kiosko\", \":bootik\", \":zipple\", \":naxa-services\", \":cotiz\", \":loyable\", \":naxa-hotel\", \":campus237\", \":naxa-security\", \":grillad\"",
+        "\":widemeet\""
+      ],
+      "project_paths": [
+        "project(\":kiosko\").projectDir = file(\"apps/android/kiosko\")",
+        "project(\":bootik\").projectDir = file(\"apps/android/bootik\")",
+        "project(\":zipple\").projectDir = file(\"apps/android/zipple\")",
+        "project(\":naxa-services\").projectDir = file(\"apps/android/naxa-services\")",
+        "project(\":cotiz\").projectDir = file(\"apps/android/cotiz\")",
+        "project(\":loyable\").projectDir = file(\"apps/android/loyable\")",
+        "project(\":naxa-hotel\").projectDir = file(\"apps/android/naxa-hotel\")",
+        "project(\":campus237\").projectDir = file(\"apps/android/campus237\")",
+        "project(\":naxa-security\").projectDir = file(\"apps/android/naxa-security\")",
+        "project(\":grillad\").projectDir = file(\"apps/android/grillad\")",
+        "project(\":core-android\").projectDir = file(\"packages/core-android\")",
+        "project(\":widemeet\").projectDir = file(\"apps/android/widemeet\")"
+      ],
+      "containsOwn": true
+    },
+    {
+      "app": "bootik",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "blob": "1d3ece44ce36104183e761ffe099fef54e225481",
+      "lines": 26,
+      "includes": [
+        "\":core-android\", \":kiosko\", \":bootik\", \":zipple\", \":naxa-services\", \":cotiz\", \":loyable\", \":naxa-hotel\", \":campus237\", \":naxa-security\", \":grillad\""
+      ],
+      "project_paths": [
+        "project(\":kiosko\").projectDir = file(\"apps/android/kiosko\")",
+        "project(\":bootik\").projectDir = file(\"apps/android/bootik\")",
+        "project(\":zipple\").projectDir = file(\"apps/android/zipple\")",
+        "project(\":naxa-services\").projectDir = file(\"apps/android/naxa-services\")",
+        "project(\":cotiz\").projectDir = file(\"apps/android/cotiz\")",
+        "project(\":loyable\").projectDir = file(\"apps/android/loyable\")",
+        "project(\":naxa-hotel\").projectDir = file(\"apps/android/naxa-hotel\")",
+        "project(\":campus237\").projectDir = file(\"apps/android/campus237\")",
+        "project(\":naxa-security\").projectDir = file(\"apps/android/naxa-security\")",
+        "project(\":grillad\").projectDir = file(\"apps/android/grillad\")",
+        "project(\":core-android\").projectDir = file(\"packages/core-android\")"
+      ],
+      "containsOwn": true
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "blob": "e20d3cf63c253f25a315f27a515263def5867e39",
+      "lines": 16,
+      "includes": [
+        "\":core-android\", \":kiosko\", \":bootik\", \":zipple\", \":naxa-services\", \":cotiz\", \":loyable\", \":naxa-hotel\", \":campus237\", \":naxa-security\", \":grillad\""
+      ],
+      "project_paths": [
+        "project(\":kiosko\").projectDir = file(\"apps/android/kiosko\")",
+        "project(\":bootik\").projectDir = file(\"apps/android/bootik\")",
+        "project(\":zipple\").projectDir = file(\"apps/android/zipple\")",
+        "project(\":naxa-services\").projectDir = file(\"apps/android/naxa-services\")",
+        "project(\":cotiz\").projectDir = file(\"apps/android/cotiz\")",
+        "project(\":loyable\").projectDir = file(\"apps/android/loyable\")",
+        "project(\":naxa-hotel\").projectDir = file(\"apps/android/naxa-hotel\")",
+        "project(\":campus237\").projectDir = file(\"apps/android/campus237\")",
+        "project(\":naxa-security\").projectDir = file(\"apps/android/naxa-security\")",
+        "project(\":grillad\").projectDir = file(\"apps/android/grillad\")",
+        "project(\":core-android\").projectDir = file(\"packages/core-android\")"
+      ],
+      "containsOwn": true
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "blob": "e20d3cf63c253f25a315f27a515263def5867e39",
+      "lines": 16,
+      "includes": [
+        "\":core-android\", \":kiosko\", \":bootik\", \":zipple\", \":naxa-services\", \":cotiz\", \":loyable\", \":naxa-hotel\", \":campus237\", \":naxa-security\", \":grillad\""
+      ],
+      "project_paths": [
+        "project(\":kiosko\").projectDir = file(\"apps/android/kiosko\")",
+        "project(\":bootik\").projectDir = file(\"apps/android/bootik\")",
+        "project(\":zipple\").projectDir = file(\"apps/android/zipple\")",
+        "project(\":naxa-services\").projectDir = file(\"apps/android/naxa-services\")",
+        "project(\":cotiz\").projectDir = file(\"apps/android/cotiz\")",
+        "project(\":loyable\").projectDir = file(\"apps/android/loyable\")",
+        "project(\":naxa-hotel\").projectDir = file(\"apps/android/naxa-hotel\")",
+        "project(\":campus237\").projectDir = file(\"apps/android/campus237\")",
+        "project(\":naxa-security\").projectDir = file(\"apps/android/naxa-security\")",
+        "project(\":grillad\").projectDir = file(\"apps/android/grillad\")",
+        "project(\":core-android\").projectDir = file(\"packages/core-android\")"
+      ],
+      "containsOwn": true
+    }
+  ]
+}

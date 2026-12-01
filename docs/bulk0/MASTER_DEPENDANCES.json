@@ -370,5 +370,24 @@
     "cycles_detected": 0,
     "unresolved_declared_edges": 0,
     "limits": "Scope restricted to indexed package.json; no declared internal edges found. Actual source imports/dynamic modules, root lockfiles, Gradle, SQL and service dependency graph still pending; cannot close C06."
+  },
+  "variant_export_inventory": {
+    "file": "evidence/shared-package-variant-exports.json",
+    "paths": 8,
+    "blobs": 16,
+    "status": "lexical inventory complete, semantic/consumer compatibility partial",
+    "same_version_not_same_code": "offline-web both 0.1.0, differing exports and queue semantics",
+    "gradle_settings": {
+      "file": "evidence/root-gradle-settings.json",
+      "snapshots": 8,
+      "unique_blobs": 4,
+      "findings": [
+        "WideMeet only registered in its own sampled root settings",
+        "NAXA SERVICES additional beneficiary module",
+        "BOOTIK root settings distinct; inspect semantics before integration",
+        "no standard lockfile or gradle-wrapper.properties path found in eight complete trees under exact searched patterns"
+      ],
+      "limits": "no Gradle resolution, dependencies installed or builds performed"
+    }
   }
 }

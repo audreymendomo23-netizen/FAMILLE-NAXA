@@ -1,0 +1,2575 @@
+{
+  "method": "full repository trees scoped to SQL files and all Supabase and Pages function paths, lockfiles and settings; repeated tree query necessary because previous selected manifests omitted unrelated names/root lockfiles; no ownership or semantic proof",
+  "rows": [
+    {
+      "app": "naxa-services",
+      "ref": "ab29e110",
+      "truncated": false,
+      "sql": [
+        {
+          "path": "docs/naxa-services/NAXA_SERVICES_SUPPORT_SECURITY_BRIDGE_CANDIDATE.sql",
+          "sha": "6da43cd25623c37016126c51028567d9062e46d9"
+        },
+        {
+          "path": "docs/naxa-services/NAXA_SERVICES_SUPPORT_SECURITY_BRIDGE_TEST.sql",
+          "sha": "c9d369fe5eeffae2784cf57abbad6b41e3b1a69a"
+        },
+        {
+          "path": "docs/naxa-services/hosted-migrations/20261126080317_naxa_services_strict_site_management_scope.sql",
+          "sha": "27a3f974f7875862b7a05f57afafa5b971c9442f"
+        },
+        {
+          "path": "docs/naxa-services/hosted-migrations/20261126133458_naxa_services_push_only_notification_claim.sql",
+          "sha": "68e1d9f2770eb3f992dbd6d5ae9c9ef42f664668"
+        },
+        {
+          "path": "docs/naxa-services/hosted-migrations/20261126133841_naxa_services_bound_push_tokens.sql",
+          "sha": "1a2187bc9731cd046fe5770c9d98b2b391a124d6"
+        },
+        {
+          "path": "docs/naxa-services/hosted-migrations/20261126134022_naxa_services_notification_scheduler_tickets.sql",
+          "sha": "0672a8e66716158ff4472e45ad155babcba84b39"
+        },
+        {
+          "path": "docs/naxa-services/hosted-migrations/20261126134103_naxa_services_enable_push_dispatch_cron.sql",
+          "sha": "6300da1d94ca6f7396685b53c655fb3879c5ded8"
+        },
+        {
+          "path": "docs/naxa-services/hosted-migrations/20261126134253_naxa_services_sync_signed_scheduler_transport.sql",
+          "sha": "54272686753784bff273ea1172d101102b19efe2"
+        },
+        {
+          "path": "docs/naxa-services/hosted-migrations/20261126140054_naxa_services_notification_device_deliveries.sql",
+          "sha": "0513f5fc0ccd86f608a9c45c3abf3cf4aaf754c7"
+        },
+        {
+          "path": "docs/naxa-services/hosted-migrations/20261126140440_naxa_services_private_profile_photo_access.sql",
+          "sha": "fa9a845d3973c8659099aa0616be85b79610f40a"
+        },
+        {
+          "path": "docs/naxa-services/hosted-migrations/20261127110941_naxa_services_first_password_gate_v22.sql",
+          "sha": "78c0106621ddf0312ffd16b1dcf7009fa5a72747"
+        },
+        {
+          "path": "docs/naxa-services/operations/bootstrap-first-promoter.sql",
+          "sha": "3ec6205d0ee526b22139d689a69be501b946657b"
+        },
+        {
+          "path": "docs/naxa-services/operations/naxa-services-commission-briefing-cron-candidate.sql",
+          "sha": "8c25f7ce88cb7eca70b32f058fe2195d113150a7"
+        },
+        {
+          "path": "docs/naxa-services/operations/profile-photo-storage-regression.sql",
+          "sha": "b5b9a1f34de313f7e64e57d28799b3ec51463802"
+        },
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4"
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_referrals_v1.sql",
+          "sha": "e39aef6bb114a23822c562bcb8465605cc9b6bc6"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "b78265df63da9cfd1ed7eabfe3f3f79bc31096c7"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v10_hierarchical_roster.sql",
+          "sha": "b38fa6861e53ba9a96085ecef99993628332f3e7"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v10_roster_service_comparison.sql",
+          "sha": "27024c92dbf7f1e4f2bb58b4df88e0d59963dafc"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v10_roster_targets.sql",
+          "sha": "d135ffa378b6b48edafcc9e04d982216e3bc61af"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v11_meeting_briefing.sql",
+          "sha": "203beab8f8661617392681f07674b29b86cf9f26"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v12_media_grant.sql",
+          "sha": "fede221bb82125534c354046be3b377774ab3171"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v12_meeting_lifecycle.sql",
+          "sha": "d6e39923d8f5b18d0a5ab81bac3ddc537449f9f8"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v13_meeting_collaboration.sql",
+          "sha": "26dad00b6b1daf21c68ac9b7773bc7346a7ec677"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v14_recording_request.sql",
+          "sha": "1414e267c3949e399ff5c9717134fe5e7a5512ee"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v15_attendance_staging.sql",
+          "sha": "d372e6ee76ea43a1875a12138e370eaa22c9ff4b"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v16_attendance_review.sql",
+          "sha": "5f9e339e83ee9574aa21f0ded7b4e93416ad9a16"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v17_attendance_orphans.sql",
+          "sha": "581bbce44d3273e7817137d3f67299cc9ef19251"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v18_meeting_creation.sql",
+          "sha": "81e3752e21828d0f7fb73434a519010d77643388"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v19_meeting_series.sql",
+          "sha": "87128971ab209db30ae32eb2a5da9d4d2c450c0e"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v20_activity_field_parity.sql",
+          "sha": "f5f955d6fac8529b67215c27b175d6af94ba37c3"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v21_attendance_mandatory_gps.sql",
+          "sha": "b8eba4d9abf9d2868498a7ed6dc0bc1ba444f23b"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v22_first_password_gate.sql",
+          "sha": "c00ef1e1e29abe755e88c2ae05615fc0b9062dae"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v23_erp_financial_consistency.sql",
+          "sha": "8e5a7423ad707649c51389728bcd8966c210aa1f"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v24_commission_configuration.sql",
+          "sha": "5ff136545d2c1156908e41a3d21ff88ba1f00351"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v25_commission_settlement.sql",
+          "sha": "06b30f6b7cd45530b3d7ae029b14c0066e4e89e2"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v26_transverse_operations.sql",
+          "sha": "cd33be43106bee024c044b6e80e4b744caf6f367"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v27_briefing_archive.sql",
+          "sha": "951fef0472e448b93388da5578972e0d69de0183"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v28_commission_multiline.sql",
+          "sha": "6fedb1b4d6b5f09b3529d949401347c647f648de"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v29_commission_deferred.sql",
+          "sha": "636c19f4265c4b2a5865de38ccc45891394f969e"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v2_activity_onboarding_management.sql",
+          "sha": "4903acdb59ff2d3ab11e45d6fe69e7e5e9f69810"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v30_commission_events.sql",
+          "sha": "9ebd09a78ddf8c615186aaf5a467f7dee0be7574"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v31_briefing_notifications.sql",
+          "sha": "4ca7620bab2bfab4fb3877bee22ce2e969c16502"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v32_briefing_reminders.sql",
+          "sha": "aa8ef919c4a8e21d3c7369f6a1695aed88311883"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v33_attendance_scoped_policy.sql",
+          "sha": "e2cda71e58808cea9f116fef4544d7f7a7e51008"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v3_operations_rewards_sync.sql",
+          "sha": "821bad70602a6a52b3329ab42262e89596079788"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v4_supplier_accounting_forecast.sql",
+          "sha": "76c3b53aa88d9a3d8988eb4050c48087ea6b13fd"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v5_customer_referrals_promotions.sql",
+          "sha": "40c6e8640f1eb6d1b066a8359a6e20431d04e24c"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v6_notifications.sql",
+          "sha": "6f00a48db612cd296af878f5ca264a7689892372"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v7_financial_controls.sql",
+          "sha": "6985c86d06128864be88c7c1d6d3c52397e08d06"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v8_subscription_payment.sql",
+          "sha": "1279bbbcd410e8f2c1596f38c3a4f04be25ba86c"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v9_attendance_evidence.sql",
+          "sha": "239b77b6666024f6220c2adb3597492e2b5fe92a"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v9_attendance_sync.sql",
+          "sha": "731a5a9ed1d4b6e255a8037eb2461e374fb4520e"
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c"
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf"
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7"
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c"
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_activity_completion.sql",
+          "sha": "c27987bc65e0d9a569cf7b0ad4538e9ecc9718ba"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_activity_field_matrix.sql",
+          "sha": "20dd36e288bcfa844a1f417f653d79485594cdd2"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_evidence.sql",
+          "sha": "3fd090b93ab2ff36625dd5925723c22d8e27d2df"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_mandatory_gps.sql",
+          "sha": "4b8b0fd88cf5d8a43a294b1f6200d5c537fdb927"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_orphans.sql",
+          "sha": "6ba5244790e937478206640a46cfd4d1accfe94b"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_review.sql",
+          "sha": "072dba0d11f19493e18d5e3de1ff2db5751ff86f"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_scoped_policy.sql",
+          "sha": "9e2df751607ea049b606017b00c7b09afd0432dd"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_staging.sql",
+          "sha": "341ec7d05128adec960b518a3e7b05ec30ac3fa4"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_attendance_sync.sql",
+          "sha": "6ad5a79633c67050245db5f4c1aa4593824008a7"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_bound_push_tokens.sql",
+          "sha": "d5525439be72bb5703a7f5e61dd0b68925f8d006"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_configuration.sql",
+          "sha": "eba0b4fcef11a813b71cd67ffd00e995ed78a043"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_deferred.sql",
+          "sha": "0cad55e595909790c8cb56b9c54b4e246112ed19"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_events.sql",
+          "sha": "737b50ad62331f124445908f6ec374af0342eb21"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_multiline.sql",
+          "sha": "1b2af1151447442487e11865ff0685b04b64ddf1"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_commission_settlement.sql",
+          "sha": "209ee87297367c8fb552fbba5925fcc05fa46cff"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_hierarchical_roster.sql",
+          "sha": "b85e9f17159a303ee1ec6a61775ff51733f824b9"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_briefing.sql",
+          "sha": "0b120cd15f901dce8d4373e82e17ef55838d45db"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_collaboration.sql",
+          "sha": "67c4912c5f0588b1e5953e4784d75574df8bbef3"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_creation.sql",
+          "sha": "b39725d9cfddf6ef57bc1dbe9f5e01422a5097b5"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_lifecycle.sql",
+          "sha": "d24a60c07b2592d5f68cf47d6c0662cdb67f9ebd"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_media_grant.sql",
+          "sha": "2f53f0b7ae955f164dada963c7ea122b9ed5c238"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_meeting_series.sql",
+          "sha": "f8e04d4d7c2289dd7ae96fbbf7915290d31241a2"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_notification_device_deliveries.sql",
+          "sha": "2f415f14156394db02c14a84913ab4522f8b13d6"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_postgres_bootstrap.sql",
+          "sha": "e2a9b6adcecb3447afe2b9dec238a8c505743c50"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_push_only_notifications.sql",
+          "sha": "1577728ae85da108a0d62f344dcc05ee42306c01"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_recording_request.sql",
+          "sha": "10f64e0f222036dfbf80e409b913f61d65700319"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_runtime_test.sql",
+          "sha": "8f9f50a735d0e5335414e9045a826c5828799528"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_roster_service_comparison.sql",
+          "sha": "31f709229b91ae37ea07c105c61d3e15b76cf051"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_strict_site_management_scope.sql",
+          "sha": "87e24c062d583418871506f1218e8e085c5883ee"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_subscription_payment.sql",
+          "sha": "c22ab19916ec1ba1b589ff708d63d93f358be438"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_transverse_operations.sql",
+          "sha": "99d9e9fb378f5eab51fa94325351219eb01c665e"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_unbound_session_guards.sql",
+          "sha": "8048fdb4fdd61c9162cc7957dbecbfac34a01249"
+        }
+      ],
+      "edge": [
+        {
+          "path": "supabase/functions/_shared/naxa-services-device-session.ts",
+          "sha": "acedac55f27cb247a24dafc1e04dc79baa3f7dc6"
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02"
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a"
+        },
+        {
+          "path": "supabase/functions/naxa-services-accounting/accounting_contract.ts",
+          "sha": "2574b15866b2bf99a2d0fbcd5d2dbedc543bbb6b"
+        },
+        {
+          "path": "supabase/functions/naxa-services-accounting/contract_test.ts",
+          "sha": "74406978693ef5544fd909d9a8f4ad7438d16b44"
+        },
+        {
+          "path": "supabase/functions/naxa-services-accounting/index.ts",
+          "sha": "845db2a1502c327b18433cc789db52b395efdc4a"
+        },
+        {
+          "path": "supabase/functions/naxa-services-accounting/sync_contract.ts",
+          "sha": "8f505c5f475a0afa6cd4f1b1eaad0bf08a68b8a3"
+        },
+        {
+          "path": "supabase/functions/naxa-services-accounting/sync_contract_test.ts",
+          "sha": "531cf427121604e668216f05c11025eab6ce0d14"
+        },
+        {
+          "path": "supabase/functions/naxa-services-attendance-cleanup/contract.ts",
+          "sha": "df42d23e9a51c16c6e3d085d871f6ba1a673e86b"
+        },
+        {
+          "path": "supabase/functions/naxa-services-attendance-cleanup/contract_test.ts",
+          "sha": "d09224fbbf93112c033494366837cc2735a81e2e"
+        },
+        {
+          "path": "supabase/functions/naxa-services-attendance-cleanup/index.ts",
+          "sha": "bdfc0fe29d98818c04d304c630e51898e7352a80"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "c46cc3fb3e178864227a88efe0052b154cae891f"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "68e8dcf7af53997f1d6a2b7e60b5d355f3081151"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/scope_contract.ts",
+          "sha": "d67fbe60011e4b76f8b2ef60c3c12b80e8096c3b"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/subscription_credit_contract.ts",
+          "sha": "1930a75cdf6bb3fd5b4d1152570ecf9545747901"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/subscription_credit_contract_test.ts",
+          "sha": "136725ea39cdc860ffdd1f79244c7b21d1f16535"
+        },
+        {
+          "path": "supabase/functions/naxa-services-customer-promotions/contract_test.ts",
+          "sha": "e24821f0ded0d74f6e01e6ec0bc3f89bd94fcf89"
+        },
+        {
+          "path": "supabase/functions/naxa-services-customer-promotions/index.ts",
+          "sha": "1f5a179a573bef1ca93ec5ab1f6ed26129d02a17"
+        },
+        {
+          "path": "supabase/functions/naxa-services-customer-promotions/promotion_contract.ts",
+          "sha": "4fd424f15d58ffa1a8778b184996bf4eb901b362"
+        },
+        {
+          "path": "supabase/functions/naxa-services-meeting-media/contract_test.ts",
+          "sha": "6e44eb80e8fbc4cce1ed5eec6c401e6d268f38e9"
+        },
+        {
+          "path": "supabase/functions/naxa-services-meeting-media/index.ts",
+          "sha": "0771c97ad0f371866ea2d47ce4154e26cda822ba"
+        },
+        {
+          "path": "supabase/functions/naxa-services-meeting-media/media_contract.ts",
+          "sha": "5f177c1ea6f1db8ead826740442cbaeb40c6dc4b"
+        },
+        {
+          "path": "supabase/functions/naxa-services-notifications/contract_test.ts",
+          "sha": "a41df9fce887e6f8a68b01badf9abf0458a05505"
+        },
+        {
+          "path": "supabase/functions/naxa-services-notifications/index.ts",
+          "sha": "31957ae132ca8fcd01244a9c8f231948b29e70bb"
+        },
+        {
+          "path": "supabase/functions/naxa-services-notifications/notification_contract.ts",
+          "sha": "eaacb7800bfcaf1ad3347e38c87241f9c89e70eb"
+        },
+        {
+          "path": "supabase/functions/naxa-services-referrals/README.md",
+          "sha": "737326cc3c89b88c194063ff72ec7bdbba684b5a"
+        },
+        {
+          "path": "supabase/functions/naxa-services-referrals/contract_test.ts",
+          "sha": "f5b093e6d756b2371cc5daa480b8609b9701cd2d"
+        },
+        {
+          "path": "supabase/functions/naxa-services-referrals/index.ts",
+          "sha": "1a79a8a8cc52bc8040a12c84464e96b0b0db028a"
+        },
+        {
+          "path": "supabase/functions/naxa-services-referrals/referral_contract.ts",
+          "sha": "4ef4cd845832f810c7326424128c7a76daad0833"
+        }
+      ],
+      "pages_functions": [],
+      "locks": [
+        {
+          "path": "settings.gradle.kts",
+          "sha": "5d8a3ae8ae1c6c693d76a7a444ce3124b75224a7"
+        }
+      ]
+    },
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "truncated": false,
+      "sql": [
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-assertions.sql",
+          "sha": "c0ceb9296e05e8e68b555ad7453e6e2fe14f72fe"
+        },
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-schema.sql",
+          "sha": "0b486a1f4d5f564503fc319122aa9a09d8b6a4c5"
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/schema.sql",
+          "sha": "72a3b4a5770e4d7a4d47febf021de03ea02fb8ea"
+        },
+        {
+          "path": "docs/apps/zipple/n1/hosted/rollback-recipe.sql",
+          "sha": "bd325ff2a219e70ee179033c033d2c56f6c88105"
+        },
+        {
+          "path": "docs/apps/zipple/n1/postgres-fixture.sql",
+          "sha": "44ee7f01039b9a61c35ed5c487ff4491d32bf759"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk1-boundary.sql",
+          "sha": "fed4bf8b8c7f63c0d42f61aaa7fdf330292201fd"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk2-choices-pricing.sql",
+          "sha": "2d61475aef62d82a137eeb62ea966924f03f1960"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk2-core.sql",
+          "sha": "179a3ffca1d83b0a785f35c2b8840920fe002912"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk2-formulas.sql",
+          "sha": "d3cb99f5abec86a170e0b1da3910a74807b68a14"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk2-group-pay.sql",
+          "sha": "c79b81e993c7fe5de82f23a9b7daa83f626e0cf5"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk2-operational-roles.sql",
+          "sha": "8679b4930be102deb9196082a7451677036da78c"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk2-queue.sql",
+          "sha": "74d5b92ede62796d9064aa906276730f8336bd7d"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-braise.sql",
+          "sha": "9e1e4cbc64a5b0807502db4d48291cd0b7c9cda5"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-cash.sql",
+          "sha": "db5e5e00fe389e332e14b5cbabda4b20dee1b001"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-commercial-notes.sql",
+          "sha": "f7b27d1114f16ba0d6832bf440dac0174dd1087a"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-controls.sql",
+          "sha": "83c753441a26e6748f98b225ff113dff0fd2a228"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-credit.sql",
+          "sha": "e78fc206c590a44f0f9452b54ee0ae22416be840"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-direct-sale.sql",
+          "sha": "5dc9c849c285248c20a66e2cc41a4318f92e6f4f"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-documents.sql",
+          "sha": "e257fb2a2f385c850f496b0a790c08b4660cdf8b"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-expiry.sql",
+          "sha": "6904b7030b6d68c50733c88cc7a67cac077bc7a8"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-financial-statements.sql",
+          "sha": "66763c477d70fb575c490d814d0553a0a566a89c"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-intermediates.sql",
+          "sha": "30109f620edb4ed96fb302f5f7114b250e4aff2f"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-inventory-gains.sql",
+          "sha": "9862e0e4b2faaf351afdde73b5025d0fdc6dd46b"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-ledger-split.sql",
+          "sha": "e80baab8937b02bab2ac70ed387ab943062e85c5"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-ledger.sql",
+          "sha": "5bbc03436a8cad73d4202049148ff8fd07433498"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-offline.sql",
+          "sha": "9ab9102973e239547ce246933afd2b1c0e734248"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-outflows.sql",
+          "sha": "c617750247d85843fde297ef8a47b2b2dd582ba6"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-prepared-transfer.sql",
+          "sha": "998f3976197b748d27582c95b5f09344c6fb535a"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-purchase-consolidation.sql",
+          "sha": "1d150238a8e1efa5c268ee87247d1d3ea293d546"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-supplier-returns.sql",
+          "sha": "91543b13a2d980ba8e0aeae378d44c5cb3275b71"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-tax.sql",
+          "sha": "510787b42e88a04114da9aa129a7f2b201d92767"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-treasury-reconciliation.sql",
+          "sha": "05c95d090c9c7de2604fe4e32c1ccbb56a52d5bf"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk3-weighted-preparation.sql",
+          "sha": "7b9cd60be86ca20f00b418b0d1ddcd060e0148db"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk4-5-workspaces.sql",
+          "sha": "7a5fc356cedc83a88d8f199f7f6a18760323062b"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk4-commerce.sql",
+          "sha": "fb7472e46941f1f2eeac3310e117b76f6de6dd1a"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/bulk5-hr.sql",
+          "sha": "21a51a3786bd66d82c10184ef7f84f2088c469d5"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/containers.sql",
+          "sha": "094dde67d3619233b252bc96caed006b39fbb167"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/customer-service.sql",
+          "sha": "eefe0ced41a034f70823070eee552ceb503f5547"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/guest-receipt.sql",
+          "sha": "f9013afeda5adf2e53a146dda37314aaf7073f1c"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/inventory-finance.sql",
+          "sha": "1f7446bc350a9314896be8d9a4e38c9ffb839fc4"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/operations.sql",
+          "sha": "62e91877d65b841b46bb7835ed731e9958cdc8f0"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/pilotage.sql",
+          "sha": "b0dbb91230210989506a3b8b891c614d6790d667"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/procurement.sql",
+          "sha": "c310724710e800e0efdc2180b9102dcc3c5d6beb"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/schema.sql",
+          "sha": "5d6c345c0f21d0ab8a773a20778bbf5023964dda"
+        },
+        {
+          "path": "docs/apps/zipple/n2-n5/transfers.sql",
+          "sha": "3822f302a0ac5cebe6d1b7cbf6bfa960cb8e98b9"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/bootik/docs/bootik-n0/payment-grants.sql",
+          "sha": "2d2fc7b417a2d1377c63c7bf1f180b7e6a55f1d4"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/grillad/supabase/drafts/grillad_connect_pairs_v1.sql",
+          "sha": "1be4582e17bc087636bda4b6ba0b3b48561799d5"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/grillad/supabase/drafts/grillad_connect_tenders_v1.sql",
+          "sha": "e22dd33b5779b7dba8bf0b3bdda15dcf66ec2bfd"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/grillad/supabase/drafts/grillad_connect_v1.sql",
+          "sha": "d55a65a833906d33e4c45eedb3599cabfb975564"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/migrations/20261106170000_livreur_stock_preparation_gate.sql",
+          "sha": "9a29e6f3804102bea98933c5609223699685764c"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/migrations/20261113190429_delivery_payment_intent_destination_snapshot.sql",
+          "sha": "f78e12ca8e75249285874c5934c693b64ca980b5"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/migrations/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+          "sha": "1475bdaa79de88ae3946230368d0b0763d053e75"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/migrations/20261115140000_delivery_driver_active_pharmacy_scope.sql",
+          "sha": "55c06e5bc1d7a6e2f98018036d30136801952df9"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/tests/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+          "sha": "f1557fc1b4176007bd9de283cc9a724ecbabcedf"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/tests/20261115140000_delivery_driver_active_pharmacy_scope.sql",
+          "sha": "b17f6579b040eff0234e4d1002cc4f0e4394af4b"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/naxa/supabase/tests/20261117144000_delivery_pos_stock_debit_replay.sql",
+          "sha": "44c7de758125da33449b76e4a72d4c35558a1fe9"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/activity-notifications-assertions.sql",
+          "sha": "350d956795ead92188092e4bfb934062b29a06f9"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/activity-notifications-candidate.sql",
+          "sha": "15d660b61d718cbabbc339a23e1cf5d9d3d9cc4d"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/attendance-assertions.sql",
+          "sha": "754f7f38d291b8c3edb8584fd226163b5e85508a"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/attendance-candidate.sql",
+          "sha": "dc6dcf91437cf90a0eb99d6158ec960199e2b136"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/evidence-policy-assertions.sql",
+          "sha": "faaf79472d4fe7c207056279f30baea809f90226"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/evidence-policy-candidate.sql",
+          "sha": "67bcef267157aeb4045926f1cffc78cb27e09b4b"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/evidence-share-assertions.sql",
+          "sha": "f91241a362cfd6fa49cca6d5c439e9a8db1b2b43"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/evidence-share-candidate.sql",
+          "sha": "f8a48464b30c19a2c65540dc70204bc9e002689d"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/gateway-ingest-assertions.sql",
+          "sha": "0ee2f48ab82c968f31b02d75b034dee4695de0e9"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/gateway-ingest-candidate.sql",
+          "sha": "65b696e73e032039122654bb813f213ddce19432"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/support-attachment-assertions.sql",
+          "sha": "ea17aca19924c9c6831aa7e0b1a330f409b18a4f"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/security/docs/naxa-security/contracts/support-attachment-candidate.sql",
+          "sha": "bf06444d95ea2e294ff603f47dcacb3bc47b6a1c"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/services/docs/naxa-services/NAXA_SERVICES_SUPPORT_SECURITY_BRIDGE_CANDIDATE.sql",
+          "sha": "6da43cd25623c37016126c51028567d9062e46d9"
+        },
+        {
+          "path": "docs/apps/zipple/recovery/pass1/sources/services/docs/naxa-services/NAXA_SERVICES_SUPPORT_SECURITY_BRIDGE_TEST.sql",
+          "sha": "c9d369fe5eeffae2784cf57abbad6b41e3b1a69a"
+        },
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4"
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220"
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c"
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf"
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7"
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c"
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2"
+        }
+      ],
+      "edge": [
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02"
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "672c8f329dc61bd70db3082a897eca20b7aee882"
+        }
+      ],
+      "pages_functions": [],
+      "locks": [
+        {
+          "path": "settings.gradle.kts",
+          "sha": "e20d3cf63c253f25a315f27a515263def5867e39"
+        }
+      ]
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "truncated": false,
+      "sql": [
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-assertions.sql",
+          "sha": "c0ceb9296e05e8e68b555ad7453e6e2fe14f72fe"
+        },
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-schema.sql",
+          "sha": "0b486a1f4d5f564503fc319122aa9a09d8b6a4c5"
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/schema.sql",
+          "sha": "72a3b4a5770e4d7a4d47febf021de03ea02fb8ea"
+        },
+        {
+          "path": "docs/apps/zipple/n1/hosted/rollback-recipe.sql",
+          "sha": "bd325ff2a219e70ee179033c033d2c56f6c88105"
+        },
+        {
+          "path": "docs/apps/zipple/n1/postgres-fixture.sql",
+          "sha": "44ee7f01039b9a61c35ed5c487ff4491d32bf759"
+        },
+        {
+          "path": "docs/loyable/qualification/backend-isolation.sql",
+          "sha": "eefd4c2e94616f3c43c79f841aa468b2c4620d54"
+        },
+        {
+          "path": "docs/loyable/qualification/n1-auth/schema.sql",
+          "sha": "d1a63df19cd673c573c35d30f7a68ebe9bd0ce39"
+        },
+        {
+          "path": "docs/loyable/qualification/n2/schema.sql",
+          "sha": "8c701f561e58854047c4dc0c7a501ad59cbee879"
+        },
+        {
+          "path": "docs/loyable/qualification/n2/test.sql",
+          "sha": "d7fa461e6f8026cafd853760d5a0afa8ae47f245"
+        },
+        {
+          "path": "docs/loyable/qualification/n3/schema.sql",
+          "sha": "7f98baea3d7a5eee4ef16851e2da2649c6ead6f6"
+        },
+        {
+          "path": "docs/loyable/qualification/n3/storage.sql",
+          "sha": "c8a35e6b71ce7faa333bcfcab5693f476ad6b710"
+        },
+        {
+          "path": "docs/loyable/qualification/n3/test.sql",
+          "sha": "32c5c143ac615af36b7863cc7458b50d54963e69"
+        },
+        {
+          "path": "docs/loyable/qualification/n4/all-acl.sql",
+          "sha": "8859a65ec401e63eeeb3d68ca30a847f2afa71c4"
+        },
+        {
+          "path": "docs/loyable/qualification/n4/schema.sql",
+          "sha": "22204b1472935a709d9be96e1f7b18bfb1851967"
+        },
+        {
+          "path": "docs/loyable/qualification/n4/test.sql",
+          "sha": "3b930884f703b6a1043d627db7878ee9324a6cca"
+        },
+        {
+          "path": "docs/loyable/qualification/n5/application-test.sql",
+          "sha": "64f43e7e1f914e4f6b52d3d52ea9e712fcbf601a"
+        },
+        {
+          "path": "docs/loyable/qualification/n5/schema.sql",
+          "sha": "356a728b5ccbed85ac6d4d07deaa04e9809a52eb"
+        },
+        {
+          "path": "docs/loyable/qualification/n5/test.sql",
+          "sha": "0af4f934aeb102592d06fa01a48f4d9ea2cf5267"
+        },
+        {
+          "path": "docs/loyable/qualification/n6/gemini-hosted-preflight.sql",
+          "sha": "b3d5f7d148b98fc38c28f8aee0c1fa7a2e8548f8"
+        },
+        {
+          "path": "docs/loyable/qualification/n6/maintenance-test.sql",
+          "sha": "167f7d7fedc6462a21f5e712ce5fe0ee524e9666"
+        },
+        {
+          "path": "docs/loyable/qualification/n6/naxa-central-receiver.sql",
+          "sha": "c764ed35dc26f042cb54e15f307abdf285800b5f"
+        },
+        {
+          "path": "docs/loyable/qualification/n6/naxa-services-receiver.sql",
+          "sha": "ae1cb481b13795480842fcbaab3a92eef4147e9d"
+        },
+        {
+          "path": "docs/loyable/qualification/n6/schema-preflight.sql",
+          "sha": "92a079c94fe80932d97102138f44c4947deacaf2"
+        },
+        {
+          "path": "docs/loyable/qualification/n6/schema.sql",
+          "sha": "635741b60dccfc1ad5973ccadce55f44f4241d59"
+        },
+        {
+          "path": "docs/loyable/qualification/n6/services-bridge-test.sql",
+          "sha": "9694f01801737f45f3e18547177c35c8c5d0a859"
+        },
+        {
+          "path": "docs/loyable/qualification/n6/technical-test.sql",
+          "sha": "e31dff900f22159372f4eccb2592572b48c6ac05"
+        },
+        {
+          "path": "docs/naxa-security/contracts/backend-assertions.sql",
+          "sha": "955689fede5177095cda065d3a44569545ac7348"
+        },
+        {
+          "path": "docs/naxa-security/contracts/backend-candidate.sql",
+          "sha": "3f437d637cd6efdf9c5f30917a12f580e71e8599"
+        },
+        {
+          "path": "docs/naxa-security/contracts/db-fixture.sql",
+          "sha": "be8fbb82ca69bc347169d65e615cb81aab43818e"
+        },
+        {
+          "path": "docs/naxa-security/contracts/operations-assertions.sql",
+          "sha": "3bf0667f86ff6795930f14023c1055294d79ea33"
+        },
+        {
+          "path": "docs/naxa-security/contracts/operations-candidate.sql",
+          "sha": "71c4a2b4548f8f3a395c73fa0d4a71113461714e"
+        },
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4"
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220"
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c"
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf"
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7"
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c"
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2"
+        }
+      ],
+      "edge": [
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02"
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "878a610a3b7c729e6493cccc4b39fc364d6857b9"
+        }
+      ],
+      "pages_functions": [
+        {
+          "path": "apps/web/loyable/functions/recording/[id].ts",
+          "sha": "4a7da5e363c546366b8a9100d63b4b2bf572865c"
+        },
+        {
+          "path": "apps/web/loyable/functions/session/[action].ts",
+          "sha": "1374609d86a1bb5402200342c6797983f0a70854"
+        }
+      ],
+      "locks": [
+        {
+          "path": "settings.gradle.kts",
+          "sha": "e20d3cf63c253f25a315f27a515263def5867e39"
+        }
+      ]
+    },
+    {
+      "app": "grillad",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "truncated": false,
+      "sql": [
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-assertions.sql",
+          "sha": "c0ceb9296e05e8e68b555ad7453e6e2fe14f72fe"
+        },
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-schema.sql",
+          "sha": "0b486a1f4d5f564503fc319122aa9a09d8b6a4c5"
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/schema.sql",
+          "sha": "72a3b4a5770e4d7a4d47febf021de03ea02fb8ea"
+        },
+        {
+          "path": "docs/apps/zipple/n1/hosted/rollback-recipe.sql",
+          "sha": "bd325ff2a219e70ee179033c033d2c56f6c88105"
+        },
+        {
+          "path": "docs/apps/zipple/n1/postgres-fixture.sql",
+          "sha": "44ee7f01039b9a61c35ed5c487ff4491d32bf759"
+        },
+        {
+          "path": "scripts/grillad/configure-drive-cron.sql",
+          "sha": "f82ac2c4277731ef80a60d3cca91fca212ccc9eb"
+        },
+        {
+          "path": "scripts/grillad/configure-push-cron.sql",
+          "sha": "b7bb5604b360937a8e587d5fb246da8bde922d0e"
+        },
+        {
+          "path": "scripts/grillad/replay-business-archive.sql",
+          "sha": "3d173d40a4de1b9daf18d1e5717cb07b80252de9"
+        },
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4"
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b"
+        },
+        {
+          "path": "supabase/drafts/grillad_attendance_v1.sql",
+          "sha": "5ace1306d37410264e294381443407370ecfcd61"
+        },
+        {
+          "path": "supabase/drafts/grillad_auth_bridge_v1.sql",
+          "sha": "7165107a2025c63a913ec1d6703a185fe56cc770"
+        },
+        {
+          "path": "supabase/drafts/grillad_business_v1.sql",
+          "sha": "4920eb4226776aacad2740a43ec7a6179ccaa4a2"
+        },
+        {
+          "path": "supabase/drafts/grillad_capture_devices_v1.sql",
+          "sha": "d7267570c2b25d4448ec899c0434011b27890448"
+        },
+        {
+          "path": "supabase/drafts/grillad_capture_match_v1.sql",
+          "sha": "76d5c98ece1704c6649b39f1e343f3f620d3c6a7"
+        },
+        {
+          "path": "supabase/drafts/grillad_connect_pairs_v1.sql",
+          "sha": "1be4582e17bc087636bda4b6ba0b3b48561799d5"
+        },
+        {
+          "path": "supabase/drafts/grillad_connect_tenders_v1.sql",
+          "sha": "e22dd33b5779b7dba8bf0b3bdda15dcf66ec2bfd"
+        },
+        {
+          "path": "supabase/drafts/grillad_connect_v1.sql",
+          "sha": "d55a65a833906d33e4c45eedb3599cabfb975564"
+        },
+        {
+          "path": "supabase/drafts/grillad_daily_v1.sql",
+          "sha": "498db3b54bf01bc92e39cd30a9425a46679d4dff"
+        },
+        {
+          "path": "supabase/drafts/grillad_identity_review_v1.sql",
+          "sha": "e32a5ccee160d820ccd4cf04794e8715d120bd64"
+        },
+        {
+          "path": "supabase/drafts/grillad_lifecycle_followup_v1.sql",
+          "sha": "0a2c07a3d81168aa3145841a49e5e34652d99e68"
+        },
+        {
+          "path": "supabase/drafts/grillad_lifecycle_guards_v1.sql",
+          "sha": "da573b45df187ea48e648ed08f7b5cfe4495bdf4"
+        },
+        {
+          "path": "supabase/drafts/grillad_manual_tenders_v1.sql",
+          "sha": "c88e8e33ab1df1ed1e37c9aa766629fa96e44b81"
+        },
+        {
+          "path": "supabase/drafts/grillad_operations_v1.sql",
+          "sha": "ed8b8d392d71a99eaaafa4f018d8032d4e0967d0"
+        },
+        {
+          "path": "supabase/drafts/grillad_pilotage_v1.sql",
+          "sha": "80b40bbd2df5bd52b798281678d243f0c15b027c"
+        },
+        {
+          "path": "supabase/drafts/grillad_prediction_v1.sql",
+          "sha": "78ecb5e302ef3bd6ddc1c30202ad6a9c95c39502"
+        },
+        {
+          "path": "supabase/drafts/grillad_profile_v1.sql",
+          "sha": "7d42d50491b98f0f2d33b52a0a38a6c2093aaa62"
+        },
+        {
+          "path": "supabase/drafts/grillad_push_transport_v1.sql",
+          "sha": "c107696f6594944a20ca83092d55a61619972600"
+        },
+        {
+          "path": "supabase/drafts/grillad_push_v1.sql",
+          "sha": "61ae967ff6916e5d4c18282fa3a95af3569a281c"
+        },
+        {
+          "path": "supabase/drafts/grillad_security_v1.sql",
+          "sha": "a74c117c2d3f4d6df52945141105fb51c6554b7d"
+        },
+        {
+          "path": "supabase/drafts/grillad_self_signup_v1.sql",
+          "sha": "1a3bd5a38566ca37547b9ca6a6c0bba052c414e5"
+        },
+        {
+          "path": "supabase/drafts/grillad_subscription_claims_v1.sql",
+          "sha": "9cbb3c52ef3a9ed8583381062dad1cf4d6403611"
+        },
+        {
+          "path": "supabase/drafts/grillad_subscription_proofs_v1.sql",
+          "sha": "49ffa7c623e9a5e5f94b77ac867b31b37b6be298"
+        },
+        {
+          "path": "supabase/drafts/grillad_transverse_v1.sql",
+          "sha": "6513ebadd79b00856a1680909bfbb71a679fd710"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220"
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c"
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf"
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7"
+        },
+        {
+          "path": "supabase/local-tests/grillad_attendance_v1_assertions.sql",
+          "sha": "5d131f0ff371c68b881db2d0383bc6eb9c9c40dd"
+        },
+        {
+          "path": "supabase/local-tests/grillad_auth_bridge_assertions.sql",
+          "sha": "463b8685a995719256a01e3f144225d126eb420d"
+        },
+        {
+          "path": "supabase/local-tests/grillad_business_v1_assertions.sql",
+          "sha": "31c3c25e781b207368944ca00a83174543549bf4"
+        },
+        {
+          "path": "supabase/local-tests/grillad_operations_assertions.sql",
+          "sha": "b6ac579960c5e9b9b6fdd0a6cee5dc8061a00afa"
+        },
+        {
+          "path": "supabase/local-tests/grillad_product_race_setup.sql",
+          "sha": "eab2522486dbb7dbaf800706d5f92d39963ce246"
+        },
+        {
+          "path": "supabase/local-tests/grillad_product_race_verify.sql",
+          "sha": "b295df6447ee9bc7a4e6c0a8a12677cf2bf53246"
+        },
+        {
+          "path": "supabase/local-tests/grillad_product_race_worker.sql",
+          "sha": "dda873129ea2dcaf3b772da1fed48d7015e12978"
+        },
+        {
+          "path": "supabase/local-tests/grillad_real_auth_seed.sql",
+          "sha": "d35726862d8853c2ff8b3cba004b22fd9738e9df"
+        },
+        {
+          "path": "supabase/local-tests/grillad_transverse_assertions.sql",
+          "sha": "4e87a30bf70e1a483181d997322a633ceff80826"
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c"
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2"
+        }
+      ],
+      "edge": [
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02"
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a"
+        },
+        {
+          "path": "supabase/functions/grillad-daily/index.ts",
+          "sha": "46497bc8a2c6efbdce94b3b8b99bb164375936f7"
+        },
+        {
+          "path": "supabase/functions/grillad-drive/index.ts",
+          "sha": "5fa5bb856a9a99adda2d6e0dc06319ea56cd6344"
+        },
+        {
+          "path": "supabase/functions/grillad-drive/worker.mjs",
+          "sha": "6371945ead191f5251927a357e79f1d79483ac94"
+        },
+        {
+          "path": "supabase/functions/grillad-drive/worker.test.mjs",
+          "sha": "450e7a5d886cfabc238d99bafec153a2c96bfccd"
+        },
+        {
+          "path": "supabase/functions/grillad-push/index.ts",
+          "sha": "ffd7e8a6ab7bdc3dc6a8dabd44b38cbae7ce6a7a"
+        },
+        {
+          "path": "supabase/functions/grillad-push/worker.mjs",
+          "sha": "d79f58e760eb9287af3b23b0b4495edcb331605c"
+        },
+        {
+          "path": "supabase/functions/grillad-push/worker.test.mjs",
+          "sha": "143d9882725781aab2b4cf093b7919bf3d6bf332"
+        },
+        {
+          "path": "supabase/functions/grillad/README.md",
+          "sha": "09f1ff46deeef86b81009b79483b64a52de03318"
+        },
+        {
+          "path": "supabase/functions/grillad/handler.mjs",
+          "sha": "4247f141b7223f6a0c431e07fcab83ddaf6bd8be"
+        },
+        {
+          "path": "supabase/functions/grillad/handler.test.mjs",
+          "sha": "185a7df62312a441cdcc144a07770834ae1786d0"
+        },
+        {
+          "path": "supabase/functions/grillad/index.ts",
+          "sha": "a52b628594dfebac4b3bdb555396e4e96b59aac0"
+        },
+        {
+          "path": "supabase/functions/grillad/naxa-identity.mjs",
+          "sha": "a1a2cea64fbc6d7c02d600251088c60d9f596b3e"
+        },
+        {
+          "path": "supabase/functions/grillad/naxa-identity.test.mjs",
+          "sha": "204d0b8ee7516edd8027b1881a9998e4c72362e7"
+        },
+        {
+          "path": "supabase/functions/grillad/naxa-payment-sms.ts",
+          "sha": "76c7ad6e1a28a7d6e142e09b0c606aaa3df53dfb"
+        },
+        {
+          "path": "supabase/functions/grillad/naxa-session.mjs",
+          "sha": "732928c2c4ed484e6f624667e15b41abc064dcc4"
+        },
+        {
+          "path": "supabase/functions/grillad/naxa-session.test.mjs",
+          "sha": "b31b6b6c694e31f6be7d200b6c10247142b9cd88"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "672c8f329dc61bd70db3082a897eca20b7aee882"
+        }
+      ],
+      "pages_functions": [],
+      "locks": [
+        {
+          "path": "settings.gradle.kts",
+          "sha": "e20d3cf63c253f25a315f27a515263def5867e39"
+        }
+      ]
+    },
+    {
+      "app": "widemeet",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "truncated": false,
+      "sql": [
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-assertions.sql",
+          "sha": "c0ceb9296e05e8e68b555ad7453e6e2fe14f72fe"
+        },
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-schema.sql",
+          "sha": "0b486a1f4d5f564503fc319122aa9a09d8b6a4c5"
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/schema.sql",
+          "sha": "72a3b4a5770e4d7a4d47febf021de03ea02fb8ea"
+        },
+        {
+          "path": "docs/apps/zipple/n1/hosted/rollback-recipe.sql",
+          "sha": "bd325ff2a219e70ee179033c033d2c56f6c88105"
+        },
+        {
+          "path": "docs/apps/zipple/n1/postgres-fixture.sql",
+          "sha": "44ee7f01039b9a61c35ed5c487ff4491d32bf759"
+        },
+        {
+          "path": "docs/widemeet/hosted-migrations/widemeet_push_ci_deliveries.sql",
+          "sha": "55213504167e329f670b5002bd36afe12c0580b3"
+        },
+        {
+          "path": "docs/widemeet/hosted-migrations/widemeet_push_scheduler_one_time.sql",
+          "sha": "5d48bc674c3abf138dedc78704f3e7a603d865af"
+        },
+        {
+          "path": "docs/widemeet/hosted-migrations/widemeet_push_validate_only.sql",
+          "sha": "f3315cc8fc29ec710cb0320d789c6ab9a64917fb"
+        },
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4"
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220"
+        },
+        {
+          "path": "supabase/drafts/widemeet_b6_audio_purge.sql",
+          "sha": "c5ea924ea8b38dead1268b2b37a322fec6081e3e"
+        },
+        {
+          "path": "supabase/drafts/widemeet_b6_device_lease.sql",
+          "sha": "2b4db2df3191462df9081d2b1695e5efb78a506e"
+        },
+        {
+          "path": "supabase/drafts/widemeet_b6_minutes_purge.sql",
+          "sha": "8da22b9974ea54cffdbbe6c51e1eb06334ba96b9"
+        },
+        {
+          "path": "supabase/drafts/widemeet_central_naxa.sql",
+          "sha": "f62e8dd51235345664c4ea0cfc3d11cf983bc11c"
+        },
+        {
+          "path": "supabase/drafts/widemeet_central_registry_prerequisite.sql",
+          "sha": "c858a42b89f389e088c7ba95f38ba0566041ee19"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n1_billing.sql",
+          "sha": "3301bec4e28d02d7da777c45bd230d7363a6852d"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n1_identity.sql",
+          "sha": "d7c64365a0dd80de7345af0bedcf9521a701268a"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n2_expiry.sql",
+          "sha": "1fea435da74488b7f76745423f85ccb90790689c"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n2_external.sql",
+          "sha": "b1858b98c84bc2261ef34989cecda03a361c9747"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n2_n3_rooms.sql",
+          "sha": "f59e2584f7684b26139e8684b87dcfe7b0a739ea"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n2_series.sql",
+          "sha": "66bb126d5c810c7288a4b40a42561c34fb653b29"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n3_recording.sql",
+          "sha": "3d691c9c71e5a9809fefd4789bb2d0dece99a9ec"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n3_recording_archive.sql",
+          "sha": "580f63d68948a0557094aca550251fb63fcaac1c"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n4_minutes.sql",
+          "sha": "886f640e1c0175fcf1ecb0cef2083b63cc87a1f7"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n4_notifications.sql",
+          "sha": "16ba846c3b350b8979115ce8c628eea2134823fb"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n4_presence.sql",
+          "sha": "af45ee6baeebf2930210a486af0a0e72c3f91713"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n4_reports.sql",
+          "sha": "87c805f2ad62fd8ac2c678c5afedfc7b60d2761e"
+        },
+        {
+          "path": "supabase/drafts/widemeet_n4_tasks.sql",
+          "sha": "5748aa2c5860c1baf56fdd5852f32d512974d067"
+        },
+        {
+          "path": "supabase/drafts/widemeet_naxa_federation.sql",
+          "sha": "f51411c7a2a2826375da3592c70a3f0433b378be"
+        },
+        {
+          "path": "supabase/drafts/widemeet_support.sql",
+          "sha": "1a3971feaa8310e518b67f628d7a4f2b69408534"
+        },
+        {
+          "path": "supabase/drafts/widemeet_transcription.sql",
+          "sha": "ea5a85bb5b1b1c8c5021a999cc8d2a95d0b3778a"
+        },
+        {
+          "path": "supabase/drafts/widemeet_workspace_centers.sql",
+          "sha": "9b2c242ab5f087a0286af84d2a7c1a5bf927f94b"
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c"
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf"
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7"
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c"
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b2_communication.sql",
+          "sha": "63cb181bec3541caf1c4d089ba857fee454fb146"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b4.sql",
+          "sha": "3fe134c8fd4ce79aab150de8615eb2733cc118c9"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b6_audio_purge.sql",
+          "sha": "fe9034faed5bee533ba25a8eabdb3b422d2741d5"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b6_device_lease.sql",
+          "sha": "f063d593de6a21fb45a9ae0330d05e3a54742d76"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_b6_minutes_purge.sql",
+          "sha": "aedaf91e0af580d0ab41e9bdf5a98c2c0fd5f7f3"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_billing.sql",
+          "sha": "f12c735d233dcc8ce33da62c7d2b9b9d687a8f61"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_central_fixture.sql",
+          "sha": "eedfe415664fafd51163d5dface6ca6cec0be6bd"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_central_naxa.sql",
+          "sha": "ef0360cd5307de8c16a1881c7a54323e98a41aa1"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_expiry.sql",
+          "sha": "118a2e252405f920708805b928614412a6513e80"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_identity.sql",
+          "sha": "976d1bfe5af238490086d73c34a2debce3f0914b"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_minutes.sql",
+          "sha": "0135883e91c8da0e93066a15026f1bc59c0b9e82"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_recording.sql",
+          "sha": "1c6687c82d228cd5ba20b2390db4d62f9b7c5fb6"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_rooms.sql",
+          "sha": "ab11300bca84dd27ced8175dc470be5cfcdda44e"
+        },
+        {
+          "path": "supabase/tests/drafts/widemeet_tasks.sql",
+          "sha": "9b903b8799ad68ea3750168be77bd033a3de05fb"
+        }
+      ],
+      "edge": [
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02"
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "672c8f329dc61bd70db3082a897eca20b7aee882"
+        },
+        {
+          "path": "supabase/functions/widemeet-auth/chat-media.ts",
+          "sha": "dd857947f0a3c4228c95dfe078e6ae22b1f5dd57"
+        },
+        {
+          "path": "supabase/functions/widemeet-auth/index.ts",
+          "sha": "bd29f8489f130f4cc696903b1b3bab5a9b88c61e"
+        },
+        {
+          "path": "supabase/functions/widemeet-push-ci/index.ts",
+          "sha": "7d066cf39413a849231f31a1e5833e8457be20d5"
+        },
+        {
+          "path": "supabase/functions/widemeet-push-ci/scope.ts",
+          "sha": "3c40ac39e4697123cab50269b4a34b2accfd0ec1"
+        },
+        {
+          "path": "supabase/functions/widemeet-push-scheduler/index.ts",
+          "sha": "42ff6c2942e5d1ef254fde3a648a95b7ef1de96a"
+        },
+        {
+          "path": "supabase/functions/widemeet-room/index.ts",
+          "sha": "6e454fd43c8579a50d72719b90deaabafb86a4e8"
+        }
+      ],
+      "pages_functions": [
+        {
+          "path": "apps/web/widemeet/functions/api/[[path]].js",
+          "sha": "a32461dced0fac3240eeb8019383b232aa382a95"
+        }
+      ],
+      "locks": [
+        {
+          "path": "settings.gradle.kts",
+          "sha": "45d9a7c0c34de8ba92bc9f26be7a5c0c22b36cb4"
+        }
+      ]
+    },
+    {
+      "app": "bootik",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "truncated": false,
+      "sql": [
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-assertions.sql",
+          "sha": "c0ceb9296e05e8e68b555ad7453e6e2fe14f72fe"
+        },
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-schema.sql",
+          "sha": "0b486a1f4d5f564503fc319122aa9a09d8b6a4c5"
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/schema.sql",
+          "sha": "72a3b4a5770e4d7a4d47febf021de03ea02fb8ea"
+        },
+        {
+          "path": "docs/apps/zipple/n1/hosted/rollback-recipe.sql",
+          "sha": "bd325ff2a219e70ee179033c033d2c56f6c88105"
+        },
+        {
+          "path": "docs/apps/zipple/n1/postgres-fixture.sql",
+          "sha": "44ee7f01039b9a61c35ed5c487ff4491d32bf759"
+        },
+        {
+          "path": "docs/bootik-n0/isolation.sql",
+          "sha": "6d178e58b49ed4f862a71923e1f17f25a5e78411"
+        },
+        {
+          "path": "docs/bootik-n0/operations.sql",
+          "sha": "e3680549b922ca8f30c35922069ea477d2d77c0c"
+        },
+        {
+          "path": "docs/bootik-n0/payment-grants.sql",
+          "sha": "2d2fc7b417a2d1377c63c7bf1f180b7e6a55f1d4"
+        },
+        {
+          "path": "docs/bootik-n0/runtime-grants.sql",
+          "sha": "07a7f8cd0476941882b4f3b52d157471024a1365"
+        },
+        {
+          "path": "docs/bootik-n0/stock-event-grants.sql",
+          "sha": "c3443af152053003513de67c1ac605f9fe2a18ce"
+        },
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4"
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b"
+        },
+        {
+          "path": "supabase/drafts/bootik_auth.sql",
+          "sha": "642642d52e191a34862738b4f2e50f3e444a34f3"
+        },
+        {
+          "path": "supabase/drafts/bootik_credit.sql",
+          "sha": "168d795d26a69478681367026d5e6937cc351b6d"
+        },
+        {
+          "path": "supabase/drafts/bootik_engagement.sql",
+          "sha": "5315d46ebe1441c5b8c8a68fc3c30cf885a5d093"
+        },
+        {
+          "path": "supabase/drafts/bootik_finance.sql",
+          "sha": "8309fba361843fd6888032e62db2e82e8574c2a1"
+        },
+        {
+          "path": "supabase/drafts/bootik_loyalty.sql",
+          "sha": "4e852c385b7a0f30b8f9773ec8a897828e33d001"
+        },
+        {
+          "path": "supabase/drafts/bootik_management.sql",
+          "sha": "0010ca372657843c9ae0bacd4f1f90098bf9eac1"
+        },
+        {
+          "path": "supabase/drafts/bootik_operations.sql",
+          "sha": "b78ba8be1f12744c8ea2e365c1b4f1a33e1ed64f"
+        },
+        {
+          "path": "supabase/drafts/bootik_payments.sql",
+          "sha": "78ef80949a3ea530cdf200a60ba212f805a1f5d9"
+        },
+        {
+          "path": "supabase/drafts/bootik_people.sql",
+          "sha": "0ba031e9ecdf329cf45aa508528771be1952be98"
+        },
+        {
+          "path": "supabase/drafts/bootik_returns.sql",
+          "sha": "3ebaa50358af94ac4d54744e9d81eea81dbf8dd4"
+        },
+        {
+          "path": "supabase/drafts/bootik_staff.sql",
+          "sha": "252039459c3fae0ede0782e9a402a087e5b88787"
+        },
+        {
+          "path": "supabase/drafts/bootik_stock_events.sql",
+          "sha": "ad86528469a4e59182dd33fa8133822046f61bda"
+        },
+        {
+          "path": "supabase/drafts/bootik_v1.sql",
+          "sha": "a899768ecfde7357e77ef24b5847997da69c5489"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220"
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c"
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf"
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7"
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c"
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c"
+        },
+        {
+          "path": "supabase/tests/drafts/bootik_rls_contract.sql",
+          "sha": "25110ce065dab6ad347f3115eca718edaf4cc711"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2"
+        }
+      ],
+      "edge": [
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02"
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "672c8f329dc61bd70db3082a897eca20b7aee882"
+        }
+      ],
+      "pages_functions": [],
+      "locks": [
+        {
+          "path": "settings.gradle.kts",
+          "sha": "1d3ece44ce36104183e761ffe099fef54e225481"
+        }
+      ]
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "truncated": false,
+      "sql": [
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-assertions.sql",
+          "sha": "c0ceb9296e05e8e68b555ad7453e6e2fe14f72fe"
+        },
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-schema.sql",
+          "sha": "0b486a1f4d5f564503fc319122aa9a09d8b6a4c5"
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/schema.sql",
+          "sha": "72a3b4a5770e4d7a4d47febf021de03ea02fb8ea"
+        },
+        {
+          "path": "docs/apps/zipple/n1/hosted/rollback-recipe.sql",
+          "sha": "bd325ff2a219e70ee179033c033d2c56f6c88105"
+        },
+        {
+          "path": "docs/apps/zipple/n1/postgres-fixture.sql",
+          "sha": "44ee7f01039b9a61c35ed5c487ff4491d32bf759"
+        },
+        {
+          "path": "docs/naxa-security/contracts/activity-notifications-assertions.sql",
+          "sha": "350d956795ead92188092e4bfb934062b29a06f9"
+        },
+        {
+          "path": "docs/naxa-security/contracts/activity-notifications-candidate.sql",
+          "sha": "15d660b61d718cbabbc339a23e1cf5d9d3d9cc4d"
+        },
+        {
+          "path": "docs/naxa-security/contracts/alarm-assertions.sql",
+          "sha": "cce5a1064d2771f67e570bd7f04b8464677e7da1"
+        },
+        {
+          "path": "docs/naxa-security/contracts/alarm-candidate.sql",
+          "sha": "68779f630d876643c9d07bce10252e43c06f344a"
+        },
+        {
+          "path": "docs/naxa-security/contracts/asset-tracker-assertions.sql",
+          "sha": "e03f1713434937c24564edc3ac542c19615b14fa"
+        },
+        {
+          "path": "docs/naxa-security/contracts/asset-tracker-candidate.sql",
+          "sha": "9b5b57084af7b4e097f01b7c9dd9d6bcf479fb96"
+        },
+        {
+          "path": "docs/naxa-security/contracts/attendance-assertions.sql",
+          "sha": "754f7f38d291b8c3edb8584fd226163b5e85508a"
+        },
+        {
+          "path": "docs/naxa-security/contracts/attendance-candidate.sql",
+          "sha": "dc6dcf91437cf90a0eb99d6158ec960199e2b136"
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-access-assertions.sql",
+          "sha": "39c2bc376cffa214c4f957b4f57c732a95e03856"
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-access-candidate.sql",
+          "sha": "f673ce62ae504592b4c4d0612c40a31a7e5a43d2"
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-export-candidate.sql",
+          "sha": "7aa9ff27c0f71420b5183796f4c369872e18725c"
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-page-assertions.sql",
+          "sha": "63734e0e9193fe9532eb61f80b2a27b2ed905637"
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-page-candidate.sql",
+          "sha": "22081590ccb50384d6d827f627f8c82e066206cb"
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-retention-assertions.sql",
+          "sha": "dba1a87a4df102e1044d2a0815dcadf40cc6f1ff"
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-retention-candidate.sql",
+          "sha": "0ee38d0a7de31e1a51326b4e32ad2c83e678f62a"
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-timeline-assertions.sql",
+          "sha": "a444cee01080683a79f24c8c30123fe75911cb27"
+        },
+        {
+          "path": "docs/naxa-security/contracts/audit-timeline-candidate.sql",
+          "sha": "7880eb65700c9492a547fdf8a3204734082a2c46"
+        },
+        {
+          "path": "docs/naxa-security/contracts/backend-assertions.sql",
+          "sha": "955689fede5177095cda065d3a44569545ac7348"
+        },
+        {
+          "path": "docs/naxa-security/contracts/backend-candidate.sql",
+          "sha": "3f437d637cd6efdf9c5f30917a12f580e71e8599"
+        },
+        {
+          "path": "docs/naxa-security/contracts/billing-status-assertions.sql",
+          "sha": "b24130fc7b3e9f76e292443cfb6930e4d973a1de"
+        },
+        {
+          "path": "docs/naxa-security/contracts/billing-status-candidate.sql",
+          "sha": "10b3736a4dfda865bb7965b8b4849be5df160c05"
+        },
+        {
+          "path": "docs/naxa-security/contracts/browser-db-fixture.sql",
+          "sha": "f9c386af596a49a83afd0eae4d13e9336cbb775a"
+        },
+        {
+          "path": "docs/naxa-security/contracts/business-catalog-assertions.sql",
+          "sha": "54886b9b0be56734351f84bc75507c749616421b"
+        },
+        {
+          "path": "docs/naxa-security/contracts/business-catalog-candidate.sql",
+          "sha": "8e8b36d40d15cdb4583d1b62e3a986f2547cb54f"
+        },
+        {
+          "path": "docs/naxa-security/contracts/case-report-assertions.sql",
+          "sha": "9a6d8e51b14e816a00b19ee202d2a31a41485bf8"
+        },
+        {
+          "path": "docs/naxa-security/contracts/case-report-candidate.sql",
+          "sha": "81096286e1b04d226e1c2f00e51b6da2603d0851"
+        },
+        {
+          "path": "docs/naxa-security/contracts/control-environment-assertions.sql",
+          "sha": "33a67f19f53f41785463e822a143df46d74639ef"
+        },
+        {
+          "path": "docs/naxa-security/contracts/control-environment-candidate.sql",
+          "sha": "67e316893fe6f231cb4b891dced282e5de1117c7"
+        },
+        {
+          "path": "docs/naxa-security/contracts/db-fixture.sql",
+          "sha": "be8fbb82ca69bc347169d65e615cb81aab43818e"
+        },
+        {
+          "path": "docs/naxa-security/contracts/device-provision-assertions.sql",
+          "sha": "bf777098e6056d705cfbb6051b13cfe0cf681f7a"
+        },
+        {
+          "path": "docs/naxa-security/contracts/device-provision-candidate.sql",
+          "sha": "3ac8ebf90ef16f06ba372da145aaccc86cd35175"
+        },
+        {
+          "path": "docs/naxa-security/contracts/diagnostic-correlation-assertions.sql",
+          "sha": "4245f7115a456a9e96a696d268147072e24f0430"
+        },
+        {
+          "path": "docs/naxa-security/contracts/diagnostic-correlation-candidate.sql",
+          "sha": "8c846e5e5c6af8d2429f72abfaa78d411ee98fb6"
+        },
+        {
+          "path": "docs/naxa-security/contracts/erp-execution-assertions.sql",
+          "sha": "6864312a200ded4d3b8f67ff00863aa17df864e7"
+        },
+        {
+          "path": "docs/naxa-security/contracts/erp-execution-candidate.sql",
+          "sha": "500c533a088512189f5ed6807d2550916d7e17ea"
+        },
+        {
+          "path": "docs/naxa-security/contracts/evidence-inventory-assertions.sql",
+          "sha": "2bfae9781cdef749999caa4317d35ae348ac8b85"
+        },
+        {
+          "path": "docs/naxa-security/contracts/evidence-inventory-candidate.sql",
+          "sha": "70e8dad398abdd214fe31a355729ce34ec753aca"
+        },
+        {
+          "path": "docs/naxa-security/contracts/evidence-policy-assertions.sql",
+          "sha": "faaf79472d4fe7c207056279f30baea809f90226"
+        },
+        {
+          "path": "docs/naxa-security/contracts/evidence-policy-candidate.sql",
+          "sha": "67bcef267157aeb4045926f1cffc78cb27e09b4b"
+        },
+        {
+          "path": "docs/naxa-security/contracts/evidence-share-assertions.sql",
+          "sha": "f91241a362cfd6fa49cca6d5c439e9a8db1b2b43"
+        },
+        {
+          "path": "docs/naxa-security/contracts/evidence-share-candidate.sql",
+          "sha": "f8a48464b30c19a2c65540dc70204bc9e002689d"
+        },
+        {
+          "path": "docs/naxa-security/contracts/extended-report-assertions.sql",
+          "sha": "15afca282742fdf2ed4c82d1ad366d75b0acd630"
+        },
+        {
+          "path": "docs/naxa-security/contracts/extended-report-candidate.sql",
+          "sha": "fec05e59bfe13125b075e2e6aa5821596800075d"
+        },
+        {
+          "path": "docs/naxa-security/contracts/field-operations-assertions.sql",
+          "sha": "6b589f9c028f5ee4af0caa3d4afaaec49e0aa80e"
+        },
+        {
+          "path": "docs/naxa-security/contracts/field-operations-candidate.sql",
+          "sha": "370f38942e8543b890e3f2e268c3d152dd0e9c86"
+        },
+        {
+          "path": "docs/naxa-security/contracts/gateway-ingest-assertions.sql",
+          "sha": "0ee2f48ab82c968f31b02d75b034dee4695de0e9"
+        },
+        {
+          "path": "docs/naxa-security/contracts/gateway-ingest-candidate.sql",
+          "sha": "65b696e73e032039122654bb813f213ddce19432"
+        },
+        {
+          "path": "docs/naxa-security/contracts/integration-boundary-assertions.sql",
+          "sha": "3e3e3adea92516bc07bedbcda92369f63a534006"
+        },
+        {
+          "path": "docs/naxa-security/contracts/integration-boundary-candidate.sql",
+          "sha": "584d5a9a98af3efbe28d0e9e6151be1cc3266bc6"
+        },
+        {
+          "path": "docs/naxa-security/contracts/livecare-assertions.sql",
+          "sha": "a694f7d793285090b0ef9fedafb4328b6f336404"
+        },
+        {
+          "path": "docs/naxa-security/contracts/livecare-candidate.sql",
+          "sha": "82365ea4d607ff41fd97de1c5126110c16a2ac88"
+        },
+        {
+          "path": "docs/naxa-security/contracts/media-issue-assertions.sql",
+          "sha": "9fc785050ba3e4115cf7b723d1e06331d304454d"
+        },
+        {
+          "path": "docs/naxa-security/contracts/media-issue-candidate.sql",
+          "sha": "16c1872b296238fceb7a735c7a7854c2685f8a89"
+        },
+        {
+          "path": "docs/naxa-security/contracts/media-manage-assertions.sql",
+          "sha": "a738ba4f1f0e54c7398ff62bbe883187fa3c9773"
+        },
+        {
+          "path": "docs/naxa-security/contracts/media-manage-candidate.sql",
+          "sha": "09affeb8080de1d4abeec70b826eb2595dbc53b7"
+        },
+        {
+          "path": "docs/naxa-security/contracts/module-requests-assertions.sql",
+          "sha": "d4bbfa0072d5f27f9bdbd8acdb681d930fe5edc6"
+        },
+        {
+          "path": "docs/naxa-security/contracts/module-requests-candidate.sql",
+          "sha": "c3148f4d468433c5b4a85ea0cda7561c3390c50e"
+        },
+        {
+          "path": "docs/naxa-security/contracts/module-review-assertions.sql",
+          "sha": "0b1e0e2d4b0786fd2fa172ffe25b093c958fbda0"
+        },
+        {
+          "path": "docs/naxa-security/contracts/module-review-candidate.sql",
+          "sha": "3db59475d4e4801c2a4bc156bc2c917490849d9f"
+        },
+        {
+          "path": "docs/naxa-security/contracts/operations-assertions.sql",
+          "sha": "3bf0667f86ff6795930f14023c1055294d79ea33"
+        },
+        {
+          "path": "docs/naxa-security/contracts/operations-candidate.sql",
+          "sha": "71c4a2b4548f8f3a395c73fa0d4a71113461714e"
+        },
+        {
+          "path": "docs/naxa-security/contracts/presence-exception-assertions.sql",
+          "sha": "db0d83f1aab9e5e69534436eb65a56d651ceee1d"
+        },
+        {
+          "path": "docs/naxa-security/contracts/presence-exception-candidate.sql",
+          "sha": "fd4ab63498daab290d12edfab14527ba87503782"
+        },
+        {
+          "path": "docs/naxa-security/contracts/presence-qr-assertions.sql",
+          "sha": "494e49786f808d9b4af677164fc38137f937e487"
+        },
+        {
+          "path": "docs/naxa-security/contracts/presence-qr-candidate.sql",
+          "sha": "80304e71582b7c00a75e552dbedbb2930c33244d"
+        },
+        {
+          "path": "docs/naxa-security/contracts/presence-report-assertions.sql",
+          "sha": "3268a5d99f2113dbd76fd7ed75a69462725a5540"
+        },
+        {
+          "path": "docs/naxa-security/contracts/presence-report-candidate.sql",
+          "sha": "505bf1b322f9c3532bb674278967be92e146e1ef"
+        },
+        {
+          "path": "docs/naxa-security/contracts/safety-source-assertions.sql",
+          "sha": "cbf1621a4e6a9d32e1f7ec4fbf4c3a0f07000111"
+        },
+        {
+          "path": "docs/naxa-security/contracts/safety-source-candidate.sql",
+          "sha": "1eeaa519521efa5112d62303e5377dbfce1e3b24"
+        },
+        {
+          "path": "docs/naxa-security/contracts/service-execution-assertions.sql",
+          "sha": "885d4381465a3c24bc89a5e94924240137d57e7c"
+        },
+        {
+          "path": "docs/naxa-security/contracts/service-execution-candidate.sql",
+          "sha": "e5da38324813b2a6986a0c612c598b00bb36a706"
+        },
+        {
+          "path": "docs/naxa-security/contracts/support-attachment-assertions.sql",
+          "sha": "ea17aca19924c9c6831aa7e0b1a330f409b18a4f"
+        },
+        {
+          "path": "docs/naxa-security/contracts/support-attachment-candidate.sql",
+          "sha": "bf06444d95ea2e294ff603f47dcacb3bc47b6a1c"
+        },
+        {
+          "path": "docs/naxa-security/contracts/support-roster-assertions.sql",
+          "sha": "f87bbe10aaa5a36f18efe0f1cfaca4def7c257c2"
+        },
+        {
+          "path": "docs/naxa-security/contracts/support-roster-candidate.sql",
+          "sha": "0e7890fb19825859b5d1c1c6d34e99bab2f2b3b3"
+        },
+        {
+          "path": "docs/naxa-security/contracts/trust-services-assertions.sql",
+          "sha": "79dc594bf5bf34922520bbb51dac10ce173aa235"
+        },
+        {
+          "path": "docs/naxa-security/contracts/trust-services-candidate.sql",
+          "sha": "9bddcd9e8a22618ada06d2017adc0c6b95b0b705"
+        },
+        {
+          "path": "docs/naxa-security/contracts/visitor-lifecycle-assertions.sql",
+          "sha": "c65cba694d05858aeddb64bed8e7c26e59304974"
+        },
+        {
+          "path": "docs/naxa-security/contracts/visitor-lifecycle-candidate.sql",
+          "sha": "f2529769e5ba1857adfe7e91f4713562db716c10"
+        },
+        {
+          "path": "docs/naxa-security/contracts/visitor-pass-assertions.sql",
+          "sha": "7ecba953b86bf76c2b9b9d0ef39f13397a730ca4"
+        },
+        {
+          "path": "docs/naxa-security/contracts/visitor-pass-candidate.sql",
+          "sha": "5297e3f6142af50f6bc792f55b80319cb824acc1"
+        },
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4"
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220"
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c"
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "a259efd39bb3a14772576c601b1e1c93fa47a273"
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7"
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c"
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2"
+        }
+      ],
+      "edge": [
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02"
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "672c8f329dc61bd70db3082a897eca20b7aee882"
+        }
+      ],
+      "pages_functions": [],
+      "locks": [
+        {
+          "path": "settings.gradle.kts",
+          "sha": "e20d3cf63c253f25a315f27a515263def5867e39"
+        }
+      ]
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "truncated": false,
+      "sql": [
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-assertions.sql",
+          "sha": "c0ceb9296e05e8e68b555ad7453e6e2fe14f72fe"
+        },
+        {
+          "path": "docs/apps/zipple/contracts/zipple-n0-schema.sql",
+          "sha": "0b486a1f4d5f564503fc319122aa9a09d8b6a4c5"
+        },
+        {
+          "path": "docs/apps/zipple/n1/backend/schema.sql",
+          "sha": "72a3b4a5770e4d7a4d47febf021de03ea02fb8ea"
+        },
+        {
+          "path": "docs/apps/zipple/n1/hosted/rollback-recipe.sql",
+          "sha": "bd325ff2a219e70ee179033c033d2c56f6c88105"
+        },
+        {
+          "path": "docs/apps/zipple/n1/postgres-fixture.sql",
+          "sha": "44ee7f01039b9a61c35ed5c487ff4491d32bf759"
+        },
+        {
+          "path": "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/capacity-and-suspended-history.sql",
+          "sha": "4d8d0fc220b4dcaeec78fb25e44bbf3225f73d6b"
+        },
+        {
+          "path": "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/invitation-links.sql",
+          "sha": "6b44c535ce2e0b773995d5e5542ddc243408e20b"
+        },
+        {
+          "path": "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/mandate-integrity.sql",
+          "sha": "7d31f6774ce27ccb6ea52a553ee34a29b2ae1fa9"
+        },
+        {
+          "path": "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/private-storage.sql",
+          "sha": "304992e0a55baa29b8977a006fd178aae3b2c08d"
+        },
+        {
+          "path": "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/schema-extension.sql",
+          "sha": "ae727bd2cccb966bfa266fc9560ab2193ef9b968"
+        },
+        {
+          "path": "docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/schema.sql",
+          "sha": "fdaeef858643fe71be4f10e1137f87f061ceb1f1"
+        },
+        {
+          "path": "docs/cotiz/b2/candidat-2026-11-29/finance.sql",
+          "sha": "f83246c75614097feda34770b6003c1fae7ba224"
+        },
+        {
+          "path": "docs/cotiz/b2/draw-candidate/draw.sql",
+          "sha": "93882b22c5a1f916a08efb43615452e459d2963e"
+        },
+        {
+          "path": "docs/cotiz/b2/qualification-draw-meeting/meeting.sql",
+          "sha": "6f41d5095abe18f26e98ef025ae4f66fea6671d2"
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/completion.sql",
+          "sha": "9225f23b5a57c2a03f7213308aebbf3d509722e7"
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/governance.sql",
+          "sha": "2f626227c112e6ae0ac4808ed05484490a0a2480"
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/mandates-formula.sql",
+          "sha": "f292d0d3243d3b230c287dbb7aa3b38074b9c677"
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/page-read-model.sql",
+          "sha": "428624558f7d021870e9d8a010f631c4d5314e69"
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/residual-paths.sql",
+          "sha": "3d8990280202b1b7bd990fb6caa12adf73edba4e"
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/secret-collector.sql",
+          "sha": "c7dcbc371e1a1124c303987bcf67fe8affeb1ce5"
+        },
+        {
+          "path": "docs/cotiz/b3/candidat-metier/secret-issuer.sql",
+          "sha": "b195dce8d4f58843c559df55e3357e8e0cdc9af6"
+        },
+        {
+          "path": "docs/cotiz/b3/qualification-metier/seed.sql",
+          "sha": "bd00815ae7a8b4e6a963d89e3162e5774675c508"
+        },
+        {
+          "path": "docs/cotiz/b3/qualification-tech/collector.sql",
+          "sha": "61231d1b169f0f1dbbfbe648fdf6c6f4014f190c"
+        },
+        {
+          "path": "docs/cotiz/b3/qualification-tech/identity.sql",
+          "sha": "b32d027c47e6e56d199583853db305074b176cf8"
+        },
+        {
+          "path": "docs/naxa-security/contracts/backend-assertions.sql",
+          "sha": "955689fede5177095cda065d3a44569545ac7348"
+        },
+        {
+          "path": "docs/naxa-security/contracts/backend-candidate.sql",
+          "sha": "3f437d637cd6efdf9c5f30917a12f580e71e8599"
+        },
+        {
+          "path": "docs/naxa-security/contracts/db-fixture.sql",
+          "sha": "be8fbb82ca69bc347169d65e615cb81aab43818e"
+        },
+        {
+          "path": "docs/naxa-security/contracts/operations-assertions.sql",
+          "sha": "3bf0667f86ff6795930f14023c1055294d79ea33"
+        },
+        {
+          "path": "docs/naxa-security/contracts/operations-candidate.sql",
+          "sha": "71c4a2b4548f8f3a395c73fa0d4a71113461714e"
+        },
+        {
+          "path": "supabase/drafts/0001_famille_core_proposed.sql",
+          "sha": "644ea1147af242bf27e13ec95161f3c400b470b4"
+        },
+        {
+          "path": "supabase/drafts/0003_prompt_0_3_contextual_rls.sql",
+          "sha": "36b5363a1d732c8c911d97d35035186547b5aa9e"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_3_central_admin_identity_audit.sql",
+          "sha": "e6e490d2536457cfdc8225cbcb4c2e16820ac6ba"
+        },
+        {
+          "path": "supabase/drafts/0004_prompt_0_4_account_lifecycle.sql",
+          "sha": "27f9102b46c5d499da816995f5adb82788f4f55b"
+        },
+        {
+          "path": "supabase/drafts/cotiz/01-schema.sql",
+          "sha": "fdaeef858643fe71be4f10e1137f87f061ceb1f1"
+        },
+        {
+          "path": "supabase/drafts/cotiz/02-schema-extension.sql",
+          "sha": "ae727bd2cccb966bfa266fc9560ab2193ef9b968"
+        },
+        {
+          "path": "supabase/drafts/cotiz/03-private-storage.sql",
+          "sha": "304992e0a55baa29b8977a006fd178aae3b2c08d"
+        },
+        {
+          "path": "supabase/drafts/cotiz/04-capacity-and-suspended-history.sql",
+          "sha": "4d8d0fc220b4dcaeec78fb25e44bbf3225f73d6b"
+        },
+        {
+          "path": "supabase/drafts/cotiz/05-invitation-links.sql",
+          "sha": "6b44c535ce2e0b773995d5e5542ddc243408e20b"
+        },
+        {
+          "path": "supabase/drafts/cotiz/06-mandate-integrity.sql",
+          "sha": "7d31f6774ce27ccb6ea52a553ee34a29b2ae1fa9"
+        },
+        {
+          "path": "supabase/drafts/cotiz/07-finance.sql",
+          "sha": "f83246c75614097feda34770b6003c1fae7ba224"
+        },
+        {
+          "path": "supabase/drafts/naxa_services_v1.sql",
+          "sha": "69f03409c352bc38e73980b900921b3447575220"
+        },
+        {
+          "path": "supabase/local-tests/0002_bootstrap_local_auth.sql",
+          "sha": "74c2ed79fd026a6456b8775a39acc7e671eb846c"
+        },
+        {
+          "path": "supabase/local-tests/0002_prompt_0_3_rls_assertions.sql",
+          "sha": "3e6e680c21dd129a15bf2ff620ae33911b246faf"
+        },
+        {
+          "path": "supabase/local-tests/0003_prompt_0_3_context_assertions.sql",
+          "sha": "942b041bf793e29a996a7d0236997461db912e45"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_3_central_admin_assertions.sql",
+          "sha": "42e3590c3d9614dc99b00dc927afa2708595ef02"
+        },
+        {
+          "path": "supabase/local-tests/0004_prompt_0_4_account_assertions.sql",
+          "sha": "3d2116f1c22e25672ff2f538cf575b19849ba7d7"
+        },
+        {
+          "path": "supabase/migrations/0002_famille_core_rls.sql",
+          "sha": "bd4a63bfba53393a3bef8d3b67e4600f5663204c"
+        },
+        {
+          "path": "supabase/tests/0001_famille_core_smoke.sql",
+          "sha": "7ef9d56ec553f4a92f8b5d3c0b8b1b7932567a0c"
+        },
+        {
+          "path": "supabase/tests/drafts/naxa_services_rls_contract.sql",
+          "sha": "2402fcaae8eb69b83c5fd24e4c47ceebd61a7bb2"
+        }
+      ],
+      "edge": [
+        {
+          "path": "supabase/functions/cotiz-gateway/index.ts",
+          "sha": "1f9f44ad01650c8f3242497baaf4b6fa3d0198fc"
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index.ts",
+          "sha": "8f1471da8920e6fa5d05ca316f2f38afa7f58d02"
+        },
+        {
+          "path": "supabase/functions/famille-account-lifecycle/index_test.ts",
+          "sha": "87940dfeb8a53f1b60ae99dc4e9319e51eb9b87a"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/README.md",
+          "sha": "7eb52acbc0743e46fea8e6a80dd35f5efe50ef67"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/contract_test.ts",
+          "sha": "5892eab634ac4b4ee08342de9a6892ba7dfd8e49"
+        },
+        {
+          "path": "supabase/functions/naxa-services-auth/index.ts",
+          "sha": "672c8f329dc61bd70db3082a897eca20b7aee882"
+        }
+      ],
+      "pages_functions": [],
+      "locks": [
+        {
+          "path": "settings.gradle.kts",
+          "sha": "e20d3cf63c253f25a315f27a515263def5867e39"
+        }
+      ]
+    }
+  ]
+}

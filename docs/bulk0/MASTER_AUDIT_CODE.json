@@ -154,5 +154,66 @@
     "declared_graph": "evidence/declared-package-graph.json",
     "historical_jobs": "evidence/historical-ci-jobs.json",
     "limitations": "no full parity, operational or compatibility proof"
+  },
+  "full_backend_path_inventory": {
+    "file": "evidence/full-sql-edge-lock-paths.json",
+    "scope": "eight nontruncated whole repository snapshots, no name filtering, SQL suffix and all supabase/functions and apps/web/*/functions paths; generated folders excluded",
+    "counts": [
+      {
+        "app": "naxa-services",
+        "sql": 96,
+        "edge": 30,
+        "pages": 0
+      },
+      {
+        "app": "zipple",
+        "sql": 83,
+        "edge": 5,
+        "pages": 0
+      },
+      {
+        "app": "loyable",
+        "sql": 44,
+        "edge": 5,
+        "pages": 2
+      },
+      {
+        "app": "grillad",
+        "sql": 54,
+        "edge": 21,
+        "pages": 0
+      },
+      {
+        "app": "widemeet",
+        "sql": 57,
+        "edge": 11,
+        "pages": 1
+      },
+      {
+        "app": "bootik",
+        "sql": 37,
+        "edge": 5,
+        "pages": 0
+      },
+      {
+        "app": "naxa-security",
+        "sql": 99,
+        "edge": 5,
+        "pages": 0
+      },
+      {
+        "app": "cotiz",
+        "sql": 49,
+        "edge": 6,
+        "pages": 0
+      }
+    ],
+    "totals": {
+      "sql": 519,
+      "edge": 88,
+      "pages": 3
+    },
+    "status": "PATH_INVENTORY_COMPLETE_FOR_DEFINED_PATTERNS",
+    "limits": "counts per snapshot including shared paths, not unique files or product-owned objects; SQL embedded in other source formats and RPC calls/definitions, ownership, permissions and execution remain separate"
   }
 }

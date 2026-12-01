@@ -270,5 +270,46 @@
       "GRILLAD preflight/export tests not proof of restore"
     ],
     "limits": "seven files read in full; no test execution, no donor qualification"
+  },
+  "package_variant_review": {
+    "evidence": "evidence/shared-package-variant-exports.json",
+    "status": "partial_semantic_review",
+    "findings": [
+      {
+        "path": "packages/contracts/src/index.ts",
+        "blob": "fbd4449048f18e5b869c4996a899631d1d7b67f5",
+        "lines": "1-113",
+        "verdict": "ADAPT",
+        "detail": "adds runtime envelope validation and financial/manual review; AppId still excludes WideMeet; UUID shape not auth or tenant proof; location optional; Date.parse not canonical clock; payload size validation; source tests 1-49 read, only NAXA SERVICES envelope fixture"
+      },
+      {
+        "path": "packages/billing-core/src/index.js",
+        "blob": "fd2ee40345230e59b76b949371a6b4ed7749fb00",
+        "lines": "selected diff and L330-373; full 373-line read not claimed",
+        "verdict": "ADAPT_POLICY_ONLY",
+        "detail": "effective-dated catalog, universal annual x10 and generic 72h trial; no WideMeet, BOOTIK no distributor distinction, old security tiers and tariff maturity; cannot override latest per-product decisions; GRILLAD/COTIZ exceptions"
+      },
+      {
+        "path": "packages/offline-web/src/index.ts",
+        "blob": "df0d71efa0a50e472bae679f7b139bddc88efcd5",
+        "lines": "selected diff only; full 352-line read not claimed",
+        "verdict": "ADAPT_AFTER_DEPENDENCIES",
+        "detail": "protected scope and sealing, lease, receipt and retry, cursor; additional at-rest dependency and NAXA SERVICES 402 hold logic; not direct portable or server idempotence proof"
+      },
+      {
+        "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingScheduler.kt",
+        "blob": "65cde676b1dcd5817e4019ed44c91a565e7c9e4e",
+        "lines": "1-22",
+        "verdict": "ADAPT",
+        "detail": "unique work channel/hour/minute, replaces legacy channel-only name; worker reschedules; current scope does not include user/org, validate logout/revocation, local timezone and notification data"
+      },
+      {
+        "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingWorker.kt",
+        "blob": "776bd05a4ef567c264d1679f8c1fdb54459a6533",
+        "lines": "1-15",
+        "verdict": "ADAPT",
+        "detail": "notification ID channel/hour-minute; no fresh session authorization visible in worker; verify consumer policy before port"
+      }
+    ]
   }
 }
