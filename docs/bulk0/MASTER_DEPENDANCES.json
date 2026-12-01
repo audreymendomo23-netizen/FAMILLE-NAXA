@@ -457,5 +457,23 @@
       "No test, source mutation, production, deployment, external activation, or cost. A03 closure is donor selection/audit, not A07/B14/C/E/F or Work GO. All candidate adaptations must be checked against exact target contracts and tested later."
     ],
     "rule": "Donor ref fixed; dependencies and effective SQL/ACL of target to verify under B14/C; no copy of legacy schemas, schedules or external services."
+  },
+  "cto_environment_35": {
+    "decision": "BULK0-CTO-ENV-20261201",
+    "toolchain": {
+      "node": "22 as declared",
+      "jdk": "17 as declared",
+      "gradle": "8.7 as declared, no root wrapper found in 8 trees",
+      "android": "API35 observed, preserve exact per-app config; validate all modules and installed tools",
+      "postgres": "17 as declared; distinct structural Postgres vs real local Supabase",
+      "playwright": [
+        "1.51.1 ZIPPLE/COTIZ",
+        "1.56.1 NS/WIDEMEET",
+        "1.65.1 SECURITY"
+      ],
+      "cache": "key OS+tool/version+exact lock or normalized dependency graph hash; no shared mutable node_modules/build/DB; cache packages/browser binaries only with matching version. No forced upgrade or network blind retries."
+    },
+    "proof": "evidence/work-env-optimization-35.json",
+    "rule": "No universal version normalization; unique caches and single shared integrator."
   }
 }

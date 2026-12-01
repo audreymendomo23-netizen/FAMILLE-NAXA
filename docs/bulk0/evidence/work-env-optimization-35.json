@@ -1,0 +1,189 @@
+{
+  "decision": "BULK0-CTO-ENV-20261201",
+  "parent": "81070b03c0a38e5d73f1c9b136be66590f931892",
+  "date": "2026-12-01",
+  "status": "OPTIMIZED_STATIC_PLAN_RUNTIME_UNVERIFIED",
+  "baselines_unchanged": 8,
+  "source": "evidence/historical-failure-diagnostics.json (43 failed jobs); existing Gradle/settings and workflow source anchors",
+  "selected_workflow_reads": 18,
+  "additional_script_read": "scripts/grillad/local-real-setup.sh",
+  "routes": [
+    {
+      "app": "NAXA SERVICES",
+      "branch": "work/naxa-services-completion-20261120",
+      "sha": "ab29e110e49ee7939ae0928244a80fe167a285f5",
+      "primary": {
+        "path": ".github/workflows/naxa-services-technical-gate.yml",
+        "blob": "1fa08a502e5d73a9de7a519bf5e1c6daa479c054",
+        "anchors": "115–143, 171–181, 198–215, 227–298, 326–361",
+        "commands": "Deno check/test auth; npm test --workspace @famille/naxa-services-web; npm run build --workspace @famille/naxa-services-web; npx playwright test --config apps/web/naxa-services/playwright.config.ts; shared contracts/billing/offline per changed consumer"
+      },
+      "secondary": {
+        "path": ".github/workflows/naxa-services-replay-isolated.yml",
+        "blob": "d965365c1f49bb2fedb9d5a3f2d5dfd93e1e3acb",
+        "anchors": "100–171 onward; local CLI stack, ordered hosted-migrations in local DB, assertions/rollback"
+      },
+      "critical": "35 criterion failures: 14 external-labelled, 12 partial, 7 dev, 2 failed/unverified. Split actual W/E; no global external exemption.",
+      "status": "STATIC_COMMAND_ROUTE_NOT_EXECUTED"
+    },
+    {
+      "app": "ZIPPLE",
+      "branch": "work/zipple-completion-20261126",
+      "sha": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "primary": {
+        "path": ".github/workflows/zipple-business-local.yml",
+        "blob": "2527c2638e10d588005c2dd63f7db82338d768da",
+        "anchors": "24–26, 65–115, 140–194",
+        "commands": "node --test docs/apps/zipple/n2-n5/local-api-boundaries.test.mjs; node --test docs/apps/zipple/n2-n5/local-workspaces.test.mjs; business/guest-offline and affected waves"
+      },
+      "secondary": {
+        "path": ".github/workflows/zipple-n2-n5.yml",
+        "blob": "978d012bcd7f5ce8b0f2b549eeb1e4ad2bad926c",
+        "anchors": "17–23, 38–72 onward; Postgres 17 structural SQL order, separate full local Supabase"
+      },
+      "critical": "4 jobs same 186 vs 180 action mismatch, 6 missing; notification timeout; ASM 9.6 failed resolution. Local workflow line 148 embeds hosted endpoint, resolve actual routing/interception before invocation; local-only URL and egress guard mandatory.",
+      "status": "STATIC_COMMAND_ROUTE_NOT_EXECUTED"
+    },
+    {
+      "app": "LOYABLE",
+      "branch": "work/loyable-capitalisation-20261129",
+      "sha": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "primary": {
+        "path": ".github/workflows/loyable-interaction-matrix.yml",
+        "blob": "9af87ee0c5ffa039d2b93dbf0f1f16631441db23",
+        "anchors": "41–84, 97–103",
+        "commands": "bash docs/loyable/qualification/install-web-ci.sh; npm --prefix apps/web/loyable --workspaces=false run build; isolated interaction matrix; B7 node --test docs/loyable/qualification/b7/evidence.test.mjs docs/loyable/qualification/b7/config-contract.test.mjs"
+      },
+      "secondary": {
+        "path": ".github/workflows/loyable-n1-device.yml",
+        "blob": "6c122ec1ebe377fec1bee545f35bd43ac8b45a9b",
+        "anchors": "26–44; JDK17 Gradle8.7 API35; prepare-native-build.sh then connectedDebugAndroidTest with existing conditional init script"
+      },
+      "critical": "Use interaction matrix N1–N6 SQL/storage order, B7 gate separately (not runtime proof); 4 hosted RPC absent historical; do not run hosted/signed APK.",
+      "status": "STATIC_COMMAND_ROUTE_NOT_EXECUTED"
+    },
+    {
+      "app": "GRILLAD",
+      "branch": "work/grillad-foundation-20261127",
+      "sha": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "primary": {
+        "path": ".github/workflows/grillad-local-real.yml",
+        "blob": "7984819478eae47e8786de8acc953f7b7f530c1d",
+        "anchors": "41–55",
+        "commands": "bash scripts/grillad/local-real-setup.sh; existing build script only after reviewing effects; npm exec --workspace @famille/grillad-web -- playwright test --config playwright.local-real.config.ts --grep <existing suite>"
+      },
+      "secondary": {
+        "path": ".github/workflows/grillad-android-connected.yml",
+        "blob": "8d5e3248244a7ac415541d7a1a6ff4f4b9c",
+        "anchors": "37–60; bash scripts/grillad/gradle-ci.sh :grillad:assembleDebug :grillad:assembleDebugAndroidTest; existing connected recipe"
+      },
+      "critical": "local-real-setup.sh L23–47 dynamically reserves candidate ports, validates local API/DB; bind race and constant project/container name must be isolated; excludes storage/edge runtime, not proof of these services. Verify fake domain interception before browser egress.",
+      "status": "STATIC_COMMAND_ROUTE_NOT_EXECUTED"
+    },
+    {
+      "app": "WIDEMEET",
+      "branch": "work/widemeet-central-naxa-20261128",
+      "sha": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "primary": {
+        "path": ".github/workflows/widemeet-gate.yml",
+        "blob": "496f9fdf212bb45b58f99e4741860aa28486ba5d",
+        "anchors": "40–61, 74–137, 149–181",
+        "commands": "node --test src/domain.test.mjs src/session.test.mjs ../../../packages/widemeet-domain/*.test.mjs from app root per package; XLSX/browser recipe; :widemeet:connectedDebugAndroidTest via existing runner"
+      },
+      "secondary": {
+        "path": ".github/workflows/widemeet-replay-isolated.yml",
+        "blob": "a4f6b9b064e04b22ebffa0e3191b15a5ce4ddf15",
+        "anchors": "30–81; ordered local SQL and replay.mjs; exact media path only if local approved"
+      },
+      "critical": "Shared media donor for NS only after interface/consent/rights compatibility; V2 not authorized by this pass; audio/transcription actual external evidence separate.",
+      "status": "STATIC_COMMAND_ROUTE_NOT_EXECUTED"
+    },
+    {
+      "app": "BOOTIK",
+      "branch": "work/bootik-n0-20261126",
+      "sha": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "primary": {
+        "path": ".github/workflows/bootik-n0.yml",
+        "blob": "179ac5327022aac6ce7d42c39a3b2f4771e58c2b",
+        "anchors": "30–53, 62–82, 92–98, 142–156",
+        "commands": "node --test docs/bootik-n0/policy.test.mjs docs/bootik-n0/bulk.test.mjs docs/bootik-n0/client.test.mjs docs/bootik-n0/business-report.test.mjs; node --test apps/server/bootik/service.test.mjs; node --experimental-strip-types --test apps/server/bootik/outbox.test.mjs; npm run build --workspace @famille/bootik-web; browser.test.mjs"
+      },
+      "secondary": {
+        "path": ".github/workflows/bootik-n0.yml",
+        "blob": "179ac5327022aac6ce7d42c39a3b2f4771e58c2b",
+        "anchors": "13–53; Postgres17 fixture + ordered drafts/grants; no real Auth/Storage proof from mock schema"
+      },
+      "critical": "BK-PAY-20261201 overrides any legacy payment API/webhook fixture; adapt tests on exact normative delta, keep finance/RLS assertions. No external payment API.",
+      "status": "STATIC_COMMAND_ROUTE_NOT_EXECUTED"
+    },
+    {
+      "app": "NAXA SECURITY",
+      "branch": "work/naxa-security-completion-20261128",
+      "sha": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "primary": {
+        "path": ".github/workflows/naxa-security-db.yml",
+        "blob": "df268fb6eb8cdc46034c9e3d7296cc038bf7127e",
+        "anchors": "22–55",
+        "commands": "existing ordered psql -v ON_ERROR_STOP=1 chain L38; npm run build --workspace @famille/naxa-security-web; node docs/naxa-security/contracts/browser-db-livecare.mjs"
+      },
+      "secondary": {
+        "path": ".github/workflows/naxa-security-replay.yml",
+        "blob": "b28b5919b3cbf1cbdc8928bbe4f307d3c8f9f967",
+        "anchors": "19–43; node docs/naxa-security/contracts/replay-browser.mjs"
+      },
+      "critical": "Historical ADB emulator missing/boot timeout on older SHA; no hardware action. Playwright1.65.1 declared, separate from 1.51.1/1.56.1; verify dependency existence and browser pairing.",
+      "status": "STATIC_COMMAND_ROUTE_NOT_EXECUTED"
+    },
+    {
+      "app": "COTIZ",
+      "branch": "cotiz-b1-closure-20261130",
+      "sha": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "primary": {
+        "path": ".github/workflows/cotiz-b1-isolated-qualification.yml",
+        "blob": "ea33618fecdc2dc31e2c9bf5a4425b2c8b8022b1",
+        "anchors": "28–36, 62–127, 149–178",
+        "commands": "bash docs/cotiz/b1/candidat-2026-11-29/qualification/prepare.sh <unique-local-lab>; node preuves/gateway-expanded.cjs and preuves/offline-security.cjs from prepared lab; local-live.cjs; gradle -p <lab> --no-daemon :cotiz:assembleDebug :cotiz:testDebugUnitTest"
+      },
+      "secondary": {
+        "path": ".github/workflows/cotiz-b2-isolated-qualification.yml",
+        "blob": "39b3904a7d5df8dfea865008cc1f95da049a3206",
+        "anchors": "32–44, 72–150, 180–209; B2 local report and native only after B1 gates; B3 business 1e3da1f8e27c70505e80f0fe347b4f38d4e59b71 L32–65 after B2/DRAW"
+      },
+      "critical": "T06 alias o shadows receipt row; obligations cycle_id exists; fix only authorized B3, verify T01–T06 and negative cases, no migration invented. Firebase B6.",
+      "status": "STATIC_COMMAND_ROUTE_NOT_EXECUTED"
+    }
+  ],
+  "toolchain": {
+    "node": "22 as declared",
+    "jdk": "17 as declared",
+    "gradle": "8.7 as declared, no root wrapper found in 8 trees",
+    "android": "API35 observed, preserve exact per-app config; validate all modules and installed tools",
+    "postgres": "17 as declared; distinct structural Postgres vs real local Supabase",
+    "playwright": [
+      "1.51.1 ZIPPLE/COTIZ",
+      "1.56.1 NS/WIDEMEET",
+      "1.65.1 SECURITY"
+    ],
+    "cache": "key OS+tool/version+exact lock or normalized dependency graph hash; no shared mutable node_modules/build/DB; cache packages/browser binaries only with matching version. No forced upgrade or network blind retries."
+  },
+  "guardrails": [
+    "Local-only preflight, no secrets printed or .env dump. Do not execute scripts until transitively reviewed for remote calls, release, production and cost.",
+    "Port leases: unique project IDs, DB/API/studio/inbucket/etc ports and container names, independent synthetic DB and worktree, check listen and revalidate at startup; if collision, retry allocation not tests. Never share 5432 or ZIPPLE 4443 among concurrent labs.",
+    "Use one emulator per available safe capacity, validate adb serial and sys.boot_completed; no concurrent suites against one device. Reuse booted emulator across compatible variants with reset app/test state; no real device or signing.",
+    "Local-first, build/test changed module, group same root failures, rerun impacted assertions only; run full gates once per final candidate SHA plus affected requalification after later change. No weakening, no deleting coverage, no blind workflow reruns.",
+    "No product push before all trigger paths (including shared workflows and external Cloudflare integration) verified safe and authorized. Existing local workflows can contain hosted endpoints: ZIPPLE L148 is specific stop/check; GRILLAD test hostname only after interception confirmed. Block real external traffic during local proof.",
+    "No product code/config changes, no test/CI dispatch, no production or spending. Runtime Work not inspectable here; remaining high-priority checks belong at real launch."
+  ],
+  "schedule": {
+    "phase0": "One bounded capability check, fix environment blockers only once; start independent runnable lots immediately after mandatory normative map and authorization.",
+    "phase1": "Local DB/contracts/auth/security/offline foundation per app; shared changes integrated by one owner; choose real source compatible at point of use.",
+    "phase2": "Eight ready queues, group by dependencies not arbitrary app order; NS/WIDEMEET media and NS/LOYABLE support bridge after exact contracts; ZIPPLE/GRILLAD Connect coordinate; BOOTIK/COTIZ payments use separate normative scope, no shared financial data.",
+    "phase3": "Targeted checks, all ready criteria across products, terminal full required gates per app. Preserve COTIZ P1–P6 sequence, ZIPPLE correction/cleanup/correction; no new bulk or V2 scope."
+  },
+  "limits": [
+    "18 distinct selected workflows and 1 setup script examined by source anchors, not exhaustive safety audit of all workflows or external triggers.",
+    "No actual Work capacity, KVM, Maven, Docker, emulator, browser or SQL runtime tested. No exact remaining quota known.",
+    "Existing scripts are routes, not commands blindly safe to execute. Work must verify transitive script effects and flags.",
+    "No new historical operation marked CLOSED solely by this plan; 26 CLOSED, 76 PARTIAL remain."
+  ]
+}

@@ -331,5 +331,15 @@
     "nonblocking": "Historical donor/semantic/compatibility/recette gaps transferred to exact Work lots, not erased. No JOBLY ZIP.",
     "blocking": "Owner mandate and real runtime preflight; remote push safety independently required. A07 before product writes; affected normative conflicts only.",
     "proof": "evidence/cto-final-routing-34.json"
+  },
+  "cto_environment_35": {
+    "decision": "BULK0-CTO-ENV-20261201",
+    "preflight": "Work runtime/permissions/quota unavailable here; L4 conditional",
+    "new_static_risks": [
+      "ZIPPLE workflow L148 hosted API origin; verify local route before use",
+      "fixed ports and project IDs require isolation",
+      "multiple versions of Playwright; exact browser pairing"
+    ],
+    "proof": "evidence/work-env-optimization-35.json"
   }
 }

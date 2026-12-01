@@ -1,5 +1,5 @@
 {
-  "version": 24,
+  "version": 25,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "PREPARATION_PACKAGE_READY_CONDITIONAL_GO",
@@ -78,7 +78,9 @@
     "evidence/naxa-donor-review-33d.json",
     "evidence/naxa-donor-review-33e.json",
     "evidence/WORK_LAUNCH.md",
-    "evidence/cto-final-routing-34.json"
+    "evidence/cto-final-routing-34.json",
+    "evidence/work-env-optimization-35.json",
+    "evidence/WORK_ENV_OPTIMIZATION.md"
   ],
   "registers": [
     {
@@ -163,8 +165,8 @@
     }
   ],
   "next": [
-    "Owner sends exact launch mandate in Work. Runtime preflight and A07 denominator before product writes; isolate blockers; continue authorized independent local work.",
-    "Preserve existing 102 criteria and proof, no general pre-audit repetition; use cto-final-routing-34.json."
+    "Owner sends launch mandate in Work; read WORK_LAUNCH.md and WORK_ENV_OPTIMIZATION.md. One real preflight, then A07 and independent work per routes.",
+    "No new general preparation; no unsafe remote push; preserve 102 criteria, W/E/R, COTIZ gates and all external restrictions."
   ],
   "blocked": [
     "Owner explicit limited branch/construction mandate required; Work runtime and safe remote push not verified",
@@ -187,7 +189,7 @@
     "non_regression": "partial_rollback_and_ci_isolation_plan_not_executed",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "3716f20b2f469d421a9512d110cd115934a4f644",
+  "checkpoint_parent": "81070b03c0a38e5d73f1c9b136be66590f931892",
   "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations. Checkpoint v6: six narrowly documentary/restart preparation criteria closed; no runtime/branch authorization claimed; unchanged product denominators. Checkpoint v7: owner payment arbitration and static sample; no new full closure or change to CDC denominator. Checkpoint v8: nine OPEN -> PARTIAL, no additional full closure; 102/102 addressed at least preliminarily, not completed. Checkpoint v9: B04 and B05 closed as path inventories only, no semantic or product certification. Checkpoint v10: all 43 previously observed failed-job logs diagnosed; partial operations enriched, no additional full closure. Checkpoint v11: A10 exact source index, H04 full tree diff and H05 exact-blob dedup optimization closed; no global semantic or application qualification. Checkpoint 33: A03 scoped donor selection closed (210 dispositions and eight consumer routes); no target qualification, no new runtime evidence. Checkpoint 34: only A11 documentary criterion closed; all other partial statuses retained, 77 prior residual IDs assigned 22/50/5 without erasing obligations. Launch readiness separate.",
   "operations": [
     {
@@ -1252,5 +1254,15 @@
       "EXTERNAL_HANDOVER": 5
     },
     "command": "Je donne le GO Work pour l'exécution unique des huit applications NAXA FAMILLE conformément à docs/bulk0/evidence/WORK_LAUNCH.md (BULK0-CTO-20261201). Je t'autorise à construire, corriger et tester en environnement isolé sur les huit branches existantes listées, par dérogation explicite limitée à AGENTS main-only; aucun nouveau dépôt/branche distante/PR, aucun merge ou force-push. Commence par le prévol réel, puis exécute en autonomie les lots indépendants. Push distant uniquement si droits vérifiés et absence de déclencheur de publication, migration ou dépense démontrée; sinon conserver les commits/diffs localement. Aucune publication, migration production, activation extérieure ou dépense supplémentaire. Remets les configurations externes séparément, et maintiens les preuves W/E/R et la continuité."
+  },
+  "cto_environment": {
+    "decision": "BULK0-CTO-ENV-20261201",
+    "status": "OPTIMIZED_STATIC_PLAN_RUNTIME_UNVERIFIED",
+    "proof": "evidence/work-env-optimization-35.json",
+    "protocol": "evidence/WORK_ENV_OPTIMIZATION.md",
+    "routes": 8,
+    "failed_logs_reused": 43,
+    "runtime_verified": false,
+    "quota_verified": false
   }
 }

@@ -617,5 +617,13 @@
       }
     ],
     "rule": "No CI launched or historical green transferred. Structural and runtime fixture sources distinguished."
+  },
+  "cto_environment_35": {
+    "decision": "BULK0-CTO-ENV-20261201",
+    "status": "OPTIMIZED_STATIC_PLAN_RUNTIME_UNVERIFIED",
+    "proof": "evidence/work-env-optimization-35.json",
+    "route_count": 8,
+    "failed_logs_reused": 43,
+    "rule": "Use exact source anchors and existing assertions; no dispatch before safety; targeted revalidation plus final gates."
   }
 }
