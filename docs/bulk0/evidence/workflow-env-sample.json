@@ -1,0 +1,153 @@
+{
+  "method": "one app-specific workflow sample per app, names only",
+  "results": [
+    {
+      "app": "naxa-services",
+      "ref": "ab29e110",
+      "path": ".github/workflows/naxa-services-cloudflare-preflight.yml",
+      "blob": "80b80ad3a71f65097791ed914e26af589d42e47d",
+      "secrets": [
+        "NAXA_SERVICES_SUPABASE_ANON_KEY"
+      ],
+      "variables": [],
+      "env_keys": [
+        "GH_TOKEN",
+        "VERIFIED_ORIGIN",
+        "VITE_NAXA_SERVICES_ACCOUNTING_URL",
+        "VITE_NAXA_SERVICES_AUTH_URL",
+        "VITE_SUPABASE_ANON_KEY"
+      ],
+      "external_action_candidates": [],
+      "limitations": "lexical sample; triggers and commands need semantic review; names not existence, no values copied"
+    },
+    {
+      "app": "zipple",
+      "ref": "f376a4ec46201df7c458a0f42e6b29ea914ccd01",
+      "path": ".github/workflows/zipple-cloudflare-pages.yml",
+      "blob": "e2c80e984cef9dbaa8259a496a286de2eea0a514",
+      "secrets": [],
+      "variables": [],
+      "env_keys": [
+        "VITE_ZIPPLE_API_URL"
+      ],
+      "external_action_candidates": [],
+      "limitations": "lexical sample; triggers and commands need semantic review; names not existence, no values copied"
+    },
+    {
+      "app": "loyable",
+      "ref": "71264df36d23806cc55e46e47427264d3a2126b3",
+      "path": ".github/workflows/loyable-firebase.yml",
+      "blob": "ded353763f35835e0b80e18eddaa4bd5561a11a5",
+      "secrets": [
+        "LOYABLE_FIREBASE_API_KEY",
+        "LOYABLE_FIREBASE_APP_ID",
+        "LOYABLE_FIREBASE_PROJECT",
+        "LOYABLE_FIREBASE_SENDER"
+      ],
+      "variables": [
+        "LOYABLE_FIREBASE_API_KEY",
+        "LOYABLE_FIREBASE_APP_ID",
+        "LOYABLE_FIREBASE_PROJECT",
+        "LOYABLE_FIREBASE_SENDER"
+      ],
+      "env_keys": [
+        "LOYABLE_FIREBASE_API_KEY",
+        "LOYABLE_FIREBASE_APP_ID",
+        "LOYABLE_FIREBASE_PROJECT",
+        "LOYABLE_FIREBASE_SENDER"
+      ],
+      "external_action_candidates": [],
+      "limitations": "lexical sample; triggers and commands need semantic review; names not existence, no values copied"
+    },
+    {
+      "app": "grillad",
+      "ref": "71dd4a1d41a6578810a99ef6965b260df7125fdb",
+      "path": ".github/workflows/grillad-firebase.yml",
+      "blob": "1f65e122f9d246cfc5a2a602fe91394af83655f3",
+      "secrets": [
+        "GRILLAD_FIREBASE_API_KEY",
+        "GRILLAD_FIREBASE_APP_ID",
+        "GRILLAD_FIREBASE_PROJECT",
+        "GRILLAD_FIREBASE_SENDER"
+      ],
+      "variables": [
+        "GRILLAD_API_URL",
+        "GRILLAD_FIREBASE_API_KEY",
+        "GRILLAD_FIREBASE_APP_ID",
+        "GRILLAD_FIREBASE_PROJECT",
+        "GRILLAD_FIREBASE_SENDER",
+        "GRILLAD_PUBLIC_KEY"
+      ],
+      "env_keys": [
+        "GRILLAD_API_URL",
+        "GRILLAD_DISTRIBUTION",
+        "GRILLAD_FIREBASE_API_KEY",
+        "GRILLAD_FIREBASE_APP_ID",
+        "GRILLAD_FIREBASE_PROJECT",
+        "GRILLAD_FIREBASE_SENDER",
+        "GRILLAD_PUBLIC_KEY"
+      ],
+      "external_action_candidates": [],
+      "limitations": "lexical sample; triggers and commands need semantic review; names not existence, no values copied"
+    },
+    {
+      "app": "widemeet",
+      "ref": "dc46e6cbda1fdee4c3893d1168f41a5f4162dbb5",
+      "path": ".github/workflows/widemeet-cloudflare-pages.yml",
+      "blob": "a9b4fba2e2e34b2638c06f7db91909a516e9cfdc",
+      "secrets": [],
+      "variables": [],
+      "env_keys": [
+        "VITE_WIDEMEET_PAGES_PROXY",
+        "VITE_WIDEMEET_PUSH_ENABLED"
+      ],
+      "external_action_candidates": [],
+      "limitations": "lexical sample; triggers and commands need semantic review; names not existence, no values copied"
+    },
+    {
+      "app": "bootik",
+      "ref": "bd14ed67fd18d5593b5a30903af548ad26f0dc1b",
+      "path": ".github/workflows/bootik-n0.yml",
+      "blob": "179ac5327022aac6ce7d42c39a3b2f4771e58c2b",
+      "secrets": [],
+      "variables": [],
+      "env_keys": [
+        "BOOTIK_DATABASE_URL",
+        "BOOTIK_PROVISION_DATABASE_URL",
+        "BOOTIK_SECURITY_DATABASE_URL",
+        "BOOTIK_TEST_ADMIN_URL",
+        "BOOTIK_TEST_PAYMENT_URL",
+        "BOOTIK_TEST_REFUND_URL",
+        "PGPASSWORD",
+        "POSTGRES_PASSWORD",
+        "VITE_BOOTIK_API_URL"
+      ],
+      "external_action_candidates": [],
+      "limitations": "lexical sample; triggers and commands need semantic review; names not existence, no values copied"
+    },
+    {
+      "app": "naxa-security",
+      "ref": "59badbe48f9d125db3d8e130cc881546b5f25bd5",
+      "path": ".github/workflows/naxa-security-business.yml",
+      "blob": "0136a61111cdcf0895b820a6fba4206233fbb1c8",
+      "secrets": [],
+      "variables": [],
+      "env_keys": [
+        "SECURITY_BULK"
+      ],
+      "external_action_candidates": [],
+      "limitations": "lexical sample; triggers and commands need semantic review; names not existence, no values copied"
+    },
+    {
+      "app": "cotiz",
+      "ref": "dfa6404faf1b732b1a8567c7ccd5e1b5aa5301d3",
+      "path": ".github/workflows/cotiz-auth-only.yml",
+      "blob": "a02e6da8e105a6260a6ad0f1a38e4aacd82ff0b4",
+      "secrets": [],
+      "variables": [],
+      "env_keys": [],
+      "external_action_candidates": [],
+      "limitations": "lexical sample; triggers and commands need semantic review; names not existence, no values copied"
+    }
+  ]
+}

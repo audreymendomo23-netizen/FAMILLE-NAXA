@@ -110,5 +110,16 @@
       "status": "STATIC_ONLY",
       "remaining": "compare target branch versions/imports and donor tests; negative and target tests required"
     }
-  ]
+  ],
+  "historical_donor_index": {
+    "repo": "audreymendomo23-netizen/NAXA",
+    "sha": "c340b905fbb29ba412ad95b132cf91371f79605f",
+    "tree_truncated": false,
+    "blobs": 2485,
+    "candidates": 210,
+    "jobly_path_matches": 0,
+    "evidence": "evidence/naxa-donor-paths.json",
+    "status": "read_only_path_inventory_not_compatibility",
+    "next": "read normative and source candidates, locate JOBLY within family docs or other authorized source; no modifications to donor"
+  }
 }

@@ -124,5 +124,23 @@
       "blob": "743083625da825a08e8966c4567d258d1d333c78",
       "test": null
     }
-  ]
+  ],
+  "qualification_split": {
+    "decision": "BULK0-EXT-001",
+    "work": [
+      "unit/contracts",
+      "local SQL/RLS and migrations dry-run",
+      "API local/authorized isolated",
+      "Web Chromium",
+      "Android emulator",
+      "negative/missing configuration/failure/retry/rollback",
+      "regression"
+    ],
+    "external": [
+      "real activated cloud service",
+      "real hardware/identity/OAuth/push/media as required",
+      "authorized production rollout"
+    ],
+    "rule": "Use separate W and E subproofs per original requirement; never skip feasible assertions or equate mock with live; external pending is not code green until local requirements are proven and handover complete."
+  }
 }

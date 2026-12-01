@@ -20,5 +20,13 @@
     "artifact or log",
     "scope",
     "counterexample"
+  ],
+  "external_unconfigured_contract": [
+    "no secret or missing config produces safe explicit state",
+    "no hardcoded production key/endpoint fallback",
+    "no unexpected outgoing external call in local suite",
+    "tenant/role boundary enforced",
+    "retry and idempotence after configuration",
+    "no false green or disabled assertion"
   ]
 }

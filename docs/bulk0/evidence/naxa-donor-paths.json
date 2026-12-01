@@ -1,0 +1,1059 @@
+{
+  "ref": "c340b905fbb29ba412ad95b132cf91371f79605f",
+  "current_head": "c340b905fbb29ba412ad95b132cf91371f79605f",
+  "tree_truncated": false,
+  "all_blobs": 2485,
+  "candidates": [
+    {
+      "path": ".github/workflows/naxa-independent-backup.yml",
+      "sha": "955387f874a171f1dfeb037f0f8009bb07c4ead1",
+      "size": 8943
+    },
+    {
+      "path": ".github/workflows/naxa-storage-backup-replay.yml",
+      "sha": "7054a4c27f6c8256674bb2b5e2c643fc086fdfad",
+      "size": 3852
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/GRILLAD-DEMARRAGE-CONSTRUCTION.md",
+      "sha": "e060fd686717325eefb89555843134247d233fb2",
+      "size": 6192
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/continuite-projet-au-10-novembre-2026.md",
+      "sha": "5d60d8098675c435fcb27e463d6f99c6227a353f",
+      "size": 3126
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/lisez-moi-kit-de-construction.md",
+      "sha": "93183713353d4178947b94f52d566b5363dfebf5",
+      "size": 1470
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/passation-kit-de-construction.md",
+      "sha": "45c67d08e66c82c8779046d325925dd9611df825",
+      "size": 4858
+    },
+    {
+      "path": "7 famille naxa/03-continuite-et-kit/resultat-des-tests.md",
+      "sha": "52576d046e66ed91c6fec464c285cb072bb24938",
+      "size": 178
+    },
+    {
+      "path": "AGENTS.md",
+      "sha": "1fd2e029fdb44371ff53b7c9885902859287c0d0",
+      "size": 10345
+    },
+    {
+      "path": "Cahier_des_charges_08_Campus237.pdf",
+      "sha": "48962047b9fb6c49ae522e7f9f48a1c4c2506bec",
+      "size": 385814
+    },
+    {
+      "path": "Cahier_des_charges_09_NAXA_Security.pdf",
+      "sha": "7997b33c11d8136009f04b0382416bfae350e7a3",
+      "size": 69202
+    },
+    {
+      "path": "NAXA_Cahier_des_charges-1.md",
+      "sha": "258a51b2df5dd0bfaa87281b7be378eeb84f186c",
+      "size": 13957
+    },
+    {
+      "path": "android/app/src/main/java/cm/naxa/app/AuthRepository.kt",
+      "sha": "7520a816bdbab58f06f819697daa50cd54c0edec",
+      "size": 9049
+    },
+    {
+      "path": "android/app/src/main/java/cm/naxa/app/NativeNotificationsRepository.kt",
+      "sha": "3abc215af5002a12fed0b7236dd1fe59bb916b38",
+      "size": 5857
+    },
+    {
+      "path": "android/app/src/main/java/cm/naxa/app/NativeNotificationsScreen.kt",
+      "sha": "c997fe6a80ce2f709693cdafaeb1625f440c8498",
+      "size": 10552
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/NaxaNotificationListenerService.kt",
+      "sha": "0d53a9637d985a719398b4966edc3a566001747b",
+      "size": 2908
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/NotificationCaptureGate.kt",
+      "sha": "b5781bf06afb53fddf453a1f2750cb275a4828ca",
+      "size": 552
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/PaymentNotificationSourceClassifier.kt",
+      "sha": "c1d56bcc3b1d144ccf2d872e54f87aba58266bb1",
+      "size": 546
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsCaptureGate.kt",
+      "sha": "519f4c3faa4dfb4bce64e9f37abf609d7fe6a12a",
+      "size": 664
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsOriginClassifier.kt",
+      "sha": "b3c4240dede9277aa4327e9c7e3f95981bf47a06",
+      "size": 416
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsPaymentParser.kt",
+      "sha": "6e39255338db57262983da3c3331f2d51ba708b0",
+      "size": 3557
+    },
+    {
+      "path": "android/payment-companion/app/src/main/java/cm/naxa/paymentcompanion/SmsReceiver.kt",
+      "sha": "d20df435a727e5200a502dd3d22f7ef35992df0e",
+      "size": 3094
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/NotificationCaptureGateTest.kt",
+      "sha": "a9d03b1bbfe27e9ed6a72332ef22abe7ac96a9a6",
+      "size": 1462
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsCaptureGateTest.kt",
+      "sha": "607d16c27599f90cb62af79bf1ba839b89c0d6b6",
+      "size": 1948
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsOriginClassifierTest.kt",
+      "sha": "652d83d7aeef5299b4dd2c636f991efa48310b48",
+      "size": 991
+    },
+    {
+      "path": "android/payment-companion/app/src/test/java/cm/naxa/paymentcompanion/SmsPaymentParserTest.kt",
+      "sha": "03d5b9c41583386ab073794a91759e734df183a4",
+      "size": 1721
+    },
+    {
+      "path": "docs/AUTH_WELCOME_EMAIL.md",
+      "sha": "9b707b5df619ae996931a1a849d729f4d81852bd",
+      "size": 8445
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES.md",
+      "sha": "5fcbe74bc997f9eca9af6ff85e41bcb2aa7bdea7",
+      "size": 219228
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES_CAISSE_CAISSIERE.md",
+      "sha": "213946fc9220ed84624e442b2f0fae04f29a6258",
+      "size": 54024
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES_COMPTE_COMPTABLE.md",
+      "sha": "72c10e1276597b2e426de4ff062f404c8608f136",
+      "size": 24253
+    },
+    {
+      "path": "docs/CAHIER_DES_CHARGES_MULTICOMPTE.md",
+      "sha": "ca79cc03b526f9d5dc5cd2477e6dc8de0923d638",
+      "size": 68972
+    },
+    {
+      "path": "docs/CONTINUITE_IA_NAXA.md",
+      "sha": "9bc27b6a7cbbca9ebfe6f5a4edd9b5dd8dfc1b77",
+      "size": 176015
+    },
+    {
+      "path": "docs/E2E_CONTINUITE.md",
+      "sha": "5950bbe071468c74b114a05645daf750cbae6df4",
+      "size": 217093
+    },
+    {
+      "path": "docs/recettes/client/RECETTE_08_MESSAGERIE_NOTIFICATIONS_POSOLOGIE_HISTORIQUES.md",
+      "sha": "16192b5d32c84a3eea103a4bb1924c49a2cfd1af",
+      "size": 1872
+    },
+    {
+      "path": "public/couvertures/notifications.webp",
+      "sha": "927a6bde50443453765558f8ab2d69b9f0ef6f96",
+      "size": 20140
+    },
+    {
+      "path": "public/offline.html",
+      "sha": "d9b5985cf118f291acab8cf9a906fd0985074b9d",
+      "size": 4577
+    },
+    {
+      "path": "scripts/backup-storage.cjs",
+      "sha": "6be400b9fe3b585f2829148b394a802406f4f33d",
+      "size": 7067
+    },
+    {
+      "path": "scripts/e2e/verify-auth-session-lifecycle.cjs",
+      "sha": "21d3039b8a6ea2281c67138b01a55ad63715b3b9",
+      "size": 15191
+    },
+    {
+      "path": "scripts/test-android-notification-capture.cjs",
+      "sha": "b9cef3cb3a91d2a6d267693f074033a667f7a142",
+      "size": 3982
+    },
+    {
+      "path": "scripts/test-auth-path-contract.cjs",
+      "sha": "2cf5bb0688c4a72f0aa61923f3523394037567f6",
+      "size": 4458
+    },
+    {
+      "path": "scripts/test-auth-session-lifecycle.cjs",
+      "sha": "634c23dc5d0cdd2de23cc25d49f3987d5cac918f",
+      "size": 2899
+    },
+    {
+      "path": "scripts/test-auth-workspace-parity.cjs",
+      "sha": "8c283dad83f1f75c80bfe489144234e121c14659",
+      "size": 4265
+    },
+    {
+      "path": "scripts/test-payment-sms-proof-gating.cjs",
+      "sha": "21ca379e7457c7ab0df0917b3baabf06507ea197",
+      "size": 4862
+    },
+    {
+      "path": "scripts/test-pharmacy-lot-expiry-notifications.cjs",
+      "sha": "9c6e3693d04a9299c4052c62287dced79b75f46c",
+      "size": 4471
+    },
+    {
+      "path": "scripts/test-security-live-stream-auth.cjs",
+      "sha": "67e91b29d8dcabc792be8f6fff186f50ce2cdd1b",
+      "size": 4853
+    },
+    {
+      "path": "src/app/(auth)/connexion/page.tsx",
+      "sha": "648e0d14abdda9b470add3881f27418cdde1763d",
+      "size": 24055
+    },
+    {
+      "path": "src/app/(auth)/creation-compte/page.tsx",
+      "sha": "c566a4bd589d4909645c38bb828addee9839d219",
+      "size": 22785
+    },
+    {
+      "path": "src/app/(auth)/layout.tsx",
+      "sha": "82f1d560ade827d91dee95101598cd382cb59d1f",
+      "size": 211
+    },
+    {
+      "path": "src/app/(auth)/mot-de-passe-oublie/page.tsx",
+      "sha": "2b463cd253bc8d0270ac2dd4b611157b02a6280c",
+      "size": 10518
+    },
+    {
+      "path": "src/app/(auth)/nouveau-mot-de-passe/page.tsx",
+      "sha": "65761955f48e15da024423035f4e7b8b71d2c904",
+      "size": 3619
+    },
+    {
+      "path": "src/app/(auth)/template.tsx",
+      "sha": "9bb6993e96f285ec40531e95e00359f2659a66d6",
+      "size": 1297
+    },
+    {
+      "path": "src/app/api/auth/admin-bootstrap/route.ts",
+      "sha": "0bb309c1001f7a05ff2ab422ebdca9c0c79d8bf8",
+      "size": 2965
+    },
+    {
+      "path": "src/app/api/auth/complete-signup/route.ts",
+      "sha": "762b51efc594506829cf1332417d55a29d670500",
+      "size": 9125
+    },
+    {
+      "path": "src/app/api/auth/forgot-password/route.ts",
+      "sha": "8c1346750423e4868ebb341930426f8b219507e2",
+      "size": 2684
+    },
+    {
+      "path": "src/app/api/auth/forgot-password/verify/route.ts",
+      "sha": "c8401ba960fcc4ee169e75e364fd3a71b64ac536",
+      "size": 1752
+    },
+    {
+      "path": "src/app/api/auth/google/route.ts",
+      "sha": "21567ec5f3f7dcdb2a8c6f3c3af840129389e7d3",
+      "size": 1796
+    },
+    {
+      "path": "src/app/api/auth/login/route.ts",
+      "sha": "bb0cd3bdd0efdc40d1ac55e5dead30cbe143649c",
+      "size": 11097
+    },
+    {
+      "path": "src/app/api/auth/password-security/route.ts",
+      "sha": "10573aa3dbf9808330c2cd92c217f761e993327b",
+      "size": 2133
+    },
+    {
+      "path": "src/app/api/auth/signup-availability/route.ts",
+      "sha": "fb13ede9977052445a2ea392f4f6edd9ec562d09",
+      "size": 5828
+    },
+    {
+      "path": "src/app/api/auth/signup-otp/route.ts",
+      "sha": "47222ba5d78cff84158f8d91b2d23978690d2375",
+      "size": 5165
+    },
+    {
+      "path": "src/app/api/auth/signup-otp/verify/route.ts",
+      "sha": "c1c90ef017697bf5e5da6e1e877d2f843fa77b13",
+      "size": 1988
+    },
+    {
+      "path": "src/app/api/auth/update-password/route.ts",
+      "sha": "595cb5d3e1b19cddc14107ce5029154189c828dc",
+      "size": 4026
+    },
+    {
+      "path": "src/app/api/auth/update-promoteur-password/route.ts",
+      "sha": "c52cae44b621ff076f34c111464b8db70817a226",
+      "size": 3436
+    },
+    {
+      "path": "src/app/api/auth/update-user-password/route.ts",
+      "sha": "b50e5d09366c002f660744faccce38d1c04e1898",
+      "size": 4462
+    },
+    {
+      "path": "src/app/api/auth/username-availability/route.ts",
+      "sha": "a07792f2d52515bd2173b9efcfbd7c9700c12b53",
+      "size": 1628
+    },
+    {
+      "path": "src/app/api/auth/username-recognition/route.ts",
+      "sha": "a9a4afa80d4cc014563c49a01cae80e1bf845f8e",
+      "size": 2091
+    },
+    {
+      "path": "src/app/api/auth/verify-age/route.ts",
+      "sha": "b5ada8b9fee844377267ddf2d91cfd2ff13b71e8",
+      "size": 1768
+    },
+    {
+      "path": "src/app/api/auth/welcome-email/route.ts",
+      "sha": "aa0414d4854b6c5a3f960fd8007c1e169f4dad2d",
+      "size": 4877
+    },
+    {
+      "path": "src/app/api/cron/notifications/push/route.ts",
+      "sha": "2df5b94855ec8a45239da4bd4da68300faf68af4",
+      "size": 7873
+    },
+    {
+      "path": "src/app/api/notifications/fcm/register/route.ts",
+      "sha": "65105a88c446a7eea74210eaeab498602bf42da9",
+      "size": 2407
+    },
+    {
+      "path": "src/app/api/paiements/android-device/sms-consent/route.ts",
+      "sha": "a44afb0ca672b93a2e5c23622d126d2082c9458c",
+      "size": 3216
+    },
+    {
+      "path": "src/app/api/paiements/android-notifications/route.ts",
+      "sha": "9a180354cd8bdff07b24ebcba74f367b44a6a509",
+      "size": 5903
+    },
+    {
+      "path": "src/app/api/paiements/android-sms/route.ts",
+      "sha": "44b49b608ee4736e99f28a76df5fc2cc2259dac4",
+      "size": 6310
+    },
+    {
+      "path": "src/app/api/partenaire/paiements/notification-candidate/route.ts",
+      "sha": "4423d74bc7785df04821e3b70546c515e493e5a2",
+      "size": 7190
+    },
+    {
+      "path": "src/app/api/promoteur/paiements/notification-candidate/route.ts",
+      "sha": "b556ec23bfc8e2c517a87ce3465c0132de5e764c",
+      "size": 5689
+    },
+    {
+      "path": "src/app/api/security/mediamtx/auth/route.ts",
+      "sha": "6704e38e9b602f81cd2529c5d09116ebca12785f",
+      "size": 8558
+    },
+    {
+      "path": "src/app/api/v1/auth/session/route.ts",
+      "sha": "c1d00a1ae444ecf098bf2b7c7c9107c58b404af0",
+      "size": 5766
+    },
+    {
+      "path": "src/app/auth/callback/route.ts",
+      "sha": "a7ae6cb18023976c115dce997e2fb201ecf208ca",
+      "size": 4083
+    },
+    {
+      "path": "src/app/notifications/page.tsx",
+      "sha": "312c23248555a934f742847ca353b3290da64ed3",
+      "size": 5050
+    },
+    {
+      "path": "src/components/BoutonNotifications.tsx",
+      "sha": "6e369b5355993546e5ddfda3b8840f57b3097538",
+      "size": 4072
+    },
+    {
+      "path": "src/components/BullesAuthentification.tsx",
+      "sha": "3e9ce98a8a9bd5c32d6e1f54a56f92abf92fdfa3",
+      "size": 6837
+    },
+    {
+      "path": "src/components/NotificationGlobale.tsx",
+      "sha": "4fbe6041defd2c14a393ebb14467555ad2954fbf",
+      "size": 2748
+    },
+    {
+      "path": "src/components/auth/AuthDraftContext.tsx",
+      "sha": "fc78f86a453afa583d1b66312b928d64bd3b25b5",
+      "size": 1969
+    },
+    {
+      "path": "src/components/auth/AuthShell.tsx",
+      "sha": "3a1e4d640df4449d18aca7eae4b5e56d360f831d",
+      "size": 2502
+    },
+    {
+      "path": "src/lib/auth/finalized-profile.ts",
+      "sha": "7b0939cc0895f53f10f31930396c1db64de1fa04",
+      "size": 1150
+    },
+    {
+      "path": "src/lib/auth/password-security-client.ts",
+      "sha": "3ca0d6eb73956d0f2790e6e624d3f960f8e3e5c1",
+      "size": 1279
+    },
+    {
+      "path": "src/lib/auth/pwned-passwords.ts",
+      "sha": "2224c79727c77fd7b1eb084460d46c95021bb500",
+      "size": 1761
+    },
+    {
+      "path": "src/lib/offline-db.ts",
+      "sha": "33e5c6038597bea38bd9cd6be408b359ab3bdb4b",
+      "size": 25888
+    },
+    {
+      "path": "src/lib/promoteurPaymentSms.ts",
+      "sha": "ae01b896d276f905bbd68ee76eaa07702b82cdcd",
+      "size": 10999
+    },
+    {
+      "path": "src/lib/promoteurPaymentSmsAI.ts",
+      "sha": "eedfde5879f82d8a3a65aa462bb5f1017002ac7e",
+      "size": 7610
+    },
+    {
+      "path": "src/lib/supabase/bearer-auth.ts",
+      "sha": "46a37a0ff012461c0454f99d5adafd89d79bfaf6",
+      "size": 2192
+    },
+    {
+      "path": "src/lib/support/agent-auth.ts",
+      "sha": "06b34efe7029d1c67f56e7368bd562d6bc52c71a",
+      "size": 2031
+    },
+    {
+      "path": "supabase/migration_006_auth_profile_age_gate.sql",
+      "sha": "c656b3dd35f0b776b8ad205885e4714b43a04e54",
+      "size": 3996
+    },
+    {
+      "path": "supabase/migration_020_authorisation_architecture_privileges.sql",
+      "sha": "d3d8a465b96d1e7a6f706a7c95324c22dcf6a822",
+      "size": 36692
+    },
+    {
+      "path": "supabase/migration_033_caisse_reactivation_authorization.sql",
+      "sha": "1c7f8b74e90d8df1d046849e579c1b4ce6a0920c",
+      "size": 2730
+    },
+    {
+      "path": "supabase/migration_034_promoteur_caisses_authorization.sql",
+      "sha": "e0b1028d065d6014a6ad39b473f7dfad74285b12",
+      "size": 2050
+    },
+    {
+      "path": "supabase/migration_056_offline_idempotence.sql",
+      "sha": "6c5c545be0f8711e0257ff52dc248e2694132de8",
+      "size": 6512
+    },
+    {
+      "path": "supabase/migration_075_messagerie_notifications_preferences.sql",
+      "sha": "f0c9021cc24f2c0602943097b21247cf53d73067",
+      "size": 10878
+    },
+    {
+      "path": "supabase/migration_077_oauth_google_onboarding.sql",
+      "sha": "54b1b020f991ad3a3513bc73c8377113fe3ae6bd",
+      "size": 5433
+    },
+    {
+      "path": "supabase/migration_078_oauth_profile_legacy_completion.sql",
+      "sha": "5c8ff3bcd635d2f4b0ca9b770470aa9be52e8291",
+      "size": 3665
+    },
+    {
+      "path": "supabase/migration_082_offline_foundation_draft.sql",
+      "sha": "4f1f8f219b221d830a9a44986f6a8452d630da9f",
+      "size": 15256
+    },
+    {
+      "path": "supabase/migration_087_pending_signup_session_flag_authoritative.sql",
+      "sha": "c7eae63536afd4ae1655204b8494e8314f74f28f",
+      "size": 1738
+    },
+    {
+      "path": "supabase/migration_114_home_service_notifications.sql",
+      "sha": "d7406bfc0a5dd050d1e400566b19324b3e82d41b",
+      "size": 3441
+    },
+    {
+      "path": "supabase/migration_115_mark_user_notification_read.sql",
+      "sha": "6bc619c1de264c8187748a64b1cbbf6d82b847e1",
+      "size": 1045
+    },
+    {
+      "path": "supabase/migration_117_home_service_offer_notifications.sql",
+      "sha": "c026eda086bd3b3e7c5804398939e2e1ede07c1e",
+      "size": 2640
+    },
+    {
+      "path": "supabase/migration_186_offline_operation_server_owned.sql",
+      "sha": "7303676db5b36fe97581d3336bffea38e487bd15",
+      "size": 5288
+    },
+    {
+      "path": "supabase/migration_188_stock_manager_reservation_notification.sql",
+      "sha": "ee4483693c0242ede4f84b60c60702d59de79fc0",
+      "size": 5169
+    },
+    {
+      "path": "supabase/migration_20261029_notification_email_outbox_delivery.sql",
+      "sha": "2888732d7f21fe7457b794a63c40423d52b26774",
+      "size": 4895
+    },
+    {
+      "path": "supabase/migration_209_reservation_expiry_stock_restore.sql",
+      "sha": "0e5e430cd2998e65667bfbefc8fb4c9fbf607139",
+      "size": 2457
+    },
+    {
+      "path": "supabase/migration_220_offline_device_sync_contract.sql",
+      "sha": "5cb5b5ed531349e7b72c737f16aeeb302f4e9d6b",
+      "size": 7690
+    },
+    {
+      "path": "supabase/migration_231_assignment_offline_stock_sync.sql",
+      "sha": "e81d0cf4e76df7276dd508f78e6d5715c4ff47ab",
+      "size": 5443
+    },
+    {
+      "path": "supabase/migration_268_offline_stock_lww_chronology.sql",
+      "sha": "6e84962dd0ebbaee8b29b35425f125872f3c2194",
+      "size": 25525
+    },
+    {
+      "path": "supabase/migration_269_offline_lww_server_tie_priority.sql",
+      "sha": "1a02ca6b49a0e5cc280747750349cd0e3c96e2e9",
+      "size": 11458
+    },
+    {
+      "path": "supabase/migration_270_offline_stock_lww_role_guard.sql",
+      "sha": "7557dbecf1bb7dbc2dedc4ca3686d1e527535007",
+      "size": 11719
+    },
+    {
+      "path": "supabase/migration_271_offline_stock_privilege_guard.sql",
+      "sha": "a3df57680ccb872ff36b9b84f28e3c22a0783110",
+      "size": 17275
+    },
+    {
+      "path": "supabase/migration_272_offline_device_permission_snapshot.sql",
+      "sha": "c75eea0ab754e013a354623da0e871e7dd311b06",
+      "size": 2427
+    },
+    {
+      "path": "supabase/migration_274_offline_stock_view_and_edit_guard.sql",
+      "sha": "4d8596460573b3f10f1660dd71e550bcd8e7a74d",
+      "size": 17691
+    },
+    {
+      "path": "supabase/migration_276_restore_first_lot_guard_trigger.sql",
+      "sha": "24cb30dd99db073b3736a0cd8d286bff14aa20a8",
+      "size": 1576
+    },
+    {
+      "path": "supabase/migration_277_offline_cashier_scope.sql",
+      "sha": "95127b8951d167b47003a47aae1091b078c05ad1",
+      "size": 20437
+    },
+    {
+      "path": "supabase/migration_280_lots_manager_authorization.sql",
+      "sha": "717bc0bde72bc20331ab20c6ac6a86b87a26c760",
+      "size": 4668
+    },
+    {
+      "path": "supabase/migration_281_offline_pos_sales.sql",
+      "sha": "e79f5875fda7fea9b061d327942dd659c982180c",
+      "size": 11546
+    },
+    {
+      "path": "supabase/migration_282_offline_pos_sales_conflict.sql",
+      "sha": "c9530adf3bc2b87a6344cacea27050c0fbc1be9e",
+      "size": 711
+    },
+    {
+      "path": "supabase/migration_283_offline_sequence_shared_with_pos.sql",
+      "sha": "31e481c9b47f802816782327bd0587e58327aa55",
+      "size": 1058
+    },
+    {
+      "path": "supabase/migration_285_offline_pos_sales_user_index.sql",
+      "sha": "886cfdcac485989d631338446cef5deb5b75e5ec",
+      "size": 199
+    },
+    {
+      "path": "supabase/migrations/20261026194000_bebe_maman_catalogue_auth_search_path_fix.sql",
+      "sha": "34fd7afd4001d0200d28722eb1ddac4d9f2239f0",
+      "size": 429
+    },
+    {
+      "path": "supabase/migrations/20261026230000_fix_promoteur_reglement_notifications.sql",
+      "sha": "28859a300c2d265232ea5ac8639d004d6f06932b",
+      "size": 6296
+    },
+    {
+      "path": "supabase/migrations/20261027012000_include_promoter_in_payment_notifications.sql",
+      "sha": "8071409b3a4033c92c5e6fb5a89fbd10a124946d",
+      "size": 4463
+    },
+    {
+      "path": "supabase/migrations/20261029120000_promoteur_notifications_include_pharmacies.sql",
+      "sha": "1a7e9a69200ef660cbf123f2883119decac659ca",
+      "size": 7864
+    },
+    {
+      "path": "supabase/migrations/20261102105229_notification_email_outbox_delivery.sql",
+      "sha": "b9124bd8cd27a2bc280c8589c77ef9c6ad224af7",
+      "size": 4900
+    },
+    {
+      "path": "supabase/migrations/20261105140000_restore_required_storage_buckets_and_policies.sql",
+      "sha": "60358a2ee4bd389041f0423517979714021ba43c",
+      "size": 4065
+    },
+    {
+      "path": "supabase/migrations/20261106160000_livreur_invite_acceptance_and_notifications.sql",
+      "sha": "4aea812d541c4898b39f47549d259cbf742c328c",
+      "size": 8620
+    },
+    {
+      "path": "supabase/migrations/20261106172000_livreur_client_notification_recipient.sql",
+      "sha": "9ee99bb95a3d82efd3a8b7c7b011249764955cfb",
+      "size": 1197
+    },
+    {
+      "path": "supabase/migrations/20261106172100_livreur_dispatch_notification_recipient.sql",
+      "sha": "594214d5f68d2541d2f0eba8db3149dea3c5606a",
+      "size": 3358
+    },
+    {
+      "path": "supabase/migrations/20261106172200_livreur_reoffer_notification_recipient.sql",
+      "sha": "47dce8321ac910a75471fc611abcae1384cb6a29",
+      "size": 3102
+    },
+    {
+      "path": "supabase/migrations/20261106172300_livreur_invite_notification_recipient.sql",
+      "sha": "82a0a8339d3d4ffc1d1608cff922adcc4777709c",
+      "size": 4260
+    },
+    {
+      "path": "supabase/migrations/20261109115431_rls_auth_initplan_policy_optimization.sql",
+      "sha": "787adebbbc2099163c22899e49d620c26d80e03f",
+      "size": 3493
+    },
+    {
+      "path": "supabase/migrations/20261109115710_rls_auth_initplan_policy_optimization_v2.sql",
+      "sha": "9fb5d5aea7d9de2a6d57f0b4f44042d0671f29ae",
+      "size": 4401
+    },
+    {
+      "path": "supabase/migrations/20261109212710_pharmacies_admin_dml_authenticated_only_20261109.sql",
+      "sha": "62eb63edb6779738844f2498094fe33bf5123a95",
+      "size": 820
+    },
+    {
+      "path": "supabase/migrations/20261109212829_pharmacies_public_authenticated_read_split_20261109.sql",
+      "sha": "136f57e3bffcc51224e7c029502c587ecf6cd81d",
+      "size": 566
+    },
+    {
+      "path": "supabase/migrations/20261111022000_promoteur_payment_admin_sms_auto_confirm.sql",
+      "sha": "24faf49bd81d2867deb15d3f0e27d9e08addcf25",
+      "size": 3897
+    },
+    {
+      "path": "supabase/migrations/20261111022500_promoteur_payment_admin_sms_auto_confirm_rpc.sql",
+      "sha": "dda221f6a5f45b9930e47c5e049949845720dcfe",
+      "size": 5393
+    },
+    {
+      "path": "supabase/migrations/20261111023000_promoteur_payment_declaration_sms_received_at_fix.sql",
+      "sha": "f6bfaa4d4ee86db75ee2174a4045268d398351a2",
+      "size": 6680
+    },
+    {
+      "path": "supabase/migrations/20261111024000_promoteur_payment_admin_sms_time_guard.sql",
+      "sha": "dda221f6a5f45b9930e47c5e049949845720dcfe",
+      "size": 5393
+    },
+    {
+      "path": "supabase/migrations/20261112173000_home_service_reminder_notification_cleanup.sql",
+      "sha": "52cd0ab040678cf75449ab75aca994001537c51f",
+      "size": 6634
+    },
+    {
+      "path": "supabase/migrations/20261112233000_naxa_notification_phone_push.sql",
+      "sha": "c08f89de50e0abf0e06142d8e8ca22b5a67a062d",
+      "size": 7455
+    },
+    {
+      "path": "supabase/migrations/20261113090000_naxa_delivery_team_phone_notifications.sql",
+      "sha": "a2459596d26b17bea1c95623fcb952155bad5967",
+      "size": 3277
+    },
+    {
+      "path": "supabase/migrations/20261113152922_payment_sms_declarations_and_dual_proof_guard.sql",
+      "sha": "a874a146e2ebfb4ebafb7380d63a047a294b457b",
+      "size": 8144
+    },
+    {
+      "path": "supabase/migrations/20261113152925_promoteur_payment_require_dual_sms_proofs.sql",
+      "sha": "393533fe89897010291b6b893f38b81d0b5a88a9",
+      "size": 5797
+    },
+    {
+      "path": "supabase/migrations/20261113170158_partner_payment_notification_capture.sql",
+      "sha": "07ee2612f36258e6a36f6dce836dcb362ffcad12",
+      "size": 3030
+    },
+    {
+      "path": "supabase/migrations/20261113170204_promoteur_payment_notification_candidates.sql",
+      "sha": "ec551e35eea193fe4027d19a7f0875e9cb9d902b",
+      "size": 2045
+    },
+    {
+      "path": "supabase/migrations/20261113172126_naxa_payment_notification_evidence.sql",
+      "sha": "4a95d8ac3446575d1a28cb5a206ebfab2d6ca729",
+      "size": 4083
+    },
+    {
+      "path": "supabase/migrations/20261113180351_professional_sms_receiver_capture.sql",
+      "sha": "3bc037f82f09367e42c709540dbc8ecc4782848e",
+      "size": 1939
+    },
+    {
+      "path": "supabase/migrations/20261113181944_promoteur_dual_sms_same_transaction_id.sql",
+      "sha": "042392b90e385701ba67b2a0b866bf69d5a59cde",
+      "size": 21538
+    },
+    {
+      "path": "supabase/migrations/20261113183255_delivery_dual_sms_matcher.sql",
+      "sha": "fe0457391ea96ec59a68ee7f693ddba20fefad7f",
+      "size": 10527
+    },
+    {
+      "path": "supabase/migrations/20261113183419_delivery_dual_sms_matcher.sql",
+      "sha": "fce4cb353358699f47083201c365567cf3618e66",
+      "size": 15430
+    },
+    {
+      "path": "supabase/migrations/20261113185202_delivery_sms_pair_arrival_triggers.sql",
+      "sha": "02a5684268635978a8a921c897cad85cae9a437a",
+      "size": 2341
+    },
+    {
+      "path": "supabase/migrations/20261113185938_delivery_sms_optional_payer_identity.sql",
+      "sha": "524afdd3c85665526ab15d1038984174880bea2b",
+      "size": 7994
+    },
+    {
+      "path": "supabase/migrations/20261113190601_delivery_sms_trigger_submits_intent_before_match.sql",
+      "sha": "5522af672a3b6c582241a20ad66e8ca8d55f1a16",
+      "size": 1700
+    },
+    {
+      "path": "supabase/migrations/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+      "sha": "1475bdaa79de88ae3946230368d0b0763d053e75",
+      "size": 13505
+    },
+    {
+      "path": "supabase/migrations/20261113192546_delivery_reject_reused_confirmed_sms.sql",
+      "sha": "448e1eaacd5333aa9e7357572184be0f36348379",
+      "size": 597
+    },
+    {
+      "path": "supabase/migrations/20261113193150_delivery_confirmation_notifications.sql",
+      "sha": "984e5d8fa0b140e051ca530031d30ea93dfe069b",
+      "size": 1797
+    },
+    {
+      "path": "supabase/migrations/20261113193801_partner_universe_reservation_dual_sms_payment.sql",
+      "sha": "ed996461bd156c44434c1906d37d319888dc7de6",
+      "size": 28932
+    },
+    {
+      "path": "supabase/migrations/20261113193819_partner_universe_reject_reused_sms.sql",
+      "sha": "64c789afcf8db66480c4c0ddfeec3492149d452a",
+      "size": 1447
+    },
+    {
+      "path": "supabase/migrations/20261114094919_security_invoker_guarded_authenticated_wrappers.sql",
+      "sha": "1769fdcda6ee9b8bd5db3d8ed4d0b0d306919ac0",
+      "size": 683
+    },
+    {
+      "path": "supabase/migrations/20261115141000_expiry_dispatcher_auth_role_guard.sql",
+      "sha": "bb3eb5bc9f27534552f3376d0eca8b16c6897870",
+      "size": 1123
+    },
+    {
+      "path": "supabase/migrations/20261116191809_naxa_cumulative_notification_recipient_fix.sql",
+      "sha": "eb54d08d934c3f22e5f5e0d4a8a2d3c106d0b5ab",
+      "size": 887
+    },
+    {
+      "path": "supabase/migrations/20261116192448_naxa_cumulative_request_authority_guard.sql",
+      "sha": "d5125457f01f381207cdfa5a6eec7442caf3abef",
+      "size": 3395
+    },
+    {
+      "path": "supabase/migrations/20261116195628_naxa_list_authorized_spd_workspaces.sql",
+      "sha": "6b4c4aceedeefbcd5cbe82499c695dff056d4489",
+      "size": 1189
+    },
+    {
+      "path": "supabase/migrations/20261117061242_partner_subscription_paired_sms_verification.sql",
+      "sha": "7bfecaff12cc681156c6e38b8a64915af5349a5e",
+      "size": 24516
+    },
+    {
+      "path": "supabase/migrations/20261117061423_partner_subscription_sms_distinct_actor_guard.sql",
+      "sha": "3d756922a4f358a4330bfb648cb33715a8c10693",
+      "size": 1367
+    },
+    {
+      "path": "supabase/migrations/20261118193000_naxa_professional_support_notifications.sql",
+      "sha": "fcc2787d26f469f14e3648bdc19349055bc5ea98",
+      "size": 2048
+    },
+    {
+      "path": "supabase/migrations/20261118211804_naxa_support_agent_message_author_and_reply_flow.sql",
+      "sha": "3bebeefd50038b2dd3852d2c47fd99855e708cda",
+      "size": 5673
+    },
+    {
+      "path": "supabase/migrations/20261120110000_guard_suspended_profiles_in_authorization_helpers.sql",
+      "sha": "2adee0dd10309da3254a6ab0969c824e077e4153",
+      "size": 3858
+    },
+    {
+      "path": "supabase/tests/020_architecture_authorization_dependencies.sql",
+      "sha": "dad205f68828ee1f7b1f02526022075a1c21dc13",
+      "size": 785
+    },
+    {
+      "path": "supabase/tests/020_authorisation_architecture_privileges.sql",
+      "sha": "2023f6f45c04af40a21a45b13470d56a7fcd063f",
+      "size": 8142
+    },
+    {
+      "path": "supabase/tests/053_offline_idempotence.sql",
+      "sha": "c3ec77fda70d8178069750908be529105af361d8",
+      "size": 2161
+    },
+    {
+      "path": "supabase/tests/075_messagerie_notifications_preferences.sql",
+      "sha": "2d8bff7f9b2602169dc4922077bcd85eb7174f63",
+      "size": 2408
+    },
+    {
+      "path": "supabase/tests/077_oauth_google_onboarding.sql",
+      "sha": "d3429c8681512d2a782c62599983f36a8e109ba7",
+      "size": 1516
+    },
+    {
+      "path": "supabase/tests/078_oauth_profile_legacy_completion.sql",
+      "sha": "114b88f42752e505d915ca58723af41899f9bc2f",
+      "size": 891
+    },
+    {
+      "path": "supabase/tests/113_117_home_services_security_notifications.sql",
+      "sha": "51e0879e6da9832a6cf8a09b3290626fc74450ff",
+      "size": 5701
+    },
+    {
+      "path": "supabase/tests/188_stock_manager_reservation_notification.sql",
+      "sha": "a8bc070c4183c10851f28eb09ee66a53407c089e",
+      "size": 2858
+    },
+    {
+      "path": "supabase/tests/20261029120000_promoteur_notifications_include_pharmacies.sql",
+      "sha": "364f1b3c10a64b71054869a997ee0869e5e57f0f",
+      "size": 2697
+    },
+    {
+      "path": "supabase/tests/20261102105229_notification_email_outbox_lifecycle.sql",
+      "sha": "614b7553ee2f4c7dc329db31bc25de128d801976",
+      "size": 1874
+    },
+    {
+      "path": "supabase/tests/20261109212829_pharmacies_public_authenticated_read_split.sql",
+      "sha": "79fd7986d9a3ef710dd90ce8bd68237741200201",
+      "size": 3583
+    },
+    {
+      "path": "supabase/tests/20261112234500_notification_phone_push_and_availability.sql",
+      "sha": "3f054511a03df77448b14a82349f79679ee0ddf4",
+      "size": 1733
+    },
+    {
+      "path": "supabase/tests/20261113090000_naxa_delivery_team_phone_notifications.sql",
+      "sha": "971160502a45a5798cd1cd96aff97450bb00df1d",
+      "size": 1841
+    },
+    {
+      "path": "supabase/tests/20261113185938_delivery_sms_optional_payer_identity.sql",
+      "sha": "84d5edf8c56abcffef3b6fcb068aaf10fa54e2fa",
+      "size": 1306
+    },
+    {
+      "path": "supabase/tests/20261113191614_delivery_dual_sms_financial_confirmation.sql",
+      "sha": "f1557fc1b4176007bd9de283cc9a724ecbabcedf",
+      "size": 2577
+    },
+    {
+      "path": "supabase/tests/20261113193150_delivery_confirmation_notifications.sql",
+      "sha": "65736770ea9113d67704e10675fcc04508447f90",
+      "size": 878
+    },
+    {
+      "path": "supabase/tests/20261113193801_partner_universe_reservation_dual_sms_payment.sql",
+      "sha": "19a119375f7c752551a533d69d3a43956e74f2ae",
+      "size": 4398
+    },
+    {
+      "path": "supabase/tests/20261118_naxa_support_agent_message_author_and_reply_flow.sql",
+      "sha": "6b7b36b6de560a6613bf5cbd3a0529593fd5514e",
+      "size": 2040
+    },
+    {
+      "path": "supabase/tests/209_reservation_expiry_stock_restore.sql",
+      "sha": "889c174b15581bda6b9342b6ea11afc2003bd6f6",
+      "size": 858
+    },
+    {
+      "path": "supabase/tests/220_offline_device_sync_contract.sql",
+      "sha": "0acf0cd2b867ae760d825b85d3158de06ded2a22",
+      "size": 1994
+    },
+    {
+      "path": "supabase/tests/221_offline_device_sync_mutations.sql",
+      "sha": "793d684d81d8a7235d71b7ab04b988ae762d1020",
+      "size": 11532
+    },
+    {
+      "path": "supabase/tests/260_promoteur_j5_notification_runtime.sql",
+      "sha": "19aaff8e45b4eaabb413f887e8cedb4eb14924c9",
+      "size": 3212
+    },
+    {
+      "path": "supabase/tests/261_promoteur_payment_submission_notification_runtime.sql",
+      "sha": "e329d2ad0a6d10df158fcda3b1e5880f0897c036",
+      "size": 3028
+    },
+    {
+      "path": "supabase/tests/262_notification_email_outbox_contract.sql",
+      "sha": "dbfac58ccb62a2156827e9c1a5ef9630620003ba",
+      "size": 1926
+    },
+    {
+      "path": "supabase/tests/268_offline_stock_lww_chronology.sql",
+      "sha": "2bb93f9b9c6805304fb2a600943c94f067a7570f",
+      "size": 3853
+    },
+    {
+      "path": "supabase/tests/269_offline_lww_server_tie_priority.sql",
+      "sha": "2ba7de85b79734651d16f6a455beec9a6ee8d259",
+      "size": 1128
+    },
+    {
+      "path": "supabase/tests/270_offline_lww_role_guard.sql",
+      "sha": "3242e71d1e26c440eb6203f71223d765b72ea6e3",
+      "size": 1369
+    },
+    {
+      "path": "supabase/tests/271_offline_stock_privilege_guard.sql",
+      "sha": "9a443f4f67499ce12d35b41f16bf5957468e6c3e",
+      "size": 1856
+    },
+    {
+      "path": "supabase/tests/272_offline_device_permission_snapshot.sql",
+      "sha": "0b7883efbc46b41c171851dd9007b1882a4a2f5c",
+      "size": 958
+    },
+    {
+      "path": "supabase/tests/274_offline_stock_view_and_edit_guard.sql",
+      "sha": "ddb90f13074d3cd5abb3ff048082664f007219f0",
+      "size": 1847
+    },
+    {
+      "path": "supabase/tests/276_restore_first_lot_guard_trigger.sql",
+      "sha": "d53e9466fb894bcc9bde921b444a5737c2769a28",
+      "size": 1031
+    },
+    {
+      "path": "supabase/tests/277_offline_cashier_scope.sql",
+      "sha": "776cd5c5b99439db8818ffb8225915ddb74d9b25",
+      "size": 1321
+    },
+    {
+      "path": "supabase/tests/280_lots_manager_authorization.sql",
+      "sha": "35ca1a19125e9ef31ce8cf09412a890cf4a89be1",
+      "size": 2719
+    },
+    {
+      "path": "supabase/tests/281_offline_pos_sales_contract.sql",
+      "sha": "c14d1b466cb32125607d64e87fd2e8ef1aa135a5",
+      "size": 2369
+    },
+    {
+      "path": "supabase/tests/283_offline_shared_device_sequence.sql",
+      "sha": "2e03293c8e04a8b50230aec32d6869f4cbff27ed",
+      "size": 1291
+    },
+    {
+      "path": "supabase/tests/284_offline_pos_sales_e2e_replay.sql",
+      "sha": "9a6da02b5d4481f1bb75ff6bd8794130ee1d3d5b",
+      "size": 13325
+    },
+    {
+      "path": "supabase/tests/316_rls_auth_initplan_policy_optimization.sql",
+      "sha": "43617c6f8152f8afa09b78aa6ae87255d3374e7b",
+      "size": 5854
+    },
+    {
+      "path": "supabase/tests/promoteur_payment_admin_sms_auto_confirm.sql",
+      "sha": "fede9fee0bc51481ddf17304bf0e465d8c43779a",
+      "size": 6487
+    }
+  ],
+  "limitations": "path candidates only, no semantic review; historical donor read-only; no JOBLY independent repo established"
+}

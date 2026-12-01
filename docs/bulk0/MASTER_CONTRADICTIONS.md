@@ -25,3 +25,6 @@ Reprendre C01–C10 de MASTER_CONTINUITE §4 sans les dupliquer. Éléments nouv
 - C27 : hébergé 182/182 tables public RLS activées ≠ permissions correctes; 4 vues à auditer, fonctions SECURITY DEFINER et grants à contrôler. Absence de match lexical RLS n'est pas preuve d'absence.
 - C28 : 0 routine prefix cotiz_/zipple_ malgré migrations/Edge ZIPPLE et migrations B1 COTIZ : nommage non exhaustif, qualifier signatures et schémas, pas d'inférence par préfixe.
 - C29 : LOYABLE CAP-36 0/4 RPC hébergées confirmé, pas de déploiement ni appel Gemini.
+
+## C30 — Arbitrage périmètre Work vs intégration réelle
+La décision BULK0-EXT-001 lève l'obligation d'activer les consoles externes avant le 100 % Work; elle ne lève pas les obligations de construction, sécurité, qualification locale ni preuve réelle distincte. Un 100 % W avec E non terminé signifie prêt à configurer, pas livré. Les contraintes propres au CDC, notamment DRAW et Firebase COTIZ, restent applicables aux preuves maîtrisables et à la livraison réelle. Les verrous de production et absence de dépenses restent inchangés.

@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "date": "2026-12-01",
   "phase": "BULK0_PREPARATION",
   "status": "OPEN",
@@ -30,7 +30,11 @@
     "targeted backend path extensions 219 candidates across four apps; 8 source files lexical sample",
     "Supabase project read-only catalogue: 48 migrations, 12 active Edge Functions, public RLS 182/182, LOYABLE 0/4 RPC",
     "NAXA donor main ref confirmed; no distinct JOBLY repo returned by owner list/search",
-    "LOYABLE N4 addendum lines 1–97 read and 18 requirement IDs extracted"
+    "LOYABLE N4 addendum lines 1–97 read and 18 requirement IDs extracted",
+    "Owner arbitration BULK0-EXT-001 recorded: external manual configuration excluded from future Work 100%, all constructible/local proof retained",
+    "Initial 10 external-service handover candidates, distinct W/E/R measures, final report format",
+    "NAXA donor tree non-truncated: 2485 blobs, 210 candidates, no JOBLY path matches",
+    "Eight app workflow samples inspected for variable/secret names without values"
   ],
   "registers": [
     {
@@ -115,11 +119,11 @@
     }
   ],
   "next": [
-    "Read full CDC and continuity ranges, especially WideMeet extension later decisions and LOYABLE maintenance; record exact covered lines",
-    "Audit remaining SQL, dynamic RPC calls/Edge contracts including local qualification folders and reconcile live catalog signatures/grants without data",
-    "Compare root Gradle and lockfiles, actual imports and test assertions; variants and consumer compatibility",
-    "Read NAXA donor tree and locate embedded JOBLY; evidence donor selection",
-    "Prepare autonomous execution path ownership, rollback, CI isolation and targeted validation; no construction/production/cost"
+    "Complete normative reading and atomic requirements; classify W/E subproofs without removing original IDs or inflating denominators",
+    "Audit exact SQL/RPC/Edge, Gradle/lockfile, dependencies and existing tests; local safe missing-config paths",
+    "Finish donor semantic audit and JOBLY location; compare candidate versions and tests",
+    "Populate exact per-app external action handover: project, names, code, dependencies, instructions, local proof and verification; no external mutation",
+    "Prepare branch/path ownership, rollback, safe CI and Work prompt; no construction until GO"
   ],
   "blocked": [
     "No merge, branch policy change, production deployment/migration or additional expense authorized",
@@ -129,21 +133,21 @@
   ],
   "resume_rule": "Read MASTER_CONTINUITE.md and this state first; do not repeat completed inventory unless heads changed. Check actual current heads before any write. Work only on preparation, no product code. Record proof and update this file after each material operation.",
   "gates": {
-    "documentation": "partial_loyable_N4_addendum_read",
+    "documentation": "partial_external_handover_policy_recorded",
     "contradictions": "partial_23_contradictions",
     "branches": "inventory_relations_verified_canonical_selection_open",
-    "recovery": "open",
+    "recovery": "partial_historical_donor_path_index",
     "specificities": "open",
     "dependencies": "partial_android_web_declared_and_package_differential",
-    "access_variables": "partial_readonly_supabase_catalogue_android_env_names",
+    "access_variables": "partial_external_handover_and_workflow_env_sample",
     "recipes": "partial_path_inventory_and_scripts",
     "security": "partial_catalogue_RLS_not_policy_qualification",
-    "permissions": "partial_AGENTS_read_protection_403",
+    "permissions": "partial_external_owner_responsibility_arbitrated_branch_policy_pending",
     "non_regression": "open",
     "persistent_resume": "verified_created_checkpoint_prepared"
   },
-  "checkpoint_parent": "40c48ab983f651a9a89401b46f7d50ae674abeb6",
-  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone.",
+  "checkpoint_parent": "8e47a3236bd6b508642faaa9c432c1cd76637675",
+  "operation_id_note": "BULK0 taxonomy in §6; compound labels split to match declared group counts. Six narrowly defined preparation actions closed on observed evidence; no global completion. Checkpoint v3: four narrow operations closed (Web/Android path inventory, branch comparison, manifest reuse). No functionality or compatibility certified. Checkpoint v4: deeper partial evidence, no new full closure claimed. Do not raise green count for catalogue/regex alone. Checkpoint v5: one report-format preparation operation closed; owner arbitration affects future W denominator only, no blanket reclassification of 102 operations.",
   "operations": [
     {
       "id": "A01",
@@ -456,9 +460,9 @@
     {
       "id": "D07",
       "label": "Cloudflare",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_INFRASTRUCTURE.md",
+      "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
     },
     {
       "id": "D08",
@@ -470,9 +474,9 @@
     {
       "id": "D09",
       "label": "Playwright",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RECETTES.json",
+      "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
     },
     {
       "id": "D10",
@@ -491,9 +495,9 @@
     {
       "id": "D12",
       "label": "WhatsApp",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "evidence/external-handover.json",
+      "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
     },
     {
       "id": "E01",
@@ -729,16 +733,16 @@
     {
       "id": "G04",
       "label": "Autonomie",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_EXECUTION.md",
+      "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
     },
     {
       "id": "G05",
       "label": "Arbitrages",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DECISIONS.md",
+      "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
     },
     {
       "id": "G06",
@@ -757,23 +761,23 @@
     {
       "id": "G08",
       "label": "Clôture",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_DEFINITION_OF_DONE.md",
+      "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
     },
     {
       "id": "G09",
       "label": "Rapport",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "CLOSED",
+      "evidence": "MASTER_EXECUTION.md",
+      "criterion_or_limit": "Final Work report format established with three measures, per-external-action instructions and exact evidence, as approved by owner; no actual final report claimed"
     },
     {
       "id": "G10",
       "label": "Reprise",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RESUME_EXECUTION.json",
+      "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
     },
     {
       "id": "H01",
@@ -834,9 +838,9 @@
     {
       "id": "H09",
       "label": "Rapport court",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_EXECUTION.md",
+      "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
     },
     {
       "id": "H10",
@@ -855,14 +859,27 @@
     {
       "id": "H12",
       "label": "Reprise",
-      "status": "OPEN",
-      "evidence": null,
-      "criterion_or_limit": "Proof pending"
+      "status": "PARTIAL",
+      "evidence": "MASTER_RESUME_EXECUTION.json",
+      "criterion_or_limit": "Initial explicit policy/template or evidence, full preparation remains"
     }
   ],
   "counts": {
-    "CLOSED": 10,
-    "PARTIAL": 58,
-    "OPEN": 34
+    "CLOSED": 11,
+    "PARTIAL": 67,
+    "OPEN": 24
+  },
+  "work_scope_policy": {
+    "decision_id": "BULK0-EXT-001",
+    "work_100_definition": "all applicable implementable requirements and local/isolated qualification proven, full external handover; no manual console activation counted",
+    "external": "owner performs manual configuration and provides proof, separately tracked",
+    "release": "distinct actual integrated/physical/production qualification; not inferred from W",
+    "fixed_cdc_denominator": true,
+    "work_denominator": null,
+    "external_denominator": null,
+    "reason_denominators_unknown": "atomic requirements and actual applicable external actions not fully mapped",
+    "handover": "evidence/external-handover.json",
+    "production_authorized": false,
+    "construction_authorized_in_bulk0": false
   }
 }

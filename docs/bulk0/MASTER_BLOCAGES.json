@@ -19,7 +19,10 @@
     {
       "id": "BL04",
       "cause": "LOYABLE hosted 0/4 RPC historical; Gemini live and billing unknown",
-      "next": "read-only preflight; no migration or call"
+      "next": "read-only preflight; no migration or call",
+      "classification": "MIXED_WORK_AND_EXTERNAL",
+      "work_remaining": "implement/prepare and prove local contracts, migrations, failure handling and handover",
+      "external_remaining": "owner configuration and actual live/physical proof"
     },
     {
       "id": "BL05",
@@ -29,17 +32,25 @@
     {
       "id": "BL06",
       "cause": "external integrations/hardware and free quota unknown",
-      "next": "retain distinct evidence gates"
+      "next": "retain distinct evidence gates",
+      "classification": "MIXED_WORK_AND_EXTERNAL",
+      "work_remaining": "implement/prepare and prove local contracts, migrations, failure handling and handover",
+      "external_remaining": "owner configuration and actual live/physical proof"
     },
     {
       "id": "BL07",
       "cause": "external Cloudflare automatic triggers not verified",
-      "next": "no release; inspect external settings without mutation"
+      "next": "no release; inspect external settings without mutation",
+      "classification": "EXTERNAL_CONFIGURATION_AND_RELEASE_SAFETY",
+      "work_remaining": "prepare trigger/path guard and release procedure without activating; avoid unsafe automatic publication"
     },
     {
       "id": "BL08",
       "cause": "LOYABLE 0/4 RPC confirmées dans catalogue réel; absence Edge LOYABLE constatée",
-      "next": "préparer matrice dépendances SQL et qualification isolée; aucune migration ni appel Gemini"
+      "next": "préparer matrice dépendances SQL et qualification isolée; aucune migration ni appel Gemini",
+      "classification": "MIXED_WORK_AND_EXTERNAL",
+      "work_remaining": "implement/prepare and prove local contracts, migrations, failure handling and handover",
+      "external_remaining": "owner configuration and actual live/physical proof"
     },
     {
       "id": "BL09",
@@ -51,5 +62,11 @@
       "cause": "écarts SDK/versions et SQL local hors racine",
       "next": "résoudre versions et inventaire sémantique sans upgrade"
     }
-  ]
+  ],
+  "external_policy": {
+    "decision": "BULK0-EXT-001",
+    "handover": "evidence/external-handover.json",
+    "work_count": "External manual activation only outside W; all implementable/local proof remains W",
+    "release_status": "separate, unknown until actual proof"
+  }
 }
