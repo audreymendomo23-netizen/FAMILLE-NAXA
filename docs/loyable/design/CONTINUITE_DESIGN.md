@@ -101,3 +101,9 @@ Instructions du porteur :
 - Durées de référence du motion 180/440/760 ms : cibles proposées 360/880/1520 ms ; confirmer les durées effectives dans le code lors de l'exécution, les doubler seulement pour les apparitions au scroll.
 
 **État du checkpoint :** décisions n°1, n°2, n°3 (avec complément photographique) et instructions n°5 enregistrées ; propositions graphiques et paramètres fins non validés. Aucune modification applicative, aucune recette, aucun déploiement. Collecte des décisions non terminée. Attendre l'ordre explicite d'exécution.
+
+## 02/12/2026 — Décision n°6 : navigation « À propos » et texte du footer
+- L'onglet « À propos » de la navigation du Marketplace doit conduire directement à la phrase centrée dans le footer, et non à une autre page ou à un autre bloc. Utiliser une ancre ciblant ce texte et respecter le défilement doux prévu à la décision n°5.
+- Remplacer la phrase du footer prévue à la décision n°5 par le texte exact : « Recherchez et consultez gratuitement les annonces, contactez le bailleur et vérifiez le logement avant tout engagement. »
+- Cette formulation remplace la précédente (« Consultez les annonces, contactez le bailleur et vérifiez le logement avant tout engagement. »). Conserver le centrage, la suppression du titre « Aide » et les autres éléments graphiques existants.
+- Statut : décision enregistrée, non appliquée. La collecte des décisions demeure ouverte ; aucune modification applicative, aucune recette, aucun déploiement avant ordre explicite du porteur.
