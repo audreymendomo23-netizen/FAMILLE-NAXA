@@ -244,4 +244,5 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){.market-root .market-faq-support-panel,.market-root button.market-faq-support-launch[aria-expanded]{animation:none!important;transition:none!important}}
 @media(prefers-contrast:more){.market-root button.market-faq-support-launch[aria-expanded],.market-root .market-support-body button.market-support-send:not([aria-pressed]){background:#166534!important;color:white!important;border-color:white!important}.market-root .market-faq-support-panel>header button.market-support-close:not([aria-pressed]){background:transparent!important;color:white!important;border-color:white!important}}
 .market-root .market-contact-whatsapp-label{display:flex;align-items:center;gap:8px}
-.market-root .market-contact-whatsapp-label img{inline-size:24px;block-size:24px;object-fit:contain;flex:none}
+.market-root .market-contact-whatsapp-label svg{inline-size:22px;block-size:22px;flex:none;color:#24854B}
+:root[data-theme=dark] .market-root .market-contact-whatsapp-label svg{color:#83D8A3}
