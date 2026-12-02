@@ -1,5 +1,5 @@
 LOYABLE by NAXA — Terms of Use
-Version 2026-11-v1 — draft dated 2 December 2026
+Version 2026-11-v1 — consolidated text dated 2 December 2026, effective upon authorised publication
 
 1. Provider and purpose
 LOYABLE is a NAXA digital product for rental management and connecting users. Website: https://loyable.naxa.cm. Contact: contact@naxa.cm; support: support@naxa.cm. The operator's full legal identity, registered address, registration and mandatory notices must be completed before publication. These terms govern LOYABLE, not any tenancy agreement.
@@ -36,3 +36,9 @@ Users may request account closure and return of data to which they are entitled 
 
 12. Complaints, law and acceptance
 Complaints about LOYABLE: support@naxa.cm. Tenancy disputes primarily concern the parties; seeking amicable resolution does not waive access to courts or authorities. Cameroonian law applies subject to applicable mandatory protections, with jurisdiction determined by law and no exclusion of consumer remedies. Terms are available before acceptance and within the service. Version, language and acceptance date are recorded.
+
+13. Online subscriptions, withdrawal and refunds
+Before subscribing, the customer reviews the offer, term, total price in CFA francs and applicable taxes, renewal terms, restrictions, complaint and refund procedures. Customers review and correct their order before confirmation; confirmation and the payment reference are retained. For consumers subscribing remotely, NAXA applies the fifteen-day withdrawal period from conclusion of the service contract where section 20 of Law No. 2010/021 applies. Notify support@naxa.cm or contact@naxa.cm with the subscription reference and contact details; no reason or secret payment code is required. A refund due is made within the statutory fifteen days from withdrawal from the service. If the consumer expressly requested early performance and the service was actually supplied, the section 22 exception applies only under statutory conditions; acceptance of these terms alone is not an automatic waiver. Other mandatory rights, including for nonconforming services, remain intact. NAXA handles refunds of its own charges, not rent or tenancy deposits between parties.
+
+14. Matching, reports and decisions
+Listings and matching requests confer no right to accommodation and no obligation to enter a lease. A positive landlord response permits further contact, not a reservation or payment collection by NAXA. Report suspicious listings or conduct to support@naxa.cm with the listing reference and relevant facts, without unnecessary identity documents or payment secrets. The landlord decides whether to accept an applicant, subject to law; AI does not automatically rank people for eligibility. Data rights requests and complaints about NAXA are separate from tenancy disputes.

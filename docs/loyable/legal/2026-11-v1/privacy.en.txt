@@ -1,5 +1,5 @@
 LOYABLE by NAXA — Privacy Notice
-Version 2026-11-v1 — draft dated 2 December 2026
+Version 2026-11-v1 — consolidated text dated 2 December 2026, effective upon authorised publication
 
 1. Identity and scope
 LOYABLE is a NAXA product. NAXA determines the purposes and means for its own accounts, subscriptions, security, support and matching services and assumes the corresponding duties. For rental data processed on a landlord's or manager's instructions, controller, processor or joint controller roles depend on actual operations and lawful agreements. Landlords are responsible for lawful records and instructions; NAXA retains its own duties. Contact: contact@naxa.cm; support: support@naxa.cm; https://loyable.naxa.cm. Full legal identity, address and data protection officer contact where applicable must be completed before publication.
@@ -36,3 +36,6 @@ The site uses mechanisms necessary for sessions, security, bot protection and PW
 
 12. Changes
 Material changes are announced before application; individuals are informed and consent renewed where required. The service records version, language and dates of relevant acceptances and choices. This notice does not replace required customer processing agreements or administrative authorisations.
+
+13. Marketplace applications and optional choices
+An application may contain first and last name, age, occupation, number of occupants, proposed rent, number of months, WhatsApp contact and response deadline. These data serve only to deliver the request to the relevant landlord, manage the response and prevent abuse, limited to necessary fields. They are not published in the catalogue. Landlords must not reuse them for incompatible purposes or decide on unlawful grounds. Property-search AI is not intended to assess applicant eligibility. Sharing location or using Gemini or Drive is separate from ordinary search, which remains possible without those options. Refusing generative AI does not prevent deterministic search. Do not enter sensitive data, credentials, third-party contact details or private documents into AI search. Abuse controls may process technical identifiers to limit requests and protect the service without publishing those identifiers. External providers must be used only within the authorised scope.

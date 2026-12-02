@@ -1,5 +1,5 @@
 LOYABLE by NAXA — Politique de confidentialité
-Version 2026-11-v1 — projet du 2 décembre 2026
+Version 2026-11-v1 — rédaction consolidée du 2 décembre 2026, applicable après publication autorisée
 
 1. Identité et périmètre
 LOYABLE est un produit de NAXA. Pour ses propres comptes, abonnements, sécurité, assistance et services de mise en relation, NAXA détermine les finalités et moyens et assume les obligations correspondantes. Pour les données locatives traitées sur instructions d'un bailleur ou gestionnaire, les rôles de responsable, sous-traitant ou responsables conjoints sont déterminés par les opérations réelles et un accord conforme à la loi. Le bailleur répond de la licéité de ses dossiers et instructions ; NAXA ne se décharge pas de ses obligations propres. Contact : contact@naxa.cm ; assistance : support@naxa.cm ; site : https://loyable.naxa.cm. Identité juridique complète, adresse et contact du délégué le cas échéant à compléter avant publication.
@@ -36,3 +36,6 @@ Le site utilise les mécanismes strictement nécessaires à la session, à la s�
 
 12. Révision
 Toute évolution substantielle est annoncée avant application ; les personnes sont informées et leur consentement est renouvelé si nécessaire. Le service conserve la version, la langue et la date des acceptations et choix utiles. La présente politique ne remplace pas les accords de traitement nécessaires avec les organisations clientes ni les autorisations administratives.
+
+13. Propositions Marketplace et choix facultatifs
+Une proposition peut contenir nom et prénom, âge, profession, nombre d'occupants, montant proposé, nombre de mois, contact WhatsApp et délai de réponse. Ces informations servent uniquement à transmettre la demande au bailleur concerné, à gérer la réponse et à prévenir les abus, dans les limites des champs nécessaires. Elles ne sont pas publiées dans le catalogue. Le bailleur ne doit ni les réutiliser à des fins incompatibles ni fonder une décision sur des critères illicites. L'IA de recherche de logements n'a pas pour finalité d'évaluer l'admissibilité des candidats. Le choix de partager sa position ou d'utiliser Gemini ou Drive est distinct de la simple recherche. Une recherche classique demeure possible sans ces options. Le refus de l'IA générative n'empêche pas une recherche déterministe. L'utilisateur est invité à ne pas saisir de données sensibles, identifiants, coordonnées de tiers ou pièces privées dans la recherche IA. Les contrôles anti-abus peuvent traiter des identifiants techniques pour limiter les requêtes et protéger le service, sans publication de ces identifiants. Les fournisseurs externes ne doivent être sollicités que dans le périmètre autorisé.
