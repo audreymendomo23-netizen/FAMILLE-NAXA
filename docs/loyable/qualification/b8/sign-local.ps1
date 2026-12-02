@@ -148,9 +148,34 @@ try {
     $env:LOYABLE_SIGNING_KEY_ALIAS = 'loyable'
     # PKCS12 uses the same store and key password.
     $env:LOYABLE_SIGNING_KEY_PASSWORD = $env:LOYABLE_SIGNING_STORE_PASSWORD
+    # Verify the existing public certificate before compiling. Never export the private key.
+    $keytool = Join-Path $env:JAVA_HOME 'bin\keytool.exe'
+    $certFile = Join-Path $toolHome ([Guid]::NewGuid().ToString('N') + '.cer')
+    try {
+        & $keytool -exportcert -storetype PKCS12 -keystore $keystorePath -alias loyable -storepass:env LOYABLE_SIGNING_STORE_PASSWORD -file $certFile
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $certFile -PathType Leaf)) { throw 'Cannot read existing certificate. Check password and alias; do not regenerate.' }
+        $expectedSha1 = 'B9A6139939A30BA808A0098FE7BA6366E2EADE44'
+        $expectedSha256 = 'EE4AE58CEED87FDD9576F037F2BD3B2DEADC0135051A2258000C31B77B86F493'
+        if ((Get-FileHash -LiteralPath $certFile -Algorithm SHA1).Hash -ne $expectedSha1 -or
+            (Get-FileHash -LiteralPath $certFile -Algorithm SHA256).Hash -ne $expectedSha256) {
+            throw 'Existing certificate fingerprint mismatch. Stop; never replace the permanent key.'
+        }
+        Write-Host 'LOYABLE permanent certificate verified before build.'
+    } finally {
+        if (Test-Path -LiteralPath $certFile) { Remove-Item -LiteralPath $certFile -Force }
+    }
     $env:LOYABLE_HOSTED_BUILD = 'true'
     $env:LOYABLE_AUTH_URL = 'https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/loyable-auth'
     $env:LOYABLE_PUBLIC_KEY = Read-Private 'Supabase legacy anon client key (NEVER service_role)'
+    # Reject the wrong JWT before invoking Gradle or downloading dependencies.
+    try {
+        $parts = $env:LOYABLE_PUBLIC_KEY.Split('.')
+        if ($parts.Count -ne 3) { throw 'Invalid JWT' }
+        $payload = $parts[1].Replace('-','+').Replace('_','/')
+        $payload = $payload.PadRight($payload.Length + ((4 - $payload.Length % 4) % 4),'=')
+        $claims = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($payload)) | ConvertFrom-Json
+        if ($claims.role -cne 'anon' -or $claims.ref -cne 'idupfjbkwjcavyisxteo') { throw 'Wrong JWT role or project' }
+    } catch { throw 'A legacy anon client key for the LOYABLE project is required; never service_role.' }
     $env:LOYABLE_MARKETPLACE_URL = 'https://loyable.naxa.cm/marketplace'
     $env:LOYABLE_FIREBASE_PROJECT = 'loyable-5a66e'
     $env:LOYABLE_FIREBASE_SENDER = '389109647265'
@@ -193,6 +218,7 @@ try {
         Set-Content -LiteralPath (Join-Path $destination 'loyable-release-proof.txt') -Encoding UTF8
     Write-Host "Private output: $destination"
     Write-Host 'LOYABLE_RELEASE_LOCAL_PASS'
+    Start-Process notepad.exe -ArgumentList ('"' + (Join-Path $destination 'loyable-release-proof.txt') + '"') -ErrorAction SilentlyContinue
 }
 finally {
     if ($locationPushed) { Pop-Location }
