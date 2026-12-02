@@ -3,6 +3,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
@@ -25,6 +26,8 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     var snapshot by remember { mutableStateOf<JSONObject?>(null) }
     var erp by remember { mutableStateOf<JSONObject?>(null) }
     var tab by remember { mutableStateOf("orders") }
+    val focusManager=LocalFocusManager.current
+    fun navigate(next:String){if(tab!=next){focusManager.clearFocus();tab=next}}
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
     var cart by remember(session.member,site) { mutableStateOf<Map<String,Int>>(emptyMap()) }
@@ -58,38 +61,38 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val canCash=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it)=="cashier"})
     Text(tr("Gestion ZIPPLE","ZIPPLE management"),style=MaterialTheme.typography.titleLarge)
     Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
-        OutlinedButton(onClick={tab="orders"}){Text(tr("Commandes","Orders"))}
-        OutlinedButton(onClick={tab="stock";run{loadErp()}}){Text(tr("Stock","Stock"))}
+        OutlinedButton(onClick={navigate("orders")}){Text(tr("Commandes","Orders"))}
+        OutlinedButton(onClick={navigate("stock");run{loadErp()}}){Text(tr("Stock","Stock"))}
     }
     Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
-        OutlinedButton(onClick={tab="billing"}){Text(tr("Abonnement","Subscription"))}
+        OutlinedButton(onClick={navigate("billing")}){Text(tr("Abonnement","Subscription"))}
         OutlinedButton(enabled=!busy,onClick={run{if(tab=="stock")loadErp() else load()}}){Text(tr("Actualiser","Refresh"))}
     }
     Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
-        OutlinedButton(onClick={tab="tables";run{load()}}){Text(tr("Tables","Tables"))}
-        OutlinedButton(onClick={tab="cash";run{load()}}){Text(tr("Caisse","Cash"))}
+        OutlinedButton(onClick={navigate("tables");run{load()}}){Text(tr("Tables","Tables"))}
+        OutlinedButton(onClick={navigate("cash");run{load()}}){Text(tr("Caisse","Cash"))}
     }
     Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
-        OutlinedButton(onClick={tab="erp_write"}){Text(tr("Opérations stock","Stock operations"))}
-        OutlinedButton(onClick={tab="crm"}){Text(tr("Clients","Customers"))}
+        OutlinedButton(onClick={navigate("erp_write")}){Text(tr("Opérations stock","Stock operations"))}
+        OutlinedButton(onClick={navigate("crm")}){Text(tr("Clients","Customers"))}
     }
-    if(canFloor)OutlinedButton(onClick={tab="floor"}){Text(tr("Salles et réservations","Rooms and reservations"))}
-    if(canTable||canCash)OutlinedButton(onClick={tab="table_bill"}){Text(tr("Additions de table","Table bills"))}
-    OutlinedButton(onClick={tab="stations"}){Text(tr("Postes de préparation","Preparation stations"))}
-    if(canCash)OutlinedButton(onClick={tab="split"}){Text(tr("Addition fractionnée","Split bill"))}
-    if(canManage){OutlinedButton(onClick={tab="bulk3"}){Text(tr("ERP 360° — gestion complète","ERP 360° — management"))};OutlinedButton(onClick={tab="credit"}){Text(tr("Ardoises et recouvrement","Credit and collections"))}}
-    if(canServe)OutlinedButton(onClick={tab="support"}){Text(tr("Assistance commandes","Order assistance"))}
-    if(canManage)OutlinedButton(onClick={tab="pilotage"}){Text(tr("Performance service","Service performance"))}
-    if(canManage)OutlinedButton(onClick={tab="documents"}){Text(tr("Justificatifs","Documents"))}
-    if(canManage)OutlinedButton(onClick={tab="offline_review"}){Text(tr("Revue hors connexion","Offline review"))}
-    OutlinedButton(onClick={tab="attendance"}){Text(tr("Pointage","Attendance"))}
-    for(page in portalPages.filter{!it.manager||canManage})OutlinedButton(onClick={tab=page.id}){Text(if(en)page.en else page.fr)}
-    OutlinedButton(onClick={tab="missions"}){Text(if(en)"Delivery missions" else "Missions livraison")}
-    if(canManage)for(page in commercePages)OutlinedButton(onClick={tab=page.id}){Text(if(en)page.en else page.fr)}
+    if(canFloor)OutlinedButton(onClick={navigate("floor")}){Text(tr("Salles et réservations","Rooms and reservations"))}
+    if(canTable||canCash)OutlinedButton(onClick={navigate("table_bill")}){Text(tr("Additions de table","Table bills"))}
+    OutlinedButton(onClick={navigate("stations")}){Text(tr("Postes de préparation","Preparation stations"))}
+    if(canCash)OutlinedButton(onClick={navigate("split")}){Text(tr("Addition fractionnée","Split bill"))}
+    if(canManage){OutlinedButton(onClick={navigate("bulk3")}){Text(tr("ERP 360° — gestion complète","ERP 360° — management"))};OutlinedButton(onClick={navigate("credit")}){Text(tr("Ardoises et recouvrement","Credit and collections"))}}
+    if(canServe)OutlinedButton(onClick={navigate("support")}){Text(tr("Assistance commandes","Order assistance"))}
+    if(canManage)OutlinedButton(onClick={navigate("pilotage")}){Text(tr("Performance service","Service performance"))}
+    if(canManage)OutlinedButton(onClick={navigate("documents")}){Text(tr("Justificatifs","Documents"))}
+    if(canManage)OutlinedButton(onClick={navigate("offline_review")}){Text(tr("Revue hors connexion","Offline review"))}
+    OutlinedButton(onClick={navigate("attendance")}){Text(tr("Pointage","Attendance"))}
+    for(page in portalPages.filter{!it.manager||canManage})OutlinedButton(onClick={navigate(page.id)}){Text(if(en)page.en else page.fr)}
+    OutlinedButton(onClick={navigate("missions")}){Text(if(en)"Delivery missions" else "Missions livraison")}
+    if(canManage)for(page in commercePages)OutlinedButton(onClick={navigate(page.id)}){Text(if(en)page.en else page.fr)}
     when(tab){
         "missions"->{key(session.member,site,tab){ZippleMissionWorkspace(api,session,site,en)}}
         "loyalty","delivery","connections"->{if(canManage)key(session.member,site,tab){ZippleCommerceWorkspace(api,session,site,en,tab)}}
-        "hr","profile","tickets","notifications","team","planning","objectives","training","incidents","intelligence"->{key(session.member,site,tab){ZipplePortalWorkspace(api,session,site,en,tab,onLanguage){next->when(next){"station"->tab="stations";"erp"->if(canManage)tab="bulk3";"cash"->if(canCash)tab="cash";"crm","billing"->if(canManage)tab=next;else->if(portalPages.any{it.id==next&&(!it.manager||canManage)})tab=next}}}}
+        "hr","profile","tickets","notifications","team","planning","objectives","training","incidents","intelligence"->{key(session.member,site,tab){ZipplePortalWorkspace(api,session,site,en,tab,onLanguage){next->when(next){"station"->navigate("stations");"erp"->if(canManage)navigate("bulk3");"cash"->if(canCash)navigate("cash");"crm","billing"->if(canManage)navigate(next);else->if(portalPages.any{it.id==next&&(!it.manager||canManage)})navigate(next)}}}}
         "split"->{key(session.member,site){ZippleNativeSplitBill(api,session,site,en)}}
         "stations"->{key(session.member,site){ZippleNativeStations(api,session,site,en)}}
         "floor"->{if(canFloor)key(session.member,site){ZippleNativeFloor(api,session,site,en,snapshot?.optJSONObject("mode")?.optString("space")=="restaurant",canFloor,canManage)}}

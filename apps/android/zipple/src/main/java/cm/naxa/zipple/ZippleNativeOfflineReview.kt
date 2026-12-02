@@ -6,13 +6,26 @@ import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.json.JSONObject
+
+// Publish the local and server sides of one review in a single Compose state write.
+private data class OfflineReviewSnapshot(val rows:List<JSONObject> = emptyList(),val blocked:List<OfflineEvent> = emptyList())
+
 @Composable internal fun ZippleNativeOfflineReview(api:ZippleBusiness,session:Session,site:String,en:Boolean){
  val tr:(String,String)->String={f,e->if(en)e else f};val context=LocalContext.current;val scope=rememberCoroutineScope();val dao=remember(context){OfflineQueueDb.get(context).events()}
- var rows by remember{mutableStateOf<List<JSONObject>>(emptyList())};var blocked by remember{mutableStateOf<List<OfflineEvent>>(emptyList())};var reasons by remember{mutableStateOf<Map<String,String>>(emptyMap())};var busy by remember{mutableStateOf(false)};var msg by remember{mutableStateOf("")}
+ var review by remember(session.member,site){mutableStateOf(OfflineReviewSnapshot())}
+ val rows=review.rows;val blocked=review.blocked
+ var reasons by remember(session.member,site){mutableStateOf<Map<String,String>>(emptyMap())};var busy by remember(session.member,site){mutableStateOf(false)};var msg by remember(session.member,site){mutableStateOf("")}
  var filter by remember(session.member,site){mutableStateOf("pending")};var action by remember(session.member,site){mutableStateOf("all")}
- suspend fun load(){blocked=dao.blockedEvents(session.organization,session.member,site);rows=(api.call(session,site,"erp_review_snapshot") as JSONObject).rows("events")}
- fun run(block:suspend()->Unit){if(busy||!session.permits(site))return;busy=true;msg="";scope.launch{try{block()}catch(c:CancellationException){throw c}catch(_:Exception){msg=tr("Vérification non confirmée.","Review not confirmed.")}finally{busy=false}}}
- LaunchedEffect(session.token,site){run{load()}}
+ suspend fun load(){
+  val local=dao.blockedEvents(session.organization,session.member,site)
+  val remote=(api.call(session,site,"erp_review_snapshot") as JSONObject).rows("events")
+  require(session.permits(site))
+  review=OfflineReviewSnapshot(remote,local)
+ }
+ suspend fun execute(block:suspend()->Unit){try{block()}catch(c:CancellationException){throw c}catch(_:Exception){msg=tr("Vérification non confirmée.","Review not confirmed.")}finally{busy=false}}
+ fun run(block:suspend()->Unit){if(busy||!session.permits(site))return;busy=true;msg="";scope.launch{execute(block)}}
+ // The initial read belongs to this effect; no nested independently launched job.
+ LaunchedEffect(session.token,site){if(!busy&&session.permits(site)){busy=true;msg="";execute{load()}}}
  Text(tr("Revue des opérations hors connexion","Offline operation review"))
  Text(tr("Une opération refusée reste dans l’historique. Vérifiez les données avant de recréer une opération.","Rejected operations remain in history. Verify data before creating a replacement."))
  OutlinedButton(enabled=!busy,onClick={run{load()}}){Text(tr("Actualiser les conflits","Refresh conflicts"))}
