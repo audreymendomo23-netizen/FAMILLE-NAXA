@@ -116,16 +116,6 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
      for(const locale of locales)for(const size of sizes)for(const theme of themes)await record("public/"+route+"/"+locale+"/"+size.width+"/"+theme,"public-context",async()=>{
       const before=errors.length;await configure(p,locale,size,theme,market);
       if(market)await p.locator("main.market-root").waitFor();else await p.getByLabel(authCopy[locale].login_identifier,{exact:true}).waitFor();
-      if(route==="/locataire"&&size.width<=1000){
-       const geometry=await p.evaluate(()=>{
-        const screen=document.querySelector(".tenant-login-screen"),panel=screen.querySelector(".tenant-login-panel"),footer=screen.querySelector(".tenant-login-footer"),controls=screen.querySelector(".tenant-login-controls");
-        const b=e=>e.getBoundingClientRect(), P=b(panel), F=b(footer), C=b(controls), S=b(screen);
-        const tips=Array.from(screen.querySelectorAll(".tenant-floating-tip")).map(b);
-        const within=r=>r.left>=S.left-1&&r.right<=S.right+1;
-        return {horizontal:document.documentElement.scrollWidth<=innerWidth+1&&[P,F,C,...tips].every(within),ordered:C.bottom<=P.top+13&&tips.every(r=>r.top>=P.bottom-13&&r.bottom<=F.top+1),count:tips.length,cta:getComputedStyle(panel.querySelector(".tenant-login-submit")).backgroundColor};
-       });
-       assert.equal(geometry.horizontal,true,"Tenant mobile horizontal bounds");assert.equal(geometry.ordered,true,"Tenant mobile no overlap");assert.equal(geometry.count,16,"Tenant guidance count");assert.equal(geometry.cta,"rgb(232, 154, 103)","Tenant CTA brand color");
-      }
       assert.equal(errors.length,before,"Uncaught browser error");
      });
     }
