@@ -15,7 +15,7 @@ test("official email includes warning, safe civil name and logo, no fake PDF",()
  const mail=composeLoyableMail(due,{logoPng});
  assert.equal(mail.from,"contact@naxa.cm");assert.ok(mail.text.includes("https://loyable.naxa.cm/?due="+id));assert.ok(mail.html.includes("https://loyable.naxa.cm/?due="+id));assert.match(mail.text,/Merci de ne pas répondre/);assert.match(mail.html,/Locataire &lt;test&gt;/);assert.match(mail.html,/cid:naxa-official-logo/);assert.equal(mail.attachments.length,1);
  assert.throws(()=>composeLoyableMail(receipt,{logoPng}),/ARCHIVED_PDF_REQUIRED/);
- for(const locale of ["fr","en","ff-CM"]){const m=composeLoyableMail({...receipt,locale},{logoPng,receiptPdf:pdf.bytes,receiptFilename:pdf.filename});assert.equal(m.attachments[1].filename,pdf.filename);assert.equal(m.attachments[1].contentType,"application/pdf");assert.match(m.text,/L’équipe NAXA/)}
+ for(const locale of ["fr","en","ff-CM","ar"]){const m=composeLoyableMail({...receipt,locale},{logoPng,receiptPdf:pdf.bytes,receiptFilename:pdf.filename});assert.equal(m.attachments[1].filename,pdf.filename);assert.equal(m.attachments[1].contentType,"application/pdf");assert.match(m.text,/L’équipe NAXA/);if(locale==="ar"){assert.match(m.text,/تم تأكيد دفعتك/);assert.match(m.html,/dir="rtl"/)}}
 });
 test("all three explicit salutations and empty fallback use only tenant recipient",()=>{
  for(const [civilite,label] of [["m","M. "],["mme","Mme "],["mlle","Mlle "],["",""]]){
@@ -68,4 +68,22 @@ test("Gmail transport records acceptance only with returned message ID",async()=
  assert.deepEqual(await transport(mail,{jobId:id}),{outcome:"accepted",providerId:"gmail-fixture"});
  for(const [status,expected] of [[429,"retry"],[503,"unknown"]]){const send=createGmailTransport({getAccessToken:async()=>"fixture-only",fetchImpl:async()=>({ok:false,status})});assert.equal((await send(mail,{jobId:id})).outcome,expected)}
  const noToken=createGmailTransport({getAccessToken:async()=>null,fetchImpl:async()=>{throw Error("must not call")}});assert.equal((await noToken(mail,{jobId:id})).outcome,"retry");
+});
+
+
+// Keep the existing mail contract workflow; verify the shared B8 activation boundary.
+import {guardedDelivery,serverDb,deliveryReady} from "../b8/delivery-runtime.mjs";
+test("B8 runtime never invokes live delivery before explicit activation and initialization",async()=>{
+ let reads=0,dispatches=0;
+ const db={readiness:async()=>{reads++;return {legalReady:false,operatorReady:false}}};
+ const run=async()=>{dispatches++;return "accepted"};
+ assert.equal(await guardedDelivery({enabled:false,db,run}),"disabled");
+ assert.equal(reads,0);
+ assert.equal(await guardedDelivery({enabled:true,db,run}),"blocked_initialization");
+ assert.equal(dispatches,0);
+ assert.equal(deliveryReady({legalReady:true,operatorReady:false}),false);
+ assert.equal(await guardedDelivery({enabled:true,db:{readiness:async()=>({legalReady:true,operatorReady:true})},run}),"accepted");
+ assert.equal(dispatches,1);
+ const jwt=["e30",Buffer.from(JSON.stringify({role:"anon",ref:"idupfjbkwjcavyisxteo"})).toString("base64url"),"fixture"].join(".");
+ assert.throws(()=>serverDb({key:jwt}),/LOYABLE_SERVER_KEY_REQUIRED/);
 });
