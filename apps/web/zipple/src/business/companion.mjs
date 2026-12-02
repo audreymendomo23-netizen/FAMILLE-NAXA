@@ -15,7 +15,9 @@ export function answerRows(topic,source){
 export function feedbackReasons(metrics){
  if(!Array.isArray(metrics?.feedback_reasons))return null;
  const allowed=new Set(["wait","accuracy","quality","temperature","presentation","welcome","other"]);
- return metrics.feedback_reasons.filter(r=>r&&allowed.has(r.reason)&&Number.isSafeInteger(r.count)&&r.count>0).map(({reason,count})=>({reason,count})).sort((a,b)=>b.count-a.count||a.reason.localeCompare(b.reason));
+ const seen=new Set(),rows=[];
+ for(const r of metrics.feedback_reasons){if(!r||!allowed.has(r.reason))continue;if(!Number.isSafeInteger(r.count)||r.count<1||seen.has(r.reason))return null;seen.add(r.reason);rows.push({reason:r.reason,count:r.count})}
+ return rows.sort((a,b)=>b.count-a.count||a.reason.localeCompare(b.reason));
 }
 export function extractDocument(text){
  const lines=String(text).slice(0,12000).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);

@@ -145,7 +145,7 @@ async function browserRecipe({pw,org,member,site}){
   if(process.env.ZIPPLE_ANDROID_LIVE==="1"){
    const nativeEvent=randomUUID();
    await new Promise((ok,fail)=>{
-    const proc=spawn("gradle",["--no-daemon",":zipple:connectedDebugAndroidTest","-PZIPPLE_API_URL=https://127.0.0.1:4443/gateway","-Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.zipple.N1LiveDeviceTest","-Pandroid.testInstrumentationRunnerArguments.zippleFixturePassword="+pw,"-Pandroid.testInstrumentationRunnerArguments.zippleFixtureEvent="+nativeEvent],{stdio:"inherit"});
+    const proc=spawn("bash",["docs/apps/zipple/n1/gradle-ci-retry.sh","--no-daemon","--init-script","docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle",":zipple:connectedDebugAndroidTest","-PZIPPLE_API_URL=https://127.0.0.1:4443/gateway","-Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.zipple.N1LiveDeviceTest","-Pandroid.testInstrumentationRunnerArguments.zippleFixturePassword="+pw,"-Pandroid.testInstrumentationRunnerArguments.zippleFixtureEvent="+nativeEvent],{stdio:"inherit"});
     proc.on("error",fail);proc.on("exit",code=>code===0?ok():fail(Error("native connected recipe exit "+code)));
    });
    assert.equal(Number((await db.query("select count(*) from public.zp_n1_receipts where event_id=$1",[nativeEvent])).rows[0].count),1);

@@ -183,3 +183,27 @@ test("B4-004 B4-006 referral uniqueness and first receipt",async()=>{
  const snap=await ok("loyalty_snapshot");assert.equal(snap.awards.length,3);assert.equal(Number(snap.customers.find(x=>x.id===sponsor).points),10);assert.equal(Number(snap.customers.find(x=>x.id===child).points),15);
  console.log("ZIPPLE_QA_CASE_PARTIAL B4-004 REFERRAL_UNIQUE_SCOPE_PASS");console.log("ZIPPLE_QA_CASE_PARTIAL B4-006 FIRST_RECEIPT_IDEMPOTENT_PASS");
 });
+
+test("B3-033 B6-019 credit followups scope, channels and append-only links",async()=>{
+ const f=await fixture(),other=await fixture();
+ const customer=await f.ok("customer_add",{name:"QA débiteur",phone:""});
+ const account=await f.ok("credit_account_add",{customer_id:customer,limit_xaf:2000});
+ const {item,order}=await f.makeOrder();
+ for(const next of ["preparing","ready","served"])await f.ok("line_advance",{order_id:order,item_id:item,next});
+ const cash=await f.ok("cash_open",{opening_xaf:0}),day=await scalar("select ((now() at time zone 'Africa/Douala')::date+1)::text");
+ const sale=await f.ok("credit_authorize",{account_id:account,cash_id:cash,order_id:order,request_id:id(),due_on:day,reason:"Crédit validé QA"});
+ for(const channel of ["telephone","whatsapp","in_person"]){
+  const request={sale_id:sale,request_id:id(),channel,due_on:day};
+  const followup=await f.ok("credit_followup",request);assert.equal(await f.ok("credit_followup",request),followup);
+  const row=(await db.query("select sale_id,org_id,site_id,member_id,request_id from zp_credit_followups where followup_id=$1",[followup])).rows[0];
+  assert.deepEqual(row,{sale_id:sale,org_id:f.org,site_id:f.site,member_id:f.member,request_id:request.request_id});
+  await denied(f.b,"credit_followup",{...request,channel:channel==="telephone"?"whatsapp":"telephone"},"IDEMPOTENCY_CONFLICT");
+  assert.equal((await other.b("credit_followup",{...request,request_id:id()})).status,403);
+ }
+ assert.equal(Number(await scalar("select count(*) from zp_credit_followups where sale_id=$1",[sale])),3);
+ assert.equal(await scalar("select has_table_privilege('authenticated','public.zp_credit_followups','DELETE')"),false);
+ await f.ok("credit_collect",{sale_id:sale,cash_id:cash,request_id:id(),amount_xaf:500,method:"cash",reference:null});
+ await denied(f.b,"credit_followup",{sale_id:sale,request_id:id(),channel:"telephone",due_on:day},"INVALID_CREDIT_FOLLOWUP");
+ console.log("ZIPPLE_QA_CASE_PARTIAL B3-033 CREDIT_FOLLOWUP_CHANNEL_SCOPE_PASS");
+ console.log("ZIPPLE_QA_CASE_PARTIAL B6-019 CREDIT_FOLLOWUP_AUDIT_LINK_PASS");
+});

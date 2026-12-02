@@ -280,3 +280,44 @@ test("B2-037 operational snapshots show priority, stock, late orders and cash cl
  assert.equal(Number(await scalar("select expected_xaf from zp_cash_sessions where id=$1",[cash])),600);
  console.log("ZIPPLE_QA_CASE_PARTIAL B2-037 OPERATIONAL_SNAPSHOT_AND_CASH_PASS");
 });
+
+test("B5-011 service satisfaction date and tenant boundaries",async()=>{
+ const f=await fixture(),other=await fixture();
+ const day=await scalar("select (now() at time zone 'Africa/Douala')::date::text");
+ const yesterday=await scalar("select ((now() at time zone 'Africa/Douala')::date-1)::text");
+ const g=await guestOrder(f,"bar");await g.serve();
+ assert.equal((await g.guest("guest_feedback",{order_id:g.order,rating:4,comment:"QA retour",reason:"welcome",ratings:[{post:"bar",rating:4}]})).status,200);
+ const current=await f.ok("pilotage",{start:day,end:day}),prior=await f.ok("pilotage",{start:yesterday,end:yesterday}),isolated=await other.ok("pilotage",{start:day,end:day});
+ assert.equal(Number(current.feedback_count),1);assert.equal(Number(current.feedback_average),4);
+ assert.equal(Number(prior.feedback_count),0);assert.equal(prior.feedback_average,null);
+ assert.equal(Number(isolated.feedback_count),0);assert.equal(isolated.feedback_average,null);
+ assert.equal(current.post_feedback.find(x=>x.post==="bar").sufficient_sample,false);
+ assert.equal((await f.b("pilotage",{site_id:other.site,start:day,end:day})).status,403);
+ console.log("ZIPPLE_QA_CASE_PARTIAL B5-011 PERIOD_TENANT_SAMPLE_PASS");
+});
+test("B6-022 concurrent final portion and idempotent replay",async()=>{
+ const {ok,b}=await fixture();
+ const item=await ok("menu_add",{name:"QA portion finale",post:"kitchen",price_xaf:500,qty:1});
+ const payloads=[0,1].map(()=>({channel:"counter",request_id:id(),lines:[{item_id:item,qty:1}]}));
+ const answers=await Promise.all(payloads.map(p=>b("order_create",p)));
+ assert.equal(answers.filter(x=>x.status===200).length,1);
+ assert.equal(answers.filter(x=>x.status===409&&x.body.error==="ITEM_UNAVAILABLE").length,1);
+ const winner=answers.findIndex(x=>x.status===200);
+ assert.equal((await ok("order_create",payloads[winner])).id,answers[winner].body.data.id);
+ assert.equal(Number(await scalar("select available_qty from zp_menu_items where id=$1",[item])),0);
+ assert.equal(Number(await scalar("select count(*) from zp_order_lines where item_id=$1",[item])),1);
+ console.log("ZIPPLE_QA_CASE_PARTIAL B6-022 FINAL_PORTION_CONCURRENT_PASS");
+});
+test("B4-013 annual subscription continuity and immutable paid period",async()=>{
+ const f=await fixture();
+ const prior=(await db.query("select id,starts_at::text,ends_at::text from zp_subscription_periods where org_id=$1",[f.org])).rows[0];assert.ok(prior);
+ const quote=await f.ok("quote",{plan:"PREMIUM",cadence:"annual",provider:"mtn_momo",request_id:id()});
+ assert.equal(Number(quote.amount_xaf),180000);
+ const ref=id(),confirm=()=>scalar("select zp_confirm_subscription($1,'mtn_momo',$2,180000,'XAF')",[quote.id,ref]);
+ const period=await confirm();assert.equal(await confirm(),period);
+ assert.deepEqual((await db.query("select id,starts_at::text,ends_at::text from zp_subscription_periods where id=$1",[prior.id])).rows[0],prior);
+ assert.equal(await scalar("select a.starts_at=b.ends_at and a.ends_at=((a.starts_at at time zone 'Africa/Douala')+interval '12 months') at time zone 'Africa/Douala' from zp_subscription_periods a cross join zp_subscription_periods b where a.id=$1 and b.id=$2",[period,prior.id]),true);
+ assert.equal(Number(await scalar("select count(*) from zp_subscription_periods where org_id=$1",[f.org])),2);
+ assert.equal(await scalar("select zp_paid_plan($1)",[f.org]),"PREMIUM");
+ console.log("ZIPPLE_QA_CASE_PARTIAL B4-013 ANNUAL_PERIOD_CONTINUITY_PASS");
+});
