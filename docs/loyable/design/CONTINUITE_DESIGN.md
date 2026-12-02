@@ -37,3 +37,41 @@ Le porteur valide les six titres et textes secondaires du header proposés dans 
 Nouvelles photos : 15 références du commit 0d80b159, 12 AVIF de 845–1397 px de large et 3 JPEG de 5440×3520, 5376×3584 et 6592×2880. Copie de blobs d'origine sans recompression. Première image AVIF 1397×739, JPEG haute résolution dans le cycle ; chargement progressif, conservation de l'image précédente jusqu'au chargement, respect de reduced-motion. Pas de promesse 4K pour les AVIF. Droits Vecteezy/Unsplash à confirmer avant publication commerciale. Aucune modification des autres photos ou sections.
 Catégories dans l'ordre demandé ; le filtre SQL N5 accepte le type texte libre et compare sans casse. Clés existantes conservées, notamment commercial pour Local ; nouvelles clés duplex, meuble, hotel, emplacement, boutique, terrain. Les annonces déjà saisies avec d'autres orthographes ne sont pas remappées ; vérifier la correspondance des données en recette. Aucun changement SQL, API ni assistant IA métier.
 Bulle jaune, bouton vert compact « Trouve rapidement ici » sous la bulle ; fermeture sur clic/toucher extérieur, sans annuler le clic de page. Langues en pastilles, quatre locales conservées. Quota IP retiré de l'interface, limite effective inchangée, prudence condensée et consentement maintenu. Suppression des mentions visibles de photo d'illustration et commandes du header ; pause accessible au clavier dans le footer, réduction de mouvement respectée. Aucun changement visuel hors éléments expressément demandés. Code intégré, compilation et recette visuelle non attestées.
+
+## 02/12/2026 — décisions finales de design Marketplace (collecte en cours, exécution suspendue)
+
+**Statut : trois décisions validées par le porteur, non appliquées au code. Liste non exhaustive : arbitrages complémentaires en cours. Ne pas commencer les corrections, lancer de recette ni déployer avant ordre explicite du porteur.** Ce bloc remplace les cadences et le comportement des textes décrits dans les décisions antérieures pour la prochaine passe uniquement ; l'historique ci-dessus décrit les états précédents. Base applicative de référence : f166638e2ab1c0a46d1f90b7e55be6f126ae987f.
+
+### Décision n°1 — Textes du header
+- Seules les phrases écrites en grand (les accroches actuellement intégrées) alternent toutes les **3 secondes**.
+- La phrase écrite en petit reste fixe : « Près de chez vous et selon votre budget. »
+- Conservation des tailles, polices, couleurs et positionnements d'origine.
+- Aucune signature commerciale.
+
+### Décision n°2 — Images et stabilité du header
+- Alternance des images toutes les **5 secondes**.
+- Dimensions du header constantes à largeur d'écran donnée, indépendamment des dimensions des photographies.
+- Les images s'adaptent à l'espace réservé, et non l'inverse.
+- Aucune déformation des images.
+- Transition fluide, sans clignotement ni écran blanc.
+- Aucun déplacement des textes, boutons ou autres éléments de la page.
+- Application sur ordinateur et mobile.
+
+### Décision n°3 — Bloc au-dessus du footer
+Le titre alterne toutes les **3 secondes**, dans le cycle suivant :
+1. Trouver plus facilement.
+2. Recherchez gratuitement, sans engagement.
+3. Des annonces accessibles selon votre budget.
+4. Ne versez aucun paiement avant d’avoir visité le logement.
+5. Consultez les informations du logement avant de vous engager.
+6. Entrez directement en contact avec les bailleurs.
+7. Vérifiez le logement et l’identité de votre interlocuteur.
+
+Le texte secondaire reste fixe : « Décrivez le logement que vous recherchez et votre budget. »
+Conserver les tailles, polices, couleurs et positionnements existants.
+
+### Périmètre et état du checkpoint
+- Marketplace public LOYABLE uniquement. Aucune autre modification graphique non explicitement demandée ; aucun changement métier, backend, espace authentifié, Android natif ou autre application.
+- Conserver la liste ouverte pour les prochaines décisions du porteur. Exécution groupée seulement après son ordre explicite.
+- Décisions validées : 3 ; décisions de cette nouvelle passe appliquées : 0 ; aucune recette ni aucun déploiement lancé pour cette passe.
+- Ce checkpoint modifie uniquement ce document de continuité.
