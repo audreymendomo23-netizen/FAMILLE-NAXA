@@ -7,6 +7,45 @@
 > Statut : B7 18/18 workflows, 55/55 jobs verts ; delta B8 ciblé 4/4 workflows, 15/15 jobs verts ; exploitation résiduelle ouverte  
 > Référentiel : décisions utilisateur du 21 novembre 2026, cahier LOYABLE historique et audit de NAXA SERVICES.
 
+## 0 — Passage au chantier locataire — 02/12/2026, décision porteur prioritaire
+
+**Périmètre actif : interface locataire LOYABLE uniquement, Web responsive et Android natif.** Le Marketplace public (PWA Loyable IMMO), l'espace bailleur et les autres rôles sont gelés sur le plan graphique ; leurs réserves restent ouvertes et ne sont pas effacées par ce changement de priorité. Conserver les acquis historiques B7 18/18 workflows, 55/55 jobs, B8 ciblé 4/4 workflows, 15/15 jobs, à leurs révisions respectives.
+
+### Capitalisation Marketplace — état contrôlé sur SHA 76e70abb33195e29398b4974a5c66d910ebfbb7c
+| Point | État et preuve |
+|---|---|
+| Refonte publique, carte principale floutée, suppression des cartes FAQ/contact, navigation sticky, chute verticale des widgets, néon des champs et bouton FAQ | Intégrés au code (6d228fe) ; recette responsive sur SHA 76e70ab : 4155 assertions PASS, quatre langues FR/EN/FF/AR, thèmes clair/sombre, plusieurs tailles, trois routes publiques, API synthétique, sans écriture hébergée. Ne pas attribuer à cette recette une validation individuelle des animations non explicitement démontrée. |
+| PWA publique distincte | Code publié 29f201d ; icônes officielles 2026 ed83dc6 ; libellé français Installer l’application 476cfd0 ; nom Loyable IMMO cf198b8. Scope public /marketplace, identité distincte, service worker navigation publique et fallback hors connexion ; pas de cache de données métier par ce worker. |
+| Installation directe | Le porteur confirme que le comportement d'installation est servi. Le code utilise beforeinstallprompt lorsque disponible ; Safari conserve la procédure native manuelle. Ouverture depuis l'icône signalée KO avant correctif, non requalifiée physiquement. |
+| Démarrage et photos FAQ/contact | Correctif 8df0386 : entrées HTML dédiées, reprise erreur React, service worker v2, WebP responsive et maintien du dernier visuel pendant décodage ; originaux conservés, cadence nominale 5 secondes. Build Cloudflare initial KO par regex non échappée à ligne 58 ; correction 76e70ab. |
+| Compilation Web et compression | VERT CI job 143753856266 : Vite build 7,03 s ; variantes WebP réellement émises de 15,67 à 291,21 kB par fichier ; 22/22 tests de fondation ; LOYABLE_CHROMIUM_AUTH_UI_PASS (gateway simulé) et LOYABLE_PWA_SHELL_PASS (shell testé, ne prouve pas l'ouverture de Loyable IMMO sur appareil). Ne pas confondre CI et Cloudflare production. |
+| Qualification responsive | VERT 46962414126 / 143753858301, 4155 assertions ; Chromium interactions 46962414039 4/4 verts ; fondation 46962414008 Web et Android 2/2 verts ; Auth REST 143753856104 vert. |
+| Régression navigateur | ROUGE 46962414033 / 143753856975 : timeout 30000 ms dans real-browser.mjs:51:130, attente Assistant immobilier / Messages restants : 19. Les marqueurs LOYABLE_N5_TENANT_CHROMIUM_PASS et LOYABLE_CAP24_PUBLIC_ROUTE_CHROMIUM_PASS précèdent l'échec. Cause exacte non établie ; ne pas modifier quota ou recette sans diagnostic. |
+| Bilan de ce SHA | 3/4 workflows SUCCESS ; 8/9 jobs SUCCESS, 1 FAILURE, 0 en cours. Ne pas déclarer vert intégral. |
+
+### Réserves à préserver
+- Cloudflare : build 8df0386 échoué selon log du porteur ; build CI 76e70ab vert, mais succès du déploiement Cloudflare 76e70ab et révision effectivement servie non constatés directement. Vérifier les trois routes et les fichiers générés en production.
+- Loyable IMMO : réinstallation éventuelle après actualisation, ouverture réelle depuis écran d'accueil Android/iOS/desktop et absence de page blanche ; test d'installation native et reprise réseau hors connexion. Logo et nom conservés ; pas d'activation ni de contournement d'accès.
+- Photos : vérifier cadrage réel des neuf images et fluidité sur réseau mobile, orientations portrait/paysage ; la compression est prouvée par le build, pas la perception finale ni les droits de publication.
+- Assistant immobilier : un job navigateur rouge identifié ci-dessus, à traiter séparément lors de reprise Marketplace ; ne pas le confondre avec une panne Auth REST. Réserves historiques B8 exploitation, signature et juridique en veille maintenues : FCM, SMS, email/PDF réception, Drive, Turnstile positif, App Links physiques, RTC/matériel et prérequis juridiques.
+
+### Interface locataire — audit initial et prochaine décision graphique
+Code audité à 76e70ab : main.tsx utilise le shell commun, WorkspaceIndex à trois ancres (vue d'ensemble, documents, gestion), TransverseHub/B5Pages en tête, ReceiptArchive/ReceiptHistory, TenantMemberships, TenantDossiers, PrivateDraftPanel et PropertyAdvanced owner=false. Les modules existants ne doivent pas être recréés ; rattachements multiples, QR universel, ACL et contexte du bailleur doivent rester intacts. Premier constat : navigation trop générale, fonctionnalités empilées et plusieurs actualisations manuelles ; la logique métier doit rester indépendante du réagencement UI.
+
+| Zone cible proposée (à valider graphiquement) | Base existante / traitement |
+|---|---|
+| Accueil | Synthèse des données réelles, prochain loyer, statut du logement, accès rapides ; aucune valeur fictive. |
+| Mon logement | TenantMemberships / TenantDossiers : choix du rattachement, bailleur, logement, bail ; isolation inter-bailleurs. |
+| Mon loyer | PropertyAdvanced : échéances, solde, avances, historique ; pas de nouveau moyen de paiement sans mandat. |
+| Ma caution | Données et justificatifs existants ; dépôt distinct du loyer ; retenues et restitution selon droits. |
+| Mes documents | ReceiptArchive / ReceiptHistory, pièces privées et dossiers ; téléchargement et partage autorisés. |
+| Mes demandes | TenantDossiers, maintenance, demandes de bail, brouillons et suivi ; réutiliser idempotence et contrats existants. |
+| Notifications | TransverseHub : notifications, archivage, préférences ; FCM physique reste en réserve. |
+| Assistance | Support et FAQ existants ; assistant IA locataire à auditer avant exposition (TransverseHub réserve actuellement l'assistant immobilier au propriétaire). |
+| Mon profil | Identité et sécurité existantes ; conserver authentification interne, session, consentement et séparation des rôles. |
+
+Direction : mobile-first, typographie forte, logo et charte LOYABLE, architecture éditoriale sans cartes génériques, navigation claire, FR/EN/FF/AR RTL, dark et accessibilité. Ne pas transposer les éléments marketing de Loyable IMMO dans l'espace privé. Prochaine étape : cartographier Android natif et les écrans Web, proposer les directions visuelles avant modification métier ou publication ; aucun nouveau développement ni recette lancée par cette mise à jour documentaire. 
+
 ## 0A. REPRISE CTO ACTIVE — 02 décembre 2026 — priorité sur tout historique
 
 **Source de reprise : [registre CAP01–40 réconcilié](LOYABLE_REGISTRE_FINALISATION.md#état-de-reprise-prioritaire--contre-audit-anti-régression-du-02122026), commit d7a9c2ab.** Base métier qualifiée 69c1aef9 : 18/18 workflows et 55/55 jobs SUCCESS, tous revérifiés directement. Aucun échec actif démontré. Comparaison 69c1aef9 → b714172a : 10 commits, 0 retard, aucune mutation du code métier ni des recettes ; delta livraison Gradle/workflow/script, assetlinks et documentation. Ne pas reconstruire N0–N6/B7, CAP24–30 locaux, restauration CAP35 déjà testée, ni IA Marketplace v11. Ne pas faire repartir une IA des anciens tableaux de couleurs, ordres de reprise ou candidats ci-dessous : historiques seulement. Un vert local reste vert local ; les extensions et preuves externes gardent une réserve distincte.
