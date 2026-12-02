@@ -1,0 +1,38 @@
+LOYABLE by NAXA — Terms of Use
+Version 2026-11-v1 — draft dated 2 December 2026
+
+1. Provider and purpose
+LOYABLE is a NAXA digital product for rental management and connecting users. Website: https://loyable.naxa.cm. Contact: contact@naxa.cm; support: support@naxa.cm. The operator's full legal identity, registered address, registration and mandatory notices must be completed before publication. These terms govern LOYABLE, not any tenancy agreement.
+
+2. NAXA's limited role
+NAXA supplies management, communication, recordkeeping and matching tools. Unless expressly agreed otherwise in a separate lawful agreement, NAXA is not a landlord, tenant, letting or rent collection agent, guarantor, appointed real estate broker or payment institution. Listing a property does not mean NAXA owns, lets, reserves, inspects, certifies or guarantees it. NAXA does not set rent or deposits, choose tenants for landlords, collect debts, evict occupants or refund tenancy deposits. The actual activities and mandatory law determine their legal classification.
+
+3. Accounts
+Users must have legal capacity or lawful representation, give accurate information, protect credentials and report compromise. Organisations assign and withdraw staff permissions and protect devices. Minors must not create independent accounts without the required legal basis and representation. Accounts are personal. The separate privacy notice applies; agreement to these terms is not blanket consent to optional processing.
+
+4. Listings, applications and leases
+Landlords or authorised representatives establish their right to offer the property, give accurate details, prices, charges and availability, ensure lawful and safe accommodation and comply with tenancy rules. Applicants verify the property, counterpart's identity and authority, contract terms and payment beneficiary before committing or paying. A listing, offer, WhatsApp exchange or appointment is not a guaranteed reservation or lease concluded by NAXA. The parties contract directly, complete legal formalities and handle repairs, arrears, inventories and disputes. Misleading, discriminatory or unlawful listings, impersonation and abusive data collection are prohibited. NAXA may moderate or remove content and cooperate lawfully with authorities, without guaranteeing exhaustive verification.
+
+5. Rent, deposits and records
+Tenancy sums are paid to the lawful beneficiary agreed by the parties, directly or through their authorised provider. As LOYABLE's technical intermediary, NAXA does not receive, hold, transfer or guarantee these funds. Declarations, SMS reconciliation, QR codes and notifications are tracking tools, not transfers of money. Pending, unmatched or disputed payments are not confirmed. Landlords or authorised representatives check transactions and are responsible for approved receipts, deductions and refunds. Generated records reflect recorded inputs and approvals; they are not bank certifications, authentic instruments or payment guarantees. Their evidentiary effect is governed by law. Never provide payment PINs, OTPs, passwords or secret codes to LOYABLE.
+
+6. NAXA subscription
+LOYABLE charges pay solely for the digital services in the selected offer, separately from rent and deposits. Price in CFA francs, term, applicable taxes, features, renewal, cancellation and refund terms must be shown before commitment. No paid renewal or debit without an appropriate contractual basis and information. Non-payment may, subject to notice and the offer, restrict access or QR/listing visibility; it does not cancel a lease, erase a debt or justify improper withholding of data. Mandatory consumer rights, including applicable disclosure, withdrawal and refund rights, remain intact. Prices do not change retroactively.
+
+7. Third parties and AI
+Telecom, mobile money, Google Drive, messaging, mapping and independent service providers may have their own terms. NAXA remains responsible for its integrations and own duties. Work or missions arranged through LOYABLE are agreed with the relevant provider, responsible for performance subject to commitments actually made by NAXA. AI suggestions and dashboards may be incomplete or wrong; they are not legal, accounting, tax or property expert advice and do not alone decide leases or payments. Users check results. Third-party features depend on authorised, configured services.
+
+8. Acceptable use and intellectual property
+Do not bypass access controls, exploit vulnerabilities, harass, distribute malware, publish data or images without rights, or commit fraud. NAXA retains its software and brand rights. Users retain rights to their content and authorise only processing necessary to provide the service and publication expressly requested. Respect privacy and image rights during visits, photography, location sharing, recording and surveillance.
+
+9. Availability, security and suspension
+NAXA exercises appropriate diligence and security measures and communicates relevant incidents as required by law. Maintenance, network failures, delayed synchronisation and incidents may affect availability. Users verify synchronisation and keep original documents. NAXA may take proportionate measures for fraud, security risks, breaches or legal duties; except in emergencies or where prohibited, it informs users and offers a challenge channel. Account suspension or listing removal does not end tenancy obligations.
+
+10. Liability
+Each party is responsible for its own acts and legal obligations. NAXA is not liable for independent parties' conduct, defective accommodation, unpaid rent, unreturned deposits, misleading listings or misdirected payments not attributable to NAXA. This does not exclude NAXA's own fault, breach of commitments, attributable security or privacy breaches, fraud, gross negligence or liability that cannot lawfully be excluded. No mandatory rights or general remedies are waived.
+
+11. Termination and changes
+Users may request account closure and return of data to which they are entitled through support, subject to lawful retention and third-party rights. Ending LOYABLE is separate from ending a lease. Material changes are announced before taking effect; renewed acceptance is obtained where required. Prior versions and acceptances are retained under the applicable policy.
+
+12. Complaints, law and acceptance
+Complaints about LOYABLE: support@naxa.cm. Tenancy disputes primarily concern the parties; seeking amicable resolution does not waive access to courts or authorities. Cameroonian law applies subject to applicable mandatory protections, with jurisdiction determined by law and no exclusion of consumer remedies. Terms are available before acceptance and within the service. Version, language and acceptance date are recorded.
