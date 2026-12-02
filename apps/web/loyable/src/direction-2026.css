@@ -296,3 +296,29 @@ html{scroll-behavior:smooth}
 .market-root .market-motion-access{max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:600px){.market-root .market-header{gap:8px 10px}.market-root .market-header nav{flex:0 0 100%;justify-content:center}.market-root .market-header .market-languages{flex:1 1 auto;justify-content:center}.market-root .market-editorial-end{grid-template-columns:minmax(0,1fr)}.market-root .market-editorial-end>.market-editorial-secondary{max-inline-size:100%}.market-root footer .market-motion-access{grid-column:1/-1;justify-self:center}.market-root .market-contact-columns{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:360px){.market-root .market-header .market-brand-frame{flex:0 1 auto}.market-root .market-header .market-languages{flex:1 1 100%;justify-content:center}.market-root .market-header>button{margin-inline-start:auto}.market-root .market-editorial-copy{min-inline-size:0;padding:16px}.market-root .market-ai-panel{inline-size:calc(100vw - 32px)}}
+
+/* Approved marketplace corrections: shared hero geometry, anchored navigation and field focus. */
+.market-root{padding-block-start:0;--market-header-height:92px}
+.market-root .market-header{position:sticky;inset-block-start:0;z-index:80;background:var(--surface)}
+.market-root [id]{scroll-margin-block-start:calc(var(--market-header-height) + 12px)}
+.market-root .market-editorial-copy{background:rgba(8,42,93,.72);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.market-root .market-public-faq{max-inline-size:none;padding-block-start:0;padding-inline:0}
+.market-root .market-public-faq>.market-faq-list,.market-root .market-public-faq>.market-faq-support{max-inline-size:960px;margin-inline:auto}
+.market-root .market-public-faq>.market-faq-search{max-inline-size:480px;margin-inline-start:max(0px,calc((100% - 960px)/2));margin-inline-end:auto}
+.market-root .market-contact-page{margin-block-start:0;padding-inline:0}
+.market-root .market-secondary-hero:has(>.market-slideshow){margin-inline:calc(-1 * clamp(16px,4.5vw,64px));min-block-size:clamp(470px,80svh,850px);padding:clamp(26px,6vw,96px);display:flex;align-items:center;max-inline-size:none;border:0;border-radius:0}
+.market-root .market-secondary-hero:has(>.market-slideshow)::after{background:linear-gradient(90deg,rgba(0,0,0,.54),rgba(0,0,0,.15) 76%,transparent)}
+.market-root .market-secondary-hero-copy{background:none;border:0;box-shadow:none;backdrop-filter:none;color:#fff;text-shadow:0 2px 12px #0009;max-inline-size:min(750px,100%)}
+.market-root .market-faq-search{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px}
+.market-root .market-faq-search label{display:grid;gap:6px;min-inline-size:0;margin:0}
+.market-root .market-faq-search button{white-space:nowrap}
+.market-field-neon{position:fixed;z-index:95;pointer-events:none;overflow:visible;opacity:0;transition:opacity .2s ease;filter:drop-shadow(0 0 3px #E89A67aa)}
+.market-field-neon[data-active="true"]{opacity:1}
+.market-field-neon .market-neon-trace{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:8 92;animation:market-neon-circuit 3s linear infinite}
+@keyframes market-neon-circuit{from{stroke-dashoffset:var(--neon-offset)}to{stroke-dashoffset:calc(var(--neon-offset) - 100)}}
+@media(max-width:600px){.market-root .market-secondary-hero:has(>.market-slideshow){min-block-size:74svh;padding:18px 16px 84px;align-items:flex-end}.market-root .market-secondary-hero:has(>.market-slideshow)::after{background:linear-gradient(0deg,rgba(0,0,0,.57),transparent 85%)}}
+@media(max-width:480px){.market-root .market-secondary-hero:has(>.market-slideshow){margin-inline:-16px}.market-root .market-faq-search{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:340px){.market-root .market-faq-search{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.market-field-neon{transition:none}.market-field-neon .market-neon-trace{animation:none;stroke-dashoffset:var(--neon-offset)}}
+.market-root.market-motion-paused .market-field-neon .market-neon-trace{animation-play-state:paused}
+@media(forced-colors:active){.market-field-neon{display:none}}
