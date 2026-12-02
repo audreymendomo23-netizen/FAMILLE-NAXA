@@ -10,8 +10,8 @@ remote=/sdcard/grillad-demo-window.xml
 cleanup(){
   adb shell svc wifi enable >/dev/null 2>&1 || true
   adb shell svc data enable >/dev/null 2>&1 || true
-  adb shell settings put system user_rotation 0 >/dev/null 2>&1 || true
-  adb shell settings put system accelerometer_rotation 1 >/dev/null 2>&1 || true
+  adb shell wm user-rotation lock 0 >/dev/null 2>&1 || true
+  adb shell wm user-rotation free >/dev/null 2>&1 || true
   adb shell wm size reset >/dev/null 2>&1 || true
   adb shell wm density reset >/dev/null 2>&1 || true
   adb shell rm -f "$remote" >/dev/null 2>&1 || true
@@ -21,8 +21,9 @@ cleanup(){
 trap cleanup EXIT
 adb shell wm size 1080x1920
 adb shell wm density 420
-adb shell settings put system accelerometer_rotation 0
-adb shell settings put system user_rotation 0
+# Drive the display through WindowManager rather than asynchronous settings writes.
+adb shell wm user-rotation lock 0
+adb shell wm user-rotation
 adb install -r "$apk"
 adb shell pm clear cm.naxa.grillad | grep -Fx 'Success'
 launch(){
@@ -79,12 +80,16 @@ PY
     fi
     sleep 2
   done
+  adb shell wm user-rotation >&2 || true
+  adb shell dumpsys window displays > "$tmp/displays.txt" || true
+  grep -E 'mRotation=|mUserRotation=|mUserRotationMode=|mCurrentAppOrientation=|mLastOrientation=|mFixedToUserRotation=' "$tmp/displays.txt" >&2 || true
   echo "BLOCKED: $stage fresh foreground demo not verified" >&2
   return 1
 }
 launch
 wait_demo STARTUP 0
-adb shell settings put system user_rotation 1
+adb shell wm user-rotation lock 1
+adb shell wm user-rotation
 wait_demo ROTATION 1
 adb shell svc wifi disable
 adb shell svc data disable
