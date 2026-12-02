@@ -155,3 +155,24 @@ html{scroll-behavior:smooth}
 @keyframes market-title-drift{0%{opacity:0;translate:0 4px}24%{opacity:1;translate:0 2px}100%{opacity:1;translate:0 -2px}}
 .market-root .market-hero-title-current,.market-root .market-assist-title-current{animation:market-title-drift 3000ms linear both}
 .market-root.market-motion-paused .market-hero-title-current,.market-root.market-motion-paused .market-assist-title-current,.market-root.market-motion-paused .reveal-visible,.market-root.market-motion-paused .market-search > label{animation:none!important}
+/* Marketplace decision 08 — FAQ-only human support, independent of yellow search assistant. */
+.market-root .market-faq-support{display:flex;flex-direction:column;align-items:center;gap:15px;margin-block:clamp(48px,7vw,88px) 20px;text-align:center}
+.market-root .market-faq-support-launch[aria-expanded]{position:relative;isolation:isolate;display:grid;place-items:center;inline-size:82px;block-size:82px;border-radius:50%;border:1px solid #24854B;background:#24854B;color:#fff;padding:0;text-shadow:none;cursor:pointer}
+.market-root .market-faq-support-launch::before{content:"";position:absolute;inset:-8px;border:2px solid #24854B;border-radius:50%;opacity:.25;pointer-events:none;animation:market-support-pulse 3.6s ease-out infinite}
+@keyframes market-support-pulse{0%,100%{transform:scale(1);opacity:.24}50%{transform:scale(1.14);opacity:.09}}
+.market-root .market-faq-support-caption{display:grid;grid-template-columns:minmax(0,1fr);min-inline-size:0;max-inline-size:100%;font-weight:750;color:#24854B;font-size:clamp(1rem,2.5vw,1.35rem)}
+:root[data-theme=dark] .market-root .market-faq-support-caption{color:#83D8A3}
+.market-root .market-faq-support-caption>span{grid-area:1/1;min-inline-size:0}
+.market-root .market-support-title-measure{visibility:hidden;pointer-events:none;user-select:none}
+.market-root .market-support-title-current{animation:market-title-drift 5000ms linear both}
+.market-root .market-faq-support-panel{inline-size:min(100%,440px);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:start;background:var(--surface)}
+.market-root .market-faq-support-panel>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#24854B;color:white}
+.market-root .market-faq-support-panel>header button{color:#fff;background:transparent;border-color:transparent;min-block-size:36px;min-inline-size:36px;padding:0;text-shadow:none}
+.market-root .market-support-body{padding:18px;display:grid;gap:12px}
+.market-root .market-support-body form{display:grid;gap:12px}
+.market-root .market-support-body label{display:grid;gap:5px}
+.market-root .market-support-body textarea,.market-root .market-support-body input{inline-size:100%;max-inline-size:100%;min-inline-size:0}
+.market-root .market-support-body textarea{min-block-size:100px;resize:vertical}
+.market-root .market-support-messages{display:grid;gap:8px;max-block-size:260px;overflow:auto;overflow-wrap:anywhere}
+.market-root .market-support-messages p{margin:0;padding:10px;background:var(--surface-soft)}
+.market-root.market-motion-paused .market-support-title-current,.market-root.market-motion-paused .market-faq-support-launch::before{animation:none!important}

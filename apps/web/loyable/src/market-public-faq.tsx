@@ -1,4 +1,5 @@
 import React,{useState} from "react";
+import {MarketFaqSupport} from "./market-faq-support";
 type Locale="fr"|"en"|"ar"|"ff-CM";
 // Public marketplace questions, separate from the authenticated account FAQ.
 // Fulfulde wording is a candidate for native-speaker review.
@@ -12,7 +13,18 @@ fr:{heading:"Questions fréquentes",intro:"Retrouvez les réponses utiles pour r
 ["Puis-je proposer un autre montant de loyer ?","Lorsque l’option de proposition est disponible sur l’annonce, renseignez votre offre. Le bailleur décide de l’accepter ou de la refuser."],
 ["Que faire si une annonce paraît suspecte ?","Ne versez aucun paiement. Conservez la référence de l’annonce et contactez le support NAXA sans communiquer de données sensibles."],
 ["Comment protéger mes informations ?","Ne communiquez jamais vos codes PIN, mots de passe ou codes de validation. Vérifiez le logement et les conditions proposées."],
-["Quel est le rôle de LOYABLE ?","LOYABLE facilite la recherche et la mise en relation. Les conditions de location et les engagements sont convenus avec le bailleur."]]},
+["Quel est le rôle de LOYABLE ?","LOYABLE facilite la recherche et la mise en relation. Les conditions de location et les engagements sont convenus avec le bailleur."],
+["Quels types de biens puis-je rechercher ?","Utilisez les catégories existantes : chambres, studios, appartements, maisons, duplex, villas, meublés, hôtels, emplacements, boutiques, locaux et terrains."],
+["Comment rechercher autour de ma position ?","Utilisez « Autour de moi » et autorisez la localisation si vous le souhaitez. Vous pouvez aussi rechercher par ville ou quartier sans partager votre position."],
+["Puis-je partager une annonce ?","Copiez ou partagez le lien de l’annonce lorsqu’il est disponible. Vérifiez ensuite que le bien est toujours proposé."],
+["Pourquoi aucun logement ne correspond-il à ma recherche ?","Élargissez le budget, modifiez le quartier ou retirez un filtre. La disponibilité des annonces peut évoluer."],
+["Comment vérifier la disponibilité d’un bien ?","Consultez l’annonce puis demandez au bailleur de confirmer la disponibilité et les conditions de visite."],
+["Comment utiliser l’assistant de recherche ?","Ouvrez la conversation du Marketplace et décrivez le logement, la ville, le quartier et le budget souhaités. Les résultats dépendent des annonces disponibles."],
+["Puis-je trouver des locaux commerciaux ou des terrains ?","Oui. Sélectionnez la catégorie correspondant à votre besoin, puis utilisez les filtres de localisation et de budget."],
+["Comment préparer une visite ?","Convenez du lieu et de l’heure avec le bailleur. Vérifiez son identité, les lieux et les conditions avant de payer."],
+["Que vérifier avant de signer un bail ?","Vérifiez notamment l’identité et la qualité du bailleur, le logement, le loyer, la durée, la caution, les charges et les obligations de chacun."],
+["Comment publier une annonce ?","Si vous êtes bailleur, rapprochez-vous de NAXA ou utilisez votre espace LOYABLE lorsque la publication y est disponible. Les conditions de publication sont distinctes de la recherche gratuite."],
+["Que faire si je rencontre un problème technique ?","Indiquez au support NAXA la page concernée et le problème rencontré, sans transmettre de mot de passe ni de code de validation."]]},
 en:{heading:"Frequently asked questions",intro:"Find useful answers about searching for a property and contacting a landlord.",search:"Search questions",empty:"No matching questions.",items:[
 ["Is searching for a property free?","Yes. Searching and viewing listings on the LOYABLE Marketplace is free."],
 ["How do I find a property within my budget?","Enter the city, neighbourhood, property type, maximum rent and, if needed, maximum deposit in the search fields."],
@@ -22,7 +34,18 @@ en:{heading:"Frequently asked questions",intro:"Find useful answers about search
 ["Can I propose a different rent?","If the listing offers the proposal option, enter your offer. The landlord decides whether to accept or decline it."],
 ["What if a listing looks suspicious?","Do not pay. Keep the listing reference and contact NAXA support without sharing sensitive data."],
 ["How do I protect my information?","Never share PINs, passwords or verification codes. Check the property and proposed terms."],
-["What does LOYABLE do?","LOYABLE facilitates searches and connections. Rental terms and commitments are agreed with the landlord."]]},
+["What does LOYABLE do?","LOYABLE facilitates searches and connections. Rental terms and commitments are agreed with the landlord."],
+["What types of property can I search for?","Use the available categories: rooms, studios, apartments, houses, duplexes, villas, furnished properties, hotels, spaces, shops, commercial premises and land."],
+["How do I search near my location?","Use Near me and allow location access if you wish. You can also search by city or neighbourhood without sharing your location."],
+["Can I share a listing?","Copy or share the listing link when available. Check afterwards whether the property is still available."],
+["Why are there no matching properties?","Expand your budget, change the neighbourhood or remove a filter. Listing availability can change."],
+["How do I check availability?","View the listing and ask the landlord to confirm availability and viewing arrangements."],
+["How do I use the search assistant?","Open the Marketplace conversation and describe the property, city, neighbourhood and budget. Results depend on available listings."],
+["Can I find commercial premises or land?","Yes. Select the relevant category and use location and budget filters."],
+["How do I prepare for a viewing?","Arrange the place and time with the landlord. Check their identity, the property and the terms before paying."],
+["What should I check before signing a lease?","Check the landlord’s identity and authority, the property, rent, duration, deposit, charges and each party’s obligations."],
+["How do I publish a listing?","If you are a landlord, contact NAXA or use your LOYABLE space where publishing is available. Publication conditions are separate from free searching."],
+["What if I have a technical problem?","Tell NAXA support which page is affected and what happened, without sharing passwords or verification codes."]]},
 ar:{heading:"الأسئلة الشائعة",intro:"إجابات تساعدك على البحث عن مسكن والتواصل مع المؤجر.",search:"ابحث عن سؤال",empty:"لا توجد أسئلة مطابقة.",items:[
 ["هل البحث عن مسكن مجاني؟","نعم، البحث والاطلاع على الإعلانات في سوق LOYABLE مجانيان."],
 ["كيف أجد مسكنًا يناسب ميزانيتي؟","حدد المدينة والحي ونوع المسكن والحد الأقصى للإيجار ومبلغ الضمان عند الحاجة."],
@@ -32,7 +55,18 @@ ar:{heading:"الأسئلة الشائعة",intro:"إجابات تساعدك ع�
 ["هل يمكنني اقتراح إيجار مختلف؟","إذا كان خيار تقديم عرض متاحًا في الإعلان، أدخل عرضك. ويقرر المؤجر قبوله أو رفضه."],
 ["ماذا أفعل إذا بدا الإعلان مشبوهًا؟","لا تدفع. احتفظ بمرجع الإعلان وتواصل مع دعم NAXA دون مشاركة بيانات حساسة."],
 ["كيف أحمي معلوماتي؟","لا تشارك كلمات المرور أو رموز التحقق أو الأرقام السرية. تحقق من المسكن والشروط."],
-["ما دور LOYABLE؟","يسهل LOYABLE البحث والتواصل. يتم الاتفاق على شروط الإيجار والالتزامات مع المؤجر."]]},
+["ما دور LOYABLE؟","يسهل LOYABLE البحث والتواصل. يتم الاتفاق على شروط الإيجار والالتزامات مع المؤجر."],
+["ما أنواع العقارات التي يمكنني البحث عنها؟","استخدم الفئات المتاحة: غرف واستوديوهات وشقق ومنازل ودوبلكس وفيلات وعقارات مفروشة وفنادق ومساحات ومتاجر ومحلات وأراضٍ."],
+["كيف أبحث بالقرب من موقعي؟","استخدم خيار بالقرب مني واسمح بالوصول إلى الموقع إن أردت. ويمكنك البحث بالمدينة أو الحي دون مشاركة موقعك."],
+["هل يمكنني مشاركة إعلان؟","انسخ رابط الإعلان أو شاركه عند توفره، وتأكد لاحقًا من استمرار توفر العقار."],
+["لماذا لا توجد نتائج مطابقة؟","وسّع الميزانية أو غيّر الحي أو أزل أحد المرشحات. قد يتغير توفر الإعلانات."],
+["كيف أتأكد من توفر العقار؟","اطلع على الإعلان واطلب من المؤجر تأكيد التوفر وترتيبات المعاينة."],
+["كيف أستخدم مساعد البحث؟","افتح محادثة السوق وصف العقار والمدينة والحي والميزانية المطلوبة. تعتمد النتائج على الإعلانات المتاحة."],
+["هل أستطيع البحث عن محلات تجارية أو أراضٍ؟","نعم، اختر الفئة المناسبة واستخدم مرشحات الموقع والميزانية."],
+["كيف أستعد لمعاينة العقار؟","اتفق مع المؤجر على المكان والوقت وتحقق من هويته والعقار والشروط قبل الدفع."],
+["ماذا أتحقق منه قبل توقيع عقد الإيجار؟","تحقق من هوية المؤجر وصفته والعقار والإيجار والمدة والضمان والرسوم والتزامات الطرفين."],
+["كيف أنشر إعلانًا؟","إذا كنت مؤجرًا فتواصل مع NAXA أو استخدم مساحة LOYABLE عندما يكون النشر متاحًا فيها. شروط النشر منفصلة عن البحث المجاني."],
+["ماذا أفعل عند حدوث مشكلة تقنية؟","أبلغ دعم NAXA بالصفحة المتأثرة والمشكلة دون مشاركة كلمات المرور أو رموز التحقق."]]},
 "ff-CM":{heading:"Ɗaɓɓitanɗe",intro:"Jaabawuuji ngam yiilaw suudu e jokkondiral e joom suudu.",search:"Yiylo naamnal",empty:"Alaa naamnal nanndungal.",items:[
 ["Yiilaw suudu ko meere?","Eey. Yiilaw e ƴeewtagol feññingol e LOYABLE ko meere."],
 ["Hol no mi yiylirta suudu e ceede am?","Winndu saare, nokku, noone suudu, ceede huurgo e ceede reentugol."],
@@ -42,9 +76,20 @@ ar:{heading:"الأسئلة الشائعة",intro:"إجابات تساعدك ع�
 ["Mi waawi waɗde cuɓol ceede huurgo?","So cuɓol ena woodi e feññingol, neldu cuɓol maa. Joom suudu jaɓata walla sala."],
 ["Hol ko mi waɗata so feññingol hoolnaaki?","Hoto yoɓu. Reenu limgal feññingol, jokkondir e ballal NAXA."],
 ["Hol no mi reenata keɓe am?","Hoto hollu PIN, kelme suuɗiiɗe walla kod tabbitinol. Ƴeewto suudu e sarɗi."],
-["Hol ko LOYABLE waɗata?","LOYABLE newnina yiilaw e jokkondiral. Sarɗi huurgo ko hakkunde maa e joom suudu."]]}}
+["Hol ko LOYABLE waɗata?","LOYABLE newnina yiilaw e jokkondiral. Sarɗi huurgo ko hakkunde maa e joom suudu."],
+["Hol noone cuudi mi waawi yiylude?","Suɓo fedde cuudi, studio, apartamaŋ, suudu, villa, hôtel, butiik, nokku walla leydi."],
+["Hol no mi yiylirta sara nokku am?","Huutoro « Autour de moi » so a jaɓii hollude nokku maa. A waawi yiylude e innde saare walla nokku."],
+["Mi waawi lollinde feññingol?","Lollin jokkol feññingol so ena woodi. Ƴeewto so suudu ena heɓoo tawo."],
+["Hol ko waɗi mi heɓaaki suudu?","Ɓeydu ceede ɗe a waawi, waylu nokku walla ittu cuɓol. Feññingol ena waawi waylude."],
+["Hol no mi anndirta suudu ena heɓoo?","Ƴeewto feññingol, naamno joom suudu so suudu ena heɓoo e sahaa yillugol."],
+["Hol no mi huutorata ballal yiilaw?","Uddit yeewtere e Marketplace, hollu noone suudu, saare, nokku e ceede maa."],
+["Mi waawi yiylude butiik walla leydi?","Eey. Suɓo fedde moƴƴere, huutoro nokku e ceede."],
+["Hol no mi hebilata yillugol suudu?","Hokku sahaa e nokku e joom suudu. Ƴeewto innde mum, suudu e sarɗi hade yoɓde."],
+["Hol ko mi ƴeewtata hade siññaade sarɗi huurgo?","Ƴeewto innde e hakke joom suudu, suudu, ceede, sahaa, ceede reentugol e golle kala neɗɗo."],
+["Hol no mi feññinta suudu?","So a woni joom suudu, jokkondir e NAXA walla huutoro nokku LOYABLE maa so feññingol ena woodi."],
+["Hol ko mi waɗata so caɗeele teknik njeyi?","Hollu ballal NAXA hello e caɗeele maa. Hoto neldu kelme suuɗiiɗe walla kod tabbitinol."]]}}
 ;
-export function MarketPublicFaq({locale}:{locale:Locale}){
+export function MarketPublicFaq({locale,paused}:{locale:Locale,paused:boolean}){
  const [query,setQuery]=useState("");const t=copy[locale];const q=query.trim().normalize("NFKC").toLocaleLowerCase(locale);const items=t.items.filter(([a,b])=>(a+" "+b).normalize("NFKC").toLocaleLowerCase(locale).includes(q));
- return <section className="market-public-faq" aria-labelledby="market-faq-title"><header className="market-faq-intro"><h1 id="market-faq-title">{t.heading}</h1><p>{t.intro}</p></header><label className="market-faq-search">{t.search}<input type="search" value={query} maxLength={120} onChange={e=>setQuery(e.target.value)}/></label><div className="market-faq-list">{items.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}{!items.length&&<p role="status">{t.empty}</p>}</div></section>
+ return <section className="market-public-faq" aria-labelledby="market-faq-title"><header className="market-faq-intro"><h1 id="market-faq-title">{t.heading}</h1><p>{t.intro}</p></header><label className="market-faq-search">{t.search}<input type="search" value={query} maxLength={120} onChange={e=>setQuery(e.target.value)}/></label><div className="market-faq-list">{items.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}{!items.length&&<p role="status">{t.empty}</p>}</div><MarketFaqSupport locale={locale} paused={paused}/></section>
 }
