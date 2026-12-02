@@ -211,3 +211,23 @@
 .tenant-login-screen .tenant-tip-actions button.quiet{background:transparent;color:var(--login-ink);border:0;box-shadow:none;text-shadow:none;padding:0;min-inline-size:44px;min-block-size:44px;font-size:1rem;line-height:1}
 @keyframes loyableTenantTipIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:no-preference){.tenant-login-screen .tenant-tip-current{animation:loyableTenantTipIn 450ms ease-out both}}
+
+/* Tenant login: independent editorial guidance, never overlays the form.
+   Equal side tracks keep the access panel on the exact viewport centre. */
+.loyable-shell.tenant-experience.tenant-login-screen{font-family:Manrope,'Noto Sans Arabic',sans-serif;--canary:var(--tenant-copper);--cta-ink:var(--tenant-navy);grid-template-columns:minmax(0,1fr) minmax(0,480px) minmax(0,1fr);column-gap:clamp(16px,2.5vw,44px)}
+:root[lang=ar] .loyable-shell.tenant-experience.tenant-login-screen{font-family:'Noto Sans Arabic',Manrope,sans-serif}
+.tenant-login-screen>.tenant-login-controls{grid-column:1/-1;grid-row:1}
+.tenant-login-screen>.tenant-login-panel{grid-column:2;grid-row:2}
+.tenant-login-screen>.tenant-login-footer{grid-column:1/-1;grid-row:3}
+.tenant-login-screen>.tenant-login-guidance{grid-column:1;grid-row:2;direction:inherit;justify-self:stretch;align-self:center;min-inline-size:0;max-inline-size:320px;width:100%;padding:18px 12px 14px 16px;border:0;border-inline-start:2px solid var(--tenant-copper);background:linear-gradient(90deg,rgba(8,28,49,.78),rgba(8,28,49,.50));color:#fff;text-align:start;box-sizing:border-box}
+.tenant-login-screen .tenant-login-tips{font-size:clamp(.95rem,1.18vw,1.12rem);font-weight:600;line-height:1.6;color:inherit;letter-spacing:0}
+.tenant-login-screen .tenant-tip-stack{line-height:1.6}
+.tenant-login-screen .tenant-tip-actions{justify-content:flex-start}
+.tenant-login-screen .tenant-tip-actions button.quiet{color:#fff;background:transparent;border:0;text-shadow:none}
+.loyable-shell.tenant-experience.tenant-login-screen .tenant-login-panel form>button.tenant-login-submit:not(.quiet):not([aria-pressed]){background:var(--tenant-copper);color:var(--tenant-navy);border:1px solid var(--tenant-copper);text-shadow:none;box-shadow:none;border-radius:12px;min-block-size:60px;font-weight:750}
+.loyable-shell.tenant-experience.tenant-login-screen .tenant-login-panel form>button.tenant-login-submit:not(.quiet):not([aria-pressed]):not(:disabled):hover{background:#f3aa7c;border-color:#f3aa7c;filter:none}
+@keyframes loyableTenantTipIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.tenant-login-screen>.tenant-login-guidance{animation:loyableTenantFade 850ms var(--tenant-entry-ease) 650ms both}.tenant-login-screen .tenant-tip-current{animation:loyableTenantTipIn 600ms ease-in-out both}.tenant-login-screen:focus-within>.tenant-login-guidance{animation-delay:0ms;animation-duration:1ms}}
+@media(max-width:1000px){.loyable-shell.tenant-experience.tenant-login-screen{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(min-content,1fr) auto auto;column-gap:0}.tenant-login-screen>.tenant-login-panel{grid-column:1;grid-row:2}.tenant-login-screen>.tenant-login-guidance{grid-column:1;grid-row:3;justify-self:center;max-inline-size:480px;padding:10px 12px 6px}.tenant-login-screen>.tenant-login-footer{grid-row:4}.tenant-login-screen .tenant-login-tips{font-size:.95rem}}
+@media(max-width:540px){.loyable-shell.tenant-experience.tenant-login-screen .tenant-login-panel form>button.tenant-login-submit:not(.quiet):not([aria-pressed]){min-block-size:54px}}
+@media(prefers-contrast:more){.tenant-login-screen>.tenant-login-guidance{background:#082a5d;color:#fff}}
