@@ -88,7 +88,7 @@ test("B2-032 capacity, concurrent booking, idempotency and expiration",async()=>
  assert.equal(await scalar("select state from zp_reservations where id=$1",[booking]),"expired");
  assert.equal(Number(await scalar("select count(*) from zp_table_sessions where table_id=$1",[table])),0);
  assert.equal(Number(await scalar("select count(*) from zp_reservations where table_id=$1",[table])),1);
- const current={...args,request_id:id(),starts_at:new Date(Date.now()-60000).toISOString(),ends_at:new Date(Date.now()+3600000).toISOString()};
+ const current={...args,request_id:id(),starts_at:new Date(Date.now()+5*60000).toISOString(),ends_at:new Date(Date.now()+3600000).toISOString()};
  const second=await ok("reserve_table",current);
  assert.equal(await ok("reservation_transition",{reservation_id:second,next:"seated"}),"seated");
  assert.equal(await ok("reservation_transition",{reservation_id:second,next:"seated"}),"seated");
