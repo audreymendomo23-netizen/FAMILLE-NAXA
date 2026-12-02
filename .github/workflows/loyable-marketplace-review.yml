@@ -5,7 +5,7 @@ on:
     types: [opened, synchronize, reopened]
   workflow_dispatch:
   push:
-    branches: [review/loyable-marketplace-decisions-20261202]
+    branches: [review/loyable-marketplace-decisions-20261202, review/loyable-marketplace-headers-20261202]
     paths:
       - 'apps/web/loyable/**'
       - 'docs/loyable/qualification/market-contact.test.mjs'
