@@ -2292,3 +2292,42 @@ Correctif additionnel : le véritable adaptateur Pages partage maintenant un mod
 
 ## 02/12/2026 — qualification v3 et cause Cloudflare redirect:error
 c701c275 : N0 4/4, N1 fondation 2/2, Auth HTTP/browser 2/2, N4 5/5 (SQL sous service_role, concurrence, ACL et PDF/mail), Chromium 3/4 (lot 3 job 143038281280 échec au démarrage Supabase local health check HTTP502 avant toute recette ; relance ciblée acceptée, pas de changement métier), hosted Edge 1/1, Pages 0/1 historique sans marqueur. 17/19 verts avant relance. Nouveau smoke réel pg_net 57–61 à 03:53:22Z : public Pages 503, privé 401, cross 403, invalide 400, tous quatre avec X-Loyable-Relay-Revision cf-relay-v3 ; Edge direct 200. Déploiement v3 confirmé, ancienne version écartée. Le contrôle config précède le 401 privé, donc config minimale franchie. Cause technique additionnelle confirmée par documentation Cloudflare publiée le 28/11/2026 : redirect:error rejette avant tout réseau sans flag fetch_redirect_error ; activation par défaut seulement compatibility_date >= 2026-12-22. https://developers.cloudflare.com/changelog/post/2026-11-28-fetch-redirect-error/ . Cause réelle encore à confirmer après déploiement. Correctif v4 : wrapper Pages sur les deux fetchers (Supabase et Turnstile) impose redirect:manual, rejette 3xx/opaqueredirect avant lecture ou suivi, aucune retransmission des secrets, aucun retry ; garde no-store, refus session et origine, identifiant cf-relay-v4 ; tests runtime ancien, rejet de tous statuts redirect, opaque et réponse normale. Aucun changement SQL ni autres apps. Recording GET distinct : vérifier flag fetch_redirect_error pour ce parcours existant ; ne pas modifier dans ce correctif POST. Déploiement automatique par Git Cloudflare à confirmer via marqueur v4 puis 4/4 Web. N4 candidat SQL qualifié CI mais non appliqué hébergé dans cette passe. 
+
+
+## ÉTAT DE REPRISE CTO — 02/12/2026 05:30 WAT — Cloudflare VERT
+Cette synthèse prévaut sur les anciens statuts de Cloudflare. Révision applicative 277d545c23c9c7da4a8dc5f6804b5450ef9180aa, relais cf-relay-v4. Dernière campagne GitHub : 13/14 jobs verts, 1 rouge historique (smoke Pages exécuté à 03:55Z alors que v3 était encore active), zéro jaune. N0 46806018336 4/4, fondation 46806018303 2/2, Auth réelle locale 46806018367 2/2, Chromium 46806018377 4/4, Edge hébergé 46806018323 job 143204114714 4/4 contrôles HTTP. N4 SQL récupéré sur c701c275 : campagne 46757872191 5/5, y compris concurrence et ACL, code SQL pas encore appliqué au backend hébergé. Dernière matrice Chromium 4/4 clôture le défaut transitoire de démarrage local.
+
+### PREUVE DE CLÔTURE CLOUDFlARE — VERT RÉEL
+Nouveau smoke hébergé le 02/12/2026 à 04:30:28 UTC (05:30 WAT), réponses pg_net 62–66, aucune expiration ni erreur transport :
+- 62 Marketplace public Pages : HTTP 200, ok:true, rows:[], has_more:false, next_offset:null, X-Loyable-Relay-Revision: cf-relay-v4.
+- 63 accès privé sans session : 401 attendu, cf-relay-v4.
+- 64 requête cross-origin : 403 attendu, cf-relay-v4.
+- 65 requête invalide : 400 attendu, cf-relay-v4.
+- 66 Edge direct : 200, ok:true, rows:[].
+Raccordement Pages → Edge → PostgreSQL : 🟢 4/4 Web sur v4 effective et Edge 4/4 CI. L'ancien job rouge reste historique ; ne pas le présenter comme passé ni comme défaut actuel. Le 503 est éliminé sur ce parcours. Correctif redirect manuel et non-suivi des redirections validé par résultat réel, cause runtime précise non attestée par journal Cloudflare. Aucun besoin de supprimer le projet ni d'ajouter un flag pour le POST.
+
+### Registre de reprise : acquis et limites
+| Point | Couleur | Preuve/limite |
+|---|---|---|
+| N0 isolation et politiques | 🟢 | 4/4 sur 277d545c |
+| Fondation Web et Android | 🟢 | 2/2 sur 277d545c |
+| Auth locale HTTP et navigateur, finance N4 | 🟢 | 2/2 sur 277d545c |
+| Chromium interactions | 🟢 | 4/4 sur 277d545c |
+| N4 SQL, droits, concurrence, PDF/mail isolés | 🟢 | 5/5 sur c701c275 ; déploiement SQL correctif distinct |
+| Android parcours natifs, Firebase | 🟢 | preuves antérieures sur leurs révisions qualifiées ; pas livraison APK signée |
+| Socle PostgreSQL hébergé et RLS | 🟢 | 137 tables, 115 fonctions, 44 triggers au dernier audit ; aucune table sans RLS |
+| Infrastructure Storage | 🟢 | deux buckets privés ; transfert réel à qualifier |
+| Edge loyable-auth | 🟢 | 4/4 smoke CI et HTTP200 direct actuel |
+| Cloudflare Pages public et contrôles négatifs | 🟢 | cf-relay-v4, 4/4 en réel, 503 résolu |
+| Correctif SQL N4 en production | 🟡 | candidat qualifié, migration ciblée non appliquée |
+| Textes légaux et premier opérateur | 🟡 | dernier inventaire 0/8 documents approuvés, 0 opérateur ; ne pas fabriquer consentement |
+| Auth Web/Android hébergée authentifiée | 🟡 | relais vert, opérateur et parcours réels non qualifiés |
+| CAP35 Drive, Storage octets et restauration réels | 🟡 | acquis locaux préservés, preuve externe restante |
+| CAP36 Gemini / Turnstile / IA Marketplace | 🟡 | activation réelle et configuration non prouvées ; Gemini précédemment désactivé |
+| Notifications et transports NAXA, RTC/TURN, enregistrement GET | 🟡 | preuves externes à compléter, vérifier compatibilité de GET séparément |
+| B7 global sur révision finale | 🟡 | campagne complète non rejouée |
+| B8 APK signé permanent | 🟡 | livraison non prouvée |
+| Gateway Secret Cloudflare | 🔴 sécurité de configuration | affiché plain_text et exposé dans message utilisateur ; renouveler sans reproduire valeur, même nouveau secret côté Supabase Edge ; pas un défaut du Marketplace classique |
+
+### Configuration transmise par porteur (lecture, non accès dashboard)
+Repo et branche, build depuis apps/web/loyable avec install-web-ci.sh, sortie dist, auto-déploiements, NODE_VERSION=22, SKIP_DEPENDENCY_INSTALL=true, URL et clé anon du bon projet, URL Marketplace existante : conformes à la cible. Placement off, nodejs_compat et Fail closed affichés. Unsaved changes : enregistrement définitif des derniers paramètres non confirmé ; date de compatibilité non visible. Conserver 2026-12-01 si proposée, ne pas imposer fetch_redirect_error pour relais POST v4. Gateway secret doit être type Secret sur Cloudflare et Supabase, rotation requise du secret exposé ; ne conserver aucune valeur privée dans ce document. Turnstile secret/site key absents de l'extrait, non nécessaires au Marketplace classique. Ne pas toucher aux autres solutions. Prochaine priorité : rotation du secret exposé, qualification des points jaunes et application N4 hébergée après contrôle différentiel et migration ciblée. Aucun nouveau parcours métier.
