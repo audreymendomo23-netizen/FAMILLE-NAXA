@@ -12,7 +12,7 @@ permissions:
 jobs:
   business:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 18
     services:
       postgres:
         image: postgres:17
@@ -34,8 +34,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Isolate ZIPPLE CI npm resolution
-        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm/_cacache
+          key: zipple-npm-v3-${{ runner.os }}-${{ hashFiles('docs/apps/zipple/n1/ci-npm-install.sh', 'docs/apps/zipple/n1/prepare-ci-npm.mjs', 'apps/web/zipple/package.json', 'apps/web/admin-console/package.json', 'packages/*/package.json') }}-zipple-n2-n5
+          restore-keys: |
+            zipple-npm-v3-${{ runner.os }}-${{ hashFiles('docs/apps/zipple/n1/ci-npm-install.sh', 'docs/apps/zipple/n1/prepare-ci-npm.mjs', 'apps/web/zipple/package.json', 'apps/web/admin-console/package.json', 'packages/*/package.json') }}-
       - name: Apply N1 and business candidate only to disposable PostgreSQL
         run: |
           docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d zipple -v ON_ERROR_STOP=1 <<'SQL'
@@ -86,5 +90,5 @@ jobs:
           docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d zipple -v ON_ERROR_STOP=1 < docs/apps/zipple/n2-n5/bulk4-commerce.sql
           docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d zipple -v ON_ERROR_STOP=1 < docs/apps/zipple/n2-n5/bulk5-hr.sql
           docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d zipple -v ON_ERROR_STOP=1 < docs/apps/zipple/n2-n5/guest-receipt.sql
-      - run: npm install --no-save --ignore-scripts pg@8.13.3
+      - run: bash docs/apps/zipple/n1/ci-npm-install.sh tools pg@8.13.3
       - run: node --experimental-strip-types --test docs/apps/zipple/contracts/zipple-policy.test.mjs docs/apps/zipple/n2-n5/recipe.test.mjs docs/apps/zipple/n2-n5/cash-reuse.test.mjs docs/apps/zipple/n2-n5/business-gateway.test.mjs docs/apps/zipple/n2-n5/erp-reuse.test.mjs docs/apps/zipple/n2-n5/pilotage.test.mjs docs/apps/zipple/n2-n5/bulk1-contract.test.mjs

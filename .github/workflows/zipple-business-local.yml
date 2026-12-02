@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: ZIPPLE CI npm isolation and fail-closed contracts
+        run: node --test docs/apps/zipple/n1/ci-npm-install.test.mjs
       - name: ZIPPLE intelligence calculation contracts
         run: node --test docs/apps/zipple/n2-n5/intelligence.test.mjs docs/apps/zipple/n2-n5/bulk-acceptance.test.mjs
       - name: Index every acceptance ID without inventing test results
@@ -39,7 +41,7 @@ jobs:
       matrix:
         suite: [web-workspaces, web-operations, web-guest-offline, wave1-business, wave2-business, wave3-business, wave4-business, android-native, api-1, api-2, api-3, api-4]
     runs-on: ubuntu-24.04
-    timeout-minutes: 38
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,8 +49,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Isolate ZIPPLE CI npm resolution
-        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm/_cacache
+          key: zipple-npm-v3-${{ runner.os }}-${{ hashFiles('docs/apps/zipple/n1/ci-npm-install.sh', 'docs/apps/zipple/n1/prepare-ci-npm.mjs', 'apps/web/zipple/package.json', 'apps/web/admin-console/package.json', 'packages/*/package.json') }}-zipple-business-local-${{ matrix.suite }}
+          restore-keys: |
+            zipple-npm-v3-${{ runner.os }}-${{ hashFiles('docs/apps/zipple/n1/ci-npm-install.sh', 'docs/apps/zipple/n1/prepare-ci-npm.mjs', 'apps/web/zipple/package.json', 'apps/web/admin-console/package.json', 'packages/*/package.json') }}-
+      - name: Isolate ZIPPLE Web CI npm resolution
+        if: startsWith(matrix.suite, 'web-')
+        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs web
+      - name: Install isolated SQL test tools before local stack
+        if: startsWith(matrix.suite, 'wave') || matrix.suite == 'android-native'
+        run: bash docs/apps/zipple/n1/ci-npm-install.sh tools pg@8.13.3
       - name: Validate business E2E JavaScript syntax before emulator
         run: |
           set -euo pipefail
@@ -140,11 +152,11 @@ jobs:
         if: startsWith(matrix.suite, 'web-')
         run: |
           set -euo pipefail
-          npm install --workspace @famille/zipple-web --include-workspace-root=false --ignore-scripts
-          npm install --no-save --ignore-scripts pg@8.13.3 playwright@1.51.1
-          npx playwright install chromium
+          bash docs/apps/zipple/n1/ci-npm-install.sh workspace @famille/zipple-web
+          bash docs/apps/zipple/n1/ci-npm-install.sh tools pg@8.13.3 playwright@1.51.1
+          node "$RUNNER_TEMP/zipple-ci-tools/node_modules/playwright/cli.js" install chromium
           if ! node --input-type=module -e 'import {chromium} from "playwright";const b=await chromium.launch();await b.close();'; then
-            npx playwright install --with-deps chromium
+            node "$RUNNER_TEMP/zipple-ci-tools/node_modules/playwright/cli.js" install --with-deps chromium
           fi
           VITE_ZIPPLE_API_URL=https://127.0.0.1:4443/gateway VITE_ZIPPLE_BUSINESS_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business npm run build --workspace @famille/zipple-web
           openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj "/CN=localhost" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" -addext "basicConstraints=critical,CA:TRUE" -keyout "$RUNNER_TEMP/zipple-ci.key" -out "$RUNNER_TEMP/zipple-ci.crt" >/dev/null 2>&1
@@ -187,7 +199,6 @@ jobs:
           source "$RUNNER_TEMP/zipple-business.env"
           set +a
           bash docs/apps/zipple/n2-n5/local-edge-ready.sh
-          npm install --no-save --ignore-scripts pg@8.13.3
           case "$ZIPPLE_SUITE" in
             wave[1-4]-business) export ZIPPLE_ACCEPTANCE_WAVE="${ZIPPLE_SUITE:4:1}"; python3 docs/apps/zipple/n2-n5/acceptance-wave.py ;;
             *) exit 2 ;;
@@ -209,7 +220,6 @@ jobs:
         if: matrix.suite == 'android-native'
         run: |
           set -euo pipefail
-          npm install --no-save --ignore-scripts pg@8.13.3
           openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj "/CN=localhost" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" -addext "basicConstraints=critical,CA:TRUE" -keyout "$RUNNER_TEMP/zipple-ci.key" -out "$RUNNER_TEMP/zipple-ci.crt" >/dev/null 2>&1
       - name: Prepare isolated Android TLS trust
         id: native_tls

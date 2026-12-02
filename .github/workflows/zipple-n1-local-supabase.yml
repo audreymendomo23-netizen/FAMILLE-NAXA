@@ -24,8 +24,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm/_cacache
+          key: zipple-npm-v3-${{ runner.os }}-${{ hashFiles('docs/apps/zipple/n1/ci-npm-install.sh', 'docs/apps/zipple/n1/prepare-ci-npm.mjs', 'apps/web/zipple/package.json', 'apps/web/admin-console/package.json', 'packages/*/package.json') }}-zipple-n1-local-supabase
+          restore-keys: |
+            zipple-npm-v3-${{ runner.os }}-${{ hashFiles('docs/apps/zipple/n1/ci-npm-install.sh', 'docs/apps/zipple/n1/prepare-ci-npm.mjs', 'apps/web/zipple/package.json', 'apps/web/admin-console/package.json', 'packages/*/package.json') }}-
       - name: Isolate ZIPPLE CI npm resolution
-        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs
+        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs both
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -86,9 +92,9 @@ jobs:
       - name: Prepare browser and temporary CI-only Android TLS trust
         run: |
           set -euo pipefail
-          npm install --workspace @famille/zipple-web --workspace @famille/admin-console --include-workspace-root=false --ignore-scripts
-          npm install --no-save --ignore-scripts pg@8.13.3 playwright@1.51.1
-          npx playwright install --with-deps chromium
+          bash docs/apps/zipple/n1/ci-npm-install.sh workspace @famille/zipple-web @famille/admin-console
+          bash docs/apps/zipple/n1/ci-npm-install.sh tools pg@8.13.3 playwright@1.51.1
+          node "$RUNNER_TEMP/zipple-ci-tools/node_modules/playwright/cli.js" install --with-deps chromium
           VITE_ZIPPLE_API_URL=https://127.0.0.1:4443/gateway npm run build --workspace @famille/zipple-web
           # Public placeholder only; browser test transports calls exclusively to local GoTrue.
           VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture node scripts/zipple/admin-cloudflare-build.mjs

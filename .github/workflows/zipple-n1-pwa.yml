@@ -13,7 +13,7 @@ permissions:
 jobs:
   pwa:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,13 +21,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm/_cacache
+          key: zipple-npm-v3-${{ runner.os }}-${{ hashFiles('docs/apps/zipple/n1/ci-npm-install.sh', 'docs/apps/zipple/n1/prepare-ci-npm.mjs', 'apps/web/zipple/package.json', 'apps/web/admin-console/package.json', 'packages/*/package.json') }}-zipple-n1-pwa
+          restore-keys: |
+            zipple-npm-v3-${{ runner.os }}-${{ hashFiles('docs/apps/zipple/n1/ci-npm-install.sh', 'docs/apps/zipple/n1/prepare-ci-npm.mjs', 'apps/web/zipple/package.json', 'apps/web/admin-console/package.json', 'packages/*/package.json') }}-
       - name: Isolate ZIPPLE CI npm resolution
-        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs
+        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs web
       - run: |
-          npm install --workspace @famille/zipple-web --include-workspace-root=false --ignore-scripts
-          npm install --no-save --ignore-scripts playwright@1.51.1
-          npx playwright install --with-deps chromium firefox webkit
+          bash docs/apps/zipple/n1/ci-npm-install.sh workspace @famille/zipple-web
+          bash docs/apps/zipple/n1/ci-npm-install.sh tools playwright@1.51.1
+          node "$RUNNER_TEMP/zipple-ci-tools/node_modules/playwright/cli.js" install --with-deps chromium firefox webkit
           npm run build --workspace @famille/zipple-web
-          (cd apps/web/zipple && npx vite preview --host 127.0.0.1 --port 4173) >/tmp/zipple-pwa.log 2>&1 &
+          (cd apps/web/zipple && npx --no-install vite preview --host 127.0.0.1 --port 4173) >/tmp/zipple-pwa.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           node docs/apps/zipple/n1/pwa-cross-browser.mjs
