@@ -328,3 +328,10 @@ html{scroll-behavior:smooth}
 .market-root footer .market-pwa-install button{max-inline-size:100%;white-space:normal}
 .market-root footer .market-pwa-install p{max-inline-size:48ch;margin:8px auto;overflow-wrap:anywhere}
 @media(display-mode:standalone){.market-root{padding-block-end:max(28px,env(safe-area-inset-bottom))}.market-root .market-header{padding-block-start:max(14px,env(safe-area-inset-top))}}
+
+/* Secondary photo headers: match the home hero frame and preserve image aspect ratio. */
+.market-root .market-secondary-hero:has(>.market-section-slideshow){box-sizing:border-box;inline-size:auto;max-inline-size:none;min-inline-size:0;min-block-size:clamp(470px,80svh,850px);margin-inline:calc(-1 * clamp(16px,4.5vw,64px))}
+.market-root .market-secondary-hero>.market-section-slideshow{position:absolute;inset:0;inline-size:100%;block-size:100%;max-inline-size:none;margin:0;overflow:hidden}
+.market-root .market-secondary-hero>.market-section-slideshow .market-slide{display:block;position:absolute;inset:0;inline-size:100%;block-size:100%;max-inline-size:none;max-block-size:none;aspect-ratio:auto;object-fit:cover;object-position:50% 50%}
+@media(max-width:600px){.market-root .market-secondary-hero:has(>.market-section-slideshow){min-block-size:74svh}}
+@media(max-width:480px){.market-root .market-secondary-hero:has(>.market-section-slideshow){inline-size:auto;margin-inline:-16px}}

@@ -2,7 +2,7 @@
   "name": "Loyable IMMO",
   "short_name": "Loyable IMMO",
   "id": "/marketplace",
-  "start_url": "/marketplace",
+  "start_url": "/marketplace/",
   "scope": "/marketplace",
   "display": "standalone",
   "display_override": [

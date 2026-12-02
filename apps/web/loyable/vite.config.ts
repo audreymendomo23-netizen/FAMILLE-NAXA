@@ -1,10 +1,13 @@
 import {defineConfig} from "vite";
 import react from "@vitejs/plugin-react";
-import {readFileSync} from "node:fs";
+import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
+import {resolve,join} from "node:path";
+import {marketPhotoPlugin} from "./market-build-photos.mjs";
 import {createHash} from "node:crypto";
 import {createRequire} from "node:module";
 const read=(name:string)=>readFileSync(new URL(name,import.meta.url));
-export default defineConfig({plugins:[react(),{
+let marketOut:string;
+export default defineConfig({plugins:[react(),marketPhotoPlugin(),{
  name:"loyable-pwa-shell",apply:"build",enforce:"post",
  generateBundle(_,bundle){
   const logo=read("./public/loyable-logo.jpg");
@@ -44,5 +47,15 @@ export default defineConfig({plugins:[react(),{
   const shellAssets=assets.filter(x=>!/^assets\/(?:CONTACTEZ|photo-0[1-4])-[^/]+\.(?:jpe?g)$/i.test(x));
   const files=["/","/manifest.webmanifest","/loyable-logo.jpg","/icon-192.svg","/icon-512.svg",...shellAssets.map(x=>"/"+x)];
   this.emitFile({type:"asset",fileName:"sw.js",source:template.replace("__LOYABLE_CACHE__",JSON.stringify("loyable-shell-"+hash)).replace("__LOYABLE_STATIC__",JSON.stringify(files))});
+ }
+},{
+ name:"loyable-market-static-entry",apply:"build",
+ configResolved(config){marketOut=resolve(config.root,config.build.outDir)},
+ closeBundle(){
+  const out=marketOut;
+  const html=readFileSync(join(out,"index.html"),"utf8");
+  if(!html.includes("</head>")||!html.includes('id="root"'))throw Error("Marketplace HTML shell missing");
+  const shell=html.replace(/<script\b[^>]*\bsrc=["\']/loyable-pwa-route\.js["\'][^>]*>\s*<\/script>/i,"").replace("</head>",'<link rel="manifest" href="/marketplace-manifest.webmanifest?v=immo-launch2"><meta name="theme-color" content="#082A5D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Loyable IMMO"><link rel="apple-touch-icon" href="/marketplace-icon-2026-180.png"></head>').replace("<title>Loyable</title>","<title>Loyable IMMO</title>").replace('<div id="root"></div>','<div id="root"><main style="padding:32px;font-family:system-ui;color:#082A5D"><strong>Loyable IMMO</strong><p>Chargement du Marketplace…</p><p><a href="/marketplace/?retry=1">Réessayer si le chargement ne se termine pas</a></p></main></div>');
+  for(const route of ["marketplace","marketplace/faq","marketplace/contact"]){const dir=join(out,route);mkdirSync(dir,{recursive:true});writeFileSync(join(dir,"index.html"),shell)}
  }
 }]});
