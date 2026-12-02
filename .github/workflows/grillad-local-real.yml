@@ -12,6 +12,8 @@ on:
       - 'scripts/grillad/local-real-*'
       - 'apps/web/grillad/e2e-local-real/**'
       - 'apps/web/grillad/playwright.local-real.config.ts'
+      - 'apps/web/grillad/e2e-replay/**'
+      - 'apps/web/grillad/playwright.replay.config.ts'
       - 'supabase/local-tests/grillad_real_auth_seed.sql'
       - 'supabase/drafts/grillad_transverse_v1.sql'
       - 'supabase/functions/grillad/**'
@@ -30,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [journey, identity, catalogue, cash, read-models, resilience, manager, zipple, security, billing-recovery, push, device, finance-review, attendance-review, push-worker, zipple-mobile, central-review, transverse, signup]
+        suite: [journey, identity, catalogue, cash, read-models, resilience, manager, zipple, security, billing-recovery, push, device, finance-review, attendance-review, push-worker, zipple-mobile, central-review, transverse, signup, replay]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -53,11 +55,27 @@ jobs:
         run: |
           export VITE_GRILLAD_PUBLIC_KEY="$GRILLAD_LOCAL_ANON"
           node scripts/grillad/cloudflare-pages-build.mjs
-          npm exec --workspace @famille/grillad-web -- playwright test --config playwright.local-real.config.ts --grep '@${{ matrix.suite }}( |$)'
+          if [ "${{ matrix.suite }}" = replay ]; then
+            GRILLAD_REPLAY_LOCAL=1 npm exec --workspace @famille/grillad-web -- playwright test --config playwright.replay.config.ts
+          else
+            npm exec --workspace @famille/grillad-web -- playwright test --config playwright.local-real.config.ts --grep '@${{ matrix.suite }}( |$)'
+          fi
       - name: Destroy isolated stack and credentials
         if: always()
         run: |
+          set -euo pipefail
+          trap 'rm -f "$RUNNER_TEMP/grillad-local.env" "$RUNNER_TEMP/grillad-real-accounts.json"' EXIT
           if [ -d "$RUNNER_TEMP/grillad-local-stack/supabase" ]; then
             (cd "$RUNNER_TEMP/grillad-local-stack" && supabase stop --no-backup)
           fi
+          if docker ps -a --format '{{.Names}}' | grep -E '^supabase_.*_grillad-local-stack
+; then
+            echo 'BLOCKED: isolated stack containers remain'; exit 1
+          fi
+          if docker volume ls --format '{{.Name}}' | grep -E '^supabase_.*_grillad-local-stack
+; then
+            echo 'BLOCKED: isolated stack volumes remain'; exit 1
+          fi
           rm -f "$RUNNER_TEMP/grillad-local.env" "$RUNNER_TEMP/grillad-real-accounts.json"
+          test ! -e "$RUNNER_TEMP/grillad-real-accounts.json" && test ! -e "$RUNNER_TEMP/grillad-local.env"
+          echo 'PASS: isolated stack and credential files removed'
