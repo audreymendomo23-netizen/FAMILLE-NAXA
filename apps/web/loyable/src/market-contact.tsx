@@ -1,0 +1,33 @@
+import React,{useLayoutEffect,useRef,useState} from "react";
+type Locale="fr"|"en"|"ar"|"ff-CM";
+const copy:Record<Locale,string[]>={
+fr:["Nous contacter","Nous sommes ici !","Publier une annonce, Signaler une annonce, Partenariats, Assistance technique, Feedback","Informations générales","Support client","Ecrire","Consulter la FAQ","Écrivez-nous","Nom et prénom","Adresse e-mail","Téléphone (facultatif)","Motif de contact","Sélectionner","Votre message","Envoyer le message","Votre application de messagerie s’ouvrira avec votre message prérempli. Vous devrez confirmer l’envoi. Aucun message n’est envoyé automatiquement.","Publier une annonce","Signaler une annonce","Partenariats","Assistance technique","Feedback","Ne transmettez pas de mot de passe ni de code de validation."],
+en:["Contact us","We are here!","Publish a listing, Report a listing, Partnerships, Technical support, Feedback","General enquiries","Customer support","Write","View FAQ","Write to us","Full name","Email address","Phone (optional)","Reason for contacting us","Select","Your message","Send message","Your email application will open with a draft. You must confirm sending. Nothing is sent automatically.","Publish a listing","Report a listing","Partnerships","Technical support","Feedback","Do not share passwords or verification codes."],
+ar:["اتصل بنا","نحن هنا!","نشر إعلان، الإبلاغ عن إعلان، الشراكات، الدعم الفني، الملاحظات","استفسارات عامة","دعم العملاء","راسلنا","الأسئلة الشائعة","راسلنا","الاسم الكامل","البريد الإلكتروني","الهاتف (اختياري)","سبب التواصل","اختر","رسالتك","إرسال الرسالة","سيفتح تطبيق البريد الإلكتروني مع مسودة. عليك تأكيد الإرسال. لا يتم إرسال أي رسالة تلقائيًا.","نشر إعلان","الإبلاغ عن إعلان","الشراكات","الدعم الفني","الملاحظات","لا تشارك كلمات المرور أو رموز التحقق."],
+"ff-CM":["Jokkondir e amen","Min ngoni ɗoo!","Feññin suudu, Humpit feññingol, Gollondiral, Ballal teknik, Miijo","Humpito kuuɓal","Ballal julaaɓe","Winndu","Ɗaɓɓitanɗe","Winndu amen","Innde e yettoode","Ɓatakuru e-mail","Telefoon (so a yiɗi)","Daliilu jokkondiral","Suɓo","Ɓatakuru maa","Neldu ɓatakuru","Jaaɓnirgal e-mail maa udditoto e ɓatakuru hebilaangu. A foti tabbitinde neldol. Alaa ko neldata e hoore mum.","Feññin suudu","Humpit feññingol","Gollondiral","Ballal teknik","Miijo","Hoto neldu kelme suuɗiiɗe walla kod tabbitinol."]};
+export function MarketContactLink({locale,href,active}:{locale:Locale;href:string;active:boolean}){
+ const ref=useRef<HTMLDivElement>(null),link=useRef<HTMLAnchorElement>(null);
+ const [position,setPosition]=useState<{left:number;top:number}|null>(null);
+ useLayoutEffect(()=>{
+  const el=ref.current,anchor=link.current,header=el?.closest<HTMLElement>(".market-header");if(!el||!anchor||!header)return;
+  const faq=header.querySelector<HTMLAnchorElement>('nav a[href*="/marketplace/faq"]'),fr=header.querySelector<HTMLButtonElement>('.market-languages button[lang="fr"]');if(!faq||!fr)return;
+  let frame=0;
+  const measure=()=>{const h=header.getBoundingClientRect(),a=faq.getBoundingClientRect(),b=fr.getBoundingClientRect(),w=anchor.getBoundingClientRect().width;
+   const ac=(a.left+a.right)/2,bc=(b.left+b.right)/2,lo=ac<bc?a.right:b.right,hi=ac<bc?b.left:a.left;
+   const same=Math.abs((a.top+a.bottom-b.top-b.bottom)/2)<8;
+   const next=same&&hi-lo>=w+12?{left:(lo+hi)/2-h.left-header.clientLeft,top:(a.top+a.bottom)/2-h.top-header.clientTop}:null;
+   setPosition(old=>old===null&&next===null||old&&next&&Math.abs(old.left-next.left)<.5&&Math.abs(old.top-next.top)<.5?old:next);
+  };
+  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(measure)};
+  const observer=new ResizeObserver(schedule);for(const node of [header,faq,fr,anchor])observer.observe(node);
+  window.addEventListener("resize",schedule);document.fonts?.ready.then(schedule);measure();
+  return()=>{cancelAnimationFrame(frame);observer.disconnect();window.removeEventListener("resize",schedule)};
+ },[locale]);
+ return <div ref={ref} className={"market-contact-nav"+(position?" market-contact-nav-positioned":"")} style={position?{left:position.left,top:position.top}:undefined}><a ref={link} href={href} aria-current={active?"page":undefined}>{copy[locale][0]}</a></div>
+}
+export function MarketContact({locale,faqHref}:{locale:Locale;faqHref:string}){
+ const t=copy[locale],[name,setName]=useState(""),[email,setEmail]=useState(""),[phone,setPhone]=useState(""),[reason,setReason]=useState(""),[message,setMessage]=useState("");
+ const reasons=[16,17,18,19,20];
+ function submit(e:React.FormEvent){e.preventDefault();const idx=Number(reason);if(!reason||!reasons.includes(idx)||!name.trim()||!email.trim()||!message.trim())return;const address=idx===17||idx===19?"support@naxa.cm":"contact@naxa.cm";const subject="[LOYABLE] "+t[idx];const body=t[8]+": "+name.trim()+"\n"+t[9]+": "+email.trim()+(phone.trim()?"\n"+t[10]+": "+phone.trim():"")+"\n\n"+message.trim();window.location.href="mailto:"+address+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)}
+ return <section className="market-contact-page" aria-labelledby="market-contact-title"><header className="market-contact-hero"><span>{t[0]}</span><h1 id="market-contact-title">{t[1]}</h1><p>{t[2]}</p></header><div className="market-contact-columns"><section className="market-contact-information"><h2>NAXA</h2><div><p>{t[3]}</p><a href="mailto:contact@naxa.cm">contact@naxa.cm</a></div><div><p>{t[4]}</p><a href="mailto:support@naxa.cm">support@naxa.cm</a></div><div><p>WhatsApp</p><a className="market-contact-whatsapp" href="https://wa.me/237681972237" target="_blank" rel="noopener noreferrer" aria-label={t[5]+" WhatsApp"}>{t[5]}</a></div><div><a href={faqHref}>{t[6]} ↗</a></div></section><form className="market-contact-form" onSubmit={submit}><h2>{t[7]}</h2><label>{t[8]}<input autoComplete="name" required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label><label>{t[9]}<input type="email" autoComplete="email" required maxLength={254} value={email} onChange={e=>setEmail(e.target.value)}/></label><label>{t[10]}<input type="tel" autoComplete="tel" maxLength={30} value={phone} onChange={e=>setPhone(e.target.value)}/></label><label>{t[11]}<select required value={reason} onChange={e=>setReason(e.target.value)}><option value="">{t[12]}</option>{reasons.map(i=><option value={i} key={i}>{t[i]}</option>)}</select></label><label>{t[13]}<textarea required maxLength={1500} rows={5} value={message} onChange={e=>setMessage(e.target.value)}/></label><small>{t[21]}</small><button type="submit" aria-describedby="market-contact-delivery">{t[14]}</button><small id="market-contact-delivery">{t[15]}</small></form></div></section>
+}

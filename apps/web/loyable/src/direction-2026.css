@@ -176,3 +176,27 @@ html{scroll-behavior:smooth}
 .market-root .market-support-messages{display:grid;gap:8px;max-block-size:260px;overflow:auto;overflow-wrap:anywhere}
 .market-root .market-support-messages p{margin:0;padding:10px;background:var(--surface-soft)}
 .market-root.market-motion-paused .market-support-title-current,.market-root.market-motion-paused .market-faq-support-launch::before{animation:none!important}
+/* Marketplace decision 10 — leave original navigation items in their existing flex flow. */
+.market-root .market-header{position:relative}
+.market-root .market-contact-nav{display:flex;flex:0 0 100%;order:5;justify-content:center;min-inline-size:0}
+.market-root .market-contact-nav-positioned{position:absolute;z-index:3;transform:translate(-50%,-50%);flex:none;order:initial;inline-size:max-content}
+.market-root .market-contact-nav a{display:inline-flex;align-items:center;background:transparent;color:var(--primary-strong);border:2px solid transparent;border-block-end:2px solid transparent;border-radius:0;padding:11px 10px;min-block-size:46px;font-weight:750;text-decoration:none;text-shadow:none;white-space:nowrap}
+.market-root .market-contact-nav a:hover,.market-root .market-contact-nav a:focus-visible{border-block-end-color:var(--market-orange)}
+.market-root .market-contact-page{margin-block:24px 64px;min-inline-size:0}
+.market-root .market-contact-hero{background:#082A5D;color:white;padding:clamp(24px,6vw,72px);overflow-wrap:anywhere}
+.market-root .market-contact-hero>span{color:#E89A67;font-size:.82rem;font-weight:750;text-transform:uppercase}
+.market-root .market-contact-hero h1{font-size:clamp(2.2rem,6vw,4.8rem);color:white;line-height:1.08;margin-block:16px}
+.market-root .market-contact-hero p{margin:0;color:white;line-height:1.6}
+.market-root .market-contact-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);padding-block:32px}
+.market-root .market-contact-information{min-inline-size:0;overflow-wrap:anywhere}
+.market-root .market-contact-information>div{padding-block:16px;border-block-end:1px solid var(--line)}
+.market-root .market-contact-information>div p{margin-block:0 6px;color:var(--muted)}
+.market-root .market-contact-form{display:grid;gap:14px;padding:clamp(16px,3vw,32px);background:var(--surface-soft);min-inline-size:0}
+.market-root .market-contact-form label{display:grid;gap:6px;min-inline-size:0}
+.market-root .market-contact-form input,.market-root .market-contact-form select,.market-root .market-contact-form textarea{inline-size:100%;min-inline-size:0;max-inline-size:100%}
+.market-root .market-contact-form textarea{resize:vertical}
+.market-root .market-contact-form small{color:var(--muted);line-height:1.5}
+.market-root .market-contact-whatsapp{display:inline-flex;align-items:center;min-block-size:44px;color:#128C4A!important;border:1px solid #24854B;padding:8px 16px;border-radius:3px;text-decoration:none!important}
+:root[data-theme=dark] .market-root .market-contact-whatsapp{color:#83D8A3!important}
+@media(max-width:760px){.market-root .market-contact-columns{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(prefers-contrast:more){.market-root .market-contact-nav a{border-color:currentColor}}
