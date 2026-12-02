@@ -90,3 +90,55 @@ test("B3-003 bar unit conversion exactness and incompatible units",async()=>{
  assert.equal(Number(await scalar("select count(*) from zp_ingredient_lots where ingredient_id=$1",[ingredient])),4);
  console.log("ZIPPLE_QA_CASE_PARTIAL B3-003 BAR_CONVERSIONS_PASS");
 });
+
+test("B2-008 cancellation releases unprepared stock once across professional sales channels",async()=>{
+ const {b,ok}=await fixture();
+ const table=(await ok("table_create",{label:"QA stock table"})).id;
+ const session=await ok("table_open",{table_id:table});
+ for(const channel of ["table","counter","takeaway"]){
+  const item=await ok("menu_add",{name:"QA stock "+channel,post:"kitchen",price_xaf:500,qty:5});
+  const quantity=async()=>Number(await scalar("select available_qty from zp_menu_items where id=$1",[item]));
+  const args={channel,request_id:id(),lines:[{item_id:item,qty:2}],...(channel==="table"?{table_session_id:session}:{})};
+  const order=(await ok("order_create",args)).id;
+  assert.equal(await quantity(),3);
+  assert.equal((await ok("order_create",args)).id,order);
+  assert.equal(await quantity(),3);
+  const cancellation={order_id:order,reason:"Annulation recette QA"};
+  assert.equal(await ok("cancel",cancellation),true);
+  assert.equal(await quantity(),5);
+  assert.equal(await ok("cancel",cancellation),false);
+  assert.equal(await quantity(),5);
+  assert.equal(await scalar("select status from zp_orders where id=$1",[order]),"cancelled");
+  assert.equal(Number(await scalar("select count(*) from zp_order_events where order_id=$1 and event_type='cancel'",[order])),1);
+  const prepared=(await ok("order_create",{...args,request_id:id()})).id;
+  await ok("line_advance",{order_id:prepared,item_id:item,next:"preparing"});
+  await denied(b,"cancel",{order_id:prepared,reason:"Annulation interdite QA"},"CANCELLATION_REQUIRES_REVIEW");
+  assert.equal(await quantity(),3);
+ }
+ console.log("ZIPPLE_QA_CASE_PARTIAL B2-008 CHANNEL_CANCELLATION_STOCK_PASS");
+});
+test("B2-034 accumulated operational grants never imply ERP permissions",async()=>{
+ const {org,site,ok}=await fixture(),member=id(),login="qa-staff-"+id(),email=id()+"@example.test",password="Fixture-"+id()+"-Aa9!";
+ const created=await fetch(base+"/auth/v1/admin/users",{method:"POST",headers:{apikey:service,authorization:"Bearer "+service,"content-type":"application/json"},body:JSON.stringify({email,password,email_confirm:true})});
+ assert.ok(created.ok);
+ await db.query("insert into zp_members(id,org_id,auth_user_id,login_id,auth_alias,role_code) values($1,$2,$3,$4,$5,'staff')",[member,org,(await created.json()).id,login,email]);
+ await db.query("insert into zp_site_scopes values($1,$2,$3)",[member,org,site]);
+ const auth=await call("zipple-n1","login",{identifier:login,password});assert.equal(auth.status,200);
+ const staff=(action,body={})=>call("zipple-business",action,{site_id:site,...body},auth.body.access_token);
+ const roles=["server","floor","cashier"],caps=["order","serve","cash","floor","table","bill","call"];
+ const expected={order:roles,serve:["server","floor"],cash:["cashier"],floor:["floor"],table:["server","floor"],bill:roles,call:roles};
+ for(let mask=0;mask<8;mask++){
+  const active=roles.filter((_,i)=>mask&(1<<i));
+  for(const role of roles)assert.equal(await ok("operational_grant",{member_id:member,role,enabled:active.includes(role)}),true);
+  for(const cap of caps)assert.equal(await scalar("select zp_can_operate($1,$2,$3)",[member,site,cap]),expected[cap].some(role=>active.includes(role)),cap+" mask "+mask);
+  const snapshot=await staff("snapshot");assert.equal(snapshot.status,active.length?200:403);
+  if(active.length)assert.deepEqual([...snapshot.body.data.operation_roles].sort(),[...active].sort());
+  for(const action of ["erp_snapshot","ledger_snapshot","procurement_snapshot"])assert.equal((await staff(action)).status,403,action+" mask "+mask);
+ }
+ const other=id();await db.query("insert into zp_sites values($1,$2,'QA ungranted site',true)",[other,org]);
+ assert.equal((await staff("snapshot",{site_id:other})).status,403);
+ for(const role of roles)await ok("operational_grant",{member_id:member,role,enabled:false});
+ assert.equal((await staff("snapshot")).status,403);
+ assert.equal(Number(await scalar("select count(*) from zp_operational_grants where member_id=$1",[member])),0);
+ console.log("ZIPPLE_QA_CASE_PARTIAL B2-034 OPERATIONAL_ROLE_COMBINATIONS_PASS");
+});
