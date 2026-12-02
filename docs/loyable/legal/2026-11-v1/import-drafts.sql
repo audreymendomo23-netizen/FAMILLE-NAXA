@@ -12,6 +12,7 @@ Version 2026-11-v1 — rédaction consolidée du 2 décembre 2026, applicable ap
 
 1. Éditeur et objet
 LOYABLE est un produit numérique de NAXA, destiné à la gestion locative et à la mise en relation. Site : https://loyable.naxa.cm. Contact : contact@naxa.cm ; assistance : support@naxa.cm. L'identité juridique complète, l'adresse du siège, l'immatriculation et les mentions obligatoires de l'exploitant seront renseignées avant publication. Ces conditions régissent le service LOYABLE, non le contrat de location.
+RCCM communiqué par le porteur du projet : RC/ AMB/20/A/04.
 
 2. Rôle strict de NAXA
 NAXA fournit des outils de gestion, de communication, de traçabilité et de mise en relation. Sauf convention distincte expresse conforme à la loi, NAXA n'est ni bailleur, ni locataire, ni mandataire chargé de louer ou d'encaisser pour un bailleur, ni garant, ni courtier immobilier mandaté, ni établissement de paiement. NAXA ne possède, ne loue, ne réserve, ne visite, ne certifie ni ne garantit les logements du seul fait de leur présence sur LOYABLE. Elle ne fixe pas les loyers ou cautions, ne sélectionne pas le locataire pour le bailleur et n'assure ni recouvrement, ni expulsion, ni restitution de caution. La qualification juridique de ses activités dépend de leur exercice effectif et des règles impératives.
@@ -56,6 +57,7 @@ Version 2026-11-v1 — consolidated text dated 2 December 2026, effective upon a
 
 1. Provider and purpose
 LOYABLE is a NAXA digital product for rental management and connecting users. Website: https://loyable.naxa.cm. Contact: contact@naxa.cm; support: support@naxa.cm. The operator's full legal identity, registered address, registration and mandatory notices must be completed before publication. These terms govern LOYABLE, not any tenancy agreement.
+Commercial registration (RCCM) supplied by the project owner: RC/ AMB/20/A/04.
 
 2. NAXA's limited role
 NAXA supplies management, communication, recordkeeping and matching tools. Unless expressly agreed otherwise in a separate lawful agreement, NAXA is not a landlord, tenant, letting or rent collection agent, guarantor, appointed real estate broker or payment institution. Listing a property does not mean NAXA owns, lets, reserves, inspects, certifies or guarantees it. NAXA does not set rent or deposits, choose tenants for landlords, collect debts, evict occupants or refund tenancy deposits. The actual activities and mandatory law determine their legal classification.
@@ -100,6 +102,7 @@ Listings and matching requests confer no right to accommodation and no obligatio
 
 1. مقدم الخدمة والغرض
 LOYABLE منتج رقمي تابع لـ NAXA لإدارة الإيجارات والربط بين المستخدمين. الموقع https://loyable.naxa.cm. الاتصال contact@naxa.cm والدعم support@naxa.cm. يجب استكمال الهوية القانونية للمشغل ومقره ورقم تسجيله والبيانات الإلزامية قبل النشر. تحكم هذه الشروط الخدمة الرقمية لا عقد الإيجار.
+رقم السجل التجاري (RCCM) الذي قدمه صاحب المشروع: RC/ AMB/20/A/04.
 
 2. دور NAXA
 تقدم NAXA أدوات الإدارة والتواصل والتوثيق والربط. ما لم يوجد اتفاق قانوني منفصل وصريح، ليست NAXA مؤجراً أو مستأجراً أو وكيلاً مفوضاً بالتأجير أو التحصيل أو ضامناً أو وسيطاً عقارياً مكلفاً أو مؤسسة دفع. وجود عقار على المنصة لا يعني ملكيته أو تأجيره أو حجزه أو فحصه أو التصديق عليه أو ضمانه من NAXA. لا تحدد الإيجار أو التأمين، ولا تختار المستأجر نيابة عن المؤجر، ولا تحصل الديون أو تنفذ الإخلاء أو ترد التأمين. يتحدد الوصف القانوني وفق النشاط الفعلي والقواعد الآمرة.
@@ -143,6 +146,8 @@ LOYABLE منتج رقمي تابع لـ NAXA لإدارة الإيجارات و�
 2026-11-v1 — binndi timminndi, 2 Desamber 2026. Ƴeewtagol Fulfulde Kamerun foti tabitineede hade bayyinegol.
 
 1. LOYABLE ko topirde NAXA, ngam toppitagol suudu njoddi e jokkondiral hakkunde yimɓe. Site: https://loyable.naxa.cm. Humpito contact@naxa.cm; ballal support@naxa.cm. Innde laawol, nokkuure e limgal winnditagol NAXA foti timminde hade bayyinegol. Ɗee laabi ko ngam topirde, wonaa kawtal njoddi.
+Limgal RCCM mo jom projet hokki: RC/ AMB/20/A/04.
+
 2. NAXA ko ballal e kuutorɗe digital. NAXA wonaa jom suudu, njoddoowo, wakili jaɓoowo ceede njoddi, garanti walla galle yoɓde. NAXA suɓataa njoddoowo, waɗataa njoddi walla caution, jaɓataa ceede ɗen ngam jom suudu, ruttoo caution, walla waɗata yaltinde yimɓe e suudu. Laawol e golle goonga maa annditina daraja NAXA; so woodi kawtal goɗngal laawol, ngal foti winndireede.
 3. Kuutoroowo foti heɓde hakke laawol, hokku humpito goonga, reena kelme suuɗiiɗe e yecco bonannde. Compte ko mo yimɓe keeriiɗo. Jom golle foti hokkude e ittaade hakkeeji golle. Ɓiɗɓe alaa compte keeri so laawol e wakili alaa. Jaɓde ɗee laabi wonaa jaɓde golle humpito fof.
 4. Jom suudu walla wakili mo yamiraaɗo foti hollude hakke mum, suudu goonga, njoddi, ceede goɗɗe, so suudu ena woodi, e reende suudu. Njoddoowo foti ƴeewtaade suudu, jom mum, kawtal e mo jaɓata ceede hade yoɓde. Annonce walla proposal walla WhatsApp wonaa kawtal njoddi walla garanti NAXA. Jom suudu e njoddoowo mbaɗata kawtal mum'en, njogi laawol, feewnitugol, ceede heddiiɗe e caɗeele. Wonaa fenande, ceerndugol yimɓe walla huutoraade innde goɗɗo. NAXA waawi ittaade annonce bonnde; ƴeewtagol annonce fof wonaa garanti.
@@ -165,6 +170,7 @@ Version 2026-11-v1 — rédaction consolidée du 2 décembre 2026, applicable ap
 
 1. Identité et périmètre
 LOYABLE est un produit de NAXA. Pour ses propres comptes, abonnements, sécurité, assistance et services de mise en relation, NAXA détermine les finalités et moyens et assume les obligations correspondantes. Pour les données locatives traitées sur instructions d'un bailleur ou gestionnaire, les rôles de responsable, sous-traitant ou responsables conjoints sont déterminés par les opérations réelles et un accord conforme à la loi. Le bailleur répond de la licéité de ses dossiers et instructions ; NAXA ne se décharge pas de ses obligations propres. Contact : contact@naxa.cm ; assistance : support@naxa.cm ; site : https://loyable.naxa.cm. Identité juridique complète, adresse et contact du délégué le cas échéant à compléter avant publication.
+RCCM communiqué par le porteur du projet : RC/ AMB/20/A/04.
 
 2. Personnes et données
 Utilisateurs, candidats, bailleurs, locataires, mandataires, associés, prestataires et visiteurs : identité, coordonnées, rôle, organisation, sites, identifiant de compte ; données des biens, baux, occupants, échéances, cautions, dépenses, déclarations et références de transaction, justificatifs et quittances ; annonces, photos, localisation volontaire et propositions ; messages, demandes d'assistance, données de missions ; identifiant d'appareil, session, journal de sécurité, IP, préférences et jeton de notification ; acceptations légales. Les données peuvent provenir de l'intéressé, d'un bailleur autorisé, d'un tiers habilité ou du fonctionnement du service. Les champs obligatoires sont identifiés avant collecte ; leur absence peut empêcher le service concerné. Il est interdit d'importer des données de tiers sans droit.
@@ -206,6 +212,7 @@ Version 2026-11-v1 — consolidated text dated 2 December 2026, effective upon a
 
 1. Identity and scope
 LOYABLE is a NAXA product. NAXA determines the purposes and means for its own accounts, subscriptions, security, support and matching services and assumes the corresponding duties. For rental data processed on a landlord's or manager's instructions, controller, processor or joint controller roles depend on actual operations and lawful agreements. Landlords are responsible for lawful records and instructions; NAXA retains its own duties. Contact: contact@naxa.cm; support: support@naxa.cm; https://loyable.naxa.cm. Full legal identity, address and data protection officer contact where applicable must be completed before publication.
+Commercial registration (RCCM) supplied by the project owner: RC/ AMB/20/A/04.
 
 2. People and data
 Users, applicants, landlords, tenants, representatives, associates, providers and visitors: identity, contact, role, organisation, sites and account ID; property, lease, occupants, rent, deposits, expenses, payment declarations and references, evidence and receipts; listings, photographs, voluntary location and offers; messages, support and missions; device ID, session, security logs, IP, preferences, notification tokens and legal acceptances. Sources include individuals, authorised landlords or third parties and service operation. Required fields are identified before collection; omission may prevent the corresponding service. Do not import third-party data without lawful rights.
@@ -247,6 +254,7 @@ An application may contain first and last name, age, occupation, number of occup
 
 1. الهوية والنطاق
 LOYABLE منتج NAXA. تحدد NAXA أغراض ووسائل معالجة حساباتها واشتراكاتها والأمن والدعم والربط وتتحمل التزاماتها. بالنسبة لبيانات الإيجار المعالجة بتعليمات المؤجر أو المدير، تتحدد أدوار المسؤول عن المعالجة والمعالج أو المسؤولين المشتركين وفق العمليات الفعلية والاتفاقات القانونية. يتحمل المؤجر مشروعية ملفاته وتعليماته ولا تعفى NAXA من واجباتها. الاتصال contact@naxa.cm والدعم support@naxa.cm والموقع https://loyable.naxa.cm. تستكمل الهوية القانونية والعنوان وبيانات مسؤول حماية البيانات عند الاقتضاء قبل النشر.
+رقم السجل التجاري (RCCM) الذي قدمه صاحب المشروع: RC/ AMB/20/A/04.
 
 2. الأشخاص والبيانات
 تشمل المستخدمين والمرشحين والمؤجرين والمستأجرين والممثلين والشركاء والمقدمين والزوار: الهوية والاتصال والدور والمؤسسة والمواقع ومعرف الحساب؛ العقارات والعقود والشاغلين والإيجارات والتأمين والنفقات وتصريحات ومراجع الدفع والإثباتات والإيصالات؛ الإعلانات والصور والموقع الاختياري والعروض؛ الرسائل والدعم والمهام؛ معرف الجهاز والجلسة وسجلات الأمن وعنوان IP والتفضيلات ورموز الإشعار والقبول القانوني. تأتي من الشخص أو مؤجر أو طرف مخول أو تشغيل الخدمة. تحدد الحقول المطلوبة قبل الجمع وقد يمنع غيابها الوظيفة المعنية. لا تستورد بيانات الغير دون سند.
@@ -287,6 +295,8 @@ LOYABLE منتج NAXA. تحدد NAXA أغراض ووسائل معالجة حسا
 2026-11-v1 — binndi timminndi, 2 Desamber 2026. Ƴeewtagol Fulfulde Kamerun foti tabitineede hade bayyinegol.
 
 1. NAXA jogii topirde LOYABLE, jogii ɗowgol humpito ngam compte, abonnement, reende, ballal e jokkondiral. So NAXA huutortoo humpito no jom suudu yamiri, ɗowgol mum'en ko no golle goonga e kawtal laawol mbaɗi. Jom suudu jogii laawol humpito mum; NAXA jogii ɗowgol mum. contact@naxa.cm e support@naxa.cm; https://loyable.naxa.cm. Innde laawol, nokkuure e mo ɗowata reende humpito foti timminde hade bayyinegol.
+Limgal RCCM mo jom projet hokki: RC/ AMB/20/A/04.
+
 2. Humpito: innde, téléphone, compte, golle, organisation, suudu, kawtal njoddi, yimɓe wonɓe toon, ceede, caution, reçus, preuves, annonces, nate, GPS so jaɓii, proposal, message, mission, ballal, limgal appareil, session, IP, journal reende, token e jaɓde laabi. Humpito iwata e neɗɗo, jom suudu yamiraaɗo, yimɓe yamiraaɓe walla topirde. Kollu ko waɗɗii hokkude hade ƴettude; so alaa, golle ɗen waawi dartude. Hoto ƴettu humpito goɗɗo so hakke alaa.
 3. Huutore humpito ngam golle e kawtal, compte, jokkondiral, abonnement, ƴeewtagol yoɓde, laawol, comptabilité, reende e fraude no laawol yamiri. Golle suɓagol, GPS, bayyinegol humpito, notification goɗɗe, publicité, Drive foti heɓde jaɓde keerii walla dalilu laawol. Waawi salaade walla ittude jaɓde, golle ɗe ɗum jokkondiraani heddii. Jaɓde CGU wonaa jaɓde humpito fof. Humpito yimɓe soodetaako.
 4. Yimɓe yamiraaɓe tan njogii humpito ɗi golle mum'en cokli. Annonce waawi hollude humpito e nate yamiraaɗe; dossier suuɗiiɗo njoddoowo e ID bayyinetaako so hakke e yamiroore alaa. Proposal yahata to jom suudu ɗuum. WhatsApp e noddude njogii laabi mum'en. QR foti reende suturo dossier. Jom suudu foti humpitinde yimɓe ɗi o neldi humpito mum'en; NAXA e mum ƴeewta ɗaɓɓitanɗe no hakke mum'en.

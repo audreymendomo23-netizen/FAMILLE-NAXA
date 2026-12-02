@@ -3,6 +3,7 @@ Version 2026-11-v1 — consolidated text dated 2 December 2026, effective upon a
 
 1. Identity and scope
 LOYABLE is a NAXA product. NAXA determines the purposes and means for its own accounts, subscriptions, security, support and matching services and assumes the corresponding duties. For rental data processed on a landlord's or manager's instructions, controller, processor or joint controller roles depend on actual operations and lawful agreements. Landlords are responsible for lawful records and instructions; NAXA retains its own duties. Contact: contact@naxa.cm; support: support@naxa.cm; https://loyable.naxa.cm. Full legal identity, address and data protection officer contact where applicable must be completed before publication.
+Commercial registration (RCCM) supplied by the project owner: RC/ AMB/20/A/04.
 
 2. People and data
 Users, applicants, landlords, tenants, representatives, associates, providers and visitors: identity, contact, role, organisation, sites and account ID; property, lease, occupants, rent, deposits, expenses, payment declarations and references, evidence and receipts; listings, photographs, voluntary location and offers; messages, support and missions; device ID, session, security logs, IP, preferences, notification tokens and legal acceptances. Sources include individuals, authorised landlords or third parties and service operation. Required fields are identified before collection; omission may prevent the corresponding service. Do not import third-party data without lawful rights.
