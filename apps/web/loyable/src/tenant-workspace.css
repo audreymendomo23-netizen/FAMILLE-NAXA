@@ -189,45 +189,14 @@
   }
 }
 
-/* Tenant instructions: reserve the tallest localized line to avoid layout jumps. */
-.tenant-login-screen .tenant-tip-stack{display:grid;align-items:center;min-inline-size:0;line-height:1.4;overflow-wrap:anywhere}
-.tenant-login-screen .tenant-tip-stack>span{grid-area:1/1;align-self:center}
-.tenant-login-screen .tenant-tip-hidden{visibility:hidden}
-.tenant-login-screen .tenant-tip-actions{display:flex;justify-content:center;gap:6px;margin-block-start:4px}
-.tenant-login-screen .tenant-tip-actions button.quiet{background:transparent;color:var(--login-ink);border:0;box-shadow:none;text-shadow:none;padding:0;min-inline-size:44px;min-block-size:44px;font-size:1rem;line-height:1}
-@keyframes loyableTenantTipIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:no-preference){.tenant-login-screen .tenant-tip-current{animation:loyableTenantTipIn 450ms ease-out both}}
-
-/* Tenant login: independent editorial guidance, never overlays the form.
-   Equal side tracks keep the access panel on the exact viewport centre. */
 .loyable-shell.tenant-experience.tenant-login-screen{font-family:Manrope,'Noto Sans Arabic',sans-serif;--canary:var(--tenant-copper);--cta-ink:var(--tenant-navy);grid-template-columns:minmax(0,1fr) minmax(0,480px) minmax(0,1fr);column-gap:clamp(16px,2.5vw,44px)}
 :root[lang=ar] .loyable-shell.tenant-experience.tenant-login-screen{font-family:'Noto Sans Arabic',Manrope,sans-serif}
 .tenant-login-screen>.tenant-login-controls{grid-column:1/-1;grid-row:1}
 .tenant-login-screen>.tenant-login-panel{grid-column:2;grid-row:2}
 .tenant-login-screen>.tenant-login-footer{grid-column:1/-1;grid-row:3}
-.tenant-login-screen>.tenant-login-guidance{grid-column:1;grid-row:2;direction:inherit;justify-self:stretch;align-self:center;min-inline-size:0;max-inline-size:320px;width:100%;padding:18px 12px 14px 16px;border:0;border-inline-start:2px solid var(--tenant-copper);background:linear-gradient(90deg,rgba(8,28,49,.78),rgba(8,28,49,.50));color:#fff;text-align:start;box-sizing:border-box}
-.tenant-login-screen .tenant-login-tips{font-size:clamp(.95rem,1.18vw,1.12rem);font-weight:600;line-height:1.6;color:inherit;letter-spacing:0}
-.tenant-login-screen .tenant-tip-stack{line-height:1.6}
-.tenant-login-screen .tenant-tip-actions{justify-content:flex-start}
-.tenant-login-screen .tenant-tip-actions button.quiet{color:#fff;background:transparent;border:0;text-shadow:none}
 .loyable-shell.tenant-experience.tenant-login-screen .tenant-login-panel form>button.tenant-login-submit:not(.quiet):not([aria-pressed]){background:var(--tenant-copper);color:var(--tenant-navy);border:1px solid var(--tenant-copper);text-shadow:none;box-shadow:none;border-radius:12px;min-block-size:60px;font-weight:750}
 .loyable-shell.tenant-experience.tenant-login-screen .tenant-login-panel form>button.tenant-login-submit:not(.quiet):not([aria-pressed]):not(:disabled):hover{background:#f3aa7c;border-color:#f3aa7c;filter:none}
-@keyframes loyableTenantTipIn{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:no-preference){.tenant-login-screen>.tenant-login-guidance{animation:loyableTenantFade 850ms var(--tenant-entry-ease) 650ms both}.tenant-login-screen .tenant-tip-current{animation:loyableTenantTipIn 600ms ease-in-out both}.tenant-login-screen:focus-within>.tenant-login-guidance{animation-delay:0ms;animation-duration:1ms}}
-@media(max-width:1000px){.loyable-shell.tenant-experience.tenant-login-screen{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(min-content,1fr) auto auto;column-gap:0}.tenant-login-screen>.tenant-login-panel{grid-column:1;grid-row:2}.tenant-login-screen>.tenant-login-guidance{grid-column:1;grid-row:3;justify-self:center;max-inline-size:480px;padding:10px 12px 6px}.tenant-login-screen>.tenant-login-footer{grid-row:4}.tenant-login-screen .tenant-login-tips{font-size:.95rem}}
 @media(max-width:540px){.loyable-shell.tenant-experience.tenant-login-screen .tenant-login-panel form>button.tenant-login-submit:not(.quiet):not([aria-pressed]){min-block-size:54px}}
-@media(prefers-contrast:more){.tenant-login-screen>.tenant-login-guidance{background:#082a5d;color:#fff}}
-
-/* Crossfade both outgoing and incoming guidance without moving the grid.
-   Keep all localized lines measured; hide inactive lines from assistive technology in JSX. */
-@media(prefers-reduced-motion:no-preference){
- .tenant-login-screen .tenant-tip-stack>span{transition:opacity 600ms ease-in-out,visibility 0s linear 600ms}
- .tenant-login-screen .tenant-tip-stack>.tenant-tip-hidden{opacity:0;visibility:hidden}
- .tenant-login-screen .tenant-tip-stack>.tenant-tip-current{opacity:1;visibility:visible;animation:none;transition:opacity 600ms ease-in-out,visibility 0s}
-}
-@media(prefers-reduced-motion:reduce){
- .tenant-login-screen .tenant-tip-stack>span{animation:none;transition:none}
-}
 
 /* Approved option B: international language selector, native keyboard and mobile interaction. */
 .tenant-login-screen>.tenant-login-controls{position:relative;z-index:2;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:4px 8px;background:rgba(8,42,93,.94);color:#fff;border-radius:4px;max-inline-size:100%;box-sizing:border-box}
@@ -244,3 +213,29 @@
 .tenant-login-screen .tenant-language-picker select:focus-visible,.tenant-login-screen .tenant-theme-toggle:focus-visible{outline:2px solid var(--tenant-copper);outline-offset:2px}
 @media(max-width:360px){.tenant-login-screen>.tenant-login-controls{gap:6px;padding:3px 5px}.tenant-login-screen .tenant-language-picker select{inline-size:136px}}
 @media(prefers-contrast:more){.tenant-login-screen>.tenant-login-controls{background:#082a5d;border:1px solid #fff}.tenant-login-screen .tenant-language-picker select{color:#fff}}
+
+/* Floating editorial text only: equal side tracks, no overlay or background panel.
+   All phrases occupy real grid cells (including hidden phrases), so the tallest
+   localized text is measured before a transition and cannot collide with controls. */
+.tenant-login-screen>.tenant-floating-tip{grid-row:2;grid-column:1;align-self:center;justify-self:stretch;min-inline-size:0;max-inline-size:100%;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#fff;font-family:inherit;font-size:clamp(2.85rem,3.54vw,3.36rem);font-weight:600;line-height:1.18;letter-spacing:-.025em;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 1px 3px #000,0 2px 9px #000,0 0 18px #0009;pointer-events:none}
+.tenant-login-screen>.tenant-floating-tip:is([data-slot="1"],[data-slot="3"],[data-slot="5"]){grid-column:3;text-align:end}
+.tenant-login-screen>.tenant-floating-tip:is([data-slot="0"],[data-slot="1"]){align-self:start}
+.tenant-login-screen>.tenant-floating-tip:is([data-slot="2"],[data-slot="3"]){align-self:center}
+.tenant-login-screen>.tenant-floating-tip:is([data-slot="4"],[data-slot="5"]){align-self:end}
+.tenant-login-screen>.tenant-floating-tip.tenant-tip-hidden{opacity:0;visibility:hidden}
+.tenant-login-screen>.tenant-floating-tip.tenant-tip-current{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:no-preference){
+ .tenant-login-screen>.tenant-floating-tip{transition:opacity 1200ms cubic-bezier(.45,0,.55,1),visibility 0s linear 1200ms}
+ .tenant-login-screen>.tenant-floating-tip.tenant-tip-current{transition:opacity 1200ms cubic-bezier(.45,0,.55,1),visibility 0s}
+}
+@media(min-width:1001px) and (max-width:1399px){
+ .tenant-login-screen>.tenant-floating-tip{font-size:clamp(1.65rem,2.9vw,2.85rem)}
+}
+@media(max-width:1000px){
+ .loyable-shell.tenant-experience.tenant-login-screen{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(min-content,1fr) auto auto;column-gap:0}
+ .tenant-login-screen>.tenant-login-panel{grid-column:1;grid-row:2}
+ .tenant-login-screen>.tenant-floating-tip,.tenant-login-screen>.tenant-floating-tip:is([data-slot="1"],[data-slot="3"],[data-slot="5"]){grid-column:1;grid-row:3;inline-size:84%;max-inline-size:560px;align-self:center;justify-self:start;text-align:start;font-size:clamp(1.5rem,4.5vw,2.85rem);margin-block:12px}
+ .tenant-login-screen>.tenant-floating-tip:is([data-slot="1"],[data-slot="3"],[data-slot="5"]){justify-self:end;text-align:end}
+ .tenant-login-screen>.tenant-login-footer{grid-row:4}
+}
+@media(prefers-reduced-motion:reduce){.tenant-login-screen>.tenant-floating-tip{transition:none;animation:none}}
