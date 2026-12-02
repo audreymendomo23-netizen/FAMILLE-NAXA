@@ -8,8 +8,8 @@ export function useMarketRotation(period:number,count:number,paused:boolean){
  return index;
 }
 export function MarketHeroSlideshow({locale,paused}:{locale:Locale,paused:boolean}){
- const current=useMarketRotation(4000,slides.length,paused),[shown,setShown]=useState(0),[prior,setPrior]=useState<number|null>(null);const shownRef=useRef(0);
- useEffect(()=>{let live=true;const candidate=new Image();candidate.src=slides[current].src;const ready=()=>{if(!live||shownRef.current===current)return;setPrior(shownRef.current);shownRef.current=current;setShown(current)};if(candidate.complete&&candidate.naturalWidth)ready();else candidate.onload=ready;return()=>{live=false;candidate.onload=null}},[current]);
+ const current=useMarketRotation(5000,slides.length,paused),[shown,setShown]=useState(0),[prior,setPrior]=useState<number|null>(null);const shownRef=useRef(0);
+ useEffect(()=>{let live=true;const candidate=new Image();candidate.src=slides[current].src;const ready=()=>{if(!live||shownRef.current===current)return;setPrior(shownRef.current);shownRef.current=current;setShown(current)};const decoded=()=>{if(!live||!candidate.naturalWidth)return;if(typeof candidate.decode==="function")void candidate.decode().then(ready,()=>{});else ready()};if(candidate.complete&&candidate.naturalWidth)decoded();else candidate.onload=decoded;return()=>{live=false;candidate.onload=null}},[current]);
  useEffect(()=>{const next=new Image();next.src=slides[(current+1)%slides.length].src},[current]);
  const label={fr:"Décors immobiliers",en:"Real estate imagery",ar:"صور عقارية","ff-CM":"Nate cuudi"}[locale];
  return <figure className="market-editorial-image market-slideshow" aria-label={label}>{[...new Set([prior,shown].filter((i):i is number=>i!==null))].map(i=><img key={slides[i].src} className={i===shown?"market-slide is-current"+(prior!==null?" market-slide-enter":""):"market-slide market-slide-under"} src={slides[i].src} width={slides[i].width} height={slides[i].height} alt="" aria-hidden="true" decoding="async" fetchPriority={i===shown?"high":"low"}/>)}</figure>;

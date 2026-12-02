@@ -115,3 +115,10 @@ html{scroll-behavior:smooth}
 .market-root .market-motion-access:not(:focus-visible){position:absolute;inline-size:1px;block-size:1px;min-block-size:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .market-root .market-motion-access:focus-visible{grid-column:1/-1;justify-self:center}
 @media(prefers-reduced-motion:reduce){.market-root .market-editorial-image .market-slide-enter{animation:none!important}}
+/* Marketplace decision 02 — isolate photograph geometry and reserve the largest title footprint. */
+.market-root .market-editorial > .market-slideshow{position:absolute;inset:0;inline-size:100%;block-size:100%;overflow:hidden;contain:layout paint;pointer-events:none}
+.market-root .market-editorial > .market-slideshow .market-slide{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover;object-position:center}
+.market-root .market-editorial-copy .market-hero-title{display:grid;grid-template-columns:minmax(0,1fr)}
+.market-root .market-hero-title > span{grid-area:1/1;min-inline-size:0;align-self:start;text-wrap:inherit}
+.market-root .market-hero-title-measure{visibility:hidden;pointer-events:none;user-select:none}
+.market-root .market-hero-title-measure::before{content:attr(data-title)}
