@@ -1,6 +1,6 @@
 # LOYABLE — Document de continuité produit et technique
 
-> Version : 1.17 — architecture éditoriale sans cartes  
+> Version : 1.18 — charte architecturale et banque d’images  
 > Date de mise à jour : 2 décembre 2026 — B7 qualifié, B8 ouvert  
 > Dépôt : `audreymendomo23-netizen/FAMILLE-NAXA`  
 > Branche documentaire : `work/loyable-capitalisation-20261129`  
@@ -28,6 +28,8 @@
 **Reprise design (02/12) :** refonte transversale Web/Android, première passe graphique sans changement des contrats métier. Campagnes B7 55/55 et B8 15/15 historiques capitalisées ; delta design à qualifier. Signature en cours hors périmètre, ne pas tirer les mises à jour pendant une compilation. Voir dernière section design.
 
 **Directive design prioritaire : zéro carte graphique et zéro esthétique de template IA.** Remplacer la passe 1 par surfaces continues, navigation éditoriale, listes immobilières, Android sans Card et assistant textuel ; ne pas reconstruire les verts métier. Refonte à qualifier sur le SHA courant.
+
+**Charte UI/UX contraignante :** [architecture éditoriale](design/CHARTE_UI_UX.md) et [réception des images](design/images/README.md). Aucun visuel ni logo de remplacement validé à ce stade. Préserver la direction sans cartes ; ne pas confondre la fonctionnalité IA existante avec des références décoratives au développement par IA.
 
 ## 0. HISTORIQUE DU POINT DE REPRISE — 29 novembre 2026 (ne plus utiliser comme statut actuel)
 
@@ -2697,3 +2699,7 @@ Périmètre : première passe de refonte globale du système visuel, pas une val
 ## 02/12/2026 — DIRECTIVE DESIGN PRIORITAIRE : zéro carte graphique, architecture éditoriale
 Décision explicite du porteur : rejet de la direction visuelle « cartes » et des codes décoratifs des interfaces générées par IA. Remplace intégralement la direction graphique proposée dans la passe 37b7c179. Identité et logo LOYABLE conservés ; fond blanc continu ou sombre neutre, séparateurs fins, typographie hiérarchisée, géométrie rectiligne, sans dégradés ni ombres décoratives, badges/emoji promotionnels. Web : navigation latérale ancrée selon rôle (horizontal sur mobile), aucune modification d'autorisation ; connexion en colonnes continues, panneaux et records plats ; Marketplace en liste photo/informations, pas de mosaïque. Sélecteurs historiques market-grid/market-card conservés pour les recettes uniquement. Assistant immobilier : entrée textuelle et sobre ; pas de suppression du service ni de l'information nécessaire sur l'IA, consentement, Turnstile ou quotas. Android : wrapper LoyableModule sans Card/élévation, colonnes + séparateurs, formes rectilignes, entrée textuelle. Aucun changement intentionnel des handlers, contrats, données, routes, logo, QR, documents juridiques ou signature. Cartographie fonctionnelle conservée. Aucune autre application modifiée. Le choix de composition éditoriale relève du designer ; couleurs historiques préservées.
 CI du nouveau SHA et vérification visuelle réelle restent à constater. B7 55/55 et campagne B8 15/15 historiques conservées, pas de vert anticipé pour cette refonte. Ne pas lancer de nouvelle recette ni perturber la compilation locale signée ; aucune nouvelle clé, aucun déploiement manuel.
+
+## 02/12/2026 — Direction artistique et réception des images
+Directive porteur réitérée : zéro carte graphique, aucune référence décorative au développement par IA. Charte normative créée dans docs/loyable/design/CHARTE_UI_UX.md ; dossier de réception docs/loyable/design/images/ créé avec README. Aucun original reçu à cette date ; pas d'image fictive intégrée. Le porteur fournira les photos ; vérifier droits et confidentialité. Nouveau logo proposé comme concept non validé, sans remplacer les logos existants, APK, stickers ni documents. Le service d'assistance et ses informations légitimes restent inchangés.
+Relevé CI de la révision éditoriale af25f9b7 : 6 workflows, 11 jobs, fondation Web 143433935474 SUCCESS, 10 jobs en cours, zéro échec terminé au relevé. Rendu visuel exhaustif non vérifié. Les 55/55 B7 et 15/15 B8 ciblés sont capitalisés mais ne qualifient pas la refonte. Cette passe est exclusivement documentaire, aucun nouveau workflow déclenché intentionnellement, aucun changement de code, signature ou juridique.
