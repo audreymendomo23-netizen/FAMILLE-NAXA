@@ -21,8 +21,11 @@ const results=await Promise.all(cases.map(async([id,url,body,expected,origin])=>
  const payload=await res.json().catch(()=>null);
  const revision=mode==="web"?res.headers.get("X-Loyable-Relay-Revision"):null;
  const expectedRevision=mode==="web"?"cf-relay-v4":null;
- const pass=res.status===expected&&(expected!==200||payload?.ok===true&&Array.isArray(payload?.data?.rows))&&(mode!=="web"||revision===expectedRevision);
- return {id,status:res.status,expected,...(mode==="web"?{revision,expectedRevision}:{}),pass};
+ const cacheControl=res.headers.get("cache-control")??"";
+ const cacheStatus=res.headers.get("cf-cache-status")??"";
+ const cacheSafe=cacheControl.split(",").some(x=>x.trim().toLowerCase()==="no-store")&&!/^(HIT|STALE|UPDATING|REVALIDATED)$/i.test(cacheStatus)&&!res.headers.has("age");
+ const pass=(mode!=="web"||cacheSafe)&&res.status===expected&&(expected!==200||payload?.ok===true&&Array.isArray(payload?.data?.rows))&&(mode!=="web"||revision===expectedRevision);
+ return {id,status:res.status,expected,...(mode==="web"?{revision,expectedRevision,cacheControl,cacheStatus,cacheSafe}:{}),pass};
  }catch{return {id,status:"network_error",expected,pass:false};}
 }));
 for(const row of results)console.log(JSON.stringify(row));
