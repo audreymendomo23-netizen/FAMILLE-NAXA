@@ -92,7 +92,21 @@ test("CAP36 marketplace progressive search and strict actual rows",async()=>{con
 test("CAP36 marketplace gateway proof binds input and expires",async()=>{const secret="a".repeat(40),p={message:"studio",criteria:{}},now=Date.parse("2026-11-30T12:00:00Z");const signed=await signMarket(secret,"192.0.2.1",p,now);assert.equal(await verifyMarket(secret,signed,p,now),true);assert.equal(await verifyMarket(secret,signed,{...p,message:"changed"},now),false);assert.equal(await verifyMarket(secret,signed,p,now+61000),false);assert.equal(await verifyMarket("b".repeat(40),signed,p,now),false);assert.equal((await signMarket(secret,"192.0.2.1",p,now)).key,signed.key);assert.notEqual((await signMarket(secret,"192.0.2.1",p,now+86400000)).key,signed.key);assert.ok(!JSON.stringify(signed).includes("192.0.2.1"))});
 
 import {suggestCriteria} from "./market-ai.mjs";
-test("CAP36 public Gemini only proposes valid filters, requires confirmation and quota",async()=>{const opts={enabled:true,apiKey:"fake",reserve:async()=>true,fetcher:async()=>aiResponse({property_type:"studio"})};assert.deepEqual(await suggestCriteria("studio",{},opts),{property_type:"studio"});assert.equal(interpret("Confirmer",{property_type:"studio"}).intent,"search");assert.equal(await suggestCriteria("studio",{}, {...opts,reserve:async()=>false}),null);assert.equal(await suggestCriteria("studio",{}, {...opts,fetcher:async()=>aiResponse({listing_id:"fake"})}),null);assert.equal(await suggestCriteria("a@example.com",{},opts),null);});
+test("CAP36 public Gemini only proposes valid filters, requires confirmation and quota",async()=>{const opts={enabled:true,apiKey:"fake",reserve:async()=>true,fetcher:async()=>aiResponse({property_type:"studio"})};assert.deepEqual(await suggestCriteria("studio",{},opts),{property_type:"studio"});assert.equal(interpret("Confirmer",{property_type:"studio"}).intent,"search");assert.equal(await suggestCriteria("studio",{}, {...opts,reserve:async()=>false}),null);assert.equal(await suggestCriteria("studio",{}, {...opts,fetcher:async()=>aiResponse({listing_id:"fake"})}),null);assert.equal(await suggestCriteria("a@example.com",{},opts),null);
+ const complex="Je souhaite habiter dans la capitale économique du Cameroun et consacrer cent mille francs CFA par mois.";
+ const propose=criteria=>({...opts,fetcher:async()=>aiResponse(criteria)});
+ const exact={city:"Douala",max_rent:100000};
+ assert.deepEqual(await suggestCriteria(complex,{},propose({...exact,bedrooms:1})),exact);
+ assert.equal(await suggestCriteria(complex,{},propose({bedrooms:1})),null);
+ assert.deepEqual(await suggestCriteria(complex,{bedrooms:2},propose({...exact,bedrooms:1})),{bedrooms:2,...exact});
+ assert.deepEqual(await suggestCriteria("Je souhaite deux chambres",{},propose({bedrooms:2})),{bedrooms:2});
+ assert.equal(await suggestCriteria("Je souhaite deux chambres",{},propose({bedrooms:1})),null);
+ for(const message of ["sans chambre","2-3 chambres","deux ou trois chambres","au moins deux chambres","between 2 and 3 bedrooms","one or two bedrooms"])assert.equal(await suggestCriteria(message,{},propose({bedrooms:2})),null,message);
+ assert.deepEqual(await suggestCriteria("Je souhaite habiter dans la capitale économique du Cameroun",{city:"Yaoundé",neighborhood:"Bastos",bedrooms:2},propose({city:"Douala"})),{city:"Douala",bedrooms:2});
+ let reserved=0;assert.equal(await suggestCriteria("nouvelle recherche",{bedrooms:1},{...opts,reserve:async()=>{reserved++;return true}}),null);assert.equal(reserved,0);
+ assert.deepEqual(interpret("nouvelle recherche",{bedrooms:1}),{criteria:{},intent:"clarify"});
+ assert.deepEqual((await marketReply("Confirmer",exact,async()=>({rows:[],has_more:false}))).criteria,exact);
+});
 
 import {canonicalIp} from "./market-ai-proof.mjs";
 test("CAP36 public quota canonicalizes IPv4 and IPv6 spellings",()=>{assert.equal(canonicalIp("2001:DB8::1"),canonicalIp("2001:0db8:0:0:0:0:0:1"));assert.equal(canonicalIp("::ffff:192.0.2.1"),canonicalIp("192.0.2.1"));for(const invalid of ["999.2.3.4","2001:::1","192.0.2.01","2001::1::2"])assert.throws(()=>canonicalIp(invalid));});
