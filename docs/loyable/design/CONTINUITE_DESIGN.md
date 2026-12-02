@@ -107,3 +107,21 @@ Instructions du porteur :
 - Remplacer la phrase du footer prévue à la décision n°5 par le texte exact : « Recherchez et consultez gratuitement les annonces, contactez le bailleur et vérifiez le logement avant tout engagement. »
 - Cette formulation remplace la précédente (« Consultez les annonces, contactez le bailleur et vérifiez le logement avant tout engagement. »). Conserver le centrage, la suppression du titre « Aide » et les autres éléments graphiques existants.
 - Statut : décision enregistrée, non appliquée. La collecte des décisions demeure ouverte ; aucune modification applicative, aucune recette, aucun déploiement avant ordre explicite du porteur.
+
+## 02/12/2026 — Décisions n°7 et n°8 : restauration du CTA et support client FAQ
+
+### Décision n°7 — Restauration exacte du bouton de conversation
+- Supprimer le petit bouton vert « Trouve rapidement ici » actuellement placé sous la bulle de conversation jaune.
+- Restaurer le bouton original « Démarrer la conversation » sous le texte fixe « Décrivez le logement que vous recherchez et votre budget. », dans la section « Trouver plus facilement » régie par la décision n°3.
+- Restaurer exactement son ancien emplacement, ses dimensions, sa police, sa couleur, son style et son comportement, en prenant pour référence le code antérieur au commit f166638e2ab1c0a46d1f90b7e55be6f126ae987f. Ne pas réinventer son design.
+- Le bouton ouvre l'assistant conversationnel immobilier existant. Conserver la bulle jaune et son fonctionnement ; ne supprimer ni l'assistant ni ses contrôles existants.
+- Cette décision annule uniquement le déplacement et le changement de libellé du bouton décidés précédemment.
+
+### Décision n°8 — Livechat du support client NAXA sur la page FAQ
+- Créer exclusivement sur la page FAQ un widget de messagerie vert, cohérent avec la direction graphique du Marketplace, doté d'une animation élégante et douce.
+- Afficher sous le widget, successivement et toutes les 5 secondes, les trois phrases : « Besoin d’assistance ? », « NAXA est ici ! », « Parler à un conseiller… ». Orthographe et typographie normalisées conformément à la reformulation présentée au porteur.
+- Reprendre le principe d'animation du header : apparition douce des textes puis mouvement continu très lent jusqu'à la prochaine alternance ; préserver la stabilité de la mise en page et les préférences de réduction du mouvement. Une légère pulsation non agressive de la bulle verte est une proposition graphique, non une exigence distincte.
+- Connecter le livechat au véritable support client NAXA pour permettre de parler à un conseiller humain. Identifier et vérifier le dispositif de support existant, ses accès et sa disponibilité avant intégration. Ne pas simuler une connexion, inventer un service actif ou utiliser l'assistant immobilier comme substitut.
+- Distinction obligatoire : bulle jaune du Marketplace = assistant immobilier existant ; widget vert de la FAQ = assistance clientèle NAXA. Aucun changement des autres applications ni du métier immobilier. Si la connexion nécessite une configuration externe ou une intervention hors périmètre, documenter le blocage avant d'agir au-delà du mandat.
+
+**État du checkpoint :** décisions n°1, n°2, n°3 (complément photographique inclus), n°5, n°6, n°7 et n°8 consignées ; aucune décision n°4 distincte communiquée. Les propositions graphiques non expressément approuvées restent identifiées comme telles. Aucun code applicatif modifié, aucune recette lancée, aucun déploiement initié. Collecte ouverte ; attendre l'ordre explicite d'exécution.
