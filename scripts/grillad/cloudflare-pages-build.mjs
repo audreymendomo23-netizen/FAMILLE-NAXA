@@ -10,9 +10,12 @@ export function validate(env){
    if(claims?.role==='service_role')throw Error('PRIVATE_WEB_CONFIG');
   }
  }
+ const replay=env.VITE_GRILLAD_HOSTED_REPLAY==='1';
+ const pinnedReplay='https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/grillad-replay';
+ if(replay&&(env.GITHUB_ACTIONS!=='true'||env.GITHUB_REPOSITORY!=='audreymendomo23-netizen/FAMILLE-NAXA'||env.GITHUB_REF!=='refs/heads/work/grillad-foundation-20261127'||env.VITE_GRILLAD_API_URL!==pinnedReplay))throw Error('GRILLAD_REPLAY_CI_ONLY');
  if(env.VITE_GRILLAD_API_URL){
   const u=new URL(env.VITE_GRILLAD_API_URL);
-  if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||u.port||!u.hostname.endsWith('.supabase.co')||u.pathname!=='/functions/v1/grillad')throw Error('GRILLAD_API_SCOPE');
+  if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||u.port||!u.hostname.endsWith('.supabase.co')||(!replay&&u.pathname!=='/functions/v1/grillad'))throw Error('GRILLAD_API_SCOPE');
  }
  if(env.GRILLAD_RELEASE==='1')throw Error('GRILLAD_RELEASE_BLOCKED_UNTIL_REAL_AUTH_AND_BACKEND');
 }

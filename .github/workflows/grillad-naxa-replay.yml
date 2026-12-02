@@ -1,12 +1,15 @@
-name: GRILLAD — NAXA Replay E2E (real Auth, no production)
+name: GRILLAD — hosted Replay E2E (dedicated fixtures only)
 on:
   push:
     branches: [work/grillad-foundation-20261127]
     paths:
       - '.github/workflows/grillad-naxa-replay.yml'
       - 'scripts/grillad/replay-preflight.mjs'
+      - 'scripts/grillad/cloudflare-pages-build.mjs'
+      - 'apps/web/grillad/src/connected-api.mjs'
       - 'apps/web/grillad/e2e-replay/**'
       - 'apps/web/grillad/playwright.replay.config.ts'
+      - 'supabase/functions/grillad-replay/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,17 +17,10 @@ concurrency:
   group: grillad-naxa-replay
   cancel-in-progress: false
 jobs:
-  replay:
-    name: NAXA Replay — real accounts / Chromium
+  endpoint-guards:
+    name: Hosted Replay — endpoint and CORS guards
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    env:
-      NAXA_STORAGE_E2E_URL: ${{ secrets.NAXA_STORAGE_E2E_URL || vars.NAXA_STORAGE_E2E_URL }}
-      NAXA_STORAGE_E2E_ANON_KEY: ${{ secrets.NAXA_STORAGE_E2E_ANON_KEY || vars.NAXA_STORAGE_E2E_ANON_KEY }}
-      NAXA_REPLAY_GRILLAD_OWNER_PHONE: ${{ secrets.NAXA_REPLAY_GRILLAD_OWNER_PHONE }}
-      NAXA_REPLAY_GRILLAD_OWNER_PASSWORD: ${{ secrets.NAXA_REPLAY_GRILLAD_OWNER_PASSWORD }}
-      NAXA_REPLAY_GRILLAD_SELLER_PHONE: ${{ secrets.NAXA_REPLAY_GRILLAD_SELLER_PHONE }}
-      NAXA_REPLAY_GRILLAD_SELLER_PASSWORD: ${{ secrets.NAXA_REPLAY_GRILLAD_SELLER_PASSWORD }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,25 +28,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Diagnose Replay configuration availability (names only)
-        env:
-          REPLAY_URL_SECRET_PRESENT: ${{ secrets.NAXA_STORAGE_E2E_URL != '' }}
-          REPLAY_URL_VARIABLE_PRESENT: ${{ vars.NAXA_STORAGE_E2E_URL != '' }}
-          REPLAY_KEY_SECRET_PRESENT: ${{ secrets.NAXA_STORAGE_E2E_ANON_KEY != '' }}
-          REPLAY_KEY_VARIABLE_PRESENT: ${{ vars.NAXA_STORAGE_E2E_ANON_KEY != '' }}
-        run: |
-          node --input-type=module <<'NODE'
-          const names = ['NAXA_STORAGE_E2E_URL','NAXA_STORAGE_E2E_ANON_KEY','NAXA_REPLAY_GRILLAD_OWNER_PHONE','NAXA_REPLAY_GRILLAD_OWNER_PASSWORD','NAXA_REPLAY_GRILLAD_SELLER_PHONE','NAXA_REPLAY_GRILLAD_SELLER_PASSWORD'];
-          for (const name of names) console.log(name + ': ' + (process.env[name]?.trim() ? 'AVAILABLE' : 'UNAVAILABLE'));
-          for (const kind of ['URL','KEY']) for (const source of ['SECRET','VARIABLE']) {
-            const name = 'REPLAY_' + kind + '_' + source + '_PRESENT';
-            console.log(name + ': ' + (process.env[name] === 'true' ? 'YES' : 'NO'));
-          }
-          NODE
-      - name: Fail closed unless authorized NAXA Replay is available
-        run: node scripts/grillad/replay-preflight.mjs
+      - run: node scripts/grillad/replay-preflight.mjs guards
+  replay:
+    name: Hosted Replay — real accounts / Chromium
+    needs: endpoint-guards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GRILLAD_HOSTED_REPLAY_PUBLIC_KEY: ${{ secrets.GRILLAD_HOSTED_REPLAY_PUBLIC_KEY || vars.GRILLAD_HOSTED_REPLAY_PUBLIC_KEY }}
+      GRILLAD_HOSTED_REPLAY_OWNER_PHONE: ${{ secrets.GRILLAD_HOSTED_REPLAY_OWNER_PHONE }}
+      GRILLAD_HOSTED_REPLAY_OWNER_PASSWORD: ${{ secrets.GRILLAD_HOSTED_REPLAY_OWNER_PASSWORD }}
+      GRILLAD_HOSTED_REPLAY_SELLER_PHONE: ${{ secrets.GRILLAD_HOSTED_REPLAY_SELLER_PHONE }}
+      GRILLAD_HOSTED_REPLAY_SELLER_PASSWORD: ${{ secrets.GRILLAD_HOSTED_REPLAY_SELLER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fail closed unless dedicated hosted fixtures are ready
+        run: node scripts/grillad/replay-preflight.mjs accounts
       - run: npm install --workspace @famille/grillad-web --include-workspace-root=false --ignore-scripts
       - run: npx --workspace @famille/grillad-web playwright install --with-deps chromium
       - run: node scripts/grillad/cloudflare-pages-build.mjs
-      - name: Real Replay browser login and database-backed permissions (no interception)
+      - name: Real hosted Replay browser login and database-backed permissions (no interception)
         run: npm exec --workspace @famille/grillad-web -- playwright test --config playwright.replay.config.ts

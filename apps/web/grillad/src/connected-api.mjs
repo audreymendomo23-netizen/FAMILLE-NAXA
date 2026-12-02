@@ -1,4 +1,5 @@
-export function configuredEndpoint(url,key){if(!url||!key)return false;try{const u=new URL(url);if(u.protocol!=='https:'||!u.hostname.endsWith('.supabase.co')||u.pathname!=='/functions/v1/grillad'||u.username||u.password||u.port||u.search||u.hash)return false;if(key.startsWith('sb_publishable_'))return true;const payload=JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));return payload.role==='anon'}catch{return false}}
+const hostedReplay='https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/grillad-replay';
+export function configuredEndpoint(url,key){if(!url||!key)return false;try{const u=new URL(url);if(u.protocol!=='https:'||!u.hostname.endsWith('.supabase.co')||(u.pathname!=='/functions/v1/grillad'&&!(u.href===hostedReplay&&import.meta.env?.VITE_GRILLAD_HOSTED_REPLAY==='1'&&globalThis.location?.origin==='http://127.0.0.1:4181'))||u.username||u.password||u.port||u.search||u.hash)return false;if(key.startsWith('sb_publishable_'))return true;const payload=JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));return payload.role==='anon'}catch{return false}}
 export class ApiError extends Error{constructor(status,code){super(code);this.status=status}}
 
 function sameEvent(receiptId, requestId) {

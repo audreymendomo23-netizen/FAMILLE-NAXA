@@ -46,3 +46,5 @@ test('offline cancellation requires an exact tombstone or a receipt for the alre
   assert.deepEqual(await send(cancelled), cancelled);
   assert.deepEqual(await send(committed), committed);
 });
+
+test('ordinary builds reject hosted replay route',()=>assert.equal(configuredEndpoint('https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/grillad-replay',key),false));
