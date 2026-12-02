@@ -1,6 +1,6 @@
 # LOYABLE — Document de continuité produit et technique
 
-> Version : 1.18 — charte architecturale et banque d’images  
+> Version : 1.19 — refonte photographique Web, Marketplace et Android  
 > Date de mise à jour : 2 décembre 2026 — B7 qualifié, B8 ouvert  
 > Dépôt : `audreymendomo23-netizen/FAMILLE-NAXA`  
 > Branche documentaire : `work/loyable-capitalisation-20261129`  
@@ -30,6 +30,8 @@
 **Directive design prioritaire : zéro carte graphique et zéro esthétique de template IA.** Remplacer la passe 1 par surfaces continues, navigation éditoriale, listes immobilières, Android sans Card et assistant textuel ; ne pas reconstruire les verts métier. Refonte à qualifier sur le SHA courant.
 
 **Charte UI/UX contraignante :** [architecture éditoriale](design/CHARTE_UI_UX.md) et [réception des images](design/images/README.md). Aucun visuel ni logo de remplacement validé à ce stade. Préserver la direction sans cartes ; ne pas confondre la fonctionnalité IA existante avec des références décoratives au développement par IA.
+
+**Refonte active :** 12 images reçues, 4 intégrées en illustration hors données métier ; charte sans cartes maintenue. Nouveau logo en attente de choix ; droits photos et rendu réel à vérifier. Campagne af25f9b7 : cinq workflows verts, Firebase rouge HTTP429 Maven (réseau). Voir dernière section de refonte.
 
 ## 0. HISTORIQUE DU POINT DE REPRISE — 29 novembre 2026 (ne plus utiliser comme statut actuel)
 
@@ -2703,3 +2705,7 @@ CI du nouveau SHA et vérification visuelle réelle restent à constater. B7 55/
 ## 02/12/2026 — Direction artistique et réception des images
 Directive porteur réitérée : zéro carte graphique, aucune référence décorative au développement par IA. Charte normative créée dans docs/loyable/design/CHARTE_UI_UX.md ; dossier de réception docs/loyable/design/images/ créé avec README. Aucun original reçu à cette date ; pas d'image fictive intégrée. Le porteur fournira les photos ; vérifier droits et confidentialité. Nouveau logo proposé comme concept non validé, sans remplacer les logos existants, APK, stickers ni documents. Le service d'assistance et ses informations légitimes restent inchangés.
 Relevé CI de la révision éditoriale af25f9b7 : 6 workflows, 11 jobs, fondation Web 143433935474 SUCCESS, 10 jobs en cours, zéro échec terminé au relevé. Rendu visuel exhaustif non vérifié. Les 55/55 B7 et 15/15 B8 ciblés sont capitalisés mais ne qualifient pas la refonte. Cette passe est exclusivement documentaire, aucun nouveau workflow déclenché intentionnellement, aucun changement de code, signature ou juridique.
+
+## 02/12/2026 — refonte application + Marketplace : photographie éditoriale
+Mandat porteur : lancer la refonte de l'application et du Marketplace, respecter strictement l'interdiction des cartes graphiques et l'esthétique architecturale. Dossier apps/web/loyable/design-assets/photos/ : 12 JFIF reçus (origine head a3b9ea32), inspection visuelle des 12 fichiers. Quatre sélectionnés, copies de blobs Git exactes vers public/images/editorial : (61) intérieur lumière 563×452 (accueil), (3) façade contemporaine 350×280 (Marketplace), (8) salon matières 486×391 (section éditoriale Marketplace), (1) cuisine bleue 557×441 (Android découverte). Originals conservés. (5) filigrane Alamy exclu, (2) très faible résolution exclu, 6 autres réservés. Droits des images fournies à confirmer par porteur avant publication commerciale ; aucun effacement de filigrane, aucune prétention HD, aucun faux bien. Mentions illustration localisées FR/EN/FF/AR ; ne jamais mélanger aux photos de vraies annonces. Pas d'image décorative dans les opérations métier. Assets Android déjà inclus par sourceSets public Web. Android photo décodée localement avec fallback sans image, login prioritaire devant découverte. Web desktop composition éditoriale asymétrique ; mobile formulaire en premier, recherche Marketplace à l'ancre, résultats réels inchangés, liste sans cartes, visuels à taille raisonnable, chargement différé hors premier écran. Retrait du texte redondant by NAXA de l'en-tête Web ; les logos binaires actuels et le logo NAXA du footer ne sont pas modifiés : aucun des quatre nouveaux logos n'a été choisi. Aucun changement de backend, handler, rôles, document juridique, signature, autre application.
+Audit révision précédente af25f9b7 : 5/6 workflows SUCCESS (fondation Web/Android, Auth, Chromium, Android émulateur et natif), Firebase 46873608270 job143434513258 FAILURE lors de résolution Maven Central HTTP429 sur nombreuses dépendances, avant preuve du build configuré. Cause réseau démontrée, ne pas modifier les dépendances sur ce seul constat. B7 55/55 et B8 15/15 acquis historiques, nouvelle révision design à qualifier avec les workflows existants, pas de lancement manuel supplémentaire ni déclaration de vert anticipée. Contrôle visuel navigateur/Android et droits de publication encore requis. Ne pas modifier le clone Windows pendant la signature active.

@@ -11,6 +11,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -123,7 +125,7 @@ class MainActivity:ComponentActivity(){
  if(s==null||s.mustChange){
  Text(tr(if(s?.mustChange==true)"change_password_explainer" else if(recovery)"recovery_explainer" else "login_subtitle"))
  if(s==null&&restoreRetry)TextButton(onClick={restoreAttempt++},enabled=!busy){Text(when(locale){"en"->"Retry saved session";"ff-CM"->"Fuɗɗito naatugol";else->"Réessayer la session enregistrée"})}
- if(s==null){LoyableModule{B5PublicMarketplace(api,locale)};LoyableModule{LoyableFaq(locale)}}
+ 
  if(s==null)OutlinedTextField(identifier,{identifier=it.uppercase()},label={Text(tr("login_identifier"))},placeholder={Text("LY-000000")},singleLine=true,modifier=Modifier.fillMaxWidth())
 
  if(recovery&&s==null)OutlinedTextField(note,{note=it.take(500)},label={Text(tr("recovery_note"))},modifier=Modifier.fillMaxWidth())
@@ -134,6 +136,7 @@ class MainActivity:ComponentActivity(){
  }
  Button(onClick={submit()},enabled=!busy&&(if(s?.mustChange==true)password.isNotBlank()&&next.length>=10&&next==confirm else identifier.isNotBlank()&&(recovery||password.isNotBlank())),colors=ButtonDefaults.buttonColors(containerColor=colors.tertiary,contentColor=colors.onTertiary),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){if(busy)CircularProgressIndicator(Modifier.size(20.dp))else Text(tr(if(s?.mustChange==true)"save_password" else if(recovery)"send_recovery" else "sign_in"))}
  if(s==null)TextButton(onClick={recovery=!recovery;password="";message=""},enabled=!busy){Text(tr(if(recovery)"back_to_login" else "forgot_password"))}
+ if(s==null){LoyableModule{LoyableEditorialPhoto(locale)};LoyableModule{B5PublicMarketplace(api,locale)};LoyableModule{LoyableFaq(locale)}}
  }else if(!s.legalAccepted){
  Text(f.getValue("legal"))
  docs.forEach{d->val kind=d.getString("kind");Text(f.getValue(kind),style=MaterialTheme.typography.titleMedium);Text(d.getString("body"));Row(verticalAlignment=Alignment.CenterVertically){Checkbox(kind in consent,{checked->consent=if(checked)consent+kind else consent-kind});Text(f.getValue("accept"))}}
@@ -194,4 +197,15 @@ class MainActivity:ComponentActivity(){
   }
  },modifier=Modifier.fillMaxWidth()){Text(t.getValue(if(enrolled)"local_pin_unlock" else "local_pin_create"))}
  if(message.isNotBlank())Text(message,color=MaterialTheme.colorScheme.error)
+}
+
+@Composable private fun LoyableEditorialPhoto(locale:String){
+ val context=LocalContext.current
+ val photograph=remember(context){
+  runCatching{context.assets.open("images/editorial/cuisine-bleue.jpg").use{android.graphics.BitmapFactory.decodeStream(it)?.asImageBitmap()}}.getOrNull()
+ }
+ if(photograph!=null){
+  Image(bitmap=photograph,contentDescription=null,modifier=Modifier.fillMaxWidth().aspectRatio(557f/441f),contentScale=ContentScale.Fit)
+  Text(when(locale){"en"->"Illustrative photograph";"ar"->"صورة توضيحية";"ff-CM"->"Natal hollirgal";else->"Photographie d’illustration"},style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+ }
 }

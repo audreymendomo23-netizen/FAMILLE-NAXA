@@ -139,3 +139,18 @@ nav>button[aria-pressed=true]{color:var(--primary);border-block-end-color:var(--
 @media(min-width:960px){.public-shell{column-gap:clamp(32px,6vw,84px)}.public-shell>.main-panel{position:static;padding-block-start:18px;padding-inline-start:clamp(24px,4vw,48px);border-inline-start:1px solid var(--line)}.workspace-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(28px,4vw,58px);align-items:start}.workspace-index{position:sticky;top:20px;padding-inline-end:18px;border-inline-end:1px solid var(--line)}}
 @media(max-width:959px){.public-shell>.main-panel{border-block-start:1px solid var(--line)}.workspace-index nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:18px;margin-block-end:24px;border-block-end:1px solid var(--line)}.workspace-index a{flex-shrink:0;border:0}}
 @media(max-width:480px){main{padding-inline:16px}.loyable-header{min-block-size:68px;margin-block-end:22px;padding-block:10px}}
+
+/* Photographic editorial composition. No images in transactional workspaces. */
+.discovery-photograph{margin:26px 0 0;max-inline-size:563px}
+.discovery-photograph img{display:block;inline-size:100%;block-size:auto;aspect-ratio:563/452;object-fit:cover}
+.discovery-photograph figcaption,.market-editorial-image figcaption,.market-editorial-end figcaption{margin-block-start:7px;color:var(--muted);font-size:.76rem}
+.public-shell .discovery-intro{border:0;padding-block:0 18px;margin-block-end:0}
+.public-shell .public-discovery{border:0}
+.public-shell .loyable-header{margin-block-end:18px}
+.workspace-content{font-variant-numeric:tabular-nums}
+.workspace-content h2,.workspace-content h3{font-variant-numeric:normal}
+.workspace-content .workspace-zone{padding-block-end:12px}
+.workspace-content section>nav{max-inline-size:100%}
+.workspace-content section>article:last-child{border-block-end:0}
+@media(min-width:960px){.public-shell{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.public-shell .main-panel{padding-block-start:16px}.public-shell .main-panel form{max-inline-size:440px}}
+@media(max-width:959px){.public-shell{display:flex;flex-direction:column;gap:20px}.public-shell .loyable-header{order:0;inline-size:100%;margin:0}.public-shell .main-panel{order:1;inline-size:100%;max-inline-size:560px;border:0;padding:0}.public-shell .public-discovery{order:2;inline-size:100%;max-inline-size:none;border-block-start:1px solid var(--line);padding-block-start:24px}.public-shell .main-panel h1{margin-block-end:16px}.discovery-photograph{max-inline-size:500px}}

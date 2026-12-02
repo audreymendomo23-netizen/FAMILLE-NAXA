@@ -86,3 +86,19 @@
 .market-ai-answer{border:0;border-block-start:1px solid var(--line);border-radius:0;padding:12px 0;margin:0}
 @media(max-width:900px){.market-header{margin-block-end:24px}}
 @media(max-width:480px){.market-root{padding-inline:16px}.market-header{min-block-size:68px;gap:10px}.market-grid>article{padding-block:16px}.market-root .market-card{grid-template-columns:minmax(0,108px) minmax(0,1fr);gap:12px}.market-listing-info{padding:0}.market-card strong{font-size:1.05rem}.market-card small{font-size:.8rem}.market-placeholder{font-size:.68rem}}
+
+/* Property photography is explicitly editorial, never part of the result dataset. */
+.market-editorial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,350px);gap:clamp(24px,5vw,80px);align-items:center;margin-block-end:30px}
+.market-editorial-copy h1{max-inline-size:18ch}
+.market-editorial-copy p{color:var(--muted);font-size:clamp(1rem,2vw,1.2rem);margin-block:18px 22px}
+.market-search-jump{font-weight:650;text-underline-offset:5px}
+.market-editorial-image,.market-editorial-end figure{margin:0;min-inline-size:0}
+.market-editorial-image img,.market-editorial-end img{display:block;inline-size:100%;block-size:auto;object-fit:cover}
+.market-editorial-image img{aspect-ratio:350/280}
+.market-editorial-end img{aspect-ratio:486/391}
+.market-search{scroll-margin-block-start:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+.market-editorial-end{display:grid;grid-template-columns:minmax(0,486px) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px)}
+.market-editorial-end h2{max-inline-size:22ch;font-size:clamp(1.8rem,4vw,3rem);font-weight:600}
+.market-editorial-end a{font-weight:650;text-underline-offset:5px}
+@media(max-width:760px){.market-editorial{grid-template-columns:1fr;gap:20px}.market-editorial-image{max-inline-size:350px}.market-editorial-end{grid-template-columns:1fr;gap:20px}.market-editorial-end figure{max-inline-size:486px}.market-search{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.market-editorial-image{max-inline-size:100%}.market-search{grid-template-columns:1fr}.market-editorial-copy h1{font-size:clamp(2rem,9vw,3rem)}}
