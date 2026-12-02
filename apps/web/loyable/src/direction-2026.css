@@ -246,3 +246,18 @@ html{scroll-behavior:smooth}
 .market-root .market-contact-whatsapp-label{display:flex;align-items:center;gap:8px}
 .market-root .market-contact-whatsapp-label svg{inline-size:22px;block-size:22px;flex:none;color:#24854B}
 :root[data-theme=dark] .market-root .market-contact-whatsapp-label svg{color:#83D8A3}
+
+/* Requested secondary headers only: same image rotation/fade as the homepage. */
+.market-root .market-secondary-hero{position:relative;isolation:isolate;overflow:hidden;min-inline-size:0}
+.market-root .market-secondary-hero>.market-slideshow{position:absolute;inset:0;inline-size:100%;block-size:100%;margin:0;overflow:hidden;contain:layout paint;pointer-events:none;z-index:0}
+.market-root .market-secondary-hero>.market-slideshow .market-slide{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover;object-position:center}
+.market-root .market-secondary-hero:has(>.market-slideshow)::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(8,42,93,.70);pointer-events:none}
+.market-root .market-secondary-hero-copy{position:relative;z-index:2;min-inline-size:0;overflow-wrap:anywhere}
+.market-root .market-contact-hero .market-secondary-hero-copy{text-align:center}
+.market-root .market-contact-hero h1{margin-block:0 16px}
+.market-root .market-faq-intro:has(>.market-slideshow){max-inline-size:none;min-block-size:clamp(220px,30vw,360px);display:grid;align-items:center;padding:clamp(24px,6vw,72px);background:#082A5D;color:#fff;box-sizing:border-box}
+.market-root .market-faq-intro:has(>.market-slideshow) h1,.market-root .market-faq-intro:has(>.market-slideshow) p{color:#fff}
+.market-root .market-contact-hero:has(>.market-slideshow){min-block-size:clamp(220px,30vw,360px);display:grid;align-items:center;box-sizing:border-box}
+/* Balance footer columns so guidance is centered relative to the entire footer. */
+@media(min-width:601px){.market-root footer{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr)}.market-root footer>img{justify-self:end}}
+.market-root footer .market-footer-guidance{justify-self:stretch;text-align:center;min-inline-size:0}
