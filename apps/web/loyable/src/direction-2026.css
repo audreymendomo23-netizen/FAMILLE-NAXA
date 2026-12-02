@@ -200,3 +200,16 @@ html{scroll-behavior:smooth}
 :root[data-theme=dark] .market-root .market-contact-whatsapp{color:#83D8A3!important}
 @media(max-width:760px){.market-root .market-contact-columns{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media(prefers-contrast:more){.market-root .market-contact-nav a{border-color:currentColor}}
+/* Final responsive review: public marketplace only; retain original design tokens and typography. */
+.market-root,.market-root .market-header,.market-root .market-contact-page,.market-root .market-contact-columns>*,.market-root .market-faq-support-panel,.market-root .market-editorial-copy{min-inline-size:0;box-sizing:border-box}
+.market-root .market-hero-title-current,.market-root .market-hero-title-measure,.market-root .market-assist-title-current,.market-root .market-assist-title-measure,.market-root .market-faq-list summary{overflow-wrap:anywhere}
+.market-root .market-search>label,.market-root .market-search input,.market-root .market-contact-challenge{min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+.market-root .market-contact-challenge{overflow:auto}
+.market-root .market-contact-form button:disabled{opacity:.65;cursor:not-allowed}
+.market-root .market-ai-panel{max-block-size:min(680px,calc(100dvh - 100px));overflow-y:auto;overscroll-behavior:contain}
+.market-root .market-ai-log{flex:1 1 auto;min-block-size:48px}
+.market-root .market-faq-support-panel>header{min-inline-size:0}
+.market-root .market-support-body{min-inline-size:0;overflow-wrap:anywhere}
+.market-root .market-contact-form [role="alert"]{overflow-wrap:anywhere}
+@media(max-width:900px){.market-root .market-header nav{min-inline-size:0}.market-root .market-contact-nav:not(.market-contact-nav-positioned){padding-block:0 4px}.market-root .market-contact-nav a{max-inline-size:100%;white-space:normal;text-align:center}}
+@media(max-width:480px){.market-root .market-header .market-brand-frame{min-inline-size:0;max-inline-size:100%}.market-root .market-header .market-brand-frame img{max-inline-size:100%}.market-root .market-header nav{gap:6px 8px}.market-root .market-header nav a{padding-inline:8px}.market-root .market-contact-form{padding:16px}.market-root .market-faq-support-panel{max-inline-size:100%}.market-root .market-ai-panel form{flex-wrap:wrap}.market-root .market-ai-panel form textarea{flex-basis:100%}.market-root .market-ai-panel form button{margin-inline-start:auto}}

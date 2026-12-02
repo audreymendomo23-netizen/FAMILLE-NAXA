@@ -5,6 +5,7 @@ import {MarketHeroSlideshow,MarketEditorialSlideshow,useMarketRotation} from "./
 import {MarketPublicFaq} from "./market-public-faq";
 import {MarketContact,MarketContactLink} from "./market-contact";
 import {useMarketScroll} from "./market-scroll";
+import {getTurnstile,loadMarketChallenge} from "./market-turnstile";
 import {marketplaceCanonical,downloadMarketplaceSticker} from "./marketplace-sticker.mjs";
 type Row=Record<string,any>;
 type Locale="fr"|"en"|"ar"|"ff-CM";
@@ -22,10 +23,6 @@ ar:[["مسكنك القادم يبدأ هنا.","ابحث مجانًا دون ا
 "ff-CM":[["Suudu maa arooru fuɗɗoto ɗoo.","Yiilaw e jam, tawa a yoɓataa."],["Yiilaw e ndimaagu. Suɓo e jam.","Feññingol cuudi e ceede maa."],["Yillo suudu tawo, caggal ɗum suɓo.","Hoto yoɓu hade yiyde suudu."],["Hoolaare fuɗɗoto e laaɓal.","Ƴeewto humpito suudu hade jaɓde."],["Cuɓe keewɗe, caɗeele famɗe.","Jokkondir e joom cuudi ɗi."],["Kisal maa ko adannde.","Ƴeewto suudu e innde mo njokkondirtaa."]]
 };
 function Gallery({id,cover=false}:{id:string,cover?:boolean}){const [pics,setPics]=useState<Row[]>([]);useEffect(()=>{let live=true;setPics([]);ask("n6_public_photo",{listing_id:id}).then(async r=>{const rows=Array.isArray(r.rows)?r.rows.slice(0,cover?1:6):[];const images=await Promise.all(rows.map(async p=>{try{return await ask("n6_public_photo",{listing_id:id,photo_id:p.id})}catch{return null}}));if(live)setPics(images.filter(p=>p&&["image/jpeg","image/png"].includes(p.mime)&&typeof p.content==="string"))}).catch(()=>{});return()=>{live=false}},[id,cover]);return <div className={"market-photos "+(cover?"cover":"")}>{pics.length?pics.map(p=><img key={p.id} alt="Photo du logement" loading="lazy" src={"data:"+p.mime+";base64,"+p.content}/>):<div className="market-placeholder">LOYABLE · Photo non disponible</div>}</div>}
-type TurnstileApi={render:(target:HTMLElement,options:Record<string,unknown>)=>string,remove:(id:string)=>void,reset:(id:string)=>void};
-const getTurnstile=()=> (window as Window & {turnstile?:TurnstileApi}).turnstile;
-let turnstileLoad:Promise<TurnstileApi>|null=null;
-function loadMarketChallenge(){if(getTurnstile())return Promise.resolve(getTurnstile()!);if(!turnstileLoad)turnstileLoad=new Promise<TurnstileApi>((resolve,reject)=>{const script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;const timeout=window.setTimeout(()=>{script.remove();reject(Error("challenge timeout"))},10000);script.onload=()=>{window.clearTimeout(timeout);const api=getTurnstile();api?resolve(api):reject(Error("challenge"))};script.onerror=()=>{window.clearTimeout(timeout);script.remove();reject(Error("challenge"))};document.head.appendChild(script)}).catch(e=>{turnstileLoad=null;throw e});return turnstileLoad;}
 function MarketAssistant({locale,onDetail}:{locale:Locale,onDetail:(id:string)=>void}){
  const [open,O]=useState(false),[input,I]=useState(""),[criteria,C]=useState<Row>({}),[pending,Pending]=useState<Row|null>(null),[turns,T]=useState<Row[]>([]),[remaining,L]=useState<number|null>(null),[aiConsent,AIConsent]=useState(false),[busy,B]=useState(false);const lock=useRef(false),widget=useRef<HTMLDivElement>(null),launcher=useRef<HTMLButtonElement>(null),field=useRef<HTMLTextAreaElement>(null),bottom=useRef<HTMLDivElement>(null);
  const siteKey=String(import.meta.env.VITE_LOYABLE_MARKET_AI_TURNSTILE_SITE_KEY??"");const challengeNode=useRef<HTMLDivElement>(null),challengeId=useRef<string|null>(null);const [challengeToken,ChallengeToken]=useState(""),[challengeError,ChallengeError]=useState(false);

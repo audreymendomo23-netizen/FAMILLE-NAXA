@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {handleMarketContact} from "../../../apps/web/loyable/src/market-contact-server.mjs";
+const origin="https://review.example.test",now=Date.parse("2026-12-02T12:00:00Z"),env={LOYABLE_CONTACT_CF_ACCOUNT_ID:"a".repeat(32),LOYABLE_CONTACT_CF_EMAIL_TOKEN:"b".repeat(32),LOYABLE_CONTACT_FROM:"contact@naxa.cm",LOYABLE_MARKET_AI_TURNSTILE_SECRET:"fixture-only"},body={name:"Synthetic Visitor",email:"visitor@example.test",phone:"",reason:19,message:"Synthetic test",challenge_token:"fixture"};
+const make=(patch={},headers={},method="POST")=>new Request(origin+"/market-contact",{method,headers:{origin,"content-type":"application/json",...headers},body:JSON.stringify({...body,...patch})});
+let calls=[];const fake=(challenge={},email={})=>async(url,init)=>{calls.push({url,body:JSON.parse(init.body)});return Response.json(url.includes("siteverify")?{success:true,hostname:"review.example.test",action:"loyable_market_contact",challenge_ts:new Date(now).toISOString(),...challenge}:{success:true,result:{message_id:"fixture-id",delivered:["support@naxa.cm"],queued:[]},...email})};
+let r=await handleMarketContact(make(),{},fake(),now);assert.equal(r.status,503);assert.equal(calls.length,0);
+r=await handleMarketContact(make({}, {origin:"https://foreign.example"}),env,fake(),now);assert.equal(r.status,403);assert.equal(calls.length,0);
+r=await handleMarketContact(make({reason:99}),env,fake(),now);assert.equal(r.status,400);assert.equal(calls.length,0);
+r=await handleMarketContact(make({to:"attacker@example.test"}),env,fake(),now);assert.equal(r.status,400);
+r=await handleMarketContact(make({email:"a@b.test\r\nBcc: x@y.test"}),env,fake(),now);assert.equal(r.status,400);
+r=await handleMarketContact(make(),env,fake({action:"loyable_market_ai"}),now);assert.equal(r.status,403);assert.equal(calls.length,1);calls=[];
+r=await handleMarketContact(make(),env,fake({hostname:"wrong.test"}),now);assert.equal(r.status,403);assert.equal(calls.length,1);calls=[];
+r=await handleMarketContact(make(),env,fake({challenge_ts:new Date(now-301000).toISOString()}),now);assert.equal(r.status,403);assert.equal(calls.length,1);calls=[];
+r=await handleMarketContact(make(),env,fake({}, {success:false}),now);assert.equal(r.status,502);assert.equal((await r.json()).accepted,false);calls=[];
+r=await handleMarketContact(make(),env,fake({}, {result:{message_id:"fixture-id",permanent_bounces:["support@naxa.cm"]}}),now);assert.equal(r.status,502);calls=[];
+r=await handleMarketContact(make(),env,fake(),now);assert.equal(r.status,202);assert.equal((await r.json()).accepted,true);assert.equal(calls.length,2);assert.equal(calls[1].body.to,"support@naxa.cm");assert.equal(calls[1].body.from,"contact@naxa.cm");assert.ok(!JSON.stringify(calls[1].body).includes("fixture-only"));console.log("CONTACT CONTRACT: all assertions passed (synthetic transport; no real email sent)");
