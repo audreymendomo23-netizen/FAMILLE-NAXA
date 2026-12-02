@@ -285,3 +285,16 @@ Dans la conversation avec l'IA du Marketplace (bulle jaune) :
 - Demande du porteur : reprendre le mouvement du cœur JOBLY pour le widget IA (orbite n°6 conservée) et le livechat FAQ (vert conservé), descendre le widget IA de 8 px dans la limite de la zone sûre. Source JOBLY main app/page.tsx : départ mesuré depuis le logo, cible réelle, durée 2,65 s, courbe [0.16,1,0.3,1], échelle .94/1.06/1. Adaptation par Web Animations sans dépendance, trajectoire en coordonnées mesurées, une fois par affichage, FAQ au premier affichage de la cible, arrêt si interaction, pause, mouvement réduit ou changement d'affichage. Pas de changement des fonctions conversationnelles.
 - Reprise des retouches secondaires déjà demandées : suppression du surtitre Contact, titre centré, pied de page équilibré, diaporamas 5 s / fondu 1,25 s. Commit d'upload 5a8030cacbbad438fc1a4170f327d60cd56b1ab2 contient CONTACTEZ.jpeg, blob 5fbcc994910da3a8b8bce94261fd2ae72f4b491d, copié sans conversion dans design-assets/contact. Une seule image : fixe tant qu'une deuxième n'est pas fournie. Aucun fichier FAQ identifié dans l'arbre visible, aucune substitution. Zoho et logique livechat hors de ces changements.
 - Publication ciblée sur la branche LOYABLE, qualification hébergée à confirmer. Aucun autre projet modifié.
+
+## 02/12/2026 — Intégration des deux nouveaux commits photo
+- 018e1b3d46b0b2496a8b8ab0c0d886eb0d39db59 : 4 images CONTACTEZ NOUS (1 à 4).jpg à la racine. 1315938b7e7fe502637a2da2adfa01940b9b7333 : 4 images FAQ à la racine. Leurs fichiers n'étaient pas lus par les imports de MarketSectionSlideshow.
+- Correction par réutilisation des blobs Git exacts, sans conversion ni suppression des originaux, dans les répertoires consommés par l'application : 5 images Contact (les 4 nouvelles + CONTACTEZ.jpeg précédemment intégré), 4 images FAQ (y compris les deux fichiers FAQ (1) distincts). Correspondances :
+  - CONTACTEZ NOUS (1).jpg → design-assets/contact/photo-01.jpg (3c9b674fe4bfbfa3f37b624707cc358c721a4653).
+  - CONTACTEZ NOUS (2).jpg → design-assets/contact/photo-02.jpg (ea39ef420a09fc13bb35fbd7f0f4eb4ee6471c04).
+  - CONTACTEZ NOUS (3).jpg → design-assets/contact/photo-03.jpg (1a46503a140564b9dfd3f71be5f375b7d2047d03).
+  - CONTACTEZ NOUS (4).jpg → design-assets/contact/photo-04.jpg (e64c29ff29b99d9ef28342ddb8dc461917726680).
+  - FAQ (1).jpeg → design-assets/faq/photo-01.jpeg (14903283b24ee2f60a68bab409727c792f894084).
+  - FAQ (1).jpg → design-assets/faq/photo-02.jpg (63d9def6fb1b3f595af03fe72c18342929537c32).
+  - FAQ (2).jpeg → design-assets/faq/photo-03.jpeg (12a1893f7ba583f833c0fad1c523e6e5a19cb442).
+  - FAQ (3).jpeg → design-assets/faq/photo-04.jpeg (91914336193f2fd54471e2550b5ff6afe649f6bd).
+- Le moteur de diaporama existant conserve la cadence 5 s, le fondu 1,25 s, le décodage avant transition, la pause et le mouvement réduit. Aucune modification du widget ou des textes dans cette passe. Les originaux sont lourds (certaines images ~10 Mo) : contrôle du décodage et de la fluidité sur mobile nécessaire ; aucune compression non vérifiée effectuée. Déploiement Cloudflare déclenché par la branche de production, succès et rendu effectif à confirmer.
