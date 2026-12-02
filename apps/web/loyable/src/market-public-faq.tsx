@@ -1,5 +1,6 @@
 import React,{useState} from "react";
 import {MarketFaqSupport} from "./market-faq-support";
+import {MarketSectionSlideshow} from "./market-hero-slideshow";
 type Locale="fr"|"en"|"ar"|"ff-CM";
 // Public marketplace questions, separate from the authenticated account FAQ.
 // Fulfulde wording is a candidate for native-speaker review.
@@ -91,5 +92,5 @@ ar:{heading:"الأسئلة الشائعة",intro:"إجابات تساعدك ع�
 ;
 export function MarketPublicFaq({locale,paused}:{locale:Locale,paused:boolean}){
  const [query,setQuery]=useState("");const t=copy[locale];const q=query.trim().normalize("NFKC").toLocaleLowerCase(locale);const items=t.items.filter(([a,b])=>(a+" "+b).normalize("NFKC").toLocaleLowerCase(locale).includes(q));
- return <section className="market-public-faq" aria-labelledby="market-faq-title"><header className="market-faq-intro"><h1 id="market-faq-title">{t.heading}</h1><p>{t.intro}</p></header><label className="market-faq-search">{t.search}<input type="search" value={query} maxLength={120} onChange={e=>setQuery(e.target.value)}/></label><div className="market-faq-list">{items.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}{!items.length&&<p role="status">{t.empty}</p>}</div><MarketFaqSupport locale={locale} paused={paused}/></section>
+ return <section className="market-public-faq" aria-labelledby="market-faq-title"><header className="market-faq-intro market-secondary-hero"><MarketSectionSlideshow locale={locale} paused={paused} section="faq"/><div className="market-secondary-hero-copy"><h1 id="market-faq-title">{t.heading}</h1><p>{t.intro}</p></div></header><label className="market-faq-search">{t.search}<input type="search" value={query} maxLength={120} onChange={e=>setQuery(e.target.value)}/></label><div className="market-faq-list">{items.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}{!items.length&&<p role="status">{t.empty}</p>}</div><MarketFaqSupport locale={locale} paused={paused}/></section>
 }

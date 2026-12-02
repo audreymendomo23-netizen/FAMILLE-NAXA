@@ -1,3 +1,4 @@
+import {useMarketWidgetLanding} from "./market-widget-landing";
 import React,{useEffect,useRef,useState,useCallback} from "react";
 import {request} from "./session.mjs";
 import {useMarketRotation} from "./market-hero-slideshow";
@@ -13,6 +14,7 @@ export function MarketFaqSupport({locale,paused}:{locale:Locale;paused:boolean})
  const t=copy[locale],index=useMarketRotation(5000,3,paused);
  const [open,setOpen]=useState(false),[access,setAccess]=useState<"checking"|"ready"|"login"|"error">("checking"),[subject,setSubject]=useState(""),[message,setMessage]=useState(""),[ticket,setTicket]=useState<string|null>(null),[central,setCentral]=useState(false),[closed,setClosed]=useState(false),[messages,setMessages]=useState<Message[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState(false);
  const pending=useRef<{key:string;id:string}|null>(null),lock=useRef(false),launcher=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null),epoch=useRef(0);
+ useMarketWidgetLanding(launcher,paused);
  const resetAccess=useCallback(()=>{setAccess("login");setTicket(null);setMessages([]);setCentral(false);setClosed(false);setSubject("");setMessage("");pending.current=null},[]);
  const read=useCallback(async(id:string|null,version:number)=>{
   try{

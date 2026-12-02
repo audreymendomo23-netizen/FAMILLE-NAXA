@@ -18,3 +18,8 @@ function MarketPhotoRotation({locale,paused,photos,editorial=false}:{locale:Loca
 }
 export function MarketHeroSlideshow({locale,paused}:{locale:Locale,paused:boolean}){return <MarketPhotoRotation locale={locale} paused={paused} photos={slides}/>}
 export function MarketEditorialSlideshow({locale,paused}:{locale:Locale,paused:boolean}){return <MarketPhotoRotation locale={locale} paused={paused} photos={editorialSlides} editorial/>}
+
+// Dedicated, independently supplied header images; do not reuse homepage images as substitutes.
+const sectionPhotos={faq:import.meta.glob<string>("../design-assets/faq/*.{avif,jpg,jpeg,png,webp,AVIF,JPG,JPEG,PNG,WEBP}",{eager:true,query:"?url",import:"default"}),contact:import.meta.glob<string>("../design-assets/contact/*.{avif,jpg,jpeg,png,webp,AVIF,JPG,JPEG,PNG,WEBP}",{eager:true,query:"?url",import:"default"})};
+const headerPhotos={faq:Object.keys(sectionPhotos.faq).sort().map(key=>({src:sectionPhotos.faq[key]})),contact:Object.keys(sectionPhotos.contact).sort().map(key=>({src:sectionPhotos.contact[key]}))};
+export function MarketSectionSlideshow({locale,paused,section}:{locale:Locale,paused:boolean,section:"faq"|"contact"}){const photos=headerPhotos[section];return photos.length?<MarketPhotoRotation locale={locale} paused={paused||photos.length===1} photos={photos}/>:null}
