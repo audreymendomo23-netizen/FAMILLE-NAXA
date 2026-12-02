@@ -105,6 +105,8 @@ jobs:
           cat > apps/android/zipple/src/debug/AndroidManifest.xml <<'XML'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:networkSecurityConfig="@xml/zipple_ci_network"/></manifest>
           XML
+      - name: Prepare candidate native APKs before emulator and auth fixtures
+        run: bash docs/apps/zipple/n1/gradle-ci-retry.sh --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:assembleDebug :zipple:assembleDebugAndroidTest -PZIPPLE_API_URL=https://127.0.0.1:4443/gateway
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

@@ -125,7 +125,7 @@ test("B5-006 B5-008 objectives and training scoped lifecycle and validation",asy
   await manager.ok("workspace_write",write("work_state",{work_id:record.id,expected_state:"in_progress",state:"done"}));
   const saved=(await staff.ok("workspace_snapshot",{page})).rows.find(x=>x.id===record.id);assert.equal(saved.state,"done");assert.equal(saved.messages.length,1);
   assert.equal(Number(await scalar("select count(*) from zp_work_items where id=$1 and site_id=$2 and state='done'",[record.id,site])),1);
-  console.log("ZIPPLE_QA_CASE_PARTIAL "+(kind==="objective"?"B5-006":"B5-008")+" ASSIGNMENT_VALIDATION_SCOPE_PASS");
+  if(kind==="objective")console.log("ZIPPLE_QA_CASE_PARTIAL B5-006 ASSIGNMENT_VALIDATION_SCOPE_PASS");else console.log("ZIPPLE_QA_CASE_PARTIAL B5-008 ASSIGNMENT_VALIDATION_SCOPE_PASS");
  }
 });
 test("B4-034 private inbox read persistence and independent member state",async()=>{

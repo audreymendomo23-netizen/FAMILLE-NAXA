@@ -78,3 +78,14 @@ test("recovery companion refuses unsafe or impossible metrics, keeps signed marg
  assert.equal(answerRows("margin",{gross_margin_xaf:-500})[1].value,"-500");
  assert.equal(answerRows("feedback",{feedback_average:6})[1].value,null);
 });
+
+test("Global read-only snapshot contradiction: unknown, duplicate and overflow are never zero",()=>{
+ const today="2026-11-27",i={id:"i",available_milli:500,reorder_milli:1000},l={id:"l",ingredient_id:"i",remaining_milli:500,expires_on:"2026-11-30"};
+ assert.ok(stockPlan({ingredients:[i],lots:[l]},today));
+ for(const bad of [{ingredients:[i,i],lots:[l]},{ingredients:[i],lots:[l,l]},{ingredients:[i],lots:[{...l,ingredient_id:"foreign"}]},{ingredients:[null],lots:[]},{ingredients:[i],lots:[{...l,expires_on:"2026-02-30"}]}])assert.equal(stockPlan(bad,today),null);
+ const h=Array.from({length:28},(_,j)=>({day:new Date(Date.parse(today)-(28-j)*86400000).toISOString().slice(0,10),recorded_xaf:1000}));
+ assert.ok(forecastBacktest({today,history_28:h}));
+ for(const history_28 of [[null,...h.slice(1)],[h[1],...h.slice(1)],h.map(x=>({...x,recorded_xaf:Number.MAX_SAFE_INTEGER}))])assert.equal(forecastBacktest({today,history_28}),null);
+ assert.equal(workforceDay({rows:[null]},today),null);
+ assert.equal(workforceDay({rows:[{state:"open",assignee_id:"a",starts_at:today+"T03:00:00Z",due_at:today+"T02:00:00Z"}]},today),null);
+});

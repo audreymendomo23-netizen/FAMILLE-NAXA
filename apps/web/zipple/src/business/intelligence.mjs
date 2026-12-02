@@ -3,7 +3,8 @@ const whole=v=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0;
 const dayNumber=s=>{if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return NaN;const ms=Date.parse(s+"T00:00:00Z");return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===s?ms/86400000:NaN};
 export function stockPlan(erp,today,days=7){
  const now=dayNumber(today);if(!Array.isArray(erp?.ingredients)||!Array.isArray(erp?.lots)||!Number.isFinite(now)||!Number.isInteger(days)||days<0||days>30)return null;
- const items=new Map(erp.ingredients.map(i=>[i.id,i]));
+ const items=new Map();for(const i of erp.ingredients){if(!i||typeof i.id!=="string"||!i.id||items.has(i.id)||!whole(i.available_milli)||!whole(i.reorder_milli))return null;items.set(i.id,i)}
+ const lotsSeen=new Set();for(const l of erp.lots){if(!l||typeof l.id!=="string"||!l.id||lotsSeen.has(l.id)||!items.has(l.ingredient_id)||!whole(l.remaining_milli)||(l.expires_on!=null&&!Number.isFinite(dayNumber(l.expires_on)))||(l.usable_until!=null&&!Number.isFinite(Date.parse(l.usable_until))))return null;lotsSeen.add(l.id)}
  const reorder=erp.ingredients.filter(i=>whole(i.available_milli)&&whole(i.reorder_milli)&&i.available_milli<=i.reorder_milli).map(i=>({id:i.id,name:i.name,unit:i.unit,available:i.available_milli,threshold:i.reorder_milli,shortfall:Math.max(0,i.reorder_milli-i.available_milli)}));
  const expiring=erp.lots.flatMap(l=>{const i=items.get(l.ingredient_id);if(!i||!whole(l.remaining_milli)||l.remaining_milli===0)return [];const date=dayNumber(l.expires_on);const timed=typeof l.usable_until==="string"?Date.parse(l.usable_until):NaN;const timedDay=Number.isFinite(timed)?Math.floor((timed+3600000)/86400000):Infinity;const expiry=Math.min(Number.isFinite(date)?date:Infinity,timedDay);if(!Number.isFinite(expiry)||expiry>now+days)return [];return [{id:l.id,name:i.name,unit:i.unit,lot:l.lot_label,qty:l.remaining_milli,days:expiry-now}]});
  return {reorder,expiring:expiring.sort((a,b)=>a.days-b.days)};
@@ -29,10 +30,10 @@ export function receivables(credit,today){
 }
 export function forecastBacktest(snapshot){
  const today=dayNumber(snapshot?.today),h=snapshot?.history_28;if(!Number.isFinite(today)||!Array.isArray(h)||h.length!==28)return null;
- const map=new Map(h.map(r=>[dayNumber(r.day),r.recorded_xaf]));const values=Array.from({length:28},(_,i)=>map.get(today-28+i));
+ const map=new Map();for(const r of h){const day=dayNumber(r?.day);if(!Number.isInteger(day)||day<today-28||day>=today||map.has(day)||!whole(r?.recorded_xaf))return null;map.set(day,r.recorded_xaf)}const values=Array.from({length:28},(_,i)=>map.get(today-28+i));
  if(!values.every(whole))return null;
- let error=0,actual=0;for(let i=7;i<28;i++){const predicted=values.slice(i-7,i).reduce((a,b)=>a+b,0)/7;error+=Math.abs(predicted-values[i]);actual+=values[i]}
- const next=values.slice(-7).reduce((a,b)=>a+b,0)/7;
+ let error=0,actual=0;for(let i=7;i<28;i++){const sum=values.slice(i-7,i).reduce((a,b)=>a+b,0);if(!Number.isSafeInteger(sum))return null;const predicted=sum/7;error+=Math.abs(predicted-values[i]);actual+=values[i];if(!Number.isSafeInteger(Math.round(error))||!Number.isSafeInteger(actual))return null}
+ const nextSum=values.slice(-7).reduce((a,b)=>a+b,0);if(!Number.isSafeInteger(nextSum))return null;const next=nextSum/7;
  if(!Number.isSafeInteger(Math.round(error))||!Number.isSafeInteger(actual))return null;
  return {daily:Math.round(next),mae:Math.round(error/21),wape:actual>0?Math.round(error/actual*1000)/10:null,observations:21};
 }
@@ -74,6 +75,7 @@ export function wasteSummary(expiry,braise,procurement,start,end){
 export function workforceDay(planning,day){
  if(!Array.isArray(planning?.rows)||!Number.isFinite(dayNumber(day)))return null;
  const start=Date.parse(day+"T00:00:00+01:00"),end=start+86400000;
+ if(planning.rows.some(r=>!r||typeof r.state!=="string"||(["open","in_progress","done"].includes(r.state)&&r.assignee_id&&(!Number.isFinite(Date.parse(r.starts_at))||!Number.isFinite(Date.parse(r.due_at))||Date.parse(r.due_at)<=Date.parse(r.starts_at)))))return null;
  const shifts=planning.rows.filter(r=>["open","in_progress","done"].includes(r.state)&&r.assignee_id&&Number.isFinite(Date.parse(r.starts_at))&&Number.isFinite(Date.parse(r.due_at))&&Date.parse(r.starts_at)<end&&Date.parse(r.due_at)>start&&Date.parse(r.due_at)>Date.parse(r.starts_at));
  const hours=Array.from({length:24},(_,h)=>({hour:h,staff:new Set(shifts.filter(r=>Date.parse(r.starts_at)<start+(h+1)*3600000&&Date.parse(r.due_at)>start+h*3600000).map(r=>r.assignee_id)).size}));
  return {shifts:shifts.length,people:new Set(shifts.map(r=>r.assignee_id)).size,hours};

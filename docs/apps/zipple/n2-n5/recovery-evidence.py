@@ -1,6 +1,6 @@
 """ZIPPLE adaptation of LOYABLE B7 evidence.mjs: same-SHA proof, no automatic closure."""
 import csv,json,os,pathlib,sys,collections
-def reconcile(rows,reports,sha,bindings):
+def reconcile(rows,reports,sha,bindings,integrated):
     if len(rows)!=179 or len({r["id"] for r in rows})!=179: raise ValueError("invalid registry")
     expected={r["id"]:r for r in rows}
     results={}
@@ -15,6 +15,8 @@ def reconcile(rows,reports,sha,bindings):
                 if not source or r.get("source")!=source or r.get("proof_type")!=("LOCAL_UNIT" if source=="bulk-acceptance.test.mjs" else "LOCAL_EDGE"): raise ValueError("wrong scenario binding "+i)
                 if r["outcome"]=="PASS" and r.get("proof_type")=="LOCAL_UNIT": raise ValueError("unit-only full acceptance "+i)
             elif source: raise ValueError("bound scenario not executed "+i)
+            if r["outcome"]=="INTEGRATED_SUITE" and (i!="B2-025" or integrated!={"id":"B2-025","commit":sha,"suite":"web-guest-offline","marker":"ZIPPLE_QA_CASE_PASS B2-025"}):
+                results[i]="MISSING";continue
             results[i]=r["outcome"]
     outcomes={i:results.get(i,"MISSING") for i in expected}
     counts=dict(collections.Counter(outcomes.values()))
@@ -32,7 +34,10 @@ if __name__=="__main__":
             if {r.get("id") for r in report}!={r["id"] for r in rows[(n-1)*50:n*50]}: raise ValueError("wrong wave coverage")
             reports.append(report)
     bindings=json.loads((root/"n2-n5"/"acceptance-bindings.json").read_text(encoding="utf-8"))
-    result=reconcile(rows,reports,os.environ["GITHUB_SHA"],bindings)
+    integrated_files=list(evidence.glob("**/integrated-B2-025.json"))
+    if len(integrated_files)>1: raise ValueError("duplicate integrated evidence")
+    integrated=json.loads(integrated_files[0].read_text(encoding="utf-8")) if integrated_files else None
+    result=reconcile(rows,reports,os.environ["GITHUB_SHA"],bindings,integrated)
     pathlib.Path("zipple-recovery-evidence.json").write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(result["counts"]))
     print("ZIPPLE_BULK_EVIDENCE",json.dumps(result["by_bulk"]))

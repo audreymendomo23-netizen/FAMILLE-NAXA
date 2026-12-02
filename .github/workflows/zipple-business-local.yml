@@ -32,6 +32,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   local-business:
+    needs: [qa-plan]
     name: Local business — ${{ matrix.suite }}
     strategy:
       fail-fast: false
@@ -164,7 +165,14 @@ jobs:
           case "$ZIPPLE_SUITE" in
             web-workspaces) node --test docs/apps/zipple/n2-n5/local-workspaces.test.mjs ;;
             web-operations) node --test docs/apps/zipple/n2-n5/local-business.test.mjs ;;
-            web-guest-offline) node --test docs/apps/zipple/n2-n5/local-guest-offline.test.mjs ;;
+            web-guest-offline)
+              log="$(mktemp)"
+              trap 'rm -f "$log"' EXIT
+              node --test docs/apps/zipple/n2-n5/local-guest-offline.test.mjs | tee "$log"
+              grep -Fx '# ZIPPLE_QA_CASE_PASS B2-025' "$log"
+              mkdir -p "$RUNNER_TEMP/zipple-workspace-evidence"
+              node -e 'require("fs").writeFileSync(process.env.RUNNER_TEMP+"/zipple-workspace-evidence/integrated-B2-025.json",JSON.stringify({id:"B2-025",commit:process.env.GITHUB_SHA,suite:"web-guest-offline",marker:"ZIPPLE_QA_CASE_PASS B2-025"}))'
+              ;;
             *) exit 2 ;;
           esac
       - name: Authenticated independent business scenarios by wave
@@ -214,6 +222,9 @@ jobs:
           cat > apps/android/zipple/src/debug/AndroidManifest.xml <<'XML'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:networkSecurityConfig="@xml/zipple_ci_network"/></manifest>
           XML
+      - name: Prepare candidate native APKs before emulator and business fixtures
+        if: matrix.suite == 'android-native'
+        run: bash docs/apps/zipple/n1/gradle-ci-retry.sh --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:assembleDebug :zipple:assembleDebugAndroidTest -PZIPPLE_API_URL=https://127.0.0.1:4443/gateway -PZIPPLE_BUSINESS_API_URL=https://127.0.0.1:4443/zipple-business
       - name: Enable KVM for business recipe
         id: native_kvm
         if: matrix.suite == 'android-native'
@@ -272,7 +283,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          pattern: zipple-workspace-evidence-wave*-business
+          pattern: zipple-workspace-evidence-*
           path: recovery-evidence
       - name: Reconcile all 179 individual outcomes without promoting partial evidence
         run: python3 docs/apps/zipple/n2-n5/recovery-evidence.py recovery-evidence
