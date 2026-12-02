@@ -11,3 +11,11 @@ Code Web transversal et marketplace, polices et logo Web/Android et thème natif
 
 ### Correctif de cohérence visuelle
 Uniformisation des liens de navigation, états actifs, actions secondaires et ordre du footer mobile ; correction de la spécificité du bouton de messagerie. Vérification de contraste et rendu sur appareils toujours à faire.
+
+## 02/12/2026 — correctif Marketplace uniquement
+- Le porteur demande de revenir au bleu et orange doux sur le Marketplace (bleu #082A5D / #153A96, orange #E89A67) : ce choix remplace localement le jaune canari. Les parcours authentifiés Web et Android ne sont pas modifiés. Texte bleu profond sur orange doux pour le contraste ; pas de contour de texte.
+- Motion V4 : la première version désobservait les éléments après la première apparition. Le Marketplace reste observé ; la classe est retirée à la sortie complète et rejouée au retour (seuil 8 %, hystérésis 0/8 %). Les autres espaces conservent leur logique précédente. Respect de la réduction du mouvement.
+- Diaporama : 12 JPEG d'origine du dossier design-assets/photos, réutilisés sans recompression et sous noms publics stables. Première image : façade existante. Alternance toutes les 6 s, fondu de 1,25 s, contrôles précédent/suivant/pause, pause automatique si onglet caché ou préférence mouvement réduit. Visuels éditoriaux, non annonces. Aucun filtre de flou ni voile sombre global : panneau bleu derrière le texte uniquement. Les fichiers sources vont de 228×183 à 595×477 ; pas d'upscale 16K prétendu, pas de détails fictifs. Pour un rendu authentiquement HD, récupérer les originaux HD.
+- Logo Marketplace : original intact ; masquage CSS local précis de la seule signature « by NAXA » sur header et footer, sans redessiner le monogramme ou le mot LOYABLE. Le fichier source et les autres espaces restent inchangés.
+- Footer resserré, copyright centré. Mention inchangée. Section Trouver plus facilement conservée avant footer ; assistant existant préservé.
+- Recette restante : contrôle du rendu de chaque slide (desktop/mobile, RTL), contraste, rejouabilité scroll aller-retour, pause et réduction de mouvement, contrôle de l'image logo et des liens. Pas de résultat de build, CI ou production déclaré à l'écriture.
