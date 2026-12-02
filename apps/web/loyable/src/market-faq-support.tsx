@@ -18,7 +18,7 @@ export function MarketFaqSupport({locale,paused}:{locale:Locale;paused:boolean})
   try{
    const list=await call("n6_support_list");if(epoch.current!==version)return;
    if(!Array.isArray(list.rows))throw Error("invalid");
-   setAccess("ready");
+   setAccess("ready");setError(false);
    if(id){const row=list.rows.find((x:any)=>x.id===id);if(!row){setTicket(null);setMessages([]);setCentral(false);setClosed(false);throw Error("missing_ticket")};const result=await call("n6_support_messages",{ticket_id:id});if(epoch.current!==version)return;if(!Array.isArray(result.rows))throw Error("invalid");setCentral(typeof row.central_ref==="string"&&row.central_ref.length>0);setClosed(row.state==="closed");setMessages(result.rows.filter((x:any)=>x.internal===false&&typeof x.id==="string"&&typeof x.body==="string"))}
   }catch(e:any){if(epoch.current!==version)return;if(e?.status===401||e?.status===403){resetAccess()}else{setAccess("error");setError(true)}}
  },[resetAccess]);
@@ -33,7 +33,7 @@ export function MarketFaqSupport({locale,paused}:{locale:Locale;paused:boolean})
  {open&&<section id="market-faq-support-panel" className="market-faq-support-panel" ref={panel} tabIndex={-1} aria-label={t[3]} onKeyDown={e=>{if(e.key==="Escape"){e.preventDefault();close()}}}><header><strong>{t[3]}</strong><button type="button" aria-label={t[4]} onClick={close}>×</button></header><div className="market-support-body">
  {access==="checking"&&<p role="status">{t[5]}</p>}
  {access==="login"&&<><p>{t[6]}</p><a href="/">{t[7]}</a><a href="https://wa.me/237681972237" target="_blank" rel="noopener noreferrer">{({fr:"Contacter NAXA sur WhatsApp sans compte LOYABLE",en:"Contact NAXA on WhatsApp without a LOYABLE account",ar:"تواصل مع NAXA عبر WhatsApp دون حساب LOYABLE","ff-CM":"Jokkondir e NAXA e WhatsApp tawa alaa konte LOYABLE"})[locale]}</a></>}
- {access==="error"&&<button type="button" onClick={()=>{setAccess("checking");setError(false);void read(ticket,epoch.current)}}>{t[15]}</button>}
+ {access==="error"&&<><button type="button" onClick={()=>{setAccess("checking");setError(false);void read(ticket,epoch.current)}}>{t[15]}</button><a href="https://wa.me/237681972237" target="_blank" rel="noopener noreferrer">{({fr:"Contacter NAXA sur WhatsApp sans compte LOYABLE",en:"Contact NAXA on WhatsApp without a LOYABLE account",ar:"تواصل مع NAXA عبر WhatsApp دون حساب LOYABLE","ff-CM":"Jokkondir e NAXA e WhatsApp tawa alaa konte LOYABLE"})[locale]}</a></>}
  {access==="ready"&&<>{ticket&&<><p role="status">{central?t[13]:t[12]}</p><div className="market-support-messages" role="log" aria-live="polite">{messages.map(m=><p key={m.id}>{m.body}</p>)}</div>{closed&&<p>{t[16]}</p>}</>}
  {!closed&&<form onSubmit={send}>{!ticket&&<label>{t[8]}<input required minLength={3} maxLength={160} value={subject} disabled={busy} onChange={e=>setSubject(e.target.value)}/></label>}<label>{t[9]}<textarea required maxLength={2000} value={message} disabled={busy} onChange={e=>setMessage(e.target.value)}/></label><small>{t[17]}</small><button disabled={busy||!message.trim()||(!ticket&&subject.trim().length<3)}>{busy?"…":t[10]}</button></form>}</>}
  {error&&<p role="alert">{t[14]}</p>}</div></section>}
