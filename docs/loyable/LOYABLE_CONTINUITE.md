@@ -2449,3 +2449,27 @@ La première campagne 3fa58ae4 a révélé une panne commune de résolution npm 
 | loyable-n6-notifications.yml | [46830251326](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251326) | queued |
 | loyable-services-bridge.yml | [46830251280](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251280) | queued |
 | loyable-sticker.yml | [46830251476](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251476) | queued |
+
+
+## 02/12/2026 — qualification globale : contrôle de la correction QR Android / bridge
+Mandat propriétaire de correction des rouges de 2a32a763 (15/18). Audit du dernier HEAD : correctif déjà intégré sur 69c1aef93bb83a442c17ab3a9f2902ec609b9448, contrôlé par diff ; aucune réapplication ni écrasement. Bridge Web : npm pkg set overrides.electron-to-chromium=1.5.496 uniquement dans checkout jetable du donneur épinglé, assertion de version et build réels conservés. Android ReceiptArchive.kt : sélection du masque QR automatique puis 0–7 jusqu'au décodage exact par ZXing standard, échec explicite si aucun masque valide ; URL archivage, taille 255, marge 4 et niveau M inchangés. Recette native existante renforcée : décodage du PNG exporté et 8 identifiants déterministes en plus des archives réelles ; pas de suppression d'assertion. Les causes du défaut QR antérieur sont compatibles avec la sensibilité du détecteur au masque, mais l'origine exacte du NotFoundException ancien n'est pas localisée au-delà du parcours. Campagne commune 18 workflows confirmée. Relevé : 16 verts, 0 non verts terminés, 2 non terminés. Bridge 46832231468 SUCCESS ; parcours natif 46832231408 et gate B7 46832231310 à vérifier selon leur état ci-dessous. Ne pas confondre qualification émulateur et scan physique ni déclarer couverture CAP01–40 exhaustive par le seul gate. Aucun changement supplémentaire de code, secret, schéma ou autre application dans cette intervention.
+| Workflow | Run | État |
+|---|---|---|
+| loyable-app-interconnections-ar.yml | [46832231642](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231642) | success |
+| loyable-b5-b6-technical.yml | [46832231529](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231529) | success |
+| loyable-b7.yml | [46832231310](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231310) | in_progress |
+| loyable-firebase.yml | [46832231344](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231344) | success |
+| loyable-hosted-backend.yml | [46832231605](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231605) | success |
+| loyable-interaction-matrix.yml | [46832231438](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231438) | success |
+| loyable-n0-qualification.yml | [46832231555](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231555) | success |
+| loyable-n1-auth.yml | [46832231427](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231427) | success |
+| loyable-n1-device.yml | [46832231399](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231399) | success |
+| loyable-n1-native-journeys.yml | [46832231408](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231408) | in_progress |
+| loyable-n1.yml | [46832231644](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231644) | success |
+| loyable-n2.yml | [46832232635](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832232635) | success |
+| loyable-n3.yml | [46832231527](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231527) | success |
+| loyable-n4.yml | [46832234013](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832234013) | success |
+| loyable-n5.yml | [46832231456](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231456) | success |
+| loyable-n6-notifications.yml | [46832231580](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231580) | success |
+| loyable-services-bridge.yml | [46832231468](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231468) | success |
+| loyable-sticker.yml | [46832231653](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231653) | success |
