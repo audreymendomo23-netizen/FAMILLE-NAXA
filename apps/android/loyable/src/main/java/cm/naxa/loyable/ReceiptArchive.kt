@@ -15,6 +15,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.FileProvider
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
+import com.google.zxing.BinaryBitmap
+import com.google.zxing.MultiFormatReader
+import com.google.zxing.RGBLuminanceSource
+import com.google.zxing.ReaderException
+import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.qrcode.QRCodeWriter
 import kotlinx.coroutines.*
 import org.json.JSONObject
@@ -24,6 +29,22 @@ import java.util.Locale
 import java.util.UUID
 
 internal object ReceiptRender{
+ // Preserve the exact document geometry and archival URL. A clean QR may
+ // have a payload-dependent mask that a normal detector fails to locate.
+ // Select only a mask which round-trips through the standard detector.
+ private fun archiveQrPixels(link:String):IntArray{
+  val size=255
+  for(mask in -1..7){
+   val hints=mutableMapOf<EncodeHintType,Any>(EncodeHintType.MARGIN to 4,EncodeHintType.ERROR_CORRECTION to com.google.zxing.qrcode.decoder.ErrorCorrectionLevel.M)
+   if(mask>=0)hints[EncodeHintType.QR_MASK_PATTERN]=mask
+   val qr=QRCodeWriter().encode(link,BarcodeFormat.QR_CODE,size,size,hints)
+   check(qr.width==size&&qr.height==size)
+   val pixels=IntArray(size*size){i->if(qr[i%size,i/size])Color.BLACK else Color.WHITE}
+   val decoded=try{MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(size,size,pixels)))).text}catch(_:ReaderException){null}
+   if(decoded==link)return pixels
+  }
+  error("Archive QR could not be verified")
+ }
  fun link(r:JSONObject):String{val id=r.getString("lookup_id");require(UUID.fromString(id).toString()==id);return "https://loyable.naxa.cm/?receipt="+id}
  fun filename(r:JSONObject,ext:String):String{
   require(ext in setOf("png","pdf"));require(r.getString("number").matches(Regex("(LY-RCP|LY-QT|LY-CAU|LY-AVC|LY-RAV|LY-CHG)-[a-f0-9]{32}")))
@@ -51,7 +72,7 @@ internal object ReceiptRender{
   section("PARTIES ET LOGEMENT",451);text("Bailleur : "+r.getString("landlord"),70,525,25,true,455);text("Locataire : "+r.getString("tenant"),70,563,25,true,455);text("Site : "+r.getString("site"),535,525,25,true,450);text("Logement : "+r.getString("unit"),535,563,25,true,450);text("Période : "+r.getString("period"),535,601,25,false,450);text((if(finance)"Date de l’opération : " else if(dep)"Date du versement : " else "Échéance : ")+r.getString("due_on"),535,639,25,false,450)
   section("DÉTAIL DES MONTANTS",676);rect(55,716,945,308,Color.rgb(255,249,230));if(finance){line(if(adv||refund)"Avance disponible avant" else "Charge restant due avant",r.getLong("balance_before"),763);line(if(adv)"Avance reçue" else if(refund)"Montant remboursé" else "Montant réglé",paid,857);rect(70,966,915,48,yellow);line(if(adv||refund)"Avance disponible après" else "Charge restant due après",r.getLong("balance_after"),1002)}else if(dep){line("Caution détenue avant versement",r.getLong("deposit_before"),763);line("Versement reçu",paid,857);rect(70,966,915,48,yellow);line("Caution détenue après versement",r.getLong("deposit_after"),1002)}else{if(r.optString("document_kind")=="quittance")lineText("Arriérés hors période","Non couverts",763) else line("Arriérés antérieurs",arrears,763);line("Loyer du mois",r.getLong("rent"),810);line(if(r.optString("due_kind")=="opening_arrears")"Arriéré repris avant paiement" else "Solde du mois avant paiement",due,857);line("Total dû avant paiement",total,904);line(if(r.optString("document_kind")=="quittance")"Total payé pour la période" else "Montant payé",paid,951);rect(70,966,915,48,yellow);line(if(r.optString("document_kind")=="quittance")"Reste dû pour la période" else "Reste à payer",remaining,1002)}
   section("DÉTAILS DU PAIEMENT",1056);text(if(finance)(if(refund)"Sortie : " else "Mode : ")+when(r.getString("channel")){"cash"->"Espèces";"mtn_momo"->"MTN MoMo";"orange_money"->"Orange Money";else->error("channel")} else if(dep)"Dépôt de garantie — hors loyer" else if(r.optString("payment_source")=="advance_allocation")"Affectation d’avance — aucun nouvel encaissement" else (if(r.optString("document_kind")=="quittance")"Dernier règlement : " else "Mode : ")+when(r.getString("channel")){"cash"->"Espèces";"mtn_momo"->"MTN MoMo";"orange_money"->"Orange Money";else->error("channel")},70,1128,25,true,490);text("Référence :",70,1172,25,true);text(if(r.optString("payment_source")=="advance_allocation")r.getString("advance_reference") else r.getString("reference"),70,1208,25,false,490);text("Confirmé par : "+r.getString("confirmed_by"),70,1250,25,true,490);text(at("confirmed_at"),70,1288,24);text("QR D’ARCHIVAGE",660,1100,23,true,330)
-  val qr=QRCodeWriter().encode(link,BarcodeFormat.QR_CODE,255,255,mapOf(EncodeHintType.MARGIN to 4,EncodeHintType.ERROR_CORRECTION to com.google.zxing.qrcode.decoder.ErrorCorrectionLevel.M));out.setPixels(IntArray(255*255){i->if(qr[i%255,i/255])Color.BLACK else Color.WHITE},0,255,705,1120,255,255)
+  out.setPixels(archiveQrPixels(link),0,255,705,1120,255,255)
   text("Scan : connexion requise",670,1395,19,false,315);rect(55,1421,945,42,Color.rgb(243,243,243));text(if(finance)"Archive hors quittance de loyer — données privées." else if(dep)"Archive du versement de caution — référence stable, données privées." else "Archive du paiement confirmé — référence stable, données privées.",70,1450,22,false,915);return out
  }
 }

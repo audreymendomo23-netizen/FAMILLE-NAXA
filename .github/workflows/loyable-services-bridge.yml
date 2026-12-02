@@ -79,5 +79,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
+      - name: Install donor Web dependencies with qualified browser data pin
+        run: |
+          set -euo pipefail
+          # Override only this disposable checkout of the pinned donor SHA.
+          npm pkg set overrides.electron-to-chromium=1.5.496
+          npm install --no-audit --no-fund
+          node -e 'const p=require("electron-to-chromium/package.json");if(p.version!=="1.5.496")process.exit(1)'
       - run: npm run build --workspace @famille/naxa-services-web
