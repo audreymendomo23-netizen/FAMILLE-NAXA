@@ -1,6 +1,13 @@
 // Server-only Pages configuration boundary. Never log a binding, JWT or response body.
 import {handleBrowserSession} from "./session-bridge.mjs";
-export const relayRevision="cf-relay-v3";
+export const relayRevision="cf-relay-v4";
+// Workers before the fetch_redirect_error flag reject redirect:error before any subrequest.
+// Manual mode NEVER follows a redirect; reject the returned 3xx before reading any body.
+export async function pagesNoRedirectFetch(url,init,transport=(u,o)=>globalThis.fetch(u,o)){
+ const response=await transport(String(url),{...init,redirect:"manual"});
+ if(response.type==="opaqueredirect"||(response.status>=300&&response.status<400))throw new TypeError("Unexpected upstream redirect");
+ return response;
+}
 const project="idupfjbkwjcavyisxteo";
 const expected="https://"+project+".supabase.co/functions/v1/loyable-auth";
 function publicKey(value){
@@ -24,7 +31,7 @@ export async function handlePagesSession(request,env={},{
   endpoint:endpoint===expected||endpoint===expected+"/"?expected:"",
   publicKey:publicKey(env.LOYABLE_PUBLIC_KEY),marketAiSecret:env.LOYABLE_MARKET_AI_GATEWAY_SECRET,
   marketChallengeRequired:true,marketChallengeSecret:env.LOYABLE_MARKET_AI_TURNSTILE_SECRET,
-  fetcher,challengeFetcher,diagnostic
+  fetcher:(url,init)=>pagesNoRedirectFetch(url,init,fetcher),challengeFetcher:(url,init)=>pagesNoRedirectFetch(url,init,challengeFetcher),diagnostic
  });
  // Non-sensitive artifact identity. Same-origin checks, no-store and cookies remain intact.
  response.headers.set("X-Loyable-Relay-Revision",relayRevision);

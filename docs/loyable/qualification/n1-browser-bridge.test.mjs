@@ -63,7 +63,7 @@ test("Turnstile uses portable POST and no-store header",async()=>{
  const now=Date.now();assert.equal(await verifyMarketChallenge({secret:"fixture",token:"fixture",hostname:"loyable.test",now,fetcher:async(_,init)=>{if("cache" in init)throw Error("unsupported");assert.equal(init.headers["Cache-Control"],"no-store");assert.equal(init.redirect,"error");return Response.json({success:true,hostname:"loyable.test",action:"loyable_market_ai",challenge_ts:new Date(now).toISOString()})}}),true);
 });
 
-import {handlePagesSession,relayRevision} from "../../../apps/web/loyable/src/pages-session.mjs";
+import {handlePagesSession,relayRevision,pagesNoRedirectFetch} from "../../../apps/web/loyable/src/pages-session.mjs";
 const productionEndpoint="https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/loyable-auth";
 const productionConfig={LOYABLE_AUTH_URL:productionEndpoint,LOYABLE_PUBLIC_KEY:"sb_publishable_fixture"};
 test("actual Pages handler validates binding and marks deployment without caching or exposing keys",async()=>{
@@ -72,7 +72,8 @@ test("actual Pages handler validates binding and marks deployment without cachin
  let called=0;const res=await handlePagesSession(publicRequest(),config,{fetcher:async(url,init)=>{
   called++;assert.equal(String(url),productionEndpoint);assert.equal(init.headers.apikey,"sb_publishable_fixture");
   assert.equal(init.headers.Authorization,undefined);assert.equal(init.headers["Cache-Control"],"no-store");
-  assert.equal(init.redirect,"error");assert.ok(!("cache" in init));return Response.json({ok:true,data:{rows:[]}});
+  if(init.redirect==="error")throw new TypeError("Invalid redirect value");
+  assert.equal(init.redirect,"manual");assert.ok(!("cache" in init));return Response.json({ok:true,data:{rows:[]}});
  }});
  assert.equal(called,1);assert.equal(res.status,200);assert.equal(res.headers.get("X-Loyable-Relay-Revision"),relayRevision);assert.equal(res.headers.get("Cache-Control"),"no-store");assert.ok(!JSON.stringify(await res.json()).includes("sb_publishable"));
 });
@@ -90,4 +91,17 @@ test("Pages keeps legacy anon and private session semantics",async()=>{
  assert.equal((await handlePagesSession(req("property_workspace",{operation:"list",input:{}},{cookie:"__Host-ly-access=fixture-session"}),env,opts)).status,200);
  assert.equal((await handlePagesSession(req("n5_marketplace_public",{input:{limit:1}},{origin:"https://other.test"}),env,opts)).status,403);
  assert.equal(seen.length,2);assert.equal(seen[0].Authorization,"Bearer "+key);assert.equal(seen[1].Authorization,"Bearer fixture-session");
+});
+
+test("Pages portable fetch fails closed on all redirect responses, with no second request",async()=>{
+ for(const status of [301,302,303,307,308]){
+  let calls=0;const events=[];
+  const res=await handlePagesSession(req("n5_marketplace_public",{input:{limit:1}}),productionConfig,{diagnostic:(...x)=>events.push(x),fetcher:async(url,init)=>{calls++;assert.equal(String(url),productionEndpoint);assert.equal(init.redirect,"manual");return new Response(null,{status,headers:{Location:"https://other.test/never-forward"}})}});
+  assert.equal(calls,1);assert.equal(res.status,503);assert.equal(res.headers.get("X-Loyable-Relay-Revision"),relayRevision);assert.deepEqual(events,[["upstream_fetch",undefined]]);
+ }
+});
+test("portable transport refuses opaque redirects and preserves successful response",async()=>{
+ const opts={method:"POST",redirect:"error",headers:{"Content-Type":"application/json"},body:"{}"};
+ await assert.rejects(pagesNoRedirectFetch(productionEndpoint,opts,async(_,init)=>{assert.equal(init.redirect,"manual");return {type:"opaqueredirect",status:0}}),TypeError);
+ const ok=await pagesNoRedirectFetch(productionEndpoint,opts,async(_,init)=>{assert.equal(init.redirect,"manual");return Response.json({ok:true})});assert.deepEqual(await ok.json(),{ok:true});
 });
