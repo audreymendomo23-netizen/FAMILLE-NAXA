@@ -1,3 +1,32 @@
+// ZIPPLE CI only: prefer the already used Google-hosted Maven Central mirror for
+// groups observed in HTTP 429 classpath/dependency failures. Keep exact coordinates,
+// Google Android repository and Gradle plugin portal; no shared settings changes.
+def zippleCentralGroups = [
+    "org.jetbrains.kotlin", "org.jetbrains.kotlinx", "org.jetbrains", "org.apache.httpcomponents",
+    "commons-io", "org.ow2.asm", "org.bouncycastle", "org.glassfish.jaxb",
+    "net.sf.jopt-simple", "com.squareup", "com.google.protobuf", "com.google.code.gson",
+    "io.grpc", "com.google.crypto.tink", "net.sf.kxml", "com.google.flatbuffers",
+    "org.tensorflow", "com.google.guava", "javax.inject", "org.jetbrains.intellij.deps",
+    "org.apache.commons", "com.google.jimfs", "com.sun.activation", "net.java.dev.jna",
+    "com.googlecode.juniversalchardet", "javax.annotation", "com.google.auto.value",
+    "com.google.errorprone", "com.google.dagger", "org.bitbucket.b_c", "org.slf4j",
+    "org.jdom", "commons-codec", "com.google.code.findbugs"
+]
+def addZippleCentralMirror = { repositories ->
+    repositories.maven {
+        name = "ZippleScopedCentralMirror"
+        url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
+        content {
+            zippleCentralGroups.each { groupName -> includeGroup(groupName) }
+        }
+    }
+}
+// Must run before settings.gradle.kts evaluates the pluginManagement block:
+// settingsEvaluated is too late to influence plugin classpath resolution.
+gradle.beforeSettings { settings ->
+    addZippleCentralMirror(settings.pluginManagement.repositories)
+    addZippleCentralMirror(settings.dependencyResolutionManagement.repositories)
+}
 // CI-only alternate source for ZIPPLE's pinned ZXing artifact.
 settingsEvaluated { settings ->
     settings.dependencyResolutionManagement.repositories {

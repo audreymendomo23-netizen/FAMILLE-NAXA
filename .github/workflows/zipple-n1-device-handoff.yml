@@ -27,19 +27,7 @@ jobs:
       - name: Compile debug APK with real hosted ZIPPLE endpoint
         shell: bash
         run: |
-          set -euo pipefail
-          log="$RUNNER_TEMP/zipple-hosted-gradle.log"
-          for attempt in 1 2 3; do
-            if gradle --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:testDebugUnitTest :zipple:assembleDebug -PZIPPLE_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1 2>&1 | tee "$log"; then
-              exit 0
-            fi
-            if ! grep -Eq 'Received status code 429|HTTP[^[:digit:]]*429|429 Too Many Requests' "$log" || [ "$attempt" -eq 3 ]; then
-              exit 1
-            fi
-            echo "::warning::ZIPPLE Maven HTTP 429; retry $attempt/2 after backoff"
-            sleep "$((attempt * 30))"
-          done
-          exit 1
+          bash docs/apps/zipple/n1/gradle-ci-retry.sh --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:testDebugUnitTest :zipple:assembleDebug -PZIPPLE_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1
       - name: Record APK hash
         run: |
           cd apps/android/zipple/build/outputs/apk/debug
