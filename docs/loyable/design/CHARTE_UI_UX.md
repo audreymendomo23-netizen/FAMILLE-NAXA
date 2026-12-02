@@ -12,3 +12,6 @@ Statut : directive contraignante du porteur, 02/12/2026. Remplace toute ancienne
 ## Processus
 Réception dans [images](images/README.md). Sélection, contrôle des droits et de la qualité, recadrages adaptés, formats WebP/JPEG, chargement différé hors premier écran, dimensions intrinsèques et alternatives textuelles pertinentes. Ne pas publier les originaux sans sélection. Les futurs visuels seront intégrés progressivement selon leur contenu réel, et non simulés.
 Conserver les handlers, autorisations, contrats métier, preuves vertes et l'identité des biens. Pas de nouvelle recette ou changement hors LOYABLE ; réutiliser les campagnes existantes. Avant qualification complète, inspecter le rendu réel de tous les écrans représentatifs, sur mobile et desktop, en RTL et mode sombre.
+
+## Arbitrage du 02/12/2026 — direction approuvée
+Le logo architectural bleu/orange du commit ad27de6f remplace la proposition précédente et la signature by NAXA. La référence de continuité design est [CONTINUITE_DESIGN.md](CONTINUITE_DESIGN.md), qui prévaut sur les orientations historiques incompatibles.
