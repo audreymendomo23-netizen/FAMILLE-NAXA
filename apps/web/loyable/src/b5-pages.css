@@ -1,1 +1,10 @@
-.b5-hub{max-width:100%;margin:22px 0;padding:16px;box-shadow:none;border:1px solid #b4cce4}.b5-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.b5-actions button{flex:1 1 155px}.b5-fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:12px 0}.b5-page textarea{font:inherit;padding:10px;border:1px solid #b4cce4;border-radius:10px;width:100%}.b5-record{border-bottom:1px solid #b4cce4;padding:10px 0;overflow-wrap:anywhere}.b5-record p{margin:5px 0}.b5-page form{margin-top:15px}.b5-page h3{margin-top:16px}
+/* Shared functional modules keep their existing semantic controls. */
+.b5-hub{max-inline-size:100%;margin:18px 0;padding:clamp(14px,2.5vw,24px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.b5-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.b5-actions button{flex:1 1 155px}
+.b5-fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin:12px 0;align-items:end}
+.b5-fields label{margin:0}
+.b5-fields input,.b5-fields select,.b5-fields textarea{inline-size:100%}
+.b5-page textarea{font:inherit;inline-size:100%;background:var(--surface-soft);border:1px solid var(--line);border-radius:var(--small-radius)}
+.b5-record{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;overflow-wrap:anywhere;background:var(--surface-soft)}
+.b5-record p{margin:5px 0}.b5-page form{margin-top:15px}.b5-page h3{margin-top:16px}
