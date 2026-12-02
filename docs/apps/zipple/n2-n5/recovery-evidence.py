@@ -60,10 +60,14 @@ if __name__=="__main__":
     target=[r for r in rows if r["statut"] in {"P","A"}]
     if len(target)!=81: raise ValueError("unexpected internal scope; reconcile mandate explicitly")
     result["integrated_partial"]=supplemental
-    result["internal_scope"]={"total":len(target),"independent":sum(r["id"] in bindings for r in target),"supplemental":sum(r["id"] in supplemental for r in target),"covered_at_least_partially":sum(r["id"] in bindings or r["id"] in supplemental for r in target),"outcomes":{r["id"]:result["outcomes"][r["id"]] for r in target}}
+    successful={r["id"] for r in target if result["outcomes"][r["id"]] in {"PASS","PARTIAL","INTEGRATED_SUITE"}}
+    failed={r["id"] for r in target if result["outcomes"][r["id"]] in {"FAILED","MISSING"}}
+    supplementary={r["id"] for r in target if r["id"] in supplemental}
+    result["internal_scope"]={"total":len(target),"independent_planned":sum(r["id"] in bindings for r in target),"independent_successful":sum(r["id"] in successful and r["id"] in bindings for r in target),"supplemental":len(supplementary),"covered_at_least_partially":len((successful|supplementary)-failed),"failed_or_missing":len(failed),"outcomes":{r["id"]:result["outcomes"][r["id"]] for r in target}}
+    result["matrix_result"]=os.environ.get("ZIPPLE_MATRIX_RESULT","not_provided")
     print("ZIPPLE_INTERNAL_SCOPE",json.dumps({k:v for k,v in result["internal_scope"].items() if k!="outcomes"}))
     pathlib.Path("zipple-recovery-evidence.json").write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(result["counts"]))
     print("ZIPPLE_BULK_EVIDENCE",json.dumps(result["by_bulk"]))
     print("ZIPPLE_RECOVERY_REPORT_ONLY; bulk_closed=false")
-    if result["counts"].get("MISSING",0) or result["counts"].get("FAILED",0):sys.exit(1)
+    if result["counts"].get("MISSING",0) or result["counts"].get("FAILED",0) or result["matrix_result"] not in {"success","not_provided"}:sys.exit(1)

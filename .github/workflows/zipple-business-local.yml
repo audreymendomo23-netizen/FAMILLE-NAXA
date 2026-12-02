@@ -71,7 +71,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/zipple-business-local"
           cd "$RUNNER_TEMP/zipple-business-local"
           supabase init
-          sed -i 's/^project_id = .*/project_id = "zipple-business-ci"/' supabase/config.toml
           sed -i 's/^major_version = .*/major_version = 17/' supabase/config.toml
           cat >> supabase/config.toml <<'TOML'
           [functions.zipple-n1]
@@ -86,9 +85,7 @@ jobs:
           cp "$GITHUB_WORKSPACE/docs/apps/zipple/n2-n5/local-index.ts" supabase/functions/zipple-business/index.ts
           cp "$GITHUB_WORKSPACE/docs/apps/zipple/n2-n5/business-gateway.mjs" supabase/functions/zipple-business/business-gateway.mjs
           printf 'ZIPPLE_ALLOWED_ORIGINS=https://zipple.test\nZIPPLE_BUSINESS_DISPOSABLE=1\n' > supabase/functions/.env
-          supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
-          supabase status -o env > "$RUNNER_TEMP/zipple-business.env"
-          chmod 600 "$RUNNER_TEMP/zipple-business.env"
+          bash "$GITHUB_WORKSPACE/docs/apps/zipple/n1/backend/local-stack-start.sh" business "${{ matrix.suite }}" "$RUNNER_TEMP/zipple-business.env"
       - name: Apply business schema only to loopback database
         run: |
           set -euo pipefail
@@ -291,6 +288,8 @@ jobs:
           pattern: zipple-workspace-evidence-*
           path: recovery-evidence
       - name: Reconcile all 179 individual outcomes without promoting partial evidence
+        env:
+          ZIPPLE_MATRIX_RESULT: ${{ needs.local-business.result }}
         run: python3 docs/apps/zipple/n2-n5/recovery-evidence.py recovery-evidence
       - uses: actions/upload-artifact@v4
         if: always()

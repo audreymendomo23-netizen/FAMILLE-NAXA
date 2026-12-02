@@ -188,7 +188,10 @@ test("B5-001 employee assignment and professional skills are scoped to site mana
  const payload={member_id:staff.member,job_title:"Cuisine QA",skills:"Préparation et inventaire"};const req={operation:"team_save",payload,request_id:id()};
  assert.equal((await staff.b("workspace_write",req)).status,403);assert.equal((await manager.b("workspace_write",{...req,request_id:id(),payload:{...payload,member_id:foreign.member}})).status,403);
  await manager.ok("workspace_write",req);await manager.ok("workspace_write",req);
- const row=(await ok("workspace_snapshot",{page:"team"})).rows.find(x=>x.id===staff.member);assert.equal(row.job_title,payload.job_title);assert.equal(row.skills,payload.skills);assert.equal((await staff.ok("workspace_snapshot",{page:"team"})).rows.length,0);
+ const row=(await ok("workspace_snapshot",{page:"team"})).rows.find(x=>x.id===staff.member);assert.equal(row.job_title,payload.job_title);assert.equal(row.skills,payload.skills);
+ const managed=(await manager.ok("workspace_snapshot",{page:"team"})).rows.find(x=>x.id===staff.member);assert.equal(managed.job_title,payload.job_title);assert.equal(managed.skills,payload.skills);
+ const deniedRead=await staff.b("workspace_snapshot",{page:"team"});assert.equal(deniedRead.status,403);assert.equal(deniedRead.body.error,"DENIED");
+ const crossSite=await foreign.b("workspace_snapshot",{page:"team",site_id:site});assert.equal(crossSite.status,403);assert.equal(crossSite.body.error,"DENIED");
  assert.equal(Number(await scalar("select count(*) from zp_team_details where site_id=$1 and member_id=$2",[site,staff.member])),1);
  console.log("ZIPPLE_QA_CASE_PARTIAL B5-001 TEAM_SKILLS_SCOPE_PASS");
 });

@@ -46,7 +46,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/zipple-local"
           cd "$RUNNER_TEMP/zipple-local"
           supabase init
-          sed -i 's/^project_id = .*/project_id = "zipple-n1-ci"/' supabase/config.toml
           sed -i 's/^major_version = .*/major_version = 17/' supabase/config.toml
           # CLI 2.75.0 disables TOTP by default. Enable only in the disposable local project.
           python3 - <<'PY'
@@ -74,9 +73,7 @@ jobs:
           cp "$GITHUB_WORKSPACE/docs/apps/zipple/n1/backend/adapter.mjs" supabase/functions/zipple-n1/adapter.mjs
           cp "$GITHUB_WORKSPACE/docs/apps/zipple/n1/auth-boundary.mjs" supabase/functions/auth-boundary.mjs
           printf 'ZIPPLE_ALLOWED_ORIGINS=https://zipple.test\n' > supabase/functions/.env
-          supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
-          supabase status -o env > "$RUNNER_TEMP/zipple-local.env"
-          chmod 600 "$RUNNER_TEMP/zipple-local.env"
+          bash "$GITHUB_WORKSPACE/docs/apps/zipple/n1/backend/local-stack-start.sh" n1 foundation "$RUNNER_TEMP/zipple-local.env"
       - name: Apply draft only to local database
         run: |
           set -euo pipefail
