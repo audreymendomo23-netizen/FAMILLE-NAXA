@@ -202,3 +202,12 @@
 :root[data-theme=dark] .tenant-login-screen .tenant-language-flags button.tenant-language-flag{background:#1c2a3d;color:#eef3ff}
 :root[data-theme=dark] .tenant-login-screen .tenant-language-flags button[aria-pressed=true]{border-color:var(--tenant-copper)}
 @media(max-width:360px){.tenant-login-screen .tenant-language-flags{gap:4px}.tenant-login-screen .tenant-login-controls{gap:6px}}
+
+/* Tenant instructions: reserve the tallest localized line to avoid layout jumps. */
+.tenant-login-screen .tenant-tip-stack{display:grid;align-items:center;min-inline-size:0;line-height:1.4;overflow-wrap:anywhere}
+.tenant-login-screen .tenant-tip-stack>span{grid-area:1/1;align-self:center}
+.tenant-login-screen .tenant-tip-hidden{visibility:hidden}
+.tenant-login-screen .tenant-tip-actions{display:flex;justify-content:center;gap:6px;margin-block-start:4px}
+.tenant-login-screen .tenant-tip-actions button.quiet{background:transparent;color:var(--login-ink);border:0;box-shadow:none;text-shadow:none;padding:0;min-inline-size:44px;min-block-size:44px;font-size:1rem;line-height:1}
+@keyframes loyableTenantTipIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){.tenant-login-screen .tenant-tip-current{animation:loyableTenantTipIn 450ms ease-out both}}
