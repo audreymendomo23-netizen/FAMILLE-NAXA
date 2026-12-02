@@ -1,6 +1,6 @@
 {
-  "name": "LOYABLE Marketplace",
-  "short_name": "LOYABLE",
+  "name": "Loyable IMMO",
+  "short_name": "Loyable IMMO",
   "id": "/marketplace",
   "start_url": "/marketplace",
   "scope": "/marketplace",
