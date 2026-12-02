@@ -1,0 +1,20 @@
+import React,{useState} from "react";
+import {allocatedRentForDues,monthOf} from "./property-finance";
+import "./owner-design.css";
+type Locale="fr"|"en"|"ff-CM"|"ar";
+const words={
+ fr:["Accueil","Logements","Locataires","Finances","Profil","Mon patrimoine","Loyers encaissés","Actualiser la synthèse","Informations indisponibles","Chargement…","Logements sous bail pendant le mois","Navigation bailleur","Reçus","Tous les sites"],
+ en:["Home","Properties","Tenants","Finances","Profile","My portfolio","Collected rent","Refresh overview","Information unavailable","Loading…","Units leased during month","Landlord navigation","Receipts","All sites"],
+ "ff-CM":["Jaɓɓorgo","Cuuɗi","Hoɗɓe","Ceede","Fiilde am","Jawdi am","Njoɓdi keɓaaɗi","Hesɗitin ƴeewndo","Heɓotaako","Nana loowa…","Cuuɗi e konngol nder lewru","Naatirgol jom suudu","Seedeeji","Nokkuuji fuu"],
+ ar:["الرئيسية","العقارات","المستأجرون","المالية","الملف الشخصي","ممتلكاتي","الإيجارات المحصلة","تحديث الملخص","المعلومات غير متاحة","جار التحميل…","الوحدات المؤجرة خلال الشهر","تنقل المؤجر","الإيصالات","جميع المواقع"]
+} as const;
+const ids=["loyable-overview","loyable-housing","loyable-tenants","loyable-finance","loyable-profile"] as const;
+const icons=["M3 10l9-7 9 7v11h-6v-7H9v7H3z","M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3","M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-2a7 7 0 0 1 14 0v2M17 4a4 4 0 1 0 0 7m2 3a5 5 0 0 1 3 5","M3 5h18v14H3zM3 9h18m-5 5h3","M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21v-2a8 8 0 0 1 16 0v2","M5 3h14v18l-3-2-4 2-4-2-3 2zM8 8h8m-8 4h8"];
+function Icon({index}:{index:number}){return <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={icons[index]}/></svg>}
+export function OwnerNavigation({locale}:{locale:Locale}){const t=words[locale],[active,A]=useState(0);return <nav className="owner-navigation" aria-label={t[11]}>{ids.map((id,i)=><a key={id} href={"#"+id} aria-current={active===i?"location":undefined} onClick={()=>A(i)}><span><Icon index={i}/></span>{t[i]}</a>)}</nav>}
+export function OwnerOverview({locale,data,busy,error,refresh}:{locale:Locale,data:any,busy:boolean,error:boolean,refresh:()=>void}){
+ const t=words[locale],month=monthOf(new Date().toISOString());let amount:number|null=null,occupied:number|null=null,units:number|null=null;
+ try{if(!error&&data&&Array.isArray(data.units)&&Array.isArray(data.leases)&&Array.isArray(data.dues)&&Array.isArray(data.payments)){const ids=new Set<string>(data.units.map((r:any)=>r.id)),leases=data.leases.filter((r:any)=>ids.has(r.unit_id)),ls=new Set(leases.map((r:any)=>r.id)),ds=new Set<string>(data.dues.filter((r:any)=>ls.has(r.lease_id)).map((r:any)=>r.id));const paid=allocatedRentForDues(data.payments,ds,month);if(Number.isSafeInteger(paid))amount=paid;units=ids.size;occupied=new Set(leases.filter((r:any)=>r.starts_on.slice(0,7)<=month&&r.ends_on.slice(0,7)>=month).map((r:any)=>r.unit_id)).size}}catch{amount=null;occupied=null;units=null}
+ const fmt=new Intl.NumberFormat(locale==="ff-CM"?"fr-CM":locale,{maximumFractionDigits:0});
+ return <div className="owner-overview"><h2>{t[5]}</h2><div className="owner-rent-photo"><div className="owner-rent-copy"><span>{month} · {t[13]}</span><p>{t[6]}</p><strong>{amount===null?"—":fmt.format(amount)+" FCFA"}</strong></div></div><div className="owner-overview-meta"><button className="quiet" type="button" disabled={busy} onClick={refresh}>{busy?t[9]:t[7]}</button>{(error||amount===null&&!busy)&&<span role="status">{t[8]}</span>}</div><div className="owner-shortcuts">{[1,2,3].map(i=><a key={i} href={"#"+ids[i]}><Icon index={i}/><span>{t[i]}</span></a>)}<a href="#loyable-documents"><Icon index={5}/><span>{t[12]}</span></a></div><div className="owner-occupancy"><div><span>{t[10]}</span><strong>{occupied===null||units===null?"—":fmt.format(occupied)+" / "+fmt.format(units)}</strong></div>{occupied!==null&&units!==null&&units>0&&<progress value={occupied} max={units} aria-label={t[10]}/>}</div></div>
+}
