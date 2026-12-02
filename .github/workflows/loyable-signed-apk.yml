@@ -21,6 +21,8 @@ jobs:
         with:
           gradle-version: '8.7'
           cache-disabled: true
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - name: Build and verify release certificate
         shell: bash
         env:
@@ -32,6 +34,11 @@ jobs:
           LOYABLE_AUTH_URL: ${{ vars.LOYABLE_AUTH_URL }}
           LOYABLE_PUBLIC_KEY: ${{ secrets.LOYABLE_PUBLIC_KEY }}
           LOYABLE_MARKETPLACE_URL: ${{ vars.LOYABLE_MARKETPLACE_URL }}
+          LOYABLE_HOSTED_BUILD: 'true'
+          LOYABLE_FIREBASE_PROJECT: ${{ vars.LOYABLE_FIREBASE_PROJECT || secrets.LOYABLE_FIREBASE_PROJECT }}
+          LOYABLE_FIREBASE_SENDER: ${{ vars.LOYABLE_FIREBASE_SENDER || secrets.LOYABLE_FIREBASE_SENDER }}
+          LOYABLE_FIREBASE_APP_ID: ${{ vars.LOYABLE_FIREBASE_APP_ID || secrets.LOYABLE_FIREBASE_APP_ID }}
+          LOYABLE_FIREBASE_API_KEY: ${{ vars.LOYABLE_FIREBASE_API_KEY || secrets.LOYABLE_FIREBASE_API_KEY }}
         run: |
           set -euo pipefail
           umask 077
@@ -40,6 +47,10 @@ jobs:
           test -n "$LOYABLE_SIGNING_KEY_ALIAS"
           test -n "$LOYABLE_SIGNING_KEY_PASSWORD"
           test -n "$EXPECTED_SHA1"
+          test "$LOYABLE_FIREBASE_PROJECT" = loyable-5a66e
+          test "$LOYABLE_FIREBASE_SENDER" = 389109647265
+          test "$LOYABLE_FIREBASE_APP_ID" = 1:389109647265:android:fb43e02c37dcf0f3042de0
+          [[ "$LOYABLE_FIREBASE_API_KEY" =~ ^AIza[0-9A-Za-z_-]{35}$ ]]
           export LOYABLE_SIGNING_STORE_FILE="$RUNNER_TEMP/loyable-release.p12"
           trap 'rm -f "$LOYABLE_SIGNING_STORE_FILE"' EXIT
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$LOYABLE_SIGNING_STORE_FILE"
@@ -53,10 +64,29 @@ jobs:
           actual="$(sed -n 's/^Signer #1 certificate SHA-1 digest: //p' "$RUNNER_TEMP/loyable-cert.txt" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
           expected="$(printf '%s' "$EXPECTED_SHA1" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
           [[ "$expected" =~ ^[A-F0-9]{40}$ && "$actual" == "$expected" ]]
-          grep -E '^Signer #1 certificate SHA-(1|256) digest:' "$RUNNER_TEMP/loyable-cert.txt"
+          test "$expected" = B9A6139939A30BA808A0098FE7BA6366E2EADE44
+          actual256="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/loyable-cert.txt" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          test "$actual256" = EE4AE58CEED87FDD9576F037F2BD3B2DEADC0135051A2258000C31B77B86F493
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > "$RUNNER_TEMP/loyable-badging.txt"
+          grep -q "^package: name='cm.naxa.loyable'" "$RUNNER_TEMP/loyable-badging.txt"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump resources "$apk" > "$RUNNER_TEMP/loyable-apk-resources.txt"
+          python3 - <<'PY'
+          import os, pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"loyable-apk-resources.txt"
+          try:
+              data=p.read_text()
+              for resource,env in (("google_app_id","APP_ID"),("gcm_defaultSenderId","SENDER"),("project_id","PROJECT"),("google_api_key","API_KEY")):
+                  assert "string/"+resource in data and os.environ["LOYABLE_FIREBASE_"+env] in data, "Missing Firebase resource: "+resource
+          finally:
+              p.unlink(missing_ok=True)
+          PY
+          # Public repository: upload certificate and integrity proof only, never the APK.
+          grep -E '^Signer #1 certificate SHA-(1|256) digest:' "$RUNNER_TEMP/loyable-cert.txt" > "$RUNNER_TEMP/loyable-release-proof.txt"
+          sha256sum "$apk" | awk '{print "APK SHA256: "$1}' >> "$RUNNER_TEMP/loyable-release-proof.txt"
+          echo "Package: cm.naxa.loyable; Firebase identity verified; revision: $GITHUB_SHA" >> "$RUNNER_TEMP/loyable-release-proof.txt"
       - uses: actions/upload-artifact@v4
         with:
-          name: loyable-signed-apk
-          path: apps/android/loyable/build/outputs/apk/release/loyable-release.apk
+          name: loyable-release-proof
+          path: ${{ runner.temp }}/loyable-release-proof.txt
           if-no-files-found: error
           retention-days: 3

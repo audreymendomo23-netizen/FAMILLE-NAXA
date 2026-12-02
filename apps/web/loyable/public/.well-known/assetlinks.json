@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cm.naxa.loyable",
+      "sha256_cert_fingerprints": [
+        "EE:4A:E5:8C:EE:D8:7F:DD:95:76:F0:37:F2:BD:3B:2D:EA:DC:01:35:05:1A:22:58:00:0C:31:B7:7B:86:F4:93"
+      ]
+    }
+  }
+]
