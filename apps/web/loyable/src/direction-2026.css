@@ -122,3 +122,10 @@ html{scroll-behavior:smooth}
 .market-root .market-hero-title > span{grid-area:1/1;min-inline-size:0;align-self:start;text-wrap:inherit}
 .market-root .market-hero-title-measure{visibility:hidden;pointer-events:none;user-select:none}
 .market-root .market-hero-title-measure::before{content:attr(data-title)}
+/* Marketplace decision 03 — preserve the secondary 486:391 frame and reserve all rotating title heights. */
+.market-root .market-editorial-end > .market-editorial-secondary{position:relative;inline-size:100%;aspect-ratio:486/391;overflow:hidden;isolation:isolate;contain:layout paint}
+.market-root .market-editorial-end > .market-editorial-secondary .market-slide{position:absolute;inset:0;inline-size:100%;block-size:100%;aspect-ratio:auto;object-fit:cover;object-position:center}
+.market-root .market-find-assist .market-assist-title{display:grid;grid-template-columns:minmax(0,1fr)}
+.market-root .market-assist-title > span{grid-area:1/1;min-inline-size:0;align-self:start;text-wrap:inherit}
+.market-root .market-assist-title-measure{visibility:hidden;pointer-events:none;user-select:none}
+.market-root .market-assist-title-measure::before{content:attr(data-title)}
