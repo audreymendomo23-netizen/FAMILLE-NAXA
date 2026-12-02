@@ -41,7 +41,7 @@ if (loyableHostedBuild || loyableSigningConfigured) {
         groovy.json.JsonSlurper().parseText(payload) as Map<*, *>
     }.getOrNull()
     require(claims?.get("role") == "anon" && claims?.get("ref") == "idupfjbkwjcavyisxteo") { "LOYABLE public anon key required; never use service_role" }
-    require(market == "https://loyable-r0g.pages.dev" || market == "https://loyable-r0g.pages.dev/") { "LOYABLE hosted Marketplace URL required" }
+    require(market == "https://loyable.naxa.cm/marketplace" || (!loyableSigningConfigured && market == "https://loyable-r0g.pages.dev/marketplace")) { "LOYABLE hosted Marketplace URL must include /marketplace; permanent signing requires the canonical domain" }
 }
 
 android {

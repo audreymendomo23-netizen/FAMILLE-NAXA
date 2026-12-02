@@ -66,7 +66,7 @@ try {
     $env:LOYABLE_HOSTED_BUILD = 'true'
     $env:LOYABLE_AUTH_URL = 'https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/loyable-auth'
     $env:LOYABLE_PUBLIC_KEY = Read-Private 'Supabase legacy anon client key (NEVER service_role)'
-    $env:LOYABLE_MARKETPLACE_URL = 'https://loyable-r0g.pages.dev'
+    $env:LOYABLE_MARKETPLACE_URL = 'https://loyable.naxa.cm/marketplace'
     $env:LOYABLE_FIREBASE_PROJECT = 'loyable-5a66e'
     $env:LOYABLE_FIREBASE_SENDER = '389109647265'
     $env:LOYABLE_FIREBASE_APP_ID = '1:389109647265:android:fb43e02c37dcf0f3042de0'
@@ -100,7 +100,7 @@ try {
     $destination = Join-Path $outputPath ('qualification-'+[DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss')+'-'+[Guid]::NewGuid().ToString('N').Substring(0,8))
     New-Item -ItemType Directory -Path $destination | Out-Null
     Copy-Item -LiteralPath $apk -Destination (Join-Path $destination 'loyable-release.apk')
-    @('LOYABLE_RELEASE_LOCAL_PASS','Package: cm.naxa.loyable',"Certificate SHA1: $sha1","Certificate SHA256: $sha256","APK SHA256: $hash",'Firebase identity: verified','Hosted configuration: build validated','Physical device and provider delivery: not tested') |
+    @('LOYABLE_RELEASE_LOCAL_PASS','Package: cm.naxa.loyable',"Certificate SHA1: $sha1","Certificate SHA256: $sha256","APK SHA256: $hash",'Firebase identity: verified','Hosted configuration: build validated','Marketplace: https://loyable.naxa.cm/marketplace','Physical device and provider delivery: not tested') |
         Set-Content -LiteralPath (Join-Path $destination 'loyable-release-proof.txt') -Encoding UTF8
     Write-Host "Private output: $destination"
     Write-Host 'LOYABLE_RELEASE_LOCAL_PASS'

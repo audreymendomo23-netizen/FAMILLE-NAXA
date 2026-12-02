@@ -33,7 +33,7 @@ jobs:
           EXPECTED_SHA1: ${{ vars.LOYABLE_SIGNING_SHA1 }}
           LOYABLE_AUTH_URL: ${{ vars.LOYABLE_AUTH_URL }}
           LOYABLE_PUBLIC_KEY: ${{ secrets.LOYABLE_PUBLIC_KEY }}
-          LOYABLE_MARKETPLACE_URL: ${{ vars.LOYABLE_MARKETPLACE_URL }}
+          LOYABLE_MARKETPLACE_URL: 'https://loyable.naxa.cm/marketplace'
           LOYABLE_HOSTED_BUILD: 'true'
           LOYABLE_FIREBASE_PROJECT: ${{ vars.LOYABLE_FIREBASE_PROJECT || secrets.LOYABLE_FIREBASE_PROJECT }}
           LOYABLE_FIREBASE_SENDER: ${{ vars.LOYABLE_FIREBASE_SENDER || secrets.LOYABLE_FIREBASE_SENDER }}
@@ -83,7 +83,7 @@ jobs:
           # Public repository: upload certificate and integrity proof only, never the APK.
           grep -E '^Signer #1 certificate SHA-(1|256) digest:' "$RUNNER_TEMP/loyable-cert.txt" > "$RUNNER_TEMP/loyable-release-proof.txt"
           sha256sum "$apk" | awk '{print "APK SHA256: "$1}' >> "$RUNNER_TEMP/loyable-release-proof.txt"
-          echo "Package: cm.naxa.loyable; Firebase identity verified; revision: $GITHUB_SHA" >> "$RUNNER_TEMP/loyable-release-proof.txt"
+          echo "Package: cm.naxa.loyable; Firebase identity verified; Marketplace: https://loyable.naxa.cm/marketplace; revision: $GITHUB_SHA" >> "$RUNNER_TEMP/loyable-release-proof.txt"
       - uses: actions/upload-artifact@v4
         with:
           name: loyable-release-proof
