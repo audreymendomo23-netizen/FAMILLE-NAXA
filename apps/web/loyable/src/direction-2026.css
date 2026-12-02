@@ -280,3 +280,8 @@ html{scroll-behavior:smooth}
 
 /* JOBLY-inspired landing: keep existing AI conversation panel and FAQ layout. */
 .market-root .market-ai{bottom:max(8px,env(safe-area-inset-bottom))}
+/* Decision 03: restore the former hero subtitles' typography, not the heading's scale. */
+.market-root .market-find-assist .market-assist-title > .market-assist-original-subtitle{font-size:clamp(1rem,2vw,1.2rem);font-weight:650;letter-spacing:normal;line-height:1.5;align-self:center}
+/* The secondary editorial figure is in normal flow, never behind the page. */
+.market-root .market-editorial-end > .market-editorial-secondary{z-index:0;min-block-size:0;max-inline-size:486px;aspect-ratio:486/391}
+.market-root .market-editorial-end > .market-editorial-secondary .market-slide{display:block;visibility:visible}
