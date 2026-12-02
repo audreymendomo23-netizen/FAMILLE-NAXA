@@ -246,3 +246,20 @@ html{scroll-behavior:smooth}
 .market-root .market-contact-whatsapp-label{display:flex;align-items:center;gap:8px}
 .market-root .market-contact-whatsapp-label svg{inline-size:22px;block-size:22px;flex:none;color:#24854B}
 :root[data-theme=dark] .market-root .market-contact-whatsapp-label svg{color:#83D8A3}
+
+/* LOYABLE Marketplace — selected design 06: only the AI conversation launcher. */
+.market-root button.market-ai-launch:not([aria-pressed]){inline-size:78px;block-size:78px;min-inline-size:78px;min-block-size:78px;box-sizing:border-box;padding:0;border:0;border-radius:50%;background:transparent;color:#082A5D;box-shadow:none;overflow:visible;animation:none;transition:transform 220ms ease}
+.market-root .market-ai-launch .market-ai-orbit{display:block;flex:none;inline-size:78px;block-size:78px;overflow:visible;pointer-events:none;filter:drop-shadow(0 4px 9px #082A5D30)}
+.market-root .market-ai-launch .market-ai-orbit-rim,.market-root .market-ai-launch .market-ai-orbit-ellipses,.market-root .market-ai-launch .market-ai-orbit-halo,.market-root .market-ai-launch .market-ai-orbit-core{transform-box:view-box;transform-origin:44px 44px}
+.market-root .market-ai-launch .market-ai-orbit-rim{animation:loyable-ai-orbit-rim 8s linear infinite}
+.market-root .market-ai-launch .market-ai-orbit-ellipses{animation:loyable-ai-orbit-rim 14s linear infinite reverse}
+.market-root .market-ai-launch .market-ai-orbit-core{animation:loyable-ai-orbit-breathe 3.6s ease-in-out infinite}
+.market-root .market-ai-launch .market-ai-orbit-halo{animation:loyable-ai-orbit-halo 4s ease-in-out infinite}
+.market-root button.market-ai-launch:not([aria-pressed]):hover{transform:scale(1.04);background:transparent}
+.market-root button.market-ai-launch:not([aria-pressed]):focus-visible{outline:2px solid #E89A67;outline-offset:3px}
+.market-root button.market-ai-launch[aria-expanded=true] .market-ai-orbit-rim,.market-root button.market-ai-launch[aria-expanded=true] .market-ai-orbit-ellipses,.market-root button.market-ai-launch[aria-expanded=true] .market-ai-orbit-core,.market-root button.market-ai-launch[aria-expanded=true] .market-ai-orbit-halo{animation-play-state:paused}
+@keyframes loyable-ai-orbit-rim{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes loyable-ai-orbit-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes loyable-ai-orbit-halo{0%,100%{opacity:.18;transform:scale(.96)}50%{opacity:.55;transform:scale(1.04)}}
+.market-root.market-motion-paused .market-ai-orbit *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.market-root button.market-ai-launch:not([aria-pressed]){transition:none;transform:none}.market-root .market-ai-orbit *{animation:none!important}}
