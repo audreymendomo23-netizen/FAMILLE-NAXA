@@ -1,4 +1,4 @@
-// The previous Replay project is paused; use only the dedicated fail-closed gateway.
+// Hosted acceptance is pinned to FAMILLE-NAXA; NAXA Replay has its own independent authorization.
 import {appendFileSync} from 'node:fs';
 const endpoint='https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/grillad-replay';
 const origin='http://127.0.0.1:4181';
@@ -20,17 +20,28 @@ try{
  }else if(process.argv[2]==='accounts'){
   const required=['PUBLIC_KEY','OWNER_PHONE','OWNER_PASSWORD','SELLER_PHONE','SELLER_PASSWORD'].map(x=>'GRILLAD_HOSTED_REPLAY_'+x);
   const missing=required.filter(k=>!process.env[k]?.trim());
-  if(missing.length){console.log('HOSTED_BLOCKER: CI_CONFIGURATION_MISSING ('+missing.length+'/5)');throw Error('missing dedicated configuration names: '+missing.join(', '));}
-  const key=process.env.GRILLAD_HOSTED_REPLAY_PUBLIC_KEY;
-  let publicKey=key.startsWith('sb_publishable_');
+  const blockers=[];
+  if(missing.length){console.log('HOSTED_BLOCKER: CI_CONFIGURATION_MISSING ('+missing.length+'/5): '+missing.join(', '));blockers.push('CI_CONFIGURATION_MISSING');}
+  const key=process.env.GRILLAD_HOSTED_REPLAY_PUBLIC_KEY??'';
+  let publicKey=/^sb_publishable_[A-Za-z0-9_-]+$/.test(key);
   if(!publicKey){try{const claims=JSON.parse(Buffer.from(key.split('.')[1],'base64url').toString());publicKey=claims.role==='anon'&&claims.ref==='idupfjbkwjcavyisxteo'}catch{}}
-  requireCheck(publicKey,'invalid dedicated public key');
+  if(!publicKey){blockers.push('PUBLIC_KEY_INVALID');console.log('HOSTED_BLOCKER: PUBLIC_KEY_INVALID');}
+  else{
+   try{
+    const r=await fetch('https://idupfjbkwjcavyisxteo.supabase.co/auth/v1/settings',{headers:{apikey:key,...(key.startsWith('eyJ')?{Authorization:'Bearer '+key}:{})},redirect:'error',signal:AbortSignal.timeout(15000)});
+    const settings=await r.json().catch(()=>null);
+    if(!r.ok||!settings||typeof settings.external!=='object'||settings.external===null){blockers.push('PUBLIC_AUTH_SETTINGS_UNVERIFIED');console.log('HOSTED_BLOCKER: PUBLIC_AUTH_SETTINGS_UNVERIFIED HTTP '+r.status);}
+    else{console.log('PASS: FAMILLE-NAXA public key accepted by Auth settings');if(settings.external.phone!==true){blockers.push('PHONE_PROVIDER_NOT_ENABLED');console.log('HOSTED_BLOCKER: PHONE_PROVIDER_NOT_ENABLED');}}
+   }catch{blockers.push('PUBLIC_AUTH_SETTINGS_UNAVAILABLE');console.log('HOSTED_BLOCKER: PUBLIC_AUTH_SETTINGS_UNAVAILABLE');}
+  }
   const owner=process.env.GRILLAD_HOSTED_REPLAY_OWNER_PHONE,seller=process.env.GRILLAD_HOSTED_REPLAY_SELLER_PHONE;
-  requireCheck(/^\+[1-9]\d{7,14}$/.test(owner)&&/^\+[1-9]\d{7,14}$/.test(seller)&&owner!==seller,'two distinct dedicated accounts required');
-  const response=await request('POST',{Origin:origin,'Content-Type':'application/json',apikey:key},{action:'mutate'});
+  if(owner&&seller&&(!/^\+[1-9]\d{7,14}$/.test(owner)||!/^\+[1-9]\d{7,14}$/.test(seller)||owner===seller)){blockers.push('ACCOUNT_SCOPE_INVALID');console.log('HOSTED_BLOCKER: ACCOUNT_SCOPE_INVALID');}
+  // Check Edge independently even if the CI fixture secrets are absent.
+  const response=await request('POST',{Origin:origin,'Content-Type':'application/json',...(publicKey?{apikey:key}:{})},{action:'mutate'});
   const readiness=await response.json();
-  if(response.status===503&&readiness.error==='REPLAY_FIXTURES_NOT_CONFIGURED')throw Error('HOSTED_BLOCKER: EDGE_FIXTURES_NOT_CONFIGURED');
-  requireCheck(response.status===403&&readiness.error==='REPLAY_ACTION_DENIED','hosted fixtures are not ready');
+  if(response.status===503&&readiness.error==='REPLAY_FIXTURES_NOT_CONFIGURED'){blockers.push('EDGE_FIXTURES_NOT_CONFIGURED');console.log('HOSTED_BLOCKER: EDGE_FIXTURES_NOT_CONFIGURED');}
+  else requireCheck(response.status===403&&readiness.error==='REPLAY_ACTION_DENIED','hosted fixtures are not ready');
+  requireCheck(blockers.length===0,'HOSTED_READINESS: '+blockers.join(', '));
   appendFileSync(process.env.GITHUB_ENV,'VITE_GRILLAD_API_URL='+endpoint+'\nVITE_GRILLAD_PUBLIC_KEY='+key+'\nVITE_GRILLAD_HOSTED_REPLAY=1\n');
   console.log('PASS: dedicated hosted Replay configuration present');
  }else throw Error('explicit guards/accounts phase required');
