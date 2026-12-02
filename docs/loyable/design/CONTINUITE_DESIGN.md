@@ -125,3 +125,21 @@ Instructions du porteur :
 - Distinction obligatoire : bulle jaune du Marketplace = assistant immobilier existant ; widget vert de la FAQ = assistance clientèle NAXA. Aucun changement des autres applications ni du métier immobilier. Si la connexion nécessite une configuration externe ou une intervention hors périmètre, documenter le blocage avant d'agir au-delà du mandat.
 
 **État du checkpoint :** décisions n°1, n°2, n°3 (complément photographique inclus), n°5, n°6, n°7 et n°8 consignées ; aucune décision n°4 distincte communiquée. Les propositions graphiques non expressément approuvées restent identifiées comme telles. Aucun code applicatif modifié, aucune recette lancée, aucun déploiement initié. Collecte ouverte ; attendre l'ordre explicite d'exécution.
+
+## 02/12/2026 — Décision n°9 : libellés de l'assistant immobilier ; projet de décision n°10
+
+### Décision n°9 — Instructions du porteur, enregistrées, non appliquées
+Dans la conversation avec l'IA du Marketplace (bulle jaune) :
+- Remplacer « Autoriser l’envoi des messages complexes à Gemini. Ne saisissez aucune donnée personnelle » par « Recherche avancée ».
+- Remplacer « Protégez vos données. Visitez le logement avant de payer. » par le texte demandé exact : « Les offres et les propriétaires sont vérifiés, aucun agent immobilier, visitez toujours le logement avant de payer ».
+- Ne changer ni les fonctionnalités de recherche, ni le mécanisme d'activation de Gemini, ni les contrôles de sécurité, ni le design hors libellés demandés.
+- Réserves à lever avant publication : confirmer que la vérification des offres ET des propriétaires et l'exclusion des agents immobiliers sont effectivement garanties par les règles et données du Marketplace ; ne pas publier une affirmation non étayée. Le raccourcissement du libellé ne doit pas rendre le consentement à l'envoi de données vers Gemini opaque : préserver une information claire et accessible avant activation (destinataire, finalité et recommandation de ne pas saisir de données personnelles). Soumettre au porteur toute modification supplémentaire de présentation nécessaire, sans l'appliquer d'office.
+
+### Projet de décision n°10 — « Nous contacter » (non figée)
+- Demande du porteur : ajouter un onglet « Nous contacter » dans la navigation, centré dans l'espace entre « À propos » et la pastille FR (groupe des langues), et créer une page dédiée.
+- Propositions à arbitrer : (A) page institutionnelle en deux colonnes, informations de contact NAXA et formulaire ; (B) parcours orienté assistance, choix du motif et accès aux canaux vérifiés, lien vers FAQ et son livechat ; (C) page éditoriale avec photographie architecturale et section de contact structurée. Les trois pistes conservent l'identité bleu profond/orange doux, la typographie existante, l'absence de cartes répétitives et la fluidité demandée.
+- Champs proposés pour un formulaire éventuel : nom et prénom, adresse e-mail, téléphone facultatif, objet ou motif, message ; information de confidentialité, envoi et confirmation réels seulement après vérification de la destination et du mécanisme de transmission.
+- Contacts envisageables à confirmer : contact@naxa.cm (demandes générales) et support@naxa.cm (assistance). Ne pas inventer de numéro, adresse physique, horaires ou délai de réponse. Le widget vert reste exclusivement dans la FAQ selon la décision n°8, sauf nouvel arbitrage.
+- La composition, les canaux, les champs et le contenu final de la page restent à valider. Ne pas figer la décision n°10 ni commencer son implémentation avant validation explicite.
+
+**État :** décision n°9 consignée ; décision n°10 en discussion. Exécution de l'ensemble toujours suspendue. Seul ce document est modifié ; aucune recette ni aucun déploiement lancé.
