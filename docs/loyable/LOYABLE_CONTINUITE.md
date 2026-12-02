@@ -2517,3 +2517,45 @@ Mandat autonome juridique du porteur : NAXA éditeur et intermédiaire technique
 
 ## 02/12/2026 — B8 : reprise CTO et correction cohérence du domaine de livraison
 Contrôle indépendant GitHub : campagne 69c1aef9, 18/18 workflows SUCCESS ; fd8e15ee, 3/3 SUCCESS (46835987272, 46835987276, 46835987481). HEAD de reprise 96b37dec : huit projets juridiques non approuvés, import non exécuté. Audit croisé Gradle / script de signature Windows / workflow de signature / MarketOwnerPanel.kt : l'ancien URL racine Pages imposé au build était incompatible avec marketCanonicalLink(), qui exige le chemin /marketplace. Correction simultanée des trois points de configuration : domaine canonique https://loyable.naxa.cm/marketplace pour tout APK signé permanent, preview Pages avec chemin /marketplace seulement pour build hébergé non signé permanent ; aucun élargissement à des domaines tiers. Les deux modes de signature consignent désormais l'URL dans le rapport de preuve. Réutilisation des recettes existantes, aucun nouveau workflow. Candidat à qualifier ; signature physique non effectuée, aucune modification DNS, de secret, de fournisseur ou d'autre application. Vérificateur Turnstile contrôlé statiquement : hostname exact, action, fraîcheur et succès obligatoires ; ajout réel du hostname et challenge réel restent à prouver. Les huit projets juridiques et le bootstrap conservent leur garde ; aucun consentement ni approbation fictive. Priorités B8 : approbations réelles et opérateur, APK permanent, Turnstile, puis preuves réelles Drive/FCM/SMS/email/bridge et appareil. B8 reste ouvert.
+
+
+## 02/12/2026 — B8 : mise au vert documentaire, rapprochement des preuves et portes de clôture
+Périmètre strict LOYABLE ; source auditée c04650098c1cca7c7f192f054f81a9e32b2d1a7e. Aucun ajout de recette, aucune modification métier, aucun changement externe. La qualification technique et documentaire ne vaut ni autorisation juridique ni validation réelle de livraison.
+
+### Contrôle documentaire consolidé
+| Contrôle | État documentaire | Preuve / réserve |
+|---|---|---|
+| Référence de qualification B7 | VERT historique | 69c1aef9 : 18/18 workflows et 55/55 jobs consignés précédemment ; gate [46832231310](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231310), job same-revision 143291899624 SUCCESS revérifié. Ne pas reporter automatiquement sur c0465009. |
+| Non-régression fd8e15ee | VERT historique | [fondation](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46835987272) 2/2, [Chromium](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46835987276) 4/4, [Auth](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46835987481) 2/2 : huit jobs revérifiés SUCCESS. |
+| Cohérence URL de livraison | VERT statique | build.gradle.kts, sign-local.ps1 et loyable-signed-apk.yml convergent sur https://loyable.naxa.cm/marketplace pour signature permanente ; preview Pages réservée au build non signé permanent. Rapport d'intégrité consigne URL. CI de c0465009 non établie par le connecteur (liste filtrée PR vide et aucun statut combiné retourné) ; garder JAUNE la qualification du correctif. |
+| Inventaire juridique | VERT documentaire | 8/8 fichiers présents à la révision auditée : terms et privacy, fr/en/ar/ff-CM ; 8 paires kind/locale uniques dans import-drafts.sql, contenu des 8 corps identique aux sources après trim (pas d'identité octet pour octet). Version 2026-11-v1 et approved=false pour toutes ; garde anti-collision et contrôle 8 lignes non approuvées. Import non exécuté. |
+| Approbation juridique / publication | BLOQUÉ | 0/8 approbations au dernier relevé hébergé documenté ; validation linguistique et juridique, identité exploitant, conditions et formalités réelles, durées et droits à établir. Aucun changement d'état ou consentement fictif. |
+| Traçabilité des réserves B8 | VERT documentaire | Tableau ci-dessous : preuves historiques séparées des portes physiques/externes. Ne pas compter le vert documentaire comme preuve fonctionnelle. |
+
+### Manifeste des sources juridiques (blobs Git de c0465009)
+| Source | Blob SHA |
+|---|---|
+| terms.fr.txt | f9733c0b43ecd67bf99b8f1a79417f06c61a446c |
+| terms.en.txt | 8be32ca32fc04396734870d81af0bcd85ce29ff1 |
+| terms.ar.txt | 790db8d8d4052a87da6ad7a661ebadb6979e3e4a |
+| terms.ff-CM.txt | 46cb0acedc51a433aa573ccff431e88cc85386d3 |
+| privacy.fr.txt | 38193591cd3a8832978b943e747e54fd017367ad |
+| privacy.en.txt | a1afa2ae22e5006232ca7f75b3f81bc4538c515d |
+| privacy.ar.txt | 0a40ebd5b9d5bde84a8fae5f18dbf56f52e79a6c |
+| privacy.ff-CM.txt | 46fce934ccf0dfdfa35816046842df612f0eb227 |
+| import-drafts.sql | 9ead2bc629b87ee027a4dbe7c2190bb95a76bb7b |
+Ce manifeste identifie les projets audités, pas des textes approuvés. Pour le lot final : validation de parité article par article (FR référence, EN/AR/FF-CM), validation de l'identité/mentions et formalités, vérification du contenu final rendu accessible avant collecte, rapport d'approbation explicite (identité habilitée, date réelle, version et empreintes exactes des corps publiés), puis seulement import/approbation via changement autorisé. Pas d'écrasement de documents ni de rétroactivité.
+
+### Portes B8 restantes — registre de reprise opérationnel
+| Porte | État livraison | Preuve de sortie attendue |
+|---|---|---|
+| HTTPS et association statique | VERT historique serveur | Contrôles pg_net 124–130 consignés ; ne pas confondre avec App Links appareil. |
+| Approbations / premier opérateur | BLOQUÉ | 8 textes finals approuvés et accessibles avant collecte, opérateur réellement désigné, bootstrap autorisé et MFA/changement de mot de passe vérifiés. |
+| Signature permanente | JAUNE | Rapport sign-local.ps1 ou workflow existant avec certificat attendu, package, Firebase, hash APK, URL canonique ; APK privé, aucune clé transmise. |
+| Turnstile | JAUNE | Hostname canonique ajouté au widget existant, challenge valide et refus d'origine étrangère ; conserver Pages et clés. |
+| Drive CAP35 | JAUNE | Consentement OAuth réel, archive synthétique chiffrée, liste/téléchargement/aperçu/restauration/révocation, puis preuve distincte de restauration complète et planification durable. |
+| FCM, SMS, email/PDF | JAUNE | Preuves réelles séparées de réception push, collecteur SMS indépendant autorisé et rapprochement, acceptation fournisseur et réception email/PDF. Aucun fonds réel, aucun PIN/OTP, aucun token publié. |
+| Bridge | JAUNE | 4/4 jobs historiques revérifiés [46832231468](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231468) ; callback et mission réelle de test autorisée, sans écrire dans une autre application. |
+| Appareil physique / CAP36 | JAUNE | [parcours natif](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231408) 1/1 job SUCCESS revérifié, 6 parcours émulateur historiques ; preuve App Links, QR, offline, notifications et Drive sur téléphone signé, CAP36 champs/langues/parcours propriétaires selon critères existants. |
+| Couverture exhaustive CAP01–40 | JAUNE | Rapprochement assertions / critères et limites par surface, rôle et langue ; aucune extrapolation du gate B7. |
+Le smoke hébergé historique [46832231605](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46832231605) 2/2 jobs SUCCESS a été revérifié ; aucun nouveau contrôle distant lancé. Ordre de reprise : traiter en parallèle les travaux documentaires autonomes et les prérequis indépendants (signature, hostname), maintenir la garde juridique avant bootstrap, puis preuves externes sur compte/appareil autorisés. B8 demeure OUVERT. Ne pas créer de nouvelle branche, PR, merge, activation externe, migration de production ni nouvelle recette pour cette passe.
