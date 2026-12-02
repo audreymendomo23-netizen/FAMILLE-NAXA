@@ -1,0 +1,48 @@
+{
+  "name": "LOYABLE Marketplace",
+  "short_name": "LOYABLE",
+  "id": "/marketplace",
+  "start_url": "/marketplace",
+  "scope": "/marketplace",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "theme_color": "#082A5D",
+  "background_color": "#FFFFFF",
+  "lang": "fr",
+  "description": "Recherche immobilière gratuite et mise en relation directe avec les bailleurs.",
+  "categories": [
+    "lifestyle",
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Rechercher un logement",
+      "url": "/marketplace#market-search"
+    },
+    {
+      "name": "Questions fréquentes",
+      "url": "/marketplace/faq"
+    },
+    {
+      "name": "Nous contacter",
+      "url": "/marketplace/contact"
+    }
+  ]
+}

@@ -322,3 +322,9 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){.market-field-neon{transition:none}.market-field-neon .market-neon-trace{animation:none;stroke-dashoffset:var(--neon-offset)}}
 .market-root.market-motion-paused .market-field-neon .market-neon-trace{animation-play-state:paused}
 @media(forced-colors:active){.market-field-neon{display:none}}
+
+/* Public marketplace installation only; preserve existing page geometry and breakpoints. */
+.market-root footer .market-pwa-install{grid-column:1/-1;min-inline-size:0;justify-self:center;text-align:center}
+.market-root footer .market-pwa-install button{max-inline-size:100%;white-space:normal}
+.market-root footer .market-pwa-install p{max-inline-size:48ch;margin:8px auto;overflow-wrap:anywhere}
+@media(display-mode:standalone){.market-root{padding-block-end:max(28px,env(safe-area-inset-bottom))}.market-root .market-header{padding-block-start:max(14px,env(safe-area-inset-top))}}
