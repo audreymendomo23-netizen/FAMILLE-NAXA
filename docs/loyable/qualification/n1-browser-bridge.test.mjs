@@ -105,3 +105,15 @@ test("portable transport refuses opaque redirects and preserves successful respo
  await assert.rejects(pagesNoRedirectFetch(productionEndpoint,opts,async(_,init)=>{assert.equal(init.redirect,"manual");return {type:"opaqueredirect",status:0}}),TypeError);
  const ok=await pagesNoRedirectFetch(productionEndpoint,opts,async(_,init)=>{assert.equal(init.redirect,"manual");return Response.json({ok:true})});assert.deepEqual(await ok.json(),{ok:true});
 });
+
+import {handlePagesRecording} from "../../../apps/web/loyable/src/pages-recording.mjs";
+test("recording stream keeps authentication, no-cache and refuses upstream redirects",async()=>{
+ const id="dbfae2ec-79cd-4d6f-9230-c67a2c6b2571",token="a".repeat(64),req=(headers={})=>new Request("https://loyable.test/recording/"+id,{headers:{Authorization:"Bearer "+token,...headers}});
+ let calls=0;const res=await handlePagesRecording(req(),productionConfig,id,{fetcher:async(url,init)=>{calls++;assert.equal(url,productionEndpoint+"/recording/read/"+id);assert.equal(init.redirect,"manual");assert.equal(init.cache,"no-store");assert.equal(init.headers.Authorization,"Bearer "+token);return new Response("fixture media")}});
+ assert.equal(res.status,200);assert.equal(res.headers.get("Cache-Control"),"private, no-store");assert.equal(await res.text(),"fixture media");assert.equal(calls,1);
+ const redirected=await handlePagesRecording(req(),productionConfig,id,{fetcher:async()=>{calls++;return new Response(null,{status:307,headers:{Location:"https://other.test/never"}})}});assert.equal(redirected.status,503);assert.equal(calls,2);
+ const blocked={fetcher:async()=>{assert.fail("no upstream")}};
+ assert.equal((await handlePagesRecording(req({"sec-fetch-site":"cross-site"}),productionConfig,id,blocked)).status,403);
+ assert.equal((await handlePagesRecording(req({Authorization:""}),productionConfig,id,blocked)).status,403);
+ assert.equal((await handlePagesRecording(req(),{...productionConfig,LOYABLE_AUTH_URL:"https://other.test"},id,blocked)).status,503);
+});

@@ -10,7 +10,8 @@ export async function pagesNoRedirectFetch(url,init,transport=(u,o)=>globalThis.
 }
 const project="idupfjbkwjcavyisxteo";
 const expected="https://"+project+".supabase.co/functions/v1/loyable-auth";
-function publicKey(value){
+export function pagesEndpoint(value){const endpoint=typeof value==="string"?value.trim():"";return endpoint===expected||endpoint===expected+"/"?expected:""}
+export function pagesPublicKey(value){
  if(typeof value!=="string")return "";
  const key=value.trim();
  if(/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))return key;
@@ -26,10 +27,9 @@ export async function handlePagesSession(request,env={},{
  challengeFetcher=(url,init)=>globalThis.fetch(String(url),init),
  diagnostic=(stage,status)=>console.warn(JSON.stringify({app:"loyable",component:"session-bridge",stage,...(typeof status==="number"?{status}:{})}))
 }={}){
- const endpoint=typeof env.LOYABLE_AUTH_URL==="string"?env.LOYABLE_AUTH_URL.trim():"";
  const response=await handleBrowserSession(request,{
-  endpoint:endpoint===expected||endpoint===expected+"/"?expected:"",
-  publicKey:publicKey(env.LOYABLE_PUBLIC_KEY),marketAiSecret:env.LOYABLE_MARKET_AI_GATEWAY_SECRET,
+  endpoint:pagesEndpoint(env.LOYABLE_AUTH_URL),
+  publicKey:pagesPublicKey(env.LOYABLE_PUBLIC_KEY),marketAiSecret:env.LOYABLE_MARKET_AI_GATEWAY_SECRET,
   marketChallengeRequired:true,marketChallengeSecret:env.LOYABLE_MARKET_AI_TURNSTILE_SECRET,
   fetcher:(url,init)=>pagesNoRedirectFetch(url,init,fetcher),challengeFetcher:(url,init)=>pagesNoRedirectFetch(url,init,challengeFetcher),diagnostic
  });
