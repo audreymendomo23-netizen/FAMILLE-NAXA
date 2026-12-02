@@ -189,20 +189,6 @@
   }
 }
 
-/* Tenant login language badges; flags are visual shortcuts, labels remain accessible. */
-.tenant-login-screen .tenant-language-flags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-inline-size:0}
-.tenant-login-screen .tenant-language-flags button.tenant-language-flag{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;inline-size:44px;min-inline-size:44px;min-block-size:44px;padding:3px;border-radius:8px;border:2px solid transparent;box-shadow:none;line-height:1;color:#082a5d;background:rgba(255,255,255,.94)}
-.tenant-login-screen .tenant-language-flags button[aria-pressed=true]{border-color:var(--tenant-copper);box-shadow:0 0 0 1px var(--tenant-navy)}
-.tenant-flag-art{display:grid;place-items:center;inline-size:30px;block-size:19px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px #0002;font-size:17px;line-height:1}
-.tenant-flag-fr{background:linear-gradient(90deg,#183b89 33.33%,white 33.33% 66.66%,#ed2939 66.66%)}
-.tenant-flag-en{background:linear-gradient(90deg,transparent 42%,#c8102e 42% 58%,transparent 58%),linear-gradient(0deg,transparent 37%,#c8102e 37% 63%,transparent 63%),linear-gradient(90deg,transparent 36%,white 36% 64%,transparent 64%),linear-gradient(0deg,transparent 29%,white 29% 71%,transparent 71%),linear-gradient(33deg,transparent 44%,white 44% 48%,#c8102e 48% 52%,white 52% 56%,transparent 56%),linear-gradient(-33deg,transparent 44%,white 44% 48%,#c8102e 48% 52%,white 52% 56%,transparent 56%),#012169}
-.tenant-flag-ff-CM{background:linear-gradient(90deg,#007a5e 33.33%,#ce1126 33.33% 66.66%,#fcd116 66.66%);color:#fcd116;font-size:13px}
-.tenant-flag-ar{background:#006c35;color:white;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:20px}
-.tenant-flag-code{font-size:9px;font-weight:750}
-:root[data-theme=dark] .tenant-login-screen .tenant-language-flags button.tenant-language-flag{background:#1c2a3d;color:#eef3ff}
-:root[data-theme=dark] .tenant-login-screen .tenant-language-flags button[aria-pressed=true]{border-color:var(--tenant-copper)}
-@media(max-width:360px){.tenant-login-screen .tenant-language-flags{gap:4px}.tenant-login-screen .tenant-login-controls{gap:6px}}
-
 /* Tenant instructions: reserve the tallest localized line to avoid layout jumps. */
 .tenant-login-screen .tenant-tip-stack{display:grid;align-items:center;min-inline-size:0;line-height:1.4;overflow-wrap:anywhere}
 .tenant-login-screen .tenant-tip-stack>span{grid-area:1/1;align-self:center}
@@ -242,3 +228,19 @@
 @media(prefers-reduced-motion:reduce){
  .tenant-login-screen .tenant-tip-stack>span{animation:none;transition:none}
 }
+
+/* Approved option B: international language selector, native keyboard and mobile interaction. */
+.tenant-login-screen>.tenant-login-controls{position:relative;z-index:2;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:4px 8px;background:rgba(8,42,93,.94);color:#fff;border-radius:4px;max-inline-size:100%;box-sizing:border-box}
+.tenant-login-screen .tenant-language-picker{position:relative;display:flex;align-items:center;flex:1 1 auto;min-inline-size:0;color:#fff}
+.tenant-login-screen .tenant-language-picker select{appearance:none;-webkit-appearance:none;display:block;min-block-size:44px;inline-size:152px;min-inline-size:0;max-inline-size:100%;box-sizing:border-box;padding:8px 28px;padding-inline-start:31px;padding-inline-end:25px;margin:0;background:transparent;color:#fff;border:0;border-radius:3px;font:inherit;font-size:.85rem;font-weight:650;cursor:pointer;box-shadow:none;outline-offset:2px;text-overflow:ellipsis}
+.tenant-login-screen .tenant-language-picker select option{background:#082a5d;color:#fff}
+.tenant-login-screen .tenant-language-globe,.tenant-login-screen .tenant-language-chevron{position:absolute;pointer-events:none;inset-block-start:50%;transform:translateY(-50%)}
+.tenant-login-screen .tenant-language-globe{inset-inline-start:5px;color:#fff}
+.tenant-login-screen .tenant-language-chevron{inset-inline-end:5px;color:var(--tenant-copper)}
+.tenant-login-screen .tenant-control-divider{inline-size:1px;block-size:24px;background:rgba(255,255,255,.35);flex:none}
+.tenant-login-screen .tenant-login-controls button.tenant-theme-toggle.quiet{display:grid;place-items:center;flex:none;min-inline-size:44px;inline-size:44px;min-block-size:44px;margin:0;padding:0;background:transparent;color:#fff;border:0;border-radius:3px;text-shadow:none;box-shadow:none;font-size:1.2rem}
+:root[data-theme=dark] .tenant-login-screen>.tenant-login-controls{background:rgba(16,27,44,.96)}
+:root[data-theme=dark] .tenant-login-screen .tenant-language-picker select,:root[data-theme=dark] .tenant-login-screen .tenant-login-controls button.tenant-theme-toggle.quiet{background:transparent;color:#fff;border:0;color-scheme:dark}
+.tenant-login-screen .tenant-language-picker select:focus-visible,.tenant-login-screen .tenant-theme-toggle:focus-visible{outline:2px solid var(--tenant-copper);outline-offset:2px}
+@media(max-width:360px){.tenant-login-screen>.tenant-login-controls{gap:6px;padding:3px 5px}.tenant-login-screen .tenant-language-picker select{inline-size:136px}}
+@media(prefers-contrast:more){.tenant-login-screen>.tenant-login-controls{background:#082a5d;border:1px solid #fff}.tenant-login-screen .tenant-language-picker select{color:#fff}}
