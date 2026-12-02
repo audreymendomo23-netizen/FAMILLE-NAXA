@@ -6,8 +6,8 @@ export function useMarketWidgetLanding(ref:RefObject<HTMLButtonElement>,paused:b
  useEffect(()=>{
   const el=ref.current;if(!el||done.current)return;
   const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let live=true,observer:IntersectionObserver|null=null,animation:Animation|null=null,frame=0;
-  const stop=()=>{done.current=true;observer?.disconnect();animation?.cancel();animation=null;cancelAnimationFrame(frame)};
+  let live=true,observer:IntersectionObserver|null=null,animation:Animation|null=null,settle:Animation|null=null,frame=0;
+  const stop=()=>{done.current=true;observer?.disconnect();animation?.cancel();settle?.cancel();animation=null;settle=null;cancelAnimationFrame(frame)};
   const start=()=>{
    if(!live||done.current)return;
    if(paused||mq.matches||document.hidden||typeof el.animate!=="function"){stop();return}
@@ -21,15 +21,15 @@ export function useMarketWidgetLanding(ref:RefObject<HTMLButtonElement>,paused:b
    // Animate translate independently of the orbit SVG and button hover transform.
    animation=el.animate([{translate:dx+"px "+dy+"px"},{translate:"0px 0px"}],{duration:2650,easing:"cubic-bezier(.16,1,.3,1)",fill:"none"});
    // JOBLY's independent, subtle scale overshoot.
-   const settle=el.animate([{scale:"0.94",offset:0},{scale:"1.06",offset:.5},{scale:"1",offset:1}],{duration:2650,easing:"ease-out",fill:"none"});
+   settle=el.animate([{scale:"0.94",offset:0},{scale:"1.06",offset:.5},{scale:"1",offset:1}],{duration:2650,easing:"ease-out",fill:"none"});
    animation.finished.catch(()=>{});settle.finished.catch(()=>{});
-   animation.oncancel=()=>settle.cancel();
+   animation.oncancel=()=>settle?.cancel();
   };
   const measure=()=>{frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(start)})};
   if(paused||mq.matches){stop();return}
   if(typeof IntersectionObserver!=="undefined"){observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))measure()},{threshold:.15});observer.observe(el)}else measure();
   const visibility=()=>{if(document.hidden)stop()};
   mq.addEventListener("change",stop);document.addEventListener("visibilitychange",visibility);el.addEventListener("focus",stop);el.addEventListener("pointerdown",stop);window.addEventListener("resize",stop);
-  return()=>{live=false;observer?.disconnect();cancelAnimationFrame(frame);animation?.cancel();mq.removeEventListener("change",stop);document.removeEventListener("visibilitychange",visibility);el.removeEventListener("focus",stop);el.removeEventListener("pointerdown",stop);window.removeEventListener("resize",stop)};
+  return()=>{live=false;observer?.disconnect();cancelAnimationFrame(frame);animation?.cancel();settle?.cancel();mq.removeEventListener("change",stop);document.removeEventListener("visibilitychange",visibility);el.removeEventListener("focus",stop);el.removeEventListener("pointerdown",stop);window.removeEventListener("resize",stop)};
  },[ref,paused]);
 }

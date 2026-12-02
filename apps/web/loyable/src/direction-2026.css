@@ -285,3 +285,14 @@ html{scroll-behavior:smooth}
 /* The secondary editorial figure is in normal flow, never behind the page. */
 .market-root .market-editorial-end > .market-editorial-secondary{z-index:0;min-block-size:0;max-inline-size:486px;aspect-ratio:486/391}
 .market-root .market-editorial-end > .market-editorial-secondary .market-slide{display:block;visibility:visible}
+/* Public Marketplace responsive safeguards: locale expansion and RTL. */
+.market-root .market-header nav,.market-root .market-languages,.market-root .market-editorial-end>div,.market-root footer>div,.market-root .market-listing-info,.market-root .market-detail>*,.market-root .market-ai-panel>*{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+.market-root .market-header nav a,.market-root .market-categories button,.market-root .market-pages button,.market-root .market-actions a,.market-root .market-actions button,.market-root .market-contact-nav a{max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.market-root .market-search label,.market-root .market-detail label,.market-root .market-contact-form label{min-inline-size:0;overflow-wrap:anywhere}
+.market-root .market-detail input:not([type=checkbox]),.market-root .market-detail select,.market-root .market-detail textarea{min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+.market-root .market-ai-panel{bottom:88px;max-block-size:calc(100dvh - 104px)}
+.market-root .market-editorial-end>.market-editorial-secondary{contain:paint;block-size:auto;min-inline-size:0}
+.market-root .market-secondary-hero-copy{overflow-wrap:anywhere}
+.market-root .market-motion-access{max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){.market-root .market-header{gap:8px 10px}.market-root .market-header nav{flex:0 0 100%;justify-content:center}.market-root .market-header .market-languages{flex:1 1 auto;justify-content:center}.market-root .market-editorial-end{grid-template-columns:minmax(0,1fr)}.market-root .market-editorial-end>.market-editorial-secondary{max-inline-size:100%}.market-root footer .market-motion-access{grid-column:1/-1;justify-self:center}.market-root .market-contact-columns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.market-root .market-header .market-brand-frame{flex:0 1 auto}.market-root .market-header .market-languages{flex:1 1 100%;justify-content:center}.market-root .market-header>button{margin-inline-start:auto}.market-root .market-editorial-copy{min-inline-size:0;padding:16px}.market-root .market-ai-panel{inline-size:calc(100vw - 32px)}}

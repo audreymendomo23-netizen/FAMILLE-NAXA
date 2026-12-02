@@ -73,7 +73,7 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
   for(let i=0;i<cases.length;i+=12)await Promise.all(cases.slice(i,i+12).map(c=>record(role+"/"+c.target.action+"/"+(c.target.operation??"-")+"/"+c.variant,kind,async()=>{const got=await browserRequest(p,c.target,c.variant);assert.equal(got.status,c.status,"HTTP boundary");assert.equal(got.cache,"no-store")})));
  }
  async function configure(p,locale,size,theme,market=false){
-  await p.setViewportSize(size);const sel=p.getByLabel(market?"Langue":"FR / EN / FF / AR",{exact:true});await sel.selectOption(locale);
+  await p.setViewportSize(size);if(market){await p.locator(`.market-languages button[lang="${locale}"]`).click()}else{await p.getByLabel("FR / EN / FF / AR",{exact:true}).selectOption(locale)}
   const toggle=p.getByRole("button",{name:market?"Mode nuit":"Light / dark",exact:true});
   await p.waitForFunction(l=>document.documentElement.lang===l,locale);
   if(await p.locator("html").getAttribute("data-theme")!==theme)await toggle.click();

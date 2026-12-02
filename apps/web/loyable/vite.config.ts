@@ -15,7 +15,8 @@ export default defineConfig({plugins:[react(),{
    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+n+'" height="'+n+'" viewBox="0 0 '+n+' '+n+'"><rect width="100%" height="100%" fill="#ffffff"/><image width="'+n+'" height="'+n+'" preserveAspectRatio="xMidYMid meet" href="data:image/jpeg;base64,'+logo.toString("base64")+'"/></svg>';
    this.emitFile({type:"asset",fileName:"icon-"+n+".svg",source:svg});
   }
-  const files=["/","/manifest.webmanifest","/loyable-logo.jpg","/icon-192.svg","/icon-512.svg",...assets.map(x=>"/"+x)];
+  const shellAssets=assets.filter(x=>!/^assets\/(?:CONTACTEZ|photo-0[1-4])-[^/]+\.(?:jpe?g)$/i.test(x));
+  const files=["/","/manifest.webmanifest","/loyable-logo.jpg","/icon-192.svg","/icon-512.svg",...shellAssets.map(x=>"/"+x)];
   this.emitFile({type:"asset",fileName:"sw.js",source:template.replace("__LOYABLE_CACHE__",JSON.stringify("loyable-shell-"+hash)).replace("__LOYABLE_STATIC__",JSON.stringify(files))});
  }
 }]});
