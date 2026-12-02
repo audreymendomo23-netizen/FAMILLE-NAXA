@@ -30,7 +30,7 @@ function serve(){
   const chunks=[];for await(const c of req)chunks.push(c);
   const body=Buffer.concat(chunks);const hdr=new Headers();for(const [k,v] of Object.entries(req.headers))if(typeof v==='string')hdr.set(k,v);
   const request=new Request('http://127.0.0.1:4182'+req.url,{method:req.method,headers:hdr,...(req.method==='POST'?{body}: {})});
-  const out=await handle(request,env);res.writeHead(out.status,Object.fromEntries(out.headers));res.end(Buffer.from(await out.arrayBuffer()));
+  const out=await handle(request,env);let action='other';try{const a=JSON.parse(body.toString('utf8')).action;if(['login','refresh','logout','snapshot','attendance_status','notice_feed','daily_list','connect_list','pilotage_status','security_list','prediction','mutate','offline_batch'].includes(a))action=a}catch{};console.log('GRILLAD_LOCAL_HTTP '+action+' '+out.status);res.writeHead(out.status,Object.fromEntries(out.headers));res.end(Buffer.from(await out.arrayBuffer()));
  }catch{res.writeHead(500);res.end('local gateway error')}}).listen(4182,'127.0.0.1',()=>console.log('Local GRILLAD handler ready'));
 }
 if(process.argv[2]==='provision')await provision();else if(process.argv[2]==='serve')serve();else throw Error('command');

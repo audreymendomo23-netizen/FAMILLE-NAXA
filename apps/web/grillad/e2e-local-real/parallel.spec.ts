@@ -1,3 +1,4 @@
+import {scopedLocalTransport} from './local-transport';
 import {execute as centralIdentity,phoneHash} from '../../../../scripts/grillad/central-identity.mjs';
 import {run as runPushWorker} from '../../../../supabase/functions/grillad-push/worker.mjs';
 import {test,expect} from '@playwright/test';
@@ -411,7 +412,7 @@ test('@transverse WebRTC bidirectional synthetic audio and screen-like video act
 test('@transverse FR EN ff-CM login and FAQ language persistence',async({page})=>{
  const browserEndpoint='https://grillad-local-ci.supabase.co/functions/v1/grillad';
  // Same real local transport as @journey; no mocked authentication or data.
- await page.route(browserEndpoint,async route=>{const response=await route.fetch({url:endpoint,maxRedirects:0});await route.fulfill({response})});
+ const forwarding=scopedLocalTransport();await page.route(browserEndpoint,forwarding.handle);
  await page.goto('/');await page.getByRole('combobox',{name:'Langue',exact:true}).selectOption('en');
  await expect(page.getByRole('heading',{name:'Sign in',exact:true})).toBeVisible();await expect(page.locator('html')).toHaveAttribute('lang','en');
  await page.reload();await expect(page.getByRole('combobox',{name:'Language',exact:true})).toHaveValue('en');
@@ -422,6 +423,7 @@ test('@transverse FR EN ff-CM login and FAQ language persistence',async({page})=
  await expect(page.getByRole('heading',{name:'Home',exact:true})).toBeVisible();await page.getByRole('button',{name:'More',exact:true}).click();await page.getByRole('button',{name:'Support',exact:true}).click();
  await expect(page.getByText('How do I record a payment?',{exact:true})).toBeVisible();await page.getByRole('combobox',{name:'Language',exact:true}).selectOption('ff-CM');await expect(page.getByText('Hol no mi danndata njoɓdi?',{exact:true})).toBeVisible();
  await page.getByRole('combobox',{name:'Ɗemngal',exact:true}).selectOption('fr');await expect(page.getByText('Comment enregistrer un règlement ?',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Déconnexion',exact:true}).click();await expect(page.getByRole('heading',{name:'Connexion',exact:true})).toBeVisible();
+ await forwarding.drain();
 });
 
 // Responsive shell must stay inside the viewport in all three languages.

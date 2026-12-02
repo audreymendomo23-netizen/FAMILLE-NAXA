@@ -1,3 +1,4 @@
+import {scopedLocalTransport} from './local-transport';
 import {test,expect} from '@playwright/test';
 import {randomUUID,randomBytes} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -8,9 +9,9 @@ const validPort=(value:string)=>/^\d{1,5}$/.test(value)&&Number(value)>=1024&&Nu
 test('@signup actual local internal Auth signup, 72h trial, no payment, tenant isolation and expiry',async({browser,request})=>{
  expect(process.env.GRILLAD_CI_LOCAL).toBe('1');expect(validPort(apiPort)&&validPort(dbPort)).toBe(true);expect(['http://127.0.0.1:'+apiPort,'http://localhost:'+apiPort]).toContain(url);
  const username='ci_'+randomBytes(10).toString('hex'),password=randomBytes(20).toString('base64url')+'Aa9!';
- const ctx=await browser.newContext({serviceWorkers:'block'});
+ const ctx=await browser.newContext({serviceWorkers:'block'});const forwarding=scopedLocalTransport();
  try{
- await ctx.route(browserEndpoint,async route=>route.fulfill({response:await route.fetch({url:local,maxRedirects:0})}));
+ await ctx.route(browserEndpoint,forwarding.handle);
  const page=await ctx.newPage();await page.goto('/');
  await page.getByRole('button',{name:'Créer mon compte',exact:true}).click();
  await page.getByLabel('Nom et prénom').fill('Promoteur CI');
@@ -40,5 +41,5 @@ test('@signup actual local internal Auth signup, 72h trial, no payment, tenant i
  expect(q("select count(*) from grillad_private.signup_trials where user_id='"+s.user_id+"'")).toBe('1');
  const repeated=await gateway({action:'signup_internal',username,password,name:'Promoteur CI',phone:'+237699000099',organization:'GRILLAD CI ESSAI',site_name:'Site essai',terms:'grillad-2026-11-28-v1',installation:randomUUID(),platform:'web'});expect(repeated.renewal_only).toBe(true);expect(repeated.trial_ends_at).toBe(s.trial_ends_at);
  const denied=await gateway({action:'signup_internal',username:'other_'+randomBytes(8).toString('hex'),password,name:'Other CI',phone:'+237699000099',organization:'Duplicate',site_name:'Duplicate',terms:'grillad-2026-11-28-v1',installation:randomUUID(),platform:'web'},403);
- }finally{await ctx.close()}
+ }finally{try{await forwarding.drain()}finally{await ctx.close()}}
 });

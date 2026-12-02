@@ -1,3 +1,4 @@
+import {scopedLocalTransport} from './local-transport';
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
@@ -7,16 +8,13 @@ const accounts=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/grillad-real-ac
 const org='d2000000-0000-0000-0000-000000000001',site='d3000000-0000-0000-0000-000000000001',other='d3000000-0000-0000-0000-000000000002';
 const day=new Date(Date.now()+3600000).toISOString().slice(0,10);
 test('@journey real local Auth + Chromium + handler + PostgREST: sale, replay, persistence, roles and logout',async({browser})=>{
- const contexts=[];const sessions=[];
+ const contexts=[];const sessions=[];const forwards:ReturnType<typeof scopedLocalTransport>[]=[];
  try{
   for(const role of ['owner','seller']){
    const ctx=await browser.newContext({serviceWorkers:'block'});contexts.push(ctx);
    // Transport only: every browser HTTP call is forwarded to the actual local gateway.
    // No canned responses; no hosted endpoint contacted.
-   await ctx.route(browserEndpoint,async route=>{
-    const response=await route.fetch({url:local,maxRedirects:0});
-    await route.fulfill({response});
-   });
+   const forwarding=scopedLocalTransport();forwards.push(forwarding);await ctx.route(browserEndpoint,forwarding.handle);
    const page=await ctx.newPage();await page.goto('/');
    await page.getByLabel('Identifiant ou téléphone').fill(accounts[role].phone);
    await page.getByLabel('Mot de passe',{exact:true}).fill(accounts[role].password);
@@ -89,5 +87,5 @@ test('@journey real local Auth + Chromium + handler + PostgREST: sale, replay, p
   await rpc(owner,{action:'logout'});
   const denied=await owner.ctx.request.post(local,{headers:{apikey:key,Authorization:'Bearer '+owner.s.access},data:{action:'snapshot',org,site,from:day,to:day},maxRedirects:0});expect([401,403]).toContain(denied.status());
   await rpc(seller,{action:'logout'});
- }finally{for(const c of contexts)await c.close();}
+ }finally{try{await Promise.all(forwards.map(f=>f.drain()))}finally{for(const c of contexts)await c.close();}}
 });

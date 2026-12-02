@@ -20,7 +20,7 @@ try{
  }else if(process.argv[2]==='accounts'){
   const required=['PUBLIC_KEY','OWNER_PHONE','OWNER_PASSWORD','SELLER_PHONE','SELLER_PASSWORD'].map(x=>'GRILLAD_HOSTED_REPLAY_'+x);
   const missing=required.filter(k=>!process.env[k]?.trim());
-  if(missing.length)throw Error('missing dedicated configuration names: '+missing.join(', '));
+  if(missing.length){console.log('HOSTED_BLOCKER: CI_CONFIGURATION_MISSING ('+missing.length+'/5)');throw Error('missing dedicated configuration names: '+missing.join(', '));}
   const key=process.env.GRILLAD_HOSTED_REPLAY_PUBLIC_KEY;
   let publicKey=key.startsWith('sb_publishable_');
   if(!publicKey){try{const claims=JSON.parse(Buffer.from(key.split('.')[1],'base64url').toString());publicKey=claims.role==='anon'&&claims.ref==='idupfjbkwjcavyisxteo'}catch{}}
@@ -28,7 +28,9 @@ try{
   const owner=process.env.GRILLAD_HOSTED_REPLAY_OWNER_PHONE,seller=process.env.GRILLAD_HOSTED_REPLAY_SELLER_PHONE;
   requireCheck(/^\+[1-9]\d{7,14}$/.test(owner)&&/^\+[1-9]\d{7,14}$/.test(seller)&&owner!==seller,'two distinct dedicated accounts required');
   const response=await request('POST',{Origin:origin,'Content-Type':'application/json',apikey:key},{action:'mutate'});
-  requireCheck(response.status===403&&(await response.json()).error==='REPLAY_ACTION_DENIED','hosted fixtures are not ready');
+  const readiness=await response.json();
+  if(response.status===503&&readiness.error==='REPLAY_FIXTURES_NOT_CONFIGURED')throw Error('HOSTED_BLOCKER: EDGE_FIXTURES_NOT_CONFIGURED');
+  requireCheck(response.status===403&&readiness.error==='REPLAY_ACTION_DENIED','hosted fixtures are not ready');
   appendFileSync(process.env.GITHUB_ENV,'VITE_GRILLAD_API_URL='+endpoint+'\nVITE_GRILLAD_PUBLIC_KEY='+key+'\nVITE_GRILLAD_HOSTED_REPLAY=1\n');
   console.log('PASS: dedicated hosted Replay configuration present');
  }else throw Error('explicit guards/accounts phase required');

@@ -17,6 +17,9 @@ import java.util.UUID
 class NativeConnectedRecipeTest {
  @get:Rule val ui=createAndroidComposeRule<MainActivity>()
  private fun id()=UUID.randomUUID().toString()
+ private fun readyText(label:String){ui.waitUntil(60000){ui.onAllNodes(hasText(label,substring=false) and isEnabled()).fetchSemanticsNodes().isNotEmpty()}}
+ private fun pinSubmit(){ui.waitUntil(10000){ui.onAllNodes(hasTestTag("grillad.pin.submit") and isEnabled()).fetchSemanticsNodes().isNotEmpty()};ui.onNodeWithTag("grillad.pin.submit").performScrollTo().assertIsEnabled().performClick();ui.waitUntil(10000){ui.onAllNodesWithTag("grillad.pin.submit").fetchSemanticsNodes().isEmpty()||ui.onAllNodesWithTag("grillad.pin.error").fetchSemanticsNodes().isNotEmpty()};ui.onNodeWithTag("grillad.pin.error").assertDoesNotExist()}
+ private fun stage(name:String){android.util.Log.i("GRILLAD_RECIPE_STAGE",name)}
  @Test fun realNativeLoginPinRolesAndDurableFifo(){
   check(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE&&BuildConfig.GRILLAD_API_URL=="http://127.0.0.1:4182/functions/v1/grillad")
   val context=InstrumentationRegistry.getInstrumentation().targetContext
@@ -33,14 +36,13 @@ class NativeConnectedRecipeTest {
   ui.onAllNodes(hasSetTextAction())[1].performTextInput(seller.getString("password"))
   ui.onNodeWithText("Se connecter").performScrollTo().performClick()
   ui.waitUntil(60000){ui.onAllNodesWithText("Créer votre code local").fetchSemanticsNodes().isNotEmpty()}
-  ui.onAllNodes(hasSetTextAction())[0].performTextInput("1357");ui.onAllNodes(hasSetTextAction())[1].performTextInput("1357")
-  ui.onNodeWithText("Enregistrer et ouvrir").performScrollTo().performClick()
+  stage("PIN_ENROLL");ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357");ui.onNodeWithTag("grillad.pin.confirm").performTextReplacement("1357");pinSubmit()
   ui.waitUntil(60000){ui.onAllNodesWithText("Nouvelle vente").fetchSemanticsNodes().isNotEmpty()}
-  ui.onNodeWithText("Verrouiller").performClick()
+  readyText("Verrouiller");stage("LOCK");ui.onNodeWithText("Verrouiller",substring=false).assertIsEnabled().performClick()
   ui.waitUntil(10000){ui.onAllNodesWithText("Déverrouiller GRILLAD").fetchSemanticsNodes().isNotEmpty()}
-  ui.onAllNodes(hasSetTextAction())[0].performTextInput("1357");ui.onNodeWithText("Déverrouiller",substring=false).performScrollTo().performClick()
+  stage("PIN_UNLOCK");ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357");pinSubmit();stage("PIN_GATE_EXITED")
   ui.waitUntil(60000){ui.onAllNodesWithText("Nouvelle vente").fetchSemanticsNodes().isNotEmpty()}
-  ui.onNodeWithText("Déconnexion").performClick()
+  readyText("Déconnexion");stage("UNLOCK_WORKSPACE_READY");ui.onNodeWithText("Déconnexion",substring=false).assertIsEnabled().performClick()
   ui.waitUntil(30000){ui.onAllNodesWithText("Accès professionnel GRILLAD").fetchSemanticsNodes().isNotEmpty()}
   val api=ConnectedApi(BuildConfig.GRILLAD_API_URL,BuildConfig.GRILLAD_PUBLIC_KEY)
   val org="d2000000-0000-0000-0000-000000000001";val site="d3000000-0000-0000-0000-000000000001";val other="d3000000-0000-0000-0000-000000000002"

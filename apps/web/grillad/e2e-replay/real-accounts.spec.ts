@@ -1,3 +1,4 @@
+import {scopedLocalTransport} from '../e2e-local-real/local-transport';
 import {test,expect} from '@playwright/test';
 import type {Page,BrowserContext} from '@playwright/test';
 import {readFileSync} from 'node:fs';
@@ -38,12 +39,9 @@ async function logout(ctx:BrowserContext,s:Session){
 }
 test('Replay real Auth — owner and seller browser logins, permitted snapshot and cross-site denial',async({browser})=>{
  const oc=await browser.newContext(isolated?{serviceWorkers:'block'}:{}),sc=await browser.newContext(isolated?{serviceWorkers:'block'}:{});let owner:Session|undefined,seller:Session|undefined;
+ const forwarding=[scopedLocalTransport(),scopedLocalTransport()];
  try{
-  if(isolated)for(const ctx of [oc,sc])await ctx.route(endpoint,async route=>{
-   // Transport to real isolated gateway; never synthesize a response or contact hosted Supabase.
-   const response=await route.fetch({url:transport,maxRedirects:0});
-   await route.fulfill({response});
-  });
+  if(isolated){await oc.route(endpoint,forwarding[0].handle);await sc.route(endpoint,forwarding[1].handle);}
   const op=await oc.newPage(),sp=await sc.newPage();
   owner=await login(op,'OWNER');seller=await login(sp,'SELLER');
   expect(owner.user_id!==seller.user_id,'distinct actual identities').toBe(true);
@@ -53,7 +51,8 @@ test('Replay real Auth — owner and seller browser logins, permitted snapshot a
   const denied=owner.sites.find(s=>s.role==='owner'&&s.org===a!.org&&s.site!==a!.site&&!seller!.sites.some(t=>t.org===s.org&&t.site===s.site));
   expect(Boolean(allowed&&denied),'two authorized fixture sites and restricted seller').toBe(true);
   await expect(op.getByText('CA net')).toBeVisible();
-  await expect(sp.getByRole('button',{name:'Déconnexion'})).toBeVisible();
+  await expect(sp.getByRole('button',{name:'Déconnexion'})).toBeEnabled();
+  await expect(op.getByRole('button',{name:'Déconnexion'})).toBeEnabled();
   for(const [ctx,s,site] of [[oc,owner,allowed],[sc,seller,a]] as const){
    const res=await call(ctx,s,{action:'snapshot',org:site!.org,site:site!.site,from:day,to:day});
    expect(res.status(),'allowed snapshot').toBe(200);
@@ -64,6 +63,6 @@ test('Replay real Auth — owner and seller browser logins, permitted snapshot a
   const refused=await call(sc,seller,{action:'snapshot',org:denied!.org,site:denied!.site,from:day,to:day});
   expect(refused.status(),'cross-site refusal').toBe(403);
  }finally{
-  try{if(seller)await logout(sc,seller);}finally{try{if(owner)await logout(oc,owner);}finally{await Promise.all([oc.close(),sc.close()]);}}
+  try{if(seller)await logout(sc,seller);}finally{try{if(owner)await logout(oc,owner);}finally{try{if(isolated)await Promise.all(forwarding.map(f=>f.drain()));}finally{await Promise.all([oc.close(),sc.close()]);}}}
  }
 });
