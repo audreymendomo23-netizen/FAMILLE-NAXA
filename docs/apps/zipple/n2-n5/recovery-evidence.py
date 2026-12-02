@@ -1,5 +1,7 @@
 """ZIPPLE adaptation of LOYABLE B7 evidence.mjs: same-SHA proof, no automatic closure."""
 import csv,json,os,pathlib,sys,collections
+# Supplemental browser proofs, not independent or full acceptance. Exact markers and same SHA required.
+BROWSER_MARKERS=json.loads(r'{"web-operations":{"B3-031":["ZIPPLE_BULK3_REAL_EDGE_REFUND_PASS"],"B3-043":["ZIPPLE_BULK3_REAL_BROWSER_OFFLINE_PRODUCTION_PASS","ZIPPLE_BULK3_REAL_WEB_OFFLINE_REVIEW_PASS"],"B3-040":["ZIPPLE_BULK3_REAL_BROWSER_GROUP_STATEMENT_PASS"],"B3-044":["ZIPPLE_BULK3_REAL_CONTROLS_AND_SCAN_PASS"],"B5-013":["ZIPPLE_N7_REAL_EDGE_PILOTAGE_UI_PASS"],"B5-014":["ZIPPLE_N7_REAL_EDGE_PILOTAGE_UI_PASS"],"B6-023":["ZIPPLE_BULK3_REAL_BROWSER_OFFLINE_PRODUCTION_PASS","ZIPPLE_BULK2_STATION_OFFLINE_RESYNC_PASS"],"B2-032":["ZIPPLE_BULK2_REAL_EDGE_QR_RESERVATION_PASS","ZIPPLE_REAL_FLOOR_PERMISSION_AND_OVERLAP_PASS"],"B2-036":["ZIPPLE_BULK5_REAL_POST_SATISFACTION_UI_PASS"]},"web-workspaces":{"B6-007":["ZIPPLE_BULK45_REAL_BROWSER_NINE_WORKSPACES_PASS"],"B6-011":["ZIPPLE_PROFILE_LANGUAGE_APPLIED_PASS"],"B4-017":["ZIPPLE_QA_CASE_PARTIAL B4-017 ZONE_EDIT_DEACTIVATE_COURIER_PASS"],"B5-007":["ZIPPLE_QA_CASE_PARTIAL B5-007 APPROVED_AMOUNT_SUMMARY_PASS"],"B5-005":["ZIPPLE_QA_CASE_PARTIAL B5-005 HR_HISTORY_FILTERS_PASS"]}}')
 def reconcile(rows,reports,sha,bindings,integrated):
     if len(rows)!=179 or len({r["id"] for r in rows})!=179: raise ValueError("invalid registry")
     expected={r["id"]:r for r in rows}
@@ -27,6 +29,12 @@ def reconcile(rows,reports,sha,bindings,integrated):
     by_bulk={b:dict(collections.Counter(outcomes[r["id"]] for r in rows if r["bulk"]==b)) for b in sorted({r["bulk"] for r in rows})}
     return {"sha":sha,"required":len(expected),"counts":counts,"by_bulk":by_bulk,"all_individual_pass":counts.get("PASS",0)==len(expected),"bulk_closed":False,"outcomes":outcomes}
 if __name__=="__main__":
+    if len(sys.argv)>1 and sys.argv[1]=="capture-browser":
+        suite=sys.argv[2];lines=set(pathlib.Path(sys.argv[3]).read_text(encoding="utf-8").splitlines());expected=BROWSER_MARKERS[suite]
+        found={case:markers for case,markers in expected.items() if all("# "+marker in lines for marker in markers)}
+        if found!=expected: raise ValueError("missing positive browser markers "+str(set(expected)-set(found)))
+        out=pathlib.Path(os.environ["RUNNER_TEMP"])/"zipple-workspace-evidence";out.mkdir(parents=True,exist_ok=True)
+        (out/("integrated-partial-"+suite+".json")).write_text(json.dumps({"commit":os.environ["GITHUB_SHA"],"suite":suite,"cases":found}),encoding="utf-8");sys.exit(0)
     root=pathlib.Path("docs/apps/zipple")
     with (root/"REGISTRE_RECETTES_B2_B6.csv").open(encoding="utf-8",newline="") as f: rows=list(csv.DictReader(f))
     evidence=pathlib.Path(sys.argv[1]);reports=[]
@@ -42,6 +50,18 @@ if __name__=="__main__":
     if len(integrated_files)>1: raise ValueError("duplicate integrated evidence")
     integrated=json.loads(integrated_files[0].read_text(encoding="utf-8")) if integrated_files else None
     result=reconcile(rows,reports,os.environ["GITHUB_SHA"],bindings,integrated)
+    supplemental={}
+    for suite,expected in BROWSER_MARKERS.items():
+        captures=list(evidence.glob("**/integrated-partial-"+suite+".json"))
+        if len(captures)!=1: raise ValueError("missing or duplicate browser proof "+suite)
+        actual=json.loads(captures[0].read_text(encoding="utf-8"))
+        if actual!={"commit":os.environ["GITHUB_SHA"],"suite":suite,"cases":expected}: raise ValueError("invalid browser proof "+suite)
+        for case,markers in expected.items(): supplemental.setdefault(case,[]).append({"suite":suite,"markers":markers})
+    target=[r for r in rows if r["statut"] in {"P","A"}]
+    if len(target)!=81: raise ValueError("unexpected internal scope; reconcile mandate explicitly")
+    result["integrated_partial"]=supplemental
+    result["internal_scope"]={"total":len(target),"independent":sum(r["id"] in bindings for r in target),"supplemental":sum(r["id"] in supplemental for r in target),"covered_at_least_partially":sum(r["id"] in bindings or r["id"] in supplemental for r in target),"outcomes":{r["id"]:result["outcomes"][r["id"]] for r in target}}
+    print("ZIPPLE_INTERNAL_SCOPE",json.dumps({k:v for k,v in result["internal_scope"].items() if k!="outcomes"}))
     pathlib.Path("zipple-recovery-evidence.json").write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(result["counts"]))
     print("ZIPPLE_BULK_EVIDENCE",json.dumps(result["by_bulk"]))

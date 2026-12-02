@@ -163,8 +163,13 @@ jobs:
           export ZIPPLE_TLS_KEY="$RUNNER_TEMP/zipple-ci.key" ZIPPLE_TLS_CERT="$RUNNER_TEMP/zipple-ci.crt"
           bash docs/apps/zipple/n2-n5/local-edge-ready.sh
           case "$ZIPPLE_SUITE" in
-            web-workspaces) node --test docs/apps/zipple/n2-n5/local-workspaces.test.mjs ;;
-            web-operations) node --test docs/apps/zipple/n2-n5/local-business.test.mjs ;;
+            web-workspaces|web-operations)
+              log="$(mktemp)"
+              trap 'rm -f "$log"' EXIT
+              if [ "$ZIPPLE_SUITE" = web-workspaces ]; then suite=local-workspaces; else suite=local-business; fi
+              node --test "docs/apps/zipple/n2-n5/$suite.test.mjs" | tee "$log"
+              python3 docs/apps/zipple/n2-n5/recovery-evidence.py capture-browser "$ZIPPLE_SUITE" "$log"
+              ;;
             web-guest-offline)
               log="$(mktemp)"
               trap 'rm -f "$log"' EXIT

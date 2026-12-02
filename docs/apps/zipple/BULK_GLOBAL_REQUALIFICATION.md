@@ -224,3 +224,92 @@ Correction commune sur un candidat : préflight QA vérifie liaison test/marker 
 
 ## 02/12/2026 — Rechute Maven transversale : correction de la résolution de classpath
 Le workflow APK hébergé 46834832220 a finalement échoué (job 143300597773) après trois tentatives HTTP 429 sur :classpath, 34 groupes Maven Central observés (ASM, Kotlin, Guava, gRPC, etc.). Le PWA 46834832236 demeure en cours au dernier contrôle ; bilan b9580381 : 11 verts/1 jaune/1 rouge. Le retry seul n’est plus suffisant. Correction ZIPPLE CI : le miroir Maven Central Google déjà utilisé pour ZXing est ajouté avant évaluation settings aux repositories de pluginManagement et dependencyResolutionManagement pour les seuls groupes observés et kotlinx historiquement affecté ; versions inchangées, repositories originaux conservés, aucune modification du settings partagé, aucune désactivation d’assertion. Le workflow APK reprend le wrapper commun strict de retry HTTP429 (pas de retry des échecs de test). Le correctif doit être validé par les workflows existants sur le nouveau SHA ; aucune réussite présumée. Relance globale des campagnes ZIPPLE par marqueur existant, sans nouvelle recette, sans déploiement et sans intervention sur les applications sœurs. Le verrou de classification des preuves du commit 42e8faf1 est inclus. Les 23 dépendances externes et les réserves métier ne sont pas automatiquement levées.
+
+
+## 02/12/2026 — BULK unique de clôture interne, passe CTO 1
+Base vérifiée 897fa9e4 : 13/13 workflows, métier réel 14/14 ; rapport 143314953106 : 56 PARTIAL, 1 INTEGRATED_SUITE, 99 NO_INDEPENDENT_SCENARIO, 23 BLOCKED_EXTERNAL, aucun FAILED/MISSING. Cible 81 réserves (71 P, 10 A), registre historique non modifié. Inventaire code : pilotes livraison QR/géofence/mission/frais et droits livreur déjà raccordés localement mais non expédition réelle ; support FAQ et transfert site existants ; rémunérations variables sans paie réglementaire ; OCR local JPG/PNG avec contrôle humain ; assistant déterministe FR/EN et dictée locale sans fournisseur génératif. Ne pas dupliquer ces briques ni déclarer leurs réserves closes sur leur simple présence. Réemploi des adaptations déjà intégrées NAXA, BOOTIK, NAXA SERVICES, LOYABLE et garde humaine du package assistant ; pas de modification des applications sœurs. Contradictions corrigées : snapshots recette et pertes incohérents/dupliqués ou overflow, doublons rémunération, données OCR ambiguës ou précédent document encore validé, GPS tardif lors d'une soumission, parité Android assistant (montants exacts, refus données incohérentes, exclusion dictée simultanée). Scénarios indépendants complémentaires B4-031, B5-001, B5-012, B5-025 dans les suites existantes, jamais PASS complet. Les 60 liaisons (dont 59/81 cibles internes) sont à exécuter. Rattachement de 14 critères à des marqueurs réels complémentaires des suites navigateur existantes, même SHA, capture uniquement après succès du test ; pas de promotion, portée de couverture partielle projetée 66/81 avec liaisons et intégrations. Rapport interne distinct par critère. 23 D maintenus hors périmètre ; pas de paiement API, aucun déploiement, aucune mutation production. Requalification globale par déclencheur existant, résultat à vérifier. Les constructions complètes (notamment livraison réelle, paie, OCR rapprochement achat/réception, assistant génératif/vocal complet) restent à qualifier ou compléter selon CDC, et les critères restants ne sont pas fermés.
+
+### Matrice de reprise des 81 réserves internes
+| ID | Statut historique | Preuve candidate (à vérifier) | Réserve restant à qualifier |
+|---|---|---|---|
+| B2-002 | P | Scénario individuel partiel | SQL, WEB-OP : scope et rôles opérationnels ; entité juridique et toutes fonctions à vérifier |
+| B2-008 | P | Scénario individuel partiel | SQL : NO_SHOW_STATION_WINDOW ; couverture croisée à compléter |
+| B2-019 | P | Scénario individuel partiel | WEB-OP : SNACK_TABLE_HANDOFF ; matrice exhaustive de transitions à établir |
+| B2-022 | P | Scénario individuel partiel | WEB-OP : clock ; cas limites et historique complet à vérifier |
+| B2-023 | P | Scénario individuel partiel | WEB-OP : CHECKOUT_FEEDBACK, SNACK_TABLE_HANDOFF ; tous cas temporels à qualifier |
+| B2-027 | P | Scénario individuel partiel | SQL : conversions et coûts ; UI Bar exhaustive à qualifier avec B3 |
+| B2-032 | P | Scénario individuel partiel + Marqueur navigateur partiel | SQL : FLOOR_RESERVATION_CATALOG ; tests UI de tous cas limites à compléter |
+| B2-034 | P | Scénario individuel partiel | Backend rôles génériques et grants ; rôles spécialisés à qualifier |
+| B2-036 | P | Scénario individuel partiel + Marqueur navigateur partiel | SQL : POST_FEEDBACK, SCOPED_POST_SATISFACTION ; modération et couverture caisse à vérifier |
+| B2-037 | P | Scénario individuel partiel | WEB-OP : PILOTAGE ; matrice visuelle et native B6 |
+| B3-003 | P | Scénario individuel partiel | Moteur conversion présent ; scénarios bar complets à établir |
+| B3-008 | P | À individualiser | Refus conservateur documenté ; arbitrer et qualifier |
+| B3-010 | P | Scénario individuel partiel | Champs fournisseur existants ; preuve envoi/documents bout en bout requise |
+| B3-016 | P | Scénario individuel partiel | Contrôles péremption présents ; matrice rotation/concurrence à compléter |
+| B3-019 | P | Scénario individuel partiel | OFFLINE_RECEIPT_COUNT_EXPENSE ; cas complets à qualifier |
+| B3-022 | P | Scénario individuel partiel | Moteurs présents ; parcours exhaustif non démontré |
+| B3-031 | P | Marqueur navigateur partiel | REAL_EDGE_REFUND ; scénarios exhaustifs à compléter |
+| B3-033 | P | Scénario individuel partiel | Suivi créance présent ; délivrance réelle B4 |
+| B3-040 | P | Scénario individuel partiel + Marqueur navigateur partiel | REAL_BROWSER_GROUP_STATEMENT ; consolidation complète à qualifier |
+| B3-043 | P | Marqueur navigateur partiel | Outbox et revue présentes ; catalogue mutations à couvrir |
+| B3-044 | P | Scénario individuel partiel + Marqueur navigateur partiel | REAL_CONTROLS_AND_SCAN ; matériel B6 |
+| B3-045 | P | À individualiser | ANDROID_REAL_ERP_LEDGER_EVIDENCE_OFFLINE_REVIEW ; toutes actions B6 |
+| B3-046 | P | À individualiser | CSV et justificatifs prouvés ; modèles PDF et exhaustivité à qualifier |
+| B4-004 | P | Scénario individuel partiel | SQL : LOYALTY_REVERSAL_AND_CONNECTION_SETUP ; cas limites à isoler |
+| B4-006 | P | Scénario individuel partiel | SQL : LOYALTY_REVERSAL_AND_CONNECTION_SETUP ; matrice première commande à compléter |
+| B4-008 | P | Scénario individuel partiel | Loyalty snapshot présent ; preuve consolidée exhaustive requise |
+| B4-013 | P | Scénario individuel partiel | Tests synthétiques existants ; renouvellement réel à qualifier |
+| B4-014 | P | À individualiser | referral_claim et politique famille ; preuves ZIPPLE complètes à établir |
+| B4-017 | P | Scénario individuel partiel + Marqueur navigateur partiel | REAL_BROWSER_LOYALTY_DELIVERY_CONNECTIONS ; configuration seule |
+| B4-018 | A | Scénario individuel partiel | Construire/raccorder parcours livraison public réel |
+| B4-019 | A | Scénario individuel partiel | Raccorder NAXA, tester précision et données minimales |
+| B4-020 | A | Scénario individuel partiel | Raccorder devis, commande, caisse et journal B3 |
+| B4-022 | A | Scénario individuel partiel | Interface livreur et cycle opérationnel à construire/qualifier |
+| B4-023 | A | Scénario individuel partiel | Recettes négatives et bout en bout |
+| B4-025 | P | À individualiser | Connection workspace présent ; pas de flux réel |
+| B4-031 | P | Scénario individuel partiel | Workspace ticket prouvé ; toutes options/agent central à qualifier |
+| B4-032 | A | Scénario individuel partiel | Réutiliser support famille ; parcours central réel absent/non prouvé |
+| B4-034 | P | Scénario individuel partiel | Workspace notifications existant ; matrice événements à couvrir |
+| B4-036 | P | Scénario individuel partiel | PDF local prouvé ; transmission effective et historique à qualifier |
+| B5-001 | P | Scénario individuel partiel | Workspace équipe/RH présent ; dossier exhaustif à qualifier |
+| B5-003 | P | Scénario individuel partiel | Planning présent ; règles et parcours limites à qualifier |
+| B5-005 | P | Scénario individuel partiel + Marqueur navigateur partiel | HR workspace présent ; matrice complète non démontrée |
+| B5-006 | P | Scénario individuel partiel | Workspace objectifs existant ; preuve chiffrée exhaustive requise |
+| B5-007 | A | Scénario individuel partiel + Marqueur navigateur partiel | Implémenter/raccorder modèle famille, aucun calcul réglementaire inventé |
+| B5-008 | P | Scénario individuel partiel | Workspace formation présent ; parcours complet à qualifier |
+| B5-009 | P | Scénario individuel partiel | Workspace incidents présent ; cycle et droits complets à qualifier |
+| B5-011 | P | Scénario individuel partiel | Indicateurs existants ; exhaustivité/échantillon faible à tester |
+| B5-012 | P | Scénario individuel partiel | Contrôle humain exigé ; tests explicites à établir |
+| B5-013 | P | Marqueur navigateur partiel | N7_REAL_EDGE_PILOTAGE_UI ; consolidations et toutes sources à qualifier |
+| B5-014 | P | Marqueur navigateur partiel | Pilotage présent ; matrice des KPI et exactitude par rôle |
+| B5-015 | P | Scénario individuel partiel | Moteur analytique existant ; prévisions robustes et backtest requis |
+| B5-016 | P | Scénario individuel partiel | Données stocks présentes ; moteur/recommandations à qualifier |
+| B5-017 | P | Scénario individuel partiel | Coûts réels prouvés ; simulations et explication à qualifier |
+| B5-018 | P | Scénario individuel partiel | Politique manuelle ; test suggestion et absence mutation automatique |
+| B5-019 | P | Scénario individuel partiel | Données pertes présentes ; prévision et validation à qualifier |
+| B5-020 | P | Scénario individuel partiel | Contrôles métier présents ; détection explicable et faux positifs à qualifier |
+| B5-021 | P | Scénario individuel partiel | Données RH présentes ; moteur spécifique et garde humaine |
+| B5-022 | P | Scénario individuel partiel | Agrégats poste présents ; synthèse et traçabilité à qualifier |
+| B5-023 | A | Scénario individuel partiel | Implémenter OCR réel, tester document illisible et validation |
+| B5-024 | A | Scénario individuel partiel | Assistant conversationnel réel à intégrer |
+| B5-025 | A | Scénario individuel partiel | Interface et service vocal à qualifier |
+| B5-026 | P | Scénario individuel partiel | Pilotage existant ; briefing complet et déclenchement à qualifier |
+| B5-027 | P | Scénario individuel partiel | Pilotage existant ; briefing complet à qualifier |
+| B5-028 | P | Scénario individuel partiel | Règles CDC ; tests négatifs systématiques nécessaires |
+| B5-029 | P | Scénario individuel partiel | Garde métier existante ; tests IA dédiés et contrôle prestataire |
+| B6-007 | P | Marqueur navigateur partiel | Workspaces et parcours intégrés ; générer matrice route × action × rôle |
+| B6-008 | P | À individualiser | Native core prouvé ; matrice exhaustive par action nécessaire |
+| B6-009 | P | À individualiser | Build/recettes navigateur prouvés ; tailles et accessibilité à qualifier |
+| B6-010 | P | À individualiser | Charte CDC ; mesures UI réelles et logo fourni à contrôler |
+| B6-011 | P | Marqueur navigateur partiel | PROFILE_LANGUAGE_APPLIED ; traduction exhaustive à auditer |
+| B6-012 | P | À individualiser | Décision portefeuille ; confirmer portée ZIPPLE et validation linguistique |
+| B6-013 | P | À individualiser | Ancienne qualification PWA verte ; requalifier candidat final |
+| B6-014 | P | À individualiser | PWA antérieure ; E2E actuel Chromium, autres moteurs à qualifier |
+| B6-017 | P | À individualiser | SOCLE vert ; parcourir compte hébergé et appareil réel |
+| B6-018 | P | Scénario individuel partiel | SQL ALL_RPC_AND_TABLE_GRANTS ; requalifier toutes nouvelles API |
+| B6-019 | P | Scénario individuel partiel | Registres partiels existants ; cartographie action × audit |
+| B6-021 | P | À individualiser | Diagnostics CI présents ; monitoring hébergé à qualifier |
+| B6-022 | P | Scénario individuel partiel | Cas dernière portion prouvé ; objectifs capacité à définir et mesurer |
+| B6-023 | P | Marqueur navigateur partiel | Outbox et ACK perdu prouvés ; matrice tous modules et appareils |
+| B6-025 | P | À individualiser | Build et garde existants ; revue finale et SBOM à établir |
+| B6-030 | P | À individualiser | Contrats partagés ; matrice non-régression inter-apps à exécuter |

@@ -156,7 +156,7 @@ test("B5-004 absence request approval persists exactly once",async()=>{
 });
 
 
-test("B4-032 guided ticket human claim, scope and thread closure",async()=>{
+test("B4-031 B4-032 guided ticket human claim, scope and thread closure",async()=>{
  const {org,site,ok}=await fixture();const staff=await actor(org,site,"staff"),other=await actor(org,site,"staff"),manager=await actor(org,site,"manager");
  const write=(operation,payload,request_id=id())=>({operation,payload,request_id});
  const req=write("work_create",{kind:"ticket",title:"Synchronisation",detail:"Guide consulté : Synchronisation — erreur de confirmation",category:"technical",priority:"normal"});
@@ -167,7 +167,8 @@ test("B4-032 guided ticket human claim, scope and thread closure",async()=>{
  await manager.ok("workspace_write",write("work_reply",{work_id:ticket.id,body:"Demande prise en charge"}));
  await staff.ok("workspace_write",write("work_reply",{work_id:ticket.id,body:"Confirmation reçue"}));
  await manager.ok("workspace_write",write("work_state",{work_id:ticket.id,expected_state:"in_progress",state:"done"}));
- const row=(await staff.ok("workspace_snapshot",{page:"tickets"})).rows.find(x=>x.id===ticket.id);assert.equal(row.state,"done");assert.equal(row.assignee_id,manager.member);assert.equal(row.messages.length,2);assert.equal((await other.ok("workspace_snapshot",{page:"tickets"})).rows.some(x=>x.id===ticket.id),false);
+ const row=(await staff.ok("workspace_snapshot",{page:"tickets"})).rows.find(x=>x.id===ticket.id);assert.equal(row.state,"done");assert.equal(row.assignee_id,manager.member);assert.equal(row.messages.length,2);assert.equal(row.category,"technical");assert.equal(row.priority,"normal");assert.equal(row.author_id,staff.member);assert.equal((await other.ok("workspace_snapshot",{page:"tickets"})).rows.some(x=>x.id===ticket.id),false);
+ console.log("ZIPPLE_QA_CASE_PARTIAL B4-031 TICKET_FIELDS_SCOPE_HISTORY_PASS");
  console.log("ZIPPLE_QA_CASE_PARTIAL B4-032 SITE_HUMAN_HANDOFF_PASS");
 });
 
@@ -180,4 +181,14 @@ test("B6-018 real grants and revoked staff scope",async()=>{
  for(const action of ["snapshot","floor_snapshot","station_snapshot","erp_snapshot","ledger_snapshot","loyalty_snapshot","hr_snapshot"]){assert.equal((await f.b(action,{site_id:other.site})).status,403,action);assert.equal((await staff.b(action,{site_id:other.site})).status,403,action)}
  await f.ok("operational_grant",{member_id:staff.member,role:"server",enabled:false});assert.equal((await staff.b("snapshot")).status,403);
  console.log("ZIPPLE_QA_CASE_PARTIAL B6-018 RLS_GRANTS_EDGE_SCOPE_PASS");
+});
+
+test("B5-001 employee assignment and professional skills are scoped to site managers",async()=>{
+ const {org,site,ok}=await fixture();const staff=await actor(org,site,"staff"),manager=await actor(org,site,"manager");const foreign=await fixture();
+ const payload={member_id:staff.member,job_title:"Cuisine QA",skills:"Préparation et inventaire"};const req={operation:"team_save",payload,request_id:id()};
+ assert.equal((await staff.b("workspace_write",req)).status,403);assert.equal((await manager.b("workspace_write",{...req,request_id:id(),payload:{...payload,member_id:foreign.member}})).status,403);
+ await manager.ok("workspace_write",req);await manager.ok("workspace_write",req);
+ const row=(await ok("workspace_snapshot",{page:"team"})).rows.find(x=>x.id===staff.member);assert.equal(row.job_title,payload.job_title);assert.equal(row.skills,payload.skills);assert.equal((await staff.ok("workspace_snapshot",{page:"team"})).rows.length,0);
+ assert.equal(Number(await scalar("select count(*) from zp_team_details where site_id=$1 and member_id=$2",[site,staff.member])),1);
+ console.log("ZIPPLE_QA_CASE_PARTIAL B5-001 TEAM_SKILLS_SCOPE_PASS");
 });

@@ -41,21 +41,25 @@ export function forecastBacktest(snapshot){
 /** Estimate material cost using only the visible, non-expired lots, not a full production quote. */
 export function recipePlan(erp,catalog,weighted,itemId,portions,change,today,now){
  if(!Array.isArray(erp?.recipes)||!Array.isArray(erp?.ingredients)||!Array.isArray(erp?.lots)||!Array.isArray(catalog?.items)||!Array.isArray(weighted?.rules)||!Number.isInteger(portions)||portions<1||portions>10000||!Number.isInteger(change)||change< -100||change>500||!Number.isFinite(dayNumber(today))||!Number.isFinite(now))return null;
+ const unique=(rows,key)=>{const seen=new Set();return rows.every(r=>{if(!r||typeof r!=="object")return false;const v=r[key];if(v==null)return true;if(typeof v!=="string"||!v||seen.has(v))return false;seen.add(v);return true})};
+ if(!unique(catalog.items,"id")||!unique(erp.ingredients,"id")||!unique(erp.lots,"id")||erp.recipes.some(r=>!r||typeof r.item_id!=="string"||typeof r.ingredient_id!=="string")||weighted.rules.some(r=>!r||typeof r.item_id!=="string"))return null;
  const item=catalog.items.find(i=>i.id===itemId),components=erp.recipes.filter(c=>c.item_id===itemId);
+ if(new Set(components.map(c=>c.ingredient_id)).size!==components.length)return null;
  if(!item||!components.length||weighted.rules.some(r=>r.item_id===itemId))return null;
  const detail=[];let total=0;let complete=true;
  for(const c of components){
   const ingredient=erp.ingredients.find(i=>i.id===c.ingredient_id);
   if(!ingredient||!whole(c.qty_milli)||c.qty_milli===0||!whole(ingredient.available_milli))return null;
   const needed=c.qty_milli*portions;if(!Number.isSafeInteger(needed))return null;
-  const lots=erp.lots.filter(l=>l.ingredient_id===c.ingredient_id&&whole(l.remaining_milli)&&l.remaining_milli>0&&whole(l.remaining_cost)&&(!l.expires_on||Number.isFinite(dayNumber(l.expires_on))&&l.expires_on>=today)&&(!l.usable_until||Number.isFinite(Date.parse(l.usable_until))&&Date.parse(l.usable_until)>now));
+  const relevant=erp.lots.filter(l=>l.ingredient_id===c.ingredient_id);if(relevant.some(l=>!whole(l.remaining_milli)||!whole(l.remaining_cost)||(l.expires_on!=null&&!Number.isFinite(dayNumber(l.expires_on)))||(l.usable_until!=null&&!Number.isFinite(Date.parse(l.usable_until)))))return null;
+  const lots=relevant.filter(l=>whole(l.remaining_milli)&&l.remaining_milli>0&&whole(l.remaining_cost)&&(!l.expires_on||Number.isFinite(dayNumber(l.expires_on))&&l.expires_on>=today)&&(!l.usable_until||Number.isFinite(Date.parse(l.usable_until))&&Date.parse(l.usable_until)>now));
   const available=lots.reduce((n,l)=>n+l.remaining_milli,0),cost=lots.reduce((n,l)=>n+l.remaining_cost,0);
   const reliable=Number.isSafeInteger(available)&&Number.isSafeInteger(cost)&&available===ingredient.available_milli&&available>=needed&&available>0;
   const estimate=reliable?cost/available*needed:null;
   if(estimate===null)complete=false;else total+=estimate;
   detail.push({id:ingredient.id,name:ingredient.name,unit:ingredient.unit,needed,available:ingredient.available_milli,shortage:Math.max(0,needed-ingredient.available_milli),estimate:estimate===null?null:Math.round(estimate)});
  }
- const historical=(Array.isArray(erp.batches)?erp.batches:[]).filter(b=>b.item_id===itemId&&whole(b.cost_xaf)&&whole(b.servings)&&b.servings>0).sort((x,y)=>String(y.created_at).localeCompare(String(x.created_at)))[0];
+ const historical=(Array.isArray(erp.batches)?erp.batches:[]).filter(b=>b&&b.item_id===itemId&&whole(b.cost_xaf)&&whole(b.servings)&&b.servings>0).sort((x,y)=>String(y.created_at).localeCompare(String(x.created_at)))[0];
  const valid=complete&&Number.isSafeInteger(Math.round(total))&&Number.isSafeInteger(Math.round(total*(1+change/100)));
  const price=whole(item.price_xaf)?item.price_xaf:null;
  return {detail,basePrice:price,materialCost:valid?Math.round(total):null,unitCost:valid?Math.round(total/portions):null,scenarioUnit:valid?Math.round(total*(1+change/100)/portions):null,historicalUnit:historical?Math.round(historical.cost_xaf/historical.servings):null,historicalDate:historical?.created_at??null};
@@ -63,14 +67,15 @@ export function recipePlan(erp,catalog,weighted,itemId,portions,change,today,now
 export function wasteSummary(expiry,braise,procurement,start,end){
  if(!Number.isFinite(dayNumber(start))||!Number.isFinite(dayNumber(end))||start>end)return null;
  const inPeriod=x=>{const timestamp=Date.parse(x);if(!Number.isFinite(timestamp))return false;const local=new Date(timestamp+3600000).toISOString().slice(0,10);return local>=start&&local<=end};
- const expired=Array.isArray(expiry?.losses)?expiry.losses.filter(x=>inPeriod(x.created_at)&&whole(x.loss_cost)&&whole(x.servings)):null;
- // Braise yields aggregate losses over their entire life, not loss-event date; do not label as period losses.
- const yields=Array.isArray(braise?.yields)?braise.yields.filter(x=>whole(x.loss_cost)&&whole(x.discarded_servings)):null;
- const atRisk=Array.isArray(expiry?.batches)?expiry.batches.filter(b=>b.expired===true&&whole(b.remaining_cost_xaf)&&whole(b.remaining_servings)):null;
- return {expired:expired?{count:expired.length,servings:expired.reduce((a,b)=>a+b.servings,0),cost:expired.reduce((a,b)=>a+b.loss_cost,0)}:null,
- braise:yields?{servings:yields.reduce((a,b)=>a+b.discarded_servings,0),cost:yields.reduce((a,b)=>a+b.loss_cost,0)}:null,
- atRisk:atRisk?{count:atRisk.length,cost:atRisk.reduce((a,b)=>a+b.remaining_cost_xaf,0)}:null,
- inventory:whole(procurement?.loss_cost_xaf)?procurement.loss_cost_xaf:null};
+ const validRows=(rows,fields,predicate=()=>true)=>{if(!Array.isArray(rows)||rows.some(r=>!r||typeof r!=="object"||!predicate(r)||fields.some(k=>!whole(r[k]))))return null;return rows};
+ const aggregate=(rows,fields)=>{if(rows===null)return null;const sums=Object.fromEntries(fields.map(k=>[k,0]));for(const row of rows)for(const key of fields){sums[key]+=row[key];if(!Number.isSafeInteger(sums[key]))return null}return sums};
+ const losses=validRows(expiry?.losses,["loss_cost","servings"],x=>Number.isFinite(Date.parse(x.created_at)));
+ const expired=losses===null?null:losses.filter(x=>inPeriod(x.created_at)),e=aggregate(expired,["loss_cost","servings"]);
+ // Braise is cumulative, not period loss.
+ const yields=validRows(braise?.yields,["loss_cost","discarded_servings"]),y=aggregate(yields,["loss_cost","discarded_servings"]);
+ const batches=Array.isArray(expiry?.batches)&&expiry.batches.every(b=>b&&typeof b.expired==="boolean")?expiry.batches.filter(b=>b.expired):null;
+ const atRisk=validRows(batches,["remaining_cost_xaf","remaining_servings"]),a=aggregate(atRisk,["remaining_cost_xaf"]);
+ return {expired:e?{count:expired.length,servings:e.servings,cost:e.loss_cost}:null,braise:y?{servings:y.discarded_servings,cost:y.loss_cost}:null,atRisk:a?{count:atRisk.length,cost:a.remaining_cost_xaf}:null,inventory:whole(procurement?.loss_cost_xaf)?procurement.loss_cost_xaf:null};
 }
 export function workforceDay(planning,day){
  if(!Array.isArray(planning?.rows)||!Number.isFinite(dayNumber(day)))return null;
