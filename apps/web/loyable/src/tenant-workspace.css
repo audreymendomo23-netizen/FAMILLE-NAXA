@@ -231,3 +231,14 @@
 @media(max-width:1000px){.loyable-shell.tenant-experience.tenant-login-screen{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(min-content,1fr) auto auto;column-gap:0}.tenant-login-screen>.tenant-login-panel{grid-column:1;grid-row:2}.tenant-login-screen>.tenant-login-guidance{grid-column:1;grid-row:3;justify-self:center;max-inline-size:480px;padding:10px 12px 6px}.tenant-login-screen>.tenant-login-footer{grid-row:4}.tenant-login-screen .tenant-login-tips{font-size:.95rem}}
 @media(max-width:540px){.loyable-shell.tenant-experience.tenant-login-screen .tenant-login-panel form>button.tenant-login-submit:not(.quiet):not([aria-pressed]){min-block-size:54px}}
 @media(prefers-contrast:more){.tenant-login-screen>.tenant-login-guidance{background:#082a5d;color:#fff}}
+
+/* Crossfade both outgoing and incoming guidance without moving the grid.
+   Keep all localized lines measured; hide inactive lines from assistive technology in JSX. */
+@media(prefers-reduced-motion:no-preference){
+ .tenant-login-screen .tenant-tip-stack>span{transition:opacity 600ms ease-in-out,visibility 0s linear 600ms}
+ .tenant-login-screen .tenant-tip-stack>.tenant-tip-hidden{opacity:0;visibility:hidden}
+ .tenant-login-screen .tenant-tip-stack>.tenant-tip-current{opacity:1;visibility:visible;animation:none;transition:opacity 600ms ease-in-out,visibility 0s}
+}
+@media(prefers-reduced-motion:reduce){
+ .tenant-login-screen .tenant-tip-stack>span{animation:none;transition:none}
+}
