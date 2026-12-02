@@ -5,8 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
@@ -23,7 +22,7 @@ internal val LoyableLight = lightColorScheme(
     secondary = Color(0xFF53657D), onSecondary = Color.White,
     secondaryContainer = Color(0xFFE3EAF5), onSecondaryContainer = Color(0xFF14213D),
     tertiary = Color(0xFFF36B26), onTertiary = Color(0xFF18233B),
-    background = Color(0xFFF3F6FB), onBackground = Color(0xFF14213D),
+    background = Color.White, onBackground = Color(0xFF17212E),
     surface = Color.White, onSurface = Color(0xFF14213D),
     surfaceVariant = Color(0xFFE7EDF7), onSurfaceVariant = Color(0xFF53657D),
     outline = Color(0xFF73849D), outlineVariant = Color(0xFFD7E0ED),
@@ -35,31 +34,21 @@ internal val LoyableDark = darkColorScheme(
     secondary = Color(0xFFB7C4D9), onSecondary = Color(0xFF19243A),
     secondaryContainer = Color(0xFF32425E), onSecondaryContainer = Color(0xFFF3F6FC),
     tertiary = Color(0xFFFF9A61), onTertiary = Color(0xFF172033),
-    background = Color(0xFF10182B), onBackground = Color(0xFFF3F6FC),
-    surface = Color(0xFF19243A), onSurface = Color(0xFFF3F6FC),
+    background = Color(0xFF131923), onBackground = Color(0xFFF3F6FC),
+    surface = Color(0xFF131923), onSurface = Color(0xFFF3F6FC),
     surfaceVariant = Color(0xFF28364F), onSurfaceVariant = Color(0xFFB7C4D9),
     outline = Color(0xFF91A3BE), outlineVariant = Color(0xFF40526F),
     error = Color(0xFFFFB4AB)
 )
 internal val LoyableShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(11.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(20.dp),
-    extraLarge = RoundedCornerShape(28.dp)
+ extraSmall = RoundedCornerShape(2.dp), small = RoundedCornerShape(3.dp),
+ medium = RoundedCornerShape(3.dp), large = RoundedCornerShape(3.dp), extraLarge = RoundedCornerShape(3.dp)
 )
 
-// Presentation wrapper only: keeps the original panel state, controls and semantics.
 @Composable
 internal fun LoyableModule(content: @Composable () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
-    ) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            content()
-        }
-    }
+ Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+  content()
+  HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+ }
 }
