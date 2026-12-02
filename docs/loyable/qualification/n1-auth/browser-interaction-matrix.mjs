@@ -74,11 +74,11 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
  }
  async function configure(p,locale,size,theme,market=false){
   await p.setViewportSize(size);if(market){await p.locator(`.market-languages button[lang="${locale}"]`).click()}else{await p.getByLabel("FR / EN / FF / AR",{exact:true}).selectOption(locale)}
-  const toggle=p.getByRole("button",{name:market?"Mode nuit":"Light / dark",exact:true});
+  const toggle=market?p.locator(".market-header > button"):p.getByRole("button",{name:"Light / dark",exact:true});
   await p.waitForFunction(l=>document.documentElement.lang===l,locale);
   if(await p.locator("html").getAttribute("data-theme")!==theme)await toggle.click();
   await p.waitForFunction(({locale,theme})=>document.documentElement.lang===locale&&document.documentElement.dir===(locale==="ar"?"rtl":"ltr")&&document.documentElement.dataset.theme===theme,{locale,theme});
-  assert.equal(await sel.inputValue(),locale);
+  if(market)assert.equal(await p.locator(`.market-languages button[lang="${locale}"]`).getAttribute("aria-pressed"),"true");else assert.equal(await p.getByLabel("FR / EN / FF / AR",{exact:true}).inputValue(),locale);
   assert.equal(await p.evaluate(()=>innerWidth),size.width);
  }
  async function tabs(p,role){
