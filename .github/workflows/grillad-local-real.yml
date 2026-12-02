@@ -68,12 +68,10 @@ jobs:
           if [ -d "$RUNNER_TEMP/grillad-local-stack/supabase" ]; then
             (cd "$RUNNER_TEMP/grillad-local-stack" && supabase stop --no-backup)
           fi
-          if docker ps -a --format '{{.Names}}' | grep -E '^supabase_.*_grillad-local-stack
-; then
+          if docker ps -a --format '{{.Names}}' | grep -E '^supabase_.*_grillad-local-stack$'; then
             echo 'BLOCKED: isolated stack containers remain'; exit 1
           fi
-          if docker volume ls --format '{{.Name}}' | grep -E '^supabase_.*_grillad-local-stack
-; then
+          if docker volume ls --format '{{.Name}}' | grep -E '^supabase_.*_grillad-local-stack$'; then
             echo 'BLOCKED: isolated stack volumes remain'; exit 1
           fi
           rm -f "$RUNNER_TEMP/grillad-local.env" "$RUNNER_TEMP/grillad-real-accounts.json"
