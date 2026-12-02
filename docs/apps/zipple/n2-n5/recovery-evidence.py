@@ -3,6 +3,7 @@ import csv,json,os,pathlib,sys,collections
 def reconcile(rows,reports,sha,bindings,integrated):
     if len(rows)!=179 or len({r["id"] for r in rows})!=179: raise ValueError("invalid registry")
     expected={r["id"]:r for r in rows}
+    if not set(bindings)<={i for i,r in expected.items() if r["statut"]!="D"}: raise ValueError("invalid or externally blocked scenario binding")
     results={}
     allowed={"PASS","PARTIAL","FAILED","INTEGRATED_SUITE","BLOCKED_EXTERNAL","NO_INDEPENDENT_SCENARIO"}
     for report in reports:
@@ -14,7 +15,10 @@ def reconcile(rows,reports,sha,bindings,integrated):
             if r["outcome"] in {"PASS","PARTIAL","FAILED"}:
                 if not source or r.get("source")!=source or r.get("proof_type")!=("LOCAL_UNIT" if source=="bulk-acceptance.test.mjs" else "LOCAL_EDGE"): raise ValueError("wrong scenario binding "+i)
                 if r["outcome"]=="PASS" and r.get("proof_type")=="LOCAL_UNIT": raise ValueError("unit-only full acceptance "+i)
-            elif source: raise ValueError("bound scenario not executed "+i)
+            else:
+                if source: raise ValueError("bound scenario not executed "+i)
+                expected_outcome="BLOCKED_EXTERNAL" if expected[i]["statut"]=="D" else "INTEGRATED_SUITE" if i=="B2-025" else "NO_INDEPENDENT_SCENARIO"
+                if r["outcome"]!=expected_outcome: raise ValueError("misclassified unbound criterion "+i)
             if r["outcome"]=="INTEGRATED_SUITE" and (i!="B2-025" or integrated!={"id":"B2-025","commit":sha,"suite":"web-guest-offline","marker":"ZIPPLE_QA_CASE_PASS B2-025"}):
                 results[i]="MISSING";continue
             results[i]=r["outcome"]
