@@ -1,3 +1,4 @@
+// Replay after shared Web dependency pin, same SHA as B7.
 // 02/12/2026 — qualification globale CTO: replay same-SHA, unchanged cases and assertions.
 // Read-only hosted smoke. No credentials, data mutation, provider traffic or fixture accounts.
 import assert from "node:assert/strict";

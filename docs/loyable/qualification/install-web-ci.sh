@@ -5,7 +5,8 @@ cd apps/web/loyable
 node --input-type=module - <<'JS'
 import fs from "node:fs";
 const p=JSON.parse(fs.readFileSync("package.json","utf8"));
-p.overrides={...p.overrides,rollup:"4.64.7"};
+// Pin published browser data after registry E404 on 1.5.497; local runner only.
+p.overrides={...p.overrides,rollup:"4.64.7","electron-to-chromium":"1.5.496"};
 p.devDependencies={...p.devDependencies,playwright:"1.51.1"};
 fs.writeFileSync("package.json",JSON.stringify(p,null,2));
 JS
