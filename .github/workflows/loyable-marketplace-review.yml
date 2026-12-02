@@ -1,0 +1,38 @@
+name: LOYABLE — isolated Marketplace responsive review
+on:
+  push:
+    branches: [review/loyable-marketplace-decisions-20261202]
+    paths:
+      - 'apps/web/loyable/**'
+      - 'docs/loyable/qualification/market-contact.test.mjs'
+      - 'docs/loyable/qualification/marketplace-responsive-review.mjs'
+      - '.github/workflows/loyable-marketplace-review.yml'
+permissions:
+  contents: read
+jobs:
+  marketplace-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Contact contract (no real email)
+        run: node docs/loyable/qualification/market-contact.test.mjs
+      - name: Install existing LOYABLE web qualification dependencies
+        run: bash docs/loyable/qualification/install-web-ci.sh
+      - name: Build isolated review
+        run: npm --prefix apps/web/loyable --workspaces=false run build
+      - name: Install Chromium
+        run: apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser responsive review
+        run: node docs/loyable/qualification/marketplace-responsive-review.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loyable-marketplace-evidence
+          path: loyable-marketplace-evidence/
+          if-no-files-found: ignore
