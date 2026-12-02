@@ -40,3 +40,11 @@ Le propriétaire autorise la poursuite de la construction LOYABLE sans attendre 
 
 ### B8 — préparation finale du 02/12/2026
 Le workflow manuel contrôle maintenant les deux empreintes permanentes ci-dessus, le package cm.naxa.loyable et les ressources Firebase déjà qualifiées, en plus de la configuration hébergée. Le dépôt étant public, l'artefact CI est limité au rapport de signature et hash de l'APK ; pas de mise à disposition de l'APK via un artefact accessible aux lecteurs du dépôt. La livraison de l'APK doit se faire par un canal privé autorisé ou par compilation locale. La clé existante doit rester sous le contrôle du propriétaire. Aucun secret lu, aucune signature réelle exécutée. Le workflow n'existe pas sur main : utiliser la compilation locale ou une intégration explicite et contrôlée du workflow à la branche par défaut avant un dispatch. Ne pas fusionner le monorepo pour contourner cette contrainte.
+
+
+### B8 — compilation locale Windows (02/12/2026)
+Script `docs/loyable/qualification/b8/sign-local.ps1` : JDK 17, Gradle 8.7, SDK API 35 et build-tools 35.0.0 ; copie locale du dépôt, PKCS12 existant alias loyable et google-services.json du projet loyable-5a66e hors dépôt. Ouvrir une session PowerShell neuve dans la racine et exécuter :
+```powershell
+.\docs\loyable\qualification\b8\sign-local.ps1 -Keystore "C:\chemin-prive\loyable-release.p12" -FirebaseJson "C:\chemin-prive\google-services.json"
+```
+Saisir le mot de passe existant et la clé anon legacy Supabase dans les invites masquées locales. Ne jamais fournir de service_role. Le script conserve l'APK et le rapport dans un dossier privé sous le profil utilisateur et retire les variables de processus en finally. Ne communiquer que le rapport public de preuve, jamais le PKCS12, les mots de passe ou google-services.json. Contrôle des deux empreintes, du package et de Firebase avant copie. Script non exécuté sur Windows à cette étape : preuve réelle requise sur poste propriétaire. Aucun build signé ni livraison déclarés.
