@@ -75,3 +75,29 @@ Conserver les tailles, polices, couleurs et positionnements existants.
 - Conserver la liste ouverte pour les prochaines décisions du porteur. Exécution groupée seulement après son ordre explicite.
 - Décisions validées : 3 ; décisions de cette nouvelle passe appliquées : 0 ; aucune recette ni aucun déploiement lancé pour cette passe.
 - Ce checkpoint modifie uniquement ce document de continuité.
+
+## 02/12/2026 — complément à la décision n°3 et décision n°5 (collecte toujours ouverte)
+**Exécution suspendue.** Les instructions explicites suivantes sont enregistrées, non appliquées. La numérotation du porteur est conservée ; le complément à la décision n°3 n'est pas renuméroté en n°4. Aucune décision n°4 distincte n'a été communiquée.
+
+### Complément à la décision n°3 — Second emplacement photographique
+- Le bloc éditorial situé après les annonces et avant « Trouver plus facilement » (image fixe actuelle : salon-matieres.jpg) doit diffuser la série des 12 anciennes photographies précédemment utilisées au header (images/editorial/slides/).
+- Même cadence que le header : 5 secondes entre les changements d'image ; même comportement de transition douce, adaptation au cadre réservé, stabilité des dimensions sur mobile et desktop, sans déformation ni écran blanc.
+- Le header conserve exclusivement les 15 nouvelles photographies. Ne pas mélanger les deux séries. Les textes existants du bloc photographique restent inchangés.
+- Le titre animé de la section « Trouver plus facilement » et son sous-texte fixe restent régis par la décision n°3 déjà enregistrée.
+
+### Décision n°5 — FAQ, footer, recherche et fluidité
+Instructions du porteur :
+- Remplacer l'onglet de navigation « Aide » par « FAQ ». Créer et enrichir une page FAQ dédiée dans la même direction graphique que le Marketplace. Maintenir les fonctionnalités métier existantes.
+- Supprimer le titre « Aide » du footer et centrer la phrase exacte « Consultez les annonces, contactez le bailleur et vérifiez le logement avant tout engagement. » Ne pas modifier les autres éléments du footer.
+- Mettre des exemples indicatifs dans les champs de recherche pour guider la saisie, sans préremplir les valeurs ni modifier les critères métier.
+- Les apparitions des photos et textes des décisions n°1 et n°3 doivent être douces. Seuls les titres alternés restent en mouvement très lent jusqu'à leur prochaine alternance. Sous-textes fixes conservés. Cadence des titres : 3 s ; cadence des photos : 5 s. Les mouvements ne doivent pas modifier les dimensions des blocs ni déplacer les éléments voisins.
+- Rendre le scroll animé deux fois plus doux, doubler les durées d'apparition au scroll ; conserver la maîtrise du défilement manuel et les préférences de réduction des animations.
+
+### Propositions de conception — à valider par le porteur avant exécution
+- FAQ éditoriale : questions/réponses dépliables, séparateurs fins, aucune grille de cartes ; thèmes proposés : gratuité, recherche, visites, sécurité, caution, proposition de loyer, contact bailleur, signalement, rôle de mise en relation. Ne pas promettre de vérification ou service non attesté.
+- Animation des champs de recherche : fondu et léger déplacement vertical progressifs, décalage de 120 ms entre champs, soulignement orange animé lors de la sélection, légère accentuation de bordure au survol, retour doux au blur ; aucun rebond, zoom ni déplacement du formulaire. Conserver tailles, polices, positions et libellés actuels.
+- Exemples proposés : Mot-clé « Ex. Studio meublé » ; Ville « Ex. Douala » ; Quartier « Ex. Bonamoussadi » ; Loyer mensuel max. « Ex. 100 000 FCFA » ; Caution max. « Ex. 300 000 FCFA ». Utiliser des placeholders, pas des valeurs. Traduire dans les langues existantes ; pour les champs numériques, conserver une saisie numérique et utiliser un exemple compatible.
+- Mouvement des titres : translation de quelques pixels continue et très lente jusqu'à l'alternance, sans changement de mise en page ; fondus photographiques sans mouvement imposé aux images.
+- Durées de référence du motion 180/440/760 ms : cibles proposées 360/880/1520 ms ; confirmer les durées effectives dans le code lors de l'exécution, les doubler seulement pour les apparitions au scroll.
+
+**État du checkpoint :** décisions n°1, n°2, n°3 (avec complément photographique) et instructions n°5 enregistrées ; propositions graphiques et paramètres fins non validés. Aucune modification applicative, aucune recette, aucun déploiement. Collecte des décisions non terminée. Attendre l'ordre explicite d'exécution.
