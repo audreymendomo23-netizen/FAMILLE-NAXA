@@ -143,3 +143,13 @@ Dans la conversation avec l'IA du Marketplace (bulle jaune) :
 - La composition, les canaux, les champs et le contenu final de la page restent à valider. Ne pas figer la décision n°10 ni commencer son implémentation avant validation explicite.
 
 **État :** décision n°9 consignée ; décision n°10 en discussion. Exécution de l'ensemble toujours suspendue. Seul ce document est modifié ; aucune recette ni aucun déploiement lancé.
+
+## 02/12/2026 — Décision n°10 figée : page « Nous contacter » (direction A)
+
+- Direction A institutionnelle en deux colonnes, sans photographie supplémentaire ni refonte des autres zones. Bandeau bleu profond, titre exact « Nous sommes ici ! », sous-texte exact « Publier une annonce, Signaler une annonce, Partenariats, Assistance technique, Feedback ». Conserver l'identité graphique actuelle (bleu/orange doux, typographie).
+- Navigation : « Nous contacter » est géométriquement centré dans l'espace entre le bord droit de l'onglet FAQ et le bord gauche de la pastille FR ; il ne doit pas être accolé à FR. Ne déplacer aucun autre onglet, bouton, logo ou pastille. Même traitement graphique que les autres onglets, sans couleur ni style distinctif supplémentaire. Vérifier la faisabilité responsive ; signaler les contraintes sans changer les autres positions d'office.
+- Colonne gauche : informations NAXA, contact général et support (contact@naxa.cm et support@naxa.cm, usage public à confirmer), accès FAQ, canal WhatsApp avec le vrai logo officiel WhatsApp Messenger (asset officiel, non générique).
+- WhatsApp : bouton libellé exactement « Ecrire », lien vers le numéro communiqué par le porteur (https://wa.me/237681972237). Ne jamais afficher le numéro dans le texte, les légendes ni les attributs accessibles destinés au visiteur ; le destinataire demeure techniquement déductible du lien WhatsApp et visible dans WhatsApp. Ne pas le présenter comme un numéro secret.
+- Colonne droite : formulaire direction A, nom et prénom, adresse e-mail, téléphone facultatif, motif (Publier une annonce, Signaler une annonce, Partenariats, Assistance technique, Feedback), message, bouton « Envoyer le message ». Vérifier la destination réelle, la sécurité, la confidentialité et l'envoi effectif avant de promettre un fonctionnement. Aucun succès simulé.
+- Widget vert du support réservé à la FAQ (décision n°8). Aucun changement des autres éléments ou fonctionnalités en dehors des décisions expressément données.
+- Décision n°10 validée ; l'ancien projet non figé ci-dessus est supersédé. Le porteur demande désormais un audit préliminaire de faisabilité en lecture seule sur l'ensemble des décisions, puis son accord explicite avant toute correction applicative, recette ou déploiement. Ce checkpoint est exclusivement documentaire.
