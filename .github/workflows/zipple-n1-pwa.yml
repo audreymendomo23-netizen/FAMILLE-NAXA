@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Isolate ZIPPLE CI npm resolution
+        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs
       - run: |
           npm install --workspace @famille/zipple-web --include-workspace-root=false --ignore-scripts
           npm install --no-save --ignore-scripts playwright@1.51.1

@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: "22"
       - name: ZIPPLE intelligence calculation contracts
-        run: node --test docs/apps/zipple/n2-n5/intelligence.test.mjs
+        run: node --test docs/apps/zipple/n2-n5/intelligence.test.mjs docs/apps/zipple/n2-n5/bulk-acceptance.test.mjs
       - name: Index every acceptance ID without inventing test results
         run: python3 docs/apps/zipple/n2-n5/qa-plan.py
       - uses: actions/upload-artifact@v4
@@ -46,6 +46,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Isolate ZIPPLE CI npm resolution
+        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs
       - name: Validate business E2E JavaScript syntax before emulator
         run: |
           set -euo pipefail

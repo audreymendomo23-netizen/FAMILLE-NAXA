@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Isolate ZIPPLE CI npm resolution
+        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs
       - run: node --test docs/apps/zipple/n1/session.test.mjs docs/apps/zipple/n1/pages-session.test.mjs docs/apps/zipple/n1/auth-boundary.test.mjs docs/apps/zipple/n1/generator-guard.test.mjs
       - name: Build only ZIPPLE web
         run: |
@@ -57,7 +59,7 @@ jobs:
         with:
           gradle-version: "8.7"
       - name: Build and unit-test ZIPPLE native only
-        run: gradle --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:testDebugUnitTest :zipple:assembleDebug
+        run: bash docs/apps/zipple/n1/gradle-ci-retry.sh --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:testDebugUnitTest :zipple:assembleDebug
       - name: Verify APK exists without publishing
         run: test -s apps/android/zipple/build/outputs/apk/debug/zipple-debug.apk
   android-device:

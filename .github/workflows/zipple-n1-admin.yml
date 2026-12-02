@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Isolate ZIPPLE CI npm resolution
+        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs
       - run: node --test docs/apps/zipple/n1/operator-mfa.test.mjs docs/apps/zipple/n1/admin-client.test.mjs docs/apps/zipple/n1/admin-cloudflare.test.mjs
       - run: |
           npm install --workspace @famille/admin-console --include-workspace-root=false --ignore-scripts

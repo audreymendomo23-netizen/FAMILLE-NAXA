@@ -35,6 +35,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Isolate ZIPPLE CI npm resolution
+        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs
       - run: docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d zipple_n1 -v ON_ERROR_STOP=1 < docs/apps/zipple/n1/postgres-fixture.sql
       - run: npm install --no-save --ignore-scripts pg@8.13.3
       - run: node --test docs/apps/zipple/n1/postgres-integration.test.mjs

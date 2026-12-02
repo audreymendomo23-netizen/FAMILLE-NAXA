@@ -122,3 +122,15 @@ Corrections transversales : garde de confidentialité du texte WhatsApp fourniss
 
 ## Exécution
 13 workflows existants déclenchés par le présent marqueur, sans duplication de workflows ni déploiement : N0 audit, N1 fondation, SQL, adaptateur, local réel, admin, APK debug, smoke hébergé négatif (requêtes synthétiques), PWA, Pages live, Pages build, candidat métier SQL, métier réel. La recette positive hébergée reste manuelle et exige fixture explicitement provisionnée ; aucune création de comptes réels. Rapports sur SHA unique, en parallèle. Les preuves hébergées concernent la version déjà accessible, pas une publication de ce candidat. Aucun autre projet modifié. Aucun B2–B6 fermé sur ce seul lancement.
+
+## Passe corrective suivante — audit contradictoire et décisions par bulk
+Campagne e2247640 : sept workflows en erreur npm E404, fondation Android HTTP429 Maven et Web en erreur ; aucun signal métier de ces installations échouées. Le plan, API 1/2 et la vague 1 sont verts au dernier relevé, autres preuves non acquises. Version npm candidate 1.5.492, résolution isolée du checkout CI ; retry borné Maven uniquement sur 429. Aucun manifeste partagé enregistré.
+| Bulk | Réserves | Intervention corrective et requalification |
+|---|---|---|
+| B1 | Requalification du socle sur SHA candidat | Correction npm/Gradle, rejouer intégration, adapter, authentification, admin, Web/Android et smoke |
+| B2 | 10 P | Rejouer 10 scénarios existants et parcours UI/native ; aucun reclassement de preuves partielles |
+| B3 | 13 P + 2 D | Rejouer les contrôles ERP, stock, caisse, transferts et consolidation ; confirmer les corrections de la passe précédente, pas de taux fiscal ou antivirus fictif |
+| B4 | 10 P + 6 A + 12 D | Rejouer fidélité, livraison, support et notifications ; simulations distinctes des raccordements réels |
+| B5 | 22 P + 4 A | Correction de projection des avis (seulement reason/count, sans commentaire/identité), test existant renforcé ; préflight analytique et RH |
+| B6 | 16 P + 9 D | Rapport strict sur les sources enregistrées et type de preuve ; aucune validation complète par test unitaire seul ; Web/PWA/Android et API |
+Les 104 réserves de la matrice ci-dessus restent individuellement ouvertes jusqu'à preuve suffisante. Priorité à la levée des défauts techniques communs afin de rendre les tests effectivement exécutables ; les corrections métier non encore démontrées ne sont pas déclarées terminées. Les 23 dépendances externes ne sont pas contournées. Relance globale des 13 workflows existants sur une révision unique, sans déploiement ni mutation distante.

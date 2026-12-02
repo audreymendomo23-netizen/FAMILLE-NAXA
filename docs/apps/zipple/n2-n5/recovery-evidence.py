@@ -1,6 +1,6 @@
 """ZIPPLE adaptation of LOYABLE B7 evidence.mjs: same-SHA proof, no automatic closure."""
 import csv,json,os,pathlib,sys,collections
-def reconcile(rows,reports,sha):
+def reconcile(rows,reports,sha,bindings):
     if len(rows)!=179 or len({r["id"] for r in rows})!=179: raise ValueError("invalid registry")
     expected={r["id"]:r for r in rows}
     results={}
@@ -10,6 +10,11 @@ def reconcile(rows,reports,sha):
             i=r.get("id")
             if i not in expected or i in results or r.get("commit")!=sha or r.get("outcome") not in allowed or r.get("historical")!=expected[i]["statut"] or r.get("expected")!=expected[i]["action_resultat_attendu"]: raise ValueError("invalid/mixed/duplicate evidence: "+str(i))
             if r["outcome"] in {"PASS","PARTIAL"} and (r.get("exit_code")!=0 or r.get("proof_type") not in {"LOCAL_UNIT","LOCAL_EDGE"} or not r.get("source")): raise ValueError("unproven executed result "+i)
+            source=bindings.get(i)
+            if r["outcome"] in {"PASS","PARTIAL","FAILED"}:
+                if not source or r.get("source")!=source or r.get("proof_type")!=("LOCAL_UNIT" if source=="bulk-acceptance.test.mjs" else "LOCAL_EDGE"): raise ValueError("wrong scenario binding "+i)
+                if r["outcome"]=="PASS" and r.get("proof_type")=="LOCAL_UNIT": raise ValueError("unit-only full acceptance "+i)
+            elif source: raise ValueError("bound scenario not executed "+i)
             results[i]=r["outcome"]
     outcomes={i:results.get(i,"MISSING") for i in expected}
     counts=dict(collections.Counter(outcomes.values()))
@@ -26,7 +31,8 @@ if __name__=="__main__":
             report=json.loads(files[0].read_text(encoding="utf-8"))
             if {r.get("id") for r in report}!={r["id"] for r in rows[(n-1)*50:n*50]}: raise ValueError("wrong wave coverage")
             reports.append(report)
-    result=reconcile(rows,reports,os.environ["GITHUB_SHA"])
+    bindings=json.loads((root/"n2-n5"/"acceptance-bindings.json").read_text(encoding="utf-8"))
+    result=reconcile(rows,reports,os.environ["GITHUB_SHA"],bindings)
     pathlib.Path("zipple-recovery-evidence.json").write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(result["counts"]))
     print("ZIPPLE_BULK_EVIDENCE",json.dumps(result["by_bulk"]))
