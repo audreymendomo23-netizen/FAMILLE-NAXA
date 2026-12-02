@@ -2425,3 +2425,27 @@ Révision commune 3fa58ae4de6b95f3fe0aebeafd3ee4b55b594833, base corrective CAP3
 | loyable-n6-notifications.yml | [46829862737](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46829862737) | queued |
 | loyable-services-bridge.yml | [46829862643](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46829862643) | in_progress |
 | loyable-sticker.yml | [46829862849](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46829862849) | failure |
+
+
+## 02/12/2026 — Qualification globale : correction transversale du banc Web et nouvelle référence
+La première campagne 3fa58ae4 a révélé une panne commune de résolution npm : E404 sur le tarball electron-to-chromium 1.5.497. Journaux vérifiés : sticker 143283947356, Auth HTTP et navigateur 143283947456/143283947081, 4 shards Chromium 143283948257/143283948019/143283947811/143283948163 ; gate B7 143283947427 rouge par conséquence (3 workflows rouges à ce moment). Les recettes métier de ces jobs n'ont pas été exécutées ; l'absence d'artefacts est secondaire. N0, N2, N3, N5, N6 et smoke hébergé verts sur première révision lors du contrôle. Cause commune : install-web-ci.sh installe sans lock et résout dynamiquement les versions transitives. Correction 2a32a76385cc17065ac2ced4bbd72c774ddb218e : épinglage electron-to-chromium 1.5.496 dans overrides de l'installateur LOYABLE uniquement (version publiée recensée par npm ; disponibilité effective à prouver en CI), préservation des autres pins. Pas de modification métier, assertion, schéma ni secret. Le script est aussi utilisé pour les builds Cloudflare LOYABLE ; aucun redéploiement manuel effectué. Nouveau replay intégral 18/18 workflows enregistrés sur SHA commun, sans réutiliser les verts anciens comme preuves nouvelles. Aucun annulateur de run disponible via connecteur ; les anciens jobs peuvent finir, mais leurs verdicts restent historiques. Relevé nouveau SHA : 0 verts, 0 non verts terminés, 3 en cours, 15 en attente, 18 observés. Le correctif de dépendance reste à qualifier.
+| Workflow | Run | État |
+|---|---|---|
+| loyable-app-interconnections-ar.yml | [46830251514](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251514) | queued |
+| loyable-b5-b6-technical.yml | [46830251327](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251327) | in_progress |
+| loyable-b7.yml | [46830251214](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251214) | queued |
+| loyable-firebase.yml | [46830251252](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251252) | pending |
+| loyable-hosted-backend.yml | [46830251207](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251207) | queued |
+| loyable-interaction-matrix.yml | [46830251411](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251411) | queued |
+| loyable-n0-qualification.yml | [46830251378](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251378) | queued |
+| loyable-n1-auth.yml | [46830251556](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251556) | queued |
+| loyable-n1-device.yml | [46830251140](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251140) | queued |
+| loyable-n1-native-journeys.yml | [46830251526](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251526) | in_progress |
+| loyable-n1.yml | [46830251458](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251458) | queued |
+| loyable-n2.yml | [46830251500](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251500) | queued |
+| loyable-n3.yml | [46830251363](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251363) | in_progress |
+| loyable-n4.yml | [46830251288](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251288) | queued |
+| loyable-n5.yml | [46830251308](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251308) | queued |
+| loyable-n6-notifications.yml | [46830251326](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251326) | queued |
+| loyable-services-bridge.yml | [46830251280](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251280) | queued |
+| loyable-sticker.yml | [46830251476](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46830251476) | queued |
