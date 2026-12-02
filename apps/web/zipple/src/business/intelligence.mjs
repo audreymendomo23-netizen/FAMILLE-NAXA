@@ -16,8 +16,16 @@ export function priceScenario(cost,price,target){
 }
 export function receivables(credit,today){
  if(!Array.isArray(credit?.sales)||!Number.isFinite(dayNumber(today)))return null;
- const open=credit.sales.filter(s=>whole(s.balance_xaf)&&s.balance_xaf>0&&Number.isFinite(dayNumber(s.due_on)));
- return {due:open.filter(s=>s.due_on===today).reduce((a,b)=>a+b.balance_xaf,0),late:open.filter(s=>s.due_on<today).reduce((a,b)=>a+b.balance_xaf,0),count:open.filter(s=>s.due_on<=today).length};
+ const seen=new Set();let due=0,late=0,count=0;
+ for(const s of credit.sales){
+  if(!s||!whole(s.balance_xaf)||!Number.isFinite(dayNumber(s.due_on)))return null;
+  if(s.id!==undefined){if(typeof s.id!=="string"||!s.id||seen.has(s.id))return null;seen.add(s.id)}
+  if(s.balance_xaf===0||s.due_on>today)continue;
+  if(s.due_on===today)due+=s.balance_xaf;else late+=s.balance_xaf;
+  count++;
+  if(!Number.isSafeInteger(due)||!Number.isSafeInteger(late))return null;
+ }
+ return {due,late,count};
 }
 export function forecastBacktest(snapshot){
  const today=dayNumber(snapshot?.today),h=snapshot?.history_28;if(!Number.isFinite(today)||!Array.isArray(h)||h.length!==28)return null;

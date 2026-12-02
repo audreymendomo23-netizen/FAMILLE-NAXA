@@ -170,3 +170,14 @@ test("B4-032 guided ticket human claim, scope and thread closure",async()=>{
  const row=(await staff.ok("workspace_snapshot",{page:"tickets"})).rows.find(x=>x.id===ticket.id);assert.equal(row.state,"done");assert.equal(row.assignee_id,manager.member);assert.equal(row.messages.length,2);assert.equal((await other.ok("workspace_snapshot",{page:"tickets"})).rows.some(x=>x.id===ticket.id),false);
  console.log("ZIPPLE_QA_CASE_PARTIAL B4-032 SITE_HUMAN_HANDOFF_PASS");
 });
+
+test("B6-018 real grants and revoked staff scope",async()=>{
+ const f=await fixture(),other=await fixture(),staff=await actor(f.org,f.site,"staff");
+ assert.equal(Number(await scalar("select count(*)::int from pg_tables where schemaname='public' and tablename like 'zp_%' and not rowsecurity")),0);
+ assert.equal(Number(await scalar("select count(*)::int from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname like 'zp_%' and (has_function_privilege('anon',p.oid,'execute') or has_function_privilege('authenticated',p.oid,'execute'))")),0);
+ assert.equal(Number(await scalar("select count(*)::int from pg_tables where schemaname='public' and tablename like 'zp_%' and (has_table_privilege('anon',format('public.%I',tablename),'SELECT,INSERT,UPDATE,DELETE') or has_table_privilege('authenticated',format('public.%I',tablename),'SELECT,INSERT,UPDATE,DELETE'))")),0);
+ await f.ok("operational_grant",{member_id:staff.member,role:"server",enabled:true});assert.equal((await staff.b("snapshot")).status,200);
+ for(const action of ["snapshot","floor_snapshot","station_snapshot","erp_snapshot","ledger_snapshot","loyalty_snapshot","hr_snapshot"]){assert.equal((await f.b(action,{site_id:other.site})).status,403,action);assert.equal((await staff.b(action,{site_id:other.site})).status,403,action)}
+ await f.ok("operational_grant",{member_id:staff.member,role:"server",enabled:false});assert.equal((await staff.b("snapshot")).status,403);
+ console.log("ZIPPLE_QA_CASE_PARTIAL B6-018 RLS_GRANTS_EDGE_SCOPE_PASS");
+});

@@ -3,6 +3,7 @@ on:
   push:
     branches: [work/zipple-completion-20261126]
     paths:
+      - "docs/apps/zipple/BULK_GLOBAL_REQUALIFICATION.md"
       - "docs/apps/zipple/n2-n5/**"
       - ".github/workflows/zipple-n2-n5.yml"
   workflow_dispatch:

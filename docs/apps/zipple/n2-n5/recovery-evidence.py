@@ -9,11 +9,12 @@ def reconcile(rows,reports,sha):
         for r in report:
             i=r.get("id")
             if i not in expected or i in results or r.get("commit")!=sha or r.get("outcome") not in allowed or r.get("historical")!=expected[i]["statut"] or r.get("expected")!=expected[i]["action_resultat_attendu"]: raise ValueError("invalid/mixed/duplicate evidence: "+str(i))
-            if r["outcome"]=="PASS" and r.get("exit_code")!=0: raise ValueError("unproven PASS "+i)
+            if r["outcome"] in {"PASS","PARTIAL"} and (r.get("exit_code")!=0 or r.get("proof_type") not in {"LOCAL_UNIT","LOCAL_EDGE"} or not r.get("source")): raise ValueError("unproven executed result "+i)
             results[i]=r["outcome"]
     outcomes={i:results.get(i,"MISSING") for i in expected}
     counts=dict(collections.Counter(outcomes.values()))
-    return {"sha":sha,"required":len(expected),"counts":counts,"all_individual_pass":counts.get("PASS",0)==len(expected),"bulk_closed":False,"outcomes":outcomes}
+    by_bulk={b:dict(collections.Counter(outcomes[r["id"]] for r in rows if r["bulk"]==b)) for b in sorted({r["bulk"] for r in rows})}
+    return {"sha":sha,"required":len(expected),"counts":counts,"by_bulk":by_bulk,"all_individual_pass":counts.get("PASS",0)==len(expected),"bulk_closed":False,"outcomes":outcomes}
 if __name__=="__main__":
     root=pathlib.Path("docs/apps/zipple")
     with (root/"REGISTRE_RECETTES_B2_B6.csv").open(encoding="utf-8",newline="") as f: rows=list(csv.DictReader(f))
@@ -28,5 +29,6 @@ if __name__=="__main__":
     result=reconcile(rows,reports,os.environ["GITHUB_SHA"])
     pathlib.Path("zipple-recovery-evidence.json").write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(result["counts"]))
+    print("ZIPPLE_BULK_EVIDENCE",json.dumps(result["by_bulk"]))
     print("ZIPPLE_RECOVERY_REPORT_ONLY; bulk_closed=false")
     if result["counts"].get("MISSING",0) or result["counts"].get("FAILED",0):sys.exit(1)

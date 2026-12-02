@@ -3,6 +3,7 @@ on:
   push:
     branches: [work/zipple-completion-20261126]
     paths:
+      - "docs/apps/zipple/BULK_GLOBAL_REQUALIFICATION.md"
       - "docs/apps/zipple/contracts/**"
       - "docs/apps/zipple/POLITIQUE_COMMERCIALE_ZIPPLE.json"
       - ".github/workflows/zipple-n0-audit.yml"
