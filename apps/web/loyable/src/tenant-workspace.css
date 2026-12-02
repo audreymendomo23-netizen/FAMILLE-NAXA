@@ -119,3 +119,72 @@
 :root[data-theme=dark] .tenant-login-screen .remember input{accent-color:var(--tenant-copper)}
 @media(max-width:360px){.loyable-shell.tenant-experience.tenant-login-screen{padding:10px;gap:10px}.tenant-login-screen>.tenant-login-panel{padding:20px 14px 16px}.tenant-login-screen .tenant-login-brand img{inline-size:min(180px,100%)}.tenant-login-screen .tenant-login-footer{gap:4px}}
 @media(max-height:600px) and (orientation:landscape){.loyable-shell.tenant-experience.tenant-login-screen{gap:8px;padding-block:10px}.tenant-login-screen>.tenant-login-panel{padding-block:18px}.tenant-login-screen .tenant-login-subtitle{margin-block-end:14px}}
+
+/* Cinematic entry, scoped to the unauthenticated tenant screen.
+   No video download, layout animation or delayed authentication. */
+@keyframes loyableTenantPhoto {
+  from { opacity: .15; transform: scale(1.055); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes loyableTenantPanel {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes loyableTenantReveal {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes loyableTenantFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loyable-shell.tenant-experience.tenant-login-screen {
+    --tenant-entry-ease: cubic-bezier(.22,1,.36,1);
+    overflow-x: clip;
+  }
+  .tenant-login-screen > .tenant-login-background {
+    animation: loyableTenantPhoto 2100ms var(--tenant-entry-ease) both;
+  }
+  .tenant-login-screen > .tenant-login-panel {
+    animation: loyableTenantPanel 1000ms var(--tenant-entry-ease) 250ms both;
+  }
+  .tenant-login-screen .tenant-login-panel > :is(.tenant-login-brand,.tenant-login-rule,h1,.tenant-login-subtitle),
+  .tenant-login-screen .tenant-login-panel form > :is(label,.tenant-login-submit,.tenant-login-recovery) {
+    animation: loyableTenantReveal 700ms var(--tenant-entry-ease) var(--tenant-entry-delay,550ms) both;
+  }
+  .tenant-login-screen .tenant-login-brand { --tenant-entry-delay:550ms; }
+  .tenant-login-screen .tenant-login-rule { --tenant-entry-delay:675ms; }
+  .tenant-login-screen .tenant-login-panel > h1 { --tenant-entry-delay:800ms; }
+  .tenant-login-screen .tenant-login-subtitle { --tenant-entry-delay:925ms; }
+  .tenant-login-screen .tenant-login-panel form > label:first-child { --tenant-entry-delay:1050ms; }
+  .tenant-login-screen .tenant-login-panel form > label:nth-child(2) { --tenant-entry-delay:1175ms; }
+  .tenant-login-screen .tenant-login-panel form > .remember { --tenant-entry-delay:1300ms; }
+  .tenant-login-screen .tenant-login-panel form > .tenant-login-submit { --tenant-entry-delay:1425ms; }
+  .tenant-login-screen .tenant-login-panel form > .tenant-login-recovery { --tenant-entry-delay:1550ms; }
+  .tenant-login-screen > .tenant-login-footer {
+    animation: loyableTenantFade 850ms var(--tenant-entry-ease) 1600ms both;
+  }
+  .tenant-login-screen > .tenant-login-controls {
+    animation: loyableTenantFade 700ms var(--tenant-entry-ease) 350ms both;
+  }
+  .tenant-login-screen .tenant-login-panel .tenant-login-submit {
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+  /* Keyboard or pointer interaction immediately reveals the whole screen.
+     No hidden focused controls or waiting for an animation to use the form. */
+  .tenant-login-screen:focus-within > :is(.tenant-login-background,.tenant-login-panel,.tenant-login-controls,.tenant-login-footer),
+  .tenant-login-screen:focus-within .tenant-login-panel > :is(.tenant-login-brand,.tenant-login-rule,h1,.tenant-login-subtitle),
+  .tenant-login-screen:focus-within .tenant-login-panel form > :is(label,.tenant-login-submit,.tenant-login-recovery) {
+    animation-delay: 0ms;
+    animation-duration: 1ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tenant-login-screen > :is(.tenant-login-background,.tenant-login-panel,.tenant-login-controls,.tenant-login-footer),
+  .tenant-login-screen .tenant-login-panel > :is(.tenant-login-brand,.tenant-login-rule,h1,.tenant-login-subtitle),
+  .tenant-login-screen .tenant-login-panel form > :is(label,.tenant-login-submit,.tenant-login-recovery) {
+    animation: none;
+    transition: none;
+  }
+}
