@@ -26,7 +26,7 @@ async function fixture(){
  await scalar("select zp_confirm_subscription($1,'mtn_momo',$2,18000,'XAF')",[premium.id,id()]);
  await ok("mode",{space:"restaurant",bar:true,delivery:false});
  const makeOrder=async()=>{const item=await ok("menu_add",{name:"QA plat "+id(),post:"kitchen",price_xaf:500,qty:3});const order=await ok("order_create",{channel:"counter",request_id:id(),lines:[{item_id:item,qty:1}]});return {item,order:order.id}};
- return {org,site,b,ok,makeOrder};
+ return {org,site,member,token:auth.body.access_token,b,ok,makeOrder};
 }
 async function denied(b,action,body,code){const r=await b(action,body);assert.equal(r.status,409,action);assert.equal(r.body.error,code)}
 test("B2-019 legal and illegal line transitions, repeated action",async()=>{
@@ -41,6 +41,13 @@ test("B2-019 legal and illegal line transitions, repeated action",async()=>{
  assert.equal(await ok("line_advance",advance("served")),"served");
  assert.equal(await scalar("select status from zp_orders where id=$1",[order]),"served");
  assert.equal(Number(await scalar("select count(*) from zp_order_events where order_id=$1 and event_type='line_state'",[order])),3);
+ const k=await ok("menu_add",{name:"QA cuisine mixte",post:"kitchen",price_xaf:500,qty:2}),bar=await ok("menu_add",{name:"QA bar mixte",post:"bar",price_xaf:300,qty:2});
+ const mixed=(await ok("order_create",{channel:"counter",request_id:id(),lines:[{item_id:k,qty:1},{item_id:bar,qty:1}]})).id;
+ for(const next of ["preparing","ready","served"])assert.equal(await ok("line_advance",{order_id:mixed,item_id:k,next}),"preparing");
+ assert.equal(await ok("line_advance",{order_id:mixed,item_id:bar,next:"preparing"}),"preparing");
+ assert.equal(await ok("line_advance",{order_id:mixed,item_id:bar,next:"ready"}),"ready");
+ assert.equal(await ok("line_advance",{order_id:mixed,item_id:bar,next:"served"}),"served");
+ assert.equal(Number(await scalar("select count(*) from zp_order_events where order_id=$1 and event_type='line_state'",[mixed])),6);
  console.log("ZIPPLE_QA_CASE_PARTIAL B2-019 LINE_TRANSITIONS_PASS");
 });
 test("B2-022 repeated justified ETA changes preserve original and history",async()=>{
@@ -53,6 +60,12 @@ test("B2-022 repeated justified ETA changes preserve original and history",async
  const events=(await db.query("select payload from zp_order_events where order_id=$1 and event_type='delay_explained' order by at,id",[order])).rows.map(x=>x.payload);
  assert.equal(events.length,2);assert.equal(events[0].reason,"Première prolongation");assert.equal(events[1].reason,"Deuxième prolongation");assert.equal(Date.parse(events[1].previous),Date.parse(first));assert.equal(Date.parse(events[1].initial),Date.parse(initial));
  assert.equal((await b("delay",{order_id:order,minutes:0,reason:"Interdit"})).status,400);
+ assert.equal(Number(await scalar("select count(*) from zp_order_events where order_id=$1 and event_type='delay_explained'",[order])),2);
+ assert.equal((await b("delay",{order_id:order,minutes:241,reason:"Durée excessive"})).status,400);
+ assert.equal((await b("delay",{order_id:order,minutes:10,reason:"x"})).status,400);
+ await db.query("update zp_orders set promised_at=now()-interval '2 minutes' where id=$1",[order]);
+ const late=(await ok("snapshot")).orders.find(x=>x.id===order);
+ assert.equal(late.status,"received");assert.ok(Date.parse(late.promised_at)<Date.parse((await ok("snapshot")).server_now));
  assert.equal(Number(await scalar("select count(*) from zp_order_events where order_id=$1 and event_type='delay_explained'",[order])),2);
  console.log("ZIPPLE_QA_CASE_PARTIAL B2-022 ETA_HISTORY_PASS");
 });
@@ -75,6 +88,11 @@ test("B2-032 capacity, concurrent booking, idempotency and expiration",async()=>
  assert.equal(await scalar("select state from zp_reservations where id=$1",[booking]),"expired");
  assert.equal(Number(await scalar("select count(*) from zp_table_sessions where table_id=$1",[table])),0);
  assert.equal(Number(await scalar("select count(*) from zp_reservations where table_id=$1",[table])),1);
+ const current={...args,request_id:id(),starts_at:new Date(Date.now()-60000).toISOString(),ends_at:new Date(Date.now()+3600000).toISOString()};
+ const second=await ok("reserve_table",current);
+ assert.equal(await ok("reservation_transition",{reservation_id:second,next:"seated"}),"seated");
+ assert.equal(await ok("reservation_transition",{reservation_id:second,next:"seated"}),"seated");
+ assert.equal(Number(await scalar("select count(*) from zp_table_sessions where table_id=$1 and closed_at is null",[table])),1);
  console.log("ZIPPLE_QA_CASE_PARTIAL B2-032 CONCURRENT_CAPACITY_EXPIRY_PASS");
 });
 test("B3-003 bar unit conversion exactness and incompatible units",async()=>{
@@ -115,6 +133,21 @@ test("B2-008 cancellation releases unprepared stock once across professional sal
   await denied(b,"cancel",{order_id:prepared,reason:"Annulation interdite QA"},"CANCELLATION_REQUIRES_REVIEW");
   assert.equal(await quantity(),3);
  }
+ const limited=await ok("menu_add",{name:"QA plafond",post:"kitchen",price_xaf:500,qty:5});
+ await ok("station_limit",{item_id:limited,limit:3});
+ const reserved=(await ok("order_create",{channel:"counter",request_id:id(),lines:[{item_id:limited,qty:2}]})).id;
+ assert.equal(Number(await scalar("select sale_limit from zp_menu_items where id=$1",[limited])),1);
+ await ok("cancel",{order_id:reserved,reason:"Annulation plafond QA"});
+ assert.equal(Number(await scalar("select sale_limit from zp_menu_items where id=$1",[limited])),3);
+ const prepared=(await ok("order_create",{channel:"counter",request_id:id(),lines:[{item_id:limited,qty:1}]})).id;
+ for(const next of ["preparing","ready"])await ok("line_advance",{order_id:prepared,item_id:limited,next});
+ await ok("call_number",{order_id:prepared});
+ const noShow={order_id:prepared,reason:"Client non présenté"};
+ assert.equal(await ok("no_show",noShow),true);
+ assert.equal(await ok("no_show",noShow),true);
+ assert.equal(Number(await scalar("select count(*) from zp_order_events where order_id=$1 and event_type='no_show'",[prepared])),1);
+ // Prepared portions cannot silently return to sellable stock.
+ assert.equal(Number(await scalar("select available_qty from zp_menu_items where id=$1",[limited])),4);
  console.log("ZIPPLE_QA_CASE_PARTIAL B2-008 CHANNEL_CANCELLATION_STOCK_PASS");
 });
 test("B2-034 accumulated operational grants never imply ERP permissions",async()=>{
@@ -140,5 +173,110 @@ test("B2-034 accumulated operational grants never imply ERP permissions",async()
  for(const role of roles)await ok("operational_grant",{member_id:member,role,enabled:false});
  assert.equal((await staff("snapshot")).status,403);
  assert.equal(Number(await scalar("select count(*) from zp_operational_grants where member_id=$1",[member])),0);
+ await ok("station_grant",{member_id:member,post:"bar",enabled:true});
+ assert.equal(await scalar("select zp_can_prepare($1,$2,'bar',null)",[member,site]),true);
+ assert.equal(await scalar("select zp_can_prepare($1,$2,'kitchen',null)",[member,site]),false);
+ assert.equal((await staff("erp_snapshot")).status,403);
+ await ok("station_grant",{member_id:member,post:"bar",enabled:false});
+ assert.equal(await scalar("select zp_can_prepare($1,$2,'bar',null)",[member,site]),false);
  console.log("ZIPPLE_QA_CASE_PARTIAL B2-034 OPERATIONAL_ROLE_COMBINATIONS_PASS");
+});
+
+async function guestOrder(f,post="kitchen"){
+ const item=await f.ok("menu_add",{name:"QA guest "+id(),post,price_xaf:500,qty:5});
+ const table=await f.ok("table_create",{label:"QA guest table "+id().slice(0,8)});
+ const session=await f.ok("table_open",{table_id:table.id});
+ const opened=await call("zipple-business","guest_open",{qr:table.qr});
+ assert.equal(opened.status,200);
+ const guest=async(action,body={})=>{
+  const response=await fetch(base+"/functions/v1/zipple-business/"+action,{method:"POST",redirect:"error",signal:AbortSignal.timeout(20000),headers:{origin:"https://zipple.test","content-type":"application/json",authorization:"Guest "+opened.body.guest_token},body:JSON.stringify({app_id:"ZIPPLE",...body})});
+  return {status:response.status,body:await response.json()};
+ };
+ const r=await guest("guest_order_create",{site_id:f.site,table_session_id:session,channel:"table",request_id:id(),lines:[{item_id:item,qty:1}]});
+ assert.equal(r.status,200);const order=r.body.data.id;
+ const serve=async()=>{for(const next of ["preparing","ready","served"])await f.ok("line_advance",{order_id:order,item_id:item,next})};
+ return {item,order,guest,serve};
+}
+test("B2-002 site hierarchy and foreign zone refusal",async()=>{
+ const f=await fixture(),other=id();
+ await db.query("insert into zp_sites values($1,$2,'QA second site',true)",[other,f.org]);
+ await db.query("insert into zp_site_scopes values($1,$2,$3)",[f.member,f.org,other]);
+ await f.ok("mode",{site_id:other,space:"snack_bar",bar:false,delivery:false});
+ const zone=await f.ok("zone_add",{name:"QA restaurant zone"}),otherZone=await f.ok("zone_add",{site_id:other,name:"QA snack zone"});
+ const table=(await f.ok("table_create",{label:"QA restaurant table"})).id;
+ await f.ok("table_config",{table_id:table,zone_id:zone,seats:4});
+ assert.equal((await f.b("table_config",{table_id:table,zone_id:otherZone,seats:4})).status,403);
+ assert.equal(await scalar("select zone_id from zp_tables where id=$1",[table]),zone);
+ const otherTable=(await f.ok("table_create",{site_id:other,label:"QA snack table"})).id;
+ await f.ok("table_config",{site_id:other,table_id:otherTable,zone_id:otherZone,seats:2});
+ const a=await f.ok("floor_snapshot"),b=await f.ok("floor_snapshot",{site_id:other});
+ assert.ok(a.tables.some(x=>x.id===table));assert.ok(!a.tables.some(x=>x.id===otherTable));assert.ok(b.tables.some(x=>x.id===otherTable));assert.ok(!b.zones.some(x=>x.id===zone));
+ console.log("ZIPPLE_QA_CASE_PARTIAL B2-002 SITE_HIERARCHY_SCOPE_PASS");
+});
+test("B2-023 early and late service are independently timestamped",async()=>{
+ const f=await fixture();
+ for(const late of [false,true]){
+  const g=await guestOrder(f);
+  await db.query("update zp_orders set promised_at=now()+($2::int * interval '1 minute') where id=$1",[g.order,late?-2:20]);
+  await g.serve();
+  const before=await g.guest("guest_order_read",{order_id:g.order});assert.equal(before.status,200);assert.ok(before.body.data.served_at);assert.equal(before.body.data.guest_served_at,null);
+  const confirmed=await g.guest("guest_served",{order_id:g.order});assert.equal(confirmed.status,200);
+  assert.equal((await g.guest("guest_served",{order_id:g.order})).body.data,confirmed.body.data);
+  const after=await g.guest("guest_order_read",{order_id:g.order});assert.equal(after.status,200);
+  assert.equal(Date.parse(after.body.data.served_at),Date.parse(before.body.data.served_at));
+  assert.ok(late?after.body.data.service_delta_seconds>0:after.body.data.service_delta_seconds<0);
+  assert.equal(Number(await scalar("select count(*) from zp_feedback where order_id=$1",[g.order])),0);
+ }
+ console.log("ZIPPLE_QA_CASE_PARTIAL B2-023 EARLY_LATE_CONFIRMATION_PASS");
+});
+test("B2-027 bar format prices and immutable sale amounts",async()=>{
+ const f=await fixture();const formats=[["verre",400],["bouteille",1500],["pack",8000],["casier",15000]],orders=[];
+ for(const [unit,price] of formats){
+  const item=await f.ok("menu_add",{name:"QA "+unit,post:"bar",price_xaf:price,qty:5});
+  await f.ok("catalog_base_set",{item_id:item,name:"QA "+unit,sku:"BAR-"+unit,sale_unit:unit,price_xaf:price,reason:"Tarif de recette QA"});
+  const order=(await f.ok("order_create",{channel:"counter",request_id:id(),lines:[{item_id:item,qty:1}]})).id;orders.push(order);
+  await f.ok("catalog_base_set",{item_id:item,name:"QA "+unit,sku:"BAR-"+unit,sale_unit:unit,price_xaf:price+100,reason:"Révision tarif QA"});
+  assert.equal(Number(await scalar("select total_xaf from zp_orders where id=$1",[order])),price);
+  assert.equal(await scalar("select sale_unit from zp_menu_items where id=$1",[item]),unit);
+  assert.equal(Number(await scalar("select price_xaf from zp_menu_items where id=$1",[item])),price+100);
+ }
+ const snapshot=await f.ok("station_snapshot");assert.equal(snapshot.lines.filter(x=>orders.includes(x.order_id)&&x.post==="bar").length,4);
+ console.log("ZIPPLE_QA_CASE_PARTIAL B2-027 BAR_FORMAT_PRICE_TRACE_PASS");
+});
+test("B2-036 involved posts, optional reason, cash eligibility and duplicate feedback",async()=>{
+ const f=await fixture(),g=await guestOrder(f,"bar");await g.serve();
+ const body={order_id:g.order,ratings:[{post:"kitchen",rating:5}]};
+ assert.equal((await g.guest("guest_post_feedback",body)).status,409);
+ assert.equal((await g.guest("guest_post_feedback",{...body,ratings:[{post:"cash",rating:5}]})).status,409);
+ const feedback={order_id:g.order,rating:4,comment:"QA retour",reason:"welcome",ratings:[{post:"bar",rating:4},{post:"service",rating:5}]};
+ assert.equal((await g.guest("guest_feedback",feedback)).status,200);
+ assert.equal((await g.guest("guest_feedback",{...feedback,rating:1})).body.data,false);
+ assert.equal(await scalar("select reason from zp_feedback where order_id=$1",[g.order]),"welcome");
+ assert.equal(Number(await scalar("select rating from zp_feedback where order_id=$1",[g.order])),4);
+ const cash=await f.ok("cash_open",{opening_xaf:0});
+ await f.ok("cash_record",{cash_id:cash,order_id:g.order,request_id:id(),method:"cash",amount_xaf:500,reference:null});
+ assert.equal((await g.guest("guest_post_feedback",{...body,ratings:[{post:"cash",rating:4}]})).status,200);
+ assert.equal((await g.guest("guest_post_feedback",{...body,ratings:[{post:"cash",rating:1}]})).status,200);
+ assert.equal(Number(await scalar("select rating from zp_feedback_posts where order_id=$1 and post='cash'",[g.order])),4);
+ const day=await scalar("select (now() at time zone 'Africa/Douala')::date::text");
+ const metrics=await f.ok("pilotage",{start:day,end:day});
+ const bar=metrics.post_feedback.find(x=>x.post==="bar");assert.equal(Number(bar.review_count),1);assert.equal(bar.sufficient_sample,false);
+ console.log("ZIPPLE_QA_CASE_PARTIAL B2-036 FEEDBACK_CASH_AND_SAMPLE_PASS");
+});
+test("B2-037 operational snapshots show priority, stock, late orders and cash closure",async()=>{
+ const f=await fixture(),first=await f.makeOrder(),second=await f.makeOrder();
+ await f.ok("order_priority",{order_id:second.order,priority:2,reason:"Priorité de recette"});
+ await db.query("update zp_orders set promised_at=now()-interval '2 minutes' where id=$1",[first.order]);
+ const station=await f.ok("station_snapshot");assert.equal(station.lines[0].order_id,second.order);assert.equal(station.lines[0].priority,2);
+ assert.ok(station.items.some(x=>x.id===first.item&&Number(x.available_qty)===2));
+ const day=await scalar("select (now() at time zone 'Africa/Douala')::date::text");
+ const metrics=await f.ok("pilotage",{start:day,end:day});assert.ok(Number(metrics.current_late_orders)>=1);
+ const cash=await f.ok("cash_open",{opening_xaf:100});
+ for(const next of ["preparing","ready","served"])await f.ok("line_advance",{order_id:first.order,item_id:first.item,next});
+ await f.ok("cash_record",{cash_id:cash,order_id:first.order,request_id:id(),method:"cash",amount_xaf:500,reference:null});
+ await f.ok("cash_close",{cash_id:cash,counted_xaf:600});
+ assert.equal((await f.ok("snapshot")).cash_session,null);
+ assert.equal(Number((await f.ok("pilotage",{start:day,end:day})).recorded_xaf),500);
+ assert.equal(Number(await scalar("select expected_xaf from zp_cash_sessions where id=$1",[cash])),600);
+ console.log("ZIPPLE_QA_CASE_PARTIAL B2-037 OPERATIONAL_SNAPSHOT_AND_CASH_PASS");
 });

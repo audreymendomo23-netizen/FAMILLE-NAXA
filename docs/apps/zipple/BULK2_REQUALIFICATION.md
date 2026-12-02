@@ -15,3 +15,6 @@ Date : 02/12/2026. Base B1 qualifiée a402f313, 8/8 workflows et 23/23 jobs, 186
 | B2-037 | Pilotage gérant/cuisine/bar/caisse | Réutiliser pilotage et snapshots ; parité exhaustive B6 |
 
 La première passe est un candidat de qualification, pas une clôture. Les deux nouvelles recettes restent PARTIAL même si réussies. Rejouer toutes les vagues existantes et suites SQL/Web/Android pour non-régression. Les autres réserves B2 restent ouvertes, sans extension du CDC. Ne pas créer de troisième espace ni de compte client. Pas de production, autre application ou changement des tarifs.
+
+## Seconde passe — mandat autonome 02/12
+Première campagne 15/15 verte, 5 réserves PARTIAL. Lancement groupé de contrôles indépendants sur les dix réserves ; nouveaux tests 002/023/027/036/037 et approfondissement 008/019/022/032/034. Corrections code : refus explicite de zone hors site et excuse retard alignée sur ServiceClock. Aucun nouveau statut V avant résultat ; les écarts métier résiduels restent au registre. Les recettes couvrent l'existant et ne remplacent pas la parité UI/native ni les décisions humaines de stock.

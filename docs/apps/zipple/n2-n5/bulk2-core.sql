@@ -77,7 +77,8 @@ declare m public.zp_members;i uuid;begin m:=public.zp_erp_actor(p_access,p_site)
 create function public.zp_table_config(p_access text,p_site uuid,p_table uuid,p_zone uuid,p_seats int) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare m public.zp_members;begin m:=public.zp_erp_actor(p_access,p_site);perform 1 from public.zp_tables where id=p_table and org_id=m.org_id and site_id=p_site for update;if not found then raise exception 'DENIED';end if;
  if exists(select 1 from public.zp_reservations where table_id=p_table and state='booked' and ends_at>now() and party_size>p_seats) then raise exception 'RESERVATION_CAPACITY';end if;
- update public.zp_tables set zone_id=p_zone,seats=p_seats where id=p_table;return true;end $$;
+ if p_zone is not null and not exists(select 1 from public.zp_zones where id=p_zone and org_id=m.org_id and site_id=p_site) then raise exception 'DENIED';end if;
+ update public.zp_tables set zone_id=p_zone,seats=p_seats where id=p_table;return true;end $;
 create function public.zp_reserve_table(p_access text,p_site uuid,p_table uuid,p_request uuid,p_name text,p_party int,p_start timestamptz,p_end timestamptz) returns uuid language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare m public.zp_members;t public.zp_tables;x public.zp_reservations;i uuid;begin m:=public.zp_erp_actor(p_access,p_site);
  if not exists(select 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id and space='restaurant') then raise exception 'CHANNEL_DENIED';end if;
