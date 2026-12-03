@@ -361,3 +361,33 @@ test("B4-021 NAXA receiver authenticated merchant inbox, isolation and replay",a
  assert.equal(await scalar("select has_function_privilege('authenticated','public.zp_delivery_receive_sms(text,text,text,bigint,text,text,text,timestamptz)','EXECUTE')"),false);
  await db.query("update zp_delivery_sms_devices set revoked_at=now() where id=$1",[device]);assert.equal((await send("Receiver "+secret)).status,403);
 });
+
+test("B4-021 enrolled receiver credit first, guest debit, cash desk settlement and closure",async()=>{
+ const {org,site,ok,b}=await fixture();const courier=await actor(org,site,"staff");const write=(operation,payload,request_id=id())=>({operation,payload,request_id});
+ const {createHash,randomBytes}=await import("node:crypto"),raw=randomBytes(32).toString("hex"),hash=createHash("sha256").update(raw).digest("hex"),secret=randomBytes(32).toString("hex"),deviceHash=createHash("sha256").update(secret).digest("hex");
+ const zone=await ok("connection_write",write("zone_save",{label:"QA payment",instructions:"Synthetic only",fee_xaf:0,enabled:true}));await ok("connection_write",write("zone_public",{zone_id:zone.id,centre_lat:4.05,centre_lng:9.77,radius_m:1000,qr_hash:hash}));await ok("connection_write",write("courier_set",{member_id:courier.member,enabled:true}));
+ const item=await ok("menu_add",{name:"QA mobile payment",post:"kitchen",price_xaf:500,qty:2});await ok("catalog_channels",{item_id:item,channels:["takeaway"]});
+ const guest=async(action,body,token)=>{const r=await fetch(base+"/functions/v1/zipple-business/"+action,{method:"POST",headers:{origin:"https://zipple.test","content-type":"application/json",...(token?{authorization:"Guest "+token}:{})},body:JSON.stringify({app_id:"ZIPPLE",delivery:true,...body})});return {status:r.status,body:await r.json()}};
+ const opened=await guest("guest_open",{qr:raw}),token=opened.body.guest_token;assert.equal(opened.status,200);
+ const req=await guest("guest_order_create",{request_id:id(),lines:[{item_id:item,qty:1}],lat:4.05,lng:9.77,accuracy_m:20,location_method:"gps",expected_subtotal_xaf:500,expected_fee_xaf:0,consent:true},token);assert.equal(req.status,200);
+ const request=req.body.data.id,m=await ok("connection_write",write("mission_accept_order",{public_request_id:request})),order=await scalar("select order_id from zp_delivery_missions where id=$1",[m.id]);
+ const payment=(operation,extra={},access=token)=>guest("guest_delivery_payment",{order_id:request,operation,...extra},access);
+ assert.deepEqual((await payment("options")).body.data.channels,[]);
+ await db.query("insert into zp_delivery_sms_devices(org_id,site_id,channel,merchant_phone,merchant_code,token_hash,expires_at) values($1,$2,'orange_money','237699123456','123456',$3,now()+interval '1 hour')",[org,site,deviceHash]);
+ assert.deepEqual((await payment("options")).body.data.channels,["orange_money"]);
+ const other=await guest("guest_open",{qr:raw});assert.equal((await payment("intent",{channel:"orange_money"},other.body.guest_token)).status,403);
+ const p=await payment("intent",{channel:"orange_money"});assert.equal(p.status,200);const intent=p.body.data;assert.equal(Number(intent.amount_xaf),500);assert.equal(intent.merchant_code,"123456");
+ const reference=id().replaceAll("-","").toUpperCase(),credit="Payment de 237699123456 Commerce par 237677123456 Client reussi. Informations detaillees: ID transaction: "+reference+", Montant transaction: 500 FCFA";
+ const received=await fetch(base+"/functions/v1/zipple-business/sms_delivery_receive",{method:"POST",headers:{"content-type":"application/json",authorization:"Receiver "+secret},body:JSON.stringify({app_id:"ZIPPLE",channel:"orange_money",sender:"OrangeMoney",sms:credit})});assert.equal(received.status,200);
+ assert.equal(Number(await scalar("select count(*) from zp_delivery_payment_confirmations where intent_id=$1",[intent.id])),0);
+ const debit="Paiement de Commerce reussi par 237677123456 Client. ID transaction: "+reference+", Montant: 500 FCFA",proof={channel:"orange_money",intent_id:intent.id,sms:debit,consent:true};
+ const declared=await payment("declare",proof);assert.equal(declared.status,200);assert.equal(declared.body.data.status,"financially_confirmed_waiting_pos");
+ assert.equal((await payment("declare",proof)).body.data.status,"financially_confirmed_waiting_pos");assert.equal(Number(await scalar("select count(*) from zp_cash_receipts where order_id=$1",[order])),0);
+ for(const next of ["preparing","ready"]){await ok("line_advance",{order_id:order,item_id:item,next});await ok("connection_write",write("mission_prepare",{mission_id:m.id,next}))}
+ await courier.ok("connection_write",write("mission_claim",{mission_id:m.id}));for(const next of ["picked_up","en_route","handed_over"])await courier.ok("connection_write",write("mission_step",{mission_id:m.id,next}));
+ assert.equal((await guest("guest_served",{order_id:request,signature:[[{x:0.1,y:0.1},{x:0.5,y:0.8}]],signature_consent:true},token)).status,200);await ok("line_advance",{order_id:order,item_id:item,next:"served"});
+ assert.notEqual((await courier.b("connection_write",write("mission_cash_declare",{mission_id:m.id,amount_xaf:500}))).status,200);
+ const cash=await ok("cash_open",{opening_xaf:0});assert.notEqual((await b("cash_record",{cash_id:cash,order_id:order,request_id:id(),method:"orange_money",amount_xaf:500,reference:"WRONG-REF"})).status,200);
+ const settle={cash_id:cash,order_id:order,request_id:id(),method:"orange_money",amount_xaf:500,reference};const receipt=await ok("cash_record",settle);assert.equal(await ok("cash_record",settle),receipt);assert.equal(Number(await scalar("select count(*) from zp_cash_receipts where order_id=$1",[order])),1);
+ await ok("connection_write",write("mission_close",{mission_id:m.id,reason:"QA paiement validé"}));assert.equal((await guest("guest_order_read",{order_id:request},token)).body.data.payment_status,"mobile_money_confirmed");
+});
