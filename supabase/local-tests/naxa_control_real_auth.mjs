@@ -17,6 +17,8 @@ await assert.rejects(client.dashboard(session.token));
 function totp(secret){const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits=0,value=0;const bytes=[];for(const char of secret.toUpperCase().replace(/=+$/,'')){value=(value<<5)|alphabet.indexOf(char);bits+=5;if(bits>=8){bytes.push((value>>>(bits-8))&255);bits-=8;}}const counter=Buffer.alloc(8);counter.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));const mac=createHmac('sha1',Buffer.from(bytes)).update(counter).digest();const off=mac[mac.length-1]&15;return String((mac.readUInt32BE(off)&0x7fffffff)%1000000).padStart(6,'0');}
 if(Date.now()%30000>26000)await new Promise(r=>setTimeout(r,4500));
 const token=await client.verify(session.token,session.factors[0].id,totp(session.enrollmentSecret));assert.equal(JSON.parse(Buffer.from(token.split('.')[1],'base64url')).aal,'aal2');assert.equal((await client.dashboard(token)).role,'support');
+assert.equal((await client.profileGet(token)).access_free,true);assert.equal((await client.profileUpdate(token,'+237699000000',null,'en',false)).language,'en');
+await assert.rejects(client.operatorList(token,''));assert.equal(await client.sessionAllowed(token),true);
 const thread=randomUUID(),message=randomUUID(),proof=randomBytes(32).toString('hex');
 const visitor=(action,id,body)=>adminRequest('/rest/v1/rpc/naxa_control_chat_visitor',{p_action:action,p_thread:thread,p_token:proof,p_product:action==='start'?'zipple':null,p_message:id,p_body:body});
 assert.equal((await visitor('start',message,'Message de recette')).length,1);

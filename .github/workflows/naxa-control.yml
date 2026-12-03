@@ -52,6 +52,7 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_mfa_enrollment.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_mfa_enrollment_assertions.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_staff_lifecycle_v3.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_staff_profile_v4.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_assertions.sql
       - uses: actions/checkout@v4
         with:

@@ -139,3 +139,56 @@ select set_config('request.jwt.claims','{"aal":"aal2","session_id":"22000000-000
 do $$begin if public.naxa_control_dashboard(null)->>'role'<>'brand_ambassador' then raise exception 'reactivation failed';end if;end $$;
 reset role;
 rollback;
+
+-- B1 administrative status and self-profile: isolation, old-session fence, all roles.
+begin;
+insert into auth.users(id,email) select ('13000000-0000-4000-8000-00000000000'||n)::uuid,'fixture-'||n||'@example.invalid' from generate_series(1,6)n;
+insert into auth.sessions(id,user_id,created_at) select ('23000000-0000-4000-8000-00000000000'||n)::uuid,('13000000-0000-4000-8000-00000000000'||n)::uuid,clock_timestamp()-interval '1 hour' from generate_series(1,6)n;
+insert into naxa_control_private.operators(user_id,role_code) select ('13000000-0000-4000-8000-00000000000'||n)::uuid,(array['administrator','commercial','support','finance','technical','brand_ambassador'])[n] from generate_series(1,6)n;
+set local role authenticated;
+select set_config('request.jwt.claim.sub','13000000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"23000000-0000-4000-8000-000000000002"}',true);
+do $$declare p jsonb;begin
+ p:=public.naxa_control_profile_update('+237699000000','+237699000001','ff',false);
+ if p->>'role'<>'commercial' or p->>'language'<>'ff' or p->>'access_free'<>'true' or p->>'optional_reminders'<>'false' then raise exception 'profile state';end if;
+ begin perform public.naxa_control_operator_list('');raise exception 'staff list allowed';exception when insufficient_privilege then null;end;
+ begin perform public.naxa_control_operator_set_active('13000000-0000-4000-8000-000000000003',true,false,'unauthorized status change');raise exception 'role mutation allowed';exception when insufficient_privilege then null;end;
+ begin perform public.naxa_control_profile_update('invalid',null,'fr',true);raise exception 'invalid phone accepted';exception when invalid_parameter_value then null;end;
+ begin perform 1 from naxa_control_private.operator_preferences;raise exception 'private preferences readable';exception when insufficient_privilege then null;end;
+end $$;
+select set_config('request.jwt.claim.sub','13000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"23000000-0000-4000-8000-000000000001"}',true);
+do $$declare n int; target uuid;begin
+ if jsonb_array_length(public.naxa_control_operator_list('fixture-'))<>6 then raise exception 'registry missing operators';end if;
+ if public.naxa_control_profile_get()->>'phone' is not null then raise exception 'cross user preferences';end if;
+ begin perform public.naxa_control_operator_set_active('13000000-0000-4000-8000-000000000001',true,false,'self lock forbidden');raise exception 'self suspension allowed';exception when invalid_parameter_value then null;end;
+ for n in 2..6 loop
+ target:=('13000000-0000-4000-8000-00000000000'||n)::uuid;
+ perform public.naxa_control_operator_set_active(target,true,false,'administrative fixture disable');
+ perform set_config('request.jwt.claim.sub',target::text,true);
+ perform set_config('request.jwt.claims',jsonb_build_object('aal','aal2','session_id','23000000-0000-4000-8000-00000000000'||n)::text,true);
+ if public.naxa_control_session_allowed() then raise exception 'disabled session allowed';end if;
+ begin perform public.naxa_control_dashboard(null);raise exception 'disabled dashboard allowed';exception when insufficient_privilege then null;end;
+ begin perform public.naxa_control_profile_get();raise exception 'disabled profile allowed';exception when insufficient_privilege then null;end;
+ perform set_config('request.jwt.claims',jsonb_build_object('aal','aal1','session_id','23000000-0000-4000-8000-00000000000'||n)::text,true);
+ if public.naxa_control_mfa_enrollment_allowed() then raise exception 'disabled enrollment allowed';end if;
+ perform set_config('request.jwt.claim.sub','13000000-0000-4000-8000-000000000001',true);
+ perform set_config('request.jwt.claims','{"aal":"aal2","session_id":"23000000-0000-4000-8000-000000000001"}',true);
+ begin perform public.naxa_control_operator_set_active(target,true,false,'stale expected state');raise exception 'stale mutation allowed';exception when serialization_failure then null;end;
+ perform public.naxa_control_operator_set_active(target,false,true,'administrative fixture enable');
+ perform set_config('request.jwt.claim.sub',target::text,true);
+ perform set_config('request.jwt.claims',jsonb_build_object('aal','aal2','session_id','23000000-0000-4000-8000-00000000000'||n)::text,true);
+ if public.naxa_control_session_allowed() then raise exception 'old session resurrected';end if;
+ perform set_config('request.jwt.claim.sub','13000000-0000-4000-8000-000000000001',true);
+ perform set_config('request.jwt.claims','{"aal":"aal2","session_id":"23000000-0000-4000-8000-000000000001"}',true);
+ end loop;
+end $$;
+reset role;
+insert into auth.sessions(id,user_id,created_at) values('23000000-0000-4000-8000-000000000099','13000000-0000-4000-8000-000000000002',clock_timestamp()+interval '1 second');
+do $$begin if (select count(*) from naxa_control_private.action_log where actor='13000000-0000-4000-8000-000000000001' and action_code in ('staff.disable','staff.enable'))<>10 then raise exception 'audit missing';end if;end $$;
+set local role authenticated;
+select set_config('request.jwt.claim.sub','13000000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"23000000-0000-4000-8000-000000000099"}',true);
+do $$begin if not public.naxa_control_session_allowed() or public.naxa_control_profile_get()->>'language'<>'ff' then raise exception 'new session or preserved profile missing';end if;end $$;
+reset role;
+rollback;

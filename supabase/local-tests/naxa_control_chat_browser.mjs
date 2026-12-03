@@ -10,14 +10,15 @@ const factor='30000000-0000-4000-8000-000000000099';
 const quote=v=>v==null?'null':"'"+String(v).replaceAll("'","''")+"'";
 function sql(q){return execFileSync('psql',['-X','-qAt','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();}
 sql("insert into auth.users(id) values("+quote(uid)+");insert into auth.sessions(id,user_id) values("+quote(sid)+","+quote(uid)+");insert into naxa_control_private.operators(user_id,role_code) values("+quote(uid)+",'support');");
-function rpc(name,b,role){
+function rpc(name,b,role,aal='aal2'){
  let args;
  if(name==='naxa_control_chat_rate_take')args=[b.p_key,b.p_action];
  else if(name==='naxa_control_chat_visitor')args=[b.p_action,b.p_thread,b.p_token,b.p_product,b.p_message,b.p_body];
  else if(name==='naxa_control_chat_agent')args=[b.p_action,b.p_thread,b.p_message,b.p_body];
  else if(name==='naxa_control_dashboard')args=[b.p_app];
+ else if(['naxa_control_session_allowed','naxa_control_mfa_enrollment_allowed','naxa_control_profile_get'].includes(name))args=[];
  else throw Error('unexpected RPC');
- const claims=JSON.stringify({aal:'aal2',session_id:sid});
+ const claims=JSON.stringify({aal,session_id:sid});
  const auth=role==='authenticated'?"set local request.jwt.claim.sub="+quote(uid)+";set local request.jwt.claims="+quote(claims)+";":"";
  return JSON.parse(sql("begin;set local role "+role+";"+auth+"select to_json(public."+name+"("+args.map(quote).join(',')+"));commit;"));
 }
@@ -42,7 +43,7 @@ const browser=await chromium.launch({headless:true});try{
    else if(p.endsWith('/challenge'))data={id:factor};
    else if(p.endsWith('/verify'))data={access_token:'fixture-aal2'};
    else if(p.endsWith('/logout'))data={};
-   else if(p.includes('/rest/v1/rpc/')){if((await req.allHeaders()).authorization!=='Bearer fixture-aal2')throw Error('denied');data=rpc(p.split('/').at(-1),req.postDataJSON(),'authenticated');}
+   else if(p.includes('/rest/v1/rpc/')){const name=p.split('/').at(-1),aal=name==='naxa_control_mfa_enrollment_allowed'?'aal1':'aal2';if((await req.allHeaders()).authorization!=='Bearer fixture-'+aal)throw Error('denied');data=rpc(name,req.postDataJSON(),'authenticated',aal);}
    else throw Error('unknown');
   }catch(e){status=403;data={error:'denied'};console.error(String(e));}
   await route.fulfill({status,headers,body:JSON.stringify(data)});
