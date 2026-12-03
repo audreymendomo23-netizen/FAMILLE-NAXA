@@ -52,7 +52,7 @@ function OwnerWorkspace({session,locale,roleTitle,subtitle}:{session:any,locale:
  <div id="loyable-overview" className="workspace-zone owner-page" hidden={page!=="overview"}><OwnerOverview locale={locale} {...overview} refresh={()=>R(x=>x+1)} navigate={navigate}/></div>
  <div id="loyable-management" className="workspace-zone owner-page" hidden={!propertyPage}>
  <PropertyWorkspace key={"property:"+k} session={session} locale={locale} onOverview={setOverview} refreshSignal={refresh} ownerView={page==="finance"?"finance":page==="tenants"?"tenants":"housing"}/>
- <div id="loyable-housing" hidden={page!=="housing"}><PropertyAdvanced key={"advanced:"+k} owner={true} locale={locale}/></div>
+ <div id="loyable-housing" hidden={page==="tenants"}><PropertyAdvanced key={"advanced:"+k} owner={true} locale={locale} ownerView={page==="finance"?"finance":"housing"}/></div>
  <div id="loyable-tenants" hidden={page!=="tenants"}><TenantAccounts key={"tenant:"+k} session={session} locale={locale}/></div>
  </div>
  <div id="loyable-documents" className="workspace-zone owner-page" hidden={page!=="documents"} key={"receipt:"+k}><ReceiptHistory locale={locale} owner={true}/><ReceiptArchive locale={locale} owner={true}/></div>

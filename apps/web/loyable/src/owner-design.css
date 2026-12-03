@@ -67,3 +67,5 @@
 }
 @media(max-width:370px){.owner-console .owner-quick>div{grid-template-columns:1fr}.owner-bars{gap:4px}.owner-bars span,.owner-bars time{font-size:.6rem}}
 @media(prefers-reduced-motion:reduce){.owner-console *{scroll-behavior:auto!important}}
+
+@media(max-width:959px){.owner-console .owner-navigation .owner-nav-more[data-current=true]{border-block-start-color:var(--owner-gold);background:#ffffff20;color:white}}
