@@ -71,8 +71,34 @@ const mfa=await req("operator_mfa_verify",{factor_id:e.factors[0].id,code:totp(e
 assert.equal((await req("provision_owner",ownerInput,m.access_token,otherDevice)).status,401);
 assert.equal((await req("provision_owner",ownerInput,op.access_token,opDevice)).status,401);
 const newOwner=await req("provision_owner",ownerInput,m.access_token,opDevice);assert.equal(newOwner.status,200);const newCred=await newOwner.json();
-const ownerLogin=await req("login",{identifier:newCred.login_id,password:newCred.temporary_password},"",crypto.randomUUID());assert.equal(ownerLogin.status,200);const ownerSession=await ownerLogin.json();assert.equal(ownerSession.account.role_code,"owner");assert.notEqual(ownerSession.account.organization_id,org);assert.equal(ownerSession.require_password_change,true);
+const setupDevice=crypto.randomUUID();const ownerLogin=await req("login",{identifier:newCred.login_id,password:newCred.temporary_password,remember_device:true},"",setupDevice);assert.equal(ownerLogin.status,200);const ownerSession=await ownerLogin.json();assert.equal(ownerSession.account.role_code,"owner");assert.notEqual(ownerSession.account.organization_id,org);assert.equal(ownerSession.require_password_change,true);
 console.log("LOYABLE_OPERATOR_REAL_MFA_PASS: actual AAL2 TOTP, denied AAL1 and other device, isolated owner bootstrap");
+// Extend the existing real bootstrap journey: fresh owner, no paid entitlement, no SQL shortcut for membership or portfolio.
+const setupPassword="Fresh-Owner!"+crypto.randomUUID();
+const setupChanged=await req("change_password",{current_password:newCred.temporary_password,new_password:setupPassword,refresh_token:ownerSession.refresh_token,remember_device:true},ownerSession.access_token,setupDevice);assert.equal(setupChanged.status,200);const setupSession=await setupChanged.json();
+const setupReq=async(action,body={})=>req(action,body,setupSession.access_token,setupDevice);
+const setupOp=async(operation,input={})=>{const r=await setupReq("property_workspace",{operation,input});assert.equal(r.status,200,operation);const v=await r.json();assert.equal(v.ok,true,operation);return v.data};
+const beforeSetup=await setupReq("billing_status");assert.equal(beforeSetup.status,200);assert.deepEqual(await beforeSetup.json(),{configured:false,active:false,setup_open:true});
+assert.equal((await setupOp("list")).sites.length,0);
+const firstSite=crypto.randomUUID();const siteInput={name:"Fresh owner first site",event_id:firstSite};assert.equal((await setupOp("architecture_site_create",siteInput)).id,firstSite);assert.equal((await setupOp("architecture_site_create",siteInput)).id,firstSite);
+const firstUnit=crypto.randomUUID();await setupOp("create_unit",{event_id:firstUnit,site_id:firstSite,label:"Fresh unit"});
+const setupBill=(await (await setupReq("billing_status")).json());assert.equal(setupBill.rooms,1);assert.equal(setupBill.monthly_amount,1000);assert.equal(setupBill.active,false);assert.equal(setupBill.paid_rooms,0);assert.equal(setupBill.setup_open,true);
+const provisionedTenant=await setupReq("tenant_create",{display_name:"Fresh setup tenant",site_id:firstSite});assert.equal(provisionedTenant.status,200);const setupCred=await provisionedTenant.json();
+const setupTenantDevice=crypto.randomUUID(),setupTenantPassword="Fresh-Tenant!"+crypto.randomUUID();
+const setupTenantLogin=await req("login",{identifier:setupCred.login_id,password:setupCred.temporary_password,remember_device:true},"",setupTenantDevice);assert.equal(setupTenantLogin.status,200);const setupTemporary=await setupTenantLogin.json();assert.equal(setupTemporary.require_password_change,true);
+const setupTenantChanged=await req("change_password",{current_password:setupCred.temporary_password,new_password:setupTenantPassword,refresh_token:setupTemporary.refresh_token,remember_device:true},setupTemporary.access_token,setupTenantDevice);assert.equal(setupTenantChanged.status,200);const setupTenant=await setupTenantChanged.json();
+const setupRows=(await (await setupReq("tenant_list")).json()).memberships;assert.equal(setupRows.length,1);assert.equal(setupRows[0].state,"pending");const setupMembership=setupRows[0].id;
+assert.equal((await setupReq("tenant_membership_accept",{membership_id:setupMembership})).status,401);
+for(const step of ["discovery","tour"])assert.equal((await req("complete_onboarding_step",{step},setupTenant.access_token,setupTenantDevice)).status,200);
+assert.equal((await req("tenant_membership_accept",{membership_id:setupMembership},setupTenant.access_token,setupTenantDevice)).status,200);
+assert.equal((await setupReq("tenant_invite",{identifier:setupCred.login_id,site_id:firstSite})).status,200);
+assert.equal((await (await setupReq("tenant_list")).json()).memberships.length,1);
+const setupLease=crypto.randomUUID();await setupOp("create_lease",{event_id:setupLease,unit_id:firstUnit,membership_id:setupMembership,starts_on:"2026-12-01",ends_on:"2027-04-30",monthly_rent:10000});
+const setupSchedule={event_id:crypto.randomUUID(),lease_id:setupLease,from:"2026-12-01",through:"2027-02-28",day:5};const scheduleResult=await setupOp("generate_schedule",setupSchedule);assert.deepEqual(await setupOp("generate_schedule",setupSchedule),scheduleResult);
+const setupList=await setupOp("list");assert.equal(setupList.sites.length,1);assert.equal(setupList.sites[0].id,firstSite);assert.equal(setupList.dues.filter(x=>x.lease_id===setupLease).length,3);
+assert.equal((await setupReq("property_workspace",{operation:"confirm_payment",input:{event_id:crypto.randomUUID()}})).status,401);
+assert.equal((await (await setupReq("billing_status")).json()).active,false);
+console.log("LOYABLE_FRESH_OWNER_CHAIN_PASS: real GoTrue, initial site, unit, unpaid tenant, acceptance, lease, schedule, idempotency, paid gate");
  // N2 uses a real server-side organization projection; no self-declared client amount or quantity.
 await call("/rest/v1/ly_bill_subscription",{org_id:org,room_count:3,paid_rooms:0});
 const stat=await req("billing_status",{},ls.access_token,legalDevice);assert.equal(stat.status,200);const bs=await stat.json();assert.equal(bs.monthly_amount,3000);assert.equal(bs.active,false);assert.equal(bs.setup_open,true);

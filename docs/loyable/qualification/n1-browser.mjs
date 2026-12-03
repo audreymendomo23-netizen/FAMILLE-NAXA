@@ -3,7 +3,7 @@ import {chromium} from "playwright";
 const browser=await chromium.launch({headless:true});
 try{
  const context=await browser.newContext({viewport:{width:360,height:780},serviceWorkers:"block"});
- const page=await context.newPage();const observed=[],propertyOperations=[];
+ const page=await context.newPage();const observed=[],propertyOperations=[];const fixtureSite="00000000-0000-4000-8000-000000000123";let sites=[];
  const session={app_code:"loyable",device_id:"device-test",expires_in:3600,require_password_change:true,account:{member_id:"member-test",organization_id:"org-test",role_code:"owner",active_site_ids:[],accepted_legal_documents:[]}};
  await page.route("**/session/*",async route=>{
   const action=route.request().url().split("/").pop(),body=route.request().postDataJSON();observed.push(action);
@@ -15,14 +15,15 @@ try{
   if(action==="get_legal_documents")return route.fulfill({json:{documents:["terms","privacy"].map(kind=>({kind,version:"2026-11-v1",locale:"fr",body:"Synthetic fixture "+kind}))}});
   if(action==="accept_legal_document"){assert.equal(body.accepted,true);return route.fulfill({json:{accepted:true}})}
   if(action==="complete_onboarding_step")return route.fulfill({json:{completed:true,step:body.step}});
-  if(action==="billing_status")return route.fulfill({json:{configured:false,active:false,setup_open:true}});
+  if(action==="billing_status")return route.fulfill({json:{configured:sites.length>0,active:false,setup_open:true,rooms:0,paid_rooms:0,monthly_amount:0,valid_until:null,history:[],referrals:{members:[],attached:0,qualified:0,progress:0,rewards:[]},reminders:[]}});
   if(action==="tenant_list")return route.fulfill({json:{memberships:[]}});
   if(action==="landlord_qr_status")return route.fulfill({json:{code:null,funding_mode:"unconfirmed",sticker_name:null}});
   if(action==="property_workspace"){
    propertyOperations.push(body.operation);
-   if(body.operation==="list"){assert.deepEqual(body.input,{});return route.fulfill({json:{ok:true,data:{sites:[],units:[],memberships:[],leases:[],dues:[],payments:[],charges:[],deposits:[],architecture:{multi_owner:false}}}})}
+   if(body.operation==="list"){assert.deepEqual(body.input,{});return route.fulfill({json:{ok:true,data:{sites,units:[],buildings:[],unit_profiles:[],unit_profile_history:[],unit_photos:[],memberships:[],tenant_directory:[],leases:[],dues:[],arrears:[],payments:[],quittances:[],charges:[],deposits:[],architecture:{multi_owner:false}}}})}
+   if(body.operation==="architecture_site_create"){assert.equal(body.input.name,"Résidence fixture");assert.match(body.input.event_id,/^[a-f0-9-]{36}$/);sites=[{id:fixtureSite,name:body.input.name}];return route.fulfill({json:{ok:true,data:{id:fixtureSite}}})}
    if(body.operation==="architecture_status")return route.fulfill({json:{ok:true,data:{premium_entitled:false,multisite:false,multi_owner:false,multi_associate:false,revision:0}}});
-   if(body.operation==="architecture_members")return route.fulfill({json:{ok:true,data:{members:[],sites:[],units:[],buildings:[],grants:[],associate_scopes:[],proofs:[],proof_access:[],hierarchy:[],shares:[],payments:[]}}});
+   if(body.operation==="architecture_members")return route.fulfill({json:{ok:true,data:{members:[],sites,units:[],buildings:[],grants:[],associate_scopes:[],proofs:[],proof_access:[],hierarchy:[],shares:[],payments:[]}}});
    if(body.operation==="supervision_tasks")return route.fulfill({json:{ok:true,data:{tasks:[]}}});
    throw Error("unexpected property operation: "+body.operation);
   }
@@ -53,6 +54,10 @@ try{
  await page.getByRole("heading",{name:"Premier site immobilier",exact:true}).waitFor();
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.equal(await page.getByRole("button",{name:"Lire les documents"}).count(),0);
+ await page.getByLabel("Nom du site",{exact:true}).fill("Résidence fixture");await page.getByRole("button",{name:"Créer le site",exact:true}).click();
+ await page.getByRole("heading",{name:"Abonnement à configurer",exact:true}).waitFor();
+ await page.locator('.owner-navigation a[href="#loyable-tenants"]').click();
+ await page.getByLabel("Site autorisé",{exact:true}).waitFor();assert.equal(await page.getByLabel("Site autorisé",{exact:true}).inputValue(),fixtureSite);
  await page.locator(".owner-nav-more").click();
  await page.locator('.owner-navigation a[href="#loyable-collaborators"]').click();
  const arc=page.getByRole("region",{name:"Architecture du patrimoine"});await arc.getByText("Droit Premium : Non activé",{exact:true}).waitFor();assert.ok(await arc.getByRole("checkbox",{name:"Multi-associés"}).isDisabled());
