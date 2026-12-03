@@ -24,7 +24,7 @@ export function trialSnapshot({product,accountId,firstAccessValidatedAt,firstPay
  const effective=kycValid&&!administrativeHold&&paid!==null&&entitlement!==null;
  const status=administrativeHold||!kycValid?'held':effective?'activation_effective':paid!==null?'paid_pending_activation':clock>=deadline?'trial_expired_unpaid':'trial_in_progress';
  const events=[];
- const emit=(type,occurredAt)=>events.push({type,product,accountId,occurredAt,eventId:JSON.stringify(['trial-v1',product,accountId,firstAccessValidatedAt,type])});
+ const emit=(type,occurredAt)=>events.push({type,product,accountId,occurredAt,eventId:JSON.stringify(['trial-v1',product,accountId,iso(start),type])});
  // These are candidates to reconcile with a persistent idempotent outbox.
  // No stale reminders: use only the current phase, suppress all payment reminders after confirmation.
  if(!administrativeHold&&kycValid){
@@ -39,9 +39,9 @@ export function trialSnapshot({product,accountId,firstAccessValidatedAt,firstPay
 // Audience tags are resolved server-side from an event's immutable origin/assignment,
 // not a request body supplied by an agent. No unscoped broadcast.
 const audiences=Object.freeze({
- trial_access_validated:['commercial:assigned','support:assigned'],
- first_payment_prealarm:['commercial:assigned','support:assigned'],
- first_payment_due:['commercial:assigned','support:assigned'],
+ trial_access_validated:['commercial:assigned','support:assigned','administrator:assigned'],
+ first_payment_prealarm:['commercial:assigned','support:assigned','administrator:assigned'],
+ first_payment_due:['commercial:assigned','support:assigned','administrator:assigned'],
  first_activation_effective:['commercial:assigned','support:assigned','administrator:responsible'],
  paid_pending_activation:['finance:responsible','administrator:responsible'],
  report_due:['commercial:owner','brand_ambassador:owner'],
