@@ -42,26 +42,26 @@ insert into naxa_control_private.operator_app_scopes(user_id,app_id) values('1ba
 set local role authenticated;
 select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000001',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000001"}',true);
-do $declare d jsonb:=public.naxa_control_ba_commissions(null);begin
+do $$declare d jsonb:=public.naxa_control_ba_commissions(null);begin
  if jsonb_array_length(d)<>1 or d->0->>'commission_fcfa'<>'300' or d->0->>'status'<>'recorded_not_payout_verified' or d->0->>'ambassador_id' is not null or (d->0)?'match_id' or (d->0)?'event_reference' then raise exception 'BA projection invalid';end if;
-end $;
+end $$;
 select set_config('request.jwt.claims','{"aal":"aal1","session_id":"2ba00000-0000-4000-8000-000000000001"}',true);
-do $begin begin perform public.naxa_control_ba_commissions(null);raise exception 'AAL1 bypass';exception when insufficient_privilege then null;end;end $;
+do $$begin begin perform public.naxa_control_ba_commissions(null);raise exception 'AAL1 bypass';exception when insufficient_privilege then null;end;end $$;
 select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000003',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000003"}',true);
-do $begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>0 then raise exception 'BA ownership leak';end if;end $;
+do $$begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>0 then raise exception 'BA ownership leak';end if;end $$;
 select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000002',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000002"}',true);
-do $begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>0 then raise exception 'finance scope leak';end if;begin perform public.naxa_control_ba_commissions(current_setting('control.ba.app')::uuid);raise exception 'finance scope bypass';exception when insufficient_privilege then null;end;end $;
+do $$begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>0 then raise exception 'finance scope leak';end if;begin perform public.naxa_control_ba_commissions(current_setting('control.ba.app')::uuid);raise exception 'finance scope bypass';exception when insufficient_privilege then null;end;end $$;
 reset role;
 insert into naxa_control_private.operator_app_scopes(user_id,app_id) values('1ba00000-0000-4000-8000-000000000002',current_setting('control.ba.app')::uuid);
 set local role authenticated;
-do $begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>1 then raise exception 'finance scoped read failed';end if;end $;
+do $$begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>1 then raise exception 'finance scoped read failed';end if;end $$;
 select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000004',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000004"}',true);
-do $begin begin perform public.naxa_control_ba_commissions(null);raise exception 'support bypass';exception when insufficient_privilege then null;end;end $;
+do $$begin begin perform public.naxa_control_ba_commissions(null);raise exception 'support bypass';exception when insufficient_privilege then null;end;end $$;
 select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000005',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000005"}',true);
-do $begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>1 then raise exception 'admin read failed';end if;end $;
+do $$begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>1 then raise exception 'admin read failed';end if;end $$;
 reset role;
 rollback;
