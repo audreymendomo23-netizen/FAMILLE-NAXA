@@ -69,3 +69,15 @@
 .my-enrollment-options details{margin:8px 0;border:1px solid var(--line);padding:8px;background:var(--field)}.my-enrollment-options summary{cursor:pointer;font-weight:750;font-size:.83rem;padding:5px 0}.my-enrollment-options p{font-size:.78rem;line-height:1.45;margin:6px 0}.my-enrollment-options code{user-select:all;text-align:center;word-break:break-all}.my-enrollment-qr{display:block;width:min(100%,220px);height:auto;aspect-ratio:1;object-fit:contain;background:#fff;padding:8px;margin:10px auto;image-rendering:pixelated}.my-enrollment-warning{font-weight:700;color:var(--muted)}
 
 .my-enrollment-qr{width:min(100%,264px);padding:0;image-rendering:pixelated}
+/* My NAXA entry: primary action and distinct Google OAuth branding. */
+.my-entry .my-login-submit{background:#087443;color:#fff;border:1px solid #087443;box-shadow:0 3px 9px #064b3226}
+.my-entry .my-login-submit:hover:not(:disabled){background:#065e37;border-color:#065e37}
+.my-entry .my-login-submit:focus-visible,.my-entry .my-google-button:focus-visible{outline:3px solid #168c55;outline-offset:3px}
+.my-google-section{display:grid;gap:9px;margin-top:9px}
+.my-login-divider{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.75rem;font-weight:600}
+.my-login-divider::before,.my-login-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.my-entry .my-google-button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin:0;padding:10px 12px;border:1px solid #747775;border-radius:7px;background:#fff;color:#1f1f1f;font-family:Roboto,Arial,sans-serif;font-size:14px;font-weight:500;line-height:1.3;box-shadow:none;white-space:normal;cursor:pointer}
+.my-entry .my-google-button:hover:not(:disabled){background:#f8faff;border-color:#5f6368}
+.my-entry .my-google-button:disabled,.my-entry .my-login-submit:disabled{opacity:.65;cursor:not-allowed}
+.my-google-icon{width:20px;height:20px;flex:0 0 20px;display:block}
+.my-google-button span{min-width:0;text-align:center;overflow-wrap:anywhere}
