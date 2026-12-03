@@ -66,8 +66,8 @@ assert.equal((await dashboard(newTempSession.access_token)).ok,false);
 // Entire create path: actual STAFF request, Auth Admin creation, bind, issuance, forced rotation.
 const registry=t=>rpc('password_register',{},t);
 assert.equal((await registry(newTempSession.access_token)).ok,false);
-const appId=randomUUID();
-psql("insert into famille_core.applications(id,code,display_name,status) values ('"+appId+"','control-qualification','Control fixture','active')");
+// Activate an existing catalogue entry only in the disposable test database.
+const appId=execFileSync('psql',[db,'-X','-qAt','-v','ON_ERROR_STOP=1','-c',"update famille_core.applications set status='active' where code='bootik' returning id"],{encoding:'utf8'}).trim();assert.match(appId,/^[0-9a-f-]{36}$/);
 const ce='control-create-'+randomUUID()+'@example.test',cp=pw(),personalCreated=pw();
 const req=(await rpc('staff_request',{p_name:'Commercial de qualification',p_email:ce,p_role:'commercial',p_apps:[appId],p_region:'LT',p_territory:'Douala'},a2.access_token));
 assert.ok(req.ok,'staff request '+req.status);
