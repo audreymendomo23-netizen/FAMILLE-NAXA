@@ -25,5 +25,6 @@ assert.equal((await visitor('start',message,'Message de recette')).length,1);
 assert.ok((await client.chat(token,'list')).some(t=>t.id===thread));
 assert.equal((await client.chat(token,'reply',thread,randomUUID(),'Réponse agent')).length,2);
 assert.equal((await visitor('read',null,null))[1].body,'Réponse agent');
+await assert.rejects(client.baCommissions(token));
 await client.logout(token);await assert.rejects(client.dashboard(token));
 console.log('REAL_LOCAL_AUTH_TOTP_ADMIN_BOOTSTRAP_CHAT_PASS');

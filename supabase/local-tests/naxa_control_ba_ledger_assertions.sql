@@ -34,4 +34,34 @@ do $$begin
  if (select count(*) from naxa_control_private.ba_commission_ledger where received_fcfa=3500 and commission_fcfa=300)<>1 then raise exception 'duplicate or incorrect commission';end if;
  if has_table_privilege('authenticated','naxa_control_private.ba_commission_ledger','select,insert,update,delete') or has_function_privilege('authenticated','naxa_control_private.ba_record_commission(uuid)','execute') or has_function_privilege('service_role','naxa_control_private.ba_record_commission(uuid)','execute') or has_table_privilege('anon','naxa_control_private.ba_renewal_quotes','select,insert,update,delete') then raise exception 'BA access leak';end if;
 end $$;
+
+insert into auth.users(id,email) values('1ba00000-0000-4000-8000-000000000003','ba-other@example.invalid'),('1ba00000-0000-4000-8000-000000000004','ba-support@example.invalid'),('1ba00000-0000-4000-8000-000000000005','ba-admin@example.invalid');
+insert into naxa_control_private.operators(user_id,role_code) values('1ba00000-0000-4000-8000-000000000003','brand_ambassador'),('1ba00000-0000-4000-8000-000000000004','support'),('1ba00000-0000-4000-8000-000000000005','administrator');
+insert into auth.sessions(id,user_id) select ('2ba00000-0000-4000-8000-00000000000'||n)::uuid,('1ba00000-0000-4000-8000-00000000000'||n)::uuid from generate_series(1,5)n;
+insert into naxa_control_private.operator_app_scopes(user_id,app_id) values('1ba00000-0000-4000-8000-000000000003',current_setting('control.ba.app')::uuid);
+set local role authenticated;
+select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000001"}',true);
+do $declare d jsonb:=public.naxa_control_ba_commissions(null);begin
+ if jsonb_array_length(d)<>1 or d->0->>'commission_fcfa'<>'300' or d->0->>'status'<>'recorded_not_payout_verified' or d->0->>'ambassador_id' is not null or (d->0)?'match_id' or (d->0)?'event_reference' then raise exception 'BA projection invalid';end if;
+end $;
+select set_config('request.jwt.claims','{"aal":"aal1","session_id":"2ba00000-0000-4000-8000-000000000001"}',true);
+do $begin begin perform public.naxa_control_ba_commissions(null);raise exception 'AAL1 bypass';exception when insufficient_privilege then null;end;end $;
+select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000003',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000003"}',true);
+do $begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>0 then raise exception 'BA ownership leak';end if;end $;
+select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000002"}',true);
+do $begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>0 then raise exception 'finance scope leak';end if;begin perform public.naxa_control_ba_commissions(current_setting('control.ba.app')::uuid);raise exception 'finance scope bypass';exception when insufficient_privilege then null;end;end $;
+reset role;
+insert into naxa_control_private.operator_app_scopes(user_id,app_id) values('1ba00000-0000-4000-8000-000000000002',current_setting('control.ba.app')::uuid);
+set local role authenticated;
+do $begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>1 then raise exception 'finance scoped read failed';end if;end $;
+select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000004',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000004"}',true);
+do $begin begin perform public.naxa_control_ba_commissions(null);raise exception 'support bypass';exception when insufficient_privilege then null;end;end $;
+select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000005',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000005"}',true);
+do $begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>1 then raise exception 'admin read failed';end if;end $;
+reset role;
 rollback;
