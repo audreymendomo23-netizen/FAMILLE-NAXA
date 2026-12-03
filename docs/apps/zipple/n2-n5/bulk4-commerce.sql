@@ -217,6 +217,7 @@ do $g$ declare n text;begin foreach n in array array['zp_delivery_zones','zp_del
 -- Internal delivery rehearsal only: no public ordering, customer location, actual dispatch or payment.
 create table public.zp_delivery_missions(
  id uuid primary key default gen_random_uuid(),org_id uuid not null,site_id uuid not null,zone_id uuid not null references public.zp_delivery_zones(id),created_by uuid not null,courier_id uuid,
+ location_lat numeric(6,3),location_lng numeric(6,3),location_at timestamptz,check((location_lat is null)=(location_lng is null) and (location_lat is null)=(location_at is null)),check(location_lat between -90 and 90),check(location_lng between -180 and 180),
  incident_code text check(incident_code in ('client_absent','client_injoignable','adresse_introuvable','incident_route','commande_endommagee','autre')),incident_at timestamptz,incident_resolved_at timestamptz,
  check((incident_code is null)=(incident_at is null)),check(incident_resolved_at is null or incident_at is not null),
  order_id uuid unique,foreign key(order_id,org_id,site_id) references public.zp_orders(id,org_id,site_id),cash_declared_at timestamptz,cash_declared_xaf bigint,check((cash_declared_at is null)=(cash_declared_xaf is null)),check(cash_declared_xaf is null or (order_id is not null and cash_declared_xaf=subtotal_xaf)),check(order_id is null or fee_xaf=0),
@@ -260,13 +261,13 @@ grant select,insert,update on public.zp_delivery_public_sessions,public.zp_deliv
 -- Candidate commercial bridge: reuse existing sale/stock engine. No new settlement rail.
 create function public.zp_delivery_order_guard() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
 begin
- if new.status='served' and old.status is distinct from new.status and exists(select 1 from public.zp_delivery_missions q where q.order_id=new.id and q.org_id=new.org_id and q.site_id=new.site_id and (q.state<>'handed_over' or not exists(select 1 from public.zp_delivery_public_requests r where r.mission_id=q.id and r.org_id=q.org_id and r.site_id=q.site_id and r.received_at is not null))) then raise exception 'INVALID_TRANSITION';end if;
+ if new.status='served' and old.status is distinct from new.status and exists(select 1 from public.zp_delivery_missions q where q.order_id=new.id and q.org_id=new.org_id and q.site_id=new.site_id and (q.state<>'handed_over' or (q.incident_at is not null and q.incident_resolved_at is null) or not exists(select 1 from public.zp_delivery_public_requests r where r.mission_id=q.id and r.org_id=q.org_id and r.site_id=q.site_id and r.received_at is not null))) then raise exception 'INVALID_TRANSITION';end if;
  return new;
 end $f$;
 create trigger zp_delivery_order_guard before update of status on public.zp_orders for each row execute function public.zp_delivery_order_guard();
 create function public.zp_delivery_line_guard() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
 begin
- if new.state='served' and old.state is distinct from new.state and exists(select 1 from public.zp_delivery_missions q where q.order_id=new.order_id and q.org_id=new.org_id and q.site_id=new.site_id and (q.state<>'handed_over' or not exists(select 1 from public.zp_delivery_public_requests r where r.mission_id=q.id and r.org_id=q.org_id and r.site_id=q.site_id and r.received_at is not null))) then raise exception 'INVALID_TRANSITION';end if;
+ if new.state='served' and old.state is distinct from new.state and exists(select 1 from public.zp_delivery_missions q where q.order_id=new.order_id and q.org_id=new.org_id and q.site_id=new.site_id and (q.state<>'handed_over' or (q.incident_at is not null and q.incident_resolved_at is null) or not exists(select 1 from public.zp_delivery_public_requests r where r.mission_id=q.id and r.org_id=q.org_id and r.site_id=q.site_id and r.received_at is not null))) then raise exception 'INVALID_TRANSITION';end if;
  return new;
 end $f$;
 create trigger zp_delivery_line_guard before update of state on public.zp_order_lines for each row execute function public.zp_delivery_line_guard();
@@ -274,7 +275,7 @@ revoke all on function public.zp_delivery_line_guard() from public,anon,authenti
 grant execute on function public.zp_delivery_line_guard() to service_role;
 create function public.zp_delivery_cash_guard() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
 begin
- if exists(select 1 from public.zp_delivery_missions q where q.order_id=new.order_id and q.org_id=new.org_id and q.site_id=new.site_id and (q.state<>'handed_over' or q.cash_declared_at is null or new.method is distinct from 'cash' or new.amount_xaf is distinct from q.cash_declared_xaf or not exists(select 1 from public.zp_delivery_public_requests r where r.mission_id=q.id and r.org_id=q.org_id and r.site_id=q.site_id and r.received_at is not null))) then raise exception 'SALE_NOT_SETTLEABLE';end if;
+ if exists(select 1 from public.zp_delivery_missions q where q.order_id=new.order_id and q.org_id=new.org_id and q.site_id=new.site_id and (q.state<>'handed_over' or (q.incident_at is not null and q.incident_resolved_at is null) or q.cash_declared_at is null or new.method is distinct from 'cash' or new.amount_xaf is distinct from q.cash_declared_xaf or not exists(select 1 from public.zp_delivery_public_requests r where r.mission_id=q.id and r.org_id=q.org_id and r.site_id=q.site_id and r.received_at is not null))) then raise exception 'SALE_NOT_SETTLEABLE';end if;
  return new;
 end $f$;
 create trigger zp_delivery_cash_guard before insert on public.zp_cash_receipts for each row execute function public.zp_delivery_cash_guard();
@@ -286,7 +287,7 @@ create function public.zp_delivery_distance_m(a double precision,b double precis
  select 12742000*asin(sqrt(least(1.0,greatest(0.0,power(sin(radians(c-a)/2),2)+cos(radians(a))*cos(radians(c))*power(sin(radians(d-b)/2),2)))));
 $f$;
 create function public.zp_delivery_public(p_action text,p_qr_hash text,p_guest_hash text,p_payload jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
-declare z public.zp_delivery_zones;g public.zp_delivery_public_sessions;r public.zp_delivery_public_requests;req record;i public.zp_menu_items;sel jsonb;ln jsonb:='[]';components jsonb:='[]';total bigint:=0;latitude double precision;longitude double precision;accuracy double precision;method text;v_request_id uuid;body jsonb;outcome jsonb;ms text;linked_id uuid;payment_state text;begin
+declare z public.zp_delivery_zones;g public.zp_delivery_public_sessions;r public.zp_delivery_public_requests;req record;i public.zp_menu_items;sel jsonb;ln jsonb:='[]';components jsonb:='[]';total bigint:=0;latitude double precision;longitude double precision;accuracy double precision;method text;v_request_id uuid;body jsonb;outcome jsonb;ms text;linked_id uuid;payment_state text;last_position jsonb;begin
  if p_guest_hash is null or p_guest_hash!~'^[0-9a-f]{64}$' or jsonb_typeof(p_payload) is distinct from 'object' then raise exception 'INVALID_INPUT';end if;
  if p_action='open' then
  select dz.* into z from public.zp_delivery_zones dz join public.zp_site_modes sm on sm.site_id=dz.site_id and sm.org_id=dz.org_id join public.zp_sites si on si.id=dz.site_id and si.org_id=dz.org_id join public.zp_organizations o on o.id=dz.org_id where dz.public_qr_hash=p_qr_hash and dz.active and sm.space='restaurant' and si.active and o.active and public.zp_operational_plan(dz.org_id) is not null for update of dz;
@@ -305,7 +306,7 @@ declare z public.zp_delivery_zones;g public.zp_delivery_public_sessions;r public
  -- Do not persist precise coordinates or raw contact information. Replay binds a digest of the exact submitted payload.
  body:=jsonb_build_object('digest',encode(sha256(convert_to(p_payload::text,'UTF8')),'hex'));
  select dr.* into r from public.zp_delivery_public_requests dr where dr.session_id=g.id and dr.request_id=v_request_id;
- if r.id is not null then if r.body<>body then raise exception 'IDEMPOTENCY_CONFLICT';end if;select case when dm.incident_at is not null and dm.incident_resolved_at is null then 'incident_review' else dm.state end,dm.order_id into ms,linked_id from public.zp_delivery_missions dm where dm.id=r.mission_id and dm.org_id=g.org_id and dm.site_id=g.site_id;payment_state:=case when linked_id is not null and exists(select 1 from public.zp_cash_receipts cr where cr.order_id=linked_id and cr.org_id=g.org_id and cr.site_id=g.site_id and cr.method='cash' and cr.amount_xaf=r.total_xaf) then 'cash_confirmed' else 'not_paid' end;return jsonb_build_object('id',r.id,'subtotal_xaf',r.subtotal_xaf,'fee_xaf',r.fee_xaf,'total_xaf',r.total_xaf,'status',coalesce(ms,case when r.declined_at is not null then 'declined' when r.expires_at<now() then 'expired' else 'request_received' end),'received_at',r.received_at,'payment_status',payment_state,'commercial_order',linked_id is not null);end if;
+ if r.id is not null then if r.body<>body then raise exception 'IDEMPOTENCY_CONFLICT';end if;select case when dm.incident_at is not null and dm.incident_resolved_at is null then 'incident_review' else dm.state end,dm.order_id into ms,linked_id from public.zp_delivery_missions dm where dm.id=r.mission_id and dm.org_id=g.org_id and dm.site_id=g.site_id;select jsonb_build_object('lat',dm.location_lat,'lng',dm.location_lng,'at',dm.location_at) into last_position from public.zp_delivery_missions dm where dm.id=r.mission_id and dm.org_id=g.org_id and dm.site_id=g.site_id and dm.state in ('picked_up','en_route') and dm.location_at>clock_timestamp()-interval '15 minutes' and (dm.incident_at is null or dm.incident_resolved_at is not null);payment_state:=case when linked_id is not null and exists(select 1 from public.zp_cash_receipts cr where cr.order_id=linked_id and cr.org_id=g.org_id and cr.site_id=g.site_id and cr.method='cash' and cr.amount_xaf=r.total_xaf) then 'cash_confirmed' else 'not_paid' end;return jsonb_build_object('id',r.id,'subtotal_xaf',r.subtotal_xaf,'fee_xaf',r.fee_xaf,'total_xaf',r.total_xaf,'status',coalesce(ms,case when r.declined_at is not null then 'declined' when r.expires_at<now() then 'expired' else 'request_received' end),'received_at',r.received_at,'payment_status',payment_state,'commercial_order',linked_id is not null);end if;
  if public.zp_delivery_distance_m(latitude,longitude,z.centre_lat,z.centre_lng)+coalesce(accuracy,0)>z.radius_m then raise exception 'DELIVERY_OUTSIDE_ZONE';end if;
  if jsonb_typeof(p_payload->'lines') is distinct from 'array' or jsonb_array_length(p_payload->'lines') not between 1 and 50 then raise exception 'INVALID_LINES';end if;
  if (select count(*) from public.zp_delivery_public_requests dr where dr.session_id=g.id)>=10 then raise exception 'DENIED';end if;
@@ -323,7 +324,7 @@ declare z public.zp_delivery_zones;g public.zp_delivery_public_sessions;r public
  elsif p_action in ('read','confirm') then
  select dr.* into r from public.zp_delivery_public_requests dr where dr.id=(p_payload->>'order_id')::uuid and dr.session_id=g.id and dr.org_id=g.org_id and dr.site_id=g.site_id for update;
  if r.id is null then raise exception 'DENIED';end if;
- select case when dm.incident_at is not null and dm.incident_resolved_at is null then 'incident_review' else dm.state end,dm.order_id into ms,linked_id from public.zp_delivery_missions dm where dm.id=r.mission_id and dm.org_id=g.org_id and dm.site_id=g.site_id;payment_state:=case when linked_id is not null and exists(select 1 from public.zp_cash_receipts cr where cr.order_id=linked_id and cr.org_id=g.org_id and cr.site_id=g.site_id and cr.method='cash' and cr.amount_xaf=r.total_xaf) then 'cash_confirmed' else 'not_paid' end;
+ select case when dm.incident_at is not null and dm.incident_resolved_at is null then 'incident_review' else dm.state end,dm.order_id into ms,linked_id from public.zp_delivery_missions dm where dm.id=r.mission_id and dm.org_id=g.org_id and dm.site_id=g.site_id;select jsonb_build_object('lat',dm.location_lat,'lng',dm.location_lng,'at',dm.location_at) into last_position from public.zp_delivery_missions dm where dm.id=r.mission_id and dm.org_id=g.org_id and dm.site_id=g.site_id and dm.state in ('picked_up','en_route') and dm.location_at>clock_timestamp()-interval '15 minutes' and (dm.incident_at is null or dm.incident_resolved_at is not null);payment_state:=case when linked_id is not null and exists(select 1 from public.zp_cash_receipts cr where cr.order_id=linked_id and cr.org_id=g.org_id and cr.site_id=g.site_id and cr.method='cash' and cr.amount_xaf=r.total_xaf) then 'cash_confirmed' else 'not_paid' end;
  if p_action='confirm' then
  if r.received_at is null and ms is distinct from 'handed_over' then raise exception 'INVALID_TRANSITION';end if;
  if linked_id is not null and r.received_at is null then
@@ -339,7 +340,7 @@ declare z public.zp_delivery_zones;g public.zp_delivery_public_sessions;r public
  else update public.zp_delivery_public_requests dr set received_at=coalesce(dr.received_at,clock_timestamp()) where dr.id=r.id returning * into r;
  end if;
  end if;
- return jsonb_build_object('id',r.id,'commercial_lines',r.commercial_lines,'subtotal_xaf',r.subtotal_xaf,'fee_xaf',r.fee_xaf,'total_xaf',r.total_xaf,'status',coalesce(ms,case when r.declined_at is not null then 'declined' when r.expires_at<now() then 'expired' else 'request_received' end),'received_at',r.received_at,'payment_status',payment_state,'commercial_order',linked_id is not null,'signature_confirmed',r.signature_sha256 is not null,'simulation',true);
+ return jsonb_build_object('id',r.id,'commercial_lines',r.commercial_lines,'subtotal_xaf',r.subtotal_xaf,'fee_xaf',r.fee_xaf,'total_xaf',r.total_xaf,'status',coalesce(ms,case when r.declined_at is not null then 'declined' when r.expires_at<now() then 'expired' else 'request_received' end),'received_at',r.received_at,'payment_status',payment_state,'commercial_order',linked_id is not null,'signature_confirmed',r.signature_sha256 is not null,'last_position',last_position,'simulation',true);
  end if;raise exception 'INVALID_INPUT';
 end $f$;
 revoke all on function public.zp_delivery_public(text,text,text,jsonb),public.zp_delivery_distance_m(double precision,double precision,double precision,double precision) from public,anon,authenticated;
@@ -369,12 +370,13 @@ declare m public.zp_members;restaurant boolean;begin m:=public.zp_business_actor
  else raise exception 'INVALID_INPUT';end if;
 end $f$;
 create function public.zp_connection_write(p_access text,p_site uuid,p_action text,p_request uuid,p_payload jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
-declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uuid;name text;why text;partner_code text;fee int;enabled boolean;outcome jsonb;z public.zp_delivery_zones;q public.zp_delivery_missions;subtotal bigint;next_state text;public_request public.zp_delivery_public_requests;req record;item public.zp_menu_items;selection jsonb;current_lines jsonb:='[]';components jsonb:='[]';current_total bigint:=0;commercial_order jsonb;linked_order public.zp_orders;begin
- m:=public.zp_business_actor(p_access,p_site);if p_action in ('mission_step','mission_claim','mission_cash_declare','mission_report_issue') then if not exists(select 1 from public.zp_delivery_couriers c where c.org_id=m.org_id and c.site_id=p_site and c.member_id=m.id and c.active) then raise exception 'DENIED';end if;elsif m.role_code<>'promoteur' then raise exception 'DENIED';end if;
+declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uuid;name text;why text;partner_code text;fee int;enabled boolean;outcome jsonb;z public.zp_delivery_zones;q public.zp_delivery_missions;subtotal bigint;next_state text;public_request public.zp_delivery_public_requests;req record;item public.zp_menu_items;selection jsonb;current_lines jsonb:='[]';components jsonb:='[]';current_total bigint:=0;commercial_order jsonb;linked_order public.zp_orders;request_audit jsonb;lat numeric;lng numeric;begin
+ m:=public.zp_business_actor(p_access,p_site);if p_action in ('mission_step','mission_claim','mission_cash_declare','mission_report_issue','mission_location') then if not exists(select 1 from public.zp_delivery_couriers c where c.org_id=m.org_id and c.site_id=p_site and c.member_id=m.id and c.active) then raise exception 'DENIED';end if;elsif m.role_code<>'promoteur' then raise exception 'DENIED';end if;
  if p_request is null or p_payload is null or jsonb_typeof(p_payload)<>'object' or length(p_payload::text)>4000 then raise exception 'INVALID_INPUT';end if;
  perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
+ request_audit:=case when p_action='mission_location' then jsonb_build_object('digest',encode(sha256(convert_to(p_payload::text,'UTF8')),'hex')) else p_payload end;
  select * into old from public.zp_workspace_requests where member_id=m.id and request_id=p_request;
- if old.request_id is not null then if (old.site_id,old.action,old.payload) is distinct from (p_site,'connection:'||p_action,p_payload) then raise exception 'IDEMPOTENCY_CONFLICT';end if;return old.outcome;end if;
+ if old.request_id is not null then if (old.site_id,old.action,old.payload) is distinct from (p_site,'connection:'||p_action,request_audit) then raise exception 'IDEMPOTENCY_CONFLICT';end if;return old.outcome;end if;
  if p_action in ('zone_public','zone_public_off','mission_from_request','request_decline','mission_accept_order') then
  if not exists(select 1 from public.zp_site_modes sm where sm.site_id=p_site and sm.org_id=m.org_id and sm.space='restaurant') then raise exception 'CHANNEL_DENIED';end if;
  if p_action in ('mission_from_request','request_decline','mission_accept_order') then
@@ -412,7 +414,7 @@ declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uui
  else if not z.active or (p_payload->>'qr_hash') is null or (p_payload->>'qr_hash')!~'^[0-9a-f]{64}$' or (p_payload->>'centre_lat')::double precision not between -90 and 90 or (p_payload->>'centre_lng')::double precision not between -180 and 180 or (p_payload->>'radius_m')::int not between 100 and 20000 or p_payload->>'centre_lat' is null or p_payload->>'centre_lng' is null or p_payload->>'radius_m' is null then raise exception 'INVALID_INPUT';end if;
  update public.zp_delivery_zones set centre_lat=(p_payload->>'centre_lat')::double precision,centre_lng=(p_payload->>'centre_lng')::double precision,radius_m=(p_payload->>'radius_m')::int,public_qr_hash=p_payload->>'qr_hash' where id=z.id;end if;
  end if;
- elsif p_action in ('mission_create','mission_prepare','mission_assign','mission_step','mission_cancel','mission_close','mission_claim','mission_cash_declare','mission_report_issue','mission_resolve_issue') then
+ elsif p_action in ('mission_create','mission_prepare','mission_assign','mission_step','mission_cancel','mission_close','mission_claim','mission_cash_declare','mission_report_issue','mission_resolve_issue','mission_location') then
  if not exists(select 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id and space='restaurant') then raise exception 'CHANNEL_DENIED';end if;
  if p_action='mission_create' then
  name:=trim(coalesce(p_payload->>'reference',''));subtotal:=(p_payload->>'subtotal_xaf')::bigint;
@@ -428,7 +430,13 @@ declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uui
  target:=q.courier_id;why:='';
  if q.order_id is not null then select * into linked_order from public.zp_orders where id=q.order_id and org_id=m.org_id and site_id=p_site for update;if linked_order.id is null or (linked_order.status='cancelled' and p_action<>'mission_cancel') then raise exception 'INVALID_TRANSITION';end if;end if;
  if q.incident_at is not null and q.incident_resolved_at is null and p_action not in ('mission_resolve_issue') then raise exception 'INVALID_TRANSITION';end if;
- if p_action='mission_report_issue' then
+ if p_action='mission_location' then
+ if q.courier_id is distinct from m.id or q.order_id is null or q.state not in ('picked_up','en_route') or p_payload->>'consent' is distinct from 'true' or jsonb_typeof(p_payload->'lat') is distinct from 'number' or jsonb_typeof(p_payload->'lng') is distinct from 'number' or jsonb_typeof(p_payload->'accuracy_m') is distinct from 'number' then raise exception 'DENIED';end if;
+ lat:=(p_payload->>'lat')::numeric;lng:=(p_payload->>'lng')::numeric;
+ if lat not between -90 and 90 or lng not between -180 and 180 or (p_payload->>'accuracy_m')::numeric not between 0 and 100 then raise exception 'INVALID_INPUT';end if;
+ if q.location_at>clock_timestamp()-interval '10 seconds' then raise exception 'INVALID_TRANSITION';end if;
+ update public.zp_delivery_missions set location_lat=round(lat,3),location_lng=round(lng,3),location_at=clock_timestamp() where id=q.id;next_state:=q.state;
+ elsif p_action='mission_report_issue' then
  if q.courier_id is distinct from m.id or q.state not in ('accepted','picked_up','en_route','handed_over') then raise exception 'DENIED';end if;
  why:=p_payload->>'code';if why is null or why not in ('client_absent','client_injoignable','adresse_introuvable','incident_route','commande_endommagee','autre') then raise exception 'INVALID_INPUT';end if;
  update public.zp_delivery_missions set incident_code=why,incident_at=clock_timestamp(),incident_resolved_at=null where id=q.id;next_state:=q.state;
@@ -470,7 +478,7 @@ declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uui
  if exists(select 1 from public.zp_delivery_public_requests dr where dr.mission_id=q.id and dr.received_at is null) then raise exception 'INVALID_TRANSITION';end if;
  why:=trim(coalesce(p_payload->>'reason',''));if length(why) not between 5 and 200 then raise exception 'INVALID_INPUT';end if;next_state:='closed';
  end if;
- update public.zp_delivery_missions set courier_id=target,state=next_state,updated_at=clock_timestamp() where id=q.id returning id into rid;
+ update public.zp_delivery_missions set courier_id=target,state=next_state,updated_at=clock_timestamp(),location_lat=case when next_state in ('picked_up','en_route') and p_action<>'mission_report_issue' then location_lat else null end,location_lng=case when next_state in ('picked_up','en_route') and p_action<>'mission_report_issue' then location_lng else null end,location_at=case when next_state in ('picked_up','en_route') and p_action<>'mission_report_issue' then location_at else null end where id=q.id returning id into rid;
  if p_action='mission_prepare' and next_state='ready' then
  insert into public.zp_delivery_mission_offers(mission_id,org_id,site_id,courier_id)
  select q.id,m.org_id,p_site,c.member_id from public.zp_delivery_couriers c
@@ -505,7 +513,7 @@ declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uui
  update public.zp_partner_link_requests set state='cancelled' where id=(p_payload->>'link_id')::uuid and org_id=m.org_id and site_id=p_site and state='requested' returning id into rid;if rid is null then raise exception 'DENIED';end if;
  else raise exception 'INVALID_INPUT';end if;
  outcome:=jsonb_build_object('id',rid,'confirmed',true);
- insert into public.zp_workspace_requests(member_id,org_id,site_id,request_id,action,payload,outcome) values(m.id,m.org_id,p_site,p_request,'connection:'||p_action,p_payload,outcome);return outcome;
+ insert into public.zp_workspace_requests(member_id,org_id,site_id,request_id,action,payload,outcome) values(m.id,m.org_id,p_site,p_request,'connection:'||p_action,request_audit,outcome);return outcome;
 end $f$;
 do $g$ declare f record;begin for f in select p.oid::regprocedure sig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('zp_loyalty_eligible','zp_loyalty_reverse','zp_loyalty_snapshot','zp_loyalty_write','zp_connection_snapshot','zp_connection_write') loop execute format('revoke all on function %s from public,anon,authenticated',f.sig);execute format('grant execute on function %s to service_role',f.sig);end loop;end $g$;
 commit;
