@@ -258,6 +258,27 @@ alter table public.zp_delivery_public_sessions enable row level security;
 alter table public.zp_delivery_public_requests enable row level security;
 revoke all on public.zp_delivery_public_sessions,public.zp_delivery_public_requests from public,anon,authenticated;
 grant select,insert,update on public.zp_delivery_public_sessions,public.zp_delivery_public_requests to service_role;
+-- Delivery service fiscal policy, independent of article stock and article VAT.
+create table public.zp_delivery_fee_tax_rules(
+ id uuid primary key default gen_random_uuid(),org_id uuid not null,site_id uuid not null,member_id uuid not null,
+ version int not null check(version>0),category text not null check(length(category) between 1 and 80),
+ rate_bps int not null check(rate_bps between 0 and 10000),valid_from date not null,
+ validation_reference text not null check(length(validation_reference) between 5 and 200),
+ created_at timestamptz not null default clock_timestamp(),unique(site_id,version),
+ foreign key(site_id,org_id) references public.zp_sites(id,org_id),foreign key(member_id,org_id) references public.zp_members(id,org_id));
+alter table public.zp_delivery_fee_tax_rules enable row level security;
+revoke all on public.zp_delivery_fee_tax_rules from public,anon,authenticated;
+grant select,insert on public.zp_delivery_fee_tax_rules to service_role;
+create function public.zp_delivery_fee_preview(p_org uuid,p_site uuid,p_subtotal bigint,p_fee bigint) returns jsonb
+ language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare rule public.zp_delivery_fee_tax_rules;fee_tax bigint;begin
+ if p_subtotal is null or p_subtotal<=0 or p_fee is null or p_fee<0 or p_fee>2147483647 or p_subtotal>2147483647-p_fee then raise exception 'INVALID_INPUT';end if;
+ select * into rule from public.zp_delivery_fee_tax_rules where org_id=p_org and site_id=p_site and valid_from<=(now() at time zone 'Africa/Douala')::date order by valid_from desc,version desc limit 1;
+ if p_fee=0 then fee_tax:=0;elsif rule.id is not null then fee_tax:=round(p_fee::numeric*rule.rate_bps/(10000+rule.rate_bps))::bigint;end if;
+ return jsonb_build_object('articles_xaf',p_subtotal,'fee_gross_xaf',p_fee,'total_xaf',p_subtotal+p_fee,'fee_tax_xaf',fee_tax,'fee_net_xaf',p_fee-fee_tax,'rule_id',rule.id,'rule_version',rule.version,'category',rule.category,'rate_bps',rule.rate_bps,'classified',p_fee=0 or rule.id is not null,'commercial_enabled',p_fee=0);
+end $f$;
+revoke all on function public.zp_delivery_fee_preview(uuid,uuid,bigint,bigint) from public,anon,authenticated;
+grant execute on function public.zp_delivery_fee_preview(uuid,uuid,bigint,bigint) to service_role;
 -- Candidate commercial bridge: reuse existing sale/stock engine. No new settlement rail.
 create function public.zp_delivery_order_guard() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
 begin
@@ -363,21 +384,27 @@ declare m public.zp_members;restaurant boolean;begin m:=public.zp_business_actor
  if m.role_code not in ('promoteur','manager') then raise exception 'DENIED';end if;
  if p_page='delivery' then
  select space='restaurant' into restaurant from public.zp_site_modes where site_id=p_site and org_id=m.org_id;
- return jsonb_build_object('can_configure',m.role_code='promoteur','restaurant',coalesce(restaurant,false),'service_active',false,'public_requests',coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc) from (select dr.id,dr.commercial_lines,dr.subtotal_xaf,dr.fee_xaf,dr.total_xaf,dr.created_at,dr.expires_at,dr.mission_id,dr.received_at,dr.declined_at,dr.decline_reason,dm.order_id,coalesce(dm.state,case when dr.declined_at is not null then 'declined' when dr.expires_at<now() then 'expired' else 'request_received' end) status from public.zp_delivery_public_requests dr left join public.zp_delivery_missions dm on dm.id=dr.mission_id and dm.org_id=dr.org_id and dm.site_id=dr.site_id where dr.org_id=m.org_id and dr.site_id=p_site order by dr.created_at desc limit 100)x),'[]'),
+ return jsonb_build_object('can_configure',m.role_code='promoteur','restaurant',coalesce(restaurant,false),'service_active',false,'fee_tax_rules',coalesce((select jsonb_agg(to_jsonb(fr) order by fr.version desc) from (select version,category,rate_bps,valid_from,validation_reference from public.zp_delivery_fee_tax_rules where org_id=m.org_id and site_id=p_site order by version desc limit 50)fr),'[]'),'fee_tax_version',(select coalesce(max(version),0) from public.zp_delivery_fee_tax_rules where org_id=m.org_id and site_id=p_site),'public_requests',coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc) from (select dr.id,dr.commercial_lines,dr.subtotal_xaf,dr.fee_xaf,dr.total_xaf,dr.created_at,dr.expires_at,dr.mission_id,dr.received_at,dr.declined_at,dr.decline_reason,dm.order_id,public.zp_delivery_fee_preview(dr.org_id,dr.site_id,dr.subtotal_xaf,dr.fee_xaf) fee_breakdown,coalesce(dm.state,case when dr.declined_at is not null then 'declined' when dr.expires_at<now() then 'expired' else 'request_received' end) status from public.zp_delivery_public_requests dr left join public.zp_delivery_missions dm on dm.id=dr.mission_id and dm.org_id=dr.org_id and dm.site_id=dr.site_id where dr.org_id=m.org_id and dr.site_id=p_site order by dr.created_at desc limit 100)x),'[]'),
  'zones',coalesce((select jsonb_agg(to_jsonb(x) order by x.label) from (select id,label,instructions,fee_xaf,active,centre_lat,centre_lng,radius_m,(public_qr_hash is not null) public_enabled from public.zp_delivery_zones where org_id=m.org_id and site_id=p_site limit 200)x),'[]'),
  'members',coalesce((select jsonb_agg(to_jsonb(x) order by x.label) from (select u.id,coalesce(d.display_name,u.login_id) label,coalesce(c.active,false) enabled from public.zp_site_scopes s join public.zp_members u on u.id=s.member_id and u.org_id=s.org_id left join public.zp_profile_details d on d.member_id=u.id left join public.zp_delivery_couriers c on c.member_id=u.id and c.site_id=p_site where s.org_id=m.org_id and s.site_id=p_site and u.active and not u.reset_pending limit 200)x),'[]'));
  elsif p_page='connections' then return jsonb_build_object('can_configure',m.role_code='promoteur','rows',coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc) from (select id,partner,external_reference,reason,state,created_at from public.zp_partner_link_requests where org_id=m.org_id and site_id=p_site order by created_at desc limit 200)x),'[]'));
  else raise exception 'INVALID_INPUT';end if;
 end $f$;
 create function public.zp_connection_write(p_access text,p_site uuid,p_action text,p_request uuid,p_payload jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
-declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uuid;name text;why text;partner_code text;fee int;enabled boolean;outcome jsonb;z public.zp_delivery_zones;q public.zp_delivery_missions;subtotal bigint;next_state text;public_request public.zp_delivery_public_requests;req record;item public.zp_menu_items;selection jsonb;current_lines jsonb:='[]';components jsonb:='[]';current_total bigint:=0;commercial_order jsonb;linked_order public.zp_orders;request_audit jsonb;lat numeric;lng numeric;begin
+declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uuid;name text;why text;partner_code text;fee int;enabled boolean;outcome jsonb;z public.zp_delivery_zones;q public.zp_delivery_missions;subtotal bigint;next_state text;public_request public.zp_delivery_public_requests;req record;item public.zp_menu_items;selection jsonb;current_lines jsonb:='[]';components jsonb:='[]';current_total bigint:=0;commercial_order jsonb;linked_order public.zp_orders;request_audit jsonb;lat numeric;lng numeric;tax_version int;tax_rate int;tax_date date;tax_category text;begin
  m:=public.zp_business_actor(p_access,p_site);if p_action in ('mission_step','mission_claim','mission_cash_declare','mission_report_issue','mission_location') then if not exists(select 1 from public.zp_delivery_couriers c where c.org_id=m.org_id and c.site_id=p_site and c.member_id=m.id and c.active) then raise exception 'DENIED';end if;elsif m.role_code<>'promoteur' then raise exception 'DENIED';end if;
  if p_request is null or p_payload is null or jsonb_typeof(p_payload)<>'object' or length(p_payload::text)>4000 then raise exception 'INVALID_INPUT';end if;
  perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
  request_audit:=case when p_action='mission_location' then jsonb_build_object('digest',encode(sha256(convert_to(p_payload::text,'UTF8')),'hex')) else p_payload end;
  select * into old from public.zp_workspace_requests where member_id=m.id and request_id=p_request;
  if old.request_id is not null then if (old.site_id,old.action,old.payload) is distinct from (p_site,'connection:'||p_action,request_audit) then raise exception 'IDEMPOTENCY_CONFLICT';end if;return old.outcome;end if;
- if p_action in ('zone_public','zone_public_off','mission_from_request','request_decline','mission_accept_order') then
+ if p_action='fee_tax_rule_set' then
+ if not exists(select 1 from public.zp_site_modes sm where sm.site_id=p_site and sm.org_id=m.org_id and sm.space='restaurant') then raise exception 'CHANNEL_DENIED';end if;
+ tax_version:=(p_payload->>'expected_version')::int;tax_rate:=(p_payload->>'rate_bps')::int;tax_date:=(p_payload->>'valid_from')::date;tax_category:=trim(coalesce(p_payload->>'category',''));why:=trim(coalesce(p_payload->>'validation_reference',''));
+ if tax_version is null or tax_version<0 or tax_rate is null or tax_rate not between 0 and 10000 or tax_date is null or tax_date<(now() at time zone 'Africa/Douala')::date or length(tax_category) not between 1 and 80 or length(why) not between 5 and 200 then raise exception 'INVALID_INPUT';end if;
+ if tax_version is distinct from (select coalesce(max(version),0) from public.zp_delivery_fee_tax_rules where org_id=m.org_id and site_id=p_site) then raise exception 'STALE_TAX_RULE';end if;
+ insert into public.zp_delivery_fee_tax_rules(org_id,site_id,member_id,version,category,rate_bps,valid_from,validation_reference) values(m.org_id,p_site,m.id,tax_version+1,tax_category,tax_rate,tax_date,why) returning id into rid;
+ elsif p_action in ('zone_public','zone_public_off','mission_from_request','request_decline','mission_accept_order') then
  if not exists(select 1 from public.zp_site_modes sm where sm.site_id=p_site and sm.org_id=m.org_id and sm.space='restaurant') then raise exception 'CHANNEL_DENIED';end if;
  if p_action in ('mission_from_request','request_decline','mission_accept_order') then
  select dr.* into public_request from public.zp_delivery_public_requests dr where dr.id=(p_payload->>'public_request_id')::uuid and dr.site_id=p_site and dr.org_id=m.org_id for update;if public_request.id is null then raise exception 'DENIED';end if;if public_request.expires_at<now() or public_request.mission_id is not null or public_request.declined_at is not null then raise exception 'INVALID_INPUT';end if;
