@@ -1,6 +1,6 @@
 # BOOTIK — Document de continuité Design UI/UX
-Version : D0.1 — 3 décembre 2026 (Africa/Douala)
-Statut : chantier design ouvert sur mandat propriétaire ; aucun nouveau design approuvé ni implémenté à cette date.
+Version : D0.2 — 3 décembre 2026 (Africa/Douala)
+Statut : accueil public Web/PWA refondu et publié dans GitHub sur mandat propriétaire ; qualification et validation visuelle/production à distinguer (voir dernier checkpoint §8).
 Périmètre exclusif : BOOTIK Web/PWA et Android natif. Référence métier : [BOOTIK_CONTINUITE.md](BOOTIK_CONTINUITE.md), cahier V1.1 et arbitrages postérieurs, notamment BK-PAY-20261201. Ce document ne modifie aucun arbitrage métier.
 
 ## 1. Baseline technique et visuelle
@@ -44,8 +44,8 @@ La CI utilise npm install --workspace @famille/bootik-web --include-workspace-ro
 |---|---|---|
 | D0 | Créer continuité design ; relever configuration Pages | Documenté ; console et déploiement non vérifiés |
 | D1 | Audit visuel page d'accueil/connexion, deux univers, logo, assets | Audit statique de séparation réalisé ; rendu Cloudflare, assets et Android à vérifier |
-| D2 | Proposition direction artistique (logo, couleurs, typographie, photos, footer) | Ouvert, validation propriétaire |
-| D3 | Refonte accueil/connexion et onboarding Web/PWA | À arbitrer |
+| D2 | Proposition direction artistique (logo, couleurs, typographie, photos, footer) | Photo fournie et inspiration LOYABLE appliquées ; validation visuelle finale ouverte |
+| D3 | Refonte accueil/connexion et onboarding Web/PWA | Accueil, connexion, récupération et offres implémentés ; onboarding existant préservé ; qualification §8 |
 | D4 | Refonte navigation et tableau de bord selon profil | À arbitrer |
 | D5 | Refonte écrans métier et états UI, Android et Web | À arbitrer |
 | D6 | Vérification responsive, accessibilité, cohérence et non-régression | À exécuter après modifications |
@@ -65,3 +65,23 @@ Statut : audit statique réalisé, aucun changement de code UI/métier, aucun te
 
 ## 7. D1/D3 — refonte accueil public, 03/12/2026
 Mandat : appliquer les corrections puis déployer sur Cloudflare. Photo ajoutée par propriétaire au commit 9806435dd798e6cb62c66220abe9d46d9b13bbd2 : apps/web/bootik/public/vecteezy_cctv-security-camera_1384453.jpg, utilisée sans réencodage. Références lues en lecture seule : LOYABLE main.tsx, tenant-workspace.css, owner-login.css et marketplace.css (branche work/loyable-capitalisation-20261129). Reprise des principes : photo pleine page, panneau central carré et translucide, langues, footer tripartite et séparation connexion/récupération/offres. Palette BOOTIK préservée. Logo BOOTIK JPEG existant conservé ; logo NAXA PNG repris du blob 35bcabde901a60c7e92f44e9003fb22a1e722007 sans modifier LOYABLE. Slogan proposé : Votre commerce, en toute maîtrise. Le détail tarifs/profils est accessible via l'écran Offres ; la liste interne des modules n'est plus rendue. Les actions métier, tarifs, session, onboarding, droits et panneaux authentifiés restent inchangés ; séparation des rubriques authentifiées à poursuivre D4. Les assertions de séparation publique, récupération, offres et chargement photo complètent la recette Chromium existante ; aucune recette exécutée à la rédaction de ce point. Publication par push sur la branche Pages désignée ; console et résultat Cloudflare à vérifier, aucune URL backend inventée. Le visuel CCTV est celui explicitement déposé, sans validation visuelle de son contenu. Pas de changement Android ni des autres apps.
+
+## 8. Checkpoint de livraison design — 03/12/2026
+Révision applicative : [288e3e0](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/288e3e0f4b3e7712bcf29672d0919e6c3a9601f7), branche exclusive work/bootik-n0-20261126. Le présent checkpoint prévaut sur les constats historiques contradictoires des §1, 4, 6 et 7. Aucun changement métier ni Android. 
+
+### État attesté
+- Refonte publique committée : fond photographique fourni, panneau carré translucide, logo BOOTIK JPEG conservé, footer BOOTIK/copyright/NAXA PNG, sélecteur FR/EN/Fulfulde, responsive CSS, écrans publics connexion/récupération/offres séparés ; liste technique des modules retirée du rendu. Slogan choisi en proposition : « Votre commerce, en toute maîtrise. » ; aucun nouveau tarif.
+- [Cloudflare Pages BOOTIK](https://dash.cloudflare.com/?to=/d36bf94078c26b43b0a70df395b601b6/pages/view/bootik/8b444d22-a5d1-4622-b8a4-a71a6a123779) : in_progress pour la révision 288e3e0. URL de prévisualisation non attestée par ce contrôle. Adresse cible https://bootik.pages.dev ; rendu réel non inspecté, ne pas déclarer validation visuelle ni disponibilité production par simple push.
+- [Recette GitHub](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47057070308) : 4/5 jobs au vert au contrôle.
+- android-device : in_progress
+- contracts : success
+- android : success
+- jobly-inventory : success
+- web : success
+- Effet du monorepo : checks Cloudflare de projets tiers également déclenchés par ce push : loyable (failure), naxa-portal (failure), widemeet (failure), grillad (failure), famille-naxa (failure), naxa-zipple (success). Aucun fichier de ces projets modifié ; ne pas intervenir sur eux. Recommander un filtrage des branches/chemins de prévisualisation dans la console Cloudflare pour éviter ces builds parasites ; configuration non modifiée ici.
+
+### Réserves et reprise
+- Vérifier le résultat final Cloudflare et la CI restante sur la révision applicative, puis contrôler le rendu desktop/mobile (image, lisibilité, centrage, scroll, footer, langues). Pas de capture/rendu distant vérifié ; ne pas déclarer D3 totalement vert.
+- Le logo BOOTIK reste JPEG ; version PNG transparente à arbitrer. Traductions intégrales des offres et statuts non attestées. L'URL HTTPS du backend reste inconnue ; ne pas renseigner une valeur fictive ni déclarer authentification réelle opérationnelle.
+- D4 : séparation des rubriques authentifiées et navigation réelle, préserver droits, site, session, états de caisse et file offline. D5/D6 : interfaces métier, Android natif et qualification visuelle cumulative. Ne pas élargir le mandat sans décision propriétaire.
+- Cette passe ne modifie que ce document, pas le code. Le statut enregistré concerne le commit applicatif référencé, pas une éventuelle reconstruction Cloudflare liée à la mise à jour documentaire.
