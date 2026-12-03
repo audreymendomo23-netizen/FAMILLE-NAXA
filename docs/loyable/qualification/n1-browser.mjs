@@ -29,8 +29,8 @@ try{
  });
  await page.goto("http://127.0.0.1:4173/");
  await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
- await page.locator("select").selectOption("ff-CM");await page.getByRole("heading",{name:"A jaɓɓaama"}).waitFor();
- await page.locator("select").selectOption("en");await page.getByRole("heading",{name:"Welcome"}).waitFor();
+ await page.locator("select").selectOption("ff-CM");await page.getByRole("heading",{name:"Nokkuure jeyɗo suudu"}).waitFor();
+ await page.locator("select").selectOption("en");await page.getByRole("heading",{name:"Owner workspace"}).waitFor();
  await page.locator("select").selectOption("fr");
  await page.getByRole("button",{name:"Mot de passe oublié ?"}).click();
  await page.getByLabel("Identifiant LOYABLE").fill("LY-TEST01");
