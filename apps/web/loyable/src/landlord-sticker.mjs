@@ -3,13 +3,13 @@ export const STICKER={width:1055,height:1491,x:309,y:599,size:436,sha256:"cd89d1
 const valid=/^https:\/\/loyable\.naxa\.cm\/locataire\?b=[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 async function loadLogo(path,width,height){
  const response=await fetch(path,{cache:"force-cache",credentials:"same-origin"});if(!response.ok)throw Error("missing official logo");
- const image=await createImageBitmap(await response.blob());if(image.width!==width||image.height!==height){image.close();throw Error("invalid official logo")}return image;
+ const image=await createImageBitmap(await response.blob());if((width!==undefined&&image.width!==width)||(height!==undefined&&image.height!==height)||image.width<1||image.height<1){image.close();throw Error("invalid official logo")}return image;
 }
+export function drawLoyableLogo(ctx,image,x,y,w,h){const scale=Math.min(w/image.width,h/image.height),iw=image.width*scale,ih=image.height*scale;ctx.drawImage(image,x+(w-iw)/2,y+(h-ih)/2,iw,ih)}
 export function stickerIdentity(ctx,loyable,naxa,name){
- // Official raster mark and wordmark only, cropped from the same verified source; no redraw.
+ // Official Marketplace brand, preserved in its original proportions.
  ctx.fillStyle="#fff";ctx.fillRect(285,10,495,128);
- ctx.drawImage(loyable,610,115,700,725,313,15,108,112);
- ctx.drawImage(loyable,405,875,1120,325,432,27,335,97);
+ drawLoyableLogo(ctx,loyable,300,12,465,124);
  // A small sponsor signature at the foot, not a second headline.
  ctx.fillStyle="#fff";ctx.beginPath();ctx.roundRect(807,1431,198,48,12);ctx.fill();
  ctx.drawImage(naxa,827,1436,158,40);
@@ -30,7 +30,7 @@ export async function composeSticker(link,profile={funding_mode:"unconfirmed",st
  const canvas=document.createElement("canvas");canvas.width=STICKER.width;canvas.height=STICKER.height;
  const ctx=canvas.getContext("2d",{alpha:false});if(!ctx)throw Error("canvas unavailable");
  ctx.drawImage(image,0,0);image.close();
- const [loyable,naxa]=await Promise.all([loadLogo("/loyable-logo.jpg",1920,1280),loadLogo("/naxa-sticker-logo.png",680,172)]);
+ const [loyable,naxa]=await Promise.all([loadLogo("/loyable-brand-2026.png"),loadLogo("/naxa-sticker-logo.png",680,172)]);
  try{stickerIdentity(ctx,loyable,naxa,profile.funding_mode==="owner"?profile.sticker_name:null)}finally{loyable.close();naxa.close()}
  const matrix=QRCode.create(link,{errorCorrectionLevel:"M"}).modules,n=matrix.size,scale=Math.floor(STICKER.size/(n+8)),off=Math.floor((STICKER.size-scale*(n+8))/2)+4*scale;
  ctx.fillStyle="#fff";ctx.fillRect(STICKER.x,STICKER.y,STICKER.size,STICKER.size);ctx.fillStyle="#000";

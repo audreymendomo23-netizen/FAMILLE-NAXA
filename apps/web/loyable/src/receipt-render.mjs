@@ -1,4 +1,5 @@
 import QRCode from "qrcode";
+import {drawLoyableLogo} from "./landlord-sticker.mjs";
 export {stickerPng,stickerPdf} from "./landlord-sticker.mjs";
 const id=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function receiptLink(r){if(!id.test(r.lookup_id??""))throw Error("invalid receipt");return "https://loyable.naxa.cm/?receipt="+r.lookup_id}
@@ -20,9 +21,9 @@ export async function receiptCanvas(r){
  const line=(label,v,y)=>{text(label,84,y,27,true,480);x.font="700 29px Arial,sans-serif";const w=x.measureText(v).width;text(v,965-w,y,29,true,450)};
  const money=n=>new Intl.NumberFormat("fr-FR").format(n)+" FCFA";
  const yellow="#FFCC00";rect(0,0,1055,1491,"#fff");rect(50,46,12,128,yellow);
- async function logo(path,w,h){const q=await fetch(path);if(!q.ok)throw Error("logo");const b=await createImageBitmap(await q.blob());if(b.width!==w||b.height!==h){b.close();throw Error("logo size")}return b}
- const [ly,na]=await Promise.all([logo("/loyable-logo.jpg",1920,1280),logo("/naxa-sticker-logo.png",680,172)]);
- x.drawImage(ly,610,115,700,725,78,50,100,104);x.drawImage(ly,405,875,1120,325,190,54,330,96);text("by",190,178,20);x.drawImage(na,225,154,120,30);ly.close();na.close();
+ async function logo(path,w,h){const q=await fetch(path);if(!q.ok)throw Error("logo");const b=await createImageBitmap(await q.blob());if((w!==undefined&&b.width!==w)||(h!==undefined&&b.height!==h)||b.width<1||b.height<1){b.close();throw Error("logo size")}return b}
+ const [ly,na]=await Promise.all([logo("/loyable-brand-2026.png"),logo("/naxa-sticker-logo.png",680,172)]);
+ drawLoyableLogo(x,ly,78,46,442,106);text("by",190,178,20);x.drawImage(na,225,154,120,30);ly.close();na.close();
  text(finance?(adv?"REÇU D’AVANCE":refund?"REÇU DE REMBOURSEMENT":"REÇU DE CHARGE"):dep?"REÇU DE CAUTION":r.document_kind==="quittance"?"QUITTANCE DE LOYER":"REÇU DE PAIEMENT",55,246,55,true);rect(55,263,945,6,yellow);rect(55,285,945,130,"#f3f3f3");
  text(r.number,82,326,25,true,880);text(finance?(adv?"Avance non affectée reçue":refund?"Remboursement effectué":"Règlement de charge confirmé"):dep?"Versement de caution confirmé":r.document_kind==="quittance"?"Période intégralement réglée":r.remaining===0?"Paiement soldé confirmé":"Paiement confirmé — solde restant",82,369,30,true);text("Émis : "+new Date(r.issued_at).toLocaleString("fr-CM",{timeZone:"Africa/Douala"}),82,400,21);
  function section(s,y){rect(55,y,945,4,yellow);rect(55,y,430,36,yellow);text(s,69,y+27,23,true,410)}

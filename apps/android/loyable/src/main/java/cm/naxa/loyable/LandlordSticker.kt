@@ -17,12 +17,11 @@ internal object LandlordSticker{
   val source=requireNotNull(BitmapFactory.decodeByteArray(bytes,0,bytes.size));require(source.width==1055&&source.height==1491)
   val out=requireNotNull(source.copy(Bitmap.Config.ARGB_8888,true));source.recycle()
   val canvas=Canvas(out);val paint=Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply{color=Color.WHITE}
-  val logo=context.assets.open("loyable-logo.jpg").use{requireNotNull(BitmapFactory.decodeStream(it))}
+  val logo=context.assets.open("loyable-brand-2026.png").use{requireNotNull(BitmapFactory.decodeStream(it))}
   val naxa=context.assets.open("naxa-sticker-logo.png").use{requireNotNull(BitmapFactory.decodeStream(it))}
-  require(logo.width==1920&&logo.height==1280&&naxa.width==680&&naxa.height==172)
+  require(logo.width>0&&logo.height>0&&naxa.width==680&&naxa.height==172)
   canvas.drawRect(285f,10f,780f,138f,paint)
-  canvas.drawBitmap(logo,Rect(610,115,1310,840),RectF(313f,15f,421f,127f),paint)
-  canvas.drawBitmap(logo,Rect(405,875,1525,1200),RectF(432f,27f,767f,124f),paint)
+  val logoScale=minOf(465f/logo.width,124f/logo.height);val logoW=logo.width*logoScale;val logoH=logo.height*logoScale;canvas.drawBitmap(logo,null,RectF(300f+(465f-logoW)/2,12f+(124f-logoH)/2,300f+(465f+logoW)/2,12f+(124f+logoH)/2),paint)
   canvas.drawRoundRect(807f,1431f,1005f,1479f,12f,12f,paint)
   canvas.drawBitmap(naxa,null,RectF(827f,1436f,985f,1476f),paint)
   logo.recycle();naxa.recycle()
