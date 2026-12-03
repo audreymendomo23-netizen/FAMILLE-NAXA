@@ -22,3 +22,6 @@ Run 47087771264 : démarrage API 26 et 35 confirmé ; API 26 échoue à installe
 
 ### Après 47101165831
 API26 : UTP install split non responsive ; API35 : crash avant premier test. Précompilation insuffisante. Installation ADB non-streaming avec délais bornés, exécution directe de la même classe AndroidJUnitRunner, contrôle du protocole et XML dérivé de la preuve brute ; zéro test, skip, doublon ou crash restent rouges. Aucun matériel physique certifié.
+
+### Après d6233ce0
+Artefact 15731646989 : le probe KVM cherchait un exécutable absent avant installation de l'émulateur, forçant TCG même si le périphérique KVM est accessible. Installer SDK emulator avant probe, enregistrer version et état réel du périphérique. Ne modifier ni les sept cas ni le critère de succès ; les résultats restent à constater.

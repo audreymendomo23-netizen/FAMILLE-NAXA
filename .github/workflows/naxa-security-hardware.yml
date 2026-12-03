@@ -35,10 +35,28 @@ jobs:
           gradle-version: '8.7'
       - name: Prebuild app and instrumented APK before starting emulator
         run: gradle --no-daemon --max-workers=2 :naxa-security:assembleDebug :naxa-security:assembleDebugAndroidTest
+      - name: Install emulator before acceleration probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p security-hardware-results
+          sdkmanager --install emulator
+          test -x "$ANDROID_HOME/emulator/emulator"
+          "$ANDROID_HOME/emulator/emulator" -version > security-hardware-results/emulator-version.log 2>&1
       - name: Select emulator acceleration
         id: acceleration
         shell: bash
         run: |
+          set -euo pipefail
+          mkdir -p security-hardware-results
+          test -x "$ANDROID_HOME/emulator/emulator"
+          # Hosted runners expose KVM on compatible instances; load only if needed.
+          if [ ! -c /dev/kvm ]; then
+            sudo modprobe kvm || true
+            if grep -qw vmx /proc/cpuinfo; then sudo modprobe kvm_intel || true
+            elif grep -qw svm /proc/cpuinfo; then sudo modprobe kvm_amd || true
+            fi
+          fi
           if [ -c /dev/kvm ]; then
             echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
             sudo udevadm control --reload-rules
@@ -46,13 +64,21 @@ jobs:
             sudo udevadm settle
             sudo chmod a+rw /dev/kvm
           fi
-          mkdir -p security-hardware-results
-          if [ -r /dev/kvm ] && [ -w /dev/kvm ] && "$ANDROID_HOME/emulator/emulator" -accel-check > security-hardware-results/acceleration.log 2>&1; then
+          {
+            printf 'KVM device: '
+            ls -l /dev/kvm || true
+            printf 'CPU virtualization flags: '
+            grep -m1 -oE 'vmx|svm' /proc/cpuinfo || true
+          } > security-hardware-results/acceleration.log 2>&1
+          if [ -r /dev/kvm ] && [ -w /dev/kvm ] &&
+             "$ANDROID_HOME/emulator/emulator" -accel-check >> security-hardware-results/acceleration.log 2>&1; then
             echo 'software=false' >> "$GITHUB_OUTPUT"
+            echo 'KVM hardware acceleration selected' >> security-hardware-results/acceleration.log
           else
             echo 'software=true' >> "$GITHUB_OUTPUT"
-            echo 'TCG software fallback selected' >> security-hardware-results/acceleration.log
+            echo 'TCG software fallback selected after actual emulator probe' >> security-hardware-results/acceleration.log
           fi
+          cat security-hardware-results/acceleration.log
       - name: Android instrumented hardware-boundary recipes
         uses: reactivecircus/android-emulator-runner@v2.35.0
         env:

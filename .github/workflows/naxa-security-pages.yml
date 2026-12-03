@@ -75,3 +75,29 @@ jobs:
       - name: Record qualification boundary
         run: |
           echo 'Hosted public navigation only. Authenticated remote business and physical hardware are not certified.' >> "$GITHUB_STEP_SUMMARY"
+
+  hosted-auth:
+    if: github.ref == 'refs/heads/work/naxa-security-completion-20261128' && vars.NAXA_SECURITY_AUTH_QA_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SECURITY_QA_PUBLISHABLE_KEY: ${{ secrets.NAXA_SECURITY_QA_PUBLISHABLE_KEY }}
+      SECURITY_QA_EMAIL_A: ${{ secrets.NAXA_SECURITY_QA_EMAIL_A }}
+      SECURITY_QA_PASSWORD_A: ${{ secrets.NAXA_SECURITY_QA_PASSWORD_A }}
+      SECURITY_QA_SITE_A: ${{ vars.NAXA_SECURITY_QA_SITE_A }}
+      SECURITY_QA_ORG_A: ${{ vars.NAXA_SECURITY_QA_ORG_A }}
+      SECURITY_QA_EMAIL_B: ${{ secrets.NAXA_SECURITY_QA_EMAIL_B }}
+      SECURITY_QA_PASSWORD_B: ${{ secrets.NAXA_SECURITY_QA_PASSWORD_B }}
+      SECURITY_QA_SITE_B: ${{ vars.NAXA_SECURITY_QA_SITE_B }}
+      SECURITY_QA_ORG_B: ${{ vars.NAXA_SECURITY_QA_ORG_B }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual Supabase Auth and cross-organization read denial
+        run: node docs/naxa-security/deployment/verify-hosted-auth.mjs
+      - name: Record qualification boundary
+        run: echo 'Remote Auth/read-only isolation verified; not hosted UI, write-flow or physical certification.' >> "$GITHUB_STEP_SUMMARY"
