@@ -1081,3 +1081,7 @@ Restent ouverts : installation/configuration du compagnon récepteur physique NA
 
 ## 03/12/2026 — Démonstration design client sur place
 Route prévue : `/#demo=table`, sans QR et sans session réelle. Réutilisation du composant GuestWorkspace et de ses styles ; adaptateur en mémoire exclusivement, catalogue et commande fictifs, aucun fetch métier, reçu ou paiement réel, fidélité désactivée en démo. Les routes table et delivery réelles restent inchangées ; la route démo ne prend pas la priorité sur un QR. La démonstration ne constitue pas une nouvelle recette métier. Compilation CI et publication à constater ; ne pas déclarer la page accessible avant contrôle du site.
+
+
+## 03/12/2026 — Correction logo et publication du mode client sur place
+Logo original `7 famille naxa/Logo/ZippLe.jpg`, également `apps/web/zipple/public/zipple-logo.jpg`, blob identique `77ca18018d39d38030b16610d3d54acfff9c12cf`. Le composant partagé GuestWorkspace utilise désormais cette image, en démo comme sur QR réel. Le correctif déjà qualifié de qa-waves.json et qa-plan.py est repris depuis la branche ZIPPLE CI : 187 actions, partitions 50/50/50/37, sans nouvelle recette ni assouplissement. La publication et le rendu hébergé restent à vérifier ; aucun changement métier ni migration.
