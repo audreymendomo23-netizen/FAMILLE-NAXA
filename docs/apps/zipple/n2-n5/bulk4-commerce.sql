@@ -224,6 +224,20 @@ create table public.zp_delivery_mission_events(
  id uuid primary key default gen_random_uuid(),mission_id uuid not null,org_id uuid not null,site_id uuid not null,actor_id uuid not null,
  event text not null,from_state text,to_state text not null,courier_id uuid,reason text not null default '',created_at timestamptz not null default clock_timestamp(),
  foreign key(mission_id,org_id,site_id) references public.zp_delivery_missions(id,org_id,site_id),foreign key(actor_id,org_id) references public.zp_members(id,org_id));
+-- NAXA 20261106170000_livreur_stock_preparation_gate: publish offers only when ready.
+-- ZIPPLE rehearsal boundary remains explicit until actual order/stock preparation is wired.
+create table public.zp_delivery_mission_offers(
+ mission_id uuid not null,org_id uuid not null,site_id uuid not null,courier_id uuid not null,
+ state text not null default 'offered' check(state in ('offered','accepted','withdrawn')),
+ created_at timestamptz not null default clock_timestamp(),decided_at timestamptz,
+ primary key(mission_id,courier_id),
+ foreign key(mission_id,org_id,site_id) references public.zp_delivery_missions(id,org_id,site_id),
+ foreign key(courier_id,org_id) references public.zp_members(id,org_id),
+ check((state='offered')=(decided_at is null)));
+create unique index zp_delivery_mission_offer_winner on public.zp_delivery_mission_offers(mission_id) where state='accepted';
+alter table public.zp_delivery_mission_offers enable row level security;
+revoke all on public.zp_delivery_mission_offers from public,anon,authenticated;
+grant select,insert,update on public.zp_delivery_mission_offers to service_role;
 alter table public.zp_delivery_missions enable row level security;alter table public.zp_delivery_mission_events enable row level security;
 revoke all on public.zp_delivery_missions,public.zp_delivery_mission_events from public,anon,authenticated;
 grant select,insert,update on public.zp_delivery_missions to service_role;
@@ -300,6 +314,12 @@ declare m public.zp_members;restaurant boolean;begin m:=public.zp_business_actor
  return jsonb_build_object('restaurant',coalesce(restaurant,false),'service_active',false,'can_configure',m.role_code='promoteur','can_courier',exists(select 1 from public.zp_delivery_couriers c where c.org_id=m.org_id and c.site_id=p_site and c.member_id=m.id and c.active),
  'zones',case when m.role_code='promoteur' and restaurant then coalesce((select jsonb_agg(jsonb_build_object('id',z.id,'label',z.label,'fee_xaf',z.fee_xaf) order by z.label) from public.zp_delivery_zones z where z.org_id=m.org_id and z.site_id=p_site and z.active),'[]') else '[]'::jsonb end,
  'couriers',case when m.role_code='promoteur' and restaurant then coalesce((select jsonb_agg(jsonb_build_object('id',u.id,'label',coalesce(p.display_name,u.login_id)) order by u.login_id) from public.zp_delivery_couriers c join public.zp_members u on u.id=c.member_id and u.org_id=c.org_id join public.zp_site_scopes sc on sc.member_id=u.id and sc.org_id=c.org_id and sc.site_id=c.site_id left join public.zp_profile_details p on p.member_id=u.id where c.org_id=m.org_id and c.site_id=p_site and c.active and u.active and not u.reset_pending),'[]') else '[]'::jsonb end,
+ 'offers',coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc) from (
+ select q.id,q.reference,q.zone_label,q.total_xaf,q.created_at from public.zp_delivery_mission_offers o
+ join public.zp_delivery_missions q on q.id=o.mission_id and q.org_id=o.org_id and q.site_id=o.site_id
+ join public.zp_delivery_couriers c on c.member_id=o.courier_id and c.org_id=o.org_id and c.site_id=o.site_id and c.active
+ where o.org_id=m.org_id and o.site_id=p_site and o.courier_id=m.id and o.state='offered' and q.state='ready' and q.courier_id is null and restaurant
+ order by q.created_at desc limit 200)x),'[]'),
  'missions',coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc) from (select q.id,q.reference,q.zone_label,q.subtotal_xaf,q.fee_xaf,q.total_xaf,q.state,q.courier_id,(q.courier_id=m.id) mine,q.created_at,q.updated_at,coalesce((select jsonb_agg(jsonb_build_object('event',e.event,'from_state',e.from_state,'to_state',e.to_state,'reason',e.reason,'created_at',e.created_at) order by e.created_at,e.id) from public.zp_delivery_mission_events e where e.mission_id=q.id and e.org_id=m.org_id and e.site_id=p_site),'[]') events from public.zp_delivery_missions q where q.org_id=m.org_id and q.site_id=p_site and restaurant and (m.role_code in ('promoteur','manager') or (q.courier_id=m.id and exists(select 1 from public.zp_delivery_couriers c where c.org_id=m.org_id and c.site_id=p_site and c.member_id=m.id and c.active))) order by q.created_at desc limit 200)x),'[]'));
  end if;
  if m.role_code not in ('promoteur','manager') then raise exception 'DENIED';end if;
@@ -313,7 +333,7 @@ declare m public.zp_members;restaurant boolean;begin m:=public.zp_business_actor
 end $f$;
 create function public.zp_connection_write(p_access text,p_site uuid,p_action text,p_request uuid,p_payload jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
 declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uuid;name text;why text;partner_code text;fee int;enabled boolean;outcome jsonb;z public.zp_delivery_zones;q public.zp_delivery_missions;subtotal bigint;next_state text;public_request public.zp_delivery_public_requests;req record;item public.zp_menu_items;selection jsonb;current_lines jsonb:='[]';components jsonb:='[]';current_total bigint:=0;begin
- m:=public.zp_business_actor(p_access,p_site);if p_action='mission_step' then if not exists(select 1 from public.zp_delivery_couriers c where c.org_id=m.org_id and c.site_id=p_site and c.member_id=m.id and c.active) then raise exception 'DENIED';end if;elsif m.role_code<>'promoteur' then raise exception 'DENIED';end if;
+ m:=public.zp_business_actor(p_access,p_site);if p_action in ('mission_step','mission_claim') then if not exists(select 1 from public.zp_delivery_couriers c where c.org_id=m.org_id and c.site_id=p_site and c.member_id=m.id and c.active) then raise exception 'DENIED';end if;elsif m.role_code<>'promoteur' then raise exception 'DENIED';end if;
  if p_request is null or p_payload is null or jsonb_typeof(p_payload)<>'object' or length(p_payload::text)>4000 then raise exception 'INVALID_INPUT';end if;
  perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
  select * into old from public.zp_workspace_requests where member_id=m.id and request_id=p_request;
@@ -349,7 +369,7 @@ declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uui
  else if not z.active or (p_payload->>'qr_hash') is null or (p_payload->>'qr_hash')!~'^[0-9a-f]{64}$' or (p_payload->>'centre_lat')::double precision not between -90 and 90 or (p_payload->>'centre_lng')::double precision not between -180 and 180 or (p_payload->>'radius_m')::int not between 100 and 20000 or p_payload->>'centre_lat' is null or p_payload->>'centre_lng' is null or p_payload->>'radius_m' is null then raise exception 'INVALID_INPUT';end if;
  update public.zp_delivery_zones set centre_lat=(p_payload->>'centre_lat')::double precision,centre_lng=(p_payload->>'centre_lng')::double precision,radius_m=(p_payload->>'radius_m')::int,public_qr_hash=p_payload->>'qr_hash' where id=z.id;end if;
  end if;
- elsif p_action in ('mission_create','mission_prepare','mission_assign','mission_step','mission_cancel','mission_close') then
+ elsif p_action in ('mission_create','mission_prepare','mission_assign','mission_step','mission_cancel','mission_close','mission_claim') then
  if not exists(select 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id and space='restaurant') then raise exception 'CHANNEL_DENIED';end if;
  if p_action='mission_create' then
  name:=trim(coalesce(p_payload->>'reference',''));subtotal:=(p_payload->>'subtotal_xaf')::bigint;
@@ -366,6 +386,10 @@ declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uui
  if p_action='mission_prepare' then
  next_state:=case q.state when 'draft' then 'preparing' when 'preparing' then 'ready' else null end;
  if next_state is null or next_state is distinct from (p_payload->>'next') then raise exception 'INVALID_INPUT';end if;
+ elsif p_action='mission_claim' then
+ if q.state<>'ready' or q.courier_id is not null or not exists(select 1 from public.zp_delivery_mission_offers o where o.mission_id=q.id and o.org_id=m.org_id and o.site_id=p_site and o.courier_id=m.id and o.state='offered') then raise exception 'INVALID_TRANSITION';end if;
+ target:=m.id;next_state:='accepted';
+ update public.zp_delivery_mission_offers set state=case when courier_id=m.id then 'accepted' else 'withdrawn' end,decided_at=clock_timestamp() where mission_id=q.id and org_id=m.org_id and site_id=p_site and state='offered';
  elsif p_action='mission_assign' then
  if q.state not in ('ready','assigned','accepted') then raise exception 'INVALID_INPUT';end if;
  target:=(p_payload->>'courier_id')::uuid;
@@ -387,6 +411,16 @@ declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uui
  why:=trim(coalesce(p_payload->>'reason',''));if length(why) not between 5 and 200 then raise exception 'INVALID_INPUT';end if;next_state:='closed';
  end if;
  update public.zp_delivery_missions set courier_id=target,state=next_state,updated_at=clock_timestamp() where id=q.id returning id into rid;
+ if p_action='mission_prepare' and next_state='ready' then
+ insert into public.zp_delivery_mission_offers(mission_id,org_id,site_id,courier_id)
+ select q.id,m.org_id,p_site,c.member_id from public.zp_delivery_couriers c
+ join public.zp_members u on u.id=c.member_id and u.org_id=c.org_id and u.active and not u.reset_pending
+ join public.zp_site_scopes sc on sc.member_id=c.member_id and sc.org_id=c.org_id and sc.site_id=c.site_id
+ where c.org_id=m.org_id and c.site_id=p_site and c.active
+ on conflict(mission_id,courier_id) do nothing;
+ elsif p_action in ('mission_assign','mission_cancel') then
+ update public.zp_delivery_mission_offers set state='withdrawn',decided_at=clock_timestamp() where mission_id=q.id and org_id=m.org_id and site_id=p_site and state in ('offered','accepted');
+ end if;
  insert into public.zp_delivery_mission_events(mission_id,org_id,site_id,actor_id,event,from_state,to_state,courier_id,reason) values(rid,m.org_id,p_site,m.id,p_action,q.state,next_state,target,why);
  end if;
  elsif p_action in ('zone_save','courier_set') then
@@ -400,6 +434,7 @@ declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uui
  if not exists(select 1 from public.zp_site_scopes s join public.zp_members u on u.id=s.member_id and u.org_id=s.org_id where s.org_id=m.org_id and s.site_id=p_site and s.member_id=target and u.active and not u.reset_pending) then raise exception 'DENIED';end if;
  if not enabled and exists(select 1 from public.zp_delivery_missions open_mission where open_mission.org_id=m.org_id and open_mission.site_id=p_site and open_mission.courier_id=target and open_mission.state in ('assigned','accepted','picked_up','en_route','handed_over')) then raise exception 'INVALID_INPUT';end if;
  insert into public.zp_delivery_couriers(org_id,site_id,member_id,configured_by,active) values(m.org_id,p_site,target,m.id,enabled) on conflict(site_id,member_id) do update set active=excluded.active,configured_by=excluded.configured_by,updated_at=now();rid:=target;
+ if not enabled then update public.zp_delivery_mission_offers set state='withdrawn',decided_at=clock_timestamp() where org_id=m.org_id and site_id=p_site and courier_id=target and state='offered';end if;
  end if;
  elsif p_action='request_link' then
  partner_code:=p_payload->>'partner';name:=trim(coalesce(p_payload->>'external_reference',''));why:=trim(coalesce(p_payload->>'reason',''));
