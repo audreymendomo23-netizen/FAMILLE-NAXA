@@ -17,6 +17,14 @@ for(const [name,engine] of [["chromium",chromium],["firefox",firefox],["webkit",
   await page.getByRole("heading",{name:expected}).waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.equal(await page.getByRole("checkbox",{name:"Rester connecté"}).isChecked(),false);
+  // Real viewport/keyboard constraints for the login shell in every supported engine.
+  for(const width of [320,390,768,1280]){
+   await page.setViewportSize({width,height:844});
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"overflow "+name+" "+width);
+   const control=page.getByLabel("Identifiant");await control.focus();assert.ok(await control.evaluate(e=>document.activeElement===e));
+   await page.keyboard.press("Tab");assert.ok(await page.evaluate(()=>document.activeElement!==document.body&&document.activeElement?.tagName!=="HTML"));
+  }
+  await page.setViewportSize({width:390,height:844});console.log("ZIPPLE_PWA_"+name.toUpperCase()+"_VIEWPORT_KEYBOARD_PASS");
   const manifest=await (await page.request.get(origin+"/manifest.webmanifest")).json();
   assert.equal(manifest.display,"standalone");assert.equal(manifest.start_url,"/");assert.equal(manifest.id,"/");
   for(const size of [192,512]){

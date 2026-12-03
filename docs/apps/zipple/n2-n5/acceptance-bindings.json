@@ -10,6 +10,7 @@
   "B2-036": "local-wave1-business.test.mjs",
   "B2-037": "local-wave1-business.test.mjs",
   "B3-003": "local-wave1-business.test.mjs",
+  "B3-008": "local-wave2-business.test.mjs",
   "B3-010": "bulk-acceptance.test.mjs",
   "B3-016": "local-wave2-business.test.mjs",
   "B3-019": "local-wave2-business.test.mjs",
@@ -27,6 +28,7 @@
   "B4-020": "local-wave2-business.test.mjs",
   "B4-022": "local-wave2-business.test.mjs",
   "B4-023": "local-wave2-business.test.mjs",
+  "B4-025": "local-wave2-business.test.mjs",
   "B4-031": "local-wave3-business.test.mjs",
   "B4-032": "local-wave3-business.test.mjs",
   "B4-034": "local-wave3-business.test.mjs",
@@ -56,6 +58,7 @@
   "B5-027": "bulk-acceptance.test.mjs",
   "B5-028": "bulk-acceptance.test.mjs",
   "B5-029": "bulk-acceptance.test.mjs",
+  "B6-013": "bulk-acceptance.test.mjs",
   "B6-018": "local-wave3-business.test.mjs",
   "B6-019": "local-wave2-business.test.mjs",
   "B6-022": "local-wave1-business.test.mjs"

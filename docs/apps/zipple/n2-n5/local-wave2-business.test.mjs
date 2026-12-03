@@ -207,3 +207,43 @@ test("B3-033 B6-019 credit followups scope, channels and append-only links",asyn
  console.log("ZIPPLE_QA_CASE_PARTIAL B3-033 CREDIT_FOLLOWUP_CHANNEL_SCOPE_PASS");
  console.log("ZIPPLE_QA_CASE_PARTIAL B6-019 CREDIT_FOLLOWUP_AUDIT_LINK_PASS");
 });
+
+test("B3-008 supplier return trace, distinct receipt lines, excess and dispute guard",async()=>{
+ const f=await fixture(),foreign=await fixture();
+ const supplier=await f.ok("supplier_add",{name:"QA trace fournisseur",phone:"",whatsapp:"",terms_days:0});
+ const ingredient=await f.ok("ingredient_add",{name:"QA matière retour",sku:"QA-RETURN",unit:"kg",reorder_milli:0,supplier_whatsapp:""});
+ const purchase=await f.ok("purchase_create",{supplier_id:supplier,ingredient_id:ingredient,request_id:id(),reference:"TRACE-QA",qty_milli:2000,total_xaf:2000});
+ const receive=label=>f.ok("purchase_receive",{purchase_id:purchase,request_id:id(),qty_milli:1000,label,expires_on:null});
+ const r1=await receive("RETURN-1"),r2=await receive("RETURN-2");
+ const l1=await scalar("select lot_id from zp_purchase_receipts where id=$1",[r1]),l2=await scalar("select lot_id from zp_purchase_receipts where id=$1",[r2]);
+ const row=receipt=>({receipt_id:receipt,request_id:id(),expected_milli:1000,qty_milli:250,reference:"LITIGE-"+id(),reason:"Litige fournisseur documenté"});
+ const req=row(r1),done=await f.ok("supplier_return",req);assert.equal(await f.ok("supplier_return",req),done);
+ assert.notEqual((await f.b("supplier_return",{...req,qty_milli:251})).status,200);
+ assert.notEqual((await foreign.b("supplier_return",row(r1))).status,200);
+ assert.equal(Number(await scalar("select remaining_milli from zp_ingredient_lots where id=$1",[l1])),750);
+ assert.equal(Number(await scalar("select cost_xaf from zp_supplier_returns where id=$1",[done])),250);
+ const gain=await f.ok("inventory_gain_request",{lot_id:l2,request_id:id(),expected_milli:1000,counted_milli:1100,reason:"Excédent physique contrôlé"});
+ await f.ok("inventory_gain_decide",{gain_id:gain,decision:"approved",value_xaf:100,evidence:"Justificatif de valorisation QA"});
+ const before=Number(await scalar("select remaining_milli from zp_ingredient_lots where id=$1",[l2]));assert.equal(before,1100);
+ const blocked=await f.b("supplier_return",{...row(r2),expected_milli:before});assert.notEqual(blocked.status,200);
+ assert.equal(Number(await scalar("select remaining_milli from zp_ingredient_lots where id=$1",[l2])),before);
+ assert.equal(Number(await scalar("select count(*) from zp_supplier_returns where receipt_id=$1",[r2])),0);
+ assert.equal(Number(await scalar("select count(*) from zp_supplier_returns where receipt_id=$1",[r1])),1);
+ console.log("ZIPPLE_QA_CASE_PARTIAL B3-008 SUPPLIER_RETURN_TRACE_GUARD_PASS");
+});
+test("B4-025 SECURITY request, tenant isolation, replay and cancellation without external activation",async()=>{
+ const f=await fixture(),foreign=await fixture(),manager=await actor(f.org,f.site,"manager");
+ const request={operation:"request_link",request_id:id(),payload:{partner:"naxa_security",external_reference:"QA-SITE-"+id(),reason:"Demande locale de qualification"}};
+ assert.equal((await manager.b("connection_write",request)).status,403);
+ const link=await f.ok("connection_write",request);assert.deepEqual(await f.ok("connection_write",request),link);
+ assert.notEqual((await f.b("connection_write",{...request,request_id:id()})).status,200);
+ const own=(await f.ok("connection_snapshot",{page:"connections"})).rows.find(x=>x.id===link.id);assert.equal(own.state,"requested");assert.equal(own.partner,"naxa_security");
+ assert.ok(!(await foreign.ok("connection_snapshot",{page:"connections"})).rows.some(x=>x.id===link.id));
+ const cancel={operation:"cancel_link",request_id:id(),payload:{link_id:link.id}};
+ assert.notEqual((await foreign.b("connection_write",cancel)).status,200);
+ assert.equal((await f.ok("connection_write",cancel)).id,link.id);
+ assert.deepEqual(await f.ok("connection_write",cancel),await f.ok("connection_write",cancel));
+ assert.equal(await scalar("select state from zp_partner_link_requests where id=$1",[link.id]),"cancelled");
+ assert.equal(Number(await scalar("select count(*) from zp_partner_link_requests where id=$1",[link.id])),1);
+ console.log("ZIPPLE_QA_CASE_PARTIAL B4-025 SECURITY_REQUEST_SCOPE_PASS");
+});

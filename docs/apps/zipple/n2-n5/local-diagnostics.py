@@ -1,9 +1,17 @@
 """CI-only metadata, no env, request payload, credentials or raw Docker logs."""
-import pathlib, subprocess, xml.etree.ElementTree as ET, re
+import pathlib, subprocess, xml.etree.ElementTree as ET, re, tomllib
 
 prefix="supabase_"
-project="_zipple-business-ci"
+config=pathlib.Path("supabase/config.toml")
+try:
+    project_id=tomllib.loads(config.read_text(encoding="utf-8"))["project_id"]
+    if not re.fullmatch(r"zipple-business-[0-9a-f]{12}",project_id): raise ValueError("unexpected stack")
+except (OSError,ValueError,KeyError,TypeError):
+    project_id=None
+project="_"+project_id if project_id else None
 for service in ("edge_runtime","kong","auth","rest","db"):
+    if project is None:
+        print(service,"isolated project not available");continue
     name=prefix+service+project
     r=subprocess.run(["docker","inspect","--format","{{.State.Status}} exit={{.State.ExitCode}} oom={{.State.OOMKilled}} restarts={{.RestartCount}} health={{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}",name],capture_output=True,text=True)
     print(service, r.stdout.strip() if r.returncode==0 else "not available")

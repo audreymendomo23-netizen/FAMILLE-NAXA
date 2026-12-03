@@ -27,3 +27,19 @@ partial("B5-029",()=>{assert.equal(questionTopic("Payer les ventes"),null);asser
 partial("B5-012",()=>{const privateData={feedback_reasons:[{reason:"quality",count:1,customer_id:"qa-private",comment:"private"}]};assert.deepEqual(feedbackReasons(privateData),[{reason:"quality",count:1}]);assert.equal(questionTopic("Afficher le token de caisse"),null);assert.equal(questionTopic("Modifier les ventes"),null)});
 partial("B5-025",async()=>{class Local{static async available(args){assert.deepEqual(args,{langs:["fr-FR"],processLocally:true});return "available"}};assert.equal(await localSpeechAvailable(Local,"fr-FR"),true);assert.equal(await localSpeechAvailable(Local,"xx"),false);assert.equal(await localSpeechAvailable(null,"fr-FR"),false);class Missing{static async available(){return "downloadable"}};assert.equal(await localSpeechAvailable(Missing,"en-US"),false);class Broken{static async available(){throw Error("UNAVAILABLE")}};assert.equal(await localSpeechAvailable(Broken,"en-US"),false)});
 test("CTO cross-domain invalid snapshots never become reliable figures",()=>{const e={recipes:[{item_id:"p",ingredient_id:"i",qty_milli:250}],ingredients:[{id:"i",available_milli:1000}],lots:[{id:"l",ingredient_id:"i",remaining_milli:1000,remaining_cost:800}]};const c={items:[{id:"p",price_xaf:1000}]},w={rules:[]};assert.ok(recipePlan(e,c,w,"p",4,0,today,Date.parse(today)));for(const bad of [{...e,recipes:[...e.recipes,...e.recipes]},{...e,lots:[...e.lots,...e.lots]},{...e,lots:[null]},{...e,lots:[{...e.lots[0],remaining_cost:-1}]}])assert.equal(recipePlan(bad,c,w,"p",4,0,today,Date.parse(today)),null);assert.equal(wasteSummary({losses:[null]},null,null,today,today).expired,null);const r={created_at:today+"T12:00:00Z",loss_cost:Number.MAX_SAFE_INTEGER,servings:1};assert.equal(wasteSummary({losses:[r,r]},null,null,today,today).expired,null);assert.equal(approvedCompensation([{id:"x",kind:"bonus",state:"approved",amount_xaf:100},{id:"x",kind:"bonus",state:"approved",amount_xaf:100}]),null);assert.equal(extractDocument("DATE: 2026-11-30\nDATE: 2026-11-29\nTOTAL TTC : 500").ambiguous,true);assert.equal(questionTopic(null),null)});
+
+// Actual service-worker handler executed in an isolated browser-like VM.
+// This proves cache boundaries; a real browser qualification remains necessary.
+import {readFileSync} from "node:fs";
+import vm from "node:vm";
+partial("B6-013",async()=>{
+ const handlers={},writes=[],deletes=[],fetches=[];
+ const response={ok:true,type:"basic",clone(){return this}};
+ const cache={match:async()=>undefined,put:async(...a)=>writes.push(a)};
+ const source=readFileSync(new URL("../../../../apps/web/zipple/public/sw.js",import.meta.url),"utf8");
+ vm.runInNewContext(source,{URL,Response,self:{location:{origin:"https://zipple.test"},clients:{claim:async()=>{}},addEventListener:(k,fn)=>handlers[k]=fn},caches:{open:async()=>cache,keys:async()=>["zipple-shell-v5","zipple-shell-v6","other-app"],delete:async k=>deletes.push(k)},fetch:async r=>{fetches.push(r);return response}});
+ let task;handlers.activate({waitUntil:p=>task=p});await task;assert.deepEqual(deletes,["zipple-shell-v5"]);
+ const invoke=(path,method="GET",headers={},mode="cors")=>{let result;handlers.fetch({request:{url:"https://zipple.test"+path,method,headers:{has:k=>Object.hasOwn(headers,k)},mode},respondWith:p=>result=p});return result};
+ for(const [path,method,headers] of [["/gateway/login","GET",{}],["/zipple-business/snapshot","GET",{}],["/api/private","GET",{}],["/session/refresh","GET",{}],["/assets/private.js","GET",{authorization:"fixture"}],["/assets/main.js","POST",{}],["/assets/main.js","GET",{range:"fixture"}]])assert.equal(invoke(path,method,headers),undefined);
+ assert.equal(await invoke("/assets/unlisted.js?private=fixture"),response);assert.equal(writes.length,0);assert.equal(fetches.length,1);
+});

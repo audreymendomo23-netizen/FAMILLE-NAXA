@@ -18,6 +18,14 @@ for case,filename in bindings.items():
         assert re.search(r'ZIPPLE_QA_CASE_(?:PASS|PARTIAL) (?:B[2-6]-\d{3} )*'+re.escape(case)+r'\b',code), "missing proof marker "+case
 cases=[dict(id=r["id"],bulk=r["bulk"],wave=i//50+1,historical=r["statut"],expected=r["action_resultat_attendu"],execution=("independent_local_unit" if bindings.get(r["id"])=="bulk-acceptance.test.mjs" else "independent_local_edge") if r["id"] in bindings else ("integrated_suite" if r["id"]=="B2-025" else "external_dependency" if r["statut"]=="D" else "integrated_or_to_individualize"),source=bindings.get(r["id"]),reserve=r["preuve_ou_reserve"]) for i,r in enumerate(rows)]
 
+# Mandate covers all historical P/A, never the 23 externally blocked criteria.
+internal=[c for c in cases if c["historical"] in {"P","A"}]
+assert len(internal)==81 and sum(c["historical"]=="D" for c in cases)==23
+lanes={"2":"operations_cash_floor","3":"erp_stock_finance","4":"commerce_delivery_support","5":"hr_intelligence","6":"cross_platform_security_release"}
+for case in internal:
+    case["closure_lane"]=lanes[case["bulk"]]
+    case["closure_required"]=["positive_business_result","negative_scope_or_boundary_when_applicable","persisted_or_observable_result","web_native_parity_where_required","same_sha_non_regression"]
+    case["closure_status"]="OPEN"
 manifest=json.loads((root/"n2-n5"/"qa-waves.json").read_text(encoding="utf-8"))
 assert [sum(c["wave"]==w for c in cases) for w in range(1,5)]==[50,50,50,29]
 assert [len(w["actions"]) for w in manifest["api"]]==[50,50,50,36]
@@ -35,6 +43,6 @@ assert sorted(registered)==sorted(exposed), {"missing":sorted(set(exposed)-set(r
 assert all(0<len(w["actions"])<=50 for w in manifest["api"])
 print("ZIPPLE_BULK1_API_MANIFEST_EXACT",len(registered))
 out=pathlib.Path(os.environ.get("RUNNER_TEMP","."))/"zipple-qa-plan.json"
-out.write_text(json.dumps(dict(commit=os.environ.get("GITHUB_SHA","local"),cases=cases,api_waves=manifest["api"]),ensure_ascii=False,indent=2),encoding="utf-8")
+out.write_text(json.dumps(dict(commit=os.environ.get("GITHUB_SHA","local"),cases=cases,internal_closure=internal,api_waves=manifest["api"]),ensure_ascii=False,indent=2),encoding="utf-8")
 for c in cases: print("wave",c["wave"],c["id"],c["execution"])
 print("QA_CASES",len(cases))
