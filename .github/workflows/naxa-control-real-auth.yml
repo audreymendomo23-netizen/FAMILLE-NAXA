@@ -1,11 +1,13 @@
 name: NAXA CONTROL — real local Supabase Auth acceptance
 on:
   push:
-    branches: [work/naxa-control-20261128]
+    branches: [work/naxa-control-20261128, work/naxa-control-20261203]
     paths:
       - '.github/workflows/naxa-control-real-auth.yml'
       - 'docs/naxa-control/operations/bootstrap-first-support.sql'
       - 'supabase/local-tests/naxa_control_real_auth.mjs'
+      - 'apps/web/naxa-control/src/client.mjs'
+      - 'supabase/drafts/naxa_control*.sql'
   workflow_dispatch:
 permissions:
   contents: read
