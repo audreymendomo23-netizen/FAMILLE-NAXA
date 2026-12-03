@@ -281,3 +281,30 @@ test("B4-022 NAXA ready offers: one winner and scoped withdrawal",async()=>{
  assert.equal(Number(await scalar("select count(*) from zp_delivery_mission_offers where mission_id=$1 and state='accepted'",[mission.id])),1);
  assert.equal(Number(await scalar("select count(*) from zp_orders where site_id=$1",[site])),0);
 });
+
+test("B4-022 candidate commercial link uses existing stock and real preparation, zero fee only",async()=>{
+ const {org,site,ok,b}=await fixture();const courier=await actor(org,site,"staff");const write=(operation,payload)=>({operation,payload,request_id:id()});
+ const {createHash,randomBytes}=await import("node:crypto");const raw=randomBytes(32).toString("hex"),hash=createHash("sha256").update(raw).digest("hex");
+ const zone=await ok("connection_write",write("zone_save",{label:"QA zero fee",instructions:"Test",fee_xaf:0,enabled:true}));
+ await ok("connection_write",write("zone_public",{zone_id:zone.id,centre_lat:4.05,centre_lng:9.77,radius_m:1000,qr_hash:hash}));
+ await ok("connection_write",write("courier_set",{member_id:courier.member,enabled:true}));
+ const item=await ok("menu_add",{name:"QA linked meal",post:"kitchen",price_xaf:2500,qty:3});await ok("catalog_channels",{item_id:item,channels:["takeaway"]});
+ const guest=async(action,body,token)=>{const r=await fetch(base+"/functions/v1/zipple-business/"+action,{method:"POST",headers:{origin:"https://zipple.test","content-type":"application/json",...(token?{authorization:"Guest "+token}:{})},body:JSON.stringify({app_id:"ZIPPLE",delivery:true,...body})});return {status:r.status,body:await r.json()}};
+ const opened=await guest("guest_open",{qr:raw});assert.equal(opened.status,200);const token=opened.body.guest_token;
+ const req=await guest("guest_order_create",{request_id:id(),lines:[{item_id:item,qty:1}],lat:4.05,lng:9.77,accuracy_m:20,location_method:"gps",expected_subtotal_xaf:2500,expected_fee_xaf:0,consent:true},token);assert.equal(req.status,200);
+ const accept=write("mission_accept_order",{public_request_id:req.body.data.id});const m=await ok("connection_write",accept);assert.equal((await ok("connection_write",accept)).id,m.id);
+ const order=await scalar("select order_id from zp_delivery_missions where id=$1",[m.id]);assert.ok(order);assert.equal(Number(await scalar("select available_qty from zp_menu_items where id=$1",[item])),2);
+ assert.notEqual((await b("connection_write",write("mission_prepare",{mission_id:m.id,next:"preparing"}))).status,200);
+ await ok("line_advance",{order_id:order,item_id:item,next:"preparing"});await ok("connection_write",write("mission_prepare",{mission_id:m.id,next:"preparing"}));
+ assert.notEqual((await b("connection_write",write("mission_prepare",{mission_id:m.id,next:"ready"}))).status,200);
+ await ok("line_advance",{order_id:order,item_id:item,next:"ready"});await ok("connection_write",write("mission_prepare",{mission_id:m.id,next:"ready"}));
+ assert.notEqual((await b("line_advance",{order_id:order,item_id:item,next:"served"})).status,200);
+ await courier.ok("connection_write",write("mission_claim",{mission_id:m.id}));for(const next of ["picked_up","en_route","handed_over"])await courier.ok("connection_write",write("mission_step",{mission_id:m.id,next}));
+ assert.equal((await guest("guest_served",{order_id:req.body.data.id},token)).status,200);
+ await ok("line_advance",{order_id:order,item_id:item,next:"served"});const cash=await ok("cash_open",{opening_xaf:0});
+ assert.notEqual((await b("cash_record",{cash_id:cash,order_id:order,request_id:id(),method:"cash",amount_xaf:2500,reference:null})).status,200);
+ await courier.ok("connection_write",write("mission_cash_declare",{mission_id:m.id,amount_xaf:2500}));
+ await ok("cash_record",{cash_id:cash,order_id:order,request_id:id(),method:"cash",amount_xaf:2500,reference:null});
+ await ok("connection_write",write("mission_close",{mission_id:m.id,reason:"Contrôle indépendant"}));
+ assert.equal(await scalar("select state from zp_delivery_missions where id=$1",[m.id]),"closed");
+});
