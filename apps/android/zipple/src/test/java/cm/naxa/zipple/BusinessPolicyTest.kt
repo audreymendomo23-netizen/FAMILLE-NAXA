@@ -2,6 +2,12 @@ package cm.naxa.zipple
 import org.junit.Assert.*
 import org.junit.Test
 class BusinessPolicyTest {
+ @Test fun ocrAmountsRespectExactGrouping(){
+  assertEquals(12500L,zippleOcrAmount("12 500"))
+  assertEquals(12500L,zippleOcrAmount("12.500"))
+  assertEquals(12500L,zippleOcrAmount("12\u202f500"))
+  assertNull(zippleOcrAmount("1.2.345"));assertNull(zippleOcrAmount("1 23"));assertNull(zippleOcrAmount("12.50"));assertNull(zippleOcrAmount("2147483648"))
+ }
  @Test fun exactEndpointAndDebugIsolation(){
   val hosted="https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business"
   assertEquals(hosted,ZippleBusinessPolicy.endpoint(hosted,false))
