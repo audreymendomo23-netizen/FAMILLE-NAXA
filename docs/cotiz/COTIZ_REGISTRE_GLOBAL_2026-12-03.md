@@ -64,3 +64,8 @@ Vert (V) = porte ou preuve terminale dans le périmètre indiqué ; jaune (J) = 
 - Cloudflare : dernière preuve rapportée §69.1, raccordement non confirmé (J). Gateway v1 ACTIVE sous garde lancement (V pour déploiement déclaré et relu, J pour runtime). Aucun nouveau déploiement volontaire, aucun DDL hébergé B3–B6.
 
 DRAW officiel demeure une condition de fermeture : décision de réunion numérisée, gel des parts, rôles habilités, publication unique, recours, qualification P1–P6 et configuration autorisée. Aucun prestataire externe obligatoire selon l'arbitrage du 30 novembre. 
+
+
+## Addendum terminal — 3 décembre 2026, 15h15
+
+Les réserves de preuve CI signalées ci-dessus sont actualisées : B1 47118856966 et 47119126570, chacune 8/8 SUCCESS ; B3 47118856917 5/5 SUCCESS (Trust T01–T06, journal 144297160126) ; B4–B6 47118857213 et 47119126566, chacune 1/1 SUCCESS. Le dernier journal 144298086912 confirme les cinq marqueurs, y compris COTIZ_B2_B6_FINANCE_SEPARATION_PASS ; les candidats sur 2766280 ont donc une preuve SQL locale terminale. Le rouge de recette Trust sur 700f3cc est levé par 162d205. Aucune promotion de lot entier : **0 V / 42 J / 6 R**, mêmes six lots rouges, interfaces et activation non qualifiées. Voir continuité §71.1.
