@@ -1,2 +1,36 @@
 :root{font-family:system-ui,sans-serif;color:#18342b;background:#eef3ef}*{box-sizing:border-box}body{margin:0}main{max-width:1280px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#173d31;color:white;padding:24px;border-radius:16px}h1{margin:6px 0}section,form{background:white;border:1px solid #dce4dd;border-radius:14px;padding:24px;margin:20px 0}form{max-width:520px}label{display:grid;gap:8px;margin:14px 0}input,select,textarea{font:inherit;padding:12px;border:1px solid #9aafa3;border-radius:8px;max-width:100%}button{font:inherit;background:#215c44;color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer;margin:4px}button:disabled{opacity:.5}button[aria-pressed=true]{background:#0c3021;outline:2px solid #9adbb0}nav{display:flex;flex-wrap:wrap;margin:12px 0}.table{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:12px;border-bottom:1px solid #dce4dd;vertical-align:top;overflow-wrap:anywhere}th{background:#edf4ef}@media(max-width:600px){main{padding:10px}header,section,form{padding:14px}h1{font-size:1.3rem}}
 .chat-split{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2fr);gap:20px}.chat-split ul,.chat-transcript{list-style:none;padding:0}.chat-transcript{max-height:420px;overflow:auto}.chat-transcript li{border-bottom:1px solid #dce4dd;padding:10px;overflow-wrap:anywhere}.chat-transcript p{white-space:pre-wrap}@media(max-width:600px){.chat-split{grid-template-columns:1fr}}
+
+/* Team NAXA: isolated entry layout, using original brand assets. */
+.team-entry{position:relative;isolation:isolate;max-width:none;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:48px 18px 28px;color:#f2f8ff;background:radial-gradient(ellipse at 95% 3%,#087e98 0,transparent 37%),radial-gradient(ellipse at 0 0,#0b86c2 0,transparent 35%),linear-gradient(137deg,#071e42 0%,#062b56 56%,#095b7e 100%);overflow:hidden}
+.team-background{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.team-background:before{content:"";position:absolute;inset:0;background:url('/naxa-official.png') 94% 27% / min(68vw,900px) auto no-repeat;opacity:.24}
+.team-background:after{content:"";position:absolute;width:150%;height:38%;bottom:-25%;left:-22%;border-radius:50%;transform:rotate(-12deg);background:linear-gradient(150deg,#08a8db,#082e5d 62%,#00bfae);box-shadow:0 -2px 30px #00d8dd66,0 -65px 0 -20px #08769a55}
+.team-entry .entry-panel{width:min(100%,550px);max-width:550px;position:relative;margin:0;padding:35px 38px 27px;border:1px solid #82d7ef80;border-radius:25px;background:linear-gradient(150deg,#163d65d4,#06294dd9 68%,#0a637990);box-shadow:0 20px 65px #00152c80,inset 0 1px 20px #91dfff22;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.entry-heading{text-align:center}
+.team-logo{display:block;width:min(100%,315px);height:auto;margin:0 auto 21px;filter:drop-shadow(0 1px 0 #ffffff88)}
+.entry-heading .team-logo{background:linear-gradient(90deg,#ffffff08 24%,#e6f7f6ed 25%,#e6f7f6ed 100%);border-radius:8px;padding:7px 9px}
+.entry-heading h1{font-size:clamp(2rem,4.3vw,2.85rem);font-weight:800;letter-spacing:-.045em;line-height:1.1;margin:6px 0 9px;color:#fff}
+.entry-heading p{font-size:1.02rem;color:#e2edf6;margin:0}
+.entry-accent{display:block;width:54px;height:4px;border-radius:4px;background:linear-gradient(90deg,#009bff,#10e8d0);margin:20px auto 26px}
+.team-entry label{color:#e7f3fc;font-size:.91rem;font-weight:600;margin:14px 0;gap:6px}
+.team-entry input,.team-entry select{width:100%;color:#f7fbff;border:1px solid #9cc8df70;background:#b6dcff1b;border-radius:12px;padding:13px 14px;min-height:48px;outline:none}
+.team-entry input:focus,.team-entry select:focus{border-color:#76e5ff;box-shadow:0 0 0 3px #42cde52e}
+.team-entry select option{color:#173d31;background:#fff}
+.team-entry .entry-submit{width:100%;margin:12px 0 0;border-radius:12px;font-size:1.07rem;font-weight:750;min-height:49px;background:linear-gradient(105deg,#0078df,#0079c7 47%,#08aeae);box-shadow:0 5px 20px #007dd340}
+.team-entry .entry-submit:hover:not(:disabled){filter:brightness(1.1)}
+.team-entry button:focus-visible{outline:3px solid #f5cb30;outline-offset:3px}
+.entry-security{display:flex;align-items:center;justify-content:center;gap:9px;margin:17px 0 23px;color:#e3edf5;font-size:.88rem}
+.entry-brandline{display:flex;align-items:center;justify-content:center;gap:10px;font-size:.84rem;color:#e3edf5}
+.entry-brandline:before,.entry-brandline:after{content:"";height:1px;background:#c9e5ee4d;flex:1}
+.entry-brandline img{width:75px;height:auto;padding:3px 4px;background:#eef8f6;border-radius:4px}
+.entry-footer{font-size:.74rem;color:#e4eff9;margin-top:9px;text-align:center}
+.team-entry .entry-message{width:min(100%,550px);margin:0;padding:11px 15px;border:1px solid #ffc1a980;border-radius:10px;background:#372138e8;color:#fff;text-align:center}
+.team-entry .mfa-panel h2{font-size:1.4rem;line-height:1.2;margin:18px 0}
+.mfa-panel .team-logo{background:linear-gradient(90deg,#ffffff08 24%,#e6f7f6ed 25%,#e6f7f6ed 100%);border-radius:8px;padding:7px 9px}
+.mfa-panel code{display:block;overflow-wrap:anywhere;color:#fff;background:#00182c;padding:10px;border-radius:7px}
+.team-entry .entry-cancel{width:100%;margin:10px 0 0;background:#ffffff14;border:1px solid #c4defa70}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.team-entry{padding:24px 14px 20px;justify-content:center}.team-entry .entry-panel{padding:26px 20px 22px;border-radius:18px}.team-background:before{background-position:50% 5%;background-size:94vw auto;opacity:.18}.entry-heading p{font-size:.93rem}.entry-accent{margin:17px auto 20px}.team-logo{margin-bottom:15px}.entry-brandline{font-size:.77rem}.entry-footer{font-size:.7rem}}
+@media(max-height:650px){.team-entry{justify-content:flex-start}}
+@supports not (backdrop-filter:blur(1px)){.team-entry .entry-panel{background:#10375a}}
