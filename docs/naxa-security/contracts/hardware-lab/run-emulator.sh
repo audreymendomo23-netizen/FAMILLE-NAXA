@@ -26,17 +26,18 @@ for attempt in $(seq 1 12); do
   sleep 10
 done
 test "$ready" = true
-gradle --no-daemon --max-workers=1 :naxa-security:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.naxasecurity.SecurityVirtualHardwareTest 2>&1 | tee security-hardware-results/gradle.log
-# A successful task with no test result is not acceptable.
-python3 - <<'PY'
-import pathlib, xml.etree.ElementTree as ET
-files=list(pathlib.Path("apps/android/naxa-security/build/outputs/androidTest-results/connected").rglob("TEST-*.xml"))
-assert files, "Missing instrumented JUnit XML"
-cases=[case for p in files for case in ET.parse(p).getroot().iter("testcase")]
-expected={"qr01_nativeBitmapRoundTrip","qr02_malformedAndUnreadable","gps01_freshnessAccuracyAndBounds","gps02_androidMockProviderIsRejected","storage01_contentResolverAndSha256","storage02_bounds","device01_reportCapabilitiesWithoutCertification"}
-passed={c.attrib.get("name") for c in cases if all(c.find(tag) is None for tag in ("failure","error","skipped"))}
-names=[c.attrib.get("name") for c in cases]
-assert len(cases)==len(expected) and set(names)==expected, f"Unexpected, duplicate or missing instrumented cases: {names}"
-assert expected == passed, f"Missing or failed instrumented cases: {expected-passed}"
-print(f"VIRTUAL qualification: {len(expected)} required cases passed; no physical certification.")
-PY
+# Bypass the repeatedly failing UTP split installer/transport, not the tests.
+# The APKs were assembled by Gradle before the emulator was started.
+mapfile -t app_apks < <(find apps/android/naxa-security/build/outputs/apk/debug -type f -name '*.apk')
+mapfile -t test_apks < <(find apps/android/naxa-security/build/outputs/apk/androidTest/debug -type f -name '*.apk')
+test "${#app_apks[@]}" = 1 && test "${#test_apks[@]}" = 1
+sha256sum "${app_apks[0]}" "${test_apks[0]}" > security-hardware-results/apk-sha256.txt
+timeout 900 adb install --no-streaming -r "${app_apks[0]}" 2>&1 | tee security-hardware-results/install-app.log
+grep -qx 'Success' <(tr -d '\r' < security-hardware-results/install-app.log)
+timeout 900 adb install --no-streaming -r -t "${test_apks[0]}" 2>&1 | tee security-hardware-results/install-test.log
+grep -qx 'Success' <(tr -d '\r' < security-hardware-results/install-test.log)
+runner=cm.naxa.naxasecurity.test/androidx.test.runner.AndroidJUnitRunner
+timeout 60 adb shell pm list instrumentation | tr -d '\r' | tee security-hardware-results/instrumentation-list.log
+grep -Fxq "instrumentation:$runner (target=cm.naxa.naxasecurity)" security-hardware-results/instrumentation-list.log
+timeout 900 adb shell am instrument -w -r -e class cm.naxa.naxasecurity.SecurityVirtualHardwareTest "$runner" 2>&1 | tee security-hardware-results/instrumentation.log
+python3 docs/naxa-security/contracts/hardware-lab/verify-instrumentation.py security-hardware-results/instrumentation.log security-hardware-results/android-junit.xml

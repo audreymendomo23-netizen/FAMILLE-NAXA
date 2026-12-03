@@ -1,0 +1,56 @@
+name: NAXA SECURITY — atomic backend release rehearsal
+on:
+  push:
+    branches: ['work/naxa-security-completion-20261128']
+    paths:
+      - 'docs/naxa-security/release-preflight/assemble-delta.py'
+      - 'docs/naxa-security/release-preflight/verify-rehearsal.py'
+      - 'docs/naxa-security/release-preflight/manifest.json'
+      - '.github/workflows/naxa-security-release-rehearsal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  rehearsal:
+    if: github.ref == 'refs/heads/work/naxa-security-completion-20261128'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: security_release_rehearsal
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready" --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: security_release_rehearsal
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Build immutable ordered delta
+        run: python3 docs/naxa-security/release-preflight/assemble-delta.py security-release-rehearsal
+      - name: Recreate existing SECURITY core in disposable PostgreSQL
+        run: psql -X -v ON_ERROR_STOP=1 -f docs/naxa-security/contracts/db-fixture.sql -f docs/naxa-security/contracts/backend-candidate.sql -f docs/naxa-security/contracts/operations-candidate.sql
+      - name: Execute atomic delta on isolated core only
+        run: psql -X -v ON_ERROR_STOP=1 -f security-release-rehearsal/security-delta-candidate.sql > security-release-rehearsal/apply.log 2>&1
+      - name: Verify structural completeness and access boundaries
+        run: |
+          psql -X -A -t -v ON_ERROR_STOP=1 -f docs/naxa-security/release-preflight/preflight.sql > security-release-rehearsal/metadata.json
+          python3 docs/naxa-security/release-preflight/verify-rehearsal.py security-release-rehearsal/metadata.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-backend-rehearsal-${{ github.sha }}
+          path: security-release-rehearsal/
+          if-no-files-found: error
+          retention-days: 14

@@ -12,3 +12,6 @@ Projet FAMILLE-NAXA actif, migration SECURITY 20261127224320 (core_and_operation
 3. Préparer le plan de migration versionné, restauration/retour arrière et preuve de récupération ; pas de migration de production depuis ces fichiers. Après décision de livraison sur preuves, appliquer seulement le delta SECURITY approuvé, vérifier chaque lot.
 4. Après publication statique et configuration authentifiée légitime : recetter l'origine exacte (SHA), authentification, droits, refus et parcours métier distants. Matériel physique toujours à part.
 Ce dossier est hors des filtres CI existants et n'étend pas le cahier des charges. La requête metadata n'est pas une recette métier supplémentaire.
+
+### Répétition atomique du delta
+`assemble-delta.py` vérifie les 38 fichiers contre le commit qualifié et assemble une seule transaction, protégée par un contrôle du socle exact. La CI `naxa-security-release-rehearsal.yml` recrée le socle dans PostgreSQL jetable et vérifie la couverture des relations/RPC et les accès anonymes. Les assertions métier existantes restent la référence. Le paquet est marqué REHEARSAL_ONLY ; pas de migration de production ni équivalence complète du socle distant démontrée.

@@ -19,3 +19,6 @@ Le run 46195417708 API 35 n'a pas atteint l'instrumentation : l'émulateur refus
 
 ### Reprise après c7f2d7bb
 Run 47087771264 : démarrage API 26 et 35 confirmé ; API 26 échoue à installer l'APK (ShellCommandUnresponsiveException), API 35 instrumentation crash avant le premier cas. Edge et caméra restent verts. Précompilation hors émulateur, ressources explicites, attente des services Android, limitation des workers Gradle et collecte du journal crash/system/mémoire. Même sept cas obligatoires, verdict inchangé. Causes applicatives non établies tant que les traces ne sont pas disponibles.
+
+### Après 47101165831
+API26 : UTP install split non responsive ; API35 : crash avant premier test. Précompilation insuffisante. Installation ADB non-streaming avec délais bornés, exécution directe de la même classe AndroidJUnitRunner, contrôle du protocole et XML dérivé de la preuve brute ; zéro test, skip, doublon ou crash restent rouges. Aucun matériel physique certifié.
