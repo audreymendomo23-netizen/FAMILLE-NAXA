@@ -294,6 +294,17 @@ test("B4-022 candidate commercial link uses existing stock and real preparation,
  const req=await guest("guest_order_create",{request_id:id(),lines:[{item_id:item,qty:1}],lat:4.05,lng:9.77,accuracy_m:20,location_method:"gps",expected_subtotal_xaf:2500,expected_fee_xaf:0,consent:true},token);assert.equal(req.status,200);
  const accept=write("mission_accept_order",{public_request_id:req.body.data.id});const m=await ok("connection_write",accept);assert.equal((await ok("connection_write",accept)).id,m.id);
  const order=await scalar("select order_id from zp_delivery_missions where id=$1",[m.id]);assert.ok(order);assert.equal(Number(await scalar("select available_qty from zp_menu_items where id=$1",[item])),2);
+ // Internal service-only matching contract: deliberately mismatched merchant proof never confirms.
+ const intent=await scalar("insert into zp_delivery_payment_intents(mission_id,org_id,site_id,channel,expected_xaf,merchant_phone,merchant_code,expires_at) values($1,$2,$3,'mtn_momo',2500,'237699123456','123456',now()+interval '1 hour') returning id",[m.id,org,site]);
+ const match=()=>scalar("select zp_delivery_match_sms_candidate($1)",[intent]);
+ assert.equal((await match()).status,"waiting_for_payer_declaration");
+ await db.query("insert into zp_delivery_payment_evidence(intent_id,source,channel,reference,amount_xaf,sms_sha256,payer_tail,merchant_tail,occurred_at) values($1,'shared_sms','mtn_momo',$2,2500,$3,'677123456','699123456',now())",[intent,id().replaceAll("-","").toUpperCase(),"a".repeat(64)]);
+ assert.equal((await match()).status,"waiting_for_merchant_sms");
+ await db.query("insert into zp_delivery_payment_evidence(intent_id,source,channel,reference,amount_xaf,sms_sha256,payer_tail,merchant_tail,occurred_at) select intent_id,'sms_receiver',channel,reference,2501,$2,payer_tail,merchant_tail,now() from zp_delivery_payment_evidence where intent_id=$1 and source='shared_sms'",[intent,"b".repeat(64)]);
+ assert.equal((await match()).status,"manual_review");
+ assert.equal(Number(await scalar("select count(*) from zp_delivery_payment_confirmations where intent_id=$1",[intent])),0);
+ assert.equal(Number(await scalar("select count(*) from zp_cash_receipts where order_id=$1",[order])),0);
+
  assert.notEqual((await b("connection_write",write("mission_prepare",{mission_id:m.id,next:"preparing"}))).status,200);
  await ok("line_advance",{order_id:order,item_id:item,next:"preparing"});await ok("connection_write",write("mission_prepare",{mission_id:m.id,next:"preparing"}));
  assert.notEqual((await b("connection_write",write("mission_prepare",{mission_id:m.id,next:"ready"}))).status,200);
