@@ -24,9 +24,9 @@ export function takeGoogleCallback({href,storage,now=Date.now()}){
  if(!url.searchParams.has('control_google'))return null;
  const raw=storage.getItem(slot);storage.removeItem(slot);
  let record;try{record=JSON.parse(raw??'null')}catch{}
- if(record?.linkUserId&&!uuid.test(record.linkUserId))throw Error('GOOGLE_ACCESS_DENIED');
- if(record&&url.searchParams.get('error_code')==='identity_already_exists')throw Error('GOOGLE_IDENTITY_COLLISION');
- if(url.pathname!=='/'||url.hash||!record||record.origin!==url.origin||record.expires<now||record.expires>now+lifetime||!/^([a-f0-9]{64})$/.test(record.verifier)||record.tx!=='1'||url.searchParams.getAll('control_google').length!==1||url.searchParams.get('control_google')!==record.tx||url.searchParams.getAll('code').length!==1||url.searchParams.has('error')||url.searchParams.has('error_code'))throw Error('GOOGLE_ACCESS_DENIED');
+ if(url.pathname!=='/'||url.hash||!record||record.origin!==url.origin||!Number.isFinite(record.expires)||record.expires<now||record.expires>now+lifetime||!/^([a-f0-9]{64})$/.test(record.verifier)||record.tx!=='1'||(record.linkUserId!=null&&!uuid.test(record.linkUserId))||url.searchParams.getAll('control_google').length!==1||url.searchParams.get('control_google')!==record.tx)throw Error('GOOGLE_ACCESS_DENIED');
+ if(record.linkUserId&&url.searchParams.get('error_code')==='identity_already_exists')throw Error('GOOGLE_IDENTITY_COLLISION');
+ if(url.searchParams.getAll('code').length!==1||url.searchParams.has('error')||url.searchParams.has('error_code'))throw Error('GOOGLE_ACCESS_DENIED');
  const code=url.searchParams.get('code');if(!code||code.length>512||!/^[A-Za-z0-9_-]+$/.test(code))throw Error('GOOGLE_ACCESS_DENIED');
  return {code,verifier:record.verifier,...(record.linkUserId?{linkUserId:record.linkUserId}:{})};
 }
