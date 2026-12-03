@@ -46,6 +46,11 @@ try{
  assert.equal(await page.getByRole('button',{name:'Comptes internes',exact:true}).count(),0);
  assert.equal(await page.getByRole('button',{name:'Reporting CRM',exact:true}).count(),0);
  assert.equal(verified,0);
+ await page.getByRole('button',{name:'Mes objectifs',exact:true}).click();
+ await page.getByRole('heading',{name:'Objectifs commerciaux mensuels'}).waitFor();
+ await page.getByText('155 ventes',{exact:true}).waitFor();
+ assert.equal(await page.getByRole('row').filter({hasText:'NAXA+'}).count(),1);
+ assert.equal(await page.getByText('20 prospects qualifiés',{exact:true}).count(),1);
  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();
  await login('admin@example.invalid',temporary);await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();
  await page.getByRole('button',{name:'Comptes internes',exact:true}).click();await page.getByRole('heading',{name:'Comptes internes',exact:true}).waitFor();
