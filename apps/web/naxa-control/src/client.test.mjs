@@ -17,3 +17,34 @@ test('BA commissions use only authenticated scoped read RPC',async()=>{let calls
 
 
 test('MFA code rejection is explicit without granting access or replacing the factor',async()=>{const calls=[];const c=createControlClient({url,key,fetcher:async(u,i)=>{calls.push(u);if(u.endsWith('/challenge'))return Response.json({id:factor});if(u.endsWith('/verify')){assert.deepEqual(JSON.parse(i.body),{challenge_id:factor,code:'123456'});return Response.json({error_code:'mfa_verification_failed'},{status:422});}throw Error('unexpected');}});await assert.rejects(c.verify('session',factor,'123456'),{message:'MFA_CODE_INVALID'});assert.equal(calls.length,2);});
+
+// Google OAuth must not replace server authorization or AAL2.
+test('Google PKCE returns an eligible session still requiring native MFA',async()=>{
+ const verifier='a'.repeat(64),calls=[];
+ const c=createControlClient({url,key,fetcher:async(u,i)=>{
+  const p=new URL(u);calls.push(p.pathname);
+  if(p.pathname.endsWith('/token')){assert.equal(p.searchParams.get('grant_type'),'pkce');assert.deepEqual(JSON.parse(i.body),{auth_code:'fixture-code',code_verifier:verifier});return Response.json({access_token:'fixture-aal1'});}
+  if(p.pathname.endsWith('/user'))return Response.json({app_metadata:{app_code:'naxa-control'},email_confirmed_at:'2026-01-01T00:00:00Z',identities:[{provider:'google'}],factors:[{id:factor,status:'verified',factor_type:'totp'}]});
+  if(p.pathname.endsWith('/naxa_control_mfa_enrollment_allowed'))return Response.json(true);
+  if(p.pathname.endsWith('/naxa_control_dashboard'))return new Response(null,{status:403});
+  throw Error('unexpected request');
+ }});
+ const s=await c.googleSession('fixture-code',verifier);assert.equal(s.token,'fixture-aal1');assert.equal(s.factors[0].id,factor);assert.equal(s.passwordReady,undefined);assert.equal(s.enrollmentSecret,undefined);await assert.rejects(c.dashboard(s.token));assert.equal(calls.length,4);
+});
+test('Google account without existing verified CONTROL identity or eligibility is denied and revoked',async()=>{
+ const base={app_metadata:{app_code:'naxa-control'},email_confirmed_at:'2026-01-01T00:00:00Z',identities:[{provider:'google'}],factors:[]};
+ for(const [identity,eligible] of [[{...base,app_metadata:{}},true],[{...base,email_confirmed_at:null},true],[{...base,identities:[{provider:'email'}]},true],[base,false]]){
+  let revoked=false,enroll=0;
+  const c=createControlClient({url,key,fetcher:async(u)=>{
+   const p=new URL(u).pathname;
+   if(p.endsWith('/token'))return Response.json({access_token:'fixture-aal1'});
+   if(p.endsWith('/user'))return Response.json(identity);
+   if(p.endsWith('/naxa_control_mfa_enrollment_allowed'))return Response.json(eligible);
+   if(p.endsWith('/logout')){revoked=true;return new Response(null,{status:204});}
+   if(p.endsWith('/factors'))enroll++;
+   throw Error('unexpected request');
+  }});
+  await assert.rejects(c.googleSession('fixture-code','a'.repeat(64)));assert.equal(revoked,true);assert.equal(enroll,0);
+ }
+});
+test('Google PKCE is unavailable for managed-password release',async()=>{const c=createControlClient({url,key,managedPasswords:true,fetcher:async()=>{throw Error('unexpected network')}});await assert.rejects(c.googleSession('fixture-code','a'.repeat(64)),{message:'GOOGLE_ACCESS_DENIED'});});
