@@ -77,7 +77,20 @@ internal val commercePages=listOf(PortalPage("loyalty","Fidélité et parrainage
  d.rows("zones").filter{x->(zoneFilter=="all"||(if(zoneFilter=="active")x.optBoolean("active") else !x.optBoolean("active")))&&listOf("label","instructions").any{x.optString(it).contains(zoneSearch.trim(),ignoreCase=true)}}.forEach{x->
  Text(x.optString("label")+" · "+x.optString("fee_xaf")+" FCFA · "+x.optString("instructions")+" · "+if(x.optBoolean("active"))t("Configurée","Configured")else t("Inactive","Inactive"))
  if(owner&&d.optBoolean("restaurant"))OutlinedButton(enabled=allowed,onClick={values=values+mapOf("label" to x.optString("label"),"instructions" to x.optString("instructions"),"fee_xaf" to x.optString("fee_xaf"),"zone_enabled" to if(x.optBoolean("active"))"yes" else "no")}){Text(t("Modifier la zone","Edit zone")+" : "+x.optString("label"))}
- };d.rows("members").filter{it.optBoolean("enabled")}.forEach{x->
+ };
+ if(d.optBoolean("restaurant")){
+ Text(t("Demandes client — non payées","Customer requests — unpaid"))
+ d.rows("public_requests").forEach{x->val id=x.optString("id");val status=x.optString("status")
+ Text(id+" · "+status+" · "+x.optString("total_xaf")+" FCFA")
+ Text(t("Sous-total","Subtotal")+" : "+x.optString("subtotal_xaf")+" FCFA · "+t("Frais","Fee")+" : "+x.optString("fee_xaf")+" FCFA")
+ x.rows("commercial_lines").forEach{line->Text(line.optString("name")+" × "+line.optString("qty"))}
+ if(owner&&status=="request_received"){
+ Button(enabled=allowed,onClick={write("mission_from_request",JSONObject().put("public_request_id",id))}){Text(t("Préparer une mission de simulation","Prepare rehearsal mission"))}
+ CommerceChoice(t("Motif de refus","Decline reason"),listOf("unavailable" to t("Articles indisponibles","Items unavailable"),"capacity" to t("Capacité insuffisante","Insufficient capacity"),"other" to t("Autre motif","Other reason")),v("decline_"+id),allowed){set("decline_"+id,it)}
+ OutlinedButton(enabled=allowed&&v("decline_"+id) in listOf("unavailable","capacity","other"),onClick={write("request_decline",JSONObject().put("public_request_id",id).put("reason",v("decline_"+id)))}){Text(t("Refuser la demande","Decline request"))}
+ }
+ }}
+ d.rows("members").filter{it.optBoolean("enabled")}.forEach{x->
  Text(t("Livreur affecté","Assigned courier")+" : "+x.optString("label"))
  if(owner&&d.optBoolean("restaurant"))OutlinedButton(enabled=allowed,onClick={write("courier_set",JSONObject().put("member_id",x.optString("id")).put("enabled",false))}){Text(t("Retirer l’affectation","Remove assignment")+" : "+x.optString("label"))}
  }
