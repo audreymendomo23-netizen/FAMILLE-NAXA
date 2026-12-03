@@ -43,3 +43,26 @@ partial("B6-013",async()=>{
  for(const [path,method,headers] of [["/gateway/login","GET",{}],["/zipple-business/snapshot","GET",{}],["/api/private","GET",{}],["/session/refresh","GET",{}],["/assets/private.js","GET",{authorization:"fixture"}],["/assets/main.js","POST",{}],["/assets/main.js","GET",{range:"fixture"}]])assert.equal(invoke(path,method,headers),undefined);
  assert.equal(await invoke("/assets/unlisted.js?private=fixture"),response);assert.equal(writes.length,0);assert.equal(fetches.length,1);
 });
+
+import {spawnSync} from "node:child_process";
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {fileURLToPath} from "node:url";
+import {packagePrice,upgradeProrata,giftMonthsAllowed} from "../../../../packages/billing-core/src/index.js";
+import {quote,referralWave,qualifiesFirstPayment} from "../contracts/zipple-policy.mjs";
+const readRepo=p=>readFileSync(new URL("../../../../"+p,import.meta.url),"utf8");
+const luma=hex=>{const rgb=hex.match(/../g).map(n=>parseInt(n,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};
+const contrast=(a,b)=>(Math.max(luma(a),luma(b))+.05)/(Math.min(luma(a),luma(b))+.05);
+partial("B6-010",()=>{const css=readRepo("apps/web/zipple/src/zipple.css");const g=css.match(/\.primary\{background:linear-gradient\(180deg,#([0-9a-f]{6}),#([0-9a-f]{6})\);color:#fff/i);assert.ok(g);for(const color of g.slice(1))assert.ok(contrast("ffffff",color)>=4.5);assert.ok(contrast("482817","FCF9F5")>=4.5);assert.ok(contrast("F1E4D8","30221c")>=4.5);assert.match(css,/\.recovery\{[^}]*color:var\(--ink\)/);});
+partial("B6-021",()=>{const root=mkdtempSync(join(tmpdir(),"zipple-diag-"));try{
+ const dir=join(root,"apps/android/zipple/build/outputs/androidTest-results/connected");mkdirSync(dir,{recursive:true});
+ writeFileSync(join(dir,"fixture.xml"),'<testsuite><testcase name="PRIVATE_TEST_NAME"><failure message="ZIPPLE_BULK2_STEP_FAILED: SECRET_VALUE 699123456">Caused by: java.lang.IllegalArgumentException; persisted table zone</failure></testcase></testsuite>');
+ const p=spawnSync("python3",[fileURLToPath(new URL("./local-diagnostics.py",import.meta.url))],{cwd:root,encoding:"utf8"});assert.equal(p.status,0,p.stderr);
+ assert.match(p.stdout,/ANDROID_FAILURE instrumented_step cause=IllegalArgumentException/);assert.match(p.stdout,/ANDROID_ASSERTION_LABEL persisted table zone/);assert.doesNotMatch(p.stdout,/PRIVATE_TEST_NAME|SECRET_VALUE|699123456/);
+}finally{rmSync(root,{recursive:true,force:true})}});
+partial("B6-025",()=>{const manifest=readRepo("apps/android/zipple/src/main/AndroidManifest.xml");assert.match(manifest,/android:allowBackup="false"/);assert.match(manifest,/android:usesCleartextTraffic="false"/);assert.match(manifest,/<provider[^>]*android:exported="false"/);
+ const permissions=[...manifest.matchAll(/<uses-permission android:name="([^"]+)"/g)].map(x=>x[1]).sort();assert.deepEqual(permissions,["android.permission.ACCESS_COARSE_LOCATION","android.permission.ACCESS_FINE_LOCATION","android.permission.INTERNET","android.permission.RECORD_AUDIO","android.permission.USE_BIOMETRIC"]);
+ const p=JSON.parse(readRepo("apps/web/zipple/package.json"));for(const n of ["qrcode","jspdf","tesseract.js","tesseract.js-core","@tesseract.js-data/fra","@tesseract.js-data/eng"])assert.match(p.dependencies[n],/^\d+\.\d+\.\d+$/);
+});
+partial("B6-030",()=>{for(const [plan,price] of [["ACCESS",5000],["PREMIUM",18000]])assert.equal(quote(plan,"annual").amount,packagePrice(price,12));assert.equal(upgradeProrata(5000,18000,0),0);assert.equal(giftMonthsAllowed(3,1),0);assert.equal(referralWave(5,"annual").rewardKind,"annual_extension_month");assert.equal(qualifiesFirstPayment({appId:"NAXA_SERVICES",serverVerified:true,firstPaid:true,status:"confirmed",amount:5000,eventId:"e",subscriptionId:"s",referrerOrg:"a",referredOrg:"b"}),false);});

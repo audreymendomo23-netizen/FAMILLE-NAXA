@@ -12,7 +12,7 @@ async function call(fn,action,body,token){
  const response=await fetch(base+"/functions/v1/"+fn+"/"+action,{method:"POST",redirect:"error",signal:AbortSignal.timeout(20000),headers:{origin:"https://zipple.test","content-type":"application/json",...(token?{authorization:"Bearer "+token}:{})},body:JSON.stringify({app_id:"ZIPPLE",...body})});
  return {status:response.status,body:await response.json()};
 }
-async function fixture(){
+async function fixture({sponsorCode=null,cadence="monthly",paid=true}={}){
  const org=id(),site=id(),member=id(),login="qa-"+id(),email=id()+"@example.test",password="Fixture-"+id()+"-Aa9!";
  const created=await fetch(base+"/auth/v1/admin/users",{method:"POST",headers:{apikey:service,authorization:"Bearer "+service,"content-type":"application/json"},body:JSON.stringify({email,password,email_confirm:true})});assert.ok(created.ok,"local Auth fixture");
  const user=(await created.json()).id;
@@ -22,11 +22,12 @@ async function fixture(){
  const auth=await call("zipple-n1","login",{identifier:login,password});assert.equal(auth.status,200);
  const b=(action,body={})=>call("zipple-business",action,{site_id:site,...body},auth.body.access_token);
  const ok=async(action,body={})=>{const response=await b(action,body);assert.equal(response.status,200,action+" "+String(response.body.error??""));return response.body.data};
- const premium=await ok("quote",{plan:"PREMIUM",cadence:"monthly",provider:"mtn_momo",request_id:id()});
- await scalar("select zp_confirm_subscription($1,'mtn_momo',$2,18000,'XAF')",[premium.id,id()]);
- await ok("mode",{space:"restaurant",bar:true,delivery:false});
+ if(sponsorCode)await ok("workspace_write",{operation:"professional_referral_attach",request_id:id(),payload:{code:sponsorCode}});
+ const premium=await ok("quote",{plan:"PREMIUM",cadence,provider:"mtn_momo",request_id:id()});
+ const confirm=async()=>scalar("select zp_confirm_subscription($1,'mtn_momo',$2,$3,'XAF')",[premium.id,id(),cadence==="annual"?180000:18000]);
+ if(paid){await confirm();await ok("mode",{space:"restaurant",bar:true,delivery:false});}
  const makeOrder=async()=>{const item=await ok("menu_add",{name:"QA plat "+id(),post:"kitchen",price_xaf:500,qty:3});const order=await ok("order_create",{channel:"counter",request_id:id(),lines:[{item_id:item,qty:1}]});return {item,order:order.id}};
- return {org,site,member,token:auth.body.access_token,b,ok,makeOrder};
+ return {org,site,member,login,password,token:auth.body.access_token,b,ok,makeOrder,premium,confirm};
 }
 async function denied(b,action,body,code){const r=await b(action,body);assert.equal(r.status,409,action);assert.equal(r.body.error,code)}
 test("B2-019 legal and illegal line transitions, repeated action",async()=>{
@@ -320,4 +321,48 @@ test("B4-013 annual subscription continuity and immutable paid period",async()=>
  assert.equal(Number(await scalar("select count(*) from zp_subscription_periods where org_id=$1",[f.org])),2);
  assert.equal(await scalar("select zp_paid_plan($1)",[f.org]),"PREMIUM");
  console.log("ZIPPLE_QA_CASE_PARTIAL B4-013 ANNUAL_PERIOD_CONTINUITY_PASS");
+});
+
+test("B4-014 professional referral real Edge code, first-paid threshold, annual extension and replay",async()=>{
+ const sponsor=await fixture({cadence:"annual"});
+ const issue={operation:"professional_referral_issue",request_id:id(),payload:{}};
+ await sponsor.ok("workspace_write",issue);await sponsor.ok("workspace_write",issue);
+ await sponsor.ok("workspace_write",{...issue,request_id:id()});
+ const code=await scalar("select code from zp_professional_referral_codes where org_id=$1",[sponsor.org]);
+ assert.match(code,/^ZPR-[A-F0-9]{32}$/);
+ assert.equal(Number(await scalar("select count(*) from zp_professional_referral_codes where org_id=$1",[sponsor.org])),1);
+ assert.notEqual((await sponsor.b("workspace_write",{operation:"professional_referral_attach",request_id:id(),payload:{code}})).status,200);
+ const prior=await scalar("select ends_at::text from zp_subscription_periods where org_id=$1 order by ends_at desc limit 1",[sponsor.org]);
+ const unpaid=await fixture({sponsorCode:code,paid:false});
+ assert.equal(await scalar("select qualified_intent from zp_referral_links where referred_org=$1",[unpaid.org]),null);
+ for(let n=1;n<=10;n++){
+  const child=await fixture({sponsorCode:code});
+  assert.equal(await scalar("select qualified_intent from zp_referral_links where referred_org=$1",[child.org]),child.premium.id);
+  const attach={operation:"professional_referral_attach",request_id:id(),payload:{code}};
+  await child.ok("workspace_write",attach);await child.ok("workspace_write",attach);
+  if(n===4||n===5||n===10){
+   const result=await sponsor.ok("referral_claim");
+   assert.equal(Number(result),n===4?0:1);
+   assert.equal(Number(await sponsor.ok("referral_claim")),0);
+   assert.equal(Number(await scalar("select count(*) from zp_referral_rewards where org_id=$1",[sponsor.org])),Math.floor(n/5));
+  }
+ }
+ const periods=(await db.query("select p.cadence,p.starts_at::text as start,p.ends_at::text as finish,((p.starts_at at time zone 'Africa/Douala')+interval '1 month') at time zone 'Africa/Douala'=p.ends_at as exact_month from zp_referral_rewards r join zp_subscription_periods p on p.id=r.period_id where r.org_id=$1 order by r.wave",[sponsor.org])).rows;
+ assert.equal(periods.length,2);assert.equal(periods[0].start,prior);assert.equal(periods[1].start,periods[0].finish);assert.ok(periods.every(p=>p.cadence==="annual"&&p.exact_month));
+ console.log("ZIPPLE_QA_CASE_PARTIAL B4-014 PROFESSIONAL_REFERRAL_EDGE_THRESHOLD_PASS");
+});
+test("B6-017 actual business scope rotation and revocation with remembered session",async()=>{
+ const f=await fixture(),other=await fixture();
+ const auth=await call("zipple-n1","login",{identifier:f.login,password:f.password,remember_device:true});assert.equal(auth.status,200);assert.ok(auth.body.refresh_token);
+ const req=(token,site=f.site)=>call("zipple-business","snapshot",{site_id:site},token);
+ assert.equal((await req(auth.body.access_token)).status,200);
+ assert.equal((await req(auth.body.access_token,other.site)).status,403);
+ const rotated=await call("zipple-n1","refresh",{refresh_token:auth.body.refresh_token});assert.equal(rotated.status,200);assert.ok(rotated.body.refresh_token);
+ assert.equal((await call("zipple-n1","refresh",{refresh_token:auth.body.refresh_token})).status,401);
+ assert.equal((await req(auth.body.access_token)).status,403);
+ assert.equal((await req(rotated.body.access_token)).status,200);
+ assert.equal((await call("zipple-n1","logout",{},rotated.body.access_token)).status,200);
+ assert.equal((await req(rotated.body.access_token)).status,403);
+ assert.equal((await call("zipple-n1","refresh",{refresh_token:rotated.body.refresh_token})).status,401);
+ console.log("ZIPPLE_QA_CASE_PARTIAL B6-017 BUSINESS_SESSION_ROTATE_REVOKE_PASS");
 });
