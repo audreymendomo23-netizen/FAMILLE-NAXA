@@ -207,18 +207,31 @@ declare m public.zp_members;s record;begin
 end $lock$;
 revoke all on function zipple_backup_private.lock_catalog(text,uuid) from public,anon,authenticated;
 grant execute on function zipple_backup_private.lock_catalog(text,uuid) to service_role;
+-- STABLE keeps all catalog reads on the snapshot of the calling SQL statement.
+-- Taking a backup or previewing it must not lock out other sites' writes.
+create function zipple_backup_private.read_site(p_org uuid,p_site uuid) returns jsonb
+language plpgsql stable security invoker set search_path=pg_catalog,public as $read$
+declare entry record;snapshot jsonb:='{}';rows jsonb;
+begin
+ for entry in select * from zipple_backup_private.catalog() order by ord loop
+  execute format('select coalesce(jsonb_agg(to_jsonb(x) order by to_jsonb(x)::text),''[]''::jsonb) from public.%I x where %s',entry.t,entry.scope_sql)
+  into rows using p_org,p_site;
+  snapshot:=snapshot||jsonb_build_object(entry.t,rows);
+  if octet_length(snapshot::text)>5000000 then raise exception 'BACKUP_CAPACITY';end if;
+ end loop;
+ return snapshot;
+end $read$;
+revoke all on function zipple_backup_private.read_site(uuid,uuid) from public,anon,authenticated;
+grant execute on function zipple_backup_private.read_site(uuid,uuid) to service_role;
+
 create function public.zp_business_backup(p_access text,p_site uuid,p_op text,p_payload jsonb)
 returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $bk$
-declare m public.zp_members;s record;snap jsonb:='{}';live jsonb;rows jsonb;h text;mid uuid;row_data jsonb;missing int:=0;existing int:=0;n int;inserted int:=0;counts jsonb:='{}';blocked jsonb:='[]';raw text;
+declare m public.zp_members;s record;snap jsonb;live_site jsonb;live jsonb;h text;mid uuid;row_data jsonb;missing int:=0;existing int:=0;n int;inserted int:=0;counts jsonb:='{}';blocked jsonb:='[]';raw text;
 begin
  m:=public.zp_erp_actor(p_access,p_site);if m.role_code<>'promoteur' then raise exception 'DENIED';end if;
- if p_op not in ('snapshot','preview','restore') or jsonb_typeof(p_payload) is distinct from 'object' then raise exception 'INVALID_INPUT';end if;
- perform zipple_backup_private.lock_catalog(p_access,p_site);
+ if p_op is null or p_op not in ('snapshot','preview','restore') or jsonb_typeof(p_payload) is distinct from 'object' then raise exception 'INVALID_INPUT';end if;
  if p_op='snapshot' then
- for s in select * from zipple_backup_private.catalog() order by ord loop
- execute format('select coalesce(jsonb_agg(to_jsonb(x) order by to_jsonb(x)::text),''[]''::jsonb) from public.%I x where %s',s.t,s.scope_sql) into rows using m.org_id,p_site;
- snap:=snap||jsonb_build_object(s.t,rows);if octet_length(snap::text)>5000000 then raise exception 'BACKUP_CAPACITY';end if;
- end loop;
+ snap:=zipple_backup_private.read_site(m.org_id,p_site);
  raw:=snap::text;h:=encode(sha256(convert_to(raw,'UTF8')),'hex');
  insert into public.zp_business_backup_manifests(org_id,site_id,member_id,digest) values(m.org_id,p_site,m.id,h) on conflict(org_id,site_id,digest) do nothing;
  select id into mid from public.zp_business_backup_manifests where org_id=m.org_id and site_id=p_site and digest=h;
@@ -229,9 +242,14 @@ begin
  h:=encode(sha256(convert_to(raw,'UTF8')),'hex');mid:=(p_payload->>'manifest_id')::uuid;
  if h is distinct from p_payload->>'digest' or not exists(select 1 from public.zp_business_backup_manifests where id=mid and org_id=m.org_id and site_id=p_site and digest=h) then raise exception 'DOCUMENT_INTEGRITY';end if;
  snap:=raw::jsonb;if jsonb_typeof(snap) is distinct from 'object' or (select count(*) from jsonb_object_keys(snap))<>(select count(*) from zipple_backup_private.catalog()) then raise exception 'INVALID_INPUT';end if;
+ if p_op='restore' then
+  if p_payload->'confirmed' is distinct from 'true'::jsonb then raise exception 'INVALID_INPUT';end if;
+  perform zipple_backup_private.lock_catalog(p_access,p_site);
+ end if;
+ live_site:=zipple_backup_private.read_site(m.org_id,p_site);
  for s in select * from zipple_backup_private.catalog() order by ord loop
  if jsonb_typeof(snap->s.t) is distinct from 'array' then raise exception 'INVALID_INPUT';end if;
- execute format('select coalesce(jsonb_agg(to_jsonb(x)),''[]''::jsonb) from public.%I x where %s',s.t,s.scope_sql) into live using m.org_id,p_site;
+ live:=live_site->s.t;
  if exists(select 1 from jsonb_array_elements(live) l where not exists(select 1 from jsonb_array_elements(snap->s.t) a where a.value=l.value)) then
  return jsonb_build_object('restore_allowed',false,'reason','newer_or_changed_data','collection',s.t,'restored',0);end if;
  n:=jsonb_array_length(snap->s.t)-jsonb_array_length(live);if n<0 then raise exception 'DOCUMENT_INTEGRITY';end if;
@@ -240,17 +258,17 @@ begin
  end loop;
  if jsonb_array_length(blocked)>0 then return jsonb_build_object('restore_allowed',false,'reason','operational_reconciliation_required','blocked',blocked,'collections',counts,'missing',missing,'existing',existing,'restored',0);end if;
  if p_op='preview' then return jsonb_build_object('restore_allowed',true,'missing',missing,'existing',existing,'collections',counts,'restored',0);end if;
- if p_payload->'confirmed' is distinct from 'true'::jsonb then raise exception 'INVALID_INPUT';end if;
  for s in select * from zipple_backup_private.catalog() where restorable order by ord loop
- execute format('select coalesce(jsonb_agg(to_jsonb(x)),''[]''::jsonb) from public.%I x where %s',s.t,s.scope_sql) into live using m.org_id,p_site;
+ live:=live_site->s.t;
  for row_data in select a.value from jsonb_array_elements(snap->s.t) a where not exists(select 1 from jsonb_array_elements(live) l where l.value=a.value) loop
  if row_data->>'org_id' is distinct from m.org_id::text or row_data->>'site_id' is distinct from p_site::text then raise exception 'DENIED';end if;
  execute format('insert into public.%I select * from jsonb_populate_record(null::public.%I,$1)',s.t,s.t) using row_data;inserted:=inserted+1;
  end loop;
  end loop;
  -- Validate all collections again, not just the ones written. Constraints stay enabled.
+ live_site:=zipple_backup_private.read_site(m.org_id,p_site);
  for s in select * from zipple_backup_private.catalog() order by ord loop
- execute format('select coalesce(jsonb_agg(to_jsonb(x)),''[]''::jsonb) from public.%I x where %s',s.t,s.scope_sql) into live using m.org_id,p_site;
+ live:=live_site->s.t;
  if jsonb_array_length(live)<>jsonb_array_length(snap->s.t) or exists(select 1 from jsonb_array_elements(snap->s.t) a where not exists(select 1 from jsonb_array_elements(live) l where l.value=a.value)) then raise exception 'DOCUMENT_INTEGRITY';end if;
  end loop;
  if inserted<>missing then raise exception 'DOCUMENT_INTEGRITY';end if;

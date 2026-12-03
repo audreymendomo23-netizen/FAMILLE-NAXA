@@ -199,6 +199,7 @@
         "guest_support_read",
         "guest_support_create",
         "guest_loyalty_attach",
+        "guest_delivery_payment",
         "finance_backup_manifest",
         "finance_backup_export",
         "finance_backup_restore",

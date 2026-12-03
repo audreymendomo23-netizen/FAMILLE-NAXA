@@ -14,39 +14,71 @@ function feedbackPost(v){if(typeof v==="string"&&v.startsWith("sub:")&&uuid.test
 function amount(v,min=0){if(!integer(v,min,2147483647))invalid();return v}
 function lineItems(v){if(!Array.isArray(v)||!v.length||v.length>50)invalid();return v.map(x=>{if(!isObject(x)||!integer(x.qty,1,1000))invalid();if(x.note!==undefined&&(typeof x.note!=="string"||x.note.length>500))invalid();return {item_id:id(x.item_id),qty:x.qty,...(x.note?{note:x.note.trim()}: {}),...(x.choices===undefined?{}:{choices:formulaChoices(x.choices)})}})}
 function formulaChoices(v){if(!Array.isArray(v)||v.length>10)invalid();return v.map(x=>{if(!isObject(x))invalid();return {group_id:id(x.group_id),component_id:id(x.component_id)}})}
-// NAXA src/lib/promoteurPaymentSms.ts: deterministic merchant credit formats, FR/EN.
-function parseMerchantSms(raw,channel,sender){
- if(typeof raw!=="string"||raw.trim().length<12||raw.length>8000)invalid();
- if(sender!==(channel==="orange_money"?"OrangeMoney":"MobileMoney"))invalid();
- const t=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\u00a0/g," ").toLowerCase().replace(/\s+/g," ").trim();
- let amountText,ref,payer,merchant=null,occurred=null;
- if(channel==="orange_money"){
-  const m=t.match(/payment de ([0-9]{8,15})\s+.+?\s+par ([0-9]{8,15})\s+.+?\s+reussi[.]?\s+informations detaillees:\s*id transaction:\s*([a-z0-9.]+),\s*montant transaction:\s*([0-9][0-9 .,]*)\s*fcfa/);
-  if(!m)invalid();merchant=m[1];payer=m[2];ref=m[3];amountText=m[4];
- }else{
-  const m=t.match(/(?:vous avez recu|you have received) ([0-9][0-9 .,]*)\s*(?:xaf|fcfa)\s+(?:de|from)\s+.+?\(([0-9]{8,15})\)\s+(?:sur votre compte mobile money|to your mobile money account)\s+(?:a|at)\s+(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})/);
-  const r=t.match(/(?:financial transaction id|identifiant de transaction financiere)\s*:\s*([a-z0-9-]+)/);
-  if(!m||!r)invalid();amountText=m[1];payer=m[2];ref=r[1];const dt=new Date(m[3].replace(" ","T")+"+01:00");if(!Number.isFinite(dt.getTime()))invalid();occurred=dt.toISOString();
- }
- const amt=Number(amountText.replace(/[^\d]/g,"")),reference=ref.toUpperCase().replace(/[^A-Z0-9]/g,"");
- if(!integer(amt,1,2147483647)||! /^[A-Z0-9]{5,120}$/.test(reference)||payer.length<9||(merchant&&merchant.length<9))invalid();
- return {p_channel:channel,p_reference:reference,p_amount:amt,p_payer_tail:payer.slice(-9),p_merchant_tail:merchant?merchant.slice(-9):null,p_provider_at:occurred};
+// NAXA src/lib/promoteurPaymentSms.ts: deterministic Orange Money and MTN MoMo formats.
+function normalizePaymentSms(raw) {
+  if (typeof raw !== "string" || raw.trim().length < 12 || raw.length > 8000) invalid();
+  const value = raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+  if (/\b(?:otp|pin|code (?:secret|confidentiel|de verification|a usage unique))\s*(?:(?:est|is)\s*)?[:=-]?\s*\d+\b/.test(value)) invalid();
+  return value;
 }
-function parsePayerSms(raw,channel){
- if(typeof raw!=="string"||raw.trim().length<12||raw.length>8000)invalid();
- const t=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\u00a0/g," ").toLowerCase().replace(/\s+/g," ").trim();
- let a,r,payer=null,merchant=null,occurred=null;
- if(channel==="orange_money"){
-  const m=t.match(/paiement de (.+?) reussi par ([0-9]{8,15})\s+[^.]*[.]?\s*id transaction:\s*([a-z0-9.]+),\s*montant:\s*([0-9][0-9 .,]*)\s*fcfa/);
-  if(!m||m[2].length<9)invalid();payer=m[2].slice(-9);r=m[3];a=m[4];
- }else{
-  const m=t.match(/(?:votre paiement|your payment) de? ?([0-9][0-9 .,]*)\s*(?:xaf|fcfa)\s+(?:a|to)\s+.+?\(([0-9]{8,15})\)\s+(?:a ete finalise a|was (?:successfully )?completed at|was successful at)\s+(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})/);
-  const ref=t.match(/(?:identifiant de transaction financiere|financial transaction id)\s*:\s*([a-z0-9-]+)/);
-  if(!m||!ref||m[2].length<9)invalid();a=m[1];merchant=m[2].slice(-9);r=ref[1];const dt=new Date(m[3].replace(" ","T")+"+01:00");if(!Number.isFinite(dt.getTime()))invalid();occurred=dt.toISOString();
- }
- const amount=Number(a.replace(/[^\d]/g,"")),reference=r.toUpperCase().replace(/[^A-Z0-9]/g,"");
- if(!integer(amount,1,2147483647)||! /^[A-Z0-9]{5,120}$/.test(reference))invalid();
- return {channel,amount,reference,payer_tail:payer,merchant_tail:merchant,occurred_at:occurred};
+
+function paymentSmsAmount(raw) {
+  const value = raw.trim();
+  // Accept whole FCFA with optional consistent thousands grouping.
+  if (!/^(?:\d+|[1-9]\d{0,2}([ .,])\d{3}(?:\1\d{3})*)$/.test(value)) invalid();
+  return amount(Number(value.replace(/[ .,]/g, "")), 1);
+}
+
+function paymentSmsReference(raw) {
+  const reference = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!/^[A-Z0-9]{5,120}$/.test(reference)) invalid();
+  return reference;
+}
+
+function paymentSmsProviderTime(raw) {
+  const localTime = raw.replace(" ", "T");
+  const calendarCheck = new Date(localTime + "Z");
+  if (!Number.isFinite(calendarCheck.getTime()) || calendarCheck.toISOString().slice(0, 19) !== localTime) invalid();
+  return new Date(localTime + "+01:00").toISOString();
+}
+
+function parseMerchantSms(raw, channel, sender) {
+  if (sender !== (channel === "orange_money" ? "OrangeMoney" : "MobileMoney")) invalid();
+  const value = normalizePaymentSms(raw);
+  if (channel === "orange_money") {
+    const match = value.match(/payment de ([0-9]{8,15})\s+.+?\s+par ([0-9]{8,15})\s+.+?\s+reussi[.]?\s+informations detaillees:\s*id transaction:\s*([a-z0-9.]+),\s*montant transaction:\s*([0-9][0-9 .,]*)\s*fcfa\b/);
+    if (!match || match[1].length < 9 || match[2].length < 9) invalid();
+    return {
+      p_channel: channel, p_reference: paymentSmsReference(match[3]), p_amount: paymentSmsAmount(match[4]),
+      p_payer_tail: match[2].slice(-9), p_merchant_tail: match[1].slice(-9), p_provider_at: null,
+    };
+  }
+  const match = value.match(/(?:vous avez recu|you have received) ([0-9][0-9 .,]*)\s*(?:xaf|fcfa)\s+(?:de|from)\s+.+?\(([0-9]{8,15})\)\s+(?:sur votre compte mobile money|to your mobile money account)\s+(?:a|at)\s+(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})(?=$|\s|[.,;](?:\s|$))/);
+  const reference = value.match(/(?:financial transaction id|identifiant de transaction financiere)\s*:\s*([a-z0-9-]+)(?=$|\s|[.,;](?:\s|$))/);
+  if (!match || !reference || match[2].length < 9) invalid();
+  return {
+    p_channel: channel, p_reference: paymentSmsReference(reference[1]), p_amount: paymentSmsAmount(match[1]),
+    p_payer_tail: match[2].slice(-9), p_merchant_tail: null, p_provider_at: paymentSmsProviderTime(match[3]),
+  };
+}
+
+function parsePayerSms(raw, channel) {
+  const value = normalizePaymentSms(raw);
+  if (channel === "orange_money") {
+    const match = value.match(/paiement de (.+?) reussi par ([0-9]{8,15})\s+[^.]*[.]?\s*id transaction:\s*([a-z0-9.]+),\s*montant:\s*([0-9][0-9 .,]*)\s*fcfa\b/);
+    if (!match || match[2].length < 9) invalid();
+    return {
+      channel, amount: paymentSmsAmount(match[4]), reference: paymentSmsReference(match[3]),
+      payer_tail: match[2].slice(-9), merchant_tail: null, occurred_at: null,
+    };
+  }
+  const match = value.match(/(?:votre paiement de|your payment(?: of)?)\s+([0-9][0-9 .,]*)\s*(?:xaf|fcfa)\s+(?:a|to)\s+.+?\(([0-9]{8,15})\)\s+(?:a ete finalise a|was (?:successfully )?completed at|was successful at)\s+(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})(?=$|\s|[.,;](?:\s|$))/);
+  const reference = value.match(/(?:identifiant de transaction financiere|financial transaction id)\s*:\s*([a-z0-9-]+)(?=$|\s|[.,;](?:\s|$))/);
+  if (!match || !reference || match[2].length < 9) invalid();
+  return {
+    channel, amount: paymentSmsAmount(match[1]), reference: paymentSmsReference(reference[1]),
+    payer_tail: null, merchant_tail: match[2].slice(-9), occurred_at: paymentSmsProviderTime(match[3]),
+  };
 }
 const publicActions=new Set(["guest_open","guest_menu","guest_order_create","guest_order_read","guest_receipt","guest_feedback","guest_served","guest_post_feedback","guest_support_read","guest_support_create","guest_loyalty_attach","guest_delivery_payment"]);
 const professionalActions=new Set(["quote","referral_claim","snapshot","mode","menu_add","table_create","table_open","table_close","order_create","line_advance","delay","cancel","cash_open","cash_record","cash_close","cash_desks_snapshot","cash_desk_add","cash_desk_open","cash_record_mixed","split_snapshot","split_collect","cash_outflows_snapshot","cash_outflow_record","treasury_snapshot","treasury_reconcile","commercial_snapshot","credit_note_record","sale_return_record","erp_snapshot","ledger_snapshot","ledger_mapping_snapshot","ledger_mapping_set","ledger_post_mapped","ledger_account_add","ledger_post","ledger_post_split","ledger_correct","ledger_classify","ledger_statement","ledger_group_statement","ledger_close","ingredient_add","lot_receive","conversion_add","lot_receive_converted","recipe_define","recipe_revise","direct_sale_set","direct_sale_snapshot","produce","intermediate_snapshot","intermediate_convert","offline_erp_apply","erp_review_snapshot","erp_review_discard","braise_snapshot","weighted_rule_set","weighted_produce","weighted_snapshot","braise_measure","braise_discard","preparation_expiry_snapshot","preparation_expiry_set","preparation_expiry_discard","expense_record","finance_documents_snapshot","finance_backup_manifest","finance_backup_export","finance_backup_restore","business_backup_snapshot","business_backup_preview","business_backup_restore","finance_document_add","finance_document_read","finance_document_review","supplier_add","purchase_create","purchase_batch_create","purchase_create_converted","purchase_receive_converted","purchase_conversion_snapshot","purchase_receive","supplier_pay","count_lot","erp_control_snapshot","erp_control_set","purchase_decide","purchase_receive_checked","expense_submit","expense_decide","expense_apply","supplier_return_snapshot","supplier_return","supplier_refund","tax_snapshot","tax_rule_set","tax_report","inventory_gain_snapshot","inventory_gain_request","inventory_gain_decide","procurement_snapshot","customer_add","customer_attach","followup_create","followup_complete","crm_snapshot","credit_snapshot","credit_account_add","credit_authorize","credit_collect","credit_limit_revise","credit_followup","transfer_snapshot","prepared_transfer_snapshot","prepared_transfer_request","prepared_transfer_decide","prepared_transfer_dispatch","prepared_transfer_receive","transfer_request","transfer_decide","transfer_dispatch","transfer_receive","container_account","container_move","container_snapshot","container_finance_record","pilotage","zone_add","table_config","reserve_table","reservation_transition","catalog_update","floor_snapshot","station_grant","substation_configure","substation_assign","substation_grant","substation_snapshot","station_snapshot","station_availability","table_bill","table_rotate_qr","formula_define","formula_snapshot","group_pay","pickup_create","waitlist_add","waitlist_transition","category_set","catalog_channels","price_schedule","catalog_rules","formula_groups_define","capacity_set","capacity_snapshot","order_priority","call_number","operational_grant","bill_transfer","station_limit","catalog_base_set","station_window","no_show","order_support_snapshot","order_support_reply","attendance_record","attendance_snapshot","workspace_snapshot","workspace_write","loyalty_snapshot","loyalty_write","connection_snapshot","connection_write","hr_snapshot","hr_write"]);

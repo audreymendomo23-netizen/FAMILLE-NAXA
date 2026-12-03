@@ -452,6 +452,30 @@ test("N2 through N4 real PostgreSQL: reuse commercial policy, isolation, stock a
  assert.deepEqual(transferIds(sourceArchive),[prepTransfer]);
  assert.deepEqual(transferIds(destinationArchive),[prepTransfer]);
  assert.deepEqual(transferIds(unrelatedArchive),[]);
+ // Another organization can keep processing purchases during a read-only archive operation.
+ const concurrentSupplier=await scalar("select zp_supplier_add($1,$2,'Fournisseur autre organisation','','',30)",[b.access,b.site]);
+ const concurrentWrite=await db.connect();
+ const archiveClient=await db.connect();
+ const callArchive=async(op,payload)=>Object.values((await archiveClient.query(
+  "select zp_business_backup($1,$2,$3,$4)",[a.access,a.site,op,JSON.stringify(payload)]
+ )).rows[0])[0];
+ try{
+  await concurrentWrite.query("begin");
+  await concurrentWrite.query("update zp_suppliers set name='Écriture concurrente' where id=$1",[concurrentSupplier]);
+  await archiveClient.query("set role service_role");
+  const concurrentSnapshot=await callArchive("snapshot",{});
+  assert.equal(concurrentSnapshot.digest,sourceArchive.digest);
+  assert.equal(concurrentSnapshot.records_text,sourceArchive.records_text);
+  assert.ok(!JSON.parse(concurrentSnapshot.records_text).zp_suppliers.some(row=>row.id===concurrentSupplier));
+  assert.equal((await callArchive("preview",sourceArchive)).restore_allowed,true);
+  await assert.rejects(callArchive("restore",{...sourceArchive,confirmed:true}),{code:"55P03"});
+ }finally{
+  await archiveClient.query("reset role");
+  archiveClient.release();
+  await concurrentWrite.query("rollback");
+  concurrentWrite.release();
+ }
+ console.log("ZIPPLE_BUSINESS_BACKUP_LIVE_ACTIVITY_PASS");
  await assert.rejects(backup(b.access,b.site,"preview",sourceArchive),/DENIED/);
  await assert.rejects(backup(a.access,a.site,"preview",{...sourceArchive,records_text:sourceArchive.records_text+" "}),/DOCUMENT_INTEGRITY/);
  await db.query("delete from zp_suppliers where id=$1",[supplierToRestore]);
@@ -459,6 +483,8 @@ test("N2 through N4 real PostgreSQL: reuse commercial policy, isolation, stock a
  assert.equal(restorationPlan.restore_allowed,true);
  assert.equal(restorationPlan.collections.zp_suppliers,1);
  await assert.rejects(backup(a.access,a.site,"restore",sourceArchive),/INVALID_INPUT/);
+ await assert.rejects(backup(a.access,a.site,null,{...sourceArchive,confirmed:true}),/INVALID_INPUT/);
+ assert.equal(await scalar("select count(*)::int from zp_suppliers where id=$1",[supplierToRestore]),0);
  const restoredArchive=await backup(a.access,a.site,"restore",{...sourceArchive,confirmed:true});
  assert.equal(restoredArchive.restored,1);
  assert.equal(restoredArchive.notifications_replayed,false);

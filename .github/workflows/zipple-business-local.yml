@@ -1,7 +1,7 @@
 name: ZIPPLE business — real local Supabase
 on:
   push:
-    branches: [work/zipple-completion-20261126]
+    branches: [work/zipple-ci-20261203]
     paths:
       - "docs/apps/zipple/BULK_GLOBAL_REQUALIFICATION.md"
       - "docs/apps/zipple/n2-n5/**"
