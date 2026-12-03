@@ -29,10 +29,40 @@ create table storage.objects(id uuid primary key,bucket_id text references stora
 alter table storage.objects enable row level security;
 insert into auth.users values ('11111111-1111-4111-8111-111111111111'),('22222222-2222-4222-8222-222222222222');
 SQL
- for m in schema.sql schema-extension.sql private-storage.sql invitation-links.sql; do psql -X -v ON_ERROR_STOP=1 -d "$d" -f "$base/$m"; done
+ if [ "$d" = cotiz_backup_source ]; then
+  # Reproduce the actual hosted migration baseline (01,03,04 differ only in comments or are identical).
+  psql -X -v ON_ERROR_STOP=1 -d "$d" -f "$base/schema.sql"
+  psql -X -v ON_ERROR_STOP=1 -d "$d" -f docs/cotiz/deployment/legacy-02-schema-extension.sql
+  psql -X -v ON_ERROR_STOP=1 -d "$d" -f "$base/private-storage.sql"
+  psql -X -v ON_ERROR_STOP=1 -d "$d" -f "$base/capacity-and-suspended-history.sql"
+  # Synthetic old evidence survives the upgrade without fabricating a digest.
+  psql -X -v ON_ERROR_STOP=1 -d "$d" <<'LEGACY'
+insert into auth.users values ('99999999-9999-4999-8999-999999999999');
+insert into public.cz_b1_profiles(id,phone,name,consent_version) values ('99999999-9999-4999-8999-999999999999','fixture-legacy','Fixture legacy','fixture');
+insert into public.cz_b1_kyc(id,member_id) values ('99999999-9999-4999-8999-999999999998','99999999-9999-4999-8999-999999999999');
+insert into public.cz_b1_kyc_documents(id,dossier_id,kind,object_key) values ('99999999-9999-4999-8999-999999999997','99999999-9999-4999-8999-999999999998','front','fixture/legacy');
+LEGACY
+  psql -X -v ON_ERROR_STOP=1 -d "$d" -f docs/cotiz/deployment/b1-hosted-delta.candidate.sql
+  psql -X -v ON_ERROR_STOP=1 -d "$d" <<'LEGACY'
+do $
+begin
+ if not exists(select 1 from public.cz_b1_kyc_documents where id='99999999-9999-4999-8999-999999999997' and object_key='fixture/legacy' and sha256 is null and mime is null and bytes is null and retired_at is null) then raise exception 'legacy evidence lost or altered'; end if;
+ if to_regprocedure('public.cz_b1_document_attach(uuid,uuid,uuid,text,text,uuid)') is not null then raise exception 'obsolete RPC still callable'; end if;
+ if has_function_privilege('authenticated','public.cz_b1_document_read(uuid,uuid,text,uuid,text,uuid)','EXECUTE') or has_function_privilege('anon','public.cz_b1_document_read(uuid,uuid,text,uuid,text,uuid)','EXECUTE') then raise exception 'direct document read exposed'; end if;
+end $;
+-- Remove only the synthetic lab fixture before the existing restoration scenario.
+delete from public.cz_b1_kyc_documents where id='99999999-9999-4999-8999-999999999997';
+delete from public.cz_b1_kyc where id='99999999-9999-4999-8999-999999999998';
+delete from public.cz_b1_profiles where id='99999999-9999-4999-8999-999999999999';
+delete from auth.users where id='99999999-9999-4999-8999-999999999999';
+LEGACY
+  psql -X -v ON_ERROR_STOP=1 -d "$d" -f "$base/invitation-links.sql"
+  psql -X -v ON_ERROR_STOP=1 -d "$d" -f "$base/mandate-integrity.sql"
+  echo COTIZ_B1_HOSTED_DELTA_LEGACY_ROW_PASS
+ else
+  for m in schema.sql schema-extension.sql private-storage.sql invitation-links.sql; do psql -X -v ON_ERROR_STOP=1 -d "$d" -f "$base/$m"; done
+ fi
 done
-psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_source -f "$base/capacity-and-suspended-history.sql"
-psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_source -f "$base/mandate-integrity.sql"
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_source <<'SQL'
 insert into public.cz_b1_profiles(id,phone,name,consent_version,verified,organizer,phone_verified) values
  ('11111111-1111-4111-8111-111111111111','fixture-1','Fixture owner','fixture',true,true,true),
@@ -64,6 +94,17 @@ node "$0".cjs "$tmp"
 pg_restore -d cotiz_backup_target --data-only --exit-on-error --no-owner --no-acl "$tmp/restored.dump"
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_target -f "$base/capacity-and-suspended-history.sql"
 psql -X -v ON_ERROR_STOP=1 -d cotiz_backup_target -f "$base/mandate-integrity.sql"
+# Compare the upgraded baseline with the clean installation, without exporting user records.
+for d in cotiz_backup_source cotiz_backup_target; do
+ psql -XAt -v ON_ERROR_STOP=1 -d "$d" <<'SQL' > "$tmp/$d.schema"
+select table_name||':'||column_name||':'||data_type||':'||is_nullable||':'||coalesce(column_default,'') from information_schema.columns where table_schema='public' and left(table_name,6)='cz_b1_' order by table_name,column_name;
+select conrelid::regclass::text||':'||conname||':'||pg_get_constraintdef(oid) from pg_constraint where connamespace='public'::regnamespace and conrelid in (select oid from pg_class where relnamespace='public'::regnamespace and left(relname,6)='cz_b1_') order by conrelid::regclass::text,conname;
+select schemaname||':'||tablename||':'||indexname||':'||indexdef from pg_indexes where schemaname='public' and left(tablename,6)='cz_b1_' order by tablename,indexname;
+select p.proname||':'||pg_get_function_identity_arguments(p.oid)||':'||p.prosecdef||':'||has_function_privilege('anon',p.oid,'EXECUTE')||':'||has_function_privilege('authenticated',p.oid,'EXECUTE')||':'||has_function_privilege('service_role',p.oid,'EXECUTE') from pg_proc p join pg_namespace n on n.oid=p.pronamespace where (n.nspname='public' and left(p.proname,6)='cz_b1_') or n.nspname='cotiz_b1_private' order by p.proname,pg_get_function_identity_arguments(p.oid);
+SQL
+done
+cmp "$tmp/cotiz_backup_source.schema" "$tmp/cotiz_backup_target.schema"
+echo COTIZ_B1_HOSTED_DELTA_SCHEMA_ACL_PARITY_PASS
 # Compare full deterministic row digests BEFORE security invalidation.
 for d in cotiz_backup_source cotiz_backup_target; do
  psql -XAt -v ON_ERROR_STOP=1 -d "$d" <<'SQL' > "$tmp/$d.digest"
