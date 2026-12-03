@@ -86,6 +86,7 @@ internal val commercePages=listOf(PortalPage("loyalty","Fidélité et parrainage
  x.rows("commercial_lines").forEach{line->Text(line.optString("name")+" × "+line.optString("qty"))}
  if(owner&&status=="request_received"){
  Button(enabled=allowed,onClick={write("mission_from_request",JSONObject().put("public_request_id",id))}){Text(t("Préparer une mission de simulation","Prepare rehearsal mission"))}
+ if(x.optLong("fee_xaf",-1)==0L)Button(enabled=allowed,onClick={write("mission_accept_order",JSONObject().put("public_request_id",id))}){Text(t("Accepter — commande candidate, frais 0 FCFA","Accept — candidate order, zero fee"))}
  CommerceChoice(t("Motif de refus","Decline reason"),listOf("unavailable" to t("Articles indisponibles","Items unavailable"),"capacity" to t("Capacité insuffisante","Insufficient capacity"),"other" to t("Autre motif","Other reason")),v("decline_"+id),allowed){set("decline_"+id,it)}
  OutlinedButton(enabled=allowed&&v("decline_"+id) in listOf("unavailable","capacity","other"),onClick={write("request_decline",JSONObject().put("public_request_id",id).put("reason",v("decline_"+id)))}){Text(t("Refuser la demande","Decline request"))}
  }
