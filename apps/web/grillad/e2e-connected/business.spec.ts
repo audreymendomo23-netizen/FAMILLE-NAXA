@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 const org='12345678-1234-1234-1234-123456789abc',site='12345678-1234-1234-1234-123456789abd',item='12345678-1234-1234-1234-123456789abe',seller='12345678-1234-1234-1234-123456789abf',owner='12345678-1234-1234-1234-123456789ac0',expense='12345678-1234-1234-1234-123456789ac1',cashId='12345678-1234-1234-1234-123456789ac2',departure='12345678-1234-1234-1234-123456789ac3',correction='12345678-1234-1234-1234-123456789ac4';
 async function fixture(page:Page,role='owner',withRequest=false,billingOnly=false){
- let renewed=false;let profile={display_name:'',revision:0};
+ let renewed=false;let rejectBasket=false;let unexpectedBasketReceipt=false;let profile={display_name:'',revision:0};
  let state={remaining:5,adjustments:[] as any[],expenseCancelled:false,centralized:false,service:null as any,corrections:withRequest?[{id:correction,departure,requester:seller,proposed_seconds:1800,reason:'Pause',status:'pending'}]:[] as any[],effective:3600};
  const user=role==='seller'?seller:owner;const operations:any[]=[];let sites=[{org,site,name:'Point test',organization:'Test',role}];let composition:any[]=[],unitCost:number|null=450;let assigned='none';let directory=[{site,name:'Point test',enabled:true}];let targets:any[]=[];let cashSales:any[]=[];let schedules:any[]=[];let centralRequests:any[]=[];let recounts:any[]=[];let batchUnits=1;let purchases:any[]=[];let policy:any=null;let published:string[]=[];let missingArrivals:any[]=[];const link='12345678-1234-1234-1234-123456789ac5';const missingProof='12345678-1234-1234-1234-123456789ac6';
  await page.route('https://grillad-fixture.supabase.co/functions/v1/grillad',async route=>{
@@ -44,7 +44,7 @@ async function fixture(page:Page,role='owner',withRequest=false,billingOnly=fals
      case 'set_site_enabled':expect(p.reason).toBe('Pause temporaire');expect(p.site).not.toBe(site);directory=directory.map(x=>x.site===p.site?{...x,enabled:p.enabled}:x);break;
      case 'dimension_target':expect(p).toEqual({day:p.day,kind:'family',subject:'Poulet',amount:5000,reason:'Objectif'});targets=[{...p,label:'Poulet',actual:0}];break;
      case 'sell':expect(p).toEqual({item,qty:1,price:1000,received:1000,method:'orange_money'});cashSales=[{id:b.event,item,qty:1,total:1000,source:'direct',cancelled:false}];state.remaining--;break;
-     case 'sell_basket':expect(p).toEqual({lines:[{item,qty:2,price:1000}],received:2000});cashSales=[{id:b.event,item,qty:2,total:2000,source:'direct',cancelled:false}];state.remaining-=2;break;
+     case 'sell_basket':expect(p).toEqual({lines:[{item,qty:2,price:1000}],received:2000});if(rejectBasket){rejectBasket=false;await route.fulfill({status:400,headers,json:{error:'GRILLAD_STOCK'}});return}if(unexpectedBasketReceipt){unexpectedBasketReceipt=false;await route.fulfill({status:200,headers,json:{result:{id:cashId}}});return}cashSales=[{id:b.event,item,qty:2,total:2000,source:'direct',cancelled:false}];state.remaining-=2;break;
      case 'schedule_service_hours':expect(p.start_minute).toBe(1200);expect(p.reason).toBe('Horaire futur');schedules.push(p);break;
      case 'employee_request':expect(p).toEqual({name:'Collaborateur test',phone:'+237699000009',role:'seller'});centralRequests.push({id:b.event,kind:'employee',label:p.name,role:p.role,status:'pending'});break;
      case 'renewal_request':expect(p).toEqual({plan:'grillad_premium_year'});centralRequests.push({id:b.event,kind:'renewal',label:p.plan,amount:60000,status:'pending'});break;
@@ -62,7 +62,7 @@ async function fixture(page:Page,role='owner',withRequest=false,billingOnly=fals
   await route.fulfill({status:200,headers,json:{result}});
  });
  await page.goto('/');await page.getByLabel('Identifiant ou téléphone').fill('+237699000001');await page.getByLabel('Mot de passe',{exact:true}).fill('fixture-password');await page.getByRole('button',{name:'Se connecter'}).click();if(billingOnly)await expect(page.getByRole('heading',{name:'Abonnement expiré'})).toBeVisible();else await expect(page.getByText('Actualisé : fixture')).toBeVisible();
- return {operations,confirmRenewal:()=>{renewed=true}}
+ return {operations,confirmRenewal:()=>{renewed=true},rejectNextBasket:()=>{rejectBasket=true},returnUnexpectedBasketReceipt:()=>{unexpectedBasketReceipt=true}}
 }
 async function go(page:Page,group:string,sub:string){const nav=page.getByRole('navigation');await nav.getByRole('button',{name:group,exact:true}).click();await nav.getByRole('button',{name:sub,exact:true}).click()}
 test('stock correction retains prepared count and shows signed history',async({page})=>{const {operations}=await fixture(page);await go(page,'Vente','Préparations');const form=page.getByRole('heading',{name:'Corriger les quantités'}).locator('..');await form.getByLabel('Article',{exact:true}).selectOption(item);await form.getByLabel('Variation signée').fill('-2');await form.getByLabel('Motif de correction').fill('Perte');await form.getByRole('button',{name:'Enregistrer la correction'}).click();await expect(page.getByText(/préparé 5 · ajustements -2 · vendu 0 · restant 3/)).toBeVisible();await expect(page.getByText(/Ajustement -2 · Perte/)).toBeVisible();expect(operations).toHaveLength(1)});
@@ -79,6 +79,57 @@ test('daily summary identifies provisional service and separates direct versus C
 test('owner suspends and restores another point without losing its directory entry',async({page})=>{const {operations}=await fixture(page);await go(page,'Plus','Profil');await page.getByLabel('Nom du nouveau point').fill('Second point');await page.getByLabel('Motif de création').fill('Extension');await page.getByRole('button',{name:'Créer le point de vente'}).click();await expect(page.getByText('Second point · Actif',{exact:true})).toBeVisible();await page.getByLabel('Motif de changement de site').fill('Pause temporaire');await page.getByRole('button',{name:'Suspendre le point'}).click();await expect(page.getByText('Second point · Suspendu',{exact:true})).toBeVisible();await expect(page.getByLabel('Point de vente').locator('option')).toHaveCount(1);await page.getByLabel('Motif de changement de site').fill('Pause temporaire');await page.getByRole('button',{name:'Réactiver le point'}).click();await expect(page.getByLabel('Point de vente').locator('option')).toHaveCount(2);expect(operations).toHaveLength(3)});
 test('owner records independent daily family objective',async({page})=>{const {operations}=await fixture(page);await page.getByLabel('Axe d’objectif').selectOption('family');await page.getByLabel('Cible d’objectif').selectOption('Poulet');await page.getByLabel('Montant objectif détaillé').fill('5000');await page.getByLabel('Motif de l’objectif').fill('Objectif');await page.getByRole('button',{name:'Enregistrer l’objectif détaillé'}).click();await expect(page.getByText('Famille · Poulet : 0 / 5000 FCFA')).toBeVisible();expect(operations).toHaveLength(1)});
 test('cash basket rejects wrong amount and sends exact net cash declaration',async({page})=>{const {operations}=await fixture(page);await go(page,'Vente','Ventes');await page.getByRole('button',{name:'Vente de plusieurs articles'}).click();await page.getByLabel('Panier Poulet test').fill('2');await page.getByLabel('Montant net déclaré du panier').fill('1500');await expect(page.getByRole('button',{name:'Valider le panier'})).toBeDisabled();await page.getByLabel('Montant net déclaré du panier').fill('2000');await page.getByRole('button',{name:'Valider le panier'}).click();await expect(page.getByText('Opération confirmée')).toBeVisible();expect(operations).toHaveLength(1)});
+
+
+test('preserves a basket after server refusal and only clears on confirmation',async({page})=>{
+ const {operations,rejectNextBasket}=await fixture(page);
+ await go(page,'Vente','Ventes');
+ await page.getByRole('button',{name:'Vente de plusieurs articles'}).click();
+ const quantity=page.getByLabel('Panier Poulet test');
+ const received=page.getByLabel('Montant net déclaré du panier');
+ const submit=page.getByRole('button',{name:'Valider le panier'});
+ await quantity.fill('2');
+ await received.fill('2000');
+
+ rejectNextBasket();
+ await submit.click();
+ await expect(page.getByRole('status')).toHaveText('Vérifiez les informations saisies.');
+ await expect(quantity).toHaveValue('2');
+ await expect(received).toHaveValue('2000');
+ await expect(submit).toBeEnabled();
+ expect(operations).toHaveLength(1);
+
+ await submit.click();
+ await expect(page.getByRole('status')).toHaveText('Opération confirmée');
+ await expect(page.getByRole('heading',{name:'Panier de vente'})).toHaveCount(0);
+ expect(operations).toHaveLength(2);
+ expect(operations[1].event).not.toBe(operations[0].event);
+});
+
+
+test('keeps the same sale event if the basket receipt identifies another request',async({page})=>{
+ const {operations,returnUnexpectedBasketReceipt}=await fixture(page);
+ await go(page,'Vente','Ventes');
+ await page.getByRole('button',{name:'Vente de plusieurs articles'}).click();
+ await page.getByLabel('Panier Poulet test').fill('2');
+ await page.getByLabel('Montant net déclaré du panier').fill('2000');
+
+ returnUnexpectedBasketReceipt();
+ await page.getByRole('button',{name:'Valider le panier'}).click();
+ await expect(page.getByText('Confirmation incertaine : ne créez pas de nouvelle opération.')).toBeVisible();
+ await expect(page.getByLabel('Panier Poulet test')).toHaveValue('2');
+ await expect(page.getByRole('button',{name:'Valider le panier'})).toBeDisabled();
+
+ await page.getByRole('button',{name:'Vérifier / réessayer la même requête'}).click();
+ await expect(page.getByRole('status')).toHaveText('Opération confirmée');
+ expect(operations).toHaveLength(2);
+ expect(operations[1]).toEqual(operations[0]);
+ await expect(page.getByRole('heading',{name:'Panier de vente'})).toHaveCount(0);
+ await page.getByRole('button',{name:'Vente de plusieurs articles'}).click();
+ await expect(page.getByLabel('Panier Poulet test')).toHaveValue('0');
+ await expect(page.getByLabel('Montant net déclaré du panier')).toHaveValue('');
+ await expect(page.getByRole('button',{name:'Valider le panier'})).toBeDisabled();
+});
 
 test('schedule future hours without replacing active service',async({page})=>{const {operations}=await fixture(page);await go(page,'Plus','Profil');await page.getByLabel('Heure de début du service').fill('18:00');await page.getByLabel('Motif de configuration').fill('Service soir');await page.getByRole('button',{name:'Configurer le service'}).click();await expect(page.getByText(/Configuré : 18 h 00/)).toBeVisible();await page.getByLabel('Nouvel horaire de service').fill('20:00');await page.getByLabel('Date du nouvel horaire').fill('2099-01-01');await page.getByLabel('Motif du nouvel horaire').fill('Horaire futur');await page.getByRole('button',{name:'Programmer l’horaire futur'}).click();await expect(page.getByText(/2099-01-01 · 20 h 00 · Horaire futur/)).toBeVisible();await expect(page.getByText(/Configuré : 18 h 00/)).toBeVisible();expect(operations).toHaveLength(2)});
 test('owner submits central employee request without automatic activation',async({page})=>{const {operations}=await fixture(page);await go(page,'Plus','Équipe');await page.getByLabel('Nom du collaborateur').fill('Collaborateur test');await page.getByLabel('Téléphone du collaborateur').fill('+237699000009');await page.getByLabel('Rôle demandé').selectOption('seller');await page.getByRole('button',{name:'Enregistrer la demande'}).click();await expect(page.getByText('Collaborateur test · seller · En attente centrale')).toBeVisible();expect(operations).toHaveLength(1)});

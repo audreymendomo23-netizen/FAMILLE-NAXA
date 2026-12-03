@@ -37,6 +37,8 @@ class GrilladMessagingService:FirebaseMessagingService(){
   NotificationChannels.create(this)
   val intent=PendingIntent.getActivity(this,0,Intent(this,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP),PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
   // No amounts, photos, names or remote URLs in notification previews.
-  NotificationChannels.post(this,NotificationChannels.OPERATIONS,201,"GrillaD","Une nouvelle information est disponible. Ouvrez l’application.",android.R.drawable.ic_dialog_info,intent)
+  val locale = getSharedPreferences(GRILLAD_LOCALE_PREFERENCES, Context.MODE_PRIVATE)
+   .getString(GRILLAD_LOCALE_KEY, "fr") ?: "fr"
+  NotificationChannels.post(this,NotificationChannels.OPERATIONS,201,"GrillaD",grilladInboxNotification(locale),android.R.drawable.ic_dialog_info,intent)
  }
 }

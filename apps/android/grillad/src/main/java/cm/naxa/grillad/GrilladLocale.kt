@@ -1,4 +1,14 @@
 package cm.naxa.grillad
+
+internal const val GRILLAD_LOCALE_PREFERENCES = "grillad-locale-v1"
+internal const val GRILLAD_LOCALE_KEY = "locale"
+
+internal fun grilladInboxNotification(locale: String): String = when (locale) {
+ "en" -> "A new notification is available. Open GrillaD."
+ "ff-CM" -> grilladLabel("Notifications", locale) + " · " + grilladLabel("Ouvrir", locale) + " GrillaD"
+ else -> "Une nouvelle information est disponible. Ouvrez l’application."
+}
+
 // Shared presentation keys; candidate ff-CM translations require native linguistic review.
 internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&locale!="ff-CM")key else when(key){
  "Nom d’utilisateur" -> if(locale=="en")"Username" else "Innde kuutoro"
