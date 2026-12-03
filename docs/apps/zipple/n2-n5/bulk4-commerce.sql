@@ -262,6 +262,14 @@ begin
  return new;
 end $f$;
 create trigger zp_delivery_order_guard before update of status on public.zp_orders for each row execute function public.zp_delivery_order_guard();
+create function public.zp_delivery_line_guard() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
+begin
+ if new.state='served' and old.state is distinct from new.state and exists(select 1 from public.zp_delivery_missions q where q.order_id=new.order_id and q.org_id=new.org_id and q.site_id=new.site_id and (q.state<>'handed_over' or not exists(select 1 from public.zp_delivery_public_requests r where r.mission_id=q.id and r.org_id=q.org_id and r.site_id=q.site_id and r.received_at is not null))) then raise exception 'INVALID_TRANSITION';end if;
+ return new;
+end $f$;
+create trigger zp_delivery_line_guard before update of state on public.zp_order_lines for each row execute function public.zp_delivery_line_guard();
+revoke all on function public.zp_delivery_line_guard() from public,anon,authenticated;
+grant execute on function public.zp_delivery_line_guard() to service_role;
 create function public.zp_delivery_cash_guard() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
 begin
  if exists(select 1 from public.zp_delivery_missions q where q.order_id=new.order_id and q.org_id=new.org_id and q.site_id=new.site_id and (q.state<>'handed_over' or q.cash_declared_at is null or new.method is distinct from 'cash' or new.amount_xaf is distinct from q.cash_declared_xaf or not exists(select 1 from public.zp_delivery_public_requests r where r.mission_id=q.id and r.org_id=q.org_id and r.site_id=q.site_id and r.received_at is not null))) then raise exception 'SALE_NOT_SETTLEABLE';end if;
@@ -276,7 +284,7 @@ create function public.zp_delivery_distance_m(a double precision,b double precis
  select 12742000*asin(sqrt(least(1.0,greatest(0.0,power(sin(radians(c-a)/2),2)+cos(radians(a))*cos(radians(c))*power(sin(radians(d-b)/2),2)))));
 $f$;
 create function public.zp_delivery_public(p_action text,p_qr_hash text,p_guest_hash text,p_payload jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
-declare z public.zp_delivery_zones;g public.zp_delivery_public_sessions;r public.zp_delivery_public_requests;req record;i public.zp_menu_items;sel jsonb;ln jsonb:='[]';components jsonb:='[]';total bigint:=0;latitude double precision;longitude double precision;accuracy double precision;method text;v_request_id uuid;body jsonb;outcome jsonb;ms text;begin
+declare z public.zp_delivery_zones;g public.zp_delivery_public_sessions;r public.zp_delivery_public_requests;req record;i public.zp_menu_items;sel jsonb;ln jsonb:='[]';components jsonb:='[]';total bigint:=0;latitude double precision;longitude double precision;accuracy double precision;method text;v_request_id uuid;body jsonb;outcome jsonb;ms text;linked_id uuid;payment_state text;begin
  if p_guest_hash is null or p_guest_hash!~'^[0-9a-f]{64}$' or jsonb_typeof(p_payload) is distinct from 'object' then raise exception 'INVALID_INPUT';end if;
  if p_action='open' then
  select dz.* into z from public.zp_delivery_zones dz join public.zp_site_modes sm on sm.site_id=dz.site_id and sm.org_id=dz.org_id join public.zp_sites si on si.id=dz.site_id and si.org_id=dz.org_id join public.zp_organizations o on o.id=dz.org_id where dz.public_qr_hash=p_qr_hash and dz.active and sm.space='restaurant' and si.active and o.active and public.zp_operational_plan(dz.org_id) is not null for update of dz;
@@ -295,7 +303,7 @@ declare z public.zp_delivery_zones;g public.zp_delivery_public_sessions;r public
  -- Do not persist precise coordinates or raw contact information. Replay binds a digest of the exact submitted payload.
  body:=jsonb_build_object('digest',encode(sha256(convert_to(p_payload::text,'UTF8')),'hex'));
  select dr.* into r from public.zp_delivery_public_requests dr where dr.session_id=g.id and dr.request_id=v_request_id;
- if r.id is not null then if r.body<>body then raise exception 'IDEMPOTENCY_CONFLICT';end if;select dm.state into ms from public.zp_delivery_missions dm where dm.id=r.mission_id and dm.org_id=g.org_id and dm.site_id=g.site_id;return jsonb_build_object('id',r.id,'subtotal_xaf',r.subtotal_xaf,'fee_xaf',r.fee_xaf,'total_xaf',r.total_xaf,'status',coalesce(ms,case when r.declined_at is not null then 'declined' when r.expires_at<now() then 'expired' else 'request_received' end),'received_at',r.received_at,'payment_status','not_paid');end if;
+ if r.id is not null then if r.body<>body then raise exception 'IDEMPOTENCY_CONFLICT';end if;select dm.state,dm.order_id into ms,linked_id from public.zp_delivery_missions dm where dm.id=r.mission_id and dm.org_id=g.org_id and dm.site_id=g.site_id;payment_state:=case when linked_id is not null and exists(select 1 from public.zp_cash_receipts cr where cr.order_id=linked_id and cr.org_id=g.org_id and cr.site_id=g.site_id and cr.method='cash' and cr.amount_xaf=r.total_xaf) then 'cash_confirmed' else 'not_paid' end;return jsonb_build_object('id',r.id,'subtotal_xaf',r.subtotal_xaf,'fee_xaf',r.fee_xaf,'total_xaf',r.total_xaf,'status',coalesce(ms,case when r.declined_at is not null then 'declined' when r.expires_at<now() then 'expired' else 'request_received' end),'received_at',r.received_at,'payment_status',payment_state,'commercial_order',linked_id is not null);end if;
  if public.zp_delivery_distance_m(latitude,longitude,z.centre_lat,z.centre_lng)+coalesce(accuracy,0)>z.radius_m then raise exception 'DELIVERY_OUTSIDE_ZONE';end if;
  if jsonb_typeof(p_payload->'lines') is distinct from 'array' or jsonb_array_length(p_payload->'lines') not between 1 and 50 then raise exception 'INVALID_LINES';end if;
  if (select count(*) from public.zp_delivery_public_requests dr where dr.session_id=g.id)>=10 then raise exception 'DENIED';end if;
@@ -313,12 +321,12 @@ declare z public.zp_delivery_zones;g public.zp_delivery_public_sessions;r public
  elsif p_action in ('read','confirm') then
  select dr.* into r from public.zp_delivery_public_requests dr where dr.id=(p_payload->>'order_id')::uuid and dr.session_id=g.id and dr.org_id=g.org_id and dr.site_id=g.site_id for update;
  if r.id is null then raise exception 'DENIED';end if;
- select dm.state into ms from public.zp_delivery_missions dm where dm.id=r.mission_id and dm.org_id=g.org_id and dm.site_id=g.site_id;
+ select dm.state,dm.order_id into ms,linked_id from public.zp_delivery_missions dm where dm.id=r.mission_id and dm.org_id=g.org_id and dm.site_id=g.site_id;payment_state:=case when linked_id is not null and exists(select 1 from public.zp_cash_receipts cr where cr.order_id=linked_id and cr.org_id=g.org_id and cr.site_id=g.site_id and cr.method='cash' and cr.amount_xaf=r.total_xaf) then 'cash_confirmed' else 'not_paid' end;
  if p_action='confirm' then
  if r.received_at is null and ms is distinct from 'handed_over' then raise exception 'INVALID_TRANSITION';end if;
  update public.zp_delivery_public_requests dr set received_at=coalesce(dr.received_at,clock_timestamp()) where dr.id=r.id returning * into r;
  end if;
- return jsonb_build_object('id',r.id,'commercial_lines',r.commercial_lines,'subtotal_xaf',r.subtotal_xaf,'fee_xaf',r.fee_xaf,'total_xaf',r.total_xaf,'status',coalesce(ms,case when r.declined_at is not null then 'declined' when r.expires_at<now() then 'expired' else 'request_received' end),'received_at',r.received_at,'payment_status','not_paid','simulation',true);
+ return jsonb_build_object('id',r.id,'commercial_lines',r.commercial_lines,'subtotal_xaf',r.subtotal_xaf,'fee_xaf',r.fee_xaf,'total_xaf',r.total_xaf,'status',coalesce(ms,case when r.declined_at is not null then 'declined' when r.expires_at<now() then 'expired' else 'request_received' end),'received_at',r.received_at,'payment_status',payment_state,'commercial_order',linked_id is not null,'simulation',true);
  end if;raise exception 'INVALID_INPUT';
 end $f$;
 revoke all on function public.zp_delivery_public(text,text,text,jsonb),public.zp_delivery_distance_m(double precision,double precision,double precision,double precision) from public,anon,authenticated;
