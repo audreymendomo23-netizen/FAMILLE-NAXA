@@ -47,12 +47,19 @@ const mfaHelp={
  'ff-CM':['Innde konte keso e ƴeewtirgal maa :','Huutoro konte keso oo tan. Huutoro sahaa e ñalngu otomatik e telefon maa.','Kod kisal moƴƴaani walla sahaa mum timmii. Ƴeewto konte e sahaa telefon maa, naatnu kod keso.','Etagol ɓurti. Sabbo hade eto goɗngol.'],
  ar:['اسم الحساب الجديد في تطبيق المصادقة:','استخدم هذا الحساب الجديد فقط. لا تستخدم رمز تسجيل سابق. فعّل التاريخ والوقت التلقائيين في هاتفك.','رمز الأمان غير صحيح أو منتهي الصلاحية. تحقق من الحساب ووقت الهاتف ثم أدخل رمزًا جديدًا.','محاولات كثيرة. انتظر قبل إعادة المحاولة.']
 } as const;
+const authenticatorSetup={
+ fr:'Dans Microsoft Authenticator : + → Autre compte (Google, Facebook, etc.) → Scanner le QR code. Ne choisissez pas « Compte professionnel ou scolaire ». Un code à six chiffres doit se renouveler toutes les 30 secondes. N’utilisez que le compte ajouté maintenant, sans actualiser cette page.',
+ en:'In Microsoft Authenticator: + → Other account (Google, Facebook, etc.) → Scan QR code. Do not choose Work or school account. A six-digit code should renew every 30 seconds. Use only the account just added, without reloading this page.',
+ 'ff-CM':'Microsoft Authenticator: + → Autre compte (Google, Facebook, etc.) → QR code. Hoto suɓo compte professionnel ou scolaire. Huutoro konte keso ngoo tan, hoto hesɗitin hello ngo. Kod limoore jeegom waylata kala 30 sekon.',
+ ar:'في Microsoft Authenticator: + ← حساب آخر (Google، Facebook، إلخ) ← مسح رمز QR. لا تختر حساب العمل أو المؤسسة التعليمية. استخدم الحساب المضاف الآن فقط دون تحديث الصفحة. يتجدد الرمز المكوّن من ستة أرقام كل 30 ثانية.'
+} as const;
 function EnrollmentOptions({secret,qr,locale,name}:{secret:string,qr:string,locale:keyof typeof enrollmentWords,name:string}){
  const w=enrollmentWords[locale],[failed,F]=useState(false);
  return <div className="my-enrollment-options">
   <p>{mfaHelp[locale][0]} <strong dir="ltr">{name}</strong></p><p>{mfaHelp[locale][1]}</p>
-  <details open><summary>{w[0]}</summary><p>{w[1]}</p><code dir="ltr">{secret}</code></details>
-  <details><summary>{w[2]}</summary>{qr&&!failed?<><p>{w[3]}</p><img className="my-enrollment-qr" src={qr} alt={w[4]} referrerPolicy="no-referrer" onError={()=>F(true)}/></>:<p>{w[5]}</p>}</details>
+  <p>{authenticatorSetup[locale]}</p>
+  <details><summary>{w[0]}</summary><p>{w[1]}</p><code dir="ltr">{secret}</code></details>
+  <details open><summary>{w[2]}</summary>{qr&&!failed?<><p>{w[3]}</p><img className="my-enrollment-qr" src={qr} alt={w[4]} referrerPolicy="no-referrer" onError={()=>F(true)}/></>:<p>{w[5]}</p>}</details>
   <p className="my-enrollment-warning">{w[6]}</p>
  </div>
 }
@@ -96,7 +103,7 @@ export function EntryScreen(p:any){
       <h1>{p.enrollmentSecret?w[14]:w[13]}</h1>
       {p.enrollmentSecret&&<EnrollmentOptions key={p.factor} secret={p.enrollmentSecret} qr={p.enrollmentQr} locale={locale} name={p.factors.find((f:any)=>f.id===p.factor)?.name??'My NAXA'}/>}
       <label>{w[15]}<select value={p.factor} onChange={e=>p.setFactor(e.target.value)}>{p.factors.map((f:any)=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
-      <label>{w[16]}<input inputMode="numeric" autoComplete="one-time-code" value={p.code} onChange={e=>p.setCode(e.target.value.replace(/\D/g,'').slice(0,6))} required/></label>
+      <label>{w[16]}<input inputMode="numeric" autoComplete="off" dir="ltr" maxLength={6} value={p.code} onChange={e=>p.setCode(e.target.value.replace(/\D/g,'').slice(0,6))} required/></label>
       <button className="my-submit" disabled={p.busy||p.code.length!==6}>{w[17]}</button><button type="button" className="my-cancel" onClick={p.logout}>{w[18]}</button>
     </form>}
     {p.msg&&<p role="status" className="my-message">{p.msg==='MANAGED_PASSWORD_BLOCKED'?managedMessages[locale][0]:p.msg==='MANAGED_PASSWORD_FAILED'?managedMessages[locale][1]:p.msg==='MANAGED_PASSWORD_CHANGED'?managedMessages[locale][2]:p.msg==='MFA_CODE_INVALID'?mfaHelp[locale][2]:p.msg==='MFA_RATE_LIMIT'?mfaHelp[locale][3]:p.msg==='Accès refusé ou service indisponible.'?w[21]:p.msg}</p>}

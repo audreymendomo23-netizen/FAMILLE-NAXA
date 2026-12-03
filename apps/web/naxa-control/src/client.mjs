@@ -1,5 +1,5 @@
 import {createRecoveryClient} from '../../admin-console/src/zipple-recovery.mjs';
-import {enrollmentQrImage} from './enrollment-qr.mjs';
+import {enrollmentQrImage,assertProviderTotp} from './enrollment-qr.mjs';
 export function createControlClient({url,key,fetcher=fetch,managedPasswords=false}){
  const auth=createRecoveryClient({url,key,fetcher});
  async function rpc(name,body,token){if(!token)throw Error('ACCESS_DENIED');const r=await fetcher(url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('ACCESS_DENIED');return r.json()}
@@ -24,7 +24,8 @@ export function createControlClient({url,key,fetcher=fetch,managedPasswords=fals
    const label='My NAXA '+crypto.randomUUID().slice(0,8).toUpperCase();
    const f=await authRequest('factors','POST',{factor_type:'totp',friendly_name:label,issuer:'NAXA CONTROL'},token);
    if(!uuid.test(f?.id??'')||typeof f?.totp?.secret!=='string'||!/^[A-Z2-7]{16,128}$/i.test(f.totp.secret))throw Error('ACCESS_DENIED');
-   return {token,factors:[{id:f.id,name:label}],enrollmentSecret:f.totp.secret,enrollmentQr:enrollmentQrImage(f.totp.secret.toUpperCase(),label)};
+   assertProviderTotp(f.totp.secret,f.totp.uri);
+   return {token,factors:[{id:f.id,name:label}],enrollmentSecret:f.totp.secret.toUpperCase(),enrollmentQr:enrollmentQrImage(f.totp.secret.toUpperCase(),label)};
   }catch(e){try{await auth.logout(token)}catch{}throw e;}
  }
  async function verify(token,factor,code){
