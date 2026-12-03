@@ -56,6 +56,17 @@ function EnrollmentOptions({secret,qr,locale,name}:{secret:string,qr:string,loca
   <p className="my-enrollment-warning">{w[6]}</p>
  </div>
 }
+const passwordWords={
+ fr:['Choisissez votre mot de passe personnel','Le changement est obligatoire avant tout accès. En cas d’oubli, contactez votre administrateur.','Mot de passe provisoire','Nouveau mot de passe (12 caractères minimum)','Confirmez le nouveau mot de passe','Modifier et se reconnecter'],
+ en:['Choose your personal password','You must change your password before accessing your workspace. Contact your administrator if you forget it.','Temporary password','New password (at least 12 characters)','Confirm new password','Change and sign in again'],
+ 'ff-CM':['Suɓo finnde maa','Waylu finnde hade naatgol. So yejjitii, jokkondir e jiiloowo maa.','Finnde temporaire','Finnde hesere (12 alkule)','Tabitin finnde hesere','Waylu tee naatu'],
+ ar:['اختر كلمة مرورك الشخصية','يجب تغيير كلمة المرور قبل الدخول. اتصل بالمسؤول إذا نسيتها.','كلمة المرور المؤقتة','كلمة مرور جديدة (12 حرفًا على الأقل)','تأكيد كلمة المرور الجديدة','تغيير كلمة المرور وإعادة الدخول']
+} as const;
+function PasswordRotation({locale,busy,rotate,logout}:{locale:keyof typeof passwordWords,busy:boolean,rotate:(t:string,p:string)=>void,logout:()=>void}){
+ const [temp,T]=useState(''),[next,N]=useState(''),[confirm,C]=useState(''),w=passwordWords[locale];
+ const valid=temp.length>=12&&next.length>=12&&new TextEncoder().encode(next).length<=72&&next!==temp&&next===confirm;
+ return <form onSubmit={e=>{e.preventDefault();if(!valid||busy)return;const t=temp,n=next;T('');N('');C('');rotate(t,n)}}><h1>{w[0]}</h1><p>{w[1]}</p><label>{w[2]}<input type="password" autoComplete="current-password" value={temp} onChange={e=>T(e.target.value)} required disabled={busy}/></label><label>{w[3]}<input type="password" autoComplete="new-password" value={next} onChange={e=>N(e.target.value)} minLength={12} maxLength={72} required disabled={busy}/></label><label>{w[4]}<input type="password" autoComplete="new-password" value={confirm} onChange={e=>C(e.target.value)} required disabled={busy}/></label><button className="my-submit" disabled={busy||!valid}>{w[5]}</button><button type="button" className="my-cancel" onClick={logout}>{words[locale][18]}</button></form>
+}
 export function EntryScreen(p:any){
  const [locale,L]=useState<keyof typeof words>('fr'),[dark,D]=useState(()=>window.matchMedia('(prefers-color-scheme: dark)').matches),[show,V]=useState(false);
  const w=words[locale];
@@ -75,7 +86,7 @@ export function EntryScreen(p:any){
        <div className="my-password-row"><label htmlFor="my-password">{w[3]}</label><span className="my-field my-password"><Icon kind="lock"/><input id="my-password" type={show?'text':'password'} value={p.password} onChange={e=>p.setPassword(e.target.value)} autoComplete="current-password" required/><button type="button" className="my-password-toggle" aria-label={show?w[7]:w[6]} aria-pressed={show} onClick={()=>V(x=>!x)}><Icon kind={show?'eye-off':'eye'}/></button></span></div>
        <button className="my-submit" disabled={p.busy}>{p.busy?w[5]:w[4]}</button>
       </form><p className="my-security"><Icon kind="shield"/>{w[8]}</p>
-    </>:<form onSubmit={p.verify}>
+    </>:p.stage==='password'?<PasswordRotation locale={locale} busy={p.busy} rotate={p.rotate} logout={p.logout}/>:<form onSubmit={p.verify}>
       <h1>{p.enrollmentSecret?w[14]:w[13]}</h1>
       {p.enrollmentSecret&&<EnrollmentOptions key={p.factor} secret={p.enrollmentSecret} qr={p.enrollmentQr} locale={locale} name={p.factors.find((f:any)=>f.id===p.factor)?.name??'My NAXA'}/>}
       <label>{w[15]}<select value={p.factor} onChange={e=>p.setFactor(e.target.value)}>{p.factors.map((f:any)=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label>

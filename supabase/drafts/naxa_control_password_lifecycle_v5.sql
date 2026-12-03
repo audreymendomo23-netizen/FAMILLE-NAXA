@@ -104,4 +104,22 @@ language sql security invoker set search_path=pg_catalog as $$
 $$;
 revoke all on function public.naxa_control_password_transition(uuid,uuid,uuid,text,uuid) from public,anon,authenticated,service_role;
 grant execute on function public.naxa_control_password_transition(uuid,uuid,uuid,text,uuid) to service_role;
+-- Admin-only minimal registry, never exposes credentials or Auth metadata.
+create function naxa_control_private.password_register() returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $$
+begin
+ if naxa_control_private.operator_role() is distinct from 'administrator' then raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';end if;
+ return coalesce((select jsonb_agg(to_jsonb(x) order by x.email) from (
+ select o.user_id,u.email,o.role_code,o.active,p.generation,
+ case when p.state='temporary' and p.expires_at<=now() then 'expired' else p.state end as state,p.expires_at
+ from naxa_control_private.password_lifecycle p join naxa_control_private.operators o on o.user_id=p.user_id
+ join auth.users u on u.id=o.user_id where u.raw_app_meta_data->>'app_code'='naxa-control'
+ and u.raw_app_meta_data->>'control_password_managed'='true' and o.role_code<>'administrator'
+ order by u.email limit 200)x),'[]'::jsonb);
+end $$;
+revoke all on function naxa_control_private.password_register() from public,anon,authenticated,service_role;
+grant execute on function naxa_control_private.password_register() to authenticated;
+create function public.naxa_control_password_register() returns jsonb language sql stable security invoker set search_path=pg_catalog as $$select naxa_control_private.password_register()$$;
+revoke all on function public.naxa_control_password_register() from public,anon,authenticated,service_role;
+grant execute on function public.naxa_control_password_register() to authenticated;
 commit;
