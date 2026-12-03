@@ -65,12 +65,12 @@ begin
 end $$;
 
 create function public.cz_b3_verified_participation(p_actor uuid,p_session uuid,p_action text,p_payload jsonb,p_request uuid) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public,cotiz_b3_private as $$
-declare g uuid:=(p_payload->>'group_id')::uuid; rid uuid; u uuid; n int; result jsonb; o receipts%rowtype;
+declare g uuid:=(p_payload->>'group_id')::uuid; rid uuid; u uuid; n int; result jsonb; prior_receipt receipts%rowtype;
 begin
  perform require_member(g,p_actor,p_session);if p_request is null then raise exception 'invalid';end if;
  perform 1 from public.cz_b1_groups where id=g for update;
- select * into o from receipts where actor=p_actor and request_id=p_request;
- if found then if o.action<>p_action or o.payload<>p_payload then raise exception 'conflict';end if;return o.result;end if;
+ select * into prior_receipt from receipts where actor=p_actor and request_id=p_request;
+ if found then if prior_receipt.action<>p_action or prior_receipt.payload<>p_payload then raise exception 'conflict';end if;return prior_receipt.result;end if;
  if p_action='attendance_facts' then
  rid:=(p_payload->>'meeting_id')::uuid;
  if not has_role(g,p_actor,array['secretary','controller','meetings']) or not exists(select 1 from records mm join records pv on pv.parent_id=mm.id and pv.kind='minutes' and pv.state='published' join documents dd on dd.record_id=pv.id and dd.kind='minutes' where mm.id=rid and mm.group_id=g and mm.kind='meeting' and mm.state='held') then raise exception 'unverified_meeting';end if;
