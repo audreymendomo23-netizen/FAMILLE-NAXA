@@ -109,3 +109,33 @@ const expired=await status(recovered.access_token);assert.equal(expired.state,'e
 assert.equal((await invoke(recovered.access_token,{action:'rotate',generation:expired.generation,temporary:recoveryPass,password:pw()})).status,403);
 assert.equal((await dashboard(recovered.access_token)).ok,false);
 console.log('MANAGED_PASSWORD_GATE_REAL_AUTH_PASS');
+
+// LOYABLE pilot: actual Auth Admin, real PostgREST and native-shape isolated tables.
+// Does not qualify the full LOYABLE gateway or browser in production.
+const {createLoyableOwnerHandler}=await import('../functions/naxa-control-loyable-owner/handler.mjs');
+const ly=createLoyableOwnerHandler({url:base,anon,service:admin});
+const lyEvent=randomUUID(),lyBody={app:'loyable',kind:'owner',request_id:lyEvent,name:'Bailleur qualification',organization:'Organisation qualification',identity_note:'Identité de qualification vérifiée',identity_verified:true,customer_consent:true};
+const lyInvoke=(token,body=lyBody)=>ly(new Request('http://127.0.0.1/test',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body)}));
+const countSql=s=>execFileSync('psql',[db,'-X','-qAt','-v','ON_ERROR_STOP=1','-c',s],{encoding:'utf8'}).trim();
+assert.equal((await lyInvoke(newTempSession.access_token)).status,403);
+assert.equal((await lyInvoke(a2.access_token,{...lyBody,customer_consent:false})).status,403);
+assert.equal(countSql("select count(*) from naxa_control_private.loyable_owner_requests"),'0');
+const lr=await lyInvoke(a2.access_token);assert.equal(lr.status,200,'native LOYABLE binding failed');
+const owner=await lr.json();assert.equal(owner.require_password_change,true);assert.match(owner.login_id,/^LY-[A-Z0-9]{12}$/);
+const alias='ly-'+lyEvent+'@example.invalid';
+const lySession=await login(alias,owner.temporary_password);
+assert.equal((await dashboard(lySession.access_token)).ok,false);
+const state=JSON.parse(countSql("select to_jsonb(a) from public.ly_auth_accounts a where id='"+lyEvent+"'"));
+assert.equal(state.auth_user_id,lySession.user.id);assert.equal(state.login_id,owner.login_id);assert.equal(state.role_code,'owner');assert.equal(state.active,true);assert.equal(state.password_change_required,true);assert.equal(state.reset_pending,false);assert.equal(state.discovery_completed,false);assert.equal(state.tour_completed,false);assert.deepEqual(state.accepted_legal_documents,[]);
+assert.equal(countSql("select count(*) from famille_core.memberships where user_id='"+lySession.user.id+"'"),'0');
+assert.equal(countSql("select count(*) from famille_core.client_app_access where user_id='"+lySession.user.id+"'"),'0');
+assert.equal(countSql("select count(*) from naxa_control_private.operators where user_id='"+lySession.user.id+"'"),'0');
+assert.equal((await lyInvoke(a2.access_token)).status,403);
+assert.equal(countSql("select count(*) from public.ly_auth_accounts"),'1');
+const st=await rpc('loyable_owner_status',{p_id:lyEvent},a2.access_token);assert.ok(st.ok);assert.equal(st.data.state,'complete');assert.equal(st.data.login_id,owner.login_id);assert.ok(!('temporary_password' in st.data));assert.ok(!('auth_alias' in st.data));
+assert.equal((await rpc('loyable_owner_status',{p_id:lyEvent},lySession.access_token)).ok,false);
+assert.equal((await rpc('loyable_owner_finish',{p_id:lyEvent,p_actor:au.id,p_session:claims(a2.access_token).session_id,p_user:lySession.user.id},a2.access_token)).ok,false);
+const uncertain=randomUUID();assert.ok((await rpc('loyable_owner_reserve',{p_id:uncertain,p_name:'Fixture owner',p_org:'Fixture org',p_note:'Fixture identity note'},a2.access_token)).ok);
+assert.equal((await rpc('loyable_owner_status',{p_id:uncertain},a2.access_token)).data.state,'review_required');
+assert.equal((await rpc('loyable_owner_status',{p_id:randomUUID()},a2.access_token)).data.state,'not_found');
+console.log('LOYABLE_CENTRAL_OWNER_REAL_AUTH_PASS: Auth Admin, native shape, first-login gate, duplicate and isolation, reconciliation');

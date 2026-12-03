@@ -94,6 +94,10 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_staff_planned_v6.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema'"
           sleep 3
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_loyable_native_fixture.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_client_loyable_v1.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema'"
+          sleep 3
           node supabase/local-tests/naxa_control_managed_password_real_auth.mjs
       - name: Remove disposable local stack and credentials
         if: always()

@@ -15,3 +15,6 @@ Attendre fermeture LOYABLE avant livraison suivante. Conserver candidat GrillaD 
 
 ## Verrou transversal
 Admin central AAL2 requis, accès réel encore rouge. Pas de bypass. Déploiement backend/Cloudflare seulement après preuves. Les données métier et les identifiants ne doivent pas être communiqués dans le chat.
+
+### Avancement L1 — section 61
+Dry-run SQL initial sur structures hébergées et contrôles ACL/RLS réussis, rollback confirmé. Ajout d'un registre de rapprochement strict (statut sur référence, pas de secret, aucun retry automatique) et d'une recette réelle Auth Admin/PostgREST avec fixture de forme native. Cette recette n'est pas un test du gateway ou portail LOYABLE complet. Déploiement bloqué jusqu'à preuve CI du nouveau SHA, contrôle serveur et qualification du parcours natif. L2/L3/L4 non ouverts à la production.

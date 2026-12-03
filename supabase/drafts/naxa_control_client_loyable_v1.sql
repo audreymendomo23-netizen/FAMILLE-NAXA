@@ -50,4 +50,22 @@ create function public.naxa_control_loyable_owner_finish(p_id uuid,p_actor uuid,
 revoke all on function public.naxa_control_loyable_owner_reserve(uuid,text,text,text),public.naxa_control_loyable_owner_finish(uuid,uuid,uuid,uuid) from public,anon,authenticated,service_role;
 grant execute on function public.naxa_control_loyable_owner_reserve(uuid,text,text,text) to authenticated;
 grant execute on function public.naxa_control_loyable_owner_finish(uuid,uuid,uuid,uuid) to service_role;
+-- Read-only reconciliation of a precise request; never disclose a password or internal alias.
+create function naxa_control_private.loyable_owner_status(p_id uuid) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $$
+declare r naxa_control_private.loyable_owner_requests%rowtype;
+begin
+ if naxa_control_private.operator_role() is distinct from 'administrator' or auth.jwt()->>'aal' is distinct from 'aal2' then raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';end if;
+ select * into r from naxa_control_private.loyable_owner_requests where id=p_id;
+ if not found then return jsonb_build_object('state','not_found');end if;
+ if r.state='complete' and exists(select 1 from public.ly_auth_accounts a where a.id=r.id and a.auth_user_id=r.auth_user_id and a.org_id=r.org_id and a.login_id=r.login_id and a.role_code='owner') then
+  return jsonb_build_object('state','complete','login_id',r.login_id,'account_id',r.id,'organization_id',r.org_id);
+ end if;
+ return jsonb_build_object('state','review_required','request_id',r.id);
+end $$;
+revoke all on function naxa_control_private.loyable_owner_status(uuid) from public,anon,authenticated,service_role;
+grant execute on function naxa_control_private.loyable_owner_status(uuid) to authenticated;
+create function public.naxa_control_loyable_owner_status(p_id uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog as $$select naxa_control_private.loyable_owner_status(p_id)$$;
+revoke all on function public.naxa_control_loyable_owner_status(uuid) from public,anon,authenticated,service_role;
+grant execute on function public.naxa_control_loyable_owner_status(uuid) to authenticated;
 commit;
