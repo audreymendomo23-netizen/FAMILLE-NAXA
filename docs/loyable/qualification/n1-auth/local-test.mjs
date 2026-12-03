@@ -75,7 +75,7 @@ const ownerLogin=await req("login",{identifier:newCred.login_id,password:newCred
 console.log("LOYABLE_OPERATOR_REAL_MFA_PASS: actual AAL2 TOTP, denied AAL1 and other device, isolated owner bootstrap");
  // N2 uses a real server-side organization projection; no self-declared client amount or quantity.
 await call("/rest/v1/ly_bill_subscription",{org_id:org,room_count:3,paid_rooms:0});
-const stat=await req("billing_status",{},ls.access_token,legalDevice);assert.equal(stat.status,200);const bs=await stat.json();assert.equal(bs.monthly_amount,3000);assert.equal(bs.active,false);
+const stat=await req("billing_status",{},ls.access_token,legalDevice);assert.equal(stat.status,200);const bs=await stat.json();assert.equal(bs.monthly_amount,3000);assert.equal(bs.active,false);assert.equal(bs.setup_open,true);
 assert.equal((await req("billing_status",{organization_id:crypto.randomUUID()},ls.access_token,legalDevice)).status,401);
 assert.equal((await req("billing_status",{},ls.access_token,otherDevice)).status,401);
 assert.equal((await req("billing_create_intent",{request_id:crypto.randomUUID(),cadence:"monthly",channel:"mtn_momo",amount:1},ls.access_token,legalDevice)).status,401);

@@ -24,7 +24,7 @@ private val billingCopy=mapOf(
  "en" to listOf("Subscription and referrals","View subscription","Managed rooms","Monthly amount","Expiry","Active","Expired or suspended","Renew","Monthly","Annual","Prepare renewal","Awaiting confirmation","No payment has been confirmed.","My referral code","Qualified referrals","Attach a code","Sponsor code","Unavailable","Try again","Period history","Rewards","Expiry reminders"),
  "ff-CM" to listOf("Joɓdi e ballal","Hollu joɓdi am","Cuɓi toppitaaɗi","Joɓdi lewru","Ñalngu timmugol","Huuwata","Timmii walla dartii","Hesɗitin","Lewru","Hitaande","Hebul hesɗitingol","Faddu tabbitinol","Joɓdi tabbitinaaka.","Kode ballal am","Ɓe tabbitinaaɓe","Jokkondir kode","Kode ballooɗo","Heɓotaako","Eto kadi","Aslol joɓdi","Njoɓdi ballal","Tintinol timmugol")
 )
-@Composable internal fun BillingPanel(api:LoyableAuth,s:NativeSession,locale:String,initialReferral:String=""){
+@Composable internal fun BillingPanel(api:LoyableAuth,s:NativeSession,locale:String,initialReferral:String="",revision:Int=0){
  val t=billingCopy.getValue(locale);val scope=rememberCoroutineScope();val context=LocalContext.current
  val share=if(locale=="en")listOf("Share referral link","Referral QR") else if(locale=="ff-CM")listOf("Lollin jokkol ballal","QR ballal") else listOf("Partager le lien de parrainage","QR de parrainage")
  var data by remember{mutableStateOf<JSONObject?>(null)}
@@ -76,6 +76,8 @@ private val billingCopy=mapOf(
    }catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}
   }
  }
+ var observedRevision by remember(s.org,s.member,s.device){mutableStateOf<Int?>(null)}
+ LaunchedEffect(revision,busy){if(!busy&&observedRevision!=revision){observedRevision=revision;action("billing_status")}}
  Text(t[0],style=MaterialTheme.typography.titleLarge)
  Button(enabled=!busy,onClick={action("billing_status")}){Text(t[1])}
  val d=data

@@ -265,9 +265,9 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   val entered=api.login(id,pw,true);assertTrue(entered.role=="tenant"&&entered.org!=initial.org&&entered.mustChange&&entered.sites.isEmpty())
   val nextPassword="Native-Tenant!"+java.util.UUID.randomUUID()
   val changed=api.changePassword(entered,pw,nextPassword,true)
-  for(kind in listOf("terms","privacy"))api.acceptLegal(changed.access,kind,"2026-11-v1","fr")
+  // Legal validation is no longer a prerequisite; tenant onboarding remains.
   for(step in listOf("discovery","tour"))api.onboard(changed.access,step)
-  val ready=api.refresh(requireNotNull(changed.refresh));assertTrue(ready.legalAccepted&&ready.discoveryCompleted&&ready.tourCompleted)
+  val ready=api.refresh(requireNotNull(changed.refresh));assertTrue(!ready.legalAccepted&&ready.discoveryCompleted&&ready.tourCompleted)
   rule.runOnIdle{current.value=ready};click("Accepter");visible("Native owner fixture — Native fixture site — Actif")
   rule.waitUntil(20000){rule.onAllNodesWithTag("private-draft-text").fetchSemanticsNodes().any{!it.config.contains(SemanticsProperties.Disabled)}}
   fill("private-draft-text","Brouillon natif de qualification");click("Enregistrer sur cet appareil");visible("Enregistré sur cet appareil — non transmis")

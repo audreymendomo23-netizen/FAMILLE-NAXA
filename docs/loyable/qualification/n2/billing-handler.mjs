@@ -4,14 +4,15 @@ const enc=encodeURIComponent;
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const codes=/^LYR-[A-F0-9]{24}$/;
 export async function handleBillingAction({action,body,account:a,rpc,rest,reply,deny}){
- if(a.role_code!=="owner"||!a.discovery_completed||!a.tour_completed||a.password_change_required||a.reset_pending||!(["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))||(a.role_code==="owner"&&typeof a.legal_test_until==="string"&&Date.parse(a.legal_test_until)>Date.now()&&typeof a.legal_test_ack_at==="string"&&Number.isFinite(Date.parse(a.legal_test_ack_at)))))deny();
+ if(a.role_code!=="owner"||a.password_change_required||a.reset_pending)deny();
  if(body.organization_id!==undefined||body.member_id!==undefined||body.amount!==undefined||body.rooms!==undefined||body.status!==undefined)deny();
  const org=a.org_id,scope={p_actor:a.id,p_org:org};
  if(!await rpc("ly_bill_owner",scope))deny();
  if(action==="billing_status"){
   const rows=await rest("ly_bill_subscription?org_id=eq."+enc(org)+"&select=room_count,paid_rooms,cadence,annual_eligible,valid_until,administratively_suspended");
   const sub=rows[0];
-  if(!sub)return reply(200,{configured:false,active:false});
+  const setup_open=await rpc("ly_bill_setup_open",{p_org:org})===true;
+  if(!sub)return reply(200,{configured:false,active:false,setup_open});
   const active=await rpc("ly_bill_active",{p_org:org});
   const history=await rest("ly_bill_period?org_id=eq."+enc(org)+"&select=starts_at,ends_at,rooms,amount&order=starts_at.desc&limit=24");
   const refs=await rest("ly_bill_referral?parent_org=eq."+enc(org)+"&select=child_org,qualified_at,attached_at,first_intent,review_reason,invalidated_at&order=attached_at.desc");
@@ -21,7 +22,7 @@ export async function handleBillingAction({action,body,account:a,rpc,rest,reply,
   const eligible=members.filter(r=>r.state==="qualified").length;
   const allocated=new Set(rewards.flatMap(r=>r.child_orgs??[]));const progress=refs.filter(r=>r.qualified_at&&!r.invalidated_at&&!r.review_reason&&!allocated.has(r.child_org)).length;
   const publicRewards=rewards.map(({child_orgs,...r})=>r);
-  return reply(200,{configured:true,active:active===true,rooms:sub.room_count,paid_rooms:sub.paid_rooms,monthly_amount:sub.room_count*1000,annual_amount:sub.annual_eligible?sub.room_count*10000:null,valid_until:sub.valid_until,cadence:sub.cadence,suspended:sub.administratively_suspended,history,referrals:{attached:refs.length,qualified:eligible,progress,members,rewards:publicRewards},reminders});
+  return reply(200,{configured:true,active:active===true,setup_open,rooms:sub.room_count,paid_rooms:sub.paid_rooms,monthly_amount:sub.room_count*1000,annual_amount:sub.annual_eligible?sub.room_count*10000:null,valid_until:sub.valid_until,cadence:sub.cadence,suspended:sub.administratively_suspended,history,referrals:{attached:refs.length,qualified:eligible,progress,members,rewards:publicRewards},reminders});
  }
  if(action==="billing_reminder_read"){if(typeof body.deadline!=="string"||!Number.isFinite(Date.parse(body.deadline)))deny();const read=await rpc("ly_bill_reminder_read",{...scope,p_deadline:new Date(body.deadline).toISOString()});return reply(read===true?200:409,{read:read===true})}
  if(action==="billing_create_intent"){
