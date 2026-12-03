@@ -18,7 +18,7 @@ const BaCommissionsPanel=lazy(()=>import('./BaCommissionsPanel'));
 const staffRelease=import.meta.env.VITE_CONTROL_RELEASE_MODE==='staff-initial';
 const managedPasswords=import.meta.env.VITE_CONTROL_MANAGED_PASSWORDS==='true'&&import.meta.env.VITE_CONTROL_RELEASE_MODE!=='admin-initial';
 const ManagedPasswordPanel=lazy(()=>import('./ManagedPasswordPanel'));
-const ClientProvisionPanel=lazy(()=>import('./ClientProvisionPanel'));
+const ClientProvisionPanel=lazy(()=>import('./LoyableClientPanel'));
 const clientProvisionEnabled=import.meta.env.VITE_CONTROL_CLIENT_PROVISION==='true';
 let api:any;try{api=createControlClient({url:import.meta.env.VITE_ADMIN_SUPABASE_URL,key:import.meta.env.VITE_ADMIN_PUBLIC_KEY,managedPasswords})}catch{}
 const adminLaunch=import.meta.env.VITE_CONTROL_RELEASE_MODE==='admin-initial';

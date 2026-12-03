@@ -1,0 +1,17 @@
+# MY NAXA — Ordre de livraison clients production
+
+Décision utilisateur du 03/12/2026, figée : 1 LOYABLE, 2 BOOTIK, 3 ZIPPLE, 4 GRILLAD. Pas de STAFF en priorité, pas de compte fictif présenté comme production. Le vert exige un client réel autorisé capable de se connecter à sa solution, après qualification isolée puis test hébergé. Aucun paiement artificiel ni contournement de droits.
+
+## LOYABLE — priorité 1
+- L1 : bailleur, espace natif, identifiant LY-, password_change_required, remise confidentielle, preuve de première connexion. Candidat construit ; non déployé.
+- L2 : locataire, espace personnel et rattachement au site. Contrat natif ly_auth_tenant_bootstrap exige propriétaire éligible, abonnement actif, site actif, invitation pending. Ne pas usurper l'identité du bailleur ; consentement et autorité de rattachement à qualifier.
+- L3 : réinitialisation, suspension/réactivation et consultation abonnement via contrats natifs ; aucune modification du paiement ou de la politique d'abonnement par la console sans preuve.
+- L4 : E2E production autorisé, traces de login et absence de fuite inter-organisation.
+
+Architecture : ly_auth_bootstrap_owner exige support natif actif et onboarding terminé ; aucun support actif ni correspondance admin centrale sur production. Ne pas créer un support fictif. Nouveau contrat dédié My NAXA reproduit uniquement les deux insertions natives du bailleur et conserve l'onboarding obligatoire ; audit dans le registre My NAXA avec acteur réel (ly_auth_audit exige un acteur natif FK). Cette délégation nouvelle reste candidate, soumise à qualification SQL/ACL et intégration Auth. Le service génère l'identifiant et un secret provisoire uniquement remis après binding. Réservation unique ; échec intermédiaire bloque et nécessite rapprochement ; pas de retry aveugle. Aucune inscription ni abonnement en production lors de la construction.
+
+## BOOTIK → ZIPPLE → GRILLAD
+Attendre fermeture LOYABLE avant livraison suivante. Conserver candidat GrillaD et tests sans activer son interface ; le flag VITE_CONTROL_CLIENT_PROVISION sélectionne désormais LOYABLE. Ne pas changer le statut central des solutions pour simuler le vert. Les critères restent identiques : identité native, scope, abonnement, activation/recovery, suspension/réactivation, connexion réelle. Ne pas modifier les applications sans nécessité de raccordement et qualification spécifique.
+
+## Verrou transversal
+Admin central AAL2 requis, accès réel encore rouge. Pas de bypass. Déploiement backend/Cloudflare seulement après preuves. Les données métier et les identifiants ne doivent pas être communiqués dans le chat.
