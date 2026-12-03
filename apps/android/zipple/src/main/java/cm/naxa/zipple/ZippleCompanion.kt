@@ -71,26 +71,63 @@ private fun localTopic(q:String):String?{
  if(message.isNotBlank())Text(message);result.forEach{Text(it)}
  ZippleDocumentIntake(api,session,site,en,today)
 }
+internal fun zippleOcrAmount(raw:String):Long? {
+ val v=raw.trim().replace('\u00a0',' ').replace('\u202f',' ')
+ if(!v.matches(Regex("[0-9]+|[0-9]{1,3}( [0-9]{3})+|[0-9]{1,3}(\\.[0-9]{3})+")))return null
+ return v.replace(" ","").replace(".","").toLongOrNull()?.takeIf{it in 1..2147483647L}
+}
+private data class PurchaseComparison(val ordered:Long,val received:Long,val paid:Long,val delta:Long,val complete:Boolean)
+private fun reconcilePurchaseNative(snapshot:JSONObject,reference:String,invoice:Long):PurchaseComparison?=runCatching{
+ val ref=reference.trim();require(ref.isNotEmpty()&&ref.length<=160&&invoice in 1..2147483647L)
+ val purchases=snapshot.getJSONArray("purchases");val groups=snapshot.getJSONArray("batches")
+ val rows=(0 until purchases.length()).map{purchases.getJSONObject(it)}
+ val batches=(0 until groups.length()).map{groups.getJSONObject(it)}
+ val ids=rows.associateBy{it.getString("id")};require(ids.size==rows.size&&ids.keys.none{it.isBlank()})
+ val singles=rows.filter{it.getString("reference").trim().equals(ref,true)}
+ val matches=batches.filter{it.getString("reference").trim().equals(ref,true)}
+ require(matches.size<=1)
+ val selected=if(matches.isNotEmpty()){
+  val b=matches.single();val a=b.getJSONArray("purchase_ids");val keys=(0 until a.length()).map{a.getString(it)}
+  require(keys.isNotEmpty()&&keys.distinct().size==keys.size&&singles.all{it.getString("id") in keys})
+  keys.map{ids.getValue(it).also{p->require(p.getString("supplier_id")==b.getString("supplier_id"))}}
+ }else{
+  require(singles.size==1)
+  val id=singles.single().getString("id");require(batches.none{b->val a=b.getJSONArray("purchase_ids");(0 until a.length()).any{a.getString(it)==id}})
+  singles
+ }
+ fun number(p:JSONObject,key:String):Long{val v=p.get(key).toString();require(v.matches(Regex("[0-9]{1,15}")));return v.toLong()}
+ var ordered=0L;var received=0L;var paid=0L;var complete=true
+ for(p in selected){val q=number(p,"qty_milli");val r=number(p,"received_milli");val o=number(p,"total_xaf");val c=number(p,"received_cost");val v=number(p,"paid_xaf");require(q>0&&r<=q&&c<=o&&v<=c);ordered=Math.addExact(ordered,o);received=Math.addExact(received,c);paid=Math.addExact(paid,v);require(maxOf(ordered,received,paid)<=9007199254740991L);complete=complete&&q==r}
+ PurchaseComparison(ordered,received,paid,invoice-received,complete)
+}.getOrNull()
 @Composable private fun ZippleDocumentIntake(api:ZippleBusiness,session:Session,site:String,en:Boolean,today:LocalDate){
  val t:(String,String)->String={fr,eng->if(en)eng else fr};val context=LocalContext.current;val scope=rememberCoroutineScope();val keys=remember{RequestKeys()}
  var raw by remember{mutableStateOf("")};var label by remember{mutableStateOf("")};var amount by remember{mutableStateOf("")};var reference by remember{mutableStateOf("")};var date by remember{mutableStateOf(today.toString())};var category by remember{mutableStateOf("other")};var method by remember{mutableStateOf("")};var confirmed by remember{mutableStateOf(false)};var busy by remember{mutableStateOf(false)};var msg by remember{mutableStateOf("")}
- fun extract(value:String){raw=value.take(12000);confirmed=false;val lines=raw.lines().map{it.trim()}
- val totals=lines.mapNotNull{Regex("^(?:TOTAL\\s*(?:TTC|A PAYER|À PAYER)?|NET\\s*(?:A|À)\\s*PAYER|AMOUNT\\s*DUE|GRAND\\s*TOTAL)\\s*[:=]?\\s*([\\d][\\d .\\u00a0\\u202f]*)(?:\\s*(?:FCFA|XAF|F CFA))?\\s*$",RegexOption.IGNORE_CASE).matchEntire(it)?.groupValues?.get(1)?.trim()?.takeUnless{v->Regex("\\.\\d{1,2}$").containsMatchIn(v)}?.replace(Regex("[ .\\u00a0\\u202f]"),"")?.toLongOrNull()?.takeIf{n->n in 1..2147483647L}}.distinct()
+ var purchaseMode by remember{mutableStateOf(false)};var purchaseRef by remember{mutableStateOf("")};var comparison by remember{mutableStateOf<PurchaseComparison?>(null)}
+ fun extract(value:String){raw=value.take(12000);confirmed=false;comparison=null;val lines=raw.lines().map{it.trim()}
+ val totals=lines.mapNotNull{Regex("^(?:TOTAL\\s*(?:TTC|A PAYER|À PAYER)?|NET\\s*(?:A|À)\\s*PAYER|AMOUNT\\s*DUE|GRAND\\s*TOTAL)\\s*[:=]?\\s*([\\d][\\d .\\u00a0\\u202f]*)(?:\\s*(?:FCFA|XAF|F CFA))?\\s*$",RegexOption.IGNORE_CASE).matchEntire(it)?.groupValues?.get(1)?.let(::zippleOcrAmount)}.distinct()
  amount=totals.singleOrNull()?.toString().orEmpty();reference=lines.mapNotNull{Regex("^(?:FACTURE|INVOICE|BON|REFERENCE|RÉFÉRENCE|REF)\\s*(?:N[°ºo.]?\\s*)?[:#]?\\s*([A-Z0-9][A-Z0-9/_-]{3,79})$",RegexOption.IGNORE_CASE).matchEntire(it)?.groupValues?.get(1)}.distinct().singleOrNull().orEmpty()
  date=lines.mapNotNull{Regex("^DATE\\s*[:]?\\s*(\\d{4}-\\d{2}-\\d{2})$",RegexOption.IGNORE_CASE).matchEntire(it)?.groupValues?.get(1)?.takeIf{v->runCatching{LocalDate.parse(v)}.isSuccess}}.distinct().singleOrNull().orEmpty();msg=if(totals.size>1)t("Plusieurs totaux détectés : contrôle manuel requis.","Several totals found: manual review required.")else ""}
- val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null&&!busy){busy=true;msg="";scope.launch{try{
+ val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null&&!busy){busy=true;msg="";raw="";label="";amount="";reference="";date="";method="";category="other";confirmed=false;purchaseRef="";comparison=null;scope.launch{try{
  val bitmap=withContext(Dispatchers.IO){val bytes=context.contentResolver.openInputStream(uri)?.use{val out=java.io.ByteArrayOutputStream();val buffer=ByteArray(8192);var n=it.read(buffer);while(n!=-1){require(out.size()+n<=5000000);out.write(buffer,0,n);n=it.read(buffer)};out.toByteArray()}?:error("FILE");require(bytes.size<=5000000);val opts=BitmapFactory.Options().apply{inJustDecodeBounds=true};BitmapFactory.decodeByteArray(bytes,0,bytes.size,opts);require(opts.outWidth>0&&opts.outHeight>0&&opts.outWidth.toLong()*opts.outHeight<=16000000);BitmapFactory.decodeByteArray(bytes,0,bytes.size)?:error("IMAGE")}
  val recognizer=TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);try{val value=suspendCancellableCoroutine<String>{c->recognizer.process(InputImage.fromBitmap(bitmap,0)).addOnSuccessListener{if(c.isActive)c.resume(it.text)}.addOnFailureListener{if(c.isActive)c.resumeWithException(it)}};extract(value)}finally{recognizer.close();bitmap.recycle()}
  }catch(c:CancellationException){throw c}catch(_:Exception){msg=t("OCR indisponible ou image illisible. Saisie manuelle possible.","OCR unavailable or unreadable image. Manual entry available.")}finally{busy=false}}}}
  Text(t("OCR — préparer une dépense","OCR — prepare an expense"),style=MaterialTheme.typography.titleMedium);Text(t("JPG/PNG local ; PDF à convertir en image. Aucun envoi de l’image ou du texte brut.","Local JPG/PNG; convert PDF to image. No image or raw text upload."))
  OutlinedButton(enabled=!busy,onClick={picker.launch(arrayOf("image/jpeg","image/png"))}){Text(t("Image de facture","Invoice image"))}
- OutlinedTextField(raw,{raw=it.take(12000);confirmed=false},enabled=!busy,label={Text(t("Texte extrait à contrôler","Extracted text to review"))},modifier=Modifier.fillMaxWidth());OutlinedButton(enabled=!busy,onClick={extract(raw)}){Text(t("Extraire les champs","Extract fields"))}
- OutlinedTextField(label,{label=it.take(160);confirmed=false},enabled=!busy,label={Text(t("Libellé de dépense","Expense label"))});OutlinedTextField(amount,{amount=it.take(10);confirmed=false},enabled=!busy,label={Text(t("Montant extrait FCFA","Extracted amount XAF"))});OutlinedTextField(reference,{reference=it.take(160);confirmed=false},enabled=!busy,label={Text(t("Référence extraite","Extracted reference"))});OutlinedTextField(date,{date=it.take(10);confirmed=false},enabled=!busy,label={Text(t("Date extraite","Extracted date"))})
+ OutlinedTextField(raw,{raw=it.take(12000);amount="";reference="";date="";confirmed=false;comparison=null},enabled=!busy,label={Text(t("Texte extrait à contrôler","Extracted text to review"))},modifier=Modifier.fillMaxWidth());OutlinedButton(enabled=!busy,onClick={extract(raw)}){Text(t("Extraire les champs","Extract fields"))}
+ OutlinedTextField(label,{label=it.take(160);confirmed=false},enabled=!busy,label={Text(t("Libellé de dépense","Expense label"))});OutlinedTextField(amount,{amount=it.take(10);confirmed=false;comparison=null},enabled=!busy,label={Text(t("Montant extrait FCFA","Extracted amount XAF"))});OutlinedTextField(reference,{reference=it.take(160);confirmed=false},enabled=!busy,label={Text(t("Référence extraite","Extracted reference"))});OutlinedTextField(date,{date=it.take(10);confirmed=false},enabled=!busy,label={Text(t("Date extraite","Extracted date"))})
+ Row{Checkbox(purchaseMode,{purchaseMode=it;confirmed=false;comparison=null;msg=""},enabled=!busy);Text(t("Facture fournisseur — rapprocher un achat existant","Supplier invoice — reconcile an existing purchase"))}
+ if(purchaseMode){
+  OutlinedTextField(purchaseRef,{purchaseRef=it.take(160);comparison=null},enabled=!busy,label={Text(t("Référence de commande fournisseur","Purchase order reference"))})
+  OutlinedButton(enabled=!busy&&session.permits(site)&&purchaseRef.isNotBlank()&&amount.toLongOrNull()?.let{it in 1..2147483647L}==true,onClick={busy=true;msg="";comparison=null;scope.launch{try{val snapshot=api.call(session,site,"procurement_snapshot",JSONObject()) as? JSONObject?:error("DATA");comparison=reconcilePurchaseNative(snapshot,purchaseRef,amount.toLong());if(comparison==null)msg=t("Commande absente, ambiguë ou données incomplètes.","Purchase absent, ambiguous or incomplete.")}catch(c:CancellationException){throw c}catch(_:Exception){msg=t("Achats indisponibles ou non autorisés.","Purchases unavailable or unauthorized.")}finally{busy=false}}}){Text(t("Comparer avec les achats et réceptions","Compare with purchases and receipts"))}
+  comparison?.let{x->Text(t("Commandé","Ordered")+" : "+x.ordered+" FCFA · "+t("Réceptionné","Received")+" : "+x.received+" FCFA · "+t("Réglé","Paid")+" : "+x.paid+" FCFA");Text(t("Écart facture / réception","Invoice / receipt difference")+" : "+x.delta+" FCFA");Text(if(x.complete&&x.delta==0L)t("Montant concordant, réception complète. Contrôler les pièces avant validation.","Amount matches, receipt complete. Review documents before validation.")else t("Écart ou réception incomplète : contrôle requis.","Difference or incomplete receipt: review required."))}
+  Text(t("Contrôle en lecture seule : aucune dépense, réception ou écriture comptable créée.","Read-only review: no expense, receipt or accounting entry created."))
+ }
  var catOpen by remember{mutableStateOf(false)};var methodOpen by remember{mutableStateOf(false)}
  Box{OutlinedButton(enabled=!busy,onClick={catOpen=true}){Text(t("Catégorie de dépense","Expense category")+" : "+category)};DropdownMenu(catOpen,{catOpen=false}){listOf("rent","utilities","transport","staff","maintenance","other").forEach{x->DropdownMenuItem(text={Text(x)},onClick={category=x;confirmed=false;catOpen=false})}}}
  Box{OutlinedButton(enabled=!busy,onClick={methodOpen=true}){Text(t("Moyen de règlement constaté","Observed payment method")+" : "+method.ifBlank{"—"})};DropdownMenu(methodOpen,{methodOpen=false}){listOf("cash","mtn_momo","orange_money","bank","card").forEach{x->DropdownMenuItem(text={Text(x)},onClick={method=x;confirmed=false;methodOpen=false})}}}
  Row{Checkbox(confirmed,{confirmed=it},enabled=!busy);Text(t("J’ai vérifié la pièce et tous les champs.","I verified the document and all fields."))}
- val valid=confirmed&&label.isNotBlank()&&reference.trim().length>=4&&amount.toLongOrNull()?.let{it in 1..2147483647L}==true&&method.isNotBlank()&&runCatching{LocalDate.parse(date)<=today}.getOrDefault(false)
+ val valid=!purchaseMode&&confirmed&&label.isNotBlank()&&reference.trim().length>=4&&amount.toLongOrNull()?.let{it in 1..2147483647L}==true&&method.isNotBlank()&&runCatching{LocalDate.parse(date)<=today}.getOrDefault(false)
  Button(enabled=valid&&!busy&&session.permits(site),onClick={busy=true;msg="";scope.launch{try{val body=JSONObject().put("label",label.trim()).put("amount_xaf",amount.toLong()).put("reference",reference.trim()).put("expense_date",date).put("category",category).put("method",method);api.call(session,site,"expense_submit",keys.apply("ocr_expense",body));keys.confirmed("ocr_expense");raw="";label="";amount="";reference="";date=today.toString();method="";confirmed=false;msg=t("Dépense soumise à validation. Aucun paiement effectué.","Expense submitted for approval. No payment made.")}catch(c:CancellationException){throw c}catch(_:Exception){msg=t("Soumission non confirmée. Réessayer sans modifier les champs.","Submission unconfirmed. Retry without changing fields.")}finally{busy=false}}}){Text(t("Soumettre la dépense extraite","Submit extracted expense"))}
  if(msg.isNotBlank())Text(msg)
 }
