@@ -9,3 +9,6 @@ export function activeSelection(apps,selected){
  const allowed=new Set(requireRows(apps).filter(a=>a?.status==='active').map(a=>a.id));
  return [...new Set(selected)].filter(id=>allowed.has(id));
 }
+
+// Only the onboarding request accepts planned products. Business scope selection stays active-only.
+export function plannedStaffSelection(apps,selected){const allowed=new Set(requireRows(apps).filter(a=>['active','planned'].includes(a?.status)).map(a=>a.id));return [...new Set(selected)].filter(id=>allowed.has(id));}

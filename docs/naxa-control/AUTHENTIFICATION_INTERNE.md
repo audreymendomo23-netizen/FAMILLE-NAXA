@@ -18,3 +18,6 @@ L'administrateur peut reprendre un compte géré bloqué ou une opération issui
 
 ## Livraison intermédiaire staff-initial
 Le mode staff-initial avec VITE_CONTROL_MANAGED_PASSWORDS=true limite l'interface aux comptes et au périmètre attribué. Les autres modules restent fermés. Le rôle administrateur doit toujours satisfaire AAL2. Précontrôle 03/12 : production V1 seule, dix solutions planifiées, aucune session AAL2 admin. Préparer activation sur preuves CI + contrat hébergé et registre vérifié, sans modification d'autre produit. Recette navigateur existante étendue avec adaptateurs synthétiques et séparation des preuves Auth réelle.
+
+## B9 — Installation contrôlée 03/12
+V2–V5 installés en production après dry-run transactionnel annulé. 20 RPC et 12 tables privées RLS, aucun nouveau compte, service naxa-control-password v1 ACTIVE JWT obligatoire. Mode staff-initial non activé ; aucune solution du registre active. V6 candidat permet préaffectation aux produits planned, sans accès métier jusqu'au statut active. B8 : structures WebAuthn présentes, MFA WebAuthn expérimental distinct du login passkey ; qualification du fournisseur, origine RP et session AAL2 indispensables. Ne pas modifier la configuration Auth globale ni supprimer la protection existante. 
