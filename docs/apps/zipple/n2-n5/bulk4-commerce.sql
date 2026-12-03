@@ -279,6 +279,51 @@ declare rule public.zp_delivery_fee_tax_rules;fee_tax bigint;begin
 end $f$;
 revoke all on function public.zp_delivery_fee_preview(uuid,uuid,bigint,bigint) from public,anon,authenticated;
 grant execute on function public.zp_delivery_fee_preview(uuid,uuid,bigint,bigint) to service_role;
+-- NAXA 20261113190429 / 20261113191614: immutable payment intent, dual SMS, global anti-replay.
+-- Candidate internal contract ONLY: no gateway action, no untrusted payer/merchant ingestion, no cash receipt.
+create table public.zp_delivery_payment_intents(
+ id uuid primary key default gen_random_uuid(),mission_id uuid not null unique,org_id uuid not null,site_id uuid not null,
+ channel text not null check(channel in ('mtn_momo','orange_money')),expected_xaf bigint not null check(expected_xaf between 1 and 2147483647),
+ merchant_phone text not null check(merchant_phone~'^[0-9]{8,15}$'),merchant_code text not null check(merchant_code~'^[0-9]{6}$'),
+ created_at timestamptz not null default clock_timestamp(),expires_at timestamptz not null,
+ check(expires_at>created_at),foreign key(mission_id,org_id,site_id) references public.zp_delivery_missions(id,org_id,site_id));
+create table public.zp_delivery_payment_evidence(
+ id uuid primary key default gen_random_uuid(),intent_id uuid not null references public.zp_delivery_payment_intents(id),
+ source text not null check(source in ('shared_sms','sms_receiver')),channel text not null check(channel in ('mtn_momo','orange_money')),
+ reference text not null check(reference~'^[A-Z0-9]{5,120}$'),amount_xaf bigint not null check(amount_xaf between 1 and 2147483647),
+ sms_sha256 text not null unique check(sms_sha256~'^[0-9a-f]{64}$'),payer_tail text not null check(payer_tail~'^[0-9]{9}$'),
+ merchant_tail text not null check(merchant_tail~'^[0-9]{9}$'),occurred_at timestamptz not null,received_at timestamptz not null default clock_timestamp(),
+ unique(intent_id,source));
+create table public.zp_delivery_payment_confirmations(
+ id uuid primary key default gen_random_uuid(),intent_id uuid not null unique references public.zp_delivery_payment_intents(id),
+ channel text not null,reference text not null,amount_xaf bigint not null,payer_evidence uuid not null unique references public.zp_delivery_payment_evidence(id),
+ merchant_evidence uuid not null unique references public.zp_delivery_payment_evidence(id),confirmed_at timestamptz not null default clock_timestamp(),
+ unique(channel,reference),check(payer_evidence<>merchant_evidence));
+alter table public.zp_delivery_payment_intents enable row level security;
+alter table public.zp_delivery_payment_evidence enable row level security;
+alter table public.zp_delivery_payment_confirmations enable row level security;
+revoke all on public.zp_delivery_payment_intents,public.zp_delivery_payment_evidence,public.zp_delivery_payment_confirmations from public,anon,authenticated;
+grant select,insert on public.zp_delivery_payment_intents,public.zp_delivery_payment_evidence,public.zp_delivery_payment_confirmations to service_role;
+create function public.zp_delivery_match_sms_candidate(p_intent uuid) returns jsonb
+ language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare i public.zp_delivery_payment_intents;q public.zp_delivery_missions;p public.zp_delivery_payment_evidence;v public.zp_delivery_payment_evidence;c public.zp_delivery_payment_confirmations;begin
+ select * into i from public.zp_delivery_payment_intents where id=p_intent for update;if i.id is null then raise exception 'DENIED';end if;
+ select * into c from public.zp_delivery_payment_confirmations where intent_id=i.id;
+ if c.id is not null then return jsonb_build_object('status','financially_confirmed_waiting_pos','confirmation_id',c.id,'amount_xaf',c.amount_xaf);end if;
+ select * into q from public.zp_delivery_missions where id=i.mission_id and org_id=i.org_id and site_id=i.site_id for update;
+ if q.id is null or q.order_id is null or q.state not in ('draft','preparing','ready','assigned','accepted','picked_up','en_route','handed_over') or q.cash_declared_at is not null or q.total_xaf<>i.expected_xaf or i.expires_at<=clock_timestamp() or exists(select 1 from public.zp_cash_receipts where order_id=q.order_id) then return jsonb_build_object('status','manual_review','reason','intent_not_eligible');end if;
+ select * into p from public.zp_delivery_payment_evidence where intent_id=i.id and source='shared_sms';
+ select * into v from public.zp_delivery_payment_evidence where intent_id=i.id and source='sms_receiver';
+ if p.id is null then return jsonb_build_object('status','waiting_for_payer_declaration');end if;
+ if v.id is null then return jsonb_build_object('status','waiting_for_merchant_sms');end if;
+ if p.channel<>i.channel or v.channel<>i.channel or p.reference<>v.reference or p.amount_xaf<>i.expected_xaf or v.amount_xaf<>i.expected_xaf or p.sms_sha256=v.sms_sha256 or p.payer_tail<>v.payer_tail or p.merchant_tail<>right(i.merchant_phone,9) or v.merchant_tail<>right(i.merchant_phone,9) or length(i.merchant_phone)<9 or abs(extract(epoch from (p.occurred_at-v.occurred_at)))>86400 or p.occurred_at<i.created_at-interval '5 minutes' or v.occurred_at<i.created_at-interval '5 minutes' or p.occurred_at>i.expires_at or v.occurred_at>i.expires_at or p.occurred_at>clock_timestamp()+interval '5 minutes' or v.occurred_at>clock_timestamp()+interval '5 minutes' then return jsonb_build_object('status','manual_review','reason','proof_mismatch');end if;
+ -- Unique global operator/reference and evidence constraints also resolve concurrent duplicate attempts.
+ insert into public.zp_delivery_payment_confirmations(intent_id,channel,reference,amount_xaf,payer_evidence,merchant_evidence) values(i.id,i.channel,p.reference,i.expected_xaf,p.id,v.id) on conflict(channel,reference) do nothing returning * into c;
+ if c.id is null then return jsonb_build_object('status','manual_review','reason','reference_already_confirmed');end if;
+ return jsonb_build_object('status','financially_confirmed_waiting_pos','confirmation_id',c.id,'amount_xaf',c.amount_xaf);
+end $f$;
+revoke all on function public.zp_delivery_match_sms_candidate(uuid) from public,anon,authenticated;
+grant execute on function public.zp_delivery_match_sms_candidate(uuid) to service_role;
 -- Candidate commercial bridge: reuse existing sale/stock engine. No new settlement rail.
 create function public.zp_delivery_order_guard() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
 begin
