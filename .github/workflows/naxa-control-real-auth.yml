@@ -8,6 +8,7 @@ on:
       - 'docs/naxa-control/operations/bootstrap-first-administrator.sql'
       - 'supabase/local-tests/naxa_control_admin_initial_real_auth.mjs'
       - 'supabase/local-tests/naxa_control_real_auth.mjs'
+      - 'supabase/local-tests/naxa_control_managed_password_real_auth.mjs'
       - 'apps/web/naxa-control/src/client.mjs'
       - 'supabase/drafts/naxa_control*.sql'
   workflow_dispatch:
@@ -88,6 +89,10 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema'"
           sleep 3
           node supabase/local-tests/naxa_control_real_auth.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_password_lifecycle_v5.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema'"
+          sleep 3
+          node supabase/local-tests/naxa_control_managed_password_real_auth.mjs
       - name: Remove disposable local stack and credentials
         if: always()
         run: |
