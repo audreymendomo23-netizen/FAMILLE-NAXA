@@ -1,0 +1,41 @@
+import React,{useEffect,useState} from 'react';
+const words={
+ fr:['Votre espace professionnel','Connectez-vous à votre espace interne.','Identifiant','Mot de passe','Se connecter','Connexion…','Afficher le mot de passe','Masquer le mot de passe','Accès professionnel sécurisé','Langue','Thème','Votre espace de travail NAXA.','Protégez vos identifiants professionnels.','Vérification de sécurité','Configurer votre authentificateur','Authentificateur','Code de sécurité','Vérifier','Annuler et se déconnecter','Configuration du service requise','Aucun accès ouvert.','Accès refusé ou service indisponible.','Ajoutez un compte My NAXA (NAXA CONTROL dans votre authentificateur). Utilisez cette clé TOTP confidentielle et saisissez le code de six chiffres.'],
+ en:['Your professional workspace','Sign in to your internal workspace.','ID','Password','Sign in','Signing in…','Show password','Hide password','Secure professional access','Language','Theme','Your NAXA workspace.','Keep your professional credentials safe.','Security verification','Set up your authenticator','Authenticator','Security code','Verify','Cancel and sign out','Service configuration required','No access is open.','Access denied or service unavailable.','Add a My NAXA account (NAXA CONTROL in your authenticator). Use this confidential TOTP key and enter the six-digit code.'],
+ 'ff-CM':['Nokku golle maa','Naatu e nokku golle maa.','Innol','Finnde','Naatu','Naatude…','Hollu finnde','Suuɗu finnde','Naatirgal golle koolniingal','Ɗemngal','No mbaydi','Nokku golle maa NAXA.','Reenu finnde maa.','Ƴeewtagol kisal','Heɓtinir ƴeewtirgal maa','Ƴeewtirgal','Kod kisal','Ƴeewto','Haaytu, yaltu','Feewnitorde carwol ina sokli','Naatirgal alaa.','Naatirgal salaama walla carwol alaa.','Ɓeydu konte My NAXA (NAXA CONTROL) e ƴeewtirgal maa. Huutoro kelal TOTP suturo ngal, naatnu kod limoore jeegom.'],
+ ar:['مساحة عملك المهنية','سجّل الدخول إلى مساحة العمل الداخلية.','معرّف المستخدم','كلمة المرور','تسجيل الدخول','جارٍ تسجيل الدخول…','إظهار كلمة المرور','إخفاء كلمة المرور','دخول مهني آمن','اللغة','المظهر','مساحة عملك في NAXA.','حافظ على سرية بيانات الدخول المهنية.','التحقق الأمني','إعداد تطبيق المصادقة','تطبيق المصادقة','رمز الأمان','تحقق','إلغاء وتسجيل الخروج','يلزم إعداد الخدمة','لا يوجد دخول متاح.','تم رفض الدخول أو الخدمة غير متاحة.','أضف حساب My NAXA (NAXA CONTROL في تطبيق المصادقة). استخدم مفتاح TOTP السري وأدخل الرمز المكون من ستة أرقام.']
+} as const;
+function Icon({kind}:{kind:'user'|'lock'|'eye'|'eye-off'|'sun'|'moon'|'shield'|'globe'}){return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{kind==='user'?<><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></>:kind==='lock'?<><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></>:kind==='eye'||kind==='eye-off'?<><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{kind==='eye-off'&&<path d="m3 3 18 18"/>}</>:kind==='moon'?<path d="M20.5 15.5A9 9 0 0 1 8.5 3.5a9 9 0 1 0 12 12Z"/>:kind==='sun'?<><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></>:kind==='globe'?<><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></>:<><path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></>}</svg>}
+export function EntryScreen(p:any){
+ const [locale,L]=useState<keyof typeof words>('fr'),[dark,D]=useState(()=>window.matchMedia('(prefers-color-scheme: dark)').matches),[show,V]=useState(false),[tip,T]=useState(0);
+ const w=words[locale];
+ useEffect(()=>{V(false)},[p.stage]);
+ useEffect(()=>{if(p.stage!=='login')return;const m=window.matchMedia('(prefers-reduced-motion: reduce)');if(m.matches)return;const t=setInterval(()=>T(x=>(x+1)%2),6000);return()=>clearInterval(t)},[p.stage]);
+ return <main className="my-entry" data-theme={dark?'dark':'light'} lang={locale} dir={locale==='ar'?'rtl':'ltr'} aria-label="My NAXA">
+  <img className="my-background" src="./naxa-official.png" alt="" fetchPriority="high" decoding="async"/>
+  <div className="my-entry-top"><label><Icon kind="globe"/><select aria-label={w[9]} value={locale} onChange={e=>L(e.target.value as keyof typeof words)}><option value="fr">Français</option><option value="en">English</option><option value="ff-CM">Fulfulde</option><option value="ar">العربية</option></select></label><button type="button" aria-label={w[10]} aria-pressed={dark} onClick={()=>D(x=>!x)}><Icon kind={dark?'sun':'moon'}/></button></div>
+  <div className="my-entry-center">
+   {p.stage==='login'&&p.available&&<p key={tip} className="my-tip" data-side={tip===0?'left':'right'}>{w[11+tip]}</p>}
+   <section className="my-entry-panel" aria-label="My NAXA">
+    <img className="my-entry-logo" src="./my-naxa-logo.svg" alt="My NAXA"/>
+    <span className="my-rule" aria-hidden="true"/>
+    {!p.available?<><h1>{w[19]}</h1><p>{w[20]}</p></>:p.stage==='login'?<>
+      <h1>{w[0]}</h1><p className="my-subtitle">{w[1]}</p>
+      <form onSubmit={e=>{V(false);p.login(e)}}>
+       <label>{w[2]}<span className="my-field"><Icon kind="user"/><input type="email" value={p.email} onChange={e=>p.setEmail(e.target.value)} autoComplete="username" required/></span></label>
+       <label>{w[3]}<span className="my-field my-password"><Icon kind="lock"/><input type={show?'text':'password'} value={p.password} onChange={e=>p.setPassword(e.target.value)} autoComplete="current-password" required/><button type="button" className="my-password-toggle" aria-label={show?w[7]:w[6]} aria-pressed={show} onClick={()=>V(x=>!x)}><Icon kind={show?'eye-off':'eye'}/></button></span></label>
+       <button className="my-submit" disabled={p.busy}>{p.busy?w[5]:w[4]}</button>
+      </form><p className="my-security"><Icon kind="shield"/>{w[8]}</p>
+    </>:<form onSubmit={p.verify}>
+      <h1>{p.enrollmentSecret?w[14]:w[13]}</h1>
+      {p.enrollmentSecret&&<><p>{w[22]}</p><code>{p.enrollmentSecret}</code></>}
+      <label>{w[15]}<select value={p.factor} onChange={e=>p.setFactor(e.target.value)}>{p.factors.map((f:any)=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
+      <label>{w[16]}<input inputMode="numeric" autoComplete="one-time-code" value={p.code} onChange={e=>p.setCode(e.target.value.replace(/\D/g,'').slice(0,6))} required/></label>
+      <button className="my-submit" disabled={p.busy||p.code.length!==6}>{w[17]}</button><button type="button" className="my-cancel" onClick={p.logout}>{w[18]}</button>
+    </form>}
+    {p.msg&&<p role="status" className="my-message">{p.msg==='Accès refusé ou service indisponible.'?w[21]:p.msg}</p>}
+   </section>
+  </div>
+  <footer className="my-entry-footer"><img src="./my-naxa-logo.svg" alt="My NAXA"/><span>Copyright © 2026 NAXA, All rights reserved</span><img src="./naxa-official.png" alt="NAXA"/></footer>
+ </main>
+}

@@ -51,7 +51,7 @@ const browser=await chromium.launch({headless:true});try{
  await cp.goto('http://127.0.0.1:4173/');await cp.locator('#chat-launch').click();await cp.getByRole('button',{name:'Envoyer',exact:true}).waitFor();
  await cp.locator('#chat-product').selectOption('zipple');await cp.locator('#chat-message').fill('Bonjour, besoin d’aide ZIPPLE');await cp.getByRole('button',{name:'Envoyer',exact:true}).click();
  await cp.getByText('Message enregistré. Un agent pourra vous répondre ici.',{exact:true}).waitFor();
- await ap.goto('http://127.0.0.1:4174/');await ap.getByLabel('Identifiant').fill('fixture@example.invalid');await ap.getByLabel('Mot de passe').fill('test-only-password');await ap.getByRole('button',{name:'Se connecter'}).click();
+ await ap.goto('http://127.0.0.1:4174/');await ap.getByLabel('Identifiant').fill('fixture@example.invalid');await ap.getByLabel('Mot de passe').fill('test-only-password');await ap.getByRole('button',{name:'Afficher le mot de passe'}).click();assert.equal(await ap.getByLabel('Mot de passe').getAttribute('type'),'text');await ap.getByRole('button',{name:'Masquer le mot de passe'}).click();assert.equal(await ap.getByLabel('Mot de passe').getAttribute('type'),'password');await ap.getByRole('button',{name:'Se connecter'}).click();
  await ap.getByLabel('Code de sécurité').fill('123456');await ap.getByRole('button',{name:'Vérifier'}).click();
  await ap.getByRole('button',{name:'Livechat',exact:true}).click();await ap.getByRole('button',{name:/ZIPPLE —/}).click();
  await ap.getByText('Bonjour, besoin d’aide ZIPPLE',{exact:true}).waitFor();await ap.getByLabel('Réponse').fill('Bonjour, support central NAXA à votre écoute');await ap.getByRole('button',{name:'Envoyer',exact:true}).click();

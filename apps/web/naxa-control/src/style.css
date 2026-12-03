@@ -1,36 +1,50 @@
 :root{font-family:system-ui,sans-serif;color:#18342b;background:#eef3ef}*{box-sizing:border-box}body{margin:0}main{max-width:1280px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#173d31;color:white;padding:24px;border-radius:16px}h1{margin:6px 0}section,form{background:white;border:1px solid #dce4dd;border-radius:14px;padding:24px;margin:20px 0}form{max-width:520px}label{display:grid;gap:8px;margin:14px 0}input,select,textarea{font:inherit;padding:12px;border:1px solid #9aafa3;border-radius:8px;max-width:100%}button{font:inherit;background:#215c44;color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer;margin:4px}button:disabled{opacity:.5}button[aria-pressed=true]{background:#0c3021;outline:2px solid #9adbb0}nav{display:flex;flex-wrap:wrap;margin:12px 0}.table{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:12px;border-bottom:1px solid #dce4dd;vertical-align:top;overflow-wrap:anywhere}th{background:#edf4ef}@media(max-width:600px){main{padding:10px}header,section,form{padding:14px}h1{font-size:1.3rem}}
 .chat-split{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2fr);gap:20px}.chat-split ul,.chat-transcript{list-style:none;padding:0}.chat-transcript{max-height:420px;overflow:auto}.chat-transcript li{border-bottom:1px solid #dce4dd;padding:10px;overflow-wrap:anywhere}.chat-transcript p{white-space:pre-wrap}@media(max-width:600px){.chat-split{grid-template-columns:1fr}}
 
-/* My NAXA: isolated entry layout, using original brand assets. */
-.team-entry{position:relative;isolation:isolate;max-width:none;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:48px 18px 28px;color:#f2f8ff;background:radial-gradient(ellipse at 95% 3%,#087e98 0,transparent 37%),radial-gradient(ellipse at 0 0,#0b86c2 0,transparent 35%),linear-gradient(137deg,#071e42 0%,#062b56 56%,#095b7e 100%);overflow:hidden}
-.team-background{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.team-background:before{content:"";position:absolute;inset:0;background:url('/naxa-official.png') 94% 27% / min(68vw,900px) auto no-repeat;opacity:.24}
-.team-background:after{content:"";position:absolute;width:150%;height:38%;bottom:-25%;left:-22%;border-radius:50%;transform:rotate(-12deg);background:linear-gradient(150deg,#08a8db,#082e5d 62%,#00bfae);box-shadow:0 -2px 30px #00d8dd66,0 -65px 0 -20px #08769a55}
-.team-entry .entry-panel{width:min(100%,550px);max-width:550px;position:relative;margin:0;padding:35px 38px 27px;border:1px solid #82d7ef80;border-radius:25px;background:linear-gradient(150deg,#163d65d4,#06294dd9 68%,#0a637990);box-shadow:0 20px 65px #00152c80,inset 0 1px 20px #91dfff22;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.entry-heading{text-align:center}
-.team-logo{display:block;width:min(100%,315px);height:auto;margin:0 auto 21px;filter:drop-shadow(0 1px 0 #ffffff88)}
-.entry-heading .team-logo{background:linear-gradient(90deg,#ffffff08 20%,#e6f7f6ed 21%,#e6f7f6ed 100%);border-radius:8px;padding:7px 9px}
-.entry-heading h1{font-size:clamp(2rem,4.3vw,2.85rem);font-weight:800;letter-spacing:-.045em;line-height:1.1;margin:6px 0 9px;color:#fff}
-.entry-heading p{font-size:1.02rem;color:#e2edf6;margin:0}
-.entry-accent{display:block;width:54px;height:4px;border-radius:4px;background:linear-gradient(90deg,#009bff,#10e8d0);margin:20px auto 26px}
-.team-entry label{color:#e7f3fc;font-size:.91rem;font-weight:600;margin:14px 0;gap:6px}
-.team-entry input,.team-entry select{width:100%;color:#f7fbff;border:1px solid #9cc8df70;background:#b6dcff1b;border-radius:12px;padding:13px 14px;min-height:48px;outline:none}
-.team-entry input:focus,.team-entry select:focus{border-color:#76e5ff;box-shadow:0 0 0 3px #42cde52e}
-.team-entry select option{color:#173d31;background:#fff}
-.team-entry .entry-submit{width:100%;margin:12px 0 0;border-radius:12px;font-size:1.07rem;font-weight:750;min-height:49px;background:linear-gradient(105deg,#0078df,#0079c7 47%,#08aeae);box-shadow:0 5px 20px #007dd340}
-.team-entry .entry-submit:hover:not(:disabled){filter:brightness(1.1)}
-.team-entry button:focus-visible{outline:3px solid #f5cb30;outline-offset:3px}
-.entry-security{display:flex;align-items:center;justify-content:center;gap:9px;margin:17px 0 23px;color:#e3edf5;font-size:.88rem}
-.entry-brandline{display:flex;align-items:center;justify-content:center;gap:10px;font-size:.84rem;color:#e3edf5}
-.entry-brandline:before,.entry-brandline:after{content:"";height:1px;background:#c9e5ee4d;flex:1}
-.entry-brandline img{width:75px;height:auto;padding:3px 4px;background:#eef8f6;border-radius:4px}
-.entry-footer{font-size:.74rem;color:#e4eff9;margin-top:9px;text-align:center}
-.team-entry .entry-message{width:min(100%,550px);margin:0;padding:11px 15px;border:1px solid #ffc1a980;border-radius:10px;background:#372138e8;color:#fff;text-align:center}
-.team-entry .mfa-panel h2{font-size:1.4rem;line-height:1.2;margin:18px 0}
-.mfa-panel .team-logo{background:linear-gradient(90deg,#ffffff08 20%,#e6f7f6ed 21%,#e6f7f6ed 100%);border-radius:8px;padding:7px 9px}
-.mfa-panel code{display:block;overflow-wrap:anywhere;color:#fff;background:#00182c;padding:10px;border-radius:7px}
-.team-entry .entry-cancel{width:100%;margin:10px 0 0;background:#ffffff14;border:1px solid #c4defa70}
-.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:600px){.team-entry{padding:24px 14px 20px;justify-content:center}.team-entry .entry-panel{padding:26px 20px 22px;border-radius:18px}.team-background:before{background-position:50% 5%;background-size:94vw auto;opacity:.18}.entry-heading p{font-size:.93rem}.entry-accent{margin:17px auto 20px}.team-logo{margin-bottom:15px}.entry-brandline{font-size:.77rem}.entry-footer{font-size:.7rem}}
-@media(max-height:650px){.team-entry{justify-content:flex-start}}
-@supports not (backdrop-filter:blur(1px)){.team-entry .entry-panel{background:#10375a}}
+
+/* My NAXA: reference access geometry, isolated from the authenticated workspace. */
+@font-face{font-family:Manrope;src:url('/fonts/Manrope.ttf') format('truetype');font-style:normal;font-weight:200 800;font-display:swap}
+.my-entry{--ink:#064b32;--muted:#244d3e;--panel:rgba(255,255,255,.20);--field:rgba(255,255,255,.96);--line:#728f7e;position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(min-content,1fr) auto;gap:18px;max-width:none;width:100%;min-height:100vh;min-height:100dvh;padding:16px clamp(14px,4vw,48px);margin:0;background:#f5f8f4;color:var(--ink);font-family:Manrope,Arial,sans-serif}
+.my-entry[data-theme=dark]{--ink:#f2f8f4;--muted:#d5e6dd;--panel:rgba(15,38,28,.20);--field:#1c382b;--line:#829c8e;background:#142d23;color-scheme:dark}
+.my-background{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:contain;object-position:center;padding:clamp(10px,4vw,75px);display:block;pointer-events:none}
+.my-entry-top{justify-self:end;display:flex;align-items:center;gap:0;background:#064b32;color:#fff;border-radius:4px;padding:0 7px;max-width:100%}
+.my-entry-top label{display:flex;align-items:center;margin:0;gap:7px}
+.my-entry-top select{min-height:44px;background:transparent;color:#fff;border:0;border-radius:0;padding:5px 7px;max-width:140px}
+.my-entry-top select option{background:#064b32;color:#fff}
+.my-entry-top button{display:grid;place-items:center;background:transparent;border:0;border-inline-start:1px solid #ffffff66;border-radius:0;margin:0;padding:0;min-height:44px;width:44px;color:#fff}
+.my-entry-center{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) minmax(0,1fr);gap:clamp(14px,3vw,40px);align-items:center;min-width:0}
+.my-entry .my-entry-panel{grid-column:2;grid-row:1;width:100%;max-width:340px;min-width:0;margin:0;padding:18px 21px;border:1px solid #ffffff80;border-radius:0;background:var(--panel);color:var(--ink);backdrop-filter:blur(36px);-webkit-backdrop-filter:blur(36px);box-shadow:0 12px 30px #00000021}
+.my-entry-logo{display:block;width:min(100%,240px);height:auto;margin:4px auto 0;background:transparent;filter:none}
+.my-rule{display:block;width:44px;height:3px;background:#FFD400;margin:11px auto}
+.my-entry-panel h1{font-size:1.2rem;line-height:1.3;font-weight:800;margin:0 0 6px;text-align:center;letter-spacing:-.02em}
+.my-entry-panel p{overflow-wrap:anywhere}
+.my-subtitle{text-align:center;color:var(--muted);font-size:.83rem;margin:0 0 10px}
+.my-entry .my-entry-panel form{max-width:none;width:100%;padding:0;border:0;background:none;box-shadow:none;margin:0}
+.my-entry .my-entry-panel label{display:grid;gap:4px;margin:8px 0 4px;font-size:.81rem;font-weight:700;color:var(--ink)}
+.my-entry-panel :is(input,select){width:100%;min-width:0;min-height:48px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:7px;font:inherit}
+.my-field{position:relative;display:block}
+.my-field>svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.my-field input{padding-inline-start:40px}
+.my-password input{padding-inline-end:50px}
+.my-entry .my-password-toggle{position:absolute;inset-inline-end:3px;top:2px;width:44px;height:44px;display:grid;place-items:center;background:transparent;color:var(--muted);margin:0;padding:0;border:0;border-radius:5px}
+.my-entry .my-password-toggle[aria-pressed=true]{background:transparent;outline:none}
+.my-entry .my-submit{width:100%;min-height:48px;border-radius:7px;background:#FFD400;color:#064b32;font-weight:800;margin:10px 0 2px;box-shadow:none}
+.my-entry .my-submit:hover:not(:disabled){background:#f5c900}
+.my-entry :is(button,input,select):focus-visible{outline:3px solid #c19600;outline-offset:2px}
+.my-entry .my-security{display:flex;justify-content:center;align-items:center;gap:6px;font-size:.76rem;color:var(--muted);margin:12px 0 0}
+.my-entry .my-cancel{width:100%;background:transparent;color:var(--ink);border:1px solid var(--line);margin:8px 0 0}
+.my-entry-panel code{display:block;padding:8px;background:var(--field);overflow-wrap:anywhere;font-size:.82rem;border:1px solid var(--line)}
+.my-entry .my-message{margin:10px 0 0;color:var(--ink);font-weight:700;font-size:.8rem;overflow-wrap:anywhere}
+.my-tip{grid-column:1;grid-row:1;min-width:0;color:#064b32;font-size:clamp(1.3rem,2.6vw,2.45rem);font-weight:750;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance;margin:0;text-shadow:0 0 5px #fff,0 1px 2px #fff;pointer-events:none;animation:my-tip-in 1200ms ease both}
+.my-tip[data-side=right]{grid-column:3;text-align:end}
+.my-entry[data-theme=dark] .my-tip{color:#fff;text-shadow:0 1px 4px #000,0 0 8px #000}
+.my-entry-footer{direction:ltr;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);align-items:center;gap:10px;text-align:center;font-size:.7rem;color:var(--ink)}
+.my-entry-footer img{width:min(100%,135px);height:auto;display:block;justify-self:start}
+.my-entry-footer img:last-child{width:min(100%,115px);justify-self:end}
+.my-entry-footer span{overflow-wrap:anywhere}
+@keyframes my-tip-in{from{opacity:0}to{opacity:1}}
+@media(max-width:860px){.my-entry-center{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:16px}.my-entry .my-entry-panel{grid-column:1;grid-row:1;justify-self:center}.my-tip,.my-tip[data-side=right]{grid-column:1;grid-row:2;justify-self:center;text-align:center;max-width:340px;min-height:2.5em;font-size:1.15rem}.my-background{padding:8px;object-position:center 39%}}
+@media(max-width:480px){.my-entry{padding:12px 14px;gap:14px}.my-entry .my-entry-panel{max-width:320px;padding:16px 18px}.my-entry-footer{font-size:.62rem;gap:6px}}
+@media(prefers-reduced-motion:reduce){.my-tip{animation:none}}
+@media(prefers-reduced-transparency:reduce){.my-entry .my-entry-panel{background:#fff;backdrop-filter:none}.my-entry[data-theme=dark] .my-entry-panel{background:#183b2d}}
+@supports not (backdrop-filter:blur(36px)){.my-entry .my-entry-panel{background:#fff}.my-entry[data-theme=dark] .my-entry-panel{background:#183b2d}}
