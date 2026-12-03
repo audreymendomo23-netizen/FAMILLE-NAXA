@@ -167,3 +167,19 @@ const uncertain=randomUUID();assert.ok((await rpc('loyable_owner_reserve',{p_id:
 assert.equal((await rpc('loyable_owner_status',{p_id:uncertain},a2.access_token)).data.state,'review_required');
 assert.equal((await rpc('loyable_owner_status',{p_id:randomUUID()},a2.access_token)).data.state,'not_found');
 console.log('LOYABLE_CENTRAL_OWNER_REAL_AUTH_PASS: Auth Admin, native shape, first-login gate, duplicate and isolation, reconciliation');
+
+// Governance: real administrator, versioned assignment, provider-issued new session, mandate withdrawal.
+const g0=await rpc('staff_admin_snapshot',{p_user:rm.user.id},a2.access_token);assert.ok(g0.ok);
+assert.equal((await rpc('staff_admin_snapshot',{p_user:rm.user.id},rm.access_token)).ok,false);
+const gChange={p_user:rm.user.id,p_expected:g0.data,p_apps:[appId],p_region:g0.data.region??'ALL',p_territory:g0.data.territory,p_manager:null,p_reason:'Fixture restore authorized scope'};
+assert.ok((await rpc('staff_admin_change',gChange,a2.access_token)).ok);
+assert.equal((await rpc('staff_admin_change',gChange,a2.access_token)).ok,false);
+assert.equal((await dashboard(rm.access_token)).ok,false);
+const rmNew=await login(oe,regionalPersonal);assert.ok((await dashboard(rmNew.access_token)).ok);
+const g1=await rpc('staff_admin_snapshot',{p_user:rm.user.id},a2.access_token);assert.ok(g1.ok);
+assert.ok((await rpc('staff_admin_mandate',{p_manager:rm.user.id,p_expected:g1.data,p_regions:[],p_members:[],p_revoke:true,p_reason:'Fixture withdrawal of mandate'},a2.access_token)).ok);
+assert.equal((await rpc('regional_summary',period,rmNew.access_token)).ok,false);
+const rmFinal=await login(oe,regionalPersonal);const gSummary=await rpc('regional_summary',period,rmFinal.access_token);assert.ok(gSummary.ok);assert.equal(gSummary.data.is_manager,false);
+const gHistory=await rpc('staff_admin_history',{p_user:rm.user.id},a2.access_token);assert.ok(gHistory.ok);assert.ok(gHistory.data.some(x=>x.action==='mandate.revoke'));assert.equal((await rpc('staff_admin_history',{p_user:rm.user.id},rmFinal.access_token)).ok,false);
+const gInventory=await rpc('integration_inventory',{},a2.access_token);assert.ok(gInventory.ok);assert.equal(gInventory.data.items.find(x=>x.code==='loyable').native_provision_record_present,true);
+console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');

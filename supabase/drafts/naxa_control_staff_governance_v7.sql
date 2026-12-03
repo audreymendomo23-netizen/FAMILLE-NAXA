@@ -18,7 +18,7 @@ language sql stable security definer set search_path=pg_catalog as $staff$
  'apps',coalesce((select jsonb_agg(s.app_id order by s.app_id) from naxa_control_private.operator_app_scopes s where s.user_id=o.user_id and s.revoked_at is null),'[]'::jsonb),
  'manager',(select m.manager_id from naxa_control_private.regional_members m where m.member_id=o.user_id),
  'mandate',(select jsonb_build_object('regions',m.regions,'members',coalesce((select jsonb_agg(r.member_id order by r.member_id) from naxa_control_private.regional_members r where r.manager_id=o.user_id),'[]'::jsonb)) from naxa_control_private.regional_managers m where m.user_id=o.user_id),
- 'revision',coalesce((select max(h.id) from naxa_control_private.staff_assignment_history h where h.target=o.user_id),0))
+ 'revision',coalesce((select max(h.id) from naxa_control_private.staff_assignment_history h where h.target=o.user_id or h.before_state->>'manager'=o.user_id::text or h.after_state->>'manager'=o.user_id::text or (h.before_state->'mandate'->'members')?o.user_id::text or (h.after_state->'mandate'->'members')?o.user_id::text),0))
  from naxa_control_private.operators o left join naxa_control_private.operator_territories t on t.user_id=o.user_id where o.user_id=p_user
 $staff$;
 create function naxa_control_private.staff_admin_snapshot(p_user uuid) returns jsonb
@@ -62,7 +62,7 @@ begin
  changed:=naxa_control_private.staff_assignment_snapshot(p_user);
  if old=changed then raise exception 'CONTROL_NO_CHANGE' using errcode='22023';end if;
  insert into naxa_control_private.staff_assignment_history(actor,target,action,reason,before_state,after_state) values(auth.uid(),p_user,'assignment',btrim(p_reason),old,changed);
- update naxa_control_private.operators set sessions_valid_after=clock_timestamp() where user_id=p_user or (prior_manager is distinct from p_manager and user_id in (prior_manager,p_manager));
+ update naxa_control_private.operators set sessions_valid_after=clock_timestamp() where user_id=p_user or user_id in (prior_manager,p_manager);
  return true;
 end $staff$;
 -- Preserve the qualified validation logic as a private engine. No direct caller can bypass governance.

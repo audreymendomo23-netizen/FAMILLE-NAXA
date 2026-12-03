@@ -29,4 +29,37 @@ select set_config('request.jwt.claim.sub','19000000-0000-4000-8000-000000000004'
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000004"}',true);
 do $$begin begin perform public.naxa_control_billing_reconciliation(null);raise exception 'commercial financial detail';exception when insufficient_privilege then null;end;end $$;
 reset role;
+insert into auth.users(id,email) values('19000000-0000-4000-8000-000000000005','support-governance@example.invalid');
+insert into auth.sessions(id,user_id) values('29000000-0000-4000-8000-000000000005','19000000-0000-4000-8000-000000000005');
+insert into naxa_control_private.operators(user_id,role_code) values('19000000-0000-4000-8000-000000000005','support');
+insert into famille_core.support_tickets(id,user_id,app_id,subject,description) values('39000000-0000-4000-8000-000000000009','19000000-0000-4000-8000-000000000004',current_setting('control.test.app')::uuid,'Fixture scope','Fixture support');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','19000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000001"}',true);
+do $staff$declare u uuid;v jsonb;begin
+ foreach u in array array['19000000-0000-4000-8000-000000000003'::uuid,'19000000-0000-4000-8000-000000000005'::uuid] loop
+ v:=public.naxa_control_staff_admin_snapshot(u);
+ begin perform public.naxa_control_staff_admin_change(u,v,array[current_setting('control.test.app')::uuid],'LT','Douala',null,'Unsupported territory scope');raise exception 'territorial widening';exception when insufficient_privilege then null;end;
+ perform public.naxa_control_staff_admin_change(u,v,array[current_setting('control.test.app')::uuid],'ALL',null,null,'Fixture product authorization');
+ if jsonb_array_length(public.naxa_control_staff_admin_history(u))<>1 then raise exception 'scope audit missing';end if;
+ end loop;
+end $staff$;
+reset role;
+insert into auth.sessions(id,user_id,created_at) values('29000000-0000-4000-8000-000000000013','19000000-0000-4000-8000-000000000003',clock_timestamp()),('29000000-0000-4000-8000-000000000015','19000000-0000-4000-8000-000000000005',clock_timestamp());
+set local role authenticated;
+select set_config('request.jwt.claim.sub','19000000-0000-4000-8000-000000000003',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000003"}',true);
+do $staff$begin if public.naxa_control_session_allowed() then raise exception 'finance old session alive';end if;end $staff$;
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000013"}',true);
+do $staff$begin if jsonb_array_length(public.naxa_control_billing_reconciliation(null))<>3 then raise exception 'finance authorized scope missing';end if;end $staff$;
+select set_config('request.jwt.claim.sub','19000000-0000-4000-8000-000000000005',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000015"}',true);
+do $staff$begin if jsonb_array_length(public.naxa_control_dashboard(null)->'tickets')<>1 then raise exception 'support authorized scope missing';end if;perform public.naxa_control_ticket_transition('39000000-0000-4000-8000-000000000009','open','in_progress','Fixture assigned ticket');end $staff$;
+select set_config('request.jwt.claim.sub','19000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000001"}',true);
+do $staff$declare u uuid;begin foreach u in array array['19000000-0000-4000-8000-000000000003'::uuid,'19000000-0000-4000-8000-000000000005'::uuid] loop perform public.naxa_control_staff_admin_change(u,public.naxa_control_staff_admin_snapshot(u),array[]::uuid[],'ALL',null,null,'Fixture scope revocation');end loop;end $staff$;
+select set_config('request.jwt.claim.sub','19000000-0000-4000-8000-000000000005',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000015"}',true);
+do $staff$begin begin perform public.naxa_control_ticket_transition('39000000-0000-4000-8000-000000000009','in_progress','resolved','Fixture denied ticket');raise exception 'revoked support write';exception when insufficient_privilege then null;end;end $staff$;
+reset role;
 rollback;
