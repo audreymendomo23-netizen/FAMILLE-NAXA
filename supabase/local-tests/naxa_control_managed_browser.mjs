@@ -72,7 +72,7 @@ try{
  if(process.env.STAFF_WORKSPACE==='true'){
   await page.getByRole('button',{name:'Organisation régionale',exact:true}).click();
   await page.getByRole('option',{name:'Commercial Fixture'}).waitFor({state:'attached'});
-  await page.getByLabel('Responsable',{exact:true}).selectOption(app);
+  await page.getByRole('combobox',{name:'Responsable',exact:true}).selectOption(app);
   assert.equal(await page.getByRole('button',{name:'Enregistrer le mandat',exact:true}).isDisabled(),true);
   await page.getByLabel('LT',{exact:true}).check();
   assert.equal(await page.getByRole('button',{name:'Enregistrer le mandat',exact:true}).isDisabled(),true);

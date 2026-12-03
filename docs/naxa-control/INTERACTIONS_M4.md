@@ -27,3 +27,6 @@ Référentiel 03/12/2026. Scénarios existants réutilisés, nouveaux cas intég
 | I23 | Concurrence multi-écrivains et perte réseau en production | unicité, reprise, aucun effet double | à qualifier dans recettes existantes | ouvert |
 | I24 | Parcours hébergé STAFF multi-appareil | accès et transitions réels | à qualifier après publication | bloqué |
 Cette liste est un premier registre de 24 familles, pas un inventaire exhaustif de toutes les combinaisons. I01–I15 sont des familles nouvellement raccordées à la recette, non des preuves vertes anticipées. Cas critiques restants : interactions interproduits, charge/concurrence réelle, correction managériale, notification externe, cycle KYC approuvé, paiements et BI. Ne pas assimiler les résultats déclaratifs aux ventes confirmées.
+
+## Relevé CTO
+- dddd608f : SQL métier passé avant échec navigateur 47222854964 ; I14 reste rouge (ciblage accessible du responsable). Correctif UI et recette en cours de qualification. I01–I13 non promus sans verdict Auth réel 47222855005. Dry-run Supabase régional positif, annulé ; aucune activation réelle. I22–I24 inchangés.
