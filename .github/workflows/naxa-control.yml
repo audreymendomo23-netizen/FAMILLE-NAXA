@@ -17,6 +17,11 @@ jobs:
       - run: npm test --workspace @famille/naxa-control
       - run: node --test apps/server/naxa-control/ba-pricing.test.mjs apps/server/naxa-control/trial-notifications.test.mjs apps/server/naxa-control/subscription-reconciliation.test.mjs
       - run: npm run build --workspace @famille/naxa-control
+      - name: Build first administrator release explicitly
+        run: |
+          VITE_CONTROL_RELEASE_MODE=admin-initial VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture npm run build --workspace @famille/naxa-control
+          test -s apps/web/naxa-control/dist/index.html
+          test -s apps/web/naxa-control/dist/sw.js
   sql:
     runs-on: ubuntu-24.04
     services:
