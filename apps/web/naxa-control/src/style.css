@@ -63,3 +63,5 @@
 .my-entry-top select{min-width:0}
 @media(max-width:360px){.my-entry{padding-inline:10px}.my-entry .my-entry-panel{padding-inline:14px}.my-entry-top select{max-width:125px}}
 @media(prefers-reduced-motion:reduce){.my-tip-current{animation:none}}
+
+.registry-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}.registry-summary>div{display:grid;gap:4px;padding:12px;border:1px solid #dce4dd;background:#f7faf7}.registry-summary strong{font-size:1.65rem;color:#064b32}.registry-summary span,.registry-note{font-size:.88rem;overflow-wrap:anywhere}.registry-note{border-inline-start:3px solid #FFD400;padding-inline-start:12px}
