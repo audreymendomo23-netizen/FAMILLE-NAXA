@@ -47,6 +47,12 @@ const mfaHelp={
  'ff-CM':['Innde konte keso e Google Authenticator :','Huutoro konte keso oo tan. Huutoro sahaa e ñalngu otomatik e telefon maa.','Kod kisal moƴƴaani walla sahaa mum timmii. Ƴeewto konte e sahaa telefon maa, naatnu kod keso.','Etagol ɓurti. Sabbo hade eto goɗngol.'],
  ar:['اسم الحساب الجديد في Google Authenticator:','استخدم هذا الحساب الجديد فقط. لا تستخدم رمز تسجيل سابق. فعّل التاريخ والوقت التلقائيين في هاتفك.','رمز الأمان غير صحيح أو منتهي الصلاحية. تحقق من الحساب ووقت الهاتف ثم أدخل رمزًا جديدًا.','محاولات كثيرة. انتظر قبل إعادة المحاولة.']
 } as const;
+const diagnosticWords={
+ fr:['Le code ne correspond pas à la clé affichée selon l’horloge de ce navigateur. Vérifiez le nouveau compte et la date/heure automatiques des deux appareils. Utilisez la saisie manuelle si nécessaire, sans recharger la page.','Le code correspond à la clé affichée selon l’horloge de ce navigateur, mais Supabase l’a refusé. Ne recréez pas de compte ni de facteur : signalez ce message au support.'],
+ en:['The code does not match the displayed key according to this browser clock. Check the new account and automatic date/time on both devices. Use manual entry if needed without reloading the page.','The code matches the displayed key according to this browser clock, but Supabase rejected it. Do not create another account or factor: report this message to support.'],
+ 'ff-CM':['Kod oo yahdaani e kelal kolliraangal e sahaa navigateur. Ƴeewto konte keso e sahaa otomatik e kaɓirɗe ɗiɗi. Hoto hesɗitin hello ngo.','Kod oo yahdi e kelal kolliraangal, kono Supabase jaɓaani. Hoto sos konte keso. Tintin support.'],
+ ar:['الرمز لا يطابق المفتاح المعروض وفق ساعة هذا المتصفح. تحقق من الحساب الجديد والتاريخ والوقت التلقائيين في الجهازين. استخدم الإدخال اليدوي دون تحديث الصفحة.','الرمز يطابق المفتاح المعروض وفق ساعة هذا المتصفح لكن Supabase رفضه. لا تنشئ حسابًا أو عاملًا جديدًا وأبلغ الدعم بهذه الرسالة.']
+} as const;
 const authenticatorSetup={
  fr:'Ouvrez Google Authenticator, appuyez sur + puis sur Scanner un code QR. Scannez le QR de My NAXA affiché ici. Sur le même téléphone, choisissez Saisir une clé de configuration, reprenez exactement le nom affiché et la clé manuelle, puis sélectionnez Basée sur l’heure. Utilisez uniquement le nouveau compte, sans actualiser cette page. Le code à six chiffres change toutes les 30 secondes.',
  en:'Open Google Authenticator, tap +, then Scan a QR code. Scan the My NAXA QR shown here. On the same phone, choose Enter a setup key, enter the exact account name and manual key shown, and select Time based. Use only the newly added account without refreshing this page. The six-digit code changes every 30 seconds.',
@@ -106,7 +112,7 @@ export function EntryScreen(p:any){
       <label>{w[16]}<input inputMode="numeric" autoComplete="off" dir="ltr" maxLength={6} value={p.code} onChange={e=>p.setCode(e.target.value.replace(/\D/g,'').slice(0,6))} required/></label>
       <button className="my-submit" disabled={p.busy||p.code.length!==6}>{w[17]}</button><button type="button" className="my-cancel" onClick={p.logout}>{w[18]}</button>
     </form>}
-    {p.msg&&<p role="status" className="my-message">{p.msg==='MANAGED_PASSWORD_BLOCKED'?managedMessages[locale][0]:p.msg==='MANAGED_PASSWORD_FAILED'?managedMessages[locale][1]:p.msg==='MANAGED_PASSWORD_CHANGED'?managedMessages[locale][2]:p.msg==='MFA_CODE_INVALID'?mfaHelp[locale][2]:p.msg==='MFA_RATE_LIMIT'?mfaHelp[locale][3]:p.msg==='Accès refusé ou service indisponible.'?w[21]:p.msg}</p>}
+    {p.msg&&<p role="status" className="my-message">{p.msg==='MANAGED_PASSWORD_BLOCKED'?managedMessages[locale][0]:p.msg==='MANAGED_PASSWORD_FAILED'?managedMessages[locale][1]:p.msg==='MANAGED_PASSWORD_CHANGED'?managedMessages[locale][2]:p.msg==='MFA_LOCAL_MATCH'?diagnosticWords[locale][1]:p.msg==='MFA_LOCAL_MISMATCH'?diagnosticWords[locale][0]:p.msg==='MFA_CODE_INVALID'?mfaHelp[locale][2]:p.msg==='MFA_RATE_LIMIT'?mfaHelp[locale][3]:p.msg==='Accès refusé ou service indisponible.'?w[21]:p.msg}</p>}
    </section>
   </div>
   <footer className="my-entry-footer"><img src="./my-naxa-logo.svg" alt="My NAXA"/><span>Copyright © 2026 NAXA, All rights reserved</span><img src="./naxa-official.png" alt="NAXA"/></footer>
