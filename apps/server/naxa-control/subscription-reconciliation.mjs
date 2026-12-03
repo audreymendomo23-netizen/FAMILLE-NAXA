@@ -30,7 +30,7 @@ export function reconcileSubscription({intent,matches,entitlement=null,kycValid,
  let commission=null,commissionIssue=null;
  if(ambassador!==null){
   if(!renewal||!id(ambassador.id)||ambassador.eligibleAtPayment!==true)commissionIssue='BA_INELIGIBLE';
-  else try{if(ambassador.rule?.version!==BA_RENEWAL_POLICY.version)throw Error('MISSING_FROZEN_QUOTE');const quote=quoteAmbassador({baseFcfa:ambassador.baseFcfa,rule:ambassador.rule,rounding:ambassador.rounding});if(quote.payableFcfa!==m.amountFcfa)throw Error('PRICE_MISMATCH');commission=Object.freeze({key:JSON.stringify(['ba-renewal-v1',paymentKey]),ambassadorId:ambassador.id,paymentKey,...quote});}catch{commissionIssue='BA_QUOTE_REVIEW_REQUIRED'}
+  else try{if(ambassador.rule?.version!==BA_RENEWAL_POLICY.version)throw Error('MISSING_FROZEN_QUOTE');if(!intent.baTier||intent.baTier!==ambassador.tier)throw Error('BA_TIER_MISMATCH');const quote=quoteAmbassador({baseFcfa:ambassador.baseFcfa,tier:intent.baTier,rule:ambassador.rule,rounding:ambassador.rounding});if(quote.payableFcfa!==m.amountFcfa)throw Error('PRICE_MISMATCH');commission=Object.freeze({key:JSON.stringify(['ba-renewal-v1',paymentKey]),ambassadorId:ambassador.id,paymentKey,...quote});}catch{commissionIssue='BA_QUOTE_REVIEW_REQUIRED'}
  }
  return out(renewal?'renewal_confirmed':'first_activation_effective',{activationEffective:!renewal,reactivated,paymentKey,firstPaidActivationAt:renewal?priorPaidActivationAt:entitlement.appliedAt,paidUntil:entitlement.paidUntil,commission,commissionIssue,eventKey:JSON.stringify([intent.product,intent.accountId,renewal?'renewal':'first_activation',renewal?paymentKey:'first'])});
 }

@@ -9,9 +9,9 @@ Date : 03/12/2026. Périmètre : branche work/naxa-control-20261203, aucune muta
 | Support | assistance, réclamations, récupération, escalade | aucun privilège financier ni accès systématique aux justificatifs |
 | Finances | paiements NAXA, abonnements, commissions, rapprochement, rapports et remboursements autorisés | pas de modification directe du produit ou des droits |
 | Technique | BI/data analyst 360°, acquisition, actifs/dormants, conversion, rétention, qualité, alertes, cohortes | lecture agrégée/minimisée ; pas de DevOps, pas d'accès aux secrets ou scans |
-| Brand Ambassador | freelance, renouvellement des clients existants, proximité, 10 % du paiement confirmé, objectifs, blocage après 30 jours inactifs | aucun capital, aucun fonds client détenu, aucune création de compte définitive, prix ou droit administrateur |
+| Brand Ambassador | freelance, renouvellement des clients existants, proximité, jusqu'à 10 % de l'encaissé confirmé selon plafonds ACCESS/PREMIUM, objectifs, blocage après 30 jours inactifs | aucun capital, aucun fonds client détenu, aucune création de compte définitive, prix ou droit administrateur |
 
-Les quatre profils initiaux restent sur le cadrage antérieur validé ; détailler leurs sous-fonctions avec le porteur sans bloquer les briques indépendantes. Profil BA : annuaire public professionnel minimal, recherche géographique volontaire depuis menu de renouvellement, alternative ville/quartier, WhatsApp sans secrets, BA éligible actif, retrait au blocage. Paiement directement à NAXA. Tarifs paramétrables par offre, pas de -500 généralisé. Frais de scolarité/loyers/cotisations des clients exclus du CA NAXA.
+Les quatre profils initiaux restent sur le cadrage antérieur validé ; détailler leurs sous-fonctions avec le porteur sans bloquer les briques indépendantes. Profil BA : annuaire public professionnel minimal, recherche géographique volontaire depuis menu de renouvellement, alternative ville/quartier, WhatsApp sans secrets, BA éligible actif, retrait au blocage. Paiement directement à NAXA. Politique BA plafonnée ACCESS/PREMIUM selon le cahier des charges BA (§30 continuité), exception pharmacie proposée non active. Frais de scolarité/loyers/cotisations des clients exclus du CA NAXA.
 
 ## 2. Architecture et sources de vérité
 PWA React/Vite existante : shell minimal, chargement différé par rôle, modules scan/BI à la demande, cache sans données privées, installation mobile/ordinateur, aucun Android natif dédié. Gateway contrôle identité, session et périmètre ; registre d'opérateurs privé, MFA, scopes par application/territoire ; pas de droit implicite d'un JWT NAXA/JOBLY. Les moteurs métier de chaque produit restent propriétaires des comptes, du prix de référence, de l'abonnement et de son renouvellement. CONTROL centralise catalogue/offres BA, dossier et décision, attribution, outbox, preuve du résultat, commission et agrégations BI. Adaptateurs versionnés, idempotents, authentifiés serveur à serveur et limités au produit. Ne jamais utiliser un service_role dans PWA. Aucune jointure de données sensibles interproduits par défaut.
@@ -34,7 +34,7 @@ Contrôle hébergé antérieur du 03/12 : 0 opérateur CONTROL, 10 applications 
 | KIOSKO / CAMPUS237 / NAXA HOTEL | aucune branche correspondant au nom trouvée dans FAMILLE-NAXA lors de la recherche ciblée | localiser sources et statut réel ; ne pas inventer contrat |
 | NAXA historique / JOBLY | dépôts séparés, intégration non auditée dans cette passe | résoudre contrats d'identité/provisionnement/facturation, pas de migration forcée |
 
-B0 partiel : inventaire de branches et contrats ciblés, pas audit exhaustif des onze produits. CAMPUS237 : prix canonique de l'établissement selon formule/effectif, remise sur abonnement NAXA uniquement ; exemple 100000 -> 99500 -> commission 9950. Compatibilité réelle non prouvée.
+B0 partiel : inventaire de branches et contrats ciblés, pas audit exhaustif des onze produits. CAMPUS237 : prix canonique de l'établissement selon formule/effectif, remise sur abonnement NAXA uniquement ; exemple purement arithmétique PREMIUM 100000 -> 99000 -> commission 600 (sous réserve du mapping canonique). Compatibilité réelle non prouvée.
 
 ## 4. Construction ordonnée par dépendances
 | Bulk | Lot / preuves de sortie |
@@ -45,7 +45,7 @@ B0 partiel : inventaire de branches et contrats ciblés, pas audit exhaustif des
 | B3 | acquisition et décisions admin, portefeuille/objectifs, annuaire BA et recherche/WhatsApp, inactivité et réactivation |
 | B4 | adaptateurs de création, envoi officiel sécurisé, tarification BA et devis/renouvellement ; échecs réconciliables |
 | B5 | support transverse et récupération contrôlée, intégration aux produits, chat réel |
-| B6 | paiements NAXA, rapprochement, commission 10 %, ajustements, validation Finances ; aucun paiement fictif |
+| B6 | paiements NAXA, rapprochement, commission plafonnée, ajustements, validation Finances ; aucun paiement fictif |
 | B7 | BI 360°, dictionnaire KPI, qualité et fraîcheur, dashboard filtré, mesures BA et coût de fidélisation |
 | B8 | preuve Web/PWA, sécurité, accessibilité, performance et réseau faible, tests interproduits, portes juridiques, livraison autorisée |
 
@@ -56,3 +56,6 @@ apps/server/naxa-control/ba-pricing.mjs : calcul pur candidat côté serveur, sa
 
 ## 6. Relevé BULK 03/12/2026 — 6c83283
 Web et SQL 2/2 verts (47018314745), tests client 7/7 et BA pricing 7/7, Vite build 157,43 kB brut / 51,33 kB gzip pour HTML/CSS/JS annoncés ; ne pas assimiler à un chargement réseau mesuré. Auth isolée 47018314702 rouge POST factors HTTP422. Cause probable : TOTP désactivé par défaut dans configuration CLI locale. Correction du banc jetable, validation TOML et diagnostic code d'erreur sans payload ; aucune réduction de garde, aucun changement de production. Rejeu exact attendu ; B0 reste ouvert.
+
+## 7. Révision normative BA — 03/12/2026
+[Annexe cahier des charges BA](CAHIER_DES_CHARGES_BA.md) et CONTINUITE.md §30 priment sur les exemples et variantes historiques du §5. ACCESS/PREMIUM : remise jusqu'à 15 % plafonnée respectivement à 500/1000 FCFA, commission jusqu'à 10 % de l'encaissé plafonnée à 300/600 FCFA. Exception pharmacie 50 000 FCFA proposée, non active. Aucune mutation produit.
