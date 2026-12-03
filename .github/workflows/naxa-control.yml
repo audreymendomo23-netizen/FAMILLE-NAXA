@@ -56,6 +56,8 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_assertions.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_kyc_v1.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_kyc_assertions.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_kyc_image_v2.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_kyc_image_assertions.sql
       - uses: actions/checkout@v4
         with:
           ref: 815e57a9d87a6424a779cd58c0928408f5d5a8df

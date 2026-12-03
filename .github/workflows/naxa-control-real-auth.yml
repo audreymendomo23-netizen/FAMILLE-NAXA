@@ -74,7 +74,7 @@ jobs:
           [[ "$DB_URL" == postgresql://postgres:*@127.0.0.1:54322/postgres ]]
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/0001_famille_core_proposed.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c 'create schema if not exists famille_private; create table famille_private.recovery_requests(id uuid,app_code text,channel text,status text,created_at timestamptz); create table famille_private.account_app_access(user_id uuid,app_code text,organization_id uuid,role_code text,location_id uuid,status text,starts_at timestamptz,ends_at timestamptz)'
-          for file in naxa_control_v1.sql naxa_control_staff_v2.sql naxa_control_chat.sql naxa_control_chat_rate.sql naxa_control_mfa_enrollment.sql naxa_control_staff_lifecycle_v3.sql naxa_control_staff_profile_v4.sql naxa_control_kyc_v1.sql; do
+          for file in naxa_control_v1.sql naxa_control_staff_v2.sql naxa_control_chat.sql naxa_control_chat_rate.sql naxa_control_mfa_enrollment.sql naxa_control_staff_lifecycle_v3.sql naxa_control_staff_profile_v4.sql naxa_control_kyc_v1.sql naxa_control_kyc_image_v2.sql; do
             psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "supabase/drafts/$file"
           done
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema'"
