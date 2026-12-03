@@ -36,3 +36,14 @@ B6 : B6-01 langues ; B6-02 juridique ; B6-03 accessibilité ; B6-04 charge/sécu
 
 ## Statut
 Actions réalisées : diagnostic live, comparaison des 5 entrées Edge, analyse de logs exacts et documentation. Aucune correction de code, migration, publication ou relance CI dans cette passe. Aucune dépense. Aucun nouveau vert. Les corrections restent ouvertes. Reprendre depuis les preuves et les registres existants, éviter les inventaires répétitifs. Pas de promesse de poursuite asynchrone.
+
+
+## Deuxième passe — correction de la collecte native B4-03
+Révision de code CI f4f0254052f695489857beefdbcfc35636b026a6. Le run historique 46227531861, job Android 141235835016, constate 33 tests terminés sur émulateur mais le log agrégé n'identifie pas les deux méthodes de CommissionSettingsUiInstrumentedTest. Correction du gate existant : lecture des résultats JUnit XML, vérification de chacune des deux méthodes attendues exactement une fois, refus absence, doublon, échec ou skip. Les deux marqueurs sont émis seulement après les vérifications correspondantes ; le transport de test reste un double, non preuve hébergée ni RPC réel. Aucun changement du classement B4-03, aucun abaissement de critère, aucune nouvelle recette métier.
+
+Campagnes lancées par push sur f4f02540 : gate 47125229500, replay 47125229537, matrice 47125229665, backup 47125229673, APK 47125229573, reboot/PWA 47125229631, readiness 47125229640, preflight 47125229549. Au relevé, queued/in_progress, aucun verdict terminal nouveau.
+
+### B5-01 — analyse des divergences effectives
+Comparaison des lignes d'index.ts des cinq gateways : Auth candidat refuse le mode organisation invalide et le compte à changement de mot de passe obligatoire, et ajoute une preuve de scope offline ; Accounting ajoute inventory_count_snapshot avec vérification de la portée ; Referrals et Customer Promotions ajoutent le contrôle password_change_required=false ; Notifications ajoute le même contrôle, refuse les redirects et exige une référence FCM valide plutôt que de fabriquer fcm-accepted. Ces écarts ne sont pas simplement du formatage. Vérification métadonnées hébergées : ns_accounts.password_change_required booléen NOT NULL ; ns_can_manage_site(uuid,uuid) présent ; cinq colonnes attendues du snapshot inventaire présentes. ns_automatic_commission_settings, ns_attendance_scope_rules et famille_core.support_messages absents. Les prérequis présents ne prouvent pas les droits ni la compatibilité des bundles complets. Ne pas publier en bloc sur le projet partagé : analyser imports, rollback et recettes authentifiées ; aucune migration hébergée ni déploiement sans autorisation explicite distincte selon AGENTS.md.
+
+TinyFish : nouveau relevé négatif -0,008 USD ; pas de nouvelle tentative payante. GitHub et Supabase directs utilisés. Aucun changement de données hébergées, pas de publication ni de dépense. Référence 8/43, aucun nouveau vert terminal. La passe n'est pas clôturée.
