@@ -30,7 +30,7 @@ create table cotiz_network_private.referral_claims(
  beneficiary uuid primary key references public.cz_b1_profiles(id),code_hash text not null references cotiz_network_private.referral_codes(code_hash),
  claimed_at timestamptz not null default now());
 create table cotiz_network_private.receipts(
- actor uuid not null references public.cz_b1_profiles(id),request_id uuid not null,action text not null,payload jsonb not null,result jsonb not null,primary key(actor,request_id));
+ actor uuid not null references public.cz_b1_profiles(id),request_id uuid not null,action text not null,payload_hash text not null check(payload_hash~'^[a-f0-9]{64}$'),result jsonb not null,primary key(actor,request_id));
 do $acl$ declare t text; begin
  foreach t in array array['statuses','status_views','messages','meetings','notices','referral_codes','referral_claims','receipts'] loop
  execute format('alter table cotiz_network_private.%I enable row level security',t);
@@ -51,7 +51,7 @@ language sql stable security invoker set search_path=pg_catalog,public,cotiz_net
 $o$;
 create function public.cz_network_candidate(p_actor uuid,p_session uuid,p_action text,p_payload jsonb,p_request uuid) returns jsonb
 language plpgsql security invoker set search_path=pg_catalog,public,cotiz_network_private as $fn$
-declare gid uuid; target uuid; msg text; rec cotiz_network_private.receipts%rowtype; st cotiz_network_private.statuses%rowtype; n int; price int; plan text; digest text; answer jsonb; start_at timestamptz; recipient uuid; ref_owner uuid;
+declare gid uuid; target uuid; msg text; rec cotiz_network_private.receipts%rowtype; st cotiz_network_private.statuses%rowtype; n int; price int; plan text; digest text; answer jsonb; start_at timestamptz; recipient uuid; ref_owner uuid; fingerprint text; allowed_keys text[];
 begin
  if p_actor is null or p_request is null or not coalesce(public.cz_b1_session_valid(p_actor,p_session),false) or jsonb_typeof(p_payload) is distinct from 'object' or length(p_payload::text)>20000 then raise exception 'unauthorized';end if;
  -- Lock actor row to serialize receipt lookup, no cross-application writes.
@@ -95,8 +95,17 @@ begin
  end if;
  -- Only mutations in the allowlist enter the persistent receipt path.
  if p_action not in ('status_publish','status_withdraw','chat_send','meeting_schedule','referral_register','referral_claim') then raise exception 'unknown_action';end if;
+ allowed_keys:=case p_action
+ when 'status_publish' then array['group_id','body','editorial_consent']
+ when 'status_withdraw' then array['group_id','id']
+ when 'chat_send' then array['group_id','body']
+ when 'meeting_schedule' then array['group_id','title','starts_at','recipients']
+ when 'referral_register' then array['code_hash']
+ when 'referral_claim' then array['code_hash','consent'] end;
+ if exists(select 1 from jsonb_object_keys(p_payload) as key where not(key=any(allowed_keys))) then raise exception 'invalid_fields';end if;
+ fingerprint:=encode(sha256(convert_to(p_payload::text,'UTF8')),'hex');
  select * into rec from receipts where actor=p_actor and request_id=p_request;
- if found then if rec.action<>p_action or rec.payload<>p_payload then raise exception 'conflict';end if;return rec.result;end if;
+ if found then if rec.action<>p_action or rec.payload_hash<>fingerprint then raise exception 'conflict';end if;return rec.result;end if;
  if p_action='status_publish' then
   if not officer_of(gid,p_actor,array['communication']) or not exists(select 1 from public.cz_b1_groups where id=gid and dossier->>'visibility'='public') or p_payload->>'editorial_consent' is distinct from 'true' then raise exception 'forbidden';end if;
   msg:=trim(coalesce(p_payload->>'body',''));if length(msg) not between 1 and 1000 then raise exception 'invalid_text';end if;
@@ -127,7 +136,7 @@ begin
   if not found or ref_owner=p_actor or not exists(select 1 from public.cz_b1_profiles where id=ref_owner and verified and phone_verified) then raise exception 'invalid_referral';end if;
   insert into referral_claims(beneficiary,code_hash) values(p_actor,digest);answer:=jsonb_build_object('state','attributed','reward','not_enabled');
  end if;
- insert into receipts values(p_actor,p_request,p_action,p_payload,answer);
+ insert into receipts values(p_actor,p_request,p_action,fingerprint,answer);
  return answer;
 end $fn$;
 revoke all on function cotiz_network_private.member_of(uuid,uuid),cotiz_network_private.officer_of(uuid,uuid,text[]),public.cz_network_candidate(uuid,uuid,text,jsonb,uuid) from public,anon,authenticated;

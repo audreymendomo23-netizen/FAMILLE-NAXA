@@ -5,6 +5,7 @@ on:
     paths:
       - 'docs/cotiz/b456/**'
       - 'docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/**'
+      - 'docs/cotiz/b2/candidat-2026-11-29/finance.sql'
       - '.github/workflows/cotiz-b456-candidate.yml'
   workflow_dispatch:
 permissions:
@@ -36,6 +37,7 @@ jobs:
           for s in schema.sql schema-extension.sql private-storage.sql capacity-and-suspended-history.sql invitation-links.sql mandate-integrity.sql; do
             psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$base/$s"
           done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/cotiz/b2/candidat-2026-11-29/finance.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/cotiz/b456/candidate/network.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/cotiz/b456/qualification/contracts.sql
       - name: Arrêt du laboratoire uniquement
