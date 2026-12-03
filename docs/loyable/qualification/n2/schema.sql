@@ -19,7 +19,7 @@ create function public.ly_bill_active(p_org uuid) returns boolean language sql s
 select exists(select 1 from public.ly_bill_subscription s join public.ly_auth_orgs o on o.id=s.org_id where s.org_id=p_org and o.active and not s.administratively_suspended and s.valid_until>now())
 $$;
 create function public.ly_bill_owner(p_actor uuid,p_org uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $$
-select exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id where a.id=p_actor and a.org_id=p_org and a.role_code='owner' and a.active and o.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null)))
+select exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id where a.id=p_actor and a.org_id=p_org and a.role_code='owner' and a.active and o.active and not a.reset_pending and not a.password_change_required and (a.role_code='owner' or (a.discovery_completed and a.tour_completed)))
 $$;
 -- Only the trusted inventory projection calls this; no client quantity setter.
 create function public.ly_bill_observe_quantity(p_org uuid,p_actor uuid,p_count integer,p_expected bigint) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
@@ -123,7 +123,7 @@ create function public.ly_bill_listing_visible(p_id uuid) returns boolean langua
 select exists(select 1 from public.ly_bill_listing l where l.id=p_id and l.publication_state='published' and (l.expires_at is null or l.expires_at>now()) and (not l.partner or public.ly_bill_active(l.org_id)))
 $$;
 create function public.ly_bill_access(p_actor uuid,p_org uuid,p_action text,p_own_dossier boolean default false) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $$
-select exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id where a.id=p_actor and a.org_id=p_org and a.active and o.active and not a.reset_pending and not a.password_change_required and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null)) and a.discovery_completed and a.tour_completed and ((a.role_code='owner' and p_action='renew') or (a.role_code in ('owner','manager','concierge') and p_action='manage' and public.ly_bill_active(p_org)) or (a.role_code='tenant' and p_own_dossier and p_action in ('read-own','report-incident'))))
+select exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id where a.id=p_actor and a.org_id=p_org and a.active and o.active and not a.reset_pending and not a.password_change_required and (a.role_code='owner' or (a.discovery_completed and a.tour_completed)) and ((a.role_code='owner' and p_action='renew') or (a.role_code in ('owner','manager','concierge') and p_action='manage' and public.ly_bill_active(p_org)) or (a.role_code='tenant' and p_own_dossier and p_action in ('read-own','report-incident'))))
 $$;
 do $$declare f record;begin for f in select p.oid::regprocedure as signature from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname like 'ly_bill_%' loop
  execute format('revoke all on function %s from public,anon,authenticated',f.signature);

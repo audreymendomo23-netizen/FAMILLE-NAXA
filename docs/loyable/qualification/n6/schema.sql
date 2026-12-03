@@ -70,7 +70,7 @@ create index ly_n6_recording_camera_idx on public.ly_n6_recording(link_id,starts
 create index ly_n6_media_object_idx on public.ly_n6_media(kind,object_id);
 create function public.ly_n6_account(p_actor uuid,p_org uuid,p_device uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $f$
  select exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id and o.active join public.ly_auth_devices d on d.account_id=a.id and d.id=p_device and not d.revoked
- where a.id=p_actor and a.org_id=p_org and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null)))
+ where a.id=p_actor and a.org_id=p_org and a.active and not a.reset_pending and not a.password_change_required and (a.role_code='owner' or (a.discovery_completed and a.tour_completed)))
 $f$;
 create function public.ly_n6_operator(p_actor uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $f$
  select exists(select 1 from public.ly_auth_operators x join public.ly_auth_accounts a on a.id=x.account_id where x.account_id=p_actor and x.active and a.active and a.role_code='support')
