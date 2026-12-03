@@ -47,17 +47,34 @@ try{
  await page.getByLabel("Nouveau mot de passe (10 caractères minimum)",{exact:true}).fill("new-fixture-only");
  await page.getByLabel("Confirmer le nouveau mot de passe").fill("new-fixture-only");
  await page.getByRole("button",{name:"Enregistrer le nouveau mot de passe"}).click();
- await page.getByRole("heading",{name:"Conditions générales d\u0027utilisation et Politique de confidentialité",exact:true}).waitFor();assert.equal(await page.getByRole("checkbox",{name:"Conditions générales d\u0027utilisation et Politique de confidentialité"}).isDisabled(),true);
- await page.getByRole("button",{name:"Lire les documents"}).click();await page.getByText("Synthetic fixture terms").waitFor();assert.equal(await page.getByRole("checkbox").count(),1);await page.getByRole("checkbox",{name:"Conditions générales d\u0027utilisation et Politique de confidentialité"}).check();await page.getByRole("heading",{name:"Découvrir LOYABLE"}).waitFor();await page.getByRole("heading",{name:"Prise en main"}).waitFor();await page.getByRole("button",{name:"Continuer",exact:true}).click();await page.getByRole("heading",{name:"Espace bailleur"}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.getByRole("heading",{name:"Espace bailleur"}).waitFor();
  await page.locator(".owner-rent-copy strong").getByText(/0\s*FCFA/).waitFor();
+ const nav=page.locator(".ok-nav"),board=page.locator(".ok-board");
+ await board.getByRole("heading",{name:"Loyers",exact:true}).waitFor();
+ assert.equal(await nav.getByRole("link",{name:"Pilotage"}).getAttribute("aria-current"),"page");
+ assert.equal(await page.locator(".ok-board .ok-column").count(),5);
+ await board.getByRole("button",{name:"Liste",exact:true}).click();
+ assert.equal(await board.locator(".ok-columns").evaluate(el=>el.classList.contains("ok-list")),true);
+ await board.getByRole("button",{name:"Kanban",exact:true}).click();
+ await nav.getByRole("link",{name:"Patrimoine",exact:false}).click();
+ await page.locator(".ok-board").getByRole("heading",{name:"Logements",exact:true}).waitFor();
+ await page.locator(".ok-board").getByRole("heading",{name:"Baux",exact:true}).waitFor();
  await page.getByRole("region",{name:"Architecture du patrimoine"}).getByText("Droit Premium : Non activé",{exact:true}).waitFor();
  const arc=page.getByRole("region",{name:"Architecture du patrimoine"});assert.ok(await arc.getByRole("checkbox",{name:"Multi-associés"}).isDisabled());await arc.getByRole("region",{name:"Tâches des concierges"}).waitFor();
+ await nav.getByRole("link",{name:"Finances",exact:false}).click();
+ await board.getByRole("heading",{name:"Loyers",exact:true}).waitFor();
+ assert.equal(await page.locator("#loyable-overview").isVisible(),false);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.setViewportSize({width:1280,height:800});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-blue").trim()),"#082A5D");
+ assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-orange").trim()),"#E89A67");
  await page.getByRole("button",{name:"Se déconnecter"}).click();
  await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
  assert.ok(await page.evaluate(()=>!Object.keys(localStorage).some(k=>/token|password|refresh/i.test(k))));
  await page.setViewportSize({width:1280,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- assert.deepEqual(observed.filter(x=>x!=="property_workspace"),["refresh","request_recovery","login","login","change_password","get_legal_documents","accept_legal_document","accept_legal_document","complete_onboarding_step","complete_onboarding_step","landlord_qr_status","logout"]);assert.equal(observed.filter(x=>x==="property_workspace").length,4);assert.deepEqual(propertyOperations.sort(),["architecture_members","architecture_status","list","supervision_tasks"]);
- console.log("LOYABLE_CHROMIUM_AUTH_UI_PASS: responsive FR EN FF, recovery, failed login, password visibility, forced password change, legal gate, logout; mocked gateway only");
+ assert.deepEqual(observed.filter(x=>x!=="property_workspace"),["refresh","request_recovery","login","login","change_password","landlord_qr_status","logout"]);assert.equal(observed.filter(x=>x==="property_workspace").length,4);assert.deepEqual(propertyOperations.sort(),["architecture_members","architecture_status","list","supervision_tasks"]);
+ console.log("LOYABLE_CHROMIUM_AUTH_UI_PASS: responsive FR EN FF, recovery, failed login, password visibility, forced password change, direct owner access, Kanban navigation, marketplace palette, logout; mocked gateway only");
 
  // Separate context: real service worker, no identity or mocked session.
  const pwa=await browser.newContext({serviceWorkers:"allow"});
