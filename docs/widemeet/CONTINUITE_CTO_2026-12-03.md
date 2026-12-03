@@ -1,0 +1,22 @@
+# WIDEMEET — Reprise CTO du 03/12/2026
+
+Mandat : finalisation exclusive WIDEMEET, bulk par bulk, sans extension du CDC, sans dépenses nouvelles ni modification des autres produits. Ce checkpoint sur main complète les continuités historiques des branches; il ne remplace pas leurs preuves. AGENTS.md exige main uniquement et autorisation explicite distincte pour déploiement, migration Production ou APK. Aucun changement hébergé dans cette passe.
+
+## Preuves vérifiées
+- V1 intégrée : run 46193373968, 27 succès, 1 conditionnel ignoré; V2 a75468bacc86a7855773cccf8a0a1811460b59af, run 46191649292, 30 jobs retournés tous réussis. Les 269 recettes + 46 actions V1 et 16 actions V2 ne sont pas toutes closes. Pas de nouvelle qualification.
+- Cloudflare via TinyFish, run 13f08a9a-9516-4a2f-85c3-398bc9b318b8 : production active, auto-déploiement, branche work/widemeet-cloudflare-firebase-20261128, SHA 1b698123b31abd38a94e43bd508f04093007f27e, domaine widemeet.pages.dev. Racine apps/web/widemeet; commande cd ../../.. && npm install --no-audit --no-fund && node scripts/widemeet/cloudflare-pages-build.mjs; sortie dist. Variables présentes par nom NODE_VERSION, SKIP_DEPENDENCY_INSTALL, VITE_WIDEMEET_PAGES_PROXY, VITE_WIDEMEET_PUSH_ENABLED, WM_PUBLIC_ORIGIN. Aucune valeur lue ni changée. Branche publiée distincte du candidat V2; ne pas promouvoir sans vérifier contrats backend.
+- Supabase FAMILLE-NAXA idupfjbkwjcavyisxteo ACTIVE_HEALTHY, 47 tables public wm_* relevées, RLS activée 47/47, pas de table family_admins dans le catalogue interrogé. Edge actives widemeet-auth v25, widemeet-room v25, widemeet-push-ci v25, widemeet-push-scheduler v26. Présence/RLS ne prouve ni politiques exhaustives ni intégration V2. Lecture seule des métadonnées.
+- FCM run 46193371668 : Chromium job 141128993321 inscription réelle PASS puis sender HTTP 403; Android job 141128993528 installation et boot réussis, token-registration ExecutionException. Fonction déployée widemeet-push-ci scope limité au SHA 8fec991a8d25071ed538d933000bf7f6ee5bfac7, expiration 1795797983351; incompatible avec SHA testé 4d7df1cb76620943773e258642a5b62f059300c3 et expiré. Refus de sécurité attendu pour ce scope. Autres préconditions à vérifier séparément. Ne pas désactiver contrôle OIDC, élargir scope à tous les SHA ni imprimer jetons. Android: cause profonde encore non prouvée. Pas de relance identique.
+
+## Ordre de reprise et portes
+B0 intégration : choisir le delta minimal entre branche Cloudflare, intégration B1-B6, V2 et main. Pas de merge global du monorepo. Les fichiers docs/widemeet/CONTINUITE_WIDEMEET.md et supabase/functions/widemeet-push-ci/scope.ts sont absents de main au contrôle. Préserver les autres produits et les tests existants. B0 PARTIEL.
+B1 identité : inscription autonome individuelle/entreprise, consentements et version approuvée, non-régression auth. Pas d'activation commerciale non approuvée. PARTIEL.
+B2 réunion/chat : préserver contrôles accès, SFU, durée, Connect, messagerie; terminer appels directs, présence et reçus. PARTIEL.
+B3 IA : diarisation, synthèse et questions vocales, traduction et preuves audio/physiques. PARTIEL.
+B4 votes/enquêtes/rapports : rapprocher preuves et IDs, compléter scénarios existants. PARTIEL.
+B5 support : fédération réelle NAXA et transport média, droits, accès séparés. PARTIEL.
+B6 sécurité/FCM : préparer autorisation éphémère pour SHA réellement testé, scope exact repo/ref/workflow/audience/kind et expiration bornée; vérifier flag serveur sans exposer valeur; conserver refus négatifs et preuve réception Web/Android. Android diagnostiquer cause Firebase sous-jacente sans imprimer identifiant/jeton. ROUGE FCM, autres réserves PARTIEL.
+V2-01 à V2-04 : réconcilier 16 actions et master graphique, conserver Actualités/Annonces et six réactions; courrier, index transversal et réserves physiques. PARTIEL, aucun élargissement du CDC.
+Livraison : séparation W/E/R, un même SHA, validation juridique et tests physiques, compatibilité serveur puis promotion et rollback documentés. Aucun GO production accordé par les résultats CI seuls.
+
+Références: https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46193373968 ; https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46191649292 ; https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46193371668 ; https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/work/widemeet-v2-bulk01/docs/widemeet/CONTINUITE_WIDEMEET.md ; https://agent.tinyfish.ai/runs/13f08a9a-9516-4a2f-85c3-398bc9b318b8 .
