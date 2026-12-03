@@ -30,11 +30,9 @@ assert.equal((await req("refresh",{refresh_token:next.refresh_token})).status,40
 // Only approved synthetic legal documents are inserted on this disposable stack.
 const legalDevice=crypto.randomUUID();
 let lr=await req("login",{identifier:"LY-TEST01",password:"Local-New!1234567",remember_device:true},"",legalDevice);assert.equal(lr.status,200);let ls=await lr.json();
-assert.equal((await req("get_legal_documents",{locale:"fr"},ls.access_token,legalDevice)).status,503);
-assert.equal((await req("complete_onboarding_step",{step:"discovery"},ls.access_token,legalDevice)).status,401);
-for(const kind of ["terms","privacy"])await call("/rest/v1/ly_auth_legal_documents",{kind,version:"2026-11-v1",locale:"fr",body:"Synthetic fixture "+kind,approved:true});
-assert.equal((await req("get_legal_documents",{locale:"fr"},ls.access_token,legalDevice)).status,200);
-for(const kind of ["terms","privacy"])assert.equal((await req("accept_legal_document",{kind,version:"2026-11-v1",locale:"fr",accepted:true},ls.access_token,legalDevice)).status,200);
+// Removed legal endpoints must not be accessible, even to a verified owner.
+assert.equal((await req("get_legal_documents",{locale:"fr"},ls.access_token,legalDevice)).status,400);
+assert.equal((await req("accept_legal_document",{kind:"terms",version:"2026-11-v1",locale:"fr",accepted:true},ls.access_token,legalDevice)).status,400);
 assert.equal((await req("complete_onboarding_step",{step:"tour"},ls.access_token,legalDevice)).status,401);
 // Inject a transient identity-provider error on an authenticated onboarding operation.
 simulatedAuthReadFailures=1;
@@ -87,18 +85,20 @@ assert.equal((await (await req("billing_status",{},ls.access_token,legalDevice))
 assert.equal((await req("billing_referral_code",{},ls.access_token,legalDevice)).status,200);
 assert.equal((await req("billing_confirm",{intent_id:intent.id},ls.access_token,legalDevice)).status,400);
 // Universal account and independent memberships across two verified landlords.
-await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString()},key,"PATCH");
 const tc=await req("tenant_create",{display_name:"Fixture tenant",site_id:site},ls.access_token,legalDevice);assert.equal(tc.status,200);const tenant=await tc.json();assert.ok(!("entry_token" in tenant));
 const td=crypto.randomUUID();const tr=await req("login",{identifier:tenant.login_id,password:tenant.temporary_password,remember_device:true},"",td);assert.equal(tr.status,200);const ts=await tr.json();assert.equal(ts.account.role_code,"tenant");assert.notEqual(ts.account.organization_id,org);assert.deepEqual(ts.account.active_site_ids,[]);assert.equal(ts.require_password_change,true);
 assert.equal((await req("tenant_memberships",{},ts.access_token,td)).status,401);
 const tenantPassword="Tenant-Only!"+crypto.randomUUID();
 const changedTenant=await req("change_password",{current_password:tenant.temporary_password,new_password:tenantPassword,refresh_token:ts.refresh_token,remember_device:true},ts.access_token,td);assert.equal(changedTenant.status,200);let personal=await changedTenant.json();
-for(const kind of ["terms","privacy"])assert.equal((await req("accept_legal_document",{kind,version:"2026-11-v1",locale:"fr",accepted:true},personal.access_token,td)).status,200);
+assert.equal((await req("get_legal_documents",{locale:"fr"},personal.access_token,td)).status,400);
 for(const step of ["discovery","tour"])assert.equal((await req("complete_onboarding_step",{step},personal.access_token,td)).status,200);
 const list=async(token,dev,action="tenant_memberships")=>{const r=await req(action,{},token,dev);assert.equal(r.status,200);return (await r.json()).memberships};
 const first=(await list(personal.access_token,td))[0];assert.equal(first.state,"pending");
 assert.equal((await req("tenant_membership_accept",{membership_id:first.id},ls.access_token,legalDevice)).status,401);
 assert.equal((await req("tenant_membership_accept",{membership_id:first.id},personal.access_token,td)).status,200);
+assert.equal((await (await req("billing_status",{},ls.access_token,legalDevice)).json()).active,false);
+console.log("LOYABLE_UNPAID_TENANT_SETUP_PASS: real GoTrue personal account, explicit tenant acceptance without paid entitlement");
+await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString()},key,"PATCH");
 const bucket="loyable-private-staging";
 await call("/storage/v1/bucket",{id:bucket,name:bucket,public:false,file_size_limit:2097152,allowed_mime_types:["application/pdf","image/jpeg","image/png"]});
 const attachmentId=crypto.randomUUID(),attachmentBody={membership_id:first.id,attachment_id:attachmentId},pdf=Buffer.from("%PDF-1.4\nsynthetic private qualification\n%%EOF"),putBody={...attachmentBody,mime:"application/pdf",content:pdf.toString("base64")};
@@ -161,7 +161,7 @@ assert.equal((await req("tenant_link_revoke",{tenant_id:personal.account.member_
 await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:null},key,"PATCH");
 console.log("LOYABLE_TENANT_UNIVERSAL_PASS: one personal identity, two landlords, acceptance, idempotency, isolation, end one relation, suspension and permanent account");
 console.log("LOYABLE_N2_REAL_AUTH_PASS: JWT scoped quote, server amount, pending denies access, replay and client confirmation denied");
-console.log("LOYABLE_REAL_LOCAL_ONBOARDING_PASS: versioned legal gate, discovery, provisioning, escalation denial, internal recovery, revoked device");
+console.log("LOYABLE_REAL_LOCAL_ONBOARDING_PASS: no legal gate, discovery, provisioning, escalation denial, internal recovery, revoked device");
 console.log("LOYABLE_REAL_LOCAL_AUTH_PASS: internal alias, foreign app, wrong password, real signed token, device rotation, replay denial, recovery indistinguishable, private tables and logout");
 
 if(process.env.LOYABLE_REAL_BROWSER==="1"){

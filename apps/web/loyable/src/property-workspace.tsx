@@ -38,8 +38,9 @@ export function PropertyWorkspace({locale,session,onOverview,refreshSignal,owner
   }catch{setError(true)}finally{inFlight.current=false;setBusy(false)}
  }
  useEffect(()=>{onOverview?.({data,busy,error})},[data,busy,error,onOverview]);
- useEffect(()=>{if(refreshSignal!==undefined)void run("list")},[refreshSignal]);
- useEffect(()=>{if(data?.sites?.length===1)setSite(prev=>prev||data.sites[0].id)},[data]);
+ const lastRefresh=useRef<number|undefined>(undefined);
+ useEffect(()=>{if(refreshSignal!==undefined&&lastRefresh.current!==refreshSignal&&!inFlight.current){lastRefresh.current=refreshSignal;void run("list")}},[refreshSignal,busy]);
+ useEffect(()=>{if(Array.isArray(data?.sites))setSite(prev=>data.sites.some((s:any)=>s.id===prev)?prev:data.sites.length===1?data.sites[0].id:"")},[data]);
  async function uploadUnitPhoto(){const file=photoFile,target=photoTarget;if(!file||!target||inFlight.current||!["image/jpeg","image/png"].includes(file.type)||file.size<1||file.size>2097152)return;inFlight.current=true;setBusy(true);setError(false);try{const bytes=new Uint8Array(await file.arrayBuffer());let raw="";for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));const content=btoa(raw),key=JSON.stringify(["unit_photo_put",target,content]);if(attempt.current?.key!==key)attempt.current={key,id:crypto.randomUUID()};await request("property_workspace",{operation:"unit_photo_put",input:{unit_id:target,photo_id:attempt.current.id,mime:file.type,content}});attempt.current=null;setPhotoFile(null);setData((await request("property_workspace",{operation:"list",input:{}})).data);setMessage(t[24])}catch{setError(true)}finally{inFlight.current=false;setBusy(false)}}
  async function viewUnitPhoto(unitId:string,id:string){if(inFlight.current)return;inFlight.current=true;setBusy(true);setError(false);try{const r=(await request("property_workspace",{operation:"unit_photo_get",input:{unit_id:unitId,photo_id:id}})).data;if(!["image/jpeg","image/png"].includes(r.mime))throw Error();setPhotoUrl("data:"+r.mime+";base64,"+r.content);setPhotoViewId(id)}catch{setError(true)}finally{inFlight.current=false;setBusy(false)}}
  const opts=(rows:any[],name:(r:any)=>string)=>[<option key="" value="">{t[30]}</option>,...rows.map(r=><option key={r.id} value={r.id}>{name(r)}</option>)];
