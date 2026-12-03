@@ -12,3 +12,6 @@ Service Edge dédié naxa-control-password construit : create sur demande STAFF 
 
 ## Lot 3 candidat — interface
 Registre admin minimal et écran Comptes internes, confirmation mot de passe provisoire ; première connexion gérée route vers formulaire de rotation dans quatre langues, puis reconnexion. Sélection explicite VITE_CONTROL_MANAGED_PASSWORDS=true hors mode admin-initial, aucune activation en production. Les nouveaux RPC et le service doivent être qualifiés et hébergés avant activation. 
+
+## Réconciliation explicite — candidat
+L'administrateur peut reprendre un compte géré bloqué ou une opération issuing/rotating âgée de 10 minutes, via un nouveau mot de passe provisoire. Aucun accès pendant l'état intermédiaire, nouvelle génération, rejet des demandes périmées et vérification fournisseur. Une identité orpheline n'est adoptée que si ses marqueurs serveur correspondent exactement à la demande STAFF dédiée et qu'elle n'a aucun autre rattachement. L'ancien mot de passe n'est jamais récupéré. Aucun retry automatique. La qualification Auth réelle précédente est verte ; création/reprise et expiration font l'objet de la campagne étendue. Passkeys officielles encore expérimentales, RP global au projet partagé : qualification et décision de domaine stable nécessaires, aucune mutation du paramétrage partagé.

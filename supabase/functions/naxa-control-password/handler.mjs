@@ -28,8 +28,8 @@ export function createPasswordHandler({url,anon,service,fetcher=fetch,origins=['
  async function requireAdmin(actor){
   if(actor.aal!=='aal2'||(await rpc('dashboard',{p_app:null},actor.token))?.role!=='administrator')fail();
  }
- async function issue(actor,target,generation,password){
-  const g=await transition(actor,target,'begin_issue',generation);
+ async function issue(actor,target,generation,password,recover=false){
+  const g=await transition(actor,target,recover?'begin_recover':'begin_issue',generation);
   if(!uuid.test(g??''))fail();
   const u=await auth('admin/users/'+target,undefined,{key:service,method:'GET'});
   if(u?.id!==target||u?.app_metadata?.app_code!=='naxa-control'||u?.app_metadata?.control_password_managed!==true||typeof u.email!=='string')fail();
@@ -59,14 +59,16 @@ export function createPasswordHandler({url,anon,service,fetcher=fetch,origins=['
     if(!r||typeof r.email!=='string')fail();
     // No known credential until identity binding succeeds. An orphan is not an operator.
     const random=Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('')+'Aa1!';
-    const created=await auth('admin/users',{email:r.email,password:random,email_confirm:true,app_metadata:{app_code:'naxa-control',control_password_managed:true,control_request_id:r.id}},{key:service});
-    if(!uuid.test(created?.id??''))fail();
-    if(await rpc('staff_bind',{p_request:r.id,p_user:created.id,p_reason:'Managed internal account provisioning'},actor.token)!==true)fail();
-    await issue(actor,created.id,null,b.password);
-   }else if(b.action==='reset'){
+    let id=await rpc('password_pending_identity',{p_request:r.id},actor.token);
+    if(id===null){const created=await auth('admin/users',{email:r.email,password:random,email_confirm:true,app_metadata:{app_code:'naxa-control',control_password_managed:true,control_request_id:r.id}},{key:service});id=created?.id;}
+    if(!uuid.test(id??''))fail();
+    if(await rpc('staff_bind',{p_request:r.id,p_user:id,p_reason:'Managed internal account provisioning'},actor.token)!==true)fail();
+    await issue(actor,id,null,b.password);
+   }else if(b.action==='reset'||b.action==='recover'){
     await requireAdmin(actor);
-    if(!uuid.test(b.target??'')||!uuid.test(b.generation??'')||!validPassword(b.password))fail();
-    await issue(actor,b.target,b.generation,b.password);
+    if(!uuid.test(b.target??'')||(b.generation!==null&&!uuid.test(b.generation??''))||!validPassword(b.password))fail();
+    if(b.action==='recover'&&b.generation===null)fail();
+    await issue(actor,b.target,b.generation,b.password,b.action==='recover');
    }else if(b.action==='rotate'){
     if(!uuid.test(b.generation??'')||!validPassword(b.password)||!validPassword(b.temporary)||b.password===b.temporary||typeof actor.user.email!=='string')fail();
     const state=await rpc('password_status',{},actor.token);
