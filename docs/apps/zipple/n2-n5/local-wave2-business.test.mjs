@@ -132,7 +132,19 @@ test("B4-018 B4-019 public delivery QR, geofence and unpaid request isolation",a
  const close=write("mission_close",{mission_id:mission.id,reason:"Contrôle indépendant QA"});assert.notEqual((await b("connection_write",close)).status,200);
  const confirm=await guest("guest_served",{order_id:request.body.data.id},token);assert.equal(confirm.status,200,JSON.stringify(confirm.body));assert.ok(confirm.body.data.received_at);assert.equal((await guest("guest_served",{order_id:request.body.data.id},token)).body.data.received_at,confirm.body.data.received_at);
  await ok("connection_write",close);assert.equal((await guest("guest_order_read",{order_id:request.body.data.id},token)).body.data.status,"closed");
+ // Refusal is terminal, scoped and replayable; no commercial order or stock mutation.
+ const declined=await guest("guest_order_create",{...payload,request_id:id()},token);assert.equal(declined.status,200);
+ const refusal=write("request_decline",{public_request_id:declined.body.data.id,reason:"capacity"});
+ assert.equal((await courier.b("connection_write",refusal)).status,403);
+ assert.equal((await ok("connection_write",refusal)).id,declined.body.data.id);
+ assert.equal((await ok("connection_write",refusal)).id,declined.body.data.id);
+ assert.equal((await guest("guest_order_read",{order_id:declined.body.data.id},token)).body.data.status,"declined");
+ assert.notEqual((await b("connection_write",write("mission_from_request",{public_request_id:declined.body.data.id}))).status,200);
+ const pending=await guest("guest_order_create",{...payload,request_id:id()},token);assert.equal(pending.status,200);
  await ok("connection_write",write("zone_public_off",{zone_id:zone.id}));assert.notEqual((await guest("guest_open",{qr:raw})).status,200);
+ assert.notEqual((await b("connection_write",write("mission_from_request",{public_request_id:pending.body.data.id}))).status,200);
+ assert.equal(Number(await scalar("select count(*) from zp_orders where site_id=$1",[site])),0);
+ assert.equal(Number(await scalar("select available_qty from zp_menu_items where id=$1",[item])),3);
  console.log("ZIPPLE_QA_CASE_PARTIAL B4-018 DELIVERY_PUBLIC_REQUEST_PASS");console.log("ZIPPLE_QA_CASE_PARTIAL B4-019 DELIVERY_GEOFENCE_PASS");
 });
 
