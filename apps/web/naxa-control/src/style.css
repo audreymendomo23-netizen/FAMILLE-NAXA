@@ -67,3 +67,5 @@
 .registry-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}.registry-summary>div{display:grid;gap:4px;padding:12px;border:1px solid #dce4dd;background:#f7faf7}.registry-summary strong{font-size:1.65rem;color:#064b32}.registry-summary span,.registry-note{font-size:.88rem;overflow-wrap:anywhere}.registry-note{border-inline-start:3px solid #FFD400;padding-inline-start:12px}
 
 .my-enrollment-options details{margin:8px 0;border:1px solid var(--line);padding:8px;background:var(--field)}.my-enrollment-options summary{cursor:pointer;font-weight:750;font-size:.83rem;padding:5px 0}.my-enrollment-options p{font-size:.78rem;line-height:1.45;margin:6px 0}.my-enrollment-options code{user-select:all;text-align:center;word-break:break-all}.my-enrollment-qr{display:block;width:min(100%,220px);height:auto;aspect-ratio:1;object-fit:contain;background:#fff;padding:8px;margin:10px auto;image-rendering:pixelated}.my-enrollment-warning{font-weight:700;color:var(--muted)}
+
+.my-enrollment-qr{width:min(100%,264px);padding:0;image-rendering:pixelated}
