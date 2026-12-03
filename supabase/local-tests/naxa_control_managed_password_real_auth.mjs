@@ -81,10 +81,25 @@ assert.equal((await invoke(created.access_token,{action:'rotate',generation:cg,t
 const activated=await login(ce,personalCreated),cd=(await dashboard(activated.access_token)).data;
 assert.equal(cd.role,'commercial');assert.equal(cd.region_code,'LT');assert.deepEqual(cd.applications,[]);
 assert.equal((await rpc('dashboard',{p_app:appId},activated.access_token)).ok,false);
+// M4-A: actual GoTrue tokens across STAFF lifecycle, CRM and hierarchy.
+const crmBody={p_request:randomUUID(),p_app:appId,p_region:'LT',p_territory:'Douala',p_kind:'prospection',p_name:'Fixture prospect',p_contact:'Fixture contact',p_function:'Owner',p_phone:'+237699000000',p_location:'Fixture district',p_note:'Qualification prospect',p_followup:null,p_lead:null,p_kyc:null,p_lat:null,p_lon:null};
+const periodDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Douala',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const period={p_from:periodDate,p_to:periodDate};
+assert.equal((await rpc('crm_add',crmBody,activated.access_token)).ok,false);
+assert.equal((await rpc('crm_list',{},created.access_token)).ok,false);
+assert.equal((await rpc('regional_register',{},activated.access_token)).ok,false);
+const noMandate=await rpc('regional_summary',period,activated.access_token);assert.ok(noMandate.ok);assert.equal(noMandate.data.is_manager,false);
 // Only an explicit activation in the disposable test database opens the previously assigned scope.
 psql("update famille_core.applications set status='active' where id='"+appId+"'");
 assert.deepEqual((await dashboard(activated.access_token)).data.applications.map(x=>x.id),[appId]);
 assert.equal((await rpc('dashboard',{p_app:randomUUID()},activated.access_token)).ok,false);
+const prospect=await rpc('crm_add',crmBody,activated.access_token);assert.ok(prospect.ok,'managed AAL1 CRM add HTTP '+prospect.status);
+const replay=await rpc('crm_add',crmBody,activated.access_token);assert.ok(replay.ok);assert.equal(replay.data,prospect.data);
+assert.equal((await rpc('crm_add',{...crmBody,p_note:'Different payload'},activated.access_token)).ok,false);
+assert.equal((await rpc('crm_add',{...crmBody,p_request:randomUUID(),p_region:'CE'},activated.access_token)).ok,false);
+const ownCrm=await rpc('crm_list',{},activated.access_token);assert.ok(ownCrm.ok);assert.equal(ownCrm.data.length,1);
+assert.ok((await rpc('crm_submit',{p_report:ownCrm.data[0].report_id},activated.access_token)).ok);
+assert.equal((await rpc('crm_add',{...crmBody,p_request:randomUUID()},activated.access_token)).ok,false);
 assert.equal((await registry(activated.access_token)).ok,false);
 assert.equal((await call('/auth/v1/token?grant_type=password',{email:ce,password:cp})).ok,false);
 // A lost response before binding must not create duplicate identities.
@@ -93,6 +108,19 @@ const orq=await rpc('staff_request',{p_name:'Orphelin de qualification',p_email:
 const orphan=await must('/auth/v1/admin/users',{email:oe,password:pw(),email_confirm:true,app_metadata:{app_code:'naxa-control',control_password_managed:true,control_request_id:orq.data}},admin);
 assert.equal((await invoke(a2.access_token,{action:'create',request_id:orq.data,password:op})).status,200);
 const os=await login(oe,op);assert.equal(os.user.id,orphan.id);assert.equal((await status(os.access_token)).state,'temporary');
+// A second managed commercial becomes a regional supervisor only by an admin mandate.
+const regionalPersonal=pw(),og=(await status(os.access_token)).generation;
+assert.equal((await rpc('regional_summary',period,os.access_token)).ok,false);
+assert.equal((await invoke(os.access_token,{action:'rotate',generation:og,temporary:op,password:regionalPersonal})).status,200);
+const rm=await login(oe,regionalPersonal),mandate={p_manager:rm.user.id,p_regions:['LT','CE'],p_members:[activated.user.id],p_reason:'Qualification regional mandate'};
+assert.equal((await rpc('regional_configure',mandate,rm.access_token)).ok,false);
+assert.ok((await rpc('regional_configure',mandate,a2.access_token)).ok);
+const regional=await rpc('regional_summary',period,rm.access_token);assert.ok(regional.ok);assert.equal(regional.data.is_manager,true);assert.equal(regional.data.items.length,1);assert.equal(regional.data.items[0].activity_count,1);
+const privateCrm=await rpc('crm_list',{},rm.access_token);assert.ok(privateCrm.ok);assert.equal(privateCrm.data.length,0);
+assert.equal((await rpc('crm_submit',{p_report:ownCrm.data[0].report_id},rm.access_token)).ok,false);
+psql("update naxa_control_private.operator_app_scopes set revoked_at=now() where user_id='"+rm.user.id+"' and app_id='"+appId+"'");
+const revoked=await rpc('regional_summary',period,rm.access_token);assert.ok(revoked.ok);assert.deepEqual(revoked.data.items,[]);
+console.log('CONTROL_MANAGED_CRM_REGIONAL_INTERACTIONS_PASS');
 // Interrupted issuance: no immediate retry; only admin can recover an aged state with exact generation.
 const cuser=activated.user.id,cgen=(await status(activated.access_token)).generation;
 const tr=await rpc('password_transition',{p_actor:au.id,p_session:claims(a2.access_token).session_id,p_target:cuser,p_action:'begin_issue',p_generation:cgen},admin,admin);assert.ok(tr.ok);

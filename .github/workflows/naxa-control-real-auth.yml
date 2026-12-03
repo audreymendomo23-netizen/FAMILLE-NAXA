@@ -84,7 +84,7 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema'"
           sleep 3
           node supabase/local-tests/naxa_control_admin_initial_real_auth.mjs
-          for file in naxa_control_staff_v2.sql naxa_control_staff_lifecycle_v3.sql naxa_control_staff_profile_v4.sql naxa_control_kyc_v1.sql naxa_control_kyc_image_v2.sql naxa_control_crm_v1.sql naxa_control_crm_field_portfolio_v2.sql naxa_control_notifications_v1.sql naxa_control_billing_v1.sql naxa_control_ba_ledger_v1.sql naxa_control_ba_commissions_read_v2.sql; do
+          for file in naxa_control_staff_v2.sql naxa_control_staff_lifecycle_v3.sql naxa_control_staff_profile_v4.sql naxa_control_kyc_v1.sql naxa_control_kyc_image_v2.sql naxa_control_crm_v1.sql naxa_control_regional_v1.sql naxa_control_crm_field_portfolio_v2.sql naxa_control_notifications_v1.sql naxa_control_billing_v1.sql naxa_control_ba_ledger_v1.sql naxa_control_ba_commissions_read_v2.sql; do
             psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "supabase/drafts/$file"
           done
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema'"
