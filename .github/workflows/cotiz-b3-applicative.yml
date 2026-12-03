@@ -3,6 +3,9 @@ on:
   push:
     branches: [cotiz-b1-closure-20261130]
     paths:
+      - 'apps/web/cotiz/src/main.tsx'
+      - 'apps/android/cotiz/src/main/java/cm/naxa/cotiz/MainActivity.kt'
+      - 'apps/web/cotiz/package.json'
       - 'docs/cotiz/b3/qualification-app/**'
       - 'apps/web/cotiz/src/B3Pages.tsx'
       - 'apps/android/cotiz/src/main/java/cm/naxa/cotiz/B3Pages.kt'

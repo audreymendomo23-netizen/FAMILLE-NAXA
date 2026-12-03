@@ -3,6 +3,9 @@ on:
   push:
     branches: [cotiz-b1-closure-20261130]
     paths:
+      - 'supabase/functions/cotiz-gateway/index.ts'
+      - 'docs/cotiz/b2/candidat-2026-11-29/finance.sql'
+      - 'docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/**'
       - 'docs/cotiz/b3/qualification-metier/**'
       - 'docs/cotiz/b3/candidat-metier/**'
       - '.github/workflows/cotiz-b3-business.yml'
