@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';import {randomUUID,randomBytes} from 'node:crypto';import {execFileSync} from 'node:child_process';import {createLoyableOwnerHandler} from '../functions/naxa-control-loyable-owner/handler.mjs';
+const {API_URL:base,DB_URL:db,ANON_KEY:anon,SERVICE_ROLE_KEY:admin}=process.env;
+assert.equal(base,'http://127.0.0.1:54321');assert.match(db,/^postgresql:\/\/postgres:.*@127\.0\.0\.1:54322\/postgres$/);
+const sql=s=>execFileSync('psql',[db,'-X','-qAt','-v','ON_ERROR_STOP=1','-c',s],{encoding:'utf8'}).trim();
+async function call(path,body,key=anon,token=key){const r=await fetch(base+path,{method:'POST',headers:{apikey:key,authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body)});return {ok:r.ok,status:r.status,data:await r.json().catch(()=>null)}}
+async function account(role){const email='scope-'+randomUUID()+'@example.test',password=randomBytes(24).toString('base64url')+'Aa1!';const c=await call('/auth/v1/admin/users',{email,password,email_confirm:true,app_metadata:{app_code:'naxa-control'}},admin);assert.ok(c.ok);sql("insert into naxa_control_private.operators(user_id,role_code) values ('"+c.data.id+"','"+role+"')");return {id:c.data.id,email,password}}
+const login=async a=>{const r=await call('/auth/v1/token?grant_type=password',{email:a.email,password:a.password});assert.ok(r.ok);return r.data.access_token};
+const rpc=(n,b,t)=>call('/rest/v1/rpc/naxa_control_'+n,b,anon,t);
+const allowed=async t=>(await rpc('loyable_password_allowed',{},t)).data;
+const h=createLoyableOwnerHandler({url:base,anon,service:admin});
+const body=()=>({app:'loyable',kind:'owner',request_id:randomUUID(),name:'Scope fixture',organization:'Scope org',identity_note:'Identity checked for fixture',identity_verified:true,customer_consent:true});
+const invoke=(t,b)=>h(new Request('http://127.0.0.1/test',{method:'POST',headers:{authorization:'Bearer '+t},body:JSON.stringify(b)}));
+const actor=await account('administrator'),other=await account('administrator'),staff=await account('commercial');
+const before=await login(actor);assert.equal(await allowed(before),false);
+sql("insert into naxa_control_private.loyable_password_grants(user_id) values ('"+actor.id+"'),('"+staff.id+"')");
+assert.equal(await allowed(before),false);
+const t=await login(actor),o=await login(other),s=await login(staff);
+assert.equal(await allowed(t),true);assert.equal(await allowed(o),false);assert.equal(await allowed(s),false);
+assert.equal((await rpc('dashboard',{p_app:null},t)).ok,false);
+const b=body();assert.equal((await invoke(o,b)).status,403);assert.equal((await invoke(s,b)).status,403);
+assert.equal((await invoke(t,{...b,app:'bootik'})).status,403);assert.equal((await invoke(t,{...b,customer_consent:false})).status,403);
+const res=await invoke(t,b);assert.equal(res.status,200);const owner=await res.json();assert.equal(owner.require_password_change,true);assert.equal((await invoke(t,b)).status,403);
+assert.equal((await rpc('loyable_owner_status',{p_id:b.request_id},t)).data.state,'complete');
+assert.equal((await rpc('loyable_owner_status',{p_id:b.request_id},o)).ok,false);
+const next=body();assert.ok((await rpc('loyable_owner_reserve',{p_id:next.request_id,p_name:next.name,p_org:next.organization,p_note:next.identity_note},t)).ok);
+const session=JSON.parse(Buffer.from(t.split('.')[1],'base64url')).session_id;
+const another=await login(actor),anotherSid=JSON.parse(Buffer.from(another.split('.')[1],'base64url')).session_id;
+const target=await call('/auth/v1/admin/users',{email:'ly-'+next.request_id+'@example.invalid',password:randomBytes(24).toString('base64url')+'Aa1!',email_confirm:true,app_metadata:{control_loyable_request:next.request_id}},admin);assert.ok(target.ok);
+const finish=sid=>call('/rest/v1/rpc/naxa_control_loyable_owner_finish',{p_id:next.request_id,p_actor:actor.id,p_session:sid,p_user:target.data.id},admin,admin);
+assert.equal((await finish(anotherSid)).ok,false);
+sql("update naxa_control_private.operators set active=false where user_id='"+actor.id+"'");
+assert.equal(await allowed(t),false);assert.equal((await finish(session)).ok,false);
+sql("update naxa_control_private.operators set active=true where user_id='"+actor.id+"'");
+sql("update auth.sessions set created_at=now()-interval '11 minutes' where id='"+session+"'");
+assert.equal(await allowed(t),false);assert.equal((await finish(session)).ok,false);
+sql("update naxa_control_private.loyable_password_grants set active=false where user_id='"+actor.id+"'");
+assert.equal(await allowed(another),false);assert.equal((await invoke(another,body())).status,403);
+console.log('LOYABLE_PASSWORD_ONLY_REAL_AUTH_PASS: scoped authorization, native create, no global admin, duplicate, session binding, expiry and revocation');
