@@ -229,3 +229,12 @@ end$$;
 revoke all on function public.ly_bill_reminder_inbox(uuid,uuid),public.ly_bill_reminder_read(uuid,uuid,timestamptz),public.ly_bill_record_refund(uuid,text,text,bigint) from public,anon,authenticated;
 grant execute on function public.ly_bill_reminder_inbox(uuid,uuid),public.ly_bill_reminder_read(uuid,uuid,timestamptz),public.ly_bill_record_refund(uuid,text,text,bigint) to service_role;
 commit;
+
+-- Initial portfolio setup only, never a paid entitlement.
+create or replace function public.ly_bill_setup_open(p_org uuid) returns boolean language sql stable set search_path to 'pg_catalog','public' as $$
+select exists(select 1 from public.ly_auth_orgs o where o.id=p_org and o.active)
+and not exists(select 1 from public.ly_bill_subscription s where s.org_id=p_org and (s.valid_until is not null or s.administratively_suspended or s.paid_rooms<>0))
+and not exists(select 1 from public.ly_bill_period p where p.org_id=p_org)
+$$;
+revoke all on function public.ly_bill_setup_open(uuid) from public, anon, authenticated;
+grant execute on function public.ly_bill_setup_open(uuid) to service_role;

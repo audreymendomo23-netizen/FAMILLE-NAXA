@@ -89,7 +89,7 @@ create function public.ly_auth_tenant_invite(p_actor uuid,p_site uuid,p_login te
 declare o uuid;t uuid;mid uuid;
 begin
  select org_id into o from public.ly_auth_accounts where id=p_actor and role_code='owner' and active and not password_change_required and not reset_pending and (role_code='owner' or (discovery_completed and tour_completed));
- if o is null or not public.ly_bill_active(o) or not exists(select 1 from public.ly_auth_sites where id=p_site and org_id=o and active) then return null;end if;
+ if o is null or not public.ly_bill_owner(p_actor,o) or not (public.ly_bill_active(o) or public.ly_bill_setup_open(o)) or not exists(select 1 from public.ly_auth_sites where id=p_site and org_id=o and active) then return null;end if;
  select a.id into t from public.ly_auth_accounts a join public.ly_auth_personal_tenants p on p.account_id=a.id and p.personal_org_id=a.org_id join public.ly_auth_orgs z on z.id=a.org_id where a.login_id=p_login and a.role_code='tenant' and a.active and z.active;
  if t is null then return null;end if;
  insert into public.ly_auth_tenant_memberships(tenant_id,landlord_org_id,site_id,created_by) values(t,o,p_site,p_actor) on conflict(tenant_id,landlord_org_id,site_id) where state in ('pending','active') do nothing returning id into mid;
@@ -115,10 +115,10 @@ begin
  select * into m from public.ly_auth_tenant_memberships where id=p_membership for update;
  if not found then return false;end if;
  if a.role_code='tenant' and m.tenant_id=a.id and exists(select 1 from public.ly_auth_personal_tenants where account_id=a.id and personal_org_id=a.org_id) then
-  if p_action='accept' and m.state='pending' and public.ly_bill_active(m.landlord_org_id) and exists(select 1 from public.ly_auth_sites where id=m.site_id and org_id=m.landlord_org_id and active) then next_state='active';
+  if p_action='accept' and m.state='pending' and (public.ly_bill_active(m.landlord_org_id) or public.ly_bill_setup_open(m.landlord_org_id)) and exists(select 1 from public.ly_auth_sites where id=m.site_id and org_id=m.landlord_org_id and active) then next_state='active';
   elsif p_action='decline' and m.state='pending' then next_state='declined';
   elsif p_action='end' and m.state='active' then next_state='ended';else return false;end if;
- elsif a.role_code='owner' and m.landlord_org_id=a.org_id and public.ly_bill_active(a.org_id) and p_action='end' and m.state in ('pending','active') then next_state='ended';else return false;end if;
+ elsif a.role_code='owner' and m.landlord_org_id=a.org_id and (public.ly_bill_active(a.org_id) or public.ly_bill_setup_open(a.org_id)) and p_action='end' and m.state in ('pending','active') then next_state='ended';else return false;end if;
  update public.ly_auth_tenant_memberships set state=next_state,changed_at=now() where id=m.id;
  insert into public.ly_auth_audit(actor_id,target_id,action) values(a.id,m.tenant_id,'tenant.membership.'||next_state);
  return true;

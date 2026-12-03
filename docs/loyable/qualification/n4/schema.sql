@@ -37,7 +37,7 @@ grant update(phone,email,civilite,contact_name,contact_phone,updated_by,updated_
 create function public.ly_property_workspace(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $ly$
 declare eid uuid; old public.ly_property_event%rowtype; u public.ly_property_unit%rowtype; l public.ly_property_lease%rowtype; d public.ly_property_due%rowtype; m public.ly_auth_tenant_memberships%rowtype; revision bigint; prior_count integer; total bigint; rent bigint; vdate date; enddate date; site uuid; label text; result jsonb; amt bigint; channel text; ref text; receipt jsonb; previous_balance bigint; due_balance bigint; daynum integer; month_start date; month_end date; generated integer:=0; candidate date; vkind text; vnote text; vquote uuid; event_input jsonb; phone_value text; contact_value text; contact_phone_value text;
 begin
- if not (public.ly_bill_owner(p_actor,p_org) or public.ly_arch_manager_operation(p_actor,p_org,p_operation,p_input)) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) or jsonb_typeof(p_input)<>'object' then return null;end if;
+ if not (public.ly_bill_owner(p_actor,p_org) or public.ly_arch_manager_operation(p_actor,p_org,p_operation,p_input)) or (not public.ly_bill_active(p_org) and not (public.ly_bill_owner(p_actor,p_org) and public.ly_bill_setup_open(p_org) and p_operation in ('list','create_unit','rename_unit','create_building','save_unit_profile','save_tenant_contact','create_lease','create_due','generate_schedule'))) or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) or jsonb_typeof(p_input)<>'object' then return null;end if;
  if p_operation='list' then
  return jsonb_build_object('ok',true,'data',jsonb_build_object(
  'architecture',(select jsonb_build_object('multi_owner',ac.multi_owner,'multi_associate',ac.multi_associate,'multisite',ac.multisite) from public.ly_architecture ac where ac.org_id=p_org),
@@ -119,6 +119,9 @@ begin
  elsif p_operation='create_unit' then
   site:=(p_input->>'site_id')::uuid;label:=trim(p_input->>'label');
   if label is null or length(label) not between 1 and 120 or not exists(select 1 from public.ly_auth_sites where id=site and org_id=p_org and active) then return null;end if;
+  if public.ly_bill_owner(p_actor,p_org) and public.ly_bill_setup_open(p_org) then
+   insert into public.ly_bill_subscription(org_id,room_count) select p_org,count(*)::integer from public.ly_property_unit where org_id=p_org on conflict(org_id) do nothing;
+  end if;
   select quantity_revision,room_count into revision,prior_count from public.ly_bill_subscription where org_id=p_org for update;
   if not found then return null;end if;
   select count(*) into total from public.ly_property_unit where org_id=p_org;
@@ -848,7 +851,7 @@ create function public.ly_arch_workspace(p_actor uuid,p_org uuid,p_device uuid,p
 declare a public.ly_auth_accounts%rowtype; cfg public.ly_architecture%rowtype; owner boolean; eid uuid; target uuid; st uuid; uid uuid; effective date; bp integer; cap text; kind text; lim bigint; rowdata jsonb; old public.ly_arch_event%rowtype; result jsonb; selected uuid[]; m date; total bigint; revenue bigint; expenses bigint; share_value bigint; sent bigint; snapshot jsonb; proof_meta jsonb; task public.ly_manager_task%rowtype; task_state text; task_actor boolean;
 begin
  select * into a from public.ly_auth_accounts where id=p_actor and org_id=p_org and active and not reset_pending and not password_change_required and (role_code='owner' or (discovery_completed and tour_completed));
- if not found or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) or jsonb_typeof(p) is distinct from 'object' then return null;end if;
+ if not found or (not public.ly_bill_active(p_org) and not (a.role_code='owner' and public.ly_bill_setup_open(p_org) and p_operation in ('architecture_status','architecture_members','architecture_site_create'))) or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) or jsonb_typeof(p) is distinct from 'object' then return null;end if;
  owner:=a.role_code='owner';
  select * into cfg from public.ly_architecture where org_id=p_org;
  if p_operation='architecture_status' and owner then
@@ -954,6 +957,9 @@ begin
   if length(trim(coalesce(p->>'name',''))) not between 1 and 120 or exists(select 1 from public.ly_auth_sites where org_id=p_org and active and lower(trim(name))=lower(trim(p->>'name'))) then return null;end if;
   if exists(select 1 from public.ly_auth_sites where org_id=p_org and active) and not(coalesce(cfg.premium_entitled,false) and coalesce(cfg.multisite,false)) then return null;end if;
   insert into public.ly_auth_sites(id,org_id,name) values(eid,p_org,trim(p->>'name'));
+  if public.ly_bill_setup_open(p_org) then
+   insert into public.ly_bill_subscription(org_id,room_count) select p_org,count(*)::integer from public.ly_property_unit where org_id=p_org on conflict(org_id) do nothing;
+  end if;
  elsif p_operation='member_active' then
   if jsonb_typeof(p->'active') is distinct from 'boolean' or not exists(select 1 from public.ly_auth_accounts where id=target and org_id=p_org and role_code in ('manager','concierge','associate')) then return null;end if;
   if (p->>'active')::boolean and exists(select 1 from public.ly_auth_accounts where id=target and role_code='associate') and not public.ly_arch_associate_enabled(p_org) then return null;end if;
