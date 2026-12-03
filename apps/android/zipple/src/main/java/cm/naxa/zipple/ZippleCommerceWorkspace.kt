@@ -79,10 +79,20 @@ internal val commercePages=listOf(PortalPage("loyalty","Fidélité et parrainage
  if(owner&&d.optBoolean("restaurant"))OutlinedButton(enabled=allowed,onClick={values=values+mapOf("label" to x.optString("label"),"instructions" to x.optString("instructions"),"fee_xaf" to x.optString("fee_xaf"),"zone_enabled" to if(x.optBoolean("active"))"yes" else "no")}){Text(t("Modifier la zone","Edit zone")+" : "+x.optString("label"))}
  };
  if(d.optBoolean("restaurant")){
+ if(owner){
+ Text(t("Fiscalité des frais de livraison — préparation","Delivery fee tax — preparation"));Text(t("Aucun taux par défaut ; activation commerciale des frais positifs bloquée.","No default rate; positive-fee commercial activation blocked."))
+ CommerceField(t("Catégorie fiscale","Tax category"),v("fee_tax_category"),allowed){set("fee_tax_category",it.take(80))}
+ CommerceField(t("Taux en points de base (100 = 1 %)","Rate in basis points (100 = 1%)"),v("fee_tax_rate"),allowed){set("fee_tax_rate",it.take(5))}
+ CommerceField(t("Date d’effet AAAA-MM-JJ","Effective date YYYY-MM-DD"),v("fee_tax_date"),allowed){set("fee_tax_date",it.take(10))}
+ CommerceField(t("Référence de validation","Approval reference"),v("fee_tax_evidence"),allowed){set("fee_tax_evidence",it.take(200))}
+ Button(enabled=allowed&&v("fee_tax_category").isNotBlank()&&(number("fee_tax_rate")?:-1) in 0..10000&&v("fee_tax_date").matches(Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}"))&&v("fee_tax_evidence").trim().length>=5,onClick={write("fee_tax_rule_set",JSONObject().put("expected_version",d.optInt("fee_tax_version")).put("category",v("fee_tax_category")).put("rate_bps",number("fee_tax_rate")).put("valid_from",v("fee_tax_date")).put("validation_reference",v("fee_tax_evidence")))}){Text(t("Enregistrer la règle validée","Save approved rule"))}
+ d.rows("fee_tax_rules").forEach{r->Text("v"+r.optString("version")+" · "+r.optString("category")+" · "+r.optInt("rate_bps")/100.0+"% · "+r.optString("valid_from"))}
+ }
  Text(t("Demandes client — non payées","Customer requests — unpaid"))
  d.rows("public_requests").forEach{x->val id=x.optString("id");val status=x.optString("status")
  Text(id+" · "+status+" · "+x.optString("total_xaf")+" FCFA")
  Text(t("Sous-total","Subtotal")+" : "+x.optString("subtotal_xaf")+" FCFA · "+t("Frais","Fee")+" : "+x.optString("fee_xaf")+" FCFA")
+ x.optJSONObject("fee_breakdown")?.let{f->if(x.optLong("fee_xaf")>0)Text(if(f.optBoolean("classified"))t("Ventilation indicative : net","Preview: net")+" "+f.optString("fee_net_xaf")+" FCFA · "+t("Taxe","Tax")+" "+f.optString("fee_tax_xaf")+" FCFA" else t("Règle fiscale manquante","Missing tax rule"))}
  x.rows("commercial_lines").forEach{line->Text(line.optString("name")+" × "+line.optString("qty"))}
  if(owner&&status=="request_received"){
  Button(enabled=allowed,onClick={write("mission_from_request",JSONObject().put("public_request_id",id))}){Text(t("Préparer une mission de simulation","Prepare rehearsal mission"))}
