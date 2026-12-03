@@ -33,6 +33,8 @@ try{
   else if(p.endsWith('/naxa_control_regional_summary'))data=actor==='staff'?{is_manager:false,items:[]}:null;
   else if(p.endsWith('/naxa_control_operator_list'))data=actor==='admin'?[{user_id:app,display_name:'Commercial Fixture',email:'commercial@example.invalid',active:true,role_code:'commercial',region_code:'LT'}]:[];
   else if(p.endsWith('/naxa_control_regional_register'))data=actor==='admin'?[]:null;
+  else if(p.endsWith('/naxa_control_staff_admin_snapshot'))data=actor==='admin'?{user_id:app,role:'commercial',active:true,region:'LT',territory:null,apps:[app],manager:null,mandate:null,revision:0}:null;
+  else if(p.endsWith('/naxa_control_staff_admin_history'))data=actor==='admin'?[]:null;
   else if(p.endsWith('/naxa_control_integration_inventory'))data=actor==='admin'?{version:1,observed_at:'2026-12-04T00:00:00Z',items:[{product:'WIDEMEET',code:'widemeet',app_id:null,registry_status:'unregistered',native_sources:[{relation:'public.wm_accounts',present:true}],kyc_policy_present:null,central_plan_present:null,ba_mapping_present:null,recent_portfolio_projection:null,native_provision_record_present:null}]}:null;
   else if(p.endsWith('/naxa_control_billing_reconciliation')||p.endsWith('/naxa_control_ba_commissions'))data=[];
   else status=403;
@@ -82,6 +84,11 @@ try{
   await page.getByText('Aucune intention accessible dans ce registre. Les produits non raccordés ne sont pas comptabilisés.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Commissions BA',exact:true}).click();
   await page.getByText('Aucune commission accessible dans ce registre candidat.',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Affectations et historique',exact:true}).click();
+  await page.getByRole('option',{name:'Commercial Fixture — commercial'}).waitFor({state:'attached'});
+  await page.getByRole('combobox',{name:'Collaborateur',exact:true}).selectOption(app);
+  await page.getByRole('heading',{name:'Historique des affectations et mandats'}).waitFor();
+  assert.equal(await page.getByRole('button',{name:"Enregistrer l'affectation",exact:true}).isDisabled(),true);
   await page.getByRole('button',{name:'Organisation régionale',exact:true}).click();
   await page.getByRole('option',{name:'Commercial Fixture'}).waitFor({state:'attached'});
   await page.getByRole('combobox',{name:'Responsable',exact:true}).selectOption(app);

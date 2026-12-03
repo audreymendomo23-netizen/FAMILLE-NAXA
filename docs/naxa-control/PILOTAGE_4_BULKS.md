@@ -45,3 +45,7 @@ M1/M4-B : promotion serveur du lot qualifié §96 (31 tables privées RLS, deux 
 
 ## Relevé §98 — 04/12/2026
 Candidat 7266a0e6 : 2/3 jobs verts, Web et Auth locale SUCCESS, SQL FAILURE (47227755011, job 144686459465 : inventaire appelle loyable_owner_requests avant disponibilité de la relation). Chromium aval non qualifié. Backend hébergé 31/31 tables RLS, 0 application active, 0 STAFF/KYC approuvé/mapping BA, 1 création LOYABLE complète ; inventaire non installé. M1/M3/M4-A ouverts, M2 rouge sur dernier lot, M4-B STAFF non publié. Voir §98 de CONTINUITE.md pour priorités et limites. Mise à jour documentaire seulement.
+
+
+## §99 — Administration STAFF
+M1 : candidat gouvernance d'affectation, territoire, mandat et historique ; M2/M3/M4-A recettes existantes enrichies. M4-B soumis à qualification et contrôle hébergé. Finance/Support : affectations seulement, onboarding et livraison distincts.

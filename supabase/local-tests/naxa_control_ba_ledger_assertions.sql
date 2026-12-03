@@ -68,6 +68,7 @@ do $inventory$declare v jsonb:=public.naxa_control_integration_inventory(); r js
  if r->>'registry_status' is distinct from 'active' or r->>'ba_mapping_present' is distinct from 'true' or r->>'central_plan_present' is distinct from 'true' then raise exception 'inventory central evidence';end if;
  select x into r from jsonb_array_elements(v->'items')x where x->>'code'='widemeet';
  if r->>'registry_status' is distinct from 'unregistered' or r->>'app_id' is not null or r->>'ba_mapping_present' is not null then raise exception 'unregistered source conflated';end if;
+ if exists(select 1 from jsonb_array_elements(v->'items')x where x->>'code'='loyable' and x->>'native_provision_record_present' is not null) then raise exception 'missing optional native source misclassified';end if;
  if has_function_privilege('anon','public.naxa_control_integration_inventory()','execute') then raise exception 'anonymous inventory';end if;
 end $inventory$;
 select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000002',true);

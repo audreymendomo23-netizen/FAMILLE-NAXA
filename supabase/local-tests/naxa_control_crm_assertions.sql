@@ -80,5 +80,33 @@ select set_config('request.jwt.claims','{"aal":"aal2","session_id":"26000000-000
 do $$declare d date:=(now() at time zone 'Africa/Douala')::date;begin
  if jsonb_array_length(public.naxa_control_regional_summary(d,d)->'items')<>0 then raise exception 'revoked scope leaked';end if;
 end $$;
+
+-- STAFF governance in the existing CRM/regional fixture; isolated transaction.
+reset role;
+insert into auth.sessions(id,user_id,created_at) values('26000000-0000-4000-8000-000000000099','16000000-0000-4000-8000-000000000003',clock_timestamp()+interval '1 second');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','16000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"26000000-0000-4000-8000-000000000001"}',true);
+do $staff$declare u uuid:='16000000-0000-4000-8000-000000000002'; m uuid:='16000000-0000-4000-8000-000000000003'; v jsonb; k jsonb;begin
+ v:=public.naxa_control_staff_admin_snapshot(u);
+ if v->>'manager' is distinct from m::text then raise exception 'missing membership';end if;
+ perform public.naxa_control_staff_admin_change(u,v,array[current_setting('control.test.app')::uuid],'CE','Yaounde',m,'Fixture region transfer');
+ begin perform public.naxa_control_staff_admin_change(u,v,array[]::uuid[],'LT','Douala',null,'Stale fixture update');raise exception 'stale assignment accepted';exception when serialization_failure then null;end;
+ k:=public.naxa_control_staff_admin_snapshot(u);
+ if k->>'region' is distinct from 'CE' or k->>'territory' is distinct from 'Yaounde' or k->>'manager' is distinct from m::text then raise exception 'transfer state';end if;
+ if jsonb_array_length(public.naxa_control_staff_admin_history(u))<2 then raise exception 'assignment audit missing';end if;
+ v:=public.naxa_control_staff_admin_snapshot(m);
+ perform public.naxa_control_staff_admin_mandate(m,v,array['CE','OU'],array[u],false,'Fixture mandate update');
+ begin perform public.naxa_control_staff_admin_mandate(m,v,array[]::text[],array[]::uuid[],true,'Stale mandate fixture');raise exception 'stale mandate accepted';exception when serialization_failure then null;end;
+ v:=public.naxa_control_staff_admin_snapshot(m);
+ perform public.naxa_control_staff_admin_mandate(m,v,array[]::text[],array[]::uuid[],true,'Fixture mandate revoke');
+ if public.naxa_control_staff_admin_snapshot(u)->>'manager' is not null or public.naxa_control_staff_admin_snapshot(m)->>'mandate' is not null then raise exception 'revocation incomplete';end if;
+end $staff$;
+select set_config('request.jwt.claim.sub','16000000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"26000000-0000-4000-8000-000000000002"}',true);
+do $staff$begin
+ if public.naxa_control_session_allowed() then raise exception 'old staff session alive';end if;
+ begin perform public.naxa_control_staff_admin_history('16000000-0000-4000-8000-000000000002');raise exception 'staff audit leak';exception when insufficient_privilege then null;end;
+end $staff$;
 reset role;
 rollback;
