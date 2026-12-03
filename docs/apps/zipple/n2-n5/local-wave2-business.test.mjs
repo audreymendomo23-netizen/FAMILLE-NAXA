@@ -346,3 +346,18 @@ test("B4-021 candidate NAXA dual SMS coherent proof is idempotent, not POS payme
  const both=await Promise.all([scalar("select zp_delivery_match_sms_candidate($1)",[intent]),scalar("select zp_delivery_match_sms_candidate($1)",[intent])]);assert.equal(both[0].status,"financially_confirmed_waiting_pos");assert.equal(both[0].confirmation_id,both[1].confirmation_id);assert.equal(Number(await scalar("select count(*) from zp_delivery_payment_confirmations where intent_id=$1",[intent])),1);assert.equal(Number(await scalar("select count(*) from zp_cash_receipts where order_id=$1",[order])),0);
  assert.equal(await scalar("select has_function_privilege('anon','public.zp_delivery_match_sms_candidate(uuid)','EXECUTE')"),false);
 });
+
+test("B4-021 NAXA receiver authenticated merchant inbox, isolation and replay",async()=>{
+ const {org,site}=await fixture();const foreign=await fixture();const {createHash,randomBytes}=await import("node:crypto"),secret=randomBytes(32).toString("hex"),hash=createHash("sha256").update(secret).digest("hex");
+ const device=await scalar("insert into zp_delivery_sms_devices(org_id,site_id,channel,merchant_phone,merchant_code,token_hash,expires_at) values($1,$2,'orange_money','237699123456','123456',$3,now()+interval '1 hour') returning id",[org,site,hash]);
+ const ref=id().replaceAll("-","").toUpperCase(),sms="Payment de 237699123456 Commerce par 237677123456 Client reussi. Informations detaillees: ID transaction: "+ref+", Montant transaction: 500 FCFA";
+ const send=async(auth,raw=sms,sender="OrangeMoney")=>{const r=await fetch(base+"/functions/v1/zipple-business/sms_delivery_receive",{method:"POST",headers:{"content-type":"application/json",authorization:auth},body:JSON.stringify({app_id:"ZIPPLE",channel:"orange_money",sender,sms:raw})});return {status:r.status,body:await r.json()}};
+ assert.equal((await send("Bearer "+secret)).status,401);assert.equal((await send("Receiver "+randomBytes(32).toString("hex"))).status,403);
+ assert.equal((await send("Receiver "+secret,sms,"Unknown")).status,400);
+ const a=await send("Receiver "+secret),b=await send("Receiver "+secret);assert.equal(a.status,200);assert.equal(a.body.data.evidence_id,b.body.data.evidence_id);assert.equal(a.body.data.status,"received");
+ assert.equal(Number(await scalar("select count(*) from zp_delivery_sms_inbox where org_id=$1 and site_id=$2 and reference=$3",[org,site,ref])),1);
+ assert.equal(Number(await scalar("select count(*) from zp_delivery_sms_inbox where org_id=$1",[foreign.org])),0);
+ assert.equal((await send("Receiver "+secret,sms.replace("237699123456","237699999999"))).status,400);
+ assert.equal(await scalar("select has_function_privilege('authenticated','public.zp_delivery_receive_sms(text,text,text,bigint,text,text,text,timestamptz)','EXECUTE')"),false);
+ await db.query("update zp_delivery_sms_devices set revoked_at=now() where id=$1",[device]);assert.equal((await send("Receiver "+secret)).status,403);
+});
