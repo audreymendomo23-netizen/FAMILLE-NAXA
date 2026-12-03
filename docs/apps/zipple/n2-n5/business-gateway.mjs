@@ -14,6 +14,24 @@ function feedbackPost(v){if(typeof v==="string"&&v.startsWith("sub:")&&uuid.test
 function amount(v,min=0){if(!integer(v,min,2147483647))invalid();return v}
 function lineItems(v){if(!Array.isArray(v)||!v.length||v.length>50)invalid();return v.map(x=>{if(!isObject(x)||!integer(x.qty,1,1000))invalid();if(x.note!==undefined&&(typeof x.note!=="string"||x.note.length>500))invalid();return {item_id:id(x.item_id),qty:x.qty,...(x.note?{note:x.note.trim()}: {}),...(x.choices===undefined?{}:{choices:formulaChoices(x.choices)})}})}
 function formulaChoices(v){if(!Array.isArray(v)||v.length>10)invalid();return v.map(x=>{if(!isObject(x))invalid();return {group_id:id(x.group_id),component_id:id(x.component_id)}})}
+// NAXA src/lib/promoteurPaymentSms.ts: deterministic merchant credit formats, FR/EN.
+function parseMerchantSms(raw,channel,sender){
+ if(typeof raw!=="string"||raw.trim().length<12||raw.length>8000)invalid();
+ if(sender!==(channel==="orange_money"?"OrangeMoney":"MobileMoney"))invalid();
+ const t=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\u00a0/g," ").toLowerCase().replace(/\s+/g," ").trim();
+ let amountText,ref,payer,merchant=null,occurred=null;
+ if(channel==="orange_money"){
+  const m=t.match(/payment de ([0-9]{8,15})\s+.+?\s+par ([0-9]{8,15})\s+.+?\s+reussi[.]?\s+informations detaillees:\s*id transaction:\s*([a-z0-9.]+),\s*montant transaction:\s*([0-9][0-9 .,]*)\s*fcfa/);
+  if(!m)invalid();merchant=m[1];payer=m[2];ref=m[3];amountText=m[4];
+ }else{
+  const m=t.match(/(?:vous avez recu|you have received) ([0-9][0-9 .,]*)\s*(?:xaf|fcfa)\s+(?:de|from)\s+.+?\(([0-9]{8,15})\)\s+(?:sur votre compte mobile money|to your mobile money account)\s+(?:a|at)\s+(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})/);
+  const r=t.match(/(?:financial transaction id|identifiant de transaction financiere)\s*:\s*([a-z0-9-]+)/);
+  if(!m||!r)invalid();amountText=m[1];payer=m[2];ref=r[1];const dt=new Date(m[3].replace(" ","T")+"+01:00");if(!Number.isFinite(dt.getTime()))invalid();occurred=dt.toISOString();
+ }
+ const amt=Number(amountText.replace(/[^\d]/g,"")),reference=ref.toUpperCase().replace(/[^A-Z0-9]/g,"");
+ if(!integer(amt,1,2147483647)||! /^[A-Z0-9]{5,120}$/.test(reference)||payer.length<9||(merchant&&merchant.length<9))invalid();
+ return {p_channel:channel,p_reference:reference,p_amount:amt,p_payer_tail:payer.slice(-9),p_merchant_tail:merchant?merchant.slice(-9):null,p_provider_at:occurred};
+}
 const publicActions=new Set(["guest_open","guest_menu","guest_order_create","guest_order_read","guest_receipt","guest_feedback","guest_served","guest_post_feedback","guest_support_read","guest_support_create","guest_loyalty_attach"]);
 const professionalActions=new Set(["quote","referral_claim","snapshot","mode","menu_add","table_create","table_open","table_close","order_create","line_advance","delay","cancel","cash_open","cash_record","cash_close","cash_desks_snapshot","cash_desk_add","cash_desk_open","cash_record_mixed","split_snapshot","split_collect","cash_outflows_snapshot","cash_outflow_record","treasury_snapshot","treasury_reconcile","commercial_snapshot","credit_note_record","sale_return_record","erp_snapshot","ledger_snapshot","ledger_mapping_snapshot","ledger_mapping_set","ledger_post_mapped","ledger_account_add","ledger_post","ledger_post_split","ledger_correct","ledger_classify","ledger_statement","ledger_group_statement","ledger_close","ingredient_add","lot_receive","conversion_add","lot_receive_converted","recipe_define","recipe_revise","direct_sale_set","direct_sale_snapshot","produce","intermediate_snapshot","intermediate_convert","offline_erp_apply","erp_review_snapshot","erp_review_discard","braise_snapshot","weighted_rule_set","weighted_produce","weighted_snapshot","braise_measure","braise_discard","preparation_expiry_snapshot","preparation_expiry_set","preparation_expiry_discard","expense_record","finance_documents_snapshot","finance_backup_manifest","finance_backup_export","finance_backup_restore","business_backup_snapshot","business_backup_preview","business_backup_restore","finance_document_add","finance_document_read","finance_document_review","supplier_add","purchase_create","purchase_batch_create","purchase_create_converted","purchase_receive_converted","purchase_conversion_snapshot","purchase_receive","supplier_pay","count_lot","erp_control_snapshot","erp_control_set","purchase_decide","purchase_receive_checked","expense_submit","expense_decide","expense_apply","supplier_return_snapshot","supplier_return","supplier_refund","tax_snapshot","tax_rule_set","tax_report","inventory_gain_snapshot","inventory_gain_request","inventory_gain_decide","procurement_snapshot","customer_add","customer_attach","followup_create","followup_complete","crm_snapshot","credit_snapshot","credit_account_add","credit_authorize","credit_collect","credit_limit_revise","credit_followup","transfer_snapshot","prepared_transfer_snapshot","prepared_transfer_request","prepared_transfer_decide","prepared_transfer_dispatch","prepared_transfer_receive","transfer_request","transfer_decide","transfer_dispatch","transfer_receive","container_account","container_move","container_snapshot","container_finance_record","pilotage","zone_add","table_config","reserve_table","reservation_transition","catalog_update","floor_snapshot","station_grant","substation_configure","substation_assign","substation_grant","substation_snapshot","station_snapshot","station_availability","table_bill","table_rotate_qr","formula_define","formula_snapshot","group_pay","pickup_create","waitlist_add","waitlist_transition","category_set","catalog_channels","price_schedule","catalog_rules","formula_groups_define","capacity_set","capacity_snapshot","order_priority","call_number","operational_grant","bill_transfer","station_limit","catalog_base_set","station_window","no_show","order_support_snapshot","order_support_reply","attendance_record","attendance_snapshot","workspace_snapshot","workspace_write","loyalty_snapshot","loyalty_write","connection_snapshot","connection_write","hr_snapshot","hr_write"]);
 export function createBusinessGateway({rpc,origins,allowGuestOpen=false}){
@@ -25,9 +43,18 @@ export function createBusinessGateway({rpc,origins,allowGuestOpen=false}){
   const result=(status,body)=>new Response(JSON.stringify(body),{status,headers});
   if(origin&&!permitted)return result(403,{error:"DENIED"});
   if(req.method==="OPTIONS")return new Response(null,{status:permitted?204:403,headers});
-  if(req.method!=="POST"||!req.headers.get("content-type")?.startsWith("application/json")||(!professionalActions.has(action)&&!publicActions.has(action)))return result(403,{error:"DENIED"});
+  if(req.method!=="POST"||!req.headers.get("content-type")?.startsWith("application/json")||(!professionalActions.has(action)&&!publicActions.has(action)&&action!=="sms_delivery_receive"))return result(403,{error:"DENIED"});
   try{
    const raw=await req.text();if(raw.length>(["business_backup_preview","business_backup_restore"].includes(action)?12000000:["finance_document_add","finance_backup_restore"].includes(action)?2800000:16000))invalid();const b=JSON.parse(raw);if(!isObject(b)||b.app_id!=="ZIPPLE")invalid();
+   if(action==="sms_delivery_receive"){
+    // Native-only endpoint; sender label is a parser filter, device credential is the authentication boundary.
+    if(origin)return result(403,{error:"DENIED"});
+    const bearer=req.headers.get("authorization")??"";
+    if(!bearer.startsWith("Receiver ")||!hex.test(bearer.slice(9)))return result(401,{error:"DENIED"});
+    const channel=choice(b.channel,["mtn_momo","orange_money"]),parsed=parseMerchantSms(b.sms,channel,b.sender);
+    const data=await rpc("zp_delivery_receive_sms",{p_device_hash:await digest(bearer.slice(9)),...parsed,p_sms_hash:await digest(b.sms)});
+    return result(200,{data});
+   }
    if(publicActions.has(action)){
     if(!permitted)return result(403,{error:"DENIED"});
     if(action==="guest_open"){
