@@ -18,7 +18,7 @@ function MembershipPanel({session,locale,owner,sites,active=true,onChanged}:{ses
   try{const r=await request(action,action==="tenant_memberships"&&scope?{...body,landlord_code:scope}:body);if(!live.current||g!==generation.current)return;
    if(action==="tenant_create"){setSecret(r);setName("");setRows(null);onChanged?.()}
    else if(action==="tenant_list"||action==="tenant_memberships"){setRows(r.memberships);setFocused(typeof r.focused==="boolean"?r.focused:null)}
-   else {if(action==="tenant_invite"){setIdentifier("");setMsg(t[23])}if(owner)onChanged?.()setEnding("");const fresh=await request(owner?"tenant_list":"tenant_memberships",!owner&&scope?{landlord_code:scope}:{});if(live.current&&g===generation.current)setRows(fresh.memberships)}
+   else {if(action==="tenant_invite"){setIdentifier("");setMsg(t[23])}if(owner)onChanged?.();setEnding("");const fresh=await request(owner?"tenant_list":"tenant_memberships",!owner&&scope?{landlord_code:scope}:{});if(live.current&&g===generation.current)setRows(fresh.memberships)}
   }catch{if(live.current&&g===generation.current)setMsg(t[15])}finally{if(live.current)setBusy(false)}
  }
  useEffect(()=>{if(!owner)void run("tenant_memberships");else if(active)void run("tenant_list")},[owner,active]);
