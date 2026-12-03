@@ -5,6 +5,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import androidx.compose.ui.platform.testTag
 import org.json.JSONObject
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -31,10 +33,10 @@ internal val portalPages=listOf(PortalPage("hr","Absences et rémunérations","L
  val manage=data?.optBoolean("can_manage")==true;val allowed=session.permits(site)&&!busy
  fun v(k:String)=values[k].orEmpty()
  fun set(k:String,x:String){values=values+(k to x)}
- suspend fun load(){val d=api.call(session,site,"workspace_snapshot",JSONObject().put("page",page)) as? JSONObject?:error("DATA");data=d;if(page=="profile"){val p=d.getJSONObject("profile");values=mapOf("display_name" to p.optString("display_name"),"phone" to p.optString("phone"),"language" to p.optString("language"))};if(page=="notifications"){d.optJSONObject("notification_preferences")?.let{p->pushEnabled=p.optBoolean("push_enabled",true);quietStart=if(p.isNull("quiet_start"))"" else p.optString("quiet_start");quietEnd=if(p.isNull("quiet_end"))"" else p.optString("quiet_end")}}}
+ suspend fun load(){val d=api.call(session,site,"workspace_snapshot",JSONObject().put("page",page)) as? JSONObject?:error("DATA");if(page=="profile"){val p=d.getJSONObject("profile");values=mapOf("display_name" to p.optString("display_name"),"phone" to p.optString("phone"),"language" to p.optString("language"))};data=d;if(page=="notifications"){d.optJSONObject("notification_preferences")?.let{p->pushEnabled=p.optBoolean("push_enabled",true);quietStart=if(p.isNull("quiet_start"))"" else p.optString("quiet_start");quietEnd=if(p.isNull("quiet_end"))"" else p.optString("quiet_end")}}}
  fun run(block:suspend()->Unit){if(!allowed)return;busy=true;msg="";scope.launch{try{block()}catch(c:CancellationException){throw c}catch(_:Exception){msg=t("Opération non confirmée","Operation unconfirmed")}finally{busy=false}}}
  fun write(operation:String,payload:JSONObject){if(data==null)return;run{val body=JSONObject().put("operation",operation).put("payload",payload);val out=api.call(session,site,"workspace_write",keys.apply(operation,body)) as? JSONObject?:error("UNCONFIRMED");require(out.optBoolean("confirmed"));keys.confirmed(operation);if(operation=="profile_save")onLanguage(payload.optString("language")=="en");if(operation=="work_create")values=emptyMap();if(operation=="work_reply")reply="";msg=if(operation=="profile_save")if(payload.optString("language")=="en")"Operation saved" else "Opération enregistrée" else t("Opération enregistrée","Operation saved");try{load()}catch(c:CancellationException){throw c}catch(_:Exception){data=null;msg=t("Opération confirmée ; actualisation requise","Operation confirmed; refresh required")}}}
- LaunchedEffect(session.member,site,page){try{load()}catch(c:CancellationException){throw c}catch(_:Exception){msg=t("Données indisponibles","Data unavailable")}}
+ LaunchedEffect(session.member,site,page){for(attempt in 0..2){try{load();msg="";break}catch(c:CancellationException){throw c}catch(_:Exception){if(attempt==2){data=null;msg=t("Données indisponibles","Data unavailable")}else delay(350L*(attempt+1))}}}
  val rows=data?.rows("rows").orEmpty();val members=data?.rows("members").orEmpty();val options=members.map{it.optString("id") to it.optString("label")}
  val kind=mapOf("tickets" to "ticket","planning" to "shift","objectives" to "objective","training" to "training","incidents" to "incident")[page]
  val row=rows.find{it.optString("id")==selected}
@@ -46,7 +48,7 @@ internal val portalPages=listOf(PortalPage("hr","Absences et rémunérations","L
  if(data==null)return
  when(page){
  "profile"->{val p=data!!.getJSONObject("profile");Text(p.optString("organization")+" · "+p.optString("site")+" · "+p.optString("role"))
- OutlinedTextField(v("display_name"),{set("display_name",it.take(120))},label={Text(t("Nom affiché","Display name"))},modifier=Modifier.fillMaxWidth(),enabled=allowed)
+ OutlinedTextField(v("display_name"),{set("display_name",it.take(120))},label={Text(t("Nom affiché","Display name"))},modifier=Modifier.fillMaxWidth().testTag("zipple-profile-display-name"),enabled=allowed)
  OutlinedTextField(v("phone"),{set("phone",it.take(15))},label={Text(t("Téléphone professionnel","Work phone"))},modifier=Modifier.fillMaxWidth(),enabled=allowed)
  PortalSelect(t("Langue préférée","Preferred language"),listOf("fr" to "Français","en" to "English"),v("language"),allowed){set("language",it)}
  Button(enabled=allowed&&v("display_name").isNotBlank(),onClick={write("profile_save",JSONObject().put("display_name",v("display_name")).put("phone",v("phone")).put("language",v("language")))}){Text(t("Enregistrer le profil","Save profile"))}
