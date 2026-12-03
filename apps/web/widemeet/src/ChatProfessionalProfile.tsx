@@ -1,0 +1,2 @@
+import React from "react";
+export function ChatProfessionalProfile({profile,tr,onClose}){return profile?<section role="dialog" aria-label={tr("Fiche professionnelle","Professional profile")}><h3>{profile.display_name}</h3>{profile.job_title&&<p>{profile.job_title}</p>}{profile.workspace_name&&<p>{profile.workspace_name}</p>}{profile.agency_name&&<p>{profile.agency_name}</p>}<button type="button" onClick={onClose}>{tr("Fermer","Close")}</button></section>:null}

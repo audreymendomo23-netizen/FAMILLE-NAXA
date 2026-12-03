@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {remainingSeconds,timerView,extendMeeting,initialDeadline} from "./meeting-clock.mjs";
+const M={id:"m1",orgId:"o1",organizerId:"host",status:"open",startMs:100000,endMs:3700000,hardEndMs:10900000,revision:1};
+const A={orgId:"o1",memberId:"host",enabled:true};
+const cmd=(minutes=15,extra={})=>({meetingId:"m1",requestId:"request_123456789",expectedRevision:1,minutes,...extra});
+const now=M.endMs-300000;
+test("threshold before, at, after and expired",()=>{assert.equal(timerView(M,now-1,A).warning,false);assert.equal(timerView(M,now,A).warning,true);assert.equal(timerView(M,now+1,A).seconds,300);assert.equal(timerView(M,M.endMs,A).expired,true);assert.equal(timerView(M,M.endMs,A).warning,false)});
+test("staff, foreign organizer and revoked organizer do not receive warning",()=>{for(const a of [{...A,memberId:"staff"},{...A,orgId:"other"},{...A,enabled:false}]){assert.equal(timerView(M,now,a).warning,false);assert.equal(timerView(M,now,a).canExtend,false)}});
+for(const n of [15,30,60,7])test("extend "+n+" minutes from previous deadline",()=>{const r=extendMeeting(M,cmd(n),A,now);assert.equal(r.meeting.endMs,M.endMs+n*60000);assert.equal(r.meeting.revision,2);assert.equal(r.event.endMs,r.receipt.endMs);assert.equal(M.revision,1)});
+test("pause does not stop wall clock",()=>{const m={...M,status:"paused"};assert.equal(timerView(m,now,A).warning,true);assert.equal(extendMeeting(m,cmd(),A,now).meeting.status,"paused")});
+test("retry after later revision is idempotent",()=>{const r=extendMeeting(M,cmd(),A,now);const later={...r.meeting,revision:3,endMs:r.meeting.endMs+60000};const d=extendMeeting(later,cmd(),A,now,r.receipt);assert.equal(d.meeting,later);assert.equal(d.replayed,true);assert.equal(d.event,null)});
+test("reused request with different payload refused",()=>{const r=extendMeeting(M,cmd(),A,now);assert.throws(()=>extendMeeting(r.meeting,cmd(30),A,now,r.receipt),/idempotency_conflict/)});
+test("race with stale revision refused",()=>{const r=extendMeeting(M,cmd(),A,now);assert.throws(()=>extendMeeting(r.meeting,cmd(30,{requestId:"another_123456789"}),A,now),/revision_conflict/)});
+test("staff and cross-organization denied including retry",()=>{const r=extendMeeting(M,cmd(),A,now);for(const a of [{...A,memberId:"staff"},{...A,orgId:"o2"},{...A,enabled:false}])assert.throws(()=>extendMeeting(M,cmd(),a,now,r.receipt),/forbidden/)});
+test("wrong room rejected",()=>assert.throws(()=>extendMeeting(M,cmd(15,{meetingId:"m2"}),A,now),/forbidden/));
+test("expired or closed cannot reopen",()=>{assert.throws(()=>extendMeeting(M,cmd(),A,M.endMs),/not_active/);assert.throws(()=>extendMeeting({...M,status:"ended"},cmd(),A,now),/not_active/)});
+test("pass and quota ceiling not exceeded",()=>{const m={...M,hardEndMs:M.endMs+15*60000};assert.equal(extendMeeting(m,cmd(),A,now).meeting.endMs,m.hardEndMs);assert.throws(()=>extendMeeting(m,cmd(30),A,now),/limit_exceeded/)});
+test("invalid minutes and request id",()=>{for(const n of [0,-1,1.5,481,NaN,"15"])assert.throws(()=>extendMeeting(M,cmd(n),A,now),/invalid_request/);assert.throws(()=>extendMeeting(M,cmd(15,{requestId:"x"}),A,now),/invalid_request/)});
+test("remaining time rounding and bad clock",()=>{assert.equal(remainingSeconds(1001,1000),1);assert.equal(remainingSeconds(1000,1001),0);assert.throws(()=>remainingSeconds(NaN,0),/invalid_clock/)});
+
+test("initial duration based on actual start; no silent truncation",()=>{assert.equal(initialDeadline(100000,30,3000000),1900000);assert.equal(initialDeadline(100000,5,400000),400000);assert.throws(()=>initialDeadline(100000,30,1800000),/limit_exceeded/)});
+test("initial duration validates family bounds",()=>{for(const n of [0,4,481,2.5,"30",NaN])assert.throws(()=>initialDeadline(0,n,30000000),/invalid_duration/);assert.equal(initialDeadline(0,480,30000000),28800000)});
+test("another warning after extension, then a second extension",()=>{const r=extendMeeting(M,cmd(15),A,now);assert.equal(timerView(r.meeting,now,A).warning,false);assert.equal(timerView(r.meeting,r.meeting.endMs-300000,A).warning,true);const r2=extendMeeting(r.meeting,cmd(30,{requestId:"second_req_123456",expectedRevision:2}),A,r.meeting.endMs-300000);assert.equal(r2.meeting.endMs,M.endMs+45*60000);assert.equal(r2.meeting.revision,3)});
