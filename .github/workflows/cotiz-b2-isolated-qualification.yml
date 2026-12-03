@@ -34,7 +34,28 @@ jobs:
           bash docs/cotiz/b2/candidat-2026-11-29/qualification/prepare.sh "$RUNNER_TEMP/cotiz-lab"
           cmp apps/web/cotiz/src/Finance.tsx "$RUNNER_TEMP/cotiz-lab/apps/web/cotiz/src/Finance.tsx"
           cmp apps/android/cotiz/src/main/java/cm/naxa/cotiz/Finance.kt "$RUNNER_TEMP/cotiz-lab/apps/android/cotiz/src/main/java/cm/naxa/cotiz/Finance.kt"
-          cmp supabase/functions/cotiz-gateway/index.ts "$RUNNER_TEMP/cotiz-lab/docs/cotiz/b1/gateway/index.ts"
+          # B3 is a separate, default-locked route; compare every B1/B2 byte.
+          python3 - "$RUNNER_TEMP/cotiz-lab/docs/cotiz/b1/gateway/index.ts" <<'PY'
+          from pathlib import Path
+          import sys
+          active=Path('supabase/functions/cotiz-gateway/index.ts').read_bytes()
+          candidate=Path(sys.argv[1]).read_bytes()
+          start=b" if(action.startsWith('b3_')){\n"
+          stop=b" if(action.startsWith('b2_')){\n"
+          assert active.count(start)==1 and active.count(stop)==1
+          assert start not in candidate and candidate.count(stop)==1
+          lo=active.index(start); hi=active.index(stop)
+          assert lo<hi
+          block=active[lo:hi].splitlines()
+          assert len(block)==7 and block[0]==start.rstrip(b'\n') and block[-1]==b" }"
+          assert block[1]==b" // Disabled by default. This is a candidate route, not authorization to activate B3."
+          assert block[2]==b" if(Deno.env.get('COTIZ_B3_BUSINESS_APPROVED')!=='true')return reply({error:'b3_not_enabled'},403);"
+          assert block[3].startswith(b" const routes:Record<string,string>={") and block[3].endswith(b"};")
+          assert block[4]==b" const op=action.slice(3);if(!Object.hasOwn(routes,op)||!uuid.test(String(payload.group_id||'')))return reply({error:'invalid_request'},400);"
+          assert block[5]==b" return reply(await rpc(routes[op],{p_actor:user.id,p_session:claims.session_id,p_action:op,p_payload:payload,p_request:request_id}));"
+          assert active[:lo]+active[hi:]==candidate, 'B1/B2 gateway parity mismatch outside the locked B3 route'
+          print('COTIZ_B1_B2_GATEWAY_BYTE_PARITY_PASS (locked B3 route excluded)')
+          PY
           cmp supabase/drafts/cotiz/07-finance.sql "$RUNNER_TEMP/cotiz-lab/docs/cotiz/b1/finance.sql"
           npm install --prefix "$RUNNER_TEMP/cotiz-tools" --no-save --ignore-scripts --no-audit --no-fund typescript@5.6.3
           export NODE_PATH="$RUNNER_TEMP/cotiz-tools/node_modules"
