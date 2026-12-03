@@ -1,0 +1,55 @@
+-- Fixtures only. All writes rolled back; no policy or document approved in production.
+begin;
+insert into auth.users(id,email) select ('14000000-0000-4000-8000-00000000000'||n)::uuid,'kyc-'||n||'@example.invalid' from generate_series(1,5)n;
+insert into auth.sessions(id,user_id) select ('24000000-0000-4000-8000-00000000000'||n)::uuid,('14000000-0000-4000-8000-00000000000'||n)::uuid from generate_series(1,5)n;
+insert into naxa_control_private.operators(user_id,role_code) select ('14000000-0000-4000-8000-00000000000'||n)::uuid,(array['administrator','commercial','support','commercial','finance'])[n] from generate_series(1,5)n;
+update famille_core.applications set status='active' where code='bootik';
+insert into naxa_control_private.operator_app_scopes(user_id,app_id) select o.user_id,a.id from naxa_control_private.operators o cross join famille_core.applications a where o.user_id in ('14000000-0000-4000-8000-000000000002','14000000-0000-4000-8000-000000000003','14000000-0000-4000-8000-000000000004') and a.code='bootik';
+insert into naxa_control_private.operator_territories(user_id,region_code,territory) select ('14000000-0000-4000-8000-00000000000'||n)::uuid,'LT','Douala' from generate_series(2,4)n;
+insert into naxa_control_private.kyc_policies(id,app_id,category,version,label,required_docs,approved_at) select '44000000-0000-4000-8000-000000000001',id,'fixture_trade',1,'Fixture trade',array['identity'],now() from famille_core.applications where code='bootik';
+insert into naxa_control_private.kyc_policies(id,app_id,category,version,label,required_docs) select '44000000-0000-4000-8000-000000000002',id,'fixture_unapproved',1,'Unapproved fixture',array['mandate'] from famille_core.applications where code='bootik';
+set local role authenticated;
+select set_config('request.jwt.claim.sub','14000000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"24000000-0000-4000-8000-000000000002"}',true);
+select set_config('control.test.kyc',public.naxa_control_kyc_create('34000000-0000-4000-8000-000000000001','44000000-0000-4000-8000-000000000001','Fixture client','+237699000000','LT','Douala')::text,true);
+do $$declare c uuid:=current_setting('control.test.kyc')::uuid;begin
+ if jsonb_array_length(public.naxa_control_kyc_catalog())<>1 then raise exception 'policy not filtered';end if;
+ if public.naxa_control_kyc_create('34000000-0000-4000-8000-000000000001','44000000-0000-4000-8000-000000000001','Fixture client','+237699000000','LT','Douala')<>c then raise exception 'idempotence failed';end if;
+ begin perform public.naxa_control_kyc_create(gen_random_uuid(),'44000000-0000-4000-8000-000000000002','Fixture client','+237699000000','LT','Douala');raise exception 'unapproved policy accepted';exception when insufficient_privilege then null;end;
+ begin perform public.naxa_control_kyc_create(gen_random_uuid(),'44000000-0000-4000-8000-000000000001','Fixture client','+237699000000','CE','Yaounde');raise exception 'foreign territory accepted';exception when insufficient_privilege then null;end;
+ begin perform public.naxa_control_kyc_transition(c,'draft',1,'submitted','missing evidence fixture');raise exception 'missing evidence allowed';exception when insufficient_privilege then null;end;
+ begin perform public.naxa_control_kyc_transition(c,'draft',1,'validated','self approval fixture');raise exception 'self approval allowed';exception when insufficient_privilege then null;end;
+ begin perform 1 from naxa_control_private.kyc_evidence;raise exception 'evidence table exposed';exception when insufficient_privilege then null;end;
+end $$;
+reset role;
+insert into naxa_control_private.kyc_evidence(case_id,doc_code,revision,object_key,sha256) values(current_setting('control.test.kyc')::uuid,'identity',1,'fixture/one',repeat('a',64));
+set local role authenticated;
+select public.naxa_control_kyc_transition(current_setting('control.test.kyc')::uuid,'draft',1,'submitted','submitted fixture');
+select set_config('request.jwt.claim.sub','14000000-0000-4000-8000-000000000004',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"24000000-0000-4000-8000-000000000004"}',true);
+do $$begin if jsonb_array_length(public.naxa_control_kyc_list())<>0 then raise exception 'other owner visible';end if;end $$;
+select set_config('request.jwt.claim.sub','14000000-0000-4000-8000-000000000003',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"24000000-0000-4000-8000-000000000003"}',true);
+select public.naxa_control_kyc_create(gen_random_uuid(),'44000000-0000-4000-8000-000000000001','Agency fixture','+237699000001','LT','Douala');
+do $$begin if public.naxa_control_kyc_list()->0->>'origin'<>'support_agence' then raise exception 'wrong origin';end if;end $$;
+select set_config('request.jwt.claim.sub','14000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"24000000-0000-4000-8000-000000000001"}',true);
+select public.naxa_control_kyc_create(gen_random_uuid(),'44000000-0000-4000-8000-000000000001','Direct fixture','+237699000002','LT','Douala');
+select public.naxa_control_kyc_transition(current_setting('control.test.kyc')::uuid,'submitted',1,'review','review started fixture');
+do $$begin
+ if jsonb_array_length(public.naxa_control_kyc_list())<>3 then raise exception 'admin list incomplete';end if;
+ if not exists(select 1 from jsonb_array_elements(public.naxa_control_kyc_list()) x where x->>'origin'='administration_directe') then raise exception 'admin origin missing';end if;
+ begin perform public.naxa_control_kyc_transition(current_setting('control.test.kyc')::uuid,'review',1,'validated','unchecked fixture');raise exception 'unchecked evidence accepted';exception when insufficient_privilege then null;end;
+end $$;
+reset role;
+update naxa_control_private.kyc_evidence set checked_at=now(),checked_by='14000000-0000-4000-8000-000000000001' where case_id=current_setting('control.test.kyc')::uuid;
+set local role authenticated;
+select public.naxa_control_kyc_transition(current_setting('control.test.kyc')::uuid,'review',1,'validated','checked fixture');
+do $$begin
+ begin perform public.naxa_control_kyc_transition(current_setting('control.test.kyc')::uuid,'review',1,'validated','stale fixture');raise exception 'stale transition accepted';exception when serialization_failure then null;end;
+end $$;
+select set_config('request.jwt.claim.sub','14000000-0000-4000-8000-000000000005',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"24000000-0000-4000-8000-000000000005"}',true);
+do $$begin begin perform public.naxa_control_kyc_list();raise exception 'finance KYC exposed';exception when insufficient_privilege then null;end;end $$;
+reset role;
+rollback;
