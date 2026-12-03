@@ -4,7 +4,7 @@ const enc=encodeURIComponent;
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const codes=/^LYR-[A-F0-9]{24}$/;
 export async function handleBillingAction({action,body,account:a,rpc,rest,reply,deny}){
- if(a.role_code!=="owner"||!a.discovery_completed||!a.tour_completed||a.password_change_required||a.reset_pending||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x)))deny();
+ if(a.role_code!=="owner"||!a.discovery_completed||!a.tour_completed||a.password_change_required||a.reset_pending||!(["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))||(a.role_code==="owner"&&typeof a.legal_test_until==="string"&&Date.parse(a.legal_test_until)>Date.now()&&typeof a.legal_test_ack_at==="string"&&Number.isFinite(Date.parse(a.legal_test_ack_at)))))deny();
  if(body.organization_id!==undefined||body.member_id!==undefined||body.amount!==undefined||body.rooms!==undefined||body.status!==undefined)deny();
  const org=a.org_id,scope={p_actor:a.id,p_org:org};
  if(!await rpc("ly_bill_owner",scope))deny();

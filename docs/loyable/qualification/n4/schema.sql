@@ -252,7 +252,7 @@ create function public.ly_property_receipt_read(p_actor uuid,p_org uuid,p_device
  join public.ly_auth_accounts a on a.id=p_actor and a.org_id=p_org
  join public.ly_auth_orgs o on o.id=a.org_id and o.active
  join public.ly_auth_devices d on d.id=p_device and d.account_id=a.id and not d.revoked
- where r.lookup_id=p_lookup and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] and ((a.role_code='owner' and r.org_id=p_org) or (a.role_code='tenant' and r.tenant_id=p_actor));
+ where r.lookup_id=p_lookup and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null)) and ((a.role_code='owner' and r.org_id=p_org) or (a.role_code='tenant' and r.tenant_id=p_actor));
 $ly$;
 revoke all on function public.ly_property_receipt_read(uuid,uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function public.ly_property_receipt_read(uuid,uuid,uuid,uuid) to service_role;
@@ -262,7 +262,7 @@ create function public.ly_property_receipt_list(p_actor uuid,p_org uuid,p_device
  (select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_receipt union all select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_quittance union all select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_deposit_receipt union all select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_finance_receipt) r
  where (a.role_code='owner' and r.org_id=p_org) or (a.role_code='tenant' and r.tenant_id=p_actor) order by r.issued_at desc,r.lookup_id limit 50 offset p_offset)x),'[]'::jsonb))
  from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id and o.active join public.ly_auth_devices d on d.id=p_device and d.account_id=a.id and not d.revoked
- where a.id=p_actor and a.org_id=p_org and a.role_code in ('owner','tenant') and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] and p_offset between 0 and 1000000;
+ where a.id=p_actor and a.org_id=p_org and a.role_code in ('owner','tenant') and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null)) and p_offset between 0 and 1000000;
 $ly$;
 revoke all on function public.ly_property_receipt_list(uuid,uuid,uuid,integer) from public,anon,authenticated;
 grant execute on function public.ly_property_receipt_list(uuid,uuid,uuid,integer) to service_role;
@@ -336,7 +336,7 @@ declare is_owner boolean;is_tenant boolean;eid uuid;old public.ly_property_bulk_
 begin
  if jsonb_typeof(p_input) is distinct from 'object' or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) then return null;end if;
  is_owner:=(public.ly_bill_owner(p_actor,p_org) or public.ly_arch_manager_operation(p_actor,p_org,p_operation,p_input)) and public.ly_bill_active(p_org);
- is_tenant:=exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id and o.active join public.ly_auth_personal_tenants pt on pt.account_id=a.id and pt.personal_org_id=a.org_id where a.id=p_actor and a.org_id=p_org and a.role_code='tenant' and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1']);
+ is_tenant:=exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id and o.active join public.ly_auth_personal_tenants pt on pt.account_id=a.id and pt.personal_org_id=a.org_id where a.id=p_actor and a.org_id=p_org and a.role_code='tenant' and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null)));
  if not is_owner and not is_tenant then return null;end if;
  if p_operation='bulk_list' then
   return jsonb_build_object('ok',true,'data',jsonb_build_object(
@@ -808,7 +808,7 @@ create function public.ly_arch_associate_enabled(p_org uuid) returns boolean lan
  select public.ly_bill_active(p_org) and exists(select 1 from public.ly_architecture where org_id=p_org and premium_entitled and multi_associate)
 $arc$;
 create function public.ly_arch_manager_access(p_actor uuid,p_org uuid,p_site uuid,p_cap text,p_write boolean,p_amount bigint default null) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $arc$
- select public.ly_bill_active(p_org) and exists(select 1 from public.ly_auth_accounts a join public.ly_auth_scopes sc on sc.account_id=a.id and sc.org_id=a.org_id join public.ly_auth_sites st on st.id=sc.site_id and st.org_id=sc.org_id and st.active join public.ly_manager_grant g on g.account_id=a.id and g.site_id=sc.site_id and g.org_id=a.org_id where a.id=p_actor and a.org_id=p_org and a.role_code='manager' and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] and sc.site_id=p_site and g.capability=p_cap and g.can_read and (not p_write or g.can_write and (p_amount is null or g.amount_limit is not null and p_amount between 1 and g.amount_limit)))
+ select public.ly_bill_active(p_org) and exists(select 1 from public.ly_auth_accounts a join public.ly_auth_scopes sc on sc.account_id=a.id and sc.org_id=a.org_id join public.ly_auth_sites st on st.id=sc.site_id and st.org_id=sc.org_id and st.active join public.ly_manager_grant g on g.account_id=a.id and g.site_id=sc.site_id and g.org_id=a.org_id where a.id=p_actor and a.org_id=p_org and a.role_code='manager' and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null)) and sc.site_id=p_site and g.capability=p_cap and g.can_read and (not p_write or g.can_write and (p_amount is null or g.amount_limit is not null and p_amount between 1 and g.amount_limit)))
 $arc$;
 create function public.ly_arch_manager_operation(p_actor uuid,p_org uuid,p_op text,p jsonb) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $arc$
 declare st uuid; cap text; amount_limit bigint; uid uuid; lid uuid; did uuid; financial boolean:=false;
@@ -847,7 +847,7 @@ end $arc$;
 create function public.ly_arch_workspace(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $arc$
 declare a public.ly_auth_accounts%rowtype; cfg public.ly_architecture%rowtype; owner boolean; eid uuid; target uuid; st uuid; uid uuid; effective date; bp integer; cap text; kind text; lim bigint; rowdata jsonb; old public.ly_arch_event%rowtype; result jsonb; selected uuid[]; m date; total bigint; revenue bigint; expenses bigint; share_value bigint; sent bigint; snapshot jsonb; proof_meta jsonb; task public.ly_manager_task%rowtype; task_state text; task_actor boolean;
 begin
- select * into a from public.ly_auth_accounts where id=p_actor and org_id=p_org and active and not reset_pending and not password_change_required and discovery_completed and tour_completed and accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'];
+ select * into a from public.ly_auth_accounts where id=p_actor and org_id=p_org and active and not reset_pending and not password_change_required and discovery_completed and tour_completed and (accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (role_code='owner' and legal_test_until>now() and legal_test_ack_at is not null));
  if not found or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) or jsonb_typeof(p) is distinct from 'object' then return null;end if;
  owner:=a.role_code='owner';
  select * into cfg from public.ly_architecture where org_id=p_org;
@@ -1032,7 +1032,7 @@ grant select,insert on public.ly_arch_entitlement_audit to service_role;
 create function public.ly_arch_entitlement_set(p_actor uuid,p_login text,p_enabled boolean,p_note text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $arc$
 declare target_org uuid;
 begin
- if p_enabled is null or length(trim(coalesce(p_note,''))) not between 10 and 500 or not exists(select 1 from public.ly_auth_accounts a join public.ly_auth_operators x on x.account_id=a.id and x.active join public.ly_auth_orgs o on o.id=a.org_id and o.active where a.id=p_actor and a.role_code='support' and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1']) then return false;end if;
+ if p_enabled is null or length(trim(coalesce(p_note,''))) not between 10 and 500 or not exists(select 1 from public.ly_auth_accounts a join public.ly_auth_operators x on x.account_id=a.id and x.active join public.ly_auth_orgs o on o.id=a.org_id and o.active where a.id=p_actor and a.role_code='support' and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null))) then return false;end if;
  select org_id into target_org from public.ly_auth_accounts where login_id=p_login and role_code='owner' and active;
  if not found then return false;end if;
  perform pg_advisory_xact_lock(hashtextextended('loyable-property:'||target_org::text,0));
@@ -1065,7 +1065,7 @@ create or replace function public.ly_property_receipt_read(p_actor uuid,p_org uu
  join public.ly_auth_accounts a on a.id=p_actor and a.org_id=p_org
  join public.ly_auth_orgs o on o.id=a.org_id and o.active
  join public.ly_auth_devices d on d.id=p_device and d.account_id=a.id and not d.revoked
- where r.lookup_id=p_lookup and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] and ((a.role_code='owner' and r.org_id=p_org) or (a.role_code='tenant' and r.tenant_id=p_actor) or (a.role_code='manager' and r.org_id=p_org and public.ly_arch_manager_access(p_actor,p_org,public.ly_arch_receipt_site(p_org,r.lookup_id),case when r.snapshot->>'document_kind'='deposit' then 'deposit' else 'payment' end,false)));
+ where r.lookup_id=p_lookup and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null)) and ((a.role_code='owner' and r.org_id=p_org) or (a.role_code='tenant' and r.tenant_id=p_actor) or (a.role_code='manager' and r.org_id=p_org and public.ly_arch_manager_access(p_actor,p_org,public.ly_arch_receipt_site(p_org,r.lookup_id),case when r.snapshot->>'document_kind'='deposit' then 'deposit' else 'payment' end,false)));
 $ly$;
 revoke all on function public.ly_property_receipt_read(uuid,uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function public.ly_property_receipt_read(uuid,uuid,uuid,uuid) to service_role;
@@ -1075,7 +1075,7 @@ create or replace function public.ly_property_receipt_list(p_actor uuid,p_org uu
  (select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_receipt union all select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_quittance union all select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_deposit_receipt union all select org_id,tenant_id,lookup_id,snapshot,issued_at from public.ly_property_finance_receipt) r
  where (a.role_code='owner' and r.org_id=p_org) or (a.role_code='tenant' and r.tenant_id=p_actor) or (a.role_code='manager' and r.org_id=p_org and public.ly_arch_manager_access(p_actor,p_org,public.ly_arch_receipt_site(p_org,r.lookup_id),case when r.snapshot->>'document_kind'='deposit' then 'deposit' else 'payment' end,false)) order by r.issued_at desc,r.lookup_id limit 50 offset p_offset)x),'[]'::jsonb))
  from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id and o.active join public.ly_auth_devices d on d.id=p_device and d.account_id=a.id and not d.revoked
- where a.id=p_actor and a.org_id=p_org and a.role_code in ('owner','tenant','manager') and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] and p_offset between 0 and 1000000;
+ where a.id=p_actor and a.org_id=p_org and a.role_code in ('owner','tenant','manager') and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null)) and p_offset between 0 and 1000000;
 $ly$;
 revoke all on function public.ly_property_receipt_list(uuid,uuid,uuid,integer) from public,anon,authenticated;
 grant execute on function public.ly_property_receipt_list(uuid,uuid,uuid,integer) to service_role;

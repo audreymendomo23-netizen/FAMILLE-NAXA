@@ -22,6 +22,7 @@ $$;
 revoke all on function public.ly_auth_rate_limit(text),public.ly_auth_claim_refresh(text,uuid,text) from public,anon,authenticated;
 grant execute on function public.ly_auth_rate_limit(text),public.ly_auth_claim_refresh(text,uuid,text) to service_role;
 
+alter table public.ly_auth_accounts add column legal_test_until timestamptz, add column legal_test_ack_at timestamptz;
 alter table public.ly_auth_accounts add column reset_pending boolean not null default false,add column discovery_completed boolean not null default false,add column tour_completed boolean not null default false;
 create table public.ly_auth_operators(account_id uuid primary key references public.ly_auth_accounts(id),active boolean not null default true);
 create table public.ly_auth_legal_documents(kind text not null check(kind in ('terms','privacy')),version text not null,locale text not null check(locale in ('fr','en','ff-CM','ar')),body text not null check(length(body)>0),approved boolean not null default false,primary key(kind,version,locale));
@@ -69,7 +70,7 @@ grant execute on function public.ly_auth_accept(uuid,text,text,text),public.ly_a
 alter table public.ly_auth_audit add column verification_note text;
 create function public.ly_auth_bootstrap_owner(p_actor uuid,p_org uuid,p_org_name text,p_id uuid,p_auth_id uuid,p_login text,p_alias text,p_name text,p_note text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
 begin
- if not exists(select 1 from public.ly_auth_accounts a join public.ly_auth_operators op on op.account_id=a.id join public.ly_auth_orgs o on o.id=a.org_id where a.id=p_actor and a.role_code='support' and a.active and o.active and op.active and not a.password_change_required and not a.reset_pending and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1']) or length(trim(p_org_name)) not between 1 and 160 or length(trim(p_name)) not between 1 and 120 or length(trim(p_note)) not between 10 and 500 then return false;end if;
+ if not exists(select 1 from public.ly_auth_accounts a join public.ly_auth_operators op on op.account_id=a.id join public.ly_auth_orgs o on o.id=a.org_id where a.id=p_actor and a.role_code='support' and a.active and o.active and op.active and not a.password_change_required and not a.reset_pending and a.discovery_completed and a.tour_completed and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null))) or length(trim(p_org_name)) not between 1 and 160 or length(trim(p_name)) not between 1 and 120 or length(trim(p_note)) not between 10 and 500 then return false;end if;
  insert into public.ly_auth_orgs(id,name) values(p_org,p_org_name);
  insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code) values(p_id,p_auth_id,p_login,p_alias,p_org,p_name,'owner');
  insert into public.ly_auth_audit(actor_id,target_id,action,verification_note) values(p_actor,p_id,'provision.owner',p_note);
@@ -87,7 +88,7 @@ do $$declare t text;begin foreach t in array array['ly_auth_personal_tenants','l
 create function public.ly_auth_tenant_invite(p_actor uuid,p_site uuid,p_login text) returns uuid language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare o uuid;t uuid;mid uuid;
 begin
- select org_id into o from public.ly_auth_accounts where id=p_actor and role_code='owner' and active and not password_change_required and not reset_pending and discovery_completed and tour_completed and accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'];
+ select org_id into o from public.ly_auth_accounts where id=p_actor and role_code='owner' and active and not password_change_required and not reset_pending and discovery_completed and tour_completed and (accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (role_code='owner' and legal_test_until>now() and legal_test_ack_at is not null));
  if o is null or not public.ly_bill_active(o) or not exists(select 1 from public.ly_auth_sites where id=p_site and org_id=o and active) then return null;end if;
  select a.id into t from public.ly_auth_accounts a join public.ly_auth_personal_tenants p on p.account_id=a.id and p.personal_org_id=a.org_id join public.ly_auth_orgs z on z.id=a.org_id where a.login_id=p_login and a.role_code='tenant' and a.active and z.active;
  if t is null then return null;end if;
@@ -109,7 +110,7 @@ end$$;
 create function public.ly_auth_tenant_transition(p_actor uuid,p_membership uuid,p_action text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare a public.ly_auth_accounts%rowtype;m public.ly_auth_tenant_memberships%rowtype;next_state text;
 begin
- select * into a from public.ly_auth_accounts where id=p_actor and active and not password_change_required and not reset_pending and discovery_completed and tour_completed and accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'];
+ select * into a from public.ly_auth_accounts where id=p_actor and active and not password_change_required and not reset_pending and discovery_completed and tour_completed and (accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (role_code='owner' and legal_test_until>now() and legal_test_ack_at is not null));
  if not found then return false;end if;
  select * into m from public.ly_auth_tenant_memberships where id=p_membership for update;
  if not found then return false;end if;
@@ -132,7 +133,7 @@ grant select,insert,update on public.ly_auth_landlord_qr to service_role;
 create function public.ly_auth_landlord_qr_change(p_actor uuid,p_action text) returns uuid language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare o uuid;c uuid;
 begin
- select a.org_id into o from public.ly_auth_accounts a join public.ly_auth_orgs z on z.id=a.org_id where a.id=p_actor and a.role_code='owner' and a.active and z.active and not a.password_change_required and not a.reset_pending and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'];
+ select a.org_id into o from public.ly_auth_accounts a join public.ly_auth_orgs z on z.id=a.org_id where a.id=p_actor and a.role_code='owner' and a.active and z.active and not a.password_change_required and not a.reset_pending and a.discovery_completed and a.tour_completed and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null));
  if o is null then return null;end if;
  if p_action='revoke' then
   update public.ly_auth_landlord_qr set active=false,changed_at=now() where org_id=o and active returning code into c;
@@ -158,7 +159,7 @@ grant select,insert,update on public.ly_auth_sticker_funding to service_role;
 create function public.ly_auth_sticker_funding_set(p_actor uuid,p_login text,p_mode text,p_note text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare t public.ly_auth_accounts%rowtype;
 begin
- if p_mode not in ('owner','naxa') or length(trim(p_note)) not between 10 and 500 or not exists(select 1 from public.ly_auth_accounts a join public.ly_auth_operators o on o.account_id=a.id join public.ly_auth_orgs z on z.id=a.org_id where a.id=p_actor and a.role_code='support' and a.active and o.active and z.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1']) then return false;end if;
+ if p_mode not in ('owner','naxa') or length(trim(p_note)) not between 10 and 500 or not exists(select 1 from public.ly_auth_accounts a join public.ly_auth_operators o on o.account_id=a.id join public.ly_auth_orgs z on z.id=a.org_id where a.id=p_actor and a.role_code='support' and a.active and o.active and z.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed and (a.accepted_legal_documents @> array['terms:2026-11-v1','privacy:2026-11-v1'] or (a.role_code='owner' and a.legal_test_until>now() and a.legal_test_ack_at is not null))) then return false;end if;
  select a.* into t from public.ly_auth_accounts a join public.ly_auth_orgs z on z.id=a.org_id where a.login_id=p_login and a.role_code='owner' and a.active and z.active;
  if not found then return false;end if;
  insert into public.ly_auth_sticker_funding(org_id,mode,verified_by) values(t.org_id,p_mode,p_actor) on conflict(org_id) do update set mode=excluded.mode,verified_by=excluded.verified_by,verified_at=now();

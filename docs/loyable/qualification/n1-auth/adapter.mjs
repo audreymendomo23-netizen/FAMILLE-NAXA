@@ -8,6 +8,9 @@ import {verifyMarket} from "../n6/market-ai-proof.mjs";
 import {businessPlan,enhanceBusinessPlan} from "../n6/ai-business.mjs";
 import {createAiPriority} from "../n6/ai-priority.mjs";
 import {n4BackupStorage} from "../n6/n4-backup-storage.mjs";
+const testEligible=a=>a.role_code==="owner"&&typeof a.legal_test_until==="string"&&Date.parse(a.legal_test_until)>Date.now();
+const testReady=a=>testEligible(a)&&typeof a.legal_test_ack_at==="string"&&Number.isFinite(Date.parse(a.legal_test_ack_at));
+const legalReadyFor=a=>["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>Array.isArray(a.accepted_legal_documents)&&a.accepted_legal_documents.includes(x))||testReady(a);
 const enc=encodeURIComponent, deny=()=>{throw Error("DENIED")};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const validRefresh=x=>typeof x==="string"&&x.length>0&&x.length<=3000&&!/\s/.test(x);
@@ -51,7 +54,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
   const scopes=await rest("ly_auth_scopes?select=site_id&account_id=eq."+enc(a.id)+"&org_id=eq."+enc(a.org_id));
   const sites=await rest("ly_auth_sites?select=id,name&active=eq.true&org_id=eq."+enc(a.org_id));
   const allowed=sites.filter(s=>a.role_code==="owner"||scopes.some(x=>x.site_id===s.id));
-  return {app_code:"loyable",device_id:d.id,access_token:g.access_token,refresh_token:g.refresh_token,expires_in:g.expires_in,require_password_change:a.password_change_required===true,account:{member_id:a.id,organization_id:a.org_id,display_name:a.display_name,role_code:a.role_code,default_locale:a.locale,active_site_ids:allowed.map(x=>x.id),active_sites:allowed,accepted_legal_documents:a.accepted_legal_documents,discovery_completed:a.discovery_completed===true,tour_completed:a.tour_completed===true}};
+  return {app_code:"loyable",device_id:d.id,access_token:g.access_token,refresh_token:g.refresh_token,expires_in:g.expires_in,require_password_change:a.password_change_required===true,account:{member_id:a.id,organization_id:a.org_id,display_name:a.display_name,role_code:a.role_code,default_locale:a.locale,active_site_ids:allowed.map(x=>x.id),active_sites:allowed,accepted_legal_documents:a.accepted_legal_documents,legal_test_available:testEligible(a),legal_test_acknowledged:testReady(a),discovery_completed:a.discovery_completed===true,tour_completed:a.tour_completed===true}};
  }
  async function verified(bearer,installation){
   if(!bearer)deny();const u=await auth("user",undefined,bearer,"GET");
@@ -113,7 +116,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
   try{
    if(["operator_mfa_setup","operator_mfa_verify","provision_owner"].includes(action)){
     const {a,d,u}=await verified(bearer,installation);
-    if(a.role_code!=="support"||a.password_change_required||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))||(await rest("ly_auth_operators?active=eq.true&account_id=eq."+enc(a.id))).length!==1)deny();
+    if(a.role_code!=="support"||a.password_change_required||!a.discovery_completed||!a.tour_completed||!legalReadyFor(a)||(await rest("ly_auth_operators?active=eq.true&account_id=eq."+enc(a.id))).length!==1)deny();
     if(action==="operator_mfa_setup"){
      stage="operator_mfa_setup";
      if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:operator-mfa-setup:"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
@@ -223,7 +226,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
       if(a.role_code!=="owner")deny();const result=await rpc("ly_n6_backup_business_restore",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
      }
      if(["n6_ai_priorities","n6_ai_business_plan"].includes(body.operation)){
-      if(a.role_code!=="owner"||a.password_change_required===true||a.discovery_completed!==true||a.tour_completed!==true||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>Array.isArray(a.accepted_legal_documents)&&a.accepted_legal_documents.includes(x)))deny();
+      if(a.role_code!=="owner"||a.password_change_required===true||a.discovery_completed!==true||a.tour_completed!==true||!legalReadyFor(a))deny();
       const p=body.input;if(Object.keys(p).some(k=>!["month","site_id"].includes(k))||typeof p.month!=="string"||!/^\d{4}-(0[1-9]|1[0-2])$/.test(p.month)||(p.site_id!==undefined&&!uuid.test(p.site_id)))deny();
       const report=await rpc("ly_n6_owner_tools",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:"n6_owner_insights",p});
       if(!report||report.month!==p.month)deny();
@@ -398,7 +401,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
    }
    if(privateActions.includes(action)){
     const {a,d}=await verified(bearer,installation);
-    if(a.role_code!=="tenant"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))||!uuid.test(body.membership_id??"")||!uuid.test(body.attachment_id??"")||body.organization_id!==undefined||body.member_id!==undefined)deny();
+    if(a.role_code!=="tenant"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!legalReadyFor(a)||!uuid.test(body.membership_id??"")||!uuid.test(body.attachment_id??"")||body.organization_id!==undefined||body.member_id!==undefined)deny();
     const membership=await one("ly_auth_tenant_memberships?id=eq."+enc(body.membership_id)+"&tenant_id=eq."+enc(a.id)+"&state=eq.active");
     await one("ly_auth_sites?id=eq."+enc(membership.site_id)+"&org_id=eq."+enc(membership.landlord_org_id)+"&active=eq.true");
     await one("ly_auth_orgs?id=eq."+enc(membership.landlord_org_id)+"&active=eq.true");
@@ -424,7 +427,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
    if(action==="billing_referral_review"){
     const {a}=await verified(bearer,installation);
     const amr=claim(bearer,"amr");
-    if(a.role_code!=="support"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x))||(await rest("ly_auth_operators?active=eq.true&account_id=eq."+enc(a.id))).length!==1||claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
+    if(a.role_code!=="support"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!legalReadyFor(a)||(await rest("ly_auth_operators?active=eq.true&account_id=eq."+enc(a.id))).length!==1||claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
     const login=String(body.identifier??"").trim().toUpperCase();if(!idFormat.test(login))deny();
     const target=await one("ly_auth_accounts?login_id=eq."+enc(login)+"&role_code=eq.owner&select=id,org_id");
     const refs=await rest("ly_bill_referral?child_org=eq."+enc(target.org_id)+"&select=review_reason,invalidated_at,qualified_at,first_intent");
@@ -444,7 +447,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
    }
    if(["landlord_qr_status","landlord_qr_generate","landlord_qr_rotate","landlord_qr_revoke"].includes(action)){
     const {a}=await verified(bearer,installation);
-    if(a.role_code!=="owner"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x)))deny();
+    if(a.role_code!=="owner"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!legalReadyFor(a))deny();
     const funding=await rest("ly_auth_sticker_funding?org_id=eq."+enc(a.org_id)+"&select=mode");
     const mode=funding[0]?.mode??"unconfirmed";
     const org=mode==="owner"?await one("ly_auth_orgs?id=eq."+enc(a.org_id)+"&select=name"):null;
@@ -456,7 +459,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
    }
    if(["tenant_create","tenant_invite","tenant_membership_end","tenant_list","tenant_memberships","tenant_membership_accept","tenant_membership_decline"].includes(action)){
     const {a}=await verified(bearer,installation);
-    if(a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x)))deny();
+    if(a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||!legalReadyFor(a))deny();
     const owner=a.role_code==="owner",tenant=a.role_code==="tenant";
     if(!owner&&!tenant)deny();
     if(owner&&!await rpc("ly_bill_active",{p_org:a.org_id}))deny();
@@ -504,9 +507,10 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
    if(["get_legal_documents","accept_legal_document","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery"].includes(action)){
     const {a}=await verified(bearer,installation);if(a.password_change_required||a.reset_pending)deny();
     const locale=String(body.locale??a.locale);if(!["fr","en","ff-CM","ar"].includes(locale))deny();
-    const legalReady=["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x));
+    const legalReady=legalReadyFor(a);
     if(action==="get_legal_documents"){const docs=await rest("ly_auth_legal_documents?select=kind,version,locale,body&approved=eq.true&version=eq.2026-11-v1&locale=eq."+enc(locale));if(docs.length!==2)return reply(503,{message:"Documents indisponibles."});return reply(200,{documents:docs})}
     if(action==="accept_legal_document"){if(body.accepted!==true||!["terms","privacy"].includes(body.kind)||body.version!=="2026-11-v1"||!await rpc("ly_auth_accept",{p_account:a.id,p_kind:body.kind,p_version:body.version,p_locale:locale}))deny();return reply(200,{accepted:true})}
+    if(action==="complete_onboarding_step"&&body.step==="legal_test_ack"){if(!testEligible(a))deny();const rows=await rest("ly_auth_accounts?id=eq."+enc(a.id)+"&role_code=eq.owner&active=eq.true&reset_pending=eq.false&password_change_required=eq.false&legal_test_until=gt."+enc(new Date().toISOString()),{method:"PATCH",headers:{Prefer:"return=representation"},body:{legal_test_ack_at:new Date().toISOString()}});if(!Array.isArray(rows)||rows.length!==1||!testReady(rows[0]))deny();return reply(200,{completed:true,step:"legal_test_ack"})}
     if(!legalReady)deny();
     if(action==="complete_onboarding_step"){const step=body.step;if(!["discovery","tour"].includes(step)||step==="tour"&&!a.discovery_completed)deny();await rest("ly_auth_accounts?id=eq."+enc(a.id),{method:"PATCH",body:step==="discovery"?{discovery_completed:true}:{tour_completed:true}});return reply(200,{completed:true,step})}
     const operator=a.role_code==="support"&&(await rest("ly_auth_operators?active=eq.true&account_id=eq."+enc(a.id))).length===1&&claim(bearer,"aal")==="aal2"&&Array.isArray(claim(bearer,"amr"))&&claim(bearer,"amr").some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30);
@@ -540,7 +544,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
    }
    if(action==="verify_pin_reset"){
     const {a}=await verified(bearer,installation);
-    if(a.password_change_required||a.reset_pending||!["terms:2026-11-v1","privacy:2026-11-v1"].every(x=>a.accepted_legal_documents.includes(x)))deny();
+    if(a.password_change_required||a.reset_pending||!legalReadyFor(a))deny();
     if(typeof body.current_password!=="string"||!body.current_password||body.current_password.length>256)deny();
     if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:pin-reset:"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
     const proof=await auth("token?grant_type=password",{email:a.auth_alias,password:body.current_password});
