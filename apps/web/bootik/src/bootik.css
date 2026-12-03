@@ -1,2 +1,37 @@
 *{box-sizing:border-box}main{max-width:1100px;margin:auto;padding:24px;color:#17233d;background:#f4f6fb;min-height:100vh}header{display:flex;gap:16px;align-items:center}header img{width:110px;max-height:86px;object-fit:contain}h1,h2{color:#052163}section{margin:20px 0}article{padding:20px;border-radius:14px;background:white;border:1px solid #dbe2ee}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}label{display:grid;gap:6px;margin:12px 0}input,select,button{font:inherit;min-height:44px;border-radius:8px;padding:10px;border:1px solid #a9b5ca}button{background:#fc7820;color:#052163;font-weight:700}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.tiles span{background:white;padding:12px;border-radius:8px;border:1px solid #dbe2ee}@media(max-width:480px){main{padding:12px}header img{width:80px}}
 .bootik-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.bootik-nav a{color:#052163;font-weight:700;text-decoration:none;border:1px solid #a9b5ca;background:white;border-radius:10px;padding:12px;min-height:44px;display:inline-flex;align-items:center}.bootik-nav a:focus-visible{outline:3px solid #fc7820;outline-offset:2px}#overview,#cash,#stock,#security,#assistance{scroll-margin-top:16px;min-width:0}
+
+/* D1: isolated public BOOTIK screen; authenticated components retain their styles. */
+main.bootik-public{position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100svh;width:100%;max-width:none;margin:0;padding:0;background:#052163;color:#17233d;font-family:inherit}
+.bootik-public .bootik-home-photo,.bootik-public .bootik-home-shade{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.bootik-public .bootik-home-photo{object-fit:cover;object-position:center}
+.bootik-public .bootik-home-shade{z-index:-1;background:rgba(5,22,57,.24)}
+.bootik-public-top{display:flex;justify-content:flex-end;padding:16px clamp(16px,4vw,48px)}
+.bootik-public .bootik-language{display:flex;align-items:center;gap:8px;margin:0;padding:5px 10px;background:#052163;color:white;font-size:.82rem;border-radius:4px}
+.bootik-public .bootik-language select{background:transparent;color:white;border:0;min-height:40px;padding:4px;max-width:145px}
+.bootik-public .bootik-language option{background:#052163;color:white}
+.bootik-public-center{display:grid;place-items:center;min-width:0;padding:20px 16px 32px}
+.bootik-public .bootik-access-panel{width:min(100%,390px);margin:0;padding:clamp(20px,4vw,32px);background:rgba(255,255,255,.89);border:1px solid rgba(255,255,255,.65);border-radius:0;box-shadow:0 16px 50px rgba(0,0,0,.17);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:center}
+.bootik-access-brand img{display:block;width:auto;max-width:180px;max-height:70px;object-fit:contain;margin:0 auto}
+.bootik-access-rule{display:block;width:52px;height:3px;background:#fc7820;margin:16px auto}
+.bootik-public h1{font-size:clamp(1.22rem,2vw,1.5rem);line-height:1.22;margin:0 0 8px;color:#052163}
+.bootik-access-intro{font-size:.88rem;line-height:1.5;margin:0 0 18px;color:#344865}
+.bootik-public form{text-align:left;margin:0}
+.bootik-public .bootik-access-panel label{text-align:left;font-size:.86rem;font-weight:650;margin:12px 0 5px;gap:6px;color:#052163}
+.bootik-public .bootik-access-panel input,.bootik-public .bootik-access-panel select{width:100%;min-width:0;background:rgba(255,255,255,.95);border:1px solid #8b9bb5;border-radius:5px;color:#17233d;min-height:46px}
+.bootik-public .bootik-primary{display:block;width:100%;min-height:48px;border:0;border-radius:5px;margin:15px 0 6px;background:#fc7820;color:#052163;font-weight:750}
+.bootik-public .bootik-primary:disabled{opacity:.58;cursor:not-allowed}
+.bootik-public .bootik-text-action{display:inline-block;min-height:44px;padding:6px 0;border:0;border-radius:0;background:none;color:#052163;text-decoration:underline;font-size:.82rem;box-shadow:none;cursor:pointer}
+.bootik-public .bootik-password-toggle{display:block;margin-left:auto}
+.bootik-public .bootik-public-links{border-top:1px solid #cbd4e3;margin-top:7px;padding-top:3px}
+.bootik-public .bootik-public-status{margin:5px 0 0;font-size:.82rem;color:#052163;overflow-wrap:anywhere}
+.bootik-public .bootik-public-status:empty{display:none}
+.bootik-public .bootik-plan-price{display:block;margin:14px 0 4px;font-size:1.4rem;color:#052163}
+.bootik-public .bootik-plan-profiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;font-size:.8rem;padding:12px 0}
+.bootik-public summary{cursor:pointer;text-align:left;font-weight:650;font-size:.86rem;color:#052163}
+.bootik-public .bootik-public-footer{display:grid;grid-template-columns:minmax(56px,1fr) minmax(0,2fr) minmax(56px,1fr);align-items:center;gap:12px;padding:12px clamp(12px,4vw,48px);background:rgba(255,255,255,.92);color:#052163;font-size:.7rem;text-align:center}
+.bootik-public-footer img{width:auto;max-width:90px;max-height:38px;object-fit:contain;justify-self:start}
+.bootik-public-footer img:last-child{justify-self:end}
+.bootik-public :is(button,input,select,summary):focus-visible{outline:3px solid #052163;outline-offset:3px}
+@media(max-width:480px){.bootik-public-top{padding:12px 16px}.bootik-public-center{padding:14px 16px 24px}.bootik-public .bootik-access-panel{padding:20px}.bootik-public-footer img{max-width:64px;max-height:32px}.bootik-public .bootik-public-footer{font-size:.65rem;gap:6px}}
+@media(prefers-reduced-transparency:reduce){.bootik-public .bootik-access-panel,.bootik-public .bootik-public-footer{background:#fff;backdrop-filter:none}}
