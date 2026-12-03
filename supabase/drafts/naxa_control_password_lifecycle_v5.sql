@@ -68,7 +68,7 @@ begin
   if p_actor=p_target or actor_role is distinct from 'administrator' or actor_aal is distinct from 'aal2'
   or exists(select 1 from naxa_control_private.password_lifecycle where user_id=p_actor and state<>'ready') then raise exception 'CONTROL_PASSWORD_DENIED' using errcode='42501';end if;
  elsif p_action in ('begin_rotate','finish_rotate') then
-  if p_actor<>p_target or actor_aal not in ('aal1','aal2') then raise exception 'CONTROL_PASSWORD_DENIED' using errcode='42501';end if;
+  if p_actor<>p_target or coalesce(actor_aal,'') not in ('aal1','aal2') then raise exception 'CONTROL_PASSWORD_DENIED' using errcode='42501';end if;
  else raise exception 'CONTROL_PASSWORD_DENIED' using errcode='42501';end if;
  if p_action='begin_issue' then
   if st.state in ('issuing','rotating') or p_generation is distinct from st.generation then raise exception 'CONTROL_PASSWORD_STALE' using errcode='40001';end if;
@@ -98,7 +98,7 @@ revoke all on function naxa_control_private.password_transition(uuid,uuid,uuid,t
 grant usage on schema naxa_control_private to service_role;
 grant execute on function naxa_control_private.password_transition(uuid,uuid,uuid,text,uuid) to service_role;
 create function public.naxa_control_password_transition(p_actor uuid,p_session uuid,p_target uuid,p_action text,p_generation uuid default null) returns uuid
-language plpgsql security invoker set search_path=pg_catalog as $$
+language sql security invoker set search_path=pg_catalog as $
  select naxa_control_private.password_transition(p_actor,p_session,p_target,p_action,p_generation)
 $$;
 revoke all on function public.naxa_control_password_transition(uuid,uuid,uuid,text,uuid) from public,anon,authenticated,service_role;
