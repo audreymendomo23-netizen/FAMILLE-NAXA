@@ -133,9 +133,17 @@ if os.environ.get('COTIZ_DRAW_ONLY')=='1':
     extra=setup+'\n'+helpers+'\n'+draw
 import re,json
 # Guard exact registered IDs, not a stale hand-maintained total; fail on duplicates or absent scenarios.
-ids=re.findall(r"await check\('([^']+)'",s)
+# B1-only KYC E21 (dynamic ID) and form E22 require their dedicated fixture.
+# The B2 lab retains all original E01-E20 checks; never silently drop a baseline check.
+conditional="if(process.env.COTIZ_B1_KYC_FIXTURE_FILE)await check('E22_BROWSER_GROUP_FORM_LOCAL_DRAFT_AND_SYNC'"
+assert s.count(conditional)==1, 'B1-only E22 fixture guard changed'
+assert s.count("if(process.env.COTIZ_B1_KYC_FIXTURE_FILE){const test=require('./kyc-live.cjs');await check(test.id,")==1, 'B1-only E21 fixture guard changed'
+all_ids=re.findall(r"await check\('([^']+)'",s)
+assert all_ids.count('E22_BROWSER_GROUP_FORM_LOCAL_DRAFT_AND_SYNC')==1
+ids=[x for x in all_ids if x!='E22_BROWSER_GROUP_FORM_LOCAL_DRAFT_AND_SYNC']
+assert len(ids)==20 and [x[:3] for x in ids]==[f'E{i:02}' for i in range(1,21)], ids
 b2ids=re.findall(r"await check\('([^']+)'",extra)
-assert len(ids)==20 and len(set(ids+b2ids))==len(ids+b2ids)
+assert len(set(ids+b2ids))==len(ids+b2ids)
 assert b2ids and all(x.startswith('B2_') for x in b2ids)
 expected=json.dumps(ids+b2ids)
 if os.environ.get('COTIZ_BULK24')=='1':
@@ -143,4 +151,6 @@ if os.environ.get('COTIZ_BULK24')=='1':
     assert s.count(old)==1
     s=s.replace(old,"result.push({id,status:'FAIL',error:String(e)});if(!id.startsWith('B2_'))throw e")
 guard='(result.length!=='+str(len(ids+b2ids))+'||new Set(result.map(x=>x.id)).size!==result.length||!'+expected+'.every(id=>result.some(x=>x.id===id)))'
-p.write_text(s.replace(tail,'\n'+extra+tail).replace('result.length!==20',guard))
+baseline_guard='(process.env.COTIZ_B1_KYC_FIXTURE_FILE?result.length!==22:result.length!==20)'
+assert s.count(baseline_guard)==1
+p.write_text(s.replace(tail,'\n'+extra+tail).replace(baseline_guard,'(!!process.env.COTIZ_B1_KYC_FIXTURE_FILE||'+guard+')'))
