@@ -1,10 +1,11 @@
 name: COTIZ B2 — Android E2E Supabase réel local
 on:
   push:
-    branches: [main]
+    branches: [main, cotiz-b1-closure-20261130]
     paths:
       - 'docs/cotiz/b1/candidat-2026-11-29/apps/android/cotiz/src/main/java/cm/naxa/cotiz/MainActivity.kt'
       - 'docs/cotiz/b2/qualification-bulk24/**'
+      - 'docs/cotiz/b2/candidat-2026-11-29/qualification/**'
       - 'docs/cotiz/b2/candidat-2026-11-29/finance.sql'
       - 'docs/cotiz/b2/candidat-2026-11-29/Finance.kt'
       - 'docs/cotiz/b2/candidat-2026-11-29/ReceiptPdf.kt'
