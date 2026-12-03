@@ -335,3 +335,6 @@ html{scroll-behavior:smooth}
 .market-root .market-secondary-hero>.market-section-slideshow .market-slide{display:block;position:absolute;inset:0;inline-size:100%;block-size:100%;max-inline-size:none;max-block-size:none;aspect-ratio:auto;object-fit:cover;object-position:50% 50%}
 @media(max-width:600px){.market-root .market-secondary-hero:has(>.market-section-slideshow){min-block-size:74svh}}
 @media(max-width:480px){.market-root .market-secondary-hero:has(>.market-section-slideshow){inline-size:auto;margin-inline:-16px}}
+
+/* Approved branding: no white panel or frame behind the logo or NAXA signature. */
+.loyable-header .loyable-brand,.loyable-header img[src*="brand-ui-transparent"],.loyable-site-footer img[src*="brand-ui-transparent"],.market-root .market-brand-frame,.market-root .market-brand-frame img,.market-root footer>img[src*="signature-ui-transparent"]{background:transparent!important;border:0;box-shadow:none;filter:none}

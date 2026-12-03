@@ -239,3 +239,5 @@
  .tenant-login-screen>.tenant-login-footer{grid-row:4}
 }
 @media(prefers-reduced-motion:reduce){.tenant-login-screen>.tenant-floating-tip{transition:none;animation:none}}
+
+.tenant-experience .tenant-brand-frame,.tenant-experience .tenant-brand-frame img,.loyable-shell.tenant-login-screen .tenant-login-brand,.loyable-shell.tenant-login-screen .tenant-login-brand img,.loyable-shell.tenant-login-screen .tenant-login-footer img{background:transparent!important;border:0;box-shadow:none;filter:none!important}

@@ -19,3 +19,5 @@
 /* Transparent PNG only; no frame, fill or artificial white halo on the owner logo. */
 .loyable-shell.owner-login-screen .tenant-login-brand img,.loyable-shell.owner-login-screen .tenant-login-footer-loyable{background:transparent;filter:none;box-shadow:none}
 :root[data-theme=dark] .loyable-shell.owner-login-screen .tenant-login-brand img{filter:none}
+
+.loyable-shell.owner-login-screen .tenant-login-brand,.loyable-shell.owner-login-screen .tenant-login-brand img,.loyable-shell.owner-login-screen .tenant-login-footer img{background:transparent!important;box-shadow:none;filter:none!important}

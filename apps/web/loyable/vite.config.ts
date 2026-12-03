@@ -5,18 +5,25 @@ import {resolve,join} from "node:path";
 import {marketPhotoPlugin} from "./market-build-photos.mjs";
 import {createHash} from "node:crypto";
 import sharp from "sharp";
+import {transparentBrand} from "./transparent-brand.mjs";
 const read=(name:string)=>readFileSync(new URL(name,import.meta.url));
+const uiBrandSources:Record<string,string>={"loyable-brand-ui-transparent-v1.png":"./public/loyable-brand-2026.png","naxa-signature-ui-transparent-v1.png":"./public/naxa-sticker-logo.png"};
 let marketOut:string;
 export default defineConfig({plugins:[react(),marketPhotoPlugin(),{
+ name:"loyable-ui-brand-dev",apply:"serve",configureServer(server){server.middlewares.use(async(req,res,next)=>{const name=(req.url??"").split("?")[0].slice(1);if(!Object.prototype.hasOwnProperty.call(uiBrandSources,name))return next();try{const png=await transparentBrand(read(uiBrandSources[name]));res.setHeader("Content-Type","image/png");res.setHeader("Cache-Control","no-store");res.end(png)}catch(error){next(error)}})}
+},{
  name:"loyable-pwa-shell",apply:"build",enforce:"post",
  async generateBundle(_,bundle){
   // One approved launcher source: the house previously shown on the landlord login.
   const iconSource=read("./public/loyable-owner-logo-transparent.png");
   const brand=read("./public/loyable-brand-2026.png");
+  const uiBrandFiles=Object.keys(uiBrandSources);
+  const uiBrandHash=createHash("sha256");
+  for(const fileName of uiBrandFiles){const source=await transparentBrand(read(uiBrandSources[fileName]));uiBrandHash.update(source);this.emitFile({type:"asset",fileName,source})}
   const manifest=read("./public/manifest.webmanifest");
   const template=read("./src/sw-template.js").toString("utf8");
   const assets=Object.keys(bundle).filter(x=>x.startsWith("assets/")&&!x.endsWith(".map")).sort();
-  const hash=createHash("sha256").update(iconSource).update(brand).update(manifest).update(template).update(JSON.stringify(assets)).digest("hex").slice(0,16);
+  const hash=createHash("sha256").update(iconSource).update(brand).update(uiBrandHash.digest()).update(manifest).update(template).update(JSON.stringify(assets)).digest("hex").slice(0,16);
   for(const n of [32,180,192,512]){
    const size=Math.round(n*.88),pad=Math.floor((n-size)/2);
    const png=await sharp(iconSource).resize(size,size,{fit:"contain",background:{r:255,g:255,b:255,alpha:0}}).extend({top:pad,left:pad,bottom:n-size-pad,right:n-size-pad,background:{r:255,g:255,b:255,alpha:0}}).png().toBuffer();
@@ -27,7 +34,7 @@ export default defineConfig({plugins:[react(),marketPhotoPlugin(),{
    if(n===192||n===512){const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+n+'" height="'+n+'" viewBox="0 0 '+n+' '+n+'"><image width="'+n+'" height="'+n+'" href="data:image/png;base64,'+png.toString("base64")+'"/></svg>';this.emitFile({type:"asset",fileName:"icon-"+n+".svg",source:svg});}
   }
   const shellAssets=assets.filter(x=>!/^assets\/(?:CONTACTEZ|photo-0[1-4])-[^/]+\.(?:jpe?g)$/i.test(x));
-  const files=["/","/manifest.webmanifest","/loyable-brand-2026.png","/loyable-icon-house-192.png","/loyable-icon-house-512.png",...shellAssets.map(x=>"/"+x)];
+  const files=["/","/manifest.webmanifest","/loyable-brand-2026.png",...uiBrandFiles.map(x=>"/"+x),"/loyable-icon-house-192.png","/loyable-icon-house-512.png",...shellAssets.map(x=>"/"+x)];
   this.emitFile({type:"asset",fileName:"sw.js",source:template.replace("__LOYABLE_CACHE__",JSON.stringify("loyable-shell-"+hash)).replace("__LOYABLE_STATIC__",JSON.stringify(files))});
  }
 },{
