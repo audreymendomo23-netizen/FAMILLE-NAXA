@@ -15,3 +15,5 @@ test('profile mutation transmits only contact preferences, operator change is ex
 
 test('BA commissions use only authenticated scoped read RPC',async()=>{let calls=0;const c=createControlClient({url,key,fetcher:async(u,i)=>{calls++;assert.equal(u,url+'/rest/v1/rpc/naxa_control_ba_commissions');assert.equal(i.headers.authorization,'Bearer session');assert.deepEqual(JSON.parse(i.body),{p_app:'fixture-app'});return Response.json([])}});assert.deepEqual(await c.baCommissions('session','fixture-app'),[]);await assert.rejects(c.baCommissions('','fixture-app'));assert.equal(calls,1)});
 
+
+test('MFA code rejection is explicit without granting access or replacing the factor',async()=>{const calls=[];const c=createControlClient({url,key,fetcher:async(u,i)=>{calls.push(u);if(u.endsWith('/challenge'))return Response.json({id:factor});if(u.endsWith('/verify')){assert.deepEqual(JSON.parse(i.body),{challenge_id:factor,code:'123456'});return Response.json({error_code:'mfa_verification_failed'},{status:422});}throw Error('unexpected');}});await assert.rejects(c.verify('session',factor,'123456'),{message:'MFA_CODE_INVALID'});assert.equal(calls.length,2);});

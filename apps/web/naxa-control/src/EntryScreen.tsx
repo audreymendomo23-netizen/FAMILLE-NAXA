@@ -41,9 +41,16 @@ const enrollmentWords={
  'ff-CM':['1 — Naatnu kelal','Suɓo kelal ƴeewtirgal tugngal e sahaa.','2 — Ƴeewto QR code','Huutoro ƴeewtirgal e kaɓirgal goɗngal ngam ƴeewtagol QR code.','QR code suturo My NAXA','QR code heɓaaka. Huutoro kelal.','Hoto hokku kelal walla QR code. Naatnu kod limoore jeegom.'],
  ar:['الخيار 1 — الإدخال اليدوي','اختر مفتاح إعداد يعتمد على الوقت في تطبيق المصادقة.','الخيار 2 — مسح رمز QR','على جهاز آخر افتح تطبيق المصادقة وأضف حسابًا وامسح الرمز.','رمز QR سري لإعداد My NAXA','رمز QR غير متاح. استخدم المفتاح اليدوي.','لا تشارك المفتاح أو رمز QR. أدخل بعد ذلك الرمز المكون من ستة أرقام من تطبيق المصادقة.']
 } as const;
-function EnrollmentOptions({secret,qr,locale}:{secret:string,qr:string,locale:keyof typeof enrollmentWords}){
+const mfaHelp={
+ fr:['Nom du nouveau compte dans votre authentificateur :','Utilisez uniquement ce nouveau compte. Ne reprenez pas le code d’une ancienne inscription. Activez la date et l’heure automatiques de votre téléphone.','Code de sécurité incorrect ou expiré. Vérifiez le compte sélectionné et l’heure du téléphone, puis saisissez un nouveau code.','Trop de tentatives. Attendez avant de réessayer.'],
+ en:['Name of the new account in your authenticator:','Use only this new account. Do not use a code from an old enrollment. Enable automatic date and time on your phone.','Incorrect or expired security code. Check the account and phone clock, then enter a fresh code.','Too many attempts. Wait before trying again.'],
+ 'ff-CM':['Innde konte keso e ƴeewtirgal maa :','Huutoro konte keso oo tan. Huutoro sahaa e ñalngu otomatik e telefon maa.','Kod kisal moƴƴaani walla sahaa mum timmii. Ƴeewto konte e sahaa telefon maa, naatnu kod keso.','Etagol ɓurti. Sabbo hade eto goɗngol.'],
+ ar:['اسم الحساب الجديد في تطبيق المصادقة:','استخدم هذا الحساب الجديد فقط. لا تستخدم رمز تسجيل سابق. فعّل التاريخ والوقت التلقائيين في هاتفك.','رمز الأمان غير صحيح أو منتهي الصلاحية. تحقق من الحساب ووقت الهاتف ثم أدخل رمزًا جديدًا.','محاولات كثيرة. انتظر قبل إعادة المحاولة.']
+} as const;
+function EnrollmentOptions({secret,qr,locale,name}:{secret:string,qr:string,locale:keyof typeof enrollmentWords,name:string}){
  const w=enrollmentWords[locale],[failed,F]=useState(false);
  return <div className="my-enrollment-options">
+  <p>{mfaHelp[locale][0]} <strong dir="ltr">{name}</strong></p><p>{mfaHelp[locale][1]}</p>
   <details open><summary>{w[0]}</summary><p>{w[1]}</p><code dir="ltr">{secret}</code></details>
   <details><summary>{w[2]}</summary>{qr&&!failed?<><p>{w[3]}</p><img className="my-enrollment-qr" src={qr} alt={w[4]} referrerPolicy="no-referrer" onError={()=>F(true)}/></>:<p>{w[5]}</p>}</details>
   <p className="my-enrollment-warning">{w[6]}</p>
@@ -70,12 +77,12 @@ export function EntryScreen(p:any){
       </form><p className="my-security"><Icon kind="shield"/>{w[8]}</p>
     </>:<form onSubmit={p.verify}>
       <h1>{p.enrollmentSecret?w[14]:w[13]}</h1>
-      {p.enrollmentSecret&&<EnrollmentOptions key={p.factor} secret={p.enrollmentSecret} qr={p.enrollmentQr} locale={locale}/>}
+      {p.enrollmentSecret&&<EnrollmentOptions key={p.factor} secret={p.enrollmentSecret} qr={p.enrollmentQr} locale={locale} name={p.factors.find((f:any)=>f.id===p.factor)?.name??'My NAXA'}/>}
       <label>{w[15]}<select value={p.factor} onChange={e=>p.setFactor(e.target.value)}>{p.factors.map((f:any)=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
       <label>{w[16]}<input inputMode="numeric" autoComplete="one-time-code" value={p.code} onChange={e=>p.setCode(e.target.value.replace(/\D/g,'').slice(0,6))} required/></label>
       <button className="my-submit" disabled={p.busy||p.code.length!==6}>{w[17]}</button><button type="button" className="my-cancel" onClick={p.logout}>{w[18]}</button>
     </form>}
-    {p.msg&&<p role="status" className="my-message">{p.msg==='Accès refusé ou service indisponible.'?w[21]:p.msg}</p>}
+    {p.msg&&<p role="status" className="my-message">{p.msg==='MFA_CODE_INVALID'?mfaHelp[locale][2]:p.msg==='MFA_RATE_LIMIT'?mfaHelp[locale][3]:p.msg==='Accès refusé ou service indisponible.'?w[21]:p.msg}</p>}
    </section>
   </div>
   <footer className="my-entry-footer"><img src="./my-naxa-logo.svg" alt="My NAXA"/><span>Copyright © 2026 NAXA, All rights reserved</span><img src="./naxa-official.png" alt="NAXA"/></footer>
