@@ -291,8 +291,8 @@ create table public.zp_delivery_payment_evidence(
  id uuid primary key default gen_random_uuid(),intent_id uuid not null references public.zp_delivery_payment_intents(id),
  source text not null check(source in ('shared_sms','sms_receiver')),channel text not null check(channel in ('mtn_momo','orange_money')),
  reference text not null check(reference~'^[A-Z0-9]{5,120}$'),amount_xaf bigint not null check(amount_xaf between 1 and 2147483647),
- sms_sha256 text not null unique check(sms_sha256~'^[0-9a-f]{64}$'),payer_tail text not null check(payer_tail~'^[0-9]{9}$'),
- merchant_tail text not null check(merchant_tail~'^[0-9]{9}$'),occurred_at timestamptz not null,received_at timestamptz not null default clock_timestamp(),
+ sms_sha256 text not null unique check(sms_sha256~'^[0-9a-f]{64}$'),payer_tail text check(payer_tail~'^[0-9]{9}$'),
+ merchant_tail text check(merchant_tail~'^[0-9]{9}$'),check((source='shared_sms' and (payer_tail is not null or merchant_tail is not null)) or (source='sms_receiver' and payer_tail is not null and merchant_tail is not null)),occurred_at timestamptz not null,received_at timestamptz not null default clock_timestamp(),
  unique(intent_id,source));
 create table public.zp_delivery_payment_confirmations(
  id uuid primary key default gen_random_uuid(),intent_id uuid not null unique references public.zp_delivery_payment_intents(id),
@@ -317,7 +317,7 @@ declare i public.zp_delivery_payment_intents;q public.zp_delivery_missions;p pub
  select * into v from public.zp_delivery_payment_evidence where intent_id=i.id and source='sms_receiver';
  if p.id is null then return jsonb_build_object('status','waiting_for_payer_declaration');end if;
  if v.id is null then return jsonb_build_object('status','waiting_for_merchant_sms');end if;
- if p.channel<>i.channel or v.channel<>i.channel or p.reference<>v.reference or p.amount_xaf<>i.expected_xaf or v.amount_xaf<>i.expected_xaf or p.sms_sha256=v.sms_sha256 or p.payer_tail<>v.payer_tail or p.merchant_tail<>right(i.merchant_phone,9) or v.merchant_tail<>right(i.merchant_phone,9) or length(i.merchant_phone)<9 or abs(extract(epoch from (p.occurred_at-v.occurred_at)))>86400 or p.occurred_at<i.created_at-interval '5 minutes' or v.occurred_at<i.created_at-interval '5 minutes' or p.occurred_at>i.expires_at or v.occurred_at>i.expires_at or p.occurred_at>clock_timestamp()+interval '5 minutes' or v.occurred_at>clock_timestamp()+interval '5 minutes' then return jsonb_build_object('status','manual_review','reason','proof_mismatch');end if;
+ if p.channel<>i.channel or v.channel<>i.channel or p.reference<>v.reference or p.amount_xaf<>i.expected_xaf or v.amount_xaf<>i.expected_xaf or p.sms_sha256=v.sms_sha256 or (p.payer_tail is not null and p.payer_tail is distinct from v.payer_tail) or (p.merchant_tail is not null and p.merchant_tail is distinct from right(i.merchant_phone,9)) or v.merchant_tail is distinct from right(i.merchant_phone,9) or length(i.merchant_phone)<9 or abs(extract(epoch from (p.occurred_at-v.occurred_at)))>86400 or p.occurred_at<i.created_at-interval '5 minutes' or v.occurred_at<i.created_at-interval '5 minutes' or p.occurred_at>i.expires_at or v.occurred_at>i.expires_at or p.occurred_at>clock_timestamp()+interval '5 minutes' or v.occurred_at>clock_timestamp()+interval '5 minutes' then return jsonb_build_object('status','manual_review','reason','proof_mismatch');end if;
  -- Unique global operator/reference and evidence constraints also resolve concurrent duplicate attempts.
  insert into public.zp_delivery_payment_confirmations(intent_id,channel,reference,amount_xaf,payer_evidence,merchant_evidence) values(i.id,i.channel,p.reference,i.expected_xaf,p.id,v.id) on conflict(channel,reference) do nothing returning * into c;
  if c.id is null then return jsonb_build_object('status','manual_review','reason','reference_already_confirmed');end if;
@@ -353,12 +353,13 @@ declare i public.zp_delivery_payment_intents;p public.zp_delivery_payment_eviden
  select * into i from public.zp_delivery_payment_intents where id=p_intent;if i.id is null then raise exception 'DENIED';end if;
  select * into p from public.zp_delivery_payment_evidence where intent_id=i.id and source='shared_sms';
  if p.id is null then return jsonb_build_object('status','waiting_for_payer_declaration');end if;
+ if exists(select 1 from public.zp_delivery_payment_intents j join public.zp_delivery_payment_evidence ep on ep.intent_id=j.id and ep.source='shared_sms' where j.id<>i.id and j.org_id=i.org_id and j.site_id=i.site_id and j.channel=i.channel and j.merchant_phone=i.merchant_phone and j.merchant_code=i.merchant_code and j.expires_at>clock_timestamp() and ep.reference=p.reference) then return jsonb_build_object('status','manual_review','reason','ambiguous_payer_declaration');end if;
  select * into existing from public.zp_delivery_payment_evidence where intent_id=i.id and source='sms_receiver';
  if existing.id is not null then return public.zp_delivery_match_sms_candidate(i.id);end if;
- select count(*) into n from public.zp_delivery_sms_inbox x where x.org_id=i.org_id and x.site_id=i.site_id and x.channel=i.channel and x.reference=p.reference and x.merchant_tail=right(i.merchant_phone,9) and x.received_at between i.created_at-interval '5 minutes' and i.expires_at;
+ select count(*) into n from public.zp_delivery_sms_inbox x where x.org_id=i.org_id and x.site_id=i.site_id and x.channel=i.channel and x.reference=p.reference and x.merchant_tail=right(i.merchant_phone,9) and x.received_at between i.created_at-interval '5 minutes' and i.expires_at and exists(select 1 from public.zp_delivery_sms_devices d where d.id=x.device_id and d.org_id=i.org_id and d.site_id=i.site_id and d.channel=i.channel and d.merchant_phone=i.merchant_phone and d.merchant_code=i.merchant_code);
  if n=0 then return jsonb_build_object('status','waiting_for_merchant_sms');elsif n<>1 then return jsonb_build_object('status','manual_review','reason','ambiguous_merchant_sms');end if;
- select * into v from public.zp_delivery_sms_inbox x where x.org_id=i.org_id and x.site_id=i.site_id and x.channel=i.channel and x.reference=p.reference and x.merchant_tail=right(i.merchant_phone,9) and x.received_at between i.created_at-interval '5 minutes' and i.expires_at;
- if v.amount_xaf<>i.expected_xaf or v.payer_tail<>p.payer_tail or v.sms_sha256=p.sms_sha256 then return jsonb_build_object('status','manual_review','reason','proof_mismatch');end if;
+ select * into v from public.zp_delivery_sms_inbox x where x.org_id=i.org_id and x.site_id=i.site_id and x.channel=i.channel and x.reference=p.reference and x.merchant_tail=right(i.merchant_phone,9) and x.received_at between i.created_at-interval '5 minutes' and i.expires_at and exists(select 1 from public.zp_delivery_sms_devices d where d.id=x.device_id and d.org_id=i.org_id and d.site_id=i.site_id and d.channel=i.channel and d.merchant_phone=i.merchant_phone and d.merchant_code=i.merchant_code);
+ if v.amount_xaf<>i.expected_xaf or (p.payer_tail is not null and v.payer_tail is distinct from p.payer_tail) or v.sms_sha256=p.sms_sha256 then return jsonb_build_object('status','manual_review','reason','proof_mismatch');end if;
  insert into public.zp_delivery_payment_evidence(intent_id,source,channel,reference,amount_xaf,sms_sha256,payer_tail,merchant_tail,occurred_at,inbox_id) values(i.id,'sms_receiver',v.channel,v.reference,v.amount_xaf,v.sms_sha256,v.payer_tail,v.merchant_tail,coalesce(v.provider_occurred_at,v.received_at),v.id) on conflict do nothing;
  if not found then return jsonb_build_object('status','manual_review','reason','evidence_already_used');end if;
  return public.zp_delivery_match_sms_candidate(i.id);
@@ -382,6 +383,56 @@ declare d public.zp_delivery_sms_devices;v public.zp_delivery_sms_inbox;candidat
 end $f$;
 revoke all on function public.zp_delivery_attach_received_sms(uuid),public.zp_delivery_receive_sms(text,text,text,bigint,text,text,text,timestamptz) from public,anon,authenticated;
 grant execute on function public.zp_delivery_attach_received_sms(uuid),public.zp_delivery_receive_sms(text,text,text,bigint,text,text,text,timestamptz) to service_role;
+-- Guest payment intent and payer declaration: scope from opaque QR session, destination from enrolled device.
+create function public.zp_delivery_guest_payment(p_guest_hash text,p_public_request uuid,p_action text,p_payload jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare g public.zp_delivery_public_sessions;r public.zp_delivery_public_requests;q public.zp_delivery_missions;d public.zp_delivery_sms_devices;i public.zp_delivery_payment_intents;p public.zp_delivery_payment_evidence;channel_code text;provider_at timestamptz;ref text;amt bigint;payer text;merchant text;proof_hash text;outcome jsonb;n int;begin
+ select s.* into g from public.zp_delivery_public_sessions s join public.zp_sites si on si.id=s.site_id and si.org_id=s.org_id join public.zp_organizations o on o.id=s.org_id where s.token_hash=p_guest_hash and s.expires_at>clock_timestamp() and si.active and o.active;
+ if g.id is null then raise exception 'DENIED';end if;
+ select * into r from public.zp_delivery_public_requests where id=p_public_request and session_id=g.id and org_id=g.org_id and site_id=g.site_id;
+ if r.id is null or r.mission_id is null then raise exception 'DENIED';end if;
+ -- Serialize all settlement changes for this site before looking at the mission.
+ perform 1 from public.zp_site_modes where org_id=g.org_id and site_id=g.site_id and space='restaurant' for update;if not found then raise exception 'DENIED';end if;
+ select * into q from public.zp_delivery_missions where id=r.mission_id and org_id=g.org_id and site_id=g.site_id for update;
+ if q.id is null or q.order_id is null or q.state in ('cancelled','closed') or q.cash_declared_at is not null or public.zp_operational_plan(g.org_id) is null or exists(select 1 from public.zp_cash_receipts where order_id=q.order_id) then raise exception 'SALE_NOT_SETTLEABLE';end if;
+ select * into i from public.zp_delivery_payment_intents where mission_id=q.id;
+ if p_action='options' then
+ return jsonb_build_object('channels',coalesce((select jsonb_agg(x.channel) from (select channel from public.zp_delivery_sms_devices where org_id=g.org_id and site_id=g.site_id and revoked_at is null and expires_at>clock_timestamp() group by channel having count(distinct (merchant_phone,merchant_code))=1)x),'[]'::jsonb),'intent',case when i.id is null then null else jsonb_build_object('id',i.id,'channel',i.channel,'amount_xaf',i.expected_xaf,'merchant_code',i.merchant_code,'expires_at',i.expires_at) end);
+ elsif p_action='intent' then
+ channel_code:=p_payload->>'channel';if channel_code is null or channel_code not in ('mtn_momo','orange_money') then raise exception 'INVALID_INPUT';end if;
+ if i.id is null then
+ select count(distinct (merchant_phone,merchant_code)) into n from public.zp_delivery_sms_devices where org_id=g.org_id and site_id=g.site_id and channel=channel_code and revoked_at is null and expires_at>clock_timestamp();
+ if n<>1 then raise exception 'DENIED';end if;
+ select * into d from public.zp_delivery_sms_devices where org_id=g.org_id and site_id=g.site_id and channel=channel_code and revoked_at is null and expires_at>clock_timestamp() order by expires_at desc limit 1;
+ insert into public.zp_delivery_payment_intents(mission_id,org_id,site_id,channel,expected_xaf,merchant_phone,merchant_code,expires_at) values(q.id,g.org_id,g.site_id,channel_code,q.total_xaf,d.merchant_phone,d.merchant_code,least(g.expires_at,d.expires_at,clock_timestamp()+interval '24 hours')) returning * into i;
+ elsif i.channel<>channel_code or i.expires_at<=clock_timestamp() then raise exception 'INVALID_TRANSITION';end if;
+ return jsonb_build_object('id',i.id,'channel',i.channel,'amount_xaf',i.expected_xaf,'merchant_code',i.merchant_code,'expires_at',i.expires_at);
+ elsif p_action='declare' then
+ if i.id is null or i.id is distinct from (p_payload->>'intent_id')::uuid or i.expires_at<=clock_timestamp() or i.channel is distinct from p_payload->>'channel' then raise exception 'DENIED';end if;
+ if not exists(select 1 from public.zp_delivery_sms_devices d0 where d0.org_id=i.org_id and d0.site_id=i.site_id and d0.channel=i.channel and d0.merchant_phone=i.merchant_phone and d0.merchant_code=i.merchant_code and d0.revoked_at is null and d0.expires_at>clock_timestamp()) then raise exception 'DENIED';end if;
+ ref:=p_payload->>'reference';amt:=(p_payload->>'amount')::bigint;payer:=p_payload->>'payer_tail';merchant:=p_payload->>'merchant_tail';proof_hash:=p_payload->>'sms_hash';provider_at:=(p_payload->>'occurred_at')::timestamptz;
+ if ref is null or ref!~'^[A-Z0-9]{5,120}$' or amt is distinct from i.expected_xaf or proof_hash is null or proof_hash!~'^[0-9a-f]{64}$' or (i.channel='orange_money' and (payer is null or payer!~'^[0-9]{9}$')) or (i.channel='mtn_momo' and (merchant is distinct from right(i.merchant_phone,9) or provider_at is null)) or (merchant is not null and merchant is distinct from right(i.merchant_phone,9)) or provider_at>clock_timestamp()+interval '5 minutes' or provider_at<i.created_at-interval '5 minutes' then raise exception 'INVALID_INPUT';end if;
+ select * into p from public.zp_delivery_payment_evidence where intent_id=i.id and source='shared_sms';
+ if p.id is not null then if (p.reference,p.amount_xaf,p.sms_sha256,p.payer_tail,p.merchant_tail) is distinct from (ref,amt,proof_hash,payer,merchant) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
+ else insert into public.zp_delivery_payment_evidence(intent_id,source,channel,reference,amount_xaf,sms_sha256,payer_tail,merchant_tail,occurred_at) values(i.id,'shared_sms',i.channel,ref,amt,proof_hash,payer,merchant,coalesce(provider_at,clock_timestamp())) on conflict do nothing;if not found then raise exception 'IDEMPOTENCY_CONFLICT';end if;end if;
+ -- Do not wait for another SMS: caller can poll read/status, receiver can also attach.
+ return jsonb_build_object('status','declaration_received','intent_id',i.id);
+ elsif p_action='status' then
+ if i.id is null then return jsonb_build_object('status','not_paid');end if;
+ return jsonb_build_object('status',case when exists(select 1 from public.zp_delivery_payment_confirmations c where c.intent_id=i.id) then 'financially_confirmed_waiting_pos' when exists(select 1 from public.zp_delivery_payment_evidence p0 where p0.intent_id=i.id and p0.source='shared_sms') then 'waiting_for_merchant_sms' else 'waiting_for_payer_declaration' end);
+ end if;
+ raise exception 'INVALID_INPUT';
+end $f$;
+revoke all on function public.zp_delivery_guest_payment(text,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.zp_delivery_guest_payment(text,uuid,text,jsonb) to service_role;
+-- Guest declaration is committed before calling the matcher (avoids site/mission vs intent lock inversion).
+create function public.zp_delivery_guest_reconcile(p_guest_hash text,p_request uuid) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare i uuid;begin
+ select pi.id into i from public.zp_delivery_public_sessions g join public.zp_delivery_public_requests r on r.session_id=g.id and r.org_id=g.org_id and r.site_id=g.site_id join public.zp_delivery_payment_intents pi on pi.mission_id=r.mission_id and pi.org_id=g.org_id and pi.site_id=g.site_id join public.zp_sites s on s.id=g.site_id and s.org_id=g.org_id join public.zp_organizations o on o.id=g.org_id where g.token_hash=p_guest_hash and g.expires_at>clock_timestamp() and r.id=p_request and s.active and o.active;
+ if i is null then raise exception 'DENIED';end if;
+ return public.zp_delivery_attach_received_sms(i);
+end $f$;
+revoke all on function public.zp_delivery_guest_reconcile(text,uuid) from public,anon,authenticated;
+grant execute on function public.zp_delivery_guest_reconcile(text,uuid) to service_role;
 -- Candidate commercial bridge: reuse existing sale/stock engine. No new settlement rail.
 create function public.zp_delivery_order_guard() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
 begin
