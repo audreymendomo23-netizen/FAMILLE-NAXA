@@ -1,0 +1,44 @@
+name: COTIZ B4-B6 — socle candidat SQL isolé
+on:
+  push:
+    branches: [cotiz-b1-closure-20261130]
+    paths:
+      - 'docs/cotiz/b456/**'
+      - 'docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/**'
+      - '.github/workflows/cotiz-b456-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scoped-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.75.0
+      - name: PostgreSQL et Auth locaux uniquement
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cotiz-b456"
+          cd "$RUNNER_TEMP/cotiz-b456"
+          supabase init
+          supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
+          supabase status -o env > "$RUNNER_TEMP/cotiz-b456.env"
+          chmod 600 "$RUNNER_TEMP/cotiz-b456.env"
+          set -a; source "$RUNNER_TEMP/cotiz-b456.env"; set +a
+          case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1;; esac
+          cd "$GITHUB_WORKSPACE"
+          base=docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1
+          for s in schema.sql schema-extension.sql private-storage.sql capacity-and-suspended-history.sql invitation-links.sql mandate-integrity.sql; do
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$base/$s"
+          done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/cotiz/b456/candidate/network.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/cotiz/b456/qualification/contracts.sql
+      - name: Arrêt du laboratoire uniquement
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/cotiz-b456/supabase/config.toml" ]; then cd "$RUNNER_TEMP/cotiz-b456"; supabase stop --no-backup; fi
