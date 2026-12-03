@@ -11,7 +11,7 @@ test("B5-019 period loss and cumulative losses stay distinct",()=>{const s=waste
 test("B5-021 schedule crossing midnight and distinct staff per hour",()=>{const p={rows:[{state:"open",assignee_id:"a",starts_at:"2026-11-26T22:30:00Z",due_at:"2026-11-27T01:00:00Z"},{state:"done",assignee_id:"a",starts_at:"2026-11-27T00:00:00Z",due_at:"2026-11-27T03:00:00Z"},{state:"cancelled",assignee_id:"b",starts_at:"2026-11-27T00:00:00Z",due_at:"2026-11-27T03:00:00Z"}]};const s=workforceDay(p,"2026-11-27");assert.equal(s.shifts,2);assert.equal(s.people,1);assert.equal(s.hours[1].staff,1);assert.equal(s.hours[4].staff,0);assert.equal(workforceDay(null,"2026-11-27"),null)});
 test("B5-020 missing metrics are not fabricated",()=>{const r=anomalyReview({refunds_xaf:200,absolute_cash_variance_xaf:0});assert.equal(r.find(x=>x.code==="REFUNDS").value,200);assert.equal(r.find(x=>x.code==="COST").value,null);assert.equal(r.find(x=>x.code==="CASH").value,0)});
 
-import {questionTopic,answerRows,feedbackReasons,extractDocument} from "../../../../apps/web/zipple/src/business/companion.mjs";
+import {questionTopic,answerRows,feedbackReasons,extractDocument,reconcilePurchase} from "../../../../apps/web/zipple/src/business/companion.mjs";
 test("B5-024 local read-only topics and unavailable metrics",()=>{assert.equal(questionTopic("Quel chiffre d’affaires ?"),"sales");assert.equal(questionTopic("Afficher les ventes du groupe"),null);assert.equal(questionTopic("Groupe"),"group");assert.equal(questionTopic("Supprimer les ventes"),null);assert.equal(answerRows("sales",{recorded_xaf:0})[0].value,"0");assert.equal(answerRows("sales",{})[0].value,null)});
 test("B5-022 scoped reason aggregates without comment data",()=>{assert.deepEqual(feedbackReasons({feedback_reasons:[{reason:"wait",count:2},{reason:"quality",count:3},{reason:"private",count:1}]}).map(x=>x.reason),["quality","wait"]);assert.equal(feedbackReasons({}),null)});
 test("B5-023 exact total and ambiguity, no inferred date",()=>{assert.deepEqual(extractDocument("FACTURE N°: F-2027\nDATE: 2026-11-27\nTOTAL TTC : 12 500 FCFA"),{amount:"12500",reference:"F-2027",date:"2026-11-27",ambiguous:false});assert.equal(extractDocument("TOTAL TTC : 1200\nNET A PAYER : 1300").ambiguous,true);assert.equal(extractDocument("TOTAL TTC : 12.50").amount,"");assert.equal(extractDocument("DATE: 2026-02-30").date,"")});
@@ -88,4 +88,19 @@ test("Global read-only snapshot contradiction: unknown, duplicate and overflow a
  for(const history_28 of [[null,...h.slice(1)],[h[1],...h.slice(1)],h.map(x=>({...x,recorded_xaf:Number.MAX_SAFE_INTEGER}))])assert.equal(forecastBacktest({today,history_28}),null);
  assert.equal(workforceDay({rows:[null]},today),null);
  assert.equal(workforceDay({rows:[{state:"open",assignee_id:"a",starts_at:today+"T03:00:00Z",due_at:today+"T02:00:00Z"}]},today),null);
+});
+
+test("B5-023 purchase reconciliation: exact, incomplete, ambiguous and invalid snapshots",()=>{
+ const row={id:"p1",reference:"PO-123",supplier_id:"s",qty_milli:1000,received_milli:1000,total_xaf:1500,received_cost:1500,paid_xaf:500};
+ const snapshot={purchases:[row],batches:[]};
+ assert.deepEqual(reconcilePurchase(snapshot," po-123 ","1500"),{ordered:1500,received:1500,paid:500,invoice:1500,delta:0,complete:true,matched:true});
+ assert.equal(reconcilePurchase({...snapshot,purchases:[{...row,received_milli:500,received_cost:750}]},"PO-123","1500").matched,false);
+ assert.equal(reconcilePurchase(snapshot,"PO-123","1400").delta,-100);
+ assert.equal(reconcilePurchase({...snapshot,purchases:[row,{...row,id:"p2"}]},"PO-123",1500),null);
+ assert.equal(reconcilePurchase({...snapshot,purchases:[{...row,received_cost:"1.5"}]},"PO-123",1500),null);
+ const batch={id:"b",reference:"BATCH",supplier_id:"s",purchase_ids:["p1","p2"]};
+ const grouped={purchases:[row,{...row,id:"p2",reference:"PO-124"}],batches:[batch]};
+ assert.equal(reconcilePurchase(grouped,"BATCH",3000).matched,true);
+ assert.equal(reconcilePurchase(grouped,"PO-123",1500),null);
+ assert.equal(reconcilePurchase({...grouped,purchases:[row]},"BATCH",3000),null);
 });
