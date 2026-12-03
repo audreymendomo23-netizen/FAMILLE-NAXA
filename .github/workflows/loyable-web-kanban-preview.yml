@@ -1,0 +1,53 @@
+name: LOYABLE Web — Cloudflare Pages preview
+on:
+  push:
+    branches: [work/loyable-web-kanban-20261204]
+    paths:
+      - 'apps/web/loyable/**'
+      - '.github/workflows/loyable-web-kanban-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: loyable-kanban-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.ref_name == 'work/loyable-web-kanban-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Cloudflare publication credentials without revealing them
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.LOYABLE_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.LOYABLE_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Missing GitHub secret CLOUDFLARE_API_TOKEN (or LOYABLE_CLOUDFLARE_API_TOKEN)"; exit 1; fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::Missing Cloudflare account ID in GitHub secrets or variables"; exit 1; fi
+      - name: Install existing LOYABLE Web dependencies
+        run: bash docs/loyable/qualification/install-web-ci.sh
+      - name: Build LOYABLE Web
+        run: |
+          npm --prefix apps/web/loyable --workspaces=false run build
+          test -s apps/web/loyable/dist/index.html
+          test -s apps/web/loyable/dist/sw.js
+          test -s 'apps/web/loyable/functions/session/[action].ts'
+      - name: Publish only a non-production preview including Pages Functions
+        working-directory: apps/web/loyable
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.LOYABLE_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.LOYABLE_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES_PROJECT: ${{ vars.LOYABLE_CLOUDFLARE_PROJECT || 'loyable' }}
+        run: |
+          set -euo pipefail
+          export WRANGLER_SEND_METRICS=false
+          # Never create a new project or change the production branch.
+          npx --yes wrangler@4 pages deploy dist --project-name="$PAGES_PROJECT" --branch=loyable-kanban-preview-20261204 --commit-hash="$GITHUB_SHA" --commit-dirty=true 2>&1 | tee "$RUNNER_TEMP/loyable-pages-deploy.log"
+          echo "### LOYABLE preview deployment" >> "$GITHUB_STEP_SUMMARY"
+          grep -Eo 'https://[a-zA-Z0-9.-]+\.pages\.dev' "$RUNNER_TEMP/loyable-pages-deploy.log" | sort -u >> "$GITHUB_STEP_SUMMARY" || true
