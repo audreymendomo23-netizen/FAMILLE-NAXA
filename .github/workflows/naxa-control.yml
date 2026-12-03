@@ -101,3 +101,10 @@ jobs:
           for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4175/ >/dev/null; then break; fi; sleep 1; done
           curl -fsS http://127.0.0.1:4175/ >/dev/null
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_managed_browser.mjs
+      - name: Qualify LOYABLE-only administrator release
+        run: |
+          VITE_CONTROL_RELEASE_MODE=admin-initial VITE_CONTROL_CLIENT_PROVISION=true VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture npm run build --workspace @famille/naxa-control
+          npm exec --workspace @famille/naxa-control -- vite preview --host 127.0.0.1 --port 4176 >/tmp/naxa-control-loyable-e2e.log 2>&1 &
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4176/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:4176/ >/dev/null
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_loyable_browser.mjs
