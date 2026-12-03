@@ -1,0 +1,11 @@
+import React,{useState,useRef} from 'react';
+export default function CrmProof({api,token,row,role,refresh}:any){
+ const [gps,G]=useState<any>(null),[msg,M]=useState(''),[image,I]=useState<any>(null),[busy,B]=useState(false);
+ const lock=useRef(false);
+ async function run(f:()=>Promise<void>){if(lock.current)return;lock.current=true;B(true);M('');try{await f()}catch{M('Opération refusée ou indisponible.')}finally{lock.current=false;B(false)}}
+ async function upload(file:File){await run(async()=>{if(!['image/jpeg','image/png'].includes(file.type)||file.size>2097152||file.size<16)throw Error('INVALID_IMAGE');const a=new Uint8Array(await file.arrayBuffer());let raw='';for(let i=0;i<a.length;i+=8192)raw+=String.fromCharCode(...a.subarray(i,i+8192));await api.crmPhotoUpload(token,row.id,file.type,btoa(raw),gps?.latitude??null,gps?.longitude??null);G(null);await refresh();M('Photo enregistrée.');})}
+ if(!['activation','visite','vente'].includes(row.kind))return null;
+ return <div>{role==='commercial'&&row.report_status==='draft'&&row.proof_missing&&<><p>Photo de l’entreprise uniquement, sans pièce d’identité. Si le GPS manque, capturez votre position avant le dépôt.</p><button type="button" disabled={busy} onClick={()=>{if(!navigator.geolocation){M('GPS indisponible.');return}navigator.geolocation.getCurrentPosition(p=>{G({latitude:p.coords.latitude,longitude:p.coords.longitude});M('Position capturée.')},()=>M('Position indisponible.'),{timeout:10000,maximumAge:0})}}>Compléter le GPS si manquant</button><label>Photo terrain (2 Mio max)<input disabled={busy} type="file" accept="image/jpeg,image/png" capture="environment" onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)void upload(f)}}/></label></>}
+ {role==='administrator'&&row.report_status==='submitted'&&!row.proof_missing&&<button disabled={busy} onClick={()=>void run(async()=>{const p=await api.crmPhotoRead(token,row.id);if(!['image/jpeg','image/png'].includes(p?.mime)||typeof p.base64!=='string'||p.base64.length>2796204)throw Error('INVALID_IMAGE');I(p)})}>Voir la preuve terrain</button>}
+ {image&&<><img alt="Photo terrain privée" style={{maxWidth:'100%',maxHeight:'50vh'}} src={'data:'+image.mime+';base64,'+image.base64}/><button type="button" onClick={()=>I(null)}>Fermer</button></>}{msg&&<p role="status">{msg}</p>}</div>
+}
