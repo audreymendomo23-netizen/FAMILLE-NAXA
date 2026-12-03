@@ -41,3 +41,7 @@ L'unité de traitement est un lot racine transversal avec cartographie des impac
 
 ## Relevé §97
 M1/M4-B : promotion serveur du lot qualifié §96 (31 tables privées RLS, deux RPC financières), sans ouverture des paiements ni activation produit. M1/M2/M3/M4-A : candidat de diagnostic registre/sources, raccordement des lectures déjà construites et vérification dans recettes historiques. Référentiel RACCORDEMENT_SOURCES_M4.md. M4-B STAFF non publié.
+
+
+## Relevé §98 — 04/12/2026
+Candidat 7266a0e6 : 2/3 jobs verts, Web et Auth locale SUCCESS, SQL FAILURE (47227755011, job 144686459465 : inventaire appelle loyable_owner_requests avant disponibilité de la relation). Chromium aval non qualifié. Backend hébergé 31/31 tables RLS, 0 application active, 0 STAFF/KYC approuvé/mapping BA, 1 création LOYABLE complète ; inventaire non installé. M1/M3/M4-A ouverts, M2 rouge sur dernier lot, M4-B STAFF non publié. Voir §98 de CONTINUITE.md pour priorités et limites. Mise à jour documentaire seulement.

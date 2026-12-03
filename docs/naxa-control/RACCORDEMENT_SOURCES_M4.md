@@ -13,3 +13,6 @@ Contrat canonique versionné, identité et organisation, attribution commerciale
 Grille 7 solutions : recoupement du référentiel Corporate Sales v1.0 daté 03/12 : 25/15000 SERVICES, 25/25000 ZIPPLE, 25/20000 BOOTIK, 25/20000 LOYABLE, 5/50000 NAXA+, 25/5000 GRILLAD, 25/15000 WIDEMEET. Total 155/150000. Ne pas assimiler objectif, déclaration, activation et paiement. 
 ## Recettes
 Réutiliser tests registre, SQL BA et Chromium STAFF/double entrée, plus replay Auth. Vérifier refus anonyme/finance, source présente mais produit non inscrit, mapping sans preuve de renouvellement, écrans vides non conclusifs, préservation LOYABLE. Le diagnostic n'est pas un adaptateur d'écriture, aucune nouvelle recette autonome. 
+
+## Relevé §98 — 04/12/2026
+Candidat 7266a0e6 : 2/3 jobs verts, Web et Auth locale SUCCESS, SQL FAILURE (47227755011, job 144686459465 : inventaire appelle loyable_owner_requests avant disponibilité de la relation). Chromium aval non qualifié. Backend hébergé 31/31 tables RLS, 0 application active, 0 STAFF/KYC approuvé/mapping BA, 1 création LOYABLE complète ; inventaire non installé. M1/M3/M4-A ouverts, M2 rouge sur dernier lot, M4-B STAFF non publié. Voir §98 de CONTINUITE.md pour priorités et limites. Mise à jour documentaire seulement.
