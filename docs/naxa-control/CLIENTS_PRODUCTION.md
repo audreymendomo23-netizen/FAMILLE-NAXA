@@ -21,3 +21,7 @@ Dry-run SQL initial sur structures hébergées et contrôles ACL/RLS réussis, r
 
 ### Avancement L1 — section 63
 Candidat de livraison admin-initial + VITE_CONTROL_CLIENT_PROVISION=true uniquement, sans ouverture STAFF, finance ou CRM. Rapprochement par référence saisissable après nouvelle connexion, sans récupération de secret ni réémission automatique. Extension de la campagne existante au navigateur Chromium : consentement, garde MFA, remise/effacement du secret, réponse perdue et rapprochement après reconnexion. Publication Cloudflare non effectuée (TinyFish solde négatif ; aucun achat). CI du nouveau commit à vérifier. L2/L3/L4 restent ouverts.
+
+### Référence courante du périmètre — section 81
+
+Le mandat de création de comptes clients couvre LOYABLE, BOOTIK, ZIPPLE, GrillaD et NAXA Services. Le [relevé de qualification courant](CONTINUITE.md#81-03122026--reprise-cto-de-la-création-de-comptes-pour-cinq-applications) remplace les anciens états de publication de cette page. En production, le premier parcours disponible est celui du bailleur LOYABLE, avec session mot de passe et habilitation dédiée. L’enchaînement création et première connexion réelle reste à valider. Les quatre autres raccordements ont chacun un contrat natif à respecter. La création d’un membre d’une organisation existante ne vaut pas création du premier client d’une application.

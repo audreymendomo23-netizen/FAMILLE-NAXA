@@ -6,13 +6,37 @@ export function createControlClient({url,key,fetcher=fetch,managedPasswords=fals
  const auth=createRecoveryClient({url,key,fetcher});
  async function rpc(name,body,token){if(!token)throw Error('ACCESS_DENIED');const r=await fetcher(url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('ACCESS_DENIED');return r.json()}
  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
- async function authRequest(path,method,body,token){const r=await fetcher(url+'/auth/v1/'+path,{method,headers:{apikey:key,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},...(body===undefined?{}:{body:JSON.stringify(body)}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok){if(deviceMfa&&path.startsWith('factors')){let b;try{b=await r.clone().json()}catch{}const e=b?.error_code??b?.code;if(typeof e==='string'&&/^mfa_webauthn_(enroll|verify)_(not_enabled|disabled)$/.test(e))throw Error('DEVICE_DISABLED');}if(path.startsWith('user/identities/authorize?')){let b;try{b=await r.json()}catch{}if(b?.error_code==='manual_linking_disabled'||b?.code==='manual_linking_disabled')throw Error('GOOGLE_LINK_DISABLED');}if(path.endsWith('/verify')&&r.status===422){let b;try{b=await r.json()}catch{}if(b?.error_code==='mfa_verification_failed'||b?.code==='mfa_verification_failed')throw Error('MFA_CODE_INVALID');}if(path.endsWith('/verify')&&r.status===429)throw Error('MFA_RATE_LIMIT');throw Error('ACCESS_DENIED');}const raw=await r.text();return raw?JSON.parse(raw):null;}
+ async function authRequest(path,method,body,token){const r=await fetcher(url+'/auth/v1/'+path,{method,headers:{apikey:key,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},...(body===undefined?{}:{body:JSON.stringify(body)}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok){
+  if(loyablePasswordOnly&&path==='token?grant_type=password'){
+   if(r.status===429)throw Error('CLIENT_LOGIN_RATE_LIMIT');
+   const response=await r.json().catch(()=>null);
+   if((response?.error_code??response?.code)==='invalid_credentials')throw Error('CLIENT_LOGIN_CREDENTIALS');
+  }
+  if(deviceMfa&&path.startsWith('factors')){let b;try{b=await r.clone().json()}catch{}const e=b?.error_code??b?.code;if(typeof e==='string'&&/^mfa_webauthn_(enroll|verify)_(not_enabled|disabled)$/.test(e))throw Error('DEVICE_DISABLED');}if(path.startsWith('user/identities/authorize?')){let b;try{b=await r.json()}catch{}if(b?.error_code==='manual_linking_disabled'||b?.code==='manual_linking_disabled')throw Error('GOOGLE_LINK_DISABLED');}if(path.endsWith('/verify')&&r.status===422){let b;try{b=await r.json()}catch{}if(b?.error_code==='mfa_verification_failed'||b?.code==='mfa_verification_failed')throw Error('MFA_CODE_INVALID');}if(path.endsWith('/verify')&&r.status===429)throw Error('MFA_RATE_LIMIT');throw Error('ACCESS_DENIED');}const raw=await r.text();return raw?JSON.parse(raw):null;}
  async function login(email,password){
-  const session=await authRequest('token?grant_type=password','POST',{email,password});
-  if(!loyablePasswordOnly)return prepareSession(session);
+  const grant='token?grant_type=password';
+  if(!loyablePasswordOnly)return prepareSession(await authRequest(grant,'POST',{email,password}));
+
+  let session;
+  try{
+   session=await authRequest(grant,'POST',{email:email.trim(),password});
+  }catch(error){
+   if(error?.message==='CLIENT_LOGIN_CREDENTIALS'||error?.message==='CLIENT_LOGIN_RATE_LIMIT')throw error;
+   throw Error('CLIENT_LOGIN_UNAVAILABLE');
+  }
+
   const token=session?.access_token;
-  if(typeof token!=='string'||!token||managedPasswords)throw Error('ACCESS_DENIED');
-  try{if(await rpc('naxa_control_loyable_password_allowed',{},token)!==true)throw Error('ACCESS_DENIED');return {token,factors:[],loyableProvisionOnly:true};}catch(e){try{await auth.logout(token)}catch{}throw e;}
+  if(typeof token!=='string'||!token||managedPasswords)throw Error('CLIENT_LOGIN_UNAVAILABLE');
+  try{
+   const allowed=await rpc('naxa_control_loyable_password_allowed',{},token);
+   if(allowed===true)return {token,factors:[],loyableProvisionOnly:true};
+   if(allowed===false)throw Error('CLIENT_LOGIN_PERMISSION');
+   throw Error('CLIENT_LOGIN_UNAVAILABLE');
+  }catch(error){
+   try{await auth.logout(token)}catch{}
+   if(error?.message==='CLIENT_LOGIN_PERMISSION')throw error;
+   throw Error('CLIENT_LOGIN_UNAVAILABLE');
+  }
  }
  async function startGoogleLink(email,password,options){
   if(managedPasswords||typeof email!=='string'||typeof password!=='string'||!email||!password)throw Error('GOOGLE_ACCESS_DENIED');
