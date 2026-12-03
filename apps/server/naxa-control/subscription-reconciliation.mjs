@@ -1,5 +1,5 @@
 // B4/B6 candidate. Trusted product-adapter inputs only; no payment API or entitlement writes.
-import {quoteAmbassador} from './ba-pricing.mjs';
+import {quoteAmbassador,BA_RENEWAL_POLICY} from './ba-pricing.mjs';
 const id=v=>typeof v==='string'&&/^[a-zA-Z0-9_.:-]{1,160}$/.test(v);
 function instant(v){if(typeof v!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(v))throw Error('INVALID_INSTANT');const t=Date.parse(v);if(!Number.isFinite(t)||new Date(t).toISOString()!==v)throw Error('INVALID_INSTANT');return t}
 const amount=v=>Number.isSafeInteger(v)&&v>0;
@@ -30,7 +30,7 @@ export function reconcileSubscription({intent,matches,entitlement=null,kycValid,
  let commission=null,commissionIssue=null;
  if(ambassador!==null){
   if(!renewal||!id(ambassador.id)||ambassador.eligibleAtPayment!==true)commissionIssue='BA_INELIGIBLE';
-  else try{const quote=quoteAmbassador({baseFcfa:ambassador.baseFcfa,rule:ambassador.rule,rounding:ambassador.rounding});if(quote.payableFcfa!==m.amountFcfa)throw Error('PRICE_MISMATCH');commission=Object.freeze({key:JSON.stringify(['ba-renewal-v1',paymentKey]),ambassadorId:ambassador.id,paymentKey,...quote});}catch{commissionIssue='BA_QUOTE_REVIEW_REQUIRED'}
+  else try{if(ambassador.rule?.version!==BA_RENEWAL_POLICY.version)throw Error('MISSING_FROZEN_QUOTE');const quote=quoteAmbassador({baseFcfa:ambassador.baseFcfa,rule:ambassador.rule,rounding:ambassador.rounding});if(quote.payableFcfa!==m.amountFcfa)throw Error('PRICE_MISMATCH');commission=Object.freeze({key:JSON.stringify(['ba-renewal-v1',paymentKey]),ambassadorId:ambassador.id,paymentKey,...quote});}catch{commissionIssue='BA_QUOTE_REVIEW_REQUIRED'}
  }
  return out(renewal?'renewal_confirmed':'first_activation_effective',{activationEffective:!renewal,reactivated,paymentKey,firstPaidActivationAt:renewal?priorPaidActivationAt:entitlement.appliedAt,paidUntil:entitlement.paidUntil,commission,commissionIssue,eventKey:JSON.stringify([intent.product,intent.accountId,renewal?'renewal':'first_activation',renewal?paymentKey:'first'])});
 }

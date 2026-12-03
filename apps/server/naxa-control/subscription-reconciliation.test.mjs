@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reconcileSubscription} from './subscription-reconciliation.mjs';
+import {BA_RENEWAL_POLICY} from './ba-pricing.mjs';
 const now='2026-12-03T12:00:00.000Z',paid='2026-12-03T10:00:00.000Z',verified='2026-12-03T10:01:00.000Z',applied='2026-12-03T10:02:00.000Z',until='2027-01-03T10:02:00.000Z';
-const intent={product:'bootik',accountId:'client1',intentId:'intent1',planId:'pack2',expectedFcfa:3500,status:'matched'};
-const match={provider:'fixture',reference:'tx1',intentId:'intent1',status:'confirmed',amountFcfa:3500,occurredAt:paid,verifiedAt:verified};
+const intent={product:'bootik',accountId:'client1',intentId:'intent1',planId:'pack2',expectedFcfa:3400,status:'matched'};
+const match={provider:'fixture',reference:'tx1',intentId:'intent1',status:'confirmed',amountFcfa:3400,occurredAt:paid,verifiedAt:verified};
 const entitlement={product:'bootik',accountId:'client1',intentId:'intent1',planId:'pack2',paymentKey:JSON.stringify(['fixture','tx1']),status:'confirmed',eventId:'event1',appliedAt:applied,paidUntil:until};
 const base={intent,matches:[match],kycValid:true,held:false,now};
 test('exact payment alone never activates',()=>{assert.equal(reconcileSubscription(base).state,'paid_pending_activation');assert.equal(reconcileSubscription(base).activationEffective,false)});
@@ -11,7 +12,9 @@ test('reject partial, duplicate and unmatched payments',()=>{assert.equal(reconc
 test('confirmation must match product, account, pack and payment',()=>{for(const changes of [{product:'zipple'},{accountId:'other'},{planId:'oldpack'},{paymentKey:'wrong'},{appliedAt:paid}])assert.equal(reconcileSubscription({...base,entitlement:{...entitlement,...changes}}).state,'entitlement_mismatch');const r=reconcileSubscription({...base,entitlement});assert.equal(r.state,'first_activation_effective');assert.equal(r.activationEffective,true);assert.equal(r.eventKey,reconcileSubscription({...base,entitlement}).eventKey)});
 test('hold and KYC are independent gates',()=>{for(const change of [{held:true},{kycValid:false}])assert.equal(reconcileSubscription({...base,...change,entitlement}).state,'payment_confirmed_held')});
 const history={priorPaidActivationAt:'2025-01-01T00:00:00.000Z',priorPaidUntil:'2026-06-01T00:00:00.000Z'};
-const ambassador={id:'ba1',eligibleAtPayment:true,baseFcfa:4000,rule:{version:'v1',kind:'fixed_discount',value:500}};
-test('renewal of inactive account with another pack, 10% BA only on qualified renewal',()=>{const r=reconcileSubscription({...base,...history,entitlement,ambassador});assert.equal(r.state,'renewal_confirmed');assert.equal(r.reactivated,true);assert.equal(r.activationEffective,false);assert.equal(r.commission.commissionFcfa,350);assert.equal(r.commission.naxaBeforeChargesFcfa,3150);assert.equal(r.firstPaidActivationAt,history.priorPaidActivationAt)});
+const ambassador={id:'ba1',eligibleAtPayment:true,baseFcfa:4000,rule:BA_RENEWAL_POLICY};
+test('renewal of inactive account with another pack, 10% BA only on qualified renewal',()=>{const r=reconcileSubscription({...base,...history,entitlement,ambassador});assert.equal(r.state,'renewal_confirmed');assert.equal(r.reactivated,true);assert.equal(r.activationEffective,false);assert.equal(r.commission.commissionFcfa,340);assert.equal(r.commission.naxaBeforeChargesFcfa,3060);assert.equal(r.firstPaidActivationAt,history.priorPaidActivationAt)});
 test('BA not paid for acquisition, wrong quote or ineligible BA',()=>{assert.equal(reconcileSubscription({...base,entitlement,ambassador}).commission,null);assert.equal(reconcileSubscription({...base,...history,entitlement,ambassador:{...ambassador,eligibleAtPayment:false}}).commission,null);assert.equal(reconcileSubscription({...base,...history,entitlement,ambassador:{...ambassador,baseFcfa:5000}}).commissionIssue,'BA_QUOTE_REVIEW_REQUIRED')});
 test('closed or invalid temporal proof not counted',()=>{assert.equal(reconcileSubscription({...base,intent:{...intent,status:'cancelled'},entitlement}).state,'closed_intent');assert.equal(reconcileSubscription({...base,matches:[{...match,verifiedAt:'2026-12-04T10:01:00.000Z'}],entitlement}).state,'payment_mismatch')});
+test('legacy, absent or altered BA policy cannot accrue commission',()=>{for(const rule of [undefined,{version:'v1',kind:'fixed_discount',value:500},{...BA_RENEWAL_POLICY,value:1000}]){const r=reconcileSubscription({...base,...history,entitlement,ambassador:{...ambassador,rule}});assert.equal(r.commission,null);assert.equal(r.commissionIssue,'BA_QUOTE_REVIEW_REQUIRED');}});
+test('old preferential amount cannot accrue under new universal policy',()=>{const r=reconcileSubscription({...base,intent:{...intent,expectedFcfa:3500},matches:[{...match,amountFcfa:3500}],...history,entitlement,ambassador});assert.equal(r.commission,null);assert.equal(r.commissionIssue,'BA_QUOTE_REVIEW_REQUIRED');});
