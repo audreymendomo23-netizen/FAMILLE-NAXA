@@ -35,6 +35,20 @@ function EntryTips({locale}:{locale:keyof typeof entryTips}){
  </div>
 }
 function Icon({kind}:{kind:'user'|'lock'|'eye'|'eye-off'|'sun'|'moon'|'shield'|'globe'}){return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{kind==='user'?<><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></>:kind==='lock'?<><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></>:kind==='eye'||kind==='eye-off'?<><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{kind==='eye-off'&&<path d="m3 3 18 18"/>}</>:kind==='moon'?<path d="M20.5 15.5A9 9 0 0 1 8.5 3.5a9 9 0 1 0 12 12Z"/>:kind==='sun'?<><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></>:kind==='globe'?<><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></>:<><path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></>}</svg>}
+const enrollmentWords={
+ fr:['Option 1 — Saisie manuelle','Dans votre authentificateur, choisissez une clé de configuration basée sur l’heure.','Option 2 — Scanner le QR code','Depuis un autre appareil, ouvrez votre authentificateur, ajoutez un compte et scannez ce QR code.','QR code confidentiel de configuration My NAXA','QR code indisponible. Utilisez la clé manuelle.','Ne partagez ni la clé ni le QR code. Saisissez ensuite le code à six chiffres généré par votre authentificateur.'],
+ en:['Option 1 — Manual entry','In your authenticator, choose a time-based setup key.','Option 2 — Scan the QR code','On another device, open your authenticator, add an account and scan this QR code.','Confidential My NAXA setup QR code','QR code unavailable. Use the manual key.','Do not share the key or QR code. Then enter the six-digit code from your authenticator.'],
+ 'ff-CM':['1 — Naatnu kelal','Suɓo kelal ƴeewtirgal tugngal e sahaa.','2 — Ƴeewto QR code','Huutoro ƴeewtirgal e kaɓirgal goɗngal ngam ƴeewtagol QR code.','QR code suturo My NAXA','QR code heɓaaka. Huutoro kelal.','Hoto hokku kelal walla QR code. Naatnu kod limoore jeegom.'],
+ ar:['الخيار 1 — الإدخال اليدوي','اختر مفتاح إعداد يعتمد على الوقت في تطبيق المصادقة.','الخيار 2 — مسح رمز QR','على جهاز آخر افتح تطبيق المصادقة وأضف حسابًا وامسح الرمز.','رمز QR سري لإعداد My NAXA','رمز QR غير متاح. استخدم المفتاح اليدوي.','لا تشارك المفتاح أو رمز QR. أدخل بعد ذلك الرمز المكون من ستة أرقام من تطبيق المصادقة.']
+} as const;
+function EnrollmentOptions({secret,qr,locale}:{secret:string,qr:string,locale:keyof typeof enrollmentWords}){
+ const w=enrollmentWords[locale],[failed,F]=useState(false);
+ return <div className="my-enrollment-options">
+  <details open><summary>{w[0]}</summary><p>{w[1]}</p><code dir="ltr">{secret}</code></details>
+  <details><summary>{w[2]}</summary>{qr&&!failed?<><p>{w[3]}</p><img className="my-enrollment-qr" src={qr} alt={w[4]} referrerPolicy="no-referrer" onError={()=>F(true)}/></>:<p>{w[5]}</p>}</details>
+  <p className="my-enrollment-warning">{w[6]}</p>
+ </div>
+}
 export function EntryScreen(p:any){
  const [locale,L]=useState<keyof typeof words>('fr'),[dark,D]=useState(()=>window.matchMedia('(prefers-color-scheme: dark)').matches),[show,V]=useState(false);
  const w=words[locale];
@@ -56,7 +70,7 @@ export function EntryScreen(p:any){
       </form><p className="my-security"><Icon kind="shield"/>{w[8]}</p>
     </>:<form onSubmit={p.verify}>
       <h1>{p.enrollmentSecret?w[14]:w[13]}</h1>
-      {p.enrollmentSecret&&<><p>{w[22]}</p><code>{p.enrollmentSecret}</code></>}
+      {p.enrollmentSecret&&<EnrollmentOptions key={p.factor} secret={p.enrollmentSecret} qr={p.enrollmentQr} locale={locale}/>}
       <label>{w[15]}<select value={p.factor} onChange={e=>p.setFactor(e.target.value)}>{p.factors.map((f:any)=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
       <label>{w[16]}<input inputMode="numeric" autoComplete="one-time-code" value={p.code} onChange={e=>p.setCode(e.target.value.replace(/\D/g,'').slice(0,6))} required/></label>
       <button className="my-submit" disabled={p.busy||p.code.length!==6}>{w[17]}</button><button type="button" className="my-cancel" onClick={p.logout}>{w[18]}</button>
