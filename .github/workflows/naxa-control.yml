@@ -93,3 +93,10 @@ jobs:
           curl -fsS http://127.0.0.1:4173/ >/dev/null
           curl -fsS http://127.0.0.1:4174/ >/dev/null
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_chat_browser.mjs
+      - name: Qualify staged staff-only release and managed password browser flow
+        run: |
+          VITE_CONTROL_RELEASE_MODE=staff-initial VITE_CONTROL_MANAGED_PASSWORDS=true VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture npm run build --workspace @famille/naxa-control
+          npm exec --workspace @famille/naxa-control -- vite preview --host 127.0.0.1 --port 4175 >/tmp/naxa-control-staff-e2e.log 2>&1 &
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4175/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:4175/ >/dev/null
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_managed_browser.mjs

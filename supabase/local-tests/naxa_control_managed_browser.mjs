@@ -1,0 +1,53 @@
+// Actual browser build, synthetic HTTP fixtures only. Provider end-to-end is covered by real-auth CI.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE);
+const browser=await chromium.launch({headless:true});
+try{
+ const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),page=await ctx.newPage();
+ const app='30000000-0000-4000-8000-000000000001',generation='40000000-0000-4000-8000-000000000001',factor='50000000-0000-4000-8000-000000000001';
+ const temporary='Fixture-only-Temp123!',personal='Fixture-only-Personal456!';
+ let state='temporary',actor='staff',rotations=0,verified=0,logoutCount=0,workspaceCalls=0;
+ await page.route('https://idupfjbkwjcavyisxteo.supabase.co/**',async route=>{
+  const req=route.request(),p=new URL(req.url()).pathname,b=req.method()==='POST'?req.postDataJSON():null;
+  const headers={'access-control-allow-origin':'http://127.0.0.1:4175','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,apikey,content-type','content-type':'application/json'};
+  if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers});return;}
+  let status=200,data={};
+  if(p.endsWith('/token')){actor=b.email.startsWith('admin')?'admin':'staff';if(actor==='staff'&&b.password!==(state==='ready'?personal:temporary))status=403;else data={access_token:actor+'-fixture'};}
+  else if(p.endsWith('/naxa_control_password_status'))data=actor==='admin'?{state:'legacy',mfa_required:true}:{state,mfa_required:false,generation};
+  else if(p.endsWith('/naxa_control_mfa_enrollment_allowed'))data=actor==='admin';
+  else if(p.endsWith('/user'))data={factors:[{id:factor,status:'verified',factor_type:'totp',friendly_name:'Fixture'}]};
+  else if(p.endsWith('/challenge'))data={id:factor};
+  else if(p.endsWith('/verify')){verified++;data={access_token:'admin-aal2-fixture'};}
+  else if(p.endsWith('/logout')){logoutCount++;data={};}
+  else if(p.endsWith('/naxa-control-password')){assert.equal(b.action,'rotate');assert.equal(b.generation,generation);assert.equal(b.temporary,temporary);assert.equal(b.password,personal);rotations++;state='ready';data={ok:true};}
+  else if(p.endsWith('/naxa_control_dashboard')){workspaceCalls++;if(actor==='admin')data={role:'administrator',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}],accounts:[],organizations:[],decisions:[]};else if(state==='ready')data={role:'commercial',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}]};else status=403;}
+  else if(p.endsWith('/naxa_control_session_allowed'))data=true;
+  else if(p.endsWith('/naxa_control_staff_list')||p.endsWith('/naxa_control_password_register'))data=[];
+  else status=403;
+  await route.fulfill({status,headers,body:JSON.stringify(data)});
+ });
+ async function login(email,password){await page.getByLabel('Identifiant').fill(email);await page.getByLabel('Mot de passe',{exact:true}).fill(password);await page.getByRole('button',{name:'Se connecter',exact:true}).click();}
+ await page.goto('http://127.0.0.1:4175/');
+ await login('staff@example.invalid',temporary);
+ await page.getByRole('heading',{name:'Choisissez votre mot de passe personnel'}).waitFor();
+ assert.equal(workspaceCalls,0);
+ assert.equal(await page.getByLabel('Code de sécurité').count(),0);
+ await page.getByLabel('Mot de passe provisoire',{exact:true}).fill(temporary);
+ await page.getByLabel('Nouveau mot de passe (12 caractères minimum)',{exact:true}).fill(personal);
+ await page.getByLabel('Confirmez le nouveau mot de passe',{exact:true}).fill('Different-value-123!');
+ assert.equal(await page.getByRole('button',{name:'Modifier et se reconnecter'}).isDisabled(),true);
+ await page.getByLabel('Confirmez le nouveau mot de passe',{exact:true}).fill(personal);
+ await page.getByRole('button',{name:'Modifier et se reconnecter'}).click();
+ await page.getByText('Mot de passe modifié. Reconnectez-vous avec votre mot de passe personnel.',{exact:true}).waitFor();
+ assert.equal(rotations,1);assert.equal(logoutCount,0);
+ await login('staff@example.invalid',personal);await page.getByRole('button',{name:'Mes applications',exact:true}).waitFor();
+ assert.equal(await page.getByRole('button',{name:'Comptes internes',exact:true}).count(),0);
+ assert.equal(await page.getByRole('button',{name:'Reporting CRM',exact:true}).count(),0);
+ assert.equal(verified,0);
+ await page.getByRole('button',{name:'Déconnexion',exact:true}).click();
+ await login('admin@example.invalid',temporary);await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();
+ await page.getByRole('button',{name:'Comptes internes',exact:true}).click();await page.getByRole('heading',{name:'Comptes internes',exact:true}).waitFor();
+ assert.equal(verified,1);assert.equal(await page.getByRole('button',{name:'Reporting CRM',exact:true}).count(),0);
+ console.log('MANAGED_STAFF_BROWSER_PASS: forced password change, staff scope, admin MFA and restricted release');
+}finally{await browser.close()}

@@ -67,6 +67,12 @@ function PasswordRotation({locale,busy,rotate,logout}:{locale:keyof typeof passw
  const valid=temp.length>=12&&next.length>=12&&new TextEncoder().encode(next).length<=72&&next!==temp&&next===confirm;
  return <form onSubmit={e=>{e.preventDefault();if(!valid||busy)return;const t=temp,n=next;T('');N('');C('');rotate(t,n)}}><h1>{w[0]}</h1><p>{w[1]}</p><label>{w[2]}<input type="password" autoComplete="current-password" value={temp} onChange={e=>T(e.target.value)} required disabled={busy}/></label><label>{w[3]}<input type="password" autoComplete="new-password" value={next} onChange={e=>N(e.target.value)} minLength={12} maxLength={72} required disabled={busy}/></label><label>{w[4]}<input type="password" autoComplete="new-password" value={confirm} onChange={e=>C(e.target.value)} required disabled={busy}/></label><button className="my-submit" disabled={busy||!valid}>{w[5]}</button><button type="button" className="my-cancel" onClick={logout}>{words[locale][18]}</button></form>
 }
+const managedMessages={
+ fr:['Compte bloqué ou mot de passe provisoire expiré. Contactez votre administrateur.','Modification non confirmée. Contactez votre administrateur avant une nouvelle tentative.','Mot de passe modifié. Reconnectez-vous avec votre mot de passe personnel.'],
+ en:['Account blocked or temporary password expired. Contact your administrator.','Change not confirmed. Contact your administrator before trying again.','Password changed. Sign in again with your personal password.'],
+ 'ff-CM':['Konte udditii walla finnde temporaire timmii. Jokkondir e jiiloowo maa.','Waylugol tabitaaka. Jokkondir e jiiloowo maa.','Finnde waylaama. Naatu kadi e finnde maa.'],
+ ar:['الحساب محظور أو انتهت صلاحية كلمة المرور المؤقتة. اتصل بالمسؤول.','لم يتم تأكيد التغيير. اتصل بالمسؤول قبل المحاولة مرة أخرى.','تم تغيير كلمة المرور. سجّل الدخول مجدداً بكلمة مرورك الشخصية.']
+} as const;
 export function EntryScreen(p:any){
  const [locale,L]=useState<keyof typeof words>('fr'),[dark,D]=useState(()=>window.matchMedia('(prefers-color-scheme: dark)').matches),[show,V]=useState(false);
  const w=words[locale];
@@ -93,7 +99,7 @@ export function EntryScreen(p:any){
       <label>{w[16]}<input inputMode="numeric" autoComplete="one-time-code" value={p.code} onChange={e=>p.setCode(e.target.value.replace(/\D/g,'').slice(0,6))} required/></label>
       <button className="my-submit" disabled={p.busy||p.code.length!==6}>{w[17]}</button><button type="button" className="my-cancel" onClick={p.logout}>{w[18]}</button>
     </form>}
-    {p.msg&&<p role="status" className="my-message">{p.msg==='MFA_CODE_INVALID'?mfaHelp[locale][2]:p.msg==='MFA_RATE_LIMIT'?mfaHelp[locale][3]:p.msg==='Accès refusé ou service indisponible.'?w[21]:p.msg}</p>}
+    {p.msg&&<p role="status" className="my-message">{p.msg==='MANAGED_PASSWORD_BLOCKED'?managedMessages[locale][0]:p.msg==='MANAGED_PASSWORD_FAILED'?managedMessages[locale][1]:p.msg==='MANAGED_PASSWORD_CHANGED'?managedMessages[locale][2]:p.msg==='MFA_CODE_INVALID'?mfaHelp[locale][2]:p.msg==='MFA_RATE_LIMIT'?mfaHelp[locale][3]:p.msg==='Accès refusé ou service indisponible.'?w[21]:p.msg}</p>}
    </section>
   </div>
   <footer className="my-entry-footer"><img src="./my-naxa-logo.svg" alt="My NAXA"/><span>Copyright © 2026 NAXA, All rights reserved</span><img src="./naxa-official.png" alt="NAXA"/></footer>
