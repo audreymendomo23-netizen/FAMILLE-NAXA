@@ -15,6 +15,7 @@ jobs:
           node-version: '22'
       - run: npm install --workspace @famille/naxa-control --include-workspace-root=false --ignore-scripts
       - run: npm test --workspace @famille/naxa-control
+      - run: node --test supabase/functions/naxa-control-client-provision/handler.test.mjs
       - run: node --test apps/server/naxa-control/ba-pricing.test.mjs apps/server/naxa-control/trial-notifications.test.mjs apps/server/naxa-control/subscription-reconciliation.test.mjs
       - run: npm run build --workspace @famille/naxa-control
       - name: Build first administrator release explicitly
