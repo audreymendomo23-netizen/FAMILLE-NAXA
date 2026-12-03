@@ -22,7 +22,7 @@ const managedPasswords=import.meta.env.VITE_CONTROL_MANAGED_PASSWORDS==='true'&&
 const ManagedPasswordPanel=lazy(()=>import('./ManagedPasswordPanel'));
 const ClientProvisionPanel=lazy(()=>import('./LoyableClientPanel'));
 const googleEnabled=import.meta.env.VITE_CONTROL_GOOGLE_LOGIN==='true'&&import.meta.env.VITE_CONTROL_RELEASE_MODE==='admin-initial';
-const deviceMfa=import.meta.env.VITE_CONTROL_WEBAUTHN_MFA==='true'&&import.meta.env.VITE_CONTROL_RELEASE_MODE==='admin-initial'&&window.location.origin==='https://naxa-control.pages.dev';
+const deviceMfa=import.meta.env.VITE_CONTROL_WEBAUTHN_MFA!=='false'&&import.meta.env.VITE_CONTROL_RELEASE_MODE==='admin-initial'&&window.location.origin==='https://naxa-control.pages.dev';
 const googleDirect=googleEnabled&&import.meta.env.VITE_CONTROL_GOOGLE_LINKED==='true';
 const clientProvisionEnabled=import.meta.env.VITE_CONTROL_CLIENT_PROVISION==='true'&&import.meta.env.VITE_CONTROL_RELEASE_MODE==='admin-initial';
 let api:any;try{api=createControlClient({url:import.meta.env.VITE_ADMIN_SUPABASE_URL,key:import.meta.env.VITE_ADMIN_PUBLIC_KEY,managedPasswords,deviceMfa})}catch{}

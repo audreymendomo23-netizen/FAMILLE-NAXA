@@ -12,6 +12,7 @@ export async function verifyDeviceFactor({request,token,origin,platform=globalTh
  const verified=(u.factors??[]).filter(f=>f.status==='verified');
  let f=verified.find(f=>f.factor_type==='webauthn'&&uuid.test(f.id)&&/^My NAXA Device [A-F0-9]{8}$/.test(f.friendly_name??''));
  if(!f&&verified.length)throw Error('DEVICE_EXISTING_FACTOR');
+ if(!f&&(!Array.isArray(u.identities)||!u.identities.some(i=>i.provider==='google')))throw Error('ACCESS_DENIED');
  let mode=f?'request':'create';
  if(!f){
   for(const old of u.factors??[])if(old.factor_type==='webauthn'&&old.status==='unverified'&&uuid.test(old.id)&&/^My NAXA Device [A-F0-9]{8}$/.test(old.friendly_name??''))await request('factors/'+old.id,undefined,token,false,'DELETE');
@@ -27,6 +28,7 @@ export async function verifyDeviceFactor({request,token,origin,platform=globalTh
   const name=raw.user.name||'My NAXA';
   options=platform.parseCreationOptionsFromJSON({...raw,user:{...raw.user,name,displayName:raw.user.displayName||name}});
   options.authenticatorSelection={...options.authenticatorSelection,authenticatorAttachment:'platform',userVerification:'required'};
+  options.hints=['client-device'];
   options.attestation='none';
  }else{
   if(raw.rpId!==rpId||!Array.isArray(raw.allowCredentials)||!raw.allowCredentials.length)throw Error('DEVICE_ORIGIN');
