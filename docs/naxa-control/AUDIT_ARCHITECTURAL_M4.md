@@ -13,3 +13,7 @@ Préserver les six rôles, la délégation LOYABLE, les accès actifs et les ref
 L'impact est évalué par dépendances et exigences, pas par pourcentage fictif. Support Livechat général reste un service distinct non attribué à un produit. La BI canonique, la qualification complète du catalogue, les politiques KYC réelles, l'accès AAL2 et la publication restent ouverts. Les corrections candidates ne valent pas preuve hébergée. Les nouvelles règles n'élargissent pas le cahier des charges.
 
 Contrat CRM/KYC : l'audit de la projection réelle a identifié l'absence de app_id ; ajouter cet identifiant dans le même lot serveur et le vérifier contre le catalogue, sans exposer de nouvelle pièce ou identité. Ne pas promouvoir 05db63e2 isolément.
+
+
+### Préqualification combinée hébergée — §96
+Dry-run transactionnel sur Supabase FAMILLE-NAXA du lot complet 1c2d882a (scope_boundary_v1, billing_v1, ba_ledger_v1, ba_commissions_read_v2) : succès, 4 nouvelles tables BA protégées RLS, 2 RPC de lecture invoker non accessibles anon, 0 ligne commission ; rollback demandé dans la transaction. Ce résultat atteste la compatibilité du schéma, pas une mise en service financière ni une migration durable. Campagnes du candidat de code 1c2d882a : 47226027321 (qualification candidate) et 47226027278 (Auth réelle locale), en cours au relevé. Ne pas promouvoir avant résultats complets, puis contrôler le schéma et la publication sans élargir les droits ni créer des données fictives. Les chantiers de raccordement canonique et accès administratif restent des gates distincts.

@@ -726,3 +726,7 @@ Directive porteur : audit large avant correction, périmètres d'impact, dépend
 
 
 Complément §96 : vérification de contrat avant promotion : kyc_list historique ne retournait pas app_id, alors que le filtre CRM exige l'identifiant canonique. Correction simultanée projection serveur (create or replace, mêmes droits), recette KYC existante (égalité avec catalogue), ordonnancement des migrations CI, garde frontend sur sélection devenue invalide et fermeture sur échec de rafraîchissement du dashboard autorisé. Le premier commit 05db63e2 ne doit pas être promu isolément. Aucun changement hébergé avant qualification de ce SHA complet.
+
+
+### Préqualification combinée hébergée — §96
+Dry-run transactionnel sur Supabase FAMILLE-NAXA du lot complet 1c2d882a (scope_boundary_v1, billing_v1, ba_ledger_v1, ba_commissions_read_v2) : succès, 4 nouvelles tables BA protégées RLS, 2 RPC de lecture invoker non accessibles anon, 0 ligne commission ; rollback demandé dans la transaction. Ce résultat atteste la compatibilité du schéma, pas une mise en service financière ni une migration durable. Campagnes du candidat de code 1c2d882a : 47226027321 (qualification candidate) et 47226027278 (Auth réelle locale), en cours au relevé. Ne pas promouvoir avant résultats complets, puis contrôler le schéma et la publication sans élargir les droits ni créer des données fictives. Les chantiers de raccordement canonique et accès administratif restent des gates distincts.
