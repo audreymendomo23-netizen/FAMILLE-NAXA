@@ -1,5 +1,5 @@
 # BOOTIK — Document de continuité Design UI/UX
-Version : D0.2 — 3 décembre 2026 (Africa/Douala)
+Version : D0.3 — 3 décembre 2026 (Africa/Douala)
 Statut : accueil public Web/PWA refondu et publié dans GitHub sur mandat propriétaire ; qualification et validation visuelle/production à distinguer (voir dernier checkpoint §8).
 Périmètre exclusif : BOOTIK Web/PWA et Android natif. Référence métier : [BOOTIK_CONTINUITE.md](BOOTIK_CONTINUITE.md), cahier V1.1 et arbitrages postérieurs, notamment BK-PAY-20261201. Ce document ne modifie aucun arbitrage métier.
 
@@ -85,3 +85,10 @@ Révision applicative : [288e3e0](https://github.com/audreymendomo23-netizen/FAM
 - Le logo BOOTIK reste JPEG ; version PNG transparente à arbitrer. Traductions intégrales des offres et statuts non attestées. L'URL HTTPS du backend reste inconnue ; ne pas renseigner une valeur fictive ni déclarer authentification réelle opérationnelle.
 - D4 : séparation des rubriques authentifiées et navigation réelle, préserver droits, site, session, états de caisse et file offline. D5/D6 : interfaces métier, Android natif et qualification visuelle cumulative. Ne pas élargir le mandat sans décision propriétaire.
 - Cette passe ne modifie que ce document, pas le code. Le statut enregistré concerne le commit applicatif référencé, pas une éventuelle reconstruction Cloudflare liée à la mise à jour documentaire.
+
+## 9. D4 — séparation des rubriques authentifiées (03/12/2026)
+Mandat CTO : BOOTIK exclusivement. Baseline b3de9f2ece47c0fd1554c074d43a96e2e45bf5f5. D3 : déploiement Cloudflare SUCCESS pour 288e3e0, aperçu attesté https://8b444d22.bootik-d7k.pages.dev ; validation visuelle humaine encore ouverte.
+- Navigation par fragment avec historique et retour navigateur, route inconnue ou non autorisée ramenée au tableau de bord. Barre latérale desktop, navigation horizontale mobile, site actif dans l'en-tête. Douze rubriques responsables : tableau de bord, caisse, stock, catalogue, achats, clients, finances, équipe, abonnement, sécurité, assistance, profil. Staff : pas de catalogue/achats/clients/finance administratifs ni activation ou paiement d'abonnement ; vérification des droits conservée. Autorisations serveur inchangées.
+- Panneaux conservés montés, masqués hors rubrique ; MasterPanel conserve l'état d'activité et sépare ses sous-panneaux. Panier, intentions et file offline ne sont pas recréés par navigation. Clés de périmètre existantes conservées. Écrans publics, récupération, première connexion, API, règles métier, Android et autres applications inchangés.
+- Recette Chromium existante adaptée : navigation explicite, visibilité exclusive, retour navigateur avec panier conservé, intention conservée après navigation, rechargement et file offline ; assertions métier maintenues. Résultat CI/Cloudflare à vérifier sur le commit applicatif. Pas de nouvelle recette autonome.
+- Limites : panneaux d'une même rubrique peuvent cohabiter (ex. caisse/retours) ; D5 traitera formulaires et traductions. URL API non attestée. Prévisualisations parasites du monorepo possibles ; aucune intervention sur projets tiers. Pas de validation visuelle ou opérationnelle présumée.
