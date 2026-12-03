@@ -9,6 +9,7 @@ on:
       - 'supabase/local-tests/naxa_control_admin_initial_real_auth.mjs'
       - 'supabase/local-tests/naxa_control_real_auth.mjs'
       - 'supabase/local-tests/naxa_control_managed_password_real_auth.mjs'
+      - 'supabase/functions/naxa-control-password/**'
       - 'apps/web/naxa-control/src/client.mjs'
       - 'supabase/drafts/naxa_control*.sql'
   workflow_dispatch:
