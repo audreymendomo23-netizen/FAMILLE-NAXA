@@ -304,7 +304,12 @@ test("B4-022 candidate commercial link uses existing stock and real preparation,
  assert.notEqual((await courier.b("connection_write",write("mission_step",{mission_id:m.id,next:"picked_up"}))).status,200);
  assert.equal((await courier.b("connection_write",write("mission_resolve_issue",{mission_id:m.id,reason:"Contrôle indépendant"}))).status,403);
  await ok("connection_write",write("mission_resolve_issue",{mission_id:m.id,reason:"Contrôle indépendant"}));
- for(const next of ["picked_up","en_route","handed_over"])await courier.ok("connection_write",write("mission_step",{mission_id:m.id,next}));
+ await courier.ok("connection_write",write("mission_step",{mission_id:m.id,next:"picked_up"}));
+ const location=write("mission_location",{mission_id:m.id,lat:4.05123,lng:9.77123,accuracy_m:20,consent:true});await courier.ok("connection_write",location);await courier.ok("connection_write",location);
+ const tracked=await guest("guest_order_read",{order_id:req.body.data.id},token);assert.equal(Number(tracked.body.data.last_position.lat),4.051);assert.equal(Number(tracked.body.data.last_position.lng),9.771);
+ assert.equal(await scalar("select payload ? 'lat' from zp_workspace_requests where request_id=$1",[location.request_id]),false);
+ for(const next of ["en_route","handed_over"])await courier.ok("connection_write",write("mission_step",{mission_id:m.id,next}));
+ assert.equal((await guest("guest_order_read",{order_id:req.body.data.id},token)).body.data.last_position,null);
  assert.notEqual((await guest("guest_served",{order_id:req.body.data.id},token)).status,200);
  const proof={order_id:req.body.data.id,signature:[[{x:0.1,y:0.1},{x:0.5,y:0.8}]],signature_consent:true};
  assert.equal((await guest("guest_served",proof,token)).status,200);
