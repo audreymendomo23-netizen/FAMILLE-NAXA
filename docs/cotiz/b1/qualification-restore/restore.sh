@@ -44,12 +44,12 @@ insert into public.cz_b1_kyc_documents(id,dossier_id,kind,object_key) values ('9
 LEGACY
   psql -X -v ON_ERROR_STOP=1 -d "$d" -f docs/cotiz/deployment/b1-hosted-delta.candidate.sql
   psql -X -v ON_ERROR_STOP=1 -d "$d" <<'LEGACY'
-do $
+do $legacy_check$
 begin
  if not exists(select 1 from public.cz_b1_kyc_documents where id='99999999-9999-4999-8999-999999999997' and object_key='fixture/legacy' and sha256 is null and mime is null and bytes is null and retired_at is null) then raise exception 'legacy evidence lost or altered'; end if;
  if to_regprocedure('public.cz_b1_document_attach(uuid,uuid,uuid,text,text,uuid)') is not null then raise exception 'obsolete RPC still callable'; end if;
  if has_function_privilege('authenticated','public.cz_b1_document_read(uuid,uuid,text,uuid,text,uuid)','EXECUTE') or has_function_privilege('anon','public.cz_b1_document_read(uuid,uuid,text,uuid,text,uuid)','EXECUTE') then raise exception 'direct document read exposed'; end if;
-end $;
+end $legacy_check$;
 -- Remove only the synthetic lab fixture before the existing restoration scenario.
 delete from public.cz_b1_kyc_documents where id='99999999-9999-4999-8999-999999999997';
 delete from public.cz_b1_kyc where id='99999999-9999-4999-8999-999999999998';
