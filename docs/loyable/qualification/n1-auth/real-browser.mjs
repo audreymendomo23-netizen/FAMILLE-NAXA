@@ -47,10 +47,11 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
     const launcher=market.getByRole("button",{name:"Trouvez plus facilement ici"});
     await launcher.click();const chat=market.getByRole("region",{name:"Assistant immobilier",exact:true});await chat.waitFor();
     const field=chat.getByRole("textbox",{name:"Votre message"}),send=chat.getByRole("button",{name:"Envoyer",exact:true});
-    await field.fill("studio à Douala, quartier Akwa, moins de 25000");await send.click();
-    await chat.getByText("N5 public fixture",{exact:true}).waitFor();await chat.getByText("Messages restants : 19",{exact:true}).waitFor();
+    const quotaResponse=()=>pg.waitForResponse(r=>new URL(r.url()).pathname==="/session/n6_market_ai"&&r.request().method()==="POST");
+    await field.fill("studio à Douala, quartier Akwa, moins de 25000");const firstQuota=quotaResponse();await send.click();const firstReply=await firstQuota;assert.equal(firstReply.status(),200);assert.equal((await firstReply.json()).data.remaining,19);
+    await chat.getByText("N5 public fixture",{exact:true}).waitFor();assert.equal(await chat.getByText("Messages restants : 19",{exact:true}).count(),0);
     await chat.locator("article").filter({hasText:"N5 public fixture"}).getByRole("button",{name:"Consulter l’annonce"}).click();await market.locator("#annonce").getByRole("heading",{name:"N5 public fixture",exact:true}).waitFor();
-    await launcher.click();await pg.waitForTimeout(2100);await field.fill("budget 1");await send.click();await chat.getByText("Messages restants : 18",{exact:true}).waitFor();await chat.getByText("Aucune correspondance trouvée",{exact:false}).waitFor();
+    await launcher.click();await pg.waitForTimeout(2100);await field.fill("budget 1");const secondQuota=quotaResponse();await send.click();const secondReply=await secondQuota;assert.equal(secondReply.status(),200);assert.equal((await secondReply.json()).data.remaining,18);assert.equal(await chat.getByText("Messages restants : 18",{exact:true}).count(),0);await chat.getByText("Aucune correspondance trouvée",{exact:false}).waitFor();
     await pg.keyboard.press("Escape");await chat.waitFor({state:"detached"});assert.equal(await chat.count(),0);assert.equal(await launcher.getAttribute("aria-expanded"),"false");assert.equal(await launcher.evaluate(el=>document.activeElement===el),true);
     await pg.setViewportSize({width:390,height:844});await launcher.click();const box=await chat.boundingBox();assert.ok(box&&box.x>=0&&box.x+box.width<=391&&box.y>=0);await pg.keyboard.press("Escape");
     console.log("LOYABLE_CAP36_MARKET_CHAT_CHROMIUM_PASS");
