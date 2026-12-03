@@ -39,19 +39,20 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/0002_bootstrap_local_auth.sql
+          psql -X -v ON_ERROR_STOP=1 -c "create role service_role nologin"
+          psql -X -v ON_ERROR_STOP=1 -c "alter table auth.users add column email_confirmed_at timestamptz, add column raw_app_meta_data jsonb"
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/0001_famille_core_proposed.sql
           psql -X -v ON_ERROR_STOP=1 -c 'create schema if not exists famille_private; create table famille_private.recovery_requests(id uuid,app_code text,channel text,status text,created_at timestamptz); create table famille_private.account_app_access(user_id uuid,app_code text,organization_id uuid,role_code text,location_id uuid,status text,starts_at timestamptz,ends_at timestamptz)'
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_v1.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_staff_v2.sql
-          psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_assertions.sql
-
-          psql -X -v ON_ERROR_STOP=1 -c "create role service_role nologin"
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_chat.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_chat_assertions.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_chat_rate.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_chat_rate_assertions.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_mfa_enrollment.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_mfa_enrollment_assertions.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_staff_lifecycle_v3.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_assertions.sql
       - uses: actions/checkout@v4
         with:
           ref: 815e57a9d87a6424a779cd58c0928408f5d5a8df

@@ -37,6 +37,7 @@ insert into naxa_control_private.operators(user_id,role_code) values
  ('11000000-0000-4000-8000-000000000002','technical'),
  ('11000000-0000-4000-8000-000000000003','brand_ambassador'),
  ('11000000-0000-4000-8000-000000000004','commercial');
+insert into naxa_control_private.operator_territories(user_id,region_code) values('11000000-0000-4000-8000-000000000002','ALL');
 update famille_core.applications set status='active' where code in ('bootik','zipple');
 insert into naxa_control_private.operator_app_scopes(user_id,app_id)
  select o.user_id,a.id from naxa_control_private.operators o cross join famille_core.applications a
@@ -84,5 +85,57 @@ do $$begin
  perform set_config('request.jwt.claims','{"aal":"aal2","session_id":"21000000-0000-4000-8000-000000000003"}',true);
  begin perform public.naxa_control_dashboard(null);raise exception 'blocked BA allowed';exception when insufficient_privilege then null;end;
 end $$;
+reset role;
+rollback;
+
+-- B1 staff lifecycle and territorial gate: disposable test schema only.
+begin;
+insert into auth.users(id,email) values
+ ('12000000-0000-4000-8000-000000000001','admin-fixture@example.invalid'),
+ ('12000000-0000-4000-8000-000000000002','ba-fixture@example.invalid'),
+ ('12000000-0000-4000-8000-000000000003','tech-fixture@example.invalid');
+insert into auth.sessions(id,user_id) select ('22000000-0000-4000-8000-00000000000'||n)::uuid,('12000000-0000-4000-8000-00000000000'||n)::uuid from generate_series(1,3)n;
+insert into naxa_control_private.operators(user_id,role_code) values('12000000-0000-4000-8000-000000000001','administrator');
+update famille_core.applications set status='active' where code='bootik';
+select set_config('control.test.app',(select id::text from famille_core.applications where code='bootik'),true);
+set local role authenticated;
+select set_config('request.jwt.claim.sub','12000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"22000000-0000-4000-8000-000000000001"}',true);
+select set_config('control.test.request',public.naxa_control_staff_request('BA fixture','ba-fixture@example.invalid','brand_ambassador',array[current_setting('control.test.app')::uuid],'LT','Douala')::text,true);
+do $$begin
+ begin perform public.naxa_control_staff_bind(current_setting('control.test.request')::uuid,'12000000-0000-4000-8000-000000000002','unconfirmed identity');raise exception 'unconfirmed bound';exception when insufficient_privilege then null;end;
+ if jsonb_array_length(public.naxa_control_staff_list())<>1 then raise exception 'request missing';end if;
+end $$;
+reset role;
+update auth.users set email_confirmed_at=now(),raw_app_meta_data=jsonb_build_object('app_code','naxa-control','control_request_id',current_setting('control.test.request')) where id='12000000-0000-4000-8000-000000000002';
+set local role authenticated;
+select public.naxa_control_staff_bind(current_setting('control.test.request')::uuid,'12000000-0000-4000-8000-000000000002','validated dedicated fixture');
+do $$begin
+ begin perform public.naxa_control_staff_bind(current_setting('control.test.request')::uuid,'12000000-0000-4000-8000-000000000002','duplicate request');raise exception 'duplicate bind';exception when serialization_failure then null;end;
+end $$;
+select set_config('request.jwt.claim.sub','12000000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"22000000-0000-4000-8000-000000000002"}',true);
+do $$declare d jsonb; begin
+ d:=public.naxa_control_dashboard(null);
+ if d->>'role'<>'brand_ambassador' or d->>'region_code'<>'LT' or d->>'territory'<>'Douala' then raise exception 'BA scope missing';end if;
+ begin perform public.naxa_control_staff_list();raise exception 'BA staff list allowed';exception when insufficient_privilege then null;end;
+ begin perform public.naxa_control_ba_reactivate('12000000-0000-4000-8000-000000000002','self activation forbidden');raise exception 'BA self activation allowed';exception when insufficient_privilege then null;end;
+ begin perform naxa_control_private.dashboard(null);raise exception 'territory bypass';exception when insufficient_privilege then null;end;
+end $$;
+reset role;
+do $$begin
+ if not naxa_control_private.territory_allowed(current_setting('control.test.app')::uuid,'LT','Douala') or naxa_control_private.territory_allowed(current_setting('control.test.app')::uuid,'CE','Douala') or naxa_control_private.territory_allowed(current_setting('control.test.app')::uuid,'LT','Edea') then raise exception 'territory gate';end if;
+end $$;
+update naxa_control_private.operators set created_at=now()-interval '30 days' where user_id='12000000-0000-4000-8000-000000000002';
+set local role authenticated;
+do $$begin begin perform public.naxa_control_dashboard(null);raise exception 'expired BA allowed';exception when insufficient_privilege then null;end;end $$;
+select set_config('request.jwt.claims','{"aal":"aal1","session_id":"22000000-0000-4000-8000-000000000002"}',true);
+do $$begin if public.naxa_control_mfa_enrollment_allowed() then raise exception 'expired BA enrollment allowed';end if;end $$;
+select set_config('request.jwt.claim.sub','12000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"22000000-0000-4000-8000-000000000001"}',true);
+select public.naxa_control_ba_reactivate('12000000-0000-4000-8000-000000000002','administrative review fixture');
+select set_config('request.jwt.claim.sub','12000000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"22000000-0000-4000-8000-000000000002"}',true);
+do $$begin if public.naxa_control_dashboard(null)->>'role'<>'brand_ambassador' then raise exception 'reactivation failed';end if;end $$;
 reset role;
 rollback;
