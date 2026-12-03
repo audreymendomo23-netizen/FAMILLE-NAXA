@@ -1,5 +1,5 @@
 pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
-dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); if (System.getenv("WM_CI_CENTRAL_ALTERNATE") == "true") maven { url = uri("https://repo1.maven.org/maven2/") } else mavenCentral(); if (gradle.startParameter.taskNames.any { it.startsWith(":widemeet:") }) maven { url = uri("https://jitpack.io"); content { includeGroupByRegex("com\\.github\\..*") } } } }
 rootProject.name = "FamilleNAXA"
 include(":core-android", ":kiosko", ":bootik", ":zipple", ":naxa-services", ":cotiz", ":loyable", ":naxa-hotel", ":campus237", ":naxa-security", ":grillad")
 
@@ -14,3 +14,5 @@ project(":campus237").projectDir = file("apps/android/campus237")
 project(":naxa-security").projectDir = file("apps/android/naxa-security")
 project(":grillad").projectDir = file("apps/android/grillad")
 project(":core-android").projectDir = file("packages/core-android")
+include(":widemeet")
+project(":widemeet").projectDir = file("apps/android/widemeet")
