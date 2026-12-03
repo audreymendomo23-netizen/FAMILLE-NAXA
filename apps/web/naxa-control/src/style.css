@@ -48,3 +48,5 @@
 @media(prefers-reduced-motion:reduce){.my-tip{animation:none}}
 @media(prefers-reduced-transparency:reduce){.my-entry .my-entry-panel{background:#fff;backdrop-filter:none}.my-entry[data-theme=dark] .my-entry-panel{background:#183b2d}}
 @supports not (backdrop-filter:blur(36px)){.my-entry .my-entry-panel{background:#fff}.my-entry[data-theme=dark] .my-entry-panel{background:#183b2d}}
+
+.my-password-row>label{display:block}

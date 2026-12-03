@@ -23,7 +23,7 @@ export function EntryScreen(p:any){
       <h1>{w[0]}</h1><p className="my-subtitle">{w[1]}</p>
       <form onSubmit={e=>{V(false);p.login(e)}}>
        <label>{w[2]}<span className="my-field"><Icon kind="user"/><input type="email" value={p.email} onChange={e=>p.setEmail(e.target.value)} autoComplete="username" required/></span></label>
-       <label>{w[3]}<span className="my-field my-password"><Icon kind="lock"/><input type={show?'text':'password'} value={p.password} onChange={e=>p.setPassword(e.target.value)} autoComplete="current-password" required/><button type="button" className="my-password-toggle" aria-label={show?w[7]:w[6]} aria-pressed={show} onClick={()=>V(x=>!x)}><Icon kind={show?'eye-off':'eye'}/></button></span></label>
+       <div className="my-password-row"><label htmlFor="my-password">{w[3]}</label><span className="my-field my-password"><Icon kind="lock"/><input id="my-password" type={show?'text':'password'} value={p.password} onChange={e=>p.setPassword(e.target.value)} autoComplete="current-password" required/><button type="button" className="my-password-toggle" aria-label={show?w[7]:w[6]} aria-pressed={show} onClick={()=>V(x=>!x)}><Icon kind={show?'eye-off':'eye'}/></button></span></div>
        <button className="my-submit" disabled={p.busy}>{p.busy?w[5]:w[4]}</button>
       </form><p className="my-security"><Icon kind="shield"/>{w[8]}</p>
     </>:<form onSubmit={p.verify}>
