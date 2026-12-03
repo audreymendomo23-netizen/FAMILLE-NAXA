@@ -7,17 +7,19 @@ try {
  const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),page=await ctx.newPage();
  const origin='http://127.0.0.1:4176',factor='50000000-0000-4000-8000-000000000001';
  const loginId='LY-ABCDEF123456',secret='Fixture-only-Temporary-Ly7!',app='30000000-0000-4000-8000-000000000001';
- let verified=false,attempts=0,reference='',deny=false,lookups=0;
+ let verified=false,enrolled=false,attempts=0,reference='',deny=false,lookups=0;
+ const setupKey='JBSWY3DPEHPK3PXP';
  await page.route('https://idupfjbkwjcavyisxteo.supabase.co/**',async route=>{
   const req=route.request(),p=new URL(req.url()).pathname,b=req.method()==='POST'?req.postDataJSON():null;
   const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,apikey,content-type','content-type':'application/json'};
   if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers});return;}
   let status=200,data={};
   if(p.endsWith('/token')){verified=false;data={access_token:'fixture-aal1'};}
-  else if(p.endsWith('/user'))data={factors:[{id:factor,status:'verified',factor_type:'totp'}]};
+  else if(p.endsWith('/user'))data={factors:enrolled?[{id:factor,status:'verified',factor_type:'totp'}]:[]};
+  else if(p.endsWith('/factors')&&req.method()==='POST'){assert.equal(b.factor_type,'totp');data={id:factor,totp:{secret:setupKey,uri:'otpauth://totp/NAXA%20CONTROL:Fixture?secret='+setupKey+'&issuer=NAXA%20CONTROL'}};}
   else if(p.endsWith('/naxa_control_mfa_enrollment_allowed'))data=true;
   else if(p.endsWith('/challenge'))data={id:factor};
-  else if(p.endsWith('/verify')){verified=true;data={access_token:'fixture-aal2'};}
+  else if(p.endsWith('/verify')){verified=true;enrolled=true;data={access_token:'fixture-aal2'};}
   else if(p.endsWith('/logout'))data={};
   else if(p.endsWith('/naxa_control_dashboard')){assert.equal(verified,true);data={role:'administrator',applications:[{id:app,display_name:'LOYABLE',code:'loyable',status:'planned'}],accounts:[],organizations:[],decisions:[]};}
   else if(p.endsWith('/naxa-control-loyable-owner')){
@@ -27,7 +29,7 @@ try {
   else status=403;
   await route.fulfill({status,headers,body:JSON.stringify(data)});
  });
- async function signIn(){await page.getByLabel('Identifiant').fill('admin@example.invalid');await page.getByLabel('Mot de passe',{exact:true}).fill('Fixture-only-password');await page.getByRole('button',{name:'Se connecter',exact:true}).click();await page.getByLabel('Code de sécurité').fill('123456');assert.equal(await page.getByRole('button',{name:'Créer un compte client',exact:true}).count(),0);await page.getByRole('button',{name:'Vérifier'}).click();await page.getByRole('button',{name:'Créer un compte client',exact:true}).click();}
+ async function signIn(){await page.getByLabel('Identifiant').fill('admin@example.invalid');await page.getByLabel('Mot de passe',{exact:true}).fill('Fixture-only-password');await page.getByRole('button',{name:'Se connecter',exact:true}).click();if(!enrolled){await page.getByRole('heading',{name:'Configurer Google Authenticator'}).waitFor();await page.getByText(/Ouvrez Google Authenticator/).waitFor();assert.equal(await page.getByRole('img',{name:'QR code confidentiel de configuration My NAXA'}).isVisible(),true);assert.equal(await page.getByText(/Microsoft Authenticator/).count(),0);}await page.getByLabel('Code de sécurité').fill('123456');assert.equal(await page.getByRole('button',{name:'Créer un compte client',exact:true}).count(),0);await page.getByRole('button',{name:'Vérifier'}).click();await page.getByRole('button',{name:'Créer un compte client',exact:true}).click();assert.equal(await page.getByText(setupKey,{exact:true}).count(),0);}
  async function fill(){await page.getByLabel('Nom du bailleur').fill('Bailleur fixture');await page.getByLabel('Nom de l’organisation').count().then(async n=>{if(n)await page.getByLabel('Nom de l’organisation').fill('Organisation fixture');else await page.getByLabel("Nom de l'organisation").fill('Organisation fixture');});await page.getByLabel('Note de vérification').fill('Identité vérifiée pour fixture uniquement');assert.equal(await page.getByRole('button',{name:'Créer le compte bailleur'}).isDisabled(),true);await page.getByLabel('Identité vérifiée',{exact:true}).check();assert.equal(await page.getByRole('button',{name:'Créer le compte bailleur'}).isDisabled(),true);await page.getByLabel('Consentement du client obtenu').check();}
  await page.goto(origin+'/');await signIn();
  for(const name of ['Comptes internes','Demandes STAFF','Reporting CRM','Diagnostic abonnements'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),0);
