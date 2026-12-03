@@ -192,3 +192,38 @@ select set_config('request.jwt.claims','{"aal":"aal2","session_id":"23000000-000
 do $$begin if not public.naxa_control_session_allowed() or public.naxa_control_profile_get()->>'language'<>'ff' then raise exception 'new session or preserved profile missing';end if;end $$;
 reset role;
 rollback;
+
+-- M4-A existing B1 recipe: support scope read/write and reserved assignments.
+begin;
+insert into auth.users(id,email) select ('14000000-0000-4000-8000-00000000000'||n)::uuid,'scope-'||n||'@example.invalid' from generate_series(1,3)n;
+insert into auth.sessions(id,user_id) select ('24000000-0000-4000-8000-00000000000'||n)::uuid,('14000000-0000-4000-8000-00000000000'||n)::uuid from generate_series(1,3)n;
+insert into naxa_control_private.operators(user_id,role_code) values('14000000-0000-4000-8000-000000000001','support'),('14000000-0000-4000-8000-000000000002','commercial');
+update famille_core.applications set status='active' where code in ('bootik','zipple');
+update famille_core.applications set status='planned' where code='loyable';
+insert into naxa_control_private.operator_app_scopes(user_id,app_id) select '14000000-0000-4000-8000-000000000001',id from famille_core.applications where code='bootik';
+insert into naxa_control_private.operator_app_scopes(user_id,app_id) select '14000000-0000-4000-8000-000000000002',id from famille_core.applications where code='loyable';
+insert into famille_core.support_tickets(id,user_id,app_id,subject,description) select (case code when 'bootik' then '34000000-0000-4000-8000-000000000001' else '34000000-0000-4000-8000-000000000002' end)::uuid,'14000000-0000-4000-8000-000000000003',id,'Fixture','Synthetic test' from famille_core.applications where code in ('bootik','zipple');
+select set_config('control.test.foreign',(select id::text from famille_core.applications where code='zipple'),true);
+set local role authenticated;
+select set_config('request.jwt.claim.sub','14000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"24000000-0000-4000-8000-000000000001"}',true);
+do $scope$declare d jsonb:=public.naxa_control_dashboard(null);begin
+ if jsonb_array_length(d->'applications') is distinct from 1 or jsonb_array_length(d->'tickets') is distinct from 1 then raise exception 'support dashboard scope';end if;
+ begin perform public.naxa_control_dashboard(current_setting('control.test.foreign')::uuid);raise exception 'foreign support filter';exception when insufficient_privilege then null;end;
+ begin perform public.naxa_control_ticket_transition('34000000-0000-4000-8000-000000000002','open','in_progress','Fixture forbidden scope');raise exception 'foreign ticket write';exception when insufficient_privilege then null;end;
+ if public.naxa_control_ticket_transition('34000000-0000-4000-8000-000000000001','open','in_progress','Fixture allowed scope') is distinct from true then raise exception 'own ticket write failed';end if;
+end $scope$;
+reset role;
+update naxa_control_private.operator_app_scopes set revoked_at=now() where user_id='14000000-0000-4000-8000-000000000001';
+set local role authenticated;
+do $scope$begin
+ if jsonb_array_length(public.naxa_control_dashboard(null)->'tickets') is distinct from 0 then raise exception 'revoked tickets visible';end if;
+ begin perform public.naxa_control_ticket_transition('34000000-0000-4000-8000-000000000001','in_progress','resolved','Fixture revoked scope');raise exception 'revoked ticket write';exception when insufficient_privilege then null;end;
+end $scope$;
+select set_config('request.jwt.claim.sub','14000000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"24000000-0000-4000-8000-000000000002"}',true);
+do $scope$declare d jsonb:=public.naxa_control_dashboard(null);begin
+ if jsonb_array_length(d->'applications') is distinct from 0 or jsonb_array_length(d->'planned_assignments') is distinct from 1 then raise exception 'planned reservation conflated with access';end if;
+end $scope$;
+reset role;
+rollback;

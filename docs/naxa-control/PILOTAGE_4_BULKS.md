@@ -33,3 +33,7 @@ Lot régional M4-A : Auth réelle locale et navigateur verts (47222855005 / 4722
 
 ## Relevé §95 — candidat de livraison conjoint
 Préparer un unique artefact admin-initial avec entrée LOYABLE par défaut et entrée STAFF explicite ?workspace=staff. Activation conditionnée aux flags de déploiement et qualification des deux parcours dans la recette Chromium existante. Aucun contournement du contrôle serveur AAL2 ; publication non effectuée.
+
+
+## Méthode architecturale §96
+L'unité de traitement est un lot racine transversal avec cartographie des impacts, invariants, correction serveur + frontend et requalification des recettes historiques ; voir AUDIT_ARCHITECTURAL_M4.md. Ne pas confondre la qualification d'un correctif avec la clôture de tous ses domaines dépendants.

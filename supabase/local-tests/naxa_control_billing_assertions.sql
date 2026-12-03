@@ -18,12 +18,13 @@ select set_config('request.jwt.claim.sub','19000000-0000-4000-8000-000000000002'
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000002"}',true);
 do $$declare d jsonb:=public.naxa_control_billing_reconciliation(null);begin
  if jsonb_array_length(d)<>3 then raise exception 'billing count';end if;
+ if jsonb_array_length(public.naxa_control_dashboard(null)->'payments') is distinct from 3 then raise exception 'finance dashboard disagrees with diagnostic scope';end if;
  if not exists(select 1 from jsonb_array_elements(d)x where x->>'reconciliation_status'='canonical_activation_unverified') or not exists(select 1 from jsonb_array_elements(d)x where x->>'reconciliation_status'='payment_mismatch') or not exists(select 1 from jsonb_array_elements(d)x where x->>'reconciliation_status'='payment_unconfirmed') then raise exception 'billing classification';end if;
  if exists(select 1 from jsonb_array_elements(d)x where x?'transaction_reference') then raise exception 'provider reference exposed';end if;
 end $$;
 select set_config('request.jwt.claim.sub','19000000-0000-4000-8000-000000000003',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000003"}',true);
-do $$begin if jsonb_array_length(public.naxa_control_billing_reconciliation(null))<>0 then raise exception 'finance scope leak';end if;begin perform public.naxa_control_billing_reconciliation(current_setting('control.test.app')::uuid);raise exception 'scope bypass';exception when insufficient_privilege then null;end;end $$;
+do $$begin if jsonb_array_length(public.naxa_control_dashboard(null)->'payments') is distinct from 0 then raise exception 'finance dashboard scope leak';end if; if jsonb_array_length(public.naxa_control_billing_reconciliation(null))<>0 then raise exception 'finance scope leak';end if;begin perform public.naxa_control_billing_reconciliation(current_setting('control.test.app')::uuid);raise exception 'scope bypass';exception when insufficient_privilege then null;end;end $$;
 select set_config('request.jwt.claim.sub','19000000-0000-4000-8000-000000000004',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000004"}',true);
 do $$begin begin perform public.naxa_control_billing_reconciliation(null);raise exception 'commercial financial detail';exception when insufficient_privilege then null;end;end $$;
