@@ -19,6 +19,7 @@ const CrmSummary=lazy(()=>import('./CrmSummary'));
 const BillingPanel=lazy(()=>import('./BillingPanel'));
 const BaCommissionsPanel=lazy(()=>import('./BaCommissionsPanel'));
 const staffRelease=import.meta.env.VITE_CONTROL_RELEASE_MODE==='staff-initial';
+const staffWorkspace=staffRelease&&import.meta.env.VITE_CONTROL_STAFF_WORKSPACE==='true';
 const managedPasswords=import.meta.env.VITE_CONTROL_MANAGED_PASSWORDS==='true'&&import.meta.env.VITE_CONTROL_RELEASE_MODE!=='admin-initial';
 const ManagedPasswordPanel=lazy(()=>import('./ManagedPasswordPanel'));
 const ClientProvisionPanel=lazy(()=>import('./LoyableClientPanel'));
@@ -41,6 +42,10 @@ if(staffRelease){
  for(const role of ['commercial','technical','brand_ambassador'])sections[role]=[['applications','Mes applications']];
  sections.commercial.push(['sales_targets','Mes objectifs']);
  sections.administrator.push(['sales_targets','Objectifs commerciaux']);
+ if(staffWorkspace){
+  for(const role of ['administrator','commercial'])sections[role].push(['crm','Reporting CRM'],['crm_summary','Supervision des activités'],['portfolio','Portefeuille clients'],['compliance','Compliance'],['notifications','Notifications']);
+  for(const role of ['commercial','technical','brand_ambassador'])sections[role].push(['profile','Profil']);
+ }
  delete sections.finance;delete sections.support;
 }
 if(managedPasswords)sections.administrator.push(['managed_passwords','Comptes internes']);
