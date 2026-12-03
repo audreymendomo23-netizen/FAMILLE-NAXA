@@ -325,6 +325,63 @@ declare i public.zp_delivery_payment_intents;q public.zp_delivery_missions;p pub
 end $f$;
 revoke all on function public.zp_delivery_match_sms_candidate(uuid) from public,anon,authenticated;
 grant execute on function public.zp_delivery_match_sms_candidate(uuid) to service_role;
+-- NAXA receiver transport: device registration is internal, never granted to a cashier/client.
+create table public.zp_delivery_sms_devices(
+ id uuid primary key default gen_random_uuid(),org_id uuid not null,site_id uuid not null,
+ channel text not null check(channel in ('mtn_momo','orange_money')),merchant_phone text not null check(merchant_phone~'^[0-9]{9,15}$'),
+ merchant_code text not null check(merchant_code~'^[0-9]{6}$'),token_hash text not null unique check(token_hash~'^[0-9a-f]{64}$'),
+ created_at timestamptz not null default clock_timestamp(),expires_at timestamptz not null,revoked_at timestamptz,
+ check(expires_at>created_at),foreign key(site_id,org_id) references public.zp_sites(id,org_id));
+create table public.zp_delivery_sms_inbox(
+ id uuid primary key default gen_random_uuid(),device_id uuid not null references public.zp_delivery_sms_devices(id),
+ org_id uuid not null,site_id uuid not null,channel text not null check(channel in ('mtn_momo','orange_money')),
+ reference text not null check(reference~'^[A-Z0-9]{5,120}$'),amount_xaf bigint not null check(amount_xaf between 1 and 2147483647),
+ sms_sha256 text not null unique check(sms_sha256~'^[0-9a-f]{64}$'),payer_tail text not null check(payer_tail~'^[0-9]{9}$'),
+ merchant_tail text not null check(merchant_tail~'^[0-9]{9}$'),provider_occurred_at timestamptz,received_at timestamptz not null default clock_timestamp(),
+ foreign key(site_id,org_id) references public.zp_sites(id,org_id));
+create index zp_delivery_sms_inbox_match on public.zp_delivery_sms_inbox(org_id,site_id,channel,reference);
+alter table public.zp_delivery_sms_devices enable row level security;
+alter table public.zp_delivery_sms_inbox enable row level security;
+revoke all on public.zp_delivery_sms_devices,public.zp_delivery_sms_inbox from public,anon,authenticated;
+grant select,insert,update on public.zp_delivery_sms_devices to service_role;
+grant select,insert on public.zp_delivery_sms_inbox to service_role;
+alter table public.zp_delivery_payment_evidence add column inbox_id uuid unique references public.zp_delivery_sms_inbox(id),add check(inbox_id is null or source='sms_receiver');
+-- One eligible payer declaration and one eligible credit event; ambiguous matches never auto-confirm.
+create function public.zp_delivery_attach_received_sms(p_intent uuid) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare i public.zp_delivery_payment_intents;p public.zp_delivery_payment_evidence;v public.zp_delivery_sms_inbox;existing public.zp_delivery_payment_evidence;n int;begin
+ perform pg_advisory_xact_lock(hashtextextended(p_intent::text,0));
+ select * into i from public.zp_delivery_payment_intents where id=p_intent;if i.id is null then raise exception 'DENIED';end if;
+ select * into p from public.zp_delivery_payment_evidence where intent_id=i.id and source='shared_sms';
+ if p.id is null then return jsonb_build_object('status','waiting_for_payer_declaration');end if;
+ select * into existing from public.zp_delivery_payment_evidence where intent_id=i.id and source='sms_receiver';
+ if existing.id is not null then return public.zp_delivery_match_sms_candidate(i.id);end if;
+ select count(*) into n from public.zp_delivery_sms_inbox x where x.org_id=i.org_id and x.site_id=i.site_id and x.channel=i.channel and x.reference=p.reference and x.merchant_tail=right(i.merchant_phone,9) and x.received_at between i.created_at-interval '5 minutes' and i.expires_at;
+ if n=0 then return jsonb_build_object('status','waiting_for_merchant_sms');elsif n<>1 then return jsonb_build_object('status','manual_review','reason','ambiguous_merchant_sms');end if;
+ select * into v from public.zp_delivery_sms_inbox x where x.org_id=i.org_id and x.site_id=i.site_id and x.channel=i.channel and x.reference=p.reference and x.merchant_tail=right(i.merchant_phone,9) and x.received_at between i.created_at-interval '5 minutes' and i.expires_at;
+ if v.amount_xaf<>i.expected_xaf or v.payer_tail<>p.payer_tail or v.sms_sha256=p.sms_sha256 then return jsonb_build_object('status','manual_review','reason','proof_mismatch');end if;
+ insert into public.zp_delivery_payment_evidence(intent_id,source,channel,reference,amount_xaf,sms_sha256,payer_tail,merchant_tail,occurred_at,inbox_id) values(i.id,'sms_receiver',v.channel,v.reference,v.amount_xaf,v.sms_sha256,v.payer_tail,v.merchant_tail,coalesce(v.provider_occurred_at,v.received_at),v.id) on conflict do nothing;
+ if not found then return jsonb_build_object('status','manual_review','reason','evidence_already_used');end if;
+ return public.zp_delivery_match_sms_candidate(i.id);
+end $f$;
+create function public.zp_delivery_receive_sms(p_device_hash text,p_channel text,p_reference text,p_amount bigint,p_sms_hash text,p_payer_tail text,p_merchant_tail text,p_provider_at timestamptz) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare d public.zp_delivery_sms_devices;v public.zp_delivery_sms_inbox;candidate uuid;n int;begin
+ select * into d from public.zp_delivery_sms_devices where token_hash=p_device_hash and channel=p_channel and revoked_at is null and expires_at>clock_timestamp() for update;
+ if d.id is null or not exists(select 1 from public.zp_sites s join public.zp_organizations o on o.id=s.org_id where s.id=d.site_id and s.org_id=d.org_id and s.active and o.active) then raise exception 'DENIED';end if;
+ if p_reference is null or p_reference!~'^[A-Z0-9]{5,120}$' or p_amount is null or p_amount not between 1 and 2147483647 or p_sms_hash is null or p_sms_hash!~'^[0-9a-f]{64}$' or p_payer_tail is null or p_payer_tail!~'^[0-9]{9}$' or (p_merchant_tail is not null and p_merchant_tail is distinct from right(d.merchant_phone,9)) or p_provider_at>clock_timestamp()+interval '5 minutes' or p_provider_at<clock_timestamp()-interval '48 hours' then raise exception 'INVALID_INPUT';end if;
+ select * into v from public.zp_delivery_sms_inbox where sms_sha256=p_sms_hash;
+ if v.id is not null then if (v.device_id,v.channel,v.reference,v.amount_xaf,v.payer_tail,v.provider_occurred_at) is distinct from (d.id,p_channel,p_reference,p_amount,p_payer_tail,p_provider_at) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
+ else
+ if (select count(*) from public.zp_delivery_sms_inbox x where x.device_id=d.id and x.received_at>clock_timestamp()-interval '1 minute')>=60 then raise exception 'DENIED';end if;
+ insert into public.zp_delivery_sms_inbox(device_id,org_id,site_id,channel,reference,amount_xaf,sms_sha256,payer_tail,merchant_tail,provider_occurred_at) values(d.id,d.org_id,d.site_id,d.channel,p_reference,p_amount,p_sms_hash,p_payer_tail,right(d.merchant_phone,9),p_provider_at) returning * into v;
+ end if;
+ -- Merchant can arrive before the payer: keep the normalized proof for the internal attach operation.
+ select count(*),(array_agg(i.id))[1] into n,candidate from public.zp_delivery_payment_intents i join public.zp_delivery_payment_evidence p on p.intent_id=i.id and p.source='shared_sms' where i.org_id=d.org_id and i.site_id=d.site_id and i.channel=d.channel and i.merchant_phone=d.merchant_phone and i.merchant_code=d.merchant_code and i.expires_at>clock_timestamp() and p.reference=p_reference;
+ if n=1 then perform public.zp_delivery_attach_received_sms(candidate);end if;
+ -- Never return the customer, order, transaction details or matching status to the receiving device.
+ return jsonb_build_object('status','received','evidence_id',v.id);
+end $f$;
+revoke all on function public.zp_delivery_attach_received_sms(uuid),public.zp_delivery_receive_sms(text,text,text,bigint,text,text,text,timestamptz) from public,anon,authenticated;
+grant execute on function public.zp_delivery_attach_received_sms(uuid),public.zp_delivery_receive_sms(text,text,text,bigint,text,text,text,timestamptz) to service_role;
 -- Candidate commercial bridge: reuse existing sale/stock engine. No new settlement rail.
 create function public.zp_delivery_order_guard() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
 begin
