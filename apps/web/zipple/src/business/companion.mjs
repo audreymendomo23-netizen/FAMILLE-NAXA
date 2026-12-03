@@ -32,3 +32,25 @@ export function extractDocument(text){
  const dates=lines.flatMap(l=>{const m=l.match(/^DATE\s*[:]?\s*(\d{4}-\d{2}-\d{2})$/i);if(!m)return [];const n=Date.parse(m[1]+"T00:00:00Z");return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===m[1]?[m[1]]:[]});
  const unique=a=>[...new Set(a)];return {amount:unique(totals).length===1?String(totals[0]):"",reference:unique(refs).length===1?refs[0]:"",date:unique(dates).length===1?dates[0]:"",ambiguous:unique(totals).length>1||unique(refs).length>1||unique(dates).length>1};
 }
+
+/** Read-only reconciliation against the current authorized procurement snapshot.
+ * Match the PURCHASE reference, not necessarily the supplier's invoice number.
+ * No receipt, expense, payment or ledger mutation is produced by this comparison.
+ */
+export function reconcilePurchase(snapshot,reference,invoiceAmount){
+ const ref=typeof reference==="string"?reference.trim().toUpperCase():"";
+ const amount=v=>{if(typeof v==="string"&&/^\d{1,15}$/.test(v))v=Number(v);return Number.isSafeInteger(v)&&v>=0?v:null};
+ const invoice=amount(invoiceAmount);
+ if(!ref||ref.length>160||invoice===null||invoice===0||!Array.isArray(snapshot?.purchases)||!Array.isArray(snapshot?.batches))return null;
+ const purchases=snapshot.purchases,batches=snapshot.batches;
+ const ids=new Map();for(const p of purchases){if(!p||typeof p.id!=="string"||!p.id||ids.has(p.id))return null;ids.set(p.id,p)}
+ const matches=batches.filter(b=>typeof b?.reference==="string"&&b.reference.trim().toUpperCase()===ref);
+ const singles=purchases.filter(p=>typeof p.reference==="string"&&p.reference.trim().toUpperCase()===ref);
+ if(matches.length>1||(!matches.length&&singles.length!==1))return null;
+ let rows=singles;
+ if(matches.length){const b=matches[0];if(!Array.isArray(b.purchase_ids)||!b.purchase_ids.length||new Set(b.purchase_ids).size!==b.purchase_ids.length||singles.some(p=>!b.purchase_ids.includes(p.id)))return null;rows=b.purchase_ids.map(id=>ids.get(id));if(rows.some(p=>!p||p.supplier_id!==b.supplier_id))return null}
+ else if(batches.some(b=>Array.isArray(b?.purchase_ids)&&b.purchase_ids.includes(rows[0].id)))return null;
+ let ordered=0,received=0,paid=0,complete=true;
+ for(const p of rows){const q=amount(p.qty_milli),r=amount(p.received_milli),o=amount(p.total_xaf),c=amount(p.received_cost),v=amount(p.paid_xaf);if([q,r,o,c,v].some(n=>n===null)||q===0||r>q||c>o||v>c||!Number.isSafeInteger(ordered+o)||!Number.isSafeInteger(received+c)||!Number.isSafeInteger(paid+v))return null;ordered+=o;received+=c;paid+=v;complete=complete&&q===r}
+ return {ordered,received,paid,invoice,delta:invoice-received,complete,matched:complete&&invoice===received};
+}
