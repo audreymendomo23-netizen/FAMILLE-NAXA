@@ -11,6 +11,7 @@ on:
       - 'docs/loyable/qualification/market-contact.test.mjs'
       - 'docs/loyable/qualification/marketplace-responsive-review.mjs'
       - '.github/workflows/loyable-marketplace-review.yml'
+      - 'docs/loyable/qualification/n1-browser.mjs'
 permissions:
   contents: read
 jobs:
@@ -34,6 +35,13 @@ jobs:
         run: apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
       - name: Browser responsive review
         run: node docs/loyable/qualification/marketplace-responsive-review.mjs
+      - name: Existing owner browser journey (Kanban branch only)
+        if: github.ref_name == 'work/loyable-web-kanban-20261204'
+        run: |
+          (cd apps/web/loyable && npx vite preview --host 127.0.0.1 --port 4173) > /tmp/loyable-owner-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          node docs/loyable/qualification/n1-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
