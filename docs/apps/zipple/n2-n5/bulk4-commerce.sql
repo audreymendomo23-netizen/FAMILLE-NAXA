@@ -345,7 +345,7 @@ alter table public.zp_delivery_sms_inbox enable row level security;
 revoke all on public.zp_delivery_sms_devices,public.zp_delivery_sms_inbox from public,anon,authenticated;
 grant select,insert,update on public.zp_delivery_sms_devices to service_role;
 grant select,insert on public.zp_delivery_sms_inbox to service_role;
-alter table public.zp_delivery_payment_evidence add column inbox_id uuid unique references public.zp_delivery_sms_inbox(id),add check(inbox_id is null or source='sms_receiver');
+alter table public.zp_delivery_payment_evidence add column inbox_id uuid unique references public.zp_delivery_sms_inbox(id),add column guest_declared boolean not null default false,add check(inbox_id is null or source='sms_receiver'),add check(not guest_declared or source='shared_sms');
 -- One eligible payer declaration and one eligible credit event; ambiguous matches never auto-confirm.
 create function public.zp_delivery_attach_received_sms(p_intent uuid) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
 declare i public.zp_delivery_payment_intents;p public.zp_delivery_payment_evidence;v public.zp_delivery_sms_inbox;existing public.zp_delivery_payment_evidence;n int;begin
@@ -413,7 +413,7 @@ declare g public.zp_delivery_public_sessions;r public.zp_delivery_public_request
  if ref is null or ref!~'^[A-Z0-9]{5,120}$' or amt is distinct from i.expected_xaf or proof_hash is null or proof_hash!~'^[0-9a-f]{64}$' or (i.channel='orange_money' and (payer is null or payer!~'^[0-9]{9}$')) or (i.channel='mtn_momo' and (merchant is distinct from right(i.merchant_phone,9) or provider_at is null)) or (merchant is not null and merchant is distinct from right(i.merchant_phone,9)) or provider_at>clock_timestamp()+interval '5 minutes' or provider_at<i.created_at-interval '5 minutes' then raise exception 'INVALID_INPUT';end if;
  select * into p from public.zp_delivery_payment_evidence where intent_id=i.id and source='shared_sms';
  if p.id is not null then if (p.reference,p.amount_xaf,p.sms_sha256,p.payer_tail,p.merchant_tail) is distinct from (ref,amt,proof_hash,payer,merchant) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
- else insert into public.zp_delivery_payment_evidence(intent_id,source,channel,reference,amount_xaf,sms_sha256,payer_tail,merchant_tail,occurred_at) values(i.id,'shared_sms',i.channel,ref,amt,proof_hash,payer,merchant,coalesce(provider_at,clock_timestamp())) on conflict do nothing;if not found then raise exception 'IDEMPOTENCY_CONFLICT';end if;end if;
+ else insert into public.zp_delivery_payment_evidence(intent_id,source,channel,reference,amount_xaf,sms_sha256,payer_tail,merchant_tail,occurred_at,guest_declared) values(i.id,'shared_sms',i.channel,ref,amt,proof_hash,payer,merchant,coalesce(provider_at,clock_timestamp()),true) on conflict do nothing;if not found then raise exception 'IDEMPOTENCY_CONFLICT';end if;end if;
  -- Do not wait for another SMS: caller can poll read/status, receiver can also attach.
  return jsonb_build_object('status','declaration_received','intent_id',i.id);
  elsif p_action='status' then
@@ -457,7 +457,7 @@ declare q public.zp_delivery_missions;c public.zp_delivery_payment_confirmations
  if c.id is not null then
  select exists(select 1 from public.zp_delivery_payment_evidence e join public.zp_delivery_sms_inbox x on x.id=e.inbox_id where e.id=c.merchant_evidence and e.source='sms_receiver' and x.org_id=q.org_id and x.site_id=q.site_id) into trusted;
  if not trusted or q.cash_declared_at is not null or new.method is distinct from c.channel or new.reference is distinct from c.reference or new.amount_xaf is distinct from c.amount_xaf then raise exception 'SALE_NOT_SETTLEABLE';end if;
- elsif q.cash_declared_at is null or new.method is distinct from 'cash' or new.amount_xaf is distinct from q.cash_declared_xaf then raise exception 'SALE_NOT_SETTLEABLE';end if;
+ elsif exists(select 1 from public.zp_delivery_payment_intents pi join public.zp_delivery_payment_evidence pe on pe.intent_id=pi.id where pi.mission_id=q.id and pe.guest_declared) or q.cash_declared_at is null or new.method is distinct from 'cash' or new.amount_xaf is distinct from q.cash_declared_xaf then raise exception 'SALE_NOT_SETTLEABLE';end if;
  return new;
 end $f$;
 create trigger zp_delivery_cash_guard before insert on public.zp_cash_receipts for each row execute function public.zp_delivery_cash_guard();
@@ -633,7 +633,7 @@ declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uui
  why:=trim(coalesce(p_payload->>'reason',''));if length(why) not between 5 and 200 then raise exception 'INVALID_INPUT';end if;
  update public.zp_delivery_missions set incident_resolved_at=clock_timestamp() where id=q.id;next_state:=q.state;
  elsif p_action='mission_cash_declare' then
- if exists(select 1 from public.zp_delivery_payment_intents i join public.zp_delivery_payment_confirmations c on c.intent_id=i.id where i.mission_id=q.id) then raise exception 'SALE_NOT_SETTLEABLE';end if;
+ if exists(select 1 from public.zp_delivery_payment_intents i join public.zp_delivery_payment_confirmations c on c.intent_id=i.id where i.mission_id=q.id) or exists(select 1 from public.zp_delivery_payment_intents i join public.zp_delivery_payment_evidence e on e.intent_id=i.id where i.mission_id=q.id and e.guest_declared) then raise exception 'SALE_NOT_SETTLEABLE';end if;
  if q.order_id is null or q.courier_id is distinct from m.id or q.state<>'handed_over' or (p_payload->>'amount_xaf')::bigint is distinct from q.total_xaf or q.cash_declared_at is not null then raise exception 'INVALID_TRANSITION';end if;
  update public.zp_delivery_missions set cash_declared_at=clock_timestamp(),cash_declared_xaf=q.total_xaf where id=q.id;
  next_state:=q.state;
