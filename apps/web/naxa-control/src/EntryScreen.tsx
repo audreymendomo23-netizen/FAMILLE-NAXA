@@ -86,6 +86,7 @@ const managedMessages={
  'ff-CM':['Konte udditii walla finnde temporaire timmii. Jokkondir e jiiloowo maa.','Waylugol tabitaaka. Jokkondir e jiiloowo maa.','Finnde waylaama. Naatu kadi e finnde maa.'],
  ar:['الحساب محظور أو انتهت صلاحية كلمة المرور المؤقتة. اتصل بالمسؤول.','لم يتم تأكيد التغيير. اتصل بالمسؤول قبل المحاولة مرة أخرى.','تم تغيير كلمة المرور. سجّل الدخول مجدداً بكلمة مرورك الشخصية.']
 } as const;
+const googleWords={fr:['Se connecter avec Google','Connexion Google non confirmée. Utilisez uniquement votre identité administrateur habilitée.'],en:['Sign in with Google','Google sign-in not confirmed. Use your authorized administrator identity.'],'ff-CM':['Naatu e Google','Naatgol Google tabitinaaka. Huutoro konte jiiloowo yamiraaɗo.'],ar:['تسجيل الدخول باستخدام Google','لم يتم تأكيد الدخول باستخدام Google. استخدم هوية المسؤول المخولة فقط.']} as const;
 export function EntryScreen(p:any){
  const [locale,L]=useState<keyof typeof words>('fr'),[dark,D]=useState(()=>window.matchMedia('(prefers-color-scheme: dark)').matches),[show,V]=useState(false);
  const w=words[locale];
@@ -104,7 +105,7 @@ export function EntryScreen(p:any){
        <label>{w[2]}<span className="my-field"><Icon kind="user"/><input type="email" value={p.email} onChange={e=>p.setEmail(e.target.value)} autoComplete="username" required/></span></label>
        <div className="my-password-row"><label htmlFor="my-password">{w[3]}</label><span className="my-field my-password"><Icon kind="lock"/><input id="my-password" type={show?'text':'password'} value={p.password} onChange={e=>p.setPassword(e.target.value)} autoComplete="current-password" required/><button type="button" className="my-password-toggle" aria-label={show?w[7]:w[6]} aria-pressed={show} onClick={()=>V(x=>!x)}><Icon kind={show?'eye-off':'eye'}/></button></span></div>
        <button className="my-submit" disabled={p.busy}>{p.busy?w[5]:w[4]}</button>
-      </form><p className="my-security"><Icon kind="shield"/>{w[8]}</p>
+      </form>{p.googleEnabled&&<button type="button" className="my-submit" disabled={p.busy} onClick={p.googleLogin}>{googleWords[locale][0]}</button>}<p className="my-security"><Icon kind="shield"/>{w[8]}</p>
     </>:p.stage==='password'?<PasswordRotation locale={locale} busy={p.busy} rotate={p.rotate} logout={p.logout}/>:<form onSubmit={p.verify}>
       <h1>{p.enrollmentSecret?w[14]:w[13]}</h1>
       {p.enrollmentSecret&&<EnrollmentOptions key={p.factor} secret={p.enrollmentSecret} qr={p.enrollmentQr} locale={locale} name={p.factors.find((f:any)=>f.id===p.factor)?.name??'My NAXA'}/>}
@@ -112,7 +113,7 @@ export function EntryScreen(p:any){
       <label>{w[16]}<input inputMode="numeric" autoComplete="off" dir="ltr" maxLength={6} value={p.code} onChange={e=>p.setCode(e.target.value.replace(/\D/g,'').slice(0,6))} required/></label>
       <button className="my-submit" disabled={p.busy||p.code.length!==6}>{w[17]}</button><button type="button" className="my-cancel" onClick={p.logout}>{w[18]}</button>
     </form>}
-    {p.msg&&<p role="status" className="my-message">{p.msg==='MANAGED_PASSWORD_BLOCKED'?managedMessages[locale][0]:p.msg==='MANAGED_PASSWORD_FAILED'?managedMessages[locale][1]:p.msg==='MANAGED_PASSWORD_CHANGED'?managedMessages[locale][2]:p.msg==='MFA_LOCAL_MATCH'?diagnosticWords[locale][1]:p.msg==='MFA_LOCAL_MISMATCH'?diagnosticWords[locale][0]:p.msg==='MFA_CODE_INVALID'?mfaHelp[locale][2]:p.msg==='MFA_RATE_LIMIT'?mfaHelp[locale][3]:p.msg==='Accès refusé ou service indisponible.'?w[21]:p.msg}</p>}
+    {p.msg&&<p role="status" className="my-message">{p.msg==='GOOGLE_ACCESS_DENIED'?googleWords[locale][1]:p.msg==='MANAGED_PASSWORD_BLOCKED'?managedMessages[locale][0]:p.msg==='MANAGED_PASSWORD_FAILED'?managedMessages[locale][1]:p.msg==='MANAGED_PASSWORD_CHANGED'?managedMessages[locale][2]:p.msg==='MFA_LOCAL_MATCH'?diagnosticWords[locale][1]:p.msg==='MFA_LOCAL_MISMATCH'?diagnosticWords[locale][0]:p.msg==='MFA_CODE_INVALID'?mfaHelp[locale][2]:p.msg==='MFA_RATE_LIMIT'?mfaHelp[locale][3]:p.msg==='Accès refusé ou service indisponible.'?w[21]:p.msg}</p>}
    </section>
   </div>
   <footer className="my-entry-footer"><img src="./my-naxa-logo.svg" alt="My NAXA"/><span>Copyright © 2026 NAXA, All rights reserved</span><img src="./naxa-official.png" alt="NAXA"/></footer>
