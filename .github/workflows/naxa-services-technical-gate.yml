@@ -445,6 +445,31 @@ jobs:
           disable-linux-hw-accel: false
           disable-animations: true
           script: gradle --no-daemon -PNS_ENABLE_BILLING_V23=true -PNS_ENABLE_ATTENDANCE=true -PNS_ENABLE_COMMISSION_RECONCILIATION=true :naxa-services:connectedDebugAndroidTest
+      - name: Verify exact B4-03 native commission instrumented outcomes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          root = Path("apps/android/naxa-services/build/outputs/androidTest-results/connected")
+          expected = {
+              "promoterCanConfigureAllScopesAndRetireWithoutDefaultRate",
+              "nonPromoterCannotReachSettingsOrTransport",
+          }
+          observed = {name: [] for name in expected}
+          for file in sorted(root.rglob("*.xml")):
+              for case in ET.parse(file).getroot().iter("testcase"):
+                  if case.get("classname") != "cm.naxa.naxaservices.CommissionSettingsUiInstrumentedTest":
+                      continue
+                  name = case.get("name")
+                  if name in observed:
+                      observed[name].append(not any(case.find(tag) is not None for tag in ("failure", "error", "skipped")))
+          for name, outcomes in sorted(observed.items()):
+              if outcomes != [True]:
+                  raise SystemExit(f"B4-03 native evidence missing, duplicate, skipped or failed: {name}")
+              print(f"PASS B4-03 native Compose exact test: {name}")
+          print("B4-03 native transport double only; not hosted or canonical RPC evidence.")
+          PY
       - name: Upload debug APK for technical review
         if: ${{ always() && steps.assemble_debug_apk.outcome == 'success' }}
         uses: actions/upload-artifact@v6
