@@ -72,3 +72,40 @@ main.bootik-workspace{max-width:none;width:100%;margin:0;padding:0;background:#f
 .bootik-workspace-status{overflow-wrap:anywhere;color:#052163}
 @media(max-width:800px){.bootik-workspace-layout{grid-template-columns:minmax(0,1fr)}.bootik-workspace-sidebar{padding:8px 12px}.bootik-workspace-nav{display:flex;overflow-x:auto;overscroll-behavior-inline:contain;gap:6px;scrollbar-width:thin}.bootik-workspace-nav a{flex:none;white-space:nowrap;padding:9px 12px}.bootik-workspace-content{padding:16px}.bootik-workspace-header{flex-wrap:wrap;gap:8px}.bootik-workspace-context{flex:1 1 auto;justify-content:flex-end}.bootik-workspace-context select{max-width:160px}}
 @media(max-width:420px){.bootik-workspace-brand img{width:44px}.bootik-workspace-brand small{display:none}.bootik-role-label{display:none}.bootik-workspace-content{padding:12px}.bootik-workspace article{padding:14px}}
+
+/* D3.1: closer to LOYABLE access screens, BOOTIK identity and original photo retained. */
+main.bootik-public{--access-ink:#052163;--access-muted:#344865;--access-panel:rgba(255,255,255,.70);--access-field:rgba(255,255,255,.94);--access-border:#8b9bb5}
+main.bootik-public[data-public-theme=dark]{--access-ink:#f0f4ff;--access-muted:#d7e0f0;--access-panel:rgba(15,27,44,.82);--access-field:rgba(28,42,61,.97);--access-border:#8291a8}
+.bootik-public .bootik-public-top{gap:0;align-items:center;justify-self:end;width:auto;margin:16px clamp(16px,4vw,48px) 0;padding:0 8px;background:#052163;color:#fff;border-radius:4px}
+.bootik-public .bootik-language{background:none;padding:0;gap:5px}
+.bootik-public .bootik-language select{min-height:44px}
+.bootik-public .bootik-theme-toggle{display:grid;place-items:center;width:44px;min-height:44px;padding:0;color:#fff;background:transparent;border:0;border-left:1px solid #ffffff59;border-radius:0}
+.bootik-public .bootik-public-top :is(button,select):focus-visible{outline:2px solid #fc7820;outline-offset:2px}
+.bootik-public-center{grid-template-columns:minmax(0,1fr) minmax(0,420px) minmax(0,1fr);column-gap:clamp(12px,3vw,40px);padding:24px clamp(16px,4vw,48px)}
+.bootik-public .bootik-access-panel{grid-column:2;grid-row:1;width:100%;max-width:420px;padding:clamp(20px,3vw,32px);background:var(--access-panel);color:var(--access-ink);backdrop-filter:blur(36px);-webkit-backdrop-filter:blur(36px)}
+.bootik-public h1,.bootik-public .bootik-access-panel label,.bootik-public .bootik-text-action,.bootik-public .bootik-plan-price,.bootik-public summary,.bootik-public .bootik-public-status{color:var(--access-ink)}
+.bootik-public .bootik-access-intro{color:var(--access-muted)}
+.bootik-public .bootik-access-panel :is(input,select){background:var(--access-field);color:var(--access-ink);border-color:var(--access-border);min-height:54px;border-radius:10px}
+.bootik-public .bootik-access-panel select option{background:var(--access-field);color:var(--access-ink)}
+.bootik-public .bootik-login-field{display:grid;gap:5px;margin:10px 0}
+.bootik-public .bootik-field-control{position:relative;display:block}
+.bootik-public .bootik-field-control>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--access-muted);pointer-events:none}
+.bootik-public .bootik-field-control input{padding-left:43px}
+.bootik-public .bootik-password-field{position:relative}
+.bootik-public .bootik-password-field input{padding-right:54px}
+.bootik-public .bootik-password-toggle{position:absolute;right:6px;bottom:5px;display:grid;place-items:center;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;background:transparent;color:var(--access-muted);border-radius:7px}
+.bootik-public .bootik-primary{min-height:54px;border-radius:10px;margin:14px 0 4px}
+.bootik-public .bootik-public-links{border-top-color:var(--access-border)}
+.bootik-public .bootik-access-panel :is(button,input,select,summary):focus-visible{outline-color:var(--access-ink)}
+.bootik-public .bootik-home-tip{grid-row:1;grid-column:1;align-self:center;margin:0;max-width:100%;min-width:0;color:#fff;font-size:clamp(1.4rem,2.8vw,2.8rem);line-height:1.18;font-weight:650;text-shadow:0 2px 5px #000,0 0 16px #000b;text-wrap:balance;overflow-wrap:anywhere;pointer-events:none;animation:bootik-tip-in 1200ms ease both}
+.bootik-public .bootik-home-tip[data-side=right]{grid-column:3;text-align:right}
+.bootik-public .bootik-home-tip[data-position=end]{align-self:end}
+@keyframes bootik-tip-in{from{opacity:0}to{opacity:1}}
+.bootik-public .bootik-public-footer{background:transparent;color:#fff;text-shadow:0 1px 4px #000,0 0 9px #000;padding:12px clamp(16px,4vw,48px) 18px}
+.bootik-public .bootik-public-footer img{max-width:120px;max-height:42px}
+.bootik-public .bootik-public-footer img:last-child{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}
+@media(max-width:860px){.bootik-public-center{grid-template-columns:minmax(0,1fr);row-gap:18px}.bootik-public .bootik-access-panel{grid-column:1;grid-row:1;justify-self:center}.bootik-public .bootik-home-tip,.bootik-public .bootik-home-tip[data-side=right]{grid-column:1;grid-row:2;justify-self:center;text-align:center;font-size:clamp(1.1rem,3vw,1.65rem);max-width:420px;min-height:2.6em}.bootik-public .bootik-public-footer img{max-width:65px;max-height:32px}}
+@media(max-width:480px){.bootik-public .bootik-public-top{margin:12px 16px 0}.bootik-public-center{padding:16px 16px 20px}.bootik-public .bootik-access-panel{padding:20px}}
+@media(prefers-reduced-motion:reduce){.bootik-public .bootik-home-tip{animation:none}}
+@media(prefers-reduced-transparency:reduce){.bootik-public .bootik-access-panel{background:#fff;backdrop-filter:none}.bootik-public[data-public-theme=dark] .bootik-access-panel{background:#17283c}}
+@supports not (backdrop-filter:blur(36px)){.bootik-public .bootik-access-panel{background:#fff}.bootik-public[data-public-theme=dark] .bootik-access-panel{background:#17283c}}
