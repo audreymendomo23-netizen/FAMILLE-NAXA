@@ -76,12 +76,12 @@ begin
  insert into verified_facts(group_id,member_id,dimension,source_id,positive,occurred_at)
  select g,u,'contribution',o.id,true,c.closed_at from public.cz_b2_obligations o join public.cz_b2_cycles c on c.id=o.cycle_id
  where c.group_id=g and c.state='closed' and c.closed_at is not null and o.member_id=u
- and (select coalesce(sum(d.amount_xaf),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and d.verified_at is not null)>=o.amount_xaf
+ and (select coalesce(sum(public.cz_b2_net_amount(d.id,d.amount_xaf)),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and d.verified_at is not null)>=o.amount_xaf
  on conflict do nothing;
  insert into verified_facts(group_id,member_id,dimension,source_id,positive,occurred_at)
  select g,u,'deadline',o.id,true,c.closed_at from public.cz_b2_obligations o join public.cz_b2_cycles c on c.id=o.cycle_id
  where c.group_id=g and c.state='closed' and c.closed_at is not null and o.member_id=u
- and (select coalesce(sum(d.amount_xaf),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and d.verified_at::date<=o.due)>=o.amount_xaf
+ and (select coalesce(sum(public.cz_b2_net_amount(d.id,d.amount_xaf)),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and (d.verified_at at time zone 'Africa/Douala')::date<=o.due)>=o.amount_xaf
  on conflict do nothing;
  insert into verified_facts(group_id,member_id,dimension,source_id,positive,occurred_at)
  select g,u,'turn',t.id,true,t.acknowledged_at from public.cz_b2_turns t join public.cz_b2_cycles c on c.id=t.cycle_id
@@ -98,8 +98,8 @@ begin
  select x.dimension,x.positive,(f.weights->>x.dimension)::numeric w from verified_facts x
  where x.member_id=u and (personal or x.group_id=g) and x.occurred_at>=now()-make_interval(days=>f.window_days)
  and f.weights ? x.dimension and not exists(select 1 from trust_corrections c where c.fact_id=x.id)
- and (x.dimension not in ('contribution','deadline') or exists(select 1 from public.cz_b2_obligations o where o.id=x.source_id and (select coalesce(sum(d.amount_xaf),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and d.verified_at is not null and (x.dimension='contribution' or d.verified_at::date<=o.due))>=o.amount_xaf))
- and (x.dimension<>'commitment' or exists(select 1 from public.cz_b2_obligations o where o.id=x.source_id and (select coalesce(sum(d.amount_xaf),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and d.verified_at is not null)>=o.amount_xaf))
+ and (x.dimension not in ('contribution','deadline') or exists(select 1 from public.cz_b2_obligations o where o.id=x.source_id and (select coalesce(sum(public.cz_b2_net_amount(d.id,d.amount_xaf)),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and d.verified_at is not null and (x.dimension='contribution' or (d.verified_at at time zone 'Africa/Douala')::date<=o.due))>=o.amount_xaf))
+ and (x.dimension<>'commitment' or exists(select 1 from public.cz_b2_obligations o where o.id=x.source_id and (select coalesce(sum(public.cz_b2_net_amount(d.id,d.amount_xaf)),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and d.verified_at is not null)>=o.amount_xaf))
  and (x.dimension<>'discipline' or exists(select 1 from records rr where rr.id=x.source_id and rr.state='closed'))
  ), by_dim as (select dimension,count(*) n,sum(case when positive then 1 else 0 end) good,max(w) w from eligible group by dimension)
  select coalesce(sum(bd.n),0),case when coalesce(sum(bd.w),0)>0 then round(1000*sum(bd.w*bd.good/bd.n)/sum(bd.w),2) else null end,coalesce(jsonb_object_agg(bd.dimension,jsonb_build_object('facts',bd.n,'positive',bd.good,'weight',bd.w)),'{}') into n,v,components from by_dim bd;
@@ -236,7 +236,7 @@ begin
  if not exists(select 1 from public.cz_b2_cycles cy join public.cz_b2_parts pp on pp.cycle_id=cy.id where cy.id=eid and cy.group_id=g and cy.state='closed' and cy.closed_at is not null and pp.member_id=u) then raise exception 'not_verified_closed_cycle';end if;
  select jsonb_build_object('cycle_id',cy.id,'rules_version',cy.rules_version,'member_id',u,'issuer',p_actor,'closed_at',cy.closed_at,
  'obligations',(select count(*) from public.cz_b2_obligations o where o.cycle_id=eid and o.member_id=u),
- 'paid_on_time',(select count(*) from public.cz_b2_obligations o where o.cycle_id=eid and o.member_id=u and (select coalesce(sum(x.amount_xaf),0) from public.cz_b2_declarations x where x.obligation_id=o.id and x.state='confirmed' and x.verified_at::date<=o.due)>=o.amount_xaf),
+ 'paid_on_time',(select count(*) from public.cz_b2_obligations o where o.cycle_id=eid and o.member_id=u and (select coalesce(sum(public.cz_b2_net_amount(x.id,x.amount_xaf)),0) from public.cz_b2_declarations x where x.obligation_id=o.id and x.state='confirmed' and (x.verified_at at time zone 'Africa/Douala')::date<=o.due)>=o.amount_xaf),
  'honoured_turns',(select count(*) from public.cz_b2_turns x where x.cycle_id=eid and x.member_id=u and x.state='remitted' and x.acknowledged_at is not null),'meetings_attended',(select count(*) from attendance aa join records mm on mm.id=aa.meeting_id join documents dd on dd.record_id in (select id from records where parent_id=mm.id and kind='minutes') where mm.group_id=g and aa.member_id=u and aa.state='present' and mm.payload->>'cycle_id'=eid::text),'notice','Attestation documentaire, aucune garantie financière') into j from public.cz_b2_cycles cy where cy.id=eid;
  j:=j||jsonb_build_object('on_time_percent',case when (j->>'obligations')::int>0 then round(100.0*(j->>'paid_on_time')::int/(j->>'obligations')::int,2) else null end,'issued_at',now());
  insert into certificates(group_id,cycle_id,member_id,issuer,facts,fingerprint) values(g,eid,u,p_actor,j,encode(sha256(convert_to(j::text,'UTF8')),'hex')) on conflict(cycle_id,member_id) do nothing returning id into target;

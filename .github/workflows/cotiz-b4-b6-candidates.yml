@@ -1,0 +1,61 @@
+name: COTIZ B4-B6 — socles candidats isolés
+on:
+  push:
+    branches: [cotiz-b1-closure-20261130]
+    paths:
+      - 'docs/cotiz/b4/candidat-metier/**'
+      - 'docs/cotiz/b5/candidat-metier/**'
+      - 'docs/cotiz/b6/candidat-metier/**'
+      - 'docs/cotiz/qualification-b4-b6/**'
+      - '.github/workflows/cotiz-b4-b6-candidates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: synthetic_fixture_only
+          POSTGRES_DB: cotiz_candidate
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: PostgreSQL isolé, fondations B1 et contrats B4-B6
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+          PGUSER: postgres
+          PGPASSWORD: synthetic_fixture_only
+          PGDATABASE: cotiz_candidate
+        run: |
+          set -euo pipefail
+          psql -X -v ON_ERROR_STOP=1 <<'SQL'
+          create role anon nologin;
+          create role authenticated nologin;
+          create role service_role nologin bypassrls;
+          create schema auth;
+          create table auth.users(id uuid primary key);
+          create table auth.sessions(id uuid primary key,user_id uuid not null references auth.users);
+          create schema storage;
+          create table storage.buckets(id text primary key,name text not null,public boolean,file_size_limit bigint,allowed_mime_types text[]);
+          create table storage.objects(id uuid primary key,bucket_id text references storage.buckets(id));
+          alter table storage.objects enable row level security;
+          SQL
+          base=docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1
+          for m in schema.sql schema-extension.sql private-storage.sql capacity-and-suspended-history.sql invitation-links.sql mandate-integrity.sql; do psql -X -v ON_ERROR_STOP=1 -f "$base/$m"; done
+          psql -X -v ON_ERROR_STOP=1 -f docs/cotiz/b4/candidat-metier/discover.sql
+          psql -X -v ON_ERROR_STOP=1 -f docs/cotiz/b5/candidat-metier/inbox.sql
+          psql -X -v ON_ERROR_STOP=1 -f docs/cotiz/b6/candidat-metier/commercial.sql
+          psql -X -v ON_ERROR_STOP=1 -f docs/cotiz/qualification-b4-b6/contract.sql

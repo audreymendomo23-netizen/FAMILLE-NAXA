@@ -84,7 +84,7 @@ begin
  -- A positive obligation is derived from confirmed, non-contested, fully settled B2 declarations.
  insert into verified_facts(group_id,member_id,dimension,source_id,positive,occurred_at)
  select g,o.member_id,'commitment',o.id,true,c.closed_at from public.cz_b2_obligations o join public.cz_b2_cycles c on c.id=o.cycle_id
- where o.cycle_id=rid and c.closed_at is not null and (select coalesce(sum(d.amount_xaf),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and d.verified_at is not null)>=o.amount_xaf
+ where o.cycle_id=rid and c.closed_at is not null and (select coalesce(sum(public.cz_b2_net_amount(d.id,d.amount_xaf)),0) from public.cz_b2_declarations d where d.obligation_id=o.id and d.state='confirmed' and d.verified_at is not null)>=o.amount_xaf
  on conflict do nothing;
  get diagnostics n=row_count;
  else raise exception 'unknown_action';end if;
