@@ -33,6 +33,8 @@ try{
   else if(p.endsWith('/naxa_control_regional_summary'))data=actor==='staff'?{is_manager:false,items:[]}:null;
   else if(p.endsWith('/naxa_control_operator_list'))data=actor==='admin'?[{user_id:app,display_name:'Commercial Fixture',email:'commercial@example.invalid',active:true,role_code:'commercial',region_code:'LT'}]:[];
   else if(p.endsWith('/naxa_control_regional_register'))data=actor==='admin'?[]:null;
+  else if(p.endsWith('/naxa_control_integration_inventory'))data=actor==='admin'?{version:1,observed_at:'2026-12-04T00:00:00Z',items:[{product:'WIDEMEET',code:'widemeet',app_id:null,registry_status:'unregistered',native_sources:[{relation:'public.wm_accounts',present:true}],kyc_policy_present:null,central_plan_present:null,ba_mapping_present:null,recent_portfolio_projection:null,native_provision_record_present:null}]}:null;
+  else if(p.endsWith('/naxa_control_billing_reconciliation')||p.endsWith('/naxa_control_ba_commissions'))data=[];
   else status=403;
   await route.fulfill({status,headers,body:JSON.stringify(data)});
  });
@@ -60,6 +62,7 @@ try{
   await page.getByRole('button',{name:'Portefeuille clients',exact:true}).click();await page.getByText('Aucune projection canonique disponible. Ce résultat ne signifie pas zéro client.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Notifications',exact:true}).click();await page.getByText('Aucune notification pertinente disponible.',{exact:true}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Commissions BA',exact:true}).count(),0);
+  assert.equal(await page.getByRole('button',{name:'Raccordement des solutions',exact:true}).count(),0);
   await page.getByRole('button',{name:'Supervision régionale',exact:true}).click();
   await page.getByText('Aucun mandat régional attribué.',{exact:true}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Organisation régionale',exact:true}).count(),0);
@@ -73,6 +76,12 @@ try{
  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();
  await login('admin@example.invalid',temporary);await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();
  if(process.env.STAFF_WORKSPACE==='true'){
+  await page.getByRole('button',{name:'Raccordement des solutions',exact:true}).click();
+  await page.getByText('Non inscrite',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Diagnostic abonnements',exact:true}).click();
+  await page.getByText('Aucune intention accessible dans ce registre. Les produits non raccordés ne sont pas comptabilisés.',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Commissions BA',exact:true}).click();
+  await page.getByText('Aucune commission accessible dans ce registre candidat.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Organisation régionale',exact:true}).click();
   await page.getByRole('option',{name:'Commercial Fixture'}).waitFor({state:'attached'});
   await page.getByRole('combobox',{name:'Responsable',exact:true}).selectOption(app);

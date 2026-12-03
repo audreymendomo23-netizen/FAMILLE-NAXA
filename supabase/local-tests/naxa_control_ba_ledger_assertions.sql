@@ -63,5 +63,15 @@ do $$begin begin perform public.naxa_control_ba_commissions(null);raise exceptio
 select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000005',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000005"}',true);
 do $$begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>1 then raise exception 'admin read failed';end if;end $$;
+do $inventory$declare v jsonb:=public.naxa_control_integration_inventory(); r jsonb;begin
+ select x into r from jsonb_array_elements(v->'items')x where x->>'code'='bootik';
+ if r->>'registry_status' is distinct from 'active' or r->>'ba_mapping_present' is distinct from 'true' or r->>'central_plan_present' is distinct from 'true' then raise exception 'inventory central evidence';end if;
+ select x into r from jsonb_array_elements(v->'items')x where x->>'code'='widemeet';
+ if r->>'registry_status' is distinct from 'unregistered' or r->>'app_id' is not null or r->>'ba_mapping_present' is not null then raise exception 'unregistered source conflated';end if;
+ if has_function_privilege('anon','public.naxa_control_integration_inventory()','execute') then raise exception 'anonymous inventory';end if;
+end $inventory$;
+select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000002"}',true);
+do $inventory$begin begin perform public.naxa_control_integration_inventory();raise exception 'finance inventory access';exception when insufficient_privilege then null;end;end $inventory$;
 reset role;
 rollback;

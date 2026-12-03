@@ -37,3 +37,7 @@ Préparer un unique artefact admin-initial avec entrée LOYABLE par défaut et e
 
 ## Méthode architecturale §96
 L'unité de traitement est un lot racine transversal avec cartographie des impacts, invariants, correction serveur + frontend et requalification des recettes historiques ; voir AUDIT_ARCHITECTURAL_M4.md. Ne pas confondre la qualification d'un correctif avec la clôture de tous ses domaines dépendants.
+
+
+## Relevé §97
+M1/M4-B : promotion serveur du lot qualifié §96 (31 tables privées RLS, deux RPC financières), sans ouverture des paiements ni activation produit. M1/M2/M3/M4-A : candidat de diagnostic registre/sources, raccordement des lectures déjà construites et vérification dans recettes historiques. Référentiel RACCORDEMENT_SOURCES_M4.md. M4-B STAFF non publié.

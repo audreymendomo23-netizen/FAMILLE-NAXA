@@ -76,6 +76,7 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_billing_assertions.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_ba_ledger_v1.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_ba_commissions_read_v2.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_integration_inventory_v1.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_ba_ledger_assertions.sql
       - uses: actions/checkout@v4
         with:
@@ -98,7 +99,7 @@ jobs:
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_chat_browser.mjs
       - name: Qualify staged staff-only release and managed password browser flow
         run: |
-          VITE_CONTROL_RELEASE_MODE=staff-initial VITE_CONTROL_STAFF_WORKSPACE=true VITE_CONTROL_REGIONAL_WORKSPACE=true VITE_CONTROL_MANAGED_PASSWORDS=true VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture npm run build --workspace @famille/naxa-control
+          VITE_CONTROL_RELEASE_MODE=staff-initial VITE_CONTROL_STAFF_WORKSPACE=true VITE_CONTROL_REGIONAL_WORKSPACE=true VITE_CONTROL_INTEGRATION_READS=true VITE_CONTROL_MANAGED_PASSWORDS=true VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture npm run build --workspace @famille/naxa-control
           npm exec --workspace @famille/naxa-control -- vite preview --host 127.0.0.1 --port 4175 >/tmp/naxa-control-staff-e2e.log 2>&1 &
           for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4175/ >/dev/null; then break; fi; sleep 1; done
           curl -fsS http://127.0.0.1:4175/ >/dev/null
@@ -112,7 +113,7 @@ jobs:
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_loyable_browser.mjs
       - name: Qualify password-only LOYABLE workspace and actionable form
         run: |
-          VITE_CONTROL_RELEASE_MODE=admin-initial VITE_CONTROL_CLIENT_PROVISION=true VITE_CONTROL_LOYABLE_PASSWORD_ONLY=true VITE_CONTROL_DUAL_WORKSPACE=true VITE_CONTROL_MANAGED_PASSWORDS=true VITE_CONTROL_STAFF_WORKSPACE=true VITE_CONTROL_REGIONAL_WORKSPACE=true VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture npm run build --workspace @famille/naxa-control
+          VITE_CONTROL_RELEASE_MODE=admin-initial VITE_CONTROL_CLIENT_PROVISION=true VITE_CONTROL_LOYABLE_PASSWORD_ONLY=true VITE_CONTROL_DUAL_WORKSPACE=true VITE_CONTROL_MANAGED_PASSWORDS=true VITE_CONTROL_STAFF_WORKSPACE=true VITE_CONTROL_REGIONAL_WORKSPACE=true VITE_CONTROL_INTEGRATION_READS=true VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture npm run build --workspace @famille/naxa-control
           npm exec --workspace @famille/naxa-control -- vite preview --host 127.0.0.1 --port 4177 >/tmp/naxa-control-loyable-password-e2e.log 2>&1 &
           for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4177/ >/dev/null; then break; fi; sleep 1; done
           curl -fsS http://127.0.0.1:4177/ >/dev/null

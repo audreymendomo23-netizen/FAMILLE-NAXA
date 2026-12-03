@@ -16,3 +16,15 @@ export function workspaceScope(d){
  if(d.role!=='administrator'&&apps.some(a=>a[1]!=='active')||planned.some(a=>a[1]!=='planned'||apps.some(x=>x[0]===a[0])))throw Error('INVALID_SCOPE');
  return JSON.stringify([d.role,d.region_code??null,d.territory??null,apps,planned]);
 }
+
+// Evidence is distinct from availability, entitlement, paid sales and exhaustive coverage.
+export function integrationInventory(value){
+ if(value?.version!==1||typeof value.observed_at!=='string'||!Number.isFinite(Date.parse(value.observed_at))||!Array.isArray(value.items))throw Error('INVALID_INVENTORY');
+ const codes=new Set();
+ for(const r of value.items){
+  if(!r||typeof r.product!=='string'||!r.product||!['active','planned','paused','retired','unregistered'].includes(r.registry_status)||!(r.code===null||typeof r.code==='string')||!(r.app_id===null||typeof r.app_id==='string')||(r.registry_status==='unregistered')!==(r.app_id===null)||!Array.isArray(r.native_sources)||!r.native_sources.every(s=>s&&typeof s.relation==='string'&&typeof s.present==='boolean'))throw Error('INVALID_INVENTORY');
+  const key=r.code??r.product;if(codes.has(key))throw Error('INVALID_INVENTORY');codes.add(key);
+  for(const k of ['kyc_policy_present','central_plan_present','ba_mapping_present','recent_portfolio_projection','native_provision_record_present'])if(r[k]!==null&&typeof r[k]!=='boolean')throw Error('INVALID_INVENTORY');
+ }
+ return value;
+}
