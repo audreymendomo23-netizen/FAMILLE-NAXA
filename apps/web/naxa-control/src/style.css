@@ -35,18 +35,31 @@
 .my-entry .my-cancel{width:100%;background:transparent;color:var(--ink);border:1px solid var(--line);margin:8px 0 0}
 .my-entry-panel code{display:block;padding:8px;background:var(--field);overflow-wrap:anywhere;font-size:.82rem;border:1px solid var(--line)}
 .my-entry .my-message{margin:10px 0 0;color:var(--ink);font-weight:700;font-size:.8rem;overflow-wrap:anywhere}
-.my-tip{grid-column:1;grid-row:1;min-width:0;color:#064b32;font-size:clamp(1.3rem,2.6vw,2.45rem);font-weight:750;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance;margin:0;text-shadow:0 0 5px #fff,0 1px 2px #fff;pointer-events:none;animation:my-tip-in 1200ms ease both}
-.my-tip[data-side=right]{grid-column:3;text-align:end}
+.my-tip{grid-area:1/1;min-width:0;color:#064b32;font-size:clamp(1.3rem,2.6vw,2.45rem);font-weight:750;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance;margin:0;text-shadow:0 0 5px #fff,0 1px 2px #fff;pointer-events:none}
+.my-tip-zone{grid-column:1;grid-row:1;display:grid;align-self:stretch;min-width:0;min-height:0;pointer-events:none;align-items:start}
+.my-tip-zone[data-side=right]{grid-column:3;text-align:end}
+.my-tip-zone[data-position=center]{align-items:center}
+.my-tip-zone[data-position=end]{align-items:end}
+.my-tip-stack{display:grid;min-width:0;width:100%}
+.my-tip-hidden{visibility:hidden;opacity:0}
+.my-tip-current{visibility:visible;animation:my-tip-in 1200ms ease both}
 .my-entry[data-theme=dark] .my-tip{color:#fff;text-shadow:0 1px 4px #000,0 0 8px #000}
 .my-entry-footer{direction:ltr;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);align-items:center;gap:10px;text-align:center;font-size:.7rem;color:var(--ink)}
 .my-entry-footer img{width:min(100%,135px);height:auto;display:block;justify-self:start}
 .my-entry-footer img:last-child{width:min(100%,115px);justify-self:end}
 .my-entry-footer span{overflow-wrap:anywhere}
 @keyframes my-tip-in{from{opacity:0}to{opacity:1}}
-@media(max-width:860px){.my-entry-center{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:16px}.my-entry .my-entry-panel{grid-column:1;grid-row:1;justify-self:center}.my-tip,.my-tip[data-side=right]{grid-column:1;grid-row:2;justify-self:center;text-align:center;max-width:340px;min-height:2.5em;font-size:1.15rem}.my-background{padding:8px;object-position:center 39%}}
+@media(max-width:860px){.my-entry-center{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:16px}.my-entry .my-entry-panel{grid-column:1;grid-row:1;justify-self:center}.my-tip-zone,.my-tip-zone[data-side=right]{grid-column:1;grid-row:2;justify-self:stretch;align-items:center;text-align:start;min-height:3em}.my-tip-zone[data-side=right]{text-align:end}.my-tip{font-size:clamp(1rem,3.6vw,1.25rem)}.my-background{padding:8px;object-position:center 39%}}
 @media(max-width:480px){.my-entry{padding:12px 14px;gap:14px}.my-entry .my-entry-panel{max-width:320px;padding:16px 18px}.my-entry-footer{font-size:.62rem;gap:6px}}
 @media(prefers-reduced-motion:reduce){.my-tip{animation:none}}
 @media(prefers-reduced-transparency:reduce){.my-entry .my-entry-panel{background:#fff;backdrop-filter:none}.my-entry[data-theme=dark] .my-entry-panel{background:#183b2d}}
 @supports not (backdrop-filter:blur(36px)){.my-entry .my-entry-panel{background:#fff}.my-entry[data-theme=dark] .my-entry-panel{background:#183b2d}}
 
 .my-password-row>label{display:block}
+
+/* The reserved text track never intersects the credential/MFA panel. */
+.my-entry-center,.my-tip-zone,.my-tip-stack{max-width:100%}
+.my-entry-panel,.my-entry-footer,.my-entry-top{min-width:0}
+.my-entry-top select{min-width:0}
+@media(max-width:360px){.my-entry{padding-inline:10px}.my-entry .my-entry-panel{padding-inline:14px}.my-entry-top select{max-width:125px}}
+@media(prefers-reduced-motion:reduce){.my-tip-current{animation:none}}

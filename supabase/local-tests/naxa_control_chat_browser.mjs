@@ -51,6 +51,35 @@ const browser=await chromium.launch({headless:true});try{
  await cp.goto('http://127.0.0.1:4173/');await cp.locator('#chat-launch').click();await cp.getByRole('button',{name:'Envoyer',exact:true}).waitFor();
  await cp.locator('#chat-product').selectOption('zipple');await cp.locator('#chat-message').fill('Bonjour, besoin d’aide ZIPPLE');await cp.getByRole('button',{name:'Envoyer',exact:true}).click();
  await cp.getByText('Message enregistré. Un agent pourra vous répondre ici.',{exact:true}).waitFor();
+ const layout=await agent.newPage();
+ await layout.clock.install();
+ await layout.goto('http://127.0.0.1:4174/');
+ await layout.locator('.my-tip-current').waitFor();
+ async function assertLayout(width,height){
+  await layout.setViewportSize({width,height});
+  const b=await layout.evaluate(()=>{
+   const panel=document.querySelector('.my-entry-panel').getBoundingClientRect(),tip=document.querySelector('.my-tip-current').getBoundingClientRect(),zone=document.querySelector('.my-tip-zone').getBoundingClientRect();
+   return {overlap:panel.left<tip.right&&panel.right>tip.left&&panel.top<tip.bottom&&panel.bottom>tip.top,overflow:document.documentElement.scrollWidth>innerWidth+1,panelWidth:panel.width,tipBelow:zone.top>=panel.bottom-1};
+  });
+  assert.equal(b.overlap,false,'text intersects login panel at '+width);
+  assert.equal(b.overflow,false,'horizontal overflow at '+width);
+  assert.ok(b.panelWidth<=341);
+  if(width<=860)assert.equal(b.tipBelow,true);
+ }
+ for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1440,900]])await assertLayout(width,height);
+ const seen=new Set();let slot=null;
+ for(let i=0;i<16;i++){
+  const text=await layout.locator('.my-tip-current').textContent(),nextSlot=await layout.locator('.my-tip-zone').getAttribute('data-slot');
+  assert.ok(!seen.has(text),'phrase repeated before cycle complete');seen.add(text);
+  if(slot!==null)assert.notEqual(nextSlot,slot);
+  slot=nextSlot;
+  await assertLayout(1440,900);await assertLayout(390,844);
+  if(i<15)await layout.clock.fastForward(6000);
+ }
+ await layout.getByRole('combobox',{name:'Langue'}).selectOption('ar');
+ await assertLayout(320,568);await assertLayout(1024,768);
+ await layout.close();
+ console.log('MY_NAXA_ENTRY_LAYOUT_PASS: 16 unique rotating messages, 5 viewports, RTL, no overlap or horizontal overflow');
  await ap.goto('http://127.0.0.1:4174/');await ap.getByLabel('Identifiant').fill('fixture@example.invalid');await ap.getByLabel('Mot de passe',{exact:true}).fill('test-only-password');await ap.getByRole('button',{name:'Afficher le mot de passe'}).click();assert.equal(await ap.getByLabel('Mot de passe',{exact:true}).getAttribute('type'),'text');await ap.getByRole('button',{name:'Masquer le mot de passe'}).click();assert.equal(await ap.getByLabel('Mot de passe',{exact:true}).getAttribute('type'),'password');await ap.getByRole('button',{name:'Se connecter'}).click();
  await ap.getByLabel('Code de sécurité').fill('123456');await ap.getByRole('button',{name:'Vérifier'}).click();
  await ap.getByRole('button',{name:'Livechat',exact:true}).click();await ap.getByRole('button',{name:/ZIPPLE —/}).click();

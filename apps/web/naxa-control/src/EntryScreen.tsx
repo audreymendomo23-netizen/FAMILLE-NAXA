@@ -5,17 +5,45 @@ const words={
  'ff-CM':['Nokku golle maa','Naatu e nokku golle maa.','Innol','Finnde','Naatu','Naatude…','Hollu finnde','Suuɗu finnde','Naatirgal golle koolniingal','Ɗemngal','No mbaydi','Nokku golle maa NAXA.','Reenu finnde maa.','Ƴeewtagol kisal','Heɓtinir ƴeewtirgal maa','Ƴeewtirgal','Kod kisal','Ƴeewto','Haaytu, yaltu','Feewnitorde carwol ina sokli','Naatirgal alaa.','Naatirgal salaama walla carwol alaa.','Ɓeydu konte My NAXA (NAXA CONTROL) e ƴeewtirgal maa. Huutoro kelal TOTP suturo ngal, naatnu kod limoore jeegom.'],
  ar:['مساحة عملك المهنية','سجّل الدخول إلى مساحة العمل الداخلية.','معرّف المستخدم','كلمة المرور','تسجيل الدخول','جارٍ تسجيل الدخول…','إظهار كلمة المرور','إخفاء كلمة المرور','دخول مهني آمن','اللغة','المظهر','مساحة عملك في NAXA.','حافظ على سرية بيانات الدخول المهنية.','التحقق الأمني','إعداد تطبيق المصادقة','تطبيق المصادقة','رمز الأمان','تحقق','إلغاء وتسجيل الخروج','يلزم إعداد الخدمة','لا يوجد دخول متاح.','تم رفض الدخول أو الخدمة غير متاحة.','أضف حساب My NAXA (NAXA CONTROL في تطبيق المصادقة). استخدم مفتاح TOTP السري وأدخل الرمز المكون من ستة أرقام.']
 } as const;
+const entryTips={
+ fr:['Votre espace de travail NAXA.','Une équipe, une vision commune.','Avançons ensemble, chaque jour.','L’excellence commence par la rigueur.','La confiance se construit par nos actions.','Chaque contribution compte.','La collaboration fait notre force.','Votre engagement fait la différence.','Protégez vos identifiants professionnels.','Ne partagez jamais votre code de sécurité.','Déconnectez-vous après utilisation.','Signalez toute activité inhabituelle.','Utilisez uniquement votre accès personnel.','La confidentialité est notre responsabilité.','La qualité de service est notre priorité.','Grandissons ensemble avec NAXA.'],
+ en:['Your NAXA workspace.','One team, one shared vision.','Moving forward together, every day.','Excellence begins with discipline.','Trust is built through our actions.','Every contribution matters.','Collaboration is our strength.','Your commitment makes a difference.','Keep your professional credentials safe.','Never share your security code.','Sign out after use.','Report any unusual activity.','Use only your personal account.','Confidentiality is our responsibility.','Service quality is our priority.','Grow together with NAXA.'],
+ 'ff-CM':['Nokku golle maa NAXA.','Fedde wootere, anniya gooto.','En njahda yeeso kala ñalawma.','Moƴƴugol golle fuɗɗata e ɗowtanaare.','Hoolaare mahata e golle men.','Kala ballal ina waɗi maana.','Gollondiral woni semmbe men.','Tiinaare maa ina waɗa ceertuɗum.','Reenu finnde maa.','Hoto hokku goɗɗo kod kisal maa.','Yaltu caggal kuutorgol.','Tintin kala huunde nde anndaa.','Huutoro konte maa tan.','Suturo woni ɗowtanaare men.','Moƴƴugol carwol woni ko adii.','En mawnodira e NAXA.'],
+ ar:['مساحة عملك في NAXA.','فريق واحد ورؤية مشتركة.','نتقدم معًا كل يوم.','التميز يبدأ بالانضباط.','نبني الثقة من خلال أعمالنا.','لكل مساهمة قيمة.','التعاون مصدر قوتنا.','التزامك يصنع الفرق.','حافظ على سرية بيانات الدخول المهنية.','لا تشارك رمز الأمان أبدًا.','سجّل الخروج بعد الاستخدام.','أبلغ عن أي نشاط غير معتاد.','استخدم حسابك الشخصي فقط.','السرية مسؤوليتنا.','جودة الخدمة أولويتنا.','ننمو معًا مع NAXA.']
+} as const;
+// Non-repeating random draw. Exhaust the phrase deck before reusing a phrase.
+const chooseOther=(n:number,previous:number)=>{const draw=Math.floor(Math.random()*(n-1));return draw>=previous?draw+1:draw};
+const makeTip=(prev:{index:number,slot:number,remaining:number[]}|null,n:number)=>{
+ const available=prev?.remaining.length?[...prev.remaining]:Array.from({length:n},(_,i)=>i).filter(i=>i!==prev?.index);
+ const index=available.splice(Math.floor(Math.random()*available.length),1)[0];
+ // At narrow widths, slot parity also alternates physical alignment.
+ const slot=prev?chooseOther(3,Math.floor(prev.slot/2))*2+(1-prev.slot%2):Math.floor(Math.random()*6);
+ return {index,slot,remaining:available};
+};
+function EntryTips({locale}:{locale:keyof typeof entryTips}){
+ const phrases=entryTips[locale];
+ const [tip,T]=useState(()=>makeTip(null,phrases.length));
+ useEffect(()=>{
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer:ReturnType<typeof setInterval>|undefined;
+  const sync=()=>{clearInterval(timer);if(!motion.matches&&!document.hidden)timer=setInterval(()=>T(prev=>makeTip(prev,phrases.length)),6000)};
+  sync();motion.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
+  return()=>{clearInterval(timer);motion.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync)};
+ },[phrases.length]);
+ return <div className="my-tip-zone" data-slot={tip.slot} data-side={tip.slot%2===0?'left':'right'} data-position={['start','center','end'][Math.floor(tip.slot/2)]}>
+  <div className="my-tip-stack">{phrases.map((text,i)=><p key={i} className={i===tip.index?'my-tip my-tip-current':'my-tip my-tip-hidden'} aria-hidden={i!==tip.index}>{text}</p>)}</div>
+ </div>
+}
 function Icon({kind}:{kind:'user'|'lock'|'eye'|'eye-off'|'sun'|'moon'|'shield'|'globe'}){return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{kind==='user'?<><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></>:kind==='lock'?<><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></>:kind==='eye'||kind==='eye-off'?<><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{kind==='eye-off'&&<path d="m3 3 18 18"/>}</>:kind==='moon'?<path d="M20.5 15.5A9 9 0 0 1 8.5 3.5a9 9 0 1 0 12 12Z"/>:kind==='sun'?<><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></>:kind==='globe'?<><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></>:<><path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></>}</svg>}
 export function EntryScreen(p:any){
- const [locale,L]=useState<keyof typeof words>('fr'),[dark,D]=useState(()=>window.matchMedia('(prefers-color-scheme: dark)').matches),[show,V]=useState(false),[tip,T]=useState(0);
+ const [locale,L]=useState<keyof typeof words>('fr'),[dark,D]=useState(()=>window.matchMedia('(prefers-color-scheme: dark)').matches),[show,V]=useState(false);
  const w=words[locale];
  useEffect(()=>{V(false)},[p.stage]);
- useEffect(()=>{if(p.stage!=='login')return;const m=window.matchMedia('(prefers-reduced-motion: reduce)');if(m.matches)return;const t=setInterval(()=>T(x=>(x+1)%2),6000);return()=>clearInterval(t)},[p.stage]);
  return <main className="my-entry" data-theme={dark?'dark':'light'} lang={locale} dir={locale==='ar'?'rtl':'ltr'} aria-label="My NAXA">
   <img className="my-background" src="./naxa-official.png" alt="" fetchPriority="high" decoding="async"/>
   <div className="my-entry-top"><label><Icon kind="globe"/><select aria-label={w[9]} value={locale} onChange={e=>L(e.target.value as keyof typeof words)}><option value="fr">Français</option><option value="en">English</option><option value="ff-CM">Fulfulde</option><option value="ar">العربية</option></select></label><button type="button" aria-label={w[10]} aria-pressed={dark} onClick={()=>D(x=>!x)}><Icon kind={dark?'sun':'moon'}/></button></div>
   <div className="my-entry-center">
-   {p.stage==='login'&&p.available&&<p key={tip} className="my-tip" data-side={tip===0?'left':'right'}>{w[11+tip]}</p>}
+   {p.stage==='login'&&p.available&&<EntryTips key={locale} locale={locale}/>}
    <section className="my-entry-panel" aria-label="My NAXA">
     <img className="my-entry-logo" src="./my-naxa-logo.svg" alt="My NAXA"/>
     <span className="my-rule" aria-hidden="true"/>
