@@ -16,3 +16,6 @@ Workflow `naxa-security-hardware.yml`, matrices API 26/35 en parallèle, EDGE et
 
 ## Reprise du 3 décembre 2026
 Le run 46195417708 API 35 n'a pas atteint l'instrumentation : l'émulateur refuse `-accel off` sans `ANDROID_I_WANT_MY_TCG=yes`. Le workflow vérifie l'accélération, conserve le diagnostic, autorise explicitement TCG seulement en repli et augmente le budget de démarrage. Le verdict XML exige exactement les sept cas uniques, sans échec ni saut. Aucun PASS nouveau avant exécution.
+
+### Reprise après c7f2d7bb
+Run 47087771264 : démarrage API 26 et 35 confirmé ; API 26 échoue à installer l'APK (ShellCommandUnresponsiveException), API 35 instrumentation crash avant le premier cas. Edge et caméra restent verts. Précompilation hors émulateur, ressources explicites, attente des services Android, limitation des workers Gradle et collecte du journal crash/system/mémoire. Même sept cas obligatoires, verdict inchangé. Causes applicatives non établies tant que les traces ne sont pas disponibles.

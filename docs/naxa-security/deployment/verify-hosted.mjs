@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+const u = new URL(process.env.SECURITY_HOSTED_ORIGIN ?? "");
+assert.equal(u.protocol, "https:");
+assert.equal(u.origin, process.env.SECURITY_HOSTED_ORIGIN);
+assert.ok(u.hostname === "security.naxa.cm" || u.hostname === "naxa-security-preproduction.pages.dev" || u.hostname.endsWith(".naxa-security-preproduction.pages.dev"), "Unexpected SECURITY host");
+const sha = process.env.GITHUB_SHA;
+assert.match(sha ?? "", /^[0-9a-f]{40}$/);
+const r = await fetch(new URL("/release.json", u), {redirect:"error", cache:"no-store", signal:AbortSignal.timeout(20000)});
+assert.equal(r.status, 200);
+assert.match(r.headers.get("content-type") ?? "", /application\/json/i);
+const v = await r.json();
+assert.equal(v.application, "naxa-security");
+assert.equal(v.commit, sha, "Hosted revision does not match tested revision");
+assert.equal(v.profile, "preproduction");
+console.log("Hosted release identity confirmed", u.origin, sha);

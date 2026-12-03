@@ -1,0 +1,64 @@
+name: NAXA SECURITY — Pages package and hosted qualification
+on:
+  push:
+    branches: ['work/naxa-security-completion-20261128']
+    paths:
+      - 'apps/web/naxa-security/**'
+      - 'docs/naxa-security/deployment/**'
+      - 'docs/naxa-security/contracts/responsive.mjs'
+      - '.github/workflows/naxa-security-pages.yml'
+  workflow_dispatch:
+    inputs:
+      hosted_origin:
+        description: 'HTTPS origin of the deployed SECURITY candidate (optional)'
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.ref == 'refs/heads/work/naxa-security-completion-20261128'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build deployable SECURITY package
+        run: bash docs/naxa-security/deployment/build-pages.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: naxa-security-pages-${{ github.sha }}
+          path: apps/web/naxa-security/dist/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Record publication boundary
+        run: |
+          echo 'Package built only; Cloudflare deployment and authenticated hosted flows are not certified.' >> "$GITHUB_STEP_SUMMARY"
+  hosted:
+    if: github.ref == 'refs/heads/work/naxa-security-completion-20261128' && (inputs.hosted_origin != '' || vars.NAXA_SECURITY_HOSTED_ORIGIN != '')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SECURITY_HOSTED_ORIGIN: ${{ inputs.hosted_origin || vars.NAXA_SECURITY_HOSTED_ORIGIN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node docs/naxa-security/deployment/verify-hosted.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Existing responsive campaign against deployed revision
+        run: node docs/naxa-security/contracts/responsive.mjs
+      - name: Record qualification boundary
+        run: |
+          echo 'Hosted public navigation only. Authenticated remote business and physical hardware are not certified.' >> "$GITHUB_STEP_SUMMARY"
