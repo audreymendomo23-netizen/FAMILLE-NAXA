@@ -123,7 +123,7 @@ class Bulk2LiveDeviceTest {
   click("ERP 360° — gestion complète");click("Revue hors connexion");click("Traitées");awaitText("Revue enregistrée : Stock actualisé, comptage à refaire")
   // Actual Compose UI and persisted Edge response, not a mock view.
   click("Profil")
-  step("profile edit"){val matcher=hasText("Nom affiché",substring=false) and hasSetTextAction();compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};compose.onNode(matcher).performScrollTo().performTextReplacement("Profil ERP natif")}
+  step("profile edit"){val matcher=hasTestTag("zipple-profile-display-name") and hasSetTextAction() and isEnabled();compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};compose.onNode(matcher).performScrollTo();compose.waitForIdle();compose.onNode(matcher).performTextReplacement("Profil ERP natif");compose.waitForIdle()}
   input("Téléphone professionnel","699123456");click("Enregistrer le profil");awaitText("Opération enregistrée")
   click("Support professionnel");input("Intitulé","Ticket ERP natif");input("Description","Demande interne native");click("Catégorie : —");click("Technique");click("Créer");awaitText("Ticket ERP natif · Ouvert")
   click("Ouvrir le dossier");input("Message ou observation","Réponse native");click("Envoyer");awaitText("Opération enregistrée")
