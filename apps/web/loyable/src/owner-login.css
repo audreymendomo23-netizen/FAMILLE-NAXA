@@ -1,46 +1,18 @@
-/* Root professional login only. Shared tenant login primitives are reused;
-   the tenant route, public Marketplace and authenticated workspaces are untouched. */
+/* Owner access only: inherit the complete tenant layout, responsive rules,
+   motion, field dimensions, typography, and panel geometry. */
 .loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen {
   --tenant-navy:#102966;
   --tenant-copper:#FFD400;
   --login-ink:#102966;
   --login-muted:#344865;
-  --login-panel:rgba(255,255,255,.70);
-  --login-field:rgba(255,255,255,.97);
-  --login-border:#9aabc3;
   --focus:#153A96;
-  background:#102966;
-  grid-template-columns:minmax(0,1fr) minmax(0,410px) minmax(0,1fr);
-  grid-template-rows:auto minmax(min-content,1fr) auto;
-  gap:12px;
 }
 .owner-login-screen > .tenant-login-background{object-position:52% center}
-.owner-login-screen::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,41,102,.14),rgba(16,41,102,.08) 50%,rgba(6,17,37,.55));pointer-events:none}
-.loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen > .tenant-login-panel{
-  inline-size:min(100%,410px);max-inline-size:410px;
-  padding:clamp(20px,2.5vw,30px);
-  border-radius:0;backdrop-filter:blur(36px);-webkit-backdrop-filter:blur(36px);
-  border:1px solid rgba(255,255,255,.78);
-}
-.owner-login-screen .tenant-login-brand img{inline-size:auto;max-inline-size:100%;block-size:94px;object-fit:contain;filter:none}
-.owner-login-screen .tenant-login-rule{inline-size:44px;block-size:3px;background:#FFD400;margin-block-end:14px}
-.owner-login-screen .tenant-login-panel>h1{font-size:clamp(1.65rem,3vw,2.15rem)}
-.owner-login-screen .tenant-login-subtitle{font-size:.94rem;margin-block-end:18px}
-.owner-login-screen .tenant-login-panel form{gap:11px}
-.owner-login-screen .tenant-login-panel .tenant-login-field input,.owner-login-screen .tenant-login-panel textarea{min-block-size:52px;border-radius:4px}
-.owner-login-screen .tenant-login-panel textarea{min-block-size:96px}
-.loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen .tenant-login-panel form>button.tenant-login-submit:not(.quiet):not([aria-pressed]){min-block-size:52px;border-radius:4px;background:#FFD400;color:#102966;border-color:#FFD400}
+.owner-login-screen .tenant-login-brand img{inline-size:auto;block-size:clamp(43px,5.7vw,60px);max-inline-size:100%;object-fit:contain}
+.owner-login-screen .tenant-login-rule{background:var(--tenant-copper)}
 .loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen .tenant-login-panel form>button.tenant-login-submit:not(.quiet):not([aria-pressed]):not(:disabled):hover{background:#f2c900;border-color:#f2c900;filter:none}
-.owner-login-screen .tenant-login-panel .tenant-password-toggle.quiet{border-radius:3px}
-.owner-login-screen .tenant-login-status:empty{display:none}
 .owner-login-screen .owner-login-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;border-block-start:1px solid var(--login-border);padding-block-start:10px;margin-block-start:10px}
 .loyable-shell.owner-login-screen .owner-login-links a:not(:has(img)):not(.discovery-link):not([role=button]){color:var(--login-ink);background:transparent;border:0;box-shadow:none;text-shadow:none;padding:5px 0;font-size:.78rem;font-weight:750;text-decoration:underline;min-block-size:32px;display:inline-flex;align-items:center;gap:4px}
-.owner-login-screen .tenant-login-footer-loyable{inline-size:auto;max-block-size:42px;object-fit:contain;filter:none}
-.owner-login-screen .tenant-login-footer-naxa{max-block-size:42px;object-fit:contain}
-.owner-public-services{max-inline-size:1120px;margin:0 auto;padding:clamp(18px,4vw,48px);border:0;background:var(--canvas)}
-.owner-public-services>section{max-inline-size:none}
-:root[data-theme=dark] .loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen{--login-ink:#eef3ff;--login-muted:#d0d8e6;--login-panel:rgba(15,27,44,.70);--login-field:rgba(28,42,61,.97);--login-border:#65768f;--focus:#FFD400}
-@supports not (backdrop-filter:blur(36px)){.loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen>.tenant-login-panel{background:#f9f7f3}:root[data-theme=dark] .loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen>.tenant-login-panel{background:#17283c}}
-@media(max-width:1000px){.loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(min-content,1fr) auto}.owner-login-screen>.tenant-login-panel{grid-column:1;grid-row:2}.owner-login-screen>.tenant-login-footer{grid-row:3}}
-@media(max-width:540px){.loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen{padding:12px;gap:10px}.owner-login-screen .tenant-login-brand img{block-size:78px}.loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen>.tenant-login-panel{padding:18px 16px}.owner-login-screen>.tenant-login-background{object-position:57% center}}
-@media(prefers-contrast:more){.loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen>.tenant-login-panel{background:var(--canvas);color:var(--ink)}}
+.owner-login-screen .tenant-login-footer-loyable{inline-size:auto;max-inline-size:100%;max-block-size:42px;object-fit:contain}
+:root[data-theme=dark] .loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen{--login-ink:#eef3ff;--login-muted:#d0d8e6;--focus:#FFD400}
+@media(max-width:540px){.owner-login-screen>.tenant-login-background{object-position:57% center}}
