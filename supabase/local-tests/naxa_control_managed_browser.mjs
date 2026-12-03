@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE);
 const browser=await chromium.launch({headless:true});
+const origin=process.env.CONTROL_BROWSER_ORIGIN??'http://127.0.0.1:4175';
+const dual=process.env.CONTROL_DUAL_WORKSPACE==='true';
 try{
  const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),page=await ctx.newPage();
  const app='30000000-0000-4000-8000-000000000001',generation='40000000-0000-4000-8000-000000000001',factor='50000000-0000-4000-8000-000000000001';
@@ -10,7 +12,7 @@ try{
  let state='temporary',actor='staff',rotations=0,verified=0,logoutCount=0,workspaceCalls=0;
  await page.route('https://idupfjbkwjcavyisxteo.supabase.co/**',async route=>{
   const req=route.request(),p=new URL(req.url()).pathname,b=req.method()==='POST'?req.postDataJSON():null;
-  const headers={'access-control-allow-origin':'http://127.0.0.1:4175','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,apikey,content-type','content-type':'application/json'};
+  const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,apikey,content-type','content-type':'application/json'};
   if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers});return;}
   let status=200,data={};
   if(p.endsWith('/token')){actor=b.email.startsWith('admin')?'admin':'staff';if(actor==='staff'&&b.password!==(state==='ready'?personal:temporary))status=403;else data={access_token:actor+'-fixture'};}
@@ -35,7 +37,8 @@ try{
   await route.fulfill({status,headers,body:JSON.stringify(data)});
  });
  async function login(email,password){await page.getByLabel('Identifiant').fill(email);await page.getByLabel('Mot de passe',{exact:true}).fill(password);await page.getByRole('button',{name:'Se connecter',exact:true}).click();}
- await page.goto('http://127.0.0.1:4175/');
+ await page.goto(origin+(dual?'/?workspace=staff':'/'));
+ if(dual){const back=page.getByRole('link',{name:'Espace création LOYABLE',exact:true});await back.waitFor();assert.equal(await back.getAttribute('href'),'./');}
  await login('staff@example.invalid',temporary);
  await page.getByRole('heading',{name:'Choisissez votre mot de passe personnel'}).waitFor();
  assert.equal(workspaceCalls,0);

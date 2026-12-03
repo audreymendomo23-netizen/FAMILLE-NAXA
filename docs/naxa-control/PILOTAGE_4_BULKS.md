@@ -29,3 +29,7 @@ Qualification régionale 23f365a0 : run 47222229873 SUCCESS. Registre de départ
 
 ## Relevé 04/12/2026 — §94
 Lot régional M4-A : Auth réelle locale et navigateur verts (47222855005 / 47223316909), schéma régional hébergé installé et contrôlé. M4-B reste ouvert : aucun compte STAFF, aucune solution active du registre, aucune publication STAFF. Maintenir les gates de sécurité et les preuves par périmètre.
+
+
+## Relevé §95 — candidat de livraison conjoint
+Préparer un unique artefact admin-initial avec entrée LOYABLE par défaut et entrée STAFF explicite ?workspace=staff. Activation conditionnée aux flags de déploiement et qualification des deux parcours dans la recette Chromium existante. Aucun contournement du contrôle serveur AAL2 ; publication non effectuée.
