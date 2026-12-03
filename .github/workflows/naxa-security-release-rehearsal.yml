@@ -5,6 +5,7 @@ on:
     paths:
       - 'docs/naxa-security/release-preflight/assemble-delta.py'
       - 'docs/naxa-security/release-preflight/verify-rehearsal.py'
+      - 'docs/naxa-security/release-preflight/preflight.sql'
       - 'docs/naxa-security/release-preflight/manifest.json'
       - '.github/workflows/naxa-security-release-rehearsal.yml'
   workflow_dispatch:

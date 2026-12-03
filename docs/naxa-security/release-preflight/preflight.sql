@@ -92,7 +92,9 @@ with expected_relations(name) as (values
     ('sec_visitor_lifecycle')
 ), observed_relations as (
     select c.relname as name, c.relkind, c.relrowsecurity, coalesce(c.reloptions @> array['security_invoker=true'], false) as security_invoker,
-      has_table_privilege('anon',c.oid,'SELECT') as anon_select, has_table_privilege('authenticated',c.oid,'SELECT') as authenticated_select
+      has_table_privilege('anon',c.oid,'SELECT') as anon_select, has_table_privilege('authenticated',c.oid,'SELECT') as authenticated_select,
+      has_any_column_privilege('anon',c.oid,'SELECT') as anon_column_select,
+      has_any_column_privilege('authenticated',c.oid,'SELECT') as authenticated_column_select
     from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace
     where n.nspname='public' and left(c.relname,4)='sec_' and c.relkind in ('r','p','v','m')
 ), observed_rpcs as (
@@ -106,5 +108,6 @@ select jsonb_build_object(
   'missing_web_rpcs', (select coalesce(jsonb_agg(e.name order by e.name),'[]'::jsonb) from expected_rpcs e where not exists (select 1 from observed_rpcs o where o.name=e.name)),
   'relations', (select coalesce(jsonb_agg(to_jsonb(o) order by o.name),'[]'::jsonb) from observed_relations o),
   'rpcs', (select coalesce(jsonb_agg(to_jsonb(o) order by o.name),'[]'::jsonb) from observed_rpcs o),
+  'media_playback_column_select', coalesce((select has_column_privilege('authenticated',c.oid,'playback_url','SELECT') from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='sec_media_grants'),false),
   'private_schema', exists(select 1 from pg_catalog.pg_namespace where nspname='sec_private')
 ) as security_preflight;

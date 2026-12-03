@@ -7,12 +7,13 @@ assert not v["missing_web_relations"], v["missing_web_relations"]
 assert not v["missing_web_rpcs"], v["missing_web_rpcs"]
 assert v["private_schema"] is True
 for r in v["relations"]:
-    assert not r["anon_select"], r
-    if r["type"] in ("r", "p") and r["authenticated_select"]:
-        assert r["rls"], r
-    if r["type"] == "v" and r["authenticated_select"]:
+    assert not r["anon_select"] and not r["anon_column_select"], r
+    if r["relkind"] in ("r", "p"):
+        assert r["relrowsecurity"], r
+    if r["relkind"] == "v" and r["authenticated_column_select"]:
         assert r["security_invoker"], r
-    assert not (r["type"] == "m" and r["authenticated_select"]), r
+    assert not (r["relkind"] == "m" and r["authenticated_select"]), r
+assert v["media_playback_column_select"] is False, "Direct media URL exposed"
 for f in v["rpcs"]:
     assert not f["anon_execute"], f
 print("SECURITY candidate metadata coverage and SELECT/EXECUTE anonymous denial confirmed; no live certification.")
