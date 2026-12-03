@@ -53,32 +53,32 @@ do $$begin begin perform public.naxa_control_crm_list();raise exception 'finance
 -- M3/M4-A: existing B3 recipe extended for regional interactions.
 select set_config('request.jwt.claim.sub','16000000-0000-4000-8000-000000000001',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"26000000-0000-4000-8000-000000000001"}',true);
-do $begin
+do $$begin
  if not public.naxa_control_regional_configure('16000000-0000-4000-8000-000000000003',array['LT','CE'],array['16000000-0000-4000-8000-000000000002'::uuid],'Fixture regional mandate') then raise exception 'mandate failed';end if;
  begin perform public.naxa_control_regional_configure('16000000-0000-4000-8000-000000000003',array['CE','OU'],array['16000000-0000-4000-8000-000000000002'::uuid],'Invalid scope fixture');raise exception 'wrong region accepted';exception when insufficient_privilege then null;end;
  if jsonb_array_length(public.naxa_control_regional_register())<>1 then raise exception 'register missing';end if;
-end $;
+end $$;
 select set_config('request.jwt.claim.sub','16000000-0000-4000-8000-000000000003',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"26000000-0000-4000-8000-000000000003"}',true);
-do $declare d date:=(now() at time zone 'Africa/Douala')::date;v jsonb;begin
+do $$declare d date:=(now() at time zone 'Africa/Douala')::date;v jsonb;begin
  v:=public.naxa_control_regional_summary(d,d);
  if v->>'is_manager'<>'true' or jsonb_array_length(v->'items')<>2 then raise exception 'manager summary missing';end if;
  if jsonb_array_length(public.naxa_control_crm_list())<>0 then raise exception 'regional raw CRM leaked';end if;
  begin perform public.naxa_control_regional_register();raise exception 'regional admin access';exception when insufficient_privilege then null;end;
  begin perform public.naxa_control_regional_configure('16000000-0000-4000-8000-000000000003',array['LT','CE'],array[]::uuid[],'Unauthorized manager write');raise exception 'manager writes hierarchy';exception when insufficient_privilege then null;end;
-end $;
+end $$;
 select set_config('request.jwt.claim.sub','16000000-0000-4000-8000-000000000002',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"26000000-0000-4000-8000-000000000002"}',true);
-do $declare d date:=(now() at time zone 'Africa/Douala')::date;begin
+do $$declare d date:=(now() at time zone 'Africa/Douala')::date;begin
  if public.naxa_control_regional_summary(d,d)->>'is_manager'<>'false' then raise exception 'ordinary staff promoted';end if;
-end $;
+end $$;
 reset role;
 update naxa_control_private.operator_app_scopes set revoked_at=now() where user_id='16000000-0000-4000-8000-000000000003';
 set local role authenticated;
 select set_config('request.jwt.claim.sub','16000000-0000-4000-8000-000000000003',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"26000000-0000-4000-8000-000000000003"}',true);
-do $declare d date:=(now() at time zone 'Africa/Douala')::date;begin
+do $$declare d date:=(now() at time zone 'Africa/Douala')::date;begin
  if jsonb_array_length(public.naxa_control_regional_summary(d,d)->'items')<>0 then raise exception 'revoked scope leaked';end if;
-end $;
+end $$;
 reset role;
 rollback;
