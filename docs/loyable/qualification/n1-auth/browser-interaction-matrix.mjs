@@ -81,25 +81,29 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
   if(market)assert.equal(await p.locator(`.market-languages button[lang="${locale}"]`).getAttribute("aria-pressed"),"true");else assert.equal(await p.getByLabel("FR / EN / FF / AR",{exact:true}).inputValue(),locale);
   assert.equal(await p.evaluate(()=>innerWidth),size.width);
  }
+ async function ownerNav(p,area){const link=p.locator('.owner-navigation a[href="#loyable-'+area+'"]');if(!(await link.isVisible()))await p.locator(".owner-nav-more").click();await link.click();await p.waitForFunction(x=>location.hash==="#loyable-"+x,area)}
  async function tabs(p,role){
-  const groups=[["transverse","main section[dir][lang] > nav"],["business",".b5-hub[aria-label] > nav"]];
-  const result=[];
-  for(const [group,selector] of groups){
+  const ownerAreas=["overview","housing","tenants","finance","documents","marketplace","maintenance","collaborators","subscription","profile"];
+  const groups=role==="owner"?[["transverse","#loyable-profile section[dir][lang] > nav","profile"],...["marketplace","maintenance","profile"].map(area=>["business","#loyable-"+area+" .b5-hub[aria-label] > nav",area])]:[["transverse","main section[dir][lang] > nav"],["business",".b5-hub[aria-label] > nav"]];
+  const result=role==="owner"?ownerAreas.map((area,i)=>({group:"owner",selector:".owner-navigation",area,i})):[];
+  if(role==="owner")assert.equal(await p.locator(".owner-navigation a").count(),ownerAreas.length);
+  for(const [group,selector,area] of groups){
    const nav=p.locator(selector);const count=await nav.count();
    if(group==="transverse")assert.equal(count,1,"Missing/duplicate transverse navigation");
    else assert.ok(count<=1,"Duplicate business navigation");
    if(!count)continue;
    const buttons=nav.locator(":scope > button");const n=await buttons.count();
    if(group==="transverse")assert.equal(n,3+(role==="owner"?2:0)+(["owner","manager","concierge"].includes(role)?1:0)+(["owner","manager","concierge","publisher","tenant","support"].includes(role)?1:0),"Role menu surface");
-   for(let i=0;i<n;i++)result.push({group,selector,i});
+   for(let i=0;i<n;i++)result.push({group:area&&group==="business"?"business-"+area:group,selector,i,area});
   }
   return result;
  }
  async function activate(p,t){
+  if(t.area)await ownerNav(p,t.area);if(t.group==="owner"){assert.equal(await p.locator('.owner-navigation a[href="#loyable-'+t.area+'"]').getAttribute("aria-current"),"page");return}
   const b=p.locator(t.selector).locator(":scope > button").nth(t.i);
-  await b.waitFor({state:"visible"});const selected=()=>t.group==="business"?b.getAttribute("aria-pressed").then(v=>v==="true"):b.evaluate(x=>!x.classList.contains("quiet"));
+  await b.waitFor({state:"visible"});const selected=()=>t.group.startsWith("business")?b.getAttribute("aria-pressed").then(v=>v==="true"):b.evaluate(x=>!x.classList.contains("quiet"));
   if(!await selected())await b.click();
-  await p.waitForFunction(t=>{const b=document.querySelector(t.selector)?.querySelectorAll(":scope > button")[t.i];return !!b&&(t.group==="business"?b.getAttribute("aria-pressed")==="true":!b.classList.contains("quiet"))},t);
+  await p.waitForFunction(t=>{const b=document.querySelector(t.selector)?.querySelectorAll(":scope > button")[t.i];return !!b&&(t.group.startsWith("business")?b.getAttribute("aria-pressed")==="true":!b.classList.contains("quiet"))},t);
   assert.ok(await selected(),"Menu selection not reflected");
  }
  for(const role of assigned){
@@ -126,7 +130,7 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
    await record(role+"/login","real-auth",async()=>{
     await p.goto(origin+"/");await p.getByLabel(authCopy.fr.login_identifier,{exact:true}).fill(fixture.login);await p.getByLabel(authCopy.fr.password,{exact:true}).fill(fixture.password);
     await p.getByRole("button",{name:authCopy.fr.sign_in,exact:true}).click();
-    await p.locator("main section[dir][lang] > nav").waitFor();
+    await p.locator(role==="owner"?".owner-navigation":"main section[dir][lang] > nav").waitFor();
     assert.ok((await cx.cookies()).some(c=>c.name==="__Host-ly-access"&&c.httpOnly&&c.secure),"No protected session cookie");logged=true;
    });
    if(!logged)continue;
@@ -139,11 +143,11 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
     const prefix=role+"/"+locale+"/"+size.width+"/"+theme;
     let menu=[];
     await record(prefix+"/context","role-context",async()=>{
-     const before=errors.length;await configure(p,locale,size,theme);await p.getByRole("heading",{name:titles[locale][roles.indexOf(role)-1],exact:true}).first().waitFor();menu=await tabs(p,role);assert.ok(menu.length);assert.equal(errors.length,before);
+     const before=errors.length;await configure(p,locale,size,theme);if(role==="owner"){await p.locator(".owner-console-heading h1").waitFor();assert.equal(await p.locator(".owner-console-heading p").innerText(),titles[locale][0])}else await p.getByRole("heading",{name:titles[locale][roles.indexOf(role)-1],exact:true}).first().waitFor();menu=await tabs(p,role);assert.ok(menu.length);assert.equal(errors.length,before);
     });
     for(const t of menu)await record(prefix+"/"+t.group+"/"+t.i,"menu-navigation",async()=>{const before=errors.length;await activate(p,t);assert.equal(errors.length,before)});
     // All ordered pairs once per language, plus all individual menus for each responsive/theme context.
-    if(size.width===390&&theme==="light")for(const from of menu)for(const to of menu){
+    if(size.width===390&&theme==="light")for(const from of menu.filter(t=>t.group!=="owner"))for(const to of menu.filter(t=>t.group!=="owner")){
      if(from.group===to.group&&from.i===to.i)continue;
      await record(prefix+"/pair/"+from.group+from.i+"/"+to.group+to.i,"menu-transition",async()=>{const before=errors.length;await activate(p,from);await activate(p,to);assert.equal(errors.length,before)});
     }

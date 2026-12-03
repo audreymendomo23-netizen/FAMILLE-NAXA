@@ -78,7 +78,7 @@ try{
  await offline.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
  const manifest=await (await pwa.request.get("http://127.0.0.1:4173/manifest.webmanifest")).json();
  assert.equal(manifest.display,"standalone");assert.equal(manifest.scope,"/");
- for(const size of [192,512]){const icon=manifest.icons.find(i=>i.sizes===size+"x"+size);assert.ok(icon);const r=await pwa.request.get("http://127.0.0.1:4173"+icon.src);assert.equal(r.status(),200);assert.match(await r.text(),new RegExp('width="'+size+'"'))}
+ for(const size of [192,512]){const icon=manifest.icons.find(i=>i.sizes===size+"x"+size);assert.ok(icon);const r=await pwa.request.get("http://127.0.0.1:4173"+icon.src);assert.equal(r.status(),200);const bytes=await r.body();assert.equal(bytes.subarray(0,8).toString("hex"),"89504e470d0a1a0a");assert.equal(bytes.readUInt32BE(16),size);assert.equal(bytes.readUInt32BE(20),size)}
  const cached=await offline.evaluate(async()=>{const names=(await caches.keys()).filter(k=>k.startsWith("loyable-shell-"));return (await Promise.all(names.map(async n=>(await (await caches.open(n)).keys()).map(r=>new URL(r.url).pathname)))).flat()});
  assert.ok(cached.includes("/")&&cached.includes("/manifest.webmanifest")&&cached.some(p=>p.startsWith("/assets/")&&p.endsWith(".js")));assert.ok(!cached.some(p=>p.startsWith("/session/")||p.startsWith("/api/")));
  await pwa.setOffline(true);await offline.reload();await offline.getByRole("button",{name:"Se connecter",exact:true}).waitFor();await offline.getByLabel("Identifiant LOYABLE").waitFor();
