@@ -66,6 +66,8 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_notifications_assertions.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_billing_v1.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_billing_assertions.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_ba_ledger_v1.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_ba_ledger_assertions.sql
       - uses: actions/checkout@v4
         with:
           ref: 815e57a9d87a6424a779cd58c0928408f5d5a8df
