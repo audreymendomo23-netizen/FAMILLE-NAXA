@@ -23,7 +23,8 @@ try{
   else if(p.endsWith('/naxa-control-password')){assert.equal(b.action,'rotate');assert.equal(b.generation,generation);assert.equal(b.temporary,temporary);assert.equal(b.password,personal);rotations++;state='ready';data={ok:true};}
   else if(p.endsWith('/naxa_control_dashboard')){workspaceCalls++;if(actor==='admin')data={role:'administrator',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}],accounts:[],organizations:[],decisions:[]};else if(state==='ready')data={role:'commercial',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}]};else status=403;}
   else if(p.endsWith('/naxa_control_session_allowed'))data=true;
-  else if(p.endsWith('/naxa_control_staff_list')||p.endsWith('/naxa_control_password_register'))data=[];
+  else if(p.endsWith('/naxa_control_staff_list'))data=actor==='admin'?[{id:app,display_name:'STAFF Fixture',email:'fixture@example.invalid',status:'pending_identity',role_code:'commercial'}]:[];
+  else if(p.endsWith('/naxa_control_password_register'))data=[];
   else status=403;
   await route.fulfill({status,headers,body:JSON.stringify(data)});
  });
@@ -49,5 +50,16 @@ try{
  await login('admin@example.invalid',temporary);await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();
  await page.getByRole('button',{name:'Comptes internes',exact:true}).click();await page.getByRole('heading',{name:'Comptes internes',exact:true}).waitFor();
  assert.equal(verified,1);assert.equal(await page.getByRole('button',{name:'Reporting CRM',exact:true}).count(),0);
+ await page.getByRole('button',{name:'Créer le compte',exact:true}).click();
+ await page.getByLabel('Mot de passe provisoire',{exact:true}).fill('é'.repeat(37));
+ await page.getByLabel('Confirmer',{exact:true}).fill('é'.repeat(37));
+ assert.equal(await page.getByRole('button',{name:'Confirmer',exact:true}).isDisabled(),true);
+ await page.getByLabel('Mot de passe provisoire',{exact:true}).fill(temporary);
+ await page.getByLabel('Confirmer',{exact:true}).fill('Different-value-123!');
+ await page.getByText('Les mots de passe ne correspondent pas.',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Actualiser',exact:true}).last().click();
+ await page.getByRole('button',{name:'Créer le compte',exact:true}).waitFor();
+ assert.equal(await page.getByLabel('Mot de passe provisoire',{exact:true}).count(),0);
+ assert.equal(rotations,1);
  console.log('MANAGED_STAFF_BROWSER_PASS: forced password change, staff scope, admin MFA and restricted release');
 }finally{await browser.close()}
