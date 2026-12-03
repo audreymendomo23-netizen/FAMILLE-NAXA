@@ -141,6 +141,9 @@ test("B4-018 B4-019 public delivery QR, geofence and unpaid request isolation",a
  assert.equal((await guest("guest_order_read",{order_id:declined.body.data.id},token)).body.data.status,"declined");
  assert.notEqual((await b("connection_write",write("mission_from_request",{public_request_id:declined.body.data.id}))).status,200);
  const pending=await guest("guest_order_create",{...payload,request_id:id()},token);assert.equal(pending.status,200);
+ await ok("catalog_channels",{item_id:item,channels:["counter"]});
+ assert.notEqual((await b("connection_write",write("mission_from_request",{public_request_id:pending.body.data.id}))).status,200);
+ await ok("catalog_channels",{item_id:item,channels:["takeaway"]});
  await ok("connection_write",write("zone_public_off",{zone_id:zone.id}));assert.notEqual((await guest("guest_open",{qr:raw})).status,200);
  assert.notEqual((await b("connection_write",write("mission_from_request",{public_request_id:pending.body.data.id}))).status,200);
  assert.equal(Number(await scalar("select count(*) from zp_orders where site_id=$1",[site])),0);
