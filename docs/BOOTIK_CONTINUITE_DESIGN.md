@@ -19,7 +19,7 @@ Sources : package.json à la racine (workspaces), apps/web/bootik/package.json, 
 | Project name | bootik (proposé, disponibilité à vérifier) |
 | Repository | audreymendomo23-netizen/FAMILLE-NAXA |
 | Production branch | work/bootik-n0-20261126 (proposé, ne pas fusionner main) |
-| Framework preset | Vite |
+| Framework preset | None (choix confirmé par le propriétaire ; build Vite via commande personnalisée) |
 | Root directory | racine du dépôt / (laisser vide si l'interface Cloudflare le demande) |
 | Build command | npm run build --workspace @famille/bootik-web |
 | Build output directory | apps/web/bootik/dist |
@@ -28,7 +28,7 @@ Sources : package.json à la racine (workspaces), apps/web/bootik/package.json, 
 | Domaine Pages | bootik.pages.dev, sous réserve de disponibilité |
 | Domaine personnalisé | bootik.naxa.cm, proposé ; DNS et rattachement à vérifier |
 
-La CI utilise npm install --workspace @famille/bootik-web --include-workspace-root=false --ignore-scripts avant npm run build --workspace @famille/bootik-web. Si l'installation automatique Cloudflare échoue, vérifier d'abord la racine et la résolution des workspaces, puis reproduire explicitement cette commande d'installation en préfixe du build. Ne pas placer de secrets dans VITE_* ; le backend Node/PostgreSQL n'est pas hébergé par le seul build statique Pages. VITE_BOOTIK_API_URL vide utilise une URL relative dans le code ; aucun routage API de production n'est attesté. Pas d'URL fictive, pas de migration Supabase, pas de déploiement ni de changement DNS réalisés sur cette passe. Contrôler accessibilité et protection de l'environnement de prévisualisation avant mise en public.
+La CI utilise npm install --workspace @famille/bootik-web --include-workspace-root=false --ignore-scripts avant npm run build --workspace @famille/bootik-web. Si l'installation automatique Cloudflare échoue, vérifier d'abord la racine et la résolution des workspaces, puis reproduire explicitement cette commande d'installation en préfixe du build. Ne pas placer de secrets dans VITE_* ; le backend Node/PostgreSQL n'est pas hébergé par le seul build statique Pages. VITE_BOOTIK_API_URL vide initialise une chaîne vide dans main.tsx ; session.mjs refuse la connexion et les requêtes autorisées sans URL HTTPS explicite. Aucun routage API de production n'est attesté. Pas d'URL fictive, pas de migration Supabase, pas de déploiement ni de changement DNS réalisés sur cette passe. Contrôler accessibilité et protection de l'environnement de prévisualisation avant mise en public.
 
 ## 3. Règles du chantier design
 - Priorité mobile et usage opérationnel (boutique, caisse, stock, réseau commercial), lisibilité sur petit écran et interactions tactiles.
@@ -43,7 +43,7 @@ La CI utilise npm install --workspace @famille/bootik-web --include-workspace-ro
 | ID | Chantier | Statut |
 |---|---|---|
 | D0 | Créer continuité design ; relever configuration Pages | Documenté ; console et déploiement non vérifiés |
-| D1 | Audit visuel page d'accueil/connexion, deux univers, logo, assets | Ouvert |
+| D1 | Audit visuel page d'accueil/connexion, deux univers, logo, assets | Audit statique de séparation réalisé ; rendu Cloudflare, assets et Android à vérifier |
 | D2 | Proposition direction artistique (logo, couleurs, typographie, photos, footer) | Ouvert, validation propriétaire |
 | D3 | Refonte accueil/connexion et onboarding Web/PWA | À arbitrer |
 | D4 | Refonte navigation et tableau de bord selon profil | À arbitrer |
@@ -52,3 +52,13 @@ La CI utilise npm install --workspace @famille/bootik-web --include-workspace-ro
 
 ## 5. Journal des décisions
 - 03/12/2026 : propriétaire demande un document de continuité design indépendant et ouvre le chantier BOOTIK exclusivement. Commencer par les informations de configuration Cloudflare. Aucun nouveau design validé. Cette création documentaire n'autorise pas de déploiement ou de changement de code.
+
+## 6. Audit D1 — séparation des interfaces Web (03/12/2026)
+Signalement propriétaire : des éléments de plusieurs pages apparaissent sur la page d'accueil. Constat confirmé par lecture de apps/web/bootik/src/main.tsx (L3–12), domain.mjs, FirstUse.tsx, SecurityPanel.tsx, MasterPanel.tsx, CashPanel.tsx, SalesPanel.tsx, PaymentPanel.tsx, EngagementPanel.tsx.
+- Sans session : le même main rend le formulaire Connexion (langues FR/EN/Fulfulde, identifiant, mot de passe, récupération), Offres BOOTIK (univers, plan, durée, prix, essai), Profils métier (14 ou 8 selon le sélecteur) et Modules en construction (14 intitulés). Les deux dernières sections ne sont conditionnées ni par la session ni par un écran. Aucune exposition de données privées authentifiées constatée sur cette seule lecture ; incohérence de navigation et présentation publique de capacités non intégralement qualifiées.
+- Avec session, après première connexion : la rubrique Connexion contient désormais le site actif, la déconnexion, le changement de mot de passe ; Offres reste présent y compris pour staff (activation d'essai désactivée, PaymentPanel retourne null pour staff). Équipe du site hors staff ; sécurité, présence, caisse, stocks/ventes et paiement sont montés sur le même écran avec assistance. MasterPanel agrège catalogue/tiers, achats, finance, pilotage, CRM, crédit, retours, fidélité, RH et engagement. SalesPanel mêle vente, synchronisation et stocks ; ne pas dupliquer les écritures ni supprimer la vente offline.
+- Les 5 liens #overview, #cash, #stock, #security, #assistance sont des ancres, pas des pages ; ils déplacent le scroll mais ne séparent pas les composants. La première connexion et le changement obligatoire de mot de passe ont déjà des retours conditionnels séparés : préserver ces barrières.
+- Recommandation à valider : accueil public focalisé (logo, message, connexion/accès, langues, liens vers offres et aide), récupération dédiée, offres publiques séparées si souhaitées, espaces authentifiés avec écran par rubrique selon univers/rôle/site, abonnement et paiement réservés aux rôles autorisés, profil et sécurité distincts. Retirer seulement le catalogue interne 'Modules en construction' de l'accueil, conserver ses références et composants. Ne pas décider de nouveau branding, de nouveaux tarifs ou de fonctionnalité non approuvée.
+- Préserver le contexte session/site, le panier, la file offline et ses conflits, les intentions de paiement et l'identifiant de demande lors des changements d'écran ; ne jamais contourner les autorisations serveur, ne pas transformer un brouillon ou une preuve déclarée en opération confirmée. La CI browser.test.mjs attend actuellement cinq liens et ancres : adapter la vérification à la navigation réelle sans supprimer les assertions métier ni créer de nouveau dénominateur de recettes. Prévoir contrôle direct/rechargement de page, retour navigateur, déconnexion et rôles.
+- Cloudflare : propriétaire indique preset None et URL HTTPS serveur inconnue ; ne pas inventer de valeur VITE_BOOTIK_API_URL. Accueil statique possible après build ; authentification non testable sur production sans backend.
+Statut : audit statique réalisé, aucun changement de code UI/métier, aucun test ni rendu distant exécuté, aucune validation de design ou de déploiement. Refonte en attente d'arbitrage.
