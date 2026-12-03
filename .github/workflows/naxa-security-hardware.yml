@@ -60,12 +60,13 @@ jobs:
           ANDROID_I_WANT_MY_TCG: ${{ steps.acceleration.outputs.software == 'true' && 'yes' || 'no' }}
         with:
           api-level: ${{ matrix.api }}
-          target: google_apis
+          # API35 framework tests do not need GMS; avoid observed GMS/launcher ANRs under TCG.
+          target: ${{ matrix.api == 35 && 'default' || 'google_apis' }}
           arch: x86_64
           disable-animations: true
           disable-linux-hw-accel: ${{ steps.acceleration.outputs.software }}
           emulator-boot-timeout: 1800
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -cores 2 -memory 3072
+          emulator-options: ${{ matrix.api == 35 && '-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -cores 4 -memory 4096' || '-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -cores 2 -memory 3072' }}
           script: bash docs/naxa-security/contracts/hardware-lab/run-emulator.sh
       - name: Upload evidence and raw test results
         if: always()

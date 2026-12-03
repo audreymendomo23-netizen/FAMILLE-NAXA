@@ -1,0 +1,39 @@
+{
+  "migration": "20261203134228",
+  "name": "naxa_security_atomic_delta_3ec62894_pg17",
+  "source_commit": "3ec62894f84801bbb7ce10608515ceece3105fb1",
+  "bundle_commit": "03f64941be74be5997d6a3bf258b852f74ad1162",
+  "source_sha256": "4865c9ade20c96e5bc020bb636ffe9b50169b23eefc86f10590ec7bea2e77e88",
+  "contracts": 38,
+  "initial_attempt": "42501 SET ROLE; rollback verified 7 relations 0 RPC 0 sec_ roles",
+  "adaptation": [
+    "grant sec_audit_exporter to postgres with set true, inherit true before ownership transfer",
+    "grant sec_audit_exporter to postgres with set false, inherit false after function ACL"
+  ],
+  "postflight": {
+    "expected_relations": "43/43",
+    "expected_rpc": "45/45",
+    "relations": 50,
+    "tables": 46,
+    "rls_tables": 46,
+    "rpc_names": 46,
+    "policies": 54,
+    "anon_read": 0,
+    "anon_rpc": 0,
+    "audit_owner": "sec_audit_exporter",
+    "audit_temporary_set": false,
+    "audit_temporary_inherit": false,
+    "organizations": 0,
+    "sites": 0,
+    "memberships": 0
+  },
+  "negative_scope": {
+    "role": "authenticated",
+    "organizations": 0,
+    "sites": 0,
+    "incidents": 0,
+    "review_queue": 0,
+    "real_auth": false
+  },
+  "scope": "HOSTED_SCHEMA_VERIFIED_NOT_AUTHENTICATED_E2E"
+}

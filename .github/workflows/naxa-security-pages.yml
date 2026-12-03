@@ -13,6 +13,10 @@ on:
         description: 'HTTPS origin of the deployed SECURITY candidate (optional)'
         required: false
         type: string
+      release_sha:
+        description: 'Exact SHA of a published SECURITY package from this branch (optional)'
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -47,13 +51,22 @@ jobs:
     timeout-minutes: 25
     env:
       SECURITY_HOSTED_ORIGIN: ${{ inputs.hosted_origin || vars.NAXA_SECURITY_HOSTED_ORIGIN }}
+      SECURITY_RELEASE_SHA: ${{ inputs.release_sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Validate immutable source revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SECURITY_RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$SECURITY_RELEASE_SHA" HEAD
+          git diff --exit-code "$SECURITY_RELEASE_SHA" HEAD -- apps/web/naxa-security packages/contracts packages/design-system docs/naxa-security/contracts/responsive.mjs
       - run: node docs/naxa-security/deployment/verify-hosted.mjs
       - run: npm install --no-save --ignore-scripts playwright@1.51.1
       - run: npx playwright install --with-deps chromium
