@@ -14,6 +14,7 @@ select set_config('request.jwt.claims','{"aal":"aal2","session_id":"24000000-000
 select set_config('control.test.kyc',public.naxa_control_kyc_create('34000000-0000-4000-8000-000000000001','44000000-0000-4000-8000-000000000001','Fixture client','+237699000000','LT','Douala')::text,true);
 do $$declare c uuid:=current_setting('control.test.kyc')::uuid;begin
  if jsonb_array_length(public.naxa_control_kyc_catalog())<>1 then raise exception 'policy not filtered';end if;
+ if (public.naxa_control_kyc_list()->0->>'app_id') is null or (public.naxa_control_kyc_list()->0->>'app_id') is distinct from (public.naxa_control_kyc_catalog()->0->>'app_id') then raise exception 'KYC product identity missing';end if;
  if public.naxa_control_kyc_create('34000000-0000-4000-8000-000000000001','44000000-0000-4000-8000-000000000001','Fixture client','+237699000000','LT','Douala')<>c then raise exception 'idempotence failed';end if;
  begin perform public.naxa_control_kyc_create(gen_random_uuid(),'44000000-0000-4000-8000-000000000002','Fixture client','+237699000000','LT','Douala');raise exception 'unapproved policy accepted';exception when insufficient_privilege then null;end;
  begin perform public.naxa_control_kyc_create(gen_random_uuid(),'44000000-0000-4000-8000-000000000001','Fixture client','+237699000000','CE','Yaounde');raise exception 'foreign territory accepted';exception when insufficient_privilege then null;end;

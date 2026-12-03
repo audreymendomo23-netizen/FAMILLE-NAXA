@@ -55,4 +55,19 @@ begin
  return true;
 end $$;
 -- Existing invoker wrappers retain their ACLs; private legacy dashboard remains inaccessible.
+-- Stable product identifier for cross-module CRM/KYC selection, existing scope unchanged.
+create or replace function naxa_control_private.kyc_list() returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $$
+declare r text:=naxa_control_private.operator_role();
+begin
+ if r is null or r not in ('administrator','commercial','support') then raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';end if;
+ return coalesce((select jsonb_agg(to_jsonb(x) order by x.updated_at desc) from (
+ select c.id,c.app_id,c.customer_name,c.contact_phone,c.origin,c.region_code,c.territory,c.status,c.revision,c.updated_at,p.label,p.version,a.display_name as product,
+ p.required_docs,
+ array(select d from unnest(p.required_docs)d where not exists(select 1 from naxa_control_private.kyc_evidence e where e.case_id=c.id and e.doc_code=d and e.revision=c.revision)) as missing_docs,
+ array(select d from unnest(p.required_docs)d where not exists(select 1 from naxa_control_private.kyc_evidence e where e.case_id=c.id and e.doc_code=d and e.revision=c.revision and e.checked_at is not null)) as unchecked_docs
+ from naxa_control_private.kyc_cases c join naxa_control_private.kyc_policies p on p.id=c.policy_id join famille_core.applications a on a.id=c.app_id
+ where (r='administrator' or c.owner_id=auth.uid()) and naxa_control_private.kyc_scope(c.app_id,c.region_code,c.territory)
+ order by c.updated_at desc,c.id limit 200)x),'[]'::jsonb);
+end $$;
 commit;
