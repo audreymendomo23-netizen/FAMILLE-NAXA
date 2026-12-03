@@ -15,7 +15,7 @@ jobs:
           node-version: '22'
       - run: npm install --workspace @famille/naxa-control --include-workspace-root=false --ignore-scripts
       - run: npm test --workspace @famille/naxa-control
-      - run: node --test apps/server/naxa-control/ba-pricing.test.mjs
+      - run: node --test apps/server/naxa-control/ba-pricing.test.mjs apps/server/naxa-control/trial-notifications.test.mjs
       - run: npm run build --workspace @famille/naxa-control
   sql:
     runs-on: ubuntu-24.04
