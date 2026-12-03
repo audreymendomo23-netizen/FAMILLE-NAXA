@@ -19,6 +19,8 @@ assert files, "Missing instrumented JUnit XML"
 cases=[case for p in files for case in ET.parse(p).getroot().iter("testcase")]
 expected={"qr01_nativeBitmapRoundTrip","qr02_malformedAndUnreadable","gps01_freshnessAccuracyAndBounds","gps02_androidMockProviderIsRejected","storage01_contentResolverAndSha256","storage02_bounds","device01_reportCapabilitiesWithoutCertification"}
 passed={c.attrib.get("name") for c in cases if all(c.find(tag) is None for tag in ("failure","error","skipped"))}
-assert expected <= passed, f"Missing or failed instrumented cases: {expected-passed}"
+names=[c.attrib.get("name") for c in cases]
+assert len(cases)==len(expected) and set(names)==expected, f"Unexpected, duplicate or missing instrumented cases: {names}"
+assert expected == passed, f"Missing or failed instrumented cases: {expected-passed}"
 print(f"VIRTUAL qualification: {len(expected)} required cases passed; no physical certification.")
 PY
