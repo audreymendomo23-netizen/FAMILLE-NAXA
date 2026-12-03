@@ -459,7 +459,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     if(a.password_change_required||a.reset_pending||(a.role_code!=="owner"&&(!a.discovery_completed||!a.tour_completed)))deny();
     const owner=a.role_code==="owner",tenant=a.role_code==="tenant";
     if(!owner&&!tenant)deny();
-    if(owner&&!await rpc("ly_bill_active",{p_org:a.org_id}))deny();
+    if(owner&&!await rpc("ly_bill_active",{p_org:a.org_id})&&!await rpc("ly_bill_setup_open",{p_org:a.org_id}))deny();
     if(action==="tenant_list"||action==="tenant_memberships"){
      if(action==="tenant_list"&&!owner||action==="tenant_memberships"&&!tenant)deny();
      let focus=null;if(!owner&&body.landlord_code!==undefined){if(!uuid.test(body.landlord_code))deny();const found=await rest("ly_auth_landlord_qr?active=eq.true&code=eq."+enc(body.landlord_code)+"&select=org_id");if(found.length!==1)return reply(200,{memberships:[],focused:false});focus=found[0].org_id;}
