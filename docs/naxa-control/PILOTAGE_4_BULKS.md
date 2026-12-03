@@ -25,3 +25,7 @@ Candidat 2744565d : campagne 47213971214 SUCCESS, Web et SQL/Chromium 2/2, STAFF
 
 ## Relevé M4-A — 03/12/2026
 Qualification régionale 23f365a0 : run 47222229873 SUCCESS. Registre de départ `INTERACTIONS_M4.md` : 24 familles, couverture ciblée des interactions Auth/CRM/RM, 15 familles nouvellement intégrées aux recettes existantes ; preuve CI du nouveau SHA à constater. M4-A ouvert, M4-B non publié. Pas de pourcentage global prématuré.
+
+
+## Relevé 04/12/2026 — §94
+Lot régional M4-A : Auth réelle locale et navigateur verts (47222855005 / 47223316909), schéma régional hébergé installé et contrôlé. M4-B reste ouvert : aucun compte STAFF, aucune solution active du registre, aucune publication STAFF. Maintenir les gates de sécurité et les preuves par périmètre.

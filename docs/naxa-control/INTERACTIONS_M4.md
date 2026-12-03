@@ -30,3 +30,7 @@ Cette liste est un premier registre de 24 familles, pas un inventaire exhaustif 
 
 ## Relevé CTO
 - dddd608f : SQL métier passé avant échec navigateur 47222854964 ; I14 reste rouge (ciblage accessible du responsable). Correctif UI et recette en cours de qualification. I01–I13 non promus sans verdict Auth réel 47222855005. Dry-run Supabase régional positif, annulé ; aucune activation réelle. I22–I24 inchangés.
+
+
+## Preuves terminales — 04/12/2026
+I01–I13 : vert local réel, dddd608f run 47222855005 job 144669375777, marqueur CONTROL_MANAGED_CRM_REGIONAL_INTERACTIONS_PASS. I14–I15 : vert Chromium fixtures, a5ffc92e run 47223316909 SUCCESS. Les précédents I16–I21 restent acquis dans leur périmètre. I22–I24 non clos. Socle régional installé hébergé, 2 tables supplémentaires RLS et 3 RPC, aucun compte ni produit activé. Pas de qualification hébergée par extrapolation ; matrice de 24 familles initiales non exhaustive.
