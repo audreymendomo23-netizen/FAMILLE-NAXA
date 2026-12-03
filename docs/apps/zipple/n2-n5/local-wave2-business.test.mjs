@@ -107,7 +107,8 @@ test("B4-020 B4-022 B4-023 rehearsal fee, scoped courier transitions and immutab
  const initial=(await ok("connection_snapshot",{page:"missions"})).missions.find(x=>x.id===mission.id);assert.equal(Number(initial.total_xaf),3000);assert.equal(initial.state,"draft");
  const assign=write("mission_assign",{mission_id:mission.id,courier_id:courier.member});assert.notEqual((await b("connection_write",assign)).status,200,"not ready");
  for(const next of ["preparing","ready"]){const op=write("mission_prepare",{mission_id:mission.id,next});await ok("connection_write",op);assert.equal((await ok("connection_write",op)).id,mission.id)}
- await ok("connection_write",assign);assert.notEqual((await b("connection_write",write("courier_set",{member_id:courier.member,enabled:false}))).status,200,"open mission blocks revocation");
+ assert.equal((await courier.ok("connection_snapshot",{page:"missions"})).offers.some(x=>x.id===mission.id),true);assert.equal((await other.ok("connection_snapshot",{page:"missions"})).offers.some(x=>x.id===mission.id),true);
+ await ok("connection_write",assign);assert.equal((await other.ok("connection_snapshot",{page:"missions"})).offers.length,0);assert.notEqual((await b("connection_write",write("courier_set",{member_id:courier.member,enabled:false}))).status,200,"open mission blocks revocation");
  assert.equal((await other.ok("connection_snapshot",{page:"missions"})).missions.length,0);assert.equal((await courier.ok("connection_snapshot",{page:"missions"})).missions[0].mine,true);
  assert.equal((await other.b("connection_write",write("mission_step",{mission_id:mission.id,next:"accepted"}))).status,403);assert.notEqual((await courier.b("connection_write",write("mission_step",{mission_id:mission.id,next:"en_route"}))).status,200);
  for(const next of ["accepted","picked_up","en_route","handed_over"]){const op=write("mission_step",{mission_id:mission.id,next});assert.equal((await courier.ok("connection_write",op)).id,mission.id);assert.equal((await courier.ok("connection_write",op)).id,mission.id);if(next==="picked_up")assert.notEqual((await b("connection_write",write("mission_assign",{mission_id:mission.id,courier_id:other.member,reason:"Réaffectation interdite après collecte"}))).status,200)}
@@ -261,4 +262,22 @@ test("B4-025 SECURITY request, tenant isolation, replay and cancellation without
  assert.equal(await scalar("select state from zp_partner_link_requests where id=$1",[link.id]),"cancelled");
  assert.equal(Number(await scalar("select count(*) from zp_partner_link_requests where id=$1",[link.id])),1);
  console.log("ZIPPLE_QA_CASE_PARTIAL B4-025 SECURITY_REQUEST_SCOPE_PASS");
+});
+
+// NAXA-style readiness publication and atomic first eligible courier claim.
+test("B4-022 NAXA ready offers: one winner and scoped withdrawal",async()=>{
+ const {org,site,ok,b}=await fixture();const a=await actor(org,site,"staff"),c=await actor(org,site,"staff");const write=(operation,payload)=>({operation,payload,request_id:id()});
+ const zone=await ok("connection_write",write("zone_save",{label:"QA ready offer",instructions:"Test",fee_xaf:500,enabled:true}));for(const u of [a,c])await ok("connection_write",write("courier_set",{member_id:u.member,enabled:true}));
+ const mission=await ok("connection_write",write("mission_create",{zone_id:zone.id,reference:"QA-"+id(),subtotal_xaf:2000,fee_xaf:500}));
+ assert.equal((await a.ok("connection_snapshot",{page:"missions"})).offers.length,0);
+ assert.notEqual((await a.b("connection_write",write("mission_claim",{mission_id:mission.id}))).status,200);
+ for(const next of ["preparing","ready"])await ok("connection_write",write("mission_prepare",{mission_id:mission.id,next}));
+ const attempts=[write("mission_claim",{mission_id:mission.id}),write("mission_claim",{mission_id:mission.id})];
+ const outcomes=await Promise.all([a.b("connection_write",attempts[0]),c.b("connection_write",attempts[1])]);assert.equal(outcomes.filter(x=>x.status===200).length,1);
+ const winner=outcomes[0].status===200?a:c,loser=winner===a?c:a,idx=winner===a?0:1;
+ assert.equal((await winner.ok("connection_write",attempts[idx])).id,mission.id);
+ assert.equal((await loser.ok("connection_snapshot",{page:"missions"})).offers.length,0);assert.equal((await loser.ok("connection_snapshot",{page:"missions"})).missions.length,0);
+ assert.equal((await winner.ok("connection_snapshot",{page:"missions"})).missions.find(x=>x.id===mission.id).state,"accepted");
+ assert.equal(Number(await scalar("select count(*) from zp_delivery_mission_offers where mission_id=$1 and state='accepted'",[mission.id])),1);
+ assert.equal(Number(await scalar("select count(*) from zp_orders where site_id=$1",[site])),0);
 });
