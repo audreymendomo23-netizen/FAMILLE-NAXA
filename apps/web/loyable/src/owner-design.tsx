@@ -12,7 +12,7 @@ ar:["نظرة عامة","العقارات","المستأجرون","المالي�
 } as const;
 const icons=["M3 10l9-7 9 7v11h-6v-7H9v7H3z","M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3","M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-2a7 7 0 0 1 14 0v2M17 4a4 4 0 0 1 0 7m2 3a5 5 0 0 1 3 5","M3 5h18v14H3zM3 9h18m-5 5h3","M5 3h14v18l-3-2-4 2-4-2-3 2zM8 8h8m-8 4h8","M3 9l2-6h14l2 6M3 9h18v12H3zM9 21v-6h6v6","M14 7l3 3 4-4-3-3-4 4zM14 7L3 18l3 3 11-11","M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21v-2a8 8 0 0 1 16 0v2","M3 5h18v14H3zM3 10h18M7 15h4","M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"];
 const hashFor=(page:OwnerPage)=>"#loyable-"+page;
-function readPage():OwnerPage{const raw=window.location.hash.replace(/^#loyable-/,"");if(pages.includes(raw as OwnerPage))return raw as OwnerPage;return new URLSearchParams(window.location.search).has("receipt")?"documents":"overview"}
+function readPage():OwnerPage{const raw=window.location.hash.replace(/^#loyable-/,"");if(pages.includes(raw as OwnerPage))return raw as OwnerPage;const params=new URLSearchParams(window.location.search);return params.has("receipt")?"documents":params.has("due")?"finance":"overview"}
 export function useOwnerPage():[OwnerPage,(page:OwnerPage)=>void]{
  const [page,setPage]=useState<OwnerPage>(readPage);
  useEffect(()=>{const sync=()=>setPage(readPage());window.addEventListener("hashchange",sync);window.addEventListener("popstate",sync);return()=>{window.removeEventListener("hashchange",sync);window.removeEventListener("popstate",sync)}},[]);

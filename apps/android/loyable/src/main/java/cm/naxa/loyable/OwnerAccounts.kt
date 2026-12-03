@@ -16,7 +16,7 @@ private val accountCopy=mapOf(
  "en" to listOf("Account management","Staff member name","Manager","Caretaker","Authorized sites","Create account","Recovery requests","Show requests","Identity check performed (at least 10 characters)","Reset account","ID and temporary password","Hand these details only to the verified person. They will not be shown again.","Hide permanently","No requests","Unable to complete the request."),
  "ff-CM" to listOf("Toppitagol konte","Innde gollotooɗo","Hooreejo","Reenooɗo","Nokkuuji yamiraaɗi","Sos konte","Ɗaɓɓitanɗe heɓtugol","Hollu ɗaɓɓitanɗe","Ƴeewtagol innol (binndi sappo walla ɓuri)","Waylu konte","Innol e finnde arande","Hokku ɗum neɗɗo ƴeewtaaɗo tan. Hollitataake.","Suuɗu haa abada","Alaa ɗaɓɓitannde","Gollal ngal waawaa timmude.")
 )
-@Composable internal fun OwnerAccounts(api:LoyableAuth,session:NativeSession,locale:String){
+@Composable internal fun OwnerAccounts(api:LoyableAuth,session:NativeSession,locale:String,onInventoryChanged:()->Unit={}){
  val t=accountCopy.getValue(locale)
  val scope=rememberCoroutineScope()
  val window=(LocalContext.current as? android.app.Activity)?.window
@@ -56,6 +56,6 @@ private val accountCopy=mapOf(
    Button(enabled=!busy&&note.trim().length>=10,onClick={val verified=note.trim();run{credential=withContext(Dispatchers.IO){api.completeRecovery(session,r,verified)};rows=null;target=null;note=""}}){Text(t[9])}
   }
  }
- if(credential==null)ArchitecturePanel(api,session,locale){cfg->architecture=cfg;if(role=="associate"&&!cfg.optBoolean("multi_associate"))role="manager"}
+ if(credential==null)ArchitecturePanel(api,session,locale,onInventoryChanged){cfg->architecture=cfg;if(role=="associate"&&!cfg.optBoolean("multi_associate"))role="manager"}
  if(message.isNotBlank())Text(message,color=MaterialTheme.colorScheme.error)
 }
