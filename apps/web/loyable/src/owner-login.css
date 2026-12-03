@@ -16,3 +16,6 @@
 .owner-login-screen .tenant-login-footer-loyable{inline-size:auto;max-inline-size:100%;max-block-size:42px;object-fit:contain}
 :root[data-theme=dark] .loyable-shell.tenant-experience.tenant-login-screen.owner-login-screen{--login-ink:#eef3ff;--login-muted:#d0d8e6;--focus:#FFD400}
 @media(max-width:540px){.owner-login-screen>.tenant-login-background{object-position:57% center}}
+/* Transparent PNG only; no frame, fill or artificial white halo on the owner logo. */
+.loyable-shell.owner-login-screen .tenant-login-brand img,.loyable-shell.owner-login-screen .tenant-login-footer-loyable{background:transparent;filter:none;box-shadow:none}
+:root[data-theme=dark] .loyable-shell.owner-login-screen .tenant-login-brand img{filter:none}
