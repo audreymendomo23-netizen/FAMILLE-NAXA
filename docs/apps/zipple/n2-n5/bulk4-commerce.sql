@@ -307,7 +307,8 @@ grant select,insert on public.zp_delivery_payment_intents,public.zp_delivery_pay
 create function public.zp_delivery_match_sms_candidate(p_intent uuid) returns jsonb
  language plpgsql security invoker set search_path=pg_catalog,public as $f$
 declare i public.zp_delivery_payment_intents;q public.zp_delivery_missions;p public.zp_delivery_payment_evidence;v public.zp_delivery_payment_evidence;c public.zp_delivery_payment_confirmations;begin
- select * into i from public.zp_delivery_payment_intents where id=p_intent for update;if i.id is null then raise exception 'DENIED';end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_intent::text,0));
+ select * into i from public.zp_delivery_payment_intents where id=p_intent;if i.id is null then raise exception 'DENIED';end if;
  select * into c from public.zp_delivery_payment_confirmations where intent_id=i.id;
  if c.id is not null then return jsonb_build_object('status','financially_confirmed_waiting_pos','confirmation_id',c.id,'amount_xaf',c.amount_xaf);end if;
  select * into q from public.zp_delivery_missions where id=i.mission_id and org_id=i.org_id and site_id=i.site_id for update;
@@ -341,6 +342,7 @@ revoke all on function public.zp_delivery_line_guard() from public,anon,authenti
 grant execute on function public.zp_delivery_line_guard() to service_role;
 create function public.zp_delivery_cash_guard() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $f$
 begin
+ if exists(select 1 from public.zp_delivery_missions q join public.zp_delivery_payment_intents i on i.mission_id=q.id join public.zp_delivery_payment_confirmations c on c.intent_id=i.id where q.order_id=new.order_id and q.org_id=new.org_id and q.site_id=new.site_id) then raise exception 'SALE_NOT_SETTLEABLE';end if;
  if exists(select 1 from public.zp_delivery_missions q where q.order_id=new.order_id and q.org_id=new.org_id and q.site_id=new.site_id and (q.state<>'handed_over' or (q.incident_at is not null and q.incident_resolved_at is null) or q.cash_declared_at is null or new.method is distinct from 'cash' or new.amount_xaf is distinct from q.cash_declared_xaf or not exists(select 1 from public.zp_delivery_public_requests r where r.mission_id=q.id and r.org_id=q.org_id and r.site_id=q.site_id and r.received_at is not null))) then raise exception 'SALE_NOT_SETTLEABLE';end if;
  return new;
 end $f$;
@@ -517,6 +519,7 @@ declare m public.zp_members;old public.zp_workspace_requests;rid uuid;target uui
  why:=trim(coalesce(p_payload->>'reason',''));if length(why) not between 5 and 200 then raise exception 'INVALID_INPUT';end if;
  update public.zp_delivery_missions set incident_resolved_at=clock_timestamp() where id=q.id;next_state:=q.state;
  elsif p_action='mission_cash_declare' then
+ if exists(select 1 from public.zp_delivery_payment_intents i join public.zp_delivery_payment_confirmations c on c.intent_id=i.id where i.mission_id=q.id) then raise exception 'SALE_NOT_SETTLEABLE';end if;
  if q.order_id is null or q.courier_id is distinct from m.id or q.state<>'handed_over' or (p_payload->>'amount_xaf')::bigint is distinct from q.total_xaf or q.cash_declared_at is not null then raise exception 'INVALID_TRANSITION';end if;
  update public.zp_delivery_missions set cash_declared_at=clock_timestamp(),cash_declared_xaf=q.total_xaf where id=q.id;
  next_state:=q.state;
