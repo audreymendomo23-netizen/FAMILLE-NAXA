@@ -17,7 +17,7 @@ jobs:
       - name: Require successful exact candidate Web and preview qualification
         env:
           GH_TOKEN: ${{ github.token }}
-          CANDIDATE: 5defbf8202096cce9c8ca583194f1fbe4b9ce282
+          CANDIDATE: 8789e4c163265ee8655b4bc75d79d3289b08d6ae
         run: |
           python - <<'PY'
           import json,os,time,urllib.request
@@ -25,7 +25,7 @@ jobs:
           def get(path):
               q=urllib.request.Request(root+path,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
               with urllib.request.urlopen(q,timeout=25) as r:return json.load(r)
-          for run,job in [(47283846329,"web"),(47283846437,"preview"),(47283846488,"marketplace-review")]:
+          for run,job in [(47287591868,"web"),(47287591968,"preview"),(47287591869,"marketplace-review")]:
               if get(str(run)).get("head_sha")!=os.environ["CANDIDATE"]:raise SystemExit("Candidate SHA mismatch")
               for _ in range(90):
                   jobs=get(str(run)+"/jobs").get("jobs",[])
@@ -40,12 +40,12 @@ jobs:
   promote:
     needs: qualify
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: write
     env:
-      CANDIDATE: 5defbf8202096cce9c8ca583194f1fbe4b9ce282
-      PREVIOUS: 170567b303f9f285d5756f88c8371ea17aed3c05
+      CANDIDATE: 8789e4c163265ee8655b4bc75d79d3289b08d6ae
+      PREVIOUS: 961b0c38e36b1e3c06a78c017a1b439e731ea82b
       RELEASE: release/loyable-web-vp360-20261204
       CF_PROJECT: loyable
       CF_ACCOUNT: ${{ secrets.LOYABLE_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -87,42 +87,55 @@ jobs:
           git diff --cached --exit-code "$CANDIDATE" -- apps/web/loyable
           git config user.name 'LOYABLE Release'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'release(loyable): canonical branding, fixed header, session restoration and sign-out'
+          git commit -m 'release(loyable): fixed sidebar, plain header and first subscription [skip ci]'
           sha="$(git rev-parse HEAD)"
           git push origin "HEAD:refs/heads/$RELEASE"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "Promoted Web source: $sha" >> "$GITHUB_STEP_SUMMARY"
-      - name: Confirm Cloudflare native production deployment for promoted commit
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build the promoted Web sources
+        run: |
+          bash docs/loyable/qualification/install-web-ci.sh
+          npm --prefix apps/web/loyable --workspaces=false run build
+          test -s apps/web/loyable/dist/index.html
+          test -s apps/web/loyable/dist/sw.js
+          test -s 'apps/web/loyable/functions/session/[action].ts'
+      - name: Direct publish to verified production project with Pages Functions
+        working-directory: apps/web/loyable
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ env.CF_ACCOUNT }}
+          CLOUDFLARE_API_TOKEN: ${{ env.CF_TOKEN }}
+          EXPECTED: ${{ steps.source.outputs.sha }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          npx --yes wrangler@4 pages deploy dist --project-name="$CF_PROJECT" --branch="$RELEASE" --commit-hash="$EXPECTED" --commit-dirty=true 2>&1 | tee "$RUNNER_TEMP/loyable-production-upload.log"
+      - name: Verify canonical production deployment and report pending older builds
         env:
           EXPECTED: ${{ steps.source.outputs.sha }}
         run: |
           python - <<'PY'
-          import json,os,time,urllib.request,urllib.error
+          import json,os,time,urllib.request
           base="https://api.cloudflare.com/client/v4/accounts/"+os.environ["CF_ACCOUNT"]+"/pages/projects/"+os.environ["CF_PROJECT"]
-          def api(path="",body=None):
-              req=urllib.request.Request(base+path,data=body,headers={"Authorization":"Bearer "+os.environ["CF_TOKEN"],"Accept":"application/json","Content-Type":"multipart/form-data; boundary=loyable-release" if body else "application/json"})
-              with urllib.request.urlopen(req,timeout=30) as r:
+          def api(path=""):
+              req=urllib.request.Request(base+path,headers={"Authorization":"Bearer "+os.environ["CF_TOKEN"],"Accept":"application/json"})
+              with urllib.request.urlopen(req,timeout=25) as r:
                   j=json.load(r);assert j["success"];return j["result"]
+          def sha(d):return ((d.get("deployment_trigger") or {}).get("metadata") or {}).get("commit_hash")
+          def stage(d):return (d.get("latest_stage") or {})
           expected=os.environ["EXPECTED"]
-          def matches(d):
-              return d.get("environment")=="production" and ((d.get("deployment_trigger") or {}).get("metadata") or {}).get("commit_hash")==expected
-          deployment=None
-          for i in range(70):
-              p=api();canonical=p.get("canonical_deployment") or {}
-              if matches(canonical) and (canonical.get("latest_stage") or {}).get("name")=="deploy" and (canonical.get("latest_stage") or {}).get("status")=="success":
-                  print("LOYABLE_PRODUCTION_PASS",expected,canonical["id"])
-                  with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write("\nConfirmed production deployment: "+canonical["id"]+"\n")
+          for i in range(24):
+              p=api();assert "loyable.naxa.cm" in p.get("domains",[]);assert p.get("production_branch")==os.environ["RELEASE"]
+              d=p.get("canonical_deployment") or {}
+              if sha(d)==expected and d.get("environment")=="production" and stage(d).get("name")=="deploy" and stage(d).get("status")=="success":
+                  print("LOYABLE_PRODUCTION_PASS",expected,d["id"])
+                  pending=[x["id"] for x in api("/deployments?per_page=30") if x.get("environment")=="production" and sha(x)!=expected and stage(x).get("status") in ("active","queued","pending")]
+                  print("Older production builds still pending:",pending)
+                  with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write("\nConfirmed production deployment: "+d["id"]+"\nOlder production builds still pending: "+str(pending)+"\n")
                   break
-              if not deployment:
-                  deployment=next((d for d in api("/deployments?per_page=20") if matches(d)),None)
-                  if not deployment and i==6:
-                      body=("--loyable-release\r\nContent-Disposition: form-data; name=\"branch\"\r\n\r\n"+os.environ["RELEASE"]+"\r\n--loyable-release--\r\n").encode()
-                      deployment=api("/deployments",body)
-                      print("Native deployment requested",deployment.get("id"))
-              if deployment:
-                  d=api("/deployments/"+deployment["id"]);stage=d.get("latest_stage") or {}
-                  print("Cloudflare stage",stage.get("name"),stage.get("status"))
-                  if stage.get("status") in ("failure","canceled","cancelled"):raise SystemExit("Cloudflare build failed; inspect prior deployment before retry")
               time.sleep(10)
-          else:raise SystemExit("Production not yet confirmed by canonical deployment")
+          else:raise SystemExit("Upload requested but canonical production deployment not confirmed")
           PY
