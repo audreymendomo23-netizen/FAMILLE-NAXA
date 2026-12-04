@@ -6,5 +6,5 @@ const {build}=await import('vite');
 await build();
 if(flags){
  const sha=process.env.CF_PAGES_COMMIT_SHA??'';
- await writeFile(new URL('./dist/control-release.json',import.meta.url),JSON.stringify({version:1,profile:'loyable-staff',commit:/^[a-f0-9]{40}$/.test(sha)?sha:null,staff_governance:true,inventory:false,native_clients:false})+'\n');
+ await writeFile(new URL('./dist/control-release.json',import.meta.url),JSON.stringify({version:1,profile:'loyable-staff',commit:/^[a-f0-9]{40}$/.test(sha)?sha:null,staff_governance:true,staff_default:flags.VITE_CONTROL_STAFF_DEFAULT==='true',financial_reads:flags.VITE_CONTROL_FINANCIAL_READS==='true',inventory:false,native_clients:false})+'\n');
 }

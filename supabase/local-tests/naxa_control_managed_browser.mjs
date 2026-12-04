@@ -41,8 +41,8 @@ try{
   await route.fulfill({status,headers,body:JSON.stringify(data)});
  });
  async function login(email,password){await page.getByLabel('Identifiant').fill(email);await page.getByLabel('Mot de passe',{exact:true}).fill(password);await page.getByRole('button',{name:'Se connecter',exact:true}).click();}
- await page.goto(origin+(dual?'/?workspace=staff':'/'));
- if(dual){const back=page.getByRole('link',{name:'Espace création LOYABLE',exact:true});await back.waitFor();assert.equal(await back.getAttribute('href'),'./');}
+ await page.goto(origin+(dual&&process.env.CONTROL_STAFF_DEFAULT!=='true'?'/?workspace=staff':'/'));
+ if(dual){const back=page.getByRole('link',{name:'Espace création LOYABLE',exact:true});await back.waitFor();assert.equal(await back.getAttribute('href'),process.env.CONTROL_STAFF_DEFAULT==='true'?'?workspace=loyable':'./');}
  await login('staff@example.invalid',temporary);
  await page.getByRole('heading',{name:'Choisissez votre mot de passe personnel'}).waitFor();
  assert.equal(workspaceCalls,0);
@@ -81,11 +81,13 @@ try{
   if(process.env.CONTROL_INTEGRATION_READS!=='false'){
   await page.getByRole('button',{name:'Raccordement des solutions',exact:true}).click();
   await page.getByText('Non inscrite',{exact:true}).waitFor();
+  }else{assert.equal(await page.getByRole('button',{name:'Raccordement des solutions',exact:true}).count(),0);}
+  if(process.env.CONTROL_INTEGRATION_READS!=='false'||process.env.CONTROL_FINANCIAL_READS==='true'){
   await page.getByRole('button',{name:'Diagnostic abonnements',exact:true}).click();
   await page.getByText('Aucune intention accessible dans ce registre. Les produits non raccordés ne sont pas comptabilisés.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Commissions BA',exact:true}).click();
   await page.getByText('Aucune commission accessible dans ce registre candidat.',{exact:true}).waitFor();
-  }else{for(const name of ['Raccordement des solutions','Diagnostic abonnements','Commissions BA'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),0);}
+  }else{for(const name of ['Diagnostic abonnements','Commissions BA'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),0);}
   await page.getByRole('button',{name:'Affectations et historique',exact:true}).click();
   await page.getByRole('option',{name:'Commercial Fixture — commercial'}).waitFor({state:'attached'});
   await page.getByRole('combobox',{name:'Collaborateur',exact:true}).selectOption(app);

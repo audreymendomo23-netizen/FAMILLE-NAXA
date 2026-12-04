@@ -115,12 +115,12 @@ jobs:
       - name: Qualify password-only LOYABLE workspace and actionable form
         run: |
           CF_PAGES=1 CF_PAGES_BRANCH=work/naxa-control-20261203 CF_PAGES_URL=https://qualification.naxa-control.pages.dev CF_PAGES_COMMIT_SHA="$GITHUB_SHA" VITE_CONTROL_RELEASE_MODE=admin-initial VITE_CONTROL_CLIENT_PROVISION=true VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture npm run build --workspace @famille/naxa-control
-          node -e 'const v=require("./apps/web/naxa-control/dist/control-release.json");if(v.profile!=="loyable-staff"||!v.staff_governance||v.inventory||v.native_clients||v.commit!==process.env.GITHUB_SHA)process.exit(1)'
+          node -e 'const v=require("./apps/web/naxa-control/dist/control-release.json");if(v.profile!=="loyable-staff"||!v.staff_governance||!v.staff_default||!v.financial_reads||v.inventory||v.native_clients||v.commit!==process.env.GITHUB_SHA)process.exit(1)'
           npm exec --workspace @famille/naxa-control -- vite preview --host 127.0.0.1 --port 4177 >/tmp/naxa-control-loyable-password-e2e.log 2>&1 &
           for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4177/ >/dev/null; then break; fi; sleep 1; done
           curl -fsS http://127.0.0.1:4177/ >/dev/null
-          CONTROL_DUAL_WORKSPACE=true PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_loyable_password_browser.mjs
-          CONTROL_DUAL_WORKSPACE=true CONTROL_BROWSER_ORIGIN=http://127.0.0.1:4177 STAFF_WORKSPACE=true CONTROL_INTEGRATION_READS=false PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_managed_browser.mjs
+          CONTROL_DUAL_WORKSPACE=true CONTROL_STAFF_DEFAULT=true PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_loyable_password_browser.mjs
+          CONTROL_DUAL_WORKSPACE=true CONTROL_STAFF_DEFAULT=true CONTROL_FINANCIAL_READS=true CONTROL_BROWSER_ORIGIN=http://127.0.0.1:4177 STAFF_WORKSPACE=true CONTROL_INTEGRATION_READS=false PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_managed_browser.mjs
       - name: Qualify native client reservations in an isolated database
         run: |
           createdb control_native_clients

@@ -25,7 +25,7 @@ try{
    else{errors.push('Unexpected request '+p);status=403;data={};}
    await route.fulfill({status,headers,body:JSON.stringify(data)});
   });
-  await page.goto(origin+'/');
+  await page.goto(origin+(process.env.CONTROL_STAFF_DEFAULT==='true'?'/?workspace=loyable':'/'));
   if(process.env.CONTROL_DUAL_WORKSPACE==='true'){const staff=page.getByRole('link',{name:'Espace STAFF',exact:true});await staff.waitFor();assert.equal(await staff.getAttribute('href'),'?workspace=staff');}
   await page.getByLabel('Identifiant').fill('admin@example.invalid');
   const signIn=async()=>{await page.getByLabel('Mot de passe',{exact:true}).fill('Fixture-password');await page.getByRole('button',{name:'Se connecter',exact:true}).click();};
