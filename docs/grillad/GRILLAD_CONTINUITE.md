@@ -1049,3 +1049,7 @@ Migration grillad_control_native_alias_and_reservation_v1 installée sur FAMILLE
 
 ## 113. 04/12/2026 — Gateway natif publié pour le raccordement MY NAXA
 CI CONTROL 47306173857 SUCCESS, 4 tests GrillaD sur 4. Bundle minimal 9710d1e3 publié sur FAMILLE-NAXA : grillad v17 ACTIVE, trois fichiers relus identiques à la CI (paiements SMS non modifiés). Verify_jwt historique false inchangé, authentification native et validation alias central dans handler. Téléphone historique maintenu. Allowlist centrale GrillaD encore fermée, zéro demande en base. VERT publication ; JAUNE rotation initiale, SQL complet et parcours Auth réel. Aucun compte réel créé ni modification Auth global. Chief Integration Architect : mandat couvert pour qualification, pas d'extension requise. Référence gouvernance MY NAXA.
+
+
+## 114. 04/12/2026 — Audit transverse première connexion centrale
+Le handler MY NAXA crée actuellement l'identité centrale avec le mot de passe choisi par l'opérateur, sans marqueur de rotation obligatoire. Le gateway v17 vérifie must_change_password au login, mais les fonctions hébergées auth_finish, scope et renewal_guard n'ont pas de garde de rotation dédiée. Le raccordement ne peut donc pas être déclaré vert. Candidat à construire : état durable de première connexion, garde native contre accès prématuré (y compris renouvellement et sessions), rotation et reprise à preuve unique, Web/Android, préservation des identités historiques. Aucun changement de production. Rôle Chief Integration Architect & Senior Full-Stack couvert ; aucun nouveau mandat nécessaire.
