@@ -1069,3 +1069,7 @@ MY NAXA a85d755a : first-use.mjs, route first_use derrière flag fermé, contrô
 
 ## 118. 04/12/2026 — Candidat de première connexion Web et Android
 Candidat gateway/SQL central 47311647170 : 2/2 SUCCESS. Ajout parcours alias central dédié sur Web et Android, contrôle confirmation/mot de passe distinct, validation longueur et octets, aucun jeton/session attribué lors de la rotation, retour à la connexion après confirmation exacte, effacement des champs. Flags Web VITE_GRILLAD_FIRST_USE=true et Android GRILLAD_FIRST_USE=true fermés par défaut. Le parcours historique téléphone/invitation est préservé, aucune activation production. Tests Web ajoutés ; CI à relever. Qualification navigateur/Android du parcours activé, hooks serveur complets, configuration de production restent nécessaires. Mandat IAM/intégration suffisant.
+
+
+## 119. 04/12/2026 — CI du candidat interfaces lancées
+Révision f1daf527, cinq campagnes constatées : 47312960070 Auth E2E, 47312960103 Android virtuel, 47312960093 construction locale, 47312960064 Firebase Android, 47312960099 Android connecté isolé. Toutes non terminées au relevé. Candidat central a85d755a CI 47311647170 2/2 SUCCESS. Le Web et Android proposent le parcours dédié uniquement derrière leurs flags fermés ; recette explicite des flags activés et raccordement réel à l'ensemble des hooks SQL/gateway restent requis. Aucun déploiement ni compte réel. Mandat actuel maintenu ; ne pas assimiler compilation ou CI historique à une recette de rotation réelle.
