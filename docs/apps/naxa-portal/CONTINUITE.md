@@ -227,3 +227,7 @@ Mandat utilisateur : rattacher aux logos les URL web déjà connues, sans fabriq
 
 ## Correctif transversal contrats CAT-04 — 04/12/2026
 Run 47283313134, code b748c949 : 41/43 statiques, échecs #18 et #31 (anciens contrats interdisaient tout accès Web non certifié). Run 47283313094 : trois moteurs verts. Correction : avenant CAT-04/STR-01 au cahier, registre distinct des quatre URL connues dans catalogue.mjs, libellés et états FR/EN/AR distinguant accès connu et release certifiée, contrat par produit et langue avec vérification de l'URL exacte et absence d'APK ou de liens étrangers. Registre commercial et contrôle de publication inchangés. Nouvelle CI à constater ; disponibilité HTTP et revue esthétique non attestées. Aucun DNS ni changement autre application.
+
+
+## Retrait du grand aplat jaune de l’accueil — 04/12/2026
+Décision utilisateur : supprimer la grande carte jaune de la page d’accueil. Le bloc corporate-cta (« Vos besoins, notre point de départ ») devient une section éditoriale blanche, sans débordement de fond ni carte colorée ; contenu, image, liens et autres éléments conservés. Contrat Chromium aux quatre tailles actualisé : fond blanc, liens composer et contact présents. Baseline CAT-04 : run 47284102861 (44/44 statiques et navigateur vert), run 47284102857 (3/3 moteurs verts). Nouvelle CI à constater ; alignement Cloudflare non démontré. Aucun changement sur les autres applications.
