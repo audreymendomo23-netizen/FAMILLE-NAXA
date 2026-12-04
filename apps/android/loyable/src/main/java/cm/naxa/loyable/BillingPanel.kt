@@ -66,7 +66,8 @@ private val billingCopy=mapOf(
    try{
     val r=withContext(Dispatchers.IO){api.billing(s,name,body)}
     when(name){
-     "billing_status"->{data=r;plan="";requestId=null;intent=null;if(!r.optBoolean("active"))mine=""}
+     "billing_status"->{data=r;if(!r.optBoolean("active"))mine=""}
+     "billing_enable_free"->{data=withContext(Dispatchers.IO){api.billing(s,"billing_status")};plan="";requestId=null;intent=null}
      "billing_create_intent"->intent=r.getJSONObject("intent")
      "billing_declare_credit"->{intent=intent?.let{JSONObject(it.toString()).put("status",r.getString("status"))};reference="";payer="";occurred="";data=withContext(Dispatchers.IO){api.billing(s,"billing_status")}}
      "billing_referral_code"->mine=if(r.optBoolean("active"))r.getString("code") else ""
@@ -91,21 +92,23 @@ private val billingCopy=mapOf(
  listOf("1–5" to 500L,"6–20" to 400L,"21–50" to 300L,"51+" to 250L).forEach{(range,rate)->Text("$range : ACCESS "+money(rate)+" / PREMIUM "+money(rate*2))}
  Button(enabled=!busy,onClick={action("billing_status")}){Text(t[1])}
  val d=data
+ if(d?.optBoolean("free_available")==true&&!d.optBoolean("free_active"))Button(enabled=!busy,onClick={action("billing_enable_free")}){Text(when(locale){"en"->"Activate FREE";"ar"->"تفعيل FREE";"ff-CM"->"Fuɗɗo FREE";else->"Activer FREE"})}
+ if(d?.optBoolean("free_active")==true)Text("FREE — "+money(0L))
  if(d!=null){
   if(!d.optBoolean("configured"))Text(t[17])else{
-   Text(if(d.optBoolean("active"))t[5]else t[6]);Text(t[2]+" : "+d.getInt("rooms"));Text(t[3]+" : "+money(d.getLong("monthly_amount")));Text(t[4]+" : "+if(d.isNull("valid_until"))"—" else d.getString("valid_until"))
+   Text(if(d.optBoolean("active")||d.optBoolean("free_active"))t[5]else t[6]);Text(t[2]+" : "+d.getInt("rooms"));Text(t[3]+" : "+money(if(d.optBoolean("free_active"))0L else d.getLong("monthly_amount")));Text(t[4]+" : "+if(d.isNull("valid_until"))"—" else d.getString("valid_until"))
    Text(t[7],style=MaterialTheme.typography.titleMedium)
    if(d.optString("catalogue_version")=="marginal-v1"){
     Text(when(locale){"en"->"Plan";"ar"->"الباقة";"ff-CM"->"Joɓdi";else->"Formule"})
     listOf("","access","premium").filter{it.isEmpty()||!d.optBoolean("active")||it==d.optString("paid_plan")}.forEach{choice->
-     Row(verticalAlignment=Alignment.CenterVertically){RadioButton(plan==choice,{plan=choice;requestId=null;intent=null},enabled=!busy);Text(if(choice.isEmpty())d.optString("paid_plan","—").uppercase() else choice.uppercase())}
+     Row(verticalAlignment=Alignment.CenterVertically){RadioButton(plan==choice,{plan=choice;requestId=null;intent=null},enabled=!busy);Text(if(choice.isEmpty())if(d.optBoolean("free_active"))"—" else d.optString("paid_plan","—").uppercase() else choice.uppercase())}
     }
     val quote=d.optJSONObject("plan_quotes")?.optJSONObject(plan)
     if(plan.isNotEmpty()&&quote!=null&&!quote.isNull(cadence))Text(money(quote.getLong(cadence)))
    }
    Row(verticalAlignment=Alignment.CenterVertically){RadioButton(cadence=="monthly",{cadence="monthly";requestId=null;intent=null},enabled=!busy);Text(t[8]);if(!d.isNull("annual_amount")){RadioButton(cadence=="annual",{cadence="annual";requestId=null;intent=null},enabled=!busy);Text(t[9])}}
    Row(verticalAlignment=Alignment.CenterVertically){RadioButton(channel=="mtn_momo",{channel="mtn_momo";requestId=null;intent=null},enabled=!busy);Text("MTN MoMo");RadioButton(channel=="orange_money",{channel="orange_money";requestId=null;intent=null},enabled=!busy);Text("Orange Money")}
-   Button(enabled=!busy&&d.getInt("rooms")>0&&!d.optBoolean("suspended"),onClick={
+   Button(enabled=!busy&&d.getInt("rooms")>0&&!d.optBoolean("suspended")&&(!d.optBoolean("free_active")||plan.isNotEmpty()),onClick={
     val id=requestId?:UUID.randomUUID().toString().also{requestId=it}
     action("billing_create_intent",JSONObject().put("request_id",id).put("cadence",cadence).put("channel",channel).apply{if(plan.isNotEmpty()&&d.optString("catalogue_version")=="marginal-v1")put("plan",plan)})
    }){Text(t[10])}

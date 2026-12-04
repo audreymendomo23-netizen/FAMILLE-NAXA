@@ -37,7 +37,7 @@ export function PropertyWorkspace({locale,session,onOverview,refreshSignal,owner
   try{
    if(op!=="list"){const key=JSON.stringify([op,input]);if(attempt.current?.key!==key)attempt.current={key,id:crypto.randomUUID()};await request("property_workspace",{operation:op,input:{...input,event_id:attempt.current.id}});attempt.current=null;if(op==="create_unit")setLabel("");if(op==="architecture_site_create")setSiteName("");if(op==="confirm_payment"){setConfirmed(false);setAmount("");setReference("")}}
    const r=await request("property_workspace",{operation:"list",input:{}});setData(r.data);setSite(old=>r.data.sites.some((x:any)=>x.id===old)?old:r.data.sites.length===1?r.data.sites[0].id:"");if(op==="architecture_site_create")setMessage(({fr:"Site enregistré",en:"Site saved","ff-CM":"Nokku danndaama",ar:"تم حفظ الموقع"})[locale]);else if(success>=0)setMessage(t[success])
-  }catch{setError(true);try{const status=await request("billing_status");setBillingBlocked(status?.active===false&&status?.setup_open!==true)}catch{}}finally{inFlight.current=false;setBusy(false)}
+  }catch{setError(true);try{const status=await request("billing_status");setBillingBlocked(status?.active===false&&status?.free_active!==true&&status?.setup_open!==true)}catch{}}finally{inFlight.current=false;setBusy(false)}
  }
  useEffect(()=>{onOverview?.({data,busy,error})},[data,busy,error,onOverview]);
  useEffect(()=>{if(ownerView){photoGeneration.current++;setTab(ownerView==="finance"?2:ownerView==="tenants"?4:0);setPhotoUrl("");setPhotoViewId("");setPhotoFile(null);setPhotoTarget("");setConfirmed(false)}},[ownerView,ownerActive]);

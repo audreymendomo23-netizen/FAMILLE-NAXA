@@ -1,6 +1,11 @@
 -- Candidate N2, isolated test stack only. Never applied to hosted project.
 begin;
 create table public.ly_bill_subscription(org_id uuid primary key references public.ly_auth_orgs(id),valid_until timestamptz,administratively_suspended boolean not null default false,annual_eligible boolean not null default false,quantity_revision bigint not null default 0,room_count integer not null default 0 check(room_count>=0),cadence text not null default 'monthly' check(cadence in ('monthly','annual')),paid_rooms integer not null default 0 check(paid_rooms>=0),paid_plan text not null default 'legacy' check(paid_plan in ('legacy','access','premium')));
+-- FREE is not a paid period and can never satisfy ly_bill_active.
+create table public.ly_bill_free_enrollment(org_id uuid primary key references public.ly_bill_subscription(org_id),actor uuid not null references public.ly_auth_accounts(id),activated_at timestamptz not null default now());
+alter table public.ly_bill_free_enrollment enable row level security;
+revoke all on public.ly_bill_free_enrollment from public,anon,authenticated;
+grant select,insert on public.ly_bill_free_enrollment to service_role;
 create table public.ly_bill_quantity_history(id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_bill_subscription(org_id),old_count integer not null,new_count integer not null,actor uuid not null references public.ly_auth_accounts(id),observed_at timestamptz not null default now(),effective_at timestamptz,revision bigint not null,unique(org_id,revision));
 create table public.ly_bill_intent(id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_bill_subscription(org_id),actor uuid not null references public.ly_auth_accounts(id),request_id uuid not null,rooms integer not null check(rooms>0),unit_price integer not null check(unit_price in (500,1000)),cadence text not null check(cadence in ('monthly','annual')),amount bigint not null check(amount>0),quantity_revision bigint not null,channel text not null check(channel in ('mtn_momo','orange_money')),created_at timestamptz not null default now(),status text not null default 'pending' check(status in ('pending','confirmed','cancelled','refunded')),unique(org_id,request_id),plan text not null default 'legacy' check(plan in ('legacy','access','premium')),tariff_version text not null default 'legacy-v1' check((plan='legacy' and tariff_version='legacy-v1' and unit_price=1000) or (plan='access' and tariff_version='marginal-v1' and unit_price=500) or (plan='premium' and tariff_version='marginal-v1' and unit_price=1000)));
 create table public.ly_bill_payment(event_id text primary key,intent_id uuid not null unique references public.ly_bill_intent(id),channel text not null,provider_ref text not null,amount bigint not null,confirmed_at timestamptz not null default now(),unique(channel,provider_ref));
@@ -21,6 +26,18 @@ $$;
 create function public.ly_bill_owner(p_actor uuid,p_org uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $$
 select exists(select 1 from public.ly_auth_accounts a join public.ly_auth_orgs o on o.id=a.org_id where a.id=p_actor and a.org_id=p_org and a.role_code='owner' and a.active and o.active and not a.reset_pending and not a.password_change_required and (a.role_code='owner' or (a.discovery_completed and a.tour_completed)))
 $$;
+create function public.ly_bill_free_enrolled(p_org uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $free$
+select exists(select 1 from public.ly_bill_free_enrollment e join public.ly_bill_subscription s on s.org_id=e.org_id where e.org_id=p_org and s.valid_until is null and s.paid_rooms=0 and not exists(select 1 from public.ly_bill_period p where p.org_id=e.org_id) and not exists(select 1 from public.ly_bill_payment p join public.ly_bill_intent i on i.id=p.intent_id where i.org_id=e.org_id))
+$free$;
+-- N4 replaces the inventory predicate with authoritative table counts before FREE can be activated.
+create function public.ly_bill_free_active(p_org uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $free$
+select false
+$free$;
+create function public.ly_bill_core_active(p_org uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $free$
+select public.ly_bill_active(p_org) or public.ly_bill_free_active(p_org)
+$free$;
+revoke all on function public.ly_bill_free_enrolled(uuid),public.ly_bill_free_active(uuid),public.ly_bill_core_active(uuid) from public,anon,authenticated;
+grant execute on function public.ly_bill_free_enrolled(uuid),public.ly_bill_free_active(uuid),public.ly_bill_core_active(uuid) to service_role;
 -- Only the trusted inventory projection calls this; no client quantity setter.
 create function public.ly_bill_observe_quantity(p_org uuid,p_actor uuid,p_count integer,p_expected bigint) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare s public.ly_bill_subscription%rowtype;
@@ -50,6 +67,7 @@ begin
  if not public.ly_bill_owner(p_actor,p_org) or p_cadence is null or p_cadence not in ('monthly','annual') or p_channel is null or p_channel not in ('mtn_momo','orange_money') or p_request is null or (p_plan is not null and p_plan not in ('access','premium')) then return null;end if;
  select * into s from public.ly_bill_subscription where org_id=p_org for update;
  if not found or s.room_count<1 or s.administratively_suspended or p_cadence='annual' and not s.annual_eligible then return null;end if;
+ if public.ly_bill_free_enrolled(p_org) and p_plan is null then return null;end if;
  chosen:=coalesce(p_plan,s.paid_plan);
  select * into existing from public.ly_bill_intent where org_id=p_org and request_id=p_request;
  if found then if existing.actor=p_actor and existing.cadence=p_cadence and existing.channel=p_channel and existing.plan=chosen then return existing.id;else return null;end if;end if;

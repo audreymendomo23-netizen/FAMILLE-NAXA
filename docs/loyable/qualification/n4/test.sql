@@ -487,3 +487,50 @@ begin
 end $arch$;
 rollback;
 select 'LOYABLE_ARC_RES_ASC_REAL_SQL_PASS' as proof;
+
+-- Run the FREE extension in an independent rollback transaction.
+begin;
+
+-- FREE core access never becomes a paid entitlement; authoritative quota and replay.
+do $free$declare o uuid:=gen_random_uuid();a uuid:=gen_random_uuid();au uuid:=gen_random_uuid();st uuid:=gen_random_uuid();dev uuid:=gen_random_uuid();unit uuid:=gen_random_uuid();t uuid;tu uuid;po uuid;members uuid[]:='{}';people uuid[]:='{}';m uuid;i int;rejected boolean;inp jsonb;lease uuid:=gen_random_uuid();due uuid:=gen_random_uuid();q uuid;
+begin
+ insert into auth.users(id) values(au);
+ insert into public.ly_auth_orgs(id,name) values(o,'Free fixture');
+ insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code,password_change_required,discovery_completed,tour_completed,accepted_legal_documents) values(a,au,'LY-FREEFIX','freefixture@example.invalid',o,'Free fixture','owner',false,true,true,array['terms:2026-11-v1','privacy:2026-11-v1']);
+ insert into public.ly_auth_sites(id,org_id,name) values(st,o,'Free site');
+ insert into public.ly_auth_devices(id,account_id,installation_id,session_id,refresh_hash) values(dev,a,gen_random_uuid(),gen_random_uuid(),'free-fixture');
+ if public.ly_bill_free_activate(gen_random_uuid(),o) or not public.ly_bill_free_activate(a,o) or not public.ly_bill_free_activate(a,o) or public.ly_bill_active(o) or not public.ly_bill_core_active(o) then raise exception 'FREE activation isolation';end if;
+ inp:=jsonb_build_object('event_id',unit,'site_id',st,'label','Free unit');
+ if public.ly_property_workspace(a,o,dev,'create_unit',inp)->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'create_unit',inp)->>'ok' is distinct from 'true' then raise exception 'FREE unit replay';end if;
+ if public.ly_property_workspace(a,o,dev,'create_unit',inp||jsonb_build_object('event_id',gen_random_uuid(),'label','Second'))->>'ok' is distinct from 'false' then raise exception 'FREE second unit';end if;
+ rejected:=false;begin insert into public.ly_auth_sites(id,org_id,name) values(gen_random_uuid(),o,'Second site');exception when check_violation then rejected:=true;end;
+ if not rejected then raise exception 'FREE site bypass';end if;
+ for i in 1..3 loop
+  t:=gen_random_uuid();tu:=gen_random_uuid();po:=gen_random_uuid();
+  insert into auth.users(id) values(tu);
+  insert into public.ly_auth_orgs(id,name) values(po,'Free tenant '||i);
+  insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code,password_change_required,discovery_completed,tour_completed,accepted_legal_documents) values(t,tu,'LY-FREET'||i,'freet'||i||'@example.invalid',po,'Free tenant '||i,'tenant',false,true,true,array['terms:2026-11-v1','privacy:2026-11-v1']);
+  insert into public.ly_auth_personal_tenants(account_id,personal_org_id) values(t,po);
+  people:=array_append(people,t);
+ end loop;
+ for i in 1..2 loop
+  m:=public.ly_auth_tenant_invite(a,st,'LY-FREET'||i);
+  if m is null or public.ly_auth_tenant_invite(a,st,'LY-FREET'||i) is distinct from m or not public.ly_auth_tenant_transition(people[i],m,'accept') then raise exception 'FREE membership %',i;end if;
+  members:=array_append(members,m);
+ end loop;
+ rejected:=false;begin perform public.ly_auth_tenant_invite(a,st,'LY-FREET3');exception when check_violation then rejected:=true;end;
+ if not rejected or not public.ly_bill_free_active(o) then raise exception 'FREE tenant cap';end if;
+ if public.ly_property_workspace(a,o,dev,'create_lease',jsonb_build_object('event_id',lease,'unit_id',unit,'membership_id',members[1],'starts_on','2026-12-01','ends_on','2027-11-30','monthly_rent',50000))->>'ok' is distinct from 'true' then raise exception 'FREE lease';end if;
+ if public.ly_property_workspace(a,o,dev,'create_due',jsonb_build_object('event_id',due,'lease_id',lease,'due_on','2026-12-05'))->>'ok' is distinct from 'true' then raise exception 'FREE due';end if;
+ if public.ly_property_workspace(a,o,dev,'confirm_payment',jsonb_build_object('event_id',gen_random_uuid(),'due_id',due,'amount',25000,'channel','cash','reference','FREE-TEST'))->>'ok' is distinct from 'true' then raise exception 'FREE payment';end if;
+ if public.ly_property_workspace(a,o,dev,'record_charge','{}') is not null or public.ly_property_bulk(a,o,dev,'accounting_journal','{}') is not null or public.ly_arch_workspace(a,o,dev,'architecture_status','{}') is not null or public.ly_bill_referral_get(a,o) is not null then raise exception 'FREE paid operation leak';end if;
+ if not public.ly_auth_tenant_transition(a,members[2],'end') or public.ly_auth_tenant_invite(a,st,'LY-FREET3') is null then raise exception 'FREE ended membership capacity';end if;
+ if public.ly_bill_quote(a,o,'monthly','mtn_momo',gen_random_uuid()) is not null then raise exception 'FREE legacy charge';end if;
+ q:=public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',gen_random_uuid(),'access');
+ if q is null or not public.ly_bill_confirm(q,'free-upgrade-event','mtn_momo','FREEUPGRADE1',500) or public.ly_bill_free_active(o) or not public.ly_bill_active(o) then raise exception 'FREE upgrade';end if;
+ update public.ly_bill_subscription set valid_until=now()-interval '1 second' where org_id=o;
+ if public.ly_bill_free_activate(a,o) or public.ly_bill_core_active(o) then raise exception 'FREE implicit downgrade';end if;
+ if has_function_privilege('authenticated','public.ly_bill_free_activate(uuid,uuid)','EXECUTE') or has_table_privilege('anon','public.ly_bill_free_enrollment','SELECT') then raise exception 'FREE ACL';end if;
+end$free$;
+rollback;
+select 'LOYABLE_FREE_CORE_SQL_PASS' as proof;
