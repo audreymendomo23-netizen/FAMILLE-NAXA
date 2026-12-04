@@ -58,7 +58,7 @@ try{
  await page.locator(".owner-rent-copy strong").getByText(/0\s*FCFA/).waitFor();
  const nav=page.locator(".ok-nav"),board=page.locator(".ok-board");
  await board.getByRole("heading",{name:"Loyers",exact:true}).waitFor();
- assert.equal(await nav.getByRole("link",{name:"Pilotage"}).getAttribute("aria-current"),"page");
+ assert.equal(await nav.getByRole("link",{name:"Accueil"}).getAttribute("aria-current"),"page");
  assert.equal(await page.locator(".ok-board .ok-column").count(),5);
  await board.getByRole("button",{name:"Liste",exact:true}).click();
  assert.equal(await board.locator(".ok-columns").evaluate(el=>el.classList.contains("ok-list")),true);
@@ -68,11 +68,18 @@ try{
  await page.locator(".ok-board").getByRole("heading",{name:"Baux",exact:true}).waitFor();
  assert.equal(await page.locator("#loyable-profile").isVisible(),false);
  assert.equal(await page.getByRole("region",{name:"Architecture du patrimoine",includeHidden:true}).count(),0);
- await nav.getByRole("link",{name:"Profil",exact:false}).click();
- assert.equal(await nav.getByRole("link",{name:"Profil",exact:false}).getAttribute("aria-current"),"page");
+ await nav.getByRole("link",{name:"Collaborateurs",exact:false}).click();
+ assert.equal(await nav.getByRole("link",{name:"Collaborateurs",exact:false}).getAttribute("aria-current"),"page");
  assert.equal(await page.locator("#loyable-management").isVisible(),false);
  await page.getByRole("region",{name:"Architecture du patrimoine"}).getByText("Droit Premium : Non activé",{exact:true}).waitFor();
  const arc=page.getByRole("region",{name:"Architecture du patrimoine"});assert.ok(await arc.getByRole("checkbox",{name:"Multi-associés"}).isDisabled());await arc.getByRole("region",{name:"Tâches des concierges"}).waitFor();
+ assert.equal(await page.locator("#loyable-collaborators").isVisible(),true);
+ for(const [label,id] of [["Locataires","loyable-tenants"],["Maintenance","loyable-maintenance"],["Documents","loyable-documents"],["Services immobiliers","loyable-services"],["Assistance","loyable-assistance"],["Mon compte","loyable-profile"]]){
+  const link=nav.getByRole("link",{name:label,exact:true});await link.click();await page.locator("#"+id).waitFor();assert.equal(await link.getAttribute("aria-current"),"page");
+  assert.equal(await page.locator("#loyable-collaborators").isVisible(),false);
+ }
+ assert.equal(await nav.getByRole("link",{name:"Annonces",exact:true}).count(),1);
+ assert.equal(await nav.getByRole("link").count(),11);
  await nav.getByRole("link",{name:"Finances",exact:false}).click();
  assert.equal(await page.getByRole("region",{name:"Architecture du patrimoine",includeHidden:true}).count(),0);
  await board.getByRole("heading",{name:"Loyers",exact:true}).waitFor();
@@ -80,6 +87,8 @@ try{
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.setViewportSize({width:1280,height:800});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ assert.equal(await page.locator("[data-vision-product=360]").count(),1);
+ assert.equal(await page.locator(".ok-nav").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(8, 42, 93)");
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-blue").trim()),"#082A5D");
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-orange").trim()),"#E89A67");
  await page.getByRole("button",{name:"Se déconnecter"}).click();
