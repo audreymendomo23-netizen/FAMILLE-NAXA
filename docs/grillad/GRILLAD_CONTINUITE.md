@@ -1065,3 +1065,7 @@ Candidat MY NAXA c3796bca : campagne 47310506025, Web et SQL SUCCESS, étape de 
 
 ## 117. 04/12/2026 — Candidat gateway de rotation centrale
 MY NAXA a85d755a : first-use.mjs, route first_use derrière flag fermé, contrôle d'origine et rate limit, fermeture des sessions Auth temporaires, réservation et mutation unique, vérification nouveau mot de passe/marker et reprise incertaine. Candidat central marque must_change_password=true et expose require_password_change. CI 47311647170 Web SUCCESS, 19/19 gateway dont 4 nouveaux tests, SQL encore en cours au relevé. Aucun déploiement, aucun changement de données. JAUNE raccordement complet des hooks, gateway et Web/Android ; ne pas ouvrir la création réelle. Mandat IAM/intégration actuel suffit.
+
+
+## 118. 04/12/2026 — Candidat de première connexion Web et Android
+Candidat gateway/SQL central 47311647170 : 2/2 SUCCESS. Ajout parcours alias central dédié sur Web et Android, contrôle confirmation/mot de passe distinct, validation longueur et octets, aucun jeton/session attribué lors de la rotation, retour à la connexion après confirmation exacte, effacement des champs. Flags Web VITE_GRILLAD_FIRST_USE=true et Android GRILLAD_FIRST_USE=true fermés par défaut. Le parcours historique téléphone/invitation est préservé, aucune activation production. Tests Web ajoutés ; CI à relever. Qualification navigateur/Android du parcours activé, hooks serveur complets, configuration de production restent nécessaires. Mandat IAM/intégration suffisant.
