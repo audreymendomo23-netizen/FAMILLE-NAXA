@@ -178,6 +178,39 @@ try{
  // Canonical UI identity is also covered by the compiled asset inventory in CI.
  console.log("LOYABLE_CHROMIUM_AUTH_UI_PASS: responsive FR EN FF, recovery, failed login, password visibility, forced password change, direct owner access, Kanban navigation, marketplace palette, logout; mocked gateway only");
 
+ // Fresh owner: first site, first unit and tenant account, using synthetic data only.
+ const fresh=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:"block"});
+ const first=await fresh.newPage();const newSites=[],newUnits=[];let created=false;
+ await first.route("**/session/*",async route=>{
+  const body=route.request().postDataJSON(),action=body.action;
+  if(action==="refresh")return route.fulfill({json:{...session,require_password_change:false}});
+  if(action==="landlord_qr_status")return route.fulfill({json:{code:null,funding_mode:"unconfirmed",sticker_name:null}});
+  if(action==="property_workspace"){
+   if(body.operation==="list")return route.fulfill({json:{ok:true,data:{sites:newSites,units:newUnits,unit_photos:[],unit_profiles:[],memberships:[],leases:[],dues:[],payments:[],charges:[],deposits:[],architecture:{multi_owner:false}}}});
+   if(body.operation==="architecture_site_create"){assert.equal(body.input.name,"Site test");assert.ok(body.input.event_id);newSites.push({id:"first-site",name:"Site test"});return route.fulfill({json:{ok:true,data:{id:"first-site"}}})}
+   if(body.operation==="create_unit"){assert.equal(body.input.site_id,"first-site");assert.equal(body.input.label,"Logement test");assert.ok(body.input.event_id);newUnits.push({id:"first-unit",site_id:"first-site",label:"Logement test"});return route.fulfill({json:{ok:true,data:{id:"first-unit"}}})}
+  }
+  if(action==="tenant_create"){assert.equal(body.site_id,"first-site");assert.equal(body.display_name,"Locataire test");created=true;return route.fulfill({json:{login_id:"LY-FIXTURE",temporary_password:"synthetic-fixture-only",require_password_change:true}})}
+  return route.fulfill({status:503,json:{}});
+ });
+ await first.goto("http://127.0.0.1:4173/#loyable-housing");
+ const property=first.getByRole("region",{name:"Gestion immobilière",exact:true});
+ await property.getByLabel("Nom du site",{exact:true}).fill("Site test");
+ await property.getByRole("button",{name:"Créer le site",exact:true}).click();
+ await property.getByText("Site enregistré",{exact:true}).waitFor();
+ assert.equal(await property.getByLabel("Site du logement",{exact:true}).inputValue(),"first-site");
+ await property.getByLabel("Nom du logement",{exact:true}).fill("Logement test");
+ await property.getByRole("button",{name:"Ajouter le logement",exact:true}).click();
+ await property.getByText("Logement enregistré",{exact:true}).waitFor();
+ await first.locator(".ok-nav").getByRole("link",{name:"Locataires",exact:true}).click();
+ const accounts=first.getByRole("region",{name:"Accès locataires",exact:true});
+ await accounts.getByLabel("Nom du locataire",{exact:true}).fill("Locataire test");
+ assert.equal(await accounts.getByLabel("Site autorisé",{exact:true}).inputValue(),"first-site");
+ await accounts.getByRole("button",{name:"Créer un compte personnel",exact:true}).click();
+ await accounts.getByText("Identifiant et mot de passe temporaire",{exact:true}).waitFor();
+ assert.ok(created);await fresh.close();
+ console.log("LOYABLE_FIRST_PROPERTY_PASS: first site, first unit, live tenant site selection; synthetic API only");
+
  // Separate context: real service worker, no identity or mocked session.
  const pwa=await browser.newContext({serviceWorkers:"allow"});
  const offline=await pwa.newPage();
