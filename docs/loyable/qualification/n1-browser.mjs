@@ -166,6 +166,16 @@ try{
   assert.ok(await logout.isVisible());
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.equal(await page.locator(".loyable-header").evaluate(e=>getComputedStyle(e).position),"sticky");
+  assert.equal(await page.locator(".loyable-header").evaluate(e=>getComputedStyle(e).backgroundImage),"none");
+  assert.equal(await nav.evaluate(e=>getComputedStyle(e).position),"fixed");
+  const before=await nav.boundingBox();
+  assert.ok(before&&before.y>=0&&before.y+before.height<=600);
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  const after=await nav.boundingBox();
+  assert.ok(after&&Math.abs(after.y-before.y)<2&&Math.abs(after.x-before.x)<2);
+  await page.evaluate(()=>window.scrollTo(0,0));
+
   const delta=await page.evaluate(()=>{window.scrollTo(0,250);return window.scrollY});
   if(delta>80){const box=await logout.boundingBox();assert.ok(box&&box.y>=0&&box.y+box.height<=100)}
  }
