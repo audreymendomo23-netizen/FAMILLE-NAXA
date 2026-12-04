@@ -30,8 +30,8 @@ try{
     login_id:'NS-ABCD1234EF01',temporary_password:'Fixture-only-password!',require_password_change:true,request_id:body.request_id};
    else if(body.action==='create'&&body.app==='zipple'){status=403;data={ok:false};}
    else if(body.action==='create'&&body.app==='grillad'){
-    assert.equal(body.password,'Fixture-grillad-initial!');
-    data={ok:true,status:'billing_only',login_id:'gr-fixture',request_id:body.request_id};
+    assert.equal(Object.hasOwn(body,'password'),false);
+    data={ok:true,status:'billing_only',login_id:'gr-fixture',temporary_password:'Fixture-grillad-provisional!',require_password_change:true,request_id:body.request_id};
    }
    else data={ok:true,status:'reserved'};
   }else if(path.endsWith('/logout'))data={};
@@ -74,11 +74,13 @@ try{
  await page.getByLabel('Organisation',{exact:true}).fill('GrillaD de recette');
  await page.getByLabel('Premier site').fill('Site de recette');
  await page.getByLabel('Téléphone international').fill('+237600000000');
- await page.getByLabel('Mot de passe initial',{exact:true}).fill('Fixture-grillad-initial!');
- await page.getByLabel('Confirmer le mot de passe',{exact:true}).fill('Fixture-grillad-initial!');
+ assert.equal(await page.getByLabel('Mot de passe initial',{exact:true}).count(),0);
+ assert.equal(await page.getByLabel('Confirmer le mot de passe',{exact:true}).count(),0);
  await completeForm();
  await page.getByRole('heading',{name:'Compte GrillaD créé'}).waitFor();
- assert.equal(await page.getByText('Fixture-grillad-initial!',{exact:true}).count(),0);
+ await page.getByText('Fixture-grillad-provisional!',{exact:true}).waitFor();
  await page.getByText('gr-fixture',{exact:true}).waitFor();
- console.log('CONTROL_NATIVE_CLIENT_BROWSER_PASS: AAL2, available products, one-time handoff, reconciliation without replay, no echoed GrillaD password');
+ await page.getByRole('button',{name:'Fermer le reçu'}).click();
+ assert.equal(await page.getByText('Fixture-grillad-provisional!',{exact:true}).count(),0);
+ console.log('CONTROL_NATIVE_CLIENT_BROWSER_PASS: AAL2, available products, one-time handoff, reconciliation without replay, server-generated GrillaD alias password');
 }finally{await browser.close();}

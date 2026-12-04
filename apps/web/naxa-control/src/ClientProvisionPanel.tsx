@@ -54,6 +54,9 @@ export default function ClientProvisionPanel({api,token}:any){
   return()=>{live=false};
  },[api,token]);
 
+ const grilladAlias=capabilities?.some(entry=>entry.code==='grillad'&&entry.identity==='alias')===true;
+ const operatorSetsPassword=app==='grillad'&&!grilladAlias;
+
  async function create(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();
   if(!app||lock.current||pending[app]||receipt)return;
@@ -67,7 +70,7 @@ export default function ClientProvisionPanel({api,token}:any){
    setError('Confirmez la vérification de l’identité et l’accord du client.');
    return;
   }
-  if(app==='grillad'&&password!==String(fields.get('confirm_password')??'')){
+  if(operatorSetsPassword&&password!==String(fields.get('confirm_password')??'')){
    setError('Les mots de passe ne correspondent pas.');
    return;
   }
@@ -79,7 +82,7 @@ export default function ClientProvisionPanel({api,token}:any){
   if(app!=='naxa-services')body.site=field('site');
   if(app==='bootik')Object.assign(body,{universe,profile:field('profile'),activity:field('activity')});
   if(app==='grillad'){
-   Object.assign(body,{phone:field('phone'),plan:field('plan'),password,
+   Object.assign(body,{phone:field('phone'),plan:field('plan'),...(operatorSetsPassword?{password}:{}),
     identity_note:'Identité, numéro et consentement confirmés par l’administrateur.'});
    for(const name of ['initial_password','confirm_password']){
     const secretField=form.elements.namedItem(name);
@@ -92,7 +95,7 @@ export default function ClientProvisionPanel({api,token}:any){
    const status=app==='grillad'?'billing_only':app==='zipple'?'staged':'onboarding_required';
    const validSecret=typeof result.temporary_password==='string'&&result.temporary_password.length>=12;
    if(result.request_id!==id||result.status!==status||
-      (app!=='grillad'&&(!validSecret||typeof result.login_id!=='string'||result.require_password_change!==true))){
+      (!operatorSetsPassword&&(!validSecret||typeof result.login_id!=='string'||result.require_password_change!==true))){
     throw Error('INVALID_RECEIPT');
    }
    setReceipt(result);
@@ -124,7 +127,6 @@ export default function ClientProvisionPanel({api,token}:any){
   finally{lock.current=false;setBusy(false);}
  }
 
- const grilladAlias=capabilities?.some(entry=>entry.code==='grillad'&&entry.identity==='alias');
  return <section aria-busy={busy||capabilities===null}>
   <h2>Création de comptes clients</h2>
   {error&&<p role="alert">{error}</p>}
@@ -160,8 +162,10 @@ export default function ClientProvisionPanel({api,token}:any){
       <label>Téléphone international<input type="tel" name="phone" placeholder="+237…" pattern="[+][1-9][0-9]{7,14}" required/></label>
       {grilladAlias&&<p>Le compte reçoit un identifiant interne GrillaD.</p>}
       <label>Formule<select name="plan">{plans.map(([code,label])=><option key={code} value={code}>{label}</option>)}</select></label>
-      <label>Mot de passe initial<input name="initial_password" type="password" autoComplete="new-password" minLength={12} maxLength={72} required/></label>
-      <label>Confirmer le mot de passe<input name="confirm_password" type="password" autoComplete="new-password" minLength={12} maxLength={72} required/></label>
+      {operatorSetsPassword&&<>
+       <label>Mot de passe initial<input name="initial_password" type="password" autoComplete="new-password" minLength={12} maxLength={72} required/></label>
+       <label>Confirmer le mot de passe<input name="confirm_password" type="password" autoComplete="new-password" minLength={12} maxLength={72} required/></label>
+      </>}
      </>}
      <label><input name="identity_verified" type="checkbox" required/> Identité vérifiée</label>
      <label><input name="customer_consent" type="checkbox" required/> Accord du client obtenu</label>

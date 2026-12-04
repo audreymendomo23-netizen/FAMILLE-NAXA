@@ -28,6 +28,7 @@ function nativeFixture({enabledApps=['naxa-services','bootik','zipple','grillad'
    if(pathname.endsWith('_native_client_status'))return denyAfterCreate?new Response(null,{status:403}):Response.json('reserved');
    if(pathname.endsWith('_native_client_finish'))return Response.json(!failFinish);
    if(pathname.endsWith('_client_grillad_finish'))return Response.json({status:'billing_only',org:target});
+   if(pathname.endsWith('_client_grillad_status'))return Response.json('complete');
    if(pathname.endsWith('/admin/users')){
     assert.equal(init.headers.apikey,'private-fixture');
     assert.equal(typeof input.password,'string');
@@ -104,7 +105,11 @@ test('BOOTIK emits only the native password and ZIPPLE emits only a staged resul
 
 test('GrillaD alias never uses phone provider or exposes phone in Auth metadata',async()=>{
  const fixture=nativeFixture();
- const reply=await fixture.invoke({...body,action:'create'});
+ const {password:operatorPassword,...request}=body;
+ const rejected=await fixture.invoke({...body,action:'create'});
+ assert.equal(rejected.status,403);
+ assert.equal(fixture.calls.some(x=>x.pathname.endsWith('/admin/users')),false);
+ const reply=await fixture.invoke({...request,action:'create'});
  assert.equal(reply.status,200);
  const result=await reply.json();
  const auth=fixture.calls.find(x=>x.pathname.endsWith('/admin/users')).input;
@@ -115,7 +120,13 @@ test('GrillaD alias never uses phone provider or exposes phone in Auth metadata'
  assert.equal(auth.app_metadata.must_change_password,true);
  assert.equal(result.require_password_change,true);
  assert.equal(auth.phone,undefined);
- assert.equal(result.temporary_password,undefined);
+ assert.match(result.temporary_password,/^[0-9a-f]{48}Aa9!$/);
+ assert.equal(result.temporary_password,auth.password);
+ assert.notEqual(result.temporary_password,operatorPassword);
+ const replay=await fixture.invoke({app:'grillad',action:'status',request_id:event});
+ assert.equal(replay.status,200);
+ assert.deepEqual(await replay.json(),{ok:true,status:'complete'});
+ assert.equal(fixture.calls.filter(x=>x.pathname.endsWith('/admin/users')).length,1);
 });
 
 test('native linkage failure or revoked session never emits the password or retries',async()=>{
