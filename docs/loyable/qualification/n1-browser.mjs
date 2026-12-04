@@ -1,5 +1,12 @@
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
+import {businessLabel,businessField} from "../../../apps/web/loyable/src/business-display.mjs";
+assert.equal(businessLabel("in_progress","fr"),"En cours");
+assert.equal(businessLabel("waiting_customer","en"),"Awaiting your reply");
+assert.equal(businessLabel("unexpected_internal_code","fr"),"État non renseigné");
+assert.equal(businessField("property_type","villa","fr"),"villa");
+assert.equal(businessField("state","published","ar"),"منشور");
+assert.equal(businessField("title","Mon appartement","fr"),"Mon appartement");
 const browser=await chromium.launch({headless:true});
 try{
  const context=await browser.newContext({viewport:{width:360,height:780},serviceWorkers:"block"});
@@ -55,7 +62,7 @@ try{
  assert.equal(await page.locator(".ok-board .ok-column").count(),5);
  await board.getByRole("button",{name:"Liste",exact:true}).click();
  assert.equal(await board.locator(".ok-columns").evaluate(el=>el.classList.contains("ok-list")),true);
- await board.getByRole("button",{name:"Kanban",exact:true}).click();
+ await board.getByRole("button",{name:"Tableau",exact:true}).click();
  await nav.getByRole("link",{name:"Patrimoine",exact:false}).click();
  await page.locator(".ok-board").getByRole("heading",{name:"Logements",exact:true}).waitFor();
  await page.locator(".ok-board").getByRole("heading",{name:"Baux",exact:true}).waitFor();
