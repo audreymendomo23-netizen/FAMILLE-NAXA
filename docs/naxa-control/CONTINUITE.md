@@ -919,3 +919,9 @@ Le porteur demande trois livraisons successives : (1) création par l'administra
 | GrillaD | Gateway v17 hébergé, zéro demande et absence de la garde durable de rotation en production. Candidat 9701ceee : secret provisoire généré côté serveur pour le mode alias et remis après confirmation native uniquement ; rapprochement sans secret ; 9/9 tests Node locaux. Les hooks, la passerelle, les clients et la politique d'accès au tableau de bord doivent être qualifiés ensemble. La facturation seule n'obtient pas le vert métier. |
 
 **Points 2 et 3 — à reprendre dans l'ordre demandé.** LOYABLE : documents français en aperçu, catalogue canonique à zéro texte approuvé, campagne multi-rôles complète ouverte. MY NAXA : recette d'administration STAFF par rôle et recette du cycle de vie client par solution distinctes de l'accès bailleur déjà attesté. Rôles mobilisés au point 1 : architecte principal IAM/intégration et responsable SRE Supabase. Aucun élargissement de droits ni déploiement hébergé dans cette passe.
+
+### 124.1. Raccordement candidat et recette navigateur isolée
+
+Le gateway candidat c3abf2b8 lit la liste explicite des adaptateurs autorisés et conserve NAXA Services seul par défaut. BOOTIK reste écarté si son transport ne se configure pas. Les fonctions de réserve, finalisation et rapprochement natifs sont présentes dans FAMILLE-NAXA, avec zéro identité centrale BOOTIK et ZIPPLE et zéro demande GrillaD. Aucun changement de production.
+
+Le build My NAXA et la recette Chromium sur fixture réussissent pour les reçus BOOTIK, ZIPPLE et GrillaD, l'effacement du secret à la fermeture, l'absence de saisie du secret GrillaD alias et le rapprochement ZIPPLE après une réponse perdue. Les 9 tests du handler réussissent. Cette preuve couvre la console avec réponses natives simulées. Les trois connexions aux tableaux de bord clients en production restent à obtenir. Le passage au lot 2 reste conditionné par l'OK demandé sur le lot 1.

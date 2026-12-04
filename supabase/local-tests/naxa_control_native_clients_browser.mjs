@@ -9,6 +9,7 @@ try{
  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
  const page=await context.newPage();
  const events=[];
+ let loseZippleReply=false;
  await page.route('https://idupfjbkwjcavyisxteo.supabase.co/**',async route=>{
   const req=route.request(),path=new URL(req.url()).pathname;
   const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET,POST,OPTIONS',
@@ -25,10 +26,19 @@ try{
   else if(path.endsWith('/naxa-control-client-provision')){
    assert.equal(req.headers().authorization,'Bearer fixture-aal2');
    events.push(body);
-   if(body.action==='capabilities')data={ok:true,applications:[{code:'naxa-services'},{code:'zipple'},{code:'grillad',identity:'alias'}]};
+   if(body.action==='capabilities')data={ok:true,applications:[{code:'naxa-services'},{code:'bootik'},{code:'zipple'},{code:'grillad',identity:'alias'}]};
    else if(body.action==='create'&&body.app==='naxa-services')data={ok:true,status:'onboarding_required',
     login_id:'NS-ABCD1234EF01',temporary_password:'Fixture-only-password!',require_password_change:true,request_id:body.request_id};
-   else if(body.action==='create'&&body.app==='zipple'){status=403;data={ok:false};}
+   else if(body.action==='create'&&body.app==='bootik'){
+    assert.equal(body.owner,'Gérant de recette');
+    assert.equal(body.universe,'retailer');
+    assert.equal(body.profile,'boutique');
+    data={ok:true,status:'onboarding_required',login_id:'bk-fixture',temporary_password:'Fixture-bootik-provisional!',require_password_change:true,request_id:body.request_id};
+   }
+   else if(body.action==='create'&&body.app==='zipple'){
+    if(loseZippleReply){loseZippleReply=false;status=403;data={ok:false};}
+    else data={ok:true,status:'staged',login_id:'zp-fixture',temporary_password:'Fixture-zipple-provisional!',require_password_change:true,request_id:body.request_id};
+   }
    else if(body.action==='create'&&body.app==='grillad'){
     assert.equal(Object.hasOwn(body,'password'),false);
     data={ok:true,status:'billing_only',login_id:'gr-fixture',temporary_password:'Fixture-grillad-provisional!',require_password_change:true,request_id:body.request_id};
@@ -48,7 +58,7 @@ try{
  await page.getByRole('button',{name:'Vérifier',exact:true}).click();
  await page.getByRole('heading',{name:'Création de comptes clients'}).waitFor();
  await page.getByLabel('Application').waitFor();
- assert.deepEqual(await page.getByLabel('Application').locator('option').allTextContents(),['NAXA Services','ZIPPLE','GrillaD']);
+ assert.deepEqual(await page.getByLabel('Application').locator('option').allTextContents(),['NAXA Services','BOOTIK','ZIPPLE','GrillaD']);
  const completeForm=async()=>{
   await page.getByLabel('Identité vérifiée').check();
   await page.getByLabel('Accord du client obtenu').check();
@@ -61,15 +71,38 @@ try{
  await page.getByText('Fixture-only-password!',{exact:true}).waitFor();
  await page.getByRole('button',{name:'Fermer le reçu'}).click();
  assert.equal(await page.getByText('Fixture-only-password!',{exact:true}).count(),0);
+ await page.getByLabel('Application').selectOption('bootik');
+ await page.getByLabel('Nom du promoteur').fill('Gérant de recette');
+ await page.getByLabel('Organisation',{exact:true}).fill('Commerce de recette');
+ await page.getByLabel('Premier site').fill('Boutique de recette');
+ await page.getByLabel('Première activité').fill('Distribution alimentaire');
+ await completeForm();
+ await page.getByRole('heading',{name:'Compte BOOTIK créé'}).waitFor();
+ await page.getByText('bk-fixture',{exact:true}).waitFor();
+ await page.getByText('Fixture-bootik-provisional!',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Fermer le reçu'}).click();
+ assert.equal(await page.getByText('Fixture-bootik-provisional!',{exact:true}).count(),0);
  await page.getByLabel('Application').selectOption('zipple');
- await page.getByLabel('Organisation',{exact:true}).fill('Restaurant de recette');
+ await page.getByLabel('Organisation',{exact:true}).fill('Restaurant positif de recette');
+ await page.getByLabel('Premier site').fill('Site positif de recette');
+ await completeForm();
+ await page.getByRole('heading',{name:'Compte ZIPPLE créé'}).waitFor();
+ await page.getByText('zp-fixture',{exact:true}).waitFor();
+ await page.getByText('Fixture-zipple-provisional!',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Fermer le reçu'}).click();
+ assert.equal(await page.getByText('Fixture-zipple-provisional!',{exact:true}).count(),0);
+ loseZippleReply=true;
+ await page.getByLabel('Organisation',{exact:true}).fill('Autre restaurant de recette');
  await page.getByLabel('Premier site').fill('Site de recette');
  await completeForm();
  await page.getByRole('alert').filter({hasText:'Création non confirmée'}).waitFor();
  assert.equal(await page.getByRole('button',{name:'Créer le compte client',exact:true}).isDisabled(),true);
  await page.getByRole('button',{name:'Vérifier',exact:true}).click();
  await page.getByRole('status').filter({hasText:'Demande enregistrée'}).waitFor();
- assert.equal(events.filter(value=>value.action==='create'&&value.app==='zipple').length,1);
+ const zippleCreates=events.filter(value=>value.action==='create'&&value.app==='zipple');
+ assert.equal(zippleCreates.length,2);
+ assert.notEqual(zippleCreates[0].request_id,zippleCreates[1].request_id);
+ assert.equal(events.filter(value=>value.action==='status'&&value.request_id===zippleCreates[1].request_id).length,1);
  await page.getByLabel('Application').selectOption('grillad');
  await page.getByLabel('Organisation',{exact:true}).fill('GrillaD de recette');
  await page.getByLabel('Premier site').fill('Site de recette');
