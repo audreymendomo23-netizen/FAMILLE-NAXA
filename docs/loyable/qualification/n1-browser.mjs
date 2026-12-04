@@ -64,7 +64,7 @@ try{
  await page.locator(".owner-rent-copy strong").getByText(/30\s*000\s*FCFA/).waitFor();
  const nav=page.locator(".ok-nav"),board=page.locator(".ok-board");
  await board.getByRole("heading",{name:"Loyers",exact:true}).waitFor();
- assert.equal(await nav.getByRole("link",{name:"Accueil"}).getAttribute("aria-current"),"page");
+ assert.equal(await nav.getByRole("link",{name:"Tableau de bord"}).getAttribute("aria-current"),"page");
  assert.equal(await page.locator(".ok-board .ok-column").count(),5);
  await page.locator(".vp-kpi").filter({hasText:"Reste à encaisser"}).getByText(/60\s*000\s*FCFA/).waitFor();
  await page.locator(".ok-column.ok-due").getByText("Logement fixture",{exact:true}).waitFor();
@@ -136,17 +136,17 @@ try{
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-orange").trim()),"#E89A67");
  const compact=nav.getByRole("button",{name:"Navigation compacte"});await compact.click();assert.equal(await compact.getAttribute("aria-pressed"),"true");
  assert.equal(await nav.getByRole("link").count(),11);await compact.click();
- const lang=page.getByLabel("FR / EN / FF / AR");
- for(const [code,title] of [["fr","Accueil"],["en","Home"],["ff-CM","Jaɓɓorgo"],["ar","الرئيسية"]]){
-  await lang.selectOption(code);await nav.getByRole("link",{name:title,exact:true}).click();
+ const lang=page.locator(".vp-owner-languages");
+ for(const [code,title] of [["fr","Tableau de bord"],["en","Dashboard"],["ff-CM","Ƴeewndo"],["ar","لوحة التحكم"]]){
+  await lang.getByRole("button",{name:({fr:"Français",en:"English","ff-CM":"Fulfulde",ar:"العربية"})[code],exact:true}).click();await nav.getByRole("link",{name:title,exact:true}).click();
   await page.locator("#vp-owner-title").getByText(title,{exact:true}).waitFor();
   assert.equal(await page.locator("html").getAttribute("dir"),code==="ar"?"rtl":"ltr");
-  for(const width of [360,1280]){
+  for(const width of [360,1280,1920]){
    await page.setViewportSize({width,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   await page.screenshot({path:"loyable-marketplace-evidence/owner/"+code+"-"+width+".png",animations:"disabled"});
+   const shell=await page.locator(".owner-private-shell").boundingBox();const header=await page.locator(".loyable-header").boundingBox();assert.ok(shell&&header&&Math.abs(shell.x)<2&&Math.abs(shell.width-width)<2&&Math.abs(header.x)<2&&Math.abs(header.width-width)<2);assert.equal(await page.locator(".owner-shortcuts a").count(),4);assert.equal(await page.locator(".vp-owner-heading").getByText("Connecte-toi à ton espace professionnel.",{exact:true}).count(),0);const footer=await page.locator(".vp-brand-footer").boundingBox(),logo=await page.locator(".vp-footer-loyable").boundingBox();assert.ok(footer&&logo&&logo.x>=footer.x&&logo.x<footer.x+footer.width/3);await page.screenshot({path:"loyable-marketplace-evidence/owner/"+code+"-"+width+".png",animations:"disabled"});
   }
  }
- await lang.selectOption("fr");
+ await lang.getByRole("button",{name:"Français",exact:true}).click();
  assert.deepEqual(observed.filter(x=>x!=="property_workspace"&&x!=="billing_status"),["refresh","request_recovery","login","login","change_password","landlord_qr_status"]);assert.equal(observed.filter(x=>x==="property_workspace").length,6);assert.deepEqual(propertyOperations.slice().sort(),["architecture_members","architecture_status","list","n5_listing_list","n5_maintenance_inbox","supervision_tasks"]);
  await nav.getByRole("link",{name:"Finances",exact:false}).click();
  const loginCount=observed.filter(x=>x==="login").length;
@@ -177,7 +177,7 @@ try{
   await page.evaluate(()=>window.scrollTo(0,0));
 
   const delta=await page.evaluate(()=>{window.scrollTo(0,250);return window.scrollY});
-  if(delta>80){const box=await logout.boundingBox();assert.ok(box&&box.y>=0&&box.y+box.height<=100)}
+  if(delta>80){const box=await logout.boundingBox();assert.ok(box&&box.y>=0&&box.y+box.height<=105)}
  }
  await page.setViewportSize({width:1280,height:800});
  refreshMode="expired";

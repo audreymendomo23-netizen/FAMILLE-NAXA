@@ -9,10 +9,10 @@ ar:["نظرة عامة","الممتلكات","المستأجرون","المال�
 export const ownerRoutes=["loyable-overview","loyable-housing","loyable-tenants","loyable-finance","loyable-maintenance","loyable-listings","loyable-documents","loyable-collaborators","loyable-services","loyable-assistance","loyable-profile"] as const;
 export type OwnerRoute=typeof ownerRoutes[number];
 const menu={
- fr:["Accueil","Patrimoine","Locataires","Finances","Maintenance","Annonces","Documents","Collaborateurs","Services immobiliers","Assistance","Mon compte"],
- en:["Home","Portfolio","Tenants","Finances","Maintenance","Listings","Documents","Collaborators","Property services","Support","My account"],
- "ff-CM":["Jaɓɓorgo","Jawdi","Hoɗɓe","Ceede","Moƴƴitugol","Binndanɗe","Ɗereeji","Gollotooɓe","Golleeji cuudi","Ballal","Konte am"],
- ar:["الرئيسية","الممتلكات","المستأجرون","المالية","الصيانة","الإعلانات","المستندات","المتعاونون","الخدمات العقارية","الدعم","حسابي"]
+ fr:["Tableau de bord","Patrimoine","Locataires","Finances","Maintenance","Annonces","Documents","Collaborateurs","Services immobiliers","Assistance","Mon compte"],
+ en:["Dashboard","Portfolio","Tenants","Finances","Maintenance","Listings","Documents","Collaborators","Property services","Support","My account"],
+ "ff-CM":["Ƴeewndo","Jawdi","Hoɗɓe","Ceede","Moƴƴitugol","Binndanɗe","Ɗereeji","Gollotooɓe","Golleeji cuudi","Ballal","Konte am"],
+ ar:["لوحة التحكم","الممتلكات","المستأجرون","المالية","الصيانة","الإعلانات","المستندات","المتعاونون","الخدمات العقارية","الدعم","حسابي"]
 } as const;
 export const ownerRouteTitle=(route:OwnerRoute,locale:Locale)=>menu[locale][ownerRoutes.indexOf(route)];
 const menuPaths=["M3 10l9-7 9 7v11h-6v-7H9v7H3z","M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3","M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-2a7 7 0 0 1 14 0v2M17 4a4 4 0 1 0 0 7m2 3a5 5 0 0 1 3 5","M3 5h18v14H3zM3 9h18m-5 5h3","M14 6l4-4a6 6 0 0 1-8 8L3 17l4 4 7-7a6 6 0 0 0 8-8l-4 4z","M3 9l2-6h14l2 6M3 9v12h18V9M9 21v-7h6v7","M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h6","M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-2a7 7 0 0 1 14 0v2M17 13v8m-4-4h8","M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","M3 12a9 9 0 0 1 18 0v5h-4v-6h4M3 11h4v6H3zm14 8h-5","M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21v-2a8 8 0 0 1 16 0v2"];
