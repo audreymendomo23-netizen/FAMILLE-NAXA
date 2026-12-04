@@ -361,3 +361,7 @@ CI CONTROL 47306173857 SUCCESS, 11 tests ZIPPLE sur 11. Bundle qualifié 9710d1e
 
 ## 04/12/2026 — Audit reprise première connexion ZIPPLE
 Le candidat 39319ebe0 contient OwnerOnboarding Web, condition HTTPS et VITE_ZIPPLE_OWNER_ONBOARDING ; le gateway v41 est déjà publié. La branche work/zipple-ci-20261203 diverge du candidat (5 commits devant, 3 derrière) : ne pas fusionner aveuglément. Android non raccordé au parcours propriétaire et référentiel documentaire approuvé absent au dernier contrôle. Aucune ouverture ni changement de production. Rôle Chief Integration Architect & Senior Full-Stack couvert ; point de reprise transfert ciblé non régressif et qualification Web/Android après décision documentaire.
+
+
+## 04/12/2026 — Transfert ciblé du parcours propriétaire Web
+Branche CI work/zipple-ci-20261203, commit b7cc63e6 : récupération ciblée OwnerOnboarding et CSS de 39319ebe0 ; intégration minimale main.tsx, conservation des parcours QR/livraison/synchronisation. Flag Web fermé par défaut et activé dans le build de qualification uniquement ; campagne business locale existante 47313904301 lancée. Aucune fusion large ni publication. JAUNE parcours complet, Android et documents approuvés requis ; mandat transverse couvre la suite.
