@@ -310,10 +310,11 @@ begin
  end if;return null;
 exception when data_exception or check_violation or not_null_violation or foreign_key_violation then return null;
 end $f$;
+alter table public.ly_n6_media add column published boolean not null default false;
 -- Public listing photos only if the listing is currently visible under its actual commercial rules.
 create function public.ly_n6_public_photo(p_listing uuid,p_photo uuid default null) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $f$
  select case when p_photo is null then jsonb_build_object('rows',coalesce(jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime) order by m.created_at,m.id),'[]'::jsonb)) else (jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'content',encode(m.bytes,'base64')))->0) end
- from public.ly_n6_media m join public.ly_n5_listing l on l.id=m.object_id join public.ly_auth_orgs o on o.id=l.org_id and o.active
+ from public.ly_n6_media m join public.ly_n5_listing l on l.id=m.object_id and l.org_id=m.org_id join public.ly_auth_orgs o on o.id=l.org_id and o.active
  where l.id=p_listing and m.kind='listing_photo' and not m.withdrawn and m.published and public.ly_n5_listing_visible(l.id) and (p_photo is null or m.id=p_photo)
 $f$;
 -- Outbox delivery: claim with a lease, revalidate rights and quiet hours; ambiguous outcomes are not blindly replayed.
@@ -434,7 +435,6 @@ begin
  update public.ly_n6_support_call c set state='connected',connected_at=now() from public.ly_n6_ticket t where c.id=p_call and c.state='accepted' and c.requested_at>=now()-interval '10 minutes' and t.id=c.ticket_id and t.assigned_to=c.agent and t.state not in ('closed','resolved') and public.ly_n6_operator(c.agent) and exists(select 1 from public.ly_auth_accounts where id=c.requester and active and not reset_pending);return found;
 end $f$;
 -- Explicit publication of listing photos: private uploads do not automatically become public.
-alter table public.ly_n6_media add column published boolean not null default false;
 create function public.ly_n6_photo_publish(p_actor uuid,p_org uuid,p_device uuid,p_photo uuid,p_listing uuid,p_publish boolean) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $f$
 begin
  if p_publish is null or not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_n6_attachment_access(p_actor,p_org,'listing_photo',p_listing,true) then return false;end if;

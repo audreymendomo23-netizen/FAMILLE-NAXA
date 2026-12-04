@@ -170,7 +170,7 @@ $market$;
 create function public.ly_n5_market_allocate(p_actor uuid,p_listing uuid,p_intent uuid,p_event uuid,p_note text,p_manual_review boolean) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $market$
 declare l public.ly_n5_listing%rowtype;i public.ly_bill_market_intent%rowtype;a public.ly_n5_market_allocation%rowtype;
 begin
- if p_manual_review is distinct from true or p_event is null or length(trim(coalesce(p_note,''))) not between 10 and 500 or not exists(select 1 from public.ly_auth_accounts a join public.ly_auth_operators op on op.account_id=a.id and op.active join public.ly_auth_orgs o on o.id=a.org_id and o.active where a.id=p_actor and a.role_code='support' and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed) then return false;end if;
+ if p_manual_review is distinct from true or p_event is null or length(trim(coalesce(p_note,''))) not between 10 and 500 or not exists(select 1 from public.ly_auth_accounts acct join public.ly_auth_operators op on op.account_id=acct.id and op.active join public.ly_auth_orgs o on o.id=acct.org_id and o.active where acct.id=p_actor and acct.role_code='support' and acct.active and not acct.reset_pending and not acct.password_change_required and acct.discovery_completed and acct.tour_completed) then return false;end if;
  select * into l from public.ly_n5_listing where id=p_listing and partner;
  if not found then return false;end if;
  perform pg_advisory_xact_lock(hashtextextended('loyable-n5-app:'||l.org_id::text,0));
