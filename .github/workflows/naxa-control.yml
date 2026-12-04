@@ -123,6 +123,10 @@ jobs:
           curl -fsS http://127.0.0.1:4177/ >/dev/null
           CONTROL_DUAL_WORKSPACE=true CONTROL_STAFF_DEFAULT=true PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_loyable_password_browser.mjs
           CONTROL_DUAL_WORKSPACE=true CONTROL_STAFF_DEFAULT=true CONTROL_FINANCIAL_READS=true CONTROL_NATIVE_CLIENTS=true CONTROL_BROWSER_ORIGIN=http://127.0.0.1:4177 STAFF_WORKSPACE=true CONTROL_INTEGRATION_READS=true PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_managed_browser.mjs
+      - name: Qualify GrillaD first-use state and session guard in isolated database
+        run: |
+          createdb grillad_first_use_test
+          PGDATABASE=grillad_first_use_test psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/grillad-first-use/fixture.sql -f docs/naxa-control/integration/grillad-first-use/guard.sql -f docs/naxa-control/integration/grillad-first-use/assertions.sql
       - name: Qualify native client reservations in an isolated database
         run: |
           createdb control_native_clients
