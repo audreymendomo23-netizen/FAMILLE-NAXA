@@ -97,6 +97,8 @@ begin
   if not public.ly_bill_free_activate(owner2,o2) then raise exception 'free market fixture';end if;
   p:=jsonb_build_object('event_id',assisted,'confirmed',true,'unit_id',u2,'title','Free paid market fixture','description','Synthetic paid publication fixture','city','Douala','neighborhood','Akwa','rent',20000);
   perform pg_temp.expect_state(public.ly_n5_application(owner2,o2,own2_d,'n5_listing_create',p),'draft','free draft');
+  select x into r from jsonb_array_elements(public.ly_n5_application(owner2,o2,own2_d,'n5_listing_list','{}')->'rows') x where x->>'id'=assisted::text;
+  if r->>'publication_access' is distinct from 'payment_required' then raise exception 'publication entitlement unpaid %',r;end if;
   p:=jsonb_build_object('event_id',gen_random_uuid(),'confirmed',true,'record_id',assisted);
   if public.ly_n5_application(owner2,o2,own2_d,'n5_listing_publish',p) is not null or public.ly_n5_listing_visible(assisted) then raise exception 'free unpaid visibility';end if;
   settlement:=public.ly_bill_market_quote(owner2,o2,'pack6','mtn_momo',gen_random_uuid());
@@ -110,13 +112,18 @@ begin
   if not public.ly_n5_market_allocate(sup,assisted,settlement,quote1,'Manual tariff reviewed fixture',true) then raise exception 'paid allocation';end if;
   if not public.ly_n5_market_allocate(sup,assisted,settlement,quote1,'Manual tariff reviewed fixture',true) or public.ly_n5_market_allocate(sup,assisted,settlement,gen_random_uuid(),'Manual tariff reviewed fixture',true) then raise exception 'allocation replay';end if;
   if public.ly_n5_listing_visible(assisted) then raise exception 'allocation publishes without owner';end if;
+  select x into r from jsonb_array_elements(public.ly_n5_application(owner2,o2,own2_d,'n5_listing_list','{}')->'rows') x where x->>'id'=assisted::text;
+  if r->>'publication_access' is distinct from 'paid_allocation' then raise exception 'publication entitlement allocated %',r;end if;
   perform pg_temp.expect_state(public.ly_n5_application(owner2,o2,own2_d,'n5_listing_publish',p),'published','free paid publication');
   if not public.ly_n5_listing_visible(assisted) or public.ly_bill_active(o2) or public.ly_n5_application(owner2,o2,own2_d,'n5_provider_search','{}') is not null then raise exception 'paid listing leaked management or maintenance';end if;
+  if exists(select 1 from jsonb_array_elements(public.ly_n5_market_search('{}')->'rows') x where x ? 'publication_access') then raise exception 'private publication entitlement leaked';end if;
   update public.ly_bill_subscription set administratively_suspended=true where org_id=o2;
   if public.ly_n5_listing_visible(assisted) or public.ly_n5_market_detail(assisted,gen_random_uuid()) is not null then raise exception 'suspended paid publication';end if;
   update public.ly_bill_subscription set administratively_suspended=false where org_id=o2;
   update public.ly_n5_market_allocation set reviewed_at=now()-interval '3 months',expires_at=now()-interval '1 month' where listing_id=assisted;
   if public.ly_n5_listing_visible(assisted) or public.ly_n5_application(owner2,o2,own2_d,'n5_listing_publish',p) is not null then raise exception 'expired allocation replay';end if;
+  select x into r from jsonb_array_elements(public.ly_n5_application(owner2,o2,own2_d,'n5_listing_list','{}')->'rows') x where x->>'id'=assisted::text;
+  if r->>'publication_access' is distinct from 'payment_required' then raise exception 'publication entitlement expired %',r;end if;
   if has_function_privilege('authenticated','public.ly_n5_market_allocate(uuid,uuid,uuid,uuid,text,boolean)','EXECUTE') or has_table_privilege('anon','public.ly_n5_market_allocation','SELECT') then raise exception 'market allocation ACL';end if;
  elsif cap='25' then
   p:=jsonb_build_object('event_id',assisted,'confirmed',true,'title','Assisted fixture','description','Description publique fixture','city','Douala','neighborhood','Akwa','property_type','studio','rent',20000,'duration_days',7);

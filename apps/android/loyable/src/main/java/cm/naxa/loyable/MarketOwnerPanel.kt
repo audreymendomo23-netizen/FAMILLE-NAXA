@@ -89,7 +89,16 @@ private fun mt(locale:String,fr:String,en:String,ar:String)=when(locale){"en"->e
  Text(t("Informations de publication et propositions","Listing details and offers","معلومات الإعلانات والعروض"),style=MaterialTheme.typography.titleMedium)
  Button(enabled=!busy,onClick={run{load()}}){Text(t("Actualiser","Refresh","تحديث"))}
  listings.forEach{r->Column(Modifier.fillMaxWidth().padding(6.dp)){
-  Text(r.optString("title"));TextButton(enabled=!busy,onClick={choose(r,"gps")}){Text(t("Localisation et conditions","Location and terms","الموقع والشروط"))}
+  Text(r.optString("title"))
+  val entitlement=when(r.optString("publication_access")){
+   "management_active"->if(locale=="ff-CM")"Joɓdi toppitagol hurminaama" else t("Abonnement de gestion actif","Active management subscription","اشتراك إدارة نشط")
+   "paid_allocation"->if(locale=="ff-CM")"Yamiroore feññingol tabbitinaama" else t("Droit de publication confirmé","Confirmed publication entitlement","حق نشر مؤكد")
+   "payment_required"->if(locale=="ff-CM")"Faddu Marketplace soklaa" else t("Paiement Marketplace requis","Marketplace payment required","يتطلب دفع رسوم السوق")
+   "publication_unavailable"->if(locale=="ff-CM")"Yamiroore feññingol heɓotaako" else t("Droit de publication indisponible","Publication entitlement unavailable","حق النشر غير متاح")
+   else->""
+  }
+  if(entitlement.isNotEmpty()){val visibility=when(r.optString("visibility")){"visible"->if(locale=="ff-CM")"Ena yi'ee" else t("Visible","Visible","ظاهر");"hidden"->if(locale=="ff-CM")"Yi'etaake" else t("Non visible","Not visible","غير ظاهر");else->"—"};Text("$entitlement · $visibility",style=MaterialTheme.typography.bodySmall)}
+  TextButton(enabled=!busy,onClick={choose(r,"gps")}){Text(t("Localisation et conditions","Location and terms","الموقع والشروط"))}
   TextButton(enabled=!busy,onClick={choose(r,"edit")}){Text(t("Modifier","Edit","تعديل"))}
   TextButton(enabled=!busy,onClick={run{selected=null;mode="";stats=call("n5_listing_stats",JSONObject().put("record_id",r.getString("id")))}}){Text(t("Statistiques","Statistics","إحصاءات"))}
  }}

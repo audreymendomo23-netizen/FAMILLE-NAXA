@@ -68,7 +68,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
       const response=pg.waitForResponse(r=>r.url().endsWith("/session/property_workspace")&&r.request().method()==="POST");
       await page.getByRole("button",{name:"Rechercher / actualiser"}).click();assert.equal((await response).status(),200,label);
       await page.getByRole("button",{name:"Rechercher / actualiser"}).waitFor({state:"visible"});
-      if(label==="Mes annonces immobilières")await page.getByText("N5 public fixture",{exact:false}).waitFor();
+      if(label==="Mes annonces immobilières"){await page.getByText("N5 public fixture",{exact:false}).waitFor();await page.getByRole("button",{name:"Liste",exact:true}).click();}
       if(label==="Publications assistées")await page.getByText("N5 assisted fixture",{exact:false}).waitFor();
       if(label==="Centre de maintenance")await page.getByText("Fixture API",{exact:false}).waitFor();
       assert.equal(await page.getByText("Service indisponible ou accès refusé.",{exact:false}).count(),0,label);
@@ -79,7 +79,10 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
        const form=page.locator("form");for(const [key,value] of Object.entries(fields)){await form.getByLabel(key,{exact:true}).fill(value)}
        const submit=form.getByRole("button",{name,exact:true});if(await submit.isEnabled())throw Error("confirmation bypass "+name);
        await form.getByLabel("Je confirme cette action",{exact:true}).check();
-       await submit.click();await page.getByRole("status").filter({hasText:expected}).waitFor();await page.getByRole("button",{name:"Rechercher / actualiser"}).waitFor();
+       const ack=pg.waitForResponse(r=>r.url().endsWith("/session/property_workspace")&&r.request().method()==="POST");
+        await submit.click();const acknowledged=await ack;assert.equal(acknowledged.status(),200,name);const result=await acknowledged.json();assert.equal(result.ok,true,name);assert.equal(result.data?.state,expected,name);
+        const localized={draft:"Brouillon",published:"Publiée",withdrawn:"Retirée",under_review:"En cours de validation",pending_verification:"En attente de vérification",revoked:"Accès retiré"}[expected];assert.ok(localized,"Missing expected French state "+expected);
+        await page.getByRole("status").filter({hasText:localized}).waitFor();await page.getByRole("button",{name:"Rechercher / actualiser"}).waitFor();
       }
       if(label==="Mes annonces immobilières"){
        await action("Créer un brouillon",{"Référence du logement":n5Fixture.vacant,"Titre":"B5 UI fixture","Description publique":"Description synthétique recette UI","Ville":"Douala","Quartier / zone approximative":"Akwa","Type de bien":"studio","Loyer (FCFA)":"22000"},"draft");
@@ -138,7 +141,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   await page.getByRole("heading",{name:"Espace bailleur"}).waitFor();
   const ownerAssistant=page.getByRole("button",{name:"Ouvrir l’assistant immobilier",exact:true});await ownerAssistant.click();const assistantDialog=page.getByRole("dialog",{name:"Ouvrir l’assistant immobilier",exact:true});await assistantDialog.waitFor();await assistantDialog.getByRole("heading",{name:"Assistant immobilier",exact:true}).waitFor();await page.keyboard.press("Escape");await assistantDialog.waitFor({state:"hidden"});assert.equal(await ownerAssistant.count(),1);console.log("LOYABLE_CAP36_OWNER_FLOATING_BROWSER_PASS");
   await page.locator('.ok-nav a[href="#loyable-profile"]').click();await page.getByRole("button",{name:"Consulter mon abonnement",exact:true}).click();
-  await page.getByText("Chambres en gestion : 3",{exact:true}).waitFor();
+  await page.getByText("Logements en gestion : 3",{exact:true}).waitFor();
   await page.getByRole("button",{name:"Préparer le renouvellement",exact:true}).click();
   await page.getByText("Aucun paiement n’a été confirmé.",{exact:true}).waitFor();
   await page.getByLabel("Référence du paiement",{exact:true}).fill("BROWSERFIXTURE01");
