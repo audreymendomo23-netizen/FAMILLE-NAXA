@@ -1146,3 +1146,47 @@ create trigger ly_free_site_quota before insert or update on public.ly_auth_site
 revoke all on function public.ly_bill_free_inventory_ok(uuid),public.ly_bill_free_available(uuid,uuid),public.ly_bill_free_activate(uuid,uuid),public.ly_bill_free_quota_guard() from public,anon,authenticated;
 grant execute on function public.ly_bill_free_inventory_ok(uuid),public.ly_bill_free_available(uuid,uuid),public.ly_bill_free_activate(uuid,uuid),public.ly_bill_free_quota_guard() to service_role;
 commit;
+
+
+-- FREE document generation: initial allowance, no automatic reset before commercial arbitration.
+-- Candidate only. A distinct event consumes one generation; replay must match the exact payload.
+begin;
+create table public.ly_property_draft_grant(
+ org_id uuid not null references public.ly_auth_orgs(id),
+ event_id uuid not null, actor uuid not null references public.ly_auth_accounts(id),
+ lease_id uuid not null, kind text not null check(kind in ('contract','inspection')),
+ digest text not null check(digest ~ '^[a-f0-9]{64}$'),
+ created_at timestamptz not null default now(), primary key(org_id,event_id),
+ foreign key(lease_id,org_id) references public.ly_property_lease(id,org_id));
+alter table public.ly_property_draft_grant enable row level security;
+alter table public.ly_property_draft_grant force row level security;
+revoke all on public.ly_property_draft_grant from public,anon,authenticated;
+grant select,insert on public.ly_property_draft_grant to service_role;
+create function public.ly_property_draft_allowance(p_actor uuid,p_org uuid,p_device uuid,p_operation text,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $draft$
+declare paid boolean; free_plan boolean; n_contract bigint; n_inspection bigint; e uuid; l uuid; k text; h text; prior public.ly_property_draft_grant%rowtype;
+begin
+ if jsonb_typeof(p_input) is distinct from 'object' or p_operation not in ('draft_allowance','draft_reserve') or not public.ly_bill_owner(p_actor,p_org) or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended('loyable-property:'||p_org::text,0));
+ perform 1 from public.ly_bill_subscription where org_id=p_org for update;
+ paid:=public.ly_bill_active(p_org);free_plan:=public.ly_bill_free_active(p_org);
+ if not (paid or free_plan) then return null;end if;
+ select count(*) filter(where kind='contract'),count(*) filter(where kind='inspection') into n_contract,n_inspection from public.ly_property_draft_grant where org_id=p_org;
+ if p_operation='draft_reserve' then
+  if p_input->'confirmed' is distinct from 'true'::jsonb then return null;end if;
+  e:=(p_input->>'event_id')::uuid;l:=(p_input->>'lease_id')::uuid;k:=p_input->>'kind';h:=p_input->>'digest';
+  if e is null or l is null or k is null or k not in ('contract','inspection') or h is null or h !~ '^[a-f0-9]{64}$' or not exists(select 1 from public.ly_property_lease where id=l and org_id=p_org) then return null;end if;
+  select * into prior from public.ly_property_draft_grant where org_id=p_org and event_id=e;
+  if found then
+   if prior.actor<>p_actor or prior.lease_id<>l or prior.kind<>k or prior.digest<>h then return null;end if;
+  elsif free_plan then
+   if (k='contract' and n_contract>=2) or (k='inspection' and n_inspection>=4) then return jsonb_build_object('ok',false,'error','document_quota_exhausted');end if;
+   insert into public.ly_property_draft_grant(org_id,event_id,actor,lease_id,kind,digest) values(p_org,e,p_actor,l,k,h);
+   if k='contract' then n_contract:=n_contract+1;else n_inspection:=n_inspection+1;end if;
+  end if;
+ end if;
+ return jsonb_build_object('ok',true,'data',jsonb_build_object('unlimited',paid,'contract_remaining',case when paid then null else greatest(0,2-n_contract) end,'inspection_remaining',case when paid then null else greatest(0,4-n_inspection) end,'reset_policy','not_configured','reserved',p_operation='draft_reserve'));
+exception when data_exception or check_violation or foreign_key_violation then return null;
+end$draft$;
+revoke all on function public.ly_property_draft_allowance(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.ly_property_draft_allowance(uuid,uuid,uuid,text,jsonb) to service_role;
+commit;
