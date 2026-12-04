@@ -1127,3 +1127,7 @@ Transfert limité de OwnerOnboarding et CSS et des cinq points d'intégration du
 
 ## 04/12/2026 — Reprise de la qualification du premier client My NAXA
 Le run 47313904301 passe 14/14 jobs métier isolés. L'inventaire de FAMILLE-NAXA confirme ZIPPLE N1 v41, aucun document propriétaire courant et aucune identité ZIPPLE marquée comme provisionnée par My NAXA. Le candidat Web reste à qualifier avec le référentiel natif et la rotation sur le parcours complet. Le vert demande une demande administrateur rapprochable et une connexion du premier propriétaire autorisé à son espace établissement. Aucun compte créé ni changement hébergé.
+
+## 04/12/2026 — Autorisation de publication du raccordement My NAXA
+
+Le porteur demande un compte de recette pour son usage. Le gateway ZIPPLE N1 est déjà hébergé en v41, et My NAXA central v2 permet une activation explicite. Le catalogue natif en production contient zéro document propriétaire courant et le parcours propriétaire reste fermé. Aucun compte « NAXA Recette ZIPPLE » créé. Le rattachement et le tableau de bord doivent être attestés après mise à disposition du référentiel natif.
