@@ -365,3 +365,7 @@ Le candidat 39319ebe0 contient OwnerOnboarding Web, condition HTTPS et VITE_ZIPP
 
 ## 04/12/2026 — Transfert ciblé du parcours propriétaire Web
 Branche CI work/zipple-ci-20261203, commit b7cc63e6 : récupération ciblée OwnerOnboarding et CSS de 39319ebe0 ; intégration minimale main.tsx, conservation des parcours QR/livraison/synchronisation. Flag Web fermé par défaut et activé dans le build de qualification uniquement ; campagne business locale existante 47313904301 lancée. Aucune fusion large ni publication. JAUNE parcours complet, Android et documents approuvés requis ; mandat transverse couvre la suite.
+
+
+## 04/12/2026 — Résultat CI du transfert Web
+Run 47313904301 du commit b7cc63e6 sur work/zipple-ci-20261203 : 14/14 jobs SUCCESS. Compilation et recettes historiques qualifiées ; parcours propriétaire complet et Android restent à prouver, référentiel documentaire approuvé absent au dernier contrôle. Aucune publication. Mandat d'intégration maintenu.
