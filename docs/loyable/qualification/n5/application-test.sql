@@ -91,6 +91,33 @@ begin
   perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_listing_publish',p||jsonb_build_object('event_id',gen_random_uuid())),'published','explicit republication');
   perform pg_temp.expect_state(public.ly_n5_application(owner,o1,own_d,'n5_listing_withdraw',p||jsonb_build_object('event_id',gen_random_uuid())||note),'withdrawn','withdraw');
   if jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>0 then raise exception 'withdrawal visible';end if;
+  -- FREE Marketplace: payment alone does not publish, a reviewed allocation is required.
+  update public.ly_property_lease set starts_on=today-30,ends_on=today-1 where id=l2;
+  update public.ly_bill_subscription set valid_until=null,paid_rooms=0 where org_id=o2;
+  if not public.ly_bill_free_activate(owner2,o2) then raise exception 'free market fixture';end if;
+  p:=jsonb_build_object('event_id',assisted,'confirmed',true,'unit_id',u2,'title','Free paid market fixture','description','Synthetic paid publication fixture','city','Douala','neighborhood','Akwa','rent',20000);
+  perform pg_temp.expect_state(public.ly_n5_application(owner2,o2,own2_d,'n5_listing_create',p),'draft','free draft');
+  p:=jsonb_build_object('event_id',gen_random_uuid(),'confirmed',true,'record_id',assisted);
+  if public.ly_n5_application(owner2,o2,own2_d,'n5_listing_publish',p) is not null or public.ly_n5_listing_visible(assisted) then raise exception 'free unpaid visibility';end if;
+  settlement:=public.ly_bill_market_quote(owner2,o2,'pack6','mtn_momo',gen_random_uuid());
+  if settlement is null or public.ly_n5_market_allocate(sup,assisted,settlement,gen_random_uuid(),'Manual tariff reviewed fixture',true) then raise exception 'unsettled allocation';end if;
+  -- N2 already proves independent SMS matching; seed confirmed ledger only in this disposable N5 test.
+  update public.ly_bill_market_intent set status='confirmed' where id=settlement;
+  insert into public.ly_bill_market_payment(intent_id,channel,reference,amount) values(settlement,'mtn_momo','N5MARKETFIX01',2000);
+  if public.ly_n5_application(owner2,o2,own2_d,'n5_listing_publish',p) is not null then raise exception 'payment alone publishes';end if;
+  if public.ly_n5_market_allocate(owner2,assisted,settlement,gen_random_uuid(),'Manual tariff reviewed fixture',true) or public.ly_n5_market_allocate(sup,assisted,settlement,gen_random_uuid(),'Manual tariff reviewed fixture',false) then raise exception 'unreviewed allocation';end if;
+  quote1:=gen_random_uuid();
+  if not public.ly_n5_market_allocate(sup,assisted,settlement,quote1,'Manual tariff reviewed fixture',true) then raise exception 'paid allocation';end if;
+  if not public.ly_n5_market_allocate(sup,assisted,settlement,quote1,'Manual tariff reviewed fixture',true) or public.ly_n5_market_allocate(sup,assisted,settlement,gen_random_uuid(),'Manual tariff reviewed fixture',true) then raise exception 'allocation replay';end if;
+  if public.ly_n5_listing_visible(assisted) then raise exception 'allocation publishes without owner';end if;
+  perform pg_temp.expect_state(public.ly_n5_application(owner2,o2,own2_d,'n5_listing_publish',p),'published','free paid publication');
+  if not public.ly_n5_listing_visible(assisted) or public.ly_bill_active(o2) or public.ly_n5_application(owner2,o2,own2_d,'n5_provider_search','{}') is not null then raise exception 'paid listing leaked management or maintenance';end if;
+  update public.ly_bill_subscription set administratively_suspended=true where org_id=o2;
+  if public.ly_n5_listing_visible(assisted) or public.ly_n5_market_detail(assisted,gen_random_uuid()) is not null then raise exception 'suspended paid publication';end if;
+  update public.ly_bill_subscription set administratively_suspended=false where org_id=o2;
+  update public.ly_n5_market_allocation set reviewed_at=now()-interval '3 months',expires_at=now()-interval '1 month' where listing_id=assisted;
+  if public.ly_n5_listing_visible(assisted) or public.ly_n5_application(owner2,o2,own2_d,'n5_listing_publish',p) is not null then raise exception 'expired allocation replay';end if;
+  if has_function_privilege('authenticated','public.ly_n5_market_allocate(uuid,uuid,uuid,uuid,text,boolean)','EXECUTE') or has_table_privilege('anon','public.ly_n5_market_allocation','SELECT') then raise exception 'market allocation ACL';end if;
  elsif cap='25' then
   p:=jsonb_build_object('event_id',assisted,'confirmed',true,'title','Assisted fixture','description','Description publique fixture','city','Douala','neighborhood','Akwa','property_type','studio','rent',20000,'duration_days',7);
   perform pg_temp.expect_state(public.ly_n5_application(pub,o1,pub_d,'n5_assisted_listing_create',p),'draft','assisted draft');

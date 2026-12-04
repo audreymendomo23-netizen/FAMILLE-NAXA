@@ -268,7 +268,7 @@ declare a public.ly_auth_accounts; q record;
 begin
  select * into a from public.ly_auth_accounts where id=p_actor and org_id=p_org and active;if not found then return false;end if;
  if p_kind='listing_photo' then
- return exists(select 1 from public.ly_n5_listing l where l.id=p_object and l.org_id=p_org and ((l.partner and a.role_code='owner' and public.ly_bill_active(p_org)) or (not l.partner and (a.role_code='publisher' and l.actor=p_actor or public.ly_n6_operator(p_actor)))));
+ return exists(select 1 from public.ly_n5_listing l where l.id=p_object and l.org_id=p_org and ((l.partner and a.role_code='owner' and (public.ly_bill_active(p_org) or public.ly_bill_free_active(p_org))) or (not l.partner and (a.role_code='publisher' and l.actor=p_actor or public.ly_n6_operator(p_actor)))));
  elsif p_kind='maintenance_proof' then
  select m.tenant_id,m.assignee_id,m.org_id,m.state,l.membership_id,u.site_id into q from public.ly_n5_maintenance_request m join public.ly_property_lease l on l.id=m.lease_id and l.org_id=m.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where m.id=p_object;if not found then return false;end if;
  return not public.ly_bill_free_enrolled(q.org_id) and (not p_write or q.state<>'closed') and ((a.role_code='tenant' and q.tenant_id=p_actor and exists(select 1 from public.ly_auth_tenant_memberships t where t.id=q.membership_id and t.tenant_id=p_actor and t.state='active')) or (q.org_id=p_org and public.ly_bill_active(p_org) and (a.role_code='owner' or a.role_code='manager' and public.ly_arch_manager_access(p_actor,p_org,q.site_id,'supervision',p_write) or a.role_code='concierge' and q.assignee_id=p_actor and exists(select 1 from public.ly_auth_scopes s where s.account_id=p_actor and s.org_id=p_org and s.site_id=q.site_id))));
@@ -314,7 +314,7 @@ end $f$;
 create function public.ly_n6_public_photo(p_listing uuid,p_photo uuid default null) returns jsonb language sql stable security invoker set search_path=pg_catalog,public as $f$
  select case when p_photo is null then jsonb_build_object('rows',coalesce(jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime) order by m.created_at,m.id),'[]'::jsonb)) else (jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'content',encode(m.bytes,'base64')))->0) end
  from public.ly_n6_media m join public.ly_n5_listing l on l.id=m.object_id join public.ly_auth_orgs o on o.id=l.org_id and o.active
- where l.id=p_listing and m.kind='listing_photo' and not m.withdrawn and l.state='published' and (l.expires_at is null or l.expires_at>now()) and ((l.partner and public.ly_bill_active(l.org_id) and public.ly_n5_unit_available(l.unit_id,l.org_id)) or (not l.partner and l.expires_at>now())) and (p_photo is null or m.id=p_photo)
+ where l.id=p_listing and m.kind='listing_photo' and not m.withdrawn and m.published and public.ly_n5_listing_visible(l.id) and (p_photo is null or m.id=p_photo)
 $f$;
 -- Outbox delivery: claim with a lease, revalidate rights and quiet hours; ambiguous outcomes are not blindly replayed.
 create function public.ly_n6_delivery_claim(p_attempt uuid) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$

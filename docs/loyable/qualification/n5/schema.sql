@@ -149,9 +149,47 @@ create function public.ly_n5_unit_available(p_unit uuid,p_org uuid) returns bool
  select exists(select 1 from public.ly_property_unit u join public.ly_auth_sites s on s.id=u.site_id and s.org_id=u.org_id and s.active where u.id=p_unit and u.org_id=p_org)
  and not exists(select 1 from public.ly_property_lease l where l.unit_id=p_unit and l.org_id=p_org and l.ends_on>=(now() at time zone 'Africa/Douala')::date and not exists(select 1 from public.ly_property_lease_close c where c.lease_id=l.id))
 $fn$;
+-- Paid Marketplace allocations are distinct from management rights. A reviewed allocation is
+-- tied to a single listing, never recycled or automatically renewed pending commercial arbitration.
+create table public.ly_n5_market_allocation(
+ listing_id uuid primary key references public.ly_n5_listing(id),
+ intent_id uuid not null references public.ly_bill_market_payment(intent_id),
+ actor uuid not null references public.ly_auth_accounts(id),
+ event_id uuid not null unique,
+ reviewed_at timestamptz not null default now(),
+ expires_at timestamptz not null,
+ note text not null check(length(trim(note)) between 10 and 500),
+ check(expires_at>reviewed_at));
+alter table public.ly_n5_market_allocation enable row level security;
+revoke all on public.ly_n5_market_allocation from public,anon,authenticated;
+grant select,insert on public.ly_n5_market_allocation to service_role;
+create function public.ly_n5_market_allocation_active(p_listing uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $market$
+select exists(select 1 from public.ly_n5_market_allocation a join public.ly_n5_listing l on l.id=a.listing_id and l.partner join public.ly_bill_market_intent i on i.id=a.intent_id and i.org_id=l.org_id and i.status='confirmed' join public.ly_bill_market_payment p on p.intent_id=i.id and p.amount=i.amount join public.ly_auth_orgs o on o.id=l.org_id and o.active where a.listing_id=p_listing and a.expires_at>now() and not exists(select 1 from public.ly_bill_subscription s where s.org_id=l.org_id and s.administratively_suspended))
+$market$;
+-- Trusted operator allocation primitive; no client-callable route until tariff review and MFA workflow qualify.
+create function public.ly_n5_market_allocate(p_actor uuid,p_listing uuid,p_intent uuid,p_event uuid,p_note text,p_manual_review boolean) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $market$
+declare l public.ly_n5_listing%rowtype;i public.ly_bill_market_intent%rowtype;a public.ly_n5_market_allocation%rowtype;
+begin
+ if p_manual_review is distinct from true or p_event is null or length(trim(coalesce(p_note,''))) not between 10 and 500 or not exists(select 1 from public.ly_auth_accounts a join public.ly_auth_operators op on op.account_id=a.id and op.active join public.ly_auth_orgs o on o.id=a.org_id and o.active where a.id=p_actor and a.role_code='support' and a.active and not a.reset_pending and not a.password_change_required and a.discovery_completed and a.tour_completed) then return false;end if;
+ select * into l from public.ly_n5_listing where id=p_listing and partner;
+ if not found then return false;end if;
+ perform pg_advisory_xact_lock(hashtextextended('loyable-n5-app:'||l.org_id::text,0));
+ perform pg_advisory_xact_lock(237,2202);
+ select * into l from public.ly_n5_listing where id=p_listing and partner for update;
+ if not found or not public.ly_bill_free_active(l.org_id) then return false;end if;
+ select * into a from public.ly_n5_market_allocation where listing_id=p_listing or event_id=p_event;
+ if found then return a.listing_id=p_listing and a.event_id=p_event and a.intent_id=p_intent and a.actor=p_actor and a.note=trim(p_note) and public.ly_n5_market_allocation_active(p_listing);end if;
+ if l.state not in ('draft','withdrawn') or not public.ly_n5_unit_available(l.unit_id,l.org_id) then return false;end if;
+ select * into i from public.ly_bill_market_intent where id=p_intent and org_id=l.org_id and status='confirmed' for update;
+ if not found or not exists(select 1 from public.ly_bill_market_payment p where p.intent_id=i.id and p.amount=i.amount) or (select count(*) from public.ly_n5_market_allocation x where x.intent_id=i.id)>=i.publications then return false;end if;
+ insert into public.ly_n5_market_allocation(listing_id,intent_id,actor,event_id,expires_at,note) values(l.id,i.id,p_actor,p_event,now()+interval '2 months',trim(p_note));
+ return true;
+end$market$;
+revoke all on function public.ly_n5_market_allocation_active(uuid),public.ly_n5_market_allocate(uuid,uuid,uuid,uuid,text,boolean) from public,anon,authenticated;
+grant execute on function public.ly_n5_market_allocation_active(uuid),public.ly_n5_market_allocate(uuid,uuid,uuid,uuid,text,boolean) to service_role;
 -- Single visibility rule reused for all public read paths, including images.
 create function public.ly_n5_listing_visible(p_listing uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $fn$
- select exists(select 1 from public.ly_n5_listing l join public.ly_auth_orgs o on o.id=l.org_id and o.active where l.id=p_listing and l.state='published' and (l.expires_at is null or l.expires_at>now()) and ((l.partner and public.ly_bill_active(l.org_id) and public.ly_n5_unit_available(l.unit_id,l.org_id)) or (not l.partner and l.expires_at>now())))
+ select exists(select 1 from public.ly_n5_listing l join public.ly_auth_orgs o on o.id=l.org_id and o.active where l.id=p_listing and l.state='published' and (l.expires_at is null or l.expires_at>now()) and ((l.partner and (public.ly_bill_active(l.org_id) or public.ly_n5_market_allocation_active(l.id)) and public.ly_n5_unit_available(l.unit_id,l.org_id)) or (not l.partner and l.expires_at>now())))
 $fn$;
 -- A new unclosed lease retires an ad. Closure does not silently republish it.
 create function public.ly_n5_occupancy_withdraw() returns trigger language plpgsql security invoker set search_path=pg_catalog,public as $fn$
@@ -238,7 +276,7 @@ begin
  if p_operation='n5_assisted_listing_list' and role in ('publisher','support') then
  select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'title',l.title,'city',l.city,'state',l.state,'expires_at',l.expires_at) order by l.created_at desc),'[]'::jsonb) into rows from public.ly_n5_listing l where l.org_id=p_org and not l.partner and (l.actor=p_actor or role='support' and exists(select 1 from public.ly_auth_operators o where o.account_id=p_actor and o.active));return jsonb_build_object('rows',rows);
  end if;
- if role in ('owner','manager','concierge') and not public.ly_bill_active(p_org) then return null;end if;
+ if role in ('owner','manager','concierge') and not public.ly_bill_active(p_org) and not (role='owner' and public.ly_bill_free_active(p_org) and p_operation in ('n5_listing_create','n5_listing_configure','n5_listing_edit','n5_listing_publish','n5_listing_withdraw','n5_listing_stats')) then return null;end if;
  if p_operation='n5_listing_stats' and role='owner' then
   rid:=(p->>'record_id')::uuid;since:=coalesce((p->>'from')::date,(now() at time zone 'Africa/Douala')::date-29);until_date:=coalesce((p->>'to')::date,(now() at time zone 'Africa/Douala')::date);
   if since>until_date or until_date-since>366 or not exists(select 1 from public.ly_n5_listing where id=rid and org_id=p_org and partner) then return null;end if;
@@ -293,6 +331,7 @@ begin
    if role not in ('publisher','support') or p_operation in ('n5_assisted_listing_declare_payment','n5_assisted_listing_activate') and (role<>'support' or not exists(select 1 from public.ly_auth_operators where account_id=p_actor and active)) then return null;end if;
   elsif role<>'owner' then return null;
   end if;
+  if p_operation='n5_listing_publish' and not public.ly_n5_listing_visible(rid) then return null;end if;
   return old.result;
  end if;
  if p_operation='n5_listing_create' and role='owner' then
@@ -311,7 +350,7 @@ begin
  nxt:=r.state;
  elsif p_operation in ('n5_listing_publish','n5_listing_withdraw') and role='owner' then
  select * into r from public.ly_n5_listing where id=rid and org_id=p_org and partner for update;if not found then return null;end if;
- if p_operation='n5_listing_publish' and (not public.ly_n5_unit_available(r.unit_id,p_org) or (r.expires_at is not null and r.expires_at<=now()) or exists(select 1 from public.ly_n5_listing l where l.org_id=p_org and l.unit_id=r.unit_id and l.partner and l.state='published' and l.id<>rid)) then return null;end if;
+ if p_operation='n5_listing_publish' and ((not public.ly_bill_active(p_org) and not public.ly_n5_market_allocation_active(rid)) or not public.ly_n5_unit_available(r.unit_id,p_org) or (r.expires_at is not null and r.expires_at<=now()) or exists(select 1 from public.ly_n5_listing l where l.org_id=p_org and l.unit_id=r.unit_id and l.partner and l.state='published' and l.id<>rid)) then return null;end if;
  nxt:=case when p_operation='n5_listing_publish' then 'published' else 'withdrawn' end;update public.ly_n5_listing set state=nxt,withdrawal_reason=case when nxt='withdrawn' then 'voluntary' end,revision=revision+1,updated_at=clock_timestamp() where id=rid and state<>nxt;
  elsif p_operation='n5_assisted_listing_create' and role in ('publisher','support') then
  insert into public.ly_n5_listing(id,org_id,actor,title,description,city,neighborhood,property_type,rent,partner,state,duration_days) values(eid,p_org,p_actor,trim(p->>'title'),trim(p->>'description'),trim(p->>'city'),coalesce(trim(p->>'neighborhood'),''),coalesce(trim(p->>'property_type'),''),(p->>'rent')::bigint,false,'draft',(p->>'duration_days')::integer);nxt:='draft';
