@@ -11,6 +11,10 @@ const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'red
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto('http://127.0.0.1:4176/',{waitUntil:'networkidle'});
 assert.equal(await page.locator('h1').count(),1);
+assert.equal(await page.locator('h1').innerText(),'Construire aujourd’hui les solutions de demain.');
+assert.equal(await page.locator('.directory-intro h2').innerText(),'Des écosystèmes qui rapprochent les possibles.');
+assert.equal(await page.locator('.products .product-copy>span').count(),13);
+assert.match(await page.locator('.directory-intro>p').innerText(),/déploiement progressif/);
 assert.equal(await page.locator('.products li').count(),13);
 assert.equal(await page.locator('.products a[href^="https://"]').count(),4);
 assert.equal(await page.locator('.products a[href^="mailto:"]').count(),9);
