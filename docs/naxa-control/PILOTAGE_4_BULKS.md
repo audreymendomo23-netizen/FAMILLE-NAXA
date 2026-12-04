@@ -49,3 +49,7 @@ Candidat 7266a0e6 : 2/3 jobs verts, Web et Auth locale SUCCESS, SQL FAILURE (472
 
 ## §99 — Administration STAFF
 M1 : candidat gouvernance d'affectation, territoire, mandat et historique ; M2/M3/M4-A recettes existantes enrichies. M4-B soumis à qualification et contrôle hébergé. Finance/Support : affectations seulement, onboarding et livraison distincts.
+
+
+## §101 — Backend gouvernance STAFF promu
+M1/M4-B : installation effective du lot gouvernance v7 qualifié (32/32 RLS, 4 RPC), sans activation produit ni compte. M2/M3 : preuves locales 47269496870 et 47230255288. Publication et parcours hébergé STAFF restent ouverts ; voir CONTINUITE.md §101.
