@@ -1,0 +1,35 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE);
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+(async()=>{
+const browser=await chromium.launch({headless:true});
+try{
+fs.mkdirSync('browser-proof',{recursive:true});
+for(const width of [320,390,768,1024,1440]){
+const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:4176/',{waitUntil:'networkidle'});
+assert.equal(await page.locator('h1').count(),1);
+assert.equal(await page.locator('.products li').count(),13);
+assert.equal(await page.locator('.products a[href^="https://"]').count(),4);
+assert.equal(await page.locator('.products a[href^="mailto:"]').count(),9);
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Horizontal overflow '+width);
+await page.locator('footer').scrollIntoViewIfNeeded();
+await page.evaluate(async()=>{for(const img of document.images){img.loading='eager';await img.decode()}});
+assert.equal(await page.locator('img').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)),true);
+await page.addScriptTag({path:process.env.AXE_SCRIPT});
+const axe=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));
+assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[]);
+await page.locator('header nav a[href="#solutions"]').click();
+assert.equal(new URL(page.url()).hash,'#solutions');
+await page.screenshot({path:'browser-proof/'+width+'.png',fullPage:true,animations:'disabled'});
+assert.deepEqual(errors,[]);
+await page.close();
+console.log('PASS '+width+'px');
+}
+const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
+await page.goto('http://127.0.0.1:4176/');
+assert.equal(await page.locator('.products li:visible').count(),13);await page.close();
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
