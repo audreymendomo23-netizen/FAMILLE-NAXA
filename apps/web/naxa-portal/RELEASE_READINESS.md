@@ -4,3 +4,6 @@ Le portail est en prévisualisation non indexable. Le registre release-registry.
 Contrôle supplémentaire non destructif : npm run check:publication. Ce contrôle échoue intentionnellement tant que des preuves référencées, droits commerciaux et releases qualifiées manquent ; il ne remplace ni revue humaine ni autorisation et ne déploie rien. Ne pas contourner ce contrôle pour obtenir un vert artificiel.
 
 Arabic preview is non-indexable and explicitly incomplete until the translation coverage report and human review are cleared; `arabic-translation-review` is a mandatory additional gate. Commercial enquiries are prepared locally with quote/demo/partnership context; the user sends via email client, no automatic transmission or acknowledgement is claimed.
+
+
+Avenant CAT-04 (04/12/2026) : les URL Web stables documentées dans knownWebEntries peuvent être proposées à titre d'accès Web, même sur Pages/Vercel, avec indication de version non certifiée. Elles ne sont ni des manifests admis ni des liens APK. L'interdiction des liens de preview dans le registre commercial et les critères Ed25519, révocation, publication restent strictement inchangés.
