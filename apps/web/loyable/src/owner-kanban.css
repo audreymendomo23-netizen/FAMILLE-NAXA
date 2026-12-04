@@ -59,3 +59,17 @@
 .owner-private-shell .ok-workspace .ok-detail{box-shadow:none}
 @media(min-width:960px){.owner-private-shell .ok-workspace{grid-template-columns:232px minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.owner-private-shell .ok-workspace .ok-detail{animation:ok-appear var(--vp-motion-panel) var(--vp-motion-ease)}.owner-private-shell .ok-workspace .ok-item{transition:border-color var(--vp-motion-fast) var(--vp-motion-ease)}.owner-private-shell .ok-workspace .ok-item:hover{box-shadow:none!important}}
+
+/* VP360 route hierarchy and compact professional surfaces. */
+.owner-private-shell .vp-owner-heading{padding-block:0 16px;border-block-end:1px solid var(--line);margin-block-end:20px}
+.owner-private-shell .vp-owner-heading h1{font-size:var(--vp-font-page);margin:0;color:var(--primary-strong);font-weight:750}
+.owner-private-shell .vp-owner-heading p{color:var(--muted);margin:6px 0 0}
+.owner-private-shell .ok-nav a svg{flex:none;color:#e3eaf4}
+.owner-private-shell .ok-nav a[aria-current=page] svg{color:#E89A67}
+.owner-private-shell .ok-nav{max-block-size:calc(100dvh - 32px);overflow:auto}
+.owner-private-shell .ok-content .workspace-zone>section,.owner-private-shell .ok-content .b5-hub,.owner-private-shell #ok-property-management>section{border-radius:4px;box-shadow:none}
+.owner-private-shell .ok-content .b5-record{border-radius:4px;box-shadow:none;border-block-end:1px solid var(--line)}
+.owner-private-shell .ok-content nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.owner-private-shell .ok-content .workspace-zone:target{scroll-margin-block-start:12px}
+.owner-private-shell .ok-content .ok-board{border-radius:4px}
+@media(max-width:959px){.owner-private-shell .ok-nav{max-block-size:none}.owner-private-shell .vp-owner-heading{padding-block-end:12px;margin-block-end:12px}}
