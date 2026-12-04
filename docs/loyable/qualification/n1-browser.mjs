@@ -158,8 +158,19 @@ try{
  refreshMode="active";await page.getByRole("button",{name:"Réessayer",exact:true}).click();
  await nav.getByRole("link",{name:"Finances",exact:false}).waitFor();
  assert.equal(await nav.getByRole("link",{name:"Finances",exact:false}).getAttribute("aria-current"),"page");
+ const logout=page.locator(".loyable-header").getByRole("button",{name:"Se déconnecter",exact:true});
+ assert.equal(await page.getByRole("button",{name:"Se déconnecter",exact:true}).count(),1);
+ for(const width of [360,1280]){
+  await page.setViewportSize({width,height:600});
+  assert.ok(await logout.isVisible());
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  assert.equal(await page.locator(".loyable-header").evaluate(e=>getComputedStyle(e).position),"sticky");
+  const delta=await page.evaluate(()=>{window.scrollTo(0,250);return window.scrollY});
+  if(delta>80){const box=await logout.boundingBox();assert.ok(box&&box.y>=0&&box.y+box.height<=100)}
+ }
+ await page.setViewportSize({width:1280,height:800});
  refreshMode="expired";
- await page.getByRole("button",{name:"Se déconnecter"}).click();
+ await logout.click();
  await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
  assert.ok(await page.evaluate(()=>!Object.keys(localStorage).some(k=>/token|password|refresh/i.test(k))));
  await page.setViewportSize({width:1280,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
