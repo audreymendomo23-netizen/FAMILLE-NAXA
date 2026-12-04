@@ -20,6 +20,7 @@ begin
  if not exists(
   select 1 from auth.users u
   where u.id=p_user and lower(u.email)=lower(p_email)
+    and not (coalesce(u.raw_app_meta_data,'{}'::jsonb) ?| array['control_client_request','grillad_central_phone_hash'])
     and coalesce(to_jsonb(u)->>'is_anonymous','false')='false'
     and (
       (p_email ~ '^grillad-[0-9a-f]{48}@accounts[.]grillad[.]invalid$' and u.raw_app_meta_data->>'grillad_internal'='true')

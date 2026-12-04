@@ -173,4 +173,73 @@ do $test$ declare d uuid:=gen_random_uuid();op uuid:='c1000000-0000-0000-0000-00
  begin perform public.grillad_capture_device_set(d,op,repeat('6',64),'orange_money','FIXTURE-DEST',true);raise exception 'revoked device reenabled';exception when insufficient_privilege then null;end;
 end $test$;
 reset role;
+-- My NAXA internal identity fixture. No verified phone or shared Phone provider needed.
+alter table auth.users add column if not exists email_confirmed_at timestamptz;
+alter table auth.users add column if not exists raw_app_meta_data jsonb;
+alter table auth.users add column if not exists raw_user_meta_data jsonb;
+with fixture(id, username, event, phone, confirmed, trusted) as (
+ values ('c1000000-0000-0000-0000-000000000021'::uuid,'central_owner','c2000000-0000-0000-0000-000000000021'::uuid,'+237699000021',true,true),
+ ('c1000000-0000-0000-0000-000000000022'::uuid,'central_untrusted','c2000000-0000-0000-0000-000000000022'::uuid,'+237699000022',true,false),
+ ('c1000000-0000-0000-0000-000000000023'::uuid,'central_unconfirmed','c2000000-0000-0000-0000-000000000023'::uuid,'+237699000023',false,true),
+ ('c1000000-0000-0000-0000-000000000024'::uuid,'central_wrong_alias','c2000000-0000-0000-0000-000000000024'::uuid,'+237699000024',true,true)
+), marked as (
+ select *,jsonb_build_object(
+  'grillad_internal',true,'grillad_username',username,'control_client_request',event::text,
+  'grillad_central_phone_hash',encode(sha256(convert_to('grillad:central:'||event::text||':'||phone,'UTF8')),'hex')
+ ) as claims from fixture
+)
+insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data,raw_user_meta_data)
+select id,'grillad-'||left(encode(sha256(convert_to('grillad:internal:'||
+ case when username='central_wrong_alias' then 'wrong_alias' else username end,'UTF8')),'hex'),48)||'@accounts.grillad.invalid',
+ case when confirmed then now() end,case when trusted then claims else '{}'::jsonb end,claims
+from marked;
+insert into auth.sessions(id,user_id) values('c1000000-0000-0000-0000-000000000031','c1000000-0000-0000-0000-000000000021');
+
+set role service_role;
+do $test$
+declare
+ operator_id uuid:='c1000000-0000-0000-0000-000000000002';
+ owner_id uuid:='c1000000-0000-0000-0000-000000000021';
+ event_id uuid:='c2000000-0000-0000-0000-000000000021';
+ phone text:='+237699000021';
+ session_id uuid:='c1000000-0000-0000-0000-000000000031';
+ login_hash text:=encode(sha256(convert_to('grillad:internal:central_owner','UTF8')),'hex');
+ candidate record;
+ receipt jsonb;
+begin
+ for candidate in select * from (values
+  (owner_id,gen_random_uuid(),phone),
+  (owner_id,event_id,'+237699000099'),
+  ('c1000000-0000-0000-0000-000000000022'::uuid,'c2000000-0000-0000-0000-000000000022'::uuid,'+237699000022'),
+  ('c1000000-0000-0000-0000-000000000023'::uuid,'c2000000-0000-0000-0000-000000000023'::uuid,'+237699000023'),
+  ('c1000000-0000-0000-0000-000000000024'::uuid,'c2000000-0000-0000-0000-000000000024'::uuid,'+237699000024')
+ ) as inputs(user_id,request_id,contact) loop
+  begin
+   perform public.grillad_central_provision(candidate.request_id,operator_id,candidate.user_id,candidate.contact,'Test central alias','Site alias','grillad_premium_month');
+   raise exception 'unverified central alias accepted';
+  exception when insufficient_privilege then null;end;
+ end loop;
+ if public.grillad_auth_finish(login_hash,owner_id,session_id,gen_random_uuid(),'web') then raise exception 'unprovisioned alias could sign in';end if;
+ receipt:=public.grillad_central_provision(event_id,operator_id,owner_id,phone,'Test central alias','Site alias','grillad_premium_month');
+ if receipt->>'status'<>'billing_only' or public.grillad_central_provision(event_id,operator_id,owner_id,phone,'Test central alias','Site alias','grillad_premium_month')<>receipt then raise exception 'central alias replay';end if;
+ if not public.grillad_auth_begin(login_hash,false) or not public.grillad_auth_finish(login_hash,owner_id,session_id,gen_random_uuid(),'web') then raise exception 'provisioned alias login binding denied';end if;
+ perform set_config('grillad.test.alias_org',receipt->>'org',true);
+ perform set_config('grillad.test.alias_site',receipt->>'site',true);
+end $test$;
+reset role;
+
+set role authenticated;
+select set_config('request.jwt.claim.sub','c1000000-0000-0000-0000-000000000021',true);
+select set_config('request.jwt.claims','{"session_id":"c1000000-0000-0000-0000-000000000031"}',true);
+do $test$ declare scopes jsonb:=public.grillad_renewal_workspace();begin
+ if jsonb_array_length(public.grillad_workspace())<>0 then raise exception 'unpaid alias accessed business workspace';end if;
+ if jsonb_array_length(scopes)<>1 or scopes->0->>'org' is distinct from current_setting('grillad.test.alias_org')
+ or scopes->0->>'site' is distinct from current_setting('grillad.test.alias_site')
+ or scopes->0->>'role' is distinct from 'owner' then raise exception 'wrong renewal-only workspace';end if;
+ begin
+  perform public.grillad_central_provision(gen_random_uuid(),auth.uid(),auth.uid(),'+237699000021','Test central alias','Site alias','grillad_premium_month');
+  raise exception 'direct native provisioning allowed';
+ exception when insufficient_privilege then null;end;
+end $test$;
+reset role;
 rollback;

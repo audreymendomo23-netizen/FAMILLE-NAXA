@@ -23,7 +23,24 @@ begin
  perform pg_advisory_xact_lock(hashtextextended('grillad-central:'||p_user::text,0));
  select * into old from grillad_private.central_operations where id=p_event;
  if found then if old.kind<>'owner' or old.operator_id<>p_operator or old.payload<>data then raise exception 'GRILLAD_CENTRAL_REPLAY' using errcode='22023';end if;return old.result;end if;
- if not exists(select 1 from auth.users u where id=p_user and ltrim(to_jsonb(u)->>'phone','+')=ltrim(p_phone,'+') and to_jsonb(u)->>'phone_confirmed_at' is not null) then raise exception 'GRILLAD_IDENTITY_UNVERIFIED' using errcode='42501';end if;
+ -- Keep verified phone identities. Central internal aliases use the same deterministic identity as the commercial login.
+ if not exists(
+  select 1 from auth.users u
+  cross join lateral (select to_jsonb(u) as identity) source
+  cross join lateral (select source.identity->'raw_app_meta_data' as claims) metadata
+  where u.id=p_user and (
+   (ltrim(source.identity->>'phone','+')=ltrim(p_phone,'+') and source.identity->>'phone_confirmed_at' is not null)
+   or (
+    source.identity->>'email_confirmed_at' is not null
+    and coalesce(source.identity->>'is_anonymous','false')='false'
+    and metadata.claims->'grillad_internal'='true'::jsonb
+    and metadata.claims->>'grillad_username' ~ '^[a-z][a-z0-9_.-]{3,31}$'
+    and u.email='grillad-'||left(encode(sha256(convert_to('grillad:internal:'||(metadata.claims->>'grillad_username'),'UTF8')),'hex'),48)||'@accounts.grillad.invalid'
+    and metadata.claims->>'control_client_request'=p_event::text
+    and metadata.claims->>'grillad_central_phone_hash'=encode(sha256(convert_to('grillad:central:'||p_event::text||':'||p_phone,'UTF8')),'hex')
+   )
+  )
+ ) then raise exception 'GRILLAD_IDENTITY_UNVERIFIED' using errcode='42501';end if;
  select id into a from famille_core.applications where code='grillad' and status in ('planned','active') for update;
  select id,amount_fcfa into pl,amount from famille_core.plans where app_id=a and code=p_plan and status='active' and code in ('grillad_access_month','grillad_access_year','grillad_premium_month','grillad_premium_year');
  if pl is null then raise exception 'GRILLAD_PLAN' using errcode='22023';end if;

@@ -3,6 +3,30 @@ const env={url:'https://test.supabase.co',key:'public-test-key',service:'server-
 const req=(body,token='')=>new Request('https://test.supabase.co/functions/v1/grillad',{method:'POST',headers:{Origin:'https://grillad.test',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
 const json=(x,status=200)=>new Response(JSON.stringify(x),{status});
 test('login reuses Auth and service-only binding, then caller workspace',async()=>{const calls=[];const token='x.'+btoa(JSON.stringify({session_id:id})).replace(/=/g,'')+'.x';const r=await handle(req({action:'login',phone:'+237699000001',password:'fake-test',installation:id,platform:'web',app_code:'zipple'}),env,async(u,i)=>{calls.push([u,JSON.parse(i.body),i.headers.Authorization]);if(u.endsWith('grillad_auth_begin')||u.endsWith('grillad_auth_finish'))return json(true);if(u.includes('grant_type=password'))return json({access_token:token,refresh_token:'refresh-token',user:{id,app_metadata:{}}});return json([{org:id,site:id}])});assert.equal(r.status,200);assert.equal(calls.length,4);assert.match(calls[0][0],/grillad_auth_begin$/);assert.equal(calls[0][2],'Bearer server-only-fixture');assert.equal(calls[2][1].p_user,id);assert.equal(calls[3][2],'Bearer '+token);assert.equal((await r.json()).result.sites.length,1);assert.equal(r.headers.get('cache-control'),'no-store')});
+test('centrally provisioned internal owner signs in using the same reserved alias and sees renewal only',async()=>{
+ const username='central_owner',calls=[];
+ const token='x.'+btoa(JSON.stringify({session_id:id})).replace(/=/g,'')+'.x';
+ const hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grillad:internal:'+username))),b=>b.toString(16).padStart(2,'0')).join('');
+ const email='grillad-'+hex.slice(0,48)+'@accounts.grillad.invalid';
+ const r=await handle(req({action:'login',phone:username,password:'fixture',installation:id,platform:'web'}),env,async(u,i)=>{
+  calls.push(u);
+  if(u.endsWith('grillad_auth_begin')||u.endsWith('grillad_auth_finish')){
+   assert.equal(JSON.parse(i.body).p_hash,hex);
+   return json(true);
+  }
+  if(u.includes('grant_type=password')){
+   assert.deepEqual(JSON.parse(i.body),{email,password:'fixture'});
+   return json({access_token:token,refresh_token:'refresh-fixture',user:{id,email,app_metadata:{grillad_internal:true,grillad_username:username,control_client_request:id}}});
+  }
+  if(u.endsWith('grillad_workspace'))return json([]);
+  assert.match(u,/grillad_renewal_workspace$/);
+  assert.equal(i.headers.Authorization,'Bearer '+token);
+  return json([{org:id,site:id,role:'owner'}]);
+ });
+ assert.equal(r.status,200);
+ assert.equal((await r.json()).result.renewal_only,true);
+ assert.equal(calls.length,5);
+});
 test('mutation never accepts arbitrary RPC or anonymous requests',async()=>{let n=0;const f=async()=>{n++;return json({})};assert.equal((await handle(req({action:'mutate',org:id,site:id,event:id,operation:'sell',payload:{}}),env,f)).status,401);assert.equal((await handle(req({action:'mutate',org:id,site:id,event:id,operation:'arbitrary',payload:{}},'t'),env,f)).status,400);assert.equal(n,0)});
 test('mutation forwards caller and event, maps denied scope',async()=>{const r=await handle(req({action:'mutate',org:id,site:id,event:id,operation:'sell',payload:{qty:2}},'caller'),env,async(u,i)=>{assert.match(u,/rpc\/grillad_action$/);assert.equal(i.headers.Authorization,'Bearer caller');assert.equal(JSON.parse(i.body).p_event,id);return json({code:'42501'},400)});assert.equal(r.status,403)});
 test('cross origin rejected and refresh rechecks workspace',async()=>{const no=await handle(new Request('https://test.supabase.co',{method:'POST',headers:{Origin:'https://bad.test'},body:'{}'}),env,()=>{throw Error()});assert.equal(no.status,403);let n=0;const r=await handle(req({action:'refresh',refresh:'refresh-token'}),env,async()=>++n===1?json({access_token:'new',refresh_token:'rotated',user:{id}}):json([]));assert.equal(r.status,403)});
@@ -77,5 +101,19 @@ test('B6 combined QR revoked pair fails closed and never issues catalog or order
 const signupProfile={name:'CI Owner',username:'owner_ci',phone:'+237699000001',organization:'CI trial',site_name:'Site CI',terms:'grillad-2026-11-28-v1',installation:id,platform:'web',password:'Fixture!123'};
 test('internal signup refuses missing consent before any external call',async()=>{let n=0;const r=await handle(req({action:'signup_internal',...signupProfile,terms:null}),env,async()=>{n++;return json({})});assert.equal(r.status,400);assert.equal(n,0)});
 test('internal signup creates reserved alias, proves password, provisions and binds without email or SMS',async()=>{const calls=[],token='x.'+btoa(JSON.stringify({session_id:id})).replace(/=/g,'')+'.x';let alias;const f=async(u,i)=>{const b=JSON.parse(i.body);calls.push([u,b,i.headers.Authorization]);if(u.endsWith('grillad_auth_begin')||u.endsWith('grillad_auth_finish'))return json(true);if(u.endsWith('/admin/users')){alias=b.email;assert.match(alias,/@accounts\.grillad\.invalid$/);assert.equal(b.email_confirm,true);assert.equal(b.app_metadata.grillad_internal,true);return json({id})}if(u.includes('grant_type=password'))return json({access_token:token,refresh_token:'refresh-test',user:{id,email:alias,app_metadata:{grillad_internal:true,grillad_username:'owner_ci'}}});if(u.endsWith('grillad_self_trial'))return json({trial_ends_at:'2026-12-01T00:00:00Z'});return json([{org:id,site:id}])};const r=await handle(req({action:'signup_internal',...signupProfile}),env,f);assert.equal(r.status,200);assert.equal(calls.length,7);assert.equal(calls[2][2],'Bearer server-only-fixture');assert.equal(calls[4][1].p_user,id);assert.ok(calls.every(x=>!/(\/signup|\/verify|\/recover)$/.test(x[0])));assert.ok(!JSON.stringify(await r.json()).includes(alias))});
+test('internal signup refuses a centralized alias even before native organization binding',async()=>{
+ const token='x.'+btoa(JSON.stringify({session_id:id})).replace(/=/g,'')+'.x';
+ const r=await handle(req({action:'signup_internal',...signupProfile}),env,async(u,i)=>{
+  if(u.endsWith('grillad_auth_begin'))return json(true);
+  if(u.endsWith('/admin/users'))return json({},422);
+  if(u.includes('grant_type=password')){
+   const {email}=JSON.parse(i.body);
+   return json({access_token:token,refresh_token:'refresh-fixture',user:{id,email,app_metadata:{grillad_internal:true,grillad_username:signupProfile.username,control_client_request:id}}});
+  }
+  throw Error('Central alias must never reach trial provisioning');
+ });
+ assert.equal(r.status,400);
+ assert.deepEqual(await r.json(),{error:'SIGNUP_REFUSED'});
+});
 test('unmarked alias cannot claim trial',async()=>{let n=0;const r=await handle(req({action:'signup_internal',...signupProfile}),env,async(u)=>{n++;if(u.endsWith('grillad_auth_begin'))return json(true);if(u.endsWith('/admin/users'))return json({},422);return json({access_token:'x',refresh_token:'x',user:{id,app_metadata:{}}})});assert.equal(r.status,400);assert.equal(n,4)});
 test('old email verification routes are disabled',async()=>{for(const action of ['signup_start','signup_complete','recovery_email','recovery_complete']){let n=0;const r=await handle(req({action,...signupProfile}),env,async()=>{n++;return json({})});assert.equal(r.status,401);assert.equal(n,0)}});

@@ -44,7 +44,7 @@ export async function handle(request,env,fetcher=fetch){
    const created=await fetcher(base+'/auth/v1/admin/users',{method:'POST',headers:{apikey:env.service,Authorization:'Bearer '+env.service,'Content-Type':'application/json'},body:JSON.stringify({email,password:body.password,email_confirm:true,app_metadata:{grillad_internal:true,grillad_username:username}}),redirect:'error',signal:AbortSignal.timeout(15000)});
    if(!created.ok&&![400,409,422].includes(created.status))return reply(503,{error:'SIGNUP_REFUSED'});
    const x=await post('/auth/v1/token?grant_type=password',{email,password:body.password});const s=x.result;
-   if(!x.ok||!s?.access_token||!s?.refresh_token||!uuid.test(s.user?.id)||s.user?.email!==email||s.user?.app_metadata?.grillad_internal!==true||s.user?.app_metadata?.grillad_username!==username)return reply(400,{error:'SIGNUP_REFUSED'});
+   if(!x.ok||!s?.access_token||!s?.refresh_token||!uuid.test(s.user?.id)||s.user?.email!==email||s.user?.app_metadata?.grillad_internal!==true||s.user?.app_metadata?.grillad_username!==username||Object.hasOwn(s.user.app_metadata,'control_client_request')||Object.hasOwn(s.user.app_metadata,'grillad_central_phone_hash'))return reply(400,{error:'SIGNUP_REFUSED'});
    let sid;try{sid=JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).session_id}catch{return reply(403,{error:'SESSION'})}
    if(!uuid.test(sid))return reply(403,{error:'SESSION'});
    const p=await post('/rest/v1/rpc/grillad_self_trial',{p_user:s.user.id,p_session:sid,p_email:email,p_name:body.name,p_phone:body.phone,p_org:body.organization,p_site:body.site_name,p_terms:body.terms},env.service);if(!p.ok)return upstream(p);
