@@ -1073,3 +1073,7 @@ Candidat gateway/SQL central 47311647170 : 2/2 SUCCESS. Ajout parcours alias cen
 
 ## 119. 04/12/2026 — CI du candidat interfaces lancées
 Révision f1daf527, cinq campagnes constatées : 47312960070 Auth E2E, 47312960103 Android virtuel, 47312960093 construction locale, 47312960064 Firebase Android, 47312960099 Android connecté isolé. Toutes non terminées au relevé. Candidat central a85d755a CI 47311647170 2/2 SUCCESS. Le Web et Android proposent le parcours dédié uniquement derrière leurs flags fermés ; recette explicite des flags activés et raccordement réel à l'ensemble des hooks SQL/gateway restent requis. Aucun déploiement ni compte réel. Mandat actuel maintenu ; ne pas assimiler compilation ou CI historique à une recette de rotation réelle.
+
+
+## 120. 04/12/2026 — Contrôle CI interfaces
+f1daf527 : 4/5 campagnes SUCCESS : 47312960093 (construction locale 15/15 jobs), 47312960064, 47312960103, 47312960099. Auth réelle isolée 47312960070 encore en cours au relevé. Le test spécifique de première connexion centrale avec flags actifs et hooks complets demeure à qualifier ; aucun déploiement. Mandat IAM/intégration conservé.
