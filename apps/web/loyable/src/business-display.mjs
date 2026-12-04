@@ -18,7 +18,7 @@ export function businessLabel(value,locale="fr"){
 export function businessField(key,value,locale="fr"){
  if(["state","visibility","priority","category","channel","last_message_state","availability","property_type"].includes(key)){
   // Property types/availability can be customer-entered; preserve natural descriptive values.
-  if(["property_type","availability"].includes(key)&&!Object.prototype.hasOwnProperty.call(terms,String(value))&&!/^[a-z][a-z0-9_]*$/.test(String(value)))return String(value);
+  if(["property_type","availability"].includes(key)&&!Object.prototype.hasOwnProperty.call(terms,String(value))&&!/^[a-z][a-z0-9]*_[a-z0-9_]+$/.test(String(value)))return String(value);
   return businessLabel(value,locale);
  }
  return String(value);
