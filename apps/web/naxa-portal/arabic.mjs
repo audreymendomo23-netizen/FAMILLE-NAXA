@@ -1,5 +1,6 @@
 // Arabic preview dictionary; untranslated content is explicitly reported, never treated as complete.
 export const ar={
+  ...{"Accès Web connu — version non certifiée":"وصول ويب معروف — إصدار غير معتمد","Ouvrir l’application Web":"فتح تطبيق الويب","Les accès Web connus sont distincts des versions commerciales et des APK certifiés.":"تختلف روابط الويب المعروفة عن الإصدارات التجارية وملفات APK المعتمدة.","Accès aux applications et informations de version.":"الوصول إلى التطبيقات ومعلومات الإصدارات.","Voir la fiche":"عرض تفاصيل المنتج","Web ↗":"ويب ↗"},
   "Accueil": "الرئيسية",
   "Qui sommes-nous ?": "من نحن؟",
   "Nos solutions": "حلولنا",
