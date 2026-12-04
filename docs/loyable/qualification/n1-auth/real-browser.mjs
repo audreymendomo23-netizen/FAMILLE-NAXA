@@ -175,11 +175,11 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   await billing.getByRole("button",{name:"Copier le lien de parrainage"}).click();await billing.getByText("Lien copié",{exact:true}).waitFor();
   assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/^https:\/\/loyable\.naxa\.cm\/parrainage\?/);
   await context.setOffline(true);await billing.getByRole("button",{name:"Marquer comme lu"}).first().click();
-  await billing.getByText(/Enregistré sur cet appareil — transmission en attente/).waitFor();
+  await billing.getByText(/Votre demande est enregistrée sur cet appareil\. Elle reste à transmettre\./).waitFor();
   assert.equal(await billing.getByText("Lu",{exact:true}).count(),0);
   await context.setOffline(false); // The online event or periodic retry must transmit without a user click.
   await billing.getByText("Lu",{exact:true}).first().waitFor();
-  assert.equal(await billing.getByText(/Enregistré sur cet appareil — transmission en attente/).count(),0);
+  assert.equal(await billing.getByText(/Votre demande est enregistrée sur cet appareil\. Elle reste à transmettre\./).count(),0);
   console.log("LOYABLE_N3_OFFLINE_READ_PASS: persistent outbox, no false read, explicit retry, verified receipt");
   await billing.getByLabel("Mobile Money").selectOption("orange_money");
   const orangePromise=page.waitForResponse(r=>new URL(r.url()).pathname==="/session/billing_create_intent");

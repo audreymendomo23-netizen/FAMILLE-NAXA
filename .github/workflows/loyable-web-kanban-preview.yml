@@ -6,6 +6,7 @@ on:
       - 'apps/web/loyable/**'
       - 'packages/design-system/**'
       - 'docs/loyable/qualification/n1-browser.mjs'
+      - 'docs/loyable/qualification/hosted-web-review.mjs'
       - '.github/workflows/loyable-web-kanban-preview.yml'
   workflow_dispatch:
 permissions:
@@ -62,3 +63,15 @@ jobs:
           npx --yes wrangler@4 pages deploy dist --project-name="$PAGES_PROJECT" --branch=loyable-kanban-preview-20261204 --commit-hash="$GITHUB_SHA" --commit-dirty=true 2>&1 | tee "$RUNNER_TEMP/loyable-pages-deploy.log"
           echo "### LOYABLE preview deployment" >> "$GITHUB_STEP_SUMMARY"
           grep -Eo 'https://[a-zA-Z0-9.-]+\.pages\.dev' "$RUNNER_TEMP/loyable-pages-deploy.log" | sort -u >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Qualify exact immutable preview against the same build (read only)
+        run: |
+          set -euo pipefail
+          preview="$(grep -Eo 'https://[a-f0-9]{8,32}\.loyable(-[a-z0-9]+)?\.pages\.dev' "$RUNNER_TEMP/loyable-pages-deploy.log" | head -n1)"
+          test -n "$preview"
+          LOYABLE_HOSTED_PREVIEW_ORIGIN="$preview" node docs/loyable/qualification/hosted-web-review.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loyable-preview-hosted-evidence
+          path: loyable-preview-hosted-evidence/
+          if-no-files-found: ignore

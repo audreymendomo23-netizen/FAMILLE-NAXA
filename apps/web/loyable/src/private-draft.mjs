@@ -2,7 +2,7 @@
 const DB="loyable-private-draft-v1",STORE="records";
 function open(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function tx(mode,fn){const db=await open();try{return await new Promise((resolve,reject)=>{let value;const t=db.transaction(STORE,mode);fn(t.objectStore(STORE),v=>value=v);t.oncomplete=()=>resolve(value);t.onabort=()=>reject(t.error??Error("draft storage"));t.onerror=()=>reject(t.error)})}finally{db.close()}}
-function scope(s){if(s.role!=="tenant"||!s.legalAccepted||!s.discoveryCompleted||!s.tourCompleted||s.expires_at<=Date.now()||![s.organization_id,s.member_id,s.device_id].every(x=>typeof x==="string"&&x.length>0))throw Error("draft scope");return JSON.stringify([s.organization_id,s.member_id,s.device_id])}
+function scope(s){if(s.role!=="tenant"||s.require_password_change!==false||!s.discoveryCompleted||!s.tourCompleted||s.expires_at<=Date.now()||![s.organization_id,s.member_id,s.device_id].every(x=>typeof x==="string"&&x.length>0))throw Error("draft scope");return JSON.stringify([s.organization_id,s.member_id,s.device_id])}
 async function key(id){const candidate=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);return tx("readwrite",(st,done)=>{const q=st.get("key:"+id);q.onsuccess=()=>{if(q.result)done(q.result);else{st.add(candidate,"key:"+id);done(candidate)}}})}
 export const maxBytes=2*1024*1024;
 export function validateAttachment(file){return file&&["application/pdf","image/jpeg","image/png"].includes(file.type)&&file.size>0&&file.size<=maxBytes}

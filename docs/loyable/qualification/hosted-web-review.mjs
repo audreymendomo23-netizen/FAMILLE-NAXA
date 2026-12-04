@@ -5,11 +5,13 @@ import {chromium} from "playwright";
 import fs from "node:fs/promises";
 import path from "node:path";
 import {createHash} from "node:crypto";
-const origin="https://loyable.naxa.cm";
-const out="loyable-hosted-evidence";
+const origin=process.env.LOYABLE_HOSTED_PREVIEW_ORIGIN??"https://loyable.naxa.cm";
+const isPreview=Boolean(process.env.LOYABLE_HOSTED_PREVIEW_ORIGIN);
+if(isPreview&&!/^https:\/\/[a-f0-9]{8,32}\.loyable(?:-[a-z0-9]+)?\.pages\.dev$/.test(origin))throw Error("Invalid immutable LOYABLE preview origin");
+const out=isPreview?"loyable-preview-hosted-evidence":"loyable-hosted-evidence";
 await fs.mkdir(out,{recursive:true});
 const digest=b=>createHash("sha256").update(b).digest("hex");
-const report={origin,expectedCommit:process.env.GITHUB_SHA??null,checks:[],assets:[],authenticated:"not_executed_no_authorized_fixture",revision:"not_verified"};
+const report={origin,environment:isPreview?"preview":"canonical-production",expectedCommit:process.env.GITHUB_SHA??null,checks:[],assets:[],authenticated:"not_executed_no_authorized_fixture",revision:"not_verified"};
 let browser;
 const check=(name,ok,detail)=>{report.checks.push({name,ok,...(detail===undefined?{}:{detail})});console.log((ok?"PASS ":"FAIL ")+name)};
 try{

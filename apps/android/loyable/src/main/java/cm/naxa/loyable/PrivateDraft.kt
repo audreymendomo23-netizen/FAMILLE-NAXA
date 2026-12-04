@@ -26,7 +26,7 @@ import javax.crypto.spec.GCMParameterSpec
 internal data class DraftAttachment(val name:String,val type:String,val bytes:ByteArray)
 internal data class TenantDraft(val text:String="",val attachment:DraftAttachment?=null)
 internal class PrivateDraftStore(private val context:Context){
- private fun scope(s:NativeSession):String{require(s.role=="tenant"&&!s.mustChange&&s.legalAccepted&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis());return JSONObject().put("org",s.org).put("member",s.member).put("device",s.device).toString()}
+ private fun scope(s:NativeSession):String{require(s.role=="tenant"&&!s.mustChange&&s.discoveryCompleted&&s.tourCompleted&&s.expiresAt>System.currentTimeMillis());return JSONObject().put("org",s.org).put("member",s.member).put("device",s.device).toString()}
  private fun id(scope:String)=MessageDigest.getInstance("SHA-256").digest(scope.toByteArray()).joinToString(""){"%02x".format(it.toInt() and 255)}
  private fun file(scope:String)=File(context.noBackupFilesDir,"ly-draft-"+id(scope))
  private fun key(scope:String):SecretKey{

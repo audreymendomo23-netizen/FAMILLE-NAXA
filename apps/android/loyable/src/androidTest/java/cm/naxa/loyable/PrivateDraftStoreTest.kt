@@ -12,9 +12,11 @@ class PrivateDraftStoreTest{
   val store=PrivateDraftStore(context)
   val s=NativeSession(UUID.randomUUID().toString(),UUID.randomUUID().toString(),"tenant",Long.MAX_VALUE,"fixture",null,UUID.randomUUID().toString(),false,true,true,true)
   val other=s.copy(member=UUID.randomUUID().toString())
+  val ready=s.copy(legalAccepted=false)
   val attachment=DraftAttachment("private-fixture.pdf","application/pdf","%PDF-1.4 synthetic bytes".toByteArray())
   try{
-   assertEquals("",store.load(s).text);store.save(s,TenantDraft("Private synthetic draft",attachment))
+   assertEquals("",store.load(ready).text);store.save(ready,TenantDraft("Private synthetic draft",attachment))
+   for(blocked in listOf(ready.copy(mustChange=true),ready.copy(discoveryCompleted=false),ready.copy(tourCompleted=false),ready.copy(expiresAt=0L))){try{store.load(blocked);fail("Invalid session accepted")}catch(_:IllegalArgumentException){}}
    val saved=PrivateDraftStore(context).load(s);assertEquals("Private synthetic draft",saved.text);assertArrayEquals(attachment.bytes,saved.attachment!!.bytes)
    assertEquals("",store.load(other).text);assertNull(store.load(other).attachment)
    try{store.load(s.copy(role="owner"));fail("foreign role")}catch(_:IllegalArgumentException){}
