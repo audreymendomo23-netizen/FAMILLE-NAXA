@@ -11,14 +11,14 @@ assert.equal(businessField("title","Mon appartement","fr"),"Mon appartement");
 const browser=await chromium.launch({headless:true});
 try{
  const context=await browser.newContext({viewport:{width:360,height:780},serviceWorkers:"block"});
- const page=await context.newPage();const observed=[],propertyOperations=[];
+ const page=await context.newPage();const observed=[],propertyOperations=[];let refreshMode="expired";
  const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Douala",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());const currentMonth=today.slice(0,7);
  await mkdir("loyable-marketplace-evidence/owner",{recursive:true});
  const session={app_code:"loyable",device_id:"device-test",expires_in:3600,require_password_change:true,account:{member_id:"member-test",organization_id:"org-test",role_code:"owner",active_site_ids:[],accepted_legal_documents:[]}};
  await page.route("**/session/*",async route=>{
   const action=route.request().url().split("/").pop(),body=route.request().postDataJSON();observed.push(action);
   assert.equal(body.app_code,"loyable");assert.equal(body.action,action);
-  if(action==="refresh")return route.fulfill({status:401,json:{message:"Session expirée."}});
+  if(action==="refresh"){if(refreshMode==="active")return route.fulfill({json:{...session,require_password_change:false}});return route.fulfill({status:refreshMode==="unavailable"?503:401,json:{message:"Session non disponible."}})}
   if(action==="request_recovery"){assert.equal(body.request_note,"Note test");return route.fulfill({json:{accepted:true}})}
   if(action==="login"){assert.equal(body.identifier,"LY-TEST01");if(body.password!=="fixture-only")return route.fulfill({status:401,json:{message:"Refus"}});return route.fulfill({json:session})}
   if(action==="change_password"){assert.equal(body.current_password,"fixture-only");assert.equal(body.new_password,"new-fixture-only");return route.fulfill({json:{...session,require_password_change:false}})}
@@ -146,11 +146,24 @@ try{
   }
  }
  await lang.selectOption("fr");
+ assert.deepEqual(observed.filter(x=>x!=="property_workspace"),["refresh","request_recovery","login","login","change_password","landlord_qr_status"]);assert.equal(observed.filter(x=>x==="property_workspace").length,6);assert.deepEqual(propertyOperations.slice().sort(),["architecture_members","architecture_status","list","n5_listing_list","n5_maintenance_inbox","supervision_tasks"]);
+ await nav.getByRole("link",{name:"Finances",exact:false}).click();
+ const loginCount=observed.filter(x=>x==="login").length;
+ refreshMode="active";await page.reload();
+ await nav.getByRole("link",{name:"Finances",exact:false}).waitFor();
+ assert.equal(await nav.getByRole("link",{name:"Finances",exact:false}).getAttribute("aria-current"),"page");
+ assert.equal(observed.filter(x=>x==="login").length,loginCount);
+ refreshMode="unavailable";await page.reload();
+ await page.getByRole("status").filter({hasText:"momentanément indisponible"}).waitFor();
+ refreshMode="active";await page.getByRole("button",{name:"Réessayer",exact:true}).click();
+ await nav.getByRole("link",{name:"Finances",exact:false}).waitFor();
+ assert.equal(await nav.getByRole("link",{name:"Finances",exact:false}).getAttribute("aria-current"),"page");
+ refreshMode="expired";
  await page.getByRole("button",{name:"Se déconnecter"}).click();
  await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
  assert.ok(await page.evaluate(()=>!Object.keys(localStorage).some(k=>/token|password|refresh/i.test(k))));
  await page.setViewportSize({width:1280,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- assert.deepEqual(observed.filter(x=>x!=="property_workspace"),["refresh","request_recovery","login","login","change_password","landlord_qr_status","logout"]);assert.equal(observed.filter(x=>x==="property_workspace").length,6);assert.deepEqual(propertyOperations.sort(),["architecture_members","architecture_status","list","n5_listing_list","n5_maintenance_inbox","supervision_tasks"]);
+ assert.equal(observed.filter(x=>x==="login").length,loginCount);assert.equal(observed.filter(x=>x==="logout").length,1);await page.reload();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();console.log("LOYABLE_REFRESH_UI_PASS: same dashboard route after reload, temporary error retry, explicit logout");
  // Canonical UI identity is also covered by the compiled asset inventory in CI.
  console.log("LOYABLE_CHROMIUM_AUTH_UI_PASS: responsive FR EN FF, recovery, failed login, password visibility, forced password change, direct owner access, Kanban navigation, marketplace palette, logout; mocked gateway only");
 
@@ -165,7 +178,7 @@ try{
  for(const size of [192,512]){const icon=manifest.icons.find(i=>i.sizes===size+"x"+size);assert.ok(icon);const r=await pwa.request.get("http://127.0.0.1:4173"+icon.src);assert.equal(r.status(),200);assert.match(await r.text(),new RegExp('width="'+size+'"'))}
  const cached=await offline.evaluate(async()=>{const names=(await caches.keys()).filter(k=>k.startsWith("loyable-shell-"));return (await Promise.all(names.map(async n=>(await (await caches.open(n)).keys()).map(r=>new URL(r.url).pathname)))).flat()});
  assert.ok(cached.includes("/")&&cached.includes("/manifest.webmanifest")&&cached.some(p=>p.startsWith("/assets/")&&p.endsWith(".js")));assert.ok(!cached.some(p=>p.startsWith("/session/")||p.startsWith("/api/")));
- await pwa.setOffline(true);await offline.reload();await offline.getByRole("button",{name:"Se connecter",exact:true}).waitFor();await offline.getByLabel("Identifiant LOYABLE").waitFor();
+ await pwa.setOffline(true);await offline.reload();await offline.getByRole("status").filter({hasText:"momentanément indisponible"}).waitFor();await offline.getByRole("button",{name:"Réessayer",exact:true}).waitFor();
  await pwa.close();
  console.log("LOYABLE_PWA_SHELL_PASS: manifest, branded icons, actual service worker, offline shell and no session cache");
 }finally{await browser.close()}
