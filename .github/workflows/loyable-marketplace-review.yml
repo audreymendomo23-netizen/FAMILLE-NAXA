@@ -26,6 +26,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Inventory legacy logo references before retiring unused files
+        if: github.ref_name == 'work/loyable-web-kanban-20261204'
+        run: |
+          git grep -n -o -E 'loyable-app-logo|loyable-brand-2026|loyable_app_logo|loyable_brand_2026|loyable-logo[.]jpg|loyable-owner-logo-transparent|loyable-tenant-wordmark|loyable_ui_wordmark|loyable_launcher_house' -- apps/web/loyable apps/android/loyable docs/loyable/qualification ':!*.lock' ':!*.json' || test "$?" -eq 1
       - name: Contact contract (no real email)
         run: node docs/loyable/qualification/market-contact.test.mjs
       - name: Install existing LOYABLE web qualification dependencies
