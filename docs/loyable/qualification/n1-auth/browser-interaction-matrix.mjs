@@ -73,15 +73,20 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
   for(let i=0;i<cases.length;i+=12)await Promise.all(cases.slice(i,i+12).map(c=>record(role+"/"+c.target.action+"/"+(c.target.operation??"-")+"/"+c.variant,kind,async()=>{const got=await browserRequest(p,c.target,c.variant);assert.equal(got.status,c.status,"HTTP boundary");assert.equal(got.cache,"no-store")})));
  }
  async function configure(p,locale,size,theme,market=false){
-  await p.setViewportSize(size);if(market){await p.locator(`.market-languages button[lang="${locale}"]`).click()}else{await p.getByLabel("FR / EN / FF / AR",{exact:true}).selectOption(locale)}
+  await p.setViewportSize(size);const owner=await p.locator(".vp-owner-languages").count()>0;if(market||owner){await p.locator(`.market-languages button[lang="${locale}"]`).click()}else{await p.getByLabel("FR / EN / FF / AR",{exact:true}).selectOption(locale)}
   const toggle=market?p.locator(".market-header > button"):p.getByRole("button",{name:"Light / dark",exact:true});
   await p.waitForFunction(l=>document.documentElement.lang===l,locale);
   if(await p.locator("html").getAttribute("data-theme")!==theme)await toggle.click();
   await p.waitForFunction(({locale,theme})=>document.documentElement.lang===locale&&document.documentElement.dir===(locale==="ar"?"rtl":"ltr")&&document.documentElement.dataset.theme===theme,{locale,theme});
-  if(market)assert.equal(await p.locator(`.market-languages button[lang="${locale}"]`).getAttribute("aria-pressed"),"true");else assert.equal(await p.getByLabel("FR / EN / FF / AR",{exact:true}).inputValue(),locale);
+  if(market||owner)assert.equal(await p.locator(`.market-languages button[lang="${locale}"]`).getAttribute("aria-pressed"),"true");else assert.equal(await p.getByLabel("FR / EN / FF / AR",{exact:true}).inputValue(),locale);
   assert.equal(await p.evaluate(()=>innerWidth),size.width);
  }
  async function tabs(p,role){
+  if(role==="owner"){
+   const nav=p.locator(".ok-nav"),links=nav.locator(":scope > a");
+   assert.equal(await nav.count(),1);assert.equal(await links.count(),11,"Owner routes");
+   return Array.from({length:11},(_,i)=>({group:"owner",selector:".ok-nav",i}));
+  }
   const groups=[["transverse","main section[dir][lang] > nav"],["business",".b5-hub[aria-label] > nav"]];
   const result=[];
   for(const [group,selector] of groups){
@@ -96,6 +101,12 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
   return result;
  }
  async function activate(p,t){
+  if(t.group==="owner"){
+   const link=p.locator(t.selector).locator(":scope > a").nth(t.i);await link.waitFor();const href=await link.getAttribute("href");assert.ok(href?.startsWith("#loyable-"));await link.click();
+   await p.waitForFunction(h=>location.hash===h,href);assert.equal(await link.getAttribute("aria-current"),"page");
+   await p.locator("#vp-owner-title").waitFor();assert.equal(await p.locator("#vp-owner-title").innerText(),await link.getAttribute("aria-label"));
+   return;
+  }
   const b=p.locator(t.selector).locator(":scope > button").nth(t.i);
   await b.waitFor({state:"visible"});const selected=()=>t.group==="business"?b.getAttribute("aria-pressed").then(v=>v==="true"):b.evaluate(x=>!x.classList.contains("quiet"));
   if(!await selected())await b.click();
@@ -126,7 +137,7 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
    await record(role+"/login","real-auth",async()=>{
     await p.goto(origin+"/");await p.getByLabel(authCopy.fr.login_identifier,{exact:true}).fill(fixture.login);await p.getByLabel(authCopy.fr.password,{exact:true}).fill(fixture.password);
     await p.getByRole("button",{name:authCopy.fr.sign_in,exact:true}).click();
-    await p.locator("main section[dir][lang] > nav").waitFor();
+    await p.locator(role==="owner"?".ok-nav":"main section[dir][lang] > nav").waitFor();
     assert.ok((await cx.cookies()).some(c=>c.name==="__Host-ly-access"&&c.httpOnly&&c.secure),"No protected session cookie");logged=true;
    });
    if(!logged)continue;
@@ -139,7 +150,7 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
     const prefix=role+"/"+locale+"/"+size.width+"/"+theme;
     let menu=[];
     await record(prefix+"/context","role-context",async()=>{
-     const before=errors.length;await configure(p,locale,size,theme);await p.getByRole("heading",{name:titles[locale][roles.indexOf(role)-1],exact:true}).first().waitFor();menu=await tabs(p,role);assert.ok(menu.length);assert.equal(errors.length,before);
+     const before=errors.length;await configure(p,locale,size,theme);if(role==="owner")await activate(p,{group:"owner",selector:".ok-nav",i:0});await p.getByRole("heading",{name:titles[locale][roles.indexOf(role)-1],exact:true}).first().waitFor();menu=await tabs(p,role);assert.ok(menu.length);assert.equal(errors.length,before);
     });
     for(const t of menu)await record(prefix+"/"+t.group+"/"+t.i,"menu-navigation",async()=>{const before=errors.length;await activate(p,t);assert.equal(errors.length,before)});
     // All ordered pairs once per language, plus all individual menus for each responsive/theme context.
