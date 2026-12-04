@@ -26,6 +26,8 @@ try{
   if(action==="property_workspace"){
    propertyOperations.push(body.operation);
    if(body.operation==="list"){assert.deepEqual(body.input,{});return route.fulfill({json:{ok:true,data:{sites:[],units:[],memberships:[],leases:[],dues:[],payments:[],charges:[],deposits:[],architecture:{multi_owner:false}}}})}
+   if(body.operation==="n5_maintenance_inbox")return route.fulfill({json:{ok:true,data:{rows:[{id:"maintenance-fixture",title:"Réparation fixture",unit:"Logement test",state:"in_progress"}]}}});
+   if(body.operation==="n5_listing_list")return route.fulfill({json:{ok:true,data:{rows:[{id:"listing-fixture",title:"Annonce fixture",city:"Douala",state:"draft"}]}}});
    if(body.operation==="architecture_status")return route.fulfill({json:{ok:true,data:{premium_entitled:false,multisite:false,multi_owner:false,multi_associate:false,revision:0}}});
    if(body.operation==="architecture_members")return route.fulfill({json:{ok:true,data:{members:[],sites:[],units:[],buildings:[],grants:[],associate_scopes:[],proofs:[],proof_access:[],hierarchy:[],shares:[],payments:[]}}});
    if(body.operation==="supervision_tasks")return route.fulfill({json:{ok:true,data:{tasks:[]}}});
@@ -78,6 +80,19 @@ try{
   const link=nav.getByRole("link",{name:label,exact:true});await link.click();await page.locator("#"+id).waitFor();assert.equal(await link.getAttribute("aria-current"),"page");
   assert.equal(await page.locator("#loyable-collaborators").isVisible(),false);
  }
+ await nav.getByRole("link",{name:"Maintenance",exact:true}).click();
+ const maintenance=page.locator("#loyable-maintenance");
+ await maintenance.getByRole("button",{name:"Rechercher / actualiser",exact:true}).click();
+ await maintenance.locator(".vp-service-column").getByRole("heading",{name:/En cours/}).waitFor();
+ await maintenance.locator(".vp-service-item").getByText("Réparation fixture").waitFor();
+ await nav.getByRole("link",{name:"Annonces",exact:true}).click();
+ const listings=page.locator("#loyable-listings");
+ await listings.getByRole("button",{name:"Rechercher / actualiser",exact:true}).click();
+ await listings.locator(".vp-service-column").getByRole("heading",{name:/Brouillon/}).waitFor();
+ await listings.getByRole("button",{name:"Liste",exact:true}).click();
+ await listings.locator(".b5-record").getByText("Annonce fixture",{exact:false}).waitFor();
+ await listings.getByRole("button",{name:"Tableau",exact:true}).click();
+ await listings.locator(".vp-service-item").getByText("Annonce fixture").waitFor();
  assert.equal(await nav.getByRole("link",{name:"Annonces",exact:true}).count(),1);
  assert.equal(await nav.getByRole("link").count(),11);
  await nav.getByRole("link",{name:"Finances",exact:false}).click();
@@ -95,7 +110,7 @@ try{
  await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
  assert.ok(await page.evaluate(()=>!Object.keys(localStorage).some(k=>/token|password|refresh/i.test(k))));
  await page.setViewportSize({width:1280,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- assert.deepEqual(observed.filter(x=>x!=="property_workspace"),["refresh","request_recovery","login","login","change_password","landlord_qr_status","logout"]);assert.equal(observed.filter(x=>x==="property_workspace").length,4);assert.deepEqual(propertyOperations.sort(),["architecture_members","architecture_status","list","supervision_tasks"]);
+ assert.deepEqual(observed.filter(x=>x!=="property_workspace"),["refresh","request_recovery","login","login","change_password","landlord_qr_status","logout"]);assert.equal(observed.filter(x=>x==="property_workspace").length,6);assert.deepEqual(propertyOperations.sort(),["architecture_members","architecture_status","list","n5_listing_list","n5_maintenance_inbox","supervision_tasks"]);
  console.log("LOYABLE_CHROMIUM_AUTH_UI_PASS: responsive FR EN FF, recovery, failed login, password visibility, forced password change, direct owner access, Kanban navigation, marketplace palette, logout; mocked gateway only");
 
  // Separate context: real service worker, no identity or mocked session.
