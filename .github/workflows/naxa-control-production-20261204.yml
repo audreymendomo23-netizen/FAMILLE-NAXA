@@ -15,8 +15,9 @@ jobs:
     timeout-minutes: 20
     env:
       CANDIDATE: 237087afd9d0c8f07cb935147e4b21d7c7600059
-      CF_ACCOUNT: ${{ secrets.NAXA_CONTROL_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || secrets.LOYABLE_CLOUDFLARE_ACCOUNT_ID }}
-      CF_TOKEN: ${{ secrets.NAXA_CONTROL_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN || secrets.LOYABLE_CLOUDFLARE_API_TOKEN }}
+      # Credentials must be explicitly authorized for MY NAXA. No LOYABLE credential fallback.
+      CF_ACCOUNT: ${{ secrets.NAXA_CONTROL_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+      CF_TOKEN: ${{ secrets.NAXA_CONTROL_CLOUDFLARE_API_TOKEN }}
     steps:
       - name: Verify existing exact candidate qualification
         env:
@@ -42,12 +43,33 @@ jobs:
       - name: Verify existing project and retain its public build configuration
         run: |
           python - <<'PY'
-          import os,json,urllib.request,re
+          import os,json,urllib.request,urllib.error,re
           account=os.environ["CF_ACCOUNT"]
-          assert re.fullmatch(r"[a-fA-F0-9]{32}",account) and os.environ["CF_TOKEN"],"Cloudflare credentials unavailable"
+          token=os.environ["CF_TOKEN"]
+          if not re.fullmatch(r"[a-fA-F0-9]{32}",account):
+              raise SystemExit("MY_NAXA_CF_ACCOUNT_MISSING_OR_INVALID: configure NAXA_CONTROL_CLOUDFLARE_ACCOUNT_ID")
+          if not token:
+              raise SystemExit("MY_NAXA_CF_TOKEN_MISSING: configure NAXA_CONTROL_CLOUDFLARE_API_TOKEN")
           base="https://api.cloudflare.com/client/v4/accounts/"+account+"/pages/projects/naxa-control"
-          req=urllib.request.Request(base,headers={"Authorization":"Bearer "+os.environ["CF_TOKEN"],"Accept":"application/json"})
-          with urllib.request.urlopen(req,timeout=25) as r:p=json.load(r)["result"]
+          req=urllib.request.Request(base,headers={"Authorization":"Bearer "+token,"Accept":"application/json"})
+          try:
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  response=json.load(r)
+          except urllib.error.HTTPError as e:
+              # Report only status and numeric provider codes; never echo response, headers or credentials.
+              codes=[]
+              try:
+                  body=json.load(e)
+                  codes=[v["code"] for v in body.get("errors",[]) if isinstance(v.get("code"),int)]
+              except (ValueError,TypeError,AttributeError):
+                  pass
+              print("MY_NAXA_CF_PROJECT_READ_DENIED",e.code,"provider_codes",codes)
+              if e.code in (401,403):
+                  raise SystemExit("Verify dedicated token authorization, account scope and Pages access; no deployment performed")
+              raise SystemExit("Cloudflare project read failed; no deployment performed")
+          if response.get("success") is not True or not isinstance(response.get("result"),dict):
+              raise SystemExit("MY_NAXA_CF_PROJECT_RESPONSE_INVALID")
+          p=response["result"]
           source=(p.get("source") or {}).get("config") or {}
           assert p["name"]=="naxa-control" and p["production_branch"]=="work/naxa-control-20261203"
           assert str(source.get("owner","")).lower()=="audreymendomo23-netizen" and str(source.get("repo_name","")).lower()=="famille-naxa"
