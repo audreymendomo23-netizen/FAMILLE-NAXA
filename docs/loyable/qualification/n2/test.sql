@@ -67,6 +67,34 @@ begin
  if (select count(*) from public.ly_bill_period where org_id=owner_row.org)<>1 then raise exception 'duplicate payment';end if;
  if has_function_privilege('authenticated','public.ly_bill_ingest_credit(uuid,uuid,uuid,text,text,text,bigint,text,timestamptz,timestamptz,text)','EXECUTE') then raise exception 'capture ACL';end if;
 end$$;
+-- Marketplace settlement is independent of subscription; the same SMS cannot pay two products.
+do $market$declare o uuid:=gen_random_uuid();a uuid:=gen_random_uuid();u uuid:=gen_random_uuid();q uuid;extra uuid;req uuid:=gen_random_uuid();at_time timestamptz:=now();op record;bd record;other record;sub uuid;
+begin
+ insert into auth.users(id) values(u);
+ insert into public.ly_auth_orgs(id,name) values(o,'Marketplace independent fixture');
+ insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code,password_change_required) values(a,u,'LY-MARKETFIX','marketfixture@example.invalid',o,'Marketplace fixture','owner',false);
+ select * into op from f where idx=4;
+ select * into bd from public.ly_bill_beneficiary_device where channel='mtn_momo' limit 1;
+ select * into other from f where idx=5;
+ if public.ly_bill_market_quote(other.actor,o,'pack6','mtn_momo',gen_random_uuid()) is not null or public.ly_bill_market_quote(a,o,'extra1','mtn_momo',gen_random_uuid()) is not null then raise exception 'market quote scope';end if;
+ q:=public.ly_bill_market_quote(a,o,'pack6','mtn_momo',req);
+ if q is null or public.ly_bill_market_quote(a,o,'pack6','mtn_momo',req) is distinct from q or public.ly_bill_market_quote(a,o,'pack6','orange_money',req) is not null then raise exception 'market idempotence';end if;
+ if not exists(select 1 from public.ly_bill_market_intent where id=q and amount=2000 and publications=6 and status='pending') then raise exception 'market tariff';end if;
+ if public.ly_bill_market_declare(a,o,q,'SMSTEST01','699000002',at_time)<>'denied' then raise exception 'subscription credit reused';end if;
+ if public.ly_bill_market_declare(a,o,q,'MARKETPACK01','699000002',at_time)<>'pending' then raise exception 'market declaration';end if;
+ if exists(select 1 from public.ly_bill_market_payment where intent_id=q) then raise exception 'market declaration without proof';end if;
+ if public.ly_bill_ingest_credit(bd.device_id,op.actor,bd.session_id,'mtn_momo','MARKETPACK01',bd.destination,2000,'699000002',at_time,at_time,repeat('c',64))<>'confirmed' then raise exception 'market SMS match';end if;
+ if public.ly_bill_market_declare(a,o,q,'MARKETPACK01','699000002',at_time)<>'confirmed' then raise exception 'market replay';end if;
+ if exists(select 1 from public.ly_bill_subscription where org_id=o) or public.ly_bill_active(o) or exists(select 1 from public.ly_bill_period where org_id=o) or (select count(*) from public.ly_bill_market_payment where intent_id=q)<>1 then raise exception 'market changed management rights';end if;
+ extra:=public.ly_bill_market_quote(a,o,'extra1','mtn_momo',gen_random_uuid());
+ if not exists(select 1 from public.ly_bill_market_intent where id=extra and amount=500 and publications=1 and status='pending') then raise exception 'market extra tariff';end if;
+ if public.ly_bill_ingest_credit(bd.device_id,op.actor,bd.session_id,'mtn_momo','MARKETEXTRA01',bd.destination,500,'699000002',at_time,at_time,repeat('d',64))<>'pending' then raise exception 'market credit first';end if;
+ if public.ly_bill_market_declare(a,o,extra,'MARKETEXTRA01','699000002',at_time)<>'confirmed' then raise exception 'market credit first match';end if;
+ insert into public.ly_bill_subscription(org_id,room_count) values(o,1);
+ sub:=public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',gen_random_uuid(),'access');
+ if sub is null or public.ly_bill_declare(a,o,sub,'MARKETEXTRA01','699000002',at_time)<>'denied' or public.ly_bill_confirm(sub,'market-reuse-denied','mtn_momo','MARKETEXTRA01',500) then raise exception 'market credit reused for subscription';end if;
+ if public.ly_bill_active(o) or has_function_privilege('authenticated','public.ly_bill_market_quote(uuid,uuid,text,text,uuid)','EXECUTE') or has_table_privilege('anon','public.ly_bill_market_payment','SELECT') then raise exception 'market boundary';end if;
+end$market$;
 -- Ambiguous normalized name and payer are flagged, not rewarded or used to deny a paid subscription.
 do $$declare parent_row record;other record;third record;code text;intent uuid;prior_intent uuid;at_time timestamptz:=now();
 begin

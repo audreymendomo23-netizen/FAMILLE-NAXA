@@ -9,6 +9,15 @@ grant select,insert on public.ly_bill_free_enrollment to service_role;
 create table public.ly_bill_quantity_history(id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_bill_subscription(org_id),old_count integer not null,new_count integer not null,actor uuid not null references public.ly_auth_accounts(id),observed_at timestamptz not null default now(),effective_at timestamptz,revision bigint not null,unique(org_id,revision));
 create table public.ly_bill_intent(id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_bill_subscription(org_id),actor uuid not null references public.ly_auth_accounts(id),request_id uuid not null,rooms integer not null check(rooms>0),unit_price integer not null check(unit_price in (500,1000)),cadence text not null check(cadence in ('monthly','annual')),amount bigint not null check(amount>0),quantity_revision bigint not null,channel text not null check(channel in ('mtn_momo','orange_money')),created_at timestamptz not null default now(),status text not null default 'pending' check(status in ('pending','confirmed','cancelled','refunded')),unique(org_id,request_id),plan text not null default 'legacy' check(plan in ('legacy','access','premium')),tariff_version text not null default 'legacy-v1' check((plan='legacy' and tariff_version='legacy-v1' and unit_price=1000) or (plan='access' and tariff_version='marginal-v1' and unit_price=500) or (plan='premium' and tariff_version='marginal-v1' and unit_price=1000)));
 create table public.ly_bill_payment(event_id text primary key,intent_id uuid not null unique references public.ly_bill_intent(id),channel text not null,provider_ref text not null,amount bigint not null,confirmed_at timestamptz not null default now(),unique(channel,provider_ref));
+-- Independent Marketplace payment ledger, not a subscription and not a publication authorization.
+create table public.ly_bill_market_intent(id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_auth_orgs(id),actor uuid not null references public.ly_auth_accounts(id),request_id uuid not null,product text not null check(product in ('pack6','extra1')),publications integer not null,amount bigint not null,channel text not null check(channel in ('mtn_momo','orange_money')),created_at timestamptz not null default now(),status text not null default 'pending' check(status in ('pending','confirmed')),unique(org_id,request_id),check((product='pack6' and publications=6 and amount=2000) or (product='extra1' and publications=1 and amount=500)));
+create table public.ly_bill_market_payment(intent_id uuid primary key references public.ly_bill_market_intent(id),channel text not null,reference text not null,amount bigint not null check(amount>0),confirmed_at timestamptz not null default now(),unique(channel,reference));
+do $market$declare t text;begin foreach t in array array['ly_bill_market_intent','ly_bill_market_payment'] loop
+ execute format('alter table public.%I enable row level security',t);
+ execute format('revoke all on public.%I from public,anon,authenticated',t);
+ execute format('grant select,insert on public.%I to service_role',t);
+end loop;end$market$;
+grant update(status) on public.ly_bill_market_intent to service_role;
 create table public.ly_bill_period(intent_id uuid primary key references public.ly_bill_intent(id),org_id uuid not null references public.ly_bill_subscription(org_id),starts_at timestamptz not null,ends_at timestamptz not null,rooms integer not null,amount bigint not null,plan text not null default 'legacy' check(plan in ('legacy','access','premium')),tariff_version text not null default 'legacy-v1',check(ends_at>starts_at));
 create table public.ly_bill_reminder(org_id uuid not null references public.ly_bill_subscription(org_id),deadline timestamptz not null,rooms integer not null,amount bigint not null,created_at timestamptz not null default now(),state text not null default 'prepared' check(state in ('prepared','sent','read','cancelled')),primary key(org_id,deadline));
 create table public.ly_bill_referral_code(org_id uuid primary key references public.ly_bill_subscription(org_id),code text not null unique check(code ~ '^LYR-[A-F0-9]{24}$'),revoked boolean not null default false);
@@ -110,7 +119,7 @@ begin
  select * into prior from public.ly_bill_payment where event_id=p_event;
  if found then return prior.intent_id=p_intent and prior.channel=p_channel and prior.provider_ref=p_ref and prior.amount=p_amount and exists(select 1 from public.ly_bill_intent x where x.id=prior.intent_id and x.status='confirmed');end if;
  select * into i from public.ly_bill_intent where id=p_intent for update;
- if not found or i.status<>'pending' or i.amount<>p_amount or i.channel<>p_channel or exists(select 1 from public.ly_bill_payment where channel=p_channel and provider_ref=p_ref) then return false;end if;
+ if not found or i.status<>'pending' or i.amount<>p_amount or i.channel<>p_channel or exists(select 1 from public.ly_bill_payment where channel=p_channel and provider_ref=p_ref) or exists(select 1 from public.ly_bill_market_payment where channel=p_channel and reference=p_ref) then return false;end if;
  select * into s from public.ly_bill_subscription where org_id=i.org_id for update;
  if not found or s.quantity_revision<>i.quantity_revision or s.administratively_suspended or (s.valid_until>now() and (s.paid_plan<>i.plan or s.paid_rooms<>i.rooms)) then return false;end if;
  start_at=greatest(now(),coalesce(s.valid_until,now()));finish_at=((start_at at time zone 'Africa/Douala')+case when i.cadence='annual' then interval '1 year' else interval '1 month' end) at time zone 'Africa/Douala';
@@ -172,10 +181,59 @@ end loop;end$$;
 -- Donor NS pattern: separate declaration and independently enrolled beneficiary receiver.
 create table public.ly_bill_beneficiary_device(device_id uuid not null references public.ly_auth_devices(id),channel text not null check(channel in ('mtn_momo','orange_money')),session_id uuid not null,destination text not null check(destination ~ '^6[0-9]{8}$'),active boolean not null default true,primary key(device_id,channel));
 create table public.ly_bill_declaration(intent_id uuid primary key references public.ly_bill_intent(id),channel text not null,reference text not null check(reference ~ '^[A-Z0-9]{6,100}$'),payer text not null check(payer ~ '^6[0-9]{8}$'),occurred_at timestamptz not null,declared_at timestamptz not null default now(),unique(channel,reference));
-create table public.ly_bill_credit(channel text not null,reference text not null,device_id uuid not null,session_id uuid not null,destination text not null,payer text not null check(payer ~ '^6[0-9]{8}$'),amount bigint not null check(amount>0),occurred_at timestamptz not null,captured_at timestamptz not null,sha256 text not null check(sha256 ~ '^[a-f0-9]{64}$'),matched_intent uuid unique references public.ly_bill_intent(id),primary key(channel,reference),foreign key(device_id,channel) references public.ly_bill_beneficiary_device(device_id,channel));
+create table public.ly_bill_credit(channel text not null,reference text not null,device_id uuid not null,session_id uuid not null,destination text not null,payer text not null check(payer ~ '^6[0-9]{8}$'),amount bigint not null check(amount>0),occurred_at timestamptz not null,captured_at timestamptz not null,sha256 text not null check(sha256 ~ '^[a-f0-9]{64}$'),matched_intent uuid unique references public.ly_bill_intent(id),matched_market_intent uuid unique references public.ly_bill_market_intent(id),check(matched_intent is null or matched_market_intent is null),primary key(channel,reference),foreign key(device_id,channel) references public.ly_bill_beneficiary_device(device_id,channel));
 do $$declare t text;begin foreach t in array array['ly_bill_beneficiary_device','ly_bill_declaration','ly_bill_credit'] loop
  execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert,update on public.%I to service_role',t);
 end loop;end$$;
+create table public.ly_bill_market_declaration(intent_id uuid primary key references public.ly_bill_market_intent(id),channel text not null,reference text not null check(reference ~ '^[A-Z0-9]{6,100}$'),payer text not null check(payer ~ '^6[0-9]{8}$'),occurred_at timestamptz not null,declared_at timestamptz not null default now(),unique(channel,reference));
+alter table public.ly_bill_market_declaration enable row level security;
+revoke all on public.ly_bill_market_declaration from public,anon,authenticated;
+grant select,insert on public.ly_bill_market_declaration to service_role;
+-- No management subscription is created or changed by a Marketplace quote/payment.
+create function public.ly_bill_market_quote(p_actor uuid,p_org uuid,p_product text,p_channel text,p_request uuid) returns uuid language plpgsql security invoker set search_path=pg_catalog,public as $market$
+declare existing public.ly_bill_market_intent%rowtype;out_id uuid;
+begin
+ if not public.ly_bill_owner(p_actor,p_org) or p_product is null or p_product not in ('pack6','extra1') or p_channel is null or p_channel not in ('mtn_momo','orange_money') or p_request is null or exists(select 1 from public.ly_bill_subscription where org_id=p_org and administratively_suspended) then return null;end if;
+ perform pg_advisory_xact_lock(237,2202);
+ select * into existing from public.ly_bill_market_intent where org_id=p_org and request_id=p_request;
+ if found then if existing.actor=p_actor and existing.product=p_product and existing.channel=p_channel then return existing.id;else return null;end if;end if;
+ if p_product='extra1' and not exists(select 1 from public.ly_bill_market_intent where org_id=p_org and product='pack6' and status='confirmed') then return null;end if;
+ insert into public.ly_bill_market_intent(org_id,actor,request_id,product,publications,amount,channel) values(p_org,p_actor,p_request,p_product,case when p_product='pack6' then 6 else 1 end,case when p_product='pack6' then 2000 else 500 end,p_channel) returning id into out_id;
+ return out_id;
+end$market$;
+create function public.ly_bill_market_try_match(p_channel text,p_ref text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $market$
+declare c public.ly_bill_credit%rowtype;d public.ly_bill_market_declaration%rowtype;i public.ly_bill_market_intent%rowtype;
+begin
+ perform pg_advisory_xact_lock(237,2202);
+ select * into c from public.ly_bill_credit where channel=p_channel and reference=p_ref for update;
+ if not found or c.matched_intent is not null then return false;end if;
+ select * into d from public.ly_bill_market_declaration where channel=p_channel and reference=p_ref;
+ if not found then return false;end if;
+ if c.matched_market_intent is not null then return c.matched_market_intent=d.intent_id and exists(select 1 from public.ly_bill_market_intent where id=d.intent_id and status='confirmed');end if;
+ if exists(select 1 from public.ly_bill_declaration where channel=p_channel and reference=p_ref) or exists(select 1 from public.ly_bill_payment where channel=p_channel and provider_ref=p_ref) then return false;end if;
+ select * into i from public.ly_bill_market_intent where id=d.intent_id for update;
+ if not found or i.status<>'pending' or i.amount<>c.amount or i.channel<>c.channel or d.payer<>c.payer or c.occurred_at not between d.occurred_at-interval '15 minutes' and d.occurred_at+interval '30 minutes' or c.captured_at not between i.created_at-interval '5 minutes' and d.declared_at+interval '24 hours' or not public.ly_bill_owner(i.actor,i.org_id) or exists(select 1 from public.ly_bill_subscription where org_id=i.org_id and administratively_suspended) then return false;end if;
+ if not exists(select 1 from public.ly_bill_beneficiary_device bd join public.ly_auth_devices ad on ad.id=bd.device_id join public.ly_auth_accounts a on a.id=ad.account_id join public.ly_auth_operators op on op.account_id=a.id where bd.device_id=c.device_id and bd.channel=c.channel and bd.destination=c.destination and bd.session_id=c.session_id and bd.active and ad.session_id=c.session_id and not ad.revoked and a.active and a.role_code='support' and op.active and a.id<>i.actor) then return false;end if;
+ insert into public.ly_bill_market_payment(intent_id,channel,reference,amount) values(i.id,c.channel,c.reference,c.amount);
+ update public.ly_bill_market_intent set status='confirmed' where id=i.id;
+ update public.ly_bill_credit set matched_market_intent=i.id where channel=p_channel and reference=p_ref;
+ return true;
+end$market$;
+create function public.ly_bill_market_declare(p_actor uuid,p_org uuid,p_intent uuid,p_ref text,p_payer text,p_occurred timestamptz) returns text language plpgsql security invoker set search_path=pg_catalog,public as $market$
+declare i public.ly_bill_market_intent%rowtype;d public.ly_bill_market_declaration%rowtype;
+begin
+ if not public.ly_bill_owner(p_actor,p_org) or p_ref is null or p_ref !~ '^[A-Z0-9]{6,100}$' or p_payer is null or p_payer !~ '^6[0-9]{8}$' or p_occurred is null or p_occurred>now()+interval '5 minutes' or p_occurred<now()-interval '24 hours' or exists(select 1 from public.ly_bill_subscription where org_id=p_org and administratively_suspended) then return 'denied';end if;
+ perform pg_advisory_xact_lock(237,2202);
+ select * into i from public.ly_bill_market_intent where id=p_intent and org_id=p_org and actor=p_actor for update;
+ if not found or p_occurred<i.created_at-interval '5 minutes' then return 'denied';end if;
+ select * into d from public.ly_bill_market_declaration where intent_id=i.id;
+ if found then if d.reference<>p_ref or d.payer<>p_payer or d.occurred_at<>p_occurred then return 'denied';end if;else
+ if i.status<>'pending' or exists(select 1 from public.ly_bill_market_declaration where channel=i.channel and reference=p_ref) or exists(select 1 from public.ly_bill_declaration where channel=i.channel and reference=p_ref) or exists(select 1 from public.ly_bill_payment where channel=i.channel and provider_ref=p_ref) then return 'denied';end if;
+ insert into public.ly_bill_market_declaration(intent_id,channel,reference,payer,occurred_at) values(i.id,i.channel,p_ref,p_payer,p_occurred);end if;
+ return case when public.ly_bill_market_try_match(i.channel,p_ref) then 'confirmed' else 'pending' end;
+end$market$;
+revoke all on function public.ly_bill_market_quote(uuid,uuid,text,text,uuid),public.ly_bill_market_declare(uuid,uuid,uuid,text,text,timestamptz),public.ly_bill_market_try_match(text,text) from public,anon,authenticated;
+grant execute on function public.ly_bill_market_quote(uuid,uuid,text,text,uuid),public.ly_bill_market_declare(uuid,uuid,uuid,text,text,timestamptz),public.ly_bill_market_try_match(text,text) to service_role;
 create function public.ly_bill_try_match(p_channel text,p_ref text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare c public.ly_bill_credit%rowtype; d public.ly_bill_declaration%rowtype; i public.ly_bill_intent%rowtype;
 begin
@@ -183,7 +241,8 @@ begin
  select * into c from public.ly_bill_credit where channel=p_channel and reference=p_ref for update;
  if not found then return false;end if;
  select * into d from public.ly_bill_declaration where channel=p_channel and reference=p_ref;
- if not found then return false;end if;
+ if not found then return public.ly_bill_market_try_match(p_channel,p_ref);end if;
+ if c.matched_market_intent is not null then return false;end if;
  if c.matched_intent is not null then return c.matched_intent=d.intent_id and exists(select 1 from public.ly_bill_intent x where x.id=d.intent_id and x.status='confirmed');end if;
  select * into i from public.ly_bill_intent where id=d.intent_id;
  if not found or i.status<>'pending' or i.amount<>c.amount or i.channel<>c.channel or d.payer<>c.payer or c.occurred_at not between d.occurred_at-interval '15 minutes' and d.occurred_at+interval '30 minutes' or c.captured_at not between i.created_at-interval '5 minutes' and d.declared_at+interval '24 hours' then return false;end if;
@@ -203,7 +262,7 @@ begin
  if not found or i.status not in ('pending','confirmed') or p_occurred<i.created_at-interval '5 minutes' then return 'denied';end if;
  select * into d from public.ly_bill_declaration where intent_id=i.id;
  if found then if d.reference<>p_ref or d.payer<>p_payer or d.occurred_at<>p_occurred then return 'denied';end if;else
- if i.status<>'pending' or exists(select 1 from public.ly_bill_declaration where channel=i.channel and reference=p_ref) then return 'denied';end if;
+ if i.status<>'pending' or exists(select 1 from public.ly_bill_declaration where channel=i.channel and reference=p_ref) or exists(select 1 from public.ly_bill_market_declaration where channel=i.channel and reference=p_ref) or exists(select 1 from public.ly_bill_market_payment where channel=i.channel and reference=p_ref) then return 'denied';end if;
  insert into public.ly_bill_declaration(intent_id,channel,reference,payer,occurred_at) values(i.id,i.channel,p_ref,p_payer,p_occurred);end if;
  return case when public.ly_bill_try_match(i.channel,p_ref) then 'confirmed' else 'pending' end;
 end$$;
