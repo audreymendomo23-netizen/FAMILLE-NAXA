@@ -77,6 +77,12 @@ jobs:
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/isolation.sql
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/operations.sql
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/edge-throttle.sql -f docs/bootik-n0/edge-throttle-assertions.sql
+      - name: Prepare Web build before the standalone server install
+        env:
+          VITE_BOOTIK_API_URL: https://127.0.0.1:8787
+        run: |
+          npm install --workspace @famille/bootik-web --include-workspace-root=false --ignore-scripts
+          npm run build --workspace @famille/bootik-web
       - name: Real PostgreSQL API service recipe
         env:
           BOOTIK_TEST_ADMIN_URL: postgresql://postgres:test@localhost:5432/postgres
@@ -99,8 +105,6 @@ jobs:
           BOOTIK_TEST_REFUND_URL: postgresql://bootik_refund_runtime:bootik-refund-test-only@localhost:5432/postgres
           VITE_BOOTIK_API_URL: https://127.0.0.1:8787
         run: |
-          npm install --workspace @famille/bootik-web --include-workspace-root=false --ignore-scripts
-          npm run build --workspace @famille/bootik-web
           apps/server/bootik/node_modules/.bin/playwright install --with-deps chromium
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=127.0.0.1' -keyout /tmp/bootik-test-key.pem -out /tmp/bootik-test-cert.pem >/dev/null 2>&1
           (cd apps/web/bootik && npx vite preview --host 127.0.0.1 --port 4173) >/tmp/bootik-preview.log 2>&1 &
