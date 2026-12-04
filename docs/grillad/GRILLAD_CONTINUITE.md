@@ -1053,3 +1053,7 @@ CI CONTROL 47306173857 SUCCESS, 4 tests GrillaD sur 4. Bundle minimal 9710d1e3 p
 
 ## 114. 04/12/2026 — Audit transverse première connexion centrale
 Le handler MY NAXA crée actuellement l'identité centrale avec le mot de passe choisi par l'opérateur, sans marqueur de rotation obligatoire. Le gateway v17 vérifie must_change_password au login, mais les fonctions hébergées auth_finish, scope et renewal_guard n'ont pas de garde de rotation dédiée. Le raccordement ne peut donc pas être déclaré vert. Candidat à construire : état durable de première connexion, garde native contre accès prématuré (y compris renouvellement et sessions), rotation et reprise à preuve unique, Web/Android, préservation des identités historiques. Aucun changement de production. Rôle Chief Integration Architect & Senior Full-Stack couvert ; aucun nouveau mandat nécessaire.
+
+
+## 115. 04/12/2026 — Garde durable de première connexion candidate
+Candidat central c3796bca dans docs/naxa-control/integration/grillad-first-use, campagne 47310506025 lancée. Contrat privé RLS first_use_rotation, 3 RPC réservées au service, preuve exacte de l'identité/alias et de la demande, état pending/rotating/complete, refus des sessions précédant rotation, non liées ou expirées ; conservation du comportement legacy. Hooks candidats des quatre fonctions hébergées avec empreinte de dérive, pas de publication isolée. Recette SQL en DB jetable du socle, hooks et gateway/écrans restent à qualifier ensemble ; aucun mot de passe ni compte client réel créé. JAUNE, mandat transverse maintenu et suffisant.
