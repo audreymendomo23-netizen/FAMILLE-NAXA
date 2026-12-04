@@ -78,8 +78,14 @@ export default function ClientProvisionPanel({api,token}:any){
   if(app==='naxa-services'||app==='bootik')body.owner=field('owner');
   if(app!=='naxa-services')body.site=field('site');
   if(app==='bootik')Object.assign(body,{universe,profile:field('profile'),activity:field('activity')});
-  if(app==='grillad')Object.assign(body,{phone:field('phone'),plan:field('plan'),password,
-   identity_note:'Identité, numéro et consentement confirmés par l’administrateur.'});
+  if(app==='grillad'){
+   Object.assign(body,{phone:field('phone'),plan:field('plan'),password,
+    identity_note:'Identité, numéro et consentement confirmés par l’administrateur.'});
+   for(const name of ['initial_password','confirm_password']){
+    const secretField=form.elements.namedItem(name);
+    if(secretField instanceof HTMLInputElement)secretField.value='';
+   }
+  }
   lock.current=true;setBusy(true);setError('');setMessage('');setReference(id);setLookup(id);
   try{
    const result=await api.clientProvision(token,body);

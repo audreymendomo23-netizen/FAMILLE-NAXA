@@ -25,10 +25,14 @@ try{
   else if(path.endsWith('/naxa-control-client-provision')){
    assert.equal(req.headers().authorization,'Bearer fixture-aal2');
    events.push(body);
-   if(body.action==='capabilities')data={ok:true,applications:[{code:'naxa-services'},{code:'zipple'}]};
+   if(body.action==='capabilities')data={ok:true,applications:[{code:'naxa-services'},{code:'zipple'},{code:'grillad',identity:'alias'}]};
    else if(body.action==='create'&&body.app==='naxa-services')data={ok:true,status:'onboarding_required',
     login_id:'NS-ABCD1234EF01',temporary_password:'Fixture-only-password!',require_password_change:true,request_id:body.request_id};
    else if(body.action==='create'&&body.app==='zipple'){status=403;data={ok:false};}
+   else if(body.action==='create'&&body.app==='grillad'){
+    assert.equal(body.password,'Fixture-grillad-initial!');
+    data={ok:true,status:'billing_only',login_id:'gr-fixture',request_id:body.request_id};
+   }
    else data={ok:true,status:'reserved'};
   }else if(path.endsWith('/logout'))data={};
   else assert.fail('Unexpected application route '+path);
@@ -44,7 +48,7 @@ try{
  await page.getByRole('button',{name:'Vérifier',exact:true}).click();
  await page.getByRole('heading',{name:'Création de comptes clients'}).waitFor();
  await page.getByLabel('Application').waitFor();
- assert.deepEqual(await page.getByLabel('Application').locator('option').allTextContents(),['NAXA Services','ZIPPLE']);
+ assert.deepEqual(await page.getByLabel('Application').locator('option').allTextContents(),['NAXA Services','ZIPPLE','GrillaD']);
  const completeForm=async()=>{
   await page.getByLabel('Identité vérifiée').check();
   await page.getByLabel('Accord du client obtenu').check();
@@ -66,5 +70,15 @@ try{
  await page.getByRole('button',{name:'Vérifier',exact:true}).click();
  await page.getByRole('status').filter({hasText:'Demande enregistrée'}).waitFor();
  assert.equal(events.filter(value=>value.action==='create'&&value.app==='zipple').length,1);
- console.log('CONTROL_NATIVE_CLIENT_BROWSER_PASS: AAL2, available products, one-time handoff, reconciliation without replay');
+ await page.getByLabel('Application').selectOption('grillad');
+ await page.getByLabel('Organisation',{exact:true}).fill('GrillaD de recette');
+ await page.getByLabel('Premier site').fill('Site de recette');
+ await page.getByLabel('Téléphone international').fill('+237600000000');
+ await page.getByLabel('Mot de passe initial',{exact:true}).fill('Fixture-grillad-initial!');
+ await page.getByLabel('Confirmer le mot de passe',{exact:true}).fill('Fixture-grillad-initial!');
+ await completeForm();
+ await page.getByRole('heading',{name:'Compte GrillaD créé'}).waitFor();
+ assert.equal(await page.getByText('Fixture-grillad-initial!',{exact:true}).count(),0);
+ await page.getByText('gr-fixture',{exact:true}).waitFor();
+ console.log('CONTROL_NATIVE_CLIENT_BROWSER_PASS: AAL2, available products, one-time handoff, reconciliation without replay, no echoed GrillaD password');
 }finally{await browser.close();}
