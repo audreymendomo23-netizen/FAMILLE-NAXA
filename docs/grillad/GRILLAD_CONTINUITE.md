@@ -1081,3 +1081,6 @@ f1daf527 : 4/5 campagnes SUCCESS : 47312960093 (construction locale 15/15 jobs),
 
 ## 121. 04/12/2026 — Campagnes de qualification historique terminées
 Auth E2E isolée 47312960070 : 20/20 jobs SUCCESS. Les cinq campagnes de f1daf527 sont désormais terminées SUCCESS ; cela ne constitue pas la recette de première connexion centrale avec flags actifs et hooks complets. Aucun déploiement. Mandat d'intégration maintenu.
+
+## 122. 04/12/2026 — Reprise du premier client My NAXA
+Sur la branche My NAXA, 9701ceee aligne la remise du mot de passe de l'alias GrillaD sur celle de LOYABLE. Le serveur génère le secret et le retourne après confirmation de la liaison native uniquement. Le client change le mot de passe à la première utilisation ; le rapprochement ne restitue aucun secret. Tests Node 9/9. La production est au gateway v17, sans garde de rotation hébergée ni demande centrale. La qualification conjointe des interfaces et des hooks reste ouverte. Un accès limité à la facturation ne suffit pas au vert du tableau de bord métier.
