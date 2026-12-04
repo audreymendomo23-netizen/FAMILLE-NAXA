@@ -166,6 +166,32 @@ begin
    r:=public.ly_n6_market_owner(a,o,d,'n6_market_decide',p);if r->>'state' is distinct from 'interested' or public.ly_n6_market_owner(a,o,d,'n6_market_decide',p) is distinct from r or public.ly_n6_market_owner(a,o,d,'n6_market_decide',p||'{"decision":"declined"}') is not null then raise exception 'decision replay/conflict';end if;
    update public.ly_bill_subscription set valid_until=now()-interval '1 minute' where org_id=o;
    if jsonb_array_length(public.ly_n5_market_search('{}')->'rows')<>0 or public.ly_n6_market_owner(a,o,d,'n6_market_proposals','{}') is not null then raise exception 'suspension';end if;
+   -- Reset only the synthetic subscription (no paid period/payment exists in this fixture).
+   -- This is not an application downgrade; activate FREE explicitly and settle a separate marketplace credit.
+   update public.ly_bill_subscription set valid_until=null,paid_rooms=0 where org_id=o;
+   if not public.ly_bill_free_activate(a,o) or public.ly_bill_active(o) then raise exception 'FREE proposal fixture';end if;
+   update public.ly_n5_listing set state='draft' where id=listing_id;
+   extra_id:=public.ly_bill_market_quote(a,o,'pack6','mtn_momo',gen_random_uuid());
+   if extra_id is null then raise exception 'FREE marketplace quote fixture';end if;
+   update public.ly_bill_market_intent set status='confirmed' where id=extra_id;
+   insert into public.ly_bill_market_payment(intent_id,channel,reference,amount) values(extra_id,'mtn_momo','N6MARKETFIX01',2000);
+   if not public.ly_n5_market_allocate(agent,listing_id,extra_id,gen_random_uuid(),'Synthetic reviewed publication',true) then raise exception 'FREE marketplace allocation fixture';end if;
+   r:=public.ly_n5_application(a,o,d,'n5_listing_publish',jsonb_build_object('record_id',listing_id,'event_id',gen_random_uuid(),'confirmed',true));
+   if r->>'state' is distinct from 'published' then raise exception 'FREE marketplace publish fixture';end if;
+   tid:=gen_random_uuid();
+   p:=jsonb_build_object('event_id',tid,'listing_id',listing_id,'listing_revision',(select ll.revision from public.ly_n5_listing ll where ll.id=listing_id),'consent',true,'full_name','Free candidate','age',28,'profession','Test profession','occupants',2,'rent',60000,'advance_months',3,'whatsapp','+237600000004','wait_hours',48);
+   if public.ly_n6_market_submit(p)->>'received' is distinct from 'true' then raise exception 'FREE proposal submission';end if;
+   r:=public.ly_n6_market_owner(a,o,d,'n6_market_proposals','{}');
+   if not exists(select 1 from jsonb_array_elements(r->'rows') x where x->>'id'=tid::text and x->>'state'='pending') then raise exception 'FREE proposal inbox';end if;
+   if public.ly_n6_market_owner(a,o,bd,'n6_market_proposals','{}') is not null or public.ly_n6_market_owner(b,other_org,bd,'n6_market_decide',jsonb_build_object('id',tid,'decision','interested','confirmed',true)) is not null then raise exception 'FREE proposal scope';end if;
+   if public.ly_n6_market_owner(a,o,d,'n6_market_decide',jsonb_build_object('id',tid,'decision','interested','confirmed',true))->>'state' is distinct from 'interested' then raise exception 'FREE proposal decision';end if;
+   extra_id:=gen_random_uuid();
+   if public.ly_n6_market_submit(p||jsonb_build_object('event_id',extra_id,'whatsapp','+237600000005'))->>'received' is distinct from 'true' then raise exception 'FREE pending proposal fixture';end if;
+   update public.ly_n5_market_allocation set reviewed_at=now()-interval '3 months',expires_at=now()-interval '1 month' where intent_id=(select mi.id from public.ly_bill_market_intent mi where mi.org_id=o and mi.product='pack6' and mi.status='confirmed');
+   if public.ly_n6_market_owner(a,o,d,'n6_market_decide',jsonb_build_object('id',extra_id,'decision','interested','confirmed',true)) is not null then raise exception 'expired allocation decision';end if;
+   r:=public.ly_n6_market_owner(a,o,d,'n6_market_proposals','{}');
+   if not exists(select 1 from jsonb_array_elements(r->'rows') x where x->>'id'=extra_id::text and x->>'state'='unavailable') then raise exception 'expired allocation proposal state';end if;
+   if public.ly_bill_active(o) or public.ly_n5_application(a,o,d,'n5_provider_search','{}') is not null then raise exception 'FREE proposal unlocked maintenance';end if;
    raise notice 'LOYABLE_MARKETPLACE_GPS_BUDGET_PROPOSAL_PASS';
   elsif domain='notifications' then
    perform public.ly_n6_emit(eid,o,'rent.due',eid,site,null,null,null,array['owner']);

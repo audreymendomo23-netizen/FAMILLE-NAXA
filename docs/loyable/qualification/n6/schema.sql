@@ -912,9 +912,9 @@ end $f$;
 create function public.ly_n6_market_owner(p_actor uuid,p_org uuid,p_device uuid,p_op text,p jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $f$
 declare v public.ly_n6_market_proposal; l public.ly_n5_listing; r jsonb; decision text;
 begin
- if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_active(p_org) or not exists(select 1 from public.ly_auth_accounts where id=p_actor and org_id=p_org and role_code='owner') then return null;end if;
+ if not public.ly_n6_account(p_actor,p_org,p_device) or not public.ly_bill_core_active(p_org) or not exists(select 1 from public.ly_auth_accounts where id=p_actor and org_id=p_org and role_code='owner') then return null;end if;
  if p_op='n6_market_proposals' then
-  update public.ly_n6_market_proposal x set state=case when x.expires_at<=now() then 'expired' else 'unavailable' end where x.org_id=p_org and x.state='pending' and (x.expires_at<=now() or exists(select 1 from public.ly_n5_listing listing_row where listing_row.id=x.listing_id and (listing_row.state='withdrawn' or not public.ly_n5_unit_available(listing_row.unit_id,listing_row.org_id))));
+  update public.ly_n6_market_proposal x set state=case when x.expires_at<=now() then 'expired' else 'unavailable' end where x.org_id=p_org and x.state='pending' and (x.expires_at<=now() or exists(select 1 from public.ly_n5_listing listing_row where listing_row.id=x.listing_id and not public.ly_n5_listing_visible(listing_row.id)));
   select jsonb_build_object('rows',coalesce(jsonb_agg(to_jsonb(z)),'[]'::jsonb)) into r from (select id,listing_id,listing_title,city,neighborhood,initial_rent,caution,initial_advance,full_name,age,profession,occupants,rent,advance_months,whatsapp,expires_at,state from public.ly_n6_market_proposal where org_id=p_org order by created_at desc,id limit 100)z;return r;
  end if;
  if p_op<>'n6_market_decide' or p->'confirmed' is distinct from 'true'::jsonb then return null;end if;
