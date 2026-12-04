@@ -112,7 +112,10 @@ export function createControlClient({url,key,fetcher=fetch,managedPasswords=fals
  async function clientProvision(token,body){
   if(!token)throw Error('ACCESS_DENIED');
   const r=await fetcher(url+'/functions/v1/naxa-control-client-provision',{method:'POST',headers:{apikey:key,authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(75000)});
-  if(!r.ok||(await r.json())?.ok!==true)throw Error('CLIENT_PROVISION_UNCONFIRMED');return true;
+  if(!r.ok)throw Error('CLIENT_PROVISION_UNCONFIRMED');
+  const data=await r.json();
+  if(data?.ok!==true)throw Error('CLIENT_PROVISION_UNCONFIRMED');
+  return data;
  }
  async function loyableOwner(token,body){
   if(!token)throw Error('ACCESS_DENIED');

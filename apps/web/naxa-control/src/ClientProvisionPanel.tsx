@@ -1,8 +1,172 @@
-import React,{useState,useRef} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
+
+const names={
+ 'naxa-services':'NAXA Services',
+ bootik:'BOOTIK',
+ zipple:'ZIPPLE',
+ grillad:'GrillaD',
+};
+const bootikProfiles={
+ retailer:[
+  ['boutique','Boutique'],['superette','Supérette'],['poissonnerie','Poissonnerie'],['boulangerie','Boulangerie'],
+  ['shopping','Shopping'],['alimentation','Alimentation'],['cave','Cave'],['quincaillerie','Quincaillerie'],
+  ['parfumerie','Parfumerie'],['boucherie','Boucherie'],['ferme','Ferme'],['depot_gaz','Dépôt de gaz'],
+  ['supermarche','Supermarché'],['brocante','Brocante'],
+ ],
+ distributor:[
+  ['boissons_brasseries','Boissons et brasseries'],['gaz_energie','Gaz et énergie'],
+  ['alimentaire_fmcg','Alimentaire et produits courants'],['frais_surgeles','Frais et surgelés'],
+  ['hygiene_entretien','Hygiène et entretien'],['beaute_soins','Beauté et soins'],
+  ['importateur_marques','Importateur de marques'],['agro_intrants','Agro et intrants'],
+ ],
+};
+const plans=[
+ ['grillad_access_month','ACCÈS mensuel'],['grillad_access_year','ACCÈS annuel'],
+ ['grillad_premium_month','PREMIUM mensuel'],['grillad_premium_year','PREMIUM annuel'],
+];
+const referencePattern=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+type AppCode=keyof typeof names;
+type Capability={code:AppCode,identity?:'alias'|'phone'};
+type Receipt={status:string,login_id?:string,temporary_password?:string};
+
 export default function ClientProvisionPanel({api,token}:any){
- const [phone,F]=useState(''),[organization,O]=useState(''),[site,S]=useState(''),[plan,L]=useState('grillad_access_month'),[note,N]=useState(''),[password,P]=useState(''),[confirm,C]=useState(''),[verified,V]=useState(false),[consent,K]=useState(false),[busy,B]=useState(false),[msg,M]=useState(''),[blocked,X]=useState(false);
+ const [capabilities,setCapabilities]=useState<Capability[]|null>(null);
+ const [app,setApp]=useState<AppCode|null>(null);
+ const [receipt,setReceipt]=useState<Receipt|null>(null);
+ const [message,setMessage]=useState('');
+ const [error,setError]=useState('');
+ const [busy,setBusy]=useState(false);
+ const [pending,setPending]=useState<Partial<Record<AppCode,string>>>({});
+ const [reference,setReference]=useState('');
+ const [lookup,setLookup]=useState('');
+ const [universe,setUniverse]=useState<keyof typeof bootikProfiles>('retailer');
  const lock=useRef(false);
- const valid=/^\+[1-9]\d{7,14}$/.test(phone)&&organization.trim().length>=2&&site.trim().length>=2&&note.trim().length>=15&&password.length>=12&&password===confirm&&verified&&consent;
- async function submit(e:any){e.preventDefault();if(lock.current||blocked||!valid)return;lock.current=true;B(true);M('');const request_id=crypto.randomUUID(),pw=password;P('');C('');try{await api.clientProvision(token,{app:'grillad',request_id,phone,organization,site,plan,identity_note:note,identity_verified:verified,customer_consent:consent,password:pw});M('Compte GrillaD créé. Accès facturation uniquement jusqu’au paiement confirmé. Référence : '+request_id);F('');O('');S('');N('');V(false);K(false)}catch{X(true);M('Création non confirmée. Ne pas répéter. Référence à rapprocher : '+request_id)}finally{lock.current=false;B(false)}}
- return <section><h3>Créer un compte client — GrillaD</h3><p>Compte propriétaire réel. Vérifiez l'identité et le numéro de téléphone avec le client, ainsi que son consentement. Ne créez pas de compte pour un numéro déjà enregistré. Aucun abonnement n'est payé automatiquement.</p><form onSubmit={submit}><label>Téléphone international<input type="tel" value={phone} onChange={e=>F(e.target.value)} placeholder="+237…" required/></label><label>Entreprise<input value={organization} onChange={e=>O(e.target.value)} maxLength={160} required/></label><label>Nom du site<input value={site} onChange={e=>S(e.target.value)} maxLength={160} required/></label><label>Formule<select value={plan} onChange={e=>L(e.target.value)}><option value="grillad_access_month">ACCÈS mensuel</option><option value="grillad_access_year">ACCÈS annuel</option><option value="grillad_premium_month">PREMIUM mensuel</option><option value="grillad_premium_year">PREMIUM annuel</option></select></label><label>Note de vérification de l'identité (sans document confidentiel)<textarea value={note} onChange={e=>N(e.target.value)} minLength={15} maxLength={500} required/></label><label><input type="checkbox" checked={verified} onChange={e=>V(e.target.checked)}/>Identité et numéro effectivement vérifiés</label><label><input type="checkbox" checked={consent} onChange={e=>K(e.target.checked)}/>Consentement du client obtenu</label><label>Mot de passe initial<input type="password" autoComplete="new-password" minLength={12} value={password} onChange={e=>P(e.target.value)} required/></label><label>Confirmer le mot de passe<input type="password" autoComplete="new-password" value={confirm} onChange={e=>C(e.target.value)} required/></label><button disabled={busy||blocked||!valid}>Créer le compte client</button></form>{msg&&<p role="status">{msg}</p>}</section>
+
+ useEffect(()=>{
+  let live=true;
+  api.clientProvision(token,{action:'capabilities'}).then((result:any)=>{
+   if(!live)return;
+   if(!Array.isArray(result.applications))throw Error('INVALID_CAPABILITIES');
+   const available=result.applications.filter((entry:any)=>entry&&Object.hasOwn(names,entry.code));
+   setCapabilities(available);
+   setApp(available[0]?.code??null);
+  }).catch(()=>{if(live){setCapabilities([]);setError('La connexion au service de création est indisponible.')}});
+  return()=>{live=false};
+ },[api,token]);
+
+ async function create(event:React.FormEvent<HTMLFormElement>){
+  event.preventDefault();
+  if(!app||lock.current||pending[app]||receipt)return;
+  const form=event.currentTarget;
+  const fields=new FormData(form);
+  const field=(name:string)=>String(fields.get(name)??'').trim();
+  const password=String(fields.get('initial_password')??'');
+  const identityVerified=fields.has('identity_verified');
+  const customerConsent=fields.has('customer_consent');
+  if(!identityVerified||!customerConsent){
+   setError('Confirmez la vérification de l’identité et l’accord du client.');
+   return;
+  }
+  if(app==='grillad'&&password!==String(fields.get('confirm_password')??'')){
+   setError('Les mots de passe ne correspondent pas.');
+   return;
+  }
+  let id:string;
+  try{id=crypto.randomUUID()}catch{setError('La création nécessite une connexion HTTPS.');return;}
+  const body:any={action:'create',app,request_id:id,organization:field('organization'),
+   identity_verified:identityVerified,customer_consent:customerConsent};
+  if(app==='naxa-services'||app==='bootik')body.owner=field('owner');
+  if(app!=='naxa-services')body.site=field('site');
+  if(app==='bootik')Object.assign(body,{universe,profile:field('profile'),activity:field('activity')});
+  if(app==='grillad')Object.assign(body,{phone:field('phone'),plan:field('plan'),password,
+   identity_note:'Identité, numéro et consentement confirmés par l’administrateur.'});
+  lock.current=true;setBusy(true);setError('');setMessage('');setReference(id);setLookup(id);
+  try{
+   const result=await api.clientProvision(token,body);
+   const status=app==='grillad'?'billing_only':app==='zipple'?'staged':'onboarding_required';
+   const validSecret=typeof result.temporary_password==='string'&&result.temporary_password.length>=12;
+   if(result.request_id!==id||result.status!==status||
+      (app!=='grillad'&&(!validSecret||typeof result.login_id!=='string'||result.require_password_change!==true))){
+    throw Error('INVALID_RECEIPT');
+   }
+   setReceipt(result);
+   form.reset();
+  }catch{
+   setPending(previous=>({...previous,[app]:id}));
+   setError('Création non confirmée. Vérifiez la référence avant toute nouvelle tentative.');
+  }finally{
+   lock.current=false;setBusy(false);
+  }
+ }
+
+ async function reconcile(){
+  if(!app||lock.current)return;
+  const id=lookup.trim().toLowerCase();
+  if(!referencePattern.test(id)){setError('Saisissez une référence de création complète.');return;}
+  lock.current=true;setBusy(true);setError('');setMessage('');
+  try{
+   const result=await api.clientProvision(token,{action:'status',app,request_id:id});
+   if(result.status==='complete'||result.status==='onboarding_required'){
+    setMessage('Création confirmée. Aucun mot de passe déjà émis ne peut être récupéré ici.');
+    if(pending[app]===id)setPending(previous=>({...previous,[app]:undefined}));
+   }else if(result.status==='not_found'){
+    setMessage('Aucune demande trouvée pour cette référence.');
+   }else{
+    setMessage('Demande enregistrée. Une vérification est nécessaire avant de poursuivre.');
+   }
+  }catch{setError('Le rapprochement est indisponible. Conservez la référence.');}
+  finally{lock.current=false;setBusy(false);}
+ }
+
+ const grilladAlias=capabilities?.some(entry=>entry.code==='grillad'&&entry.identity==='alias');
+ return <section aria-busy={busy||capabilities===null}>
+  <h2>Création de comptes clients</h2>
+  {error&&<p role="alert">{error}</p>}
+  {message&&<p role="status">{message}</p>}
+  {capabilities===null&&<p>Chargement des applications…</p>}
+  {capabilities?.length===0&&!error&&<p>Aucune application n’est ouverte à la création depuis cet espace.</p>}
+  {app&&capabilities&&<>
+   <label>Application<select value={app} disabled={busy||Boolean(receipt)} onChange={event=>{
+    const selected=event.target.value as AppCode;
+    setApp(selected);setError('');setMessage('');setReference(pending[selected]??'');setLookup(pending[selected]??'');
+   }}>{capabilities.map(({code})=><option key={code} value={code}>{names[code]}</option>)}</select></label>
+   {receipt?<div role="status">
+    <h3>Compte {names[app]} créé</h3>
+    {receipt.status==='billing_only'&&<p>Le compte peut accéder à la facturation. Les fonctions métier s’ouvrent après confirmation du paiement.</p>}
+    {receipt.status==='staged'&&<p>Le compte est en attente de première connexion.</p>}
+    {receipt.login_id&&<p>Identifiant <strong>{receipt.login_id}</strong></p>}
+    {receipt.temporary_password&&<p>Mot de passe provisoire <strong>{receipt.temporary_password}</strong></p>}
+    {receipt.temporary_password&&<p>Remettez ces identifiants au client en privé avant de fermer cet écran.</p>}
+    <button type="button" onClick={()=>setReceipt(null)}>Fermer le reçu</button>
+   </div>:<form key={app} onSubmit={create}>
+    <fieldset disabled={busy||Boolean(pending[app])}>
+     <legend>Renseignements du client</legend>
+     {(app==='naxa-services'||app==='bootik')&&<label>Nom du promoteur<input name="owner" minLength={2} maxLength={app==='naxa-services'?120:160} required/></label>}
+     <label>Organisation<input name="organization" minLength={2} maxLength={160} required/></label>
+     {app!=='naxa-services'&&<label>Premier site<input name="site" minLength={2} maxLength={160} required/></label>}
+     {app==='bootik'&&<>
+      <label>Univers<select value={universe} onChange={event=>setUniverse(event.target.value as keyof typeof bootikProfiles)}><option value="retailer">Détaillant</option><option value="distributor">Distributeur</option></select></label>
+      <label>Profil<select name="profile" key={universe}>{bootikProfiles[universe].map(([code,label])=><option key={code} value={code}>{label}</option>)}</select></label>
+      <label>Première activité<input name="activity" minLength={2} maxLength={160} required/></label>
+     </>}
+     {app==='grillad'&&<>
+      <label>Téléphone international<input type="tel" name="phone" placeholder="+237…" pattern="[+][1-9][0-9]{7,14}" required/></label>
+      {grilladAlias&&<p>Le compte reçoit un identifiant interne GrillaD.</p>}
+      <label>Formule<select name="plan">{plans.map(([code,label])=><option key={code} value={code}>{label}</option>)}</select></label>
+      <label>Mot de passe initial<input name="initial_password" type="password" autoComplete="new-password" minLength={12} maxLength={72} required/></label>
+      <label>Confirmer le mot de passe<input name="confirm_password" type="password" autoComplete="new-password" minLength={12} maxLength={72} required/></label>
+     </>}
+     <label><input name="identity_verified" type="checkbox" required/> Identité vérifiée</label>
+     <label><input name="customer_consent" type="checkbox" required/> Accord du client obtenu</label>
+     <button type="submit">{busy?'Traitement en cours…':'Créer le compte client'}</button>
+    </fieldset>
+   </form>}
+   {reference&&<p>Référence de création <strong>{reference}</strong></p>}
+   {!receipt&&<details open={Boolean(pending[app])||undefined}>
+    <summary>Vérifier une création précédente</summary>
+    <label>Référence<input value={lookup} onChange={event=>setLookup(event.target.value)} maxLength={36} disabled={busy}/></label>
+    <button type="button" onClick={()=>void reconcile()} disabled={busy}>Vérifier</button>
+   </details>}
+  </>}
+ </section>;
 }

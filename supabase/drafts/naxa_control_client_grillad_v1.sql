@@ -28,7 +28,11 @@ begin
  select * into r from naxa_control_private.client_provision_requests where id=p_id for update;
  if not found or r.actor<>p_actor or r.state<>'reserved' then raise exception 'CONTROL_STALE_REQUEST' using errcode='42501';end if;
  if not exists(select 1 from naxa_control_private.operators o join auth.sessions s on s.user_id=o.user_id join auth.users u on u.id=o.user_id where o.user_id=p_actor and o.role_code='administrator' and o.active and s.id=p_session and s.aal::text='aal2' and (o.sessions_valid_after is null or s.created_at>o.sessions_valid_after) and u.raw_app_meta_data->>'app_code'='naxa-control') then raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';end if;
- if not exists(select 1 from auth.users u where u.id=p_user and ltrim(u.phone,'+')=ltrim(r.phone,'+') and u.phone_confirmed_at is not null and u.raw_app_meta_data->>'control_client_request'=r.id::text) or exists(select 1 from naxa_control_private.operators where user_id=p_user) or exists(select 1 from famille_core.memberships where user_id=p_user) or exists(select 1 from famille_core.client_app_access where user_id=p_user) or exists(select 1 from famille_private.account_app_access where user_id=p_user) then raise exception 'CONTROL_IDENTITY_REVIEW' using errcode='42501';end if;
+ if not exists(select 1 from auth.users u where u.id=p_user and u.raw_app_meta_data->>'control_client_request'=r.id::text and (
+  (ltrim(u.phone,'+')=ltrim(r.phone,'+') and u.phone_confirmed_at is not null)
+  or (u.email_confirmed_at is not null and u.phone is null and u.raw_app_meta_data->'grillad_internal'='true'::jsonb
+   and u.raw_app_meta_data->>'grillad_username'='gr-'||left(replace(r.id::text,'-',''),20))
+ )) or exists(select 1 from naxa_control_private.operators where user_id=p_user) or exists(select 1 from famille_core.memberships where user_id=p_user) or exists(select 1 from famille_core.client_app_access where user_id=p_user) or exists(select 1 from famille_private.account_app_access where user_id=p_user) then raise exception 'CONTROL_IDENTITY_REVIEW' using errcode='42501';end if;
  -- Product-native provisioning, no duplicate subscription or payment fabrication.
  result:=public.grillad_central_provision(r.id,p_actor,p_user,r.phone,r.organization_name,r.site_name,r.plan_code);
  if result->>'status' is distinct from 'billing_only' then raise exception 'CONTROL_NATIVE_RESULT';end if;
@@ -44,4 +48,20 @@ create function public.naxa_control_client_grillad_finish(p_id uuid,p_actor uuid
 revoke all on function public.naxa_control_client_grillad_reserve(uuid,text,text,text,text,text),public.naxa_control_client_grillad_finish(uuid,uuid,uuid,uuid) from public,anon,authenticated,service_role;
 grant execute on function public.naxa_control_client_grillad_reserve(uuid,text,text,text,text,text) to authenticated;
 grant execute on function public.naxa_control_client_grillad_finish(uuid,uuid,uuid,uuid) to service_role;
+create function naxa_control_private.client_grillad_status(p_id uuid) returns text
+language plpgsql stable security definer set search_path=pg_catalog as $$
+begin
+ if naxa_control_private.operator_role() is distinct from 'administrator' or auth.jwt()->>'aal' is distinct from 'aal2' then
+  raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';
+ end if;
+ return coalesce((select r.state from naxa_control_private.client_provision_requests r
+  where r.id=p_id and r.actor=auth.uid()),'not_found');
+end
+$$;
+create function public.naxa_control_client_grillad_status(p_id uuid) returns text
+language sql stable security invoker set search_path=pg_catalog as $$
+ select naxa_control_private.client_grillad_status(p_id)
+$$;
+revoke all on function naxa_control_private.client_grillad_status(uuid),public.naxa_control_client_grillad_status(uuid) from public,anon,authenticated,service_role;
+grant execute on function naxa_control_private.client_grillad_status(uuid),public.naxa_control_client_grillad_status(uuid) to authenticated;
 commit;

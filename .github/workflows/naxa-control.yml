@@ -120,3 +120,14 @@ jobs:
           curl -fsS http://127.0.0.1:4177/ >/dev/null
           CONTROL_DUAL_WORKSPACE=true PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_loyable_password_browser.mjs
           CONTROL_DUAL_WORKSPACE=true CONTROL_BROWSER_ORIGIN=http://127.0.0.1:4177 STAFF_WORKSPACE=true PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_managed_browser.mjs
+      - name: Qualify native client reservations in an isolated database
+        run: |
+          createdb control_native_clients
+          PGDATABASE=control_native_clients psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_native_client_fixture.sql -f supabase/drafts/naxa_control_native_client_requests_v1.sql -f supabase/local-tests/naxa_control_native_client_assertions.sql
+      - name: Qualify native client workspace and reconciliation
+        run: |
+          VITE_CONTROL_RELEASE_MODE=admin-initial VITE_CONTROL_CLIENT_PROVISION=true VITE_CONTROL_LOYABLE_PASSWORD_ONLY=true VITE_CONTROL_NATIVE_CLIENTS=true VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture npm run build --workspace @famille/naxa-control
+          npm exec --workspace @famille/naxa-control -- vite preview --host 127.0.0.1 --port 4178 >/tmp/naxa-control-native-client-e2e.log 2>&1 &
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4178/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:4178/ >/dev/null
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_native_clients_browser.mjs
