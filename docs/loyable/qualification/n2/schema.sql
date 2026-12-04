@@ -228,4 +228,11 @@ begin
 end$$;
 revoke all on function public.ly_bill_reminder_inbox(uuid,uuid),public.ly_bill_reminder_read(uuid,uuid,timestamptz),public.ly_bill_record_refund(uuid,text,text,bigint) from public,anon,authenticated;
 grant execute on function public.ly_bill_reminder_inbox(uuid,uuid),public.ly_bill_reminder_read(uuid,uuid,timestamptz),public.ly_bill_record_refund(uuid,text,text,bigint) to service_role;
+-- Versioned tariff approved 04/12/2026. Candidate catalogue calculator only.
+-- Legacy settlement remains unchanged until versioned tier intent and entitlement integration qualify.
+create function public.ly_bill_catalog_price(p_tier text,p_units integer,p_cadence text,p_annual_eligible boolean) returns bigint language sql immutable security invoker set search_path=pg_catalog,public as $$
+select case when p_units>0 and p_tier in ('access','premium') and (p_cadence='monthly' or (p_cadence='annual' and p_annual_eligible is true)) then p_units::bigint * case p_tier when 'access' then 500 else 1000 end * case p_cadence when 'annual' then 10 else 1 end else null end
+$$;
+revoke all on function public.ly_bill_catalog_price(text,integer,text,boolean) from public,anon,authenticated;
+grant execute on function public.ly_bill_catalog_price(text,integer,text,boolean) to service_role;
 commit;

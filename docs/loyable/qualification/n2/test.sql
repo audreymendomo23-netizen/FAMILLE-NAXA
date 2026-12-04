@@ -104,5 +104,11 @@ begin
  if (select state from public.ly_bill_reminder where org_id=x.org and deadline=due)<>'cancelled' then raise exception 'inactive org reminder';end if;
  if jsonb_array_length(public.ly_bill_reminder_inbox(x.actor,x.org))<>0 then raise exception 'inactive org inbox';end if;
 end$$;
+-- Existing N2 recipe: approved two-tier catalogue, without changing legacy settlement assertions.
+do $$begin
+ if public.ly_bill_catalog_price('access',1,'monthly',false) is distinct from 500::bigint or public.ly_bill_catalog_price('premium',1,'monthly',false) is distinct from 1000::bigint or public.ly_bill_catalog_price('access',101,'annual',true) is distinct from 505000::bigint or public.ly_bill_catalog_price('premium',101,'annual',true) is distinct from 1010000::bigint then raise exception 'catalogue tariff mismatch';end if;
+ if public.ly_bill_catalog_price('access',0,'monthly',true) is not null or public.ly_bill_catalog_price('premium',1,'annual',false) is not null or public.ly_bill_catalog_price('other',1,'monthly',true) is not null or public.ly_bill_catalog_price('access',1,'annual',null) is not null then raise exception 'invalid catalogue quote accepted';end if;
+ if has_function_privilege('anon','public.ly_bill_catalog_price(text,integer,text,boolean)','execute') or has_function_privilege('authenticated','public.ly_bill_catalog_price(text,integer,text,boolean)','execute') then raise exception 'catalogue ACL';end if;
+end$$;
 rollback;
 select 'LOYABLE_N2_POSTGRES_PASS: server clock, quote snapshot, idempotent settlement, suspension, visibility, referral threshold, reward, reminder and ACL' as proof;
