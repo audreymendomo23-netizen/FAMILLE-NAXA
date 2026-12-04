@@ -1077,3 +1077,7 @@ Révision f1daf527, cinq campagnes constatées : 47312960070 Auth E2E, 473129601
 
 ## 120. 04/12/2026 — Contrôle CI interfaces
 f1daf527 : 4/5 campagnes SUCCESS : 47312960093 (construction locale 15/15 jobs), 47312960064, 47312960103, 47312960099. Auth réelle isolée 47312960070 encore en cours au relevé. Le test spécifique de première connexion centrale avec flags actifs et hooks complets demeure à qualifier ; aucun déploiement. Mandat IAM/intégration conservé.
+
+
+## 121. 04/12/2026 — Campagnes de qualification historique terminées
+Auth E2E isolée 47312960070 : 20/20 jobs SUCCESS. Les cinq campagnes de f1daf527 sont désormais terminées SUCCESS ; cela ne constitue pas la recette de première connexion centrale avec flags actifs et hooks complets. Aucun déploiement. Mandat d'intégration maintenu.
