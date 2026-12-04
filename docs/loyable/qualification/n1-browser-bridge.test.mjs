@@ -128,3 +128,10 @@ test("recording stream keeps authentication, no-cache and refuses upstream redir
  assert.equal((await handlePagesRecording(req({Authorization:""}),productionConfig,id,blocked)).status,403);
  assert.equal((await handlePagesRecording(req(),{...productionConfig,LOYABLE_AUTH_URL:"https://other.test"},id,blocked)).status,503);
 });
+
+
+import {meterEstimate,chargeBalance,investmentEstimate,draftFields} from "../../../apps/web/loyable/src/property-tools.mjs";
+test("meter exact decimal, negative index and absent value",()=>{assert.deepEqual(meterEstimate("10,125","12.625",200),{consumption:2.5,estimate:500});assert.throws(()=>meterEstimate("5","4",200));assert.throws(()=>meterEstimate("","5",200));});
+test("charge balance signed, invalid amounts rejected",()=>{assert.equal(chargeBalance(12000,15000),-3000);assert.equal(chargeBalance(15000,12000),3000);assert.throws(()=>chargeBalance(-1,0));});
+test("annual estimate distinguishes gross and net",()=>{assert.deepEqual(investmentEstimate({capital:10000000,monthlyRent:100000,units:2,occupancy:90,annualExpenses:360000}),{gross:2160000,net:1800000,grossYield:21.6,netYield:18});assert.throws(()=>investmentEstimate({capital:0,monthlyRent:100,units:1,occupancy:90,annualExpenses:0}));});
+test("draft uses matching lease, unit, tenant/site only",()=>{const data={units:[{id:"u",site_id:"s",label:"A"}],memberships:[{id:"m",site_id:"s",name:"Tenant"}],leases:[{id:"l",unit_id:"u",membership_id:"m",starts_on:"2026-01-01",ends_on:"2026-12-31",monthly_rent:50000}]};assert.equal(draftFields(data,"l","Owner").tenant,"Tenant");assert.equal(draftFields(data,"missing","Owner"),null);assert.equal(draftFields({...data,memberships:[{...data.memberships[0],site_id:"other"}]},"l","Owner"),null);});
