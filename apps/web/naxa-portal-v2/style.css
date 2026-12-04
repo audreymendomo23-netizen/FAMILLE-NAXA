@@ -6,3 +6,12 @@
 /* Brand typography on an open white canvas, not a colored content panel. */
 .hero-mark{overflow:visible;border-block:1px solid var(--line);min-height:210px}.mark-green{inset:12% auto 12% 0;width:5px;background:var(--green)}.mark-yellow{inset:auto 0 12% auto;width:25%;height:5px;background:var(--yellow)}.mark-word{color:var(--deep);left:7%;top:21%}.mark-word span{color:var(--deep)}.mark-label{padding-bottom:12px}.entry{min-height:44px}
 @media(max-width:600px){.hero-mark{min-height:160px;aspect-ratio:2}.mark-word{top:16%}.mark-label{padding-bottom:5px}}
+
+/* Intrinsic sizing: allow editorial columns and their artwork to shrink at narrow widths. */
+.hero,.directory-intro,.about{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.directory-intro,.about{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero>* , .directory-intro>*, .about>*, .ecosystem>*, .header-inner>*{min-inline-size:0}
+.hero-mark{width:100%;min-inline-size:0;max-inline-size:100%;min-height:0;contain:inline-size}
+.primary{white-space:normal;overflow-wrap:break-word;gap:14px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}}
+@media(max-width:600px){.hero,.directory-intro,.about,.ecosystem{grid-template-columns:minmax(0,1fr)}.hero-mark{aspect-ratio:1.7;min-height:0}.header nav{gap:6px}.header nav a{min-width:0}.hero h1{overflow-wrap:break-word}.index a{overflow-wrap:anywhere}}
