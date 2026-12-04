@@ -137,3 +137,23 @@ Porteur signale impossibilité de créer logement puis locataire. Audit statique
 
 ### 04/12 — Accès Mon abonnement / premier abonnement : diagnostic réel et raccordement
 Contrôle Supabase FAMILLE-NAXA en lecture seule : une organisation bailleur active, sans ligne abonnement, sans site, aucun abonnement actif. La production dispose déjà de ly_bill_setup_open et de la dérogation de première configuration strictement contrôlée dans ly_arch_workspace, ly_property_workspace et Edge loyable-auth v16 : le premier logement initialise la souscription et projette la quantité réelle, sans activation financière. La passerelle Pages supprimait setup_open ; l'UI affichait Indisponible et n'indiquait pas le parcours. Correction 44c0b520, 7bb6e685, b10bf434, 89520f3a, 07511ec7 : conservation du flag serveur, accès direct Mon abonnement, alias #loyable-subscription, lecture automatique à l'ouverture, CTA patrimoine et première souscription, sélecteurs accessibles, distinction abonnement inactif et setup autorisé. Recette Chromium existante étendue à état non configuré → site → logement → devis 1000 FCFA pour un logement → locataire (fixtures uniquement). Aucune modification Supabase, aucun paiement ni activation manuelle, pas de modification du tarif. Qualification et publication de ce lot non attestées ; runs au relevé [{"id":47286395658,"name":"LOYABLE N1 — isolated foundation","status":"in_progress"},{"id":47286395655,"name":"LOYABLE Web — Cloudflare Pages preview","status":"in_progress"},{"id":47286395672,"name":"LOYABLE — isolated Marketplace responsive review","status":"in_progress"}].
+
+### 04/12 — Rejeu B7 intégral du parcours bailleur sur la branche courante
+Demande du porteur : lancer les recettes applicatives, techniques et fonctionnelles actuelles. Les 16 workflows du registre B7 existant sont déclenchés sur le SHA 96ab66fa7480f7da669947d8bb0d199924ae54ae. Seuls les déclencheurs de branche (14 workflows) et les deux registres de campagne ont été modifiés ; aucun scénario, seuil ni code métier modifié dans cette relance. APK signé exclu conformément au registre. Exécution isolée, aucun paiement ni mutation client en production. État au relevé :
+- LOYABLE N3 — isolated sync receipts : queued — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922766
+- LOYABLE — NAXA SERVICES dual application bridge : queued — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922796
+- LOYABLE — exact marketing sticker qualification : queued — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922843
+- LOYABLE — Firebase Android configured build : queued — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922802
+- LOYABLE N0 — isolated qualification : in_progress — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922771
+- LOYABLE B5-B6 — bulk technical qualification : in_progress — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922775
+- LOYABLE N1 — local Supabase Auth : in_progress — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922749
+- LOYABLE N4 — real property rent ledger : in_progress — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922724
+- LOYABLE N6 — notification routing contract : in_progress — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922828
+- LOYABLE N1 — real native operator and tenant journeys : queued — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922854
+- LOYABLE N5 — tenant and maintenance foundation : queued — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922842
+- LOYABLE — exhaustive Chromium interaction matrix : queued — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922830
+- LOYABLE N1 — Android device qualification : queued — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286923049
+- LOYABLE N1 — isolated foundation : queued — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922957
+- LOYABLE — validations applicatives interconnexions et arabe : queued — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922741
+- LOYABLE N2 — PostgreSQL commercial qualification : in_progress — https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47286922753
+La qualification exhaustive et le parcours bailleur authentifié hébergé restent non attestés. La promotion Cloudflare 47284025319 a échoué au contrôle final de déploiement ; ne pas assimiler les recettes à une publication. Réserves du registre B7 conservées.
