@@ -1,3 +1,4 @@
+import {businessLabel} from "./business-display.mjs";
 import React,{useState,useRef,useEffect} from "react";
 import {request} from "./session.mjs";
 import {queueRead,flushReads,pendingReads} from "./reminder-outbox.mjs";
@@ -16,7 +17,7 @@ export function BillingPanel({locale,session}:{locale:keyof typeof copy,session:
  const id=useRef<string|null>(null);
  const [queued,setQueued]=useState(0),[syncRejected,setSyncRejected]=useState(false);
  const live=useRef(true);const scope={organization_id:session.organization_id,member_id:session.member_id,device_id:session.device_id};
- const syncCopy=locale==="en"?["Saved on this device — transmission pending","Retry transmission","Transmission refused; refresh the subscription."]:locale==="ff-CM"?["Danndaama e kaɓirgol ngol — faddu neldugol","Eto neldugol kadi","Neldugol salaama."]:["Enregistré sur cet appareil — transmission en attente","Réessayer la transmission","Transmission refusée ; actualisez l’abonnement."];
+ const syncCopy=locale==="en"?["Your request is saved on this device and still needs to be sent.","Send again","Your request was not accepted. Refresh your subscription."]:locale==="ff-CM"?["Danndaama e kaɓirgol ngol — faddu neldugol","Eto neldugol kadi","Neldugol salaama."]:["Votre demande est enregistrée sur cet appareil. Elle reste à transmettre.","Envoyer à nouveau","Votre demande n’a pas été acceptée. Actualisez votre abonnement."];
  useEffect(()=>{live.current=true;pendingReads(scope).then(n=>{if(live.current)setQueued(n.length)}).catch(()=>{});return()=>{live.current=false}},[session.member_id,session.device_id,session.organization_id]);
  const retryRef=useRef<()=>void>(()=>{});retryRef.current=()=>{if(!busy&&queued>0)void syncRead()};
  useEffect(()=>{const online=()=>retryRef.current();window.addEventListener("online",online);const timer=setInterval(()=>{if(navigator.onLine)online()},15000);return()=>{window.removeEventListener("online",online);clearInterval(timer)}},[]);
@@ -59,6 +60,6 @@ export function BillingPanel({locale,session}:{locale:keyof typeof copy,session:
  <label>{t[16]}<input disabled={busy} value={code} maxLength={28} onChange={e=>setCode(e.target.value.toUpperCase())}/></label><button disabled={busy||!/^LYR-[A-F0-9]{24}$/.test(code)} onClick={()=>void run("billing_attach_referral",{code})}>{t[15]}</button>
  <h4>{details[0]}</h4>{data.referrals.members?.map((r:any,i:number)=><article key={r.attached_at+":"+i}><strong>{r.name}</strong><p>{date(r.attached_at)} — {details[({pending:1,qualified:2,review:3,invalidated:4} as any)[r.state]]}{r.cadence?" · "+details[r.cadence==="annual"?8:7]:""}</p>{r.qualified_at&&r.state==="qualified"&&<p>{date(r.qualified_at)}</p>}</article>)}
  <h4>{t[19]}</h4>{data.history.map((p:any)=><p key={p.starts_at}>{date(p.starts_at)} – {date(p.ends_at)} · {p.rooms} · {money(p.amount)}</p>)}
- <h4>{t[20]}</h4>{data.referrals.rewards.map((r:any)=><p key={r.wave}>{r.wave} · {r.state}</p>)}
+ <h4>{t[20]}</h4>{data.referrals.rewards.map((r:any)=><p key={r.wave}>{locale==="ar"?"مكافأة":locale==="en"?"Reward":locale==="ff-CM"?"Njoɓdi":"Récompense"} {r.wave} · {businessLabel(r.state,locale)}</p>)}
  <h4>{t[21]}</h4>{data.reminders.map((r:any)=><article key={r.deadline}><p>{date(r.deadline)} · {r.rooms} · {money(r.amount)}</p>{r.state==="sent"?<button disabled={busy} onClick={()=>void syncRead(r.deadline)}>{details[5]}</button>:<p>{details[6]}</p>}</article>)}</>:<p>{t[17]}</p>)}{queued>0&&<div role="status"><p>{syncCopy[0]} ({queued})</p><button disabled={busy} onClick={()=>void syncRead()}>{syncCopy[1]}</button></div>}{syncRejected&&<p role="alert">{syncCopy[2]}</p>}{error&&<p role="alert">{t[18]}</p>}</section>
 }
