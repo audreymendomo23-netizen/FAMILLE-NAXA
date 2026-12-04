@@ -1084,3 +1084,7 @@ Auth E2E isolée 47312960070 : 20/20 jobs SUCCESS. Les cinq campagnes de f1daf52
 
 ## 122. 04/12/2026 — Reprise du premier client My NAXA
 Sur la branche My NAXA, 9701ceee aligne la remise du mot de passe de l'alias GrillaD sur celle de LOYABLE. Le serveur génère le secret et le retourne après confirmation de la liaison native uniquement. Le client change le mot de passe à la première utilisation ; le rapprochement ne restitue aucun secret. Tests Node 9/9. La production est au gateway v17, sans garde de rotation hébergée ni demande centrale. La qualification conjointe des interfaces et des hooks reste ouverte. Un accès limité à la facturation ne suffit pas au vert du tableau de bord métier.
+
+## 123. 04/12/2026 — Publication de la première connexion autorisée
+
+Le registre de rotation et ses droits restreints sont installés dans FAMILLE-NAXA. Gateway GrillaD v18 publié à partir du candidat de rotation ; contrôle HTTP : 503 FIRST_USE_NOT_CONFIGURED, 401 sur le parcours historique sans session. Les quatre empreintes de dépendances natives ont été vérifiées avant activation. Hooks et activation conjointe restent ouverts. Aucun compte « NAXA Recette GrillaD » ni paiement créé. La facturation seule ne valide pas l'accès au tableau de bord métier.
