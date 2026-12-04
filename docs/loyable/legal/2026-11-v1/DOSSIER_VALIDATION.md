@@ -50,6 +50,15 @@ Le porteur du projet a communiqué le RCCM `RC/ AMB/20/A/04` et demandé explici
 
 ## 04/12/2026 — Coordonnées communiquées pour la publication
 
-Le porteur communique le nom NAXA et l'adresse professionnelle Douala, Cameroun, le site naxa.cm ainsi que les contacts contact@naxa.cm et support@naxa.cm. Les huit textes candidats et leur import staging intègrent ces mentions, sans déduire une forme de société ou une adresse de rue. Le numéro proposé comporte neuf chiffres nationaux sous l'indicatif +236, tandis que le plan de numérotation de la République centrafricaine en prévoit huit. La confirmation d'un numéro exact est attendue. Aucun numéro supposé n'est inséré, et l'import conserve approved=false. Le suivi administrateur de la demande du premier bailleur est désormais vérifié dans My NAXA.
+Le porteur communique le nom NAXA et l'adresse professionnelle Douala, Cameroun, le site naxa.cm ainsi que les contacts contact@naxa.cm et support@naxa.cm. Les huit textes candidats et leur import staging intègrent ces mentions, sans déduire une forme de société ou une adresse de rue. Le numéro proposé comporte neuf chiffres nationaux sous l'indicatif +236, tandis que le plan de numérotation de la République centrafricaine en prévoit huit. Le porteur a demandé de poursuivre la consultation publique sans numéro. L'import conserve approved=false. Le suivi administrateur de la demande du premier bailleur est désormais vérifié dans My NAXA.
 
-Décision suivante du porteur : publier sans numéro de téléphone pour l'instant. Deux pages françaises sont préparées pour une mise à disposition informative, sans activer la collecte d'acceptations ni le lancement commercial. Les contacts électroniques fournis figurent dans les documents. Le DNS MX du domaine est présent ; aucun test de réception des deux boîtes n'a été réalisé. Avant toute conclusion de transaction commerciale électronique relevant de l'article 15 de la loi 2010/021, compléter le contact téléphonique professionnel. Les versions traduites restent candidates pour leur relecture.
+Décision suivante du porteur : publier sans numéro de téléphone pour l'instant. Deux pages françaises sont publiées pour consultation sur l'aperçu LOYABLE, sans activer la collecte d'acceptations ni le lancement commercial. Les contacts électroniques fournis figurent dans les documents. Le DNS MX du domaine est présent ; aucun test de réception des deux boîtes n'a été réalisé. Avant toute conclusion de transaction commerciale électronique relevant de l'article 15 de la loi 2010/021, compléter le contact téléphonique professionnel. Les versions traduites restent candidates pour leur relecture.
+
+### Preuve de publication pour consultation
+
+Déploiement d'aperçu Cloudflare Pages du commit `18c8dee0`, [exécution CI](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47325065252). La qualification hébergée compte 23 contrôles réussis. Les deux liens ont été vérifiés séparément en HTTP 200 avec le titre, les coordonnées NAXA et le lien réciproque. Aucun numéro ne figure dans les pages.
+
+- [Conditions générales d'utilisation](https://aa5913ff.loyable-r0g.pages.dev/documents/cgu/)
+- [Politique de confidentialité](https://aa5913ff.loyable-r0g.pages.dev/documents/confidentialite/)
+
+Le parcours canonique d'acceptation et le lancement commercial restent à qualifier.
