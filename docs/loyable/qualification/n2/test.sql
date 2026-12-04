@@ -163,6 +163,15 @@ do $plans$declare o uuid:=gen_random_uuid();a uuid:=gen_random_uuid();u uuid:=ge
  other:=public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',gen_random_uuid(),'premium');
  if q is null or other is null or public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',rid,'access') is distinct from q or public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',rid,'premium') is not null then raise exception 'plan idempotence';end if;
  if not exists(select 1 from public.ly_bill_intent where id=q and plan='access' and tariff_version='marginal-v1' and amount=2900 and unit_price=500) then raise exception 'plan snapshot';end if;
+ if public.ly_bill_confirm(q,'plan-null-channel',null,'PLANNULL01',2900) is distinct from false then raise exception 'null settlement channel';end if;
+ if public.ly_bill_declare(a,o,q,null,'699000002',now()) is distinct from 'denied' or public.ly_bill_declare(a,o,q,'PLANNULL02',null,now()) is distinct from 'denied' then raise exception 'null declaration proof';end if;
+ update public.ly_auth_accounts set active=false where id=a;
+ if public.ly_bill_confirm(q,'plan-inactive-owner','mtn_momo','PLANBLOCK01',2900) is distinct from false then raise exception 'inactive owner settlement';end if;
+ update public.ly_auth_accounts set active=true where id=a;
+ update public.ly_auth_orgs set active=false where id=o;
+ if public.ly_bill_confirm(q,'plan-inactive-org','mtn_momo','PLANBLOCK02',2900) is distinct from false then raise exception 'inactive org settlement';end if;
+ update public.ly_auth_orgs set active=true where id=o;
+ if not exists(select 1 from public.ly_bill_intent where id=q and status='pending') or exists(select 1 from public.ly_bill_payment where intent_id=q) then raise exception 'denied settlement mutated ledger';end if;
  if public.ly_bill_confirm(q,'plan-wrong-amount','mtn_momo','PLANWRONG01',3000) or not public.ly_bill_confirm(q,'plan-access-confirm','mtn_momo','PLANACCESS01',2900) then raise exception 'plan settlement';end if;
  if public.ly_bill_confirm(other,'plan-racing-premium','mtn_momo','PLANPREMIUM01',5800) or public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',gen_random_uuid(),'premium') is not null then raise exception 'incompatible midperiod plan';end if;
  if not exists(select 1 from public.ly_bill_subscription where org_id=o and paid_plan='access' and paid_rooms=6) or not exists(select 1 from public.ly_bill_period where intent_id=q and plan='access' and tariff_version='marginal-v1' and amount=2900) then raise exception 'settled plan persistence';end if;
