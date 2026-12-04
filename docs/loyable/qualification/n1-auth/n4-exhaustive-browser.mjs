@@ -7,6 +7,8 @@ export async function qualifyN4Remaining({p,tenantP,browser,bulk,w,advanced,prop
  const button=(scope,name)=>scope.getByRole("button",{name,exact:true});
  const field=(scope,name)=>scope.getByLabel(name,{exact:true});
  const initial=await get(),unit=initial.units[0].id;
+ const navigate=async id=>{await p.locator(`.ok-nav a[href="#${id}"]`).click();};
+ await navigate("loyable-housing");
  await button(w,"Actualiser le patrimoine").click();
  await button(w,"Patrimoine").click();
  await w.getByText("Immeubles",{exact:true}).click();
@@ -46,7 +48,7 @@ export async function qualifyN4Remaining({p,tenantP,browser,bulk,w,advanced,prop
  assert.deepEqual(Buffer.from((await ok("unit_photo_get",{unit_id:unit,photo_id:ph.id})).content,"base64"),png);
  assert.notEqual((await bulk(tenantP,"unit_photo_get",{unit_id:unit,photo_id:ph.id})).status,200);
  console.log("LOYABLE_N4_CAP10_PROFILE_PHOTO_BROWSER_PASS");
- await button(w,"Fiches locataires").click();const record=w.getByRole("region",{name:"Fiches locataires"});
+ await navigate("loyable-tenants");await button(w,"Fiches locataires").click();const record=w.getByRole("region",{name:"Fiches locataires"});
  await field(record,"Dossier locataire").selectOption(propertyFixture.membership);
  await field(record,"Adresse email du locataire").fill("tenant-fixture@example.invalid");
  const civ=field(record,"Civilité");
@@ -60,7 +62,7 @@ export async function qualifyN4Remaining({p,tenantP,browser,bulk,w,advanced,prop
  await record.getByRole("button",{name:"Enregistrer les coordonnées"}).waitFor();
  await p.waitForFunction(async membership=>{const r=await fetch("/session/property_workspace",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({app_code:"loyable",action:"property_workspace",operation:"list",input:{}})});return (await r.json()).data?.tenant_directory?.some(x=>x.id===membership&&x.email==="tenant-fixture@example.invalid"&&x.civilite==="mlle"&&x.contact_name==="Contact urgence fixture"&&x.contact_phone==="699000002")},propertyFixture.membership);
  console.log("LOYABLE_N4_CAP11_CONTACT_BROWSER_PASS");
- const finance=w.getByRole("region",{name:"Finances immobilières"});
+ await navigate("loyable-finance");const finance=w.getByRole("region",{name:"Finances immobilières"});
  await button(finance,"Devis et dépenses").click();
  await field(finance,"Logement").selectOption(unit);await field(finance,"Type").selectOption("expense");
  await field(finance,"Description").fill("Entretien fixture");await field(finance,"Catégorie de charge").fill("Entretien");
@@ -151,13 +153,13 @@ export async function qualifyN4Remaining({p,tenantP,browser,bulk,w,advanced,prop
  await linked.getByRole("heading",{name:"Échéance concernée"}).waitFor();await tenantP.waitForFunction(id=>document.querySelector('select[aria-label="Échéance"]')?.value===id,arrear);assert.equal(await field(linked,"Échéance").inputValue(),arrear);
  await tenantP.goto("https://127.0.0.1:4443/?due="+crypto.randomUUID());await linked.getByText("Cette échéance est indisponible ou n’est plus accessible.",{exact:true}).waitFor();
  console.log("LOYABLE_N4_CAP16_DUE_WHATSAPP_BROWSER_PASS");
- await button(advanced,"Calendrier des baux").click();await field(advanced,"Bail concerné").selectOption(lid);
+ await navigate("loyable-housing");await button(advanced,"Calendrier des baux").click();await field(advanced,"Bail concerné").selectOption(lid);
  await field(advanced,"Date du rappel de renouvellement").fill("2027-10-31");await button(advanced,"Enregistrer le rappel").click();
  await field(advanced,"Date du calendrier").fill("2027-10-31");await button(advanced,"Vue journalière").click();
  await advanced.getByText(/2027-10-31 — Rappel de renouvellement/).waitFor();
  await field(advanced,"Date du rappel de renouvellement").fill("2027-11-30");assert.ok(await button(advanced,"Enregistrer le rappel").isDisabled());
  console.log("LOYABLE_N4_CAP22_RENEWAL_BROWSER_PASS");
- await button(advanced,"Journal de trésorerie").click();await field(advanced,"Mois comptable").fill("2026-11");await button(advanced,"Charger le journal").click();
+ await navigate("loyable-finance");await button(advanced,"Journal de trésorerie").click();await field(advanced,"Mois comptable").fill("2026-11");await button(advanced,"Charger le journal").click();
  const create=button(advanced,"Créer un lien comptable temporaire");await create.waitFor();assert.ok(await create.isDisabled());
  await field(advanced,"Je confirme le partage de cet instantané avec mon comptable").check();await create.click();
  const tokenField=field(advanced,"Copier le lien privé");await tokenField.waitFor();const token=new URL(await tokenField.inputValue()).hash;
