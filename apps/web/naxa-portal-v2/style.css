@@ -15,3 +15,8 @@
 .primary{white-space:normal;overflow-wrap:break-word;gap:14px}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}}
 @media(max-width:600px){.hero,.directory-intro,.about,.ecosystem{grid-template-columns:minmax(0,1fr)}.hero-mark{aspect-ratio:1.7;min-height:0}.header nav{gap:6px}.header nav a{min-width:0}.hero h1{overflow-wrap:break-word}.index a{overflow-wrap:anywhere}}
+
+/* Editorial hierarchy: preserve comfortable word breaks with the longer institutional signature. */
+.hero h1{font-size:clamp(2.85rem,5.25vw,5.5rem);line-height:1.035;letter-spacing:-.052em;max-width:17ch;text-wrap:balance;overflow-wrap:normal}.directory-intro h2,.about h2,.contact h2{text-wrap:balance;overflow-wrap:break-word}.hero .lead{max-width:48ch}.mark-label{max-width:19ch}.product-copy>span{max-width:70ch}.contact>div{min-width:0;max-width:65%}.contact>.primary{flex-shrink:0}
+@media(max-width:900px){.hero h1{font-size:clamp(2.45rem,5.4vw,4.5rem);letter-spacing:-.047em}}
+@media(max-width:600px){.hero h1{font-size:clamp(2.2rem,9.1vw,3.5rem);max-width:none}.contact>div{max-width:100%}.mark-label{font-size:.85rem}.hero .lead{font-size:1.03rem}}
