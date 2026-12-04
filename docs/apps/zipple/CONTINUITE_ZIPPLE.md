@@ -1124,3 +1124,6 @@ Le [run 47080400253](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/act
 
 ## 04/12/2026 — Raccordement ciblé Web première connexion MY NAXA
 Transfert limité de OwnerOnboarding et CSS et des cinq points d'intégration du candidat 39319ebe0 vers la branche CI, sans fusion de branches ni écrasement des autres parcours (login, synchronisation, QR, livraison). Flag VITE_ZIPPLE_OWNER_ONBOARDING fermé par défaut et HTTPS requis. Workflow business local existant étendu aux fichiers concernés, flag activé uniquement pour les builds isolés Web. Recettes métier historiques conservées ; le parcours complet activé, Android et documents approuvés restent à qualifier. Aucun déploiement, aucune création client. Mandat Chief Integration Architect maintenu.
+
+## 04/12/2026 — Reprise de la qualification du premier client My NAXA
+Le run 47313904301 passe 14/14 jobs métier isolés. L'inventaire de FAMILLE-NAXA confirme ZIPPLE N1 v41, aucun document propriétaire courant et aucune identité ZIPPLE marquée comme provisionnée par My NAXA. Le candidat Web reste à qualifier avec le référentiel natif et la rotation sur le parcours complet. Le vert demande une demande administrateur rapprochable et une connexion du premier propriétaire autorisé à son espace établissement. Aucun compte créé ni changement hébergé.
