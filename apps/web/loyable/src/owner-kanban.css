@@ -1,3 +1,4 @@
+@import "../../../../packages/design-system/src/vision-product-360.css";
 /* Private landlord workspace only; use the Marketplace's exact brand tokens. */
 .owner-private-shell{--ok-blue:#082A5D;--ok-orange:#E89A67;--canary:var(--ok-orange);--cta-ink:var(--ok-blue);--primary:#153A96;--primary-strong:var(--ok-blue);--accent:var(--ok-orange);--on-accent:var(--ok-blue);--ok-board-bg:#f4f6f9;--ok-column:#e9edf3;max-inline-size:none!important;inline-size:100%;box-sizing:border-box;font-family:Manrope,'Noto Sans Arabic',sans-serif}
 :root[lang=ar] .owner-private-shell{font-family:'Noto Sans Arabic',Manrope,sans-serif}
@@ -37,3 +38,24 @@
 .owner-private-shell :focus-visible{outline:3px solid var(--ok-orange);outline-offset:3px}
 @media(max-width:959px){.owner-private-shell .ok-workspace{grid-template-columns:minmax(0,1fr);gap:12px}.owner-private-shell .ok-nav{position:sticky;inset-block-start:0;z-index:12;flex-direction:row;overflow-x:auto;flex-wrap:nowrap;padding:5px}.owner-private-shell .ok-nav a{flex:none;white-space:nowrap}.owner-private-shell .ok-board{padding:12px}.owner-private-shell .ok-columns{grid-auto-columns:minmax(205px,75vw)}}
 @media(prefers-reduced-motion:no-preference){.owner-private-shell .ok-detail{animation:ok-appear 180ms var(--motion-ease)}.owner-private-shell .ok-item{transition:border-color 180ms,box-shadow 180ms}.owner-private-shell .ok-item:hover{border-color:var(--ok-orange)!important;box-shadow:0 2px 10px #082a5d12!important}}@keyframes ok-appear{from{opacity:0}to{opacity:1}}
+
+/* VP360 pilot — scoped to authenticated landlord, not public Marketplace. */
+.owner-private-shell .ok-workspace{--vp-brand-font:Manrope,'Noto Sans Arabic',sans-serif;--vp-brand-heading:var(--vp-brand-font);--vp-focus:#153A96;--ok-board-bg:#F5F5F3;--ok-column:#e9edf3;font-family:var(--vp-brand-font);font-size:var(--vp-font-body-size);font-weight:var(--vp-weight-body);line-height:var(--vp-line-body)}
+:root[lang=ar] .owner-private-shell .ok-workspace{--vp-brand-font:'Noto Sans Arabic',Manrope,sans-serif}
+:root[data-theme=dark] .owner-private-shell .ok-workspace{--ok-board-bg:#1a2333;--ok-column:#202e48;--vp-focus:#E89A67}
+.owner-private-shell .ok-workspace .ok-nav{background:#082A5D;border-color:#082A5D;border-radius:4px}
+.owner-private-shell .ok-workspace .ok-nav a{color:#fff;font-size:var(--vp-font-label);font-weight:600}
+.owner-private-shell .ok-workspace .ok-nav a[aria-current=page]{background:#ffffff19;border-inline-start-color:#E89A67}
+.owner-private-shell .ok-workspace .ok-nav a:focus-visible{outline-color:#E89A67}
+.owner-private-shell .ok-workspace .owner-overview h2{font-size:var(--vp-font-page);font-weight:var(--vp-weight-heading)}
+.owner-private-shell .ok-workspace .owner-rent-photo{background-image:none;background-color:#082A5D;min-block-size:0;padding:24px;border-radius:4px;animation:none}
+.owner-private-shell .ok-workspace .owner-rent-photo::before{display:none}
+.owner-private-shell .ok-workspace .owner-rent-copy strong{font-size:var(--vp-font-metric);font-variant-numeric:tabular-nums}
+.owner-private-shell .ok-workspace .owner-shortcuts a{animation:none}
+.owner-private-shell .ok-workspace .owner-shortcuts a>svg{border-radius:4px;padding:8px}
+.owner-private-shell .ok-workspace .ok-board h2{font-size:var(--vp-font-section)}
+.owner-private-shell .ok-workspace .ok-column h3{font-size:var(--vp-font-label);font-weight:700}
+.owner-private-shell .ok-workspace .ok-item small{font-size:var(--vp-font-small)}
+.owner-private-shell .ok-workspace .ok-detail{box-shadow:none}
+@media(min-width:960px){.owner-private-shell .ok-workspace{grid-template-columns:232px minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.owner-private-shell .ok-workspace .ok-detail{animation:ok-appear var(--vp-motion-panel) var(--vp-motion-ease)}.owner-private-shell .ok-workspace .ok-item{transition:border-color var(--vp-motion-fast) var(--vp-motion-ease)}.owner-private-shell .ok-workspace .ok-item:hover{box-shadow:none!important}}
