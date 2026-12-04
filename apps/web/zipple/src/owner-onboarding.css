@@ -1,0 +1,35 @@
+.owner-onboarding {
+  max-width: 32rem;
+  text-align: start;
+}
+
+.owner-onboarding h2, .owner-onboarding [role="alert"] {
+  text-align: start;
+}
+
+.owner-onboarding section, .owner-onboarding label {
+  min-width: 0;
+}
+
+.owner-onboarding label {
+  display: grid;
+  gap: .35rem;
+}
+
+.owner-onboarding .owner-onboarding-checkbox {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.owner-onboarding-checkbox input[type="checkbox"] {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.owner-onboarding-document {
+  max-height: min(18rem, 45vh);
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}

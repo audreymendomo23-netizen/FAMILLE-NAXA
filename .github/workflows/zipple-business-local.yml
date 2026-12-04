@@ -6,6 +6,9 @@ on:
       - "docs/apps/zipple/BULK_GLOBAL_REQUALIFICATION.md"
       - "docs/apps/zipple/n2-n5/**"
       - "apps/web/zipple/src/business/**"
+      - "apps/web/zipple/src/main.tsx"
+      - "apps/web/zipple/src/OwnerOnboarding.tsx"
+      - "apps/web/zipple/src/owner-onboarding.css"
       - "apps/android/zipple/**"
       - ".github/workflows/zipple-business-local.yml"
   workflow_dispatch:
@@ -158,7 +161,7 @@ jobs:
           if ! node --input-type=module -e 'import {chromium} from "playwright";const b=await chromium.launch();await b.close();'; then
             node "$RUNNER_TEMP/zipple-ci-tools/node_modules/playwright/cli.js" install --with-deps chromium
           fi
-          VITE_ZIPPLE_API_URL=https://127.0.0.1:4443/gateway VITE_ZIPPLE_BUSINESS_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business npm run build --workspace @famille/zipple-web
+          VITE_ZIPPLE_OWNER_ONBOARDING=true VITE_ZIPPLE_API_URL=https://127.0.0.1:4443/gateway VITE_ZIPPLE_BUSINESS_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business npm run build --workspace @famille/zipple-web
           openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj "/CN=localhost" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" -addext "basicConstraints=critical,CA:TRUE" -keyout "$RUNNER_TEMP/zipple-ci.key" -out "$RUNNER_TEMP/zipple-ci.crt" >/dev/null 2>&1
       - name: Qualify real business UI via isolated Edge
         if: startsWith(matrix.suite, 'web-')
