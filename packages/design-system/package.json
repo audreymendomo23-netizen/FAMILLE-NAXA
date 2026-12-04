@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "exports": {
-    "./tokens.css": "./src/tokens.css"
+    "./tokens.css": "./src/tokens.css",
+    "./vision-product-360.css": "./src/vision-product-360.css"
   }
 }
