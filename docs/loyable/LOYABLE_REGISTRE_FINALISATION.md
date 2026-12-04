@@ -448,3 +448,27 @@ Branche work/loyable-web-kanban-20261204, tête auditée fe9b5205. Release produ
 | BA / abonnement | Annexe CONTROL CAHIER_DES_CHARGES_BA du 04/12 : décision première souscription et renouvellement avec arrondi inférieur validée, attribution exclusive ; raccordement canonique quantité/tarif/période et activation par paiement confirmé à qualifier. Ne pas coder une règle commerciale à partir d'un exemple historique de tarif. |
 | Juridique | Pages CGU/confidentialité intégrées au Web ; publication versionnée du catalogue hébergé et approbation effective non attestées par la seule présence HTML. |
 Ce relevé prévaut sur les états de publication obsolètes du registre, sans effacer les preuves historiques ni convertir des CAP entiers en verts. Critère de sortie V5 : chaque CAP applicable réconcilié avec code, recette, SHA/environnement, preuves hébergées positives et négatives, réserves et autorisations. Aucune nouvelle recette CI, aucune mutation client, aucun déploiement ni intervention sur la release ; mandat croisé limité aux interfaces avec MY NAXA. Le compte de qualification doit être autorisé ; ne pas inventer de données client.
+
+
+## 04/12/2026 — BULK B1 : contre-audit direct des preuves CI et triage par capacité
+Base de reprise 0aa8bcef. Comparaison 18c8dee0...0aa8bcef : deux commits, trois chemins modifiés, uniquement workflow de promotion et deux documents de pilotage ; aucun delta de code applicatif sur cette comparaison. Aucun run push, workflow_dispatch ou pull_request associé à 0aa8bcef au relevé. Sur 18c8dee0 : 4/5 workflows success, 1 failure ; 10/11 jobs success (fondation 2, Chromium 4, preview 1, Auth 2, Marketplace local 1). Le job hosted 145013981638 échoue 22/23 candidate_entry_assets_not_matched. La promotion ultérieure 47333253925 2/2 SUCCESS est confirmée directement, job 145042121242 : LOYABLE_PRODUCTION_PASS 4ab015f1, déploiement c9cb26fc-89f6-4558-ae5b-64635c4e3ffc, 23/23, entry_assets_identical_to_candidate_build ; authentifié not_executed_no_authorized_fixture. L'ancien rouge canonique est levé sur cette release publique seulement. Ne pas relancer cet ancien job pour forcer un vert.
+
+Preuves directes navigateur local (145013982716) : CAP10 photo profil, CAP11 contact, CAP17/19/21 rapport, CAP16 WhatsApp, CAP22 renouvellement, CAP20 partage journal, CAP24 route publique, CAP36 chat marketplace et assistant bailleur, QR parrainage, brouillon privé chiffré, compte locataire universel ; HTTP 145013983250 confirme notamment N5 authentifié et attestation sticker. Chaque preuve est partielle par CAP et ne vaut pas V5. Triage des 40 CAP à partir de l'inventaire normatif et des preuves ci-dessus (aucun CAP intégral déclaré vert) :
+
+| CAP | Chantier de qualification | Preuve ou reste prioritaire |
+|---|---|---|
+| 01–04 | B2 | Auth 2/2 local ; profils hébergés, révocation, appareil physique, matrice de droits |
+| 05–07 | B5 | Fondation/Chromium verts ; langues, parité, offline multi-device ; brouillon privé navigateur prouvé |
+| 08–09 | B4 | Notifications et briefings réels, révocation et déduplication |
+| 10–11 | B3 | Photo/contact prouvés localement ; mutations, droits et parité exhaustifs |
+| 12–15 | B3 | Contrats/loyers/paiements/documents : preuves N4 historiques ; cycle hébergé et exports |
+| 16 | B4 | WhatsApp local prouvé ; email/planification/livraison réels |
+| 17–22 | B3 | Rapport CAP17/19/21, journal CAP20 et renouvellement CAP22 prouvés ; clôture métier exhaustive et arbitrages existants |
+| 23 | B3 | QR et relation locataire locale prouvés ; cycle hébergé et natif actuel |
+| 24–26 | B4 | N5 HTTP et Chromium, V4 public 23/23 ; publication payante, localisation et droits hébergés |
+| 27–30 | B4 | Maintenance/bridge/messagerie/vidéo : réconcilier preuves existantes, récepteur et matériel autorisés ; pas de mutation hors LOYABLE |
+| 31–33 | B2 | Catalogue canonique, quotas FREE, paiement/renouvellement, suspension ; QR parrainage local prouvé |
+| 34–37 | B4 | Assistant local CAP36 prouvé ; support, Drive, administration et droits assistant à qualifier |
+| 38–40 | B5 | Distribution signée, RLS/API hébergée et matrice exhaustive sur révision pertinente |
+
+Les 40 capacités sont couvertes par ce triage, non auditées individuellement au niveau code/recettes exhaustives. Priorité transversale : droits/entitlements et authentification hébergée (dépendance de tous les métiers), puis parcours métier ; préserver les priorités produit et arbitrages historiques. Fixture hébergée autorisée non disponible dans les preuves observées ; ne pas fabriquer de compte client ni utiliser de données réelles. Aucun changement code, déploiement, recette ou règle tarifaire dans cette passe. Mandat Principal Product Qualification Architect déjà accordé ; corrections compatibles couvertes, nouvelles extensions soumises au protocole 00.
