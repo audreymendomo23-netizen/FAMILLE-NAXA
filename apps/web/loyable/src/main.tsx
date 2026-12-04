@@ -58,7 +58,7 @@ function OwnerWorkspace({session,locale,roleTitle,subtitle}:{session:any,locale:
  <div id="loyable-tenants" className="workspace-zone" hidden={route!=="loyable-tenants"}><TenantAccounts key={"tenant:"+k} session={session} locale={locale}/></div>
  <div id="loyable-documents" className="workspace-zone" hidden={route!=="loyable-documents"} key={"receipt:"+k}><ReceiptArchive locale={locale} owner={true}/><ReceiptHistory locale={locale} owner={true}/></div>
  <div id="loyable-services" className="workspace-zone" hidden={route!=="loyable-services"}><TransverseHub key={"n6:"+k} session={session} locale={locale}/>{locale==="ar"&&<p lang="ar">قد تبقى عبارات قديمة بالفرنسية إلى حين اكتمال المراجعة اللغوية.</p>}<B5Pages key={"b5:"+k} role="owner" locale={locale}/></div>
- <div id="loyable-profile" className="workspace-zone" hidden={route!=="loyable-profile"}><BillingPanel key={"billing:"+k} locale={locale} session={session}/><OwnerAccounts key={k} session={session} locale={locale}/></div>
+ <div id="loyable-profile" className="workspace-zone" hidden={route!=="loyable-profile"}><BillingPanel key={"billing:"+k} locale={locale} session={session}/>{route==="loyable-profile"&&<OwnerAccounts key={k} session={session} locale={locale}/>}</div>
  </div></div>
 }
 function App(){const [lang,setLang]=useState<Locale>("fr"),[dark,setDark]=useState(false),[identifier,setIdentifier]=useState(""),[password,setPassword]=useState(""),[next,setNext]=useState(""),[confirm,setConfirm]=useState(""),[note,setNote]=useState(""),[remember,setRemember]=useState(false),[show,setShow]=useState(false),[session,setSession]=useState<any>(null),[busy,setBusy]=useState(true),[mode,setMode]=useState<"login"|"recovery">("login"),[msg,setMsg]=useState("");
