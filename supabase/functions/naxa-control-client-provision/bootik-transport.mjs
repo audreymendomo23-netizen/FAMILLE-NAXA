@@ -26,11 +26,12 @@ export function createBootikOrganizationProvisioner({ origin, token, fetcher = f
   } catch {
     throw new Error('BOOTIK_PROVISION_NOT_CONFIGURED');
   }
-  if (base.protocol !== 'https:' || base.username || base.password || base.pathname !== '/'
+  const edge = base.origin === 'https://idupfjbkwjcavyisxteo.supabase.co' && base.pathname.replace(/\/$/, '') === '/functions/v1/bootik-gateway';
+  if (base.protocol !== 'https:' || base.username || base.password || (!edge && base.pathname !== '/')
       || base.search || base.hash || typeof token !== 'string' || !/^[\x21-\x7e]{32,}$/.test(token)) {
     throw new Error('BOOTIK_PROVISION_NOT_CONFIGURED');
   }
-  const endpoint = new URL('/family-provision', base);
+  const endpoint = new URL(edge ? '/functions/v1/bootik-gateway/family-provision' : '/family-provision', base);
 
   return async function provisionOrganization(input) {
     const identifier = normalizeText(input.identifier, 3, 160).toLowerCase();

@@ -1,3 +1,4 @@
+import {createBootikOrganizationProvisioner} from './bootik-transport.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {createClientProvisionHandler} from './handler.mjs';
 const id='10000000-0000-4000-8000-000000000001',session='20000000-0000-4000-8000-000000000001',target='30000000-0000-4000-8000-000000000001',event='40000000-0000-4000-8000-000000000001';
 const jwt=aal=>'fixture.'+Buffer.from(JSON.stringify({sub:id,session_id:session,aal})).toString('base64url')+'.fixture';
@@ -126,4 +127,14 @@ test('native linkage failure or revoked session never emits the password or retr
  const revoked=nativeFixture({denyAfterCreate:true});
  assert.equal((await revoked.invoke(requestFor('zipple'))).status,403);
  assert.ok(!revoked.calls.some(x=>x.pathname.endsWith('zp_stage_owner')));
+});
+
+
+test('BOOTIK transport accepts only the exact family Edge prefix and keeps native bearer and receipts',async()=>{
+ const input={event_id:event,central_actor_id:id,central_user_id:target,organization_id:target,site_id:session,activity_id:session,universe:'retailer',profile:'boutique',organization_name:'Fixture org',site_name:'Fixture site',activity_name:'Fixture activity',display_name:'Fixture owner',identifier:'bootik-fixture'};
+ const token='fixture-transport-token-'.repeat(2);
+ for(const origin of ['https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-gateway','https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-gateway/']){
+  let calls=0;const invoke=createBootikOrganizationProvisioner({origin,token,fetcher:async(url,init)=>{calls++;assert.equal(url.href,'https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-gateway/family-provision');assert.equal(init.headers.Authorization,'Bearer '+token);assert.equal(init.redirect,'error');return Response.json({app_id:'BOOTIK',state:'provisioned',fresh:true,organization_id:target,site_id:session,member_id:target,identifier:input.identifier,temporary_password:'a'.repeat(24)})}});assert.equal((await invoke(input)).require_password_change,true);assert.equal(calls,1);
+ }
+ for(const origin of ['https://other.supabase.co/functions/v1/bootik-gateway','https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/grillad','https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-gateway?x=1'])assert.throws(()=>createBootikOrganizationProvisioner({origin,token}),/NOT_CONFIGURED/);
 });
