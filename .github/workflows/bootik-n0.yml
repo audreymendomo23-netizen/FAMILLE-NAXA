@@ -42,7 +42,7 @@ jobs:
           psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/bootik-release-candidate.sql"
           psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -f docs/bootik-n0/isolation.sql -f docs/bootik-n0/operations.sql
           dropdb -h localhost -U postgres bootik_release_candidate
-          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'drop role bootik_runtime, bootik_security_runtime, bootik_provision_runtime, bootik_payment_runtime, bootik_refund_runtime; drop role service_role;'
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'drop role bootik_runtime, bootik_security_runtime, bootik_provision_runtime, bootik_payment_runtime, bootik_refund_runtime;'
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.5.6

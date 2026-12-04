@@ -616,3 +616,7 @@ Piste Render abandonnée. Construction du gateway bootik-gateway derrière BOOTI
 
 ## 04/12/2026 — Assemblage déterministe du gateway et préqualification Deno
 Assemblage des cinq fichiers exacts depuis les sources canoniques (aucune duplication du moteur métier), contrôle Deno du bundle et sonde scrypt/fermeture du gateway ajoutés à la campagne existante. Ces preuves ne substituent pas une recette Supabase Edge hébergée et une connexion réelle aux trois rôles. Aucun déploiement ni secret configuré.
+
+
+## 04/12/2026 — Correction du banc de qualification
+Run 47316737728, étape Isolated PostgreSQL draft qualification : erreur vérifiée « role service_role does not exist » dans edge-throttle.sql. Le banc supprimait ce rôle de fixture après la recette transactionnelle avant les assertions du nouveau lot. Correction limitée au workflow : conserver service_role NOLOGIN de fixture jusqu'à destruction de la base jetable ; aucune modification des ACL SQL, aucun changement hébergé. Relance de la campagne avec assemblage Deno et throttle.
