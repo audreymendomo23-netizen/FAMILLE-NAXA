@@ -1,5 +1,23 @@
 # LOYABLE — Document de continuité produit et technique
 
+> **Gouvernance permanente d'exécution — décision du porteur du 04/12/2026.**
+> Branche active exclusive : `work/loyable-web-kanban-20261204`. Les sections historiques ci-dessous restent conservées comme preuves datées ; elles ne priment pas sur le mandat actif ni sur les décisions ultérieures.
+
+## 00 — Protocole obligatoire de sélection dynamique du mandat expert
+
+Cette règle s'impose à toute IA intervenant sur LOYABLE, à chaque reprise et à la fin de **chaque réponse**, y compris un simple check, un audit, un compte rendu, une livraison partielle ou un blocage. Elle n'autorise pas à étendre le cahier des charges, changer de branche ni intervenir sur d'autres applications.
+
+1. **Audit de fin de réponse.** Réexaminer le point ou périmètre effectivement traité, les causes racines établies ou à vérifier, l'état réel (vert/jaune/rouge avec preuves et SHA), les points ouverts, les dépendances et l'étendue des impacts directs et indirects. Distinguer code, laboratoire, hébergement et production.
+2. **Sélection dynamique du ou des rôles les plus experts.** Identifier, à partir de cet audit, le niveau de séniorité et la spécialisation réellement les mieux adaptés à la résolution du prochain point ou du périmètre restant. Ne pas reconduire mécaniquement un titre CTO ou Full Stack ; privilégier un rôle principal spécialisé, et seulement les expertises complémentaires nécessaires. Justifier le choix par le problème à résoudre et ses dépendances. Si plusieurs chantiers indépendants le nécessitent, désigner les rôles complémentaires et un responsable de coordination.
+3. **Définition du périmètre de couverture du mandat.** Préciser le but, la branche et le point de reprise, les composants et flux concernés, les interfaces et dépendances, les corrections autorisées, les exclusions et limites, les actions à mener en bulk (simultanément lorsque compatibles), les critères objectifs d'acceptation, les preuves attendues, les conditions de déploiement et de non-régression. Ne pas inventer de règles commerciales ou de nouvelles recettes lorsque les recettes existantes suffisent.
+4. **Demande d'autorisation obligatoire.** Terminer chaque réponse par une demande explicite d'autorisation de prendre le ou les rôles identifiés et d'exécuter le mandat ainsi délimité. La proposition d'un mandat n'est pas son autorisation. Ne pas démarrer un nouveau mandat ni une extension de périmètre avant validation explicite du porteur. Une autorisation de campagne couvre les corrections compatibles et sous-tâches de ce mandat sans redemander de confirmation intermédiaire ; le bilan final doit cependant réévaluer le rôle et solliciter l'autorisation du prochain mandat. Si aucun point ouvert n'est établi, proposer un mandat de vérification/maintien des acquis, sans créer artificiellement un chantier.
+5. **Exécution après validation.** Reprendre exactement au dernier SHA autorisé, auditer transversalement, raisonner par contradiction, traiter les causes et non les symptômes, réutiliser les modules existants, livrer des corrections cohérentes et mettre à jour ce document. Ne déclarer vert que sur preuves vérifiables attachées à la révision pertinente. Ne pas promettre une exécution en arrière-plan ni une livraison non réalisée.
+6. **Format obligatoire de clôture visible :** « Audit du rôle expert et mandat suivant » ; point/périmètre restant et preuve ; rôle principal et éventuelles expertises complémentaires ; justification ; périmètre couvert et exclusions ; critères de réussite ; question finale : « M'autorises-tu à prendre ce mandat et à lancer son exécution en bulk ? » Adapter le niveau de détail à la complexité, sans supprimer ces éléments.
+
+### État de reprise au moment de l'inscription
+Révision applicative `f2555324c6e6b6db67216b4d8dcd09a389e87d64` : 7 workflows SUCCESS (N0, N2, N4, N1 fondation, preview Web, Firebase, Android device), 3 FAILURE (Marketplace review, Supabase Auth, Chromium exhaustif), 1 IN_PROGRESS (parcours natifs). Ces résultats concernent cette révision et ne constituent pas une qualification de production. Facturation Marketplace indépendante, droits Premium exhaustifs, intégration MY NAXA et migration hébergée restent ouverts. Rôles à réévaluer après examen des journaux ; aucun nouveau mandat technique accordé par la seule inscription de ce protocole.
+
+
 > Version : 1.19 — refonte photographique Web, Marketplace et Android  
 > Date de mise à jour : 2 décembre 2026 — B7 qualifié, B8 ouvert  
 > Dépôt : `audreymendomo23-netizen/FAMILLE-NAXA`  
