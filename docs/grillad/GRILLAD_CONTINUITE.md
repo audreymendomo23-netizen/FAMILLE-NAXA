@@ -1057,3 +1057,7 @@ Le handler MY NAXA crée actuellement l'identité centrale avec le mot de passe 
 
 ## 115. 04/12/2026 — Garde durable de première connexion candidate
 Candidat central c3796bca dans docs/naxa-control/integration/grillad-first-use, campagne 47310506025 lancée. Contrat privé RLS first_use_rotation, 3 RPC réservées au service, preuve exacte de l'identité/alias et de la demande, état pending/rotating/complete, refus des sessions précédant rotation, non liées ou expirées ; conservation du comportement legacy. Hooks candidats des quatre fonctions hébergées avec empreinte de dérive, pas de publication isolée. Recette SQL en DB jetable du socle, hooks et gateway/écrans restent à qualifier ensemble ; aucun mot de passe ni compte client réel créé. JAUNE, mandat transverse maintenu et suffisant.
+
+
+## 116. 04/12/2026 — Résultat CI garde première connexion
+Candidat MY NAXA c3796bca : campagne 47310506025, Web et SQL SUCCESS, étape de qualification dédiée réussie, marqueur GRILLAD_FIRST_USE_GUARD_PASS lu dans les journaux. VERT socle SQL isolé ; JAUNE raccordement des quatre hooks au schéma complet, gateway de rotation et interfaces Web/Android ; aucune migration ni ouverture en production. Mandat transverse couvre ces corrections. Aucun compte réel créé.
