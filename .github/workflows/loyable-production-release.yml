@@ -1,0 +1,123 @@
+name: LOYABLE — authorized production release VP360
+on:
+  push:
+    branches: [release/loyable-web-vp360-20261204]
+    paths: ['.github/workflows/loyable-production-release.yml']
+permissions:
+  contents: read
+concurrency:
+  group: loyable-production-release-20261204
+  cancel-in-progress: false
+jobs:
+  native-production:
+    if: github.ref_name == 'release/loyable-web-vp360-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Confirm exact qualified application contents
+        run: |
+          set -euo pipefail
+          git diff --exit-code 3fbdeaa7c612e75608d4bf1f0655b55119a78172 HEAD -- . ':(exclude).github/workflows/loyable-production-release.yml'
+      - name: Verify project identity and request native production deployment
+        env:
+          GENERIC_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          LOYABLE_TOKEN: ${{ secrets.LOYABLE_CLOUDFLARE_API_TOKEN }}
+          GENERIC_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          LOYABLE_ACCOUNT: ${{ secrets.LOYABLE_CLOUDFLARE_ACCOUNT_ID }}
+          LOYABLE_PROJECT: ${{ vars.LOYABLE_CLOUDFLARE_PROJECT || 'loyable' }}
+        run: |
+          python - <<'PY'
+          import os,json,re,urllib.request,urllib.error,urllib.parse,time
+          base="https://api.cloudflare.com/client/v4/accounts/"
+          domain="loyable.naxa.cm"
+          target=os.environ["GITHUB_REF_NAME"]
+          expected=os.environ["GITHUB_SHA"]
+          def api(account,token,endpoint,method="GET",body=None,ctype="application/json"):
+              req=urllib.request.Request(base+account+"/pages/projects"+endpoint, data=body,method=method,headers={"Authorization":"Bearer "+token,"Content-Type":ctype,"Accept":"application/json"})
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as res:
+                      data=json.load(res)
+                      return res.status,data
+              except urllib.error.HTTPError as e:
+                  try: data=json.load(e)
+                  except Exception: data={}
+                  return e.code,data
+          def codes(data): return [e.get("code") for e in data.get("errors",[]) if isinstance(e,dict)]
+          pairs=[]
+          for ts in ("LOYABLE_TOKEN","GENERIC_TOKEN"):
+              for ac in ("LOYABLE_ACCOUNT","GENERIC_ACCOUNT"):
+                  token=os.environ.get(ts,"").strip()
+                  account=os.environ.get(ac,"").strip()
+                  if token and re.fullmatch(r"[a-fA-F0-9]{32}",account) and (token,account) not in [(p[2],p[3]) for p in pairs]:
+                      pairs.append((ts,ac,token,account))
+          names=list(dict.fromkeys([os.environ.get("LOYABLE_PROJECT","loyable"),"loyable","loyable-r0g"]))
+          found=None
+          for ts,ac,token,account in pairs:
+              for name in names:
+                  if not re.fullmatch(r"[a-z0-9-]+",name): continue
+                  status,data=api(account,token,"/"+name)
+                  print("Project lookup",ts,ac,name,"HTTP",status,"codes",codes(data))
+                  if status==200 and data.get("success") and domain in (data.get("result",{}).get("domains") or []):
+                      found=(account,token,name,data["result"]);break
+              if found:break
+          if not found:raise SystemExit("BLOCKED: no authenticated Pages project verified for loyable.naxa.cm")
+          account,token,name,project=found
+          config=project.get("source") or {}
+          repo=config.get("config") or {}
+          if config.get("type")!="github" or str(repo.get("repo_name","")).lower()!="famille-naxa" or str(repo.get("owner","")).lower()!="audreymendomo23-netizen":
+              raise SystemExit("BLOCKED: Pages source does not confirm the expected Git repository")
+          build=project.get("build_config") or {}
+          if str(build.get("root_dir","")).strip("/")!="apps/web/loyable" or str(build.get("destination_dir","")).strip("/")!="dist" or "loyable" not in str(build.get("build_command","")).lower():
+              raise SystemExit("BLOCKED: existing Pages build settings do not confirm the LOYABLE web build")
+          previous=project.get("production_branch")
+          canonical=(project.get("canonical_deployment") or {}).get("id")
+          if not previous or not canonical:raise SystemExit("BLOCKED: current production branch/deployment not established for rollback")
+          print("Verified LOYABLE project, repository, domain and existing build configuration.")
+          print("Previous production branch:",previous,"previous deployment:",canonical)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as s:
+              s.write("Previous production branch: "+previous+"\n\nPrevious production deployment: "+canonical+"\n")
+          # Change only the native production branch; preserve build settings and variables.
+          if previous!=target:
+              status,data=api(account,token,"/"+name,"PATCH",json.dumps({"production_branch":target}).encode())
+              if status!=200 or not data.get("success") or data.get("result",{}).get("production_branch")!=target:
+                  raise SystemExit("BLOCKED: production branch update failed, HTTP "+str(status)+" codes "+str(codes(data)))
+          try:
+              boundary="loyable-native-release-20261204"
+              fields={"branch":target}
+              body="".join("--"+boundary+"\r\nContent-Disposition: form-data; name=\""+k+"\"\r\n\r\n"+v+"\r\n" for k,v in fields.items())+"--"+boundary+"--\r\n"
+              status,data=api(account,token,"/"+name+"/deployments","POST",body.encode(),"multipart/form-data; boundary="+boundary)
+              d=data.get("result") or {}
+              if status not in (200,201) or not data.get("success") or not d.get("id"):
+                  raise RuntimeError("Deployment request refused, HTTP "+str(status)+" codes "+str(codes(data)))
+              print("Cloudflare deployment accepted:",d["id"],"environment:",d.get("environment"))
+              with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as s:
+                  s.write("\nCloudflare deployment: "+d["id"]+"\n")
+              if d.get("environment")!="production":
+                  raise RuntimeError("Cloudflare did not confirm production environment")
+          except Exception as e:
+              if previous!=target:
+                  status,restore=api(account,token,"/"+name,"PATCH",json.dumps({"production_branch":previous}).encode())
+                  print("Restore previous branch:",status,restore.get("success",False))
+              raise SystemExit(str(e))
+          # A successful request is not evidence of a successful build or live publication.
+          for _ in range(30):
+              status,data=api(account,token,"/"+name+"/deployments/"+d["id"])
+              if status!=200 or not data.get("success"):raise SystemExit("Deployment accepted but status could not be verified")
+              result=data.get("result") or {}
+              stage=result.get("latest_stage") or {}
+              print("Cloudflare stage:",stage.get("name"),stage.get("status"))
+              if stage.get("status") in ("failure","canceled","cancelled"):raise SystemExit("Production build failed; prior deployment must be retained or rollback verified")
+              if stage.get("name")=="deploy" and stage.get("status")=="success":
+                  commit=(result.get("deployment_trigger") or {}).get("metadata",{}).get("commit_hash")
+                  if commit!=expected or result.get("environment")!="production":raise SystemExit("Deployed revision or environment mismatch")
+                  live=urllib.request.urlopen("https://"+domain+"/",timeout=20)
+                  if live.status!=200:raise SystemExit("Production HTTPS verification failed")
+                  print("PRODUCTION_DEPLOY_SUCCESS",commit,d["id"])
+                  break
+              time.sleep(10)
+          else:raise SystemExit("Deployment accepted but not yet confirmed")
+          PY
