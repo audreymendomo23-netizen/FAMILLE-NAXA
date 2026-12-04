@@ -169,7 +169,7 @@ assert.equal(await qrAction("landlord_qr_generate",ls.access_token,legalDevice),
 assert.equal(await qrAction("landlord_qr_status",ls.access_token,legalDevice),firstCode);
 const profile=async(token,dev)=>{const r=await req("landlord_qr_status",{},token,dev);assert.equal(r.status,200);return r.json()};
 assert.equal((await profile(second.access_token,secondDevice)).funding_mode,"unconfirmed");
-const fundingBody={identifier:newCred.login_id,funding_mode:"owner",verification_note:"Synthetic verified funding reference"};
+const fundingBody={identifier:secondCred.login_id,funding_mode:"owner",verification_note:"Synthetic verified funding reference"};
 assert.equal((await req("sticker_funding_set",fundingBody,second.access_token,secondDevice)).status,401);
 assert.equal((await req("sticker_funding_set",fundingBody,m.access_token,opDevice)).status,200);
 const named=await profile(second.access_token,secondDevice);assert.equal(named.funding_mode,"owner");assert.ok(named.sticker_name?.length>0);assert.equal((await profile(ls.access_token,legalDevice)).sticker_name,null);
@@ -350,7 +350,7 @@ for(const channel of ["mtn_momo","orange_money"]){
  const replay=await req("billing_capture_credit",body,m.access_token,opDevice);assert.equal(replay.status,200);assert.equal((await replay.json()).status,"confirmed");
 }
 parentStatus=(await (await req("billing_status",{},ls.access_token,legalDevice)).json());assert.equal(parentStatus.referrals.qualified,1);assert.equal(parentStatus.referrals.members[0].state,"qualified");assert.equal(parentStatus.referrals.members[0].cadence,"monthly");assert.ok(!JSON.stringify(parentStatus.referrals).includes("699000002"));
-const reviewBody={identifier:newCred.login_id};
+const reviewBody={identifier:secondCred.login_id};
 assert.equal((await req("billing_referral_review",reviewBody,second.access_token,secondDevice)).status,401);
 assert.equal((await req("billing_referral_review",reviewBody,op.access_token,opDevice)).status,401);
 const reviewOk=await req("billing_referral_review",reviewBody,m.access_token,opDevice);assert.equal(reviewOk.status,200);const reviewJson=await reviewOk.json();assert.equal(reviewJson.state,"qualified");assert.deepEqual(reviewJson.reward_reviews,[]);assert.ok(!JSON.stringify(reviewJson).includes("699000002"));
