@@ -9,6 +9,8 @@ on:
       - 'apps/android/loyable/**'
       - 'apps/web/loyable/**'
       - 'docs/loyable/qualification/n1*'
+      - 'docs/loyable/qualification/entry-legal/**'
+      - 'supabase/drafts/loyable_entry_legal_notice_v1.sql'
       - '.github/workflows/loyable-n1.yml'
 permissions:
   contents: read
@@ -33,6 +35,13 @@ jobs:
           (cd apps/web/loyable && npx vite preview --host 127.0.0.1 --port 4173) > /tmp/loyable-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           node docs/loyable/qualification/n1-browser.mjs
+      - name: Qualify the approved legal catalogue and sign-in notice
+        run: |
+          VITE_LOYABLE_ENTRY_NOTICE=true npm --prefix apps/web/loyable --workspaces=false run build
+          (cd apps/web/loyable && npx vite preview --host 127.0.0.1 --port 4181 --strictPort) >/tmp/loyable-notice-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4181/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4181/ >/dev/null
+          PLAYWRIGHT_MODULE="$PWD/apps/web/loyable/node_modules/playwright" node docs/loyable/qualification/entry-legal/notice-browser.mjs
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 35

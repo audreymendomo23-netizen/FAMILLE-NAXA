@@ -10,13 +10,22 @@ const reply=(status,body,h=new Headers())=>{h.set("Content-Type","application/js
 export async function handleBrowserSession(req,{endpoint,publicKey,marketAiSecret="",marketChallengeRequired=false,marketChallengeSecret="",challengeFetcher=fetch,fetcher=fetch,diagnostic=()=>{}}){
  const report=(stage,status)=>{try{diagnostic(stage,status)}catch{}};
  const url=new URL(req.url);const action=url.pathname.split("/").pop();
- if(req.method!=="POST"||req.headers.get("origin")!==url.origin||req.headers.get("sec-fetch-site")==="cross-site"||!["login","refresh","logout","request_recovery","change_password","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery","billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","billing_reminder_read","operator_mfa_setup","operator_mfa_verify","provision_owner","tenant_create","tenant_invite","tenant_membership_end","tenant_list","tenant_memberships","tenant_membership_accept","tenant_membership_decline","landlord_qr_status","landlord_qr_generate","landlord_qr_rotate","landlord_qr_revoke","sticker_funding_set","billing_referral_review","sync_reminder_read","property_workspace","property_receipt","property_receipt_list","property_journal_share_read","n5_marketplace_public","n5_marketplace_detail","n6_market_proposal","n6_public_photo","n6_market_ai"].includes(action))return reply(403,{message:"Requête refusée."});
+ if(req.method!=="POST"||req.headers.get("origin")!==url.origin||req.headers.get("sec-fetch-site")==="cross-site"||!["legal_catalog","login","refresh","logout","request_recovery","change_password","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery","billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","billing_reminder_read","operator_mfa_setup","operator_mfa_verify","provision_owner","tenant_create","tenant_invite","tenant_membership_end","tenant_list","tenant_memberships","tenant_membership_accept","tenant_membership_decline","landlord_qr_status","landlord_qr_generate","landlord_qr_rotate","landlord_qr_revoke","sticker_funding_set","billing_referral_review","sync_reminder_read","property_workspace","property_receipt","property_receipt_list","property_journal_share_read","n5_marketplace_public","n5_marketplace_detail","n6_market_proposal","n6_public_photo","n6_market_ai"].includes(action))return reply(403,{message:"Requête refusée."});
  let body;try{const raw=await req.text();if(raw.length>7*1024*1024)throw Error();body=JSON.parse(raw);const archive=action==="property_workspace"&&["n6_backup_media_restore","n6_backup_business_preview","n6_backup_business_restore","n6_backup_n4_restore"].includes(body.operation);if(raw.length>3*1024*1024&&!archive)throw Error();if(raw.length>8192&&!archive&&!(action==="property_workspace"&&["contract_put","proof_put","unit_photo_put","expense_proof_put","n6_attachment_put","n6_rtc_signal"].includes(body.operation)))throw Error();if(body.app_code!=="loyable"||body.action!==action)throw Error()}catch{return reply(400,{message:"Requête refusée."})}
  let api;try{api=new URL(endpoint);if(api.protocol!=="https:"||api.username||api.password||api.search||api.hash||!publicKey)throw Error()}catch{report("config");return reply(503,{message:"Service indisponible."})}
  const c=cookies(req),headers=new Headers(),isLogin=action==="login",remember=isLogin?body.remember_device===true:c.get(names.remember)==="yes";
  let installation=c.get(names.device);if(!uuid.test(installation??""))installation=crypto.randomUUID();
  const input={app_code:"loyable",action,device:{installation_id:installation,platform:"web",label:"Web"},remember_device:remember};
  if(isLogin||action==="request_recovery"){input.identifier=String(body.identifier??"");if(isLogin){input.password=String(body.password??"")}else input.request_note=String(body.request_note??"").slice(0,500)}
+ const legalLocale=locale=>["fr","en","ff-CM","ar"].includes(locale);
+ if(action==="legal_catalog"){
+  if(!legalLocale(body.locale))return reply(400,{message:"Requête refusée."});
+  input.locale=body.locale;
+ }
+ const notice=body.entry_legal_notice;
+ if(isLogin&&notice?.version==="2026-11-v1"&&legalLocale(notice.locale)){
+  input.entry_legal_notice={version:notice.version,locale:notice.locale};
+ }
  if(action==="refresh"){if(!remember||!c.get(names.refresh))return reply(401,{message:"Session expirée."});input.refresh_token=c.get(names.refresh)}
  if(action==="change_password"){input.current_password=String(body.current_password??"");input.new_password=String(body.new_password??"");input.refresh_token=c.get(names.refresh)??""}
  const scoped=["change_password","logout","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery","billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","billing_reminder_read","operator_mfa_setup","operator_mfa_verify","provision_owner","tenant_create","tenant_invite","tenant_membership_end","tenant_list","tenant_memberships","tenant_membership_accept","tenant_membership_decline","landlord_qr_status","landlord_qr_generate","landlord_qr_rotate","landlord_qr_revoke","sticker_funding_set","billing_referral_review","sync_reminder_read","property_workspace","property_receipt","property_receipt_list"].includes(action);if(action==="complete_onboarding_step")input.step=body.step;
@@ -55,6 +64,13 @@ export async function handleBrowserSession(req,{endpoint,publicKey,marketAiSecre
   if(action==="logout"){clear(headers);return reply(upstream.ok?200:401,{signed_out:upstream.ok},headers)}
   if(!upstream.ok){if(action==="refresh"&&(upstream.status===401||upstream.status===403))clear(headers);return reply(upstream.status===429?429:upstream.status===401||upstream.status===403?401:503,{message:"Demande non aboutie."},headers)}
   const j=await upstream.json();
+  if(action==="legal_catalog"){
+   const docs=j.documents;
+   if(!Array.isArray(docs)||![0,2].includes(docs.length)||new Set(docs.map(d=>d?.kind)).size!==docs.length||
+      docs.some(d=>!d||!["terms","privacy"].includes(d.kind)||d.version!=="2026-11-v1"||d.locale!==input.locale||
+       typeof d.body!=="string"||!d.body.trim()||d.body.length>100000))throw Error("invalid legal catalogue");
+   return reply(200,{documents:docs.map(d=>({kind:d.kind,version:d.version,locale:d.locale,body:d.body}))});
+  }
   if(action==="request_recovery")return reply(j.accepted===true?200:503,{accepted:j.accepted===true});
 
 

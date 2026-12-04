@@ -111,6 +111,15 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
   const installation=body.device.installation_id,action=body.action,id=String(body.identifier??"").trim().toUpperCase(),bearer=(req.headers.get("authorization")??"").replace(/^Bearer /i,"");
   let stage="dispatch";
   try{
+   const legalLocales=["fr","en","ff-CM","ar"];
+   if(action==="legal_catalog"){
+    if(!legalLocales.includes(body.locale))return reply(400,{message:"Requête refusée."});
+    const docs=await rest("ly_auth_legal_documents?select=kind,version,locale,body&approved=eq.true&version=eq.2026-11-v1&locale=eq."+enc(body.locale));
+    const complete=Array.isArray(docs)&&docs.length===2&&new Set(docs.map(d=>d?.kind)).size===2&&
+     docs.every(d=>d&&["terms","privacy"].includes(d.kind)&&d.version==="2026-11-v1"&&
+      d.locale===body.locale&&typeof d.body==="string"&&d.body.trim()&&d.body.length<=100000);
+    return reply(200,{documents:complete?docs:[]});
+   }
    if(["operator_mfa_setup","operator_mfa_verify","provision_owner"].includes(action)){
     const {a,d,u}=await verified(bearer,installation);
     if(a.role_code!=="support"||a.password_change_required||(a.role_code!=="owner"&&(!a.discovery_completed||!a.tour_completed))||(await rest("ly_auth_operators?active=eq.true&account_id=eq."+enc(a.id))).length!==1)deny();
@@ -524,7 +533,17 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     const g=await auth("token?grant_type=password",{email:a.auth_alias,password:body.password});
     if(g.user?.id!==a.auth_user_id)deny();const sid=claim(g.access_token,"session_id");if(!uuid.test(sid))deny();
     const rows=await rest("ly_auth_devices?on_conflict=account_id,installation_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:{account_id:a.id,installation_id:installation,session_id:sid,refresh_hash:await hash(g.refresh_token),remember_device:body.remember_device===true,revoked:false}});
-    if(rows?.length!==1)deny();return reply(200,await payload(a,rows[0],g));
+    if(rows?.length!==1)deny();
+    const result=await payload(a,rows[0],g);
+    const notice=body.entry_legal_notice;
+    if(body.device.platform==="web"&&notice?.version==="2026-11-v1"&&legalLocales.includes(notice.locale)){
+     try{
+      if(await rpc("ly_auth_record_entry_notice",{p_account:a.id,p_auth_user:a.auth_user_id,p_session:sid,p_version:notice.version,p_locale:notice.locale})!==true){
+       diagnostic("legal_notice_unconfirmed");
+      }
+     }catch{diagnostic("legal_notice_unconfirmed")}
+    }
+    return reply(200,result);
    }
    if(action==="refresh"){
     if(!validRefresh(body.refresh_token))deny();
