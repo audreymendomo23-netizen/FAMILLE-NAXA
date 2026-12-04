@@ -35,7 +35,9 @@ begin
   if public.ly_n5_listing_visible(listing) then raise exception 'allocation alone publishes';end if;
   select x into r from jsonb_array_elements(public.ly_n5_application(a,o,d,'n5_listing_list','{}')->'rows') x where x->>'id'=listing::text;
   if r->>'publication_access' is distinct from 'paid_allocation' then raise exception 'allocation projection';end if;
-  if public.ly_n5_application(a,o,d,'n5_listing_publish',p)->>'state' is distinct from 'published' or not public.ly_n5_listing_visible(listing) then raise exception 'paid publication';end if;
+  r:=public.ly_n5_application(a,o,d,'n5_listing_publish',p);
+  if r->>'state' is distinct from 'published' then raise exception 'paid publication state: %',coalesce(r->>'state','null');end if;
+  if not public.ly_n5_listing_visible(listing) then raise exception 'paid publication visibility';end if;
   if public.ly_bill_active(o) or not public.ly_bill_free_active(o) or public.ly_n5_application(a,o,d,'n5_provider_search','{}') is not null or exists(select 1 from public.ly_bill_period where org_id=o) then raise exception 'market leaked paid management';end if;
   extra:=public.ly_bill_market_quote(a,o,'extra1','mtn_momo',gen_random_uuid());
   if not exists(select 1 from public.ly_bill_market_intent where id=extra and amount=500 and publications=1 and status='pending') then raise exception 'extra tariff';end if;
