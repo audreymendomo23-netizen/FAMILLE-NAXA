@@ -54,3 +54,21 @@
  .loyable-shell .loyable-header .header-controls .vp-signout span{display:none}
 }
 @media(max-width:360px){.loyable-shell.workspace-shell>.loyable-header{padding-inline:6px;gap:4px}.loyable-shell.workspace-shell>.loyable-header .loyable-brand img{inline-size:96px}}
+
+/* Owner dashboard: viewport-anchored navigation, independent vertical scroll.
+   Explicit geometry keeps the content column reserved even when compact. */
+.loyable-shell.owner-private-shell.workspace-shell{--vp-shell-pad:clamp(16px,4.5vw,64px);--vp-nav-width:232px;box-sizing:border-box;max-inline-size:1440px;padding-inline:var(--vp-shell-pad)}
+.loyable-shell.owner-private-shell.workspace-shell>.loyable-header{background:#f4f4f2;background-image:none;margin-block-end:12px}
+.loyable-shell.owner-private-shell.workspace-shell>.loyable-header::before{display:none}
+:root[data-theme=dark] .loyable-shell.owner-private-shell.workspace-shell>.loyable-header{background:var(--surface)}
+.loyable-shell.owner-private-shell .ok-workspace:has(.vp-nav-compact){--vp-nav-width:72px}
+.loyable-shell.owner-private-shell .ok-workspace .ok-nav{position:fixed;box-sizing:border-box;inset-inline-start:calc(max(0px,(100% - 1440px)/2) + var(--vp-shell-pad));inset-block-start:calc(var(--vp-header-height) + 12px);inline-size:var(--vp-nav-width);block-size:calc(100dvh - var(--vp-header-height) - 24px);max-block-size:none;overflow:auto;overscroll-behavior:contain;z-index:60}
+.loyable-shell.owner-private-shell .ok-workspace{grid-template-columns:var(--vp-nav-width) minmax(0,1fr)}
+.loyable-shell.owner-private-shell .ok-workspace>.ok-content{grid-column:2;min-inline-size:0}
+.loyable-shell.owner-private-shell #ok-property-management{scroll-margin-block-start:calc(var(--vp-header-height) + 16px)}
+@media(max-width:959px){
+ .loyable-shell.owner-private-shell .ok-workspace{grid-template-columns:minmax(0,1fr);padding-block-start:60px}
+ .loyable-shell.owner-private-shell .ok-workspace>.ok-content{grid-column:1}
+ .loyable-shell.owner-private-shell .ok-workspace .ok-nav{inset-inline-start:var(--vp-shell-pad);inset-inline-end:var(--vp-shell-pad);inset-block-start:var(--vp-header-height);inline-size:auto;block-size:58px;max-block-size:58px;overflow-x:auto;overflow-y:hidden}
+ .loyable-shell.owner-private-shell #ok-property-management{scroll-margin-block-start:calc(var(--vp-header-height) + 70px)}
+}
