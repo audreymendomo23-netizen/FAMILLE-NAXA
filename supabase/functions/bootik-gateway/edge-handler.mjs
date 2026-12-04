@@ -1,7 +1,7 @@
 // HTTP boundary shared by isolated tests and Supabase Edge. No privileged fallback.
 const routes=new Set(['login','logout','recovery','refresh','operation','change-password','family-provision','family-pending','onboarding-state','onboarding-step']);
 const central=new Set(['family-provision','family-pending']);
-export function createEdgeHandler({enabled=false,origin='',getService}={}){
+export function createEdgeHandler({enabled=false,origin='',getService=/** @type {()=>Promise<(route:string,body:any,token:string)=>Promise<{status:number,body:any}>>} */(async()=>{throw Error('SERVICE_UNAVAILABLE')})}={}){
  return async request=>{
   const h={'Cache-Control':'no-store','Content-Type':'application/json','X-Content-Type-Options':'nosniff','Vary':'Origin'};
   const reply=(status,body)=>new Response(status===204?null:JSON.stringify(body),{status,headers:h});

@@ -30,7 +30,7 @@ function normalizeMaster(kind,p){
  if(!Number.isInteger(p.terms_days)||p.terms_days<0||p.terms_days>365)throw Error('INVALID_TERMS');
  return {name,phone,email,whatsapp,terms_days:p.terms_days};
 }
-export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb=null,provisionToken=null,legalDocuments=[],requireLegalDocuments=false,authThrottle=null}={}){
+export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb=null,provisionToken=null,legalDocuments=[],requireLegalDocuments=false,authThrottle=/** @type {null|((identifier:string)=>Promise<boolean>)} */(null)}={}){
  const attempts=new Map();
  // Legal content must be provided by the authorized BOOTIK owner, never borrowed from another brand.
  const invalidLegalDocument=d=>!d||!['terms','privacy'].includes(d.kind)||typeof d.version!=='string'||!d.version.trim()||d.version.length>80

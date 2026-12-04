@@ -620,3 +620,7 @@ Assemblage des cinq fichiers exacts depuis les sources canoniques (aucune duplic
 
 ## 04/12/2026 — Correction du banc de qualification
 Run 47316737728, étape Isolated PostgreSQL draft qualification : erreur vérifiée « role service_role does not exist » dans edge-throttle.sql. Le banc supprimait ce rôle de fixture après la recette transactionnelle avant les assertions du nouveau lot. Correction limitée au workflow : conserver service_role NOLOGIN de fixture jusqu'à destruction de la base jetable ; aucune modification des ACL SQL, aucun changement hébergé. Relance de la campagne avec assemblage Deno et throttle.
+
+
+## 04/12/2026 — Correction du typage Deno
+Run 47316949804 : deno check a refusé l'inférence JS de authThrottle=null et de getService sans défaut (TS2322/TS2353). Annotations JSDoc explicites du contrat, fallback getService fermé, aucune désactivation du contrôle de types. Relance conjointe avec correction du rôle de fixture ; aucune modification hébergée.
