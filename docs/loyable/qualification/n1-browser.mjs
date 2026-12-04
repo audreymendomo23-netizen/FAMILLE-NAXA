@@ -151,6 +151,7 @@ try{
  assert.ok(await page.evaluate(()=>!Object.keys(localStorage).some(k=>/token|password|refresh/i.test(k))));
  await page.setViewportSize({width:1280,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.deepEqual(observed.filter(x=>x!=="property_workspace"),["refresh","request_recovery","login","login","change_password","landlord_qr_status","logout"]);assert.equal(observed.filter(x=>x==="property_workspace").length,6);assert.deepEqual(propertyOperations.sort(),["architecture_members","architecture_status","list","n5_listing_list","n5_maintenance_inbox","supervision_tasks"]);
+ // Canonical UI identity is also covered by the compiled asset inventory in CI.
  console.log("LOYABLE_CHROMIUM_AUTH_UI_PASS: responsive FR EN FF, recovery, failed login, password visibility, forced password change, direct owner access, Kanban navigation, marketplace palette, logout; mocked gateway only");
 
  // Separate context: real service worker, no identity or mocked session.
