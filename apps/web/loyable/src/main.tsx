@@ -1,4 +1,4 @@
-import React,{useEffect,useState} from "react";
+import React,{useEffect,useState,useRef} from "react";
 import {createRoot} from "react-dom/client";
 import {login,restore,request,parseSession} from "./session.mjs";
 import {authCopy} from "./auth-copy.mjs";
@@ -13,7 +13,7 @@ import {TenantAccounts,TenantMemberships} from "./tenant-accounts";
 import {PrivateDraftPanel} from "./private-draft-panel";
 import {PropertyWorkspace} from "./property-workspace";
 import {TenantDossiers} from "./tenant-dossiers";
-import {B5Pages,PublicMarketplace} from "./b5-pages";
+import {B5Pages,PublicMarketplace,type OwnerRetryStore} from "./b5-pages";
 import {Marketplace} from "./marketplace";
 import "./b5-pages.css";
 import "./direction-2026.css";
@@ -45,6 +45,7 @@ function OwnerWorkspace({session,locale,roleTitle,subtitle}:{session:any,locale:
  const [overview,setOverview]=useState<{data:any,busy:boolean,error:boolean}>({data:null,busy:true,error:false}),[refresh,R]=useState(0);
  const initial=()=>{const h=window.location.hash.slice(1);return h==="loyable-management"||h==="ok-property-management"?"loyable-housing":(ownerRoutes as readonly string[]).includes(h)?h as OwnerRoute:"loyable-overview"};
  const [route,setRoute]=useState<OwnerRoute>(initial);
+ const retryStore=useRef<OwnerRetryStore>(new Map());
  useEffect(()=>{const sync=()=>setRoute(initial());window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync)},[]);
  const select=(next:OwnerRoute)=>{setRoute(next);if(window.location.hash!=="#"+next)window.location.hash=next;window.scrollTo({top:0,behavior:"auto"});requestAnimationFrame(()=>document.getElementById("vp-owner-title")?.focus({preventScroll:true}))};
  const k=session.organization_id+":"+session.member_id+":"+session.device_id;
@@ -60,11 +61,11 @@ function OwnerWorkspace({session,locale,roleTitle,subtitle}:{session:any,locale:
  </div>
  <div id="loyable-tenants" className="workspace-zone" hidden={route!=="loyable-tenants"}>{route==="loyable-tenants"&&<TenantAccounts key={"tenant:"+k} session={session} locale={locale}/>}</div>
  <div className="workspace-zone" hidden={!["loyable-housing","loyable-finance","loyable-documents"].includes(route)}><PropertyAdvanced key={"advanced:"+k} owner={true} locale={locale} ownerView={route==="loyable-documents"?"documents":route==="loyable-finance"?"finance":"housing"}/></div>
- <div id="loyable-maintenance" className="workspace-zone" hidden={route!=="loyable-maintenance"}>{route==="loyable-maintenance"&&<B5Pages key={"maintenance:"+k} role="owner" locale={locale} ownerPages={["maintenance","missions","geo"]} initialPage="maintenance"/>}</div>
- <div id="loyable-listings" className="workspace-zone" hidden={route!=="loyable-listings"}>{route==="loyable-listings"&&<B5Pages key={"listings:"+k} role="owner" locale={locale} ownerPages={["listings","market"]} initialPage="listings"/>}</div>
+ <div id="loyable-maintenance" className="workspace-zone" hidden={route!=="loyable-maintenance"}>{route==="loyable-maintenance"&&<B5Pages key={"maintenance:"+k} role="owner" locale={locale} retryStore={retryStore.current} ownerPages={["maintenance","missions","geo"]} initialPage="maintenance"/>}</div>
+ <div id="loyable-listings" className="workspace-zone" hidden={route!=="loyable-listings"}>{route==="loyable-listings"&&<B5Pages key={"listings:"+k} role="owner" locale={locale} retryStore={retryStore.current} ownerPages={["listings","market"]} initialPage="listings"/>}</div>
  <div id="loyable-documents" className="workspace-zone" hidden={route!=="loyable-documents"} key={"receipt:"+k}><ReceiptArchive locale={locale} owner={true}/><ReceiptHistory locale={locale} owner={true}/>{route==="loyable-documents"&&<TransverseHub key={"documents:"+k} session={session} locale={locale} ownerTabs={["residual"]}/>}</div>
  <div id="loyable-collaborators" className="workspace-zone" hidden={route!=="loyable-collaborators"}>{route==="loyable-collaborators"&&<OwnerAccounts key={k} session={session} locale={locale}/>}</div>
- <div id="loyable-services" className="workspace-zone" hidden={route!=="loyable-services"}>{route==="loyable-services"&&<><B5Pages key={"services:"+k} role="owner" locale={locale} ownerPages={["geo","missions","messages","cameras"]}/><TransverseHub key={"security:"+k} session={session} locale={locale} ownerTabs={["security"]}/></>}</div>
+ <div id="loyable-services" className="workspace-zone" hidden={route!=="loyable-services"}>{route==="loyable-services"&&<><B5Pages key={"services:"+k} role="owner" locale={locale} retryStore={retryStore.current} ownerPages={["geo","missions","messages","cameras"]}/><TransverseHub key={"security:"+k} session={session} locale={locale} ownerTabs={["security"]}/></>}</div>
  <div id="loyable-assistance" className="workspace-zone" hidden={route!=="loyable-assistance"}>{route==="loyable-assistance"&&<TransverseHub key={"assistance:"+k} session={session} locale={locale} ownerTabs={["notifications","support","faq","assistant"]}/>}</div>
  <div id="loyable-profile" className="workspace-zone" hidden={route!=="loyable-profile"}><BillingPanel key={"billing:"+k} locale={locale} session={session}/>{route==="loyable-profile"&&<><button className="quiet" onClick={()=>select("loyable-collaborators")}>{ownerRouteTitle("loyable-collaborators",locale)}</button><TransverseHub key={"profile:"+k} session={session} locale={locale} ownerTabs={["backup"]}/></>}</div>
  </div></div>
