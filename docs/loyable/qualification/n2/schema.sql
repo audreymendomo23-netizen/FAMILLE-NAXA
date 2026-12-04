@@ -119,7 +119,7 @@ begin
  select * into prior from public.ly_bill_payment where event_id=p_event;
  if found then return prior.intent_id=p_intent and prior.channel=p_channel and prior.provider_ref=p_ref and prior.amount=p_amount and exists(select 1 from public.ly_bill_intent x where x.id=prior.intent_id and x.status='confirmed');end if;
  select * into i from public.ly_bill_intent where id=p_intent for update;
- if not found or i.status<>'pending' or i.amount<>p_amount or i.channel<>p_channel or exists(select 1 from public.ly_bill_payment where channel=p_channel and provider_ref=p_ref) or exists(select 1 from public.ly_bill_market_payment where channel=p_channel and reference=p_ref) then return false;end if;
+ if not found or i.status<>'pending' or i.amount<>p_amount or i.channel<>p_channel or exists(select 1 from public.ly_bill_payment where channel=p_channel and provider_ref=p_ref) or exists(select 1 from public.ly_bill_market_payment where channel=p_channel and reference=p_ref) or exists(select 1 from public.ly_bill_market_declaration where channel=p_channel and reference=p_ref) then return false;end if;
  select * into s from public.ly_bill_subscription where org_id=i.org_id for update;
  if not found or s.quantity_revision<>i.quantity_revision or s.administratively_suspended or (s.valid_until>now() and (s.paid_plan<>i.plan or s.paid_rooms<>i.rooms)) then return false;end if;
  start_at=greatest(now(),coalesce(s.valid_until,now()));finish_at=((start_at at time zone 'Africa/Douala')+case when i.cadence='annual' then interval '1 year' else interval '1 month' end) at time zone 'Africa/Douala';
