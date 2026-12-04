@@ -161,7 +161,7 @@ export async function qualifyN4Remaining({p,tenantP,browser,bulk,w,advanced,prop
  console.log("LOYABLE_N4_CAP22_RENEWAL_BROWSER_PASS");
  await navigate("loyable-finance");await button(advanced,"Journal de trésorerie").click();await field(advanced,"Mois comptable").fill("2026-11");await button(advanced,"Charger le journal").click();
  const create=button(advanced,"Créer un lien comptable temporaire");await create.waitFor();assert.ok(await create.isDisabled());
- await field(advanced,"Je confirme le partage de cet instantané avec mon comptable").check();await create.click();
+ await field(advanced,"Je confirme le partage de ce relevé avec mon comptable").check();await create.click();
  const tokenField=field(advanced,"Copier le lien privé");await tokenField.waitFor();const token=new URL(await tokenField.inputValue()).hash;
  const guest=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block"});try{const gp=await guest.newPage();await gp.goto("https://127.0.0.1:4443/"+token);
  const d=gp.waitForEvent("download");await button(gp,"Télécharger le journal CSV").click();assert.ok((await bytes(await d)).toString().includes("EXP-CATEGORY-BROWSER"));
