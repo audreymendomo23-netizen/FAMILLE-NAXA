@@ -131,6 +131,7 @@ export default function ClientProvisionPanel({api,token}:any){
   {message&&<p role="status">{message}</p>}
   {capabilities===null&&<p>Chargement des applications…</p>}
   {capabilities?.length===0&&!error&&<p>Aucune application n’est ouverte à la création depuis cet espace.</p>}
+  {capabilities!==null&&!error&&<ul aria-label="Disponibilité des créations natives">{Object.entries(names).map(([code,name])=><li key={code}>{name} — {capabilities.some(entry=>entry.code===code)?'Ouverte à la création':'Non ouverte : raccordement ou qualification serveur requis'}</li>)}</ul>}
   {app&&capabilities&&<>
    <label>Application<select value={app} disabled={busy||Boolean(receipt)} onChange={event=>{
     const selected=event.target.value as AppCode;

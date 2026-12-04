@@ -11,6 +11,6 @@ export function pagesStaffProfile(env){
   let role;try{role=JSON.parse(Buffer.from(env.VITE_ADMIN_PUBLIC_KEY.split('.')[1],'base64url').toString('utf8')).role}catch{}
   if(role!=='anon')throw Error('CONTROL_PUBLIC_KEY_REQUIRED');
  }
- // Governance, regional/CRM and financial read backends are installed. Keep uninstalled inventory/client adapters closed.
- return {VITE_CONTROL_DUAL_WORKSPACE:'true',VITE_CONTROL_STAFF_DEFAULT:'true',VITE_CONTROL_FINANCIAL_READS:'true',VITE_CONTROL_MANAGED_PASSWORDS:'true',VITE_CONTROL_STAFF_WORKSPACE:'true',VITE_CONTROL_REGIONAL_WORKSPACE:'true',VITE_CONTROL_STAFF_GOVERNANCE:'true',VITE_CONTROL_INTEGRATION_READS:'false',VITE_CONTROL_NATIVE_CLIENTS:'false',VITE_CONTROL_LOYABLE_PASSWORD_ONLY:'true'};
+ // Inventory and central native provisioning are installed. Product availability remains decided by the authenticated server.
+ return {VITE_CONTROL_DUAL_WORKSPACE:'true',VITE_CONTROL_STAFF_DEFAULT:'true',VITE_CONTROL_FINANCIAL_READS:'true',VITE_CONTROL_MANAGED_PASSWORDS:'true',VITE_CONTROL_STAFF_WORKSPACE:'true',VITE_CONTROL_REGIONAL_WORKSPACE:'true',VITE_CONTROL_STAFF_GOVERNANCE:'true',VITE_CONTROL_INTEGRATION_READS:'true',VITE_CONTROL_NATIVE_CLIENTS:'true',VITE_CONTROL_LOYABLE_PASSWORD_ONLY:'true'};
 }

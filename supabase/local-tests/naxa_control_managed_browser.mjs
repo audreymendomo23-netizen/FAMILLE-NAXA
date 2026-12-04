@@ -36,6 +36,7 @@ try{
   else if(p.endsWith('/naxa_control_staff_admin_snapshot'))data=actor==='admin'?{user_id:app,role:'commercial',active:true,region:'LT',territory:null,apps:[app],manager:null,mandate:null,revision:0}:null;
   else if(p.endsWith('/naxa_control_staff_admin_history'))data=actor==='admin'?[]:null;
   else if(p.endsWith('/naxa_control_integration_inventory'))data=actor==='admin'?{version:1,observed_at:'2026-12-04T00:00:00Z',items:[{product:'WIDEMEET',code:'widemeet',app_id:null,registry_status:'unregistered',native_sources:[{relation:'public.wm_accounts',present:true}],kyc_policy_present:null,central_plan_present:null,ba_mapping_present:null,recent_portfolio_projection:null,native_provision_record_present:null}]}:null;
+  else if(p.endsWith('/naxa-control-client-provision')){assert.equal(actor,'admin');assert.equal(req.headers().authorization,'Bearer admin-aal2-fixture');assert.equal(b.action,'capabilities');data={ok:true,applications:[{code:'naxa-services'}]};}
   else if(p.endsWith('/naxa_control_billing_reconciliation')||p.endsWith('/naxa_control_ba_commissions'))data=[];
   else status=403;
   await route.fulfill({status,headers,body:JSON.stringify(data)});
@@ -57,6 +58,7 @@ try{
  assert.equal(rotations,1);assert.equal(logoutCount,0);
  await login('staff@example.invalid',personal);await page.getByRole('button',{name:'Mes applications',exact:true}).waitFor();
  assert.equal(await page.getByRole('button',{name:'Comptes internes',exact:true}).count(),0);
+ assert.equal(await page.getByRole('button',{name:'Créer un compte client',exact:true}).count(),0);
  if(process.env.STAFF_WORKSPACE==='true'){
   await page.getByRole('button',{name:'Reporting CRM',exact:true}).click();await page.getByRole('heading',{name:'Reporting CRM',exact:true}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Enregistrer l’action'}).isDisabled(),true);
@@ -88,6 +90,12 @@ try{
   await page.getByRole('button',{name:'Commissions BA',exact:true}).click();
   await page.getByText('Aucune commission accessible dans ce registre candidat.',{exact:true}).waitFor();
   }else{for(const name of ['Diagnostic abonnements','Commissions BA'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),0);}
+  if(process.env.CONTROL_NATIVE_CLIENTS==='true'){
+   await page.getByRole('button',{name:'Créer un compte client',exact:true}).click();
+   await page.getByRole('heading',{name:'Création de comptes clients',exact:true}).waitFor();
+   await page.getByRole('list',{name:'Disponibilité des créations natives'}).getByText('NAXA Services — Ouverte à la création',{exact:true}).waitFor();
+   assert.equal(await page.getByRole('list',{name:'Disponibilité des créations natives'}).getByText(/Non ouverte/).count(),3);
+  }
   await page.getByRole('button',{name:'Affectations et historique',exact:true}).click();
   await page.getByRole('option',{name:'Commercial Fixture — commercial'}).waitFor({state:'attached'});
   await page.getByRole('combobox',{name:'Collaborateur',exact:true}).selectOption(app);
