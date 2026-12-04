@@ -53,3 +53,7 @@ M1 : candidat gouvernance d'affectation, territoire, mandat et historique ; M2/M
 
 ## §101 — Backend gouvernance STAFF promu
 M1/M4-B : installation effective du lot gouvernance v7 qualifié (32/32 RLS, 4 RPC), sans activation produit ni compte. M2/M3 : preuves locales 47269496870 et 47230255288. Publication et parcours hébergé STAFF restent ouverts ; voir CONTINUITE.md §101.
+
+
+## §102 — Livraison contrôlée point 2
+Point 1 vert (backend), candidat publication conjointe conditionnée à branche/projet et prérequis. M4-B reste jaune jusqu'à preuve Pages et AAL2 réelle. Modules non installés masqués, recette exacte du profil et rollback explicités.

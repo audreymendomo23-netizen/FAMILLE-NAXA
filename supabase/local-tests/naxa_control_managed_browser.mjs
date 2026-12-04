@@ -78,12 +78,14 @@ try{
  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();
  await login('admin@example.invalid',temporary);await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();
  if(process.env.STAFF_WORKSPACE==='true'){
+  if(process.env.CONTROL_INTEGRATION_READS!=='false'){
   await page.getByRole('button',{name:'Raccordement des solutions',exact:true}).click();
   await page.getByText('Non inscrite',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Diagnostic abonnements',exact:true}).click();
   await page.getByText('Aucune intention accessible dans ce registre. Les produits non raccordés ne sont pas comptabilisés.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Commissions BA',exact:true}).click();
   await page.getByText('Aucune commission accessible dans ce registre candidat.',{exact:true}).waitFor();
+  }else{for(const name of ['Raccordement des solutions','Diagnostic abonnements','Commissions BA'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),0);}
   await page.getByRole('button',{name:'Affectations et historique',exact:true}).click();
   await page.getByRole('option',{name:'Commercial Fixture — commercial'}).waitFor({state:'attached'});
   await page.getByRole('combobox',{name:'Collaborateur',exact:true}).selectOption(app);

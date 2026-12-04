@@ -1,0 +1,10 @@
+import {pagesStaffProfile} from './src/release-profile.mjs';
+import {writeFile} from 'node:fs/promises';
+const flags=pagesStaffProfile(process.env);
+if(flags)Object.assign(process.env,flags);
+const {build}=await import('vite');
+await build();
+if(flags){
+ const sha=process.env.CF_PAGES_COMMIT_SHA??'';
+ await writeFile(new URL('./dist/control-release.json',import.meta.url),JSON.stringify({version:1,profile:'loyable-staff',commit:/^[a-f0-9]{40}$/.test(sha)?sha:null,staff_governance:true,inventory:false,native_clients:false})+'\n');
+}
