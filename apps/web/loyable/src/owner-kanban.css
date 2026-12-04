@@ -115,3 +115,21 @@
 .owner-private-shell .ok-content :is(button,a)[aria-pressed=true]{font-weight:700}
 @media(max-width:600px){.owner-private-shell .ok-content label:has(>input),.owner-private-shell .ok-content label:has(>select),.owner-private-shell .ok-content label:has(>textarea){max-inline-size:100%}.owner-private-shell .ok-content .ok-detail{inline-size:100%;padding:18px}}
 @media(prefers-contrast:more){.owner-private-shell .ok-content :is(input,select,textarea,button){border-width:2px}}
+
+/* VP360 compact navigation and accessible ledger; no global overrides. */
+.owner-private-shell .ok-nav .vp-nav-text{inline-size:auto;min-inline-size:0;font-size:inherit;text-align:start}
+.owner-private-shell .ok-nav .vp-nav-toggle{color:#fff;background:transparent;border:1px solid #ffffff45;display:none;justify-content:center;align-items:center}
+@media(min-width:960px){
+ .owner-private-shell .ok-nav .vp-nav-toggle{display:flex}
+ .owner-private-shell .ok-workspace:has(.vp-nav-compact){grid-template-columns:72px minmax(0,1fr)}
+ .owner-private-shell .vp-nav-compact .vp-nav-text{display:none}
+ .owner-private-shell .vp-nav-compact a{justify-content:center;padding-inline:4px}
+}
+.owner-private-shell .ok-board .ok-columns.ok-list{display:block;overflow-x:auto}
+.owner-private-shell .vp-register{border-collapse:collapse;inline-size:100%;min-inline-size:520px;text-align:start}
+.owner-private-shell .vp-register :is(th,td){text-align:start;padding:10px;border-block-end:1px solid var(--line);vertical-align:middle}
+.owner-private-shell .vp-register th{font-size:var(--vp-font-small);color:var(--muted);font-weight:700}
+.owner-private-shell .vp-register td{font-variant-numeric:tabular-nums}
+.owner-private-shell .vp-register button.ok-item:not(.quiet){min-block-size:44px;padding:8px;border:0;background:transparent}
+.owner-private-shell #vp-owner-title:focus{outline:none}
+.owner-private-shell #vp-owner-title:focus-visible{outline:2px solid var(--vp-focus);outline-offset:4px}
