@@ -12,6 +12,7 @@ on:
       - 'docs/loyable/qualification/marketplace-responsive-review.mjs'
       - '.github/workflows/loyable-marketplace-review.yml'
       - 'docs/loyable/qualification/n1-browser.mjs'
+      - 'docs/loyable/qualification/hosted-web-review.mjs'
 permissions:
   contents: read
 jobs:
@@ -47,4 +48,29 @@ jobs:
         with:
           name: loyable-marketplace-evidence
           path: loyable-marketplace-evidence/
+          if-no-files-found: ignore
+
+  hosted-read-only:
+    if: github.ref_name == 'work/loyable-web-kanban-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build candidate for deployed asset identity comparison
+        run: |
+          bash docs/loyable/qualification/install-web-ci.sh
+          npm --prefix apps/web/loyable --workspaces=false run build
+          apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
+      - name: Hosted public review on actual domain without mocked API or customer mutations
+        run: node docs/loyable/qualification/hosted-web-review.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loyable-hosted-evidence
+          path: loyable-hosted-evidence/
           if-no-files-found: ignore
