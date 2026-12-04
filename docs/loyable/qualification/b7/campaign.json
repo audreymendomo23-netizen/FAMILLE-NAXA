@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "branch": "work/loyable-capitalisation-20261129",
+  "branch": "work/loyable-web-kanban-20261204",
   "required_workflows": [
     "loyable-app-interconnections-ar.yml",
     "loyable-b5-b6-technical.yml",
@@ -29,5 +29,5 @@
     "real external and physical device evidence, B8 excluded",
     "Matrix covers enumerated browser navigation and negative boundary contracts; untested field values, positive stateful sequences and real external dependencies remain separately tracked"
   ],
-  "replay_reason": "02/12/2026 — CTO corrective replay after 15/18 SUCCESS on 2a32a763: donor Web checkout npm E404 pin and native receipt QR mask round-trip guard, preserving exact payload, geometry, M correction and standard detector; same 18 workflows, no assertion weakened."
+  "replay_reason": "04/12/2026 — rejeu des recettes existantes applicatives, techniques et fonctionnelles du parcours bailleur sur la branche courante après correction du premier abonnement, patrimoine et session. Aucun nouveau scénario ni modification des assertions dans ce déclenchement; aucune publication production."
 }

@@ -1,7 +1,7 @@
 name: LOYABLE — validations applicatives interconnexions et arabe
 on:
   push:
-    branches: [work/loyable-capitalisation-20261129]
+    branches: [work/loyable-capitalisation-20261129, work/loyable-web-kanban-20261204]
     paths:
       - 'docs/loyable/qualification/b7/campaign.json'
       - '.github/workflows/loyable-app-interconnections-ar.yml'

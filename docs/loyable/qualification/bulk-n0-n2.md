@@ -173,3 +173,6 @@ B7 replay commun N0–N6 — 30/11/2026 ; manifeste docs/loyable/qualification/b
 B7 replay CAP35/36 — correction ordre restauration et prérequis, qualification numérique et JVM assistant.
 
 B7 replay — CAP35 snapshot coherence and restart, CAP36 numeric report integrity.
+
+
+04/12/2026 — relance B7 des recettes existantes bailleur sur work/loyable-web-kanban-20261204, après correction du parcours première souscription et création du patrimoine. Déclencheurs étendus à la branche actuelle sans modifier les tests. Données isolées; publication et vérification authentifiée hébergée restent distinctes.
