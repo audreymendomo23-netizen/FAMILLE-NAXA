@@ -1,10 +1,10 @@
 -- Candidate N2, isolated test stack only. Never applied to hosted project.
 begin;
-create table public.ly_bill_subscription(org_id uuid primary key references public.ly_auth_orgs(id),valid_until timestamptz,administratively_suspended boolean not null default false,annual_eligible boolean not null default false,quantity_revision bigint not null default 0,room_count integer not null default 0 check(room_count>=0),cadence text not null default 'monthly' check(cadence in ('monthly','annual')),paid_rooms integer not null default 0 check(paid_rooms>=0));
+create table public.ly_bill_subscription(org_id uuid primary key references public.ly_auth_orgs(id),valid_until timestamptz,administratively_suspended boolean not null default false,annual_eligible boolean not null default false,quantity_revision bigint not null default 0,room_count integer not null default 0 check(room_count>=0),cadence text not null default 'monthly' check(cadence in ('monthly','annual')),paid_rooms integer not null default 0 check(paid_rooms>=0),paid_plan text not null default 'legacy' check(paid_plan in ('legacy','access','premium')));
 create table public.ly_bill_quantity_history(id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_bill_subscription(org_id),old_count integer not null,new_count integer not null,actor uuid not null references public.ly_auth_accounts(id),observed_at timestamptz not null default now(),effective_at timestamptz,revision bigint not null,unique(org_id,revision));
-create table public.ly_bill_intent(id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_bill_subscription(org_id),actor uuid not null references public.ly_auth_accounts(id),request_id uuid not null,rooms integer not null check(rooms>0),unit_price integer not null check(unit_price=1000),cadence text not null check(cadence in ('monthly','annual')),amount bigint not null check(amount>0),quantity_revision bigint not null,channel text not null check(channel in ('mtn_momo','orange_money')),created_at timestamptz not null default now(),status text not null default 'pending' check(status in ('pending','confirmed','cancelled','refunded')),unique(org_id,request_id));
+create table public.ly_bill_intent(id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ly_bill_subscription(org_id),actor uuid not null references public.ly_auth_accounts(id),request_id uuid not null,rooms integer not null check(rooms>0),unit_price integer not null check(unit_price in (500,1000)),cadence text not null check(cadence in ('monthly','annual')),amount bigint not null check(amount>0),quantity_revision bigint not null,channel text not null check(channel in ('mtn_momo','orange_money')),created_at timestamptz not null default now(),status text not null default 'pending' check(status in ('pending','confirmed','cancelled','refunded')),unique(org_id,request_id),plan text not null default 'legacy' check(plan in ('legacy','access','premium')),tariff_version text not null default 'legacy-v1' check((plan='legacy' and tariff_version='legacy-v1' and unit_price=1000) or (plan='access' and tariff_version='marginal-v1' and unit_price=500) or (plan='premium' and tariff_version='marginal-v1' and unit_price=1000)));
 create table public.ly_bill_payment(event_id text primary key,intent_id uuid not null unique references public.ly_bill_intent(id),channel text not null,provider_ref text not null,amount bigint not null,confirmed_at timestamptz not null default now(),unique(channel,provider_ref));
-create table public.ly_bill_period(intent_id uuid primary key references public.ly_bill_intent(id),org_id uuid not null references public.ly_bill_subscription(org_id),starts_at timestamptz not null,ends_at timestamptz not null,rooms integer not null,amount bigint not null,check(ends_at>starts_at));
+create table public.ly_bill_period(intent_id uuid primary key references public.ly_bill_intent(id),org_id uuid not null references public.ly_bill_subscription(org_id),starts_at timestamptz not null,ends_at timestamptz not null,rooms integer not null,amount bigint not null,plan text not null default 'legacy' check(plan in ('legacy','access','premium')),tariff_version text not null default 'legacy-v1',check(ends_at>starts_at));
 create table public.ly_bill_reminder(org_id uuid not null references public.ly_bill_subscription(org_id),deadline timestamptz not null,rooms integer not null,amount bigint not null,created_at timestamptz not null default now(),state text not null default 'prepared' check(state in ('prepared','sent','read','cancelled')),primary key(org_id,deadline));
 create table public.ly_bill_referral_code(org_id uuid primary key references public.ly_bill_subscription(org_id),code text not null unique check(code ~ '^LYR-[A-F0-9]{24}$'),revoked boolean not null default false);
 create table public.ly_bill_referral(child_org uuid primary key references public.ly_bill_subscription(org_id),parent_org uuid not null references public.ly_bill_referral_code(org_id),attached_at timestamptz not null default now(),qualified_at timestamptz,review_reason text check(review_reason in ('duplicate_name','duplicate_payer')),invalidated_at timestamptz,first_intent uuid unique references public.ly_bill_intent(id),check(child_org<>parent_org));
@@ -33,19 +33,40 @@ begin
  insert into public.ly_bill_quantity_history(org_id,old_count,new_count,actor,revision) values(p_org,s.room_count,p_count,p_actor,s.quantity_revision+1);
  return true;
 end$$;
-create function public.ly_bill_quote(p_actor uuid,p_org uuid,p_cadence text,p_channel text,p_request uuid) returns uuid language plpgsql security invoker set search_path=pg_catalog,public as $$
-declare s public.ly_bill_subscription%rowtype; existing public.ly_bill_intent%rowtype; out_id uuid;
+-- Versioned tariff approved 04/12/2026. Marginal pricing for explicitly selected new plans.
+create function public.ly_bill_catalog_price(p_tier text,p_units integer,p_cadence text,p_annual_eligible boolean) returns bigint language sql immutable security invoker set search_path=pg_catalog,public as $$
+select case when p_units>0 and p_tier in ('access','premium') and (p_cadence='monthly' or (p_cadence='annual' and p_annual_eligible is true)) then (least(p_units::bigint,5)*500 + least(greatest(p_units::bigint-5,0),15)*400 + least(greatest(p_units::bigint-20,0),30)*300 + greatest(p_units::bigint-50,0)*250) * case p_tier when 'access' then 1 else 2 end * case p_cadence when 'annual' then 10 else 1 end else null end
+$$;
+revoke all on function public.ly_bill_catalog_price(text,integer,text,boolean) from public,anon,authenticated;
+grant execute on function public.ly_bill_catalog_price(text,integer,text,boolean) to service_role;
+
+create function public.ly_bill_plan_amount(p_plan text,p_units integer,p_cadence text,p_annual_eligible boolean) returns bigint language sql immutable security invoker set search_path=pg_catalog,public as $amount$
+select case when p_plan='legacy' and p_units>0 and (p_cadence='monthly' or (p_cadence='annual' and p_annual_eligible is true)) then p_units::bigint*1000*case when p_cadence='annual' then 10 else 1 end else public.ly_bill_catalog_price(p_plan,p_units,p_cadence,p_annual_eligible) end
+$amount$;
+-- Explicit plan quote; no client amount, no automatic repricing of open intents.
+create function public.ly_bill_quote_plan(p_actor uuid,p_org uuid,p_cadence text,p_channel text,p_request uuid,p_plan text) returns uuid language plpgsql security invoker set search_path=pg_catalog,public as $quote$
+declare s public.ly_bill_subscription%rowtype; existing public.ly_bill_intent%rowtype; out_id uuid; chosen text; amount_due bigint;
 begin
- if not public.ly_bill_owner(p_actor,p_org) or p_cadence not in ('monthly','annual') or p_channel not in ('mtn_momo','orange_money') or p_request is null then return null;end if;
+ if not public.ly_bill_owner(p_actor,p_org) or p_cadence is null or p_cadence not in ('monthly','annual') or p_channel is null or p_channel not in ('mtn_momo','orange_money') or p_request is null or (p_plan is not null and p_plan not in ('access','premium')) then return null;end if;
  select * into s from public.ly_bill_subscription where org_id=p_org for update;
  if not found or s.room_count<1 or s.administratively_suspended or p_cadence='annual' and not s.annual_eligible then return null;end if;
+ chosen:=coalesce(p_plan,s.paid_plan);
  select * into existing from public.ly_bill_intent where org_id=p_org and request_id=p_request;
- if found then if existing.cadence=p_cadence and existing.channel=p_channel then return existing.id;else return null;end if;end if;
- -- An unresolved mid-period change cannot silently become an automatic charge.
- if s.valid_until>now() and s.paid_rooms<>s.room_count then return null;end if;
- insert into public.ly_bill_intent(org_id,actor,request_id,rooms,unit_price,cadence,amount,quantity_revision,channel) values(p_org,p_actor,p_request,s.room_count,1000,p_cadence,s.room_count::bigint*1000*case when p_cadence='annual' then 10 else 1 end,s.quantity_revision,p_channel) returning id into out_id;
+ if found then if existing.actor=p_actor and existing.cadence=p_cadence and existing.channel=p_channel and existing.plan=chosen then return existing.id;else return null;end if;end if;
+ -- No implicit mid-period repricing, downgrade, proration or entitlement switch.
+ if s.valid_until>now() and (s.paid_rooms<>s.room_count or chosen<>s.paid_plan) then return null;end if;
+ amount_due:=public.ly_bill_plan_amount(chosen,s.room_count,p_cadence,s.annual_eligible);
+ if amount_due is null then return null;end if;
+ insert into public.ly_bill_intent(org_id,actor,request_id,rooms,unit_price,cadence,amount,quantity_revision,channel,plan,tariff_version)
+ values(p_org,p_actor,p_request,s.room_count,case when chosen='access' then 500 else 1000 end,p_cadence,amount_due,s.quantity_revision,p_channel,chosen,case when chosen='legacy' then 'legacy-v1' else 'marginal-v1' end) returning id into out_id;
  return out_id;
-end$$;
+end$quote$;
+-- Existing callers retain their contract and renew the already settled plan.
+create function public.ly_bill_quote(p_actor uuid,p_org uuid,p_cadence text,p_channel text,p_request uuid) returns uuid language sql security invoker set search_path=pg_catalog,public as $legacy$
+select public.ly_bill_quote_plan(p_actor,p_org,p_cadence,p_channel,p_request,null)
+$legacy$;
+revoke all on function public.ly_bill_plan_amount(text,integer,text,boolean),public.ly_bill_quote_plan(uuid,uuid,text,text,uuid,text) from public,anon,authenticated;
+grant execute on function public.ly_bill_plan_amount(text,integer,text,boolean),public.ly_bill_quote_plan(uuid,uuid,text,text,uuid,text) to service_role;
 create function public.ly_bill_attach(p_actor uuid,p_org uuid,p_code text) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare parent uuid;
 begin
@@ -73,12 +94,12 @@ begin
  select * into i from public.ly_bill_intent where id=p_intent for update;
  if not found or i.status<>'pending' or i.amount<>p_amount or i.channel<>p_channel or exists(select 1 from public.ly_bill_payment where channel=p_channel and provider_ref=p_ref) then return false;end if;
  select * into s from public.ly_bill_subscription where org_id=i.org_id for update;
- if not found or s.quantity_revision<>i.quantity_revision or s.administratively_suspended then return false;end if;
+ if not found or s.quantity_revision<>i.quantity_revision or s.administratively_suspended or (s.valid_until>now() and (s.paid_plan<>i.plan or s.paid_rooms<>i.rooms)) then return false;end if;
  start_at=greatest(now(),coalesce(s.valid_until,now()));finish_at=((start_at at time zone 'Africa/Douala')+case when i.cadence='annual' then interval '1 year' else interval '1 month' end) at time zone 'Africa/Douala';
  insert into public.ly_bill_payment(event_id,intent_id,channel,provider_ref,amount) values(p_event,i.id,p_channel,p_ref,p_amount);
  update public.ly_bill_intent set status='confirmed' where id=i.id;
- insert into public.ly_bill_period values(i.id,i.org_id,start_at,finish_at,i.rooms,i.amount);
- update public.ly_bill_subscription set valid_until=finish_at,paid_rooms=i.rooms,cadence=i.cadence where org_id=i.org_id;
+ insert into public.ly_bill_period(intent_id,org_id,starts_at,ends_at,rooms,amount,plan,tariff_version) values(i.id,i.org_id,start_at,finish_at,i.rooms,i.amount,i.plan,i.tariff_version);
+ update public.ly_bill_subscription set valid_until=finish_at,paid_rooms=i.rooms,cadence=i.cadence,paid_plan=i.plan where org_id=i.org_id;
  update public.ly_bill_reminder set state='cancelled' where org_id=i.org_id and deadline<>finish_at and state in ('prepared','sent');
  update public.ly_bill_quantity_history set effective_at=start_at where org_id=i.org_id and revision=i.quantity_revision and effective_at is null;
  if (select count(*) from public.ly_bill_period where org_id=i.org_id)=1 then
@@ -116,7 +137,7 @@ create function public.ly_bill_prepare_reminders() returns integer language plpg
 declare n integer;
 begin
  update public.ly_bill_reminder r set state='cancelled' where r.state in ('prepared','sent') and not exists(select 1 from public.ly_bill_subscription s join public.ly_auth_orgs o on o.id=s.org_id where s.org_id=r.org_id and o.active and not s.administratively_suspended and s.valid_until=r.deadline and s.valid_until>now());
- insert into public.ly_bill_reminder(org_id,deadline,rooms,amount) select s.org_id,s.valid_until,s.room_count,s.room_count::bigint*1000*case when s.cadence='annual' and s.annual_eligible then 10 else 1 end from public.ly_bill_subscription s join public.ly_auth_orgs o on o.id=s.org_id where o.active and s.valid_until>now() and s.valid_until<=now()+interval '72 hours' and not s.administratively_suspended on conflict(org_id,deadline) do update set state='prepared',rooms=excluded.rooms,amount=excluded.amount where ly_bill_reminder.state='cancelled';
+ insert into public.ly_bill_reminder(org_id,deadline,rooms,amount) select s.org_id,s.valid_until,s.room_count,public.ly_bill_plan_amount(s.paid_plan,greatest(s.room_count,1),case when s.cadence='annual' and s.annual_eligible then 'annual' else 'monthly' end,s.annual_eligible)*case when s.room_count=0 then 0 else 1 end from public.ly_bill_subscription s join public.ly_auth_orgs o on o.id=s.org_id where o.active and s.valid_until>now() and s.valid_until<=now()+interval '72 hours' and not s.administratively_suspended on conflict(org_id,deadline) do update set state='prepared',rooms=excluded.rooms,amount=excluded.amount where ly_bill_reminder.state='cancelled';
  get diagnostics n=row_count;return n;
 end$$;
 create function public.ly_bill_listing_visible(p_id uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $$
@@ -187,7 +208,7 @@ declare result jsonb;
 begin
  if not public.ly_bill_owner(p_actor,p_org) then return '[]'::jsonb;end if;
  update public.ly_bill_reminder r set state='cancelled' where r.org_id=p_org and r.state in ('prepared','sent') and not exists(select 1 from public.ly_bill_subscription s where s.org_id=p_org and not s.administratively_suspended and s.valid_until=r.deadline and s.valid_until>now());
- insert into public.ly_bill_reminder(org_id,deadline,rooms,amount) select org_id,valid_until,room_count,room_count::bigint*1000*case when cadence='annual' and annual_eligible then 10 else 1 end from public.ly_bill_subscription where org_id=p_org and valid_until>now() and valid_until<=now()+interval '72 hours' and not administratively_suspended on conflict(org_id,deadline) do update set state='prepared',rooms=excluded.rooms,amount=excluded.amount where ly_bill_reminder.state='cancelled';
+ insert into public.ly_bill_reminder(org_id,deadline,rooms,amount) select org_id,valid_until,room_count,public.ly_bill_plan_amount(paid_plan,greatest(room_count,1),case when cadence='annual' and annual_eligible then 'annual' else 'monthly' end,annual_eligible)*case when room_count=0 then 0 else 1 end from public.ly_bill_subscription where org_id=p_org and valid_until>now() and valid_until<=now()+interval '72 hours' and not administratively_suspended on conflict(org_id,deadline) do update set state='prepared',rooms=excluded.rooms,amount=excluded.amount where ly_bill_reminder.state='cancelled';
  update public.ly_bill_reminder set state='sent' where org_id=p_org and state='prepared' and deadline>now() and exists(select 1 from public.ly_bill_subscription s where s.org_id=p_org and s.valid_until=deadline and not s.administratively_suspended);
  select coalesce(jsonb_agg(to_jsonb(x) order by x.deadline desc),'[]'::jsonb) into result from (select deadline,rooms,amount,state from public.ly_bill_reminder where org_id=p_org and state in ('sent','read') order by deadline desc limit 24)x;
  return result;
@@ -228,13 +249,6 @@ begin
 end$$;
 revoke all on function public.ly_bill_reminder_inbox(uuid,uuid),public.ly_bill_reminder_read(uuid,uuid,timestamptz),public.ly_bill_record_refund(uuid,text,text,bigint) from public,anon,authenticated;
 grant execute on function public.ly_bill_reminder_inbox(uuid,uuid),public.ly_bill_reminder_read(uuid,uuid,timestamptz),public.ly_bill_record_refund(uuid,text,text,bigint) to service_role;
--- Versioned tariff approved 04/12/2026. Candidate catalogue calculator only.
--- Legacy settlement remains unchanged until versioned tier intent and entitlement integration qualify.
-create function public.ly_bill_catalog_price(p_tier text,p_units integer,p_cadence text,p_annual_eligible boolean) returns bigint language sql immutable security invoker set search_path=pg_catalog,public as $$
-select case when p_units>0 and p_tier in ('access','premium') and (p_cadence='monthly' or (p_cadence='annual' and p_annual_eligible is true)) then (least(p_units::bigint,5)*500 + least(greatest(p_units::bigint-5,0),15)*400 + least(greatest(p_units::bigint-20,0),30)*300 + greatest(p_units::bigint-50,0)*250) * case p_tier when 'access' then 1 else 2 end * case p_cadence when 'annual' then 10 else 1 end else null end
-$$;
-revoke all on function public.ly_bill_catalog_price(text,integer,text,boolean) from public,anon,authenticated;
-grant execute on function public.ly_bill_catalog_price(text,integer,text,boolean) to service_role;
 -- Candidate policy primitive, NOT the production entitlement or a publication authorization.
 -- Caller must resolve managed units, distinct active tenants, prior paid history and suspension from trusted state under lock.
 create function public.ly_bill_free_candidate(p_managed_units integer,p_active_tenants integer,p_ever_paid boolean,p_suspended boolean) returns boolean language sql immutable security invoker set search_path=pg_catalog,public as $$
@@ -244,9 +258,9 @@ revoke all on function public.ly_bill_free_candidate(integer,integer,boolean,boo
 grant execute on function public.ly_bill_free_candidate(integer,integer,boolean,boolean) to service_role;
 -- Never treat FREE, unknown tier, inactive or suspended as a paid service entitlement.
 -- Candidate primitive: existing N5 paid-only guards remain in force.
-create function public.ly_bill_services_candidate(p_tier text,p_paid_active boolean,p_suspended boolean) returns boolean language sql immutable security invoker set search_path=pg_catalog,public as $
+create function public.ly_bill_services_candidate(p_tier text,p_paid_active boolean,p_suspended boolean) returns boolean language sql immutable security invoker set search_path=pg_catalog,public as $$
 select coalesce(p_tier in ('access','premium') and p_paid_active is true and p_suspended is false,false)
-$;
+$$;
 revoke all on function public.ly_bill_services_candidate(text,boolean,boolean) from public,anon,authenticated;
 grant execute on function public.ly_bill_services_candidate(text,boolean,boolean) to service_role;
 commit;

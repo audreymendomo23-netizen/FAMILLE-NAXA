@@ -30,7 +30,7 @@ private val billingCopy=mapOf(
  var data by remember{mutableStateOf<JSONObject?>(null)}
  var intent by remember{mutableStateOf<JSONObject?>(null)}
  var code by remember(initialReferral){mutableStateOf(initialReferral)};var mine by remember{mutableStateOf("")}
- var cadence by remember{mutableStateOf("monthly")};var channel by remember{mutableStateOf("mtn_momo")}
+ var plan by remember{mutableStateOf("")};var cadence by remember{mutableStateOf("monthly")};var channel by remember{mutableStateOf("mtn_momo")}
  var reference by remember{mutableStateOf("")};var payer by remember{mutableStateOf("")};var occurred by remember{mutableStateOf("")}
  val details=if(locale=="en")listOf("Referral history","Pending","Qualified","Under review","Invalidated","Mark as read","Read","Monthly","Annual") else if(locale=="ff-CM")listOf("Aslol ballal","Faddu","Tabbitinaama","Ena ƴeewtee","Ittinaama","Maandee jaŋngaama","Jaŋngaama","Lewru","Hitaande") else listOf("Historique des filleuls","En attente","Qualifié","En vérification","Invalidé","Marquer comme lu","Lu","Mensuel","Annuel")
  val declaration=when(locale){"en"->listOf("Payment reference","Payer phone number","Payment time (Douala, YYYY-MM-DD HH:mm)","Submit declaration");"ff-CM"->listOf("Innol joɓdi","Limoore telefoon","Waktu joɓdi (Douala, YYYY-MM-DD HH:mm)","Neldu hollirde");else->listOf("Référence du paiement","Numéro du payeur","Date et heure du paiement (Douala, AAAA-MM-JJ HH:mm)","Déclarer le paiement")}
@@ -66,7 +66,7 @@ private val billingCopy=mapOf(
    try{
     val r=withContext(Dispatchers.IO){api.billing(s,name,body)}
     when(name){
-     "billing_status"->{data=r;if(!r.optBoolean("active"))mine=""}
+     "billing_status"->{data=r;plan="";requestId=null;intent=null;if(!r.optBoolean("active"))mine=""}
      "billing_create_intent"->intent=r.getJSONObject("intent")
      "billing_declare_credit"->{intent=intent?.let{JSONObject(it.toString()).put("status",r.getString("status"))};reference="";payer="";occurred="";data=withContext(Dispatchers.IO){api.billing(s,"billing_status")}}
      "billing_referral_code"->mine=if(r.optBoolean("active"))r.getString("code") else ""
@@ -95,11 +95,19 @@ private val billingCopy=mapOf(
   if(!d.optBoolean("configured"))Text(t[17])else{
    Text(if(d.optBoolean("active"))t[5]else t[6]);Text(t[2]+" : "+d.getInt("rooms"));Text(t[3]+" : "+money(d.getLong("monthly_amount")));Text(t[4]+" : "+if(d.isNull("valid_until"))"—" else d.getString("valid_until"))
    Text(t[7],style=MaterialTheme.typography.titleMedium)
+   if(d.optString("catalogue_version")=="marginal-v1"){
+    Text(when(locale){"en"->"Plan";"ar"->"الباقة";"ff-CM"->"Joɓdi";else->"Formule"})
+    listOf("","access","premium").filter{it.isEmpty()||!d.optBoolean("active")||it==d.optString("paid_plan")}.forEach{choice->
+     Row(verticalAlignment=Alignment.CenterVertically){RadioButton(plan==choice,{plan=choice;requestId=null;intent=null},enabled=!busy);Text(if(choice.isEmpty())d.optString("paid_plan","—").uppercase() else choice.uppercase())}
+    }
+    val quote=d.optJSONObject("plan_quotes")?.optJSONObject(plan)
+    if(plan.isNotEmpty()&&quote!=null&&!quote.isNull(cadence))Text(money(quote.getLong(cadence)))
+   }
    Row(verticalAlignment=Alignment.CenterVertically){RadioButton(cadence=="monthly",{cadence="monthly";requestId=null;intent=null},enabled=!busy);Text(t[8]);if(!d.isNull("annual_amount")){RadioButton(cadence=="annual",{cadence="annual";requestId=null;intent=null},enabled=!busy);Text(t[9])}}
    Row(verticalAlignment=Alignment.CenterVertically){RadioButton(channel=="mtn_momo",{channel="mtn_momo";requestId=null;intent=null},enabled=!busy);Text("MTN MoMo");RadioButton(channel=="orange_money",{channel="orange_money";requestId=null;intent=null},enabled=!busy);Text("Orange Money")}
    Button(enabled=!busy&&d.getInt("rooms")>0&&!d.optBoolean("suspended"),onClick={
     val id=requestId?:UUID.randomUUID().toString().also{requestId=it}
-    action("billing_create_intent",JSONObject().put("request_id",id).put("cadence",cadence).put("channel",channel))
+    action("billing_create_intent",JSONObject().put("request_id",id).put("cadence",cadence).put("channel",channel).apply{if(plan.isNotEmpty()&&d.optString("catalogue_version")=="marginal-v1")put("plan",plan)})
    }){Text(t[10])}
    intent?.let{i->Text(money(i.getLong("amount"))+" — "+if(i.getString("status")=="pending")t[11] else i.getString("status"));if(i.getString("status")=="pending"){
     Text(t[12]);OutlinedTextField(reference,{reference=it.uppercase().take(100)},label={Text(declaration[0])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("billing-reference"))

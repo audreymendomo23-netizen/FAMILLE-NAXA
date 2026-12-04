@@ -9,10 +9,14 @@ export async function handleBillingAction({action,body,account:a,rpc,rest,reply,
  const org=a.org_id,scope={p_actor:a.id,p_org:org};
  if(!await rpc("ly_bill_owner",scope))deny();
  if(action==="billing_status"){
-  const rows=await rest("ly_bill_subscription?org_id=eq."+enc(org)+"&select=room_count,paid_rooms,cadence,annual_eligible,valid_until,administratively_suspended");
+  const rows=await rest("ly_bill_subscription?org_id=eq."+enc(org)+"&select=room_count,paid_rooms,cadence,annual_eligible,valid_until,administratively_suspended,paid_plan");
   const sub=rows[0];
   if(!sub)return reply(200,{configured:false,active:false});
   const active=await rpc("ly_bill_active",{p_org:org});
+  const price=async(plan,cadence)=>sub.room_count>0?await rpc("ly_bill_plan_amount",{p_plan:plan,p_units:sub.room_count,p_cadence:cadence,p_annual_eligible:sub.annual_eligible}):0;
+  const currentPlan=sub.paid_plan??"legacy";
+  const monthly=await price(currentPlan,"monthly"),annual=sub.annual_eligible?await price(currentPlan,"annual"):null;
+  const quotes={access:{monthly:await price("access","monthly"),annual:sub.annual_eligible?await price("access","annual"):null},premium:{monthly:await price("premium","monthly"),annual:sub.annual_eligible?await price("premium","annual"):null}};
   const history=await rest("ly_bill_period?org_id=eq."+enc(org)+"&select=starts_at,ends_at,rooms,amount&order=starts_at.desc&limit=24");
   const refs=await rest("ly_bill_referral?parent_org=eq."+enc(org)+"&select=child_org,qualified_at,attached_at,first_intent,review_reason,invalidated_at&order=attached_at.desc");
   const members=[];for(const r of refs){const names=await rest("ly_auth_orgs?id=eq."+enc(r.child_org)+"&select=name");const first=r.first_intent?(await rest("ly_bill_intent?id=eq."+enc(r.first_intent)+"&org_id=eq."+enc(r.child_org)+"&select=cadence,status"))[0]:null;members.push({name:names[0]?.name??"—",attached_at:r.attached_at,qualified_at:r.qualified_at,cadence:first?.cadence??null,state:r.invalidated_at||first?.status==="refunded"?"invalidated":r.review_reason?"review":r.qualified_at?"qualified":"pending"})}
@@ -21,14 +25,16 @@ export async function handleBillingAction({action,body,account:a,rpc,rest,reply,
   const eligible=members.filter(r=>r.state==="qualified").length;
   const allocated=new Set(rewards.flatMap(r=>r.child_orgs??[]));const progress=refs.filter(r=>r.qualified_at&&!r.invalidated_at&&!r.review_reason&&!allocated.has(r.child_org)).length;
   const publicRewards=rewards.map(({child_orgs,...r})=>r);
-  return reply(200,{configured:true,active:active===true,rooms:sub.room_count,paid_rooms:sub.paid_rooms,monthly_amount:sub.room_count*1000,annual_amount:sub.annual_eligible?sub.room_count*10000:null,valid_until:sub.valid_until,cadence:sub.cadence,suspended:sub.administratively_suspended,history,referrals:{attached:refs.length,qualified:eligible,progress,members,rewards:publicRewards},reminders});
+  return reply(200,{configured:true,active:active===true,rooms:sub.room_count,paid_rooms:sub.paid_rooms,paid_plan:currentPlan,catalogue_version:"marginal-v1",plan_quotes:quotes,monthly_amount:monthly,annual_amount:annual,valid_until:sub.valid_until,cadence:sub.cadence,suspended:sub.administratively_suspended,history,referrals:{attached:refs.length,qualified:eligible,progress,members,rewards:publicRewards},reminders});
  }
  if(action==="billing_reminder_read"){if(typeof body.deadline!=="string"||!Number.isFinite(Date.parse(body.deadline)))deny();const read=await rpc("ly_bill_reminder_read",{...scope,p_deadline:new Date(body.deadline).toISOString()});return reply(read===true?200:409,{read:read===true})}
  if(action==="billing_create_intent"){
   if(!uuid.test(body.request_id??"")||!["monthly","annual"].includes(body.cadence)||!["mtn_momo","orange_money"].includes(body.channel))deny();
-  const id=await rpc("ly_bill_quote",{...scope,p_cadence:body.cadence,p_channel:body.channel,p_request:body.request_id});
+  if(body.plan!==undefined&&!["access","premium"].includes(body.plan))deny();
+  const quote={...scope,p_cadence:body.cadence,p_channel:body.channel,p_request:body.request_id};
+  const id=body.plan===undefined?await rpc("ly_bill_quote",quote):await rpc("ly_bill_quote_plan",{...quote,p_plan:body.plan});
   if(!uuid.test(id??""))return reply(409,{message:"Renouvellement indisponible."});
-  const rows=await rest("ly_bill_intent?id=eq."+enc(id)+"&org_id=eq."+enc(org)+"&select=id,rooms,unit_price,cadence,amount,channel,status");
+  const rows=await rest("ly_bill_intent?id=eq."+enc(id)+"&org_id=eq."+enc(org)+"&select=id,rooms,unit_price,cadence,amount,channel,status,plan,tariff_version");
   if(rows.length!==1)deny();
   return reply(200,{intent:rows[0]});
  }

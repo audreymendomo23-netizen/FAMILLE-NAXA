@@ -122,5 +122,28 @@ do $$declare u integer;t integer;begin
  if not public.ly_bill_services_candidate('access',true,false) or not public.ly_bill_services_candidate('premium',true,false) or public.ly_bill_services_candidate('free',true,false) or public.ly_bill_services_candidate('unknown',true,false) or public.ly_bill_services_candidate(null,true,false) or public.ly_bill_services_candidate('access',false,false) or public.ly_bill_services_candidate('premium',true,true) or public.ly_bill_services_candidate('access',null,false) or public.ly_bill_services_candidate('premium',true,null) then raise exception 'NAXA SERVICES entitlement bypass';end if;
  if has_function_privilege('anon','public.ly_bill_services_candidate(text,boolean,boolean)','execute') or has_function_privilege('authenticated','public.ly_bill_services_candidate(text,boolean,boolean)','execute') then raise exception 'services ACL';end if;
 end$$;
+
+-- Explicit marginal quote, immutable settlement, scope and incompatible concurrent plan.
+do $plans$declare o uuid:=gen_random_uuid();a uuid:=gen_random_uuid();u uuid:=gen_random_uuid();q uuid;other uuid;rid uuid:=gen_random_uuid();foreign_actor uuid;begin
+ insert into auth.users(id) values(u);
+ insert into public.ly_auth_orgs(id,name) values(o,'Plan fixture');
+ insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code,password_change_required,discovery_completed,tour_completed,accepted_legal_documents) values(a,u,'LY-PLANFIX','planfixture@example.invalid',o,'Plan fixture','owner',false,true,true,array['terms:2026-11-v1','privacy:2026-11-v1']);
+ insert into public.ly_bill_subscription(org_id,room_count,annual_eligible) values(o,6,true);
+ select actor into foreign_actor from f where idx=1;
+ if public.ly_bill_quote_plan(foreign_actor,o,'monthly','mtn_momo',gen_random_uuid(),'access') is not null or public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',gen_random_uuid(),'free') is not null then raise exception 'plan quote scope';end if;
+ q:=public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',rid,'access');
+ other:=public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',gen_random_uuid(),'premium');
+ if q is null or other is null or public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',rid,'access') is distinct from q or public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',rid,'premium') is not null then raise exception 'plan idempotence';end if;
+ if not exists(select 1 from public.ly_bill_intent where id=q and plan='access' and tariff_version='marginal-v1' and amount=2900 and unit_price=500) then raise exception 'plan snapshot';end if;
+ if public.ly_bill_confirm(q,'plan-wrong-amount','mtn_momo','PLANWRONG01',3000) or not public.ly_bill_confirm(q,'plan-access-confirm','mtn_momo','PLANACCESS01',2900) then raise exception 'plan settlement';end if;
+ if public.ly_bill_confirm(other,'plan-racing-premium','mtn_momo','PLANPREMIUM01',5800) or public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',gen_random_uuid(),'premium') is not null then raise exception 'incompatible midperiod plan';end if;
+ if not exists(select 1 from public.ly_bill_subscription where org_id=o and paid_plan='access' and paid_rooms=6) or not exists(select 1 from public.ly_bill_period where intent_id=q and plan='access' and tariff_version='marginal-v1' and amount=2900) then raise exception 'settled plan persistence';end if;
+ q:=public.ly_bill_quote(a,o,'annual','orange_money',gen_random_uuid());
+ if not exists(select 1 from public.ly_bill_intent where id=q and amount=29000 and plan='access') then raise exception 'legacy caller renews settled plan';end if;
+ update public.ly_bill_subscription set valid_until=now()+interval '24 hours' where org_id=o;
+ perform public.ly_bill_prepare_reminders();
+ if not exists(select 1 from public.ly_bill_reminder where org_id=o and amount=2900) then raise exception 'plan reminder price';end if;
+ if has_function_privilege('authenticated','public.ly_bill_quote_plan(uuid,uuid,text,text,uuid,text)','execute') or has_function_privilege('anon','public.ly_bill_quote_plan(uuid,uuid,text,text,uuid,text)','execute') then raise exception 'plan ACL';end if;
+end$plans$;
 rollback;
 select 'LOYABLE_N2_POSTGRES_PASS: server clock, quote snapshot, idempotent settlement, suspension, visibility, referral threshold, reward, reminder and ACL' as proof;
