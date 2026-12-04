@@ -43,6 +43,16 @@ jobs:
           psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -f docs/bootik-n0/isolation.sql -f docs/bootik-n0/operations.sql
           dropdb -h localhost -U postgres bootik_release_candidate
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'drop role bootik_runtime, bootik_security_runtime, bootik_provision_runtime, bootik_payment_runtime, bootik_refund_runtime; drop role service_role;'
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.5.6
+      - name: Qualify assembled Edge bundle in Deno
+        run: |
+          set -euo pipefail
+          node docs/bootik-n0/assemble-edge.mjs "$RUNNER_TEMP/bootik-edge"
+          cp docs/bootik-n0/edge-deno-probe.ts "$RUNNER_TEMP/bootik-edge/probe.ts"
+          deno check "$RUNNER_TEMP/bootik-edge/index.ts"
+          deno run "$RUNNER_TEMP/bootik-edge/probe.ts"
       - name: Isolated PostgreSQL draft qualification
         env:
           PGPASSWORD: test
