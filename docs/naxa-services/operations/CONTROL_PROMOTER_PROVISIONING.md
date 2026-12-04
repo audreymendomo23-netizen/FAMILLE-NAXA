@@ -25,3 +25,7 @@ PostgreSQL 17.12, environnement local jetable. Le test charge le bootstrap de co
 Le test vérifie l’habilitation et les ACL, l’idempotence de la réservation et la finalisation, l’isolation d’un autre opérateur, le refus de changement des données, l’absence de divulgation de secrets, l’atomicité en cas d’échec d’audit, deux organisations indépendantes avec promoteurs et sites natifs, la rotation du mot de passe initial et l’absence d’acceptation présaisie. Marqueur terminal `NAXA_SERVICES_CONTROL_PROMOTER_SQL_PASS`.
 
 Le catalogue hébergé consulté était dépourvu de RPC centrale de création de promoteur. Le raccordement du serveur My NAXA, l’essai Auth Admin et la première connexion réelle après validation de la version approuvée des documents restent à qualifier. Aucun déploiement et aucune écriture dans le projet hébergé.
+
+
+## 04/12/2026 — État hébergé après mandat transverse
+La migration naxa_control_naxa_services_promoter_adapter_v1 est installée sur FAMILLE-NAXA ; 3 RPC service_role uniquement, registre RLS. Recette SQL hébergée CONTROL_HOSTED_SQL_INVENTORY_AND_NS_PASS_ROLLBACK confirmée dans MY NAXA §106 : réserve, rejeu, liaison promoteur/site et rotation obligatoire, annulation intégrale. Fonction naxa-control-client-provision v1 active, NAXA SERVICES seul adaptateur autorisé côté serveur ; interface MY NAXA publiée 70682140. VERT technique SQL ; JAUNE Auth Admin et première connexion réelles, aucune identité de test durable ni abonnement activé. Ne pas confondre cette qualification avec une création effective de client.
