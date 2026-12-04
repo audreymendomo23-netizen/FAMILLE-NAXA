@@ -1,5 +1,8 @@
 # BOOTIK — Document de continuité V1.1
 
+## Gouvernance permanente du chantier de raccordement MY NAXA / BOOTIK — 04/12/2026
+Le fondateur autorise le Cloud Infrastructure & Platform Engineering Lead — SRE sur BOOTIK en complément du Chief Integration Architect & Senior Full-Stack Engineering Lead transverse. Règle de clôture obligatoire pour toute IA : auditer le point traité, identifier le rôle le plus expert, comparer le périmètre des actions nécessaires au mandat actif, indiquer couverture intégrale/partielle/hors mandat et décision de maintien ou demande explicite d'autorisation. Ne pas redemander un accord déjà donné ; aucune dépense, nouvelle souscription payante, modification DNS, migration de production non validée ni extension métier sans accord spécifique. Référence normative : [MY NAXA — gouvernance d'exécution](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/work/naxa-control-20261203/docs/naxa-control/CONTINUITE.md). Tests existants et preuves avant vert.
+
 > **Date de référence :** 21 novembre 2026  
 > **Statut :** décisions métier structurantes validées ; spécification V1.1 figée pour la conception ; implémentation non attestée par ce document.  
 > **Document associé :** [Cahier des charges BOOTIK V1.1](BOOTIK_CAHIER_DES_CHARGES_V1.1.md)  
@@ -565,3 +568,7 @@ Le candidat 1a455291 réussit les cinq jobs du [run 46193377285](https://github.
 
 ## 04/12/2026 — Raccordement transverse MY NAXA
 Audit branche be45900d : /family-provision, /family-pending, rotation et garde légale disponibles en candidat. Le transport central exige BOOTIK_PROVISION_ORIGIN (origine HTTPS du serveur natif), BOOTIK_FAMILY_PROVISION_TOKEN, et connexion BOOTIK_PROVISION_DATABASE_URL du serveur avec droits restreints. Aucune preuve de serveur hébergé ni de configuration des secrets ; pas de création de client ou de déploiement fictif. ROUGE transport hébergé, JAUNE contrat candidat ; poursuivre qualification serveur et première connexion sans altérer le métier ERP. Aucun code BOOTIK modifié dans cette passe.
+
+
+## 04/12/2026 — Audit SRE initial autorisé
+Lecture effective de apps/server/bootik/index.mjs, package.json, apps/web/bootik/src/main.tsx et .github/workflows/bootik-n0.yml : serveur Node HTTP + pg 8.16.3, CI Node 22/PostgreSQL 17, écoute 127.0.0.1:PORT (8787 par défaut), donc nécessite un frontal/proxy HTTPS ou une adaptation explicite de l'interface d'écoute selon runtime choisi. Le frontend VITE_BOOTIK_API_URL ne prouve aucun endpoint hébergé (CI en localhost). Trois pools distincts : BOOTIK_DATABASE_URL, BOOTIK_SECURITY_DATABASE_URL, BOOTIK_PROVISION_DATABASE_URL. Le serveur doit recevoir BOOTIK_FAMILY_PROVISION_TOKEN, BOOTIK_LEGAL_DOCUMENTS_JSON et BOOTIK_WEB_ORIGIN ; vérifier configuration sans révéler valeurs, aucun secret public. Hébergement réel et configuration non attestés. Aucun changement applicatif, DNS, service ou coût engagé. Mandat SRE couvre l'audit et la préparation technique ; validation spécifique requise si dépense, changement DNS ou migration production non validée. Prochaine étape : inventaire des hébergements existants et qualification de l'origine HTTPS, choix du runtime compatible sans élargir le métier. ROUGE infrastructure native, JAUNE candidat. 
