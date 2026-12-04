@@ -1,0 +1,40 @@
+// Deterministic release candidate assembled from the existing qualified SQL order.
+import {readFileSync} from 'node:fs';
+const files=[
+  "supabase/drafts/bootik_v1.sql",
+  "supabase/drafts/bootik_operations.sql",
+  "supabase/drafts/bootik_auth.sql",
+  "docs/bootik-n0/runtime-grants.sql",
+  "supabase/drafts/bootik_payments.sql",
+  "docs/bootik-n0/payment-grants.sql",
+  "supabase/drafts/bootik_stock_events.sql",
+  "docs/bootik-n0/stock-event-grants.sql",
+  "supabase/drafts/bootik_finance.sql",
+  "supabase/drafts/bootik_management.sql",
+  "supabase/drafts/bootik_people.sql",
+  "supabase/drafts/bootik_credit.sql",
+  "supabase/drafts/bootik_returns.sql",
+  "supabase/drafts/bootik_loyalty.sql",
+  "supabase/drafts/bootik_staff.sql",
+  "supabase/drafts/bootik_engagement.sql"
+];
+const roles=new Set(["bootik_runtime","bootik_security_runtime","bootik_provision_runtime","bootik_payment_runtime","bootik_refund_runtime"]);
+const seen=new Set();
+const parts=files.map(path=>{
+ let sql=readFileSync(new URL('../../'+path,import.meta.url),'utf8');
+ if(path.startsWith('supabase/drafts/')){
+  if((sql.match(/^begin;\s*$/gmi)||[]).length!==1||(sql.match(/^commit;\s*$/gmi)||[]).length!==1)throw Error('Unexpected transaction: '+path);
+  sql=sql.replace(/^begin;\s*$/mi,'').replace(/^commit;\s*$/mi,'');
+ }else{
+  sql=sql.replace(/^create role (bootik_[a-z_]+) login password '[^']+';\s*$/gmi,(_,role)=>{
+   if(!roles.has(role)||seen.has(role))throw Error('Unexpected role: '+role);
+   seen.add(role);
+   return 'create role '+role+' nologin nosuperuser nocreatedb nocreaterole noinherit noreplication nobypassrls;';
+  });
+ }
+ if(/^\s*(?:create|alter)\s+role\s+.*\bpassword\b/im.test(sql)||/bootik-[a-z-]*test-only/i.test(sql))throw Error('Fixture credential found in '+path);
+ return '-- Source: '+path+'\n'+sql;
+});
+if(seen.size!==roles.size)throw Error('Role set changed');
+const checks=readFileSync(new URL('./production-isolation.sql',import.meta.url),'utf8');
+process.stdout.write('begin;\n'+parts.join('\n\n')+'\n'+checks+'\ncommit;\n');
