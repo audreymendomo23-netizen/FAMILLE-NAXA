@@ -1,0 +1,26 @@
+/* Vision Produit 360° v1 — opt-in, brand-independent, no global reset.
+ * Each application supplies its own licensed fonts, semantic colors and logo.
+ */
+[data-vision-product="360"]{
+ --vp-font-body:var(--vp-brand-font,inherit);
+ --vp-font-heading:var(--vp-brand-heading,var(--vp-font-body));
+ --vp-font-body-size:0.9375rem;--vp-font-small:0.8125rem;--vp-font-label:0.875rem;
+ --vp-font-page:clamp(1.625rem,2.2vw,2rem);--vp-font-section:1.25rem;--vp-font-metric:clamp(1.75rem,3vw,2.75rem);
+ --vp-weight-body:450;--vp-weight-label:600;--vp-weight-heading:750;
+ --vp-line-body:1.55;--vp-line-heading:1.2;
+ --vp-space-1:4px;--vp-space-2:8px;--vp-space-3:12px;--vp-space-4:16px;--vp-space-6:24px;--vp-space-8:32px;
+ --vp-radius:4px;--vp-radius-panel:6px;--vp-target:44px;
+ --vp-motion-fast:150ms;--vp-motion-standard:180ms;--vp-motion-panel:220ms;--vp-motion-ease:cubic-bezier(.2,.7,.2,1);
+ font-family:var(--vp-font-body);font-size:var(--vp-font-body-size);font-weight:var(--vp-weight-body);line-height:var(--vp-line-body);
+}
+[data-vision-product="360"] :is(h1,h2,h3,h4){font-family:var(--vp-font-heading);font-weight:var(--vp-weight-heading);line-height:var(--vp-line-heading)}
+[data-vision-product="360"] h1{font-size:var(--vp-font-page)}
+[data-vision-product="360"] h2{font-size:var(--vp-font-section)}
+[data-vision-product="360"] h3{font-size:1rem}
+[data-vision-product="360"] :is(button,input,select,textarea){font-family:inherit;font-size:inherit}
+[data-vision-product="360"] :is(button,input:not([type=checkbox]):not([type=radio]),select){min-block-size:var(--vp-target)}
+[data-vision-product="360"] .vp-metric{font-size:var(--vp-font-metric);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+[data-vision-product="360"] :focus-visible{outline:2px solid var(--vp-focus,currentColor);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ [data-vision-product="360"],[data-vision-product="360"] *,[data-vision-product="360"] *::before,[data-vision-product="360"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
