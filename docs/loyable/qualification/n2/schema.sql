@@ -114,14 +114,14 @@ end$$;
 create function public.ly_bill_confirm(p_intent uuid,p_event text,p_channel text,p_ref text,p_amount bigint) returns boolean language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare i public.ly_bill_intent%rowtype;s public.ly_bill_subscription%rowtype;prior public.ly_bill_payment%rowtype;start_at timestamptz;finish_at timestamptz;parent uuid;children uuid[];w integer;review text;child_name text;payer_phone text;
 begin
- if p_event is null or length(p_event) not between 6 and 160 or p_ref is null or p_ref !~ '^[A-Z0-9]{6,100}$' or p_amount is null or p_amount<=0 then return false;end if;
+ if p_intent is null or p_channel is null or p_channel not in ('mtn_momo','orange_money') or p_event is null or length(p_event) not between 6 and 160 or p_ref is null or p_ref !~ '^[A-Z0-9]{6,100}$' or p_amount is null or p_amount<=0 then return false;end if;
  perform pg_advisory_xact_lock(237,2202);
  select * into prior from public.ly_bill_payment where event_id=p_event;
  if found then return prior.intent_id=p_intent and prior.channel=p_channel and prior.provider_ref=p_ref and prior.amount=p_amount and exists(select 1 from public.ly_bill_intent x where x.id=prior.intent_id and x.status='confirmed');end if;
  select * into i from public.ly_bill_intent where id=p_intent for update;
  if not found or i.status<>'pending' or i.amount<>p_amount or i.channel<>p_channel or exists(select 1 from public.ly_bill_payment where channel=p_channel and provider_ref=p_ref) or exists(select 1 from public.ly_bill_market_payment where channel=p_channel and reference=p_ref) or exists(select 1 from public.ly_bill_market_declaration where channel=p_channel and reference=p_ref) then return false;end if;
  select * into s from public.ly_bill_subscription where org_id=i.org_id for update;
- if not found or s.quantity_revision<>i.quantity_revision or s.administratively_suspended or (s.valid_until>now() and (s.paid_plan<>i.plan or s.paid_rooms<>i.rooms)) then return false;end if;
+ if not found or s.quantity_revision<>i.quantity_revision or s.administratively_suspended or not public.ly_bill_owner(i.actor,i.org_id) or (s.valid_until>now() and (s.paid_plan<>i.plan or s.paid_rooms<>i.rooms)) then return false;end if;
  start_at=greatest(now(),coalesce(s.valid_until,now()));finish_at=((start_at at time zone 'Africa/Douala')+case when i.cadence='annual' then interval '1 year' else interval '1 month' end) at time zone 'Africa/Douala';
  insert into public.ly_bill_payment(event_id,intent_id,channel,provider_ref,amount) values(p_event,i.id,p_channel,p_ref,p_amount);
  update public.ly_bill_intent set status='confirmed' where id=i.id;
@@ -256,7 +256,25 @@ end$$;
 create function public.ly_bill_declare(p_actor uuid,p_org uuid,p_intent uuid,p_ref text,p_payer text,p_occurred timestamptz) returns text language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare i public.ly_bill_intent%rowtype;d public.ly_bill_declaration%rowtype;
 begin
- if not public.ly_bill_owner(p_actor,p_org) or p_ref !~ '^[A-Z0-9]{6,100}$' or p_payer !~ '^6[0-9]{8}$' or p_occurred is null or p_occurred>now()+interval '5 minutes' or p_occurred<now()-interval '24 hours' then return 'denied';end if;
+ if not public.ly_bill_owner(p_actor,p_org) or p_intent is null or p_ref is null or p_ref !~ '^[A-Z0-9]{6,100} or p_occurred is null or p_occurred>now()+interval '5 minutes' or p_occurred<now()-interval '24 hours' then return 'denied';end if;
+ perform pg_advisory_xact_lock(237,2202);
+ select * into i from public.ly_bill_intent where id=p_intent and org_id=p_org for update;
+ if not found or i.status not in ('pending','confirmed') or p_occurred<i.created_at-interval '5 minutes' then return 'denied';end if;
+ select * into d from public.ly_bill_declaration where intent_id=i.id;
+ if found then if d.reference<>p_ref or d.payer<>p_payer or d.occurred_at<>p_occurred then return 'denied';end if;else
+ if i.status<>'pending' or exists(select 1 from public.ly_bill_declaration where channel=i.channel and reference=p_ref) or exists(select 1 from public.ly_bill_market_declaration where channel=i.channel and reference=p_ref) or exists(select 1 from public.ly_bill_market_payment where channel=i.channel and reference=p_ref) then return 'denied';end if;
+ insert into public.ly_bill_declaration(intent_id,channel,reference,payer,occurred_at) values(i.id,i.channel,p_ref,p_payer,p_occurred);end if;
+ return case when public.ly_bill_try_match(i.channel,p_ref) then 'confirmed' else 'pending' end;
+end$$; or p_payer is null or p_payer !~ '^6[0-9]{8} or p_occurred is null or p_occurred>now()+interval '5 minutes' or p_occurred<now()-interval '24 hours' then return 'denied';end if;
+ perform pg_advisory_xact_lock(237,2202);
+ select * into i from public.ly_bill_intent where id=p_intent and org_id=p_org for update;
+ if not found or i.status not in ('pending','confirmed') or p_occurred<i.created_at-interval '5 minutes' then return 'denied';end if;
+ select * into d from public.ly_bill_declaration where intent_id=i.id;
+ if found then if d.reference<>p_ref or d.payer<>p_payer or d.occurred_at<>p_occurred then return 'denied';end if;else
+ if i.status<>'pending' or exists(select 1 from public.ly_bill_declaration where channel=i.channel and reference=p_ref) or exists(select 1 from public.ly_bill_market_declaration where channel=i.channel and reference=p_ref) or exists(select 1 from public.ly_bill_market_payment where channel=i.channel and reference=p_ref) then return 'denied';end if;
+ insert into public.ly_bill_declaration(intent_id,channel,reference,payer,occurred_at) values(i.id,i.channel,p_ref,p_payer,p_occurred);end if;
+ return case when public.ly_bill_try_match(i.channel,p_ref) then 'confirmed' else 'pending' end;
+end$$; or p_occurred is null or p_occurred>now()+interval '5 minutes' or p_occurred<now()-interval '24 hours' then return 'denied';end if;
  perform pg_advisory_xact_lock(237,2202);
  select * into i from public.ly_bill_intent where id=p_intent and org_id=p_org for update;
  if not found or i.status not in ('pending','confirmed') or p_occurred<i.created_at-interval '5 minutes' then return 'denied';end if;
@@ -269,7 +287,37 @@ end$$;
 create function public.ly_bill_ingest_credit(p_device uuid,p_actor uuid,p_session uuid,p_channel text,p_ref text,p_destination text,p_amount bigint,p_payer text,p_occurred timestamptz,p_captured timestamptz,p_sha text) returns text language plpgsql security invoker set search_path=pg_catalog,public as $$
 declare c public.ly_bill_credit%rowtype;
 begin
- if p_ref !~ '^[A-Z0-9]{6,100}$' or p_payer !~ '^6[0-9]{8}$' or p_sha !~ '^[a-f0-9]{64}$' or p_amount is null or p_amount<=0 or p_occurred is null or p_captured is null or p_captured>now()+interval '5 minutes' or p_captured<now()-interval '24 hours' or p_occurred>p_captured+interval '5 minutes' or p_occurred<p_captured-interval '24 hours' then return 'denied';end if;
+ if p_ref is null or p_ref !~ '^[A-Z0-9]{6,100} or p_amount is null or p_amount<=0 or p_occurred is null or p_captured is null or p_captured>now()+interval '5 minutes' or p_captured<now()-interval '24 hours' or p_occurred>p_captured+interval '5 minutes' or p_occurred<p_captured-interval '24 hours' then return 'denied';end if;
+ if not exists(select 1 from public.ly_bill_beneficiary_device bd join public.ly_auth_devices ad on ad.id=bd.device_id join public.ly_auth_accounts a on a.id=ad.account_id join public.ly_auth_operators op on op.account_id=a.id where bd.device_id=p_device and bd.channel=p_channel and bd.destination=p_destination and bd.session_id=p_session and bd.active and ad.account_id=p_actor and ad.session_id=p_session and not ad.revoked and a.active and a.role_code='support' and op.active) then return 'denied';end if;
+ perform pg_advisory_xact_lock(237,2202);
+ insert into public.ly_bill_credit(channel,reference,device_id,session_id,destination,payer,amount,occurred_at,captured_at,sha256) values(p_channel,p_ref,p_device,p_session,p_destination,p_payer,p_amount,p_occurred,p_captured,p_sha) on conflict do nothing;
+ select * into c from public.ly_bill_credit where channel=p_channel and reference=p_ref;
+ if c.device_id<>p_device or c.session_id<>p_session or c.destination<>p_destination or c.payer<>p_payer or c.amount<>p_amount or c.occurred_at<>p_occurred or c.sha256<>p_sha then return 'denied';end if;
+ return case when public.ly_bill_try_match(p_channel,p_ref) then 'confirmed' else 'pending' end;
+end$$;
+revoke all on function public.ly_bill_try_match(text,text),public.ly_bill_declare(uuid,uuid,uuid,text,text,timestamptz),public.ly_bill_ingest_credit(uuid,uuid,uuid,text,text,text,bigint,text,timestamptz,timestamptz,text) from public,anon,authenticated;
+grant execute on function public.ly_bill_try_match(text,text),public.ly_bill_declare(uuid,uuid,uuid,text,text,timestamptz),public.ly_bill_ingest_credit(uuid,uuid,uuid,text,text,text,bigint,text,timestamptz,timestamptz,text) to service_role;
+-- Durable in-app reminder inbox: sent means exposed to the authorized owner, read is explicit. or p_payer is null or p_payer !~ '^6[0-9]{8} or p_amount is null or p_amount<=0 or p_occurred is null or p_captured is null or p_captured>now()+interval '5 minutes' or p_captured<now()-interval '24 hours' or p_occurred>p_captured+interval '5 minutes' or p_occurred<p_captured-interval '24 hours' then return 'denied';end if;
+ if not exists(select 1 from public.ly_bill_beneficiary_device bd join public.ly_auth_devices ad on ad.id=bd.device_id join public.ly_auth_accounts a on a.id=ad.account_id join public.ly_auth_operators op on op.account_id=a.id where bd.device_id=p_device and bd.channel=p_channel and bd.destination=p_destination and bd.session_id=p_session and bd.active and ad.account_id=p_actor and ad.session_id=p_session and not ad.revoked and a.active and a.role_code='support' and op.active) then return 'denied';end if;
+ perform pg_advisory_xact_lock(237,2202);
+ insert into public.ly_bill_credit(channel,reference,device_id,session_id,destination,payer,amount,occurred_at,captured_at,sha256) values(p_channel,p_ref,p_device,p_session,p_destination,p_payer,p_amount,p_occurred,p_captured,p_sha) on conflict do nothing;
+ select * into c from public.ly_bill_credit where channel=p_channel and reference=p_ref;
+ if c.device_id<>p_device or c.session_id<>p_session or c.destination<>p_destination or c.payer<>p_payer or c.amount<>p_amount or c.occurred_at<>p_occurred or c.sha256<>p_sha then return 'denied';end if;
+ return case when public.ly_bill_try_match(p_channel,p_ref) then 'confirmed' else 'pending' end;
+end$$;
+revoke all on function public.ly_bill_try_match(text,text),public.ly_bill_declare(uuid,uuid,uuid,text,text,timestamptz),public.ly_bill_ingest_credit(uuid,uuid,uuid,text,text,text,bigint,text,timestamptz,timestamptz,text) from public,anon,authenticated;
+grant execute on function public.ly_bill_try_match(text,text),public.ly_bill_declare(uuid,uuid,uuid,text,text,timestamptz),public.ly_bill_ingest_credit(uuid,uuid,uuid,text,text,text,bigint,text,timestamptz,timestamptz,text) to service_role;
+-- Durable in-app reminder inbox: sent means exposed to the authorized owner, read is explicit. or p_sha is null or p_sha !~ '^[a-f0-9]{64} or p_amount is null or p_amount<=0 or p_occurred is null or p_captured is null or p_captured>now()+interval '5 minutes' or p_captured<now()-interval '24 hours' or p_occurred>p_captured+interval '5 minutes' or p_occurred<p_captured-interval '24 hours' then return 'denied';end if;
+ if not exists(select 1 from public.ly_bill_beneficiary_device bd join public.ly_auth_devices ad on ad.id=bd.device_id join public.ly_auth_accounts a on a.id=ad.account_id join public.ly_auth_operators op on op.account_id=a.id where bd.device_id=p_device and bd.channel=p_channel and bd.destination=p_destination and bd.session_id=p_session and bd.active and ad.account_id=p_actor and ad.session_id=p_session and not ad.revoked and a.active and a.role_code='support' and op.active) then return 'denied';end if;
+ perform pg_advisory_xact_lock(237,2202);
+ insert into public.ly_bill_credit(channel,reference,device_id,session_id,destination,payer,amount,occurred_at,captured_at,sha256) values(p_channel,p_ref,p_device,p_session,p_destination,p_payer,p_amount,p_occurred,p_captured,p_sha) on conflict do nothing;
+ select * into c from public.ly_bill_credit where channel=p_channel and reference=p_ref;
+ if c.device_id<>p_device or c.session_id<>p_session or c.destination<>p_destination or c.payer<>p_payer or c.amount<>p_amount or c.occurred_at<>p_occurred or c.sha256<>p_sha then return 'denied';end if;
+ return case when public.ly_bill_try_match(p_channel,p_ref) then 'confirmed' else 'pending' end;
+end$$;
+revoke all on function public.ly_bill_try_match(text,text),public.ly_bill_declare(uuid,uuid,uuid,text,text,timestamptz),public.ly_bill_ingest_credit(uuid,uuid,uuid,text,text,text,bigint,text,timestamptz,timestamptz,text) from public,anon,authenticated;
+grant execute on function public.ly_bill_try_match(text,text),public.ly_bill_declare(uuid,uuid,uuid,text,text,timestamptz),public.ly_bill_ingest_credit(uuid,uuid,uuid,text,text,text,bigint,text,timestamptz,timestamptz,text) to service_role;
+-- Durable in-app reminder inbox: sent means exposed to the authorized owner, read is explicit. or p_amount is null or p_amount<=0 or p_occurred is null or p_captured is null or p_captured>now()+interval '5 minutes' or p_captured<now()-interval '24 hours' or p_occurred>p_captured+interval '5 minutes' or p_occurred<p_captured-interval '24 hours' then return 'denied';end if;
  if not exists(select 1 from public.ly_bill_beneficiary_device bd join public.ly_auth_devices ad on ad.id=bd.device_id join public.ly_auth_accounts a on a.id=ad.account_id join public.ly_auth_operators op on op.account_id=a.id where bd.device_id=p_device and bd.channel=p_channel and bd.destination=p_destination and bd.session_id=p_session and bd.active and ad.account_id=p_actor and ad.session_id=p_session and not ad.revoked and a.active and a.role_code='support' and op.active) then return 'denied';end if;
  perform pg_advisory_xact_lock(237,2202);
  insert into public.ly_bill_credit(channel,reference,device_id,session_id,destination,payer,amount,occurred_at,captured_at,sha256) values(p_channel,p_ref,p_device,p_session,p_destination,p_payer,p_amount,p_occurred,p_captured,p_sha) on conflict do nothing;
