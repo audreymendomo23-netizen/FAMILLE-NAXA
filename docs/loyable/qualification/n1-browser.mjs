@@ -59,9 +59,15 @@ try{
  await nav.getByRole("link",{name:"Patrimoine",exact:false}).click();
  await page.locator(".ok-board").getByRole("heading",{name:"Logements",exact:true}).waitFor();
  await page.locator(".ok-board").getByRole("heading",{name:"Baux",exact:true}).waitFor();
+ assert.equal(await page.locator("#loyable-profile").isVisible(),false);
+ assert.equal(await page.getByRole("region",{name:"Architecture du patrimoine",includeHidden:true}).count(),0);
+ await nav.getByRole("link",{name:"Profil",exact:false}).click();
+ assert.equal(await nav.getByRole("link",{name:"Profil",exact:false}).getAttribute("aria-current"),"page");
+ assert.equal(await page.locator("#loyable-management").isVisible(),false);
  await page.getByRole("region",{name:"Architecture du patrimoine"}).getByText("Droit Premium : Non activé",{exact:true}).waitFor();
  const arc=page.getByRole("region",{name:"Architecture du patrimoine"});assert.ok(await arc.getByRole("checkbox",{name:"Multi-associés"}).isDisabled());await arc.getByRole("region",{name:"Tâches des concierges"}).waitFor();
  await nav.getByRole("link",{name:"Finances",exact:false}).click();
+ assert.equal(await page.getByRole("region",{name:"Architecture du patrimoine",includeHidden:true}).count(),0);
  await board.getByRole("heading",{name:"Loyers",exact:true}).waitFor();
  assert.equal(await page.locator("#loyable-overview").isVisible(),false);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
