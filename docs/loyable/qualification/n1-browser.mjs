@@ -19,6 +19,7 @@ try{
   const action=route.request().url().split("/").pop(),body=route.request().postDataJSON();observed.push(action);
   assert.equal(body.app_code,"loyable");assert.equal(body.action,action);
   if(action==="refresh"){if(refreshMode==="active")return route.fulfill({json:{...session,require_password_change:false}});return route.fulfill({status:refreshMode==="unavailable"?503:401,json:{message:"Session non disponible."}})}
+  if(action==="billing_status")return route.fulfill({json:{configured:false,active:false,setup_open:true}});
   if(action==="request_recovery"){assert.equal(body.request_note,"Note test");return route.fulfill({json:{accepted:true}})}
   if(action==="login"){assert.equal(body.identifier,"LY-TEST01");if(body.password!=="fixture-only")return route.fulfill({status:401,json:{message:"Refus"}});return route.fulfill({json:session})}
   if(action==="change_password"){assert.equal(body.current_password,"fixture-only");assert.equal(body.new_password,"new-fixture-only");return route.fulfill({json:{...session,require_password_change:false}})}
@@ -146,7 +147,7 @@ try{
   }
  }
  await lang.selectOption("fr");
- assert.deepEqual(observed.filter(x=>x!=="property_workspace"),["refresh","request_recovery","login","login","change_password","landlord_qr_status"]);assert.equal(observed.filter(x=>x==="property_workspace").length,6);assert.deepEqual(propertyOperations.slice().sort(),["architecture_members","architecture_status","list","n5_listing_list","n5_maintenance_inbox","supervision_tasks"]);
+ assert.deepEqual(observed.filter(x=>x!=="property_workspace"&&x!=="billing_status"),["refresh","request_recovery","login","login","change_password","landlord_qr_status"]);assert.equal(observed.filter(x=>x==="property_workspace").length,6);assert.deepEqual(propertyOperations.slice().sort(),["architecture_members","architecture_status","list","n5_listing_list","n5_maintenance_inbox","supervision_tasks"]);
  await nav.getByRole("link",{name:"Finances",exact:false}).click();
  const loginCount=observed.filter(x=>x==="login").length;
  refreshMode="active";await page.reload();
@@ -190,10 +191,14 @@ try{
    if(body.operation==="architecture_site_create"){assert.equal(body.input.name,"Site test");assert.ok(body.input.event_id);newSites.push({id:"first-site",name:"Site test"});return route.fulfill({json:{ok:true,data:{id:"first-site"}}})}
    if(body.operation==="create_unit"){assert.equal(body.input.site_id,"first-site");assert.equal(body.input.label,"Logement test");assert.ok(body.input.event_id);newUnits.push({id:"first-unit",site_id:"first-site",label:"Logement test"});return route.fulfill({json:{ok:true,data:{id:"first-unit"}}})}
   }
+  if(action==="billing_status")return route.fulfill({json:newUnits.length?{configured:true,active:false,setup_open:true,rooms:newUnits.length,paid_rooms:0,monthly_amount:newUnits.length*1000,annual_amount:null,valid_until:null,cadence:"monthly",suspended:false,history:[],referrals:{qualified:0,progress:0,members:[],rewards:[]},reminders:[]}:{configured:false,active:false,setup_open:true}});
+  if(action==="billing_create_intent"){assert.equal(body.cadence,"monthly");assert.equal(body.channel,"mtn_momo");assert.ok(body.request_id);return route.fulfill({json:{intent:{amount:1000,status:"pending",id:"fixture-intent"}}})}
   if(action==="tenant_create"){assert.equal(body.site_id,"first-site");assert.equal(body.display_name,"Locataire test");created=true;return route.fulfill({json:{login_id:"LY-FIXTURE",temporary_password:"synthetic-fixture-only",require_password_change:true}})}
   return route.fulfill({status:503,json:{}});
  });
- await first.goto("http://127.0.0.1:4173/#loyable-housing");
+ await first.goto("http://127.0.0.1:4173/#loyable-subscription");
+ await first.getByText("Préparer votre premier abonnement",{exact:true}).waitFor();
+ await first.getByRole("button",{name:"Configurer mon patrimoine",exact:true}).click();
  const property=first.getByRole("region",{name:"Gestion immobilière",exact:true});
  await property.getByLabel("Nom du site",{exact:true}).fill("Site test");
  await property.getByRole("button",{name:"Créer le site",exact:true}).click();
@@ -202,6 +207,9 @@ try{
  await property.getByLabel("Nom du logement",{exact:true}).fill("Logement test");
  await property.getByRole("button",{name:"Ajouter le logement",exact:true}).click();
  await property.getByText("Logement enregistré",{exact:true}).waitFor();
+ await first.getByRole("button",{name:"Mon abonnement",exact:true}).click();
+ await first.getByRole("button",{name:"Souscrire",exact:true}).click();
+ await first.getByText(/1\s*000\s*FCFA.*En attente de confirmation/).waitFor();
  await first.locator(".ok-nav").getByRole("link",{name:"Locataires",exact:true}).click();
  const accounts=first.getByRole("region",{name:"Accès locataires",exact:true});
  await accounts.getByLabel("Nom du locataire",{exact:true}).fill("Locataire test");
