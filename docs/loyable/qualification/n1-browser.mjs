@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {mkdir} from "node:fs/promises";
 import {chromium} from "playwright";
 import {businessLabel,businessField} from "../../../apps/web/loyable/src/business-display.mjs";
 assert.equal(businessLabel("in_progress","fr"),"En cours");
@@ -11,6 +12,8 @@ const browser=await chromium.launch({headless:true});
 try{
  const context=await browser.newContext({viewport:{width:360,height:780},serviceWorkers:"block"});
  const page=await context.newPage();const observed=[],propertyOperations=[];
+ const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Douala",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());const currentMonth=today.slice(0,7);
+ await mkdir("loyable-marketplace-evidence/owner",{recursive:true});
  const session={app_code:"loyable",device_id:"device-test",expires_in:3600,require_password_change:true,account:{member_id:"member-test",organization_id:"org-test",role_code:"owner",active_site_ids:[],accepted_legal_documents:[]}};
  await page.route("**/session/*",async route=>{
   const action=route.request().url().split("/").pop(),body=route.request().postDataJSON();observed.push(action);
@@ -25,7 +28,7 @@ try{
   if(action==="landlord_qr_status")return route.fulfill({json:{code:null,funding_mode:"unconfirmed",sticker_name:null}});
   if(action==="property_workspace"){
    propertyOperations.push(body.operation);
-   if(body.operation==="list"){assert.deepEqual(body.input,{});return route.fulfill({json:{ok:true,data:{sites:[{id:"site-fixture",name:"Résidence test"}],units:[{id:"unit-fixture",site_id:"site-fixture",label:"Logement fixture"}],unit_photos:[],unit_profiles:[],memberships:[],leases:[],dues:[],payments:[],charges:[],deposits:[],architecture:{multi_owner:false}}}})}
+   if(body.operation==="list"){assert.deepEqual(body.input,{});return route.fulfill({json:{ok:true,data:{sites:[{id:"site-fixture",name:"Résidence test"}],units:[{id:"unit-fixture",site_id:"site-fixture",label:"Logement fixture"}],unit_photos:[],unit_profiles:[],memberships:[],leases:[{id:"lease-fixture",unit_id:"unit-fixture",starts_on:"2020-01-01",ends_on:"2099-12-31",monthly_rent:100000}],dues:[{id:"due-fixture",lease_id:"lease-fixture",kind:"rent",due_on:today,amount:100000,balance:60000}],payments:[{id:"payment-fixture",due_id:"due-fixture",amount:30000,confirmed_at:new Date().toISOString(),reference:"FIXTURE-CASH"},{id:"allocation-fixture",due_id:"due-fixture",amount:10000,confirmed_at:new Date().toISOString(),reference:"FIXTURE-ADVANCE",from_advance:true}],charges:[],deposits:[],architecture:{multi_owner:false}}}})}
    if(body.operation==="n5_maintenance_inbox")return route.fulfill({json:{ok:true,data:{rows:[{id:"maintenance-fixture",title:"Réparation fixture",unit:"Logement test",state:"in_progress"}]}}});
    if(body.operation==="n5_listing_list")return route.fulfill({json:{ok:true,data:{rows:[{id:"listing-fixture",title:"Annonce fixture",city:"Douala",state:"draft"}]}}});
    if(body.operation==="architecture_status")return route.fulfill({json:{ok:true,data:{premium_entitled:false,multisite:false,multi_owner:false,multi_associate:false,revision:0}}});
@@ -57,13 +60,25 @@ try{
  await page.getByLabel("Confirmer le nouveau mot de passe").fill("new-fixture-only");
  await page.getByRole("button",{name:"Enregistrer le nouveau mot de passe"}).click();
  await page.getByRole("heading",{name:"Espace bailleur"}).waitFor();
- await page.locator(".owner-rent-copy strong").getByText(/0\s*FCFA/).waitFor();
+ await page.locator(".owner-rent-copy strong").getByText(/30\s*000\s*FCFA/).waitFor();
  const nav=page.locator(".ok-nav"),board=page.locator(".ok-board");
  await board.getByRole("heading",{name:"Loyers",exact:true}).waitFor();
  assert.equal(await nav.getByRole("link",{name:"Accueil"}).getAttribute("aria-current"),"page");
  assert.equal(await page.locator(".ok-board .ok-column").count(),5);
+ await page.locator(".vp-kpi").filter({hasText:"Reste à encaisser"}).getByText(/60\s*000\s*FCFA/).waitFor();
+ await page.locator(".ok-column.ok-due").getByText("Logement fixture",{exact:true}).waitFor();
+ await page.locator(".vp-overview-filters select").selectOption("site-fixture");
+ await page.locator(".owner-rent-copy strong").getByText(/30\s*000\s*FCFA/).waitFor();
+ await page.locator(".vp-overview-filters input[type=month]").fill("2000-01");
+ await page.locator(".owner-rent-copy strong").getByText(/^0\s*FCFA$/).waitFor();
+ assert.equal(await board.locator(".ok-item").count(),0);
+ await page.locator(".vp-overview-filters input[type=month]").fill(currentMonth);
+ await page.locator(".vp-overview-filters select").selectOption("");
+ await board.locator(".ok-item").waitFor();
+
  await board.getByRole("button",{name:"Liste",exact:true}).click();
  assert.equal(await board.locator(".ok-columns").evaluate(el=>el.classList.contains("ok-list")),true);
+ await board.getByRole("table").waitFor();
  await board.getByRole("button",{name:"Tableau",exact:true}).click();
  await nav.getByRole("link",{name:"Patrimoine",exact:false}).click();
  await page.locator(".ok-board").getByRole("heading",{name:"Logements",exact:true}).waitFor();
@@ -118,6 +133,19 @@ try{
  assert.equal(await page.locator(".ok-nav").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(8, 42, 93)");
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-blue").trim()),"#082A5D");
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-orange").trim()),"#E89A67");
+ const compact=nav.getByRole("button",{name:"Navigation compacte"});await compact.click();assert.equal(await compact.getAttribute("aria-pressed"),"true");
+ assert.equal(await nav.getByRole("link").count(),11);await compact.click();
+ const lang=page.getByLabel("FR / EN / FF / AR");
+ for(const [code,title] of [["fr","Accueil"],["en","Home"],["ff-CM","Jaɓɓorgo"],["ar","الرئيسية"]]){
+  await lang.selectOption(code);await nav.getByRole("link",{name:title,exact:true}).click();
+  await page.locator("#vp-owner-title").getByText(title,{exact:true}).waitFor();
+  assert.equal(await page.locator("html").getAttribute("dir"),code==="ar"?"rtl":"ltr");
+  for(const width of [360,1280]){
+   await page.setViewportSize({width,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await page.screenshot({path:"loyable-marketplace-evidence/owner/"+code+"-"+width+".png",animations:"disabled"});
+  }
+ }
+ await lang.selectOption("fr");
  await page.getByRole("button",{name:"Se déconnecter"}).click();
  await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
  assert.ok(await page.evaluate(()=>!Object.keys(localStorage).some(k=>/token|password|refresh/i.test(k))));
