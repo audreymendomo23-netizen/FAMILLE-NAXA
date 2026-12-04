@@ -600,3 +600,7 @@ Révision 9aa07c58, run [47311861281](https://github.com/audreymendomo23-netizen
 
 ## 04/12/2026 — Qualification runtime terminée
 9aa07c58 / CI [47311861281](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47311861281) : 5/5 jobs SUCCESS, Android instrumenté inclus. Contrats 144968958129 : lecture des logs confirme 3/3 tests runtime, 0 échec (TLS vérifié, séparation des pools et refus de configuration/identité privilégiée). VERT candidat serveur, VERT DB hébergée ; ROUGE hébergement HTTPS et connexions réelles. Ne pas activer les rôles ni ouvrir création centrale sans runtime sécurisé et secrets gérés. Aucun changement de production, aucun achat. Mandat SRE maintenu.
+
+
+## 04/12/2026 — Choix de qualification runtime et dépendance d'accès
+Render identifié comme option compatible avec le serveur Node préparé ; connecteur disponible, non installé/connecté au relevé. Plan gratuit destiné à une qualification sans frais, pas à la production (https://render.com/docs/free : veille après 15 minutes, redémarrage). Installation/connexion explicite nécessaire pour intervenir ; offre de production payante seulement après autorisation séparée. Aucun hébergement, secret, LOGIN, DNS ou client créé. SRE maintenu ; VERT DB et candidat runtime, ROUGE hébergement effectif. Reprise après accès disponible : inventaire du compte, sélection d'une instance compatible et gestion sécurisée des variables, tests sans ouverture commerciale.
