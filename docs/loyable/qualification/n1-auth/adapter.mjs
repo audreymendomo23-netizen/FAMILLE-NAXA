@@ -203,9 +203,9 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
    if(action==="property_workspace"){
     const {a,d}=await verified(bearer,installation);
     if(body.organization_id!==undefined||body.member_id!==undefined||typeof body.operation!=="string"||!body.input||typeof body.input!=="object"||Array.isArray(body.input))deny();
-    if(["draft_allowance","draft_reserve"].includes(body.operation)){
+    if(["draft_allowance","draft_generate"].includes(body.operation)){
      if(a.role_code!=="owner")deny();
-     const result=await rpc("ly_property_draft_allowance",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_operation:body.operation,p_input:body.input});
+     const scope={p_actor:a.id,p_org:a.org_id,p_device:d.id,p_input:body.input};const result=body.operation==="draft_generate"?await rpc("ly_property_draft_generate",scope):await rpc("ly_property_draft_allowance",{...scope,p_operation:body.operation});
      if(!result)deny();return reply(result.ok===true?200:409,result);
     }
     if(body.operation.startsWith("n6_")){

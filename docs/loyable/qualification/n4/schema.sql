@@ -1190,3 +1190,30 @@ end$draft$;
 revoke all on function public.ly_property_draft_allowance(uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
 grant execute on function public.ly_property_draft_allowance(uuid,uuid,uuid,text,jsonb) to service_role;
 commit;
+
+
+-- Authoritative document body; reserve only for an actual server-generated draft.
+begin;
+create function public.ly_property_draft_generate(p_actor uuid,p_org uuid,p_device uuid,p_input jsonb) returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $gen$
+declare k text; eid uuid; lid uuid; owner_name text; notes text; inspection_date date; direction text; item record; content text; entitlement jsonb;
+begin
+ if jsonb_typeof(p_input) is distinct from 'object' or p_input->'confirmed' is distinct from 'true'::jsonb or not public.ly_bill_owner(p_actor,p_org) or not exists(select 1 from public.ly_auth_devices where id=p_device and account_id=p_actor and not revoked) then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended('loyable-property:'||p_org::text,0));
+ k:=p_input->>'kind';eid:=(p_input->>'event_id')::uuid;lid:=(p_input->>'lease_id')::uuid;owner_name:=trim(coalesce(p_input->>'owner_name',''));notes:=trim(coalesce(p_input->>'notes',''));
+ if k is null or k not in ('contract','inspection') or eid is null or lid is null or length(owner_name)>160 or length(notes)>4000 then return null;end if;
+ if k='inspection' then
+  inspection_date:=(p_input->>'inspection_date')::date;direction:=p_input->>'direction';
+  if inspection_date is null or direction is null or direction not in ('entry','exit') or notes='' then return null;end if;
+ end if;
+ select l.starts_on,l.ends_on,l.monthly_rent,u.label,a.display_name,coalesce((select pr.address from public.ly_property_unit_profile pr where pr.org_id=p_org and pr.unit_id=u.id order by pr.created_at desc,pr.id desc limit 1),'') as address
+ into item from public.ly_property_lease l join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id join public.ly_auth_tenant_memberships m on m.id=l.membership_id and m.landlord_org_id=l.org_id and m.site_id=u.site_id and m.state='active' join public.ly_auth_accounts a on a.id=m.tenant_id and a.active where l.id=lid and l.org_id=p_org;
+ if not found then return null;end if;
+ content:=concat_ws(E'\n\n',case when k='contract' then 'PROJET DE CONTRAT DE LOCATION' else 'ÉTAT DES LIEUX — '||case when direction='entry' then 'ENTRÉE' else 'SORTIE' end end,'BROUILLON NON SIGNÉ — à compléter et vérifier','Bailleur : '||coalesce(nullif(owner_name,''),'À compléter'),'Locataire : '||item.display_name,'Logement : '||item.label,'Adresse : '||coalesce(nullif(item.address,''),'À compléter'),'Début du bail : '||item.starts_on,'Fin du bail : '||item.ends_on,'Loyer mensuel : '||item.monthly_rent||' FCFA',case when k='inspection' then 'Date du constat : '||inspection_date||E'\n\nObservations : '||notes else 'Clauses à compléter et vérifier : '||notes end,'Signatures des parties : __________________');
+ entitlement:=public.ly_property_draft_allowance(p_actor,p_org,p_device,'draft_reserve',jsonb_build_object('confirmed',true,'event_id',eid,'lease_id',lid,'kind',k,'digest',encode(sha256(convert_to(content,'UTF8')),'hex')));
+ if entitlement is null or entitlement->>'ok' is distinct from 'true' then return entitlement;end if;
+ return jsonb_set(entitlement,'{data}',(entitlement->'data')||jsonb_build_object('content',content,'filename',case when k='contract' then 'LOYABLE-contrat-brouillon.txt' else 'LOYABLE-etat-des-lieux-brouillon.txt' end));
+exception when data_exception or check_violation then return null;
+end$gen$;
+revoke all on function public.ly_property_draft_generate(uuid,uuid,uuid,jsonb) from public,anon,authenticated;
+grant execute on function public.ly_property_draft_generate(uuid,uuid,uuid,jsonb) to service_role;
+commit;

@@ -536,7 +536,12 @@ begin
  if public.ly_property_draft_allowance(a,o,dev,'draft_reserve',inp||jsonb_build_object('digest',repeat('b',64))) is not null then raise exception 'FREE replay changed payload';end if;
  if public.ly_property_draft_allowance(a,o,dev,'draft_reserve',inp||jsonb_build_object('event_id',gen_random_uuid(),'lease_id',gen_random_uuid())) is not null then raise exception 'FREE foreign lease';end if;
  if public.ly_property_draft_allowance(a,o,gen_random_uuid(),'draft_reserve',inp) is not null then raise exception 'FREE foreign device';end if;
- if public.ly_property_draft_allowance(a,o,dev,'draft_reserve',inp||jsonb_build_object('event_id',gen_random_uuid()))#>>'{data,contract_remaining}' is distinct from '0' then raise exception 'FREE second contract';end if;
+ inp:=jsonb_build_object('event_id',gen_random_uuid(),'lease_id',lease,'kind','contract','owner_name','Fixture owner','notes','Fixture clauses','confirmed',true);
+ if public.ly_property_draft_generate(a,o,dev,inp)#>>'{data,contract_remaining}' is distinct from '0' then raise exception 'FREE second contract generated';end if;
+ if position('Fixture owner' in coalesce(public.ly_property_draft_generate(a,o,dev,inp)#>>'{data,content}',''))=0 or position('50000 FCFA' in coalesce(public.ly_property_draft_generate(a,o,dev,inp)#>>'{data,content}',''))=0 then raise exception 'FREE server draft content or replay';end if;
+ if public.ly_property_draft_generate(a,o,dev,inp||'{"notes":"Changed clauses"}') is not null then raise exception 'FREE generation collision';end if;
+ if public.ly_property_draft_generate(a,o,dev,inp||jsonb_build_object('event_id',gen_random_uuid()))->>'error' is distinct from 'document_quota_exhausted' then raise exception 'FREE generated contract quota';end if;
+ inp:=inp||jsonb_build_object('digest',repeat('a',64));
  if public.ly_property_draft_allowance(a,o,dev,'draft_reserve',inp||jsonb_build_object('event_id',gen_random_uuid()))->>'error' is distinct from 'document_quota_exhausted' then raise exception 'FREE third contract';end if;
  for i in 1..4 loop
   if public.ly_property_draft_allowance(a,o,dev,'draft_reserve',inp||jsonb_build_object('event_id',gen_random_uuid(),'kind','inspection'))#>>'{data,inspection_remaining}' is distinct from (4-i)::text then raise exception 'FREE inspection quota %',i;end if;
