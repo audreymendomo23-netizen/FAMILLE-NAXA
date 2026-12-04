@@ -57,3 +57,7 @@ M1/M4-B : installation effective du lot gouvernance v7 qualifié (32/32 RLS, 4 R
 
 ## §102 — Livraison contrôlée point 2
 Point 1 vert (backend), candidat publication conjointe conditionnée à branche/projet et prérequis. M4-B reste jaune jusqu'à preuve Pages et AAL2 réelle. Modules non installés masqués, recette exacte du profil et rollback explicités.
+
+
+## §102 — Preuves terminales du candidat
+47283851874 2/2 SUCCESS, 87/87 tests Node, profil de publication conjoint et non-régression LOYABLE verts. Backend 30/30 RPC contrôlées. Publication Git déclenchée sur 6311d575, check Pages au relevé : aucun check Pages CONTROL encore retourné. AAL2 réelle et accès STAFF opérationnel non attestés. Ne pas déclarer M4-B entièrement vert.
