@@ -22,6 +22,23 @@ Niveaux cumulatifs par fonctionnalité : V1 technique (compilation, intégrité,
 
 Plan de mise au vert : inventaire des recettes existantes et dépendances, diagnostic des rouges par cause racine, corrections groupées, vérification des jaunes, preuves révision/environnement, mise à jour des registres, promotion seulement lorsque les prérequis sont satisfaits. Objectif V5 de tout le périmètre validé, sans extension du cahier ni nouvelle recette si l'existante suffit.
 
+### 04/12/2026 — Audit croisé et mandat Principal Product Qualification Architect (reprise prioritaire)
+Branche work/loyable-web-kanban-20261204, tête auditée fe9b5205. Release production distincte release/loyable-web-vp360-20261204 / 4ab015f183c492e0e9ed38ac45eca7262758b520. Comparaison exhaustive des arbres Git non tronqués : zéro différence de blob dans apps/web/loyable entre candidat 18c8dee0, tête fe9b5205 et release 4ab015f1. Promotion 47333253925 SUCCESS 2/2 jobs, garde exacte candidate (N1 foundation 47325065326, Chromium 47325065306, N1 Auth 47325065358, preview 47325065252 et job Marketplace local 47325065261). Job promote 145042121242 : LOYABLE_PRODUCTION_PASS 4ab015f1, déploiement c9cb26fc-89f6-4558-ae5b-64635c4e3ffc, domaine https://loyable.naxa.cm, 23/23 contrôles hosted, identité des entry assets ; parcours authentifié not_executed_no_authorized_fixture. Preuve de production publique au moment du run, pas nouvelle vérification live. Le rouge ancien du domaine canonique est levé pour cette release uniquement.
+| Périmètre | Niveau prouvé et reste |
+|---|---|
+| Web public / Marketplace | V4 public 23/23 sur 4ab015f1 ; V5 fonctionnel authentifié non prouvé. |
+| Auth HTTP et navigateur | V3 local candidat 18c8dee0, 2/2 jobs 145013983250 et 145013982716 ; sessions hébergées et tous profils à vérifier. |
+| Android | V3 historique b7f13387, 6/6 parcours natifs 144983876485, appareil et Firebase verts ; aucune extrapolation au dernier SHA ni APK de production. |
+| Patrimoine/locataires/finances | N4 et N1 réels historiques ; relecture des preuves par CAP-10 à 23, pas recette client hébergée exhaustive. |
+| Documents FREE | N4 38b53cd7 5/5 historique ; quotas 2/4, périodicité et récupération export encore ouvertes ; vérifier UI et RPC hébergées. |
+| Marketplace payant | Socle SQL isolé et Web public ; règlement réel, allocation, remboursement/renouvellement et parité à qualifier. |
+| Maintenance et bridge NAXA SERVICES | Preuves historiques, parcours réel de bout en bout et droits FREE/paid à vérifier. |
+| FCM, SMS, email/PDF, Drive, Turnstile | Gardes d'exploitation non closes sans preuve récente de livraison réelle. |
+| MY NAXA | Continuité CONTROL §123.1 atteste premier bailleur créé et rapprochement par référence ; pas nouvelle recette live. Autres profils et clients hors périmètre LOYABLE. |
+| BA / abonnement | Annexe CONTROL CAHIER_DES_CHARGES_BA du 04/12 : décision première souscription et renouvellement avec arrondi inférieur validée, attribution exclusive ; raccordement canonique quantité/tarif/période et activation par paiement confirmé à qualifier. Ne pas coder une règle commerciale à partir d'un exemple historique de tarif. |
+| Juridique | Pages CGU/confidentialité intégrées au Web ; publication versionnée du catalogue hébergé et approbation effective non attestées par la seule présence HTML. |
+Ce relevé prévaut sur les états de publication obsolètes du registre, sans effacer les preuves historiques ni convertir des CAP entiers en verts. Critère de sortie V5 : chaque CAP applicable réconcilié avec code, recette, SHA/environnement, preuves hébergées positives et négatives, réserves et autorisations. Aucune nouvelle recette CI, aucune mutation client, aucun déploiement ni intervention sur la release ; mandat croisé limité aux interfaces avec MY NAXA. Le compte de qualification doit être autorisé ; ne pas inventer de données client.
+
 ### État de reprise au moment de l'inscription
 Révision applicative `f2555324c6e6b6db67216b4d8dcd09a389e87d64` : 7 workflows SUCCESS (N0, N2, N4, N1 fondation, preview Web, Firebase, Android device), 3 FAILURE (Marketplace review, Supabase Auth, Chromium exhaustif), 1 IN_PROGRESS (parcours natifs). Ces résultats concernent cette révision et ne constituent pas une qualification de production. Facturation Marketplace indépendante, droits Premium exhaustifs, intégration MY NAXA et migration hébergée restent ouverts. Rôles à réévaluer après examen des journaux ; aucun nouveau mandat technique accordé par la seule inscription de ce protocole.
 
