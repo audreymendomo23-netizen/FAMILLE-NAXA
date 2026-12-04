@@ -33,6 +33,13 @@ begin
  if jsonb_array_length(public.ly_n5_tenant_workspace(a,personal,d,'dossiers','{}')->'data') is distinct from 1 then raise exception 'N5 relation revocation';end if;
  if public.ly_n5_tenant_workspace(a,personal,d,'maintenance_list',jsonb_build_object('lease_id',l1)) is not null then raise exception 'N5 revoked access';end if;
  if (select count(*) from public.ly_n5_maintenance_request)<>2 then raise exception 'N5 write count';end if;
+ -- Re-use the never-settled disposable fixture to exercise the FREE policy, including old request visibility.
+ update public.ly_bill_subscription set valid_until=null,paid_rooms=0 where org_id=o2;
+ if not public.ly_bill_free_activate(owner2,o2) then raise exception 'FREE fixture activation';end if;
+ r:=public.ly_n5_tenant_workspace(a,personal,d,'dossiers','{}');
+ if r->'data'->0->>'subscription_active' is distinct from 'true' or r->'data'->0->>'maintenance_available' is distinct from 'false' then raise exception 'FREE dossier entitlement %',r;end if;
+ if public.ly_n5_tenant_workspace(a,personal,d,'maintenance_create',p||jsonb_build_object('lease_id',l2,'event_id',gen_random_uuid())) is not null or public.ly_n5_tenant_workspace(a,personal,d,'maintenance_list',jsonb_build_object('lease_id',l2)) is not null or public.ly_n5_tenant_workspace(a,personal,d,'maintenance_similar',jsonb_build_object('lease_id',l2,'title','Fixture problem')) is not null then raise exception 'FREE maintenance denied';end if;
+ if (select count(*) from public.ly_n5_maintenance_request)<>2 then raise exception 'FREE unexpected request';end if;
  if has_table_privilege('authenticated','public.ly_n5_maintenance_request','SELECT') or has_table_privilege('anon','public.ly_n5_maintenance_request','INSERT') or has_function_privilege('authenticated','public.ly_n5_tenant_workspace(uuid,uuid,uuid,text,jsonb)','EXECUTE') then raise exception 'N5 ACL';end if;
 end $test$;
 rollback;

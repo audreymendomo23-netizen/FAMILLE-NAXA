@@ -98,17 +98,17 @@ begin
   if daynum is not null and daynum not between 0 and 1000 then return null;end if;
   insert into public.ly_property_unit_profile(id,org_id,unit_id,building_id,address,property_type,room_count,equipment,neighborhood,actor) values(eid,p_org,u.id,vquote,trim(coalesce(p_input->>'address','')),trim(coalesce(p_input->>'property_type','')),daynum,trim(coalesce(p_input->>'equipment','')),coalesce(trim(p_input->>'neighborhood'),(select p.neighborhood from public.ly_property_unit_profile p where p.unit_id=u.id and p.org_id=p_org order by p.created_at desc,p.id desc limit 1),''),p_actor);
  elsif p_operation='create_principal' then
-  if exists(select 1 from public.ly_architecture ac where ac.org_id=p_org and not ac.multi_owner) then return null;end if;
+  if exists(select 1 from public.ly_bill_subscription s where s.org_id=p_org and s.paid_plan='access') or exists(select 1 from public.ly_architecture ac where ac.org_id=p_org and not ac.multi_owner) then return null;end if;
   label:=trim(p_input->>'name');
   if label is null or length(label) not between 2 and 120 then return null;end if;
   insert into public.ly_property_principal(id,org_id,name,actor) values(eid,p_org,label,p_actor);
  elsif p_operation='record_commission_agreement' then
-  if exists(select 1 from public.ly_architecture ac where ac.org_id=p_org and not ac.multi_owner) then return null;end if;
+  if exists(select 1 from public.ly_bill_subscription s where s.org_id=p_org and s.paid_plan='access') or exists(select 1 from public.ly_architecture ac where ac.org_id=p_org and not ac.multi_owner) then return null;end if;
   vquote:=(p_input->>'principal_id')::uuid;vdate:=(p_input->>'month')::date;vkind:=p_input->>'basis';amt:=(p_input->>'value')::bigint;vnote:=trim(p_input->>'contract_reference');
   if p_input->>'confirmed' is distinct from 'true' or not exists(select 1 from public.ly_property_principal p where p.id=vquote and p.org_id=p_org) or vdate is null or extract(day from vdate)<>1 or vkind is null or vkind not in ('fixed','cash_rent') or amt is null or (vkind='fixed' and amt not between 0 and 1000000000) or (vkind='cash_rent' and amt not between 0 and 10000) or vnote is null or length(vnote) not between 5 and 160 then return null;end if;
   insert into public.ly_property_commission_agreement(id,org_id,principal_id,month,basis,value,contract_reference,actor) values(eid,p_org,vquote,vdate,vkind,amt,vnote,p_actor);
  elsif p_operation='assign_principal' then
-  if exists(select 1 from public.ly_architecture ac where ac.org_id=p_org and not ac.multi_owner) then return null;end if;
+  if exists(select 1 from public.ly_bill_subscription s where s.org_id=p_org and s.paid_plan='access') or exists(select 1 from public.ly_architecture ac where ac.org_id=p_org and not ac.multi_owner) then return null;end if;
   select * into u from public.ly_property_unit where id=(p_input->>'unit_id')::uuid and org_id=p_org;
   if not found then return null;end if;
   vdate:=(p_input->>'effective_month')::date;
@@ -804,8 +804,14 @@ create table public.ly_associate_notice(id uuid primary key default gen_random_u
 create table public.ly_associate_proof_access(org_id uuid not null,account_id uuid not null,proof_id uuid not null references public.ly_property_expense_proof(id),active boolean not null,actor uuid not null references public.ly_auth_accounts(id),primary key(account_id,proof_id),foreign key(account_id,org_id) references public.ly_auth_accounts(id,org_id));
 create table public.ly_arch_event(org_id uuid not null,actor uuid not null,event_id uuid not null,operation text not null,input jsonb not null,result jsonb not null,created_at timestamptz not null default now(),primary key(org_id,actor,event_id));
 do $arc$ declare t text;begin foreach t in array array['ly_architecture','ly_manager_grant','ly_manager_caretaker','ly_manager_task','ly_manager_task_event','ly_associate_share','ly_associate_payment','ly_associate_payment_reversal','ly_associate_scope','ly_associate_closed_month','ly_associate_notice','ly_associate_proof_access','ly_arch_event'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select,insert,update,delete on public.%I to service_role',t);end loop;end $arc$;
+-- New paid plans determine Premium entitlement; only legacy retains operator-managed entitlement.
+create function public.ly_arch_premium_allowed(p_org uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $arc$
+ select public.ly_bill_active(p_org) and exists(select 1 from public.ly_bill_subscription s where s.org_id=p_org and (s.paid_plan='premium' or (s.paid_plan='legacy' and exists(select 1 from public.ly_architecture x where x.org_id=p_org and x.premium_entitled))))
+$arc$;
+revoke all on function public.ly_arch_premium_allowed(uuid) from public,anon,authenticated;
+grant execute on function public.ly_arch_premium_allowed(uuid) to service_role;
 create function public.ly_arch_associate_enabled(p_org uuid) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $arc$
- select public.ly_bill_active(p_org) and exists(select 1 from public.ly_architecture where org_id=p_org and premium_entitled and multi_associate)
+ select public.ly_arch_premium_allowed(p_org) and exists(select 1 from public.ly_architecture where org_id=p_org and multi_associate)
 $arc$;
 create function public.ly_arch_manager_access(p_actor uuid,p_org uuid,p_site uuid,p_cap text,p_write boolean,p_amount bigint default null) returns boolean language sql stable security invoker set search_path=pg_catalog,public as $arc$
  select public.ly_bill_active(p_org) and exists(select 1 from public.ly_auth_accounts a join public.ly_auth_scopes sc on sc.account_id=a.id and sc.org_id=a.org_id join public.ly_auth_sites st on st.id=sc.site_id and st.org_id=sc.org_id and st.active join public.ly_manager_grant g on g.account_id=a.id and g.site_id=sc.site_id and g.org_id=a.org_id where a.id=p_actor and a.org_id=p_org and a.role_code='manager' and a.active and not a.reset_pending and not a.password_change_required and (a.role_code='owner' or (a.discovery_completed and a.tour_completed)) and sc.site_id=p_site and g.capability=p_cap and g.can_read and (not p_write or g.can_write and (p_amount is null or g.amount_limit is not null and p_amount between 1 and g.amount_limit)))
@@ -852,7 +858,7 @@ begin
  owner:=a.role_code='owner';
  select * into cfg from public.ly_architecture where org_id=p_org;
  if p_operation='architecture_status' and owner then
-  return jsonb_build_object('ok',true,'data',jsonb_build_object('premium_entitled',coalesce(cfg.premium_entitled,false),'multisite',coalesce(cfg.multisite,(select count(*)>1 from public.ly_auth_sites where org_id=p_org and active)),'multi_owner',coalesce(cfg.multi_owner,exists(select 1 from public.ly_property_principal where org_id=p_org)),'multi_associate',coalesce(cfg.multi_associate,false),'revision',coalesce(cfg.revision,0)));
+  return jsonb_build_object('ok',true,'data',jsonb_build_object('premium_entitled',public.ly_arch_premium_allowed(p_org),'multisite',coalesce(cfg.multisite,(select count(*)>1 from public.ly_auth_sites where org_id=p_org and active)),'multi_owner',coalesce(cfg.multi_owner,exists(select 1 from public.ly_property_principal where org_id=p_org)),'multi_associate',coalesce(cfg.multi_associate,false),'revision',coalesce(cfg.revision,0)));
  elsif p_operation='architecture_members' and owner then
   return jsonb_build_object('ok',true,'data',jsonb_build_object('members',coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'name',x.display_name,'role',x.role_code,'active',x.active,'sites',(select coalesce(jsonb_agg(site_id),'[]') from public.ly_auth_scopes where account_id=x.id)) order by x.display_name) from public.ly_auth_accounts x where x.org_id=p_org and x.role_code in ('manager','concierge','associate')),'[]'),'sites',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name)) from public.ly_auth_sites where org_id=p_org and active),'[]'),'units',coalesce((select jsonb_agg(jsonb_build_object('id',u.id,'label',u.label,'site_id',u.site_id,'building_id',(select pr.building_id from public.ly_property_unit_profile pr where pr.unit_id=u.id order by pr.created_at desc,pr.id desc limit 1))) from public.ly_property_unit u where u.org_id=p_org),'[]'),'buildings',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name,'site_id',site_id)) from public.ly_property_building where org_id=p_org),'[]'),'grants',coalesce((select jsonb_agg(to_jsonb(g)) from public.ly_manager_grant g where g.org_id=p_org),'[]'),'associate_scopes',coalesce((select jsonb_agg(to_jsonb(sc)) from public.ly_associate_scope sc where sc.org_id=p_org),'[]'),'proofs',coalesce((select jsonb_agg(jsonb_build_object('id',pf.id,'unit_id',ch.unit_id,'description',ch.description,'date',ch.occurred_on,'mime',pf.mime)) from public.ly_property_expense_proof pf join public.ly_property_charge ch on ch.id=pf.expense_id where pf.org_id=p_org),'[]'),'proof_access',coalesce((select jsonb_agg(to_jsonb(pa)) from public.ly_associate_proof_access pa where pa.org_id=p_org),'[]'),'hierarchy',coalesce((select jsonb_agg(to_jsonb(h)) from public.ly_manager_caretaker h where h.org_id=p_org),'[]'),'shares',coalesce((select jsonb_agg(to_jsonb(sh)) from public.ly_associate_share sh where sh.org_id=p_org),'[]'),'payments',coalesce((select jsonb_agg(to_jsonb(vp)||jsonb_build_object('reversed',r.payment_id is not null)) from public.ly_associate_payment vp left join public.ly_associate_payment_reversal r on r.payment_id=vp.id where vp.org_id=p_org),'[]')));
  elsif p_operation='associate_notification_read' and a.role_code='associate' then
@@ -947,12 +953,12 @@ begin
  target:=nullif(p->>'account_id','')::uuid;
  if p_operation='architecture_save' then
   if jsonb_typeof(p->'multisite') is distinct from 'boolean' or jsonb_typeof(p->'multi_owner') is distinct from 'boolean' or jsonb_typeof(p->'multi_associate') is distinct from 'boolean' then return null;end if;
-  if ((p->>'multisite')::boolean or (p->>'multi_owner')::boolean or (p->>'multi_associate')::boolean) and not coalesce(cfg.premium_entitled,false) then return null;end if;
+  if ((p->>'multisite')::boolean or (p->>'multi_owner')::boolean or (p->>'multi_associate')::boolean) and not public.ly_arch_premium_allowed(p_org) then return null;end if;
   if not (p->>'multisite')::boolean and (select count(*) from public.ly_auth_sites where org_id=p_org and active)>1 then return null;end if;
-  insert into public.ly_architecture(org_id,premium_entitled,multisite,multi_owner,multi_associate,revision) values(p_org,coalesce(cfg.premium_entitled,false),(p->>'multisite')::boolean,(p->>'multi_owner')::boolean,(p->>'multi_associate')::boolean,1) on conflict(org_id) do update set multisite=excluded.multisite,multi_owner=excluded.multi_owner,multi_associate=excluded.multi_associate,revision=ly_architecture.revision+1;
+  insert into public.ly_architecture(org_id,premium_entitled,multisite,multi_owner,multi_associate,revision) values(p_org,public.ly_arch_premium_allowed(p_org),(p->>'multisite')::boolean,(p->>'multi_owner')::boolean,(p->>'multi_associate')::boolean,1) on conflict(org_id) do update set premium_entitled=excluded.premium_entitled,multisite=excluded.multisite,multi_owner=excluded.multi_owner,multi_associate=excluded.multi_associate,revision=ly_architecture.revision+1;
  elsif p_operation='architecture_site_create' then
   if length(trim(coalesce(p->>'name',''))) not between 1 and 120 or exists(select 1 from public.ly_auth_sites where org_id=p_org and active and lower(trim(name))=lower(trim(p->>'name'))) then return null;end if;
-  if exists(select 1 from public.ly_auth_sites where org_id=p_org and active) and not(coalesce(cfg.premium_entitled,false) and coalesce(cfg.multisite,false)) then return null;end if;
+  if exists(select 1 from public.ly_auth_sites where org_id=p_org and active) and not(public.ly_arch_premium_allowed(p_org) and coalesce(cfg.multisite,false)) then return null;end if;
   insert into public.ly_auth_sites(id,org_id,name) values(eid,p_org,trim(p->>'name'));
  elsif p_operation='member_active' then
   if jsonb_typeof(p->'active') is distinct from 'boolean' or not exists(select 1 from public.ly_auth_accounts where id=target and org_id=p_org and role_code in ('manager','concierge','associate')) then return null;end if;
@@ -1036,6 +1042,8 @@ begin
  select org_id into target_org from public.ly_auth_accounts where login_id=p_login and role_code='owner' and active;
  if not found then return false;end if;
  perform pg_advisory_xact_lock(hashtextextended('loyable-property:'||target_org::text,0));
+ -- New tariffs derive Premium from paid plan, not an operator toggle.
+ if exists(select 1 from public.ly_bill_subscription s where s.org_id=target_org and s.paid_plan in ('access','premium')) then return false;end if;
  -- Preserve grandfathered portfolios; removing Premium never deletes data. Explicit migration policy before production.
  insert into public.ly_architecture(org_id,premium_entitled,multisite,multi_owner,multi_associate) values(target_org,p_enabled,p_enabled and (select count(*)>1 from public.ly_auth_sites where org_id=target_org and active),p_enabled and exists(select 1 from public.ly_property_principal where org_id=target_org),false)
  on conflict(org_id) do update set premium_entitled=excluded.premium_entitled,multisite=excluded.premium_entitled and ly_architecture.multisite,multi_owner=excluded.premium_entitled and ly_architecture.multi_owner,multi_associate=excluded.premium_entitled and ly_architecture.multi_associate,revision=ly_architecture.revision+1;

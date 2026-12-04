@@ -534,8 +534,13 @@ begin
  q:=public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',gen_random_uuid(),'access');
  if q is null or not public.ly_bill_confirm(q,'free-upgrade-event','mtn_momo','FREEUPGRADE1',500) then raise exception 'FREE upgrade payment';end if;
  if public.ly_bill_free_active(o) or not public.ly_bill_active(o) then raise exception 'FREE upgrade rights';end if;
+ if public.ly_arch_premium_allowed(o) then raise exception 'ACCESS Premium leakage';end if;
+ if public.ly_property_workspace(a,o,dev,'create_principal',jsonb_build_object('event_id',gen_random_uuid(),'name','Forbidden principal')) is not null then raise exception 'ACCESS multi-owner leakage';end if;
  update public.ly_bill_subscription set valid_until=now()-interval '1 second' where org_id=o;
  if public.ly_bill_free_activate(a,o) or public.ly_bill_core_active(o) then raise exception 'FREE implicit downgrade';end if;
+ q:=public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',gen_random_uuid(),'premium');
+ if q is null or not public.ly_bill_confirm(q,'premium-upgrade-event','mtn_momo','PREMIUMUPGRADE1',1000) then raise exception 'Premium settlement';end if;
+ if not public.ly_arch_premium_allowed(o) then raise exception 'Premium entitlement missing';end if;
  if has_function_privilege('authenticated','public.ly_bill_free_activate(uuid,uuid)','EXECUTE') or has_table_privilege('anon','public.ly_bill_free_enrollment','SELECT') then raise exception 'FREE ACL';end if;
 end$free$;
 rollback;

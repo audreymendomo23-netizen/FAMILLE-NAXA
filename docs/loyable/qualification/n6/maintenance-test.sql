@@ -64,6 +64,10 @@ begin
  -- Fixture only: closed state simulates the existing separately tested closure path.
  update public.ly_n5_maintenance_request set state='closed' where id=req;
  if public.ly_n6_maintenance_followup(a,o,ad,'n6_maintenance_followup_add',p) is null then raise exception 'final report';end if;
+ -- Disposable never-settled fixture switched to FREE: no read or write of maintenance attachments or follow-up.
+ update public.ly_bill_subscription set valid_until=null,paid_rooms=0 where org_id=o;
+ if not public.ly_bill_free_activate(a,o) then raise exception 'FREE maintenance fixture';end if;
+ if public.ly_n6_maintenance_followup(t,personal,td,'n6_maintenance_history',jsonb_build_object('request_id',req)) is not null or public.ly_n6_attachment_access(t,personal,'maintenance_proof',req,false) or public.ly_n6_attachment_access(t,personal,'maintenance_proof',req,true) then raise exception 'FREE maintenance bypass';end if;
  update public.ly_auth_devices set revoked=true where id=td;
  if public.ly_n6_maintenance_followup(t,personal,td,'n6_maintenance_history',jsonb_build_object('request_id',req)) is not null then raise exception 'revoked device';end if;
  raise notice 'LOYABLE_CAP27_FOLLOWUP_PASS';

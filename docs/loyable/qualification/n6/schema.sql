@@ -271,7 +271,7 @@ begin
  return exists(select 1 from public.ly_n5_listing l where l.id=p_object and l.org_id=p_org and ((l.partner and a.role_code='owner' and public.ly_bill_active(p_org)) or (not l.partner and (a.role_code='publisher' and l.actor=p_actor or public.ly_n6_operator(p_actor)))));
  elsif p_kind='maintenance_proof' then
  select m.tenant_id,m.assignee_id,m.org_id,m.state,l.membership_id,u.site_id into q from public.ly_n5_maintenance_request m join public.ly_property_lease l on l.id=m.lease_id and l.org_id=m.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where m.id=p_object;if not found then return false;end if;
- return (not p_write or q.state<>'closed') and ((a.role_code='tenant' and q.tenant_id=p_actor and exists(select 1 from public.ly_auth_tenant_memberships t where t.id=q.membership_id and t.tenant_id=p_actor and t.state='active')) or (q.org_id=p_org and public.ly_bill_active(p_org) and (a.role_code='owner' or a.role_code='manager' and public.ly_arch_manager_access(p_actor,p_org,q.site_id,'supervision',p_write) or a.role_code='concierge' and q.assignee_id=p_actor and exists(select 1 from public.ly_auth_scopes s where s.account_id=p_actor and s.org_id=p_org and s.site_id=q.site_id))));
+ return not public.ly_bill_free_enrolled(q.org_id) and (not p_write or q.state<>'closed') and ((a.role_code='tenant' and q.tenant_id=p_actor and exists(select 1 from public.ly_auth_tenant_memberships t where t.id=q.membership_id and t.tenant_id=p_actor and t.state='active')) or (q.org_id=p_org and public.ly_bill_active(p_org) and (a.role_code='owner' or a.role_code='manager' and public.ly_arch_manager_access(p_actor,p_org,q.site_id,'supervision',p_write) or a.role_code='concierge' and q.assignee_id=p_actor and exists(select 1 from public.ly_auth_scopes s where s.account_id=p_actor and s.org_id=p_org and s.site_id=q.site_id))));
  elsif p_kind='message_attachment' then
  return exists(select 1 from public.ly_n5_conversation c join public.ly_n5_mission mi on mi.id=c.mission_id and mi.provider_id=c.provider_id join public.ly_n5_maintenance_request m on m.id=mi.request_id and m.org_id=mi.org_id join public.ly_property_lease l on l.id=m.lease_id and l.org_id=m.org_id join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id where c.id=p_object and c.active and mi.state='accepted' and mi.org_id=p_org and public.ly_bill_active(p_org) and (a.role_code='owner' or a.role_code='manager' and public.ly_arch_manager_access(p_actor,p_org,u.site_id,'supervision',p_write)));
  elsif p_kind='support_attachment' then
@@ -765,6 +765,7 @@ begin
  join public.ly_property_unit u on u.id=l.unit_id and u.org_id=l.org_id join public.ly_auth_sites st on st.id=u.site_id and st.org_id=u.org_id and st.active
  join public.ly_auth_orgs o on o.id=m.org_id and o.active where m.id=req for update of m;
  if not found then return null;end if;
+ if public.ly_bill_free_enrolled(q.org_id) then return null;end if;
  if role='tenant' then
   if q.tenant_id<>p_actor or not exists(select 1 from public.ly_auth_personal_tenants t where t.account_id=p_actor and t.personal_org_id=p_org)
   or not exists(select 1 from public.ly_auth_tenant_memberships m where m.id=q.membership_id and m.tenant_id=p_actor and m.landlord_org_id=q.org_id and m.site_id=q.site_id and m.state='active') then return null;end if;
