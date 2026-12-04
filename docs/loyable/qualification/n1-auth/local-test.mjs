@@ -143,11 +143,20 @@ assert.equal((await req("private_attachment_delete",attachmentBody,personal.acce
 assert.equal((await req("private_attachment_get",attachmentBody,personal.access_token,td)).status,404);
 console.log("LOYABLE_N3_PRIVATE_STORAGE_PASS: actual private bytes, identical replay, conflicting replay refused, MIME validation, cross-role/device/membership denial, no public/direct read, deletion");
 
-const secondOrg=ownerSession.account.organization_id,secondId=ownerSession.account.member_id,secondSite=crypto.randomUUID(),secondDevice=crypto.randomUUID();
-await call("/rest/v1/ly_auth_accounts?id=eq."+secondId,{password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]},key,"PATCH");
+// Use an independent landlord for the cross-organization invitation proof.
+const secondProvision=await req("provision_owner",{...ownerInput,organization_name:"Cross-organization landlord fixture",display_name:"Cross-organization landlord"},m.access_token,opDevice);
+assert.equal(secondProvision.status,200);
+const secondCred=await secondProvision.json(),secondSite=crypto.randomUUID(),secondDevice=crypto.randomUUID();
+const secondLogin=await req("login",{identifier:secondCred.login_id,password:secondCred.temporary_password,remember_device:true},"",secondDevice);
+assert.equal(secondLogin.status,200);
+const secondInitial=await secondLogin.json();
+assert.equal(secondInitial.require_password_change,true);
+assert.notEqual(secondInitial.account.organization_id,ownerSession.account.organization_id);
+const secondChanged=await req("change_password",{current_password:secondCred.temporary_password,new_password:"Second-Owner!"+crypto.randomUUID(),refresh_token:secondInitial.refresh_token,remember_device:true},secondInitial.access_token,secondDevice);
+assert.equal(secondChanged.status,200);
+const second=await secondChanged.json(),secondOrg=second.account.organization_id;
 await call("/rest/v1/ly_auth_sites",{id:secondSite,org_id:secondOrg,name:"Second site"});
 await call("/rest/v1/ly_bill_subscription",{org_id:secondOrg,room_count:1,paid_rooms:1,valid_until:new Date(Date.now()+3600000).toISOString()});
-const secondLogin=await req("login",{identifier:newCred.login_id,password:newCred.temporary_password,remember_device:true},"",secondDevice);assert.equal(secondLogin.status,200);const second=await secondLogin.json();
 assert.equal((await req("tenant_invite",{identifier:tenant.login_id,site_id:site},second.access_token,secondDevice)).status,401);
 for(let attempt=0;attempt<2;attempt++)assert.equal((await req("tenant_invite",{identifier:tenant.login_id,site_id:secondSite},second.access_token,secondDevice)).status,200);
 const invitations=await list(personal.access_token,td);assert.equal(invitations.length,2);const other=invitations.find(x=>x.id!==first.id);assert.equal(other.state,"pending");
