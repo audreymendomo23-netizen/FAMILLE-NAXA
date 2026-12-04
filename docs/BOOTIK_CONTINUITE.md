@@ -561,3 +561,7 @@ Le candidat d8e4367 a validé les cinq jobs du run 46192471511, dont PostgreSQL/
 ### 28 novembre 2026 — Candidat Android et qualification métier terminale
 
 Le candidat 1a455291 réussit les cinq jobs du [run 46193377285](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/46193377285), dont le banc Android instrumenté, Chromium, l’API/PostgreSQL et l’isolation métier. Les limites de couverture des 22 profils, du support central, des fonctions conditionnées à validation externe et de la production hébergée restent décrites dans les sections précédentes.
+
+
+## 04/12/2026 — Raccordement transverse MY NAXA
+Audit branche be45900d : /family-provision, /family-pending, rotation et garde légale disponibles en candidat. Le transport central exige BOOTIK_PROVISION_ORIGIN (origine HTTPS du serveur natif), BOOTIK_FAMILY_PROVISION_TOKEN, et connexion BOOTIK_PROVISION_DATABASE_URL du serveur avec droits restreints. Aucune preuve de serveur hébergé ni de configuration des secrets ; pas de création de client ou de déploiement fictif. ROUGE transport hébergé, JAUNE contrat candidat ; poursuivre qualification serveur et première connexion sans altérer le métier ERP. Aucun code BOOTIK modifié dans cette passe.
