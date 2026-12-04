@@ -17,7 +17,7 @@ jobs:
       - name: Require successful exact candidate Web and preview qualification
         env:
           GH_TOKEN: ${{ github.token }}
-          CANDIDATE: 8789e4c163265ee8655b4bc75d79d3289b08d6ae
+          CANDIDATE: 79bda9b4ce43ca0c72296ac0a2763b41b3a8d77f
         run: |
           python - <<'PY'
           import json,os,time,urllib.request
@@ -25,7 +25,7 @@ jobs:
           def get(path):
               q=urllib.request.Request(root+path,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
               with urllib.request.urlopen(q,timeout=25) as r:return json.load(r)
-          for run,job in [(47287591868,"web"),(47287591968,"preview"),(47287591869,"marketplace-review")]:
+          for run,job in [(47293286246,"web"),(47293286300,"preview"),(47293286278,"marketplace-review"),(47293286372,"postgres")]:
               if get(str(run)).get("head_sha")!=os.environ["CANDIDATE"]:raise SystemExit("Candidate SHA mismatch")
               for _ in range(90):
                   jobs=get(str(run)+"/jobs").get("jobs",[])
@@ -44,8 +44,8 @@ jobs:
     permissions:
       contents: write
     env:
-      CANDIDATE: 8789e4c163265ee8655b4bc75d79d3289b08d6ae
-      PREVIOUS: 961b0c38e36b1e3c06a78c017a1b439e731ea82b
+      CANDIDATE: 79bda9b4ce43ca0c72296ac0a2763b41b3a8d77f
+      PREVIOUS: 0330c785d64fd6ec447a5e6749223669f99ff026
       RELEASE: release/loyable-web-vp360-20261204
       CF_PROJECT: loyable
       CF_ACCOUNT: ${{ secrets.LOYABLE_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -82,12 +82,14 @@ jobs:
           test "$(git rev-parse HEAD)" = "$PREVIOUS"
           git fetch origin work/loyable-web-kanban-20261204
           git merge-base --is-ancestor "$CANDIDATE" FETCH_HEAD
+          # This release is deliberately limited to the qualified informational billing UI.
+          test "$(git diff --name-only "$PREVIOUS" "$CANDIDATE" -- apps/web/loyable)" = "apps/web/loyable/src/billing-panel.tsx"
           git restore --source="$CANDIDATE" --staged --worktree -- apps/web/loyable
           git diff --cached --name-only | while IFS= read -r p; do case "$p" in apps/web/loyable/*) ;; *) exit 1;; esac; done
           git diff --cached --exit-code "$CANDIDATE" -- apps/web/loyable
           git config user.name 'LOYABLE Release'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'release(loyable): fixed sidebar, plain header and first subscription [skip ci]'
+          git commit -m 'release(loyable): approved future plan comparison with current server billing preserved [skip ci]'
           sha="$(git rev-parse HEAD)"
           git push origin "HEAD:refs/heads/$RELEASE"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
@@ -132,10 +134,27 @@ jobs:
               d=p.get("canonical_deployment") or {}
               if sha(d)==expected and d.get("environment")=="production" and stage(d).get("name")=="deploy" and stage(d).get("status")=="success":
                   print("LOYABLE_PRODUCTION_PASS",expected,d["id"])
-                  pending=[x["id"] for x in api("/deployments?per_page=30") if x.get("environment")=="production" and sha(x)!=expected and stage(x).get("status") in ("active","queued","pending")]
-                  print("Older production builds still pending:",pending)
-                  with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write("\nConfirmed production deployment: "+d["id"]+"\nOlder production builds still pending: "+str(pending)+"\n")
+                  with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write("\nConfirmed production deployment: "+d["id"]+"\n")
+                  # Older-build inventory is supplemental: never mask successful canonical proof.
+                  try:
+                      pending=[x["id"] for x in api("/deployments") if x.get("environment")=="production" and sha(x)!=expected and stage(x).get("status") in ("active","queued","pending")]
+                      print("Older production builds still pending:",pending)
+                  except Exception as e:
+                      print("Older deployment inventory unavailable:",type(e).__name__)
                   break
               time.sleep(10)
           else:raise SystemExit("Upload requested but canonical production deployment not confirmed")
           PY
+      - name: Re-run strict existing hosted recipe on the actual uploaded build
+        env:
+          GITHUB_SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          set -euo pipefail
+          apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
+          node docs/loyable/qualification/hosted-web-review.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loyable-production-hosted-evidence
+          path: loyable-hosted-evidence/
+          if-no-files-found: warn
