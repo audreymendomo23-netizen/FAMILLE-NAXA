@@ -235,4 +235,11 @@ select case when p_units>0 and p_tier in ('access','premium') and (p_cadence='mo
 $$;
 revoke all on function public.ly_bill_catalog_price(text,integer,text,boolean) from public,anon,authenticated;
 grant execute on function public.ly_bill_catalog_price(text,integer,text,boolean) to service_role;
+-- Candidate policy primitive, NOT the production entitlement or a publication authorization.
+-- Caller must resolve distinct active tenants, prior paid history and suspension from trusted state under lock.
+create function public.ly_bill_free_candidate(p_active_tenants integer,p_ever_paid boolean,p_suspended boolean) returns boolean language sql immutable security invoker set search_path=pg_catalog,public as $$
+select coalesce(p_active_tenants between 0 and 2 and p_ever_paid is false and p_suspended is false,false)
+$$;
+revoke all on function public.ly_bill_free_candidate(integer,boolean,boolean) from public,anon,authenticated;
+grant execute on function public.ly_bill_free_candidate(integer,boolean,boolean) to service_role;
 commit;

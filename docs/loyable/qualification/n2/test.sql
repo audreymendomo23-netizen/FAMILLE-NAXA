@@ -110,5 +110,11 @@ do $$begin
  if public.ly_bill_catalog_price('access',0,'monthly',true) is not null or public.ly_bill_catalog_price('premium',1,'annual',false) is not null or public.ly_bill_catalog_price('other',1,'monthly',true) is not null or public.ly_bill_catalog_price('access',1,'annual',null) is not null then raise exception 'invalid catalogue quote accepted';end if;
  if has_function_privilege('anon','public.ly_bill_catalog_price(text,integer,text,boolean)','execute') or has_function_privilege('authenticated','public.ly_bill_catalog_price(text,integer,text,boolean)','execute') then raise exception 'catalogue ACL';end if;
 end$$;
+-- Existing N2 recipe: pure Free candidate policy; never a claim of end-to-end activation.
+do $$begin
+ if not public.ly_bill_free_candidate(0,false,false) or not public.ly_bill_free_candidate(1,false,false) or not public.ly_bill_free_candidate(2,false,false) then raise exception 'free candidate below cap denied';end if;
+ if public.ly_bill_free_candidate(3,false,false) or public.ly_bill_free_candidate(-1,false,false) or public.ly_bill_free_candidate(2,true,false) or public.ly_bill_free_candidate(2,false,true) or public.ly_bill_free_candidate(null,false,false) or public.ly_bill_free_candidate(2,null,false) or public.ly_bill_free_candidate(2,false,null) then raise exception 'free candidate boundary bypass';end if;
+ if has_function_privilege('anon','public.ly_bill_free_candidate(integer,boolean,boolean)','execute') or has_function_privilege('authenticated','public.ly_bill_free_candidate(integer,boolean,boolean)','execute') then raise exception 'free candidate ACL';end if;
+end$$;
 rollback;
 select 'LOYABLE_N2_POSTGRES_PASS: server clock, quote snapshot, idempotent settlement, suspension, visibility, referral threshold, reward, reminder and ACL' as proof;
