@@ -1061,3 +1061,7 @@ Candidat central c3796bca dans docs/naxa-control/integration/grillad-first-use, 
 
 ## 116. 04/12/2026 — Résultat CI garde première connexion
 Candidat MY NAXA c3796bca : campagne 47310506025, Web et SQL SUCCESS, étape de qualification dédiée réussie, marqueur GRILLAD_FIRST_USE_GUARD_PASS lu dans les journaux. VERT socle SQL isolé ; JAUNE raccordement des quatre hooks au schéma complet, gateway de rotation et interfaces Web/Android ; aucune migration ni ouverture en production. Mandat transverse couvre ces corrections. Aucun compte réel créé.
+
+
+## 117. 04/12/2026 — Candidat gateway de rotation centrale
+MY NAXA a85d755a : first-use.mjs, route first_use derrière flag fermé, contrôle d'origine et rate limit, fermeture des sessions Auth temporaires, réservation et mutation unique, vérification nouveau mot de passe/marker et reprise incertaine. Candidat central marque must_change_password=true et expose require_password_change. CI 47311647170 Web SUCCESS, 19/19 gateway dont 4 nouveaux tests, SQL encore en cours au relevé. Aucun déploiement, aucun changement de données. JAUNE raccordement complet des hooks, gateway et Web/Android ; ne pas ouvrir la création réelle. Mandat IAM/intégration actuel suffit.
