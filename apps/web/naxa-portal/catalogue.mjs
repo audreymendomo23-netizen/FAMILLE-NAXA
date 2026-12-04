@@ -71,3 +71,6 @@ export function advise(sectorIds,needs=[],sites=1){
  for(const need of needs){const slug=options[need];if(!slug)throw Error('Unknown need');if(!primary.some(p=>p.slug===slug))primary.push({...products.find(p=>p.slug===slug),optional:true});}
  return primary;
 }
+
+// CAT-04: explicitly documented web entry points, not signed commercial releases.
+export const knownWebEntries=Object.freeze({"loyable":"https://loyable-r0g.pages.dev/","jobly":"https://jobly-c0651.vercel.app/","grillad":"https://grillad.pages.dev/","widemeet":"https://widemeet.pages.dev/"});
