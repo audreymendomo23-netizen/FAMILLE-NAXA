@@ -50,4 +50,21 @@ class FirstUseInstrumentedTest{
   }
   rule.onNodeWithText("Espace ouvert").assertExists()
  }
+ @Test fun legalConfigurationFailureExposesRetryAndPreservesTheGate(){
+  var loads=0
+  val document=JSONObject().put("kind","terms").put("version","recette-1").put("locale","fr")
+   .put("text","Texte contractuel fictif pour la recette automatisée.").put("sha256","a".repeat(64)).put("accepted",false)
+  rule.setContent{
+   Column{BootikFirstUseContent("legal","manager",{
+    if(++loads==1)state(false,false).put("legal_unavailable",true)
+    else state(false,false).put("documents",JSONArray().put(document))
+   },{error("Unexpected write")},{error("Unexpected workspace")},{})}
+  }
+  rule.onNodeWithText("Documents requis indisponibles").assertExists()
+  rule.onNodeWithText("J’accepte ce document").assertDoesNotExist()
+  rule.onNodeWithText("Passer la découverte").assertDoesNotExist()
+  rule.onNodeWithText("Réessayer").performClick()
+  rule.onNodeWithText("Texte contractuel fictif pour la recette automatisée.").assertExists()
+  rule.onNodeWithText("J’accepte ce document").assertExists()
+ }
 }

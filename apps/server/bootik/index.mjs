@@ -5,7 +5,7 @@ if(!process.env.BOOTIK_DATABASE_URL)throw Error('BOOTIK_DATABASE_URL required');
 const db=new pg.Pool({connectionString:process.env.BOOTIK_DATABASE_URL,max:8});
 const securityDb=process.env.BOOTIK_SECURITY_DATABASE_URL?new pg.Pool({connectionString:process.env.BOOTIK_SECURITY_DATABASE_URL,max:2}):null;
 const provisionDb=process.env.BOOTIK_PROVISION_DATABASE_URL?new pg.Pool({connectionString:process.env.BOOTIK_PROVISION_DATABASE_URL,max:2}):null;
-const handle=createBootikService(db,{securityDb,provisionDb,provisionToken:process.env.BOOTIK_FAMILY_PROVISION_TOKEN,legalDocuments:JSON.parse(process.env.BOOTIK_LEGAL_DOCUMENTS_JSON||'[]')});
+const handle=createBootikService(db,{securityDb,provisionDb,provisionToken:process.env.BOOTIK_FAMILY_PROVISION_TOKEN,legalDocuments:JSON.parse(process.env.BOOTIK_LEGAL_DOCUMENTS_JSON||'[]'),requireLegalDocuments:process.env.NODE_ENV==='production'});
 const origin=process.env.BOOTIK_WEB_ORIGIN||'';
 createServer(async(req,res)=>{
  const headers={'Cache-Control':'no-store','Content-Type':'application/json','X-Content-Type-Options':'nosniff'};

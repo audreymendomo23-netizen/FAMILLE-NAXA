@@ -17,10 +17,14 @@ import org.json.JSONObject
  LaunchedEffect(sessionKey){task()}
  val current=state
  val docs=current?.optJSONArray("documents")
- val doc=if(docs==null)null else (0 until docs.length()).map{docs.getJSONObject(it)}.firstOrNull{!it.optBoolean("accepted")}
- LaunchedEffect(current){if(current!=null&&doc==null&&current.optBoolean("discovery_completed")&&current.optBoolean("tour_completed"))onDone()}
+ val parsedDocs=if(docs==null)emptyList() else (0 until docs.length()).mapNotNull{docs.optJSONObject(it)}
+ val legalUnavailable=current!=null&&(current.optBoolean("legal_unavailable")||docs==null||docs.length()!=parsedDocs.size
+     ||parsedDocs.any{!it.optBoolean("accepted")&&(it.opt("text") as? String).isNullOrBlank()})
+ val doc=parsedDocs.firstOrNull{!it.optBoolean("accepted")}
+ LaunchedEffect(current){if(current!=null&&!legalUnavailable&&doc==null&&current.optBoolean("discovery_completed")&&current.optBoolean("tour_completed"))onDone()}
  Text("Bienvenue dans BOOTIK",style=MaterialTheme.typography.headlineSmall)
  if(current==null){Text(if(busy)"Chargement…" else message);Button(enabled=!busy,onClick={task()}){Text("Réessayer")}}
+ else if(legalUnavailable){Text("Documents requis indisponibles",style=MaterialTheme.typography.titleLarge);Text("La première connexion reprendra quand les documents BOOTIK seront disponibles.");Button(enabled=!busy,onClick={task()}){Text("Réessayer")}}
  else if(doc!=null){Text(if(doc.getString("kind")=="terms")"Conditions d’utilisation" else "Politique de confidentialité",style=MaterialTheme.typography.titleLarge);Text("Version "+doc.getString("version")+" • "+doc.getString("locale"));Text(doc.getString("text"));Button(enabled=!busy,onClick={task(JSONObject().put("step","legal").put("kind",doc.getString("kind")).put("version",doc.getString("version")).put("sha256",doc.getString("sha256")).put("locale",doc.getString("locale")).put("accepted",true))}){Text("J’accepte ce document")}}
  else{val first=!current.optBoolean("discovery_completed");val items=if(first)discovery else if(role=="staff")listOf(Triple("📊","Mon espace","Retrouvez votre site et vos opérations autorisées."))+tour.drop(1) else tour;val item=items[step.coerceIn(0,items.lastIndex)]
  Card(Modifier.fillMaxWidth()){Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){Text("${step+1} / ${items.size}",color=MaterialTheme.colorScheme.primary);Text(item.first,style=MaterialTheme.typography.headlineLarge);Text(item.second,style=MaterialTheme.typography.titleLarge);Text(item.third)}}

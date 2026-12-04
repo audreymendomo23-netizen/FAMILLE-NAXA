@@ -708,12 +708,25 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  const ownerTemp=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:orgEvent.identifier,password:ownerRecovered.body.temporary_password},null,'owner-reset');assert.equal(ownerTemp.status,200);assert.equal(ownerTemp.body.require_password_change,true);assert.equal(ownerTemp.body.sites.length,2);
  // First-use progression: identity scoped, server persisted, no forged legal receipt.
  const firstUse=await handle('onboarding-state',{app_id:'BOOTIK'},token);assert.equal(firstUse.status,200);assert.equal(firstUse.body.discovery_completed,false);
+ const unavailableHandler=createBootikService(db,{securityDb,requireLegalDocuments:true});
+ const unavailable=await unavailableHandler('onboarding-state',{app_id:'BOOTIK'},token);
+ assert.equal(unavailable.status,200);
+ assert.equal(unavailable.body.legal_unavailable,true);
+ assert.deepEqual(unavailable.body.documents,[]);
+ const unavailableError={status:503,body:{error:'BOOTIK_LEGAL_DOCUMENTS_UNAVAILABLE'}};
+ assert.deepEqual(await unavailableHandler('onboarding-step',{app_id:'BOOTIK',step:'discovery'},token),unavailableError);
+ assert.deepEqual(await unavailableHandler('operation',{app_id:'BOOTIK',site_id:s,action:'catalog',payload:{}},token),unavailableError);
+ assert.equal((await unavailableHandler('onboarding-state',{app_id:'BOOTIK'},token)).body.discovery_completed,false);
  assert.equal((await handle('onboarding-step',{app_id:'BOOTIK',step:'tour'},token)).status,400);
  assert.equal((await handle('onboarding-step',{app_id:'BOOTIK',step:'legal',kind:'terms',version:'forged',sha256:'0'.repeat(64),accepted:true,locale:'fr'},token)).status,400);
  assert.equal((await handle('onboarding-step',{app_id:'BOOTIK',step:'discovery'},token)).body.discovery_completed,true);
  assert.equal((await handle('onboarding-step',{app_id:'BOOTIK',step:'tour'},token)).body.tour_completed,true);
  assert.equal((await handle('onboarding-state',{app_id:'BOOTIK'},token)).body.tour_completed,true);
- const legalHandle=createBootikService(db,{securityDb,legalDocuments:[{kind:'terms',version:'test-1',locale:'fr',text:'Conditions fictives exclusivement pour la recette automatisée.'},{kind:'privacy',version:'test-1',locale:'fr',text:'Notice fictive exclusivement pour la recette automatisée.'}]});
+ assert.equal((await unavailableHandler('onboarding-state',{app_id:'BOOTIK'},token)).body.legal_unavailable,false);
+ assert.equal((await unavailableHandler('operation',{app_id:'BOOTIK',site_id:s,action:'catalog',payload:{}},token)).status,200);
+ const legalDocuments=[{kind:'terms',version:'test-1',locale:'fr',text:'Conditions fictives exclusivement pour la recette automatisée.'},{kind:'privacy',version:'test-1',locale:'fr',text:'Notice fictive exclusivement pour la recette automatisée.'}];
+ assert.throws(()=>createBootikService(db,{legalDocuments:[{...legalDocuments[0],text:' '.repeat(25)},legalDocuments[1]]}),{message:'INVALID_LEGAL_CONFIGURATION'});
+ const legalHandle=createBootikService(db,{securityDb,requireLegalDocuments:true,legalDocuments});
  const docs=(await legalHandle('onboarding-state',{app_id:'BOOTIK'},token)).body.documents;assert.equal(docs.length,2);assert.ok(docs.every(d=>!d.accepted));
  assert.equal((await legalHandle('operation',{app_id:'BOOTIK',site_id:s,action:'catalog',payload:{}},token)).status,403);
  for(const d of docs){const p={app_id:'BOOTIK',step:'legal',kind:d.kind,version:d.version,locale:d.locale,sha256:d.sha256,accepted:true};assert.equal((await legalHandle('onboarding-step',{...p,sha256:'0'.repeat(64)},token)).status,400);assert.equal((await legalHandle('onboarding-step',p,token)).status,200);assert.equal((await legalHandle('onboarding-step',p,token)).status,200);}
