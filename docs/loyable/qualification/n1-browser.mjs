@@ -68,6 +68,9 @@ try{
  await nav.getByRole("link",{name:"Patrimoine",exact:false}).click();
  await page.locator(".ok-board").getByRole("heading",{name:"Logements",exact:true}).waitFor();
  await page.locator(".ok-board").getByRole("heading",{name:"Baux",exact:true}).waitFor();
+ await page.locator("#ok-property-management").getByRole("button",{name:"Galerie",exact:true}).click();
+ assert.equal(await page.locator(".vp-unit-gallery").isVisible(),true);
+ await page.locator("#ok-property-management").getByRole("button",{name:"Liste",exact:true}).click();
  assert.equal(await page.locator("#loyable-profile").isVisible(),false);
  assert.equal(await page.getByRole("region",{name:"Architecture du patrimoine",includeHidden:true}).count(),0);
  await nav.getByRole("link",{name:"Collaborateurs",exact:false}).click();
@@ -79,6 +82,7 @@ try{
  for(const [label,id] of [["Locataires","loyable-tenants"],["Maintenance","loyable-maintenance"],["Documents","loyable-documents"],["Services immobiliers","loyable-services"],["Assistance","loyable-assistance"],["Mon compte","loyable-profile"]]){
   const link=nav.getByRole("link",{name:label,exact:true});await link.click();await page.locator("#"+id).waitFor();assert.equal(await link.getAttribute("aria-current"),"page");
   assert.equal(await page.locator("#loyable-collaborators").isVisible(),false);
+ if(id==="loyable-tenants"){await page.getByRole("region",{name:"Fiches locataires",exact:true}).waitFor();assert.equal(await page.locator("#ok-property-management").getByRole("button",{name:"Fiches locataires",exact:true}).isVisible(),true);}
  }
  await nav.getByRole("link",{name:"Maintenance",exact:true}).click();
  const maintenance=page.locator("#loyable-maintenance");
@@ -102,7 +106,7 @@ try{
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.setViewportSize({width:1280,height:800});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- assert.equal(await page.locator("[data-vision-product=360]").count(),1);
+ assert.equal(await page.locator('[data-vision-product="360"]').count(),1);
  assert.equal(await page.locator(".ok-nav").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(8, 42, 93)");
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-blue").trim()),"#082A5D");
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-orange").trim()),"#E89A67");
