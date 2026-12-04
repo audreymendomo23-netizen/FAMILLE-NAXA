@@ -25,7 +25,7 @@ try{
   if(action==="landlord_qr_status")return route.fulfill({json:{code:null,funding_mode:"unconfirmed",sticker_name:null}});
   if(action==="property_workspace"){
    propertyOperations.push(body.operation);
-   if(body.operation==="list"){assert.deepEqual(body.input,{});return route.fulfill({json:{ok:true,data:{sites:[],units:[],memberships:[],leases:[],dues:[],payments:[],charges:[],deposits:[],architecture:{multi_owner:false}}}})}
+   if(body.operation==="list"){assert.deepEqual(body.input,{});return route.fulfill({json:{ok:true,data:{sites:[{id:"site-fixture",name:"Résidence test"}],units:[{id:"unit-fixture",site_id:"site-fixture",label:"Logement fixture"}],unit_photos:[],unit_profiles:[],memberships:[],leases:[],dues:[],payments:[],charges:[],deposits:[],architecture:{multi_owner:false}}}})}
    if(body.operation==="n5_maintenance_inbox")return route.fulfill({json:{ok:true,data:{rows:[{id:"maintenance-fixture",title:"Réparation fixture",unit:"Logement test",state:"in_progress"}]}}});
    if(body.operation==="n5_listing_list")return route.fulfill({json:{ok:true,data:{rows:[{id:"listing-fixture",title:"Annonce fixture",city:"Douala",state:"draft"}]}}});
    if(body.operation==="architecture_status")return route.fulfill({json:{ok:true,data:{premium_entitled:false,multisite:false,multi_owner:false,multi_associate:false,revision:0}}});
@@ -70,6 +70,14 @@ try{
  await page.locator(".ok-board").getByRole("heading",{name:"Baux",exact:true}).waitFor();
  await page.locator("#ok-property-management").getByRole("button",{name:"Galerie",exact:true}).click();
  assert.equal(await page.locator(".vp-unit-gallery").isVisible(),true);
+ await page.locator(".vp-unit-gallery").getByText("Aucune photo disponible",{exact:true}).waitFor();
+ const unitBoard=page.locator(".ok-board").filter({has:page.getByRole("heading",{name:"Logements",exact:true})});
+ const unitCard=unitBoard.getByRole("button",{name:/Logement fixture/});await unitCard.click();
+ const close=unitBoard.locator(".ok-detail").getByRole("button",{name:"Fermer",exact:true});
+ await close.waitFor();assert.equal(await close.evaluate(e=>e===document.activeElement),true);
+ await page.keyboard.press("Escape");await unitBoard.locator(".ok-detail").waitFor({state:"hidden"});
+ await unitCard.evaluate(e=>new Promise(resolve=>requestAnimationFrame(()=>resolve(e===document.activeElement)))).then(v=>assert.equal(v,true));
+
  await page.locator("#ok-property-management").getByRole("button",{name:"Liste",exact:true}).click();
  assert.equal(await page.locator("#loyable-profile").isVisible(),false);
  assert.equal(await page.getByRole("region",{name:"Architecture du patrimoine",includeHidden:true}).count(),0);
