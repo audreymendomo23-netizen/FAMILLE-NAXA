@@ -624,3 +624,7 @@ Run 47316737728, étape Isolated PostgreSQL draft qualification : erreur vérifi
 
 ## 04/12/2026 — Correction du typage Deno
 Run 47316949804 : deno check a refusé l'inférence JS de authThrottle=null et de getService sans défaut (TS2322/TS2353). Annotations JSDoc explicites du contrat, fallback getService fermé, aucune désactivation du contrôle de types. Relance conjointe avec correction du rôle de fixture ; aucune modification hébergée.
+
+
+## 04/12/2026 — Relance CI du candidat Edge
+Dernière révision 1f1a04a3, campagne 47317183241 in_progress. Deux défauts de qualification corrigés (fixture service_role et typage Deno explicite) ; aucune preuve globale verte encore obtenue pour le dernier candidat. Transport central e1289010 Web SUCCESS ; aucun changement du gateway central hébergé. Base actuelle 96 tables/87 fonctions et cinq rôles NOLOGIN inchangés ; pas de publication Edge ni secret configuré. Rôle Lead Backend & Supabase Architect confirmé, pas de nouveau mandat nécessaire.
