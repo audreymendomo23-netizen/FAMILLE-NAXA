@@ -1,7 +1,7 @@
 name: LOYABLE — hosted backend smoke (read-only)
 on:
   push:
-    branches: [work/loyable-capitalisation-20261129]
+    branches: [work/loyable-capitalisation-20261129, work/loyable-web-kanban-20261204]
     paths:
       - 'docs/loyable/qualification/hosted-backend-smoke.mjs'
       - '.github/workflows/loyable-hosted-backend.yml'
@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   hosted:
-    if: github.ref == 'refs/heads/work/loyable-capitalisation-20261129'
+    if: github.ref == 'refs/heads/work/loyable-capitalisation-20261129' || github.ref == 'refs/heads/work/loyable-web-kanban-20261204'
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
