@@ -631,3 +631,7 @@ Dernière révision 1f1a04a3, campagne 47317183241 in_progress. Deux défauts de
 
 ## 04/12/2026 — Reprise du raccordement du premier client My NAXA
 Campagne 47317183241 : candidate Edge, SQL et HTTP isolés passent. Deux échecs identiques surviennent à l'installation npm depuis la racine après l'installation autonome serveur. a182091a place le build Web avant celle-ci pour conserver la recette navigateur et PWA dans le même job. Après relance, le build Android a réussi. En production : zéro événement de provisionnement natif, rôle connecté et gateway BOOTIK. Aucun compte créé. La recette attend l'ouverture du tableau de bord par le premier client autorisé, après remise du secret et rotation.
+
+## 04/12/2026 — Publication Edge autorisée
+
+FAMILLE-NAXA : migration `bootik_edge_auth_throttle_v1` installée avec RLS forcée et droit runtime seul ; zéro état dans les buckets au relevé. Gateway bootik-gateway v1 publié. Son contrôle HTTP renvoie 503 « closed » et une route inconnue renvoie 404. Les rôles de connexion restent fermés : configurer les trois connexions et la liaison centrale avant d'ouvrir la recette « NAXA Recette BOOTIK ». Aucune création client.
