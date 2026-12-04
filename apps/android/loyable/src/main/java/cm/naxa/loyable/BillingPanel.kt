@@ -25,7 +25,7 @@ private val billingCopy=mapOf(
  "ff-CM" to listOf("Joɓdi e ballal","Hollu joɓdi am","Cuɓi toppitaaɗi","Joɓdi lewru","Ñalngu timmugol","Huuwata","Timmii walla dartii","Hesɗitin","Lewru","Hitaande","Hebul hesɗitingol","Faddu tabbitinol","Joɓdi tabbitinaaka.","Kode ballal am","Ɓe tabbitinaaɓe","Jokkondir kode","Kode ballooɗo","Heɓotaako","Eto kadi","Aslol joɓdi","Njoɓdi ballal","Tintinol timmugol")
 )
 @Composable internal fun BillingPanel(api:LoyableAuth,s:NativeSession,locale:String,initialReferral:String=""){
- val t=billingCopy.getValue(locale);val scope=rememberCoroutineScope();val context=LocalContext.current
+ val t=billingCopy[locale]?:billingCopy.getValue("fr");val scope=rememberCoroutineScope();val context=LocalContext.current
  val share=if(locale=="en")listOf("Share referral link","Referral QR") else if(locale=="ff-CM")listOf("Lollin jokkol ballal","QR ballal") else listOf("Partager le lien de parrainage","QR de parrainage")
  var data by remember{mutableStateOf<JSONObject?>(null)}
  var intent by remember{mutableStateOf<JSONObject?>(null)}
@@ -77,6 +77,18 @@ private val billingCopy=mapOf(
   }
  }
  Text(t[0],style=MaterialTheme.typography.titleLarge)
+ val catalogue=when(locale){
+  "en"->listOf("1 unit and up to 2 tenants. Essential management. No maintenance or NAXA SERVICES access.","Marketplace: 2,000 FCFA / 6 listings; 500 FCFA extra; 2 months.","Single site, advanced management, maintenance, marketplace and NAXA SERVICES.","All Access features, multiple sites, owners and associates.","Marginal monthly rates per unit; annual if eligible ×10. Catalogue only: server payment integration pending.")
+  "ff-CM"->listOf("Suudu 1, hoɗɓe 2. NAXA SERVICES e maintenance alaa.","Marketplace: 2 000 FCFA / 6; 500 FCFA ɓeydaangal; lebbi ɗiɗi.","Nokku gooto, maintenance e NAXA SERVICES.","Nokkuuji keewɗi e renndiiɓe.","Njoddi lewru; hitaande ×10. Faddu sarworde.")
+  "ar"->listOf("وحدة سكنية واحدة ومستأجران كحد أقصى. لا صيانة ولا وصول إلى NAXA SERVICES.","السوق: 2000 فرنك لستة إعلانات و500 لكل إعلان إضافي لمدة شهرين.","موقع واحد وإدارة متقدمة وصيانة وسوق وNAXA SERVICES.","كل مزايا Access ومواقع وملاك وشركاء متعددون.","أسعار شهرية هامشية؛ السنوي ×10 عند الأهلية. ربط الدفع بالخادم قيد الإنجاز.")
+  else->listOf("1 logement et 2 locataires maximum. Gestion essentielle. Sans centre de maintenance ni accès NAXA SERVICES.","Marketplace : 2 000 FCFA / 6 annonces, 500 FCFA supplémentaire, 2 mois.","Monosite, gestion avancée, maintenance, Marketplace et NAXA SERVICES.","Toutes les fonctions Access, multisite, multi-propriétaires et multi-associés.","Tarifs mensuels marginaux par logement ; annuel éligible ×10. Catalogue : raccordement des paiements serveur en attente.")
+ }
+ Text("FREE — "+money(0L),style=MaterialTheme.typography.titleMedium)
+ Text(catalogue[0]);Text(catalogue[1])
+ Text("ACCESS — "+money(500L),style=MaterialTheme.typography.titleMedium);Text(catalogue[2])
+ Text("PREMIUM — "+money(1000L),style=MaterialTheme.typography.titleMedium);Text(catalogue[3])
+ Text(catalogue[4])
+ listOf("1–5" to 500L,"6–20" to 400L,"21–50" to 300L,"51+" to 250L).forEach{(range,rate)->Text("$range : ACCESS "+money(rate)+" / PREMIUM "+money(rate*2))}
  Button(enabled=!busy,onClick={action("billing_status")}){Text(t[1])}
  val d=data
  if(d!=null){

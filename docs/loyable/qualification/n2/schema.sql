@@ -231,15 +231,22 @@ grant execute on function public.ly_bill_reminder_inbox(uuid,uuid),public.ly_bil
 -- Versioned tariff approved 04/12/2026. Candidate catalogue calculator only.
 -- Legacy settlement remains unchanged until versioned tier intent and entitlement integration qualify.
 create function public.ly_bill_catalog_price(p_tier text,p_units integer,p_cadence text,p_annual_eligible boolean) returns bigint language sql immutable security invoker set search_path=pg_catalog,public as $$
-select case when p_units>0 and p_tier in ('access','premium') and (p_cadence='monthly' or (p_cadence='annual' and p_annual_eligible is true)) then p_units::bigint * case p_tier when 'access' then 500 else 1000 end * case p_cadence when 'annual' then 10 else 1 end else null end
+select case when p_units>0 and p_tier in ('access','premium') and (p_cadence='monthly' or (p_cadence='annual' and p_annual_eligible is true)) then (least(p_units::bigint,5)*500 + least(greatest(p_units::bigint-5,0),15)*400 + least(greatest(p_units::bigint-20,0),30)*300 + greatest(p_units::bigint-50,0)*250) * case p_tier when 'access' then 1 else 2 end * case p_cadence when 'annual' then 10 else 1 end else null end
 $$;
 revoke all on function public.ly_bill_catalog_price(text,integer,text,boolean) from public,anon,authenticated;
 grant execute on function public.ly_bill_catalog_price(text,integer,text,boolean) to service_role;
 -- Candidate policy primitive, NOT the production entitlement or a publication authorization.
--- Caller must resolve distinct active tenants, prior paid history and suspension from trusted state under lock.
-create function public.ly_bill_free_candidate(p_active_tenants integer,p_ever_paid boolean,p_suspended boolean) returns boolean language sql immutable security invoker set search_path=pg_catalog,public as $$
-select coalesce(p_active_tenants between 0 and 2 and p_ever_paid is false and p_suspended is false,false)
+-- Caller must resolve managed units, distinct active tenants, prior paid history and suspension from trusted state under lock.
+create function public.ly_bill_free_candidate(p_managed_units integer,p_active_tenants integer,p_ever_paid boolean,p_suspended boolean) returns boolean language sql immutable security invoker set search_path=pg_catalog,public as $$
+select coalesce(p_managed_units between 0 and 1 and p_active_tenants between 0 and 2 and p_ever_paid is false and p_suspended is false,false)
 $$;
-revoke all on function public.ly_bill_free_candidate(integer,boolean,boolean) from public,anon,authenticated;
-grant execute on function public.ly_bill_free_candidate(integer,boolean,boolean) to service_role;
+revoke all on function public.ly_bill_free_candidate(integer,integer,boolean,boolean) from public,anon,authenticated;
+grant execute on function public.ly_bill_free_candidate(integer,integer,boolean,boolean) to service_role;
+-- Never treat FREE, unknown tier, inactive or suspended as a paid service entitlement.
+-- Candidate primitive: existing N5 paid-only guards remain in force.
+create function public.ly_bill_services_candidate(p_tier text,p_paid_active boolean,p_suspended boolean) returns boolean language sql immutable security invoker set search_path=pg_catalog,public as $
+select coalesce(p_tier in ('access','premium') and p_paid_active is true and p_suspended is false,false)
+$;
+revoke all on function public.ly_bill_services_candidate(text,boolean,boolean) from public,anon,authenticated;
+grant execute on function public.ly_bill_services_candidate(text,boolean,boolean) to service_role;
 commit;

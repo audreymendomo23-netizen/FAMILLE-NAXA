@@ -104,17 +104,23 @@ begin
  if (select state from public.ly_bill_reminder where org_id=x.org and deadline=due)<>'cancelled' then raise exception 'inactive org reminder';end if;
  if jsonb_array_length(public.ly_bill_reminder_inbox(x.actor,x.org))<>0 then raise exception 'inactive org inbox';end if;
 end$$;
--- Existing N2 recipe: approved two-tier catalogue, without changing legacy settlement assertions.
-do $$begin
- if public.ly_bill_catalog_price('access',1,'monthly',false) is distinct from 500::bigint or public.ly_bill_catalog_price('premium',1,'monthly',false) is distinct from 1000::bigint or public.ly_bill_catalog_price('access',101,'annual',true) is distinct from 505000::bigint or public.ly_bill_catalog_price('premium',101,'annual',true) is distinct from 1010000::bigint then raise exception 'catalogue tariff mismatch';end if;
+-- Existing N2 recipe: marginal pricing and FREE candidate guards; settlement unchanged.
+do $$declare n integer; expected bigint;begin
+ foreach n in array array[1,5,6,20,21,50,51,100,101,200] loop
+  expected:=case n when 1 then 500 when 5 then 2500 when 6 then 2900 when 20 then 8500 when 21 then 8800 when 50 then 17500 when 51 then 17750 when 100 then 30000 when 101 then 30250 when 200 then 55000 end;
+  if public.ly_bill_catalog_price('access',n,'monthly',false) is distinct from expected or public.ly_bill_catalog_price('premium',n,'monthly',false) is distinct from expected*2 or public.ly_bill_catalog_price('access',n,'annual',true) is distinct from expected*10 or public.ly_bill_catalog_price('premium',n,'annual',true) is distinct from expected*20 then raise exception 'catalogue tariff mismatch at %',n;end if;
+ end loop;
  if public.ly_bill_catalog_price('access',0,'monthly',true) is not null or public.ly_bill_catalog_price('premium',1,'annual',false) is not null or public.ly_bill_catalog_price('other',1,'monthly',true) is not null or public.ly_bill_catalog_price('access',1,'annual',null) is not null then raise exception 'invalid catalogue quote accepted';end if;
  if has_function_privilege('anon','public.ly_bill_catalog_price(text,integer,text,boolean)','execute') or has_function_privilege('authenticated','public.ly_bill_catalog_price(text,integer,text,boolean)','execute') then raise exception 'catalogue ACL';end if;
 end$$;
--- Existing N2 recipe: pure Free candidate policy; never a claim of end-to-end activation.
-do $$begin
- if not public.ly_bill_free_candidate(0,false,false) or not public.ly_bill_free_candidate(1,false,false) or not public.ly_bill_free_candidate(2,false,false) then raise exception 'free candidate below cap denied';end if;
- if public.ly_bill_free_candidate(3,false,false) or public.ly_bill_free_candidate(-1,false,false) or public.ly_bill_free_candidate(2,true,false) or public.ly_bill_free_candidate(2,false,true) or public.ly_bill_free_candidate(null,false,false) or public.ly_bill_free_candidate(2,null,false) or public.ly_bill_free_candidate(2,false,null) then raise exception 'free candidate boundary bypass';end if;
- if has_function_privilege('anon','public.ly_bill_free_candidate(integer,boolean,boolean)','execute') or has_function_privilege('authenticated','public.ly_bill_free_candidate(integer,boolean,boolean)','execute') then raise exception 'free candidate ACL';end if;
+do $$declare u integer;t integer;begin
+ for u in 0..2 loop for t in 0..3 loop
+  if public.ly_bill_free_candidate(u,t,false,false) is distinct from (u<=1 and t<=2) then raise exception 'free quota mismatch %, %',u,t;end if;
+ end loop;end loop;
+ if public.ly_bill_free_candidate(-1,0,false,false) or public.ly_bill_free_candidate(1,-1,false,false) or public.ly_bill_free_candidate(1,2,true,false) or public.ly_bill_free_candidate(1,2,false,true) or public.ly_bill_free_candidate(null,2,false,false) or public.ly_bill_free_candidate(1,null,false,false) or public.ly_bill_free_candidate(1,2,null,false) or public.ly_bill_free_candidate(1,2,false,null) then raise exception 'free boundary bypass';end if;
+ if has_function_privilege('anon','public.ly_bill_free_candidate(integer,integer,boolean,boolean)','execute') or has_function_privilege('authenticated','public.ly_bill_free_candidate(integer,integer,boolean,boolean)','execute') then raise exception 'free ACL';end if;
+ if not public.ly_bill_services_candidate('access',true,false) or not public.ly_bill_services_candidate('premium',true,false) or public.ly_bill_services_candidate('free',true,false) or public.ly_bill_services_candidate('unknown',true,false) or public.ly_bill_services_candidate(null,true,false) or public.ly_bill_services_candidate('access',false,false) or public.ly_bill_services_candidate('premium',true,true) or public.ly_bill_services_candidate('access',null,false) or public.ly_bill_services_candidate('premium',true,null) then raise exception 'NAXA SERVICES entitlement bypass';end if;
+ if has_function_privilege('anon','public.ly_bill_services_candidate(text,boolean,boolean)','execute') or has_function_privilege('authenticated','public.ly_bill_services_candidate(text,boolean,boolean)','execute') then raise exception 'services ACL';end if;
 end$$;
 rollback;
 select 'LOYABLE_N2_POSTGRES_PASS: server clock, quote snapshot, idempotent settlement, suspension, visibility, referral threshold, reward, reminder and ACL' as proof;
