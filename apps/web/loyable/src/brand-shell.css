@@ -41,3 +41,16 @@
  .loyable-shell>.loyable-site-footer.vp-brand-footer,.market-root footer .vp-brand-footer{gap:6px}
  .market-root :is(#annonces,#market-search,#market-footer-guidance){scroll-margin-block-start:220px}
 }
+
+/* Logout stays accessible in the account header, including compact viewports. */
+.loyable-shell .loyable-header .header-controls{display:flex;align-items:center;gap:8px}
+.loyable-shell .loyable-header .header-controls .vp-signout{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-inline-size:44px;min-block-size:44px;padding:8px 12px;border:1px solid #082a5d35;border-radius:4px;background:#fff;color:#082A5D;box-shadow:none;text-shadow:none;white-space:nowrap}
+.loyable-shell .loyable-header .header-controls .vp-signout svg{flex:none}
+.loyable-shell .loyable-header .header-controls .vp-signout:focus-visible{outline:2px solid #153A96;outline-offset:2px}
+@media(max-width:640px){
+ .loyable-shell .loyable-header .header-controls{gap:4px}
+ .loyable-shell .loyable-header .header-controls select{inline-size:clamp(74px,26vw,120px);min-inline-size:0}
+ .loyable-shell .loyable-header .header-controls .vp-signout{padding:8px;inline-size:44px}
+ .loyable-shell .loyable-header .header-controls .vp-signout span{display:none}
+}
+@media(max-width:360px){.loyable-shell.workspace-shell>.loyable-header{padding-inline:6px;gap:4px}.loyable-shell.workspace-shell>.loyable-header .loyable-brand img{inline-size:96px}}
