@@ -108,9 +108,11 @@ test('GrillaD alias never uses phone provider or exposes phone in Auth metadata'
  const result=await reply.json();
  const auth=fixture.calls.find(x=>x.pathname.endsWith('/admin/users')).input;
  assert.equal(result.status,'billing_only');
- assert.deepEqual(Object.keys(auth.app_metadata).sort(),['control_client_request','grillad_central_phone_hash','grillad_internal','grillad_username']);
+ assert.deepEqual(Object.keys(auth.app_metadata).sort(),['control_client_request','grillad_central_phone_hash','grillad_internal','grillad_username','must_change_password']);
  assert.match(auth.email,/^grillad-[a-f0-9]{48}@accounts\.grillad\.invalid$/);
  assert.equal(auth.app_metadata.grillad_username,result.login_id);
+ assert.equal(auth.app_metadata.must_change_password,true);
+ assert.equal(result.require_password_change,true);
  assert.equal(auth.phone,undefined);
  assert.equal(result.temporary_password,undefined);
 });

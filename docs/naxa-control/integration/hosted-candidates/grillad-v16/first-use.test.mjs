@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {rotateFirstUse} from './first-use.mjs';
+const req='40000000-0000-4000-8000-000000000001',uid='10000000-0000-4000-8000-000000000001',attempt='50000000-0000-4000-8000-000000000001',username='gr-'+req.replaceAll('-','').slice(0,20),old='fixture-temporary-password',next='fixture-new-password';
+const body={phone:username,password:old,new_password:next};
+function fixture({uncertain=false,deny=false,changed=false,wrong=false}={}){
+ let current=changed?next:old,state=changed?'rotating':'pending',writes=0,finalizations=0;
+ let metadata={grillad_internal:true,grillad_username:username,control_client_request:req,grillad_central_phone_hash:'a'.repeat(64),must_change_password:!changed,...(changed?{grillad_first_use_attempt:attempt}:{})};
+ const p={rateLimit:async()=>!deny,verify:async(email,password)=>password===current?{id:uid,email,email_confirmed_at:'2026-01-01',app_metadata:{...metadata,...(wrong?{control_client_request:'invalid'}:{})}}:null,attempt:()=>attempt,context:async()=>({state,attempt:state==='pending'?null:attempt}),begin:async()=>{if(state!=='pending')return false;state='rotating';return true},change:async(id,password,m)=>{writes++;assert.equal(id,uid);current=password;metadata=m;if(uncertain)throw Error('uncertain')},finish:async()=>{finalizations++;state='complete';return true}};
+ return {p,stats:()=>({writes,finalizations})};
+}
+test('first use requires one write, new-password proof and a durable receipt',async()=>{const f=fixture();assert.deepEqual(await rotateFirstUse(body,f.p),{status:200,result:{state:'complete'}});assert.deepEqual(f.stats(),{writes:1,finalizations:1});assert.equal((await rotateFirstUse(body,f.p)).status,200);assert.equal(f.stats().writes,1)});
+test('lost response reconciles without a second write',async()=>{const f=fixture({uncertain:true});assert.equal((await rotateFirstUse(body,f.p)).status,200);assert.equal(f.stats().writes,1);const resumed=fixture({changed:true});assert.equal((await rotateFirstUse(body,resumed.p)).status,200);assert.equal(resumed.stats().writes,0)});
+test('wrong identity, rate limit and identical password deny without mutation',async()=>{for(const [input,opts,status] of [[body,{wrong:true},401],[body,{deny:true},429],[{...body,new_password:old},{},400]]){const f=fixture(opts);assert.equal((await rotateFirstUse(input,f.p)).status,status);assert.equal(f.stats().writes,0)}});
+test('uncertain change without proof stays closed',async()=>{const f=fixture();f.p.change=async()=>{throw Error('not confirmed')};assert.equal((await rotateFirstUse(body,f.p)).status,409);assert.equal(f.stats().finalizations,0)});

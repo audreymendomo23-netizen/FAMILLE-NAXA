@@ -120,14 +120,14 @@ export function createClientProvisionHandler({url,anon,service,fetcher=fetch,ena
    const username=grilladAlias?'gr-'+event.replaceAll('-','').slice(0,20):null;
    const identity=username?{
     email:'grillad-'+(await sha('grillad:internal:'+username)).slice(0,48)+'@accounts.grillad.invalid',
-    email_confirm:true,app_metadata:{grillad_internal:true,grillad_username:username,control_client_request:event,
+    email_confirm:true,app_metadata:{grillad_internal:true,grillad_username:username,control_client_request:event,must_change_password:true,
       grillad_central_phone_hash:await sha('grillad:central:'+event+':'+b.phone)}
    }:{phone:b.phone,phone_confirm:true,app_metadata:{control_client_request:event}};
    const created=await request('/auth/v1/admin/users',{...identity,password:b.password},service,service);
    if(!uuid.test(created?.id??''))throw Error('REVIEW');
    const data=await rpc('client_grillad_finish',{p_id:event,p_actor:u.id,p_session:c.session_id,p_user:created.id},service,service);
    if(data?.status!=='billing_only'||!uuid.test(data.org??''))throw Error('REVIEW');
-   return reply(200,{ok:true,status:'billing_only',organization_id:data.org,request_id:event,...(username?{login_id:username}:{})});
+   return reply(200,{ok:true,status:'billing_only',organization_id:data.org,request_id:event,...(username?{login_id:username,require_password_change:true}:{})});
   }catch{return reply(403,{ok:false,message:'Création refusée ou non confirmée. Ne pas réessayer sans rapprochement administrateur.'})}
  };
 }

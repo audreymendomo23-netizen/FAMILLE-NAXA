@@ -1,4 +1,5 @@
 // Dedicated GRILLAD gateway, adapted from the family accounting bearer/RPC pattern.
+import {rotateFirstUse} from './first-use.mjs';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const date=/^\d{4}-\d{2}-\d{2}$/;
 const actions=new Set(['add_item','prepare','sell','sell_basket','reconcile_mobile','cancel_sale','cancel_basket','open_cash','close_cash','expense','target','change_price','change_cost','set_item_active','adjust_stock','cancel_expense','set_network_mode','set_service_hours','attendance_request','attendance_decide','set_cost_composition','create_site','set_team_assignment','dimension_target','set_site_enabled','missing_departure_request','missing_departure_decide','schedule_service_hours','employee_request','renewal_request','central_request_cancel','cash_recount_request','cash_recount_decide','record_purchase','cancel_purchase','missing_arrival_request','missing_arrival_decide','set_attendance_policy','connect_item_set','connect_link_set']);
@@ -26,6 +27,30 @@ export async function handle(request,env,fetcher=fetch){
    if(w.result.length)return {sites:w.result,renewal_only:false};
    const b=await post('/rest/v1/rpc/grillad_renewal_workspace',{},token);
    return b.ok&&Array.isArray(b.result)&&b.result.length?{sites:b.result,renewal_only:true}:null;
+  }
+  if(body.action==='first_use'){
+   if(env.firstUseEnabled!==true||!env.service)return reply(503,{error:'FIRST_USE_NOT_CONFIGURED'});
+   const adminRpc=async(name,data)=>{const r=await post('/rest/v1/rpc/grillad_'+name,data,env.service);if(!r.ok)throw Error('FIRST_USE_RPC');return r.result};
+   const out=await rotateFirstUse(body,{
+    rateLimit:async p_hash=>await adminRpc('auth_begin',{p_hash,p_recovery:false})===true,
+    verify:async(email,password)=>{
+     const x=await post('/auth/v1/token?grant_type=password',{email,password});
+     if(!x.ok)return null;
+     if(!x.result?.access_token||!x.result?.user)throw Error('FIRST_USE_PROOF');
+     const closed=await fetcher(base+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:env.key,Authorization:'Bearer '+x.result.access_token},redirect:'error',signal:AbortSignal.timeout(15000)});
+     if(!closed.ok)throw Error('FIRST_USE_SESSION_CLOSE');
+     return x.result.user;
+    },
+    attempt:()=>crypto.randomUUID(),
+    context:(p_user,p_request)=>adminRpc('first_use_context',{p_user,p_request}),
+    begin:async(p_user,p_request,p_attempt)=>await adminRpc('first_use_begin',{p_user,p_request,p_attempt})===true,
+    finish:async(p_user,p_request,p_attempt)=>await adminRpc('first_use_finish',{p_user,p_request,p_attempt})===true,
+    change:async(id,password,app_metadata)=>{
+     const x=await fetcher(base+'/auth/v1/admin/users/'+id,{method:'PUT',headers:{apikey:env.service,Authorization:'Bearer '+env.service,'Content-Type':'application/json'},body:JSON.stringify({password,app_metadata}),redirect:'error',signal:AbortSignal.timeout(15000)});
+     if(!x.ok)throw Error('FIRST_USE_WRITE');
+    }
+   });
+   return reply(out.status,out.status===200?{result:out.result}:out.result);
   }
   if(body.action==='login'||body.action==='recovery'){
    if(!env.service)return reply(503,{error:'AUTH_NOT_CONFIGURED'});
