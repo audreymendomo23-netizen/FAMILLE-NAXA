@@ -1,5 +1,6 @@
 // Candidate Supabase adapter. Based on NAXA Services internal identifier -> GoTrue alias.
 import {createAuthHandler} from "../auth-boundary.mjs";
+import {createZippleOwnerOnboarding} from "./owner-onboarding.mjs";
 const enc=x=>encodeURIComponent(x);
 const hash=async x=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))).map(x=>x.toString(16).padStart(2,"0")).join("");
 const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(32))).map(x=>x.toString(16).padStart(2,"0")).join("");
@@ -15,7 +16,7 @@ export function freshOperatorTotp(verifiedUser,token,now=Math.floor(Date.now()/1
   return c.sub===verifiedUser.id&&c.role==="authenticated"&&c.aal==="aal2"&&c.is_anonymous!==true&&typeof c.session_id==="string"&&c.session_id.length>0&&Number.isFinite(c.exp)&&c.exp>now&&Array.isArray(c.amr)&&c.amr.some(a=>a.method==="totp"&&Number.isFinite(a.timestamp)&&a.timestamp<=now+30&&a.timestamp>=now-600);
  }catch{return false}
 }
-export function createSupabaseZipple({url,anonKey,serviceKey,origins=[],fetcher=fetch}){
+export function createSupabaseZipple({url,anonKey,serviceKey,origins=[],ownerOnboarding=false,fetcher=fetch}){
  if(!url||!anonKey||!serviceKey)throw Error("MISSING_SERVER_CONFIG");
  const base=url.replace(/\/$/,"");
  async function call(path,{key=serviceKey,bearer=key,method="GET",body}={}){
@@ -46,13 +47,49 @@ export function createSupabaseZipple({url,anonKey,serviceKey,origins=[],fetcher=
   revoke:async({access_token})=>{if(!await rpc("zp_revoke",{p_access:await hash(access_token)}))deny()}
  };
  const auth=createAuthHandler(provider);
+ const onboarding=ownerOnboarding?createZippleOwnerOnboarding({
+  rpc,
+  rateLimit:provider.rateLimit,
+  async verifyPassword(email,password){
+   const response=await fetcher(base+"/auth/v1/token?grant_type=password",{
+    method:"POST",headers:{apikey:anonKey,"Content-Type":"application/json"},
+    body:JSON.stringify({email,password}),redirect:"error",cache:"no-store",signal:AbortSignal.timeout(15000)
+   });
+   if([400,401,403].includes(response.status))return null;
+   if(!response.ok)throw Error("ZIPPLE_OWNER_AUTH_UNAVAILABLE");
+   const verified=await response.json();
+   if(!verified?.access_token||!verified?.user?.id)return null;
+   await call("/auth/v1/logout?scope=local",{key:anonKey,bearer:verified.access_token,method:"POST"});
+   return verified.user;
+  },
+  rotatePassword:(id,password,app_metadata)=>call("/auth/v1/admin/users/"+enc(id),{
+   method:"PUT",body:{password,app_metadata}
+  })
+ }):null;
+ async function ownerOnboardingResponse(req,action){
+  if(!onboarding)return Response.json({error:"NOT_FOUND"},{status:404});
+  if(req.method!=="POST")return Response.json({error:"METHOD"},{status:405});
+  try{
+   const raw=await req.text();
+   if(raw.length>8192)return Response.json({error:"REQUEST_TOO_LARGE"},{status:413});
+   const body=JSON.parse(raw);
+   if(body?.app_id!=="ZIPPLE")return Response.json({error:"DENIED"},{status:403});
+   const result=await onboarding[action](body);
+   return Response.json(result,{status:result.state==="denied"?401:200});
+  }catch{
+   return Response.json({state:"unavailable"},{status:503});
+  }
+ }
  return async req=>{
   const origin=req.headers.get("origin");const allowed=origin&&origins.includes(origin);
   const headers={"Cache-Control":"no-store","Vary":"Origin",...(allowed?{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization,content-type","Access-Control-Allow-Methods":"POST,OPTIONS"}:{})};
   if(origin&&!allowed)return Response.json({error:"DENIED"},{status:403,headers});
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
   let res;
-  if(new URL(req.url).pathname.includes("/admin/recovery/")){
+  const path=new URL(req.url).pathname;
+  if(path.endsWith("/owner/onboarding/requirements")||path.endsWith("/owner/onboarding/complete")){
+   res=await ownerOnboardingResponse(req,path.split("/").pop());
+  }else if(path.includes("/admin/recovery/")){
    let claimed=false,operator,requestId,attempt;
    try{
     const raw=await req.text(),bearer=req.headers.get("authorization")??"";
