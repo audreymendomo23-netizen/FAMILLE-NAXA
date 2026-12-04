@@ -83,3 +83,20 @@ Réserves : audit de toutes les interactions réelles, relecture humaine FR/EN/F
 
 ### Résultats vérifiés — qualification VP360
 Révision 717d3ac315844661a565895c12c3868a94c74fcf : campagne 47274600415, job 144845189610, terminée avec succès (build, contact, Chromium Marketplace responsive, parcours bailleur, preuves). Campagne publication 47274600433, job 144845268913 : préconditions, compilation et gate de qualification intégral verts ; upload Cloudflare rouge, Authentication error code 10000 sur /accounts/***/pages/projects/loyable. Aucune publication attestée. La couverture de cette recette ne vaut pas validation exhaustive de toutes les opérations réelles ni relecture linguistique/contraste complète. Android et backend non modifiés.
+
+
+## 04/12 — Bulk B2–B8 : consolidation et qualification renforcée
+Mandat Principal Product Designer & Design Engineer / VP360 maintenu. Baseline verte 717d3ac3 (47274600415) ; 4 155 assertions Marketplace responsive et parcours bailleur simulé. Le déploiement de cette baseline a échoué à l'authentification Cloudflare (10000), non à la compilation ni à la recette. Pas de modification d'Android, du Marketplace public, des règles métier ni du serveur.
+
+Révision de la campagne : `3fbdeaa7c612e75608d4bf1f0655b55119a78172`. 
+| Bulk | Réalisations complémentaires | État au checkpoint |
+|---|---|---|
+| B2 | Navigation compacte accessible, lien historique gestion, focus du titre à la navigation, validation du périmètre de site | JAUNE — construction commitée, preuve navigateur à confirmer |
+| B3 | Vue Liste réellement tabulaire, dates civiles contrôlées, effacement des photos privées en quittant le registre même si le sous-onglet ne change pas | JAUNE — preuve galerie/focus antérieure, nouvelle régression à qualifier |
+| B4 | Montants entiers non négatifs contrôlés, refus des agrégats incohérents, données d'essai avec loyer 100000, encaissement 30000, affectation d'avance 10000 et solde 60000 ; période/site accueil | JAUNE — build vert, preuve fonctionnelle à confirmer ; aucune mutation réelle |
+| B5 | Identité de nouvelle tentative des actions B5 conservée en mémoire du bailleur authentifié, par domaine, sans stockage persistant ; protection contre répétition concurrente d'une même page | JAUNE — recette navigation existante, contrôle de mutation réelle et relance incertaine à compléter |
+| B6 | Maintien du démontage des comptes sensibles, du traitement des abonnements existant et de l'isolation de l'état par compte ; invalidation des images à la sortie | JAUNE — Premium historique vert, opérations réelles et renouvellement à confirmer |
+| B7 | Navigation et titres FR/EN/FF/AR, direction RTL, vues 360 et 1280 px, huit captures synthétiques dans la recette existante ; aucune déclaration de traduction complète | JAUNE — campagne en cours, relecture humaine des traductions, mesure de contraste et contrôle visuel des captures non attestés |
+| B8 | Recettes existantes renforcées, publication conditionnée au succès, build vert | ROUGE publication historique 10000 / JAUNE qualification nouvelle en cours |
+
+Campagne 47275878263 : build déjà vert au relevé ; Chromium et contrôles renforcés non terminés. Publication 47275878214 : build et présence des secrets réussis, qualification préalable en cours. Aucun résultat hébergé ni passage global au vert revendiqué. Les preuves doivent être attachées au SHA exact ; reprendre ici, ne pas relancer en boucle sans traiter les erreurs. 
