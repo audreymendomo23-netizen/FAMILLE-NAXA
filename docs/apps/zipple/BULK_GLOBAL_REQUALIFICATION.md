@@ -357,3 +357,7 @@ Mandat d'intégration validé. SQL propriétaire du candidat 39319ebe0 (owner-st
 
 ## 04/12/2026 — Gateway N1 publié pour le raccordement MY NAXA
 CI CONTROL 47306173857 SUCCESS, 11 tests ZIPPLE sur 11. Bundle qualifié 9710d1e3 publié sur FAMILLE-NAXA : zipple-n1 v41 ACTIVE, quatre fichiers relus identiques à la CI. Auth historique et sync/recovery préservées ; verify_jwt historique false inchangé. Onboarding fermé par défaut ; zéro documents approuvés et zéro compte staged observés. Allowlist centrale ZIPPLE inchangée (fermée). VERT publication ; JAUNE première connexion réelle, documents et activation conditionnelle. Aucune recette Auth utilisateur ni déploiement Web/Android dans cette passe. Rôle Chief Integration Architect, mandat intégral pour raccordement, aucune nouvelle autorisation technique. Référence gouvernance : document MY NAXA.
+
+
+## 04/12/2026 — Audit reprise première connexion ZIPPLE
+Le candidat 39319ebe0 contient OwnerOnboarding Web, condition HTTPS et VITE_ZIPPLE_OWNER_ONBOARDING ; le gateway v41 est déjà publié. La branche work/zipple-ci-20261203 diverge du candidat (5 commits devant, 3 derrière) : ne pas fusionner aveuglément. Android non raccordé au parcours propriétaire et référentiel documentaire approuvé absent au dernier contrôle. Aucune ouverture ni changement de production. Rôle Chief Integration Architect & Senior Full-Stack couvert ; point de reprise transfert ciblé non régressif et qualification Web/Android après décision documentaire.
