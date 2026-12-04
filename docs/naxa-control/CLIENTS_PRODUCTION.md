@@ -25,3 +25,7 @@ Candidat de livraison admin-initial + VITE_CONTROL_CLIENT_PROVISION=true uniquem
 ### Référence courante du périmètre — section 81
 
 Le mandat de création de comptes clients couvre LOYABLE, BOOTIK, ZIPPLE, GrillaD et NAXA Services. Le [relevé de qualification courant](CONTINUITE.md#81-03122026--reprise-cto-de-la-création-de-comptes-pour-cinq-applications) remplace les anciens états de publication de cette page. En production, le premier parcours disponible est celui du bailleur LOYABLE, avec session mot de passe et habilitation dédiée. L’enchaînement création et première connexion réelle reste à valider. Les quatre autres raccordements ont chacun un contrat natif à respecter. La création d’un membre d’une organisation existante ne vaut pas création du premier client d’une application.
+
+### État courant du 04/12/2026
+
+Le bailleur LOYABLE a été créé, a changé son mot de passe et a ouvert son tableau de bord. Le rapprochement de la demande est vérifié depuis la console dédiée hébergée. Le [point de reprise](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/c669bd6314476cb627b92472d23e94868743413c/docs/naxa-control/CONTINUITE.md#124-04122026--livraison-par-point-reprise-cto) fixe les preuves et écarts par application pour BOOTIK, ZIPPLE et GrillaD. La livraison de chacun exige une création et une connexion réelle au tableau de bord du premier client autorisé.
