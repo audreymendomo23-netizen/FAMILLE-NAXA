@@ -499,9 +499,14 @@ begin
  insert into public.ly_auth_accounts(id,auth_user_id,login_id,auth_alias,org_id,display_name,role_code,password_change_required,discovery_completed,tour_completed,accepted_legal_documents) values(a,au,'LY-FREEFIX','freefixture@example.invalid',o,'Free fixture','owner',false,true,true,array['terms:2026-11-v1','privacy:2026-11-v1']);
  insert into public.ly_auth_sites(id,org_id,name) values(st,o,'Free site');
  insert into public.ly_auth_devices(id,account_id,installation_id,session_id,refresh_hash) values(dev,a,gen_random_uuid(),gen_random_uuid(),'free-fixture');
- if public.ly_bill_free_activate(gen_random_uuid(),o) or not public.ly_bill_free_activate(a,o) or not public.ly_bill_free_activate(a,o) or public.ly_bill_active(o) or not public.ly_bill_core_active(o) then raise exception 'FREE activation isolation';end if;
+ if public.ly_bill_free_activate(gen_random_uuid(),o) then raise exception 'FREE foreign activation';end if;
+ if not public.ly_bill_free_activate(a,o) then raise exception 'FREE activation failed';end if;
+ if not public.ly_bill_free_activate(a,o) then raise exception 'FREE activation replay failed';end if;
+ if public.ly_bill_active(o) then raise exception 'FREE incorrectly paid';end if;
+ if not public.ly_bill_core_active(o) then raise exception 'FREE core not granted';end if;
  inp:=jsonb_build_object('event_id',unit,'site_id',st,'label','Free unit');
- if public.ly_property_workspace(a,o,dev,'create_unit',inp)->>'ok' is distinct from 'true' or public.ly_property_workspace(a,o,dev,'create_unit',inp)->>'ok' is distinct from 'true' then raise exception 'FREE unit replay';end if;
+ if public.ly_property_workspace(a,o,dev,'create_unit',inp)->>'ok' is distinct from 'true' then raise exception 'FREE unit creation';end if;
+ if public.ly_property_workspace(a,o,dev,'create_unit',inp)->>'ok' is distinct from 'true' then raise exception 'FREE unit replay';end if;
  if public.ly_property_workspace(a,o,dev,'create_unit',inp||jsonb_build_object('event_id',gen_random_uuid(),'label','Second'))->>'ok' is distinct from 'false' then raise exception 'FREE second unit';end if;
  rejected:=false;begin insert into public.ly_auth_sites(id,org_id,name) values(gen_random_uuid(),o,'Second site');exception when check_violation then rejected:=true;end;
  if not rejected then raise exception 'FREE site bypass';end if;
@@ -527,7 +532,8 @@ begin
  if not public.ly_auth_tenant_transition(a,members[2],'end') or public.ly_auth_tenant_invite(a,st,'LY-FREET3') is null then raise exception 'FREE ended membership capacity';end if;
  if public.ly_bill_quote(a,o,'monthly','mtn_momo',gen_random_uuid()) is not null then raise exception 'FREE legacy charge';end if;
  q:=public.ly_bill_quote_plan(a,o,'monthly','mtn_momo',gen_random_uuid(),'access');
- if q is null or not public.ly_bill_confirm(q,'free-upgrade-event','mtn_momo','FREEUPGRADE1',500) or public.ly_bill_free_active(o) or not public.ly_bill_active(o) then raise exception 'FREE upgrade';end if;
+ if q is null or not public.ly_bill_confirm(q,'free-upgrade-event','mtn_momo','FREEUPGRADE1',500) then raise exception 'FREE upgrade payment';end if;
+ if public.ly_bill_free_active(o) or not public.ly_bill_active(o) then raise exception 'FREE upgrade rights';end if;
  update public.ly_bill_subscription set valid_until=now()-interval '1 second' where org_id=o;
  if public.ly_bill_free_activate(a,o) or public.ly_bill_core_active(o) then raise exception 'FREE implicit downgrade';end if;
  if has_function_privilege('authenticated','public.ly_bill_free_activate(uuid,uuid)','EXECUTE') or has_table_privilege('anon','public.ly_bill_free_enrollment','SELECT') then raise exception 'FREE ACL';end if;

@@ -137,3 +137,8 @@ test("annual estimate distinguishes gross and net",()=>{assert.deepEqual(investm
 test("draft uses matching lease, unit, tenant/site only",()=>{const data={units:[{id:"u",site_id:"s",label:"A"}],memberships:[{id:"m",site_id:"s",name:"Tenant"}],leases:[{id:"l",unit_id:"u",membership_id:"m",starts_on:"2026-01-01",ends_on:"2026-12-31",monthly_rent:50000}]};assert.equal(draftFields(data,"l","Owner").tenant,"Tenant");assert.equal(draftFields(data,"missing","Owner"),null);assert.equal(draftFields({...data,memberships:[{...data.memberships[0],site_id:"other"}]},"l","Owner"),null);});
 
 test("marginal tier proposal never creates cliff",()=>{assert.deepEqual(volumeEstimate(51,"access"),{current:25500,proposed:21300});assert.deepEqual(volumeEstimate(10,"premium"),{current:10000,proposed:10000});for(const tier of ["access","premium"])for(let n=2;n<=100;n++)assert.ok(volumeEstimate(n,tier).proposed>volumeEstimate(n-1,tier).proposed);assert.throws(()=>volumeEstimate(1,"unknown"));});
+
+// Approved marginal prices in the existing browser bridge recipe; not an authorization decision.
+import {billingAmount,billingVersion} from "../../../apps/web/loyable/src/billing-catalogue.mjs";
+for(const [n,amount] of [[1,500],[5,2500],[6,2900],[20,8500],[21,8800],[50,17500],[51,17750],[100,30000],[200,55000]]){assert.equal(billingAmount("access",n),amount);assert.equal(billingAmount("premium",n,"annual"),amount*20)}
+assert.equal(billingAmount("legacy",6),6000);assert.equal(billingAmount("free",1),null);assert.equal(billingVersion("access"),"marginal-v1");

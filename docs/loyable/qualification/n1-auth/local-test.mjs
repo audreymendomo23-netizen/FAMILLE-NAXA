@@ -27,14 +27,14 @@ const known=await (await req("request_recovery",{identifier:"LY-TEST01",request_
 const direct=await fetch(url+"/rest/v1/ly_auth_accounts",{headers:{apikey:anon,Authorization:"Bearer "+next.access_token}});assert.ok(!direct.ok||!(await direct.json()).length);
 const changed=await req("change_password",{current_password:password,new_password:"Local-New!1234567",refresh_token:next.refresh_token},next.access_token);assert.equal(changed.status,200,"password change");const updated=await changed.json();assert.equal(updated.require_password_change,false);assert.equal(updated.account.member_id,member);assert.equal((await req("logout",{},next.access_token)).status,401);assert.equal((await req("logout",{},updated.access_token)).status,200);assert.equal((await req("refresh",{refresh_token:updated.refresh_token})).status,401);
 assert.equal((await req("refresh",{refresh_token:next.refresh_token})).status,401);
-// Only approved synthetic legal documents are inserted on this disposable stack.
+// Decoupled legal contract: account without approval, no fabricated consent; optional owner onboarding still testable.
 const legalDevice=crypto.randomUUID();
 let lr=await req("login",{identifier:"LY-TEST01",password:"Local-New!1234567",remember_device:true},"",legalDevice);assert.equal(lr.status,200);let ls=await lr.json();
-assert.equal((await req("get_legal_documents",{locale:"fr"},ls.access_token,legalDevice)).status,503);
-assert.equal((await req("complete_onboarding_step",{step:"discovery"},ls.access_token,legalDevice)).status,401);
-for(const kind of ["terms","privacy"])await call("/rest/v1/ly_auth_legal_documents",{kind,version:"2026-11-v1",locale:"fr",body:"Synthetic fixture "+kind,approved:true});
-assert.equal((await req("get_legal_documents",{locale:"fr"},ls.access_token,legalDevice)).status,200);
-for(const kind of ["terms","privacy"])assert.equal((await req("accept_legal_document",{kind,version:"2026-11-v1",locale:"fr",accepted:true},ls.access_token,legalDevice)).status,200);
+assert.deepEqual(ls.account.accepted_legal_documents,[]);
+assert.equal((await req("get_legal_documents",{locale:"fr"},ls.access_token,legalDevice)).status,400);
+assert.equal((await req("accept_legal_document",{kind:"terms",version:"2026-11-v1",locale:"fr",accepted:true},ls.access_token,legalDevice)).status,400);
+const initialBilling=await req("billing_status",{},ls.access_token,legalDevice);assert.equal(initialBilling.status,200,"owner billing independent of legal and optional onboarding");
+assert.equal((await initialBilling.json()).free_available,true);
 assert.equal((await req("complete_onboarding_step",{step:"tour"},ls.access_token,legalDevice)).status,401);
 // Inject a transient identity-provider error on an authenticated onboarding operation.
 simulatedAuthReadFailures=1;
@@ -93,7 +93,7 @@ const td=crypto.randomUUID();const tr=await req("login",{identifier:tenant.login
 assert.equal((await req("tenant_memberships",{},ts.access_token,td)).status,401);
 const tenantPassword="Tenant-Only!"+crypto.randomUUID();
 const changedTenant=await req("change_password",{current_password:tenant.temporary_password,new_password:tenantPassword,refresh_token:ts.refresh_token,remember_device:true},ts.access_token,td);assert.equal(changedTenant.status,200);let personal=await changedTenant.json();
-for(const kind of ["terms","privacy"])assert.equal((await req("accept_legal_document",{kind,version:"2026-11-v1",locale:"fr",accepted:true},personal.access_token,td)).status,200);
+assert.deepEqual(personal.account.accepted_legal_documents,[]);assert.equal((await req("accept_legal_document",{kind:"terms",version:"2026-11-v1",locale:"fr",accepted:true},personal.access_token,td)).status,400);
 for(const step of ["discovery","tour"])assert.equal((await req("complete_onboarding_step",{step},personal.access_token,td)).status,200);
 const list=async(token,dev,action="tenant_memberships")=>{const r=await req(action,{},token,dev);assert.equal(r.status,200);return (await r.json()).memberships};
 const first=(await list(personal.access_token,td))[0];assert.equal(first.state,"pending");

@@ -52,15 +52,25 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   val password=r.getString("temporary_password");require(password.length in 10..256&&r.optBoolean("require_password_change"))
   return NativeCredential(target.login,password)
  }
+ private fun billingAmount(plan:String,units:Int,cadence:String):Long{
+  require(units>=0&&plan in setOf("legacy","access","premium")&&cadence in setOf("monthly","annual"))
+  val n=units.toLong()
+  val monthly=if(plan=="legacy")n*1000L else (minOf(n,5L)*500L+minOf(maxOf(n-5L,0L),15L)*400L+minOf(maxOf(n-20L,0L),30L)*300L+maxOf(n-50L,0L)*250L)*(if(plan=="premium")2L else 1L)
+  return monthly*(if(cadence=="annual")10L else 1L)
+ }
  fun billing(s:NativeSession,action:String,body:JSONObject=JSONObject()):JSONObject{
-  require(s.role=="owner"&&(s.role=="owner"||s.discoveryCompleted&&s.tourCompleted)&&action in setOf("billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","billing_reminder_read"))
+  require(s.role=="owner"&&(s.role=="owner"||s.discoveryCompleted&&s.tourCompleted)&&action in setOf("billing_status","billing_enable_free","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","billing_reminder_read"))
   val r=request(action,body,s.access)
+  if(action=="billing_enable_free")require(r.optBoolean("activated"))
   if(action=="billing_status"&&r.optBoolean("configured")){
-   val rooms=r.getInt("rooms");require(rooms>=0&&r.getLong("monthly_amount")==rooms.toLong()*1000L)
+   val rooms=r.getInt("rooms");val plan=if(r.optString("catalogue_version")=="marginal-v1")r.getString("paid_plan") else "legacy";require(rooms>=0&&r.getLong("monthly_amount")==billingAmount(plan,rooms,"monthly"));if(r.optBoolean("free_active"))require(!r.optBoolean("active"))
+   if(r.optString("catalogue_version")=="marginal-v1"){for(tier in listOf("access","premium")){val q=r.getJSONObject("plan_quotes").getJSONObject(tier);require(q.getLong("monthly")==billingAmount(tier,rooms,"monthly"));if(!q.isNull("annual"))require(q.getLong("annual")==billingAmount(tier,rooms,"annual"))}}
   }
   if(action=="billing_create_intent"){
    val i=r.getJSONObject("intent");val count=i.getInt("rooms");val cadence=i.getString("cadence")
-   require(count>0&&i.getInt("unit_price")==1000&&cadence in setOf("monthly","annual")&&i.getLong("amount")==count.toLong()*1000L*(if(cadence=="annual")10L else 1L)&&i.getString("status") in setOf("pending","confirmed","cancelled","refunded"))
+   val plan=i.optString("plan","legacy");val version=if(plan=="legacy")"legacy-v1" else "marginal-v1"
+   require(count>0&&plan in setOf("legacy","access","premium")&&i.optString("tariff_version",if(plan=="legacy")"legacy-v1" else "")==version&&(!body.has("plan")||body.getString("plan")==plan)&&i.getInt("unit_price")== (if(plan=="access")500 else 1000))
+   require(cadence in setOf("monthly","annual")&&i.getLong("amount")==billingAmount(plan,count,cadence)&&i.getString("status") in setOf("pending","confirmed","cancelled","refunded"))
   }
   return r
  }
