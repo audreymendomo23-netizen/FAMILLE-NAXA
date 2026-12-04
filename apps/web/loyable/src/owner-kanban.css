@@ -92,3 +92,26 @@
 .owner-private-shell .vp-service-item[aria-pressed=true]{border:2px solid var(--primary);color:var(--primary-strong)}
 @media(max-width:1250px){.owner-private-shell .vp-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-private-shell .vp-kpi:nth-child(3){border-inline-start:0}.owner-private-shell .vp-kpi:nth-child(n+3){border-block-start:1px solid var(--line)}}
 @media(max-width:420px){.owner-private-shell .vp-metrics{grid-template-columns:minmax(0,1fr)}.owner-private-shell .vp-kpi{border-inline-start:0;border-block-start:1px solid var(--line)}}
+
+/* VP360 — unified controls and accessible business registers, owner only. */
+.owner-private-shell .ok-workspace .ok-content :is(input,select,textarea){border:1px solid var(--line);border-radius:4px;box-shadow:none;max-inline-size:100%;min-inline-size:0;font-family:inherit}
+.owner-private-shell .ok-content :is(label,summary){font-weight:600;line-height:1.45}
+.owner-private-shell .ok-content label:has(>input:not([type=checkbox]):not([type=radio])),.owner-private-shell .ok-content label:has(>select),.owner-private-shell .ok-content label:has(>textarea){display:grid;gap:6px;margin-block:12px;max-inline-size:680px}
+.owner-private-shell .ok-content :is(button,select,input):focus-visible,.owner-private-shell .ok-content a:focus-visible{outline:2px solid var(--vp-focus);outline-offset:3px}
+.owner-private-shell .ok-content details{margin-block:12px;border-block-start:1px solid var(--line);padding-block:12px}
+.owner-private-shell .ok-content summary{cursor:pointer;min-block-size:44px;align-content:center;color:var(--primary-strong)}
+.owner-private-shell .ok-content .vp-unit-list-tools{display:flex;gap:8px;flex-wrap:wrap;margin-block:12px}
+.owner-private-shell .ok-content .vp-unit-list{display:grid;gap:0}
+.owner-private-shell .ok-content .vp-unit-list article{border-block-end:1px solid var(--line);padding:12px 0}
+.owner-private-shell .ok-content .vp-unit-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.owner-private-shell .ok-content .vp-unit-gallery article{display:grid;align-content:start;gap:8px;padding:14px;border:1px solid var(--line);background:var(--surface);border-radius:4px;min-inline-size:0;overflow-wrap:anywhere}
+.owner-private-shell .ok-content .vp-unit-gallery img{width:100%;max-height:260px;object-fit:contain;background:var(--surface-soft)}
+.owner-private-shell .ok-content .vp-unit-gallery p{color:var(--muted);margin:0}
+.owner-private-shell .ok-content .ok-detail{overscroll-behavior:contain;max-inline-size:100%;border-radius:0}
+.owner-private-shell .ok-content .ok-detail :is(h3,dd){overflow-wrap:anywhere}
+.owner-private-shell .ok-content .vp-advanced-fields[hidden]{display:none!important}
+.owner-private-shell .ok-content :is(.b5-fields,form){min-inline-size:0;max-inline-size:100%}
+.owner-private-shell .ok-content :is([role=status],[role=alert]){overflow-wrap:anywhere}
+.owner-private-shell .ok-content :is(button,a)[aria-pressed=true]{font-weight:700}
+@media(max-width:600px){.owner-private-shell .ok-content label:has(>input),.owner-private-shell .ok-content label:has(>select),.owner-private-shell .ok-content label:has(>textarea){max-inline-size:100%}.owner-private-shell .ok-content .ok-detail{inline-size:100%;padding:18px}}
+@media(prefers-contrast:more){.owner-private-shell .ok-content :is(input,select,textarea,button){border-width:2px}}
