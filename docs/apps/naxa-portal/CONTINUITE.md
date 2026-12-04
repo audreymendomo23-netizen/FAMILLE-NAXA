@@ -235,3 +235,7 @@ Décision utilisateur : supprimer la grande carte jaune de la page d’accueil. 
 
 ## Accueil institutionnel sans cartes — 04/12/2026
 Décision utilisateur : supprimer toutes les cartes de la page d’accueil, pas les informations. CSS strictement limité à data-layout=home, commun FR/EN/AR : suppression des fonds de sections et de découverte, encadrements de galerie et tuiles de logos, fonds du diaporama et des images métier, ombres et arrondis décoratifs ; usages présentés en lignes éditoriales image/texte avec séparateurs, sélection métier textuelle et accessible. CTA, liens, galerie, animations, images, pied de page institutionnel et panneau fonctionnel d’assistance conservés. Contrat Chromium vérifie absence de fonds colorés, ombres, rayons et gradients sur les composants éditoriaux des trois accueils aux quatre tailles. Qualification et alignement Cloudflare restent à constater. Aucun changement des autres routes ou applications.
+
+
+## Retrait du visuel du bloc CTA accueil — 04/12/2026
+Décision utilisateur : retirer uniquement le visuel grillad-service du bloc « Vos besoins, notre point de départ », anciennement jaune. Suppression du markup photo sur l’accueil FR/EN/AR ; section en flux simple sans colonne vide. Titres, textes, deux CTA, autres images et usages du fichier dans les autres pages conservés. Contrat navigateur : aucun img/picture/figure dans le bloc et display block aux quatre tailles et trois langues. CI et déploiement à constater.
