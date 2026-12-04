@@ -628,3 +628,6 @@ Run 47316949804 : deno check a refusé l'inférence JS de authThrottle=null et d
 
 ## 04/12/2026 — Relance CI du candidat Edge
 Dernière révision 1f1a04a3, campagne 47317183241 in_progress. Deux défauts de qualification corrigés (fixture service_role et typage Deno explicite) ; aucune preuve globale verte encore obtenue pour le dernier candidat. Transport central e1289010 Web SUCCESS ; aucun changement du gateway central hébergé. Base actuelle 96 tables/87 fonctions et cinq rôles NOLOGIN inchangés ; pas de publication Edge ni secret configuré. Rôle Lead Backend & Supabase Architect confirmé, pas de nouveau mandat nécessaire.
+
+## 04/12/2026 — Reprise du raccordement du premier client My NAXA
+Campagne 47317183241 : candidate Edge, SQL et HTTP isolés passent. Deux échecs identiques surviennent à l'installation npm depuis la racine après l'installation autonome serveur. a182091a place le build Web avant celle-ci pour conserver la recette navigateur et PWA dans le même job. Après relance, le build Android a réussi. En production : zéro événement de provisionnement natif, rôle connecté et gateway BOOTIK. Aucun compte créé. La recette attend l'ouverture du tableau de bord par le premier client autorisé, après remise du secret et rotation.
