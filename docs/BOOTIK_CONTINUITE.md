@@ -1,5 +1,9 @@
 # BOOTIK — Document de continuité V1.1
 
+## Mandat complémentaire — 04/12/2026
+Lead Backend & Supabase Architect autorisé pour aligner BOOTIK sur Supabase Edge Functions, Cloudflare Pages et MY NAXA ; réutiliser le code métier et les rôles natifs, aucun nouvel hébergeur ni dépense. Mandats précédents maintenus. Auditer chaque réponse et préserver toutes recettes.
+
+
 ## Gouvernance permanente du chantier de raccordement MY NAXA / BOOTIK — 04/12/2026
 Le fondateur autorise le Cloud Infrastructure & Platform Engineering Lead — SRE sur BOOTIK en complément du Chief Integration Architect & Senior Full-Stack Engineering Lead transverse. Règle de clôture obligatoire pour toute IA : auditer le point traité, identifier le rôle le plus expert, comparer le périmètre des actions nécessaires au mandat actif, indiquer couverture intégrale/partielle/hors mandat et décision de maintien ou demande explicite d'autorisation. Ne pas redemander un accord déjà donné ; aucune dépense, nouvelle souscription payante, modification DNS, migration de production non validée ni extension métier sans accord spécifique. Référence normative : [MY NAXA — gouvernance d'exécution](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/work/naxa-control-20261203/docs/naxa-control/CONTINUITE.md). Tests existants et preuves avant vert.
 
@@ -604,3 +608,7 @@ Révision 9aa07c58, run [47311861281](https://github.com/audreymendomo23-netizen
 
 ## 04/12/2026 — Choix de qualification runtime et dépendance d'accès
 Render identifié comme option compatible avec le serveur Node préparé ; connecteur disponible, non installé/connecté au relevé. Plan gratuit destiné à une qualification sans frais, pas à la production (https://render.com/docs/free : veille après 15 minutes, redémarrage). Installation/connexion explicite nécessaire pour intervenir ; offre de production payante seulement après autorisation séparée. Aucun hébergement, secret, LOGIN, DNS ou client créé. SRE maintenu ; VERT DB et candidat runtime, ROUGE hébergement effectif. Reprise après accès disponible : inventaire du compte, sélection d'une instance compatible et gestion sécurisée des variables, tests sans ouverture commerciale.
+
+
+## 04/12/2026 — Candidat Edge BOOTIK (mandat autorisé)
+Piste Render abandonnée. Construction du gateway bootik-gateway derrière BOOTIK_EDGE_ENABLED (fermé par défaut), réutilisation du service natif et pg 8.16.3 avec trois pools restreints, max 1 par pool/isolate, TLS et contrôle des identités, vérificateur scrypt inchangé. Les fichiers service.mjs, runtime-config.mjs, stock-import.mjs sont à assembler depuis apps/server/bootik lors de la publication. Pas d'utilisation du service_role DB ni SUPABASE_DB_URL privilégiée. Throttle durable à 4096 buckets, SQL candidat avec RLS/ACL, tests isolés ; l'ancien throttle Node reste en place hors Edge. Vérifier compatibilité réelle Deno/scrypt et consommation CPU, connexion pooler et CA, limite de connexions, test du bundle réel avant ouverture. Paiement worker périodique distinct : cadence et reprise à qualifier, pas de remplacement implicite par un timer Edge. Aucun secret, LOGIN, migration ni déploiement effectué. CI étendue aux tests du gateway et SQL. JAUNE candidat ; VERT base existante. Limites : preuves de Deno, secrets et documents approuvés, transport central et Android/Web. Mandat intégral pour préparation, qualification, publication ciblée après preuves ; aucun coût supplémentaire.

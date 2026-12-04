@@ -28,7 +28,7 @@ jobs:
           node --check apps/server/bootik/browser.test.mjs
           node --check apps/server/bootik/service.mjs
           node --check apps/server/bootik/index.mjs
-          node --test apps/server/bootik/runtime-config.test.mjs
+          node --test apps/server/bootik/runtime-config.test.mjs supabase/functions/bootik-gateway/edge-handler.test.mjs
       - run: node --test docs/bootik-n0/policy.test.mjs docs/bootik-n0/bulk.test.mjs docs/bootik-n0/client.test.mjs docs/bootik-n0/business-report.test.mjs
       - name: Qualify credential-free BOOTIK release candidate before historical recipe
         env:
@@ -66,6 +66,7 @@ jobs:
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f supabase/drafts/bootik_engagement.sql
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/isolation.sql
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/operations.sql
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/edge-throttle.sql -f docs/bootik-n0/edge-throttle-assertions.sql
       - name: Real PostgreSQL API service recipe
         env:
           BOOTIK_TEST_ADMIN_URL: postgresql://postgres:test@localhost:5432/postgres

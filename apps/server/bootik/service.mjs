@@ -1,5 +1,6 @@
 import {randomBytes,createHash,scrypt,timingSafeEqual} from 'node:crypto';
 import {promisify} from 'node:util';
+import {Buffer} from 'node:buffer';
 import {template,previewCsv} from './stock-import.mjs';
 const derive=promisify(scrypt), digest=t=>createHash('sha256').update(t).digest('hex');
 export async function verifier(password,salt){return (await derive(password,Buffer.from(salt,'hex'),64)).toString('hex')}
@@ -29,7 +30,7 @@ function normalizeMaster(kind,p){
  if(!Number.isInteger(p.terms_days)||p.terms_days<0||p.terms_days>365)throw Error('INVALID_TERMS');
  return {name,phone,email,whatsapp,terms_days:p.terms_days};
 }
-export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb=null,provisionToken=null,legalDocuments=[],requireLegalDocuments=false}={}){
+export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb=null,provisionToken=null,legalDocuments=[],requireLegalDocuments=false,authThrottle=null}={}){
  const attempts=new Map();
  // Legal content must be provided by the authorized BOOTIK owner, never borrowed from another brand.
  const invalidLegalDocument=d=>!d||!['terms','privacy'].includes(d.kind)||typeof d.version!=='string'||!d.version.trim()||d.version.length>80
@@ -89,10 +90,14 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
   }
   if(route==='login'||route==='recovery'){
    if(typeof body.identifier!=='string'||body.identifier.trim().length<1||body.identifier.length>160)return reject();
-   const t=now();for(const [k,v] of attempts)if(v.until<=t)attempts.delete(k);
-   if(attempts.size>=10000&&!attempts.has(rateKey))return reject(429);
-   const bucket=attempts.get(rateKey)||{count:0,until:t+60000};bucket.count++;attempts.set(rateKey,bucket);if(bucket.count>10)return reject(429);
    const identifier=body.identifier.trim().toLowerCase();
+   if(authThrottle){
+    try{if(await authThrottle(identifier)!==true)return reject(429)}catch{return reject(503)}
+   }else{
+    const t=now();for(const [k,v] of attempts)if(v.until<=t)attempts.delete(k);
+    if(attempts.size>=10000&&!attempts.has(rateKey))return reject(429);
+    const bucket=attempts.get(rateKey)||{count:0,until:t+60000};bucket.count++;attempts.set(rateKey,bucket);if(bucket.count>10)return reject(429);
+   }
    if(route==='recovery'){await query('insert into bootik.bk_recovery_requests(identifier) values($1)',[identifier]);return {status:204,body:{}}}
    if(typeof body.password!=='string'||body.password.length<1||body.password.length>256||!validId(body.installation_id)||!['android','web','test'].includes(body.platform))return reject();
    const row=await first('select c.*,m.role,coalesce(pc.version,0) as version,coalesce(pc.requires_change,false) as requires_change from bootik.bk_credentials c join bootik.bk_members m using(organization_id,app_id,user_id) left join bootik.bk_password_controls pc using(organization_id,app_id,user_id) where c.identifier=$1 and m.active',[identifier]);
