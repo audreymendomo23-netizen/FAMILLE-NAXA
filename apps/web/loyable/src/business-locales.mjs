@@ -60,13 +60,13 @@ const content=[
   [
     "camera",
     "Mon équipement est-il compatible ?",
-    "Le modèle, le firmware et chaque capacité doivent être vérifiés. Une caméra hors ligne ne diffuse pas.",
+    "Vérifiez que votre caméra et les fonctions souhaitées sont compatibles. Une caméra hors ligne ne peut pas diffuser d’images.",
     "Is my equipment compatible?",
-    "The model, firmware and each capability must be verified. An offline camera cannot stream.",
+    "Check that your camera supports the features you need. An offline camera cannot show live video.",
     "Kaɓirgol am ena yahda?",
-    "Ƴeewto model, firmware e baawɗe kaɓirgol. Kamera nde seŋaaki waawataa hollude.",
+    "Ƴeewto kamera e baawɗe mum. Kamera nde seŋaaki waawataa hollude.",
     "هل جهازي متوافق؟",
-    "يجب التحقق من الطراز والبرنامج الثابت وكل وظيفة. الكاميرا غير المتصلة لا تبث."
+    "تحقق من توافق الكاميرا مع الوظائف المطلوبة. الكاميرا غير المتصلة لا تبث."
   ],
   [
     "technical",
