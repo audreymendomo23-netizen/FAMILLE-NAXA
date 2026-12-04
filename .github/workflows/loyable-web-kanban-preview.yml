@@ -4,6 +4,8 @@ on:
     branches: [work/loyable-web-kanban-20261204]
     paths:
       - 'apps/web/loyable/**'
+      - 'packages/design-system/**'
+      - 'docs/loyable/qualification/n1-browser.mjs'
       - '.github/workflows/loyable-web-kanban-preview.yml'
   workflow_dispatch:
 permissions:
@@ -38,6 +40,15 @@ jobs:
           test -s apps/web/loyable/dist/index.html
           test -s apps/web/loyable/dist/sw.js
           test -s 'apps/web/loyable/functions/session/[action].ts'
+      - name: Reuse existing Web qualification before publication
+        run: |
+          node docs/loyable/qualification/market-contact.test.mjs
+          apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
+          node docs/loyable/qualification/marketplace-responsive-review.mjs
+          (cd apps/web/loyable && npx vite preview --host 127.0.0.1 --port 4173) > /tmp/loyable-owner-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          node docs/loyable/qualification/n1-browser.mjs
       - name: Publish only a non-production preview including Pages Functions
         working-directory: apps/web/loyable
         env:
