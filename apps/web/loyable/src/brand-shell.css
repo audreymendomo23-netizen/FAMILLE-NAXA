@@ -1,0 +1,56 @@
+/* LOYABLE identity contract — exact original transparent wordmark.
+ * The house is reserved for install/launcher icons, never the UI wordmark.
+ * Layout rules scoped to LOYABLE, no shared design-system mutation. */
+.loyable-shell .tenant-brand-frame,.market-root .market-brand-frame{background:transparent}
+.loyable-shell .tenant-brand-frame img,.market-root .market-brand-frame img{clip-path:none;background:transparent;object-fit:contain}
+.loyable-shell .loyable-header .loyable-brand img{inline-size:clamp(128px,16vw,192px);max-inline-size:100%;block-size:auto;max-block-size:48px;object-fit:contain;background:transparent}
+.loyable-shell.owner-login-screen .tenant-login-brand img{inline-size:min(255px,100%);block-size:auto;max-block-size:64px;object-fit:contain}
+.loyable-shell.owner-login-screen .tenant-login-footer-loyable{inline-size:clamp(60px,12vw,140px);block-size:auto}
+.loyable-shell.workspace-shell,.loyable-shell.workspace-shell>.main-panel{overflow:visible}
+.loyable-shell.workspace-shell{--vp-header-height:76px}
+.loyable-shell.workspace-shell>.loyable-header{position:sticky;inset-block-start:0;z-index:70;min-block-size:var(--vp-header-height);block-size:var(--vp-header-height);box-sizing:border-box;padding:10px 16px;gap:12px;align-items:center;background:#f4f4f2 url('/images/editorial/interieur-lumiere.jpg') center 42%/cover no-repeat;border:0;border-block-end:1px solid #082a5d24;isolation:isolate}
+.loyable-shell.workspace-shell>.loyable-header::before,.market-root>.market-header::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.76);pointer-events:none;z-index:-1}
+.loyable-shell.workspace-shell>.loyable-header .loyable-brand,.loyable-shell.workspace-shell>.loyable-header .header-controls{min-inline-size:0}
+.loyable-shell.workspace-shell>.loyable-header .tenant-header-label{color:#082A5D}
+.loyable-shell.workspace-shell>.loyable-header .header-controls :is(select,button){color:#082A5D;background:#fff;border-color:#082a5d30}
+.owner-private-shell .ok-workspace .ok-nav{position:sticky;inset-block-start:calc(var(--vp-header-height) + 12px);max-block-size:calc(100dvh - var(--vp-header-height) - 24px);overflow-y:auto;align-self:start;z-index:60;overscroll-behavior:contain}
+.owner-private-shell .ok-content .workspace-zone:target{scroll-margin-block-start:calc(var(--vp-header-height) + 16px)}
+.owner-private-shell .ok-workspace .ok-detail{z-index:90}
+.tenant-experience.workspace-shell .tenant-sidebar{inset-block-start:calc(var(--vp-header-height) + 12px);max-block-size:calc(100dvh - var(--vp-header-height) - 24px)}
+.tenant-experience.workspace-shell .tenant-zone{scroll-margin-block-start:calc(var(--vp-header-height) + 16px)}
+.market-root>.market-header{position:sticky;inset-block-start:0;z-index:70;isolation:isolate;background:#f4f4f2 url('/images/editorial/interieur-lumiere.jpg') center 42%/cover no-repeat}
+.market-root>.market-header nav a:not(:has(img)){color:#082A5D}
+.market-root>.market-header .market-contact-nav a{color:#082A5D}
+.market-root>.market-header .market-brand-frame{background:transparent}
+.market-root :is(#annonces,#market-search,#market-footer-guidance){scroll-margin-block-start:180px}
+.loyable-shell>.loyable-site-footer.vp-brand-footer,.market-root footer .vp-brand-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:center;inline-size:100%;box-sizing:border-box;direction:ltr}
+.market-root footer .vp-brand-footer{grid-column:1/-1;border-block-start:1px solid var(--line);padding-block:12px}
+.loyable-shell>.loyable-site-footer.vp-brand-footer .vp-footer-loyable,.market-root footer .vp-brand-footer .vp-footer-loyable{justify-self:start;inline-size:min(142px,100%);max-inline-size:100%;block-size:auto;max-block-size:48px;background:transparent;object-fit:contain}
+.loyable-shell>.loyable-site-footer.vp-brand-footer .vp-footer-naxa,.market-root footer .vp-brand-footer .vp-footer-naxa{justify-self:end;inline-size:min(90px,100%);max-inline-size:100%;block-size:auto;max-block-size:42px;background:transparent;object-fit:contain}
+.loyable-shell>.loyable-site-footer.vp-brand-footer p,.market-root footer .vp-brand-footer .loyable-copyright{grid-column:2;justify-self:center;align-self:center;min-inline-size:0;margin:0;padding:0;text-align:center;line-height:1.4;font-size:clamp(.62rem,1.15vw,.78rem);overflow-wrap:anywhere}
+:root[data-theme=dark] :is(.vp-brand-footer,.tenant-login-footer) :is(.vp-footer-loyable,.tenant-login-footer-loyable){filter:drop-shadow(0 0 2px #fff)}
+@media(max-width:959px){
+ .loyable-shell.workspace-shell{--vp-header-height:64px}
+ .loyable-shell.workspace-shell>.loyable-header{padding:8px 10px;gap:8px}
+ .owner-private-shell .ok-workspace .ok-nav{inset-block-start:var(--vp-header-height);max-block-size:none;overflow-x:auto;overflow-y:hidden}
+ .tenant-experience.workspace-shell .tenant-sidebar{inset-block-start:var(--vp-header-height);max-block-size:none}
+ .owner-private-shell .ok-content .workspace-zone:target,.tenant-experience.workspace-shell .tenant-zone{scroll-margin-block-start:calc(var(--vp-header-height) + 70px)}
+}
+@media(max-width:480px){
+ .loyable-shell.workspace-shell>.loyable-header .loyable-brand img{inline-size:110px}
+ .loyable-shell>.loyable-site-footer.vp-brand-footer,.market-root footer .vp-brand-footer{gap:6px}
+ .market-root :is(#annonces,#market-search,#market-footer-guidance){scroll-margin-block-start:220px}
+}
+
+/* Logout stays accessible in the account header, including compact viewports. */
+.loyable-shell .loyable-header .header-controls{display:flex;align-items:center;gap:8px}
+.loyable-shell .loyable-header .header-controls .vp-signout{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-inline-size:44px;min-block-size:44px;padding:8px 12px;border:1px solid #082a5d35;border-radius:4px;background:#fff;color:#082A5D;box-shadow:none;text-shadow:none;white-space:nowrap}
+.loyable-shell .loyable-header .header-controls .vp-signout svg{flex:none}
+.loyable-shell .loyable-header .header-controls .vp-signout:focus-visible{outline:2px solid #153A96;outline-offset:2px}
+@media(max-width:640px){
+ .loyable-shell .loyable-header .header-controls{gap:4px}
+ .loyable-shell .loyable-header .header-controls select{inline-size:clamp(74px,26vw,120px);min-inline-size:0}
+ .loyable-shell .loyable-header .header-controls .vp-signout{padding:8px;inline-size:44px}
+ .loyable-shell .loyable-header .header-controls .vp-signout span{display:none}
+}
+@media(max-width:360px){.loyable-shell.workspace-shell>.loyable-header{padding-inline:6px;gap:4px}.loyable-shell.workspace-shell>.loyable-header .loyable-brand img{inline-size:96px}}

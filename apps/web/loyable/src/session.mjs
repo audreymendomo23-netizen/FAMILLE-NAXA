@@ -14,4 +14,4 @@ export async function login(identifier,password,remember,fetcher=fetch){
  if(!/^LY-[A-Z0-9]{4,12}$/.test(identifier.trim().toUpperCase())||!password)throw Error("invalid_credentials");
  return parseSession(await request("login",{identifier:identifier.trim().toUpperCase(),password,remember_device:remember===true},fetcher));
 }
-export async function restore(fetcher=fetch){return parseSession(await request("refresh",{},fetcher))}
+export async function restore(fetcher=fetch){const resume=async()=>parseSession(await request("refresh",{},fetcher));const locks=globalThis.navigator?.locks;return locks&&typeof locks.request==="function"?locks.request("loyable-session-refresh",{mode:"exclusive"},resume):resume()}

@@ -15,9 +15,11 @@ export async function handleBrowserSession(req,{endpoint,publicKey,marketAiSecre
  let api;try{api=new URL(endpoint);if(api.protocol!=="https:"||api.username||api.password||api.search||api.hash||!publicKey)throw Error()}catch{report("config");return reply(503,{message:"Service indisponible."})}
  const c=cookies(req),headers=new Headers(),isLogin=action==="login",remember=isLogin?body.remember_device===true:c.get(names.remember)==="yes";
  let installation=c.get(names.device);if(!uuid.test(installation??""))installation=crypto.randomUUID();
- const input={app_code:"loyable",action,device:{installation_id:installation,platform:"web",label:"Web"},remember_device:remember};
+ // The upstream device flag enables rotation. Browser persistence remains an
+ // independent cookie lifetime choice (session-only when unchecked).
+ const input={app_code:"loyable",action,device:{installation_id:installation,platform:"web",label:"Web"},remember_device:isLogin?true:remember};
  if(isLogin||action==="request_recovery"){input.identifier=String(body.identifier??"");if(isLogin){input.password=String(body.password??"")}else input.request_note=String(body.request_note??"").slice(0,500)}
- if(action==="refresh"){if(!remember||!c.get(names.refresh))return reply(401,{message:"Session expirée."});input.refresh_token=c.get(names.refresh)}
+ if(action==="refresh"){if(!["yes","no"].includes(c.get(names.remember))||!uuid.test(c.get(names.device)??"")||!c.get(names.refresh))return reply(401,{message:"Session expirée."});input.refresh_token=c.get(names.refresh)}
  if(action==="change_password"){input.current_password=String(body.current_password??"");input.new_password=String(body.new_password??"");input.refresh_token=c.get(names.refresh)??""}
  const scoped=["change_password","logout","complete_onboarding_step","provision_member","list_recovery_requests","complete_recovery","billing_status","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","billing_reminder_read","operator_mfa_setup","operator_mfa_verify","provision_owner","tenant_create","tenant_invite","tenant_membership_end","tenant_list","tenant_memberships","tenant_membership_accept","tenant_membership_decline","landlord_qr_status","landlord_qr_generate","landlord_qr_rotate","landlord_qr_revoke","sticker_funding_set","billing_referral_review","sync_reminder_read","property_workspace","property_receipt","property_receipt_list"].includes(action);if(action==="complete_onboarding_step")input.step=body.step;
  if(action==="provision_member"){input.role_code=body.role_code;input.organization_id=body.organization_id;input.display_name=body.display_name;input.site_ids=body.site_ids}
@@ -97,8 +99,8 @@ export async function handleBrowserSession(req,{endpoint,publicKey,marketAiSecre
   if(["tenant_membership_end","tenant_membership_accept","tenant_membership_decline"].includes(action))return reply(j.changed===true?200:503,{changed:j.changed===true});
   const a=j.account;
   if(j.app_code!=="loyable"||typeof j.access_token!=="string"||j.access_token.length<20||j.access_token.length>3000||typeof j.refresh_token!=="string"||j.refresh_token.length===0||j.refresh_token.length>3000||/\s/.test(j.refresh_token)||!Number.isSafeInteger(j.expires_in)||j.expires_in<1||j.expires_in>86400||typeof j.device_id!=="string"||typeof j.require_password_change!=="boolean"||!a||!["owner","manager","concierge","associate","tenant","publisher","support"].includes(a.role_code)||typeof a.member_id!=="string"||typeof a.organization_id!=="string"||!Array.isArray(a.active_site_ids)||!a.active_site_ids.every(x=>typeof x==="string"))throw Error("invalid response");
-  // A non-remembered browser session cannot be restored by the refresh route.
-  set(headers,names.access,j.access_token,j.expires_in);
+  // Non-persistent browser sessions use only session cookies; reload is not logout.
+  set(headers,names.access,j.access_token,remember?j.expires_in:undefined);
   set(headers,names.refresh,j.refresh_token,remember?30*86400:undefined);
   set(headers,names.device,installation,remember?30*86400:undefined);
   set(headers,names.remember,remember?"yes":"no",remember?30*86400:undefined);
