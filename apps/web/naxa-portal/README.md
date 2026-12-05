@@ -29,3 +29,5 @@ Arabic preview: 60 routes, RTL, language switch, dictionary and 14 role descript
 The three language previews share a context-aware quote/demo/partnership request preparation flow; no backend submission is enabled. Arabic adds all 13 product narratives, preparation and usage journeys; language-review gate remains closed.
 
 13 offline illustrative product scenarios, 14 local candidate preparation checklists per language; neither collects data nor simulates commercial release. Page transitions are progressive and pause-aware. Arabic coverage report includes remaining attributes.
+
+Living Ecosystem : avant le build, `npm install --no-audit --no-fund` (sharp épinglé 0.34.5). Les logos orbitaux sont générés en WebP depuis les originaux vérifiés ; les autres médias restent inchangés. Le budget de transfert demeure 750 Kio.
