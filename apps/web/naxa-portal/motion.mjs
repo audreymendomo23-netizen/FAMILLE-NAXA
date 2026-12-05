@@ -8,7 +8,7 @@ export function mountMotion({reduced}){
    node.classList.add('reveal-visible');if(node.matches('figure,.story-mark,.product-logo'))node.classList.add('motion-media');else if(node.matches('h1,h2,h3'))node.classList.add('motion-heading');else if(node.matches('button,.action,.editorial-link,input,select,textarea,label,legend'))node.classList.add('motion-control');else node.classList.add('motion-copy');
   }
  },{threshold:0.08,rootMargin:'0px 0px -5% 0px'}):null;
- const register=scope=>{if(!observer)return;const nodes=[...(scope.matches?.(selector)?[scope]:[]),...(scope.querySelectorAll?.(selector)??[])];for(const node of nodes){if(observed.has(node)||node.closest('.hero-carousel'))continue;observed.add(node);observer.observe(node);}};
+ const register=scope=>{if(!observer)return;const nodes=[...(scope.matches?.(selector)?[scope]:[]),...(scope.querySelectorAll?.(selector)??[])];for(const node of nodes){if(observed.has(node)||node.closest('.hero-carousel,.living-orbit'))continue;observed.add(node);observer.observe(node);}};
  register(document);
  const dynamic=new MutationObserver(records=>{for(const r of records){if(r.type==='childList'){for(const node of r.addedNodes)if(node.nodeType===1)register(node);}else if(!r.target.hidden&&r.target.matches('.industry-result,#enquiry-output,#chat-panel,#primary-nav'))pulse(r.target,'motion-panel');}});
  for(const el of document.querySelectorAll('main,.site-header,.chat-widget'))dynamic.observe(el,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});

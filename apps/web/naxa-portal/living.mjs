@@ -1,9 +1,10 @@
+import {mountLuciole} from './luciole.mjs';
 import {orbitPoint,clamp} from './living-geometry.mjs';
 const NS='http://www.w3.org/2000/svg';
 const svg=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el;};
 export function mountLiving({reduced}){
  const root=document.documentElement, paused=()=>reduced.matches||root.classList.contains('motion-paused')||document.hidden;
- const firefly=document.createElement('span');firefly.className='living-firefly';firefly.setAttribute('aria-hidden','true');document.body.append(firefly);
+ mountLuciole({reduced});
  const stage=document.querySelector('.living-orbit');
  if(!stage)return;
  const field=stage.querySelector('.living-field'),wires=stage.querySelector('.living-wires'),nodes=[...stage.querySelectorAll('[data-orbit-node]')],core=stage.querySelector('.living-core');
@@ -16,8 +17,8 @@ export function mountLiving({reduced}){
   if(!paused()&&visible&&!chosen){time+=dt;if(!active)phase+=dt*.065;}
   const w=field.clientWidth,h=field.clientHeight;if(w&&h){
    wires.setAttribute('viewBox','0 0 '+w+' '+h);
-   const center={x:w/2,y:h/2},r=Math.min(w/2-(w<650?43:85),h/2-(w<650?48:65));
-   circles.forEach((c,i)=>{c.setAttribute('cx',center.x);c.setAttribute('cy',center.y);c.setAttribute('r',Math.max(0,r*(i?.6:1)));c.setAttribute('visibility',i&&w>=650?'hidden':'visible');});
+   const center={x:w/2,y:h/2},r=Math.min(w/2-(w<1000?35:85),h/2-(w<1000?42:65));
+   circles.forEach((c,i)=>{c.setAttribute('cx',center.x);c.setAttribute('cy',center.y);c.setAttribute('r',Math.max(0,r*(i?.59:1)));c.setAttribute('visibility',i&&w>=1000?'hidden':'visible');});
    nodes.forEach((node,i)=>{const p=orbitPoint(i,nodes.length,w,h,phase),ray=rays[i];node.style.left=p.x+'px';node.style.top=p.y+'px';ray.line.setAttribute('x1',center.x);ray.line.setAttribute('y1',center.y);ray.line.setAttribute('x2',p.x);ray.line.setAttribute('y2',p.y);ray.line.classList.toggle('is-active',active===node);
     ray.bits.forEach((b,j)=>{const k=.18+((j*.25+time*.38+i*.06)%1)*.65;b.setAttribute('x',center.x+(p.x-center.x)*k);b.setAttribute('y',center.y+(p.y-center.y)*k);b.classList.toggle('is-active',active===node);});});
   }
