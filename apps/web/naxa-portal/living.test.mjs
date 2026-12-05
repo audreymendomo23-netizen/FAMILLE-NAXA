@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {orbitPoint} from './living-geometry.mjs';
+test('13 positions remain within stage at mobile and desktop sizes',()=>{for(const [w,h] of [[320,370],[390,421],[768,530],[1200,740]])for(let i=0;i<13;i++)for(const phase of [0,1,2,3,4,5,6]){const p=orbitPoint(i,13,w,h,phase);assert.ok(p.x>=38&&p.x<=w-38);assert.ok(p.y>=38&&p.y<=h-38);}});
+test('desktop uses a single ring and mobile two rings',()=>{for(const w of [390,900]){const h=500,rs=Array.from({length:13},(_,i)=>{const p=orbitPoint(i,13,w,h);return Math.round(Math.hypot(p.x-w/2,p.y-h/2));});assert.equal(new Set(rs).size,w<650?2:1);}});

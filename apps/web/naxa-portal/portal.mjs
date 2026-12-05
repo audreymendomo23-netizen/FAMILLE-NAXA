@@ -1,3 +1,4 @@
+import {mountLiving} from './living.mjs';
 import {mountHeroCarousel} from './hero-carousel.mjs';
 import {mountMotion} from './motion.mjs';
 import {mountBrandCarousel} from './brand-carousel.mjs';
@@ -34,6 +35,7 @@ const picker=[...document.querySelectorAll('[data-industry]')],results=[...docum
 if(picker.length){const choose=id=>{for(const p of picker)p.setAttribute('aria-pressed',String(p.dataset.industry===id));for(const r of results)r.hidden=r.dataset.industryResult!==id;};choose(picker[0].dataset.industry);for(const p of picker)p.addEventListener('click',()=>choose(p.dataset.industry));}
 mountHeroCarousel({lang,reduced});
 mountMotion({reduced});
+mountLiving({reduced});
 mountBrandCarousel({lang,reduced});
 mountSupport({lang});
 

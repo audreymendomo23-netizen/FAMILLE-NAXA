@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test test.mjs livechat-gateway.test.mjs",
+    "test": "node --test test.mjs livechat-gateway.test.mjs living.test.mjs",
     "check:publication": "node publication-check.mjs"
   }
 }
