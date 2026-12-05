@@ -23,3 +23,6 @@ h1,h2,h3{font-family:"Space Grotesk",Manrope,Arial,sans-serif}
 @media(max-width:900px){.hero{min-height:calc(85svh - 87px)}.hero h1{font-size:clamp(2.9rem,6.7vw,4.5rem)}.ecosystem{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.header-inner{min-height:0;padding-block:12px 8px}.header nav{gap:5px;justify-content:space-between}.header nav a{font-size:.78rem;min-height:44px}.header nav .nav-contact{padding:7px 10px}.hero{min-height:calc(82svh - 90px);padding:60px 18px 118px}.hero h1{font-size:clamp(2.3rem,9.2vw,3.8rem);max-width:19ch;margin:15px auto 20px}.hero .lead{font-size:1rem;line-height:1.6}.hero .eyebrow{font-size:.82rem}.hero-photo figcaption{bottom:16px;left:16px;right:16px;justify-content:center;text-align:center}.hero-photo figcaption span{max-width:100%}.about,.directory-intro{grid-template-columns:minmax(0,1fr)}.about{padding-block:40px;gap:22px}.about-photo img{aspect-ratio:16/10}.directory-intro{gap:10px}.index{gap:4px}.index a,.index button{flex:0 1 auto;font-size:.82rem;padding-inline:12px}.contact{padding:40px var(--gutter)}.footer-inner{padding-block:24px}}
 @media(prefers-reduced-motion:reduce){.hero-frame{transition:none}}
+
+/* Keep the visible photo controls above the hero background hit area. */
+.hero-photo{z-index:0}.hero-content{z-index:1}
