@@ -1,0 +1,74 @@
+name: NAXA V2 hosted preview verification
+on:
+  push:
+    branches: ['work/naxa-portal-v2-20261204']
+    paths: ['.github/workflows/naxa-portal-v2-hosted-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PREVIEW: https://work-naxa-portal-v2-20261204.naxa-portal.pages.dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 05bc2285477a94b66df69df4205005c5aa9fd599
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build qualified ICLAN adaptation
+        run: node apps/web/naxa-portal-v2/build.mjs
+      - name: Compare all published assets against the qualified build
+        run: |
+          set -euo pipefail
+          cd apps/web/naxa-portal-v2/dist
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          curl -fsS --retry 3 --max-time 20 -D "$tmp/headers" "$PREVIEW/" -o "$tmp/index"
+          grep -i '^x-robots-tag:.*noindex' "$tmp/headers"
+          grep -i '^content-security-policy:' "$tmp/headers"
+          cmp index.html "$tmp/index"
+          total=1
+          while IFS= read -r -d '' file; do
+            curl -fsS --retry 2 --max-time 20 "$PREVIEW/${file#./}" -o "$tmp/resource"
+            cmp "$file" "$tmp/resource"
+            total=$((total+1))
+          done < <(find . -type f ! -name index.html ! -name _headers -print0)
+          echo "HOSTED_BYTE_PARITY_PASS: $total files"
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/hosted" --no-save --ignore-scripts playwright@1.51.1
+          node "$RUNNER_TEMP/hosted/node_modules/playwright/cli.js" install chromium
+      - name: Verify actual hosted interaction
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/hosted/node_modules/playwright
+        run: |
+          node <<'JS'
+          const {chromium}=require(process.env.PLAYWRIGHT_MODULE),assert=require('node:assert/strict');
+          (async()=>{const browser=await chromium.launch({headless:true});try{
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              await page.goto(process.env.PREVIEW+'/',{waitUntil:'networkidle'});
+              await page.evaluate(()=>document.fonts.ready);
+              assert.equal(await page.locator('h1').innerText(),'Construire aujourd’hui les solutions de demain.');
+              assert.equal(await page.locator('.hero').evaluate(e=>Math.round(e.getBoundingClientRect().width)),width);
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+              assert.equal(await page.locator('.products li:visible').count(),13);
+              await page.locator('.index [data-ecosystem="finance"]').click();
+              assert.equal(await page.locator('.products li:visible').count(),2);
+              await page.locator('.index [data-filter="all"]').click();
+              assert.equal(await page.locator('.products li:visible').count(),13);
+              await page.locator('header nav a[href="#solutions"]').click();
+              assert.equal(new URL(page.url()).hash,'#solutions');
+              await page.evaluate(async()=>{for(const img of document.images){img.loading='eager';await img.decode()}});
+              assert.deepEqual(errors,[]);
+              console.log('HOSTED_INTERACTION_PASS '+width);
+              await page.close();
+            }
+          }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
