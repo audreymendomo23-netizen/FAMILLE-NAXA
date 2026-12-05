@@ -1,3 +1,4 @@
+import {mountScenes} from './scenes.mjs';
 import {mountLiving} from './living.mjs';
 import {mountHeroCarousel} from './hero-carousel.mjs';
 import {mountMotion} from './motion.mjs';
@@ -36,6 +37,7 @@ if(picker.length){const choose=id=>{for(const p of picker)p.setAttribute('aria-p
 mountHeroCarousel({lang,reduced});
 mountMotion({reduced});
 mountLiving({reduced});
+mountScenes({reduced});
 mountBrandCarousel({lang,reduced});
 mountSupport({lang});
 
