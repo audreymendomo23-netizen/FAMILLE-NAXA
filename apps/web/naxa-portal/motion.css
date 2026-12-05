@@ -73,3 +73,11 @@ html{scrollbar-gutter:stable}
 @media(max-width:999px){.living-field,.living-ready .living-field{height:780px}.living-node{width:112px;min-height:76px;font-size:10px}.living-node img{width:102px;height:64px}.living-core img{width:165px;max-height:100px;max-width:165px}}
 @media(max-width:649px){.living-field,.living-ready .living-field{height:650px}.living-node{width:70px;min-height:56px;font-size:8px}.living-node img{width:66px;height:40px}.living-core img{width:85px;max-height:48px;max-width:85px}.living-ready .living-node:is(:hover,:focus-visible,.is-active){transform:translate3d(var(--orbit-x,0px),var(--orbit-y,0px),0) translate(-50%,-50%) scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.living-ready .living-node{transform:translate3d(var(--orbit-x,0px),var(--orbit-y,0px),0) translate(-50%,-50%)}}
+
+/* About page: seamless left-to-right logo ribbon, independent of the home carousel. */
+.brand-gallery.brand-marquee{position:relative;display:flex;flex-wrap:nowrap;gap:24px;direction:ltr;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;scroll-behavior:auto;overscroll-behavior-x:contain;max-width:100%;padding:12px 0 18px;scrollbar-width:thin}
+.brand-marquee.marquee-ready{scrollbar-width:none}.brand-marquee.marquee-ready::-webkit-scrollbar{display:none}
+.brand-marquee>li{flex:0 0 clamp(142px,20vw,205px);min-width:0;border:0;background:transparent;box-shadow:none}
+.brand-marquee .brand-entry .product-logo{max-width:95%;max-height:76px;background:transparent;object-fit:contain}
+.marquee-controls{display:flex;justify-content:flex-end;margin:8px 0;gap:8px}.marquee-controls button{background:transparent;color:var(--forest);border:1px solid var(--line);padding:7px 16px;font-size:13px;margin:0;min-height:44px}
+.motion-paused .brand-marquee.marquee-ready{scrollbar-width:thin}@media(prefers-reduced-motion:reduce){.brand-marquee.marquee-ready{scrollbar-width:thin}.brand-marquee.marquee-ready::-webkit-scrollbar{display:block}}
