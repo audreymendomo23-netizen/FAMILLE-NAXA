@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import {orbitalLogo} from './orbital-logo.mjs';
 import {mkdir,writeFile,readFile,copyFile,rm,stat} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -41,7 +42,7 @@ for(const a of media.assets){
  const bytes=await readFile(path.join(root,a.file));
  const gitHash=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
  if(gitHash!==a.gitBlob)throw Error('Media blob mismatch: '+a.id);
- await mkdir(path.join(dist,'media'),{recursive:true});await copyFile(path.join(root,a.file),path.join(dist,a.file));const [width,height]=nativeSize(bytes);if(!width||!height)throw Error('Invalid image size');mediaFiles.set(a.id,{...a,width,height});if(a.kind==='logo'){const slug=a.id.slice(6);if(!/^[a-z0-9-]+$/.test(slug))throw Error('Invalid logo slug');await mkdir(path.join(dist,'media','orbit'),{recursive:true});const thumb='media/orbit/'+slug+'.webp';await sharp(bytes).rotate().resize(192,112,{fit:'inside',withoutEnlargement:true}).webp({quality:86,alphaQuality:95}).toFile(path.join(dist,thumb));const dims=await sharp(path.join(dist,thumb)).metadata();mediaFiles.get(a.id).orbit={file:thumb,width:dims.width,height:dims.height};}
+ await mkdir(path.join(dist,'media'),{recursive:true});await copyFile(path.join(root,a.file),path.join(dist,a.file));const [width,height]=nativeSize(bytes);if(!width||!height)throw Error('Invalid image size');mediaFiles.set(a.id,{...a,width,height});if(a.kind==='logo'){const slug=a.id.slice(6);if(!/^[a-z0-9-]+$/.test(slug))throw Error('Invalid logo slug');await mkdir(path.join(dist,'media','orbit'),{recursive:true});const thumb='media/orbit/'+slug+'.webp';const dims=await orbitalLogo(sharp,bytes,slug,path.join(dist,thumb));mediaFiles.get(a.id).orbit={file:thumb,width:dims.width,height:dims.height};}
 }
 function logo(id,lazy=false){const a=mediaFiles.get('brand-'+id);if(!a)return '';const attrs=' class="product-logo" alt="'+esc(a.alt)+'" width="'+a.width+'" height="'+a.height+'" decoding="async"';const full='<img'+attrs+' src="/'+esc(a.file)+'">';return lazy?'<img'+attrs+' data-gallery-src="/'+esc(a.file)+'"><noscript>'+full+'</noscript>':full;}
 function photo(id,animate=false,priority=false){const a=mediaFiles.get(id);if(!a||a.kind!=='visual')return '';return '<figure class="editorial-photo'+(animate?' motion':'')+'"><picture><img src="/'+esc(a.file)+'" width="'+a.width+'" height="'+a.height+'" alt="'+esc(a.alt)+'" '+(priority?'fetchpriority="high"':'loading="lazy"')+' decoding="async"></picture><figcaption>'+esc(a.alt)+'</figcaption></figure>';}
