@@ -1,0 +1,63 @@
+name: NAXA V2 isolated Cloudflare Pages release
+on:
+  push:
+    branches: ['work/naxa-portal-v2-20261204']
+    paths: ['.github/workflows/naxa-portal-v2-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: naxa-portal-v2-isolated-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/work/naxa-portal-v2-20261204'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Verify release credentials without revealing them
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then
+            echo "::error::Missing Cloudflare Pages credentials in GitHub Actions (CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID). No deployment attempted."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: 8ebf9b23e78c3defc9db23bf953cc7e1d01de651
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node apps/web/naxa-portal-v2/build.mjs
+          test "$(find apps/web/naxa-portal-v2/dist -name '*.html' | wc -l)" -eq 1
+      - name: Create and publish a strictly separate Pages site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          response=$(mktemp)
+          trap 'rm -f "$response"' EXIT
+          code=$(curl -sS -o "$response" -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/naxa-portal-v2")
+          if [ "$code" = 200 ]; then
+            echo "::error::Target project already exists. Refusing to overwrite an existing project without verification."
+            exit 1
+          fi
+          if [ "$code" != 404 ]; then
+            echo "::error::Cloudflare project lookup failed (HTTP $code). No mutation performed."
+            exit 1
+          fi
+          npx --yes wrangler@4 pages project create naxa-portal-v2 --production-branch work/naxa-portal-v2-20261204
+          npx --yes wrangler@4 pages deploy apps/web/naxa-portal-v2/dist --project-name naxa-portal-v2 --branch work/naxa-portal-v2-20261204 --commit-hash 8ebf9b23e78c3defc9db23bf953cc7e1d01de651
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/naxa-portal-v2" > "$response"
+          url=$(jq -er '.result.canonical_deployment.url' "$response")
+          case "$url" in https://*.pages.dev) ;; *) exit 1;; esac
+          curl -fsS --retry 5 --retry-all-errors "$url/" -o /tmp/naxa-v2-live.html
+          cmp apps/web/naxa-portal-v2/dist/index.html /tmp/naxa-v2-live.html
+          echo "Verified isolated deployment: $url"
+          echo "Verified isolated deployment: $url" >> "$GITHUB_STEP_SUMMARY"
