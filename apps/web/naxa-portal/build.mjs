@@ -9,6 +9,16 @@ import {details,preparation,stories} from './product-content.mjs';
 import {admittedCatalogue} from './release-gate.mjs';
 import {departments,approvedOpenings,previewOpenings} from './careers.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),dist=path.join(root,'dist');
+/* Cloudflare's existing portal project builds this entrypoint. Route ONLY the V2 preview branch to its qualified single-page output. All other builds retain V1. */
+if(process.env.CF_PAGES_BRANCH==='work/naxa-portal-v2-20261204'){
+ const {cp}=await import('node:fs/promises');
+ await import('../naxa-portal-v2/build.mjs');
+ await rm(dist,{recursive:true,force:true});
+ await cp(path.join(root,'../naxa-portal-v2/dist'),dist,{recursive:true});
+ console.log('Cloudflare V2 preview: isolated single-page output copied to existing project output.');
+ process.exit(0);
+}
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A=(url,label,cls='')=>'<a class="'+cls+'" href="'+esc(url)+'">'+esc(label)+'</a>';
 const arrow=(url,label)=>A(url,label+' ↗','action');
