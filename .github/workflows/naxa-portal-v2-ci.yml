@@ -4,6 +4,7 @@ on:
     branches: ['work/naxa-portal-v2-20261204']
     paths:
       - 'apps/web/naxa-portal-v2/**'
+      - 'apps/web/naxa-portal/build.mjs'
       - '.github/workflows/naxa-portal-v2-ci.yml'
   workflow_dispatch:
 permissions:
@@ -27,6 +28,9 @@ jobs:
           test "$(find dist -name '*.html' | wc -l)" -eq 1
           test -s dist/index.html
           test -s dist/_headers
+          CF_PAGES_BRANCH=work/naxa-portal-v2-20261204 node ../naxa-portal/build.mjs
+          test "$(find ../naxa-portal/dist -name '*.html' | wc -l)" -eq 1
+          diff -qr dist ../naxa-portal/dist
       - uses: actions/upload-artifact@v4
         with:
           name: naxa-portal-v2-preview
