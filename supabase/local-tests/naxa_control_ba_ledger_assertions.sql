@@ -56,7 +56,22 @@ do $$begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>0 th
 reset role;
 insert into naxa_control_private.operator_app_scopes(user_id,app_id) values('1ba00000-0000-4000-8000-000000000002',current_setting('control.ba.app')::uuid);
 set local role authenticated;
-do $$begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>1 then raise exception 'finance scoped read failed';end if;end $$;
+do $begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>1 then raise exception 'finance scoped read failed';end if;end $;
+reset role;
+insert into naxa_control_private.operator_territories(user_id,region_code,territory) values('1ba00000-0000-4000-8000-000000000002','LT','Douala');
+set local role authenticated;
+do $territory$begin
+ if jsonb_array_length(public.naxa_control_ba_commissions(null)) is distinct from 0 then raise exception 'territorial finance commissions leaked';end if;
+ begin perform public.naxa_control_ba_commissions(current_setting('control.ba.app')::uuid);raise exception 'territorial finance explicit filter allowed';exception when insufficient_privilege then null;end;
+end $territory$;
+reset role;
+update naxa_control_private.operator_territories set region_code='ALL',territory=null where user_id='1ba00000-0000-4000-8000-000000000002';
+set local role authenticated;
+do $territory$begin
+ if jsonb_array_length(public.naxa_control_ba_commissions(null)) is distinct from 1 then raise exception 'national finance commission read regression';end if;
+end $territory$;
+select 'MY_NAXA_FINANCE_BA_TERRITORY_BOUNDARY_PASS' as result;
+
 select set_config('request.jwt.claim.sub','1ba00000-0000-4000-8000-000000000004',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"2ba00000-0000-4000-8000-000000000004"}',true);
 do $$begin begin perform public.naxa_control_ba_commissions(null);raise exception 'support bypass';exception when insufficient_privilege then null;end;end $$;
