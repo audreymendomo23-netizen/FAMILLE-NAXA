@@ -389,6 +389,51 @@
       "gitBlob": "ccce24a3fc5565d3e162bcb4c00faf42ce1254e3",
       "rights": "existing-product-visual",
       "native": true
+    },
+    {
+      "id": "kiosko",
+      "product": "kiosko",
+      "kind": "visual",
+      "file": "media/kiosko-metier.jpg",
+      "width": 600,
+      "height": 478,
+      "alt": "Illustration d’un point de service financier de proximité",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "5781a18451bd7ef2542c73f5670192f52ec9340e",
+      "sourcePath": "7 famille naxa/Les logos/Les logos/Kiosko (Call-box)/téléchargement (11).jfif",
+      "gitBlob": "48a25916e302b94dd544cfe3b05b260a735e12c9",
+      "rights": "existing-product-visual-review",
+      "native": true
+    },
+    {
+      "id": "campus237",
+      "product": "campus237",
+      "kind": "visual",
+      "file": "media/campus237-metier.jpg",
+      "width": 516,
+      "height": 415,
+      "alt": "Illustration de l’apprentissage collaboratif avec ordinateur",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "5781a18451bd7ef2542c73f5670192f52ec9340e",
+      "sourcePath": "7 famille naxa/Les logos/Les logos/Campus237/téléchargement (25).jfif",
+      "gitBlob": "b059ced7e8938d3a4e24906620f301b1924e456d",
+      "rights": "existing-product-visual-review",
+      "native": true
+    },
+    {
+      "id": "naxa-hotel",
+      "product": "naxa-hotel",
+      "kind": "visual",
+      "file": "media/naxa-hotel-metier.jpg",
+      "width": 600,
+      "height": 478,
+      "alt": "Illustration d’un espace d’accueil hôtelier",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "5781a18451bd7ef2542c73f5670192f52ec9340e",
+      "sourcePath": "7 famille naxa/Les logos/Les logos/NAXA Hotel/téléchargement.jfif",
+      "gitBlob": "20a54bcf3fe84567b20d7af1f214159a4cdaef0d",
+      "rights": "existing-product-visual-review",
+      "native": true
     }
   ]
 }
