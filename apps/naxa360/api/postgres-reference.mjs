@@ -3,7 +3,7 @@
 // Real deployment still requires a verified identity-to-database authorization design.
 import {spawn} from 'node:child_process';
 import {createInterface} from 'node:readline';
-import {randomUUID} from 'node:crypto';
+import {randomUUID,createHash} from 'node:crypto';
 const literal=v=>"convert_from(decode('"+Buffer.from(String(v),'utf8').toString('hex')+"','hex'),'UTF8')";
 const j=v=>literal(JSON.stringify(v))+'::jsonb';
 const t=v=>literal(v)+'::timestamptz';
@@ -17,7 +17,7 @@ function connect(role){
  const query=sql=>new Promise((resolve,reject)=>{if(closed||pending)return reject(Error('DATABASE_SESSION_UNAVAILABLE'));const marker='N360_'+randomUUID();pending={resolve,reject,marker,rows:[]};child.stdin.write(sql+';\n\\echo '+marker+'\n');});
  return {query,async json(sql){const rows=await query(sql);if(rows.length!==1)throw Error('INVALID_DB_RESULT');return JSON.parse(rows[0]);},close(){child.stdin.end('\\q\n');}};
 }
-export function createReferenceRepository({roles}){
+export function createReferenceRepository({roles,projectedFacts=false}){
  const unavailable=()=>{throw Error('TRANSACTION_REQUIRED')};
  return {membership:unavailable,policies:unavailable,facts:unavailable,recordOnce:unavailable,
  async withTransaction({actorId,tenantId},fn){
@@ -42,7 +42,20 @@ export function createReferenceRepository({roles}){
     async policies(q){if(q.tenantId!==tenantId)throw Error('TENANT_MISMATCH');
      return db.json("select coalesce(json_agg(json_build_object('tenantId',v.tenant_id,'policyId',v.policy_id,'version',v.version,'type',v.policy_type,'scope',v.scope,'priority',v.priority,'validFrom',to_char(lower(v.effective) at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'),'validTo',case when upper_inf(v.effective) then null else to_char(upper(v.effective) at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') end,'status','published','payload',v.payload)),'[]'::json) from naxa360_ref.policy_version v join naxa360_ref.publication p using(tenant_id,policy_id,version) where v.tenant_id="+literal(tenantId)+" and v.policy_type="+literal(q.type)+" and p.effective @> "+t(q.asOf));
     },
-    async facts(q){if(q.tenantId!==tenantId)throw Error('TENANT_MISMATCH');const row=await db.json("select coalesce((select json_build_object('factIds',fact_ids,'input',input) from naxa360_ref.reference_fact where "+scopeWhere(q)+"),'null'::json)");return row===null?null:{...q,...row};},
+    async facts(q,policy){if(q.tenantId!==tenantId)throw Error('TENANT_MISMATCH');
+     if(projectedFacts&&['target','commission'].includes(q.type)){
+      const binding=await db.json("select coalesce((select json_build_object('metric',metric,'currency',currency,'productId',product_id,'periodStart',period_start,'periodEnd',period_end,'knownAt',known_at) from naxa360_ref.projection_binding where tenant_id="+literal(tenantId)+" and subject_id="+literal(q.subjectId)+" and scope="+j(q.scope)+" and policy_id="+literal(policy.policyId)+" and policy_version="+Number(policy.version)+" and policy_type="+literal(q.type)+" and as_of="+t(q.asOf)+"),'null'::json)");
+      if(!binding)return null;
+      const p=await db.json("select naxa360_ref.project_sales("+[literal(tenantId),literal(binding.productId),literal(q.subjectId),literal(binding.currency),t(binding.periodStart),t(binding.periodEnd),t(q.asOf),t(binding.knownAt)].join(',')+")");
+      if(p.status==='DATA_UNAVAILABLE')return null;
+      if(p.status!=='OK'||p.tenantId!==tenantId||p.commercialId!==q.subjectId||p.productId!==binding.productId||p.currency!==binding.currency||!Array.isArray(p.eventRefs)||!p.coverageId)throw Error('INVALID_PROJECTION');
+      const safe=v=>{if(typeof v!=='string'||!/^\d+$/.test(v)||BigInt(v)>BigInt(Number.MAX_SAFE_INTEGER))throw Error('PROJECTION_OVERFLOW');return Number(v);};
+      const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
+      const factIds=['coverage:'+digest([tenantId,p.coverageId]),...p.eventRefs.map(ref=>'event:'+digest([tenantId,ref]))];
+      const input=q.type==='target'?{actual:safe(binding.metric==='net_count'?p.netCount:p.netMinor)}:{eligibleMinor:safe(p.netMinor),currency:p.currency};
+      return {...q,factIds,input};
+     }
+     const row=await db.json("select coalesce((select json_build_object('factIds',fact_ids,'input',input) from naxa360_ref.reference_fact where "+scopeWhere(q)+"),'null'::json)");return row===null?null:{...q,...row};},
     lookupRecord:lookup,
     async recordOnce(args){if(args.tenantId!==tenantId||args.actorId!==actorId)return {status:'FORBIDDEN'};
      const e=args.envelope,c=e.calculation;

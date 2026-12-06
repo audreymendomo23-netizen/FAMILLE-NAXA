@@ -102,3 +102,5 @@ jobs:
           node-version: '22'
       - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/projection-reference.sql -f apps/naxa360/db/projection-fixture.sql
       - run: node apps/naxa360/db/projection-reference.test.mjs
+      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/transaction-reference.sql -f apps/naxa360/db/iam-reference.sql -f apps/naxa360/db/transaction-fixture.sql -f apps/naxa360/db/projection-binding.sql -f apps/naxa360/db/projection-binding-fixture.sql
+      - run: node apps/naxa360/db/projection-api.test.mjs
