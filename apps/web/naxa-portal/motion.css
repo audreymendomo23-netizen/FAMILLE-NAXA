@@ -152,3 +152,18 @@ body[data-layout="video-reference"] .translation-notice{padding:10px var(--vr-pa
 /* Keep the entire portfolio keyboard-reachable and all thirteen tiles visible. */
 .vr-mosaic{max-height:none;overflow:visible;transform:rotate(-9deg) scale(.96)}
 @media(max-width:820px){.vr-mosaic{max-height:none;transform:rotate(-5deg) scale(.94)}}
+
+/* Contradictory review against actual 360p reference and 1440px browser proof. */
+.vr-hero h1{font-size:clamp(34px,4.6vw,76px);max-width:none;letter-spacing:-.06em}
+.vr-hero-copy{width:100%}.vr-mesh{width:62%;left:19%;right:19%;height:48%;bottom:8%;opacity:.38}
+.vr-projects{gap:clamp(22px,3vw,46px) clamp(18px,4vw,64px)}
+.vr-projects .vr-project:nth-child(even){margin-top:clamp(20px,5vw,76px)}
+.vr-projects .vr-project img{aspect-ratio:16/10;object-fit:contain;background:#e8e5df}
+.vr-gallery{padding-block:clamp(55px,7vw,108px)!important}
+.vr-vision-art{opacity:.75}.vr-vision-art img{object-position:center}
+body[data-layout="video-reference"] .site-footer{background:#080808;color:#f5f3ed}
+body[data-layout="video-reference"] .site-footer .action{background:#f5f3ed;color:#080808}
+body[data-layout="video-reference"] .site-footer .brand-rule{background:#ffffff35;animation:none}
+body[data-layout="home"] main>.hero.corporate-hero.premium-hero{width:100vw;max-width:none;min-height:100vh;min-height:100svh;margin-inline:calc(50% - 50vw)}
+@media(max-width:820px){.vr-hero h1{font-size:clamp(34px,7vw,57px)}.vr-mesh{width:96%;left:2%;right:2%;height:52%}.vr-projects .vr-project:nth-child(even){margin-top:24px}}
+@media(max-width:400px){.vr-projects .vr-project:nth-child(even){margin-top:0}}
