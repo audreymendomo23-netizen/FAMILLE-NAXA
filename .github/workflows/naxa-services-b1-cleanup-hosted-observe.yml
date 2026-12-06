@@ -1,0 +1,53 @@
+name: NAXA SERVICES — B1 hosted observation authentication
+on:
+  push:
+    branches: [work/naxa-services-completion-20261120]
+    paths: ['.github/workflows/naxa-services-b1-cleanup-hosted-observe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observe:
+    if: github.ref == 'refs/heads/work/naxa-services-completion-20261120'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify hosted worker with no mutation
+        env:
+          NS_KEY: ${{ secrets.NAXA_SERVICES_SUPABASE_ANON_KEY }}
+          NS_CLEANUP: ${{ secrets.NS_ATTENDANCE_CLEANUP_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error, base64, re, time
+          key=os.environ.get('NS_KEY','')
+          secret=os.environ.get('NS_CLEANUP','')
+          if not re.fullmatch(r'[0-9a-fA-F]{64}',secret):
+              raise SystemExit('MISSING_OR_INVALID_CLEANUP_SECRET_NO_REQUEST')
+          try:
+              part=key.split('.')[1]
+              claims=json.loads(base64.urlsafe_b64decode(part+'='*(-len(part)%4)))
+              assert claims['role']=='anon' and claims['ref']=='idupfjbkwjcavyisxteo' and claims['exp']>time.time()
+          except Exception:
+              raise SystemExit('EXPECTED_PROJECT_ANON_JWT_NOT_CONFIGURED')
+          url='https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/naxa-services-attendance-cleanup'
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def call(value):
+              req=urllib.request.Request(url,data=b'{}',method='POST',headers={'Authorization':'Bearer '+key,'apikey':key,'Content-Type':'application/json','x-ns-cleanup-mode':'observe','x-ns-cleanup-secret':value})
+              try:
+                  with opener.open(req,timeout=20) as r:
+                      return r.status,json.loads(r.read(8192))
+              except urllib.error.HTTPError as e:
+                  return e.code,None
+              except Exception:
+                  raise SystemExit('HOSTED_OBSERVE_TRANSPORT_FAILED')
+          status,_=call('invalid-observe-test-secret')
+          if status!=403: raise SystemExit('NEGATIVE_OBSERVE_HTTP_'+str(status))
+          print('HOSTED_WRONG_SECRET_DENIED')
+          status,data=call(secret)
+          if status!=200: raise SystemExit('POSITIVE_OBSERVE_HTTP_'+str(status))
+          if not isinstance(data,dict) or data.get('mode')!='observe' or data.get('purged_staging')!=0 or data.get('removed_files')!=0 or type(data.get('candidate_count')) is not int or not 0<=data['candidate_count']<=100:
+              raise SystemExit('HOSTED_OBSERVE_RESPONSE_INVALID')
+          print('B1_HOSTED_AUTHENTICATED_OBSERVE_PASS_NO_MUTATION')
+          PY
