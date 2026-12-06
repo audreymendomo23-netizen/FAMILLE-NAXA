@@ -366,3 +366,88 @@ test("B6-017 actual business scope rotation and revocation with remembered sessi
  assert.equal((await call("zipple-n1","refresh",{refresh_token:rotated.body.refresh_token})).status,401);
  console.log("ZIPPLE_QA_CASE_PARTIAL B6-017 BUSINESS_SESSION_ROTATE_REVOKE_PASS");
 });
+
+/* Independent acceptance recovery: each case builds a fresh disposable tenant.
+ * No production endpoints, no reuse of earlier PASS markers. */
+async function guestCall(action,body={},guestToken=""){
+ const response=await fetch(base+"/functions/v1/zipple-business/"+action,{method:"POST",redirect:"error",signal:AbortSignal.timeout(20000),headers:{origin:"https://zipple.test","content-type":"application/json",...(guestToken?{authorization:"Guest "+guestToken}:{})},body:JSON.stringify({app_id:"ZIPPLE",...body})});
+ return {status:response.status,body:await response.json()};
+}
+async function guestTable(f){
+ const table=await f.ok("table_create",{label:"QA "+id()});
+ assert.match(table.qr,/^[0-9a-f]{64}$/);
+ await f.ok("table_open",{table_id:table.id});
+ const session=await scalar("select id from zp_table_sessions where table_id=$1 and closed_at is null",[table.id]);assert.ok(session);
+ const open=async()=>{const x=await guestCall("guest_open",{site_id:f.site,qr:table.qr});assert.equal(x.status,200);assert.match(x.body.guest_token,/^[0-9a-f]{64}$/);return x.body.guest_token};
+ return {table,session,open};
+}
+test("B2-007 last portion: two independent guests, exact stock and replay",async()=>{
+ const f=await fixture(),{session,open}=await guestTable(f);
+ const item=await f.ok("menu_add",{name:"Dernière portion QA",post:"kitchen",price_xaf:500,qty:1});
+ const tokens=await Promise.all([open(),open()]);assert.notEqual(tokens[0],tokens[1]);
+ const payloads=tokens.map(()=>({site_id:f.site,channel:"table",table_session_id:session,request_id:id(),lines:[{item_id:item,qty:1}]}));
+ const results=await Promise.all(tokens.map((t,i)=>guestCall("guest_order_create",payloads[i],t)));
+ assert.equal(results.filter(x=>x.status===200).length,1);
+ assert.equal(results.filter(x=>x.status===409&&x.body.error==="ITEM_UNAVAILABLE").length,1);
+ const winner=results.findIndex(x=>x.status===200);
+ assert.equal(Number(await scalar("select available_qty from zp_menu_items where id=$1",[item])),0);
+ assert.equal(Number(await scalar("select count(*) from zp_order_lines where item_id=$1",[item])),1);
+ const retry=await guestCall("guest_order_create",payloads[winner],tokens[winner]);assert.equal(retry.status,200);assert.equal(retry.body.data.id,results[winner].body.data.id);
+ assert.equal(Number(await scalar("select count(*) from zp_order_lines where item_id=$1",[item])),1);
+ console.log("ZIPPLE_QA_CASE_PASS B2-007");
+});
+test("B2-005 anonymous menu, table-scoped order and denial of another guest",async()=>{
+ const f=await fixture(),{session,open}=await guestTable(f),a=await open(),b=await open();
+ const item=await f.ok("menu_add",{name:"Plat invité QA",post:"kitchen",price_xaf:750,qty:3});
+ const menu=await guestCall("guest_menu",{site_id:f.site},a);assert.equal(menu.status,200);assert.ok(JSON.stringify(menu.body.data).includes(item));
+ const payload={site_id:f.site,channel:"table",table_session_id:session,request_id:id(),lines:[{item_id:item,qty:1}]};
+ const order=await guestCall("guest_order_create",payload,a);assert.equal(order.status,200);const orderId=order.body.data.id;
+ assert.equal(await scalar("select table_session_id from zp_orders where id=$1",[orderId]),session);
+ assert.equal((await guestCall("guest_order_read",{site_id:f.site,order_id:orderId},a)).status,200);
+ assert.equal((await guestCall("guest_order_read",{site_id:f.site,order_id:orderId},b)).status,403);
+ const other=await guestTable(f);
+ assert.notEqual(other.session,session);
+ assert.notEqual((await guestCall("guest_order_create",{...payload,table_session_id:other.session,request_id:id()},a)).status,200);
+ assert.equal(Number(await scalar("select count(*) from zp_order_lines where item_id=$1",[item])),1);
+ console.log("ZIPPLE_QA_CASE_PASS B2-005");
+});
+test("B2-006 catalog deactivation propagates to guest and rejects stale cart",async()=>{
+ const f=await fixture(),{session,open}=await guestTable(f),token=await open();
+ const item=await f.ok("menu_add",{name:"Plat désactivé QA",post:"kitchen",price_xaf:600,qty:4});
+ const menu=async()=>guestCall("guest_menu",{site_id:f.site},token);
+ const before=await menu();assert.equal(before.status,200);assert.ok(JSON.stringify(before.body.data).includes(item));
+ await f.ok("catalog_update",{item_id:item,category:"QA",subcategory:"",description:"",variant:"",kind:"standard",prep_minutes:10,low_threshold:0,active:false,available_from:null,available_until:null});
+ const after=await menu();assert.equal(after.status,200);assert.ok(!JSON.stringify(after.body.data).includes(item));
+ const denied=await guestCall("guest_order_create",{site_id:f.site,channel:"table",table_session_id:session,request_id:id(),lines:[{item_id:item,qty:1}]},token);
+ assert.notEqual(denied.status,200);assert.equal(Number(await scalar("select available_qty from zp_menu_items where id=$1",[item])),4);assert.equal(Number(await scalar("select count(*) from zp_order_lines where item_id=$1",[item])),0);
+ console.log("ZIPPLE_QA_CASE_PASS B2-006");
+});
+test("B4-009 exact four prices and only monthly/annual quotes",async()=>{
+ const f=await fixture({paid:false});
+ for(const [plan,cadence,amount] of [["ACCESS","monthly",5000],["ACCESS","annual",50000],["PREMIUM","monthly",18000],["PREMIUM","annual",180000]]){
+  for(const provider of ["mtn_momo","orange_money"]){
+   const request_id=id(),payload={plan,cadence,provider,request_id};
+   const quote=await f.ok("quote",payload);assert.equal(quote.amount_xaf,amount);assert.equal((await f.ok("quote",payload)).id,quote.id);
+   assert.equal(Number(await scalar("select amount_xaf from zp_subscription_intents where id=$1",[quote.id])),amount);
+  }
+ }
+ for(const cadence of ["daily","weekly","quarterly","yearly"])assert.equal((await f.b("quote",{plan:"ACCESS",cadence,provider:"mtn_momo",request_id:id()})).status,400);
+ assert.equal(Number(await scalar("select count(*) from zp_subscription_periods where org_id=$1",[f.org])),0);
+ console.log("ZIPPLE_QA_CASE_PASS B4-009");
+});
+test("B2-001 restaurant and snack modes remain scoped to their sites",async()=>{
+ const f=await fixture(),snack=id(),restaurant=id();
+ for(const [s,name] of [[snack,"Snack QA"],[restaurant,"Restaurant QA"]]){await db.query("insert into zp_sites values($1,$2,$3,true)",[s,f.org,name]);await db.query("insert into zp_site_scopes values($1,$2,$3)",[f.member,f.org,s]);}
+ await f.ok("mode",{site_id:snack,space:"snack_bar",bar:false,delivery:false});
+ await f.ok("mode",{site_id:restaurant,space:"restaurant",bar:false,delivery:false});
+ assert.equal((await f.ok("snapshot")).mode.bar_enabled,true);
+ assert.equal((await f.ok("snapshot",{site_id:snack})).mode.space,"snack_bar");
+ assert.equal((await f.ok("snapshot",{site_id:restaurant})).mode.bar_enabled,false);
+ for(const [site_id,post] of [[snack,"bar"],[snack,"kitchen"],[restaurant,"bar"]])assert.notEqual((await f.b("menu_add",{site_id,name:"Poste interdit",post,price_xaf:500,qty:1})).status,200);
+ await f.ok("menu_add",{site_id:snack,name:"Snack autorisé",post:"snack",price_xaf:500,qty:1});
+ await f.ok("menu_add",{name:"Bar autorisé",post:"bar",price_xaf:500,qty:1});
+ assert.equal(Number(await scalar("select count(*) from zp_menu_items where site_id=$1",[snack])),1);
+ assert.equal(Number(await scalar("select count(*) from zp_menu_items where site_id=$1",[restaurant])),0);
+ // Site creation is a fixture, not a tested commercial UI action.
+ console.log("ZIPPLE_QA_CASE_PARTIAL B2-001 SITE_MODE_SCOPE_PASS");
+});
