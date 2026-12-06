@@ -1,7 +1,8 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE);
 const assert=require('node:assert/strict');
-const {mkdirSync}=require('node:fs');
+const {mkdirSync,readFileSync,writeFileSync}=require('node:fs');
 (async()=>{const browser=await chromium.launch({headless:true});mkdirSync('browser-proof',{recursive:true});try{
+ const mimePage=await browser.newPage();for(const slug of ['naxa-hotel','cotiz','kiosko','campus237']){const response=await mimePage.request.get('http://127.0.0.1:4173/media/illustrations/'+slug+'.svg');assert.equal(response.status(),200,slug);assert.match(response.headers()['content-type'],/^image\/svg\+xml(?:;|$)/,slug+' SVG MIME');}await mimePage.close();
  for(const width of [320,390,900,1440])for(const lang of ['','/en','/ar']){
  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -16,11 +17,17 @@ const {mkdirSync}=require('node:fs');
  assert.equal(await page.locator('.vr-mesh').evaluate(n=>getComputedStyle(n).animationName),'none');
  assert.equal(await page.locator('.vr-portfolio').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(233, 21, 36)');
  const images=page.locator('.vr-experience img');
- for(const img of await images.all()){await img.evaluate(async n=>{n.loading='eager';await n.decode()});assert.ok(await img.evaluate(n=>n.naturalWidth>0&&new URL(n.currentSrc).origin===location.origin));}
+ for(const img of await images.all()){const src=await img.getAttribute('src');try{await img.evaluate(async n=>{n.loading='eager';await n.decode()});}catch(e){throw Error('Cannot decode '+src+' at '+lang+' / '+width+'px: '+e.message);}assert.ok(await img.evaluate(n=>n.naturalWidth>0&&new URL(n.currentSrc).origin===location.origin),src);}
  await page.screenshot({path:'browser-proof/video-reference-'+(lang.slice(1)||'fr')+'-'+width+'.png',fullPage:true,animations:'disabled'});
  assert.deepEqual(errors,[]);
  await page.close();
  }
+ // Capture actual French institutional routes from the generated manifest before legacy browser tests.
+ const auditPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+ const audit=[];const routes=JSON.parse(readFileSync('dist/routes.json','utf8')).filter(r=>!r.startsWith('/en/')&&!r.startsWith('/ar/')&&!r.endsWith('.html'));
+ for(const route of routes){const name=route==='/'?'accueil':route.split('/').filter(Boolean).join('--');const errors=[];const onError=e=>errors.push(e.message);auditPage.on('pageerror',onError);const response=await auditPage.goto('http://127.0.0.1:4173'+route);const broken=await auditPage.locator('main img[src]').evaluateAll(async images=>{const out=[];for(const img of images){img.loading='eager';try{await img.decode();if(!img.naturalWidth)out.push(img.getAttribute('src'));}catch{out.push(img.getAttribute('src'));}}return out;});const overflow=await auditPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);await auditPage.screenshot({path:'browser-proof/route-'+name+'.png',fullPage:true,animations:'disabled'});audit.push({route,status:response.status(),title:await auditPage.title(),broken,overflow,errors});auditPage.off('pageerror',onError);}
+ writeFileSync('browser-proof/route-audit.json',JSON.stringify(audit,null,2));await auditPage.close();
+ assert.deepEqual(audit.filter(x=>x.status!==200||x.broken.length||x.overflow||x.errors.length),[],'French route audit failures');
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});await page.goto('http://127.0.0.1:4173/reference-video/');assert.ok(await page.locator('.vr-mesh').evaluate(n=>n.getAnimations().length>0));await page.locator('#motion-toggle').click();assert.equal(await page.locator('.vr-mesh').evaluate(n=>getComputedStyle(n).animationName),'none');await page.close();
  console.log('Video reference: 12 viewport/language combinations; media, links, palette, motion pause and screenshot proof passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
