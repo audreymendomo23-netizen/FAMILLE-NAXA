@@ -4,6 +4,9 @@ on:
     branches: [work/grillad-foundation-20261127]
     paths:
       - '.github/workflows/qualify-grillad-native-reconcile.yml'
+      - 'supabase/functions/grillad/**'
+      - 'docs/grillad/evidence/readable-login-gotrue.integration.test.mjs'
+      - 'docs/grillad/evidence/readable-login-gotrue-overlay.sql'
   workflow_dispatch:
 permissions:
   contents: read
