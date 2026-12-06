@@ -56,8 +56,8 @@ export function OwnerOnboarding({endpoint,en,initialIdentifier,onCancel,onComple
       setMessage(t('Confirmez les deux documents pour continuer.','Confirm both documents to continue.'));
       return;
     }
-    if(documents.length && !rotationCompleted && (chosen!==confirmation||chosen===temporary||chosen.length<12||new TextEncoder().encode(chosen).length>72)){
-      setMessage(t('Saisissez deux fois un mot de passe différent, de 12 caractères minimum.','Enter the same new password twice, using at least 12 characters.'));
+    if(documents.length && !rotationCompleted && (chosen!==confirmation||chosen===temporary||Array.from(chosen).length<8||Array.from(chosen).length>64||new TextEncoder().encode(chosen).length>72||!/[a-z]/.test(chosen)||!/[A-Z]/.test(chosen)||!/[0-9]/.test(chosen))){
+      setMessage(t('Saisissez deux fois un nouveau mot de passe différent : 8 caractères minimum, dont une majuscule, une minuscule et un chiffre.','Enter the same new password twice: at least 8 characters, including an uppercase letter, a lowercase letter and a digit.'));
       return;
     }
 
@@ -111,6 +111,7 @@ export function OwnerOnboarding({endpoint,en,initialIdentifier,onCancel,onComple
         </label>
       </section>)}
       {!rotationCompleted&&<><label>{t('Nouveau mot de passe','New password')}
+        <small>{t('8 caractères minimum : une majuscule, une minuscule et un chiffre.','At least 8 characters: an uppercase letter, a lowercase letter and a digit.')}</small>
         <input type="password" value={chosen} onChange={e=>setChosen(e.target.value)} autoComplete="new-password" disabled={busy} required/>
       </label>
       <label>{t('Confirmer le nouveau mot de passe','Confirm new password')}
