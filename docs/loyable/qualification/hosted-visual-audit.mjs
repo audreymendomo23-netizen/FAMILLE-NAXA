@@ -8,7 +8,7 @@ assert.match(candidateRevision,/^[a-f0-9]{40}$/);assert.equal(candidateRevision,
 const member="e55cca70-3ff1-4cdd-bca3-dfa92edc4222",org="daf9c0db-9cfb-4061-bca2-68de96c97fec";
 const fixture="LY-E55CCA703FF1",siteName="NAXA TEST E2E",unitName="TEST E2E 01";
 
-const evidence=[],blocked=new Set();
+const evidence=[],blocked=new Set(),visualCaptures=[];
 const record=(name,detail={})=>evidence.push({name,...detail});
 let stage="preflight",browser,context,verified=false,siteId,unitId;
 const pass=(name,detail={})=>{evidence.push({name,status:"pass",...detail});console.log("PASS "+name)};
@@ -72,11 +72,51 @@ try{
    pass("deep navigation group",{code,width});
   }
  }
+
+ // Strict direct mobile interaction on real hosted fixture. No explicit centering or forced click.
+ let directClicks=0;
+ for(const height of [640,780]){
+  await page.setViewportSize({width:360,height});
+  for(const theme of ["light","dark"]){
+   await settleTheme(theme);
+   for(const [code,label] of [["fr","Français"],["en","English"],["ff-CM","Fulfulde"],["ar","العربية"]]){
+    await page.getByRole("button",{name:label,exact:true}).click();
+    for(const r of ["loyable-housing","loyable-finance"]){
+     stage="direct mobile "+height+" "+theme+" "+code+" "+r;await activateRoute(r);
+     const panel=page.locator("#ok-property-management>section"),tabs=panel.locator(":scope>nav>button:visible");await tabs.first().waitFor();check(await tabs.count()===2);
+     await page.locator(".vp-task-nav .vp-task-link").last().click();
+     for(const i of [1,0]){
+      const btn=tabs.nth(i);
+      try{
+       check(await btn.isEnabled());await btn.click({timeout:5000});check(await btn.getAttribute("aria-pressed")==="true");check(await tabs.nth(1-i).getAttribute("aria-pressed")==="false");check(await panel.isVisible());check((await measure()).overflow<=2);
+       directClicks++;record("direct mobile tab",{status:"pass",width:360,height,theme,code,route:r,index:i,after:await hitState(btn)});
+      }catch(e){record("direct mobile tab",{status:"fail",width:360,height,theme,code,route:r,index:i,after:await hitState(btn),errorType:e?.name});}
+     }
+    }
+   }
+  }
+ }
+ check(directClicks===64);console.log("LOYABLE_HOSTED_DIRECT_MOBILE_PASS 64/64");
+ // Capture a compact review set from the exact authenticated synthetic fixture.
+ // Screenshots contain only verified test organization views; mask account controls, forms, QR and identifiers.
+ const screenshotMask=page.locator(".vp-profile-trigger,.vp-profile-popover,input,textarea,code,[data-testid^=membership-],img[alt*=QR],canvas,.vp-membership-row,.vp-profile-avatar");
+ for(const cfg of [{code:"fr",label:"Français",theme:"light",width:360,height:780},{code:"fr",label:"Français",theme:"light",width:820,height:900},{code:"fr",label:"Français",theme:"light",width:1440,height:900},{code:"ar",label:"العربية",theme:"dark",width:360,height:780}]){
+  await page.setViewportSize({width:cfg.width,height:cfg.height});await page.getByRole("button",{name:cfg.label,exact:true}).click();await settleTheme(cfg.theme);
+  for(const r of routes){
+   stage="visual capture "+cfg.code+" "+cfg.width+" "+r;await activateRoute(r);
+   const safe=await page.evaluate(()=>{const root=document.querySelector(".ok-content");return !!root&&!root.querySelector('input[type=password]:not([hidden])')});check(safe);
+   await page.evaluate(()=>window.scrollTo(0,0));
+   const bytes=await page.screenshot({type:"jpeg",quality:70,animations:"disabled",caret:"hide",mask:[screenshotMask],maskColor:"#777777",timeout:10000});
+   visualCaptures.push({route:r,code:cfg.code,theme:cfg.theme,width:cfg.width,height:cfg.height,format:"jpeg",base64:bytes.toString("base64")});
+   record("visual review capture",{status:"pass",route:r,code:cfg.code,theme:cfg.theme,width:cfg.width,height:cfg.height});
+  }
+ }
+ check(visualCaptures.length===44);console.log("LOYABLE_HOSTED_VISUAL_CAPTURE_PASS 44/44");
  await settleTheme("light");
  stage="decision shortcut";await page.getByRole("button",{name:"Français",exact:true}).click();await page.setViewportSize({width:390,height:844});await nav(page,"Tableau de bord");await page.getByRole("button",{name:"Accéder au centre de décisions"}).click();check(await page.evaluate(()=>document.activeElement?.id==="vp-pilot-decisions"));pass("mobile decision shortcut focus");
  stage="theme";const beforeRoute=page.locator(".ok-content");const routeBefore=await beforeRoute.getAttribute("data-owner-route");await settleTheme("dark");check(await beforeRoute.getAttribute("data-owner-route")===routeBefore);await settleTheme("light");check(await beforeRoute.getAttribute("data-owner-route")===routeBefore);pass("theme toggle: committed theme, aria state, completed animation, same route");
  stage="read-only journal";const journal=await property(page,"n6_owner_decision_history",{offset:0});check(journal.status===200&&Array.isArray(journal.value?.data?.rows));pass("authenticated journal read");
  stage="logout";await page.locator(".vp-profile-trigger").click();await page.getByRole("button",{name:"Se déconnecter",exact:true}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();pass("logout");
- check(evidence.filter(x=>x.name==="navigation").length===176);check(evidence.filter(x=>x.name==="deep route").length===352);const mobileProperty=evidence.filter(x=>x.name==="subtab"&&x.propertyTab&&x.width===360&&["loyable-finance","loyable-housing"].includes(x.route));check(mobileProperty.length===32);const deepFailures=evidence.filter(x=>["fail","blocked"].includes(x.status));console.log("LOYABLE_HOSTED_DEEP_AUDIT "+JSON.stringify({total:evidence.length,failures:deepFailures.length,disabled:evidence.filter(x=>x.status==="disabled").length,blockedOperations:[...blocked]}));if(deepFailures.length)process.exitCode=1;else console.log("LOYABLE_HOSTED_VISUAL_NAV_PASS");
+ check(evidence.filter(x=>x.name==="navigation").length===176);check(evidence.filter(x=>x.name==="deep route").length===352);const mobileProperty=evidence.filter(x=>x.name==="subtab"&&x.propertyTab&&x.width===360&&["loyable-finance","loyable-housing"].includes(x.route));check(mobileProperty.length===32);const deepFailures=evidence.filter(x=>["fail","blocked"].includes(x.status));console.log("LOYABLE_HOSTED_DEEP_AUDIT "+JSON.stringify({total:evidence.length,failures:deepFailures.length,disabled:evidence.filter(x=>x.status==="disabled").length,blockedOperations:[...blocked]}));if(deepFailures.length||blocked.size||evidence.some(x=>x.status==="disabled"))process.exitCode=1;else console.log("LOYABLE_HOSTED_VISUAL_NAV_PASS");
 }catch{evidence.push({name:stage,status:"fail"});console.error("LOYABLE_HOSTED_VISUAL_NAV_STOP "+stage);process.exitCode=1}
-finally{if(context)await context.close().catch(()=>{});if(browser)await browser.close().catch(()=>{});await mkdir("loyable-hosted-visual-evidence",{recursive:true});await writeFile("loyable-hosted-visual-evidence/report.json",JSON.stringify({preview:base,application_revision:candidateRevision,run:process.env.GITHUB_RUN_ID??null,checks:evidence,blockedOperations:[...blocked],scope:"read-only business operations; login/logout allowed; no screenshots or credentials"},null,2))}
+finally{if(context)await context.close().catch(()=>{});if(browser)await browser.close().catch(()=>{});await mkdir("loyable-hosted-visual-evidence",{recursive:true});await writeFile("loyable-hosted-visual-evidence/report.json",JSON.stringify({preview:base,application_revision:candidateRevision,run:process.env.GITHUB_RUN_ID??null,checks:evidence,visualCaptures,blockedOperations:[...blocked],scope:"read-only business operations; login/logout allowed; masked JPEG review captures of dedicated synthetic fixture only; no credentials"},null,2))}
