@@ -1,0 +1,49 @@
+name: NAXA SERVICES — B1 cleanup observe safety
+on:
+  push:
+    branches: [work/naxa-services-completion-20261120]
+    paths: ['.github/workflows/naxa-services-b1-cleanup-observe.yml','supabase/functions/naxa-services-attendance-cleanup/**','scripts/naxa-services/b1-hosted-cleanup-scheduler-candidate.sql']
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Prove observation never invokes purge or deletion
+        run: |
+          node --experimental-strip-types --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {cleanup} from './supabase/functions/naxa-services-attendance-cleanup/contract.ts';
+          const env={url:'https://fixture.invalid',key:'fixture-key-not-a-real-key-123456',secret:'fixture-secret-not-real-1234567890',enabled:true,observeOnly:true};
+          const path=Array(4).fill('01234567-89ab-cdef-0123-456789abcdef').join('/')+'.jpg';
+          const calls=[];
+          const transport=async(url,init)=>{
+            calls.push([new URL(url).pathname,init.method]);
+            assert.equal(new URL(url).origin,env.url);
+            assert.equal(new URL(url).pathname,'/rest/v1/rpc/ns_attendance_orphan_candidates');
+            assert.equal(init.method,'POST');
+            return Response.json([{object_name:path},{object_name:path}]);
+          };
+          const req=(mode,secret=env.secret)=>new Request('https://worker.invalid',{method:'POST',headers:{'x-ns-cleanup-secret':secret,...(mode?{'x-ns-cleanup-mode':mode}:{})}});
+          for(const [e,mode] of [[env,undefined],[env,'delete'],[{...env,observeOnly:false},'observe']]){
+            const r=await cleanup(req(mode),e,transport);
+            assert.equal(r.status,200);
+            assert.deepEqual(await r.json(),{mode:'observe',candidate_count:1,purged_staging:0,removed_files:0});
+          }
+          assert.equal(calls.length,3);
+          assert.equal((await cleanup(req('observe','wrong'),env,transport)).status,403);
+          assert.equal((await cleanup(req('observe'),{...env,enabled:false},transport)).status,503);
+          assert.equal(calls.length,3);
+          assert.equal((await cleanup(req('observe'),env,async()=>Response.json([{object_name:'other-bucket/secret'}]))).status,502);
+          const index=readFileSync('supabase/functions/naxa-services-attendance-cleanup/index.ts','utf8');
+          assert.ok(index.includes('NS_ATTENDANCE_CLEANUP_DELETE_AUTHORIZED'));
+          const sql=readFileSync('scripts/naxa-services/b1-hosted-cleanup-scheduler-candidate.sql','utf8');
+          assert.ok(sql.includes("'x-ns-cleanup-mode','observe'")&&sql.includes('active:=false')&&sql.includes('vault.decrypted_secrets'));
+          console.log('B1_CLEANUP_OBSERVE_CONTRACT_PASS_NO_PURGE_NO_DELETE');
+          NODE
