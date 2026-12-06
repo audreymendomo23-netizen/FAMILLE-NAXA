@@ -41,7 +41,7 @@ jobs:
         id: candidate
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash docs/loyable/qualification/resolve-bulk-preview.sh
+        run: bash docs/loyable/qualification/resolve-final-visual-preview.sh
       - name: Install isolated pinned Playwright
         run: |
           cd docs/loyable/qualification
