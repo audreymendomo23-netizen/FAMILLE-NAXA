@@ -525,6 +525,36 @@ jobs:
                   await dialog.waitFor({state:'hidden'});
                 }finally{await closeBulkForm();}
               });
+              await scenario('M05 real dedicated pressing ticket from receipt to pickup',async()=>{
+                let checkpoint='open';
+                try{
+                  const dialog=await openBulkForm('pressing','Créer un ticket');
+                  checkpoint='fill';
+                  await dialog.getByLabel('Nom du client').fill('QA Bulk pressing');
+                  await dialog.getByLabel('Articles déposés').fill('Deux chemises de recette');
+                  await dialog.getByLabel('Montant total FCFA').fill('4000');
+                  const promised=new Date(Date.now()+2*86400000);
+                  await dialog.getByLabel('Date promise').fill(new Date(promised.getTime()-promised.getTimezoneOffset()*60000).toISOString().slice(0,16));
+                  checkpoint='create';
+                  const event=await apply('pressing_order.created',()=>dialog.getByRole('button',{name:'Enregistrer',exact:true}).click());
+                  const id=event.aggregate_id;
+                  assert.equal(await count('ns_pressing_orders','id=eq.'+id+'&status=eq.received&total_xaf=eq.4000'),1);
+                  const record=page.locator('.activity-record[data-record-id="'+id+'"]');
+                  await record.locator('[data-testid="record-confirmation"][data-version="1"]').waitFor();
+                  for(const [step,index] of [['in_progress',2],['ready',3],['picked_up',4]]){
+                    checkpoint=step;
+                    const button=record.locator('[data-stage-code="'+step+'"]');
+                    await button.waitFor();
+                    assert.equal(await button.isDisabled(),true,'mandatory transition reason');
+                    await record.getByLabel("Motif du changement d'étape").fill('Recette '+step);
+                    await apply('pressing_order.status_changed:'+step,()=>button.click());
+                    assert.equal(await count('ns_pressing_orders','id=eq.'+id+'&status=eq.'+step),1);
+                    await record.locator('[data-testid="record-confirmation"][data-version="'+index+'"]').waitFor();
+                  }
+                  assert.equal(await record.locator('[data-stage-code]').count(),0);
+                }catch(error){console.log('M05_PRESSING_CHECKPOINT '+checkpoint);throw error;}
+                finally{await closeBulkForm();}
+              });
               await scenario('M17 real support request persisted without external notification',async()=>{
                 try{
                   const dialog=await openBulkForm('help','Créer une demande');
