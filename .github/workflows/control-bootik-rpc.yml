@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test docs/naxa-control/integration/bootik-rpc/owner-provision-adapter.test.mjs
+      - run: node --test docs/naxa-control/integration/bootik-rpc/*.test.mjs
   sql-contract:
     runs-on: ubuntu-latest
     services:
