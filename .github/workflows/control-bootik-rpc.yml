@@ -1,0 +1,41 @@
+name: BOOTIK — isolated My NAXA RPC contract
+on:
+  push:
+    branches: [work/naxa-control-20261203]
+    paths:
+      - 'docs/naxa-control/integration/bootik-rpc/**'
+      - '.github/workflows/control-bootik-rpc.yml'
+permissions:
+  contents: read
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test docs/naxa-control/integration/bootik-rpc/owner-provision-adapter.test.mjs
+  sql-contract:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PGPASSWORD: fixture-only
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 \
+            -f docs/naxa-control/integration/bootik-rpc/contract-fixture.sql \
+            -f docs/naxa-control/integration/bootik-rpc/owner-provision-rpc-candidate.sql \
+            -f docs/naxa-control/integration/bootik-rpc/contract-test.sql
