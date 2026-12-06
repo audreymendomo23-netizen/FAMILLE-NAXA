@@ -12,20 +12,21 @@ try{
  const app='30000000-0000-4000-8000-000000000001',generation='40000000-0000-4000-8000-000000000001',factor='50000000-0000-4000-8000-000000000001';
  const temporary='Fixture-only-Temp123!',personal='Fixture-only-Personal456!';
  let state='temporary',actor='staff',rotations=0,verified=0,logoutCount=0,workspaceCalls=0;
+ const ticket='60000000-0000-4000-8000-000000000001',thread='60000000-0000-4000-8000-000000000002';let ticketState='open',replies=0;const now='2026-12-06T12:00:00Z';
  await page.route('https://idupfjbkwjcavyisxteo.supabase.co/**',async route=>{
   const req=route.request(),p=new URL(req.url()).pathname,b=req.method()==='POST'?req.postDataJSON():null;
   const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,apikey,content-type','content-type':'application/json'};
   if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers});return;}
   let status=200,data={};
-  if(p.endsWith('/token')){actor=b.email.startsWith('admin')?'admin':'staff';if(actor==='staff'&&b.password!==(state==='ready'?personal:temporary))status=403;else data={access_token:actor+'-fixture'};}
-  else if(p.endsWith('/naxa_control_password_status'))data=actor==='admin'?{state:'legacy',mfa_required:!passwordOnly}:{state,mfa_required:false,generation};
-  else if(p.endsWith('/naxa_control_mfa_enrollment_allowed'))data=actor==='admin';
+  if(p.endsWith('/token')){actor=b.email.startsWith('admin')?'admin':scopedCandidate&&b.email.startsWith('finance')?'finance':scopedCandidate&&b.email.startsWith('support')?'support':'staff';if(actor==='staff'&&b.password!==(state==='ready'?personal:temporary))status=403;else data={access_token:actor+'-fixture'};}
+  else if(p.endsWith('/naxa_control_password_status'))data=actor==='admin'?{state:'legacy',mfa_required:!passwordOnly}:{state,mfa_required:actor!=='staff',generation};
+  else if(p.endsWith('/naxa_control_mfa_enrollment_allowed'))data=actor!=='staff';
   else if(p.endsWith('/user'))data={factors:[{id:factor,status:'verified',factor_type:'totp',friendly_name:'Fixture'}]};
   else if(p.endsWith('/challenge'))data={id:factor};
-  else if(p.endsWith('/verify')){verified++;data={access_token:'admin-aal2-fixture'};}
+  else if(p.endsWith('/verify')){verified++;data={access_token:actor+'-aal2-fixture'};}
   else if(p.endsWith('/logout')){logoutCount++;data={};}
   else if(p.endsWith('/naxa-control-password')){assert.equal(b.action,'rotate');assert.equal(b.generation,generation);assert.equal(b.temporary,temporary);assert.equal(b.password,personal);rotations++;state='ready';data={ok:true};}
-  else if(p.endsWith('/naxa_control_dashboard')){workspaceCalls++;if(actor==='admin')data={role:'administrator',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}],accounts:[],organizations:[],decisions:[]};else if(state==='ready')data={role:'commercial',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}]};else status=403;}
+  else if(p.endsWith('/naxa_control_dashboard')){workspaceCalls++;if(actor==='admin')data={role:'administrator',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}],accounts:[],organizations:[],decisions:[]};else if(actor==='finance')data={role:'finance',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}],plans:[{id:app,name:'Formule fixture',amount_fcfa:4000,billing_period:'monthly',status:'active'}],subscriptions:[{id:app,organization_id:'Organisation fixture',app_id:app,status:'active',ends_at:now}],payments:[{id:app,app_id:app,expected_amount_fcfa:4000,channel:'fixture',status:'matched'}]};else if(actor==='support')data={role:'support',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}],tickets:[{id:ticket,subject:'Ticket fixture',description:'Description fixture',status:ticketState,updated_at:now}],recoveries:[{id:app,app_code:'bootik',channel:'email',status:'pending',created_at:now}]};else if(state==='ready')data={role:'commercial',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}]};else status=403;}
   else if(p.endsWith('/naxa_control_session_allowed'))data=true;
   else if(p.endsWith('/naxa_control_staff_list'))data=actor==='admin'?[{id:app,display_name:'STAFF Fixture',email:'fixture@example.invalid',status:'pending_identity',role_code:'commercial'},{id:'30000000-0000-4000-8000-000000000002',display_name:'Finance Fixture',email:'finance-fixture@example.invalid',status:'pending_identity',role_code:'finance'},{id:'30000000-0000-4000-8000-000000000003',display_name:'Support Fixture',email:'support-fixture@example.invalid',status:'pending_identity',role_code:'support'}]:[];
   else if(p.endsWith('/naxa_control_staff_scoped_provisionable')){assert.equal(scopedCandidate,true);assert.equal(actor,'admin');data=b.p_request==='30000000-0000-4000-8000-000000000002';}
@@ -40,7 +41,10 @@ try{
   else if(p.endsWith('/naxa_control_staff_admin_history'))data=actor==='admin'?[]:null;
   else if(p.endsWith('/naxa_control_integration_inventory'))data=actor==='admin'?{version:1,observed_at:'2026-12-04T00:00:00Z',items:[{product:'WIDEMEET',code:'widemeet',app_id:null,registry_status:'unregistered',native_sources:[{relation:'public.wm_accounts',present:true}],kyc_policy_present:null,central_plan_present:null,ba_mapping_present:null,recent_portfolio_projection:null,native_provision_record_present:null}]}:null;
   else if(p.endsWith('/naxa-control-client-provision')){assert.equal(actor,'admin');assert.equal(req.headers().authorization,passwordOnly?'Bearer admin-fixture':'Bearer admin-aal2-fixture');assert.equal(b.action,'capabilities');data={ok:true,applications:[{code:'naxa-services'}]};}
-  else if(p.endsWith('/naxa_control_billing_reconciliation')||p.endsWith('/naxa_control_ba_commissions'))data=[];
+  else if(p.endsWith('/naxa_control_billing_reconciliation'))data=actor==='finance'?[{intent_id:app,product:'Fixture',expected_amount_fcfa:4000,reconciliation_status:'payment_unconfirmed',subscription_status:'active'}]:[];
+  else if(p.endsWith('/naxa_control_ba_commissions'))data=actor==='finance'?[{intent_id:app,product:'Fixture',tier:'access',base_fcfa:'4000',discount_fcfa:'500',received_fcfa:'3500',commission_fcfa:'300',recorded_at:now}]:[];
+  else if(p.endsWith('/naxa_control_ticket_transition')){assert.equal(actor,'support');assert.equal(b.p_ticket,ticket);assert.equal(b.p_expected,'open');assert.equal(b.p_next,'in_progress');ticketState=b.p_next;data=true;}
+  else if(p.endsWith('/naxa_control_chat_agent')){assert.equal(actor,'support');const msgs=[{id:ticket,sender:'visitor',body:'Bonjour fixture',created_at:now}];if(b.p_action==='list')data=[{id:thread,product:'bootik',updated_at:now}];else{assert.equal(b.p_thread,thread);if(b.p_action==='reply'){assert.equal(b.p_body,'Réponse fixture');replies++;}data=replies?[...msgs,{id:thread,sender:'support',body:'Réponse fixture',created_at:now}]:msgs;}}
   else status=403;
   await route.fulfill({status,headers,body:JSON.stringify(data)});
  });
@@ -136,6 +140,29 @@ try{
  await page.getByRole('button',{name:'Créer le compte',exact:true}).first().waitFor();
  assert.equal(await page.getByLabel('Mot de passe provisoire',{exact:true}).count(),0);
  assert.equal(rotations,1);
- if(scopedCandidate)console.log('MY_NAXA_SCOPED_STAFF_CANDIDATE_QUEUE_BROWSER_PASS');
+ if(scopedCandidate){
+  console.log('MY_NAXA_SCOPED_STAFF_CANDIDATE_QUEUE_BROWSER_PASS');
+  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();
+  await login('finance@example.invalid',personal);
+  await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();
+  await page.getByText('Formule fixture',{exact:true}).waitFor();
+  for(const name of ['Comptes internes','Livechat','Tickets','Compliance','Créer un compte client'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),0);
+  await page.getByRole('button',{name:'Abonnements',exact:true}).click();await page.getByText('Organisation fixture',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Paiements',exact:true}).click();await page.getByText('4000',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Diagnostic abonnements',exact:true}).click();await page.getByText('Paiement non confirmé',{exact:false}).waitFor();
+  await page.getByRole('button',{name:'Commissions BA',exact:true}).click();await page.getByText('300',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();
+  await login('support@example.invalid',personal);
+  await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();
+  await page.getByRole('heading',{name:'Conversations du portail NAXA.CM'}).waitFor();
+  for(const name of ['Comptes internes','Paiements','Diagnostic abonnements','Commissions BA','Compliance'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),0);
+  await page.getByRole('list',{name:'Conversations'}).getByRole('button').click();
+  await page.getByText('Bonjour fixture',{exact:true}).waitFor();await page.getByLabel('Réponse').fill('Réponse fixture');await page.getByRole('button',{name:'Envoyer',exact:true}).click();await page.getByText('Réponse fixture',{exact:true}).waitFor();assert.equal(replies,1);
+  await page.getByRole('button',{name:'Tickets',exact:true}).click();await page.getByText('Ticket fixture',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Traiter',exact:true}).click();await page.getByLabel('Motif').fill('Qualification ticket fixture');
+  await page.getByRole('button',{name:'Confirmer',exact:true}).click();await page.getByText('Ticket actualisé.',{exact:true}).waitFor();assert.equal(ticketState,'in_progress');
+  await page.getByRole('button',{name:'Récupération',exact:true}).click();await page.getByText('email',{exact:true}).waitFor();
+  console.log('MY_NAXA_SCOPED_STAFF_BUSINESS_BROWSER_PASS');
+ }
  console.log('MANAGED_STAFF_BROWSER_PASS: forced password change, staff scope, admin MFA and restricted release');
 }finally{await browser.close()}
