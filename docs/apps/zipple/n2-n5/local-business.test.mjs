@@ -486,27 +486,29 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   const snackSite=id();await db.query("insert into zp_sites values($1,$2,'Snack fixture',true)",[snackSite,org]);await db.query("insert into zp_site_scopes values($1,$2,$3)",[member,org,snackSite]);
   await ok("mode",{site_id:snackSite,space:"snack_bar",bar:false,delivery:false});
   // Actual professional UI: switching establishments must change the mode and menu, not only the site ID.
-  const managerNav=page.getByRole("navigation",{name:"Navigation de gestion",exact:true});
-  const modeLabel=page.getByTestId("zipple-site-mode");
-  const chooseSite=async(s,expected)=>{await page.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(s);await modeLabel.getByText(expected,{exact:true}).waitFor();};
+  const modeContext=await context(),modePage=await modeContext.newPage();await modePage.goto(publicOrigin);await modePage.getByLabel("Identifiant").fill(login);await modePage.getByLabel("Mot de passe",{exact:true}).fill(password);await modePage.getByRole("button",{name:"Se connecter"}).click();
+  const managerNav=modePage.getByRole("navigation",{name:"Navigation de gestion",exact:true});
+  const modeLabel=modePage.getByTestId("zipple-site-mode");
+  const chooseSite=async(s,expected)=>{await modePage.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(s);await modeLabel.getByText(expected,{exact:true}).waitFor();};
   await chooseSite(snackSite,"Snack-Bar");
   assert.equal(await managerNav.getByRole("button",{name:"Livraison Restaurant",exact:true}).count(),0);
   assert.equal(await managerNav.getByRole("button",{name:"Missions livraison",exact:true}).count(),0);
   await managerNav.getByRole("button",{name:"Salle et additions",exact:true}).click();
-  await page.getByRole("heading",{name:"Salle et additions Snack-Bar",exact:true}).waitFor();
-  assert.equal(await page.getByRole("button",{name:"Réserver la table",exact:true}).count(),0);
+  await modePage.getByRole("heading",{name:"Salle et additions Snack-Bar",exact:true}).waitFor();
+  assert.equal(await modePage.getByRole("button",{name:"Réserver la table",exact:true}).count(),0);
   await managerNav.getByRole("button",{name:"Catalogue",exact:true}).click();
-  assert.deepEqual(await page.getByLabel("Poste",{exact:true}).locator("option").evaluateAll(xs=>xs.map(x=>x.value)),["snack"]);
+  assert.deepEqual(await modePage.getByLabel("Poste",{exact:true}).locator("option").evaluateAll(xs=>xs.map(x=>x.value)),["snack"]);
   await chooseSite(destination,"Restaurant");
   await managerNav.getByRole("button",{name:"Catalogue",exact:true}).click();
-  assert.deepEqual(await page.getByLabel("Poste",{exact:true}).locator("option").evaluateAll(xs=>xs.map(x=>x.value)),["kitchen"]);
+  assert.deepEqual(await modePage.getByLabel("Poste",{exact:true}).locator("option").evaluateAll(xs=>xs.map(x=>x.value)),["kitchen"]);
   await managerNav.getByRole("button",{name:"Salles et réservations",exact:true}).waitFor();
   await chooseSite(site,"Restaurant-Bar");
   await managerNav.getByRole("button",{name:"Livraison Restaurant",exact:true}).waitFor();
   await managerNav.getByRole("button",{name:"Catalogue",exact:true}).click();
-  assert.deepEqual(await page.getByLabel("Poste",{exact:true}).locator("option").evaluateAll(xs=>xs.map(x=>x.value)),["kitchen","bar"]);
+  assert.deepEqual(await modePage.getByLabel("Poste",{exact:true}).locator("option").evaluateAll(xs=>xs.map(x=>x.value)),["kitchen","bar"]);
   await managerNav.getByRole("button",{name:"Commandes",exact:true}).click();
-  await page.getByRole("heading",{name:"Nouvelle commande"}).waitFor();
+  await modePage.getByRole("heading",{name:"Nouvelle commande"}).waitFor();
+  await modeContext.close();
   console.log("ZIPPLE_MODE_SEPARATION_REAL_BROWSER_PASS");
 
   const snackItem=await ok("menu_add",{site_id:snackSite,name:"Snack recette",post:"snack",price_xaf:1000,qty:3});
