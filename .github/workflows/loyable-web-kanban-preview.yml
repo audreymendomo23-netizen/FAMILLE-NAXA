@@ -7,6 +7,7 @@ on:
       - 'packages/design-system/**'
       - 'docs/loyable/qualification/n1-browser.mjs'
       - 'docs/loyable/qualification/hosted-web-review.mjs'
+      - 'docs/loyable/qualification/hosted-visual-audit.mjs'
       - 'docs/loyable/qualification/bulk-n0-n2.md'
       - '.github/workflows/loyable-web-kanban-preview.yml'
   workflow_dispatch:
