@@ -6,6 +6,7 @@ const resetNames={
  jobly:'JOBLY', campus237:'CAMPUS237', widemeet:'WIDEMEET',
 };
 const names={
+ loyable:'LOYABLE',
  'naxa-services':'NAXA Services',
  bootik:'BOOTIK',
  zipple:'ZIPPLE',
@@ -55,10 +56,12 @@ export default function ClientProvisionPanel({api,token}:any){
 
  useEffect(()=>{
   let live=true;
-  api.clientProvision(token,{action:'capabilities'}).then((result:any)=>{
+  Promise.allSettled([api.clientProvision(token,{action:'capabilities'}),api.loyablePasswordAllowed(token)]).then(([native,loyable])=>{
    if(!live)return;
-   if(!Array.isArray(result.applications))throw Error('INVALID_CAPABILITIES');
-   const available=result.applications.filter((entry:any)=>entry&&Object.hasOwn(names,entry.code));
+   const result=native.status==='fulfilled'&&Array.isArray(native.value?.applications)?native.value:{applications:[]};
+   const available:Capability[]=result.applications.filter((entry:any)=>entry&&entry.code!=='loyable'&&Object.hasOwn(names,entry.code));
+   if(loyable.status==='fulfilled'&&loyable.value===true)available.push({code:'loyable'});
+   if(native.status==='rejected'||!Array.isArray(native.status==='fulfilled'?native.value?.applications:null))setError('Le service des autres solutions est indisponible. LOYABLE reste accessible si votre habilitation est confirmée.');
    setCapabilities(available);setBlocked(Object.fromEntries((Array.isArray(result.blocked_applications)?result.blocked_applications:[]).filter((r:any)=>r&&['bootik','zipple'].includes(r.code)&&['NATIVE_NOT_READY','NOT_ENABLED_OR_CONFIGURED'].includes(r.reason)).map((r:any)=>[r.code,r.reason])));setResetApps(Array.isArray(result.reset_applications)?result.reset_applications.filter((code:any)=>typeof code==='string'&&Object.hasOwn(resetNames,code)):[]);
    setApp(available[0]?.code??null);
   }).catch(()=>{if(live){setCapabilities([]);setError('La connexion au service de création est indisponible.')}});
@@ -102,14 +105,14 @@ export default function ClientProvisionPanel({api,token}:any){
   }
   lock.current=true;setBusy(true);setError('');setMessage('');setReference(id);setLookup(id);
   try{
-   const result=await api.clientProvision(token,body);
+   const result=app==='loyable'?await api.loyableOwner(token,{app:'loyable',kind:'owner',request_id:id,name:field('owner'),organization:field('organization'),identity_note:'Identité vérifiée et consentement confirmé par l’administrateur.'+(field('note')?' '+field('note'):''),identity_verified:identityVerified,customer_consent:customerConsent}):await api.clientProvision(token,body);
    const status=app==='grillad'?'billing_only':app==='zipple'?'staged':'onboarding_required';
    const validSecret=typeof result.temporary_password==='string'&&result.temporary_password.length>=12;
-   if(result.request_id!==id||result.status!==status||
+   if(result.request_id!==id||(app==='loyable'?(result.ok!==true||!/^LY-[A-Z0-9]{12}$/.test(result.login_id??'')):result.status!==status)||
       (!operatorSetsPassword&&(!validSecret||typeof result.login_id!=='string'||result.require_password_change!==true))){
     throw Error('INVALID_RECEIPT');
    }
-   setReceipt(result);
+   setReceipt(app==='loyable'?{...result,status:'onboarding_required'}:result);
    form.reset();
   }catch{
    setPending(previous=>({...previous,[app]:id}));
@@ -143,7 +146,7 @@ export default function ClientProvisionPanel({api,token}:any){
   if(!referencePattern.test(id)){setError('Saisissez une référence de création complète.');return;}
   lock.current=true;setBusy(true);setError('');setMessage('');
   try{
-   const result=await api.clientProvision(token,{action:'status',app,request_id:id});
+   const result=app==='loyable'?await api.loyableOwnerStatus(token,id).then((r:any)=>({status:r.state})):await api.clientProvision(token,{action:'status',app,request_id:id});
    if(result.status==='complete'||result.status==='onboarding_required'){
     setMessage('Création confirmée. Aucun mot de passe déjà émis ne peut être récupéré ici.');
     if(pending[app]===id)setPending(previous=>({...previous,[app]:undefined}));
@@ -163,7 +166,7 @@ export default function ClientProvisionPanel({api,token}:any){
   {capabilities===null&&<p>Chargement des applications…</p>}
   {capabilities!==null&&<details><summary>Réinitialiser les accès client</summary><p>Conservez le compte et son organisation. Le nouveau mot de passe est remis une seule fois, après vérification native. Seuls les adaptateurs qualifiés sont ouverts.</p>{resetReceipt?<div role="status"><h3>Accès réémis</h3><p>Identifiant <strong>{resetReceipt.login_id}</strong></p><p>Mot de passe provisoire <strong>{resetReceipt.temporary_password}</strong></p><p>À remettre au client en privé. Personnalisation obligatoire à la première connexion.</p><button type="button" onClick={()=>setResetReceipt(null)}>Fermer le reçu de réinitialisation</button></div>:<form onSubmit={resetAccess}><fieldset disabled={busy||Boolean(receipt)||resetBlocked}><label>Solution<select value={resetApp} onChange={e=>setResetApp(e.target.value)}>{Object.entries(resetNames).map(([code,label])=><option key={code} value={code} disabled={!resetApps.includes(code)}>{label}{!resetApps.includes(code)?' — qualification requise':''}</option>)}</select></label>{!resetApps.includes(resetApp)&&<p>Réinitialisation non ouverte pour cette solution.</p>}<label>Identifiant client<input name="login_id" required autoComplete="off" maxLength={100}/></label><label>Motif<textarea name="reason" required minLength={15} maxLength={500}/></label><label><input type="checkbox" name="reset_identity_verified" required/> Identité du client vérifiée pour la réinitialisation</label><label><input type="checkbox" name="reset_customer_consent" required/> Demande de réinitialisation du client confirmée</label><button type="submit" disabled={!resetApps.includes(resetApp)}>Réinitialiser les accès</button></fieldset></form>}{resetReference&&<p>Référence de réinitialisation <strong>{resetReference}</strong></p>}</details>}
   {capabilities?.length===0&&!error&&<p>Aucune application n’est ouverte à la création depuis cet espace.</p>}
-  {capabilities!==null&&!error&&<ul aria-label="Disponibilité des créations natives">{Object.entries(names).map(([code,name])=><li key={code}>{name} — {capabilities.some(entry=>entry.code===code)?'Ouverte à la création':blocked[code]==='NATIVE_NOT_READY'?'Non ouverte : prérequis natifs non confirmés':blocked[code]==='NOT_ENABLED_OR_CONFIGURED'?'Non ouverte : configuration serveur ou activation requise':'Non ouverte : raccordement ou qualification serveur requis'}</li>)}</ul>}
+  {capabilities!==null&&<ul aria-label="Disponibilité des créations natives">{Object.entries(names).map(([code,name])=><li key={code}>{name} — {capabilities.some(entry=>entry.code===code)?'Ouverte à la création':blocked[code]==='NATIVE_NOT_READY'?'Non ouverte : prérequis natifs non confirmés':blocked[code]==='NOT_ENABLED_OR_CONFIGURED'?'Non ouverte : configuration serveur ou activation requise':'Non ouverte : raccordement ou qualification serveur requis'}</li>)}</ul>}
   {app&&capabilities&&<>
    <label>Application<select value={app} disabled={busy||Boolean(receipt)} onChange={event=>{
     const selected=event.target.value as AppCode;
@@ -173,6 +176,7 @@ export default function ClientProvisionPanel({api,token}:any){
     <h3>Compte {names[app]} créé</h3>
     {receipt.status==='billing_only'&&<p>Le compte peut accéder à la facturation. Les fonctions métier s’ouvrent après confirmation du paiement.</p>}
     {receipt.status==='staged'&&<p>Le compte est en attente de première connexion.</p>}
+    {app==='loyable'&&<p>Le bailleur doit personnaliser son mot de passe et accepter les conditions à sa première connexion. Aucun abonnement n’est payé automatiquement.</p>}
     {receipt.login_id&&<p>Identifiant <strong>{receipt.login_id}</strong></p>}
     {receipt.temporary_password&&<p>Mot de passe provisoire <strong>{receipt.temporary_password}</strong></p>}
     {receipt.temporary_password&&<p>Remettez ces identifiants au client en privé avant de fermer cet écran.</p>}
@@ -180,9 +184,11 @@ export default function ClientProvisionPanel({api,token}:any){
    </div>:<form key={app} onSubmit={create}>
     <fieldset disabled={busy||Boolean(pending[app])||Boolean(resetReceipt)}>
      <legend>Renseignements du client</legend>
+     {app==='loyable'&&<label>Nom du bailleur<input name="owner" minLength={1} maxLength={120} required/></label>}
      {(app==='naxa-services'||app==='bootik')&&<label>Nom du promoteur<input name="owner" minLength={2} maxLength={app==='naxa-services'?120:160} required/></label>}
      <label>Organisation<input name="organization" minLength={2} maxLength={160} required/></label>
-     {app!=='naxa-services'&&<label>Premier site<input name="site" minLength={2} maxLength={160} required/></label>}
+     {app==='loyable'&&<label>Note de vérification (facultative, sans donnée sensible)<textarea name="note" maxLength={400}/></label>}
+     {app!=='naxa-services'&&app!=='loyable'&&<label>Premier site<input name="site" minLength={2} maxLength={160} required/></label>}
      {app==='bootik'&&<>
       <label>Univers<select value={universe} onChange={event=>setUniverse(event.target.value as keyof typeof bootikProfiles)}><option value="retailer">Détaillant</option><option value="distributor">Distributeur</option></select></label>
       <label>Profil<select name="profile" key={universe}>{bootikProfiles[universe].map(([code,label])=><option key={code} value={code}>{label}</option>)}</select></label>
@@ -199,7 +205,7 @@ export default function ClientProvisionPanel({api,token}:any){
      </>}
      <label><input name="identity_verified" type="checkbox" required/> Identité vérifiée</label>
      <label><input name="customer_consent" type="checkbox" required/> Accord du client obtenu</label>
-     <button type="submit">{busy?'Traitement en cours…':'Créer le compte client'}</button>
+     <button type="submit">{busy?'Traitement en cours…':app==='loyable'?'Créer le compte bailleur':'Créer le compte client'}</button>
     </fieldset>
    </form>}
    {reference&&<p>Référence de création <strong>{reference}</strong></p>}
