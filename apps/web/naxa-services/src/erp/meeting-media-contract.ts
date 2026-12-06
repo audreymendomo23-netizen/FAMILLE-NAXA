@@ -8,3 +8,9 @@ export function readMediaGrant(value:unknown):MediaGrant{
  if(u.protocol!=="wss:"||u.username||u.password||u.pathname!=="/"||u.search||u.hash)throw Error("INVALID_MEDIA_URL");
  return {url:u.origin,token:g.token,expires_in:90};
 }
+
+// A previously issued join grant must not outlive a known permission reduction.
+export type MediaPermissions={micAllowed:boolean;screenAllowed:boolean};
+export function mediaPermissionsReduced(previous:MediaPermissions,current:MediaPermissions):boolean{
+ return (previous.micAllowed&&!current.micAllowed)||(previous.screenAllowed&&!current.screenAllowed);
+}

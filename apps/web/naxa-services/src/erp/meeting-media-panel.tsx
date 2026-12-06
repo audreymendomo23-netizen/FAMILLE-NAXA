@@ -1,14 +1,14 @@
 import React,{useEffect,useRef,useState} from "react";
 import {Room,RoomEvent,Track} from "livekit-client";
 import {privateRequest} from "./private-request";
-import {readMediaGrant} from "./meeting-media-contract";
+import {readMediaGrant,mediaPermissionsReduced} from "./meeting-media-contract";
 import {rosterApiOrigin} from "./staff-roster";
 
 type Props={meetingId:string;authEndpoint:string;anonKey:string;getToken:()=>Promise<string>;micAllowed:boolean;screenAllowed:boolean;tr:(fr:string,en:string,ff:string)=>string};
 type Call={room:Room;scope:AbortController};
 export function MeetingMediaPanel({meetingId,authEndpoint,anonKey,getToken,micAllowed,screenAllowed,tr}:Props){
  const active=useRef<Call|null>(null),pending=useRef<AbortController|null>(null),tiles=useRef<HTMLDivElement>(null);
- const live=useRef(true),token=useRef(getToken),permissions=useRef({micAllowed,screenAllowed});
+ const live=useRef(true),token=useRef(getToken),permissions=useRef({micAllowed,screenAllowed}),previousPermissions=useRef({micAllowed,screenAllowed});
  token.current=getToken;permissions.current={micAllowed,screenAllowed};
  const [status,setStatus]=useState<"idle"|"connecting"|"connected"|"reconnecting">("idle"),[error,setError]=useState(false),[busy,setBusy]=useState(false);
  const [mic,setMic]=useState(false),[camera,setCamera]=useState(false),[screen,setScreen]=useState(false);
@@ -25,21 +25,19 @@ export function MeetingMediaPanel({meetingId,authEndpoint,anonKey,getToken,micAl
   document.addEventListener("visibilitychange",hide);
   return()=>{live.current=false;reset();document.removeEventListener("visibilitychange",hide);};
  },[meetingId,authEndpoint,anonKey]);
- // Revoke local tracks on any change of the effective permissions. This is defense in depth,
- // not a substitute for authoritative SFU eviction of modified clients.
+ // Reuse the existing room reset: discard an active or in-flight join on any
+ // observed reduction in rights. A new explicit join must obtain a new grant.
+ // Client defense in depth only; SFU eviction is still required.
  useEffect(()=>{
-  const a=active.current;if(!a)return;
-  if(!micAllowed&&a.room.localParticipant.isMicrophoneEnabled){
-   void a.room.localParticipant.setMicrophoneEnabled(false).then(()=>{if(active.current===a)setMic(false);}).catch(()=>{if(active.current===a)reset();});
-  }
-  if(!screenAllowed&&a.room.localParticipant.isScreenShareEnabled){
-   void a.room.localParticipant.setScreenShareEnabled(false).then(()=>{if(active.current===a)setScreen(false);}).catch(()=>{if(active.current===a)reset();});
-  }
+  const next={micAllowed,screenAllowed},reduced=mediaPermissionsReduced(previousPermissions.current,next);
+  previousPermissions.current=next;
+  if(reduced&&(active.current||pending.current)){reset();setError(true);}
  },[micAllowed,screenAllowed]);
  async function join(){
   if(active.current||pending.current||document.visibilityState!=="visible")return;
+  const rightsAtJoin={...permissions.current};
   const scope=new AbortController();pending.current=scope;setStatus("connecting");setError(false);setBusy(true);
-  const current=()=>live.current&&!scope.signal.aborted&&document.visibilityState==="visible"&&(pending.current===scope||active.current?.scope===scope);
+  const current=()=>live.current&&!scope.signal.aborted&&!mediaPermissionsReduced(rightsAtJoin,permissions.current)&&document.visibilityState==="visible"&&(pending.current===scope||active.current?.scope===scope);
   let room:Room|undefined;
   try{
    const raw=await privateRequest<unknown>(scope.signal,current,token.current,(jwt,signal)=>fetch(rosterApiOrigin(authEndpoint)+"/functions/v1/naxa-services-meeting-media",{method:"POST",headers:{apikey:anonKey,Authorization:"Bearer "+jwt,"Content-Type":"application/json"},body:JSON.stringify({meeting_id:meetingId}),cache:"no-store",credentials:"omit",redirect:"error",signal}));
