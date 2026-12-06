@@ -100,7 +100,8 @@ try{
  if(directClicks===64)console.log("LOYABLE_HOSTED_DIRECT_MOBILE_PASS 64/64");else record("direct mobile count",{status:"fail",actual:directClicks,expected:64});
  // Capture a compact review set from the exact authenticated synthetic fixture.
  // Screenshots contain only verified test organization views; mask account controls, forms, QR and identifiers.
- const screenshotMask=page.locator(".vp-profile-trigger,.vp-profile-popover,input,textarea,code,[data-testid^=membership-],img[alt*=QR],canvas,.vp-membership-row,.vp-profile-avatar");
+ // The audited ambient canvas draws only decorative bubbles; keep every other canvas masked.
+ const screenshotMask=page.locator('.vp-profile-trigger,.vp-profile-popover,input,textarea,code,[data-testid^=membership-],img[alt*=QR],canvas:not(.vp-ambient-bubbles[aria-hidden="true"]),.vp-membership-row,.vp-profile-avatar');
  for(const cfg of [{code:"fr",label:"Français",theme:"light",width:360,height:780},{code:"fr",label:"Français",theme:"light",width:820,height:900},{code:"fr",label:"Français",theme:"light",width:1440,height:900},{code:"ar",label:"العربية",theme:"dark",width:360,height:780}]){
   await page.setViewportSize({width:cfg.width,height:cfg.height});await page.getByRole("button",{name:cfg.label,exact:true}).click();await settleTheme(cfg.theme);
   for(const r of routes){
@@ -108,8 +109,28 @@ try{
    const safe=await page.evaluate(()=>{const root=document.querySelector(".ok-content");return !!root&&!root.querySelector('input[type=password]:not([hidden])')});check(safe);
    await page.evaluate(()=>window.scrollTo(0,0));
    const bytes=await page.screenshot({type:"jpeg",quality:70,animations:"disabled",caret:"hide",mask:[screenshotMask],maskColor:"#777777",timeout:10000});
-   visualCaptures.push({route:r,code:cfg.code,theme:cfg.theme,width:cfg.width,height:cfg.height,format:"jpeg",base64:bytes.toString("base64")});
-   record("visual review capture",{status:"pass",route:r,code:cfg.code,theme:cfg.theme,width:cfg.width,height:cfg.height});
+   // Fail closed on unusable captures before recording success or persisting image bytes.
+   const encoded=bytes.toString("base64");
+   stage="visual capture quality "+cfg.code+" "+cfg.width+" "+r;
+   const quality=await page.evaluate(async b64=>{
+    const binary=atob(b64),raw=Uint8Array.from(binary,c=>c.charCodeAt(0));
+    const bitmap=await createImageBitmap(new Blob([raw],{type:"image/jpeg"}));
+    try{
+     const canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;
+     const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)throw Error("capture decode unavailable");
+     ctx.drawImage(bitmap,0,0);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+     let masked=0,count=0;const colors=new Set();
+     for(let y=0;y<canvas.height;y+=4)for(let x=0;x<canvas.width;x+=4){
+      const i=4*(y*canvas.width+x),r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+      if(Math.abs(r-119)<=5&&Math.abs(g-119)<=5&&Math.abs(b-119)<=5)masked++;
+      colors.add(((r>>4)<<8)|((g>>4)<<4)|(b>>4));count++;
+     }
+     return {width:canvas.width,height:canvas.height,maskedFraction:masked/count,colorBins:colors.size};
+    }finally{bitmap.close()}
+   },encoded);
+   check(quality.width===cfg.width&&quality.height===cfg.height&&quality.maskedFraction<0.8&&quality.colorBins>=16);
+   visualCaptures.push({route:r,code:cfg.code,theme:cfg.theme,width:cfg.width,height:cfg.height,format:"jpeg",quality,base64:encoded});
+   record("visual review capture",{status:"pass",route:r,code:cfg.code,theme:cfg.theme,width:cfg.width,height:cfg.height,maskedFraction:quality.maskedFraction,colorBins:quality.colorBins});
   }
  }
  check(visualCaptures.length===44);console.log("LOYABLE_HOSTED_VISUAL_CAPTURE_PASS 44/44");
