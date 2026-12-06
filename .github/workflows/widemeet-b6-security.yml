@@ -429,7 +429,14 @@ jobs:
           set -a; source "$RUNNER_TEMP/wm-replay.env"; set +a
           [[ "$API_URL" == http://127.0.0.1:54321 ]] || exit 1
           export SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" WM_B6_ISOLATED=true
-          node scripts/widemeet/b6-storage-replay.mjs
+          export WM_BULK_RECEIPTS="$RUNNER_TEMP/wm-storage-receipts.jsonl"
+          node scripts/widemeet/product-bulk-capture.mjs storage b6-storage-replay.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: widemeet-bulk-receipts-storage
+          path: ${{ runner.temp }}/wm-storage-receipts.jsonl
+          if-no-files-found: error
       - name: Stop disposable stack
         if: always()
         run: |

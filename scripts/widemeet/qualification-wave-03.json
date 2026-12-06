@@ -378,7 +378,12 @@
       "bulk": "B5",
       "kind": "recipe",
       "description": "RTP audio bidirectionnel réel deux clients, micro volontaire, aucune réunion jointe.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "support",
+          "marker": "B5 real isolated support bidirectional audio RTP"
+        }
+      ],
       "complete": false
     },
     {

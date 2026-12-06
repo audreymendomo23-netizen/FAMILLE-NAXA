@@ -46,7 +46,7 @@ jobs:
     uses: ./.github/workflows/widemeet-cloudflare-pages.yml
   individual-evidence:
     if: always()
-    needs: [registry, replay, sfu, audio]
+    needs: [registry, replay, sfu, audio, b5-media, b6]
     strategy:
       fail-fast: false
       matrix:
@@ -66,6 +66,8 @@ jobs:
           REPLAY: ${{ needs.replay.result }}
           SFU: ${{ needs.sfu.result }}
           AUDIO: ${{ needs.audio.result }}
+          SUPPORT: ${{ needs.b5-media.result }}
+          STORAGE: ${{ needs.b6.result }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -101,7 +101,14 @@ jobs:
           export SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY"
           export WM_AUTH_QUALIFIED=true WM_SUPPORT_QUALIFIED=true WM_SUPPORT_MEDIA_QUALIFIED=true WM_ALLOWED_ORIGINS=http://127.0.0.1:4173
           export WM_SUPPORT_LIVEKIT_URL=wss://127.0.0.1:7881 WM_SUPPORT_LIVEKIT_API_KEY="$LK_TEST_KEY" WM_SUPPORT_LIVEKIT_API_SECRET="$LK_TEST_SECRET"
-          node scripts/widemeet/support-media-replay.mjs
+          export WM_BULK_RECEIPTS="$RUNNER_TEMP/wm-support-receipts.jsonl"
+          node scripts/widemeet/product-bulk-capture.mjs support support-media-replay.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: widemeet-bulk-receipts-support
+          path: ${{ runner.temp }}/wm-support-receipts.jsonl
+          if-no-files-found: error
       - name: Stop disposable product database
         if: always()
         run: |

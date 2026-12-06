@@ -400,7 +400,12 @@
       "bulk": "B5",
       "kind": "recipe",
       "description": "Demande/acceptation/refus et sélection écran par utilisateur, aucun audio système.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "support",
+          "marker": "B5 consented screen source carries synthetic video RTP, agent cannot grant screen"
+        }
+      ],
       "complete": false
     },
     {
@@ -408,7 +413,12 @@
       "bulk": "B5",
       "kind": "recipe",
       "description": "Flux réel reçu, refus publication par agent, aucune lecture réunion.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "support",
+          "marker": "B5 consented screen source carries synthetic video RTP, agent cannot grant screen"
+        }
+      ],
       "complete": false
     },
     {
@@ -416,7 +426,16 @@
       "bulk": "B5",
       "kind": "recipe",
       "description": "Arrêt/retrait, nouvelle autorisation sans résurrection ancien grant, clôture et révocation.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "support",
+          "marker": "B5 previous screen grant cannot revive after fresh consent"
+        },
+        {
+          "suite": "support",
+          "marker": "B5 screen consent withdrawal and call end revoke actual SFU transport"
+        }
+      ],
       "complete": false
     },
     {

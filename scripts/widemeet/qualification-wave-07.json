@@ -16,7 +16,12 @@
       "bulk": "B6",
       "kind": "recipe",
       "description": "Archive chiffrée, manifeste SHA/taille, chemins sûrs et refus clé erronée/altération.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "storage",
+          "marker": "B6 real encrypted backup restored to private Storage, hash equal, anonymous denial, expired object not resurrected"
+        }
+      ],
       "complete": false
     },
     {
@@ -24,7 +29,12 @@
       "bulk": "B6",
       "kind": "recipe",
       "description": "pg_dump/pg_restore réels, ACL/RLS et Storage privé restaurés dans environnement jetable.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "storage",
+          "marker": "B6 real encrypted backup restored to private Storage, hash equal, anonymous denial, expired object not resurrected"
+        }
+      ],
       "complete": false
     },
     {
@@ -32,7 +42,16 @@
       "bulk": "B6",
       "kind": "recipe",
       "description": "Ancienne archive contenant objet expiré : registre courant avant/après, refus indisponible, suppression compensatoire.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "storage",
+          "marker": "B6 recovery after interrupted purge and historical backup restore refuses expired data or unavailable current ledger"
+        },
+        {
+          "suite": "storage",
+          "marker": "B6 real encrypted backup restored to private Storage, hash equal, anonymous denial, expired object not resurrected"
+        }
+      ],
       "complete": false
     },
     {
@@ -40,7 +59,12 @@
       "bulk": "B6",
       "kind": "recipe",
       "description": "Reprise crash et historique complet SQL : aucune résurrection d'accès/purge, stratégie WAL/backups tiers.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "storage",
+          "marker": "B6 recovery after interrupted purge and historical backup restore refuses expired data or unavailable current ledger"
+        }
+      ],
       "complete": false
     },
     {
