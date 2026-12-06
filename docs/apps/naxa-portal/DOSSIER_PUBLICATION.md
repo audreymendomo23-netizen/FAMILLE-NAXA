@@ -92,3 +92,6 @@ Option à soumettre à la direction : publier une vitrine institutionnelle infor
 2. Collecter les attestations ciblées du tableau, en groupant les validations humaines sur la même révision. Ne créer aucun identifiant légal fictif ni approbation de droits non documentée.
 3. Une fois les preuves obtenues, enregistrer leur référence réelle, qualifier la version livrable et vérifier la cible de rollback avant déploiement. En cas de changement de périmètre institutionnel, appliquer uniquement la décision explicitement validée et préserver le registre commercial.
 4. Notifier la production seulement après preuve d'origine stable et correspondance de la révision livrée. Les vérifications automatiques de production restent séparées.
+
+### Avenant — preuve de baseline
+La comparaison Git confirme que les commits de qualification et documentation postérieurs à 219b4719 ne changent aucun fichier livré. Le workflow `naxa-portal-qualified-baseline.yml` est ajouté pour produire la preuve de correspondance des octets sur le commit réellement hébergé, vérifier les neuf vues et comparer les deux origines publiques. Le rapport distingue expressément la révision auditée et la révision déployée, et conserve la garde de publication. Le résultat de ce workflow reste à constater; les neuf réserves ne sont pas levées.

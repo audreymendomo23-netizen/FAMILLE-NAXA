@@ -1,0 +1,107 @@
+name: NAXA Portal — qualified baseline release evidence
+on:
+  push:
+    branches: [work/naxa-portal-video-reference-20261206]
+    paths:
+      - '.github/workflows/naxa-portal-qualified-baseline.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  checks: read
+  actions: read
+jobs:
+  baseline-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BASELINE: 219b4719775467ec215e76b45ec98d5bffaeb0e5
+      BASELINE_CI: '47710497139'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify no changes to delivered portal since the qualified baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$BASELINE" "$GITHUB_SHA"
+          mkdir -p apps/web/naxa-portal/final-proof
+          git diff --name-only "$BASELINE" "$GITHUB_SHA" > apps/web/naxa-portal/final-proof/audit-only-changes.txt
+          while IFS= read -r file; do
+            case "$file" in
+              docs/apps/naxa-portal/*|apps/web/naxa-portal/final-qualification.mjs|.github/workflows/naxa-portal-qualified-baseline.yml) ;;
+              *) echo "Unqualified delivery change: $file"; exit 1;;
+            esac
+          done < apps/web/naxa-portal/final-proof/audit-only-changes.txt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BASELINE_CI" | jq -e --arg sha "$BASELINE" '.head_sha==$sha and .conclusion=="success" and .status=="completed" and .name=="NAXA Portal CI"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BASELINE_CI/jobs?per_page=100" | jq -e '(.jobs|length)==6 and all(.jobs[]; .conclusion=="success")' >/dev/null
+      - name: Resolve actual deployed commit, never the audit commit
+        id: preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          result="$(gh api "repos/$GITHUB_REPOSITORY/commits/$BASELINE/check-runs?per_page=100" --jq '.check_runs | map(select(.app.slug == "cloudflare-workers-and-pages" and .name == "Cloudflare Pages: naxa-portal")) | sort_by(.id) | last // {}')"
+          [[ "$(jq -r .head_sha <<< "$result")" == "$BASELINE" && "$(jq -r .conclusion <<< "$result")" == success ]]
+          origin="$(jq -r '.output.summary' <<< "$result" | grep -oE 'https://[0-9a-f]{8}\.naxa-portal\.pages\.dev' | head -1)"
+          [[ "$origin" =~ ^https://[0-9a-f]{8}\.naxa-portal\.pages\.dev$ ]]
+          echo "origin=$origin" >> "$GITHUB_OUTPUT"
+          jq -n --arg audit "$GITHUB_SHA" --arg deployed "$BASELINE" --arg preview "$origin" --arg ci "$BASELINE_CI" '{auditRevision:$audit,deployedRevision:$deployed,preview:$preview,baselineCI:$ci,productionChanged:false}' > apps/web/naxa-portal/final-proof/baseline-provenance.json
+      - name: Build unchanged delivery inputs and evaluate unmodified publication gate
+        working-directory: apps/web/naxa-portal
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          npm run build
+          set +e
+          node publication-check.mjs > final-proof/publication.json
+          result=$?
+          set -e
+          cat final-proof/publication.json
+          echo "$result" > final-proof/publication-exit-code.txt
+      - name: Compare exact hosted bytes and all nine composition views
+        working-directory: apps/web/naxa-portal
+        env:
+          NAXA_PREVIEW_ORIGIN: ${{ steps.preview.outputs.origin }}
+        run: |
+          AUDIT_REVISION="$GITHUB_SHA" GITHUB_SHA="$BASELINE" node final-qualification.mjs
+      - name: Probe both public origins without mutation
+        if: always()
+        working-directory: apps/web/naxa-portal
+        run: |
+          mkdir -p final-proof
+          node --input-type=module <<'NODE'
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          const digest=b=>createHash('sha256').update(b).digest('hex');
+          const manifest=JSON.parse(await readFile('dist/media/device-showcase-manifest.json','utf8'));
+          const historical=JSON.parse(await readFile('dist/media/interface-capture-manifest.json','utf8'));
+          const paths=['/','/en/','/ar/','/media/device-showcase-manifest.json',...Object.values(manifest.images).map(a=>'/'+a.file),'/'+historical.images.loyable.file];
+          const rows=await Promise.all(['https://naxa.cm','https://naxa-portal.pages.dev'].flatMap(origin=>paths.map(async path=>{
+            try{
+              const local=await readFile('dist'+(path.endsWith('/')?path+'index.html':path));
+              const response=await fetch(origin+path,{redirect:'follow',cache:'no-store',signal:AbortSignal.timeout(12000)});
+              const actual=digest(Buffer.from(await response.arrayBuffer())),expected=digest(local);
+              return {origin,path,status:response.status,finalUrl:response.url,actual,expected,identical:response.ok&&actual===expected};
+            }catch(e){return {origin,path,identical:false,error:String(e.message).slice(0,300)};}
+          })));
+          await writeFile('final-proof/public-origins.json',JSON.stringify(rows,null,2));
+          console.log(JSON.stringify({publicOrigins: ['https://naxa.cm','https://naxa-portal.pages.dev'].map(origin=>({origin,checked:rows.filter(r=>r.origin===origin).length,matching:rows.filter(r=>r.origin===origin&&r.identical).length})),productionChanged:false}));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naxa-portal-qualified-baseline-evidence
+          path: apps/web/naxa-portal/final-proof
+          if-no-files-found: error
+      - name: Preserve publication gate
+        if: always()
+        working-directory: apps/web/naxa-portal
+        run: |
+          test -f final-proof/publication-exit-code.txt
+          test "$(cat final-proof/publication-exit-code.txt)" = 0
