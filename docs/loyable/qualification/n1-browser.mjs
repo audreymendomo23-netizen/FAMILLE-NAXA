@@ -63,6 +63,7 @@ try{
  await page.getByRole("heading",{name:"Espace bailleur"}).waitFor();
  await page.locator(".owner-rent-copy strong").getByText(/30\s*000\s*FCFA/).waitFor();
  const nav=page.locator(".ok-nav"),board=page.locator(".ok-board");
+ const assertPlot=async(expected)=>{const bars=await page.locator(".vp-trend-bar").evaluateAll(els=>els.map(e=>({amount:Number(e.getAttribute("data-amount")),height:e.getBoundingClientRect().height,width:e.getBoundingClientRect().width,fill:getComputedStyle(e).fill,svgHeight:e.ownerSVGElement.getBoundingClientRect().height,selected:e.closest("button").getAttribute("aria-pressed")==="true"})));assert.equal(bars.length,6);assert.equal(bars.reduce((n,b)=>n+b.amount,0),expected);assert.equal(bars.filter(b=>b.selected).length,1);assert.ok(bars.every(b=>b.svgHeight>=70&&b.width>0&&b.fill!=="none"&&b.fill!=="rgba(0, 0, 0, 0)"&&(b.amount>0?b.height>1:b.height===0)));if(expected>0){const peak=Math.max(...bars.map(b=>b.amount));assert.ok(bars.every(b=>Math.abs(b.height-b.svgHeight*b.amount/peak)<1));assert.ok(bars.some(b=>b.amount===peak&&b.height>=70));}};
  const openNav=async(name,exact=true)=>{const link=nav.getByRole("link",{name,exact,includeHidden:true});if(!await link.isVisible())await nav.getByRole("button",{name:"Plus",exact:true}).click();await link.click();return link};
  await board.getByRole("heading",{name:"Loyers",exact:true}).waitFor();
  assert.equal(await nav.getByRole("link",{name:"Tableau de bord"}).getAttribute("aria-current"),"page");
@@ -73,9 +74,10 @@ try{
  await page.locator(".ok-column.ok-due").getByText("Logement fixture",{exact:true}).waitFor();
  await page.locator(".vp-overview-filters select").selectOption("site-fixture");
  await page.locator(".owner-rent-copy strong").getByText(/30\s*000\s*FCFA/).waitFor();
+ await assertPlot(30000);
  const previousMonth=await page.locator(".vp-trend-point").first().getAttribute("aria-label");await page.locator(".vp-trend-point").first().click();assert.equal(await page.locator(".vp-overview-filters input[type=month]").inputValue(),previousMonth.slice(0,7));
  await page.locator(".vp-overview-filters input[type=month]").fill("2000-01");
- await page.locator(".owner-rent-copy strong").getByText(/^0\s*FCFA$/).waitFor();
+ await page.locator(".owner-rent-copy strong").getByText(/^0\s*FCFA$/).waitFor();await assertPlot(0);
  assert.equal(await board.locator(".ok-item").count(),0);
  await page.locator(".vp-overview-filters input[type=month]").fill(currentMonth);
  await page.locator(".vp-overview-filters select").selectOption("");
@@ -149,10 +151,11 @@ try{
   assert.equal(await page.locator("html").getAttribute("dir"),code==="ar"?"rtl":"ltr");
   for(const width of [360,820,1280,1920]){
    await page.setViewportSize({width,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   const navBox=await nav.boundingBox();assert.ok(navBox&&navBox.width>0);assert.ok(await nav.locator("a:visible").evaluateAll(els=>els.every(e=>getComputedStyle(e).textShadow==="none")));assert.equal(await nav.locator(".vp-mobile-more").isVisible(),width===360);assert.ok(await nav.evaluate(e=>e.scrollWidth<=e.clientWidth+1));assert.equal(await page.locator(".vp-trend-point").count(),6);assert.ok(await page.locator(".vp-activity").isVisible());assert.ok(await page.locator(".vp-attention-row,.owner-shortcuts a").evaluateAll(els=>els.every(e=>getComputedStyle(e).textShadow==="none")));if(width===820)assert.ok(navBox.width>=70&&navBox.width<=80);if(width===360)assert.ok(navBox.y+navBox.height<=801);
+   const navBox=await nav.boundingBox();assert.ok(navBox&&navBox.width>0);assert.ok(await nav.locator("a:visible").evaluateAll(els=>els.every(e=>getComputedStyle(e).textShadow==="none")));assert.equal(await nav.locator(".vp-mobile-more").isVisible(),width===360);assert.ok(await nav.evaluate(e=>e.scrollWidth<=e.clientWidth+1));assert.equal(await page.locator(".vp-trend-point").count(),6);await assertPlot(30000);assert.ok(await page.locator(".vp-activity").isVisible());assert.ok(await page.locator(".vp-attention-row,.owner-shortcuts a").evaluateAll(els=>els.every(e=>getComputedStyle(e).textShadow==="none")));if(width===820)assert.ok(navBox.width>=70&&navBox.width<=80);if(width===360)assert.ok(navBox.y+navBox.height<=801);
    const shell=await page.locator(".owner-private-shell").boundingBox();const header=await page.locator(".loyable-header").boundingBox();assert.ok(shell&&header&&Math.abs(shell.x)<2&&Math.abs(shell.width-width)<2&&Math.abs(header.x)<2&&Math.abs(header.width-width)<2);assert.equal(await page.locator(".owner-shortcuts a").count(),4);assert.equal(await page.locator(".vp-owner-heading").getByText("Connecte-toi à ton espace professionnel.",{exact:true}).count(),0);const footer=await page.locator(".vp-brand-footer").boundingBox(),logo=await page.locator(".vp-footer-loyable").boundingBox();assert.ok(footer&&logo&&logo.x>=footer.x&&logo.x<footer.x+footer.width/3);await page.screenshot({path:"loyable-marketplace-evidence/owner/"+code+"-"+width+".png",animations:"disabled"});
   }
  }
+ console.log("LOYABLE_OWNER_PLOT_GEOMETRY_PASS: positive and zero series, exact proportional SVG bounds, 4 locales x 4 viewports, advance excluded, selection preserved");
  await lang.getByRole("button",{name:"Français",exact:true}).click();
  assert.deepEqual(observed.filter(x=>x!=="property_workspace"&&x!=="billing_status"),["refresh","request_recovery","login","login","change_password","landlord_qr_status"]);assert.equal(observed.filter(x=>x==="property_workspace").length,6);assert.deepEqual(propertyOperations.slice().sort(),["architecture_members","architecture_status","list","n5_listing_list","n5_maintenance_inbox","supervision_tasks"]);
  await openNav("Finances",false);

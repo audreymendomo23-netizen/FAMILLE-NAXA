@@ -29,9 +29,10 @@
 .loyable-shell.owner-private-shell .vp-trend{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;min-inline-size:0}
 .loyable-shell.owner-private-shell .vp-trend-point{display:grid;grid-template-rows:auto 104px auto;gap:6px;min-inline-size:0;text-align:center}
 .loyable-shell.owner-private-shell .vp-trend-value{font-size:.68rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--owner-ink)}
-.loyable-shell.owner-private-shell .vp-trend-track{border-block-end:1px solid var(--owner-border);display:flex;align-items:flex-end;justify-content:center;background:repeating-linear-gradient(to top,transparent 0 25%,var(--owner-border) 25% calc(25% + 1px))}
-.loyable-shell.owner-private-shell .vp-trend-track>span{display:block;inline-size:clamp(12px,60%,42px);border-radius:5px 5px 0 0;background:#567eb9}
-.loyable-shell.owner-private-shell .vp-trend-point:last-child .vp-trend-track>span{background:var(--owner-accent)}
+.loyable-shell.owner-private-shell .vp-trend-track{display:block;inline-size:100%;block-size:100%;min-block-size:0;overflow:visible;flex:none}
+.loyable-shell.owner-private-shell .vp-trend-grid{fill:none;stroke:var(--owner-border);stroke-width:1px}
+.loyable-shell.owner-private-shell .vp-trend-bar{fill:#567eb9}
+.loyable-shell.owner-private-shell .vp-trend-point[aria-pressed=true] .vp-trend-bar{fill:var(--owner-accent)}
 .loyable-shell.owner-private-shell .vp-trend-point>small{font-size:.66rem;color:var(--owner-muted);overflow-wrap:anywhere}
 .loyable-shell.owner-private-shell .vp-attention .vp-attention-row{display:flex;align-items:center;justify-content:space-between;text-align:start;width:100%;gap:12px;padding:14px 0;background:none;color:var(--owner-ink);border:0;border-block-end:1px solid var(--owner-border);border-radius:0;box-shadow:none;white-space:normal}
 .loyable-shell.owner-private-shell .vp-attention-row>span:first-child{display:grid;gap:6px;min-inline-size:0}
@@ -155,5 +156,13 @@
  .loyable-shell.owner-private-shell.workspace-shell .vp-register :is(th,td){padding:6px 2px}
  .loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-register .ok-item{min-block-size:44px}
 }
-@media(prefers-reduced-motion:no-preference){.loyable-shell.owner-private-shell.workspace-shell .vp-trend-track>span{transition:height .2s ease}.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-trend-point{transition:background-color .18s ease,border-color .18s ease}}
+@media(prefers-reduced-motion:no-preference){.loyable-shell.owner-private-shell.workspace-shell .vp-trend-bar{transition:fill .2s ease}.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-trend-point{transition:background-color .18s ease,border-color .18s ease}}
 @media(prefers-contrast:more){.loyable-shell.owner-private-shell.workspace-shell .ok-content button,.loyable-shell.owner-private-shell.workspace-shell .ok-nav a{outline:1px solid currentColor;outline-offset:-2px}}
+
+/* Determinate SVG plot geometry; no percentage-height descendants or global CTA inheritance. */
+.loyable-shell.owner-private-shell.workspace-shell .ok-content button.vp-trend-point{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(26px,auto) 90px minmax(18px,auto);align-items:stretch;justify-items:stretch;align-content:start;justify-content:stretch;gap:4px;line-height:1.25;min-block-size:0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-trend>div{min-inline-size:0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-trend-point .vp-trend-track{inline-size:100%;block-size:90px;max-inline-size:none;max-block-size:none;aspect-ratio:auto}
+.loyable-shell.owner-private-shell.workspace-shell .vp-trend-value{align-self:end;white-space:normal;overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .vp-trend-point>small{align-self:start}
+@media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .ok-content button.vp-trend-point{grid-template-rows:minmax(26px,auto) 76px minmax(18px,auto)}.loyable-shell.owner-private-shell.workspace-shell .vp-trend-point .vp-trend-track{block-size:76px}}
