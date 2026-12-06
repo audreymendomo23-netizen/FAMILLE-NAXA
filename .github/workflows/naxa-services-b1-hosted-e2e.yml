@@ -123,6 +123,17 @@ jobs:
             console.log('HOSTED_REVOKED_DEVICE_RECONNECT_DENIED_PASS');
             await target.page.getByRole('button',{name:/Déconnexion/}).click();
             await target.page.locator('input[autocomplete="username"]').waitFor();
+            stage='explicit-fresh-login-on-revoked-installation';
+            await target.page.locator('input[autocomplete="username"]').fill(e.NS_E2E_PROMOTER_LOGIN);
+            await target.page.locator('input[autocomplete="current-password"]').fill(e.NS_E2E_PROMOTER_PASSWORD);
+            await target.page.getByRole('button',{name:'Se connecter',exact:true}).click();
+            await target.page.locator('.sync-pill').filter({hasText:/^\s*Connecté\s*$/}).waitFor({timeout:45000});
+            await target.page.locator('[data-module-id="security"]').click();
+            await target.page.getByRole('button',{name:'Charger mes appareils',exact:true}).click();
+            await ownTarget.getByText('Cet appareil',{exact:false}).waitFor({timeout:30000});
+            console.log('HOSTED_EXPLICIT_REENROLLMENT_PASS');
+            await target.page.getByRole('button',{name:/Déconnexion/}).click();
+            await target.page.locator('input[autocomplete="username"]').waitFor();
             stage='offline-local-logout';
             await first.context.setOffline(true);
             await first.page.getByRole('button',{name:/Déconnexion/}).click();
