@@ -531,3 +531,8 @@
 .loyable-shell.owner-private-shell .vp-photo-actions{display:flex;gap:8px;flex-wrap:wrap;max-inline-size:100%}
 .loyable-shell.owner-private-shell .vp-photo-actions button{min-block-size:44px}
 .loyable-shell.owner-private-shell .vp-profile-photo-preview{inline-size:104px;block-size:104px}
+
+/* Stable, localized KPI count-up; no change to underlying amounts. */
+.loyable-shell.owner-private-shell .vp-owner-count{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";display:inline-grid;max-inline-size:100%;vertical-align:baseline;text-align:start}
+.loyable-shell.owner-private-shell .vp-owner-count>span{grid-area:1/1}
+.loyable-shell.owner-private-shell .vp-owner-count::before{content:attr(data-count-final);grid-area:1/1;visibility:hidden;pointer-events:none}
