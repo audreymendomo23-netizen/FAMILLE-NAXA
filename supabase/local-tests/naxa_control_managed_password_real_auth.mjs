@@ -315,7 +315,7 @@ console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
    try{
     const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
     const page=await ctx.newPage();
-    const seen=new Set();
+    const seen=new Set(),httpTrace=[];let pageErrors=0;page.on('pageerror',()=>{pageErrors++;});
     await ctx.route('**/*',async route=>{
      const q=route.request(),u=new URL(q.url());
      if(u.origin===origin){await route.continue();return;}
@@ -324,7 +324,7 @@ console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
      if(q.method()==='OPTIONS'){await route.fulfill({status:204,headers:cors});return;}
      const h=q.headers(),token=h.authorization;
      const local=await fetch(base+u.pathname+u.search,{method:q.method(),headers:{apikey:anon,'content-type':'application/json',...(token?{authorization:token}:{})},...(q.postData()===null?{}:{body:q.postData()}),redirect:'error',signal:AbortSignal.timeout(20000)});
-     seen.add(u.pathname);
+     seen.add(u.pathname);httpTrace.push({path:u.pathname,status:local.status});
      await route.fulfill({status:local.status,headers:cors,body:Buffer.from(await local.arrayBuffer())});
     });
     async function browserLogin(){
@@ -336,7 +336,10 @@ console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
     await page.goto(origin);await browserLogin();await heading.waitFor();
     assert.equal(await page.getByLabel('Code de sécurité').count(),0);
     assert.equal(await page.getByRole('button',{name:'Comptes internes',exact:true}).count(),0);
+    const selected=page.waitForResponse(res=>res.url().endsWith('/naxa_control_dashboard')&&res.request().method()==='POST'&&res.request().postDataJSON()?.p_app===appId);
     await page.getByRole('combobox',{name:'Application',exact:true}).selectOption(appId);
+    assert.equal((await selected).status(),200);await page.getByRole('button',{name:'Actualiser',exact:true}).waitFor();
+    await page.waitForFunction(()=>!document.querySelector('main.workspace button[disabled][type=submit]')&&Array.from(document.querySelectorAll('main.workspace button')).some(b=>b.textContent==='Actualiser'&&!b.disabled));
     if(role==='finance'){
      await page.getByRole('button',{name:'Diagnostic abonnements',exact:true}).click();
      await page.getByRole('heading',{name:'Diagnostic des abonnements',exact:true}).waitFor();
@@ -349,7 +352,18 @@ console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
      assert.ok(seen.has('/rest/v1/rpc/naxa_control_chat_agent'));
      assert.equal(await page.getByRole('button',{name:'Diagnostic abonnements',exact:true}).count(),0);
     }
-    await page.reload();await heading.waitFor();
+    // Check the actual persisted identity and exact authorized scope without exposing its token.
+    const persisted=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('naxa-control.verified-session.v1')??'null'));
+    assert.ok(persisted?.token,'verified session missing before reload');
+    assert.equal((await rpc('session_allowed',{},persisted.token)).data,true);
+    const beforeReload=await dashboard(persisted.token);assert.ok(beforeReload.ok,'dashboard denied before reload');
+    const scopeModule=await import('../../apps/web/naxa-control/src/registry.mjs');assert.equal(scopeModule.workspaceScope(beforeReload.data),persisted.scope,'stored scope mismatch before reload');
+    const from=httpTrace.length;
+    await page.reload();
+    try{await heading.waitFor({timeout:10000});}catch(error){
+     const diagnostics={role,pageErrors,http:httpTrace.slice(from),stored:await page.evaluate(()=>Boolean(sessionStorage.getItem('naxa-control.verified-session.v1'))),loginVisible:await page.getByRole('button',{name:'Se connecter',exact:true}).isVisible(),restoringVisible:await page.getByText('Vérification de votre session…',{exact:true}).isVisible(),deniedVisible:await page.getByText('Session expirée ou non autorisée. Reconnectez-vous.',{exact:true}).isVisible()};
+     console.log('CONTROL_REAL_BROWSER_RESTORE_DIAGNOSTIC '+JSON.stringify(diagnostics));throw error;
+    }
     const snapshot=await grantSnapshot();assert.equal(snapshot.data.active,true);
     assert.equal((await grantChange(snapshot.data,false)).data,true);
     await page.reload();await page.getByRole('button',{name:'Se connecter',exact:true}).waitFor();
