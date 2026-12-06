@@ -848,3 +848,7 @@ Sur 44c5bd9a46dede01616f876ac7bf3156233bf0aa, sept workflows désormais identifi
 
 ### Contrôle suivant — conservation des preuves terminales
 Quatre campagnes dédiées 47702930372/47702930324/47702930414/47702930470 recontrôlées directement : 23/23 SUCCESS, aucun changement. Pas de nouveau rejeu ni changement de code. Réserves physiques, comptes QA distincts, publication Pages et qualification distante, raccordements métier existants maintenus. Aucun provisionnement, migration ni production dans cette passe ; ne pas rouvrir les acquis du laboratoire virtuel.
+
+
+### Contrôle de reprise — réutilisation des acquis
+Recontrôle direct des campagnes 47702930372/47702930324/47702930414/47702930470 : 23/23 SUCCESS, aucun échec. Conserver les preuves virtuelles et le socle structurel déjà qualifié ; pas de reconstruction ni rejeu redondant. Qualification hébergée, comptes QA distincts, matériel physique et raccordements existants restent ouverts. Aucun nouveau code, provisionnement, migration ni déploiement dans cette passe.
