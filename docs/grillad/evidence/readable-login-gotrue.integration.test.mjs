@@ -45,8 +45,8 @@ async function trackedFetch(target,init){
  if(u.pathname==='/auth/v1/logout'&&res.ok)closed.push(sessionId(init.headers.Authorization.slice(7)));
  return res;
 }
-async function gateway(body,overrides={}){
- const r=await handle(new Request(url,{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify(body)}),{...env,...overrides},trackedFetch);
+async function gateway(body,overrides={},token=null){
+ const r=await handle(new Request(url,{method:'POST',headers:{origin,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)}),{...env,...overrides},trackedFetch);
  return {status:r.status,body:await r.json()};
 }
 test('real GoTrue, shared registry, first-use rotation and exact 72h trial without payment',async()=>{
@@ -107,5 +107,46 @@ test('real GoTrue, shared registry, first-use rotation and exact 72h trial witho
  assert.equal(sql("select count(*) from famille_core.payment_intents where subscription_id=:'sub';",details),'0');
  const recovery=await gateway({action:'recovery',phone:alias});assert.equal(recovery.status,200);
  assert.equal(sql("select count(*) from famille_private.recovery_requests where app_code='grillad' and login_hash=:'hash';",{hash:digest('grillad:internal:'+native)}),'1');
+ // Repeat the same central contact in a different legitimate local identity.
+ const request2=randomUUID(),native2='gr-'+request2.replaceAll('-','').slice(0,20);
+ const email2='grillad-'+digest('grillad:internal:'+native2).slice(0,48)+'@accounts.grillad.invalid';
+ const old2=randomBytes(24).toString('base64url')+'Aa9!',next2='Bb2'+randomBytes(3).toString('hex').slice(0,5);
+ const user2=await authUser(email2,old2,{grillad_internal:true,grillad_username:native2,control_client_request:request2,grillad_central_phone_hash:digest('grillad:central:'+request2+':'+phone),must_change_password:true});
+ const second={req:request2,actor:admin,sess:adminSession,uid:user2,phone,native:native2};
+ const created2=JSON.parse(sql("select public.grillad_central_provision(:'req',:'actor',:'uid',:'phone','Local IAM duplicate','Site local duplicate','grillad_access_month');",second));
+ assert.equal(created2.status,'billing_only');
+ sql("insert into naxa_control_private.client_provision_requests(id,actor,phone,organization_name,site_name,plan_code,state,target_user,result) values(:'req',:'actor',:'phone','Local IAM duplicate','Site local duplicate','grillad_access_month','complete',:'uid',:'result'::jsonb);",{...second,result:JSON.stringify(created2)});
+ const alias2=sql("set role service_role; select public.naxa_control_assign_client_login_alias('grillad',:'native','RECETTE-LOCALE',:'actor',:'sess');",second);
+ assert.equal(alias2,'GR-RECETTE-LOCALE-2');
+ assert.equal((await gateway({action:'first_use',phone:alias2,password:old2,new_password:next2})).status,200,'second identity rotation may succeed without a new trial');
+ assert.equal(sql("select count(*) from grillad_private.central_trials where request_id=:'req' or user_id=:'uid';",second),'0','same contact cannot receive second trial');
+ assert.equal(sql("select status from famille_core.subscriptions where id=:'sub';",{sub:created2.subscription}),'expired');
+ const signed2=await gateway({...login(alias2,next2),installation:randomUUID()});
+ assert.equal(signed2.status,200);assert.equal(signed2.body.result.user_id,user2);assert.equal(signed2.body.result.renewal_only,true);
+ assert.ok(signed2.body.result.sites.every(x=>x.org===created2.org&&x.org!==created.org));
+ assert.equal((await gateway({action:'snapshot',org:created.org,site:created.site,from:'2026-12-06',to:'2026-12-06'},{},signed2.body.result.access)).status,403,'homonym must not access first organization');
+ assert.equal((await call('/auth/v1/logout?scope=local',{},signed2.body.result.access)).ok,true);
+ assert.equal(sql("select count(*) from famille_core.payment_intents where subscription_id=:'sub';",{sub:created2.subscription}),'0');
+ // Advance ONLY the disposable subscription clock: preserve the historical 72h grant row.
+ // This exercises the expired entitlement boundary, not a simulated elapsed physical 72h.
+ const active=await gateway(login(alias,next));assert.equal(active.status,200);assert.equal(active.body.result.renewal_only,false);
+ const token=active.body.result.access;
+ const day=new Date().toISOString().slice(0,10);
+ const snapshot={action:'snapshot',org:created.org,site:created.site,from:day,to:day};
+ assert.equal((await gateway(snapshot,{},token)).status,200,'active trial snapshot');
+ sql("update famille_core.subscriptions set status='expired',ends_at=now()-interval '1 second',starts_at=now()-interval '72 hours 1 second' where id=:'sub';",details);
+ assert.equal((await gateway(snapshot,{},token)).status,403,'existing session loses business access on expiry');
+ const expired=await gateway(login(alias,next));assert.equal(expired.status,200);assert.equal(expired.body.result.renewal_only,true);
+ assert.equal(expired.body.result.user_id,user);
+ assert.ok(expired.body.result.sites.some(x=>x.org===created.org&&x.site===created.site));
+ assert.equal((await gateway(snapshot,{},expired.body.result.access)).status,403);
+ const renewed=await gateway({action:'renewal_status',org:created.org,site:created.site},{},expired.body.result.access);
+ assert.equal(renewed.status,200,'renewal-only remains reachable');
+ assert.equal((await call('/auth/v1/logout?scope=local',{},expired.body.result.access)).ok,true);
+ assert.equal((await gateway(first)).status,200,'reconciliation of a completed rotation after expiration');
+ assert.equal(sql("select starts_at::text||'|'||ends_at::text from grillad_private.central_trials where request_id=:'req';",details),before,'historical trial unchanged');
+ assert.equal(sql("select status from famille_core.subscriptions where id=:'sub';",details),'expired','rotation replay cannot reactivate expired subscription');
+ assert.equal(sql("select count(*) from famille_core.payment_intents where subscription_id=:'sub';",details),'0');
+ console.log('GRILLAD_REAL_ALIAS_EXPIRY_HOMONYM_NO_SECOND_TRIAL_PASS');
  console.log('GRILLAD_REAL_ALIAS_ROTATION_72H_PASS');
 });
