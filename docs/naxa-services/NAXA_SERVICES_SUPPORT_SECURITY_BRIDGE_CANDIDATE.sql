@@ -5,6 +5,7 @@ begin;
 create table public.ns_v1_security_site_links (
   org_id uuid not null, site_id uuid not null,
   security_org_id uuid not null, security_site_id uuid not null,
+  livecare_enabled boolean not null default false,
   primary key (org_id,site_id),
   foreign key(site_id,org_id) references public.ns_sites(id,org_id),
   foreign key(security_org_id,security_site_id) references public.sec_sites(organization_id,id)
@@ -141,4 +142,39 @@ begin
 end $bridge$;
 revoke all on function public.ns_v1_security_media_open(uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function public.ns_v1_security_media_open(uuid,uuid,uuid) to authenticated;
+-- Opt-in reuse of SECURITY Livecare. No automatic membership or agent grants.
+create function public.ns_v1_livecare(p_org uuid,p_site uuid,p_request uuid,p_action text,p_event uuid default null,p_body text default null)
+returns jsonb language plpgsql security invoker set search_path='' as $livecare$
+declare l public.ns_v1_security_site_links%rowtype; q public.ns_support_requests%rowtype; c public.sec_support_cases%rowtype; messages jsonb; r jsonb; detail text;
+begin
+ if auth.uid() is null or public.ns_current_account_id() is null or not public.ns_can_access_site(p_org,p_site) then raise exception 'SUPPORT_SCOPE_DENIED' using errcode='42501';end if;
+ select * into q from public.ns_support_requests where id=p_request and org_id=p_org and site_id=p_site and created_by=public.ns_current_member_id(p_org);
+ if not found then raise exception 'SUPPORT_REQUEST_DENIED' using errcode='42501';end if;
+ select * into l from public.ns_v1_security_site_links where org_id=p_org and site_id=p_site and livecare_enabled;
+ if not found then return jsonb_build_object('state','unavailable');end if;
+ if p_action is null or p_action not in ('open','read','reply') or (p_action='reply' and (p_event is null or p_body is null or length(trim(p_body)) not between 1 and 500 or p_body ~ '[[:cntrl:]]')) or (p_action<>'reply' and (p_event is not null or p_body is not null)) then raise exception 'INVALID_SUPPORT_ACTION' using errcode='22023';end if;
+ if p_action='open' then
+  r:=public.ns_v1_forward_support_ticket(p_org,p_site,p_request);
+  if r->>'state' is distinct from 'confirmed' then return jsonb_build_object('state','unavailable');end if;
+  detail:=left(regexp_replace('NAXA SERVICES : '||q.subject||' — '||q.description,'[[:cntrl:]]',' ','g'),500);
+  insert into public.sec_module_requests(organization_id,site_id,reporter_id,request_id,kind,payload)
+   values(l.security_org_id,l.security_site_id,auth.uid(),q.id,'support',jsonb_build_object('category','technical','detail',detail)) on conflict(request_id) do nothing;
+  if not exists(select 1 from public.sec_module_requests x where x.request_id=q.id and x.organization_id=l.security_org_id and x.site_id=l.security_site_id and x.reporter_id=auth.uid() and x.kind='support' and x.payload=jsonb_build_object('category','technical','detail',detail)) then raise exception 'SUPPORT_CASE_CONFLICT' using errcode='42501';end if;
+ end if;
+ select * into c from public.sec_support_cases where id=q.id and organization_id=l.security_org_id and site_id=l.security_site_id and requester_id=auth.uid();
+ if not found then
+  if p_action='read' then return jsonb_build_object('state','not_started','ticket_id',q.id);end if;
+  raise exception 'SUPPORT_CASE_DENIED' using errcode='42501';
+ end if;
+ if p_action='reply' then
+  r:=public.sec_support_action(l.security_org_id,l.security_site_id,c.id,p_event,'customer_reply',jsonb_build_object('body',trim(p_body)));
+  if r->>'event_id' is distinct from p_event::text or r->>'case_id' is distinct from c.id::text then raise exception 'SUPPORT_REPLY_CONFLICT' using errcode='42501';end if;
+  select * into c from public.sec_support_cases where id=q.id and organization_id=l.security_org_id and site_id=l.security_site_id and requester_id=auth.uid();
+ end if;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at,x.id),'[]'::jsonb) into messages from
+ (select id,body,created_at,author_id=auth.uid() as mine from public.sec_support_messages where request_id=c.id and organization_id=c.organization_id and site_id=c.site_id order by created_at desc,id desc limit 100)x;
+ return jsonb_build_object('state','linked','ticket_id',q.id,'case_state',c.state,'messages',messages,'event_id',case when p_action='reply' then p_event else null end);
+end $livecare$;
+revoke all on function public.ns_v1_livecare(uuid,uuid,uuid,text,uuid,text) from public,anon,authenticated;
+grant execute on function public.ns_v1_livecare(uuid,uuid,uuid,text,uuid,text) to authenticated;
 rollback;

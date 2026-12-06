@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from "react";
 import {privateRequest} from "./private-request";
 import {rosterApiOrigin} from "./staff-roster";
-import {bridgeId,supportReceipt,securitySnapshot,personalSupportRequests,mediaGrants,mediaPlayback} from "./central-bridge-contract";
+import {bridgeId,supportReceipt,securitySnapshot,personalSupportRequests,mediaGrants,mediaPlayback,livecareThread} from "./central-bridge-contract";
 type Props={orgId:string;siteId:string;locale:string;authEndpoint:string;anonKey:string;getToken:()=>Promise<string>};
 const tr=(locale:string,fr:string,en:string,ff:string)=>locale==="en"?en:locale.startsWith("ff")?ff:fr;
 function useBridge(p:Props){
@@ -14,7 +14,7 @@ function useBridge(p:Props){
   sync();document.addEventListener("visibilitychange",sync);
   return()=>{document.removeEventListener("visibilitychange",sync);scope.current?.abort();scope.current=null;};
  },[]);
- async function run<T>(name:"ns_v1_security_snapshot"|"ns_v1_forward_support_ticket"|"ns_v1_my_support_requests"|"ns_v1_security_media_list"|"ns_v1_security_media_open",body:Record<string,string>,accept:(r:unknown)=>T,apply:(r:T)=>void){
+ async function run<T>(name:"ns_v1_security_snapshot"|"ns_v1_forward_support_ticket"|"ns_v1_my_support_requests"|"ns_v1_security_media_list"|"ns_v1_security_media_open"|"ns_v1_livecare",body:Record<string,string>,accept:(r:unknown)=>T,apply:(r:T)=>void){
   const active=scope.current;if(!active||active.signal.aborted||busyRef.current)return;
   busyRef.current=true;setBusy(true);setFailed(false);
   const current=()=>scope.current===active&&!active.signal.aborted&&document.visibilityState!=="hidden";
@@ -30,18 +30,18 @@ function useBridge(p:Props){
 }
 export function CentralSupportBridge(p:Props){
  const {run,busy,failed}=useBridge(p);
- const [selected,setSelected]=useState(""),[receipt,setReceipt]=useState<ReturnType<typeof supportReceipt>|undefined>(),[own,setOwn]=useState<ReturnType<typeof personalSupportRequests>|undefined>();
- useEffect(()=>{const hide=()=>{if(document.visibilityState==="hidden"){setSelected("");setReceipt(undefined);setOwn(undefined);}};document.addEventListener("visibilitychange",hide);return()=>document.removeEventListener("visibilitychange",hide);},[]);
+ const [selected,setSelected]=useState(""),[receipt,setReceipt]=useState<ReturnType<typeof supportReceipt>|undefined>(),[own,setOwn]=useState<ReturnType<typeof personalSupportRequests>|undefined>(),[chat,setChat]=useState("");
+ useEffect(()=>{const hide=()=>{if(document.visibilityState==="hidden"){setSelected("");setReceipt(undefined);setOwn(undefined);setChat("");}};document.addEventListener("visibilitychange",hide);return()=>document.removeEventListener("visibilitychange",hide);},[]);
  const t=(a:string,b:string,c:string)=>tr(p.locale,a,b,c);
  return <section className="card" aria-label={t("Support central","Central support","Ballal hakkunde")}><h2>{t("Support central","Central support","Ballal hakkunde")}</h2>
- <p>{t("Transmettez une demande déjà confirmée. Cette action ne démarre ni chat ni appel.","Forward a confirmed request. This does not start a chat or call.","Neldu ɗaɓɓitannde tabbitinaande. Ɗum udditaa jokkondiral walla noddaandu.")}</p>
+ <p>{t("Transmettez une demande déjà confirmée. Les conversations nécessitent un raccordement Livecare autorisé.","Forward a confirmed request. Conversations require an authorized Livecare link.","Neldu ɗaɓɓitannde tabbitinaande.")}</p>
  <button className="btn secondary" disabled={busy} onClick={()=>{setSelected("");setReceipt(undefined);setOwn(undefined);void run("ns_v1_my_support_requests",{},personalSupportRequests,setOwn);}}>{t("Actualiser mes demandes","Refresh my requests","Hesɗitin ɗaɓɓitanɗe am")}</button>
  {own===null&&<p role="status">{t("Support central indisponible.","Central support unavailable.","Ballal hakkunde heɓotaake.")}</p>}{own?.map(x=><p key={x.id}>{x.title} · {x.status??t("Non transmise","Not forwarded","Neldaaka")}</p>)}
  <label>{t("Demande confirmée","Confirmed request","Ɗaɓɓitannde tabbitinaande")}<select value={selected} disabled={busy} onChange={e=>{setSelected(e.target.value);setReceipt(undefined);}}><option value="">—</option>{(own??[]).filter(x=>x.status===null).map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label>
  <button className="btn secondary" disabled={busy||!own?.some(x=>x.id===selected&&x.status===null)} onClick={()=>{setReceipt(undefined);void run("ns_v1_forward_support_ticket",{p_request:selected},r=>supportReceipt(r,selected),r=>{setReceipt(r);if(r)setOwn(old=>old?.map(x=>x.id===r.id?{...x,status:r.status}:x));});}}>{t("Transmettre au support","Forward to support","Neldu to ballal")}</button>
  {failed&&<p role="alert">{t("Transmission non confirmée. Vérifiez avant de réessayer.","Forwarding not confirmed. Check before retrying.","Neldol tabbitinaaka. Ƴeewto hade etagol.")}</p>}
  {receipt===null&&<p role="status">{t("Support central indisponible pour ce site.","Central support unavailable for this site.","Ballal hakkunde heɓotaake e nokkuure ndee.")}</p>}
- {receipt&&<p role="status">{t("Ticket central confirmé","Central ticket confirmed","Ɗaɓɓitannde hakkunde tabbitinaande")} · {receipt.id} · {receipt.status}</p>}</section>;
+ {receipt&&<p role="status">{t("Ticket central confirmé","Central ticket confirmed","Ɗaɓɓitannde hakkunde tabbitinaande")} · {receipt.id} · {receipt.status}</p>}{own?.map(x=><button key={x.id} className="btn secondary" onClick={()=>setChat(x.id)}>{t("Conversation","Conversation","Jokkondiral")} · {x.title}</button>)}{chat&&own?.some(x=>x.id===chat)&&<LivecareThread key={chat} {...p} ticket={chat}/>}</section>;
 }
 export function SecuritySnapshotBridge(p:Props){
  const {run,busy,failed}=useBridge(p),[snapshot,setSnapshot]=useState<ReturnType<typeof securitySnapshot>|undefined>();
@@ -71,4 +71,24 @@ function SecurityMediaBridge(p:Props){
  {grants?.map(g=><div key={g.id}><span>{g.label}</span><button className="btn secondary" disabled={busy||Date.parse(g.expires)<=Date.now()} onClick={()=>{stop();setError(false);void run("ns_v1_security_media_open",{p_grant:g.id},r=>mediaPlayback(r,g.id,g.device,String(origin)),setPlay);}}>{t("Ouvrir la lecture","Open playback","Uddit widewoo")}</button></div>)}
  {failed||error?<p role="alert">{t("Lecture ou autorisation indisponible.","Playback or grant unavailable.","Widewoo walla yamiroore heɓotaake.")}</p>:null}
  {play&&<><video ref={video} src={play.url} controls preload="none" playsInline onError={()=>{stop();setError(true);}} style={{width:"100%",maxHeight:360}}/><button className="btn secondary" onClick={stop}>{t("Arrêter","Stop","Dartin")}</button></>}</section>;
+}
+
+function LivecareThread(p:Props&{ticket:string}){
+ const {run,busy,failed}=useBridge(p),[thread,setThread]=useState<ReturnType<typeof livecareThread>|undefined>(),[draft,setDraft]=useState("");
+ const pending=useRef<{event:string;body:string}|null>(null);
+ const t=(a:string,b:string,c:string)=>tr(p.locale,a,b,c);
+ const submit=(action:"open"|"read"|"reply")=>{
+  const body:Record<string,string>={p_request:p.ticket,p_action:action};
+  if(action==="reply"){if(!draft.trim())return;pending.current??={event:crypto.randomUUID(),body:draft.trim()};body.p_event=pending.current.event;body.p_body=pending.current.body;}
+  void run("ns_v1_livecare",body,r=>livecareThread(r,p.ticket,body.p_event),r=>{setThread(r);if(action==="reply"&&r.state==="linked"){pending.current=null;setDraft("");}});
+ };
+ const reload=useRef(()=>submit("read"));reload.current=()=>submit("read");
+ useEffect(()=>{reload.current();const timer=window.setInterval(()=>{if(document.visibilityState==="visible"&&!pending.current)reload.current();},10000);return()=>clearInterval(timer);},[]);
+ return <section aria-label={t("Conversation support","Support conversation","Jokkondiral ballal")}><h3>{t("Conversation support","Support conversation","Jokkondiral ballal")}</h3>
+ {failed&&<p role="alert">{t("Opération non confirmée. Réessayez.","Operation not confirmed. Retry.","Golle tabbitinaaka.")}</p>}
+ {!failed&&thread?.state==="unavailable"&&<p role="status">{t("Support conversationnel non raccordé.","Conversation support not connected.","Jokkondiral jokkitaaka.")}</p>}
+ {(!thread||thread.state==="not_started")&&<button disabled={busy} className="btn secondary" onClick={()=>submit("open")}>{t("Ouvrir la conversation","Open conversation","Uddit jokkondiral")}</button>}
+ <button disabled={busy} className="btn secondary" onClick={()=>submit("read")}>{t("Actualiser","Refresh","Hesɗitin")}</button>
+ {!failed&&thread?.state==="linked"&&<><p>{thread.caseState}</p>{thread.messages.map(m=><p key={m.id}><strong>{m.mine?t("Vous","You","A an"):t("Support","Support","Ballal")}</strong> · {m.body}</p>)}</>}
+ {thread?.state==="linked"&&["open","assigned","waiting_customer"].includes(thread.caseState)&&<><label>{t("Message","Message","Ɓatakuru")}<input maxLength={500} value={draft} disabled={busy||!!pending.current} onChange={e=>setDraft(e.target.value)}/></label><button disabled={busy||!draft.trim()} className="btn primary" onClick={()=>submit("reply")}>{t("Envoyer","Send","Neldu")}</button></>}</section>;
 }

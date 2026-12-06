@@ -42,3 +42,12 @@ export function mediaPlayback(value:unknown,expected:string,device:string,origin
  if(r.state!=="authorized"||bridgeId(r.id)!==bridgeId(expected)||bridgeId(r.device_id)!==bridgeId(device)||!/^https:\/\/[A-Za-z0-9.-]+$/.test(origin)||url.origin!==origin||url.username||url.password||url.search||url.hash||!/^\/security\/media\/[A-Za-z0-9_-]{16,160}$/.test(url.pathname)||!Number.isFinite(expires)||expires<=now||expires>now+300000)throw Error("INVALID_MEDIA_PLAYBACK");
  return {url:url.href,expires};
 }
+
+export function livecareThread(value:unknown,expected:string,event?:string){
+ const r=object(value);
+ if(r.state==="unavailable")return {state:"unavailable" as const,messages:[],caseState:""};
+ if(bridgeId(r.ticket_id)!==bridgeId(expected))throw Error("INVALID_LIVECARE_TICKET");
+ if(r.state==="not_started"&&!event)return {state:"not_started" as const,messages:[],caseState:""};
+ if(r.state!=="linked"||!["open","assigned","waiting_customer","resolved","closed"].includes(String(r.case_state))||!Array.isArray(r.messages)||r.messages.length>100||(event&&bridgeId(r.event_id)!==bridgeId(event)))throw Error("INVALID_LIVECARE_THREAD");
+ return {state:"linked" as const,caseState:String(r.case_state),messages:r.messages.map(v=>{const x=object(v);if(typeof x.mine!=="boolean")throw Error("INVALID_LIVECARE_AUTHOR");return {id:bridgeId(x.id),body:field(x.body),mine:x.mine,created:field(x.created_at)};})};
+}

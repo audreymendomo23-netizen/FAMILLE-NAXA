@@ -14,7 +14,7 @@ insert into public.sec_memberships(organization_id,user_id,role,active) values (
 insert into public.sec_site_memberships(organization_id,site_id,user_id,active) values ('21000000-0000-4000-8000-000000000001','31000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',true);
 insert into public.sec_devices(id,organization_id,site_id,label,kind) values ('81000000-0000-4000-8000-000000000001','21000000-0000-4000-8000-000000000001','31000000-0000-4000-8000-000000000001','Camera A','camera'),('81000000-0000-4000-8000-000000000002','21000000-0000-4000-8000-000000000001','31000000-0000-4000-8000-000000000002','Camera B','camera');
 insert into public.sec_incidents(id,organization_id,site_id,device_id,subject,priority,state) values ('91000000-0000-4000-8000-000000000001','21000000-0000-4000-8000-000000000001','31000000-0000-4000-8000-000000000001','81000000-0000-4000-8000-000000000001','Fixture incident','P2','new');
-insert into public.ns_v1_security_site_links values ('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','21000000-0000-4000-8000-000000000001','31000000-0000-4000-8000-000000000001');
+insert into public.ns_v1_security_site_links(org_id,site_id,security_org_id,security_site_id) values ('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','21000000-0000-4000-8000-000000000001','31000000-0000-4000-8000-000000000001');
 update famille_core.applications set status='active' where code='naxa_services';
 insert into famille_core.organizations(id,legal_name,organization_type,status) values ('22000000-0000-4000-8000-000000000001','Fixture Central','company','active');
 insert into famille_core.memberships(id,user_id,organization_id,app_id,status) select '62000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','22000000-0000-4000-8000-000000000001',id,'active' from famille_core.applications where code='naxa_services';
@@ -81,6 +81,40 @@ begin
 end $private$;
 select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',true);
 select set_config('request.jwt.claims','{"sub":"10000000-0000-4000-8000-000000000001","session_id":"ci-bridge-session"}',true);
+do $live$
+begin
+ if public.ns_v1_livecare('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','90000000-0000-4000-8000-000000000001','open')->>'state' is distinct from 'unavailable' then raise exception 'Unapproved Livecare activation';end if;
+end $live$;
+reset role;
+update public.ns_v1_security_site_links set livecare_enabled=true;
+insert into sec_private.support_agents values ('21000000-0000-4000-8000-000000000001','31000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002',true);
+set local role authenticated;
+do $live$
+declare v jsonb;
+begin
+ v:=public.ns_v1_livecare('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','90000000-0000-4000-8000-000000000001','open');
+ if v->>'case_state' is distinct from 'open' or jsonb_array_length(v->'messages') is distinct from 1 then raise exception 'Livecare initial thread missing';end if;
+ if public.ns_v1_livecare('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','90000000-0000-4000-8000-000000000001','open') is distinct from v then raise exception 'Livecare replay differs';end if;
+end $live$;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"sub":"10000000-0000-4000-8000-000000000002","session_id":"ci-bridge-session-2"}',true);
+do $agent$
+begin
+ begin perform public.ns_v1_livecare('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','90000000-0000-4000-8000-000000000001','read');raise exception 'Other member customer route accepted';exception when insufficient_privilege then null;end;
+ perform public.sec_support_action('21000000-0000-4000-8000-000000000001','31000000-0000-4000-8000-000000000001','90000000-0000-4000-8000-000000000001','94000000-0000-4000-8000-000000000001','claim','{}');
+ perform public.sec_support_action('21000000-0000-4000-8000-000000000001','31000000-0000-4000-8000-000000000001','90000000-0000-4000-8000-000000000001','94000000-0000-4000-8000-000000000002','reply','{"body":"QA agent reply"}');
+end $agent$;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"sub":"10000000-0000-4000-8000-000000000001","session_id":"ci-bridge-session"}',true);
+do $live$
+declare v jsonb;
+begin
+ v:=public.ns_v1_livecare('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','90000000-0000-4000-8000-000000000001','read');
+ if v->>'case_state' is distinct from 'waiting_customer' or jsonb_array_length(v->'messages') is distinct from 2 or not exists(select 1 from jsonb_array_elements(v->'messages') x where x->>'body'='QA agent reply' and x->>'mine'='false') then raise exception 'Agent reply not visible';end if;
+ v:=public.ns_v1_livecare('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','90000000-0000-4000-8000-000000000001','reply','94000000-0000-4000-8000-000000000003','QA customer reply');
+ if v->>'event_id' is distinct from '94000000-0000-4000-8000-000000000003' or jsonb_array_length(v->'messages') is distinct from 3 then raise exception 'Customer reply not persisted';end if;
+ if public.ns_v1_livecare('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','90000000-0000-4000-8000-000000000001','reply','94000000-0000-4000-8000-000000000003','QA customer reply') is distinct from v then raise exception 'Reply duplicate';end if;
+end $live$;
 reset role;
 update public.sec_site_memberships set active=false;
 set local role authenticated;
