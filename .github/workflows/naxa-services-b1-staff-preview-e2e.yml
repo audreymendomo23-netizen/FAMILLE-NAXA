@@ -1,0 +1,147 @@
+name: NAXA SERVICES — B1 staff preview E2E
+on:
+  push:
+    branches: [work/naxa-services-completion-20261120]
+    paths: [.github/workflows/naxa-services-b1-staff-preview-e2e.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ns-b1-staff-provision
+  cancel-in-progress: false
+jobs:
+  staff:
+    if: github.ref == 'refs/heads/work/naxa-services-completion-20261120' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PREVIEW_ORIGIN: https://ns-b1-recipe.famille-naxa.pages.dev
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: naxa-services-cloudflare-candidate
+          run-id: 47656099776
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ns-b1-dist
+      - name: Fail closed unless exact preview is published and CORS permits it
+        run: |
+          set -eu
+          for attempt in $(seq 1 24); do
+            if curl -fsS --max-time 10 "$PREVIEW_ORIGIN/" -o "$RUNNER_TEMP/preview.html" &&
+               grep -Fq 'assets/index-WCd22XI0.js' "$RUNNER_TEMP/preview.html" &&
+               curl -fsS --max-time 10 "$PREVIEW_ORIGIN/assets/index-WCd22XI0.js" -o "$RUNNER_TEMP/preview.js" &&
+               cmp -s "$RUNNER_TEMP/preview.js" "$RUNNER_TEMP/ns-b1-dist/assets/index-WCd22XI0.js"; then
+              echo 'STAFF_PREVIEW_EXACT_BUILD_PASS'
+              break
+            fi
+            if [ "$attempt" = 24 ]; then echo 'STAFF_PREVIEW_NOT_READY_NO_MUTATION'; exit 1; fi
+            sleep 5
+          done
+          allowed="$(curl -fsS -X OPTIONS -H "Origin: $PREVIEW_ORIGIN" -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: authorization,apikey,content-type' -D - -o /dev/null https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/naxa-services-auth | tr -d '\r' | awk 'tolower($1)=="access-control-allow-origin:"{print $2}')"
+          if [ "$allowed" != "$PREVIEW_ORIGIN" ] && [ "$allowed" != "*" ]; then echo 'STAFF_PREVIEW_CORS_BLOCKED_NO_MUTATION'; exit 1; fi
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install pinned Chromium runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/ns-b1-staff"
+          cd "$RUNNER_TEMP/ns-b1-staff"
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Provision one synthetic receptionist and qualify first login
+        env:
+          NS_E2E_PROMOTER_LOGIN: ${{ secrets.NS_E2E_PROMOTER_LOGIN }}
+          NS_E2E_PROMOTER_PASSWORD: ${{ secrets.NS_E2E_PROMOTER_PASSWORD }}
+        run: |
+          cd "$RUNNER_TEMP/ns-b1-staff"
+          cat > staff.mjs <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          import {randomBytes} from 'node:crypto';
+          const e=process.env;
+          const origin='https://ns-b1-recipe.famille-naxa.pages.dev';
+          assert.ok(e.NS_E2E_PROMOTER_LOGIN&&e.NS_E2E_PROMOTER_PASSWORD);
+          const browser=await chromium.launch();
+          const contexts=[];
+          let stage='initialization',submitted=false,confirmed=false;
+          const syntheticName='QA B1 '+e.GITHUB_RUN_ID;
+          async function open(login,password){
+            const context=await browser.newContext({locale:'fr-FR',viewport:{width:1440,height:1000}});
+            contexts.push(context);
+            const page=await context.newPage();
+            await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+            assert.equal(new URL(page.url()).origin,origin);
+            assert.ok(await page.locator('script[src*="index-WCd22XI0.js"]').count());
+            await page.locator('input[autocomplete="username"]').fill(login);
+            await page.locator('input[autocomplete="current-password"]').fill(password);
+            assert.equal(new URL(page.url()).origin,origin);
+            await page.getByRole('button',{name:'Se connecter',exact:true}).click();
+            return page;
+          }
+          async function connected(page){
+            await page.locator('.sync-pill').filter({hasText:/^\s*Connecté\s*$/}).waitFor({timeout:45000});
+          }
+          async function signOut(page){
+            await page.getByRole('button',{name:/Déconnexion/}).click();
+            await page.locator('input[autocomplete="username"]').waitFor();
+          }
+          try{
+            stage='promoter-login';
+            const owner=await open(e.NS_E2E_PROMOTER_LOGIN,e.NS_E2E_PROMOTER_PASSWORD);
+            await connected(owner);
+            const site=await owner.getByLabel('Point de vente actif').inputValue();
+            assert.ok(site);
+            stage='provision-form';
+            await owner.locator('[data-module-id="team"]').click();
+            await owner.getByRole('heading',{name:'Créer un collaborateur',exact:true}).waitFor();
+            const panel=owner.locator('.module-main-card').filter({has:owner.getByRole('heading',{name:'Créer un collaborateur',exact:true})});
+            await panel.getByLabel('Nom du collaborateur').fill(syntheticName);
+            await panel.getByLabel('Rôle du collaborateur').selectOption('receptionist');
+            assert.equal(await owner.getByLabel('Point de vente actif').inputValue(),site);
+            stage='single-create-no-retry';
+            submitted=true;
+            console.log('STAFF_PROVISION_SUBMITTED_ONCE '+syntheticName);
+            await panel.getByRole('button',{name:'Créer le compte collaborateur',exact:true}).click();
+            await panel.getByText('Compte créé. Identifiants affichés une seule fois.',{exact:true}).waitFor({timeout:45000});
+            confirmed=true;
+            const receipt=await panel.locator('[role="status"] strong').allTextContents();
+            assert.equal(receipt.length,2);
+            const [login,temporary]=receipt;
+            assert.ok(/^NS-[A-Z0-9]{4,12}$/.test(login)&&temporary.length>0);
+            await panel.getByRole('button',{name:'Masquer définitivement les identifiants',exact:true}).click();
+            assert.equal(await panel.locator('[role="status"] strong').count(),0);
+            console.log('STAFF_CREATE_UI_PASS');
+            stage='first-login-rotation-required';
+            const staff=await open(login,temporary);
+            await staff.getByRole('heading',{name:'Créer un nouveau mot de passe',exact:true}).waitFor({timeout:45000});
+            assert.equal(await staff.locator('.side-nav').count(),0);
+            console.log('STAFF_INITIAL_ROTATION_REQUIRED_PASS');
+            stage='password-rotation';
+            const next='Qa!9'+randomBytes(24).toString('hex');
+            await staff.getByLabel('Mot de passe actuel',{exact:true}).fill(temporary);
+            await staff.getByLabel('Nouveau mot de passe',{exact:true}).fill(next);
+            await staff.getByLabel('Confirmer le nouveau mot de passe',{exact:true}).fill(next);
+            await staff.getByRole('button',{name:'Enregistrer le nouveau mot de passe',exact:true}).click();
+            await connected(staff);
+            console.log('STAFF_PASSWORD_ROTATION_UI_PASS');
+            stage='site-and-role';
+            const sites=await staff.getByLabel('Point de vente actif').locator('option').evaluateAll(nodes=>nodes.map(n=>n.value));
+            assert.deepEqual(sites,[site]);
+            await staff.locator('[data-module-id="team"]').click();
+            assert.equal(await staff.getByRole('heading',{name:'Créer un collaborateur',exact:true}).count(),0);
+            console.log('STAFF_VISIBLE_SITE_AND_ROLE_UI_PASS');
+            stage='logout';
+            await signOut(staff);
+            await signOut(owner);
+            console.log('STAFF_UI_LOGOUT_PASS');
+            console.log('STAFF_ACCOUNT_RETAINED_SYNTHETIC_RANDOM_PASSWORD_NOT_PERSISTED');
+          }catch{
+            console.error('STAFF_PREVIEW_E2E_FAILED_STAGE '+stage);
+            if(submitted)console.error('STAFF_CREATION_SUBMITTED_DO_NOT_REPEAT_WITHOUT_RECONCILIATION '+syntheticName+' confirmed='+confirmed);
+            process.exitCode=1;
+          }finally{
+            for(const context of contexts)await context.close().catch(()=>{});
+            await browser.close();
+          }
+          JS
+          node staff.mjs
