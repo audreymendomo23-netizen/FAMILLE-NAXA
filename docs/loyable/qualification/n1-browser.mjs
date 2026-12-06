@@ -254,6 +254,36 @@ try{
   }
  }
  assert.equal(mobilePropertyChecks,16);console.log("LOYABLE_OWNER_MOBILE_PROPERTY_TABS_PASS: 16 configurations, both tabs, hit testing and selected state, no forced clicks");
+ // Independent direct-click check: shorter mobile screens, no explicit scrollIntoView or force.
+ let directMobileClicks=0;
+ for(const height of [640,780]){
+  await page.setViewportSize({width:360,height});
+  for(const theme of ["light","dark"]){
+   if(await page.locator("html").getAttribute("data-theme")!==theme)await mobileTabTheme.click();
+   await page.waitForFunction(t=>document.documentElement.dataset.theme===t&&!document.documentElement.dataset.ownerThemeTransition,theme);
+   for(const [code,label] of [["fr","Français"],["en","English"],["ff-CM","Fulfulde"],["ar","العربية"]]){
+    await lang.getByRole("button",{name:label,exact:true}).click();
+    for(const route of ["loyable-housing","loyable-finance"]){
+     const link=nav.locator('a[href="#'+route+'"]');if(!await link.isVisible())await nav.locator(".vp-mobile-more").click();await link.click();
+     await page.locator('.ok-content[data-owner-route="'+route+'"]').waitFor();
+     const panel=page.locator("#ok-property-management>section"),tabs=panel.locator(":scope>nav>button:visible");await tabs.first().waitFor();assert.equal(await tabs.count(),2);
+     await page.locator(".vp-task-nav .vp-task-link").last().click();
+     for(const i of [1,0]){
+      const button=tabs.nth(i);assert.equal(await button.isEnabled(),true);
+      try{
+       await button.click({timeout:5000});
+       assert.equal(await button.getAttribute("aria-pressed"),"true");
+       assert.equal(await tabs.nth(1-i).getAttribute("aria-pressed"),"false");
+       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+       assert.ok(await panel.isVisible());directMobileClicks++;
+      }catch(error){console.error("LOYABLE_OWNER_MOBILE_DIRECT_CLICK_FAIL "+JSON.stringify({height,theme,code,route,index:i,errorType:error?.name}));throw error}
+     }
+    }
+   }
+  }
+ }
+ assert.equal(directMobileClicks,64);console.log("LOYABLE_OWNER_MOBILE_DIRECT_CLICK_PASS: 64 clicks; 360x640/780, four locales, two themes, two routes, no explicit centering or force");
+
  await lang.getByRole("button",{name:"Français",exact:true}).click();
  if(await page.locator("html").getAttribute("data-theme")!=="light")await mobileTabTheme.click();
  await page.waitForFunction(()=>document.documentElement.dataset.theme==="light"&&!document.documentElement.dataset.ownerThemeTransition);
