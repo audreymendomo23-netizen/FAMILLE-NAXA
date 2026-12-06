@@ -539,7 +539,17 @@ jobs:
                   checkpoint='create';
                   const event=await apply('appointment.created',()=>dialog.getByRole('button',{name:'Enregistrer',exact:true}).click());
                   const id=event.aggregate_id;
-                  const record=page.locator('.activity-record').filter({hasText:'QA Bulk agenda transitions'});
+                  const record=page.locator('[data-appointment-id="'+id+'"]');
+                  const reason=record.getByLabel('Motif obligatoire (3 à 500 caractères)');
+                  const settled=async(status,revision)=>{
+                    await page.waitForFunction(({id,status,revision})=>{
+                      const el=document.querySelector('[data-appointment-id="'+id+'"]');
+                      if(!el||el.getAttribute('data-appointment-status')!==status||el.getAttribute('data-appointment-confirmed')!=='true'||Number(el.getAttribute('data-appointment-revision'))<revision)return false;
+                      const input=el.querySelector('.activity-transition input');
+                      return !input||input.value==='';
+                    },{id,status,revision},{timeout:15000});
+                  };
+                  await settled('booked',1);
                   await record.getByRole('button',{name:'Confirmé',exact:true}).waitFor();
                   assert.equal(await record.getByRole('button',{name:'Confirmé',exact:true}).isDisabled(),true);
                   checkpoint='reschedule';
@@ -552,16 +562,25 @@ jobs:
                   assert.equal(persisted.length,1);
                   assert.equal(new Date(persisted[0].starts_at).getTime(),new Date(local(nextStart)).getTime());
                   assert.equal(new Date(persisted[0].ends_at).getTime(),new Date(local(nextEnd)).getTime());
-                  await record.getByRole('button',{name:'Confirmé',exact:true}).waitFor();
+                  assert.equal(persisted[0].status,'booked');
+                  checkpoint='await settled reschedule';
+                  await settled('booked',2);
                   checkpoint='confirm';
-                  await record.getByLabel('Motif obligatoire (3 à 500 caractères)').fill('Confirmation de recette');
+                  await reason.fill('Confirmation de recette');
+                  assert.equal(await reason.inputValue(),'Confirmation de recette');
+                  checkpoint='confirm enabled';assert.equal(await record.getByRole('button',{name:'Confirmé',exact:true}).isEnabled(),true);
+                  checkpoint='confirm receipt';
                   await apply('appointment.status_changed',()=>record.getByRole('button',{name:'Confirmé',exact:true}).click());
                   assert.equal(await count('ns_appointments','id=eq.'+id+'&status=eq.confirmed'),1);
+                  checkpoint='await settled confirmed';
+                  await settled('confirmed',3);
                   checkpoint='complete';
                   await record.getByRole('button',{name:'Terminé',exact:true}).waitFor();
-                  await record.getByLabel('Motif obligatoire (3 à 500 caractères)').fill('Prestation terminée en recette');
+                  await reason.fill('Prestation terminée en recette');
+                  assert.equal(await record.getByRole('button',{name:'Terminé',exact:true}).isEnabled(),true);
                   await apply('appointment.status_changed',()=>record.getByRole('button',{name:'Terminé',exact:true}).click());
                   assert.equal(await count('ns_appointments','id=eq.'+id+'&status=eq.completed'),1);
+                  await settled('completed',4);
                   await record.getByRole('button',{name:'Terminé',exact:true}).waitFor({state:'detached'});
                 }catch(error){console.log('M04_AGENDA_CHECKPOINT '+checkpoint);throw error;}
                 finally{await closeBulkForm();}
