@@ -126,6 +126,48 @@
       "approved": true,
       "reviewArtifact": 16010349127,
       "reviewRun": 47704496085
+    },
+    "loyable-housing-tablet": {
+      "id": "loyable-housing-tablet",
+      "status": "candidate",
+      "device": "tablet",
+      "slug": "loyable",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "route": "/#loyable-housing",
+      "revision": "9c70533242d307bcc0410a382eb424f375bc7c2b",
+      "fixture": true,
+      "width": 820,
+      "height": 1180,
+      "sha256": "8144805a39c53f944f339d08bac3150a929daf1f6bdaa89363aedb74c9d922a9",
+      "originalSha256": "18477af269f1a6ed6e339a62d1472b374a12d375025039874e6c2e66d9a9caf1",
+      "bytes": 62246,
+      "originalBytes": 125651,
+      "quality": 90,
+      "file": "media/device-screens/loyable-housing-tablet.webp",
+      "approved": true,
+      "reviewArtifact": 16011997013,
+      "reviewRun": 47708372466
+    },
+    "loyable-tenants-android": {
+      "id": "loyable-tenants-android",
+      "status": "candidate",
+      "device": "android",
+      "slug": "loyable",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "route": "/#loyable-tenants",
+      "revision": "9c70533242d307bcc0410a382eb424f375bc7c2b",
+      "fixture": true,
+      "width": 1170,
+      "height": 2532,
+      "sha256": "9926648a13ac81e000d3dc64b29b314211f2612a6a782aebc5996a53ef382e3a",
+      "originalSha256": "73d689f74f297ec570870722e5af41b2704d02bd1a22c3c018be2b89399b0a34",
+      "bytes": 116608,
+      "originalBytes": 223424,
+      "quality": 90,
+      "file": "media/device-screens/loyable-tenants-android.webp",
+      "approved": true,
+      "reviewArtifact": 16011997013,
+      "reviewRun": 47708372466
     }
   }
 }
