@@ -235,6 +235,7 @@ console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
 
 
  // V9 is installed only in disposable CI. Explicit grant fixture; never grant real identities here.
+ const releaseReconcileFixtures=[];
  for(const role of ['finance','support']){
   const r=await scopedRequest(role),temp=pw(),personal=pw();
   assert.equal((await scopedInvoke(a2.access_token,{action:'create',request_id:r.id,password:temp})).status,200);
@@ -363,6 +364,33 @@ console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
    }finally{await browser.close();}
   }
 
+  releaseReconcileFixtures.push({role,id,email:r.email,password:finalPass});
   console.log('MY_NAXA_'+role.toUpperCase()+'_PASSWORD_ONLY_LIFECYCLE_PASS');
   console.log('MY_NAXA_'+role.toUpperCase()+'_PASSWORD_ONLY_CANDIDATE_PASS');
  }
+
+ // Reproduce only the historical hosted helper, not the unrelated native client
+ // functions in V8. Verify the release overlay against this known mixed baseline.
+ const {readFileSync}=await import('node:fs');
+ const historical=readFileSync(new URL('../drafts/naxa_control_staff_password_only_v8.sql',import.meta.url),'utf8');
+ const helper=historical.match(/create function naxa_control_private\.staff_password_session\([\s\S]*?revoke all on function naxa_control_private\.staff_password_session\(uuid,uuid\) from public,anon,authenticated,service_role;/i);
+ assert.ok(helper,'historical helper not found');psql(helper[0]);
+ const overlay=readFileSync(new URL('../drafts/naxa_control_staff_release_auth_reconcile_v11.sql',import.meta.url),'utf8');
+ psql(overlay);
+ const legacyAdmin=await login(ae,ap);
+ assert.equal(claims(legacyAdmin.access_token).aal,'aal1');
+ assert.equal((await status(legacyAdmin.access_token)).mfa_required,false);
+ assert.equal((await dashboard(legacyAdmin.access_token)).data.role,'administrator');
+ for(const f of releaseReconcileFixtures){
+  const snapshot=await rpc('scoped_staff_grant_snapshot',{p_user:f.id},a2.access_token);assert.ok(snapshot.ok);assert.equal(snapshot.data.active,true);
+  assert.equal((await rpc('scoped_staff_grant_snapshot',{p_user:f.id},legacyAdmin.access_token)).ok,false);
+  const change=(expected,active,token)=>rpc('scoped_staff_grant_change',{p_user:f.id,p_expected:expected,p_active:active,p_reason:'Fixture release reconciliation'},token);
+  assert.equal((await change(snapshot.data,false,legacyAdmin.access_token)).ok,false);
+  assert.equal((await change(snapshot.data,false,a2.access_token)).data,true);
+  const denied=await login(f.email,f.password);assert.equal((await status(denied.access_token)).mfa_required,true);assert.equal((await dashboard(denied.access_token)).ok,false);
+  const next=await rpc('scoped_staff_grant_snapshot',{p_user:f.id},a2.access_token);assert.equal(next.data.active,false);
+  assert.equal((await change(next.data,true,a2.access_token)).data,true);
+  assert.equal((await dashboard(denied.access_token)).ok,false);
+  const renewed=await login(f.email,f.password);assert.equal((await dashboard(renewed.access_token)).data.role,f.role);
+ }
+ console.log('MY_NAXA_HOSTED_AUTH_RECONCILIATION_PASS');
