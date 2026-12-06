@@ -21,8 +21,10 @@ jobs:
           NS_E2E_ENVIRONMENT: ${{ vars.NS_E2E_ENVIRONMENT || secrets.NS_E2E_ENVIRONMENT }}
           NS_E2E_PROMOTER_LOGIN: ${{ secrets.NS_E2E_PROMOTER_LOGIN }}
           NS_E2E_PROMOTER_PASSWORD: ${{ secrets.NS_E2E_PROMOTER_PASSWORD }}
+          NS_E2E_OTHER_TENANT_LOGIN: ${{ secrets.NS_E2E_OTHER_TENANT_LOGIN }}
+          NS_E2E_OTHER_TENANT_PASSWORD: ${{ secrets.NS_E2E_OTHER_TENANT_PASSWORD }}
         run: |
-          node -e 'const e=process.env; for(const n of ["NS_E2E_BASE_URL","NS_E2E_ENVIRONMENT","NS_E2E_PROMOTER_LOGIN","NS_E2E_PROMOTER_PASSWORD"])if(!e[n]){console.error("MISSING_INPUT "+n);process.exitCode=1} if(e.NS_E2E_BASE_URL&&e.NS_E2E_BASE_URL!=="https://famille-naxa.pages.dev/"){console.error("TARGET_NOT_AUTHORIZED");process.exitCode=1} if(e.NS_E2E_ENVIRONMENT&&e.NS_E2E_ENVIRONMENT!=="production"){console.error("ENVIRONMENT_NOT_AUTHORIZED");process.exitCode=1}'
+          node -e 'const e=process.env; for(const n of ["NS_E2E_BASE_URL","NS_E2E_ENVIRONMENT","NS_E2E_PROMOTER_LOGIN","NS_E2E_PROMOTER_PASSWORD","NS_E2E_OTHER_TENANT_LOGIN","NS_E2E_OTHER_TENANT_PASSWORD"])if(!e[n]){console.error("MISSING_INPUT "+n);process.exitCode=1} if(e.NS_E2E_BASE_URL&&e.NS_E2E_BASE_URL!=="https://famille-naxa.pages.dev/"){console.error("TARGET_NOT_AUTHORIZED");process.exitCode=1} if(e.NS_E2E_ENVIRONMENT&&e.NS_E2E_ENVIRONMENT!=="production"){console.error("ENVIRONMENT_NOT_AUTHORIZED");process.exitCode=1}'
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
@@ -88,7 +90,7 @@ jobs:
               console.log('HOSTED_VISIBLE_SITE_LIST_ISOLATION_PASS');
               await second.page.getByRole('button',{name:/Déconnexion/}).click();
               await second.page.locator('input[autocomplete="username"]').waitFor();
-            }else console.log('SECOND_ACCOUNT_NOT_CONFIGURED');
+            }else throw Error('SECOND_ACCOUNT_NOT_CONFIGURED');
             stage='offline-local-logout';
             await first.context.setOffline(true);
             await first.page.getByRole('button',{name:/Déconnexion/}).click();
