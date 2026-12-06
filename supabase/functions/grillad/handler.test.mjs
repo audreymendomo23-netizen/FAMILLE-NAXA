@@ -119,3 +119,29 @@ test('unmarked alias cannot claim trial',async()=>{let n=0;const r=await handle(
 test('old email verification routes are disabled',async()=>{for(const action of ['signup_start','signup_complete','recovery_email','recovery_complete']){let n=0;const r=await handle(req({action,...signupProfile}),env,async()=>{n++;return json({})});assert.equal(r.status,401);assert.equal(n,0)}});
 
 test('new self-signup cannot claim the central native or readable namespace',async()=>{for(const username of ['gr-mendomo','gr-mendomo-2','gr-0123456789abcdefabcd']){let n=0;const r=await handle(req({action:'signup_internal',...signupProfile,username}),env,async()=>{n++;throw Error('unexpected')});assert.equal(r.status,400);assert.equal(n,0)}});
+
+test('V22-compatible production policy blocks all twelve extra native routes before upstream calls',async()=>{
+ const blocked=["signup_internal","naxa_exchange","central_overview","referral","support_call","support_thread","support_list","support_open","drive_begin","drive_control","backup_export","backup_preferences"];
+ for(const action of blocked){let calls=0;const r=await handle(req({action},'caller'),{...env,extendedRoutes:[]},async()=>{calls++;throw Error('unexpected')});assert.equal(r.status,403,action);assert.deepEqual(await r.json(),{error:'FEATURE_UNAVAILABLE'});assert.equal(calls,0);}
+});
+test('extension allowlist is exact and does not enable another route',async()=>{
+ let calls=0;const cfg={...env,extendedRoutes:['support_list']};
+ const r=await handle(req({action:'support_list',org:id,site:id},'caller'),cfg,async(u,i)=>{calls++;assert.match(u,/grillad_support_list$/);assert.equal(i.headers.Authorization,'Bearer caller');return json([])});
+ assert.equal(r.status,200);assert.equal(calls,1);
+ const denied=await handle(req({action:'backup_export',org:id,site:id},'caller'),cfg,async()=>{calls++;throw Error('unexpected')});assert.equal(denied.status,403);assert.equal(calls,1);
+});
+test('production extension policy preserves phone/central login but closes unapproved legacy internal login',async()=>{
+ const cfg={...env,extendedRoutes:[]};let calls=0;
+ const r=await handle(req({action:'login',phone:'owner_ci',password:'fixture',installation:id,platform:'web'}),cfg,async()=>{calls++;throw Error('unexpected')});assert.equal(r.status,400);assert.equal(calls,0);
+ const token='x.'+btoa(JSON.stringify({session_id:id})).replace(/=/g,'')+'.x';
+ for(const phone of ['+237699000001','gr-'+id.replaceAll('-','').slice(0,20)]){
+  const central=phone.startsWith('gr-');
+  const email='grillad-'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grillad:internal:'+phone))),b=>b.toString(16).padStart(2,'0')).join('').slice(0,48)+'@accounts.grillad.invalid';
+  const signed=await handle(req({action:'login',phone,password:'fixture',installation:id,platform:'web'}),cfg,async(u,i)=>{
+   if(u.endsWith('grillad_auth_begin')||u.endsWith('grillad_auth_finish'))return json(true);
+   if(u.includes('grant_type=password'))return json({access_token:token,refresh_token:'fixture',user:{id,...(central?{email,email_confirmed_at:'2026-01-01T00:00:00Z',app_metadata:{grillad_internal:true,grillad_username:phone,control_client_request:id,grillad_central_phone_hash:'a'.repeat(64)}}:{app_metadata:{}})}});
+   if(u.endsWith('grillad_workspace'))return json([{org:id,site:id,role:'owner'}]);
+   throw Error('unexpected');
+  });assert.equal(signed.status,200,phone);
+ }
+});
