@@ -2,7 +2,7 @@ name: GRILLAD — first-use Web interface
 on:
   push:
     branches: [work/grillad-foundation-20261127]
-    paths: ['apps/web/grillad/**','apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladLocale.kt','.github/workflows/grillad-first-use-web.yml']
+    paths: ['apps/web/grillad/**','apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladLocale.kt','.github/workflows/grillad-first-use-web.yml','.github/workflows/grillad-naxa-replay.yml']
 permissions:
   contents: read
 jobs:
