@@ -5,6 +5,8 @@ import {start as startDrive} from '../grillad-drive/worker.mjs';
 // Dedicated GRILLAD gateway, adapted from the family accounting bearer/RPC pattern.
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const date=/^\d{4}-\d{2}-\d{2}$/;
+// Routes preserved from the native branch but absent from hosted V22. The deployed entrypoint must opt in explicitly.
+const extendedRoutes=new Set(["signup_internal","naxa_exchange","central_overview","referral","support_call","support_thread","support_list","support_open","drive_begin","drive_control","backup_export","backup_preferences"]);
 const actions=new Set(['add_item','prepare','sell','sell_basket','reconcile_mobile','cancel_sale','cancel_basket','open_cash','close_cash','expense','target','change_price','change_cost','set_item_active','adjust_stock','cancel_expense','set_network_mode','set_service_hours','attendance_request','attendance_decide','set_cost_composition','create_site','set_team_assignment','dimension_target','set_site_enabled','missing_departure_request','missing_departure_decide','schedule_service_hours','employee_request','renewal_request','central_request_cancel','cash_recount_request','cash_recount_decide','record_purchase','cancel_purchase','missing_arrival_request','missing_arrival_decide','set_attendance_policy','connect_item_set','connect_link_set']);
 export async function handle(request,env,fetcher=fetch){
  const origin=request.headers.get('origin');const allowed=env.origins||[];
@@ -17,6 +19,9 @@ export async function handle(request,env,fetcher=fetch){
  const base=(env.url||'').replace(/\/$/,'');if(!/^https?:\/\/[^/]+$/.test(base)||!env.key)return reply(503,{error:'NOT_CONFIGURED'});
  let body;try{const raw=await request.text();if(raw.length>700000)return reply(413,{error:'TOO_LARGE'});body=JSON.parse(raw);if(!body||typeof body!=='object'||Array.isArray(body))throw Error()}catch{return reply(400,{error:'INVALID_BODY'})}
  const bearer=request.headers.get('authorization')||'';
+ // The production entrypoint always passes an explicit array. In-process legacy test callers keep their existing contract.
+ const extensionAllowed=action=>env.extendedRoutes===undefined||Array.isArray(env.extendedRoutes)&&env.extendedRoutes.includes(action);
+ if(extendedRoutes.has(body.action)&&!extensionAllowed(body.action))return reply(403,{error:'FEATURE_UNAVAILABLE'});
  async function post(path,data,token=env.key,apiKey=token===env.service?env.service:env.key){
   const r=await fetcher(base+path,{method:'POST',headers:{apikey:apiKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(15000)});
   const result=await r.json().catch(()=>null);
@@ -106,7 +111,7 @@ export async function handle(request,env,fetcher=fetch){
    if(!env.service)return reply(503,{error:'AUTH_NOT_CONFIGURED'});
    const rawIdentifier=String(body.phone||'').trim().toLowerCase();
    const central=/^gr-[0-9a-f]{20}$/.test(rawIdentifier);
-   const username=central?rawIdentifier:readableLogin(rawIdentifier)?null:usernameOf(rawIdentifier);
+   const username=central?rawIdentifier:readableLogin(rawIdentifier)||!extensionAllowed('legacy_internal_login')?null:usernameOf(rawIdentifier);
    const phone=String(body.phone||'').replace(/[\s().-]/g,'');
    if(!username&&!/^\+[1-9]\d{7,14}$/.test(phone))return reply(400,{error:'INVALID_PHONE'});
    const alias=username?'grillad-'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grillad:internal:'+username))),x=>x.toString(16).padStart(2,'0')).join('').slice(0,48)+'@accounts.grillad.invalid':null;
