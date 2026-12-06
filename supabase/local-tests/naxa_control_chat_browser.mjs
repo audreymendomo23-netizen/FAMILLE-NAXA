@@ -9,7 +9,7 @@ const uid='10000000-0000-4000-8000-000000000099',sid='20000000-0000-4000-8000-00
 const factor='30000000-0000-4000-8000-000000000099';
 const quote=v=>v==null?'null':"'"+String(v).replaceAll("'","''")+"'";
 function sql(q){return execFileSync('psql',['-X','-qAt','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();}
-sql("insert into auth.users(id) values("+quote(uid)+");insert into auth.sessions(id,user_id) values("+quote(sid)+","+quote(uid)+");insert into naxa_control_private.operators(user_id,role_code) values("+quote(uid)+",'support');");
+sql("insert into auth.users(id) values("+quote(uid)+");insert into auth.sessions(id,user_id) values("+quote(sid)+","+quote(uid)+");insert into naxa_control_private.operators(user_id,role_code) values("+quote(uid)+",'support');update famille_core.applications set status='active' where code='zipple';insert into naxa_control_private.operator_app_scopes(user_id,app_id) select "+quote(uid)+",id from famille_core.applications where code='zipple';");
 function rpc(name,b,role,aal='aal2'){
  let args;
  if(name==='naxa_control_chat_rate_take')args=[b.p_key,b.p_action];
