@@ -39,6 +39,10 @@ jobs:
           gradle-version: '8.7'
       - name: Prebuild app and instrumented APK before starting emulator
         run: gradle --no-daemon --max-workers=2 :naxa-security:assembleDebug :naxa-security:assembleDebugAndroidTest
+      - name: Install emulator host audio runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpulse0
       - name: Install emulator before acceleration probe
         shell: bash
         run: |
