@@ -745,6 +745,32 @@ jobs:
                 assert.ok(bytes.includes(Buffer.from('<v>3500</v>')));
                 const goal=page.getByRole('region',{name:'B4 charges et objectifs'}).locator('[data-b4-goal]').filter({hasText:'Objectif B4 Web'});await goal.locator('[data-b4-goal-revenue="3500"]').waitFor();await goal.getByText(/14\.0 %/).waitFor();
               });
+              await scenario('M06 real independent expense validation and durable recording',async()=>{
+                let checkpoint='open';
+                try{
+                  const dialog=await openBulkForm('cash','Nouvelle dépense');
+                  checkpoint='invalid amount';
+                  await dialog.getByLabel('Catégorie de dépense').fill('QA Bulk entretien');
+                  await dialog.getByLabel('Motif',{exact:true}).fill('Dépense fictive hors session de caisse');
+                  await dialog.getByLabel('Montant FCFA',{exact:true}).fill('0');
+                  assert.equal(await dialog.locator('form').evaluate(form=>form.checkValidity()),false);
+                  await dialog.getByLabel('Montant FCFA',{exact:true}).fill('650');
+                  assert.equal(await dialog.locator('form').evaluate(form=>form.checkValidity()),true);
+                  checkpoint='receipt';
+                  const event=await apply('expense.created',()=>dialog.getByRole('button',{name:'Enregistrer',exact:true}).click());
+                  checkpoint='durable row';
+                  assert.equal(await count('ns_expenses','id=eq.'+event.aggregate_id+'&amount_xaf=eq.650'),1);
+                  const rows=await success(base+'/rest/v1/ns_expenses?id=eq.'+event.aggregate_id+'&select=category,description,site_id,cash_session_id',undefined,admin,admin,'GET');
+                  assert.equal(rows.length,1);assert.equal(rows[0].site_id,f.site.id);
+                  assert.equal(rows[0].category,'QA Bulk entretien');assert.equal(rows[0].cash_session_id,null);
+                  await dialog.waitFor({state:'hidden'});
+                  checkpoint='reopen';
+                  await page.locator('[data-module-id="overview"]').click();
+                  await page.locator('[data-module-id="cash"]').click();
+                  assert.equal(await count('ns_expenses','id=eq.'+event.aggregate_id),1);
+                }catch(error){console.log('M06_EXPENSE_CHECKPOINT '+checkpoint);throw error;}
+                finally{await closeBulkForm();}
+              });
               await scenario('real stock and supplier lifecycle with partial receipt and payment gating',async()=>{
                 await nav('Consommables');
                 await page.getByRole('button',{name:'Ajouter un article',exact:true}).click();
