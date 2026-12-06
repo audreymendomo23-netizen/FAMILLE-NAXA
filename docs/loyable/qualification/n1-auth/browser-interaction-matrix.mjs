@@ -102,7 +102,9 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
  }
  async function activate(p,t){
   if(t.group==="owner"){
-   const link=p.locator(t.selector).locator(":scope > a").nth(t.i);await link.waitFor();const href=await link.getAttribute("href");assert.ok(href?.startsWith("#loyable-"));await link.click();
+   const nav=p.locator(t.selector),link=nav.locator(":scope > a").nth(t.i);await link.waitFor({state:"attached"});const href=await link.getAttribute("href");assert.ok(href?.startsWith("#loyable-"));
+   const more=nav.locator(".vp-mobile-more");const opened=!await link.isVisible();if(opened){await more.waitFor({state:"visible"});assert.equal(await more.getAttribute("aria-expanded"),"false","Hidden owner route must be reachable through the closed mobile menu");await more.click();assert.equal(await more.getAttribute("aria-expanded"),"true");}
+   await link.waitFor({state:"visible"});await link.click();if(await more.isVisible())assert.equal(await more.getAttribute("aria-expanded"),"false","Mobile menu must close after navigation");
    await p.waitForFunction(h=>location.hash===h,href);assert.equal(await link.getAttribute("aria-current"),"page");
    await p.locator("#vp-owner-title").waitFor();assert.equal(await p.locator("#vp-owner-title").innerText(),await link.getAttribute("aria-label"));
    return;
