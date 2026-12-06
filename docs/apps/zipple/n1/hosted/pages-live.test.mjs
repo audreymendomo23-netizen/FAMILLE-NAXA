@@ -10,6 +10,17 @@ test("public Pages UI and exact-origin CORS",async()=>{
   // Pages may be building at the same time as GitHub Actions; only qualify the new version.
   let published=false;for(let i=0;i<18;i++){const res=await fetch(origin+"/zipple-restaurant-bar.webp",{cache:"no-store"});if(res.ok&&res.headers.get("content-type")?.includes("image/webp")){published=true;break}await new Promise(r=>setTimeout(r,5000))}assert.equal(published,true,"new photo build not deployed");
   let latest=false;for(let i=0;i<24;i++){try{const manifest=await (await fetch(origin+"/manifest.webmanifest",{cache:"no-store"})).json();const pre=await (await fetch(origin+"/zipple-precache.json",{cache:"no-store"})).json();if(manifest.icons?.some(x=>x.sizes==="512x512")&&pre.some(x=>x.endsWith(".js"))){latest=true;break}}catch{}await new Promise(r=>setTimeout(r,5000))}assert.ok(latest,"Latest PWA manifest and asset list not deployed");
+  // A green negative-login test alone does not qualify owner onboarding.
+  let ownerEntry=false;
+  for(let i=0;i<18;i++){
+    await page.goto(origin+"?owner_release_probe="+Date.now(),{waitUntil:"networkidle"});
+    if(await page.getByRole("button",{name:"Première connexion ZIPPLE",exact:true}).isVisible()){ownerEntry=true;break}
+    await new Promise(r=>setTimeout(r,5000));
+  }
+  assert.equal(ownerEntry,true,"ZIPPLE owner onboarding entry not published or disabled");
+  await page.getByRole("button",{name:"Première connexion ZIPPLE",exact:true}).click();
+  await page.getByRole("heading",{name:"Première connexion ZIPPLE",exact:true}).waitFor();
+  console.log("ZIPPLE_PAGES_OWNER_ENTRY_PASS");
   await page.goto(origin,{waitUntil:"networkidle"});
   await page.getByRole("heading",{name:/Servez mieux, gérez en toute sécurité\.|Votre restaurant, bien piloté/}).waitFor();
   const submit=page.getByRole("button",{name:"Se connecter",exact:true});
