@@ -149,6 +149,10 @@
         {
           "suite": "replay",
           "marker": "B2 actual authenticated bounded watch: change delivery, tenant denial, in-flight revocation and readmission history"
+        },
+        {
+          "suite": "replay",
+          "marker": "B2 actual peer revocation clears pending direct send and unlocks group navigation without exposing draft"
         }
       ],
       "complete": false
