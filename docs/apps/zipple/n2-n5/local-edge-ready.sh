@@ -2,7 +2,16 @@
 set -euo pipefail
 # Disposable project only. Probe both actual Edge workers with a harmless rejected request.
 case "${API_URL:-}" in http://127.0.0.1:*|http://localhost:*) ;; *) echo "Refusing nonlocal endpoint"; exit 1;; esac
-project=zipple-business-ci
+project=$(python3 - "${RUNNER_TEMP:?}/zipple-business-local/supabase/config.toml" "$API_URL" <<'PY'
+import pathlib, re, sys, tomllib, urllib.parse
+cfg=tomllib.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+project=cfg["project_id"]
+url=urllib.parse.urlsplit(sys.argv[2])
+if not re.fullmatch(r"zipple-business-[0-9a-f]{12}",project) or url.scheme!="http" or url.hostname not in ("127.0.0.1","localhost") or url.port!=cfg["api"]["port"]:
+    raise SystemExit("Refusing mismatched disposable stack")
+print(project)
+PY
+)
 edge="supabase_edge_runtime_$project"
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
