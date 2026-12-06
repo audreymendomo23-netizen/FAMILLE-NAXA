@@ -198,3 +198,20 @@
 .loyable-shell.owner-private-shell.workspace-shell .vp-decision-dialog h3{margin:0}
 @media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .vp-decision-centre{padding:12px}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-filters button{white-space:normal;min-inline-size:0}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-list article{align-items:flex-start}}
 @media(prefers-reduced-motion:no-preference){.loyable-shell.owner-private-shell.workspace-shell .ok-content[data-owner-route]>.workspace-zone:not([hidden]){animation:vp-route-enter .16s ease-out}@keyframes vp-route-enter{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-dialog[open]{animation:vp-route-enter .16s ease-out}}
+
+/* Compact decision queue: every recommendation is reachable, without truncation. */
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;margin-block:12px;padding:12px;border:1px solid var(--owner-border);border-radius:9px;background:var(--owner-canvas)}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-summary>div{display:grid;gap:5px;min-inline-size:0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-summary small{font-size:.72rem;color:var(--owner-muted)}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-summary strong{font-size:1.2rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-summary label{margin:0;min-inline-size:0;font-size:.76rem}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-summary input{min-block-size:40px;width:100%}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-pagination{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block-start:10px;font-size:.75rem;color:var(--owner-muted)}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-pagination span{margin-inline-end:auto}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-pagination button{min-block-size:40px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-payment-summary{border-inline-start:3px solid var(--owner-accent)}
+.loyable-shell.owner-private-shell.workspace-shell .vp-payment-quote{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-payment-quote>div{padding:10px;border:1px solid var(--owner-border);border-radius:8px;background:var(--owner-canvas);min-inline-size:0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-payment-quote dt{font-size:.72rem;color:var(--owner-muted)}
+.loyable-shell.owner-private-shell.workspace-shell .vp-payment-quote dd{margin:5px 0 0;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .vp-decision-summary{grid-template-columns:minmax(0,1fr)}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-pagination span{flex-basis:100%}}

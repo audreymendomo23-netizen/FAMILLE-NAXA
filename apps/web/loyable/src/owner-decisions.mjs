@@ -5,10 +5,9 @@ export function ownerDecisions(data,{site="",today,limit}){
  if(!day(today)||!day(limit)||limit<today||!data||!["sites","units","leases","dues"].every(k=>Array.isArray(data[k]))||site&&!data.sites.some(s=>s.id===site))return null;
  const units=new Map(data.units.filter(u=>!site||u.site_id===site).map(u=>[u.id,u]));
  const leases=new Map(data.leases.filter(l=>units.has(l.unit_id)).map(l=>[l.id,l]));
- const out=[];let incomplete=false;
+ const out=[];let incomplete=false;const uncertain=new Set(),active=new Set();
  for(const d of data.dues){if(d.kind!=="rent"||!leases.has(d.lease_id))continue;if(!day(d.due_on)||!cash(d.balance)){incomplete=true;continue}if(d.due_on>=today||Number(d.balance)===0)continue;const l=leases.get(d.lease_id),u=units.get(l.unit_id);out.push({id:"rent:"+d.id,kind:"rent",unit:String(u.label??"—"),date:d.due_on,amount:Number(d.balance),route:"loyable-finance"});}
- for(const l of leases.values()){if(l.closed_at)continue;if(!day(l.starts_on)||!day(l.ends_on)||l.ends_on<l.starts_on){incomplete=true;continue}if(l.starts_on<=today&&l.ends_on>=today&&l.ends_on<=limit)out.push({id:"lease:"+l.id,kind:"lease",unit:String(units.get(l.unit_id).label??"—"),date:l.ends_on,amount:null,route:"loyable-housing"});}
- const active=new Set([...leases.values()].filter(l=>!l.closed_at&&day(l.starts_on)&&day(l.ends_on)&&l.starts_on<=today&&l.ends_on>=today).map(l=>l.unit_id));
- for(const u of units.values()){if(active.has(u.id)||[...leases.values()].some(l=>l.unit_id===u.id&&!l.closed_at&&(!day(l.starts_on)||!day(l.ends_on)||l.ends_on<l.starts_on)))continue;out.push({id:"unit:"+u.id,kind:"unit",unit:String(u.label??"—"),date:null,amount:null,route:"loyable-housing"});}
+ for(const l of leases.values()){if(l.closed_at)continue;if(!day(l.starts_on)||!day(l.ends_on)||l.ends_on<l.starts_on){incomplete=true;uncertain.add(l.unit_id);continue}if(l.starts_on<=today&&l.ends_on>=today)active.add(l.unit_id);if(l.starts_on<=today&&l.ends_on>=today&&l.ends_on<=limit)out.push({id:"lease:"+l.id,kind:"lease",unit:String(units.get(l.unit_id).label??"—"),date:l.ends_on,amount:null,route:"loyable-housing"});}
+ for(const u of units.values()){if(active.has(u.id)||uncertain.has(u.id))continue;out.push({id:"unit:"+u.id,kind:"unit",unit:String(u.label??"—"),date:null,amount:null,route:"loyable-housing"});}
  return {incomplete,items:out.sort((a,b)=>({rent:0,lease:1,unit:2}[a.kind]-{rent:0,lease:1,unit:2}[b.kind])||String(a.date??"").localeCompare(String(b.date??""))||a.id.localeCompare(b.id))};
 }
