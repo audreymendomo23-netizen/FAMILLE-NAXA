@@ -17,17 +17,17 @@ test('central first-use form rejects mismatch, sends exact request without autho
  const fill=async(confirm:string)=>{
   await form.locator('[name=phone]').fill('gr-20000000000040008000');
   await form.locator('[name=password]').fill('FixtureTemp-12345!');
-  await form.locator('[name=new_password]').fill('FixtureNew-67890!');
+  await form.locator('[name=new_password]').fill('Naxa2027');
   await form.locator('[name=confirm]').fill(confirm);
  };
  await fill('WrongConfirm-123!');
  await form.getByRole('button',{name:'Enregistrer le nouveau mot de passe'}).click();
  await expect(page.getByRole('status')).toContainText('Les mots de passe ne correspondent pas.');
  expect(calls).toHaveLength(0);
- await fill('FixtureNew-67890!');
+ await fill('Naxa2027');
  await form.getByRole('button',{name:'Enregistrer le nouveau mot de passe'}).click();
  await expect(page.locator('form[data-auth-stage="login"]')).toBeVisible();
- expect(calls).toEqual([{body:{action:'first_use',phone:'gr-20000000000040008000',password:'FixtureTemp-12345!',new_password:'FixtureNew-67890!'},auth:null}]);
+ expect(calls).toEqual([{body:{action:'first_use',phone:'gr-20000000000040008000',password:'FixtureTemp-12345!',new_password:'Naxa2027'},auth:null}]);
  await expect(page.locator('form[data-auth-stage="login"] [name=password]')).toHaveValue('');
  await expect(page.getByRole('button',{name:'Première connexion avec invitation'})).toBeVisible();
 });
@@ -52,8 +52,8 @@ test('sign-in with server-confirmed provisional credentials opens setup and keep
  await expect(setup.locator('[name=phone]')).toHaveValue('gr-20000000000040008000');
  await expect(setup.locator('[name=password]')).toHaveValue('');
  await setup.locator('[name=password]').fill('FixtureTemp-12345!');
- await setup.locator('[name=new_password]').fill('FixtureNew-67890!');
- await setup.locator('[name=confirm]').fill('FixtureNew-67890!');
+ await setup.locator('[name=new_password]').fill('Naxa2027');
+ await setup.locator('[name=confirm]').fill('Naxa2027');
  await setup.getByRole('button',{name:'Enregistrer le nouveau mot de passe'}).click();
  await expect(page.getByRole('status')).toContainText('Service de connexion indisponible');
  await expect(setup.locator('[name=password]')).toHaveValue('');
