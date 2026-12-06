@@ -653,6 +653,34 @@ jobs:
                 }catch(error){console.log('M04_AGENDA_CHECKPOINT '+checkpoint);throw error;}
                 finally{await closeBulkForm();}
               });
+              await scenario('M04 real appointment cancellation and no-show terminal states',async()=>{
+                let checkpoint='open';
+                try{
+                  for(const [idx,status,label] of [[0,'cancelled','Annulé'],[1,'no_show','Absent']]){
+                    checkpoint='create '+status;
+                    const dialog=await openBulkForm('agenda','Nouveau rendez-vous');
+                    await dialog.getByLabel('Nom / référence du client').fill('QA Bulk agenda '+status);
+                    await dialog.getByLabel('Prestation (nom ou code)').fill('Prestation recette');
+                    const starts=new Date(Date.now()+(50+idx)*86400000),ends=new Date(starts.getTime()+3600000);
+                    const local=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+                    await dialog.getByLabel('Début',{exact:true}).fill(local(starts));
+                    await dialog.getByLabel('Fin',{exact:true}).fill(local(ends));
+                    const event=await apply('appointment.created',()=>dialog.getByRole('button',{name:'Enregistrer',exact:true}).click());
+                    const id=event.aggregate_id;
+                    const record=page.locator('[data-appointment-id="'+id+'"]');
+                    const button=record.getByRole('button',{name:label,exact:true});
+                    await button.waitFor();assert.equal(await button.isDisabled(),true);
+                    checkpoint='transition '+status;
+                    await record.getByLabel('Motif obligatoire (3 à 500 caractères)').fill('Recette terminale '+status);
+                    await apply('appointment.status_changed',()=>button.click());
+                    assert.equal(await count('ns_appointments','id=eq.'+id+'&status=eq.'+status),1);
+                    checkpoint='terminal '+status;
+                    await page.locator('[data-appointment-id="'+id+'"][data-appointment-status="'+status+'"][data-appointment-confirmed="true"]').waitFor();
+                    assert.equal(await record.locator('.activity-transition').count(),0);
+                  }
+                }catch(error){console.log('M04_TERMINAL_CHECKPOINT '+checkpoint);throw error;}
+                finally{await closeBulkForm();}
+              });
               await scenario('M05 real dedicated pressing ticket from receipt to pickup',async()=>{
                 let checkpoint='open';
                 try{
@@ -710,15 +738,21 @@ jobs:
                   await request('subscription_list',()=>panel.getByRole('button',{name:'Consulter mon abonnement',exact:true}).click());
                   for(const [channel,months] of [['mtn_momo','1'],['orange_money','12']]){
                     checkpoint='quote '+channel;
-                    const form=panel.locator('form');
+                    const form=panel.locator('form').filter({has:panel.getByRole('button',{name:'Obtenir le montant et la destination',exact:true})});
                     await form.waitFor();
+                    checkpoint='quote form '+channel;
                     const selects=form.locator('select');
                     assert.equal(await selects.count(),3);
                     await selects.nth(0).selectOption('ACCESS');
                     await selects.nth(1).selectOption(months);
                     await selects.nth(2).selectOption(channel);
+                    assert.equal(await selects.nth(0).inputValue(),'ACCESS');
+                    assert.equal(await selects.nth(1).inputValue(),months);
+                    assert.equal(await selects.nth(2).inputValue(),channel);
+                    checkpoint='quote receipt '+channel;
                     const q=await request('subscription_create',()=>form.getByRole('button',{name:'Obtenir le montant et la destination',exact:true}).click());
                     const intent=q.subscription_result;
+                    checkpoint='quote contents '+channel;
                     assert.equal(intent.status,'pending');assert.equal(intent.channel,channel);assert.equal(Number(intent.months),Number(months));assert.ok(intent.amount_xaf>0);
                     assert.equal(intent.beneficiary,'REPLAY ONLY');
                     checkpoint='cancel consent '+channel;
@@ -728,7 +762,12 @@ jobs:
                     assert.equal(await cancel.isEnabled(),true);
                     const c=await request('subscription_cancel',()=>cancel.click());
                     assert.equal(c.subscription_result.id,intent.id);assert.equal(c.subscription_result.status,'cancelled');
+                    checkpoint='cancel settlement '+channel;
+                    await cancel.waitFor({state:'detached'});
                     await form.waitFor();
+                    const persisted=await success(base+'/rest/v1/ns_subscription_intents?select=status,months,channel&id=eq.'+intent.id+'&org_id=eq.'+f.org.id,undefined,admin,admin,'GET');
+                    assert.equal(persisted.length,1);assert.equal(persisted[0].status,'cancelled');
+                    assert.equal(Number(persisted[0].months),Number(months));assert.equal(persisted[0].channel,channel);
                   }
                   checkpoint='no paid entitlement';
                   const paid=await success(base+'/rest/v1/ns_subscriptions?select=org_id&org_id=eq.'+f.org.id,undefined,admin,admin,'GET');
