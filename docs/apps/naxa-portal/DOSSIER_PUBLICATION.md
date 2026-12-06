@@ -108,3 +108,23 @@ La consultation de la preview 3c9b60ee confirme les neuf références médias de
 ### 07/12/2026 — Preuve finale et obstacle DNS
 
 Le run 47714599585 confirme 226/226 contrôles d'intégrité de la baseline, 9 vues et 3 compositions. Les deux origines publiques ne correspondent pas à la version qualifiée (0/13 chacune). Le run de diagnostic DNS 47717975094, artefact 16016098665, établit que l'apex naxa.cm n'a pas de réponse A/CNAME chez deux résolveurs, www est NXDOMAIN, et HTTPS échoue avant connexion. Les origines pages.dev répondent HTTP 200 avec TLS valide. L'accès au tableau de bord Cloudflare par automatisation n'a pas démarré faute de crédit; aucun changement effectué. Vérifier l'état de zone et le rattachement du domaine personnalisé via Pages, identifier le déploiement de rollback, conserver les MX/TXT, puis configurer et vérifier DNS/TLS seulement en cohérence avec la décision de publication. Le dossier ne vaut pas levée de garde; les neuf réserves restent ouvertes.
+
+
+### 07/12/2026 — Bordereau de reprise opérationnelle (aucune approbation implicite)
+
+Révision des contenus à examiner : 219b4719775467ec215e76b45ec98d5bffaeb0e5 ; preview https://3c9b60ee.naxa-portal.pages.dev/ ; preuves 47710497139 et 47714599585. L'accord général de publication est déjà enregistré : ne pas le redemander. Les justificatifs spécifiques suivants restent nécessaires. Chaque preuve doit identifier le responsable, la date, le périmètre exact, le résultat et une référence consultable; conserver les réserves éventuelles.
+
+| Lot à traiter en parallèle | Livrable minimal vérifiable | Preuve actuelle |
+|---|---|---|
+| Identité et textes | Identité effective, statut réel de constitution, adresse et mentions relues; aucune immatriculation supposée | null |
+| Droits médias | Registre d'autorisations/licences des actifs distribués, y compris source hero et captures; exclure/remplacer les actifs non autorisés après décision et requalification | non attestés |
+| Direction artistique | Revue de la preview exacte, acceptation/rejet explicites des badges dev, logos fictifs et écrans de démonstration | null |
+| Langues | Relecture humaine EN/Fulfulde et AR/RTL; inventaire de la couverture effective et corrections si requises | deux approbations nulles |
+| Support et démos | Parcours approuvé et preuve de réception/réponse sur canal officiel; données de test exclusivement | null |
+| Accessibilité/performance | Procès-verbal manuel clavier, lecteur d'écran, contraste et réseau/appareil représentatifs; compléter les résultats axe déjà acquis | null |
+| Cloudflare | Identifiant et branche du déploiement production actuel, identifiant de rollback, état Custom domains, export ciblé de configuration sans secrets; plan d'exécution après levée de garde | null |
+| Admission produits | Manifestes conformes et signés par responsables autorisés, origines et clés publiques de confiance, vérification des preuves; registre actuel vide | 0/13 |
+
+**Reprise Cloudflare en lecture seule** : ouvrir https://dash.cloudflare.com/ avec le compte existant, puis Workers & Pages > naxa-portal > Deployments (identifier production et rollback) et Custom domains (état naxa.cm et www). Ouvrir ensuite zone naxa.cm > DNS > Records, relever uniquement les enregistrements web concernés et préserver MX/TXT. Ne cliquer ni sur Promote, ni Rollback, ni Add custom domain avant vérification des conditions et décision de bascule. Ne communiquer aucun secret/API token. Cette inspection peut être menée pendant la collecte des autres preuves; elle ne justifie pas de rendre l'ancienne version publique sur le domaine personnalisé.
+
+**Contrôle contradictoire** : publication-status.json confirme sept approbations nulles et accord général présent; release-registry.json contient authorizedOrigins=[], trustedKeys={}, revoked=[], manifests=[]. Les autorisations antérieures retrouvées concernent la refonte et le déploiement, non les attestations particulières. Aucun nouveau justificatif n'a été identifié. Le diagnostic DNS 47717975094 est réussi en tant que mesure, non en tant que réparation. Ne pas modifier les fichiers de garde sur la base de ce bordereau.
