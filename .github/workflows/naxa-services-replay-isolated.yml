@@ -694,6 +694,47 @@ jobs:
                   await dialog.waitFor({state:'hidden'});
                 }finally{await closeBulkForm();}
               });
+              await scenario('M14 real subscription UI quote and cancellation without payment',async()=>{
+                let checkpoint='open';
+                try{
+                  await page.locator('[data-module-id="organization"]').click();
+                  const panel=page.locator('.module-main-card').filter({has:page.getByRole('heading',{name:'Abonnement et règlement',exact:true})});
+                  const request=async(action,click)=>{
+                    const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/functions/v1/naxa-services-auth')&&r.request().method()==='POST'&&r.request().postDataJSON()?.action===action,{timeout:25000}),click()]);
+                    assert.equal(r.status(),200,action);return await r.json();
+                  };
+                  checkpoint='access';
+                  const access=await request('subscription_access',()=>panel.getByRole('button',{name:'Vérifier les droits payés',exact:true}).click());
+                  assert.equal(access.subscription_access.paid_access,false);
+                  checkpoint='list';
+                  await request('subscription_list',()=>panel.getByRole('button',{name:'Consulter mon abonnement',exact:true}).click());
+                  for(const [channel,months] of [['mtn_momo','1'],['orange_money','12']]){
+                    checkpoint='quote '+channel;
+                    const form=panel.locator('form');
+                    await form.waitFor();
+                    const selects=form.locator('select');
+                    assert.equal(await selects.count(),3);
+                    await selects.nth(0).selectOption('ACCESS');
+                    await selects.nth(1).selectOption(months);
+                    await selects.nth(2).selectOption(channel);
+                    const q=await request('subscription_create',()=>form.getByRole('button',{name:'Obtenir le montant et la destination',exact:true}).click());
+                    const intent=q.subscription_result;
+                    assert.equal(intent.status,'pending');assert.equal(intent.channel,channel);assert.equal(Number(intent.months),Number(months));assert.ok(intent.amount_xaf>0);
+                    assert.equal(intent.beneficiary,'REPLAY ONLY');
+                    checkpoint='cancel consent '+channel;
+                    const cancel=panel.getByRole('button',{name:'Abandonner la demande non payée',exact:true});
+                    await cancel.waitFor();assert.equal(await cancel.isDisabled(),true);
+                    await panel.getByRole('checkbox',{name:/Je confirme n’avoir effectué aucun paiement/}).check();
+                    assert.equal(await cancel.isEnabled(),true);
+                    const c=await request('subscription_cancel',()=>cancel.click());
+                    assert.equal(c.subscription_result.id,intent.id);assert.equal(c.subscription_result.status,'cancelled');
+                    await form.waitFor();
+                  }
+                  checkpoint='no paid entitlement';
+                  const paid=await success(base+'/rest/v1/ns_subscriptions?select=org_id&org_id=eq.'+f.org.id,undefined,admin,admin,'GET');
+                  assert.equal(paid.length,0);
+                }catch(error){console.log('M14_SUBSCRIPTION_CHECKPOINT '+checkpoint);throw error;}
+              });
               await scenario('B4 real browser loyalty program, visits and single reward redemption',async()=>{
                 await nav('Clients & fidélité');
                 const panel=page.getByRole('region',{name:'B4 fidélité'});
@@ -2028,6 +2069,8 @@ jobs:
             await act('logout',{device:pendingFixture.device},pendingAuth.access_token);
             pass('Bulk B real stage retry immutable UUID/time, no confirmed clock, foreign/modified/expired/missing GPS denied');
             await runB4({fixture,login,json,success,base,anon,admin,pass});
+            await rest('ns_subscription_destinations',{channel:'mtn_momo',merchant_code:'123456',beneficiary:'REPLAY ONLY',destination_reference:'237690000072',active:true});
+            await rest('ns_subscription_destinations',{channel:'orange_money',merchant_code:'654321',beneficiary:'REPLAY ONLY',destination_reference:'REPLAYOM001',active:true});
             const browserFailures=await browserReplay(await fixture('WEB'));
             let r=await upload(A,a.access_token);assert.ok(r.ok,'own Storage upload HTTP '+r.status);
             r=await read(A,a.access_token);assert.ok(r.ok,'own Storage read HTTP '+r.status);assert.deepEqual(Buffer.from(await r.arrayBuffer()),png);
@@ -2077,11 +2120,9 @@ jobs:
             }
             pass('real subordinate roles: no organization offline grant, no widening workstation scope, foreign site denied');
 
-            await rest('ns_subscription_destinations',{channel:'mtn_momo',merchant_code:'123456',beneficiary:'REPLAY ONLY',destination_reference:'237690000072',active:true});
             const intent=await act('subscription_create',{plan_code:'ACCESS',months:1,channel:'mtn_momo'},a.access_token);
             assert.equal(intent.status,200);assert.equal(intent.data.subscription_result.status,'pending');assert.ok(intent.data.subscription_result.amount_xaf>0);
             assert.equal((await act('subscription_cancel',{intent_id:intent.data.subscription_result.id,not_paid:true},a.access_token)).data.subscription_result.status,'cancelled');
-            await rest('ns_subscription_destinations',{channel:'orange_money',merchant_code:'654321',beneficiary:'REPLAY ONLY',destination_reference:'REPLAYOM001',active:true});
             const orangeBody={plan_code:'ACCESS',months:1,channel:'orange_money'};
             const orange=await act('subscription_create',orangeBody,a.access_token);
             assert.equal(orange.status,200);assert.equal(orange.data.subscription_result.status,'pending');
