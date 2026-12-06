@@ -5,7 +5,7 @@ const browser=await chromium.launch({headless:true});
 const origin='http://127.0.0.1:4182';
 try{
  const ctx=await browser.newContext({serviceWorkers:'block'}),page=await ctx.newPage();
- let authorized=true,created=0,nativeCreates=0,requestId='';
+ let authorized=true,created=0,nativeCreates=0,requestId='',nativeDelay=true,releaseNative;const nativeGate=new Promise(resolve=>{releaseNative=resolve});
  const token='e30.'+Buffer.from(JSON.stringify({exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.fixture';
  await page.route('https://idupfjbkwjcavyisxteo.supabase.co/**',async route=>{
   const req=route.request(),p=new URL(req.url()).pathname;
@@ -18,7 +18,7 @@ try{
   else if(p.endsWith('/naxa_control_dashboard'))data={role:'administrator',applications:[],accounts:[],organizations:[],decisions:[]};
   else if(p.endsWith('/naxa_control_loyable_password_allowed'))data=authorized;
   else if(p.endsWith('/naxa-control-client-provision')){
-   const b=req.postDataJSON();if(b.action!=='capabilities')nativeCreates++;
+   const b=req.postDataJSON();if(b.action!=='capabilities')nativeCreates++;else if(nativeDelay)await nativeGate;
    data={ok:true,applications:[{code:'grillad',identity:'alias'},{code:'zipple'}]};
   }else if(p.endsWith('/naxa-control-loyable-owner')){
    const b=req.postDataJSON();assert.equal(b.app,'loyable');assert.equal(b.kind,'owner');assert.equal(b.name,'Bailleur synthétique');assert.equal(b.organization,'Organisation synthétique');assert.equal(b.identity_verified,true);assert.equal(b.customer_consent,true);assert.equal(Object.hasOwn(b,'site'),false);created++;requestId=b.request_id;
@@ -34,10 +34,13 @@ try{
  await page.getByLabel('Mot de passe',{exact:true}).fill('Synthetic-only-123');
  await page.getByRole('button',{name:'Se connecter',exact:true}).click();
  await page.getByRole('button',{name:'Créer un compte client',exact:true}).click();
- const panel=page.locator('section').filter({has:page.getByRole('heading',{name:'Création de comptes clients',exact:true})}).last();
+ const panel=page.getByRole('region',{name:'Création unifiée de comptes clients',exact:true});
+ await panel.getByRole('heading',{name:'Création de comptes clients',exact:true}).waitFor();
  const selector=panel.getByLabel('Application',{exact:true});
  await selector.locator('option[value=loyable]').waitFor({state:'attached'});
- assert.equal(await selector.locator('option[value=zipple]').count(),1);
+ assert.equal(await selector.locator('option[value=zipple]').count(),0,'LOYABLE must resolve before the unrelated adapter');
+ nativeDelay=false;releaseNative();
+ await selector.locator('option[value=zipple]').waitFor({state:'attached'});
  assert.equal(await selector.locator('option[value=grillad]').count(),1);
  await selector.selectOption('loyable');
  await panel.getByLabel('Nom du bailleur').fill('Bailleur synthétique');
@@ -53,8 +56,10 @@ try{
  await panel.getByRole('button',{name:'Vérifier',exact:true}).click();
  await panel.getByText('Création confirmée. Aucun mot de passe déjà émis ne peut être récupéré ici.').waitFor();
  authorized=false;
+ const deniedCapability=page.waitForResponse(r=>r.url().endsWith('/naxa_control_loyable_password_allowed')&&r.request().method()==='POST');
  await page.reload();
  await page.getByRole('button',{name:'Créer un compte client',exact:true}).click();
+ await deniedCapability;
  await panel.getByLabel('Application',{exact:true}).locator('option[value=zipple]').waitFor({state:'attached'});
  assert.equal(await panel.getByLabel('Application',{exact:true}).locator('option[value=loyable]').count(),0);
  assert.equal(created,1);console.log('MY_NAXA_LOYABLE_UNIFIED_CREATION_PASS');
