@@ -780,3 +780,7 @@ Run 47698035207 terminal : EDGE/caméra SUCCESS, API26/35 FAILURE au contrôle d
 
 ### 6 décembre 2026 — contrôle de reprise à périmètre constant
 [47700389261](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47700389261) sur 0c80ae8 : 4/4 jobs queued au dernier contrôle, aucune preuve nouvelle. Ne pas relancer une campagne déjà en file, ni modifier encore le SDK sans journal d'échec. Les preuves EDGE/caméra du précédent run restent acquises dans leur périmètre ; API26/35 et qualification physique/hébergée restent ouvertes. Aucun changement code ni nouveau chantier SECURITY dans cette passe.
+
+
+### 6 décembre 2026 — contrôle terminal partiel du rejeu libpulse
+[47700389261](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47700389261) sur 0c80ae85 : 2 SUCCESS (camera-lab et edge-lab), 2 IN_PROGRESS (API26/35), 0 échec au relevé. Aucun correctif supplémentaire ni rejeu redondant tant que les résultats instrumentés ne sont pas terminaux ; aucune preuve physique/hébergée anticipée. Périmètre initial conservé.
