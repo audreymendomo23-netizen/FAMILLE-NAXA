@@ -1,10 +1,9 @@
-import {mountLuciole} from './luciole.mjs';
 import {orbitPoint,orbitRadii,clamp} from './living-geometry.mjs';
 const NS='http://www.w3.org/2000/svg';
 const svg=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el;};
 export function mountLiving({reduced}){
  const root=document.documentElement, paused=()=>reduced.matches||root.classList.contains('motion-paused')||document.hidden;
- mountLuciole({reduced});
+
  const stage=document.querySelector('.living-orbit');
  if(!stage)return;
  const field=stage.querySelector('.living-field'),wires=stage.querySelector('.living-wires'),nodes=[...stage.querySelectorAll('[data-orbit-node]')],core=stage.querySelector('.living-core');
