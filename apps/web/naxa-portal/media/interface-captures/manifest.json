@@ -121,6 +121,25 @@
       "approved": true,
       "reviewArtifact": 16007260559,
       "reviewRun": 47694674825
+    },
+    "jobly": {
+      "file": "media/interface-captures/jobly.webp",
+      "kind": "local-preview",
+      "fixture": true,
+      "view": "offers",
+      "source": "kenzimayaka-glitch/Jobly/app/jobs/page.tsx",
+      "revision": "008e5a783f128bc056db7421debd553646254f8f",
+      "sha256": "75b2d0165dea2b4445eccfac908c952f026565cfed59cac40a1ee27fca29da05",
+      "originalSha256": "51c35406853fb5618839cc49cacc78210d984e38c2f1f965f17e5190e512f31b",
+      "originalBytes": 295748,
+      "captureResolution": "native",
+      "quality": 90,
+      "bytes": 95252,
+      "width": 1920,
+      "height": 1080,
+      "approved": true,
+      "reviewArtifact": 16007260559,
+      "reviewRun": 47694674825
     }
   }
 }
