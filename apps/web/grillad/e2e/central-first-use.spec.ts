@@ -11,7 +11,7 @@ test('central first-use form rejects mismatch, sends exact request without autho
  });
  await page.goto('/');
  await page.getByRole('combobox',{name:'Langue'}).selectOption('fr');
- await page.getByRole('button',{name:'Créer un nouveau mot de passe',exact:true}).click();
+ await page.getByRole('button',{name:'Première connexion — compte My NAXA',exact:true}).click();
  const form=page.locator('form[data-auth-stage="first_use"]');
  await expect(form).toBeVisible();
  const fill=async(confirm:string)=>{
@@ -22,7 +22,7 @@ test('central first-use form rejects mismatch, sends exact request without autho
  };
  await fill('WrongConfirm-123!');
  await form.getByRole('button',{name:'Enregistrer le nouveau mot de passe'}).click();
- await expect(page.getByRole('status')).toContainText('Vérifiez');
+ await expect(page.getByRole('status')).toContainText('Les mots de passe ne correspondent pas.');
  expect(calls).toHaveLength(0);
  await fill('FixtureNew-67890!');
  await form.getByRole('button',{name:'Enregistrer le nouveau mot de passe'}).click();
@@ -30,4 +30,32 @@ test('central first-use form rejects mismatch, sends exact request without autho
  expect(calls).toEqual([{body:{action:'first_use',phone:'gr-20000000000040008000',password:'FixtureTemp-12345!',new_password:'FixtureNew-67890!'},auth:null}]);
  await expect(page.locator('form[data-auth-stage="login"] [name=password]')).toHaveValue('');
  await expect(page.getByRole('button',{name:'Première connexion avec invitation'})).toBeVisible();
+});
+
+test('sign-in with server-confirmed provisional credentials opens setup and keeps only identifier',async({page})=>{
+ const endpoint='https://fixture-grillad.supabase.co/functions/v1/grillad';
+ await page.route(endpoint,async route=>{
+  const req=route.request(),cors={'access-control-allow-origin':'*','access-control-allow-headers':'apikey,content-type,authorization','access-control-allow-methods':'POST,OPTIONS'};
+  if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers:cors});return}
+  const body=req.postDataJSON();
+  if(body.action==='login'){await route.fulfill({status:403,headers:cors,json:{error:'ACCOUNT_SETUP_REQUIRED'}});return}
+  await route.fulfill({status:503,headers:cors,json:{error:'SERVICE_UNAVAILABLE'}});
+ });
+ await page.goto('/');
+ await page.getByRole('combobox',{name:'Langue'}).selectOption('fr');
+ const login=page.locator('form[data-auth-stage="login"]');
+ await login.locator('[name=phone]').fill('gr-20000000000040008000');
+ await login.locator('[name=password]').fill('FixtureTemp-12345!');
+ await login.getByRole('button',{name:'Se connecter',exact:true}).click();
+ const setup=page.locator('form[data-auth-stage="first_use"]');
+ await expect(setup).toBeVisible();
+ await expect(setup.locator('[name=phone]')).toHaveValue('gr-20000000000040008000');
+ await expect(setup.locator('[name=password]')).toHaveValue('');
+ await setup.locator('[name=password]').fill('FixtureTemp-12345!');
+ await setup.locator('[name=new_password]').fill('FixtureNew-67890!');
+ await setup.locator('[name=confirm]').fill('FixtureNew-67890!');
+ await setup.getByRole('button',{name:'Enregistrer le nouveau mot de passe'}).click();
+ await expect(page.getByRole('status')).toContainText('Service de connexion indisponible');
+ await expect(setup.locator('[name=password]')).toHaveValue('');
+ await expect(setup).toBeVisible();
 });
