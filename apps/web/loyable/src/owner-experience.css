@@ -537,13 +537,34 @@
 .loyable-shell.owner-private-shell .vp-owner-count>span{grid-area:1/1}
 .loyable-shell.owner-private-shell .vp-owner-count::before{content:attr(data-count-final);grid-area:1/1;visibility:hidden;pointer-events:none}
 
-/* Owner theme reveal: captured old/new frames keep the layout and state intact. */
+
+/* Lamp-driven light change and ambient depth. No change to business data or layout. */
+.vp-light-veil{position:fixed;inset:0;z-index:9999;pointer-events:none;background:radial-gradient(circle at var(--vp-light-x) var(--vp-light-y),#302718 0%,#080b12 28%,#030509 78%)}
+.loyable-shell.owner-private-shell .vp-lamp-toggle{position:relative;display:grid;place-items:center;overflow:visible;min-width:44px;min-height:44px;padding:2px;color:var(--owner-ink)}
+.vp-lamp-swing{transform-origin:18px 0;transform-box:view-box}
+.vp-lamp-glass{fill:#ffdc83;filter:drop-shadow(0 0 6px #ffcc5e)}
+.vp-lamp-filament{color:#976523}
+html[data-theme=dark] .vp-lamp-glass{fill:#435169;filter:none}
+html[data-theme=dark] .vp-lamp-filament{color:#a8b9cf}
+html[data-owner-theme-transition=active] .vp-lamp-swing{animation:vp-lamp-swing 760ms ease-in-out both}
+html[data-owner-light-phase=dimming] .vp-lamp-glass{animation:vp-lamp-dim 310ms ease-out both}
+html[data-owner-light-phase=relighting] .vp-lamp-glass{animation:vp-lamp-relight 370ms ease-out both}
+@keyframes vp-lamp-swing{0%,100%{transform:rotate(0)}20%{transform:rotate(-16deg)}48%{transform:rotate(10deg)}70%{transform:rotate(-5deg)}85%{transform:rotate(2deg)}}
+@keyframes vp-lamp-dim{to{filter:none;opacity:.45}}
+@keyframes vp-lamp-relight{from{opacity:.45}to{opacity:1}}
+.loyable-shell.owner-private-shell .vp-selfie-video{display:block;width:min(100%,320px);aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--owner-canvas)}
+.loyable-shell.owner-private-shell .ok-content{isolation:isolate}
+.loyable-shell.owner-private-shell .vp-ambient-bubbles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
- html[data-owner-theme-transition="active"]::view-transition-group(root){animation:none}
- html[data-owner-theme-transition="active"]::view-transition-old(root){animation:none;mix-blend-mode:normal;z-index:1}
- html[data-owner-theme-transition="active"]::view-transition-new(root){animation:vp-theme-circle 760ms cubic-bezier(.22,.61,.36,1) both;mix-blend-mode:normal;z-index:2}
- html[data-owner-theme-transition="active"]::view-transition-image-pair(root){isolation:isolate}
- @keyframes vp-theme-circle{from{clip-path:circle(0px at var(--vp-theme-x) var(--vp-theme-y))}to{clip-path:circle(var(--vp-theme-radius) at var(--vp-theme-x) var(--vp-theme-y))}}
+ .loyable-shell.owner-private-shell [data-owner-reveal=seen] .vp-trend-bar{animation:vp-bar-fill 1150ms cubic-bezier(.22,.61,.36,1) both}
+ .loyable-shell.owner-private-shell [data-owner-reveal=seen] .vp-kpi-spark polyline{stroke-dasharray:1;animation:vp-line-draw 1150ms cubic-bezier(.22,.61,.36,1) both}
+ .loyable-shell.owner-private-shell [data-owner-reveal=seen] progress::-webkit-progress-value{transform-origin:left;animation:vp-progress-fill 1150ms cubic-bezier(.22,.61,.36,1) both}
+ html[dir=rtl] .loyable-shell.owner-private-shell [data-owner-reveal=seen] progress::-webkit-progress-value{transform-origin:right}
+ .loyable-shell.owner-private-shell [data-owner-reveal=seen] progress::-moz-progress-bar{transform-origin:left;animation:vp-progress-fill 1150ms cubic-bezier(.22,.61,.36,1) both}
+ .loyable-shell.owner-private-shell .ok-nav a{transition:background-color .22s ease,color .22s ease,box-shadow .22s ease}
+ .loyable-shell.owner-private-shell .vp-heading-actions button:active,.loyable-shell.owner-private-shell .vp-profile-trigger:active{transform:scale(.98)}
+ @keyframes vp-bar-fill{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes vp-line-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes vp-progress-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
-html[data-owner-theme-transition="active"]::view-transition{pointer-events:none}
-@media(prefers-reduced-motion:reduce){html[data-owner-theme-transition="active"]::view-transition-new(root),html[data-owner-theme-transition="active"]::view-transition-old(root){animation:none!important}}
+@media(prefers-reduced-motion:reduce){.vp-light-veil,.vp-ambient-bubbles{display:none!important}.vp-lamp-swing,.vp-lamp-glass{animation:none!important}}

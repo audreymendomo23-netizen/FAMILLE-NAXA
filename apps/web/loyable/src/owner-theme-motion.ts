@@ -1,26 +1,18 @@
-// Visual-only, same-document theme switch. No navigation, network or persistence changes.
-type Transition={ready:Promise<void>,finished:Promise<void>,updateCallbackDone:Promise<void>,skipTransition:()=>void};
-let active:Transition|null=null;
+// Lamp-driven ambient lighting. The exact theme state commits once, under the short dimming veil.
+let active:(()=>void)|null=null;
 export function revealOwnerTheme(anchor:HTMLElement,commit:()=>void){
- const root=document.documentElement;
- const doc=document as Document&{startViewTransition?:(update:()=>void)=>Transition};
- const reduced=matchMedia("(prefers-reduced-motion: reduce)");
- // A rapid second toggle must still commit the requested theme, not be ignored.
- if(active){active.skipTransition();active=null;root.removeAttribute("data-owner-theme-transition");commit();return}
- if(reduced.matches||document.hidden||typeof doc.startViewTransition!=="function"){commit();return}
+ const root=document.documentElement,reduced=matchMedia("(prefers-reduced-motion: reduce)");
+ active?.();
+ if(reduced.matches||document.hidden||typeof Element.prototype.animate!=="function"){commit();return}
  const r=anchor.getBoundingClientRect(),x=Math.max(0,Math.min(innerWidth,r.left+r.width/2)),y=Math.max(0,Math.min(innerHeight,r.top+r.height/2));
- const radius=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+2;
- root.style.setProperty("--vp-theme-x",x+"px");root.style.setProperty("--vp-theme-y",y+"px");root.style.setProperty("--vp-theme-radius",radius+"px");
- root.dataset.ownerThemeTransition="active";
- let committed=false;
+ const veil=document.createElement("div");veil.className="vp-light-veil";veil.setAttribute("aria-hidden","true");veil.style.setProperty("--vp-light-x",x+"px");veil.style.setProperty("--vp-light-y",y+"px");
+ root.dataset.ownerThemeTransition="active";root.dataset.ownerLightPhase="dimming";document.body.append(veil);
+ let committed=false,closed=false,timer=0,guard=0;let animation:Animation|undefined;
  const update=()=>{if(!committed){committed=true;commit()}};
- let transition:Transition;
- try{transition=doc.startViewTransition(update)}catch{root.removeAttribute("data-owner-theme-transition");update();return}
- active=transition;
- const stop=()=>{if(reduced.matches||document.hidden)transition.skipTransition()};
- reduced.addEventListener("change",stop);document.addEventListener("visibilitychange",stop);
- transition.ready.catch(()=>{});
- transition.updateCallbackDone.catch(()=>{});
- const cleanup=()=>{reduced.removeEventListener("change",stop);document.removeEventListener("visibilitychange",stop);if(active===transition){active=null;root.removeAttribute("data-owner-theme-transition");for(const name of ["--vp-theme-x","--vp-theme-y","--vp-theme-radius"])root.style.removeProperty(name)}};
- transition.finished.then(cleanup,cleanup);
+ const finish=()=>{if(closed)return;closed=true;clearTimeout(timer);clearTimeout(guard);animation?.cancel();update();veil.remove();reduced.removeEventListener("change",stop);document.removeEventListener("visibilitychange",stop);if(active===finish){active=null;delete root.dataset.ownerThemeTransition;delete root.dataset.ownerLightPhase}};
+ const stop=()=>{if(reduced.matches||document.hidden)finish()};
+ active=finish;reduced.addEventListener("change",stop);document.addEventListener("visibilitychange",stop);
+ animation=veil.animate([{opacity:0},{opacity:.94,offset:.43},{opacity:.94,offset:.52},{opacity:0}],{duration:680,easing:"ease-in-out",fill:"both"});
+ timer=window.setTimeout(()=>{update();root.dataset.ownerLightPhase="relighting"},310);
+ guard=window.setTimeout(finish,850);animation.finished.then(finish,finish);
 }
