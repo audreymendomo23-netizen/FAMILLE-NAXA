@@ -7,6 +7,7 @@ const origin=process.env.CONTROL_BROWSER_ORIGIN??'http://127.0.0.1:4175';
 const dual=process.env.CONTROL_DUAL_WORKSPACE==='true';
 const passwordOnly=process.env.CONTROL_PASSWORD_ONLY==='true';
 const scopedCandidate=process.env.CONTROL_SCOPED_STAFF_CANDIDATE==='true';
+const scopedPasswordOnly=scopedCandidate&&process.env.CONTROL_SCOPED_PASSWORD_ONLY==='true';
 try{
  const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),page=await ctx.newPage();
  const app='30000000-0000-4000-8000-000000000001',generation='40000000-0000-4000-8000-000000000001',factor='50000000-0000-4000-8000-000000000001';
@@ -19,7 +20,7 @@ try{
   if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers});return;}
   let status=200,data={};
   if(p.endsWith('/token')){actor=b.email.startsWith('admin')?'admin':scopedCandidate&&b.email.startsWith('finance')?'finance':scopedCandidate&&b.email.startsWith('support')?'support':'staff';if(actor==='staff'&&b.password!==(state==='ready'?personal:temporary))status=403;else data={access_token:actor+'-fixture'};}
-  else if(p.endsWith('/naxa_control_password_status'))data=actor==='admin'?{state:'legacy',mfa_required:!passwordOnly}:{state,mfa_required:actor!=='staff',generation};
+  else if(p.endsWith('/naxa_control_password_status'))data=actor==='admin'?{state:'legacy',mfa_required:!passwordOnly}:{state,mfa_required:actor!=='staff'&&!scopedPasswordOnly,generation};
   else if(p.endsWith('/naxa_control_mfa_enrollment_allowed'))data=actor!=='staff';
   else if(p.endsWith('/user'))data={factors:[{id:factor,status:'verified',factor_type:'totp',friendly_name:'Fixture'}]};
   else if(p.endsWith('/challenge'))data={id:factor};
@@ -144,7 +145,7 @@ try{
   console.log('MY_NAXA_SCOPED_STAFF_CANDIDATE_QUEUE_BROWSER_PASS');
   await page.getByRole('button',{name:'Déconnexion',exact:true}).click();
   await login('finance@example.invalid',personal);
-  await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();
+  if(!scopedPasswordOnly){await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();}
   await page.getByText('Formule fixture',{exact:true}).waitFor();
   for(const name of ['Comptes internes','Livechat','Tickets','Compliance','Créer un compte client'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),0);
   await page.getByRole('button',{name:'Abonnements',exact:true}).click();await page.getByText('Organisation fixture',{exact:true}).waitFor();
@@ -153,7 +154,7 @@ try{
   await page.getByRole('button',{name:'Commissions BA',exact:true}).click();await page.getByText('300',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Déconnexion',exact:true}).click();
   await login('support@example.invalid',personal);
-  await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();
+  if(!scopedPasswordOnly){await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();}
   await page.getByRole('heading',{name:'Conversations du portail NAXA.CM'}).waitFor();
   for(const name of ['Comptes internes','Paiements','Diagnostic abonnements','Commissions BA','Compliance'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),0);
   await page.getByRole('list',{name:'Conversations'}).getByRole('button').click();
@@ -162,6 +163,8 @@ try{
   await page.getByRole('button',{name:'Traiter',exact:true}).click();await page.getByLabel('Motif').fill('Qualification ticket fixture');
   await page.getByRole('button',{name:'Confirmer',exact:true}).click();await page.getByText('Ticket actualisé.',{exact:true}).waitFor();assert.equal(ticketState,'in_progress');
   await page.getByRole('button',{name:'Récupération',exact:true}).click();await page.getByText('email',{exact:true}).waitFor();
+  assert.equal(verified,scopedPasswordOnly?1:3);
+  if(scopedPasswordOnly){assert.equal(await page.getByLabel('Code de sécurité').count(),0);console.log('MY_NAXA_SCOPED_STAFF_PASSWORD_ONLY_BROWSER_PASS');}
   console.log('MY_NAXA_SCOPED_STAFF_BUSINESS_BROWSER_PASS');
  }
  console.log('MANAGED_STAFF_BROWSER_PASS: forced password change, staff scope, admin MFA and restricted release');
