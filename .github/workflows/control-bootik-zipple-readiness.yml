@@ -1,0 +1,16 @@
+name: CONTROL — Bootik and Zipple readiness
+on:
+  push:
+    branches: [work/naxa-control-20261203]
+    paths: ['docs/naxa-control/integration/client-access-reset/bootik-zipple-readiness*','.github/workflows/control-bootik-zipple-readiness.yml']
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test docs/naxa-control/integration/client-access-reset/bootik-zipple-readiness.test.mjs
