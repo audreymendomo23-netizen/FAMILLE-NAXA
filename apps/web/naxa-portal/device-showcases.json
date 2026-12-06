@@ -21,6 +21,48 @@
       "approved": true,
       "reviewArtifact": 16010490037,
       "reviewRun": 47702328751
+    },
+    "jobly-offers-desktop": {
+      "id": "jobly-offers-desktop",
+      "status": "candidate",
+      "device": "desktop",
+      "slug": "jobly",
+      "sourceRepo": "kenzimayaka-glitch/Jobly",
+      "route": "/jobs",
+      "revision": "008e5a783f128bc056db7421debd553646254f8f",
+      "fixture": true,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "8920f5c1fd49c3794ed98da16c412f63f8ea9d406605dd9b2c253abf62089fae",
+      "originalSha256": "88aca24aec9f0cdb04eb8fb41373e247d8683bcc22c8b456bc956f270d47ee05",
+      "bytes": 98288,
+      "originalBytes": 342376,
+      "quality": 90,
+      "file": "media/device-screens/jobly-offers-desktop.webp",
+      "approved": true,
+      "reviewArtifact": 16010512452,
+      "reviewRun": 47703484254
+    },
+    "jobly-offer-tablet": {
+      "id": "jobly-offer-tablet",
+      "status": "candidate",
+      "device": "tablet",
+      "slug": "jobly",
+      "sourceRepo": "kenzimayaka-glitch/Jobly",
+      "route": "/jobs/demo-0?source=recruiter",
+      "revision": "008e5a783f128bc056db7421debd553646254f8f",
+      "fixture": true,
+      "width": 820,
+      "height": 1180,
+      "sha256": "d64c387afecc52bc50fe243eefd5a3d73c160f02ade5134f707b8a0b9b5dd818",
+      "originalSha256": "8d05c57a4492ce5393ef21b3f6e21b588ae5911e9bce74aeede19332fd0981ba",
+      "bytes": 61356,
+      "originalBytes": 174150,
+      "quality": 90,
+      "file": "media/device-screens/jobly-offer-tablet.webp",
+      "approved": true,
+      "reviewArtifact": 16010512452,
+      "reviewRun": 47703484254
     }
   }
 }
