@@ -1,3 +1,4 @@
+# Replay with validated immutable preview resolver, exact candidate 23cdd53c.
 name: LOYABLE — isolated Marketplace responsive review
 on:
   pull_request:
