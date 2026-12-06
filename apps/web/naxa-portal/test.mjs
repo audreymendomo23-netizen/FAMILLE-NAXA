@@ -88,7 +88,26 @@ test('every generated route adopts the institutional reference design system',as
 
 test('original photo bytes preserved; lightweight display files are traceable to approved sources',async()=>{const m=JSON.parse(await readFile(path.join(root,'media.json'),'utf8'));for(const a of m.assets.filter(a=>a.kind==='visual'))assert.deepEqual(await readFile(path.join(dist,a.file)),await readFile(path.join(root,a.file)),a.id);const hero='media/vecteezy_a-young-woman-with-glasses-her-face-overlaid-with-a-digital_69635272.jpg';assert.deepEqual(await readFile(path.join(dist,hero)),await readFile(path.join(root,hero)));for(const prefix of ['', '/en','/ar'])for(const route of [prefix+'/',prefix+'/reference-video/']){const h=await readFile(file(route),'utf8');for(const p of products){const a=m.assets.find(x=>x.id===p.slug&&x.kind==='visual');const d=JSON.parse(await readFile(path.join(dist,'media','display-manifest.json'),'utf8')).images[p.slug];const captured=JSON.parse(await readFile(path.join(dist,'media','interface-capture-manifest.json'),'utf8')).images[p.slug];const devices=JSON.parse(await readFile(path.join(dist,'media','device-showcase-manifest.json'),'utf8')).images;const desktop=Object.values(devices).find(x=>x.slug===p.slug&&x.device==='desktop');assert.ok(h.includes('src="/'+(desktop?desktop.file:captured?captured.file:a?d.file:'media/illustrations/'+p.slug+'.svg')+'"'),route+' '+p.slug);}assert.doesNotMatch(h,/srcset=|\/media\/video\//);}});
 
-test('original gallery photos are deferred with a native no-script fallback',async()=>{for(const prefix of ['', '/en','/ar']){const h=await readFile(file(prefix+'/'),'utf8');const gallery=h.match(/<div class="vr-experience">[\s\S]*?<\/main>/)?.[0];assert.ok(gallery);const tags=[...gallery.matchAll(/<img[^>]*data-original-src="[^"]+"[^>]*>/g)].map(x=>x[0]);assert.equal(tags.length,19);for(const tag of tags)assert.doesNotMatch(tag,/\ssrc=/);assert.equal([...gallery.matchAll(/<noscript><img src="\/media\//g)].length,19);}});
+test('original gallery photos are deferred with a native no-script fallback',async()=>{
+ const devices=Object.values(JSON.parse(await readFile(path.join(dist,'media','device-showcase-manifest.json'),'utf8')).images);
+ const captures=JSON.parse(await readFile(path.join(dist,'media','interface-capture-manifest.json'),'utf8')).images;
+ for(const prefix of ['', '/en','/ar']){
+  const h=await readFile(file(prefix+'/'),'utf8');
+  const gallery=h.match(/<div class="vr-experience">[\s\S]*?<\/main>/)?.[0];assert.ok(gallery);
+  let expected=19;
+  for(const [,slug] of gallery.matchAll(/data-device-showcase="([^"]+)"/g)){
+   const selected=new Set(devices.filter(a=>a.slug===slug).map(a=>a.device));
+   if(captures[slug])selected.add('desktop');
+   assert.ok(selected.size>0,slug);expected+=selected.size-1;
+  }
+  const tags=[...gallery.matchAll(/<img[^>]*data-original-src="[^"]+"[^>]*>/g)].map(x=>x[0]);
+  assert.equal(tags.length,expected,prefix);
+  for(const tag of tags)assert.doesNotMatch(tag,/\ssrc=/);
+  const sources=tags.map(tag=>tag.match(/data-original-src="([^"]+)"/)[1]);
+  const fallbacks=[...gallery.matchAll(/<noscript><img[^>]*\ssrc="(\/media\/[^"]+)"[^>]*><\/noscript>/g)].map(m=>m[1]);
+  assert.deepEqual(fallbacks,sources,prefix+' native fallback must match every deferred source in order');
+ }
+});
 
 test('all displayed photos stay within the byte budget, keep native light files and never upscale',async()=>{const sharp=(await import('sharp')).default;const policy=JSON.parse(await readFile(path.join(dist,'media','display-manifest.json'),'utf8'));assert.equal(Object.keys(policy.images).length,19);assert.equal(policy.budget,240000);for(const [id,a] of Object.entries(policy.images)){const source=await readFile(path.join(dist,a.source)),display=await readFile(path.join(dist,a.file)),dim=await sharp(display).metadata(),original=await sharp(source).metadata();assert.equal(source.length,a.sourceBytes,id);assert.equal(display.length,a.bytes,id);assert.ok(display.length<=policy.budget&&display.length<=source.length,id);assert.ok(dim.width<=original.width&&dim.height<=original.height,id);if(source.length<=policy.budget)assert.equal(a.file,a.source,id);else assert.match(a.file,/^media\/light\/.+\.webp$/,id);}});
 test('header official NAXA logo contains transparent pixels and no white background',async()=>{const sharp=(await import('sharp')).default;const rgba=await sharp(path.join(dist,'media','naxa-logo.png')).ensureAlpha().raw().toBuffer({resolveWithObject:true});let transparent=0;for(let i=3;i<rgba.data.length;i+=4)if(rgba.data[i]===0)transparent++;assert.ok(transparent>rgba.info.width*rgba.info.height*.2);for(const route of routes){const h=await readFile(file(route),'utf8');assert.match(h,/<header class="site-header"><a class="wordmark"[^>]*><img[^>]*src="\/media\/naxa-logo\.png"/);}});
