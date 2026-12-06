@@ -13,7 +13,7 @@ try{
  const app='30000000-0000-4000-8000-000000000001',generation='40000000-0000-4000-8000-000000000001',factor='50000000-0000-4000-8000-000000000001';
  const temporary='Fixture-only-Temp123!',personal='Fixture-only-Personal456!';
  let state='temporary',actor='staff',rotations=0,verified=0,logoutCount=0,workspaceCalls=0;
- const ticket='60000000-0000-4000-8000-000000000001',thread='60000000-0000-4000-8000-000000000002';let ticketState='open',replies=0;const now='2026-12-06T12:00:00Z';
+ const ticket='60000000-0000-4000-8000-000000000001',thread='60000000-0000-4000-8000-000000000002';let ticketState='open',replies=0,grantActive=false,grantRevision=null;const now='2026-12-06T12:00:00Z';
  await page.route('https://idupfjbkwjcavyisxteo.supabase.co/**',async route=>{
   const req=route.request(),p=new URL(req.url()).pathname,b=req.method()==='POST'?req.postDataJSON():null;
   const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,apikey,content-type','content-type':'application/json'};
@@ -36,7 +36,9 @@ try{
   else if(p.endsWith('/naxa_control_notifications_refresh'))data=0;
   else if(p.endsWith('/naxa_control_notifications_list'))data={items:[],unread:0};
   else if(p.endsWith('/naxa_control_regional_summary'))data=actor==='staff'?{is_manager:false,items:[]}:null;
-  else if(p.endsWith('/naxa_control_operator_list'))data=actor==='admin'?[{user_id:app,display_name:'Commercial Fixture',email:'commercial@example.invalid',active:true,role_code:'commercial',region_code:'LT'}]:[];
+  else if(p.endsWith('/naxa_control_operator_list'))data=actor==='admin'?[{user_id:app,display_name:'Commercial Fixture',email:'commercial@example.invalid',active:true,role_code:'commercial',region_code:'LT'},...(scopedCandidate&&b.p_query==='Finance Fixture'?[{user_id:thread,display_name:'Finance Fixture',email:'finance-fixture@example.invalid',active:true,role_code:'finance',region_code:'ALL',status:'active'}]:[])]:[];
+  else if(p.endsWith('/naxa_control_scoped_staff_grant_snapshot')){assert.equal(actor,'admin');assert.equal(scopedCandidate,true);assert.equal(b.p_user,thread);data={active:grantActive,eligible:true,revision:grantRevision};}
+  else if(p.endsWith('/naxa_control_scoped_staff_grant_change')){assert.equal(actor,'admin');assert.equal(b.p_user,thread);assert.deepEqual(b.p_expected,{active:grantActive,eligible:true,revision:grantRevision});assert.equal(b.p_active,!grantActive);assert.equal(b.p_reason,'Motif de qualification');grantActive=b.p_active;grantRevision=grantActive?'2026-12-06T12:00:01Z':'2026-12-06T12:00:02Z';data=true;}
   else if(p.endsWith('/naxa_control_regional_register'))data=actor==='admin'?[]:null;
   else if(p.endsWith('/naxa_control_staff_admin_snapshot'))data=actor==='admin'?{user_id:app,role:'commercial',active:true,region:'LT',territory:null,apps:[app],manager:null,mandate:null,revision:0}:null;
   else if(p.endsWith('/naxa_control_staff_admin_history'))data=actor==='admin'?[]:null;
@@ -143,6 +145,12 @@ try{
  assert.equal(rotations,1);
  if(scopedCandidate){
   console.log('MY_NAXA_SCOPED_STAFF_CANDIDATE_QUEUE_BROWSER_PASS');
+  await page.getByRole('button',{name:'Accès STAFF',exact:true}).click();
+  await page.getByLabel('Rechercher par nom, email ou identifiant').fill('Finance Fixture');await page.getByRole('button',{name:'Rechercher / actualiser',exact:true}).click();
+  await page.getByRole('button',{name:'Autorisation sans MFA',exact:true}).click();await page.getByText('Autorisation non accordée.',{exact:true}).waitFor();
+  await page.getByLabel('Motif').fill('Motif de qualification');await page.getByRole('button',{name:'Accorder l’autorisation',exact:true}).click();await page.getByText('Autorisation modifiée. Nouvelle connexion requise.',{exact:true}).waitFor();assert.equal(grantActive,true);
+  await page.getByRole('button',{name:'Autorisation sans MFA',exact:true}).click();await page.getByText('Autorisation active.',{exact:true}).waitFor();await page.getByLabel('Motif').fill('Motif de qualification');await page.getByRole('button',{name:'Retirer l’autorisation',exact:true}).click();await page.getByText('Autorisation modifiée. Nouvelle connexion requise.',{exact:true}).waitFor();assert.equal(grantActive,false);
+  console.log('MY_NAXA_SCOPED_GRANT_GOVERNANCE_BROWSER_PASS');
   await page.getByRole('button',{name:'Déconnexion',exact:true}).click();
   await login('finance@example.invalid',personal);
   if(!scopedPasswordOnly){await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();}
