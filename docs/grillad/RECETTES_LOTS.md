@@ -159,3 +159,21 @@ Révision b28c0bfa9c637b05b883a0a20fe4693f76a941bd, fichier e2e-local-real/paral
 | 20, 25 | vente site A, rapport snapshot B sans vente/article, refus explicite vendeur sur B | manager 146299107104 |
 
 Huit REC partielles ciblées par assertions complémentaires, pas de promotion automatique : 6 L,31 P,2 C conservées jusqu'au résultat terminal et à la lecture des assertions. Réception sur appareils/production et autres réserves restent distinctes. Campagne globale de non-régression 47718114386, Android native 47718114364, émulateur 47718114319, Firebase 47718114377, première connexion Web 47718114325 sur même SHA. Aucun Replay hébergé relancé.
+
+
+## Section 126.21 — Promotion sur preuves, 07/12/2026 WAT
+Révision b28c0bfa9c637b05b883a0a20fe4693f76a941bd. Jobs catalogue 146299107080, cash 146299107026 et finance-review 146299107073 SUCCESS, chacun 1 scénario PASS, grants GoTrue locaux distincts et nettoyage PASS. Le job attendance SQL 146299106889 SUCCESS, source 5d131f0ff371c68b881db2d0383bc6eb9c9c40dd. Réemploi de la preuve product-race historique 146241017769 SUCCESS sur 0603e312 : les quatre sources runner/setup/worker/verify ont les mêmes blobs sur b28c0bfa (73bc936d/eab25224/dda87312/b295df64). Réexécution du job product-race actuel encore attendue.
+
+| REC | État actualisé | Assertion ciblée attestée | Réserve restante |
+|---|---|---|---|
+| 01 | L | cinq familles distinctes et stock/vente par famille, catalogue | interface et réception |
+| 05 | L | événement tarifaire unique, auteur/date/ancien/nouveau, catalogue | réception |
+| 06 | L | refus vendeur, finance/caisse/stock identiques, aucun événement, cash | réception |
+| 07 | L | restitution stock, correction caisse/CA, auteur/date/motif et rejeu, cash | réception |
+| 09 | L | dépense unique, auteur, statut/valeur et isolation site, cash | réception |
+| 10 | L | composition incomplète, coût arrondi 367, coût historique invariant, finance-review | données réelles |
+| 26 | L | trois vendeurs distincts, trois ventes initiales, deux gagnants sur trois lors de la seconde course, stock 7 et total 7000, PostgreSQL historique | requalification SHA commun et parcours réel multi-appareils |
+| 30 | L | doublon, départ sans arrivée, distance, site refusé, minuit et correction, PostgreSQL | GPS/photo physiques |
+| 33 | L | préparation et vente des cinq familles, CA 6000, clôture zéro écart, catalogue | réception ergonomique/physique |
+
+Neuf promotions P→L (six nouvelles assertions de catalogue/cash, trois preuves réutilisées finance/pointage/concurrence). Bilan actuel **15 L,22 P,2 C**, 39 REC sans changement de périmètre, zéro certification commerciale intégrale. L reste une assertion locale ciblée (SQL avec sessions synthétiques pour concurrence/pointage, API avec GoTrue réel pour catalogue/cash/finance), pas réception UI/production. REC-20/25 maintenues P jusqu'au résultat manager et rapprochement explicite des preuves ; REC-23/24 maintenues P, les vendeurs de la course sont préassignés dans les fixtures. Pas de nouveau runner ni nouveau test durant cette passe de contrôle ; éviter une nouvelle vague globale avant les résultats des six campagnes en cours.
