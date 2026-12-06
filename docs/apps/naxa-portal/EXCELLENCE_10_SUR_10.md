@@ -33,3 +33,30 @@ B7 étendu FR/EN/AR/Fulfulde. Arabe ajouté sur 60 routes, traduction initiale d
 
 ## Passe 5 — développement résiduel
 B3 : transitions interdocuments progressives, contrôle pause. B4 : 13 scénarios fonctionnels hors ligne en trois langues (39 versions). B5 : 14 checklists de préparation locales en trois langues (42 versions), collecte et traitement RH réels restent ouverts. B7 : dictionnaire arabe enrichi, attributs résiduels audités; Fulfulde Adamawa documenté, aucune traduction non vérifiée présentée comme complète. B8/B9 : matrices interactions étendues en AR, recette à constater. Les exigences externes B1/B2/B5/B6/B7/B9 ne sont pas fermées artificiellement.
+
+## Passe 6 — Refonte vidéo et qualification finale (06/12/2026)
+| Bulk | État résiduel et preuve |
+|---|---|
+| B1 | Design vidéo et navigation qualifiés sur d08c1cc4; revue humaine et fidélité absolue non établies. |
+| B2 | 13/13 visuels métier, 8 captures natives Full HD importées; droits commerciaux non établis (31 entrées média), 5 solutions sans capture d'interface approuvée. La demande ciblée JOBLY/LOYABLE est terminée. |
+| B3 | Recette vidéo précédente verte; nouvelle qualification en cours, pas de preuve supplémentaire de 100 % de conformité visuelle. |
+| B4 | Catalogue 13 solutions, parcours illustratifs; ne pas confondre avec qualification métier réelle des applications. |
+| B5 | Fiches et préparation RH en preview; collecte/traitement RH réels non attestés. |
+| B6 | Support et démos réels, revue juridique et droits restent ouverts; pas de fausse activation. |
+| B7 | 186 routes FR/EN/AR, tests automatisés antérieurs verts; relectures humaines et décision Fulfulde restent ouvertes. |
+| B8 | 6/6 campagnes de la baseline d08c1cc4; CI du nouveau rendu et qualification hébergée non conclues. Accessibilité manuelle, mesures de performance et multi-moteurs de cette version non établis. |
+| B9 | Accord de production acquis; garde commerciale et preuves de rollback encore ouverts. |
+Ne pas attribuer une note globale 10/10 : la fermeture des sous-chantiers n'implique pas celle des neuf bulks.
+
+## 06/12/2026 — Contrôle de qualification finale
+Révision de qualification : b4701987237bf885c88de4f5f11ec94809b71877. Dernière base applicative avec les huit captures : ee4585898c700a6783486c498685447b6640d54b. Dernière preview intégralement qualifiée antérieure : https://e6b967ad.naxa-portal.pages.dev/ (d08c1cc4, CI 47696204164, 6/6 jobs; sans capture offres JOBLY). Import JOBLY 47698468279 success, huit captures enregistrées (dont JOBLY /jobs et LOYABLE dashboard propriétaire en données de démonstration); 13/13 illustrations métier, photo JOBLY native 498×400. Ne pas rouvrir le chantier des captures. Le badge technique JOBLY reste une réserve visuelle mineure explicitement documentée.
+
+| Contrôle | État constaté | Preuve |
+|---|---|---|
+| Import et validation statique des huit captures | FERMÉ | 47698468279 success |
+| CI de la révision avec les huit captures | queued / non conclu | [47698963922](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47698963922) |
+| Six campagnes de la révision de qualification | queued / non conclu | [47699342780](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47699342780) |
+| Qualification finale hébergée et garde de publication | queued / non conclu | [47699342802](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47699342802) |
+| Production | OUVERTE, non effectuée | 7/8 validations non renseignées; 31/31 enregistrements média sans statut commercial approuvé; registre signé vide |
+
+Prochaine reprise : lire les résultats exacts des trois runs et les preuves naxa-portal-final-release-proof, confirmer l'URL Cloudflare immuable de b4701987 et la comparaison SHA-256 des fichiers servis. L'accord utilisateur de déploiement est enregistré, sans préjuger des autres preuves. Distinguer le statut technique de la qualification commerciale et juridique (identité/mentions, droits, langues, revue artistique, support/démos, accessibilité/performance manuelles, rollback, releases commerciales). Ne pas déclarer une CI ou une mise en production réussie sans résultat effectif. Le présent commit est documentaire uniquement : il ne modifie aucune application ni le rendu du site.
