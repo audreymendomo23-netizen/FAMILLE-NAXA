@@ -17,7 +17,7 @@ jobs:
       - name: Require successful exact candidate Web and preview qualification
         env:
           GH_TOKEN: ${{ github.token }}
-          CANDIDATE: b1e5bb76ceb5da0e2ef05cbd4805dd7193326953
+          CANDIDATE: ea4389e5b71aefa4b1db7911e52294ba5e10dd31
         run: |
           python - <<'PY'
           import json,os,time,urllib.request
@@ -29,7 +29,7 @@ jobs:
           # canonical-production asset check which necessarily precedes publication.
           # The exact same strict hosted check is required on immutable preview
           # and again on canonical production after publishing, without changes.
-          for run in [47643442846,47643442848,47643442868,47643442909,47643442896,47643442874]:
+          for run in [47655449698,47655449685,47655449712,47655449905,47655449702,47655449824,47655449750,47655449722,47655449694,47655449754,47655449760,47655449738,47655449769,47655449739]:
               for _ in range(90):
                   data=get(str(run))
                   assert data.get("head_sha")==os.environ["CANDIDATE"], "Exact candidate SHA mismatch"
@@ -39,13 +39,26 @@ jobs:
                       break
                   time.sleep(10)
               else:raise SystemExit("Qualification not confirmed; no production change")
-          for run,job in [(47643442896,"preview"),(47643442854,"marketplace-review")]:
+          for run,job in [(47655449824,"preview"),(47655449704,"marketplace-review")]:
               data=get(str(run))
               assert data.get("head_sha")==os.environ["CANDIDATE"] and data.get("status")=="completed","Preview evidence SHA/status mismatch"
               jobs=get(str(run)+"/jobs").get("jobs",[])
               found=next((x for x in jobs if x["name"]==job),None)
               assert found and found["status"]=="completed" and found["conclusion"]=="success","Required Web job not green"
               print("Exact candidate Web evidence",run,job,"success")
+          # Independent hosted recipe revision contains no application changes.
+          run=47658802502
+          for _ in range(90):
+              data=get(str(run))
+              assert data.get("head_sha")=="77cd24b4f6cbe874e943cd4e92fe9da4f73c5f48", "Hosted avatar evidence SHA mismatch"
+              if data.get("status")=="completed":
+                  assert data.get("conclusion")=="success", "Hosted FREE/avatar qualification failed; no production change"
+                  jobs=get(str(run)+"/jobs").get("jobs",[])
+                  assert all(any(j["name"]==name and j["conclusion"]=="success" for j in jobs) for name in ["public","authenticated"]), "Hosted evidence incomplete"
+                  print("Authenticated hosted avatar and FREE qualification success",run)
+                  break
+              time.sleep(10)
+          else:raise SystemExit("Hosted authenticated qualification not confirmed; no production change")
           PY
   promote:
     needs: qualify
@@ -54,8 +67,8 @@ jobs:
     permissions:
       contents: write
     env:
-      CANDIDATE: b1e5bb76ceb5da0e2ef05cbd4805dd7193326953
-      PREVIOUS: 91bb794aabebe9184bc6753b192a696ad171a583
+      CANDIDATE: ea4389e5b71aefa4b1db7911e52294ba5e10dd31
+      PREVIOUS: 572b879272b3a5e4343e1beaff9d4e02700571b3
       RELEASE: release/loyable-web-vp360-20261204
       CF_PROJECT: loyable
       CF_ACCOUNT: ${{ secrets.LOYABLE_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -92,6 +105,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$PREVIOUS"
           git fetch origin work/loyable-web-kanban-20261204
           git merge-base --is-ancestor "$CANDIDATE" FETCH_HEAD
+          git merge-base --is-ancestor 77cd24b4f6cbe874e943cd4e92fe9da4f73c5f48 FETCH_HEAD
+          git diff --exit-code "$CANDIDATE" 77cd24b4f6cbe874e943cd4e92fe9da4f73c5f48 -- apps/web/loyable packages package.json package-lock.json docs/loyable/qualification/install-web-ci.sh docs/loyable/qualification/hosted-web-review.mjs
+          git diff --exit-code 77cd24b4f6cbe874e943cd4e92fe9da4f73c5f48 FETCH_HEAD -- docs/loyable/qualification/hosted-free-e2e.mjs .github/workflows/loyable-hosted-free-e2e.yml
           # The immutable preview and all required jobs use the exact candidate SHA.
           # This release-control commit may only modify the workflow and continuity.
           git diff --exit-code "$CANDIDATE" FETCH_HEAD -- apps/web/loyable packages package.json package-lock.json docs/loyable/qualification/install-web-ci.sh docs/loyable/qualification/hosted-web-review.mjs
@@ -103,7 +119,7 @@ jobs:
           git diff --cached --exit-code "$CANDIDATE" -- apps/web/loyable
           git config user.name 'LOYABLE Release'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'release(loyable): promote qualified Web candidate b1e5bb76 [skip ci]'
+          git commit -m 'release(loyable): promote qualified Web candidate ea4389e5 [skip ci]'
           sha="$(git rev-parse HEAD)"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "Promoted Web source: $sha" >> "$GITHUB_STEP_SUMMARY"
