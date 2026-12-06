@@ -16,5 +16,5 @@
       "sourceRepo": "kenzimayaka-glitch/Jobly"
     }
   },
-  "note": "Reviewed native desktop and tablet screenshots visually. Fictional logos and offers; small Next dev badge remains, preview only. Mobile rejected pending native-density recapture."
+  "note": "Reviewed native desktop and tablet screenshots visually. Fictional logos and offers; small Next dev badge remains, preview only. Mobile rejected pending native-density recapture. Retry after gallery contract fix 9664cd979ecfd7a010f1d8fd22636c19a4ad0272; same two previously reviewed hashes, preview only, no new approval."
 }
