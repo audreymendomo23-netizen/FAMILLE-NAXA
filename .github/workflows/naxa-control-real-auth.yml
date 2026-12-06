@@ -101,7 +101,14 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_client_loyable_v1.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema'"
           sleep 3
-          node supabase/local-tests/naxa_control_managed_password_real_auth.mjs
+          npm install --workspace @famille/naxa-control --include-workspace-root=false --ignore-scripts
+          npm install --prefix "$RUNNER_TEMP/control-browser" --no-save --ignore-scripts playwright@1.51.1
+          node "$RUNNER_TEMP/control-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          VITE_CONTROL_SCOPED_STAFF_CANDIDATE=true VITE_CONTROL_RELEASE_MODE=staff-initial VITE_CONTROL_STAFF_WORKSPACE=true VITE_CONTROL_REGIONAL_WORKSPACE=true VITE_CONTROL_INTEGRATION_READS=true VITE_CONTROL_STAFF_GOVERNANCE=true VITE_CONTROL_MANAGED_PASSWORDS=true VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture npm run build --workspace @famille/naxa-control
+          npm exec --workspace @famille/naxa-control -- vite preview --host 127.0.0.1 --port 4181 >"$RUNNER_TEMP/control-real-browser.log" 2>&1 &
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4181/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:4181/ >/dev/null
+          CONTROL_REAL_BROWSER=true PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_managed_password_real_auth.mjs
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_loyable_password_only_v2.sql
           sleep 3
           node supabase/local-tests/naxa_control_loyable_password_real_auth.mjs
