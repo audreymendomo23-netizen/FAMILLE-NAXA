@@ -17,7 +17,7 @@ for(const f of candidate.files)writeFileSync(join(dir,f.name),f.content);
 const {handle}=await import(process.env.GRILLAD_TEST_NATIVE==='1'?new URL('../../../supabase/functions/grillad/handler.mjs',import.meta.url).href:pathToFileURL(join(dir,'handler.mjs')).href);
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const origin='https://grillad.example.test';
-const env={url,key,service,origins:[origin],firstUseEnabled:true,readableLoginEnabled:true};
+const env={url,key,service,origins:[origin],firstUseEnabled:true,readableLoginEnabled:true,...(process.env.GRILLAD_TEST_NATIVE==='1'?{extendedRoutes:[]}: {})};
 function sql(query,vars={}){
  const args=['-XqAt','-v','ON_ERROR_STOP=1','-h','127.0.0.1','-p',dbPort,'-U','postgres','-d','postgres'];
  for(const [k,v] of Object.entries(vars)){assert.match(k,/^[a-z_]+$/);args.push('-v',k+'='+v)}
