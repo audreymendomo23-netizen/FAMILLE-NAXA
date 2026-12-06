@@ -9,7 +9,9 @@ jobs:
   browser:
     runs-on: ubuntu-24.04
     env:
-      VITE_GRILLAD_FIRST_USE: 'true'
+      CF_PAGES: '1'
+      CF_PAGES_BRANCH: work/grillad-foundation-20261127
+      CF_PAGES_COMMIT_SHA: ${{ github.sha }}
       VITE_GRILLAD_API_URL: https://fixture-grillad.supabase.co/functions/v1/grillad
       VITE_GRILLAD_PUBLIC_KEY: sb_publishable_fixture
     steps:
@@ -20,7 +22,15 @@ jobs:
       - run: npm install --workspace @famille/grillad-web --include-workspace-root=false --ignore-scripts
       - run: npm run test --workspace @famille/grillad-web
       - run: npm run build --workspace @famille/grillad-web
+      - name: Assert exact public release marker
+        run: node -e 'const m=require("./apps/web/grillad/dist/grillad-release.json");if(m.commit!==process.env.CF_PAGES_COMMIT_SHA||m.first_use!==true)process.exit(1)'
       - run: npx playwright install --with-deps chromium
         working-directory: apps/web/grillad
       - run: npx playwright test e2e/central-first-use.spec.ts
         working-directory: apps/web/grillad
+      - name: Verify explicit operator kill switch
+        env:
+          VITE_GRILLAD_FIRST_USE: 'false'
+        run: |
+          npm run build --workspace @famille/grillad-web
+          node -e 'const m=require("./apps/web/grillad/dist/grillad-release.json");if(m.first_use!==false)process.exit(1)'
