@@ -73,6 +73,7 @@ try{
  await page.locator(".ok-column.ok-due").getByText("Logement fixture",{exact:true}).waitFor();
  await page.locator(".vp-overview-filters select").selectOption("site-fixture");
  await page.locator(".owner-rent-copy strong").getByText(/30\s*000\s*FCFA/).waitFor();
+ const previousMonth=await page.locator(".vp-trend-point").first().getAttribute("aria-label");await page.locator(".vp-trend-point").first().click();assert.equal(await page.locator(".vp-overview-filters input[type=month]").inputValue(),previousMonth.slice(0,7));
  await page.locator(".vp-overview-filters input[type=month]").fill("2000-01");
  await page.locator(".owner-rent-copy strong").getByText(/^0\s*FCFA$/).waitFor();
  assert.equal(await board.locator(".ok-item").count(),0);
@@ -135,6 +136,8 @@ try{
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.equal(await page.locator('[data-vision-product="360"]').count(),1);
  assert.equal(await page.locator(".ok-nav").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(255, 255, 255)");
+ assert.equal(await nav.locator(".vp-mobile-more").isVisible(),false);
+ const navStyle=await nav.locator("a").evaluateAll(els=>els.map(e=>({shadow:getComputedStyle(e).textShadow,bg:getComputedStyle(e).backgroundColor,width:e.getBoundingClientRect().width,selected:e.getAttribute("aria-current")==="page"})));assert.ok(navStyle.every(x=>x.shadow==="none"&&x.width>180&&(x.selected||x.bg==="rgba(0, 0, 0, 0)")));
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-blue").trim()),"#082A5D");
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-orange").trim()),"#E89A67");
  const compact=nav.getByRole("button",{name:"Navigation compacte"});await compact.click();assert.equal(await compact.getAttribute("aria-pressed"),"true");
@@ -146,7 +149,7 @@ try{
   assert.equal(await page.locator("html").getAttribute("dir"),code==="ar"?"rtl":"ltr");
   for(const width of [360,820,1280,1920]){
    await page.setViewportSize({width,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   const navBox=await nav.boundingBox();assert.ok(navBox&&navBox.width>0);if(width===820)assert.ok(navBox.width>=70&&navBox.width<=80);if(width===360)assert.ok(navBox.y+navBox.height<=801);
+   const navBox=await nav.boundingBox();assert.ok(navBox&&navBox.width>0);assert.ok(await nav.locator("a:visible").evaluateAll(els=>els.every(e=>getComputedStyle(e).textShadow==="none")));assert.equal(await nav.locator(".vp-mobile-more").isVisible(),width===360);assert.ok(await nav.evaluate(e=>e.scrollWidth<=e.clientWidth+1));assert.equal(await page.locator(".vp-trend-point").count(),6);assert.ok(await page.locator(".vp-activity").isVisible());assert.ok(await page.locator(".vp-attention-row,.owner-shortcuts a").evaluateAll(els=>els.every(e=>getComputedStyle(e).textShadow==="none")));if(width===820)assert.ok(navBox.width>=70&&navBox.width<=80);if(width===360)assert.ok(navBox.y+navBox.height<=801);
    const shell=await page.locator(".owner-private-shell").boundingBox();const header=await page.locator(".loyable-header").boundingBox();assert.ok(shell&&header&&Math.abs(shell.x)<2&&Math.abs(shell.width-width)<2&&Math.abs(header.x)<2&&Math.abs(header.width-width)<2);assert.equal(await page.locator(".owner-shortcuts a").count(),4);assert.equal(await page.locator(".vp-owner-heading").getByText("Connecte-toi à ton espace professionnel.",{exact:true}).count(),0);const footer=await page.locator(".vp-brand-footer").boundingBox(),logo=await page.locator(".vp-footer-loyable").boundingBox();assert.ok(footer&&logo&&logo.x>=footer.x&&logo.x<footer.x+footer.width/3);await page.screenshot({path:"loyable-marketplace-evidence/owner/"+code+"-"+width+".png",animations:"disabled"});
   }
  }

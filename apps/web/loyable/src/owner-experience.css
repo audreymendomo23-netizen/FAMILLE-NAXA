@@ -92,3 +92,68 @@
 /* Preserve the rail geometry across manual collapse and viewport changes. */
 @media(min-width:701px) and (max-width:1199px){.loyable-shell.owner-private-shell .ok-workspace:has(.vp-nav-compact){--vp-nav-width:76px;grid-template-columns:76px minmax(0,1fr)}}
 @media(max-width:700px){.loyable-shell.owner-private-shell .ok-workspace:has(.vp-nav-compact){grid-template-columns:minmax(0,1fr)}.loyable-shell.owner-private-shell .ok-nav .vp-mobile-more[data-active=true]{background:var(--owner-active);border-radius:8px}.loyable-shell.owner-private-shell .ok-workspace .ok-nav .vp-secondary-route .vp-nav-text{display:block}.loyable-shell.owner-private-shell .ok-workspace{padding-block-end:12px}}
+
+/* Owner design contract: override legacy public CTA cascade only inside private shell. */
+.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav{display:flex;flex-flow:column nowrap;align-items:stretch;justify-content:flex-start;gap:3px;padding:10px 12px;overflow-y:auto;overflow-x:hidden}
+.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav a:not(:has(img)){display:flex;flex:0 0 auto;align-items:center;justify-content:flex-start;inline-size:100%;box-sizing:border-box;min-inline-size:0;min-block-size:40px;padding:8px 10px;background:transparent;color:var(--owner-ink);border:1px solid transparent;border-radius:7px;box-shadow:none;text-shadow:none;text-align:start;font-size:.83rem;font-weight:600;line-height:1.35}
+.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav a[aria-current=page]{background:var(--owner-active);border-color:transparent;box-shadow:inset 3px 0 var(--owner-accent);font-weight:750}
+:root[dir=rtl] .loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav a[aria-current=page]{box-shadow:inset -3px 0 var(--owner-accent)}
+.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav a:hover{background:var(--owner-active)}
+.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav a .vp-nav-text{flex:1;min-inline-size:0;white-space:normal;overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav .vp-nav-group{flex:none;margin:11px 10px 4px;text-align:start}
+.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav .vp-nav-toggle{display:none}
+.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav .vp-mobile-more{display:none}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content :is(button.quiet,a:not(:has(img))),.loyable-shell.owner-private-shell.workspace-shell .ok-content :is(button.quiet,a:not(:has(img))) *{text-shadow:none}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content button.quiet{background:var(--owner-surface);color:var(--owner-ink);border:1px solid var(--owner-border);border-radius:7px;font-weight:600;box-shadow:none;text-shadow:none}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content button.quiet:hover{background:var(--owner-active)}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content button:not(.quiet):not(.ok-item):not([aria-pressed]){text-shadow:none;font-weight:650;border-radius:7px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .ok-switch button[aria-pressed]{text-shadow:none;border:1px solid var(--owner-border);border-radius:7px;background:var(--owner-surface);color:var(--owner-ink);box-shadow:none;font-weight:600}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .ok-switch button[aria-pressed=true]{background:var(--owner-active);border-color:#7896c5}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-attention .vp-attention-row{background:transparent;border:0;border-block-end:1px solid var(--owner-border);box-shadow:none;border-radius:0;text-shadow:none;padding:12px 0;justify-content:space-between}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .owner-shortcuts a{background:var(--shortcut-bg);color:var(--shortcut-ink);border:1px solid var(--shortcut-border);text-shadow:none;box-shadow:none;justify-content:flex-start;font-weight:650}
+.loyable-shell.owner-private-shell.workspace-shell .vp-owner-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-block-end:16px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-heading-title{display:grid;gap:3px;min-inline-size:0;text-align:start}
+.loyable-shell.owner-private-shell.workspace-shell .vp-heading-title>.vp-owner-kicker{margin:0;font-size:.68rem;letter-spacing:.06em;font-weight:650}
+.loyable-shell.owner-private-shell.workspace-shell .vp-heading-title h1{margin:0;font-size:clamp(1.3rem,1rem + .8vw,1.9rem);line-height:1.18}
+.loyable-shell.owner-private-shell.workspace-shell .owner-overview .vp-overview-filters{display:grid;grid-template-columns:minmax(140px,1fr) minmax(140px,1.35fr) auto;align-items:end;gap:10px;margin-block:8px 14px}
+.loyable-shell.owner-private-shell.workspace-shell .owner-overview .vp-overview-filters label{margin:0;max-inline-size:none;font-size:.75rem}
+.loyable-shell.owner-private-shell.workspace-shell .owner-overview .vp-overview-filters input,.loyable-shell.owner-private-shell.workspace-shell .owner-overview .vp-overview-filters select{min-block-size:40px;padding:7px 10px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .vp-metrics>:is(.owner-rent-photo,.vp-kpi){min-block-size:96px;padding:14px;gap:6px;border-radius:10px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-insight{padding:14px;border-radius:10px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-insight>header{display:block}
+.loyable-shell.owner-private-shell.workspace-shell .vp-insight>header p{margin:5px 0 10px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-trend-point{grid-template-rows:auto 90px auto}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content button.vp-trend-point{display:grid;min-inline-size:0;width:100%;background:transparent;border:1px solid transparent;box-shadow:none;padding:3px 2px;border-radius:6px;text-shadow:none}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content button.vp-trend-point[aria-pressed=true]{border-color:var(--owner-border);background:var(--owner-active)}
+.loyable-shell.owner-private-shell.workspace-shell .vp-activity{margin-block:12px;display:grid;gap:4px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-activity-list{display:grid;gap:0;list-style:none;margin:0;padding:0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-activity-list li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:10px;min-inline-size:0;padding:9px 0;border-block-end:1px solid var(--owner-border)}
+.loyable-shell.owner-private-shell.workspace-shell .vp-activity-list li:last-child{border:0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-activity-dot{inline-size:8px;block-size:8px;border-radius:50%;background:#258453}
+.loyable-shell.owner-private-shell.workspace-shell .vp-activity-list li span,.loyable-shell.owner-private-shell.workspace-shell .vp-activity-list li time{overflow-wrap:anywhere;font-size:.8rem}
+.loyable-shell.owner-private-shell.workspace-shell .vp-activity-list li time{color:var(--owner-muted);font-size:.72rem}
+.loyable-shell.owner-private-shell.workspace-shell .vp-activity-list li strong{font-size:.8rem;text-align:end;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.loyable-shell.owner-private-shell.workspace-shell .vp-activity-list li>div{display:grid;gap:3px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-activity-list li>div>span{font-weight:650}
+.loyable-shell.owner-private-shell.workspace-shell .vp-activity>p{font-size:.75rem;color:var(--owner-muted);margin:0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-register :is(th,td){padding:8px 10px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-register .ok-item{min-block-size:40px;padding:6px}
+@media(min-width:1200px){.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav .vp-nav-toggle{display:flex;align-self:flex-end;min-inline-size:36px;min-block-size:36px;padding:5px;background:transparent;color:var(--owner-ink);border:1px solid var(--owner-border);text-shadow:none;box-shadow:none}.loyable-shell.owner-private-shell.workspace-shell .ok-nav.vp-nav-compact a:not(:has(img)){justify-content:center;padding-inline:4px}}
+@media(min-width:701px) and (max-width:1199px){.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav{padding:10px 7px}.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav a:not(:has(img)){justify-content:center;padding-inline:4px}}
+@media(max-width:700px){
+ .loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;justify-content:stretch;gap:2px;padding:4px 4px max(4px,env(safe-area-inset-bottom));overflow:auto}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav .vp-primary-route:not(:has(img)),.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav .vp-mobile-more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;inline-size:100%;min-inline-size:0;min-block-size:54px;padding:4px 2px;text-align:center;color:var(--owner-ink);font-size:.62rem;line-height:1.15;background:transparent;border:0;text-shadow:none;box-shadow:none;border-radius:7px}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav .vp-primary-route .vp-nav-text{flex:none;text-align:center}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav .vp-primary-route[aria-current=page],.loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav .vp-mobile-more[data-active=true]{background:var(--owner-active);box-shadow:none}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav:not(.vp-nav-open) .vp-secondary-route:not(:has(img)){display:none}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav.vp-nav-open .vp-secondary-route:not(:has(img)){display:flex;grid-column:1/-1;order:-1}
+ .loyable-shell.owner-private-shell.workspace-shell .owner-overview .vp-overview-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .loyable-shell.owner-private-shell.workspace-shell .owner-overview .vp-overview-filters>button{grid-column:1/-1;min-block-size:38px}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-workspace .vp-metrics>:is(.owner-rent-photo,.vp-kpi){min-block-size:85px;padding:10px}
+ .loyable-shell.owner-private-shell.workspace-shell .vp-heading-title h1{font-size:1.3rem}
+ .loyable-shell.owner-private-shell.workspace-shell .vp-owner-heading>button{font-size:.75rem;padding:7px 9px;min-block-size:38px}
+ .loyable-shell.owner-private-shell.workspace-shell .vp-register :is(th,td){padding:6px 2px}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-register .ok-item{min-block-size:44px}
+}
+@media(prefers-reduced-motion:no-preference){.loyable-shell.owner-private-shell.workspace-shell .vp-trend-track>span{transition:height .2s ease}.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-trend-point{transition:background-color .18s ease,border-color .18s ease}}
+@media(prefers-contrast:more){.loyable-shell.owner-private-shell.workspace-shell .ok-content button,.loyable-shell.owner-private-shell.workspace-shell .ok-nav a{outline:1px solid currentColor;outline-offset:-2px}}
