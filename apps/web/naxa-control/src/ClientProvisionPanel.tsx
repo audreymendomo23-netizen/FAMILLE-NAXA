@@ -56,15 +56,29 @@ export default function ClientProvisionPanel({api,token}:any){
 
  useEffect(()=>{
   let live=true;
-  Promise.allSettled([api.clientProvision(token,{action:'capabilities'}),api.loyablePasswordAllowed(token)]).then(([native,loyable])=>{
+  // Each adapter has its own authorization and timeout. A slow native adapter must not
+  // suppress the independently authorized LOYABLE path, or vice versa.
+  setCapabilities(null);setApp(null);setBlocked({});setResetApps([]);setError('');
+  function merge(next:Capability[],source:'native'|'loyable'){
    if(!live)return;
-   const result=native.status==='fulfilled'&&Array.isArray(native.value?.applications)?native.value:{applications:[]};
+   setCapabilities(previous=>{
+    const retained=(previous??[]).filter(entry=>source==='loyable'?entry.code!=='loyable':entry.code==='loyable');
+    return [...retained,...next];
+   });
+   setApp(previous=>previous??next[0]?.code??null);
+  }
+  Promise.resolve().then(()=>api.clientProvision(token,{action:'capabilities'})).then((result:any)=>{
+   if(!live)return;
+   if(!Array.isArray(result?.applications))throw Error('CAPABILITIES_UNCONFIRMED');
    const available:Capability[]=result.applications.filter((entry:any)=>entry&&entry.code!=='loyable'&&Object.hasOwn(names,entry.code));
-   if(loyable.status==='fulfilled'&&loyable.value===true)available.push({code:'loyable'});
-   if(native.status==='rejected'||!Array.isArray(native.status==='fulfilled'?native.value?.applications:null))setError('Le service des autres solutions est indisponible. LOYABLE reste accessible si votre habilitation est confirmée.');
-   setCapabilities(available);setBlocked(Object.fromEntries((Array.isArray(result.blocked_applications)?result.blocked_applications:[]).filter((r:any)=>r&&['bootik','zipple'].includes(r.code)&&['NATIVE_NOT_READY','NOT_ENABLED_OR_CONFIGURED'].includes(r.reason)).map((r:any)=>[r.code,r.reason])));setResetApps(Array.isArray(result.reset_applications)?result.reset_applications.filter((code:any)=>typeof code==='string'&&Object.hasOwn(resetNames,code)):[]);
-   setApp(available[0]?.code??null);
-  }).catch(()=>{if(live){setCapabilities([]);setError('La connexion au service de création est indisponible.')}});
+   merge(available,'native');
+   setBlocked(Object.fromEntries((Array.isArray(result.blocked_applications)?result.blocked_applications:[]).filter((r:any)=>r&&['bootik','zipple'].includes(r.code)&&['NATIVE_NOT_READY','NOT_ENABLED_OR_CONFIGURED'].includes(r.reason)).map((r:any)=>[r.code,r.reason])));
+   setResetApps(Array.isArray(result.reset_applications)?result.reset_applications.filter((code:any)=>typeof code==='string'&&Object.hasOwn(resetNames,code)):[]);
+  }).catch(()=>{if(live){merge([],'native');setError('Le service des autres solutions est indisponible. LOYABLE reste accessible si votre habilitation est confirmée.')}});
+  Promise.resolve().then(()=>api.loyablePasswordAllowed(token)).then((allowed:any)=>{
+   if(!live)return;
+   merge(allowed===true?[{code:'loyable'}]:[],'loyable');
+  }).catch(()=>{if(live)merge([],'loyable')});
   return()=>{live=false};
  },[api,token]);
 
@@ -159,7 +173,7 @@ export default function ClientProvisionPanel({api,token}:any){
   finally{lock.current=false;setBusy(false);}
  }
 
- return <section aria-busy={busy||capabilities===null}>
+ return <section aria-label="Création unifiée de comptes clients" aria-busy={busy||capabilities===null}>
   <h2>Création de comptes clients</h2>
   {error&&<p role="alert">{error}</p>}
   {message&&<p role="status">{message}</p>}
@@ -168,7 +182,7 @@ export default function ClientProvisionPanel({api,token}:any){
   {capabilities?.length===0&&!error&&<p>Aucune application n’est ouverte à la création depuis cet espace.</p>}
   {capabilities!==null&&<ul aria-label="Disponibilité des créations natives">{Object.entries(names).map(([code,name])=><li key={code}>{name} — {capabilities.some(entry=>entry.code===code)?'Ouverte à la création':blocked[code]==='NATIVE_NOT_READY'?'Non ouverte : prérequis natifs non confirmés':blocked[code]==='NOT_ENABLED_OR_CONFIGURED'?'Non ouverte : configuration serveur ou activation requise':'Non ouverte : raccordement ou qualification serveur requis'}</li>)}</ul>}
   {app&&capabilities&&<>
-   <label>Application<select value={app} disabled={busy||Boolean(receipt)} onChange={event=>{
+   <label>Application<select aria-label="Application" value={app} disabled={busy||Boolean(receipt)} onChange={event=>{
     const selected=event.target.value as AppCode;
     setApp(selected);setError('');setMessage('');setReference(pending[selected]??'');setLookup(pending[selected]??'');
    }}>{capabilities.map(({code})=><option key={code} value={code}>{names[code]}</option>)}</select></label>
