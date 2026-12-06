@@ -19,7 +19,9 @@ test('random temporary passwords match the unambiguous format',()=>{
  assert.throws(()=>generateTemporaryPassword(null));
 });
 test('personal passphrases are bounded by characters and bcrypt byte limit; reuse rejected',()=>{
- assert.ok(validPersonalPassword('Une phrase personnelle', 'Other-Password-123'));
+ assert.ok(validPersonalPassword('Une phrase personnelle 7', 'Other-Password-123'));
+ assert.ok(validPersonalPassword('Naxa2027','Other'));
+ for(const v of ['Naxa202','naxa2027','NAXA2027','NaxaTest'])assert.equal(validPersonalPassword(v,'Other'),false,v);
  assert.equal(validPersonalPassword('short','Other'),false);
  assert.equal(validPersonalPassword('é'.repeat(37),'Other'),false);
  assert.equal(validPersonalPassword('A'.repeat(65),'Other'),false);
