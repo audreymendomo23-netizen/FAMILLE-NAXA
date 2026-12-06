@@ -148,3 +148,7 @@ body[data-layout="video-reference"] .translation-notice{padding:10px var(--vr-pa
 @media(max-width:820px){.vr-experience section{padding-block:64px}.vr-experience .vr-hero{min-height:82svh}.vr-section-heading{align-items:start;flex-direction:column;gap:14px}.vr-row{grid-template-columns:24px minmax(0,1fr) 36px;gap:10px}.vr-row-links{grid-column:2;grid-row:2}.vr-row-arrow{grid-column:3;grid-row:1/3}.vr-projects{gap:32px 14px}.vr-projects .vr-project:nth-child(even){margin-top:36px}.vr-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.vr-experience .vr-vision{grid-template-columns:1fr;min-height:auto;padding:64px var(--vr-pad)}.vr-vision-art{display:none}.vr-experience .vr-red{grid-template-columns:1fr;min-height:auto}.vr-mosaic{transform:rotate(-8deg) scale(1.03);max-height:390px}.vr-end{align-items:start;flex-direction:column}.vr-hero-bottom span{font-size:9px}}
 @media(max-width:400px){.vr-projects{grid-template-columns:1fr}.vr-projects .vr-project:nth-child(even){margin-top:0}.vr-hero h1{font-size:clamp(32px,10vw,44px)}}
 @media(prefers-reduced-motion:reduce){.vr-experience *{animation:none!important;transition:none!important}}.motion-paused .vr-experience *{animation:none!important;transition:none!important}
+
+/* Keep the entire portfolio keyboard-reachable and all thirteen tiles visible. */
+.vr-mosaic{max-height:none;overflow:visible;transform:rotate(-9deg) scale(.96)}
+@media(max-width:820px){.vr-mosaic{max-height:none;transform:rotate(-5deg) scale(.94)}}

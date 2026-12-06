@@ -280,5 +280,10 @@ Décision utilisateur : accepter les images non HD afin de couvrir les 13 soluti
 - Base V1 : `8245feb4b3c0028dd075579511c821073aac4081`. Branche d'essai : `work/naxa-portal-video-reference-20261206`. Périmètre exclusif : portail institutionnel.
 - Route de comparaison : `/reference-video/` (+ EN et AR). L'accueil historique et les routes métiers restent intacts, aucune publication production demandée.
 - Séquences : hero noir avec typographie centrale et réseau animé, quatre lignes écosystèmes, galerie asymétrique blanc cassé, processus noir, vision claire à composition latérale, portfolio rouge avec 13 visuels, clôture noire.
-- Médias réutilisés : manifestes et illustrations existants. Les visuels illustratifs ne sont pas assimilés à des captures de parcours authentifiées. Les cinq produits sans photo native utilisent les illustrations métier déjà admises dans le build. Aucun visuel externe inventé ni chiffre de clientèle ajouté.
+- Médias réutilisés : manifestes et illustrations existants. Les visuels illustratifs ne sont pas assimilés à des captures de parcours authentifiées. Les quatre produits sans photo native utilisent les illustrations métier déjà admises dans le build. Aucun visuel externe inventé ni chiffre de clientèle ajouté.
 - Limites : vidéo 360p, source CSS/police/animations originales indisponible ; composition des statues remplacée par visuels métier NAXA en monochrome. Fidélité pixel à pixel non établie. Qualification responsive, tests CI et preview à confirmer avant intégration à l'accueil.
+
+### Recette contradictoire — 06/12/2026
+- CI du commit c0456ed2 : build réussi, 51 tests statiques verts, 1 rouge (compteur AR attendu 60 au lieu de 61). Browser rouge sur le hero historique « full viewport hero », distinct du prototype. Pas de conclusion sur la fidélité visuelle du prototype.
+- Correction des deux compteurs AR; recette dédiée 4 largeurs × 3 langues, vérification des 13 entrées, des images locales, de la palette, de l'absence de débordement horizontal et de la réduction des animations. Captures navigateur pleine page avant les tests historiques. Mosaïque rendue intégralement visible.
+- Le défaut de mesure de l'ancien hero est conservé comme blocage ouvert; ne pas masquer les tests historiques. Nouveau résultat CI et preuve visuelle non encore établis.
