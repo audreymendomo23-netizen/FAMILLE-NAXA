@@ -1,0 +1,17 @@
+name: NAXA 360 - qualification domaine
+on:
+  push:
+    branches: [main]
+    paths: ['apps/naxa360/**', '.github/workflows/naxa360-domain.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  domain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node apps/naxa360/domain/domain.test.mjs
