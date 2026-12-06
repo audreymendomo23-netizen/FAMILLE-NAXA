@@ -1,0 +1,41 @@
+name: LOYABLE — hosted visual navigation read-only
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/loyable-web-kanban-20261204]
+    paths:
+      - '.github/workflows/loyable-hosted-visual-audit.yml'
+      - 'docs/loyable/qualification/hosted-visual-audit.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: loyable-hosted-free-fixture
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check docs/loyable/qualification/hosted-visual-audit.mjs
+      - name: Install isolated pinned Playwright
+        run: |
+          cd docs/loyable/qualification
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.51.1
+          npx --no-install playwright install --with-deps chromium
+      - name: Audit immutable preview with dedicated test owner, no business writes
+        env:
+          LOYABLE_E2E_PASSWORD: ${{ secrets.LOYABLE_E2E_PASSWORD }}
+        run: node docs/loyable/qualification/hosted-visual-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loyable-hosted-visual-evidence
+          path: loyable-hosted-visual-evidence/report.json
+          if-no-files-found: ignore
+          retention-days: 14
