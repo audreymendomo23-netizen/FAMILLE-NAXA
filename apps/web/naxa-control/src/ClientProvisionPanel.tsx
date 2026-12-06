@@ -46,6 +46,7 @@ export default function ClientProvisionPanel({api,token}:any){
  const [lookup,setLookup]=useState('');
  const [universe,setUniverse]=useState<keyof typeof bootikProfiles>('retailer');
  const lock=useRef(false);
+ const [blocked,setBlocked]=useState<Record<string,string>>({});
  const [resetApps,setResetApps]=useState<string[]>([]);
  const [resetApp,setResetApp]=useState('grillad');
  const [resetReceipt,setResetReceipt]=useState<Receipt|null>(null);
@@ -58,7 +59,7 @@ export default function ClientProvisionPanel({api,token}:any){
    if(!live)return;
    if(!Array.isArray(result.applications))throw Error('INVALID_CAPABILITIES');
    const available=result.applications.filter((entry:any)=>entry&&Object.hasOwn(names,entry.code));
-   setCapabilities(available);setResetApps(Array.isArray(result.reset_applications)?result.reset_applications.filter((code:any)=>typeof code==='string'&&Object.hasOwn(resetNames,code)):[]);
+   setCapabilities(available);setBlocked(Object.fromEntries((Array.isArray(result.blocked_applications)?result.blocked_applications:[]).filter((r:any)=>r&&['bootik','zipple'].includes(r.code)&&['NATIVE_NOT_READY','NOT_ENABLED_OR_CONFIGURED'].includes(r.reason)).map((r:any)=>[r.code,r.reason])));setResetApps(Array.isArray(result.reset_applications)?result.reset_applications.filter((code:any)=>typeof code==='string'&&Object.hasOwn(resetNames,code)):[]);
    setApp(available[0]?.code??null);
   }).catch(()=>{if(live){setCapabilities([]);setError('La connexion au service de création est indisponible.')}});
   return()=>{live=false};
@@ -162,7 +163,7 @@ export default function ClientProvisionPanel({api,token}:any){
   {capabilities===null&&<p>Chargement des applications…</p>}
   {capabilities!==null&&<details><summary>Réinitialiser les accès client</summary><p>Conservez le compte et son organisation. Le nouveau mot de passe est remis une seule fois, après vérification native. Seuls les adaptateurs qualifiés sont ouverts.</p>{resetReceipt?<div role="status"><h3>Accès réémis</h3><p>Identifiant <strong>{resetReceipt.login_id}</strong></p><p>Mot de passe provisoire <strong>{resetReceipt.temporary_password}</strong></p><p>À remettre au client en privé. Personnalisation obligatoire à la première connexion.</p><button type="button" onClick={()=>setResetReceipt(null)}>Fermer le reçu de réinitialisation</button></div>:<form onSubmit={resetAccess}><fieldset disabled={busy||Boolean(receipt)||resetBlocked}><label>Solution<select value={resetApp} onChange={e=>setResetApp(e.target.value)}>{Object.entries(resetNames).map(([code,label])=><option key={code} value={code} disabled={!resetApps.includes(code)}>{label}{!resetApps.includes(code)?' — qualification requise':''}</option>)}</select></label>{!resetApps.includes(resetApp)&&<p>Réinitialisation non ouverte pour cette solution.</p>}<label>Identifiant client<input name="login_id" required autoComplete="off" maxLength={100}/></label><label>Motif<textarea name="reason" required minLength={15} maxLength={500}/></label><label><input type="checkbox" name="reset_identity_verified" required/> Identité du client vérifiée pour la réinitialisation</label><label><input type="checkbox" name="reset_customer_consent" required/> Demande de réinitialisation du client confirmée</label><button type="submit" disabled={!resetApps.includes(resetApp)}>Réinitialiser les accès</button></fieldset></form>}{resetReference&&<p>Référence de réinitialisation <strong>{resetReference}</strong></p>}</details>}
   {capabilities?.length===0&&!error&&<p>Aucune application n’est ouverte à la création depuis cet espace.</p>}
-  {capabilities!==null&&!error&&<ul aria-label="Disponibilité des créations natives">{Object.entries(names).map(([code,name])=><li key={code}>{name} — {capabilities.some(entry=>entry.code===code)?'Ouverte à la création':'Non ouverte : raccordement ou qualification serveur requis'}</li>)}</ul>}
+  {capabilities!==null&&!error&&<ul aria-label="Disponibilité des créations natives">{Object.entries(names).map(([code,name])=><li key={code}>{name} — {capabilities.some(entry=>entry.code===code)?'Ouverte à la création':blocked[code]==='NATIVE_NOT_READY'?'Non ouverte : prérequis natifs non confirmés':blocked[code]==='NOT_ENABLED_OR_CONFIGURED'?'Non ouverte : configuration serveur ou activation requise':'Non ouverte : raccordement ou qualification serveur requis'}</li>)}</ul>}
   {app&&capabilities&&<>
    <label>Application<select value={app} disabled={busy||Boolean(receipt)} onChange={event=>{
     const selected=event.target.value as AppCode;
