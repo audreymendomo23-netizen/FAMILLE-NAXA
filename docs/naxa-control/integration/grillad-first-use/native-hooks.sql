@@ -72,7 +72,7 @@ CREATE OR REPLACE FUNCTION naxa_control_private.client_grillad_finish(p_id uuid,
  SECURITY DEFINER
  SET search_path TO 'pg_catalog'
 AS $function$
-declare r naxa_control_private.client_provision_requests%rowtype; result jsonb;
+declare r naxa_control_private.client_provision_requests%rowtype; native_result jsonb;
 begin
  select * into r from naxa_control_private.client_provision_requests where id=p_id for update;
  if not found or r.actor<>p_actor or r.state<>'reserved' then raise exception 'CONTROL_STALE_REQUEST' using errcode='42501';end if;
@@ -84,11 +84,11 @@ begin
  )) or exists(select 1 from naxa_control_private.operators where user_id=p_user) or exists(select 1 from famille_core.memberships where user_id=p_user) or exists(select 1 from famille_core.client_app_access where user_id=p_user) or exists(select 1 from famille_private.account_app_access where user_id=p_user) then raise exception 'CONTROL_IDENTITY_REVIEW' using errcode='42501';end if;
  if not exists(select 1 from auth.users where id=p_user and raw_app_meta_data->'grillad_internal'='true'::jsonb and raw_app_meta_data->'must_change_password'='true'::jsonb) then raise exception 'CONTROL_FIRST_USE_REQUIRED' using errcode='42501';end if;
  -- Product-native provisioning, no duplicate subscription or payment fabrication.
- result:=public.grillad_central_provision(r.id,p_actor,p_user,r.phone,r.organization_name,r.site_name,r.plan_code);
- if result->>'status' is distinct from 'billing_only' then raise exception 'CONTROL_NATIVE_RESULT';end if;
- update naxa_control_private.client_provision_requests set state='complete',target_user=p_user,result=client_grillad_finish.result where id=r.id;
+ native_result:=public.grillad_central_provision(r.id,p_actor,p_user,r.phone,r.organization_name,r.site_name,r.plan_code);
+ if native_result->>'status' is distinct from 'billing_only' then raise exception 'CONTROL_NATIVE_RESULT';end if;
+ update naxa_control_private.client_provision_requests set state='complete',target_user=p_user,result=native_result where id=r.id;
  insert into naxa_control_private.action_log(actor,action_code,target,reason) values(p_actor,'client.grillad.provision',r.id,'Native GrillaD billing-only account');
- return result;
+ return native_result;
 end $function$
 ;
 CREATE OR REPLACE FUNCTION grillad_private.renewal_workspace()
