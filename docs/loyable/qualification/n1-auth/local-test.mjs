@@ -124,6 +124,26 @@ await call("/rest/v1/ly_bill_subscription",{org_id:secondOrg,room_count:1,paid_r
 const secondLogin=await req("login",{identifier:newCred.login_id,password:newCred.temporary_password,remember_device:true},"",secondDevice);assert.equal(secondLogin.status,200);const second=await secondLogin.json();
 assert.equal((await req("tenant_invite",{identifier:tenant.login_id,site_id:site},second.access_token,secondDevice)).status,401);
 for(let attempt=0;attempt<2;attempt++)assert.equal((await req("tenant_invite",{identifier:tenant.login_id,site_id:secondSite},second.access_token,secondDevice)).status,200);
+// Real private Storage avatar qualification. Fixture bytes are editorial images, no customer data.
+const {readFile}=await import("node:fs/promises");
+const avatarA=(await readFile("apps/web/loyable/public/images/editorial/cuisine-bleue.jpg")).toString("base64"),avatarB=(await readFile("apps/web/loyable/public/images/editorial/facade-contemporaine.jpg")).toString("base64");
+const avatarRequest=(operation,input={},token=ls.access_token,dev=legalDevice)=>req("property_workspace",{operation,input},token,dev);
+const avatarRead=async(token=ls.access_token,dev=legalDevice)=>{const r=await avatarRequest("owner_profile_get",{},token,dev);assert.equal(r.status,200);return (await r.json()).data.photo};
+assert.equal(await avatarRead(),null);
+assert.notEqual((await avatarRequest("owner_profile_put",{content:"bm90YW5pbWFnZQ=="})).status,200);
+assert.notEqual((await avatarRequest("owner_profile_put",{content:avatarA,account_id:secondId})).status,200);
+assert.notEqual((await avatarRequest("owner_profile_get",{},personal.access_token,td)).status,200);
+assert.notEqual((await avatarRequest("owner_profile_get",{},ls.access_token,otherDevice)).status,200);
+let avatarPut=await avatarRequest("owner_profile_put",{content:avatarA});assert.equal(avatarPut.status,200);assert.equal((await avatarPut.json()).data.photo,avatarA);
+assert.equal(await avatarRead(),avatarA);assert.equal(await avatarRead(second.access_token,secondDevice),null);
+const avatarPath=org+"/"+member+"/owner-profile/avatar.jpg";
+assert.ok(!(await fetch(url+"/storage/v1/object/public/"+bucket+"/"+avatarPath)).ok);
+assert.ok(!(await fetch(url+"/storage/v1/object/authenticated/"+bucket+"/"+avatarPath,{headers:{apikey:anon,Authorization:"Bearer "+second.access_token}})).ok);
+const photoDevice=crypto.randomUUID();const photoLogin=await req("login",{identifier:"LY-TEST01",password:"Local-New!1234567",remember_device:true},"",photoDevice);assert.equal(photoLogin.status,200);const photoSession=await photoLogin.json();
+assert.equal(await avatarRead(photoSession.access_token,photoDevice),avatarA);
+avatarPut=await avatarRequest("owner_profile_put",{content:avatarB});assert.equal(avatarPut.status,200);assert.equal((await avatarPut.json()).data.photo,avatarB);assert.equal(await avatarRead(),avatarB);
+const avatarDelete=await avatarRequest("owner_profile_delete");assert.equal(avatarDelete.status,200);assert.equal((await avatarDelete.json()).data.photo,null);assert.equal(await avatarRead(),null);assert.equal(await avatarRead(second.access_token,secondDevice),null);
+console.log("LOYABLE_OWNER_PROFILE_PRIVATE_STORAGE_PASS: actual bytes, replacement, cross-device persistence, owner/tenant/cross-org denial, removal");
 const invitations=await list(personal.access_token,td);assert.equal(invitations.length,2);const other=invitations.find(x=>x.id!==first.id);assert.equal(other.state,"pending");
 assert.equal((await list(second.access_token,secondDevice,"tenant_list")).length,1);
 assert.equal((await req("tenant_membership_end",{membership_id:first.id},second.access_token,secondDevice)).status,401);

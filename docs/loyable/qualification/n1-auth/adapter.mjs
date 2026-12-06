@@ -210,7 +210,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      const path=[a.org_id,a.id,"owner-profile","avatar.jpg"].map(enc).join("/");
      const root=base+"/storage/v1/object/",bucket="loyable-private-staging",headers={apikey:serviceKey,Authorization:"Bearer "+serviceKey};
      const valid=b=>b.length>=4&&b.length<=262144&&b[0]===255&&b[1]===216&&b[2]===255&&b[b.length-2]===255&&b[b.length-1]===217;
-     const read=async()=>{const r=await fetcher(root+"authenticated/"+bucket+"/"+path,{headers,redirect:"error",cache:"no-store"});if(r.status===404)return null;if(r.status===400){const j=await r.json().catch(()=>null);if(j?.statusCode==="404"||j?.statusCode===404||j?.error==="not_found")return null;deny()}if(!r.ok)deny();const b=new Uint8Array(await r.arrayBuffer());if(!valid(b))deny();return b};
+     const read=async()=>{const r=await fetcher(root+"authenticated/"+bucket+"/"+path,{headers,redirect:"error",cache:"no-store"});if(r.status===404)return null;if(r.status===400){const j=await r.json().catch(()=>null);if(j?.statusCode==="404"||j?.statusCode===404||j?.error==="not_found"||j?.code==="NoSuchKey")return null;deny()}if(!r.ok)deny();const b=new Uint8Array(await r.arrayBuffer());if(!valid(b))deny();return b};
      const encode=b=>{let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
      if(op==="owner_profile_put"){
       if(typeof input.content!=="string"||input.content.length>349528||input.content.length%4!==0||!/^[A-Za-z0-9+/]+={0,2}$/.test(input.content))deny();
@@ -222,7 +222,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      }
      if(op==="owner_profile_delete"){
       if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:owner-profile:"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
-      if(await read()){const r=await fetcher(root+bucket+"/"+path,{method:"DELETE",headers,redirect:"error",cache:"no-store"});if(!r.ok||await read())deny()}
+      if(await read()){const r=await fetcher(root+bucket,{method:"DELETE",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({prefixes:[path]}),redirect:"error",cache:"no-store"});if(!r.ok||await read())deny()}
       return reply(200,{ok:true,data:{photo:null}});
      }
      const photo=await read();return reply(200,{ok:true,data:{photo:photo?encode(photo):null}});
@@ -491,7 +491,7 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     if(a.password_change_required||a.reset_pending||(a.role_code!=="owner"&&(!a.discovery_completed||!a.tour_completed)))deny();
     const owner=a.role_code==="owner",tenant=a.role_code==="tenant";
     if(!owner&&!tenant)deny();
-    if(owner&&!await rpc("ly_bill_core_active",{p_org:a.org_id}))deny();
+    if(owner&&!await rpc("ly_bill_core_active",{p_org:a.org_id})&&!await rpc("ly_bill_setup_open",{p_org:a.org_id}))deny();
     if(action==="tenant_list"||action==="tenant_memberships"){
      if(action==="tenant_list"&&!owner||action==="tenant_memberships"&&!tenant)deny();
      let focus=null;if(!owner&&body.landlord_code!==undefined){if(!uuid.test(body.landlord_code))deny();const found=await rest("ly_auth_landlord_qr?active=eq.true&code=eq."+enc(body.landlord_code)+"&select=org_id");if(found.length!==1)return reply(200,{memberships:[],focused:false});focus=found[0].org_id;}
