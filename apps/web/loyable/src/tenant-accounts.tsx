@@ -1,3 +1,4 @@
+import {OwnerFeedback} from "./owner-feedback";
 import React,{useEffect,useRef,useState} from "react";
 import QRCode from "qrcode";
 import {request} from "./session.mjs";
@@ -25,17 +26,17 @@ function MembershipPanel({session,locale,owner,sites,onCreated,onSetup}:{session
   }catch{if(live.current&&g===generation.current)setMsg(t[15])}finally{if(live.current)setBusy(false)}
  }
  useEffect(()=>{if(!owner)void run("tenant_memberships")},[owner]);
- return <section aria-label={owner?t[0]:t[16]}><h3>{owner?t[0]:t[16]}</h3>
+ return <section aria-busy={owner?busy:undefined} aria-label={owner?t[0]:t[16]}><h3>{owner?t[0]:t[16]}</h3>{owner&&!secret&&<OwnerFeedback locale={locale} busy={busy} initial={!rows&&!msg} empty={rows?.length===0&&!msg} error={msg===t[15]}/>}
  {owner&&<><LandlordQrPanel locale={locale}/><div className="vp-tenant-qr">{qr&&<img src={qr} width="240" height="240" alt={t[10]}/>}<div><h4>{t[10]}</h4><p><a href={TENANT_ENTRY}>{TENANT_ENTRY}</a></p><button onClick={()=>navigator.clipboard.writeText(TENANT_ENTRY).catch(()=>setMsg(t[15]))}>{t[11]}</button></div></div></>}
  {!owner&&focus&&<><p>{focused===false?focusCopy[0]:focusCopy[1]}</p><button disabled={busy} onClick={()=>{setFocus("");setFocused(null);history.replaceState(null,"","/locataire");void run("tenant_memberships",{},"")}}>{focusCopy[2]}</button></>}{secret?<div role="status"><h4>{t[12]}</h4><p>{t[13]}</p><p>{secret.login_id}</p><code>{secret.temporary_password}</code><button onClick={()=>setSecret(null)}>{t[14]}</button></div>:<>
  {owner&&<>{activeSites.length===0&&<p>{setup[0]} {onSetup&&<button type="button" onClick={onSetup}>{setup[1]}</button>}</p>}<label>{t[2]}<select aria-label={t[2]} value={site} onChange={e=>setSite(e.target.value)}><option value="">—</option>{activeSites.map((s:any)=><option value={s.id} key={s.id}>{s.name}</option>)}</select></label><div className="vp-tenant-actions"><form onSubmit={e=>{e.preventDefault();void run("tenant_create",{display_name:name.trim(),site_id:site})}}><label>{t[1]}<input maxLength={120} required value={name} onChange={e=>setName(e.target.value)}/></label><button disabled={busy||!site||!name.trim()}>{t[3]}</button></form><form onSubmit={e=>{e.preventDefault();void run("tenant_invite",{identifier,site_id:site})}}><h4>{t[4]}</h4><label>{t[5]}<input value={identifier} onChange={e=>setIdentifier(e.target.value.toUpperCase())}/></label><button disabled={busy||!site||!/^LY-[A-Z0-9]{4,12}$/.test(identifier)}>{t[6]}</button></form></div></>}
  <button disabled={busy} onClick={()=>void run(owner?"tenant_list":"tenant_memberships")}>{t[7]}</button>
- {rows?.length===0&&<p>{t[24]}</p>}
+ {!owner&&rows?.length===0&&<p>{t[24]}</p>}
  {rows?.map(r=><article className="vp-membership-row" key={r.id} data-testid={"membership-"+r.id}><div><strong>{owner?r.display_name:r.landlord_name}</strong><p>{owner&&r.login_id?<bdi>{r.login_id} — </bdi>:null}{r.site_name} — <span className={"vp-state vp-state-"+(r.state==="active"?"done":r.state==="pending"?"due":"unknown")}>{states[r.state]}</span></p></div>
  {!owner&&r.state==="pending"&&<><button disabled={busy} onClick={()=>void run("tenant_membership_accept",{membership_id:r.id})}>{t[17]}</button><button disabled={busy} onClick={()=>void run("tenant_membership_decline",{membership_id:r.id})}>{t[18]}</button></>}
  {(r.state==="active"||owner&&r.state==="pending")&&<button disabled={busy} onClick={()=>setEnding(r.id)}>{t[8]}</button>}
  {ending===r.id&&<><p>{t[9]}</p><button disabled={busy} onClick={()=>void run("tenant_membership_end",{membership_id:r.id})}>{t[8]}</button><button type="button" className="quiet" aria-label={focusCopy[3]} onClick={()=>setEnding("")}>×</button></>}
- </article>)}</>}{msg&&<p role="status">{msg}</p>}</section>
+ </article>)}</>}{msg&&<p role={owner&&msg===t[15]?"alert":"status"}>{msg}</p>}</section>
 }
 export function TenantAccounts({session,locale,sites,onCreated,onSetup}:{session:any,locale:keyof typeof copy,sites?:any[],onCreated?:()=>void,onSetup?:()=>void}){return <MembershipPanel owner session={session} locale={locale} sites={sites} onCreated={onCreated} onSetup={onSetup}/>}
 export function TenantMemberships({locale}:{locale:keyof typeof copy}){return <MembershipPanel owner={false} locale={locale}/>}

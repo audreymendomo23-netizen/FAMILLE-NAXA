@@ -127,3 +127,7 @@
  .loyable-shell.owner-private-shell.workspace-shell .ok-content :is([data-owner-module],[data-owner-panel],.vp-staff-panel) form{padding:14px;min-inline-size:0}
  .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-module] .vp-service-board{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Consistent read-only feedback; no operation is initiated by presentation. */
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-module-feedback{font-size:.88rem;line-height:1.5;min-inline-size:0;overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content [aria-busy=true]>.vp-module-feedback{border-style:solid}
