@@ -126,7 +126,16 @@
       "bulk": "B2",
       "kind": "recipe",
       "description": "Code/QR aléatoire à usage unique, expiré/réutilisé/mauvais appareil, confirmation source et politique hôte.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "sfu",
+          "marker": "B2 product Connect: same-account separate device offer, host policy, confirmation, RTP, renewal and revocation"
+        },
+        {
+          "suite": "sfu",
+          "marker": "B2 actual Connect source/receiver React UI: QR, confirmation, WSS, decoded video, muted audio, read-only grant, stop and purge"
+        }
+      ],
       "complete": false
     },
     {
@@ -164,7 +173,16 @@
       "bulk": "B2",
       "kind": "recipe",
       "description": "Un récepteur actif, remplacement, renouvellement bail et refus de l'ancien jeton.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "sfu",
+          "marker": "B2 product Connect: same-account separate device offer, host policy, confirmation, RTP, renewal and revocation"
+        },
+        {
+          "suite": "sfu",
+          "marker": "B2 Connect re-pair, actual host policy evicts receiver and policy re-enable never resurrects lease"
+        }
+      ],
       "complete": false
     },
     {
@@ -188,7 +206,16 @@
       "bulk": "B2",
       "kind": "recipe",
       "description": "Pause/reprise, fin, perte droits, sortie source, reconnexion, purge buffers; politique réactivée ne ressuscite rien.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "sfu",
+          "marker": "B2 Connect re-pair, actual host policy evicts receiver and policy re-enable never resurrects lease"
+        },
+        {
+          "suite": "sfu",
+          "marker": "B2 actual Connect source/receiver React UI: QR, confirmation, WSS, decoded video, muted audio, read-only grant, stop and purge"
+        }
+      ],
       "complete": false
     },
     {
@@ -204,7 +231,16 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Job durable claim/lease, retry/crash/multi-instance, aucun doublon et diagnostic non sensible.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "exclusive worker claim, stale lease fencing and crash recovery fixture"
+        },
+        {
+          "suite": "audio",
+          "marker": "resilient consumer loop drains a real leased transcription job"
+        }
+      ],
       "complete": false
     },
     {
@@ -247,7 +283,12 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Contradictions, incertitude, négations, contenu vide et refus de conclure sans preuve.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "extractive transcript review preserves exact source quotes and filters explicit negation, questions and uncertainty; direct anon denied"
+        }
+      ],
       "complete": false
     },
     {
@@ -271,7 +312,12 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Tests injection de consignes via transcript, fuite tenant, hallucination, contenu supprimé et citation invalide.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "private question evidence returns only exact permitted transcript excerpts, no approval, missing evidence and guest denial"
+        }
+      ],
       "complete": false
     },
     {
@@ -279,7 +325,12 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Brouillon modifiable par humain, aucun envoi/validation automatique; coût/latence et qualité FR/EN mesurés.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "captured speech transcription to explicitly saved private unapproved human draft; forbidden guest"
+        }
+      ],
       "complete": false
     },
     {
