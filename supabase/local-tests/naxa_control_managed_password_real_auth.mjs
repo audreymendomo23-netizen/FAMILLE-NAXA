@@ -303,6 +303,66 @@ console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
   assert.equal((await rpc('scoped_staff_grant_snapshot',{p_user:id},finalSession.access_token)).ok,false);
   assert.equal(countSql("select count(*) from naxa_control_private.action_log where target='"+id+"' and action_code in ('staff.password_grant','staff.password_revoke')"),'3');
   console.log('MY_NAXA_'+role.toUpperCase()+'_GRANT_GOVERNANCE_PASS');
+
+  // Real Chromium + actual GoTrue/PostgREST. The test bridge rewrites only the fixed
+  // public API origin to the disposable local stack. No mocked responses or hosted calls.
+  if(process.env.CONTROL_REAL_BROWSER==='true'){
+   const {createRequire}=await import('node:module');
+   const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE);
+   const origin='http://127.0.0.1:4181';
+   const browser=await chromium.launch({headless:true});
+   try{
+    const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+    const page=await ctx.newPage();
+    const seen=new Set();
+    await ctx.route('**/*',async route=>{
+     const q=route.request(),u=new URL(q.url());
+     if(u.origin===origin){await route.continue();return;}
+     if(u.origin!=='https://idupfjbkwjcavyisxteo.supabase.co'||!/^\/(auth\/v1\/|rest\/v1\/rpc\/naxa_control_)/.test(u.pathname)){await route.abort();return;}
+     const cors={'access-control-allow-origin':origin,'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,apikey,content-type','content-type':'application/json'};
+     if(q.method()==='OPTIONS'){await route.fulfill({status:204,headers:cors});return;}
+     const h=q.headers(),token=h.authorization;
+     const local=await fetch(base+u.pathname+u.search,{method:q.method(),headers:{apikey:anon,'content-type':'application/json',...(token?{authorization:token}:{})},...(q.postData()===null?{}:{body:q.postData()}),redirect:'error',signal:AbortSignal.timeout(20000)});
+     seen.add(u.pathname);
+     await route.fulfill({status:local.status,headers:cors,body:Buffer.from(await local.arrayBuffer())});
+    });
+    async function browserLogin(){
+     await page.getByLabel('Identifiant').fill(r.email);
+     await page.getByLabel('Mot de passe',{exact:true}).fill(finalPass);
+     await page.getByRole('button',{name:'Se connecter',exact:true}).click();
+    }
+    const heading=page.getByRole('heading',{name:role==='finance'?'Finances':'Support client',exact:true});
+    await page.goto(origin);await browserLogin();await heading.waitFor();
+    assert.equal(await page.getByLabel('Code de sécurité').count(),0);
+    assert.equal(await page.getByRole('button',{name:'Comptes internes',exact:true}).count(),0);
+    await page.getByRole('combobox',{name:'Application',exact:true}).selectOption(appId);
+    if(role==='finance'){
+     await page.getByRole('button',{name:'Diagnostic abonnements',exact:true}).click();
+     await page.getByRole('heading',{name:'Diagnostic des abonnements',exact:true}).waitFor();
+     await page.getByText(/Aucune intention accessible|200 intentions récentes au maximum/).waitFor();
+     assert.ok(seen.has('/rest/v1/rpc/naxa_control_billing_reconciliation'));
+     assert.equal(await page.getByRole('button',{name:'Livechat',exact:true}).count(),0);
+    }else{
+     await page.getByRole('heading',{name:'Conversations du portail NAXA.CM',exact:true}).waitFor();
+     await page.getByRole('list',{name:'Conversations'}).getByRole('listitem').first().waitFor();
+     assert.ok(seen.has('/rest/v1/rpc/naxa_control_chat_agent'));
+     assert.equal(await page.getByRole('button',{name:'Diagnostic abonnements',exact:true}).count(),0);
+    }
+    await page.reload();await heading.waitFor();
+    const snapshot=await grantSnapshot();assert.equal(snapshot.data.active,true);
+    assert.equal((await grantChange(snapshot.data,false)).data,true);
+    await page.reload();await page.getByRole('button',{name:'Se connecter',exact:true}).waitFor();
+    assert.equal(await heading.count(),0);
+    const afterRevoke=await grantSnapshot();assert.equal(afterRevoke.data.active,false);
+    assert.equal((await grantChange(afterRevoke.data,true)).data,true);
+    await browserLogin();await heading.waitFor();
+    assert.ok(seen.has('/auth/v1/token'));assert.ok(seen.has('/rest/v1/rpc/naxa_control_dashboard'));
+    await page.getByRole('button',{name:'Déconnexion',exact:true}).click();
+    await page.getByRole('button',{name:'Se connecter',exact:true}).waitFor();
+    console.log('MY_NAXA_'+role.toUpperCase()+'_REAL_BROWSER_SCOPE_PASS');
+   }finally{await browser.close();}
+  }
+
   console.log('MY_NAXA_'+role.toUpperCase()+'_PASSWORD_ONLY_LIFECYCLE_PASS');
   console.log('MY_NAXA_'+role.toUpperCase()+'_PASSWORD_ONLY_CANDIDATE_PASS');
  }
