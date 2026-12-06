@@ -722,6 +722,29 @@ jobs:
                   await dialog.waitFor({state:'hidden'});
                 }finally{await closeBulkForm();}
               });
+              await scenario('M17 FAQ search categories and accordion in authenticated Web',async()=>{
+                await page.locator('[data-module-id="help"]').click();
+                const faq=page.getByRole('region',{name:'Questions fréquentes',exact:true});
+                await faq.waitFor();
+                const query=faq.getByLabel('Rechercher une question',{exact:true}), category=faq.getByLabel('Catégorie',{exact:true});
+                assert.equal(await faq.locator('details').count(),5);
+                await query.fill('cloturer');
+                assert.equal(await faq.locator('details').count(),1);
+                const question=faq.locator('summary');
+                await question.click();
+                assert.equal(await faq.locator('details[open]').count(),1);
+                await question.click();
+                assert.equal(await faq.locator('details[open]').count(),0);
+                await query.fill('');
+                await category.selectOption('access');
+                assert.equal(await faq.locator('details').count(),1);
+                await query.fill('no-match-qa-123');
+                await faq.getByRole('status').getByText('Aucune question trouvée.',{exact:true}).waitFor();
+                assert.equal(await faq.locator('details').count(),0);
+                await query.fill('');
+                await category.selectOption('all');
+                assert.equal(await faq.locator('details').count(),5);
+              });
               await scenario('M14 real subscription UI quote and cancellation without payment',async()=>{
                 let checkpoint='open';
                 try{
@@ -738,8 +761,9 @@ jobs:
                   await request('subscription_list',()=>panel.getByRole('button',{name:'Consulter mon abonnement',exact:true}).click());
                   for(const [channel,months] of [['mtn_momo','1'],['orange_money','12']]){
                     checkpoint='quote '+channel;
-                    const form=panel.locator('form').filter({has:panel.getByRole('button',{name:'Obtenir le montant et la destination',exact:true})});
-                    await form.waitFor();
+                    const form=panel.locator('form').filter({has:page.getByRole('button',{name:'Obtenir le montant et la destination',exact:true})});
+                    await form.waitFor({state:'visible'});
+                    await form.getByRole('button',{name:'Obtenir le montant et la destination',exact:true}).waitFor({state:'visible'});
                     checkpoint='quote form '+channel;
                     const selects=form.locator('select');
                     assert.equal(await selects.count(),3);
@@ -764,7 +788,9 @@ jobs:
                     assert.equal(c.subscription_result.id,intent.id);assert.equal(c.subscription_result.status,'cancelled');
                     checkpoint='cancel settlement '+channel;
                     await cancel.waitFor({state:'detached'});
-                    await form.waitFor();
+                    await form.waitFor({state:'visible'});
+                    // Wait for the asynchronous subscription_list refresh to settle before selecting another operator.
+                    await page.waitForFunction(()=>{const p=[...document.querySelectorAll('.module-main-card')].find(x=>x.querySelector('h2')?.textContent==='Abonnement et règlement');return !!p&&[...p.querySelectorAll('button')].some(x=>x.textContent==='Consulter mon abonnement'&&!x.disabled);});
                     const persisted=await success(base+'/rest/v1/ns_subscription_intents?select=status,months,channel&id=eq.'+intent.id+'&org_id=eq.'+f.org.id,undefined,admin,admin,'GET');
                     assert.equal(persisted.length,1);assert.equal(persisted[0].status,'cancelled');
                     assert.equal(Number(persisted[0].months),Number(months));assert.equal(persisted[0].channel,channel);

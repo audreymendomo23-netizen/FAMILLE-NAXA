@@ -9,7 +9,12 @@ function useBridge(p:Props){
  const token=useRef(p.getToken);token.current=p.getToken;
  const scope=useRef<AbortController|null>(null),busyRef=useRef(false);
  const [busy,setBusy]=useState(false),[failed,setFailed]=useState(false);
- useEffect(()=>{scope.current=new AbortController();return()=>{scope.current?.abort();scope.current=null;};},[]);
+ useEffect(()=>{
+  const reset=()=>{scope.current?.abort();scope.current=null;busyRef.current=false;setBusy(false);setFailed(false);};
+  const sync=()=>{reset();if(document.visibilityState!=="hidden")scope.current=new AbortController();};
+  sync();document.addEventListener("visibilitychange",sync);
+  return()=>{document.removeEventListener("visibilitychange",sync);scope.current?.abort();scope.current=null;};
+ },[]);
  async function run<T>(name:"ns_v1_security_snapshot"|"ns_v1_forward_support_ticket",body:Record<string,string>,accept:(r:unknown)=>T,apply:(r:T)=>void){
   const active=scope.current;if(!active||active.signal.aborted||busyRef.current)return;
   busyRef.current=true;setBusy(true);setFailed(false);
@@ -20,13 +25,14 @@ function useBridge(p:Props){
    const result=await privateRequest<unknown>(active.signal,current,token.current,(t,s)=>fetch(rosterApiOrigin(p.authEndpoint)+"/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:p.anonKey,Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store",credentials:"omit",signal:s}));
    if(current())apply(accept(result));
   }catch{if(scope.current===active)setFailed(true);}
-  finally{busyRef.current=false;if(scope.current===active)setBusy(false);}
+  finally{if(scope.current===active){busyRef.current=false;setBusy(false);}}
  }
  return {run,busy,failed};
 }
 export function CentralSupportBridge(p:Props&{tickets:Ticket[]}){
  const {run,busy,failed}=useBridge(p);
  const [selected,setSelected]=useState(""),[receipt,setReceipt]=useState<ReturnType<typeof supportReceipt>|undefined>();
+ useEffect(()=>{const hide=()=>{if(document.visibilityState==="hidden"){setSelected("");setReceipt(undefined);}};document.addEventListener("visibilitychange",hide);return()=>document.removeEventListener("visibilitychange",hide);},[]);
  const t=(a:string,b:string,c:string)=>tr(p.locale,a,b,c);
  return <section className="card" aria-label={t("Support central","Central support","Ballal hakkunde")}><h2>{t("Support central","Central support","Ballal hakkunde")}</h2>
  <p>{t("Transmettez une demande déjà confirmée. Cette action ne démarre ni chat ni appel.","Forward a confirmed request. This does not start a chat or call.","Neldu ɗaɓɓitannde tabbitinaande. Ɗum udditaa jokkondiral walla noddaandu.")}</p>
@@ -38,6 +44,7 @@ export function CentralSupportBridge(p:Props&{tickets:Ticket[]}){
 }
 export function SecuritySnapshotBridge(p:Props){
  const {run,busy,failed}=useBridge(p),[snapshot,setSnapshot]=useState<ReturnType<typeof securitySnapshot>|undefined>();
+ useEffect(()=>{const hide=()=>{if(document.visibilityState==="hidden")setSnapshot(undefined);};document.addEventListener("visibilitychange",hide);return()=>document.removeEventListener("visibilitychange",hide);},[]);
  const t=(a:string,b:string,c:string)=>tr(p.locale,a,b,c);
  return <section className="card" aria-label="NAXA SECURITY"><h2>NAXA SECURITY</h2>
  <p>{t("Équipements et incidents autorisés du site. Aucun flux vidéo n’est ouvert ici.","Authorized devices and incidents for the site. No video stream is opened here.","Kaɓirɗe e caɗeele yamiraaɗe. Widewoo udditaaka ɗoo.")}</p>
