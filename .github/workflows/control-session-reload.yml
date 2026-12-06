@@ -1,0 +1,40 @@
+name: My NAXA — verified session reload
+on:
+  push:
+    branches: [work/naxa-control-20261203]
+    paths:
+      - 'apps/web/naxa-control/src/verified-session*'
+      - 'apps/web/naxa-control/src/main.tsx'
+      - 'supabase/local-tests/naxa_control_reload_browser.mjs'
+      - '.github/workflows/control-session-reload.yml'
+permissions:
+  contents: read
+jobs:
+  reload:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test apps/web/naxa-control/src/verified-session.test.mjs
+      - run: npm install --workspace @famille/naxa-control --include-workspace-root=false --ignore-scripts
+      - name: Build My NAXA password-only test profile
+        env:
+          VITE_CONTROL_RELEASE_MODE: staff-initial
+          VITE_CONTROL_STAFF_WORKSPACE: 'true'
+          VITE_CONTROL_MANAGED_PASSWORDS: 'true'
+          VITE_CONTROL_PASSWORD_ONLY: 'true'
+          VITE_ADMIN_SUPABASE_URL: https://idupfjbkwjcavyisxteo.supabase.co
+          VITE_ADMIN_PUBLIC_KEY: sb_publishable_fixture
+        run: npm run build --workspace @famille/naxa-control
+      - name: Chromium reload, logout, revocation and expiry
+        run: |
+          npm install --prefix "$RUNNER_TEMP/control-browser" --no-save --ignore-scripts playwright@1.51.1
+          node "$RUNNER_TEMP/control-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          npm exec --workspace @famille/naxa-control -- vite preview --host 127.0.0.1 --port 4182 >/tmp/control-reload.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4182/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4182/ >/dev/null
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_reload_browser.mjs
