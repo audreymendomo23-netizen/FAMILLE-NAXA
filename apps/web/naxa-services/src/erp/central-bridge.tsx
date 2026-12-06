@@ -3,7 +3,6 @@ import {privateRequest} from "./private-request";
 import {rosterApiOrigin} from "./staff-roster";
 import {bridgeId,supportReceipt,securitySnapshot,personalSupportRequests,mediaGrants,mediaPlayback} from "./central-bridge-contract";
 type Props={orgId:string;siteId:string;locale:string;authEndpoint:string;anonKey:string;getToken:()=>Promise<string>};
-type Ticket={id:string;title:string};
 const tr=(locale:string,fr:string,en:string,ff:string)=>locale==="en"?en:locale.startsWith("ff")?ff:fr;
 function useBridge(p:Props){
  const token=useRef(p.getToken);token.current=p.getToken;
@@ -29,7 +28,7 @@ function useBridge(p:Props){
  }
  return {run,busy,failed};
 }
-export function CentralSupportBridge(p:Props&{tickets:Ticket[]}){
+export function CentralSupportBridge(p:Props){
  const {run,busy,failed}=useBridge(p);
  const [selected,setSelected]=useState(""),[receipt,setReceipt]=useState<ReturnType<typeof supportReceipt>|undefined>(),[own,setOwn]=useState<ReturnType<typeof personalSupportRequests>|undefined>();
  useEffect(()=>{const hide=()=>{if(document.visibilityState==="hidden"){setSelected("");setReceipt(undefined);setOwn(undefined);}};document.addEventListener("visibilitychange",hide);return()=>document.removeEventListener("visibilitychange",hide);},[]);

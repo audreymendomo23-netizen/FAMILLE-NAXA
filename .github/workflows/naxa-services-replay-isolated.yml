@@ -724,27 +724,41 @@ jobs:
                 }finally{await closeBulkForm();}
               });
               await scenario('M17 FAQ search categories and accordion in authenticated Web',async()=>{
-                await page.locator('[data-module-id="help"]').click();
-                const faq=page.getByRole('region',{name:'Questions fréquentes',exact:true});
-                await faq.waitFor();
-                const query=faq.getByLabel('Rechercher une question',{exact:true}), category=faq.getByLabel('Catégorie',{exact:true});
-                assert.equal(await faq.locator('details').count(),5);
-                await query.fill('cloturer');
-                assert.equal(await faq.locator('details').count(),1);
-                const question=faq.locator('summary');
-                await question.click();
-                assert.equal(await faq.locator('details[open]').count(),1);
-                await question.click();
-                assert.equal(await faq.locator('details[open]').count(),0);
-                await query.fill('');
-                await category.selectOption('access');
-                assert.equal(await faq.locator('details').count(),1);
-                await query.fill('no-match-qa-123');
-                await faq.getByRole('status').getByText('Aucune question trouvée.',{exact:true}).waitFor();
-                assert.equal(await faq.locator('details').count(),0);
-                await query.fill('');
-                await category.selectOption('all');
-                assert.equal(await faq.locator('details').count(),5);
+                let checkpoint='navigation';
+                try{
+                  await page.locator('[data-module-id="help"]').click();
+                  const faq=page.getByTestId('support-faq');
+                  await faq.waitFor({state:'visible'});
+                  checkpoint='accessible controls';
+                  assert.equal(await faq.getAttribute('aria-label'),'Questions fréquentes');
+                  const query=faq.getByTestId('faq-search'),category=faq.getByTestId('faq-category');
+                  assert.equal(await query.getAttribute('aria-label'),'Rechercher une question');
+                  assert.equal(await category.getAttribute('aria-label'),'Catégorie');
+                  assert.equal(await faq.locator('details').count(),5);
+                  checkpoint='accent insensitive search';
+                  await query.fill('cloturer');
+                  assert.equal(await faq.locator('details').count(),1);
+                  checkpoint='accordion';
+                  const question=faq.locator('summary');
+                  await question.click();
+                  assert.equal(await faq.locator('details[open]').count(),1);
+                  await question.click();
+                  assert.equal(await faq.locator('details[open]').count(),0);
+                  checkpoint='category';
+                  await query.fill('');
+                  await category.selectOption('access');
+                  assert.equal(await faq.locator('details').count(),1);
+                  checkpoint='empty result';
+                  await query.fill('no-match-qa-123');
+                  const empty=faq.getByRole('status');
+                  await empty.waitFor({state:'visible'});
+                  assert.equal((await empty.textContent()).trim(),'Aucune question trouvée.');
+                  assert.equal(await faq.locator('details').count(),0);
+                  checkpoint='reset';
+                  await query.fill('');
+                  await category.selectOption('all');
+                  assert.equal(await faq.locator('details').count(),5);
+                }catch(error){console.log('M17_FAQ_CHECKPOINT '+checkpoint);throw error;}
               });
               await scenario('M14 real subscription UI quote and cancellation without payment',async()=>{
                 let checkpoint='open';

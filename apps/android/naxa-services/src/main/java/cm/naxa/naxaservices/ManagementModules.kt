@@ -1204,30 +1204,7 @@ fun LivechatContent(modifier: Modifier, repository: NaxaServicesLocalRepository,
                 session.account.activeSites.associate { it.id to it.name }
             ) { siteId = it }
         }
-        item {
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(localizedLabel("Questions fréquentes","Frequently asked questions","Naamne ɓurɗe naamneede"), fontWeight = FontWeight.Bold)
-                    val faq = listOf(
-                        localizedLabel("Comment ouvrir et clôturer une caisse ?","How do I open and close a register?","No udditirtee e uddirtee keesu?") to localizedLabel("Dans Caisse, choisissez votre site et votre caisse. Ouvrez la session avec le fonds initial. À la fin, vérifiez les encaissements et le montant compté avant de clôturer.","In Cash register, choose your site and register. Open the session with the opening float. Check receipts and counted cash before closing.","E Keesu, suɓo nokkuure e keesu maa. Uddit session ngam ceede arande. Ƴeewto ceede keɓaaɗe e ceede limtaaɗe hade uddude."),
-                        localizedLabel("Comment corriger une erreur sans effacer l’historique ?","How do I correct an error without deleting history?","No peewnirtee juumre tawa jaŋtol momtaaka?") to localizedLabel("Utilisez l’action de correction ou d’annulation autorisée lorsqu’elle existe. Gardez le justificatif. Si elle est indisponible, envoyez une demande d’assistance.","Use the authorized correction or cancellation action when available. Keep the supporting record. If unavailable, send a support request.","Huutoro feewnitugol walla momtugol yamiraaɗum so ena woodi. Danndu seedamfaagu. So alaa, neldu ɗaɓɓitannde ballal."),
-                        localizedLabel("Comment ajouter un employé ou un point de vente ?","How do I add an employee or a location?","No ɓeydirtée gollotooɗo walla nokkuure jaaygol?") to localizedLabel("Utilisez Équipe ou Points de vente avec un compte habilité. Vérifiez les droits et le site attribués. Contactez votre responsable si l’action n’est pas disponible.","Use Team or Locations with an authorized account. Check the assigned rights and site. Contact your manager if the action is unavailable.","Huutoro Goomu walla Nokkuuji jaaygol e konte yamiraaɗe. Ƴeewto yamirooje e nokkuure. Jokkondir e hooreejo maa so golle ɗee alaa."),
-                        localizedLabel("Comment sauvegarder et restaurer mes données ?","How do I back up and restore my data?","No danndirtee e heɓtirtee humpito am?") to localizedLabel("Vérifiez que vos opérations sont confirmées avant de changer d’appareil. Ne supprimez pas les données en attente. Demandez au support de vérifier une restauration.","Check that operations are confirmed before changing devices. Do not delete pending data. Ask support to verify a restoration.","Ƴeewto golle tabbitinaaɗe hade waylude kaɓirgol. Hoto momtu humpito cabbiiɗo. Ɗaɓɓu ballal ngam ƴeewtagol heɓtinugol."),
-                        localizedLabel("Comment suivre une échéance d’abonnement ?","How do I track a subscription due date?","No rewindirtee ñalnde abonman?") to localizedLabel("Consultez Abonnements et vérifiez le statut et l’échéance affichés. Une demande de paiement ne vaut pas confirmation. Contactez le support en cas d’écart.","Open Subscriptions and check the displayed status and due date. A payment request is not confirmation. Contact support if there is a discrepancy.","Uddit Abonman, ƴeewto ngonka e ñalnde. Ɗaɓɓitannde yoɓde wonaa tabbitinol. Jokkondir e ballal so ena woodi ceertu.")
-                    )
-                    var expandedFaq by rememberSaveable { mutableStateOf(-1) }
-                    var faqQuery by rememberSaveable { mutableStateOf("") }
-                    OutlinedTextField(faqQuery, { faqQuery = it; expandedFaq = -1 }, Modifier.fillMaxWidth(), label = { Text(localizedLabel("Rechercher une question","Search questions","Yiylo naamnal")) }, singleLine = true)
-                    val matches = faq.withIndex().filter { (_, pair) -> (pair.first + " " + pair.second).contains(faqQuery.trim(), ignoreCase = true) }
-                    if (matches.isEmpty()) Text(localizedLabel("Aucune question trouvée.","No matching questions.","Alaa naamnal heɓaande."), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    matches.forEach { (index, pair) ->
-                        val (question, answer) = pair
-                        OutlinedButton(onClick = { expandedFaq = if (expandedFaq == index) -1 else index }, modifier = Modifier.fillMaxWidth()) { Text(question) }
-                        if (expandedFaq == index) Text(answer, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
-        }
+        item { ServicesFaqCard() }
         item {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -2454,4 +2431,37 @@ fun LoyaltyProgramsContent(
         notice?.let { item { Text(it, color = MaterialTheme.colorScheme.primary) } }
         item { Spacer(Modifier.height(24.dp)) }
     }
+}
+
+/** Shared FAQ for Assistance and Livechat; existing translated content. */
+@Composable
+internal fun ServicesFaqCard() {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(localizedLabel("Questions fréquentes","Frequently asked questions","Naamne ɓurɗe naamneede"), fontWeight = FontWeight.Bold)
+            val faq = listOf(
+                localizedLabel("Comment ouvrir et clôturer une caisse ?","How do I open and close a register?","No udditirtee e uddirtee keesu?") to localizedLabel("Dans Caisse, choisissez votre site et votre caisse. Ouvrez la session avec le fonds initial. À la fin, vérifiez les encaissements et le montant compté avant de clôturer.","In Cash register, choose your site and register. Open the session with the opening float. Check receipts and counted cash before closing.","E Keesu, suɓo nokkuure e keesu maa. Uddit session ngam ceede arande. Ƴeewto ceede keɓaaɗe e ceede limtaaɗe hade uddude."),
+                localizedLabel("Comment corriger une erreur sans effacer l’historique ?","How do I correct an error without deleting history?","No peewnirtee juumre tawa jaŋtol momtaaka?") to localizedLabel("Utilisez l’action de correction ou d’annulation autorisée lorsqu’elle existe. Gardez le justificatif. Si elle est indisponible, envoyez une demande d’assistance.","Use the authorized correction or cancellation action when available. Keep the supporting record. If unavailable, send a support request.","Huutoro feewnitugol walla momtugol yamiraaɗum so ena woodi. Danndu seedamfaagu. So alaa, neldu ɗaɓɓitannde ballal."),
+                localizedLabel("Comment ajouter un employé ou un point de vente ?","How do I add an employee or a location?","No ɓeydirtée gollotooɗo walla nokkuure jaaygol?") to localizedLabel("Utilisez Équipe ou Points de vente avec un compte habilité. Vérifiez les droits et le site attribués. Contactez votre responsable si l’action n’est pas disponible.","Use Team or Locations with an authorized account. Check the assigned rights and site. Contact your manager if the action is unavailable.","Huutoro Goomu walla Nokkuuji jaaygol e konte yamiraaɗe. Ƴeewto yamirooje e nokkuure. Jokkondir e hooreejo maa so golle ɗee alaa."),
+                localizedLabel("Comment sauvegarder et restaurer mes données ?","How do I back up and restore my data?","No danndirtee e heɓtirtee humpito am?") to localizedLabel("Vérifiez que vos opérations sont confirmées avant de changer d’appareil. Ne supprimez pas les données en attente. Demandez au support de vérifier une restauration.","Check that operations are confirmed before changing devices. Do not delete pending data. Ask support to verify a restoration.","Ƴeewto golle tabbitinaaɗe hade waylude kaɓirgol. Hoto momtu humpito cabbiiɗo. Ɗaɓɓu ballal ngam ƴeewtagol heɓtinugol."),
+                localizedLabel("Comment suivre une échéance d’abonnement ?","How do I track a subscription due date?","No rewindirtee ñalnde abonman?") to localizedLabel("Consultez Abonnements et vérifiez le statut et l’échéance affichés. Une demande de paiement ne vaut pas confirmation. Contactez le support en cas d’écart.","Open Subscriptions and check the displayed status and due date. A payment request is not confirmation. Contact support if there is a discrepancy.","Uddit Abonman, ƴeewto ngonka e ñalnde. Ɗaɓɓitannde yoɓde wonaa tabbitinol. Jokkondir e ballal so ena woodi ceertu.")
+            )
+            var expandedFaq by rememberSaveable { mutableStateOf(-1) }
+            var faqQuery by rememberSaveable { mutableStateOf("") }
+            OutlinedTextField(faqQuery, { faqQuery = it; expandedFaq = -1 }, Modifier.fillMaxWidth(), label = { Text(localizedLabel("Rechercher une question","Search questions","Yiylo naamnal")) }, singleLine = true)
+            var category by rememberSaveable { mutableStateOf(0) }
+            val categories = listOf(localizedLabel("Toutes","All","Fof"), localizedLabel("Opérations","Operations","Golle"), localizedLabel("Accès","Access","Naatgol"), localizedLabel("Données","Data","Humpito"))
+            categories.forEachIndexed { i, title -> OutlinedButton(onClick = { category = i; expandedFaq = -1 }, modifier = Modifier.fillMaxWidth()) { Text(if (category == i) "✓ " + title else title) } }
+            val groups = listOf(1,1,2,3,3)
+            fun normalized(value:String) = java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}"), "").lowercase(java.util.Locale.ROOT).trim()
+            val matches = faq.withIndex().filter { (i, pair) -> (category == 0 || groups[i] == category) && normalized(pair.first + " " + pair.second).contains(normalized(faqQuery)) }
+            if (matches.isEmpty()) Text(localizedLabel("Aucune question trouvée.","No matching questions.","Alaa naamnal heɓaande."), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            matches.forEach { (index, pair) ->
+                val (question, answer) = pair
+                OutlinedButton(onClick = { expandedFaq = if (expandedFaq == index) -1 else index }, modifier = Modifier.fillMaxWidth()) { Text(question) }
+                if (expandedFaq == index) Text(answer, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+    
 }
