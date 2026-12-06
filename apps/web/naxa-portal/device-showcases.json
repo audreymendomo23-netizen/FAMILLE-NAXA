@@ -1,4 +1,26 @@
 {
   "schema": 1,
-  "images": {}
+  "images": {
+    "naxa-connected-devices": {
+      "id": "naxa-connected-devices",
+      "status": "candidate",
+      "route": "/suivi",
+      "revision": "9e5fa085b5e2ad0a7afe963d067740107e066552",
+      "fixture": true,
+      "width": 1920,
+      "height": 1080,
+      "originalSha256": "e9d0800a8159abeec81d80df5aeeaad01b19e0289c7d0fedf5aa9ab14c9d1d7a",
+      "sha256": "fbe8b82002db0e8716332180207f07fae4675bfc0a157c049c25c2ec54593d63",
+      "originalBytes": 322037,
+      "bytes": 95314,
+      "quality": 90,
+      "slug": "naxa",
+      "device": "desktop",
+      "sourceRepo": "audreymendomo23-netizen/NAXA",
+      "file": "media/device-screens/naxa-connected-devices.webp",
+      "approved": true,
+      "reviewArtifact": 16010490037,
+      "reviewRun": 47702328751
+    }
+  }
 }
