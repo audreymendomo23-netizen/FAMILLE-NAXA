@@ -477,6 +477,57 @@ jobs:
                 return response.request().postDataJSON().event;
               };
               const count=async(table,filter)=>{assert.match(table,/^ns_[a-z_]+$/);return (await success(base+'/rest/v1/'+table+'?select=id&org_id=eq.'+f.org.id+'&'+filter,undefined,admin,admin,'GET')).length;};
+              // Dedicated métier interactions on the existing disposable real backend.
+              // Never use hosted credentials for these mutations.
+              async function openBulkForm(module,label){
+                await page.locator('[data-module-id="'+module+'"]').click();
+                await page.locator('.page-heading').getByRole('button',{name:label,exact:true}).click();
+                return page.getByRole('dialog');
+              }
+              async function closeBulkForm(){
+                const dialog=page.getByRole('dialog');
+                if(await dialog.isVisible())await dialog.getByRole('button',{name:'Annuler',exact:true}).click();
+              }
+              await scenario('M03 real catalog creation and persisted price',async()=>{
+                try{
+                  const dialog=await openBulkForm('services','Ajouter une prestation');
+                  await dialog.getByLabel('Nom / référence').fill('QA Bulk prestation');
+                  await dialog.getByLabel('Code prestation').fill('QA-BULK-SVC');
+                  await dialog.getByLabel('Activité',{exact:true}).selectOption('pressing');
+                  await dialog.getByLabel('Tarif FCFA').fill('3500');
+                  await dialog.getByLabel('Description').fill('Recette isolée');
+                  const event=await apply('service.created',()=>dialog.getByRole('button',{name:'Enregistrer',exact:true}).click());
+                  assert.equal(await count('ns_services','id=eq.'+event.aggregate_id+'&price_xaf=eq.3500&code=eq.QA-BULK-SVC'),1);
+                  await dialog.waitFor({state:'hidden'});
+                }finally{await closeBulkForm();}
+              });
+              await scenario('M04 real agenda creation and persisted booked interval',async()=>{
+                try{
+                  const dialog=await openBulkForm('agenda','Nouveau rendez-vous');
+                  // Use the actual customer/service labels exposed by this form.
+                  await dialog.getByLabel('Nom / référence du client').fill('QA Bulk rendez-vous');
+                  await dialog.getByLabel('Prestation (nom ou code)').fill('QA-BULK-SVC');
+                  const start=new Date(Date.now()+30*86400000);
+                  const end=new Date(start.getTime()+3600000);
+                  const local=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+                  await dialog.getByLabel('Début',{exact:true}).fill(local(start));
+                  await dialog.getByLabel('Fin',{exact:true}).fill(local(end));
+                  const event=await apply('appointment.created',()=>dialog.getByRole('button',{name:'Enregistrer',exact:true}).click());
+                  assert.equal(await count('ns_appointments','id=eq.'+event.aggregate_id+'&status=eq.booked'),1);
+                  await dialog.waitFor({state:'hidden'});
+                }finally{await closeBulkForm();}
+              });
+              await scenario('M17 real support request persisted without external notification',async()=>{
+                try{
+                  const dialog=await openBulkForm('help','Créer une demande');
+                  await dialog.getByLabel('Sujet').fill('QA Bulk assistance');
+                  await dialog.getByLabel('Description').fill('Demande synthétique de recette isolée');
+                  await dialog.getByLabel('Priorité').selectOption('normal');
+                  const event=await apply('support_request.created',()=>dialog.getByRole('button',{name:'Enregistrer',exact:true}).click());
+                  assert.equal(await count('ns_support_requests','id=eq.'+event.aggregate_id),1);
+                  await dialog.waitFor({state:'hidden'});
+                }finally{await closeBulkForm();}
+              });
               await scenario('B4 real browser loyalty program, visits and single reward redemption',async()=>{
                 await nav('Clients & fidélité');
                 const panel=page.getByRole('region',{name:'B4 fidélité'});
