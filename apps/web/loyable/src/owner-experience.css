@@ -227,3 +227,13 @@
 .loyable-shell.owner-private-shell.workspace-shell .vp-decision-actions{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
 .loyable-shell.owner-private-shell.workspace-shell .vp-decision-actions>button{flex:1 1 160px;white-space:normal;min-block-size:44px}
 @media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .vp-decision-history article{align-items:flex-start}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-actions>button{flex-basis:100%}}
+
+/* Common controls and hierarchy across the eleven private owner routes. */
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone :is(section[aria-label],.b5-hub)>:is(h3,h4){font-size:var(--vp-font-section,1.08rem);color:var(--owner-ink);margin-block:0 12px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone nav>button[aria-pressed]{min-block-size:40px;padding:8px 12px;border-radius:8px;white-space:normal;box-shadow:none;font-weight:650}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone nav>button[aria-pressed=false]{background:var(--owner-surface);color:var(--owner-ink);border:1px solid var(--owner-border)}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone nav>button[aria-pressed=true]{background:var(--owner-active);color:var(--owner-ink);border:1px solid #7896c5}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone :is(input,select,textarea):not([type=checkbox]):not([type=radio]){color:var(--owner-ink);background:var(--owner-surface)}
+.loyable-shell.owner-private-shell.workspace-shell :is(.ok-content,.ok-nav) :is(button,a,input,textarea,select,summary):focus-visible{outline:2px solid #567eb9;outline-offset:3px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone :is(h3,h4,legend){overflow-wrap:anywhere}
+@media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone nav>button[aria-pressed]{min-block-size:44px;flex:1 1 auto}.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone form :is(input,textarea,select):not([type=checkbox]):not([type=radio]){min-block-size:44px;font-size:16px}}

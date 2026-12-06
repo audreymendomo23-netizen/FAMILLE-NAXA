@@ -255,6 +255,8 @@ assert.notEqual((await n5Req("n6_owner_decision_history",{},n5OS.access_token,cr
 assert.notEqual((await n5Req("n6_owner_decision_history",{})).status,200);
 const journalHistory=await n5Own("n6_owner_decision_history",{site_id:n5Site,offset:0});assert.equal(journalHistory.status,200);assert.deepEqual((await journalHistory.json()).data.rows.map(x=>x.event_id),[journalEvent.event_id]);
 assert.notEqual((await n5Own("n6_owner_decision_history",{site_id:crypto.randomUUID(),offset:0})).status,200);
+assert.notEqual((await arcReq(arcOwner,arcDevice,"n6_owner_decision_record",{...journalEvent,event_id:crypto.randomUUID()})).status,200);const foreignHistory=await arcReq(arcOwner,arcDevice,"n6_owner_decision_history",{offset:0});assert.equal(foreignHistory.status,200);assert.deepEqual((await foreignHistory.json()).data.rows,[]);
+assert.notEqual((await n5Own("n6_owner_decision_record",{...journalEvent,event_id:crypto.randomUUID(),amount:1000})).status,200);
 console.log("LOYABLE_OWNER_DECISION_JOURNAL_HTTP_PASS: append, replay, collision, missing record, role/device/site denial, scoped history");
 const n5List=crypto.randomUUID(), n5Confirm=(data={})=>({event_id:crypto.randomUUID(),confirmed:true,...data});
 const n5Read=["n5_marketplace_search","n5_listing_list","n5_provider_search","n5_maintenance_inbox","n5_mission_list","n5_conversation_list","n5_camera_list"];
