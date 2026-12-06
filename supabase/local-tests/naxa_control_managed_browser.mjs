@@ -6,6 +6,7 @@ const browser=await chromium.launch({headless:true});
 const origin=process.env.CONTROL_BROWSER_ORIGIN??'http://127.0.0.1:4175';
 const dual=process.env.CONTROL_DUAL_WORKSPACE==='true';
 const passwordOnly=process.env.CONTROL_PASSWORD_ONLY==='true';
+const scopedCandidate=process.env.CONTROL_SCOPED_STAFF_CANDIDATE==='true';
 try{
  const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),page=await ctx.newPage();
  const app='30000000-0000-4000-8000-000000000001',generation='40000000-0000-4000-8000-000000000001',factor='50000000-0000-4000-8000-000000000001';
@@ -27,6 +28,7 @@ try{
   else if(p.endsWith('/naxa_control_dashboard')){workspaceCalls++;if(actor==='admin')data={role:'administrator',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}],accounts:[],organizations:[],decisions:[]};else if(state==='ready')data={role:'commercial',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}]};else status=403;}
   else if(p.endsWith('/naxa_control_session_allowed'))data=true;
   else if(p.endsWith('/naxa_control_staff_list'))data=actor==='admin'?[{id:app,display_name:'STAFF Fixture',email:'fixture@example.invalid',status:'pending_identity',role_code:'commercial'},{id:'30000000-0000-4000-8000-000000000002',display_name:'Finance Fixture',email:'finance-fixture@example.invalid',status:'pending_identity',role_code:'finance'},{id:'30000000-0000-4000-8000-000000000003',display_name:'Support Fixture',email:'support-fixture@example.invalid',status:'pending_identity',role_code:'support'}]:[];
+  else if(p.endsWith('/naxa_control_staff_scoped_provisionable')){assert.equal(scopedCandidate,true);assert.equal(actor,'admin');data=b.p_request==='30000000-0000-4000-8000-000000000002';}
   else if(p.endsWith('/naxa_control_password_register'))data=[];
   else if(['/naxa_control_crm_list','/naxa_control_kyc_catalog','/naxa_control_kyc_list','/naxa_control_crm_summary','/naxa_control_crm_portfolio'].some(x=>p.endsWith(x)))data=[];
   else if(p.endsWith('/naxa_control_notifications_refresh'))data=0;
@@ -118,12 +120,12 @@ try{
  await page.getByRole('button',{name:'Comptes internes',exact:true}).click();await page.getByRole('heading',{name:'Comptes internes',exact:true}).waitFor();
  assert.equal(verified,passwordOnly?0:1);assert.equal(await page.getByRole('button',{name:'Reporting CRM',exact:true}).count(),process.env.STAFF_WORKSPACE==='true'?1:0);
  const blocked=page.getByRole('region',{name:'Demandes en attente de qualification'});
- await blocked.getByText(/Finance Fixture.*création non disponible/).waitFor();
+ if(scopedCandidate){await page.getByText('Finance Fixture — finance-fixture@example.invalid',{exact:true}).waitFor();assert.equal(await blocked.getByText(/Finance Fixture/).count(),0);}else await blocked.getByText(/Finance Fixture.*création non disponible/).waitFor();
  await blocked.getByText(/Support Fixture.*création non disponible/).waitFor();
  assert.equal(await blocked.getByRole('button').count(),0);
- assert.equal(await page.getByRole('button',{name:'Créer le compte',exact:true}).count(),1);
+ assert.equal(await page.getByRole('button',{name:'Créer le compte',exact:true}).count(),scopedCandidate?2:1);
  console.log('MY_NAXA_STAFF_BLOCKED_QUEUE_BROWSER_PASS');
- await page.getByRole('button',{name:'Créer le compte',exact:true}).click();
+ await page.getByRole('button',{name:'Créer le compte',exact:true}).first().click();
  await page.getByLabel('Mot de passe provisoire',{exact:true}).fill('é'.repeat(37));
  await page.getByLabel('Confirmer',{exact:true}).fill('é'.repeat(37));
  assert.equal(await page.getByRole('button',{name:'Confirmer',exact:true}).isDisabled(),true);
@@ -131,8 +133,9 @@ try{
  await page.getByLabel('Confirmer',{exact:true}).fill('Different-value-123!');
  await page.getByText('Les mots de passe ne correspondent pas.',{exact:true}).waitFor();
  await page.getByRole('button',{name:'Actualiser',exact:true}).last().click();
- await page.getByRole('button',{name:'Créer le compte',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Créer le compte',exact:true}).first().waitFor();
  assert.equal(await page.getByLabel('Mot de passe provisoire',{exact:true}).count(),0);
  assert.equal(rotations,1);
+ if(scopedCandidate)console.log('MY_NAXA_SCOPED_STAFF_CANDIDATE_QUEUE_BROWSER_PASS');
  console.log('MANAGED_STAFF_BROWSER_PASS: forced password change, staff scope, admin MFA and restricted release');
 }finally{await browser.close()}
