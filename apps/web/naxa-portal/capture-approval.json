@@ -3,7 +3,7 @@
   "artifactId": 16007260559,
   "runId": 47694674825,
   "approved": {
-    "loyable": "b750c15a1d84e959a2ff8e978c88cabd3c00f298af31d80d95408cc281090282"
+    "jobly": "75b2d0165dea2b4445eccfac908c952f026565cfed59cac40a1ee27fca29da05"
   },
-  "note": "LOyable owner dashboard inspected visually, native PNG and WebP hashes and dimensions verified. Demonstration data only. JOBLY offers captured but developer issue indicator visible; reject pending clean capture."
+  "note": "User clarified simple screenshot of offers page, not an application engineering task. Original native 1920x1080 screenshot visually inspected; isolated demonstration offers, no client data. Minor visible Next.js development badge accepted for this editorial preview; no retouch or app changes. SHA-256 of both original and WebP reverified. Keep existing LOYABLE and six other approved captures."
 }
