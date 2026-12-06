@@ -961,3 +961,7 @@ Constat source : le Web génère un QR à durée une heure mais conserve localem
 
 ### 72.6 — Contrôle de reprise du delta QR, 6 décembre 2026
 [47701170760](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47701170760) sur 4a82753 : 6 IN_PROGRESS, 2 QUEUED sur 8 jobs au relevé, aucun échec observé, aucune nouvelle preuve terminale. Conserver les 9/9 historiques sur 3bf9798 comme référence distincte ; pas de relance redondante ni changement métier supplémentaire avant retour des recettes. Les 48 lots restent 0 V/42 J/6 R, DRAW officiel et raccordements existants ouverts. Aucun déploiement ni migration.
+
+
+### 72.7 — Contrôle du candidat QR, 6 décembre 2026
+[47701170760](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47701170760) sur 4a82753 : 6/8 jobs SUCCESS, les deux jobs Android (android et android-live) IN_PROGRESS, aucun échec recensé. Pas de relance supplémentaire ni code modifié durant cette passe. La preuve spécifique du nettoyage QR à expiration reste à confirmer, et la réussite des jobs ne vaut pas clôture P1–P6. Registre 48 lots 0 V/42 J/6 R, B2 37/61 historiques, DRAW officiel et raccordements ouverts. Aucune migration ni activation.
