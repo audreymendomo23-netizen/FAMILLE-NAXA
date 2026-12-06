@@ -57,6 +57,63 @@ const queue=await (await req("list_recovery_requests",{},ls.access_token,legalDe
 const reset=await req("complete_recovery",{request_id:queue.requests[0].id,identity_check_note:"Fixture identity verified"},ls.access_token,legalDevice);assert.equal(reset.status,200);const resetAccess=await reset.json();assert.equal((await req("refresh",{refresh_token:ms.refresh_token},"",managerDevice)).status,401);
 assert.equal((await req("login",{identifier:memberAccess.login_id,password:memberAccess.temporary_password},"",managerDevice)).status,401);
 const recovered=await req("login",{identifier:memberAccess.login_id,password:resetAccess.temporary_password},"",managerDevice);assert.equal(recovered.status,200);assert.equal((await recovered.json()).require_password_change,true);
+let o08cPostBulkCheck;
+// O08c: isolated disposable FREE landlord; real GoTrue, adapter and PostgreSQL.
+// No hosted or existing customer accounts. No credential material in logs.
+{
+ const qOrg=crypto.randomUUID(),qOwner=crypto.randomUUID(),qSite=crypto.randomUUID(),qDevice=crypto.randomUUID();
+ const qAlias="ly-"+crypto.randomUUID()+"@example.invalid",qPassword="Local-Free!"+crypto.randomUUID(),qLogin="LY-Q"+crypto.randomUUID().replaceAll("-","").slice(0,10).toUpperCase();
+ const qUser=await call("/auth/v1/admin/users",{email:qAlias,password:qPassword,email_confirm:true});
+ await call("/rest/v1/ly_auth_orgs",{id:qOrg,name:"O08c local FREE fixture"});
+ await call("/rest/v1/ly_auth_accounts",{id:qOwner,auth_user_id:qUser.id,login_id:qLogin,auth_alias:qAlias,org_id:qOrg,display_name:"O08c fixture owner",role_code:"owner",password_change_required:false,discovery_completed:true,tour_completed:true});
+ await call("/rest/v1/ly_auth_sites",{id:qSite,org_id:qOrg,name:"O08c test site"});
+ const ownerReply=await req("login",{identifier:qLogin,password:qPassword,remember_device:true},"",qDevice);assert.equal(ownerReply.status,200);
+ const qSession=await ownerReply.json();assert.equal(qSession.account.member_id,qOwner);assert.equal(qSession.account.organization_id,qOrg);
+ const own=(action,body={})=>req(action,body,qSession.access_token,qDevice);
+ assert.equal((await own("billing_enable_free")).status,200,"O08c FREE activation");
+ const offer=await own("billing_status");assert.equal(offer.status,200);assert.equal((await offer.json()).free_active,true);
+ const make=async name=>{const r=await own("tenant_create",{display_name:name,site_id:qSite});assert.equal(r.status,200,"O08c scoped tenant creation");const x=await r.json();assert.ok(x.login_id&&x.temporary_password);return x};
+ const a1=await make("O08c synthetic tenant A"),a2=await make("O08c synthetic tenant B");assert.notEqual(a1.login_id,a2.login_id);
+ const rows=async()=>{const r=await own("tenant_list");assert.equal(r.status,200);return (await r.json()).memberships};
+ const occupied=x=>x.filter(m=>["active","pending"].includes(m.state));
+ const full=await rows();assert.equal(occupied(full).length,2);
+ const first=full.find(x=>x.login_id===a1.login_id);assert.equal(first?.state,"pending");
+ const denied=await own("tenant_create",{display_name:"O08c synthetic quota denial",site_id:qSite});assert.ok([401,403,409].includes(denied.status),"O08c third tenant denied at FREE quota");assert.deepEqual((await rows()).map(x=>x.id).sort(),full.map(x=>x.id).sort());
+
+ // A controlled persistent identity-provider outage must fail closed before the mutation.
+ // Compare real database state through the isolated test administrator, not a synthetic response.
+ const beforeOutageMembership=await call("/rest/v1/ly_auth_tenant_memberships?id=eq."+first.id+"&landlord_org_id=eq."+qOrg+"&select=id,state",undefined,key,"GET");
+ assert.equal(beforeOutageMembership.length,1);assert.equal(beforeOutageMembership[0].state,"pending");
+ assert.equal(simulatedAuthReadFailures,0);
+ const readsBefore=simulatedAuthReads;simulatedAuthReadFailures=3;
+ const unavailable=await own("tenant_membership_end",{membership_id:first.id});
+ assert.equal(unavailable.status,503,"O08c persistent identity outage must deny mutation");
+ assert.equal(simulatedAuthReadFailures,0);assert.equal(simulatedAuthReads-readsBefore,3);
+ const afterOutageMembership=await call("/rest/v1/ly_auth_tenant_memberships?id=eq."+first.id+"&landlord_org_id=eq."+qOrg+"&select=id,state",undefined,key,"GET");
+ assert.deepEqual(afterOutageMembership,beforeOutageMembership,"O08c no mutation during identity outage");
+ assert.deepEqual((await rows()).map(x=>x.id).sort(),full.map(x=>x.id).sort());
+ console.log("LOYABLE_FREE_QUOTA_AUTH_OUTAGE_PASS: 503 fail-closed, membership unchanged, authoritative read recovered");
+ // Deliberate second request after recovery; never automatically replay a mutation with unknown outcome.
+ assert.equal((await own("tenant_membership_end",{membership_id:first.id})).status,200);
+ const afterEnd=await rows();assert.equal(afterEnd.find(x=>x.id===first.id)?.state,"ended");assert.equal(occupied(afterEnd).length,1);
+ const oldLogin=await req("login",{identifier:a1.login_id,password:a1.temporary_password},"",crypto.randomUUID());assert.equal(oldLogin.status,200,"O08c ended membership preserves personal account");
+ const replacement=await make("O08c synthetic replacement");assert.notEqual(replacement.login_id,a1.login_id);assert.notEqual(replacement.login_id,a2.login_id);
+ const restored=await rows();assert.equal(occupied(restored).length,2);const pending=restored.find(x=>x.login_id===replacement.login_id);assert.equal(pending?.state,"pending");assert.equal(restored.find(x=>x.id===first.id)?.state,"ended");
+ const replacementDevice=crypto.randomUUID(),rLogin=await req("login",{identifier:replacement.login_id,password:replacement.temporary_password,remember_device:true},"",replacementDevice);assert.equal(rLogin.status,200);const rSession=await rLogin.json();assert.equal(rSession.account.role_code,"tenant");assert.equal(rSession.require_password_change,true);
+ const changed=await req("change_password",{current_password:replacement.temporary_password,new_password:"Replacement!"+crypto.randomUUID(),refresh_token:rSession.refresh_token,remember_device:true},rSession.access_token,replacementDevice);assert.equal(changed.status,200);const personal=await changed.json();assert.equal(personal.require_password_change,false);
+ for(const step of ["discovery","tour"])assert.equal((await req("complete_onboarding_step",{step},personal.access_token,replacementDevice)).status,200);
+ const membership=await req("tenant_memberships",{},personal.access_token,replacementDevice);assert.equal(membership.status,200);assert.ok((await membership.json()).memberships.some(x=>x.id===pending.id&&x.state==="pending"));
+ assert.equal((await req("tenant_membership_accept",{membership_id:pending.id},personal.access_token,replacementDevice)).status,200);
+ const final=await rows();assert.equal(final.find(x=>x.id===pending.id)?.state,"active");assert.equal(occupied(final).length,2);
+ assert.equal((await req("logout",{},personal.access_token,replacementDevice)).status,200);
+ console.log("LOYABLE_FREE_QUOTA_REPLACEMENT_E2E_PASS: two pending, third denied, cancellation frees one, old account preserved, replacement login/password/onboarding/acceptance, quota restored; disposable local Supabase only");
+ // Retain a read-only identity and state check after the unrelated bulk workloads.
+ o08cPostBulkCheck=async()=>{
+  const end=await rows();assert.equal(occupied(end).length,2);assert.equal(end.find(x=>x.id===pending.id)?.state,"active");assert.equal(end.find(x=>x.id===first.id)?.state,"ended");
+  console.log("LOYABLE_FREE_QUOTA_POST_BULK_READ_PASS");
+ };
+}
+
 // N1 operator uses actual GoTrue TOTP, never unsigned JWT fixtures.
 const opOrg=crypto.randomUUID(),opId=crypto.randomUUID(),opDevice=crypto.randomUUID(),opAlias="ly-"+crypto.randomUUID()+"@example.invalid",opPass="Operator!"+crypto.randomUUID();
 const opUser=await call("/auth/v1/admin/users",{email:opAlias,password:opPass,email_confirm:true});
@@ -357,38 +414,5 @@ const reviewOk=await req("billing_referral_review",reviewBody,m.access_token,opD
 console.log("LOYABLE_REFERRAL_REVIEW_ACL_PASS");
 console.log("LOYABLE_N2_DUAL_CARRIER_PASS: local real Auth REST and synthetic MTN/Orange credit, denied client confirmation, referral qualification, inbox read and replay");
 
-// O08c: isolated disposable FREE landlord; real GoTrue, adapter and PostgreSQL.
-// No hosted or existing customer accounts. No credential material in logs.
-{
- const qOrg=crypto.randomUUID(),qOwner=crypto.randomUUID(),qSite=crypto.randomUUID(),qDevice=crypto.randomUUID();
- const qAlias="ly-"+crypto.randomUUID()+"@example.invalid",qPassword="Local-Free!"+crypto.randomUUID(),qLogin="LY-Q"+crypto.randomUUID().replaceAll("-","").slice(0,10).toUpperCase();
- const qUser=await call("/auth/v1/admin/users",{email:qAlias,password:qPassword,email_confirm:true});
- await call("/rest/v1/ly_auth_orgs",{id:qOrg,name:"O08c local FREE fixture"});
- await call("/rest/v1/ly_auth_accounts",{id:qOwner,auth_user_id:qUser.id,login_id:qLogin,auth_alias:qAlias,org_id:qOrg,display_name:"O08c fixture owner",role_code:"owner",password_change_required:false,discovery_completed:true,tour_completed:true});
- await call("/rest/v1/ly_auth_sites",{id:qSite,org_id:qOrg,name:"O08c test site"});
- const ownerReply=await req("login",{identifier:qLogin,password:qPassword,remember_device:true},"",qDevice);assert.equal(ownerReply.status,200);
- const qSession=await ownerReply.json();assert.equal(qSession.account.member_id,qOwner);assert.equal(qSession.account.organization_id,qOrg);
- const own=(action,body={})=>req(action,body,qSession.access_token,qDevice);
- assert.equal((await own("billing_enable_free")).status,200,"O08c FREE activation");
- const offer=await own("billing_status");assert.equal(offer.status,200);assert.equal((await offer.json()).free_active,true);
- const make=async name=>{const r=await own("tenant_create",{display_name:name,site_id:qSite});assert.equal(r.status,200,"O08c scoped tenant creation");const x=await r.json();assert.ok(x.login_id&&x.temporary_password);return x};
- const a1=await make("O08c synthetic tenant A"),a2=await make("O08c synthetic tenant B");assert.notEqual(a1.login_id,a2.login_id);
- const rows=async()=>{const r=await own("tenant_list");assert.equal(r.status,200);return (await r.json()).memberships};
- const occupied=x=>x.filter(m=>["active","pending"].includes(m.state));
- const full=await rows();assert.equal(occupied(full).length,2);
- const first=full.find(x=>x.login_id===a1.login_id);assert.equal(first?.state,"pending");
- const denied=await own("tenant_create",{display_name:"O08c synthetic quota denial",site_id:qSite});assert.ok([401,403,409].includes(denied.status),"O08c third tenant denied at FREE quota");assert.deepEqual((await rows()).map(x=>x.id).sort(),full.map(x=>x.id).sort());
- assert.equal((await own("tenant_membership_end",{membership_id:first.id})).status,200);
- const afterEnd=await rows();assert.equal(afterEnd.find(x=>x.id===first.id)?.state,"ended");assert.equal(occupied(afterEnd).length,1);
- const oldLogin=await req("login",{identifier:a1.login_id,password:a1.temporary_password},"",crypto.randomUUID());assert.equal(oldLogin.status,200,"O08c ended membership preserves personal account");
- const replacement=await make("O08c synthetic replacement");assert.notEqual(replacement.login_id,a1.login_id);assert.notEqual(replacement.login_id,a2.login_id);
- const restored=await rows();assert.equal(occupied(restored).length,2);const pending=restored.find(x=>x.login_id===replacement.login_id);assert.equal(pending?.state,"pending");assert.equal(restored.find(x=>x.id===first.id)?.state,"ended");
- const replacementDevice=crypto.randomUUID(),rLogin=await req("login",{identifier:replacement.login_id,password:replacement.temporary_password,remember_device:true},"",replacementDevice);assert.equal(rLogin.status,200);const rSession=await rLogin.json();assert.equal(rSession.account.role_code,"tenant");assert.equal(rSession.require_password_change,true);
- const changed=await req("change_password",{current_password:replacement.temporary_password,new_password:"Replacement!"+crypto.randomUUID(),refresh_token:rSession.refresh_token,remember_device:true},rSession.access_token,replacementDevice);assert.equal(changed.status,200);const personal=await changed.json();assert.equal(personal.require_password_change,false);
- for(const step of ["discovery","tour"])assert.equal((await req("complete_onboarding_step",{step},personal.access_token,replacementDevice)).status,200);
- const membership=await req("tenant_memberships",{},personal.access_token,replacementDevice);assert.equal(membership.status,200);assert.ok((await membership.json()).memberships.some(x=>x.id===pending.id&&x.state==="pending"));
- assert.equal((await req("tenant_membership_accept",{membership_id:pending.id},personal.access_token,replacementDevice)).status,200);
- const final=await rows();assert.equal(final.find(x=>x.id===pending.id)?.state,"active");assert.equal(occupied(final).length,2);
- assert.equal((await req("logout",{},personal.access_token,replacementDevice)).status,200);
- console.log("LOYABLE_FREE_QUOTA_REPLACEMENT_E2E_PASS: two pending, third denied, cancellation frees one, old account preserved, replacement login/password/onboarding/acceptance, quota restored; disposable local Supabase only");
-}
+// Ensure the real identity provider still authorizes the isolated fixture after all bulk workloads.
+assert.equal(typeof o08cPostBulkCheck,"function");await o08cPostBulkCheck();
