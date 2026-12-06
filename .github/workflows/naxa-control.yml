@@ -122,7 +122,7 @@ jobs:
           for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4177/ >/dev/null; then break; fi; sleep 1; done
           curl -fsS http://127.0.0.1:4177/ >/dev/null
           CONTROL_DUAL_WORKSPACE=true CONTROL_STAFF_DEFAULT=true PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_loyable_password_browser.mjs
-          CONTROL_DUAL_WORKSPACE=true CONTROL_STAFF_DEFAULT=true CONTROL_FINANCIAL_READS=true CONTROL_NATIVE_CLIENTS=true CONTROL_BROWSER_ORIGIN=http://127.0.0.1:4177 STAFF_WORKSPACE=true CONTROL_INTEGRATION_READS=true PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_managed_browser.mjs
+          CONTROL_PASSWORD_ONLY=true CONTROL_DUAL_WORKSPACE=true CONTROL_STAFF_DEFAULT=true CONTROL_FINANCIAL_READS=true CONTROL_NATIVE_CLIENTS=true CONTROL_BROWSER_ORIGIN=http://127.0.0.1:4177 STAFF_WORKSPACE=true CONTROL_INTEGRATION_READS=true PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_managed_browser.mjs
       - name: Qualify GrillaD first-use state and session guard in isolated database
         run: |
           createdb grillad_first_use_test
