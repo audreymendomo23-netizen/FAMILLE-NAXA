@@ -443,9 +443,9 @@ const catalogue: Record<string, readonly [string,string]> = {
     "Save new password",
     "Danndu finnde hesere"
   ],
-  "Choisissez un mot de passe d'au moins 10 caractères.": [
-    "Choose a password of at least 10 characters.",
-    "Suɓo finnde binndi sappo walla ɓuri."
+  "8 caractères minimum : une majuscule, une minuscule et un chiffre.": [
+    "At least 8 characters: one uppercase letter, one lowercase letter and one digit.",
+    "8 caractères minimum : une majuscule, une minuscule et un chiffre."
   ],
   "Langue enregistrée.": [
     "Language saved.",
