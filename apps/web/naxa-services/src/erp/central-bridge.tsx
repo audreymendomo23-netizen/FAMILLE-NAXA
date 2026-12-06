@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from "react";
 import {privateRequest} from "./private-request";
 import {rosterApiOrigin} from "./staff-roster";
-import {bridgeId,supportReceipt,securitySnapshot,personalSupportRequests,mediaGrants,mediaPlayback,livecareThread} from "./central-bridge-contract";
+import {bridgeId,supportReceipt,securitySnapshot,personalSupportRequests,mediaGrants,mediaPlayback,mediaGrantStillValid,livecareThread} from "./central-bridge-contract";
 type Props={orgId:string;siteId:string;locale:string;authEndpoint:string;anonKey:string;getToken:()=>Promise<string>};
 const tr=(locale:string,fr:string,en:string,ff:string)=>locale==="en"?en:locale.startsWith("ff")?ff:fr;
 function useBridge(p:Props){
@@ -52,23 +52,44 @@ export function SecuritySnapshotBridge(p:Props){
  <button className="btn secondary" disabled={busy||!p.siteId} onClick={()=>{setSnapshot(undefined);void run("ns_v1_security_snapshot",{},securitySnapshot,setSnapshot);}}>{t("Actualiser NAXA SECURITY","Refresh NAXA SECURITY","Hesɗitin NAXA SECURITY")}</button>
  {failed&&<p role="alert">{t("Lecture non confirmée.","Read not confirmed.","Janngugol tabbitinaaka.")}</p>}
  {snapshot===null&&<p role="status">{t("Site non raccordé ou non autorisé.","Site not linked or authorized.","Nokkuure jokkitaaka walla yamiraaka.")}</p>}
- {snapshot&&<><h3>{t("Équipements","Devices","Kaɓirɗe")} ({snapshot.devices.length})</h3><ul>{snapshot.devices.map(x=><li key={x.id}>{x.label} · {x.kind}</li>)}</ul><h3>{t("Incidents","Incidents","Caɗeele")} ({snapshot.incidents.length})</h3><ul>{snapshot.incidents.map(x=><li key={x.id}>{x.subject} · {x.priority} · {x.state}</li>)}</ul></>}<SecurityMediaBridge {...p}/></section>;
+ {snapshot&&<><h3>{t("Équipements","Devices","Kaɓirɗe")} ({snapshot.devices.length})</h3><ul>{snapshot.devices.map(x=><li key={x.id}>{x.label} · {x.kind}</li>)}</ul><h3>{t("Incidents","Incidents","Caɗeele")} ({snapshot.incidents.length})</h3><ul>{snapshot.incidents.map(x=><li key={x.id}>{x.subject} · {x.priority} · {x.state}</li>)}</ul></>}<SecurityMediaBridge key={p.orgId+':'+p.siteId+':'+p.authEndpoint} {...p}/></section>;
 }
 
 function SecurityMediaBridge(p:Props){
- const {run,busy,failed}=useBridge(p),[grants,setGrants]=useState<ReturnType<typeof mediaGrants>|undefined>(),[play,setPlay]=useState<ReturnType<typeof mediaPlayback>|null>(null),[error,setError]=useState(false);
- const video=useRef<HTMLVideoElement|null>(null);
+ const {run,busy,failed}=useBridge(p),[grants,setGrants]=useState<ReturnType<typeof mediaGrants>|undefined>(),[play,setPlay]=useState<(ReturnType<typeof mediaPlayback>&{grantId:string;deviceId:string})|null>(null),[error,setError]=useState(false);
+ const video=useRef<HTMLVideoElement|null>(null),check=useRef<AbortController|null>(null),token=useRef(p.getToken);token.current=p.getToken;
  const origin=(import.meta.env as Record<string,unknown>).VITE_NAXA_SERVICES_SECURITY_MEDIA_ORIGIN;
  const ready=typeof origin==="string"&&/^https:\/\/[A-Za-z0-9.-]+$/.test(origin);
  const t=(a:string,b:string,c:string)=>tr(p.locale,a,b,c);
- function stop(){const v=video.current;if(v){v.pause();v.removeAttribute("src");v.load();}setPlay(null);}
+ function stop(){check.current?.abort();check.current=null;const v=video.current;if(v){v.pause();v.removeAttribute("src");v.load();}setPlay(null);}
  useEffect(()=>{const hide=()=>{if(document.visibilityState==="hidden"){stop();setGrants(undefined);setError(false);}};document.addEventListener("visibilitychange",hide);return()=>{document.removeEventListener("visibilitychange",hide);const v=video.current;if(v){v.pause();v.removeAttribute("src");v.load();}};},[]);
  useEffect(()=>{if(!play)return;const timer=window.setTimeout(stop,Math.max(0,play.expires-Date.now()));return()=>clearTimeout(timer);},[play]);
+ // Reuse the authenticated private request contract; never mint a fresh media URL.
+ useEffect(()=>{
+  if(!play)return;
+  const controller=new AbortController();check.current=controller;
+  let next=0,deadline=0;
+  const current=()=>check.current===controller&&!controller.signal.aborted&&document.visibilityState!=="hidden";
+  const deny=()=>{if(current()){stop();setError(true);}};
+  const verify=async()=>{
+   if(!current())return;
+   deadline=window.setTimeout(deny,4000);
+   try{
+    const body={p_org:bridgeId(p.orgId),p_site:bridgeId(p.siteId)};
+    const result=await privateRequest<unknown>(controller.signal,current,token.current,(t,s)=>fetch(rosterApiOrigin(p.authEndpoint)+"/rest/v1/rpc/ns_v1_security_media_list",{method:"POST",headers:{apikey:p.anonKey,Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store",credentials:"omit",signal:s}));
+    if(!current())return;
+    if(!mediaGrantStillValid(result,play.grantId,play.deviceId,play.expires)){deny();return;}
+    next=window.setTimeout(verify,5000);
+   }catch{deny();}finally{window.clearTimeout(deadline);}
+  };
+  next=window.setTimeout(verify,5000);
+  return()=>{controller.abort();if(check.current===controller)check.current=null;window.clearTimeout(next);window.clearTimeout(deadline);};
+ },[play,p.orgId,p.siteId,p.authEndpoint,p.anonKey]);
  return <section aria-label={t("Lecture vidéo autorisée","Authorized video","Widewoo yamiraaɗo")}><h3>{t("Lecture vidéo autorisée","Authorized video","Widewoo yamiraaɗo")}</h3>
  <p>{t("Seules vos autorisations approuvées par SECURITY sont disponibles.","Only your approved SECURITY grants are available.","Ko yamirooje maa SECURITY tan keɓotoo.")}</p>
  {!ready&&<p role="status">{t("Origine média non configurée.","Media origin not configured.","Iwdi widewoo teeltaaka.")}</p>}
  <button className="btn secondary" disabled={busy||!ready} onClick={()=>{stop();setError(false);setGrants(undefined);void run("ns_v1_security_media_list",{},mediaGrants,setGrants);}}>{t("Charger mes autorisations","Load my grants","Heɓ yamirooje am")}</button>
- {grants?.map(g=><div key={g.id}><span>{g.label}</span><button className="btn secondary" disabled={busy||Date.parse(g.expires)<=Date.now()} onClick={()=>{stop();setError(false);void run("ns_v1_security_media_open",{p_grant:g.id},r=>mediaPlayback(r,g.id,g.device,String(origin)),setPlay);}}>{t("Ouvrir la lecture","Open playback","Uddit widewoo")}</button></div>)}
+ {grants?.map(g=><div key={g.id}><span>{g.label}</span><button className="btn secondary" disabled={busy||Date.parse(g.expires)<=Date.now()} onClick={()=>{stop();setError(false);void run("ns_v1_security_media_open",{p_grant:g.id},r=>({...mediaPlayback(r,g.id,g.device,String(origin)),grantId:g.id,deviceId:g.device}),setPlay);}}>{t("Ouvrir la lecture","Open playback","Uddit widewoo")}</button></div>)}
  {failed||error?<p role="alert">{t("Lecture ou autorisation indisponible.","Playback or grant unavailable.","Widewoo walla yamiroore heɓotaake.")}</p>:null}
  {play&&<><video ref={video} src={play.url} controls preload="none" playsInline onError={()=>{stop();setError(true);}} style={{width:"100%",maxHeight:360}}/><button className="btn secondary" onClick={stop}>{t("Arrêter","Stop","Dartin")}</button></>}</section>;
 }

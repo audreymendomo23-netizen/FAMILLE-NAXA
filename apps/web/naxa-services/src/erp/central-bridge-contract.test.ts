@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {bridgeId,supportReceipt,securitySnapshot,personalSupportRequests,mediaGrants,mediaPlayback,livecareThread} from "./central-bridge-contract";
+import {bridgeId,supportReceipt,securitySnapshot,personalSupportRequests,mediaGrants,mediaPlayback,mediaGrantStillValid,livecareThread} from "./central-bridge-contract";
 const id="00000000-0000-4000-8000-000000000001",other="00000000-0000-4000-8000-000000000002";
 describe("central support and SECURITY candidate bridge",()=>{
  it("accepts only the matching durable ticket",()=>{expect(supportReceipt({state:"confirmed",ticket_id:id,status:"open"},id)).toEqual({id,status:"open"});expect(()=>supportReceipt({state:"confirmed",ticket_id:other,status:"open"},id)).toThrow();});
@@ -17,4 +17,13 @@ describe("personal support and SECURITY media",()=>{
 describe("reused Livecare thread",()=>{
  it("rejects cross-ticket and wrong reply receipts",()=>{const v={state:"linked",ticket_id:id,case_state:"assigned",event_id:other,messages:[{id,body:"QA",mine:false,created_at:"2026-12-06T20:00:00Z"}]};expect(livecareThread(v,id,other).messages[0].mine).toBe(false);expect(()=>livecareThread(v,other)).toThrow();expect(()=>livecareThread(v,id,id)).toThrow();});
  it("does not presume a case exists",()=>expect(livecareThread({state:"not_started",ticket_id:id},id).state).toBe("not_started"));
+});
+
+describe("active personal media grant revalidation",()=>{
+ const now=Date.parse("2026-12-06T20:00:00Z"),lease=now+60000;
+ const row={id,device_id:other,label:"Camera",expires_at:new Date(lease).toISOString()};
+ const valid=(grants:unknown[],state="linked",time=now)=>mediaGrantStillValid({state,grants},id,other,lease,time);
+ it("retains only the existing personal lease",()=>{expect(valid([row])).toBe(true);expect(valid([{...row,expires_at:new Date(lease+60000).toISOString()}])).toBe(true);});
+ it("rejects withdrawal, foreign device and duplicate grants",()=>{expect(valid([])).toBe(false);expect(valid([{...row,id:other}])).toBe(false);expect(valid([{...row,device_id:id}])).toBe(false);expect(valid([row,row])).toBe(false);});
+ it("rejects expiry, reduced lease, malformed or unavailable data",()=>{expect(valid([row],"linked",lease)).toBe(false);expect(valid([{...row,expires_at:new Date(lease-1).toISOString()}])).toBe(false);expect(valid([{...row,expires_at:"invalid"}])).toBe(false);expect(valid([row],"unavailable")).toBe(false);expect(valid(Array(101).fill(row))).toBe(false);expect(mediaGrantStillValid({},id,other,lease,now)).toBe(false);});
 });

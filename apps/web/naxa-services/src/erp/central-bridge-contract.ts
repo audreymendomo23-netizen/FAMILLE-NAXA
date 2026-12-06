@@ -37,6 +37,14 @@ export function mediaGrants(value:unknown){
  if(r.state!=="linked"||!Array.isArray(r.grants)||r.grants.length>100)throw Error("INVALID_MEDIA_LIST");
  return r.grants.map(v=>{const x=object(v);return {id:bridgeId(x.id),device:bridgeId(x.device_id),label:field(x.label),expires:field(x.expires_at)};});
 }
+// Same fail-closed revalidation policy as the native Services media bridge.
+export function mediaGrantStillValid(value:unknown,grantId:string,deviceId:string,leaseExpires:number,now=Date.now()):boolean{
+ try{
+  if(!Number.isFinite(leaseExpires)||!Number.isFinite(now)||now>=leaseExpires)return false;
+  const matches=mediaGrants(value)?.filter(g=>g.id===bridgeId(grantId))??[];
+  return matches.length===1&&matches[0].device===bridgeId(deviceId)&&Date.parse(matches[0].expires)>=leaseExpires;
+ }catch{return false;}
+}
 export function mediaPlayback(value:unknown,expected:string,device:string,origin:string,now=Date.now()){
  const r=object(value),url=new URL(field(r.playback_url)),expires=Date.parse(field(r.expires_at));
  if(r.state!=="authorized"||bridgeId(r.id)!==bridgeId(expected)||bridgeId(r.device_id)!==bridgeId(device)||!/^https:\/\/[A-Za-z0-9.-]+$/.test(origin)||url.origin!==origin||url.username||url.password||url.search||url.hash||!/^\/security\/media\/[A-Za-z0-9_-]{16,160}$/.test(url.pathname)||!Number.isFinite(expires)||expires<=now||expires>now+300000)throw Error("INVALID_MEDIA_PLAYBACK");
