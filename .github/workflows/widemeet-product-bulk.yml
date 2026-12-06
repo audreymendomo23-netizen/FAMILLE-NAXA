@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test scripts/widemeet/product-bulk-capture.test.mjs
       - run: node scripts/widemeet/integration-registry.mjs "$RUNNER_TEMP/wm-integration-registry.json"
       - uses: actions/upload-artifact@v4
         with:
