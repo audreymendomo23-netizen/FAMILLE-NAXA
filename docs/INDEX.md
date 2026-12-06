@@ -1,4 +1,5 @@
 # Index documentaire
+- [NAXA 360 — cahier des charges stratégique, fonctionnel et technique V1.0 (baseline validée)](cahiers-des-charges/NAXA_360_V1_0.md)
 - [COTIZ — continuité du projet](cotiz/COTIZ_CONTINUITE.md)
 - [NAXA.CM — cahier des charges du portail V1.0](cahiers-des-charges/NAXA_CM_V1_0.md)
 - [COTIZ — audit de capitalisation inter-applications (29 novembre 2026)](audits/COTIZ_AUDIT_CAPITALISATION_FAMILLE_2026-11-29.md)
