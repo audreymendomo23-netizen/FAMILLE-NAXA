@@ -37,7 +37,20 @@
       "bulk": "B1",
       "kind": "recipe",
       "description": "Préflight réel parole synthétique et silence, même environnement worker, diagnostic étape/type non sensible.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "real isolated offline ASR preflight en with identical worker environment"
+        },
+        {
+          "suite": "audio",
+          "marker": "real isolated offline ASR preflight fr with identical worker environment"
+        },
+        {
+          "suite": "audio",
+          "marker": "offline ASR silent input emits no transcript"
+        }
+      ],
       "complete": false
     },
     {
@@ -219,7 +232,12 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Pipeline live réel avec audio traduit audible, qualité sémantique et latence mesurées FR/EN.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "real offline French speech to English translation to synthesized audio to intelligible English ASR"
+        }
+      ],
       "complete": false
     },
     {
@@ -433,7 +451,12 @@
       "bulk": "B6",
       "kind": "recipe",
       "description": "Refus/absence/nouvel entrant non consentant : aucune capture active ou suspension sûre.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "actual participant consent withdrawal fences recording, stops Egress and discards private segment"
+        }
+      ],
       "complete": false
     },
     {
@@ -471,7 +494,12 @@
       "bulk": "B6",
       "kind": "recipe",
       "description": "Consentement pour transcription/sous-titres/traduction et droit de retrait, audit sans secret.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "actual participant consent withdrawal immediately fences and purges live captions"
+        }
+      ],
       "complete": false
     },
     {
