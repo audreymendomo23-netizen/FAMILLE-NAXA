@@ -226,7 +226,12 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Audio Ogg accessible pendant Egress, traitement avant arrêt; pas de fixture après clôture.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "actual consented active Egress -> local inference -> live captions, language switch and explicit fallback before recording stops"
+        }
+      ],
       "complete": false,
       "specialized_candidate": "3be8ac254eb5791624959b444b3abd32e4d4e926"
     },
@@ -235,7 +240,16 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Fenêtre original FR/EN et traduction texte effective, horodatage/latence/incertitude mesurés.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "actual consented active Egress -> local inference -> live captions, language switch and explicit fallback before recording stops"
+        },
+        {
+          "suite": "audio",
+          "marker": "actual local Whisper French speech to English text"
+        }
+      ],
       "complete": false,
       "specialized_candidate": "3be8ac254eb5791624959b444b3abd32e4d4e926"
     },
@@ -244,7 +258,12 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Changement langue, préférence restaurée, repli Fulfulde/non qualifié et piste originale.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "actual consented active Egress -> local inference -> live captions, language switch and explicit fallback before recording stops"
+        }
+      ],
       "complete": false,
       "specialized_candidate": "3be8ac254eb5791624959b444b3abd32e4d4e926"
     },
@@ -253,7 +272,12 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Consentement avant/après inférence, autre salle/jeton invalide refusés.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "actual participant consent withdrawal immediately fences and purges live captions"
+        }
+      ],
       "complete": false,
       "specialized_candidate": "3be8ac254eb5791624959b444b3abd32e4d4e926"
     },
@@ -262,7 +286,16 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "TTL, purge fenêtre à retrait/pause/fin et worker crash; aucun résultat ancien ressuscité.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "live caption window is inaccessible and purged on recording stop"
+        },
+        {
+          "suite": "audio",
+          "marker": "actual participant consent withdrawal immediately fences and purges live captions"
+        }
+      ],
       "complete": false,
       "specialized_candidate": "3be8ac254eb5791624959b444b3abd32e4d4e926"
     },
