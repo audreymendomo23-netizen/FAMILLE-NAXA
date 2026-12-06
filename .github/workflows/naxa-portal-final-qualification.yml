@@ -1,0 +1,80 @@
+name: NAXA Portal — final release qualification
+on:
+  push:
+    branches: [work/naxa-portal-video-reference-20261206]
+    paths:
+      - '.github/workflows/naxa-portal-final-qualification.yml'
+      - 'apps/web/naxa-portal/final-qualification.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+  checks: read
+jobs:
+  release-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: apps/web/naxa-portal
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: Evaluate commercial publication gate without bypassing it
+        run: |
+          mkdir -p final-proof
+          set +e
+          node publication-check.mjs > final-proof/publication.json
+          result=$?
+          cat final-proof/publication.json
+          echo "$result" > final-proof/publication-exit-code.txt
+          exit 0
+      - name: Resolve immutable Cloudflare preview of this exact revision
+        id: preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 90); do
+            result="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '.check_runs | map(select(.app.slug == "cloudflare-workers-and-pages" and .name == "Cloudflare Pages: naxa-portal")) | sort_by(.id) | last // {}')"
+            if [[ "$(jq -r .head_sha <<< "$result")" == "$GITHUB_SHA" && "$(jq -r .conclusion <<< "$result")" == success ]]; then
+              origin="$(jq -r '.output.summary' <<< "$result" | grep -oE 'https://[0-9a-f]{8}\.naxa-portal\.pages\.dev' | head -1)"
+              [[ "$origin" =~ ^https://[0-9a-f]{8}\.naxa-portal\.pages\.dev$ ]]
+              echo "origin=$origin" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [[ "$(jq -r .conclusion <<< "$result")" == failure ]]; then echo 'Exact Cloudflare build failed'; exit 1; fi
+            sleep 10
+          done
+          echo 'No exact successful Cloudflare preview'; exit 1
+      - name: Check hosted bytes, captures, routes, security headers and production drift
+        env:
+          NAXA_PREVIEW_ORIGIN: ${{ steps.preview.outputs.origin }}
+        run: node final-qualification.mjs
+      - name: Report publication status
+        if: always()
+        run: |
+          echo "## Qualification du portail NAXA" >> "$GITHUB_STEP_SUMMARY"
+          echo "Révision : $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f final-proof/publication.json ]; then
+            echo '### Publication commerciale (contrôle distinct)' >> "$GITHUB_STEP_SUMMARY"
+            cat final-proof/publication.json >> "$GITHUB_STEP_SUMMARY"
+            test "$(cat final-proof/publication-exit-code.txt)" = 0 || echo "PUBLICATION BLOQUÉE — aucune mise en production exécutée." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f final-proof/hosted-summary.json ]; then cat final-proof/hosted-summary.json >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naxa-portal-final-release-proof
+          path: apps/web/naxa-portal/final-proof
+          if-no-files-found: warn
+      - name: Fail closed if production conditions are not met
+        if: always()
+        run: |
+          test -f final-proof/publication-exit-code.txt
+          test "$(cat final-proof/publication-exit-code.txt)" = 0

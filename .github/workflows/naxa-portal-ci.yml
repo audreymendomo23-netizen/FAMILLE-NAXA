@@ -4,10 +4,12 @@ on:
     paths:
       - 'apps/web/naxa-portal/**'
       - '.github/workflows/naxa-portal-ci.yml'
+      - '.github/workflows/naxa-portal-final-qualification.yml'
   pull_request:
     paths:
       - 'apps/web/naxa-portal/**'
       - '.github/workflows/naxa-portal-ci.yml'
+      - '.github/workflows/naxa-portal-final-qualification.yml'
   workflow_dispatch:
 permissions:
   contents: read
