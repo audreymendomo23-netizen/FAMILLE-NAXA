@@ -74,3 +74,26 @@ jobs:
       - run: node apps/naxa360/api/postgres-reference.test.mjs
 
       - run: node apps/naxa360/api/iam-reference.test.mjs
+  provenance-reference:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: disposable-ci-only
+          POSTGRES_DB: naxa360_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d naxa360_test"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: disposable-ci-only
+      PGDATABASE: naxa360_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.sql -f apps/naxa360/db/provenance-reference.sql
+      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/provenance-reference.test.sql
