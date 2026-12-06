@@ -114,3 +114,60 @@ jobs:
           name: naxa-portal-hosted-video-proof
           path: apps/web/naxa-portal/browser-proof
           if-no-files-found: ignore
+
+
+  hosted-all-pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/work/naxa-portal-video-reference-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [fr, en, ar]
+    permissions:
+      contents: read
+      checks: read
+    defaults:
+      run:
+        working-directory: apps/web/naxa-portal
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - name: Resolve exact Cloudflare preview
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 48); do
+            data="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '.check_runs | map(select(.app.slug == "cloudflare-workers-and-pages" and .name == "Cloudflare Pages: naxa-portal")) | sort_by(.id) | last // {}')"
+            if [[ "$(jq -r .head_sha <<< "$data")" == "$GITHUB_SHA" && "$(jq -r .conclusion <<< "$data")" == success ]]; then
+              origin="$(jq -r '.output.summary' <<< "$data" | grep -oE 'https://[0-9a-f]{8}\.naxa-portal\.pages\.dev' | head -1)"
+              [[ "$origin" =~ ^https://[0-9a-f]{8}\.naxa-portal\.pages\.dev$ ]]
+              echo "origin=$origin" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [[ "$(jq -r .conclusion <<< "$data")" == failure ]]; then exit 1; fi
+            sleep 5
+          done
+          echo "Exact hosted preview missing"; exit 1
+      - run: npm install --prefix "$RUNNER_TEMP/portal-browser" --no-save --ignore-scripts playwright@1.51.1
+      - run: node "$RUNNER_TEMP/portal-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Audit every hosted route and viewport
+        env:
+          NAXA_PREVIEW_ORIGIN: ${{ steps.pages.outputs.origin }}
+          AUDIT_LANG: ${{ matrix.lang }}
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/portal-browser/node_modules/playwright
+        run: node all-pages-visual-test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naxa-all-pages-${{ matrix.lang }}
+          path: apps/web/naxa-portal/browser-proof
+          if-no-files-found: ignore

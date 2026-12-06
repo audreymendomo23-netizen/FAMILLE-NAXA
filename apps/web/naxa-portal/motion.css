@@ -167,3 +167,50 @@ body[data-layout="video-reference"] .site-footer .brand-rule{background:#ffffff3
 body[data-layout="home"] main>.hero.corporate-hero.premium-hero{width:100vw;max-width:none;min-height:100vh;min-height:100svh;margin-inline:calc(50% - 50vw)}
 @media(max-width:820px){.vr-hero h1{font-size:clamp(34px,7vw,57px)}.vr-mesh{width:96%;left:2%;right:2%;height:52%}.vr-projects .vr-project:nth-child(even){margin-top:24px}}
 @media(max-width:400px){.vr-projects .vr-project:nth-child(even){margin-top:0}}
+
+/* NAXA reference-video institutional design system — all route families. */
+body[data-design="naxa-video"]{--paper:#f0eee7;--night:#080808;--accent:#e91524;--ink:#191919;--muted:#50504c;--forest:#232323;--deep:#080808;--line:#d4d1ca;--cream:#f0eee7;--green:#ad1120;--yellow:#f0eee7;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body[data-design="naxa-video"] h1,body[data-design="naxa-video"] h2,body[data-design="naxa-video"] h3{font-weight:550;letter-spacing:-.052em}
+body[data-design="naxa-video"] .site-header{background:var(--night);color:#f5f3ed;border-bottom:1px solid #ffffff28;padding-block:14px}
+body[data-design="naxa-video"] .site-header .wordmark img{max-width:100px;background:#fff;padding:5px}
+body[data-design="naxa-video"] .site-header nav a,body[data-design="naxa-video"] .nav-explore summary{font-size:12px;font-weight:550}
+body[data-design="naxa-video"] .site-header .header-apps,body[data-design="naxa-video"] #mobile-menu{background:#f5f3ed;color:#080808}
+body[data-design="naxa-video"] .site-header .motion-toggle{color:#f5f3ed;border-color:#ffffff70;background:transparent}
+body[data-design="naxa-video"] .nav-explore-links{background:var(--paper);color:var(--night);border-top-color:var(--accent)}
+body[data-design="naxa-video"] .site-header #primary-nav>a:not(.header-apps)::after{background:var(--accent)}
+body[data-design="naxa-video"] .site-footer{background:var(--night);color:#f5f3ed;border:0}
+body[data-design="naxa-video"] .site-footer .wordmark img{background:white;padding:5px}
+body[data-design="naxa-video"] .site-footer .brand-rule{background:#ffffff35;animation:none}
+body[data-design="naxa-video"] .site-footer .action{background:#f5f3ed;color:#080808}
+body[data-design="naxa-video"]:not([data-layout="video-reference"]):not([data-layout="home"]) .breadcrumb{padding-block:10px;color:#54514e}
+body[data-design="naxa-video"]:not([data-layout="video-reference"]):not([data-layout="home"]) main :is(.image-intro,.product-opening,.career-hero,.role-hero){background:var(--night);color:#f5f3ed;border:0;border-radius:0;box-shadow:none;min-height:clamp(360px,38vw,570px)}
+body[data-design="naxa-video"] main :is(.image-intro,.product-opening,.career-hero,.role-hero) :is(h1,h2,h3,.opening-title){color:#f5f3ed}
+body[data-design="naxa-video"] main :is(.image-intro,.product-opening,.career-hero,.role-hero) :is(p,.lede,.eyebrow){color:#e1ded6}
+body[data-design="naxa-video"] main :is(.image-intro,.product-opening,.career-hero,.role-hero) h1{font-size:clamp(32px,4vw,68px);max-width:19ch;line-height:1.05;margin-bottom:18px}
+body[data-design="naxa-video"] .product-opening h1{font-size:clamp(22px,2.3vw,36px)}
+body[data-design="naxa-video"] .product-opening .opening-title{font-size:clamp(28px,3.8vw,61px);line-height:1.05;letter-spacing:-.055em;font-weight:550;max-width:20ch}
+body[data-design="naxa-video"] .product-opening .opening-brand img{background:#fff;padding:6px;max-height:60px;max-width:160px}
+body[data-design="naxa-video"] main :is(.image-intro,.product-opening,.career-hero,.role-hero) .editorial-photo img{object-fit:cover}
+body[data-design="naxa-video"] main :is(.image-intro,.product-opening,.career-hero,.role-hero) .editorial-photo figcaption{background:#080808d9;color:white}
+body[data-design="naxa-video"] main :is(.image-intro,.product-opening,.career-hero,.role-hero) .editorial-link{color:#f5f3ed}
+body[data-design="naxa-video"] main :is(.image-intro,.product-opening,.career-hero,.role-hero) .scene-network{opacity:.12}
+body[data-design="naxa-video"]:not([data-layout="video-reference"]):not([data-layout="home"]) main :is(.section,.solution-story,.story-benefits,.directory-row,.access-row,.role-facts,.career-opening){border-radius:0;box-shadow:none}
+body[data-design="naxa-video"]:not([data-layout="video-reference"]):not([data-layout="home"]) main :is(.section,.solution-story,.directory-row,.access-row,.role-facts,.career-opening){border-color:var(--line)}
+body[data-design="naxa-video"] .solution-stories{padding-inline:0}
+body[data-design="naxa-video"] .solution-story{background:transparent;border-bottom:1px solid var(--line);padding-block:clamp(32px,5vw,72px)}
+body[data-design="naxa-video"] .solution-story .editorial-photo picture{background:transparent;border-radius:0;box-shadow:none}
+body[data-design="naxa-video"] .story-copy h2{font-size:clamp(28px,3.5vw,52px);font-weight:550;color:var(--ink)}
+body[data-design="naxa-video"] .editorial-photo picture{border-radius:0;box-shadow:none}
+body[data-design="naxa-video"] main :is(.tone-forest,.tone-dark){background:#080808;color:#f5f3ed}
+body[data-design="naxa-video"] main :is(.tone-forest,.tone-dark) :is(h2,h3,p,.lede,.editorial-link){color:#f5f3ed}
+body[data-design="naxa-video"] main :is(.tone-sun,.decision-band){background:#a5111d;color:#fff;border:0;border-radius:0;box-shadow:none}
+body[data-design="naxa-video"] main :is(.tone-sun,.decision-band) :is(h2,h3,p,.lede,.editorial-link){color:#fff}
+body[data-design="naxa-video"] main :is(.catalogue-tools,form,fieldset,.access-intro,.role-facts){border-radius:0;box-shadow:none}
+body[data-design="naxa-video"] :is(input,textarea,select){background:#fff;color:#191919;border-color:#777}
+body[data-design="naxa-video"] main :is(.action,button){border-radius:999px}
+body[data-design="naxa-video"] main .action{background:#080808;color:#fff}
+body[data-design="naxa-video"] main :is(.image-intro,.product-opening,.career-hero,.role-hero,.tone-forest,.tone-dark,.tone-sun,.decision-band) .action{background:#f5f3ed;color:#080808}
+body[data-design="naxa-video"] :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #0068cc;outline-offset:4px}
+body[data-design="naxa-video"] :is(.site-header,.site-footer,.vr-dark,.vr-hero) :is(a,button,summary):focus-visible{outline-color:#f5f3ed}
+body[data-design="naxa-video"] .vr-portfolio .vr-link{color:white;margin-inline-start:12px}
+@media(max-width:820px){body[data-design="naxa-video"]:not([data-layout="video-reference"]):not([data-layout="home"]) main :is(.image-intro,.product-opening,.career-hero,.role-hero){min-height:0}body[data-design="naxa-video"] main :is(.image-intro,.product-opening,.career-hero,.role-hero) h1{font-size:clamp(31px,7vw,48px)}body[data-design="naxa-video"] .product-opening h1{font-size:clamp(22px,5vw,32px)}body[data-design="naxa-video"] .product-opening .opening-title{font-size:clamp(28px,6vw,48px)}}
