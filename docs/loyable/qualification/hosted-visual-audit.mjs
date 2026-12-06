@@ -4,7 +4,7 @@ import {mkdir,writeFile} from "node:fs/promises";
 const base=process.env.LOYABLE_CANDIDATE_ORIGIN??"";
 const candidateRevision=process.env.LOYABLE_CANDIDATE_REVISION??"";
 assert.match(base,/^https:\/\/[a-f0-9]{8,32}\.loyable(-[a-z0-9]+)?\.pages\.dev$/);
-assert.equal(candidateRevision,"f8ac33d086844f74447d1f4d5a8897c1e4dd2455");
+assert.equal(candidateRevision,"23cdd53c3e6c6a7ce038ea65d20c065749eb6f18");
 const member="e55cca70-3ff1-4cdd-bca3-dfa92edc4222",org="daf9c0db-9cfb-4061-bca2-68de96c97fec";
 const fixture="LY-E55CCA703FF1",siteName="NAXA TEST E2E",unitName="TEST E2E 01";
 

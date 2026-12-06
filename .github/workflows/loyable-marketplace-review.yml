@@ -16,6 +16,7 @@ on:
       - 'docs/loyable/qualification/bulk-n0-n2.md'
 permissions:
   contents: read
+  actions: read
 jobs:
   marketplace-review:
     runs-on: ubuntu-24.04
@@ -71,11 +72,18 @@ jobs:
           bash docs/loyable/qualification/install-web-ci.sh
           npm --prefix apps/web/loyable --workspaces=false run build
           apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
-      - name: Hosted public review on actual domain without mocked API or customer mutations
+      - name: Resolve qualified immutable candidate preview
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash docs/loyable/qualification/resolve-bulk-preview.sh
+      - name: Hosted public review on exact preview without mocked API or customer mutations
+        env:
+          LOYABLE_HOSTED_PREVIEW_ORIGIN: ${{ steps.candidate.outputs.origin }}
         run: node docs/loyable/qualification/hosted-web-review.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: loyable-hosted-evidence
-          path: loyable-hosted-evidence/
+          path: loyable-preview-hosted-evidence/
           if-no-files-found: ignore
