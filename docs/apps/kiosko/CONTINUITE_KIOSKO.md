@@ -25,3 +25,7 @@ K2 : lecture prompts 1.2/1.3 ; src/balance-reconciliation.mjs et cinq tests synt
 
 ### Checkpoint CI — dernière observation de la passe
 Run [47706935960](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47706935960) : 5/7 succès (3 Web, Kiosko Android, ressources communes), 0 échec, Android Campus et Hôtel en cours. Révision d700d5e9. Nouveau commit code 3928068fcc18555c6efd5f6e821e01b66524e3f0 : [47708832170](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47708832170) qualification sources et nouveaux tests Kiosko, [47708832350](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47708832350) extraction Campus + SQL Hôtel, tous deux QUEUED. Workflow familial automatique 47708832234 également QUEUED. Aucun résultat du nouveau SHA attesté. Reprendre ces runs, récupérer le texte Campus et qualifier les cinq tests Kiosko et le draft SQL Hôtel avant toute intégration.
+
+
+## Mise en pause — 06/12/2026
+Sur instruction du porteur : conserver les acquis et les preuves, aucun nouveau développement ni recette dédiée. Exclu de la matrice de reprise. Reprise ultérieure uniquement sur instruction. Les workflows familiaux historiques ne sont pas modifiés.

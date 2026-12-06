@@ -1,4 +1,4 @@
-name: Reprise triple — preuves ciblées métier et sources
+name: Reprise duo — preuves ciblées métier et sources
 on:
   workflow_dispatch:
   push:
@@ -7,6 +7,7 @@ on:
       - '.github/workflows/reprise-triple-domain.yml'
       - 'supabase/drafts/naxa_hotel_booking_exclusion_candidate.sql'
       - 'supabase/tests/naxa_hotel_booking_exclusion_candidate_test.sql'
+      - 'supabase/tests/naxa_hotel_booking_concurrency.sh'
 permissions:
   contents: read
 jobs:
@@ -70,3 +71,5 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y postgresql-client
       - run: psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_hotel_booking_exclusion_candidate.sql
       - run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/naxa_hotel_booking_exclusion_candidate_test.sql
+
+      - run: bash supabase/tests/naxa_hotel_booking_concurrency.sh

@@ -408,3 +408,8 @@ Voir registre maître : extraction sources Campus, rapprochement Kiosko, exclusi
 
 ### Checkpoint CI — dernière observation de la passe
 Run [47706935960](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47706935960) : 5/7 succès (3 Web, Kiosko Android, ressources communes), 0 échec, Android Campus et Hôtel en cours. Révision d700d5e9. Nouveau commit code 3928068fcc18555c6efd5f6e821e01b66524e3f0 : [47708832170](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47708832170) qualification sources et nouveaux tests Kiosko, [47708832350](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47708832350) extraction Campus + SQL Hôtel, tous deux QUEUED. Workflow familial automatique 47708832234 également QUEUED. Aucun résultat du nouveau SHA attesté. Reprendre ces runs, récupérer le texte Campus et qualifier les cinq tests Kiosko et le draft SQL Hôtel avant toute intégration.
+
+
+## Recentrage du mandat — 06/12/2026
+KIOSKO en pause sur décision du porteur, acquis conservés. Nouvelle matrice dédiée sans KIOSKO (2 Web, 2 Android, ressources communes). Les workflows familiaux préexistants ne sont pas modifiés. Run 47706935960 : 7/7 jobs SUCCESS. Run 47708832350 : 2/2 SUCCESS, extraction sources Campus et exclusion SQL Hôtel. Run 47708832170 : 5 SUCCESS, 2 en cours au relevé initial. Aucune clôture métier globale déduite de ces résultats. Révision concurrente NAXA360 préservée.
+Voir continuités Campus et Hôtel pour nouveaux modules candidats ; Kiosko suspendu. Aucun déploiement ni migration hébergée.

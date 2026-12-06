@@ -1,4 +1,4 @@
-name: "Reprise triple — qualification des sources réelles"
+name: "Reprise duo — qualification CAMPUS237 et NAXA HOTEL"
 on:
   workflow_dispatch:
   push:
@@ -6,10 +6,8 @@ on:
     paths:
       - '.github/workflows/reprise-triple.yml'
       - 'apps/web/campus237/**'
-      - 'apps/web/kiosko/**'
       - 'apps/web/naxa-hotel/**'
       - 'apps/android/campus237/**'
-      - 'apps/android/kiosko/**'
       - 'apps/android/naxa-hotel/**'
 permissions:
   contents: read
@@ -21,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [campus237, kiosko, naxa-hotel]
+        app: [campus237, naxa-hotel]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [campus237, kiosko, naxa-hotel]
+        app: [campus237, naxa-hotel]
     steps:
       - uses: actions/checkout@v4
         with:
