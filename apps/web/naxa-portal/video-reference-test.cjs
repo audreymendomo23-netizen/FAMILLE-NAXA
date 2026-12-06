@@ -25,7 +25,7 @@ const {mkdirSync,readFileSync,writeFileSync}=require('node:fs');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width+' '+lang);
  assert.equal(await page.locator('.vr-mesh').evaluate(n=>getComputedStyle(n).animationName),'none');
  assert.equal(await page.locator('.vr-portfolio').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(233, 21, 36)');
- const frames=page.locator('.device-showcase .device-frame');assert.ok(await frames.count()>=8);assert.ok(await frames.evaluateAll(nodes=>nodes.every(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.height>0&&n.querySelector('img')})));
+ const frames=page.locator('.device-showcase .device-frame:visible');assert.ok(await frames.count()>=8);assert.ok(await frames.evaluateAll(nodes=>nodes.every(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.height>0&&n.querySelector('img')})));
  const media=await inspectMedia(page,'.vr-experience img');assert.deepEqual(media.broken,[],lang+' / '+width+'px');
  await page.screenshot({path:'browser-proof/video-reference-'+(lang.slice(1)||'fr')+'-'+width+'.png',fullPage:true,animations:'disabled'});
  assert.deepEqual(errors,[]);

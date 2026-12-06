@@ -43,10 +43,10 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
  try{
   for(let i=0;i<90;i++){try{const r=await fetch(origin+'/',{signal:AbortSignal.timeout(5000)});if(r.ok)break}catch{}await new Promise(r=>setTimeout(r,1000));}
   browser=await chromium.launch();
-  for(const spec of [{id:'naxa-client-home',route:'/client',viewport:{width:390,height:844},scale:3,heading:/Bonjour|Bonsoir/,check:'Les plus recherchés',device:'android'},{id:'naxa-connected-devices',route:'/suivi',viewport:{width:1920,height:1080},scale:1,heading:/Mon suivi santé/,check:'Appareils',device:'desktop'},{id:'naxa-client-purchases',route:'/client?onglet=achats',viewport:{width:820,height:1180},scale:1,heading:/Achats|Réservations|Commandes/,check:'Mon panier',device:'tablet'}]){
+  for(const spec of [{id:'naxa-client-home',route:'/client',viewport:{width:390,height:844},scale:3,heading:/Bonjour|Bonsoir/,check:'Les plus recherchés',device:'android'},{id:'naxa-connected-devices',route:'/suivi',viewport:{width:1920,height:1080},scale:1,heading:/Mon suivi santé/,check:'Appareils',device:'desktop'},{id:'naxa-client-purchases',route:'/client?onglet=achats',viewport:{width:820,height:1180},scale:1,heading:/Mes opérations/,check:'Votre parcours',device:'tablet'}]){
    let context;
    try{
-    context=await browser.newContext({viewport:spec.viewport,deviceScaleFactor:spec.scale,locale:'fr-FR',timezoneId:'Africa/Douala',reducedMotion:'reduce',serviceWorkers:'block'});
+    context=await browser.newContext({viewport:spec.viewport,deviceScaleFactor:spec.scale,locale:'fr-FR',timezoneId:'Africa/Douala',reducedMotion:'no-preference',serviceWorkers:'block'});
     await context.addCookies([{name:'naxa-age-status-v2',value:'adult',url:origin},...Array.from(jar,([name,value])=>({name,value,url:origin}))]);
     await context.addInitScript(()=>{localStorage.setItem('naxa-langue','fr');localStorage.setItem('naxa-theme-night-v1','day');localStorage.setItem('naxa-home-age-declaration-v1',JSON.stringify({confirmed:true,at:Date.now()}));});
     await context.route('**/*',route=>{const u=new URL(route.request().url());return [origin,fixture].includes(u.origin)?route.continue():route.abort();});
@@ -54,6 +54,7 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
     await page.getByRole('heading',{name:spec.heading}).first().waitFor({timeout:120000});
     await page.getByText(spec.check,{exact:true}).first().waitFor({timeout:60000});
     await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(5500);await page.evaluate(()=>window.scrollTo(0,0));
+    if(spec.id==='naxa-client-home'){const hero=page.locator('section[aria-label="Accueil et recherche de médicaments"]');await hero.waitFor();const bounds=await hero.boundingBox();assert.ok(bounds&&bounds.x>=-2&&bounds.x+bounds.width<=spec.viewport.width+2,'Client home hero is horizontally clipped; do not publish');}
     assert.equal(new URL(page.url()).pathname,new URL(spec.route,origin).pathname);
     if(spec.id==='naxa-connected-devices'){await page.getByRole('button',{name:'Explorer les appareils',exact:true}).click();await page.waitForTimeout(400);}
     const png=await page.screenshot({path:path.join(out,spec.id+'.png'),animations:'disabled',fullPage:false});

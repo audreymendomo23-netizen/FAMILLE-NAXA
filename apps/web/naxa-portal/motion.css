@@ -346,3 +346,21 @@ body[data-layout="video-reference"] .device-disclosure{grid-column:1/-1;color:#3
 body[data-layout="video-reference"] .vr-mosaic .device-showcase{padding:6% 3% 9%;border-radius:3px}
 body[data-layout="video-reference"] .vr-mosaic .device-disclosure{font-size:8px}
 @media(max-width:400px){body[data-layout="video-reference"] .vr-projects .device-showcase{padding:7% 4% 9%}}
+
+/* Premium three-device stage: no crop, no decorative imitation of product content. */
+body[data-layout="video-reference"] .device-showcase{background:radial-gradient(ellipse at 48% 40%,#fafbfc 0%,#edf0f3 65%,#e5e8ec 100%);padding:7% 5% 5%;overflow:hidden}
+body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-3{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:0;padding:6% 4% 3%}
+body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-3 .device-frame{grid-area:1/1;align-self:end;justify-self:start;min-width:0}
+body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-3 .device-desktop{width:77%;margin:0 0 9%;z-index:1;padding:1.2% 1.2% 2.4%;border-radius:3%}
+body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-3 .device-tablet{width:34%;justify-self:end;margin-right:5%;z-index:2;padding:1.1%;border-radius:5%}
+body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-3 .device-android{width:18%;justify-self:end;z-index:3;padding:.8%;border-radius:8%;transform:translateY(4%)}
+body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-3 .device-disclosure{grid-area:2/1;margin-top:5%;font-size:clamp(9px,1vw,11px)}
+body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-2{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:0}
+body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-2 .device-frame{grid-area:1/1;align-self:end}
+body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-2 .device-desktop{width:76%;margin:0 0 9%;padding:1.2% 1.2% 2.4%;z-index:1}
+body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-2 .device-tablet{width:33%;justify-self:end;padding:1.1%;z-index:2}
+body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-2 .device-android{width:21%;justify-self:end;padding:.8%;z-index:2}
+body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-2 .device-disclosure{grid-area:2/1;margin-top:5%}
+body[data-layout="video-reference"] .device-showcase .device-desktop .device-foot{z-index:0}
+body[data-layout="video-reference"] .device-showcase .device-frame{box-shadow:0 12px 22px #11182733,0 2px 5px #11182730}
+@media(max-width:480px){body[data-layout="video-reference"] .vr-projects .device-showcase.has-desktop.device-count-3{grid-template-columns:minmax(0,1fr) minmax(0,.63fr);grid-template-rows:auto auto auto;gap:12px 10px;padding:6%}body[data-layout="video-reference"] .vr-projects .device-showcase.has-desktop.device-count-3 .device-desktop{grid-area:1/1/2/3;width:100%;margin:0 0 7%}body[data-layout="video-reference"] .vr-projects .device-showcase.has-desktop.device-count-3 .device-tablet{grid-area:2/1;width:100%;margin:0;justify-self:center}body[data-layout="video-reference"] .vr-projects .device-showcase.has-desktop.device-count-3 .device-android{grid-area:2/2;width:90%;transform:none;justify-self:center}body[data-layout="video-reference"] .vr-projects .device-showcase.has-desktop.device-count-3 .device-disclosure{grid-area:3/1/4/3;margin:0}}

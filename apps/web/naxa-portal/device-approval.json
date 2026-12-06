@@ -1,14 +1,20 @@
 {
   "schema": 1,
-  "artifactId": 16010490037,
-  "runId": 47702328751,
+  "artifactId": 16010512452,
+  "runId": 47703484254,
   "approved": {
-    "naxa-connected-devices": {
-      "sha256": "fbe8b82002db0e8716332180207f07fae4675bfc0a157c049c25c2ec54593d63",
-      "slug": "naxa",
+    "jobly-offers-desktop": {
+      "sha256": "8920f5c1fd49c3794ed98da16c412f63f8ea9d406605dd9b2c253abf62089fae",
+      "slug": "jobly",
       "device": "desktop",
-      "sourceRepo": "audreymendomo23-netizen/NAXA"
+      "sourceRepo": "kenzimayaka-glitch/Jobly"
+    },
+    "jobly-offer-tablet": {
+      "sha256": "d64c387afecc52bc50fe243eefd5a3d73c160f02ade5134f707b8a0b9b5dd818",
+      "slug": "jobly",
+      "device": "tablet",
+      "sourceRepo": "kenzimayaka-glitch/Jobly"
     }
   },
-  "note": "Preview only: inspected original devices dashboard, small dev badge noted. Cropped client home rejected pending recapture. New captures must be reviewed separately."
+  "note": "Reviewed native desktop and tablet screenshots visually. Fictional logos and offers; small Next dev badge remains, preview only. Mobile rejected pending native-density recapture."
 }
