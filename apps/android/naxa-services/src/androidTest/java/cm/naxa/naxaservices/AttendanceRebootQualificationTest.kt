@@ -36,6 +36,18 @@ class AttendanceRebootQualificationTest {
     try {checkPayload(p);assertTrue("OS must actually have rebooted",j.boot()>p.getInt("boot"));assertFalse("No retroactive validation after reboot",j.replayable(p));assertEquals(id,j.read()!!.getString("id"))}
     finally{j.remove(id)}
     assertNull(j.read())
+    // A fresh capture on the new boot is permitted locally; this is not server time/session evidence.
+    val freshId="03e45512-a2a8-4e2c-b625-429cc783260d"
+    j.save(JSONObject().put("id",freshId).put("occurred_ms",System.currentTimeMillis())
+      .put("event","staff_clock_in").put("stage",JSONObject().put("latitude",4.05))
+      .put("jpeg","synthetic-fresh-boot-fixture"))
+    try {
+      val fresh=j.read()!!
+      assertEquals(freshId,fresh.getString("id"))
+      assertEquals(j.boot(),fresh.getInt("boot"))
+      assertTrue("Fresh capture is locally replayable on current boot",j.replayable(fresh))
+    } finally {j.remove(freshId)}
+    assertNull(j.read())
    }
    "single" -> {
     create()
