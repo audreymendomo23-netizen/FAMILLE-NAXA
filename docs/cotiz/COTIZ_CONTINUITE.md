@@ -1041,3 +1041,7 @@ Recontrôle de [47710645785](https://github.com/audreymendomo23-netizen/FAMILLE-
 
 ### 72.21 — consolidation du candidat existant sans reconstruction
 Recontrôle direct [47713352253](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47713352253) : 8/8 SUCCESS ; ancien candidat 47710645785 également 8/8. Révocation ciblée Web déjà qualifiée par E11, ne pas multiplier les variantes. Expiration native au retour de veille et renforcement du postflight SQL restent non prouvés/non appliqués ; DRAW officiel, cible hébergée et raccordements existants ouverts. Registre 48 lots 0 V/42 J/6 R inchangé ; aucun nouveau code, rejeu, activation ni migration dans cette passe.
+
+
+### 72.22 — maintien de la référence et absence de rejeu inutile
+47713352253 recontrôlé directement 8/8 SUCCESS. Aucun changement de code ni campagne supplémentaire. Conserver E11 et les preuves natives existantes ; le retour de veille après échéance et le postflight SQL complémentaire restent non qualifiés, DRAW officiel et raccordements B4–B6 soumis aux portes du CDC. Registre 48 lots 0 V/42 J/6 R inchangé. Aucune activation, migration ni production.
