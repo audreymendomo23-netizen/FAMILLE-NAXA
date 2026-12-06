@@ -1,0 +1,112 @@
+name: NAXA SERVICES — Hosted business interaction bulk
+on:
+  push:
+    branches: [work/naxa-services-completion-20261120]
+    paths: ['.github/workflows/naxa-services-hosted-business-bulk.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ns-b1-hosted-e2e
+  cancel-in-progress: false
+jobs:
+  hosted-read-navigation:
+    if: github.ref == 'refs/heads/work/naxa-services-completion-20261120'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install pinned browser dependency
+        run: |
+          mkdir -p "$RUNNER_TEMP/ns-business"; cd "$RUNNER_TEMP/ns-business"
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Inspect real hosted interactions with two authorized test accounts, no ERP writes
+        env:
+          NS_E2E_BASE_URL: ${{ vars.NS_E2E_BASE_URL || secrets.NS_E2E_BASE_URL }}
+          NS_E2E_ENVIRONMENT: ${{ vars.NS_E2E_ENVIRONMENT || secrets.NS_E2E_ENVIRONMENT }}
+          NS_E2E_PROMOTER_LOGIN: ${{ secrets.NS_E2E_PROMOTER_LOGIN }}
+          NS_E2E_PROMOTER_PASSWORD: ${{ secrets.NS_E2E_PROMOTER_PASSWORD }}
+          NS_E2E_OTHER_TENANT_LOGIN: ${{ secrets.NS_E2E_OTHER_TENANT_LOGIN }}
+          NS_E2E_OTHER_TENANT_PASSWORD: ${{ secrets.NS_E2E_OTHER_TENANT_PASSWORD }}
+        run: |
+          cd "$RUNNER_TEMP/ns-business"
+          cat > bulk.mjs <<'JS'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          const e=process.env, origin='https://famille-naxa.pages.dev', backend='https://idupfjbkwjcavyisxteo.supabase.co';
+          assert.equal(e.NS_E2E_BASE_URL,origin+'/');
+          assert.equal(e.NS_E2E_ENVIRONMENT,'production');
+          const accounts=[[e.NS_E2E_PROMOTER_LOGIN,e.NS_E2E_PROMOTER_PASSWORD],[e.NS_E2E_OTHER_TENANT_LOGIN,e.NS_E2E_OTHER_TENANT_PASSWORD]];
+          assert.ok(accounts.every(a=>a.every(Boolean))&&accounts[0][0]!==accounts[1][0]);
+          const modules=['overview','agenda','pressing','workOrders','cash','services','customers','team','stock','reports','organization','network','sites','workstations','security','settings','help'];
+          const safeActions=new Set(['login','refresh','logout','subscription_access','list_workstations','list_own_devices','list_staff_b1','pull_sync_changes','performance','inventory_count_snapshot']);
+          const safeRpc=new Set(['ns_attendance_effective_rules','ns_automatic_commission_catalog','ns_attendance_review']);
+          const browser=await chromium.launch({headless:true});
+          let previousSites=null,failed=0;
+          try {
+            for(let i=0;i<accounts.length;i++){
+              const context=await browser.newContext({locale:'fr-FR',viewport:{width:1440,height:1000},serviceWorkers:'block'});
+              const page=await context.newPage();
+              let stage='login',blocked=0,errors=0;
+              await context.route('**/*',async route=>{
+                const request=route.request(),u=new URL(request.url()),m=request.method();
+                if(u.origin===origin&&['GET','HEAD','OPTIONS'].includes(m))return route.continue();
+                if(u.origin===backend&&['GET','HEAD','OPTIONS'].includes(m))return route.continue();
+                if(u.origin===backend&&m==='POST'){
+                  if(u.pathname==='/functions/v1/naxa-services-auth'||u.pathname==='/functions/v1/naxa-services-accounting'){
+                    let a;try{a=request.postDataJSON()?.action}catch{}
+                    if(safeActions.has(a))return route.continue();
+                  }
+                  if(u.pathname.startsWith('/rest/v1/rpc/')&&safeRpc.has(u.pathname.split('/').pop()))return route.continue();
+                }
+                if(u.origin===backend)blocked++;
+                return route.abort();
+              });
+              page.on('pageerror',()=>errors++);
+              try{
+                await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+                assert.equal(new URL(page.url()).origin,origin);
+                await page.locator('input[autocomplete="username"]').fill(accounts[i][0]);
+                await page.locator('input[autocomplete="current-password"]').fill(accounts[i][1]);
+                await page.getByRole('button',{name:'Se connecter',exact:true}).click();
+                await page.locator('.sync-pill').filter({hasText:/^\s*Connecté\s*$/}).waitFor({timeout:45000});
+                const sites=await page.getByLabel('Point de vente actif').locator('option').evaluateAll(nodes=>nodes.map(n=>n.value));
+                assert.ok(sites.length&&sites.every(Boolean));
+                if(previousSites)assert.ok(sites.every(s=>!previousSites.includes(s)));
+                previousSites=sites;
+                console.log('HOSTED_ACCOUNT_LOGIN_AND_SITE_SCOPE_PASS account='+String(i+1));
+                for(const module of modules){
+                  stage=module;
+                  const nav=page.locator('[data-module-id="'+module+'"]');
+                  if(!await nav.count()||!await nav.isVisible()){console.log('HOSTED_NOT_EXPOSED account='+String(i+1)+' module='+module);continue;}
+                  try{
+                    const beforeErrors=errors,beforeBlocked=blocked;
+                    let bad=0;
+                    const listen=response=>{try{if(new URL(response.url()).origin===backend&&response.status()>=400)bad++}catch{}};
+                    page.on('response',listen);
+                    try{
+                      await nav.click({timeout:8000});
+                      await page.locator('.page-heading h1').waitFor({timeout:8000});
+                      assert.equal(await nav.getAttribute('aria-current'),'page');
+                      await page.waitForTimeout(600);
+                      if(errors>beforeErrors||blocked>beforeBlocked||bad>0){
+                        failed++;console.log('HOSTED_READ_REVIEW_REQUIRED account='+String(i+1)+' module='+module+' blocked='+String(blocked-beforeBlocked)+' http_errors='+String(bad)+' js_errors='+String(errors-beforeErrors));
+                      }else console.log('HOSTED_MODULE_NAVIGATION_PASS_NOT_WRITE_E2E account='+String(i+1)+' module='+module);
+                    }finally{page.off('response',listen)}
+                  }catch{failed++;console.log('HOSTED_MODULE_NAVIGATION_FAIL account='+String(i+1)+' module='+module);}
+                }
+                stage='logout';
+                await page.getByRole('button',{name:/Déconnexion/}).click();
+                await page.locator('input[autocomplete="username"]').waitFor();
+                console.log('HOSTED_LOGOUT_PASS account='+String(i+1));
+              }catch{failed++;console.log('HOSTED_ACCOUNT_FAILED account='+String(i+1)+' stage='+stage);}
+              finally{await context.close()}
+            }
+          }finally{await browser.close()}
+          console.log('HOSTED_BULK_REVIEW_COUNT '+failed);
+          if(failed)process.exitCode=1;
+          JS
+          node bulk.mjs
