@@ -41,5 +41,5 @@ export function generateTemporaryPassword(random=globalThis.crypto){
  throw Error('SECURE_RANDOM_UNAVAILABLE');
 }
 export function validPersonalPassword(value,temporary){
- return typeof value==='string'&&Array.from(value).length>=12&&Array.from(value).length<=64&&new TextEncoder().encode(value).length<=72&&value!==temporary;
+ return typeof value==='string'&&Array.from(value).length>=8&&Array.from(value).length<=64&&new TextEncoder().encode(value).length<=72&&/[a-z]/.test(value)&&/[A-Z]/.test(value)&&/[0-9]/.test(value)&&value!==temporary;
 }
