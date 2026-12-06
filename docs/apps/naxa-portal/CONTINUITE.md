@@ -467,3 +467,22 @@ Révision de qualification : b4701987237bf885c88de4f5f11ec94809b71877. Dernière
 | Production | OUVERTE, non effectuée | 7/8 validations non renseignées; 31/31 enregistrements média sans statut commercial approuvé; registre signé vide |
 
 Prochaine reprise : lire les résultats exacts des trois runs et les preuves naxa-portal-final-release-proof, confirmer l'URL Cloudflare immuable de b4701987 et la comparaison SHA-256 des fichiers servis. L'accord utilisateur de déploiement est enregistré, sans préjuger des autres preuves. Distinguer le statut technique de la qualification commerciale et juridique (identité/mentions, droits, langues, revue artistique, support/démos, accessibilité/performance manuelles, rollback, releases commerciales). Ne pas déclarer une CI ou une mise en production réussie sans résultat effectif. Le présent commit est documentaire uniquement : il ne modifie aucune application ni le rendu du site.
+
+## 06/12/2026 — Résultats de qualification finale et point de reprise opposable
+- Révision qualifiée : b4701987237bf885c88de4f5f11ec94809b71877. Cloudflare Pages check success, preview immuable https://9868285e.naxa-portal.pages.dev/. Run final 47699342802, job 146239564307, artefact 16009235279 (naxa-portal-final-release-proof, SHA-256 986cb5fe81f318f3bbe1bc1236a6ef94c3d5452856c8c54fd939923ae597d107). Source : résultats et logs effectifs de ce job.
+- **FERMÉ** : 66/66 tests statiques, 186 pages construites, 62 routes AR, zéro chaîne non traduite détectée par le contrôle de build (ne vaut pas relecture humaine), 217/217 vérifications des fichiers hébergés et en-têtes applicables, zéro échec, huit captures vérifiées dont JOBLY offres et LOYABLE dashboard bailleur. 13/13 solutions illustrées. Ne pas rouvrir les captures ou le design validé sans anomalie démontrée.
+- **OUVERT** : six campagnes CI navigateur et hébergées de la même révision, état exact ci-dessous; ne pas assimiler la vérification de 217 fichiers à l'ensemble des recettes navigateurs. Baseline applicative ee458589 CI 47698963922 : hosted-video-reference=in_progress; hosted-all-pages (fr)=in_progress; hosted-all-pages (ar)=in_progress; hosted-all-pages (en)=in_progress; static-contracts=success; browser=in_progress.
+
+| Job CI finale 47699342780 | Exécution | Conclusion |
+|---|---|---|
+| hosted-video-reference | completed | success |
+| hosted-all-pages (en) | in_progress | non conclu |
+| hosted-all-pages (ar) | in_progress | non conclu |
+| static-contracts | completed | success |
+| browser | queued | non conclu |
+| hosted-all-pages (fr) | queued | non conclu |
+
+- **BLOQUÉ — publication commerciale** : le run 47699342802 est rouge uniquement à l'étape finale de garde de publication, les contrôles statiques et hébergés étant réussis. Neuf motifs exacts : legal-identity-and-texts; fulfulde-and-english-review; art-direction-review; support-and-demo-qualification; manual-accessibility-and-performance; cloudflare-preview-and-rollback; arabic-translation-review; media-rights; product-release-coverage. Sept validations non renseignées, 31 entrées média sans approbation commerciale, registre signé vide. Accord utilisateur de production acquis et distinct de ces preuves.
+- **Production non alignée** : stableOriginMatches=false, productionChangedByThisWorkflow=false. Aucun déploiement de production réalisé. Prochain point de reprise : constater la fin des six jobs CI de b4701987, traiter uniquement les échecs avérés; ensuite distinguer la publication de la vitrine institutionnelle de l'admission commerciale des produits, recueillir les preuves exigées et vérifier rollback. Ne pas forger de validation ni neutraliser la garde de publication. Ce commit est exclusivement documentaire.
+
+Preuves : https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47699342802 ; https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47699342780 ; https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47698963922 .
