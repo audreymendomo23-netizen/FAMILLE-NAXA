@@ -28,6 +28,24 @@ jobs:
         with:
           packages: platform-tools
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Prepare pinned Android dependencies and APKs before emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Same pinned Gradle/KSP versions as the successful Android gate.
+          # Retry dependency resolution only; never mask compilation/test failures.
+          log="$RUNNER_TEMP/ns-b1-sensor-build.log"
+          if ! gradle --no-daemon :naxa-services:assembleDebug :naxa-services:assembleDebugAndroidTest 2>&1 | tee "$log"; then
+            if ! grep -Eq 'could not resolve plugin artifact|Could not resolve all (files|artifacts)|Could not GET|Could not HEAD|Read timed out|Connection reset' "$log"; then
+              exit 1
+            fi
+            echo 'B1_ANDROID_TRANSIENT_DEPENDENCY_RESOLUTION_RETRY'
+            sleep 10
+            gradle --no-daemon --refresh-dependencies :naxa-services:assembleDebug :naxa-services:assembleDebugAndroidTest
+          fi
+          test -n "$(find apps/android/naxa-services/build/outputs/apk/debug -name '*.apk' -print -quit)"
+          test -n "$(find apps/android/naxa-services/build/outputs/apk/androidTest/debug -name '*.apk' -print -quit)"
+          echo 'B1_ANDROID_SENSOR_APKS_PREBUILT'
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -41,4 +59,6 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front emulated
           disable-linux-hw-accel: false
           disable-animations: true
+          # Artifacts have already been built; the script's incremental Gradle
+          # invocation reuses the runner's resolved dependencies.
           script: bash scripts/naxa-services/b1-physical-sensor-emulator.sh
