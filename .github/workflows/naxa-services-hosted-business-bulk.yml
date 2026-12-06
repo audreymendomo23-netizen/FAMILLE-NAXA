@@ -50,7 +50,26 @@ jobs:
             for(let i=0;i<accounts.length;i++){
               const context=await browser.newContext({locale:'fr-FR',viewport:{width:1440,height:1000},serviceWorkers:'block'});
               const page=await context.newPage();
-              let stage='login',blocked=0,errors=0;
+              let stage='login',blocked=0,errors=0,httpErrors=0;
+              const pendingDiagnostics=new Set();
+              page.on('response',response=>{
+                const u=new URL(response.url());
+                if(u.origin!==backend||response.status()<400)return;
+                const at=stage;
+                const task=(async()=>{
+                  const avatar=/^\/storage\/v1\/object\/authenticated\/ns-profile-photos\/[0-9a-f-]{36}\/[0-9a-f-]{36}\/avatar\.jpg$/i.test(u.pathname);
+                  let missing=false;
+                  if(avatar&&[400,404].includes(response.status())){
+                    const d=await response.json().catch(()=>null);
+                    missing=response.status()===404||String(d?.statusCode)==='404'||d?.error==='not_found'||d?.error==='NoSuchKey';
+                  }
+                  if(missing){console.log('HOSTED_OPTIONAL_AVATAR_ABSENT account='+String(i+1));return;}
+                  httpErrors++;
+                  const kind=avatar?'profile-photo':u.pathname.startsWith('/storage/v1/')?'storage':u.pathname.startsWith('/auth/v1/')?'auth-service':u.pathname.startsWith('/rest/v1/rpc/')?'rpc':u.pathname.startsWith('/rest/v1/')?'rest':u.pathname.startsWith('/functions/v1/')?'edge':'other';
+                  console.log('HOSTED_UNEXPECTED_HTTP account='+String(i+1)+' stage='+at+' kind='+kind+' status='+response.status());
+                })();
+                pendingDiagnostics.add(task);void task.finally(()=>pendingDiagnostics.delete(task));
+              });
               await context.route('**/*',async route=>{
                 const request=route.request(),u=new URL(request.url()),m=request.method();
                 if(u.origin===origin&&['GET','HEAD','OPTIONS'].includes(m))return route.continue();
@@ -83,33 +102,61 @@ jobs:
                   const nav=page.locator('[data-module-id="'+module+'"]');
                   if(!await nav.count()||!await nav.isVisible()){console.log('HOSTED_NOT_EXPOSED account='+String(i+1)+' module='+module);continue;}
                   try{
-                    const beforeErrors=errors,beforeBlocked=blocked;
-                    let bad=0;
-                    const listen=response=>{try{
-                      const u=new URL(response.url());
-                      if(u.origin!==backend||response.status()<400)return;
-                      bad++;
-                      // Log only predefined route/action identifiers and numeric HTTP status;
-                      // never URLs with query strings, bodies, tokens, or customer records.
-                      let a='unknown';try{const v=response.request().postDataJSON()?.action;if(typeof v==='string'&&safeActions.has(v))a=v}catch{}
-                      let kind=u.pathname==='/functions/v1/naxa-services-auth'?'auth':u.pathname==='/functions/v1/naxa-services-accounting'?'accounting':u.pathname.startsWith('/rest/v1/rpc/')?'rpc':'other';
-                      console.log('HOSTED_HTTP_DIAGNOSTIC account='+String(i+1)+' module='+module+' kind='+kind+' action='+a+' status='+response.status());
-                    }catch{}};
-                    page.on('response',listen);
-                    try{
-                      await nav.click({timeout:8000});
-                      await page.locator('.page-heading h1').waitFor({timeout:8000});
-                      assert.equal(await nav.getAttribute('aria-current'),'page');
-                      await page.waitForTimeout(600);
-                      if(errors>beforeErrors||blocked>beforeBlocked||bad>0){
-                        failed++;console.log('HOSTED_READ_REVIEW_REQUIRED account='+String(i+1)+' module='+module+' blocked='+String(blocked-beforeBlocked)+' http_errors='+String(bad)+' js_errors='+String(errors-beforeErrors));
-                      }else console.log('HOSTED_MODULE_NAVIGATION_PASS_NOT_WRITE_E2E account='+String(i+1)+' module='+module);
-                    }finally{page.off('response',listen)}
+                    const beforeErrors=errors,beforeBlocked=blocked,beforeHttp=httpErrors;
+                    await nav.click({timeout:8000});
+                    await page.locator('.page-heading h1').waitFor({timeout:8000});
+                    assert.equal(await nav.getAttribute('aria-current'),'page');
+                    // Exercise read operations already present in the actual hosted UI.
+                    if(module==='security'){
+                      await page.getByRole('button',{name:'Charger mes appareils',exact:true}).click();
+                      await page.getByText('Cet appareil',{exact:false}).first().waitFor({timeout:15000});
+                      console.log('M01_HOSTED_DEVICE_READ_PASS account='+String(i+1));
+                    }
+                    if(module==='workstations'){
+                      const b=page.getByRole('button',{name:'Afficher les postes',exact:true});
+                      if(await b.isVisible()&&await b.isEnabled()){
+                        const received=page.waitForResponse(r=>{try{return r.url()===backend+'/functions/v1/naxa-services-auth'&&r.request().postDataJSON()?.action==='list_workstations'}catch{return false}},{timeout:15000});
+                        const [r]=await Promise.all([received,b.click()]);
+                        assert.equal(r.status(),200);
+                        await b.waitFor({state:'visible'});
+                        console.log('M02_HOSTED_WORKSTATIONS_READ_PASS account='+String(i+1));
+                      }else console.log('M02_HOSTED_WORKSTATIONS_NOT_AVAILABLE account='+String(i+1));
+                    }
+                    if(module==='reports'){
+                      const b=page.getByRole('button',{name:'Charger les rapports',exact:true});
+                      if(await b.isVisible()&&await b.isEnabled()){
+                        const received=page.waitForResponse(r=>{try{return r.url()===backend+'/functions/v1/naxa-services-accounting'&&r.request().postDataJSON()?.action==='performance'}catch{return false}},{timeout:15000});
+                        const [r]=await Promise.all([received,b.click()]);
+                        assert.equal(r.status(),200);
+                        await page.getByText('Données confirmées',{exact:true}).first().waitFor({timeout:15000});
+                        console.log('M13_HOSTED_REPORT_READ_PASS account='+String(i+1));
+                      }else console.log('M13_HOSTED_REPORT_NOT_AVAILABLE account='+String(i+1));
+                    }
+                    if(module==='help'){
+                      const faq=page.getByRole('region',{name:'Questions fréquentes'});
+                      if(await faq.isVisible()){
+                        await faq.getByLabel('Rechercher une question').fill('caisse');
+                        const question=faq.locator('details summary').first();
+                        await question.click();
+                        assert.equal(await faq.locator('details[open]').count(),1);
+                        await question.click();
+                        assert.equal(await faq.locator('details[open]').count(),0);
+                        await faq.getByLabel('Rechercher une question').fill('');
+                        console.log('M16_HOSTED_FAQ_INTERACTION_PASS account='+String(i+1));
+                      }else console.log('M16_HOSTED_FAQ_NOT_EXPOSED account='+String(i+1));
+                    }
+                    await page.waitForTimeout(600);
+                    await Promise.all([...pendingDiagnostics]);
+                    if(errors>beforeErrors||blocked>beforeBlocked||httpErrors>beforeHttp){
+                      failed++;console.log('HOSTED_READ_REVIEW_REQUIRED account='+String(i+1)+' module='+module+' blocked='+String(blocked-beforeBlocked)+' http_errors='+String(httpErrors-beforeHttp)+' js_errors='+String(errors-beforeErrors));
+                    }else console.log('HOSTED_MODULE_NAVIGATION_PASS_NOT_WRITE_E2E account='+String(i+1)+' module='+module);
                   }catch{failed++;console.log('HOSTED_MODULE_NAVIGATION_FAIL account='+String(i+1)+' module='+module);}
                 }
                 stage='logout';
                 await page.getByRole('button',{name:/Déconnexion/}).click();
                 await page.locator('input[autocomplete="username"]').waitFor();
+                await Promise.all([...pendingDiagnostics]);
+                if(httpErrors>0)failed++;
                 console.log('HOSTED_LOGOUT_PASS account='+String(i+1));
               }catch{failed++;console.log('HOSTED_ACCOUNT_FAILED account='+String(i+1)+' stage='+stage);}
               finally{await context.close()}
