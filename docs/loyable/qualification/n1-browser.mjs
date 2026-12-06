@@ -186,7 +186,7 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.screenshot({path:"loyable-marketplace-evidence/owner/pilot-"+width+".png",animations:"disabled"});
  }
- await page.emulateMedia({reducedMotion:"reduce"});await page.setViewportSize({width:390,height:844});
+ await page.setViewportSize({width:390,height:844});const jump=page.getByRole("button",{name:"Accéder au centre de décisions"});await jump.click();assert.equal(await page.evaluate(()=>document.activeElement?.id),"vp-pilot-decisions");await openNav("Patrimoine");await page.waitForFunction(()=>window.scrollY<=1);await openNav("Tableau de bord");await page.waitForFunction(()=>window.scrollY<=1);await page.emulateMedia({reducedMotion:"reduce"});
  assert.ok(await decision.locator("button").first().evaluate(e=>parseFloat(getComputedStyle(e).transitionDuration)<=.001));
  await page.emulateMedia({reducedMotion:"no-preference"});
  console.log("LOYABLE_OWNER_REFERENCE_LAYOUT_PASS: adaptive decision rail, reading order, no overflow, reduced motion; visual review still required");

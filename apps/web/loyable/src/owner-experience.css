@@ -294,3 +294,9 @@
 @media(prefers-reduced-motion:reduce){
  .loyable-shell.owner-private-shell.workspace-shell .ok-content *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Visual counter-review: first-screen access to decisions without changing reading order. */
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-decision-jump{display:none}
+.loyable-shell.owner-private-shell.workspace-shell .vp-pilot-decisions{scroll-margin-block-start:calc(var(--vp-header-height,80px) + 16px)}
+.loyable-shell.owner-private-shell.workspace-shell .vp-pilot-decisions:focus-visible{outline:2px solid var(--owner-focus);outline-offset:3px;border-radius:var(--owner-radius)}
+@media(max-width:1199px){.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-decision-jump{display:flex;align-items:center;justify-content:space-between;gap:8px;inline-size:100%;min-block-size:44px;margin-block:var(--owner-gap);text-align:start}}
