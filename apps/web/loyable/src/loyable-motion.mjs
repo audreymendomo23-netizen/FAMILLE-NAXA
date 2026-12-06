@@ -42,13 +42,13 @@ function mountOwnerSequentialMotion(root){
   const candidates=[...visible].filter(el=>pending.has(el)&&eligible(el));
   if(!candidates.length)return;
   const now=performance.now();
-  const nextAt=lastStart+110;
+  const nextAt=lastStart+150;
   if(now<nextAt){timer=setTimeout(drain,Math.ceil(nextAt-now));return}
   // Prefer the visible upper content band, then semantic hierarchy, then gentle variation among peers.
   const band=el=>Math.max(0,Math.floor(el.getBoundingClientRect().top/120));
   candidates.sort((a,b)=>band(a)-band(b)||priority(a)-priority(b)||pending.get(a)-pending.get(b));
   lastStart=now;reveal(candidates[0],true);
-  if(visible.size)timer=setTimeout(drain,110+Math.floor(Math.random()*31));
+  if(visible.size)timer=setTimeout(drain,150+Math.floor(Math.random()*36));
  }
  function schedule(){if(!timer&&visible.size)timer=setTimeout(drain,0)}
  const io=new IntersectionObserver(entries=>{

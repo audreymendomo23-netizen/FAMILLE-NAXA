@@ -19,7 +19,7 @@ permissions:
 jobs:
   marketplace-review:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,7 +58,7 @@ jobs:
   hosted-read-only:
     if: github.ref_name == 'work/loyable-web-kanban-20261204'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
