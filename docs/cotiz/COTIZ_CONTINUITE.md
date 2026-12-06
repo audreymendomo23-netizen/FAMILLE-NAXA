@@ -941,3 +941,7 @@ HEAD de départ ecd775ce : 23 jobs historiques verts, registre 0 V / 42 J / 6 R.
 
 ### 72.1 — Contrôle terminal B4–B6, 6 décembre 2026
 [47696944636](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47696944636) SUCCESS sur 3bf9798 : le journal 146231975176 confirme les cinq marqueurs COTIZ_B4_DIRECTORY_STATUS_CHAT_PASS, COTIZ_B5_MEETING_INBOX_SCOPE_PASS, COTIZ_B2_B6_FINANCE_SEPARATION_PASS, COTIZ_B6_QUOTE_REFERRAL_NO_REWARD_PASS et COTIZ_B1_B4_B5_B6_SESSION_ACL_PASS, avec les quatre refus de consentements non booléens/false exécutés avant ces marqueurs. Les 8 jobs de B1 47696944689 restent en file au relevé. Pas de relance redondante, pas de promotion de lot : 0 V/42 J/6 R. DRAW officiel et les interfaces/gateway non raccordés restent ouverts. Aucune activation commerciale ni migration.
+
+
+### 72.2 — Clôture du rejeu B1, périmètre gelé, 6 décembre 2026
+[47696944689](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47696944689), SHA 3bf9798 : 8/8 jobs terminal SUCCESS (contracts, auth-native, android-live, restore-auth-storage, auth-web, web-local-supabase, android, sql-restore). Avec 47696944636 B4–B6, 9/9 jobs réussis sur le même candidat. Porte CI de non-régression B1 et qualification SQL candidate fermées pour ce SHA, pas de promotion du registre des 48 lots : 0 V/42 J/6 R. Prioriser les raccordements et critères déjà ouverts, DRAW officiel demeure une condition de fermeture ; ne pas ajouter d'exigence ou relancer les 9 jobs sans delta pertinent. Aucun déploiement ni migration.
