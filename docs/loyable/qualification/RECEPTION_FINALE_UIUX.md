@@ -1,0 +1,63 @@
+# LOYABLE — Dossier opérationnel de réception O04–O09
+Date de préparation : 06/12/2026. Référentiel : ../LOYABLE_CDC_EXCELLENCE_UIUX.md (UX01–UX15). Mandat de clôture inchangé, sans extension du périmètre. Ce dossier est une grille d'exécution, non une déclaration de réussite. Toutes les observations à collecter restent NON MESURÉES jusqu'à une preuve.
+
+## 1. Identité des candidats et preuves déjà acquises
+- Prévisualisation hébergée a29dd057 (9e86423a348bb326e39790a455a54d3055555f6c), audit authentifié 47692648565 : 2838 contrôles, zéro échec, zéro désactivé, zéro opération bloquée ; FREE 47694137225 SUCCESS, sans création/remplacement réel.
+- Prévisualisation b5460d13 (9cd989c061ce02d84b9a47d5183b893d17cde434), 47694431257 : 23/23 public, 64 clics mobiles directs locaux, 704 shells simulés ; ne pas attribuer ces résultats à un parcours hébergé authentifié différent.
+- Auth locale 47698991745 (af5eb9e18fd7c166d45cdd7d86dae42f0340c3d0) : deux jobs SUCCESS, 4975/4975 matrices, O08c local et stabilité post-bulk PASS. Ce SHA est celui du workflow de qualification, pas d'une nouvelle version applicative.
+- Réception visuelle actuelle cb24d02d5d009fd5f0e907e1df6f275ffae9e09d : 47700926967 N0, 47700926973 preview, 47700926984 audit hébergé ; résultats non reçus à la rédaction. Exiger la concordance du SHA, URL, assets, rapport et captures. 47701840446 O08c hébergé : fixture séparée requise, résultats non reçus.
+- Avant tout essai : noter révision/URL immuable, environnement, date UTC, navigateur/appareil, rôle, langue, thème, données synthétiques et référence du scénario ; aucun mot de passe, jeton, coordonnées réelles, reçu nominatif ou image privée dans les preuves. Aucune promotion ni changement de droits.
+
+## 2. Panel O07 — protocole prêt à exécuter
+Population contractuelle : 5 bailleurs novices (N01–N05) et 5 gestionnaires expérimentés (E01–E05), personnes réelles distinctes. Sessions séparées, jeu de données synthétique équivalent et compte autorisé par personne ; pour actions payantes utiliser simulation autorisée/fixture appropriée, aucun transfert réel. Le modérateur donne le but, pas les étapes ; chronométrer et noter les demandes d'aide, erreurs et récupération. Ne pas suggérer les réponses. Les observateurs n'utilisent aucun compte client. Les participants ne sont pas recrutés ni testés par ce document.
+
+| ID | Tâche (objectif utilisateur) | Réussite observable | Critique |
+|---|---|---|---|
+| T01 | Ajouter un logement dans le site de test | Un seul logement créé, visible au bon site après actualisation | Oui |
+| T02 | Rattacher un locataire de test | Invitation correcte, statut et permissions vérifiés, pas d'autre site touché | Oui |
+| T03 | Enregistrer un paiement fictif sur l'échéance désignée | Montant/solde exacts, confirmation explicite, aucun doublon | Oui |
+| T04 | Télécharger le reçu associé | Document ouvre, correspond exactement au paiement et ne révèle pas d'autre dossier | Oui |
+| T05 | Retrouver un impayé à partir du tableau de bord | Bon logement, échéance et montant, contexte conservé | Oui |
+| T06 | Modifier sa photo de profil | Confirmation, avatar correct et persistance après actualisation | Non |
+| T07 | Accéder au panneau caméras depuis dashboard | Une activation, inventaire réel ou état vide explicite, aucun flux non autorisé | Oui |
+| T08 | Consulter l'abonnement | Offre et restrictions exactes, sans achat involontaire | Oui |
+
+Feuille par participant : ID anonyme ; groupe ; SHA/URL ; appareil ; locale ; tâche ; réussite sans aide O/N ; durée en secondes ; nombre d'activations ; aide O/N ; erreur dommageable O/N ; anomalie/référence de preuve ; commentaire. Répéter T01–T08 pour les dix participants (80 observations). Aucun score prérempli. Taux de réussite sans assistance = réussites autonomes / 80, cible >=95% (76/80 minimum), toutes tâches critiques réussies sans erreur dommageable. Reporter séparément abandon/non exécuté (ne pas retirer du dénominateur). Une erreur critique ouvre P0/P1 selon impact et interdit la réception.
+
+SUS : après la session, dix affirmations évaluées de 1 (pas du tout d'accord) à 5 (tout à fait d'accord) : 1 j'aimerais utiliser régulièrement ; 2 inutilement complexe ; 3 facile à utiliser ; 4 besoin d'aide technique ; 5 fonctions bien intégrées ; 6 trop d'incohérences ; 7 apprentissage rapide pour la plupart ; 8 laborieux à utiliser ; 9 à l'aise et confiant ; 10 beaucoup à apprendre avant de commencer. Score par personne = 2,5 x [somme des réponses impaires moins 1 chacune + somme de 5 moins les réponses paires chacune]. Médiane des dix scores >=85. Pas de score estimé ni substitut IA.
+
+## 3. O07 — recette physique distincte
+Le porteur a déclaré historiquement « Tout fonctionne normalement » après un essai initial interrompu à 1/9 (ouverture frontale). Conserver cette déclaration positive, mais ne pas transformer en neuf résultats instrumentés. Sur appareil et compte de test autorisés, vérifier individuellement :
+| ID | Contrôle profil/caméra | Critère |
+|---|---|---|
+| P01 | Ouverture frontale | Caméra frontale ouverte, aucun audio |
+| P02 | Netteté | Image nette, proportions non déformées |
+| P03 | Capture | Capture produit un aperçu sans envoi automatique |
+| P04 | Confirmation | Enregistrement seulement après confirmation |
+| P05 | Header | Avatar enregistré visible |
+| P06 | Reconnexion | Photo persistante après logout/login |
+| P07 | Suppression | Retour au fallback neutre, suppression persistante |
+| P08 | Fermeture | Pistes caméra arrêtées à la sortie et après refus/annulation |
+| P09 | Permission refusée | Message compréhensible, aucune capture, retour possible |
+
+Autres périphériques applicables : inventaire réel NAXA SECURITY autorisé, connexion live/replay seulement sur matériel et zone commune autorisés, absence de flux automatique, arrêt lecteur à la sortie, hors ligne et reprise, expiration/révocation et refus inter-organisation. État vide si équipement absent ; aucun faux direct. Vérifier téléchargement/ouverture PDF sur appareil, partage natif vers destination de test, caméra/galerie Android et retour permissions ; conserver seulement preuve non privée. Résultat par cas PASS/FAIL/BLOCKED/NON TESTÉ, date/appareil/OS/révision et observation. Aucun test physique exécuté par la CI ni déduit de captures simulées.
+
+## 4. O06 — accessibilité et localisation
+À exécuter sur 11 routes, avec priorisation des tâches T01–T08, quatre langues FR/EN/FF/AR, thèmes clair/sombre, tailles prévues au CDC. Distinguer test automatique, revue manuelle et relecture native. Vérifier clavier Tab/Maj+Tab/Entrée/Espace/Escape, ordre de focus, focus visible et restauré après dialogue, nom/état accessible, absence de piège clavier hors modale, lecteur d'écran (annonces d'erreur/chargement et changements d'état), zoom 200%, contraste normal 4,5:1, grand texte/composant 3:1, RTL réel, reduced motion. FF et AR : relecture humaine compétente des libellés métier, erreurs, confirmations, dates/nombres, reçus/PDF et états vides ; distinguer chaînes générées de contenu libre. Aucun verdict WCAG complet sur la seule matrice lang/dir ou les cinq contrastes historiques. Zéro critique/sérieux ouvert.
+
+## 5. O04/O05 — revue de preuves
+Pour chacune des onze routes : état initial, vide, chargé, erreur, récupération et action métier autorisée ; marquer N/A uniquement si justifié par le contrat. Exiger absence de donnée obsolète actionnable lors d'une erreur ; action réelle positive et négative avec persistance ; capture avant/après sur même configuration. Réception O05 : comparer les captures du candidat exact aux références vidéo Divan Raj/Ilias Miah, à la charte LOYABLE et aux tâches comparables du benchmark AppFolio/Buildium/Rentila/Odoo. Noter grille/hiérarchie, densité, respiration, typographie, logos, contrastes, glossy, adaptation desktop/tablette/mobile, motion (vidéo/trace et non image fixe), état riche et vide. Écart par route et configuration avec preuve, priorité et correction ; pas de score actuel sans captures inspectées.
+
+## 6. O09 — porte de réception B09
+| Axe CDC | Poids | Note actuelle |
+|---|---:|---|
+| Clarté et compréhension | 15 | NON MESURÉE |
+| Efficacité et réussite des tâches | 20 | NON MESURÉE |
+| Identité visuelle LOYABLE | 10 | NON MESURÉE |
+| Navigation, responsive, accessibilité | 15 | NON MESURÉE |
+| Richesse métier et décisions | 10 | NON MESURÉE |
+| Fiabilité, erreurs, performance | 15 | NON MESURÉE |
+| Sécurité et confidentialité | 10 | NON MESURÉE |
+| Compétitivité comparée | 5 | NON MESURÉE |
+
+Note pondérée = somme(note d'axe x poids)/100 lorsque tous les axes sont mesurés sur preuves. Ne pas inventer de note et ne pas substituer le taux CI. Exiger >=95/100 et chaque axe >=90, 100% des exigences UX01–UX15 applicables acceptées, zéro P0/P1, zéro régression, CI exacte, qualification hébergée, revue visuelle et panel. Performance p75 terrain LCP <=2,5 s, INP <=200 ms, CLS <=0,1 ; laboratoire distinct et données terrain absentes = NON MESURÉ. Recette sur production distincte et soumise au mandat de promotion. Registre final : UX ID / preuve et SHA / statut / écart / priorité / décision / responsable de revue. Pas de fermeture O09 tant que les réserves O04–O08 ne sont pas levées ou explicitement traitées selon CDC.
