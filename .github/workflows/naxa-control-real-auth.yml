@@ -94,6 +94,7 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_staff_planned_v6.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_staff_finance_support_v8.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_staff_password_only_v9.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_staff_grant_governance_v10.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema'"
           sleep 3
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_loyable_native_fixture.sql
