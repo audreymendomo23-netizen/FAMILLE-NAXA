@@ -55,32 +55,44 @@ class HostedBusinessNavigationUiTest {
     compose.waitUntil(30000){!exists(text(R.string.local_pin_entry))}
    }
    stage="dashboard"
-   compose.waitUntil(30000){exists(text(R.string.nav_more) and hasClickAction())}
+   val onboarding=listOf("ACTIVITY_SETUP","LEGAL_ACCEPTANCE","DISCOVERY","CHANGE_PASSWORD")
+   for(route in onboarding){
+    if(compose.onAllNodesWithTag("ns-route-"+route,useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()){
+     stage="onboarding_"+route.lowercase(Locale.ROOT)
+     throw AssertionError("Onboarding must be completed by authorized account owner")
+    }
+   }
+   compose.waitUntil(60000){exists(hasTestTag("ns-nav-menu"))}
+   compose.onNodeWithTag("ns-nav-menu").assertHasClickAction()
    println("NS_NATIVE_HOSTED_UI_LOGIN_PASS")
    stage="menu"
-   click(R.string.nav_more)
-   compose.waitUntil(10000){exists(text(R.string.all_modules))}
+   compose.onNodeWithTag("ns-nav-menu").performClick()
+   compose.waitUntil(10000){exists(hasTestTag("ns-module-menu"))}
    println("NS_NATIVE_HOSTED_UI_MENU_PASS")
    // Canonical modules, using the actual role-filtered menu. Menu must disappear
    // on navigation. A missing route is a failure, not an inferred pass.
    val routes=listOf(R.string.module_services,R.string.module_customers,R.string.module_cash,R.string.module_stock,R.string.module_reports,R.string.module_help)
    for((i,id) in routes.withIndex()){
     stage="module_"+(i+1)
-    compose.onNode(hasScrollToIndexAction()).performScrollToNode(text(id))
+    compose.onNodeWithTag("ns-module-menu").performScrollToNode(text(id))
     click(id)
-    compose.waitUntil(10000){!exists(text(R.string.all_modules))}
+    compose.waitUntil(10000){!exists(hasTestTag("ns-module-menu"))}
     println("NS_NATIVE_HOSTED_UI_NAVIGATION_PASS_"+(i+1))
-    click(R.string.nav_more)
-    compose.waitUntil(10000){exists(text(R.string.all_modules))}
+    compose.onNodeWithTag("ns-nav-menu").performClick()
+    compose.waitUntil(10000){exists(hasTestTag("ns-module-menu"))}
    }
    stage="logout"
-   compose.onNode(hasScrollToIndexAction()).performScrollToNode(text(R.string.sign_out))
+   compose.onNodeWithTag("ns-module-menu").performScrollToNode(text(R.string.sign_out))
    click(R.string.sign_out)
    compose.waitUntil(30000){exists(hasTestTag("login-identifier"))}
    println("NS_NATIVE_HOSTED_UI_LOGOUT_PASS")
   }catch(_:Throwable){
    // Never expose semantics trees containing private user data or passwords.
-   throw AssertionError("NS_NATIVE_HOSTED_UI_FAILED_STAGE_"+stage)
+   val route=listOf("LOGIN","RECOVERY","CHANGE_PASSWORD","ACTIVITY_SETUP","LEGAL_ACCEPTANCE","DISCOVERY","DASHBOARD","MENU").firstOrNull{
+    runCatching{compose.onAllNodesWithTag("ns-route-"+it,useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}.getOrDefault(false)
+   }?.lowercase(Locale.ROOT)?:"other"
+   val pin=runCatching{exists(text(R.string.local_pin_entry))}.getOrDefault(false)
+   throw AssertionError("NS_NATIVE_HOSTED_UI_FAILED_STAGE_"+stage+"_route_"+route+"_pin_"+pin)
   }
  }
 }
