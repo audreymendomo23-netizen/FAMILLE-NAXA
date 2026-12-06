@@ -508,3 +508,12 @@
 .loyable-shell.owner-private-shell.workspace-shell #loyable-profile>[id^="vp-profile-"]{scroll-margin-block-start:calc(var(--vp-header-height,80px) + 16px)}
 .loyable-shell.owner-private-shell.workspace-shell #vp-profile-billing>section{padding:var(--owner-panel-pad);border-radius:var(--owner-radius);background:var(--owner-surface);border:1px solid var(--owner-border)}
 @media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .vp-profile-label,.loyable-shell.owner-private-shell.workspace-shell .vp-profile-chevron{display:none}.loyable-shell.owner-private-shell.workspace-shell .vp-profile-trigger{padding:5px;min-inline-size:44px;justify-content:center}}
+
+/* Owner-only profile image. */
+.loyable-shell.owner-private-shell .vp-profile-avatar{overflow:hidden}
+.loyable-shell.owner-private-shell .vp-profile-avatar img,.loyable-shell.owner-private-shell .vp-profile-photo img{inline-size:100%;block-size:100%;object-fit:cover;display:block}
+.loyable-shell.owner-private-shell .vp-profile-label strong{max-inline-size:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loyable-shell.owner-private-shell .vp-profile-photo{display:grid;gap:12px;justify-items:start;min-inline-size:0}
+.loyable-shell.owner-private-shell .vp-profile-photo-preview{display:grid;place-items:center;inline-size:88px;block-size:88px;border-radius:50%;overflow:hidden;border:1px solid var(--owner-border);background:var(--owner-surface);font-size:1.6rem;color:var(--owner-muted)}
+.loyable-shell.owner-private-shell .vp-profile-photo input{max-inline-size:100%;min-inline-size:0}
+.loyable-shell.owner-private-shell .vp-owner-kicker{overflow-wrap:anywhere}
