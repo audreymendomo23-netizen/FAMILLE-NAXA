@@ -2,7 +2,7 @@ import {verifyDeviceFactor} from './device-mfa.mjs';
 import {beginGoogle,clearGoogleTransaction,googleProviderRedirect} from './google-oauth.mjs';
 import {createRecoveryClient} from '../../admin-console/src/zipple-recovery.mjs';
 import {enrollmentQrImage,assertProviderTotp} from './enrollment-qr.mjs';
-export function createControlClient({url,key,fetcher=fetch,managedPasswords=false,deviceMfa=false,loyablePasswordOnly=false}){
+export function createControlClient({url,key,fetcher=fetch,managedPasswords=false,deviceMfa=false,loyablePasswordOnly=false,passwordOnly=false}){
  const auth=createRecoveryClient({url,key,fetcher});
  async function rpc(name,body,token){if(!token)throw Error('ACCESS_DENIED');const r=await fetcher(url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('ACCESS_DENIED');return r.json()}
  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -62,12 +62,13 @@ export function createControlClient({url,key,fetcher=fetch,managedPasswords=fals
   const token=session?.access_token;
   if(typeof token!=='string'||!token)throw Error('ACCESS_DENIED');
   try{
-   if(managedPasswords){
+   if(managedPasswords||passwordOnly){
     const state=await rpc('naxa_control_password_status',{},token);
     if(!state||!['temporary','ready','legacy'].includes(state.state)||typeof state.mfa_required!=='boolean')throw Error('MANAGED_PASSWORD_BLOCKED');
-    if(state.state==='temporary'){if(!uuid.test(state.generation??''))throw Error('MANAGED_PASSWORD_BLOCKED');return {token,factors:[],passwordGeneration:state.generation};}
+    if(state.state==='temporary'){if(!managedPasswords||!uuid.test(state.generation??''))throw Error('MANAGED_PASSWORD_BLOCKED');return {token,factors:[],passwordGeneration:state.generation};}
     // Legacy operators may enter directly only if the authoritative server policy explicitly permits password-only access.
     if(['ready','legacy'].includes(state.state)&&state.mfa_required===false)return {token,factors:[],passwordReady:true};
+    if(passwordOnly)throw Error('MANAGED_PASSWORD_BLOCKED');
    }
    const user=await authRequest('user','GET',undefined,token);
    if(linkUserId&&user?.id!==linkUserId)throw Error('GOOGLE_ACCESS_DENIED');
