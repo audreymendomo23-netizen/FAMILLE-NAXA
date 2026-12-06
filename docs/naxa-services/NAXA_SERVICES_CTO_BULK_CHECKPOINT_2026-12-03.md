@@ -1,5 +1,31 @@
 # NAXA SERVICES — Reprise CTO, 03/12/2026
 
+## REGISTRE DE REPRISE PRIORITAIRE — 06/12/2026 (prévaut sur les anciens relevés)
+Mandat actif exclusivement B1-02 à B1-07. Ne pas recommencer les preuves acquises : vérifier leur applicabilité au SHA candidat ; réexécuter uniquement si régression, changement de périmètre ou exigence de qualification exacte. Rôles : Principal Offline-First Systems Architect, Senior Android Security Engineer, Principal QA E2E Automation Engineer et Supabase Security Architect ; DevOps Pages en parallèle, sans bloquer QA.
+
+### Critères intégralement verts (périmètre historique qualifié)
+| Critère | Statut | Preuve de qualification individuelle |
+|---|---|---|
+| B1-02 | PASS_SCOPED | run 47125229665, job 144325689020, SHA f4f0254052f695489857beefdbcfc35636b026a6 |
+| B1-05 | PASS_SCOPED | run 47125229665, job 144325688910, même SHA |
+
+### Recettes réussies, preuves à conserver distinctes des critères complets
+| Recette | Environnement / preuve | Limite |
+|---|---|---|
+| Connexions deux promoteurs, séparation des listes de sites, liste appareils, logout hors ligne et reload | Web réel hébergé, run 47658479840 job 146110329027 | Pas d'ACL exhaustive |
+| Révocation d'appareil, refus à reconnexion, réauthentification explicite | Même run 47658479840 | Appareil synthétique, pas de suspension globale collaborateur |
+| Redémarrage OS, conservation journal chiffré, rejet ancienne preuve, nouvelle capture locale | Émulateur réel run 47658519407 job 146110452080 | Pas de reçu serveur du pointage |
+| PWA hébergée | run 47658519407 job 146110451887 | Périmètre PWA public |
+| Suspension atomique compte/membre, révocation appareils, audit, idempotence et refus hors scope | PostgreSQL jetable, run 47659903883 job 146114817978 | Contrat sur fixtures, pas de déploiement |
+| Création, rotation, scope, confirmation suspension, refus de connexion | Chromium build réel + gateway simulé, run 47660824109 job 146117677829 | Pas de backend réel |
+| Build Web et préflight Edge | run 47660335322 jobs 146116171831 et 146116171676 SUCCESS | Pas de concordance Cloudflare |
+| Build Web, contrat Auth scope et RLS PostgreSQL | run 47660334725 jobs 146116169515, 146116169157, 146116169541 SUCCESS | Pas de recette Android UI de suspension |
+| APK debug hébergé construit et signé debug | run 47660334988 job 146116170157 SUCCESS | Pas de publication commerciale ni validation fonctionnelle Android |
+
+### Points ouverts à traiter uniquement sur preuves
+B1-03 : run 47661984168 job 146121355536 queued ; nouvelle session serveur après reboot Android, ancienne capture rejetée, nouvelle capture locale ; opération durable post-reboot reste à vérifier. B1-04 : run 47661869289 job 146120989100 queued ; coupure réelle 360 s et cache collaborateur/révocation sur backend local jetable ; couverture fenêtre Android d'une heure encore à établir. B1-06 : nettoyage sur cible jetable puis preuve cron/objets orphelins sur cible autorisée. B1-07 : deux téléphones physiques. B1-01 exclu. Cloudflare jeton actif mais projet/liste 403 code 10000 : accès Pages à corriger, pas de contournement. Aucun compte collaborateur créé en production, aucune migration ou publication confirmée. Qualification active 2/6 = 33,33 %, objectif 4/6 = 66,67 % après preuves intégrales. Ne pas confondre avec le taux historique global 8/43 ni avec les builds verts.
+
+
 Périmètre exclusif NAXA SERVICES. Référence applicative contrôlée : ab29e110e49ee7939ae0928244a80fe167a285f5, branche work/naxa-services-completion-20261120. Mandat de correction bulk B1–B6, maintien des 43 critères et des décisions de gel V1.0. Pas de nouvelle recette ni de modification d'autres produits.
 
 ## Avant / après
