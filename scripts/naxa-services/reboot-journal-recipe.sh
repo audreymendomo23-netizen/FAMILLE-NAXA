@@ -32,3 +32,9 @@ adb shell svc wifi disable
 adb shell svc data disable
 run_phase verify
 echo 'PASS real emulator OS reboot, encrypted capture preserved, old boot replay rejected'
+
+# Supplemental B1-04 native vault and Keystore contract; no hosted credentials.
+adb shell am instrument -w -r -e class cm.naxa.naxaservices.auth.B1OfflineVaultQualificationTest cm.naxa.naxaservices.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/ns-reboot-b1-vault.log"
+grep -F 'OK (1 test)' "$RUNNER_TEMP/ns-reboot-b1-vault.log"
+! grep -E 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' "$RUNNER_TEMP/ns-reboot-b1-vault.log"
+echo 'PASS Android encrypted offline vault invalidation and subordinate denial (synthetic grants)'
