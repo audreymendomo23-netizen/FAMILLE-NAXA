@@ -476,9 +476,9 @@
 /* BULK-VISUAL-06: individual reveal, fixed layout, one-time scroll persistence. */
 @media(prefers-reduced-motion:no-preference){
  .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal="pending"]{opacity:0}
- .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal="seen"]{animation:vp-owner-sequential-fade 650ms cubic-bezier(.2,.7,.2,1) both}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal="seen"]{animation:vp-owner-sequential-fade 880ms cubic-bezier(.22,.61,.36,1) both}
  .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal="pending"]:focus-within{opacity:1}
- @keyframes vp-owner-sequential-fade{from{opacity:0}to{opacity:1}}
+ @keyframes vp-owner-sequential-fade{0%{opacity:0}35%{opacity:.42}100%{opacity:1}}
 }
 @media(prefers-reduced-motion:reduce){
  .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal]{opacity:1;animation:none!important}
@@ -523,3 +523,50 @@
 .loyable-shell.owner-private-shell.workspace-shell .vp-heading-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-block-size:44px;max-inline-size:100%;white-space:normal}
 .loyable-shell.owner-private-shell.workspace-shell .vp-camera-shortcut svg{flex:none}
 @media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .vp-heading-actions>button{font-size:.75rem;padding:7px 9px}}
+
+/* Owner profile: obvious photo action, no motion delay, no layout shift. */
+.loyable-shell.owner-private-shell .vp-profile-photo-entry{gap:8px;font-weight:650}
+.loyable-shell.owner-private-shell .vp-profile-photo-entry svg{flex:none}
+.loyable-shell.owner-private-shell #vp-profile-photo-editor{scroll-margin-block-start:calc(var(--vp-header-height,80px) + 16px)}
+.loyable-shell.owner-private-shell .vp-photo-actions{display:flex;gap:8px;flex-wrap:wrap;max-inline-size:100%}
+.loyable-shell.owner-private-shell .vp-photo-actions button{min-block-size:44px}
+.loyable-shell.owner-private-shell .vp-profile-photo-preview{inline-size:104px;block-size:104px}
+
+/* Stable, localized KPI count-up; no change to underlying amounts. */
+.loyable-shell.owner-private-shell .vp-owner-count{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";display:inline-grid;max-inline-size:100%;vertical-align:baseline;text-align:start}
+.loyable-shell.owner-private-shell .vp-owner-count>span{grid-area:1/1}
+.loyable-shell.owner-private-shell .vp-owner-count::before{content:attr(data-count-final);grid-area:1/1;visibility:hidden;pointer-events:none}
+
+
+/* Lamp-driven light change and ambient depth. No change to business data or layout. */
+.vp-light-veil{position:fixed;inset:0;z-index:9999;pointer-events:none;background:radial-gradient(circle at var(--vp-light-x) var(--vp-light-y),#302718 0%,#080b12 28%,#030509 78%)}
+.loyable-shell.owner-private-shell .vp-lamp-toggle{position:relative;display:grid;place-items:center;overflow:visible;min-width:44px;min-height:44px;padding:2px;color:var(--owner-ink)}
+.vp-lamp-swing{transform-origin:18px 0;transform-box:view-box}
+.vp-lamp-glass{fill:#ffdc83;filter:drop-shadow(0 0 6px #ffcc5e)}
+.vp-lamp-filament{color:#976523}
+html[data-theme=dark] .vp-lamp-glass{fill:#435169;filter:none}
+html[data-theme=dark] .vp-lamp-filament{color:#a8b9cf}
+html[data-owner-theme-transition=active] .vp-lamp-swing{animation:vp-lamp-swing 760ms ease-in-out both}
+html[data-owner-light-phase=dimming] .vp-lamp-glass{animation:vp-lamp-dim 310ms ease-out both}
+html[data-owner-light-phase=relighting] .vp-lamp-glass{animation:vp-lamp-relight 370ms ease-out both}
+@keyframes vp-lamp-swing{0%,100%{transform:rotate(0)}20%{transform:rotate(-16deg)}48%{transform:rotate(10deg)}70%{transform:rotate(-5deg)}85%{transform:rotate(2deg)}}
+@keyframes vp-lamp-dim{to{filter:none;opacity:.45}}
+@keyframes vp-lamp-relight{from{opacity:.45}to{opacity:1}}
+.loyable-shell.owner-private-shell .vp-selfie-video{display:block;width:min(100%,320px);aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--owner-canvas)}
+/* No isolation or positive z-index on content ancestors: modal layers must escape above the header. */
+.loyable-shell.owner-private-shell .ok-content{position:relative}
+.loyable-shell.owner-private-shell .vp-ambient-bubbles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.loyable-shell.owner-private-shell .ok-content>.workspace-zone,.loyable-shell.owner-private-shell .ok-content>.vp-owner-heading{position:relative;z-index:auto}
+@media(prefers-reduced-motion:no-preference){
+ .loyable-shell.owner-private-shell [data-owner-reveal=seen] .vp-trend-bar{animation:vp-bar-fill 1150ms cubic-bezier(.22,.61,.36,1) both}
+ .loyable-shell.owner-private-shell [data-owner-reveal=seen] .vp-kpi-spark polyline{stroke-dasharray:1;animation:vp-line-draw 1150ms cubic-bezier(.22,.61,.36,1) both}
+ .loyable-shell.owner-private-shell [data-owner-reveal=seen] progress::-webkit-progress-value{transform-origin:left;animation:vp-progress-fill 1150ms cubic-bezier(.22,.61,.36,1) both}
+ html[dir=rtl] .loyable-shell.owner-private-shell [data-owner-reveal=seen] progress::-webkit-progress-value{transform-origin:right}
+ .loyable-shell.owner-private-shell [data-owner-reveal=seen] progress::-moz-progress-bar{transform-origin:left;animation:vp-progress-fill 1150ms cubic-bezier(.22,.61,.36,1) both}
+ .loyable-shell.owner-private-shell .ok-nav a{transition:background-color .22s ease,color .22s ease,box-shadow .22s ease}
+ .loyable-shell.owner-private-shell .vp-heading-actions button:active,.loyable-shell.owner-private-shell .vp-profile-trigger:active{transform:scale(.98)}
+ @keyframes vp-bar-fill{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes vp-line-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes vp-progress-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media(prefers-reduced-motion:reduce){.vp-light-veil,.vp-ambient-bubbles{display:none!important}.vp-lamp-swing,.vp-lamp-glass{animation:none!important}}

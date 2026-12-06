@@ -56,7 +56,7 @@ export async function handleBrowserSession(req,{endpoint,publicKey,marketAiSecre
   stage="upstream_response";
   if(!upstream.ok)report("upstream_status",upstream.status);
   if(action==="logout"){clear(headers);return reply(upstream.ok?200:401,{signed_out:upstream.ok},headers)}
-  if(!upstream.ok){if(action==="refresh"&&(upstream.status===401||upstream.status===403))clear(headers);return reply(upstream.status===429?429:upstream.status===401||upstream.status===403?401:503,{message:"Demande non aboutie."},headers)}
+  if(!upstream.ok){if(action==="refresh"&&(upstream.status===401||upstream.status===403))clear(headers);return reply(upstream.status===429?429:upstream.status===401||upstream.status===403?401:upstream.status===409&&["property_workspace","tenant_create"].includes(action)?409:503,{message:"Demande non aboutie."},headers)}
   const j=await upstream.json();
   if(action==="request_recovery")return reply(j.accepted===true?200:503,{accepted:j.accepted===true});
 
