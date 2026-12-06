@@ -54,6 +54,57 @@ assert.ok((await client.dashboard(token)).applications.some(a=>a.id===zippleApp)
 assert.equal((await client.chat(token,'read',thread)).length,2);
 console.log('REAL_LOCAL_AUTH_SUPPORT_TERRITORY_PASS');
 
+
+// Positive business paths for the existing scoped Finance/Support contracts.
+// Auth identities, tickets and payment records are synthetic in the disposable
+// stack; this does not qualify the managed STAFF creation path for these roles.
+const financeEmail='finance-'+randomUUID()+'@example.test',financePassword=randomBytes(32).toString('base64url')+'Aa1!';
+const financeUser=await adminRequest('/auth/v1/admin/users',{email:financeEmail,password:financePassword,email_confirm:true,app_metadata:{app_code:'naxa-control'}});
+assert.match(financeUser.id,/^[0-9a-f-]{36}$/);
+const foreignApp=sql("select id from famille_core.applications where code='bootik'");
+assert.match(foreignApp,/^[0-9a-f-]{36}$/);
+const ownTicket=randomUUID(),foreignTicket=randomUUID(),org=randomUUID(),plan=randomUUID(),sub=randomUUID(),intent=randomUUID();
+sql("begin;insert into naxa_control_private.operators(user_id,role_code) values ('"+financeUser.id+"','finance');insert into naxa_control_private.operator_app_scopes(user_id,app_id) values ('"+financeUser.id+"','"+zippleApp+"');insert into naxa_control_private.operator_territories(user_id,region_code) values ('"+financeUser.id+"','ALL');insert into famille_core.support_tickets(id,user_id,app_id,subject,description) values ('"+ownTicket+"','"+financeUser.id+"','"+zippleApp+"','Fixture own ticket','Synthetic local test'),('"+foreignTicket+"','"+financeUser.id+"','"+foreignApp+"','Fixture foreign ticket','Synthetic local test');insert into famille_core.organizations(id,legal_name,organization_type) values ('"+org+"','Fixture real-auth finance','fixture');insert into famille_core.organization_apps(organization_id,app_id,status) values ('"+org+"','"+zippleApp+"','active');insert into famille_core.plans(id,app_id,code,name,amount_fcfa,billing_period) values ('"+plan+"','"+zippleApp+"','fixture-"+plan+"','Fixture plan',4000,'monthly');insert into famille_core.subscriptions(id,organization_id,app_id,plan_id,status,starts_at,ends_at) values ('"+sub+"','"+org+"','"+zippleApp+"','"+plan+"','active',now(),now()+interval '1 month');insert into famille_core.payment_intents(id,subscription_id,expected_amount_fcfa,channel,status) values ('"+intent+"','"+sub+"',4000,'fixture','matched');commit;");
+try{
+ const supportData=await client.dashboard(token);
+ assert.ok(supportData.tickets.some(t=>t.id===ownTicket));
+ assert.ok(!supportData.tickets.some(t=>t.id===foreignTicket));
+ assert.equal(await client.transition(token,ownTicket,'open','in_progress','Synthetic authorized transition'),true);
+ await assert.rejects(client.transition(token,foreignTicket,'open','in_progress','Synthetic forbidden transition'));
+ assert.equal(sql("select status from famille_core.support_tickets where id='"+foreignTicket+"'"),'open');
+ await assert.rejects(client.billingReconciliation(token));
+ console.log('REAL_LOCAL_AUTH_SUPPORT_TICKET_SCOPE_PASS');
+ const finSession=await client.login(financeEmail,financePassword);
+ assert.ok(finSession.enrollmentSecret);
+ await assert.rejects(client.dashboard(finSession.token));
+ if(Date.now()%30000>26000)await new Promise(r=>setTimeout(r,4500));
+ const finToken=await client.verify(finSession.token,finSession.factors[0].id,totp(finSession.enrollmentSecret));
+ assert.equal(JSON.parse(Buffer.from(finToken.split('.')[1],'base64url')).aal,'aal2');
+ const finData=await client.dashboard(finToken);
+ assert.equal(finData.role,'finance');
+ assert.ok(finData.payments.some(p=>p.id===intent));
+ assert.ok(!('tickets' in finData));
+ const diagnostic=await client.billingReconciliation(finToken,zippleApp);
+ assert.equal(diagnostic.find(x=>x.intent_id===intent)?.reconciliation_status,'payment_unconfirmed');
+ await assert.rejects(client.billingReconciliation(finToken,foreignApp));
+ await assert.rejects(client.chat(finToken,'list'));
+ await assert.rejects(client.transition(finToken,ownTicket,'in_progress','resolved','Synthetic wrong role'));
+ await assert.rejects(client.operatorList(finToken,''));
+ sql("update naxa_control_private.operator_territories set region_code='LT',territory='Douala' where user_id='"+financeUser.id+"'");
+ assert.deepEqual(await client.billingReconciliation(finToken),[]);
+ assert.deepEqual(await client.baCommissions(finToken),[]);
+ await assert.rejects(client.baCommissions(finToken,zippleApp));
+ sql("update naxa_control_private.operator_territories set region_code='ALL',territory=null where user_id='"+financeUser.id+"'");
+ assert.ok((await client.billingReconciliation(finToken)).some(x=>x.intent_id===intent));
+ await client.logout(finToken);
+ await assert.rejects(client.billingReconciliation(finToken));
+ console.log('REAL_LOCAL_AUTH_FINANCE_BUSINESS_SCOPE_PASS');
+}finally{
+ // Isolated fixtures only. Keep the auditable ticket history and identities
+ // in this disposable stack; remove billing records before later suites.
+ sql("begin;delete from famille_core.payment_intents where id='"+intent+"';delete from famille_core.subscriptions where id='"+sub+"';delete from famille_core.plans where id='"+plan+"';delete from famille_core.organization_apps where organization_id='"+org+"';delete from famille_core.organizations where id='"+org+"';commit;");
+}
+
 await assert.rejects(client.baCommissions(token));
 await client.logout(token);await assert.rejects(client.dashboard(token));
 console.log('REAL_LOCAL_AUTH_TOTP_ADMIN_BOOTSTRAP_CHAT_PASS');
