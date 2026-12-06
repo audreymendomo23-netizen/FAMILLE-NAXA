@@ -1,0 +1,94 @@
+# Dossier de décision — publication de la vitrine NAXA
+
+**État : préparation de décision, pas autorisation de publication.** Révision technique de référence : 219b4719775467ec215e76b45ec98d5bffaeb0e5, CI 47710497139 (6/6), preview https://3c9b60ee.naxa-portal.pages.dev/. Révision de qualification renforcée : c7b84b67236e0cf3c603db611d21bc1997151dbc, run 47713424872 : in_progress / Resolve immutable Cloudflare preview of this exact revision. Ce dossier ne modifie aucun fichier livré ni aucune garde.
+
+## 1. Preuves réutilisables
+- 67/67 tests statiques, 186 pages, 744 contrôles hébergés route/viewport (248 FR, 248 EN, 248 AR), 744 locaux, axe automatisé sur toutes les routes, 12 configurations de référence vidéo par recette. Preuves CI : https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47710497139.
+- 3 compositions de 3 écrans authentiques distincts, 8 nouveaux fichiers et le desktop historique LOYABLE. Captures avec fixtures, logos JOBLY fictifs, indicateurs techniques Next.js résiduels, registre mobile LOYABLE vide; les vues mobiles sont Web et non APK. Ces preuves ne sont pas une validation humaine de l'ensemble des contenus ou des droits.
+- Accord explicite de mise en production du fondateur enregistré le 06/12/2026. Il ne couvre pas automatiquement les autres approbations. Les 7 approbations restantes sont nulles; 31/31 enregistrements média sans statut existing-commercial-approved et 0/13 manifests commerciaux enregistrés. Ne jamais confondre fichier existant, autorisation d'utilisation, qualification technique et admission commerciale.
+
+## 2. Matrice de décision (9 réserves)
+
+| Réserve | Preuve déjà disponible | Condition manquante / livrable à obtenir | Responsable proposé |
+|---|---|---|---|
+| legal-identity-and-texts | Page légale, contact et confidentialité en preview | Identité juridique effective de l'éditeur, siège, immatriculation si applicable, mentions et politique validées; le texte actuel précise que les mentions complètes ne sont pas disponibles | Direction / juriste |
+| fulfulde-and-english-review | 248 contrôles EN, build sans chaîne non traduite détectée | Relecture humaine EN et Fulfulde, couverture linguistique effective Fulfulde à confirmer; attestation sur version exacte | Relecteurs FR/EN/Fulfulde |
+| art-direction-review | 3 compositions, captures relues, recette référence vidéo | Revue finale de l'ensemble du site; décision sur badge Next, logos fictifs, contenu LOYABLE vide et illustrations des autres produits | Direction artistique / fondateur |
+| support-and-demo-qualification | Tests mailto, navigation et démos isolées; widget et fallback testés | Preuve de réception/réponse support autorisée et qualification du parcours de démonstration réel, sans promettre d'envoi automatique | Support / QA métier |
+| manual-accessibility-and-performance | axe et responsive automatisés, budget transfert testé | Contrôle manuel clavier/lecteur écran, contraste, lisibilité des compositions et performances sur réseau/appareil représentatifs | QA accessibilité |
+| cloudflare-preview-and-rollback | Preview immuable validée 219b4719 | Preuve de configuration et d'origine de production, cible de retour arrière identifiée et procédure de rollback validée; aucune bascule réelle à ce stade | Release Engineer |
+| arabic-translation-review | 62 routes AR, 248 contrôles hébergés, aucune chaîne détectée par build | Relecture humaine arabe et direction RTL sur contenu final | Relecteur AR |
+| media-rights | Sources versionnées et empreintes | Attestation de droits pour chaque média de la liste ci-dessous, y compris éléments tiers incorporés dans les captures. Remplacer ou exclure de la publication les médias sans droits, avec requalification | Direction / gestion des droits |
+| product-release-coverage | Accès Web connus distincts des versions certifiées | 13 admissions signées avec preuves de qualification, origine autorisée et métadonnées exigées; registre vide, aucune clé privée dans le dépôt | Responsables produit / sécurité |
+
+## 3. Inventaire à faire valider (31 médias)
+
+| ID | Fichier | Statut actuel | Source et révision |
+|---|---|---|---|
+| brand-naxa | `media/naxa-logo.png` | existing-brand | audreymendomo23-netizen/NAXA @ `c340b905fbb29ba412ad95b132cf91371f79605f` |
+| brand-bootik | `media/bootik-logo.jpg` | existing-brand-review | audreymendomo23-netizen/FAMILLE-NAXA @ `fb604fe6b2f3c969e2e074792724e0a330999c68` |
+| brand-naxa-hotel | `media/naxa-hotel-logo.jpg` | existing-brand-review | audreymendomo23-netizen/FAMILLE-NAXA @ `fb604fe6b2f3c969e2e074792724e0a330999c68` |
+| brand-kiosko | `media/kiosko-logo.jpg` | existing-brand-review | audreymendomo23-netizen/FAMILLE-NAXA @ `fb604fe6b2f3c969e2e074792724e0a330999c68` |
+| brand-loyable | `media/loyable-wordmark.png` | existing-brand-review | audreymendomo23-netizen/FAMILLE-NAXA @ `91bb794aabebe9184bc6753b192a696ad171a583` |
+| brand-naxa-services | `media/naxa-services-logo.jpg` | existing-brand-review | audreymendomo23-netizen/FAMILLE-NAXA @ `fb604fe6b2f3c969e2e074792724e0a330999c68` |
+| brand-cotiz | `media/cotiz-logo.jpg` | existing-brand-review | audreymendomo23-netizen/FAMILLE-NAXA @ `fb604fe6b2f3c969e2e074792724e0a330999c68` |
+| brand-zipple | `media/zipple-logo.jpg` | existing-brand-review | audreymendomo23-netizen/FAMILLE-NAXA @ `fb604fe6b2f3c969e2e074792724e0a330999c68` |
+| brand-widemeet | `media/widemeet-logo.png` | existing-brand-review | audreymendomo23-netizen/FAMILLE-NAXA @ `1fd38cba60709878c59904945483f8e51fc37ffb` |
+| brand-naxa-security | `media/naxa-security-logo.png` | existing-brand-user-upload | audreymendomo23-netizen/FAMILLE-NAXA @ `55a599f088287f2b8f8037f5821c10f4ff490b28` |
+| brand-campus237 | `media/campus237-logo.png` | existing-brand-user-upload | audreymendomo23-netizen/FAMILLE-NAXA @ `55a599f088287f2b8f8037f5821c10f4ff490b28` |
+| brand-grillad | `media/grillad-logo.png` | existing-brand-user-upload | audreymendomo23-netizen/FAMILLE-NAXA @ `55a599f088287f2b8f8037f5821c10f4ff490b28` |
+| brand-jobly | `media/jobly-logo.png` | existing-brand-user-upload | audreymendomo23-netizen/FAMILLE-NAXA @ `55a599f088287f2b8f8037f5821c10f4ff490b28` |
+| loyable | `media/loyable-interior-hd.jpg` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `91bb794aabebe9184bc6753b192a696ad171a583` |
+| loyable-rental | `media/loyable-rental-hd.jpg` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `91bb794aabebe9184bc6753b192a696ad171a583` |
+| loyable-city | `media/loyable-city-hd.jpg` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `91bb794aabebe9184bc6753b192a696ad171a583` |
+| naxa-security | `media/security-camera-hd.jpg` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `d30a504ab48f974bf97b611ee8ecb8d25b7766d5` |
+| naxa | `media/naxa-metier.webp` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `96baa3f8476f3efb6d3f2c78259a54437fd99b2c` |
+| naxa-search | `media/naxa-recherche-metier.webp` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `96baa3f8476f3efb6d3f2c78259a54437fd99b2c` |
+| grillad | `media/grillad-metier.jpg` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `96baa3f8476f3efb6d3f2c78259a54437fd99b2c` |
+| grillad-service | `media/grillad-service-metier.jpg` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `96baa3f8476f3efb6d3f2c78259a54437fd99b2c` |
+| widemeet | `media/widemeet-metier.jpg` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `96baa3f8476f3efb6d3f2c78259a54437fd99b2c` |
+| widemeet-presentation | `media/widemeet-presentation-metier.jpg` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `96baa3f8476f3efb6d3f2c78259a54437fd99b2c` |
+| zipple | `media/zipple-metier.webp` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `761143008ef2dae872731414ebaad74aac7eceba` |
+| naxa-services | `media/services-metier.jpg` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `13bdd4e686998d0b6f4c659a52e42c3a97d2ab6b` |
+| bootik | `media/bootik-commerce-metier.jpg` | existing-product-visual | audreymendomo23-netizen/FAMILLE-NAXA @ `fb604fe6b2f3c969e2e074792724e0a330999c68` |
+| jobly | `media/jobly-carriere-metier.jpg` | existing-product-visual-review | kenzimayaka-glitch/Jobly @ `008e5a783f128bc056db7421debd553646254f8f` |
+| kiosko | `media/kiosko-metier.jpg` | existing-product-visual-review | audreymendomo23-netizen/FAMILLE-NAXA @ `5781a18451bd7ef2542c73f5670192f52ec9340e` |
+| campus237 | `media/campus237-metier.jpg` | existing-product-visual-review | audreymendomo23-netizen/FAMILLE-NAXA @ `5781a18451bd7ef2542c73f5670192f52ec9340e` |
+| naxa-hotel | `media/naxa-hotel-metier.jpg` | existing-product-visual-review | audreymendomo23-netizen/FAMILLE-NAXA @ `5781a18451bd7ef2542c73f5670192f52ec9340e` |
+| cotiz | `media/cotiz-metier.jpg` | existing-product-visual-review | audreymendomo23-netizen/FAMILLE-NAXA @ `dd8934b69d9f2dbc55b017bbad2176fd1e83114b` |
+
+Répartition : existing-brand: 1; existing-brand-review: 8; existing-brand-user-upload: 4; existing-product-visual: 13; existing-product-visual-review: 5. La présence en dépôt et l'origine utilisateur ne prouvent pas à elles seules les droits d'usage public.
+
+### Captures supplémentaires à examiner dans la validation artistique et des droits
+
+| ID | Fichier | SHA-256 | Source de revue |
+|---|---|---|---|
+| historique-widemeet | `media/interface-captures/widemeet.webp` | `56823f9c61e25e8301e1cd92cd1d47dbbc6de1f9d92369089fe18a06c7aba19e` | run 47690780669 |
+| historique-grillad | `media/interface-captures/grillad.webp` | `b2dc2899454f0fa798e608d56a1cd070b195ca4c41621220d1ceb1c63d85b7dd` | run 47690780669 |
+| historique-zipple | `media/interface-captures/zipple.webp` | `ce4fb9a73ffbf21ad56f622ecd5365f0e46ac4fd9506d3581fa588f546610400` | run 47690780669 |
+| historique-naxa-security | `media/interface-captures/naxa-security.webp` | `a8ea62488e6235db8ca699db13cc7f51e928e28093e391171f7a4fc2728df937` | run 47690780669 |
+| historique-bootik | `media/interface-captures/bootik.webp` | `4f957e555c2d501a74b0e46a99a10ececce28a5f595c2a172c63804191d9598d` | run 47690780669 |
+| historique-cotiz | `media/interface-captures/cotiz.webp` | `287e370cd538c19002f1d3ba61bc5cc6ac7352520957a79ebbf93391e19bac11` | run 47690780669 |
+| historique-loyable | `media/interface-captures/loyable.webp` | `b750c15a1d84e959a2ff8e978c88cabd3c00f298af31d80d95408cc281090282` | run 47694674825 |
+| historique-jobly | `media/interface-captures/jobly.webp` | `75b2d0165dea2b4445eccfac908c952f026565cfed59cac40a1ee27fca29da05` | run 47694674825 |
+| jobly-offers-desktop | `media/device-screens/jobly-offers-desktop.webp` | `c925c241718580dac585b5a09128a80d6c2dfaeeccd73540072710d5855a5508` | run 47704496154 |
+| jobly-offer-tablet | `media/device-screens/jobly-offer-tablet.webp` | `c750de44a8883b4f6904a9433375517610c344007617d421c4c3608c0087f3c4` | run 47704496154 |
+| jobly-applications-android | `media/device-screens/jobly-applications-android.webp` | `1d13c62b21577a2a3bdcd798682703b2aaa342659bfa7ac6690d6e02eb03970d` | run 47704496154 |
+| naxa-client-home | `media/device-screens/naxa-client-home.webp` | `4f6e2357579a0dc97d8be92065ca45fb4c952be40fa2a7221080e49c0c5a026c` | run 47704496085 |
+| naxa-connected-devices | `media/device-screens/naxa-connected-devices.webp` | `49201b395ffddd772b45a9a1ae8af7886640ea5512b58ed30cc9087616f4fed7` | run 47704496085 |
+| naxa-client-purchases | `media/device-screens/naxa-client-purchases.webp` | `5a7bfb042f89232e209c285d6aa1dc2675aa931db3939bafdff3de915bea4929` | run 47704496085 |
+| loyable-housing-tablet | `media/device-screens/loyable-housing-tablet.webp` | `8144805a39c53f944f339d08bac3150a929daf1f6bdaa89363aedb74c9d922a9` | run 47708372466 |
+| loyable-tenants-android | `media/device-screens/loyable-tenants-android.webp` | `9926648a13ac81e000d3dc64b29b314211f2612a6a782aebc5996a53ef382e3a` | run 47708372466 |
+
+Les huit captures historiques et les huit nouveaux assets sont répertoriés séparément; les fichiers historiques non visibles sur l'accueil restent potentiellement accessibles sur les fiches. Le contrôle existant des 31 médias ne suffit pas à attester des droits des captures incorporées.
+
+## 4. Arbitrage institutionnel / admission commerciale
+
+Option à soumettre à la direction : publier une vitrine institutionnelle informative, avec uniquement contenus et médias autorisés et sans distribution d'application ni revendication de disponibilité commerciale certifiée, tout en conservant strictement le mécanisme d'admission Ed25519, les vérifications APK, les révocations et la distinction entre liens Web documentés et releases. Cette option requiert une décision explicite de périmètre, des validations éditoriales/juridiques et une qualification séparée; elle n'est pas mise en œuvre par ce dossier. Le contrôle de publication actuel reste inchangé.
+
+## 5. Point de reprise
+
+1. Constater la fin du run 47713424872 et ses preuves exactes; si le seul échec est la garde commerciale, ne pas recoder les composants validés. Si l'origine exacte est indisponible, ne pas faire passer une preview d'un autre SHA pour la preuve du nouveau commit.
+2. Collecter les attestations ciblées du tableau, en groupant les validations humaines sur la même révision. Ne créer aucun identifiant légal fictif ni approbation de droits non documentée.
+3. Une fois les preuves obtenues, enregistrer leur référence réelle, qualifier la version livrable et vérifier la cible de rollback avant déploiement. En cas de changement de périmètre institutionnel, appliquer uniquement la décision explicitement validée et préserver le registre commercial.
+4. Notifier la production seulement après preuve d'origine stable et correspondance de la révision livrée. Les vérifications automatiques de production restent séparées.
