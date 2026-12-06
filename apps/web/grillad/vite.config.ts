@@ -16,3 +16,5 @@ export default defineConfig(({mode})=>{
  if(pagesRelease){const sha=process.env.CF_PAGES_COMMIT_SHA??'';writeFileSync(resolve(dist,'grillad-release.json'),JSON.stringify({commit:/^[a-f0-9]{40}$/.test(sha)?sha:null,first_use:firstUse==='true'})+'\n');}
  }}]};
 });
+
+// Request native Cloudflare Pages release of the qualified first-use profile, 2026-12-06.
