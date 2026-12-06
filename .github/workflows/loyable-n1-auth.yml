@@ -64,6 +64,35 @@ jobs:
           supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
           supabase status -o env > "$RUNNER_TEMP/loyable-local.env"
           chmod 600 "$RUNNER_TEMP/loyable-local.env"
+      - name: Configure bounded GoTrue PostgreSQL connection reuse (local CI only)
+        run: |
+          set -euo pipefail
+          auth=supabase_auth_loyable-n1-ci
+          test "$(docker inspect --format '{{.Name}}' "$auth")" = "/$auth"
+          docker inspect --format 'local Auth image={{.Config.Image}}' "$auth"
+          # Known upstream local CLI pool issue: supabase/auth#2831, supabase/cli#6981.
+          # Only the disposable Auth container is touched; never modify hosted config.
+          docker logs "$auth" 2>&1 | python3 -c 'import sys,json; rows=[]; exec("for line in sys.stdin:\n try:\n  j=json.loads(line);\n  if \"limit_max_idle_conns\" in j: rows.append({k:j[k] for k in (\"limit_max_idle_conns\",\"limit_max_open_conns\") if k in j})\n except (ValueError,TypeError): pass"); print("LOYABLE_AUTH_POOL_BEFORE",rows[-1] if rows else "startup limits unavailable")'
+          docker exec -u 0 "$auth" sh -ec '
+            for key in GOTRUE_DB_MAX_IDLE_POOL_SIZE GOTRUE_DB_MAX_POOL_SIZE; do
+              if printenv "$key" >/dev/null 2>&1; then
+                test "$(printenv "$key")" = 20 || { echo "Unexpected explicit pool configuration"; exit 1; }
+              fi
+            done
+            if test -f .env && grep -Eq "^[[:space:]]*(export[[:space:]]+)?GOTRUE_DB_MAX_(IDLE_)?POOL_SIZE[[:space:]]*=" .env; then
+              echo "Existing pool configuration requires review"; exit 1
+            fi
+            umask 022
+            printf "\nGOTRUE_DB_MAX_IDLE_POOL_SIZE=20\nGOTRUE_DB_MAX_POOL_SIZE=20\n" >> .env
+          '
+          restart_at="$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)"
+          docker restart "$auth" >/dev/null
+          for attempt in $(seq 1 60); do
+            if test "$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$auth")" = healthy; then break; fi
+            sleep 1
+          done
+          test "$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$auth")" = healthy
+          docker logs --since "$restart_at" "$auth" 2>&1 | python3 -c 'import sys,json; rows=[]; exec("for line in sys.stdin:\n try:\n  j=json.loads(line);\n  if \"limit_max_idle_conns\" in j: rows.append({k:j[k] for k in (\"limit_max_idle_conns\",\"limit_max_open_conns\") if k in j})\n except (ValueError,TypeError): pass"); assert rows and rows[-1].get("limit_max_idle_conns")==20 and rows[-1].get("limit_max_open_conns")==20, "Auth pool not verified"; print("LOYABLE_AUTH_POOL_CONFIG_PASS",rows[-1])'
       - name: Apply isolated candidate and test real Auth REST
         run: |
           set -euo pipefail
@@ -80,6 +109,22 @@ jobs:
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n3/storage.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
+          # Collect numeric-only socket counts under the unchanged bulk workload.
+          metrics="$RUNNER_TEMP/loyable-auth-timewait.txt"
+          : > "$metrics"
+          (
+            while true; do
+              docker exec supabase_auth_loyable-n1-ci cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | awk '$3 ~ /:1538$/ && $4=="06" {n++} END {print n+0}' >> "$metrics"
+              sleep 2
+            done
+          ) &
+          sampler=$!
+          finish_metrics() {
+            kill "$sampler" 2>/dev/null || true
+            wait "$sampler" 2>/dev/null || true
+            awk 'BEGIN{max=0} {if($1>max)max=$1} END{printf "LOYABLE_AUTH_TCP_TIMEWAIT samples=%d max=%d\\n",NR,max}' "$metrics"
+          }
+          trap finish_metrics EXIT
           LOYABLE_VISUAL_DIR="$RUNNER_TEMP/loyable-documents-fixture" LOYABLE_REAL_BROWSER=1 LOYABLE_TEST_TLS_KEY="$RUNNER_TEMP/loyable-ci.key" LOYABLE_TEST_TLS_CERT="$RUNNER_TEMP/loyable-ci.crt" node docs/loyable/qualification/n1-auth/local-test.mjs
       - name: Preserve synthetic receipt and discharge visuals
         if: always() && matrix.phase == 'browser'
@@ -94,6 +139,13 @@ jobs:
         run: |
           if docker inspect supabase_auth_loyable-n1-ci >/dev/null 2>&1; then
             docker logs supabase_auth_loyable-n1-ci 2>&1 | python3 -c 'import sys,json,collections; c=collections.Counter(); exec("for line in sys.stdin:\n try:\n  j=json.loads(line); s=j.get(\"status\"); l=j.get(\"level\"); c[(str(s) if str(s).isdigit() else \"unknown\", l if l in (\"error\",\"fatal\",\"warn\",\"warning\") else \"other\")]+=1\n except (ValueError,AttributeError): pass"); print("GoTrue status/level counts:", dict(c))'
+          fi
+      - name: Classify local Auth failure causes without raw logs
+        if: failure()
+        run: |
+          if docker inspect supabase_auth_loyable-n1-ci >/dev/null 2>&1; then
+            docker logs supabase_auth_loyable-n1-ci 2>&1 | python3 -c 'import sys,json,collections; c=collections.Counter(); patterns={"ephemeral_port_exhaustion":"cannot assign requested address","db_connection_limit":"too many connections","connection_refused":"connection refused","deadline":"deadline exceeded","db_connection_failure":"failed to connect","query_error":"unable to fetch records"}; exec("for line in sys.stdin:\n try:\n  j=json.loads(line);\n  if j.get(\"level\") in (\"error\",\"fatal\") or j.get(\"status\")==500:\n   s=str(j.get(\"error\",\"\")).lower()+str(j.get(\"msg\",\"\")).lower(); found=[k for k,v in patterns.items() if v in s]; c.update(found or [\"unclassified\"])\n except (ValueError,TypeError): pass"); print("LOYABLE_AUTH_ERROR_CATEGORIES",dict(c))'
+            docker stats --no-stream --format '{{.Name}} CPU={{.CPUPerc}} MEM={{.MemUsage}} PIDS={{.PIDs}}' supabase_auth_loyable-n1-ci supabase_db_loyable-n1-ci
           fi
       - name: Stop only local stack
         if: always()
