@@ -26,15 +26,7 @@ CREATE OR REPLACE FUNCTION naxa_control_private.client_grillad_reserve(p_id uuid
  SET search_path TO 'pg_catalog'
 AS $function$
 begin
- if naxa_control_private.operator_role() is distinct from 'administrator' or (auth.jwt()->>'aal' is distinct from 'aal2' and not naxa_control_private.staff_password_session(auth.uid(),case when auth.jwt()->>'session_id' ~ '^[0-9a-fA-F-]{36} then raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';end if;
- if p_id is null or p_phone is null or p_phone !~ '^[+][1-9][0-9]{7,14}$' or length(coalesce(btrim(p_org),'')) not between 2 and 160 or length(coalesce(btrim(p_site),'')) not between 2 and 160 or length(coalesce(btrim(p_note),'')) not between 15 and 500 or not exists(select 1 from famille_core.plans p join famille_core.applications a on a.id=p.app_id where a.code='grillad' and a.status in ('active','planned') and p.code=p_plan and p.status='active' and p.code in ('grillad_access_month','grillad_access_year','grillad_premium_month','grillad_premium_year')) then raise exception 'CONTROL_INVALID_CLIENT' using errcode='22023';end if;
- perform pg_advisory_xact_lock(hashtextextended('control-client:'||p_phone,0));
- if exists(select 1 from auth.users u where ltrim(u.phone,'+')=ltrim(p_phone,'+')) then raise exception 'CONTROL_EXISTING_IDENTITY_REVIEW' using errcode='42501';end if;
- insert into naxa_control_private.client_provision_requests(id,actor,phone,organization_name,site_name,plan_code,identity_note,state) values(p_id,auth.uid(),p_phone,btrim(p_org),btrim(p_site),p_plan,btrim(p_note),'reserved');
- insert into naxa_control_private.action_log(actor,action_code,target,reason) values(auth.uid(),'client.grillad.reserve',p_id,'Verified identity and customer consent attested by administrator');
- return true;
-end $function$
- then (auth.jwt()->>'session_id')::uuid else null end)) then raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';end if;
+ if naxa_control_private.operator_role() is distinct from 'administrator' or (auth.jwt()->>'aal' is distinct from 'aal2' and not naxa_control_private.staff_password_session(auth.uid(),case when auth.jwt()->>'session_id' ~ '^[0-9a-fA-F-]{36}$' then (auth.jwt()->>'session_id')::uuid else null end)) then raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';end if;
  if p_id is null or p_phone is null or p_phone !~ '^[+][1-9][0-9]{7,14}$' or length(coalesce(btrim(p_org),'')) not between 2 and 160 or length(coalesce(btrim(p_site),'')) not between 2 and 160 or length(coalesce(btrim(p_note),'')) not between 15 and 500 or not exists(select 1 from famille_core.plans p join famille_core.applications a on a.id=p.app_id where a.code='grillad' and a.status in ('active','planned') and p.code=p_plan and p.status='active' and p.code in ('grillad_access_month','grillad_access_year','grillad_premium_month','grillad_premium_year')) then raise exception 'CONTROL_INVALID_CLIENT' using errcode='22023';end if;
  perform pg_advisory_xact_lock(hashtextextended('control-client:'||p_phone,0));
  if exists(select 1 from auth.users u where ltrim(u.phone,'+')=ltrim(p_phone,'+')) then raise exception 'CONTROL_EXISTING_IDENTITY_REVIEW' using errcode='42501';end if;
@@ -50,14 +42,7 @@ CREATE OR REPLACE FUNCTION naxa_control_private.client_grillad_status(p_id uuid)
  SET search_path TO 'pg_catalog'
 AS $function$
 begin
- if naxa_control_private.operator_role() is distinct from 'administrator' or (auth.jwt()->>'aal' is distinct from 'aal2' and not naxa_control_private.staff_password_session(auth.uid(),case when auth.jwt()->>'session_id' ~ '^[0-9a-fA-F-]{36} then
-  raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';
- end if;
- return coalesce((select r.state from naxa_control_private.client_provision_requests r
-  where r.id=p_id and r.actor=auth.uid()),'not_found');
-end
-$function$
- then (auth.jwt()->>'session_id')::uuid else null end)) then
+ if naxa_control_private.operator_role() is distinct from 'administrator' or (auth.jwt()->>'aal' is distinct from 'aal2' and not naxa_control_private.staff_password_session(auth.uid(),case when auth.jwt()->>'session_id' ~ '^[0-9a-fA-F-]{36}$' then (auth.jwt()->>'session_id')::uuid else null end)) then
   raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';
  end if;
  return coalesce((select r.state from naxa_control_private.client_provision_requests r
@@ -100,10 +85,7 @@ AS $function$
  and (
   (p.state='ready' and (auth.jwt()->>'aal'='aal2' or (auth.jwt()->>'aal'='aal1' and o.role_code in ('commercial','technical','brand_ambassador'))))
   or (p.user_id is null and u.raw_app_meta_data->>'control_password_managed' is distinct from 'true' and auth.jwt()->>'aal'='aal2')
-  or (auth.jwt()->>'aal'='aal1' and naxa_control_private.staff_password_session(auth.uid(),case when auth.jwt()->>'session_id' ~ '^[0-9a-fA-F-]{36}
- )
-$function$
- then (auth.jwt()->>'session_id')::uuid else null end))
+  or (auth.jwt()->>'aal'='aal1' and naxa_control_private.staff_password_session(auth.uid(),case when auth.jwt()->>'session_id' ~ '^[0-9a-fA-F-]{36}$' then (auth.jwt()->>'session_id')::uuid else null end))
  )
 $function$;
 
@@ -114,13 +96,7 @@ CREATE OR REPLACE FUNCTION naxa_control_private.password_status()
  SET search_path TO 'pg_catalog'
 AS $function$
  select jsonb_build_object('state',case when p.state='temporary' and p.expires_at<=now() then 'expired' else coalesce(p.state,case when u.raw_app_meta_data->>'control_password_managed'='true' then 'blocked' else 'legacy' end) end,
- 'mfa_required',case when auth.jwt()->>'aal'='aal1' and naxa_control_private.staff_password_session(auth.uid(),case when auth.jwt()->>'session_id' ~ '^[0-9a-fA-F-]{36}
- 'generation',p.generation)
- from naxa_control_private.operators o join auth.users u on u.id=o.user_id
- left join naxa_control_private.password_lifecycle p on p.user_id=o.user_id
- where o.user_id=auth.uid() and naxa_control_private.session_allowed() and u.raw_app_meta_data->>'app_code'='naxa-control'
-$function$
- then (auth.jwt()->>'session_id')::uuid else null end) then false else (o.role_code not in ('commercial','technical','brand_ambassador') or p.user_id is null) end,
+ 'mfa_required',case when auth.jwt()->>'aal'='aal1' and naxa_control_private.staff_password_session(auth.uid(),case when auth.jwt()->>'session_id' ~ '^[0-9a-fA-F-]{36}$' then (auth.jwt()->>'session_id')::uuid else null end) then false else (o.role_code not in ('commercial','technical','brand_ambassador') or p.user_id is null) end,
  'generation',p.generation)
  from naxa_control_private.operators o join auth.users u on u.id=o.user_id
  left join naxa_control_private.password_lifecycle p on p.user_id=o.user_id
