@@ -47,10 +47,10 @@ jobs:
               assert found and found["status"]=="completed" and found["conclusion"]=="success","Required Web job not green"
               print("Exact candidate Web evidence",run,job,"success")
           # Independent hosted recipe revision contains no application changes.
-          run=47662820299
+          run=47674910933
           for _ in range(90):
               data=get(str(run))
-              assert data.get("head_sha")=="37ec2475f69fdc353ee442df76ec6ce2535707c2", "Hosted avatar evidence SHA mismatch"
+              assert data.get("head_sha")=="3f47ff01dcaaa57a9be0b0310b14399f628a16e5", "Hosted avatar evidence SHA mismatch"
               if data.get("status")=="completed":
                   assert data.get("conclusion")=="success", "Hosted FREE/avatar qualification failed; no production change"
                   jobs=get(str(run)+"/jobs").get("jobs",[])
@@ -105,9 +105,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$PREVIOUS"
           git fetch origin work/loyable-web-kanban-20261204
           git merge-base --is-ancestor "$CANDIDATE" FETCH_HEAD
-          git merge-base --is-ancestor 37ec2475f69fdc353ee442df76ec6ce2535707c2 FETCH_HEAD
-          git diff --exit-code "$CANDIDATE" 37ec2475f69fdc353ee442df76ec6ce2535707c2 -- apps/web/loyable packages package.json package-lock.json docs/loyable/qualification/install-web-ci.sh docs/loyable/qualification/hosted-web-review.mjs
-          git diff --exit-code 37ec2475f69fdc353ee442df76ec6ce2535707c2 FETCH_HEAD -- docs/loyable/qualification/hosted-free-e2e.mjs .github/workflows/loyable-hosted-free-e2e.yml
+          git merge-base --is-ancestor 3f47ff01dcaaa57a9be0b0310b14399f628a16e5 FETCH_HEAD
+          git diff --exit-code "$CANDIDATE" 3f47ff01dcaaa57a9be0b0310b14399f628a16e5 -- apps/web/loyable packages package.json package-lock.json docs/loyable/qualification/install-web-ci.sh docs/loyable/qualification/hosted-web-review.mjs
+          git diff --exit-code 3f47ff01dcaaa57a9be0b0310b14399f628a16e5 FETCH_HEAD -- docs/loyable/qualification/hosted-free-e2e.mjs .github/workflows/loyable-hosted-free-e2e.yml
           # The immutable preview and all required jobs use the exact candidate SHA.
           # This release-control commit may only modify the workflow and continuity.
           git diff --exit-code "$CANDIDATE" FETCH_HEAD -- apps/web/loyable packages package.json package-lock.json docs/loyable/qualification/install-web-ci.sh docs/loyable/qualification/hosted-web-review.mjs
