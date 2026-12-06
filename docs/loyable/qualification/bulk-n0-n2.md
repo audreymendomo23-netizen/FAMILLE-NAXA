@@ -176,3 +176,6 @@ B7 replay — CAP35 snapshot coherence and restart, CAP36 numeric report integri
 
 
 04/12/2026 — relance B7 des recettes existantes bailleur sur work/loyable-web-kanban-20261204, après correction du parcours première souscription et création du patrimoine. Déclencheurs étendus à la branche actuelle sans modifier les tests. Données isolées; publication et vérification authentifiée hébergée restent distinctes.
+
+### Requalification de publication LOYABLE — 06/12/2026
+Rejouer ensemble le socle, les parcours natifs, Chromium, N2, la preview et les contrôles publics hébergés après publication Edge v19. Aucun changement de code métier ou de recette, aucune publication de production Web par ce registre. La recette photo authentifiée hébergée reste distincte et non attestée.

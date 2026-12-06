@@ -4,6 +4,7 @@ on:
     branches: [work/loyable-capitalisation-20261129, work/loyable-web-kanban-20261204]
     paths:
       - 'docs/loyable/qualification/hosted-backend-smoke.mjs'
+      - 'docs/loyable/qualification/bulk-n0-n2.md'
       - '.github/workflows/loyable-hosted-backend.yml'
   workflow_dispatch:
 permissions:

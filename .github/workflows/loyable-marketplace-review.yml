@@ -13,6 +13,7 @@ on:
       - '.github/workflows/loyable-marketplace-review.yml'
       - 'docs/loyable/qualification/n1-browser.mjs'
       - 'docs/loyable/qualification/hosted-web-review.mjs'
+      - 'docs/loyable/qualification/bulk-n0-n2.md'
 permissions:
   contents: read
 jobs:
