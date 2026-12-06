@@ -247,7 +247,12 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Correction humaine des segments et révisions, journal et propagation au brouillon.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "actual anonymous human speaker revisions, immutable ASR source, conflict, retry and private draft propagation"
+        }
+      ],
       "complete": false
     },
     {
@@ -255,7 +260,16 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Refus accès tiers et anonymisation; corpus multilingue et limites de précision.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "actual anonymous human speaker revisions, immutable ASR source, conflict, retry and private draft propagation"
+        },
+        {
+          "suite": "audio",
+          "marker": "canonical original-language archive cues, unknown speaker, literal source search and room/role denial"
+        }
+      ],
       "complete": false
     },
     {
