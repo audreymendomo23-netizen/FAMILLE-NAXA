@@ -1,7 +1,9 @@
 {
   "schema": 2,
-  "artifactId": null,
-  "runId": null,
-  "approved": {},
-  "note": "Previous six approved captures remain committed. JOBLY login and LOYABLE marketplace withdrawn; replacement captures require visual review of the isolated offers and owner-dashboard views."
+  "artifactId": 16007260559,
+  "runId": 47694674825,
+  "approved": {
+    "loyable": "b750c15a1d84e959a2ff8e978c88cabd3c00f298af31d80d95408cc281090282"
+  },
+  "note": "LOyable owner dashboard inspected visually, native PNG and WebP hashes and dimensions verified. Demonstration data only. JOBLY offers captured but developer issue indicator visible; reject pending clean capture."
 }

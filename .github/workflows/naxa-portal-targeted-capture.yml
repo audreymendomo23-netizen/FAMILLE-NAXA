@@ -43,6 +43,8 @@ jobs:
           NEXT_TELEMETRY_DISABLED: '1'
         run: |
           npx --yes pnpm@10.17.1 install --frozen-lockfile --ignore-scripts
+          # Runner-only Next.js UI configuration: omit development indicator from capture, not application source.
+          node --input-type=module -e "import fs from 'node:fs'; const p='next.config.mjs'; const s=fs.readFileSync(p,'utf8'); if(!s.includes('const nextConfig = {')) throw Error('Missing Next config anchor'); fs.writeFileSync(p,s.replace('const nextConfig = {','const nextConfig = { devIndicators: false,'));"
           npm run dev -- --hostname 127.0.0.1 --port 4174 > "$RUNNER_TEMP/jobly-ui.log" 2>&1 &
           for i in $(seq 1 40); do curl -fsS --max-time 4 http://127.0.0.1:4174/jobs >/dev/null && break; sleep 2; done
           curl -fsS --max-time 60 http://127.0.0.1:4174/jobs >/dev/null
