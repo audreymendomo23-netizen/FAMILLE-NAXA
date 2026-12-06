@@ -828,3 +828,7 @@ Recontrôle exhaustif des quatre campagnes dédiées du candidat 06d2ecec (47702
 
 ### Reprise de clôture — vérification des acquis et blocages inchangés
 Recontrôle exhaustif des campagnes 47702930372/47702930324/47702930414/47702930470 : 23/23 jobs SUCCESS, aucun échec ; référence technique 06d2ecec préservée. La qualification distante (origine Pages et SHA publié, comptes QA distincts), la qualification physique et les raccordements existants demeurent ouverts. Aucun nouveau code, provisionnement, rejeu, migration ou déploiement SECURITY durant cette passe. Ne pas confondre laboratoire virtuel avec qualification matérielle ou distante ; ZIPPLE hors mandat. Poursuite strictement sur les réserves existantes.
+
+
+### 6 décembre 2026 — maintien des acquis
+Laboratoire virtuel 47702930372 recontrôlé 4/4 SUCCESS ; référence des quatre campagnes dédiées 23/23 conservée. Pas de nouvelle qualification physique ou hébergée ni de changement de code ou de rejeu. Les conditions d'accès réelles et raccordements restants demeurent ouverts ; ZIPPLE hors mandat. Aucun déploiement.
