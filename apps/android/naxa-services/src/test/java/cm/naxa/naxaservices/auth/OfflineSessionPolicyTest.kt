@@ -43,4 +43,22 @@ class OfflineSessionPolicyTest {
    assertFalse(OfflineSessionPolicy.valid(wall,1000,4,wall+30000,wall+10000,11000,5))
    assertFalse(OfflineSessionPolicy.valid(wall,1000,4,wall+30000,wall+1000,200000,4))
  }
+ @Test fun fullOfflineWindowAndAllSubordinateRoles(){
+   val limit=OfflineSessionPolicy.MAX_MS
+   assertEquals(3_600_000L,limit)
+   assertTrue(OfflineSessionPolicy.valid(wall,1000,4,wall+limit,wall+limit-1,1000+limit-1,4))
+   assertFalse(OfflineSessionPolicy.valid(wall,1000,4,wall+limit,wall+limit,1000+limit,4))
+   assertFalse(OfflineSessionPolicy.valid(wall,1000,4,wall+limit,wall+limit+1,1000+limit+1,4))
+   assertFalse(OfflineSessionPolicy.valid(wall,1000,4,wall+limit+1,wall+1000,2000,4))
+   for(mode in listOf("solo","single_site_multi_workstation","multi_site_network")){
+     for(role in listOf("site_manager","workstation_manager","cashier","receptionist","hair_stylist","pressing_operator","stock_manager","accountant")){
+       val subordinate=account.copy(businessMode=mode,roleCode=role)
+       val fakeGrant=JSONObject().put("version",1).put("level","organization").put("member_id",subordinate.memberId)
+         .put("organization_id",subordinate.organizationId).put("role_code",role).put("business_mode",mode)
+         .put("session_id","jwt-session").put("site_ids",JSONArray(subordinate.activeSiteIds))
+       val paid=JSONObject(access.toString()).put("offline_scope",fakeGrant)
+       assertNull("$mode/$role must not obtain offline dashboard grant",OfflineSessionPolicy.expiresAt(session.copy(account=subordinate),paid,wall+limit,wall,"jwt-session"))
+     }
+   }
+ }
 }
