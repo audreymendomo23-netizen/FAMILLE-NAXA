@@ -19,6 +19,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 import java.net.URI
 import java.time.Instant
@@ -61,7 +62,7 @@ private fun JSONObject.bridgeTicket():NsBridgeTicket=NsBridgeTicket(nsBridgeId(g
  var tickets by remember{mutableStateOf<List<NsBridgeTicket>>(emptyList())}
  var devices by remember{mutableStateOf<List<String>>(emptyList())};var incidents by remember{mutableStateOf<List<String>>(emptyList())}
  var grants by remember{mutableStateOf<List<NsBridgeGrant>>(emptyList())}
- var playback by remember{mutableStateOf<NsBridgePlayback?>(null)}
+ var playback by remember{mutableStateOf<Pair<NsBridgeGrant,NsBridgePlayback>?>(null)}
  var chat by remember{mutableStateOf<String?>(null)}
  fun clear(){generation++;running?.cancel();running=null;busy=false;failed=false;unavailable=false;tickets=emptyList();devices=emptyList();incidents=emptyList();grants=emptyList();playback=null;chat=null}
  DisposableEffect(owner){
@@ -95,7 +96,7 @@ private fun JSONObject.bridgeTicket():NsBridgeTicket=NsBridgeTicket(nsBridgeId(g
      "forward"->{val item=requireNotNull(ticket);require(result.getString("state")=="confirmed"&&result.getString("ticket_id")==item.id);val status=result.bridgeText("status");tickets=tickets.map{if(it.id==item.id)it.copy(status=status)else it}}
      "snapshot"->{require(result.getString("state")=="linked");devices=result.bridgeRows("devices").map{it.bridgeText("label")+" · "+it.bridgeText("kind")};incidents=result.bridgeRows("incidents").map{it.bridgeText("subject")+" · "+it.bridgeText("state")}}
      "media_list"->{require(result.getString("state")=="linked");grants=result.bridgeRows("grants").map{NsBridgeGrant(nsBridgeId(it.getString("id")),nsBridgeId(it.getString("device_id")),it.bridgeText("label"),Instant.parse(it.getString("expires_at")).toEpochMilli())}}
-     "media_open"->{val expected=requireNotNull(grant);require(result.getString("state")=="authorized"&&result.getString("id")==expected.id&&result.getString("device_id")==expected.device);playback=nsBridgePlayback(result.getString("playback_url"),BuildConfig.SECURITY_MEDIA_ORIGIN,Instant.parse(result.getString("expires_at")).toEpochMilli(),System.currentTimeMillis())}
+     "media_open"->{val expected=requireNotNull(grant);require(result.getString("state")=="authorized"&&result.getString("id")==expected.id&&result.getString("device_id")==expected.device);playback=expected to nsBridgePlayback(result.getString("playback_url"),BuildConfig.SECURITY_MEDIA_ORIGIN,Instant.parse(result.getString("expires_at")).toEpochMilli(),System.currentTimeMillis())}
     }
    }catch(e:CancellationException){throw e}catch(_:Exception){if(g==generation&&foreground){failed=true;playback=null}}
    finally{if(g==generation)busy=false}
@@ -116,11 +117,32 @@ private fun JSONObject.bridgeTicket():NsBridgeTicket=NsBridgeTicket(nsBridgeId(g
    if(!configured)Text(tr("Origine média non configurée.","Media origin not configured.","Iwdi widewoo teeltaaka."))
    OutlinedButton(enabled=foreground&&!busy&&configured,onClick={execute("media_list")}){Text(tr("Charger mes autorisations","Load my grants","Heɓ yamirooje am"))}
    grants.forEach{grant->Text(grant.label);Button(enabled=foreground&&!busy&&grant.expires>System.currentTimeMillis(),onClick={execute("media_open",grant=grant)}){Text(tr("Ouvrir la lecture","Open playback","Uddit widewoo"))}}
-   playback?.let{p->key(p){
+   playback?.let{(grant,p)->key(grant.id,p){
     val context=androidx.compose.ui.platform.LocalContext.current;val view=remember{VideoView(context)}
     var active by remember{mutableStateOf(true)}
     DisposableEffect(p){onDispose{active=false;view.stopPlayback()}}
     LaunchedEffect(p){delay((p.expires-System.currentTimeMillis()).coerceAtLeast(0));active=false;view.stopPlayback();playback=null}
+    // Recheck the personal grant, without minting another playback URL or extending its lease.
+    LaunchedEffect(grant.id,p){
+     while(active){
+      delay(5000)
+      if(!active)break
+      val allowed=try{
+       if(!foreground)false else withTimeoutOrNull(4000){
+        val identity=actor
+        if(identity.requirePasswordChange||siteId !in identity.account.activeSiteIds)false else{
+         val body=JSONObject().put("p_org",nsBridgeId(identity.account.organizationId)).put("p_site",nsBridgeId(siteId))
+         val result=JSONObject(StaffRosterApi.call(identity,"rpc/ns_v1_security_media_list",body))
+         result.getString("state")=="linked"&&result.bridgeRows("grants").any{
+          nsBridgeId(it.getString("id"))==grant.id&&nsBridgeId(it.getString("device_id"))==grant.device&&
+          Instant.parse(it.getString("expires_at")).toEpochMilli()>=p.expires&&System.currentTimeMillis()<p.expires
+         }
+        }
+       }==true
+      }catch(e:CancellationException){throw e}catch(_:Exception){false}
+      if(!allowed&&active){active=false;view.stopPlayback();playback=null;failed=true;break}
+     }
+    }
     AndroidView(factory={view.apply{val controller=MediaController(context);controller.setAnchorView(this);setMediaController(controller);setOnPreparedListener{if(active&&foreground&&System.currentTimeMillis()<p.expires)start() else stopPlayback()};setOnErrorListener{_,_,_->if(active){failed=true;playback=null};true};setVideoURI(Uri.parse(p.url))}},modifier=Modifier.fillMaxWidth().height(220.dp))
     OutlinedButton(onClick={active=false;view.stopPlayback();playback=null}){Text(tr("Arrêter","Stop","Dartin"))}
    }}
