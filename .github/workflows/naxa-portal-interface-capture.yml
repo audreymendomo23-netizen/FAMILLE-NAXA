@@ -1,0 +1,58 @@
+name: NAXA Portal — authentic interface capture
+on:
+  push:
+    branches: [work/naxa-portal-video-reference-20261206]
+    paths:
+      - 'apps/web/naxa-portal/capture-apps.cjs'
+      - 'apps/web/naxa-portal/capture-sources.json'
+      - '.github/workflows/naxa-portal-interface-capture.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d30a504ab48f974bf97b611ee8ecb8d25b7766d5
+          path: _capture/bootik
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ecd775ce8df6465c6f66a4473ec2ecfd51816153
+          path: _capture/cotiz
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install portal tools
+        working-directory: apps/web/naxa-portal
+        run: npm install --no-audit --no-fund
+      - name: Build local demos without credentials
+        run: |
+          set +e
+          for app in naxa-services naxa-security; do
+            (cd "apps/web/$app" && npm install --no-audit --no-fund && npm run build)
+          done
+          for app in bootik cotiz; do
+            (cd "_capture/$app/apps/web/$app" && npm install --no-audit --no-fund && npm run build)
+          done
+          exit 0
+      - run: npm install --prefix "$RUNNER_TEMP/portal-browser" --no-save --ignore-scripts playwright@1.51.1
+      - run: node "$RUNNER_TEMP/portal-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Capture authentic interfaces (public or offline local only)
+        working-directory: apps/web/naxa-portal
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/portal-browser/node_modules/playwright
+        run: node capture-apps.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naxa-interface-candidates
+          path: apps/web/naxa-portal/capture-proof
+          if-no-files-found: error

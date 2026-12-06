@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "slug": "loyable",
+      "kind": "public-entry",
+      "url": "https://loyable-r0g.pages.dev/marketplace",
+      "required": [
+        "Votre prochain logement commence ici",
+        "Aucun logement correspondant"
+      ]
+    },
+    {
+      "slug": "jobly",
+      "kind": "public-entry",
+      "url": "https://jobly-c0651.vercel.app/",
+      "required": [
+        "Connexion",
+        "Mot de passe"
+      ]
+    },
+    {
+      "slug": "widemeet",
+      "kind": "public-entry",
+      "url": "https://widemeet.pages.dev/",
+      "required": [
+        "Vos réunions, sans frontières",
+        "Nouvelle réunion"
+      ]
+    },
+    {
+      "slug": "grillad",
+      "kind": "public-entry",
+      "url": "https://grillad.pages.dev/",
+      "required": [
+        "GRILLAD",
+        "Connexion"
+      ]
+    },
+    {
+      "slug": "zipple",
+      "kind": "public-entry",
+      "url": "https://d4b84e2d.naxa-zipple.pages.dev/",
+      "required": [
+        "Servez mieux",
+        "Accès professionnel sécurisé"
+      ],
+      "revision": "cfba816ce6818b067c73aa3528c333dd6038c82f"
+    },
+    {
+      "slug": "naxa-services",
+      "kind": "local-preview",
+      "root": ".",
+      "app": "naxa-services",
+      "required": [
+        "APERÇU LOCAL"
+      ],
+      "click": "Ouvrir l'aperçu des pages ERP",
+      "path": "/"
+    },
+    {
+      "slug": "naxa-security",
+      "kind": "local-preview",
+      "root": ".",
+      "app": "naxa-security",
+      "required": [
+        "Video Wall"
+      ],
+      "path": "/#/B2.01"
+    },
+    {
+      "slug": "bootik",
+      "kind": "local-entry",
+      "root": "_capture/bootik",
+      "app": "bootik",
+      "required": [
+        "BOOTIK",
+        "Mot de passe"
+      ],
+      "path": "/",
+      "revision": "d30a504ab48f974bf97b611ee8ecb8d25b7766d5"
+    },
+    {
+      "slug": "cotiz",
+      "kind": "local-entry",
+      "root": "_capture/cotiz",
+      "app": "cotiz",
+      "required": [
+        "Coti",
+        "Mot de passe"
+      ],
+      "path": "/",
+      "revision": "ecd775ce8df6465c6f66a4473ec2ecfd51816153"
+    }
+  ],
+  "missing": [
+    {
+      "slug": "naxa",
+      "reason": "No verified current public route or local web source in reviewed repository."
+    },
+    {
+      "slug": "naxa-hotel",
+      "reason": "Reviewed web source is a scaffold."
+    },
+    {
+      "slug": "kiosko",
+      "reason": "Reviewed web source is a scaffold."
+    },
+    {
+      "slug": "campus237",
+      "reason": "Reviewed web source is a scaffold."
+    }
+  ]
+}
