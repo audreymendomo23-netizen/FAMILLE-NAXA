@@ -562,7 +562,7 @@ private fun NaxaServicesRoot(
         CompositionLocalProvider(LocalConfiguration provides appConfiguration, androidx.compose.ui.platform.LocalContext provides localizedContext) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 Box(
-                    Modifier.fillMaxSize().pointerInput(lightTheme, preferences.flashlightEnabled()) {
+                    Modifier.fillMaxSize().testTag("ns-route-"+route).pointerInput(lightTheme, preferences.flashlightEnabled()) {
                         awaitPointerEventScope {
                             while (true) {
                                 val event = awaitPointerEvent(PointerEventPass.Final)
@@ -1151,7 +1151,7 @@ private fun ErpScreen(
                 if (canAccessRoute(AppRoute.CASH, roleCode)) {
                     NavigationBarItem(selected = route == AppRoute.CASH, onClick = { onNavigate(AppRoute.CASH) }, icon = { Text("₣") }, label = { Text(stringResource(R.string.nav_cash)) })
                 }
-                NavigationBarItem(selected = route == AppRoute.MENU, onClick = { onNavigate(AppRoute.MENU) }, icon = { Text("•••") }, label = { Text(stringResource(R.string.nav_more)) })
+                NavigationBarItem(modifier = Modifier.testTag("ns-nav-menu"), selected = route == AppRoute.MENU, onClick = { onNavigate(AppRoute.MENU) }, icon = { Text("•••") }, label = { Text(stringResource(R.string.nav_more)) })
             }
         },
         snackbarHost = {
@@ -2858,7 +2858,7 @@ private fun ModuleContent(modifier: Modifier, spec: ModuleSpec, onNavigate: (App
 @Composable
 private fun ModuleMenu(modifier: Modifier, roleCode: String, activityProfile: String?, onNavigate: (AppRoute) -> Unit, onLogout: () -> Unit,offlineLocal:Boolean) {
     val visibleModules = visibleModuleSpecs(roleCode, activityProfile).filter { !offlineLocal || it.route in offlineLocalRoutes }
-    LazyColumn(modifier.fillMaxSize().padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    LazyColumn(modifier.testTag("ns-module-menu").fillMaxSize().padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             Spacer(Modifier.height(12.dp))
             Text(stringResource(R.string.all_modules), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
