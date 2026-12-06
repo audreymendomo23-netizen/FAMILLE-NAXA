@@ -1,7 +1,38 @@
 # NAXA SERVICES — Reprise CTO, 03/12/2026
 
-## REGISTRE DE REPRISE PRIORITAIRE — 06/12/2026 (prévaut sur les anciens relevés)
-Mandat actif exclusivement B1-02 à B1-07. Ne pas recommencer les preuves acquises : vérifier leur applicabilité au SHA candidat ; réexécuter uniquement si régression, changement de périmètre ou exigence de qualification exacte. Rôles : Principal Offline-First Systems Architect, Senior Android Security Engineer, Principal QA E2E Automation Engineer et Supabase Security Architect ; DevOps Pages en parallèle, sans bloquer QA.
+## MANDAT ACTIF PRIORITAIRE — 06/12/2026 (prévaut sur TOUS les anciens mandats/relevés)
+
+**Périmètre : exclusivement NAXA SERVICES, les 19 lots métier M01–M19 simultanément.** L'ancien mandat limité à B1-02–B1-07 est historique et ne limite plus les recettes métier autorisées. Rôle permanent : Lead ERP E2E Qualification & Defect Resolution Engineer. Ne pas ajouter de fonctionnalités ni alourdir l'application. Corriger uniquement les anomalies démontrées dans les parcours existants ; pas de déploiement, migration, publication APK, modification main, dépense ou activation reportée sans autorisation distincte.
+
+### Protocole obligatoire de chaque reprise
+1. Lire ce registre, le [registre des 19 bulks](NAXA_SERVICES_METIER_E2E_BULKS_2026-12-06.md), et les résultats CI exacts avant de modifier du code.
+2. Recenser les interactions élémentaires existantes, par plateforme et par rôle, distinguer les recettes NON LANCÉES/ABSENTES, EN FILE, EN COURS, PASS, FAIL PRODUIT, FAIL RECETTE/INFRA et BLOQUÉES EXTERNES. Ne pas assimiler un lot lancé à toutes ses interactions testées.
+3. Lancer en bulk toutes les recettes automatisables disponibles non lancées, compléter les scénarios manquants sur le périmètre existant, sans dupliquer les runs actifs de même périmètre et SHA.
+4. Identifier les causes sur preuves, corriger les défauts indépendants simultanément, relancer les recettes impactées et la non-régression. Ne jamais affaiblir les assertions pour obtenir le vert.
+5. Exiger interface réelle + résultat métier + confirmation/persistance serveur et contrôle des refus lorsque pertinent. Distinguer navigation, contrats, simulation, E2E isolé, E2E hébergé et tests physiques.
+6. Actualiser les preuves, réserves et prochains points dans les deux registres à chaque passe. Objectif : zéro recette métier automatisable non lancée, puis zéro défaut confirmé non corrigé. Les CI déclenchées poursuivent leur cycle sur GitHub ; aucune exécution autonome de l'assistant entre deux reprises n'est garantie.
+
+### Point de reprise vérifié — 06/12/2026
+| Campagne | Run GitHub Actions | Résultat au dernier contrôle |
+|---|---|---|
+| Navigation hébergée et lectures métier, deux comptes | 47678602285 | SUCCESS 34/34 ouvertures, 2/2 comptes, rapports/postes/appareils/FAQ, aucun HTTP inattendu |
+| Replay métier isolé antérieur | 47677731198 | SUCCESS 39/39 cycles activité × architecture et scénarios métier associés |
+| Gate technique antérieur | 47677731621 et 47678262878 | 13/13 jobs SUCCESS pour chaque run, distinct des recettes exhaustives |
+| Création rendez-vous et demande support | 47678262866 | Deux scénarios PASS avec reçu appliqué et ligne durable ; campagne globale FAILURE M03 timeout |
+| Replay diagnostic catalogue | 47679478364 | IN_PROGRESS, job 146176937682 |
+| Replay enrichi ticket pressing dépôt → retrait | 47679833520 | IN_PROGRESS, job 146178057715 |
+| Android natif UI deux comptes + rotation 8 caractères dédiée | 47679397941 | IN_PROGRESS, job 146176684973 |
+| Gate candidat | 47679478317 | 12/13 SUCCESS, Android job 146176937849 IN_PROGRESS |
+| Reboot/PWA candidat | 47679478200 | PWA SUCCESS, reboot job 146176936615 IN_PROGRESS |
+| Matrice de qualification candidat | 47679833377 | IN_PROGRESS, job 146178056912 |
+
+### Réserves à conserver visibles
+Les 19 lots sont engagés, pas intégralement qualifiés. Couverture atomique et native exhaustive encore ouverte ; écritures hébergées non lancées (garde lecture/navigation sur les deux comptes de recette autorisés), mutations métier sur Supabase jetable uniquement. Test physique GPS/caméra et impression, notifications fournisseur et paiements réels, concordance exacte Cloudflare, ainsi que fonctions V1.1 reportées : ne pas les déclarer prouvés. Aucun score global artificiel. Aucun identifiant secret dans les journaux ou documents.
+
+---
+
+## REGISTRE HISTORIQUE B1 — 06/12/2026 (preuves conservées, mandat remplacé)
+Mandat historique exclusivement B1-02 à B1-07. Ne pas recommencer les preuves acquises : vérifier leur applicabilité au SHA candidat ; réexécuter uniquement si régression, changement de périmètre ou exigence de qualification exacte. Rôles : Principal Offline-First Systems Architect, Senior Android Security Engineer, Principal QA E2E Automation Engineer et Supabase Security Architect ; DevOps Pages en parallèle, sans bloquer QA.
 
 ### Critères intégralement verts (périmètre historique qualifié)
 | Critère | Statut | Preuve de qualification individuelle |
