@@ -58,5 +58,7 @@ jobs:
           git add -- apps/web/naxa-portal/media/device-screens/ apps/web/naxa-portal/device-showcases.json
           if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
           git commit -m 'feat(portal): import reviewed native device screenshots'
+          git fetch origin "$branch"
+          if [[ "$(git rev-parse FETCH_HEAD)" != "$(git rev-parse HEAD^)" ]]; then echo 'Branch advanced; reviewed media must be imported on the latest revision'; exit 1; fi
           git push origin "HEAD:refs/heads/$branch"
           gh workflow run naxa-portal-ci.yml --ref "$branch"
