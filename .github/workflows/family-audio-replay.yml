@@ -182,7 +182,7 @@ jobs:
           echo "WM_ASR_MODEL=$RUNNER_TEMP/wm-asr-model" >> "$GITHUB_ENV"
       - name: Verify real offline ASR independently before product Replay
         id: asr_preflight
-        run: node scripts/widemeet/asr-preflight.mjs
+        run: WM_BULK_RECEIPTS="$RUNNER_TEMP/wm-audio-receipts.jsonl" node scripts/widemeet/product-bulk-capture.mjs audio asr-preflight.mjs
       - name: Exercise actual consent-driven WideMeet Egress with private quarantine
         if: ${{ !cancelled() && steps.asr_prepare.outcome == 'success' }}
         run: |

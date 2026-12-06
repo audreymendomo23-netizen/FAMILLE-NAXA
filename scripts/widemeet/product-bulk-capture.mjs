@@ -4,7 +4,7 @@ import {createInterface} from "node:readline";
 import {fileURLToPath} from "node:url";
 import assert from "node:assert/strict";
 const [suite,entry]=process.argv.slice(2);
-assert.ok(({replay:["replay.mjs"],sfu:["media-replay.mjs","media-product-replay.mjs"],audio:["media-replay.mjs","media-product-replay.mjs"],support:["support-media-replay.mjs"],storage:["b6-storage-replay.mjs"]})[suite]?.includes(entry));
+assert.ok(({replay:["replay.mjs"],sfu:["media-replay.mjs","media-product-replay.mjs"],audio:["media-replay.mjs","media-product-replay.mjs","asr-preflight.mjs"],support:["support-media-replay.mjs"],storage:["b6-storage-replay.mjs"]})[suite]?.includes(entry));
 const entries=Array.from({length:7},(_,i)=>JSON.parse(readFileSync(new URL("./qualification-wave-0"+(i+1)+".json",import.meta.url),"utf8")).entries).flat();
 const expected=new Set(entries.flatMap(e=>(e.markers||[]).filter(m=>m.suite===suite).map(m=>m.marker)));
 const out=process.env.WM_BULK_RECEIPTS,sha=process.env.GITHUB_SHA;
