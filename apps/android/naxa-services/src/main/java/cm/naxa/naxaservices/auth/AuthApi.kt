@@ -70,6 +70,8 @@ data class ProvisionedAccess(
     val roleCode: String
 )
 
+data class StaffAccessB1(val id:String,val displayName:String,val roleCode:String,val status:String)
+
 data class RecoveryRequestItem(
     val id: String,
     val requestedAt: String,
@@ -591,6 +593,22 @@ class AuthApi(private val context: Context) {
                 throw AuthApiException("Réponse de réinitialisation incomplète.")
             }
         }
+    }
+
+    suspend fun listStaffB1(accessToken:String):List<StaffAccessB1> {
+        val response=request(JSONObject().put("action","list_staff_b1").put("app_code","naxa-services"),accessToken)
+        val members=response.optJSONArray("members") ?: throw AuthApiException("Liste collaborateurs invalide.")
+        return (0 until members.length()).map { index ->
+            val row=members.getJSONObject(index)
+            StaffAccessB1(row.getString("id"),row.getString("display_name"),row.getString("role_code"),row.getString("status")).also {
+                if(runCatching { UUID.fromString(it.id).toString()==it.id }.getOrDefault(false).not() || it.displayName.isBlank() || it.roleCode.isBlank() || it.roleCode=="promoter" || it.status !in setOf("active","suspended")) throw AuthApiException("Liste collaborateurs invalide.")
+            }
+        }
+    }
+
+    suspend fun suspendStaffB1(accessToken:String,memberId:String) {
+        val result=request(JSONObject().put("action","suspend_staff_b1").put("app_code","naxa-services").put("member_id",memberId),accessToken)
+        if(!result.optBoolean("suspended",false)) throw AuthApiException("Désactivation non confirmée.")
     }
 
     suspend fun revokeDevice(accessToken: String, installationId: String, accountId: String? = null) {
