@@ -1,0 +1,28 @@
+name: GRILLAD — native first-use contract
+on:
+  push:
+    branches: [work/naxa-control-20261203]
+    paths: ['docs/naxa-control/integration/grillad-first-use/**','.github/workflows/grillad-native-first-use-contract.yml']
+permissions:
+  contents: read
+jobs:
+  native-contract:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: grillad_native_contract
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: grillad_native_contract
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qualify exact native hook candidates against hosted column and function contracts
+        run: psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/grillad-first-use/native-contract-fixture.sql -f docs/naxa-control/integration/grillad-first-use/guard.sql -f docs/naxa-control/integration/grillad-first-use/native-hooks.sql -f docs/naxa-control/integration/grillad-first-use/native-contract-assertions.sql
