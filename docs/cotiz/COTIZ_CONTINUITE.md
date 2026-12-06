@@ -1025,3 +1025,7 @@ Recontrôle de [47710645785](https://github.com/audreymendomo23-netizen/FAMILLE-
 
 ### 72.19 — Reprise de l'existant et maintien des preuves
 [47710645785](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47710645785) : 8/8 SUCCESS au contrôle direct. Aucun nouveau delta ni rejeu, conserver les preuves Web 22/22 et Android historiques. Renforcement SQL QR non appliqué (blocage d'écriture antérieur), expiration à la reprise native non démontrée ; DRAW officiel et qualification hébergée/raccordements ouverts. Registre strict 0 V/42 J/6 R sur 48 lots inchangé. Aucun changement métier, activation ou migration.
+
+
+### 72.19 — Qualification terminale de la révocation ciblée, 7 décembre 2026
+[47713352253](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47713352253) sur 1de34e7b15d9ecbbf49933b5530248202a1042d0 désormais COMPLETED/SUCCESS 8/8, sans échec. Preuve E11 Chromium 22/22 historique de cette campagne conservée (artefact 16013818792 déjà relu §72.18). Révocation de deux partages distincts, conservation du courant quand ancien révoqué, consentement et expiration Web qualifiés. Aucun nouveau code ou rejeu COTIZ : capitaliser sur ce candidat et réutiliser les modules existants plutôt que multiplier les variantes QR. Échéance native au retour de veille, cible hébergée, DRAW officiel et raccordements métier existants restent ouverts. Registre 48 lots 0 V/42 J/6 R inchangé ; aucune migration ni activation/production.
