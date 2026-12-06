@@ -1216,7 +1216,12 @@ fun LivechatContent(modifier: Modifier, repository: NaxaServicesLocalRepository,
                         localizedLabel("Comment suivre une échéance d’abonnement ?","How do I track a subscription due date?","No rewindirtee ñalnde abonman?") to localizedLabel("Consultez Abonnements et vérifiez le statut et l’échéance affichés. Une demande de paiement ne vaut pas confirmation. Contactez le support en cas d’écart.","Open Subscriptions and check the displayed status and due date. A payment request is not confirmation. Contact support if there is a discrepancy.","Uddit Abonman, ƴeewto ngonka e ñalnde. Ɗaɓɓitannde yoɓde wonaa tabbitinol. Jokkondir e ballal so ena woodi ceertu.")
                     )
                     var expandedFaq by rememberSaveable { mutableStateOf(-1) }
-                    faq.forEachIndexed { index, (question, answer) ->
+                    var faqQuery by rememberSaveable { mutableStateOf("") }
+                    OutlinedTextField(faqQuery, { faqQuery = it; expandedFaq = -1 }, Modifier.fillMaxWidth(), label = { Text(localizedLabel("Rechercher une question","Search questions","Yiylo naamnal")) }, singleLine = true)
+                    val matches = faq.withIndex().filter { (_, pair) -> (pair.first + " " + pair.second).contains(faqQuery.trim(), ignoreCase = true) }
+                    if (matches.isEmpty()) Text(localizedLabel("Aucune question trouvée.","No matching questions.","Alaa naamnal heɓaande."), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    matches.forEach { (index, pair) ->
+                        val (question, answer) = pair
                         OutlinedButton(onClick = { expandedFaq = if (expandedFaq == index) -1 else index }, modifier = Modifier.fillMaxWidth()) { Text(question) }
                         if (expandedFaq == index) Text(answer, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
