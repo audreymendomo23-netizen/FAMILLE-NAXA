@@ -14,7 +14,7 @@ end
 $guard$;
 select cron.schedule('ns-attendance-inventory-observe-b1','*/15 * * * *',
  $job$select count(*) as bounded_candidate_count from public.ns_attendance_orphan_candidates(100);$job$);
-select cron.alter_job(jobid:=jobid,active:=false) from cron.job where jobname='ns-attendance-inventory-observe-b1';
+select cron.alter_job(job_id:=jobid,active:=false) from cron.job where jobname='ns-attendance-inventory-observe-b1';
 do $verify$
 begin
  if (select count(*) from cron.job where jobname='ns-attendance-inventory-observe-b1' and not active)<>1 then
