@@ -11,6 +11,7 @@ const fixture="LY-E55CCA703FF1",siteName="NAXA TEST E2E",unitName="TEST E2E 01";
 const evidence=[],blocked=new Set(),visualCaptures=[];
 const record=(name,detail={})=>evidence.push({name,...detail});
 let stage="preflight",browser,context,verified=false,siteId,unitId;
+let portfolioFailureGate=null;
 const pass=(name,detail={})=>{evidence.push({name,status:"pass",...detail});console.log("PASS "+name)};
 const check=(v)=>assert.ok(v);
 const api=async(page,action,body={})=>page.evaluate(async({action,body})=>{const r=await fetch("/session/"+action,{method:"POST",credentials:"same-origin",cache:"no-store",redirect:"error",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,action,app_code:"loyable"})});return {status:r.status,value:await r.json().catch(()=>null)}},{action,body});
@@ -22,7 +23,7 @@ try{
  stage="fixture secret";const password=process.env.LOYABLE_E2E_PASSWORD;check(password&&password.length>=10);
  stage="launch";const {chromium}=await import("playwright");browser=await chromium.launch({headless:true});context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:"block",locale:"fr-FR"});const page=await context.newPage();page.setDefaultTimeout(15000);
  const safeReads=new Set(["list","bulk_list","architecture_status","architecture_members","supervision_tasks","n5_listing_list","n5_maintenance_inbox","n6_owner_decision_history","n6_owner_insights","n5_provider_search","draft_allowance","n6_camera_inventory","n6_gateway_list","n6_camera_pending","n6_notification_list","n6_support_list","owner_profile_get","n5_marketplace_search","n5_mission_list","n5_conversation_list","n5_camera_list","n6_tenant_archive"]);
- await context.route("**/*",async route=>{const req=route.request(),u=new URL(req.url());if(["GET","HEAD","OPTIONS"].includes(req.method()))return route.continue();if(req.method()!=="POST"||u.origin!==base||!u.pathname.startsWith("/session/"))return route.abort();let q;try{q=req.postDataJSON()}catch{return route.abort()}const action=u.pathname.split("/").pop();if(q?.app_code!=="loyable"||q.action!==action)return route.abort();if(action==="login"&&q.identifier===fixture&&!verified)return route.continue();if(action==="refresh"||action==="logout")return route.continue();if(!verified)return route.abort();if(["billing_status","landlord_qr_status","tenant_list"].includes(action))return route.continue();if(action==="property_workspace"&&(safeReads.has(q.operation)||(q.operation==="n6_notification_preferences"&&q.input&&Object.keys(q.input).length===0)))return route.continue();const key=action==="property_workspace"?q.operation:action;if(typeof key==="string"&&/^[a-z_]{1,80}$/.test(key))blocked.add(key);return route.abort()});
+ await context.route("**/*",async route=>{const req=route.request(),u=new URL(req.url());if(["GET","HEAD","OPTIONS"].includes(req.method()))return route.continue();if(req.method()!=="POST"||u.origin!==base||!u.pathname.startsWith("/session/"))return route.abort();let q;try{q=req.postDataJSON()}catch{return route.abort()}const action=u.pathname.split("/").pop();if(q?.app_code!=="loyable"||q.action!==action)return route.abort();if(action==="login"&&q.identifier===fixture&&!verified)return route.continue();if(action==="refresh"||action==="logout")return route.continue();if(!verified)return route.abort();if(["billing_status","landlord_qr_status","tenant_list"].includes(action))return route.continue();if(action==="property_workspace"&&q.operation==="list"&&portfolioFailureGate){const gate=portfolioFailureGate;portfolioFailureGate=null;await gate;return route.fulfill({status:503,contentType:"application/json",body:JSON.stringify({message:"Synthetic UI fault injection; no server request"})})}if(action==="property_workspace"&&(safeReads.has(q.operation)||(q.operation==="n6_notification_preferences"&&q.input&&Object.keys(q.input).length===0)))return route.continue();const key=action==="property_workspace"?q.operation:action;if(typeof key==="string"&&/^[a-z_]{1,80}$/.test(key))blocked.add(key);return route.abort()});
   stage="real login";await page.goto(base+"/",{waitUntil:"domcontentloaded"});await page.getByLabel("Identifiant LOYABLE").fill(fixture);await page.getByLabel("Mot de passe",{exact:true}).fill(password);const response=page.waitForResponse(r=>r.url()===base+"/session/login"&&r.request().method()==="POST");await page.getByRole("button",{name:"Se connecter",exact:true}).click();const signed=await response;stage="login HTTP "+signed.status();check(signed.status()===200);const session=await signed.json();stage="login response owner role";check(session.account?.role_code==="owner");stage="login response fixture member";check(session.account.member_id===member);stage="login response fixture organization";check(session.account.organization_id===org);stage="login response password changed";check(session.require_password_change===false);stage="login response token boundary";check(!("access_token" in session)&&!("refresh_token" in session));verified=true;stage="owner shell after login";await page.locator(".vp-profile-trigger").waitFor();stage="owner shell French selector";await page.getByRole("button",{name:"Français",exact:true}).click();pass("real owner login and exact fixture identity");
 
  stage="fixture scope";const data=await snapshot(page);scoped(data);pass("test portfolio identity and scope verified");
@@ -96,7 +97,7 @@ try{
    }
   }
  }
- check(directClicks===64);console.log("LOYABLE_HOSTED_DIRECT_MOBILE_PASS 64/64");
+ if(directClicks===64)console.log("LOYABLE_HOSTED_DIRECT_MOBILE_PASS 64/64");else record("direct mobile count",{status:"fail",actual:directClicks,expected:64});
  // Capture a compact review set from the exact authenticated synthetic fixture.
  // Screenshots contain only verified test organization views; mask account controls, forms, QR and identifiers.
  const screenshotMask=page.locator(".vp-profile-trigger,.vp-profile-popover,input,textarea,code,[data-testid^=membership-],img[alt*=QR],canvas,.vp-membership-row,.vp-profile-avatar");
@@ -115,6 +116,33 @@ try{
  await settleTheme("light");
  stage="decision shortcut";await page.getByRole("button",{name:"Français",exact:true}).click();await page.setViewportSize({width:390,height:844});await nav(page,"Tableau de bord");await page.getByRole("button",{name:"Accéder au centre de décisions"}).click();check(await page.evaluate(()=>document.activeElement?.id==="vp-pilot-decisions"));pass("mobile decision shortcut focus");
  stage="theme";const beforeRoute=page.locator(".ok-content");const routeBefore=await beforeRoute.getAttribute("data-owner-route");await settleTheme("dark");check(await beforeRoute.getAttribute("data-owner-route")===routeBefore);await settleTheme("light");check(await beforeRoute.getAttribute("data-owner-route")===routeBefore);pass("theme toggle: committed theme, aria state, completed animation, same route");
+
+ // O04: deterministic UI failure injected on one read, then real hosted server recovery.
+ stage="decision loading error recovery";
+ const centre=page.getByRole("region",{name:"Centre de décisions"}),reloadPortfolio=page.locator(".vp-overview-filters button");
+ await nav(page,"Tableau de bord");await centre.getByRole("button",{name:"Examiner",exact:true}).first().waitFor();
+ let releasePortfolio;portfolioFailureGate=new Promise(resolve=>{releasePortfolio=resolve});
+ try{
+  await reloadPortfolio.click();await centre.getByRole("status").filter({hasText:"Chargement des recommandations…"}).waitFor();
+  check(await centre.getAttribute("aria-busy")==="true");check(await centre.getByRole("button",{name:"Examiner",exact:true}).count()===0);
+ }finally{releasePortfolio();portfolioFailureGate=null}
+ await centre.getByRole("alert").filter({hasText:"Données indisponibles"}).waitFor();await page.waitForFunction(()=>document.querySelector(".vp-decision-centre")?.getAttribute("aria-busy")==="false");
+ check(await centre.getByRole("button",{name:"Examiner",exact:true}).count()===0);
+ await reloadPortfolio.click();await centre.getByRole("button",{name:"Examiner",exact:true}).first().waitFor();check(await centre.getAttribute("aria-busy")==="false");check(await centre.getByRole("alert").count()===0);
+ pass("decision loading / injected 503 / explicit real read recovery; no stale actionable recommendations");console.log("LOYABLE_HOSTED_DECISION_RECOVERY_PASS");
+ // O06: exact lang/dir and route selection on real hosted application; not full WCAG or human translation certification.
+ stage="locale and direction";
+ let localeChecks=0;
+ for(const [code,label] of [["fr","Français"],["en","English"],["ff-CM","Fulfulde"],["ar","العربية"]]){
+  await page.getByRole("button",{name:label,exact:true}).click();
+  for(const r of routes){
+   await activateRoute(r);const attrs=await page.evaluate(()=>({lang:document.documentElement.lang,dir:document.documentElement.dir}));
+   const valid=(attrs.lang.toLowerCase()===code.toLowerCase())&&attrs.dir===(code==="ar"?"rtl":"ltr");
+   record("document language direction",{code,route:r,status:valid?"pass":"fail",...attrs});if(valid)localeChecks++;
+  }
+ }
+ if(localeChecks===44)console.log("LOYABLE_HOSTED_LOCALE_DIRECTION_PASS 44/44");
+ await page.getByRole("button",{name:"Français",exact:true}).click();await nav(page,"Tableau de bord");
  stage="read-only journal";const journal=await property(page,"n6_owner_decision_history",{offset:0});check(journal.status===200&&Array.isArray(journal.value?.data?.rows));pass("authenticated journal read");
  stage="logout";await page.locator(".vp-profile-trigger").click();await page.getByRole("button",{name:"Se déconnecter",exact:true}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();pass("logout");
  check(evidence.filter(x=>x.name==="navigation").length===176);check(evidence.filter(x=>x.name==="deep route").length===352);const mobileProperty=evidence.filter(x=>x.name==="subtab"&&x.propertyTab&&x.width===360&&["loyable-finance","loyable-housing"].includes(x.route));check(mobileProperty.length===32);const deepFailures=evidence.filter(x=>["fail","blocked"].includes(x.status));console.log("LOYABLE_HOSTED_DEEP_AUDIT "+JSON.stringify({total:evidence.length,failures:deepFailures.length,disabled:evidence.filter(x=>x.status==="disabled").length,blockedOperations:[...blocked]}));if(deepFailures.length||blocked.size||evidence.some(x=>x.status==="disabled"))process.exitCode=1;else console.log("LOYABLE_HOSTED_VISUAL_NAV_PASS");
