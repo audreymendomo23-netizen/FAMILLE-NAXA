@@ -174,7 +174,7 @@ export default function ClientProvisionPanel({api,token}:any){
    }}>{capabilities.map(({code})=><option key={code} value={code}>{names[code]}</option>)}</select></label>
    {receipt?<div role="status">
     <h3>Compte {names[app]} créé</h3>
-    {receipt.status==='billing_only'&&<p>Le compte peut accéder à la facturation. Les fonctions métier s’ouvrent après confirmation du paiement.</p>}
+    {receipt.status==='billing_only'&&<p>Première connexion obligatoire. Le compte éligible bénéficie de 72 heures gratuites à partir de son activation ; le paiement n’est requis qu’après cette période.</p>}
     {receipt.status==='staged'&&<p>Le compte est en attente de première connexion.</p>}
     {app==='loyable'&&<p>Le bailleur doit personnaliser son mot de passe et accepter les conditions à sa première connexion. Aucun abonnement n’est payé automatiquement.</p>}
     {receipt.login_id&&<p>Identifiant <strong>{receipt.login_id}</strong></p>}
