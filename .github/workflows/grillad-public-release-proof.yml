@@ -15,7 +15,7 @@ jobs:
           fetch-depth: 0
       - name: Verify published manifest and exact application source
         env:
-          CANDIDATE: c1f8ab85b240c4a2b31b26c2ed20ec54a7f2636c
+          CANDIDATE: 50e59b430baf99910328823ed4855ba375a4ed62
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --max-time 20 --retry 2 -H 'Cache-Control: no-cache' https://grillad.pages.dev/grillad-release.json -o /tmp/grillad-release.json
