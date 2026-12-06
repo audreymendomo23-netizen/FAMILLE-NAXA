@@ -596,8 +596,8 @@ function App() {
     const activeSession = authSession;
     if (!activeSession) return;
     const current=captureSession(activeSession);
-    if (newPassword.length < 10 || newPassword.length > 256) {
-      setAuthMessage("Le nouveau mot de passe doit contenir entre 10 et 256 caractères.");
+    if (Array.from(newPassword).length < 8 || Array.from(newPassword).length > 64 || new TextEncoder().encode(newPassword).length > 72 || !/[a-z]/.test(newPassword) || !/[A-Z]/.test(newPassword) || !/[0-9]/.test(newPassword) || newPassword === currentPassword) {
+      setAuthMessage("Le nouveau mot de passe doit contenir 8 à 64 caractères, dont une majuscule, une minuscule et un chiffre, et être différent du mot de passe actuel.");
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -1234,11 +1234,11 @@ function App() {
           <div className="auth-form-wrap">
             <span className="eyebrow">{t("CHANGEMENT OBLIGATOIRE")}</span>
             <h2>{t("Créer un nouveau mot de passe")}</h2>
-            <p className="muted">{t("Choisissez un mot de passe d'au moins 10 caractères.")}</p>
+            <p className="muted">{t("8 caractères minimum : une majuscule, une minuscule et un chiffre.")}</p>
             <form onSubmit={changeWebPassword} className="auth-form">
               <label>{t("Mot de passe actuel")}<input type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} autoComplete="current-password" required /></label>
-              <label>{t("Nouveau mot de passe")}<input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} autoComplete="new-password" minLength={10} maxLength={256} required /></label>
-              <label>{t("Confirmer le nouveau mot de passe")}<input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} autoComplete="new-password" minLength={10} maxLength={256} required /></label>
+              <label>{t("Nouveau mot de passe")}<input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} autoComplete="new-password" minLength={8} maxLength={64} required /></label>
+              <label>{t("Confirmer le nouveau mot de passe")}<input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} autoComplete="new-password" minLength={8} maxLength={64} required /></label>
               {authMessage && <div className="notice" role="status">{t(customerMessage(authMessage))}</div>}
               <button className="btn primary" disabled={busy}>{busy ? t("Vérification…") : t("Enregistrer le nouveau mot de passe")}</button>
             </form>
