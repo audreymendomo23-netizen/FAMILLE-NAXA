@@ -26,7 +26,7 @@ jobs:
         run: node -e 'const m=require("./apps/web/grillad/dist/grillad-release.json");if(m.commit!==process.env.CF_PAGES_COMMIT_SHA||m.first_use!==true)process.exit(1)'
       - run: npx playwright install --with-deps chromium
         working-directory: apps/web/grillad
-      - run: npx playwright test e2e/central-first-use.spec.ts
+      - run: npx playwright test --config playwright.first-use.config.ts
         working-directory: apps/web/grillad
       - name: Verify explicit operator kill switch
         env:
