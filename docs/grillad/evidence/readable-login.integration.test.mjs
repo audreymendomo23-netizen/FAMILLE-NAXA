@@ -53,12 +53,13 @@ function fixture(options={}){
   }
   if(path.endsWith('/grillad_auth_begin'))return resp(!options.locked);
   if(path==='/auth/v1/token'){
-   if(b.email!==email||b.password!==password)return resp({},400);
+   if(u.searchParams.get('grant_type')!=='refresh_token'&&(b.email!==email||b.password!==password))return resp({},400);
    return resp({access_token:authToken,refresh_token:'fixture-refresh',user:user()});
   }
-  if(path==='/auth/v1/logout')return resp({});
-  if(path.endsWith('/grillad_auth_finish'))return resp(true);
-  if(path.endsWith('/grillad_workspace'))return resp([{org:'fixture-org',site:'fixture-site',role:'owner'}]);
+  if(path==='/auth/v1/logout')return resp({},options.logoutFailure?503:200);
+  if(path.endsWith('/grillad_auth_finish'))return resp(!options.grantDenied);
+  if(path.endsWith('/grillad_workspace')){if(options.workspaceThrows)throw Error('fixture outage');return resp(options.noWorkspace?[]:[{org:'fixture-org',site:'fixture-site',role:'owner'}])}
+  if(path.endsWith('/grillad_renewal_workspace'))return resp([]);
   if(path.endsWith('/grillad_first_use_context'))return resp({state:completed?'complete':attempt?'rotating':'pending',attempt});
   if(path.endsWith('/grillad_first_use_begin_generation')){assert.equal(b.p_user,userId);assert.equal(b.p_request,requestId);attempt=b.p_attempt;return resp(true)}
   if(path.endsWith('/grillad_first_use_finish')){assert.equal(b.p_attempt,attempt);completed=true;return resp(true)}
@@ -122,4 +123,25 @@ test('only GrillaD approved human-readable names classified, no legacy or cross-
  for(const v of [native,'+237600000000','NS-MENDOMO','GR-MENDOMO-01','GR-A'])assert.equal(readableLogin(v),null);
  assert.equal(readableLogin(' gr-mendomo-2 '),alias);
  assert.equal((await resolveReadableLogin(alias,false,()=>{throw Error('must not call')})).kind,'legacy')
+});
+
+test('denied provisional login and wrong identity close only minted session',async()=>{
+ for(const [options,password] of [[{pending:true},old],[{badIdentity:true},next]]){
+  const f=fixture(options);const r=await f.run({...login(alias),password});assert.equal(r.status,403);assert.equal(count(f,'/auth/v1/logout'),1);assert.equal(find(f,'/auth/v1/logout').headers.Authorization,'Bearer '+authToken);assert.equal('access' in r.body,false);
+ }
+});
+test('denied grant, empty workspace and upstream exception close only minted session',async()=>{
+ for(const [options,status] of [[{grantDenied:true},403],[{noWorkspace:true},403],[{workspaceThrows:true},503]]){
+  const f=fixture(options);assert.equal((await f.run(login(alias))).status,status);assert.equal(count(f,'/auth/v1/logout'),1);
+ }
+});
+test('logout failure fails closed and successful login retains session',async()=>{
+ const f=fixture({grantDenied:true,logoutFailure:true});assert.deepEqual(await f.run(login(alias)),{status:503,body:{error:'SERVICE_UNAVAILABLE'}});assert.equal(count(f,'/auth/v1/logout'),1);
+ const ok=fixture();assert.equal((await ok.run(login(alias))).status,200);assert.equal(count(ok,'/auth/v1/logout'),0)
+});
+test('refresh denial closes rotated session, successful refresh retains it',async()=>{
+ const input={action:'refresh',refresh:'fixture-refresh'};
+ for(const [opts,status,calls] of [[{noWorkspace:true},403,1],[{workspaceThrows:true},503,1],[{noWorkspace:true,logoutFailure:true},503,1],[{},200,0]]){
+  const f=fixture(opts);assert.equal((await f.run(input)).status,status);assert.equal(count(f,'/auth/v1/logout'),calls);
+ }
 });
