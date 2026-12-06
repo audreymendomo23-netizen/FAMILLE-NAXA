@@ -85,7 +85,16 @@ jobs:
                   try{
                     const beforeErrors=errors,beforeBlocked=blocked;
                     let bad=0;
-                    const listen=response=>{try{if(new URL(response.url()).origin===backend&&response.status()>=400)bad++}catch{}};
+                    const listen=response=>{try{
+                      const u=new URL(response.url());
+                      if(u.origin!==backend||response.status()<400)return;
+                      bad++;
+                      // Log only predefined route/action identifiers and numeric HTTP status;
+                      // never URLs with query strings, bodies, tokens, or customer records.
+                      let a='unknown';try{const v=response.request().postDataJSON()?.action;if(typeof v==='string'&&safeActions.has(v))a=v}catch{}
+                      let kind=u.pathname==='/functions/v1/naxa-services-auth'?'auth':u.pathname==='/functions/v1/naxa-services-accounting'?'accounting':u.pathname.startsWith('/rest/v1/rpc/')?'rpc':'other';
+                      console.log('HOSTED_HTTP_DIAGNOSTIC account='+String(i+1)+' module='+module+' kind='+kind+' action='+a+' status='+response.status());
+                    }catch{}};
                     page.on('response',listen);
                     try{
                       await nav.click({timeout:8000});
