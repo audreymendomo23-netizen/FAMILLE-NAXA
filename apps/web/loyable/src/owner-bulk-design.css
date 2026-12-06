@@ -62,8 +62,9 @@
 .loyable-shell.owner-private-shell.workspace-shell .ok-content #loyable-profile>section{padding:var(--owner-panel-pad)}
 @media(min-width:1200px){
  .loyable-shell.owner-private-shell.workspace-shell .ok-content #loyable-profile:not([hidden]){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
- .loyable-shell.owner-private-shell.workspace-shell .ok-content #vp-profile-billing{grid-column:1/-1;grid-row:2}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content #vp-profile-billing{grid-column:1/-1}
  .loyable-shell.owner-private-shell.workspace-shell .ok-content #vp-profile-tools{grid-column:1/-1}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content #vp-profile-identity{grid-column:1/-1}
  .loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-pilot-analysis .vp-insight-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(min-width:1600px){
@@ -93,3 +94,36 @@
  .loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-task-link{transition:none!important;animation:none!important}
 }
 .loyable-shell.owner-login-screen .owner-login-links a:not(:has(img)):not(.discovery-link):not([role=button]){min-block-size:44px;padding-inline:5px}
+
+/* Exhaustiveness pass: navigation is functional, visible, and isolated to owner. */
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-task-link{overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-module-feedback{padding:12px 14px;border:1px dashed var(--bulk-border);border-radius:12px;background:var(--bulk-wash);color:var(--bulk-muted);margin-block:12px;overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-module-feedback[role=alert]{color:var(--owner-danger);border-color:var(--owner-danger)}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content :is([data-owner-module],[data-owner-panel],.vp-staff-panel) form{padding:clamp(14px,1.7vw,24px);border:1px solid var(--bulk-border);border-radius:14px;background:var(--bulk-wash);gap:12px;margin-block:16px;min-inline-size:0}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content :is([data-owner-module],[data-owner-panel],.vp-staff-panel) form>button{min-block-size:44px;white-space:normal}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-module]>.b5-fields{padding:14px;background:var(--bulk-wash);border:1px solid var(--bulk-border);border-radius:14px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-module]>.b5-fields:empty{display:none}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-module] .vp-service-item{display:grid;gap:6px;min-block-size:54px;text-align:start;padding:12px;white-space:normal;border-radius:12px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-module=maintenance] .vp-service-column{border-block-start:3px solid var(--owner-accent)}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-module=listings] .vp-service-column{border-block-start:3px solid var(--bulk-ring)}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-module=messages] .b5-record>div{grid-column:1/-1;border-inline-start:3px solid var(--bulk-border);padding-inline-start:12px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-module=geo] .b5-record{background:var(--bulk-raised);padding:14px;border:1px solid var(--bulk-border);border-radius:12px;margin-block:8px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-staff-recovery,.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-staff-architecture{min-inline-size:0;padding-block:16px;border-block-start:1px solid var(--bulk-border);scroll-margin-block-start:calc(var(--vp-header-height,80px) + 20px)}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-staff-panel fieldset{min-inline-size:0;border:1px solid var(--bulk-border);border-radius:12px;padding:12px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-staff-panel fieldset label{display:flex;align-items:center;gap:10px;min-block-size:44px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-panel] > article{padding:14px;background:var(--bulk-raised);border:1px solid var(--bulk-border);border-radius:12px;margin-block:10px;overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-hub=faq] details{padding:12px 14px;border:1px solid var(--bulk-border);border-radius:12px;margin-block:8px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-hub=faq] summary{cursor:pointer;min-block-size:44px;align-content:center}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-panel=security] > article{border-inline-start:3px solid var(--bulk-ring)}
+/* Keep interactive records visible before and during their decorative reveal. The existing queue sequences starts. */
+@media(prefers-reduced-motion:no-preference){
+ .loyable-shell.owner-private-shell .ok-content [data-owner-reveal=seen-control]:not(.vp-trend>div){animation:vp-owner-control-reveal 650ms ease-out both}
+ .loyable-shell.owner-private-shell .ok-content [data-owner-reveal=seen-control]:focus-within{animation:none}
+ .loyable-shell.owner-private-shell [data-owner-reveal=seen-control] .vp-trend-bar{animation:vp-bar-fill 1150ms cubic-bezier(.22,.61,.36,1) both}
+ @keyframes vp-owner-control-reveal{from{box-shadow:inset 0 0 0 1px var(--bulk-ring)}to{box-shadow:inset 0 0 0 1px transparent}}
+}
+@media(prefers-reduced-motion:reduce){.loyable-shell.owner-private-shell .ok-content [data-owner-reveal=seen-control],.loyable-shell.owner-private-shell .ok-content [data-owner-reveal=seen-control] .vp-trend-bar{animation:none!important}}
+@media(max-width:700px){
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content :is([data-owner-module],[data-owner-panel],.vp-staff-panel) form{padding:14px;min-inline-size:0}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-module] .vp-service-board{grid-template-columns:minmax(0,1fr)}
+}

@@ -18,7 +18,7 @@ function mountOwnerSequentialMotion(root){
   '.vp-insight>header','.vp-trend>div','.vp-attention-row','.vp-decision-centre>header',
   '.vp-decision-list>article','.vp-activity-list>li','.owner-shortcuts>a',
   '.vp-b5-intro>h3','.vp-b5-intro>p','.b5-fields>label','.b5-record',
-  '.vp-membership-row','.vp-document-row','.vp-directory-row',
+  '.vp-membership-row','.vp-document-row','.vp-directory-row','.vp-service-item',
   '.workspace-zone section>h2','.workspace-zone section>h3','.workspace-zone section>h4',
   '.workspace-zone section>p','.workspace-zone section>nav','.workspace-zone section>form',
   '.workspace-zone section>label','.workspace-zone section>button',
@@ -32,7 +32,7 @@ function mountOwnerSequentialMotion(root){
  function reveal(el,animate){
   pending.delete(el);visible.delete(el);io.unobserve(el);
   if(!el.isConnected)return;
-  if(animate){el.dataset.ownerRevealAt=String(performance.now());el.dataset.ownerReveal='seen';}
+  if(animate){el.dataset.ownerRevealAt=String(performance.now());el.dataset.ownerReveal=el.dataset.ownerReveal==='pending-control'?'seen-control':'seen';}
   else {el.dataset.ownerReveal='instant';}
  }
  function drain(){
@@ -59,16 +59,18 @@ function mountOwnerSequentialMotion(root){
   const candidates=[...(node.matches?.(selectors)?[node]:[]),...(node.querySelectorAll?.(selectors)??[])];
   for(const el of candidates){
    if(!el.closest(scope)||el.dataset.ownerReveal||el.closest('dialog,.ok-detail,.vp-profile-photo,.vp-heading-actions,.vp-task-nav,[role="alert"],[role="status"],[aria-live]:not(.vp-register-summary)'))continue;
-   if(el.matches('button,nav,form,label,.vp-overview-filters,.ok-filters')||el.querySelector('button,input,select,textarea,a[href]')){el.dataset.ownerReveal='instant';continue}
-   // Never animate a parent and its descendants at the same time.
+   // Controls, forms and live regions remain visible; animate only a decorative layer on interactive records.
+   const decorative=el.matches('.vp-trend>div,.vp-attention-row,.vp-directory-row,.vp-service-item,.ok-column>.ok-item,.vp-register tbody>tr,.vp-membership-row,.vp-document-row,.owner-shortcuts>a,.b5-record,.vp-decision-list>article');
+   const interactive=el.matches('button,nav,form,label,a[href],.vp-overview-filters,.ok-filters')||el.querySelector('button,input,select,textarea,a[href]');
+   if(interactive&&!decorative){el.dataset.ownerReveal='instant';continue}
    const parent=el.parentElement?.closest(selectors);
-   if(parent&&parent.closest(scope))continue;
+   if(parent&&parent.closest(scope)&&parent.dataset.ownerReveal!=='instant')continue;
    if(reduced.matches||document.hidden){el.dataset.ownerReveal='instant';continue}
-   el.dataset.ownerReveal='pending';pending.set(el,Math.random());io.observe(el);
+   el.dataset.ownerReveal=decorative?'pending-control':'pending';pending.set(el,Math.random());io.observe(el);
   }
  }
  function revealForInteraction(event){
-  const el=event.target instanceof Element?event.target.closest('[data-owner-reveal="pending"]'):null;
+  const el=event.target instanceof Element?event.target.closest('[data-owner-reveal="pending"],[data-owner-reveal="pending-control"]'):null;
   if(el)reveal(el,false);
  }
  function flush(){if(timer){clearTimeout(timer);timer=0}for(const el of [...pending.keys()])reveal(el,false)}
