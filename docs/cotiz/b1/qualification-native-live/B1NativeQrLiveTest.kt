@@ -36,6 +36,27 @@ class B1NativeQrLiveTest {
    compose.onAllNodesWithTag("cotiz-id-qr").assertCountEquals(0)
    compose.onAllNodesWithTag("cotiz-id-code").assertCountEquals(0)
    assertTrue(runCatching{api.call("share_resolve",payload,token)}.isFailure)
+   compose.waitUntil(35000){compose.onAllNodesWithText("Révoquer",substring=false).fetchSemanticsNodes().isEmpty()}
+   // Same native recipe: the optional name requires affirmative consent.
+   val consent=compose.onNode(isToggleable())
+   consent.performScrollTo().assertIsOff().performClick().assertIsOn()
+   click("Créer QR")
+   compose.waitUntil(35000){compose.onAllNodesWithTag("cotiz-id-qr").fetchSemanticsNodes().isNotEmpty()}
+   val namedImage=compose.onNodeWithTag("cotiz-id-qr").performScrollTo().captureToImage().asAndroidBitmap()
+   val namedPixels=IntArray(namedImage.width*namedImage.height)
+   namedImage.getPixels(namedPixels,0,namedImage.width,0,0,namedImage.width,namedImage.height)
+   val namedRaw=QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(namedImage.width,namedImage.height,namedPixels)))).text
+   assertNotEquals(raw,namedRaw)
+   compose.onNodeWithTag("cotiz-id-code").assertTextEquals(namedRaw)
+   val namedPayload=JSONObject().put("token",namedRaw)
+   val named=api.call("share_resolve",namedPayload,token) as JSONObject
+   assertTrue(named.getBoolean("verified"))
+   assertEquals("Fixture QR owner",named.getString("name"))
+   assertEquals(setOf("verified","name"),named.keys().asSequence().toSet())
+   visible("Révoquer");click("Révoquer")
+   compose.waitUntil(35000){compose.onAllNodesWithTag("cotiz-id-qr").fetchSemanticsNodes().isEmpty()}
+   compose.onAllNodesWithTag("cotiz-id-code").assertCountEquals(0)
+   assertTrue(runCatching{api.call("share_resolve",namedPayload,token)}.isFailure)
   }finally{api.call("logout",token=token)}
   click("Se déconnecter");visible("Connexion")
  }
