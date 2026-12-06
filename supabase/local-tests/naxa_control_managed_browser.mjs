@@ -13,7 +13,7 @@ try{
  const app='30000000-0000-4000-8000-000000000001',generation='40000000-0000-4000-8000-000000000001',factor='50000000-0000-4000-8000-000000000001';
  const temporary='Fixture-only-Temp123!',personal='Fixture-only-Personal456!';
  let state='temporary',actor='staff',rotations=0,verified=0,logoutCount=0,workspaceCalls=0;
- const ticket='60000000-0000-4000-8000-000000000001',thread='60000000-0000-4000-8000-000000000002';let ticketState='open',replies=0,grantActive=false,grantRevision=null;const now='2026-12-06T12:00:00Z';
+ const ticket='60000000-0000-4000-8000-000000000001',thread='60000000-0000-4000-8000-000000000002';let ticketState='open',replies=0,grantActive=false,grantRevision=null,missingAdminFactor=false;const now='2026-12-06T12:00:00Z';
  await page.route('https://idupfjbkwjcavyisxteo.supabase.co/**',async route=>{
   const req=route.request(),p=new URL(req.url()).pathname,b=req.method()==='POST'?req.postDataJSON():null;
   const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,apikey,content-type','content-type':'application/json'};
@@ -22,7 +22,7 @@ try{
   if(p.endsWith('/token')){actor=b.email.startsWith('admin')?'admin':scopedCandidate&&b.email.startsWith('finance')?'finance':scopedCandidate&&b.email.startsWith('support')?'support':'staff';if(actor==='staff'&&b.password!==(state==='ready'?personal:temporary))status=403;else data={access_token:actor+'-fixture'};}
   else if(p.endsWith('/naxa_control_password_status'))data=actor==='admin'?{state:'legacy',mfa_required:!passwordOnly}:{state,mfa_required:actor!=='staff'&&!scopedPasswordOnly,generation};
   else if(p.endsWith('/naxa_control_mfa_enrollment_allowed'))data=actor!=='staff';
-  else if(p.endsWith('/user'))data={factors:[{id:factor,status:'verified',factor_type:'totp',friendly_name:'Fixture'}]};
+  else if(p.endsWith('/user'))data={factors:missingAdminFactor?[]:[{id:factor,status:'verified',factor_type:'totp',friendly_name:'Fixture'}]};
   else if(p.endsWith('/challenge'))data={id:factor};
   else if(p.endsWith('/verify')){verified++;data={access_token:actor+'-aal2-fixture'};}
   else if(p.endsWith('/logout')){logoutCount++;data={};}
@@ -149,6 +149,7 @@ try{
   if(passwordOnly){
    await page.getByLabel('Rechercher par nom, email ou identifiant').fill('Finance Fixture');await page.getByRole('button',{name:'Rechercher / actualiser',exact:true}).click();
    await page.getByRole('button',{name:'Autorisation sans MFA',exact:true}).click();await page.getByText('Autorisation indisponible ou accès refusé.',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Accorder l’autorisation',exact:true}).count(),0);
+   missingAdminFactor=true;await page.getByRole('button',{name:'Vérifier mon identité pour les autorisations',exact:true}).click();await page.getByText('Aucun authentificateur vérifié. Une inscription sécurisée préalable est nécessaire pour gérer les autorisations.',{exact:true}).waitFor();assert.equal(await page.getByLabel('Code de sécurité').count(),0);assert.equal(verified,0);assert.equal(await page.getByRole('button',{name:'Accès STAFF',exact:true}).count(),1);missingAdminFactor=false;
    await page.getByRole('button',{name:'Vérifier mon identité pour les autorisations',exact:true}).click();await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();
    await page.getByRole('button',{name:'Accès STAFF',exact:true}).click();assert.equal(verified,1);
    console.log('MY_NAXA_SCOPED_ADMIN_STEP_UP_BROWSER_PASS');
