@@ -46,13 +46,14 @@ jobs:
           cat > hosted-b1.mjs <<'JS'
           import { chromium } from 'playwright';
           import assert from 'node:assert/strict';
+          import { randomUUID } from 'node:crypto';
           const e=process.env;
           const origin='https://famille-naxa.pages.dev';
           const browser=await chromium.launch({headless:true});
           let stage='start';
           const contexts=[];
-          async function signIn(login,password){
-            const context=await browser.newContext({locale:'fr-FR',viewport:{width:1440,height:1000}});
+          async function signIn(login,password,userAgent){
+            const context=await browser.newContext({locale:'fr-FR',viewport:{width:1440,height:1000},...(userAgent?{userAgent}:{})});
             contexts.push(context);
             const page=await context.newPage();
             stage='login-page';
@@ -91,6 +92,37 @@ jobs:
               await second.page.getByRole('button',{name:/Déconnexion/}).click();
               await second.page.locator('input[autocomplete="username"]').waitFor();
             }else throw Error('SECOND_ACCOUNT_NOT_CONFIGURED');
+            stage='new-revocation-target';
+            const targetLabel='NS-B1-E2E-'+randomUUID();
+            const target=await signIn(e.NS_E2E_PROMOTER_LOGIN,e.NS_E2E_PROMOTER_PASSWORD,targetLabel);
+            await target.page.locator('[data-module-id="security"]').click();
+            await target.page.getByRole('heading',{name:'Mes appareils et sessions',exact:true}).waitFor();
+            const ownTarget=target.page.locator('.record').filter({has:target.page.getByText(targetLabel,{exact:true})});
+            await target.page.getByRole('button',{name:'Charger mes appareils',exact:true}).click();
+            await ownTarget.getByText('Cet appareil',{exact:false}).waitFor({timeout:30000});
+            stage='target-offline';
+            await target.context.setOffline(true);
+            const row=first.page.locator('.record').filter({has:first.page.getByText(targetLabel,{exact:true})});
+            await first.page.getByRole('button',{name:'Charger mes appareils',exact:true}).click();
+            await row.waitFor({timeout:30000});
+            assert.equal(await row.count(),1);
+            await row.getByRole('button',{name:'Révoquer',exact:true}).click();
+            await first.page.getByRole('button',{name:'Confirmer la révocation',exact:true}).click();
+            await row.getByText('Révoqué',{exact:false}).waitFor({timeout:30000});
+            console.log('HOSTED_REMOTE_REVOCATION_UI_PASS');
+            stage='revoked-target-reconnect';
+            await target.context.setOffline(false);
+            const denial=target.page.waitForResponse(response=>{
+              if(!response.url().includes('/functions/v1/naxa-services-auth'))return false;
+              try{return response.request().postDataJSON().action==='list_own_devices'}catch{return false}
+            },{timeout:30000});
+            await target.page.getByRole('button',{name:'Charger mes appareils',exact:true}).click();
+            const denied=await denial;
+            assert.ok([401,403].includes(denied.status()));
+            await target.page.getByRole('alert').waitFor({timeout:15000});
+            console.log('HOSTED_REVOKED_DEVICE_RECONNECT_DENIED_PASS');
+            await target.page.getByRole('button',{name:/Déconnexion/}).click();
+            await target.page.locator('input[autocomplete="username"]').waitFor();
             stage='offline-local-logout';
             await first.context.setOffline(true);
             await first.page.getByRole('button',{name:/Déconnexion/}).click();
