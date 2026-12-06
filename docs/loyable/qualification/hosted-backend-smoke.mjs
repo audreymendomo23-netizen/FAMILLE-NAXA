@@ -13,12 +13,14 @@ const cases=mode==="edge"?[
  ["market-public",edge,{app_code:"loyable",device,action:"n5_marketplace_public",input:{limit:1}},200],
  ["foreign-app",edge,{app_code:"invalid-app",device,action:"n5_marketplace_public",input:{limit:1}},403],
  ["private-anonymous",edge,{app_code:"loyable",device,action:"property_workspace",operation:"n6_notification_list",input:{}},401],
+ ["avatar-anonymous",edge,{app_code:"loyable",device,action:"property_workspace",operation:"owner_profile_get",input:{}},401],
  ["billing-anonymous",edge,{app_code:"loyable",device,action:"billing_status"},401],
  ["free-activation-anonymous",edge,{app_code:"loyable",device,action:"billing_enable_free"},401],
  ["invalid-request",edge,{},403]
 ]:[
  ["market-public",web+"/session/n5_marketplace_public",{app_code:"loyable",action:"n5_marketplace_public",input:{limit:1}},200,web],
  ["private-anonymous",web+"/session/property_workspace",{app_code:"loyable",action:"property_workspace",operation:"n6_notification_list",input:{}},401,web],
+ ["preview-avatar-anonymous","https://f57dc911.loyable-r0g.pages.dev/session/property_workspace",{app_code:"loyable",action:"property_workspace",operation:"owner_profile_get",input:{}},401,"https://f57dc911.loyable-r0g.pages.dev"],
  ["cross-origin",web+"/session/n5_marketplace_public",{app_code:"loyable",action:"n5_marketplace_public",input:{limit:1}},403,"https://example.invalid"],
  ["invalid-request",web+"/session/n5_marketplace_public",{},400,web],
  ["canonical-market-public",canonical+"/session/n5_marketplace_public",{app_code:"loyable",action:"n5_marketplace_public",input:{limit:1}},200,canonical],
