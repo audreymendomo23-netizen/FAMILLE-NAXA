@@ -199,6 +199,21 @@ try{
   }
  }
  console.log("LOYABLE_BULK_MODULE_LAYOUT_PASS: six secondary routes, four widths, local panel containment");
+ // Check actual resolved palette in both themes, with no simulated change to CSS tokens.
+ const themeToggle=page.getByRole("button",{name:"Light / dark",exact:true});
+ for(const theme of ["light","dark"]){
+  if(await page.locator("html").getAttribute("data-theme")!==theme)await themeToggle.click();
+  await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+  const ratios=await page.locator(".owner-private-shell").evaluate(el=>{
+   const style=getComputedStyle(el),rgb=name=>{const node=document.createElement("span");node.style.color=style.getPropertyValue(name).trim();el.append(node);const val=getComputedStyle(node).color;node.remove();const numbers=val.match(/[\d.]+/g);if(!numbers||numbers.length<3)throw Error(name+" unresolved");return numbers.slice(0,3).map(Number)};
+   const L=name=>rgb(name).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+   return [["--owner-ink","--owner-surface"],["--owner-ink","--owner-canvas"],["--owner-muted","--owner-surface"],["--owner-muted","--owner-canvas"],["--owner-primary-ink","--owner-primary"]].map(([fg,bg])=>{const a=L(fg),b=L(bg);return {fg,bg,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)}});
+  });
+  for(const pair of ratios)assert.ok(pair.ratio>=4.5,theme+" "+pair.fg+"/"+pair.bg+" contrast "+pair.ratio);
+ }
+ await themeToggle.click();await page.waitForFunction(()=>document.documentElement.dataset.theme==="light");
+ console.log("LOYABLE_OWNER_THEME_PALETTE_PASS: five resolved text/background pairs in light and dark at WCAG AA 4.5:1; not full accessibility certification");
+
 
  await lang.getByRole("button",{name:"Français",exact:true}).click();
  await page.setViewportSize({width:1440,height:900});await openNav("Tableau de bord");

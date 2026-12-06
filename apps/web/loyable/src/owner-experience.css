@@ -1,5 +1,5 @@
 /* Owner experience 2026 — private landlord routes only. 3 responsive modes. */
-.loyable-shell.owner-private-shell.workspace-shell{--owner-surface:#fff;--owner-canvas:#f5f7fa;--owner-border:#e1e6ed;--owner-muted:#64748b;--owner-ink:#112b4d;--owner-active:#e7effb;--owner-accent:#e89a67;background:var(--owner-canvas);color:var(--owner-ink)}
+.loyable-shell.owner-private-shell.workspace-shell{--owner-surface:#fff;--owner-canvas:#f5f7fa;--owner-border:#e1e6ed;--owner-muted:#58697e;--owner-ink:#112b4d;--owner-active:#e7effb;--owner-accent:#e89a67;background:var(--owner-canvas);color:var(--owner-ink)}
 :root[data-theme=dark] .loyable-shell.owner-private-shell.workspace-shell{--owner-surface:#152338;--owner-canvas:#101a2b;--owner-border:#31425a;--owner-muted:#adbed2;--owner-ink:#e4edf8;--owner-active:#233a5b}
 .loyable-shell.owner-private-shell.workspace-shell>.loyable-header{background:var(--owner-surface);border-block-end:1px solid var(--owner-border)}
 .loyable-shell.owner-private-shell.workspace-shell>.main-panel{background:transparent;border:0;box-shadow:none}
