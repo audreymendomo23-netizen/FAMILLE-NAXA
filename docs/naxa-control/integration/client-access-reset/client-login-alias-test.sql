@@ -13,7 +13,7 @@ begin
   insert into naxa_control_private.client_provision_requests(id,actor,phone,organization_name,site_name,plan_code,state,target_user) values(req,actor,phone,'Fixture','Site','grillad_access_month','complete',u);
   if public.naxa_control_assign_client_login_alias('grillad',login,'MENDOMO',u,session) is not null then raise exception 'foreign actor accepted';end if;
   v:=public.naxa_control_assign_client_login_alias('grillad',login,'MENDOMO',actor,session);
-  if v is distinct from case when n=1 then 'GR-MENDOMO' else 'GR-MENDOMO-2' end then raise exception 'homonym allocation failed: %',v;end if;
+  if (n=1 and v is distinct from 'GR-MENDOMO') or (n=2 and v is distinct from 'GR-MENDOMO-2') then raise exception 'homonym allocation failed: %',v;end if;
   if public.naxa_control_resolve_client_login_alias('grillad',lower(v)) is distinct from login then raise exception 'case-insensitive lookup failed';end if;
   if public.naxa_control_assign_client_login_alias('grillad',login,'OTHER',actor,session) is distinct from v then raise exception 'identity reassigned';end if;
   if public.naxa_control_resolve_client_login_alias('naxa_services',v) is not null then raise exception 'cross-app resolution';end if;
