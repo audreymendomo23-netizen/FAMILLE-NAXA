@@ -2,6 +2,7 @@ package cm.naxa.naxasecurity
 
 import android.Manifest
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -79,7 +80,14 @@ class SecurityVirtualHardwareTest {
   shell("pm grant $pkg "+Manifest.permission.ACCESS_FINE_LOCATION)
   shell("appops set $pkg android:mock_location allow")
   var installed=false
+  var activity:android.app.Activity?=null
   try{
+   // Foreground location is the real app permission model on modern Android.
+   // Do not add background permissions or alter the production GPS guard.
+   activity=inst.startActivitySync(Intent(context,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+   inst.waitForIdleSync()
+   assertEquals(PackageManager.PERMISSION_GRANTED,context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION))
+   if(Build.VERSION.SDK_INT>=28)assertTrue("Emulator location must be enabled",manager.isLocationEnabled)
    manager.addTestProvider(providerName,false,false,false,false,true,true,true,1,1)
    installed=true
    manager.setTestProviderEnabled(providerName,true)
@@ -100,6 +108,7 @@ class SecurityVirtualHardwareTest {
    manager.removeUpdates(listener)
    if(installed)manager.removeTestProvider(providerName)
    shell("appops set $pkg android:mock_location default")
+   activity?.let{a->inst.runOnMainSync{a.finish()}}
   }
  }
  @Test fun storage01_contentResolverAndSha256(){
