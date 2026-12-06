@@ -20,7 +20,7 @@
     <string name="change_password_title">Sécurise ton compte</string>
     <string name="change_password_explainer">Change le mot de passe temporaire avant de continuer.</string>
     <string name="current_password">Mot de passe temporaire / actuel</string>
-    <string name="new_password">Nouveau mot de passe (10 caractères minimum)</string>
+    <string name="new_password">Nouveau mot de passe (8 caractères minimum : majuscule, minuscule, chiffre)</string>
     <string name="confirm_password">Confirmer le nouveau mot de passe</string>
     <string name="save_password">Enregistrer le nouveau mot de passe</string>
     <string name="dashboard_greeting">Bonjour, %1$s</string>
