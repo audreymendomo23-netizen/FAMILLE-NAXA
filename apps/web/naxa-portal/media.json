@@ -90,14 +90,14 @@
       "id": "brand-loyable",
       "product": "loyable",
       "kind": "logo",
-      "file": "media/loyable-logo.jpg",
+      "file": "media/loyable-wordmark.png",
       "width": null,
       "height": null,
       "alt": "Identité visuelle LOYABLE",
       "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
-      "sourceRef": "fb604fe6b2f3c969e2e074792724e0a330999c68",
-      "sourcePath": "7 famille naxa/Logo/Loyer.jpg",
-      "gitBlob": "c68a550b9b4bd52538975152b05fd55d4a0b180e",
+      "sourceRef": "91bb794aabebe9184bc6753b192a696ad171a583",
+      "sourcePath": "apps/web/loyable/public/loyable-tenant-wordmark.png",
+      "gitBlob": "aecc7764fb3341792606b56a382c7d08e99f71f2",
       "rights": "existing-brand-review"
     },
     {

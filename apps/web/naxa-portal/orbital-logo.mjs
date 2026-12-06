@@ -1,6 +1,6 @@
 // Per-source neutral matte removal on original raster bytes; preserve genuine colored marks.
 export async function orbitalLogo(sharp,bytes,slug,target){
- const light=new Set(['bootik','cotiz','jobly','kiosko','loyable','naxa-hotel','zipple']),mode=slug==='naxa-services'?'dark':light.has(slug)?'light':null;
+ const light=new Set(['bootik','cotiz','jobly','kiosko','naxa-hotel','zipple']),mode=slug==='naxa-services'?'dark':light.has(slug)?'light':null;
  const {data,info}=await sharp(bytes).rotate().ensureAlpha().raw().toBuffer({resolveWithObject:true});
  const {width:w,height:h}=info;
  // For the documented opaque white/black source files remove both exterior AND enclosed matte regions.
