@@ -22,11 +22,11 @@ const faq=document.querySelector('#faq-search');if(faq){const entries=[...docume
 
 const academy=document.querySelector('#academy-search');if(academy){const rows=[...document.querySelectorAll('#academy-guides li')],status=document.querySelector('#academy-count');academy.addEventListener('input',()=>{let n=0;for(const row of rows){row.hidden=!normalize(row.textContent).includes(normalize(academy.value));if(!row.hidden)n++;}status.textContent=n?n+' '+T(n===1?'guide':'guides'):T('Aucun guide trouvé.');});}
 
-const chat=document.querySelector('#chat-launch'),panel=document.querySelector('#chat-panel'),closeChat=document.querySelector('#chat-close'),motionButton=document.querySelector('#chat-motion');
+const chat=document.querySelector('#chat-launch'),panel=document.querySelector('#chat-panel'),closeChat=document.querySelector('#chat-close');
 if(chat&&panel){chat.hidden=false;const toggle=open=>{panel.hidden=!open;chat.setAttribute('aria-expanded',String(open));if(open)closeChat.focus();else chat.focus();};chat.addEventListener('click',()=>toggle(panel.hidden));closeChat.addEventListener('click',()=>toggle(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();toggle(false);}});
 let paused=false;try{paused=localStorage.getItem('naxa-motion-paused')==='1';}catch{}
-const globalMotion=document.querySelector('#motion-toggle');const buttons=[motionButton,globalMotion].filter(Boolean);if(globalMotion)globalMotion.hidden=false;
-const updateMotion=()=>{document.documentElement.classList.toggle('motion-paused',paused);for(const button of buttons){button.setAttribute('aria-pressed',String(paused));button.textContent=T(paused?'Reprendre l’animation':'Suspendre l’animation');}};updateMotion();
+const globalMotion=document.querySelector('#motion-toggle');const buttons=[globalMotion].filter(Boolean);if(globalMotion)globalMotion.hidden=false;
+const updateMotion=()=>{document.documentElement.classList.toggle('motion-paused',paused);for(const button of buttons){button.setAttribute('aria-pressed',String(paused));button.setAttribute('aria-label',T(paused?'Rétablir les mouvements':'Réduire les mouvements'));}};updateMotion();
 for(const button of buttons)button.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('naxa-motion-paused',paused?'1':'0');}catch{}updateMotion();});
 }
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');

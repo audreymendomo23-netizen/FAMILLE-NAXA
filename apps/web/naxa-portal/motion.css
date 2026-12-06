@@ -287,3 +287,23 @@ html[lang="en"] body[data-design="naxa-video"] .interface-capture[data-capture-k
 html[lang="ar"] body[data-design="naxa-video"] .interface-capture::after{content:"واجهة عامة";letter-spacing:normal}
 html[lang="ar"] body[data-design="naxa-video"] .interface-capture[data-capture-kind^="local-"]::after{content:"معاينة محلية"}
 body[data-design="naxa-video"] .vr-mosaic .interface-capture::after{display:none}
+
+/* Commercial finish — no page numbering, balanced CTAs, authentic transparent wordmark. */
+body[data-design="naxa-video"] .vr-hero-bottom{justify-content:center}
+body[data-design="naxa-video"] .vr-hero-bottom>span{position:absolute;inset-inline-start:0;max-width:40%}
+body[data-design="naxa-video"] .vr-row{grid-template-columns:minmax(130px,1fr) minmax(0,1.3fr) 40px}
+body[data-design="naxa-video"] .vr-row h3{grid-column:1}
+body[data-design="naxa-video"] .vr-row-links{grid-column:2}
+body[data-design="naxa-video"] .vr-row-arrow{grid-column:3}
+body[data-design="naxa-video"] .vr-actions .vr-pill{min-width:168px;text-decoration:none}
+body[data-design="naxa-video"] .vr-vision-brand{display:flex;justify-content:center;margin:0 auto 20px;background:transparent}
+body[data-design="naxa-video"] .vr-vision-brand img{display:block;width:clamp(112px,15vw,190px);height:auto;max-width:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0;filter:none}
+body[data-design="naxa-video"] .vr-process .vr-center{margin-top:clamp(24px,4vw,55px)}
+body[data-design="naxa-video"] .footer-bottom{position:relative;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #ffffff35;padding-top:20px;margin-top:22px;flex-wrap:wrap}
+body[data-design="naxa-video"] .footer-copyright{margin:0;color:#e5e1da;font-size:12px;text-align:center}
+body[data-design="naxa-video"] .footer-accessibility{position:absolute;inset-inline-end:0;font-size:11px;background:transparent;color:#e5e1da;border:0;padding:8px 10px;text-decoration:underline;text-underline-offset:4px}
+body[data-design="naxa-video"] .footer-accessibility[aria-pressed=true]{font-weight:700}
+body[data-design="naxa-video"] .footer-accessibility:focus-visible{outline:2px solid #f5f3ed;outline-offset:2px}
+@media(max-width:1000px){body[data-design="naxa-video"] .footer-accessibility{position:static}}
+@media(max-width:820px){body[data-design="naxa-video"] .vr-row{grid-template-columns:minmax(0,1fr) 36px;gap:10px}.vr-row-links{grid-column:1!important;grid-row:2}.vr-row-arrow{grid-column:2!important;grid-row:1/3}body[data-design="naxa-video"] .vr-hero-bottom>span{max-width:42%;font-size:9px}.vr-actions{flex-wrap:wrap;justify-content:center}}
+@media(max-width:390px){body[data-design="naxa-video"] .vr-actions .vr-pill{min-width:0}}

@@ -13,6 +13,8 @@ const {mkdirSync,readFileSync,writeFileSync}=require('node:fs');
  const mark=page.locator('.site-header .wordmark img');await mark.evaluate(n=>n.decode());assert.equal(await mark.getAttribute('src'),'/media/naxa-logo.png');assert.equal(await mark.evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');assert.equal(await mark.evaluate(n=>getComputedStyle(n).padding),'0px');assert.equal(await mark.evaluate(n=>getComputedStyle(n.parentElement).backgroundColor),'rgba(0, 0, 0, 0)');
  assert.equal(await page.locator('.vr-experience h1').count(),1);
  assert.equal(await page.locator('.vr-row').count(),4);
+ assert.equal(await page.locator('.vr-hero .vr-pill').count(),2);assert.equal(await page.locator('.vr-index,.vr-steps,.site-header #motion-toggle,#chat-motion').count(),0);
+ const brand=page.locator('.vr-vision-brand img');assert.equal(await brand.getAttribute('src'),'/media/naxa-logo.png');assert.equal(await brand.evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');assert.equal(await page.locator('.footer-copyright').count(),1);
  assert.equal(await page.locator('.vr-mosaic .vr-project').count(),13);
  assert.equal(await page.locator('.vr-projects .vr-project').count(),4);
  assert.equal(await page.locator('.vr-experience>section').count(),6);
