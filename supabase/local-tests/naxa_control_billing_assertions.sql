@@ -22,6 +22,27 @@ do $$declare d jsonb:=public.naxa_control_billing_reconciliation(null);begin
  if not exists(select 1 from jsonb_array_elements(d)x where x->>'reconciliation_status'='canonical_activation_unverified') or not exists(select 1 from jsonb_array_elements(d)x where x->>'reconciliation_status'='payment_mismatch') or not exists(select 1 from jsonb_array_elements(d)x where x->>'reconciliation_status'='payment_unconfirmed') then raise exception 'billing classification';end if;
  if exists(select 1 from jsonb_array_elements(d)x where x?'transaction_reference') then raise exception 'provider reference exposed';end if;
 end $$;
+-- Explicit territorial Finance assignment must never expose nationwide product records.
+reset role;
+insert into naxa_control_private.operator_territories(user_id,region_code,territory)
+values('19000000-0000-4000-8000-000000000002','LT','Douala');
+set local role authenticated;
+do $territory$begin
+ if jsonb_array_length(public.naxa_control_dashboard(null)->'applications') is distinct from 0
+ or jsonb_array_length(public.naxa_control_dashboard(null)->'payments') is distinct from 0
+ or jsonb_array_length(public.naxa_control_dashboard(null)->'subscriptions') is distinct from 0
+ or jsonb_array_length(public.naxa_control_dashboard(null)->'plans') is distinct from 0
+ or jsonb_array_length(public.naxa_control_billing_reconciliation(null)) is distinct from 0 then raise exception 'territorial finance data exposed';end if;
+ begin perform public.naxa_control_billing_reconciliation(current_setting('control.test.app')::uuid);raise exception 'territorial finance filter allowed';exception when insufficient_privilege then null;end;
+ begin perform public.naxa_control_dashboard(current_setting('control.test.app')::uuid);raise exception 'territorial finance dashboard allowed';exception when insufficient_privilege then null;end;
+end $territory$;
+reset role;
+update naxa_control_private.operator_territories set region_code='ALL',territory=null where user_id='19000000-0000-4000-8000-000000000002';
+set local role authenticated;
+do $territory$begin
+ if jsonb_array_length(public.naxa_control_billing_reconciliation(null)) is distinct from 3 then raise exception 'national finance regression';end if;
+end $territory$;
+select 'MY_NAXA_FINANCE_TERRITORY_BOUNDARY_PASS' as result;
 select set_config('request.jwt.claim.sub','19000000-0000-4000-8000-000000000003',true);
 select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000003"}',true);
 do $$begin if jsonb_array_length(public.naxa_control_dashboard(null)->'payments') is distinct from 0 then raise exception 'finance dashboard scope leak';end if; if jsonb_array_length(public.naxa_control_billing_reconciliation(null))<>0 then raise exception 'finance scope leak';end if;begin perform public.naxa_control_billing_reconciliation(current_setting('control.test.app')::uuid);raise exception 'scope bypass';exception when insufficient_privilege then null;end;end $$;
