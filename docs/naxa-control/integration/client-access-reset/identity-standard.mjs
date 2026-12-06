@@ -22,7 +22,8 @@ export function loginCandidate(app,verifiedFamilyName,sequence=1){
 export function canonicalLogin(value){
  if(typeof value!=='string')return null;
  const v=value.trim().toUpperCase();
- return /^[A-Z]{2,4}-[A-Z][A-Z-]{1,39}(?:-[2-9]|-[1-9][0-9]{1,5})?$/.test(v)&&Object.values(prefixes).some(p=>v.startsWith(p+'-'))?v:null;
+ const m=/^([A-Z]{2,4})-([A-Z]+(?:-[A-Z]+)*)(?:-([2-9]|[1-9][0-9]{1,5}))?$/.exec(v);
+ return m&&Object.values(prefixes).includes(m[1])&&m[2].length>=2&&m[2].length<=40?v:null;
 }
 const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
 export function generateTemporaryPassword(random=globalThis.crypto){
