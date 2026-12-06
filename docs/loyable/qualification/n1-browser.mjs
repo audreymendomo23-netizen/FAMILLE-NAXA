@@ -108,10 +108,10 @@ try{
   for(const width of [360,820,1280]){
    await page.setViewportSize({width,height:800});
    const geometry=await unitBoard.locator(".vp-register").evaluate(table=>{
-    const row=table.tBodies[0].rows[0],cells=[...row.cells];return {table:getComputedStyle(table).display,row:getComputedStyle(row).display,cells:cells.map(c=>({display:getComputedStyle(c).display,rect:c.getBoundingClientRect().toJSON()})),touch:row.querySelector("button").getBoundingClientRect().height,overflow:document.documentElement.scrollWidth>innerWidth+1};
+    const row=table.tBodies[0].rows[0],cells=[...row.cells];return {table:getComputedStyle(table).display,row:getComputedStyle(row).display,cells:cells.map(c=>({display:getComputedStyle(c).display,rect:c.getBoundingClientRect().toJSON()})),rowHeight:row.getBoundingClientRect().height,touch:row.querySelector("button").getBoundingClientRect().height,overflow:document.documentElement.scrollWidth>innerWidth+1};
    });
    assert.equal(geometry.cells.length,5);assert.ok(geometry.cells.every(c=>c.rect.width>0&&c.rect.height>0));assert.equal(geometry.overflow,false);
-   if(width===360){assert.equal(geometry.row,"grid");assert.ok(geometry.touch>=44);assert.ok(Math.abs(geometry.cells[0].rect.y-geometry.cells[3].rect.y)<24);assert.equal(await unitBoard.locator(".vp-register tbody tr").first().evaluate(el=>getComputedStyle(el).borderRadius),"0px");}
+   if(width===360){assert.equal(geometry.row,"grid");assert.ok(geometry.touch>=44);assert.ok(geometry.rowHeight<=116,"compact French fixture row "+geometry.rowHeight);assert.ok(Math.abs(geometry.cells[0].rect.y-geometry.cells[3].rect.y)<24);assert.equal(await unitBoard.locator(".vp-register tbody tr").first().evaluate(el=>getComputedStyle(el).borderRadius),"0px");}
    else {assert.equal(geometry.table,"table");assert.equal(geometry.row,"table-row");assert.ok(geometry.cells.every(c=>c.display==="table-cell"));}
   }
  }finally{await page.setViewportSize(registerViewport)}
@@ -131,6 +131,9 @@ try{
   const link=await openNav(label);await page.locator("#"+id).waitFor();assert.equal(await link.getAttribute("aria-current"),"page");
   assert.equal(await page.locator("#loyable-collaborators").isVisible(),false);
  if(id==="loyable-tenants"){await page.getByRole("region",{name:"Fiches locataires",exact:true}).waitFor();assert.equal(await page.locator("#ok-property-management").getByRole("button",{name:"Fiches locataires",exact:true}).isVisible(),true);}
+ if(id==="loyable-services"){const service=page.locator("#loyable-services .b5-hub");assert.equal(await service.getByRole("button",{name:"Recherche de prestataires",exact:true}).getAttribute("aria-pressed"),"true");await service.locator(".vp-b5-intro").getByRole("heading",{name:"Recherche de prestataires",exact:true}).waitFor();await service.getByRole("button",{name:"Rechercher / actualiser",exact:true}).waitFor();}
+ if(id==="loyable-assistance"){const assistance=page.locator("#loyable-assistance");assert.equal(await assistance.getByRole("button",{name:"FAQ",exact:true}).getAttribute("aria-pressed"),"true");await assistance.getByRole("region",{name:"FAQ",exact:true}).waitFor();await assistance.getByRole("button",{name:"Ouvrir l’assistant immobilier",exact:true}).waitFor();}
+
  }
  await openNav("Maintenance",true);
  const maintenance=page.locator("#loyable-maintenance");
