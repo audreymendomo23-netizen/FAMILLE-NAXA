@@ -59,4 +59,31 @@ test('Zipple new staged password policy rejects short or missing classes before 
  assert.equal(writes,0);assert.equal(rotations,0);
  assert.equal((await api.complete({...input,newPassword:'Naxa2027'})).state,'complete');assert.equal(writes,1);assert.equal(rotations,1);
 });
+
+test('Zipple receipt and completion follow successful native credential proof and logout; refusal leaves reservation for review',async()=>{
+ const account='40000000-0000-4000-8000-000000000001',org='50000000-0000-4000-8000-000000000001',member='60000000-0000-4000-8000-000000000001',site='70000000-0000-4000-8000-000000000001',login='zp-'+event.replaceAll('-','');
+ for(const fail of ['proof','logout','none']){
+  let seen=[],password;
+  const fetcher=async(url,init)=>{
+   const path=new URL(url).pathname,p=init.body?JSON.parse(init.body):null;
+   if(path==='/auth/v1/user')return json({id:actor,app_metadata:{app_code:'naxa-control'}});
+   if(path.endsWith('/naxa_control_dashboard'))return json({role:'administrator'});
+   if(path.endsWith('/zp_owner_documents'))return json(docs);
+   if(path.endsWith('/naxa_control_native_client_reserve')){seen.push('reserve');return json(true)}
+   if(path==='/auth/v1/admin/users'){seen.push('create');password=p.password;return json({id:account})}
+   if(path.endsWith('/naxa_control_native_client_status'))return json('reserved');
+   if(path.endsWith('/zp_stage_owner')){seen.push('stage');return json({state:'staged',request_id:event,login_id:login,organization_id:org,member_id:member,site_id:site})}
+   if(path==='/auth/v1/token'){seen.push('proof');assert.equal(p.email,login+'@example.invalid');assert.equal(p.password,password);return fail==='proof'?json({},400):json({access_token:'fixture',user:{id:account,app_metadata:{zipple_provision_request:event}}})}
+   if(path==='/auth/v1/logout'){seen.push('logout');return fail==='logout'?json({},503):new Response(null,{status:204})}
+   if(path.endsWith('/naxa_control_native_client_finish')){seen.push('finish');return json(true)}
+   throw Error('unexpected '+path)
+  };
+  const handler=createClientProvisionHandler({url:base,anon:'fixture-public',service:'fixture-service',fetcher,enabledApps:['zipple']});
+  const req=new Request(base+'/functions/v1/naxa-control-client-provision',{method:'POST',headers:{authorization:'Bearer '+jwt,origin:'https://naxa-control.pages.dev'},body:JSON.stringify({action:'create',app:'zipple',request_id:event,identity_verified:true,customer_consent:true,organization:'Fixture',site:'Site'})});
+  const res=await handler(req),out=await res.json();
+  if(fail==='none'){assert.equal(res.status,200);assert.equal(out.temporary_password,password);assert.deepEqual(seen,['reserve','create','stage','proof','logout','finish'])}
+  else{assert.notEqual(res.status,200);assert.equal(out.temporary_password,undefined);assert.ok(!seen.includes('finish'))}
+ }
+});
+
 test.after(()=>rmSync(dir,{recursive:true,force:true}));
