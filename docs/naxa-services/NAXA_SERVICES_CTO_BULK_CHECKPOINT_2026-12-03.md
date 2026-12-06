@@ -35,6 +35,9 @@ Replays 47679478364 et 47679833520 SUCCESS terminaux : catalogue prix durable et
 ### Reprise prioritaire suivante — M04 diagnostic et relance globale
 Gate 47680447527 13/13 SUCCESS, reboot/PWA 47681272057 et 47680447440 2/2 SUCCESS, restauration 47681272052 SUCCESS. M04 report durable confirmé, timeout confirmation run 47680447457 ; correction de recette et instrumentation sémantique 0e4b8f84/617697a9, replay global 47682026780 IN_PROGRESS. Gate 47682026848 QUEUED. M06 47681272171 IN_PROGRESS. Maintenir 19 lots, ne pas inventer résultats terminaux ni taux global. Android hébergé bloqué par acceptation légale des deux comptes ; aucune acceptation à leur place. Registre métier détaillé actualisé. Aucun changement fonctionnel ni déploiement.
 
+### Dernière reprise — M06 validé, M02 enrichi
+M06 dépense indépendante PASS dans 47681272171 malgré échec global M04 (ancienne recette). Gate 47681272064 13/13 SUCCESS. Replay agenda corrigé 47682026780 IN_PROGRESS. Ajout recette M02 organisation, création site/poste, doublon refusé et relecture après reconnexion, commit d74f1432, replay global 47682609196 IN_PROGRESS ; gate 47682609227 QUEUED. Conserver les preuves historiques, ne pas proclamer le vert global ; Android hébergé reste bloqué par le juridique, live-match Cloudflare non démontré. Pas de nouveau module ni changement de production. Registre M01–M19 mis à jour.
+
 ### Réserves à conserver visibles
 Les 19 lots sont engagés, pas intégralement qualifiés. Couverture atomique et native exhaustive encore ouverte ; écritures hébergées non lancées (garde lecture/navigation sur les deux comptes de recette autorisés), mutations métier sur Supabase jetable uniquement. Test physique GPS/caméra et impression, notifications fournisseur et paiements réels, concordance exacte Cloudflare, ainsi que fonctions V1.1 reportées : ne pas les déclarer prouvés. Aucun score global artificiel. Aucun identifiant secret dans les journaux ou documents.
 
