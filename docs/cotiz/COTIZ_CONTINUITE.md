@@ -1009,3 +1009,7 @@ Rejeu ciblé [47701170760](https://github.com/audreymendomo23-netizen/FAMILLE-NA
 
 ### 72.17 — Contrôle de la révocation sélective Web
 [47713352253](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47713352253) sur 1de34e7 : 3 SUCCESS (restore-auth-storage, android, sql-restore), 2 IN_PROGRESS (android-live et web-local-supabase), 3 QUEUED (auth-native, auth-web, contracts), aucun échec recensé. La preuve E11 de révocation de deux QR distincts n'est pas terminale. Référence 47710645785 8/8 maintenue ; aucun nouveau changement ni rejeu COTIZ dans cette passe. Registre 48 lots 0 V/42 J/6 R inchangé ; échéance native, cible hébergée, DRAW officiel et raccordements métier ouverts. Aucune migration ni production.
+
+
+### 72.17 — Contrôle terminal et maintien des réserves existantes
+Recontrôle de [47710645785](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47710645785) : 8/8 jobs SUCCESS, aucun échec. Le renforcement du postflight SQL QR reste non appliqué (écriture bloquée lors de la passe précédente) et le retour de veille à échéance reste non qualifié. Aucune nouvelle exécution, modification métier, migration ou activation. DRAW officiel et autres raccordements ouverts ; registre strict 0 V/42 J/6 R sur 48 lots. Ne pas rejouer sans delta pertinent ni assimiler les preuves CI à la clôture intégrale.
