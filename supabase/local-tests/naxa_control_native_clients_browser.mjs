@@ -23,6 +23,7 @@ try{
   else if(path.endsWith('/challenge'))data={id:factor};
   else if(path.endsWith('/verify'))data={access_token:'fixture-aal2'};
   else if(path.endsWith('/naxa_control_dashboard'))data={role:'administrator',applications:[],accounts:[],organizations:[],decisions:[]};
+  else if(path.endsWith('/naxa_control_loyable_password_allowed')){assert.equal(req.headers().authorization,'Bearer fixture-aal2');data=false;}
   else if(path.endsWith('/naxa-control-client-provision')){
    assert.equal(req.headers().authorization,'Bearer fixture-aal2');
    events.push(body);
