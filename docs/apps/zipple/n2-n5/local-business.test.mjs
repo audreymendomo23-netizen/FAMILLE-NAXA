@@ -490,6 +490,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   const managerNav=modePage.getByRole("navigation",{name:"Navigation de gestion",exact:true});
   const modeLabel=modePage.getByTestId("zipple-site-mode");
   const chooseSite=async(s,expected)=>{await modePage.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(s);await modeLabel.getByText(expected,{exact:true}).waitFor();};
+  const assertCatalogPosts=async(expected)=>{const select=modePage.getByRole("combobox",{name:"Poste",exact:true});await select.waitFor({state:"visible"});await select.locator("option").first().waitFor({state:"attached"});assert.deepEqual(await select.locator("option").evaluateAll(xs=>xs.map(x=>x.value)),expected);};
   await chooseSite(snackSite,"Snack-Bar");
   assert.equal(await managerNav.getByRole("button",{name:"Livraison Restaurant",exact:true}).count(),0);
   assert.equal(await managerNav.getByRole("button",{name:"Missions livraison",exact:true}).count(),0);
@@ -497,15 +498,15 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   await modePage.getByRole("heading",{name:"Salle et additions Snack-Bar",exact:true}).waitFor();
   assert.equal(await modePage.getByRole("button",{name:"Réserver la table",exact:true}).count(),0);
   await managerNav.getByRole("button",{name:"Catalogue",exact:true}).click();
-  assert.deepEqual(await modePage.getByLabel("Poste",{exact:true}).locator("option").evaluateAll(xs=>xs.map(x=>x.value)),["snack"]);
+  await assertCatalogPosts(["snack"]);
   await chooseSite(destination,"Restaurant");
   await managerNav.getByRole("button",{name:"Catalogue",exact:true}).click();
-  assert.deepEqual(await modePage.getByLabel("Poste",{exact:true}).locator("option").evaluateAll(xs=>xs.map(x=>x.value)),["kitchen"]);
+  await assertCatalogPosts(["kitchen"]);
   await managerNav.getByRole("button",{name:"Salles et réservations",exact:true}).waitFor();
   await chooseSite(site,"Restaurant-Bar");
   await managerNav.getByRole("button",{name:"Livraison Restaurant",exact:true}).waitFor();
   await managerNav.getByRole("button",{name:"Catalogue",exact:true}).click();
-  assert.deepEqual(await modePage.getByLabel("Poste",{exact:true}).locator("option").evaluateAll(xs=>xs.map(x=>x.value)),["kitchen","bar"]);
+  await assertCatalogPosts(["kitchen","bar"]);
   await managerNav.getByRole("button",{name:"Commandes",exact:true}).click();
   await modePage.getByRole("heading",{name:"Nouvelle commande"}).waitFor();
   await modeContext.close();
