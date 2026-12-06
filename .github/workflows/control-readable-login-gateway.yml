@@ -1,0 +1,19 @@
+name: CONTROL — readable login gateway contract
+on:
+  push:
+    branches: [work/naxa-control-20261203]
+    paths:
+      - 'docs/naxa-control/integration/client-access-reset/control-readable-login-*'
+      - 'docs/naxa-control/integration/client-access-reset/control-readable-login.test.mjs'
+      - '.github/workflows/control-readable-login-gateway.yml'
+permissions:
+  contents: read
+jobs:
+  gateway:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test docs/naxa-control/integration/client-access-reset/control-readable-login.test.mjs
