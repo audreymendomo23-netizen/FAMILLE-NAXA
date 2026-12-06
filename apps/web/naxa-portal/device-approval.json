@@ -30,7 +30,19 @@
           "sha256": "5a7bfb042f89232e209c285d6aa1dc2675aa931db3939bafdff3de915bea4929"
         }
       }
+    },
+    {
+      "artifactId": 16011997013,
+      "runId": 47708372466,
+      "approved": {
+        "loyable-housing-tablet": {
+          "sha256": "8144805a39c53f944f339d08bac3150a929daf1f6bdaa89363aedb74c9d922a9"
+        },
+        "loyable-tenants-android": {
+          "sha256": "9926648a13ac81e000d3dc64b29b314211f2612a6a782aebc5996a53ef382e3a"
+        }
+      }
     }
   ],
-  "note": "Six PNG and WebP reviewed and verified native dimensions and hashes. Isolated data and fictional employer logos. Small Next dev indicator remains; preview only. No claim of APK certification. Retry after replacing complete gallery test block; exact approved hashes unchanged. Reprise documentaire: exact same six reviewed hashes reconfirmed from successful capture runs; retry on the latest revision."
+  "note": "Six PNG and WebP reviewed and verified native dimensions and hashes. Isolated data and fictional employer logos. Small Next dev indicator remains; preview only. No claim of APK certification. Retry after replacing complete gallery test block; exact approved hashes unchanged. Reprise documentaire: exact same six reviewed hashes reconfirmed from successful capture runs; retry on the latest revision. LOYABLE tablet Patrimoine and mobile Locataires visually reviewed, PNG/WebP decoded and both SHA-256 verified. Empty tenant fixture list disclosed; preview only. Previous six hashes unchanged."
 }
