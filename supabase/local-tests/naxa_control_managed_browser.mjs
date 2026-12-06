@@ -37,8 +37,8 @@ try{
   else if(p.endsWith('/naxa_control_notifications_list'))data={items:[],unread:0};
   else if(p.endsWith('/naxa_control_regional_summary'))data=actor==='staff'?{is_manager:false,items:[]}:null;
   else if(p.endsWith('/naxa_control_operator_list'))data=actor==='admin'?[{user_id:app,display_name:'Commercial Fixture',email:'commercial@example.invalid',active:true,role_code:'commercial',region_code:'LT'},...(scopedCandidate&&b.p_query==='Finance Fixture'?[{user_id:thread,display_name:'Finance Fixture',email:'finance-fixture@example.invalid',active:true,role_code:'finance',region_code:'ALL',status:'active'}]:[])]:[];
-  else if(p.endsWith('/naxa_control_scoped_staff_grant_snapshot')){assert.equal(actor,'admin');assert.equal(scopedCandidate,true);assert.equal(b.p_user,thread);data={active:grantActive,eligible:true,revision:grantRevision};}
-  else if(p.endsWith('/naxa_control_scoped_staff_grant_change')){assert.equal(actor,'admin');assert.equal(b.p_user,thread);assert.deepEqual(b.p_expected,{active:grantActive,eligible:true,revision:grantRevision});assert.equal(b.p_active,!grantActive);assert.equal(b.p_reason,'Motif de qualification');grantActive=b.p_active;grantRevision=grantActive?'2026-12-06T12:00:01Z':'2026-12-06T12:00:02Z';data=true;}
+  else if(p.endsWith('/naxa_control_scoped_staff_grant_snapshot')){assert.equal(actor,'admin');assert.equal(scopedCandidate,true);assert.equal(b.p_user,thread);if(req.headers().authorization!=='Bearer admin-aal2-fixture')status=403;else data={active:grantActive,eligible:true,revision:grantRevision};}
+  else if(p.endsWith('/naxa_control_scoped_staff_grant_change')){assert.equal(actor,'admin');assert.equal(b.p_user,thread);assert.equal(req.headers().authorization,'Bearer admin-aal2-fixture');assert.deepEqual(b.p_expected,{active:grantActive,eligible:true,revision:grantRevision});assert.equal(b.p_active,!grantActive);assert.equal(b.p_reason,'Motif de qualification');grantActive=b.p_active;grantRevision=grantActive?'2026-12-06T12:00:01Z':'2026-12-06T12:00:02Z';data=true;}
   else if(p.endsWith('/naxa_control_regional_register'))data=actor==='admin'?[]:null;
   else if(p.endsWith('/naxa_control_staff_admin_snapshot'))data=actor==='admin'?{user_id:app,role:'commercial',active:true,region:'LT',territory:null,apps:[app],manager:null,mandate:null,revision:0}:null;
   else if(p.endsWith('/naxa_control_staff_admin_history'))data=actor==='admin'?[]:null;
@@ -146,6 +146,13 @@ try{
  if(scopedCandidate){
   console.log('MY_NAXA_SCOPED_STAFF_CANDIDATE_QUEUE_BROWSER_PASS');
   await page.getByRole('button',{name:'Accès STAFF',exact:true}).click();
+  if(passwordOnly){
+   await page.getByLabel('Rechercher par nom, email ou identifiant').fill('Finance Fixture');await page.getByRole('button',{name:'Rechercher / actualiser',exact:true}).click();
+   await page.getByRole('button',{name:'Autorisation sans MFA',exact:true}).click();await page.getByText('Autorisation indisponible ou accès refusé.',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Accorder l’autorisation',exact:true}).count(),0);
+   await page.getByRole('button',{name:'Vérifier mon identité pour les autorisations',exact:true}).click();await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();
+   await page.getByRole('button',{name:'Accès STAFF',exact:true}).click();assert.equal(verified,1);
+   console.log('MY_NAXA_SCOPED_ADMIN_STEP_UP_BROWSER_PASS');
+  }
   await page.getByLabel('Rechercher par nom, email ou identifiant').fill('Finance Fixture');await page.getByRole('button',{name:'Rechercher / actualiser',exact:true}).click();
   await page.getByRole('button',{name:'Autorisation sans MFA',exact:true}).click();await page.getByText('Autorisation non accordée.',{exact:true}).waitFor();
   await page.getByLabel('Motif').fill('Motif de qualification');await page.getByRole('button',{name:'Accorder l’autorisation',exact:true}).click();await page.getByText('Autorisation modifiée. Nouvelle connexion requise.',{exact:true}).waitFor();assert.equal(grantActive,true);
