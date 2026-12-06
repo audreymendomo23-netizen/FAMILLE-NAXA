@@ -553,8 +553,10 @@ html[data-owner-light-phase=relighting] .vp-lamp-glass{animation:vp-lamp-relight
 @keyframes vp-lamp-dim{to{filter:none;opacity:.45}}
 @keyframes vp-lamp-relight{from{opacity:.45}to{opacity:1}}
 .loyable-shell.owner-private-shell .vp-selfie-video{display:block;width:min(100%,320px);aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--owner-canvas)}
-.loyable-shell.owner-private-shell .ok-content{isolation:isolate}
-.loyable-shell.owner-private-shell .vp-ambient-bubbles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+/* No isolation or positive z-index on content ancestors: modal layers must escape above the header. */
+.loyable-shell.owner-private-shell .ok-content{position:relative}
+.loyable-shell.owner-private-shell .vp-ambient-bubbles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.loyable-shell.owner-private-shell .ok-content>.workspace-zone,.loyable-shell.owner-private-shell .ok-content>.vp-owner-heading{position:relative;z-index:auto}
 @media(prefers-reduced-motion:no-preference){
  .loyable-shell.owner-private-shell [data-owner-reveal=seen] .vp-trend-bar{animation:vp-bar-fill 1150ms cubic-bezier(.22,.61,.36,1) both}
  .loyable-shell.owner-private-shell [data-owner-reveal=seen] .vp-kpi-spark polyline{stroke-dasharray:1;animation:vp-line-draw 1150ms cubic-bezier(.22,.61,.36,1) both}
