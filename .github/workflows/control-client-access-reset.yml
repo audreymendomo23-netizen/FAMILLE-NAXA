@@ -31,4 +31,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test docs/naxa-control/integration/client-access-reset/edge-candidates.test.mjs
+      - run: node --test docs/naxa-control/integration/client-access-reset/edge-candidates.test.mjs docs/naxa-control/integration/client-access-reset/identity-standard.test.mjs
