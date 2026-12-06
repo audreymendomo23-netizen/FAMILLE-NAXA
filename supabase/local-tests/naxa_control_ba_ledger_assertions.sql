@@ -56,7 +56,7 @@ do $$begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>0 th
 reset role;
 insert into naxa_control_private.operator_app_scopes(user_id,app_id) values('1ba00000-0000-4000-8000-000000000002',current_setting('control.ba.app')::uuid);
 set local role authenticated;
-do $begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>1 then raise exception 'finance scoped read failed';end if;end $;
+do $finance$begin if jsonb_array_length(public.naxa_control_ba_commissions(null))<>1 then raise exception 'finance scoped read failed';end if;end $finance$;
 reset role;
 insert into naxa_control_private.operator_territories(user_id,region_code,territory) values('1ba00000-0000-4000-8000-000000000002','LT','Douala');
 set local role authenticated;
