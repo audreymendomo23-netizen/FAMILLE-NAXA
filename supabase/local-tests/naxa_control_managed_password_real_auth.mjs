@@ -233,3 +233,39 @@ console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
   console.log('MY_NAXA_MANAGED_'+role.toUpperCase()+'_CANDIDATE_PASS');
  }
 
+
+ // V9 is installed only in disposable CI. Explicit grant fixture; never grant real identities here.
+ for(const role of ['finance','support']){
+  const r=await scopedRequest(role),temp=pw(),personal=pw();
+  assert.equal((await scopedInvoke(a2.access_token,{action:'create',request_id:r.id,password:temp})).status,200);
+  const first=await login(r.email,temp),id=first.user.id;
+  assert.match(id,/^[0-9a-f-]{36}$/);
+  psql("insert into naxa_control_private.scoped_staff_password_grants(user_id) values ('"+id+"')");
+  assert.equal((await dashboard(first.access_token)).ok,false);
+  const generation=(await status(first.access_token)).generation;
+  assert.equal((await scopedInvoke(first.access_token,{action:'rotate',generation,temporary:temp,password:personal})).status,200);
+  const fresh=await login(r.email,personal),t=fresh.access_token;
+  assert.equal(claims(t).aal,'aal1');
+  assert.equal((await status(t)).mfa_required,false);
+  const d=await dashboard(t);assert.ok(d.ok);assert.equal(d.data.role,role);
+  assert.deepEqual(d.data.applications.map(x=>x.id),[appId]);
+  assert.equal((await rpc('operator_list',{p_query:''},t)).ok,false);
+  assert.equal((await rpc('billing_reconciliation',{p_app:appId},t)).ok,role==='finance');
+  assert.equal((await rpc('chat_agent',{p_action:'list',p_thread:null,p_message:null,p_body:null},t)).ok,role==='support');
+  psql("update naxa_control_private.scoped_staff_password_grants set active=false where user_id='"+id+"'");
+  assert.equal((await dashboard(t)).ok,false);
+  psql("update naxa_control_private.scoped_staff_password_grants set active=true,granted_at=clock_timestamp() where user_id='"+id+"'");
+  assert.equal((await dashboard(t)).ok,false);
+  const renewed=await login(r.email,personal);assert.ok((await dashboard(renewed.access_token)).ok);
+  const sid=claims(renewed.access_token).session_id;assert.match(sid,/^[0-9a-f-]{36}$/);
+  psql("update auth.sessions set created_at=now()-interval '16 minutes' where id='"+sid+"'");
+  assert.equal((await dashboard(renewed.access_token)).ok,false);
+  const again=await login(r.email,personal);assert.ok((await dashboard(again.access_token)).ok);
+  psql("update naxa_control_private.operator_territories set region_code='LT',territory='Douala' where user_id='"+id+"'");
+  assert.equal((await dashboard(again.access_token)).ok,false);
+  psql("update naxa_control_private.operator_territories set region_code='ALL',territory=null where user_id='"+id+"'");
+  assert.ok((await dashboard(again.access_token)).ok);
+  await must('/auth/v1/logout',{},anon,again.access_token);
+  assert.equal((await dashboard(again.access_token)).ok,false);
+  console.log('MY_NAXA_'+role.toUpperCase()+'_PASSWORD_ONLY_CANDIDATE_PASS');
+ }
