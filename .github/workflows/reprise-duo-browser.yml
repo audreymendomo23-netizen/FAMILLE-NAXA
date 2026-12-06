@@ -1,0 +1,47 @@
+name: Reprise duo — parcours navigateur synthétiques
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reprise-duo-browser.yml'
+      - 'tests/reprise-duo-browser.cjs'
+      - 'apps/web/campus237/**'
+      - 'apps/web/naxa-hotel/**'
+permissions:
+  contents: read
+jobs:
+  browser:
+    name: "Chromium / ${{ matrix.app }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [campus237, naxa-hotel]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --workspace "@famille/${{ matrix.app }}-web" --include-workspace-root=false --ignore-scripts
+      - run: npm run build --workspace "@famille/${{ matrix.app }}-web"
+      - name: Install isolated Playwright test tool
+        run: |
+          npm install --prefix "$RUNNER_TEMP/duo-browser" --no-save --ignore-scripts playwright@1.56.1
+          "$RUNNER_TEMP/duo-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Serve built files and execute browser tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "apps/web/${{ matrix.app }}/dist" > "$RUNNER_TEMP/duo-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          NODE_PATH="$RUNNER_TEMP/duo-browser/node_modules" DEMO_URL=http://127.0.0.1:4173/ node tests/reprise-duo-browser.cjs "${{ matrix.app }}"
