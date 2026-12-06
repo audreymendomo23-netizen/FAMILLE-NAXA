@@ -267,5 +267,27 @@ console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
   assert.ok((await dashboard(again.access_token)).ok);
   await must('/auth/v1/logout',{},anon,again.access_token);
   assert.equal((await dashboard(again.access_token)).ok,false);
+
+  // Administrative suspension and reactivation must invalidate the old session.
+  const beforeSuspend=await login(r.email,personal);assert.ok((await dashboard(beforeSuspend.access_token)).ok);
+  const suspend={p_user:id,p_expected:true,p_active:false,p_reason:'Fixture suspension scoped staff'};
+  assert.equal((await rpc('operator_set_active',suspend,beforeSuspend.access_token)).ok,false);
+  assert.equal((await rpc('operator_set_active',suspend,a2.access_token)).data,true);
+  assert.equal((await dashboard(beforeSuspend.access_token)).ok,false);
+  const suspended=await login(r.email,personal);assert.equal((await dashboard(suspended.access_token)).ok,false);
+  assert.equal((await rpc('operator_set_active',{...suspend,p_expected:false,p_active:true,p_reason:'Fixture reactivation scoped staff'},a2.access_token)).data,true);
+  assert.equal((await dashboard(suspended.access_token)).ok,false);
+  const restored=await login(r.email,personal);assert.ok((await dashboard(restored.access_token)).ok);
+  // Reset invalidates previously issued tokens and requires rotation again.
+  const resetPass=pw(),finalPass=pw(),readyState=await status(restored.access_token);
+  assert.equal((await scopedInvoke(a2.access_token,{action:'reset',target:id,generation:readyState.generation,password:resetPass})).status,200);
+  assert.equal((await dashboard(restored.access_token)).ok,false);
+  assert.equal((await call('/auth/v1/token?grant_type=password',{email:r.email,password:personal})).ok,false);
+  const resetSession=await login(r.email,resetPass),resetState=await status(resetSession.access_token);
+  assert.equal(resetState.state,'temporary');assert.equal((await dashboard(resetSession.access_token)).ok,false);
+  assert.equal((await scopedInvoke(resetSession.access_token,{action:'rotate',generation:resetState.generation,temporary:resetPass,password:finalPass})).status,200);
+  assert.equal((await dashboard(resetSession.access_token)).ok,false);
+  const finalSession=await login(r.email,finalPass);assert.ok((await dashboard(finalSession.access_token)).ok);
+  console.log('MY_NAXA_'+role.toUpperCase()+'_PASSWORD_ONLY_LIFECYCLE_PASS');
   console.log('MY_NAXA_'+role.toUpperCase()+'_PASSWORD_ONLY_CANDIDATE_PASS');
  }
