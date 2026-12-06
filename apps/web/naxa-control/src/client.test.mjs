@@ -60,3 +60,31 @@ test('device pilot does not enroll new biometric factors for unlinked CONTROL ac
 test('native WebAuthn disabled response is diagnosed rather than treated as success',async()=>{const c=createControlClient({url,key,deviceMfa:true,fetcher:async(u)=>{const p=new URL(u).pathname;if(p.endsWith('naxa_control_mfa_enrollment_allowed'))return Response.json(true);if(p.endsWith('/user'))return Response.json({app_metadata:{app_code:'naxa-control'},email_confirmed_at:'2026-01-01',identities:[{provider:'google'}],factors:[]});if(p.endsWith('/factors'))return Response.json({error_code:'mfa_webauthn_enroll_not_enabled'},{status:422});throw Error('unexpected');}});await assert.rejects(c.deviceVerify('aal1',{origin:'https://naxa-control.pages.dev',platform:{isUserVerifyingPlatformAuthenticatorAvailable:async()=>true,parseCreationOptionsFromJSON:x=>x,parseRequestOptionsFromJSON:x=>x},credentials:{create:async()=>{throw Error('unexpected browser prompt')},get:async()=>{throw Error('unexpected browser prompt')}}}),{message:'DEVICE_DISABLED'});});
 
 test('password-only LOYABLE login requires dedicated server permission and does not start MFA',async()=>{for(const allowed of [true,false]){const calls=[];const c=createControlClient({url,key,loyablePasswordOnly:true,fetcher:async(u)=>{const p=new URL(u).pathname;calls.push(p);if(p.endsWith('/token'))return Response.json({access_token:'fixture-aal1'});if(p.endsWith('/naxa_control_loyable_password_allowed'))return Response.json(allowed);if(p.endsWith('/logout'))return new Response(null,{status:204});throw Error('unexpected request');}});if(allowed){const s=await c.login('fixture@example.invalid','fixture');assert.equal(s.loyableProvisionOnly,true);assert.equal(s.passwordReady,undefined);}else await assert.rejects(c.login('fixture@example.invalid','fixture'));assert.ok(!calls.some(p=>p.includes('/factors')||p.includes('/dashboard')));}});
+
+
+test('existing STAFF can enter without MFA only on explicit server authorization',async()=>{
+ for(const state of ['legacy','ready']){
+  const calls=[];const c=createControlClient({url,key,managedPasswords:true,fetcher:async(u)=>{
+   const p=new URL(u).pathname;calls.push(p);
+   if(p.endsWith('/token'))return Response.json({access_token:'fixture-aal1'});
+   if(p.endsWith('/naxa_control_password_status'))return Response.json({state,mfa_required:false});
+   throw Error('unexpected request '+p);
+  }});
+  const s=await c.login('staff@example.invalid','fixture');
+  assert.equal(s.passwordReady,true);assert.equal(s.token,'fixture-aal1');
+  assert.equal(calls.length,2);assert.ok(!calls.some(p=>p.includes('/factors')));
+ }
+});
+test('STAFF password-only does not accept blocked or missing policy',async()=>{
+ for(const state of [{state:'blocked',mfa_required:false},{state:'legacy'},null]){
+  let revoked=false;
+  const c=createControlClient({url,key,managedPasswords:true,fetcher:async(u)=>{
+   const p=new URL(u).pathname;
+   if(p.endsWith('/token'))return Response.json({access_token:'fixture-aal1'});
+   if(p.endsWith('/naxa_control_password_status'))return Response.json(state);
+   if(p.endsWith('/logout')){revoked=true;return new Response(null,{status:204});}
+   throw Error('unexpected request '+p);
+  }});
+  await assert.rejects(c.login('staff@example.invalid','fixture'));assert.equal(revoked,true);
+ }
+});
