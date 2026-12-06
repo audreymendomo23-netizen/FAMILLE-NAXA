@@ -49,9 +49,9 @@ function OwnerWorkspace({session,locale,roleTitle}:{session:any,locale:Locale,ro
  const [overview,setOverview]=useState<{data:any,busy:boolean,error:boolean}>({data:null,busy:true,error:false}),[refresh,R]=useState(0);
  const initial=()=>{const h=window.location.hash.slice(1);return h==="loyable-subscription"?"loyable-profile":h==="loyable-management"||h==="ok-property-management"?"loyable-housing":(ownerRoutes as readonly string[]).includes(h)?h as OwnerRoute:"loyable-overview"};
  const [route,setRoute]=useState<OwnerRoute>(initial),[recordFocus,setRecordFocus]=useState<OwnerRecordFocus|null>(null);
- const retryStore=useRef<OwnerRetryStore>(new Map());
- useEffect(()=>{const sync=()=>{const next=initial();setRoute(old=>{if(old!==next)setRecordFocus(null);return next});window.scrollTo({top:0,behavior:"auto"})};window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync)},[]);
- const select=(next:OwnerRoute,focus?:OwnerRecordFocus)=>{setRecordFocus(focus??null);setRoute(next);if(window.location.hash!=="#"+next)window.location.hash=next;window.scrollTo({top:0,behavior:"auto"});if(!focus)requestAnimationFrame(()=>document.getElementById("vp-owner-title")?.focus({preventScroll:true}))};
+ const retryStore=useRef<OwnerRetryStore>(new Map()),routeRef=useRef<OwnerRoute>(route);
+ useEffect(()=>{const sync=()=>{const next=initial();if(routeRef.current===next)return;routeRef.current=next;setRecordFocus(null);setRoute(next);window.scrollTo({top:0,behavior:"auto"})};window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync)},[]);
+ const select=(next:OwnerRoute,focus?:OwnerRecordFocus)=>{routeRef.current=next;setRecordFocus(focus??null);setRoute(next);if(window.location.hash!=="#"+next)window.location.hash=next;window.scrollTo({top:0,behavior:"auto"});if(!focus)requestAnimationFrame(()=>document.getElementById("vp-owner-title")?.focus({preventScroll:true}))};
  const k=session.organization_id+":"+session.member_id+":"+session.device_id;
  const propertyOpen=["loyable-housing","loyable-finance","loyable-tenants"].includes(route);
  const props={locale,...overview,refresh:()=>R(x=>x+1)};
