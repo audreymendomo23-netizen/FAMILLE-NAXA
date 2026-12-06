@@ -14,6 +14,6 @@ export async function orbitalLogo(sharp,bytes,slug,target){
  }
  let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(data[(y*w+x)*4+3]>25){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
  if(x1<x0||y1<y0)throw Error('Empty logo '+slug);
- await sharp(data,{raw:{width:w,height:h,channels:4}}).extract({left:x0,top:y0,width:x1-x0+1,height:y1-y0+1}).resize(320,180,{fit:'inside',withoutEnlargement:true}).webp({quality:90,alphaQuality:100}).toFile(target);
+ await sharp(data,{raw:{width:w,height:h,channels:4}}).extract({left:x0,top:y0,width:x1-x0+1,height:y1-y0+1}).resize(640,360,{fit:'inside',withoutEnlargement:true}).webp({quality:90,alphaQuality:100}).toFile(target);
  return sharp(target).metadata();
 }
