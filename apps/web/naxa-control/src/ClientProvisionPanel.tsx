@@ -1,5 +1,10 @@
 import React,{useEffect,useRef,useState} from 'react';
 
+const resetNames={
+ 'naxa-services':'NAXA SERVICES', 'naxa':'NAXA+', 'naxa-security':'NAXA SECURITY', 'naxa-hotel':'NAXA HOTEL',
+ bootik:'BOOTIK', zipple:'ZIPPLE', grillad:'GrillaD', loyable:'LOYABLE', cotiz:'COTIZ', kiosko:'KIOSKO',
+ jobly:'JOBLY', campus237:'CAMPUS237', widemeet:'WIDEMEET',
+};
 const names={
  'naxa-services':'NAXA Services',
  bootik:'BOOTIK',
@@ -41,6 +46,11 @@ export default function ClientProvisionPanel({api,token}:any){
  const [lookup,setLookup]=useState('');
  const [universe,setUniverse]=useState<keyof typeof bootikProfiles>('retailer');
  const lock=useRef(false);
+ const [resetApps,setResetApps]=useState<string[]>([]);
+ const [resetApp,setResetApp]=useState('grillad');
+ const [resetReceipt,setResetReceipt]=useState<Receipt|null>(null);
+ const [resetReference,setResetReference]=useState('');
+ const [resetBlocked,setResetBlocked]=useState(false);
 
  useEffect(()=>{
   let live=true;
@@ -48,7 +58,7 @@ export default function ClientProvisionPanel({api,token}:any){
    if(!live)return;
    if(!Array.isArray(result.applications))throw Error('INVALID_CAPABILITIES');
    const available=result.applications.filter((entry:any)=>entry&&Object.hasOwn(names,entry.code));
-   setCapabilities(available);
+   setCapabilities(available);setResetApps(Array.isArray(result.reset_applications)?result.reset_applications.filter((code:any)=>typeof code==='string'&&Object.hasOwn(resetNames,code)):[]);
    setApp(available[0]?.code??null);
   }).catch(()=>{if(live){setCapabilities([]);setError('La connexion au service de création est indisponible.')}});
   return()=>{live=false};
@@ -59,7 +69,7 @@ export default function ClientProvisionPanel({api,token}:any){
 
  async function create(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();
-  if(!app||lock.current||pending[app]||receipt)return;
+  if(!app||lock.current||pending[app]||receipt||resetReceipt)return;
   const form=event.currentTarget;
   const fields=new FormData(form);
   const field=(name:string)=>String(fields.get(name)??'').trim();
@@ -108,6 +118,24 @@ export default function ClientProvisionPanel({api,token}:any){
   }
  }
 
+ async function resetAccess(event:React.FormEvent<HTMLFormElement>){
+  event.preventDefault();
+  if(lock.current||receipt||resetReceipt||resetBlocked||!resetApps.includes(resetApp))return;
+  const form=event.currentTarget, fields=new FormData(form);
+  const login=String(fields.get('login_id')??'').trim().toLowerCase();
+  const reason=String(fields.get('reason')??'').trim();
+  if(resetApp==='grillad'&&!/^gr-[0-9a-f]{20}$/.test(login)){setError('Saisissez un identifiant GrillaD valide.');return}
+  if(!fields.has('identity_verified')||!fields.has('customer_consent')||reason.length<15){setError('Confirmez l’identité, la demande du client et le motif.');return}
+  let id:string;
+  try{id=crypto.randomUUID()}catch{setError('Connexion HTTPS nécessaire.');return}
+  lock.current=true;setBusy(true);setError('');setMessage('');setResetReference(id);
+  try{
+   const result=await api.clientProvision(token,{action:'reset_access',app:resetApp,request_id:id,login_id:login,reason,identity_verified:true,customer_consent:true});
+   if(result.status!=='reset_issued'||result.request_id!==id||result.login_id!==login||typeof result.temporary_password!=='string'||result.temporary_password.length<12||result.require_password_change!==true)throw Error('INVALID_RECEIPT');
+   setResetReceipt(result);form.reset();
+  }catch{setResetBlocked(true);setError('Réinitialisation non confirmée. Conservez la référence et ne relancez pas sans contrôle administrateur.')}
+  finally{lock.current=false;setBusy(false)}
+ }
  async function reconcile(){
   if(!app||lock.current)return;
   const id=lookup.trim().toLowerCase();
@@ -132,6 +160,7 @@ export default function ClientProvisionPanel({api,token}:any){
   {error&&<p role="alert">{error}</p>}
   {message&&<p role="status">{message}</p>}
   {capabilities===null&&<p>Chargement des applications…</p>}
+  {capabilities!==null&&<details><summary>Réinitialiser les accès client</summary><p>Conservez le compte et son organisation. Le nouveau mot de passe est remis une seule fois, après vérification native. Seuls les adaptateurs qualifiés sont ouverts.</p>{resetReceipt?<div role="status"><h3>Accès réémis</h3><p>Identifiant <strong>{resetReceipt.login_id}</strong></p><p>Mot de passe provisoire <strong>{resetReceipt.temporary_password}</strong></p><p>À remettre au client en privé. Personnalisation obligatoire à la première connexion.</p><button type="button" onClick={()=>setResetReceipt(null)}>Fermer le reçu de réinitialisation</button></div>:<form onSubmit={resetAccess}><fieldset disabled={busy||Boolean(receipt)||resetBlocked}><label>Solution<select value={resetApp} onChange={e=>setResetApp(e.target.value)}>{Object.entries(resetNames).map(([code,label])=><option key={code} value={code} disabled={!resetApps.includes(code)}>{label}{!resetApps.includes(code)?' — qualification requise':''}</option>)}</select></label>{!resetApps.includes(resetApp)&&<p>Réinitialisation non ouverte pour cette solution.</p>}<label>Identifiant client<input name="login_id" required autoComplete="off" maxLength={100}/></label><label>Motif<textarea name="reason" required minLength={15} maxLength={500}/></label><label><input type="checkbox" name="identity_verified" required/> Identité vérifiée</label><label><input type="checkbox" name="customer_consent" required/> Demande de réinitialisation du client confirmée</label><button type="submit" disabled={!resetApps.includes(resetApp)}>Réinitialiser les accès</button></fieldset></form>}{resetReference&&<p>Référence de réinitialisation <strong>{resetReference}</strong></p>}</details>}
   {capabilities?.length===0&&!error&&<p>Aucune application n’est ouverte à la création depuis cet espace.</p>}
   {capabilities!==null&&!error&&<ul aria-label="Disponibilité des créations natives">{Object.entries(names).map(([code,name])=><li key={code}>{name} — {capabilities.some(entry=>entry.code===code)?'Ouverte à la création':'Non ouverte : raccordement ou qualification serveur requis'}</li>)}</ul>}
   {app&&capabilities&&<>
@@ -148,7 +177,7 @@ export default function ClientProvisionPanel({api,token}:any){
     {receipt.temporary_password&&<p>Remettez ces identifiants au client en privé avant de fermer cet écran.</p>}
     <button type="button" onClick={()=>setReceipt(null)}>Fermer le reçu</button>
    </div>:<form key={app} onSubmit={create}>
-    <fieldset disabled={busy||Boolean(pending[app])}>
+    <fieldset disabled={busy||Boolean(pending[app])||Boolean(resetReceipt)}>
      <legend>Renseignements du client</legend>
      {(app==='naxa-services'||app==='bootik')&&<label>Nom du promoteur<input name="owner" minLength={2} maxLength={app==='naxa-services'?120:160} required/></label>}
      <label>Organisation<input name="organization" minLength={2} maxLength={160} required/></label>
