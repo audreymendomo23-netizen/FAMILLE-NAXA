@@ -866,6 +866,41 @@ try{
   const b2checkSession=independentHost;assert.equal((await centerOk(b2checkSession.access_token,"thread",{peer_id:g.id,query:"B2 lost response fixture"})).items.length,1);
   pass("B2 direct chat committed lost response, polling remains active and retry stays idempotent");
  }finally{await hp.unroute(lostPattern)}
+ // Continue the existing direct-chat revocation recipe using a dedicated
+ // workspace; never revoke the accounts used by the other scenarios.
+ const revokeWorkspace=await createWorkspace("B2 direct revocation fixture");
+ const revokeOwner=await fixture(revokeWorkspace,"promoteur"),revokePeer=await fixture(revokeWorkspace,"staff");
+ const revokeSession=await login(revokeOwner);
+ const revokeCtx=await browser.newContext({ignoreHTTPSErrors:true,locale:"fr-FR"});
+ try{
+  const p=await revokeCtx.newPage();
+  await sign(p,revokeOwner,false,"B2 direct revocation fixture");
+  await p.getByRole("navigation").getByRole("button",{name:"Chat",exact:true}).click();
+  await p.getByRole("button",{name:"Messages privés",exact:true}).click();
+  await p.locator(`button[data-member-id="${revokePeer.id}"]`).click();
+  const draft="B2 revoked pending send fixture";let dropped=false;
+  await p.route(lostPattern,async route=>{
+   const payload=route.request().postDataJSON();
+   if(!dropped&&payload?.action==="center-send"&&payload?.data?.body===draft){
+    dropped=true;const committed=await route.fetch();assert.equal(committed.status(),200);await route.abort();return;
+   }
+   await route.continue();
+  });
+  await p.getByLabel("Votre message",{exact:true}).fill(draft);
+  await p.getByRole("button",{name:"Envoyer",exact:true}).click();
+  await p.getByText(draft,{exact:true}).waitFor({timeout:20000});assert.equal(dropped,true);
+  const groups=p.getByRole("button",{name:"Groupes de discussion",exact:true});
+  assert.equal(await groups.isDisabled(),true,"Pending retry must prevent leaving the conversation");
+  await identity(revokeSession.access_token,"revoke-member",{member_id:revokePeer.id});
+  assert.equal((await centerReq(revokeSession.access_token,"thread",{peer_id:revokePeer.id})).status,403);
+  await p.getByLabel("Rechercher un contact",{exact:true}).waitFor({timeout:20000});
+  await p.getByText(draft,{exact:true}).waitFor({state:"detached"});
+  assert.equal(await p.getByLabel("Votre message",{exact:true}).count(),0);
+  await p.waitForFunction(()=>Array.from(document.querySelectorAll("button")).some(b=>b.textContent.trim()==="Groupes de discussion"&&!b.disabled));
+  await groups.click();
+  await p.getByRole("heading",{name:"Groupes de discussion",exact:true}).waitFor();
+  pass("B2 actual peer revocation clears pending direct send and unlocks group navigation without exposing draft");
+ }finally{await revokeCtx.close()}
  await menuPage("Statistiques");
  await hp.getByRole("heading",{name:"Bilan consolidé Premium",exact:true}).waitFor();
  const period=hp.getByRole("combobox",{name:"Période écoulée",exact:true});await period.selectOption("7");assert.equal(await period.inputValue(),"7");
