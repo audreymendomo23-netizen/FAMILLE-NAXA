@@ -168,3 +168,46 @@ test('real GoTrue, shared registry, first-use rotation and exact 72h trial witho
  console.log('GRILLAD_REAL_ALIAS_EXPIRY_HOMONYM_NO_SECOND_TRIAL_PASS');
  console.log('GRILLAD_REAL_ALIAS_ROTATION_72H_PASS');
 });
+
+test('pending central reset preserves alias and authorizes only the issued generation in real local Auth',async()=>{
+ const staffEmail='reset-operator-'+randomUUID()+'@example.invalid',staffPass=randomBytes(24).toString('base64url')+'Aa9!';
+ const actor=await authUser(staffEmail,staffPass,{app_code:'naxa-control'}),staff=await grant(staffEmail,staffPass);
+ assert.equal(staff.ok,true);
+ const sess=sessionId(staff.result.access_token);
+ sql("insert into naxa_control_private.operators(user_id,role_code,active) values(:'actor','administrator',true);",{actor});
+ const req=randomUUID(),native='gr-'+req.replaceAll('-','').slice(0,20),phone='+10000000002';
+ const email='grillad-'+digest('grillad:internal:'+native).slice(0,48)+'@accounts.grillad.invalid';
+ const old=randomBytes(24).toString('base64url')+'Aa9!',temporary=randomBytes(24).toString('base64url')+'Bb8!',personal='Cc3'+randomBytes(3).toString('hex').slice(0,5);
+ const metadata={grillad_internal:true,grillad_username:native,control_client_request:req,grillad_central_phone_hash:digest('grillad:central:'+req+':'+phone),must_change_password:true};
+ const uid=await authUser(email,old,metadata),vars={req,native,phone,uid,actor,sess};
+ const created=JSON.parse(sql("select public.grillad_central_provision(:'req',:'actor',:'uid',:'phone','Local reset fixture','Local reset outlet','grillad_access_month');",vars));
+ sql("insert into naxa_control_private.client_provision_requests(id,actor,phone,organization_name,site_name,plan_code,state,target_user,result) values(:'req',:'actor',:'phone','Local reset fixture','Local reset outlet','grillad_access_month','complete',:'uid',:'result'::jsonb);",{...vars,result:JSON.stringify(created)});
+ const alias=sql("set role service_role; select public.naxa_control_assign_client_login_alias('grillad',:'native','RESET-LOCAL',:'actor',:'sess');",vars);assert.equal(alias,'GR-RESET-LOCAL');
+ // Central reset contract accepts the canonical native identity, never arbitrary client UUIDs.
+ const gen=randomUUID(),reason='Verified disposable test fixture';
+ const reserve={p_app:'grillad',p_login:native,p_id:gen,p_actor:actor,p_session:sess,p_reason:reason};
+ const reservePath='/rest/v1/rpc/naxa_control_client_access_reset_reserve',finishPath='/rest/v1/rpc/naxa_control_client_access_reset_finish';
+ const publicDenied=await call(reservePath,reserve);assert.ok([401,403,404].includes(publicDenied.status));
+ const badActor=await call(reservePath,{...reserve,p_actor:uid},service);assert.equal(badActor.status,200);assert.equal(badActor.result,null);
+ const reserved=await call(reservePath,reserve,service);assert.equal(reserved.status,200);assert.equal(reserved.result.user_id,uid);
+ const beginPath='/rest/v1/rpc/grillad_first_use_begin_generation';
+ const attempt={p_user:uid,p_request:req,p_attempt:randomUUID(),p_generation:gen};
+ assert.equal((await call(beginPath,attempt,service)).result,false,'reserved generation cannot rotate');
+ assert.equal((await call(finishPath,{p_id:gen,p_actor:actor,p_session:sess,p_success:true},service)).result,false,'no metadata proof');
+ const changed=await call('/auth/v1/admin/users/'+uid,{password:temporary,app_metadata:{...metadata,grillad_reset_generation:gen}},service,'PUT');assert.equal(changed.ok,true);
+ assert.equal((await call(finishPath,{p_id:gen,p_actor:actor,p_session:sess,p_success:true},service)).result,true);
+ assert.equal((await call(beginPath,{...attempt,p_generation:randomUUID()},service)).result,false,'foreign generation refused');
+ assert.equal((await call(beginPath,{...attempt,p_generation:null},service)).result,false,'legacy generation refused');
+ assert.equal((await call(reservePath,{...reserve,p_id:randomUUID()},service)).result,null,'second reset refused');
+ assert.equal((await grant(email,old)).ok,false,'superseded provisional password refused');
+ const rotated=await gateway({action:'first_use',phone:alias,password:temporary,new_password:personal});assert.equal(rotated.status,200,'reset rotation '+rotated.status+' '+(rotated.body.error??''));
+ assert.equal(rotated.body.result.state,'complete');
+ assert.equal((await grant(email,temporary)).ok,false,'issued provisional password refused after rotation');
+ const signed=await gateway({action:'login',phone:alias,password:personal,installation:randomUUID(),platform:'web'});assert.equal(signed.status,200);assert.equal(signed.body.result.user_id,uid);assert.equal(signed.body.result.renewal_only,false);
+ assert.equal(sql("select count(*) from grillad_private.central_trials where request_id=:'req' and user_id=:'uid' and ends_at=starts_at+interval '72 hours';",vars),'1');
+ assert.equal(sql("select count(*) from famille_core.payment_intents where subscription_id=:'sub';",{sub:created.subscription}),'0');
+ assert.equal((await call(reservePath,{...reserve,p_id:randomUUID()},service)).result,null,'activated identity cannot reset');
+ assert.equal((await call('/auth/v1/logout?scope=local',{},signed.body.result.access)).ok,true);
+ assert.equal((await call('/auth/v1/logout?scope=local',{},staff.result.access_token)).ok,true);
+ console.log('GRILLAD_REAL_PENDING_RESET_ALIAS_GENERATION_PASS');
+});
