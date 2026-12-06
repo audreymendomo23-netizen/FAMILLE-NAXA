@@ -1,0 +1,65 @@
+name: LOYABLE — hosted O08c isolated replacement
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/loyable-web-kanban-20261204]
+    paths:
+      - '.github/workflows/loyable-hosted-o08c.yml'
+      - 'docs/loyable/qualification/hosted-o08c-replacement.mjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: loyable-hosted-o08c-isolated-fixture
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check syntax before fixture availability
+        run: node --check docs/loyable/qualification/hosted-o08c-replacement.mjs
+      - name: Require a separately authorized empty test owner
+        env:
+          LOYABLE_O08C_LOGIN: ${{ secrets.LOYABLE_O08C_LOGIN }}
+          LOYABLE_O08C_PASSWORD: ${{ secrets.LOYABLE_O08C_PASSWORD }}
+          LOYABLE_O08C_MEMBER_ID: ${{ secrets.LOYABLE_O08C_MEMBER_ID }}
+          LOYABLE_O08C_ORG_ID: ${{ secrets.LOYABLE_O08C_ORG_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "$LOYABLE_O08C_LOGIN" ] || [ -z "$LOYABLE_O08C_PASSWORD" ] || [ -z "$LOYABLE_O08C_MEMBER_ID" ] || [ -z "$LOYABLE_O08C_ORG_ID" ]; then
+            echo "::error::BLOCKED_O08C_SEPARATE_FIXTURE_NOT_CONFIGURED"
+            exit 1
+          fi
+      - name: Resolve exact previously qualified immutable preview
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash docs/loyable/qualification/resolve-bulk-preview.sh
+      - name: Install isolated pinned Playwright
+        run: |
+          cd docs/loyable/qualification
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.51.1
+          npx --no-install playwright install --with-deps chromium
+      - name: Execute real hosted isolated owner and tenant journeys
+        env:
+          LOYABLE_CANDIDATE_ORIGIN: ${{ steps.candidate.outputs.origin }}
+          LOYABLE_CANDIDATE_REVISION: ${{ steps.candidate.outputs.revision }}
+          LOYABLE_O08C_LOGIN: ${{ secrets.LOYABLE_O08C_LOGIN }}
+          LOYABLE_O08C_PASSWORD: ${{ secrets.LOYABLE_O08C_PASSWORD }}
+          LOYABLE_O08C_MEMBER_ID: ${{ secrets.LOYABLE_O08C_MEMBER_ID }}
+          LOYABLE_O08C_ORG_ID: ${{ secrets.LOYABLE_O08C_ORG_ID }}
+        run: node docs/loyable/qualification/hosted-o08c-replacement.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loyable-o08c-isolated-evidence
+          path: loyable-o08c-evidence/report.json
+          if-no-files-found: ignore
+          retention-days: 14
