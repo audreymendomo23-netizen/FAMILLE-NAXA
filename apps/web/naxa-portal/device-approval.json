@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "artifactId": 16010490037,
+  "runId": 47702328751,
+  "approved": {
+    "naxa-connected-devices": {
+      "sha256": "fbe8b82002db0e8716332180207f07fae4675bfc0a157c049c25c2ec54593d63",
+      "slug": "naxa",
+      "device": "desktop",
+      "sourceRepo": "audreymendomo23-netizen/NAXA"
+    }
+  },
+  "note": "Preview only: inspected original devices dashboard, small dev badge noted. Cropped client home rejected pending recapture. New captures must be reviewed separately."
+}

@@ -43,27 +43,27 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
  try{
   for(let i=0;i<90;i++){try{const r=await fetch(origin+'/',{signal:AbortSignal.timeout(5000)});if(r.ok)break}catch{}await new Promise(r=>setTimeout(r,1000));}
   browser=await chromium.launch();
-  for(const spec of [{id:'naxa-client-home',route:'/client',viewport:{width:540,height:960},scale:2,heading:/Bonjour|Bonsoir/,check:'Les plus recherchés'},{id:'naxa-connected-devices',route:'/suivi',viewport:{width:1920,height:1080},scale:1,heading:/Mon suivi santé/,check:'Appareils'}]){
+  for(const spec of [{id:'naxa-client-home',route:'/client',viewport:{width:390,height:844},scale:3,heading:/Bonjour|Bonsoir/,check:'Les plus recherchés',device:'android'},{id:'naxa-connected-devices',route:'/suivi',viewport:{width:1920,height:1080},scale:1,heading:/Mon suivi santé/,check:'Appareils',device:'desktop'},{id:'naxa-client-purchases',route:'/client?onglet=achats',viewport:{width:820,height:1180},scale:1,heading:/Achats|Réservations|Commandes/,check:'Mon panier',device:'tablet'}]){
    let context;
    try{
     context=await browser.newContext({viewport:spec.viewport,deviceScaleFactor:spec.scale,locale:'fr-FR',timezoneId:'Africa/Douala',reducedMotion:'reduce',serviceWorkers:'block'});
     await context.addCookies([{name:'naxa-age-status-v2',value:'adult',url:origin},...Array.from(jar,([name,value])=>({name,value,url:origin}))]);
     await context.addInitScript(()=>{localStorage.setItem('naxa-langue','fr');localStorage.setItem('naxa-theme-night-v1','day');localStorage.setItem('naxa-home-age-declaration-v1',JSON.stringify({confirmed:true,at:Date.now()}));});
     await context.route('**/*',route=>{const u=new URL(route.request().url());return [origin,fixture].includes(u.origin)?route.continue():route.abort();});
-    const page=await context.newPage();const response=await page.goto(origin+spec.route,{waitUntil:'domcontentloaded',timeout:120000});assert.ok(response?.ok());assert.equal(new URL(page.url()).pathname,spec.route);
+    const page=await context.newPage();const response=await page.goto(origin+spec.route,{waitUntil:'domcontentloaded',timeout:120000});assert.ok(response?.ok());assert.equal(new URL(page.url()).pathname,new URL(spec.route,origin).pathname);
     await page.getByRole('heading',{name:spec.heading}).first().waitFor({timeout:120000});
     await page.getByText(spec.check,{exact:true}).first().waitFor({timeout:60000});
-    await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(1600);
-    assert.equal(new URL(page.url()).pathname,spec.route);
+    await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(5500);await page.evaluate(()=>window.scrollTo(0,0));
+    assert.equal(new URL(page.url()).pathname,new URL(spec.route,origin).pathname);
     if(spec.id==='naxa-connected-devices'){await page.getByRole('button',{name:'Explorer les appareils',exact:true}).click();await page.waitForTimeout(400);}
     const png=await page.screenshot({path:path.join(out,spec.id+'.png'),animations:'disabled',fullPage:false});
     const dim=await sharp(png).metadata();assert.equal(dim.width,spec.viewport.width*spec.scale);assert.equal(dim.height,spec.viewport.height*spec.scale);
     const stats=await sharp(png).stats();assert.ok(stats.channels.some(c=>c.stdev>10),'blank screenshot');
     let webp;for(const quality of [90,86,82,78,74,70,66]){const data=await sharp(png).webp({quality,effort:5}).toBuffer();if(data.length<=240000){webp={data,quality};break;}}
     assert.ok(webp,'image transfer budget exceeded');await fs.writeFile(path.join(out,spec.id+'.webp'),webp.data);
-    report.push({id:spec.id,status:'candidate',route:spec.route,revision,fixture:true,width:dim.width,height:dim.height,originalSha256:hash(png),sha256:hash(webp.data),originalBytes:png.length,bytes:webp.data.length,quality:webp.quality});
+    report.push({id:spec.id,status:'candidate',route:spec.route,device:spec.device,slug:'naxa',sourceRepo:'audreymendomo23-netizen/NAXA',revision,fixture:true,width:dim.width,height:dim.height,originalSha256:hash(png),sha256:hash(webp.data),originalBytes:png.length,bytes:webp.data.length,quality:webp.quality});
    }catch(e){report.push({id:spec.id,status:'blocked',reason:String(e.message).slice(0,500)});}finally{await context?.close();}
   }
  }finally{await browser?.close();server.kill();http.close();await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));}
- assert.equal(report.filter(x=>x.status==='candidate').length,2,'both requested screenshots must be captured');
+ assert.equal(report.filter(x=>x.status==='candidate').length,3,'three distinct screenshots must be captured');
 })().catch(e=>{console.error(e.message);http.close();process.exitCode=1});

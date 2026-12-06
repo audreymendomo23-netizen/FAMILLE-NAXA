@@ -1,0 +1,68 @@
+name: NAXA Portal — import reviewed device screens
+on:
+  push:
+    branches: [work/naxa-portal-video-reference-20261206]
+    paths:
+      - 'apps/web/naxa-portal/device-approval.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: naxa-portal-reviewed-media-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/work/naxa-portal-video-reference-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read explicit immutable review approval
+        id: approval
+        run: |
+          set -euo pipefail
+          p=apps/web/naxa-portal/device-approval.json
+          jq -e '.schema==1 and (.approved|type=="object")' "$p" >/dev/null
+          if [[ "$(jq '.approved|length' "$p")" == 0 ]]; then echo "ready=false" >> "$GITHUB_OUTPUT"; echo "No Full HD capture approved yet; nothing published"; exit 0; fi
+          jq -e '(.artifactId|type=="number" and .>0) and (.runId|type=="number" and .>0)' "$p" >/dev/null
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "artifact=$(jq -r .artifactId "$p")" >> "$GITHUB_OUTPUT"
+          echo "run=$(jq -r .runId "$p")" >> "$GITHUB_OUTPUT"
+      - name: Retrieve exact reviewed artifact and validate provenance
+        if: steps.approval.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.approval.outputs.artifact }}
+          RUN_ID: ${{ steps.approval.outputs.run }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT" > "$RUNNER_TEMP/capture-artifact.json"
+          jq -e --argjson run "$RUN_ID" '.workflow_run.id==$run and .expired==false and (.name=="naxa-pharmacy-screenshot-candidates" or .name=="naxa-jobly-device-candidates" or .name=="naxa-loyable-device-candidates")' "$RUNNER_TEMP/capture-artifact.json" >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" > "$RUNNER_TEMP/reviewed-captures.zip"
+          mkdir -p "$RUNNER_TEMP/reviewed-captures"
+          unzip -q "$RUNNER_TEMP/reviewed-captures.zip" -d "$RUNNER_TEMP/reviewed-captures"
+      - name: Import and validate exact approved native Full HD bytes
+        if: steps.approval.outputs.ready == 'true'
+        working-directory: apps/web/naxa-portal
+        run: |
+          npm install --no-audit --no-fund
+          node import-device-screens.mjs "$RUNNER_TEMP/reviewed-captures"
+          npm test
+      - name: Commit only reviewed portal media
+        if: steps.approval.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch=work/naxa-portal-video-reference-20261206
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- apps/web/naxa-portal/media/device-screens/ apps/web/naxa-portal/device-showcases.json
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'feat(portal): import reviewed native device screenshots'
+          git push origin "HEAD:refs/heads/$branch"
+          gh workflow run naxa-portal-ci.yml --ref "$branch"

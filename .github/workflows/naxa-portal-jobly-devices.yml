@@ -1,0 +1,56 @@
+name: NAXA Portal — JOBLY device screenshots
+on:
+  push:
+    branches: [work/naxa-portal-video-reference-20261206]
+    paths:
+      - 'apps/web/naxa-portal/capture-jobly-devices.cjs'
+      - '.github/workflows/naxa-portal-jobly-devices.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: kenzimayaka-glitch/Jobly
+          ref: 008e5a783f128bc056db7421debd553646254f8f
+          path: _capture/jobly
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install portal capture tools
+        working-directory: apps/web/naxa-portal
+        run: npm install --no-audit --no-fund
+      - run: npm install --prefix "$RUNNER_TEMP/portal-browser" --no-save --ignore-scripts playwright@1.51.1
+      - run: node "$RUNNER_TEMP/portal-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Start real JOBLY UI on loopback with dummy configuration
+        working-directory: _capture/jobly
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:59999
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: fixture-only
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npx --yes pnpm@10.17.1 install --frozen-lockfile --ignore-scripts
+          # Runner-only Next.js UI configuration: omit development indicator from capture, not application source.
+          node --input-type=module -e "import fs from 'node:fs'; const p='next.config.mjs'; const s=fs.readFileSync(p,'utf8'); if(!s.includes('const nextConfig = {')) throw Error('Missing Next config anchor'); fs.writeFileSync(p,s.replace('const nextConfig = {','const nextConfig = { devIndicators: false,'));"
+          npm run dev -- --hostname 127.0.0.1 --port 4174 > "$RUNNER_TEMP/jobly-ui.log" 2>&1 &
+          for i in $(seq 1 40); do curl -fsS --max-time 4 http://127.0.0.1:4174/jobs >/dev/null && break; sleep 2; done
+          curl -fsS --max-time 60 http://127.0.0.1:4174/jobs >/dev/null
+      - name: Capture job feed, job detail and applications with fictional company logos
+        working-directory: apps/web/naxa-portal
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/portal-browser/node_modules/playwright
+        run: node capture-jobly-devices.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naxa-jobly-device-candidates
+          path: apps/web/naxa-portal/jobly-device-proof
+          if-no-files-found: error
