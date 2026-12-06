@@ -34,7 +34,7 @@ assert.deepEqual(ls.account.accepted_legal_documents,[]);
 assert.equal((await req("get_legal_documents",{locale:"fr"},ls.access_token,legalDevice)).status,400);
 assert.equal((await req("accept_legal_document",{kind:"terms",version:"2026-11-v1",locale:"fr",accepted:true},ls.access_token,legalDevice)).status,400);
 const initialBilling=await req("billing_status",{},ls.access_token,legalDevice);assert.equal(initialBilling.status,200,"owner billing independent of legal and optional onboarding");
-assert.equal((await initialBilling.json()).free_available,true);
+const initialBill=await initialBilling.json();assert.equal(initialBill.free_available,true);assert.equal(initialBill.setup_open,true);assert.equal(initialBill.configured,false);
 assert.equal((await req("complete_onboarding_step",{step:"tour"},ls.access_token,legalDevice)).status,401);
 // Inject a transient identity-provider error on an authenticated onboarding operation.
 simulatedAuthReadFailures=1;
@@ -77,7 +77,7 @@ const ownerLogin=await req("login",{identifier:newCred.login_id,password:newCred
 console.log("LOYABLE_OPERATOR_REAL_MFA_PASS: actual AAL2 TOTP, denied AAL1 and other device, isolated owner bootstrap");
  // N2 uses a real server-side organization projection; no self-declared client amount or quantity.
 await call("/rest/v1/ly_bill_subscription",{org_id:org,room_count:3,paid_rooms:0});
-const stat=await req("billing_status",{},ls.access_token,legalDevice);assert.equal(stat.status,200);const bs=await stat.json();assert.equal(bs.monthly_amount,3000);assert.equal(bs.active,false);
+const stat=await req("billing_status",{},ls.access_token,legalDevice);assert.equal(stat.status,200);const bs=await stat.json();assert.equal(bs.monthly_amount,3000);assert.equal(bs.active,false);assert.equal(bs.setup_open,true);
 assert.equal((await req("billing_status",{organization_id:crypto.randomUUID()},ls.access_token,legalDevice)).status,401);
 assert.equal((await req("billing_status",{},ls.access_token,otherDevice)).status,401);
 assert.equal((await req("billing_create_intent",{request_id:crypto.randomUUID(),cadence:"monthly",channel:"mtn_momo",amount:1},ls.access_token,legalDevice)).status,401);
@@ -88,6 +88,7 @@ assert.equal((await req("billing_referral_code",{},ls.access_token,legalDevice))
 assert.equal((await req("billing_confirm",{intent_id:intent.id},ls.access_token,legalDevice)).status,400);
 // Universal account and independent memberships across two verified landlords.
 await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()+3600000).toISOString()},key,"PATCH");
+const paidSetup=(await (await req("billing_status",{},ls.access_token,legalDevice)).json());assert.equal(paidSetup.setup_open,false);console.log("LOYABLE_BILLING_SETUP_OPEN_PASS: unconfigured, configured unpaid, and previously activated account");
 const tc=await req("tenant_create",{display_name:"Fixture tenant",site_id:site},ls.access_token,legalDevice);assert.equal(tc.status,200);const tenant=await tc.json();assert.ok(!("entry_token" in tenant));
 const td=crypto.randomUUID();const tr=await req("login",{identifier:tenant.login_id,password:tenant.temporary_password,remember_device:true},"",td);assert.equal(tr.status,200);const ts=await tr.json();assert.equal(ts.account.role_code,"tenant");assert.notEqual(ts.account.organization_id,org);assert.deepEqual(ts.account.active_site_ids,[]);assert.equal(ts.require_password_change,true);
 assert.equal((await req("tenant_memberships",{},ts.access_token,td)).status,401);
