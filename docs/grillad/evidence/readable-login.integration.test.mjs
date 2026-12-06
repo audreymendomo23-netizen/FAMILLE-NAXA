@@ -145,3 +145,8 @@ test('refresh denial closes rotated session, successful refresh retains it',asyn
   const f=fixture(opts);assert.equal((await f.run(input)).status,status);assert.equal(count(f,'/auth/v1/logout'),calls);
  }
 });
+
+test('wrong password or denied lookup without minted token never logs out another session',async()=>{
+ const f=fixture();assert.equal((await f.run({...login(alias),password:'IncorrectFixture'})).status,401);assert.equal(count(f,'/auth/v1/logout'),0);
+ const unknown=fixture();assert.equal((await unknown.run(login('GR-INCONNU'))).status,401);assert.equal(count(unknown,'/auth/v1/logout'),0)
+});
