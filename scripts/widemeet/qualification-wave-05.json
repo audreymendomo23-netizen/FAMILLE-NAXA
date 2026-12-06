@@ -85,7 +85,12 @@
       "bulk": "B2",
       "kind": "recipe",
       "description": "Récurrence quotidienne/hebdo/mensuelle/personnalisée, édition occurrence/série, annulation et rollback/rejeu.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "actual N2 atomic recurrence creation, retry, rollback, tenant rights and whole series cancellation"
+        }
+      ],
       "complete": false
     },
     {
@@ -140,7 +145,12 @@
       "bulk": "B2",
       "kind": "recipe",
       "description": "Pause/reprise/fin salle, restrictions entrants, chat politique, suspension des flux et reprise correcte.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B2 actual agenda and room media: host upload, RSVP and tenant scope, chat permission, pause and closure"
+        }
+      ],
       "complete": false
     },
     {
@@ -182,7 +192,12 @@
       "bulk": "B2",
       "kind": "recipe",
       "description": "Qualité présentation Low/Medium/High réellement mesurée, plafond, ratio, distinction caméra, repli et remontée.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B2 server-authorized presentation ceiling changes without altering camera/microphone rights"
+        }
+      ],
       "complete": false
     },
     {
@@ -279,7 +294,12 @@
       "bulk": "B4",
       "kind": "recipe",
       "description": "Électorat ciblé figé, refus identifiants invalides/doublons et non-réponse distincte.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B4 targeted ten point survey and transparent denominator"
+        }
+      ],
       "complete": false
     },
     {
@@ -287,7 +307,12 @@
       "bulk": "B4",
       "kind": "recipe",
       "description": "Quorum, majorité simple/absolue/seuil, abstention, égalité et zéro exprimé; calculs exacts.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B4 actual Edge majority rules, abstention secrecy and denominator"
+        }
+      ],
       "complete": false
     },
     {
