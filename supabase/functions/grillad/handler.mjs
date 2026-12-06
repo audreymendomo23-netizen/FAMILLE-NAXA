@@ -1,3 +1,5 @@
+import {rotateFirstUse} from './first-use.mjs';
+import {resolveReadableLogin,readableLogin,validReadableRequest} from './readable-login.mjs';
 import {establishNaxaSession} from './naxa-session.mjs';
 import {start as startDrive} from '../grillad-drive/worker.mjs';
 // Dedicated GRILLAD gateway, adapted from the family accounting bearer/RPC pattern.
@@ -15,19 +17,67 @@ export async function handle(request,env,fetcher=fetch){
  const base=(env.url||'').replace(/\/$/,'');if(!/^https?:\/\/[^/]+$/.test(base)||!env.key)return reply(503,{error:'NOT_CONFIGURED'});
  let body;try{const raw=await request.text();if(raw.length>700000)return reply(413,{error:'TOO_LARGE'});body=JSON.parse(raw);if(!body||typeof body!=='object'||Array.isArray(body))throw Error()}catch{return reply(400,{error:'INVALID_BODY'})}
  const bearer=request.headers.get('authorization')||'';
- async function post(path,data,token=env.key){
-  const r=await fetcher(base+path,{method:'POST',headers:{apikey:env.key,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(15000)});
+ async function post(path,data,token=env.key,apiKey=token===env.service?env.service:env.key){
+  const r=await fetcher(base+path,{method:'POST',headers:{apikey:apiKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(15000)});
   const result=await r.json().catch(()=>null);
   return {status:r.status,ok:r.ok,result};
  }
  function upstream(x){return x.ok?reply(200,{result:x.result}):reply(x.status===401?401:x.status===403||x.result?.code==='42501'?403:x.status===429?429:x.status>=500?503:400,{error:x.result?.code==='42501'?'ACCESS_DENIED':'OPERATION_REFUSED'});}
  try{
+  // Close only the newly created/rotated session, never other devices or the user's other applications.
+  async function closeDeniedSession(token){
+   if(typeof token!=='string'||!token)return;
+   const r=await fetcher(base+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:env.key,Authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(15000)});
+   if(!r.ok)throw Error('DENIED_SESSION_CLOSE');
+  }
   async function workspaceFor(token){
    const w=await post('/rest/v1/rpc/grillad_workspace',{},token);
    if(!w.ok||!Array.isArray(w.result))return null;
    if(w.result.length)return {sites:w.result,renewal_only:false};
    const b=await post('/rest/v1/rpc/grillad_renewal_workspace',{},token);
    return b.ok&&Array.isArray(b.result)&&b.result.length?{sites:b.result,renewal_only:true}:null;
+  }
+  // Optional native alias resolution. Known aliases use the same internal login and limiter as historical identifiers.
+  if(['first_use','login','recovery'].includes(body.action)&&env.readableLoginEnabled===true&&env.service){
+   if(body.action==='first_use'&&env.firstUseEnabled!==true)return reply(503,{error:'FIRST_USE_NOT_CONFIGURED'});
+   if(readableLogin(body.phone)&&!validReadableRequest(body))return reply(400,{error:body.action==='first_use'?'INVALID_FIRST_USE':body.request!=null||body.invite!=null?'INVALID_INVITATION':'INVALID_LOGIN'});
+   const resolved=await resolveReadableLogin(body.phone,true,async(p_app,p_login)=>{
+    const x=await post('/rest/v1/rpc/naxa_control_resolve_client_login_alias',{p_app,p_login},env.service,env.service);
+    if(!x.ok)throw Error('ALIAS_RESOLUTION_UNAVAILABLE');return x.result;
+   });
+   if(resolved.kind==='resolved')body.phone=resolved.native;
+   if(resolved.kind==='unknown'){
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grillad:readable:'+resolved.canonical));
+    const p_hash=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
+    const r=await post('/rest/v1/rpc/grillad_auth_begin',{p_hash,p_recovery:body.action==='recovery'},env.service,env.service);
+    if(body.action==='recovery')return reply(200,{result:{received:true}});
+    if(!r.ok||r.result!==true)return reply(429,{error:'TEMPORARILY_LOCKED'});
+    return reply(401,{error:'INVALID_CREDENTIALS'});
+   }
+  }
+  if(body.action==='first_use'){
+   if(env.firstUseEnabled!==true||!env.service)return reply(503,{error:'FIRST_USE_NOT_CONFIGURED'});
+   const adminRpc=async(name,data)=>{const r=await post('/rest/v1/rpc/grillad_'+name,data,env.service,env.service);if(!r.ok)throw Error('FIRST_USE_RPC');return r.result};
+   const out=await rotateFirstUse(body,{
+    rateLimit:async p_hash=>await adminRpc('auth_begin',{p_hash,p_recovery:false})===true,
+    verify:async(email,password)=>{
+     const x=await post('/auth/v1/token?grant_type=password',{email,password});
+     if(!x.ok)return null;
+     if(!x.result?.access_token||!x.result?.user)throw Error('FIRST_USE_PROOF');
+     const closed=await fetcher(base+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:env.key,Authorization:'Bearer '+x.result.access_token},redirect:'error',signal:AbortSignal.timeout(15000)});
+     if(!closed.ok)throw Error('FIRST_USE_SESSION_CLOSE');
+     return x.result.user;
+    },
+    attempt:()=>crypto.randomUUID(),
+    context:(p_user,p_request)=>adminRpc('first_use_context',{p_user,p_request}),
+    begin:async(p_user,p_request,p_attempt,p_generation)=>await adminRpc('first_use_begin_generation',{p_user,p_request,p_attempt,p_generation:p_generation??null})===true,
+    finish:async(p_user,p_request,p_attempt)=>await adminRpc('first_use_finish',{p_user,p_request,p_attempt})===true,
+    change:async(id,password,app_metadata)=>{
+     const x=await fetcher(base+'/auth/v1/admin/users/'+id,{method:'PUT',headers:{apikey:env.service,Authorization:'Bearer '+env.service,'Content-Type':'application/json'},body:JSON.stringify({password,app_metadata}),redirect:'error',signal:AbortSignal.timeout(15000)});
+     if(!x.ok)throw Error('FIRST_USE_WRITE');
+    }
+   });
+   return reply(out.status,out.status===200?{result:out.result}:out.result);
   }
   const usernameOf=v=>typeof v==='string'&&/^[a-z][a-z0-9_.-]{3,31}$/.test(v.trim().toLowerCase())?v.trim().toLowerCase():null;
   const hashOf=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grillad:'+v))),x=>x.toString(16).padStart(2,'0')).join('');
@@ -36,7 +86,7 @@ export async function handle(request,env,fetcher=fetch){
   const strong=v=>typeof v==='string'&&v.length>=10&&v.length<=128&&/[A-Za-z]/.test(v)&&/\d/.test(v)&&/[^A-Za-z0-9]/.test(v);
   if(body.action==='naxa_exchange'){const result=await establishNaxaSession({body,env,base,post,validProfile,workspaceFor,fetcher});return reply(result.status,result.body);}
   if(body.action==='signup_internal'){
-   const username=usernameOf(body.username);if(!env.service||!username||!strong(body.password)||!validProfile(body)||!uuid.test(body.installation)||!['web','android'].includes(body.platform))return reply(400,{error:'SIGNUP_INPUT'});
+   const username=usernameOf(body.username);if(!env.service||!username||/^gr-[0-9a-f]{20}$/.test(username)||readableLogin(username)||!strong(body.password)||!validProfile(body)||!uuid.test(body.installation)||!['web','android'].includes(body.platform))return reply(400,{error:'SIGNUP_INPUT'});
    const hash=await hashOf('internal:'+username),email=await aliasOf(username);
    const guard=await post('/rest/v1/rpc/grillad_auth_begin',{p_hash:hash,p_recovery:false},env.service);if(!guard.ok||guard.result!==true)return reply(429,{error:'TEMPORARILY_LOCKED'});
    const deviceGuard=await post('/rest/v1/rpc/grillad_auth_begin',{p_hash:await hashOf('signup-device:'+body.installation),p_recovery:false},env.service);if(!deviceGuard.ok||deviceGuard.result!==true)return reply(429,{error:'TEMPORARILY_LOCKED'});
@@ -54,35 +104,50 @@ export async function handle(request,env,fetcher=fetch){
   }
   if(body.action==='login'||body.action==='recovery'){
    if(!env.service)return reply(503,{error:'AUTH_NOT_CONFIGURED'});
-   const username=usernameOf(body.phone);const email=username?await aliasOf(username):null;
+   const rawIdentifier=String(body.phone||'').trim().toLowerCase();
+   const central=/^gr-[0-9a-f]{20}$/.test(rawIdentifier);
+   const username=central?rawIdentifier:readableLogin(rawIdentifier)?null:usernameOf(rawIdentifier);
    const phone=String(body.phone||'').replace(/[\s().-]/g,'');
-   if(!email&&!/^\+[1-9]\d{7,14}$/.test(phone))return reply(400,{error:'INVALID_PHONE'});
+   if(!username&&!/^\+[1-9]\d{7,14}$/.test(phone))return reply(400,{error:'INVALID_PHONE'});
+   const alias=username?'grillad-'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grillad:internal:'+username))),x=>x.toString(16).padStart(2,'0')).join('').slice(0,48)+'@accounts.grillad.invalid':null;
    const recovery=body.action==='recovery';
    if(!recovery&&(typeof body.password!=='string'||body.password.length<1||body.password.length>256||!uuid.test(body.installation)||!['web','android'].includes(body.platform)))return reply(400,{error:'INVALID_LOGIN'});
    const hasInvite=!recovery&&(body.request!=null||body.invite!=null);
-   if(hasInvite&&(email||!uuid.test(body.request)||typeof body.invite!=='string'||!/^[A-Za-z0-9_-]{32,128}$/.test(body.invite)))return reply(400,{error:'INVALID_INVITATION'});
+   if(hasInvite&&(username||!uuid.test(body.request)||typeof body.invite!=='string'||!/^[A-Za-z0-9_-]{32,128}$/.test(body.invite)))return reply(400,{error:'INVALID_INVITATION'});
    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grillad:'+(username?'internal:'+username:phone)));const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
    async function control(path,data){const r=await fetcher(base+'/rest/v1/rpc/'+path,{method:'POST',headers:{apikey:env.service,Authorization:'Bearer '+env.service,'Content-Type':'application/json'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(15000)});return r.ok&&await r.json()===true}
    const allowed=await control('grillad_auth_begin',{p_hash:hash,p_recovery:recovery});
    if(recovery)return reply(200,{result:{received:true}}); // uniform response; not proof of delivery or account existence
    if(!allowed)return reply(429,{error:'TEMPORARILY_LOCKED'});
-   const x=await post('/auth/v1/token?grant_type=password',{...(email?{email}:{phone}),password:body.password});
+   const x=await post('/auth/v1/token?grant_type=password',{...(alias?{email:alias}:{phone}),password:body.password});
    if(!x.ok)return reply(401,{error:'INVALID_CREDENTIALS'});
-   const s=x.result;if(!s?.access_token||!s?.refresh_token||!uuid.test(s.user?.id)||s.user?.app_metadata?.must_change_password||(username&&(s.user?.app_metadata?.grillad_internal!==true||s.user?.app_metadata?.grillad_username!==username)))return reply(403,{error:'ACCOUNT_SETUP_REQUIRED'});
+   const s=x.result;let delivered=false;
+   try{
+   if(!s?.access_token||!s?.refresh_token||!uuid.test(s.user?.id)||s.user?.app_metadata?.must_change_password)return reply(403,{error:'ACCOUNT_SETUP_REQUIRED'});
+   if(central){
+    const m=s.user.app_metadata??{};
+    if(s.user.email!==alias||!s.user.email_confirmed_at||s.user.is_anonymous===true||m.grillad_internal!==true||m.grillad_username!==username||!uuid.test(m.control_client_request??'')||username!=='gr-'+m.control_client_request.replaceAll('-','').slice(0,20)||!(/^[0-9a-f]{64}$/.test(m.grillad_central_phone_hash??'')))return reply(403,{error:'ACCOUNT_SETUP_REQUIRED'});
+   }else if(username){
+    const m=s.user.app_metadata??{};
+    if(s.user.email!==alias||m.grillad_internal!==true||m.grillad_username!==username||Object.hasOwn(m,'control_client_request')||Object.hasOwn(m,'grillad_central_phone_hash'))return reply(403,{error:'ACCOUNT_SETUP_REQUIRED'});
+   }
    let sid;try{sid=JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).session_id}catch{return reply(403,{error:'SESSION'})}
    if(hasInvite){const accepted=await post('/rest/v1/rpc/grillad_employee_accept',{p_request:body.request,p_token:body.invite},s.access_token);if(!accepted.ok||accepted.result?.status!=='processed')return reply(403,{error:'INVITATION_DENIED'});}
    if(!uuid.test(sid)||!await control('grillad_auth_finish',{p_hash:hash,p_user:s.user.id,p_session:sid,p_installation:body.installation,p_platform:body.platform}))return reply(403,{error:'DEVICE_OR_GRANT_DENIED'});
    const w=await workspaceFor(s.access_token);if(!w)return reply(403,{error:'NO_WORKSPACE'});
-   return reply(200,{result:{user_id:s.user.id,access:s.access_token,refresh:s.refresh_token,...w}});
+   const response=reply(200,{result:{user_id:s.user.id,access:s.access_token,refresh:s.refresh_token,...w}});delivered=true;return response;
+   }finally{if(!delivered)await closeDeniedSession(s?.access_token)}
   }
   if(body.action==='refresh'){
    if(typeof body.refresh!=='string'||body.refresh.length<10||body.refresh.length>8192)return reply(400,{error:'INVALID_REFRESH'});
    const x=await post('/auth/v1/token?grant_type=refresh_token',{refresh_token:body.refresh});
-   if(!x.ok)return upstream(x);const s=x.result;
+   if(!x.ok)return upstream(x);const s=x.result;let delivered=false;
+   try{
    if(!s?.access_token||!s?.refresh_token)return reply(401,{error:'SESSION'});
    let uid=s.user?.id;try{uid=uid||JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub}catch{}if(!uuid.test(uid))return reply(401,{error:'SESSION'});
    const w=await workspaceFor(s.access_token);if(!w)return reply(403,{error:'NO_WORKSPACE'});
-   return reply(200,{result:{user_id:uid,access:s.access_token,refresh:s.refresh_token,...w}});
+   const response=reply(200,{result:{user_id:uid,access:s.access_token,refresh:s.refresh_token,...w}});delivered=true;return response;
+   }finally{if(!delivered)await closeDeniedSession(s?.access_token)}
   }
   if(['connect_catalog','connect_submit','connect_status','connect_pair'].includes(body.action)){
    if(!env.service||typeof body.qr!=='string'||!/^[A-Za-z0-9_-]{32,128}$/.test(body.qr))return reply(403,{error:'PARTNER_UNAVAILABLE'});
