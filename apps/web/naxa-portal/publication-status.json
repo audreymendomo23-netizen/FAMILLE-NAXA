@@ -6,7 +6,9 @@
     "support-and-demo-qualification": null,
     "manual-accessibility-and-performance": null,
     "cloudflare-preview-and-rollback": null,
-    "explicit-production-approval": null,
+    "explicit-production-approval": {
+      "reference": "Instruction explicite utilisateur du 06/12/2026 : finaliser et déployer en production le site institutionnel NAXA. Ne vaut pas validation des droits tiers, de la conformité juridique ni des autres gates."
+    },
     "arabic-translation-review": null
   }
 }
