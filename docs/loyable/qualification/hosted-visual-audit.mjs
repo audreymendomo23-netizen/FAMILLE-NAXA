@@ -4,7 +4,7 @@ import {mkdir,writeFile} from "node:fs/promises";
 const base=process.env.LOYABLE_CANDIDATE_ORIGIN??"";
 const candidateRevision=process.env.LOYABLE_CANDIDATE_REVISION??"";
 assert.match(base,/^https:\/\/[a-f0-9]{8,32}\.loyable(-[a-z0-9]+)?\.pages\.dev$/);
-assert.equal(candidateRevision,"23cdd53c3e6c6a7ce038ea65d20c065749eb6f18");
+assert.equal(candidateRevision,"dc4e53aa3d1080ba2ceb56fb76a725c6534d90d1");
 const member="e55cca70-3ff1-4cdd-bca3-dfa92edc4222",org="daf9c0db-9cfb-4061-bca2-68de96c97fec";
 const fixture="LY-E55CCA703FF1",siteName="NAXA TEST E2E",unitName="TEST E2E 01";
 
@@ -21,12 +21,13 @@ function scoped(data){check(data.sites.length<=1&&data.units.length<=1&&data.sit
 try{
  stage="fixture secret";const password=process.env.LOYABLE_E2E_PASSWORD;check(password&&password.length>=10);
  stage="launch";const {chromium}=await import("playwright");browser=await chromium.launch({headless:true});context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:"block",locale:"fr-FR"});const page=await context.newPage();page.setDefaultTimeout(15000);
- const safeReads=new Set(["list","bulk_list","architecture_status","architecture_members","supervision_tasks","n5_listing_list","n5_maintenance_inbox","n6_owner_decision_history","n6_owner_insights","n5_provider_search","draft_allowance","n6_camera_inventory","n6_gateway_list","n6_camera_pending","n6_notification_list","n6_support_list"]);
- await context.route("**/*",async route=>{const req=route.request(),u=new URL(req.url());if(["GET","HEAD","OPTIONS"].includes(req.method()))return route.continue();if(req.method()!=="POST"||u.origin!==base||!u.pathname.startsWith("/session/"))return route.abort();let q;try{q=req.postDataJSON()}catch{return route.abort()}const action=u.pathname.split("/").pop();if(q?.app_code!=="loyable"||q.action!==action)return route.abort();if(action==="login"&&q.identifier===fixture&&!verified)return route.continue();if(action==="refresh"||action==="logout")return route.continue();if(!verified)return route.abort();if(["billing_status","landlord_qr_status","tenant_list"].includes(action))return route.continue();if(action==="property_workspace"&&safeReads.has(q.operation))return route.continue();const key=action==="property_workspace"?q.operation:action;if(typeof key==="string"&&/^[a-z_]{1,80}$/.test(key))blocked.add(key);return route.abort()});
+ const safeReads=new Set(["list","bulk_list","architecture_status","architecture_members","supervision_tasks","n5_listing_list","n5_maintenance_inbox","n6_owner_decision_history","n6_owner_insights","n5_provider_search","draft_allowance","n6_camera_inventory","n6_gateway_list","n6_camera_pending","n6_notification_list","n6_support_list","owner_profile_get","n5_marketplace_search","n5_mission_list","n5_conversation_list","n5_camera_list","n6_tenant_archive"]);
+ await context.route("**/*",async route=>{const req=route.request(),u=new URL(req.url());if(["GET","HEAD","OPTIONS"].includes(req.method()))return route.continue();if(req.method()!=="POST"||u.origin!==base||!u.pathname.startsWith("/session/"))return route.abort();let q;try{q=req.postDataJSON()}catch{return route.abort()}const action=u.pathname.split("/").pop();if(q?.app_code!=="loyable"||q.action!==action)return route.abort();if(action==="login"&&q.identifier===fixture&&!verified)return route.continue();if(action==="refresh"||action==="logout")return route.continue();if(!verified)return route.abort();if(["billing_status","landlord_qr_status","tenant_list"].includes(action))return route.continue();if(action==="property_workspace"&&(safeReads.has(q.operation)||(q.operation==="n6_notification_preferences"&&q.input&&Object.keys(q.input).length===0)))return route.continue();const key=action==="property_workspace"?q.operation:action;if(typeof key==="string"&&/^[a-z_]{1,80}$/.test(key))blocked.add(key);return route.abort()});
   stage="real login";await page.goto(base+"/",{waitUntil:"domcontentloaded"});await page.getByLabel("Identifiant LOYABLE").fill(fixture);await page.getByLabel("Mot de passe",{exact:true}).fill(password);const response=page.waitForResponse(r=>r.url()===base+"/session/login"&&r.request().method()==="POST");await page.getByRole("button",{name:"Se connecter",exact:true}).click();const signed=await response;stage="login HTTP "+signed.status();check(signed.status()===200);const session=await signed.json();stage="login response owner role";check(session.account?.role_code==="owner");stage="login response fixture member";check(session.account.member_id===member);stage="login response fixture organization";check(session.account.organization_id===org);stage="login response password changed";check(session.require_password_change===false);stage="login response token boundary";check(!("access_token" in session)&&!("refresh_token" in session));verified=true;stage="owner shell after login";await page.locator(".vp-profile-trigger").waitFor();stage="owner shell French selector";await page.getByRole("button",{name:"Français",exact:true}).click();pass("real owner login and exact fixture identity");
 
  stage="fixture scope";const data=await snapshot(page);scoped(data);pass("test portfolio identity and scope verified");
  const activateRoute=async r=>{let l;if(r==="loyable-profile"){await page.locator(".vp-profile-trigger").click();l=page.locator(".vp-profile-popover a")}else{l=page.locator('.ok-nav a[href="#'+r+'"]');if(!await l.isVisible())await page.locator(".vp-mobile-more").click()}await l.click();await page.locator('.ok-content[data-owner-route="'+r+'"]').waitFor();check(await l.getAttribute("aria-current")==="page")};
+ const settleTheme=async expected=>{const toggle=page.getByRole("button",{name:"Light / dark",exact:true});await page.waitForFunction(()=>!document.documentElement.dataset.ownerThemeTransition&&!document.querySelector(".vp-light-veil"));if(await page.evaluate(()=>document.documentElement.dataset.theme)!==expected)await toggle.click();await page.waitForFunction(t=>document.documentElement.dataset.theme===t&&!document.documentElement.dataset.ownerThemeTransition&&!document.querySelector(".vp-light-veil"),expected,{timeout:5000});check(await toggle.getAttribute("aria-pressed")===(expected==="dark"?"true":"false"))};
  const routes=["loyable-overview","loyable-housing","loyable-tenants","loyable-finance","loyable-maintenance","loyable-listings","loyable-documents","loyable-collaborators","loyable-services","loyable-assistance","loyable-profile"];
  for(const [code,label] of [["fr","Français"],["en","English"],["ff-CM","Fulfulde"],["ar","العربية"]]){
  await page.getByRole("button",{name:label,exact:true}).click();
@@ -42,15 +43,15 @@ try{
   for(const width of [360,820,1440,1920]){
    await page.setViewportSize({width,height:900});
    for(const theme of ["light","dark"]){
-    if(await page.evaluate(()=>document.documentElement.dataset.theme)!==theme)await page.getByRole("button",{name:"Light / dark"}).click();
+    await settleTheme(theme);
     for(const r of routes){
      stage="deep "+code+" "+width+" "+theme+" "+r;await activateRoute(r);
-     const baseline=await measure();record("deep route",{code,width,theme,route:r,status:baseline.overflow<=2?"pass":"fail",...baseline});
+     const baseline=await measure();check(await page.evaluate(()=>document.documentElement.dataset.theme)===theme);record("deep route",{code,width,theme,route:r,status:baseline.overflow<=2?"pass":"fail",...baseline});
      // Only nav children whose handlers were audited as local tab selection; include plain TransverseHub nav.
      const groups=page.locator(".ok-content nav:visible");
      const groupCount=await groups.count();
      for(let i=0;i<groupCount;i++){
-      const group=groups.nth(i),buttons=group.locator(":scope > button:visible"),count=await buttons.count();
+      const group=groups.nth(i),buttons=group.locator(":scope > button:visible, :scope > .vp-task-links > button:visible"),count=await buttons.count();
       for(let k=0;k<count;k++){
        const btn=buttons.nth(k);if(!await btn.isEnabled()){record("subtab",{code,width,theme,route:r,group:i,index:k,status:"disabled"});continue}
        try{await btn.click({timeout:3000});const g=await measure();record("subtab",{code,width,theme,route:r,group:i,index:k,status:g.overflow<=2?"pass":"fail",...g})}catch{record("subtab",{code,width,theme,route:r,group:i,index:k,status:"blocked"})}
@@ -67,11 +68,11 @@ try{
    pass("deep navigation group",{code,width});
   }
  }
- if(await page.evaluate(()=>document.documentElement.dataset.theme)!=="light")await page.getByRole("button",{name:"Light / dark"}).click();
+ await settleTheme("light");
  stage="decision shortcut";await page.getByRole("button",{name:"Français",exact:true}).click();await page.setViewportSize({width:390,height:844});await nav(page,"Tableau de bord");await page.getByRole("button",{name:"Accéder au centre de décisions"}).click();check(await page.evaluate(()=>document.activeElement?.id==="vp-pilot-decisions"));pass("mobile decision shortcut focus");
- stage="theme";await page.getByRole("button",{name:"Light / dark"}).click();check(await page.evaluate(()=>document.documentElement.dataset.theme==="dark"));await page.getByRole("button",{name:"Light / dark"}).click();check(await page.evaluate(()=>document.documentElement.dataset.theme==="light"));pass("theme toggle");
+ stage="theme";const beforeRoute=page.locator(".ok-content");const routeBefore=await beforeRoute.getAttribute("data-owner-route");await settleTheme("dark");check(await beforeRoute.getAttribute("data-owner-route")===routeBefore);await settleTheme("light");check(await beforeRoute.getAttribute("data-owner-route")===routeBefore);pass("theme toggle: committed theme, aria state, completed animation, same route");
  stage="read-only journal";const journal=await property(page,"n6_owner_decision_history",{offset:0});check(journal.status===200&&Array.isArray(journal.value?.data?.rows));pass("authenticated journal read");
  stage="logout";await page.locator(".vp-profile-trigger").click();await page.getByRole("button",{name:"Se déconnecter",exact:true}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();pass("logout");
- const deepFailures=evidence.filter(x=>["fail","blocked"].includes(x.status));console.log("LOYABLE_HOSTED_DEEP_AUDIT "+JSON.stringify({total:evidence.length,failures:deepFailures.length,disabled:evidence.filter(x=>x.status==="disabled").length,blockedOperations:[...blocked]}));if(deepFailures.length)process.exitCode=1;else console.log("LOYABLE_HOSTED_VISUAL_NAV_PASS");
+ check(evidence.filter(x=>x.name==="navigation").length===176);check(evidence.filter(x=>x.name==="deep route").length===352);const deepFailures=evidence.filter(x=>["fail","blocked"].includes(x.status));console.log("LOYABLE_HOSTED_DEEP_AUDIT "+JSON.stringify({total:evidence.length,failures:deepFailures.length,disabled:evidence.filter(x=>x.status==="disabled").length,blockedOperations:[...blocked]}));if(deepFailures.length)process.exitCode=1;else console.log("LOYABLE_HOSTED_VISUAL_NAV_PASS");
 }catch{evidence.push({name:stage,status:"fail"});console.error("LOYABLE_HOSTED_VISUAL_NAV_STOP "+stage);process.exitCode=1}
 finally{if(context)await context.close().catch(()=>{});if(browser)await browser.close().catch(()=>{});await mkdir("loyable-hosted-visual-evidence",{recursive:true});await writeFile("loyable-hosted-visual-evidence/report.json",JSON.stringify({preview:base,application_revision:candidateRevision,run:process.env.GITHUB_RUN_ID??null,checks:evidence,blockedOperations:[...blocked],scope:"read-only business operations; login/logout allowed; no screenshots or credentials"},null,2))}
