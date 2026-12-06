@@ -26,7 +26,7 @@ export function AgendaOperationsPage({entries,authenticated,busy,onTransition,on
    {ordered.length===0?<div className="empty-state"><strong>{t("Aucun rendez-vous chargé")}</strong><p>{t("Aucun rendez-vous pour le moment.")}</p></div>:ordered.map(entry=>{
     const starts=typeof entry.data?.starts_at==="string"?new Date(entry.data.starts_at).toLocaleString("fr-FR"):entry.createdAt;
     const next=targets[entry.status??""]??[],canMutate=authenticated&&confirmed(entry)&&Boolean(entry.revision&&entry.siteId);
-    return <div className="activity-record" key={entry.id}><RecordRow entry={entry}/><p className="muted">{starts} · {String(entry.data?.service_reference_or_name??"")} · révision {entry.revision??"—"}</p>
+    return <div className="activity-record" key={entry.id} data-appointment-id={entry.id} data-appointment-status={entry.status??""} data-appointment-revision={entry.revision??0} data-appointment-confirmed={String(confirmed(entry))}><RecordRow entry={entry}/><p className="muted">{starts} · {String(entry.data?.service_reference_or_name??"")} · révision {entry.revision??"—"}</p>
      {canMutate&&next.length>0&&<div className="activity-transition">
       <label>{t("Motif obligatoire (3 à 500 caractères)")}<input value={reasons[entry.id]??""} minLength={3} maxLength={500} onChange={e=>setReasons(p=>({...p,[entry.id]:e.target.value}))}/></label>
       <div className="activity-transition-buttons">{next.map(status=><button className="btn secondary" key={status} disabled={busy||(reasons[entry.id]??"").trim().length<3} onClick={()=>void run(entry,()=>onTransition(entry,status,reasons[entry.id]??""))}>{t(labels[status])}</button>)}</div>
