@@ -16,15 +16,25 @@ async function decodeImage(img){
  await ready;
  // Allow pending lazy/eager state transition to commit before decoding.
  await new Promise(resolve=>requestAnimationFrame(resolve));
- await img.decode();
- if(!img.naturalWidth||new URL(img.currentSrc).origin!==location.origin)throw Error('Invalid decoded image: '+wanted);
- return {src:wanted,w:img.naturalWidth,h:img.naturalHeight};
+ const transient=[];
+ // Chromium may reject decode while a hidden carousel slide is being re-evaluated.
+ // Retry only EncodingError, bounded and recorded. Never accept a failed decode.
+ for(let attempt=0;;attempt++){
+  try{await img.decode();break;}
+  catch(error){
+   if(error.name!=='EncodingError'||attempt>=2)throw Error('Image decode failed: '+wanted+' after '+(attempt+1)+' attempts: '+error.message);
+   transient.push(error.message);
+   await new Promise(resolve=>setTimeout(resolve,150*(attempt+1)));
+  }
+ }
+ if(!img.naturalWidth||new URL(img.currentSrc).href!==new URL(wanted,location.href).href||new URL(img.currentSrc).origin!==location.origin)throw Error('Invalid decoded image: '+wanted);
+ return {src:wanted,w:img.naturalWidth,h:img.naturalHeight,transient};
 }
 async function inspectMedia(page,selector='main img[src],main img[data-original-src],main img[data-gallery-src]'){
  const broken=[],decoded=[];
  for(const img of await page.locator(selector).all()){
   const src=await img.getAttribute('data-original-src')||await img.getAttribute('data-gallery-src')||await img.getAttribute('src');
-  try{decoded.push(await img.evaluate(decodeImage));}catch(e){broken.push({src,error:e.message});}
+  try{const result=await img.evaluate(decodeImage);decoded.push(result);if(result.transient.length)console.warn('Recovered decode after retry:',src,JSON.stringify(result.transient));}catch(e){broken.push({src,error:e.message});}
  }
  return {broken,decoded};
 }
