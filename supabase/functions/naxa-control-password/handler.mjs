@@ -26,7 +26,9 @@ export function createPasswordHandler({url,anon,service,fetcher=fetch,origins=['
  }
  const logout=(token,scope='global')=>auth('logout?scope='+scope,undefined,{token});
  async function requireAdmin(actor){
-  if(actor.aal!=='aal2'||(await rpc('dashboard',{p_app:null},actor.token))?.role!=='administrator')fail();
+  if(!['aal1','aal2'].includes(actor.aal))fail();
+  if(actor.aal==='aal1'){const policy=await rpc('password_status',{},actor.token);if(!['legacy','ready'].includes(policy?.state)||policy?.mfa_required!==false)fail();}
+  if((await rpc('dashboard',{p_app:null},actor.token))?.role!=='administrator')fail();
  }
  async function issue(actor,target,generation,password,recover=false){
   const g=await transition(actor,target,recover?'begin_recover':'begin_issue',generation);
