@@ -476,9 +476,9 @@
 /* BULK-VISUAL-06: individual reveal, fixed layout, one-time scroll persistence. */
 @media(prefers-reduced-motion:no-preference){
  .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal="pending"]{opacity:0}
- .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal="seen"]{animation:vp-owner-sequential-fade 650ms cubic-bezier(.2,.7,.2,1) both}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal="seen"]{animation:vp-owner-sequential-fade 880ms cubic-bezier(.22,.61,.36,1) both}
  .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal="pending"]:focus-within{opacity:1}
- @keyframes vp-owner-sequential-fade{from{opacity:0}to{opacity:1}}
+ @keyframes vp-owner-sequential-fade{0%{opacity:0}35%{opacity:.42}100%{opacity:1}}
 }
 @media(prefers-reduced-motion:reduce){
  .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal]{opacity:1;animation:none!important}
@@ -523,3 +523,11 @@
 .loyable-shell.owner-private-shell.workspace-shell .vp-heading-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-block-size:44px;max-inline-size:100%;white-space:normal}
 .loyable-shell.owner-private-shell.workspace-shell .vp-camera-shortcut svg{flex:none}
 @media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .vp-heading-actions>button{font-size:.75rem;padding:7px 9px}}
+
+/* Owner profile: obvious photo action, no motion delay, no layout shift. */
+.loyable-shell.owner-private-shell .vp-profile-photo-entry{gap:8px;font-weight:650}
+.loyable-shell.owner-private-shell .vp-profile-photo-entry svg{flex:none}
+.loyable-shell.owner-private-shell #vp-profile-photo-editor{scroll-margin-block-start:calc(var(--vp-header-height,80px) + 16px)}
+.loyable-shell.owner-private-shell .vp-photo-actions{display:flex;gap:8px;flex-wrap:wrap;max-inline-size:100%}
+.loyable-shell.owner-private-shell .vp-photo-actions button{min-block-size:44px}
+.loyable-shell.owner-private-shell .vp-profile-photo-preview{inline-size:104px;block-size:104px}
