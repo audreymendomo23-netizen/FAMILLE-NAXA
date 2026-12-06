@@ -1,0 +1,34 @@
+name: CONTROL — client access reset contract
+on:
+  push:
+    branches: [work/naxa-control-20261203]
+    paths: ['docs/naxa-control/integration/client-access-reset/**','apps/web/naxa-control/src/ClientProvisionPanel.tsx','.github/workflows/control-client-access-reset.yml']
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: reset_contract
+        ports: [5432:5432]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: reset_contract
+    steps:
+      - uses: actions/checkout@v4
+      - run: psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/grillad-first-use/native-contract-fixture.sql -f docs/naxa-control/integration/grillad-first-use/guard.sql -f docs/naxa-control/integration/grillad-first-use/native-hooks.sql -f docs/naxa-control/integration/client-access-reset/pending-grillad.sql -f docs/naxa-control/integration/client-access-reset/pending-grillad.test.sql
+  provider:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test docs/naxa-control/integration/client-access-reset/edge-candidates.test.mjs
