@@ -59,3 +59,25 @@ test('sign-in with server-confirmed provisional credentials opens setup and keep
  await expect(setup.locator('[name=password]')).toHaveValue('');
  await expect(setup).toBeVisible();
 });
+
+test('readable alias first-use is gated and preserves legacy behavior',async({page})=>{
+ const calls:any[]=[];const endpoint='https://fixture-grillad.supabase.co/functions/v1/grillad';
+ const enabled=process.env.VITE_GRILLAD_READABLE_LOGIN==='true';
+ await page.route(endpoint,async route=>{
+  const req=route.request(),cors={'access-control-allow-origin':'*','access-control-allow-headers':'apikey,content-type,authorization','access-control-allow-methods':'POST,OPTIONS'};
+  if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers:cors});return}
+  const body=req.postDataJSON();calls.push(body);
+  if(body.action==='login'){await route.fulfill({status:403,headers:cors,json:{error:'ACCOUNT_SETUP_REQUIRED'}});return}
+  await route.fulfill({status:200,headers:cors,json:{result:{state:'complete'}}});
+ });
+ await page.goto('/');await page.getByRole('combobox',{name:'Langue'}).selectOption('fr');
+ if(enabled){
+  const login=page.locator('form[data-auth-stage="login"]');
+  await login.locator('[name=phone]').fill('gr-mendomo-2');await login.locator('[name=password]').fill('FixtureTemp-12345!');await login.getByRole('button',{name:'Se connecter',exact:true}).click();
+  await expect(page.locator('form[data-auth-stage="first_use"]')).toBeVisible();
+ }else await page.getByRole('button',{name:'Première connexion — compte My NAXA',exact:true}).click();
+ const setup=page.locator('form[data-auth-stage="first_use"]');
+ await setup.locator('[name=phone]').fill(' gr-mendomo-2 ');await setup.locator('[name=password]').fill('FixtureTemp-12345!');await setup.locator('[name=new_password]').fill('Naxa2027');await setup.locator('[name=confirm]').fill('Naxa2027');await setup.getByRole('button',{name:'Enregistrer le nouveau mot de passe'}).click();
+ if(enabled){await expect(page.locator('form[data-auth-stage="login"]')).toBeVisible();expect(calls.filter(x=>x.action==='first_use')).toEqual([{action:'first_use',phone:'GR-MENDOMO-2',password:'FixtureTemp-12345!',new_password:'Naxa2027'}]);}
+ else{await expect(page.getByRole('status')).toContainText('Vérifiez votre identifiant My NAXA.');expect(calls).toHaveLength(0)}
+});
