@@ -80,11 +80,13 @@ test('real GoTrue, shared registry, first-use rotation and exact 72h trial witho
  const pre=await gateway(login(alias,old));
  assert.equal(pre.status,403,'provisional login must not open workspace');assert.equal(pre.body.error,'ACCOUNT_SETUP_REQUIRED');
  assert.equal('access' in pre.body,false);
+ assert.equal(closed.length,1,'provisional login grant must be closed');
+ assert.equal(sql("select count(*) from auth.sessions where user_id=:'uid';",details),'0','denied provisional session remains');
  const first={action:'first_use',phone:alias,password:old,new_password:next};
  const rotated=await gateway(first);
  assert.equal(rotated.status,200,'rotation HTTP '+rotated.status+' '+(rotated.body.error??''));
  assert.equal(rotated.body.result?.state,'complete');assert.equal('access' in rotated.body,false);
- assert.equal(closed.length,2,'two proof sessions closed');
+ assert.equal(closed.length,3,'one denied login and two proof sessions closed');
  for(const sid of closed)assert.equal(sql("select count(*) from auth.sessions where id=:'sid';",{sid}),'0','proof session still present');
  assert.equal(sql("select count(*) from grillad_private.first_use_rotation where request_id=:'req' and user_id=:'uid' and completed_at is not null;",details),'1');
  assert.equal(sql("select count(*) from grillad_private.central_trials t join famille_core.subscriptions s on s.id=t.subscription_id join grillad_private.first_use_rotation f on f.request_id=t.request_id where t.request_id=:'req' and t.user_id=:'uid' and t.starts_at=f.completed_at and t.ends_at=t.starts_at+interval '72 hours' and s.starts_at=t.starts_at and s.ends_at=t.ends_at and s.status='active';",details),'1','trial must start once on completed rotation');
@@ -147,6 +149,22 @@ test('real GoTrue, shared registry, first-use rotation and exact 72h trial witho
  assert.equal(sql("select starts_at::text||'|'||ends_at::text from grillad_private.central_trials where request_id=:'req';",details),before,'historical trial unchanged');
  assert.equal(sql("select status from famille_core.subscriptions where id=:'sub';",details),'expired','rotation replay cannot reactivate expired subscription');
  assert.equal(sql("select count(*) from famille_core.payment_intents where subscription_id=:'sub';",details),'0');
+ // A denied grant must not leave a newly minted session or revoke other sessions.
+ const preserved=await gateway(login(alias,next));assert.equal(preserved.status,200);
+ const sidPreserved=sessionId(preserved.body.result.access);
+ const countBefore=sql("select count(*) from auth.sessions where user_id=:'uid';",details);
+ const closeBefore=closed.length;
+ sql("update famille_private.account_app_access set status='revoked' where user_id=:'uid' and app_code='grillad';",details);
+ const deniedGrant=await gateway({...login(alias,next),installation:randomUUID()});
+ assert.equal(deniedGrant.status,403);assert.equal(deniedGrant.body.error,'DEVICE_OR_GRANT_DENIED');
+ assert.equal(closed.length,closeBefore+1);
+ assert.equal(sql("select count(*) from auth.sessions where user_id=:'uid';",details),countBefore);
+ assert.equal(sql("select count(*) from auth.sessions where id=:'sid';",{sid:sidPreserved}),'1','another session was revoked');
+ // Existing session refresh must be denied when the grant is no longer eligible.
+ const refreshed=await gateway({action:'refresh',refresh:preserved.body.result.refresh});
+ assert.equal(refreshed.status,403);assert.equal(refreshed.body.error,'NO_WORKSPACE');
+ assert.equal(sql("select count(*) from auth.sessions where id=:'sid';",{sid:sidPreserved}),'0','denied refresh session remains');
+ console.log('GRILLAD_DENIED_SESSION_LOCAL_REVOCATION_PASS');
  console.log('GRILLAD_REAL_ALIAS_EXPIRY_HOMONYM_NO_SECOND_TRIAL_PASS');
  console.log('GRILLAD_REAL_ALIAS_ROTATION_72H_PASS');
 });
