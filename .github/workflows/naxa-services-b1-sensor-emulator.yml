@@ -1,0 +1,44 @@
+name: NAXA SERVICES — B1-07 emulator sensors
+on:
+  push:
+    branches: [work/naxa-services-completion-20261120]
+    paths: ['.github/workflows/naxa-services-b1-sensor-emulator.yml','scripts/naxa-services/b1-physical-sensor-emulator.sh','apps/android/naxa-services/src/androidTest/java/cm/naxa/naxaservices/B1PhysicalSensorSimulationTest.kt']
+permissions:
+  contents: read
+jobs:
+  sensors:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          test -c /dev/kvm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          cores: 2
+          ram-size: 2048M
+          heap-size: 512M
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front emulated
+          disable-linux-hw-accel: false
+          disable-animations: true
+          script: bash scripts/naxa-services/b1-physical-sensor-emulator.sh
