@@ -18,3 +18,5 @@ export default defineConfig(({mode})=>{
 });
 
 // Request native Cloudflare Pages release of the qualified first-use profile, 2026-12-06.
+
+// Production release of qualified guided first-use refactor, 2026-12-06.
