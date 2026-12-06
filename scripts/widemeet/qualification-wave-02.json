@@ -389,7 +389,12 @@
       "bulk": "B5",
       "kind": "recipe",
       "description": "Code secours préenregistré et preuve de possession, référence opaque; secret jamais à agent.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "actual offline recovery proof, one-use key, GoTrue credential replacement and two-device revocation"
+        }
+      ],
       "complete": false,
       "specialized_candidate": "6aacda4f237c41e129629a159b5ffb3972f3d884"
     },
@@ -398,7 +403,12 @@
       "bulk": "B5",
       "kind": "recipe",
       "description": "Deux examinateurs habilités distincts, pas d'auto-examen, cas expiré/refus et usage unique.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B5 independent supervised recovery triage, separate role, immutable review, distinct references, no credential reset"
+        }
+      ],
       "complete": false,
       "specialized_candidate": "6aacda4f237c41e129629a159b5ffb3972f3d884"
     },
@@ -407,7 +417,12 @@
       "bulk": "B5",
       "kind": "recipe",
       "description": "Concurrence et retry exact, clôture du dossier et journal, aucun reset avant preuve.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B5 independent supervised recovery triage, separate role, immutable review, distinct references, no credential reset"
+        }
+      ],
       "complete": false,
       "specialized_candidate": "6aacda4f237c41e129629a159b5ffb3972f3d884"
     },
@@ -500,7 +515,12 @@
       "bulk": "B6",
       "kind": "recipe",
       "description": "Demandes accès/rectification/effacement, preuve de traitement, limites copies exportées et backups.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B6 real authenticated privacy rights and truthful security notices"
+        }
+      ],
       "complete": false
     }
   ]
