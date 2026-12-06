@@ -67,7 +67,7 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
      if(authStage=="first_use"){
       OutlinedTextField(firstUsePassword,{firstUsePassword=it},label={Text(tr("Créer un nouveau mot de passe"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
       OutlinedTextField(confirmPassword,{confirmPassword=it},label={Text(tr("Confirmer le mot de passe"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
-      Button({val identifier=phone.trim().lowercase();val old=password;val next=firstUsePassword;val valid=Regex("^gr-[0-9a-f]{20}$").matches(identifier)&&old.length>=12&&old.toByteArray(Charsets.UTF_8).size<=72&&grilladValidPersonalPassword(next,old)&&next==confirmPassword;if(!valid){msg=tr("Vérifiez votre identifiant, vos informations et votre mot de passe, puis réessayez.")}else run{try{val result=api.call(obj("action" to "first_use","phone" to identifier,"password" to old,"new_password" to next)) as JSONObject;check(result.optString("state")=="complete");authStage="login";msg="Reconnectez-vous en ligne."}finally{password="";firstUsePassword="";confirmPassword="";showPassword=false}}},enabled=!busy&&BuildConfig.GRILLAD_FIRST_USE,modifier=Modifier.fillMaxWidth().heightIn(min=52.dp)){Text(tr("Enregistrer le nouveau mot de passe"))}
+      Button({val identifier=grilladCentralIdentifier(phone,BuildConfig.GRILLAD_READABLE_LOGIN);val old=password;val next=firstUsePassword;val valid=identifier!=null&&old.length>=12&&old.toByteArray(Charsets.UTF_8).size<=72&&grilladValidPersonalPassword(next,old)&&next==confirmPassword;if(!valid){msg=tr("Vérifiez votre identifiant, vos informations et votre mot de passe, puis réessayez.")}else run{try{val result=api.call(obj("action" to "first_use","phone" to checkNotNull(identifier),"password" to old,"new_password" to next)) as JSONObject;check(result.optString("state")=="complete");authStage="login";msg="Reconnectez-vous en ligne."}finally{password="";firstUsePassword="";confirmPassword="";showPassword=false}}},enabled=!busy&&BuildConfig.GRILLAD_FIRST_USE,modifier=Modifier.fillMaxWidth().heightIn(min=52.dp)){Text(tr("Enregistrer le nouveau mot de passe"))}
      }else{
      if(authStage=="invite")OutlinedTextField(confirmPassword,{confirmPassword=it},label={Text(tr("Confirmer le mot de passe"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true)
      Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Checkbox(rememberSession,{rememberSession=it},enabled=!busy);Text(tr("Rester connecté sur cet appareil"))}
@@ -135,3 +135,12 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
 internal fun grilladValidPersonalPassword(value:String,temporary:String):Boolean =
     value.codePointCount(0,value.length) in 8..64 && value.toByteArray(Charsets.UTF_8).size<=72 &&
     value.any{it in 'a'..'z'} && value.any{it in 'A'..'Z'} && value.any{it in '0'..'9'} && value!=temporary
+
+internal fun grilladCentralIdentifier(value:String,readableEnabled:Boolean=false):String? {
+ val raw=value.trim()
+ if(Regex("^gr-[0-9a-f]{20}$",RegexOption.IGNORE_CASE).matches(raw))return raw.lowercase(java.util.Locale.ROOT)
+ if(!readableEnabled||!Regex("^[Gg][Rr]-[A-Za-z]+(?:-[A-Za-z]+)*(?:-(?:[2-9]|[1-9][0-9]{1,5}))?$").matches(raw))return null
+ val canonical=raw.uppercase(java.util.Locale.ROOT)
+ val match=Regex("^GR-([A-Z]+(?:-[A-Z]+)*)(?:-([2-9]|[1-9][0-9]{1,5}))?$").matchEntire(canonical)?:return null
+ return canonical.takeIf{match.groupValues[1].length in 2..40}
+}
