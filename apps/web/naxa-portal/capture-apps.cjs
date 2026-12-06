@@ -26,7 +26,7 @@ const report=[],images={};
   const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
   if(!response||!response.ok()||new URL(page.url()).origin!==origin)fail('Unverified response or external redirect');
   if(s.click){const button=page.getByRole('button',{name:new RegExp(s.click,'i')});await button.click({timeout:10000});}
-  await page.waitForTimeout(1600);
+  await page.waitForTimeout(3000);await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(350);
   const body=(await page.locator('body').innerText()).trim();const normalized=body.normalize('NFKC').toLowerCase();
   if(body.length<100||/socle web responsive|access denied|just a moment|application error|internal server error/i.test(body))fail('Blank, blocked or placeholder surface');
   for(const expected of s.required)if(!normalized.includes(expected.normalize('NFKC').toLowerCase()))fail('Expected public interface marker missing');

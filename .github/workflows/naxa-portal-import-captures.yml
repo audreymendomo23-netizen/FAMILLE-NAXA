@@ -1,0 +1,46 @@
+name: NAXA Portal — import reviewed interface captures
+on:
+  push:
+    branches: [work/naxa-portal-video-reference-20261206]
+    paths:
+      - 'apps/web/naxa-portal/capture-approval.json'
+      - '.github/workflows/naxa-portal-import-captures.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/work/naxa-portal-video-reference-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '15984753004'
+          run-id: '47643723289'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/reviewed-captures
+      - name: Import and validate exact approved bytes
+        working-directory: apps/web/naxa-portal
+        run: |
+          npm install --no-audit --no-fund
+          node import-captures.mjs "$RUNNER_TEMP/reviewed-captures"
+          npm test
+      - name: Commit only reviewed portal media
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch=work/naxa-portal-video-reference-20261206
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- apps/web/naxa-portal/media/interface-captures/
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'feat(portal): publish seven reviewed authentic interface screenshots'
+          git push origin "HEAD:refs/heads/$branch"
+          gh workflow run naxa-portal-ci.yml --ref "$branch"

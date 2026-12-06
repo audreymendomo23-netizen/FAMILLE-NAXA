@@ -53,7 +53,8 @@
       "root": ".",
       "app": "naxa-services",
       "required": [
-        "APERÇU LOCAL"
+        "APERÇU LOCAL",
+        "Votre activité"
       ],
       "click": "Ouvrir l'aperçu des pages ERP",
       "path": "/"
@@ -74,8 +75,9 @@
       "root": "_capture/bootik",
       "app": "bootik",
       "required": [
-        "BOOTIK",
-        "Mot de passe"
+        "Identifiant",
+        "Mot de passe",
+        "Se connecter"
       ],
       "path": "/",
       "revision": "d30a504ab48f974bf97b611ee8ecb8d25b7766d5"
