@@ -42,7 +42,8 @@ export function createClientProvisionHandler({url,anon,service,fetcher=fetch,ena
   try{
    const token=(req.headers.get('authorization')??'').replace(/^Bearer /,'');
    const u=await request('/auth/v1/user',undefined,token,anon,'GET'),c=claims(token);
-   if(!uuid.test(u.id??'')||u.id!==c.sub||!uuid.test(c.session_id??'')||c.aal!=='aal2'||u.app_metadata?.app_code!=='naxa-control')throw Error('DENIED');
+   if(!uuid.test(u.id??'')||u.id!==c.sub||!uuid.test(c.session_id??'')||!['aal1','aal2'].includes(c.aal)||u.app_metadata?.app_code!=='naxa-control')throw Error('DENIED');
+   if(c.aal==='aal1'){const policy=await rpc('password_status',{},token);if(!['legacy','ready'].includes(policy?.state)||policy?.mfa_required!==false)throw Error('DENIED');}
    if((await rpc('dashboard',{p_app:null},token))?.role!=='administrator')throw Error('DENIED');
    const raw=await req.text();if(raw.length>10000)throw Error('INPUT');const b=JSON.parse(raw);
    if(b.action==='capabilities')return reply(200,{ok:true,applications:[...active].map(code=>({code,...(code==='grillad'?{identity:grilladAlias?'alias':'phone'}:{})}))});
