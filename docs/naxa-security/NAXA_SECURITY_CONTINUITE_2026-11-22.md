@@ -764,3 +764,7 @@ Relevé d6233ce0 : laboratoire 47119135029 API26, EDGE, caméra SUCCESS ; API35 
 
 ## 6 décembre 2026 — reprise transverse, non-régression SECURITY
 Sur 9763c2ed, run 47125815736 : EDGE/caméra verts, API26/35 rouges avant instrumentation (`sdkmanager: command not found`, exit 127 ; build APK réussi). Correctif 0899c6a372b6365cbcb321b7efadba169630569c : setup Android SDK avant Gradle et installation de l'émulateur, preuve du chemin sdkmanager, mêmes API, assertions et contrôles KVM. [Nouvelle campagne](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47696843571) en file au relevé. Les six autres workflows du précédent SHA étaient SUCCESS, mais Pages hosted et hosted-auth SKIPPED. Aucun résultat terminal nouveau, aucune migration, activation, publication, changement métier ou matériel physique qualifié. Jauge stricte 50 % inchangée.
+
+
+### 6 décembre 2026 — reprise correctrice du laboratoire Android
+Run 47696843571 terminal : 2 succès EDGE/caméra et 2 échecs API26/35 avant instrumentation. Journaux 146231655834 et 146231655886 : setup-android@v3 demande par défaut le paquet historique tools, introuvable (exit 1). Correctif 83a35104dc32065eff1037399a97313f218c0dd4 : paramètres explicites platform-tools emulator, sans modification des sept tests ni des deux API. [Rejeu 47698035207](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47698035207) queued au contrôle. Aucune validation physique, migration ou publication.
