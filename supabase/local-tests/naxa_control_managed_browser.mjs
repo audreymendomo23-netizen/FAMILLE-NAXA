@@ -26,7 +26,7 @@ try{
   else if(p.endsWith('/naxa-control-password')){assert.equal(b.action,'rotate');assert.equal(b.generation,generation);assert.equal(b.temporary,temporary);assert.equal(b.password,personal);rotations++;state='ready';data={ok:true};}
   else if(p.endsWith('/naxa_control_dashboard')){workspaceCalls++;if(actor==='admin')data={role:'administrator',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}],accounts:[],organizations:[],decisions:[]};else if(state==='ready')data={role:'commercial',applications:[{id:app,display_name:'Fixture',code:'bootik',status:'active'}]};else status=403;}
   else if(p.endsWith('/naxa_control_session_allowed'))data=true;
-  else if(p.endsWith('/naxa_control_staff_list'))data=actor==='admin'?[{id:app,display_name:'STAFF Fixture',email:'fixture@example.invalid',status:'pending_identity',role_code:'commercial'}]:[];
+  else if(p.endsWith('/naxa_control_staff_list'))data=actor==='admin'?[{id:app,display_name:'STAFF Fixture',email:'fixture@example.invalid',status:'pending_identity',role_code:'commercial'},{id:'30000000-0000-4000-8000-000000000002',display_name:'Finance Fixture',email:'finance-fixture@example.invalid',status:'pending_identity',role_code:'finance'},{id:'30000000-0000-4000-8000-000000000003',display_name:'Support Fixture',email:'support-fixture@example.invalid',status:'pending_identity',role_code:'support'}]:[];
   else if(p.endsWith('/naxa_control_password_register'))data=[];
   else if(['/naxa_control_crm_list','/naxa_control_kyc_catalog','/naxa_control_kyc_list','/naxa_control_crm_summary','/naxa_control_crm_portfolio'].some(x=>p.endsWith(x)))data=[];
   else if(p.endsWith('/naxa_control_notifications_refresh'))data=0;
@@ -117,6 +117,12 @@ try{
  }
  await page.getByRole('button',{name:'Comptes internes',exact:true}).click();await page.getByRole('heading',{name:'Comptes internes',exact:true}).waitFor();
  assert.equal(verified,passwordOnly?0:1);assert.equal(await page.getByRole('button',{name:'Reporting CRM',exact:true}).count(),process.env.STAFF_WORKSPACE==='true'?1:0);
+ const blocked=page.getByRole('region',{name:'Demandes en attente de qualification'});
+ await blocked.getByText(/Finance Fixture.*création non disponible/).waitFor();
+ await blocked.getByText(/Support Fixture.*création non disponible/).waitFor();
+ assert.equal(await blocked.getByRole('button').count(),0);
+ assert.equal(await page.getByRole('button',{name:'Créer le compte',exact:true}).count(),1);
+ console.log('MY_NAXA_STAFF_BLOCKED_QUEUE_BROWSER_PASS');
  await page.getByRole('button',{name:'Créer le compte',exact:true}).click();
  await page.getByLabel('Mot de passe provisoire',{exact:true}).fill('é'.repeat(37));
  await page.getByLabel('Confirmer',{exact:true}).fill('é'.repeat(37));
