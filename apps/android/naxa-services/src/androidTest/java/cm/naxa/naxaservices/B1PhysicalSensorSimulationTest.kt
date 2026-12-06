@@ -47,6 +47,8 @@ class B1PhysicalSensorSimulationTest {
   assertTrue(granted(Manifest.permission.ACCESS_FINE_LOCATION))
   assertTrue(granted(Manifest.permission.CAMERA))
   assertFalse(granted(Manifest.permission.RECORD_AUDIO))
+  ActivityScenario.launch(MainActivity::class.java).use{scenario->
+  assertEquals(Lifecycle.State.RESUMED,scenario.state)
   val lm=c.getSystemService(LocationManager::class.java)
   val provider="ns_b1_emulator_fixture"
   @Suppress("DEPRECATION")
@@ -98,7 +100,6 @@ class B1PhysicalSensorSimulationTest {
    assertTrue(frame.await(15,TimeUnit.SECONDS));assertTrue(bytes.get()>0)
    println("B1_ANDROID_EMULATED_FRONT_JPEG_PASS_NO_MIC")
   }finally{session.get()?.close();device.get()?.close();reader.close();worker.quitSafely();worker.join(5000)}
-  ActivityScenario.launch(MainActivity::class.java).use{scenario->
    scenario.moveToState(Lifecycle.State.CREATED)
    assertEquals(Lifecycle.State.CREATED,scenario.state)
    scenario.moveToState(Lifecycle.State.RESUMED)
