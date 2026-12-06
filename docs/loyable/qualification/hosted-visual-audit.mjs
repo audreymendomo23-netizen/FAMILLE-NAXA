@@ -1,7 +1,10 @@
 // Real hosted E2E. No mocks, no privileged API key, no credentials in artifacts.
 import assert from "node:assert/strict";
 import {mkdir,writeFile} from "node:fs/promises";
-const base="https://fc105d6c.loyable-r0g.pages.dev";
+const base=process.env.LOYABLE_CANDIDATE_ORIGIN??"";
+const candidateRevision=process.env.LOYABLE_CANDIDATE_REVISION??"";
+assert.match(base,/^https:\/\/[a-f0-9]{8,32}\.loyable(-[a-z0-9]+)?\.pages\.dev$/);
+assert.equal(candidateRevision,"f8ac33d086844f74447d1f4d5a8897c1e4dd2455");
 const member="e55cca70-3ff1-4cdd-bca3-dfa92edc4222",org="daf9c0db-9cfb-4061-bca2-68de96c97fec";
 const fixture="LY-E55CCA703FF1",siteName="NAXA TEST E2E",unitName="TEST E2E 01";
 
@@ -70,4 +73,4 @@ try{
  stage="logout";await page.getByRole("button",{name:"Se déconnecter",exact:true}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();pass("logout");
  const deepFailures=evidence.filter(x=>["fail","blocked"].includes(x.status));console.log("LOYABLE_HOSTED_DEEP_AUDIT "+JSON.stringify({total:evidence.length,failures:deepFailures.length,disabled:evidence.filter(x=>x.status==="disabled").length,blockedOperations:[...blocked]}));if(deepFailures.length)process.exitCode=1;else console.log("LOYABLE_HOSTED_VISUAL_NAV_PASS");
 }catch{evidence.push({name:stage,status:"fail"});console.error("LOYABLE_HOSTED_VISUAL_NAV_STOP "+stage);process.exitCode=1}
-finally{if(context)await context.close().catch(()=>{});if(browser)await browser.close().catch(()=>{});await mkdir("loyable-hosted-visual-evidence",{recursive:true});await writeFile("loyable-hosted-visual-evidence/report.json",JSON.stringify({preview:base,application_revision:"1f51679051d70fdf86b30cc854e0fc6a7b820040",run:process.env.GITHUB_RUN_ID??null,checks:evidence,blockedOperations:[...blocked],scope:"read-only business operations; login/logout allowed; no screenshots or credentials"},null,2))}
+finally{if(context)await context.close().catch(()=>{});if(browser)await browser.close().catch(()=>{});await mkdir("loyable-hosted-visual-evidence",{recursive:true});await writeFile("loyable-hosted-visual-evidence/report.json",JSON.stringify({preview:base,application_revision:candidateRevision,run:process.env.GITHUB_RUN_ID??null,checks:evidence,blockedOperations:[...blocked],scope:"read-only business operations; login/logout allowed; no screenshots or credentials"},null,2))}

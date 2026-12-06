@@ -1,7 +1,10 @@
 // Real hosted E2E. No mocks, no privileged API key, no credentials in artifacts.
 import assert from "node:assert/strict";
 import {mkdir,writeFile,readFile} from "node:fs/promises";
-const base="https://a215f23e.loyable-r0g.pages.dev";
+const base=process.env.LOYABLE_CANDIDATE_ORIGIN??"";
+const candidateRevision=process.env.LOYABLE_CANDIDATE_REVISION??"";
+assert.match(base,/^https:\/\/[a-f0-9]{8,32}\.loyable(-[a-z0-9]+)?\.pages\.dev$/);
+assert.equal(candidateRevision,"f8ac33d086844f74447d1f4d5a8897c1e4dd2455");
 const member="e55cca70-3ff1-4cdd-bca3-dfa92edc4222",org="daf9c0db-9cfb-4061-bca2-68de96c97fec";
 const fixture="LY-E55CCA703FF1",siteName="NAXA TEST E2E",unitName="TEST E2E 01";
 const tenantNames=["NAXA TEST E2E LOCATAIRE 01","NAXA TEST E2E LOCATAIRE 02"],quotaName="NAXA TEST E2E QUOTA 03";
@@ -47,9 +50,9 @@ try{
  stage="tenant fixture boundary";await page.setViewportSize({width:1440,height:900});await nav(page,"Locataires");const accounts=page.getByRole("region",{name:"Accès locataires",exact:true});
  // Bootstrap creates a pending invitation, not consent. The owner's API intentionally hides pending names.
  // Exact synthetic membership recovered by read-only DB inspection after the prior interrupted run.
- const expectedTenants=new Map([[tenantNames[0],{login:"LY-A11454881869",id:"e9fef133-e4ca-407d-80ab-7c650c8ee63b"}]]);
+ const expectedTenants=new Map([[tenantNames[0],{login:"LY-A11454881869",id:"e9fef133-e4ca-407d-80ab-7c650c8ee63b"}],[tenantNames[1],{login:"LY-803FBAB172E4",id:"aaef7743-07bd-45da-9640-024f3c5b2e37"}]]);
  const tenantList=async()=>{const r=await api(page,"tenant_list");check(r.status===200&&Array.isArray(r.value?.memberships));const rows=r.value.memberships;const known=[...expectedTenants.values()];check(rows.length<=2&&rows.every(x=>x.site_name===siteName&&x.state==="pending"&&x.display_name===null&&known.some(k=>k.login===x.login_id&&(!k.id||k.id===x.id))));check(new Set(rows.map(x=>x.login_id)).size===rows.length&&new Set(rows.map(x=>x.id)).size===rows.length);return rows};
- stage="existing scoped pending tenant";let tenants=await tenantList();check(tenants.length===1&&tenants[0].id===expectedTenants.get(tenantNames[0]).id);pass("recovered first synthetic pending invitation; name concealed");
+ stage="existing scoped pending tenant";let tenants=await tenantList();check(tenants.length===2&&[...expectedTenants.values()].every(k=>tenants.some(x=>x.id===k.id&&x.login_id===k.login)));pass("two previously created synthetic pending invitations recovered; names concealed; new creation not replayed");
  tenantPhase=true;
  for(const name of tenantNames){const ordinal=tenantNames.indexOf(name)+1;const existing=expectedTenants.get(name);if(existing){check(tenants.some(x=>x.login_id===existing.login));continue}
  stage="tenant UI creation "+ordinal;await accounts.getByLabel("Site autorisé",{exact:true}).selectOption(siteId);await accounts.getByLabel("Nom du locataire",{exact:true}).fill(name);const reply=page.waitForResponse(r=>r.url()===base+"/session/tenant_create"&&r.request().method()==="POST");await accounts.getByRole("button",{name:"Créer un compte personnel",exact:true}).click();const result=await reply;stage="tenant creation HTTP "+result.status();check(result.status()===200);
@@ -63,4 +66,4 @@ try{
  console.log("LOYABLE_HOSTED_FREE_E2E_PASS");
  }
 }catch{evidence.push({name:stage,status:"fail"});console.error("LOYABLE_HOSTED_E2E_STOP "+stage);process.exitCode=1}
-finally{if(avatarInitialEmpty&&avatarPhase&&avatarPage){try{const current=await property(avatarPage,"owner_profile_get",{});if(current.status!==200||current.value?.ok!==true)throw Error("read failed");const value=current.value.data.photo;if(value!==null){check(avatarAllowed.has(value));const cleared=await property(avatarPage,"owner_profile_delete",{});check(cleared.status===200&&cleared.value?.data?.photo===null)}pass("avatar failure cleanup verified")}catch{evidence.push({name:"avatar cleanup requires review",status:"fail"});process.exitCode=1}}if(context)await context.close().catch(()=>{});if(browser)await browser.close().catch(()=>{});await mkdir("loyable-hosted-e2e-evidence",{recursive:true});await writeFile("loyable-hosted-e2e-evidence/"+mode+".json",JSON.stringify({mode,preview:base,application_revision:"277d5518",qualification_revision:process.env.GITHUB_SHA??null,run:process.env.GITHUB_RUN_ID??null,checks:evidence},null,2))}
+finally{if(avatarInitialEmpty&&avatarPhase&&avatarPage){try{const current=await property(avatarPage,"owner_profile_get",{});if(current.status!==200||current.value?.ok!==true)throw Error("read failed");const value=current.value.data.photo;if(value!==null){check(avatarAllowed.has(value));const cleared=await property(avatarPage,"owner_profile_delete",{});check(cleared.status===200&&cleared.value?.data?.photo===null)}pass("avatar failure cleanup verified")}catch{evidence.push({name:"avatar cleanup requires review",status:"fail"});process.exitCode=1}}if(context)await context.close().catch(()=>{});if(browser)await browser.close().catch(()=>{});await mkdir("loyable-hosted-e2e-evidence",{recursive:true});await writeFile("loyable-hosted-e2e-evidence/"+mode+".json",JSON.stringify({mode,preview:base,application_revision:candidateRevision,qualification_revision:process.env.GITHUB_SHA??null,run:process.env.GITHUB_RUN_ID??null,checks:evidence},null,2))}

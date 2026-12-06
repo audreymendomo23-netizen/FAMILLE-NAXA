@@ -8,11 +8,31 @@ on:
       - 'docs/loyable/qualification/hosted-free-e2e.mjs'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: loyable-hosted-free-fixture
   cancel-in-progress: false
 jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      origin: ${{ steps.resolve.outputs.origin }}
+      revision: ${{ steps.resolve.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait for exact qualified immutable preview
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash docs/loyable/qualification/resolve-bulk-preview.sh
   public:
+    needs: candidate
+    env:
+      LOYABLE_CANDIDATE_ORIGIN: ${{ needs.candidate.outputs.origin }}
+      LOYABLE_CANDIDATE_REVISION: ${{ needs.candidate.outputs.revision }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -31,7 +51,10 @@ jobs:
           path: loyable-hosted-e2e-evidence/public.json
           retention-days: 14
   authenticated:
-    needs: public
+    needs: [candidate, public]
+    env:
+      LOYABLE_CANDIDATE_ORIGIN: ${{ needs.candidate.outputs.origin }}
+      LOYABLE_CANDIDATE_REVISION: ${{ needs.candidate.outputs.revision }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

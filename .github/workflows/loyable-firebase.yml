@@ -1,3 +1,4 @@
+# Bulk replay requested 2026-12-06: same application candidate f8ac33d0; existing recipe unchanged.
 name: LOYABLE — Firebase Android configured build
 on:
   push:

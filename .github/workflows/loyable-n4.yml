@@ -1,3 +1,4 @@
+# Bulk replay requested 2026-12-06: same application candidate f8ac33d0; existing recipe unchanged.
 # N4 SQL and guarded mail/PDF worker qualification. No real email transport.
 # Replay the recovered 7f8b18a4 least-privilege candidate; no additional recipe.
 name: LOYABLE N4 — real property rent ledger

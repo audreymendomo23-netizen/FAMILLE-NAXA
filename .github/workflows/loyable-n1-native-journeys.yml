@@ -1,3 +1,4 @@
+# Bulk replay requested 2026-12-06: same application candidate f8ac33d0; existing recipe unchanged.
 # Replay existing application qualification on N4 code 610bbce3; unchanged test cases and execution steps.
 name: LOYABLE N1 — real native operator and tenant journeys
 on:
