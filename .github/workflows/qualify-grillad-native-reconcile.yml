@@ -1,0 +1,58 @@
+name: GRILLAD — reconciled native gateway qualification
+on:
+  push:
+    branches: [work/grillad-foundation-20261127]
+    paths:
+      - '.github/workflows/qualify-grillad-native-reconcile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/grillad/infrastructure.test.mjs scripts/grillad/central-identity.test.mjs scripts/grillad/naxa-runner-reuse.test.mjs scripts/grillad/grillad-admin.test.mjs supabase/functions/grillad/handler.test.mjs supabase/functions/grillad/naxa-identity.test.mjs supabase/functions/grillad/naxa-session.test.mjs supabase/functions/grillad-push/worker.test.mjs supabase/functions/grillad-drive/worker.test.mjs
+  real-alias-rotation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v3
+        with:
+          version: '2.122.1'
+      - name: Disposable local Supabase and actual Auth
+        run: bash scripts/grillad/local-real-setup.sh
+      - name: Install local-only contracts and native hooks
+        run: |
+          set -euo pipefail
+          [[ "$GRILLAD_CI_LOCAL" == 1 && "$GRILLAD_LOCAL_DB_PORT" =~ ^[0-9]{1,5}$ ]]
+          docker exec supabase_db_grillad-local-stack psql -X -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -c 'grant select on auth.mfa_amr_claims to postgres;'
+          PGHOST=127.0.0.1 PGPORT="$GRILLAD_LOCAL_DB_PORT" PGUSER=postgres PGPASSWORD=postgres PGDATABASE=postgres psql -X -v ON_ERROR_STOP=1 -f docs/grillad/evidence/readable-login-gotrue-overlay.sql
+      - name: Qualify actual password grants, first use, trial and workspace
+        env:
+          GRILLAD_TEST_NATIVE: '1'
+        run: node --test docs/grillad/evidence/readable-login-gotrue.integration.test.mjs
+      - name: Destroy isolated stack and credentials
+        if: always()
+        run: |
+          set -euo pipefail
+          trap 'rm -f "$RUNNER_TEMP/grillad-local.env" "$RUNNER_TEMP/grillad-real-accounts.json"' EXIT
+          if [ -d "$RUNNER_TEMP/grillad-local-stack/supabase" ]; then
+            (cd "$RUNNER_TEMP/grillad-local-stack" && supabase stop --no-backup)
+          fi
+          if docker ps -a --format '{{.Names}}' | grep -E '^supabase_.*_grillad-local-stack$'; then exit 1; fi
+          if docker volume ls --format '{{.Name}}' | grep -E '^supabase_.*_grillad-local-stack$'; then exit 1; fi
+          rm -f "$RUNNER_TEMP/grillad-local.env" "$RUNNER_TEMP/grillad-real-accounts.json"
+          echo 'PASS: isolated stack and credential files removed'
