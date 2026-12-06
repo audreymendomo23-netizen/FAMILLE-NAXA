@@ -40,7 +40,12 @@
       "bulk": "B1",
       "kind": "recipe",
       "description": "Inscription individuelle réelle GoTrue : unicité, retry exact, mot de passe invalide, pas de droit automatique.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "actual autonomous individual and enterprise registration, stable retry, no automatic entitlement"
+        }
+      ],
       "complete": false
     },
     {
@@ -48,7 +53,12 @@
       "bulk": "B1",
       "kind": "recipe",
       "description": "Création entreprise, invitation/adhésion multi-entreprises, changement espace; pas de mélange de données.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "actual N1 profile and onboarding persistence, scoped favorites, payer-only billing, invitation and membership revocation"
+        }
+      ],
       "complete": false
     },
     {
@@ -328,7 +338,12 @@
       "bulk": "B6",
       "kind": "recipe",
       "description": "Anti-brute force, récupération neutre et rate limit, aucun contournement par fixtures.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "actual GoTrue login and neutral recovery intake"
+        }
+      ],
       "complete": false
     },
     {
