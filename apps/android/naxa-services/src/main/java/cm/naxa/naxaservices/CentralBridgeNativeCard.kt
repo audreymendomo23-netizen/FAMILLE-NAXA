@@ -62,7 +62,8 @@ private fun JSONObject.bridgeTicket():NsBridgeTicket=NsBridgeTicket(nsBridgeId(g
  var devices by remember{mutableStateOf<List<String>>(emptyList())};var incidents by remember{mutableStateOf<List<String>>(emptyList())}
  var grants by remember{mutableStateOf<List<NsBridgeGrant>>(emptyList())}
  var playback by remember{mutableStateOf<NsBridgePlayback?>(null)}
- fun clear(){generation++;running?.cancel();running=null;busy=false;failed=false;unavailable=false;tickets=emptyList();devices=emptyList();incidents=emptyList();grants=emptyList();playback=null}
+ var chat by remember{mutableStateOf<String?>(null)}
+ fun clear(){generation++;running?.cancel();running=null;busy=false;failed=false;unavailable=false;tickets=emptyList();devices=emptyList();incidents=emptyList();grants=emptyList();playback=null;chat=null}
  DisposableEffect(owner){
   val observer=LifecycleEventObserver{_,e->when(e){Lifecycle.Event.ON_RESUME->foreground=true;Lifecycle.Event.ON_PAUSE,Lifecycle.Event.ON_STOP->{foreground=false;clear()};else->Unit}}
   owner?.lifecycle?.addObserver(observer);onDispose{owner?.lifecycle?.removeObserver(observer);running?.cancel()}
@@ -103,9 +104,10 @@ private fun JSONObject.bridgeTicket():NsBridgeTicket=NsBridgeTicket(nsBridgeId(g
  Card{Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   if(!security){
    Text(tr("Support central","Central support","Ballal hakkunde"),style=MaterialTheme.typography.titleMedium)
-   Text(tr("Demandes personnelles confirmées. Aucun appel ni chat n'est démarré ici.","Personal confirmed requests. No call or chat starts here.","Ɗaɓɓitanɗe maa tabbitinaaɗe. Noddaandu udditaaka ɗoo."))
+   Text(tr("Demandes personnelles confirmées. Conversation sous autorisation Livecare.","Personal confirmed requests. Conversations require authorized Livecare.","Ɗaɓɓitanɗe maa tabbitinaaɗe. Noddaandu udditaaka ɗoo."))
    OutlinedButton(enabled=foreground&&!busy,onClick={execute("support_list")}){Text(tr("Actualiser mes demandes","Refresh my requests","Hesɗitin ɗaɓɓitanɗe am"))}
-   tickets.forEach{t->Text(t.subject+" · "+(t.status?:tr("Non transmise","Not forwarded","Neldaaka")));if(t.status==null)Button(enabled=foreground&&!busy,onClick={execute("forward",ticket=t)}){Text(tr("Transmettre au support","Forward to support","Neldu to ballal"))}}
+   tickets.forEach{t->Text(t.subject+" · "+(t.status?:tr("Non transmise","Not forwarded","Neldaaka")));if(t.status==null)Button(enabled=foreground&&!busy,onClick={execute("forward",ticket=t)}){Text(tr("Transmettre au support","Forward to support","Neldu to ballal"))};OutlinedButton(enabled=foreground&&!busy,onClick={chat=t.id}){Text(tr("Conversation","Conversation","Jokkondiral"))}}
+   chat?.let{id->key(id){NativeLivecareThread(actor,siteId,id)}}
   }else{
    Text("NAXA SECURITY",style=MaterialTheme.typography.titleMedium)
    OutlinedButton(enabled=foreground&&!busy,onClick={execute("snapshot")}){Text(tr("Actualiser NAXA SECURITY","Refresh NAXA SECURITY","Hesɗitin NAXA SECURITY"))}
@@ -126,4 +128,44 @@ private fun JSONObject.bridgeTicket():NsBridgeTicket=NsBridgeTicket(nsBridgeId(g
   if(unavailable)Text(tr("Service non raccordé ou non autorisé.","Service not linked or authorized.","Carwol jokkitaaka walla yamiraaka."))
   if(failed)Text(tr("Opération non confirmée.","Operation not confirmed.","Golle tabbitinaaka."),color=MaterialTheme.colorScheme.error)
  }}
+}
+
+@Composable private fun NativeLivecareThread(session:AuthSession,siteId:String,ticket:String){
+ val current by rememberUpdatedState(session);val scope=rememberCoroutineScope()
+ var busy by remember{mutableStateOf(false)};var state by remember{mutableStateOf("")};var caseState by remember{mutableStateOf("")};var failed by remember{mutableStateOf(false)}
+ var messages by remember{mutableStateOf<List<Pair<Boolean,String>>>(emptyList())};var draft by remember{mutableStateOf("")}
+ var pending by remember{mutableStateOf<String?>(null)}
+ fun tr(fr:String,en:String,ff:String)=when(session.account.defaultLocale){"en"->en;"ff-CM"->ff;else->fr}
+ fun run(action:String){
+  if(busy)return
+  val actor=current
+  val body=JSONObject().put("p_org",nsBridgeId(actor.account.organizationId)).put("p_site",nsBridgeId(siteId)).put("p_request",nsBridgeId(ticket)).put("p_action",action)
+  if(action=="reply"){if(draft.isBlank())return;val id=pending?:UUID.randomUUID().toString().also{pending=it};body.put("p_event",id).put("p_body",draft.trim())}
+  busy=true;failed=false
+  scope.launch{
+   try{
+    val r=JSONObject(StaffRosterApi.call(actor,"rpc/ns_v1_livecare",body));val s=r.getString("state")
+    require(s in listOf("linked","not_started","unavailable"))
+    if(s!="unavailable")require(r.getString("ticket_id")==ticket)
+    state=s
+    if(s=="linked"){
+     caseState=r.getString("case_state");require(caseState in listOf("open","assigned","waiting_customer","resolved","closed"))
+     if(action=="reply")require(r.getString("event_id")==pending)
+     messages=r.bridgeRows("messages").map{it.getBoolean("mine") to it.bridgeText("body")}
+     if(action=="reply"){pending=null;draft=""}
+    }else{messages=emptyList();caseState=""}
+   }catch(e:CancellationException){throw e}catch(_:Exception){failed=true;messages=emptyList()}finally{busy=false}
+  }
+ }
+ LaunchedEffect(ticket){run("read");while(true){delay(10000);if(pending==null)run("read")}}
+ Text(tr("Conversation support","Support conversation","Jokkondiral ballal"),style=MaterialTheme.typography.titleMedium)
+ if(state==""||state=="not_started")OutlinedButton(enabled=!busy,onClick={run("open")}){Text(tr("Ouvrir la conversation","Open conversation","Uddit jokkondiral"))}
+ OutlinedButton(enabled=!busy,onClick={run("read")}){Text(tr("Actualiser","Refresh","Hesɗitin"))}
+ if(state=="unavailable")Text(tr("Support conversationnel non raccordé.","Conversation support not connected.","Jokkondiral jokkitaaka."))
+ if(failed)Text(tr("Opération non confirmée.","Operation not confirmed.","Golle tabbitinaaka."),color=MaterialTheme.colorScheme.error)
+ messages.forEach{(mine,body)->Text((if(mine)tr("Vous","You","A an")else tr("Support","Support","Ballal"))+" · "+body)}
+ if(state=="linked"&&caseState in listOf("open","assigned","waiting_customer")){
+  OutlinedTextField(draft,{if(it.length<=500)draft=it},enabled=!busy&&pending==null,label={Text(tr("Message","Message","Ɓatakuru"))})
+  Button(enabled=!busy&&draft.isNotBlank(),onClick={run("reply")}){Text(tr("Envoyer","Send","Neldu"))}
+ }
 }
