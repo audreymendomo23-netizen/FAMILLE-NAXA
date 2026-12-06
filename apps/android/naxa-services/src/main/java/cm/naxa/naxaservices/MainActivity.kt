@@ -947,7 +947,7 @@ private fun RecoveryScreen(
 }
 
 @Composable
-private fun ChangePasswordScreen(
+internal fun ChangePasswordScreen(
     busy: Boolean,
     message: String?,
     onSubmit: (String, String) -> Unit
@@ -961,17 +961,19 @@ private fun ChangePasswordScreen(
         Text(stringResource(R.string.change_password_title), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Text(stringResource(R.string.change_password_explainer), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(18.dp))
-        OutlinedTextField(current, { current = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.current_password)) }, visualTransformation = PasswordVisualTransformation(), singleLine = true)
+        OutlinedTextField(current, { current = it }, Modifier.fillMaxWidth().testTag("ns-password-current"), label = { Text(stringResource(R.string.current_password)) }, visualTransformation = PasswordVisualTransformation(), singleLine = true)
         Spacer(Modifier.height(10.dp))
-        OutlinedTextField(next, { next = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.new_password)) }, visualTransformation = PasswordVisualTransformation(), singleLine = true)
+        OutlinedTextField(next, { next = it }, Modifier.fillMaxWidth().testTag("ns-password-new"), label = { Text(stringResource(R.string.new_password)) }, visualTransformation = PasswordVisualTransformation(), singleLine = true)
         Spacer(Modifier.height(10.dp))
-        OutlinedTextField(confirm, { confirm = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.confirm_password)) }, visualTransformation = PasswordVisualTransformation(), singleLine = true)
+        OutlinedTextField(confirm, { confirm = it }, Modifier.fillMaxWidth().testTag("ns-password-confirm"), label = { Text(stringResource(R.string.confirm_password)) }, visualTransformation = PasswordVisualTransformation(), singleLine = true)
         if (!message.isNullOrBlank()) Text(message, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(vertical = 8.dp))
         Spacer(Modifier.height(14.dp))
         Button(
             onClick = { onSubmit(current, next) },
-            enabled = !busy && current.isNotBlank() && next.length >= 10 && next == confirm,
-            modifier = Modifier.fillMaxWidth().height(52.dp)
+            enabled = !busy && current.isNotBlank() && next != current && next == confirm &&
+                next.codePointCount(0, next.length) in 8..64 && next.toByteArray(Charsets.UTF_8).size <= 72 &&
+                next.any { it in 'a'..'z' } && next.any { it in 'A'..'Z' } && next.any { it in '0'..'9' },
+            modifier = Modifier.fillMaxWidth().height(52.dp).testTag("ns-password-submit")
         ) {
             if (busy) CircularProgressIndicator(Modifier.size(18.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
             else Text(stringResource(R.string.save_password))
