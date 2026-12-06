@@ -19,9 +19,13 @@ import java.util.UUID
 @RunWith(AndroidJUnit4::class)
 class B1HostedRebootSessionTest {
  @Test fun authenticatedRecoveryAfterBoot()=runBlocking<Unit> {
+  // The ordinary connectedDebugAndroidTest suite has no hosted credentials
+  // and must never attempt a hosted login. Dedicated phases are still fail-closed.
+  val phase=InstrumentationRegistry.getArguments().getString("nsPhase")
+  org.junit.Assume.assumeTrue("Dedicated hosted reboot recipe only",phase!=null)
+  check(phase=="prepare"||phase=="verify")
   val context=ApplicationProvider.getApplicationContext<Context>()
   check(BuildConfig.AUTH_FUNCTION_URL=="https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/naxa-services-auth")
-  val phase=InstrumentationRegistry.getArguments().getString("nsPhase")
   val input=File(context.filesDir,"ns-b1-input.json")
   val meta=File(context.noBackupFilesDir,"ns-b1-reboot-meta.json")
   val credentials=try{JSONObject(input.readText())}finally{input.delete()}
