@@ -20,7 +20,7 @@
 .loyable-shell.owner-private-shell.workspace-shell .vp-task-label{font-size:.82rem;font-weight:750;color:var(--bulk-muted)}
 .loyable-shell.owner-private-shell.workspace-shell .vp-task-links{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
 .loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-task-links .vp-task-link{display:flex;align-items:center;justify-content:flex-start;gap:9px;flex:1 1 155px;max-inline-size:100%;min-block-size:44px;white-space:normal;text-align:start;font-size:.83rem;background:var(--bulk-wash);color:var(--owner-ink);border:1px solid var(--bulk-border);box-shadow:none;padding:9px 12px;text-shadow:none}
-.loyable-shell.owner-private-shell.workspace-shell .vp-task-index{font-variant-numeric:tabular-nums;color:var(--bulk-accent);font-weight:800}
+.loyable-shell.owner-private-shell.workspace-shell .vp-task-index{font-variant-numeric:tabular-nums;color:var(--bulk-accent);font-weight:800;flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;word-break:normal}
 .loyable-shell.owner-private-shell.workspace-shell .vp-task-arrow{margin-inline-start:auto;font-size:1rem;color:var(--bulk-muted)}
 .loyable-shell.owner-private-shell.workspace-shell .ok-content :is([id^="vp-"],#ok-property-management,#loyable-documents,#loyable-tenants,#loyable-overview){scroll-margin-block-start:calc(var(--vp-header-height,80px) + 20px)}
 .loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-metrics .owner-rent-copy strong :is(.vp-owner-count,.vp-count-display){color:inherit;font-size:inherit;font-weight:inherit;line-height:inherit}
