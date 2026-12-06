@@ -36,7 +36,44 @@ const check=(id,fn)=>Promise.resolve().then(fn).then(()=>{result.push({id,status
  await check('E08_RELOGIN_UI_GROUPS',async()=>{await page.getByRole('button',{name:'Déconnexion',exact:true}).click();await page.getByRole('heading',{name:'Connexion',exact:true}).waitFor();await page.locator('input[name=phone]').first().fill(phone);await page.locator('input[name=password]').fill(fixturePassword);const loginResponse=page.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');await page.getByRole('button',{name:'Continuer',exact:true}).click();const lr=await loginResponse;assert.equal(lr.status(),200);uiToken=(await lr.json()).access_token;await page.getByRole('button',{name:'Mes tontines',exact:true}).waitFor();await page.getByRole('button',{name:'Mes tontines',exact:true}).click();await page.getByRole('button',{name:'Fixture tontine — active',exact:true}).waitFor()});
  await check('E09_DIRECT_REST_RLS',async()=>{const r=await fetch(apiUrl+'/rest/v1/cz_b1_profiles?select=id',{headers:{apikey:process.env.ANON_KEY,Authorization:'Bearer '+v.access_token}});assert([401,403].includes(r.status))});
  await check('E10_NO_KYC_STORAGE',async()=>{const r=await db.query("select count(*)::int as n from storage.objects where bucket_id in ('cotiz-kyc-private','cotiz-avatar-private')");assert.equal(r.rows[0].n,0)});
- await check('E11_UI_QR_RENDER_DECODE_REVOKE',async()=>{await page.getByRole('button',{name:'COTIZ ID',exact:true}).click();await page.getByRole('button',{name:'Créer un QR valable une heure',exact:true}).click();const img=page.getByRole('img',{name:'QR COTIZ ID'});await img.waitFor();const encoded=await img.getAttribute('src');const raw=await page.getByLabel('Code à partager').inputValue();const png=require('pngjs').PNG.sync.read(Buffer.from(encoded.split(',')[1],'base64'));const decoded=require('jsqr')(new Uint8ClampedArray(png.data),png.width,png.height);assert.equal(decoded?.data,raw);assert.deepEqual(await ok('share_resolve',{token:raw},v.access_token),{verified:true});const response=page.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='share_revoke');await page.getByRole('button',{name:'Révoquer',exact:true}).click();assert.equal((await response).status(),200);assert.notEqual((await gateway('share_resolve',{token:raw},v.access_token)).status,200)});
+ await check('E11_UI_QR_RENDER_DECODE_REVOKE',async()=>{await page.getByRole('button',{name:'COTIZ ID',exact:true}).click();await page.getByRole('button',{name:'Créer un QR valable une heure',exact:true}).click();const img=page.getByRole('img',{name:'QR COTIZ ID'});await img.waitFor();const encoded=await img.getAttribute('src');const raw=await page.getByLabel('Code à partager').inputValue();const png=require('pngjs').PNG.sync.read(Buffer.from(encoded.split(',')[1],'base64'));const decoded=require('jsqr')(new Uint8ClampedArray(png.data),png.width,png.height);assert.equal(decoded?.data,raw);assert.deepEqual(await ok('share_resolve',{token:raw},v.access_token),{verified:true});const response=page.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='share_revoke');await page.getByRole('button',{name:'Révoquer',exact:true}).click();assert.equal((await response).status(),200);assert.notEqual((await gateway('share_resolve',{token:raw},v.access_token)).status,200);
+ // Continue the same E11 recipe in an isolated browser context so the simulated
+ // client clock cannot affect any subsequent Auth or offline scenarios.
+ await img.waitFor({state:'hidden'});
+ assert.equal(await page.getByLabel('Code à partager').count(),0);
+ const expiryFixture=await reg('108'),expiryMember=jwt(expiryFixture.access_token).sub;
+ await db.query('update public.cz_b1_profiles set verified=true,phone_verified=true where id=$1',[expiryMember]);
+ const expiryContext=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844}});
+ let expiryToken,expiryShare;
+ try{
+  const p=await expiryContext.newPage();await p.goto('http://127.0.0.1:4173/');
+  await p.locator('input[name=phone]').first().fill('+237000000108');
+  await p.locator('input[name=password]').fill(fixturePassword);
+  const login=p.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');
+  await p.getByRole('button',{name:'Continuer',exact:true}).click();
+  const auth=await login;assert.equal(auth.status(),200);expiryToken=(await auth.json()).access_token;
+  await p.getByRole('button',{name:'COTIZ ID',exact:true}).click();
+  await p.getByLabel('Partager aussi mon nom').check();
+  await p.clock.install();
+  const creation=p.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='share_create');
+  await p.getByRole('button',{name:'Créer un QR valable une heure',exact:true}).click();
+  const created=await creation;assert.equal(created.status(),200);expiryShare=(await created.json()).id;assert.ok(expiryShare);
+  const qr=p.getByRole('img',{name:'QR COTIZ ID'});await qr.waitFor();
+  const code=await p.getByLabel('Code à partager').inputValue();
+  assert.deepEqual(await ok('share_resolve',{token:code},v.access_token),{verified:true,name:'Fixture 108'});
+  await p.getByText(/— Actif/).waitFor();
+  await p.clock.fastForward(3600001);
+  await qr.waitFor({state:'hidden'});
+  assert.equal(await p.getByLabel('Code à partager').count(),0);
+  await p.getByText(/— Expiré/).waitFor();
+  // Only the browser clock advanced. Server expiry is qualified separately in SQL.
+  await ok('share_revoke',{id:expiryShare},expiryToken);expiryShare=null;
+  assert.notEqual((await gateway('share_resolve',{token:code},v.access_token)).status,200);
+ }finally{
+  await expiryContext.close();
+  if(expiryShare&&expiryToken)await ok('share_revoke',{id:expiryShare},expiryToken);
+ }
+ });
  await check('E12_BROWSER_SESSION_VAULT_REAL_CRYPTO',async()=>{const extra=await reg('105'),member=jwt(extra.access_token).sub;const unlocked=await page.evaluate(async({member,refresh})=>{const m=await import('/__qa/session-vault.mjs');await m.rememberSession(member,refresh,'synthetic-local-passphrase');if(localStorage.getItem('cotiz.b1.remembered').includes(refresh))throw Error('plaintext');let denied=false;try{await m.unlockSession('wrong-passphrase-fixture')}catch{denied=true}if(!denied)throw Error('wrong secret accepted');const u=await m.unlockSession('synthetic-local-passphrase');m.forgetSession();if(m.hasRemembered())throw Error('not erased');return u},{member,refresh:extra.refresh_token});assert.equal(unlocked.member,member);const renewed=await ok('refresh',{refresh_token:unlocked.refresh_token});assert.equal(jwt(renewed.access_token).sub,member)});
  const offlineDevice=crypto.randomUUID();let draftId;
  const sendInBrowser=async({member,device,token})=>{const m=await import('/__qa/offline.mjs');return m.syncDrafts(member,device,async(action,payload,request_id)=>{const r=await fetch('https://127.0.0.1:4443/gateway',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action,payload,request_id})});const j=await r.json();if(r.status===409&&j.error==='conflict')throw Error('conflict');if(!r.ok)throw Error('refused');return j})};
