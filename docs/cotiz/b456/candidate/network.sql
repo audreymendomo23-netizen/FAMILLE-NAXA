@@ -107,7 +107,7 @@ begin
  select * into rec from receipts where actor=p_actor and request_id=p_request;
  if found then if rec.action<>p_action or rec.payload_hash<>fingerprint then raise exception 'conflict';end if;return rec.result;end if;
  if p_action='status_publish' then
-  if not officer_of(gid,p_actor,array['communication']) or not exists(select 1 from public.cz_b1_groups where id=gid and dossier->>'visibility'='public') or p_payload->>'editorial_consent' is distinct from 'true' then raise exception 'forbidden';end if;
+  if not officer_of(gid,p_actor,array['communication']) or not exists(select 1 from public.cz_b1_groups where id=gid and dossier->>'visibility'='public') or p_payload->'editorial_consent' is distinct from 'true'::jsonb then raise exception 'forbidden';end if;
   msg:=trim(coalesce(p_payload->>'body',''));if length(msg) not between 1 and 1000 then raise exception 'invalid_text';end if;
   insert into statuses(group_id,author,body) values(gid,p_actor,msg) returning id into target;answer:=jsonb_build_object('id',target,'state','published');
  elsif p_action='status_withdraw' then
@@ -131,7 +131,7 @@ begin
   digest:=p_payload->>'code_hash';if digest is null or digest!~'^[a-f0-9]{64}$' then raise exception 'invalid_referral';end if;
   insert into referral_codes(code_hash,owner) values(digest,p_actor);answer:=jsonb_build_object('state','registered','reward','not_enabled');
  elsif p_action='referral_claim' then
-  if p_payload->>'consent' is distinct from 'true' then raise exception 'consent_required';end if;
+  if p_payload->'consent' is distinct from 'true'::jsonb then raise exception 'consent_required';end if;
   digest:=p_payload->>'code_hash';select owner into ref_owner from referral_codes where code_hash=digest;
   if not found or ref_owner=p_actor or not exists(select 1 from public.cz_b1_profiles where id=ref_owner and verified and phone_verified) then raise exception 'invalid_referral';end if;
   insert into referral_claims(beneficiary,code_hash) values(p_actor,digest);answer:=jsonb_build_object('state','attributed','reward','not_enabled');
