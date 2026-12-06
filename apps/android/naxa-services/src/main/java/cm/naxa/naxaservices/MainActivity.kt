@@ -91,6 +91,7 @@ import androidx.compose.foundation.Image
 import cm.naxa.naxaservices.auth.AuthApi
 import cm.naxa.naxaservices.auth.AuthApiException
 import cm.naxa.naxaservices.auth.AuthSession
+import cm.naxa.naxaservices.auth.StaffAccessB1
 import cm.naxa.naxaservices.auth.ProvisionedAccess
 import cm.naxa.naxaservices.auth.ProvisionScope
 import cm.naxa.naxaservices.auth.RecoveryRequestItem
@@ -2243,6 +2244,26 @@ private fun TeamManagementContent(
     var error by remember { mutableStateOf<String?>(null) }
     var provisioned by remember { mutableStateOf<ProvisionedAccess?>(null) }
 
+    val canSuspend = session.account.roleCode == "promoter" && !session.requirePasswordChange
+    var staffRows by remember(session.account.memberId,session.deviceId,session.accessToken) { mutableStateOf<List<StaffAccessB1>>(emptyList()) }
+    var staffLoaded by remember(session.account.memberId,session.deviceId,session.accessToken) { mutableStateOf(false) }
+    var staffBusy by remember(session.account.memberId,session.deviceId,session.accessToken) { mutableStateOf(false) }
+    var staffMessage by remember(session.account.memberId,session.deviceId,session.accessToken) { mutableStateOf("") }
+    var staffTarget by remember(session.account.memberId,session.deviceId,session.accessToken) { mutableStateOf<StaffAccessB1?>(null) }
+
+    fun loadStaff(){
+        if(!canSuspend || staffBusy)return
+        staffBusy=true;staffLoaded=false;staffRows=emptyList();staffTarget=null;staffMessage=""
+        scope.launch {
+            try {
+                staffRows=api.listStaffB1(session.accessToken)
+                staffLoaded=true
+            } catch(e:CancellationException){throw e}
+            catch(_:Exception){staffMessage="Liste indisponible. Actualisez avant toute action."}
+            finally{staffBusy=false}
+        }
+    }
+
     LazyColumn(modifier.fillMaxSize().padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Spacer(Modifier.height(12.dp))
@@ -2331,6 +2352,46 @@ private fun TeamManagementContent(
                     ) {
                         if (busy) CircularProgressIndicator(Modifier.size(18.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
                         else Text(stringResource(R.string.provision_member))
+                    }
+                }
+            }
+        }
+        if(canSuspend){
+            item {
+                Card(colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface),shape=RoundedCornerShape(20.dp)){
+                    Column(Modifier.fillMaxWidth().padding(18.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+                        Text(localizedLabel("Gestion des accès collaborateurs","Staff access management","Toppitagol konte golluɓe"),fontWeight=FontWeight.Bold)
+                        Text(localizedLabel("La désactivation bloque les accès et conserve l’historique.","Suspension blocks access and preserves history.",""))
+                        OutlinedButton(onClick={loadStaff()},enabled=!staffBusy,modifier=Modifier.fillMaxWidth()){Text(localizedLabel("Charger les collaborateurs","Load staff",""))}
+                        if(staffMessage.isNotBlank())Text(staffMessage)
+                        if(staffLoaded&&staffRows.isEmpty())Text(localizedLabel("Aucun collaborateur.","No staff.",""))
+                        staffRows.forEach { row ->
+                            Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
+                                Text(row.displayName,fontWeight=FontWeight.SemiBold)
+                                Text(row.roleCode+" · "+if(row.status=="active") "Actif" else "Désactivé")
+                                if(row.status=="active")OutlinedButton(onClick={staffTarget=row},enabled=!staffBusy&&staffTarget==null){Text(localizedLabel("Désactiver","Suspend",""))}
+                            }
+                        }
+                        staffTarget?.let { target ->
+                            Text("Confirmer la désactivation de "+target.displayName+" ?")
+                            Row {
+                                TextButton(onClick={staffTarget=null},enabled=!staffBusy){Text(localizedLabel("Annuler","Cancel",""))}
+                                Button(onClick={
+                                    if(!staffBusy && staffLoaded && canSuspend && target.status=="active"){
+                                        staffBusy=true;staffTarget=null;staffMessage=""
+                                        scope.launch {
+                                            try {
+                                                api.suspendStaffB1(session.accessToken,target.id)
+                                                staffRows=staffRows.map{if(it.id==target.id)it.copy(status="suspended")else it}
+                                                staffMessage="Collaborateur désactivé. Sessions révoquées."
+                                            }catch(e:CancellationException){throw e}
+                                            catch(_:Exception){staffRows=emptyList();staffLoaded=false;staffMessage="Désactivation non confirmée. Actualisez avant toute nouvelle tentative."}
+                                            finally{staffBusy=false}
+                                        }
+                                    }
+                                },enabled=!staffBusy){Text(localizedLabel("Confirmer","Confirm",""))}
+                            }
+                        }
                     }
                 }
             }
