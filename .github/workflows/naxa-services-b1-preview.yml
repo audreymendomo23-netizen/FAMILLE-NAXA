@@ -1,0 +1,63 @@
+name: NAXA SERVICES — B1 isolated Pages preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/naxa-services-completion-20261120]
+    paths: [.github/workflows/naxa-services-b1-preview.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: naxa-services-b1-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/work/naxa-services-completion-20261120'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Verify existing Pages project and non-production branch
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo 'MISSING_CLOUDFLARE_API_TOKEN'; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo 'MISSING_CLOUDFLARE_ACCOUNT_ID'; exit 1; }
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/famille-naxa" | node -e 'let s="";process.stdin.on("data",c=>s+=c).on("end",()=>{let d=JSON.parse(s),p=d.result;if(!d.success||p.name!=="famille-naxa"||p.subdomain!=="famille-naxa.pages.dev"||!p.production_branch||p.production_branch==="ns-b1-recipe"){console.error("PREVIEW_GUARD_FAILED");process.exit(1)} console.log("PREVIEW_TARGET_GUARD_PASS")})'
+      - uses: actions/download-artifact@v7
+        with:
+          name: naxa-services-cloudflare-candidate
+          run-id: 47656099776
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ns-b1-dist
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Check exact successful candidate and install pinned CLI
+        run: |
+          set -eu
+          test -s "$RUNNER_TEMP/ns-b1-dist/index.html"
+          test -s "$RUNNER_TEMP/ns-b1-dist/assets/index-WCd22XI0.js"
+          cd "$RUNNER_TEMP"
+          mkdir -p ns-b1-cli
+          cd ns-b1-cli
+          npm install --no-save --no-package-lock --no-audit --no-fund wrangler@4.49.0
+      - name: Publish static candidate exclusively as preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/ns-b1-cli"
+          ./node_modules/.bin/wrangler pages deploy "$RUNNER_TEMP/ns-b1-dist" --project-name=famille-naxa --branch=ns-b1-recipe --commit-hash=a87e7c9e9cc0495dfe679e82680eb5d93db716c3
+      - name: Verify preview alias and exact assets without credentials
+        run: |
+          set -eu
+          origin=https://ns-b1-recipe.famille-naxa.pages.dev
+          curl -fsS --retry 5 --retry-delay 3 "$origin/assets/index-WCd22XI0.js" -o "$RUNNER_TEMP/hosted-candidate.js"
+          cmp "$RUNNER_TEMP/hosted-candidate.js" "$RUNNER_TEMP/ns-b1-dist/assets/index-WCd22XI0.js"
+          echo "PREVIEW_ASSET_MATCH_PASS $origin"
+          allowed="$(curl -fsS -X OPTIONS -H "Origin: $origin" -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: authorization,apikey,content-type' -D - -o /dev/null https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/naxa-services-auth | tr -d '\r' | awk 'tolower($1)=="access-control-allow-origin:"{print $2}')"
+          if [ "$allowed" != "$origin" ] && [ "$allowed" != "*" ]; then echo 'PREVIEW_CORS_BLOCKED_NO_SERVER_CHANGE'; exit 1; fi
+          echo 'PREVIEW_AUTH_CORS_PASS'
