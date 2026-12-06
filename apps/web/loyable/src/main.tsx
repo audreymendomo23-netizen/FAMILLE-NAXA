@@ -26,7 +26,7 @@ import "./owner-login.css";
 import "./brand-shell.css";
 import {OwnerOverview} from "./owner-design";
 import {PropertyTools} from "./property-tools.tsx";
-import {OwnerKanban,OwnerKanbanNav,ownerRoutes,ownerRouteTitle,type OwnerRoute} from "./owner-kanban";
+import {OwnerKanban,OwnerKanbanNav,ownerRoutes,ownerRouteTitle,type OwnerRoute,type OwnerRecordFocus} from "./owner-kanban";
 import "./owner-experience.css";
 import {OwnerDecisions} from "./owner-decisions.tsx";
 
@@ -48,10 +48,10 @@ function WorkspaceIndex({locale,role}:{locale:Locale,role:string}){const n=works
 function OwnerWorkspace({session,locale,roleTitle}:{session:any,locale:Locale,roleTitle:string}){
  const [overview,setOverview]=useState<{data:any,busy:boolean,error:boolean}>({data:null,busy:true,error:false}),[refresh,R]=useState(0);
  const initial=()=>{const h=window.location.hash.slice(1);return h==="loyable-subscription"?"loyable-profile":h==="loyable-management"||h==="ok-property-management"?"loyable-housing":(ownerRoutes as readonly string[]).includes(h)?h as OwnerRoute:"loyable-overview"};
- const [route,setRoute]=useState<OwnerRoute>(initial);
+ const [route,setRoute]=useState<OwnerRoute>(initial),[recordFocus,setRecordFocus]=useState<OwnerRecordFocus|null>(null);
  const retryStore=useRef<OwnerRetryStore>(new Map());
- useEffect(()=>{const sync=()=>{setRoute(initial());window.scrollTo({top:0,behavior:"auto"})};window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync)},[]);
- const select=(next:OwnerRoute)=>{setRoute(next);if(window.location.hash!=="#"+next)window.location.hash=next;window.scrollTo({top:0,behavior:"auto"});requestAnimationFrame(()=>document.getElementById("vp-owner-title")?.focus({preventScroll:true}))};
+ useEffect(()=>{const sync=()=>{const next=initial();setRoute(old=>{if(old!==next)setRecordFocus(null);return next});window.scrollTo({top:0,behavior:"auto"})};window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync)},[]);
+ const select=(next:OwnerRoute,focus?:OwnerRecordFocus)=>{setRecordFocus(focus??null);setRoute(next);if(window.location.hash!=="#"+next)window.location.hash=next;window.scrollTo({top:0,behavior:"auto"});if(!focus)requestAnimationFrame(()=>document.getElementById("vp-owner-title")?.focus({preventScroll:true}))};
  const k=session.organization_id+":"+session.member_id+":"+session.device_id;
  const propertyOpen=["loyable-housing","loyable-finance","loyable-tenants"].includes(route);
  const props={locale,...overview,refresh:()=>R(x=>x+1)};
@@ -61,7 +61,7 @@ function OwnerWorkspace({session,locale,roleTitle}:{session:any,locale:Locale,ro
  <header className="vp-owner-heading"><div className="vp-heading-title"><h2 className="vp-owner-kicker">{roleTitle}</h2><h1 id="vp-owner-title" tabIndex={-1}>{heading}</h1></div>{route!=="loyable-profile"&&<button type="button" className="quiet" onClick={()=>select("loyable-profile")}>{({fr:"Mon abonnement",en:"My subscription","ff-CM":"Joɓdi am",ar:"اشتراكي"})[locale]}</button>}</header>
  <div id="loyable-overview" className="workspace-zone" hidden={route!=="loyable-overview"}>{route==="loyable-overview"&&<><OwnerOverview locale={locale} onNavigate={select} {...overview} refresh={()=>R(x=>x+1)} month={dashboardMonth} site={dashboardSite} onMonth={setDashboardMonth} onSite={setDashboardSite}/><OwnerDecisions locale={locale} {...overview} site={dashboardSite} navigate={select}/><OwnerKanban {...props} kind="rent" scope={{month:dashboardMonth,site:dashboardSite}} onManage={()=>select("loyable-finance")}/></>}</div>
  <div id="loyable-management" className="workspace-zone" hidden={!propertyOpen}>
- <div className="workspace-zone" data-owner-management-view={route}>{route==="loyable-housing"&&<><OwnerKanban {...props} kind="unit" onManage={()=>document.getElementById("ok-property-management")?.scrollIntoView({block:"start"})}/><OwnerKanban {...props} kind="lease" onManage={()=>document.getElementById("ok-property-management")?.scrollIntoView({block:"start"})}/></>}{route==="loyable-finance"&&<OwnerKanban {...props} kind="rent" onManage={()=>document.getElementById("ok-property-management")?.scrollIntoView({block:"start"})}/>}<div id="ok-property-management"><PropertyWorkspace key={"property:"+k} session={session} locale={locale} onOverview={setOverview} refreshSignal={refresh} ownerView={route==="loyable-finance"?"finance":route==="loyable-tenants"?"tenants":"housing"} ownerActive={propertyOpen}/></div></div>
+ <div className="workspace-zone" data-owner-management-view={route}>{route==="loyable-housing"&&<><OwnerKanban key={"unit:"+(recordFocus?.kind==="unit"?recordFocus.id:"default")} {...props} kind="unit" recordFocus={recordFocus} onManage={()=>document.getElementById("ok-property-management")?.scrollIntoView({block:"start"})}/><OwnerKanban key={"lease:"+(recordFocus?.kind==="lease"?recordFocus.id:"default")} {...props} kind="lease" recordFocus={recordFocus} onManage={()=>document.getElementById("ok-property-management")?.scrollIntoView({block:"start"})}/></>}{route==="loyable-finance"&&<OwnerKanban key={"rent:"+(recordFocus?.kind==="rent"?recordFocus.id:"default")} {...props} kind="rent" recordFocus={recordFocus} onManage={()=>document.getElementById("ok-property-management")?.scrollIntoView({block:"start"})}/>}<div id="ok-property-management"><PropertyWorkspace key={"property:"+k} session={session} locale={locale} onOverview={setOverview} refreshSignal={refresh} ownerView={route==="loyable-finance"?"finance":route==="loyable-tenants"?"tenants":"housing"} ownerActive={propertyOpen}/></div></div>
  </div>
  <div id="loyable-tenants" className="workspace-zone" hidden={route!=="loyable-tenants"}>{route==="loyable-tenants"&&<TenantAccounts key={"tenant:"+k} session={session} locale={locale} sites={overview.error?[]:overview.data?.sites??session.sites} onCreated={()=>R(x=>x+1)} onSetup={()=>select("loyable-housing")}/>}</div>
  <div className="workspace-zone" hidden={!["loyable-housing","loyable-finance","loyable-documents"].includes(route)}><PropertyAdvanced key={"advanced:"+k} owner={true} locale={locale} ownerView={route==="loyable-documents"?"documents":route==="loyable-finance"?"finance":"housing"}/></div>
