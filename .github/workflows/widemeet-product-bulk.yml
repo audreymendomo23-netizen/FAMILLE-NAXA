@@ -79,6 +79,36 @@ jobs:
     env:
       RESULTS: ${{ toJSON(needs) }}
     steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: widemeet-bulk-evidence-*
+          path: ${{ runner.temp }}/wm-bulk-evidence
+      - name: Verify individual evidence covers the canonical register without duplicate IDs
+        env:
+          EVIDENCE_DIR: ${{ runner.temp }}/wm-bulk-evidence
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {join} from 'node:path';
+          import assert from 'node:assert/strict';
+          const expected={B1:52,B2:69,B3:44,B4:49,B5:36,B6:65};
+          const ids=new Set(),counts={};let actions=0,recipes=0;
+          for(const [bulk,total] of Object.entries(expected)){
+            const r=JSON.parse(readFileSync(join(process.env.EVIDENCE_DIR,'widemeet-bulk-evidence-'+bulk,bulk+'-evidence.json'),'utf8'));
+            assert.equal(r.sha,process.env.GITHUB_SHA);assert.equal(r.bulk,bulk);assert.equal(r.entries.length,total);
+            for(const e of r.entries){
+              assert.equal(e.bulk,bulk);assert.ok(!ids.has(e.id),'Duplicate ID: '+e.id);ids.add(e.id);
+              assert.ok(['action','recipe'].includes(e.kind));
+              if(e.kind==='action'){actions++;assert.equal(e.status,'ACTION_NOT_CLOSED');}
+              else {recipes++;assert.ok(['SUCCESS','PARTIAL_EVIDENCE','NOT_OBSERVED','NOT_MAPPED'].includes(e.status));}
+              counts[e.status]=(counts[e.status]||0)+1;
+            }
+          }
+          assert.equal(ids.size,315);assert.equal(actions,46);assert.equal(recipes,269);
+          const summary='### Cross-bulk evidence (not product closure)\n'+Object.entries(counts).map(([k,v])=>'- '+k+': '+v).join('\n')+'\n';
+          const {appendFileSync}=await import('node:fs');appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary);
+          console.log(summary);
+          NODE
       - name: Report isolated qualification outcomes on the same SHA
         run: |
           node -e 'const r=JSON.parse(process.env.RESULTS);const rows=Object.entries(r);console.log("SHA",process.env.GITHUB_SHA);for(const [k,v] of rows)console.log(k,v.result);console.log("Suite status does not prove all 269 scenarios.");process.exit(rows.every(([,v])=>v.result==="success")?0:1)'
