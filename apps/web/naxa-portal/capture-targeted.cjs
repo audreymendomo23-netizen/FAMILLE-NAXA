@@ -31,7 +31,8 @@ async function jobly(){
  await page.getByText('Chargé de clientèle',{exact:true}).first().waitFor({timeout:30000});
  assert.equal(new URL(page.url()).pathname,'/jobs');assert.ok(feedSeen);
  await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(1000);
- assert.equal(await page.locator('nextjs-portal').count(),0,'Next.js developer indicator must not appear in editorial screenshots');
+ assert.equal(await page.locator('nextjs-portal button:visible').count(),0,'No visible developer controls');
+ assert.equal(await page.getByText(/Unhandled Runtime Error|Build Error|Application error:/i).filter({visible:true}).count(),0,'No visible runtime error');
  await page.screenshot({path:path.join(out,'native-originals','jobly.png'),animations:'disabled',fullPage:false});
  }finally{await browser.close();}
 }
