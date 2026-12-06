@@ -26,6 +26,9 @@
 | Reboot/PWA candidat | 47679478200 | PWA SUCCESS, reboot job 146176936615 IN_PROGRESS |
 | Matrice de qualification candidat | 47679833377 | IN_PROGRESS, job 146178056912 |
 
+### Dernière reprise globale — résultats et relances
+Gate 47679478317 SUCCESS 13/13, reboot/PWA 47679478200 SUCCESS 2/2. Replays 47679478364 et 47679833520 IN_PROGRESS. Android réel 47679397941 FAILURE dashboard sur les deux comptes, mot de passe huit caractères M01_NATIVE_PASSWORD_UI_EXACT_PASS confirmé ; diagnostic sécurisé tags route/menu et relance 47680382795 QUEUED. Nouveau scénario M04 report/confirmation/clôture, commit c3fc5011ad9dcc5cd79f244d3795775646f1d9d0 ; vérifier run replay exact, liste des runs dans registre métier. Ne pas déclarer le défaut Android corrigé avant retest, ni un lot intégralement vert. Aucune activation, migration ou publication.
+
 ### Réserves à conserver visibles
 Les 19 lots sont engagés, pas intégralement qualifiés. Couverture atomique et native exhaustive encore ouverte ; écritures hébergées non lancées (garde lecture/navigation sur les deux comptes de recette autorisés), mutations métier sur Supabase jetable uniquement. Test physique GPS/caméra et impression, notifications fournisseur et paiements réels, concordance exacte Cloudflare, ainsi que fonctions V1.1 reportées : ne pas les déclarer prouvés. Aucun score global artificiel. Aucun identifiant secret dans les journaux ou documents.
 
