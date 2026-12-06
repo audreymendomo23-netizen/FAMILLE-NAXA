@@ -217,7 +217,7 @@ try{
 
  // Fresh owner: first site, first unit and tenant account, using synthetic data only.
  const fresh=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:"block"});
- const first=await fresh.newPage();const newSites=[],newUnits=[];let created=false;
+ const first=await fresh.newPage();const newSites=[],newUnits=[];let created=false;const quoteRequests=[];
  await first.route("**/session/*",async route=>{
   const body=route.request().postDataJSON(),action=body.action;
   if(action==="refresh")return route.fulfill({json:{...session,require_password_change:false}});
@@ -228,7 +228,7 @@ try{
    if(body.operation==="create_unit"){assert.equal(body.input.site_id,"first-site");assert.equal(body.input.label,"Logement test");assert.ok(body.input.event_id);newUnits.push({id:"first-unit",site_id:"first-site",label:"Logement test"});return route.fulfill({json:{ok:true,data:{id:"first-unit"}}})}
   }
   if(action==="billing_status")return route.fulfill({json:newUnits.length?{configured:true,active:false,setup_open:true,rooms:newUnits.length,paid_rooms:0,monthly_amount:newUnits.length*1000,annual_amount:null,valid_until:null,cadence:"monthly",suspended:false,history:[],referrals:{qualified:0,progress:0,members:[],rewards:[]},reminders:[]}:{configured:false,active:false,setup_open:true}});
-  if(action==="billing_create_intent"){assert.equal(body.cadence,"monthly");assert.equal(body.channel,"mtn_momo");assert.ok(body.request_id);return route.fulfill({json:{intent:{amount:1000,status:"pending",id:"fixture-intent"}}})}
+  if(action==="billing_create_intent"){assert.equal(body.cadence,"monthly");assert.ok(["mtn_momo","orange_money"].includes(body.channel));assert.ok(body.request_id);quoteRequests.push({id:body.request_id,channel:body.channel});return route.fulfill({json:{intent:{amount:1000,status:"pending",id:"fixture-intent-"+body.channel}}})}
   if(action==="tenant_create"){assert.equal(body.site_id,"first-site");assert.equal(body.display_name,"Locataire test");created=true;return route.fulfill({json:{login_id:"LY-FIXTURE",temporary_password:"synthetic-fixture-only",require_password_change:true}})}
   return route.fulfill({status:503,json:{}});
  });
@@ -246,6 +246,7 @@ try{
  await first.getByRole("button",{name:"Mon abonnement",exact:true}).click();
  await first.getByRole("button",{name:"Souscrire",exact:true}).click();
  await first.getByText(/1\s*000\s*FCFA.*En attente de confirmation/).waitFor();
+ const quote=first.locator("#vp-payment-summary");await quote.getByLabel("Référence du paiement").fill("TEST123456");await quote.getByLabel("Numéro du payeur").fill("600000000");await quote.getByLabel("Date et heure du paiement (Douala)").fill("2026-12-01T10:30");assert.equal(await quote.getByRole("button",{name:"Déclarer le paiement",exact:true}).isEnabled(),true);await first.getByLabel("Mobile Money",{exact:true}).selectOption("orange_money");await quote.waitFor({state:"hidden"});await first.getByRole("button",{name:"Souscrire",exact:true}).click();await quote.waitFor();assert.equal(await quote.getByLabel("Référence du paiement").inputValue(),"");assert.equal(await quote.getByLabel("Numéro du payeur").inputValue(),"");assert.equal(await quote.getByLabel("Date et heure du paiement (Douala)").inputValue(),"");assert.equal(await quote.getByRole("button",{name:"Déclarer le paiement",exact:true}).isEnabled(),false);assert.equal(quoteRequests.length,2);assert.notEqual(quoteRequests[0].id,quoteRequests[1].id);assert.equal(quoteRequests[1].channel,"orange_money");await first.locator(`.market-languages button[lang="ar"]`).click();await quote.getByLabel("مرجع الدفع",{exact:true}).waitFor();await first.locator(`.market-languages button[lang="fr"]`).click();console.log("LOYABLE_BILLING_QUOTE_ISOLATION_PASS: new channel clears declaration, new request ID, Arabic labels, no money transfer");
  await first.locator(".ok-nav").getByRole("link",{name:"Locataires",exact:true}).click();
  const accounts=first.getByRole("region",{name:"Accès locataires",exact:true});
  await accounts.getByLabel("Nom du locataire",{exact:true}).fill("Locataire test");
