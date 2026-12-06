@@ -176,6 +176,21 @@ try{
  }
  console.log("LOYABLE_OWNER_176_ROUTE_SHELLS_PASS: 11 routes x 4 locales x 4 viewports; mocked data, shell states only");
  await lang.getByRole("button",{name:"Français",exact:true}).click();
+ await page.setViewportSize({width:1440,height:900});await openNav("Tableau de bord");
+ const pilot=page.locator(".vp-pilot-grid"),analysis=pilot.locator(".vp-pilot-analysis"),decision=pilot.locator(".vp-pilot-decisions");
+ await decision.getByRole("region",{name:"Centre de décisions"}).waitFor();
+ for(const width of [360,820,1440,1920]){
+  await page.setViewportSize({width,height:900});const a=await analysis.boundingBox(),d=await decision.boundingBox();assert.ok(a&&d);
+  if(width>=1200){assert.ok(d.x>=a.x+a.width-2,"decision rail beside analytics");assert.ok(Math.abs(a.y-d.y)<3);}
+  else assert.ok(a.y+a.height<=d.y+2,"narrow stack in reading order");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.screenshot({path:"loyable-marketplace-evidence/owner/pilot-"+width+".png",animations:"disabled"});
+ }
+ await page.emulateMedia({reducedMotion:"reduce"});await page.setViewportSize({width:390,height:844});
+ assert.ok(await decision.locator("button").first().evaluate(e=>parseFloat(getComputedStyle(e).transitionDuration)<=.001));
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ console.log("LOYABLE_OWNER_REFERENCE_LAYOUT_PASS: adaptive decision rail, reading order, no overflow, reduced motion; visual review still required");
+ await lang.getByRole("button",{name:"Français",exact:true}).click();
  await openNav("Finances",false);
  const loginCount=observed.filter(x=>x==="login").length;
  refreshMode="active";await page.reload();
