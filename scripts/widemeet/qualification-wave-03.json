@@ -322,7 +322,12 @@
       "bulk": "B4",
       "kind": "recipe",
       "description": "Échantillons SFU réels, écart réseau vérifiable vs inconnu, jamais présence humaine supposée.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "sfu",
+          "marker": "actual N4 SFU active transport samples, exclusion and restricted closed meeting report"
+        }
+      ],
       "complete": false
     },
     {
