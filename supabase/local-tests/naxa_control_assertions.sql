@@ -214,6 +214,16 @@ do $scope$declare d jsonb:=public.naxa_control_dashboard(null);begin
  if public.naxa_control_ticket_transition('34000000-0000-4000-8000-000000000001','open','in_progress','Fixture allowed scope') is distinct from true then raise exception 'own ticket write failed';end if;
 end $scope$;
 reset role;
+insert into naxa_control_private.operator_territories(user_id,region_code,territory) values('14000000-0000-4000-8000-000000000001','LT','Douala');
+set local role authenticated;
+do $territory$begin
+ if jsonb_array_length(public.naxa_control_dashboard(null)->'applications') is distinct from 0
+ or jsonb_array_length(public.naxa_control_dashboard(null)->'tickets') is distinct from 0
+ or jsonb_array_length(public.naxa_control_dashboard(null)->'recoveries') is distinct from 0 then raise exception 'territorial support data exposed';end if;
+ begin perform public.naxa_control_ticket_transition('34000000-0000-4000-8000-000000000001','in_progress','resolved','Fixture territorial refusal');raise exception 'territorial ticket write allowed';exception when insufficient_privilege then null;end;
+end $territory$;
+reset role;
+update naxa_control_private.operator_territories set region_code='ALL',territory=null where user_id='14000000-0000-4000-8000-000000000001';
 update naxa_control_private.operator_app_scopes set revoked_at=now() where user_id='14000000-0000-4000-8000-000000000001';
 set local role authenticated;
 do $scope$begin
@@ -274,6 +284,18 @@ do $chat$begin
  begin perform public.naxa_control_chat_agent('read','35000000-0000-4000-8000-000000000001',null,null);raise exception 'unassigned support chat read allowed';exception when insufficient_privilege then null;end;
 end $chat$;
 reset role;
+insert into naxa_control_private.operator_territories(user_id,region_code,territory) values('15000000-0000-4000-8000-000000000001','LT','Douala');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','15000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"25000000-0000-4000-8000-000000000001"}',true);
+do $territory$begin
+ if jsonb_array_length(public.naxa_control_chat_agent('list',null,null,null)) is distinct from 0 then raise exception 'territorial chat list exposed';end if;
+ begin perform public.naxa_control_chat_agent('read','35000000-0000-4000-8000-000000000001',null,null);raise exception 'territorial chat read allowed';exception when insufficient_privilege then null;end;
+ begin perform public.naxa_control_chat_agent('reply','35000000-0000-4000-8000-000000000001',gen_random_uuid(),'Forbidden');raise exception 'territorial chat reply allowed';exception when insufficient_privilege then null;end;
+end $territory$;
+reset role;
+update naxa_control_private.operator_territories set region_code='ALL',territory=null where user_id='15000000-0000-4000-8000-000000000001';
+select 'MY_NAXA_SUPPORT_TERRITORY_BOUNDARY_PASS' as result;
 update naxa_control_private.operator_app_scopes set revoked_at=now() where user_id='15000000-0000-4000-8000-000000000001';
 set local role authenticated;
 select set_config('request.jwt.claim.sub','15000000-0000-4000-8000-000000000001',true);
