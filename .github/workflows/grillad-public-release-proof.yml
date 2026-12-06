@@ -1,0 +1,27 @@
+name: GRILLAD — public release proof
+on:
+  push:
+    branches: [work/grillad-foundation-20261127]
+    paths: ['.github/workflows/grillad-public-release-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify published manifest and exact application source
+        env:
+          CANDIDATE: 683fd86e655d6b9c9d13d6ebfa3281c15a463387
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 20 --retry 2 -H 'Cache-Control: no-cache' https://grillad.pages.dev/grillad-release.json -o /tmp/grillad-release.json
+          served=$(node -e 'const m=JSON.parse(require("fs").readFileSync("/tmp/grillad-release.json","utf8"));if(!/^[a-f0-9]{40}$/.test(m.commit)||m.first_use!==true)process.exit(1);console.log(m.commit)')
+          git cat-file -e "$served^{commit}"
+          git diff --exit-code "$CANDIDATE" "$served" -- apps/web/grillad packages
+          curl --fail --silent --show-error --max-time 20 https://grillad.pages.dev/ -o /tmp/grillad-index.html
+          node -e 'const s=require("fs").readFileSync("/tmp/grillad-index.html","utf8");if(!s.includes("id=\"root\""))process.exit(1)'
+          echo "GRILLAD_PUBLIC_FIRST_USE_RELEASE_PASS $served"
