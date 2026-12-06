@@ -1,0 +1,41 @@
+name: NAXA Portal — read-only public domain diagnostics
+on:
+  push:
+    branches: [work/naxa-portal-domain-diagnostic-20261207]
+    paths: ['.github/workflows/naxa-portal-domain-diagnostic.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  domain-diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Collect public DNS, HTTPS and TLS evidence without changes
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p evidence
+          {
+            date -u
+            for host in naxa.cm www.naxa.cm naxa-portal.pages.dev 3c9b60ee.naxa-portal.pages.dev; do
+              echo "=== $host ==="
+              for resolver in 1.1.1.1 8.8.8.8; do
+                for record in A AAAA CNAME NS; do
+                  echo "resolver=$resolver record=$record"
+                  dig @"$resolver" "$host" "$record" +time=3 +tries=1 +noall +comments +answer +authority
+                done
+              done
+              echo "System resolver:"
+              getent ahosts "$host" || echo "getent failed"
+              echo "HTTPS (certificate validation enforced):"
+              curl --silent --show-error --location --max-time 15 --connect-timeout 5 --output /dev/null --write-out 'http=%{http_code} ip=%{remote_ip} ssl_verify=%{ssl_verify_result} final=%{url_effective}\n' "https://$host/" || echo "curl failed: $?"
+              echo "TLS leaf certificate (diagnostic only):"
+              timeout 10 openssl s_client -connect "$host:443" -servername "$host" -verify_hostname "$host" -verify_return_error </dev/null 2>&1 | grep -E 'Verify return code|Verification|verify error|subject=|issuer=|connect:|Name or service|errno=' || true
+            done
+          } 2>&1 | tee evidence/domain-diagnostics.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: naxa-portal-public-domain-diagnostics
+          path: evidence/
+          if-no-files-found: error
