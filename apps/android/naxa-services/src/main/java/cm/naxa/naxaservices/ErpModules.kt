@@ -1777,7 +1777,7 @@ fun SupportContent(
     session: AuthSession
 ) {
     val scope = rememberCoroutineScope()
-    val requests by remember(session.account.organizationId) { repository.dao.observeSupportRequests(session.account.organizationId) }.collectAsState(initial = emptyList())
+    val requests by remember(session.account.organizationId,session.account.memberId,session.deviceId) { repository.dao.observeOwnedSupportRequests(session.account.organizationId,session.account.memberId,session.deviceId,null) }.collectAsState(initial = emptyList())
     var siteId by rememberSaveable { mutableStateOf(session.account.activeSiteIds.firstOrNull().orEmpty()) }
     var subject by rememberSaveable { mutableStateOf("") }
     var description by rememberSaveable { mutableStateOf("") }

@@ -1187,8 +1187,8 @@ fun LivechatContent(modifier: Modifier, repository: NaxaServicesLocalRepository,
     var siteId by rememberSaveable(session.account.organizationId) {
         mutableStateOf(siteIds.firstOrNull().orEmpty())
     }
-    val requests by remember(session.account.organizationId, siteId) {
-        repository.dao.observeSupportRequestsForSite(session.account.organizationId, siteId)
+    val requests by remember(session.account.organizationId,session.account.memberId,session.deviceId,siteId) {
+        repository.dao.observeOwnedSupportRequests(session.account.organizationId,session.account.memberId,session.deviceId,siteId)
     }.collectAsState(initial = emptyList())
     var subject by rememberSaveable { mutableStateOf("") }
     var message by rememberSaveable { mutableStateOf("") }

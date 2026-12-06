@@ -38,12 +38,14 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
         with:
-          ref: 144e54d5b6933dfd1a0c1d57858df3a0ed120a5b
+          ref: 9763c2edd3cf7dec2093bb67838ea405b7fd4bd0
           path: security-donor
           persist-credentials: false
       - name: Verify exact donor and isolated database
         run: |
           test "$(git -C security-donor hash-object docs/naxa-security/contracts/backend-candidate.sql)" = 3f437d637cd6efdf9c5f30917a12f580e71e8599
+          test "$(git -C security-donor hash-object docs/naxa-security/contracts/media-issue-candidate.sql)" = 16c1872b296238fceb7a735c7a7854c2685f8a89
+          test "$(git -C security-donor hash-object docs/naxa-security/contracts/media-manage-candidate.sql)" = 09affeb8080de1d4abeec70b826eb2595dbc53b7
           test "$PGHOST" = 127.0.0.1
           test "$PGDATABASE" = naxa_bridge_ci
           if ! command -v psql >/dev/null; then
@@ -61,7 +63,9 @@ jobs:
           done
           psql -v ON_ERROR_STOP=1 -f supabase/drafts/0001_famille_core_proposed.sql
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/0002_famille_core_rls.sql
-          psql -v ON_ERROR_STOP=1 -f security-donor/docs/naxa-security/contracts/backend-candidate.sql
+          for name in backend operations attendance module-requests module-review service-execution integration-boundary field-operations media-issue media-manage; do
+            psql -v ON_ERROR_STOP=1 -f "security-donor/docs/naxa-security/contracts/$name-candidate.sql"
+          done
       - name: Verify bridge and permissions using synthetic fixtures
         shell: bash
         run: |

@@ -1000,6 +1000,9 @@ interface NaxaServicesDao {
     @Query("SELECT * FROM local_support_requests WHERE orgId = :orgId AND siteId = :siteId ORDER BY createdAtMillis DESC")
     fun observeSupportRequestsForSite(orgId: String, siteId: String): Flow<List<LocalSupportRequest>>
 
+    @Query("SELECT q.* FROM local_support_requests q WHERE q.orgId=:orgId AND (:siteId IS NULL OR q.siteId=:siteId) AND EXISTS (SELECT 1 FROM local_outbox_events e WHERE e.orgId=q.orgId AND e.aggregateId=q.id AND e.aggregateType='support_request' AND e.actionCode='support_request.created' AND e.ownerMemberId=:memberId AND e.ownerDeviceId=:deviceId) ORDER BY q.createdAtMillis DESC")
+    fun observeOwnedSupportRequests(orgId:String,memberId:String,deviceId:String,siteId:String?): Flow<List<LocalSupportRequest>>
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertSupportRequest(request: LocalSupportRequest)
 

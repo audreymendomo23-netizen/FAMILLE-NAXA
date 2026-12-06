@@ -26,3 +26,19 @@ export function securitySnapshot(value:unknown){
  return {devices:r.devices.map(v=>{const d=object(v);return {id:bridgeId(d.id),label:field(d.label),kind:field(d.kind)};}),
  incidents:r.incidents.map(v=>{const d=object(v);return {id:bridgeId(d.id),subject:field(d.subject),priority:field(d.priority),state:field(d.state)};})};
 }
+
+export function personalSupportRequests(value:unknown){
+ const r=object(value);if(r.state==="unavailable")return null;
+ if(r.state!=="linked"||!Array.isArray(r.requests)||r.requests.length>100)throw Error("INVALID_SUPPORT_LIST");
+ return r.requests.map(v=>{const x=object(v);return {id:bridgeId(x.id),title:field(x.subject),status:x.status===null?null:field(x.status)};});
+}
+export function mediaGrants(value:unknown){
+ const r=object(value);if(r.state==="unavailable")return null;
+ if(r.state!=="linked"||!Array.isArray(r.grants)||r.grants.length>100)throw Error("INVALID_MEDIA_LIST");
+ return r.grants.map(v=>{const x=object(v);return {id:bridgeId(x.id),device:bridgeId(x.device_id),label:field(x.label),expires:field(x.expires_at)};});
+}
+export function mediaPlayback(value:unknown,expected:string,device:string,origin:string,now=Date.now()){
+ const r=object(value),url=new URL(field(r.playback_url)),expires=Date.parse(field(r.expires_at));
+ if(r.state!=="authorized"||bridgeId(r.id)!==bridgeId(expected)||bridgeId(r.device_id)!==bridgeId(device)||!/^https:\/\/[A-Za-z0-9.-]+$/.test(origin)||url.origin!==origin||url.username||url.password||url.search||url.hash||!/^\/security\/media\/[A-Za-z0-9_-]{16,160}$/.test(url.pathname)||!Number.isFinite(expires)||expires<=now||expires>now+300000)throw Error("INVALID_MEDIA_PLAYBACK");
+ return {url:url.href,expires};
+}
