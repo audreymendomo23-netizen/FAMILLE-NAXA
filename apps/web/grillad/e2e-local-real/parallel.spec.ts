@@ -46,8 +46,12 @@ test('@catalogue five families, boundaries, history and unauthorized changes',as
    const item=randomUUID();await m('add_item',{name:family+' test',family,price:1000,cost:400},item);
    await m('prepare',{item,qty:0},randomUUID(),400);await m('prepare',{item,qty:-1},randomUUID(),400);
    await m('prepare',{item,qty:3});
-   const change=await m('change_price',{item,price:1200,reason:'Tarif test'});
+   const priceEvent=randomUUID();
+   const change=await m('change_price',{item,price:1200,reason:'Tarif test'},priceEvent);
    expect(change.old_price).toBe(1000);expect(change.new_price).toBe(1200);
+   expect(Number.isNaN(Date.parse(change.effective_at))).toBe(false);
+   // Existing immutable event ledger, read only in this disposable database.
+   expect(localSql("select count(*) from grillad_private.events where org='"+org+"' and site='"+site+"' and id='"+priceEvent+"' and actor='"+accounts.owner.id+"' and action='change_price' and created_at is not null and payload->>'item'='"+item+"' and result->>'old_price'='1000' and result->>'new_price'='1200'")).toBe('1');
    await v('change_price',{item,price:1500,reason:'Interdit'},randomUUID(),403);
    await m('set_item_active',{item,active:false,reason:'Stock restant'},randomUUID(),400);
    await m('adjust_stock',{item,delta:-4,reason:'Impossible'},randomUUID(),400);
@@ -57,6 +61,18 @@ test('@catalogue five families, boundaries, history and unauthorized changes',as
   }
   await m('add_item',{name:'Interdit',family:'Pizza',price:100},randomUUID(),400);
   const x=await o({action:'snapshot',from:day,to:day});expect(x.items).toHaveLength(5);
+  expect(x.items.map(i=>i.family).sort()).toEqual(['Porc','Poulet','Poisson','Brochettes','Omelettes'].sort());
+  await m('open_cash',{opening:0});
+  for(const item of x.items){
+   await m('prepare',{item:item.id,qty:2});
+   const sold=await v('sell',{item:item.id,qty:1,price:1200,received:1200});
+   expect(sold.total).toBe(1200);expect(sold.remaining).toBe(1);
+  }
+  const after=await o({action:'snapshot',from:day,to:day});
+  expect(after.items).toHaveLength(5);
+  for(const item of after.items)expect(item).toMatchObject({sold:1,remaining:1,price:1200});
+  expect(after.finance.ca).toBe(6000);
+  expect((await m('close_cash',{counted:6000})).difference).toBe(0);
  }finally{await close(request,seller);await close(request,owner)}
 });
 test('@cash tender declaration, reconcile, cancel, cash closing and replay',async({request})=>{
@@ -71,9 +87,26 @@ test('@cash tender declaration, reconcile, cancel, cash closing and replay',asyn
   await m('reconcile_mobile',{receipt:mobile,source:'direct',amount:1000,reference:'CI-REF-ONLY'});
   await v('sell',{...p,method:'orange_money'});
   const doomed=randomUUID();await v('sell',p,doomed);
-  await v('cancel_sale',{sale:doomed,reason:'Interdit'},randomUUID(),403);
+  const beforeDeny=await o({action:'snapshot',from:day,to:day});
+  const deniedEvent=randomUUID();
+  await v('cancel_sale',{sale:doomed,reason:'Interdit'},deniedEvent,403);
+  const afterDeny=await o({action:'snapshot',from:day,to:day});
+  expect(afterDeny.finance).toEqual(beforeDeny.finance);
+  expect(afterDeny.cash).toEqual(beforeDeny.cash);
+  expect(afterDeny.items.find(i=>i.id===item)).toEqual(beforeDeny.items.find(i=>i.id===item));
+  expect(localSql("select count(*) from grillad_private.events where id='"+deniedEvent+"'")).toBe('0');
   const cancel=randomUUID(),cp={sale:doomed,reason:'Saisie erronée'};const c=await m('cancel_sale',cp,cancel);expect(await m('cancel_sale',cp,cancel)).toEqual(c);
-  await m('expense',{label:'Bois',value:100});
+  const afterCancel=await o({action:'snapshot',from:day,to:day});
+  expect(afterCancel.items.find(i=>i.id===item).remaining).toBe(beforeDeny.items.find(i=>i.id===item).remaining+1);
+  expect(afterCancel.finance.ca).toBe(beforeDeny.finance.ca-1000);
+  expect(afterCancel.cash.expected).toBe(beforeDeny.cash.expected-1000);
+  expect(localSql("select count(*) from grillad_private.sales where id='"+doomed+"' and cancelled_by='"+accounts.owner.id+"' and cancelled_at is not null and cancel_reason='Saisie erronée'")).toBe('1');
+  const expense=randomUUID(),ep={label:'Bois',value:100};
+  const exp=await m('expense',ep,expense);expect(await m('expense',ep,expense)).toEqual(exp);
+  const expenses=await o({action:'snapshot',from:day,to:day});
+  expect(expenses.expenses.filter(e=>e.id===expense)).toHaveLength(1);
+  expect(expenses.expenses.find(e=>e.id===expense)).toMatchObject({value:100,actor:accounts.owner.id,status:'paid'});
+  expect((await o({action:'snapshot',site:other,from:day,to:day})).expenses.some(e=>e.id===expense)).toBe(false);
   const snap=await o({action:'snapshot',from:day,to:day});expect(snap.finance.ca).toBe(3000);expect(snap.finance.encaissements).toBe(1000);expect(snap.finance.mtn_declared).toBe(1000);expect(snap.finance.orange_declared).toBe(1000);
   await m('close_cash',{counted:899},randomUUID(),400);
   const closing=await m('close_cash',{counted:900});expect(closing.difference).toBe(0);
@@ -153,6 +186,9 @@ test('@manager third real identity, site isolation and manager operations',async
   await mutation(m)('open_cash',{opening:0});
   await mutation(s)('sell',{item,qty:1,price:1000,received:1000});
   expect((await m({action:'snapshot',from:day,to:day})).finance.ca).toBe(1000);
+  const b=await o({action:'snapshot',site:other,from:day,to:day});
+  expect(b.finance.ca).toBe(0);expect(b.items.some(i=>i.id===item)).toBe(false);
+  await s({action:'snapshot',site:other,from:day,to:day},403);
   const c=await mutation(m)('close_cash',{counted:1000});expect(c.difference).toBe(0);
   await m({action:'report',site:other,from:day,to:day,network:false},403);
   await m({action:'report',from:day,to:day,network:false});
