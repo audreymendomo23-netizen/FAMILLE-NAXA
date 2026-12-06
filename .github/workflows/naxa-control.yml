@@ -154,3 +154,4 @@ jobs:
           for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4180/ >/dev/null; then break; fi; sleep 1; done
           curl -fsS http://127.0.0.1:4180/ >/dev/null
           CONTROL_SCOPED_STAFF_CANDIDATE=true CONTROL_BROWSER_ORIGIN=http://127.0.0.1:4180 STAFF_WORKSPACE=true PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_managed_browser.mjs
+          CONTROL_SCOPED_STAFF_CANDIDATE=true CONTROL_SCOPED_PASSWORD_ONLY=true CONTROL_BROWSER_ORIGIN=http://127.0.0.1:4180 STAFF_WORKSPACE=true PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_managed_browser.mjs
