@@ -13,3 +13,7 @@ Donneurs candidats : BOOTIK et ZIPPLE parseur SMS natif, COTIZ rapprochement, GR
 ## Passe de correction — 06/12/2026
 Run 47705167715 terminé FAILURE, 4/7 jobs réussis (les trois Web et contrats/core-web/billing). Trois Android arrêtés avant compilation : sdkmanager tools, `Failed to find package 'tools'`, exit 1, journaux 146257941312/146257941543/146257941669. Correction workflow : SDK latest préinstallé, installation explicite API 35 et build-tools/platform-tools, vérification android.jar ; nouvelle campagne à contrôler. Aucun build Android attesté.
 Candidat K1 : src/sms-intake.mjs, normalisation adaptée de Bootik, expéditeur explicitement autorisé, rejet de motifs OTP/PIN, tout autre message en revue manuelle ; 3 tests synthétiques. Aucun récepteur natif ni parseur opérateur raccordé, aucune validation du corpus réel, aucune preuve de détection exhaustive des secrets.
+
+
+### Checkpoint CI après correction
+Commit code `d700d5e9699a1d2450b187fa2af0654ea6851639`. Run dédié [47706935960](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47706935960) observé QUEUED sur ce SHA. Le workflow familial existant a également été déclenché par les chemins apps : [47706936031](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47706936031), QUEUED. Aucune conclusion nouvelle à ce checkpoint ; 4/7 reste le dernier résultat technique terminé. Reprise : contrôler les jobs/logs de 47706935960, en particulier le SDK et les neuf tests ajoutés, sans confondre tests unitaires et parcours métier.
