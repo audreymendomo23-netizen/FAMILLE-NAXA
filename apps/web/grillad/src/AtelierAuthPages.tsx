@@ -4,9 +4,10 @@ import React,{useState} from 'react';
 import {AtelierAuthVisual} from './AtelierAuthVisual';
 import {ColdDrafts} from './OfflineDrafts';
 import {translate} from './grillad-locale.mjs';
-import {firstUseInput,firstUseError} from './first-use-input.mjs';
+import {firstUseInput,firstUseError,centralIdentifier} from './first-use-input.mjs';
 type Stage='login'|'invite'|'recovery'|'signup'|'first_use';
 const firstUseEnabled=import.meta.env.VITE_GRILLAD_FIRST_USE==='true';
+const readableEnabled=import.meta.env.VITE_GRILLAD_READABLE_LOGIN==='true';
 export function AtelierAuthPages({locale,onLocale,busy,message,clearMessage,onLogin,onRecovery,onSelfRequest,onSelfDone,onFirstUse}:{locale:string;onLocale:(v:string)=>void;busy:boolean;message:string;clearMessage:()=>void;onLogin:(f:FormData)=>Promise<boolean>;onRecovery:(f:FormData)=>void;onSelfRequest:(b:any)=>Promise<any>;onSelfDone:(s:any)=>void;onFirstUse:(b:any)=>Promise<boolean>}){
  const [stage,setStage]=useState<Stage>('login'),[show,Show]=useState(false),[error,ErrorText]=useState(''),[identifier,Identifier]=useState('');const tr=(k:string)=>translate(k,locale);
  function go(next:Stage){if(busy)return;setStage(next);Show(false);ErrorText('');clearMessage()}
@@ -15,8 +16,8 @@ export function AtelierAuthPages({locale,onLocale,busy,message,clearMessage,onLo
   ErrorText('');clearMessage();
   if(stage==='first_use'){
    if(!firstUseEnabled)return;
-   const problem=firstUseError(f);if(problem){ErrorText(problem);return}
-   const payload=firstUseInput(f);if(!payload)return;
+   const problem=firstUseError(f,readableEnabled);if(problem){ErrorText(problem);return}
+   const payload=firstUseInput(f,readableEnabled);if(!payload)return;
    try{if(await onFirstUse(payload)){Identifier(payload.phone);setStage('login');Show(false)}}finally{form.reset();Show(false)}
    return
   }
@@ -24,7 +25,7 @@ export function AtelierAuthPages({locale,onLocale,busy,message,clearMessage,onLo
   if(stage==='recovery'){onRecovery(f);return}
   try{
    if(await onLogin(f)&&stage==='login'&&firstUseEnabled){
-    Identifier(String(f.get('phone')??'').trim().toLowerCase());
+    Identifier(centralIdentifier(f.get('phone'),readableEnabled)??String(f.get('phone')??'').trim());
     setStage('first_use');ErrorText('');Show(false);
    }
   }finally{form.reset();Show(false)}
