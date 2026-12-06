@@ -1,0 +1,16 @@
+name: GRILLAD — versioned Edge release configuration
+on:
+  push:
+    branches: [work/naxa-control-20261203]
+    paths: ['docs/naxa-control/integration/grillad-first-use/release-entrypoints.json','docs/naxa-control/integration/grillad-first-use/release-entrypoints.test.mjs','.github/workflows/grillad-edge-release-config.yml']
+permissions:
+  contents: read
+jobs:
+  release-config:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test docs/naxa-control/integration/grillad-first-use/release-entrypoints.test.mjs
