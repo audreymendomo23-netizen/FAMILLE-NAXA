@@ -52,9 +52,9 @@ revoke all on function bootik_control_private.create_owner(uuid,uuid,uuid,jsonb,
 -- ALTER OWNER requires the migration principal to have authority over the target role.
 -- Temporary CREATE privilege is revoked in the same transaction.
 grant create on schema bootik_control_private to bootik_provision_runtime;
+grant execute on function bootik_control_private.create_owner(uuid,uuid,uuid,jsonb,text,text) to service_role;
 alter function bootik_control_private.create_owner(uuid,uuid,uuid,jsonb,text,text) owner to bootik_provision_runtime;
 revoke create on schema bootik_control_private from bootik_provision_runtime;
-grant execute on function bootik_control_private.create_owner(uuid,uuid,uuid,jsonb,text,text) to service_role;
 
 -- Only the public invoker wrapper is routable through PostgREST.
 create function public.naxa_control_bootik_owner_create(
