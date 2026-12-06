@@ -104,6 +104,19 @@ try{
  await close.waitFor();assert.equal(await close.evaluate(e=>e===document.activeElement),true);
  await page.keyboard.press("Escape");await unitBoard.locator(".ok-detail").waitFor({state:"hidden"});
  await unitCard.evaluate(e=>new Promise(resolve=>requestAnimationFrame(()=>resolve(e===document.activeElement)))).then(v=>assert.equal(v,true));console.log("LOYABLE_OWNER_REGISTER_DEFAULT_PASS: table default, compact rows, exact record and keyboard focus");
+ const registerViewport=page.viewportSize();try{
+  for(const width of [360,820,1280]){
+   await page.setViewportSize({width,height:800});
+   const geometry=await unitBoard.locator(".vp-register").evaluate(table=>{
+    const row=table.tBodies[0].rows[0],cells=[...row.cells];return {table:getComputedStyle(table).display,row:getComputedStyle(row).display,cells:cells.map(c=>({display:getComputedStyle(c).display,rect:c.getBoundingClientRect().toJSON()})),touch:row.querySelector("button").getBoundingClientRect().height,overflow:document.documentElement.scrollWidth>innerWidth+1};
+   });
+   assert.equal(geometry.cells.length,5);assert.ok(geometry.cells.every(c=>c.rect.width>0&&c.rect.height>0));assert.equal(geometry.overflow,false);
+   if(width===360){assert.equal(geometry.row,"grid");assert.ok(geometry.touch>=44);assert.ok(Math.abs(geometry.cells[0].rect.y-geometry.cells[3].rect.y)<24);assert.equal(await unitBoard.locator(".vp-register tbody tr").first().evaluate(el=>getComputedStyle(el).borderRadius),"0px");}
+   else {assert.equal(geometry.table,"table");assert.equal(geometry.row,"table-row");assert.ok(geometry.cells.every(c=>c.display==="table-cell"));}
+  }
+ }finally{await page.setViewportSize(registerViewport)}
+ console.log("LOYABLE_REFERENCE_REGISTER_RESPONSIVE_PASS: desktop and tablet table, phone continuous rows, five fields retained");
+
 
  await page.locator("#ok-property-management").getByRole("button",{name:"Liste",exact:true}).click();
  assert.equal(await page.locator("#loyable-profile").isVisible(),false);
