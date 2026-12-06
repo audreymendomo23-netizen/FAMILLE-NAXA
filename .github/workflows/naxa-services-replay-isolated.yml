@@ -83,7 +83,7 @@ jobs:
   actual-local-auth-storage:
     name: Real GoTrue sessions, Storage and tenant isolation
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -154,6 +154,15 @@ jobs:
           values('ns-profile-photos','ns-profile-photos',false,2097152,array['image/jpeg','image/png','image/webp']);
           notify pgrst, 'reload schema';
           SQL
+      - name: Install candidate staff suspension on disposable local DB only
+        shell: bash
+        run: |
+          set -euo pipefail
+          set -a; source "$RUNNER_TEMP/ns-replay.env"; set +a
+          [[ "$API_URL" == http://127.0.0.1:54321 ]] || exit 1
+          [[ "$DB_URL" == postgresql://postgres:*@127.0.0.1:54322/postgres ]] || exit 1
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f scripts/naxa-services/b1-staff-deactivation-candidate.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema'"
       - name: Qualify optional commission configuration with rollback
         shell: bash
         run: |
@@ -734,6 +743,104 @@ jobs:
                 assert.equal(await count('ns_customers',filter),1);
                 await pause(800);
                 assert.equal(await count('ns_customers',filter),1);
+              });
+              await scenario('B1 actual six-minute network outage and durable exactly-once recovery',async()=>{
+                await nav('Clients & fidélité');
+                const name='B1 coupure longue '+randomBytes(6).toString('hex');
+                const filter='display_name=eq.'+encodeURIComponent(name);
+                const begin=performance.now();
+                await context.setOffline(true);
+                try{
+                  await page.getByRole('button',{name:'Créer une fiche client',exact:true}).click();
+                  await page.getByLabel('Nom du client').fill(name);
+                  await page.getByRole('button',{name:'Enregistrer',exact:true}).click();
+                  await page.getByText(/enregistré hors connexion/i).waitFor();
+                  assert.equal(await count('ns_customers',filter),0);
+                  // Real elapsed time, no clock substitution; longer than the five-minute proof window.
+                  await pause(360000);
+                  assert.ok(performance.now()-begin>=360000);
+                  assert.equal(await count('ns_customers',filter),0);
+                }finally{await context.setOffline(false);}
+                for(let i=0;i<90;i++){if(await count('ns_customers',filter)===1)break;await pause(500);}
+                assert.equal(await count('ns_customers',filter),1);
+                await page.locator('.record').filter({hasText:name}).getByText('Confirmé',{exact:true}).first().waitFor({timeout:20000});
+                await pause(1000);
+                assert.equal(await count('ns_customers',filter),1);
+                pass('B1_LONG_OUTAGE_REAL_UI_PASS actual 360s offline, no early write, exactly-one durable receipt');
+              });
+              await scenario('B1 real subordinate provisioning, encrypted offline cache, suspension and denial after reconnect',async()=>{
+                const owner=await fixture('B1-CACHE','multi_site_network');
+                const ownerAuth=await login(owner);
+                const staffName='B1 collaborateur cache '+randomBytes(6).toString('hex');
+                const created=await act('provision_member',{display_name:staffName,role_code:'receptionist',scopes:[{scope_type:'site',site_id:owner.site.id}]},ownerAuth.access_token);
+                assert.equal(created.status,200);assert.equal(created.data.password_change_required,true);
+                const members=await act('list_staff_b1',{},ownerAuth.access_token);
+                assert.equal(members.status,200);
+                const target=members.data.members.filter(m=>m.display_name===staffName);
+                assert.equal(target.length,1);
+                const isolated=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,height:900}});
+                const password='Qa9!'+randomBytes(24).toString('hex');
+                const name='B1 cache privé '+randomBytes(6).toString('hex');
+                const filter='display_name=eq.'+encodeURIComponent(name);
+                try{
+                  const p=await isolated.newPage();p.setDefaultTimeout(20000);
+                  await p.goto('https://127.0.0.1:8443/');
+                  await p.getByLabel('Identifiant NAXA Services').fill(created.data.login_id);
+                  await p.getByLabel('Mot de passe',{exact:true}).fill(created.data.temporary_password);
+                  await p.getByRole('button',{name:'Se connecter',exact:true}).click();
+                  await p.getByRole('heading',{name:'Créer un nouveau mot de passe',exact:true}).waitFor();
+                  await p.getByLabel('Mot de passe actuel',{exact:true}).fill(created.data.temporary_password);
+                  await p.getByLabel('Nouveau mot de passe',{exact:true}).fill(password);
+                  await p.getByLabel('Confirmer le nouveau mot de passe',{exact:true}).fill(password);
+                  const rotated=p.waitForResponse(r=>r.url().endsWith('/functions/v1/naxa-services-auth')&&r.request().postDataJSON()?.action==='change_password');
+                  await p.getByRole('button',{name:'Enregistrer le nouveau mot de passe',exact:true}).click();
+                  const response=await rotated;assert.equal(response.status(),200);
+                  const staff=await response.json();assert.equal(staff.require_password_change,false);
+                  assert.deepEqual(staff.account.active_site_ids,[owner.site.id]);
+                  assert.equal((await act('subscription_access',{},staff.access_token)).data.offline_scope,null);
+                  await p.locator('[data-module-id="customers"]').click();
+                  await isolated.setOffline(true);
+                  await p.getByRole('button',{name:'Créer une fiche client',exact:true}).click();
+                  await p.getByLabel('Nom du client').fill(name);
+                  await p.getByRole('button',{name:'Enregistrer',exact:true}).click();
+                  await p.getByText(/enregistré hors connexion/i).waitFor();
+                  assert.equal(await count('ns_customers',filter),0);
+                  const protectedRow=await p.evaluate(async marker=>{
+                    const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('famille-naxa-offline',3);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+                    try{
+                      const rows=await new Promise((resolve,reject)=>{const r=db.transaction('events').objectStore('events').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+                      const scoped=rows.filter(x=>x.appId==='naxa-services-web');
+                      return scoped.length>0&&scoped.every(x=>x.payload===''&&x.sealedPayload?.ciphertext instanceof ArrayBuffer&&!JSON.stringify(x).includes(marker));
+                    }finally{db.close();}
+                  },name);
+                  assert.equal(protectedRow,true);
+                  const suspension=await act('suspend_staff_b1',{member_id:target[0].id},ownerAuth.access_token);
+                  assert.equal(suspension.status,200);assert.equal(suspension.data.suspended,true);
+                  assert.equal((await act('list_own_devices',{},staff.access_token)).status,401);
+                  await isolated.setOffline(false);
+                  await p.locator('[data-module-id="security"]').click();
+                  await p.getByRole('button',{name:'Charger mes appareils',exact:true}).click();
+                  await p.getByRole('alert').waitFor();
+                  await p.getByRole('button',{name:/Déconnexion/}).click();
+                  await p.locator('input[autocomplete="username"]').waitFor();
+                  await p.reload();
+                  await p.getByLabel('Identifiant NAXA Services').fill(created.data.login_id);
+                  await p.getByLabel('Mot de passe',{exact:true}).fill(password);
+                  const denied=p.waitForResponse(r=>r.url().endsWith('/functions/v1/naxa-services-auth')&&r.request().postDataJSON()?.action==='login');
+                  await p.getByRole('button',{name:'Se connecter',exact:true}).click();
+                  assert.equal((await denied).status(),401);
+                  assert.equal(await p.locator('.side-nav').count(),0);
+                  assert.equal(await p.getByText(name,{exact:true}).count(),0);
+                  // Same browser profile, same organization, different actor: no subordinate outbox disclosure.
+                  await p.getByLabel('Identifiant NAXA Services').fill(owner.login);
+                  await p.getByLabel('Mot de passe',{exact:true}).fill(owner.password);
+                  await p.getByRole('button',{name:'Se connecter',exact:true}).click();
+                  await p.locator('.sync-pill').filter({hasText:/^\s*Connecté\s*$/}).waitFor();
+                  await p.locator('[data-module-id="customers"]').click();
+                  assert.equal(await p.getByText(name,{exact:true}).count(),0);
+                  assert.equal(await count('ns_customers',filter),0);
+                  pass('B1_SUBORDINATE_REAL_CACHE_SUSPENSION_PASS real Auth, encrypted queue, revoked JWT and login, no replay or cross-member UI disclosure');
+                }finally{await isolated.close();await act('logout',{device:owner.device},ownerAuth.access_token);}
               });
               await scenario('real offline recovery after durable commit with lost response and identical event replay',async()=>{
                 await nav('Clients & fidélité');
