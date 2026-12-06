@@ -49,7 +49,14 @@ try{
   if(action==="logout")return route.fulfill({json:{signed_out:true}});
   throw Error("unexpected action");
  });
+ await page.addInitScript(()=>{window.__startupTrace=[];new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)if(n.nodeType===1&&n.matches?.(".naxa-startup"))window.__startupTrace.push({images:[...n.querySelectorAll("img")].map(i=>i.getAttribute("src")),pointer:getComputedStyle(n).pointerEvents,hidden:n.getAttribute("aria-hidden")})}).observe(document,{childList:true,subtree:true})});
  await page.goto("http://127.0.0.1:4173/");
+ // Strict asset check, independent of the optional startup timing on slow devices.
+ const startupAssets=await page.evaluate(async()=>{return await Promise.all(["/naxa-sticker-logo.png","/loyable-tenant-wordmark.png"].map(async src=>{const im=new Image();im.src=src;await im.decode();const c=document.createElement("canvas");c.width=c.height=48;const ctx=c.getContext("2d");ctx.drawImage(im,0,0,48,48);const d=ctx.getImageData(0,0,48,48).data;let transparent=0,visible=0;for(let i=3;i<d.length;i+=4){if(d[i]<16)transparent++;if(d[i]>128)visible++}return {src,transparent,visible}}))});
+ assert.ok(startupAssets.every(a=>a.transparent>=48&&a.visible>=48),"official startup logos must contain transparent and visible pixels: "+JSON.stringify(startupAssets));
+ await page.waitForFunction(()=>!document.querySelector(".naxa-startup"),{},{timeout:4000});
+ const trace=await page.evaluate(()=>window.__startupTrace);assert.ok(trace.length<=1);for(const row of trace){assert.deepEqual(row.images,["/naxa-sticker-logo.png","/loyable-tenant-wordmark.png"]);assert.equal(row.pointer,"none");assert.equal(row.hidden,"true")}
+ console.log("LOYABLE_STARTUP_ASSETS_PASS: existing logos decoded, alpha pixels checked, optional nonblocking overlay cleaned up");
  await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
  await page.locator("select").selectOption("ff-CM");await page.getByRole("heading",{name:"Nokkuure jeyɗo suudu"}).waitFor();
  await page.locator("select").selectOption("en");await page.getByRole("heading",{name:"Owner workspace"}).waitFor();

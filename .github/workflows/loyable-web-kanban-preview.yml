@@ -68,6 +68,28 @@ jobs:
           set -euo pipefail
           preview="$(grep -Eo 'https://[a-f0-9]{8,32}\.loyable(-[a-z0-9]+)?\.pages\.dev' "$RUNNER_TEMP/loyable-pages-deploy.log" | head -n1)"
           test -n "$preview"
+          # Cloudflare may acknowledge upload before immutable assets propagate.
+          # Wait only for exact entry assets; then run the unchanged strict hosted recipe.
+          node --input-type=module - "$preview" <<'JS'
+          import fs from "node:fs/promises";
+          import {createHash} from "node:crypto";
+          const origin=process.argv[2];
+          const local=await fs.readFile("apps/web/loyable/dist/index.html","utf8");
+          const assets=[...local.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g)].map(m=>m[1]);
+          if(!assets.length)throw Error("no local entry assets");
+          const hash=b=>createHash("sha256").update(b).digest("hex");
+          for(let i=0;i<18;i++){
+            try{
+              const res=await fetch(origin+"/",{signal:AbortSignal.timeout(8000),cache:"no-store"});const html=await res.text();
+              if(res.ok&&new URL(res.url).origin===origin&&assets.every(a=>html.includes(a))){
+                const matches=await Promise.all(assets.map(async a=>{const r=await fetch(origin+a,{signal:AbortSignal.timeout(8000),cache:"no-store"});return r.ok&&hash(Buffer.from(await r.arrayBuffer()))===hash(await fs.readFile("apps/web/loyable/dist"+a))}));
+                if(matches.every(Boolean)){console.log("LOYABLE_IMMUTABLE_PREVIEW_READY");process.exit(0)}
+              }
+            }catch{}
+            await new Promise(r=>setTimeout(r,5000));
+          }
+          throw Error("Exact immutable preview assets not ready; publication not qualified");
+          JS
           LOYABLE_HOSTED_PREVIEW_ORIGIN="$preview" node docs/loyable/qualification/hosted-web-review.mjs
       - uses: actions/upload-artifact@v4
         if: always()

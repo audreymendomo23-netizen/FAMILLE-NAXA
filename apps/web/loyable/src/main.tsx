@@ -1,5 +1,7 @@
 import React,{useEffect,useState,useRef} from "react";
 import {createRoot} from "react-dom/client";
+import {mountNaxaStartup} from "./naxa-startup";
+import "./naxa-startup.css";
 import {flushSync} from "react-dom";
 import {revealOwnerTheme} from "./owner-theme-motion";
 import {login,restore,request,parseSession} from "./session.mjs";
@@ -171,6 +173,7 @@ class MarketLaunchBoundary extends React.Component<React.PropsWithChildren, {fai
  render(){return this.state.failed?<main style={{padding:32,maxWidth:640,margin:"auto"}}><h1>Loyable IMMO</h1><p>Le chargement du Marketplace a été interrompu. Réessayez.</p><button onClick={()=>location.replace("/marketplace/?retry="+Date.now())}>Réessayer</button></main>:this.props.children}
 }
 const journalToken=new URLSearchParams(location.hash.slice(1)).get("journal");
+if(journalToken===null)void mountNaxaStartup({brandLogo:"/naxa-sticker-logo.png",appLogo:"/loyable-tenant-wordmark.png"});
 createRoot(document.getElementById("root")!).render(marketplaceRoute?<MarketLaunchBoundary><Marketplace/></MarketLaunchBoundary>:journalToken!==null?<SharedJournal token={journalToken}/>:<App/>);
 
 mountLoyableMotion(document.getElementById("root")!);

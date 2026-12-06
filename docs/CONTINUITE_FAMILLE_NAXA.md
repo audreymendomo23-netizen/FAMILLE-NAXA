@@ -2,6 +2,10 @@
 Dernière mise à jour : 22 novembre 2026 — complément NAXA HOTEL
 Dépôt : `audreymendomo23-netizen/FAMILLE-NAXA` — `main`.
 
+## Standard de démarrage unifié NAXA — décision porteur du 06/12/2026
+Toutes les solutions et toutes leurs applications Web/PWA et natives doivent utiliser la même signature : logo NAXA officiel transparent en fondu entrant/sortant, puis logo officiel transparent de la solution en fondu entrant/sortant, enfin révélation en fondu de l'interface réelle. Aucun logo recomposé, fond incorporé, rotation, déplacement, zoom ou morphing. Durée cible 2 s, maximum 2,4 s ; aucun délai ajouté au chargement métier, abandon immédiat si interaction, image indisponible, onglet masqué ou reduced-motion. Une fois par démarrage, jamais au changement de route. Identifier et valider les fichiers réels de chaque branche/source avant adaptation ; pas de logo de substitution. Qualification visuelle, alpha réel, fallback, accessibilité, mobile et desktop, CI et publication exacte par application ; les applications natives nécessitent une adaptation propre. Ne pas copier une branche LOYABLE sur un autre produit.
+Périmètre : LOYABLE, BOOTIK, ZIPPLE, COTIZ, JOBLY, CAMPUS237, WIDEMEET, GRILLAD, NAXA+, My NAXA, NAXA SECURITY, NAXA HOTEL, NAXA SERVICES, KIOSKO ; inventaire complet par dépôt/branche et application avant intégration. Pilote Web LOYABLE : fichiers existants /naxa-sticker-logo.png et /loyable-tenant-wordmark.png (déjà utilisés dans le footer officiel), alpha à vérifier en recette ; module portable local, pas de modification de packages partagés avant qualification et intégration coordonnée. Cette décision autorise le chantier global et les déploiements qualifiés ; elle ne permet pas de déclarer les autres applications livrées sans preuve.
+
 ## Décisions canoniques
 - Dix applications : Kiosko, Bootik, Zipple, NAXA Services, CotiZ, Loyable, NAXA Hotel, Campus237, NAXA Security, GrillaD.
 - Android natif Kotlin/Compose et Web responsive/PWA autonome pour chacune.
