@@ -34,7 +34,7 @@ Limites : prototype pur, aucune autorisation serveur, persistance, RLS, journal 
 ## 4. Registre des bulks
 | Bulk | État | Prochain gate |
 |---|---|---|
-| B0 audit/cadrage | PARTIEL | B0.3 noyau de référence 32 contrôles V8, CI dédiée en attente ; matrice exhaustive et sources/RPC/replay ouverts |
+| B0 audit/cadrage | PARTIEL | B0.3 noyau de référence 32 contrôles V8 + CI Node SUCCESS ; matrice exhaustive et sources/RPC/replay ouverts |
 | B1 identité et hiérarchie | PARTIEL — prototype | arbre tenant validé en mémoire ; contrat IAM/RLS et persistance ouverts |
 | B2 Smart Collect/offline | NON DÉMARRÉ | contrat sync |
 | B3 CRM/portefeuille | NON DÉMARRÉ | référentiel client |
@@ -54,3 +54,7 @@ Comparaison : Principal Configuration Platform & Domain Architect (moteur de rè
 
 ## 7. Audit du prochain rôle — qualification et socle de persistance
 Comparaison : Principal QA Automation & DevSecOps Architect (contrôle immédiat du SHA et CI), Principal Configuration Platform Architect (corrections du moteur), Principal PostgreSQL/IAM Security Architect (persistance et RLS), Principal Data Integration Architect (provenance et sources). **Rôle de la prochaine action : Principal QA Automation & DevSecOps Architect**, car la première dépendance est la recette du code effectivement commité. Vérifier run 47710628515 et logs/steps du SHA exact ; corriger et relancer si échec. En parallèle, rôle Principal PostgreSQL/IAM Security Architect pour concevoir modèle privé tenant-scoped, publication versionnée/approbation, exclusion des chevauchements, snapshots et autorité source, uniquement brouillon local/test, sans migration réelle ; rôle Data Integration pour sources manquantes. Gate : CI Node SUCCESS sur SHA exact, tests négatifs complémentaires, matrice CONFIG-01..09 et règles d'autorisation indépendantes. Ne pas ouvrir la production. Réauditer le rôle selon les résultats et mettre à jour la continuité.
+
+### 06/12/2026 — clôture du contrôle CI B0.3
+Run dédié 47710628515 COMPLETED/SUCCESS, SHA c673be78a07bd9ac1a505e90231063d3c33a2fa3, job 146275205745 SUCCESS, étape node apps/naxa360/domain/domain.test.mjs SUCCESS. Preuve : https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47710628515. Le script exécute les 32 assertions et échoue dès une assertion non satisfaite. Le gate de recette du noyau pur est acquis ; les bulks complets restent PARTIELS. Aucun changement de production.
+**Rôle suivant réaudité : Principal PostgreSQL & IAM Security Architect**, préféré au QA (gate initial acquis) et au RevOps (calcul pur initial acquis) pour lever la dépendance critique de persistance et de sécurité. Mission : modèle de politiques tenant-scoped et versionnées, contraintes de publication/chevauchement, rôles et droits, snapshots immuables et tests SQL négatifs sur environnement isolé autorisé ; parallèlement Configuration Platform Architect pour calendrier et validation à publication et Data Integration Architect pour provenance. Gate : isolation démontrée avec deux tenants, publication autorisée seulement, historique préservé, aucune migration production, preuves CI. QA contradictoire sur chaque résultat.
