@@ -8,7 +8,7 @@ test('administrator creates new GrillaD identity only after reservation, returns
 test('denies weak authentication, other role, other solution, missing consent and existing identity reservation',async()=>{for(const [opts,b,aal] of [[{},body,'aal1'],[{role:'commercial'},body,'aal2'],[{}, {...body,app:'bootik'},'aal2'],[{}, {...body,customer_consent:false},'aal2'],[{denyReserve:true},body,'aal2']]){const {calls,invoke}=setup(opts);assert.equal((await invoke(b,aal)).status,403);assert.ok(!calls.some(p=>p.endsWith('/admin/users')))}});
 test('native provisioning failure is not success and is not retried',async()=>{const {calls,invoke}=setup({denyFinish:true});assert.equal((await invoke()).status,403);assert.equal(calls.filter(p=>p.endsWith('/admin/users')).length,1)});
 
-function nativeFixture({enabledApps=['naxa-services','bootik','zipple','grillad'],aal='aal2',failFinish=false,denyAfterCreate=false}={}){
+function nativeFixture({enabledApps=['naxa-services','bootik','zipple','grillad'],aal='aal2',passwordPolicy=null,role='administrator',failFinish=false,denyAfterCreate=false}={}){
  const calls=[];
  const h=createClientProvisionHandler({
   url:'https://fixture.invalid',anon:'public-fixture',service:'private-fixture',enabledApps,grilladAlias:true,
@@ -18,7 +18,8 @@ function nativeFixture({enabledApps=['naxa-services','bootik','zipple','grillad'
    const input=init.body?JSON.parse(init.body):null;
    calls.push({pathname,hostname,input});
    if(pathname==='/auth/v1/user')return Response.json({id,app_metadata:{app_code:'naxa-control'}});
-   if(pathname.endsWith('_dashboard'))return Response.json({role:'administrator'});
+   if(pathname.endsWith('_password_status'))return Response.json(passwordPolicy);
+   if(pathname.endsWith('_dashboard'))return Response.json({role});
    if(pathname.endsWith('ns_control_promoter_reserve'))return Response.json({status:'reserved',created:true,auth_alias:'ns-'+event+'@example.invalid'});
    if(pathname.endsWith('ns_control_promoter_finish'))return Response.json(failFinish?{}:{
     status:'onboarding_required',created:true,login_id:'NS-400000000000',organization_id:target,
@@ -66,7 +67,17 @@ test('publishes only explicitly configured product capabilities, and denies AAL1
  assert.equal(configured.calls.filter(x=>x.pathname.endsWith('/admin/users')).length,0);
  const weak=nativeFixture({aal:'aal1'});
  assert.equal((await weak.invoke(requestFor('naxa-services'))).status,403);
- assert.equal(weak.calls.length,1);
+ assert.equal(weak.calls.length,2);
+ assert.ok(weak.calls[1].pathname.endsWith('_password_status'));
+ const granted=nativeFixture({aal:'aal1',passwordPolicy:{state:'legacy',mfa_required:false}});
+ assert.equal((await granted.invoke({action:'capabilities'})).status,200);
+ const unauthorized=nativeFixture({aal:'aal1',passwordPolicy:{state:'ready',mfa_required:false},role:'commercial'});
+ assert.equal((await unauthorized.invoke({action:'capabilities'})).status,403);
+ for(const policy of [{state:'temporary',mfa_required:false},{state:'ready',mfa_required:true}]){
+  const denied=nativeFixture({aal:'aal1',passwordPolicy:policy});
+  assert.equal((await denied.invoke(requestFor('naxa-services'))).status,403);
+  assert.equal(denied.calls.length,2);
+ }
 });
 
 test('NAXA Services reserves before dedicated Auth creation, links native owner, and returns one-time secret',async()=>{
