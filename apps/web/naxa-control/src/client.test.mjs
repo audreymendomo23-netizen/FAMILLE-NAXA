@@ -88,3 +88,15 @@ test('STAFF password-only does not accept blocked or missing policy',async()=>{
   await assert.rejects(c.login('staff@example.invalid','fixture'));assert.equal(revoked,true);
  }
 });
+
+
+test('strict production password-only mode never starts MFA when policy refuses direct login',async()=>{
+ let revoked=false;const c=createControlClient({url,key,passwordOnly:true,fetcher:async(u)=>{
+  const p=new URL(u).pathname;
+  if(p.endsWith('/token'))return Response.json({access_token:'fixture-aal1'});
+  if(p.endsWith('/naxa_control_password_status'))return Response.json({state:'legacy',mfa_required:true});
+  if(p.endsWith('/logout')){revoked=true;return new Response(null,{status:204});}
+  throw Error('MFA or other unexpected request '+p);
+ }});
+ await assert.rejects(c.login('admin@example.invalid','fixture'),{message:'MANAGED_PASSWORD_BLOCKED'});assert.equal(revoked,true);
+});
