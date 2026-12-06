@@ -1,0 +1,173 @@
+name: NAXA SERVICES — B1 parallel local UI and Cloudflare diagnosis
+on:
+  push:
+    branches: [work/naxa-services-completion-20261120]
+    paths: [.github/workflows/naxa-services-b1-parallel-recipe.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  local-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: naxa-services-cloudflare-candidate
+          run-id: 47659850244
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ns-b1-dist
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Run real compiled UI with isolated synthetic gateway responses
+        run: |
+          set -eu
+          test -s "$RUNNER_TEMP/ns-b1-dist/assets/index-C4_SFpt4.js"
+          cd "$RUNNER_TEMP"
+          mkdir -p ns-b1-ui
+          cd ns-b1-ui
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/ns-b1-dist" >/dev/null 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          cat > recipe.mjs <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          import {randomUUID} from 'node:crypto';
+          const origin='http://127.0.0.1:8765';
+          const ids={org:randomUUID(),owner:randomUUID(),staff:randomUUID(),site:randomUUID(),ownerDevice:randomUUID(),staffDevice:randomUUID()};
+          const ownerToken='fixture-owner-token-'+randomUUID(),staffToken='fixture-staff-token-'+randomUUID();
+          const ownerLogin='NS-QAOWNER',staffLogin='NS-QASTAFF',ownerPass='fixture-owner-only',initial='fixture-temp-only',next='fixture-rotated-only';
+          let created=false,rotated=false,suspended=false,creates=0,suspends=0,stage='boot';
+          const browser=await chromium.launch(),contexts=[];
+          function session(owner){
+            return {device_id:owner?ids.ownerDevice:ids.staffDevice,access_token:owner?ownerToken:staffToken,refresh_token:'fixture-refresh-'+randomUUID(),expires_in:3600,require_password_change:!owner&&!rotated,account:{member_id:owner?ids.owner:ids.staff,display_name:owner?'QA Promoteur':'QA B1 Local',role_code:owner?'promoter':'receptionist',organization_id:ids.org,organization_name:'QA local',business_mode:'solo',default_locale:'fr',active_site_ids:[ids.site],active_sites:[{id:ids.site,name:'Site synthétique',code:'QA'}]}};
+          }
+          async function open(login,password){
+            const c=await browser.newContext({locale:'fr-FR',viewport:{width:1440,height:1000},serviceWorkers:'block'});
+            contexts.push(c);
+            await c.route('**/*',async route=>{
+              const req=route.request(),url=new URL(req.url());
+              if(url.origin===origin)return route.continue();
+              // No external request is ever forwarded; no production credentials are injected.
+              if(!url.pathname.endsWith('/functions/v1/naxa-services-auth'))return route.abort();
+              const headers={'access-control-allow-origin':origin,'access-control-allow-headers':'authorization,apikey,content-type','access-control-allow-methods':'POST,OPTIONS'};
+              if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+              const send=(status,json)=>route.fulfill({status,headers,json});
+              let b;try{b=req.postDataJSON()}catch{return send(400,{})}
+              const bearer=req.headers().authorization;
+              const isOwner=bearer==='Bearer '+ownerToken,isStaff=bearer==='Bearer '+staffToken&&!suspended;
+              if(b.app_code!=='naxa-services')return send(400,{});
+              if(b.action==='login'){
+                if(b.identifier===ownerLogin&&b.password===ownerPass)return send(200,session(true));
+                if(created&&!suspended&&b.identifier===staffLogin&&b.password===(rotated?next:initial))return send(200,session(false));
+                return send(401,{message:'Identifiant ou mot de passe incorrect.'});
+              }
+              if(b.action==='provision_member'){
+                if(!isOwner||created||b.display_name!=='QA B1 Local'||b.role_code!=='receptionist'||b.scopes?.length!==1||b.scopes[0].site_id!==ids.site||b.scopes[0].scope_type!=='site')return send(403,{});
+                creates++;created=true;return send(200,{account_created:true,password_change_required:true,login_id:staffLogin,temporary_password:initial});
+              }
+              if(b.action==='change_password'){
+                if(!isStaff||b.current_password!==initial||b.new_password!==next)return send(403,{});
+                rotated=true;return send(200,session(false));
+              }
+              if(b.action==='list_staff_b1')return isOwner?send(200,{members:created?[{id:ids.staff,display_name:'QA B1 Local',role_code:'receptionist',status:suspended?'suspended':'active'}]:[]}):send(403,{});
+              if(b.action==='suspend_staff_b1'){
+                if(!isOwner||b.member_id!==ids.staff)return send(403,{});
+                suspends++;suspended=true;return send(200,{suspended:true});
+              }
+              if(b.action==='list_own_devices')return isOwner||isStaff?send(200,{devices:[]}):send(401,{message:'Session expirée.'});
+              if(b.action==='logout')return send(200,{});
+              return send(403,{message:'Fixture: action non disponible.'});
+            });
+            const page=await c.newPage();
+            await page.goto(origin,{waitUntil:'domcontentloaded'});
+            await page.locator('input[autocomplete="username"]').fill(login);
+            await page.locator('input[autocomplete="current-password"]').fill(password);
+            await page.getByRole('button',{name:'Se connecter',exact:true}).click();
+            return page;
+          }
+          const connected=page=>page.locator('.sync-pill').filter({hasText:/^\s*Connecté\s*$/}).waitFor();
+          try{
+            stage='owner';const owner=await open(ownerLogin,ownerPass);await connected(owner);
+            await owner.locator('[data-module-id="team"]').click();
+            const panel=owner.locator('.module-main-card').filter({has:owner.getByRole('heading',{name:'Créer un collaborateur',exact:true})});
+            await panel.getByLabel('Nom du collaborateur').fill('QA B1 Local');
+            await panel.getByLabel('Rôle du collaborateur').selectOption('receptionist');
+            stage='provision';await panel.getByRole('button',{name:'Créer le compte collaborateur',exact:true}).click();
+            await panel.getByText('Compte créé. Identifiants affichés une seule fois.',{exact:true}).waitFor();
+            assert.equal(creates,1);
+            await panel.getByRole('button',{name:'Masquer définitivement les identifiants',exact:true}).click();
+            assert.equal(await panel.locator('[role="status"] strong').count(),0);
+            console.log('LOCAL_UI_PROVISION_CONTRACT_PASS');
+            stage='rotation';const staff=await open(staffLogin,initial);
+            await staff.getByRole('heading',{name:'Créer un nouveau mot de passe',exact:true}).waitFor();
+            assert.equal(await staff.locator('.side-nav').count(),0);
+            await staff.getByLabel('Mot de passe actuel',{exact:true}).fill(initial);
+            await staff.getByLabel('Nouveau mot de passe',{exact:true}).fill(next);
+            await staff.getByLabel('Confirmer le nouveau mot de passe',{exact:true}).fill(next);
+            await staff.getByRole('button',{name:'Enregistrer le nouveau mot de passe',exact:true}).click();
+            await connected(staff);
+            assert.deepEqual(await staff.getByLabel('Point de vente actif').locator('option').evaluateAll(n=>n.map(x=>x.value)),[ids.site]);
+            await staff.locator('[data-module-id="team"]').click();
+            assert.equal(await staff.getByRole('heading',{name:'Créer un collaborateur',exact:true}).count(),0);
+            assert.equal(await staff.getByRole('heading',{name:'Gestion des accès collaborateurs',exact:true}).count(),0);
+            console.log('LOCAL_UI_ROTATION_SCOPE_PASS');
+            stage='suspend';const management=owner.locator('.module-main-card').filter({has:owner.getByRole('heading',{name:'Gestion des accès collaborateurs',exact:true})});
+            await management.getByRole('button',{name:'Charger les collaborateurs',exact:true}).click();
+            const row=management.locator('.record').filter({hasText:'QA B1 Local'});
+            await row.getByRole('button',{name:'Désactiver',exact:true}).click();
+            await management.getByRole('button',{name:'Annuler',exact:true}).click();
+            assert.equal(suspends,0);
+            await row.getByRole('button',{name:'Désactiver',exact:true}).click();
+            await management.getByRole('button',{name:'Confirmer la désactivation',exact:true}).click();
+            await row.getByText('Désactivé',{exact:false}).waitFor();
+            assert.equal(suspends,1);
+            console.log('LOCAL_UI_SUSPENSION_CONFIRMATION_PASS');
+            stage='denied';await staff.locator('[data-module-id="security"]').click();
+            await staff.getByRole('button',{name:'Charger mes appareils',exact:true}).click();
+            await staff.getByRole('alert').waitFor();
+            const denied=await open(staffLogin,next);
+            await denied.getByText('Identifiant ou mot de passe incorrect.',{exact:true}).waitFor();
+            assert.equal(await denied.locator('.side-nav').count(),0);
+            console.log('LOCAL_UI_DENIAL_CONTRACT_PASS');
+            console.log('LOCAL_UI_E2E_PASS_SIMULATED_GATEWAY_ONLY');
+          }catch{console.error('LOCAL_UI_FAILED_STAGE '+stage);process.exitCode=1}
+          finally{for(const c of contexts)await c.close().catch(()=>{});await browser.close()}
+          JS
+          node recipe.mjs
+  cloudflare-diagnosis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Diagnose token type and exact project without exposing credentials
+        env:
+          CF_TOKEN: ${{ secrets.NS_CF_PAGES_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.NS_CF_PAGES_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          node --input-type=module <<'JS'
+          const token=process.env.CF_TOKEN,account=process.env.CF_ACCOUNT;
+          if(!token||!account){console.error('CF_MISSING_INPUT');process.exit(1)}
+          if(!/^[a-f0-9]{32}$/i.test(account)){console.error('CF_INVALID_ACCOUNT_ID_FORMAT');process.exit(1)}
+          const root='https://api.cloudflare.com/client/v4';
+          async function probe(label,path){
+            const res=await fetch(root+path,{headers:{Authorization:'Bearer '+token},redirect:'error'});
+            const data=await res.json().catch(()=>({}));
+            console.log(label+' HTTP '+res.status+' ERROR_CODES '+JSON.stringify((data.errors||[]).map(e=>e.code)));
+            return {status:res.status,data};
+          }
+          const user=await probe('CF_USER_TOKEN_VERIFY','/user/tokens/verify');
+          const accountToken=await probe('CF_ACCOUNT_TOKEN_VERIFY','/accounts/'+account+'/tokens/verify');
+          const project=await probe('CF_TARGET_PROJECT','/accounts/'+account+'/pages/projects/famille-naxa');
+          if(project.status===200&&project.data.success===true&&project.data.result?.subdomain==='famille-naxa.pages.dev'&&project.data.result?.production_branch&&project.data.result.production_branch!=='ns-b1-recipe'){
+            console.log('CF_EXACT_PREVIEW_TARGET_ACCESS_PASS');process.exit(0);
+          }
+          const list=await probe('CF_PAGES_LIST','/accounts/'+account+'/pages/projects?per_page=100');
+          if(list.status===200&&Array.isArray(list.data.result))console.log('CF_TARGET_PROJECT_IN_FIRST_PAGE '+list.data.result.some(p=>p.subdomain==='famille-naxa.pages.dev'));
+          console.log('CF_USER_TOKEN_ACTIVE '+(user.data.result?.status==='active'));
+          console.log('CF_ACCOUNT_TOKEN_ACTIVE '+(accountToken.data.result?.status==='active'));
+          console.error('CF_PREVIEW_DEPLOYMENT_BLOCKED_NO_WRITE');
+          process.exitCode=1;
+          JS
