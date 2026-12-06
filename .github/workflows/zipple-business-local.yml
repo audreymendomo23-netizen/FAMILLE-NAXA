@@ -5,6 +5,7 @@ on:
     paths:
       - "docs/apps/zipple/BULK_GLOBAL_REQUALIFICATION.md"
       - "docs/apps/zipple/n2-n5/**"
+      - "docs/apps/zipple/n1/backend/**"
       - "apps/web/zipple/src/business/**"
       - "apps/android/zipple/**"
       - ".github/workflows/zipple-business-local.yml"
@@ -93,6 +94,8 @@ jobs:
           mkdir -p supabase/functions/zipple-n1 supabase/functions/zipple-business
           cp "$GITHUB_WORKSPACE/docs/apps/zipple/n1/backend/local-index.ts" supabase/functions/zipple-n1/index.ts
           cp "$GITHUB_WORKSPACE/docs/apps/zipple/n1/backend/adapter.mjs" supabase/functions/zipple-n1/adapter.mjs
+          cp "$GITHUB_WORKSPACE/docs/apps/zipple/n1/backend/owner-onboarding.mjs" supabase/functions/zipple-n1/owner-onboarding.mjs
+          test -s supabase/functions/zipple-n1/owner-onboarding.mjs
           cp "$GITHUB_WORKSPACE/docs/apps/zipple/n1/auth-boundary.mjs" supabase/functions/auth-boundary.mjs
           cp "$GITHUB_WORKSPACE/docs/apps/zipple/n2-n5/local-index.ts" supabase/functions/zipple-business/index.ts
           cp "$GITHUB_WORKSPACE/docs/apps/zipple/n2-n5/business-gateway.mjs" supabase/functions/zipple-business/business-gateway.mjs
