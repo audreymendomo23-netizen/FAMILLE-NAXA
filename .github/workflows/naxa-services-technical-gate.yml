@@ -5,6 +5,7 @@ on:
     branches:
       - work/naxa-services-completion-20261120
     paths:
+      - 'docs/naxa-services/NAXA_SERVICES_SUPPORT_SECURITY_BRIDGE_*.sql'
       - 'docs/naxa-services/NAXA_SERVICES_GLOBAL_QUALIFICATION_2026-11-27.json'
       - 'assets/naxa-services/**'
       - 'apps/android/naxa-services/**'

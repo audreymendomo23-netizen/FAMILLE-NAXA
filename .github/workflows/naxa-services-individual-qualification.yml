@@ -4,6 +4,7 @@ on:
   push:
     branches: [work/naxa-services-completion-20261120]
     paths:
+      - 'docs/naxa-services/NAXA_SERVICES_SUPPORT_SECURITY_BRIDGE_*.sql'
       - '.github/workflows/naxa-services-individual-qualification.yml'
       - '.github/scripts/naxa-services/qualify-one.mjs'
       - 'docs/naxa-services/NAXA_SERVICES_GLOBAL_QUALIFICATION_2026-11-27.json'

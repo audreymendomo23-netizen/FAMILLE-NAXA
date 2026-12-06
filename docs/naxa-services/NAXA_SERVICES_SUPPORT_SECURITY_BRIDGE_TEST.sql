@@ -20,6 +20,12 @@ insert into famille_core.organizations(id,legal_name,organization_type,status) v
 insert into famille_core.memberships(id,user_id,organization_id,app_id,status) select '62000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','22000000-0000-4000-8000-000000000001',id,'active' from famille_core.applications where code='naxa_services';
 insert into famille_core.role_assignments(membership_id,app_id,organization_id,role_code) select id,app_id,organization_id,'owner' from famille_core.memberships where id='62000000-0000-4000-8000-000000000001';
 insert into public.ns_v1_core_org_links values ('20000000-0000-4000-8000-000000000001','22000000-0000-4000-8000-000000000001');
+-- Second member on the same Services site.
+insert into public.ns_accounts(id,auth_user_id,login_id,auth_alias,status,password_change_required) values ('50000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000002','BRIDGE-CI-2','bridge2@example.invalid','active',false);
+insert into public.ns_members(id,org_id,account_id,display_name,role_code,status) values ('60000000-0000-4000-8000-000000000002','20000000-0000-4000-8000-000000000001','50000000-0000-4000-8000-000000000002','Fixture manager 2','site_manager','active');
+insert into public.ns_member_scopes(id,org_id,member_id,scope_type,scope_id,site_id,can_read,can_operate,can_manage) values ('70000000-0000-4000-8000-000000000002','20000000-0000-4000-8000-000000000001','60000000-0000-4000-8000-000000000002','site','30000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001',true,true,true);
+insert into public.ns_devices(id,account_id,installation_id,platform,label,remember_device,session_id) values ('80000000-0000-4000-8000-000000000002','50000000-0000-4000-8000-000000000002','ci-bridge-2','web','CI device 2',true,'ci-bridge-session-2');
+insert into public.ns_support_requests(id,org_id,site_id,subject,description,priority,created_by) values ('90000000-0000-4000-8000-000000000002','20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','Other private request','Other private message','normal','60000000-0000-4000-8000-000000000002');
 -- Real donor grant, synthetic fixture only. Distinct reviewer and owner.
 insert into public.sec_memberships(organization_id,user_id,role,active) values ('21000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','manager',true);
 insert into public.sec_site_memberships(organization_id,site_id,user_id,active) values ('21000000-0000-4000-8000-000000000001','31000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002',true);
@@ -42,7 +48,10 @@ begin
  receipt:=public.ns_v1_forward_support_ticket('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','90000000-0000-4000-8000-000000000001');
  if receipt->>'state' is distinct from 'confirmed' then raise exception 'Ticket not forwarded'; end if;
  own:=public.ns_v1_my_support_requests('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001');
- if jsonb_array_length(own->'requests') is distinct from 1 or own->'requests'->0->>'status' is distinct from 'open' then raise exception 'Personal support receipt missing';end if;
+ if jsonb_array_length(own->'requests') is distinct from 1 or own->'requests'->0->>'id' is distinct from '90000000-0000-4000-8000-000000000001' or own->'requests'->0->>'status' is distinct from 'open' then raise exception 'Personal support receipt missing or other ticket leaked';end if;
+ begin
+  perform public.ns_v1_forward_support_ticket('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','90000000-0000-4000-8000-000000000002');raise exception 'Other member ticket forwarded';
+ exception when insufficient_privilege then null;end;
  media:=public.ns_v1_security_media_list('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001');
  if jsonb_array_length(media->'grants') is distinct from 1 or media::text like '%https://%' then raise exception 'Media grant list or privacy failed';end if;
  media:=public.ns_v1_security_media_open('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','93000000-0000-4000-8000-000000000001');
@@ -57,6 +66,20 @@ begin
   raise exception 'Client may modify mapping';
  exception when insufficient_privilege then null; end;
 end $test$;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"sub":"10000000-0000-4000-8000-000000000002","session_id":"ci-bridge-session-2"}',true);
+do $private$
+declare v jsonb;
+begin
+ if public.ns_current_account_id() is distinct from '50000000-0000-4000-8000-000000000002'::uuid then raise exception 'Second Services session not active';end if;
+ v:=public.ns_v1_security_media_list('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001');
+ if v->>'state' is distinct from 'linked' or jsonb_array_length(v->'grants') is distinct from 0 then raise exception 'Other member grant exposed';end if;
+ begin
+  perform public.ns_v1_security_media_open('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','93000000-0000-4000-8000-000000000001');raise exception 'Manager opened other user grant';
+ exception when insufficient_privilege then null;end;
+end $private$;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"sub":"10000000-0000-4000-8000-000000000001","session_id":"ci-bridge-session"}',true);
 reset role;
 update public.sec_site_memberships set active=false;
 set local role authenticated;

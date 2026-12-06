@@ -100,3 +100,6 @@ Android réutilise StaffRosterApi (HTTPS même origine Services, pas de jeton en
 
 ### Correction de la recette du pont étendu
 Run 47696674989/job 146231117966 : chargement des contrats donneurs réussi, échec de syntaxe à la création des trois nouvelles fonctions SQL (délimiteurs simples $). Correction en $bridge$ appariés (3 ouvertures/3 fermetures) ; aucune assertion métier abaissée. Les recettes restent à rejouer au SHA exact, aucune clôture revendiquée. Pas de migration hébergée.
+
+### Mutualisation — contrôle contradictoire des identités et orchestration
+Recette SQL étendue à un deuxième membre Services autorisé sur le même site : refus de transmission du ticket d'autrui, liste personnelle exacte, refus de lecture du grant d'autrui même pour manager SECURITY. Tous les huit workflows de qualification écoutent désormais les changements des SQL du pont, en plus du workflow dédié. Aucun résultat anticipé, aucun changement de production ou du donneur. Backend central de conversations et transport d'assistance encore non accessibles.
