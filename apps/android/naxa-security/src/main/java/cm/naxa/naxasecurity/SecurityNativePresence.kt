@@ -10,7 +10,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 @Composable internal fun SecurityNativePresence(screen:String){
- if(screen !in setOf("B4.07","B4.12","B4.13"))return
+ if(screen !in setOf("B4.07","B4.12","B4.13","B5.10"))return
  val context=LocalContext.current
  val n=LocalSecurityNative.current;val s=n.session?:return;val site=n.site?:return;val g=n.generation;val scope=rememberCoroutineScope()
  var shifts by remember(screen,g){mutableStateOf<List<JSONObject>>(emptyList())};var selected by remember(screen,g){mutableStateOf("")};var report by remember(screen,g){mutableStateOf<JSONObject?>(null)};var busy by remember(screen,g){mutableStateOf(false)};var status by remember(screen,g){mutableStateOf("")}
