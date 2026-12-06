@@ -10,6 +10,7 @@ const {mkdirSync,readFileSync,writeFileSync}=require('node:fs');
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const response=await page.goto(origin+lang+'/reference-video/');
  assert.equal(response.status(),200);
+ const mark=page.locator('.site-header .wordmark img');await mark.evaluate(n=>n.decode());assert.equal(await mark.getAttribute('src'),'/media/naxa-logo.png');assert.equal(await mark.evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');assert.equal(await mark.evaluate(n=>getComputedStyle(n).padding),'0px');assert.equal(await mark.evaluate(n=>getComputedStyle(n.parentElement).backgroundColor),'rgba(0, 0, 0, 0)');
  assert.equal(await page.locator('.vr-experience h1').count(),1);
  assert.equal(await page.locator('.vr-row').count(),4);
  assert.equal(await page.locator('.vr-mosaic .vr-project').count(),13);
