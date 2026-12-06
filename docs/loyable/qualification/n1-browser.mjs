@@ -79,7 +79,7 @@ try{
  await page.locator(".ok-column.ok-due").getByText("Logement fixture",{exact:true}).waitFor();
  await page.locator(".vp-overview-filters select").selectOption("site-fixture");
  await page.locator(".owner-rent-copy strong").getByText(/30\s*000\s*FCFA/).waitFor();
- await assertPlot(30000);
+ await assertPlot(30000);assert.equal(await page.locator(".vp-kpi-spark polyline").count(),1);
  const previousMonth=await page.locator(".vp-trend-point").first().getAttribute("aria-label");await page.locator(".vp-trend-point").first().click();assert.equal(await page.locator(".vp-overview-filters input[type=month]").inputValue(),previousMonth.slice(0,7));
  await page.locator(".vp-overview-filters input[type=month]").fill("2000-01");
  await page.locator(".owner-rent-copy strong").getByText(/^0\s*FCFA$/).waitFor();await assertPlot(0);
@@ -94,7 +94,7 @@ try{
  await board.getByRole("button",{name:"Tableau",exact:true}).click();
  await openNav("Patrimoine",false);
  await page.locator(".ok-board").getByRole("heading",{name:"Logements",exact:true}).waitFor();
- await page.locator(".ok-board").getByRole("heading",{name:"Baux",exact:true}).waitFor();
+ await page.locator(".ok-board").getByRole("heading",{name:"Baux",exact:true}).waitFor();assert.equal(await page.locator(".ok-board .vp-register").count(),2);assert.equal(await page.locator(".ok-board .vp-register-summary").count(),2);
  await page.locator("#ok-property-management").getByRole("button",{name:"Galerie",exact:true}).click();
  assert.equal(await page.locator(".vp-unit-gallery").isVisible(),true);
  await page.locator(".vp-unit-gallery").getByText("Aucune photo disponible",{exact:true}).waitFor();
@@ -103,7 +103,7 @@ try{
  const close=unitBoard.locator(".ok-detail").getByRole("button",{name:"Fermer",exact:true});
  await close.waitFor();assert.equal(await close.evaluate(e=>e===document.activeElement),true);
  await page.keyboard.press("Escape");await unitBoard.locator(".ok-detail").waitFor({state:"hidden"});
- await unitCard.evaluate(e=>new Promise(resolve=>requestAnimationFrame(()=>resolve(e===document.activeElement)))).then(v=>assert.equal(v,true));
+ await unitCard.evaluate(e=>new Promise(resolve=>requestAnimationFrame(()=>resolve(e===document.activeElement)))).then(v=>assert.equal(v,true));console.log("LOYABLE_OWNER_REGISTER_DEFAULT_PASS: table default, compact rows, exact record and keyboard focus");
 
  await page.locator("#ok-property-management").getByRole("button",{name:"Liste",exact:true}).click();
  assert.equal(await page.locator("#loyable-profile").isVisible(),false);
