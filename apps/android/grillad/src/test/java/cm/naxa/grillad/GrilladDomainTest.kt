@@ -7,3 +7,11 @@ class GrilladDomainTest{
  @Test fun noCrossSite(){val l=Ledger();val s=l.sites.first();l.item(s,"Porc","Porc",500,null);assertTrue(runCatching{l.site("Deux")}.isFailure);l.plan="PREMIUM";l.site("Deux");assertTrue(runCatching{l.prepare("Deux",l.items.first().id,1)}.isFailure)}
  @Test fun correctionAndCalendar(){val l=Ledger();val s=l.sites.first();l.item(s,"Poulet","Poulet",1000,400);val i=l.items.first().id;l.prepare(s,i,5);l.open(s,0);l.staff.add(s to "Vendeur");l.sell(s,i,2,"x","Vendeur");assertEquals("Vendeur",l.sales[0].actor);l.cancel(s,"x","Erreur de saisie");assertEquals(0L,l.report(s).ca);assertEquals(0L,l.items.first().sold);assertTrue(runCatching{l.close(s,100)}.isFailure);l.close(s,100,"Vérifié");assertTrue(periodMatch("2026-11-23","2026-11-27","semaine"));assertFalse(periodMatch("2026-11-22","2026-11-27","semaine"))}
 }
+
+
+class GrilladPersonalPasswordTest {
+ @Test fun exactMinimum(){assertTrue(grilladValidPersonalPassword("Abcdefg1","Temporary1234"));assertFalse(grilladValidPersonalPassword("Abcdef1","Temporary1234"))}
+ @Test fun requiredCategories(){for(v in listOf("abcdefg1","ABCDEFG1","Abcdefgh"))assertFalse(grilladValidPersonalPassword(v,"Temporary1234"))}
+ @Test fun maximumAndUtf8(){assertTrue(grilladValidPersonalPassword("Aa1"+"x".repeat(61),"Temporary1234"));assertFalse(grilladValidPersonalPassword("Aa1"+"x".repeat(62),"Temporary1234"));assertTrue(grilladValidPersonalPassword("Aa1"+"😀".repeat(17),"Temporary1234"));assertFalse(grilladValidPersonalPassword("Aa1"+"😀".repeat(18),"Temporary1234"))}
+ @Test fun cannotReuseTemporary(){assertFalse(grilladValidPersonalPassword("Abcdefg1","Abcdefg1"))}
+}
