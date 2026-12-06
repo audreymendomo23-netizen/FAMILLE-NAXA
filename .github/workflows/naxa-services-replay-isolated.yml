@@ -1048,6 +1048,21 @@ jobs:
                 const capture=page.getByRole('region',{name:'Prise de service',exact:true});
                 assert.equal(await capture.locator('input[type=file]').count(),0);
                 assert.equal(await capture.getByRole('button',{name:'Confirmer mon pointage'}).isDisabled(),true);
+                // Test the actual UI against deterministic browser API denial, not a mocked ERP.
+                proofCheckpoint='B1-07 GPS denied';
+                await page.evaluate(()=>{const g=navigator.geolocation;window.__nsSavedGPS=g.getCurrentPosition;g.getCurrentPosition=(_ok,err)=>queueMicrotask(()=>err({code:1,message:'Permission denied (fixture)'}));});
+                await capture.getByRole('button',{name:'Obtenir ma position'}).click();
+                await page.getByRole('alert').filter({hasText:'Action non confirmée'}).waitFor();
+                assert.ok(await capture.getByRole('button',{name:'Confirmer mon pointage'}).isDisabled());
+                await page.evaluate(()=>{navigator.geolocation.getCurrentPosition=window.__nsSavedGPS;delete window.__nsSavedGPS;});
+                pass('B1_BROWSER_GPS_PERMISSION_DENIAL_UI_PASS injected browser permission error, no confirmation');
+                proofCheckpoint='B1-07 camera denied';
+                await page.evaluate(()=>{const m=navigator.mediaDevices;window.__nsSavedCamera=m.getUserMedia;m.getUserMedia=()=>Promise.reject(new DOMException('Fixture denial','NotAllowedError'));});
+                await capture.getByRole('button',{name:'Ouvrir la caméra avant'}).click();
+                await page.getByRole('alert').filter({hasText:'Action non confirmée'}).waitFor();
+                assert.ok(await capture.getByRole('button',{name:'Confirmer mon pointage'}).isDisabled());
+                await page.evaluate(()=>{navigator.mediaDevices.getUserMedia=window.__nsSavedCamera;delete window.__nsSavedCamera;});
+                pass('B1_BROWSER_CAMERA_PERMISSION_DENIAL_UI_PASS injected browser permission error, no confirmation');
                 proofCheckpoint='GPS capture';await capture.getByRole('button',{name:'Obtenir ma position'}).click();
                 await capture.getByRole('button',{name:/Position obtenue/}).waitFor();
                 proofCheckpoint='load authorized workstations via real Auth API';
@@ -1070,6 +1085,24 @@ jobs:
                 await page.waitForFunction(()=>Array.from(document.querySelectorAll('video')).some(v=>v.videoWidth>0&&v.videoHeight>0));
                 proofCheckpoint='capture JPEG from live synthetic video';await capture.getByRole('button',{name:'Prendre le selfie'}).click();
                 await capture.getByRole('button',{name:/Selfie pris/}).waitFor();
+                // Simulated visibility event on the real rendered proof panel; do not claim physical background.
+                proofCheckpoint='B1-07 hide and recover evidence';
+                await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=> 'hidden'});document.dispatchEvent(new Event('visibilitychange'));});
+                await capture.getByRole('button',{name:'Confirmer mon pointage'}).waitFor({state:'hidden'});
+                await page.evaluate(()=>{delete document.visibilityState;document.dispatchEvent(new Event('visibilitychange'));});
+                await capture.getByRole('button',{name:'Afficher les postes autorisés',exact:true}).click();
+                await capture.getByRole('combobox',{name:'Emplacement du pointage',exact:true}).locator('option[value="'+post.id+'"]').waitFor({state:'attached'});
+                await capture.getByRole('combobox',{name:'Emplacement du pointage',exact:true}).selectOption(post.id);
+                await capture.getByRole('button',{name:'Obtenir ma position',exact:true}).waitFor();
+                assert.ok(await capture.getByRole('button',{name:'Confirmer mon pointage'}).isDisabled());
+                await capture.getByRole('button',{name:'Obtenir ma position'}).click();
+                await capture.getByRole('button',{name:/Position obtenue/}).waitFor();
+                await capture.getByRole('button',{name:'Ouvrir la caméra avant'}).click();
+                await capture.getByRole('button',{name:'Prendre le selfie'}).waitFor();
+                await page.waitForFunction(()=>Array.from(document.querySelectorAll('video')).some(v=>v.videoWidth>0&&v.videoHeight>0));
+                await capture.getByRole('button',{name:'Prendre le selfie'}).click();
+                await capture.getByRole('button',{name:/Selfie pris/}).waitFor();
+                pass('B1_BROWSER_BACKGROUND_RECAPTURE_PASS simulated visibility transition clears evidence, new GPS and camera required');
                 proofCheckpoint='stage and submit';const evt=await apply('staff_clock_in.recorded',()=>capture.getByRole('button',{name:'Confirmer mon pointage'}).click());
                 assert.equal(evt.payload.attendance_proof_ref,evt.aggregate_id);assert.equal(evt.workstation_id,post.id);assert.equal(evt.payload.workstation_id,post.id);
                 const clockRows=await success(base+'/rest/v1/ns_staff_time_events?select=workstation_id&id=eq.'+evt.aggregate_id,undefined,admin,admin,'GET');assert.equal(clockRows.length,1);assert.equal(clockRows[0].workstation_id,post.id);
