@@ -229,9 +229,17 @@ try{
  await page.emulateMedia({reducedMotion:"no-preference"});
  // Check actual resolved palette in both themes, with no simulated change to CSS tokens.
  const themeToggle=page.getByRole("button",{name:"Light / dark",exact:true});
+ const viewTransitionSupported=await page.evaluate(()=>typeof document.startViewTransition==="function");
+ const themeBefore=await page.locator("html").getAttribute("data-theme"),themeAfter=themeBefore==="dark"?"light":"dark",urlBeforeTheme=page.url(),scrollBeforeTheme=await page.evaluate(()=>scrollY);
+ await themeToggle.click();await page.waitForFunction(t=>document.documentElement.dataset.theme===t,themeAfter);
+ if(viewTransitionSupported){assert.equal(await page.locator("html").getAttribute("data-owner-theme-transition"),"active");const geo=await themeToggle.evaluate(e=>{const r=e.getBoundingClientRect(),s=document.documentElement.style;return {x:parseFloat(s.getPropertyValue("--vp-theme-x")),y:parseFloat(s.getPropertyValue("--vp-theme-y")),radius:parseFloat(s.getPropertyValue("--vp-theme-radius")),cx:r.left+r.width/2,cy:r.top+r.height/2,w:innerWidth,h:innerHeight}});assert.ok(Math.abs(geo.x-geo.cx)<2&&Math.abs(geo.y-geo.cy)<2);assert.ok(geo.radius>=Math.hypot(Math.max(geo.x,geo.w-geo.x),Math.max(geo.y,geo.h-geo.y)));await page.waitForFunction(()=>!document.documentElement.hasAttribute("data-owner-theme-transition"))}
+ assert.equal(page.url(),urlBeforeTheme);assert.equal(await page.evaluate(()=>scrollY),scrollBeforeTheme);
+ await page.emulateMedia({reducedMotion:"reduce"});await themeToggle.click();await page.waitForFunction(t=>document.documentElement.dataset.theme===t,themeBefore);assert.equal(await page.locator("html").getAttribute("data-owner-theme-transition"),null);await page.emulateMedia({reducedMotion:"no-preference"});
+ console.log("LOYABLE_OWNER_THEME_REVEAL_PASS: anchored geometry, full coverage, same route/scroll, reduced motion fallback");
  for(const theme of ["light","dark"]){
   if(await page.locator("html").getAttribute("data-theme")!==theme)await themeToggle.click();
   await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+  await page.waitForFunction(()=>!document.documentElement.hasAttribute("data-owner-theme-transition"));
   const ratios=await page.locator(".owner-private-shell").evaluate(el=>{
    const style=getComputedStyle(el),rgb=name=>{const node=document.createElement("span");node.style.color=style.getPropertyValue(name).trim();el.append(node);const val=getComputedStyle(node).color;node.remove();const numbers=val.match(/[\d.]+/g);if(!numbers||numbers.length<3)throw Error(name+" unresolved");return numbers.slice(0,3).map(Number)};
    const L=name=>rgb(name).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
@@ -239,7 +247,7 @@ try{
   });
   for(const pair of ratios)assert.ok(pair.ratio>=4.5,theme+" "+pair.fg+"/"+pair.bg+" contrast "+pair.ratio);
  }
- await themeToggle.click();await page.waitForFunction(()=>document.documentElement.dataset.theme==="light");
+ await themeToggle.click();await page.waitForFunction(()=>document.documentElement.dataset.theme==="light");await page.waitForFunction(()=>!document.documentElement.hasAttribute("data-owner-theme-transition"));
  console.log("LOYABLE_OWNER_THEME_PALETTE_PASS: five resolved text/background pairs in light and dark at WCAG AA 4.5:1; not full accessibility certification");
 
 

@@ -536,3 +536,14 @@
 .loyable-shell.owner-private-shell .vp-owner-count{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";display:inline-grid;max-inline-size:100%;vertical-align:baseline;text-align:start}
 .loyable-shell.owner-private-shell .vp-owner-count>span{grid-area:1/1}
 .loyable-shell.owner-private-shell .vp-owner-count::before{content:attr(data-count-final);grid-area:1/1;visibility:hidden;pointer-events:none}
+
+/* Owner theme reveal: captured old/new frames keep the layout and state intact. */
+@media(prefers-reduced-motion:no-preference){
+ html[data-owner-theme-transition="active"]::view-transition-group(root){animation:none}
+ html[data-owner-theme-transition="active"]::view-transition-old(root){animation:none;mix-blend-mode:normal;z-index:1}
+ html[data-owner-theme-transition="active"]::view-transition-new(root){animation:vp-theme-circle 760ms cubic-bezier(.22,.61,.36,1) both;mix-blend-mode:normal;z-index:2}
+ html[data-owner-theme-transition="active"]::view-transition-image-pair(root){isolation:isolate}
+ @keyframes vp-theme-circle{from{clip-path:circle(0px at var(--vp-theme-x) var(--vp-theme-y))}to{clip-path:circle(var(--vp-theme-radius) at var(--vp-theme-x) var(--vp-theme-y))}}
+}
+html[data-owner-theme-transition="active"]::view-transition{pointer-events:none}
+@media(prefers-reduced-motion:reduce){html[data-owner-theme-transition="active"]::view-transition-new(root),html[data-owner-theme-transition="active"]::view-transition-old(root){animation:none!important}}
