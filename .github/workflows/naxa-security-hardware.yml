@@ -30,6 +30,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Configure Android SDK command-line tools
+        uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
@@ -40,6 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p security-hardware-results
+          command -v sdkmanager > security-hardware-results/sdkmanager-path.log
           sdkmanager --install emulator
           test -x "$ANDROID_HOME/emulator/emulator"
           "$ANDROID_HOME/emulator/emulator" -version > security-hardware-results/emulator-version.log 2>&1
