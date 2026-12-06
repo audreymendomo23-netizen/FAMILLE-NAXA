@@ -5,6 +5,7 @@ const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE);
 const browser=await chromium.launch({headless:true});
 const origin=process.env.CONTROL_BROWSER_ORIGIN??'http://127.0.0.1:4175';
 const dual=process.env.CONTROL_DUAL_WORKSPACE==='true';
+const passwordOnly=process.env.CONTROL_PASSWORD_ONLY==='true';
 try{
  const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),page=await ctx.newPage();
  const app='30000000-0000-4000-8000-000000000001',generation='40000000-0000-4000-8000-000000000001',factor='50000000-0000-4000-8000-000000000001';
@@ -16,7 +17,7 @@ try{
   if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers});return;}
   let status=200,data={};
   if(p.endsWith('/token')){actor=b.email.startsWith('admin')?'admin':'staff';if(actor==='staff'&&b.password!==(state==='ready'?personal:temporary))status=403;else data={access_token:actor+'-fixture'};}
-  else if(p.endsWith('/naxa_control_password_status'))data=actor==='admin'?{state:'legacy',mfa_required:true}:{state,mfa_required:false,generation};
+  else if(p.endsWith('/naxa_control_password_status'))data=actor==='admin'?{state:'legacy',mfa_required:!passwordOnly}:{state,mfa_required:false,generation};
   else if(p.endsWith('/naxa_control_mfa_enrollment_allowed'))data=actor==='admin';
   else if(p.endsWith('/user'))data={factors:[{id:factor,status:'verified',factor_type:'totp',friendly_name:'Fixture'}]};
   else if(p.endsWith('/challenge'))data={id:factor};
@@ -36,7 +37,7 @@ try{
   else if(p.endsWith('/naxa_control_staff_admin_snapshot'))data=actor==='admin'?{user_id:app,role:'commercial',active:true,region:'LT',territory:null,apps:[app],manager:null,mandate:null,revision:0}:null;
   else if(p.endsWith('/naxa_control_staff_admin_history'))data=actor==='admin'?[]:null;
   else if(p.endsWith('/naxa_control_integration_inventory'))data=actor==='admin'?{version:1,observed_at:'2026-12-04T00:00:00Z',items:[{product:'WIDEMEET',code:'widemeet',app_id:null,registry_status:'unregistered',native_sources:[{relation:'public.wm_accounts',present:true}],kyc_policy_present:null,central_plan_present:null,ba_mapping_present:null,recent_portfolio_projection:null,native_provision_record_present:null}]}:null;
-  else if(p.endsWith('/naxa-control-client-provision')){assert.equal(actor,'admin');assert.equal(req.headers().authorization,'Bearer admin-aal2-fixture');assert.equal(b.action,'capabilities');data={ok:true,applications:[{code:'naxa-services'}]};}
+  else if(p.endsWith('/naxa-control-client-provision')){assert.equal(actor,'admin');assert.equal(req.headers().authorization,passwordOnly?'Bearer admin-fixture':'Bearer admin-aal2-fixture');assert.equal(b.action,'capabilities');data={ok:true,applications:[{code:'naxa-services'}]};}
   else if(p.endsWith('/naxa_control_billing_reconciliation')||p.endsWith('/naxa_control_ba_commissions'))data=[];
   else status=403;
   await route.fulfill({status,headers,body:JSON.stringify(data)});
@@ -78,7 +79,9 @@ try{
  assert.equal(await page.getByRole('row').filter({hasText:'NAXA+'}).count(),1);
  assert.equal(await page.getByText('20 prospects qualifiés',{exact:true}).count(),1);
  await page.getByRole('button',{name:'Déconnexion',exact:true}).click();
- await login('admin@example.invalid',temporary);await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();
+ await login('admin@example.invalid',temporary);
+ if(passwordOnly){await page.getByRole('button',{name:'Comptes internes',exact:true}).waitFor();assert.equal(await page.getByLabel('Code de sécurité').count(),0);}
+ else{await page.getByLabel('Code de sécurité').fill('123456');await page.getByRole('button',{name:'Vérifier'}).click();}
  if(process.env.STAFF_WORKSPACE==='true'){
   if(process.env.CONTROL_INTEGRATION_READS!=='false'){
   await page.getByRole('button',{name:'Raccordement des solutions',exact:true}).click();
@@ -111,7 +114,7 @@ try{
   assert.equal(await page.getByRole('button',{name:'Enregistrer le mandat',exact:true}).isDisabled(),false);
  }
  await page.getByRole('button',{name:'Comptes internes',exact:true}).click();await page.getByRole('heading',{name:'Comptes internes',exact:true}).waitFor();
- assert.equal(verified,1);assert.equal(await page.getByRole('button',{name:'Reporting CRM',exact:true}).count(),process.env.STAFF_WORKSPACE==='true'?1:0);
+ assert.equal(verified,passwordOnly?0:1);assert.equal(await page.getByRole('button',{name:'Reporting CRM',exact:true}).count(),process.env.STAFF_WORKSPACE==='true'?1:0);
  await page.getByRole('button',{name:'Créer le compte',exact:true}).click();
  await page.getByLabel('Mot de passe provisoire',{exact:true}).fill('é'.repeat(37));
  await page.getByLabel('Confirmer',{exact:true}).fill('é'.repeat(37));
