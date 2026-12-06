@@ -517,3 +517,9 @@
 .loyable-shell.owner-private-shell .vp-profile-photo-preview{display:grid;place-items:center;inline-size:88px;block-size:88px;border-radius:50%;overflow:hidden;border:1px solid var(--owner-border);background:var(--owner-surface);font-size:1.6rem;color:var(--owner-muted)}
 .loyable-shell.owner-private-shell .vp-profile-photo input{max-inline-size:100%;min-inline-size:0}
 .loyable-shell.owner-private-shell .vp-owner-kicker{overflow-wrap:anywhere}
+
+/* Dashboard camera access, paired with subscription. */
+.loyable-shell.owner-private-shell.workspace-shell .vp-heading-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-inline-size:100%}
+.loyable-shell.owner-private-shell.workspace-shell .vp-heading-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-block-size:44px;max-inline-size:100%;white-space:normal}
+.loyable-shell.owner-private-shell.workspace-shell .vp-camera-shortcut svg{flex:none}
+@media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .vp-heading-actions>button{font-size:.75rem;padding:7px 9px}}
