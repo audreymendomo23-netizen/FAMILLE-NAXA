@@ -5,7 +5,7 @@ language plpgsql stable security definer set search_path=pg_catalog as $$
 declare r text:=naxa_control_private.operator_role(); u uuid:=auth.uid();
 begin
  if u is null or r is null or r not in ('administrator','finance','brand_ambassador') then raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';end if;
- if p_app is not null and not exists(select 1 from famille_core.applications a where a.id=p_app and a.status='active' and (r='administrator' or exists(select 1 from naxa_control_private.operator_app_scopes g where g.user_id=u and g.app_id=a.id and g.revoked_at is null))) then raise exception 'CONTROL_SCOPE_DENIED' using errcode='42501';end if;
+ if p_app is not null and not exists(select 1 from famille_core.applications a where a.id=p_app and a.status='active' and (r='administrator' or (r='finance' and naxa_control_private.scoped_active_app(a.id)) or (r='brand_ambassador' and exists(select 1 from naxa_control_private.operator_app_scopes g where g.user_id=u and g.app_id=a.id and g.revoked_at is null)))) then raise exception 'CONTROL_SCOPE_DENIED' using errcode='42501';end if;
  return coalesce((select jsonb_agg(to_jsonb(x) order by x.recorded_at desc,x.intent_id) from (
  select l.intent_id,a.display_name as product,q.tier,q.base_fcfa::text as base_fcfa,q.discount_fcfa::text as discount_fcfa,l.received_fcfa::text as received_fcfa,l.commission_fcfa::text as commission_fcfa,l.recorded_at,
  case when r in ('administrator','finance') then l.ambassador_id else null end as ambassador_id,
@@ -14,7 +14,7 @@ begin
  join naxa_control_private.ba_renewal_quotes q on q.intent_id=l.intent_id and q.app_id=l.app_id and q.ambassador_id=l.ambassador_id
  join famille_core.applications a on a.id=l.app_id and a.status='active'
  where (p_app is null or a.id=p_app)
- and (r='administrator' or exists(select 1 from naxa_control_private.operator_app_scopes g where g.user_id=u and g.app_id=a.id and g.revoked_at is null))
+ and (r='administrator' or (r='finance' and naxa_control_private.scoped_active_app(a.id)) or (r='brand_ambassador' and exists(select 1 from naxa_control_private.operator_app_scopes g where g.user_id=u and g.app_id=a.id and g.revoked_at is null)))
  and (r<>'brand_ambassador' or l.ambassador_id=u)
  order by l.recorded_at desc,l.intent_id limit 200)x),'[]'::jsonb);
 end $$;
