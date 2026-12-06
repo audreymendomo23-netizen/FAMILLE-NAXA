@@ -624,3 +624,7 @@ Campagne historique [47707069756](https://github.com/audreymendomo23-netizen/FAM
 
 ### 7 décembre 2026 — B4 replay rétabli par réutilisation du banc
 Contrôle du candidat 5c36edcbb1c1b46f8da87719a5bcf65655739133, campagne 47714232475 : première page 28 SUCCESS/2 SKIPPED, B4 replay 146286653133 SUCCESS, démarrage du stack jetable et exécution réelle Edge/Chromium réussis. Journal confirme notamment minutes N4, archive et révocation, chat direct/purge, rapport périodique et support. Collision de port du précédent run 47713305415 (146283790810) non reproduite avec le correctif existant ; aucune reconstruction. Six artefacts individuels présents, non relus dans cette passe. Capture ASR f891600 postérieure au SHA qualifié, preuve CI de ce delta non revendiquée. FCM réel, qualification hébergée et conditions métier restantes ouvertes ; registre gelé 46 actions/269 recettes. Aucun nouveau code, rejeu ou déploiement.
+
+
+### 7 décembre 2026 — maintien de la qualification et des donneurs métier
+47714232475 sur 5c36edc recontrôlé COMPLETED/SUCCESS global, première page 28 SUCCESS/2 SKIPPED. Les modules qualifiés chat, réunion/SFU, support et audio constituent des donneurs potentiels, pas des transferts réalisés. Correctif de collecte ASR f891600 postérieur, non qualifié par cette campagne. Aucun nouveau code, mapping ou rejeu dans cette passe ; FCM réel et qualification hébergée restent ouverts, registre 46 actions/269 recettes conservé. Aucun déploiement/migration.
