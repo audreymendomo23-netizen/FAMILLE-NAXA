@@ -361,8 +361,8 @@ async function requestRecovery(body: Record<string, unknown>, request: Request) 
 async function changePassword(body: Record<string, unknown>, token: string) {
   const currentPassword = String(body.current_password ?? "");
   const newPassword = String(body.new_password ?? "");
-  if (newPassword.length < 10 || newPassword.length > 256 || !currentPassword) {
-    return { status: 400, body: { message: "Le nouveau mot de passe doit contenir au moins 10 caractères." } };
+  if (Array.from(newPassword).length < 8 || Array.from(newPassword).length > 64 || new TextEncoder().encode(newPassword).length > 72 || !/[a-z]/.test(newPassword) || !/[A-Z]/.test(newPassword) || !/[0-9]/.test(newPassword) || newPassword === currentPassword || !currentPassword) {
+    return { status: 400, body: { message: "Le nouveau mot de passe doit contenir 8 à 64 caractères, dont une majuscule, une minuscule et un chiffre, et être différent du mot de passe actuel." } };
   }
   const user = await authCall("user", { method: "GET" }, token);
   if (!user.ok || !user.data.id) return { status: 401, body: { message: "Session expirée." } };
