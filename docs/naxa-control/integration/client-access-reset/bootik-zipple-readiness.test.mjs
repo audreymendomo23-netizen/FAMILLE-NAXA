@@ -73,7 +73,7 @@ test('Zipple receipt and completion follow successful native credential proof an
    if(path==='/auth/v1/admin/users'){seen.push('create');password=p.password;return json({id:account})}
    if(path.endsWith('/naxa_control_native_client_status'))return json('reserved');
    if(path.endsWith('/zp_stage_owner')){seen.push('stage');return json({state:'staged',request_id:event,login_id:login,organization_id:org,member_id:member,site_id:site})}
-   if(path==='/auth/v1/token'){seen.push('proof');assert.equal(p.email,login+'@example.invalid');assert.equal(p.password,password);return fail==='proof'?json({},400):json({access_token:'fixture',user:{id:account,app_metadata:{zipple_provision_request:event}}})}
+   if(path==='/auth/v1/token'){seen.push('proof');assert.equal(p.email,login+'@example.invalid');assert.equal(p.password,password);return fail==='proof'?json({},400):json({access_token:'fixture',user:{id:account,email:login+'@example.invalid',email_confirmed_at:'fixture',app_metadata:{app_code:'zipple',zipple_provision_request:event}}})}
    if(path==='/auth/v1/logout'){seen.push('logout');return fail==='logout'?json({},503):new Response(null,{status:204})}
    if(path.endsWith('/naxa_control_native_client_finish')){seen.push('finish');return json(true)}
    throw Error('unexpected '+path)
