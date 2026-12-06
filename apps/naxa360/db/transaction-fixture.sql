@@ -1,7 +1,7 @@
 -- Synthetic fixtures, no production credentials.
-create role n360_demo_a login;
-create role n360_demo_b login;
-create role n360_demo_reader login;
+create role n360_demo_a login password 'disposable-ci-only';
+create role n360_demo_b login password 'disposable-ci-only';
+create role n360_demo_reader login password 'disposable-ci-only';
 grant n360_reader,n360_calculator to n360_demo_a,n360_demo_b,n360_demo_reader;
 insert into naxa360_ref.membership values
  ('A','n360_demo_a','read'),('A','n360_demo_a','calculate'),('B','n360_demo_b','read'),('B','n360_demo_b','calculate'),('A','n360_demo_reader','read');

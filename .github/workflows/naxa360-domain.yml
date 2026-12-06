@@ -70,5 +70,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.sql -f apps/naxa360/db/transaction-reference.sql -f apps/naxa360/db/transaction-fixture.sql
+      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.sql -f apps/naxa360/db/transaction-reference.sql -f apps/naxa360/db/iam-reference.sql -f apps/naxa360/db/transaction-fixture.sql
       - run: node apps/naxa360/api/postgres-reference.test.mjs
+
+      - run: node apps/naxa360/api/iam-reference.test.mjs
