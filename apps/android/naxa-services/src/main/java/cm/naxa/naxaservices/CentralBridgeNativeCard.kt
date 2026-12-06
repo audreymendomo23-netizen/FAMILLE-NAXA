@@ -39,6 +39,17 @@ private fun JSONObject.bridgeRows(key:String):List<JSONObject>{
  val a=getJSONArray(key);require(a.length()<=100);return (0 until a.length()).map{a.getJSONObject(it)}
 }
 private fun JSONObject.bridgeText(key:String):String=getString(key).also{require(it.length<=500)}
+// Fail closed for an absent, malformed, expired or ambiguous personal grant.
+internal fun nsBridgeGrantStillValid(result:JSONObject,grantId:String,deviceId:String,leaseExpires:Long,now:Long):Boolean{
+ return try{
+  if(now>=leaseExpires||result.getString("state")!="linked")false else{
+   val matches=result.bridgeRows("grants").filter{nsBridgeId(it.getString("id"))==grantId}
+   matches.size==1&&nsBridgeId(matches.single().getString("device_id"))==deviceId&&
+    Instant.parse(matches.single().getString("expires_at")).toEpochMilli()>=leaseExpires
+  }
+ }catch(_:Exception){false}
+}
+
 private fun JSONObject.bridgeTicket():NsBridgeTicket=NsBridgeTicket(nsBridgeId(getString("id")),bridgeText("subject"),if(isNull("status"))null else bridgeText("status"))
 @Composable internal fun NativeCentralSupportBridge(session:AuthSession,siteId:String){
  if(!BuildConfig.CENTRAL_BRIDGE_ENABLED||session.requirePasswordChange||siteId !in session.account.activeSiteIds)return
@@ -133,10 +144,7 @@ private fun JSONObject.bridgeTicket():NsBridgeTicket=NsBridgeTicket(nsBridgeId(g
         if(identity.requirePasswordChange||siteId !in identity.account.activeSiteIds)false else{
          val body=JSONObject().put("p_org",nsBridgeId(identity.account.organizationId)).put("p_site",nsBridgeId(siteId))
          val result=JSONObject(StaffRosterApi.call(identity,"rpc/ns_v1_security_media_list",body))
-         result.getString("state")=="linked"&&result.bridgeRows("grants").any{
-          nsBridgeId(it.getString("id"))==grant.id&&nsBridgeId(it.getString("device_id"))==grant.device&&
-          Instant.parse(it.getString("expires_at")).toEpochMilli()>=p.expires&&System.currentTimeMillis()<p.expires
-         }
+         nsBridgeGrantStillValid(result,grant.id,grant.device,p.expires,System.currentTimeMillis())
         }
        }==true
       }catch(e:CancellationException){throw e}catch(_:Exception){false}
