@@ -360,7 +360,12 @@
       "bulk": "B5",
       "kind": "recipe",
       "description": "Demande/acceptation/refus, un appel par ticket, droit agent assigné, bail et état.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B5 persisted assistance call and screen consent lifecycle, access denial, replay, bilateral lease and ticket closure (no transport)"
+        }
+      ],
       "complete": false
     },
     {
@@ -376,7 +381,12 @@
       "bulk": "B5",
       "kind": "recipe",
       "description": "Refus tiers, fin/retrait/révocation agent/session/ticket, ancien grant refusé.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B5 persisted assistance call and screen consent lifecycle, access denial, replay, bilateral lease and ticket closure (no transport)"
+        }
+      ],
       "complete": false
     },
     {
