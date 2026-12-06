@@ -4,6 +4,7 @@ on:
     branches: [work/grillad-foundation-20261127]
     paths:
       - '.github/workflows/grillad-naxa-replay.yml'
+      - 'apps/android/grillad/**'
       - 'scripts/grillad/replay-preflight.mjs'
       - 'scripts/grillad/cloudflare-pages-build.mjs'
       - 'apps/web/grillad/src/connected-api.mjs'
