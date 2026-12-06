@@ -1037,3 +1037,7 @@ Recontrôle de [47710645785](https://github.com/audreymendomo23-netizen/FAMILLE-
 
 ### 72.21 — conservation du candidat B1 et priorité aux raccordements
 47713352253 sur 1de34e7 recontrôlé COMPLETED/SUCCESS 8/8. Aucun nouveau scénario QR ni code COTIZ ni rejeu ; preuves existantes préservées. Reprise B4–B6 doit respecter les portes du CDC et l'isolement, pas de transfert de module ni activation anticipée. DRAW officiel, qualification hébergée et échéance native restent ouverts ; registre strict 48 lots 0 V/42 J/6 R inchangé. Aucun déploiement/migration.
+
+
+### 72.21 — consolidation du candidat existant sans reconstruction
+Recontrôle direct [47713352253](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47713352253) : 8/8 SUCCESS ; ancien candidat 47710645785 également 8/8. Révocation ciblée Web déjà qualifiée par E11, ne pas multiplier les variantes. Expiration native au retour de veille et renforcement du postflight SQL restent non prouvés/non appliqués ; DRAW officiel, cible hébergée et raccordements existants ouverts. Registre 48 lots 0 V/42 J/6 R inchangé ; aucun nouveau code, rejeu, activation ni migration dans cette passe.
