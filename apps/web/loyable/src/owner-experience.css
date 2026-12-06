@@ -197,7 +197,7 @@
 .loyable-shell.owner-private-shell.workspace-shell .vp-decision-dialog header{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .loyable-shell.owner-private-shell.workspace-shell .vp-decision-dialog h3{margin:0}
 @media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .vp-decision-centre{padding:12px}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-filters button{white-space:normal;min-inline-size:0}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-list article{align-items:flex-start}}
-@media(prefers-reduced-motion:no-preference){.loyable-shell.owner-private-shell.workspace-shell .ok-content[data-owner-route]>.workspace-zone:not([hidden]){animation:vp-route-enter .16s ease-out}@keyframes vp-route-enter{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-dialog[open]{animation:vp-route-enter .16s ease-out}}
+@media(prefers-reduced-motion:no-preference){@keyframes vp-route-enter{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-dialog[open]{animation:vp-route-enter .16s ease-out}}
 
 /* Compact decision queue: every recommendation is reachable, without truncation. */
 .loyable-shell.owner-private-shell.workspace-shell .vp-decision-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;margin-block:12px;padding:12px;border:1px solid var(--owner-border);border-radius:9px;background:var(--owner-canvas)}
@@ -471,4 +471,15 @@
  .loyable-shell.owner-private-shell.workspace-shell{--owner-page-pad:14px;--owner-panel-pad:16px;--owner-gap:16px}
  .loyable-shell.owner-private-shell.workspace-shell .ok-content #ok-property-management>section>nav>button[aria-pressed]{flex:0 1 auto;max-inline-size:100%}
  .loyable-shell.owner-private-shell.workspace-shell .ok-content #ok-property-management>section>button{white-space:normal;max-inline-size:100%}
+}
+
+/* BULK-VISUAL-06: individual reveal, fixed layout, one-time scroll persistence. */
+@media(prefers-reduced-motion:no-preference){
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal="pending"]{opacity:0}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal="seen"]{animation:vp-owner-sequential-fade 650ms cubic-bezier(.2,.7,.2,1) both}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal="pending"]:focus-within{opacity:1}
+ @keyframes vp-owner-sequential-fade{from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content [data-owner-reveal]{opacity:1;animation:none!important}
 }
