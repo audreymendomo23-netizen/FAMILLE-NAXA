@@ -1,0 +1,70 @@
+name: NAXA SERVICES — Hosted native business UI
+on:
+  push:
+    branches: [work/naxa-services-completion-20261120]
+    paths: [.github/workflows/naxa-services-hosted-native-business-ui.yml]
+permissions:
+  contents: read
+concurrency:
+  group: ns-hosted-native-business-ui
+  cancel-in-progress: false
+jobs:
+  native-business-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate public backend configuration
+        env:
+          NS_ANON_KEY: ${{ secrets.NAXA_SERVICES_SUPABASE_ANON_KEY }}
+          NS_E2E_PROMOTER_LOGIN: ${{ secrets.NS_E2E_PROMOTER_LOGIN }}
+          NS_E2E_PROMOTER_PASSWORD: ${{ secrets.NS_E2E_PROMOTER_PASSWORD }}
+          NS_E2E_OTHER_TENANT_LOGIN: ${{ secrets.NS_E2E_OTHER_TENANT_LOGIN }}
+          NS_E2E_OTHER_TENANT_PASSWORD: ${{ secrets.NS_E2E_OTHER_TENANT_PASSWORD }}
+        run: |
+          node --input-type=module <<'JS'
+          import {appendFileSync} from 'node:fs';
+          const e=process.env;
+          if(!e.NS_E2E_PROMOTER_LOGIN||!e.NS_E2E_PROMOTER_PASSWORD||!e.NS_ANON_KEY||!e.NS_E2E_OTHER_TENANT_LOGIN||!e.NS_E2E_OTHER_TENANT_PASSWORD||e.NS_E2E_PROMOTER_LOGIN===e.NS_E2E_OTHER_TENANT_LOGIN)throw Error('MISSING_AUTHORIZED_INPUT');
+          const claims=JSON.parse(Buffer.from(e.NS_ANON_KEY.split('.')[1],'base64url'));
+          if(claims.role!=='anon'||claims.ref!=='idupfjbkwjcavyisxteo'||claims.exp<=Date.now()/1000)throw Error('INVALID_PUBLIC_KEY');
+          const base='https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/';
+          for(const [k,v] of Object.entries({NS_AUTH_FUNCTION_URL:base+'naxa-services-auth',NS_SUPABASE_ANON_KEY:e.NS_ANON_KEY,NS_SUPABASE_PROJECT_REF:claims.ref,NS_FAMILY_SUPABASE_PROJECT_REF:claims.ref}))appendFileSync(e.GITHUB_ENV,'ORG_GRADLE_PROJECT_'+k+'='+v+'\n');
+          JS
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          test -c /dev/kvm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Run actual native application interaction bulk
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          NS_E2E_PROMOTER_LOGIN: ${{ secrets.NS_E2E_PROMOTER_LOGIN }}
+          NS_E2E_PROMOTER_PASSWORD: ${{ secrets.NS_E2E_PROMOTER_PASSWORD }}
+          NS_E2E_OTHER_TENANT_LOGIN: ${{ secrets.NS_E2E_OTHER_TENANT_LOGIN }}
+          NS_E2E_OTHER_TENANT_PASSWORD: ${{ secrets.NS_E2E_OTHER_TENANT_PASSWORD }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          cores: 2
+          ram-size: 2048M
+          heap-size: 512M
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-linux-hw-accel: false
+          disable-animations: true
+          script: bash scripts/naxa-services/hosted-native-business-ui.sh
