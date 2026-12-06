@@ -1,0 +1,72 @@
+name: Reprise triple — preuves ciblées métier et sources
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reprise-triple-domain.yml'
+      - 'supabase/drafts/naxa_hotel_booking_exclusion_candidate.sql'
+      - 'supabase/tests/naxa_hotel_booking_exclusion_candidate_test.sql'
+permissions:
+  contents: read
+jobs:
+  campus-sources:
+    name: CAMPUS237 — extraction des deux sources historiques publiques
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: audreymendomo23-netizen/NAXA
+          ref: 9e5fa085b5e2ad0a7afe963d067740107e066552
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Cahier_des_charges_08_Campus237.pdf
+            /Prompts_12_Campus237.pdf
+      - name: Vérifier les blobs et extraire les documents publics
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object Cahier_des_charges_08_Campus237.pdf)" = 48962047b9fb6c49ae522e7f9f48a1c4c2506bec
+          test "$(git hash-object Prompts_12_Campus237.pdf)" = 569837e567495cac0087600b7b15947d92ba522f
+          if ! command -v pdftotext >/dev/null; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
+          mkdir -p extracted
+          for pdf in Cahier_des_charges_08_Campus237.pdf Prompts_12_Campus237.pdf; do
+            pdftotext -layout "$pdf" "extracted/${pdf%.pdf}.txt"
+            test -s "extracted/${pdf%.pdf}.txt"
+            wc -l "extracted/${pdf%.pdf}.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: campus237-sources-text
+          path: extracted/
+          retention-days: 7
+  hotel-exclusion:
+    name: NAXA HOTEL — exclusivité de réservation PostgreSQL 17 éphémère
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: hotel_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d hotel_test"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: hotel_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - run: psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_hotel_booking_exclusion_candidate.sql
+      - run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/naxa_hotel_booking_exclusion_candidate_test.sql

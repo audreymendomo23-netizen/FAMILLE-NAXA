@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {checkFloatTransition as check,reconcileExtractedEvents as reconcile} from '../src/balance-reconciliation.mjs';
+const e={organizationId:'org-a',locationId:'site-a',walletId:'wallet-a',provider:'synthetic',reference:'ref-1',amount:200,reported:800,kind:'deposit',occurredAt:1000};
+test('known effects exact in FCFA',()=>{for(const [kind,reported] of [['deposit',800],['withdrawal',1200],['float_supply',1200]])assert.equal(check({previous:1000,amount:200,reported,kind}),'consistent')});
+test('mismatch, unknown, negative and overflow require review',()=>{for(const v of [{previous:1000,amount:200,reported:801,kind:'deposit'},{previous:1000,amount:200,reported:800,kind:'c2c'},{previous:100,amount:200,reported:0,kind:'deposit'},{previous:Number.MAX_SAFE_INTEGER,amount:1,reported:0,kind:'float_supply'}])assert.equal(check(v),'manual_review')});
+test('duplicate and chronological ordering',()=>{const r=reconcile([{...e,reference:'ref-2',occurredAt:2000},e,e]);assert.deepEqual(r.ordered.map(x=>x.reference),['ref-1','ref-2']);assert.equal(r.review.length,0)});
+test('conflicting duplicate and org isolation',()=>{const r=reconcile([e,{...e,amount:201},{...e,organizationId:'org-b'}]);assert.equal(r.ordered.length,1);assert.equal(r.ordered[0].organizationId,'org-b');assert.deepEqual(r.review,[{reason:'conflicting_duplicate',reference:'ref-1'}])});
+test('raw fields stripped and invalid event rejected',()=>{const r=reconcile([{...e,raw:'synthetic',pin:'0000'},null]);assert.equal('raw' in r.ordered[0],false);assert.equal('pin' in r.ordered[0],false);assert.deepEqual(r.review,[{reason:'invalid_event'}])});
