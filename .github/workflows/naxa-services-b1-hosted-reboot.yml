@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+      - name: Validate reboot recipe syntax before emulator provisioning
+        run: bash -n scripts/naxa-services/b1-hosted-reboot-recipe.sh
       - name: Validate public backend configuration
         env:
           NS_ANON_KEY: ${{ secrets.NAXA_SERVICES_SUPABASE_ANON_KEY }}
