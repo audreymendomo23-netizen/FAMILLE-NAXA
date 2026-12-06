@@ -443,6 +443,17 @@ test("B2-001 restaurant and snack modes remain scoped to their sites",async()=>{
  assert.equal((await f.ok("snapshot")).mode.bar_enabled,true);
  assert.equal((await f.ok("snapshot",{site_id:snack})).mode.space,"snack_bar");
  assert.equal((await f.ok("snapshot",{site_id:restaurant})).mode.bar_enabled,false);
+ // A configured mode cannot be silently changed or combined with incompatible features.
+ for(const payload of [{space:"snack_bar",bar:true,delivery:false},{space:"snack_bar",bar:false,delivery:true},{space:"restaurant",bar:true,delivery:false}]){
+  assert.notEqual((await f.b("mode",{site_id:snack,...payload})).status,200);
+ }
+ assert.deepEqual((await f.ok("snapshot",{site_id:snack})).mode.space,"snack_bar");
+ assert.equal((await f.ok("snapshot",{site_id:snack})).mode.bar_enabled,false);
+ assert.equal((await f.ok("snapshot",{site_id:snack})).mode.delivery_enabled,false);
+ const foreign=await fixture();
+ assert.equal((await f.b("snapshot",{site_id:foreign.site})).status,403);
+ assert.equal((await f.b("mode",{site_id:foreign.site,space:"snack_bar",bar:false,delivery:false})).status,403);
+
  for(const [site_id,post] of [[snack,"bar"],[snack,"kitchen"],[restaurant,"bar"]])assert.notEqual((await f.b("menu_add",{site_id,name:"Poste interdit",post,price_xaf:500,qty:1})).status,200);
  await f.ok("menu_add",{site_id:snack,name:"Snack autorisé",post:"snack",price_xaf:500,qty:1});
  await f.ok("menu_add",{name:"Bar autorisé",post:"bar",price_xaf:500,qty:1});
