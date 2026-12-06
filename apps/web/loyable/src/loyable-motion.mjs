@@ -42,13 +42,13 @@ function mountOwnerSequentialMotion(root){
   const candidates=[...visible].filter(el=>pending.has(el)&&eligible(el));
   if(!candidates.length)return;
   const now=performance.now();
-  const nextAt=lastStart+150;
+  const nextAt=lastStart+110;
   if(now<nextAt){timer=setTimeout(drain,Math.ceil(nextAt-now));return}
   // Prefer the visible upper content band, then semantic hierarchy, then gentle variation among peers.
   const band=el=>Math.max(0,Math.floor(el.getBoundingClientRect().top/120));
   candidates.sort((a,b)=>band(a)-band(b)||priority(a)-priority(b)||pending.get(a)-pending.get(b));
   lastStart=now;reveal(candidates[0],true);
-  if(visible.size)timer=setTimeout(drain,150+Math.floor(Math.random()*36));
+  if(visible.size)timer=setTimeout(drain,110+Math.floor(Math.random()*31));
  }
  function schedule(){if(!timer&&visible.size)timer=setTimeout(drain,0)}
  const io=new IntersectionObserver(entries=>{
@@ -58,7 +58,8 @@ function mountOwnerSequentialMotion(root){
  function register(node){
   const candidates=[...(node.matches?.(selectors)?[node]:[]),...(node.querySelectorAll?.(selectors)??[])];
   for(const el of candidates){
-   if(!el.closest(scope)||el.dataset.ownerReveal||el.closest('dialog,.ok-detail,.vp-profile-photo,.vp-heading-actions,[role="alert"],[role="status"]'))continue;
+   if(!el.closest(scope)||el.dataset.ownerReveal||el.closest('dialog,.ok-detail,.vp-profile-photo,.vp-heading-actions,.vp-task-nav,[role="alert"],[role="status"],[aria-live]:not(.vp-register-summary)'))continue;
+   if(el.matches('button,nav,form,label,.vp-overview-filters,.ok-filters')||el.querySelector('button,input,select,textarea,a[href]')){el.dataset.ownerReveal='instant';continue}
    // Never animate a parent and its descendants at the same time.
    const parent=el.parentElement?.closest(selectors);
    if(parent&&parent.closest(scope))continue;
