@@ -2,10 +2,11 @@
 export function firstUseError(form){
  const phone=String(form.get('phone')??'').trim().toLowerCase();
  const password=String(form.get('password')??''),next=String(form.get('new_password')??'');
- const valid=v=>v.length>=12&&new TextEncoder().encode(v).length<=72;
+ const validTemporary=v=>v.length>=12&&new TextEncoder().encode(v).length<=72;
+ const validPersonal=v=>Array.from(v).length>=8&&Array.from(v).length<=64&&new TextEncoder().encode(v).length<=72&&/[a-z]/.test(v)&&/[A-Z]/.test(v)&&/[0-9]/.test(v);
  if(!/^gr-[0-9a-f]{20}$/.test(phone))return 'Vérifiez votre identifiant My NAXA.';
- if(!valid(password))return 'Vérifiez le mot de passe provisoire reçu.';
- if(!valid(next))return 'Le nouveau mot de passe doit contenir au moins 12 caractères et au maximum 72 octets.';
+ if(!validTemporary(password))return 'Vérifiez le mot de passe provisoire reçu.';
+ if(!validPersonal(next))return 'Le nouveau mot de passe doit contenir 8 à 64 caractères, dont une majuscule, une minuscule et un chiffre.';
  if(password===next)return 'Le nouveau mot de passe doit être différent du mot de passe provisoire.';
  if(next!==String(form.get('confirm')??''))return 'Les mots de passe ne correspondent pas.';
  return null;
