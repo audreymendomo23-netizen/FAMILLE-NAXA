@@ -1,0 +1,11 @@
+import React,{useEffect,useRef,useState} from "react";
+import {request} from "./session.mjs";
+type Locale="fr"|"en"|"ff-CM"|"ar";
+const copy={fr:["Langue","Enregistrer la langue","Langue enregistrée.","Impossible d’enregistrer la langue. Réessayez.","Enregistrement…","Préférence enregistrée sur le compte","Modification non enregistrée"],en:["Language","Save language","Language saved.","Unable to save language. Try again.","Saving…","Saved account preference","Unsaved change"],"ff-CM":["Ɗemngal","Danndu ɗemngal","Ɗemngal danndaama.","Ɗemngal danndaaka. Ƴeewto kadi.","Nana dannda…","Cuɓol danndaaɗo e konte","Waylugol danndaaka"],ar:["اللغة","حفظ · اللغة","تم حفظ اللغة.","تعذر حفظ اللغة. حاول مجددًا.","جارٍ الحفظ…","التفضيل المحفوظ في الحساب","تغيير غير محفوظ"]} as const;
+const names={fr:"Français",en:"English","ff-CM":"Fulfulde",ar:"العربية"};
+export function OwnerLocalePreference({locale,savedLocale,onChange,onSaved}:{locale:Locale,savedLocale:Locale,onChange:(v:Locale)=>void,onSaved:(v:Locale)=>void}){
+ const t=copy[locale],[busy,setBusy]=useState(false),[state,setState]=useState<"idle"|"saved"|"error">("idle"),lock=useRef(false),live=useRef(true);
+ useEffect(()=>{live.current=true;return()=>{live.current=false}},[]);
+ async function save(){if(lock.current)return;lock.current=true;setBusy(true);setState("idle");const chosen=locale;try{const r=await request("property_workspace",{operation:"n6_locale_set",input:{locale:chosen}});if(r?.ok!==true||r.data?.locale!==chosen)throw Error("locale not confirmed");onSaved(chosen);if(live.current)setState("saved")}catch{if(live.current)setState("error")}finally{lock.current=false;if(live.current)setBusy(false)}}
+ return <div aria-busy={busy}><label>{t[0]}<select value={locale} disabled={busy} onChange={e=>{setState("idle");onChange(e.target.value as Locale)}}>{Object.entries(names).map(([key,name])=><option key={key} value={key} lang={key}>{name}</option>)}</select></label><p className="vp-module-feedback">{t[5]} : <bdi>{names[savedLocale]}</bdi>{savedLocale!==locale&&<> · {t[6]}</>}</p><button type="button" disabled={busy||savedLocale===locale} onClick={()=>void save()}>{busy?t[4]:t[1]}</button>{state!=="idle"&&<p className="vp-module-feedback" role={state==="error"?"alert":"status"}>{state==="error"?t[3]:t[2]}</p>}</div>
+}

@@ -10,7 +10,7 @@ const tasks:Record<OwnerRoute,Task[]>={
  "loyable-documents":[["loyable-documents","Documents et reçus","Documents and receipts","Ɗerewol e seedeeji","المستندات والإيصالات"],["vp-owner-advanced","Outils documentaires","Document tools","Kuutorɗe ɗerewol","أدوات المستندات"]],
  "loyable-maintenance":[["loyable-maintenance","Incidents","Incidents","Caɗeele","الأعطال","maintenance"],["loyable-maintenance","Missions","Assignments","Golle","المهام","missions"],["loyable-maintenance","Prestataires","Providers","Hokkooɓe golle","مقدمو الخدمات","geo"]],
  "loyable-listings":[["loyable-listings","Mes annonces","My listings","Hollitte am","إعلاناتي","listings"],["loyable-listings","Marketplace","Marketplace","Luumo","السوق","market"]],
- "loyable-collaborators":[["vp-staff-create","Créer un compte","Create account","Sos konte","إنشاء حساب"],["vp-staff-recovery","Récupération","Recovery","Heɓtugol","استعادة الحساب"],["vp-staff-architecture","Sites et droits","Sites and access","Nokkuuji e yamirooje","المواقع والصلاحيات"]],
+ "loyable-collaborators":[["vp-staff-create","Créer un compte","Create account","Sos konte","إنشاء حساب"],["vp-staff-recovery","Récupération","Recovery","Heɓtugol","استعادة الحساب"],["vp-staff-architecture","Sites et droits","Sites and access","Nokkuuji e yamirooje","المواقع والصلاحيات"],["vp-staff-supervision","Supervision des tâches","Task supervision","Ƴeewtagol golle","متابعة المهام"]],
  "loyable-services":[["vp-services-pages","Prestataires","Providers","Hokkooɓe golle","مقدمو الخدمات","geo"],["vp-services-pages","Missions","Assignments","Golle","المهام","missions"],["vp-services-pages","Messages","Messages","Ɓatakuuje","الرسائل","messages"],["vp-services-security","Caméras et sécurité","Cameras and security","Kameraaji e kisal","الكاميرات والأمان","security"]],
  "loyable-assistance":[["loyable-assistance","FAQ","FAQ","Naamne","الأسئلة الشائعة","faq"],["loyable-assistance","Demandes d’aide","Support requests","Ɗaɓɓitanɗe ballal","طلبات الدعم","support"],["loyable-assistance","Notifications","Notifications","Tintinooje","الإشعارات","notifications"],["loyable-assistance","Assistant","Assistant","Ballal","المساعد","assistant"]],
  "loyable-profile":[["vp-profile-identity","Identité et photo","Identity and photo","Innde e natal","الهوية والصورة"],["vp-profile-billing","Abonnement","Subscription","Joɓdi","الاشتراك"],["vp-profile-security","Sécurité","Security","Kisal","الأمان"],["vp-profile-preferences","Préférences","Preferences","Cuɓoraaɗe","التفضيلات"],["vp-profile-tools","Outils","Tools","Kuutorɗe","الأدوات"]]
@@ -20,7 +20,7 @@ export function OwnerTaskNav({route,locale}:{route:OwnerRoute;locale:Locale}){
  const lang={fr:1,en:2,"ff-CM":3,ar:4}[locale] as 1|2|3|4;
  const title={fr:"Accès rapide",en:"Quick access","ff-CM":"Naatgol yaawngol",ar:"وصول سريع"}[locale];
  function jump(id:string,tab?:string){
-  const requested=document.getElementById(id);
+  const requested=document.getElementById(id)??(id==="vp-staff-supervision"?document.getElementById("vp-staff-architecture"):null);
   // Temporary credential disclosure hides other staff actions by design. Never reopen or bypass it.
   const node=requested??(route==="loyable-collaborators"?document.getElementById("loyable-collaborators"):null);
   if(!node||node.closest("[hidden]"))return;

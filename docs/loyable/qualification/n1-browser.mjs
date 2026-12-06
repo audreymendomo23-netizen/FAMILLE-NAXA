@@ -14,14 +14,14 @@ assert.equal(businessField("title","Mon appartement","fr"),"Mon appartement");
 const browser=await chromium.launch({headless:true});
 try{
  const context=await browser.newContext({viewport:{width:360,height:780},serviceWorkers:"block"});
- const page=await context.newPage();const observed=[],propertyOperations=[];let refreshMode="expired",decisionFixture=false,portfolioFailureGate=null;const journalRows=[];let profilePhoto=null;
+ const page=await context.newPage();const observed=[],propertyOperations=[];let refreshMode="expired",decisionFixture=false,portfolioFailureGate=null;const journalRows=[];let profilePhoto=null,fixtureLocale="fr",localeFailure=false,taskFailure=false;
  const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Douala",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());const currentMonth=today.slice(0,7);
  await mkdir("loyable-marketplace-evidence/owner",{recursive:true});
  const session={app_code:"loyable",device_id:"device-test",expires_in:3600,require_password_change:true,account:{member_id:"member-test",organization_id:"org-test",role_code:"owner",display_name:"Propriétaire fixture",active_site_ids:[],accepted_legal_documents:[]}};
  await page.route("**/session/*",async route=>{
   const action=route.request().url().split("/").pop(),body=route.request().postDataJSON();observed.push(action);
   assert.equal(body.app_code,"loyable");assert.equal(body.action,action);
-  if(action==="refresh"){if(refreshMode==="active")return route.fulfill({json:{...session,require_password_change:false}});return route.fulfill({status:refreshMode==="unavailable"?503:401,json:{message:"Session non disponible."}})}
+  if(action==="refresh"){if(refreshMode==="active")return route.fulfill({json:{...session,account:{...session.account,default_locale:fixtureLocale},require_password_change:false}});return route.fulfill({status:refreshMode==="unavailable"?503:401,json:{message:"Session non disponible."}})}
   if(action==="billing_status")return route.fulfill({json:{configured:false,active:false,setup_open:true}});
   if(action==="request_recovery"){assert.equal(body.request_note,"Note test");return route.fulfill({json:{accepted:true}})}
   if(action==="login"){assert.equal(body.identifier,"LY-TEST01");if(body.password!=="fixture-only")return route.fulfill({status:401,json:{message:"Refus"}});return route.fulfill({json:session})}
@@ -43,7 +43,8 @@ try{
    if(body.operation==="n5_listing_list")return route.fulfill({json:{ok:true,data:{rows:[{id:"listing-fixture",title:"Annonce fixture",city:"Douala",state:"draft"}]}}});
    if(body.operation==="architecture_status")return route.fulfill({json:{ok:true,data:{premium_entitled:false,multisite:false,multi_owner:false,multi_associate:false,revision:0}}});
    if(body.operation==="architecture_members")return route.fulfill({json:{ok:true,data:{members:[],sites:[],units:[],buildings:[],grants:[],associate_scopes:[],proofs:[],proof_access:[],hierarchy:[],shares:[],payments:[]}}});
-   if(body.operation==="supervision_tasks")return route.fulfill({json:{ok:true,data:{tasks:[]}}});
+   if(body.operation==="supervision_tasks"){if(taskFailure){taskFailure=false;return route.fulfill({json:{ok:true,data:{rows:[]}}})}return route.fulfill({json:{ok:true,data:{tasks:[]}}})}
+   if(body.operation==="n6_locale_set"){assert.ok(["fr","en","ff-CM","ar"].includes(body.input.locale));assert.deepEqual(Object.keys(body.input),["locale"]);if(localeFailure){localeFailure=false;return route.fulfill({status:503,json:{}})}fixtureLocale=body.input.locale;return route.fulfill({json:{ok:true,data:{locale:fixtureLocale}}})}
    throw Error("unexpected property operation: "+body.operation);
   }
   if(action==="logout")return route.fulfill({json:{signed_out:true}});
@@ -211,6 +212,22 @@ try{
  assert.equal(await page.locator('[data-owner-reveal="pending"],[data-owner-reveal="pending-control"]').count(),0);assert.equal(await page.locator('.vp-owner-count[data-count-state="running"]').count(),0);
  console.log("LOYABLE_OWNER_SEQUENTIAL_MOTION_PASS: four distinct KPI starts, persistent timestamps after scroll, reduced motion");
  // All-route shell matrix: retain existing business assertions above; record each route state.
+ // Focused regression: existing supervision through Collaborateurs; explicit server locale save, error and retry.
+ await page.locator('.market-languages button[lang="fr"]').click();
+ taskFailure=true;await openNav("Collaborateurs");
+ const tasks=page.locator("#vp-staff-supervision");await tasks.getByRole("alert").waitFor();assert.equal(taskFailure,false);
+ await page.getByRole("button",{name:/Supervision des tâches/}).click();
+ await tasks.getByRole("button",{name:"Actualiser",exact:true}).click();
+ await tasks.getByText("Aucune tâche enregistrée.",{exact:true}).waitFor();assert.equal(await tasks.getByRole("alert").count(),0);
+ assert.equal(await page.locator("#vp-staff-supervision").count(),1);
+ await openNav("Mon compte");const pref=page.locator("#vp-profile-preferences");
+ await pref.getByLabel("Langue",{exact:true}).selectOption("ar");assert.equal(await page.locator("html").getAttribute("dir"),"rtl");assert.equal(fixtureLocale,"fr");
+ localeFailure=true;await pref.getByRole("button",{name:"حفظ · اللغة",exact:true}).click();await pref.getByRole("alert").waitFor();assert.equal(fixtureLocale,"fr");
+ await pref.getByRole("button",{name:"حفظ · اللغة",exact:true}).click();await pref.getByText("تم حفظ اللغة.",{exact:true}).waitFor();assert.equal(fixtureLocale,"ar");
+ refreshMode="active";await page.reload();await page.locator(".vp-profile-trigger").waitFor();assert.equal(await page.locator("html").getAttribute("lang"),"ar");
+ await page.locator('.market-languages button[lang="fr"]').click();await pref.getByRole("button",{name:"Enregistrer la langue",exact:true}).click();await pref.getByText("Langue enregistrée.",{exact:true}).waitFor();assert.equal(fixtureLocale,"fr");
+ await openNav("Tableau de bord");
+ console.log("LOYABLE_OWNER_SUPERVISION_LOCALE_PASS: direct task shortcut, malformed recovery, no auto-write, explicit save, failed save retry and reload; synthetic gateway");
  const matrixRoutes=["loyable-overview","loyable-housing","loyable-tenants","loyable-finance","loyable-maintenance","loyable-listings","loyable-documents","loyable-collaborators","loyable-services","loyable-assistance","loyable-profile"];
  await mkdir("loyable-marketplace-evidence/owner/modules",{recursive:true});
  const matrixTheme=page.getByRole("button",{name:"Light / dark",exact:true});
