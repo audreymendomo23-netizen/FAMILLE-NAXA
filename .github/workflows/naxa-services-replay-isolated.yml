@@ -1704,6 +1704,50 @@ jobs:
             assert.ok(!(await success(base+'/rest/v1/rpc/ns_attendance_orphan_candidates',{p_limit:100})).some(x=>x.object_name===orphan));
             const retryCleanup=await cleanup(cleanupRequest(),cleanupEnv,localTransport);assert.equal(retryCleanup.status,200);assert.equal((await retryCleanup.json()).removed_files,0);
             pass('real Storage orphan cleanup: bytes deleted via API, fresh object preserved, disabled and retry verified');
+            // B1-06: schedule the same cleanup contract with actual pg_cron and
+            // pg_net in the disposable stack; no hosted project or scheduler touched.
+            const scheduledOrphan=proofPrefix+'/'+randomUUID()+'.jpg';
+            const uploaded=await fetch(base+'/storage/v1/object/ns-attendance-selfies/'+scheduledOrphan,{method:'POST',headers:{...headers(),'Content-Type':'image/jpeg','x-upsert':'false'},body:jpeg});
+            assert.ok(uploaded.ok);
+            executeBootstrap("begin; set local session_replication_role=replica; update storage.objects set created_at=now()-interval '25 hours',updated_at=now()-interval '25 hours' where bucket_id='ns-attendance-selfies' and name='"+scheduledOrphan+"'; commit;");
+            const psqlScalar=sql=>execFileSync('psql',[process.env.DB_URL,'-X','-v','ON_ERROR_STOP=1','-Atq'],{input:sql,stdio:['pipe','pipe','pipe']}).toString().trim();
+            assert.match(process.env.DB_URL,/^postgresql:\/\/postgres:.*@127\.0\.0\.1:54322\/postgres$/);
+            const containers=execFileSync('docker',['ps','--filter','publish=54322','--format','{{.ID}}'],{encoding:'utf8'}).trim().split(/\s+/);
+            assert.equal(containers.length,1);assert.match(containers[0],/^[a-f0-9]{12,64}$/);
+            const info=JSON.parse(execFileSync('docker',['inspect',containers[0]],{encoding:'utf8'}))[0];
+            assert.ok(String(info.Name).startsWith('/supabase_db_'));
+            const bridges=Object.values(info.NetworkSettings.Networks).map(n=>n.Gateway).filter(Boolean);
+            assert.equal(bridges.length,1);
+            const bridge=bridges[0];assert.match(bridge,/^(?:10\.\d+\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+|192\.168\.\d+\.\d+)$/);
+            let scheduledCalls=0,scheduledResult=null;
+            const worker=http.createServer(async(req,res)=>{
+              try{
+                if(req.url!=='/cleanup'||req.method!=='POST'){res.writeHead(404);res.end();return;}
+                const result=await cleanup(new Request('https://attendance-worker.example.invalid',{method:'POST',headers:{'x-ns-cleanup-secret':String(req.headers['x-ns-cleanup-secret']??'')}}),cleanupEnv,localTransport);
+                const body=await result.text();
+                if(result.ok){scheduledCalls++;scheduledResult=JSON.parse(body);}
+                res.writeHead(result.status,{'Content-Type':'application/json'});res.end(body);
+              }catch{res.writeHead(500);res.end();}
+            });
+            let jobId=null;
+            try{
+              await new Promise((resolve,reject)=>{worker.once('error',reject);worker.listen(0,bridge,resolve);});
+              const port=worker.address().port;assert.ok(Number.isInteger(port));
+              executeBootstrap('create extension if not exists pg_cron; create extension if not exists pg_net;');
+              const cmd="select net.http_post(url := 'http://"+bridge+":"+port+"/cleanup', headers := jsonb_build_object('Content-Type','application/json','x-ns-cleanup-secret','"+secret+"'), body := '{}'::jsonb, timeout_milliseconds := 10000);";
+              jobId=psqlScalar("select cron.schedule('ns-b1-recipe-"+randomUUID()+"','* * * * *',$ns$"+cmd+"$ns$);");
+              assert.match(jobId,/^[0-9]+$/);
+              for(let i=0;i<100&&scheduledCalls===0;i++)await pause(1000);
+              assert.ok(scheduledCalls>=1,'actual pg_cron to pg_net delivery');
+              assert.equal(scheduledResult.removed_files,1);
+              assert.ok(!(await readProof(scheduledOrphan)).ok,'scheduled worker removes aged orphan bytes');
+              const kept=await readProof(fresh);assert.ok(kept.ok);assert.deepEqual(Buffer.from(await kept.arrayBuffer()),jpeg);
+              assert.equal(psqlScalar("select count(*)>0 from cron.job_run_details where jobid="+jobId+" and status='succeeded';"),'t');
+              pass('B1_LOCAL_PG_CRON_CLEANUP_PASS actual scheduler HTTP invocation, expired orphan removed, fresh bytes retained');
+            }finally{
+              try{if(jobId&&/^[0-9]+$/.test(jobId))psqlScalar('select cron.unschedule('+jobId+');');}finally{await new Promise(r=>worker.close(r));}
+            }
+
 
             await act('logout',{device:pendingFixture.device},pendingAuth.access_token);
             pass('Bulk B real stage retry immutable UUID/time, no confirmed clock, foreign/modified/expired/missing GPS denied');
