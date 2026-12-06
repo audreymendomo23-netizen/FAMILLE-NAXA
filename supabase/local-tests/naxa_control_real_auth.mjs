@@ -11,6 +11,8 @@ const u=await adminRequest('/auth/v1/admin/users',{email,password,email_confirm:
 assert.match(u.id,/^[0-9a-f-]{36}$/);
 const bootstrap=()=>execFileSync('psql',[db,'-X','-v','ON_ERROR_STOP=1','-v','operator_uuid='+u.id,'-v','operator_email='+email,'-f','docs/naxa-control/operations/bootstrap-first-support.sql'],{stdio:'pipe'});
 bootstrap();assert.throws(bootstrap);
+// Explicit synthetic scope on the disposable instance only, never a production bootstrap grant.
+execFileSync('psql',[db,'-X','-v','ON_ERROR_STOP=1','-c',"update famille_core.applications set status='active' where code='zipple';insert into naxa_control_private.operator_app_scopes(user_id,app_id) select '"+u.id+"'::uuid,id from famille_core.applications where code='zipple'"],{stdio:'pipe'});
 const client=createControlClient({url:project,key:'sb_publishable_fixture',fetcher:async(url,init)=>{const local=new URL(url.replace(project,base));assert.equal(local.origin,base);const res=await fetch(local,{...init,headers:{...init.headers,apikey:anon}});if(!res.ok){const route=local.pathname.replace(/\/[0-9a-f-]{36}(?=\/|$)/gi,'/:id');let code='unclassified';try{const body=await res.clone().json();const candidate=body?.error_code??body?.code;if(typeof candidate==='string'&&/^[a-z][a-z0-9_]{0,79}$/.test(candidate))code=candidate;}catch{}console.error('CONTROL_LOCAL_HTTP_FAILURE',init.method,route,res.status,code);}return res;}});
 const session=await client.login(email,password);assert.ok(session.enrollmentSecret);
 await assert.rejects(client.dashboard(session.token));
@@ -25,6 +27,12 @@ assert.equal((await visitor('start',message,'Message de recette')).length,1);
 assert.ok((await client.chat(token,'list')).some(t=>t.id===thread));
 assert.equal((await client.chat(token,'reply',thread,randomUUID(),'Réponse agent')).length,2);
 assert.equal((await visitor('read',null,null))[1].body,'Réponse agent');
+const foreign=randomUUID();
+await adminRequest('/rest/v1/rpc/naxa_control_chat_visitor',{p_action:'start',p_thread:foreign,p_token:randomBytes(32).toString('hex'),p_product:'bootik',p_message:randomUUID(),p_body:'Foreign synthetic fixture'});
+assert.ok(!(await client.chat(token,'list')).some(t=>t.id===foreign));
+await assert.rejects(client.chat(token,'read',foreign));
+await assert.rejects(client.chat(token,'reply',foreign,randomUUID(),'Forbidden'));
+console.log('REAL_LOCAL_AUTH_SUPPORT_CHAT_SCOPE_PASS');
 await assert.rejects(client.baCommissions(token));
 await client.logout(token);await assert.rejects(client.dashboard(token));
 console.log('REAL_LOCAL_AUTH_TOTP_ADMIN_BOOTSTRAP_CHAT_PASS');
