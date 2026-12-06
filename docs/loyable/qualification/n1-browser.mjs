@@ -188,6 +188,18 @@ try{
   }
  }
  console.log("LOYABLE_OWNER_176_ROUTE_SHELLS_PASS: 11 routes x 4 locales x 4 viewports; mocked data, shell states only");
+ // Bulk module contract: every direct route panel stays within its own content column;
+ // verify the route's actual visible sections, not the absence of hidden overflow.
+ for(const width of [360,820,1280,1920]){
+  await page.setViewportSize({width,height:800});
+  for(const r of ["loyable-tenants","loyable-documents","loyable-collaborators","loyable-services","loyable-assistance","loyable-profile"]){
+   const link=nav.locator('a[href="#'+r+'"]');if(!await link.isVisible())await nav.locator(".vp-mobile-more").click();await link.click();const content=page.locator('.ok-content[data-owner-route="'+r+'"]');await content.waitFor();const zone=content.locator('#'+r);await zone.waitFor();
+   const layout=await zone.evaluate(el=>{const b=el.getBoundingClientRect();return {display:getComputedStyle(el).display,panels:[...el.children].filter(c=>c.getClientRects().length>0).map(c=>{const d=c.getBoundingClientRect();return d.left>=b.left-1&&d.right<=b.right+1}),overflow:el.scrollWidth>el.clientWidth+1}});
+   assert.equal(layout.display,"grid",r);assert.ok(layout.panels.length>0,r);assert.ok(layout.panels.every(Boolean),r+" panel bounds");assert.equal(layout.overflow,false,r+" local overflow");
+  }
+ }
+ console.log("LOYABLE_BULK_MODULE_LAYOUT_PASS: six secondary routes, four widths, local panel containment");
+
  await lang.getByRole("button",{name:"Français",exact:true}).click();
  await page.setViewportSize({width:1440,height:900});await openNav("Tableau de bord");
  const pilot=page.locator(".vp-pilot-grid"),analysis=pilot.locator(".vp-pilot-analysis"),decision=pilot.locator(".vp-pilot-decisions");

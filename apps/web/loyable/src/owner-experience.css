@@ -383,3 +383,39 @@
  .loyable-shell.owner-private-shell.workspace-shell>.loyable-header .vp-owner-languages button[aria-pressed]{inline-size:32px;min-inline-size:32px;min-block-size:36px;font-size:.69rem}
  .loyable-shell.owner-private-shell.workspace-shell>.loyable-header .header-controls>button{min-inline-size:40px;min-block-size:44px;padding:4px}
 }
+
+/* BULK-VISUAL-01 — owner-only module rhythm; no public, native or server override.
+   Preserve the responsive register and pilot layout contracts above. */
+.loyable-shell.owner-private-shell.workspace-shell .ok-content :is(#loyable-tenants,#loyable-documents,#loyable-collaborators,#loyable-services,#loyable-assistance,#loyable-profile):not([hidden]){display:grid;gap:var(--owner-gap);align-items:start}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content :is(#loyable-tenants,#loyable-documents,#loyable-collaborators,#loyable-services,#loyable-assistance,#loyable-profile):not([hidden])>section{margin-block:0;min-inline-size:0;padding:clamp(12px,1.3vw,18px)}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .b5-hub{padding:clamp(12px,1.3vw,18px)}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .b5-hub>h2{margin:0;font-size:1.13rem;font-weight:750}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .b5-actions{margin-block:8px 12px;border-block-end:1px solid var(--owner-border);padding-block-end:9px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .b5-page>h3{margin-block:10px 4px;font-size:1rem}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .b5-page>p{font-size:.85rem;color:var(--owner-muted);margin-block:4px 10px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .b5-page>.b5-record{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px;align-items:start;padding:10px 0;margin:0;border-block-end:1px solid var(--owner-border);border-radius:0;background:transparent}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .b5-page>.b5-record>p{font-size:.83rem;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .b5-page>.b5-record>p>strong{color:var(--owner-muted);font-weight:650}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .b5-page>.b5-record>:not(p){grid-column:1/-1;min-inline-size:0}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .b5-page>.b5-record>button{justify-self:start}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content :is(.vp-membership-row,.vp-document-row){margin-block:0;padding:10px 0;border:0;border-block-end:1px solid var(--owner-border);border-radius:0;box-shadow:none}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-membership-row>div{flex:1 1 190px;min-inline-size:0}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-membership-row>div>strong{font-size:.9rem}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-document-row>p{font-size:.85rem;font-weight:600}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-offer-comparison>div>article{border-radius:var(--owner-control);min-inline-size:0;display:flex;flex-direction:column;gap:4px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-offer-comparison>div>article>h4{font-size:.84rem;letter-spacing:.04em;margin-block:0 4px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-offer-comparison>div>article>strong{font-size:clamp(1.2rem,1.5vw,1.65rem);line-height:1.2}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-offer-comparison>div>article>button{margin-block-start:auto}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-pilot-analysis .vp-insight>header>h3,.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-decision-centre>header h2{font-size:1.03rem;letter-spacing:-.015em}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-activity-list li strong,.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-register td{font-variant-numeric:tabular-nums}
+@media(min-width:1500px){
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content :is(#loyable-documents,#loyable-services):not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content #loyable-services:not([hidden])>.b5-hub{grid-column:1/-1}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content #loyable-documents:not([hidden])>.vp-property-tools{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content .b5-page>.b5-record{grid-template-columns:minmax(0,1fr);gap:3px}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content .b5-page>.b5-record>button{justify-self:stretch}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-membership-row>button{max-inline-size:100%}
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-offer-comparison>div>article>button{min-block-size:44px}
+}

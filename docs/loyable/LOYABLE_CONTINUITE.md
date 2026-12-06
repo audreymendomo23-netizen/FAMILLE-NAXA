@@ -1,3 +1,18 @@
+# CONTRAT DE CONTINUITÉ LOYABLE — point d'entrée obligatoire (06/12/2026)
+
+**Mandat unique : Principal ERP Software Architect & Design Engineering Director.** Exécution bulk spécialisée, sans changement de rôle ni nouvelle demande d'autorisation pour les tâches incluses dans le mandat. Exclusivement LOYABLE.
+
+- Baseline web immuable : `33d02b470954de18940f4fbefeff4e8964d5d927` ; preview `https://55e51f5a.loyable-r0g.pages.dev` ; run 47633256012 SUCCESS, 23/23 public, responsive register et récupération après 503 prouvés. N0 47633255981 et foundation 47633256008 SUCCESS. Auth/Chromium/native antérieurs f83c4a93 SUCCESS, non transférables automatiquement.
+- Aucune réécriture d'un acquis vert sans démonstration contradictoire ; conserver les tests existants, permissions, données métier, quatre langues, thèmes, routes, QR et offres. Ne jamais affaiblir un test pour obtenir un vert. Tout correctif doit être additif ou justifié par une cause racine.
+- Un lot = audit de l'impact transversal, modifications groupées, preuves par SHA exact, revue des captures, mise à jour de ce registre. Pas de force-push, pas de modification d'une autre application, pas de promotion production ou migration sans mandat distinct.
+- Critères de clôture : CI du candidat exact, 11 routes sur desktop/tablette/mobile, états riches/vides/erreur, FR/EN/FF/AR, thèmes, accessibilité, interactions et fidélité réelle aux vidéos Divan Raj/Ilias Miah ; authentification hébergée et convergence de production distinctes. Le score 72/100 est historique, pas un score actualisé. Ne pas déclarer 100% à partir de données simulées.
+- Reprise : lire cette section avant les anciens historiques, vérifier le head GitHub et les runs ; reprendre le seul lot ouvert sans recommencer le chantier. Maintenir les preuves vertes par identifiant et SHA.
+
+## Lot ouvert BULK-VISUAL-01
+Base qualifiée 33d02b47, head avant lot 9bf41a6bdb3130c2e8dc4256157edf944aeea562. Densification owner-only des registres secondaires B5, lignes de rattachement et documents, hiérarchie des offres, rythme commun des six modules et disposition large à partir de 1500 px ; préservation des composants et des actions. Recette additionnelle de confinement de panneaux sur 6 routes × 4 largeurs, marqueur attendu LOYABLE_BULK_MODULE_LAYOUT_PASS. Nouveau lot atomique CSS + test + continuité ; résultats non établis au moment du commit. Reste : revue visuelle des captures du lot, audit des états authentifiés (blocage antérieur non contourné), traductions et parité native, convergence production. Aucun autre produit modifié.
+
+---
+
 # LOYABLE — Document de continuité produit et technique
 
 > **Gouvernance permanente d'exécution — décision du porteur du 04/12/2026.**
