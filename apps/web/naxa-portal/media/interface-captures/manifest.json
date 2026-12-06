@@ -102,6 +102,25 @@
       "approved": true,
       "reviewArtifact": 16005101656,
       "reviewRun": 47690780669
+    },
+    "loyable": {
+      "file": "media/interface-captures/loyable.webp",
+      "kind": "local-preview",
+      "fixture": true,
+      "view": "owner-dashboard",
+      "source": "FAMILLE-NAXA/apps/web/loyable (dashboard propriétaire)",
+      "revision": "9c70533242d307bcc0410a382eb424f375bc7c2b",
+      "sha256": "b750c15a1d84e959a2ff8e978c88cabd3c00f298af31d80d95408cc281090282",
+      "originalSha256": "27c025c14533ed89be78ad68194690ee2bfc6219ac101e5c5809314ce8229625",
+      "originalBytes": 168363,
+      "captureResolution": "native",
+      "quality": 90,
+      "bytes": 102754,
+      "width": 1920,
+      "height": 1080,
+      "approved": true,
+      "reviewArtifact": 16007260559,
+      "reviewRun": 47694674825
     }
   }
 }
