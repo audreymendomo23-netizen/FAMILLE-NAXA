@@ -66,7 +66,8 @@ export function createControlClient({url,key,fetcher=fetch,managedPasswords=fals
     const state=await rpc('naxa_control_password_status',{},token);
     if(!state||!['temporary','ready','legacy'].includes(state.state)||typeof state.mfa_required!=='boolean')throw Error('MANAGED_PASSWORD_BLOCKED');
     if(state.state==='temporary'){if(!uuid.test(state.generation??''))throw Error('MANAGED_PASSWORD_BLOCKED');return {token,factors:[],passwordGeneration:state.generation};}
-    if(state.state==='ready'&&!state.mfa_required)return {token,factors:[],passwordReady:true};
+    // Legacy operators may enter directly only if the authoritative server policy explicitly permits password-only access.
+    if(['ready','legacy'].includes(state.state)&&state.mfa_required===false)return {token,factors:[],passwordReady:true};
    }
    const user=await authRequest('user','GET',undefined,token);
    if(linkUserId&&user?.id!==linkUserId)throw Error('GOOGLE_ACCESS_DENIED');
