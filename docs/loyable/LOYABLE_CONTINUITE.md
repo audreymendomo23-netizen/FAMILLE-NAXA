@@ -40,7 +40,7 @@ Mandat Localization Engineering Lead, développement seul. Base 152365858d339ec7
 | UX12 Responsive/RTL | Styles présents ; rendu non mesuré |
 | UX13 Motion | Correctif décoratif intégré ; comportement non mesuré |
 | UX14 Décisions | Centre existant préservé ; aucune nouvelle preuve |
-| UX15 Ergonomie | États améliorés sur périmètre ciblé ; autres états historiques à vérifier |
+| UX15 Ergonomie | 🔴 ROUGE — non clôturé : états historiques, récupération et ergonomie exhaustive à compléter ; réception non acquise |
 Réception globale non acquise ; aucune nouvelle note globale. Prochaine étape : compléter les chaînes historiques résiduelles et faire relire le FF/AR, puis qualification uniquement sur mandat. Exclusivité LOYABLE.
 
 ## Reprise prioritaire — correction de l'exhaustivité UI/UX en bulk (06/12/2026)
