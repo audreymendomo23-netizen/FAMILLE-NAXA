@@ -9,6 +9,40 @@
 - Reprise : lire cette section avant les anciens historiques, vérifier le head GitHub et les runs ; reprendre le seul lot ouvert sans recommencer le chantier. Maintenir les preuves vertes par identifiant et SHA.
 
 
+## Reprise prioritaire — harmonisation linguistique et registre des points (06/12/2026)
+Mandat Localization Engineering Lead, développement seul. Base 152365858d339ec73a9487d894ac06ba3649e7fe. Localisation de la présentation propriétaire : 7 pages B5 en Fulfulde (marché, annonces, prestataires, maintenance, missions, messages, caméras), titres, descriptions, champs, options, colonnes et actions ; libellés de suivi maintenance, gestion des annonces et propositions, états des photos, zones communes, comptes associés, échéanciers et justificatifs, moyens de paiement, reçus avance/remboursement/charges/caution/quittance. Valeurs API, permissions et opérations inchangées. Les traductions FF sont des propositions non relues par un locuteur expert ; autres chaînes historiques (dont MaintenanceReview, OwnerTools, documents générés, fallbacks hors propriétaire) non intégralement révisées. Aucun test, recette, build, CI volontaire ni déploiement. Production af28d15e intacte.
+### Statut B01–B09 — intégration distincte de réception
+| Lot | Développement | Réception |
+|---|---|---|
+| B01 KPI | Correction intégrée | Non qualifié visuellement |
+| B02 Composition | Couche commune intégrée | Fidélité vidéo non démontrée |
+| B03 Navigation | 11/11 routes déclarées avec accès rapides | Parcours non exécutés |
+| B04 Composants | Styles communs et spécifiques intégrés | Conformité non mesurée |
+| B05 Responsive | Règles intégrées | 0/704 configurations exécutées |
+| B06 États | Étendus B5, comptes, notifications, assistance, sécurité | Exhaustivité historique non établie |
+| B07 Accessibilité/motion/langues | Corrections code et localisation ciblée intégrées | WCAG, RTL, FF natif non validés |
+| B08 Qualification | Hors mandat de développement | Non exécutée |
+| B09 Audit final | Audit statique antérieur enregistré | Audit visuel et réception non exécutés |
+### Statut UX01–UX15
+| Exigence | Statut de développement / réserve |
+|---|---|
+| UX01 Dashboard | KPI et composition intégrés ; chiffres/visuel non requalifiés |
+| UX02 Navigation | 11 routes, accès rapides intégrés ; interactions non exécutées |
+| UX03 Caméras | Raccourci existant préservé, localisation complétée ; pas de nouvelle recette |
+| UX04 Profil | Ordre DOM corrigé, fonctions existantes préservées ; pas de nouvelle recette |
+| UX05 Patrimoine | Présentation et libellés complétés ; parcours non requalifiés |
+| UX06 Locataires | Accès rapides et styles ; droits inchangés |
+| UX07 Finances | Libellés échéances/encaissement complétés ; exactitude non requalifiée |
+| UX08 Maintenance/annonces | Navigation, états et traductions intégrés ; suivi et publication non requalifiés |
+| UX09 Documents | Libellés reçus complétés ; PDF et exports non requalifiés |
+| UX10 Collaborateurs/services/assistance | Accès rapides, états et libellés intégrés ; contrats inchangés |
+| UX11 Charte | Couche design intégrée ; revue visuelle non exécutée |
+| UX12 Responsive/RTL | Styles présents ; rendu non mesuré |
+| UX13 Motion | Correctif décoratif intégré ; comportement non mesuré |
+| UX14 Décisions | Centre existant préservé ; aucune nouvelle preuve |
+| UX15 Ergonomie | États améliorés sur périmètre ciblé ; autres états historiques à vérifier |
+Réception globale non acquise ; aucune nouvelle note globale. Prochaine étape : compléter les chaînes historiques résiduelles et faire relire le FF/AR, puis qualification uniquement sur mandat. Exclusivité LOYABLE.
+
 ## Reprise prioritaire — correction de l'exhaustivité UI/UX en bulk (06/12/2026)
 Mandat Principal ERP Design System & Interaction Engineering Architect, développement seul. Base a2d24b9c637d978f5ff3422f35add983065c9777. Couverture navigation déclarée 11 routes : maintenance, annonces, collaborateurs, services, assistance ajoutés ; raccourcis des onglets réutilisent exclusivement les boutons de navigation autorisés, sans nouvelle opération métier ; affichage temporaire des secrets collaborateurs respecté. Services : ancres distinctes, y compris parcours caméra. Profil : suppression du placement CSS grid-row forcé, ordre DOM conservé. Motion : file séquentielle conservée, contrôle visible, surbrillance décorative des lignes et animation de barres indépendante avec état seen-control ; reduced-motion et focus préservés. B5 : états initial, chargement, vide, erreur et retour via actualiser ; notifications, support, sécurité et collaborateurs enrichis ; styles dédiés maintenance, annonces, prestataires, messages, aide et comptes. Traductions nouvelles FR/EN/FF/AR ; qualité linguistique FF non validée, anciens fallbacks FR non entièrement traduits. Aucun test, recette, build ou publication demandé/lancé ; commit [skip ci], production af28d15e intacte. Les autres états des modules métier historiques ne sont pas tous réécrits ; réception visuelle, WCAG, fidélité vidéo et exhaustivité réelle non démontrées. Reprendre le SHA correctif pour qualification ultérieure autorisée. Exclusivité LOYABLE.
 
