@@ -144,3 +144,18 @@ Source de référence : [GRILLAD_V1_5.md](../cahiers-des-charges/GRILLAD_V1_5.md
 | REC-39 | Générer point journalier sur service traversant minuit, rejouer et corriger | P | server attendance 146241017700 / read-models 146241018083 | Endpoint daily_list répond ; minuit, correction, idempotence et cron à qualifier. |
 
 Bilan : 6 L, 31 P, 2 C ; 39/39 scénarios référencés, 0 certification commerciale intégrale attribuée ici. Prochain travail : compléter les assertions manquantes, séparer les preuves physiques/hébergées, couvrir les extensions §18–19 et décisions ultérieures (IAM, 72h, sécurité, PDF, sauvegarde), sans réexécuter par principe les acquis. Replay hébergé bloqué (PHONE_PROVIDER_NOT_ENABLED, EDGE_FIXTURES_NOT_CONFIGURED), CI alias 47703616783 encore queued. Ne pas confondre les 39 scénarios avec la totalité du périmètre étendu.
+
+
+## Section 126.20 — Compléments ciblés aux recettes existantes, 07/12/2026 WAT
+Révision b28c0bfa9c637b05b883a0a20fe4693f76a941bd, fichier e2e-local-real/parallel.spec.ts blob f4d420020f8addc61cc017cda8243c32bb98b864. Réemploi des trois scénarios existants, sans création de nouveau runner ni inflation du nombre de tests. Qualification en attente sur [47718114354](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47718114354).
+
+| REC concernées | Complément ajouté | Job de preuve attendu |
+|---|---|---|
+| 01, 33 | cinq familles distinctes, préparation/vente sur chacune, restant 1, CA 6000 et clôture sans écart | catalogue 146299107080 |
+| 05 | événement tarifaire unique, auteur propriétaire, horodatage, ancien/nouveau prix | catalogue 146299107080 |
+| 06 | refus annulation vendeur, stock/caisse/finance inchangés, aucun événement persistant | cash 146299107026 |
+| 07 | restitution du stock, correction CA et caisse, auteur/motif/date d'annulation, rejeu identique | cash 146299107026 |
+| 09 | dépense payée unique après rejeu, auteur et valeur, absence au site B | cash 146299107026 |
+| 20, 25 | vente site A, rapport snapshot B sans vente/article, refus explicite vendeur sur B | manager 146299107104 |
+
+Huit REC partielles ciblées par assertions complémentaires, pas de promotion automatique : 6 L,31 P,2 C conservées jusqu'au résultat terminal et à la lecture des assertions. Réception sur appareils/production et autres réserves restent distinctes. Campagne globale de non-régression 47718114386, Android native 47718114364, émulateur 47718114319, Firebase 47718114377, première connexion Web 47718114325 sur même SHA. Aucun Replay hébergé relancé.
