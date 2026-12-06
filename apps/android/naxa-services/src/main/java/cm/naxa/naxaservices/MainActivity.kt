@@ -384,7 +384,13 @@ private fun NaxaServicesRoot(
         try{
             val access=api.subscriptionAccess(current.accessToken)
             if(session?.accessToken==current.accessToken&&!offlineRestored&&rememberSession)vault.saveOfflineSnapshot(current,access,expected)
-        }catch(c:CancellationException){throw c}catch(_:Exception){}
+        }catch(c:CancellationException){throw c}catch(failure:Exception){
+            // A failed authoritative entitlement check must not leave a previously
+            // issued offline grant usable. Only an actual temporary transport
+            // failure may preserve the existing bounded snapshot.
+            if(!isTemporarySessionFailure(failure)&&session?.accessToken==current.accessToken)
+                vault.invalidateOfflineSnapshot(expected)
+        }
     }
     LaunchedEffect(offlineRestored,session?.refreshToken) {
         while(offlineRestored&&session!=null){
