@@ -33,6 +33,27 @@ assert.ok(!(await client.chat(token,'list')).some(t=>t.id===foreign));
 await assert.rejects(client.chat(token,'read',foreign));
 await assert.rejects(client.chat(token,'reply',foreign,randomUUID(),'Forbidden'));
 console.log('REAL_LOCAL_AUTH_SUPPORT_CHAT_SCOPE_PASS');
+// Real provider-issued token: an explicit territorial restriction must close
+// product-wide data, even if a session remains otherwise valid. Local fixture only.
+const sql=q=>execFileSync('psql',[db,'-X','-v','ON_ERROR_STOP=1','-At','-c',q],{encoding:'utf8'}).trim();
+const zippleApp=sql("select id from famille_core.applications where code='zipple'");
+assert.match(zippleApp,/^[0-9a-f-]{36}$/);
+sql("insert into naxa_control_private.operator_territories(user_id,region_code,territory) values ('"+u.id+"','LT','Douala') on conflict(user_id) do update set region_code=excluded.region_code,territory=excluded.territory");
+try{
+ const limited=await client.dashboard(token);
+ assert.equal(limited.role,'support');
+ for(const key of ['applications','tickets','recoveries'])assert.deepEqual(limited[key],[]);
+ await assert.rejects(client.dashboard(token,zippleApp));
+ assert.deepEqual(await client.chat(token,'list'),[]);
+ await assert.rejects(client.chat(token,'read',thread));
+ await assert.rejects(client.chat(token,'reply',thread,randomUUID(),'Forbidden territorial reply'));
+}finally{
+ sql("update naxa_control_private.operator_territories set region_code='ALL',territory=null where user_id='"+u.id+"'");
+}
+assert.ok((await client.dashboard(token)).applications.some(a=>a.id===zippleApp));
+assert.equal((await client.chat(token,'read',thread)).length,2);
+console.log('REAL_LOCAL_AUTH_SUPPORT_TERRITORY_PASS');
+
 await assert.rejects(client.baCommissions(token));
 await client.logout(token);await assert.rejects(client.dashboard(token));
 console.log('REAL_LOCAL_AUTH_TOTP_ADMIN_BOOTSTRAP_CHAT_PASS');
