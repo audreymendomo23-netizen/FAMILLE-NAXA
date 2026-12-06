@@ -215,3 +215,15 @@
 .loyable-shell.owner-private-shell.workspace-shell .vp-payment-quote dt{font-size:.72rem;color:var(--owner-muted)}
 .loyable-shell.owner-private-shell.workspace-shell .vp-payment-quote dd{margin:5px 0 0;font-weight:700;overflow-wrap:anywhere}
 @media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .vp-decision-summary{grid-template-columns:minmax(0,1fr)}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-pagination span{flex-basis:100%}}
+
+/* Decision journal: compact, RTL-safe, separate from actual execution controls. */
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-journal{margin-block-start:18px;padding-block-start:14px;border-block-start:1px solid var(--owner-border)}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-journal>header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-block-end:8px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-journal h3{font-size:1rem;margin:0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-history article{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border:0;border-block-end:1px solid var(--owner-border);background:transparent;border-radius:0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-history article>div{display:grid;gap:4px;min-inline-size:0;overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-history small{color:var(--owner-muted);font-size:.78rem}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-history article>span{font-size:.78rem;border:1px solid var(--owner-border);border-radius:8px;padding:6px 8px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-actions{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-actions>button{flex:1 1 160px;white-space:normal;min-block-size:44px}
+@media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .vp-decision-history article{align-items:flex-start}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-actions>button{flex-basis:100%}}

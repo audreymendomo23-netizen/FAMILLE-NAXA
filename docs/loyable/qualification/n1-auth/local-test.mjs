@@ -246,6 +246,16 @@ await call("/rest/v1/ly_auth_accounts",{id:n5Publisher,auth_user_id:n5PU.id,logi
 const n5PubLogin=await req("login",{identifier:"LY-N5PUB",password:n5Pw},"",n5PublisherDev);assert.equal(n5PubLogin.status,200);const n5PS=await n5PubLogin.json();
 const n5Pub=(operation,input={})=>n5Req(operation,input,n5PS.access_token,n5PublisherDev);
 const n5Vacant=crypto.randomUUID(),n5BrowserVacant=crypto.randomUUID();await call("/rest/v1/ly_property_unit",{id:n5Vacant,org_id:n5Land,site_id:n5Site,label:"N5 vacant fixture"});await call("/rest/v1/ly_property_unit",{id:n5BrowserVacant,org_id:n5Land,site_id:n5Site,label:"N5 vacant browser fixture"});
+const journalEvent={event_id:crypto.randomUUID(),kind:"unit",record_id:n5Vacant,decision:"approved",site_id:n5Site,record_date:null,amount:null};
+const journalSaved=await n5Own("n6_owner_decision_record",journalEvent);assert.equal(journalSaved.status,200);const journalReceipt=await journalSaved.json();assert.equal(journalReceipt.data.saved,true);assert.deepEqual(await (await n5Own("n6_owner_decision_record",journalEvent)).json(),journalReceipt);
+assert.notEqual((await n5Own("n6_owner_decision_record",{...journalEvent,decision:"dismissed"})).status,200);
+assert.notEqual((await n5Own("n6_owner_decision_record",{...journalEvent,event_id:crypto.randomUUID(),record_id:crypto.randomUUID()})).status,200);
+assert.notEqual((await n5Req("n6_owner_decision_record",journalEvent)).status,200);
+assert.notEqual((await n5Req("n6_owner_decision_history",{},n5OS.access_token,crypto.randomUUID())).status,200);
+assert.notEqual((await n5Req("n6_owner_decision_history",{})).status,200);
+const journalHistory=await n5Own("n6_owner_decision_history",{site_id:n5Site,offset:0});assert.equal(journalHistory.status,200);assert.deepEqual((await journalHistory.json()).data.rows.map(x=>x.event_id),[journalEvent.event_id]);
+assert.notEqual((await n5Own("n6_owner_decision_history",{site_id:crypto.randomUUID(),offset:0})).status,200);
+console.log("LOYABLE_OWNER_DECISION_JOURNAL_HTTP_PASS: append, replay, collision, missing record, role/device/site denial, scoped history");
 const n5List=crypto.randomUUID(), n5Confirm=(data={})=>({event_id:crypto.randomUUID(),confirmed:true,...data});
 const n5Read=["n5_marketplace_search","n5_listing_list","n5_provider_search","n5_maintenance_inbox","n5_mission_list","n5_conversation_list","n5_camera_list"];
 for(const operation of n5Read){const res=await n5Own(operation);assert.equal(res.status,200,operation);assert.ok(Array.isArray((await res.json()).data.rows));assert.notEqual((await n5Req(operation,{},n5OS.access_token,crypto.randomUUID())).status,200,operation+" wrong device")}

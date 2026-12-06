@@ -208,6 +208,9 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
      const scope={p_actor:a.id,p_org:a.org_id,p_device:d.id,p_input:body.input};const result=body.operation==="draft_generate"?await rpc("ly_property_draft_generate",scope):await rpc("ly_property_draft_allowance",{...scope,p_operation:body.operation});
      if(!result)deny();return reply(result.ok===true?200:409,result);
     }
+    if(["n6_owner_decision_history","n6_owner_decision_record"].includes(body.operation)){
+     if(a.role_code!=="owner")deny();const result=await rpc("ly_n6_owner_decision_journal",{p_actor:a.id,p_org:a.org_id,p_device:d.id,p_op:body.operation,p:body.input});if(!result)deny();return reply(200,{ok:true,data:result});
+    }
     if(body.operation.startsWith("n6_")){
      if(a.role_code==="support"){
       const amr=claim(bearer,"amr");if(claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
