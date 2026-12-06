@@ -102,7 +102,12 @@
       "bulk": "B6",
       "kind": "recipe",
       "description": "Demandes confidentialité via support et rôle habilité, pas de transmission de secrets.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B5 real browser support status/category/search/reset independently of persisted satisfaction; privacy reviewer scope, masked queue and idempotent review"
+        }
+      ],
       "complete": false
     },
     {
@@ -110,7 +115,12 @@
       "bulk": "B6",
       "kind": "recipe",
       "description": "Information honnête sur capture, E2EE non revendiqué, copies exportées non rappelables.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B6 real authenticated privacy rights and truthful security notices"
+        }
+      ],
       "complete": false
     },
     {
