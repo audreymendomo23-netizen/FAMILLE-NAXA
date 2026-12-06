@@ -387,3 +387,7 @@ Le benchmark public consulté le 22 novembre 2026 indique notamment Hotelia à p
 ### 4. Éléments toujours non réalisés ou à vérifier
 
 La grille est une décision documentaire, pas une preuve de développement. Le calcul de facture, la photographie des chambres, l'application de l'abonnement mensuel, les paiements, les entitlements et les contrôles d'administration restent à implémenter et tester. La marge réelle et le coût de service doivent être vérifiés avant commercialisation générale. Les quotas techniques, SLA, frais de mise en service et tarifs des extensions restent à formaliser.
+
+
+## Reprise simultanée CAMPUS237 / KIOSKO / NAXA HOTEL — 06 décembre 2026
+Mandat ouvert ; baseline a7fd940877405ce42dde496c0fe0930fcec4761a. Voir [registre de reprise triple](apps/REPRISE_TRIPLE_2026-12-06.md) et les trois continuités propres. Six shells Web/Android vérifiés, non verts métier ; réutilisation ciblée après audit. Aucun déploiement ni migration réelle.
