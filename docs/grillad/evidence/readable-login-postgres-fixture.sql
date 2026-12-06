@@ -541,7 +541,7 @@ rollback;
 -- No real Auth users, passwords, commercial data or external calls.
 grant usage on schema naxa_control_private to service_role;
 do $seed$
-declare actor uuid:='10000000-0000-4000-8000-000000000001'; session uuid:='30000000-0000-4000-8000-000000000001'; req uuid; uid uuid; phone text:='+10000000000'; native text; alias text; n integer;
+declare actor uuid:='90000000-0000-4000-8000-000000000001'; session uuid:='30000000-0000-4000-8000-000000000001'; req uuid; uid uuid; phone text:='+10000000000'; native text; alias text; n integer;
 begin
  insert into famille_core.applications(id,code,status) values(gen_random_uuid(),'grillad','active'),(gen_random_uuid(),'naxa_services','planned');
  insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data) values(actor,'admin@example.invalid',now(),'{"app_code":"naxa-control"}');
@@ -549,18 +549,13 @@ begin
  insert into auth.mfa_amr_claims(session_id,authentication_method,created_at) values(session,'password',now());
  insert into naxa_control_private.operators(user_id,role_code,active) values(actor,'administrator',true);
  for n in 1..2 loop
-  req:=('01234567-89ab-cdef-abcd-0123456789a'||n)::uuid;
-  uid:=('10000000-0000-4000-8000-00000000000'||(n+1)::text)::uuid;
-  -- Change first 20 hexadecimal digits for the second homonym.
-  if n=1 then req:='11234567-89ab-cdef-abcd-0123456789ab';end if;
-  if n=2 then req:='01234567-89ab-cdef-abcd-0123456789ab';uid:='10000000-0000-4000-8000-000000000001';end if;
-  -- Use a distinct operator ID from the fixture handler identity.
-  if n=2 then uid:='20000000-0000-4000-8000-000000000002';end if;
+  if n=1 then req:='11234567-89ab-cdef-abcd-0123456789ab';uid:='20000000-0000-4000-8000-000000000001';
+  else req:='01234567-89ab-cdef-abcd-0123456789ab';uid:='10000000-0000-4000-8000-000000000001';end if;
   native:='gr-'||left(replace(req::text,'-',''),20);
   insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data) values(uid,'grillad-'||left(encode(sha256(convert_to('grillad:internal:'||native,'UTF8')),'hex'),48)||'@accounts.grillad.invalid',now(),jsonb_build_object('grillad_internal',true,'grillad_username',native,'control_client_request',req::text,'grillad_central_phone_hash',encode(sha256(convert_to('grillad:central:'||req::text||':'||phone,'UTF8')),'hex'),'must_change_password',true));
   insert into naxa_control_private.client_provision_requests(id,actor,phone,organization_name,site_name,plan_code,state,target_user) values(req,actor,phone,'Fixture','Site','grillad_access_month','complete',uid);
   alias:=public.naxa_control_assign_client_login_alias('grillad',native,'MENDOMO',actor,session);
-  if alias is distinct from case when n=1 then 'GR-MENDOMO' else 'GR-MENDOMO-2' end then raise exception 'fixture allocation failed';end if;
+  if alias is distinct from (case when n=1 then 'GR-MENDOMO' else 'GR-MENDOMO-2' end) then raise exception 'fixture allocation failed';end if;
  end loop;
 end $seed$;
 set role service_role;
