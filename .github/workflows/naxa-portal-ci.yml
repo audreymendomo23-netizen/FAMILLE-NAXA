@@ -51,11 +51,13 @@ jobs:
       - run: |
           node preview-server.mjs >/tmp/naxa-portal-http.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" node video-reference-test.cjs
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" node browser-test.cjs
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" AXE_SCRIPT="$RUNNER_TEMP/portal-browser/node_modules/axe-core/axe.min.js" node quality-test.cjs
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" node motion-test.cjs
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" node excellence-test.cjs
+          status=0
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" node video-reference-test.cjs || status=1
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" node browser-test.cjs || status=1
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" AXE_SCRIPT="$RUNNER_TEMP/portal-browser/node_modules/axe-core/axe.min.js" node quality-test.cjs || status=1
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" node motion-test.cjs || status=1
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portal-browser/node_modules/playwright" node excellence-test.cjs || status=1
+          exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
