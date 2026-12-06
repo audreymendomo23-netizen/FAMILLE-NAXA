@@ -18,7 +18,7 @@ export function mountBrandCarousel({lang,reduced}){
   function step(direction){const max=track.scrollWidth-track.clientWidth;if(max<=1)return;const first=track.children[0];const stops=[...new Set([...track.children].map(n=>Math.max(0,Math.min(max,n.offsetLeft-first.offsetLeft))).concat(max))];const current=track.scrollLeft;const target=direction>0?(stops.find(n=>n>current+3)??0):([...stops].reverse().find(n=>n<current-3)??max);track.scrollTo({left:target,behavior:blocked()?'instant':'smooth'});}
   function sync(){paint();if(timer!==null){clearInterval(timer);timer=null;}if(!paused&&!blocked()&&!hover&&!focused&&visible&&!document.hidden&&track.scrollWidth>track.clientWidth+1)timer=setInterval(()=>step(1),4200);}
   previous.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));pause.addEventListener('click',()=>{paused=!paused;sync();});
-  const area=track.parentElement;
+  const area=track;
   area.addEventListener('pointerenter',()=>{hover=true;sync();});area.addEventListener('pointerleave',()=>{hover=false;sync();});
   area.addEventListener('focusin',()=>{focused=true;sync();});area.addEventListener('focusout',e=>{focused=area.contains(e.relatedTarget);sync();});
   track.addEventListener('pointerdown',()=>{paused=true;sync();},{passive:true});
