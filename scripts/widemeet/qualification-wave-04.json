@@ -137,7 +137,7 @@
       "markers": [
         {
           "suite": "sfu",
-          "marker": "actual B2 Connect same-account distinct installation, host policy, confirmation, decoded SFU RTP, renewal and revocation"
+          "marker": "B2 product Connect: same-account separate device offer, host policy, confirmation, RTP, renewal and revocation"
         }
       ],
       "complete": false
@@ -150,7 +150,11 @@
       "markers": [
         {
           "suite": "sfu",
-          "marker": "actual B2 display-only SFU receiver decodes video and cannot publish; source retains transport"
+          "marker": "B2 receiver actual decoded SFU video, no publication, revocation and source remains connected (trusted fixture, not product pairing)"
+        },
+        {
+          "suite": "sfu",
+          "marker": "B2 actual Connect source/receiver React UI: QR, confirmation, WSS, decoded video, muted audio, read-only grant, stop and purge"
         }
       ],
       "complete": false
