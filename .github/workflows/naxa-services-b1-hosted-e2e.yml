@@ -1,0 +1,110 @@
+name: NAXA SERVICES — B1 hosted authenticated E2E
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/naxa-services-completion-20261120]
+    paths: [.github/workflows/naxa-services-b1-hosted-e2e.yml]
+permissions:
+  contents: read
+concurrency:
+  group: ns-b1-hosted-e2e
+  cancel-in-progress: false
+jobs:
+  authenticated-web:
+    if: github.ref == 'refs/heads/work/naxa-services-completion-20261120'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check authorized test inputs without revealing values
+        env:
+          NS_E2E_BASE_URL: ${{ vars.NS_E2E_BASE_URL || secrets.NS_E2E_BASE_URL }}
+          NS_E2E_ENVIRONMENT: ${{ vars.NS_E2E_ENVIRONMENT || secrets.NS_E2E_ENVIRONMENT }}
+          NS_E2E_PROMOTER_LOGIN: ${{ secrets.NS_E2E_PROMOTER_LOGIN }}
+          NS_E2E_PROMOTER_PASSWORD: ${{ secrets.NS_E2E_PROMOTER_PASSWORD }}
+        run: |
+          node -e 'const e=process.env; for(const n of ["NS_E2E_BASE_URL","NS_E2E_ENVIRONMENT","NS_E2E_PROMOTER_LOGIN","NS_E2E_PROMOTER_PASSWORD"])if(!e[n]){console.error("MISSING_INPUT "+n);process.exitCode=1} if(e.NS_E2E_BASE_URL&&e.NS_E2E_BASE_URL!=="https://famille-naxa.pages.dev/"){console.error("TARGET_NOT_AUTHORIZED");process.exitCode=1} if(e.NS_E2E_ENVIRONMENT&&e.NS_E2E_ENVIRONMENT!=="production"){console.error("ENVIRONMENT_NOT_AUTHORIZED");process.exitCode=1}'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install pinned browser test dependency
+        run: |
+          mkdir -p "$RUNNER_TEMP/ns-b1"
+          cd "$RUNNER_TEMP/ns-b1"
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Real application login, device list and offline logout
+        env:
+          NS_E2E_BASE_URL: ${{ vars.NS_E2E_BASE_URL || secrets.NS_E2E_BASE_URL }}
+          NS_E2E_PROMOTER_LOGIN: ${{ secrets.NS_E2E_PROMOTER_LOGIN }}
+          NS_E2E_PROMOTER_PASSWORD: ${{ secrets.NS_E2E_PROMOTER_PASSWORD }}
+          NS_E2E_OTHER_TENANT_LOGIN: ${{ secrets.NS_E2E_OTHER_TENANT_LOGIN }}
+          NS_E2E_OTHER_TENANT_PASSWORD: ${{ secrets.NS_E2E_OTHER_TENANT_PASSWORD }}
+        run: |
+          cd "$RUNNER_TEMP/ns-b1"
+          cat > hosted-b1.mjs <<'JS'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          const e=process.env;
+          const origin='https://famille-naxa.pages.dev';
+          const browser=await chromium.launch({headless:true});
+          let stage='start';
+          const contexts=[];
+          async function signIn(login,password){
+            const context=await browser.newContext({locale:'fr-FR',viewport:{width:1440,height:1000}});
+            contexts.push(context);
+            const page=await context.newPage();
+            stage='login-page';
+            await page.goto(e.NS_E2E_BASE_URL,{waitUntil:'domcontentloaded'});
+            assert.equal(new URL(page.url()).origin,origin);
+            await page.locator('input[autocomplete="username"]').fill(login);
+            await page.locator('input[autocomplete="current-password"]').fill(password);
+            assert.equal(new URL(page.url()).origin,origin);
+            await page.getByRole('button',{name:'Se connecter',exact:true}).click();
+            stage='authenticated-workspace';
+            await page.locator('.sync-pill').filter({hasText:/^\s*Connecté\s*$/}).waitFor({timeout:45000});
+            assert.equal(new URL(page.url()).origin,origin);
+            const sites=await page.getByLabel('Point de vente actif').locator('option').evaluateAll(nodes=>nodes.map(n=>n.value));
+            assert.ok(sites.length>0&&sites.every(Boolean));
+            console.log('HOSTED_LOGIN_UI_PASS');
+            return {context,page,sites};
+          }
+          try{
+            const first=await signIn(e.NS_E2E_PROMOTER_LOGIN,e.NS_E2E_PROMOTER_PASSWORD);
+            stage='device-list';
+            await first.page.locator('[data-module-id="security"]').click();
+            await first.page.getByRole('heading',{name:'Mes appareils et sessions',exact:true}).waitFor();
+            await first.page.getByRole('button',{name:'Charger mes appareils',exact:true}).click();
+            await first.page.getByText('Cet appareil',{exact:false}).first().waitFor({timeout:30000});
+            console.log('HOSTED_DEVICE_LIST_UI_PASS');
+            const secondLogin=e.NS_E2E_OTHER_TENANT_LOGIN;
+            const secondPassword=e.NS_E2E_OTHER_TENANT_PASSWORD;
+            if(Boolean(secondLogin)!==Boolean(secondPassword))throw Error('SECOND_ACCOUNT_INCOMPLETE');
+            if(secondLogin&&secondPassword){
+              stage='distinct-test-account';
+              assert.notEqual(secondLogin,e.NS_E2E_PROMOTER_LOGIN);
+              const second=await signIn(secondLogin,secondPassword);
+              stage='site-list-isolation';
+              assert.ok(second.sites.every(site=>!first.sites.includes(site)));
+              console.log('HOSTED_VISIBLE_SITE_LIST_ISOLATION_PASS');
+              await second.page.getByRole('button',{name:/Déconnexion/}).click();
+              await second.page.locator('input[autocomplete="username"]').waitFor();
+            }else console.log('SECOND_ACCOUNT_NOT_CONFIGURED');
+            stage='offline-local-logout';
+            await first.context.setOffline(true);
+            await first.page.getByRole('button',{name:/Déconnexion/}).click();
+            await first.page.locator('input[autocomplete="username"]').waitFor();
+            await first.context.setOffline(false);
+            await first.page.reload({waitUntil:'domcontentloaded'});
+            await first.page.locator('input[autocomplete="username"]').waitFor();
+            assert.equal(await first.page.locator('.sync-pill').count(),0);
+            console.log('HOSTED_OFFLINE_LOCAL_LOGOUT_RELOAD_PASS');
+            console.log('B1_HOSTED_UI_SMOKE_PASS_NOT_FULL_CRITERION');
+          }catch{
+            console.error('HOSTED_UI_SMOKE_FAILED_STAGE '+stage);
+            process.exitCode=1;
+          }finally{
+            for(const c of contexts)await c.close().catch(()=>{});
+            await browser.close();
+          }
+          JS
+          node hosted-b1.mjs
