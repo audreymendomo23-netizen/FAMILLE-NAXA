@@ -1,40 +1,6 @@
 {
   "schema": 1,
   "images": {
-    "loyable": {
-      "file": "media/interface-captures/loyable.webp",
-      "kind": "public-entry",
-      "source": "https://loyable-r0g.pages.dev/marketplace",
-      "revision": null,
-      "sha256": "7693f2c925aad032d08a5af1b2980d64e03601b6c6f5a7e141cb780a774a92af",
-      "originalSha256": "1e65db7cdf3daaae21b1e68eaa25103d869c39f14dbbcbeb473418d3246c5634",
-      "originalBytes": 657511,
-      "captureResolution": "native",
-      "quality": 90,
-      "bytes": 104772,
-      "width": 1920,
-      "height": 1080,
-      "approved": true,
-      "reviewArtifact": 16005101656,
-      "reviewRun": 47690780669
-    },
-    "jobly": {
-      "file": "media/interface-captures/jobly.webp",
-      "kind": "public-entry",
-      "source": "https://jobly-c0651.vercel.app/",
-      "revision": null,
-      "sha256": "db933b561ccf5db09a87d7dca96322910d94f67ab02327a60371e355b947a94c",
-      "originalSha256": "68102ececc9958c2ed0cec25232a3372f3fd5803556283b17278c1dada1987a4",
-      "originalBytes": 2376914,
-      "captureResolution": "native",
-      "quality": 86,
-      "bytes": 232406,
-      "width": 1920,
-      "height": 1080,
-      "approved": true,
-      "reviewArtifact": 16005101656,
-      "reviewRun": 47690780669
-    },
     "widemeet": {
       "file": "media/interface-captures/widemeet.webp",
       "kind": "public-entry",

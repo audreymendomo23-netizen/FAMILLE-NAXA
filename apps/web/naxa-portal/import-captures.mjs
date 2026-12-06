@@ -22,6 +22,7 @@ for(const [slug,sha] of Object.entries(policy.approved)){
  const a=manifest.images[slug],src=join(manifestDir,slug+'.webp'),bytes=await readFile(src),png=await readFile(join(originalDir,slug+'.png'));
  const meta=await sharp(bytes).metadata(),native=await sharp(png).metadata();
  if(!a||a.file!=='media/interface-captures/'+slug+'.webp'||a.sha256!==sha||sha256(bytes)!==sha||bytes.length!==a.bytes||bytes.length>240000||meta.format!=='webp'||meta.width!==1920||meta.height!==1080||a.width!==1920||a.height!==1080||a.captureResolution!=='native'||native.format!=='png'||native.width!==1920||native.height!==1080||sha256(png)!==a.originalSha256||png.length!==a.originalBytes||!Number.isInteger(a.quality)||a.quality<66||a.quality>90)throw Error('Artifact integrity / native Full HD mismatch '+slug);
+ if(['jobly','loyable'].includes(slug)&&(a.kind!=='local-preview'||a.fixture!==true||a.view!==(slug==='jobly'?'offers':'owner-dashboard')))throw Error('Wrong requested interface view '+slug);
  checked.push({slug,src,a});
 }
 for(const {slug,src,a} of checked){await copyFile(src,join(target,slug+'.webp'));current.images[slug]={...a,approved:true,reviewArtifact:policy.artifactId,reviewRun:policy.runId};}

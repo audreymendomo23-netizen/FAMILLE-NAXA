@@ -1,16 +1,7 @@
 {
   "schema": 2,
-  "artifactId": 16005101656,
-  "runId": 47690780669,
-  "approved": {
-    "loyable": "7693f2c925aad032d08a5af1b2980d64e03601b6c6f5a7e141cb780a774a92af",
-    "jobly": "db933b561ccf5db09a87d7dca96322910d94f67ab02327a60371e355b947a94c",
-    "widemeet": "56823f9c61e25e8301e1cd92cd1d47dbbc6de1f9d92369089fe18a06c7aba19e",
-    "grillad": "b2dc2899454f0fa798e608d56a1cd070b195ca4c41621220d1ceb1c63d85b7dd",
-    "zipple": "ce4fb9a73ffbf21ad56f622ecd5365f0e46ac4fd9506d3581fa588f546610400",
-    "naxa-security": "a8ea62488e6235db8ca699db13cc7f51e928e28093e391171f7a4fc2728df937",
-    "bootik": "4f957e555c2d501a74b0e46a99a10ececce28a5f595c2a172c63804191d9598d",
-    "cotiz": "287e370cd538c19002f1d3ba61bc5cc6ac7352520957a79ebbf93391e19bac11"
-  },
-  "note": "Reviewed native 1920x1080 artifact: eight candidates visually acceptable as public/local entry or local navigation only, not authenticated business proof. NAXA rejected (splash), NAXA SERVICES rejected (misframed split screen). Repository métier illustrations now cover every product independently of this optional capture import. FR/EN/AR caption translations corrected after import test regression."
+  "artifactId": null,
+  "runId": null,
+  "approved": {},
+  "note": "Previous six approved captures remain committed. JOBLY login and LOYABLE marketplace withdrawn; replacement captures require visual review of the isolated offers and owner-dashboard views."
 }
