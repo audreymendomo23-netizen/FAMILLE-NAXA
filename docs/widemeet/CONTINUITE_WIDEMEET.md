@@ -596,3 +596,7 @@ Campagne historique [47707069756](https://github.com/audreymendomo23-netizen/FAM
 
 ### 6 décembre 2026 — maintien du candidat terminal et du rapprochement existant
 47707069756 reste COMPLETED/SUCCESS ; recontrôle première page 28 SUCCESS/2 SKIPPED, référence intégrale précédente 34/36 SUCCESS et 2 SKIPPED. Les rapprochements documentaires de la dernière reprise (1 complète/131 partielles associées/137 non associées ; 46 actions) restent distincts de la synthèse CI du SHA 1dd10eb (1/93/175). Aucun nouveau rapprochement ni modification de code ni rejeu WIDEMEET dans cette passe. FCM réel, cible hébergée et conditions individuelles non démontrées restent ouverts. Aucun déploiement.
+
+
+### Reprise — préservation des qualifications et du périmètre
+47707069756 première page 28 SUCCESS/2 SKIPPED, référence intégrale précédente 34 SUCCESS/2 SKIPPED ; aucun nouveau rejeu ou changement de code. Décompte documentaire de reprise 1 complète/131 partielles/137 non associées et 46 actions conservé, distinct des artefacts CI 1/93/175. FCM réel, cible hébergée et conditions individuelles restantes non qualifiés ; aucun contournement de garde ni activation, aucun déploiement. Priorité aux réserves métier plutôt qu'à la répétition des campagnes vertes.
