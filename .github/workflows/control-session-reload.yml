@@ -6,6 +6,8 @@ on:
       - 'apps/web/naxa-control/src/verified-session*'
       - 'apps/web/naxa-control/src/main.tsx'
       - 'apps/web/naxa-control/src/ClientProvisionPanel.tsx'
+      - 'apps/web/naxa-control/src/ProfilePanel.tsx'
+      - 'supabase/local-tests/naxa_control_staff_roles_browser.mjs'
       - 'supabase/local-tests/naxa_control_loyable_unified_browser.mjs'
       - 'supabase/local-tests/naxa_control_reload_browser.mjs'
       - '.github/workflows/control-session-reload.yml'
@@ -41,4 +43,5 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4182/ >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:4182/ >/dev/null
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_reload_browser.mjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_staff_roles_browser.mjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/control-browser/node_modules/playwright" node supabase/local-tests/naxa_control_loyable_unified_browser.mjs
