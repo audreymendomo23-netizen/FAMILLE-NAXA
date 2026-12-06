@@ -11,16 +11,19 @@
 
 ## REGISTRE ACTIF — points fermés et ouverts, relevé du 06/12/2026
 Cette section est le point de reprise opérationnel et prévaut sur les relevés historiques ci-dessous. Candidat applicatif dc4e53aa3d1080ba2ceb56fb76a725c6534d90d1, preview exacte https://48ac9d70.loyable-r0g.pages.dev, run 47685622925 / job 146196380778. Candidat recettes 875d247086969f22263e590a8e7973ddfeb4c85a (pas de modification applicative). Production non promue : dernière preuve historique af28d15e9784d882fb8e98828e75290131a3bb87, run 47675777997 ; état live non revérifié lors de ce relevé. Aucun test nouveau ni mutation métier dans cette passe documentaire.
-### Dernier lot — 4/7 campagnes fermées, 3/7 ouvertes, zéro échec au relevé
+### Dernier lot — 5/7 campagnes fermées, 2/7 ouvertes, zéro échec au relevé
 | Campagne | Statut | Preuve / critère restant |
 |---|---|---|
 | N0 | 🟢 FERMÉE CI | 47690419677 SUCCESS |
 | N6 notifications | 🟢 FERMÉE CI | 47690419669 SUCCESS |
 | B5-B6 technique | 🟢 FERMÉE CI | 47690419671 SUCCESS |
 | NAXA SERVICES bridge | 🟢 FERMÉE CI | 47690419726 SUCCESS, quatre jobs SUCCESS, natif 146211375748 BUILD SUCCESSFUL 19:19:58 UTC |
-| Interconnexions et arabe | 🟡 OUVERTE CI | 47690419678, Web 146211376064 SUCCESS, dix scénarios simulés ; Android 146211375672 IN_PROGRESS, attendre preuve deux scénarios natifs sans skip |
+| Interconnexions et arabe | 🟢 FERMÉE CI | 47690419678 SUCCESS, Web 146211376064 10 scénarios PASS ; Android 146211375672 LOYABLE_AR_INTERCONNECTIONS_NATIVE_PASS 2/2 exécutés, zéro échec/skip, 19:22:12 UTC |
 | Audit visuel hébergé | 🟡 OUVERTE CI | 47690419665, garde 146211375634 SUCCESS, audit 146211464592 IN_PROGRESS ; exiger 176 routes + 352 routes profondes et zéro fail/blocked, transition jour/nuit terminée |
 | E2E hébergé FREE | 🟡 OUVERTE CI | 47690419688 PENDING, concurrence fixture ; exiger exécution sur SHA immuable, aucune fausse validation de création/annulation réelle |
+### Retour utilisateur — annulation d'invitation validée (06/12/2026)
+Le porteur confirme explicitement : « j'ai testé l'annulation d'invitation ca a marché ». Contrôle indépendant Supabase en lecture seule : compte propriétaire actif, FREE, quota utilisé 1/2 (2/2 avant diagnostic), 2 rattachements ended et 2 comptes associés toujours présents ; organisation distincte de la fixture CI. Ne pas confondre ce test réel avec une preuve liée à un SHA/URL précis non communiqué. Aucune mutation effectuée par l'agent. Fermer O08a (annulation) et O08b (place libérée, comptes conservés) ; O08c (création après libération et identifiants utilisables) reste ouvert. Ne pas redemander la recette d'annulation déjà validée.
+
 ### Acquis fermés dans le périmètre exact des preuves
 - Preview dc4e53aa : 704/704 shells sur fixtures (11 routes x 8 largeurs x 4 langues x 2 thèmes), 23/23 public hébergé et identité des actifs. N0, N1, Auth locale, matrice Chromium, N6, B5-B6, bridge et Marketplace SUCCESS sur dc4e53aa ; ces acquis ne prouvent pas la fidélité vidéo ni l'exhaustivité de tous les parcours réels.
 - Supervision et préférence linguistique : marqueur LOYABLE_OWNER_SUPERVISION_LOCALE_PASS ; dix scénarios Web interconnexions/AR PASS 146211376064, dont maintenance et devis, accusés de réception, notifications, caméra sans faux direct, FAQ et restauration de langue. Fermés sur fixture ; réception native/hébergée distincte.
@@ -29,16 +32,16 @@ Cette section est le point de reprise opérationnel et prévaut sur les relevés
 ### Points ouverts de clôture — ne pas confondre absence de preuve et échec logiciel
 | ID | Statut | Reste à faire / preuve exigée |
 |---|---|---|
-| O01 | 🟡 CI ouverte | Android AR 47690419678 ; vérifier 2/2 scénarios natifs réellement exécutés |
+| O01 | 🟢 FERMÉ CI | Android AR 47690419678 SUCCESS ; 2/2 exécutés zéro échec/skip, preuve job 146211375672 |
 | O02 | 🟡 CI ouverte | Audit 47690419665, résultat final, rapport JSON et causes de tout fail/blocked ; contrôler thèmes, routes, accès rapides et détails sans writes |
 | O03 | 🟡 CI ouverte | FREE 47690419688, vérifier quota, rattachements, confidentialité et persistance ; les anciennes invitations synthétiques ne doivent pas être annulées/supprimées automatiquement |
 | O04 | 🔴 Réception ouverte | UX15 : ergonomie exhaustive, états initiaux/vides/chargement/erreur/récupération des modules historiques, action par action ; aucun vert global sur seul shell |
 | O05 | 🔴 Réception ouverte | Fidélité aux vidéos de référence, comparaison visuelle des captures du candidat exact, revue charte et benchmark ; note actualisée distincte du taux CI |
 | O06 | 🔴 Réception ouverte | Relecture humaine native FF/AR, chaînes historiques résiduelles et documents générés ; accessibilité WCAG complète et RTL réel au-delà des contrôles ciblés |
 | O07 | 🔴 Réception ouverte | Panel 5 novices + 5 experts, essais matériels caméra physique et autres périphériques ; retour général positif du porteur ne vaut pas preuve individuelle des 9 critères caméra |
-| O08 | 🔴 Réception ouverte | Annulation effective d'invitation, place libérée et nouvelle création sur fixture jetable autorisée : confirmation UI et quota déjà prouvés antérieurement, mutation réelle non rejouée ; pas de suppression de compte réel |
+| O08 | 🟡 Partiellement fermé | 🟢 O08a annulation réelle confirmée par le porteur ; 🟢 O08b libération effective et conservation des comptes confirmées par lecture SQL agrégée sur organisation propriétaire distincte de fixture CI : FREE actif, 1/2 place utilisée (2/2 avant), 2 rattachements ended, 2 comptes correspondants conservés. 🔴 O08c nouvelle création après libération et remise des identifiants non encore démontrées ; ne pas créer/supprimer sans parcours autorisé. Version/URL testée par porteur non précisée. |
 | O09 | 🔴 Réception ouverte | Réception finale B09/UX01–15, seuil CDC >=95/100 et chaque axe >=90, 100% critères acceptés, zéro P0/P1, revue des réserves ; pas de promotion production sans mandat distinct |
-Règle de reprise : contrôler d'abord O01-O03, récupérer les marqueurs/artefacts et actualiser le registre. Corriger seulement les défauts démontrés, relancer ciblé ; préserver acquis, architecture, données et permissions. Les points O04-O09 restent rouges de clôture, non nécessairement des incidents. Aucun 100% anticipé. Ne pas réutiliser la note historique 72/100 comme note actuelle.
+Règle de reprise : O01 fermé, contrôler d'abord O02-O03, récupérer les marqueurs/artefacts et actualiser le registre. Corriger seulement les défauts démontrés, relancer ciblé ; préserver acquis, architecture, données et permissions. O04-O07 et O09 restent rouges de clôture ; O08a-b fermés, O08c ouvert. Les rouges de réception ne sont pas nécessairement des incidents. Aucun 100% anticipé. Ne pas réutiliser la note historique 72/100 comme note actuelle.
 
 ## Reprise prioritaire — réception partielle des relances (06/12/2026)
 Commit recettes 875d247086969f22263e590a8e7973ddfeb4c85a : N0 47690419677, N6 47690419669 et B5-B6 47690419671 SUCCESS. AR 47690419678 job Web 146211376064 SUCCESS ; marqueur LOYABLE_APPLICATION_FIXTURES_PASS 19:17:30 UTC, dix scénarios validés : récupération supervision, 7 destinations RTL, notifications/archivage/préférences, FAQ, caméras/historique sans faux direct, assistance sans puis avec accusé signé, invitation prestataire signée, locale sauvegardée/restaurée et FR, maintenance suivi/devis/qualité. Android AR 146211375672 IN_PROGRESS. Visuel 47690419665 garde 146211375634 SUCCESS et audit 146211464592 IN_PROGRESS ; bridge 47690419726 dual-schema 146211375506, Web 146211375694, signed-return 146211375740 SUCCESS, natif 146211375748 IN_PROGRESS. FREE 47690419688 PENDING (concurrency fixture). Aucun nouveau FAIL constaté au relevé, quatre campagnes non terminées. Preview applicative dc4e53aa https://48ac9d70.loyable-r0g.pages.dev reste la référence exacte (704 configurations simulées, 23/23 public). Aucun nouveau code applicatif, aucune promotion production, UX15 ROUGE jusqu'à réception exhaustive. Ne pas proclamer 100% avant les conclusions de ces quatre runs ; validations humaines et physiques distinctes.
@@ -87,7 +90,7 @@ Mandat Localization Engineering Lead, développement seul. Base 152365858d339ec7
 | B05 Responsive | 🟢 Intégré | 🟢 704/704 configurations simulées dc4e53aa ; 🟡 contrôle réel O02 |
 | B06 États | 🟢 Corrections ciblées intégrées | 🟢 B5-B6 technique ; 🔴 états historiques exhaustifs O04 |
 | B07 Accessibilité/motion/langues | 🟢 Corrections intégrées | 🟢 motion/RTL ciblés et persistance fixture ; 🟡 thème réel O02 ; 🔴 WCAG/FF natif O06 |
-| B08 Qualification | 🟢 Mandat autorisé et recettes lancées | 🟡 4/7 dernières campagnes fermées ; O01-O03 ouverts |
+| B08 Qualification | 🟢 Mandat autorisé et recettes lancées | 🟡 5/7 dernières campagnes fermées ; O02-O03 ouverts |
 | B09 Audit final | 🟡 Audit en cours | 🔴 Réception O04-O09 ouverte |
 ### Statut UX01–UX15
 | Exigence | Statut de développement / réserve |
@@ -97,11 +100,11 @@ Mandat Localization Engineering Lead, développement seul. Base 152365858d339ec7
 | UX03 Caméras | 🟢 accès direct et inventaire/historique sans faux direct sur fixture ; 🔴 équipement physique |
 | UX04 Profil | 🟢 éditeur photo et préférence linguistique sur fixture ; 🟡 hébergé FREE ; 🔴 réception matérielle |
 | UX05 Patrimoine | 🟢 shell responsive, registre et données fixture ; 🔴 réception exhaustive des parcours réels |
-| UX06 Locataires | 🟢 UI quota et confirmation précédemment qualifiées ; 🟡 FREE dernier candidat ; 🔴 annulation/création effective O08 |
+| UX06 Locataires | 🟢 annulation et libération de place réelles, comptes conservés ; 🟡 FREE dernier candidat ; 🔴 nouvelle création après libération O08c |
 | UX07 Finances | 🟢 KPI/registre fixture, preuves N4 historiques ; 🔴 réception exhaustive réelle |
 | UX08 Maintenance/annonces | 🟢 suivi/devis/qualité fixture et B5-B6 ; 🔴 publication réelle et réception exhaustive |
 | UX09 Documents | 🟢 preuves N3 historiques et shell ; 🔴 revue PDF/exports du candidat exact |
-| UX10 Collaborateurs/services/assistance | 🟢 supervision, assistance et bridge fixture/CI ; 🟡 AR natif ; 🔴 réception réelle exhaustive |
+| UX10 Collaborateurs/services/assistance | 🟢 supervision, assistance, bridge et AR natif CI ; 🔴 réception réelle exhaustive |
 | UX11 Charte | 🟢 intégration ; 🔴 fidélité vidéo et benchmark O05 |
 | UX12 Responsive/RTL | 🟢 704/704 shells, RTL Web fixture ; 🟡 audit réel O02 |
 | UX13 Motion | 🟢 Count Up, diagrammes et séquence sur fixture ; 🟡 contrôle final thème hébergé |
