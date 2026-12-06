@@ -1,0 +1,26 @@
+name: NAXA Portal — existing métier image inventory
+on:
+  push:
+    branches: [work/naxa-portal-video-reference-20261206]
+    paths:
+      - 'apps/web/naxa-portal/review-existing-visuals.mjs'
+      - '.github/workflows/naxa-portal-existing-visuals.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - working-directory: apps/web/naxa-portal
+        run: |
+          npm install --no-audit --no-fund
+          node review-existing-visuals.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: naxa-existing-metier-images
+          path: apps/web/naxa-portal/existing-visual-proof
