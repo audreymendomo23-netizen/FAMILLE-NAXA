@@ -1,4 +1,6 @@
 # Index documentaire
+- [NAXA 360 — continuité canonique et obligations permanentes](naxa360/CONTINUITE.md)
+- [NAXA 360 — audit B0 de capitalisation](naxa360/AUDIT_B0_CAPITALISATION.md)
 - [NAXA 360 — cahier des charges stratégique, fonctionnel et technique V1.0 (baseline validée)](cahiers-des-charges/NAXA_360_V1_0.md)
 - [COTIZ — continuité du projet](cotiz/COTIZ_CONTINUITE.md)
 - [NAXA.CM — cahier des charges du portail V1.0](cahiers-des-charges/NAXA_CM_V1_0.md)
