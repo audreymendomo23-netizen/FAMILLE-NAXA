@@ -88,7 +88,7 @@ grant execute on function public.ns_v1_forward_support_ticket(uuid,uuid,uuid) to
 
 -- Personal confirmed requests: never use the organization-wide cache as ownership proof.
 create function public.ns_v1_my_support_requests(p_org uuid,p_site uuid)
-returns jsonb language plpgsql stable security invoker set search_path='' as $
+returns jsonb language plpgsql stable security invoker set search_path='' as $bridge$
 declare l public.ns_v1_core_org_links%rowtype; a uuid; items jsonb;
 begin
  if auth.uid() is null or public.ns_current_account_id() is null or not public.ns_can_access_site(p_org,p_site) then
@@ -103,12 +103,12 @@ begin
  where q.org_id=p_org and q.site_id=p_site and q.created_by=public.ns_current_member_id(p_org)
  order by q.id limit 100)x;
  return jsonb_build_object('state','linked','requests',items);
-end $;
+end $bridge$;
 revoke all on function public.ns_v1_my_support_requests(uuid,uuid) from public,anon,authenticated;
 grant execute on function public.ns_v1_my_support_requests(uuid,uuid) to authenticated;
 -- Media grants are issued/reviewed by SECURITY, not by Services.
 create function public.ns_v1_security_media_list(p_org uuid,p_site uuid)
-returns jsonb language plpgsql stable security invoker set search_path='' as $
+returns jsonb language plpgsql stable security invoker set search_path='' as $bridge$
 declare l public.ns_v1_security_site_links%rowtype; items jsonb;
 begin
  if auth.uid() is null or public.ns_current_account_id() is null or not public.ns_can_access_site(p_org,p_site) then
@@ -122,11 +122,11 @@ begin
  and g.media='video' and d.kind='camera' and g.request_id is not null and g.revoked_at is null and g.expires_at>now()
  order by g.expires_at limit 100)x;
  return jsonb_build_object('state','linked','grants',items);
-end $;
+end $bridge$;
 revoke all on function public.ns_v1_security_media_list(uuid,uuid) from public,anon,authenticated;
 grant execute on function public.ns_v1_security_media_list(uuid,uuid) to authenticated;
 create function public.ns_v1_security_media_open(p_org uuid,p_site uuid,p_grant uuid)
-returns jsonb language plpgsql security invoker set search_path='' as $
+returns jsonb language plpgsql security invoker set search_path='' as $bridge$
 declare l public.ns_v1_security_site_links%rowtype; g jsonb;
 begin
  if auth.uid() is null or public.ns_current_account_id() is null or not public.ns_can_access_site(p_org,p_site) then
@@ -138,7 +138,7 @@ begin
  g:=public.sec_media_open(l.security_org_id,l.security_site_id,p_grant);
  if g->>'id' is distinct from p_grant::text or g->>'media' is distinct from 'video' then raise exception 'SECURITY_GRANT_DENIED' using errcode='42501';end if;
  return jsonb_build_object('state','authorized','id',p_grant,'device_id',g->'device_id','expires_at',g->'expires_at','playback_url',g->'playback_url');
-end $;
+end $bridge$;
 revoke all on function public.ns_v1_security_media_open(uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function public.ns_v1_security_media_open(uuid,uuid,uuid) to authenticated;
 rollback;
