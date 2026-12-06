@@ -1,5 +1,9 @@
 {
+  "B2-001": "local-wave1-business.test.mjs",
   "B2-002": "local-wave1-business.test.mjs",
+  "B2-005": "local-wave1-business.test.mjs",
+  "B2-006": "local-wave1-business.test.mjs",
+  "B2-007": "local-wave1-business.test.mjs",
   "B2-008": "local-wave1-business.test.mjs",
   "B2-019": "local-wave1-business.test.mjs",
   "B2-022": "local-wave1-business.test.mjs",
@@ -21,6 +25,7 @@
   "B4-004": "local-wave2-business.test.mjs",
   "B4-006": "local-wave2-business.test.mjs",
   "B4-008": "bulk-acceptance.test.mjs",
+  "B4-009": "local-wave1-business.test.mjs",
   "B4-013": "local-wave1-business.test.mjs",
   "B4-014": "local-wave1-business.test.mjs",
   "B4-017": "local-wave2-business.test.mjs",
