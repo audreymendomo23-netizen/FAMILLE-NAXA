@@ -189,7 +189,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/wm-replay"
           cd "$RUNNER_TEMP/wm-replay"
           supabase init
-          # Only the unused fixture mail catcher needs a distinct port; keep API/DB fixed.
+          # Isolate PostgreSQL and the unused fixture mail catcher; retain the fixed loopback API.
           python3 - <<'PY'
           import pathlib, re, socket, tomllib
           path = pathlib.Path("supabase/config.toml")
@@ -210,7 +210,17 @@ jobs:
               raise SystemExit("Expected exactly one isolated mail port")
           result = text[:section.start()] + updated + text[section.end():]
           assert tomllib.loads(result)[name]["port"] == port
+          db = re.search(r"(?ms)^\[db\][ \t]*\n.*?(?=^\[|\Z)", result)
+          if db is None:
+              raise SystemExit("Expected exactly one local database section")
+          db_updated, db_count = re.subn(r"(?m)^port[ \t]*=[ \t]*54322[ \t]*(?:#[^\n]*)?$", "port = 55422", db.group())
+          if db_count != 1:
+              raise SystemExit("Expected the default local database port")
+          result = result[:db.start()] + db_updated + result[db.end():]
+          assert tomllib.loads(result)["db"]["port"] == 55422
+          assert tomllib.loads(result)["api"]["port"] == 54321
           path.write_text(result)
+          print("Isolated fixture database port: 55422")
           print(f"Isolated fixture mail catcher port: {port}")
           PY
           supabase start
@@ -221,7 +231,7 @@ jobs:
           set -euo pipefail
           set -a; source "$RUNNER_TEMP/wm-replay.env"; set +a
           [[ "$API_URL" == http://127.0.0.1:54321 ]] || exit 1
-          [[ "$DB_URL" == postgresql://postgres:*@127.0.0.1:54322/postgres ]] || exit 1
+          [[ "$DB_URL" == postgresql://postgres:*@127.0.0.1:55422/postgres ]] || exit 1
           if ! command -v psql >/dev/null; then
             sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
             sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y postgresql-client
