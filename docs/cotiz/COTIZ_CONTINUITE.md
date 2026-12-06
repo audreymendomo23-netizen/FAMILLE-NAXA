@@ -957,3 +957,7 @@ Constat source : le Web génère un QR à durée une heure mais conserve localem
 
 ### 72.5 — Contrôle de qualification QR, 6 décembre 2026
 [47701170760](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47701170760) sur 4a82753 : 8 jobs queued au dernier relevé, aucun échec ni succès nouveau. Les 9/9 jobs de 3bf9798 restent des preuves historiques de référence. Aucun rejeu supplémentaire, aucun changement du QR ou des règles DRAW en attendant la qualification du delta existant ; registre strict 0 V /42 J /6 R sur 48 lots, B2 37/61 historiques. Aucun déploiement ni activation.
+
+
+### 72.6 — Contrôle de reprise du delta QR, 6 décembre 2026
+[47701170760](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47701170760) sur 4a82753 : 6 IN_PROGRESS, 2 QUEUED sur 8 jobs au relevé, aucun échec observé, aucune nouvelle preuve terminale. Conserver les 9/9 historiques sur 3bf9798 comme référence distincte ; pas de relance redondante ni changement métier supplémentaire avant retour des recettes. Les 48 lots restent 0 V/42 J/6 R, DRAW officiel et raccordements existants ouverts. Aucun déploiement ni migration.
