@@ -768,3 +768,7 @@ Sur 9763c2ed, run 47125815736 : EDGE/caméra verts, API26/35 rouges avant instru
 
 ### 6 décembre 2026 — reprise correctrice du laboratoire Android
 Run 47696843571 terminal : 2 succès EDGE/caméra et 2 échecs API26/35 avant instrumentation. Journaux 146231655834 et 146231655886 : setup-android@v3 demande par défaut le paquet historique tools, introuvable (exit 1). Correctif 83a35104dc32065eff1037399a97313f218c0dd4 : paramètres explicites platform-tools emulator, sans modification des sept tests ni des deux API. [Rejeu 47698035207](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47698035207) queued au contrôle. Aucune validation physique, migration ou publication.
+
+
+### 6 décembre 2026 — clôture ciblée, périmètre gelé
+Run 47698035207 : EDGE et caméra virtuelle SUCCESS ; API26/35 ont franchi Configure Android SDK command-line tools et setup Gradle, prébuild en cours. L'échec d'installation du paquet tools est donc levé sur les deux matrices ; les recettes Android instrumentées restent ouvertes jusqu'aux résultats terminaux. Aucun nouveau workflow ni test ajouté, aucun rejeu redondant. Garder les critères matériels physiques, Auth réelle et qualification hébergée comme réserves distinctes, pas de nouvelles exigences.
