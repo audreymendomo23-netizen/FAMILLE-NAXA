@@ -434,6 +434,21 @@
       "gitBlob": "20a54bcf3fe84567b20d7af1f214159a4cdaef0d",
       "rights": "existing-product-visual-review",
       "native": true
+    },
+    {
+      "id": "cotiz",
+      "product": "cotiz",
+      "kind": "visual",
+      "file": "media/cotiz-metier.jpg",
+      "width": 565,
+      "height": 448,
+      "alt": "Illustration d’une réunion de cotisation collective",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "dd8934b69d9f2dbc55b017bbad2176fd1e83114b",
+      "sourcePath": "7 famille naxa/Les logos/Les logos/Cotiz/téléchargement (1).jfif",
+      "gitBlob": "33a82fe7249a17ced5e31022b1305d29b79a5bdb",
+      "rights": "existing-product-visual-review",
+      "native": true
     }
   ]
 }

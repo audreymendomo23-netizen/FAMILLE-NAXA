@@ -46,6 +46,9 @@ for(const a of media.assets){
  const [width,height]=nativeSize(bytes);if(!width||!height)throw Error('Invalid image size');await mkdir(path.join(dist,'media'),{recursive:true});if(a.kind==='visual'){if(!a.native&&(Math.max(width,height)<1920||Math.min(width,height)<1080))throw Error('Source below Full HD: '+a.id);await copyFile(path.join(root,a.file),path.join(dist,a.file));mediaFiles.set(a.id,{...a,width,height});}else{await copyFile(path.join(root,a.file),path.join(dist,a.file));mediaFiles.set(a.id,{...a,width,height});const slug=a.id.slice(6);if(!/^[a-z0-9-]+$/.test(slug))throw Error('Invalid logo slug');await mkdir(path.join(dist,'media','orbit'),{recursive:true});const thumb='media/orbit/'+slug+'.webp';const dims=await orbitalLogo(sharp,bytes,slug,path.join(dist,thumb));mediaFiles.get(a.id).orbit={file:thumb,width:dims.width,height:dims.height};}
 }
 
+// A product always has a committed métier photo, even if capture import is unavailable.
+for(const p of products){if(mediaFiles.get(p.slug)?.kind!=='visual')throw Error('Missing repository métier image: '+p.slug);}
+
 // User-uploaded institutional hero source, verified independently of product manifest.
 const heroPhoto='media/vecteezy_a-young-woman-with-glasses-her-face-overlaid-with-a-digital_69635272.jpg';const heroBytes=await readFile(path.join(root,heroPhoto));if(createHash('sha1').update('blob '+heroBytes.length+'\0').update(heroBytes).digest('hex')!=='78591a4937f956bda2e5a3853ddcb5ad7b5cbe36')throw Error('Hero source mismatch');await copyFile(path.join(root,heroPhoto),path.join(dist,heroPhoto));
 // Lightweight delivery policy: the approved original is immutable; derive only overweight photos.
