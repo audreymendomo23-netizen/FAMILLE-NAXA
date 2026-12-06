@@ -1033,3 +1033,7 @@ Recontrôle de [47710645785](https://github.com/audreymendomo23-netizen/FAMILLE-
 
 ### 72.20 — consolidation sans reconstruction, 7 décembre 2026
 47713352253 recontrôlé 8/8 SUCCESS. Réserve Web de révocation ciblée déjà fermée par E11 ; pas de nouvelle variante QR ni de rejeu. Priorité aux raccordements du candidat B4–B6 existant après contrôle des portes du CDC, à DRAW officiel et aux qualifications réelles. Lot 05 reste jaune pour échéance native/cible. Registre strict 0 V/42 J/6 R inchangé ; aucun code, migration, activation ou déploiement dans cette passe.
+
+
+### 72.21 — conservation du candidat B1 et priorité aux raccordements
+47713352253 sur 1de34e7 recontrôlé COMPLETED/SUCCESS 8/8. Aucun nouveau scénario QR ni code COTIZ ni rejeu ; preuves existantes préservées. Reprise B4–B6 doit respecter les portes du CDC et l'isolement, pas de transfert de module ni activation anticipée. DRAW officiel, qualification hébergée et échéance native restent ouverts ; registre strict 48 lots 0 V/42 J/6 R inchangé. Aucun déploiement/migration.
