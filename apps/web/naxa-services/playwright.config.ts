@@ -21,6 +21,7 @@ export default defineConfig({
       env: {
         VITE_NAXA_SERVICES_AUTH_URL: "https://naxa-services-e2e.invalid/functions/v1/naxa-services-auth",
         VITE_SUPABASE_ANON_KEY: "naxa-services-e2e-public-anon-key-not-a-secret",
+        VITE_NAXA_SERVICES_SECURITY_MEDIA_ORIGIN: "https://naxa-services-media-e2e.invalid",
       },
     },
     {
