@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createCalculationHandler} from './service.mjs';
+import {createReferenceRepository} from './postgres-reference.mjs';
+const at='2026-12-06T00:00:00.000Z';
+const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8'}).trim();
+const roles={alice:'n360_demo_a',bob:'n360_demo_b',reader:'n360_demo_reader'};
+const tokens={'fixture-a':'alice','fixture-b':'bob','fixture-read':'reader'};
+const authenticate=async token=>Object.hasOwn(tokens,token)?{subject:tokens[token]}:null;
+const handle=createCalculationHandler({authenticate,repository:createReferenceRepository({roles}),clock:()=>new Date(at)});
+const body={type:'target',subjectId:'alice',scope:{organizationId:'org'},asOf:at};
+async function call({tenant='A',token='fixture-a',mode='preview',data=body}={}){const r=await handle(new Request('https://example.test/v1/tenants/'+tenant+'/calculations/'+mode,{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(data)}));return {code:r.status,...await r.json()};}
+let n=0;async function check(name,f){await f();n++;console.log('PASS',name)}
+await check('SQL policy and facts A',async()=>assert.equal((await call()).calculation.achievementBps,'8000'));
+await check('SQL policy and facts B',async()=>assert.equal((await call({tenant:'B',token:'fixture-b',data:{...body,subjectId:'bob'}})).calculation.achievementBps,'4000'));
+await check('cross tenant',async()=>assert.equal((await call({tenant:'B'})).code,403));
+await check('scope denied',async()=>assert.equal((await call({data:{...body,scope:{}}})).code,403));
+await check('subject denied',async()=>assert.equal((await call({data:{...body,subjectId:'bob'}})).code,403));
+await check('read only denied record',async()=>assert.equal((await call({token:'fixture-read',mode:'record',data:{...body,requestId:'r'}})).code,403));
+await check('read only allowed preview',async()=>assert.equal((await call({token:'fixture-read'})).code,200));
+let saved;
+await check('transaction persists result and request',async()=>{saved=await call({mode:'record',data:{...body,requestId:'r1'}});assert.equal(saved.code,201);assert.equal(sql("select count(*) from naxa360_ref.request_ledger"),'1');assert.equal(sql("select result->'calculation'->'result'->>'achievementBps' from naxa360_ref.calculation_snapshot"),'8000');});
+await check('same request replay',async()=>assert.equal((await call({mode:'record',data:{...body,requestId:'r1'}})).snapshotId,saved.snapshotId));
+await check('fingerprint conflict before facts',async()=>assert.equal((await call({mode:'record',data:{...body,asOf:'2026-12-05T00:00:00.000Z',requestId:'r1'}})).code,409));
+await check('simultaneous duplicate requests',async()=>{const data={...body,requestId:'r2'};const r=await Promise.all([call({mode:'record',data}),call({mode:'record',data})]);assert.deepEqual(r.map(x=>x.code).sort(),[200,201]);assert.equal(r[0].snapshotId,r[1].snapshotId);assert.equal(sql("select count(*) from naxa360_ref.request_ledger"),'2');});
+await check('separate tenant same key',async()=>assert.equal((await call({tenant:'B',token:'fixture-b',mode:'record',data:{...body,subjectId:'bob',requestId:'r1'}})).code,201));
+await check('historical replay after source removed',async()=>{sql("delete from naxa360_ref.reference_fact where tenant_id='A'");const r=await call({mode:'record',data:{...body,requestId:'r1'}});assert.equal(r.snapshotId,saved.snapshotId);assert.equal((await call()).status,'DATA_UNAVAILABLE');});
+await check('revoked access blocks historical replay',async()=>{sql("delete from naxa360_ref.membership where tenant_id='A' and db_login='n360_demo_a' and capability='read'");assert.equal((await call({mode:'record',data:{...body,requestId:'r1'}})).code,403);});
+await check('no extra persisted records',async()=>{assert.equal(sql("select count(*) from naxa360_ref.calculation_snapshot"),'3');assert.equal(sql("select count(*) from naxa360_ref.request_ledger"),'3');});
+console.log('NAXA360_TRANSACTION_PASS '+n);

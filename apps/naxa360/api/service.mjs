@@ -31,6 +31,7 @@ export function createCalculationHandler({authenticate,repository,clock=()=>new 
    const principal=await authenticate(bearer[1]);
    if(!principal||!id(principal.subject))return json(401,{status:'UNAUTHENTICATED'});
    const [,tenantId,mode]=match;
+   const execute=async (repository)=>{
    const membership=await repository.membership(principal.subject,tenantId);
    if(!membership||membership.active!==true||membership.actorId!==principal.subject||membership.tenantId!==tenantId||!Array.isArray(membership.grants))return denied();
    if(!(request.headers.get('content-type')||'').toLowerCase().startsWith('application/json'))return json(415,{status:'UNSUPPORTED_MEDIA_TYPE'});
@@ -46,6 +47,13 @@ export function createCalculationHandler({authenticate,repository,clock=()=>new 
    const now=clock();if(!(now instanceof Date)||!Number.isFinite(now.getTime()))return unavailable();
    if(Date.parse(body.asOf)>now.getTime())return json(400,{status:'FUTURE_AS_OF'});
    const query={tenantId,type:body.type,scope:body.scope,subjectId:body.subjectId,asOf:body.asOf};
+   const fingerprint=canonical({type:body.type,scope:body.scope,subjectId:body.subjectId,asOf:body.asOf});
+   if(mode==='record'&&typeof repository.lookupRecord==='function'){
+    const prior=await repository.lookupRecord({tenantId,actorId:principal.subject,requestId:body.requestId,fingerprint});
+    if(prior?.status==='CONFLICT')return json(409,{status:'IDEMPOTENCY_CONFLICT'});
+    if(prior?.status==='REPLAYED'&&id(prior.snapshotId))return json(200,{status:'REPLAYED',snapshotId:prior.snapshotId});
+    if(prior!==null)return unavailable();
+   }
    const policies=await repository.policies(query);
    if(!Array.isArray(policies)||policies.some(p=>p?.tenantId!==tenantId))return unavailable();
    const resolved=resolvePolicy(policies,{tenantId,type:body.type,scope:body.scope,asOf:body.asOf});
@@ -60,12 +68,13 @@ export function createCalculationHandler({authenticate,repository,clock=()=>new 
    if(mode==='preview')return json(200,{status:'PREVIEW',calculation:computed.result,policyId:computed.policyId,policyVersion:computed.policyVersion});
    // Production repository must enforce membership and idempotency atomically on write.
    // Fingerprint binds request identity, not current facts: repeated request returns original snapshot.
-   const fingerprint=canonical({type:body.type,scope:body.scope,subjectId:body.subjectId,asOf:body.asOf});
    const result=await repository.recordOnce({tenantId,actorId:principal.subject,requestId:body.requestId,fingerprint,envelope});
    if(result?.status==='CONFLICT')return json(409,{status:'IDEMPOTENCY_CONFLICT'});
    if(result?.status==='FORBIDDEN')return denied();
    if(!['CREATED','REPLAYED'].includes(result?.status)||!id(result.snapshotId))return unavailable();
    return json(result.status==='CREATED'?201:200,{status:result.status,snapshotId:result.snapshotId});
+   };
+   return typeof repository.withTransaction==='function'?await repository.withTransaction({actorId:principal.subject,tenantId},execute):await execute(repository);
   }catch{return unavailable();}
  };
 }
