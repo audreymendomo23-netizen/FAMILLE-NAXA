@@ -69,7 +69,7 @@ try{
  await page.locator(".owner-rent-copy strong").getByText(/30\s*000\s*FCFA/).waitFor();
  const nav=page.locator(".ok-nav"),board=page.locator(".ok-board");
  const assertPlot=async(expected)=>{const bars=await page.locator(".vp-trend-bar").evaluateAll(els=>els.map(e=>({amount:Number(e.getAttribute("data-amount")),height:e.getBoundingClientRect().height,width:e.getBoundingClientRect().width,fill:getComputedStyle(e).fill,svgHeight:e.ownerSVGElement.getBoundingClientRect().height,selected:e.closest("button").getAttribute("aria-pressed")==="true"})));assert.equal(bars.length,6);assert.equal(bars.reduce((n,b)=>n+b.amount,0),expected);assert.equal(bars.filter(b=>b.selected).length,1);assert.ok(bars.every(b=>b.svgHeight>=70&&b.width>0&&b.fill!=="none"&&b.fill!=="rgba(0, 0, 0, 0)"&&(b.amount>0?b.height>1:b.height===0)));if(expected>0){const peak=Math.max(...bars.map(b=>b.amount));assert.ok(bars.every(b=>Math.abs(b.height-b.svgHeight*b.amount/peak)<1));assert.ok(bars.some(b=>b.amount===peak&&b.height>=70));}};
- const openNav=async(name,exact=true)=>{const link=nav.getByRole("link",{name,exact,includeHidden:true});if(!await link.isVisible())await nav.getByRole("button",{name:"Plus",exact:true}).click();await link.click();return link};
+ const openNav=async(name,exact=true)=>{if(name==="Mon compte"){await page.locator(".vp-profile-trigger").click();const link=page.locator(".vp-profile-popover a");await link.click();await page.locator('.ok-content[data-owner-route="loyable-profile"]').waitFor();await page.waitForFunction(()=>document.querySelector(".vp-profile-popover a")?.getAttribute("aria-current")==="page");return link;}const link=nav.getByRole("link",{name,exact,includeHidden:true});if(!await link.isVisible())await nav.getByRole("button",{name:"Plus",exact:true}).click();await link.click();return link};
  await board.getByRole("heading",{name:"Loyers",exact:true}).waitFor();
  assert.equal(await nav.getByRole("link",{name:"Tableau de bord"}).getAttribute("aria-current"),"page");
  assert.equal(await board.locator(".ok-columns").evaluate(e=>e.classList.contains("ok-list")),true);
@@ -149,7 +149,7 @@ try{
  await listings.getByRole("button",{name:"Tableau",exact:true}).click();
  await listings.locator(".vp-service-item").getByText("Annonce fixture").waitFor();
  assert.equal(await nav.getByRole("link",{name:"Annonces",exact:true,includeHidden:true}).count(),1);
- await nav.getByRole("button",{name:"Plus",exact:true}).click();assert.equal(await nav.getByRole("link").count(),11);await page.keyboard.press("Escape");assert.equal(await nav.getByRole("button",{name:"Plus",exact:true}).getAttribute("aria-expanded"),"false");
+ await nav.getByRole("button",{name:"Plus",exact:true}).click();assert.equal(await nav.getByRole("link").count(),10);await page.keyboard.press("Escape");assert.equal(await nav.getByRole("button",{name:"Plus",exact:true}).getAttribute("aria-expanded"),"false");
  await openNav("Finances",false);
  assert.equal(await page.getByRole("region",{name:"Architecture du patrimoine",includeHidden:true}).count(),0);
  await board.getByRole("heading",{name:"Loyers",exact:true}).waitFor();
@@ -164,7 +164,7 @@ try{
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-blue").trim()),"#082A5D");
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-orange").trim()),"#E89A67");
  const compact=nav.getByRole("button",{name:"Navigation compacte"});await compact.click();assert.equal(await compact.getAttribute("aria-pressed"),"true");
- assert.equal(await nav.getByRole("link").count(),11);await compact.click();
+ assert.equal(await nav.getByRole("link").count(),10);await compact.click();
  const lang=page.locator(".vp-owner-languages");
  for(const [code,title] of [["fr","Tableau de bord"],["en","Dashboard"],["ff-CM","Ƴeewndo"],["ar","لوحة التحكم"]]){
   await lang.getByRole("button",{name:({fr:"Français",en:"English","ff-CM":"Fulfulde",ar:"العربية"})[code],exact:true}).click();await openNav(title,true);
@@ -190,6 +190,7 @@ try{
  const persistent=await page.locator(".vp-metrics>div").evaluateAll(els=>els.map(e=>Number(e.dataset.ownerRevealAt)).sort((a,b)=>a-b));
  assert.deepEqual(persistent,firstReveal,"seen KPI must not restart on reverse scroll");
  await page.emulateMedia({reducedMotion:"reduce"});
+ await page.waitForFunction(()=>!document.querySelector('[data-owner-reveal="pending"]'));
  assert.equal(await page.locator('[data-owner-reveal="pending"]').count(),0);
  console.log("LOYABLE_OWNER_SEQUENTIAL_MOTION_PASS: four distinct KPI starts, persistent timestamps after scroll, reduced motion");
  // All-route shell matrix: retain existing business assertions above; record each route state.
@@ -199,7 +200,7 @@ try{
   await lang.getByRole("button",{name:label,exact:true}).click();
   for(const width of [360,820,1280,1920]){
    await page.setViewportSize({width,height:800});
-   for(const r of matrixRoutes){const link=nav.locator('a[href="#'+r+'"]');if(!await link.isVisible())await nav.locator(".vp-mobile-more").click();await link.click();await page.locator('.ok-content[data-owner-route="'+r+'"]').waitFor();assert.equal(await link.getAttribute("aria-current"),"page");assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),code+" "+width+" "+r+" overflow");assert.ok(await page.locator("#vp-owner-title").isVisible());await page.waitForFunction(()=>window.scrollY<=1);await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));await Promise.allSettled(document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished));});const spacing=await page.locator('.ok-content[data-owner-route="'+r+'"]').evaluate(el=>{const px=(e,p)=>parseFloat(getComputedStyle(e).getPropertyValue(p));const title=el.querySelector(".vp-owner-heading");const panel=el.querySelector("#ok-property-management>section");const visible=e=>e&&e.getClientRects().length>0;const bound=el.getBoundingClientRect();const result={outer:Math.min(px(el,"padding-inline-start"),px(el,"padding-inline-end")),heading:title?px(title,"margin-block-end"):0,width:bound.width,panel:null};if(visible(panel)){const b=panel.getBoundingClientRect(),h=panel.querySelector(":scope>h3"),button=panel.querySelector(":scope>button"),tabs=panel.querySelector(":scope>nav");result.panel={padding:Math.min(px(panel,"padding-inline-start"),px(panel,"padding-inline-end")),contained:b.left>=bound.left-1&&b.right<=bound.right+1,headingGap:h&&button?button.getBoundingClientRect().top-h.getBoundingClientRect().bottom:0,buttonHeight:button?.getBoundingClientRect().height??0,tabsGap:visible(tabs)?px(tabs,"margin-block-start"):null}}return result});assert.ok(spacing.outer>=14&&spacing.heading>=16,code+" "+width+" "+r+" shell breathing room "+JSON.stringify(spacing));if(spacing.panel){assert.ok(spacing.panel.padding>=16&&spacing.panel.contained&&spacing.panel.headingGap>=12&&spacing.panel.buttonHeight>=44,code+" "+width+" "+r+" property spacing "+JSON.stringify(spacing.panel));if(spacing.panel.tabsGap!==null)assert.ok(spacing.panel.tabsGap>=12,code+" "+width+" "+r+" property tab separation");}const intro=page.locator(".vp-b5-intro:visible");for(const node of await intro.all()){const positions=await node.evaluate(el=>({heading:el.querySelector("h3").getBoundingClientRect().bottom,description:el.querySelector("p").getBoundingClientRect().top}));assert.ok(positions.description>=positions.heading+4,code+" "+width+" "+r+" heading/description overlap");}await page.screenshot({path:"loyable-marketplace-evidence/owner/modules/"+code+"-"+width+"-"+r+".png",animations:"disabled"});}
+   for(const r of matrixRoutes){const link=r==="loyable-profile"?page.locator(".vp-profile-popover a"):nav.locator('a[href="#'+r+'"]');if(r==="loyable-profile"){await page.locator(".vp-profile-trigger").click();}else if(!await link.isVisible())await nav.locator(".vp-mobile-more").click();await link.click();await page.locator('.ok-content[data-owner-route="'+r+'"]').waitFor();await page.waitForFunction(r=>document.querySelector(`a[href="#${r}"]`)?.getAttribute("aria-current")==="page",r);assert.equal(await link.getAttribute("aria-current"),"page");assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),code+" "+width+" "+r+" overflow");assert.ok(await page.locator("#vp-owner-title").isVisible());await page.waitForFunction(()=>window.scrollY<=1);await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));await Promise.allSettled(document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished));});const spacing=await page.locator('.ok-content[data-owner-route="'+r+'"]').evaluate(el=>{const px=(e,p)=>parseFloat(getComputedStyle(e).getPropertyValue(p));const title=el.querySelector(".vp-owner-heading");const panel=el.querySelector("#ok-property-management>section");const visible=e=>e&&e.getClientRects().length>0;const bound=el.getBoundingClientRect();const result={outer:Math.min(px(el,"padding-inline-start"),px(el,"padding-inline-end")),heading:title?px(title,"margin-block-end"):0,width:bound.width,panel:null};if(visible(panel)){const b=panel.getBoundingClientRect(),h=panel.querySelector(":scope>h3"),button=panel.querySelector(":scope>button"),tabs=panel.querySelector(":scope>nav");result.panel={padding:Math.min(px(panel,"padding-inline-start"),px(panel,"padding-inline-end")),contained:b.left>=bound.left-1&&b.right<=bound.right+1,headingGap:h&&button?button.getBoundingClientRect().top-h.getBoundingClientRect().bottom:0,buttonHeight:button?.getBoundingClientRect().height??0,tabsGap:visible(tabs)?px(tabs,"margin-block-start"):null}}return result});assert.ok(spacing.outer>=14&&spacing.heading>=16,code+" "+width+" "+r+" shell breathing room "+JSON.stringify(spacing));if(spacing.panel){assert.ok(spacing.panel.padding>=16&&spacing.panel.contained&&spacing.panel.headingGap>=12&&spacing.panel.buttonHeight>=44,code+" "+width+" "+r+" property spacing "+JSON.stringify(spacing.panel));if(spacing.panel.tabsGap!==null)assert.ok(spacing.panel.tabsGap>=12,code+" "+width+" "+r+" property tab separation");}const intro=page.locator(".vp-b5-intro:visible");for(const node of await intro.all()){const positions=await node.evaluate(el=>({heading:el.querySelector("h3").getBoundingClientRect().bottom,description:el.querySelector("p").getBoundingClientRect().top}));assert.ok(positions.description>=positions.heading+4,code+" "+width+" "+r+" heading/description overlap");}await page.screenshot({path:"loyable-marketplace-evidence/owner/modules/"+code+"-"+width+"-"+r+".png",animations:"disabled"});}
   }
  }
  console.log("LOYABLE_OWNER_176_ROUTE_SHELLS_PASS: 11 routes x 4 locales x 4 viewports; mocked data, shell states only");
@@ -209,7 +210,7 @@ try{
  for(const width of [360,820,1280,1920]){
   await page.setViewportSize({width,height:800});
   for(const r of ["loyable-tenants","loyable-documents","loyable-collaborators","loyable-services","loyable-assistance","loyable-profile"]){
-   const link=nav.locator('a[href="#'+r+'"]');if(!await link.isVisible())await nav.locator(".vp-mobile-more").click();await link.click();const content=page.locator('.ok-content[data-owner-route="'+r+'"]');await content.waitFor();const zone=content.locator('#'+r);await zone.waitFor();
+   const link=r==="loyable-profile"?page.locator(".vp-profile-popover a"):nav.locator('a[href="#'+r+'"]');if(r==="loyable-profile"){await page.locator(".vp-profile-trigger").click();}else if(!await link.isVisible())await nav.locator(".vp-mobile-more").click();await link.click();const content=page.locator('.ok-content[data-owner-route="'+r+'"]');await content.waitFor();const zone=content.locator('#'+r);await zone.waitFor();
    const layout=await zone.evaluate(el=>{const b=el.getBoundingClientRect();return {display:getComputedStyle(el).display,panels:[...el.children].filter(c=>c.getClientRects().length>0).map(c=>{const d=c.getBoundingClientRect();return d.left>=b.left-1&&d.right<=b.right+1}),overflow:el.scrollWidth>el.clientWidth+1}});
    assert.equal(layout.display,"grid",r);assert.ok(layout.panels.length>0,r);assert.ok(layout.panels.every(Boolean),r+" panel bounds");assert.equal(layout.overflow,false,r+" local overflow");
   }
@@ -262,11 +263,11 @@ try{
  refreshMode="active";await page.getByRole("button",{name:"Réessayer",exact:true}).click();
  await nav.getByRole("link",{name:"Finances",exact:false}).waitFor();
  assert.equal(await nav.getByRole("link",{name:"Finances",exact:false}).getAttribute("aria-current"),"page");
- const logout=page.locator(".loyable-header").getByRole("button",{name:"Se déconnecter",exact:true});
- assert.equal(await page.getByRole("button",{name:"Se déconnecter",exact:true}).count(),1);
+ const logout=page.locator(".loyable-header").getByRole("button",{name:"Se déconnecter",exact:true,includeHidden:true});const profileTrigger=page.locator(".vp-profile-trigger");
+ assert.equal(await page.getByRole("button",{name:"Se déconnecter",exact:true,includeHidden:true}).count(),1);assert.equal(await nav.locator('a[href="#loyable-profile"]').count(),0);await profileTrigger.click();await logout.waitFor();await page.keyboard.press("Escape");assert.equal(await profileTrigger.getAttribute("aria-expanded"),"false");
  for(const width of [360,1280]){
   await page.setViewportSize({width,height:600});
-  assert.ok(await logout.isVisible());
+  assert.ok(await profileTrigger.isVisible());
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.equal(await page.locator(".loyable-header").evaluate(e=>getComputedStyle(e).position),"sticky");
   assert.equal(await page.locator(".loyable-header").evaluate(e=>getComputedStyle(e).backgroundImage),"none");
@@ -280,11 +281,11 @@ try{
   await page.evaluate(()=>window.scrollTo(0,0));
 
   const delta=await page.evaluate(()=>{window.scrollTo(0,250);return window.scrollY});
-  if(delta>80){const box=await logout.boundingBox();assert.ok(box&&box.y>=0&&box.y+box.height<=105)}
+  if(delta>80){const box=await profileTrigger.boundingBox();assert.ok(box&&box.y>=0&&box.y+box.height<=105)}
  }
  await page.setViewportSize({width:1280,height:800});
  refreshMode="expired";
- await logout.click();
+ await profileTrigger.click();await logout.click();
  await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
  assert.ok(await page.evaluate(()=>!Object.keys(localStorage).some(k=>/token|password|refresh/i.test(k))));
  await page.setViewportSize({width:1280,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

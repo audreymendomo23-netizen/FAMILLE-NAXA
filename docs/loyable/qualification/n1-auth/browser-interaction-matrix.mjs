@@ -84,8 +84,8 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
  async function tabs(p,role){
   if(role==="owner"){
    const nav=p.locator(".ok-nav"),links=nav.locator(":scope > a");
-   assert.equal(await nav.count(),1);assert.equal(await links.count(),11,"Owner routes");
-   return Array.from({length:11},(_,i)=>({group:"owner",selector:".ok-nav",i}));
+   assert.equal(await nav.count(),1);assert.equal(await links.count(),10,"Owner business routes");assert.equal(await p.locator(".vp-profile-trigger").count(),1);
+   return [...Array.from({length:10},(_,i)=>({group:"owner",selector:".ok-nav",i})),{group:"owner-profile",selector:".vp-profile-menu",i:0}];
   }
   const groups=[["transverse","main section[dir][lang] > nav"],["business",".b5-hub[aria-label] > nav"]];
   const result=[];
@@ -101,6 +101,7 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
   return result;
  }
  async function activate(p,t){
+  if(t.group==="owner-profile"){await p.locator(".vp-profile-trigger").click();const link=p.locator(".vp-profile-popover a");await link.click();await p.locator('.ok-content[data-owner-route="loyable-profile"]').waitFor();await p.waitForFunction(()=>document.querySelector(".vp-profile-popover a")?.getAttribute("aria-current")==="page");assert.equal(await p.locator("#vp-owner-title").innerText(),await link.getAttribute("aria-label"));return;}
   if(t.group==="owner"){
    const nav=p.locator(t.selector),link=nav.locator(":scope > a").nth(t.i);await link.waitFor({state:"attached"});const href=await link.getAttribute("href");assert.ok(href?.startsWith("#loyable-"));
    const more=nav.locator(".vp-mobile-more");const opened=!await link.isVisible();if(opened){await more.waitFor({state:"visible"});assert.equal(await more.getAttribute("aria-expanded"),"false","Hidden owner route must be reachable through the closed mobile menu");await more.click();assert.equal(await more.getAttribute("aria-expanded"),"true");}
@@ -161,7 +162,7 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
      await record(prefix+"/pair/"+from.group+from.i+"/"+to.group+to.i,"menu-transition",async()=>{const before=errors.length;await activate(p,from);await activate(p,to);assert.equal(errors.length,before)});
     }
    }
-   await record(role+"/logout","real-auth",async()=>{await p.getByRole("button",{name:authCopy.ar.sign_out,exact:true}).click();await p.getByLabel(authCopy.ar.login_identifier,{exact:true}).waitFor();assert.ok(!(await cx.cookies()).some(c=>c.name==="__Host-ly-access"))});
+   await record(role+"/logout","real-auth",async()=>{if(role==="owner")await p.locator(".vp-profile-trigger").click();await p.getByRole("button",{name:authCopy.ar.sign_out,exact:true}).click();await p.getByLabel(authCopy.ar.login_identifier,{exact:true}).waitFor();assert.ok(!(await cx.cookies()).some(c=>c.name==="__Host-ly-access"))});
    await record(role+"/page-errors","runtime",()=>assert.deepEqual(errors,[]));
   }finally{await cx.close()}
  }

@@ -5,7 +5,7 @@ import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {resolve,extname,sep} from "node:path";
 import {chromium} from "playwright";
 import {handleBrowserSession} from "../../../../apps/web/loyable/src/session-bridge.mjs";
-async function selectOwnerRoute(page,route){const nav=page.locator(".ok-nav");const link=nav.locator(`a[href="#${route}"]`);if(!await link.isVisible())await nav.locator(".vp-mobile-more").click();await link.click();}
+async function selectOwnerRoute(page,route){if(route==="loyable-profile"){await page.locator(".vp-profile-trigger").click();await page.locator(".vp-profile-popover a").click();await page.locator('.ok-content[data-owner-route="loyable-profile"]').waitFor();return}const nav=page.locator(".ok-nav");const link=nav.locator(`a[href="#${route}"]`);if(!await link.isVisible())await nav.locator(".vp-mobile-more").click();await link.click();}
 export async function launchRealBrowserJourney({handler,anonKey,identifier,password,ownerIdentifier,ownerPassword,activateTenantFixture,propertyFixture,arcFixture,n5Fixture,matrixAccounts}){
  const root=resolve("apps/web/loyable/dist");
  const mime={".js":"text/javascript",".css":"text/css",".html":"text/html; charset=utf-8",".jpg":"image/jpeg",".webmanifest":"application/manifest+json",".png":"image/png"};
@@ -136,7 +136,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   const sessionCookies=(await context.cookies()).filter(c=>c.name.startsWith("__Host-ly-"));assert.equal(sessionCookies.length,4);assert.ok(sessionCookies.every(c=>c.httpOnly&&c.secure&&c.sameSite==="Strict"));
   assert.ok(await page.evaluate(()=>!document.cookie.includes("__Host-ly-")&&!Object.keys(localStorage).some(k=>/token|password|refresh/i.test(k))));
   await page.reload();await page.getByRole("heading",{name:"Espace responsable",level:2,exact:true}).waitFor();
-  const logoutResponse=page.waitForResponse(r=>new URL(r.url()).pathname==="/session/logout"&&r.request().method()==="POST");await page.getByRole("button",{name:"Se déconnecter"}).click();assert.equal((await logoutResponse).status(),200);await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();assert.equal((await context.cookies()).filter(c=>c.name.startsWith("__Host-ly-")).length,0);
+  const logoutResponse=page.waitForResponse(r=>new URL(r.url()).pathname==="/session/logout"&&r.request().method()==="POST");if(await page.locator(".vp-profile-trigger").isVisible())await page.locator(".vp-profile-trigger").click();await page.getByRole("button",{name:"Se déconnecter"}).click();assert.equal((await logoutResponse).status(),200);await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();assert.equal((await context.cookies()).filter(c=>c.name.startsWith("__Host-ly-")).length,0);
   await page.reload();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();assert.equal((await context.cookies()).filter(c=>c.name.startsWith("__Host-ly-")).length,0);
   await page.getByLabel("Identifiant LOYABLE").fill(ownerIdentifier);await page.getByLabel("Mot de passe",{exact:true}).fill(ownerPassword);await page.getByRole("button",{name:"Se connecter",exact:true}).click();
   await page.getByRole("heading",{name:"Espace bailleur"}).waitFor();
@@ -236,7 +236,7 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   await landlordQr.getByRole("button",{name:"Désactiver le QR",exact:true}).click();await landlordQr.getByRole("button",{name:"Désactiver le QR",exact:true}).last().click();await landlordQr.getByText("QR non généré ou désactivé",{exact:true}).waitFor();assert.equal(await landlordQr.getByRole("link",{name:"Télécharger le sticker (PDF)"}).count(),0);
   console.log("LOYABLE_QR_LIFECYCLE_AND_DECLINE_PASS: reinvite, decline, clipboard, cancel rotation, rotate, revoke");
   console.log("LOYABLE_TENANT_UNIVERSAL_BROWSER_PASS: public QR, personal sign-in, acceptance and ended relation preserve account");
-  await page.getByRole("button",{name:"Se déconnecter"}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
+  if(await page.locator(".vp-profile-trigger").isVisible())await page.locator(".vp-profile-trigger").click();await page.getByRole("button",{name:"Se déconnecter"}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();
   if(propertyFixture){
    const pc=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:"block",viewport:{width:390,height:844}});
    const p=await pc.newPage();await p.goto("https://127.0.0.1:4443/");
