@@ -20,7 +20,7 @@
     <string name="change_password_title">Reenu konte maa</string>
     <string name="change_password_explainer">Waylu finnde arande hade naatugol.</string>
     <string name="current_password">Finnde jooni</string>
-    <string name="new_password">Finnde hesere (binndi sappo walla ɓuri)</string>
+    <string name="new_password">Finnde hesere (binndi jeetati walla ɓuri)</string>
     <string name="confirm_password">Tabbitin finnde hesere</string>
     <string name="save_password">Danndu finnde hesere</string>
     <string name="dashboard_greeting">Jam, %1$s</string>
