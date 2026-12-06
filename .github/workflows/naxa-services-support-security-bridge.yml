@@ -63,7 +63,7 @@ jobs:
           done
           psql -v ON_ERROR_STOP=1 -f supabase/drafts/0001_famille_core_proposed.sql
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/0002_famille_core_rls.sql
-          for name in backend operations attendance module-requests module-review service-execution integration-boundary field-operations media-issue media-manage; do
+          for name in backend operations attendance module-requests module-review service-execution integration-boundary field-operations gateway-ingest trust-services safety-source media-issue diagnostic-correlation livecare case-report erp-execution visitor-pass audit-timeline activity-notifications extended-report audit-page audit-access audit-export audit-retention business-catalog control-environment media-manage; do
             psql -v ON_ERROR_STOP=1 -f "security-donor/docs/naxa-security/contracts/$name-candidate.sql"
           done
       - name: Verify bridge and permissions using synthetic fixtures

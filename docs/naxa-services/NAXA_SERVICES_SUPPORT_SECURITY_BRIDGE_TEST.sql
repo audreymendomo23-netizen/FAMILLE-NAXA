@@ -56,6 +56,7 @@ begin
  if jsonb_array_length(media->'grants') is distinct from 1 or media::text like '%https://%' then raise exception 'Media grant list or privacy failed';end if;
  media:=public.ns_v1_security_media_open('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','93000000-0000-4000-8000-000000000001');
  if media->>'state' is distinct from 'authorized' or media->>'playback_url' is distinct from 'https://media.example.invalid/security/media/fixture_video_12345678' then raise exception 'Donor media opening failed';end if;
+ if not exists(select 1 from public.sec_access_audit where operation='media_open_authorized' and object_id='93000000-0000-4000-8000-000000000001' and actor_id=auth.uid()) then raise exception 'Missing donor audit trace';end if;
  begin
   perform public.ns_v1_security_media_open('20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000002','93000000-0000-4000-8000-000000000001');raise exception 'Cross-site media accepted';
  exception when insufficient_privilege then null;end;
