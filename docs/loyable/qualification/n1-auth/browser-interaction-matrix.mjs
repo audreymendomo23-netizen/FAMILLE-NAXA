@@ -8,7 +8,7 @@ import {operations} from "./interaction-matrix.mjs";
 const root=resolve("apps/web/loyable/src"),q=resolve("docs/loyable/qualification");
 const roles=["public","owner","manager","associate","concierge","tenant","publisher","support"];
 const locales=["fr","en","ff-CM","ar"],sizes=[{width:390,height:844},{width:768,height:1024},{width:1440,height:900}],themes=["light","dark"];
-const titles={fr:["Espace bailleur","Espace responsable","Espace associé","Espace concierge","Espace locataire","Publication immobilière","Assistance"],en:["Landlord workspace","Manager workspace","Associate workspace","Caretaker workspace","Tenant workspace","Property listings","Support"],"ff-CM":["Nokkuure joom suudu","Nokkuure hooreejo","Nokkuure renndiiɗo","Nokkuure reenooɗo","Nokkuure jooɗiiɗo","Hollude suudu","Ballal"],ar:["مساحة المؤجر","مساحة المسؤول","مساحة الشريك","مساحة المشرف","مساحة المستأجر","الإعلانات العقارية","الدعم"]};
+const titles={fr:["Espace propriétaire","Espace responsable","Espace associé","Espace concierge","Espace locataire","Publication immobilière","Assistance"],en:["Landlord workspace","Manager workspace","Associate workspace","Caretaker workspace","Tenant workspace","Property listings","Support"],"ff-CM":["Nokkuure joom suudu","Nokkuure hooreejo","Nokkuure renndiiɗo","Nokkuure reenooɗo","Nokkuure jooɗiiɗo","Hollude suudu","Ballal"],ar:["مساحة المؤجر","مساحة المسؤول","مساحة الشريك","مساحة المشرف","مساحة المستأجر","الإعلانات العقارية","الدعم"]};
 const quoteList=s=>[...s.matchAll(/["']([a-z][a-z0-9_]*)["']/g)].map(x=>x[1]);
 const unique=a=>[...new Set(a)].sort();
 async function inventory(){

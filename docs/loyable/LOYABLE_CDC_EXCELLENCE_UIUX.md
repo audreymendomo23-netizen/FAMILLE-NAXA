@@ -15,10 +15,10 @@ Autonomie permanente sur arbitrages UI/UX, choix des composants, priorisation, c
 ## 3. Exigences de réception
 | ID | Exigence | Priorité |
 |---|---|---|
-| UX01 | Dashboard : contexte, salutation, filtres site/période, KPI réels définis, tendances, alertes, priorités et enregistrements exacts ; zéro distinct d'inconnu/erreur. | P0 |
+| UX01 | Dashboard : contexte, intitulé fixe Espace propriétaire, filtres site/période, KPI réels définis, tendances, alertes, priorités et enregistrements exacts ; zéro distinct d'inconnu/erreur. | P0 |
 | UX02 | Navigation : 11 routes, état actif, clavier, liens directs, retour/avance, contexte conservé, aucun saut ni doublon, profil header. | P0 |
 | UX03 | Caméras à côté de Mon abonnement sur dashboard ; une activation ouvre le panneau existant Services/Security, raccourci responsive et accessible, retour et lien direct ; aucune permission élargie. | P0 |
-| UX04 | Profil : nom réel, Bonjour 05h–17h59 et Bonsoir 18h–04h59 Africa/Douala ; photo import/remplacement/suppression, compression privée et persistance multi-appareils, fallback neutre, langues/thème/sécurité/abonnement/sauvegarde ; identifiant métier inchangé. | P0 |
+| UX04 | Profil : nom réel dans le menu et le compte, aucune salutation horaire ; photo import/remplacement/suppression, compression privée et persistance multi-appareils, fallback neutre, langues/thème/sécurité/abonnement/sauvegarde ; identifiant métier inchangé. | P0 |
 | UX05 | Patrimoine : créer/retrouver site et logement, occupation, baux, détail, recherche/filtres, formulaires et récupération erreurs. | P0 |
 | UX06 | Locataires : création, rattachement, invitation, acceptation, fin de rattachement, statut et accès ; ACL/confidentialité préservées. | P0 |
 | UX07 | Finances : échéances, impayés, avances, cautions, charges, paiement, reçus, rapprochements, export ; exactitude des chiffres, confirmation des opérations sensibles, aucune nouvelle règle tarifaire. | P0 |
