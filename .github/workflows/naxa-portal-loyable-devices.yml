@@ -30,6 +30,7 @@ jobs:
         working-directory: _capture/loyable
         run: |
           bash docs/loyable/qualification/install-web-ci.sh
+          node apps/web/loyable/node_modules/playwright/cli.js install --with-deps chromium
           npm --prefix apps/web/loyable --workspaces=false run build
           (cd apps/web/loyable && npx vite preview --host 127.0.0.1 --port 4173) > "$RUNNER_TEMP/loyable-ui.log" 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
