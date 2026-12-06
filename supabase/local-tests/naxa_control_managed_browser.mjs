@@ -97,7 +97,9 @@ try{
    await page.getByRole('button',{name:'Créer un compte client',exact:true}).click();
    await page.getByRole('heading',{name:'Création de comptes clients',exact:true}).waitFor();
    await page.getByRole('list',{name:'Disponibilité des créations natives'}).getByText('NAXA Services — Ouverte à la création',{exact:true}).waitFor();
-   assert.equal(await page.getByRole('list',{name:'Disponibilité des créations natives'}).getByText(/Non ouverte/).count(),3);
+   const availability=page.getByRole('list',{name:'Disponibilité des créations natives'});
+   for(const name of ['BOOTIK','ZIPPLE','GrillaD','LOYABLE'])await availability.getByText(new RegExp('^'+name+' — Non ouverte')).waitFor();
+   assert.equal(await availability.getByText(/Non ouverte/).count(),4);
   }
   await page.getByRole('button',{name:'Affectations et historique',exact:true}).click();
   await page.getByRole('option',{name:'Commercial Fixture — commercial'}).waitFor({state:'attached'});
