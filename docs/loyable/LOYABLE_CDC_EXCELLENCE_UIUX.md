@@ -46,7 +46,7 @@ A. Baseline et réconciliation CI/CAP/SHA ; corriger les rouges par cause racine
 B. Architecture UX, charte, composants, header/footer, 11 routes, caméra directe et responsive.
 C. Parcours critiques patrimoine, locataires, finances, documents, abonnement, profil/nom/avatar, droits existants.
 D. Services, caméras, assistance, annonces, maintenance, collaborateurs, décisions, états d'erreur et réseau faible.
-E. Qualification : 11 routes x 8 largeurs x 4 langues x 2 thèmes = 704 configurations shell ; ajouter états riches/vides/erreur et tâches, navigateurs et Android applicables, accessibilité, performance, captures et revue des références vidéo. Étendre matrices existantes sans doublon inutile.
+E. Qualification : 11 routes x 8 largeurs x 4 langues x 2 thèmes = 704 configurations shell ; ajouter états riches/vides/erreur et tâches, navigateurs et Android applicables, accessibilité, performance, captures et revue visuelle selon la charte LOYABLE et les exigences UX01–UX15, sans comparaison aux deux vidéos historiques (abandon explicite par le porteur le 06/12/2026). Étendre matrices existantes sans doublon inutile.
 F. Preview au SHA exact, tests authentifiés réels autorisés et intégrations ; rollback ; audit final et réception. Production distincte, selon les gardes existantes.
 
 ## 7. Non-régression absolue
