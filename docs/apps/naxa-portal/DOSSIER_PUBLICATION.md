@@ -131,3 +131,18 @@ Révision des contenus à examiner : 219b4719775467ec215e76b45ec98d5bffaeb0e5 ; 
 
 ### Procédure opérationnelle de bascule
 Voir [BASCULE_CLOUDFLARE.md](BASCULE_CLOUDFLARE.md) : procédure prête, aucune opération exécutée. Accès administratif et neuf réserves inchangés. Les preuves 226/226 sont réutilisables sans répéter les tests sur la baseline inchangée.
+
+### 07/12/2026 — Préremplissage sur décisions antérieures et plan de bascule
+
+Les coordonnées historiques confirmées par le fondateur le 04/12 sont réutilisables : **NAXA — Douala, Cameroun — naxa.cm — contact@naxa.cm — support@naxa.cm**. Aucun téléphone à ajouter. Le numéro RCCM RC/ AMB/20/A/04 communiqué dans le dossier LOYABLE du 02/12 est une référence à vérifier, pas un numéro à publier sous NAXA sans preuve de titulaire. La validation rédactionnelle LOYABLE ne clôture pas la réserve juridique du portail. Ne demander que les éléments d'identité encore non attestés (titulaire, statut effectif, adresse et mentions finales).
+
+La direction visuelle du portfolio a été validée en amont; utiliser ses références pour une revue différentielle des éléments finaux non attestés, notamment logos fictifs JOBLY, badges et données de démonstration, et licences. Aucun droit n'est inféré.
+
+Le domaine officiel avait été volontairement détaché sur décision du 29/11, reconduite le 30/11 jusqu'à finalisation. Le raccordement n'est donc pas une réparation autonome urgente : l'exécuter au moment de la bascule validée, en conservant les enregistrements de messagerie.
+
+| Repère Cloudflare | Révision / identifiant | Statut |
+|---|---|---|
+| Cible déjà qualifiée | 219b4719775467ec215e76b45ec98d5bffaeb0e5 / 3c9b60ee-5f58-499d-979f-0064b009df6a | preview, 226/226 |
+| Déploiement historique issu du dernier changement build.mjs sur main | 0796ae6f633cbe373bb2b72709a7b9ea1438ef44 / ba3db0be-9c9f-4fe6-992d-b11532393e77 | check Cloudflare success; candidat à examiner, pas rollback certifié |
+
+Cible historique : https://ba3db0be.naxa-portal.pages.dev/. Vérifier production et rollback effectifs dans Cloudflare; l'accès direct GitHub deployments n'est pas autorisé par le connecteur. Aucun déploiement n'a été promu. La garde et les neuf réserves restent inchangées.
