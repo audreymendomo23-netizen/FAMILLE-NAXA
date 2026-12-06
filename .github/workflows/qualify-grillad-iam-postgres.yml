@@ -1,0 +1,49 @@
+name: GRILLAD — shared alias registry SQL integration
+on:
+  push:
+    branches: [work/grillad-foundation-20261127]
+    paths:
+      - 'docs/grillad/evidence/readable-login-postgres-fixture.sql'
+      - 'docs/grillad/evidence/readable-login.integration.test.mjs'
+      - 'docs/grillad/evidence/grillad-v22-readable-login-candidate.json'
+      - '.github/workflows/qualify-grillad-iam-postgres.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres-registry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: grillad_alias_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d grillad_alias_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: grillad_alias_ci
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact shared SQL registry and run contract checks
+        run: psql -X -v ON_ERROR_STOP=1 -f docs/grillad/evidence/readable-login-postgres-fixture.sql
+      - name: Exercise candidate gateway with actual SQL resolver
+        env:
+          GRILLAD_ALIAS_POSTGRES: '1'
+        run: node --test docs/grillad/evidence/readable-login.integration.test.mjs
