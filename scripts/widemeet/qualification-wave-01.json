@@ -312,7 +312,12 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Micro réel synthétique Chromium→SFU→Egress→Storage→ASR, identité source et horodatage conservés.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "actual Chromium microphone speech -> SFU -> consented Egress -> private Storage -> offline ASR, source ID preserved"
+        }
+      ],
       "complete": false
     },
     {
