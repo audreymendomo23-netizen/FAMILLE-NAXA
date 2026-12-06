@@ -1,0 +1,80 @@
+name: NAXA SERVICES — B1 suspension contract
+on:
+  push:
+    branches: [work/naxa-services-completion-20261120]
+    paths:
+      - .github/workflows/naxa-services-b1-suspension-contract.yml
+      - scripts/naxa-services/b1-staff-deactivation-candidate.sql
+permissions:
+  contents: read
+jobs:
+  sql-contract:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: disposable_b1_only
+          POSTGRES_DB: b1
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres -d b1" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: disposable_b1_only
+      PGDATABASE: b1
+    steps:
+      - uses: actions/checkout@v5
+      - name: Create disposable schema matching suspension columns
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          create role anon; create role authenticated; create role service_role;
+          create table ns_accounts(id uuid primary key,auth_user_id uuid unique,status text,password_change_required boolean);
+          create table ns_members(id uuid primary key,org_id uuid,account_id uuid references ns_accounts(id),role_code text,status text);
+          create table ns_member_scopes(member_id uuid,org_id uuid,scope_type text,can_manage boolean);
+          create table ns_devices(id uuid primary key,account_id uuid references ns_accounts(id),session_id text,revoked_at timestamptz,remember_device boolean);
+          create table ns_audit_events(org_id uuid,actor_auth_user_id uuid,actor_member_id uuid,action_code text,object_type text,object_id uuid,reason text,metadata_redacted jsonb);
+          grant select,insert,update on all tables in schema public to service_role;
+          insert into ns_accounts values
+            ('10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001','active',false),
+            ('10000000-0000-0000-0000-000000000002','20000000-0000-0000-0000-000000000002','active',false),
+            ('10000000-0000-0000-0000-000000000003','20000000-0000-0000-0000-000000000003','active',false),
+            ('10000000-0000-0000-0000-000000000004','20000000-0000-0000-0000-000000000004','active',false);
+          insert into ns_members values
+            ('30000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','promoter','active'),
+            ('30000000-0000-0000-0000-000000000002','40000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000002','receptionist','active'),
+            ('30000000-0000-0000-0000-000000000003','40000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000003','receptionist','active'),
+            ('30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000004','promoter','active');
+          insert into ns_member_scopes values ('30000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000001','organization',true);
+          insert into ns_devices values
+            ('50000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','owner-session',null,true),
+            ('50000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000002','staff-session-a',null,true),
+            ('50000000-0000-0000-0000-000000000003','10000000-0000-0000-0000-000000000002','staff-session-b',null,false),
+            ('50000000-0000-0000-0000-000000000004','10000000-0000-0000-0000-000000000003','foreign-session',null,true);
+          SQL
+      - name: Apply candidate to disposable database only
+        run: psql -v ON_ERROR_STOP=1 -f scripts/naxa-services/b1-staff-deactivation-candidate.sql
+      - name: Verify denied roles, atomic suspension, idempotence and audit
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$begin
+            if has_function_privilege('anon','public.ns_suspend_staff_b1(uuid,text,uuid)','execute') or has_function_privilege('authenticated','public.ns_suspend_staff_b1(uuid,text,uuid)','execute') then raise exception 'RPC_PRIVILEGE_LEAK'; end if;
+          end$$;
+          set role service_role;
+          do $$
+          declare result jsonb; actor uuid:='20000000-0000-0000-0000-000000000001'; staff uuid:='30000000-0000-0000-0000-000000000002';
+          begin
+            begin perform public.ns_suspend_staff_b1(actor,'wrong-session',staff); raise exception 'BAD_SESSION_ACCEPTED'; exception when insufficient_privilege then null; end;
+            begin perform public.ns_suspend_staff_b1(actor,'owner-session','30000000-0000-0000-0000-000000000003'); raise exception 'FOREIGN_ACCEPTED'; exception when insufficient_privilege then null; end;
+            begin perform public.ns_suspend_staff_b1(actor,'owner-session','30000000-0000-0000-0000-000000000004'); raise exception 'PROMOTER_ACCEPTED'; exception when insufficient_privilege then null; end;
+            begin perform public.ns_suspend_staff_b1('20000000-0000-0000-0000-000000000002','staff-session-a',staff); raise exception 'STAFF_ACCEPTED'; exception when insufficient_privilege then null; end;
+            result:=public.ns_suspend_staff_b1(actor,'owner-session',staff);
+            if result->>'suspended'<>'true' or (result->>'revoked_devices')::int<>2 then raise exception 'SUSPENSION_FAILED'; end if;
+            if not exists(select 1 from ns_accounts where id='10000000-0000-0000-0000-000000000002' and status='suspended') or not exists(select 1 from ns_members where id=staff and status='suspended') then raise exception 'STATE_FAILED'; end if;
+            if exists(select 1 from ns_devices where account_id='10000000-0000-0000-0000-000000000002' and (revoked_at is null or remember_device)) then raise exception 'SESSION_FAILED'; end if;
+            if exists(select 1 from ns_devices where account_id<>'10000000-0000-0000-0000-000000000002' and revoked_at is not null) then raise exception 'FOREIGN_SESSION_CHANGED'; end if;
+            result:=public.ns_suspend_staff_b1(actor,'owner-session',staff);
+            if result->>'already_suspended'<>'true' or (select count(*) from ns_audit_events where action_code='member.suspended' and object_id=staff)<>1 then raise exception 'IDEMPOTENCE_FAILED'; end if;
+            raise notice 'B1_SUSPENSION_SQL_CONTRACT_PASS_DISPOSABLE_FIXTURES_ONLY';
+          end$$;
+          SQL
