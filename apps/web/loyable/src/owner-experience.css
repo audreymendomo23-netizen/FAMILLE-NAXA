@@ -15,7 +15,7 @@
 .loyable-shell.owner-private-shell .vp-nav-compact .vp-nav-group,.loyable-shell.owner-private-shell .vp-mobile-more{display:none}
 .loyable-shell.owner-private-shell .ok-workspace>.ok-content{padding:clamp(14px,2.1vw,36px);max-inline-size:1800px;width:100%;margin-inline:auto;box-sizing:border-box}
 .loyable-shell.owner-private-shell .vp-owner-heading{border:0;margin-block-end:24px;padding-block-end:0}
-.loyable-shell.owner-private-shell .vp-heading-title>p{font-size:.73rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--owner-muted);margin:0 0 5px}
+.loyable-shell.owner-private-shell .vp-heading-title>.vp-owner-kicker{font-size:.73rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--owner-muted);margin:0 0 5px}
 .loyable-shell.owner-private-shell .vp-heading-title h1{color:var(--owner-ink)}
 .loyable-shell.owner-private-shell .owner-overview h2{font-size:1rem;color:var(--owner-muted);font-weight:650;margin:0}
 .loyable-shell.owner-private-shell .vp-metrics{background:transparent;border:0;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -88,3 +88,7 @@
  .loyable-shell.owner-private-shell>.loyable-site-footer.vp-brand-footer{margin-block-end:calc(76px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:no-preference){.loyable-shell.owner-private-shell .ok-nav a,.loyable-shell.owner-private-shell .vp-insight,.loyable-shell.owner-private-shell .owner-shortcuts a{transition:background-color .16s,border-color .16s,color .16s}.loyable-shell.owner-private-shell .ok-nav a:hover{background:var(--owner-active)}}
+
+/* Preserve the rail geometry across manual collapse and viewport changes. */
+@media(min-width:701px) and (max-width:1199px){.loyable-shell.owner-private-shell .ok-workspace:has(.vp-nav-compact){--vp-nav-width:76px;grid-template-columns:76px minmax(0,1fr)}}
+@media(max-width:700px){.loyable-shell.owner-private-shell .ok-workspace:has(.vp-nav-compact){grid-template-columns:minmax(0,1fr)}.loyable-shell.owner-private-shell .ok-nav .vp-mobile-more[data-active=true]{background:var(--owner-active);border-radius:8px}.loyable-shell.owner-private-shell .ok-workspace .ok-nav .vp-secondary-route .vp-nav-text{display:block}.loyable-shell.owner-private-shell .ok-workspace{padding-block-end:12px}}

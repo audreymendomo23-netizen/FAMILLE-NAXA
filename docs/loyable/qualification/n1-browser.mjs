@@ -63,8 +63,11 @@ try{
  await page.getByRole("heading",{name:"Espace bailleur"}).waitFor();
  await page.locator(".owner-rent-copy strong").getByText(/30\s*000\s*FCFA/).waitFor();
  const nav=page.locator(".ok-nav"),board=page.locator(".ok-board");
+ const openNav=async(name,exact=true)=>{const link=nav.getByRole("link",{name,exact,includeHidden:true});if(!await link.isVisible())await nav.getByRole("button",{name:"Plus",exact:true}).click();await link.click();return link};
  await board.getByRole("heading",{name:"Loyers",exact:true}).waitFor();
  assert.equal(await nav.getByRole("link",{name:"Tableau de bord"}).getAttribute("aria-current"),"page");
+ assert.equal(await board.locator(".ok-columns").evaluate(e=>e.classList.contains("ok-list")),true);
+ await board.getByRole("button",{name:"Tableau",exact:true}).click();
  assert.equal(await page.locator(".ok-board .ok-column").count(),5);
  await page.locator(".vp-kpi").filter({hasText:"Reste à encaisser"}).getByText(/60\s*000\s*FCFA/).waitFor();
  await page.locator(".ok-column.ok-due").getByText("Logement fixture",{exact:true}).waitFor();
@@ -81,7 +84,7 @@ try{
  assert.equal(await board.locator(".ok-columns").evaluate(el=>el.classList.contains("ok-list")),true);
  await board.getByRole("table").waitFor();
  await board.getByRole("button",{name:"Tableau",exact:true}).click();
- await nav.getByRole("link",{name:"Patrimoine",exact:false}).click();
+ await openNav("Patrimoine",false);
  await page.locator(".ok-board").getByRole("heading",{name:"Logements",exact:true}).waitFor();
  await page.locator(".ok-board").getByRole("heading",{name:"Baux",exact:true}).waitFor();
  await page.locator("#ok-property-management").getByRole("button",{name:"Galerie",exact:true}).click();
@@ -97,23 +100,23 @@ try{
  await page.locator("#ok-property-management").getByRole("button",{name:"Liste",exact:true}).click();
  assert.equal(await page.locator("#loyable-profile").isVisible(),false);
  assert.equal(await page.getByRole("region",{name:"Architecture du patrimoine",includeHidden:true}).count(),0);
- await nav.getByRole("link",{name:"Collaborateurs",exact:false}).click();
- assert.equal(await nav.getByRole("link",{name:"Collaborateurs",exact:false}).getAttribute("aria-current"),"page");
+ await openNav("Collaborateurs",false);
+ assert.equal(await nav.getByRole("link",{name:"Collaborateurs",exact:false,includeHidden:true}).getAttribute("aria-current"),"page");
  assert.equal(await page.locator("#loyable-management").isVisible(),false);
  await page.getByRole("region",{name:"Architecture du patrimoine"}).getByText("Droit Premium : Non activé",{exact:true}).waitFor();
  const arc=page.getByRole("region",{name:"Architecture du patrimoine"});assert.ok(await arc.getByRole("checkbox",{name:"Multi-associés"}).isDisabled());await arc.getByRole("region",{name:"Tâches des concierges"}).waitFor();
  assert.equal(await page.locator("#loyable-collaborators").isVisible(),true);
  for(const [label,id] of [["Locataires","loyable-tenants"],["Maintenance","loyable-maintenance"],["Documents","loyable-documents"],["Services immobiliers","loyable-services"],["Assistance","loyable-assistance"],["Mon compte","loyable-profile"]]){
-  const link=nav.getByRole("link",{name:label,exact:true});await link.click();await page.locator("#"+id).waitFor();assert.equal(await link.getAttribute("aria-current"),"page");
+  const link=await openNav(label);await page.locator("#"+id).waitFor();assert.equal(await link.getAttribute("aria-current"),"page");
   assert.equal(await page.locator("#loyable-collaborators").isVisible(),false);
  if(id==="loyable-tenants"){await page.getByRole("region",{name:"Fiches locataires",exact:true}).waitFor();assert.equal(await page.locator("#ok-property-management").getByRole("button",{name:"Fiches locataires",exact:true}).isVisible(),true);}
  }
- await nav.getByRole("link",{name:"Maintenance",exact:true}).click();
+ await openNav("Maintenance",true);
  const maintenance=page.locator("#loyable-maintenance");
  await maintenance.getByRole("button",{name:"Rechercher / actualiser",exact:true}).click();
  await maintenance.locator(".vp-service-column").getByRole("heading",{name:/En cours/}).waitFor();
  await maintenance.locator(".vp-service-item").getByText("Réparation fixture").waitFor();
- await nav.getByRole("link",{name:"Annonces",exact:true}).click();
+ await openNav("Annonces",true);
  const listings=page.locator("#loyable-listings");
  await listings.getByRole("button",{name:"Rechercher / actualiser",exact:true}).click();
  await listings.locator(".vp-service-column").getByRole("heading",{name:/Brouillon/}).waitFor();
@@ -121,9 +124,9 @@ try{
  await listings.locator(".b5-record").getByText("Annonce fixture",{exact:false}).waitFor();
  await listings.getByRole("button",{name:"Tableau",exact:true}).click();
  await listings.locator(".vp-service-item").getByText("Annonce fixture").waitFor();
- assert.equal(await nav.getByRole("link",{name:"Annonces",exact:true}).count(),1);
- assert.equal(await nav.getByRole("link").count(),11);
- await nav.getByRole("link",{name:"Finances",exact:false}).click();
+ assert.equal(await nav.getByRole("link",{name:"Annonces",exact:true,includeHidden:true}).count(),1);
+ await nav.getByRole("button",{name:"Plus",exact:true}).click();assert.equal(await nav.getByRole("link").count(),11);await page.keyboard.press("Escape");assert.equal(await nav.getByRole("button",{name:"Plus",exact:true}).getAttribute("aria-expanded"),"false");
+ await openNav("Finances",false);
  assert.equal(await page.getByRole("region",{name:"Architecture du patrimoine",includeHidden:true}).count(),0);
  await board.getByRole("heading",{name:"Loyers",exact:true}).waitFor();
  assert.equal(await page.locator("#loyable-overview").isVisible(),false);
@@ -131,24 +134,25 @@ try{
  await page.setViewportSize({width:1280,height:800});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.equal(await page.locator('[data-vision-product="360"]').count(),1);
- assert.equal(await page.locator(".ok-nav").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(8, 42, 93)");
+ assert.equal(await page.locator(".ok-nav").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(255, 255, 255)");
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-blue").trim()),"#082A5D");
  assert.equal(await page.locator(".owner-private-shell").evaluate(e=>getComputedStyle(e).getPropertyValue("--ok-orange").trim()),"#E89A67");
  const compact=nav.getByRole("button",{name:"Navigation compacte"});await compact.click();assert.equal(await compact.getAttribute("aria-pressed"),"true");
  assert.equal(await nav.getByRole("link").count(),11);await compact.click();
  const lang=page.locator(".vp-owner-languages");
  for(const [code,title] of [["fr","Tableau de bord"],["en","Dashboard"],["ff-CM","Ƴeewndo"],["ar","لوحة التحكم"]]){
-  await lang.getByRole("button",{name:({fr:"Français",en:"English","ff-CM":"Fulfulde",ar:"العربية"})[code],exact:true}).click();await nav.getByRole("link",{name:title,exact:true}).click();
+  await lang.getByRole("button",{name:({fr:"Français",en:"English","ff-CM":"Fulfulde",ar:"العربية"})[code],exact:true}).click();await openNav(title,true);
   await page.locator("#vp-owner-title").getByText(title,{exact:true}).waitFor();
   assert.equal(await page.locator("html").getAttribute("dir"),code==="ar"?"rtl":"ltr");
-  for(const width of [360,1280,1920]){
+  for(const width of [360,820,1280,1920]){
    await page.setViewportSize({width,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   const navBox=await nav.boundingBox();assert.ok(navBox&&navBox.width>0);if(width===820)assert.ok(navBox.width>=70&&navBox.width<=80);if(width===360)assert.ok(navBox.y+navBox.height<=801);
    const shell=await page.locator(".owner-private-shell").boundingBox();const header=await page.locator(".loyable-header").boundingBox();assert.ok(shell&&header&&Math.abs(shell.x)<2&&Math.abs(shell.width-width)<2&&Math.abs(header.x)<2&&Math.abs(header.width-width)<2);assert.equal(await page.locator(".owner-shortcuts a").count(),4);assert.equal(await page.locator(".vp-owner-heading").getByText("Connecte-toi à ton espace professionnel.",{exact:true}).count(),0);const footer=await page.locator(".vp-brand-footer").boundingBox(),logo=await page.locator(".vp-footer-loyable").boundingBox();assert.ok(footer&&logo&&logo.x>=footer.x&&logo.x<footer.x+footer.width/3);await page.screenshot({path:"loyable-marketplace-evidence/owner/"+code+"-"+width+".png",animations:"disabled"});
   }
  }
  await lang.getByRole("button",{name:"Français",exact:true}).click();
  assert.deepEqual(observed.filter(x=>x!=="property_workspace"&&x!=="billing_status"),["refresh","request_recovery","login","login","change_password","landlord_qr_status"]);assert.equal(observed.filter(x=>x==="property_workspace").length,6);assert.deepEqual(propertyOperations.slice().sort(),["architecture_members","architecture_status","list","n5_listing_list","n5_maintenance_inbox","supervision_tasks"]);
- await nav.getByRole("link",{name:"Finances",exact:false}).click();
+ await openNav("Finances",false);
  const loginCount=observed.filter(x=>x==="login").length;
  refreshMode="active";await page.reload();
  await nav.getByRole("link",{name:"Finances",exact:false}).waitFor();
