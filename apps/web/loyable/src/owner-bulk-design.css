@@ -132,3 +132,12 @@
 /* Consistent read-only feedback; no operation is initiated by presentation. */
 .loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-module-feedback{font-size:.88rem;line-height:1.5;min-inline-size:0;overflow-wrap:anywhere}
 .loyable-shell.owner-private-shell.workspace-shell .ok-content [aria-busy=true]>.vp-module-feedback{border-style:solid}
+
+/* Narrow owner-only property navigation: keep focus/scroll targets clear of both fixed bars.
+   No change to the tab geometry, colors, animation, business handlers or permissions. */
+@media(max-width:700px){
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content #ok-property-management>section>nav>button{
+  scroll-margin-block-start:calc(var(--vp-header-height,64px) + 12px);
+  scroll-margin-block-end:calc(88px + env(safe-area-inset-bottom));
+ }
+}

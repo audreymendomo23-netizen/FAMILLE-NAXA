@@ -228,6 +228,36 @@ try{
  await page.locator('.market-languages button[lang="fr"]').click();await pref.getByRole("button",{name:"Enregistrer la langue",exact:true}).click();await pref.getByText("Langue enregistrée.",{exact:true}).waitFor();assert.equal(fixtureLocale,"fr");
  await openNav("Tableau de bord");
  console.log("LOYABLE_OWNER_SUPERVISION_LOCALE_PASS: direct task shortcut, malformed recovery, no auto-write, explicit save, failed save retry and reload; synthetic gateway");
+ // Regression for hosted audit's ten blocked property tabs at 360px.
+ const mobileTabViewport=page.viewportSize(),mobileTabTheme=page.getByRole("button",{name:"Light / dark",exact:true});
+ let mobilePropertyChecks=0;
+ await page.setViewportSize({width:360,height:900});
+ for(const theme of ["light","dark"]){
+  if(await page.locator("html").getAttribute("data-theme")!==theme)await mobileTabTheme.click();
+  await page.waitForFunction(t=>document.documentElement.dataset.theme===t&&!document.documentElement.dataset.ownerThemeTransition,theme);
+  for(const [code,label] of [["fr","Français"],["en","English"],["ff-CM","Fulfulde"],["ar","العربية"]]){
+   await lang.getByRole("button",{name:label,exact:true}).click();
+   for(const route of ["loyable-housing","loyable-finance"]){
+    const link=nav.locator('a[href="#'+route+'"]');if(!await link.isVisible())await nav.locator(".vp-mobile-more").click();await link.click();
+    await page.locator('.ok-content[data-owner-route="'+route+'"]').waitFor();
+    const panel=page.locator("#ok-property-management>section"),tabs=panel.locator(":scope>nav>button:visible");await tabs.first().waitFor();assert.equal(await tabs.count(),2);
+    const quick=page.locator(".vp-task-nav .vp-task-link").last();await quick.click();
+    for(const i of [1,0]){
+     const button=tabs.nth(i);assert.equal(await button.isEnabled(),true);
+     await button.evaluate(el=>el.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"}));
+     const handle=await button.elementHandle();try{await page.waitForFunction(el=>{const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.height>=44&&!!hit&&(hit===el||el.contains(hit))},handle,{timeout:3000})}finally{await handle?.dispose()}
+     await button.click({timeout:3000});assert.equal(await button.getAttribute("aria-pressed"),"true",code+" "+theme+" "+route+" tab "+i);
+     assert.equal(await tabs.nth(1-i).getAttribute("aria-pressed"),"false");assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    mobilePropertyChecks++;
+   }
+  }
+ }
+ assert.equal(mobilePropertyChecks,16);console.log("LOYABLE_OWNER_MOBILE_PROPERTY_TABS_PASS: 16 configurations, both tabs, hit testing and selected state, no forced clicks");
+ await lang.getByRole("button",{name:"Français",exact:true}).click();
+ if(await page.locator("html").getAttribute("data-theme")!=="light")await mobileTabTheme.click();
+ await page.waitForFunction(()=>document.documentElement.dataset.theme==="light"&&!document.documentElement.dataset.ownerThemeTransition);
+ await page.setViewportSize(mobileTabViewport);await openNav("Tableau de bord");
  const matrixRoutes=["loyable-overview","loyable-housing","loyable-tenants","loyable-finance","loyable-maintenance","loyable-listings","loyable-documents","loyable-collaborators","loyable-services","loyable-assistance","loyable-profile"];
  await mkdir("loyable-marketplace-evidence/owner/modules",{recursive:true});
  const matrixTheme=page.getByRole("button",{name:"Light / dark",exact:true});

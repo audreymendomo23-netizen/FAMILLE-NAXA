@@ -11,7 +11,7 @@
 
 ## REGISTRE ACTIF — points fermés et ouverts, relevé du 06/12/2026
 Cette section est le point de reprise opérationnel et prévaut sur les relevés historiques ci-dessous. Candidat applicatif dc4e53aa3d1080ba2ceb56fb76a725c6534d90d1, preview exacte https://48ac9d70.loyable-r0g.pages.dev, run 47685622925 / job 146196380778. Candidat recettes 875d247086969f22263e590a8e7973ddfeb4c85a (pas de modification applicative). Production non promue : dernière preuve historique af28d15e9784d882fb8e98828e75290131a3bb87, run 47675777997 ; état live non revérifié lors de ce relevé. Aucun test nouveau ni mutation métier dans cette passe documentaire.
-### Dernier lot — 5/7 campagnes fermées, 2/7 ouvertes, zéro échec au relevé
+### Dernier lot terminé — 6/7 campagnes fermées, 1/7 en échec
 | Campagne | Statut | Preuve / critère restant |
 |---|---|---|
 | N0 | 🟢 FERMÉE CI | 47690419677 SUCCESS |
@@ -19,8 +19,11 @@ Cette section est le point de reprise opérationnel et prévaut sur les relevés
 | B5-B6 technique | 🟢 FERMÉE CI | 47690419671 SUCCESS |
 | NAXA SERVICES bridge | 🟢 FERMÉE CI | 47690419726 SUCCESS, quatre jobs SUCCESS, natif 146211375748 BUILD SUCCESSFUL 19:19:58 UTC |
 | Interconnexions et arabe | 🟢 FERMÉE CI | 47690419678 SUCCESS, Web 146211376064 10 scénarios PASS ; Android 146211375672 LOYABLE_AR_INTERCONNECTIONS_NATIVE_PASS 2/2 exécutés, zéro échec/skip, 19:22:12 UTC |
-| Audit visuel hébergé | 🟡 OUVERTE CI | 47690419665, garde 146211375634 SUCCESS, audit 146211464592 IN_PROGRESS ; exiger 176 routes + 352 routes profondes et zéro fail/blocked, transition jour/nuit terminée |
-| E2E hébergé FREE | 🟡 OUVERTE CI | 47690419688 PENDING, concurrence fixture ; exiger exécution sur SHA immuable, aucune fausse validation de création/annulation réelle |
+| Audit visuel hébergé | 🔴 ÉCHEC CI | 47690419665 / 146211464592 : 2828/2838 pass, 10 blocked (aucun fail géométrique), 0 opérations bloquées ; thème, journal, logout PASS ; artefact 16005118370 |
+| E2E hébergé FREE | 🟢 FERMÉE CI | 47690419688 / 146215035578 LOYABLE_HOSTED_FREE_E2E_PASS sur dc4e53aa : avatar, quota, confidentialité, persistance, journal, logout ; création après annulation non rejouée |
+### Traitement bulk O02 — 10 anomalies résiduelles (06/12/2026)
+Rapport réel ZIP artefact 16005118370, report.json, SHA dc4e53aa, 2838 enregistrements, 2828 pass, 10 blocked, aucun fail ni disabled. Tous subtab group 1 index 0, largeur 360 : finances quatre locales deux thèmes, patrimoine EN deux thèmes. Les contrôles thème/journal/logout ont réussi. Aucune exception Playwright détaillée enregistrée dans l'ancien rapport : interception possible par header ou barre mobile fixe après saut rapide (hypothèse, non preuve). Correction ciblée CSS owner-only scroll-margin des onglets propriété, aucun changement métier ni taille/couleur/animation. Recette Chromium ajoutée : 16 configurations mobiles (4 langues x 2 thèmes x 2 routes), deux onglets successifs par configuration, scroll normal vers centre, hit testing (>=44px), clic réel sans force et aria-pressed exclusif, zéro overflow ; matrice 704 conservée. Audit hébergé : positionnement normal centré pour ces onglets à 360px, hit testing avant/après et code d'obstruction sans données personnelles, résultat aria-pressed, 32 clics ciblés obligatoires, 176+352 routes et zéro fail/blocked conservés. Garde dynamique exige preview qualifiée du SHA exact et identité 23/23 ; aucun recours à ancien hébergement. Le correctif est intégré, pas encore qualifié. O02 reste rouge jusqu'à preuve. O03 FREE précédent fermé, O08a-b fermés par porteur/SQL, O08c ouvert. Ne pas promouvoir production. Aucune mutation réelle ni suppression.
+
 ### Retour utilisateur — annulation d'invitation validée (06/12/2026)
 Le porteur confirme explicitement : « j'ai testé l'annulation d'invitation ca a marché ». Contrôle indépendant Supabase en lecture seule : compte propriétaire actif, FREE, quota utilisé 1/2 (2/2 avant diagnostic), 2 rattachements ended et 2 comptes associés toujours présents ; organisation distincte de la fixture CI. Ne pas confondre ce test réel avec une preuve liée à un SHA/URL précis non communiqué. Aucune mutation effectuée par l'agent. Fermer O08a (annulation) et O08b (place libérée, comptes conservés) ; O08c (création après libération et identifiants utilisables) reste ouvert. Ne pas redemander la recette d'annulation déjà validée.
 
@@ -33,15 +36,15 @@ Le porteur confirme explicitement : « j'ai testé l'annulation d'invitation ca 
 | ID | Statut | Reste à faire / preuve exigée |
 |---|---|---|
 | O01 | 🟢 FERMÉ CI | Android AR 47690419678 SUCCESS ; 2/2 exécutés zéro échec/skip, preuve job 146211375672 |
-| O02 | 🟡 CI ouverte | Audit 47690419665, résultat final, rapport JSON et causes de tout fail/blocked ; contrôler thèmes, routes, accès rapides et détails sans writes |
-| O03 | 🟡 CI ouverte | FREE 47690419688, vérifier quota, rattachements, confidentialité et persistance ; les anciennes invitations synthétiques ne doivent pas être annulées/supprimées automatiquement |
+| O02 | 🔴 CI ouverte, correctif relancé | 10 clics bloqués, 360px uniquement : Finances FR/EN/FF/AR x jour/nuit (8), Patrimoine EN x jour/nuit (2), sous-onglet group 1 index 0 ; artefact 16005118370. Exiger zéro blocked/fail, preuves 16 configurations locales (32 clics), 176+352 routes hébergées et 32 clics ciblés hébergés, thème final et journal. |
+| O03 | 🟢 FERMÉ CI sur dc4e53aa | FREE 47690419688 SUCCESS ; quota, avatar, confidentialité, persistance, journal et logout prouvés ; aucune annulation réelle fixture, O08c distinct |
 | O04 | 🔴 Réception ouverte | UX15 : ergonomie exhaustive, états initiaux/vides/chargement/erreur/récupération des modules historiques, action par action ; aucun vert global sur seul shell |
 | O05 | 🔴 Réception ouverte | Fidélité aux vidéos de référence, comparaison visuelle des captures du candidat exact, revue charte et benchmark ; note actualisée distincte du taux CI |
 | O06 | 🔴 Réception ouverte | Relecture humaine native FF/AR, chaînes historiques résiduelles et documents générés ; accessibilité WCAG complète et RTL réel au-delà des contrôles ciblés |
 | O07 | 🔴 Réception ouverte | Panel 5 novices + 5 experts, essais matériels caméra physique et autres périphériques ; retour général positif du porteur ne vaut pas preuve individuelle des 9 critères caméra |
 | O08 | 🟡 Partiellement fermé | 🟢 O08a annulation réelle confirmée par le porteur ; 🟢 O08b libération effective et conservation des comptes confirmées par lecture SQL agrégée sur organisation propriétaire distincte de fixture CI : FREE actif, 1/2 place utilisée (2/2 avant), 2 rattachements ended, 2 comptes correspondants conservés. 🔴 O08c nouvelle création après libération et remise des identifiants non encore démontrées ; ne pas créer/supprimer sans parcours autorisé. Version/URL testée par porteur non précisée. |
 | O09 | 🔴 Réception ouverte | Réception finale B09/UX01–15, seuil CDC >=95/100 et chaque axe >=90, 100% critères acceptés, zéro P0/P1, revue des réserves ; pas de promotion production sans mandat distinct |
-Règle de reprise : O01 fermé, contrôler d'abord O02-O03, récupérer les marqueurs/artefacts et actualiser le registre. Corriger seulement les défauts démontrés, relancer ciblé ; préserver acquis, architecture, données et permissions. O04-O07 et O09 restent rouges de clôture ; O08a-b fermés, O08c ouvert. Les rouges de réception ne sont pas nécessairement des incidents. Aucun 100% anticipé. Ne pas réutiliser la note historique 72/100 comme note actuelle.
+Règle de reprise : O01 et O03 fermés sur dc4e53aa, contrôler d'abord O02, récupérer les marqueurs/artefacts et actualiser le registre. Corriger seulement les défauts démontrés, relancer ciblé ; préserver acquis, architecture, données et permissions. O04-O07 et O09 restent rouges de clôture ; O08a-b fermés, O08c ouvert. Les rouges de réception ne sont pas nécessairement des incidents. Aucun 100% anticipé. Ne pas réutiliser la note historique 72/100 comme note actuelle.
 
 ## Reprise prioritaire — réception partielle des relances (06/12/2026)
 Commit recettes 875d247086969f22263e590a8e7973ddfeb4c85a : N0 47690419677, N6 47690419669 et B5-B6 47690419671 SUCCESS. AR 47690419678 job Web 146211376064 SUCCESS ; marqueur LOYABLE_APPLICATION_FIXTURES_PASS 19:17:30 UTC, dix scénarios validés : récupération supervision, 7 destinations RTL, notifications/archivage/préférences, FAQ, caméras/historique sans faux direct, assistance sans puis avec accusé signé, invitation prestataire signée, locale sauvegardée/restaurée et FR, maintenance suivi/devis/qualité. Android AR 146211375672 IN_PROGRESS. Visuel 47690419665 garde 146211375634 SUCCESS et audit 146211464592 IN_PROGRESS ; bridge 47690419726 dual-schema 146211375506, Web 146211375694, signed-return 146211375740 SUCCESS, natif 146211375748 IN_PROGRESS. FREE 47690419688 PENDING (concurrency fixture). Aucun nouveau FAIL constaté au relevé, quatre campagnes non terminées. Preview applicative dc4e53aa https://48ac9d70.loyable-r0g.pages.dev reste la référence exacte (704 configurations simulées, 23/23 public). Aucun nouveau code applicatif, aucune promotion production, UX15 ROUGE jusqu'à réception exhaustive. Ne pas proclamer 100% avant les conclusions de ces quatre runs ; validations humaines et physiques distinctes.
@@ -90,7 +93,7 @@ Mandat Localization Engineering Lead, développement seul. Base 152365858d339ec7
 | B05 Responsive | 🟢 Intégré | 🟢 704/704 configurations simulées dc4e53aa ; 🟡 contrôle réel O02 |
 | B06 États | 🟢 Corrections ciblées intégrées | 🟢 B5-B6 technique ; 🔴 états historiques exhaustifs O04 |
 | B07 Accessibilité/motion/langues | 🟢 Corrections intégrées | 🟢 motion/RTL ciblés et persistance fixture ; 🟡 thème réel O02 ; 🔴 WCAG/FF natif O06 |
-| B08 Qualification | 🟢 Mandat autorisé et recettes lancées | 🟡 5/7 dernières campagnes fermées ; O02-O03 ouverts |
+| B08 Qualification | 🟢 Mandat autorisé et recettes lancées | 🔴 6/7 dernières campagnes fermées ; O02 résiduel, correction en qualification |
 | B09 Audit final | 🟡 Audit en cours | 🔴 Réception O04-O09 ouverte |
 ### Statut UX01–UX15
 | Exigence | Statut de développement / réserve |

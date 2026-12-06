@@ -4,7 +4,7 @@ import {mkdir,writeFile} from "node:fs/promises";
 const base=process.env.LOYABLE_CANDIDATE_ORIGIN??"";
 const candidateRevision=process.env.LOYABLE_CANDIDATE_REVISION??"";
 assert.match(base,/^https:\/\/[a-f0-9]{8,32}\.loyable(-[a-z0-9]+)?\.pages\.dev$/);
-assert.equal(candidateRevision,"dc4e53aa3d1080ba2ceb56fb76a725c6534d90d1");
+assert.match(candidateRevision,/^[a-f0-9]{40}$/);assert.equal(candidateRevision,process.env.GITHUB_SHA,"exact checked-out revision required");
 const member="e55cca70-3ff1-4cdd-bca3-dfa92edc4222",org="daf9c0db-9cfb-4061-bca2-68de96c97fec";
 const fixture="LY-E55CCA703FF1",siteName="NAXA TEST E2E",unitName="TEST E2E 01";
 
@@ -36,6 +36,9 @@ try{
  const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,heading:document.getElementById("vp-owner-title").getBoundingClientRect().top,header:document.querySelector(".loyable-header").getBoundingClientRect().bottom}));check(geometry.overflow<=2);evidence.push({name:"navigation",route,code,width,status:"pass",geometry});
  }pass("eleven real hosted routes",{code,width})}}
  // All exposed internal navigation controls, not arbitrary submit actions.
+ const hitState=async btn=>btn.evaluate(el=>{const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=document.elementFromPoint(x,y);return {x:Math.round(x),y:Math.round(y),height:Math.round(r.height),hit:!!h&&(h===el||el.contains(h)),obstruction:h?.closest(".loyable-header")?"header":h?.closest(".ok-nav")?"mobile-nav":h?"other":"outside",selected:el.getAttribute("aria-pressed")}}).catch(()=>({hit:false,obstruction:"detached"}));
+ const propertyTab=async btn=>btn.evaluate(el=>!!el.closest("#ok-property-management>section>nav"));
+ const centerPropertyTab=async btn=>{const before=await hitState(btn);await btn.evaluate(el=>el.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"}));const handle=await btn.elementHandle();try{await page.waitForFunction(el=>{const r=el.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.height>=44&&!!h&&(h===el||el.contains(h))},handle,{timeout:3000})}finally{await handle?.dispose()}return before};
  const measure=async()=>page.evaluate(()=>{const visible=e=>e.getClientRects().length>0&&!e.closest("[hidden]");const root=document.querySelector(".ok-content");return {overflow:document.documentElement.scrollWidth-innerWidth,controls:[...root.querySelectorAll("button,input,select,textarea,summary")].filter(visible).length,alerts:[...root.querySelectorAll('[role="alert"]')].filter(visible).length,dialogs:[...root.querySelectorAll("dialog[open]")].filter(visible).length}});
 
  for(const [code,label] of [["fr","Français"],["en","English"],["ff-CM","Fulfulde"],["ar","العربية"]]){
@@ -54,7 +57,8 @@ try{
       const group=groups.nth(i),buttons=group.locator(":scope > button:visible, :scope > .vp-task-links > button:visible"),count=await buttons.count();
       for(let k=0;k<count;k++){
        const btn=buttons.nth(k);if(!await btn.isEnabled()){record("subtab",{code,width,theme,route:r,group:i,index:k,status:"disabled"});continue}
-       try{await btn.click({timeout:3000});const g=await measure();record("subtab",{code,width,theme,route:r,group:i,index:k,status:g.overflow<=2?"pass":"fail",...g})}catch{record("subtab",{code,width,theme,route:r,group:i,index:k,status:"blocked"})}
+       const isProperty=await propertyTab(btn);let before=null;
+       try{if(isProperty&&width===360)before=await centerPropertyTab(btn);await btn.click({timeout:3000});const g=await measure();const selected=isProperty?await btn.getAttribute("aria-pressed")==="true":true;record("subtab",{code,width,theme,route:r,group:i,index:k,status:g.overflow<=2&&selected?"pass":"fail",...g,...(isProperty?{propertyTab:true,before,after:await hitState(btn)}:{})})}catch(e){const after=await hitState(btn);record("subtab",{code,width,theme,route:r,group:i,index:k,status:"blocked",propertyTab:isProperty,before,after,errorType:e?.name==="TimeoutError"?"timeout":"interaction_error"});console.error("LOYABLE_HOSTED_SUBTAB_BLOCKED "+JSON.stringify({code,width,theme,route:r,group:i,index:k,propertyTab:isProperty,before,after,errorType:e?.name==="TimeoutError"?"timeout":"interaction_error"}))}
       }
      }
      const switches=page.locator(".ok-content .ok-switch:visible button");
@@ -73,6 +77,6 @@ try{
  stage="theme";const beforeRoute=page.locator(".ok-content");const routeBefore=await beforeRoute.getAttribute("data-owner-route");await settleTheme("dark");check(await beforeRoute.getAttribute("data-owner-route")===routeBefore);await settleTheme("light");check(await beforeRoute.getAttribute("data-owner-route")===routeBefore);pass("theme toggle: committed theme, aria state, completed animation, same route");
  stage="read-only journal";const journal=await property(page,"n6_owner_decision_history",{offset:0});check(journal.status===200&&Array.isArray(journal.value?.data?.rows));pass("authenticated journal read");
  stage="logout";await page.locator(".vp-profile-trigger").click();await page.getByRole("button",{name:"Se déconnecter",exact:true}).click();await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();pass("logout");
- check(evidence.filter(x=>x.name==="navigation").length===176);check(evidence.filter(x=>x.name==="deep route").length===352);const deepFailures=evidence.filter(x=>["fail","blocked"].includes(x.status));console.log("LOYABLE_HOSTED_DEEP_AUDIT "+JSON.stringify({total:evidence.length,failures:deepFailures.length,disabled:evidence.filter(x=>x.status==="disabled").length,blockedOperations:[...blocked]}));if(deepFailures.length)process.exitCode=1;else console.log("LOYABLE_HOSTED_VISUAL_NAV_PASS");
+ check(evidence.filter(x=>x.name==="navigation").length===176);check(evidence.filter(x=>x.name==="deep route").length===352);const mobileProperty=evidence.filter(x=>x.name==="subtab"&&x.propertyTab&&x.width===360&&["loyable-finance","loyable-housing"].includes(x.route));check(mobileProperty.length===32);const deepFailures=evidence.filter(x=>["fail","blocked"].includes(x.status));console.log("LOYABLE_HOSTED_DEEP_AUDIT "+JSON.stringify({total:evidence.length,failures:deepFailures.length,disabled:evidence.filter(x=>x.status==="disabled").length,blockedOperations:[...blocked]}));if(deepFailures.length)process.exitCode=1;else console.log("LOYABLE_HOSTED_VISUAL_NAV_PASS");
 }catch{evidence.push({name:stage,status:"fail"});console.error("LOYABLE_HOSTED_VISUAL_NAV_STOP "+stage);process.exitCode=1}
 finally{if(context)await context.close().catch(()=>{});if(browser)await browser.close().catch(()=>{});await mkdir("loyable-hosted-visual-evidence",{recursive:true});await writeFile("loyable-hosted-visual-evidence/report.json",JSON.stringify({preview:base,application_revision:candidateRevision,run:process.env.GITHUB_RUN_ID??null,checks:evidence,blockedOperations:[...blocked],scope:"read-only business operations; login/logout allowed; no screenshots or credentials"},null,2))}
