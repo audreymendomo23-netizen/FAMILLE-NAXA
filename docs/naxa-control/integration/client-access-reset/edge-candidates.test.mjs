@@ -29,3 +29,16 @@ test('only qualified app is enabled; denied identity checks cannot call provider
 test('receipt only after reserve, admin update, password sign-in and global logout',async()=>{let f=fixture();const r=await resetClientAccess(f.cfg);assert.equal(r.login_id,login);assert.equal(r.temporary_password,secret);assert.equal(r.require_password_change,true);assert.equal(f.calls.at(-2)[0],'logout');assert.equal(f.calls.at(-1)[1].p_success,true)});
 test('proof failure records review, never returns password or repeats mutation',async()=>{let f=fixture(true);await assert.rejects(resetClientAccess(f.cfg));assert.equal(f.calls.at(-1)[1].p_success,false);assert.equal(f.calls.filter(x=>x[1]==='PUT').length,1);assert.equal(f.calls.filter(x=>x[0]==='logout').length,0)});
 test.after(()=>rmSync(dir,{recursive:true,force:true}));
+
+test('GrillaD server accepts the eight-character personal password policy before credential verification',async()=>{
+ const rotation=bundle.grillad.files.find(f=>f.name==='first-use.mjs');
+ writeFileSync(join(dir,rotation.name),rotation.content);
+ const {rotateFirstUse}=await import(pathToFileURL(join(dir,rotation.name)).href);
+ let calls=0;
+ const provider={rateLimit:async()=>{calls++;return true},verify:async()=>null};
+ const valid={phone:login,password:secret,new_password:'Naxa2027'};
+ assert.equal((await rotateFirstUse(valid,provider)).status,401);
+ assert.equal(calls,1);
+ for(const v of ['Naxa202','naxa2027','NAXA2027','NaxaTest'])assert.equal((await rotateFirstUse({...valid,new_password:v},provider)).status,400,v);
+ assert.equal(calls,1);
+});
