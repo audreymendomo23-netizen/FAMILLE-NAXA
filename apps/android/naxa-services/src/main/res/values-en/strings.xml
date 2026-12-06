@@ -20,7 +20,7 @@
     <string name="change_password_title">Secure your account</string>
     <string name="change_password_explainer">Change the temporary password before continuing.</string>
     <string name="current_password">Temporary / current password</string>
-    <string name="new_password">New password (at least 10 characters)</string>
+    <string name="new_password">New password (8 characters minimum: uppercase, lowercase, digit)</string>
     <string name="confirm_password">Confirm new password</string>
     <string name="save_password">Save new password</string>
     <string name="dashboard_greeting">Hello, %1$s</string>
