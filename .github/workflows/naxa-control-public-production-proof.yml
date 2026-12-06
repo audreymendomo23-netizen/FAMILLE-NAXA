@@ -1,0 +1,75 @@
+name: MY NAXA — public production proof (read only)
+on:
+  push:
+    branches: [work/naxa-control-20261203]
+    paths: ['.github/workflows/naxa-control-public-production-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  public-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify public release and entry routes without deployment credentials
+        env:
+          CANDIDATE: 237087afd9d0c8f07cb935147e4b21d7c7600059
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess, urllib.request, urllib.parse
+          from html.parser import HTMLParser
+          from hashlib import sha256
+          from pathlib import Path
+          origin = "https://naxa-control.pages.dev"
+          candidate = os.environ["CANDIDATE"]
+          def get(url, headers=None):
+              req = urllib.request.Request(url, headers=headers or {"Cache-Control":"no-cache"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  assert urllib.parse.urlsplit(r.geturl()).netloc == urllib.parse.urlsplit(url).netloc, "Unexpected response host"
+                  return r.read()
+          api = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/47332435658"
+          h = {"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"}
+          run = json.loads(get(api,h))
+          assert run["head_sha"] == candidate and run["conclusion"] == "success", "Candidate qualification missing"
+          jobs = json.loads(get(api+"/jobs",h))["jobs"]
+          assert all(any(j["name"]==n and j["conclusion"]=="success" for j in jobs) for n in ("web","sql"))
+          rev = os.environ["GITHUB_SHA"]
+          release = json.loads(get(origin+"/control-release.json?audit="+rev))
+          served = release.get("commit","")
+          assert isinstance(served,str) and re.fullmatch(r"[0-9a-f]{40}",served), "Missing full production SHA"
+          print("Observed production SHA:", served)
+          print("Observed profile:", release.get("profile"))
+          assert subprocess.run(["git","merge-base","--is-ancestor",served,"HEAD"]).returncode==0, "Served SHA not on audited branch history"
+          changed = subprocess.check_output(["git","diff","--name-only",candidate,served],text=True).splitlines()
+          assert all(p.startswith(("docs/",".github/workflows/")) for p in changed), "Served source is not equivalent to the qualified candidate"
+          assert release.get("profile")=="loyable-staff", "Unexpected production profile"
+          for k in ("staff_default","staff_governance","financial_reads","inventory","native_clients"):
+              assert release.get(k) is True, "Required release flag missing: "+k
+          class Assets(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.paths=set()
+              def handle_starttag(self,tag,attrs):
+                  for name,v in attrs:
+                      if name in ("src","href") and v and re.fullmatch(r"/assets/[^/?#]+\.(js|css)",v): self.paths.add(v)
+          html = get(origin+"/?audit="+rev).decode()
+          parser=Assets(); parser.feed(html)
+          assert parser.paths and "My NAXA" in html, "No expected assets/title"
+          for route in ("/?workspace=staff","/?workspace=loyable"):
+              page=get(origin+route+"&audit="+rev).decode()
+              other=Assets(); other.feed(page)
+              assert "My NAXA" in page and other.paths==parser.paths, "Entry route mismatch: "+route
+          for path in sorted(parser.paths):
+              body=get(origin+path)
+              assert body and not body.lstrip().lower().startswith((b"<!doctype html",b"<html")), "Invalid asset: "+path
+              print(path,sha256(body).hexdigest())
+          print("MY_NAXA_PUBLIC_PROOF_PASS",served,"assets",len(parser.paths))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("Public release and route proof: "+served+"\n\n")
+              f.write("No deployment performed. No Cloudflare management access, independent build byte comparison, or authenticated business flows proven by this check.\n")
+          PY
