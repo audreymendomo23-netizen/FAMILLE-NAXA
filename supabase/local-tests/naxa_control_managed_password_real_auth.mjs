@@ -386,6 +386,13 @@ console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
  // Reproduce only the historical hosted helper, not the unrelated native client
  // functions in V8. Verify the release overlay against this known mixed baseline.
  const {readFileSync}=await import('node:fs');
+ // Snapshot the exact pre-overlay functions; subsequent LOYABLE isolation tests
+ // intentionally run against the original narrow AAL2 baseline, not hosted V11.
+ const originalAuth=execFileSync('psql',[db,'-X','-qAt','-v','ON_ERROR_STOP=1','-c',"select pg_get_functiondef(p.oid)||';' from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='naxa_control_private' and p.proname in ('operator_role','password_status') order by p.proname"],{encoding:'utf8'});
+ assert.match(originalAuth,/FUNCTION naxa_control_private\.operator_role\(/i);
+ assert.match(originalAuth,/FUNCTION naxa_control_private\.password_status\(/i);
+ const helperBefore=execFileSync('psql',[db,'-X','-qAt','-v','ON_ERROR_STOP=1','-c',"select to_regprocedure('naxa_control_private.staff_password_session(uuid,uuid)') is null"],{encoding:'utf8'}).trim();
+ assert.equal(helperBefore,'t');
  const historical=readFileSync(new URL('../drafts/naxa_control_staff_password_only_v8.sql',import.meta.url),'utf8');
  const helper=historical.match(/create function naxa_control_private\.staff_password_session\([\s\S]*?revoke all on function naxa_control_private\.staff_password_session\(uuid,uuid\) from public,anon,authenticated,service_role;/i);
  assert.ok(helper,'historical helper not found');psql(helper[0]);
@@ -408,3 +415,13 @@ console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
   const renewed=await login(f.email,f.password);assert.equal((await dashboard(renewed.access_token)).data.role,f.role);
  }
  console.log('MY_NAXA_HOSTED_AUTH_RECONCILIATION_PASS');
+ // Restore only the temporary Auth overlay in the disposable test database.
+ // Keep the separate LOYABLE regression unchanged, including its denial assertions.
+ psql('begin;\n'+originalAuth+"\ndrop function naxa_control_private.staff_password_session(uuid,uuid);\ncommit;");
+ const restoredAuth=execFileSync('psql',[db,'-X','-qAt','-v','ON_ERROR_STOP=1','-c',"select pg_get_functiondef(p.oid)||';' from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='naxa_control_private' and p.proname in ('operator_role','password_status') order by p.proname"],{encoding:'utf8'});
+ assert.equal(restoredAuth,originalAuth);
+ const legacyAgain=await login(ae,ap);
+ assert.equal((await dashboard(legacyAgain.access_token)).ok,false);
+ assert.equal((await status(legacyAgain.access_token)).mfa_required,true);
+ console.log('MY_NAXA_AUTH_TEST_BASELINE_RESTORED_PASS');
+
