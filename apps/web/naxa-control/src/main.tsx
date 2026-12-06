@@ -42,11 +42,12 @@ const nativeClientsEnabled=import.meta.env.VITE_CONTROL_NATIVE_CLIENTS==='true';
 const nativeClientsEntry=releaseMode==='admin-initial'&&nativeClientsEnabled&&
  new URLSearchParams(window.location.search).get('workspace')==='clients';
 const loyablePasswordOnly=!nativeClientsEntry&&import.meta.env.VITE_CONTROL_CLIENT_PROVISION==='true'&&releaseMode==='admin-initial'&&(window.location.origin==='https://naxa-control.pages.dev'||(import.meta.env.VITE_CONTROL_LOYABLE_PASSWORD_ONLY==='true'&&window.location.hostname==='127.0.0.1'))&&import.meta.env.VITE_CONTROL_LOYABLE_PASSWORD_ONLY!=='false';
-const googleEnabled=!loyablePasswordOnly&&import.meta.env.VITE_CONTROL_GOOGLE_LOGIN==='true'&&releaseMode==='admin-initial';
-const deviceMfa=import.meta.env.VITE_CONTROL_WEBAUTHN_MFA!=='false'&&releaseMode==='admin-initial'&&window.location.origin==='https://naxa-control.pages.dev';
+const passwordOnly=import.meta.env.VITE_CONTROL_PASSWORD_ONLY==='true';
+const googleEnabled=!passwordOnly&&!loyablePasswordOnly&&import.meta.env.VITE_CONTROL_GOOGLE_LOGIN==='true'&&releaseMode==='admin-initial';
+const deviceMfa=!passwordOnly&&import.meta.env.VITE_CONTROL_WEBAUTHN_MFA!=='false'&&releaseMode==='admin-initial'&&window.location.origin==='https://naxa-control.pages.dev';
 const googleDirect=googleEnabled&&import.meta.env.VITE_CONTROL_GOOGLE_LINKED==='true';
 const clientProvisionEnabled=import.meta.env.VITE_CONTROL_CLIENT_PROVISION==='true'&&releaseMode==='admin-initial';
-let api:any;try{api=createControlClient({url:import.meta.env.VITE_ADMIN_SUPABASE_URL,key:import.meta.env.VITE_ADMIN_PUBLIC_KEY,managedPasswords,deviceMfa,loyablePasswordOnly})}catch{}
+let api:any;try{api=createControlClient({url:import.meta.env.VITE_ADMIN_SUPABASE_URL,key:import.meta.env.VITE_ADMIN_PUBLIC_KEY,managedPasswords,deviceMfa,loyablePasswordOnly,passwordOnly})}catch{}
 const adminLaunch=releaseMode==='admin-initial';
 const names:any={administrator:'Administration',finance:'Finances',support:'Support client',commercial:'Commercial',technical:'Technique — BI',brand_ambassador:'Brand Ambassador'};
 const sections:any={administrator:[['accounts','Comptes clients'],['decisions','Historique des validations'],['organizations','Entreprises'],['staff','STAFF et BA'],['staff_access','Accès STAFF'],['compliance','Compliance'],['crm','Reporting CRM'],['crm_summary','Supervision des activités'],['portfolio','Portefeuille clients'],['billing','Diagnostic abonnements'],['ba_commissions','Commissions BA']],finance:[['plans','Tarifs'],['subscriptions','Abonnements'],['payments','Paiements'],['billing','Diagnostic abonnements'],['ba_commissions','Commissions BA']],support:[['chat','Livechat'],['tickets','Tickets'],['recoveries','Récupération'],['compliance','Compliance']],commercial:[['crm','Reporting CRM'],['crm_summary','Supervision des activités'],['portfolio','Portefeuille clients'],['scope','Mon périmètre'],['compliance','Compliance']],technical:[['access_counts','États des accès']],brand_ambassador:[['scope','Mes applications'],['ba_commissions','Mes commissions']]};
