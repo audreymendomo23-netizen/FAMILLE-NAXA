@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
@@ -41,6 +42,13 @@ function fixture(options={}){
    assert.equal(init.headers.apikey,env.service);assert.equal(init.headers.Authorization,'Bearer '+env.service);
    assert.equal(b.p_app,'grillad');if(options.outage)return resp({},503);
    if(options.invalidResult)return resp('NS-MENDOMO');
+   if(process.env.GRILLAD_ALIAS_POSTGRES==='1'){
+    assert.match(b.p_login,/^GR-[A-Z]+(?:-[A-Z]+)*(?:-[0-9]+)?$/);
+    // Static namespace; psql's literal quoting, no shell, disposable loopback database only.
+    const input="set role service_role;\nselect coalesce(public.naxa_control_resolve_client_login_alias('grillad', :'login'),'');\n";
+    const nativeLogin=execFileSync('psql',['-XqAt','-v','ON_ERROR_STOP=1','-h','127.0.0.1','-p','5432','-U','postgres','-d','grillad_alias_ci','-v','login='+b.p_login],{input,encoding:'utf8'}).trim();
+    return resp(nativeLogin||null);
+   }
    return resp(b.p_login===alias?native:null);
   }
   if(path.endsWith('/grillad_auth_begin'))return resp(!options.locked);
