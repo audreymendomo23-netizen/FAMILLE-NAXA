@@ -24,11 +24,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Wait for exact qualified immutable preview
+      - name: Verify exact already-qualified immutable preview
         id: resolve
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash docs/loyable/qualification/resolve-current-preview.sh
+        run: bash docs/loyable/qualification/resolve-final-visual-preview.sh
   audit:
     needs: candidate
     env:
