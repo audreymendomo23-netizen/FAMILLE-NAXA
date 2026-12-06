@@ -5,6 +5,11 @@ language sql stable security definer set search_path=pg_catalog as $$
  select p_app is not null and naxa_control_private.operator_role() in ('finance','support') and exists(
  select 1 from naxa_control_private.operator_app_scopes s join famille_core.applications a on a.id=s.app_id
  where s.user_id=auth.uid() and s.app_id=p_app and s.revoked_at is null and a.status='active')
+ -- Product-wide records cannot enforce a territorial subdivision. Fail closed for
+ -- explicitly restricted Finance/Support operators; preserve legacy unpartitioned
+ -- operators only when they already have an explicit active product assignment.
+ and not exists(select 1 from naxa_control_private.operator_territories t
+ where t.user_id=auth.uid() and (t.region_code is distinct from 'ALL' or t.territory is not null))
 $$;
 revoke all on function naxa_control_private.scoped_active_app(uuid) from public,anon,authenticated,service_role;
 -- Never call the legacy unscoped dashboard for finance/support. Keep other paths unchanged.
