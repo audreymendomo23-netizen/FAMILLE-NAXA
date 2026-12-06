@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import {ownerDecisions} from "../../../apps/web/loyable/src/owner-decisions.mjs";
+const modelFixture={sites:[{id:"s"},{id:"other"}],units:[{id:"u",site_id:"s",label:"A"},{id:"v",site_id:"s",label:"B"},{id:"w",site_id:"other",label:"C"}],leases:[{id:"l",unit_id:"u",starts_on:"2026-01-01",ends_on:"2026-12-20"},{id:"x",unit_id:"w",starts_on:"2026-01-01",ends_on:"2027-01-01"}],dues:[{id:"d",lease_id:"l",kind:"rent",due_on:"2026-12-01",balance:5000},{id:"paid",lease_id:"l",kind:"rent",due_on:"2026-12-01",balance:0},{id:"outside",lease_id:"x",kind:"rent",due_on:"2026-12-01",balance:1000}]};const decisionScope={site:"s",today:"2026-12-06",limit:"2027-01-05"};assert.deepEqual(ownerDecisions(modelFixture,decisionScope).items.map(x=>x.kind),["rent","lease","unit"]);assert.equal(ownerDecisions(modelFixture,decisionScope).items[0].amount,5000);assert.equal(ownerDecisions(modelFixture,{...decisionScope,site:"wrong"}),null);assert.equal(ownerDecisions({...modelFixture,dues:[{id:"bad",lease_id:"l",kind:"rent",due_on:"bad",balance:5000}]},decisionScope).incomplete,true);
 import {mkdir} from "node:fs/promises";
 import {chromium} from "playwright";
 import {businessLabel,businessField} from "../../../apps/web/loyable/src/business-display.mjs";
@@ -151,13 +153,25 @@ try{
   assert.equal(await page.locator("html").getAttribute("dir"),code==="ar"?"rtl":"ltr");
   for(const width of [360,820,1280,1920]){
    await page.setViewportSize({width,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   const navBox=await nav.boundingBox();assert.ok(navBox&&navBox.width>0);assert.ok(await nav.locator("a:visible").evaluateAll(els=>els.every(e=>getComputedStyle(e).textShadow==="none")));assert.equal(await nav.locator(".vp-mobile-more").isVisible(),width===360);assert.ok(await nav.evaluate(e=>e.scrollWidth<=e.clientWidth+1));assert.equal(await page.locator(".vp-trend-point").count(),6);await assertPlot(30000);assert.ok(await page.locator(".vp-activity").isVisible());assert.ok(await page.locator(".vp-attention-row,.owner-shortcuts a").evaluateAll(els=>els.every(e=>getComputedStyle(e).textShadow==="none")));if(width===820)assert.ok(navBox.width>=70&&navBox.width<=80);if(width===360)assert.ok(navBox.y+navBox.height<=801);
+   const navBox=await nav.boundingBox();assert.ok(navBox&&navBox.width>0);assert.ok(await nav.locator("a:visible").evaluateAll(els=>els.every(e=>getComputedStyle(e).textShadow==="none")));assert.equal(await nav.locator(".vp-mobile-more").isVisible(),width===360);assert.ok(await nav.evaluate(e=>e.scrollWidth<=e.clientWidth+1));assert.equal(await page.locator(".vp-trend-point").count(),6);await assertPlot(30000);assert.ok(await page.locator(".vp-activity").isVisible());assert.ok(await page.locator(".vp-decision-centre").isVisible());assert.ok(await page.locator(".vp-attention-row,.owner-shortcuts a").evaluateAll(els=>els.every(e=>getComputedStyle(e).textShadow==="none")));if(width===820)assert.ok(navBox.width>=70&&navBox.width<=80);if(width===360)assert.ok(navBox.y+navBox.height<=801);
    const shell=await page.locator(".owner-private-shell").boundingBox();const header=await page.locator(".loyable-header").boundingBox();assert.ok(shell&&header&&Math.abs(shell.x)<2&&Math.abs(shell.width-width)<2&&Math.abs(header.x)<2&&Math.abs(header.width-width)<2);assert.equal(await page.locator(".owner-shortcuts a").count(),4);assert.equal(await page.locator(".vp-owner-heading").getByText("Connecte-toi à ton espace professionnel.",{exact:true}).count(),0);const footer=await page.locator(".vp-brand-footer").boundingBox(),logo=await page.locator(".vp-footer-loyable").boundingBox();assert.ok(footer&&logo&&logo.x>=footer.x&&logo.x<footer.x+footer.width/3);await page.screenshot({path:"loyable-marketplace-evidence/owner/"+code+"-"+width+".png",animations:"disabled"});
   }
  }
  console.log("LOYABLE_OWNER_PLOT_GEOMETRY_PASS: positive and zero series, exact proportional SVG bounds, 4 locales x 4 viewports, advance excluded, selection preserved");
  await lang.getByRole("button",{name:"Français",exact:true}).click();
  assert.deepEqual(observed.filter(x=>x!=="property_workspace"&&x!=="billing_status"),["refresh","request_recovery","login","login","change_password","landlord_qr_status"]);assert.equal(observed.filter(x=>x==="property_workspace").length,6);assert.deepEqual(propertyOperations.slice().sort(),["architecture_members","architecture_status","list","n5_listing_list","n5_maintenance_inbox","supervision_tasks"]);
+ // All-route shell matrix: retain existing business assertions above; record each route state.
+ const matrixRoutes=["loyable-overview","loyable-housing","loyable-tenants","loyable-finance","loyable-maintenance","loyable-listings","loyable-documents","loyable-collaborators","loyable-services","loyable-assistance","loyable-profile"];
+ await mkdir("loyable-marketplace-evidence/owner/modules",{recursive:true});
+ for(const [code,label] of [["fr","Français"],["en","English"],["ff-CM","Fulfulde"],["ar","العربية"]]){
+  await lang.getByRole("button",{name:label,exact:true}).click();
+  for(const width of [360,820,1280,1920]){
+   await page.setViewportSize({width,height:800});
+   for(const r of matrixRoutes){const link=nav.locator('a[href="#'+r+'"]');if(!await link.isVisible())await nav.locator(".vp-mobile-more").click();await link.click();await page.locator('.ok-content[data-owner-route="'+r+'"]').waitFor();assert.equal(await link.getAttribute("aria-current"),"page");assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),code+" "+width+" "+r+" overflow");assert.ok(await page.locator("#vp-owner-title").isVisible());await page.screenshot({path:"loyable-marketplace-evidence/owner/modules/"+code+"-"+width+"-"+r+".png",animations:"disabled"});}
+  }
+ }
+ console.log("LOYABLE_OWNER_176_ROUTE_SHELLS_PASS: 11 routes x 4 locales x 4 viewports; mocked data, shell states only");
+ await lang.getByRole("button",{name:"Français",exact:true}).click();
  await openNav("Finances",false);
  const loginCount=observed.filter(x=>x==="login").length;
  refreshMode="active";await page.reload();

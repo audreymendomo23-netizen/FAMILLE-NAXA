@@ -166,3 +166,35 @@
 .loyable-shell.owner-private-shell.workspace-shell .vp-trend-value{align-self:end;white-space:normal;overflow-wrap:anywhere}
 .loyable-shell.owner-private-shell.workspace-shell .vp-trend-point>small{align-self:start}
 @media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .ok-content button.vp-trend-point{grid-template-rows:minmax(26px,auto) 76px minmax(18px,auto)}.loyable-shell.owner-private-shell.workspace-shell .vp-trend-point .vp-trend-track{block-size:76px}}
+
+/* Unified private module surfaces and bounded decision centre. */
+.loyable-shell.owner-private-shell.workspace-shell .ok-content{--owner-control-radius:8px}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone{min-inline-size:0;max-inline-size:100%}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone :is(section,article,form,fieldset){min-inline-size:0;max-inline-size:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone :is(h2,h3,h4){line-height:1.35;letter-spacing:normal}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone :is(input,select,textarea){max-inline-size:100%;font:inherit}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone :is(button,a):not(:has(img)){text-shadow:none}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone nav{gap:6px;align-items:center;flex-wrap:wrap}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone :is(pre,code){white-space:pre-wrap;overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone :is(img,video){max-inline-size:100%;object-fit:contain}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone .vp-register{table-layout:auto}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-centre{background:var(--owner-surface);border:1px solid var(--owner-border);border-radius:12px;padding:16px;margin-block:14px;min-inline-size:0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-centre>header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-centre h2{font-size:1.1rem;margin:0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-centre header p{color:var(--owner-muted);font-size:.78rem;margin:5px 0 0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-filters{display:flex;gap:6px;flex-wrap:wrap;margin-block:12px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-filters button{font-size:.78rem;min-block-size:40px;padding:6px 10px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-filters button[aria-pressed=true]{background:var(--owner-active);border-color:#7896c5}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-filters span{font-variant-numeric:tabular-nums;margin-inline-start:4px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-list{display:grid;gap:0}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-list article{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;border:0;border-block-end:1px solid var(--owner-border);border-radius:0;background:transparent}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-copy{display:grid;gap:3px;min-inline-size:0;overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-copy small{font-size:.72rem;color:var(--owner-muted)}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-list article[data-kind=rent] small{color:#b45309}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-copy span{font-size:.78rem;color:var(--owner-muted)}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-dialog{box-sizing:border-box;max-inline-size:calc(100vw - 24px);inline-size:min(460px,calc(100vw - 24px));max-block-size:80dvh;overflow:auto;background:var(--owner-surface);color:var(--owner-ink);border:1px solid var(--owner-border);border-radius:14px;padding:20px}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-dialog::backdrop{background:#0b18266b}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-dialog header{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.loyable-shell.owner-private-shell.workspace-shell .vp-decision-dialog h3{margin:0}
+@media(max-width:700px){.loyable-shell.owner-private-shell.workspace-shell .vp-decision-centre{padding:12px}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-filters button{white-space:normal;min-inline-size:0}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-list article{align-items:flex-start}}
+@media(prefers-reduced-motion:no-preference){.loyable-shell.owner-private-shell.workspace-shell .ok-content[data-owner-route]>.workspace-zone:not([hidden]){animation:vp-route-enter .16s ease-out}@keyframes vp-route-enter{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}.loyable-shell.owner-private-shell.workspace-shell .vp-decision-dialog[open]{animation:vp-route-enter .16s ease-out}}
