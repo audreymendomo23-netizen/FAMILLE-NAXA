@@ -1,0 +1,71 @@
+name: BOOTIK — explicit Pages production release
+on:
+  push:
+    branches: [work/bootik-n0-20261126]
+    paths:
+      - '.github/workflows/bootik-pages-production.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bootik-pages-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/work/bootik-n0-20261126'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify intended repository and trigger existing production project
+        env:
+          CF_TOKEN: ${{ secrets.BOOTIK_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.BOOTIK_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EXPECTED_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = audreymendomo23-netizen/FAMILLE-NAXA
+          git merge-base --is-ancestor 2ba9ecfedd0c2910c339f6cbb799cce9644c88fb HEAD || { echo "Correction absent"; exit 1; }
+          grep -Fq "window.location.origin==='https://bootik-d7k.pages.dev'?'https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-gateway'" apps/web/bootik/src/main.tsx
+          test -n "$CF_TOKEN" && [[ "$CF_ACCOUNT" =~ ^[0-9a-fA-F]{32}$ ]] || { echo "BOOTIK_PAGES_CREDENTIALS_UNAVAILABLE"; exit 1; }
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          url="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects/bootik-d7k"
+          code=$(curl --silent --show-error --max-time 30 -o "$tmp/project" -w '%{http_code}' -H "Authorization: Bearer $CF_TOKEN" "$url")
+          if [ "$code" != 200 ]; then echo "BOOTIK_PAGES_PROJECT_LOOKUP_HTTP_$code"; exit 1; fi
+          jq -e '.success == true and .result.name == "bootik-d7k" and .result.subdomain == "bootik-d7k.pages.dev" and .result.production_branch == "work/bootik-n0-20261126" and .result.source.type == "github" and (.result.source.config.owner | ascii_downcase) == "audreymendomo23-netizen" and (.result.source.config.repo_name | ascii_downcase) == "famille-naxa"' "$tmp/project" >/dev/null || { echo "BOOTIK_PAGES_PROJECT_OR_BRANCH_MISMATCH"; exit 1; }
+          if jq -e --arg sha "$EXPECTED_SHA" '.result.latest_deployment | .environment == "production" and .deployment_trigger.metadata.commit_hash == $sha and (.latest_stage.status == "active" or .latest_stage.status == "success" or .latest_stage.status == "idle")' "$tmp/project" >/dev/null; then
+            echo "BOOTIK_PAGES_EXPECTED_COMMIT_ALREADY_DEPLOYING"
+          else
+            code=$(curl --silent --show-error --max-time 30 -o "$tmp/deployment" -w '%{http_code}' -H "Authorization: Bearer $CF_TOKEN" -F 'branch=work/bootik-n0-20261126' "$url/deployments")
+            if [[ ! "$code" =~ ^2[0-9][0-9]$ ]]; then echo "BOOTIK_PAGES_DEPLOY_HTTP_$code"; exit 1; fi
+            jq -e '.success == true and .result.environment == "production" and .result.deployment_trigger.metadata.branch == "work/bootik-n0-20261126"' "$tmp/deployment" >/dev/null
+            jq -r '"BOOTIK_PAGES_RELEASE_ACCEPTED deployment_id=" + .result.id + " commit=" + (.result.deployment_trigger.metadata.commit_hash // "unknown")' "$tmp/deployment"
+          fi
+      - name: Verify direct gateway in live production JavaScript
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re, time, urllib.request
+          from urllib.parse import urljoin, urlsplit
+          origin='https://bootik-d7k.pages.dev'
+          expected='https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-gateway'
+          for i in range(36):
+              try:
+                  req=urllib.request.Request(origin+'/?release='+str(time.time_ns()),headers={'Cache-Control':'no-cache'})
+                  html=urllib.request.urlopen(req,timeout=10).read().decode()
+                  for src in re.findall(r'<script[^>]+src=["\x27]([^"\x27]+\.js)["\x27]',html):
+                      asset=urljoin(origin,src)
+                      if urlsplit(asset).netloc!='bootik-d7k.pages.dev': continue
+                      js=urllib.request.urlopen(asset,timeout=10).read().decode()
+                      if expected in js and 'https://bootik-d7k.pages.dev' in js and '8 à 64 caractères' in js:
+                          print('BOOTIK_PUBLIC_DIRECT_GATEWAY_RELEASE_PASS',urlsplit(asset).path)
+                          raise SystemExit(0)
+              except Exception as e:
+                  print('Public probe:',type(e).__name__)
+              time.sleep(10)
+          raise SystemExit('BOOTIK_PUBLIC_RELEASE_NOT_CONFIRMED')
+          PY
