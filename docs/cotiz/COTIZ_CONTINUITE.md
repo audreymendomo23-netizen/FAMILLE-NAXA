@@ -1021,3 +1021,7 @@ Recontrôle de [47710645785](https://github.com/audreymendomo23-netizen/FAMILLE-
 
 ### 72.18 — Relecture contradictoire des preuves Web et Android
 [47710645785](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47710645785) : 8/8 SUCCESS. Journal Web 146275262622 indique passed=22, journal Android-live 146275262668 confirme COTIZ_B1_NATIVE_QR_REAL_DECODE_REVOKE_PASS et les trois autres marqueurs natifs. Le retour de veille à échéance n'est pas démontré par ce marqueur ; postflight SQL consentement nominatif non renforcé (écriture bloquée précédemment, aucune nouvelle tentative dans cette passe). DRAW officiel et qualification hébergée/raccordements restent ouverts, registre strict 0 V/42 J/6 R. Aucun code, rejeu, activation ni migration.
+
+
+### 72.19 — Reprise de l'existant et maintien des preuves
+[47710645785](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47710645785) : 8/8 SUCCESS au contrôle direct. Aucun nouveau delta ni rejeu, conserver les preuves Web 22/22 et Android historiques. Renforcement SQL QR non appliqué (blocage d'écriture antérieur), expiration à la reprise native non démontrée ; DRAW officiel et qualification hébergée/raccordements ouverts. Registre strict 0 V/42 J/6 R sur 48 lots inchangé. Aucun changement métier, activation ou migration.
