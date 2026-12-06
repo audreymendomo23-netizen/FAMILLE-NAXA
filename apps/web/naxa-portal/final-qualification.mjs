@@ -13,10 +13,12 @@ assert.equal(captures.jobly.view,'offers');
 assert.equal(captures.loyable.view,'owner-dashboard');
 assert.equal(captures.jobly.fixture,true);
 assert.equal(captures.loyable.fixture,true);
+const devices=(await readJSON('media/device-showcase-manifest.json')).images;
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const tasks=new Map();
 for(const route of routes){if(route.endsWith('/404.html')||route==='/404.html')continue;tasks.set(route,join(root,route.replace(/^\//,'')+'index.html'));}
 for(const a of Object.values(captures))tasks.set('/'+a.file,join(root,a.file));
+for(const a of Object.values(devices))tasks.set('/'+a.file,join(root,a.file));
 for(const a of Object.values(display.images))tasks.set('/'+a.file,join(root,a.file));
 for(const p of ['/style.css','/portal.mjs','/motion.css','/motion.mjs','/sitemap.xml','/robots.txt','/media/interface-capture-manifest.json'])tasks.set(p,join(root,p.slice(1)));
 const rows=[];const work=[...tasks.entries()];
