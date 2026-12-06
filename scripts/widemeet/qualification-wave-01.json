@@ -263,7 +263,11 @@
       "markers": [
         {
           "suite": "replay",
-          "marker": "WAVE01 language reset persists and other account remains unchanged"
+          "marker": "actual individual language preferences persisted, strict validation, reset and account isolation"
+        },
+        {
+          "suite": "replay",
+          "marker": "real browser language and listening preference pages persist and reset account settings"
         }
       ],
       "complete": false
@@ -403,7 +407,7 @@
       "markers": [
         {
           "suite": "replay",
-          "marker": "WAVE01 revoked minutes export denied for previously authorized recipient"
+          "marker": "actual N4 closed-room minutes versioning, expiry-independent archives, approval, selected recipients, read audit and revocation"
         }
       ],
       "complete": false
@@ -470,7 +474,11 @@
       "markers": [
         {
           "suite": "replay",
-          "marker": "WAVE01 closed support ticket denies new replies and outsider read"
+          "marker": "private support ticket: exact retry, cross-account denial, atomic agent claim, isolated reply and closure"
+        },
+        {
+          "suite": "replay",
+          "marker": "real browser support intake, agent claim/reply, automatic refresh, requester message and closure"
         }
       ],
       "complete": false
