@@ -73,12 +73,27 @@ jobs:
           mkdir -p "$RUNNER_TEMP/wm-media-db"
           cd "$RUNNER_TEMP/wm-media-db"
           supabase init
+          # Isolate the PostgreSQL listener from the runner's pre-existing 54322.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("supabase/config.toml")
+          text = p.read_text()
+          section = re.search(r"(?m)^\[db\][^\n]*\n(?:(?!^\[).)*", text, re.S|re.M)
+          assert section, "Missing [db] configuration"
+          old = section.group()
+          new, count = re.subn(r"(?m)^(port\s*=\s*)54322\s*$", r"\g<1>55522", old)
+          assert count == 1, "Unexpected database port"
+          new, count = re.subn(r"(?m)^(shadow_port\s*=\s*)54320\s*$", r"\g<1>55520", new)
+          assert count == 1, "Unexpected shadow port"
+          p.write_text(text[:section.start()] + new + text[section.end():])
+          PY
           supabase start
           supabase status -o env > "$RUNNER_TEMP/wm-media.env"
           chmod 600 "$RUNNER_TEMP/wm-media.env"
           set -a; source "$RUNNER_TEMP/wm-media.env"; set +a
           [[ "$API_URL" == http://127.0.0.1:54321 ]] || exit 1
-          [[ "$DB_URL" == postgresql://postgres:*@127.0.0.1:54322/postgres ]] || exit 1
+          [[ "$DB_URL" == postgresql://postgres:*@127.0.0.1:55522/postgres ]] || exit 1
           # Same preinstalled-client strategy as NAXA SERVICES technical gate.
           if ! command -v psql >/dev/null; then
             sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
