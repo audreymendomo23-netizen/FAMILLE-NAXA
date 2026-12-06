@@ -14,7 +14,7 @@ const dir=mkdtempSync(join(tmpdir(),'grillad-real-iam-'));
 after(()=>rmSync(dir,{recursive:true,force:true}));
 const candidate=JSON.parse(readFileSync(new URL('./grillad-v22-readable-login-candidate.json',import.meta.url),'utf8'));
 for(const f of candidate.files)writeFileSync(join(dir,f.name),f.content);
-const {handle}=await import(pathToFileURL(join(dir,'handler.mjs')).href);
+const {handle}=await import(process.env.GRILLAD_TEST_NATIVE==='1'?new URL('../../../supabase/functions/grillad/handler.mjs',import.meta.url).href:pathToFileURL(join(dir,'handler.mjs')).href);
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const origin='https://grillad.example.test';
 const env={url,key,service,origins:[origin],firstUseEnabled:true,readableLoginEnabled:true};
