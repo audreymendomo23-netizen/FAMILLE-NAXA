@@ -419,3 +419,9 @@
  .loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-membership-row>button{max-inline-size:100%}
  .loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-offer-comparison>div>article>button{min-block-size:44px}
 }
+
+/* BULK-VISUAL-02 — isolate module heading and description in normal layout. */
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-b5-intro{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:6px;margin-block:12px 14px;min-inline-size:0}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-b5-intro>h3,.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-b5-intro>p{display:block;position:static;transform:none;float:none;margin:0;padding:0;min-block-size:0;height:auto;overflow-wrap:anywhere}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-b5-intro>h3{font-size:1rem;line-height:1.4;color:var(--owner-ink);font-weight:750}
+.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-b5-intro>p{font-size:.85rem;line-height:1.5;color:var(--owner-muted)}
