@@ -179,3 +179,6 @@ B7 replay — CAP35 snapshot coherence and restart, CAP36 numeric report integri
 
 ### Requalification de publication LOYABLE — 06/12/2026
 Rejouer ensemble le socle, les parcours natifs, Chromium, N2, la preview et les contrôles publics hébergés après publication Edge v19. Aucun changement de code métier ou de recette, aucune publication de production Web par ce registre. La recette photo authentifiée hébergée reste distincte et non attestée.
+
+### Requalification P0 refus métier FREE — 06/12/2026
+Correction limitée au bridge Web : conservation HTTP 409 pour property_workspace et tenant_create, corps générique sans données internes, autres statuts et garde authentification inchangés. Rejouer toutes les campagnes sur le nouveau SHA exact. La recette hébergée doit cibler la prochaine preview immuable et distinguer un vrai refus d'une panne 503 ; ne jamais accepter 503 comme preuve quota.

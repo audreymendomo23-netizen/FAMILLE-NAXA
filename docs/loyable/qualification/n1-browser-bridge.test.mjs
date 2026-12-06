@@ -142,3 +142,16 @@ test("marginal tier proposal never creates cliff",()=>{assert.deepEqual(volumeEs
 import {billingAmount,billingVersion} from "../../../apps/web/loyable/src/billing-catalogue.mjs";
 for(const [n,amount] of [[1,500],[5,2500],[6,2900],[20,8500],[21,8800],[50,17500],[51,17750],[100,30000],[200,55000]]){assert.equal(billingAmount("access",n),amount);assert.equal(billingAmount("premium",n,"annual"),amount*20)}
 assert.equal(billingAmount("legacy",6),6000);assert.equal(billingAmount("free",1),null);assert.equal(billingVersion("access"),"marginal-v1");
+
+// A real business refusal is not an infrastructure outage; never expose upstream data.
+test("scoped property and tenant conflicts preserve 409 without leaking response data",async()=>{
+ const headers={cookie:"__Host-ly-access=fixture-session"};
+ for(const [action,input] of [["property_workspace",{operation:"create_unit",input:{label:"quota fixture"}}],["tenant_create",{display_name:"quota fixture",site_id:"fixture"}]]){
+  for(const [status,expected] of [[409,409],[401,401],[403,401],[429,429],[502,503],[503,503]]){
+   const response=await handleBrowserSession(req(action,input,headers),{...cfg,fetcher:async()=>Response.json({error:"private fixture",debug:"never expose"},{status})});
+   assert.equal(response.status,expected);assert.deepEqual(await response.json(),{message:"Demande non aboutie."});assert.equal(response.headers.get("Cache-Control"),"no-store");
+  }
+  let called=0;const response=await handleBrowserSession(req(action,input),{...cfg,fetcher:async()=>{called++;return new Response(null,{status:409})}});assert.equal(response.status,401);assert.equal(called,0);
+ }
+ const login=await handleBrowserSession(req("login",{identifier:"LY-1234",password:"fixture"}),{...cfg,fetcher:async()=>new Response(null,{status:409})});assert.equal(login.status,503);
+});
