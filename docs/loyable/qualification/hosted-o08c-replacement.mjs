@@ -17,6 +17,23 @@ const rows=async()=>{const r=await api(page,"tenant_list");check(r.status===200&
 const occupied=x=>x.filter(m=>["pending","active"].includes(m.state));
 const nav=async name=>{const l=page.locator(".ok-nav").getByRole("link",{name,exact:true,includeHidden:true});if(!await l.isVisible())await page.locator(".vp-mobile-more").click();await l.click();check(await l.getAttribute("aria-current")==="page")};
 const login=async(pg,id,pw,role)=>{await pg.getByLabel("Identifiant LOYABLE").fill(id);await pg.getByLabel("Mot de passe",{exact:true}).fill(pw);if(role==="tenant"){const box=pg.getByRole("checkbox");if(await box.count())await box.check()}const response=pg.waitForResponse(r=>r.url()===base+"/session/login"&&r.request().method()==="POST");await pg.getByRole("button",{name:"Se connecter",exact:true}).click();const reply=await response;check(reply.status()===200);const data=await reply.json();check(data.account?.role_code===role&&!Object.hasOwn(data,"access_token")&&!Object.hasOwn(data,"refresh_token"));return data};
+
+const ownerPanel=()=>page.getByRole("region",{name:"Accès locataires",exact:true});
+const verifyQuotaUI=async(used)=>{
+ const panel=ownerPanel();
+ await panel.getByRole("button",{name:"Afficher les rattachements",exact:true}).click();
+ const quota=panel.getByRole("status").filter({hasText:"Locataires utilisés (FREE)"});
+ await quota.getByText(used+"/2",{exact:true}).waitFor();
+ const create=panel.getByRole("button",{name:"Créer un compte personnel",exact:true});
+ await panel.getByLabel("Site autorisé",{exact:true}).selectOption(siteId);
+ await panel.getByLabel("Nom du locataire",{exact:true}).fill(denialName);
+ await page.waitForFunction(({expected})=>{const p=document.querySelector('section[aria-label="Accès locataires"]');const b=[...(p?.querySelectorAll("button")??[])].find(x=>x.textContent.trim()==="Créer un compte personnel");return !!b&&b.disabled===expected},{expected:used===2});
+ check((await create.isDisabled())===(used===2));
+ if(used===2)await panel.getByText("Vous avez atteint la limite de deux locataires autorisés par votre offre FREE.",{exact:true}).waitFor();
+ else check(await panel.getByText("Vous avez atteint la limite de deux locataires autorisés par votre offre FREE.",{exact:true}).count()===0);
+ // No submission: the name is only a probe of the button's entitlement state.
+ await panel.getByLabel("Nom du locataire",{exact:true}).fill("");
+};
 const make=async(name)=>{
  phase=name;
  const panel=page.getByRole("region",{name:"Accès locataires"});
@@ -26,7 +43,7 @@ const make=async(name)=>{
  const response=await pending;phase="";check(response.status()===200);const issued=await response.json();
  check(/^LY-[A-Z0-9]{12}$/.test(issued.login_id??"")&&typeof issued.temporary_password==="string"&&issued.temporary_password.length>=10&&issued.require_password_change===true&&!created.has(issued.login_id));
  created.set(issued.login_id,{name,access:issued});
- const receipt=panel.getByRole("status");await receipt.getByText("Identifiant et mot de passe temporaire",{exact:true}).waitFor();check(await receipt.locator("code").textContent()===issued.temporary_password);check(await receipt.getByText(issued.login_id,{exact:true}).isVisible());await receipt.getByRole("button",{name:"Masquer définitivement",exact:true}).click();await receipt.waitFor({state:"hidden"});
+ const receipt=panel.getByRole("status").filter({has:page.getByRole("heading",{name:"Identifiant et mot de passe temporaire",exact:true})});await receipt.waitFor();check(await receipt.locator("code").textContent()===issued.temporary_password);check(await receipt.getByText(issued.login_id,{exact:true}).isVisible());await receipt.getByRole("button",{name:"Masquer définitivement",exact:true}).click();await receipt.waitFor({state:"hidden"});check(await panel.locator("code").count()===0);
  const fresh=await rows(),row=fresh.find(x=>x.login_id===issued.login_id);check(row?.state==="pending"&&row.display_name===null&&uuid.test(row.id));created.get(issued.login_id).id=row.id;return issued;
 };
 const endMembership=async(row,viaUI=false)=>{
@@ -62,11 +79,11 @@ try{
  stage="FREE activation";if(!billing.value.free_active){phase="activate";check((await api(page,"billing_enable_free")).status===200);phase=""}const status=await api(page,"billing_status");check(status.status===200&&status.value?.free_active===true&&status.value?.active!==true);
  stage="site scope";if(!p.sites.length){phase="site";await nav("Patrimoine");const panel=page.getByRole("region",{name:"Gestion immobilière",exact:true});await panel.getByLabel("Nom du site",{exact:true}).fill(siteName);await panel.getByRole("button",{name:"Créer le site",exact:true}).click();await panel.getByText("Site enregistré",{exact:true}).waitFor();phase=""}
  const afterSite=await property(page,"list");check(afterSite.status===200&&afterSite.value?.data?.sites?.length===1&&afterSite.value.data.sites[0].name===siteName&&afterSite.value.data.units.length===0);siteId=afterSite.value.data.sites[0].id;check(uuid.test(siteId));await nav("Locataires");
- stage="create two pending tenants";const first=await make(names[0]),second=await make(names[1]);const full=await rows();check(occupied(full).length===2);pass("two pending invitations and one-time credentials");
+ stage="create two pending tenants";const first=await make(names[0]),second=await make(names[1]);const full=await rows();check(occupied(full).length===2);await verifyQuotaUI(2);pass("two pending invitations, one-time credentials, and UI quota 2/2");
  stage="third tenant denial";phase=denialName;const denied=await api(page,"tenant_create",{display_name:denialName,site_id:siteId});phase="";check([401,403,409].includes(denied.status));const unchanged=await rows();check(occupied(unchanged).length===2&&unchanged.every(x=>full.some(y=>y.id===x.id)));pass("third tenant denied");
- stage="cancel first invitation";const firstRow=full.find(x=>x.login_id===first.login_id);const freed=await endMembership(firstRow,true);check(occupied(freed).length===1);pass("real cancellation releases quota");
+ stage="cancel first invitation";const firstRow=full.find(x=>x.login_id===first.login_id);const freed=await endMembership(firstRow,true);check(occupied(freed).length===1);await verifyQuotaUI(1);pass("real cancellation releases quota and re-enables UI creation");
  stage="old personal account still usable";await tenantJourney(first);pass("old personal account login and ended membership preserved");
- stage="replacement";const replacement=await make(names[2]);const restored=await rows();check(occupied(restored).length===2&&restored.find(x=>x.login_id===replacement.login_id)?.state==="pending");pass("new replacement credentials and quota restored");
+ stage="replacement";const replacement=await make(names[2]);const restored=await rows();check(occupied(restored).length===2&&restored.find(x=>x.login_id===replacement.login_id)?.state==="pending");await verifyQuotaUI(2);pass("new replacement credentials and UI quota restored to 2/2");
  stage="replacement tenant login and acceptance";await tenantJourney(replacement,created.get(replacement.login_id).id);const final=await rows();check(final.find(x=>x.login_id===replacement.login_id)?.state==="active"&&occupied(final).length===2);pass("replacement login, password, onboarding and active membership");
  stage="cleanup scoped memberships";for(const row of occupied(await rows()))await endMembership(row);check(occupied(await rows()).length===0);pass("synthetic quota returned to zero; personal accounts retained");
  stage="owner logout";check((await api(page,"logout")).status===200);check([401,403].includes((await api(page,"tenant_list")).status));pass("owner logout");console.log("LOYABLE_HOSTED_O08C_REPLACEMENT_PASS");
