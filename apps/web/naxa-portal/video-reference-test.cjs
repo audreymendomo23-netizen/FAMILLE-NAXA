@@ -1,5 +1,6 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE);
 const assert=require('node:assert/strict');
+const {inspectMedia}=require('./media-audit.cjs');
 const origin=process.env.NAXA_PREVIEW_ORIGIN||'http://127.0.0.1:4173';
 const {mkdirSync,readFileSync,writeFileSync}=require('node:fs');
 (async()=>{const browser=await chromium.launch({headless:true});mkdirSync('browser-proof',{recursive:true});try{
@@ -17,8 +18,7 @@ const {mkdirSync,readFileSync,writeFileSync}=require('node:fs');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width+' '+lang);
  assert.equal(await page.locator('.vr-mesh').evaluate(n=>getComputedStyle(n).animationName),'none');
  assert.equal(await page.locator('.vr-portfolio').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(233, 21, 36)');
- const images=page.locator('.vr-experience img');
- for(const img of await images.all()){const src=await img.getAttribute('src');try{await img.evaluate(async n=>{n.loading='eager';await n.decode()});}catch(e){throw Error('Cannot decode '+src+' at '+lang+' / '+width+'px: '+e.message);}assert.ok(await img.evaluate(n=>n.naturalWidth>0&&new URL(n.currentSrc).origin===location.origin),src);}
+ const media=await inspectMedia(page,'.vr-experience img');assert.deepEqual(media.broken,[],lang+' / '+width+'px');
  await page.screenshot({path:'browser-proof/video-reference-'+(lang.slice(1)||'fr')+'-'+width+'.png',fullPage:true,animations:'disabled'});
  assert.deepEqual(errors,[]);
  await page.close();
@@ -26,9 +26,10 @@ const {mkdirSync,readFileSync,writeFileSync}=require('node:fs');
  // Capture actual French institutional routes from the generated manifest before legacy browser tests.
  const auditPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
  const audit=[];const routes=JSON.parse(readFileSync('dist/routes.json','utf8')).filter(r=>!r.startsWith('/en/')&&!r.startsWith('/ar/')&&!r.endsWith('.html'));
- for(const route of routes){const name=route==='/'?'accueil':route.split('/').filter(Boolean).join('--');const errors=[];const onError=e=>errors.push(e.message);auditPage.on('pageerror',onError);const response=await auditPage.goto(origin+route);const broken=await auditPage.locator('main img[src]').evaluateAll(async images=>{const out=[];for(const img of images){img.loading='eager';try{await img.decode();if(!img.naturalWidth)out.push(img.getAttribute('src'));}catch{out.push(img.getAttribute('src'));}}return out;});const overflow=await auditPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);await auditPage.screenshot({path:'browser-proof/route-'+name+'.png',fullPage:true,animations:'disabled'});audit.push({route,status:response.status(),title:await auditPage.title(),broken,overflow,errors});auditPage.off('pageerror',onError);}
+ for(const route of routes){const name=route==='/'?'accueil':route.split('/').filter(Boolean).join('--');const errors=[];const onError=e=>errors.push(e.message);auditPage.on('pageerror',onError);const response=await auditPage.goto(origin+route);const {broken}=await inspectMedia(auditPage);const overflow=await auditPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);await auditPage.screenshot({path:'browser-proof/route-'+name+'.png',fullPage:true,animations:'disabled'});audit.push({route,status:response.status(),title:await auditPage.title(),broken,overflow,errors});auditPage.off('pageerror',onError);}
  writeFileSync('browser-proof/route-audit.json',JSON.stringify(audit,null,2));await auditPage.close();
  assert.deepEqual(audit.filter(x=>x.status!==200||x.broken.length||x.overflow||x.errors.length),[],'French route audit failures');
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});await page.goto(origin+'/reference-video/');assert.ok(await page.locator('.vr-mesh').evaluate(n=>n.getAnimations().length>0));await page.locator('#motion-toggle').click();assert.equal(await page.locator('.vr-mesh').evaluate(n=>getComputedStyle(n).animationName),'none');await page.close();
+ const lazy=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});await lazy.goto(origin+'/');const distant=lazy.locator('.vr-mosaic img[data-original-src]').last();assert.equal(await distant.getAttribute('src'),null,'distant original must not be requested before scrolling');await distant.scrollIntoViewIfNeeded();await lazy.waitForFunction(()=>{const i=[...document.querySelectorAll('.vr-mosaic img[data-original-src]')].at(-1);return i?.complete&&i.naturalWidth>0;},null,{timeout:30000});await lazy.close();
  console.log('Video reference: 12 viewport/language combinations; media, links, palette, motion pause and screenshot proof passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

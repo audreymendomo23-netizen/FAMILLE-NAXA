@@ -217,3 +217,10 @@ body[data-design="naxa-video"] .vr-portfolio .vr-link{color:white;margin-inline-
 
 /* Industry selectors are editorial rows, not pill buttons. */
 body[data-design="naxa-video"][data-layout="home"] .industry-picker button{border-radius:0;box-shadow:none}
+
+/* Contrast is provided by the text itself, not a veil over the original hero photo. */
+body[data-design="naxa-video"] .hero.corporate-hero.premium-hero :is(.eyebrow,.lede,.hero-secondary),body[data-design="naxa-video"] .premium-caption{background:#080808;color:#fff;text-shadow:none;padding:5px 9px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+body[data-design="naxa-video"] .hero.corporate-hero.premium-hero .eyebrow{width:fit-content;max-width:100%}
+body[data-design="naxa-video"] .premium-caption{width:fit-content;max-width:100%;margin-inline:auto}
+.vr-experience img[data-original-src]:not([src]){background:#e8e5df;color:#191919}
+.vr-vision-art img[data-original-src]:not([src]){background:transparent}

@@ -61,3 +61,9 @@ for(const form of document.querySelectorAll('.scenario-form')){form.hidden=false
 for(const list of document.querySelectorAll('.candidate-checklist')){list.hidden=false;const boxes=[...list.querySelectorAll('[data-prep-check]')],status=list.querySelector('.candidate-progress');const update=()=>{const n=boxes.filter(x=>x.checked).length;status.textContent=n===boxes.length?T('Préparation terminée. Aucun document n’a été transmis.'):n+' / '+boxes.length;};for(const x of boxes)x.addEventListener('change',update);list.querySelector('[data-prep-reset]').addEventListener('click',()=>{for(const x of boxes)x.checked=false;update();});update();}
 function skipPausedTransition(e){if(reduced.matches||document.documentElement.classList.contains('motion-paused'))e.viewTransition?.skipTransition();}
 window.addEventListener('pageswap',skipPausedTransition);window.addEventListener('pagereveal',skipPausedTransition);
+
+// Original photo files are fetched only when their display slot approaches the viewport.
+// Keep dimensions and alt in the DOM; noscript retains the native image fallback.
+const originalPhotos=[...document.querySelectorAll('img[data-original-src]')];
+const loadOriginalPhoto=img=>{if(!img.hasAttribute('src')){img.loading='eager';img.src=img.dataset.originalSrc;}};
+if('IntersectionObserver' in window){const originalObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){loadOriginalPhoto(entry.target);originalObserver.unobserve(entry.target);}},{rootMargin:'120px'});originalPhotos.forEach(img=>originalObserver.observe(img));}else originalPhotos.forEach(loadOriginalPhoto);
