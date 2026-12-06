@@ -15,3 +15,8 @@ class GrilladPersonalPasswordTest {
  @Test fun maximumAndUtf8(){assertTrue(grilladValidPersonalPassword("Aa1"+"x".repeat(61),"Temporary1234"));assertFalse(grilladValidPersonalPassword("Aa1"+"x".repeat(62),"Temporary1234"));assertTrue(grilladValidPersonalPassword("Aa1"+"😀".repeat(17),"Temporary1234"));assertFalse(grilladValidPersonalPassword("Aa1"+"😀".repeat(18),"Temporary1234"))}
  @Test fun cannotReuseTemporary(){assertFalse(grilladValidPersonalPassword("Abcdefg1","Abcdefg1"))}
 }
+
+class GrilladCentralIdentifierTest {
+ @Test fun optInAndLegacy(){assertNull(grilladCentralIdentifier("GR-MENDOMO-2"));assertEquals("GR-MENDOMO-2",grilladCentralIdentifier(" gr-mendomo-2 ",true));assertEquals("gr-1234567890abcdef1234",grilladCentralIdentifier("GR-1234567890ABCDEF1234",true))}
+ @Test fun rejectInvalid(){for(v in listOf("NS-MENDOMO","GR-A","GR-MENDOMO-01","GR-MENDOMO-1","GR-MÉNDO","GR-"+"A".repeat(41),"GR-MENDOMO-1000000","+237600000000"))assertNull(v,grilladCentralIdentifier(v,true));assertEquals("GR-NOM-COMPOSE-999999",grilladCentralIdentifier("GR-NOM-COMPOSE-999999",true))}
+}
