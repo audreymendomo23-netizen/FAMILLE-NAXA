@@ -3,7 +3,7 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const validPassword=p=>typeof p==='string'&&p.length>=12&&new TextEncoder().encode(p).length<=72&&/\S/.test(p);
 const fail=()=>{throw Error('CONTROL_PASSWORD_DENIED')};
 function claims(token){try{const part=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(atob(part.padEnd(Math.ceil(part.length/4)*4,'=')))}catch{return null}}
-export function createPasswordHandler({url,anon,service,fetcher=fetch,origins=['https://naxa-control.pages.dev','https://control.naxa.cm']}){
+export function createPasswordHandler({url,anon,service,fetcher=fetch,scopedStaffCandidate=false,origins=['https://naxa-control.pages.dev','https://control.naxa.cm']}){
  if(!url||!anon||!service||anon===service)throw Error('CONTROL_CONFIGURATION');
  async function request(path,body,{token,key=anon,method='POST'}={}){
   const r=await fetcher(url+path,{method,headers:{apikey:key,authorization:'Bearer '+(token??key),'content-type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
@@ -57,8 +57,11 @@ export function createPasswordHandler({url,anon,service,fetcher=fetch,origins=['
     await requireAdmin(actor);
     if(!uuid.test(b.request_id??'')||!validPassword(b.password))fail();
     const rows=await rpc('staff_list',{},actor.token);
-    const r=Array.isArray(rows)?rows.find(x=>x.id===b.request_id&&x.status==='pending_identity'&&['commercial','technical','brand_ambassador'].includes(x.role_code)):null;
+    const r=Array.isArray(rows)?rows.find(x=>x.id===b.request_id&&x.status==='pending_identity'):null;
     if(!r||typeof r.email!=='string')fail();
+    if(!['commercial','technical','brand_ambassador'].includes(r.role_code)){
+     if(scopedStaffCandidate!==true||!['finance','support'].includes(r.role_code)||r.region_code!=='ALL'||r.territory!==null||await rpc('staff_scoped_provisionable',{p_request:r.id},actor.token)!==true)fail();
+    }
     // No known credential until identity binding succeeds. An orphan is not an operator.
     const random=Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('')+'Aa1!';
     let id=await rpc('password_pending_identity',{p_request:r.id},actor.token);
