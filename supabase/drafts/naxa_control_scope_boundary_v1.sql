@@ -70,4 +70,28 @@ begin
  where (r='administrator' or c.owner_id=auth.uid()) and naxa_control_private.kyc_scope(c.app_id,c.region_code,c.territory)
  order by c.updated_at desc,c.id limit 200)x),'[]'::jsonb);
 end $$;
+
+-- S5: livechat product authorization; unknown, inactive and unassigned products fail closed.
+-- Preserve visitor gateway and its token checks; only the staff-facing agent contract changes.
+create or replace function naxa_control_private.chat_agent(p_action text,p_thread uuid,p_message uuid,p_body text) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $$
+begin
+ if naxa_control_private.operator_role() is distinct from 'support' then raise exception 'CONTROL_ACCESS_DENIED' using errcode='42501';end if;
+ if p_action='list' then
+  return coalesce((select jsonb_agg(to_jsonb(t) order by t.updated_at desc,t.id) from
+   (select c.id,c.product,c.updated_at from naxa_control_private.chat_threads c
+    join famille_core.applications a on a.code=c.product
+    where c.expires_at>now() and naxa_control_private.scoped_active_app(a.id)
+    order by c.updated_at desc,c.id limit 100)t),'[]'::jsonb);
+ end if;
+ -- Serialize against scope governance changes using the existing boundary lock.
+ perform pg_advisory_xact_lock(21439,4201);
+ if naxa_control_private.operator_role() is distinct from 'support' or not exists(
+  select 1 from naxa_control_private.chat_threads c join famille_core.applications a on a.code=c.product
+  where c.id=p_thread and c.expires_at>now() and naxa_control_private.scoped_active_app(a.id)
+ ) then raise exception 'CHAT_DENIED' using errcode='42501';end if;
+ if p_action='read' then return naxa_control_private.chat_transcript(p_thread);
+ elsif p_action='reply' then return naxa_control_private.chat_add(p_thread,p_message,p_body,'support',auth.uid());
+ else raise exception 'CHAT_INVALID' using errcode='22023';end if;
+end $$;
 commit;
