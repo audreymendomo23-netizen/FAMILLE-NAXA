@@ -488,6 +488,65 @@ jobs:
                 const dialog=page.getByRole('dialog');
                 if(await dialog.isVisible())await dialog.getByRole('button',{name:'Annuler',exact:true}).click();
               }
+              await scenario('M02 real organization site and workstation creation, duplicate refusal and re-login',async()=>{
+                const orgFixture=await fixture('M02-BULK','multi_site_network');
+                const isolated=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,height:900},locale:'fr-FR'});
+                const p=await isolated.newPage();p.setDefaultTimeout(15000);
+                let checkpoint='login';
+                const authUI=async(action,click,expected)=>{
+                  const [r]=await Promise.all([p.waitForResponse(r=>r.url().endsWith('/functions/v1/naxa-services-auth')&&r.request().method()==='POST'&&r.request().postDataJSON()?.action===action,{timeout:25000}),click()]);
+                  assert.equal(r.status(),expected,action);return await r.json();
+                };
+                const loginUI=async()=>{
+                  await p.getByLabel('Identifiant NAXA Services').fill(orgFixture.login);
+                  await p.getByLabel('Mot de passe',{exact:true}).fill(orgFixture.password);
+                  const result=await authUI('login',()=>p.getByRole('button',{name:'Se connecter',exact:true}).click(),200);
+                  assert.equal(result.account.organization_id,orgFixture.org.id);
+                  await p.locator('[data-module-id="organization"]').waitFor();
+                };
+                const db=async(table,filter)=>await success(base+'/rest/v1/'+table+'?select=*&org_id=eq.'+orgFixture.org.id+'&'+filter,undefined,admin,admin,'GET');
+                try{
+                  await p.goto('https://127.0.0.1:8443/');await loginUI();
+                  checkpoint='profile';
+                  await p.locator('[data-module-id="organization"]').click();
+                  await p.getByLabel("Nom de l'organisation",{exact:true}).fill('Organisation QA Bulk M02');
+                  const profile=await authUI('update_organization_profile',()=>p.getByRole('button',{name:'Enregistrer le profil',exact:true}).click(),200);
+                  assert.equal(profile.saved,true);
+                  const org=await success(base+'/rest/v1/ns_organizations?select=display_name,business_mode&id=eq.'+orgFixture.org.id,undefined,admin,admin,'GET');
+                  assert.equal(org[0].display_name,'Organisation QA Bulk M02');assert.equal(org[0].business_mode,'multi_site_network');
+                  checkpoint='site';
+                  await p.locator('[data-module-id="sites"]').click();
+                  const fillSite=async()=>{await p.getByLabel('Code du site').fill('BULK-SITE');await p.getByLabel('Nom du site').fill('Établissement QA Bulk');};
+                  await fillSite();
+                  const site=await authUI('create_site',()=>p.getByRole('button',{name:'Créer le point de vente',exact:true}).click(),201);
+                  assert.equal(site.saved,true);assert.equal((await db('ns_sites','id=eq.'+site.site.id+'&code=eq.BULK-SITE')).length,1);
+                  await p.locator('.site-row').filter({hasText:'Établissement QA Bulk'}).waitFor();
+                  checkpoint='duplicate site';
+                  await p.waitForFunction(()=>document.querySelector('form input')?.value==='');
+                  await fillSite();
+                  await authUI('create_site',()=>p.getByRole('button',{name:'Créer le point de vente',exact:true}).click(),409);
+                  assert.equal((await db('ns_sites','code=eq.BULK-SITE')).length,1);
+                  checkpoint='workstation';
+                  await p.locator('[data-module-id="workstations"]').click();
+                  await p.getByLabel('Point de vente',{exact:true}).selectOption(site.site.id);
+                  const fillPost=async()=>{await p.getByLabel('Code',{exact:true}).fill('BULK-POST');await p.getByLabel('Nom',{exact:true}).fill('Poste QA Bulk');await p.getByLabel('Type',{exact:true}).selectOption('cashier');await p.getByLabel('Capacité',{exact:true}).fill('2');};
+                  await fillPost();
+                  const post=await authUI('create_workstation',()=>p.getByRole('button',{name:'Créer le poste',exact:true}).click(),201);
+                  assert.equal(post.saved,true);assert.equal(post.workstation.site_id,site.site.id);
+                  assert.equal((await db('ns_workstations','id=eq.'+post.workstation.id+'&site_id=eq.'+site.site.id+'&capacity=eq.2')).length,1);
+                  await p.locator('.workstation-card').filter({hasText:'Poste QA Bulk'}).waitFor();
+                  checkpoint='re-login';
+                  await p.getByRole('button',{name:/Déconnexion/}).click();
+                  await loginUI();
+                  await p.locator('[data-module-id="workstations"]').click();
+                  await p.getByLabel('Point de vente',{exact:true}).selectOption(site.site.id);
+                  const read=await authUI('list_workstations',()=>p.getByRole('button',{name:'Afficher les postes',exact:true}).click(),200);
+                  assert.ok(read.workstations.some(x=>x.id===post.workstation.id));
+                  await p.locator('.workstation-card').filter({hasText:'Poste QA Bulk'}).waitFor();
+                  await p.getByRole('button',{name:/Déconnexion/}).click();
+                }catch(error){console.log('M02_ORGANIZATION_CHECKPOINT '+checkpoint);throw error;}
+                finally{await isolated.close();}
+              });
               await scenario('M03 real catalog creation and persisted price',async()=>{
                 let checkpoint='open catalog';
                 try{
