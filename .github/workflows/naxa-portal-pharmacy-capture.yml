@@ -1,0 +1,44 @@
+name: NAXA Portal — pharmacy screenshots
+on:
+  push:
+    branches: [work/naxa-portal-video-reference-20261206]
+    paths:
+      - 'apps/web/naxa-portal/capture-pharmacy.cjs'
+      - '.github/workflows/naxa-portal-pharmacy-capture.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: audreymendomo23-netizen/NAXA
+          ref: 9e5fa085b5e2ad0a7afe963d067740107e066552
+          path: _capture/naxa
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+        working-directory: _capture/naxa
+      - run: npm install --no-audit --no-fund
+        working-directory: apps/web/naxa-portal
+      - run: npm install --prefix "$RUNNER_TEMP/portal-browser" --no-save --ignore-scripts playwright@1.51.1
+      - run: node "$RUNNER_TEMP/portal-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Photograph the actual pharmacy client and devices routes with isolated synthetic data
+        working-directory: apps/web/naxa-portal
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/portal-browser/node_modules/playwright
+        run: node capture-pharmacy.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naxa-pharmacy-screenshot-candidates
+          path: apps/web/naxa-portal/pharmacy-capture-proof
+          if-no-files-found: error
