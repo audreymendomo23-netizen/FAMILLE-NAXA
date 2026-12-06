@@ -227,3 +227,67 @@ do $scope$declare d jsonb:=public.naxa_control_dashboard(null);begin
 end $scope$;
 reset role;
 rollback;
+
+-- S5 livechat scope: list, direct reads and replies obey the same product boundary.
+begin;
+insert into auth.users(id) values('15000000-0000-4000-8000-000000000001'),('15000000-0000-4000-8000-000000000002'),('15000000-0000-4000-8000-000000000003');
+insert into auth.sessions(id,user_id) select ('25000000-0000-4000-8000-00000000000'||n)::uuid,('15000000-0000-4000-8000-00000000000'||n)::uuid from generate_series(1,3)n;
+insert into naxa_control_private.operators(user_id,role_code) values
+ ('15000000-0000-4000-8000-000000000001','support'),('15000000-0000-4000-8000-000000000002','finance'),('15000000-0000-4000-8000-000000000003','support');
+update famille_core.applications set status='active' where code in ('bootik','zipple');
+update famille_core.applications set status='planned' where code='loyable';
+insert into naxa_control_private.operator_app_scopes(user_id,app_id)
+ select '15000000-0000-4000-8000-000000000001',id from famille_core.applications where code in ('bootik','loyable');
+insert into naxa_control_private.operator_app_scopes(user_id,app_id)
+ select '15000000-0000-4000-8000-000000000002',id from famille_core.applications where code='bootik';
+set local role service_role;
+do $chat$declare n int;begin
+ for n in 1..4 loop
+  perform public.naxa_control_chat_visitor('start',('35000000-0000-4000-8000-00000000000'||n)::uuid,repeat('a',64),(array['bootik','zipple','loyable','unmapped-fixture'])[n],('45000000-0000-4000-8000-00000000000'||n)::uuid,'Synthetic fixture');
+ end loop;
+end $chat$;
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claim.sub','15000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"25000000-0000-4000-8000-000000000001"}',true);
+do $chat$declare d jsonb; n int; t uuid;begin
+ d:=public.naxa_control_chat_agent('list',null,null,null);
+ if jsonb_array_length(d) is distinct from 1 or d->0->>'product' is distinct from 'bootik' then raise exception 'chat scope list failed';end if;
+ t:='35000000-0000-4000-8000-000000000001';
+ if jsonb_array_length(public.naxa_control_chat_agent('read',t,null,null)) is distinct from 1 then raise exception 'own chat read failed';end if;
+ if jsonb_array_length(public.naxa_control_chat_agent('reply',t,'45000000-0000-4000-8000-000000000009','Authorized reply')) is distinct from 2 then raise exception 'own chat reply failed';end if;
+ for n in 2..4 loop
+  t:=('35000000-0000-4000-8000-00000000000'||n)::uuid;
+  begin perform public.naxa_control_chat_agent('read',t,null,null);raise exception 'foreign/inactive/unmapped chat read allowed';exception when insufficient_privilege then null;end;
+  begin perform public.naxa_control_chat_agent('reply',t,gen_random_uuid(),'Forbidden');raise exception 'foreign/inactive/unmapped chat write allowed';exception when insufficient_privilege then null;end;
+ end loop;
+end $chat$;
+select set_config('request.jwt.claim.sub','15000000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"25000000-0000-4000-8000-000000000002"}',true);
+do $chat$begin
+ begin perform public.naxa_control_chat_agent('list',null,null,null);raise exception 'finance chat allowed';exception when insufficient_privilege then null;end;
+end $chat$;
+select set_config('request.jwt.claim.sub','15000000-0000-4000-8000-000000000003',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"25000000-0000-4000-8000-000000000003"}',true);
+do $chat$begin
+ if jsonb_array_length(public.naxa_control_chat_agent('list',null,null,null)) is distinct from 0 then raise exception 'unassigned support chat visible';end if;
+ begin perform public.naxa_control_chat_agent('read','35000000-0000-4000-8000-000000000001',null,null);raise exception 'unassigned support chat read allowed';exception when insufficient_privilege then null;end;
+end $chat$;
+reset role;
+update naxa_control_private.operator_app_scopes set revoked_at=now() where user_id='15000000-0000-4000-8000-000000000001';
+set local role authenticated;
+select set_config('request.jwt.claim.sub','15000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"25000000-0000-4000-8000-000000000001"}',true);
+do $chat$begin
+ if jsonb_array_length(public.naxa_control_chat_agent('list',null,null,null)) is distinct from 0 then raise exception 'revoked chat scope visible';end if;
+ begin perform public.naxa_control_chat_agent('read','35000000-0000-4000-8000-000000000001',null,null);raise exception 'revoked chat read allowed';exception when insufficient_privilege then null;end;
+ begin perform public.naxa_control_chat_agent('reply','35000000-0000-4000-8000-000000000001',gen_random_uuid(),'Forbidden');raise exception 'revoked chat reply allowed';exception when insufficient_privilege then null;end;
+end $chat$;
+reset role;
+set local role service_role;
+do $chat$begin
+ if jsonb_array_length(public.naxa_control_chat_visitor('read','35000000-0000-4000-8000-000000000001',repeat('a',64),null,null,null)) is distinct from 2 then raise exception 'visitor transcript changed';end if;
+end $chat$;
+reset role;
+select 'MY_NAXA_SUPPORT_CHAT_SCOPE_PASS' as result;
+rollback;
