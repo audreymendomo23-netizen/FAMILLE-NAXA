@@ -137,7 +137,12 @@
       "bulk": "B2",
       "kind": "recipe",
       "description": "Réponses, mentions, signalement et résolution par rôle autorisé; refus de références hors scope.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B2 actual direct reply source excerpt, exact retry and forbidden reference denial"
+        }
+      ],
       "complete": false
     },
     {
@@ -492,7 +497,16 @@
       "bulk": "B5",
       "kind": "recipe",
       "description": "Feedback, suivi, provisionnement/révocation agents, audit et quotas.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B5 real requester feedback, exact replay, reassignment, old agent revocation and private rating"
+        },
+        {
+          "suite": "replay",
+          "marker": "B5 real browser requester feedback persisted on closed ticket"
+        }
+      ],
       "complete": false
     },
     {
