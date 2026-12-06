@@ -840,3 +840,7 @@ Laboratoire 47702930372 4/4 SUCCESS, référence dédiée antérieure 23/23 sur 
 
 ### Contrôle de clôture suivant — maintien du laboratoire qualifié
 Vérification directe exhaustive des campagnes 47702930372, 47702930324, 47702930414 et 47702930470 : 4/4, 2/2, 6/6 et 11/11 SUCCESS, soit 23/23. Aucun échec nouveau. La qualification distante (origine Pages, SHA publié, comptes QA distincts), les équipements physiques et les raccordements métier demeurent ouverts. Aucun nouveau code, provisionnement, rejeu, migration ou déploiement SECURITY ; les preuves historiques de laboratoire ne valent pas qualification distante/physique. Périmètre strictement conservé.
+
+
+### Reprise — qualification du garde de lecture métier, 7 décembre 2026
+Sur 44c5bd9a46dede01616f876ac7bf3156233bf0aa, sept workflows désormais identifiés : Chromium 47714153537 (1 queued), recettes 47714153571 (11 queued), DB 47714153545 (1 in_progress), contrats 47714153504 (6 queued), responsive/natif 47714153508 (2 queued), Pages 47714153495 (1 queued/2 skipped), groupé Famille 47714153745 (4 queued). Total recensé 28 jobs : 25 queued, 1 in_progress, 2 skipped, aucun succès terminal ni échec du delta au relevé. Référence 23/23 dédiée du précédent SHA 06d2ecec préservée. Pas de modification supplémentaire ni relance redondante avant retour de qualification. Les skips hébergés ne valent pas preuve ; matériel physique, Auth distante et raccordements restent ouverts, ZIPPLE hors mandat. Aucun déploiement.
