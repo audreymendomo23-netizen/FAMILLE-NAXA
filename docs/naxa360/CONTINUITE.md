@@ -82,7 +82,7 @@ Limites : serveur de référence uniquement, données fictives, rôle projection
 | B3 CRM/portefeuille | NON DÉMARRÉ | référentiel client |
 | B4 Performance/pipeline | PARTIEL — prototype | objectifs et score simples ; KPI canoniques, cascade et UI ouverts |
 | B5 revenus/commissions | PARTIEL — prototype | taux et arrondi simples ; ledger, barèmes et sources payées ouverts |
-| B6 intégrations | PARTIEL — projection/API de référence | 142 assertions précédentes SUCCESS ; 12 nouvelles intégrées à qualifier ; connecteurs réels ouverts |
+| B6 intégrations | PARTIEL — projection/API de référence | 154 assertions SUCCESS ; connecteurs réels ouverts |
 | B7 rétention/support | PARTIEL — prototype | seuils jours écoulés et référence ; calendrier, persistance, SLA ouverts |
 | B8 workflow/relances | NON DÉMARRÉ | outbox, consentement, retry |
 | B9 BI/IA | NON DÉMARRÉ | qualité des faits |
@@ -133,3 +133,6 @@ Comparaison : Principal QA Automation & DevSecOps Architect (contrôle immédiat
 
 ## 14. Audit du meilleur rôle — prochain gate
 Comparaison : Principal QA Automation & DevSecOps Architect (preuve B6.3), Principal CRM/Customer Success Architect (portefeuille, cycle client et relances), Principal IAM Security Architect (identité réelle), Principal Configuration Platform Architect (calendrier), Principal Data Integration Architect (sources natives). **Rôle immédiat : Principal QA Automation & DevSecOps Architect**, vérifier run du SHA d034aa09d70dedf697322a2590d46d9638691820 et corriger/relancer si échec. **Rôle directeur de construction suivant : Principal CRM/Customer Success & Backend Architect**, réutiliser les contrats lifecycle, portefeuille et notifications My NAXA, moteur NAXA 360 et RLS ; construire un parcours vertical client/dormance/relance avec délais, canaux et consentement configurables et aucun envoi externe réel. En parallèle IAM et Data Integration qualifient identité et contrats natifs sans production. Gate : CI exacte 154 assertions, chaîne projetée prouvée, puis réemploi CRM et relances synthétiques avec preuve. Continuité à chaque réponse.
+
+### 07/12/2026 — contrôle B6.3 de clôture
+Run 47717854138 completed/success SHA d034aa09d70dedf697322a2590d46d9638691820. postgres-reference 146298271794 completed/success; provenance-reference 146298271978 completed/success; api-reference 146298272008 completed/success; api-postgres-reference 146298272024 completed/success; domain 146298272044 completed/success. Étape projection-api.test.mjs SUCCESS (12 assertions). 154 assertions qualifiées sur le SHA exact. Preuve : https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47717854138. B6 reste PARTIEL (connecteurs réels non raccordés). Rôle immédiat : Principal CRM/Customer Success & Backend Architect, capitalisation My NAXA pour cycle client/relances, en parallèle IAM et provenance. Aucun déploiement, données réelles ou migration. Mise à jour de la continuité vérifiée à la relecture.
