@@ -1,0 +1,44 @@
+name: NAXA Portal — LOYABLE device screenshots
+on:
+  push:
+    branches: [work/naxa-portal-loyable-captures-20261206]
+    paths:
+      - 'docs/apps/naxa-portal/capture-loyable-devices.cjs'
+      - '.github/workflows/naxa-portal-loyable-devices.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9c70533242d307bcc0410a382eb424f375bc7c2b
+          path: _capture/loyable
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+        working-directory: apps/web/naxa-portal
+      - name: Build isolated LOYABLE UI
+        working-directory: _capture/loyable
+        run: |
+          bash docs/loyable/qualification/install-web-ci.sh
+          npm --prefix apps/web/loyable --workspaces=false run build
+          (cd apps/web/loyable && npx vite preview --host 127.0.0.1 --port 4173) > "$RUNNER_TEMP/loyable-ui.log" 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+      - name: Capture owner property and tenant views
+        run: node docs/apps/naxa-portal/capture-loyable-devices.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naxa-loyable-device-candidates
+          path: loyable-device-proof
+          if-no-files-found: error
