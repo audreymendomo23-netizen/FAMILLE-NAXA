@@ -1,0 +1,26 @@
+name: GRILLAD — first-use Web interface
+on:
+  push:
+    branches: [work/grillad-foundation-20261127]
+    paths: ['apps/web/grillad/**','.github/workflows/grillad-first-use-web.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    env:
+      VITE_GRILLAD_FIRST_USE: 'true'
+      VITE_GRILLAD_API_URL: https://fixture-grillad.supabase.co/functions/v1/grillad
+      VITE_GRILLAD_PUBLIC_KEY: sb_publishable_fixture
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --workspace @famille/grillad-web --include-workspace-root=false --ignore-scripts
+      - run: npm run test --workspace @famille/grillad-web
+      - run: npm run build --workspace @famille/grillad-web
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/web/grillad
+      - run: npx playwright test e2e/central-first-use.spec.ts
+        working-directory: apps/web/grillad
