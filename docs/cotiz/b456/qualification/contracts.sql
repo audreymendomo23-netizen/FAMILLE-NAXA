@@ -16,6 +16,8 @@ begin
  j:=public.cz_network_candidate(o,so,'directory','{"city":"Douala"}',gen_random_uuid());
  if jsonb_array_length(j)<>1 or j::text like '%DO_NOT_EXPOSE%' or j::text like '%Private sentinel%' then raise exception 'directory leak';end if;
  begin perform public.cz_network_candidate(c,sc,'status_publish',jsonb_build_object('group_id',g,'body','Fixture','editorial_consent',true),gen_random_uuid());raise exception 'unexpected success';exception when others then if sqlerrm<>'forbidden' then raise;end if;end;
+ begin perform public.cz_network_candidate(a,sa,'status_publish',jsonb_build_object('group_id',g,'body','Fixture','editorial_consent','true'),gen_random_uuid());raise exception 'unexpected success';exception when others then if sqlerrm<>'forbidden' then raise;end if;end;
+ begin perform public.cz_network_candidate(a,sa,'status_publish',jsonb_build_object('group_id',g,'body','Fixture','editorial_consent',false),gen_random_uuid());raise exception 'unexpected success';exception when others then if sqlerrm<>'forbidden' then raise;end if;end;
  p:=jsonb_build_object('group_id',g,'body','Fixture','editorial_consent',true);rid:=gen_random_uuid();j:=public.cz_network_candidate(a,sa,'status_publish',p,rid);sid:=(j->>'id')::uuid;
  if j<>public.cz_network_candidate(a,sa,'status_publish',p,rid) then raise exception 'status replay';end if;
  perform public.cz_network_candidate(o,so,'status_view',jsonb_build_object('id',sid),gen_random_uuid());
@@ -45,6 +47,8 @@ begin
  if j->>'plan'<>'discovery' or (j->>'active_members')::int<>3 or (j->>'annual_xaf')::int<>0 or j->>'commercial_activation'<>'false' then raise exception 'quote';end if;
  perform public.cz_network_candidate(a,sa,'referral_register',jsonb_build_object('code_hash',repeat('a',64)),gen_random_uuid());
  begin perform public.cz_network_candidate(a,sa,'referral_claim',jsonb_build_object('code_hash',repeat('a',64),'consent',true),gen_random_uuid());raise exception 'unexpected success';exception when others then if sqlerrm<>'invalid_referral' then raise;end if;end;
+ begin perform public.cz_network_candidate(c,sc,'referral_claim',jsonb_build_object('code_hash',repeat('a',64),'consent','true'),gen_random_uuid());raise exception 'unexpected success';exception when others then if sqlerrm<>'consent_required' then raise;end if;end;
+ begin perform public.cz_network_candidate(c,sc,'referral_claim',jsonb_build_object('code_hash',repeat('a',64),'consent',false),gen_random_uuid());raise exception 'unexpected success';exception when others then if sqlerrm<>'consent_required' then raise;end if;end;
  p:=jsonb_build_object('code_hash',repeat('a',64),'consent',true);rid:=gen_random_uuid();j:=public.cz_network_candidate(c,sc,'referral_claim',p,rid);
  if j->>'reward'<>'not_enabled' or j<>public.cz_network_candidate(c,sc,'referral_claim',p,rid) then raise exception 'referral replay';end if;
  if exists(select 1 from public.cz_b2_ledger) or exists(select 1 from public.cz_b2_declarations) or exists(select 1 from public.cz_b2_cycles) then raise exception 'commercial action changed B2 finance';end if;
