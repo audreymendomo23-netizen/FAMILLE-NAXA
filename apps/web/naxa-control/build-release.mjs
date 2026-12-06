@@ -1,4 +1,4 @@
-// Native Cloudflare Pages production rebuild requested 2026-12-06; build logic unchanged.
+// Native Cloudflare Pages release: qualified My NAXA password-only production profile.
 import {pagesStaffProfile} from './src/release-profile.mjs';
 import {writeFile} from 'node:fs/promises';
 const flags=pagesStaffProfile(process.env);
