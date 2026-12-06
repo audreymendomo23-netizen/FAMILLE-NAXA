@@ -274,3 +274,11 @@ Correctif structurel complémentaire : fermeture explicite de l'entête des offr
 
 ### 06/12/2026 — Réintégration des visuels natifs disponibles
 Décision utilisateur : accepter les images non HD afin de couvrir les 13 solutions. Réintégration des médias existants NAXA+, GrillaD, WideMeet, ZIPPLE, NAXA SERVICES, JOBLY et BOOTIK (photo éditoriale de commerce à Douala). 9/13 solutions ont désormais une image raster principale provenant des dépôts, 4/13 conservent leur illustration SVG métier distincte (NAXA HOTEL, KIOSKO, COTIZ, CAMPUS237), faute de photo métier identifiée. Les fichiers natifs sont copiés sans rééchantillonnage et la provenance/hash reste obligatoire. Les quatre photos Full HD et le hero restent inchangés. Aucun parcours métier simulé n'est présenté comme capture authentique. Aucun changement aux applications ni aux gates commerciaux; CI et preview à vérifier.
+
+
+## 2026-12-06 — Référence vidéo stricte, prototype isolé
+- Base V1 : `8245feb4b3c0028dd075579511c821073aac4081`. Branche d'essai : `work/naxa-portal-video-reference-20261206`. Périmètre exclusif : portail institutionnel.
+- Route de comparaison : `/reference-video/` (+ EN et AR). L'accueil historique et les routes métiers restent intacts, aucune publication production demandée.
+- Séquences : hero noir avec typographie centrale et réseau animé, quatre lignes écosystèmes, galerie asymétrique blanc cassé, processus noir, vision claire à composition latérale, portfolio rouge avec 13 visuels, clôture noire.
+- Médias réutilisés : manifestes et illustrations existants. Les visuels illustratifs ne sont pas assimilés à des captures de parcours authentifiées. Les cinq produits sans photo native utilisent les illustrations métier déjà admises dans le build. Aucun visuel externe inventé ni chiffre de clientèle ajouté.
+- Limites : vidéo 360p, source CSS/police/animations originales indisponible ; composition des statues remplacée par visuels métier NAXA en monochrome. Fidélité pixel à pixel non établie. Qualification responsive, tests CI et preview à confirmer avant intégration à l'accueil.
