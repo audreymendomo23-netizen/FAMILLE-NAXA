@@ -1,14 +1,7 @@
 {
-  "schema": 1,
-  "artifactId": 15984753004,
-  "runId": 47643723289,
-  "approved": {
-    "loyable": "6f6c186705426c2cc6faec11522c596d1c3e12d7fb02a529f900a960bf6720d0",
-    "jobly": "f5cb33a181f3a7263b2b77e5d547eb4c51691399343a3c7e836aeba7e587fdcb",
-    "widemeet": "33d9023bc94ddbc411bd2f454081399409e0b09942abbef76069f33cc1c13416",
-    "grillad": "56576ad9af1891bd98dac64b9e99cd929bc14b9a2e98003a4953eea333ad3cd4",
-    "zipple": "f3fa5c05f3b565d76a7bd12737890be2137bca02cd625b38824cfcf6efaf0a6a",
-    "naxa-security": "031ac30835809ae2304b22970799a4a114750f75e03737def850120a3c226d2f",
-    "cotiz": "af686104f313f38fc01b558f1b0eb2b509eee125126a9377f13d9"
-  }
+  "schema": 2,
+  "artifactId": null,
+  "runId": null,
+  "approved": {},
+  "note": "Awaiting human visual/privacy review of exact native Full HD capture artifact. The former 1280x800 approval is superseded."
 }

@@ -2,6 +2,15 @@
   "schema": 1,
   "sources": [
     {
+      "slug": "naxa",
+      "kind": "public-entry",
+      "url": "https://naxa-naxa3.vercel.app/",
+      "required": [
+        "Médicaments, pharmacies et pharmacies de garde",
+        "NAXA"
+      ]
+    },
+    {
       "slug": "loyable",
       "kind": "public-entry",
       "url": "https://loyable-r0g.pages.dev/marketplace",
@@ -97,20 +106,16 @@
   ],
   "missing": [
     {
-      "slug": "naxa",
-      "reason": "No verified current public route or local web source in reviewed repository."
-    },
-    {
       "slug": "naxa-hotel",
-      "reason": "Reviewed web source is a scaffold."
+      "reason": "Main a7fd940877405ce42dde496c0fe0930fcec4761a: web and Android only technical scaffolds; no verified genuine business screen."
     },
     {
       "slug": "kiosko",
-      "reason": "Reviewed web source is a scaffold."
+      "reason": "Main a7fd940877405ce42dde496c0fe0930fcec4761a: web and Android only technical scaffolds; no verified genuine business screen."
     },
     {
       "slug": "campus237",
-      "reason": "Reviewed web source is a scaffold."
+      "reason": "Main a7fd940877405ce42dde496c0fe0930fcec4761a: web and Android only technical scaffolds; no verified genuine business screen."
     }
   ]
 }

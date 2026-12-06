@@ -323,3 +323,6 @@ body[data-design="naxa-video"] .footer-bottom{margin-top:clamp(68px,9vw,140px);p
 body[data-design="naxa-video"] .footer-copyright{width:100%;text-align:center}
 html[dir="rtl"] body[data-design="naxa-video"] .site-footer .footer-content nav a{direction:rtl}
 @media(max-width:600px){body[data-design="naxa-video"] .site-footer .footer-content{grid-template-columns:minmax(0,1fr) auto;gap:16px}body[data-design="naxa-video"] .site-footer .footer-content .wordmark img{width:94px}body[data-design="naxa-video"] .footer-bottom{margin-top:72px}}
+
+/* Native Full HD, preserve the complete authentic screenshot without cropping. */
+body[data-design="naxa-video"] .interface-capture img,body[data-design="naxa-video"] .vr-projects .interface-capture img{aspect-ratio:16/9;object-fit:contain}

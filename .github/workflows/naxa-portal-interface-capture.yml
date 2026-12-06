@@ -45,7 +45,7 @@ jobs:
           exit 0
       - run: npm install --prefix "$RUNNER_TEMP/portal-browser" --no-save --ignore-scripts playwright@1.51.1
       - run: node "$RUNNER_TEMP/portal-browser/node_modules/playwright/cli.js" install --with-deps chromium
-      - name: Capture authentic interfaces (public or offline local only)
+      - name: Capture native 1920x1080 interfaces (public or offline local only)
         working-directory: apps/web/naxa-portal
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/portal-browser/node_modules/playwright
@@ -53,6 +53,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: naxa-interface-candidates
+          name: naxa-interface-full-hd-candidates
           path: apps/web/naxa-portal/capture-proof
           if-no-files-found: error

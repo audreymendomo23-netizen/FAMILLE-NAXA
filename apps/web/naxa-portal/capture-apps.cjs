@@ -7,8 +7,8 @@ const {createServer}=require('node:http');
 const {spawnSync}=require('node:child_process');
 const root=resolve(__dirname,'../../..'),output=resolve(process.env.CAPTURE_OUTPUT||'capture-proof');
 const registry=JSON.parse(readFileSync(join(__dirname,'capture-sources.json'),'utf8'));
-const budget=240000,viewport={width:1280,height:800};
-mkdirSync(output,{recursive:true});mkdirSync(join(output,'interface-captures'),{recursive:true});
+const budget=240000,viewport={width:1920,height:1080};
+mkdirSync(output,{recursive:true});mkdirSync(join(output,'interface-captures'),{recursive:true});mkdirSync(join(output,'native-originals'),{recursive:true});
 const fail=(message)=>{throw Error(message)};
 function localServer(dir){return new Promise((resolveServer,reject)=>{const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.woff':'font/woff','.avif':'image/avif'};const server=createServer((req,res)=>{try{let pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);let file=resolve(dir,'.'+pathname);if(!file.startsWith(resolve(dir)+'/')&&file!==resolve(dir))throw Error('path');if(pathname.endsWith('/')||!existsSync(file))file=join(dir,'index.html');const body=readFileSync(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'});res.end(body);}catch{res.writeHead(404);res.end();}});server.on('error',reject);server.listen(0,'127.0.0.1',()=>resolveServer({server,url:'http://127.0.0.1:'+server.address().port}));});}
 const report=[],images={};
@@ -35,13 +35,14 @@ const report=[],images={};
   if(await page.locator('input').evaluateAll(nodes=>nodes.some(n=>['email','password','tel','text'].includes(n.type)&&n.value.trim()!=='')))fail('Populated identity field; requires manual review');
   await page.evaluate(()=>document.fonts.ready);
   const png=await page.screenshot({animations:'disabled',fullPage:false,timeout:15000});
+  const native=await sharp(png).metadata();if(native.width!==viewport.width||native.height!==viewport.height||native.format!=='png')fail('Not a native Full HD screenshot');const originalSha256=createHash('sha256').update(png).digest('hex');writeFileSync(join(output,'native-originals',s.slug+'.png'),png);
   const stats=await sharp(png).stats();if(stats.channels.slice(0,3).every(x=>x.stdev<5))fail('Blank image');
-  let image;for(const q of [84,78,72,64,56]){const x=await sharp(png).webp({quality:q,effort:5}).toBuffer();if(x.length<=budget){image=x;break;}}
-  if(!image)fail('Image exceeds lightweight budget');
+  let image,quality;for(const q of [90,86,82,78,74,70,66]){const x=await sharp(png).webp({quality:q,effort:6,smartSubsample:true}).toBuffer();if(x.length<=budget){image=x;quality=q;break;}}
+  if(!image)fail('Full HD screenshot exceeds 240000-byte budget at minimum quality 66; original retained for review');const encoded=await sharp(image).metadata();if(encoded.width!==native.width||encoded.height!==native.height)fail('Image resized');
   const filename=s.slug+'.webp';writeFileSync(join(output,'interface-captures',filename),image);
   const sha256=createHash('sha256').update(image).digest('hex');
-  images[s.slug]={file:'media/interface-captures/'+filename,kind:s.kind,source:s.url||('apps/web/'+s.app+s.path),revision,sha256,bytes:image.length,width:viewport.width,height:viewport.height};
-  report.push({slug:s.slug,status:'candidate',kind:s.kind,bytes:image.length,source:images[s.slug].source,revision});
+  images[s.slug]={file:'media/interface-captures/'+filename,kind:s.kind,source:s.url||('apps/web/'+s.app+s.path),revision,sha256,originalSha256,originalBytes:png.length,captureResolution:'native',quality,bytes:image.length,width:viewport.width,height:viewport.height};
+  report.push({slug:s.slug,status:'candidate',kind:s.kind,bytes:image.length,width:viewport.width,height:viewport.height,quality,source:images[s.slug].source,revision});
  }catch(e){report.push({slug:s.slug,status:'blocked',reason:String(e.message).slice(0,220)});}finally{await context?.close();if(server)await new Promise(r=>server.close(r));}}
  for(const m of registry.missing)report.push({...m,status:'missing'});
  writeFileSync(join(output,'interface-captures','manifest.json'),JSON.stringify({schema:1,images},null,2)+'\n');
