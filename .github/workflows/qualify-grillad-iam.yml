@@ -1,0 +1,24 @@
+name: GRILLAD — native readable login candidate qualification
+on:
+  push:
+    branches: [work/grillad-foundation-20261127]
+    paths:
+      - 'docs/grillad/evidence/grillad-v22-readable-login-candidate.json'
+      - 'docs/grillad/evidence/grillad-v22-hosted-reference.json'
+      - 'docs/grillad/evidence/readable-login.integration.test.mjs'
+      - '.github/workflows/qualify-grillad-iam.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test docs/grillad/evidence/readable-login.integration.test.mjs
