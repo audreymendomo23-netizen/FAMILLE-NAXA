@@ -179,7 +179,9 @@ const suspended=await req("refresh",{refresh_token:personal.refresh_token},"",td
 assert.equal((await req("tenant_membership_end",{membership_id:other.id},personal.access_token,td)).status,200);
 const relog=await req("login",{identifier:tenant.login_id,password:tenantPassword},"",crypto.randomUUID());assert.equal(relog.status,200);assert.equal((await relog.json()).account.member_id,personal.account.member_id);
 assert.equal((await req("tenant_link_revoke",{tenant_id:personal.account.member_id},ls.access_token,legalDevice)).status,400);
-await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:null},key,"PATCH");
+// An expired previously activated subscription must retain its historical expiration.
+await call("/rest/v1/ly_bill_subscription?org_id=eq."+org,{valid_until:new Date(Date.now()-3600000).toISOString()},key,"PATCH");
+const expiredBill=await req("billing_status",{},ls.access_token,legalDevice);assert.equal(expiredBill.status,200);const expiredState=await expiredBill.json();assert.equal(expiredState.active,false);assert.equal(expiredState.setup_open,false);console.log("LOYABLE_BILLING_EXPIRED_RENEWAL_FIXTURE_PASS");
 console.log("LOYABLE_TENANT_UNIVERSAL_PASS: one personal identity, two landlords, acceptance, idempotency, isolation, end one relation, suspension and permanent account");
 console.log("LOYABLE_N2_REAL_AUTH_PASS: JWT scoped quote, server amount, pending denies access, replay and client confirmation denied");
 console.log("LOYABLE_REAL_LOCAL_ONBOARDING_PASS: versioned legal gate, discovery, provisioning, escalation denial, internal recovery, revoked device");
