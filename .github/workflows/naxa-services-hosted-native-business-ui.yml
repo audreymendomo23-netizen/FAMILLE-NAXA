@@ -48,6 +48,11 @@ jobs:
         with:
           packages: platform-tools
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Prebuild native UI test APKs before emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle --no-daemon :naxa-services:assembleDebug :naxa-services:assembleDebugAndroidTest
       - name: Run actual native application interaction bulk
         uses: reactivecircus/android-emulator-runner@v2
         env:
