@@ -25,6 +25,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: naxa-portal-static
           path: |
@@ -66,7 +67,7 @@ jobs:
   hosted-video-reference:
     if: github.event_name == 'push' && github.ref == 'refs/heads/work/naxa-portal-video-reference-20261206'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: read
       checks: read
@@ -88,7 +89,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for i in $(seq 1 36); do
+          for i in $(seq 1 90); do
             data="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '.check_runs | map(select(.app.slug == "cloudflare-workers-and-pages" and .name == "Cloudflare Pages: naxa-portal")) | sort_by(.id) | last // {}')"
             if [[ "$(jq -r .head_sha <<< "$data")" == "$GITHUB_SHA" && "$(jq -r .conclusion <<< "$data")" == success ]]; then
               origin="$(jq -r '.output.summary' <<< "$data" | grep -oE 'https://[0-9a-f]{8}\.naxa-portal\.pages\.dev' | head -1)"
@@ -98,7 +99,7 @@ jobs:
               exit 0
             fi
             if [[ "$(jq -r .conclusion <<< "$data")" == failure ]]; then echo "Cloudflare build failed"; exit 1; fi
-            sleep 5
+            sleep 10
           done
           echo "No exact successful Cloudflare preview"; exit 1
       - run: npm install --prefix "$RUNNER_TEMP/portal-browser" --no-save --ignore-scripts playwright@1.51.1
@@ -119,7 +120,7 @@ jobs:
   hosted-all-pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/work/naxa-portal-video-reference-20261206'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -145,7 +146,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for i in $(seq 1 48); do
+          for i in $(seq 1 90); do
             data="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '.check_runs | map(select(.app.slug == "cloudflare-workers-and-pages" and .name == "Cloudflare Pages: naxa-portal")) | sort_by(.id) | last // {}')"
             if [[ "$(jq -r .head_sha <<< "$data")" == "$GITHUB_SHA" && "$(jq -r .conclusion <<< "$data")" == success ]]; then
               origin="$(jq -r '.output.summary' <<< "$data" | grep -oE 'https://[0-9a-f]{8}\.naxa-portal\.pages\.dev' | head -1)"
@@ -154,7 +155,7 @@ jobs:
               exit 0
             fi
             if [[ "$(jq -r .conclusion <<< "$data")" == failure ]]; then exit 1; fi
-            sleep 5
+            sleep 10
           done
           echo "Exact hosted preview missing"; exit 1
       - run: npm install --prefix "$RUNNER_TEMP/portal-browser" --no-save --ignore-scripts playwright@1.51.1

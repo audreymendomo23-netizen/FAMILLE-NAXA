@@ -214,3 +214,6 @@ body[data-design="naxa-video"] :is(a,button,input,select,textarea,summary):focus
 body[data-design="naxa-video"] :is(.site-header,.site-footer,.vr-dark,.vr-hero) :is(a,button,summary):focus-visible{outline-color:#f5f3ed}
 body[data-design="naxa-video"] .vr-portfolio .vr-link{color:white;margin-inline-start:12px}
 @media(max-width:820px){body[data-design="naxa-video"]:not([data-layout="video-reference"]):not([data-layout="home"]) main :is(.image-intro,.product-opening,.career-hero,.role-hero){min-height:0}body[data-design="naxa-video"] main :is(.image-intro,.product-opening,.career-hero,.role-hero) h1{font-size:clamp(31px,7vw,48px)}body[data-design="naxa-video"] .product-opening h1{font-size:clamp(22px,5vw,32px)}body[data-design="naxa-video"] .product-opening .opening-title{font-size:clamp(28px,6vw,48px)}}
+
+/* Industry selectors are editorial rows, not pill buttons. */
+body[data-design="naxa-video"][data-layout="home"] .industry-picker button{border-radius:0;box-shadow:none}
