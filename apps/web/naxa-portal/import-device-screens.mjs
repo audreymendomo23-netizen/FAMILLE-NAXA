@@ -2,7 +2,7 @@ import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import sharp from 'sharp';
-const dir=process.argv[2],policy=JSON.parse(await readFile('device-approval.json','utf8')),reg=JSON.parse(await readFile('device-showcases.json','utf8'));
+const dir=process.argv[2],policy=JSON.parse(await readFile(process.argv[3]||'device-approval.json','utf8')),reg=JSON.parse(await readFile('device-showcases.json','utf8'));
 if(policy.schema!==1||!Number.isSafeInteger(policy.artifactId)||!Number.isSafeInteger(policy.runId)||!Object.keys(policy.approved||{}).length)throw Error('Missing reviewed approval');
 const report=JSON.parse(await readFile(join(dir,'report.json'),'utf8'));
 const sha=b=>createHash('sha256').update(b).digest('hex');

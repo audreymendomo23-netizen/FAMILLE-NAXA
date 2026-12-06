@@ -20,7 +20,7 @@ for(const route of routes){if(route.endsWith('/404.html')||route==='/404.html')c
 for(const a of Object.values(captures))tasks.set('/'+a.file,join(root,a.file));
 for(const a of Object.values(devices))tasks.set('/'+a.file,join(root,a.file));
 for(const a of Object.values(display.images))tasks.set('/'+a.file,join(root,a.file));
-for(const p of ['/style.css','/portal.mjs','/motion.css','/motion.mjs','/sitemap.xml','/robots.txt','/media/interface-capture-manifest.json'])tasks.set(p,join(root,p.slice(1)));
+for(const p of ['/style.css','/portal.mjs','/motion.css','/motion.mjs','/sitemap.xml','/robots.txt','/media/interface-capture-manifest.json','/media/device-showcase-manifest.json'])tasks.set(p,join(root,p.slice(1)));
 const rows=[];const work=[...tasks.entries()];
 async function worker(){while(work.length){const [path,file]=work.shift();try{const expected=await readFile(file),r=await fetch(origin+path,{cache:'no-store',redirect:'follow',signal:AbortSignal.timeout(20000)}),served=Buffer.from(await r.arrayBuffer());const hash=digest(served),expectedHash=digest(expected);const checks={status:r.status===200,origin:new URL(r.url).origin===origin,bytes:hash===expectedHash};if(path.endsWith('/')){checks.noindex=/noindex/i.test(r.headers.get('x-robots-tag')||'')&&/noindex,nofollow/.test(served.toString());checks.csp=/frame-ancestors 'none'/.test(r.headers.get('content-security-policy')||'');}rows.push({path,status:r.status,checks,sha256:hash,expectedSha256:expectedHash,ok:Object.values(checks).every(Boolean)});}catch(e){rows.push({path,ok:false,error:String(e.message).slice(0,200)});}}}
 await Promise.all(Array.from({length:8},worker));

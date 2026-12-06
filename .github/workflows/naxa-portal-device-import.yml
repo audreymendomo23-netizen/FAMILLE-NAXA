@@ -21,37 +21,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Read explicit immutable review approval
+      - name: Import all reviewed artifacts atomically, preserving exact hashes
         id: approval
-        run: |
-          set -euo pipefail
-          p=apps/web/naxa-portal/device-approval.json
-          jq -e '.schema==1 and (.approved|type=="object")' "$p" >/dev/null
-          if [[ "$(jq '.approved|length' "$p")" == 0 ]]; then echo "ready=false" >> "$GITHUB_OUTPUT"; echo "No Full HD capture approved yet; nothing published"; exit 0; fi
-          jq -e '(.artifactId|type=="number" and .>0) and (.runId|type=="number" and .>0)' "$p" >/dev/null
-          echo "ready=true" >> "$GITHUB_OUTPUT"
-          echo "artifact=$(jq -r .artifactId "$p")" >> "$GITHUB_OUTPUT"
-          echo "run=$(jq -r .runId "$p")" >> "$GITHUB_OUTPUT"
-      - name: Retrieve exact reviewed artifact and validate provenance
-        if: steps.approval.outputs.ready == 'true'
+        working-directory: apps/web/naxa-portal
         env:
           GH_TOKEN: ${{ github.token }}
-          ARTIFACT: ${{ steps.approval.outputs.artifact }}
-          RUN_ID: ${{ steps.approval.outputs.run }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT" > "$RUNNER_TEMP/capture-artifact.json"
-          jq -e --argjson run "$RUN_ID" '.workflow_run.id==$run and .expired==false and (.name=="naxa-pharmacy-screenshot-candidates" or .name=="naxa-jobly-device-candidates" or .name=="naxa-loyable-device-candidates")' "$RUNNER_TEMP/capture-artifact.json" >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" > "$RUNNER_TEMP/reviewed-captures.zip"
-          mkdir -p "$RUNNER_TEMP/reviewed-captures"
-          unzip -q "$RUNNER_TEMP/reviewed-captures.zip" -d "$RUNNER_TEMP/reviewed-captures"
-      - name: Import and validate exact approved native Full HD bytes
-        if: steps.approval.outputs.ready == 'true'
-        working-directory: apps/web/naxa-portal
-        run: |
+          jq -e '.schema==1 and (.batches|type=="array" and length>0)' device-approval.json >/dev/null
           npm install --no-audit --no-fund
-          node import-device-screens.mjs "$RUNNER_TEMP/reviewed-captures"
+          for idx in $(seq 0 "$(($(jq '.batches|length' device-approval.json)-1))"); do
+            policy="$RUNNER_TEMP/device-policy-$idx.json"
+            jq --argjson idx "$idx" '.batches[$idx]+{schema:1}' device-approval.json > "$policy"
+            jq -e '(.artifactId|type=="number" and .>0) and (.runId|type=="number" and .>0) and (.approved|type=="object" and length>0)' "$policy" >/dev/null
+            artifact="$(jq -r .artifactId "$policy")"
+            run="$(jq -r .runId "$policy")"
+            dir="$RUNNER_TEMP/device-review-$idx"
+            mkdir -p "$dir"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$dir/artifact.json"
+            jq -e --argjson run "$run" '.workflow_run.id==$run and .expired==false and (.name=="naxa-pharmacy-screenshot-candidates" or .name=="naxa-jobly-device-candidates" or .name=="naxa-loyable-device-candidates")' "$dir/artifact.json" >/dev/null
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$dir/review.zip"
+            unzip -q "$dir/review.zip" -d "$dir"
+            node import-device-screens.mjs "$dir" "$policy"
+          done
           npm test
+          echo "ready=true" >> "$GITHUB_OUTPUT"
       - name: Commit only reviewed portal media
         if: steps.approval.outputs.ready == 'true'
         env:

@@ -1,20 +1,36 @@
 {
   "schema": 1,
-  "artifactId": 16010512452,
-  "runId": 47703484254,
-  "approved": {
-    "jobly-offers-desktop": {
-      "sha256": "8920f5c1fd49c3794ed98da16c412f63f8ea9d406605dd9b2c253abf62089fae",
-      "slug": "jobly",
-      "device": "desktop",
-      "sourceRepo": "kenzimayaka-glitch/Jobly"
+  "batches": [
+    {
+      "artifactId": 16010726567,
+      "runId": 47704496154,
+      "approved": {
+        "jobly-offers-desktop": {
+          "sha256": "c925c241718580dac585b5a09128a80d6c2dfaeeccd73540072710d5855a5508"
+        },
+        "jobly-offer-tablet": {
+          "sha256": "c750de44a8883b4f6904a9433375517610c344007617d421c4c3608c0087f3c4"
+        },
+        "jobly-applications-android": {
+          "sha256": "1d13c62b21577a2a3bdcd798682703b2aaa342659bfa7ac6690d6e02eb03970d"
+        }
+      }
     },
-    "jobly-offer-tablet": {
-      "sha256": "d64c387afecc52bc50fe243eefd5a3d73c160f02ade5134f707b8a0b9b5dd818",
-      "slug": "jobly",
-      "device": "tablet",
-      "sourceRepo": "kenzimayaka-glitch/Jobly"
+    {
+      "artifactId": 16010349127,
+      "runId": 47704496085,
+      "approved": {
+        "naxa-client-home": {
+          "sha256": "4f6e2357579a0dc97d8be92065ca45fb4c952be40fa2a7221080e49c0c5a026c"
+        },
+        "naxa-connected-devices": {
+          "sha256": "49201b395ffddd772b45a9a1ae8af7886640ea5512b58ed30cc9087616f4fed7"
+        },
+        "naxa-client-purchases": {
+          "sha256": "5a7bfb042f89232e209c285d6aa1dc2675aa931db3939bafdff3de915bea4929"
+        }
+      }
     }
-  },
-  "note": "Reviewed native desktop and tablet screenshots visually. Fictional logos and offers; small Next dev badge remains, preview only. Mobile rejected pending native-density recapture. Retry after gallery contract fix 9664cd979ecfd7a010f1d8fd22636c19a4ad0272; same two previously reviewed hashes, preview only, no new approval."
+  ],
+  "note": "Six PNG and WebP reviewed and verified native dimensions and hashes. Isolated data and fictional employer logos. Small Next dev indicator remains; preview only. No claim of APK certification."
 }
