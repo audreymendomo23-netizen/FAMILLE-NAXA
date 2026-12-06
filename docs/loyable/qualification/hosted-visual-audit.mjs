@@ -99,6 +99,8 @@ try{
  }
  if(directClicks===64)console.log("LOYABLE_HOSTED_DIRECT_MOBILE_PASS 64/64");else record("direct mobile count",{status:"fail",actual:directClicks,expected:64});
  // Capture a compact review set from the exact authenticated synthetic fixture.
+ // Static design evidence uses the native reduced-motion preference; normal motion remains covered separately.
+ await page.emulateMedia({reducedMotion:"reduce"});
  // Screenshots contain only verified test organization views; mask account controls, forms, QR and identifiers.
  // The audited ambient canvas draws only decorative bubbles; keep every other canvas masked.
  const screenshotMask=page.locator('.vp-profile-trigger,.vp-profile-popover,input,textarea,code,[data-testid^=membership-],img[alt*=QR],canvas:not(.vp-ambient-bubbles[aria-hidden="true"]),.vp-membership-row,.vp-profile-avatar');
@@ -107,7 +109,10 @@ try{
   for(const r of routes){
    stage="visual capture "+cfg.code+" "+cfg.width+" "+r;await activateRoute(r);
    const safe=await page.evaluate(()=>{const root=document.querySelector(".ok-content");return !!root&&!root.querySelector('input[type=password]:not([hidden])')});check(safe);
-   await page.evaluate(()=>window.scrollTo(0,0));
+   stage="visual capture settled route "+cfg.code+" "+cfg.width+" "+r;
+   await page.evaluate(()=>{const title=document.getElementById("vp-owner-title");for(let node=title?.parentElement;node;node=node.parentElement){if(node.scrollTop)node.scrollTop=0}window.scrollTo({top:0,left:0,behavior:"instant"})});
+   const title=page.locator("#vp-owner-title");await title.waitFor({state:"visible"});
+   await page.waitForFunction(()=>{const title=document.getElementById("vp-owner-title"),header=document.querySelector(".loyable-header");if(!title||!header||!matchMedia("(prefers-reduced-motion: reduce)").matches)return false;const t=title.getBoundingClientRect();return t.top>=header.getBoundingClientRect().bottom-2&&t.bottom<=innerHeight&&t.height>0&&getComputedStyle(title).opacity==="1"},null,{timeout:5000});
    const bytes=await page.screenshot({type:"jpeg",quality:70,animations:"disabled",caret:"hide",mask:[screenshotMask],maskColor:"#777777",timeout:10000});
    // Fail closed on unusable captures before recording success or persisting image bytes.
    const encoded=bytes.toString("base64");
@@ -129,11 +134,12 @@ try{
     }finally{bitmap.close()}
    },encoded);
    check(quality.width===cfg.width&&quality.height===cfg.height&&quality.maskedFraction<0.8&&quality.colorBins>=16);
-   visualCaptures.push({route:r,code:cfg.code,theme:cfg.theme,width:cfg.width,height:cfg.height,format:"jpeg",quality,base64:encoded});
+   visualCaptures.push({route:r,code:cfg.code,theme:cfg.theme,width:cfg.width,height:cfg.height,format:"jpeg",motionPreference:"reduce",titleInViewport:true,quality,base64:encoded});
    record("visual review capture",{status:"pass",route:r,code:cfg.code,theme:cfg.theme,width:cfg.width,height:cfg.height,maskedFraction:quality.maskedFraction,colorBins:quality.colorBins});
   }
  }
  check(visualCaptures.length===44);console.log("LOYABLE_HOSTED_VISUAL_CAPTURE_PASS 44/44");
+ await page.emulateMedia({reducedMotion:"no-preference"});
  await settleTheme("light");
  stage="decision shortcut";await page.getByRole("button",{name:"Français",exact:true}).click();await page.setViewportSize({width:390,height:844});await nav(page,"Tableau de bord");await page.getByRole("button",{name:"Accéder au centre de décisions"}).click();check(await page.evaluate(()=>document.activeElement?.id==="vp-pilot-decisions"));pass("mobile decision shortcut focus");
  stage="theme";const beforeRoute=page.locator(".ok-content");const routeBefore=await beforeRoute.getAttribute("data-owner-route");await settleTheme("dark");check(await beforeRoute.getAttribute("data-owner-route")===routeBefore);await settleTheme("light");check(await beforeRoute.getAttribute("data-owner-route")===routeBefore);pass("theme toggle: committed theme, aria state, completed animation, same route");
