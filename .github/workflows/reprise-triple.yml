@@ -32,6 +32,8 @@ jobs:
       - run: npm install --workspace "@famille/${{ matrix.app }}-web" --include-workspace-root=false --ignore-scripts
       - run: npm run build --workspace "@famille/${{ matrix.app }}-web"
       - run: test -f "apps/web/${{ matrix.app }}/dist/index.html"
+      - name: Tests unitaires ciblés (hors données réelles)
+        run: node --test "apps/web/${{ matrix.app }}/test/"*.test.mjs
   android:
     name: "Android / ${{ matrix.app }}"
     runs-on: ubuntu-24.04
@@ -51,8 +53,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Utiliser le SDK Android préinstallé (sans paquet tools obsolète)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?SDK Android absent}}"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$manager"
+          "$manager" --version
+          "$manager" --sdk_root="$sdk" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          test -f "$sdk/platforms/android-35/android.jar"
       - run: gradle --no-daemon ":${{ matrix.app }}:assembleDebug" ":${{ matrix.app }}:testDebugUnitTest"
   common:
     name: "Contrats et ressources communes — qualification technique"

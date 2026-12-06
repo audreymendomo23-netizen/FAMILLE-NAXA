@@ -8,3 +8,8 @@ Dépôt historique NAXA, racine : Cahier_des_charges_08_Campus237.pdf (blob 4896
 ## Reprise
 C0 récupérer/lire intégralement les deux PDF et décisions, établir exigences atomiques V/P/O et couverture W/E/R. C1 inventaire des ressources Auth/RBAC, organisation, invitations, abonnement, offline, interface et notifications ; isoler les données des mineurs, contrôles serveur et relation représentant légal selon CDC. C2 construire domaines et parcours uniquement après validation de la matrice. C3 tests Web/Android, RLS inter-établissements et refus d'accès, régression, preuve par SHA. C0 et C1 peuvent avancer en parallèle ; C2 métier bloqué par source normative.
 Donneurs candidats : LOYABLE invitations/dossiers/espaces séparés ; NAXA SERVICES auth et locale ; My NAXA métadonnées de comptes ; packages communs. Aucun module déclaré transféré ou qualifié dans cette passe.
+
+
+## Passe de correction — 06/12/2026
+Run 47705167715 terminé FAILURE, 4/7 jobs réussis (les trois Web et contrats/core-web/billing). Trois Android arrêtés avant compilation : sdkmanager tools, `Failed to find package 'tools'`, exit 1, journaux 146257941312/146257941543/146257941669. Correction workflow : SDK latest préinstallé, installation explicite API 35 et build-tools/platform-tools, vérification android.jar ; nouvelle campagne à contrôler. Aucun build Android attesté.
+Candidat C1 : src/scope.mjs, filtre local de contexte application/organisation/acteur/appareil/site dérivé de session NAXA Services et SyncEnvelope ; 3 tests. Ne pas le considérer comme autorisation serveur. C0 reste ouvert, aucun parcours scolaire inventé.
