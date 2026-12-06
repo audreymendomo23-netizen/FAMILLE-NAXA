@@ -8,6 +8,10 @@ Périmètre : LOYABLE, BOOTIK, ZIPPLE, COTIZ, JOBLY, CAMPUS237, WIDEMEET, GRILLA
 
 Pilote enregistré sur `work/loyable-web-kanban-20261204`, commit `eaf37c9cb2b9b2114234ba0691673c5213e4f1b1`. CI et production non confirmées. Le présent ajout documentaire ne modifie aucune application sur main.
 
+### Référentiel portable de démarrage (06/12/2026)
+Le package design-system expose le moteur de fondu et son CSS, repris du pilote LOYABLE sans changer les autres applications. Importer @famille/design-system/startup et @famille/design-system/startup.css dans chaque shell Web compatible, monter une fois avec les URLs locales des logos officiels PNG transparents. Le pilote LOYABLE reste local pour conserver l'isolation de son release. Les applications Android doivent suivre le même contrat avec une implémentation native. 
+Inventaire main : WIDEMEET dispose d'un logo Web PNG et d'un logo natif PNG, NAXA Services possède un SVG ; les fichiers officiels de la plupart des autres solutions ne sont pas identifiables dans cet arbre main. Ne pas déployer un socle ancien ni inventer des logos. Vérifier les branches actives et dépôts distincts, notamment JOBLY et NAXA+. Le standard commun est codé, pas encore intégré ni qualifié dans chacune des applications. LOYABLE : lot animations/photo 9b8757f5 et recette privée 7ca9f421, CI en cours. 
+
 ## Décisions canoniques
 - Dix applications : Kiosko, Bootik, Zipple, NAXA Services, CotiZ, Loyable, NAXA Hotel, Campus237, NAXA Security, GrillaD.
 - Android natif Kotlin/Compose et Web responsive/PWA autonome pour chacune.

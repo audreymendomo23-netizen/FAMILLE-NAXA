@@ -4,6 +4,8 @@
   "private": true,
   "exports": {
     "./tokens.css": "./src/tokens.css",
-    "./vision-product-360.css": "./src/vision-product-360.css"
+    "./vision-product-360.css": "./src/vision-product-360.css",
+    "./startup": "./src/naxa-startup.ts",
+    "./startup.css": "./src/naxa-startup.css"
   }
 }
