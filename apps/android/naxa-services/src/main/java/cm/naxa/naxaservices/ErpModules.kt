@@ -1824,6 +1824,7 @@ fun SupportContent(
                 }
             }
         }
+        if (BuildConfig.CENTRAL_BRIDGE_ENABLED) item { NativeCentralSupportBridge(session, siteId) }
         item { Text(localizedLabel("Demandes sur cet appareil","Requests on this device","Ɗaɓɓitanɗe e kaɓirgol ngol"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) }
         if (requests.isEmpty()) item { Text(localizedLabel("Aucune demande enregistrée.","No requests recorded.","Alaa ɗaɓɓitannde danndaande."), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         items(requests) { request ->

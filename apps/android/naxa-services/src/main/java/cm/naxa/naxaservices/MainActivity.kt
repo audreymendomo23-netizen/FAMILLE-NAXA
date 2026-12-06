@@ -2460,6 +2460,7 @@ private fun AccessManagementContent(
             }
             if (!error.isNullOrBlank()) Text(error!!, color = MaterialTheme.colorScheme.error)
         }
+        if (BuildConfig.CENTRAL_BRIDGE_ENABLED) item { NativeSecurityBridge(session) }
         if (requests.isEmpty()) {
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), shape = RoundedCornerShape(18.dp)) {

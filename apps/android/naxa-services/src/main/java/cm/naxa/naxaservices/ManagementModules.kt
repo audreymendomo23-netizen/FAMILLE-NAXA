@@ -1245,6 +1245,7 @@ fun LivechatContent(modifier: Modifier, repository: NaxaServicesLocalRepository,
                 }
             }
         }
+        if (BuildConfig.CENTRAL_BRIDGE_ENABLED) item { NativeCentralSupportBridge(session, siteId) }
         item { Text(localizedLabel("Demandes récentes","Recent requests","Ɗaɓɓitanɗe sakkitiiɗe"), fontWeight = FontWeight.Bold) }
         items(requests.take(20)) { Text(it.subject + " · " + it.state, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }

@@ -52,6 +52,10 @@ android {
         buildConfigField("boolean", "MEETINGS_ENABLED", meetingsEnabled.toString())
         val attendanceEnabled = (project.findProperty("NS_ENABLE_ATTENDANCE") as? String ?: "false").equals("true", ignoreCase = true)
         buildConfigField("boolean", "ATTENDANCE_ENABLED", attendanceEnabled.toString())
+        buildConfigField("boolean", "CENTRAL_BRIDGE_ENABLED", ((project.findProperty("NS_ENABLE_CENTRAL_BRIDGE") as? String ?: "false").equals("true", ignoreCase = true)).toString())
+        val securityMediaOrigin = (project.findProperty("NS_SECURITY_MEDIA_ORIGIN") as? String ?: "").trim()
+        require(securityMediaOrigin.isEmpty() || securityMediaOrigin.matches(Regex("https://[A-Za-z0-9.-]+"))) { "Invalid SECURITY media origin" }
+        buildConfigField("String", "SECURITY_MEDIA_ORIGIN", "\"" + securityMediaOrigin + "\"")
         buildConfigField("boolean", "BILLING_SETTLEMENT_ENABLED", ((project.findProperty("NS_ENABLE_BILLING_V23") as? String ?: "false").equals("true", ignoreCase = true)).toString())
         val configuredProjectRef = (project.findProperty("NS_SUPABASE_PROJECT_REF") as? String ?: "").trim()
             .replace("\\", "\\\\").replace("\"", "\\\"")

@@ -17,6 +17,7 @@ import java.util.UUID
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.first
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -27,6 +28,26 @@ class OutboxMigrationAndOrderingInstrumentedTest {
     private val context: Context
         get() = ApplicationProvider.getApplicationContext()
 
+
+    @Test
+    fun supportCacheNeverShowsAnotherMemberOrUnownedLegacyRequest() = runBlocking<Unit> {
+        val db = Room.inMemoryDatabaseBuilder(context, NsServicesDatabase::class.java).build()
+        try {
+            val org=UUID.randomUUID().toString(); val site=UUID.randomUUID().toString()
+            val siteB=UUID.randomUUID().toString()
+            val a=UUID.randomUUID().toString();val b=UUID.randomUUID().toString()
+            val device=UUID.randomUUID().toString()
+            val repoA=NaxaServicesLocalRepository(db,cm.naxa.naxaservices.data.LocalQueueOwner(org,a,device))
+            val repoB=NaxaServicesLocalRepository(db,cm.naxa.naxaservices.data.LocalQueueOwner(org,b,device))
+            val own=repoA.createSupportRequest(org,site,"A only","Synthetic private request A","normal")
+            repoB.createSupportRequest(org,site,"B only","Synthetic private request B","normal")
+            repoA.createSupportRequest(org,siteB,"A other site","Synthetic other site","normal")
+            NaxaServicesLocalRepository(db).createSupportRequest(org,site,"Legacy","Synthetic ownerless request","normal")
+            assertEquals(listOf(own.id),repoA.dao.observeOwnedSupportRequests(org,a,device,site).first().map{it.id})
+            assertEquals(2,repoA.dao.observeOwnedSupportRequests(org,a,device,null).first().size)
+            assertTrue(repoA.dao.observeOwnedSupportRequests(org,a,UUID.randomUUID().toString(),site).first().isEmpty())
+        } finally { db.close() }
+    }
 
     @Test
     fun countOnlyChangesStockAfterMatchingServerReceipt() = runBlocking<Unit> {
