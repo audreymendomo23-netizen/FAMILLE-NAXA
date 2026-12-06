@@ -1052,7 +1052,31 @@ export const labels={
   "Vous n’avez pas accès à cette opération.": ["You do not have access to this operation.","A alaa jamiroore e gollal ngal."],
   "Vérifiez les informations saisies.": ["Check the information you entered.","Ƴeewto humpito naatnuɗo."],
   "Opération à vérifier avant de réessayer.": ["Check the operation before retrying.","Ƴeewto gollal ngal hade a eta kadi."],
-  "Opération non confirmée. Vérifiez avant de réessayer.": ["Operation not confirmed. Check before retrying.","Gollal tabbitinaaka. Ƴeewto hade a eta kadi."]
+  "Opération non confirmée. Vérifiez avant de réessayer.": ["Operation not confirmed. Check before retrying.","Gollal tabbitinaaka. Ƴeewto hade a eta kadi."],
+  "Personnalisez le mot de passe provisoire transmis par My NAXA.": ["Change the temporary password provided by My NAXA.","Personnalisez le mot de passe provisoire transmis par My NAXA."],
+  "1. Identifiants reçus": ["1. Credentials received","1. Identifiants reçus"],
+  "2. Nouveau mot de passe": ["2. New password","2. Nouveau mot de passe"],
+  "3. Connexion": ["3. Sign in","3. Connexion"],
+  "Identifiant My NAXA": ["My NAXA username","Identifiant My NAXA"],
+  "Mot de passe provisoire": ["Temporary password","Mot de passe provisoire"],
+  "Nouveau mot de passe": ["New password","Nouveau mot de passe"],
+  "Confirmer le nouveau mot de passe": ["Confirm new password","Confirmer le nouveau mot de passe"],
+  "12 caractères minimum, différent du mot de passe provisoire.": ["At least 12 characters, different from the temporary password.","12 caractères minimum, différent du mot de passe provisoire."],
+  "Première connexion — compte My NAXA": ["First sign-in — My NAXA account","Première connexion — compte My NAXA"],
+  "Traitement en cours…": ["Processing…","Traitement en cours…"],
+  "Vérifiez votre identifiant My NAXA.": ["Check your My NAXA username.","Vérifiez votre identifiant My NAXA."],
+  "Vérifiez le mot de passe provisoire reçu.": ["Check your temporary password.","Vérifiez le mot de passe provisoire reçu."],
+  "Le nouveau mot de passe doit contenir au moins 12 caractères et au maximum 72 octets.": ["The new password must contain at least 12 characters and at most 72 bytes.","Le nouveau mot de passe doit contenir au moins 12 caractères et au maximum 72 octets."],
+  "Le nouveau mot de passe doit être différent du mot de passe provisoire.": ["The new password must differ from the temporary password.","Le nouveau mot de passe doit être différent du mot de passe provisoire."],
+  "Mot de passe personnalisé. Connectez-vous avec votre nouveau mot de passe.": ["Password changed. Sign in with your new password.","Mot de passe personnalisé. Connectez-vous avec votre nouveau mot de passe."],
+  "Identifiant ou mot de passe provisoire incorrect.": ["Incorrect username or temporary password.","Identifiant ou mot de passe provisoire incorrect."],
+  "Identifiant ou mot de passe incorrect.": ["Incorrect username or password.","Identifiant ou mot de passe incorrect."],
+  "Première connexion requise. Personnalisez votre mot de passe.": ["First sign-in required. Change your password.","Première connexion requise. Personnalisez votre mot de passe."],
+  "Trop de tentatives. Réessayez plus tard.": ["Too many attempts. Try again later.","Trop de tentatives. Réessayez plus tard."],
+  "Changement non confirmé. Vérifiez votre accès auprès de My NAXA avant de réessayer.": ["Change not confirmed. Check your access with My NAXA before retrying.","Changement non confirmé. Vérifiez votre accès auprès de My NAXA avant de réessayer."],
+  "Service de connexion indisponible. Réessayez ultérieurement.": ["Sign-in service unavailable. Try again later.","Service de connexion indisponible. Réessayez ultérieurement."],
+  "Accès à votre établissement non autorisé. Contactez votre administrateur.": ["Access to your establishment is not authorized. Contact your administrator.","Accès à votre établissement non autorisé. Contactez votre administrateur."],
+  "Invitation non valide ou expirée.": ["Invalid or expired invitation.","Invitation non valide ou expirée."]
 };
 export function localeOf(x){return x==='en'||x==='ff-CM'?x:'fr'}
 export function translate(key,locale){return localeOf(locale)==='fr'?key:labels[key]?.[locale==='en'?0:1]??key}
