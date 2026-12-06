@@ -1082,6 +1082,33 @@ async function completeRecovery(body: Record<string, unknown>, token: string) {
   return { status: 200, body: { login_id: account.login_id, temporary_password: tempPassword, password_change_required: true, revoked_devices: true } };
 }
 
+async function staffManagerB1(token:string) {
+  const actor=await actorContext(token);
+  if(!actor||actor.member.role_code!=="promoter"||!actor.scopes.some(s=>s.scope_type==="organization"&&s.can_manage===true))return null;
+  return actor;
+}
+async function listStaffB1(token:string) {
+  const actor=await staffManagerB1(token);
+  if(!actor)return {status:403,body:{message:"Accès organisation du promoteur requis."}};
+  const rows=await rest("ns_members?select=id,display_name,role_code,status&org_id=eq."+encodeURIComponent(String(actor.member.org_id))+"&role_code=neq.promoter&status=in.(active,suspended)&order=display_name.asc&limit=200",{headers:serviceHeaders()});
+  return {status:200,body:{members:rows}};
+}
+async function suspendStaffB1(body:Record<string,unknown>,token:string) {
+  const actor=await staffManagerB1(token);
+  const session=verifiedTokenSessionId(token);
+  if(!actor||!session)return {status:403,body:{message:"Accès organisation du promoteur requis."}};
+  const target=String(body.member_id??"");
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(target))return {status:400,body:{message:"Collaborateur non valide."}};
+  try {
+    const result=await rest("rpc/ns_suspend_staff_b1",{method:"POST",headers:serviceHeaders(),body:JSON.stringify({p_actor_auth:actor.authUserId,p_session:session,p_target:target})}) as Record<string,unknown>;
+    if(result?.suspended!==true)throw Error("SUSPENSION_NOT_CONFIRMED");
+    return {status:200,body:{suspended:true,already_suspended:result.already_suspended===true}};
+  }catch(error){
+    if(error instanceof Error&&error.message==="REST_403")return {status:403,body:{message:"Désactivation non autorisée."}};
+    return {status:503,body:{message:"Désactivation non confirmée. Actualisez la liste avant de réessayer."}};
+  }
+}
+
 async function listOwnDevices(token: string) {
   const actor = await actorContext(token);
   if (!actor) return { status: 401, body: { message: "Session expirée." } };
@@ -1235,6 +1262,8 @@ Deno.serve(async (request: Request) => {
     else if (action === "complete_onboarding_step") result = await completeOnboardingStep(body, bearer);
     else if (action === "complete_recovery") result = await completeRecovery(body, bearer);
     else if (action === "list_own_devices") result = await listOwnDevices(bearer);
+    else if (action === "list_staff_b1") result = await listStaffB1(bearer);
+    else if (action === "suspend_staff_b1") result = await suspendStaffB1(body,bearer);
     else if (action === "revoke_device") result = await revokeDevice(body, bearer);
     else if (["subscription_list","subscription_create","subscription_declare","subscription_cancel"].includes(action)) result = await subscriptionAction(action,body,bearer);
     else if (action === "subscription_admin_device_status") result = await subscriptionAdminDeviceStatus(body,bearer);
