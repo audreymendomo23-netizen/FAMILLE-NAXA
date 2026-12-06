@@ -183,3 +183,53 @@ const rmFinal=await login(oe,regionalPersonal);const gSummary=await rpc('regiona
 const gHistory=await rpc('staff_admin_history',{p_user:rm.user.id},a2.access_token);assert.ok(gHistory.ok);assert.ok(gHistory.data.some(x=>x.action==='mandate.revoke'));assert.equal((await rpc('staff_admin_history',{p_user:rm.user.id},rmFinal.access_token)).ok,false);
 const gInventory=await rpc('integration_inventory',{},a2.access_token);assert.ok(gInventory.ok);assert.equal(gInventory.data.items.find(x=>x.code==='loyable').native_provision_record_present,true);
 console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
+
+ // Opt-in candidate: national, active-product, dedicated managed identity only.
+ const scopedHandler=createPasswordHandler({url:base,anon,service:admin,scopedStaffCandidate:true});
+ const scopedInvoke=(token,body)=>scopedHandler(new Request('http://127.0.0.1/test',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body)}));
+ const scopedRequest=async(role,region='ALL',territory=null)=>{
+  const email=role+'-candidate-'+randomUUID()+'@example.test';
+  const r=await rpc('staff_request',{p_name:'Scoped staff fixture',p_email:email,p_role:role,p_apps:[appId],p_region:region,p_territory:territory},a2.access_token);
+  assert.ok(r.ok);return {email,id:r.data};
+ };
+ const restricted=await scopedRequest('finance','LT','Douala');
+ assert.equal((await rpc('staff_scoped_provisionable',{p_request:restricted.id},a2.access_token)).data,false);
+ assert.equal((await scopedInvoke(a2.access_token,{action:'create',request_id:restricted.id,password:pw()})).status,403);
+ assert.equal(countSql("select count(*) from auth.users where email='"+restricted.email+"'"),'0');
+ for(const role of ['finance','support']){
+  const r=await scopedRequest(role),temp=pw(),personal=pw();
+  const action={action:'create',request_id:r.id,password:temp};
+  assert.equal((await rpc('staff_scoped_provisionable',{p_request:r.id},a2.access_token)).data,true);
+  assert.equal((await invoke(a2.access_token,action)).status,403); // default remains closed
+  assert.equal((await scopedInvoke(rmFinal.access_token,action)).status,403);
+  assert.equal((await scopedInvoke(a2.access_token,action)).status,200);
+  assert.equal((await scopedInvoke(a2.access_token,action)).status,403);
+  const first=await login(r.email,temp);
+  assert.equal((await status(first.access_token)).state,'temporary');
+  assert.equal((await dashboard(first.access_token)).ok,false);
+  const generation=(await status(first.access_token)).generation;
+  assert.equal((await scopedInvoke(first.access_token,{action:'rotate',generation,temporary:temp,password:personal})).status,200);
+  assert.equal((await call('/auth/v1/token?grant_type=password',{email:r.email,password:temp})).ok,false);
+  const fresh=await login(r.email,personal);
+  assert.equal((await status(fresh.access_token)).state,'ready');
+  assert.equal((await status(fresh.access_token)).mfa_required,true);
+  assert.equal((await dashboard(fresh.access_token)).ok,false);
+  const f=await must('/auth/v1/factors',{factor_type:'totp',friendly_name:'Scoped fixture',issuer:'NAXA CONTROL'},anon,fresh.access_token);
+  let v=0,bits=0;const bs=[];
+  for(const c of f.totp.secret){v=(v<<5)|'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c);bits+=5;if(bits>=8){bs.push((v>>>(bits-8))&255);bits-=8;}}
+  if(Date.now()%30000>26000)await new Promise(r=>setTimeout(r,4500));
+  const ctr=Buffer.alloc(8);ctr.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));
+  const m=createHmac('sha1',Buffer.from(bs)).update(ctr).digest(),off=m[m.length-1]&15;
+  const otp=String((m.readUInt32BE(off)&0x7fffffff)%1000000).padStart(6,'0');
+  const challenge=await must('/auth/v1/factors/'+f.id+'/challenge',{},anon,fresh.access_token);
+  const verified=await must('/auth/v1/factors/'+f.id+'/verify',{challenge_id:challenge.id,code:otp},anon,fresh.access_token);
+  const t=verified.access_token,d=await dashboard(t);assert.ok(d.ok);assert.equal(d.data.role,role);
+  assert.deepEqual(d.data.applications.map(x=>x.id),[appId]);
+  assert.equal((await rpc('operator_list',{p_query:''},t)).ok,false);
+  assert.equal((await rpc('billing_reconciliation',{p_app:appId},t)).ok,role==='finance');
+  assert.equal((await rpc('chat_agent',{p_action:'list',p_thread:null,p_message:null,p_body:null},t)).ok,role==='support');
+  assert.equal((await rpc('staff_scoped_provisionable',{p_request:r.id},a2.access_token)).data,false);
+  assert.equal(countSql("select count(*) from famille_core.client_app_access where user_id='"+fresh.user.id+"'"),'0');
+  console.log('MY_NAXA_MANAGED_'+role.toUpperCase()+'_CANDIDATE_PASS');
+ }
+
