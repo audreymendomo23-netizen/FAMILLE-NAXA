@@ -81,3 +81,18 @@ main[data-view=workspace]>article>.brand{height:58px;width:auto;max-width:190px;
 .primary:not(:disabled):hover{background:#A63D07}
 button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#C1490A}
 [data-theme=dark] button:focus-visible,[data-theme=dark] input:focus-visible,[data-theme=dark] select:focus-visible{outline-color:#FFAB72}
+
+/* ZIPPLE responsive hardening: containment, touch targets and short viewports. */
+main[data-view=workspace],main[data-view=guest],main[data-view=delivery]{min-width:0;max-width:100%;overflow-wrap:anywhere}
+main[data-view=workspace]>article,main[data-view=guest]>article,main[data-view=delivery]>article{min-width:0;max-inline-size:100%}
+.zipple-business-layout,.zipple-business-content,.business-panel,.zipple-nav-group,.business-workspace :is(section,form,fieldset,label,div){min-width:0;max-inline-size:100%}
+.business-workspace :is(input,select,textarea,button),main[data-view=guest] :is(input,select,textarea,button),main[data-view=delivery] :is(input,select,textarea,button){min-width:0;max-inline-size:100%;overflow-wrap:anywhere}
+.business-workspace :is(img,svg,canvas,video),main[data-view=guest] :is(img,svg,canvas,video){max-inline-size:100%;height:auto}
+.business-workspace :is(pre,table),main[data-view=guest] :is(pre,table){max-inline-size:100%;overflow-x:auto}
+.business-workspace table{display:block}
+.business-workspace pre{white-space:pre-wrap;overflow-wrap:anywhere}
+main[data-view=workspace]>article{max-width:1500px}
+.zipple-network-notice{padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--input);font-size:.88rem;line-height:1.4;margin:0 0 10px}
+@media(max-width:780px){main[data-view=workspace]{padding:78px 10px 18px}main[data-view=workspace]>article{padding:14px 12px}.zipple-workspace-heading>button{width:100%}.zipple-business-layout>.business-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}.zipple-nav-group button{min-height:44px;white-space:normal}.business-workspace button{min-height:44px}.business-workspace :is(input,select,textarea),main[data-view=guest] :is(input,select,textarea){font-size:16px}.zipple-home-grid{grid-template-columns:minmax(0,1fr)}main[data-view=guest],main[data-view=delivery]{padding:20px 10px}main[data-view=guest]>article,main[data-view=delivery]>article{padding:16px 12px}}
+@media(max-width:380px){.zipple-business-layout>.business-tabs{grid-template-columns:minmax(0,1fr)}.business-tabs{grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr))}.zipple-nav-group{min-width:0}}
+@media(max-height:500px) and (orientation:landscape){main[data-view=login]{padding-top:76px;min-height:100dvh}main[data-view=login]>article{align-self:start}.zipple-restaurant-scene{opacity:.45}}
