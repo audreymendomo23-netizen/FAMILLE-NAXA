@@ -1,0 +1,115 @@
+name: NAXA — BOOTIK Services GrillaD downloadable Android tests
+on:
+  push:
+    branches: [work/mobile-downloads-20261207]
+    paths: ['.github/workflows/naxa-mobile-downloads-wave2-20261207.yml']
+permissions:
+  contents: read
+jobs:
+  apk:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - product: bootik
+            package: cm.naxa.bootik
+            revision: 256233fbbd1d392e4d7d2b04c72240623e18fd1b
+          - product: naxa-services
+            package: cm.naxa.naxaservices
+            revision: f65bf1bdfcd139e1018dde739dd719ebcf432cc2
+          - product: grillad
+            package: cm.naxa.grillad
+            revision: a35923956c4bef31bab03f2c25b11fb35758de9c
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build BOOTIK hosted debug and unit tests
+        if: matrix.product == 'bootik'
+        run: |
+          set -euo pipefail
+          tasks=(:bootik:testDebugUnitTest :bootik:assembleDebug -PbootikApiUrl=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-gateway)
+          log="$(mktemp)"
+          if gradle --no-daemon "${tasks[@]}" 2>&1 | tee "$log"; then exit 0; fi
+          grep -E 'repo.maven.apache.org.*(status code 429|Too Many Requests)' "$log"
+          BOOTIK_CI_CENTRAL_ALTERNATE=true gradle --no-daemon "${tasks[@]}"
+      - name: Validate NAXA Services public client configuration
+        if: matrix.product == 'naxa-services'
+        env:
+          NS_PROJECT_REF: idupfjbkwjcavyisxteo
+          NS_ANON_KEY: ${{ secrets.NAXA_SERVICES_SUPABASE_ANON_KEY }}
+          NS_FIREBASE_API_KEY: ${{ vars.NAXA_SERVICES_FIREBASE_API_KEY }}
+          NS_FIREBASE_APP_ID: '1:203144467053:android:35b6db66aa6a85bce1e564'
+          NS_FIREBASE_PROJECT_ID: naxa-services
+          NS_FIREBASE_SENDER_ID: '203144467053'
+        run: |
+          node --input-type=module <<'NODE'
+          import {appendFileSync} from 'node:fs';
+          import {validateReleaseConfig} from './scripts/naxa-services/release-config.mjs';
+          const config={...validateReleaseConfig(process.env),NS_ENABLE_ROSTER:'true',NS_ENABLE_BRIEFING:'true',NS_ENABLE_MEETINGS:'true',NS_ENABLE_ATTENDANCE:'true'};
+          for(const [name,value] of Object.entries(config)){
+            if(/[\r\n]/.test(value))throw Error('Invalid multiline configuration');
+            appendFileSync(process.env.GITHUB_ENV,'ORG_GRADLE_PROJECT_'+name+'='+value+'\n');
+          }
+          NODE
+      - name: Build NAXA Services hosted debug and unit tests
+        if: matrix.product == 'naxa-services'
+        run: gradle --no-daemon :naxa-services:testDebugUnitTest :naxa-services:assembleDebug
+      - name: Build GrillaD connected debug and unit tests
+        if: matrix.product == 'grillad'
+        env:
+          GRILLAD_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/grillad
+          GRILLAD_PUBLIC_KEY: ${{ secrets.GRILLAD_PUBLIC_KEY || vars.GRILLAD_PUBLIC_KEY }}
+          GRILLAD_SHARED_ANON: ${{ secrets.LOYABLE_PUBLIC_KEY || secrets.NAXA_SERVICES_SUPABASE_ANON_KEY }}
+          GRILLAD_DISTRIBUTION: '1'
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import {appendFileSync} from 'node:fs';
+          const key=process.env.GRILLAD_PUBLIC_KEY||process.env.GRILLAD_SHARED_ANON||'';
+          let valid=false;
+          if(process.env.GRILLAD_PUBLIC_KEY && /^sb_publishable_[A-Za-z0-9_-]+$/.test(key))valid=true;
+          else try{const c=JSON.parse(Buffer.from(key.split('.')[1],'base64url').toString());valid=c.role==='anon'&&c.ref==='idupfjbkwjcavyisxteo'&&c.exp>Date.now()/1000;}catch{}
+          if(!valid)throw Error('Matching public GrillaD client key unavailable');
+          appendFileSync(process.env.GITHUB_ENV,'GRILLAD_PUBLIC_KEY='+key+'\n');
+          NODE
+          export GRILLAD_PUBLIC_KEY="${GRILLAD_PUBLIC_KEY:-$GRILLAD_SHARED_ANON}"
+          unset GRILLAD_SHARED_ANON
+          bash scripts/grillad/gradle-ci.sh :grillad:testDebugUnitTest :grillad:assembleDebug
+      - name: Verify package and signature; create downloadable test archive
+        env:
+          PRODUCT: ${{ matrix.product }}
+          PACKAGE: ${{ matrix.package }}
+          SOURCE: ${{ matrix.revision }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          apk="apps/android/$PRODUCT/build/outputs/apk/debug/$PRODUCT-debug.apk"
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "package: name='$PACKAGE'"
+          mkdir -p download
+          cp "$apk" "download/$PRODUCT-test.apk"
+          (cd download && sha256sum "$PRODUCT-test.apk" > SHA256SUMS.txt)
+          printf 'Product: %s\nSource: %s\nBuild: debug-signed hosted test; not a production release.\nReal payments are not qualified; do not transfer funds.\n' "$PRODUCT" "$SOURCE" > download/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.product }}-android-test
+          path: download/
+          if-no-files-found: error
+          retention-days: 7
