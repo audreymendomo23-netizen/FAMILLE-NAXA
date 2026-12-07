@@ -24,3 +24,6 @@ Campagne 47776349680 : sept jobs SUCCESS (270 assertions hors navigateur), Chrom
 
 ## Relevé 07/12/2026 — mandat vertical validé
 B3.2/B3.3/B10.3 : pipeline persistant signé et interface de référence, 21 recettes ajoutées, 385 prévues. CI NAXA 360 - qualification domaine 47780519532 queued/pending; Famille NAXA — validation groupée 0.1/0.2 47780519432 queued/pending. Base 364/364 confirmée. Ouverts : création prospect/opportunité, affectation, publication, source native, Kanban et langues, identité réelle et déploiement. NO GO maintenu.
+
+## Relevé 07/12/2026 — création des prospects et opportunités
+385/385 confirmées (47780519532). B3.4 71f4bd5310f2cd2840d4aa5d2763eeb83853d4d3 +16 : création depuis source Smart Collect acceptée, mapping versionné, droits et idempotence, opportunité liée. B3.5 a5f01145164a926de6d424de0591f0df93113677 +7 : interface source ACK → prospect → opportunité → pipeline. 401 confirmées. 408 prévues. Dernière CI NAXA 360 - qualification domaine 47781654613 in_progress/pending; Famille NAXA — validation groupée 0.1/0.2 47781654596 in_progress/pending. CRM-02/FIELD-02 intégrés en référence, pas de clôture globale. Ouverts : identité fournisseur, validation hiérarchique, référentiel contacts/organisations, fusion, affectation, multi-produit, source native, publication, UI complète, autres bulks. NO GO.
