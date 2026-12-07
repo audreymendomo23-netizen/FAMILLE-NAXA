@@ -239,6 +239,28 @@ test('@resilience competing real HTTP sales and replay, no oversell',async({requ
   const i=responses.findIndex(r=>r.status()===200);const first=(await responses[i].json()).result;
   expect(await mutation(s)('sell',p,events[i])).toEqual(first);
   const snap=await o({action:'snapshot',from:day,to:day});expect(snap.finance.ca).toBe(3000);expect(snap.items.find(x=>x.id===item).remaining).toBe(0);
+  // Lost acknowledgement: commit the batch, discard its response, reconnect and replay identical IDs.
+  const cash=snap.cash.id,prep=randomUUID(),sale=randomUUID(),batch=randomUUID();
+  const lines=[{event:prep,operation:'prepare',payload:{item,qty:2}},{event:sale,operation:'sell',payload:{item,qty:1,price:1000,received:1000}}];
+  const body={action:'offline_batch',event:batch,day,cash,lines};
+  await s(body);
+  const reconnect=await login(request,'seller');
+  try{
+   const again=scoped(request,reconnect);
+   const result=await again(body);expect(result).toMatchObject({id:batch,count:2});
+   expect(await again(body)).toEqual(result);
+   await again({...body,event:randomUUID()},400);
+   await again({...body,lines:[...lines.slice(0,1),{...lines[1],payload:{...lines[1].payload,qty:2}}]},400);
+   const after=await o({action:'snapshot',from:day,to:day});
+   expect(after.finance.ca).toBe(4000);expect(after.items.find(x=>x.id===item).remaining).toBe(1);
+   expect(localSql("select count(*) from grillad_private.sales where id='"+sale+"' and org='"+org+"' and site='"+site+"'")).toBe('1');
+   expect(localSql("select count(*) from grillad_private.cash_receipts where id='"+sale+"' and org='"+org+"' and site='"+site+"'")).toBe('1');
+   const rejected=randomUUID(),rolledBack=randomUUID();
+   await again({action:'offline_batch',event:randomUUID(),day,cash,lines:[{event:rolledBack,operation:'prepare',payload:{item,qty:1}},{event:rejected,operation:'expense',payload:{label:'Interdit hors-ligne',value:100}}]},400);
+   expect(localSql("select count(*) from grillad_private.events where id in ('"+rejected+"','"+rolledBack+"')")).toBe('0');
+   expect((await o({action:'snapshot',from:day,to:day})).items.find(x=>x.id===item).remaining).toBe(1);
+   expect((await m('close_cash',{counted:4000})).difference).toBe(0);
+  }finally{await close(request,reconnect)}
  }finally{await close(request,seller);await close(request,owner)}
 });
 
@@ -316,6 +338,61 @@ test('@manager third real identity, site isolation and manager operations',async
   expect((await o({action:'snapshot',from:day,to:day})).target).toBe(2000);
   expect(localSql("select count(*) from famille_core.plans p join famille_core.applications a on a.id=p.app_id where a.code='grillad' and p.status='active' and (p.code,p.amount_fcfa,p.billing_period) in (('grillad_access_month',2000,'monthly'),('grillad_access_year',24000,'yearly'),('grillad_premium_month',6000,'monthly'),('grillad_premium_year',60000,'yearly'))")).toBe('4');
  }finally{for(const token of [manager,seller,owner])await close(request,token)}
+});
+
+// Same real local gateway and provisioner; only the targeted team job opts into four extra Auth users.
+test('@team-assignment dynamic seller assignment and independent multi-site teams',async({request})=>{
+ expect(process.env.GRILLAD_LOCAL_TEAM_FIXTURE).toBe('1');
+ const owner=await login(request,'owner'),original=await login(request,'seller'),o=scoped(request,owner),m=mutation(o),tokens:string[]=[];
+ try{
+  const a=randomUUID(),b=randomUUID();
+  for(const [id,name] of [[a,'Equipe A CI'],[b,'Equipe B CI']]){
+   expect(await m('create_site',{name,reason:'Recette équipes'},id)).toMatchObject({id,enabled:true});
+  }
+  const teams=[[a,['seller','seller4','seller5']],[b,['seller6','seller7']]] as const;
+  expect(new Set(teams.flatMap(([,roles])=>roles.map(role=>accounts[role].id))).size).toBe(5);
+  const setRole=(where,user,role,event=randomUUID())=>o({action:'mutate',site:where,event,operation:'set_team_assignment',payload:{user,role,reason:'Recette affectation'}});
+  await setRole(site,accounts.seller.id,'none');
+  await scoped(request,original)({action:'snapshot',from:day,to:day},403);
+  await scoped(request,original)({action:'mutate',event:randomUUID(),operation:'prepare',payload:{item:randomUUID(),qty:1}},403);
+  for(const [where,roles] of teams){
+   for(const role of roles){
+    const e=randomUUID(),u=accounts[role].id;
+    const assigned=await setRole(where,u,'seller',e);
+    expect(assigned).toMatchObject({user:u,site:where,role:'seller'});
+    expect(await setRole(where,u,'seller',e)).toEqual(assigned);
+   }
+  }
+  for(const [where,roles] of teams){
+   const item=randomUUID(),mut=(operation,payload,event=randomUUID())=>o({action:'mutate',site:where,event,operation,payload});
+   const amount=where===a?1000:500;
+   await mut('add_item',{name:'Article '+where,family:'Poulet',price:amount,cost:200},item);
+   await mut('prepare',{item,qty:roles.length+1});await mut('open_cash',{opening:0});
+   for(const role of roles){
+    const account=accounts[role];
+    const session=await invoke(request,{action:'login',phone:account.phone,password:account.password,installation:randomUUID(),platform:'web'});
+    expect(session.user_id).toBe(account.id);tokens.push(session.access);
+    const work=await invoke(request,{action:'workspace'},session.access);
+    expect(work.filter(x=>x.role==='seller').map(x=>x.site)).toEqual([where]);
+    const seller=scoped(request,session.access),event=randomUUID(),op={action:'mutate',site:where,event,operation:'sell',payload:{item,qty:1,price:amount,received:amount}};
+    expect((await seller(op)).total).toBe(amount);
+    expect((await seller(op)).total).toBe(amount);
+    const foreign=where===a?b:a;
+    await seller({action:'snapshot',site:foreign,from:day,to:day},403);
+    await seller({...op,site:foreign,event:randomUUID()},403);
+    expect(localSql("select count(*) from grillad_private.sales where id='"+event+"' and site='"+where+"' and actor='"+account.id+"'")).toBe('1');
+   }
+   const snap=await o({action:'snapshot',site:where,from:day,to:day});
+   expect(snap.finance.ca).toBe(amount*roles.length);
+   expect(snap.items.find(x=>x.id===item).remaining).toBe(1);
+   expect((await mut('close_cash',{counted:amount*roles.length})).difference).toBe(0);
+   const report=await o({action:'report',site:where,from:day,to:day,network:false});
+   expect(report.ca).toBe(amount*roles.length);expect(report.by_seller).toHaveLength(roles.length);
+   expect(report.by_seller.map(x=>x.actor).sort()).toEqual(roles.map(role=>accounts[role].id).sort());
+  }
+  expect(localSql("select count(distinct actor) from grillad_private.sales where org='"+org+"' and site in ('"+a+"','"+b+"')")).toBe('5');
+  console.log('GRILLAD_REAL_DYNAMIC_TEAM_ASSIGNMENTS_PASS');
+ }finally{for(const token of [...tokens,original,owner])await close(request,token)}
 });
 
 function localSql(sql:string){
