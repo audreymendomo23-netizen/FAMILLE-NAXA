@@ -15,6 +15,13 @@ jobs:
           node-version: '22'
       - run: npm install --workspace @famille/naxa-control --include-workspace-root=false --ignore-scripts
       - run: npm test --workspace @famille/naxa-control
+      - name: Qualify common Identity V2 policy and restricted activation orchestration
+        run: node --test docs/naxa-control/integration/client-access-reset/identity-v2.test.mjs docs/naxa-control/integration/client-access-reset/activation-v2.test.mjs
+      - name: Compile reusable activation form candidate
+        run: |
+          node_modules/.bin/esbuild docs/naxa-control/integration/client-access-reset/ActivationSetup.tsx --bundle --platform=browser --format=esm --external:react --outfile="$RUNNER_TEMP/activation-v2.js"
+          test -s "$RUNNER_TEMP/activation-v2.js"
+
       - run: node --test supabase/functions/naxa-control-client-provision/handler.test.mjs supabase/functions/naxa-control-loyable-owner/handler.test.mjs supabase/functions/naxa-control-password/preview-router.test.mjs
       - name: Qualify hosted gateway integration candidates
         run: node --test docs/naxa-control/integration/hosted-candidates/zipple-v40/*.test.mjs docs/naxa-control/integration/hosted-candidates/grillad-v16/*.test.mjs
