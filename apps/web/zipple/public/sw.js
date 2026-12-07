@@ -1,4 +1,4 @@
-const CACHE="zipple-shell-v6";
+const CACHE="zipple-shell-v7";
 const STATIC=["/","/manifest.webmanifest","/zipple-logo.jpg","/zipple-brand.svg","/zipple-cloche.svg","/zipple-restaurant-bar.webp","/icon.svg","/icon-192.png","/icon-512.png","/zipple-precache.json"];
 self.addEventListener("install",e=>e.waitUntil((async()=>{
  const response=await fetch("/zipple-precache.json",{cache:"no-store"});if(!response.ok)throw Error("ZIPPLE_PRECACHE_MISSING");
