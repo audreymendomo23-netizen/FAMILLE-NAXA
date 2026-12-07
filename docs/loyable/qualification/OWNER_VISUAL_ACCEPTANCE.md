@@ -1,4 +1,7 @@
 # LOYABLE — contrat d'acceptation visuelle des références (06/12/2026)
+
+**ARCHIVE HISTORIQUE — ne pas utiliser comme porte de réception actuelle.** Décision du porteur du 06/12/2026 : comparaison aux deux vidéos abandonnée. Le CDC LOYABLE_CDC_EXCELLENCE_UIUX.md et RECEPTION_FINALE_UIUX.md prévalent ; score 80/100 historique et non transférable. Conserver le texte ci-dessous pour traçabilité, ne pas relancer les références.
+
 Références originales inspectées : Divan Raj, 211 images/30 fps (~7 s), séquences 0.2, 1.1, 2, 2.9, 3.7, 4.6, 5.5, 6.4 s ; Ilias Miah, 660 images/30 fps (22 s), séquences 0.8, 3.6, 6.3, 9, 11.8, 14.5, 17.3, 20 s. Conserver identité LOYABLE, aucune marque ou donnée crypto copiée. Adaptation fonctionnelle et visuelle, non identité pixel sur contenus différents.
 
 | Axe | Points | Critères de fermeture |
