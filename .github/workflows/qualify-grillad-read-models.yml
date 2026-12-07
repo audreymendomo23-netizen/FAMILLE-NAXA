@@ -1,4 +1,4 @@
-name: GRILLAD — targeted gateway reconciliation
+name: GRILLAD — NAXA-only provisioning qualification
 on:
   push:
     branches: [work/grillad-foundation-20261127]
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: grillad-reconciliation-${{ github.sha }}
+  group: grillad-central-only-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   gateway:
@@ -23,3 +23,83 @@ jobs:
           node-version: '22'
       - name: Full gateway and identity regression
         run: node --test supabase/functions/grillad/handler.test.mjs supabase/functions/grillad/naxa-identity.test.mjs supabase/functions/grillad/naxa-session.test.mjs supabase/functions/grillad-drive/worker.test.mjs
+  local-real:
+    name: real (${{ matrix.suite }})
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [signup, journey]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v3
+        with:
+          version: '2.122.1'
+      - name: Local Supabase and real isolated test identities
+        run: bash scripts/grillad/local-real-setup.sh
+      - run: npm install --workspace @famille/grillad-web --include-workspace-root=false --ignore-scripts
+      - run: npx --workspace @famille/grillad-web playwright install --with-deps chromium
+      - name: Build and run local browser E2E
+        env:
+          VITE_GRILLAD_API_URL: https://grillad-local-ci.supabase.co/functions/v1/grillad
+        run: |
+          export VITE_GRILLAD_PUBLIC_KEY="$GRILLAD_LOCAL_ANON"
+          node scripts/grillad/cloudflare-pages-build.mjs
+          if [ "${{ matrix.suite }}" = replay ]; then
+            GRILLAD_REPLAY_LOCAL=1 npm exec --workspace @famille/grillad-web -- playwright test --config playwright.replay.config.ts
+          else
+            npm exec --workspace @famille/grillad-web -- playwright test --config playwright.local-real.config.ts --grep '@${{ matrix.suite }}( |$)'
+          fi
+      - name: Destroy isolated stack and credentials
+        if: always()
+        run: |
+          set -euo pipefail
+          trap 'rm -f "$RUNNER_TEMP/grillad-local.env" "$RUNNER_TEMP/grillad-real-accounts.json"' EXIT
+          if [ -d "$RUNNER_TEMP/grillad-local-stack/supabase" ]; then
+            (cd "$RUNNER_TEMP/grillad-local-stack" && supabase stop --no-backup)
+          fi
+          if docker ps -a --format '{{.Names}}' | grep -E '^supabase_.*_grillad-local-stack$'; then
+            echo 'BLOCKED: isolated stack containers remain'; exit 1
+          fi
+          if docker volume ls --format '{{.Name}}' | grep -E '^supabase_.*_grillad-local-stack$'; then
+            echo 'BLOCKED: isolated stack volumes remain'; exit 1
+          fi
+          rm -f "$RUNNER_TEMP/grillad-local.env" "$RUNNER_TEMP/grillad-real-accounts.json"
+          test ! -e "$RUNNER_TEMP/grillad-real-accounts.json" && test ! -e "$RUNNER_TEMP/grillad-local.env"
+          echo 'PASS: isolated stack and credential files removed'
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Android build and tests (retry transient plugin resolution only)
+        env:
+          GRILLAD_FIREBASE_PROJECT: ${{ vars.GRILLAD_FIREBASE_PROJECT || secrets.GRILLAD_FIREBASE_PROJECT }}
+          GRILLAD_FIREBASE_SENDER: ${{ vars.GRILLAD_FIREBASE_SENDER || secrets.GRILLAD_FIREBASE_SENDER }}
+          GRILLAD_FIREBASE_APP_ID: ${{ vars.GRILLAD_FIREBASE_APP_ID || secrets.GRILLAD_FIREBASE_APP_ID }}
+          GRILLAD_FIREBASE_API_KEY: ${{ vars.GRILLAD_FIREBASE_API_KEY || secrets.GRILLAD_FIREBASE_API_KEY }}
+        shell: bash
+        run: |
+          bash scripts/grillad/gradle-ci.sh :grillad:testDebugUnitTest :grillad:assembleDebug
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grillad-android-test-results
+          path: apps/android/grillad/build/test-results/
+          if-no-files-found: ignore
