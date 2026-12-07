@@ -74,5 +74,16 @@ test("public Pages UI and exact-origin CORS",async()=>{
     assert.ok(await submit.isVisible());
   }
   console.log("ZIPPLE_PAGES_RESPONSIVE_EXISTING_LAYOUT_PASS");
+  // Real published QR route: no synthetic demo and no actual guest/order creation.
+  const qr=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,"0")).join("");
+  await page.goto(origin+"/#table="+qr,{waitUntil:"domcontentloaded"});
+  await page.getByRole("heading",{name:"Commander sans compte",exact:true}).waitFor();
+  assert.ok(await page.getByRole("button",{name:"Voir la carte",exact:true}).isVisible());
+  assert.equal(await page.locator('[data-demo="table"]').count(),0);
+  const businessOrigin="https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business";
+  const businessPreflight=await fetch(businessOrigin+"/guest_open",{method:"OPTIONS",headers:{origin,"access-control-request-method":"POST","access-control-request-headers":"content-type"},redirect:"error"});
+  assert.ok([200,204].includes(businessPreflight.status));
+  assert.equal(businessPreflight.headers.get("access-control-allow-origin"),origin);
+  console.log("ZIPPLE_LIVE_BUSINESS_ROUTE_AND_ORIGIN_PASS");
  }finally{await browser.close()}
 });
