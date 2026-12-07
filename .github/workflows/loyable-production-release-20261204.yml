@@ -12,53 +12,65 @@ concurrency:
 jobs:
   qualify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 50
     steps:
-      - name: Require successful exact candidate Web and preview qualification
+      - name: Require exact product and equivalent qualification revisions
         env:
           GH_TOKEN: ${{ github.token }}
-          CANDIDATE: 277d55189752f8804fe0eb9af2101e779fd10696
+          CANDIDATE: aaf0a3ac6f2aef3f2a3e9cdc5b6017ad6cfc8a7f
         run: |
           python - <<'PY'
           import json,os,time,urllib.request
-          root="https://api.github.com/repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"
+          base="https://api.github.com/repos/"+os.environ["GITHUB_REPOSITORY"]
           def get(path):
-              q=urllib.request.Request(root+path,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
+              q=urllib.request.Request(base+"/"+path,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
               with urllib.request.urlopen(q,timeout=25) as r:return json.load(r)
-          # All candidate qualification workflows must be green, except the
-          # canonical-production asset check which necessarily precedes publication.
-          # The exact same strict hosted check is required on immutable preview
-          # and again on canonical production after publishing, without changes.
+          candidate=os.environ["CANDIDATE"]
+          corrected="d46917af748269d18839cbf7bf22b2323567f7b5"
+          preview="77f83619cade258bb932625b5dd57cb25e99d796"
+          hosted="fb4c635aee42617f42067e206e6d9cdbe9759276"
+          changes={"docs/loyable/LOYABLE_CONTINUITE.md","docs/loyable/qualification/conformity-journeys.mjs","docs/loyable/qualification/hosted-backend-smoke.mjs"}
+          visual={"docs/loyable/qualification/hosted-visual-audit.mjs","docs/loyable/qualification/resolve-current-uiux-preview.sh"}
+          for sha,allowed in [(corrected,changes),(preview,changes|visual),(hosted,changes|visual|{".github/workflows/loyable-marketplace-review.yml"})]:
+              d=get("compare/"+candidate+"..."+sha)
+              assert d["status"]=="ahead" and d["merge_base_commit"]["sha"]==candidate
+              assert {f["filename"] for f in d["files"]}==allowed, "Qualification revision changed product"
+          # Historical full baseline and authenticated FREE evidence are preserved.
           for run in [47661039734,47661039848,47661039809,47661039863,47661039837,47661039728,47661039782,47661039773,47661039749,47661039835,47661039786,47661039776,47661039818,47661039808]:
-              for _ in range(90):
-                  data=get(str(run))
-                  assert data.get("head_sha")==os.environ["CANDIDATE"], "Exact candidate SHA mismatch"
-                  if data.get("status")=="completed":
-                      assert data.get("conclusion")=="success", "Exact candidate qualification not green: "+str(run)
-                      print("Exact candidate workflow",run,"success")
-                      break
-                  time.sleep(10)
-              else:raise SystemExit("Qualification not confirmed; no production change")
-          for run,job in [(47661039728,"preview"),(47661039879,"marketplace-review")]:
-              data=get(str(run))
-              assert data.get("head_sha")==os.environ["CANDIDATE"] and data.get("status")=="completed","Preview evidence SHA/status mismatch"
-              jobs=get(str(run)+"/jobs").get("jobs",[])
-              found=next((x for x in jobs if x["name"]==job),None)
-              assert found and found["status"]=="completed" and found["conclusion"]=="success","Required Web job not green"
-              print("Exact candidate Web evidence",run,job,"success")
-          # Independent hosted recipe revision contains no application changes.
-          run=47674910933
-          for _ in range(90):
-              data=get(str(run))
-              assert data.get("head_sha")=="3f47ff01dcaaa57a9be0b0310b14399f628a16e5", "Hosted avatar evidence SHA mismatch"
-              if data.get("status")=="completed":
-                  assert data.get("conclusion")=="success", "Hosted FREE/avatar qualification failed; no production change"
-                  jobs=get(str(run)+"/jobs").get("jobs",[])
-                  assert all(any(j["name"]==name and j["conclusion"]=="success" for j in jobs) for name in ["public","authenticated"]), "Hosted evidence incomplete"
-                  print("Authenticated hosted avatar and FREE qualification success",run)
-                  break
-              time.sleep(10)
-          else:raise SystemExit("Hosted authenticated qualification not confirmed; no production change")
+              d=get("actions/runs/"+str(run))
+              assert d["head_sha"]=="277d55189752f8804fe0eb9af2101e779fd10696" and d["conclusion"]=="success", "Historical baseline mismatch"
+          d=get("actions/runs/47674910933")
+          assert d["head_sha"]=="3f47ff01dcaaa57a9be0b0310b14399f628a16e5" and d["conclusion"]=="success"
+          assert all(any(j["name"]==name and j["conclusion"]=="success" for j in get("actions/runs/47674910933/jobs")["jobs"]) for name in ["public","authenticated"])
+          # All current technical gates, with no human activation dependency.
+          expected=[
+            (47808185972,candidate,["jobly","policy","postgres-isolation","sla"]),
+            (47808186028,candidate,["web","android"]),
+            (47808186125,candidate,["real-local-auth (browser)","real-local-auth (http)"]),
+            (47808186128,candidate,["chromium-interactions (0)","chromium-interactions (1)","chromium-interactions (2)","chromium-interactions (3)"]),
+            (47808186004,candidate,["native-real-auth"]),
+            (47808752661,corrected,["requirement-inventory","user-journeys"]),
+            (47808752824,corrected,["hosted (web)","hosted (edge)"]),
+            (47808924981,preview,["preview"]),
+            (47809835804,hosted,["marketplace-review","hosted-read-only"]),
+            (47809835882,hosted,["candidate","audit"])]
+          pending=list(expected)
+          deadline=time.monotonic()+40*60
+          while pending and time.monotonic()<deadline:
+              remaining=[]
+              for run,sha,names in pending:
+                  d=get("actions/runs/"+str(run))
+                  assert d["head_sha"]==sha and d["head_branch"]=="work/loyable-web-kanban-20261204", "Exact evidence SHA/branch mismatch"
+                  if d["status"]!="completed":
+                      remaining.append((run,sha,names));continue
+                  assert d["conclusion"]=="success", "Qualification failed; no production change: "+str(run)
+                  jobs=get("actions/runs/"+str(run)+"/jobs?per_page=100")["jobs"]
+                  assert sorted(j["name"] for j in jobs)==sorted(names), "Unexpected qualification job inventory: "+str(run)
+                  assert all(j["status"]=="completed" and j["conclusion"]=="success" for j in jobs), "Qualification job failed"
+                  print("Verified",run,sha,flush=True)
+              pending=remaining
+              if pending:time.sleep(15)
+          assert not pending,"Qualification not confirmed; no production change"
           PY
   promote:
     needs: qualify
@@ -67,8 +79,8 @@ jobs:
     permissions:
       contents: write
     env:
-      CANDIDATE: 277d55189752f8804fe0eb9af2101e779fd10696
-      PREVIOUS: 572b879272b3a5e4343e1beaff9d4e02700571b3
+      CANDIDATE: aaf0a3ac6f2aef3f2a3e9cdc5b6017ad6cfc8a7f
+      PREVIOUS: af28d15e9784d882fb8e98828e75290131a3bb87
       RELEASE: release/loyable-web-vp360-20261204
       CF_PROJECT: loyable
       CF_ACCOUNT: ${{ secrets.LOYABLE_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -105,11 +117,14 @@ jobs:
           test "$(git rev-parse HEAD)" = "$PREVIOUS"
           git fetch origin work/loyable-web-kanban-20261204
           git merge-base --is-ancestor "$CANDIDATE" FETCH_HEAD
-          git merge-base --is-ancestor 3f47ff01dcaaa57a9be0b0310b14399f628a16e5 FETCH_HEAD
-          git diff --exit-code "$CANDIDATE" 3f47ff01dcaaa57a9be0b0310b14399f628a16e5 -- apps/web/loyable packages package.json package-lock.json docs/loyable/qualification/install-web-ci.sh docs/loyable/qualification/hosted-web-review.mjs
-          git diff --exit-code 3f47ff01dcaaa57a9be0b0310b14399f628a16e5 FETCH_HEAD -- docs/loyable/qualification/hosted-free-e2e.mjs .github/workflows/loyable-hosted-free-e2e.yml
-          # The immutable preview and all required jobs use the exact candidate SHA.
-          # This release-control commit may only modify the workflow and continuity.
+          git merge-base --is-ancestor fb4c635aee42617f42067e206e6d9cdbe9759276 FETCH_HEAD
+          # Require exact equality of the build, shared dependencies and hosted review across all evidence revisions.
+          for evidence in d46917af748269d18839cbf7bf22b2323567f7b5 77f83619cade258bb932625b5dd57cb25e99d796 fb4c635aee42617f42067e206e6d9cdbe9759276; do
+            git diff --exit-code "$CANDIDATE" "$evidence" -- apps/web/loyable apps/android/loyable packages package.json package-lock.json docs/loyable/qualification/install-web-ci.sh docs/loyable/qualification/hosted-web-review.mjs docs/loyable/qualification/n1-auth/adapter.mjs
+          done
+          # Fail closed if the qualified hosted/control recipes have been altered since evidence was launched.
+          git diff --exit-code fb4c635aee42617f42067e206e6d9cdbe9759276 FETCH_HEAD -- .github/workflows/loyable-marketplace-review.yml .github/workflows/loyable-hosted-visual-audit.yml docs/loyable/qualification/resolve-current-uiux-preview.sh docs/loyable/qualification/hosted-visual-audit.mjs docs/loyable/qualification/hosted-backend-smoke.mjs docs/loyable/qualification/conformity-journeys.mjs
+          # The release-control commit cannot change the qualified build.
           git diff --exit-code "$CANDIDATE" FETCH_HEAD -- apps/web/loyable packages package.json package-lock.json docs/loyable/qualification/install-web-ci.sh docs/loyable/qualification/hosted-web-review.mjs
           # Do not import shared dependencies or other applications; fail closed if they differ.
           git diff --exit-code "$PREVIOUS" "$CANDIDATE" -- packages package.json package-lock.json docs/loyable/qualification/install-web-ci.sh
@@ -119,7 +134,7 @@ jobs:
           git diff --cached --exit-code "$CANDIDATE" -- apps/web/loyable
           git config user.name 'LOYABLE Release'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'release(loyable): promote qualified Web candidate 277d5518 [skip ci]'
+          git commit -m 'release(loyable): promote qualified Web candidate aaf0a3ac [skip ci]'
           sha="$(git rev-parse HEAD)"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "Promoted Web source: $sha" >> "$GITHUB_STEP_SUMMARY"
