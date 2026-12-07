@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -21,39 +21,38 @@ import androidx.compose.ui.unit.dp
 
 // LOYABLE only. No dynamic branding or dependency on the shared NAXA theme.
 internal val LoyableLight = lightColorScheme(
-    primary = Color(0xFF153A96), onPrimary = Color.White,
-    primaryContainer = Color(0xFFDEE7FF), onPrimaryContainer = Color(0xFF102966),
-    secondary = Color(0xFF53657D), onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE3EAF5), onSecondaryContainer = Color(0xFF14213D),
-    tertiary = Color(0xFFFFD400), onTertiary = Color(0xFF17212E),
-    background = Color.White, onBackground = Color(0xFF17212E),
-    surface = Color.White, onSurface = Color(0xFF14213D),
-    surfaceVariant = Color(0xFFE7EDF7), onSurfaceVariant = Color(0xFF53657D),
+    primary = Color(0xFF245D9B), onPrimary = Color.White,
+    primaryContainer = Color(0xFFDCEBFC), onPrimaryContainer = Color(0xFF122B49),
+    secondary = Color(0xFF50657D), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFE4ECF6), onSecondaryContainer = Color(0xFF122B49),
+    tertiary = Color(0xFFFFA35C), onTertiary = Color(0xFF122B49),
+    background = Color(0xFFF5F7FA), onBackground = Color(0xFF122B49),
+    surface = Color.White, onSurface = Color(0xFF122B49),
+    surfaceVariant = Color(0xFFE7EEF7), onSurfaceVariant = Color(0xFF50657D),
     outline = Color(0xFF73849D), outlineVariant = Color(0xFFD7E0ED),
     error = Color(0xFFA6242E)
 )
 internal val LoyableDark = darkColorScheme(
-    primary = Color(0xFFB7CCFF), onPrimary = Color(0xFF10224C),
-    primaryContainer = Color(0xFF263D72), onPrimaryContainer = Color(0xFFE2EAFF),
+    primary = Color(0xFFB8D8FF), onPrimary = Color(0xFF122B49),
+    primaryContainer = Color(0xFF22456C), onPrimaryContainer = Color(0xFFE2EAFF),
     secondary = Color(0xFFB7C4D9), onSecondary = Color(0xFF19243A),
     secondaryContainer = Color(0xFF32425E), onSecondaryContainer = Color(0xFFF3F6FC),
-    tertiary = Color(0xFFFFD400), onTertiary = Color(0xFF172033),
-    background = Color(0xFF131923), onBackground = Color(0xFFF3F6FC),
-    surface = Color(0xFF131923), onSurface = Color(0xFFF3F6FC),
-    surfaceVariant = Color(0xFF28364F), onSurfaceVariant = Color(0xFFB7C4D9),
+    tertiary = Color(0xFFFFA35C), onTertiary = Color(0xFF172033),
+    background = Color(0xFF101B2B), onBackground = Color(0xFFF3F6FC),
+    surface = Color(0xFF17283D), onSurface = Color(0xFFF3F6FC),
+    surfaceVariant = Color(0xFF23354D), onSurfaceVariant = Color(0xFFB7C4D9),
     outline = Color(0xFF91A3BE), outlineVariant = Color(0xFF40526F),
     error = Color(0xFFFFB4AB)
 )
 internal val LoyableShapes = Shapes(
- extraSmall = RoundedCornerShape(2.dp), small = RoundedCornerShape(3.dp),
- medium = RoundedCornerShape(3.dp), large = RoundedCornerShape(3.dp), extraLarge = RoundedCornerShape(3.dp)
+ extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp),
+ medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(22.dp), extraLarge = RoundedCornerShape(28.dp)
 )
 
 @Composable
 internal fun LoyableModule(content: @Composable () -> Unit) {
- Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-  content()
-  HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+ Surface(modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface, tonalElevation = 1.dp) {
+  Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
  }
 }
 
