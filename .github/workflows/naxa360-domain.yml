@@ -116,6 +116,7 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/team-cohort-reference.sql
       - run: node apps/naxa360/bi/team-postgres-reference.test.mjs
       - run: node apps/naxa360/bi/objective-cascade.test.mjs
+      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/objective-publication-reference.sql -f apps/naxa360/db/objective-publication-reference.test.sql
       - run: npm install --prefix "$RUNNER_TEMP/n360-browser" --no-save --ignore-scripts playwright@1.51.1
       - run: '"$RUNNER_TEMP/n360-browser/node_modules/.bin/playwright" install --with-deps chromium'
       - run: N360_BROWSER_MODULES="$RUNNER_TEMP/n360-browser" node apps/naxa360/bi/cascade-browser.test.mjs
