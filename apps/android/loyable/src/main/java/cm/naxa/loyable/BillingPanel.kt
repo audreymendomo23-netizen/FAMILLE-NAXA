@@ -78,6 +78,7 @@ private val billingCopy=mapOf(
   }
  }
  Text(t[0],style=MaterialTheme.typography.titleLarge)
+ if(busy&&data==null)LivingListSkeleton()
  val catalogue=when(locale){
   "en"->listOf("1 unit and up to 2 tenants. Essential management. No maintenance or NAXA SERVICES access.","Marketplace: 2,000 FCFA / 6 listings; 500 FCFA extra; 2 months.","Single site, advanced management, maintenance, marketplace and NAXA SERVICES.","All Access features, multiple sites, owners and associates.","Marginal monthly rates per unit; annual if eligible ×10. Catalogue only: server payment integration pending.")
   "ff-CM"->listOf("Suudu 1, hoɗɓe 2. NAXA SERVICES e maintenance alaa.","Marketplace: 2 000 FCFA / 6; 500 FCFA ɓeydaangal; lebbi ɗiɗi.","Nokku gooto, maintenance e NAXA SERVICES.","Nokkuuji keewɗi e renndiiɓe.","Njoddi lewru; hitaande ×10. Faddu sarworde.")

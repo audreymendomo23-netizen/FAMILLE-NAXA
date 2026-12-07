@@ -325,8 +325,19 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   val photoAsset=if(role=="owner")"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg"
   rule.waitUntil(30000){rule.onAllNodesWithTag("living-photo-"+photoAsset, useUnmergedTree=true).fetchSemanticsNodes().size==1}
   rule.waitForIdle()
-  // No screenshot of login, PIN, temporary passwords or provisioned access codes.
+  // Only synthetic fixture dashboards and the blank login are captured; never PIN or passwords.
   captureLivingPng("dashboard-"+role+".png")
+  rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
+  rule.onNodeWithTag("living-photo-close").performScrollTo().performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).assertExists()
+  rule.onNodeWithTag("living-nav-0").performClick()
+  rule.onNodeWithTag("living-bottom-bar").performTouchInput{swipeLeft(startX=width*.80f,endX=width*.20f,durationMillis=350)}
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-route-heading-1").assertIsDisplayed()
+  rule.onNodeWithTag("living-nav-0").performClick()
   for(destination in listOf(1,2,3,4,0)){
    if(destination==4){rule.onNodeWithTag("living-drawer-open").performClick();rule.waitForIdle();rule.onNodeWithTag("living-drawer-4").performClick()}else rule.onNodeWithTag("living-nav-"+destination).performClick()
    rule.waitForIdle()

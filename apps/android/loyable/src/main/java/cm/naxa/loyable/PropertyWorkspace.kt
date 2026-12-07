@@ -52,6 +52,7 @@ internal class PropertyWorkspaceState {
  @Composable fun field(i:Int,v:String,set:(String)->Unit){OutlinedTextField(v,set,label={Text(t[i])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("property-field-"+i))}
  if(s.role=="owner"){if(autoLoad)LaunchedEffect(s.access){run("list")};if(showOverview)OwnerRentPhoto(data,locale,busy)}
  Text(t[0],modifier=Modifier.livingFocusTarget(setOf("unit","receipt"),focusRequest),style=MaterialTheme.typography.titleLarge);Button(enabled=!busy,onClick={run("list")}){Text(t[1])}
+ if(busy&&data==null)LivingListSkeleton()
  if(data!=null){
   availableTabs.filter{it<4}.forEach{i->OutlinedButton(enabled=!busy,onClick={tab=i;message=""}){Text(t[i+2])}}
   if(4 in availableTabs)OutlinedButton(enabled=!busy,onClick={tab=4;message=""}){Text(tenantCopy[0])}

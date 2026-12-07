@@ -11,9 +11,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 
 @Composable internal fun LivingSkeletonBlock(modifier:Modifier=Modifier){
+ val base=MaterialTheme.colorScheme.surfaceVariant
+ if(!android.animation.ValueAnimator.areAnimatorsEnabled()){Box(modifier.clip(MaterialTheme.shapes.large).background(base));return}
  val transition=rememberInfiniteTransition(label="living-skeleton")
  val phase by transition.animateFloat(initialValue=-1f,targetValue=2f,animationSpec=infiniteRepeatable(tween(1250,easing=LinearEasing)),label="shimmer")
- val base=MaterialTheme.colorScheme.surfaceVariant
  val highlight=MaterialTheme.colorScheme.surface
  Box(modifier.clip(MaterialTheme.shapes.large).background(Brush.linearGradient(listOf(base,highlight,base),start=Offset(phase*500f,0f),end=Offset(phase*500f+350f,300f))))
 }
@@ -24,5 +25,11 @@ import androidx.compose.ui.unit.dp
    LivingSkeletonBlock(Modifier.weight(1f).height(82.dp))
    LivingSkeletonBlock(Modifier.weight(1f).height(82.dp))
   }
+ }
+}
+
+@Composable internal fun LivingListSkeleton(){
+ Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(10.dp)){
+  repeat(3){LivingSkeletonBlock(Modifier.fillMaxWidth().height(52.dp))}
  }
 }

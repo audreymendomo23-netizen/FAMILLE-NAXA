@@ -5,6 +5,11 @@ import androidx.activity.compose.setContent
 import androidx.compose.material3.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
@@ -120,7 +125,8 @@ class MainActivity:ComponentActivity(){
  val drawerState=rememberDrawerState(DrawerValue.Closed)
  var notificationEpoch by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
  var secondaryRequest by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf<Pair<String,Int>?>(null)}
- fun requestSecondary(id:String){secondaryRequest=id to ((secondaryRequest?.second?:0)+1)}
+ var secondarySerial by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
+ fun requestSecondary(id:String){secondarySerial++;secondaryRequest=id to secondarySerial}
  val roleNav=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
  var busy by remember{mutableStateOf(true)}
  var message by remember{mutableStateOf("")}
@@ -278,7 +284,7 @@ class MainActivity:ComponentActivity(){
   LivingRouteHost(selectedNav,previousNav,backProgress,backDirection){
   key("living-home:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(0,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    LoyableRoleHero(s.role,locale,f.getValue(s.role))
+    LoyableRoleHero(s.role,locale,f.getValue(s.role),selectedNav==0&&!drawerState.isOpen&&!assistantOpen)
     if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)} else LoyableModule{TenantDossierSummary(tenantState,locale)}
     LoyableModule{LivingQuickActions(owner,locale,onNavigate={route,id->navigateLiving(route);requestSecondary(id)})}
     LivingFocusedModule("notifications",secondaryRequest.takeIf{selectedNav==0}){LoyableTransverse(api,s,locale,LivingSections.homeTransverse,false,notificationEpoch)}
@@ -349,7 +355,7 @@ class MainActivity:ComponentActivity(){
  if(s!=null&&message.isNotEmpty())Text(message)
  }
  }
- if(roleNav){Surface(modifier=Modifier.align(Alignment.BottomCenter).widthIn(max=920.dp).fillMaxWidth().navigationBarsPadding(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){NavigationBar(modifier=Modifier.livingTabSwipe(selectedNav,locale){navigateLiving(it)},containerColor=MaterialTheme.colorScheme.surface,windowInsets=WindowInsets(0,0,0,0)){val labels=loyableNavLabels(session!!.role,locale);labels.take(4).forEachIndexed{i,label->NavigationBarItem(modifier=Modifier.testTag("living-nav-"+i),selected=selectedNav==i,onClick={navigateLiving(i)},icon={LoyableNavIcon(i,selectedNav==i)},label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}}}}
+ if(roleNav){Surface(modifier=Modifier.align(Alignment.BottomCenter).widthIn(max=920.dp).fillMaxWidth().navigationBarsPadding(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){NavigationBar(modifier=Modifier.testTag("living-bottom-bar").livingTabSwipe(selectedNav,locale){navigateLiving(it)},containerColor=MaterialTheme.colorScheme.surface,windowInsets=WindowInsets(0,0,0,0)){val labels=loyableNavLabels(session!!.role,locale);labels.take(4).forEachIndexed{i,label->NavigationBarItem(modifier=Modifier.testTag("living-nav-"+i),selected=selectedNav==i,onClick={navigateLiving(i)},icon={LoyableNavIcon(i,selectedNav==i)},label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}}}}
  val assistantOwner=session?.takeIf{it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
  if(assistantOwner!=null){val label=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"};OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=16.dp,bottom=if(roleNav)96.dp else 16.dp).semantics{contentDescription=label},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})};if(assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(label,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}}
  }}}}}}
@@ -435,15 +441,39 @@ internal const val LOYABLE_LOGIN_PHOTO="images/editorial/dec02/photo-15.jpg"
   Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){content()}
  }else content()
 }
-@Composable private fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg",showCaption:Boolean=true,maxDecodeSize:Int=1400) {
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Composable private fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg",showCaption:Boolean=true,maxDecodeSize:Int=1400,interactive:Boolean=false,active:Boolean=true) {
  val context=LocalContext.current
- val photograph by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,context,asset,maxDecodeSize){value=withContext(Dispatchers.IO){listOf(asset).firstNotNullOfOrNull{path->runCatching{run{val bounds=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true};context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,bounds)};require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>maxDecodeSize||bounds.outHeight/sample>maxDecodeSize)sample*=2;context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap()}}}.getOrNull()}}}
+ var finished by remember(context,asset,maxDecodeSize){mutableStateOf(false)}
+ val photograph by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,context,asset,maxDecodeSize){value=null;finished=false;value=withContext(Dispatchers.IO){listOf(asset).firstNotNullOfOrNull{path->runCatching{run{val bounds=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true};context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,bounds)};require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>maxDecodeSize||bounds.outHeight/sample>maxDecodeSize)sample*=2;context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap()}}}.getOrNull()};finished=true}
  val decodedPhoto=photograph
- if(decodedPhoto!=null){
-  Image(bitmap=decodedPhoto,contentDescription=null,modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(MaterialTheme.shapes.large).testTag("living-photo-"+asset),contentScale=ContentScale.Crop)
-  if(showCaption)Text(when(locale){"en"->"Illustrative photograph";"ar"->"صورة توضيحية";"ff-CM"->"Natal hollirgal";else->"Photographie d’illustration"},style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+ val description=when(locale){"en"->"Illustrative photograph";"ar"->"صورة توضيحية";"ff-CM"->"Natal hollirgal";else->"Photographie d’illustration"}
+ if(decodedPhoto==null){
+  if(!finished)LivingSkeletonBlock(Modifier.fillMaxWidth().aspectRatio(16f/9f))
+  else Surface(Modifier.fillMaxWidth().aspectRatio(16f/9f),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.surfaceVariant){
+   Box(contentAlignment=Alignment.Center){Text(when(locale){"en"->"Photo unavailable";"ar"->"الصورة غير متاحة";"ff-CM"->"Natal heɓotaako";else->"Photo indisponible"},style=MaterialTheme.typography.bodyMedium)}
+  }
+ }else if(!interactive){
+  Image(bitmap=decodedPhoto,contentDescription=description,modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(MaterialTheme.shapes.large).testTag("living-photo-"+asset),contentScale=ContentScale.Crop)
+ }else{
+  var expanded by remember(asset){mutableStateOf(false)}
+  LaunchedEffect(active){if(!active)expanded=false}
+  BackHandler(enabled=expanded&&active){expanded=false}
+  val openLabel=when(locale){"en"->"Enlarge photo";"ar"->"تكبير الصورة";"ff-CM"->"Ƴellit natal";else->"Agrandir la photo"}
+  val closeLabel=when(locale){"en"->"Close photo";"ar"->"إغلاق الصورة";"ff-CM"->"Uddu natal";else->"Fermer la photo"}
+  SharedTransitionLayout(Modifier.fillMaxWidth()){
+   AnimatedContent(targetState=expanded,label="living-photo-detail"){detail->
+    val ratio=if(detail)(decodedPhoto.width.toFloat()/decodedPhoto.height.toFloat()).coerceIn(.75f,1.8f) else 16f/9f
+    Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
+     Image(bitmap=decodedPhoto,contentDescription=description,modifier=Modifier.fillMaxWidth().sharedElement(rememberSharedContentState(asset),animatedVisibilityScope=this@AnimatedContent).aspectRatio(ratio).clip(MaterialTheme.shapes.large).clickable(onClickLabel=if(detail)closeLabel else openLabel){expanded=!detail}.testTag(if(detail)"living-photo-detail" else "living-photo-"+asset),contentScale=if(detail)ContentScale.Fit else ContentScale.Crop)
+     if(detail)TextButton(onClick={expanded=false},modifier=Modifier.testTag("living-photo-close")){Text(closeLabel)}
+    }
+   }
+  }
  }
+ if(showCaption&&decodedPhoto!=null)Text(description,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 }
+
 
 private fun loyableNavLabels(role:String,locale:String):List<String> = when(locale){
  "en"->listOf("Home",if(role=="owner")"Properties" else "My home",if(role=="owner")"Finance" else "Rent","Services","Account")
@@ -451,7 +481,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  "ff-CM"->listOf("Jaɓɓorgo",if(role=="owner")"Cuudi" else "Suudu am","Njoɓdi","Carwe","Konte")
  else->listOf("Accueil",if(role=="owner")"Patrimoine" else "Mon logement",if(role=="owner")"Finances" else "Loyers","Services","Compte")
 }
-@Composable private fun LoyableRoleHero(role:String,locale:String,title:String){
+@Composable private fun LoyableRoleHero(role:String,locale:String,title:String,active:Boolean){
  var entered by remember(role){mutableStateOf(false)}
  LaunchedEffect(role){entered=true}
  val opacity by animateFloatAsState(if(entered)1f else 0f,animationSpec=spring(dampingRatio=Spring.DampingRatioNoBouncy,stiffness=Spring.StiffnessMediumLow),label="loyable-hero")
@@ -465,7 +495,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  Surface(Modifier.fillMaxWidth().alpha(opacity).testTag("living-hero-"+role),shape=MaterialTheme.shapes.extraLarge,color=MaterialTheme.colorScheme.primaryContainer){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
  Text(title,style=MaterialTheme.typography.headlineMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
  Text(subtitle,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
- LoyableEditorialPhoto(locale,if(owner)"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg")
+ LoyableEditorialPhoto(locale,if(owner)"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg",interactive=true,active=active)
  }}
 }
 
