@@ -46,19 +46,21 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     var pickup by remember(session.member,site){mutableStateOf(false)}
     var tableQr by remember(session.member,site){mutableStateOf<Pair<String,String>?>(null)}
     val canManage=session.role in setOf("promoteur","manager")
+    val online=rememberZippleConnectivity()
     suspend fun load(){snapshot=api.call(session,site,"snapshot") as? JSONObject}
     suspend fun loadErp(){erp=api.call(session,site,"erp_snapshot") as? JSONObject}
-    fun run(block:suspend ()->Unit){if(busy||!session.permits(site))return;busy=true;message="";scope.launch{
+    fun run(block:suspend ()->Unit){if(!online){message=tr("Connexion requise pour confirmer","Connection required for confirmation");return};if(busy||!session.permits(site))return;busy=true;message="";scope.launch{
         try{block()}catch(c:CancellationException){throw c}catch(_:Exception){message=tr("Opération non confirmée","Operation unconfirmed")}finally{busy=false}
     }}
-    LaunchedEffect(session.token,site,tab){
+    LaunchedEffect(session.token,site,tab,online){
+        if(!online)return@LaunchedEffect
         do{if(!busy)try{load()}catch(c:CancellationException){throw c}catch(e:Exception){if(e is ZippleHttpException && e.status in listOf(401,403)||!canManage)snapshot=null;message=tr("Données non actualisées — connexion requise pour confirmer","Data not refreshed — connection required for confirmation")};if(tab=="orders")delay(5000)}while(tab=="orders")
     }
     val operationalRoles=snapshot?.optJSONArray("operation_roles")
     val canServe=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it) in setOf("server","floor")})
     val canFloor=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it)=="floor"})
     val canTable=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it) in setOf("floor","server")})
-    val canWrite=canManage&&!busy&&session.permits(site)
+    val canWrite=canManage&&!busy&&online&&session.permits(site)
     val canCash=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it)=="cashier"})
     Text(tr("Gestion ZIPPLE","ZIPPLE management"),style=MaterialTheme.typography.titleLarge)
     FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
