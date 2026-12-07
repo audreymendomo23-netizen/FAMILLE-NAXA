@@ -2,7 +2,7 @@ name: CONTROL — readable login alias contract
 on:
   push:
     branches: [work/naxa-control-20261203]
-    paths: ['docs/naxa-control/integration/client-access-reset/client-login-alias-*.sql','.github/workflows/control-login-alias.yml']
+    paths: ['docs/naxa-control/integration/client-access-reset/client-login-alias-*.sql','docs/naxa-control/integration/client-access-reset/activation-v2-grillad-*.sql','docs/naxa-control/integration/client-access-reset/pending-grillad.sql','.github/workflows/control-login-alias.yml']
 permissions:
   contents: read
 jobs:
@@ -24,3 +24,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/grillad-first-use/native-contract-fixture.sql -f docs/naxa-control/integration/grillad-first-use/guard.sql -f docs/naxa-control/integration/client-access-reset/client-login-alias-fixture.sql -f docs/naxa-control/integration/client-access-reset/client-login-alias-registry.sql -f docs/naxa-control/integration/client-access-reset/client-login-alias-test.sql
+      - name: Qualify V2 durable store on the existing isolated native fixture
+        run: psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/pending-grillad.sql -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-store.sql -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-test.sql
