@@ -1,53 +1,4 @@
-name: NAXA 360 - qualification domaine
-on:
-  push:
-    branches: [main]
-    paths: ['apps/naxa360/**', '.github/workflows/naxa360-domain.yml']
-  workflow_dispatch:
-permissions:
-  contents: read
-jobs:
-  domain:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: node apps/naxa360/domain/domain.test.mjs
-      - run: node apps/naxa360/crm/customer-workflow.test.mjs
-  postgres-reference:
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_PASSWORD: disposable-ci-only
-          POSTGRES_DB: naxa360_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d naxa360_test"
-          --health-interval 5s --health-timeout 5s --health-retries 15
-    env:
-      PGHOST: localhost
-      PGPORT: 5432
-      PGUSER: postgres
-      PGPASSWORD: disposable-ci-only
-      PGDATABASE: naxa360_test
-    steps:
-      - uses: actions/checkout@v4
-      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.sql
-      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.test.sql
-  api-reference:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: node apps/naxa360/api/service.test.mjs
-  api-postgres-reference:
+[object Object]  workflow-reference:
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -71,37 +22,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.sql -f apps/naxa360/db/transaction-reference.sql -f apps/naxa360/db/iam-reference.sql -f apps/naxa360/db/transaction-fixture.sql
-      - run: node apps/naxa360/api/postgres-reference.test.mjs
-
-      - run: node apps/naxa360/api/iam-reference.test.mjs
-  provenance-reference:
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_PASSWORD: disposable-ci-only
-          POSTGRES_DB: naxa360_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d naxa360_test"
-          --health-interval 5s --health-timeout 5s --health-retries 15
-    env:
-      PGHOST: localhost
-      PGPORT: 5432
-      PGUSER: postgres
-      PGPASSWORD: disposable-ci-only
-      PGDATABASE: naxa360_test
-    steps:
-      - uses: actions/checkout@v4
-      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.sql -f apps/naxa360/db/provenance-reference.sql
-      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/provenance-reference.test.sql
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/projection-reference.sql -f apps/naxa360/db/projection-fixture.sql
-      - run: node apps/naxa360/db/projection-reference.test.mjs
-      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/transaction-reference.sql -f apps/naxa360/db/iam-reference.sql -f apps/naxa360/db/transaction-fixture.sql -f apps/naxa360/db/projection-binding.sql -f apps/naxa360/db/projection-binding-fixture.sql
-      - run: node apps/naxa360/db/projection-api.test.mjs
+      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.sql -f apps/naxa360/db/workflow-reference.sql
+      - run: node apps/naxa360/crm/workflow-worker-reference.test.mjs

@@ -7,7 +7,7 @@ import {randomUUID,createHash} from 'node:crypto';
 const literal=v=>"convert_from(decode('"+Buffer.from(String(v),'utf8').toString('hex')+"','hex'),'UTF8')";
 const j=v=>literal(JSON.stringify(v))+'::jsonb';
 const t=v=>literal(v)+'::timestamptz';
-function connect(role){
+export function connect(role){
  const child=spawn('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1'],{stdio:['pipe','pipe','pipe'],env:{...process.env,PGUSER:role}});
  const lines=createInterface({input:child.stdout});let pending=null,closed=false;
  child.stderr.resume();
