@@ -1,0 +1,127 @@
+name: LOYABLE — reconcile and publish qualified Web corrections
+on:
+  push:
+    branches: [work/loyable-offline-responsive-20261207]
+    paths: ['.github/workflows/loyable-offline-production-20261207.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: loyable-production-release-20261204
+  cancel-in-progress: false
+jobs:
+  reconcile-publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CANDIDATE: 7d369bde0d90c7b2182764dc10deec1d7d669480
+      PREVIOUS: a47b505ca963b70c0e2976c1134209777c3840d1
+      RELEASE: release/loyable-web-vp360-20261204
+      CF_PROJECT: loyable
+      CF_ACCOUNT: ${{ secrets.LOYABLE_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+      CF_TOKEN: ${{ secrets.LOYABLE_CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release/loyable-web-vp360-20261204
+          fetch-depth: 0
+      - name: Verify exact evidence and current production
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PREVIOUS"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47827666002" --jq '[.head_sha,.conclusion]|@tsv' | grep -Fx "$(printf '%s\tsuccess' "$CANDIDATE")"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47827666002/jobs" --jq '[.jobs[]|select(.conclusion=="success")]|length' | grep -Fx 2
+          python - <<'PY'
+          import os,json,urllib.request
+          url="https://api.cloudflare.com/client/v4/accounts/"+os.environ["CF_ACCOUNT"]+"/pages/projects/"+os.environ["CF_PROJECT"]
+          with urllib.request.urlopen(urllib.request.Request(url,headers={"Authorization":"Bearer "+os.environ["CF_TOKEN"]}),timeout=25) as r:p=json.load(r)["result"]
+          s=p["source"]["config"]; d=p["canonical_deployment"]; b=p["build_config"]
+          assert p["name"]=="loyable" and p["production_branch"]==os.environ["RELEASE"] and "loyable.naxa.cm" in p["domains"]
+          assert (s["owner"]+"/"+s["repo_name"]).lower()==os.environ["GITHUB_REPOSITORY"].lower()
+          assert b["root_dir"].strip("/")=="apps/web/loyable" and b["destination_dir"].strip("/")=="dist"
+          assert d["deployment_trigger"]["metadata"]["commit_hash"]==os.environ["PREVIOUS"] and d["latest_stage"]["status"]=="success"
+          with open(os.environ["GITHUB_ENV"],"a") as f:f.write("PREVIOUS_DEPLOYMENT="+d["id"]+"\n")
+          print("LOYABLE_PREVIOUS_DEPLOYMENT",d["id"])
+          PY
+      - name: Three-way reconcile only LOYABLE Web changes; refuse conflicts
+        run: |
+          set -euo pipefail
+          git fetch origin work/loyable-offline-responsive-20261207
+          git merge-base --is-ancestor "$CANDIDATE" FETCH_HEAD
+          git diff --exit-code "$CANDIDATE" FETCH_HEAD -- apps/web/loyable packages package.json package-lock.json
+          base="$(git merge-base "$PREVIOUS" "$CANDIDATE")"
+          git diff --exit-code "$PREVIOUS" "$CANDIDATE" -- packages package.json package-lock.json docs/loyable/qualification/install-web-ci.sh
+          git diff --binary --full-index "$base" "$CANDIDATE" -- apps/web/loyable > "$RUNNER_TEMP/loyable.patch"
+          test -s "$RUNNER_TEMP/loyable.patch"
+          git apply --3way --index "$RUNNER_TEMP/loyable.patch"
+          test -z "$(git ls-files -u)"
+          git diff --cached --name-only | while IFS= read -r p; do case "$p" in apps/web/loyable/*) ;; *) exit 1;; esac; done
+          git diff --cached --check
+          git config user.name 'LOYABLE Release'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'release(loyable): reconcile qualified offline and commercial Web corrections [skip ci]'
+          echo "EXPECTED=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          git restore --source="$CANDIDATE" --worktree -- docs/loyable/qualification
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Requalify actual reconciled Web sources
+        run: |
+          set -euo pipefail
+          node docs/loyable/qualification/n1-auth/offline-summary.test.mjs
+          bash docs/loyable/qualification/install-web-ci.sh
+          npm --prefix apps/web/loyable --workspaces=false run build
+          test -s apps/web/loyable/dist/index.html
+          test -s apps/web/loyable/dist/sw.js
+          test -s 'apps/web/loyable/functions/session/[action].ts'
+          apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
+          (cd apps/web/loyable && npx vite preview --host 127.0.0.1 --port 4173) > /tmp/loyable-offline.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          node docs/loyable/qualification/n1-browser.mjs
+          node docs/loyable/qualification/offline-summary-browser.mjs
+          git diff --exit-code HEAD -- apps/web/loyable
+      - name: Confirm no concurrent production change before publishing
+        run: |
+          set -euo pipefail
+          git fetch origin "$RELEASE"
+          test "$(git rev-parse FETCH_HEAD)" = "$PREVIOUS"
+          python - <<'PY'
+          import os,json,urllib.request
+          url="https://api.cloudflare.com/client/v4/accounts/"+os.environ["CF_ACCOUNT"]+"/pages/projects/"+os.environ["CF_PROJECT"]
+          with urllib.request.urlopen(urllib.request.Request(url,headers={"Authorization":"Bearer "+os.environ["CF_TOKEN"]}),timeout=25) as r:p=json.load(r)["result"]
+          assert p["canonical_deployment"]["id"]==os.environ["PREVIOUS_DEPLOYMENT"] and p["production_branch"]==os.environ["RELEASE"]
+          PY
+          git push origin "HEAD:refs/heads/$RELEASE"
+      - name: Publish qualified LOYABLE only
+        working-directory: apps/web/loyable
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ env.CF_ACCOUNT }}
+          CLOUDFLARE_API_TOKEN: ${{ env.CF_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4.50.0 pages deploy dist --project-name="$CF_PROJECT" --branch="$RELEASE" --commit-hash="$EXPECTED" --commit-dirty=true
+      - name: Verify canonical deployment and public assets
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,time,hashlib,pathlib,re
+          base="https://api.cloudflare.com/client/v4/accounts/"+os.environ["CF_ACCOUNT"]+"/pages/projects/"+os.environ["CF_PROJECT"]
+          root=pathlib.Path("apps/web/loyable/dist")
+          for attempt in range(24):
+              with urllib.request.urlopen(urllib.request.Request(base,headers={"Authorization":"Bearer "+os.environ["CF_TOKEN"]}),timeout=25) as r:p=json.load(r)["result"]
+              d=p["canonical_deployment"]
+              if d["deployment_trigger"]["metadata"]["commit_hash"]==os.environ["EXPECTED"] and d["environment"]=="production" and d["latest_stage"]["status"]=="success":
+                  live="https://loyable.naxa.cm"
+                  try:
+                      html=urllib.request.urlopen(live+"/?rev="+os.environ["EXPECTED"],timeout=20).read().decode()
+                      assets=re.findall(r'(?:src|href)="(/assets/[^"]+\.(?:js|css))"',(root/"index.html").read_text())
+                      assert assets and all(a in html and hashlib.sha256(urllib.request.urlopen(live+a,timeout=20).read()).digest()==hashlib.sha256((root/a.lstrip("/")).read_bytes()).digest() for a in assets)
+                      print("LOYABLE_PRODUCTION_PASS",os.environ["EXPECTED"],d["id"])
+                      break
+                  except Exception:pass
+              time.sleep(10)
+          else:raise SystemExit("Canonical release or public assets not verified")
+          PY
