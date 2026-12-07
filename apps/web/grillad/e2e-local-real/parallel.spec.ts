@@ -191,7 +191,54 @@ test('@manager third real identity, site isolation and manager operations',async
   await s({action:'snapshot',site:other,from:day,to:day},403);
   const c=await mutation(m)('close_cash',{counted:1000});expect(c.difference).toBe(0);
   await m({action:'report',site:other,from:day,to:day,network:false},403);
-  await m({action:'report',from:day,to:day,network:false});
+  const local=await m({action:'report',from:day,to:day,network:false});
+  expect(local.ca).toBe(1000);expect(local.sites).toHaveLength(1);
+  const changeMode=mutation(o);
+  expect((await changeMode('set_network_mode',{centralized:false,reason:'Recette indépendante'})).centralized).toBe(false);
+  const newSites=[randomUUID(),randomUUID()];
+  for(const [index,newSite] of newSites.entries()){
+   const p={name:'Extension CI '+index,reason:'Recette multi-site'};
+   const made=await changeMode('create_site',p,newSite);
+   expect(made).toMatchObject({id:newSite,enabled:true});
+   expect(await changeMode('create_site',p,newSite)).toEqual(made);
+  }
+  const directory=await invoke(request,{action:'workspace'},owner);
+  for(const newSite of newSites)expect(directory.some(x=>x.site===newSite&&x.role==='owner')).toBe(true);
+  const independent=await o({action:'pilotage_status'});
+  expect(independent.network_allowed).toBe(false);
+  await o({action:'report',from:day,to:day,network:true},403);
+  const ob=scoped(request,owner),mb=(operation,payload,event=randomUUID())=>ob({action:'mutate',site:other,operation,payload,event});
+  const itemB=randomUUID();
+  await mb('add_item',{name:'Poisson site B',family:'Poisson',price:500,cost:200},itemB);
+  await mb('prepare',{item:itemB,qty:2});
+  await mb('open_cash',{opening:0});
+  await mb('sell',{item:itemB,qty:1,price:500,received:500});
+  expect((await mb('close_cash',{counted:500})).difference).toBe(0);
+  expect((await o({action:'report',site:other,from:day,to:day,network:false})).ca).toBe(500);
+  expect((await changeMode('set_network_mode',{centralized:true,reason:'Recette consolidée'})).centralized).toBe(true);
+  expect((await o({action:'pilotage_status'})).network_allowed).toBe(true);
+  await m({action:'report',from:day,to:day,network:true},403);
+  await s({action:'report',from:day,to:day,network:true},403);
+  const report=(from=day,to=day,filters={})=>o({action:'report',from,to,network:true,...filters});
+  const aggregate=await report();
+  expect(aggregate).toMatchObject({ca:1500,quantity:2,sales_count:2,encaissements:1500,cost:600,network:true,basis:'confirmed_server_only'});
+  expect(aggregate.sites.find(x=>x.site===site).ca).toBe(1000);
+  expect(aggregate.sites.find(x=>x.site===other).ca).toBe(500);
+  expect(aggregate.sites.reduce((sum,x)=>sum+x.ca,0)).toBe(aggregate.ca);
+  expect(aggregate.by_family.find(x=>x.family==='Poulet').ca).toBe(1000);
+  expect(aggregate.by_family.find(x=>x.family==='Poisson').ca).toBe(500);
+  expect(aggregate.by_seller.find(x=>x.actor===accounts.seller.id).ca).toBe(1000);
+  expect((await report(day,day,{item})).ca).toBe(1000);
+  expect((await report(day,day,{family:'Poisson'})).ca).toBe(500);
+  expect((await report(day,day,{actor:accounts.seller.id})).ca).toBe(1000);
+  const start=new Date(day+'T00:00:00Z');
+  for(const days of [6,29,364]){
+   const from=new Date(start.getTime()-days*86400000).toISOString().slice(0,10);
+   expect((await report(from,day)).ca).toBe(1500);
+  }
+  const target=await changeMode('target',{day,amount:2000});
+  expect((await o({action:'snapshot',from:day,to:day})).target).toBe(2000);
+  expect(localSql("select count(*) from famille_core.plans p join famille_core.applications a on a.id=p.app_id where a.code='grillad' and p.status='active' and (p.code,p.amount_fcfa,p.billing_period) in (('grillad_access_month',2000,'monthly'),('grillad_access_year',24000,'yearly'),('grillad_premium_month',6000,'monthly'),('grillad_premium_year',60000,'yearly'))")).toBe('4');
  }finally{for(const token of [manager,seller,owner])await close(request,token)}
 });
 
