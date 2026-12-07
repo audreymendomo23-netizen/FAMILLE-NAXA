@@ -48,12 +48,45 @@ jobs:
               assert a["name"]=="zipple-workspace-evidence-"+suite and not a["expired"] and a["size_in_bytes"]>0
           print("ZIPPLE_EXACT_SOURCE_EVIDENCE_VALIDATED", len(selected),len(ids))
           PY
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: ${{ env.SOURCE_RUN }}
-          artifact-ids: "16015364393,16015696335,16015242018,16015215317,16015058293,16014753635,16014657447,16014569762"
-          path: recovery-evidence
+      - name: Download each exact archive via REST without name deduplication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p recovery-evidence "$RUNNER_TEMP/zipple-exact-archives"
+          for aid in 16015364393 16015696335 16015242018 16015215317 16015058293 16014753635 16014657447 16014569762; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/zipple-exact-archives/$aid.zip"
+          done
+          python3 - <<'PY'
+          import os,json,pathlib,hashlib,zipfile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          actual={a["id"]:a for a in json.loads((root/"source-artifacts.json").read_text())["artifacts"]}
+          ids={16015364393:"android-native",16015696335:"wave3-business",16015242018:"web-workspaces",16015215317:"wave4-business",16015058293:"web-operations",16014753635:"web-guest-offline",16014657447:"wave1-business",16014569762:"wave2-business"}
+          for aid,suite in ids.items():
+              p=root/"zipple-exact-archives"/f"{aid}.zip"
+              data=p.read_bytes()
+              digest=hashlib.sha256(data).hexdigest()
+              assert len(data)==actual[aid]["size_in_bytes"], f"archive size mismatch: {aid}"
+              if actual[aid].get("digest"):
+                  assert actual[aid]["digest"]=="sha256:"+digest, f"digest mismatch: {aid}"
+              if aid==16015364393:
+                  assert digest=="429a416e0eb9c23c785fdb1ee9fb70eaadd27a5896c66949ecd023f71063f529"
+              dest=pathlib.Path("recovery-evidence")/suite
+              dest.mkdir()
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  names=z.namelist()
+                  assert len(names)==len(set(names))
+                  for name in names:
+                      target=(dest/name).resolve()
+                      assert target.is_relative_to(dest.resolve()), f"unsafe zip path: {name}"
+                  z.extractall(dest)
+              print("ZIPPLE_EXACT_ARCHIVE_PASS", aid, suite, digest)
+          android=pathlib.Path("recovery-evidence/android-native/integrated-partial-android-native.json")
+          a=json.loads(android.read_text())
+          assert a["commit"]==os.environ["SOURCE_SHA"] and a["suite"]=="android-native"
+          print("ZIPPLE_ANDROID_SUCCESS_ARCHIVE_PRESENT")
+          PY
       - name: Run unmodified same-SHA reconciler
         env:
           ZIPPLE_MATRIX_RESULT: success
