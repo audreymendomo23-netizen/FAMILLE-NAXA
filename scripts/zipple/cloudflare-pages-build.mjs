@@ -2,8 +2,10 @@
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 export const endpoint = "https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1";
+export const businessEndpoint = "https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business";
 export function validate(env) {
   if (env.VITE_ZIPPLE_API_URL !== endpoint) throw new Error("Missing or invalid VITE_ZIPPLE_API_URL (ZIPPLE N1 only)");
+  if (env.VITE_ZIPPLE_BUSINESS_API_URL !== businessEndpoint) throw new Error("Missing or invalid VITE_ZIPPLE_BUSINESS_API_URL (ZIPPLE business only)");
   for (const [name, value] of Object.entries(env)) {
     if (!name.startsWith("VITE_")) continue;
     if (/SECRET|SERVICE_ROLE|PRIVATE_KEY|PASSWORD|TOKEN/i.test(name) || /^sb_secret_/i.test(value ?? "")) throw new Error("Private configuration cannot be exposed to ZIPPLE Web");
