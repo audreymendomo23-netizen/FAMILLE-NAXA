@@ -200,7 +200,12 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Corpus décisions positives, refus, condition, question, proposition et abstention; pas de faux engagement.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "extractive transcript review preserves exact source quotes and filters explicit negation, questions and uncertainty; direct anon denied"
+        }
+      ],
       "complete": false
     },
     {
@@ -208,7 +213,12 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Responsable/échéance uniquement attestés, sinon inconnus, citation exacte.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "extractive transcript review preserves exact source quotes and filters explicit negation, questions and uncertainty; direct anon denied"
+        }
+      ],
       "complete": false
     },
     {
@@ -216,7 +226,20 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Insérer dans brouillon explicite, modification humaine, validation version exacte B4.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "actual source-bound selective draft, no approval, invalid indices and guest denied"
+        },
+        {
+          "suite": "audio",
+          "marker": "actual anonymous human speaker revisions, immutable ASR source, conflict, retry and private draft propagation"
+        },
+        {
+          "suite": "audio",
+          "marker": "captured speech transcription to explicitly saved private unapproved human draft; forbidden guest"
+        }
+      ],
       "complete": false
     },
     {
@@ -224,7 +247,12 @@
       "bulk": "B3",
       "kind": "recipe",
       "description": "Concurrence et retry extraction, pas de doublon tâche, accès source et refus tiers.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "audio",
+          "marker": "actual source-bound selective draft, no approval, invalid indices and guest denied"
+        }
+      ],
       "complete": false
     },
     {
