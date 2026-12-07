@@ -18,6 +18,10 @@ export async function operation(base,session,site,action,payload,fetcher=fetch){
   if(offlineReads.has(action)){const c=await store.loadCatalog(...cacheScope(session,site,action,payload));if(c.updatedAt&&c.items.length===1)return c.items[0];}
   throw Error('OFFLINE_NETWORK_REQUIRED');
  }
+ if(typeof window!=='undefined'&&fetcher===fetch&&session.scope_stamp){
+  const policy=businessDraftPolicy(action,payload);
+  if(policy){const store=await import('./outbox.ts');if(await store.pendingBusiness({eventId:policy.id,orgId:session.organization_id,memberId:session.member_id,siteId:site,sequence:0,aggregateType:'business',payload:JSON.stringify({action,payload,scopeStamp:session.scope_stamp}),state:'queued'})){window.dispatchEvent(new Event('bootik-outbox-changed'));throw Error('OFFLINE_DRAFT_SAVED')}}
+ }
  const url=new URL(base.replace(/\/$/,'')+'/operation');
  if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash)throw Error('INVALID_API');
  const res=await fetcher(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({app_id:'BOOTIK',site_id:site,action,payload}),cache:'no-store',redirect:'error'});
