@@ -1,5 +1,20 @@
 # NAXA SERVICES — document de continuité dédié
 
+## POLITIQUE ANDROID — CANAL RC — Préversion finale — NAXA SERVICES
+
+**Mandat fondateur — 07/12/2026 — lecture obligatoire par toute IA avant toute action.**
+
+Périmètre : expérience Android native, de l'ouverture à la déconnexion, reprise des modules existants ; couleurs dynamiques Material You prioritaires (palette de secours sur anciens Android), Edge-to-Edge, quatre onglets métier adaptés au produit + tiroir pour compte/destinations secondaires, gestes natifs et internes sans conflit, retour prédictif, Navigation 3, Bento UI, Plus Jakarta Sans / Inter (police arabe adaptée), Material Symbols Rounded 400, transitions partagées, ressorts, micro-interactions, skeleton shimmer et accessibilité. Ne pas copier les écrans métier de LOYABLE tels quels : adapter à la solution et à son cahier gelé. Aucun changement Web/PWA/backend, breakpoints ou autre application par ce mandat.
+
+Le canal choisi concerne les bibliothèques Android d'expérience/navigation, pas le statut de livraison commerciale ni le niveau de sécurité. Authentification, droits, finances, paiements et stockage restent sur socles stables et qualifiés. Versions exactes épinglées, compatibilité SDK/AGP/Kotlin/Compose vérifiée, branche isolée si nécessaire, CI et recettes par SHA, aucun contournement de tests ou fusion forcée. En l'absence de version du canal demandé pour une bibliothèque, consigner le manque et conserver le stable compatible jusqu'à disponibilité ; ne pas inventer de version ni rétrograder vers un ancien prérelease uniquement pour l'étiquette. Aucun passage automatique en production, aucun APK commercial sans preuves et mandat applicable.
+
+**Décision spécifique :** Privilégier les Release Candidates compatibles pour l'expérience Android, adaptées à l'ERP services, missions et équipes. Maintenir les gates de recette, l'intégrité du hors-ligne et les droits. Pas de promotion d'Alpha ou Beta non autorisée ; si RC absente, stable compatible.
+
+**Rôle de pilotage :** Principal Android Portfolio Architecture & Release Governance Architect ; reprendre les décisions métier et le dernier état CI de cette branche avant exécution.
+
+---
+
+
 **Version :** 1.9  
 **Date de mise à jour :** 28 novembre 2026  
 **Dépôt :** `audreymendomo23-netizen/FAMILLE-NAXA`  
