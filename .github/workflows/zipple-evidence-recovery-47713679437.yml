@@ -1,0 +1,69 @@
+name: ZIPPLE — recover exact evidence for 47713679437
+on:
+  push:
+    branches: [work/zipple-completion-20261126]
+    paths: [".github/workflows/zipple-evidence-recovery-47713679437.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SOURCE_SHA: 3faaa66b40c57807930149d64c82872e6fe18d1f
+      SOURCE_RUN: "47713679437"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - name: Validate source run, latest jobs and exact artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" > "$RUNNER_TEMP/source-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/jobs?filter=latest&per_page=100" > "$RUNNER_TEMP/source-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100" > "$RUNNER_TEMP/source-artifacts.json"
+          python3 - <<'PY'
+          import os,json,pathlib
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          run=json.loads((root/"source-run.json").read_text())
+          assert str(run["id"])==os.environ["SOURCE_RUN"] and run["head_sha"]==os.environ["SOURCE_SHA"] and run["status"]=="completed"
+          jobs=json.loads((root/"source-jobs.json").read_text())["jobs"]
+          suites=["web-workspaces","web-operations","web-guest-offline","wave1-business","wave2-business","wave3-business","wave4-business","android-native","api-1","api-2","api-3","api-4"]
+          expected={"qa-plan",*["Local business — "+s for s in suites]}
+          selected=[j for j in jobs if j["name"] in expected]
+          assert len(selected)==len(expected) and {j["name"] for j in selected}==expected
+          assert all(j["status"]=="completed" and j["conclusion"]=="success" for j in selected)
+          assert any(j["id"]==146298855796 and j["name"]=="Local business — android-native" for j in selected)
+          ids={16015364393:"android-native",16015696335:"wave3-business",16015242018:"web-workspaces",16015215317:"wave4-business",16015058293:"web-operations",16014753635:"web-guest-offline",16014657447:"wave1-business",16014569762:"wave2-business"}
+          items=json.loads((root/"source-artifacts.json").read_text())["artifacts"]
+          actual={a["id"]:a for a in items}
+          for aid,suite in ids.items():
+              a=actual[aid]
+              assert a["name"]=="zipple-workspace-evidence-"+suite and not a["expired"] and a["size_in_bytes"]>0
+          print("ZIPPLE_EXACT_SOURCE_EVIDENCE_VALIDATED", len(selected),len(ids))
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.SOURCE_RUN }}
+          artifact-ids: "16015364393,16015696335,16015242018,16015215317,16015058293,16014753635,16014657447,16014569762"
+          path: recovery-evidence
+      - name: Run unmodified same-SHA reconciler
+        env:
+          ZIPPLE_MATRIX_RESULT: success
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          GITHUB_SHA="$SOURCE_SHA" python3 docs/apps/zipple/n2-n5/recovery-evidence.py recovery-evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zipple-recovery-evidence-source-47713679437
+          path: zipple-recovery-evidence.json
+          if-no-files-found: error
+          retention-days: 14
