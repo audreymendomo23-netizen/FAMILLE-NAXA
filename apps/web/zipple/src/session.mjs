@@ -8,7 +8,7 @@ export async function login(base,identifier,password,fetcher=fetch){
  if(!base||!/^https:\/\//.test(base))throw Error("ZIPPLE_API_NOT_CONFIGURED");
  const endpoint=new URL(base.replace(/\/$/,"")+"/login");if(endpoint.username||endpoint.password)throw Error("INVALID_API");
  const res=await fetcher(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({app_id:"ZIPPLE",identifier:identifier.trim(),password}),cache:"no-store",redirect:"error"});
- if(!res.ok)throw Error("LOGIN_REJECTED");return parseSession(await res.json());
+ if(!res.ok){const error=new Error("LOGIN_REJECTED");error.status=res.status;throw error}return parseSession(await res.json());
 }
 
 export async function authorizedRequest(base,action,body,token,fetcher=fetch){
