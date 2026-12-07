@@ -26,7 +26,7 @@ export function MarketFaqSupport({locale,paused,ownerMode=false,tenantMode=false
   const nav=root?.closest(tenantMode?".tenant-private-shell":".owner-private-shell")?.querySelector<HTMLElement>(tenantMode?".tenant-sidebar":".ok-nav");
   if(!root||!nav)return;
   const mobile=window.matchMedia("(max-width:700px)");
-  const sync=()=>root.style.setProperty("--vp-support-nav-height",mobile.matches?Math.ceil(nav.getBoundingClientRect().height)+"px":"0px");
+  const sync=()=>{const rect=nav.getBoundingClientRect();root.style.setProperty("--vp-support-nav-height",mobile.matches?Math.max(0,Math.ceil(window.innerHeight-rect.top))+"px":"0px")};
   sync();const observer=typeof ResizeObserver==="undefined"?null:new ResizeObserver(sync);observer?.observe(nav);
   mobile.addEventListener("change",sync);window.addEventListener("resize",sync);
   return()=>{observer?.disconnect();mobile.removeEventListener("change",sync);window.removeEventListener("resize",sync)};

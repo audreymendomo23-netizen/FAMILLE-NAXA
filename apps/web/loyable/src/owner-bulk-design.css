@@ -145,3 +145,24 @@
   scroll-margin-block-end:calc(88px + env(safe-area-inset-bottom));
  }
 }
+
+/* Final cascade: private mobile docks must override the historical top navigation.
+   Loaded after brand-shell and owner-experience; no public surface changes. */
+@media(max-width:700px){
+ .loyable-shell.tenant-experience.tenant-private-shell.workspace-shell .tenant-sidebar{
+  position:fixed;inset-block-start:auto;inset-block-end:0;inset-inline:0;
+  block-size:auto;min-block-size:0;max-block-size:min(150px,32dvh);
+  inline-size:auto;box-sizing:border-box;overflow:auto;margin:0;
+ }
+ .loyable-shell.owner-private-shell.workspace-shell .ok-workspace .ok-nav{
+  position:fixed;inset-block-start:auto;inset-block-end:0;inset-inline:0;
+  block-size:auto;min-block-size:0;max-block-size:72dvh;inline-size:auto;
+  box-sizing:border-box;overflow:auto;
+ }
+ .loyable-shell:is(.tenant-private-shell,.owner-private-shell).workspace-shell .vp-owner-support-widget{
+  position:fixed;top:auto;bottom:calc(var(--vp-support-nav-height,128px) + 12px);right:12px;left:auto;
+  max-height:calc(100dvh - var(--vp-support-nav-height,128px) - 12px);min-height:0;
+ }
+ .loyable-shell.tenant-private-shell.workspace-shell .tenant-direction-2026{padding-block-end:calc(var(--tenant-dock,128px) + 76px)}
+ .loyable-shell.tenant-private-shell.workspace-shell>.loyable-header{z-index:100}
+}
