@@ -32,11 +32,16 @@ jobs:
           gradle-version: '8.7'
       - name: Enable KVM for ephemeral emulator
         run: |
-          test -e /dev/kvm
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-          test -r /dev/kvm && test -w /dev/kvm
+          set -euo pipefail
+          id
+          ls -l /dev/kvm
+          test -c /dev/kvm
+          # Dedicated ephemeral runner: grant access to this runner user only.
+          sudo chown "$(id -u):$(id -g)" /dev/kvm
+          sudo chmod 0600 /dev/kvm
+          ls -l /dev/kvm
+          test -r /dev/kvm
+          test -w /dev/kvm
       - name: Install Android SDK and boot test device
         shell: bash
         run: |
@@ -44,6 +49,7 @@ jobs:
           sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?SDK absent}}"
           manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
           "$manager" --sdk_root="$sdk" "platforms;android-35" "build-tools;35.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
+          "$sdk/emulator/emulator" -accel-check
           echo no | "$sdk/cmdline-tools/latest/bin/avdmanager" create avd -n duo_ci -k "system-images;android-35;google_apis;x86_64" --force
           "$sdk/emulator/emulator" -avd duo_ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/duo-emulator.log" 2>&1 &
           adb="$sdk/platform-tools/adb"
