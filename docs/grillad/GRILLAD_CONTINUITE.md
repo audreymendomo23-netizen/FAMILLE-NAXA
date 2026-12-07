@@ -1,5 +1,20 @@
 # GRILLAD — Continuité de construction
 
+## POLITIQUE ANDROID — CANAL BETA — Consolidation — GRILLAD
+
+**Mandat fondateur — 07/12/2026 — lecture obligatoire par toute IA avant toute action.**
+
+Périmètre : expérience Android native, de l'ouverture à la déconnexion, reprise des modules existants ; couleurs dynamiques Material You prioritaires (palette de secours sur anciens Android), Edge-to-Edge, quatre onglets métier adaptés au produit + tiroir pour compte/destinations secondaires, gestes natifs et internes sans conflit, retour prédictif, Navigation 3, Bento UI, Plus Jakarta Sans / Inter (police arabe adaptée), Material Symbols Rounded 400, transitions partagées, ressorts, micro-interactions, skeleton shimmer et accessibilité. Ne pas copier les écrans métier de LOYABLE tels quels : adapter à la solution et à son cahier gelé. Aucun changement Web/PWA/backend, breakpoints ou autre application par ce mandat.
+
+Le canal choisi concerne les bibliothèques Android d'expérience/navigation, pas le statut de livraison commerciale ni le niveau de sécurité. Authentification, droits, finances, paiements et stockage restent sur socles stables et qualifiés. Versions exactes épinglées, compatibilité SDK/AGP/Kotlin/Compose vérifiée, branche isolée si nécessaire, CI et recettes par SHA, aucun contournement de tests ou fusion forcée. En l'absence de version du canal demandé pour une bibliothèque, consigner le manque et conserver le stable compatible jusqu'à disponibilité ; ne pas inventer de version ni rétrograder vers un ancien prérelease uniquement pour l'étiquette. Aucun passage automatique en production, aucun APK commercial sans preuves et mandat applicable.
+
+**Décision spécifique :** privilégier les Beta compatibles pour l'expérience Android, consolidation des innovations visuelles et gestuelles, adaptées à la vente directe, préparation, stocks, caisse et marges. Pas d'Alpha non autorisée ; si Beta absente, stable compatible. Conserver les parcours métier et les règles de GRILLAD Connect.
+
+**Rôle de pilotage :** Principal Android Portfolio Architecture & Release Governance Architect ; reprendre les décisions métier et le dernier état CI de cette branche avant exécution.
+
+---
+
+
 **Ouverture :** 27 novembre 2026, Africa/Douala. **Périmètre :** GRILLAD uniquement. **Base auditée :** main @ 8ab45776cd3606b43e97aae5d641fab7f89aa750.
 
 ## Références
