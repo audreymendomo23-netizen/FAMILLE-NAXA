@@ -70,6 +70,30 @@ Archive réelle 16016087103 / run 47714077811 / recette 8e19c1b6 : 3343 PASS, 0 
 | Profil | Avatar neutre et commandes de photo, accès compte | Persistance matérielle à établir |
 Décision : qualité de décodage et confidentialité des 44 images validées ; revue statique partielle exploitable, pas de réception visuelle totale. Le script capturait immédiatement après navigation et uniquement window.scrollTo ; le code motion maintient une file séquentielle de reveals. Correctif de preuve d77bd6a7378fffe56644d8ff7dbe893a5276ba34 : préférence native reduced-motion pour les clichés statiques, remise en haut des ancêtres scrollables, titre réellement visible sous header, dimensions/masque/diversité conservés, restauration no-preference ensuite. Pas de changement produit, pas d'affirmation de défaut applicatif, pas de suppression de tests. Nouvelle campagne déclenchée par push selon déclencheurs existants ; preuve à recevoir. Les captures normales précédentes et preuves motion restent distinctes. O05 reste à compléter par état stabilisé, états riches/vides/erreurs, revue de charte et benchmark existant ; O06/O07/O09 inchangés.
  
+### Requalification finale O04 et réception statique O05 — 07/12/2026
+Run 47720566979, job 146307623746 SUCCESS ; qualification 7cd489991ad9f9c01922454c0d3b1405f4e99c59, produit bc830f8054a6f410678a1ca1642a4a1b55fead79, URL immuable https://0fa8c179.loyable-r0g.pages.dev. Rapport téléchargé/décodé (artefact 16018262405) : 3347 PASS, aucun FAIL/blocked/disabled, blockedOperations vide. Marqueur MOBILE_QUICK_ACCESS_PASS 4/4 : FAQ et Sécurité, pointeur et Entrée, focus destination ; 64/64 direct mobile, 44/44 lang/dir, 352/352 index, récupération 503 PASS, 44/44 captures JPEG décodées, titre dans viewport et reduced-motion sur toutes, masque 0,6154–10,6883 %, 180–304 bins. N0 47720567062 4/4 et preview 47720567056 1/1 SUCCESS. Comparaison bc830f80...7cd48999 : neuf fichiers de qualification/docs/workflows, aucun fichier applicatif. O04 automatisé refermé ; pas de répétition des scénarios verts.
+Revue interne des quatre planches : les 11 titres et débuts de route sont présents, organisation desktop/tablette/mobile et RTL démontrée, hiérarchie et commandes cohérentes sur les états observés. Les défauts de prise de vue antérieurs sont levés. Deux observations de finition restent à instruire : libellé « Outils documentaires » sur 360 px FR coupé sur plusieurs lignes avec dernier caractère isolé ; visibilité du logo sombre sur AR mobile à vérifier sur original. Ne pas confondre avec défaut métier ni prononcer conformité WCAG à partir des JPEG. Le profil laisse apparaître un nom de compte dans le texte de l'identité malgré le masque du header ; ne pas redistribuer les planches brutes, renforcer le masque de la ligne d'identité lors de la prochaine capture nécessaire, vérifier le périmètre des preuves, aucune identité recopiée ici. O05 revue statique initiale effectuée ; états riches/vides/erreurs et benchmark de tâches non totalement reçus. O06 focus direct propriétaire partiellement prouvé par les deux tests Entrée ; lecteur d'écran, clavier exhaustif, zoom, contraste et relecture native restent ouverts.
+
+### Registre de consolidation UX01–UX15 (preuves réutilisables, pas une certification)
+| UX | Éléments acquis du candidat | Réserve de réception |
+|---|---|---|
+| UX01 | Dashboard visible, récupération 503 et données non actionnables durant erreur | T05 panel, états riches, mesures terrain |
+| UX02 | 3347/3347 audit ; 4 raccourcis directs, 64 directs mobile et navigation | Clavier exhaustif, lecteur d'écran |
+| UX03 | Raccourci caméra visible, audit navigation, parcours vers services | Matériel et droits en conditions réelles |
+| UX04 | Profil visible, tests navigateur historiques import/persistance | P01–P09, identité masquée dans preuve |
+| UX05 | Matrice Chromium, registres et filtres hébergés | T01 réel et réception des états |
+| UX06 | O08c local/hébergé fermé 47713605562 | T02 panel, ne pas rejouer la fixture consommée |
+| UX07 | Contrats finance et recettes locales existantes, capture registre | T03/T04/T05, ouverture PDF physique |
+| UX08 | Captures maintenance et annonces, contrôle de routes | États peuplés et publication selon droits |
+| UX09 | Captures documents, recettes PDF locales existantes | PDF physique, revue des états |
+| UX10 | Navigation collaborateurs/services/assistance, dialogue et FAQ | Qualification matériel, relecture et panel |
+| UX11 | 44 captures stabilisées et revue des quatre configurations | Coupure de libellé mobile, logo sombre, revue charte/benchmark |
+| UX12 | 6808/6808 Chromium, 44/44 lang/dir hébergés | Zoom, accessibilité et Android physique |
+| UX13 | Recettes motion existantes et capture reduced-motion | Revue motion réelle et focus |
+| UX14 | Centre de décisions, récupération 503, journal authentifié | Réception opérateur et tâches |
+| UX15 | Navigation, raccourcis, états et erreurs automatisés | Panel autonome, cohérence native |
+Aucun score d'axe attribué sans données suffisantes. Les preuves détaillées sont référencées dans la continuité et la feuille O06/O07. O09 reste ouvert. Priorité : réaliser les contrôles humains/physiques et réutiliser les preuves plutôt que répéter des audits globaux.
+ 
 ## 6. O09 — porte de réception B09
 | Axe CDC | Poids | Note actuelle |
 |---|---:|---|
