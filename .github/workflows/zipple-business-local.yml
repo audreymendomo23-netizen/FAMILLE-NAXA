@@ -263,11 +263,20 @@ jobs:
           mkdir -p "$RUNNER_TEMP/zipple-workspace-evidence"
           python3 docs/apps/zipple/n2-n5/local-diagnostics.py > "$RUNNER_TEMP/zipple-workspace-evidence/local-diagnostics.txt"
           cat "$RUNNER_TEMP/zipple-workspace-evidence/local-diagnostics.txt"
-      - name: Preserve workspace screenshots
-        if: always()
+      - name: Preserve successful workspace evidence
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: zipple-workspace-evidence-${{ matrix.suite }}
+          path: ${{ runner.temp }}/zipple-workspace-evidence/
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 7
+      - name: Preserve failed attempt diagnostics separately
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zipple-workspace-diagnostics-${{ matrix.suite }}-attempt-${{ github.run_attempt }}
           path: ${{ runner.temp }}/zipple-workspace-evidence/
           if-no-files-found: warn
           retention-days: 7
@@ -275,7 +284,7 @@ jobs:
         if: ${{ always() && matrix.suite == 'android-native' }}
         uses: actions/upload-artifact@v4
         with:
-          name: zipple-native-bulk2-reports
+          name: zipple-native-bulk2-reports-attempt-${{ github.run_attempt }}
           path: |
             apps/android/zipple/build/outputs/androidTest-results/connected/
             apps/android/zipple/build/reports/androidTests/connected/
