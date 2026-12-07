@@ -39,8 +39,8 @@ for(const [name,engine] of [["chromium",chromium],["firefox",firefox],["webkit",
   assert.ok(await page.locator(".zipple-family-footer").isVisible());
   console.log("ZIPPLE_LOGIN_"+name.toUpperCase()+"_OFFICIAL_LOGO_3D_MOTION_ACCESSIBILITY_PASS");
   // Real viewport/keyboard constraints for the login shell in every supported engine.
-  for(const width of [320,390,768,1280]){
-   await page.setViewportSize({width,height:844});
+  for(const [width,height] of [[320,568],[360,640],[390,844],[768,1024],[844,390],[1280,800],[1920,1080]]){
+   await page.setViewportSize({width,height});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"overflow "+name+" "+width);
    const control=page.getByLabel("Identifiant");await control.focus();assert.ok(await control.evaluate(e=>document.activeElement===e));
    await page.keyboard.press("Tab");assert.ok(await page.evaluate(()=>document.activeElement!==document.body&&document.activeElement?.tagName!=="HTML"));
@@ -61,7 +61,7 @@ for(const [name,engine] of [["chromium",chromium],["firefox",firefox],["webkit",
    assert.deepEqual(installabilityErrors,[],"Chromium installability criteria");console.log("ZIPPLE_PWA_CHROMIUM_INSTALLABILITY_PASS");
   }
   if(server){const stopped=server;server=undefined;await new Promise((ok,fail)=>{stopped.close(error=>error?fail(error):ok());stopped.closeAllConnections()});await assert.rejects(fetch(origin),/fetch failed/);const navigation=await page.reload({waitUntil:"domcontentloaded"});assert.ok(navigation?.fromServiceWorker(),"WebKit navigation must be served by service worker during actual server outage");}
-  else{await ctx.setOffline(true);await page.reload();await ctx.setOffline(false)}
+  else{await ctx.setOffline(true);await page.reload();await page.getByRole("heading",{name:expected}).waitFor();await page.getByLabel("Identifiant").fill("offline-probe");await page.getByLabel("Mot de passe",{exact:true}).fill("synthetic-only");assert.equal(await page.getByRole("button",{name:"Se connecter",exact:true}).isDisabled(),true);await page.getByText(/reconnectez-vous au réseau pour ouvrir une session/).waitFor();await ctx.setOffline(false);await page.getByRole("button",{name:"Se connecter",exact:true}).waitFor();await page.waitForFunction(()=>!document.querySelector("button.primary").disabled);console.log("ZIPPLE_OFFLINE_LOGIN_FAIL_CLOSED_RECONNECT_PASS",name)}
   await page.getByRole("heading",{name:expected}).waitFor();
   console.log("ZIPPLE_PWA_"+name.toUpperCase()+"_OFFLINE_PASS");await ctx.close();
  }finally{if(server){server.closeAllConnections();await new Promise(ok=>server.close(ok))}await browser.close()}
