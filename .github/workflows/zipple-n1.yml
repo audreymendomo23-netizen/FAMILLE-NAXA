@@ -49,7 +49,7 @@ jobs:
           test -s apps/web/zipple/dist/manifest.webmanifest
           test -s apps/web/zipple/dist/sw.js
           test -s apps/web/zipple/dist/zipple-logo.jpg
-          node -e 'const fs=require("fs");const m=JSON.parse(fs.readFileSync("apps/web/zipple/dist/manifest.webmanifest"));if(m.theme_color!=="#482817"||m.display!=="standalone")process.exit(1)'
+          node -e 'const fs=require("fs");const m=JSON.parse(fs.readFileSync("apps/web/zipple/dist/manifest.webmanifest"));if(m.theme_color!=="#142744"||m.display!=="standalone")process.exit(1)'
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
