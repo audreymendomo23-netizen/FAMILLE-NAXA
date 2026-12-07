@@ -1,45 +1,24 @@
 import {scopedLocalTransport} from './local-transport';
 import {test,expect} from '@playwright/test';
-import {randomUUID,randomBytes} from 'node:crypto';
+import {randomUUID} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const browserEndpoint='https://grillad-local-ci.supabase.co/functions/v1/grillad',local='http://127.0.0.1:4182/functions/v1/grillad';
-const key=process.env.GRILLAD_LOCAL_ANON!,service=process.env.GRILLAD_LOCAL_SERVICE!,url=process.env.GRILLAD_LOCAL_API!;
-const apiPort=process.env.GRILLAD_LOCAL_API_PORT??'',dbPort=process.env.GRILLAD_LOCAL_DB_PORT??'';
-const validPort=(value:string)=>/^\d{1,5}$/.test(value)&&Number(value)>=1024&&Number(value)<=65535;
-test('@signup actual local internal Auth signup, 72h trial, no payment, tenant isolation and expiry',async({browser,request})=>{
- expect(process.env.GRILLAD_CI_LOCAL).toBe('1');expect(validPort(apiPort)&&validPort(dbPort)).toBe(true);expect(['http://127.0.0.1:'+apiPort,'http://localhost:'+apiPort]).toContain(url);
- const username='ci_'+randomBytes(10).toString('hex'),password=randomBytes(20).toString('base64url')+'Aa9!';
- const ctx=await browser.newContext({serviceWorkers:'block'});const forwarding=scopedLocalTransport();
- try{
- await ctx.route(browserEndpoint,forwarding.handle);
- const page=await ctx.newPage();await page.goto('/');
- await page.getByRole('button',{name:'Créer mon compte',exact:true}).click();
- await page.getByLabel('Nom et prénom').fill('Promoteur CI');
- await page.getByLabel('Nom d’utilisateur').fill(username);
- await page.getByLabel('Téléphone (+237…)').fill('+237699000099');
- await page.getByLabel('Nom de l’entreprise').fill('GRILLAD CI ESSAI');
- await page.getByLabel('Premier point de vente').fill('Site essai');
- await page.getByLabel('Mot de passe',{exact:true}).fill(password);
- await page.getByLabel('Confirmer le mot de passe').fill(password);
- await page.getByRole('checkbox').check();
- const completed=page.waitForResponse(r=>r.url()===browserEndpoint&&r.request().postDataJSON()?.action==='signup_internal');
- await page.getByRole('button',{name:'Démarrer mon essai gratuit'}).click();const response=await completed;expect(response.status()).toBe(200);
- const s=(await response.json()).result;const first=s.sites[0];expect(first.role).toBe('owner');expect(s.renewal_only).toBe(false);expect(Date.parse(s.trial_ends_at)-Date.now()).toBeGreaterThan(71.9*3600000);
- await expect(page.getByRole('button',{name:'Déconnexion'})).toBeVisible();
- const gateway=async(body:any,expected=200,access=s.access)=>{const r=await request.post(local,{headers:{apikey:key,Authorization:'Bearer '+access},data:body});expect(r.status()).toBe(expected);return (await r.json()).result};
- await gateway({action:'mutate',org:first.org,site:first.site,event:randomUUID(),operation:'open_cash',payload:{opening:0}});
- const day=new Date().toISOString().slice(0,10);
- await gateway({action:'snapshot',org:'d2000000-0000-0000-0000-000000000001',site:'d3000000-0000-0000-0000-000000000001',from:day,to:day},403);
- expect(s.user_id).toMatch(/^[0-9a-f-]{36}$/);
+const key=process.env.GRILLAD_LOCAL_ANON!,dbPort=process.env.GRILLAD_LOCAL_DB_PORT??'';
+test('@signup NAXA-only provisioning denies public signup without creating accounts',async({browser,request})=>{
+ expect(process.env.GRILLAD_CI_LOCAL).toBe('1');expect(/^\d{1,5}$/.test(dbPort)).toBe(true);
  const q=(sql:string)=>execFileSync('psql',['-X','-A','-t','-v','ON_ERROR_STOP=1','-c',sql],{env:{...process.env,PGHOST:'127.0.0.1',PGPORT:dbPort,PGUSER:'postgres',PGPASSWORD:'postgres',PGDATABASE:'postgres'}}).toString().trim();
- expect(q("select extract(epoch from ends_at-starts_at)::bigint from grillad_private.signup_trials where user_id='"+s.user_id+"'")).toBe('259200');
- expect(q("select count(*) from famille_core.payment_intents p join grillad_private.signup_trials t on t.subscription=p.subscription_id where t.user_id='"+s.user_id+"'")).toBe('0');
- const direct=await request.post(url+'/rest/v1/rpc/grillad_self_trial',{headers:{apikey:key,Authorization:'Bearer '+s.access},data:{p_user:s.user_id,p_session:randomUUID(),p_email:'forbidden@accounts.grillad.invalid',p_name:'CI',p_phone:'+237699000099',p_org:'Forbidden',p_site:'Forbidden',p_terms:'grillad-2026-11-28-v1'}});expect(direct.ok()).toBe(false);
- q("update famille_core.subscriptions set ends_at=now()-interval '1 second' where id=(select subscription from grillad_private.signup_trials where user_id='"+s.user_id+"')");
- await gateway({action:'mutate',org:first.org,site:first.site,event:randomUUID(),operation:'target',payload:{day,amount:1000}},403);
- const refreshed=await gateway({action:'refresh',refresh:s.refresh});expect(refreshed.renewal_only).toBe(true);
- expect(q("select count(*) from grillad_private.signup_trials where user_id='"+s.user_id+"'")).toBe('1');
- const repeated=await gateway({action:'signup_internal',username,password,name:'Promoteur CI',phone:'+237699000099',organization:'GRILLAD CI ESSAI',site_name:'Site essai',terms:'grillad-2026-11-28-v1',installation:randomUUID(),platform:'web'});expect(repeated.renewal_only).toBe(true);expect(repeated.trial_ends_at).toBe(s.trial_ends_at);
- const denied=await gateway({action:'signup_internal',username:'other_'+randomBytes(8).toString('hex'),password,name:'Other CI',phone:'+237699000099',organization:'Duplicate',site_name:'Duplicate',terms:'grillad-2026-11-28-v1',installation:randomUUID(),platform:'web'},403);
+ const counts=()=>q("select (select count(*) from auth.users),(select count(*) from grillad_private.signup_trials)");
+ const before=counts(),ctx=await browser.newContext({serviceWorkers:'block'}),forwarding=scopedLocalTransport();
+ try{
+ await ctx.route(browserEndpoint,forwarding.handle);const page=await ctx.newPage();await page.goto('/');
+ await expect(page.getByRole('button',{name:'Se connecter',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Créer mon compte',exact:true})).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Première connexion avec invitation'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Mot de passe oublié'})).toBeVisible();
+ for(const action of ['signup_internal','naxa_exchange']){
+  const r=await request.post(local,{headers:{apikey:key},data:{action,username:'ci_disabled',password:'Fixture!123',name:'CI',phone:'+237699000099',organization:'CI',site_name:'CI',terms:'grillad-2026-11-28-v1',installation:randomUUID(),platform:'web'}});
+  expect(r.status()).toBe(403);expect(await r.json()).toEqual({error:'CENTRAL_PROVISION_REQUIRED'});
+ }
+ expect(counts()).toBe(before);
  }finally{try{await forwarding.drain()}finally{await ctx.close()}}
 });
