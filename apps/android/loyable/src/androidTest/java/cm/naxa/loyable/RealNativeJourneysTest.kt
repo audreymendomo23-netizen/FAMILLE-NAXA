@@ -118,7 +118,14 @@ class RealNativeJourneysTest{
  @Test fun billingRealOwnerInteractions(){
   val f=fixture();val offline=java.util.concurrent.atomic.AtomicBoolean(false);val api=api(f){offline.get()};val landlord=f.getJSONObject("billing");val s=try{api.login(landlord.getString("login"),landlord.getString("password"),true)}catch(e:AuthFailure){throw AssertionError("Billing fixture login HTTP "+e.status,e)}
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){BillingPanel(api,s,"fr")}}}
+  visible("Mon abonnement");visible("Choisissez votre formule")
+  rule.waitUntil(20000){rule.onAllNodesWithTag("living-photo-images/editorial/dec02/photo-14.jpg").fetchSemanticsNodes().isNotEmpty()}
+  rule.onNodeWithText("Choisissez votre formule").performScrollTo()
+  captureLivingPng("subscription-offers.png")
   click("Consulter mon abonnement");visible("Chambres en gestion : 1")
+  visible("Durée");visible("Moyen de paiement");visible("Orange Money");visible("MTN MoMo");visible("Montant à payer")
+  rule.onNodeWithText("Montant à payer").performScrollTo()
+  captureLivingPng("subscription-payment.png")
   click("Préparer le renouvellement");visible("Aucun paiement n’a été confirmé.")
   rule.onNodeWithText("Déclarer le paiement").assertIsNotEnabled()
   fill("billing-reference","NATIVEBILL"+java.util.UUID.randomUUID().toString().replace("-","").take(12))

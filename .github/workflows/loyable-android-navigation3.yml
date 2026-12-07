@@ -3,7 +3,7 @@
 name: LOYABLE Android — Navigation 3 isolated qualification
 on:
   push:
-    branches: [work/loyable-android-living-experience-20261207]
+    branches: [work/loyable-android-living-experience-20261207, work/loyable-android-stable-integration-20261207]
     paths:
       - 'docs/loyable/qualification/b7/campaign.json'
       - 'docs/loyable/qualification/bulk-n0-n2.md'
@@ -122,7 +122,7 @@ jobs:
             adb reverse tcp:4444 tcp:4444
             bash docs/loyable/qualification/n1-auth/run-native-journeys.sh
             mkdir -p living-evidence
-            for name in login-owner.png dashboard-owner.png dashboard-tenant.png; do
+            for name in login-owner.png dashboard-owner.png dashboard-tenant.png subscription-offers.png subscription-payment.png; do
               file=$(find apps/android/loyable/build/outputs/connected_android_test_additional_output -type f -name "$name" -print -quit)
               test -n "$file" && test -s "$file"
               cp "$file" "living-evidence/$name"
