@@ -324,7 +324,14 @@ try{
     const buttons=page.locator(".vp-task-nav .vp-task-link:visible");
     assert.ok(await buttons.count()>=2,"O06 shortcut count "+r);
     const first=buttons.nth(0),second=buttons.nth(1);
-    await first.focus();assert.equal(await first.evaluate(el=>document.activeElement===el),true);
+    // Route navigation schedules focus on the heading in requestAnimationFrame.
+    // Wait for that navigation handoff before beginning the keyboard traversal.
+    if(r!=="loyable-profile")await page.waitForFunction(()=>document.activeElement?.id==="vp-owner-title",null,{timeout:5000});
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    await first.focus();
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
+    const initialFocus=await first.evaluate(el=>({matches:document.activeElement===el,active:document.activeElement?.id==="vp-owner-title"?"route-title":document.activeElement?.tagName,disabled:el.disabled}));
+    assert.equal(initialFocus.matches,true,"O06 initial focus "+theme+" "+width+" "+r+" "+JSON.stringify(initialFocus));
     await page.keyboard.press("Tab");assert.equal(await second.evaluate(el=>document.activeElement===el),true,"O06 forward "+theme+" "+width+" "+r);
     await page.keyboard.press("Shift+Tab");assert.equal(await first.evaluate(el=>document.activeElement===el),true,"O06 reverse "+theme+" "+width+" "+r);
     const focus=await first.evaluate(el=>{const s=getComputedStyle(el),b=el.getBoundingClientRect();return {visible:el.matches(":focus-visible"),outline:s.outlineStyle!=="none"&&parseFloat(s.outlineWidth)>0,width:b.width,height:b.height}});
