@@ -3,7 +3,7 @@ const enabled=(import.meta.env as ImportMetaEnv&{VITE_SECURITY_FIELD_ENABLED?:st
 export function PresenceExceptions({screen}:{screen:string}){
  const {session,site}=useContext(SecurityScope);const [shifts,setShifts]=useState<any[]>([]),[shift,setShift]=useState(""),[rows,setRows]=useState<any[]>([]),[kind,setKind]=useState("arrival"),[at,setAt]=useState(""),[reason,setReason]=useState(""),[review,setReview]=useState(""),[busy,setBusy]=useState(false),[status,setStatus]=useState("");const gen=useRef(0),lock=useRef(false),pending=useRef<{sig:string;id:string}|null>(null);
  useEffect(()=>{gen.current++;lock.current=false;pending.current=null;setShifts([]);setShift("");setRows([]);setKind("arrival");setAt("");setReason("");setReview("");setBusy(false);setStatus("");return()=>{gen.current++}},[session,site,screen]);
- if(!enabled||!session||!site||!["B4.08","B4.12","B4.13"].includes(screen))return null;
+ if(!enabled||!session||!site||!["B4.08","B4.12","B4.13","B5.10"].includes(screen))return null;
  const chosen=shifts.find(x=>x.id===shift),mine=chosen?.agent_id===session.userId;
  async function run(op:string,id?:string,decision?:string){if(!session||!site||lock.current)return;lock.current=true;setBusy(true);const g=gen.current;try{
  if(op==="load"){const v=await request(session,"sec_shifts",{organization:site.organization_id,site:site.id});if(!Array.isArray(v))throw Error();if(g===gen.current){setShifts(v.filter(x=>x.organization_id===site.organization_id&&x.site_id===site.id));setShift("");setRows([]);setKind("arrival");setAt("");setReason("");setReview("");pending.current=null;setStatus("Vacations chargées.")}return}
