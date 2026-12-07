@@ -88,6 +88,7 @@ class MainActivity:ComponentActivity(){
  val context=LocalContext.current
  val api=remember(apiOverride){apiOverride?:LoyableAuth(context)}
  val vault=remember{SessionVault(context)}
+ val offlineStore=remember{OfflineSummaryStore(context)}
  val pinManager=remember{LocalAccessPinManager(context)}
  val biometric=remember{LocalBiometric(context as android.app.Activity)}
  var biometricSignal by remember{mutableStateOf<android.os.CancellationSignal?>(null)}
@@ -134,7 +135,7 @@ class MainActivity:ComponentActivity(){
  var referralFocus by remember{mutableStateOf("")}
  LaunchedEffect(incomingTenantEntry){if(incomingTenantEntry!=null){landlordFocus=TenantEntry.landlordCode(incomingTenantEntry);referralFocus=ReferralEntry.parse(incomingTenantEntry)?:"";recovery=false;onLinkConsumed()}}
  fun errorText()=when(locale){"en"->"Unable to complete your request. Please try again or contact support.";"ff-CM"->"Rutto to naatugol.";else->"Impossible de traiter votre demande. Réessayez ou contactez l’assistance."}
- fun persist(s:NativeSession){if(rememberMe)vault.save(s) else vault.clear();unlocked=null;session=s}
+ fun persist(s:NativeSession){offlineStore.clear();if(rememberMe)vault.save(s) else vault.clear();unlocked=null;session=s}
  var restoreAttempt by remember{mutableIntStateOf(0)}
  var restoreRetry by remember{mutableStateOf(false)}
  LaunchedEffect(restoreAttempt){
@@ -145,7 +146,7 @@ class MainActivity:ComponentActivity(){
     rememberMe=true;persist(s);message=""
   }}catch(e:CancellationException){throw e}catch(e:Exception){
    if(SessionRestorePolicy.retryable(e)){restoreRetry=true;message=errorText()}
-   else{runCatching{vault.clear()}}
+   else{runCatching{vault.clear();offlineStore.clear()}}
   }finally{busy=false}
  }
  LaunchedEffect(session){val s=session?:return@LaunchedEffect;kotlinx.coroutines.delay((s.expiresAt-System.currentTimeMillis()).coerceAtLeast(0));session=null}
@@ -224,6 +225,7 @@ class MainActivity:ComponentActivity(){
  LoyableLoginFrame(s==null){
  if(s==null)Text(if(recovery)tr("recovery_title") else when(locale){"en"->"Sign in to LOYABLE";"ar"->"تسجيل الدخول إلى LOYABLE";"ff-CM"->"Naatu e LOYABLE";else->"Connexion à LOYABLE"},style=MaterialTheme.typography.headlineMedium)
  Text(if(s==null&&!recovery)when(locale){"en"->"Access your landlord or tenant workspace.";"ar"->"ادخل إلى مساحة المؤجر أو المستأجر.";"ff-CM"->"Naatu e nokkuure joom suudu walla jooɗiiɗo.";else->"Accédez à votre espace bailleur ou locataire."} else tr(if(s?.mustChange==true)"change_password_explainer" else "recovery_explainer"))
+ if(s==null&&restoreRetry)key("offline-report",lockGeneration){LoyableModule{OfflineSummaryPanel(api,null,locale)}}
  if(s==null&&restoreRetry)TextButton(onClick={restoreAttempt++},enabled=!busy){Text(when(locale){"en"->"Retry saved session";"ff-CM"->"Fuɗɗito naatugol";else->"Réessayer la session enregistrée"})}
  
  if(s==null)OutlinedTextField(identifier,{identifier=it.uppercase()},label={Text(tr("login_identifier"))},placeholder={Text("LY-000000")},singleLine=true,modifier=Modifier.fillMaxWidth().testTag("living-login-id"))
@@ -311,6 +313,7 @@ class MainActivity:ComponentActivity(){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(2,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Text(labels[2],modifier=Modifier.testTag("living-route-heading-2"),style=MaterialTheme.typography.headlineSmall,color=colors.primary)
     if(owner)LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.financeWorkspace,false,true,false,secondaryRequest.takeIf{selectedNav==2})}
+    if(owner)LoyableModule{OfflineSummaryPanel(api,s,locale)}
     LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced)}
     LoyableModule{ReceiptArchive(api,s,legacyLocale)}
     LivingFocusedModule("rent",secondaryRequest.takeIf{selectedNav==2}){ReceiptHistory(api,s,legacyLocale)}
@@ -351,7 +354,7 @@ class MainActivity:ComponentActivity(){
  if(locale=="ar")Text("بعض الشاشات القديمة متاحة حاليًا باللغة الفرنسية.")
 }
  }
- if(s!=null&&(!roleNav||selectedNav==4))TextButton(onClick={if(!busy){busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){runCatching{api.transverse(s,"n6_push_unregister")};vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
+ if(s!=null&&(!roleNav||selectedNav==4))TextButton(onClick={if(!busy){offlineStore.clear();busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){runCatching{api.transverse(s,"n6_push_unregister")};vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
  if(s!=null&&message.isNotEmpty())Text(message)
  }
  }
