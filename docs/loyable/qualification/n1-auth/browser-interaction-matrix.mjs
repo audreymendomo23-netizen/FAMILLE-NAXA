@@ -162,7 +162,7 @@ export async function qualifyBrowserInteractionMatrix({browser,origin,accounts})
      await record(prefix+"/pair/"+from.group+from.i+"/"+to.group+to.i,"menu-transition",async()=>{const before=errors.length;await activate(p,from);await activate(p,to);assert.equal(errors.length,before)});
     }
    }
-   await record(role+"/logout","real-auth",async()=>{if(role==="owner")await p.locator(".vp-profile-trigger").click();await p.getByRole("button",{name:authCopy.ar.sign_out,exact:true}).click();await p.getByLabel(authCopy.ar.login_identifier,{exact:true}).waitFor();assert.ok(!(await cx.cookies()).some(c=>c.name==="__Host-ly-access"))});
+   await record(role+"/logout","real-auth",async()=>{if(role==="owner")await p.locator(".vp-profile-trigger").click();if(role==="tenant"){const trigger=p.locator(".tenant-profile-trigger");await trigger.waitFor();if(await trigger.getAttribute("aria-expanded")!=="true")await trigger.click();await p.locator("#tenant-profile-popover").waitFor();}await p.getByRole("button",{name:authCopy.ar.sign_out,exact:true}).click();await p.getByLabel(authCopy.ar.login_identifier,{exact:true}).waitFor();assert.ok(!(await cx.cookies()).some(c=>c.name==="__Host-ly-access"))});
    await record(role+"/page-errors","runtime",()=>assert.deepEqual(errors,[]));
   }finally{await cx.close()}
  }
