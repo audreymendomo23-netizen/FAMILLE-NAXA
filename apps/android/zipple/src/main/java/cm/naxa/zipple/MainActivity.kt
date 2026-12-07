@@ -51,7 +51,9 @@ class MainActivity:FragmentActivity(){
  var session by remember { mutableStateOf<Session?>(null) };var site by remember { mutableStateOf("") }
  var unlocked by remember { mutableStateOf(false) };var unlockedByPin by remember { mutableStateOf(false) };var biometricEnabled by remember { mutableStateOf(false) };var pin by remember { mutableStateOf("") };var message by remember { mutableStateOf("") };var busy by remember { mutableStateOf(false) }
  val tr:(String,String)->String={fr,eng->if(en)eng else fr}
- LaunchedEffect(Unit){
+ val online=rememberZippleConnectivity()
+ LaunchedEffect(online){
+   if(!online||session!=null||busy)return@LaunchedEffect
    // A temporary outage must not destroy a valid remembered credential.
    val saved=vault.loadRefreshToken()
    if(saved!=null){rememberDevice=true;busy=true
@@ -81,17 +83,18 @@ class MainActivity:FragmentActivity(){
  }
  Text(tr("Servez mieux, gérez en toute sécurité.","Serve better, manage securely."),style=MaterialTheme.typography.headlineSmall,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())
  val current=session
+ if(!online)Text(tr("Hors connexion — seules les opérations mises en attente sont conservées","Offline — only queued operations are retained"),style=MaterialTheme.typography.bodyMedium)
  LaunchedEffect(current?.member){biometricEnabled=current?.member?.let{biometricPrefs.enabled(it)}?:false;unlockedByPin=false}
  LaunchedEffect(current,unlocked){ZippleSyncSession.current=if(unlocked)current else null;if(unlocked&&current!=null)ZippleSyncSession.schedule(context)}
  DisposableEffect(Unit){onDispose{ZippleSyncSession.current=null}}
  if(current!=null){LaunchedEffect(current.expiresAt){kotlinx.coroutines.delay((current.expiresAt-System.currentTimeMillis()).coerceAtLeast(0));if(session==current){session=null;unlocked=false;site="";message=tr("Session expirée","Session expired")}}}
  if(current==null){
- if(rememberDevice&&vault.loadRefreshToken()!=null) TextButton(enabled=!busy,onClick={busy=true;scope.launch{try{val saved=vault.loadRefreshToken()?:error("NO_SESSION");val restored=api.refresh(saved);vault.save(requireNotNull(restored.refreshToken));session=restored;site=restored.sites.first().id;unlocked=false;message=""}catch(c:kotlinx.coroutines.CancellationException){throw c}catch(e:Exception){if(e is ZippleHttpException&&e.status in listOf(401,403)){vault.clear();rememberDevice=false};message=tr("Session non restaurée","Session not restored")}finally{busy=false}}}){Text(tr("Restaurer la session","Restore session"))}
+ if(rememberDevice&&vault.loadRefreshToken()!=null) TextButton(enabled=!busy&&online,onClick={busy=true;scope.launch{try{val saved=vault.loadRefreshToken()?:error("NO_SESSION");val restored=api.refresh(saved);vault.save(requireNotNull(restored.refreshToken));session=restored;site=restored.sites.first().id;unlocked=false;message=""}catch(c:kotlinx.coroutines.CancellationException){throw c}catch(e:Exception){if(e is ZippleHttpException&&e.status in listOf(401,403)){vault.clear();rememberDevice=false};message=tr("Session non restaurée","Session not restored")}finally{busy=false}}}){Text(tr("Restaurer la session","Restore session"))}
  OutlinedTextField(identifier,{identifier=it},label={Text(tr("Identifiant","Identifier"))},singleLine=true,shape=RoundedCornerShape(12.dp),modifier=Modifier.fillMaxWidth())
  OutlinedTextField(password,{password=it},label={Text(tr("Mot de passe","Password"))},singleLine=true,visualTransformation=if(showPassword)VisualTransformation.None else PasswordVisualTransformation(),trailingIcon={TextButton(onClick={showPassword=!showPassword}){Text(if(showPassword)tr("Masquer","Hide") else tr("Afficher","Show"))}},shape=RoundedCornerShape(12.dp),modifier=Modifier.fillMaxWidth())
  Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Checkbox(checked=rememberDevice,onCheckedChange={rememberDevice=it});Text(tr("Rester connecté","Remember me"))}
- Button(enabled=identifier.isNotBlank()&&password.isNotBlank()&&!busy,modifier=Modifier.fillMaxWidth().heightIn(min=52.dp),shape=RoundedCornerShape(12.dp),onClick={busy=true;message="";scope.launch{try{val authenticated=api.login(identifier,password,rememberDevice);if(rememberDevice&&authenticated.refreshToken!=null)vault.save(authenticated.refreshToken)else vault.clear();session=authenticated;site=authenticated.sites.first().id;unlocked=false}catch(_:Exception){message=tr("Connexion indisponible ou refusée","Connection unavailable or denied")}finally{password="";showPassword=false;busy=false}}}){Text(tr("Se connecter","Sign in"))}
- TextButton(enabled=identifier.isNotBlank()&&!busy,onClick={scope.launch{try{api.recovery(identifier);message=tr("Si le compte est reconnu, la demande sera traitée.","If recognized, your request will be processed.")}catch(_:Exception){message=tr("Assistance indisponible","Recovery unavailable")}}}){Text(tr("Mot de passe oublié","Forgot password"))}
+ Button(enabled=identifier.isNotBlank()&&password.isNotBlank()&&!busy&&online,modifier=Modifier.fillMaxWidth().heightIn(min=52.dp),shape=RoundedCornerShape(12.dp),onClick={busy=true;message="";scope.launch{try{val authenticated=api.login(identifier,password,rememberDevice);if(rememberDevice&&authenticated.refreshToken!=null)vault.save(authenticated.refreshToken)else vault.clear();session=authenticated;site=authenticated.sites.first().id;unlocked=false}catch(_:Exception){message=tr("Connexion indisponible ou refusée","Connection unavailable or denied")}finally{password="";showPassword=false;busy=false}}}){Text(tr("Se connecter","Sign in"))}
+ TextButton(enabled=identifier.isNotBlank()&&!busy&&online,onClick={scope.launch{try{api.recovery(identifier);message=tr("Si le compte est reconnu, la demande sera traitée.","If recognized, your request will be processed.")}catch(_:Exception){message=tr("Assistance indisponible","Recovery unavailable")}}}){Text(tr("Mot de passe oublié","Forgot password"))}
  Text(tr("Accès professionnel sécurisé","Secure professional access"))
  }else if(!unlocked){
  Text(if(lock.isConfigured(current.member))tr("Déverrouiller","Unlock") else tr("Configurer votre code local","Set your local PIN"))
