@@ -1,6 +1,7 @@
 -- Identity V2 durable pilot, GrillaD central identities only.
 -- Not a migration: qualify with native activation adapter before installation.
 begin;
+do $guard$ begin if md5(pg_get_functiondef('grillad_private.first_use_ready(uuid,uuid,boolean)'::regprocedure)) is distinct from '0b709034e380af77fb596f81dd56b424' then raise exception 'GRILLAD_READY_BASELINE_DRIFT';end if;end $guard$;
 create table naxa_control_private.activation_v2(
  app_code text not null check(app_code='grillad'), user_id uuid not null,
  identifier text not null, provision_id uuid not null,
@@ -38,7 +39,9 @@ begin
  if p_digest is null or p_digest !~ '^[a-f0-9]{64}$' or not coalesce(naxa_control_private.native_client_admin(p_actor,p_session),false) then return false;end if;
  perform pg_advisory_xact_lock(hashtextextended('control-public-login:grillad',0));
  select * into a from naxa_control_private.client_login_aliases where app_code='grillad' and user_id=p_user for update;
- if not found or not exists(select 1 from naxa_control_private.alias_native_identity('grillad',a.native_login) n where n.user_id=a.user_id and n.provision_id=a.provision_id) or grillad_private.first_use_context(a.user_id,a.provision_id)->>'state' is distinct from 'pending' or not exists(select 1 from auth.users u where u.id=p_user and u.raw_app_meta_data->'must_change_password'='true'::jsonb) then return false;end if;
+ if not found then return false;end if;
+ perform pg_advisory_xact_lock(hashtextextended('grillad-first-use:'||a.provision_id::text,0));
+ if exists(select 1 from naxa_control_private.client_access_reset where app_code='grillad' and provision_id=a.provision_id) or not exists(select 1 from naxa_control_private.alias_native_identity('grillad',a.native_login) n where n.user_id=a.user_id and n.provision_id=a.provision_id) or grillad_private.first_use_context(a.user_id,a.provision_id)->>'state' is distinct from 'pending' or not exists(select 1 from auth.users u where u.id=p_user and u.raw_app_meta_data->'must_change_password'='true'::jsonb) then return false;end if;
  select * into r from naxa_control_private.activation_v2 where app_code='grillad' and user_id=p_user for update;
  if found then
   if r.state not in ('issued','setup') or r.identifier<>a.public_login or r.invite_until<=t or (r.failures>=5 and (r.blocked_until is null or r.blocked_until>t)) then return false;end if;
@@ -69,10 +72,13 @@ begin
  if p_ticket is null or p_ticket !~ '^[a-f0-9]{64}$' or login is null or login !~ '^GR-[A-Z0-9]+(-[A-Z0-9]+)*$' or length(login) not between 5 and 49 or login ~ '^GR-[0-9A-F]{20}$' then return null;end if;
  perform pg_advisory_xact_lock(hashtextextended('control-public-login:grillad',0));
  select * into r from naxa_control_private.activation_v2 where app_code='grillad' and ticket_digest=p_ticket for update;
- if not found or r.state<>'setup' or r.ticket_until<=t or r.invite_until<=t or grillad_private.first_use_context(r.user_id,r.provision_id)->>'state' is distinct from 'pending' then return null;end if;
+ if not found or r.state<>'setup' or r.ticket_until<=t or r.invite_until<=t then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended('grillad-first-use:'||r.provision_id::text,0));
+ if grillad_private.first_use_context(r.user_id,r.provision_id)->>'state' is distinct from 'pending' or exists(select 1 from naxa_control_private.client_access_reset where app_code='grillad' and provision_id=r.provision_id) then return null;end if;
  if exists(select 1 from naxa_control_private.client_login_aliases a where a.app_code='grillad' and a.public_login=login and a.user_id<>r.user_id) or exists(select 1 from naxa_control_private.activation_v2_alias_reservations a where a.app_code='grillad' and a.public_login=login) then return jsonb_build_object('ok',false,'error','IDENTIFIER_UNAVAILABLE');end if;
  if login<>r.identifier then insert into naxa_control_private.activation_v2_alias_reservations values('grillad',login,r.user_id,false);end if;
  update naxa_control_private.activation_v2 set state='rotating',ticket_digest=null,ticket_until=null,operation=op,next_identifier=login where app_code=r.app_code and user_id=r.user_id;
+ if not grillad_private.first_use_begin(r.user_id,r.provision_id,op) then raise exception 'NATIVE_ROTATION_RESERVATION_FAILED';end if;
  return jsonb_build_object('ok',true,'operation',op,'user_id',r.user_id,'provision_id',r.provision_id,'identifier',login);
 end $$;
 -- Native completion is separately proved by the existing canonical first-use ledger and Auth marker.
@@ -97,5 +103,37 @@ begin
  update naxa_control_private.activation_v2 set state='review' where operation=p_operation and state='rotating';return found;
 end $$;
 revoke all on function naxa_control_private.activation_v2_alias_guard(),naxa_control_private.activation_v2_issue(uuid,uuid,uuid,text),naxa_control_private.activation_v2_exchange(text,text,text),naxa_control_private.activation_v2_reserve(text,text),naxa_control_private.activation_v2_finish(uuid),naxa_control_private.activation_v2_review(uuid) from public,anon,authenticated,service_role;
+-- Serialize with canonical native first-use reservation; legacy routes cannot consume a V2 enrollment.
+create function naxa_control_private.activation_v2_native_guard() returns trigger language plpgsql security definer set search_path=pg_catalog as $$
+begin
+ if exists(select 1 from naxa_control_private.activation_v2 v where v.app_code='grillad' and v.provision_id=new.request_id and (v.state<>'rotating' or v.operation is distinct from new.attempt or v.user_id is distinct from new.user_id)) then raise exception 'V2_NATIVE_ROTATION_DENIED' using errcode='42501';end if;
+ return new;
+end $$;
+create trigger activation_v2_native_guard before insert on grillad_private.first_use_rotation for each row execute function naxa_control_private.activation_v2_native_guard();
+create function naxa_control_private.activation_v2_reset_guard() returns trigger language plpgsql security definer set search_path=pg_catalog as $$
+begin
+ if new.app_code='grillad' and exists(select 1 from naxa_control_private.activation_v2 v where v.app_code='grillad' and v.provision_id=new.provision_id) then raise exception 'V2_LEGACY_RESET_DENIED' using errcode='42501';end if;
+ return new;
+end $$;
+create trigger activation_v2_reset_guard before insert on naxa_control_private.client_access_reset for each row execute function naxa_control_private.activation_v2_reset_guard();
+revoke all on function naxa_control_private.activation_v2_native_guard(),naxa_control_private.activation_v2_reset_guard() from public,anon,authenticated,service_role;
+CREATE OR REPLACE FUNCTION grillad_private.first_use_ready(p_user uuid, p_session uuid, p_bound boolean)
+ RETURNS boolean
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'pg_catalog'
+AS $function$
+declare m jsonb; rid uuid; completed timestamptz; ctx jsonb;
+begin
+ select raw_app_meta_data into m from auth.users where id=p_user;
+ if not found then return false;end if;
+ select id into rid from naxa_control_private.client_provision_requests where target_user=p_user and state='complete' limit 1;
+ if rid is null then return not(coalesce(m->'grillad_internal'='true'::jsonb,false) and m ? 'control_client_request'); end if;
+ if exists(select 1 from naxa_control_private.activation_v2 v where v.app_code='grillad' and v.user_id=p_user and v.state<>'complete') then return false;end if;
+ ctx:=grillad_private.first_use_context(p_user,rid);
+ if ctx->>'state' is distinct from 'complete' or m->>'grillad_first_use_attempt' is distinct from ctx->>'attempt' or m->'must_change_password' is distinct from 'false'::jsonb then return false;end if;
+ select completed_at into completed from grillad_private.first_use_rotation where request_id=rid and user_id=p_user;
+ return exists(select 1 from auth.sessions s where s.id=p_session and s.user_id=p_user and s.created_at>=completed and (s.not_after is null or s.not_after>now()) and (not p_bound or s.tag='famille:grillad'));
+end $function$;
 -- No external RPC or service grants until native gate and role isolation pass.
 commit;
