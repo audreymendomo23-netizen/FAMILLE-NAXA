@@ -5,6 +5,7 @@ fixture=$(base64 -w0 "$RUNNER_TEMP/loyable-native-fixture.json")
 cert=$(base64 -w0 "$RUNNER_TEMP/loyable-native.crt")
 bash docs/loyable/qualification/n1-auth/prepare-native-build.sh
 gradle_args=(--no-daemon -Pandroid.enableAdditionalTestOutput=true)
+if [[ "${LOYABLE_NAV3_PROJECT:-}" == "1" ]]; then gradle_args+=(-p "$PWD/apps/android/loyable-navigation3"); fi
 if test -f "$RUNNER_TEMP/loyable-central-alternate"; then gradle_args+=(-I "$PWD/docs/loyable/qualification/n1-auth/central-alternate.init.gradle"); fi
 result=0
 gradle "${gradle_args[@]}" :loyable:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.loyable.RealNativeJourneysTest" "-Pandroid.testInstrumentationRunnerArguments.loyableFixture=$fixture" "-Pandroid.testInstrumentationRunnerArguments.loyableCert=$cert" || result=$?

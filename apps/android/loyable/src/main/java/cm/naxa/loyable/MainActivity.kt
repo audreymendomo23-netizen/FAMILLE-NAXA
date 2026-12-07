@@ -456,20 +456,7 @@ internal const val LOYABLE_LOGIN_PHOTO="images/editorial/dec02/photo-15.jpg"
  }else if(!interactive){
   Image(bitmap=decodedPhoto,contentDescription=description,modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(MaterialTheme.shapes.large).testTag("living-photo-"+asset),contentScale=ContentScale.Crop)
  }else{
-  var expanded by remember(asset){mutableStateOf(false)}
-  LaunchedEffect(active){if(!active)expanded=false}
-  BackHandler(enabled=expanded&&active){expanded=false}
-  val openLabel=when(locale){"en"->"Enlarge photo";"ar"->"تكبير الصورة";"ff-CM"->"Ƴellit natal";else->"Agrandir la photo"}
-  val closeLabel=when(locale){"en"->"Close photo";"ar"->"إغلاق الصورة";"ff-CM"->"Uddu natal";else->"Fermer la photo"}
-  SharedTransitionLayout(Modifier.fillMaxWidth()){
-   AnimatedContent(targetState=expanded,label="living-photo-detail"){detail->
-    val ratio=if(detail)(decodedPhoto.width.toFloat()/decodedPhoto.height.toFloat()).coerceIn(.75f,1.8f) else 16f/9f
-    Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
-     Image(bitmap=decodedPhoto,contentDescription=description,modifier=Modifier.fillMaxWidth().sharedElement(rememberSharedContentState(asset),animatedVisibilityScope=this@AnimatedContent).aspectRatio(ratio).clip(MaterialTheme.shapes.large).clickable(onClickLabel=if(detail)closeLabel else openLabel){expanded=!detail}.testTag(if(detail)"living-photo-detail" else "living-photo-"+asset),contentScale=if(detail)ContentScale.Fit else ContentScale.Crop)
-     if(detail)TextButton(onClick={expanded=false},modifier=Modifier.testTag("living-photo-close")){Text(closeLabel)}
-    }
-   }
-  }
+  LivingPhotoNavigator(decodedPhoto,asset,description,locale,active)
  }
  if(showCaption&&decodedPhoto!=null)Text(description,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 }
