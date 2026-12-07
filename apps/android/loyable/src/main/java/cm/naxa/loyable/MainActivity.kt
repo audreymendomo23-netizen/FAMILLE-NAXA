@@ -9,7 +9,15 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
+import androidx.activity.enableEdgeToEdge
+import androidx.core.view.WindowCompat
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import kotlinx.coroutines.flow.collect
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -63,7 +71,7 @@ class MainActivity:ComponentActivity(){
  private fun acceptLink(value:android.content.Intent){
   if(value.action==android.content.Intent.ACTION_VIEW){incomingTenantEntry=value.dataString?.takeIf{TenantEntry.isEntry(it)||ReferralEntry.parse(it)!=null};setIntent(android.content.Intent(android.content.Intent.ACTION_MAIN))}
  }
- override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);acceptLink(intent);setContent{LoyableEntry(lockGeneration,incomingTenantEntry){incomingTenantEntry=null}}}
+ override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);enableEdgeToEdge();acceptLink(intent);setContent{LoyableEntry(lockGeneration,incomingTenantEntry){incomingTenantEntry=null}}}
  override fun onNewIntent(intent:android.content.Intent){super.onNewIntent(intent);acceptLink(intent)}
  override fun onStop(){lockGeneration++;super.onStop()}
 }
@@ -103,6 +111,9 @@ class MainActivity:ComponentActivity(){
  var session by remember{mutableStateOf<NativeSession?>(null)}
  var assistantOpen by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(false)}
  var selectedNav by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
+ var backProgress by remember(session?.org,session?.member,session?.device,lockGeneration){mutableFloatStateOf(0f)}
+ var backDirection by remember{mutableIntStateOf(1)}
+ val drawerState=rememberDrawerState(DrawerValue.Closed)
  val roleNav=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
  var busy by remember{mutableStateOf(true)}
  var message by remember{mutableStateOf("")}
@@ -135,15 +146,33 @@ class MainActivity:ComponentActivity(){
  val entryScroll=rememberScrollState()
  val focusManager=LocalFocusManager.current
  fun navigateLiving(target:Int){if(target!=selectedNav){focusManager.clearFocus(force=true);selectedNav=target}}
- BackHandler(enabled=roleNav&&selectedNav!=0){navigateLiving(0)}
+ LaunchedEffect(roleNav){if(!roleNav&&drawerState.isOpen)drawerState.snapTo(DrawerValue.Closed)}
+ PredictiveBackHandler(enabled=roleNav&&selectedNav!=0&&!drawerState.isOpen&&!assistantOpen){events->
+  try{events.collect{event->backProgress=event.progress.coerceIn(0f,1f);backDirection=if(event.swipeEdge==0)1 else -1};navigateLiving(0)}
+  finally{backProgress=0f}
+ }
  LaunchedEffect(roleNav,selectedNav){if(roleNav)entryScroll.scrollTo(0)}
  LaunchedEffect(roleNav,landlordFocus,referralFocus){if(roleNav){val target=if(session?.role=="tenant"&&landlordFocus!=null)1 else if(session?.role=="owner"&&referralFocus.isNotBlank())4 else null;if(target!=null)navigateLiving(target)}}
- val colors=if(dark)LoyableDark else LoyableLight
- CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().imePadding().verticalScroll(entryScroll).padding(start=16.dp,end=16.dp,top=20.dp,bottom=if(roleNav)148.dp else if(session?.role=="owner")88.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
+ var dynamic by remember{mutableStateOf(context.getSharedPreferences("loyable_locale",0).getBoolean("dynamic_colors",true))}
+ LaunchedEffect(dynamic){context.getSharedPreferences("loyable_locale",0).edit().putBoolean("dynamic_colors",dynamic).apply()}
+ val colors=if(dynamic&&android.os.Build.VERSION.SDK_INT>=31){if(dark)dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)}else if(dark)LoyableDark else LoyableLight
+ SideEffect{val window=(context as android.app.Activity).window;val controller=WindowCompat.getInsetsController(window,window.decorView);controller.isAppearanceLightStatusBars=!dark;controller.isAppearanceLightNavigationBars=!dark}
+ CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){
+ ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=roleNav&&drawerState.isOpen,drawerContent={
+  if(roleNav)ModalDrawerSheet(drawerState=drawerState){
+   Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+    Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(172.dp).height(44.dp),contentScale=ContentScale.Fit)
+    val labels=loyableNavLabels(session!!.role,locale)
+    labels.forEachIndexed{i,label->NavigationDrawerItem(label={Text(label)},selected=selectedNav==i,onClick={navigateLiving(i);scope.launch{drawerState.close()}},modifier=Modifier.testTag("living-drawer-"+i),icon={LoyableNavIcon(i)})}
+   }
+  }
+ }){
+ Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).then(if(roleNav)Modifier else Modifier.navigationBarsPadding()).imePadding().verticalScroll(entryScroll).padding(start=16.dp,end=16.dp,top=20.dp,bottom=if(roleNav)148.dp else if(session?.role=="owner")88.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
  val s=session
  LoyableModule {
  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
-  Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(172.dp).height(44.dp),contentScale=ContentScale.Fit)
+  if(roleNav)IconButton(onClick={scope.launch{drawerState.open()}},modifier=Modifier.testTag("living-drawer-open").semantics{contentDescription=when(locale){"en"->"Open navigation menu";"ar"->"افتح القائمة";"ff-CM"->"Uddit dosol";else->"Ouvrir le menu"}}){Text("☰",style=MaterialTheme.typography.titleLarge)}
+  Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.weight(1f,fill=false).width(172.dp).height(44.dp),contentScale=ContentScale.Fit)
   Row(verticalAlignment=Alignment.CenterVertically){
    TextButton(onClick={dark=!dark}){Text(if(dark)"☀" else "☾")}
    LoyableLanguageMenu(locale){locale=it;message=""}
@@ -214,11 +243,12 @@ class MainActivity:ComponentActivity(){
   val owner=s.role=="owner"
   val propertyState=remember(localScope(s),lockGeneration){PropertyWorkspaceState()}
   val tenantState=remember(localScope(s),lockGeneration){TenantDossierReadState()}
-  LivingRouteHost(selectedNav){
+  LivingRouteHost(selectedNav,backProgress,backDirection){
   key("living-home:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(0,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LoyableRoleHero(s.role,locale,f.getValue(s.role))
     if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)} else LoyableModule{TenantDossierSummary(tenantState,locale)}
+    LoyableModule{LivingQuickActions(owner,locale,onNavigate={navigateLiving(it)})}
     LoyableModule{LoyableTransverse(api,s,locale,LivingSections.homeTransverse,false)}
    }
   }
@@ -263,7 +293,10 @@ class MainActivity:ComponentActivity(){
      LoyableModule{BillingPanel(api,s,legacyLocale,referralFocus)}
      LoyableModule{OwnerAccounts(api,s,legacyLocale)}
     }
-    LoyableModule{LoyableTransverse(api,s,locale,LivingSections.profileTransverse,true)}
+    LoyableModule{
+     if(android.os.Build.VERSION.SDK_INT>=31)Row(verticalAlignment=Alignment.CenterVertically){Text(when(locale){"en"->"Wallpaper colors";"ar"->"ألوان الخلفية";"ff-CM"->"Noone natal";else->"Couleurs du fond d’écran"},modifier=Modifier.weight(1f));Switch(checked=dynamic,onCheckedChange={dynamic=it})}
+     LoyableTransverse(api,s,locale,LivingSections.profileTransverse,true)
+    }
    }
   }
   }
@@ -283,17 +316,22 @@ class MainActivity:ComponentActivity(){
  if(s!=null&&(!roleNav||selectedNav==4))TextButton(onClick={if(!busy){busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){runCatching{api.transverse(s,"n6_push_unregister")};vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
  if(s!=null&&message.isNotEmpty())Text(message)
  }
- if(roleNav){Surface(modifier=Modifier.align(Alignment.BottomCenter).widthIn(max=920.dp).fillMaxWidth().navigationBarsPadding(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){NavigationBar(containerColor=MaterialTheme.colorScheme.surface,windowInsets=WindowInsets(0,0,0,0)){val labels=loyableNavLabels(session!!.role,locale);labels.forEachIndexed{i,label->NavigationBarItem(modifier=Modifier.testTag("living-nav-"+i),selected=selectedNav==i,onClick={navigateLiving(i)},icon={LoyableNavIcon(i)},label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}}}}
+ if(roleNav){Surface(modifier=Modifier.align(Alignment.BottomCenter).widthIn(max=920.dp).fillMaxWidth().navigationBarsPadding(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){NavigationBar(containerColor=MaterialTheme.colorScheme.surface,windowInsets=WindowInsets(0,0,0,0)){val labels=loyableNavLabels(session!!.role,locale);labels.take(4).forEachIndexed{i,label->NavigationBarItem(modifier=Modifier.testTag("living-nav-"+i),selected=selectedNav==i,onClick={navigateLiving(i)},icon={LoyableNavIcon(i)},label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}}}}
  val assistantOwner=session?.takeIf{it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
  if(assistantOwner!=null){val label=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"};OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=16.dp,bottom=if(roleNav)96.dp else 16.dp).semantics{contentDescription=label},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})};if(assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(label,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}}
- }}}}}
+ }}}}}}
 
 // Keep in-memory form state during tab switches; only the selected route is measured and placed.
-@Composable private fun LivingRouteHost(selected:Int,content:@Composable ()->Unit){
+@Composable private fun LivingRouteHost(selected:Int,progress:Float,direction:Int,content:@Composable ()->Unit){
+ val visualProgress by animateFloatAsState(progress,animationSpec=spring(stiffness=Spring.StiffnessMediumLow),label="predictive-back")
  Layout(content=content,modifier=Modifier.fillMaxWidth()){measurables,constraints->
   check(measurables.size==5)
   val active=measurables[selected].measure(constraints.copy(minHeight=0))
-  layout(active.width,active.height){active.placeRelative(0,0)}
+  val preview=if(selected!=0&&visualProgress>0.001f)measurables[0].measure(constraints.copy(minHeight=0)) else null
+  layout(active.width,active.height){
+   preview?.placeRelative(0,0)
+   active.placeRelativeWithLayer(0,0){translationX=direction*active.width*visualProgress*.80f;scaleX=1f-.08f*visualProgress;scaleY=scaleX;alpha=1f-.10f*visualProgress;clip=true}
+  }
  }
 }
 private fun Modifier.livingRouteSemantics(index:Int,selected:Int):Modifier =
@@ -383,7 +421,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
 @Composable private fun LoyableRoleHero(role:String,locale:String,title:String){
  var entered by remember(role){mutableStateOf(false)}
  LaunchedEffect(role){entered=true}
- val opacity by animateFloatAsState(if(entered)1f else 0f,animationSpec=tween(280),label="loyable-hero")
+ val opacity by animateFloatAsState(if(entered)1f else 0f,animationSpec=spring(dampingRatio=Spring.DampingRatioNoBouncy,stiffness=Spring.StiffnessMediumLow),label="loyable-hero")
  val owner=role=="owner"
  val subtitle=when(locale){
   "en"->if(owner)"Your property portfolio, in your hands." else "Your home and rental life, in one place."
@@ -409,6 +447,24 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
    2->{line(.24f,.12f,.76f,.12f);line(.76f,.12f,.76f,.88f);line(.76f,.88f,.24f,.88f);line(.24f,.88f,.24f,.12f);listOf(.33f,.5f,.67f).forEach{y->line(.36f,y,.64f,y)}}
    4->{drawCircle(color,radius=w*.16f,center=Offset(w*.5f,h*.28f),style=androidx.compose.ui.graphics.drawscope.Stroke(width=stroke));line(.2f,.86f,.2f,.7f);line(.2f,.7f,.5f,.56f);line(.5f,.56f,.8f,.7f);line(.8f,.7f,.8f,.86f);line(.2f,.86f,.8f,.86f)}
    else->{listOf(.24f,.5f,.76f).forEach{y->drawCircle(color,radius=stroke,center=Offset(w*.2f,h*y));line(.35f,y,.85f,y)}}
+  }
+ }
+}
+
+@Composable private fun LivingQuickActions(owner:Boolean,locale:String,onNavigate:(Int)->Unit){
+ val labels=when(locale){
+  "en"->if(owner)listOf("Receipts and expenses","Properties") else listOf("Rent","My home","Report a problem")
+  "ar"->if(owner)listOf("الإيصالات والمصروفات","العقارات") else listOf("الإيجار","مسكني","الإبلاغ عن مشكلة")
+  "ff-CM"->if(owner)listOf("Seedeeji e ceede","Cuudi") else listOf("Njoɓdi","Suudu am","Ɗaɓɓitanɗe")
+  else->if(owner)listOf("Quittances et dépenses","Patrimoine") else listOf("Mes loyers","Mon logement","Signalement")
+ }
+ Text(when(locale){"en"->"Quick access";"ar"->"وصول سريع";"ff-CM"->"Naatgol yaawngol";else->"Accès rapides"},style=MaterialTheme.typography.titleLarge)
+ Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+  labels.forEachIndexed{i,label->
+   val interaction=remember{MutableInteractionSource()}
+   val pressed by interaction.collectIsPressedAsState()
+   val scale by animateFloatAsState(if(pressed).97f else 1f,spring(dampingRatio=Spring.DampingRatioMediumBouncy),label="quick-action")
+   FilledTonalButton(onClick={onNavigate(if(i==0)2 else if(i==1)1 else 3)},interactionSource=interaction,modifier=Modifier.fillMaxWidth().graphicsLayer{scaleX=scale;scaleY=scale}){Text(label)}
   }
  }
 }

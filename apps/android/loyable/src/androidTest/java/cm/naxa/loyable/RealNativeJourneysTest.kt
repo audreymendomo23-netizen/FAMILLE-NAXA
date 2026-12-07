@@ -319,6 +319,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.waitForIdle()
   rule.onNodeWithTag("living-nav-0").assertHasClickAction()
   rule.onNodeWithTag("living-nav-1").assertHasClickAction()
+  rule.onNodeWithTag("living-nav-4").assertDoesNotExist()
+  rule.onNodeWithTag("living-drawer-open").assertHasClickAction()
   // Require the exact role-specific bundled bitmap to be decoded, not just the hero container.
   val photoAsset=if(role=="owner")"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg"
   rule.waitUntil(30000){rule.onAllNodesWithTag("living-photo-"+photoAsset, useUnmergedTree=true).fetchSemanticsNodes().size==1}
@@ -326,7 +328,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   // No screenshot of login, PIN, temporary passwords or provisioned access codes.
   captureLivingPng("dashboard-"+role+".png")
   for(destination in listOf(1,2,3,4,0)){
-   rule.onNodeWithTag("living-nav-"+destination).performClick()
+   if(destination==4){rule.onNodeWithTag("living-drawer-open").performClick();rule.waitForIdle();rule.onNodeWithTag("living-drawer-4").performClick()}else rule.onNodeWithTag("living-nav-"+destination).performClick()
    rule.waitForIdle()
    rule.onNodeWithTag("living-route-"+destination).assertIsDisplayed()
    (0..4).filter{it!=destination}.forEach{other->rule.onNodeWithTag("living-route-"+other).assertIsNotDisplayed()}
