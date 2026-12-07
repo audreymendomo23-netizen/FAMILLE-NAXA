@@ -1,4 +1,4 @@
-name: GRILLAD — targeted existing real daily and attendance qualification
+name: GRILLAD — targeted real team assignment and offline replay qualification
 on:
   push:
     branches: [work/grillad-foundation-20261127]
@@ -16,7 +16,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [read-models, attendance-review]
+        suite: [team-assignment, resilience]
+    env:
+      GRILLAD_LOCAL_TEAM_FIXTURE: ${{ matrix.suite == 'team-assignment' && '1' || '0' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
