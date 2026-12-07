@@ -1065,3 +1065,7 @@ Référence B1 47713352253 8/8 SUCCESS. Le mandat de réutilisation ne dispense 
 
 ### 72.24 — maintien B1 et priorisation du chemin critique
 47713352253 recontrôlé 8/8 SUCCESS. Aucun nouveau code, transfert ni rejeu COTIZ ; conserver le candidat existant. Échéance native au retour de veille, postflight SQL complémentaire, cible hébergée et DRAW officiel restent ouverts. Réutilisation inter-applications conditionnée aux portes B1 puis B2/DRAW, aucune dérogation ou activation anticipée. Registre strict 48 lots 0 V/42 J/6 R inchangé. Aucun déploiement ni migration.
+
+
+### 72.25 — maintien de la référence qualifiée et des portes métier
+47713352253 recontrôlé 8/8 SUCCESS terminal. Aucun nouveau delta ou rejeu. Les réserves expiration QR native au retour de veille, postflight SQL, qualification cible et DRAW officiel restent ouvertes ; aucune réutilisation inter-applications anticipée avant portes B1/B2. Registre 48 lots 0 V/42 J/6 R inchangé, aucune migration, activation ou production.
