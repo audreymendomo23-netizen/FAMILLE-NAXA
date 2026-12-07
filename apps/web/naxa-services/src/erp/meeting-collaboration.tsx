@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from "react";
-import {privateRequest} from "./private-request";
+import {privateRequest,privateRequestDeadline} from "./private-request";
 import {MeetingMediaPanel} from "./meeting-media-panel";
 const MEDIA_CANDIDATE_ENABLED=import.meta.env.VITE_NS_MEETING_MEDIA_ENABLED==="true";
 import type {WebAuthAccount} from "../auth/session";
@@ -32,11 +32,11 @@ function ScopedMeetingCollaboration({account,meetingId,host,authEndpoint,anonKey
   if(running.current||!active.current||document.visibilityState==="hidden"||!scope||scope.signal.aborted)return;running.current=true;
   try{
    const filter="meeting_id=eq."+encodeURIComponent(meetingId);
-   const [p,c,r,rec]=await Promise.all([req<Participant[]>("rpc/ns_meeting_participants",{p_id:meetingId}),req<Chat[]>("ns_meeting_chat?select=id,member_id,message,created_at&"+filter+"&order=created_at.desc,id.desc&limit=100"),req<Reaction[]>("ns_meeting_reactions?select=id,member_id,reaction&"+filter+"&order=created_at.desc&limit=20"),req<Recording[]>("ns_meeting_recording_requests?select=id,status,display_name&"+filter+"&order=requested_at.desc&limit=20")]);
+   const [p,c,r,rec]=await privateRequestDeadline(scope,Promise.all([req<Participant[]>("rpc/ns_meeting_participants",{p_id:meetingId}),req<Chat[]>("ns_meeting_chat?select=id,member_id,message,created_at&"+filter+"&order=created_at.desc,id.desc&limit=100"),req<Reaction[]>("ns_meeting_reactions?select=id,member_id,reaction&"+filter+"&order=created_at.desc&limit=20"),req<Recording[]>("ns_meeting_recording_requests?select=id,status,display_name&"+filter+"&order=requested_at.desc&limit=20")]),4000);
    if(!active.current||scope.signal.aborted||controller.current!==scope)return;
    if(!p.some(x=>x.member_id===account.member_id)){setPeople([]);setChat([]);setRecent([]);setRecordings([]);setReady(false);unavailable.current();return;}
    setPeople(p);setChat(c.reverse());setRecent(r);setRecordings(rec);setReady(true);setError(false);
-  }catch{if(active.current&&controller.current===scope&&!scope.signal.aborted){setReady(false);setPeople([]);setChat([]);setRecent([]);setRecordings([]);setError(true);}}finally{running.current=false;}
+  }catch{if(active.current&&controller.current===scope&&document.visibilityState!=="hidden"){setReady(false);setPeople([]);setChat([]);setRecent([]);setRecordings([]);setError(true);if(scope.signal.aborted){controller.current=new AbortController();setBusy(false);}}}finally{running.current=false;}
  }
  useEffect(()=>{
   active.current=true;controller.current=new AbortController();void refresh();

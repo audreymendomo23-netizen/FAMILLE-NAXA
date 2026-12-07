@@ -17,3 +17,13 @@ export async function privateRequest<T>(signal:AbortSignal|undefined,isCurrent:(
  assertPrivateRequestCurrent(signal,isCurrent);
  return result;
 }
+
+/** Bound an authorization refresh even when token acquisition or a transport ignores abort.
+ * A timeout invalidates the supplied scope; callers must discard its state.
+ */
+export async function privateRequestDeadline<T>(scope:AbortController,pending:Promise<T>,ms:number):Promise<T>{
+ let timer:ReturnType<typeof setTimeout>|undefined;
+ try{
+  return await Promise.race([pending,new Promise<never>((_,reject)=>{timer=setTimeout(()=>{reject(Error("PRIVATE_REQUEST_TIMEOUT"));scope.abort();},ms);})]);
+ }finally{if(timer!==undefined)clearTimeout(timer);}
+}
