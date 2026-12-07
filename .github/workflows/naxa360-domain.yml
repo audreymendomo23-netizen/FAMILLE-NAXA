@@ -201,3 +201,29 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.sql -f apps/naxa360/db/collect-reference.sql
       - run: node apps/naxa360/collect/collect-reference.test.mjs
       - run: N360_BROWSER_MODULES="$RUNNER_TEMP/n360-browser" node apps/naxa360/collect/collect-browser.test.mjs
+  crm-reference:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: disposable-ci-only
+          POSTGRES_DB: naxa360_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d naxa360_test"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: disposable-ci-only
+      PGDATABASE: naxa360_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.sql -f apps/naxa360/db/session-directory-reference.sql -f apps/naxa360/db/session-directory-fixture.sql -f apps/naxa360/db/crm-pipeline-reference.sql
+      - run: node apps/naxa360/crm/pipeline-http-reference.test.mjs
