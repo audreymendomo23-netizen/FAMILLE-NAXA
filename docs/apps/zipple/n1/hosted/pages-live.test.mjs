@@ -30,6 +30,7 @@ test("public Pages UI and exact-origin CORS",async()=>{
   await page.getByRole("button",{name:"FR",exact:true}).click();
   await page.getByRole("button",{name:"Thème",exact:true}).click();
   assert.equal(await page.locator("main").getAttribute("data-theme"),"dark");
+  assert.equal(await page.locator("main").evaluate(e=>getComputedStyle(e).getPropertyValue("--zipple-navy").trim()),"#142744");
   assert.equal(await page.locator('main[data-view="login"]>article>img.brand').getAttribute("src"),"/zipple-logo.jpg");
   await page.locator('main[data-view="login"]>article>img.brand').evaluate(async img=>{await img.decode()});
   const scene=page.locator(".zipple-restaurant-scene");
