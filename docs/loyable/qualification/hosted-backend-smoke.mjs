@@ -14,6 +14,10 @@ const cases=mode==="edge"?[
  ["foreign-app",edge,{app_code:"invalid-app",device,action:"n5_marketplace_public",input:{limit:1}},403],
  ["private-anonymous",edge,{app_code:"loyable",device,action:"property_workspace",operation:"n6_notification_list",input:{}},401],
  ["avatar-anonymous",edge,{app_code:"loyable",device,action:"property_workspace",operation:"owner_profile_get",input:{}},401],
+ ["tenant-avatar-read-anonymous",edge,{app_code:"loyable",device,action:"property_workspace",operation:"tenant_profile_get",input:{}},401],
+ ["tenant-avatar-write-anonymous",edge,{app_code:"loyable",device,action:"property_workspace",operation:"tenant_profile_put",input:{}},401],
+ ["tenant-avatar-delete-anonymous",edge,{app_code:"loyable",device,action:"property_workspace",operation:"tenant_profile_delete",input:{}},401],
+ ["operator-sticker-anonymous",edge,{app_code:"loyable",device,action:"operator_sticker_status",identifier:"LY-TEST0000"},401],
  ["billing-anonymous",edge,{app_code:"loyable",device,action:"billing_status"},401],
  ["free-activation-anonymous",edge,{app_code:"loyable",device,action:"billing_enable_free"},401],
  ["invalid-request",edge,{},403]

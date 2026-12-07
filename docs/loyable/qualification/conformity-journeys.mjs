@@ -89,4 +89,4 @@ try{
   assert.equal(calls.filter(a=>a==="operator_sticker_status").length,4);
  }finally{await cx.close()}});
 }finally{await browser.close();await writeFile(out+"/journeys.json",JSON.stringify({revision:process.env.GITHUB_SHA??"local",scope:"synthetic gateway; real browser, user clicks, actual downloaded files; no real role, subscription, backend or hosted proof",results},null,2))}
-assert.equal(results.length,17);assert.equal(results.filter(x=>x.status==="FAIL").length,0,"Functional discovery/exports remain nonconforming");
+assert.equal(results.length,19);assert.equal(results.filter(x=>x.status==="FAIL").length,0,"Functional discovery/exports remain nonconforming");
