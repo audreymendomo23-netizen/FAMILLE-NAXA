@@ -38,12 +38,22 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Install isolated compile SDK 36
+      - name: Verify or install isolated stable compile SDK 36
         run: |
           set -euo pipefail
-          sdkmanager --install 'platforms;android-36'
-          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          test -d "$sdk"
+          if ! test -f "$sdk/platforms/android-36/android.jar"; then
+            manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+            if ! test -x "$manager"; then
+              manager="$(find "$sdk/cmdline-tools" -type f -name sdkmanager -executable | sort -V | tail -1)"
+            fi
+            test -x "$manager"
+            "$manager" --sdk_root="$sdk" --install 'platforms;android-36'
+          fi
+          test -f "$sdk/platforms/android-36/android.jar"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
@@ -143,12 +153,22 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Install isolated compile SDK 36
+      - name: Verify or install isolated stable compile SDK 36
         run: |
           set -euo pipefail
-          sdkmanager --install 'platforms;android-36'
-          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          test -d "$sdk"
+          if ! test -f "$sdk/platforms/android-36/android.jar"; then
+            manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+            if ! test -x "$manager"; then
+              manager="$(find "$sdk/cmdline-tools" -type f -name sdkmanager -executable | sort -V | tail -1)"
+            fi
+            test -x "$manager"
+            "$manager" --sdk_root="$sdk" --install 'platforms;android-36'
+          fi
+          test -f "$sdk/platforms/android-36/android.jar"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
