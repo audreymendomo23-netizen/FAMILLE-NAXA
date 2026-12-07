@@ -30,10 +30,17 @@ import androidx.compose.ui.unit.dp
 }
 @Composable internal fun LivingChoice(title:String,selected:Boolean,enabled:Boolean,onSelect:()->Unit,modifier:Modifier=Modifier){
  val c=MaterialTheme.colorScheme
- Surface(modifier,shape=MaterialTheme.shapes.large,color=if(selected)c.primaryContainer else c.surfaceContainerLow,border=BorderStroke(1.dp,if(selected)c.primary else c.outlineVariant)){
-  Row(Modifier.fillMaxWidth().selectable(selected=selected,enabled=enabled,role=Role.RadioButton,onClick=onSelect).heightIn(min=48.dp).padding(horizontal=10.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
+ Surface(modifier.selectable(selected=selected,enabled=enabled,role=Role.RadioButton,onClick=onSelect),shape=MaterialTheme.shapes.large,color=if(selected)c.primaryContainer else c.surfaceContainerLow,border=BorderStroke(1.dp,if(selected)c.primary else c.outlineVariant)){
+  Row(Modifier.fillMaxWidth().heightIn(min=48.dp).padding(horizontal=10.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
    RadioButton(selected=selected,onClick=null,enabled=enabled)
    Text(title,style=MaterialTheme.typography.labelLarge,color=if(selected)c.onPrimaryContainer else c.onSurface,modifier=Modifier.weight(1f))
   }
+ }
+}
+
+@Composable internal fun LivingRecord(modifier:Modifier=Modifier,content:@Composable ColumnScope.()->Unit){
+ val c=MaterialTheme.colorScheme
+ Surface(modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=c.surfaceContainerLow,border=BorderStroke(1.dp,c.outlineVariant)){
+  Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp),content=content)
  }
 }

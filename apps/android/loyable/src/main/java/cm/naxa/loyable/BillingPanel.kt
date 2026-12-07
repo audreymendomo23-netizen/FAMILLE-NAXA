@@ -129,7 +129,7 @@ private val billingCopy=mapOf(
    LivingSectionTitle(when(locale){"en"->"Duration";"ar"->"المدة";"ff-CM"->t[8];else->"Durée"},compact=true)
    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
     LivingChoice(t[8],cadence=="monthly",!busy,{cadence="monthly";requestId=null;intent=null},Modifier.weight(1f))
-    if(annualAmount!=null||cadence=="annual")LivingChoice(t[9],cadence=="annual",!busy&&annualAmount!=null,{cadence="annual";requestId=null;intent=null},Modifier.weight(1f))
+    if(annualAmount!=null||cadence=="annual")LivingChoice(t[9]+" — "+(annualAmount?.let{money(it)}?:t[17]),cadence=="annual",!busy&&annualAmount!=null,{cadence="annual";requestId=null;intent=null},Modifier.weight(1f))
    }
    LivingSectionTitle(when(locale){"en"->"Payment method";"ar"->"طريقة الدفع";"ff-CM"->t[7];else->"Moyen de paiement"},compact=true)
    LivingChoice("Orange Money",channel=="orange_money",!busy,{channel="orange_money";requestId=null;intent=null},Modifier.fillMaxWidth())

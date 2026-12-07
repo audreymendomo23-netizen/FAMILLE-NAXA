@@ -50,7 +50,7 @@ private val accountCopy=mapOf(
   Spacer(Modifier.height(12.dp));Text(t[6],style=MaterialTheme.typography.titleMedium)
   Button(enabled=!busy,onClick={run{rows=withContext(Dispatchers.IO){api.recoveryRequests(session)}}}){Text(t[7])}
   if(rows?.isEmpty()==true)Text(t[13])
-  rows?.forEach{r->TextButton(enabled=!busy,onClick={target=r;note=""}){Text(r.name+" — "+r.login)}}
+  rows?.forEach{r->LivingRecord{TextButton(enabled=!busy,onClick={target=r;note=""},modifier=Modifier.fillMaxWidth()){Text(r.name+" — "+r.login)}}}
   target?.let{r->
    Text(r.name+" — "+r.login);OutlinedTextField(note,{note=it.take(500)},label={Text(t[8])},enabled=!busy,modifier=Modifier.fillMaxWidth())
    Button(enabled=!busy&&note.trim().length>=10,onClick={val verified=note.trim();run{credential=withContext(Dispatchers.IO){api.completeRecovery(session,r,verified)};rows=null;target=null;note=""}}){Text(t[9])}

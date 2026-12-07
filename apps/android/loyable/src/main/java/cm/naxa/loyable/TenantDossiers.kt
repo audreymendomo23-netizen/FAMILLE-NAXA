@@ -33,7 +33,7 @@ internal class TenantDossierReadState {
  Button(enabled=!busy&&!shared.loading.value,onClick={refresh()},modifier=Modifier.testTag("n5-refresh")){Text(t[1])}
  if(showMaintenance&&!shared.error.value){
   LaunchedEffect(rows){if(rows.none{it.optString("lease_id")==selected}){selected="";reports=emptyList()}}
- for(row in rows){val id=row.getString("lease_id");TextButton(enabled=!busy,onClick={selected=id;reports=emptyList();title="";description="";pending="";pendingKey=""},modifier=Modifier.testTag("n5-lease-"+id)){Text(row.getString("landlord")+" — "+row.getString("unit")+" — "+row.getString("starts_on")+" / "+row.getString("ends_on"))}}
+ for(row in rows){val id=row.getString("lease_id");LivingChoice(row.getString("landlord")+" — "+row.getString("unit")+" — "+row.getString("starts_on")+" / "+row.getString("ends_on"),selected==id,!busy,{selected=id;reports=emptyList();title="";description="";pending="";pendingKey=""},Modifier.fillMaxWidth().testTag("n5-lease-"+id))}
  if(selected.isNotEmpty()){
   Button(enabled=!busy,onClick={run{reports=unpack(op("n5_maintenance_list",JSONObject().put("lease_id",selected)))}}){Text(t[2])}
   OutlinedTextField(value=title,onValueChange={title=it.take(120)},enabled=!busy,label={Text(t[3])},modifier=Modifier.testTag("n5-title"))
@@ -42,7 +42,7 @@ internal class TenantDossierReadState {
   Button(enabled=!busy&&title.isNotBlank()&&description.trim().length>=10,onClick={run{val k=org.json.JSONArray(listOf(selected,title.trim(),description.trim(),category,urgency,observed,availability)).toString();if(pendingKey!=k||pending.isEmpty()){pending=UUID.randomUUID().toString();pendingKey=k};op("n5_maintenance_create",JSONObject().put("event_id",pending).put("lease_id",selected).put("title",title.trim()).put("description",description.trim()).put("category",category).put("perceived_urgency",urgency).put("observed_at",observed).put("access_availability",availability));reports=unpack(op("n5_maintenance_list",JSONObject().put("lease_id",selected)));pending="";pendingKey="";title="";description="";category="";urgency="";observed="";availability="";similar=emptyList()}},modifier=Modifier.testTag("n5-send")){Text(t[5])}
   for(row in reports){Text(row.getString("title"));Text(row.getString("description"));Text(when(row.getString("state")){"received"->t[6];"awaiting_landlord_reactivation"->t[7];"qualified"->if(locale=="en")"Qualified" else "Qualifié";"clarification_requested"->if(locale=="en")"Clarification requested" else "Précisions demandées";"assigned"->if(locale=="en")"Assigned" else "Affecté";"in_progress"->if(locale=="en")"In progress" else "En cours";"work_completed"->if(locale=="en")"Work completed" else "Intervention terminée";"rework_requested"->if(locale=="en")"Rework requested" else "Reprise demandée";"closed"->if(locale=="en")"Closed" else "Clôturé";else->t[8]});key(row.getString("id")){MaintenanceFollowup(api,s,locale,row.getString("id"))}}
  }
- }else if(!showMaintenance&&!shared.error.value){rows.forEach{row->Text(row.getString("landlord")+" — "+row.getString("unit")+" — "+row.getString("starts_on")+" / "+row.getString("ends_on"))}}
+ }else if(!showMaintenance&&!shared.error.value){rows.forEach{row->LivingRecord{Text(row.getString("landlord")+" — "+row.getString("unit")+" — "+row.getString("starts_on")+" / "+row.getString("ends_on"))}}}
  if(error||shared.error.value)Text(t[8])
 }
 @Composable internal fun TenantDossierSummary(shared:TenantDossierReadState,locale:String){

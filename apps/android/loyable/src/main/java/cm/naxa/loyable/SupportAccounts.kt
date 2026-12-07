@@ -63,7 +63,7 @@ internal object CentralPolicy{
   Text(t[15],style=MaterialTheme.typography.titleMedium)
   Button(enabled=!busy,onClick={run{rows=withContext(Dispatchers.IO){api.recoveryRequests(s)}}}){Text(t[16])}
   if(rows?.isEmpty()==true)Text(t[18])
-  rows?.forEach{r->TextButton(enabled=!busy,onClick={target=r;recoveryNote=""}){Text(r.name+" — "+r.login)}}
+  rows?.forEach{r->LivingRecord{TextButton(enabled=!busy,onClick={target=r;recoveryNote=""},modifier=Modifier.fillMaxWidth()){Text(r.name+" — "+r.login)}}}
   target?.let{r->OutlinedTextField(recoveryNote,{recoveryNote=it.take(500)},label={Text(t[8])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("central-recovery-note"));Button(enabled=!busy&&recoveryNote.trim().length>=10,onClick={val v=recoveryNote;run{credential=withContext(Dispatchers.IO){api.completeRecovery(s,r,v)};rows=null;target=null;recoveryNote=""}}){Text(t[17])}}
  }else{
   Text(t[1])

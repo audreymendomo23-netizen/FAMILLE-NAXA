@@ -47,7 +47,7 @@ private val tenantCopy=mapOf("fr" to listOf("Accès locataires","Nom du locatair
  if(access!=null){Text(t[12]);Text(t[13]);Text(access.getString("login_id"),Modifier.testTag("tenant-login"));Text(access.getString("temporary_password"),Modifier.testTag("tenant-password"));Button(onClick={secret=null}){Text(t[14])}}
  else{
   if(owner){
-   Text(t[2]);s.sites.forEach{p->Row{RadioButton(site==p.id,{site=p.id},modifier=Modifier.testTag("tenant-site-"+p.id),enabled=!busy);Text(p.name)}}
+   Text(t[2]);s.sites.forEach{p->LivingChoice(p.name,site==p.id,!busy,{site=p.id},Modifier.fillMaxWidth().testTag("tenant-site-"+p.id))}
    OutlinedTextField(name,{name=it.take(120)},label={Text(t[1])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("tenant-name"))
    Button(enabled=!busy&&name.isNotBlank()&&site.isNotBlank(),onClick={run("tenant_create",JSONObject().put("display_name",name).put("site_id",site))}){Text(t[3])}
    Text(t[4]);OutlinedTextField(identifier,{identifier=it.uppercase().take(15)},label={Text(t[5])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("tenant-identifier"))

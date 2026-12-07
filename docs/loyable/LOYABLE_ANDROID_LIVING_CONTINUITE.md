@@ -142,3 +142,7 @@ Décision fondateur : étendre la fidélité visuelle de la maquette d'abonnemen
 - Reste : refonte détaillée des listes/formulaires de chaque module et des rôles secondaires, IAM V2 et paiement My NAXA, captures réelles, CI native et APK consolidé. Aucun changement du Web/backend ni production.
 
 - Recette abonnement étendue sur fixture isolée : vérification du titre, décodage photo, durée, opérateurs et montant ; captures subscription-offers.png et subscription-payment.png obligatoires dans la CI Navigation 3. Déclencheur étendu à la branche consolidée sans publication. Qualification non acquise avant résultat CI.
+
+## Convergence UI — passe d'implémentation 2
+- Reprise des sélecteurs métier et des listes de patrimoine, gestion locative avancée, dossiers locataires et sites, B5 marketplace/prestations/maintenance, collaborateurs/support et justificatifs via LivingChoice/LivingRecord. Les actions, identifiants de test, états et conditions de validation historiques sont conservés ; les choix deviennent des surfaces accessibles cliquables, avec indication de sélection. Montant annuel rétabli sur la carte de durée. Aucun changement serveur, paiement, permission ni navigation.
+- Run 47924606413 sur e6362669 observé en cours (build et native-real-auth). La qualification du nouveau commit reste distincte ; ne pas transférer les résultats d'un SHA à l'autre. Tous les formulaires et rôles secondaires ne sont pas encore traités. Pas d'APK commercial.
