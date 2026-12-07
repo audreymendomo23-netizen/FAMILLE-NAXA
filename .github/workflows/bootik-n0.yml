@@ -189,10 +189,21 @@ jobs:
             adb shell am instrument -w -r cm.naxa.bootik.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/bootik-instrumentation.txt
             grep -Eq 'OK \([1-9][0-9]* tests?\)' /tmp/bootik-instrumentation.txt
             if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' /tmp/bootik-instrumentation.txt; then exit 1; fi
+            trap 'adb shell wm size reset; adb shell wm density reset' EXIT
+            for size in 640x1136 1600x1200; do
+              adb shell wm size "$size"
+              adb shell wm density 320
+              adb shell am force-stop cm.naxa.bootik
+              adb shell am instrument -w -r -e class cm.naxa.bootik.AppShellInstrumentedTest#compactAndWideLoginControlsRemainReachable cm.naxa.bootik.test/androidx.test.runner.AndroidJUnitRunner | tee "/tmp/bootik-responsive-$size.txt"
+              grep -Eq 'OK \([1-9][0-9]* tests?\)' "/tmp/bootik-responsive-$size.txt"
+              if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' "/tmp/bootik-responsive-$size.txt"; then exit 1; fi
+            done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bootik-instrumentation-report
-          path: /tmp/bootik-instrumentation.txt
+          path: |
+            /tmp/bootik-instrumentation.txt
+            /tmp/bootik-responsive-*.txt
           if-no-files-found: warn
           retention-days: 2
