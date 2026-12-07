@@ -648,3 +648,7 @@ Contrôle du candidat 5c36edcbb1c1b46f8da87719a5bcf65655739133, campagne 4771423
 
 ### 7 décembre 2026 — fermeture effective des deux écarts de collecte ASR
 [47718308632](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47718308632) sur 2272932 terminal : 34 SUCCESS/2 SKIPPED, zéro échec. Journal audio 146299732318 : préflight EN/FR, silence et traduction audio offline PASS, artefact audio 16016234015 uploadé. Synthèse 146304773261 SUCCESS : 46 ACTION_NOT_CLOSED, 1 SUCCESS, 139 PARTIAL_EVIDENCE, 129 NOT_MAPPED, 0 NOT_OBSERVED. Les deux écarts B1.7-R03 et B3.6-R01 sont fermés en collecte, pas entièrement en métier ; aucune extrapolation live/physique. Tous les marqueurs associés désormais observés sur ce SHA selon synthèse. Aucun changement applicatif, mapping ou rejeu WIDEMEET dans cette passe. Réutilisation de l'ASR et de la collecte existants, pas de reconstruction. FCM réel, cible hébergée et écarts individuels restent ouverts ; aucune activation/migration/production.
+
+
+### 7 décembre 2026 — stratégie de clôture rapide par capitalisation
+Dernière référence 47718308632 sur 2272932 SUCCESS, 34 exécutés/2 ignorés selon synthèse précédente. 1 recette complète/139 partielles/129 non associées ; ne pas confondre couverture et clôture. Préserver les modules chat, SFU, audio, support et collecteur déjà qualifiés ; FCM réel, cible hébergée et conditions métier résiduelles restent ouverts. Pas de transfert vers COTIZ tant que ses portes applicables ne sont pas satisfaites. Aucun code, rejeu, activation ou déploiement dans cette passe.
