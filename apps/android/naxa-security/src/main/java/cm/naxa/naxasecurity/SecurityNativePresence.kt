@@ -9,7 +9,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-internal fun securityNativePresenceSupported(screen:String)=screen in setOf("B4.07","B4.12","B4.13","B5.10")
+internal fun securityNativePresenceSupported(screen:String)=screen in setOf("B4.07","B4.12","B4.13","B5.10","B5.29","B5.33")
 @Composable internal fun SecurityNativePresence(screen:String){
  if(!securityNativePresenceSupported(screen))return
  val context=LocalContext.current
