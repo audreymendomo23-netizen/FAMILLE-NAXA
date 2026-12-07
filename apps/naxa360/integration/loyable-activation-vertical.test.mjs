@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {importLoyableActivationReference} from './loyable-activation-reference.mjs';
+import {createCalculationHandler} from '../api/service.mjs';
+import {createReferenceRepository} from '../api/postgres-reference.mjs';
+import {loadCockpit,createPreviewTransport} from '../bi/cockpit-model.mjs';
+import {signedFixture} from '../api/signed-session-fixture.mjs';
+const sql=(q,role='postgres')=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',env:{...process.env,PGUSER:role},stdio:['ignore','pipe','pipe']}).trim();
+const org='00000000-0000-4000-8000-000000000001',org2='00000000-0000-4000-8000-000000000002',actor='00000000-0000-4000-8000-000000000003';
+const i1='00000000-0000-4000-8000-000000000011',i2='00000000-0000-4000-8000-000000000012',i3='00000000-0000-4000-8000-000000000013',i4='00000000-0000-4000-8000-000000000014';
+const opportunityId=sql("select opportunity_id from naxa360_ref.crm_opportunity_creation where request_id='op-create-1'"),otherOpportunity=sql("select opportunity_id from naxa360_ref.crm_opportunity_creation where request_id='op-create-2'");
+assert.ok(opportunityId&&otherOpportunity);
+sql("create role n360_native_ci login password 'disposable-ci-only'; grant n360_native_import to n360_native_ci; insert into naxa360_ref.membership values('A','n360_native_ci','read'); insert into naxa360_ref.source_authority values('A','P','sale.confirmed','loyable-n2','n360_native_ci',1,true),('A','P','sale.reversed','loyable-n2','n360_native_ci',1,true)");
+sql("insert into n360_ly_sandbox.ly_auth_orgs values ('"+org+"'),('"+org2+"'); insert into n360_ly_sandbox.ly_auth_accounts values('"+actor+"'); insert into n360_ly_sandbox.ly_bill_subscription(org_id) values('"+org+"'),('"+org2+"')");
+function intent(id,organization,status,created,amount){sql("insert into n360_ly_sandbox.ly_bill_intent(id,org_id,actor,request_id,rooms,unit_price,cadence,amount,quantity_revision,channel,created_at,status) values('"+id+"','"+organization+"','"+actor+"','"+id+"',1,1000,'monthly',"+amount+",0,'mtn_momo','"+created+"','"+status+"')")}
+function payment(id,organization,event,amount,at){sql("insert into n360_ly_sandbox.ly_bill_payment(event_id,intent_id,channel,provider_ref,amount,confirmed_at) values('"+event+"','"+id+"','mtn_momo','synthetic-"+event+"',"+amount+",'"+at+"'); insert into n360_ly_sandbox.ly_bill_period values('"+id+"','"+organization+"','"+at+"','2027-01-05',1,"+amount+")")}
+function bind(opp,organization,customer,complete){sql("insert into naxa360_ref.native_sale_binding values('A','"+opp+"','loyable-n2','"+organization+"','"+customer+"','alice','P','n360_native_ci',1,'XAF','"+complete+"','synthetic-complete-history')")}
+const cut1='2026-12-05T12:00:00.000Z',cut2='2026-12-06T00:00:00.000Z';
+const run=(over={})=>importLoyableActivationReference({role:'n360_native_ci',tenantId:'A',opportunityId,asOf:cut1,...over});
+let n=0;async function check(label,f){await f();n++;console.log('PASS',label)}
+await check('unbound opportunity cannot confirm sale',async()=>assert.equal((await run()).status,'FORBIDDEN_OR_UNCONFIGURED'));
+bind(opportunityId,org,'customer1','2026-12-06');
+bind(otherOpportunity,org2,'customer2','2026-12-04');
+intent(i1,org,'pending','2026-12-04',1000);
+await check('declared or pending native intent is not a sale',async()=>{assert.equal((await run()).status,'NO_CONFIRMED_ACTIVATION');assert.equal(sql('select count(*) from naxa360_ref.source_event'),'0')});
+await check('incomplete history fails closed',async()=>assert.equal((await run({opportunityId:otherOpportunity})).status,'DATA_UNAVAILABLE'));
+await check('foreign tenant cannot import',async()=>assert.equal((await run({tenantId:'B'})).status,'FORBIDDEN_OR_UNCONFIGURED'));
+await check('confirmed intent alone is insufficient',async()=>{sql("update n360_ly_sandbox.ly_bill_intent set status='confirmed' where id='"+i1+"'");assert.equal((await run()).status,'SOURCE_CONFLICT')});
+payment(i1,org,'native-first',1000,'2026-12-05T01:00:00Z');
+await check('mismatched native payment amount refused',async()=>{sql("update n360_ly_sandbox.ly_bill_payment set amount=999 where event_id='native-first'");assert.equal((await run()).status,'SOURCE_CONFLICT');sql("update n360_ly_sandbox.ly_bill_payment set amount=1000 where event_id='native-first'")});
+await check('matched payment intent period creates attributed sale',async()=>{const r=await run();assert.equal(r.status,'RECORDED');assert.equal(r.created,true);assert.equal(r.sourceEventId,'native-first');assert.equal(sql("select commercial_id from naxa360_ref.sale_attribution where source_event_id='native-first'"),'alice')});
+await check('concurrent replays never duplicate sale',async()=>{const r=await Promise.all([run(),run()]);assert.ok(r.every(x=>x.created===false));assert.equal(sql('select count(*) from naxa360_ref.source_event'),'1')});
+intent(i2,org,'confirmed','2026-12-05T01:30:00Z',2000);payment(i2,org,'native-renewal',2000,'2026-12-05T02:00:00Z');
+await check('renewal excluded from first activation sales',async()=>{const r=await run();assert.equal(r.renewalCount,1);assert.equal(sql('select count(*) from naxa360_ref.source_event'),'1')});
+await check('source producer cannot change native tables',()=>assert.throws(()=>sql("update n360_ly_sandbox.ly_bill_payment set amount=1",'n360_native_ci'),/permission denied/));
+await check('source authority revoked prevents import even replay',async()=>{sql("update naxa360_ref.source_authority set enabled=false where event_type='sale.confirmed'");assert.equal((await run()).status,'FORBIDDEN_OR_UNCONFIGURED');sql("update naxa360_ref.source_authority set enabled=true where event_type='sale.confirmed'")});
+await check('producer cannot reassign CRM binding',()=>assert.throws(()=>sql("update naxa360_ref.native_sale_binding set commercial_id='bob'",'n360_native_ci'),/permission denied/));
+const periodStart='2026-12-01T00:00:00.000Z',periodEnd='2026-12-05T03:00:00.000Z';
+const project=(cut,known)=>JSON.parse(sql("select naxa360_ref.project_sales('A','P','alice','XAF','"+periodStart+"','"+periodEnd+"','"+cut+"','"+known+"')",'n360_demo_a'));
+sql("grant n360_projection to n360_demo_a; insert into naxa360_ref.subject_grant values ('A','n360_demo_a','alice','{\"productId\":\"P\"}','target','preview'),('A','n360_demo_a','alice','{\"productId\":\"P\"}','commission','preview')");
+sql("insert into naxa360_ref.policy_version(tenant_id,policy_id,version,policy_type,scope,priority,effective,payload,authored_by) values ('A','activation-target',1,'target','{\"productId\":\"P\"}',10,'[2026-01-01,2027-01-01)','{\"target\":2,\"direction\":\"higher\"}','fixture_author'),('A','activation-commission',1,'commission','{\"productId\":\"P\"}',10,'[2026-01-01,2027-01-01)','{\"rateBps\":500,\"currency\":\"XAF\",\"rounding\":\"half_up\"}','fixture_author'); insert into naxa360_ref.publication(tenant_id,policy_id,version) values('A','activation-target',1),('A','activation-commission',1)");
+const known=()=>new Date(sql("select to_char(clock_timestamp() at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"')")).toISOString();
+const k1=known();
+await check('missing projection attestation is not zero',()=>assert.equal(project(cut1,k1).status,'DATA_UNAVAILABLE'));
+function cover(cut,k,label){sql("insert into naxa360_ref.projection_coverage values('A','P','XAF','"+periodStart+"','"+periodEnd+"','"+cut+"','"+k+"','"+label+"'); insert into naxa360_ref.projection_binding values ('A','alice','{\"productId\":\"P\"}','activation-target',1,'target','P','XAF','net_count','"+periodStart+"','"+periodEnd+"','"+cut+"','"+k+"'),('A','alice','{\"productId\":\"P\"}','activation-commission',1,'commission','P','XAF','net_minor','"+periodStart+"','"+periodEnd+"','"+cut+"','"+k+"')")}
+cover(cut1,k1,'activation-before-refund');
+await check('real existing projection counts activation not renewal',()=>{const r=project(cut1,k1);assert.equal(r.netCount,'1');assert.equal(r.netMinor,'1000');assert.deepEqual(r.eventRefs,[['loyable-n2','native-first','sale.confirmed']])});
+sql("update naxa360_ref.identity_session set active=true,expires_at=clock_timestamp()+interval '1 day' where session_id='s-a'");
+const clock=()=>new Date(),{token,authenticate}=signedFixture({subject:'alice',sessionId:'s-a',clock});
+const handler=createCalculationHandler({authenticate,repository:createReferenceRepository({roles:{alice:'n360_demo_a'},projectedFacts:true}),clock});
+const preview=createPreviewTransport({tenantId:'A',getToken:async()=>token(),fetcher:(path,options)=>handler(new Request('https://reference.test'+path,options))});
+const catalog=[{id:'objective',label:'Objectif activation',type:'target',subjectId:'alice',scope:{productId:'P'}},{id:'commission',label:'Commission estimée',type:'commission',subjectId:'alice',scope:{productId:'P'}}];
+const cockpit=asOf=>loadCockpit({catalog,asOf,preview});
+await check('signed cockpit reuses existing objective and commission formulas',async()=>{const r=await cockpit(cut1);assert.equal(r.rows[0].value.achievementBps,'5000');assert.deepEqual(r.rows[1].value,{amountMinor:'50',currency:'XAF'})});
+sql("update n360_ly_sandbox.ly_bill_intent set status='refunded' where id='"+i1+"'; insert into n360_ly_sandbox.ly_bill_refund_event values('native-refund','"+i1+"','synthetic-refund','2026-12-05T15:00:00Z')");
+await check('refund creates one linked reversal not a second sale',async()=>{const r=await run({asOf:cut2});assert.equal(r.reversed,true);assert.equal(r.created,false);assert.equal(sql("select original_event_id from naxa360_ref.source_event where event_type='sale.reversed'"),'native-first');assert.equal((await run({asOf:cut2})).reversed,false)});
+const k2=known();cover(cut2,k2,'activation-after-refund');
+await check('refund net projection and commission corrected',async()=>{const r=project(cut2,k2);assert.equal(r.netCount,'0');assert.equal(r.netMinor,'0');const c=await cockpit(cut2);assert.equal(c.rows[0].value.achievementBps,'0');assert.equal(c.rows[1].value.amountMinor,'0')});
+await check('previous as-of remains reproducible',async()=>{const c=await cockpit(cut1);assert.equal(c.rows[0].value.achievementBps,'5000');assert.equal(c.rows[1].value.amountMinor,'50')});
+intent(i3,org,'confirmed','2026-12-04T01:00:00Z',1000);payment(i3,org,'native-older',1000,'2026-12-04T02:00:00Z');
+await check('late older payment causes explicit conflict, no double activation',async()=>{assert.equal((await run({asOf:cut2})).status,'SOURCE_CONFLICT');assert.equal(sql("select count(*) from naxa360_ref.source_event where event_type='sale.confirmed'"),'1')});
+await check('native sale does not mutate opportunity stage',()=>assert.equal(sql("select stage_id from naxa360_ref.crm_opportunity where opportunity_id='"+opportunityId+"'"),'qualified'));
+await check('no payroll or financial snapshot created by preview',()=>assert.equal(sql('select count(*) from naxa360_ref.calculation_snapshot'),'0'));
+console.log('NAXA360_NATIVE_ACTIVATION_VERTICAL_PASS '+n);

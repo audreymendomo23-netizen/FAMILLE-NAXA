@@ -17,6 +17,8 @@ export async function importLoyableActivationReference({role,tenantId,opportunit
   const finish=async value=>{await db.query('commit');return value};
   const b=await db.json("select coalesce((select to_jsonb(b) from naxa360_ref.native_sale_binding b where tenant_id="+lit(tenantId)+" and opportunity_id="+lit(opportunityId)+"),'null'::jsonb)");
   if(!b)return await finish({status:'FORBIDDEN_OR_UNCONFIGURED'});
+  const authority=await db.json("select to_json(count(*)=2) from naxa360_ref.source_authority where tenant_id="+lit(tenantId)+" and product_id="+lit(b.product_id)+" and source_system="+lit(b.source_system)+" and schema_version="+b.schema_version+" and event_type in ('sale.confirmed','sale.reversed') and producer_login=current_user and enabled");
+  if(!authority)return await finish({status:'FORBIDDEN_OR_UNCONFIGURED'});
   if(date(b.history_complete_through)<asOf)return await finish({status:'DATA_UNAVAILABLE'});
   // First paid subscription, not first currently active intent: refunded history remains in the chronology.
   // Read all intents through the cut, including contradictory rows. Never infer zero from missing data.

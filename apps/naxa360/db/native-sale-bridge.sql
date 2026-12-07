@@ -11,7 +11,7 @@ create table naxa360_ref.native_sale_binding(
  producer_login name not null, schema_version integer not null check(schema_version>0),
  currency text not null check(currency='XAF'), history_complete_through timestamptz not null check(isfinite(history_complete_through)),
  history_evidence_ref text not null check(btrim(history_evidence_ref)<>''),
- primary key(tenant_id,opportunity_id), unique(source_system,native_org_id),
+ primary key(tenant_id,opportunity_id), unique(source_system,native_org_id), unique(tenant_id,source_system,product_id,customer_id),
  foreign key(tenant_id,opportunity_id) references naxa360_ref.crm_opportunity_creation(tenant_id,opportunity_id)
 );
 alter table naxa360_ref.native_sale_binding enable row level security;
