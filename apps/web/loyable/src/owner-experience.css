@@ -570,3 +570,26 @@ html[data-owner-light-phase=relighting] .vp-lamp-glass{animation:vp-lamp-relight
  @keyframes vp-progress-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
 @media(prefers-reduced-motion:reduce){.vp-light-veil,.vp-ambient-bubbles{display:none!important}.vp-lamp-swing,.vp-lamp-glass{animation:none!important}}
+
+/* Owner-only contextual support: reuse the existing NAXA conversation and FAQ. */
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget{position:fixed;right:clamp(12px,2vw,24px);bottom:max(14px,env(safe-area-inset-bottom));z-index:95;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100vw - 24px);color:var(--owner-ink,var(--ink));pointer-events:none}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget>.market-faq-support-launch{pointer-events:auto;display:grid;place-items:center;order:2;width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;background:#153a96;color:#fff;border:1px solid #819ed1;box-shadow:0 4px 18px #0c213744}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget>.market-faq-support-launch svg{width:30px;height:30px}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget>.market-faq-support-panel{pointer-events:auto;position:static;order:1;box-sizing:border-box;width:min(390px,calc(100vw - 24px));max-height:calc(100dvh - 92px);overflow:auto;margin:0;padding:0;border:1px solid var(--owner-border,var(--line));border-radius:14px;background:var(--owner-surface,var(--surface));color:var(--owner-ink,var(--ink));box-shadow:0 12px 36px #0c213744}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget .market-faq-support-panel>header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#153a96;color:white}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget .market-support-heading{display:flex;align-items:center;gap:8px}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget .market-support-close{min-width:44px;min-height:44px;background:transparent;color:white;padding:0;border:1px solid #ffffff80;border-radius:8px}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget .market-support-body{padding:12px;display:grid;gap:12px}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget .vp-support-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget .vp-support-tabs button{min-height:44px;padding:8px;white-space:normal;overflow-wrap:anywhere}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget .vp-support-tabs button[aria-pressed=true]{background:#153a96;color:#fff}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget :is(input,select,textarea){max-width:100%;box-sizing:border-box}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget section{min-width:0}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget summary{padding-block:10px;cursor:pointer;overflow-wrap:anywhere}
+.loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget :focus-visible{outline:2px solid #739bdf;outline-offset:2px}
+
+/* Preserve the full bottom navigation hit area: the chat is docked ABOVE it on phones. */
+@media(max-width:700px){
+ .loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget{bottom:calc(var(--vp-support-nav-height,76px) + 12px)}
+ .loyable-shell:is(.owner-private-shell,.tenant-private-shell) .vp-owner-support-widget>.market-faq-support-panel{max-height:max(100px,calc(100dvh - var(--vp-support-nav-height,76px) - 86px))}
+}
