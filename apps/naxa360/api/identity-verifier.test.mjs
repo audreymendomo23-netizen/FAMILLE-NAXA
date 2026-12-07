@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {generateKeyPairSync,sign} from 'node:crypto';
+import {createIdentityVerifier} from './identity-verifier.mjs';
+const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048});
+const wrong=generateKeyPairSync('rsa',{modulusLength:2048}).privateKey;
+const now=1765000000;let active=true;
+const claims={iss:'https://issuer.example.test',aud:'naxa360',sub:'alice',sid:'s1',iat:now-10,exp:now+60,nbf:now-10};
+const token=(p={},h={},key=privateKey)=>{const a=Buffer.from(JSON.stringify({alg:'RS256',kid:'k1',typ:'JWT',...h})).toString('base64url'),b=Buffer.from(JSON.stringify({...claims,...p})).toString('base64url');return a+'.'+b+'.'+sign('RSA-SHA256',Buffer.from(a+'.'+b),key).toString('base64url')};
+const verify=createIdentityVerifier({issuer:claims.iss,audience:claims.aud,keys:{k1:publicKey.export({type:'spki',format:'pem'})},resolveSession:async q=>({...q,active,tenantId:'A',deviceId:'phone'}),clock:()=>now*1000,maxAgeSeconds:120,clockSkewSeconds:0});
+let n=0;async function check(name,f){await f();n++;console.log('PASS',name)}
+await check('valid signed identity',async()=>assert.deepEqual(await verify(token()),{subject:'alice',actorId:'alice',tenantId:'A',deviceId:'phone',sessionId:'s1'}));
+await check('wrong signing key rejected',async()=>assert.equal(await verify(token({}, {},wrong)),null));
+await check('none algorithm rejected',async()=>assert.equal(await verify(token({},{alg:'none'})),null));
+await check('unknown kid rejected',async()=>assert.equal(await verify(token({},{kid:'k2'})),null));
+await check('token key URL rejected',async()=>assert.equal(await verify(token({},{jku:'https://example.test'})),null));
+await check('wrong issuer rejected',async()=>assert.equal(await verify(token({iss:'other'})),null));
+await check('wrong audience rejected',async()=>assert.equal(await verify(token({aud:'other'})),null));
+await check('audience list supported',async()=>assert.ok(await verify(token({aud:['naxa360','other']}))));
+await check('expired rejected',async()=>assert.equal(await verify(token({exp:now})),null));
+await check('future issued rejected',async()=>assert.equal(await verify(token({iat:now+1})),null));
+await check('not before rejected',async()=>assert.equal(await verify(token({nbf:now+1})),null));
+await check('excess lifetime rejected',async()=>assert.equal(await verify(token({exp:now+1000})),null));
+await check('client claims cannot select tenant or role',async()=>{const p=await verify(token({tenantId:'B',role:'admin',deviceId:'wrong'}));assert.equal(p.tenantId,'A');assert.equal(p.deviceId,'phone');assert.equal(p.role,undefined)});
+await check('revoked session rejected',async()=>{active=false;assert.equal(await verify(token()),null)});
+await check('invalid token rejected',async()=>assert.equal(await verify('invalid'),null));
+console.log('NAXA360_IDENTITY_PASS '+n);

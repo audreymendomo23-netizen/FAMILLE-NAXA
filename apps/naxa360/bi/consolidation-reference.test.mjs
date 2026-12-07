@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {consolidatePerformance} from './consolidation-reference.mjs';
+const nodes=[{tenantId:'A',id:'director',parentId:null},{tenantId:'A',id:'regional',parentId:'director'},{tenantId:'A',id:'team',parentId:'regional'},{tenantId:'A',id:'other',parentId:'director'}];
+const assignments=[{tenantId:'A',unitId:'team',commercialId:'alice'},{tenantId:'A',unitId:'regional',commercialId:'bob'},{tenantId:'A',unitId:'other',commercialId:'carol'}];
+const cohort={productId:'P',currency:'XAF',periodStart:'2026-11-01T00:00:00.000Z',periodEnd:'2026-12-01T00:00:00.000Z',asOf:'2026-12-03T00:00:00.000Z',knownAt:'2026-12-05T00:00:00.000Z'};
+const policy={tenantId:'A',policyId:'team-target',version:1,type:'target',scope:{unitId:'regional',productId:'P'},priority:1,validFrom:'2026-01-01T00:00:00.000Z',validTo:null,status:'published',payload:{target:10,direction:'higher'}};
+const project=async q=>({status:'OK',tenantId:q.tenantId,commercialId:q.commercialId,productId:q.productId,currency:q.currency,coverageId:'coverage',netCount:q.commercialId==='alice'?'2':'3',netMinor:q.commercialId==='alice'?'1000':'2000',eventRefs:[['billing',q.commercialId,'sale.confirmed']]});
+const run=(over={})=>consolidatePerformance({tenantId:'A',nodes,rootId:'regional',assignments,allowedCommercialIds:['alice','bob'],cohort,policy,metric:'net_count',project,...over});
+let n=0;async function check(name,f){await f();n++;console.log('PASS',name)}
+await check('rollup includes manager own activity once',async()=>{const r=await run();assert.deepEqual(r.members,['alice','bob']);assert.equal(r.netCount,'5');assert.equal(r.netMinor,'3000');assert.equal(r.calculation.result.achievementBps,'5000')});
+await check('outside subtree excluded',async()=>assert.ok(!(await run()).members.includes('carol')));
+await check('monetary target reuses engine',async()=>assert.equal((await run({metric:'net_minor',policy:{...policy,payload:{target:6000,direction:'higher'}}})).calculation.result.achievementBps,'5000'));
+await check('duplicate commercial assignment denied',async()=>assert.rejects(()=>run({assignments:[...assignments,assignments[0]]}),/INVALID_ASSIGNMENT/));
+await check('incomplete permissions no partial disclosure',async()=>assert.deepEqual(await run({allowedCommercialIds:['alice']}),{status:'FORBIDDEN'}));
+await check('missing coverage unavailable',async()=>assert.deepEqual(await run({project:async()=>({status:'DATA_UNAVAILABLE'})}),{status:'DATA_UNAVAILABLE'}));
+await check('different coverage rejected',async()=>assert.rejects(()=>run({project:async q=>({...await project(q),coverageId:q.commercialId})}),/COVERAGE_MISMATCH/));
+await check('duplicate event across members rejected',async()=>assert.rejects(()=>run({project:async q=>({...await project(q),eventRefs:[['billing','same','sale.confirmed']]})}),/DUPLICATE_EVENT/));
+await check('foreign tenant hierarchy rejected',async()=>assert.rejects(()=>run({nodes:[...nodes,{tenantId:'B',id:'foreign',parentId:'director'}]})));
+await check('foreign projection rejected',async()=>assert.rejects(()=>run({project:async q=>({...await project(q),tenantId:'B'})}),/INVALID_PROJECTION/));
+await check('wrong currency rejected',async()=>assert.rejects(()=>run({project:async q=>({...await project(q),currency:'EUR'})}),/INVALID_PROJECTION/));
+await check('missing policy explicit',async()=>assert.equal((await run({policy:null})).status,'CONFIGURATION_REQUIRED'));
+await check('wrong team policy rejected',async()=>assert.rejects(()=>run({policy:{...policy,scope:{unitId:'other',productId:'P'}}}),/INVALID_TEAM_POLICY/));
+await check('large aggregate fails closed',async()=>assert.rejects(()=>run({project:async q=>({...await project(q),netCount:'9007199254740992'})}),/PROJECTION_OVERFLOW/));
+console.log('NAXA360_CONSOLIDATION_PASS '+n);
