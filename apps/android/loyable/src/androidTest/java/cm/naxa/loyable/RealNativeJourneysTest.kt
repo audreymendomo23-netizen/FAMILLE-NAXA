@@ -305,8 +305,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   }else click("Déverrouiller")
   rule.waitUntil(30000){rule.onAllNodesWithTag("living-hero-"+role).fetchSemanticsNodes().size==1}
   rule.waitForIdle()
-  rule.onNodeWithText("Accueil").assertHasClickAction()
-  rule.onNode(hasText(if(role=="owner")"Patrimoine" else "Mon logement") and hasClickAction()).assertHasClickAction()
+  rule.onNodeWithTag("living-nav-0").assertHasClickAction()
+  rule.onNodeWithTag("living-nav-1").assertHasClickAction()
   // No screenshot of login, PIN, temporary passwords or provisioned access codes.
   Thread.sleep(1200)
   val png=requireNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
