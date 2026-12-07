@@ -12,26 +12,27 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.util.UUID
 
-@Composable internal fun TenantDossiers(api:LoyableAuth,s:NativeSession,locale:String){
+internal class TenantDossierReadState {
+ val rows=mutableStateOf(emptyList<JSONObject>())
+ val loaded=mutableStateOf(false)
+ val loading=mutableStateOf(false)
+ val error=mutableStateOf(false)
+}
+@Composable internal fun TenantDossiers(api:LoyableAuth,s:NativeSession,locale:String,shared:TenantDossierReadState=remember{TenantDossierReadState()},showMaintenance:Boolean=true,showSummary:Boolean=true,autoLoad:Boolean=true){
  val t=when(locale){"ar"->listOf("ملفاتي الإيجارية","تحديث ملفاتي","عرض البلاغات","عنوان البلاغ","تفاصيل البلاغ","إرسال البلاغ","مستلم","بانتظار إعادة تفعيل المؤجر","الطلب غير متاح");"en"->listOf("My rental records","Refresh my records","View reports","Report title","Report details","Send report","Received","Awaiting landlord reactivation","Request unavailable");"ff-CM"->listOf("Fiilde am","Hesɗitin fiilde","Hollu humpitooji","Tiitoonde humpito","Cifagol humpito","Neldu humpito","Jaɓaama","Nana sabbii","Heɓotaako");else->listOf("Mes dossiers locatifs","Actualiser mes dossiers","Voir les signalements","Titre du signalement","Détails du signalement","Envoyer le signalement","Reçu","En attente de réactivation du bailleur","Demande indisponible")}
  val scope=rememberCoroutineScope()
- var rows by remember{mutableStateOf(emptyList<JSONObject>())};var reports by remember{mutableStateOf(emptyList<JSONObject>())};var selected by remember{mutableStateOf("")};var title by remember{mutableStateOf("")};var description by remember{mutableStateOf("")};var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)};var pending by remember{mutableStateOf("")};var pendingKey by remember{mutableStateOf("")};var category by remember{mutableStateOf("")};var urgency by remember{mutableStateOf("")};var observed by remember{mutableStateOf("")};var availability by remember{mutableStateOf("")};var similar by remember{mutableStateOf(emptyList<JSONObject>())}
+ var rows by shared.rows;var reports by remember{mutableStateOf(emptyList<JSONObject>())};var selected by remember{mutableStateOf("")};var title by remember{mutableStateOf("")};var description by remember{mutableStateOf("")};var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)};var pending by remember{mutableStateOf("")};var pendingKey by remember{mutableStateOf("")};var category by remember{mutableStateOf("")};var urgency by remember{mutableStateOf("")};var observed by remember{mutableStateOf("")};var availability by remember{mutableStateOf("")};var similar by remember{mutableStateOf(emptyList<JSONObject>())}
  suspend fun op(name:String,input:JSONObject=JSONObject())=withContext(Dispatchers.IO){api.property(s,name,input)}
  fun unpack(data:JSONObject):List<JSONObject>{val a=data.getJSONArray("rows");return (0 until a.length()).map{a.getJSONObject(it)}}
  fun run(action:suspend ()->Unit){busy=true;error=false;scope.launch{try{action()}catch(e:CancellationException){throw e}catch(e:Exception){error=true;reports=emptyList()}finally{busy=false}}}
- var loaded by remember{mutableStateOf(false)}
- fun refresh(){if(!busy)run{rows=unpack(op("n5_dossiers"));loaded=true;if(rows.none{it.getString("lease_id")==selected}){selected="";reports=emptyList()}}}
- LaunchedEffect(s.access){refresh()}
- Text(t[0],style=MaterialTheme.typography.titleLarge)
- Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.secondaryContainer){
-  Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
-   Text(when(locale){"en"->"Rental records";"ar"->"الملفات الإيجارية";"ff-CM"->"Fiilde am";else->"Dossiers accessibles"},style=MaterialTheme.typography.labelLarge)
-   Text(if(loaded&&!error)rows.size.toString() else "—",style=MaterialTheme.typography.headlineLarge)
-   if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
-   if(loaded&&!error&&rows.isEmpty())Text(when(locale){"en"->"No rental record";"ar"->"لا توجد ملفات إيجارية";"ff-CM"->"Alaa fiilde";else->"Aucun dossier locatif"})
-  }
- }
- Button(enabled=!busy,onClick={refresh()},modifier=Modifier.testTag("n5-refresh")){Text(t[1])}
+ var loaded by shared.loaded
+ fun refresh(){if(!busy&&!shared.loading.value)run{shared.loading.value=true;try{rows=unpack(op("n5_dossiers"));loaded=true;shared.error.value=false;if(rows.none{it.getString("lease_id")==selected}){selected="";reports=emptyList()}}catch(e:CancellationException){throw e}catch(e:Exception){shared.error.value=true;throw e}finally{shared.loading.value=false}}}
+ if(autoLoad)LaunchedEffect(s.access){refresh()}
+ Text(if(showMaintenance&&!showSummary)when(locale){"en"->"Maintenance requests";"ar"->"طلبات الصيانة";"ff-CM"->"Ɗaɓɓitanɗe";else->"Signalements et interventions"} else t[0],style=MaterialTheme.typography.titleLarge)
+ if(showSummary)TenantDossierSummary(shared,locale)
+ Button(enabled=!busy&&!shared.loading.value,onClick={refresh()},modifier=Modifier.testTag("n5-refresh")){Text(t[1])}
+ if(showMaintenance&&!shared.error.value){
+  LaunchedEffect(rows){if(rows.none{it.optString("lease_id")==selected}){selected="";reports=emptyList()}}
  for(row in rows){val id=row.getString("lease_id");TextButton(enabled=!busy,onClick={selected=id;reports=emptyList();title="";description="";pending="";pendingKey=""},modifier=Modifier.testTag("n5-lease-"+id)){Text(row.getString("landlord")+" — "+row.getString("unit")+" — "+row.getString("starts_on")+" / "+row.getString("ends_on"))}}
  if(selected.isNotEmpty()){
   Button(enabled=!busy,onClick={run{reports=unpack(op("n5_maintenance_list",JSONObject().put("lease_id",selected)))}}){Text(t[2])}
@@ -41,5 +42,18 @@ import java.util.UUID
   Button(enabled=!busy&&title.isNotBlank()&&description.trim().length>=10,onClick={run{val k=org.json.JSONArray(listOf(selected,title.trim(),description.trim(),category,urgency,observed,availability)).toString();if(pendingKey!=k||pending.isEmpty()){pending=UUID.randomUUID().toString();pendingKey=k};op("n5_maintenance_create",JSONObject().put("event_id",pending).put("lease_id",selected).put("title",title.trim()).put("description",description.trim()).put("category",category).put("perceived_urgency",urgency).put("observed_at",observed).put("access_availability",availability));reports=unpack(op("n5_maintenance_list",JSONObject().put("lease_id",selected)));pending="";pendingKey="";title="";description="";category="";urgency="";observed="";availability="";similar=emptyList()}},modifier=Modifier.testTag("n5-send")){Text(t[5])}
   for(row in reports){Text(row.getString("title"));Text(row.getString("description"));Text(when(row.getString("state")){"received"->t[6];"awaiting_landlord_reactivation"->t[7];"qualified"->if(locale=="en")"Qualified" else "Qualifié";"clarification_requested"->if(locale=="en")"Clarification requested" else "Précisions demandées";"assigned"->if(locale=="en")"Assigned" else "Affecté";"in_progress"->if(locale=="en")"In progress" else "En cours";"work_completed"->if(locale=="en")"Work completed" else "Intervention terminée";"rework_requested"->if(locale=="en")"Rework requested" else "Reprise demandée";"closed"->if(locale=="en")"Closed" else "Clôturé";else->t[8]});key(row.getString("id")){MaintenanceFollowup(api,s,locale,row.getString("id"))}}
  }
- if(error)Text(t[8])
+ }else if(!showMaintenance&&!shared.error.value){rows.forEach{row->Text(row.getString("landlord")+" — "+row.getString("unit")+" — "+row.getString("starts_on")+" / "+row.getString("ends_on"))}}
+ if(error||shared.error.value)Text(t[8])
+}
+@Composable internal fun TenantDossierSummary(shared:TenantDossierReadState,locale:String){
+ val rows=shared.rows.value;val loaded=shared.loaded.value;val error=shared.error.value;val busy=shared.loading.value
+ Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.secondaryContainer){
+  Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+   Text(when(locale){"en"->"Rental records";"ar"->"الملفات الإيجارية";"ff-CM"->"Fiilde am";else->"Dossiers accessibles"},style=MaterialTheme.typography.labelLarge)
+   Text(if(loaded&&!error)rows.size.toString() else "—",style=MaterialTheme.typography.headlineLarge)
+   if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+   if(loaded&&!error&&rows.isEmpty())Text(when(locale){"en"->"No rental record";"ar"->"لا توجد ملفات إيجارية";"ff-CM"->"Alaa fiilde";else->"Aucun dossier locatif"})
+  }
+ }
+
 }

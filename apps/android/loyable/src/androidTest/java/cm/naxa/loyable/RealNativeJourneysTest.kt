@@ -321,6 +321,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.waitForIdle()
    rule.onNodeWithTag("living-route-"+destination).assertIsDisplayed()
    (0..4).filter{it!=destination}.forEach{other->rule.onNodeWithTag("living-route-"+other).assertIsNotDisplayed()}
+   if(role=="tenant"&&destination==3)rule.onNodeWithText("Signalements et interventions").assertIsDisplayed()
+   if(role=="tenant"&&destination==1)rule.onNodeWithText("Signalements et interventions").assertIsNotDisplayed()
   }
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
  }

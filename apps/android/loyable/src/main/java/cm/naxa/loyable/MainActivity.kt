@@ -186,11 +186,12 @@ class MainActivity:ComponentActivity(){
   val labels=loyableNavLabels(s.role,locale)
   val owner=s.role=="owner"
   val propertyState=remember(localScope(s),lockGeneration){PropertyWorkspaceState()}
+  val tenantState=remember(localScope(s),lockGeneration){TenantDossierReadState()}
   LivingRouteHost(selectedNav){
   key("living-home:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(0,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LoyableRoleHero(s.role,locale,f.getValue(s.role))
-    if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)}
+    if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)} else LoyableModule{TenantDossierSummary(tenantState,locale)}
     LoyableModule{LoyableTransverse(api,s,locale,LivingSections.homeTransverse,false)}
    }
   }
@@ -203,7 +204,7 @@ class MainActivity:ComponentActivity(){
      LoyableModule{PropertyDraftPanel(api,s,locale)}
      LoyableModule{B5Pages(api,s,locale,LivingSections.propertyPages)}
     }else{
-     LoyableModule{TenantDossiers(api,s,locale)}
+     LoyableModule{TenantDossiers(api,s,locale,tenantState,showMaintenance=false)}
      key(landlordFocus){LoyableModule{TenantMemberships(api,s,legacyLocale,landlordFocus){landlordFocus=null}}}
      LoyableModule{PrivateDraftPanel(s,legacyLocale)}
     }
@@ -223,6 +224,7 @@ class MainActivity:ComponentActivity(){
   key("living-services:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(3,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Text(labels[3],style=MaterialTheme.typography.headlineSmall,color=colors.primary)
+    if(!owner)LoyableModule{TenantDossiers(api,s,locale,tenantState,showSummary=false,autoLoad=false)}
     LoyableModule{B5Pages(api,s,locale,LivingSections.servicePages)}
     LoyableModule{LoyableTransverse(api,s,locale,LivingSections.serviceTransverse,false)}
    }
