@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const manifest=JSON.parse(await readFile(new URL('../public/manifest.webmanifest',import.meta.url),'utf8'));
+const worker=await readFile(new URL('../public/sw.js',import.meta.url),'utf8');
+test('installed app stable root and standalone display',()=>{assert.equal(manifest.id,'/');assert.equal(manifest.start_url,'/');assert.equal(manifest.scope,'/');assert.equal(manifest.display,'standalone')});
+function harness(fetch){const handlers={};const self={location:{origin:'https://naxa-control.pages.dev'},addEventListener:(name,cb)=>{handlers[name]=cb},skipWaiting:()=>{},clients:{claim:()=>Promise.resolve()}};vm.runInNewContext(worker,{self,fetch,URL,Response});return (request)=>{let response;handlers.fetch({request,respondWith:r=>{response=r}});return response}}
+test('offline navigation displays responsive retry and never returns private data',async()=>{const run=harness(async()=>{throw Error('offline')});const response=await run({method:'GET',mode:'navigate',url:'https://naxa-control.pages.dev/'});assert.equal(response.status,503);assert.equal(response.headers.get('cache-control'),'no-store');const html=await response.text();assert.match(html,/name="viewport"/);assert.match(html,/href="\/"[^>]*>Réessayer/);assert.doesNotMatch(html,/access_token|refresh_token/)});
+test('normal navigation fetches current release, API and writes not intercepted',async()=>{let count=0;const run=harness(async(req,opts)=>{count++;assert.equal(opts.cache,'no-store');return new Response('current')});const r=await run({method:'GET',mode:'navigate',url:'https://naxa-control.pages.dev/'});assert.equal(await r.text(),'current');assert.equal(run({method:'POST',mode:'navigate',url:'https://naxa-control.pages.dev/'}),undefined);assert.equal(run({method:'GET',mode:'cors',url:'https://naxa-control.pages.dev/api'}),undefined);assert.equal(run({method:'GET',mode:'navigate',url:'https://other.example/'}),undefined);assert.equal(count,1)});
