@@ -17,6 +17,27 @@ for(const [name,engine] of [["chromium",chromium],["firefox",firefox],["webkit",
   await page.getByRole("heading",{name:expected}).waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.equal(await page.getByRole("checkbox",{name:"Rester connecté"}).isChecked(),false);
+  const originalLogo=page.locator('main[data-view="login"]>article>img.brand');
+  assert.equal(await originalLogo.getAttribute("src"),"/zipple-logo.jpg");
+  await originalLogo.evaluate(async img=>{await img.decode()});
+  const scene=page.locator(".zipple-restaurant-scene");
+  assert.equal(await scene.getAttribute("aria-hidden"),"true");
+  const dome=scene.locator(".zr-dome");
+  assert.equal(await dome.evaluate(el=>getComputedStyle(el).animationName),"none");
+  assert.equal(await page.getByRole("button",{name:"Pause animation",exact:true}).isVisible(),false);
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  const pause=page.getByRole("button",{name:"Pause animation",exact:true});
+  await pause.waitFor();
+  assert.equal(await dome.evaluate(el=>getComputedStyle(el).animationName),"zr-lift");
+  await pause.click();
+  assert.equal(await scene.getAttribute("data-paused"),"true");
+  assert.equal(await dome.evaluate(el=>getComputedStyle(el).animationPlayState),"paused");
+  await page.getByRole("button",{name:"Animer le fond",exact:true}).click();
+  assert.equal(await scene.getAttribute("data-paused"),"false");
+  assert.equal(await dome.evaluate(el=>getComputedStyle(el).animationPlayState),"running");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  assert.ok(await page.locator(".zipple-family-footer").isVisible());
+  console.log("ZIPPLE_LOGIN_"+name.toUpperCase()+"_OFFICIAL_LOGO_3D_MOTION_ACCESSIBILITY_PASS");
   // Real viewport/keyboard constraints for the login shell in every supported engine.
   for(const width of [320,390,768,1280]){
    await page.setViewportSize({width,height:844});
