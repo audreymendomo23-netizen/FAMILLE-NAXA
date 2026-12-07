@@ -5,6 +5,13 @@ import androidx.activity.compose.setContent
 import androidx.compose.material3.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.alpha
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
@@ -47,6 +54,7 @@ class MainActivity:ComponentActivity(){
  override fun onNewIntent(intent:android.content.Intent){super.onNewIntent(intent);acceptLink(intent)}
  override fun onStop(){lockGeneration++;super.onStop()}
 }
+@OptIn(ExperimentalFoundationApi::class)
 @Composable private fun LoyableEntry(lockGeneration:Int,incomingTenantEntry:String?=null,onLinkConsumed:()->Unit={}){
  val context=LocalContext.current
  val api=remember{LoyableAuth(context)}
@@ -68,7 +76,8 @@ class MainActivity:ComponentActivity(){
  val f=flowCopy.getValue(locale)
  LaunchedEffect(locale){context.getSharedPreferences("loyable_locale",0).edit().putString("locale",locale).apply()}
  fun tr(key:String)=t.getValue(key)
- var dark by remember{mutableStateOf(false)}
+ var dark by remember{mutableStateOf(context.getSharedPreferences("loyable_locale",0).getBoolean("dark",false))}
+ LaunchedEffect(dark){context.getSharedPreferences("loyable_locale",0).edit().putBoolean("dark",dark).apply()}
  var identifier by remember{mutableStateOf("")}
 
  var password by remember{mutableStateOf("")}
@@ -80,6 +89,8 @@ class MainActivity:ComponentActivity(){
  var recovery by remember{mutableStateOf(false)}
  var session by remember{mutableStateOf<NativeSession?>(null)}
  var assistantOpen by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(false)}
+ val navAnchors=remember(session?.org,session?.member,session?.device,lockGeneration){List(4){BringIntoViewRequester()}}
+ val roleNav=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
  var busy by remember{mutableStateOf(true)}
  var message by remember{mutableStateOf("")}
  var landlordFocus by remember{mutableStateOf<String?>(null)}
@@ -109,7 +120,7 @@ class MainActivity:ComponentActivity(){
   }catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{password="";next="";confirm="";busy=false}
  }}
  val colors=if(dark)LoyableDark else LoyableLight
- CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().imePadding().verticalScroll(rememberScrollState()).padding(start=16.dp,end=16.dp,top=20.dp,bottom=if(session?.role=="owner")88.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
+ CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().imePadding().verticalScroll(rememberScrollState()).padding(start=16.dp,end=16.dp,top=20.dp,bottom=if(roleNav)148.dp else if(session?.role=="owner")88.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
  LoyableModule {
  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
   Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(172.dp).height(44.dp),contentScale=ContentScale.Fit)
@@ -118,7 +129,7 @@ class MainActivity:ComponentActivity(){
  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){listOf("fr","en","ff-CM","ar").forEach{l->TextButton(onClick={locale=l;message=""},enabled=locale!=l,modifier=Modifier.weight(1f)){Text(if(l=="ff-CM")"FF" else l.uppercase())}}}
  }
  val s=session
- Text(tr(if(s?.mustChange==true)"change_password_title" else if(recovery)"recovery_title" else "login_title"),style=MaterialTheme.typography.headlineMedium)
+ if(!roleNav)Text(tr(if(s?.mustChange==true)"change_password_title" else if(recovery)"recovery_title" else "login_title"),style=MaterialTheme.typography.headlineMedium)
  Spacer(Modifier.height(12.dp))
  if(s==null||s.mustChange){
  Text(tr(if(s?.mustChange==true)"change_password_explainer" else if(recovery)"recovery_explainer" else "login_subtitle"))
@@ -158,13 +169,14 @@ class MainActivity:ComponentActivity(){
  }
  }else{
  if(biometric.available()){var opted by remember(localScope(s)){mutableStateOf(biometric.enabled(localScope(s)))};Row(verticalAlignment=Alignment.CenterVertically){Checkbox(opted,{biometric.set(localScope(s),it);opted=it});Text(if(locale=="en")"Enable biometrics" else if(locale=="ff-CM")"Kisal kaɓirgol" else "Activer la biométrie")}}
- if(s.role!="owner"&&(!s.discoveryCompleted||!s.tourCompleted)){val step=if(s.discoveryCompleted)"tour" else "discovery";Text(f.getValue(step),style=MaterialTheme.typography.titleLarge);Text(f.getValue(if(step=="tour")"tourText" else "discoveryText"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.onboard(s.access,step)};if(session==s)session=if(step=="tour")s.copy(tourCompleted=true)else s.copy(discoveryCompleted=true)}catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue("continue"))}}else{LoyableModule{Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,color=colors.primary);Text(tr("login_subtitle"),style=MaterialTheme.typography.bodyMedium)};key("n6:"+localScope(s),lockGeneration){LoyableModule{LoyableTransverse(api,s,locale)}};if(locale=="ar")Text("بعض الشاشات القديمة متاحة حاليًا باللغة الفرنسية.");key("b5:"+localScope(s),lockGeneration){LoyableModule{B5Pages(api,s,locale)}};if(s.role in setOf("owner","tenant","manager"))key("receipt:"+localScope(s),lockGeneration){LoyableModule{ReceiptArchive(api,s,legacyLocale)};LoyableModule{ReceiptHistory(api,s,legacyLocale)}};if(s.role=="owner")key(localScope(s),lockGeneration){LoyableModule{BillingPanel(api,s,legacyLocale,referralFocus)};LoyableModule{OwnerAccounts(api,s,legacyLocale)};LoyableModule{TenantAccounts(api,s,legacyLocale)};LoyableModule{PropertyWorkspace(api,s,locale)};LoyableModule{PropertyDraftPanel(api,s,locale)};LoyableModule{PropertyAdvanced(api,s,legacyLocale)}};if(s.role=="concierge")key("concierge:"+localScope(s),lockGeneration){LoyableModule{SupervisionTaskPanel(api,s,legacyLocale)}};if(s.role=="manager")key("manager:"+localScope(s),lockGeneration){LoyableModule{ManagerPanel(api,s,legacyLocale)}};if(s.role=="associate")key("associate:"+localScope(s),lockGeneration){LoyableModule{AssociatePanel(api,s,legacyLocale)}};if(s.role=="tenant")key(localScope(s),lockGeneration,landlordFocus){TenantMemberships(api,s,legacyLocale,landlordFocus){landlordFocus=null};LoyableModule{TenantDossiers(api,s,locale)};LoyableModule{PrivateDraftPanel(s,legacyLocale)};LoyableModule{PropertyAdvanced(api,s,legacyLocale)}};if(s.role=="support")key(localScope(s),lockGeneration){SupportAccounts(api,s,legacyLocale){verified->if(session==s){if(rememberMe)vault.save(verified) else vault.clear();session=verified}}}}
+ if(s.role!="owner"&&(!s.discoveryCompleted||!s.tourCompleted)){val step=if(s.discoveryCompleted)"tour" else "discovery";Text(f.getValue(step),style=MaterialTheme.typography.titleLarge);Text(f.getValue(if(step=="tour")"tourText" else "discoveryText"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.onboard(s.access,step)};if(session==s)session=if(step=="tour")s.copy(tourCompleted=true)else s.copy(discoveryCompleted=true)}catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue("continue"))}}else{if(roleNav){Column(Modifier.bringIntoViewRequester(navAnchors[0])){LoyableRoleHero(s.role,locale,f.getValue(s.role))}}else LoyableModule{Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,color=colors.primary);Text(tr("login_subtitle"),style=MaterialTheme.typography.bodyMedium)};key("n6:"+localScope(s),lockGeneration){Column(Modifier.bringIntoViewRequester(navAnchors[3])){LoyableModule{LoyableTransverse(api,s,locale)}}};if(locale=="ar")Text("بعض الشاشات القديمة متاحة حاليًا باللغة الفرنسية.");key("b5:"+localScope(s),lockGeneration){LoyableModule{B5Pages(api,s,locale)}};if(s.role in setOf("owner","tenant","manager"))key("receipt:"+localScope(s),lockGeneration){Column(Modifier.bringIntoViewRequester(navAnchors[2]),verticalArrangement=Arrangement.spacedBy(12.dp)){LoyableModule{ReceiptArchive(api,s,legacyLocale)};LoyableModule{ReceiptHistory(api,s,legacyLocale)}}};if(s.role=="owner")key(localScope(s),lockGeneration){LoyableModule{BillingPanel(api,s,legacyLocale,referralFocus)};Column(Modifier.bringIntoViewRequester(navAnchors[1]),verticalArrangement=Arrangement.spacedBy(12.dp)){LoyableModule{PropertyWorkspace(api,s,locale)};LoyableModule{OwnerAccounts(api,s,legacyLocale)};LoyableModule{TenantAccounts(api,s,legacyLocale)};LoyableModule{PropertyDraftPanel(api,s,locale)};LoyableModule{PropertyAdvanced(api,s,legacyLocale)}}};if(s.role=="concierge")key("concierge:"+localScope(s),lockGeneration){LoyableModule{SupervisionTaskPanel(api,s,legacyLocale)}};if(s.role=="manager")key("manager:"+localScope(s),lockGeneration){LoyableModule{ManagerPanel(api,s,legacyLocale)}};if(s.role=="associate")key("associate:"+localScope(s),lockGeneration){LoyableModule{AssociatePanel(api,s,legacyLocale)}};if(s.role=="tenant")key(localScope(s),lockGeneration,landlordFocus){Column(Modifier.bringIntoViewRequester(navAnchors[1]),verticalArrangement=Arrangement.spacedBy(12.dp)){TenantMemberships(api,s,legacyLocale,landlordFocus){landlordFocus=null};LoyableModule{TenantDossiers(api,s,locale)};LoyableModule{PrivateDraftPanel(s,legacyLocale)};LoyableModule{PropertyAdvanced(api,s,legacyLocale)}}};if(s.role=="support")key(localScope(s),lockGeneration){SupportAccounts(api,s,legacyLocale){verified->if(session==s){if(rememberMe)vault.save(verified) else vault.clear();session=verified}}}}
  }
  if(s!=null)TextButton(onClick={if(!busy){busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){runCatching{api.transverse(s,"n6_push_unregister")};vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
  if(message.isNotEmpty())Text(message)
  }
+ if(roleNav){Surface(modifier=Modifier.align(Alignment.BottomCenter).widthIn(max=920.dp).fillMaxWidth().navigationBarsPadding(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){Row(Modifier.fillMaxWidth().padding(horizontal=6.dp,vertical=3.dp),horizontalArrangement=Arrangement.SpaceEvenly){val labels=loyableNavLabels(session!!.role,locale);labels.forEachIndexed{i,label->TextButton(onClick={scope.launch{navAnchors[i].bringIntoView()}},modifier=Modifier.weight(1f).heightIn(min=48.dp)){Text(label,style=MaterialTheme.typography.labelMedium,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)}}}}}
  val assistantOwner=session?.takeIf{it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
- if(assistantOwner!=null){val label=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"};OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.align(Alignment.BottomEnd).padding(16.dp).semantics{contentDescription=label},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})};if(assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(label,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}}
+ if(assistantOwner!=null){val label=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"};OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=16.dp,bottom=if(roleNav)72.dp else 16.dp).semantics{contentDescription=label},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})};if(assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(label,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}}
  }}}}}
 
 @Composable private fun LocalPinPanel(manager:LocalAccessPinManager,memberScope:String,locale:String,onUnlocked:()->Unit){
@@ -190,13 +202,35 @@ class MainActivity:ComponentActivity(){
  if(message.isNotBlank())Text(message,color=MaterialTheme.colorScheme.error)
 }
 
-@Composable private fun LoyableEditorialPhoto(locale:String){
+@Composable private fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg") {
  val context=LocalContext.current
- val photograph=remember(context){
-  runCatching{context.assets.open("images/editorial/cuisine-bleue.jpg").use{android.graphics.BitmapFactory.decodeStream(it)?.asImageBitmap()}}.getOrNull()
- }
+ val photograph by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,context,asset){value=withContext(Dispatchers.IO){listOf(asset,"images/editorial/cuisine-bleue.jpg").distinct().firstNotNullOfOrNull{path->runCatching{context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it)?.asImageBitmap()}}.getOrNull()}}}
  if(photograph!=null){
-  Image(bitmap=photograph,contentDescription=null,modifier=Modifier.fillMaxWidth().aspectRatio(557f/441f),contentScale=ContentScale.Fit)
+  Image(bitmap=photograph,contentDescription=null,modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(MaterialTheme.shapes.large),contentScale=ContentScale.Crop)
   Text(when(locale){"en"->"Illustrative photograph";"ar"->"صورة توضيحية";"ff-CM"->"Natal hollirgal";else->"Photographie d’illustration"},style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
  }
+}
+
+private fun loyableNavLabels(role:String,locale:String):List<String> = when(locale){
+ "en"->listOf("Home",if(role=="owner")"Properties" else "My home","Receipts","Services")
+ "ar"->listOf("الرئيسية",if(role=="owner")"العقارات" else "مسكني","الإيصالات","الخدمات")
+ "ff-CM"->listOf("Jaɓɓorgo",if(role=="owner")"Cuudi" else "Suudu am","Seedeeji","Carwe")
+ else->listOf("Accueil",if(role=="owner")"Patrimoine" else "Mon logement","Quittances","Services")
+}
+@Composable private fun LoyableRoleHero(role:String,locale:String,title:String){
+ var entered by remember(role){mutableStateOf(false)}
+ LaunchedEffect(role){entered=true}
+ val opacity by animateFloatAsState(if(entered)1f else 0f,animationSpec=tween(280),label="loyable-hero")
+ val owner=role=="owner"
+ val subtitle=when(locale){
+  "en"->if(owner)"Your property portfolio, in your hands." else "Your home and rental life, in one place."
+  "ar"->if(owner)"أدر ممتلكاتك في مكان واحد." else "مسكنك وحياتك الإيجارية في مكان واحد."
+  "ff-CM"->if(owner)"Toppito cuudi maa." else "Suudu maa e nokkuure woore."
+  else->if(owner)"Votre patrimoine, en toute maîtrise." else "Votre logement et votre vie locative, au même endroit."
+ }
+ Surface(Modifier.fillMaxWidth().alpha(opacity),shape=MaterialTheme.shapes.extraLarge,color=MaterialTheme.colorScheme.primaryContainer){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+ Text(title,style=MaterialTheme.typography.headlineMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
+ Text(subtitle,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
+ LoyableEditorialPhoto(locale,if(owner)"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg")
+ }}
 }
