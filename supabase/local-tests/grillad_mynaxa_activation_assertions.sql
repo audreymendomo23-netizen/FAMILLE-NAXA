@@ -114,7 +114,7 @@ do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';begin
 end $test$;
 select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000003',true);
 select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000013","aal":"aal2","app_metadata":{}}',true);
-do $begin begin perform public.grillad_central_overview();raise exception 'support obtained admin overview';exception when insufficient_privilege then null;end;end $;
+do $test$ begin begin perform public.grillad_central_overview();raise exception 'support obtained admin overview';exception when insufficient_privilege then null;end;end $test$;
 reset role;
 -- Recover an actual sale and stock history from the portable snapshot, in this isolated transaction.
 set role authenticated;
