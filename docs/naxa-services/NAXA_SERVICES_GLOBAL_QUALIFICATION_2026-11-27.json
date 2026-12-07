@@ -214,9 +214,16 @@
       "bulk": "B4",
       "title": "Configuration facultative des commissions, défaut désactivé",
       "workflow": "technical-gate",
-      "status": "partial",
-      "acceptance": "Promoteur uniquement ; règles par collaborateur/prestation/activité/site, aucune valeur par défaut, absence de règle sans commission ; contrôle priorités explicites.",
-      "residual": "Recette étendue sur quatre dimensions, absence de règle et refus de chevauchement ajoutée au candidat ; parité native et résultat terminal restent à établir."
+      "status": "replay",
+      "acceptance": "Promoteur uniquement ; règles par collaborateur/prestation/activité/site, aucune valeur par défaut, absence de règle sans commission ; contrôle priorités explicites. Parité du parcours de configuration Web et Compose Android sur émulateur ; contrôles SQL canoniques et transport Android simulé explicitement distincts.",
+      "residual": "Exiger toutes les preuves financières, SQL, navigateur réel isolé et deux résultats XML Compose exacts sur le prochain SHA ; aucune qualification Android RPC hébergée ni appareil physique revendiquée. B4-04 et B4-05 inchangés.",
+      "scopeReview": {
+        "reviewedCommit": "77e2f5ce5a48bcae7bb0d6be2a4d91d4ef464139",
+        "sqlJob": 146473825872,
+        "replayJob": 146473825533,
+        "androidJob": 146473825809,
+        "review": "Canonical SQL four scopes/default disabled/no rule/overlap, real isolated browser promoter/employee denial and lifecycle; exact Compose XML two methods not skipped, duplicate or failed. Existing B4-03 criterion UI and contract scope only; require exact next SHA and preserve previous checks."
+      }
     },
     {
       "id": "B4-04",

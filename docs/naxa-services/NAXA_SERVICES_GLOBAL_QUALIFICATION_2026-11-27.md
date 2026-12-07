@@ -35,7 +35,7 @@ Les sept workflows de qualification sont déclenchés sur le même commit par la
 | B3-08 | Six voix et lecture sur appareils | external | hosted-device-test | Voix locales qualifiées, arrêt arrière-plan, consentement, voix indisponible signalée ; revue Fulfulde. |
 | B4-01 | 39 combinaisons activité/mode et interactions ERP | replay | replay-isolated | 39 cycles Chromium ; facturation/avoirs, stocks/transferts, CRM/fidélité, objectifs, charges et concurrence déjà testés. |
 | B4-02 | Confidentialité des rémunérations et moteur financier | replay | technical-gate | Dix cas supplémentaires REST/sync dans replay ; moteur fixe/proportionnel, part, bornes et règle manquante ; pas de virement. |
-| B4-03 | Configuration facultative des commissions, défaut désactivé | partial | technical-gate | Promoteur uniquement ; règles par collaborateur/prestation/activité/site, aucune valeur par défaut, absence de règle sans commission ; contrôle priorités explicites. |
+| B4-03 | Configuration facultative des commissions, défaut désactivé | replay | technical-gate | Promoteur uniquement ; règles par collaborateur/prestation/activité/site, aucune valeur par défaut, absence de règle sans commission ; contrôle priorités explicites. Parité du parcours de configuration Web et Compose Android sur émulateur ; contrôles SQL canoniques et transport Android simulé explicitement distincts. |
 | B4-04 | Raccordement automatique prestations/exécutants/encaissements | partial | replay-isolated | Cas terminé + paiement confirmé + allocation explicite ; idempotence, concurrence, annulation et extournes transactionnelles ; sans taux universel. |
 | B4-05 | Parité Android/Web/PWA, rôles et deux appareils | partial | technical-gate | Builds, Chromium et instrumentation existants ; compléter toutes opérations par rôle, mode et poste, exports natifs et conflits. |
 | B4-06 | Impression et export matériel | external | hosted-device-test | PDF/reçu, Bluetooth/imprimante réelle, pas de doublon ni perte, rapprochement des totaux et exports natifs. |
@@ -95,3 +95,6 @@ Gate technique 13/13 [46225157494](https://github.com/audreymendomo23-netizen/FA
 
 
 **Revue ciblée B1-04 — 07/12/2026 :** preuves terminales lues sur `515ea5ea` (run 47721863164, job 146311106072) : cinq marqueurs obligatoires, dont coupure 360 s et suspension du cache chiffré. Le statut `replay` autorise uniquement une nouvelle qualification à SHA exact, avec cinq marqueurs requis. Pas de PASS anticipé, ni de qualification physique, native ou hébergée. B1-03/06/07 et B2-04 restent inchangés.
+
+
+**Revue B4-03 — 07/12/2026 :** candidat `77e2f5ce`, SQL 146473825872, replay 146473825533, Android 146473825809 : deux preuves Compose issues des XML non ignorés/non dupliqués/non échoués, ajoutées comme exigences aux contrôles précédents. Rejeu sur SHA exact obligatoire, aucune qualification RPC native hébergée ou appareil physique revendiquée. B4-04/05 inchangés.
