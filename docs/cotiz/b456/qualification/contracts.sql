@@ -27,6 +27,7 @@ begin
  if public.cz_network_candidate(o,so,'status_feed','{}',gen_random_uuid())::text like '%Expired sentinel%' then raise exception 'expiry leak';end if;
  perform public.cz_network_candidate(a,sa,'status_withdraw',jsonb_build_object('group_id',g,'id',sid),gen_random_uuid());
  if jsonb_array_length(public.cz_network_candidate(o,so,'status_feed','{}',gen_random_uuid()))<>0 then raise exception 'withdrawn feed';end if;
+ begin perform public.cz_network_candidate(o,so,'status_view',jsonb_build_object('id',sid),gen_random_uuid());raise exception 'unexpected success';exception when others then if sqlerrm<>'forbidden' then raise;end if;end;
  p:=jsonb_build_object('group_id',g,'body','Group message');rid:=gen_random_uuid();j:=public.cz_network_candidate(c,sc,'chat_send',p,rid);
  if j<>public.cz_network_candidate(c,sc,'chat_send',p,rid) then raise exception 'chat replay';end if;
  begin perform public.cz_network_candidate(c,sc,'chat_send',p||'{"body":"Changed"}',rid);raise exception 'unexpected success';exception when others then if sqlerrm<>'conflict' then raise;end if;end;
@@ -35,6 +36,7 @@ begin
  if jsonb_array_length(public.cz_network_candidate(b,sb,'chat_list',jsonb_build_object('group_id',g),gen_random_uuid()))<>1 then raise exception 'chat list';end if;
  raise notice 'COTIZ_B4_DIRECTORY_STATUS_CHAT_PASS';
  p:=jsonb_build_object('group_id',g,'title','Fixture meeting','starts_at',now()+interval '1 day','recipients',jsonb_build_array(c,c));rid:=gen_random_uuid();
+ begin perform public.cz_network_candidate(b,sb,'meeting_schedule',p||jsonb_build_object('recipients',jsonb_build_array(c,o)),gen_random_uuid());raise exception 'unexpected success';exception when others then if sqlerrm<>'forbidden_recipient' then raise;end if;end;
  j:=public.cz_network_candidate(b,sb,'meeting_schedule',p,rid);mid:=(j->>'id')::uuid;
  if j<>public.cz_network_candidate(b,sb,'meeting_schedule',p,rid) then raise exception 'meeting replay';end if;
  j:=public.cz_network_candidate(c,sc,'inbox','{}',gen_random_uuid());if jsonb_array_length(j)<>1 then raise exception 'inbox count';end if;nid:=(j->0->>'id')::uuid;
@@ -43,6 +45,7 @@ begin
  perform public.cz_network_candidate(c,sc,'inbox_read',jsonb_build_object('id',nid),gen_random_uuid());
  j:=public.cz_network_candidate(c,sc,'inbox','{}',gen_random_uuid());if j->0->>'read_at' is null then raise exception 'read not persistent';end if;
  raise notice 'COTIZ_B5_MEETING_INBOX_SCOPE_PASS';
+ begin perform public.cz_network_candidate(c,sc,'subscription_quote',jsonb_build_object('group_id',g),gen_random_uuid());raise exception 'unexpected success';exception when others then if sqlerrm<>'forbidden' then raise;end if;end;
  j:=public.cz_network_candidate(a,sa,'subscription_quote',jsonb_build_object('group_id',g),gen_random_uuid());
  if j->>'plan'<>'discovery' or (j->>'active_members')::int<>3 or (j->>'annual_xaf')::int<>0 or j->>'commercial_activation'<>'false' then raise exception 'quote';end if;
  perform public.cz_network_candidate(a,sa,'referral_register',jsonb_build_object('code_hash',repeat('a',64)),gen_random_uuid());

@@ -38,6 +38,10 @@ begin
   nonce:=gen_random_uuid();result:=public.cz_b2_action(owner_id,os,'b2_draw_record',req,nonce);if public.cz_b2_action(owner_id,os,'b2_draw_record',req,nonce) is distinct from result then raise exception 'replay changed';end if;
   blocked:=false;begin perform public.cz_b2_action(owner_id,os,'b2_draw_record',req,gen_random_uuid());exception when others then blocked:=true;end;if not blocked then raise exception 'reroll';end if;
   blocked:=false;begin perform public.cz_b2_action(owner_id,os,'b2_draw_approve',c,gen_random_uuid());exception when others then blocked:=true;end;if not blocked then raise exception 'self approval';end if;
+  -- A member may contest but must not acquire the controller's approval power.
+  select draw_record into record_row from public.cz_b2_cycles where id=cycle_uuid;
+  blocked:=false;begin perform public.cz_b2_action(member_id,ms,'b2_draw_approve',c,gen_random_uuid());exception when others then blocked:=true;end;if not blocked then raise exception 'ordinary member approval';end if;
+  if (select draw_record from public.cz_b2_cycles where id=cycle_uuid) is distinct from record_row then raise exception 'refused approval changed draw';end if;
   perform public.cz_b2_action(member_id,ms,'b2_draw_contest',c||'{"reason":"Fixture contest"}',gen_random_uuid());
   blocked:=false;begin perform public.cz_b2_action(controller_id,cs,'b2_draw_approve',c,gen_random_uuid());exception when others then blocked:=true;end;if not blocked then raise exception 'pending dispute bypass';end if;
   select draw_record->'contests'->0->>'id' into contest_id from public.cz_b2_cycles where id=cycle_uuid;
