@@ -10,7 +10,7 @@ declare i naxa_control_private.collection_native_intent%rowtype;
  z public.zp_subscription_intents%rowtype;
  l public.ly_bill_intent%rowtype;
  b bootik.bk_payment_intents%rowtype;
- d naxa_control_private.collection_receiver_versions%rowtype;
+ receiver_version naxa_control_private.collection_receiver_versions%rowtype;
  pid uuid; event_key text; native_event text;
 begin
  select * into q from naxa_control_private.collection_application_queue where evidence_id=p_evidence for update;
@@ -29,8 +29,8 @@ begin
   native_event:='zipple:'||pid::text;
  elsif i.product='bootik' then
   select * into b from bootik.bk_payment_intents where id=i.native_id for update;
-  select * into strict d from naxa_control_private.collection_receiver_versions where id=i.destination_version;
-  if b.id is null or b.channel<>e.provider or b.amount_fcfa<>e.amount_fcfa or b.created_at<>i.created_at or b.state not in ('awaiting_verification','confirmed') or b.destination<>d.phone then raise exception 'NATIVE_INTENT_MISMATCH' using errcode='22023';end if;
+  select * into strict receiver_version from naxa_control_private.collection_receiver_versions where id=i.destination_version;
+  if b.id is null or b.channel<>e.provider or b.amount_fcfa<>e.amount_fcfa or b.created_at<>i.created_at or b.state not in ('awaiting_verification','confirmed') or b.destination<>receiver_version.phone then raise exception 'NATIVE_INTENT_MISMATCH' using errcode='22023';end if;
   if not exists(select 1 from bootik.bk_payer_proofs p join bootik.bk_merchant_proofs m on m.channel=p.channel and m.reference=p.reference where p.intent_id=b.id and p.channel=e.provider and p.reference=e.reference and p.amount_fcfa=e.amount_fcfa and p.destination=b.destination and m.amount_fcfa=e.amount_fcfa and m.destination=b.destination and m.evidence_sha<>p.evidence_sha and abs(extract(epoch from (m.provider_at-e.occurred_at)))<=1800) then raise exception 'NATIVE_PROOF_MISMATCH' using errcode='22023';end if;
   pid:=bootik.bk_reconcile_subscription(b.id);
   if pid is null or not exists(select 1 from bootik.bk_payment_intents x join bootik.bk_paid_periods p on p.id=x.paid_period_id and p.organization_id=x.organization_id and p.app_id=x.app_id where x.id=b.id and x.state='confirmed' and p.id=pid and p.provider_reference=e.provider||':'||e.reference and p.amount_fcfa=e.amount_fcfa and p.plan=x.plan and p.revoked_at is null and p.ends_at>p.starts_at) then raise exception 'NATIVE_CONFIRMATION_MISSING';end if;
