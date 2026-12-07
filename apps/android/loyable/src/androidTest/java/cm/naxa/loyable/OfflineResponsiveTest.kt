@@ -33,13 +33,13 @@ class OfflineResponsiveTest {
    val api=LoyableAuth(context)
    rule.setContent{MaterialTheme{Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())){OfflineSummaryPanel(api,null,"fr")}}}
    rule.onNodeWithTag("offline-passphrase").performTextInput(p)
-   rule.onNodeWithText("Ouvrir la copie locale",exact=true).performClick()
+   rule.onNodeWithText("Ouvrir la copie locale",substring=false).performClick()
    rule.waitUntil(20000){rule.onAllNodesWithText("Solde des échéances : 25000 FCFA").fetchSemanticsNodes().isNotEmpty()}
-   rule.onNodeWithText("Enregistrer la synthèse",exact=true).assertDoesNotExist()
-   rule.onNodeWithText("Fermer la copie",exact=true).performScrollTo().assertIsDisplayed().performClick()
+   rule.onNodeWithText("Enregistrer la synthèse",substring=false).assertDoesNotExist()
+   rule.onNodeWithText("Fermer la copie",substring=false).performScrollTo().assertIsDisplayed().performClick()
    rule.onNodeWithText("Solde des échéances : 25000 FCFA").assertDoesNotExist()
-   rule.onNodeWithText("Effacer la copie",exact=true).performScrollTo().performClick()
-   rule.onNodeWithText("Ouvrir la copie locale",exact=true).assertDoesNotExist()
+   rule.onNodeWithText("Effacer la copie",substring=false).performScrollTo().performClick()
+   rule.onNodeWithText("Ouvrir la copie locale",substring=false).assertDoesNotExist()
    assertFalse(store.has())
   }finally{store.clear()}
  }
