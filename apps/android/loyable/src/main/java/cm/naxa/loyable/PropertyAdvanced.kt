@@ -97,10 +97,10 @@ import java.util.UUID
  fun dueName(r:JSONObject)=r.getString("due_on")+" — "+r.getLong("balance")+" FCFA"
  LivingSectionTitle(t[0]);Button(enabled=!busy,modifier=Modifier.testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
  if(data!=null){
- availableTabs.filter{it<=5}.forEach{i->OutlinedButton(enabled=!busy,modifier=Modifier.testTag("advanced-tab-"+i),onClick={tab=i;lease="";due="";expense="";amount="";reference="";note="";confirmed=false;msg="";pendingDocument=null;preparedReminder=null}){Text(t[2+i])}}
- if(6 in availableTabs)OutlinedButton(enabled=!busy,modifier=Modifier.testTag("advanced-tab-6"),onClick={tab=6;msg=""}){Text(avCopy[0])}
- if(7 in availableTabs)OutlinedButton(enabled=!busy,modifier=Modifier.testTag("advanced-tab-7"),onClick={tab=7;msg=""}){Text(cal[0])}
- if(8 in availableTabs)OutlinedButton(enabled=!busy,modifier=Modifier.testTag("advanced-tab-8"),onClick={tab=8;msg=""}){Text(reqCopy[0])}
+ availableTabs.filter{it<=5}.forEach{i->LivingChoice(t[2+i],tab==i,!busy,{tab=i;lease="";due="";expense="";amount="";reference="";note="";confirmed=false;msg="";pendingDocument=null;preparedReminder=null},Modifier.fillMaxWidth().testTag("advanced-tab-"+i))}
+ if(6 in availableTabs)LivingChoice(avCopy[0],tab==6,!busy,{tab=6;msg=""},Modifier.fillMaxWidth().testTag("advanced-tab-6"))
+ if(7 in availableTabs)LivingChoice(cal[0],tab==7,!busy,{tab=7;msg=""},Modifier.fillMaxWidth().testTag("advanced-tab-7"))
+ if(8 in availableTabs)LivingChoice(reqCopy[0],tab==8,!busy,{tab=8;msg=""},Modifier.fillMaxWidth().testTag("advanced-tab-8"))
  when(tab){
  0->{if(owner){choices(t[8],leases,lease,{lease=it},::leaseName);Button(enabled=!busy&&lease.isNotEmpty(),onClick={upload.launch(arrayOf("application/pdf","image/png","image/jpeg"))}){Text(t[14])}}
  rows("contracts").forEach{r->Text(r.getString("created_at")+" — "+r.getString("mime")+" — "+r.getInt("byte_count")+" B");if(!r.optBoolean("revoked")){Button(enabled=!busy,onClick={run("contract_get",json("contract_id" to r.getString("id")),false)}){Text(t[15])};if(owner)OutlinedButton(enabled=!busy,onClick={run("contract_revoke",json("contract_id" to r.getString("id")))}){Text(t[16])}}}

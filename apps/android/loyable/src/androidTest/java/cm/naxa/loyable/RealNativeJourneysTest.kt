@@ -363,6 +363,11 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.onNodeWithTag("living-route-"+destination).assertExists()
    rule.onNodeWithTag(heading).assertIsDisplayed()
    (0..4).filter{it!=destination}.forEach{other->rule.onNodeWithTag("living-route-"+other).assertIsNotDisplayed()}
+   if(role=="tenant"&&destination in 1..4){
+    val tag=listOf("","tenant-home-card","tenant-rent-card","tenant-services-card","tenant-account-card")[destination]
+    rule.onNodeWithTag(tag).assertExists()
+    captureLivingPng(listOf("","tenant-home.png","tenant-rent.png","tenant-services.png","tenant-account.png")[destination])
+   }
    if(role=="tenant"&&destination==3)rule.onNodeWithText("Signalements et interventions").performScrollTo().assertIsDisplayed()
    if(role=="tenant"&&destination==1)rule.onNodeWithText("Signalements et interventions").assertIsNotDisplayed()
   }

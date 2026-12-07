@@ -55,11 +55,11 @@ private val tenantCopy=mapOf("fr" to listOf("Accès locataires","Nom du locatair
   }
   Button(enabled=!busy,modifier=Modifier.testTag("tenant-membership-refresh"),onClick={run(if(owner)"tenant_list" else "tenant_memberships")}){Text(t[7])}
   if(rows?.length()==0)Text(t[24])
-  rows?.let{r->for(i in 0 until r.length()){val row=r.getJSONObject(i);val id=row.getString("id");val state=row.getString("state");val stateLabel=when(state){"pending"->t[19];"active"->t[20];"declined"->t[21];else->t[22]};Text((if(owner)row.getString("login_id")+(if(row.isNull("display_name"))"" else " — "+row.getString("display_name")) else row.getString("landlord_name"))+" — "+row.getString("site_name")+" — "+stateLabel)
+  rows?.let{r->for(i in 0 until r.length()){val row=r.getJSONObject(i);val id=row.getString("id");val state=row.getString("state");val stateLabel=when(state){"pending"->t[19];"active"->t[20];"declined"->t[21];else->t[22]};LivingRecord{Text((if(owner)row.getString("login_id")+(if(row.isNull("display_name"))"" else " — "+row.getString("display_name")) else row.getString("landlord_name"))+" — "+row.getString("site_name")+" — "+stateLabel,style=MaterialTheme.typography.titleMedium)
    if(!owner&&state=="pending"){Button(enabled=!busy,onClick={run("tenant_membership_accept",JSONObject().put("membership_id",id))}){Text(t[17])};Button(enabled=!busy,onClick={run("tenant_membership_decline",JSONObject().put("membership_id",id))}){Text(t[18])}}
    if((state=="active"||owner&&state=="pending")&&ending!=id)Button(enabled=!busy,modifier=Modifier.testTag("tenant-membership-end-"+id),onClick={ending=id}){Text(t[8])}
    if(ending==id){Text(t[9],Modifier.testTag("tenant-membership-end-question-"+id));Button(enabled=!busy,modifier=Modifier.testTag("tenant-membership-end-confirm-"+id),onClick={run("tenant_membership_end",JSONObject().put("membership_id",id))}){Text(t[8])};TextButton(enabled=!busy,modifier=Modifier.testTag("tenant-membership-end-cancel-"+id),onClick={ending=""}){Text("×")}}
-  }}
+  }}}
  }
  if(msg.isNotEmpty())Text(msg)
 }
