@@ -1061,3 +1061,7 @@ Recontrôle direct [47713352253](https://github.com/audreymendomo23-netizen/FAMI
 
 ### 7 décembre 2026 — stratégie de clôture rapide et respect du chemin critique
 Référence B1 47713352253 8/8 SUCCESS. Le mandat de réutilisation ne dispense pas de la fermeture stricte des portes B1 puis B2/DRAW officiel. Prioriser le socle existant, qualifications hébergées et décisions applicables avant transfert chat/médias/réunions ; aucun transfert ni changement COTIZ dans cette passe. Registre strict 48 lots 0 V/42 J/6 R inchangé, aucune nouvelle qualification revendiquée, aucun déploiement ni migration.
+
+
+### 72.24 — maintien B1 et priorisation du chemin critique
+47713352253 recontrôlé 8/8 SUCCESS. Aucun nouveau code, transfert ni rejeu COTIZ ; conserver le candidat existant. Échéance native au retour de veille, postflight SQL complémentaire, cible hébergée et DRAW officiel restent ouverts. Réutilisation inter-applications conditionnée aux portes B1 puis B2/DRAW, aucune dérogation ou activation anticipée. Registre strict 48 lots 0 V/42 J/6 R inchangé. Aucun déploiement ni migration.
