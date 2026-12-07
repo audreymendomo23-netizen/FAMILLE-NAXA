@@ -100,7 +100,7 @@ try{
   await page.getByRole('button',{name:'Diagnostic abonnements',exact:true}).click();
   await page.getByText('Aucune demande de paiement disponible.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Commissions BA',exact:true}).click();
-  await page.getByText('Aucune commission accessible dans ce registre candidat.',{exact:true}).waitFor();
+  await page.getByText('Aucune commission disponible.',{exact:true}).waitFor();
   }else{for(const name of ['Diagnostic abonnements','Commissions BA'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),0);}
   if(process.env.CONTROL_NATIVE_CLIENTS==='true'){
    await page.getByRole('button',{name:'Créer un compte client',exact:true}).click();
