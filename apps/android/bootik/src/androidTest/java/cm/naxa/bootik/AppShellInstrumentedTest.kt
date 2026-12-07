@@ -3,6 +3,8 @@ package cm.naxa.bootik
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -22,7 +24,7 @@ class AppShellInstrumentedTest {
     fun connectionScreenAndLocalReturnAreVisible() {
         composeRule.onNodeWithText("Identifiant").assertExists()
         composeRule.onNodeWithText("Mot de passe").assertExists()
-        composeRule.onNodeWithText("Brouillons locaux").performClick()
+        composeRule.onNodeWithText("Brouillons locaux").performScrollTo().performClick()
         composeRule.onNodeWithTag("bootik-setup-list").assertExists()
     }
 
@@ -48,10 +50,17 @@ class AppShellInstrumentedTest {
 
     @Test
     fun retailFirstSetupAndFourteenProfileEntryPointAreVisible() {
-        composeRule.onNodeWithText("Brouillons locaux").performClick()
+        composeRule.onNodeWithText("Brouillons locaux").performScrollTo().performClick()
         composeRule.onNodeWithText("BOOTIK").assertExists()
         composeRule.onNodeWithText(composeRule.activity.getString(R.string.universe_retailer)).assertExists()
         composeRule.onNodeWithTag("bootik-setup-list").performScrollToIndex(16)
         composeRule.onNodeWithText(composeRule.activity.getString(R.string.profile_brocante)).assertExists()
+    }
+    @Test
+    fun compactAndWideLoginControlsRemainReachable() {
+        composeRule.onNodeWithTag("login-identifier").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("login-password").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("login-submit").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Brouillons locaux").performScrollTo().assertIsDisplayed()
     }
 }
