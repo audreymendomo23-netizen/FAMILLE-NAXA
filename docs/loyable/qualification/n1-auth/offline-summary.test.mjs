@@ -4,7 +4,7 @@ const now=Date.now(),s={role:"owner",require_password_change:false,expires_at:no
 const data={sites:[{name:"PRIVATE_SITE"}],units:[{label:"PRIVATE_UNIT"}],leases:[{tenant:"PRIVATE_NAME"}],dues:[{balance:1200},{balance:"800"}],payments:[{reference:"PRIVATE_REFERENCE"}]};
 const v=summary(data,s,now);assert.equal(v.balance,2000);assert.equal(v.expires,now+TTL);assert.equal(v.units,1);assert.ok(!JSON.stringify(v).includes("PRIVATE"));
 assert.throws(()=>summary(data,{...s,role:"tenant"},now));assert.throws(()=>summary(data,{...s,expires_at:now},now));assert.throws(()=>summary({...data,dues:[{balance:-1}]},s,now));assert.throws(()=>summary({...data,dues:[{balance:null}]},s,now));
-const p="synthetic local passphrase",raw=await seal(v,p,now);assert.ok(!raw.includes("2000"));assert.deepEqual(await unseal(raw,p,now),v);
+const p="synthetic local passphrase",raw=await seal(v,p,now);assert.ok(!raw.includes('"balance"')&&!raw.includes("PRIVATE"));assert.deepEqual(await unseal(raw,p,now),v);
 await assert.rejects(unseal(raw,"wrong passphrase",now));await assert.rejects(unseal(raw,p,now+TTL));await assert.rejects(unseal(raw,p,now-1));await assert.rejects(seal(v,"short",now));
 const changed=JSON.parse(raw);changed.cipher=(changed.cipher[0]==="A"?"B":"A")+changed.cipher.slice(1);await assert.rejects(unseal(JSON.stringify(changed),p,now));
 console.log("LOYABLE_OFFLINE_SUMMARY_CODEC_PASS: aggregate only, encrypted, expiry, wrong secret, tamper and unauthorized scope denied");

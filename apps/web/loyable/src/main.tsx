@@ -6,7 +6,7 @@ import {flushSync} from "react-dom";
 import {revealOwnerTheme} from "./owner-theme-motion";
 import {OwnerAmbientBubbles} from "./owner-ambient";
 import {login,restore,request,parseSession} from "./session.mjs";
-import {OfflineSummary} from "./offline-summary";
+import {OfflineSummary} from "./offline-summary.tsx";
 import {clearOfflineSummary} from "./offline-summary.mjs";
 import {authCopy} from "./auth-copy.mjs";
 import "./style.css";

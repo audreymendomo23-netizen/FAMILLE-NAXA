@@ -7,6 +7,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
@@ -51,7 +52,8 @@ internal class OfflineSummaryStore(context:Context){
  private val pref=context.getSharedPreferences("loyable_offline_summary_v1",Context.MODE_PRIVATE)
  fun has()=pref.contains("copy")
  fun clear(){synchronized(lock){generation++;check(pref.edit().remove("copy").commit())}}
- fun save(data:JSONObject,s:NativeSession,p:String):JSONObject{val g=synchronized(lock){++generation};val v=OfflineSummaryCodec.project(data,s);val raw=OfflineSummaryCodec.seal(v,p);synchronized(lock){check(g==generation&&v.getLong("expires")>System.currentTimeMillis());check(pref.edit().putString("copy",raw).commit())};return v}
+ fun ticket():Long=synchronized(lock){++generation}
+ fun save(data:JSONObject,s:NativeSession,p:String,g:Long=ticket()):JSONObject{val v=OfflineSummaryCodec.project(data,s);val raw=OfflineSummaryCodec.seal(v,p);synchronized(lock){check(g==generation&&v.getLong("expires")>System.currentTimeMillis());check(pref.edit().putString("copy",raw).commit())};return v}
  fun read(p:String):JSONObject{val pair=synchronized(lock){generation to requireNotNull(pref.getString("copy",null))};val v=OfflineSummaryCodec.open(pair.second,p);synchronized(lock){check(pair.first==generation&&pair.second==pref.getString("copy",null))};return v}
  private companion object{val lock=Any();var generation=0L}
 }
@@ -61,8 +63,8 @@ internal class OfflineSummaryStore(context:Context){
  var exists by remember{mutableStateOf(store.has())};var pass by remember{mutableStateOf("")};var value by remember{mutableStateOf<JSONObject?>(null)};var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)}
  LaunchedEffect(value){val v=value?:return@LaunchedEffect;delay((v.getLong("expires")-System.currentTimeMillis()).coerceAtLeast(0));value=null}
  if(s==null&&!exists)return
- fun run(save:Boolean){if(busy||pass.length<12)return;val p=pass;pass="";busy=true;error=false;value=null;scope.launch{try{val v=withContext(Dispatchers.IO){if(save){val active=requireNotNull(s);val data=api.property(active,"list");ensureActive();store.save(data,active,p)}else store.read(p)};value=v;exists=true}catch(e:CancellationException){throw e}catch(_:Exception){error=true}finally{busy=false}}}
- Text(t[0],style=MaterialTheme.typography.titleLarge);Text(t[1]);OutlinedTextField(pass,{pass=it.take(128)},enabled=!busy,label={Text(t[2])},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth())
+ fun run(save:Boolean){if(busy||pass.length<12)return;val p=pass;pass="";busy=true;error=false;value=null;scope.launch{try{val v=withContext(Dispatchers.IO){if(save){val active=requireNotNull(s);val ticket=store.ticket();val data=api.property(active,"list");ensureActive();store.save(data,active,p,ticket)}else store.read(p)};value=v;exists=true}catch(e:CancellationException){throw e}catch(_:Exception){error=true}finally{busy=false}}}
+ Text(t[0],style=MaterialTheme.typography.titleLarge);Text(t[1]);OutlinedTextField(pass,{pass=it.take(128)},enabled=!busy,label={Text(t[2])},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("offline-passphrase"))
  if(s!=null)Button(onClick={run(true)},enabled=!busy&&pass.length>=12,modifier=Modifier.fillMaxWidth()){Text(t[3])}
  if(exists){Button(onClick={run(false)},enabled=!busy&&pass.length>=12,modifier=Modifier.fillMaxWidth()){Text(t[4])};OutlinedButton(onClick={store.clear();exists=false;value=null;pass=""},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(t[5])}}
  if(error)Text(t[6],color=MaterialTheme.colorScheme.error)
