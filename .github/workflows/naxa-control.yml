@@ -91,7 +91,7 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_collection_claim_v1.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_collection_claim_assertions.sql
           createdb control_collection_native_test
-          PGDATABASE=control_collection_native_test psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_collection_native_fixture.sql -f supabase/drafts/naxa_control_collection_receiver_v1.sql -f supabase/drafts/naxa_control_collection_claim_v1.sql -f docs/naxa-control/integration/collection-native-apply.sql -f supabase/local-tests/naxa_control_collection_native_assertions.sql
+          PGDATABASE=control_collection_native_test psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_collection_native_fixture.sql -f supabase/drafts/naxa_control_collection_receiver_v1.sql -f supabase/drafts/naxa_control_collection_claim_v1.sql -f docs/naxa-control/integration/collection-native-apply.sql -f supabase/local-tests/naxa_control_collection_native_assertions.sql -f docs/naxa-control/integration/collection-native-recovery.sql -f supabase/local-tests/naxa_control_collection_recovery_assertions.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_billing_assertions.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_ba_ledger_v1.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_ba_commissions_read_v2.sql
