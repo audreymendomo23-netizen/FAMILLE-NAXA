@@ -21,3 +21,6 @@ Campagne 47776349680 : sept jobs SUCCESS (270 assertions hors navigateur), Chrom
 
 ## Relevé 07/12/2026 — raccordements
 47777676647 SUCCESS, 339 distinctes dont 12 Chromium ; 2e2a19dd B1.6 +17 et 28907a35 B4.2/B9.4 +8, 364 distinctes prévues. 47778551513 queued/pending : collect-browser 146491641032 queued/pending; workflow-reference 146491641334 queued/pending; api-reference 146491641425 queued/pending; collect-reference 146491641466 queued/pending; provenance-reference 146491641617 queued/pending; domain 146491641632 queued/pending; postgres-reference 146491641674 queued/pending; api-postgres-reference 146491641807 queued/pending. Toutes les limites de production restent ouvertes. NO GO.
+
+## Relevé 07/12/2026 — mandat vertical validé
+B3.2/B3.3/B10.3 : pipeline persistant signé et interface de référence, 21 recettes ajoutées, 385 prévues. CI NAXA 360 - qualification domaine 47780519532 queued/pending; Famille NAXA — validation groupée 0.1/0.2 47780519432 queued/pending. Base 364/364 confirmée. Ouverts : création prospect/opportunité, affectation, publication, source native, Kanban et langues, identité réelle et déploiement. NO GO maintenu.
