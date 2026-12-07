@@ -85,10 +85,6 @@ export async function handle(request,env,fetcher=fetch){
    return reply(out.status,out.status===200?{result:out.result}:out.result);
   }
   const usernameOf=v=>typeof v==='string'&&/^[a-z][a-z0-9_.-]{3,31}$/.test(v.trim().toLowerCase())?v.trim().toLowerCase():null;
-  const hashOf=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grillad:'+v))),x=>x.toString(16).padStart(2,'0')).join('');
-  const aliasOf=async username=>'grillad-'+(await hashOf('internal:'+username)).slice(0,48)+'@accounts.grillad.invalid';
-  const validProfile=b=>typeof b.name==='string'&&b.name.trim().length>=2&&b.name.length<=80&&typeof b.organization==='string'&&b.organization.trim().length>=2&&b.organization.length<=160&&typeof b.site_name==='string'&&b.site_name.trim().length>=2&&b.site_name.length<=160&&/^\+[1-9]\d{7,14}$/.test(String(b.phone||''))&&b.terms==='grillad-2026-11-28-v1'&&!/[\x00-\x1f\x7f]/.test(b.name+b.organization+b.site_name);
-  const strong=v=>typeof v==='string'&&v.length>=10&&v.length<=128&&/[A-Za-z]/.test(v)&&/\d/.test(v)&&/[^A-Za-z0-9]/.test(v);
   if(body.action==='login'||body.action==='recovery'){
    if(!env.service)return reply(503,{error:'AUTH_NOT_CONFIGURED'});
    const rawIdentifier=String(body.phone||'').trim().toLowerCase();
