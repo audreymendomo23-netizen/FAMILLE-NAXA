@@ -9,6 +9,11 @@
 - Reprise : lire cette section avant les anciens historiques, vérifier le head GitHub et les runs ; reprendre le seul lot ouvert sans recommencer le chantier. Maintenir les preuves vertes par identifiant et SHA.
 
 
+## RELEVÉ PRIORITAIRE — 07/12/2026 : check production et CI offline/responsive
+
+Production précédente a47b505ca963b70c0e2976c1134209777c3840d1 confirmée : promotion 47810131264 SUCCESS 2/2, job 146610054983 LOYABLE_PRODUCTION_PASS, ID Cloudflare a5a3850a-f33d-4225-bb15-075253b98d1d, contrôle canonique 23/23 ; audit authentifié 47809835882 SUCCESS, 44/44 captures et navigation. Nouveau lot offline 471d5b2a non inclus dans production. CI 47812515400 : Web 146606305508 SUCCESS, codec PASS et quatre COLD_START_PASS 360/390/820/1440 (vraie coupure réseau, rechargement, mauvais secret, lecture seule, purge après refus). Android 146606304982 BUILD SUCCESSFUL et JVM verts ; instrumentations non démarrées : runner découpe la boucle shell ligne par ligne, /usr/bin/sh syntax error expecting done, avant premier test. Correctif : script bash dédié, trois tailles contrôlées par adb, contrôle XML testcase exact réussi sans skip, restauration des dimensions par trap ; aucune assertion affaiblie. Nouvelle CI déclenchée, résultats à constater. Mode offline intégral métier toujours incomplet ; écritures non financières et conflits non implémentés, aucune déclaration de clôture totale ni promotion du lot offline dans cette passe.
+
+
 ## RELEVÉ PRIORITAIRE — 07/12/2026 : recettes supplémentaires offline et multi-formats
 
 Lot 6eef5e6c poussé sur branche isolée ; résolution import TSX explicite, garde génération native prise avant requête serveur, assertion chiffrement non probabiliste. Recette navigateur dédiée : 360/390/820/1440, véritable service worker puis coupure réseau et rechargement, mauvais secret refusé, lecture seule, réauthentification refusée purge copie, aucun tableau privé authentifié via cache. Recette Android instrumentée sur émulateur 360x640, 640x360, 820x1100, lecture chiffrée, expiration, mauvais secret, aucune écriture, effacement ; couvre nouvelle surface offline, pas tous modules Android. Qualification lancée via workflow isolé, aucune réussite présumée. Ne pas publier ni fusionner pendant promotion du candidat précédent. 

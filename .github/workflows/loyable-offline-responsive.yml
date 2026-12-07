@@ -54,13 +54,4 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: |
-            set -e
-            adb shell wm density 160
-            for size in 360x640 640x360 820x1100; do
-              adb shell wm size "$size"
-              gradle --no-daemon :loyable:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.loyable.OfflineResponsiveTest
-              echo "LOYABLE_NATIVE_OFFLINE_RESPONSIVE_PASS $size"
-            done
-            adb shell wm size reset
-            adb shell wm density reset
+          script: bash docs/loyable/qualification/n1-auth/run-offline-responsive.sh
