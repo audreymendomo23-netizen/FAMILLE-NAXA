@@ -15,6 +15,10 @@ do $$declare v uuid; w uuid; d jsonb;begin
  perform public.naxa_control_collection_admin_propose('49000000-0000-4000-8000-000000000002','mtn_momo','wallet','Fixture','699000001',null);
  d:=public.naxa_control_collection_admin_list();
  if jsonb_array_length(d)<>2 or d->0->>'version'<>'2' or d->0->>'state'<>'pending_verification' then raise exception 'VERSION_FAILED';end if;
+ if public.naxa_control_collection_admin_cancel(v,'Coordonnées à corriger')<>v or public.naxa_control_collection_admin_cancel(v,'Coordonnées à corriger')<>v then raise exception 'CANCEL_RETRY_FAILED';end if;
+ d:=public.naxa_control_collection_admin_list();
+ if d->1->>'state'<>'rejected' then raise exception 'CANCEL_STATE_FAILED';end if;
+ begin perform public.naxa_control_collection_admin_cancel('59000000-0000-4000-8000-000000000001','Coordonnées à corriger');raise exception 'FOREIGN_CANCEL_ALLOWED';exception when insufficient_privilege then null;end;
 end $$;
 select set_config('request.jwt.claims','{"aal":"aal1","session_id":"29000000-0000-4000-8000-000000000001"}',true);
 do $$begin begin perform public.naxa_control_collection_admin_list();raise exception 'AAL1_ALLOWED';exception when insufficient_privilege then null;end;end $$;
