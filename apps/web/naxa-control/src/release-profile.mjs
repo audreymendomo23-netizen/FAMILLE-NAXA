@@ -11,6 +11,8 @@ export function pagesStaffProfile(env){
   let role;try{role=JSON.parse(Buffer.from(env.VITE_ADMIN_PUBLIC_KEY.split('.')[1],'base64url').toString('utf8')).role}catch{}
   if(role!=='anon')throw Error('CONTROL_PUBLIC_KEY_REQUIRED');
  }
+ // Opt-in to one immutable preview origin only. Never enable the production alias.
+ const preview=env.CONTROL_SCOPED_STAFF_PREVIEW==='true'&&/^https:\/\/[a-f0-9]{6,64}\.naxa-control\.pages\.dev$/.test(url.origin)&&env.CONTROL_SCOPED_STAFF_PREVIEW_ORIGIN===url.origin;
  // Inventory and central native provisioning are installed. Product availability remains decided by the authenticated server.
- return {VITE_CONTROL_PASSWORD_ONLY:'true',VITE_CONTROL_DUAL_WORKSPACE:'true',VITE_CONTROL_STAFF_DEFAULT:'true',VITE_CONTROL_FINANCIAL_READS:'true',VITE_CONTROL_MANAGED_PASSWORDS:'true',VITE_CONTROL_STAFF_WORKSPACE:'true',VITE_CONTROL_REGIONAL_WORKSPACE:'true',VITE_CONTROL_STAFF_GOVERNANCE:'true',VITE_CONTROL_INTEGRATION_READS:'true',VITE_CONTROL_NATIVE_CLIENTS:'true',VITE_CONTROL_LOYABLE_PASSWORD_ONLY:'true'};
+ return {VITE_CONTROL_SCOPED_STAFF_CANDIDATE:preview?'true':'false',VITE_CONTROL_SCOPED_STAFF_PREVIEW_ORIGIN:preview?url.origin:'',VITE_CONTROL_PASSWORD_ONLY:'true',VITE_CONTROL_DUAL_WORKSPACE:'true',VITE_CONTROL_STAFF_DEFAULT:'true',VITE_CONTROL_FINANCIAL_READS:'true',VITE_CONTROL_MANAGED_PASSWORDS:'true',VITE_CONTROL_STAFF_WORKSPACE:'true',VITE_CONTROL_REGIONAL_WORKSPACE:'true',VITE_CONTROL_STAFF_GOVERNANCE:'true',VITE_CONTROL_INTEGRATION_READS:'true',VITE_CONTROL_NATIVE_CLIENTS:'true',VITE_CONTROL_LOYABLE_PASSWORD_ONLY:'true'};
 }
