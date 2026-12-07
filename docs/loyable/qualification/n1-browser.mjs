@@ -308,6 +308,34 @@ try{
  console.log("LOYABLE_OWNER_704_ROUTE_SHELLS_PASS: 11 routes x 8 widths x 4 locales x 2 themes; mocked data");
  console.log("LOYABLE_OWNER_176_ROUTE_SHELLS_PASS: 11 routes x 4 locales x 4 viewports; mocked data, shell states only");
  console.log("LOYABLE_OWNER_BREATHING_ROOM_PASS: all 704 shells; property panel padding, heading gap, control height and containment where visible");
+ // O06: add actual forward/reverse keyboard traversal on existing synthetic owner shell.
+ // No business writes, no additional dependency; keep scope distinct from screen-reader/physical acceptance.
+ await lang.getByRole("button",{name:"Français",exact:true}).click();
+ let keyboardRoutes=0;
+ for(const theme of ["dark","light"]){
+  if(await page.locator("html").getAttribute("data-theme")!==theme)await matrixTheme.click();
+  await page.waitForFunction(t=>document.documentElement.dataset.theme===t&&!document.documentElement.dataset.ownerThemeTransition,theme);
+  for(const width of [360,1440]){
+   await page.setViewportSize({width,height:800});
+   for(const r of matrixRoutes){
+    const link=r==="loyable-profile"?page.locator(".vp-profile-popover a"):nav.locator('a[href="#'+r+'"]');
+    if(r==="loyable-profile"){await page.locator(".vp-profile-trigger").click();}else if(!await link.isVisible())await nav.locator(".vp-mobile-more").click();
+    await link.click();await page.locator('.ok-content[data-owner-route="'+r+'"]').waitFor();
+    const buttons=page.locator(".vp-task-nav .vp-task-link:visible");
+    assert.ok(await buttons.count()>=2,"O06 shortcut count "+r);
+    const first=buttons.nth(0),second=buttons.nth(1);
+    await first.focus();assert.equal(await first.evaluate(el=>document.activeElement===el),true);
+    await page.keyboard.press("Tab");assert.equal(await second.evaluate(el=>document.activeElement===el),true,"O06 forward "+theme+" "+width+" "+r);
+    await page.keyboard.press("Shift+Tab");assert.equal(await first.evaluate(el=>document.activeElement===el),true,"O06 reverse "+theme+" "+width+" "+r);
+    const focus=await first.evaluate(el=>{const s=getComputedStyle(el),b=el.getBoundingClientRect();return {visible:el.matches(":focus-visible"),outline:s.outlineStyle!=="none"&&parseFloat(s.outlineWidth)>0,width:b.width,height:b.height}});
+    assert.ok(focus.visible&&focus.outline&&focus.width>0&&focus.height>=44,"O06 keyboard focus indication "+theme+" "+width+" "+r+" "+JSON.stringify(focus));keyboardRoutes++;
+   }
+  }
+ }
+ assert.equal(keyboardRoutes,44);console.log("LOYABLE_O06_SHORTCUT_KEYBOARD_PASS 44/44: Tab, Shift+Tab, focus-visible outline, 11 routes x 2 widths x 2 themes; synthetic owner");
+ // Restore the post-matrix state expected by the preexisting tests.
+ await lang.getByRole("button",{name:"العربية",exact:true}).click();
+
  // Bulk module contract: every direct route panel stays within its own content column;
  // verify the route's actual visible sections, not the absence of hidden overflow.
  for(const width of [360,820,1280,1920]){
