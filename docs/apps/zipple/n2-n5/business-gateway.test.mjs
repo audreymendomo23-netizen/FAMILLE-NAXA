@@ -17,3 +17,95 @@ test("multi-line purchase gateway rejects invalid quantities and passes normaliz
 });
 
 test("converted purchases and receipt forward exact RPC names, units, site and idempotency",async()=>{let seen;const resultId=randomUUID(),handler=createBusinessGateway({origins:[origin],rpc:async(name,args)=>{seen={name,args};return resultId}});const supplier_id=randomUUID(),ingredient_id=randomUUID(),conversion_id=randomUUID(),request_id=randomUUID();const body={supplier_id,ingredient_id,conversion_id,request_id,reference:"ACH-CONV-EDGE",qty_milli:2000,total_xaf:10000};let r=await handler(request("purchase_create_converted",body));assert.equal(r.status,200);assert.equal((await r.json()).data,resultId);assert.deepEqual(seen,{name:"zp_purchase_create_converted",args:{p_access:digest,p_site:site,p_supplier:supplier_id,p_ingredient:ingredient_id,p_conversion:conversion_id,p_request:request_id,p_ref:body.reference,p_qty:2000,p_total:10000}});r=await handler(request("purchase_receive_converted",{purchase_id:resultId,conversion_id,request_id,label:"LOT-CONV-EDGE",qty_milli:1000,expires_on:null}));assert.equal(r.status,200);assert.deepEqual(seen,{name:"zp_purchase_receive_converted",args:{p_access:digest,p_site:site,p_purchase:resultId,p_conversion:conversion_id,p_request:request_id,p_label:"LOT-CONV-EDGE",p_qty:1000,p_expiry:null}});assert.equal((await handler(request("purchase_create_converted",{...body,qty_milli:0}))).status,400);});
+
+const merchantSms = amount => "Payment de 237699123456 Commerce par 237677123456 Client reussi. Informations detaillees: ID transaction: OM.A12345, Montant transaction: " + amount + " FCFA";
+const mtnCredit = (amount, date) => "You have received " + amount + " XAF from Client (237677123456) to your Mobile Money account at " + date + ". Financial transaction ID: MTN-A12345";
+const mtnDebit = (amount, date) => "Your payment of " + amount + " XAF to Commerce (237699123456) was successfully completed at " + date + ". Financial transaction ID: MTN-A12345";
+const receiverRequest = (channel, sender, sms) => new Request(origin + "/zipple-business/sms_delivery_receive", {
+  method: "POST",
+  headers: {"content-type": "application/json", authorization: "Receiver " + raw},
+  body: JSON.stringify({app_id: "ZIPPLE", channel, sender, sms}),
+});
+const payerRequest = (channel, sms) => request("guest_delivery_payment", {
+  delivery: true, operation: "declare", consent: true,
+  order_id: randomUUID(), intent_id: randomUUID(), channel, sms,
+}, "Guest " + raw);
+
+test("trusted receiver sends exact whole FCFA amounts and normalized proof to RPC", async () => {
+  const calls = [];
+  const handler = createBusinessGateway({
+    origins: [origin],
+    rpc: async (name, args) => { calls.push({name, args}); return {status: "received"}; },
+  });
+  const orange = merchantSms("1 500");
+  const mtn = mtnCredit("1,500", "2026-12-03 12:30:45");
+  assert.equal((await handler(receiverRequest("orange_money", "OrangeMoney", orange))).status, 200);
+  assert.equal((await handler(receiverRequest("mtn_momo", "MobileMoney", mtn))).status, 200);
+  assert.deepEqual(calls, [
+    {name: "zp_delivery_receive_sms", args: {
+      p_device_hash: digest, p_channel: "orange_money", p_reference: "OMA12345", p_amount: 1500,
+      p_payer_tail: "677123456", p_merchant_tail: "699123456", p_provider_at: null,
+      p_sms_hash: createHash("sha256").update(orange).digest("hex"),
+    }},
+    {name: "zp_delivery_receive_sms", args: {
+      p_device_hash: digest, p_channel: "mtn_momo", p_reference: "MTNA12345", p_amount: 1500,
+      p_payer_tail: "677123456", p_merchant_tail: null, p_provider_at: "2026-12-03T11:30:45.000Z",
+      p_sms_hash: createHash("sha256").update(mtn).digest("hex"),
+    }},
+  ]);
+});
+
+test("delivery SMS rejects ambiguous amounts, invalid MTN dates and secret codes before RPC", async () => {
+  const calls = [];
+  const handler = createBusinessGateway({
+    origins: [origin], allowGuestOpen: true,
+    rpc: async (name, args) => { calls.push({name, args}); return {status: "received"}; },
+  });
+  const invalid = [
+    receiverRequest("orange_money", "OrangeMoney", merchantSms("1.00")),
+    receiverRequest("orange_money", "OrangeMoney", merchantSms("1,00")),
+    receiverRequest("orange_money", "OrangeMoney", merchantSms("1 50")),
+    receiverRequest("orange_money", "OrangeMoney", merchantSms("1,000.000")),
+    receiverRequest("orange_money", "OrangeMoney", merchantSms("1500") + " OTP : 123456"),
+    receiverRequest("mtn_momo", "MobileMoney", mtnCredit("1500", "2026-02-30 12:30:45")),
+    payerRequest("mtn_momo", mtnDebit("1500", "2026-02-30 12:30:45")),
+    payerRequest("mtn_momo", mtnDebit("1.00", "2026-12-03 12:30:45")),
+    payerRequest("mtn_momo", mtnDebit("1500", "2026-12-03 12:30:45") + " Code secret : 4321"),
+  ];
+  for (const input of invalid) assert.equal((await handler(input)).status, 400);
+  assert.deepEqual(calls, []);
+});
+
+test("MTN payer declaration accepts supported French and English forms without recognizing payment itself", async () => {
+  const calls = [];
+  const handler = createBusinessGateway({
+    origins: [origin], allowGuestOpen: true,
+    rpc: async (name, args) => {
+      calls.push({name, args});
+      return {status: name === "zp_delivery_guest_payment" ? "declaration_received" : "waiting_for_merchant_sms"};
+    },
+  });
+  const date = "2026-12-03 12:30:45";
+  const examples = [
+    mtnDebit("1.500", date),
+    "Votre paiement de 1 500 XAF a Commerce (237699123456) a ete finalise a " + date + ". Identifiant de transaction financiere: MTN-A12345",
+  ];
+  for (const sms of examples) {
+    const response = await handler(payerRequest("mtn_momo", sms));
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {data: {status: "waiting_for_merchant_sms"}});
+  }
+  assert.deepEqual(calls.map(call => call.name), [
+    "zp_delivery_guest_payment", "zp_delivery_guest_reconcile",
+    "zp_delivery_guest_payment", "zp_delivery_guest_reconcile",
+  ]);
+  for (const [index, call] of [calls[0], calls[2]].entries()) {
+    const {intent_id, ...proof} = call.args.p_payload;
+    assert.match(intent_id, /^[0-9a-f-]{36}$/);
+    assert.deepEqual(proof, {
+      channel: "mtn_momo", amount: 1500, reference: "MTNA12345",
+      payer_tail: null, merchant_tail: "699123456", occurred_at: "2026-12-03T11:30:45.000Z",
+      sms_hash: createHash("sha256").update(examples[index]).digest("hex"),
+    });
+  }
+});
