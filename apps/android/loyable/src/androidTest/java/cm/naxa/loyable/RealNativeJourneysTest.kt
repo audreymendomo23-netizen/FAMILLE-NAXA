@@ -309,6 +309,12 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.waitUntil(30000){rule.onAllNodesWithTag("living-photo-"+LOYABLE_LOGIN_PHOTO,useUnmergedTree=true).fetchSemanticsNodes().size==1}
   rule.onNodeWithTag("living-login-hero").assertExists()
   rule.onNodeWithTag("living-login-frame").assertExists()
+  rule.onNodeWithTag("living-login-fixed").assertExists()
+  rule.onNodeWithTag("living-entry-scroll").assertDoesNotExist()
+  rule.onNodeWithText("Living Experience").assertDoesNotExist()
+  rule.onNodeWithText("Marketplace immobilière").assertDoesNotExist()
+  rule.onNodeWithText("FAQ").assertDoesNotExist()
+  rule.onNodeWithTag("living-login-tagline").assertExists()
   rule.onNodeWithTag("living-language-menu").assertHasClickAction()
   val contact=rule.onNodeWithTag("living-login-contact-naxa").fetchSemanticsNode().config[SemanticsProperties.Text].single()
   assertEquals("Vous n’avez pas encore de compte ? Contactez NAXA",contact.text)
