@@ -53,4 +53,16 @@ class BootikOutboxInstrumentedTest{
    d.cache(BootikCatalogCache("org","member","site","[]",1));assertNull(d.catalog("org","other","site"));assertEquals("[]",d.catalog("org","member","site")?.itemsJson)
   }finally{db.close()}
  }
+ @Test fun businessDraftDedupAndExactReceipt()=runBlocking{
+  val db=Room.inMemoryDatabaseBuilder(InstrumentationRegistry.getInstrumentation().targetContext,BootikLocalDatabase::class.java).build()
+  try{
+   val d=db.scoped();val id="11111111-1111-4111-8111-111111111111";val other="22222222-2222-4222-8222-222222222222";val stamp="a".repeat(32)
+   fun draft(key:String):BootikScopedEvent{val p=org.json.JSONObject().put("kind","checkout").put("request_id",key).put("tender_fcfa",1000);return BootikScopedEvent(key,"org","member","site",1,org.json.JSONObject().put("_bootik_action","cash-action").put("scopeStamp",stamp).put("payload",p).toString())}
+   val e=draft(id);d.enqueueBusiness(e);d.enqueueBusiness(draft(other));assertEquals(1,d.events("org","member","site").size);assertTrue(d.pendingBusiness(draft(other)));assertEquals(0,d.events("other","member","site").size)
+   val s=BootikSession("token","member","org","manager",listOf(BootikSite("site","Site")),System.currentTimeMillis()+60000,scopeStamp=stamp)
+   val response=org.json.JSONObject().put("app_id","BOOTIK").put("organization_id","org").put("member_id","member").put("site_id","site").put("action","cash-action").put("state","acknowledged").put("result",org.json.JSONObject().put("checkout_id",id))
+   assertEquals("acknowledged",BootikBusinessDraft.receipt(e,s,"site",response));response.getJSONObject("result").put("checkout_id",other);assertTrue(runCatching{BootikBusinessDraft.receipt(e,s,"site",response)}.isFailure)
+   assertNull(BootikBusinessDraft.policy("cash-action",org.json.JSONObject().put("kind","close").put("request_id",id)));assertNull(BootikBusinessDraft.policy("payment-debit",org.json.JSONObject().put("request_id",id)))
+  }finally{db.close()}
+ }
 }
