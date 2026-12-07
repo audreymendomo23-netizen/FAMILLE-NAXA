@@ -62,7 +62,7 @@ import org.json.JSONObject
  fun signOut(s:BootikSession){task{try{api.logout(s);message="Session révoquée"}finally{vault.clear();savedToken=null;session=null;unlocked=null;site="";password="";pin="";confirmation=""}}}
  Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(horizontal=12.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
  Text("BOOTIK • Connexion et services",style=MaterialTheme.typography.headlineSmall)
- if(!networkOnline)Text("Hors connexion : seules les opérations locales autorisées sont disponibles. Confirmation après synchronisation.",color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodyMedium,modifier=Modifier.testTag("network-offline"))
+ if(!networkOnline)Text("Hors connexion : les opérations admissibles sont mises en attente locale. Consultez Stock et achats pour les synchroniser après reconnexion. Aucun paiement externe confirmé.",color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodyMedium,modifier=Modifier.testTag("network-offline"))
  val current=session
  LaunchedEffect(current?.token){
   if(current!=null){
