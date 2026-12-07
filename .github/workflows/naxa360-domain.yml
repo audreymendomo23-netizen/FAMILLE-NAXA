@@ -19,6 +19,9 @@ jobs:
       - run: node apps/naxa360/collect/collect-queue.test.mjs
       - run: node apps/naxa360/api/identity-verifier.test.mjs
       - run: node apps/naxa360/bi/consolidation-reference.test.mjs
+      - run: node --experimental-strip-types apps/naxa360/bi/review-signals.test.mjs
+      - run: node apps/naxa360/crm/pipeline-reference.test.mjs
+      - run: node apps/naxa360/qualification/release-gate.test.mjs
   postgres-reference:
     runs-on: ubuntu-latest
     services:
