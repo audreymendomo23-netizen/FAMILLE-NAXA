@@ -80,6 +80,8 @@ begin
  if existing<>i.id then raise exception 'CREDIT_ALREADY_CLAIMED' using errcode='23505';end if;
  return e.id;
  end if;
+ if exists(select 1 from naxa_control_private.collection_native_intent other where other.id<>i.id and other.destination_version=e.destination_version and other.receiver_id=i.receiver_id and other.purpose=i.purpose and other.reference=e.reference and other.payer_phone=e.payer_phone and other.amount_fcfa=e.amount_fcfa and e.occurred_at between other.created_at and other.expires_at) then
+ raise exception 'CREDIT_AMBIGUOUS' using errcode='22023';end if;
  insert into naxa_control_private.collection_credit_claim(evidence_id,intent_id) values(e.id,i.id);
  insert into naxa_control_private.collection_application_queue(evidence_id) values(e.id);
  return e.id;
