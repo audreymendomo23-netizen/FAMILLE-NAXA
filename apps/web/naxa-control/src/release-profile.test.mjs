@@ -10,7 +10,9 @@ test('Pages release is constrained to the existing Control project and branch',(
 });
 
 test('scoped STAFF preview is exact-origin opt-in and never enables the production alias',()=>{
- const preview=baseline.CF_PAGES_URL, opt={...baseline,CONTROL_SCOPED_STAFF_PREVIEW:'true',CONTROL_SCOPED_STAFF_PREVIEW_ORIGIN:preview};
+ const preview=baseline.CF_PAGES_URL, opt={...baseline,CF_PAGES_BRANCH:'work/naxa-control-staff-preview',CONTROL_SCOPED_STAFF_PREVIEW:'true',CONTROL_SCOPED_STAFF_PREVIEW_ORIGIN:preview};
+ assert.equal(pagesStaffProfile({...opt,CONTROL_SCOPED_STAFF_PREVIEW_ORIGIN:undefined}).VITE_CONTROL_SCOPED_STAFF_PREVIEW_ORIGIN,preview);
+ assert.equal(pagesStaffProfile({...opt,CF_PAGES_BRANCH:baseline.CF_PAGES_BRANCH}).VITE_CONTROL_SCOPED_STAFF_CANDIDATE,'false');
  assert.equal(pagesStaffProfile(baseline).VITE_CONTROL_SCOPED_STAFF_CANDIDATE,'false');
  assert.equal(pagesStaffProfile({...baseline,VITE_CONTROL_SCOPED_STAFF_CANDIDATE:'true'}).VITE_CONTROL_SCOPED_STAFF_CANDIDATE,'false');
  assert.equal(pagesStaffProfile(opt).VITE_CONTROL_SCOPED_STAFF_CANDIDATE,'true');
