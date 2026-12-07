@@ -13,6 +13,7 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.testTag
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.rememberScrollState
@@ -58,9 +59,9 @@ class MainActivity:ComponentActivity(){
  override fun onStop(){lockGeneration++;super.onStop()}
 }
 @OptIn(ExperimentalFoundationApi::class)
-@Composable private fun LoyableEntry(lockGeneration:Int,incomingTenantEntry:String?=null,onLinkConsumed:()->Unit={}){
+@Composable internal fun LoyableEntry(lockGeneration:Int,incomingTenantEntry:String?=null,apiOverride:LoyableAuth?=null,onLinkConsumed:()->Unit={}){
  val context=LocalContext.current
- val api=remember{LoyableAuth(context)}
+ val api=remember(apiOverride){apiOverride?:LoyableAuth(context)}
  val vault=remember{SessionVault(context)}
  val pinManager=remember{LocalAccessPinManager(context)}
  val biometric=remember{LocalBiometric(context as android.app.Activity)}
@@ -123,8 +124,10 @@ class MainActivity:ComponentActivity(){
    else{val out=withContext(Dispatchers.IO){api.login(identifier,password,rememberMe)};persist(out)}
   }catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{password="";next="";confirm="";busy=false}
  }}
+ val entryScroll=rememberScrollState()
+ LaunchedEffect(roleNav){if(roleNav)entryScroll.scrollTo(0)}
  val colors=if(dark)LoyableDark else LoyableLight
- CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().imePadding().verticalScroll(rememberScrollState()).padding(start=16.dp,end=16.dp,top=20.dp,bottom=if(roleNav)148.dp else if(session?.role=="owner")88.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
+ CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().imePadding().verticalScroll(entryScroll).padding(start=16.dp,end=16.dp,top=20.dp,bottom=if(roleNav)148.dp else if(session?.role=="owner")88.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
  LoyableModule {
  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
   Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(172.dp).height(44.dp),contentScale=ContentScale.Fit)
@@ -139,11 +142,11 @@ class MainActivity:ComponentActivity(){
  Text(tr(if(s?.mustChange==true)"change_password_explainer" else if(recovery)"recovery_explainer" else "login_subtitle"))
  if(s==null&&restoreRetry)TextButton(onClick={restoreAttempt++},enabled=!busy){Text(when(locale){"en"->"Retry saved session";"ff-CM"->"Fuɗɗito naatugol";else->"Réessayer la session enregistrée"})}
  
- if(s==null)OutlinedTextField(identifier,{identifier=it.uppercase()},label={Text(tr("login_identifier"))},placeholder={Text("LY-000000")},singleLine=true,modifier=Modifier.fillMaxWidth())
+ if(s==null)OutlinedTextField(identifier,{identifier=it.uppercase()},label={Text(tr("login_identifier"))},placeholder={Text("LY-000000")},singleLine=true,modifier=Modifier.fillMaxWidth().testTag("living-login-id"))
 
  if(recovery&&s==null)OutlinedTextField(note,{note=it.take(500)},label={Text(tr("recovery_note"))},modifier=Modifier.fillMaxWidth())
  else{
- OutlinedTextField(password,{password=it},label={Text(tr(if(s?.mustChange==true)"current_password" else "password"))},singleLine=true,visualTransformation=if(reveal)VisualTransformation.None else PasswordVisualTransformation(),trailingIcon={TextButton(onClick={reveal=!reveal}){Text(tr(if(reveal)"hide" else "show"))}},modifier=Modifier.fillMaxWidth())
+ OutlinedTextField(password,{password=it},label={Text(tr(if(s?.mustChange==true)"current_password" else "password"))},singleLine=true,visualTransformation=if(reveal)VisualTransformation.None else PasswordVisualTransformation(),trailingIcon={TextButton(onClick={reveal=!reveal}){Text(tr(if(reveal)"hide" else "show"))}},modifier=Modifier.fillMaxWidth().testTag("living-login-password"))
  if(s?.mustChange==true){OutlinedTextField(next,{next=it},label={Text(tr("new_password"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth());OutlinedTextField(confirm,{confirm=it},label={Text(tr("confirm_password"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth())}
  else Row(verticalAlignment=Alignment.CenterVertically){Checkbox(rememberMe,{rememberMe=it});Text(tr("remember_me"))}
  }
@@ -191,8 +194,8 @@ class MainActivity:ComponentActivity(){
  var message by remember(memberScope){mutableStateOf("")}
  Text(t.getValue("local_pin_title"),style=MaterialTheme.typography.titleLarge)
  Text(t.getValue(if(enrolled)"local_pin_unlock_explainer" else "local_pin_setup_explainer"))
- OutlinedTextField(pin,{pin=it.filter{c->c in '0'..'9'}.take(4)},label={Text(t.getValue("local_pin_entry"))},visualTransformation=PasswordVisualTransformation(),singleLine=true,modifier=Modifier.fillMaxWidth())
- if(!enrolled)OutlinedTextField(confirm,{confirm=it.filter{c->c in '0'..'9'}.take(4)},label={Text(t.getValue("local_pin_confirmation"))},visualTransformation=PasswordVisualTransformation(),singleLine=true,modifier=Modifier.fillMaxWidth())
+ OutlinedTextField(pin,{pin=it.filter{c->c in '0'..'9'}.take(4)},label={Text(t.getValue("local_pin_entry"))},visualTransformation=PasswordVisualTransformation(),singleLine=true,modifier=Modifier.fillMaxWidth().testTag("living-pin"))
+ if(!enrolled)OutlinedTextField(confirm,{confirm=it.filter{c->c in '0'..'9'}.take(4)},label={Text(t.getValue("local_pin_confirmation"))},visualTransformation=PasswordVisualTransformation(),singleLine=true,modifier=Modifier.fillMaxWidth().testTag("living-pin-confirm"))
  Button(enabled=LocalAccessPinPolicy.isValid(pin)&&(enrolled||pin==confirm),onClick={
   val result=if(enrolled)manager.verify(memberScope,pin)else manager.enroll(memberScope,pin)
   pin="";confirm=""
@@ -208,7 +211,7 @@ class MainActivity:ComponentActivity(){
 
 @Composable private fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg") {
  val context=LocalContext.current
- val photograph by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,context,asset){value=withContext(Dispatchers.IO){listOf(asset,"images/editorial/cuisine-bleue.jpg").distinct().firstNotNullOfOrNull{path->runCatching{context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it)?.asImageBitmap()}}.getOrNull()}}}
+ val photograph by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,context,asset){value=withContext(Dispatchers.IO){listOf(asset,"images/editorial/cuisine-bleue.jpg").distinct().firstNotNullOfOrNull{path->runCatching{run{val bounds=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true};context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,bounds)};require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>1400||bounds.outHeight/sample>1400)sample*=2;context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap()}}}.getOrNull()}}}
  if(photograph!=null){
   Image(bitmap=photograph,contentDescription=null,modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(MaterialTheme.shapes.large),contentScale=ContentScale.Crop)
   Text(when(locale){"en"->"Illustrative photograph";"ar"->"صورة توضيحية";"ff-CM"->"Natal hollirgal";else->"Photographie d’illustration"},style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
@@ -232,7 +235,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
   "ff-CM"->if(owner)"Toppito cuudi maa." else "Suudu maa e nokkuure woore."
   else->if(owner)"Votre patrimoine, en toute maîtrise." else "Votre logement et votre vie locative, au même endroit."
  }
- Surface(Modifier.fillMaxWidth().alpha(opacity),shape=MaterialTheme.shapes.extraLarge,color=MaterialTheme.colorScheme.primaryContainer){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+ Surface(Modifier.fillMaxWidth().alpha(opacity).testTag("living-hero-"+role),shape=MaterialTheme.shapes.extraLarge,color=MaterialTheme.colorScheme.primaryContainer){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
  Text(title,style=MaterialTheme.typography.headlineMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
  Text(subtitle,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
  LoyableEditorialPhoto(locale,if(owner)"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg")
