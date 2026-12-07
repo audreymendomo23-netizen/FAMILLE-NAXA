@@ -1,0 +1,39 @@
+name: ZIPPLE — production identity and live recipe (5ce5edc1)
+on:
+  push:
+    branches: [work/zipple-release-reconciliation-20261207]
+    paths: [".github/workflows/zipple-production-proof-5ce5edc1.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      LIVE: https://naxa-zipple.pages.dev
+      EXPECTED_JS: index-O_B_um75.js
+      EXPECTED_CSS: index-n3Pb6v3V.css
+    steps:
+      - name: Prove public release identity from runner without Cloudflare credentials
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' "$LIVE/?zipple_release_proof=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" -o "$RUNNER_TEMP/zipple-live.html"
+          grep -oE '/assets/[^" ]+\.(js|css)' "$RUNNER_TEMP/zipple-live.html" | sort -u
+          grep -Fq "/assets/$EXPECTED_JS" "$RUNNER_TEMP/zipple-live.html" || { echo "::error::ZIPPLE production is not serving qualified JavaScript"; exit 1; }
+          grep -Fq "/assets/$EXPECTED_CSS" "$RUNNER_TEMP/zipple-live.html"
+          curl --fail --silent --show-error --max-time 60 -H 'Accept-Encoding: identity' "$LIVE/assets/$EXPECTED_JS" -o "$RUNNER_TEMP/$EXPECTED_JS"
+          curl --fail --silent --show-error --max-time 60 -H 'Accept-Encoding: identity' "$LIVE/assets/$EXPECTED_CSS" -o "$RUNNER_TEMP/$EXPECTED_CSS"
+          (cd "$RUNNER_TEMP"; printf '%s\n' '99f0ea722690fa53f2d32d6ac104d60a8fe0d923e446c34fa23632903e7fa477  index-O_B_um75.js' 'a0bdf9dc77fbfbd1d81494039ac84419df5da644cbdcbe8c841ec95881e0b70e  index-n3Pb6v3V.css' | sha256sum -c -)
+          echo ZIPPLE_PUBLIC_QUALIFIED_ASSET_HASHES_PASS
+      - uses: actions/checkout@v4
+        with:
+          ref: 5ce5edc15ad6609aa091693ab684f84e8fbf7b6f
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: bash docs/apps/zipple/n1/ci-npm-install.sh tools playwright@1.51.1
+      - run: node "$RUNNER_TEMP/zipple-ci-tools/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Reuse exact qualified live Pages smoke recipe
+        run: node --test docs/apps/zipple/n1/hosted/pages-live.test.mjs
