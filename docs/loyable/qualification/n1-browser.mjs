@@ -133,6 +133,8 @@ try{
  await page.locator("#ok-property-management").getByRole("button",{name:"Liste",exact:true}).click();
  assert.equal(await page.locator("#loyable-profile").isVisible(),false);
  assert.equal(await page.getByRole("region",{name:"Architecture du patrimoine",includeHidden:true}).count(),0);
+ await page.locator(".vp-profile-trigger").click();await page.locator("[data-owner-qr-entry]").click();await page.locator("#vp-landlord-qr").waitFor();assert.equal(await page.locator(".ok-content").getAttribute("data-owner-route"),"loyable-tenants");await page.getByRole("link",{name:"Télécharger le QR universel (PNG)",exact:true}).waitFor();
+ console.log("LOYABLE_OWNER_QR_DISCOVERY_PASS: header profile to existing landlord QR, universal PNG export visible");
  await openNav("Collaborateurs",false);
  assert.equal(await nav.getByRole("link",{name:"Collaborateurs",exact:false,includeHidden:true}).getAttribute("aria-current"),"page");
  assert.equal(await page.locator("#loyable-management").isVisible(),false);

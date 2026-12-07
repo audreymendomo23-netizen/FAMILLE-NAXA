@@ -220,6 +220,13 @@ assert.equal((await req("sticker_funding_set",{...fundingBody,funding_mode:"naxa
 assert.equal((await profile(second.access_token,secondDevice)).sticker_name,null);
 console.log("LOYABLE_STICKER_FUNDING_PASS: verified operator attestation, owner denied, tenant-specific name only when owner-funded");
 const secondCode=await qrAction("landlord_qr_generate",second.access_token,secondDevice);assert.notEqual(firstCode,secondCode);
+const operatorSticker={identifier:newCred.login_id};
+assert.equal((await req("operator_sticker_status",operatorSticker,op.access_token,opDevice)).status,401);
+assert.equal((await req("operator_sticker_status",operatorSticker,second.access_token,secondDevice)).status,401);
+assert.equal((await req("operator_sticker_status",operatorSticker,personal.access_token,td)).status,401);
+const operatorStickerRead=await req("operator_sticker_status",operatorSticker,m.access_token,opDevice);assert.equal(operatorStickerRead.status,200);
+assert.deepEqual(await operatorStickerRead.json(),{code:secondCode,funding_mode:"naxa",sticker_name:null});
+console.log("LOYABLE_OPERATOR_STICKER_STATUS_PASS: exact existing QR, AAL2 operator only, no owner or tenant delegation");
 const focused=async(code)=>{const r=await req("tenant_memberships",{landlord_code:code},personal.access_token,td);assert.equal(r.status,200);return r.json()};
 assert.deepEqual((await focused(firstCode)).memberships.map(x=>x.id),[first.id]);assert.deepEqual((await focused(secondCode)).memberships.map(x=>x.id),[other.id]);assert.deepEqual(await focused(crypto.randomUUID()),{memberships:[],focused:false});
 assert.equal((await req("landlord_qr_generate",{},personal.access_token,td)).status,401);

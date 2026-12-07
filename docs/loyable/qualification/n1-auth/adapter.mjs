@@ -465,6 +465,20 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     await rest("ly_auth_audit",{method:"POST",body:{actor_id:a.id,target_id:target.id,action:"billing.referral.review.read"}});
     return reply(200,{state,reason:r?.review_reason??null,reward_reviews:rewards.map(x=>({wave:x.wave,applied:x.applied_at!==null}))});
    }
+   if(action==="operator_sticker_status"){
+    const {a}=await verified(bearer,installation),amr=claim(bearer,"amr");
+    if(a.role_code!=="support"||a.password_change_required||a.reset_pending||!a.discovery_completed||!a.tour_completed||(await rest("ly_auth_operators?active=eq.true&account_id=eq."+enc(a.id))).length!==1||claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
+    const login=String(body.identifier??"").trim().toUpperCase();if(!idFormat.test(login))deny();
+    if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:operator-sticker:"+a.id)}))return reply(429,{message:"Réessayez plus tard."});
+    const target=await one("ly_auth_accounts?login_id=eq."+enc(login)+"&role_code=eq.owner&active=eq.true&select=id,org_id,password_change_required,reset_pending");
+    await one("ly_auth_orgs?id=eq."+enc(target.org_id)+"&active=eq.true");
+    if(target.password_change_required||target.reset_pending)deny();
+    const funding=await rest("ly_auth_sticker_funding?org_id=eq."+enc(target.org_id)+"&select=mode"),mode=funding[0]?.mode??"unconfirmed";
+    const org=mode==="owner"?await one("ly_auth_orgs?id=eq."+enc(target.org_id)+"&select=name"):null;
+    const rows=await rpc("ly_bill_active",{p_org:target.org_id})?await rest("ly_auth_landlord_qr?org_id=eq."+enc(target.org_id)+"&active=eq.true&select=code"):[];
+    await rest("ly_auth_audit",{method:"POST",body:{actor_id:a.id,target_id:target.id,action:"landlord.qr.operator.read"}});
+    return reply(200,{code:rows[0]?.code??null,funding_mode:mode,sticker_name:org?String(org.name).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g," ").trim().slice(0,160):null});
+   }
    if(action==="sticker_funding_set"){
     const {a}=await verified(bearer,installation);
     const amr=claim(bearer,"amr");if(a.role_code!=="support"||claim(bearer,"aal")!=="aal2"||!Array.isArray(amr)||!amr.some(x=>x.method==="totp"&&Number.isFinite(x.timestamp)&&x.timestamp>=Date.now()/1000-600&&x.timestamp<=Date.now()/1000+30))deny();
