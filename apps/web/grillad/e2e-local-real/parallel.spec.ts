@@ -151,6 +151,61 @@ test('@read-models reports, profile, notices, attendance, prediction and absent 
   }finally{subscriptionState(false)}
   expect((await o({action:'snapshot',from:day,to:day})).finance.ca).toBe(0);
   await o({action:'renewal_status'},403);
+  // REC-37/39: real gateway writes, then backdate only disposable fixture business timestamps.
+  // Three completed historical services, each running from 18:00 through the next midnight.
+  const m=mutation(o),v=mutation(s),item=randomUUID(),sparse=randomUUID();
+  await m('add_item',{name:'Historique CI',family:'Poulet',price:1000,cost:400},item);
+  await m('add_item',{name:'Historique insuffisant CI',family:'Poisson',price:500,cost:200},sparse);
+  const initial=await o({action:'prediction'});
+  expect(initial.items.find(x=>x.item===item)).toMatchObject({quality:'insufficient',quantity:null,observed_days:0});
+  await s({action:'prediction'},403);
+  const baseDate=new Date(day+'T00:00:00Z');
+  const past=(days:number)=>new Date(baseDate.getTime()-days*86400000).toISOString().slice(0,10);
+  const history=[past(4),past(3),past(2)];
+  localSql("insert into grillad_private.service_policy(org,site,start_minute,effective_from,enabled) values('"+org+"','"+site+"',1080,'"+history[0]+"',true)");
+  const cashIds:string[]=[];
+  for(const serviceDay of history){
+   const preparation=randomUUID(),cash=randomUUID(),sale1=randomUUID(),sale2=randomUUID();
+   await m('prepare',{item,qty:2},preparation);
+   await m('open_cash',{opening:0},cash);
+   await v('sell',{item,qty:1,price:1000,received:1000},sale1);
+   await v('sell',{item,qty:1,price:1000,received:1000},sale2);
+   expect((await m('close_cash',{counted:2000})).difference).toBe(0);
+   cashIds.push(cash);
+   // All IDs are generated in this test. Use WAT offsets explicitly, not runner timezone.
+   const start="'"+serviceDay+" 18:00:00+01'::timestamptz";
+   localSql("begin; update grillad_private.preparations set created_at="+start+"+interval '1 hour' where id='"+preparation+"'; update grillad_private.cash set opened_at="+start+",closed_at="+start+"+interval '9 hours' where id='"+cash+"'; update grillad_private.sales set created_at="+start+"+case when id='"+sale1+"' then interval '5 hours' else interval '7 hours' end where id in ('"+sale1+"','"+sale2+"'); update grillad_private.cash_receipts set recorded_at="+start+"+case when id='"+sale1+"' then interval '5 hours' else interval '7 hours' end where id in ('"+sale1+"','"+sale2+"') and org='"+org+"' and site='"+site+"'; commit;");
+  }
+  const tick=JSON.parse(localSql("set role service_role; select public.grillad_daily_tick(50);"));
+  expect(tick.changed).toBeGreaterThanOrEqual(3);
+  const summaries=await o({action:'daily_list'});
+  for(const serviceDay of history){
+   const row=summaries.find(x=>x.service_day===serviceDay);
+   expect(row).toMatchObject({version:1,data:{ca:2000,encaissements:2000,prepared:2,sold:2,cost:800,cash_difference:0,reviewed_cash_difference:0,provisional:false,basis:'server_confirmed_only'}});
+   expect(Date.parse(row.ends_at)-Date.parse(row.starts_at)).toBe(86400000);
+   expect(new Date(row.starts_at).toISOString()).toBe(serviceDay+'T17:00:00.000Z');
+  }
+  expect(JSON.parse(localSql("set role service_role; select public.grillad_daily_tick(50);")).changed).toBe(0);
+  await s({action:'daily_list'},403);
+  const beforeForecast=await o({action:'snapshot',from:history[0],to:day});
+  const forecast=await o({action:'prediction'});
+  expect(forecast.items.find(x=>x.item===item)).toMatchObject({quality:'limited_stock',quantity:2,observed_days:3,possible_shortages:3,remaining:0,additional_preparation:2});
+  expect(forecast.items.find(x=>x.item===sparse)).toMatchObject({quality:'insufficient',quantity:null,observed_days:0});
+  expect(forecast.ca_estimate).toBeNull();
+  const afterForecast=await o({action:'snapshot',from:history[0],to:day});
+  expect(afterForecast.items).toEqual(beforeForecast.items);
+  expect(afterForecast.finance).toEqual(beforeForecast.finance);
+  const manager=await login(request,'manager');
+  try{
+   const g=mutation(scoped(request,manager)),recount=randomUUID();
+   expect((await g('cash_recount_request',{cash:cashIds[0],counted:1950,reason:'Recomptage historique CI'},recount)).status).toBe('pending');
+   expect((await m('cash_recount_decide',{request:recount,decision:'approved',reason:'Contrôle CI'})).status).toBe('approved');
+   expect(JSON.parse(localSql("set role service_role; select public.grillad_daily_tick(50);")).changed).toBe(1);
+   const corrected=(await o({action:'daily_list'})).find(x=>x.service_day===history[0]);
+   expect(corrected).toMatchObject({version:2,data:{ca:2000,cash_difference:0,reviewed_cash_difference:-50}});
+   expect(localSql("select count(*) from grillad_private.daily_summary where org='"+org+"' and site='"+site+"' and service_day='"+history[0]+"' and version=1 and data->>'reviewed_cash_difference'='0'")).toBe('1');
+   expect(JSON.parse(localSql("set role service_role; select public.grillad_daily_tick(50);")).changed).toBe(0);
+  }finally{await close(request,manager)}
  }finally{await close(request,seller);await close(request,owner)}
 });
 test('@resilience competing real HTTP sales and replay, no oversell',async({request})=>{
