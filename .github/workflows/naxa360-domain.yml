@@ -115,6 +115,7 @@ jobs:
       - run: node apps/naxa360/api/signed-calculation-reference.test.mjs
       - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/team-cohort-reference.sql
       - run: node apps/naxa360/bi/team-postgres-reference.test.mjs
+      - run: node apps/naxa360/bi/objective-cascade.test.mjs
       - run: node apps/naxa360/db/projection-api.test.mjs
   workflow-reference:
     runs-on: ubuntu-latest
