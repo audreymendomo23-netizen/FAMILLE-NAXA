@@ -609,3 +609,8 @@ Décision explicite du fondateur : identité orbitale NAXA, 360 vert, orbite jau
 ## 07/12/2026 — Identités des applications
 
 Décision du fondateur : la solution pharmacie est présentée NAXA+, sans monogramme N jaune, avec signe + jaune canari à droite de l'inscription verte originale. Le logo institutionnel NAXA reste intact (header, footer, groupe). Dérivation depuis le PNG officiel, sans redessin du mot NAXA. Tous les logos des applications utilisent désormais la variante WebP détourée avec alpha dans les galeries, fiches, accès et animations ; originaux conservés et contrôle de neutralité des fonds. Ajout d'une recette alpha par solution. Corrections des quatre erreurs statiques relevées sur 001b88d (compteurs des médias, import tariffs, détection du titre NAXA 360 en arabe). Qualification et contrôle visuel nécessaires sur le nouveau commit ; aucune bascule DNS.
+
+
+### 07/12/2026 — Correction chromatique NAXA+ et demande de production
+
+Décision utilisateur : NAXA en jaune canari (#FFCC00), + en vert pharmacie (#00994D), sans monogramme. Logo institutionnel inchangé. Le build 5f20ba69 échouait à cause d'un recadrage fixe hors limites (PNG réel 680 × 172, manifeste antérieur 678 × 177). Le nouveau dérivé détecte le mot vert dans le PNG original et préserve son masque alpha, puis ajoute le +. Recette colorimétrique ajoutée. Le fondateur confirme l'autorisation de déploiement une fois toutes les corrections appliquées. Maintenir les gates et constater leur résultat réel avant bascule; aucune attestation manquante ne peut être inventée. Aucun changement DNS dans ce commit.
