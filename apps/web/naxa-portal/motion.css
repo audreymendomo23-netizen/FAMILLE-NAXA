@@ -364,3 +364,6 @@ body[data-layout="video-reference"] .device-showcase.has-desktop.device-count-2 
 body[data-layout="video-reference"] .device-showcase .device-desktop .device-foot{z-index:0}
 body[data-layout="video-reference"] .device-showcase .device-frame{box-shadow:0 12px 22px #11182733,0 2px 5px #11182730}
 @media(max-width:480px){body[data-layout="video-reference"] .vr-projects .device-showcase.has-desktop.device-count-3{grid-template-columns:minmax(0,1fr) minmax(0,.63fr);grid-template-rows:auto auto auto;gap:12px 10px;padding:6%}body[data-layout="video-reference"] .vr-projects .device-showcase.has-desktop.device-count-3 .device-desktop{grid-area:1/1/2/3;width:100%;margin:0 0 7%}body[data-layout="video-reference"] .vr-projects .device-showcase.has-desktop.device-count-3 .device-tablet{grid-area:2/1;width:100%;margin:0;justify-self:center}body[data-layout="video-reference"] .vr-projects .device-showcase.has-desktop.device-count-3 .device-android{grid-area:2/2;width:90%;transform:none;justify-self:center}body[data-layout="video-reference"] .vr-projects .device-showcase.has-desktop.device-count-3 .device-disclosure{grid-area:3/1/4/3;margin:0}}
+
+/* Four balanced rows for fourteen logos, without adding a new animation. */
+.premium-cloud li:nth-child(n){grid-column:span 4}.premium-cloud li:nth-child(-n+4),.premium-cloud li:nth-child(n+11){grid-column:span 3}

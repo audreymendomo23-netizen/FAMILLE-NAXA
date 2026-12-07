@@ -4,7 +4,7 @@ const {inspectMedia}=require('./media-audit.cjs');
 const base=process.env.NAXA_PREVIEW_ORIGIN||'http://127.0.0.1:4173',lang=process.env.AUDIT_LANG||'fr';
 const match=r=>lang==='fr'?!r.startsWith('/en/')&&!r.startsWith('/ar/'):r.startsWith('/'+lang+'/');
 (async()=>{const browser=await chromium.launch({headless:true});fs.mkdirSync('browser-proof',{recursive:true});const report=[];try{
- const routes=JSON.parse(fs.readFileSync('dist/routes.json','utf8')).filter(match);assert.equal(routes.length,62);
+ const routes=JSON.parse(fs.readFileSync('dist/routes.json','utf8')).filter(match);assert.equal(routes.length,64);
  for(const width of [320,390,900,1440]){
  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});let errors=[];page.on('pageerror',e=>errors.push(e.message));
  for(const route of routes){errors=[];const record={route,width,lang,errors};try{

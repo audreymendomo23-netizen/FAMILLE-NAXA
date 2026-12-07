@@ -1,5 +1,6 @@
 // Editorial scope, not proof of feature availability or release.
 export const details={
+ naxa360:{"source":"docs/VISION_PRODUIT_360.md / docs/naxa360/CONTINUITE.md","items":["Gestion des prospects et des clients","Objectifs commerciaux et suivi des équipes","Tableaux de bord et analyse des performances"]},
  naxa:{source:"NAXA/docs/CAHIER_DES_CHARGES.md §1–2bis",items:["Gestion des officines et des stocks","Recherche et réservation de médicaments","Pilotage des pharmacies et des équipes"]},
  "naxa-security":{source:"docs/naxa-security/NAXA_SECURITY_CAHIER_DES_CHARGES_V1.1.md",items:["Vidéosurveillance et alertes","Pointage et gestion des accès","Supervision de plusieurs sites"]},
  "naxa-hotel":{source:"7 famille naxa/01-cahiers-des-charges/07-naxa-hotel.md",items:["Chambres et réservations","Arrivées et départs","Pilotage des établissements"]},
@@ -15,10 +16,12 @@ export const details={
  widemeet:{source:"docs/widemeet/DESIGN_PHOTOS_20261128.md (branche de travail) / cahier produit",items:["Réunions professionnelles","Communication des équipes","Organisation des échanges"]}
 };
 export const detailEn={
+"Gestion des prospects et des clients":"Lead and customer management","Objectifs commerciaux et suivi des équipes":"Sales targets and team tracking","Tableaux de bord et analyse des performances":"Dashboards and performance analysis",
 "Gestion des officines et des stocks":"Pharmacy and stock management","Recherche et réservation de médicaments":"Medicine search and reservations","Pilotage des pharmacies et des équipes":"Pharmacy and team management","Vidéosurveillance et alertes":"Video surveillance and alerts","Pointage et gestion des accès":"Attendance and access management","Supervision de plusieurs sites":"Multi-site oversight","Chambres et réservations":"Rooms and reservations","Arrivées et départs":"Check-in and check-out","Pilotage des établissements":"Property management","Prestations et rendez-vous":"Services and appointments","Caisse et suivi des clients":"Point of sale and customer management","Stocks et organisation des équipes":"Stock and team organisation","Commandes et service en salle":"Orders and table service","Stocks et approvisionnements":"Inventory and procurement","Restaurant et Snack-Bar":"Restaurant and snack bar","Gestion des familles de grillades":"Grilled-food category management","Commandes et caisse":"Orders and point of sale","Suivi des coûts et des marges":"Cost and margin tracking","Caisse et ventes":"Point of sale and sales","Stocks et inventaires":"Stock and inventory counts","Fournisseurs et suivi des clients":"Supplier and customer management","Gestion des logements et locataires":"Property and tenant management","Suivi des loyers":"Rent tracking","Organisation de la maintenance":"Maintenance organisation","Gestion des opérations de callbox":"Callbox operations management","Suivi des soldes et de la caisse":"Balance and cash tracking","Organisation des points de vente":"Retail location management","Organisation des tontines":"Savings group organisation","Suivi des cotisations":"Contribution tracking","Gouvernance des groupes":"Group governance","Gestion des établissements scolaires":"School administration","Suivi des résultats scolaires":"Academic results tracking","Information des parents":"Parent information","Emploi et recrutement":"Employment and recruitment","Réunions professionnelles":"Business meetings","Communication des équipes":"Team communication","Organisation des échanges":"Communication organisation"
 };
 
 export const preparation = {
+  naxa360:"Identifiez vos équipes commerciales, vos territoires, vos objectifs et les étapes de votre relation client.",
   "naxa": "Préparez la liste des officines, des postes de caisse et des stocks à gérer. Ne transmettez aucune ordonnance ou donnée de patient au portail.",
   "naxa-security": "Recensez les sites, les accès et les équipements existants. Identifiez les personnes autorisées à consulter les alertes.",
   "naxa-hotel": "Préparez la liste des chambres, les catégories et les tarifs de votre établissement.",
@@ -34,6 +37,7 @@ export const preparation = {
   "widemeet": "Identifiez les organisateurs, les participants et les langues de travail nécessaires à vos réunions."
 };
 export const preparationEn = {
+ "Identifiez vos équipes commerciales, vos territoires, vos objectifs et les étapes de votre relation client.":"Identify your sales teams, territories, targets and customer relationship stages.",
   "Préparez la liste des officines, des postes de caisse et des stocks à gérer. Ne transmettez aucune ordonnance ou donnée de patient au portail.": "Prepare the list of pharmacies, checkout stations and stocks to manage. Do not send prescriptions or patient data to the portal.",
   "Recensez les sites, les accès et les équipements existants. Identifiez les personnes autorisées à consulter les alertes.": "List the sites, access points and existing equipment. Identify the people authorised to view alerts.",
   "Préparez la liste des chambres, les catégories et les tarifs de votre établissement.": "Prepare your property's room list, categories and rates.",
@@ -51,6 +55,7 @@ export const preparationEn = {
 
 // Source-backed positioning: intended use, not a claim that every function is released.
 export const stories={
+ naxa360:{"headline":"Gardez une vision à 360° de votre activité commerciale.","promise":"Un espace de pilotage pour vos équipes, vos clients et vos objectifs.","benefit":"NAXA 360 rassemble le suivi des prospects, des clients, des équipes et des objectifs commerciaux pour donner aux responsables une vision structurée de leur activité et les aider à orienter leurs décisions.","distinct":"Une approche qui relie la collecte sur le terrain, le suivi de la relation client, la répartition des objectifs et les indicateurs de performance."},
   "naxa": {
     "headline": "Votre pharmacie, et la santé à portée de main.",
     "promise": "Connecter la gestion des officines aux besoins des patients.",

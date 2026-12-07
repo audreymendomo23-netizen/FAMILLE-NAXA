@@ -449,6 +449,35 @@
       "gitBlob": "33a82fe7249a17ced5e31022b1305d29b79a5bdb",
       "rights": "existing-product-visual-review",
       "native": true
+    },
+    {
+      "id": "brand-naxa360",
+      "kind": "logo",
+      "file": "media/naxa360-logo.png",
+      "product": "naxa360",
+      "width": 642,
+      "height": 202,
+      "alt": "NAXA 360",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "d8eb86213cf8f8eddd3b6874648f48bfd8a77f83",
+      "sourcePath": "apps/naxa360/branding/naxa360-logo.png",
+      "gitBlob": "6e5588cd017557612c8d5184ad12ad630b718d06",
+      "rights": "existing-brand-founder-approved"
+    },
+    {
+      "id": "naxa360",
+      "kind": "visual",
+      "file": "media/naxa360-visual.png",
+      "native": true,
+      "product": "naxa360",
+      "width": 642,
+      "height": 202,
+      "alt": "NAXA 360",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "d8eb86213cf8f8eddd3b6874648f48bfd8a77f83",
+      "sourcePath": "apps/naxa360/branding/naxa360-logo.png",
+      "gitBlob": "6e5588cd017557612c8d5184ad12ad630b718d06",
+      "rights": "existing-brand-founder-approved"
     }
   ]
 }

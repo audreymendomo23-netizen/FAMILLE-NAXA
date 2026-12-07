@@ -1,5 +1,6 @@
 // Independent illustrative scenarios based on documented product scope, never connected to live products.
 export const scenarios={
+ naxa360:{title:'Préparer le suivi commercial',choose:'Choisir une équipe',verify:'Vérifier les objectifs',result:'Préparation terminée'},
   "naxa": {
     "title": "Préparer une réservation de médicament",
     "choose": "Recherche de médicament",

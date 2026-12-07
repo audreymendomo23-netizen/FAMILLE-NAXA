@@ -12,6 +12,7 @@ export const products = [
  ["cotiz","COTIZ","finance","Gestion des cotisations."],
  ["campus237","CAMPUS237","education","Services numériques pour les établissements scolaires et les parents."],
  ["jobly","JOBLY","education","Agrégation des opportunités d’emploi en Afrique, accompagnement des talents et recrutement intelligent."],
+ ["naxa360","NAXA 360","entreprise","Pilotage commercial, relation client et suivi des performances de vos équipes."],
  ["widemeet","WideMeet","entreprise","Communication et réunions professionnelles."]
 ].map(([slug,name,sector,description])=>({slug,name,sector,description,release:null}));
 export const sectors = [
@@ -60,6 +61,7 @@ export const synonyms={
  cotiz:"tontine cotisation association contributions savings",
  campus237:"école parent bulletin classement school education",
  jobly:"emploi recrutement candidat job hiring recruitment afrique africa carrière career opportunités opportunities talents",
+ naxa360:"crm prospection vente commerciale objectifs performance équipe reporting business intelligence sales customer relationship",
  widemeet:"visioconférence réunion traduction video meeting"
 };
 export function searchProducts(query,sector='all'){const words=normalize(query).split(/\s+/).filter(Boolean);return products.filter(p=>(sector==='all'||p.sector===sector)&&words.every(w=>normalize(p.name+' '+p.description+' '+sectors.find(s=>s.slug===p.sector).name+' '+synonyms[p.slug]).includes(w)));}
