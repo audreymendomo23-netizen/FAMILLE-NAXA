@@ -12,6 +12,8 @@ import androidx.compose.material3.Typography
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -19,7 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-// LOYABLE only. No dynamic branding or dependency on the shared NAXA theme.
+// LOYABLE fallback palette; Material You selected by native shell.
 internal val LoyableLight = lightColorScheme(
     primary = Color(0xFF245D9B), onPrimary = Color.White,
     primaryContainer = Color(0xFFDCEBFC), onPrimaryContainer = Color(0xFF122B49),
@@ -57,14 +59,22 @@ internal fun LoyableModule(content: @Composable () -> Unit) {
 }
 
 // Bundled, licensed typefaces; no remote font fetch on Android.
+@OptIn(ExperimentalTextApi::class)
 internal fun loyableTypography(locale: String): Typography {
- val family = FontFamily(Font(if (locale == "ar") R.font.loyable_arabic else R.font.loyable_manrope))
+ val arabic=FontFamily(Font(R.font.loyable_arabic))
+ val family=if(locale=="ar")arabic else FontFamily(
+  Font(R.font.loyable_jakarta,weight=FontWeight.Normal,variationSettings=FontVariation.Settings(FontVariation.weight(400))),
+  Font(R.font.loyable_jakarta,weight=FontWeight.SemiBold,variationSettings=FontVariation.Settings(FontVariation.weight(600))),
+  Font(R.font.loyable_jakarta,weight=FontWeight.Bold,variationSettings=FontVariation.Settings(FontVariation.weight(700))))
+ val body=if(locale=="ar")arabic else FontFamily(
+  Font(R.font.loyable_inter,weight=FontWeight.Normal,variationSettings=FontVariation.Settings(FontVariation.weight(400))),
+  Font(R.font.loyable_inter,weight=FontWeight.Medium,variationSettings=FontVariation.Settings(FontVariation.weight(500))))
  val t = Typography()
  return Typography(
-  displayLarge=t.displayLarge.copy(fontFamily=family,fontWeight=FontWeight.Bold), displayMedium=t.displayMedium.copy(fontFamily=family,fontWeight=FontWeight.Bold), displaySmall=t.displaySmall.copy(fontFamily=family,fontWeight=FontWeight.Bold),
-  headlineLarge=t.headlineLarge.copy(fontFamily=family,fontWeight=FontWeight.Bold), headlineMedium=t.headlineMedium.copy(fontFamily=family,fontWeight=FontWeight.Bold), headlineSmall=t.headlineSmall.copy(fontFamily=family,fontWeight=FontWeight.Bold),
-  titleLarge=t.titleLarge.copy(fontFamily=family,fontWeight=FontWeight.Bold), titleMedium=t.titleMedium.copy(fontFamily=family,fontWeight=FontWeight.Bold), titleSmall=t.titleSmall.copy(fontFamily=family,fontWeight=FontWeight.Bold),
-  bodyLarge=t.bodyLarge.copy(fontFamily=family), bodyMedium=t.bodyMedium.copy(fontFamily=family), bodySmall=t.bodySmall.copy(fontFamily=family),
-  labelLarge=t.labelLarge.copy(fontFamily=family,fontWeight=FontWeight.Bold), labelMedium=t.labelMedium.copy(fontFamily=family,fontWeight=FontWeight.Bold), labelSmall=t.labelSmall.copy(fontFamily=family,fontWeight=FontWeight.Bold)
+  displayLarge=t.displayLarge.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"), displayMedium=t.displayMedium.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"), displaySmall=t.displaySmall.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"),
+  headlineLarge=t.headlineLarge.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"), headlineMedium=t.headlineMedium.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"), headlineSmall=t.headlineSmall.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"),
+  titleLarge=t.titleLarge.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"), titleMedium=t.titleMedium.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"), titleSmall=t.titleSmall.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"),
+  bodyLarge=t.bodyLarge.copy(fontFamily=body,fontWeight=FontWeight.Normal,fontFeatureSettings="tnum"), bodyMedium=t.bodyMedium.copy(fontFamily=body,fontWeight=FontWeight.Normal,fontFeatureSettings="tnum"), bodySmall=t.bodySmall.copy(fontFamily=body,fontWeight=FontWeight.Normal,fontFeatureSettings="tnum"),
+  labelLarge=t.labelLarge.copy(fontFamily=body,fontWeight=FontWeight.Medium), labelMedium=t.labelMedium.copy(fontFamily=body,fontWeight=FontWeight.Medium), labelSmall=t.labelSmall.copy(fontFamily=body,fontWeight=FontWeight.Medium)
  )
 }
