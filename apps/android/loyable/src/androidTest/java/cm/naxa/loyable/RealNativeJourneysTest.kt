@@ -307,8 +307,11 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.waitForIdle()
   rule.onNodeWithTag("living-nav-0").assertHasClickAction()
   rule.onNodeWithTag("living-nav-1").assertHasClickAction()
+  // Require the exact role-specific bundled bitmap to be decoded, not just the hero container.
+  val photoAsset=if(role=="owner")"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg"
+  rule.waitUntil(30000){rule.onAllNodesWithTag("living-photo-"+photoAsset, useUnmergedTree=true).fetchSemanticsNodes().size==1}
+  rule.waitForIdle()
   // No screenshot of login, PIN, temporary passwords or provisioned access codes.
-  Thread.sleep(1200)
   val png=requireNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
   val dir=requireNotNull(rule.activity.getExternalFilesDir("living-evidence"))
   java.io.File(dir,"dashboard-"+role+".png").outputStream().use{assertTrue(png.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}

@@ -21,6 +21,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Reclaim runner disk for Android emulator and local auth stack
+        run: |
+          set -euo pipefail
+          df -h
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
+          sudo docker image prune -af
+          df -h
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -75,6 +82,11 @@ jobs:
           node docs/loyable/qualification/n1-auth/native-fixture.mjs > "$RUNNER_TEMP/loyable-native.log" 2>&1 &
           for i in $(seq 1 30); do test -s "$LOYABLE_NATIVE_FIXTURE" && curl -fsS --cacert "$LOYABLE_TEST_TLS_CERT" https://localhost:4444/ready && break; sleep 1; done
           test -s "$LOYABLE_NATIVE_FIXTURE"
+      - name: Check remaining disk before emulator installation
+        run: |
+          df -h "$ANDROID_HOME"
+          available_kb=$(df -Pk "$ANDROID_HOME" | awk 'NR==2 {print $4}')
+          test "$available_kb" -ge 8388608
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

@@ -211,9 +211,10 @@ class MainActivity:ComponentActivity(){
 
 @Composable private fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg") {
  val context=LocalContext.current
- val photograph by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,context,asset){value=withContext(Dispatchers.IO){listOf(asset,"images/editorial/cuisine-bleue.jpg").distinct().firstNotNullOfOrNull{path->runCatching{run{val bounds=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true};context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,bounds)};require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>1400||bounds.outHeight/sample>1400)sample*=2;context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap()}}}.getOrNull()}}}
- if(photograph!=null){
-  Image(bitmap=photograph,contentDescription=null,modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(MaterialTheme.shapes.large),contentScale=ContentScale.Crop)
+ val photograph by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,context,asset){value=withContext(Dispatchers.IO){listOf(asset).firstNotNullOfOrNull{path->runCatching{run{val bounds=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true};context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,bounds)};require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>1400||bounds.outHeight/sample>1400)sample*=2;context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap()}}}.getOrNull()}}}
+ val decodedPhoto=photograph
+ if(decodedPhoto!=null){
+  Image(bitmap=decodedPhoto,contentDescription=null,modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(MaterialTheme.shapes.large).testTag("living-photo-"+asset),contentScale=ContentScale.Crop)
   Text(when(locale){"en"->"Illustrative photograph";"ar"->"صورة توضيحية";"ff-CM"->"Natal hollirgal";else->"Photographie d’illustration"},style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
  }
 }
