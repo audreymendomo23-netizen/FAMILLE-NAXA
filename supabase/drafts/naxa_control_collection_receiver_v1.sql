@@ -48,6 +48,7 @@ create trigger collection_versions_immutable before update or delete on naxa_con
 create trigger collection_events_immutable before update or delete on naxa_control_private.collection_receiver_events for each row execute function naxa_control_private.collection_history_immutable();
 create function naxa_control_private.collection_active_guard() returns trigger language plpgsql set search_path=pg_catalog as $$
 begin
+ perform 1 from naxa_control_private.collection_receiver_versions where id=new.version_id for update;
  if not exists(select 1 from naxa_control_private.collection_receiver_events e where e.version_id=new.version_id and e.action='verified')
  or exists(select 1 from naxa_control_private.collection_receiver_events e where e.version_id=new.version_id and e.action in ('disabled','rejected')) then
  raise exception 'COLLECTION_VERSION_NOT_ELIGIBLE';
@@ -56,4 +57,17 @@ begin
 end $$;
 revoke all on function naxa_control_private.collection_active_guard() from public,anon,authenticated,service_role;
 create trigger collection_active_guard before insert or update on naxa_control_private.collection_receiver_active for each row execute function naxa_control_private.collection_active_guard();
+create function naxa_control_private.collection_event_guard() returns trigger language plpgsql set search_path=pg_catalog as $
+begin
+ perform 1 from naxa_control_private.collection_receiver_versions where id=new.version_id for update;
+ if new.action in ('disabled','rejected') and exists(select 1 from naxa_control_private.collection_receiver_active a where a.version_id=new.version_id) then
+ raise exception 'COLLECTION_REMOVE_ACTIVE_POINTER_FIRST';
+ end if;
+ if new.action='activated' and not exists(select 1 from naxa_control_private.collection_receiver_active a where a.version_id=new.version_id) then
+ raise exception 'COLLECTION_ACTIVE_POINTER_REQUIRED';
+ end if;
+ return new;
+end $;
+revoke all on function naxa_control_private.collection_event_guard() from public,anon,authenticated,service_role;
+create trigger collection_event_guard before insert on naxa_control_private.collection_receiver_events for each row execute function naxa_control_private.collection_event_guard();
 commit;
