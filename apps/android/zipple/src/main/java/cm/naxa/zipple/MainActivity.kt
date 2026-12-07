@@ -1,8 +1,6 @@
 package cm.naxa.zipple
 import android.os.Bundle
 import android.net.Uri
-import android.widget.VideoView
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
@@ -122,33 +120,20 @@ class MainActivity:FragmentActivity(){
  }
  }
 }
+// Same startup timings as the NAXA Web/PWA contract; bundled official transparent logos.
 @Composable private fun ZippleSplash(onFinished:()->Unit){
- val context=LocalContext.current
- val resource=remember{context.resources.getIdentifier("zipple_startup","raw",context.packageName)}
- var failed by remember{mutableStateOf(false)}
- if(resource!=0&&!failed){
-  val view=remember{VideoView(context)}
-  val finished by rememberUpdatedState(onFinished)
-  DisposableEffect(resource,view){view.setOnPreparedListener{player->player.setVolume(0f,0f);view.start()};view.setOnCompletionListener{finished()};view.setOnErrorListener{_,_,_->failed=true;true};view.setVideoURI(Uri.parse("android.resource://"+context.packageName+"/"+resource));onDispose{view.stopPlayback()}}
-  LaunchedEffect(Unit){kotlinx.coroutines.delay(3600);finished()}
-  Box(Modifier.fillMaxSize().background(Color(0xFF0B1629)).clearAndSetSemantics{},contentAlignment=Alignment.Center){AndroidView(factory={view},modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f))}
-  return
+ val brand=remember{androidx.compose.animation.core.Animatable(0f)}
+ val product=remember{androidx.compose.animation.core.Animatable(0f)}
+ val overlay=remember{androidx.compose.animation.core.Animatable(1f)}
+ val finished by rememberUpdatedState(onFinished)
+ LaunchedEffect(Unit){
+  brand.animateTo(0f,androidx.compose.animation.core.keyframes{durationMillis=800; 0f at 0; 1f at 280; 1f at 560; 0f at 800})
+  product.animateTo(0f,androidx.compose.animation.core.keyframes{durationMillis=850; 0f at 0; 1f at 298; 1f at 595; 0f at 850})
+  overlay.animateTo(0f,tween(350))
+  finished()
  }
- var stage by remember { mutableIntStateOf(0) }
- LaunchedEffect(Unit){kotlinx.coroutines.delay(650);stage=1;kotlinx.coroutines.delay(750);stage=2;kotlinx.coroutines.delay(1000);onFinished()}
- val photo by animateFloatAsState(if(stage>=1)1f else 0f,tween(550),label="food")
- val lift by animateDpAsState(if(stage>=1)(-66).dp else 0.dp,tween(600),label="cloche")
- val cloche by animateFloatAsState(if(stage>=1)0f else 1f,tween(600),label="clocheOpacity")
- val brand by animateFloatAsState(if(stage>=2)1f else 0f,tween(650),label="brand")
- Box(Modifier.fillMaxSize().clipToBounds().background(Color(0xFF0B1629)).clearAndSetSemantics{}){
-  Image(painterResource(R.drawable.zipple_restaurant_bar),contentDescription=null,contentScale=ContentScale.Crop,alignment=Alignment.BottomStart,modifier=Modifier.fillMaxSize().scale(1.4f).alpha(photo))
-  Box(Modifier.fillMaxSize().background(Color(0xFF0B1629).copy(alpha=.34f)))
-  Image(painterResource(R.drawable.zipple_cloche),contentDescription=null,modifier=Modifier.align(Alignment.Center).offset(y=lift).size(124.dp).alpha(cloche))
-  Column(Modifier.align(Alignment.Center).alpha(brand).padding(24.dp),horizontalAlignment=Alignment.CenterHorizontally){
-   Image(painterResource(R.drawable.zipple_cloche),contentDescription=null,modifier=Modifier.size(92.dp))
-   Text("ZIPPLE",color=Color(0xFFF9FAFC),fontSize=43.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=8.sp)
-   Spacer(Modifier.height(14.dp));Text("Servez mieux, gérez en toute sécurité.",color=Color(0xFFF9FAFC),textAlign=TextAlign.Center,fontSize=17.sp,fontWeight=FontWeight.SemiBold)
-  }
+ Box(Modifier.fillMaxSize().alpha(overlay.value).background(MaterialTheme.colorScheme.surface).clearAndSetSemantics{},contentAlignment=Alignment.Center){
+  Image(painterResource(R.drawable.naxa_startup_brand),contentDescription=null,contentScale=ContentScale.Fit,modifier=Modifier.fillMaxWidth(.52f).widthIn(max=260.dp).heightIn(max=144.dp).alpha(brand.value))
+  Image(painterResource(R.drawable.zipple_startup_logo),contentDescription=null,contentScale=ContentScale.Fit,modifier=Modifier.fillMaxWidth(.52f).widthIn(max=260.dp).heightIn(max=144.dp).alpha(product.value))
  }
 }
-
