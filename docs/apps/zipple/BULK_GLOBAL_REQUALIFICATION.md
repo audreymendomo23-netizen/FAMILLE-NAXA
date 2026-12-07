@@ -384,3 +384,7 @@ Qualify the existing five ZIPPLE campaigns against this design-only candidate. O
 
 ### 07/12/2026 — Bleu Nuit & Agrume, qualification et publication autorisées
 Nouvelle palette #142744, #F57824, #C1490A, #F9FAFC, #A4B9C9, #16834B. Scène CSS 3D acier/porcelaine, logo original inchangé, navigation métier et surfaces Web/Android, manifeste et cache v7. Ancienne assertion photo du login remplacée par contrôle réel scène et couleur, recette auth inchangée. Qualifier les cinq workflows et autoriser le workflow de publication marqué uniquement si les 20 jobs du même SHA réussissent. Déploiement Cloudflare uniquement via jeton dédié ZIPPLE et gardes filiation/projet/production, contrôle SHA et assets et recette live. Aucun changement backend, autre application, ou main.
+
+
+### 07/12/2026 — Correction de la garde cache et relance de publication
+B6-013 : fixture v5/v6/v7 et cache autre application, suppression attendue v5 et v6, v7 et autre application conservés ; contrôles d'exclusion des sessions/API, requêtes authentifiées et écritures runtime inchangés. B6-010 : contraste vérifié sur les couleurs réelles de la nouvelle charte. Ancien candidat 0d9cd450 : Web, SQL, Pages et PWA réussis ; business arrêté à qa-plan (ancienne assertion v6), publication protégée donc non effectuée. Relance du candidat corrigé avec les cinq campagnes et publication automatique uniquement si toutes réussissent. Ne pas attribuer aux actions utilisateur cette correction interne.
