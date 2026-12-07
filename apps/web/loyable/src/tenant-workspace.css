@@ -309,3 +309,19 @@
  .tenant-private-shell .tenant-dashboard-photo{grid-column:1;grid-row:3;min-height:100px;max-height:148px}
  .tenant-private-shell .tenant-dashboard-photo img{min-height:100px;max-height:148px;height:148px}
 }
+
+/* Personal tenant profile is separate from the editorial dashboard illustration. */
+.tenant-private-shell .tenant-profile-menu{position:relative;min-inline-size:0;flex:none}
+.tenant-private-shell .tenant-profile-trigger{display:flex;align-items:center;gap:8px;padding:5px 9px;min-block-size:44px;min-inline-size:44px;border-radius:12px;background:#153a96;color:#fff;border:1px solid #819ed1;box-shadow:none;text-shadow:none}
+.tenant-private-shell .tenant-profile-avatar,.tenant-private-shell .vp-profile-photo-preview{display:grid;place-items:center;inline-size:32px;block-size:32px;flex:none;overflow:hidden;border-radius:50%;background:var(--tenant-wash);color:var(--ink);border:1px solid var(--tenant-border)}
+.tenant-private-shell .tenant-profile-avatar img,.tenant-private-shell .vp-profile-photo-preview img{display:block;inline-size:100%;block-size:100%;object-fit:cover}
+.tenant-private-shell .tenant-profile-popover{position:absolute;inset-inline-end:0;inset-block-start:calc(100% + 8px);z-index:120;box-sizing:border-box;inline-size:min(340px,calc(100vw - 24px));max-block-size:calc(100dvh - 92px);overflow:auto;display:grid;gap:12px;padding:14px;margin:0;background:var(--tenant-panel);color:var(--ink);border:1px solid var(--tenant-border);border-radius:14px;box-shadow:0 12px 28px #0c213744}
+.tenant-private-shell .tenant-profile-popover>header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tenant-private-shell .tenant-profile-popover button{min-block-size:44px;white-space:normal;overflow-wrap:anywhere}
+.tenant-private-shell .tenant-profile-close{min-inline-size:44px}
+.tenant-private-shell .vp-profile-photo{display:grid;gap:12px;min-inline-size:0}
+.tenant-private-shell .vp-profile-photo-preview{inline-size:104px;block-size:104px}
+.tenant-private-shell .vp-photo-actions{display:flex;flex-wrap:wrap;gap:8px;min-inline-size:0}
+.tenant-private-shell .vp-photo-actions input[hidden]{display:none!important}
+.tenant-private-shell .vp-selfie-video{display:block;width:min(100%,280px);aspect-ratio:1;object-fit:cover;border-radius:12px}
+@media(max-width:700px){.tenant-private-shell .tenant-profile-label{display:none}.tenant-private-shell .tenant-profile-trigger{padding:5px;justify-content:center}.tenant-private-shell .tenant-profile-popover{position:fixed;inset-inline-end:12px;inset-block-start:calc(var(--tenant-head,76px) + 8px);max-block-size:calc(100dvh - 100px)}}
