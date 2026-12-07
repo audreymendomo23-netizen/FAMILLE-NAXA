@@ -58,8 +58,13 @@ try{
       const group=groups.nth(i),buttons=group.locator(":scope > button:visible, :scope > .vp-task-links > button:visible"),count=await buttons.count();
       for(let k=0;k<count;k++){
        const btn=buttons.nth(k);if(!await btn.isEnabled()){record("subtab",{code,width,theme,route:r,group:i,index:k,status:"disabled"});continue}
-       const isProperty=await propertyTab(btn);let before=null;
-       try{if(isProperty&&width===360)before=await centerPropertyTab(btn);await btn.click({timeout:3000});const g=await measure();const selected=isProperty?await btn.getAttribute("aria-pressed")==="true":true;record("subtab",{code,width,theme,route:r,group:i,index:k,status:g.overflow<=2&&selected?"pass":"fail",...g,...(isProperty?{propertyTab:true,before,after:await hitState(btn)}:{})})}catch(e){const after=await hitState(btn);record("subtab",{code,width,theme,route:r,group:i,index:k,status:"blocked",propertyTab:isProperty,before,after,errorType:e?.name==="TimeoutError"?"timeout":"interaction_error"});console.error("LOYABLE_HOSTED_SUBTAB_BLOCKED "+JSON.stringify({code,width,theme,route:r,group:i,index:k,propertyTab:isProperty,before,after,errorType:e?.name==="TimeoutError"?"timeout":"interaction_error"}))}
+       const isProperty=await propertyTab(btn);let before=await hitState(btn);
+       // A shortcut intentionally moves focus/scroll to its destination. Start each next shortcut
+       // from its real entry point (as a user returning to the quick-access row), not the previous destination.
+       const taskShortcut=await btn.evaluate(el=>el.matches(".vp-task-link"));
+       try{if(isProperty&&width===360)before=await centerPropertyTab(btn);
+        if(taskShortcut&&width===360){await btn.evaluate(el=>el.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"}));}
+        await btn.click({timeout:3000});const g=await measure();const selected=isProperty?await btn.getAttribute("aria-pressed")==="true":true;record("subtab",{code,width,theme,route:r,group:i,index:k,status:g.overflow<=2&&selected?"pass":"fail",...g,...(isProperty?{propertyTab:true,before,after:await hitState(btn)}:{})})}catch(e){const after=await hitState(btn);record("subtab",{code,width,theme,route:r,group:i,index:k,status:"blocked",propertyTab:isProperty,before,after,errorType:e?.name==="TimeoutError"?"timeout":"interaction_error"});console.error("LOYABLE_HOSTED_SUBTAB_BLOCKED "+JSON.stringify({code,width,theme,route:r,group:i,index:k,propertyTab:isProperty,before,after,errorType:e?.name==="TimeoutError"?"timeout":"interaction_error"}))}
       }
      }
      const switches=page.locator(".ok-content .ok-switch:visible button");
@@ -73,6 +78,23 @@ try{
    pass("deep navigation group",{code,width});
   }
  }
+
+ // Separate direct regression for the two exact timeouts. No explicit centering or forced click.
+ // This preserves a real pointer test from the natural route entry, plus keyboard activation.
+ stage="mobile quick-access direct regression";await page.setViewportSize({width:360,height:900});await page.getByRole("button",{name:"Français",exact:true}).click();await settleTheme("light");
+ for(const probe of [{route:"loyable-assistance",name:"FAQ",target:'[data-owner-task-tab="faq"]'},{route:"loyable-profile",name:"Sécurité",target:"#vp-profile-security h3"}]){
+  for(const mode of ["pointer","keyboard"]){
+   stage="mobile quick access "+probe.route+" "+mode;await activateRoute("loyable-overview");await activateRoute(probe.route);
+   const shortcut=page.locator(".vp-task-nav").getByRole("button",{name:probe.name,exact:true});
+   await shortcut.waitFor({state:"visible"});check(await shortcut.isEnabled());
+   if(mode==="pointer")await shortcut.click({timeout:3000});else{await shortcut.focus();check(await shortcut.evaluate(el=>document.activeElement===el));await page.keyboard.press("Enter");}
+   const destination=page.locator(probe.target);await destination.waitFor({state:"visible"});
+   await page.waitForFunction(sel=>document.activeElement===document.querySelector(sel),probe.target,{timeout:3000});
+   if(probe.route==="loyable-assistance")check(await destination.getAttribute("aria-pressed")==="true");
+   check((await measure()).overflow<=2);pass("mobile quick-access direct "+mode,{route:probe.route});
+  }
+ }
+ console.log("LOYABLE_HOSTED_MOBILE_QUICK_ACCESS_PASS 4/4");
 
  // Strict direct mobile interaction on real hosted fixture. No explicit centering or forced click.
  let directClicks=0;
