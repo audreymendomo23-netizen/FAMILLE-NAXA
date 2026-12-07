@@ -61,6 +61,8 @@
 .loyable-shell.owner-private-shell.workspace-shell>.loyable-header{background:#f4f4f2;background-image:none;margin-block-end:12px}
 .loyable-shell.owner-private-shell.workspace-shell>.loyable-header::before{display:none}
 :root[data-theme=dark] .loyable-shell.owner-private-shell.workspace-shell>.loyable-header{background:var(--surface)}
+/* O05: reuse the transparent footer wordmark treatment in the owner header, dark only. */
+:root[data-theme=dark] .loyable-shell.owner-private-shell.workspace-shell>.loyable-header .loyable-brand img{filter:drop-shadow(0 0 2px #fff)}
 .loyable-shell.owner-private-shell .ok-workspace:has(.vp-nav-compact){--vp-nav-width:72px}
 .loyable-shell.owner-private-shell .ok-workspace .ok-nav{position:fixed;box-sizing:border-box;inset-inline-start:calc(max(0px,(100% - 1440px)/2) + var(--vp-shell-pad));inset-block-start:calc(var(--vp-header-height) + 12px);inline-size:var(--vp-nav-width);block-size:calc(100dvh - var(--vp-header-height) - 24px);max-block-size:none;overflow:auto;overscroll-behavior:contain;z-index:60}
 .loyable-shell.owner-private-shell .ok-workspace{grid-template-columns:var(--vp-nav-width) minmax(0,1fr)}

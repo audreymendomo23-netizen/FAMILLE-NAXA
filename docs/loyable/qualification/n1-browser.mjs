@@ -321,6 +321,11 @@ try{
     const link=r==="loyable-profile"?page.locator(".vp-profile-popover a"):nav.locator('a[href="#'+r+'"]');
     if(r==="loyable-profile"){await page.locator(".vp-profile-trigger").click();}else if(!await link.isVisible())await nav.locator(".vp-mobile-more").click();
     await link.click();await page.locator('.ok-content[data-owner-route="'+r+'"]').waitFor();
+    // O05: original wordmark remains transparent and legible against the dark header.
+    const brand=await page.locator(".owner-private-shell > .loyable-header .loyable-brand img").evaluate(el=>{const s=getComputedStyle(el);return {src:el.getAttribute("src"),ready:el.complete&&el.naturalWidth>0,background:s.backgroundColor,filter:s.filter}});
+    assert.equal(brand.src,"/loyable-tenant-wordmark.png");assert.ok(brand.ready,"O05 wordmark decoded "+theme+" "+width+" "+r);
+    assert.equal(brand.background,"rgba(0, 0, 0, 0)","O05 wordmark background "+theme+" "+width+" "+r);
+    if(theme==="dark")assert.ok(brand.filter.includes("drop-shadow("),"O05 dark wordmark treatment "+width+" "+r);
     const buttons=page.locator(".vp-task-nav .vp-task-link:visible");
     assert.ok(await buttons.count()>=2,"O06 shortcut count "+r);
     const first=buttons.nth(0),second=buttons.nth(1);
@@ -339,7 +344,7 @@ try{
    }
   }
  }
- assert.equal(keyboardRoutes,44);console.log("LOYABLE_O06_SHORTCUT_KEYBOARD_PASS 44/44: Tab, Shift+Tab, focus-visible outline, 11 routes x 2 widths x 2 themes; synthetic owner");
+ assert.equal(keyboardRoutes,44);console.log("LOYABLE_O05_WORDMARK_TREATMENT_PASS 44/44: asset decoded, transparent background, dark filter; visual review separate");console.log("LOYABLE_O06_SHORTCUT_KEYBOARD_PASS 44/44: Tab, Shift+Tab, focus-visible outline, 11 routes x 2 widths x 2 themes; synthetic owner");
  // Restore the post-matrix state expected by the preexisting tests.
  await lang.getByRole("button",{name:"العربية",exact:true}).click();
 
