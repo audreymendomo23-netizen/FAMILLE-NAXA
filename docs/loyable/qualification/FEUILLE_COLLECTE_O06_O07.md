@@ -1,6 +1,21 @@
 # LOYABLE — Feuille de collecte de réception O06/O07 (non exécutée)
 Candidat applicatif : bc830f8054a6f410678a1ca1642a4a1b55fead79 — https://0fa8c179.loyable-r0g.pages.dev. Référentiel : RECEPTION_FINALE_UIUX.md et CDC. Ce fichier est un instrument de collecte, pas une preuve de réussite. Ne jamais utiliser la fixture O08c consommée ni la fixture d'audit hébergé pour les manipulations humaines. Comptes synthétiques dédiés et autorisés uniquement, aucun paiement réel, aucun identifiant personnel ni secret en preuve.
 
+## Réutilisation des preuves O06 — inventaire de couverture, non-validation manuelle
+Candidat bc830f8054a6f410678a1ca1642a4a1b55fead79. Sources : 47702838638 (4 jobs Chromium SUCCESS, 6808/6808 ; ne pas attribuer tous ces cas à WCAG), 47702838507 (Auth réelle locale SUCCESS), 47714077811 (audit hébergé SUCCESS, 3343/3343). Revue des sources de qualification browser-interaction-matrix.mjs, real-browser.mjs et hosted-visual-audit.mjs.
+| Critère | Couverture existante à réutiliser | Complément non acquis |
+|---|---|---|
+| K1/K2 clavier | Navigation et activation testées par clic Playwright ; raccourci mobile focus vers vp-pilot-decisions | Ordre Tab/Maj+Tab et activation Entrée/Espace à exécuter réellement |
+| K3 focus | Test local assistant marketplace : Escape restaure focus lanceur ; source owner-kanban et owner-decisions prévoit restauration | Focus propriétaire, déclencheur disparu, focus visible et non masqué sur routes |
+| K4 Escape/piège | Fermeture de détails, dialogues décision et assistance en audit hébergé ; ouverture/fermeture menu mobile et aria-expanded dans matrice Chromium | Cycle Tab et Maj+Tab dans modales, absence de piège hors modale |
+| K5 nom/état | Sélecteurs par rôle et nom, aria-current route, titre conforme au nom du lien, aria-pressed et aria-expanded testés | Exhaustivité noms, rôles et états sur tous contrôles |
+| K6 annonces | Alerte récupération 503, aria-busy et statut vérifiés au DOM | Lecture réelle avec technologie d'assistance |
+| K7 zoom | Matrice responsive et contrôle débordement <=2 px | Zoom navigateur 200 %, reflow et contenu disponible |
+| K8 contraste | Charte et captures inspectées, aucune preuve exhaustive issue de cette revue | Mesures contrastes par composant/thème/état |
+| K9 RTL | 44/44 lang/dir hébergés, matrice FR/EN/FF/AR, 11 routes et captures AR sombre | Relecture native FF/AR et contrôles RTL manuels |
+| K10 mouvement | Code reduced-motion et preuves d'animation historiques ; capture statique stabilisée en cours | Vérifier absence d'animation non essentielle et conservation des contrôles au clavier |
+Les cellules de la grille manuelle ci-dessous restent vierges : les résultats automatisés ne remplacent pas les exigences manuelles. Aucun nouveau score WCAG, SUS ou réception globale.
+ 
 ## O06 — Revue manuelle par route
 Pour chaque cellule, enregistrer PASS/FAIL/BLOCKED/N/A motivé et identifiant de preuve. Répéter pour FR/EN/FF/AR, thèmes clair/sombre, largeurs prévues au CDC. Indiquer séparément les cas effectivement exécutés. K1 ordre Tab/Maj+Tab, K2 activation clavier Entrée/Espace, K3 focus visible et retour après fermeture, K4 Escape/piège clavier, K5 nom/état accessible, K6 annonces lecteur d'écran, K7 zoom 200 %, K8 contrastes, K9 RTL, K10 reduced motion. Une cellule vide est NON TESTÉE. N/A n'est pas un PASS.
 | Route | K1 | K2 | K3 | K4 | K5 | K6 | K7 | K8 | K9 | K10 | Configuration / preuve |
