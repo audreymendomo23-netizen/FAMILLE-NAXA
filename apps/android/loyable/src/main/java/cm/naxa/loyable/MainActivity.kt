@@ -9,8 +9,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.activity.compose.BackHandler
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.testTag
@@ -93,7 +95,6 @@ class MainActivity:ComponentActivity(){
  var recovery by remember{mutableStateOf(false)}
  var session by remember{mutableStateOf<NativeSession?>(null)}
  var assistantOpen by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(false)}
- val navAnchors=remember(session?.org,session?.member,session?.device,lockGeneration){List(5){BringIntoViewRequester()}}
  var selectedNav by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
  val roleNav=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
  var busy by remember{mutableStateOf(true)}
@@ -125,8 +126,11 @@ class MainActivity:ComponentActivity(){
   }catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{password="";next="";confirm="";busy=false}
  }}
  val entryScroll=rememberScrollState()
- LaunchedEffect(roleNav){if(roleNav)entryScroll.scrollTo(0)}
- LaunchedEffect(roleNav,landlordFocus,referralFocus){if(roleNav){val target=if(session?.role=="tenant"&&landlordFocus!=null)1 else if(session?.role=="owner"&&referralFocus.isNotBlank())4 else null;if(target!=null){selectedNav=target;navAnchors[target].bringIntoView()}}}
+ val focusManager=LocalFocusManager.current
+ fun navigateLiving(target:Int){if(target!=selectedNav){focusManager.clearFocus(force=true);selectedNav=target}}
+ BackHandler(enabled=roleNav&&selectedNav!=0){navigateLiving(0)}
+ LaunchedEffect(roleNav,selectedNav){if(roleNav)entryScroll.scrollTo(0)}
+ LaunchedEffect(roleNav,landlordFocus,referralFocus){if(roleNav){val target=if(session?.role=="tenant"&&landlordFocus!=null)1 else if(session?.role=="owner"&&referralFocus.isNotBlank())4 else null;if(target!=null)navigateLiving(target)}}
  val colors=if(dark)LoyableDark else LoyableLight
  CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().imePadding().verticalScroll(entryScroll).padding(start=16.dp,end=16.dp,top=20.dp,bottom=if(roleNav)148.dp else if(session?.role=="owner")88.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
  LoyableModule {
@@ -176,22 +180,25 @@ class MainActivity:ComponentActivity(){
   if(LocalBiometricPolicy.allowed(pinManager.canUseBiometric(pinScope),biometric.enabled(pinScope),biometric.available(),session==s,s.expiresAt,System.currentTimeMillis()))TextButton(enabled=!busy,onClick={if(pinManager.canUseBiometric(pinScope)){biometricSignal?.cancel();val expected=lockGeneration;biometricSignal=biometric.authenticate("LOYABLE",tr("back_to_login")){if(session==s&&lockGeneration==expected&&s.expiresAt>System.currentTimeMillis()&&pinManager.canUseBiometric(pinScope))unlocked=pinScope}}}){Text(if(locale=="en")"Use biometrics" else if(locale=="ff-CM")"Uddit" else "Déverrouillage biométrique")}
  }
  }else{
- if(biometric.available()){var opted by remember(localScope(s)){mutableStateOf(biometric.enabled(localScope(s)))};Row(verticalAlignment=Alignment.CenterVertically){Checkbox(opted,{biometric.set(localScope(s),it);opted=it});Text(if(locale=="en")"Enable biometrics" else if(locale=="ff-CM")"Kisal kaɓirgol" else "Activer la biométrie")}}
+ if((!roleNav||selectedNav==4)&&biometric.available()){var opted by remember(localScope(s)){mutableStateOf(biometric.enabled(localScope(s)))};Row(verticalAlignment=Alignment.CenterVertically){Checkbox(opted,{biometric.set(localScope(s),it);opted=it});Text(if(locale=="en")"Enable biometrics" else if(locale=="ff-CM")"Kisal kaɓirgol" else "Activer la biométrie")}}
  if(s.role!="owner"&&(!s.discoveryCompleted||!s.tourCompleted)){val step=if(s.discoveryCompleted)"tour" else "discovery";Text(f.getValue(step),style=MaterialTheme.typography.titleLarge);Text(f.getValue(if(step=="tour")"tourText" else "discoveryText"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.onboard(s.access,step)};if(session==s)session=if(step=="tour")s.copy(tourCompleted=true)else s.copy(discoveryCompleted=true)}catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue("continue"))}}else{
  if(roleNav){
   val labels=loyableNavLabels(s.role,locale)
   val owner=s.role=="owner"
+  val propertyState=remember(localScope(s),lockGeneration){PropertyWorkspaceState()}
+  LivingRouteHost(selectedNav){
   key("living-home:"+localScope(s),lockGeneration){
-   Column(Modifier.bringIntoViewRequester(navAnchors[0]),verticalArrangement=Arrangement.spacedBy(12.dp)){
+   Column(Modifier.fillMaxWidth().livingRouteSemantics(0,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LoyableRoleHero(s.role,locale,f.getValue(s.role))
+    if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)}
     LoyableModule{LoyableTransverse(api,s,locale,LivingSections.homeTransverse,false)}
    }
   }
   key("living-property:"+localScope(s),lockGeneration){
-   Column(Modifier.bringIntoViewRequester(navAnchors[1]),verticalArrangement=Arrangement.spacedBy(12.dp)){
+   Column(Modifier.fillMaxWidth().livingRouteSemantics(1,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Text(labels[1],style=MaterialTheme.typography.headlineSmall,color=colors.primary)
     if(owner){
-     LoyableModule{PropertyWorkspace(api,s,locale)}
+     LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.propertyWorkspace,false,false,true)}
      LoyableModule{TenantAccounts(api,s,legacyLocale)}
      LoyableModule{PropertyDraftPanel(api,s,locale)}
      LoyableModule{B5Pages(api,s,locale,LivingSections.propertyPages)}
@@ -205,22 +212,23 @@ class MainActivity:ComponentActivity(){
    }
   }
   key("living-finance:"+localScope(s),lockGeneration){
-   Column(Modifier.bringIntoViewRequester(navAnchors[2]),verticalArrangement=Arrangement.spacedBy(12.dp)){
+   Column(Modifier.fillMaxWidth().livingRouteSemantics(2,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Text(labels[2],style=MaterialTheme.typography.headlineSmall,color=colors.primary)
+    if(owner)LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.financeWorkspace,false,true,false)}
     LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced)}
     LoyableModule{ReceiptArchive(api,s,legacyLocale)}
     LoyableModule{ReceiptHistory(api,s,legacyLocale)}
    }
   }
   key("living-services:"+localScope(s),lockGeneration){
-   Column(Modifier.bringIntoViewRequester(navAnchors[3]),verticalArrangement=Arrangement.spacedBy(12.dp)){
+   Column(Modifier.fillMaxWidth().livingRouteSemantics(3,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Text(labels[3],style=MaterialTheme.typography.headlineSmall,color=colors.primary)
     LoyableModule{B5Pages(api,s,locale,LivingSections.servicePages)}
     LoyableModule{LoyableTransverse(api,s,locale,LivingSections.serviceTransverse,false)}
    }
   }
   key("living-profile:"+localScope(s),lockGeneration){
-   Column(Modifier.bringIntoViewRequester(navAnchors[4]),verticalArrangement=Arrangement.spacedBy(12.dp)){
+   Column(Modifier.fillMaxWidth().livingRouteSemantics(4,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Text(labels[4],style=MaterialTheme.typography.headlineSmall,color=colors.primary)
     if(owner){
      LoyableModule{BillingPanel(api,s,legacyLocale,referralFocus)}
@@ -228,6 +236,7 @@ class MainActivity:ComponentActivity(){
     }
     LoyableModule{LoyableTransverse(api,s,locale,LivingSections.profileTransverse,true)}
    }
+  }
   }
  }else{
   LoyableModule{Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,color=colors.primary);Text(tr("login_subtitle"),style=MaterialTheme.typography.bodyMedium)}
@@ -242,13 +251,24 @@ class MainActivity:ComponentActivity(){
  if(locale=="ar")Text("بعض الشاشات القديمة متاحة حاليًا باللغة الفرنسية.")
 }
  }
- if(s!=null)TextButton(onClick={if(!busy){busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){runCatching{api.transverse(s,"n6_push_unregister")};vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
+ if(s!=null&&(!roleNav||selectedNav==4))TextButton(onClick={if(!busy){busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){runCatching{api.transverse(s,"n6_push_unregister")};vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
  if(message.isNotEmpty())Text(message)
  }
- if(roleNav){Surface(modifier=Modifier.align(Alignment.BottomCenter).widthIn(max=920.dp).fillMaxWidth().navigationBarsPadding(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){NavigationBar(containerColor=MaterialTheme.colorScheme.surface,windowInsets=WindowInsets(0,0,0,0)){val labels=loyableNavLabels(session!!.role,locale);labels.forEachIndexed{i,label->NavigationBarItem(modifier=Modifier.testTag("living-nav-"+i),selected=selectedNav==i,onClick={selectedNav=i;scope.launch{navAnchors[i].bringIntoView()}},icon={LoyableNavIcon(i)},label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}}}}
+ if(roleNav){Surface(modifier=Modifier.align(Alignment.BottomCenter).widthIn(max=920.dp).fillMaxWidth().navigationBarsPadding(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){NavigationBar(containerColor=MaterialTheme.colorScheme.surface,windowInsets=WindowInsets(0,0,0,0)){val labels=loyableNavLabels(session!!.role,locale);labels.forEachIndexed{i,label->NavigationBarItem(modifier=Modifier.testTag("living-nav-"+i),selected=selectedNav==i,onClick={navigateLiving(i)},icon={LoyableNavIcon(i)},label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}}}}
  val assistantOwner=session?.takeIf{it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
  if(assistantOwner!=null){val label=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"};OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=16.dp,bottom=if(roleNav)96.dp else 16.dp).semantics{contentDescription=label},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})};if(assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(label,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}}
  }}}}}
+
+// Keep in-memory form state during tab switches; only the selected route is measured and placed.
+@Composable private fun LivingRouteHost(selected:Int,content:@Composable ()->Unit){
+ Layout(content=content,modifier=Modifier.fillMaxWidth()){measurables,constraints->
+  check(measurables.size==5)
+  val active=measurables[selected].measure(constraints.copy(minHeight=0))
+  layout(active.width,active.height){active.placeRelative(0,0)}
+ }
+}
+private fun Modifier.livingRouteSemantics(index:Int,selected:Int):Modifier =
+ if(index==selected)testTag("living-route-"+index) else clearAndSetSemantics{}
 
 @Composable private fun LocalPinPanel(manager:LocalAccessPinManager,memberScope:String,locale:String,onUnlocked:()->Unit){
  val t=pinCopy.getValue(locale)

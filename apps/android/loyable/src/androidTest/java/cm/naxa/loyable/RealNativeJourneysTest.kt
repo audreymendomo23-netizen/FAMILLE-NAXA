@@ -316,6 +316,13 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   val dir=requireNotNull(rule.activity.getExternalFilesDir("living-evidence"))
   java.io.File(dir,"dashboard-"+role+".png").outputStream().use{assertTrue(png.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}
   png.recycle()
+  for(destination in listOf(1,2,3,4,0)){
+   rule.onNodeWithTag("living-nav-"+destination).performClick()
+   rule.waitForIdle()
+   rule.onNodeWithTag("living-route-"+destination).assertIsDisplayed()
+   (0..4).filter{it!=destination}.forEach{other->rule.onNodeWithTag("living-route-"+other).assertIsNotDisplayed()}
+  }
+  rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
  }
  @Test fun livingOwnerDashboardCapture(){
   val f=fixture();val api=api(f);val v=f.getJSONObject("architecture").getJSONObject("owner")
