@@ -1,4 +1,4 @@
-name: GRILLAD — targeted REC-15 offline browser qualification
+name: GRILLAD — targeted gateway reconciliation
 on:
   push:
     branches: [work/grillad-foundation-20261127]
@@ -8,12 +8,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: grillad-read-models-${{ github.sha }}
+  group: grillad-reconciliation-${{ github.sha }}
   cancel-in-progress: false
 jobs:
-  offline-browser:
+  gateway:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,12 +21,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --workspace @famille/grillad-web --include-workspace-root=false --ignore-scripts
-      - run: npx --workspace @famille/grillad-web playwright install --with-deps chromium
-      - name: Qualify REC-15 with browser network disconnected and restored
-        env:
-          VITE_GRILLAD_API_URL: https://grillad-fixture.supabase.co/functions/v1/grillad
-          VITE_GRILLAD_PUBLIC_KEY: sb_publishable_fixture
-        run: |
-          node scripts/grillad/cloudflare-pages-build.mjs
-          npm exec --workspace @famille/grillad-web -- playwright test --config playwright.connected.config.ts business.spec.ts --grep 'REC-15 browser offline'
+      - name: Full gateway and identity regression
+        run: node --test supabase/functions/grillad/handler.test.mjs supabase/functions/grillad/naxa-identity.test.mjs supabase/functions/grillad/naxa-session.test.mjs supabase/functions/grillad-drive/worker.test.mjs
