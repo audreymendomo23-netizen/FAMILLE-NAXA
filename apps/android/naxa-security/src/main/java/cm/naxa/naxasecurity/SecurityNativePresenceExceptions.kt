@@ -7,7 +7,7 @@ import org.json.JSONObject
 import java.util.UUID
 import java.time.Instant
 @Composable internal fun SecurityNativePresenceExceptions(screen:String){
- if(screen !in setOf("B4.08","B4.12","B4.13"))return
+ if(screen !in setOf("B4.08","B4.12","B4.13","B5.10"))return
  val n=LocalSecurityNative.current;val s=n.session?:return;val site=n.site?:return;val g=n.generation;val scope=rememberCoroutineScope()
  var shifts by remember(screen,g){mutableStateOf<List<JSONObject>>(emptyList())};var shift by remember(screen,g){mutableStateOf("")};var rows by remember(screen,g){mutableStateOf<List<JSONObject>>(emptyList())};var kind by remember(screen,g){mutableStateOf("arrival")};var at by remember(screen,g){mutableStateOf("")};var reason by remember(screen,g){mutableStateOf("")};var review by remember(screen,g){mutableStateOf("")};var status by remember(screen,g){mutableStateOf("")};var busy by remember(screen,g){mutableStateOf(false)};var pending by remember(screen,g){mutableStateOf<Pair<String,String>?>(null)}
  val mine=shifts.firstOrNull{it.optString("id")==shift}?.optString("agent_id")==s.user
