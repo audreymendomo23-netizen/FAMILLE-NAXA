@@ -7,7 +7,7 @@ declare v_intent naxa_control_private.collection_native_intent%rowtype;
  v_credit naxa_control_private.collection_credit_evidence%rowtype;
  v_queue naxa_control_private.collection_application_queue%rowtype;
  v_destination naxa_control_private.collection_receiver_versions%rowtype;
- v_event text;
+ v_event text; v_count bigint;
 begin
  select * into v_queue from naxa_control_private.collection_application_queue where evidence_id=p_evidence for update;
  if not found then raise exception 'NO_VERIFIED_CLAIM' using errcode='22023';end if;
@@ -17,7 +17,7 @@ begin
  if v_intent.purpose<>'subscription' or v_intent.product not in ('grillad','naxa-services') then raise exception 'NATIVE_ADAPTER_UNAVAILABLE' using errcode='55000';end if;
  if v_queue.state='applied' then return v_queue.native_event_id;end if;
  if v_intent.product='naxa-services' then
-  select 'naxa-services:'||p.id::text into v_event
+  select min('naxa-services:'||p.id::text),count(*) into v_event,v_count
   from public.ns_subscription_intents n
   join public.ns_subscription_credit_proofs p on p.intent_id=n.id
   join public.ns_subscriptions s on s.org_id=n.org_id
@@ -32,7 +32,7 @@ begin
     and n.confirmed_at is not null and n.receipt_number is not null
     and n.period_end_exclusive>n.period_start and s.period_end_exclusive>=n.period_end_exclusive;
  else
-  select 'grillad:'||m.id::text into v_event
+  select min('grillad:'||m.id::text),count(*) into v_event,v_count
   from famille_core.payment_intents i
   join grillad_private.renewal_payment_links link on link.intent_id=i.id
   join grillad_private.central_requests q on q.id=link.request_id
@@ -57,7 +57,7 @@ begin
     and m.amount_fcfa=credit.amount and m.verified_by=credit.actor and m.occurred_at=credit.occurred_at
     and s.ends_at>s.starts_at;
  end if;
- if v_event is null then raise exception 'NATIVE_CONFIRMATION_PENDING' using errcode='55000';end if;
+ if v_event is null or v_count<>1 then raise exception 'NATIVE_CONFIRMATION_PENDING' using errcode='55000';end if;
  update naxa_control_private.collection_application_queue set state='applied',native_event_id=v_event,applied_at=clock_timestamp() where evidence_id=p_evidence;
  return v_event;
 end $$;
