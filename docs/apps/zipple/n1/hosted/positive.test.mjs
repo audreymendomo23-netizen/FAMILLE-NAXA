@@ -45,7 +45,7 @@ try{
    if(req.method!=="GET"){res.writeHead(405).end();return}
    const file=resolve(root,"."+decodeURIComponent(u.pathname==="/"?"/index.html":u.pathname));if(!file.startsWith(root+sep)){res.writeHead(403).end();return}
    const mime={".html":"text/html",".js":"application/javascript",".css":"text/css",".jpg":"image/jpeg",".svg":"image/svg+xml",".webmanifest":"application/manifest+json"};
-   res.writeHead(200,{"content-type":mime[extname(file)]??"application/octet-stream"});res.end(await readFile(file));
+   const body=await readFile(file);res.writeHead(200,{"content-type":mime[extname(file)]??"application/octet-stream"});res.end(body);
   }catch{res.writeHead(404).end()}
  });
  await new Promise((ok,fail)=>{server.once("error",fail);server.listen(4443,"127.0.0.1",ok)});
