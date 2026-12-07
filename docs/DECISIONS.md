@@ -104,7 +104,7 @@ Les détails, états, critères d'acceptation et réserves sont définis dans `d
 | ID | Décision | État |
 |---|---|---|
 | COT-025 | Aucune API de paiement ; rapprochement SMS inspiré de NAXA, double preuve débit/crédit, contrôle documentaire et séparation des fonds ; sans PIN/OTP ni collecte par défaut. | VALIDÉ PAR LE PORTEUR (orientation) |
-| COT-026 | Draw : construction du candidat laboratoire autorisée par le porteur le 30/11/2026. Revue cryptographique indépendante et preuves P1–P6 requises avant activation officielle ; aucune certification auto-attestée, aucun déploiement. | OUVERT — CANDIDAT EN QUALIFICATION |
+| COT-026 | DRAW — arbitrage définitif du porteur du 30/11/2026, confirmé le 07/12/2026 : la réunion décide ; COTIZ enregistre un tirage physique ou assiste un tirage interne côté serveur. Gel des parts, validation distincte habilitée, publication unique des tours, PV, historique et recours selon le règlement. Aucun spécialiste indépendant, TSA, balise externe, certificat externe ni signature par appareil obligatoire. Le candidat cryptographique historique reste archivé. Qualification P1–P6 sur cible autorisée avant activation officielle ; aucune autorisation de migration ou production implicite. | VALIDÉ — CLÔTURE OPÉRATIONNELLE À QUALIFIER |
 
 ## COTIZ — arbitrage Firebase 29 novembre 2026
 | ID | Décision | État |
