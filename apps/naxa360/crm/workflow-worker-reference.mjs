@@ -1,13 +1,13 @@
 // Server-only reference simulator. No provider, no network delivery.
 // Reuses the existing psql session and planner; NOT a production DB client.
-import {connect} from '../api/postgres-reference.mjs';
+import {connect,readPublishedPolicies} from '../api/postgres-reference.mjs';
 import {planCustomer,reconcileJobs} from './customer-workflow.mjs';
 const lit=v=>"convert_from(decode('"+Buffer.from(String(v),'utf8').toString('hex')+"','hex'),'UTF8')";
 const j=v=>lit(JSON.stringify(v))+'::jsonb';
 const t=v=>lit(v)+'::timestamptz';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
 const date=v=>typeof v==='string'&&Number.isFinite(Date.parse(v))&&new Date(Date.parse(v)).toISOString()===v;
-export async function runWorkflowReference({role,tenantId,customerId,productId,asOf,outcome=null}){
+export async function runWorkflowReference({role,tenantId,customerId,productId,asOf,outcome=null,publishedPolicies=false}){
  if(!/^n360_work_[a-z0-9_]+$/.test(role)||![tenantId,customerId,productId].every(id)||!date(asOf)||![null,'delivered','failed','uncertain'].includes(outcome))throw Error('INVALID_WORKFLOW_REQUEST');
  const db=connect(role);
  const where='tenant_id='+lit(tenantId)+' and customer_id='+lit(customerId)+' and product_id='+lit(productId);
@@ -18,7 +18,8 @@ export async function runWorkflowReference({role,tenantId,customerId,productId,a
   // All worker runs and context changes serialize on the same row. Re-read after acquiring it.
   const ctx=await db.json("select coalesce((select to_jsonb(c) from naxa360_ref.workflow_context c where "+where+" for update),'null'::jsonb)");
   if(!ctx){await db.query('rollback');return {status:'FORBIDDEN_OR_MISSING'};}
-  const plan=planCustomer({tenantId,customer:ctx.customer,policies:ctx.policies,rules:ctx.rules,asOf,maxSourceAgeDays:ctx.max_source_age_days});
+  const policies=publishedPolicies?await readPublishedPolicies(db,{tenantId,type:'lifecycle',asOf}):ctx.policies;
+  const plan=planCustomer({tenantId,customer:ctx.customer,policies,rules:ctx.rules,asOf,maxSourceAgeDays:ctx.max_source_age_days});
   const rows=await db.json("select coalesce(jsonb_agg(to_jsonb(o) order by job_key),'[]'::jsonb) from naxa360_ref.workflow_outbox o where "+where);
   const existing=rows.map(r=>({...r.job,status:['dead','uncertain'].includes(r.status)?'delivered':r.status}));
   const mutations=reconcileJobs({tenantId,customerId,productId,existing,plan});

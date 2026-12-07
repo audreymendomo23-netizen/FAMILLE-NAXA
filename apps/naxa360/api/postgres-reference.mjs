@@ -17,6 +17,9 @@ export function connect(role){
  const query=sql=>new Promise((resolve,reject)=>{if(closed||pending)return reject(Error('DATABASE_SESSION_UNAVAILABLE'));const marker='N360_'+randomUUID();pending={resolve,reject,marker,rows:[]};child.stdin.write(sql+';\n\\echo '+marker+'\n');});
  return {query,async json(sql){const rows=await query(sql);if(rows.length!==1)throw Error('INVALID_DB_RESULT');return JSON.parse(rows[0]);},close(){child.stdin.end('\\q\n');}};
 }
+export async function readPublishedPolicies(db,q){
+return db.json("select coalesce(json_agg(json_build_object('tenantId',v.tenant_id,'policyId',v.policy_id,'version',v.version,'type',v.policy_type,'scope',v.scope,'priority',v.priority,'validFrom',to_char(lower(v.effective) at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'),'validTo',case when upper_inf(v.effective) then null else to_char(upper(v.effective) at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') end,'status','published','payload',v.payload)),'[]'::json) from naxa360_ref.policy_version v join naxa360_ref.publication p using(tenant_id,policy_id,version) where v.tenant_id="+literal(q.tenantId)+" and v.policy_type="+literal(q.type)+" and p.effective @> "+t(q.asOf));
+}
 export function createReferenceRepository({roles,projectedFacts=false}){
  const unavailable=()=>{throw Error('TRANSACTION_REQUIRED')};
  return {membership:unavailable,policies:unavailable,facts:unavailable,recordOnce:unavailable,
@@ -40,7 +43,7 @@ export function createReferenceRepository({roles,projectedFacts=false}){
      return {...row,actorId,tenantId};
     },
     async policies(q){if(q.tenantId!==tenantId)throw Error('TENANT_MISMATCH');
-     return db.json("select coalesce(json_agg(json_build_object('tenantId',v.tenant_id,'policyId',v.policy_id,'version',v.version,'type',v.policy_type,'scope',v.scope,'priority',v.priority,'validFrom',to_char(lower(v.effective) at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'),'validTo',case when upper_inf(v.effective) then null else to_char(upper(v.effective) at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') end,'status','published','payload',v.payload)),'[]'::json) from naxa360_ref.policy_version v join naxa360_ref.publication p using(tenant_id,policy_id,version) where v.tenant_id="+literal(tenantId)+" and v.policy_type="+literal(q.type)+" and p.effective @> "+t(q.asOf));
+     return readPublishedPolicies(db,q);
     },
     async facts(q,policy){if(q.tenantId!==tenantId)throw Error('TENANT_MISMATCH');
      if(projectedFacts&&['target','commission'].includes(q.type)){
