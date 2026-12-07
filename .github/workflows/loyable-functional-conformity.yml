@@ -1,0 +1,57 @@
+name: LOYABLE — functional conformity and discoverability
+on:
+  push:
+    branches: [work/loyable-web-kanban-20261204]
+    paths:
+      - 'apps/web/loyable/**'
+      - 'docs/loyable/qualification/conformity-*.mjs'
+      - 'docs/loyable/qualification/n1-auth/adapter.mjs'
+      - 'docs/loyable/qualification/CONFORMITE_FONCTIONNELLE.md'
+      - '.github/workflows/loyable-functional-conformity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  requirement-inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node docs/loyable/qualification/conformity-inventory.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loyable-conformity-inventory
+          path: loyable-conformity/inventory.json
+          if-no-files-found: error
+  user-journeys:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash docs/loyable/qualification/install-web-ci.sh
+      - run: npm --prefix apps/web/loyable --workspaces=false run build
+      - run: |
+          apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get -o Acquire::Retries=4 install -y zbar-tools poppler-utils
+      - run: |
+          (cd apps/web/loyable && npx vite --host 127.0.0.1 --port 4174) >/tmp/loyable-conformity-vite.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4174/ >/dev/null
+          node docs/loyable/qualification/conformity-journeys.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loyable-conformity-user-journeys
+          path: loyable-conformity/
+          if-no-files-found: error

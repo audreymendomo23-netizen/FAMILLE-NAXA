@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import {readFile,readdir,mkdir,writeFile} from "node:fs/promises";
+const root="apps/web/loyable/src/",q="docs/loyable/qualification/";
+const out=process.env.LOYABLE_CONFORMITY_OUT??"loyable-conformity";
+await mkdir(out,{recursive:true});
+const read=p=>readFile(p,"utf8");
+const reg=await read("docs/loyable/LOYABLE_REGISTRE_FINALISATION.md"),cdc=await read("docs/loyable/LOYABLE_CDC_EXCELLENCE_UIUX.md");
+const caps=[...reg.matchAll(/^\|\s*(\d{2})\s+([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|/gm)].slice(0,40).map(m=>({id:"CAP-"+m[1],title:m[2].trim(),criterion:m[4].trim()}));
+const ux=[...cdc.matchAll(/^\|\s*(UX\d{2})\s*\|([^|]+)\|([^|]+)\|/gm)].map(m=>({id:m[1],title:m[2].trim(),priority:m[3].trim()}));
+assert.deepEqual(caps.map(x=>x.id),Array.from({length:40},(_,i)=>"CAP-"+String(i+1).padStart(2,"0")));assert.equal(ux.length,15);assert.equal(new Set(ux.map(x=>x.id)).size,15);
+const sources={};for(const name of (await readdir(root)).sort())if(/\.(tsx?|mjs|js)$/.test(name))sources[name]=await read(root+name);
+const extract=(s,re)=>[...(s.match(re)?.[1]??"").matchAll(/"([^"]+)"/g)].map(m=>m[1]);
+const actions=extract(sources["session.mjs"],/if\(!\[([^\]]+)\]\.includes\(action\)/),gateway=extract(sources["session-bridge.mjs"],/!\[([^\]]+)\]\.includes\(action\)/);
+assert.ok(actions.length>0&&gateway.length>0);
+const unmatched=[...actions.filter(a=>!gateway.includes(a)).map(a=>({action:a,side:"client"})),...gateway.filter(a=>!actions.includes(a)).map(a=>({action:a,side:"gateway"}))];
+// A source mention is a discovery signal, not an accessible control or a successful operation.
+const actionInventory=actions.map(action=>({action,sourceCandidates:Object.entries(sources).filter(([n,s])=>n!=="session.mjs"&&n!=="session-bridge.mjs"&&s.includes('"'+action+'"')).map(([n])=>n),status:"RUNTIME_EVIDENCE_REQUIRED"}));
+const exportInventory=Object.entries(sources).filter(([n])=>/\.tsx$/.test(n)).flatMap(([file,s])=>s.split("\n").flatMap((line,i)=>/\.download\s*=|\bdownload=|navigator\.share\(|stickerPng\(|stickerPdf\(|download[A-Z]\w*\(/.test(line)?[{file,line:i+1,status:"DISCOVERY_AND_OUTPUT_EVIDENCE_REQUIRED"}]:[]));
+const map=[
+ ["CAP-01","main.tsx"],["CAP-02","session.mjs"],["CAP-03"],["CAP-04","architecture-panel.tsx","owner-accounts.tsx"],["CAP-05","main.tsx","business-locales.mjs"],["CAP-06","landlord-qr.tsx","receipt-panel.tsx"],["CAP-07","private-draft.mjs"],["CAP-08","transverse-hub.tsx"],["CAP-09","reminder-outbox.mjs"],["CAP-10","property-workspace.tsx"],["CAP-11","tenant-accounts.tsx","tenant-dossiers.tsx"],["CAP-12","property-advanced.tsx"],["CAP-13","property-finance.tsx"],["CAP-14","property-workspace.tsx","tenant-dossiers.tsx"],["CAP-15","receipt-panel.tsx","receipt-render.mjs"],["CAP-16","reminder-outbox.mjs"],["CAP-17","property-finance.tsx","property-advanced.tsx"],["CAP-18","property-finance.tsx"],["CAP-19","owner-kanban.tsx","owner-decisions.tsx"],["CAP-20","property-tools.tsx"],["CAP-21","architecture-panel.tsx"],["CAP-22","property-advanced.tsx"],["CAP-23","tenant-workspace.tsx","tenant-accounts.tsx","landlord-qr.tsx"],["CAP-24","marketplace.tsx","b5-pages.tsx"],["CAP-25","b5-pages.tsx"],["CAP-26","marketplace.tsx"],["CAP-27","maintenance-followup.tsx","maintenance-review.tsx"],["CAP-28","b5-pages.tsx"],["CAP-29","b5-pages.tsx"],["CAP-30","loyable-live-player.tsx","loyable-replay.tsx"],["CAP-31","billing-panel.tsx"],["CAP-32","billing-panel.tsx","landlord-qr.tsx"],["CAP-33","billing-panel.tsx","referral-link.mjs"],["CAP-34","transverse-hub.tsx","market-faq-support.tsx"],["CAP-35","owner-drive.mjs","owner-tools.tsx"],["CAP-36","owner-tools.tsx","owner-advice.mjs"],["CAP-37","support-accounts.tsx"],["CAP-38"],["CAP-39","session-bridge.mjs"],["CAP-40"]];
+const sourceMap=new Map(map.map(([id,...paths])=>[id,paths]));
+const requirements=[...caps.map(c=>({...c,sourceCandidates:sourceMap.get(c.id).map(n=>({path:root+n,present:!!sources[n]})),status:"RECEPTION_NOT_CERTIFIED"})),...ux.map(c=>({...c,status:"RECEPTION_NOT_CERTIFIED"}))];
+const critical=[["QR_PROFILE","main.tsx","data-owner-qr-entry"],["QR_OWNER_PNG","landlord-qr.tsx",'download="LOYABLE-sticker-bailleur.png"'],["QR_OWNER_PDF","landlord-qr.tsx",'download="LOYABLE-sticker-bailleur.pdf"'],["QR_UNIVERSAL_PNG","tenant-accounts.tsx",'download="LOYABLE-QR-universel-locataire.png"'],["QR_ADMIN","support-accounts.tsx",'request("operator_sticker_status"'],["FAQ_PROFILE","main.tsx","data-owner-faq-entry"],["FAQ_WIDGET","market-faq-support.tsx","vp-owner-support-widget"]].map(([id,file,signal])=>({id,file,status:sources[file]?.includes(signal)?"SOURCE_PRESENT":"MISSING_SOURCE_SIGNAL"}));
+const report={revision:process.env.GITHUB_SHA??"local",scope:"source inventory, not user acceptance",requirements,actionInventory,unmatched,exportInventory,critical,limitations:["No native or physical claim","No authorization claim from string matching","No full reception without role/state/route/output and exact candidate evidence"]};
+await writeFile(out+"/inventory.json",JSON.stringify(report,null,2));
+console.log("LOYABLE_CONFORMITY_INVENTORY",JSON.stringify({CAP:caps.length,UX:ux.length,actions:actions.length,gateway:gateway.length,unmatched:unmatched.length,exportSignals:exportInventory.length,criticalMissing:critical.filter(x=>x.status==="MISSING_SOURCE_SIGNAL").length}));
+assert.equal(unmatched.length,0);assert.equal(critical.filter(x=>x.status==="MISSING_SOURCE_SIGNAL").length,0);
