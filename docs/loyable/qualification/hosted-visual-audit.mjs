@@ -88,7 +88,20 @@ try{
    const shortcut=page.locator(".vp-task-nav").getByRole("button",{name:probe.name,exact:true});
    await shortcut.waitFor({state:"visible"});check(await shortcut.isEnabled());
    stage="mobile quick access "+probe.route+" "+mode+" activation";
-   if(mode==="pointer")await shortcut.click({timeout:3000});else{await shortcut.focus();check(await shortcut.evaluate(el=>document.activeElement===el));await page.keyboard.press("Enter");}
+   if(mode==="pointer")await shortcut.click({timeout:3000});else{
+    // Route navigation hands focus to the heading on requestAnimationFrame.
+    // Reuse the verified N1 synchronization, without weakening the keyboard assertion.
+    stage="mobile quick access "+probe.route+" keyboard route focus handoff";
+    if(probe.route!=="loyable-profile")await page.waitForFunction(()=>document.activeElement?.id==="vp-owner-title",null,{timeout:5000});
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    stage="mobile quick access "+probe.route+" keyboard initial focus";
+    await shortcut.focus();await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
+    const focus=await shortcut.evaluate(el=>({matches:document.activeElement===el,active:document.activeElement?.id==="vp-owner-title"?"route-title":document.activeElement?.tagName,disabled:el.disabled}));
+    record("mobile quick-access initial focus",{route:probe.route,status:focus.matches?"pass":"fail",...focus});
+    check(focus.matches);
+    stage="mobile quick access "+probe.route+" keyboard Enter";
+    await page.keyboard.press("Enter");
+   }
    stage="mobile quick access "+probe.route+" "+mode+" destination visible";
    const destination=page.locator(probe.target);await destination.waitFor({state:"visible"});
    stage="mobile quick access "+probe.route+" "+mode+" destination focus";
