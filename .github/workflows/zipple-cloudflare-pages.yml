@@ -34,7 +34,9 @@ jobs:
       - run: node scripts/zipple/cloudflare-pages-build.mjs
         env:
           VITE_ZIPPLE_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1
+          VITE_ZIPPLE_BUSINESS_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
       - run: |
           test -s apps/web/zipple/dist/index.html
           grep -R -l -F 'https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1' apps/web/zipple/dist/assets >/dev/null
+          grep -R -l -F 'https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business' apps/web/zipple/dist/assets >/dev/null
           echo ZIPPLE_CLOUDFLARE_BUILD_PASS
