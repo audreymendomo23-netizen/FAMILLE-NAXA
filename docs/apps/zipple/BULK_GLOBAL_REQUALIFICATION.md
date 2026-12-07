@@ -380,3 +380,7 @@ Reprise des blobs propres à work/zipple-ci-20261203 sur base completion, conser
 
 ### 07/12/2026 — ZIPPLE login, authentic logo and CSS 3D restaurant background
 Qualify the existing five ZIPPLE campaigns against this design-only candidate. Original logo blob 77ca18018d39d38030b16610d3d54acfff9c12cf; preserve all existing auth, owner onboarding, workspace and guest behavior. New PWA checks: original logo decoded, cloche animation pause/resume, reduced motion, footer and existing viewport/keyboard/offline tests in Chromium/Firefox/WebKit. No production publication before qualification. Existing production 5ce5edc1 retained.
+
+
+### 07/12/2026 — Bleu Nuit & Agrume, qualification et publication autorisées
+Nouvelle palette #142744, #F57824, #C1490A, #F9FAFC, #A4B9C9, #16834B. Scène CSS 3D acier/porcelaine, logo original inchangé, navigation métier et surfaces Web/Android, manifeste et cache v7. Ancienne assertion photo du login remplacée par contrôle réel scène et couleur, recette auth inchangée. Qualifier les cinq workflows et autoriser le workflow de publication marqué uniquement si les 20 jobs du même SHA réussissent. Déploiement Cloudflare uniquement via jeton dédié ZIPPLE et gardes filiation/projet/production, contrôle SHA et assets et recette live. Aucun changement backend, autre application, ou main.
