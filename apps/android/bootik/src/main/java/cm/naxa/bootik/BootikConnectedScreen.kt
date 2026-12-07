@@ -1,5 +1,7 @@
 package cm.naxa.bootik
 import android.os.Build
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.CancellationSignal
 import android.hardware.biometrics.BiometricPrompt
 import androidx.activity.ComponentActivity
@@ -25,6 +27,10 @@ import org.json.JSONObject
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable fun BootikConnectedScreen(api:BootikApi,offline:BootikScopedDao,onBack:()->Unit){
  val context=LocalContext.current
+ val connectivity=remember(context){context.getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as ConnectivityManager}
+ fun online():Boolean=connectivity.getNetworkCapabilities(connectivity.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)==true
+ var networkOnline by remember{mutableStateOf(online())}
+ LaunchedEffect(connectivity){while(true){networkOnline=online();kotlinx.coroutines.delay(2000)}}
  val scope=rememberCoroutineScope()
  val vault=remember{SessionVault(context.applicationContext)}
  val pinManager=remember{LocalAccessPinManager(context.applicationContext)}
@@ -56,6 +62,7 @@ import org.json.JSONObject
  fun signOut(s:BootikSession){task{try{api.logout(s);message="Session révoquée"}finally{vault.clear();savedToken=null;session=null;unlocked=null;site="";password="";pin="";confirmation=""}}}
  Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(horizontal=12.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
  Text("BOOTIK • Connexion et services",style=MaterialTheme.typography.headlineSmall)
+ if(!networkOnline)Text("Hors connexion : seules les opérations locales autorisées sont disponibles. Confirmation après synchronisation.",color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodyMedium,modifier=Modifier.testTag("network-offline"))
  val current=session
  LaunchedEffect(current?.token){
   if(current!=null){
@@ -127,8 +134,8 @@ import org.json.JSONObject
   team.forEach{Text(it)}
  }
  Text("Abonnement",modifier=Modifier.bringIntoViewRequester(security))
- FlowRow{RadioButton(universe=="retailer",{universe="retailer"},enabled=!busy);Text("Détaillants");RadioButton(universe=="distributor",{universe="distributor"},enabled=!busy);Text("Distributeurs")}
- FlowRow{RadioButton(plan=="access",{plan="access"},enabled=!busy);Text("ACCÈS");RadioButton(plan=="premium",{plan="premium"},enabled=!busy);Text("PREMIUM")}
+ FlowRow{Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){RadioButton(universe=="retailer",{universe="retailer"},enabled=!busy);Text("Détaillants")};Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){RadioButton(universe=="distributor",{universe="distributor"},enabled=!busy);Text("Distributeurs")}}
+ FlowRow{Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){RadioButton(plan=="access",{plan="access"},enabled=!busy);Text("ACCÈS")};Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){RadioButton(plan=="premium",{plan="premium"},enabled=!busy);Text("PREMIUM")}}
  Button(enabled=!busy,onClick={task{val result=api.operation(current,site,"entitlement",JSONObject().put("universe",universe));message=if(result.getBoolean("active"))"Droits actifs" else "Droits inactifs"}}){Text("Vérifier mes droits")}
  Button(enabled=!busy&&current.role!="staff",onClick={task{val result=api.operation(current,site,"trial",JSONObject().put("universe",universe).put("plan",plan));message="Fin d’essai : "+result.getString("expires_at")}}){Text("Activer les 72 heures")}
  key(current.organization,current.member,site){BootikSecurityPanel(api,current,site)}
