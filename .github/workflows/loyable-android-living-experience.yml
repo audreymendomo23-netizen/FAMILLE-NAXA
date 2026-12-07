@@ -1,0 +1,146 @@
+# Bulk replay requested 2026-12-06: same application candidate f8ac33d0; existing recipe unchanged.
+# Replay existing application qualification on N4 code 610bbce3; unchanged test cases and execution steps.
+name: LOYABLE Android — Living Experience qualification
+on:
+  push:
+    branches: [work/loyable-android-living-experience-20261207]
+    paths:
+      - 'docs/loyable/qualification/b7/campaign.json'
+      - 'docs/loyable/qualification/bulk-n0-n2.md'
+      - 'docs/loyable/qualification/n2/**'
+      - 'apps/android/loyable/**'
+      - 'docs/loyable/qualification/n1-auth/**'
+      - '.github/workflows/loyable-android-living-experience.yml'
+permissions:
+  contents: read
+jobs:
+  native-real-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.75.0
+      - name: Disposable GoTrue and private fixture HTTPS
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/loyable-native"
+          cd "$RUNNER_TEMP/loyable-native"
+          supabase init
+          sed -i 's/^project_id = .*/project_id = "loyable-native-ci"/' supabase/config.toml
+          sed -i 's/^major_version = .*/major_version = 17/' supabase/config.toml
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("supabase/config.toml")
+          s=p.read_text()
+          section=r"(?m)^\[auth\.mfa\.totp\]\s*\n[^\[]*"
+          block="[auth.mfa.totp]\nenroll_enabled = true\nverify_enabled = true\n\n"
+          if re.search(section,s): s=re.sub(section,lambda _:block,s,count=1)
+          else: s+="\n"+block
+          p.write_text(s)
+          PY
+          supabase start -x studio,imgproxy,inbucket,logflare,vector,supavisor
+          supabase status -o env > "$RUNNER_TEMP/loyable-native.env"
+          chmod 600 "$RUNNER_TEMP/loyable-native.env"
+          set -a
+          source "$RUNNER_TEMP/loyable-native.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1;; esac
+          cd "$GITHUB_WORKSPACE"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n1-auth/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n2/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n3/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n4/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n5/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n6/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/loyable/qualification/n3/storage.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" -keyout "$RUNNER_TEMP/loyable-native.key" -out "$RUNNER_TEMP/loyable-native.crt" >/dev/null 2>&1
+          export LOYABLE_TEST_TLS_KEY="$RUNNER_TEMP/loyable-native.key" LOYABLE_TEST_TLS_CERT="$RUNNER_TEMP/loyable-native.crt" LOYABLE_NATIVE_FIXTURE="$RUNNER_TEMP/loyable-native-fixture.json"
+          node docs/loyable/qualification/n1-auth/native-fixture.mjs > "$RUNNER_TEMP/loyable-native.log" 2>&1 &
+          for i in $(seq 1 30); do test -s "$LOYABLE_NATIVE_FIXTURE" && curl -fsS --cacert "$LOYABLE_TEST_TLS_CERT" https://localhost:4444/ready && break; sleep 1; done
+          test -s "$LOYABLE_NATIVE_FIXTURE"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Actual Compose and HTTPS Auth journeys
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb reverse tcp:4444 tcp:4444
+            bash docs/loyable/qualification/n1-auth/run-native-journeys.sh
+            mkdir -p living-evidence
+            adb pull /sdcard/Android/data/cm.naxa.loyable/files/living-evidence/. living-evidence/
+            test -s living-evidence/dashboard-owner.png
+            test -s living-evidence/dashboard-tenant.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loyable-native-authenticated-dashboards
+          path: living-evidence/*.png
+          if-no-files-found: error
+      - name: Redacted local fixture diagnostics
+        if: always()
+        run: test ! -f "$RUNNER_TEMP/loyable-native.log" || cat "$RUNNER_TEMP/loyable-native.log"
+      - name: Stop disposable stack
+        if: always()
+        run: |
+          if test -d "$RUNNER_TEMP/loyable-native"; then cd "$RUNNER_TEMP/loyable-native" && supabase stop --no-backup; fi
+          rm -f "$RUNNER_TEMP/loyable-native.key" "$RUNNER_TEMP/loyable-native.crt" "$RUNNER_TEMP/loyable-native.env" "$RUNNER_TEMP/loyable-native-fixture.json"
+
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build and test Android with bounded Maven Central retry
+        run: |
+          set -euo pipefail
+          log="$(mktemp "$RUNNER_TEMP/loyable-gradle.XXXXXX")"
+          trap 'rm -f "$log"' EXIT
+          for attempt in 1 2 3; do
+            set +e
+            gradle --no-daemon --stacktrace :loyable:testDebugUnitTest :loyable:assembleDebug 2>&1 | tee "$log"
+            status=${PIPESTATUS[0]}
+            set -e
+            if test "$status" -eq 0; then break; fi
+            if test "$attempt" -eq 3 || ! grep -Eq 'repo\.maven\.apache\.org/.*(429|Too Many Requests)' "$log"; then exit "$status"; fi
+            echo "LOYABLE_MAVEN_429_RETRY: transient Maven Central dependency download; attempt $attempt/3"
+            sleep "$((attempt * 20))"
+          done
+      - run: test -s apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loyable-living-experience-debug-apk
+          path: apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
+          if-no-files-found: error
