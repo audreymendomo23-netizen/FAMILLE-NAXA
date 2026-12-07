@@ -353,6 +353,13 @@ try{
    await page.waitForFunction(t=>document.documentElement.dataset.theme===t&&!document.documentElement.dataset.ownerThemeTransition,theme);
    const originalRoute=await page.locator(".ok-content").getAttribute("data-owner-route"),originalHash=await page.evaluate(()=>location.hash);
    const profileTrigger=page.locator(".vp-profile-trigger"),supportWidget=page.locator(".vp-owner-support-widget"),supportLauncher=supportWidget.locator(".market-faq-support-launch");
+   if(width===360){
+    const more=nav.locator(".vp-mobile-more");
+    const separated=()=>{const dock=document.querySelector(".ok-nav"),launch=document.querySelector(".vp-owner-support-widget .market-faq-support-launch"),button=document.querySelector(".ok-nav .vp-mobile-more");if(!dock||!launch||!button)return false;const d=dock.getBoundingClientRect(),a=launch.getBoundingClientRect(),b=button.getBoundingClientRect(),hit=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return a.bottom<=d.top-1&&!!hit&&button.contains(hit)};
+    await page.waitForFunction(separated);assert.equal(await more.getAttribute("aria-expanded"),"false");
+    await more.click();assert.equal(await more.getAttribute("aria-expanded"),"true");await page.waitForFunction(separated);
+    await more.click();assert.equal(await more.getAttribute("aria-expanded"),"false");await page.waitForFunction(separated);
+   }
    await profileTrigger.click();await page.locator("[data-owner-faq-entry]").click();
    const supportPanel=supportWidget.getByRole("dialog",{name:"Assistance LOYABLE",exact:true});await supportPanel.waitFor();
    await supportPanel.getByRole("heading",{name:"FAQ",exact:true}).waitFor();

@@ -18,6 +18,19 @@ export function MarketFaqSupport({locale,paused,ownerMode=false,faqRequest,onFaq
  const pending=useRef<{key:string;id:string}|null>(null),lock=useRef(false),launcher=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null),epoch=useRef(0);
  const [view,setView]=useState<"faq"|"chat">(ownerMode?"faq":"chat"),returnFocus=useRef<HTMLButtonElement|null>(null),ownerText=ownerCopy[locale];
  useMarketWidgetLanding(launcher,paused);
+ // The owner's phone navigation is docked at the bottom. Measure its real height,
+ // including expanded menu, translated labels and safe-area padding, not a guessed offset.
+ useEffect(()=>{
+  if(!ownerMode)return;
+  const root=launcher.current?.closest<HTMLElement>(".vp-owner-support-widget");
+  const nav=root?.closest(".owner-private-shell")?.querySelector<HTMLElement>(".ok-nav");
+  if(!root||!nav)return;
+  const mobile=window.matchMedia("(max-width:700px)");
+  const sync=()=>root.style.setProperty("--vp-support-nav-height",mobile.matches?Math.ceil(nav.getBoundingClientRect().height)+"px":"0px");
+  sync();const observer=typeof ResizeObserver==="undefined"?null:new ResizeObserver(sync);observer?.observe(nav);
+  mobile.addEventListener("change",sync);window.addEventListener("resize",sync);
+  return()=>{observer?.disconnect();mobile.removeEventListener("change",sync);window.removeEventListener("resize",sync)};
+ },[ownerMode]);
  useEffect(()=>{if(!ownerMode||!faqRequest)return;returnFocus.current=faqRequest.returnFocus;setView("faq");setOpen(true);panel.current?.focus();onFaqHandled?.()},[ownerMode,faqRequest,onFaqHandled]);
  const resetAccess=useCallback(()=>{setAccess("login");setTicket(null);setMessages([]);setCentral(false);setClosed(false);setSubject("");setMessage("");pending.current=null},[]);
  const read=useCallback(async(id:string|null,version:number)=>{

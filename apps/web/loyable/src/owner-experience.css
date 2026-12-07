@@ -587,3 +587,9 @@ html[data-owner-light-phase=relighting] .vp-lamp-glass{animation:vp-lamp-relight
 .loyable-shell.owner-private-shell .vp-owner-support-widget section{min-width:0}
 .loyable-shell.owner-private-shell .vp-owner-support-widget summary{padding-block:10px;cursor:pointer;overflow-wrap:anywhere}
 .loyable-shell.owner-private-shell .vp-owner-support-widget :focus-visible{outline:2px solid #739bdf;outline-offset:2px}
+
+/* Preserve the full bottom navigation hit area: the chat is docked ABOVE it on phones. */
+@media(max-width:700px){
+ .loyable-shell.owner-private-shell .vp-owner-support-widget{bottom:calc(var(--vp-support-nav-height,76px) + 12px)}
+ .loyable-shell.owner-private-shell .vp-owner-support-widget>.market-faq-support-panel{max-height:max(100px,calc(100dvh - var(--vp-support-nav-height,76px) - 86px))}
+}
