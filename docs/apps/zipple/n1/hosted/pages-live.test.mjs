@@ -76,7 +76,7 @@ test("public Pages UI and exact-origin CORS",async()=>{
   console.log("ZIPPLE_PAGES_RESPONSIVE_EXISTING_LAYOUT_PASS");
   // Real published QR route: no synthetic demo and no actual guest/order creation.
   const qr=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,"0")).join("");
-  await page.goto(origin+"/#table="+qr,{waitUntil:"domcontentloaded"});
+  await page.goto(origin+"/?qa_route="+Date.now()+"#table="+qr,{waitUntil:"domcontentloaded"});
   await page.getByRole("heading",{name:"Commander sans compte",exact:true}).waitFor();
   assert.ok(await page.getByRole("button",{name:"Voir la carte",exact:true}).isVisible());
   assert.equal(await page.locator('[data-demo="table"]').count(),0);
