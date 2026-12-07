@@ -206,7 +206,7 @@
           "marker": "extractive transcript review preserves exact source quotes and filters explicit negation, questions and uncertainty; direct anon denied"
         }
       ],
-      "complete": false
+      "complete": true
     },
     {
       "id": "B3.5-R02",
