@@ -145,3 +145,53 @@ test('production extension policy preserves phone/central login but closes unapp
   });assert.equal(signed.status,200,phone);
  }
 });
+
+test('release reconciliation: each protected route preserves caller authority and exact isolation',async()=>{
+ const routes=[
+  ['central_overview','central_overview',{}],
+  ['referral','referral',{operation:'list'}],
+  ['support_call','customer_call',{ticket:id,operation:'read'}],
+  ['support_thread','support_thread',{ticket:id}],
+  ['support_list','support_list',{}],
+  ['support_open','support_open',{event:id,subject:'CI fixture',description:'CI fixture'}],
+  ['drive_control','drive_control',{operation:'status'}],
+  ['backup_export','backup_export',{}],
+  ['backup_preferences','backup_preferences',{}]
+ ];
+ for(const [action,rpc,extra] of routes){
+  const cfg={...env,extendedRoutes:[action]};
+  const body={action,org:id,site:id,...extra};
+  let calls=0;
+  const denyNetwork=async()=>{calls++;throw Error('unexpected upstream call')};
+  const anonymous=await handle(req(body),cfg,denyNetwork);
+  assert.equal(anonymous.status,401,action);assert.equal(calls,0,action);
+  const disabled=await handle(req(body,'caller'),{...env,extendedRoutes:[]},denyNetwork);
+  assert.equal(disabled.status,403,action);assert.equal(calls,0,action);
+  const denied=await handle(req(body,'caller'),cfg,async(u,i)=>{
+   calls++;assert.equal(u,env.url+'/rest/v1/rpc/grillad_'+rpc);
+   assert.equal(i.headers.Authorization,'Bearer caller');assert.equal(i.headers.apikey,env.key);
+   const args=JSON.parse(i.body);
+   if(action!=='central_overview'){assert.equal(args.p_org,id);assert.equal(args.p_site,id)}
+   return json({code:'42501',message:'fixture private upstream message'},403);
+  });
+  assert.equal(denied.status,403,action);assert.deepEqual(await denied.json(),{error:'ACCESS_DENIED'});assert.equal(calls,1,action);
+  const accepted=await handle(req(body,'caller'),cfg,async(u,i)=>{
+   calls++;assert.equal(u,env.url+'/rest/v1/rpc/grillad_'+rpc);assert.equal(i.headers.Authorization,'Bearer caller');
+   return json({fixture:true});
+  });
+  assert.equal(accepted.status,200,action);assert.deepEqual(await accepted.json(),{result:{fixture:true}});assert.equal(calls,2,action);
+ }
+});
+test('release reconciliation: identity opt-in and Drive reject incomplete configuration or anonymous use',async()=>{
+ let calls=0;const noNetwork=async()=>{calls++;throw Error('unexpected upstream call')};
+ for(const action of ['signup_internal','naxa_exchange','drive_begin']){
+  const blocked=await handle(req({action},'caller'),{...env,extendedRoutes:[]},noNetwork);
+  assert.equal(blocked.status,403,action);
+ }
+ const signup=await handle(req({action:'signup_internal'}),{...env,extendedRoutes:['signup_internal']},noNetwork);
+ assert.equal(signup.status,400);
+ const federated=await handle(req({action:'naxa_exchange',installation:id,platform:'web'}),{...env,extendedRoutes:['naxa_exchange']},noNetwork);
+ assert.equal(federated.status,503);
+ const drive=await handle(req({action:'drive_begin',org:id,site:id,password:'fixture-long-password'}),{...env,extendedRoutes:['drive_begin']},noNetwork);
+ assert.equal(drive.status,401);assert.equal(calls,0);
+});
