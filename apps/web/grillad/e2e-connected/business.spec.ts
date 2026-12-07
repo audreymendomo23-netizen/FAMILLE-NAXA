@@ -152,3 +152,23 @@ test('two offline preparations sync as one atomic batch',async({page})=>{const {
 test('manual Orange Money tender is sent as a declaration, not a debit',async({page})=>{const {operations}=await fixture(page);await go(page,'Vente','Ventes');await page.getByLabel('Article',{exact:true}).selectOption(item);await page.getByLabel('Quantité',{exact:true}).fill('1');await page.getByLabel('Moyen de règlement',{exact:true}).selectOption('orange_money');await page.getByLabel('Montant net déclaré (FCFA)',{exact:true}).fill('1000');await page.getByRole('button',{name:'Enregistrer la vente'}).click();await expect(page.getByText('Opération confirmée')).toBeVisible();expect(operations).toHaveLength(1);expect(operations[0].operation).toBe('sell');expect(operations[0].payload.method).toBe('orange_money')});
 
 test('cold PWA draft queue survives reload and syncs two lots in order after login',async({page})=>{const {operations}=await fixture(page);await go(page,'Plus','Profil');await page.getByLabel('Phrase locale hors ligne').fill('fixture-long-local-phrase');await page.getByRole('button',{name:'Préparer le catalogue hors ligne'}).click();await expect(page.getByText('Catalogue hors ligne préparé')).toBeVisible();await page.reload();await page.getByRole('button',{name:'Ouvrir les brouillons hors ligne'}).click();await page.getByLabel('Déverrouiller le catalogue local').fill('fixture-long-local-phrase');await page.getByRole('button',{name:'Déverrouiller les brouillons'}).click();await expect(page.getByText('Catalogue local — aucune vente confirmée')).toBeVisible();for(let j=0;j<2;j++){for(let k=0;k<2;k++){await page.getByLabel('Article du lot',{exact:true}).selectOption(item);await page.getByLabel('Quantité du lot',{exact:true}).fill(String(j+1));await page.getByRole('button',{name:'Ajouter au lot'}).click()}await page.getByRole('button',{name:'Enregistrer le brouillon local'}).click();await expect(page.getByText('Brouillon chiffré enregistré. Reconnectez-vous pour le vérifier.')).toBeVisible();await expect(page.getByRole('button',{name:'Enregistrer le brouillon local'})).toBeDisabled()}expect(operations).toHaveLength(0);await page.reload();await page.getByLabel('Identifiant ou téléphone').fill('+237699000001');await page.getByLabel('Mot de passe',{exact:true}).fill('fixture-password');await page.getByRole('button',{name:'Se connecter'}).click();await expect(page.getByRole('heading',{name:'Brouillons hors ligne à vérifier (2)'})).toBeVisible();await page.getByRole('button',{name:'Synchroniser le premier lot'}).click();await expect(page.getByRole('heading',{name:'Brouillons hors ligne à vérifier (1)'})).toBeVisible();await page.getByRole('button',{name:'Synchroniser le premier lot'}).click();await expect(page.getByRole('heading',{name:/Brouillons hors ligne à vérifier/})).toHaveCount(0);expect(operations.map(o=>o.lines[0].payload.qty)).toEqual([1,2])});
+
+test('REC-22 uncertain sale leaves report at confirmed figures with freshness and uncertainty visible',async({page})=>{
+ const {operations,returnUnexpectedBasketReceipt}=await fixture(page);
+ await go(page,'Vente','Ventes');
+ await page.getByRole('button',{name:'Vente de plusieurs articles'}).click();
+ await page.getByLabel('Panier Poulet test').fill('2');
+ await page.getByLabel('Montant net déclaré du panier').fill('2000');
+ returnUnexpectedBasketReceipt();
+ await page.getByRole('button',{name:'Valider le panier'}).click();
+ await expect(page.getByText('Confirmation incertaine : ne créez pas de nouvelle opération.')).toBeVisible();
+ await go(page,'Activité','Rapports');
+ await expect(page.locator('.workspace-freshness')).toContainText('fixture');
+ await expect(page.getByText('Confirmation incertaine : ne créez pas de nouvelle opération.')).toBeVisible();
+ await expect(page.locator('.hero').filter({hasText:'CA net'})).toContainText(/0\s*F/);
+ expect(operations).toHaveLength(1);
+ await page.getByRole('button',{name:'Vérifier / réessayer la même requête'}).click();
+ await expect(page.getByRole('status')).toHaveText('Opération confirmée');
+ expect(operations).toHaveLength(2);expect(operations[1]).toEqual(operations[0]);
+ await expect(page.locator('.hero').filter({hasText:'CA net'})).toContainText(/2\s*000\s*F/);
+});
