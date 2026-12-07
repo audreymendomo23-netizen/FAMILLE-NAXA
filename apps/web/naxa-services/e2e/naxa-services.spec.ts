@@ -1303,3 +1303,21 @@ test("Commercial FAQ: answers expand, search filters and FR EN FF switch",async(
     await expect(faq.locator("details")).toHaveCount(5);
   }
 });
+
+// Reuse authenticated fixtures; a connection change must not be confused with logout.
+test("Responsive offline status: compact landscape and portrait keep queued work reachable",async({context})=>{
+ const events=await installBackend(context);const page=await context.newPage();
+ await page.setViewportSize({width:360,height:640});await signIn(page);
+ await context.setOffline(true);
+ await expect(page.getByTestId("ns-network-status")).toHaveAttribute("data-online","false");
+ await expect(page.getByTestId("ns-offline-notice")).toBeVisible();
+ await expect(page.getByTestId("ns-sync-action")).toBeDisabled();
+ for(const [width,height] of [[320,568],[667,375],[768,1024],[1024,600],[1440,900]]){
+  await page.setViewportSize({width,height});
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ }
+ await page.setViewportSize({width:1440,height:900});await context.setOffline(false);
+ await expect(page.getByTestId("ns-network-status")).toHaveAttribute("data-online","true");
+ await expect(page.getByTestId("ns-offline-notice")).toHaveCount(0);
+ expect(events.length).toBe(0);
+});

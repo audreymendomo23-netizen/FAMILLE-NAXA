@@ -186,6 +186,12 @@ function App() {
   const [draftContactConsent, setDraftContactConsent] = useState(false);
   const [activeSiteId, setActiveSiteId] = useState("");
   const [pendingSyncCount, setPendingSyncCount] = useState(0);
+  const [networkAvailable,setNetworkAvailable]=useState(()=>navigator.onLine);
+  useEffect(()=>{
+    const update=()=>setNetworkAvailable(navigator.onLine);
+    window.addEventListener("online",update);window.addEventListener("offline",update);update();
+    return()=>{window.removeEventListener("online",update);window.removeEventListener("offline",update);};
+  },[]);
   const [remoteChanges, setRemoteChanges] = useState<WebSyncChange[]>([]);
   const [search, setSearch] = useState("");
   const [workstations, setWorkstations] = useState<WebWorkstation[]>([]);
@@ -1315,18 +1321,19 @@ function App() {
         <header className="topbar">
           <div className="crumb"><button className="mobile-menu-trigger icon-button" aria-label={t("Tous les modules")} aria-expanded={mobileMenu} aria-controls="ns-navigation" onClick={()=>setMobileMenu(v=>!v)}>☰</button><span>NAXA SERVICES</span><b>/</b>{t(selected.title)}</div>
           <div className="top-actions">{languagePicker}
-            <span className="sync-pill"><i /> {preview ? "Démonstration" : authSession ? (authSession.requirePasswordChange ? t("Changement du mot de passe requis") : t("Connecté")) : t("Non connecté")}</span>
+            <span className="sync-pill" data-testid="ns-network-status" data-online={networkAvailable}><i /> {preview ? "Démonstration" : authSession ? (authSession.requirePasswordChange ? t("Changement du mot de passe requis") : networkAvailable ? t("Connecté") : locale==="en"?"Offline":locale==="ff-CM"?"Ala jokkol":"Hors connexion") : t("Non connecté")}</span>
             <button className="icon-button mobile-theme-toggle" aria-label={theme==="dark"?t("Mode clair"):t("Mode nuit")} onClick={toggleTheme}>{theme==="dark"?"☀":"☾"}</button><button className="icon-button" title={t("Aide")} onClick={() => setActive("help")}>?</button>
             {authSession && !preview && !authSession.requirePasswordChange ? <ProfilePhoto key={scopeOf(authSession)+":"+sessionFence.current.generation} authEndpoint={authEndpoint} anonKey={anonKey} orgId={authSession.account.organization_id} memberId={authSession.account.member_id} initials={authSession.account.display_name.slice(0,2).toUpperCase()} getToken={async()=>{const current=captureSession(authSession);const fresh=await ensureFreshSession(authSession);if(!current())throw new Error("Session expirée.");return fresh.accessToken;}}/> : <div className="avatar">NS</div>}
           </div>
         </header>
         <section className="content-area">
+          {authSession&&!preview&&!networkAvailable&&<div className="notice offline-notice" role="status" data-testid="ns-offline-notice">{locale==="en"?"Offline: supported local operations are saved for synchronization. Server-only actions require a connection.":locale==="ff-CM"?"Ala jokkol: golle local danndetee ngam jokkondiral. Golle server ena cokli jokkol.":"Hors connexion : les opérations locales prises en charge sont conservées pour synchronisation. Les actions serveur nécessitent une connexion."}{pendingSyncCount>0&&" ("+pendingSyncCount+")"}</div>}
           {authSession && authMessage && <div className="notice" role="status">{t(customerMessage(authMessage))}</div>}
           <div className="page-heading">
             <div><span className="eyebrow">{t(moduleCopy[active].eyebrow)}</span><h1>{t(moduleCopy[active].headline)}</h1><p>{t(moduleCopy[active].helper)}</p></div>
             <div className="heading-actions">
               {active !== "overview" && <button className="btn secondary" onClick={() => setActive("overview")}>{t("Vue d'ensemble")}</button>}
-              {authSession && <button className="btn secondary" disabled={busy} onClick={() => {
+              {authSession && <button className="btn secondary" data-testid="ns-sync-action" disabled={busy||!networkAvailable} onClick={() => {
                 const operation = pendingSyncCount > 0 ? syncWebOutbox(authSession) : syncWebPullChanges(authSession);
                 void operation.catch((error) => setAuthMessage(error instanceof Error ? error.message : "Synchronisation impossible."));
               }}>{pendingSyncCount > 0 ? "Synchroniser (" + pendingSyncCount + ")" : t("Actualiser")}</button>}

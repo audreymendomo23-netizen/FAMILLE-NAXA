@@ -82,6 +82,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
@@ -1128,14 +1129,34 @@ private fun ErpScreen(
         )
     }
     val currentSpec = modules.firstOrNull { it.route == route }
+    val compactHeader = LocalConfiguration.current.screenWidthDp < 480 || LocalConfiguration.current.fontScale > 1.2f
+    var headerMenu by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Column { Text("NAXA SERVICES", fontWeight = FontWeight.Black); Text(accountName, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) } },
+                title = { Column {
+                    Text("NAXA SERVICES", fontWeight = FontWeight.Black, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(if(offlineLocal) localizedLabel("Hors connexion","Offline","Ala jokkol") else accountName, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                } },
                 actions = {
-                    TextButton(onClick = { onNavigate(AppRoute.NOTIFICATIONS) }) { Text(localizedLabel("Alertes","Alerts","Tintine")) }
-                    TextButton(onClick = { onNavigate(AppRoute.PROFILE) }) { Text(localizedLabel("Profil","Profile","Humpito am")) }
-                    TextButton(onClick = onTheme) { Text(if (lightTheme) stringResource(R.string.dark_mode) else stringResource(R.string.light_mode)) }
+                    if(compactHeader) {
+                        Box {
+                            TextButton(onClick = { headerMenu = true }, modifier = Modifier.testTag("ns-header-actions")) { Text("⋮") }
+                            DropdownMenu(expanded = headerMenu, onDismissRequest = { headerMenu = false }) {
+                                if(!offlineLocal) {
+                                    DropdownMenuItem(text = { Text(localizedLabel("Alertes","Alerts","Tintine")) }, onClick = { headerMenu=false; onNavigate(AppRoute.NOTIFICATIONS) })
+                                    DropdownMenuItem(text = { Text(localizedLabel("Profil","Profile","Humpito am")) }, onClick = { headerMenu=false; onNavigate(AppRoute.PROFILE) })
+                                }
+                                DropdownMenuItem(text = { Text(if (lightTheme) stringResource(R.string.dark_mode) else stringResource(R.string.light_mode)) }, onClick = { headerMenu=false; onTheme() })
+                            }
+                        }
+                    } else {
+                        if(!offlineLocal) {
+                            TextButton(onClick = { onNavigate(AppRoute.NOTIFICATIONS) }) { Text(localizedLabel("Alertes","Alerts","Tintine")) }
+                            TextButton(onClick = { onNavigate(AppRoute.PROFILE) }) { Text(localizedLabel("Profil","Profile","Humpito am")) }
+                        }
+                        TextButton(onClick = onTheme) { Text(if (lightTheme) stringResource(R.string.dark_mode) else stringResource(R.string.light_mode)) }
+                    }
                 }
             )
         },
