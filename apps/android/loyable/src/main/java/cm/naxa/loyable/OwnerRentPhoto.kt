@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.animation.animateContentSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
@@ -33,9 +34,10 @@ internal fun allocatedOwnerRent(payments:List<JSONObject>,dueIds:Set<String>,mon
  val label=when(locale){"en"->"Collected rent";"ar"->"الإيجارات المحصلة";"ff-CM"->"Njoɓdi keɓaaɗi";else->"Loyers encaissés"}
  val scope=when(locale){"en"->"All sites";"ar"->"جميع المواقع";"ff-CM"->"Nokkuuji fuu";else->"Tous les sites"}
  val status=when(locale){"en"->if(busy)"Loading…" else "Information unavailable";"ar"->if(busy)"جار التحميل…" else "المعلومات غير متاحة";"ff-CM"->if(busy)"Nana loowa…" else "Heɓotaako";else->if(busy)"Chargement…" else "Informations indisponibles"}
- Box(Modifier.fillMaxWidth().heightIn(min=190.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFF102966))){
+ Column(Modifier.fillMaxWidth().animateContentSize(),verticalArrangement=Arrangement.spacedBy(10.dp)){
+ Box(Modifier.fillMaxWidth().heightIn(min=190.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF122B49))){
   Image(painterResource(R.drawable.loyable_owner_facade),contentDescription=null,modifier=Modifier.matchParentSize(),contentScale=ContentScale.Crop)
-  Box(Modifier.matchParentSize().background(Color(0xFF102966).copy(alpha=.60f)))
+  Box(Modifier.matchParentSize().background(Color(0xFF122B49).copy(alpha=.60f)))
   Column(Modifier.fillMaxWidth().align(Alignment.BottomStart).padding(22.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
    Text("$month · $scope",color=Color.White,style=MaterialTheme.typography.labelMedium)
    Text(label,color=Color.White,style=MaterialTheme.typography.titleMedium)
@@ -43,5 +45,22 @@ internal fun allocatedOwnerRent(payments:List<JSONObject>,dueIds:Set<String>,mon
    Text(text,color=Color.White,style=MaterialTheme.typography.headlineLarge)
    if(amount==null)Text(status,color=Color.White,style=MaterialTheme.typography.bodySmall)
   }
+ } val labels=when(locale){
+ "en"->listOf("Properties","Recorded leases")
+ "ar"->listOf("العقارات","عقود الإيجار المسجلة")
+ "ff-CM"->listOf("Cuudi","Konnguɗi")
+ else->listOf("Logements","Baux enregistrés")
+ }
+ val values=listOf("units","leases").map{k->data?.optJSONArray(k)?.length()?.toString()?:"—"}
+ Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)){
+  values.forEachIndexed{i,v->
+   Surface(Modifier.weight(1f),shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.secondaryContainer){
+    Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+     Text(labels[i],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSecondaryContainer)
+     Text(v,style=MaterialTheme.typography.headlineMedium,color=MaterialTheme.colorScheme.onSecondaryContainer)
+    }
+   }
+  }
+ }
  }
 }
