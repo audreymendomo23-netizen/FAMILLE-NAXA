@@ -232,3 +232,4 @@ jobs:
       - run: N360_BROWSER_MODULES="$RUNNER_TEMP/n360-browser" node apps/naxa360/crm/pipeline-browser-reference.test.mjs
       - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/collect-reference.sql -f apps/naxa360/db/crm-prospect-reference.sql
       - run: node apps/naxa360/crm/prospect-vertical.test.mjs
+      - run: N360_BROWSER_MODULES="$RUNNER_TEMP/n360-browser" node apps/naxa360/crm/prospect-browser.test.mjs
