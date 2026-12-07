@@ -1,0 +1,286 @@
+name: ZIPPLE — supplemental business browser parity (B6-014)
+on:
+  push:
+    branches: [work/zipple-release-reconciliation-20261207]
+    paths: [".github/workflows/zipple-business-cross-browser-proof.yml"]
+permissions:
+  contents: read
+jobs:
+  local-business:
+    name: Supplemental — ${{ matrix.engine }} — ${{ matrix.suite }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        suite: [web-workspaces, web-operations, web-guest-offline]
+        engine: [firefox, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cb95447ff8ac5d0d9532772c17c0a7eb1a9cc161
+          persist-credentials: false
+      - name: Verify pinned product source
+        run: test "$(git rev-parse HEAD)" = "cb95447ff8ac5d0d9532772c17c0a7eb1a9cc161"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm/_cacache
+          key: zipple-npm-v3-${{ runner.os }}-${{ hashFiles('docs/apps/zipple/n1/ci-npm-install.sh', 'docs/apps/zipple/n1/prepare-ci-npm.mjs', 'apps/web/zipple/package.json', 'apps/web/admin-console/package.json', 'packages/*/package.json') }}-zipple-business-local-${{ matrix.suite }}
+          restore-keys: |
+            zipple-npm-v3-${{ runner.os }}-${{ hashFiles('docs/apps/zipple/n1/ci-npm-install.sh', 'docs/apps/zipple/n1/prepare-ci-npm.mjs', 'apps/web/zipple/package.json', 'apps/web/admin-console/package.json', 'packages/*/package.json') }}-
+      - name: Isolate ZIPPLE Web CI npm resolution
+        if: startsWith(matrix.suite, 'web-')
+        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs web
+      - name: Install isolated SQL test tools before local stack
+        if: startsWith(matrix.suite, 'wave') || matrix.suite == 'android-native'
+        run: bash docs/apps/zipple/n1/ci-npm-install.sh tools pg@8.13.3
+      - name: Validate business E2E JavaScript syntax before emulator
+        run: |
+          set -euo pipefail
+          for file in docs/apps/zipple/n2-n5/local-*.mjs; do node --check "$file"; done
+      - uses: actions/setup-java@v4
+        if: matrix.suite == 'android-native'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        if: matrix.suite == 'android-native'
+        with:
+          gradle-version: '8.7'
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.75.0
+      - name: Reuse N1 local GoTrue, PostgreSQL and Edge recipe
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/zipple-business-local"
+          cd "$RUNNER_TEMP/zipple-business-local"
+          supabase init
+          sed -i 's/^major_version = .*/major_version = 17/' supabase/config.toml
+          cat >> supabase/config.toml <<'TOML'
+          [functions.zipple-n1]
+          verify_jwt = false
+          [functions.zipple-business]
+          verify_jwt = false
+          TOML
+          mkdir -p supabase/functions/zipple-n1 supabase/functions/zipple-business
+          cp "$GITHUB_WORKSPACE/docs/apps/zipple/n1/backend/local-index.ts" supabase/functions/zipple-n1/index.ts
+          cp "$GITHUB_WORKSPACE/docs/apps/zipple/n1/backend/adapter.mjs" supabase/functions/zipple-n1/adapter.mjs
+          cp "$GITHUB_WORKSPACE/docs/apps/zipple/n1/backend/owner-onboarding.mjs" supabase/functions/zipple-n1/owner-onboarding.mjs
+          test -s supabase/functions/zipple-n1/owner-onboarding.mjs
+          cp "$GITHUB_WORKSPACE/docs/apps/zipple/n1/auth-boundary.mjs" supabase/functions/auth-boundary.mjs
+          cp "$GITHUB_WORKSPACE/docs/apps/zipple/n2-n5/local-index.ts" supabase/functions/zipple-business/index.ts
+          cp "$GITHUB_WORKSPACE/docs/apps/zipple/n2-n5/business-gateway.mjs" supabase/functions/zipple-business/business-gateway.mjs
+          printf 'ZIPPLE_ALLOWED_ORIGINS=https://zipple.test\nZIPPLE_BUSINESS_DISPOSABLE=1\n' > supabase/functions/.env
+          bash "$GITHUB_WORKSPACE/docs/apps/zipple/n1/backend/local-stack-start.sh" business "${{ matrix.suite }}" "$RUNNER_TEMP/zipple-business.env"
+      - name: Apply business schema only to loopback database
+        run: |
+          set -euo pipefail
+          set -a
+          source "$RUNNER_TEMP/zipple-business.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1;; esac
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n1/backend/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/schema.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/operations.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/inventory-finance.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/procurement.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/customer-service.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/transfers.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/containers.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/pilotage.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk1-boundary.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-core.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-formulas.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-group-pay.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-choices-pricing.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-queue.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-operational-roles.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-cash.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-prepared-transfer.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-ledger.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-credit.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-braise.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-offline.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-documents.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-ledger-split.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-outflows.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-expiry.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-inventory-gains.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-direct-sale.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-financial-statements.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-weighted-preparation.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-treasury-reconciliation.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-commercial-notes.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-intermediates.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-purchase-consolidation.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-controls.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-supplier-returns.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-tax.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk4-5-workspaces.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk4-commerce.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk5-hr.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/guest-receipt.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+      - name: Prepare Web and isolated Edge test environment
+        id: web_setup
+        if: startsWith(matrix.suite, 'web-')
+        run: |
+          set -euo pipefail
+          bash docs/apps/zipple/n1/ci-npm-install.sh workspace @famille/zipple-web
+          bash docs/apps/zipple/n1/ci-npm-install.sh tools pg@8.13.3 playwright@1.51.1
+          node "$RUNNER_TEMP/zipple-ci-tools/node_modules/playwright/cli.js" install --with-deps ${{ matrix.engine }}
+          VITE_ZIPPLE_OWNER_ONBOARDING=true VITE_ZIPPLE_API_URL=https://127.0.0.1:4443/gateway VITE_ZIPPLE_BUSINESS_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business npm run build --workspace @famille/zipple-web
+          openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj "/CN=localhost" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" -addext "basicConstraints=critical,CA:TRUE" -keyout "$RUNNER_TEMP/zipple-ci.key" -out "$RUNNER_TEMP/zipple-ci.crt" >/dev/null 2>&1
+      - name: Qualify real business UI via isolated Edge
+        if: startsWith(matrix.suite, 'web-')
+        env:
+          ZIPPLE_SUITE: ${{ matrix.suite }}
+          ZIPPLE_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          set -a
+          source "$RUNNER_TEMP/zipple-business.env"
+          set +a
+          export ZIPPLE_TLS_KEY="$RUNNER_TEMP/zipple-ci.key" ZIPPLE_TLS_CERT="$RUNNER_TEMP/zipple-ci.crt"
+          bash docs/apps/zipple/n2-n5/local-edge-ready.sh
+          python3 - <<'PY'
+          import os,pathlib
+          engine=os.environ["ZIPPLE_ENGINE"]
+          assert engine in {"firefox","webkit"}
+          for name in ["local-workspaces","local-business","local-guest-offline"]:
+              p=pathlib.Path("docs/apps/zipple/n2-n5/"+name+".test.mjs")
+              s=p.read_text()
+              old='import {chromium} from "playwright";'
+              assert s.count(old)==1
+              p.write_text(s.replace(old,'import {'+engine+' as chromium} from "playwright";'))
+          PY
+          case "$ZIPPLE_SUITE" in
+            web-workspaces|web-operations)
+              log="$(mktemp)"
+              trap 'rm -f "$log"' EXIT
+              if [ "$ZIPPLE_SUITE" = web-workspaces ]; then suite=local-workspaces; else suite=local-business; fi
+              node --test "docs/apps/zipple/n2-n5/$suite.test.mjs" | tee "$log"
+              mkdir -p "$RUNNER_TEMP/zipple-workspace-evidence"
+              grep -E "^# ZIPPLE_[A-Z0-9_]+_PASS" "$log" > "$RUNNER_TEMP/zipple-workspace-evidence/markers.txt"
+              ;;
+            web-guest-offline)
+              log="$(mktemp)"
+              trap 'rm -f "$log"' EXIT
+              node --test docs/apps/zipple/n2-n5/local-guest-offline.test.mjs | tee "$log"
+              grep -Fx '# ZIPPLE_QA_CASE_PASS B2-025' "$log"
+              mkdir -p "$RUNNER_TEMP/zipple-workspace-evidence"
+              grep -Fx "# ZIPPLE_QA_CASE_PASS B2-025" "$log" > "$RUNNER_TEMP/zipple-workspace-evidence/markers.txt"
+              ;;
+            *) exit 2 ;;
+          esac
+          printf 'source_sha=%s\nengine=%s\nsuite=%s\n' "$(git rev-parse HEAD)" "$ZIPPLE_ENGINE" "$ZIPPLE_SUITE" > "$RUNNER_TEMP/zipple-workspace-evidence/provenance.txt"
+          echo ZIPPLE_SUPPLEMENTAL_BROWSER_PASS "$ZIPPLE_ENGINE" "$ZIPPLE_SUITE"
+      - name: Authenticated independent business scenarios by wave
+        if: startsWith(matrix.suite, 'wave')
+        env:
+          ZIPPLE_SUITE: ${{ matrix.suite }}
+        run: |
+          set -euo pipefail
+          set -a
+          source "$RUNNER_TEMP/zipple-business.env"
+          set +a
+          bash docs/apps/zipple/n2-n5/local-edge-ready.sh
+          case "$ZIPPLE_SUITE" in
+            wave[1-4]-business) export ZIPPLE_ACCEPTANCE_WAVE="${ZIPPLE_SUITE:4:1}"; python3 docs/apps/zipple/n2-n5/acceptance-wave.py ;;
+            *) exit 2 ;;
+          esac
+      - name: Independent real Edge action boundaries
+        if: startsWith(matrix.suite, 'api-')
+        env:
+          ZIPPLE_SUITE: ${{ matrix.suite }}
+ 
+        run: |
+          set -euo pipefail
+          set -a
+          source "$RUNNER_TEMP/zipple-business.env"
+          set +a
+          bash docs/apps/zipple/n2-n5/local-edge-ready.sh
+          export ZIPPLE_API_WAVE="${ZIPPLE_SUITE#api-}"
+          node --test docs/apps/zipple/n2-n5/local-api-boundaries.test.mjs
+      - name: Prepare Android isolated Edge dependencies
+        if: matrix.suite == 'android-native'
+        run: |
+          set -euo pipefail
+          openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj "/CN=localhost" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" -addext "basicConstraints=critical,CA:TRUE" -keyout "$RUNNER_TEMP/zipple-ci.key" -out "$RUNNER_TEMP/zipple-ci.crt" >/dev/null 2>&1
+      - name: Prepare isolated Android TLS trust
+        id: native_tls
+        if: matrix.suite == 'android-native'
+        run: |
+          set -euo pipefail
+          mkdir -p apps/android/zipple/src/debug/res/raw apps/android/zipple/src/debug/res/xml
+          cp "$RUNNER_TEMP/zipple-ci.crt" apps/android/zipple/src/debug/res/raw/zipple_ci_ca.pem
+          cat > apps/android/zipple/src/debug/res/xml/zipple_ci_network.xml <<'XML'
+          <network-security-config><domain-config cleartextTrafficPermitted="false"><domain includeSubdomains="false">127.0.0.1</domain><trust-anchors><certificates src="@raw/zipple_ci_ca"/><certificates src="system"/></trust-anchors></domain-config></network-security-config>
+          XML
+          cat > apps/android/zipple/src/debug/AndroidManifest.xml <<'XML'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:networkSecurityConfig="@xml/zipple_ci_network"/></manifest>
+          XML
+      - name: Prepare candidate native APKs before emulator and business fixtures
+        if: matrix.suite == 'android-native'
+        run: bash docs/apps/zipple/n1/gradle-ci-retry.sh --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:assembleDebug :zipple:assembleDebugAndroidTest -PZIPPLE_API_URL=https://127.0.0.1:4443/gateway -PZIPPLE_BUSINESS_API_URL=https://127.0.0.1:4443/zipple-business
+      - name: Enable KVM for business recipe
+        id: native_kvm
+        if: matrix.suite == 'android-native'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Native Android 35 — actual local GoTrue, Edge and split payment
+        if: matrix.suite == 'android-native'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash docs/apps/zipple/n2-n5/local-business-device.sh
+      - name: Preserve sanitized diagnostics from failed business qualification
+        if: failure()
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/zipple-workspace-evidence"
+          python3 docs/apps/zipple/n2-n5/local-diagnostics.py > "$RUNNER_TEMP/zipple-workspace-evidence/local-diagnostics.txt"
+          cat "$RUNNER_TEMP/zipple-workspace-evidence/local-diagnostics.txt"
+      - name: Preserve successful workspace evidence
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zipple-supplemental-${{ matrix.engine }}-${{ matrix.suite }}
+          path: ${{ runner.temp }}/zipple-workspace-evidence/
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 7
+      - name: Preserve failed attempt diagnostics separately
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zipple-supplemental-diagnostics-${{ matrix.engine }}-${{ matrix.suite }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/zipple-workspace-evidence/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Preserve native test report
+        if: ${{ always() && matrix.suite == 'android-native' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: zipple-native-bulk2-reports-attempt-${{ github.run_attempt }}
+          path: |
+            apps/android/zipple/build/outputs/androidTest-results/connected/
+            apps/android/zipple/build/reports/androidTests/connected/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Stop disposable stack
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/zipple-business-local"
+          supabase stop --no-backup
+
