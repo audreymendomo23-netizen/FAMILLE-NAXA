@@ -1,0 +1,64 @@
+name: ZIPPLE — immutable Pages release bundle
+on:
+  push:
+    branches: [work/zipple-release-reconciliation-20261207]
+    paths: [".github/workflows/zipple-release-bundle.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pages-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5ce5edc15ad6609aa091693ab684f84e8fbf7b6f
+          persist-credentials: false
+      - name: Verify immutable source
+        run: test "$(git rev-parse HEAD)" = "5ce5edc15ad6609aa091693ab684f84e8fbf7b6f"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm/_cacache
+          key: zipple-npm-v3-${{ runner.os }}-${{ hashFiles('docs/apps/zipple/n1/ci-npm-install.sh', 'docs/apps/zipple/n1/prepare-ci-npm.mjs', 'apps/web/zipple/package.json', 'apps/web/admin-console/package.json', 'packages/*/package.json') }}-zipple-cloudflare-pages
+          restore-keys: |
+            zipple-npm-v3-${{ runner.os }}-${{ hashFiles('docs/apps/zipple/n1/ci-npm-install.sh', 'docs/apps/zipple/n1/prepare-ci-npm.mjs', 'apps/web/zipple/package.json', 'apps/web/admin-console/package.json', 'packages/*/package.json') }}-
+      - name: Isolate ZIPPLE CI npm resolution
+        run: node docs/apps/zipple/n1/prepare-ci-npm.mjs web
+      - run: node --test scripts/zipple/cloudflare-pages-build.test.mjs
+      - run: bash docs/apps/zipple/n1/ci-npm-install.sh workspace @famille/zipple-web
+      - run: node scripts/zipple/cloudflare-pages-build.mjs
+        env:
+          VITE_ZIPPLE_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1
+      - run: |
+          test -s apps/web/zipple/dist/index.html
+          grep -R -l -F 'https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1' apps/web/zipple/dist/assets >/dev/null
+          echo ZIPPLE_CLOUDFLARE_BUILD_PASS
+      - name: Package only ZIPPLE compiled Pages assets, including Worker
+        run: |
+          set -euo pipefail
+          test -s apps/web/zipple/dist/_worker.js
+          python3 - <<'PY'
+          import hashlib,pathlib,zipfile,json
+          root=pathlib.Path("apps/web/zipple/dist")
+          paths=sorted(p for p in root.rglob("*") if p.is_file())
+          assert paths and all(not p.is_symlink() for p in paths)
+          manifest={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+          assert "index.html" in manifest and "_worker.js" in manifest
+          with zipfile.ZipFile("zipple-pages-dist.zip","w",zipfile.ZIP_DEFLATED) as z:
+              for p in paths: z.write(p,str(p.relative_to(root)))
+          with zipfile.ZipFile("zipple-pages-dist.zip") as z: assert z.testzip() is None
+          pathlib.Path("zipple-pages-provenance.json").write_text(json.dumps({"source_sha":"5ce5edc15ad6609aa091693ab684f84e8fbf7b6f","archive_sha256":hashlib.sha256(pathlib.Path("zipple-pages-dist.zip").read_bytes()).hexdigest(),"files":manifest,"release_qualification":"pending full same-SHA matrix; not deployed"},indent=2))
+          print("ZIPPLE_RELEASE_BUNDLE_PASS",len(paths))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zipple-pages-5ce5edc1
+          path: |
+            zipple-pages-dist.zip
+            zipple-pages-provenance.json
+          if-no-files-found: error
+          retention-days: 14
