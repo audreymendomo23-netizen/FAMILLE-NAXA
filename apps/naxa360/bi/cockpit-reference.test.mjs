@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createReferenceRepository} from '../api/postgres-reference.mjs';
+import {createCalculationHandler} from '../api/service.mjs';
+import {createPreviewTransport,loadCockpit,describeMetric} from './cockpit-model.mjs';
+const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+const handler=createCalculationHandler({authenticate:async token=>token==='a'?{subject:'alice'}:token==='b'?{subject:'bob'}:null,repository:createReferenceRepository({roles:{alice:'n360_demo_a',bob:'n360_demo_b'},projectedFacts:true}),clock:()=>new Date('2026-12-06T00:00:00.000Z')});
+const preview=(tenantId='A',token='a')=>createPreviewTransport({tenantId,getToken:async()=>token,fetcher:(path,options)=>handler(new Request('https://reference.test'+path,options))});
+const asOf='2026-12-03T00:00:00.000Z';
+const catalog=[{id:'objective',label:'Objectif commercial',type:'target',subjectId:'alice',scope:{productId:'P'}},{id:'commission',label:'Commission estimée',type:'commission',subjectId:'alice',scope:{productId:'P'}}];
+const load=(over={})=>loadCockpit({catalog,asOf,preview:preview(),...over});
+let n=0;async function check(name,f){await f();n++;console.log('PASS',name)}
+const result=await load();
+await check('real projected target from existing API',()=>assert.equal(result.rows[0].value.achievementBps,'5000'));
+await check('real projected commission from existing API',()=>assert.deepEqual(result.rows[1].value,{amountMinor:'100',currency:'XAF'}));
+await check('published policy versions retained',()=>assert.deepEqual(result.rows.map(x=>[x.policyId,x.policyVersion]),[['project-target',1],['project-commission',1]]));
+await check('display exact percentages',()=>assert.equal(describeMetric(result.rows[0]),'50,00 %'));
+await check('money units explicitly labeled without conversion',()=>assert.equal(describeMetric(result.rows[1]),'100 unités mineures XAF'));
+await check('no fake atomic snapshot or aggregate',()=>assert.equal(result.consistency,'INDEPENDENT_PREVIEWS'));
+await check('read only no snapshots created',()=>assert.equal(sql('select count(*) from naxa360_ref.calculation_snapshot'),'0'));
+await check('cross tenant denied without numeric values',async()=>{const r=await load({preview:preview('B')});assert.ok(r.rows.every(x=>x.status==='FORBIDDEN'&&!Object.hasOwn(x,'value')))});
+await check('untrusted subject denied',async()=>{const r=await load({catalog:[{...catalog[0],subjectId:'bob'}]});assert.equal(r.rows[0].status,'FORBIDDEN')});
+await check('unauthenticated no values',async()=>assert.ok((await load({preview:preview('A','invalid')})).rows.every(x=>x.status==='FORBIDDEN')));
+await check('missing projection explicit not zero',async()=>{const r=await load({asOf:'2026-12-04T00:00:00.000Z'});assert.equal(r.rows[0].status,'DATA_UNAVAILABLE');assert.equal(describeMetric(r.rows[0]),'Données indisponibles')});
+await check('partial failure leaves other metrics readable',async()=>{const p=preview();const r=await load({preview:async body=>body.type==='commission'?{code:503}:p(body)});assert.equal(r.status,'PARTIAL');assert.equal(r.rows[0].status,'OK');assert.equal(r.rows[1].status,'SERVICE_UNAVAILABLE')});
+await check('duplicate catalog rejected',async()=>assert.rejects(()=>load({catalog:[catalog[0],catalog[0]]}),/INVALID_CATALOG/));
+await check('malformed response never shows fake KPI',async()=>{const r=await load({preview:async()=>({code:200,body:{status:'PREVIEW',policyId:'p',policyVersion:1,calculation:{status:'OK',achievementBps:'bogus'}}})});assert.ok(r.rows.every(x=>x.status==='SERVICE_UNAVAILABLE'))});
+console.log('NAXA360_COCKPIT_PASS '+n);
