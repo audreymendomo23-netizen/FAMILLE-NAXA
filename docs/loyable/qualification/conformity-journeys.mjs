@@ -8,11 +8,13 @@ const browser=await chromium.launch({headless:true}),results=[];
 const session=role=>({app_code:"loyable",device_id:"audit-device",expires_in:3600,require_password_change:false,account:{member_id:"audit-"+role,organization_id:"audit-org-"+role,role_code:role,display_name:"Bailleur synthétique",default_locale:"fr",discovery_completed:true,tour_completed:true,active_site_ids:[],accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]}});
 async function fixture(role,width=390,qrCode=code){
  const cx=await browser.newContext({viewport:{width,height:900},acceptDownloads:true,serviceWorkers:"block",reducedMotion:"reduce"}),calls=[];
- const page=await cx.newPage();page.setDefaultTimeout(12000);
+ const page=await cx.newPage();page.setDefaultTimeout(12000);let currentRole=role;
  await cx.route("**/*",async r=>{const req=r.request(),u=new URL(req.url());if(u.origin!==origin)return r.abort();if(!u.pathname.startsWith("/session/"))return r.continue();
  const action=u.pathname.split("/").pop();calls.push(action);const body=req.postDataJSON()??{};
  const ok=json=>r.fulfill({json});
- if(action==="refresh")return role==="public"?r.fulfill({status:401,json:{}}):ok(session(role));
+ if(action==="refresh")return currentRole==="public"?r.fulfill({status:401,json:{}}):ok(session(currentRole));
+ if(action==="logout"){currentRole="public";return ok({signed_out:true})}
+ if(action==="login"){currentRole=body.identifier==="LY-TENANT01"?"tenant":"owner";return ok(session(currentRole))}
  if(action==="landlord_qr_status"||action==="operator_sticker_status")return ok({code:qrCode,funding_mode:"naxa",sticker_name:null});
  if(action==="operator_mfa_setup")return ok({enrollment_required:false,factors:[{id:"audit-factor"}]});
  if(action==="operator_mfa_verify")return ok(session("support"));
@@ -30,6 +32,16 @@ async function downloaded(page,control,id,format,expected){
 }
 try{
  await task("PUBLIC_TENANT_ENTRY",async()=>{const {cx,page}=await fixture("public");try{await page.goto(origin+"/locataire");await page.locator(".tenant-login-screen form").waitFor();assert.ok(await page.locator(".tenant-login-screen input[autocomplete=username]").isVisible());assert.ok(await page.locator(".tenant-login-screen button[type=submit]").isVisible())}finally{await cx.close()}});
+ for(const width of [390,1440])await task("TENANT_ENTRY_WITH_OWNER_SESSION_"+width,async()=>{const {cx,page,calls}=await fixture("owner",width);try{
+  await page.goto(origin+"/locataire?b="+code);const guard=page.locator("[data-tenant-account-switch]");await guard.waitFor();
+  assert.equal(await page.locator(".owner-private-shell,.ok-nav,.tenant-workspace").count(),0);assert.deepEqual(calls,["refresh"]);assert.equal(new URL(page.url()).searchParams.get("b"),code);
+  await page.reload();await guard.waitFor();assert.equal(await page.locator(".ok-nav").count(),0);assert.equal(calls.filter(x=>x==="logout").length,0);
+  await guard.getByRole("button",{name:"Se déconnecter et accéder à l’espace locataire",exact:true}).click();await page.locator(".tenant-login-screen form").waitFor();
+  assert.equal(calls.filter(x=>x==="logout").length,1);assert.equal(new URL(page.url()).searchParams.get("b"),code);
+  await page.locator('input[autocomplete=username]').fill("LY-TENANT01");await page.locator('input[autocomplete=current-password]').fill("fixture-only");await page.locator(".tenant-login-screen button[type=submit]").click();await page.locator(".tenant-workspace").waitFor();assert.equal(await page.locator(".ok-nav").count(),0);
+ }finally{await cx.close()}});
+ await task("TENANT_ENTRY_WITH_SUPPORT_SESSION",async()=>{const {cx,page,calls}=await fixture("support");try{await page.goto(origin+"/locataire");await page.locator("[data-tenant-account-switch]").waitFor();assert.equal(await page.locator(".owner-private-shell,.tenant-workspace,.workspace-layout").count(),0);assert.deepEqual(calls,["refresh"])}finally{await cx.close()}});
+ await task("TENANT_ENTRY_WRONG_ROLE_LOGIN",async()=>{const {cx,page,calls}=await fixture("public");try{await page.goto(origin+"/locataire");await page.locator(".tenant-login-screen form").waitFor();await page.locator('input[autocomplete=username]').fill("LY-OWNER01");await page.locator('input[autocomplete=current-password]').fill("fixture-only");await page.locator(".tenant-login-screen button[type=submit]").click();await page.locator("[data-tenant-account-switch]").waitFor();assert.equal(await page.locator(".ok-nav,.tenant-workspace").count(),0);assert.deepEqual(calls,["refresh","login"])}finally{await cx.close()}});
  for(const width of [390,1440])await task("OWNER_QR_DOWNLOAD_"+width,async()=>{const {cx,page,calls}=await fixture("owner",width);try{
   await page.goto(origin+"/");await page.locator(".vp-profile-trigger").click();await page.getByRole("button",{name:"Mes QR et stickers",exact:true}).click();const section=page.locator("#vp-landlord-qr");await section.waitFor();assert.equal(await page.locator(".ok-content").getAttribute("data-owner-route"),"loyable-tenants");
   await downloaded(page,section.getByRole("link",{name:"Télécharger le sticker (PNG)",exact:true}),"owner-"+width,"png",link);
@@ -49,4 +61,4 @@ try{
   assert.equal(calls.filter(a=>a==="operator_sticker_status").length,4);
  }finally{await cx.close()}});
 }finally{await browser.close();await writeFile(out+"/journeys.json",JSON.stringify({revision:process.env.GITHUB_SHA??"local",scope:"synthetic gateway; real browser, user clicks, actual downloaded files; no real role, subscription, backend or hosted proof",results},null,2))}
-assert.equal(results.length,7);assert.equal(results.filter(x=>x.status==="FAIL").length,0,"Functional discovery/exports remain nonconforming");
+assert.equal(results.length,11);assert.equal(results.filter(x=>x.status==="FAIL").length,0,"Functional discovery/exports remain nonconforming");
