@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - project: loyable-r0g
+          - project: loyable
           - project: naxa-zipple
     steps:
       - name: Check existing Cloudflare project, not secrets or application data
@@ -36,12 +36,12 @@ jobs:
           if project=='naxa-control':
               account=os.environ.get('CONTROL_ACCOUNT') or account
               token=os.environ.get('CONTROL_TOKEN') or token
-          elif project=='loyable-r0g':
+          elif project=='loyable':
               account=os.environ.get('LOYABLE_ACCOUNT') or account
               token=os.environ.get('LOYABLE_TOKEN','')
           elif project=='naxa-zipple':
               token=os.environ.get('ZIPPLE_TOKEN','')
-          print(json.dumps({'project':project,'credential_kind':'dedicated' if project in ('loyable-r0g','naxa-zipple') else 'configured','token_present':bool(token),'account_format_valid':bool(re.fullmatch(r'[a-fA-F0-9]{32}',account))}))
+          print(json.dumps({'project':project,'credential_kind':'dedicated' if project in ('loyable','naxa-zipple') else 'configured','token_present':bool(token),'account_format_valid':bool(re.fullmatch(r'[a-fA-F0-9]{32}',account))}))
           if not re.fullmatch(r'[a-fA-F0-9]{32}',account) or not token:
               print('PAGES_CREDENTIAL_UNAVAILABLE',project)
               raise SystemExit(1)
