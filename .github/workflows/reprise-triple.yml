@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/reprise-triple.yml'
+      - 'packages/core-web/src/auth/duo-lifecycle.mjs'
+      - 'packages/core-web/test/duo-lifecycle.test.mjs'
       - 'apps/web/campus237/**'
       - 'apps/web/naxa-hotel/**'
       - 'apps/android/campus237/**'
