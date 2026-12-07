@@ -39,7 +39,7 @@ internal object CentralPolicy{
  LaunchedEffect(credential){if(credential!=null){delay(60_000);credential=null}}
  LaunchedEffect(verifiedAt){if(verifiedAt>0){delay(9*60_000L);verifiedAt=0;credential=null;review=null;reviewId="";rows=null;target=null;recoveryNote="";note=""}}
  fun run(action:suspend ()->Unit){if(busy)return;busy=true;error=false;scope.launch{try{action()}catch(e:CancellationException){throw e}catch(e:Exception){error=true;code=""}finally{busy=false}}}
- Text(t[0],style=MaterialTheme.typography.titleLarge)
+ LivingSectionTitle(t[0])
  val secret=credential
  if(secret!=null){
   Text(t[10]);Text(t[11]);Text(secret.login,Modifier.testTag("central-login"));Text(secret.password,Modifier.testTag("central-password"));Button(onClick={credential=null}){Text(t[12])}

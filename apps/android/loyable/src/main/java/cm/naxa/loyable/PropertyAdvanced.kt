@@ -95,7 +95,7 @@ import java.util.UUID
  val leases=rows("leases");val dues=rows("dues").filter{it.getLong("balance")>0}
  fun leaseName(r:JSONObject)=r.getString("unit")+" — "+r.getString("starts_on")
  fun dueName(r:JSONObject)=r.getString("due_on")+" — "+r.getLong("balance")+" FCFA"
- Text(t[0],style=MaterialTheme.typography.titleLarge);Button(enabled=!busy,modifier=Modifier.testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
+ LivingSectionTitle(t[0]);Button(enabled=!busy,modifier=Modifier.testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
  if(data!=null){
  availableTabs.filter{it<=5}.forEach{i->OutlinedButton(enabled=!busy,modifier=Modifier.testTag("advanced-tab-"+i),onClick={tab=i;lease="";due="";expense="";amount="";reference="";note="";confirmed=false;msg="";pendingDocument=null;preparedReminder=null}){Text(t[2+i])}}
  if(6 in availableTabs)OutlinedButton(enabled=!busy,modifier=Modifier.testTag("advanced-tab-6"),onClick={tab=6;msg=""}){Text(avCopy[0])}

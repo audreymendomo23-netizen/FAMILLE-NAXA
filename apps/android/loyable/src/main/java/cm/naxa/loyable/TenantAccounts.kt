@@ -35,7 +35,7 @@ private val tenantCopy=mapOf("fr" to listOf("Accès locataires","Nom du locatair
  LaunchedEffect(secret){if(secret!=null){delay(60_000);withContext(Dispatchers.Main.immediate){secret=null}}}
  fun run(action:String,body:JSONObject=JSONObject(),selected:String?=focus){if(busy)return;busy=true;msg="";scope.launch(Dispatchers.Main.immediate){try{val r=withContext(Dispatchers.IO){api.tenantAction(s,action,if(action=="tenant_memberships"&&selected!=null)body.put("landlord_code",selected)else body)};when(action){"tenant_list","tenant_memberships"->rows=r.getJSONArray("memberships");"tenant_create"->{secret=r;name="";rows=null};else->{if(action=="tenant_invite"){identifier="";msg=t[23]};ending="";rows=withContext(Dispatchers.IO){api.tenantAction(s,if(owner)"tenant_list" else "tenant_memberships",JSONObject().apply{if(!owner&&selected!=null)put("landlord_code",selected)}).getJSONArray("memberships")}}}}catch(e:CancellationException){throw e}catch(e:Exception){msg=t[15]}finally{busy=false}}}
  LaunchedEffect(owner,focus){if(!owner)run("tenant_memberships")}
- Text(if(owner)t[0] else t[16],style=MaterialTheme.typography.titleLarge)
+ LivingSectionTitle(if(owner)t[0] else t[16])
  if(!owner&&focus!=null){Text(if(locale=="en")"Landlord workspace" else if(locale=="ff-CM")"Nokkuure joom suudu" else "Espace de ce bailleur");Button(enabled=!busy,onClick={onClear();run("tenant_memberships",selected=null)}){Text(if(locale=="en")"Show all memberships" else if(locale=="ff-CM")"Hollu jokke fof" else "Voir tous mes rattachements")}}
  if(owner){
   LandlordQrPanel(api,s,locale)

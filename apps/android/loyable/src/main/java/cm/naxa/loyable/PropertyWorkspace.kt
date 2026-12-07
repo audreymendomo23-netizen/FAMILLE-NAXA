@@ -80,7 +80,7 @@ internal class PropertyWorkspaceState {
     }
  }
  if(s.role=="owner"){if(autoLoad)LaunchedEffect(s.access){run("list")};if(showOverview)OwnerRentPhoto(data,locale,busy)}
- Text(t[0],modifier=Modifier.livingFocusTarget(setOf("unit","receipt"),focusRequest),style=MaterialTheme.typography.titleLarge);Button(enabled=!busy,onClick={run("list")}){Text(t[1])}
+ LivingSectionTitle(t[0],modifier=Modifier.livingFocusTarget(setOf("unit","receipt"),focusRequest));Button(enabled=!busy,onClick={run("list")}){Text(t[1])}
  if(busy&&data==null)LivingListSkeleton()
  if(data!=null){
   availableTabs.filter{it<4}.forEach{i->OutlinedButton(enabled=!busy,onClick={tab=i;message=""}){Text(t[i+2])}}

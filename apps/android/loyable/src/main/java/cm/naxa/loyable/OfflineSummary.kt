@@ -64,7 +64,7 @@ internal class OfflineSummaryStore(context:Context){
  LaunchedEffect(value){val v=value?:return@LaunchedEffect;delay((v.getLong("expires")-System.currentTimeMillis()).coerceAtLeast(0));value=null}
  if(s==null&&!exists)return
  fun run(save:Boolean){if(busy||pass.length<12)return;val p=pass;pass="";busy=true;error=false;value=null;scope.launch{try{val v=withContext(Dispatchers.IO){if(save){val active=requireNotNull(s);val ticket=store.ticket();val data=api.property(active,"list");ensureActive();store.save(data,active,p,ticket)}else store.read(p)};value=v;exists=true}catch(e:CancellationException){throw e}catch(_:Exception){error=true}finally{busy=false}}}
- Text(t[0],style=MaterialTheme.typography.titleLarge);Text(t[1]);OutlinedTextField(pass,{pass=it.take(128)},enabled=!busy,label={Text(t[2])},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("offline-passphrase"))
+ LivingSectionTitle(t[0]);Text(t[1]);OutlinedTextField(pass,{pass=it.take(128)},enabled=!busy,label={Text(t[2])},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("offline-passphrase"))
  if(s!=null)Button(onClick={run(true)},enabled=!busy&&pass.length>=12,modifier=Modifier.fillMaxWidth()){Text(t[3])}
  if(exists){Button(onClick={run(false)},enabled=!busy&&pass.length>=12,modifier=Modifier.fillMaxWidth()){Text(t[4])};OutlinedButton(onClick={store.clear();exists=false;value=null;pass=""},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(t[5])}}
  if(error)Text(t[6],color=MaterialTheme.colorScheme.error)

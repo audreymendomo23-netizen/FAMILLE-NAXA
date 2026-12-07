@@ -1,0 +1,39 @@
+package cm.naxa.loyable
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+
+@Composable internal fun LivingSectionTitle(title:String,modifier:Modifier=Modifier,compact:Boolean=false){
+ val c=MaterialTheme.colorScheme
+ Surface(modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=c.surfaceContainerHigh){
+  Row(Modifier.padding(horizontal=14.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
+   Surface(Modifier.width(4.dp).height(26.dp),shape=MaterialTheme.shapes.small,color=c.primary){}
+   Text(title,style=if(compact)MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,color=c.onSurface,modifier=Modifier.weight(1f))
+  }
+ }
+}
+@Composable internal fun LivingOfferCard(title:String,description:String,modifier:Modifier=Modifier,emphasized:Boolean=false){
+ val c=MaterialTheme.colorScheme
+ Surface(modifier,shape=MaterialTheme.shapes.extraLarge,color=if(emphasized)c.primaryContainer else c.surfaceContainerLow,border=BorderStroke(1.dp,if(emphasized)c.primary else c.outlineVariant)){
+  Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+   Text(title,style=MaterialTheme.typography.titleMedium,color=if(emphasized)c.onPrimaryContainer else c.onSurface)
+   Text(description,style=MaterialTheme.typography.bodyMedium,color=if(emphasized)c.onPrimaryContainer else c.onSurfaceVariant)
+  }
+ }
+}
+@Composable internal fun LivingChoice(title:String,selected:Boolean,enabled:Boolean,onSelect:()->Unit,modifier:Modifier=Modifier){
+ val c=MaterialTheme.colorScheme
+ Surface(modifier,shape=MaterialTheme.shapes.large,color=if(selected)c.primaryContainer else c.surfaceContainerLow,border=BorderStroke(1.dp,if(selected)c.primary else c.outlineVariant)){
+  Row(Modifier.fillMaxWidth().selectable(selected=selected,enabled=enabled,role=Role.RadioButton,onClick=onSelect).heightIn(min=48.dp).padding(horizontal=10.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
+   RadioButton(selected=selected,onClick=null,enabled=enabled)
+   Text(title,style=MaterialTheme.typography.labelLarge,color=if(selected)c.onPrimaryContainer else c.onSurface,modifier=Modifier.weight(1f))
+  }
+ }
+}

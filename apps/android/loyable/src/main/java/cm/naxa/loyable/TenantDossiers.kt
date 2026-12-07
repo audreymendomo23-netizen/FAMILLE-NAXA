@@ -28,7 +28,7 @@ internal class TenantDossierReadState {
  var loaded by shared.loaded
  fun refresh(){if(!busy&&!shared.loading.value)run{shared.loading.value=true;try{rows=unpack(op("n5_dossiers"));loaded=true;shared.error.value=false;if(rows.none{it.getString("lease_id")==selected}){selected="";reports=emptyList()}}catch(e:CancellationException){throw e}catch(e:Exception){shared.error.value=true;throw e}finally{shared.loading.value=false}}}
  if(autoLoad)LaunchedEffect(s.access){refresh()}
- Text(if(showMaintenance&&!showSummary)when(locale){"en"->"Maintenance requests";"ar"->"طلبات الصيانة";"ff-CM"->"Ɗaɓɓitanɗe";else->"Signalements et interventions"} else t[0],style=MaterialTheme.typography.titleLarge)
+ LivingSectionTitle(if(showMaintenance&&!showSummary)when(locale){"en"->"Maintenance requests";"ar"->"طلبات الصيانة";"ff-CM"->"Ɗaɓɓitanɗe";else->"Signalements et interventions"} else t[0])
  if(showSummary)TenantDossierSummary(shared,locale)
  Button(enabled=!busy&&!shared.loading.value,onClick={refresh()},modifier=Modifier.testTag("n5-refresh")){Text(t[1])}
  if(showMaintenance&&!shared.error.value){

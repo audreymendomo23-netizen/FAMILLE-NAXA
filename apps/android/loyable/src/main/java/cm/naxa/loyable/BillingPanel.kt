@@ -77,7 +77,16 @@ private val billingCopy=mapOf(
    }catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}
   }
  }
- Text(t[0],style=MaterialTheme.typography.titleLarge)
+ val subscriptionTitle=when(locale){"en"->"My subscription";"ff-CM"->t[0];"ar"->"اشتراكي";else->"Mon abonnement"}
+ val chooseTitle=when(locale){"en"->"Choose your plan";"ff-CM"->t[7];"ar"->"اختر باقتك";else->"Choisissez votre formule"}
+ LivingSectionTitle(subscriptionTitle)
+ Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.extraLarge,color=MaterialTheme.colorScheme.primaryContainer){
+  Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+   Image(androidx.compose.ui.res.painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(150.dp).height(38.dp),contentScale=androidx.compose.ui.layout.ContentScale.Fit)
+   LoyableEditorialPhoto(locale,"images/editorial/dec02/photo-14.jpg",showCaption=false,maxDecodeSize=1000)
+  }
+ }
+ LivingSectionTitle(chooseTitle,compact=true)
  if(busy&&data==null)LivingListSkeleton()
  val catalogue=when(locale){
   "en"->listOf("1 unit and up to 2 tenants. Essential management. No maintenance or NAXA SERVICES access.","Marketplace: 2,000 FCFA / 6 listings; 500 FCFA extra; 2 months.","Single site, advanced management, maintenance, marketplace and NAXA SERVICES.","All Access features, multiple sites, owners and associates.","Monthly rates by number of properties. Eligible annual plans offer a year for the price of ten months.")
@@ -85,10 +94,16 @@ private val billingCopy=mapOf(
   "ar"->listOf("وحدة سكنية واحدة ومستأجران كحد أقصى. لا صيانة ولا وصول إلى NAXA SERVICES.","السوق: 2000 فرنك لستة إعلانات و500 لكل إعلان إضافي لمدة شهرين.","موقع واحد وإدارة متقدمة وصيانة وسوق وNAXA SERVICES.","كل مزايا Access ومواقع وملاك وشركاء متعددون.","الأسعار الشهرية حسب عدد الوحدات السكنية. للباقات المؤهلة، سنة بسعر عشرة أشهر.")
   else->listOf("1 logement et 2 locataires maximum. Gestion essentielle. Sans centre de maintenance ni accès NAXA SERVICES.","Marketplace : 2 000 FCFA / 6 annonces, 500 FCFA supplémentaire, 2 mois.","Monosite, gestion avancée, maintenance, Marketplace et NAXA SERVICES.","Toutes les fonctions Access, multisite, multi-propriétaires et multi-associés.","Tarifs mensuels selon le nombre de logements. Pour les offres éligibles, un an au prix de dix mois.")
  }
- Text("FREE — "+money(0L),style=MaterialTheme.typography.titleMedium)
- Text(catalogue[0]);Text(catalogue[1])
- Text("ACCESS — "+money(500L),style=MaterialTheme.typography.titleMedium);Text(catalogue[2])
- Text("PREMIUM — "+money(1000L),style=MaterialTheme.typography.titleMedium);Text(catalogue[3])
+ BoxWithConstraints(Modifier.fillMaxWidth()){
+  if(maxWidth>=320.dp)Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+   LivingOfferCard("ACCESS — "+money(500L),catalogue[2],Modifier.weight(1f))
+   LivingOfferCard("PREMIUM — "+money(1000L),catalogue[3],Modifier.weight(1f),emphasized=true)
+  }else Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+   LivingOfferCard("ACCESS — "+money(500L),catalogue[2],Modifier.fillMaxWidth())
+   LivingOfferCard("PREMIUM — "+money(1000L),catalogue[3],Modifier.fillMaxWidth(),emphasized=true)
+  }
+ }
+ LivingOfferCard("FREE — "+money(0L),catalogue[0]+"\n"+catalogue[1],Modifier.fillMaxWidth())
  Text(catalogue[4])
  listOf("1–5" to 500L,"6–20" to 400L,"21–50" to 300L,"51+" to 250L).forEach{(range,rate)->Text("$range : ACCESS "+money(rate)+" / PREMIUM "+money(rate*2))}
  Button(enabled=!busy,onClick={action("billing_status")}){Text(t[1])}
@@ -107,13 +122,21 @@ private val billingCopy=mapOf(
    if(d.optString("catalogue_version")=="marginal-v1"){
     Text(when(locale){"en"->"Plan";"ar"->"الباقة";"ff-CM"->"Joɓdi";else->"Formule"})
     listOf("","access","premium").filter{it.isEmpty()||!d.optBoolean("active")||it==d.optString("paid_plan")}.forEach{choice->
-     Row(verticalAlignment=Alignment.CenterVertically){RadioButton(plan==choice,{plan=choice;cadence="monthly";requestId=null;intent=null},enabled=!busy);Text(if(choice.isEmpty())if(d.optBoolean("free_active"))"—" else d.optString("paid_plan","—").uppercase() else choice.uppercase())}
+     LivingChoice(if(choice.isEmpty())if(d.optBoolean("free_active"))"—" else d.optString("paid_plan","—").uppercase() else choice.uppercase(),plan==choice,!busy,{plan=choice;cadence="monthly";requestId=null;intent=null},Modifier.fillMaxWidth())
     }
     if(plan.isNotEmpty())amountOrNull(selectedQuote,cadence)?.let{Text(money(it))}
    }
-   Row(verticalAlignment=Alignment.CenterVertically){RadioButton(cadence=="monthly",{cadence="monthly";requestId=null;intent=null},enabled=!busy);Text(t[8]);if(annualAmount!=null||cadence=="annual"){RadioButton(cadence=="annual",{cadence="annual";requestId=null;intent=null},enabled=!busy&&annualAmount!=null);Text(t[9]+" — "+(annualAmount?.let{money(it)}?:t[17]))}}
-   Row(verticalAlignment=Alignment.CenterVertically){RadioButton(channel=="mtn_momo",{channel="mtn_momo";requestId=null;intent=null},enabled=!busy);Text("MTN MoMo");RadioButton(channel=="orange_money",{channel="orange_money";requestId=null;intent=null},enabled=!busy);Text("Orange Money")}
-   Button(enabled=!busy&&d.getInt("rooms")>0&&!d.optBoolean("suspended")&&quoteAvailable&&(!d.optBoolean("free_active")||plan.isNotEmpty()),onClick={
+   LivingSectionTitle(when(locale){"en"->"Duration";"ar"->"المدة";"ff-CM"->t[8];else->"Durée"},compact=true)
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+    LivingChoice(t[8],cadence=="monthly",!busy,{cadence="monthly";requestId=null;intent=null},Modifier.weight(1f))
+    if(annualAmount!=null||cadence=="annual")LivingChoice(t[9],cadence=="annual",!busy&&annualAmount!=null,{cadence="annual";requestId=null;intent=null},Modifier.weight(1f))
+   }
+   LivingSectionTitle(when(locale){"en"->"Payment method";"ar"->"طريقة الدفع";"ff-CM"->t[7];else->"Moyen de paiement"},compact=true)
+   LivingChoice("Orange Money",channel=="orange_money",!busy,{channel="orange_money";requestId=null;intent=null},Modifier.fillMaxWidth())
+   LivingChoice("MTN MoMo",channel=="mtn_momo",!busy,{channel="mtn_momo";requestId=null;intent=null},Modifier.fillMaxWidth())
+   val payable=if(plan.isNotEmpty())amountOrNull(selectedQuote,cadence) else if(cadence=="annual")annualAmount else amountOrNull(d,"monthly_amount")
+   LivingOfferCard(when(locale){"en"->"Amount due";"ar"->"المبلغ المستحق";"ff-CM"->t[3];else->"Montant à payer"},payable?.let{money(it)}?:t[17],Modifier.fillMaxWidth(),emphasized=true)
+   Button(modifier=Modifier.fillMaxWidth(),enabled=!busy&&d.getInt("rooms")>0&&!d.optBoolean("suspended")&&quoteAvailable&&(!d.optBoolean("free_active")||plan.isNotEmpty()),onClick={
     val id=requestId?:UUID.randomUUID().toString().also{requestId=it}
     action("billing_create_intent",JSONObject().put("request_id",id).put("cadence",cadence).put("channel",channel).apply{if(plan.isNotEmpty()&&d.optString("catalogue_version")=="marginal-v1")put("plan",plan)})
    }){Text(t[10])}

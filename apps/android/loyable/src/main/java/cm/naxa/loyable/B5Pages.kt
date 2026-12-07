@@ -173,7 +173,7 @@ internal fun b5PageAllowed(role:String,operation:String)=b5Pages.any{role in it.
 @Composable internal fun B5Pages(api:LoyableAuth,s:NativeSession,locale:String,pageIds:Set<String>?=null){
  val en=locale=="en";val pages=b5Pages.filter{s.role in it.roles&&(pageIds==null||it.id in pageIds)}.map{p->p.copy(actions=p.actions.filter{b5ActionAllowed(s.role,it.op)})};var selected by remember{mutableStateOf("")}
  if(pages.isEmpty())return
- if(pageIds==null)Text(b5Label(locale,"Property services","Services immobiliers"),style=MaterialTheme.typography.titleLarge)
+ if(pageIds==null)LivingSectionTitle(b5Label(locale,"Property services","Services immobiliers"))
  if(locale=="ff-CM")Text("Traduction Fulfulde de ces nouvelles pages à valider.")
  pages.forEach{p->TextButton(onClick={selected=p.id}){Text((b5Label(locale,p.en,p.fr))+(if(selected==p.id)" ✓" else ""))}}
  pages.find{it.id==selected}?.let{p->key(p.id){B5PageBody(api,s,p,locale);if(p.id=="listings"&&s.role=="owner")MarketOwnerPanel(api,s,locale)}}
@@ -191,7 +191,7 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  suspend fun call(op:String,input:JSONObject)=withContext(Dispatchers.IO){if(s==null)api.b5PublicMarketplace(input) else api.b5Page(s,op,input)}
  suspend fun load(pageOffset:Int=0,query:String?=null){val input=if(page.id=="market"){if(query!=null)JSONObject(query) else b5Payload(page.filters,filters).put("limit",20).also{if(direct.isNotBlank())it.put("listing_id",direct.trim())}}else b5Payload(page.filters,filters);applied=input.toString();if(page.id=="market")input.put("offset",pageOffset);val data=call(page.op,input);offset=pageOffset;next=data.optInt("next_offset",-1).takeIf{it>pageOffset};val result=data.getJSONArray("rows");rows=(0 until result.length()).map{result.getJSONObject(it)}.filter{it.optString("id").isNotBlank()};loaded=true;selected="";detail=null;action=null;values=emptyMap();confirmed=false}
  fun run(block:suspend ()->Unit){if(busy)return;busy=true;message="";scope.launch(Dispatchers.Main.immediate){try{block()}catch(e:CancellationException){throw e}catch(e:Exception){loaded=false;rows=emptyList();selected="";action=null;message=b5Label(locale,"Service unavailable or access denied. No operation is confirmed.","Service indisponible ou accès refusé. Aucune opération n’est confirmée.")}finally{busy=false}}}
- Text(b5Label(locale,page.en,page.fr),style=MaterialTheme.typography.titleMedium);Text(b5Label(locale,page.de,page.desc))
+ LivingSectionTitle(b5Label(locale,page.en,page.fr),compact=true);Text(b5Label(locale,page.de,page.desc))
  if(page.id in setOf("market","geo")){ApproximateLocationButton(en){lat,lon->filters=filters+mapOf("latitude" to lat,"longitude" to lon)};if(filters.containsKey("latitude")||filters.containsKey("longitude"))TextButton(onClick={filters=filters- setOf("latitude","longitude","radius_km")}){Text(if(locale=="ar")"إزالة موقعي" else if(en)"Remove my location" else "Retirer ma position")}}
  page.filters.forEach{f->B5Entry(f,filters[f.key].orEmpty(),locale){filters=filters+(f.key to it)}}
  if(page.id=="market")OutlinedTextField(value=direct,onValueChange={direct=it.take(36)},label={Text(if(locale=="ar")"مرجع الإعلان" else if(en)"Listing reference" else "Référence de l’annonce")})

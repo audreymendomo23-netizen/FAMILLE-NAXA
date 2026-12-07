@@ -36,7 +36,7 @@ private val accountCopy=mapOf(
  }
  LaunchedEffect(credential){if(credential!=null){delay(60_000);credential=null}}
  fun run(action:suspend ()->Unit){if(busy||credential!=null)return;busy=true;message="";scope.launch{try{action()}catch(e:CancellationException){throw e}catch(e:Exception){message=t[14]}finally{busy=false}}}
- Text(t[0],style=MaterialTheme.typography.titleLarge)
+ LivingSectionTitle(t[0])
  val secret=credential
  if(secret!=null){
   Text(t[10],style=MaterialTheme.typography.titleMedium);Text(t[11]);Text(secret.login);Text(secret.password)

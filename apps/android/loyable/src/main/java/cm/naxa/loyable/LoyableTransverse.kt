@@ -48,7 +48,7 @@ private fun eventId()=UUID.randomUUID().toString()
  var rows by remember{mutableStateOf(emptyList<JSONObject>())};var count by remember{mutableIntStateOf(0)};var offset by remember{mutableIntStateOf(0)};var archived by remember{mutableStateOf(false)};var push by remember{mutableStateOf(true)};var start by remember{mutableStateOf("")};var end by remember{mutableStateOf("")}
  suspend fun load(){val d=call("n6_notification_list",data("offset" to offset,"archived" to archived));rows=d.rows();count=d.getInt("unread")}
  LaunchedEffect(Unit){run{load();val p=call("n6_notification_preferences");push=p.optBoolean("push_enabled",true);start=p.optString("quiet_start","").takeIf{it!="null"}?.take(5).orEmpty();end=p.optString("quiet_end","").takeIf{it!="null"}?.take(5).orEmpty()}}
- Text(t[0]+" ("+count+")",style=MaterialTheme.typography.titleMedium);Button(enabled=!busy,onClick={run{load()}}){Text(t[4])}
+ LivingSectionTitle(t[0]+" ("+count+")",compact=true);Button(enabled=!busy,onClick={run{load()}}){Text(t[4])}
  Row{Checkbox(checked=archived,onCheckedChange={archived=it;offset=0;run{load()}});Text(t[13])}
  rows.forEach{x->key(x.getString("id")){Text(notificationTitles[x.optString("kind")]?.get(locales.indexOf(locale))?:t[0]);Text(x.optString("created_at"));if(x.isNull("read_at"))TextButton(enabled=!busy,onClick={run{call("n6_notification_read",data("event_id" to x.getString("id")));load()}}){Text(t[12])};if(x.isNull("archived_at"))TextButton(enabled=!busy,onClick={run{call("n6_notification_archive",data("event_id" to x.getString("id")));load()}}){Text(t[13])}}}
  if(offset>0)TextButton(enabled=!busy,onClick={offset=(offset-100).coerceAtLeast(0);run{load()}}){Text("‹")}

@@ -294,7 +294,7 @@ class MainActivity:ComponentActivity(){
   }
   key("living-property:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(1,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    Text(labels[1],modifier=Modifier.testTag("living-route-heading-1"),style=MaterialTheme.typography.headlineSmall,color=colors.primary)
+    LivingSectionTitle(labels[1],modifier=Modifier.testTag("living-route-heading-1"))
     if(owner){
      LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.propertyWorkspace,false,false,true,secondaryRequest.takeIf{selectedNav==1})}
      LoyableModule{TenantAccounts(api,s,legacyLocale)}
@@ -311,7 +311,7 @@ class MainActivity:ComponentActivity(){
   }
   key("living-finance:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(2,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    Text(labels[2],modifier=Modifier.testTag("living-route-heading-2"),style=MaterialTheme.typography.headlineSmall,color=colors.primary)
+    LivingSectionTitle(labels[2],modifier=Modifier.testTag("living-route-heading-2"))
     if(owner)LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.financeWorkspace,false,true,false,secondaryRequest.takeIf{selectedNav==2})}
     if(owner)LoyableModule{OfflineSummaryPanel(api,s,locale)}
     LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced)}
@@ -321,7 +321,7 @@ class MainActivity:ComponentActivity(){
   }
   key("living-services:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(3,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    Text(labels[3],modifier=Modifier.testTag("living-route-heading-3"),style=MaterialTheme.typography.headlineSmall,color=colors.primary)
+    LivingSectionTitle(labels[3],modifier=Modifier.testTag("living-route-heading-3"))
     if(!owner)LivingFocusedModule("maintenance",secondaryRequest.takeIf{selectedNav==3}){TenantDossiers(api,s,locale,tenantState,showSummary=false,autoLoad=false)}
     LoyableModule{B5Pages(api,s,locale,LivingSections.servicePages)}
     LivingFocusedModule("support",secondaryRequest.takeIf{selectedNav==3},setOf("security")){LoyableTransverse(api,s,locale,LivingSections.serviceTransverse,false,secondaryRequest=secondaryRequest)}
@@ -329,7 +329,7 @@ class MainActivity:ComponentActivity(){
   }
   key("living-profile:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(4,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    Text(labels[4],modifier=Modifier.testTag("living-route-heading-4"),style=MaterialTheme.typography.headlineSmall,color=colors.primary)
+    LivingSectionTitle(labels[4],modifier=Modifier.testTag("living-route-heading-4"))
     if(owner){
      LivingFocusedModule("subscription",secondaryRequest.takeIf{selectedNav==4}){BillingPanel(api,s,legacyLocale,referralFocus)}
      LivingFocusedModule("collaborators",secondaryRequest.takeIf{selectedNav==4}){OwnerAccounts(api,s,legacyLocale)}
@@ -447,7 +447,7 @@ internal const val LOYABLE_LOGIN_PHOTO="images/editorial/dec02/photo-15.jpg"
  }else content()
 }
 @OptIn(ExperimentalSharedTransitionApi::class)
-@Composable private fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg",showCaption:Boolean=true,maxDecodeSize:Int=1400,interactive:Boolean=false,active:Boolean=true) {
+@Composable internal fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg",showCaption:Boolean=true,maxDecodeSize:Int=1400,interactive:Boolean=false,active:Boolean=true) {
  val context=LocalContext.current
  var finished by remember(context,asset,maxDecodeSize){mutableStateOf(false)}
  val photograph by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,context,asset,maxDecodeSize){value=null;finished=false;value=withContext(Dispatchers.IO){listOf(asset).firstNotNullOfOrNull{path->runCatching{run{val bounds=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true};context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,bounds)};require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>maxDecodeSize||bounds.outHeight/sample>maxDecodeSize)sample*=2;context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap()}}}.getOrNull()}};finished=true}
