@@ -1,0 +1,70 @@
+name: NAXA — downloadable Android test builds
+on:
+  push:
+    branches: [work/mobile-downloads-20261207]
+    paths: ['.github/workflows/naxa-mobile-downloads-20261207.yml']
+permissions:
+  contents: read
+jobs:
+  apk:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - product: loyable
+            revision: 7d369bde0d90c7b2182764dc10deec1d7d669480
+          - product: zipple
+            revision: ce2c801784b5fa7213d8a07e04d945be21a7449b
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build LOYABLE hosted test APK (public client key only)
+        if: matrix.product == 'loyable'
+        env:
+          LOYABLE_AUTH_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/loyable-auth
+          LOYABLE_PUBLIC_KEY: ${{ secrets.LOYABLE_PUBLIC_KEY || vars.LOYABLE_PUBLIC_KEY }}
+          LOYABLE_MARKETPLACE_URL: https://loyable.naxa.cm/marketplace
+          LOYABLE_HOSTED_BUILD: 'true'
+        run: |
+          set -euo pipefail
+          test -n "$LOYABLE_PUBLIC_KEY" || { echo "::error::LOYABLE public client key missing, cannot produce connected APK"; exit 1; }
+          gradle --no-daemon :loyable:assembleDebug :loyable:testDebugUnitTest
+      - name: Build ZIPPLE hosted test APK
+        if: matrix.product == 'zipple'
+        run: |
+          set -euo pipefail
+          bash docs/apps/zipple/n1/gradle-ci-retry.sh --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:testDebugUnitTest :zipple:assembleDebug -PZIPPLE_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1 -PZIPPLE_BUSINESS_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
+      - name: Verify APK signature and package; record provenance
+        env:
+          PRODUCT: ${{ matrix.product }}
+          SOURCE: ${{ matrix.revision }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          apk="apps/android/$PRODUCT/build/outputs/apk/debug/$PRODUCT-debug.apk"
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "package: name='cm.naxa.$PRODUCT'"
+          mkdir -p download
+          cp "$apk" "download/$PRODUCT-test.apk"
+          (cd download && sha256sum "$PRODUCT-test.apk" > SHA256SUMS.txt)
+          printf 'Product: %s\nSource: %s\nBuild: debug-signed hosted test; not a production release.\nReal payments are not qualified; do not transfer funds.\n' "$PRODUCT" "$SOURCE" > download/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.product }}-android-test
+          path: download/
+          if-no-files-found: error
+          retention-days: 7
