@@ -49,6 +49,11 @@ export async function processVerifiedCredit({store,adapters,session,intentId,evi
  const claim=await store.claimVerifiedCredit({session,intentId,evidenceId,now,match:matchVerifiedCredit});
  if(claim.state!=='verified_match')return claim;
  const {intent,paymentKey}=claim;
+ if(intent.purpose==='subscription'){
+  const before=reconcileSubscription({...claim.reconciliation,entitlement:null,now});
+  if(before.state!=='paid_pending_activation')return before;
+  if(before.paymentKey!==paymentKey)return {state:'manual_review',reason:'PAYMENT_KEY_MISMATCH'};
+ }else if(intent.purpose!=='rent')return {state:'manual_review',reason:'UNKNOWN_PURPOSE'};
  const adapter=intent.purpose==='rent'?adapters.rent:products.has(intent.product)?adapters[intent.product]:null;
  if(!adapter)return {state:'paid_pending_activation',paymentKey};
  // Native adapter must implement idempotency by paymentKey and return canonical proof.
