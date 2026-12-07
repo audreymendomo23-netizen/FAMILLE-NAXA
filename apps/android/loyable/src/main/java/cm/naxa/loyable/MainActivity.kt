@@ -28,6 +28,13 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
@@ -164,11 +171,16 @@ class MainActivity:ComponentActivity(){
  if(s==null)TextButton(onClick={recovery=!recovery;password="";message=""},enabled=!busy){Text(tr(if(recovery)"back_to_login" else "forgot_password"))}
  if(s==null){
   HorizontalDivider()
-  Text(when(locale){"en"->"Don't have an account yet?";"ar"->"ليس لديك حساب بعد؟";"ff-CM"->"A alaa konte tawo?";else->"Vous n’avez pas encore de compte ?"},style=MaterialTheme.typography.bodyMedium)
-  TextButton(modifier=Modifier.testTag("living-login-contact-naxa"),onClick={
-   val intent=android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(LOYABLE_NAXA_WHATSAPP))
-   try{context.startActivity(intent)}catch(_:android.content.ActivityNotFoundException){message=when(locale){"en"->"No browser available.";"ar"->"لا يوجد متصفح متاح.";"ff-CM"->"Wanngorde heɓotaako.";else->"Aucun navigateur disponible."}}
-  }){Text(when(locale){"en"->"Contact NAXA";"ar"->"تواصل مع NAXA";"ff-CM"->"Jokkondir e NAXA";else->"Contactez NAXA"},color=MaterialTheme.colorScheme.primary,style=MaterialTheme.typography.titleSmall)}
+  val contactPrefix=when(locale){"en"->"Don't have an account yet?";"ar"->"ليس لديك حساب بعد؟";"ff-CM"->"A alaa konte tawo?";else->"Vous n’avez pas encore de compte ?"}
+  val contactLabel=when(locale){"en"->"Contact NAXA";"ar"->"تواصل مع NAXA";"ff-CM"->"Jokkondir e NAXA";else->"Contactez NAXA"}
+  val contactColor=MaterialTheme.colorScheme.primary
+  Text(buildAnnotatedString{
+   append(contactPrefix);append(" ")
+   withLink(LinkAnnotation.Url(LOYABLE_NAXA_WHATSAPP,TextLinkStyles(style=SpanStyle(color=contactColor,fontWeight=FontWeight.SemiBold,textDecoration=TextDecoration.Underline)),linkInteractionListener={
+    val intent=android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(LOYABLE_NAXA_WHATSAPP))
+    try{context.startActivity(intent)}catch(_:android.content.ActivityNotFoundException){message=when(locale){"en"->"No browser available.";"ar"->"لا يوجد متصفح متاح.";"ff-CM"->"Wanngorde heɓotaako.";else->"Aucun navigateur disponible."}}
+   })){append(contactLabel)}
+  },modifier=Modifier.fillMaxWidth().testTag("living-login-contact-naxa"),style=MaterialTheme.typography.bodyMedium,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
   if(message.isNotEmpty())Text(message)
  }
  }

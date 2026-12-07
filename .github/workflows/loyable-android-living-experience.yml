@@ -103,9 +103,12 @@ jobs:
             adb reverse tcp:4444 tcp:4444
             bash docs/loyable/qualification/n1-auth/run-native-journeys.sh
             mkdir -p living-evidence
-            adb pull /sdcard/Android/data/cm.naxa.loyable/files/living-evidence/. living-evidence/
-            test -s living-evidence/dashboard-owner.png
-            test -s living-evidence/dashboard-tenant.png
+            for name in login-owner.png dashboard-owner.png dashboard-tenant.png; do
+              file=$(find apps/android/loyable/build/outputs/connected_android_test_additional_output -type f -name "$name" -print -quit)
+              test -n "$file" && test -s "$file"
+              cp "$file" "living-evidence/$name"
+              test -s "living-evidence/$name"
+            done
       - uses: actions/upload-artifact@v4
         with:
           name: loyable-native-authenticated-dashboards

@@ -302,7 +302,12 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-login-hero").assertExists()
   rule.onNodeWithTag("living-login-frame").assertExists()
   rule.onNodeWithTag("living-language-menu").assertHasClickAction()
-  rule.onNodeWithTag("living-login-contact-naxa").assertHasClickAction()
+  val contact=rule.onNodeWithTag("living-login-contact-naxa").fetchSemanticsNode().config[SemanticsProperties.Text].single()
+  assertEquals("Vous n’avez pas encore de compte ? Contactez NAXA",contact.text)
+  val link=contact.getLinkAnnotations(0,contact.length).single()
+  assertEquals("Contactez NAXA",contact.text.substring(link.start,link.end))
+  assertEquals(LOYABLE_NAXA_WHATSAPP,(link.item as androidx.compose.ui.text.LinkAnnotation.Url).url)
+  if(role=="owner")captureLivingPng("login-owner.png")
   assertEquals("https://wa.me/237681972237",LOYABLE_NAXA_WHATSAPP)
   fill("living-login-id",id)
   fill("living-login-password",password);click("Se connecter")
@@ -319,10 +324,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.waitUntil(30000){rule.onAllNodesWithTag("living-photo-"+photoAsset, useUnmergedTree=true).fetchSemanticsNodes().size==1}
   rule.waitForIdle()
   // No screenshot of login, PIN, temporary passwords or provisioned access codes.
-  val png=requireNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
-  val dir=requireNotNull(rule.activity.getExternalFilesDir("living-evidence"))
-  java.io.File(dir,"dashboard-"+role+".png").outputStream().use{assertTrue(png.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}
-  png.recycle()
+  captureLivingPng("dashboard-"+role+".png")
   for(destination in listOf(1,2,3,4,0)){
    rule.onNodeWithTag("living-nav-"+destination).performClick()
    rule.waitForIdle()
@@ -332,6 +334,14 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    if(role=="tenant"&&destination==1)rule.onNodeWithText("Signalements et interventions").assertIsNotDisplayed()
   }
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
+ }
+ private fun captureLivingPng(name:String){
+  rule.waitForIdle()
+  val output=InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")
+  val dir=if(!output.isNullOrBlank())java.io.File(output) else requireNotNull(rule.activity.getExternalFilesDir("living-evidence"))
+  assertTrue(dir.isDirectory||dir.mkdirs())
+  val png=requireNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
+  try{java.io.File(dir,name).outputStream().use{assertTrue(png.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}}finally{png.recycle()}
  }
  @Test fun livingOwnerDashboardCapture(){
   val f=fixture();val api=api(f);val v=f.getJSONObject("architecture").getJSONObject("owner")

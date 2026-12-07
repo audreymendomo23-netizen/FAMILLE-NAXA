@@ -4,7 +4,7 @@ set -euo pipefail
 fixture=$(base64 -w0 "$RUNNER_TEMP/loyable-native-fixture.json")
 cert=$(base64 -w0 "$RUNNER_TEMP/loyable-native.crt")
 bash docs/loyable/qualification/n1-auth/prepare-native-build.sh
-gradle_args=(--no-daemon)
+gradle_args=(--no-daemon -Pandroid.enableAdditionalTestOutput=true)
 if test -f "$RUNNER_TEMP/loyable-central-alternate"; then gradle_args+=(-I "$PWD/docs/loyable/qualification/n1-auth/central-alternate.init.gradle"); fi
 result=0
 gradle "${gradle_args[@]}" :loyable:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.loyable.RealNativeJourneysTest" "-Pandroid.testInstrumentationRunnerArguments.loyableFixture=$fixture" "-Pandroid.testInstrumentationRunnerArguments.loyableCert=$cert" || result=$?
@@ -19,8 +19,8 @@ for c in cases:
    print('FAILED TEST:',c.get('name'))
    print('\n'.join((e.text or '').splitlines()[:20]))
 names={c.get('name') for c in cases if not any(c.find(x) is not None for x in ['failure','error','skipped'])}
-assert {'centralOperatorRealTotpProvisionAndRecovery','tenantUniversalAccountAndMembership','billingRealOwnerInteractions','propertyRealOwnerJourney','architectureManagerAssociateRealJourneys','b5OwnerPagesRealJourneys'} <= names,names
-print('LOYABLE_NATIVE_REAL_JOURNEYS_PASS: six connected native journeys passed, none skipped')
+assert {'centralOperatorRealTotpProvisionAndRecovery','tenantUniversalAccountAndMembership','billingRealOwnerInteractions','propertyRealOwnerJourney','architectureManagerAssociateRealJourneys','b5OwnerPagesRealJourneys','livingOwnerDashboardCapture','livingTenantDashboardCapture'} <= names,names
+print('LOYABLE_NATIVE_REAL_JOURNEYS_PASS: eight connected native journeys passed, none skipped')
 PY
 
 exit "$result"
