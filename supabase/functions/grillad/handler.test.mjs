@@ -99,30 +99,13 @@ test('B6 combined QR revoked pair fails closed and never issues catalog or order
 });
 
 const signupProfile={name:'CI Owner',username:'owner_ci',phone:'+237699000001',organization:'CI trial',site_name:'Site CI',terms:'grillad-2026-11-28-v1',installation:id,platform:'web',password:'Fixture!123'};
-test('internal signup refuses missing consent before any external call',async()=>{let n=0;const r=await handle(req({action:'signup_internal',...signupProfile,terms:null}),env,async()=>{n++;return json({})});assert.equal(r.status,400);assert.equal(n,0)});
-test('internal signup creates reserved alias, proves password, provisions and binds without email or SMS',async()=>{const calls=[],token='x.'+btoa(JSON.stringify({session_id:id})).replace(/=/g,'')+'.x';let alias;const f=async(u,i)=>{const b=JSON.parse(i.body);calls.push([u,b,i.headers.Authorization]);if(u.endsWith('grillad_auth_begin')||u.endsWith('grillad_auth_finish'))return json(true);if(u.endsWith('/admin/users')){alias=b.email;assert.match(alias,/@accounts\.grillad\.invalid$/);assert.equal(b.email_confirm,true);assert.equal(b.app_metadata.grillad_internal,true);return json({id})}if(u.includes('grant_type=password'))return json({access_token:token,refresh_token:'refresh-test',user:{id,email:alias,app_metadata:{grillad_internal:true,grillad_username:'owner_ci'}}});if(u.endsWith('grillad_self_trial'))return json({trial_ends_at:'2026-12-01T00:00:00Z'});return json([{org:id,site:id}])};const r=await handle(req({action:'signup_internal',...signupProfile}),env,f);assert.equal(r.status,200);assert.equal(calls.length,7);assert.equal(calls[2][2],'Bearer server-only-fixture');assert.equal(calls[4][1].p_user,id);assert.ok(calls.every(x=>!/(\/signup|\/verify|\/recover)$/.test(x[0])));assert.ok(!JSON.stringify(await r.json()).includes(alias))});
-test('internal signup refuses a centralized alias even before native organization binding',async()=>{
- const token='x.'+btoa(JSON.stringify({session_id:id})).replace(/=/g,'')+'.x';
- const r=await handle(req({action:'signup_internal',...signupProfile}),env,async(u,i)=>{
-  if(u.endsWith('grillad_auth_begin'))return json(true);
-  if(u.endsWith('/admin/users'))return json({},422);
-  if(u.includes('grant_type=password')){
-   const {email}=JSON.parse(i.body);
-   return json({access_token:token,refresh_token:'refresh-fixture',user:{id,email,app_metadata:{grillad_internal:true,grillad_username:signupProfile.username,control_client_request:id}}});
-  }
-  throw Error('Central alias must never reach trial provisioning');
- });
- assert.equal(r.status,400);
- assert.deepEqual(await r.json(),{error:'SIGNUP_REFUSED'});
-});
-test('unmarked alias cannot claim trial',async()=>{let n=0;const r=await handle(req({action:'signup_internal',...signupProfile}),env,async(u)=>{n++;if(u.endsWith('grillad_auth_begin'))return json(true);if(u.endsWith('/admin/users'))return json({},422);return json({access_token:'x',refresh_token:'x',user:{id,app_metadata:{}}})});assert.equal(r.status,400);assert.equal(n,4)});
+test('NAXA-only provisioning rejects self-signup and federated auto-provisioning even with flags or credentials',async()=>{for(const action of ['signup_internal','naxa_exchange'])for(const extendedRoutes of [undefined,[],[action]])for(const token of ['', 'caller']){let calls=0;const r=await handle(req({action,...signupProfile},token),{...env,extendedRoutes},async()=>{calls++;throw Error('unexpected')});assert.equal(r.status,403);assert.deepEqual(await r.json(),{error:'CENTRAL_PROVISION_REQUIRED'});assert.equal(calls,0)}});
 test('old email verification routes are disabled',async()=>{for(const action of ['signup_start','signup_complete','recovery_email','recovery_complete']){let n=0;const r=await handle(req({action,...signupProfile}),env,async()=>{n++;return json({})});assert.equal(r.status,401);assert.equal(n,0)}});
 
-test('new self-signup cannot claim the central native or readable namespace',async()=>{for(const username of ['gr-mendomo','gr-mendomo-2','gr-0123456789abcdefabcd']){let n=0;const r=await handle(req({action:'signup_internal',...signupProfile,username}),env,async()=>{n++;throw Error('unexpected')});assert.equal(r.status,400);assert.equal(n,0)}});
 
 test('V22-compatible production policy blocks all twelve extra native routes before upstream calls',async()=>{
  const blocked=["signup_internal","naxa_exchange","central_overview","referral","support_call","support_thread","support_list","support_open","drive_begin","drive_control","backup_export","backup_preferences"];
- for(const action of blocked){let calls=0;const r=await handle(req({action},'caller'),{...env,extendedRoutes:[]},async()=>{calls++;throw Error('unexpected')});assert.equal(r.status,403,action);assert.deepEqual(await r.json(),{error:'FEATURE_UNAVAILABLE'});assert.equal(calls,0);}
+ for(const action of blocked){let calls=0;const r=await handle(req({action},'caller'),{...env,extendedRoutes:[]},async()=>{calls++;throw Error('unexpected')});assert.equal(r.status,403,action);assert.deepEqual(await r.json(),{error:['signup_internal','naxa_exchange'].includes(action)?'CENTRAL_PROVISION_REQUIRED':'FEATURE_UNAVAILABLE'});assert.equal(calls,0);}
 });
 test('extension allowlist is exact and does not enable another route',async()=>{
  let calls=0;const cfg={...env,extendedRoutes:['support_list']};
@@ -189,9 +172,9 @@ test('release reconciliation: identity opt-in and Drive reject incomplete config
   assert.equal(blocked.status,403,action);
  }
  const signup=await handle(req({action:'signup_internal'}),{...env,extendedRoutes:['signup_internal']},noNetwork);
- assert.equal(signup.status,400);
+ assert.equal(signup.status,403);
  const federated=await handle(req({action:'naxa_exchange',installation:id,platform:'web'}),{...env,extendedRoutes:['naxa_exchange']},noNetwork);
- assert.equal(federated.status,503);
+ assert.equal(federated.status,403);
  const drive=await handle(req({action:'drive_begin',org:id,site:id,password:'fixture-long-password'}),{...env,extendedRoutes:['drive_begin']},noNetwork);
  assert.equal(drive.status,401);assert.equal(calls,0);
 });
