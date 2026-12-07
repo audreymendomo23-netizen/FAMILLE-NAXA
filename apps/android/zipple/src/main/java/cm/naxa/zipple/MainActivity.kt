@@ -51,18 +51,18 @@ class MainActivity:FragmentActivity(){
  var unlocked by remember { mutableStateOf(false) };var unlockedByPin by remember { mutableStateOf(false) };var biometricEnabled by remember { mutableStateOf(false) };var pin by remember { mutableStateOf("") };var message by remember { mutableStateOf("") };var busy by remember { mutableStateOf(false) }
  val tr:(String,String)->String={fr,eng->if(en)eng else fr}
  LaunchedEffect(Unit){val saved=vault.loadRefreshToken();if(saved!=null){busy=true;try{val restored=api.refresh(saved);val replacement=restored.refreshToken?:error("refresh missing");vault.save(replacement);session=restored;site=restored.sites.first().id;unlocked=false;rememberDevice=true}catch(_:Exception){vault.clear()}finally{busy=false}}}
- val navy=Color(0xFF482817);val orange=Color(0xFFA66A25)
- MaterialTheme(colorScheme=if(dark)darkColorScheme(primary=Color(0xFFE5BE85),secondary=orange,background=Color(0xFF2B1A11),surface=Color(0xFF3D281B))else lightColorScheme(primary=orange,secondary=navy,background=Color(0xFFF1E4D8),surface=Color(0xFFFCF9F5),onPrimary=Color.White)){
+ val navy=Color(0xFF142744);val orange=Color(0xFFC1490A)
+ MaterialTheme(colorScheme=if(dark)darkColorScheme(primary=Color(0xFFFFAB72),secondary=orange,background=Color(0xFF0B1629),surface=Color(0xFF172B46))else lightColorScheme(primary=orange,secondary=navy,background=Color(0xFFE4EBF2),surface=Color(0xFFF9FAFC),onPrimary=Color.White)){
  Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background){
  Box(Modifier.fillMaxSize().clipToBounds()){
  Image(painterResource(R.drawable.zipple_restaurant_bar),contentDescription=null,contentScale=ContentScale.Crop,modifier=Modifier.fillMaxSize(),alpha=if(dark)0.62f else 1f)
  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center){
- Surface(modifier=Modifier.widthIn(max=570.dp).fillMaxWidth(),shape=RoundedCornerShape(28.dp),color=MaterialTheme.colorScheme.surface.copy(alpha=if(dark)0.94f else 0.88f),tonalElevation=0.dp){
+ Surface(modifier=Modifier.widthIn(max=570.dp).fillMaxWidth(),shape=RoundedCornerShape(13.dp),color=MaterialTheme.colorScheme.surface.copy(alpha=if(dark)0.94f else 0.88f),tonalElevation=0.dp){
  Column(Modifier.padding(24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){
  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){TextButton(onClick={en=!en}){Text(if(en)"FR" else "EN")};TextButton(onClick={dark=!dark}){Text(tr("Thème","Theme"))}}
  Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally){
  Image(painterResource(R.drawable.zipple_cloche),contentDescription=null,modifier=Modifier.width(96.dp).height(78.dp))
- Text("ZIPPLE",color=if(dark)Color(0xFFF1E4D8) else navy,fontSize=40.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=6.sp)
+ Text("ZIPPLE",color=if(dark)Color(0xFFE4EBF2) else navy,fontSize=40.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=6.sp)
  Spacer(Modifier.height(8.dp));Box(Modifier.width(46.dp).height(3.dp).background(orange,RoundedCornerShape(2.dp)))
  }
  Text(tr("Servez mieux, gérez en toute sécurité.","Serve better, manage securely."),style=MaterialTheme.typography.headlineSmall,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())
@@ -112,7 +112,7 @@ class MainActivity:FragmentActivity(){
   val finished by rememberUpdatedState(onFinished)
   DisposableEffect(resource,view){view.setOnPreparedListener{player->player.setVolume(0f,0f);view.start()};view.setOnCompletionListener{finished()};view.setOnErrorListener{_,_,_->failed=true;true};view.setVideoURI(Uri.parse("android.resource://"+context.packageName+"/"+resource));onDispose{view.stopPlayback()}}
   LaunchedEffect(Unit){kotlinx.coroutines.delay(3600);finished()}
-  Box(Modifier.fillMaxSize().background(Color(0xFF2B170E)).clearAndSetSemantics{},contentAlignment=Alignment.Center){AndroidView(factory={view},modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f))}
+  Box(Modifier.fillMaxSize().background(Color(0xFF0B1629)).clearAndSetSemantics{},contentAlignment=Alignment.Center){AndroidView(factory={view},modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f))}
   return
  }
  var stage by remember { mutableIntStateOf(0) }
@@ -121,14 +121,14 @@ class MainActivity:FragmentActivity(){
  val lift by animateDpAsState(if(stage>=1)(-66).dp else 0.dp,tween(600),label="cloche")
  val cloche by animateFloatAsState(if(stage>=1)0f else 1f,tween(600),label="clocheOpacity")
  val brand by animateFloatAsState(if(stage>=2)1f else 0f,tween(650),label="brand")
- Box(Modifier.fillMaxSize().clipToBounds().background(Color(0xFF2B170E)).clearAndSetSemantics{}){
+ Box(Modifier.fillMaxSize().clipToBounds().background(Color(0xFF0B1629)).clearAndSetSemantics{}){
   Image(painterResource(R.drawable.zipple_restaurant_bar),contentDescription=null,contentScale=ContentScale.Crop,alignment=Alignment.BottomStart,modifier=Modifier.fillMaxSize().scale(1.4f).alpha(photo))
-  Box(Modifier.fillMaxSize().background(Color(0xFF2B170E).copy(alpha=.34f)))
+  Box(Modifier.fillMaxSize().background(Color(0xFF0B1629).copy(alpha=.34f)))
   Image(painterResource(R.drawable.zipple_cloche),contentDescription=null,modifier=Modifier.align(Alignment.Center).offset(y=lift).size(124.dp).alpha(cloche))
   Column(Modifier.align(Alignment.Center).alpha(brand).padding(24.dp),horizontalAlignment=Alignment.CenterHorizontally){
    Image(painterResource(R.drawable.zipple_cloche),contentDescription=null,modifier=Modifier.size(92.dp))
-   Text("ZIPPLE",color=Color(0xFFFFF3E1),fontSize=43.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=8.sp)
-   Spacer(Modifier.height(14.dp));Text("Servez mieux, gérez en toute sécurité.",color=Color(0xFFFFF3E1),textAlign=TextAlign.Center,fontSize=17.sp,fontWeight=FontWeight.SemiBold)
+   Text("ZIPPLE",color=Color(0xFFF9FAFC),fontSize=43.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=8.sp)
+   Spacer(Modifier.height(14.dp));Text("Servez mieux, gérez en toute sécurité.",color=Color(0xFFF9FAFC),textAlign=TextAlign.Center,fontSize=17.sp,fontWeight=FontWeight.SemiBold)
   }
  }
 }
