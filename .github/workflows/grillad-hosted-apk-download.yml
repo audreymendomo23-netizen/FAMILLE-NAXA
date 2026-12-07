@@ -1,0 +1,66 @@
+name: GrillaD — downloadable hosted Android test
+on:
+  push:
+    branches: [work/grillad-foundation-20261127]
+    paths: ['.github/workflows/grillad-hosted-apk-download.yml']
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      SOURCE: a35923956c4bef31bab03f2c25b11fb35758de9c
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Compile connected debug APK using native branch guard
+        env:
+          GRILLAD_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/grillad
+          GRILLAD_PUBLIC_KEY: ${{ secrets.GRILLAD_PUBLIC_KEY || vars.GRILLAD_PUBLIC_KEY }}
+          GRILLAD_SHARED_ANON: ${{ secrets.LOYABLE_PUBLIC_KEY || secrets.NAXA_SERVICES_SUPABASE_ANON_KEY }}
+          GRILLAD_DISTRIBUTION: '1'
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          const key=process.env.GRILLAD_PUBLIC_KEY||process.env.GRILLAD_SHARED_ANON||'';
+          let valid=false;
+          if(process.env.GRILLAD_PUBLIC_KEY && /^sb_publishable_[A-Za-z0-9_-]+$/.test(key))valid=true;
+          else try{const c=JSON.parse(Buffer.from(key.split('.')[1],'base64url').toString());valid=c.role==='anon'&&c.ref==='idupfjbkwjcavyisxteo'&&c.exp>Date.now()/1000;}catch{}
+          if(!valid)throw Error('Matching public GrillaD client key unavailable');
+          NODE
+          export GRILLAD_PUBLIC_KEY="${GRILLAD_PUBLIC_KEY:-$GRILLAD_SHARED_ANON}"
+          unset GRILLAD_SHARED_ANON
+          bash scripts/grillad/gradle-ci.sh :grillad:testDebugUnitTest :grillad:assembleDebug
+      - name: Verify signature and package, prepare download
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          apk=apps/android/grillad/build/outputs/apk/debug/grillad-debug.apk
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "package: name='cm.naxa.grillad'"
+          mkdir -p download
+          cp "$apk" download/grillad-test.apk
+          (cd download && sha256sum grillad-test.apk > SHA256SUMS.txt)
+          printf 'Source: %s\nDebug-signed hosted test only. Real payments not qualified.\n' "$SOURCE" > download/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grillad-android-test
+          path: download/
+          if-no-files-found: error
+          retention-days: 7
