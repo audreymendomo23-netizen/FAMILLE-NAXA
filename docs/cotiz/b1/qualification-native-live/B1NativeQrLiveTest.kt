@@ -1,5 +1,6 @@
 package cm.naxa.cotiz
 import androidx.compose.ui.test.*
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.graphics.asAndroidBitmap
 import com.google.zxing.BinaryBitmap
@@ -32,16 +33,15 @@ class B1NativeQrLiveTest {
   try{
    val resolved=api.call("share_resolve",payload,token) as JSONObject
    assertTrue(resolved.getBoolean("verified"));assertEquals(setOf("verified"),resolved.keys().asSequence().toSet())
-   visible("Révoquer");click("Révoquer");visible("Partage révoqué")
-   compose.onAllNodesWithTag("cotiz-id-qr").assertCountEquals(0)
-   compose.onAllNodesWithTag("cotiz-id-code").assertCountEquals(0)
-   assertTrue(runCatching{api.call("share_resolve",payload,token)}.isFailure)
-   compose.waitUntil(35000){compose.onAllNodesWithText("Révoquer",substring=false).fetchSemanticsNodes().isEmpty()}
-   // Same native recipe: the optional name requires affirmative consent.
+   visible("Révoquer")
+   val oldTag=compose.onNodeWithText("Révoquer",substring=false).fetchSemanticsNode().config[SemanticsProperties.TestTag]
+   assertTrue(oldTag.startsWith("cotiz-id-revoke-"))
+   // Keep both shares alive to verify revocation is scoped to the selected share.
+   // The optional name requires affirmative consent.
    val consent=compose.onNode(isToggleable())
    consent.performScrollTo().assertIsOff().performClick().assertIsOn()
    click("Créer QR")
-   compose.waitUntil(35000){compose.onAllNodesWithTag("cotiz-id-qr").fetchSemanticsNodes().isNotEmpty()}
+   compose.waitUntil(35000){compose.onAllNodesWithTag("cotiz-id-qr").fetchSemanticsNodes().isNotEmpty()&&compose.onAllNodesWithText(raw,substring=false).fetchSemanticsNodes().isEmpty()}
    val namedImage=compose.onNodeWithTag("cotiz-id-qr").performScrollTo().captureToImage().asAndroidBitmap()
    val namedPixels=IntArray(namedImage.width*namedImage.height)
    namedImage.getPixels(namedPixels,0,namedImage.width,0,0,namedImage.width,namedImage.height)
@@ -53,7 +53,18 @@ class B1NativeQrLiveTest {
    assertTrue(named.getBoolean("verified"))
    assertEquals("Fixture QR owner",named.getString("name"))
    assertEquals(setOf("verified","name"),named.keys().asSequence().toSet())
-   visible("Révoquer");click("Révoquer")
+   compose.waitUntil(35000){compose.onAllNodesWithText("Révoquer",substring=false).fetchSemanticsNodes().size==2}
+   val currentTag=compose.onAllNodesWithText("Révoquer",substring=false).fetchSemanticsNodes().map{it.config[SemanticsProperties.TestTag]}.single{it!=oldTag}
+   assertTrue(currentTag.startsWith("cotiz-id-revoke-"))
+   compose.onNodeWithTag(oldTag).performScrollTo().performClick()
+   compose.waitUntil(35000){compose.onAllNodesWithTag(oldTag).fetchSemanticsNodes().isEmpty()}
+   compose.onNodeWithTag("cotiz-id-qr").assertExists()
+   compose.onNodeWithTag("cotiz-id-code").assertTextEquals(namedRaw)
+   assertTrue(runCatching{api.call("share_resolve",payload,token)}.isFailure)
+   val stillNamed=api.call("share_resolve",namedPayload,token) as JSONObject
+   assertTrue(stillNamed.getBoolean("verified"));assertEquals("Fixture QR owner",stillNamed.getString("name"))
+   assertEquals(setOf("verified","name"),stillNamed.keys().asSequence().toSet())
+   compose.onNodeWithTag(currentTag).performScrollTo().performClick()
    compose.waitUntil(35000){compose.onAllNodesWithTag("cotiz-id-qr").fetchSemanticsNodes().isEmpty()}
    compose.onAllNodesWithTag("cotiz-id-code").assertCountEquals(0)
    assertTrue(runCatching{api.call("share_resolve",namedPayload,token)}.isFailure)
