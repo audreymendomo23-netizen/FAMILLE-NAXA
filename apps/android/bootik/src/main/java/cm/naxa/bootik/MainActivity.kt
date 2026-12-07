@@ -62,7 +62,10 @@ class MainActivity : ComponentActivity() {
 
         val prefs=getSharedPreferences("bootik_installation",MODE_PRIVATE)
         val installation=prefs.getString("id",null)?:UUID.randomUUID().toString().also{prefs.edit().putString("id",it).apply()}
-        val api=BootikApi(BuildConfig.BOOTIK_API_URL,installation)
+        val connectivity=getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+        val api=BootikApi(BuildConfig.BOOTIK_API_URL,installation,database.scoped()){
+            connectivity.getNetworkCapabilities(connectivity.activeNetwork)?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)==true
+        }
         setContent {
             BootikTheme {
                 var connected by remember { mutableStateOf(true) }
