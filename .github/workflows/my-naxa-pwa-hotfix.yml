@@ -1,0 +1,51 @@
+name: My NAXA — isolated mobile hotfix qualification
+on:
+  push:
+    branches: [work/my-naxa-pwa-hotfix-20261207]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile-hotfix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Ensure no business or payment code changed
+        run: |
+          python - <<'PY'
+          import subprocess
+          base='e9ed43d906cf3b2eee9ee42ec94f2e5c63e49a6c'
+          paths=subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines()
+          allowed={'.github/workflows/my-naxa-pwa-hotfix.yml',*('apps/web/naxa-control/'+p for p in ['package.json','index.html','public/manifest.webmanifest','public/sw.js','public/_headers','src/pwa-icons.mjs','src/pwa-launch.test.mjs','build-release.mjs'])}
+          assert set(paths)==allowed,paths
+          print('PWA_ONLY_SCOPE_PASS',len(paths))
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --workspace @famille/naxa-control --include-workspace-root=false --ignore-scripts
+      - run: npm test --workspace @famille/naxa-control
+      - name: Build production-profile artifact with non-production test key
+        run: |
+          CF_PAGES=1 CF_PAGES_BRANCH=work/naxa-control-20261203 CF_PAGES_URL=https://naxa-control.pages.dev CF_PAGES_COMMIT_SHA="$GITHUB_SHA" VITE_CONTROL_RELEASE_MODE=admin-initial VITE_CONTROL_CLIENT_PROVISION=true VITE_ADMIN_SUPABASE_URL=https://idupfjbkwjcavyisxteo.supabase.co VITE_ADMIN_PUBLIC_KEY=sb_publishable_fixture npm run build --workspace @famille/naxa-control
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const root='apps/web/naxa-control/dist/';
+          const release=JSON.parse(fs.readFileSync(root+'control-release.json'));
+          assert.equal(release.commit,process.env.GITHUB_SHA);
+          assert.equal(release.profile,'loyable-staff');
+          const manifest=JSON.parse(fs.readFileSync(root+'manifest.webmanifest'));
+          assert.equal(manifest.start_url,'/');
+          for(const [name,size] of [['apple-touch-icon.png',180],['icon-192.png',192],['icon-512.png',512]]){
+            const b=fs.readFileSync(root+name);
+            assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+            assert.equal(b.readUInt32BE(16),size);
+            assert.equal(b.readUInt32BE(20),size);
+          }
+          console.log('PWA_HOTFIX_BUILD_PASS');
+          JS
