@@ -1,3 +1,4 @@
+import {parseBusinessDraft} from './offline-business.mjs';
 // BOOTIK-specific persistent outbox. Never store credentials, never acknowledge without receipt.
 const DB="bootik-outbox-v1",STORE="events",CATALOG="catalogs";
 function open(){return new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open(DB,2);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:"eventId"});if(!r.result.objectStoreNames.contains(CATALOG))r.result.createObjectStore(CATALOG,{keyPath:"scope"})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
@@ -21,6 +22,9 @@ export async function purgeCatalogVersions(org:string,member:string,keep:string)
 // Deduplicate a repeated offline submission with the same scope, action and payload, even if the form regenerated its request ID.
 export async function enqueueBusiness(e:Event){
  if(e.aggregateType!=="business"||e.state!=="queued")throw Error("INVALID_BUSINESS_DRAFT");
- const normalize=(x:Event)=>{const d=JSON.parse(x.payload);const p={...d.payload};for(const key of ["request_id","order_id","group_id","receipt_id","batch_id","transfer_id"]){if(p[key]===x.eventId)delete p[key]}return JSON.stringify([d.action,d.scopeStamp,p]);};
+ const normalize=businessFingerprint;
  const fp=normalize(e),db=await open();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite"),store=tx.objectStore(STORE),q=store.getAll();q.onsuccess=()=>{const duplicate=(q.result as Event[]).some(x=>x.aggregateType==="business"&&x.orgId===e.orgId&&x.memberId===e.memberId&&x.siteId===e.siteId&&x.state==="queued"&&normalize(x)===fp);if(!duplicate)store.add(e)};tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(Error("BUSINESS_QUEUE_CONFLICT"))})}finally{db.close()}
 }
+
+function businessFingerprint(e:Event){const d=parseBusinessDraft(e);const p={...d.payload};delete p[d.idKey];return JSON.stringify([d.action,d.scopeStamp,p]);}
+export async function pendingBusiness(e:Event){const fp=businessFingerprint(e);return (await scoped(e.orgId,e.memberId,e.siteId)).some(x=>x.aggregateType==="business"&&x.state==="queued"&&businessFingerprint(x)===fp)}
