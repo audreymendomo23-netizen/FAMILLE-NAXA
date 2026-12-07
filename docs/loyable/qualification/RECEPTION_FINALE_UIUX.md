@@ -94,6 +94,20 @@ Revue interne des quatre planches : les 11 titres et débuts de route sont prés
 | UX15 | Navigation, raccourcis, états et erreurs automatisés | Panel autonome, cohérence native |
 Aucun score d'axe attribué sans données suffisantes. Les preuves détaillées sont référencées dans la continuité et la feuille O06/O07. O09 reste ouvert. Priorité : réaliser les contrôles humains/physiques et réutiliser les preuves plutôt que répéter des audits globaux.
  
+### Réconciliation du candidat e02d2a68 — 07/12/2026
+Sept campagnes sur huit SUCCESS sur e02d2a685e2b9873dc86943223a50a4d9d273d24. Preview 47775118467/job 146480439486, URL https://5a50ee9c.loyable-r0g.pages.dev, IMMUTABLE_PREVIEW_READY et public 23/23 avec assets identiques. Auth 47775118572 (2/2) : LOYABLE_DOCUMENT_SHORTCUT_WORD_PASS (360 px FR, mot entier, contenu bouton, hauteur >=44, overflow <=2). Chromium 47775118412 (4/4) : 1938+1722+1842+1306 = 6808/6808 ; foundation 47775118499, N0 47775118794, marketplace 47775118503, natif 47775118404 tous SUCCESS. Natif : six parcours instrumentés avec émulateur et authentification réelle locale, aucun skipped/failure parmi ces six ; pas un téléphone physique. Audit 47775118475 FAILURE à mobile quick access loyable-assistance keyboard sur ancien candidat bc830f80, ne pas attribuer au CSS e02d2a68 ni conclure cause racine. Commit bf394ce83660e4f80cb2f30d219ad13520b2dc72 : résolveur dédié audit actuel reprenant garde stricte (run, branche, SHA, job, readiness, 23/23, URL unique), pin du script à e02d2a68, diagnostics activation/destination/focus sans relâcher assertions. Garde O08c historique inchangée. Run audit 47778143789 lancé, résultat attendu non acquis. Masque renforcé du profil doit être vérifié sur nouvelle archive ; ne pas republier anciens clichés avec nom visible.
+ 
+### Benchmark fonctionnel documentaire — 07/12/2026
+Revue publique datée, sans inscription ni démo privée. Périmètre strict : fonctions documentées, pas chronométrage ni comparatif de succès autonome. Aucun classement ou score UX déduit. 
+| Solution / source publique | Parcours comparables documentés | Conséquence pour LOYABLE |
+|---|---|---|
+| [AppFolio — portail](https://www.appfolio.com/property-manager/communication-service), [comptabilité](https://www.appfolio.com/property-manager/accounting-reporting) | Paiements en ligne, consultation de bail, demandes de maintenance, suivi financier | Réutiliser preuves paiement/quittance, documents et suivi ; distinguer enregistrement de paiement et encaissement en ligne |
+| [Buildium — Resident Center](https://www.buildium.com/features/resident-center/) | Paiements, documents de bail, demande et suivi maintenance, notifications | Vérifier accès locataire aux informations utiles et suivi des demandes ; aucun ajout hors mandat |
+| [Rentila — loyers et quittances](https://www.rentila.com/support/rents-receipts-notices-invoices), [fonctionnalités](https://www.rentila.com/tour) | Gestion des loyers et export PDF des quittances/avis | Reprendre N4 et T03–T05, vérifier PDF sur appareil ; aucune conclusion juridique ou tarifaire |
+| [Odoo — Property Management](https://www.odoo.com/industries/property-management) | Contrats avec client, bien et conditions ; suivi maintenance et inspections | Réutiliser patrimoine, bail, état des lieux, suivi ; distinguer modèle Odoo configuré et produit immobilier dédié |
+Sources éditeurs, non audits indépendants. Le benchmark de disponibilité documentaire est effectué ; la comparaison empirique de clarté, nombre de clics, temps, erreurs et récupération sur tâches équivalentes reste NON MESURÉE. Ne pas promouvoir LOYABLE sur une supériorité non démontrée. Référencer les observations T01–T08 existantes plutôt que créer un second panel. 
+O05 : word PASS local et preview exacte, audit aligné en cours ; O06 : preuves automatiques réutilisées, revue manuelle/native non exécutée ; O07 : sous-lot natif émulateur VERT, matériel/panel non exécutés ; O09 : NON MESURÉ, pas de score certifié. Aucune modification des critères.
+ 
 ## 6. O09 — porte de réception B09
 | Axe CDC | Poids | Note actuelle |
 |---|---:|---|
