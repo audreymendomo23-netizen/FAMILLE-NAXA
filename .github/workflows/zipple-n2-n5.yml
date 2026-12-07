@@ -1,7 +1,7 @@
 name: ZIPPLE N2–N5 — isolated business candidate
 on:
   push:
-    branches: [work/zipple-completion-20261126]
+    branches: [work/zipple-completion-20261126, work/zipple-release-reconciliation-20261207]
     paths:
       - "docs/apps/zipple/BULK_GLOBAL_REQUALIFICATION.md"
       - "docs/apps/zipple/n2-n5/**"
