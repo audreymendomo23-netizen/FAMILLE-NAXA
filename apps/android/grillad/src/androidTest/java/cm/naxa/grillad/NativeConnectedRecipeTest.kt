@@ -68,5 +68,63 @@ class NativeConnectedRecipeTest {
     val denied=runCatching{call("seller",obj("action" to "snapshot","org" to org,"site" to other,"from" to day,"to" to day))}.exceptionOrNull();assertEquals(403,(denied as GrilladApiError).status)
    }finally{for(s in sessions.values)runCatching{api.call(obj("action" to "logout"),s.getString("access"))}}
   }
+  // Cold restart with actual loss of the isolated gateway transport.
+  ui.onAllNodes(hasSetTextAction())[0].performTextReplacement(seller.getString("phone"))
+  ui.onAllNodes(hasSetTextAction())[1].performTextReplacement(seller.getString("password"))
+  ui.onNode(isToggleable()).performScrollTo().performClick()
+  ui.onNodeWithText("Se connecter").performScrollTo().performClick()
+  ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
+  ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357");pinSubmit()
+  readyText("Nouvelle vente")
+  stage("OFFLINE_BEGIN")
+  runBlocking {
+   var offline=false
+   for(i in 0 until 20){
+    val error=runCatching{api.call(obj("action" to "workspace"))}.exceptionOrNull()
+    if(error is GrilladApiError&&error.status==0){offline=true;break}
+    kotlinx.coroutines.delay(500)
+   }
+   assertTrue("Isolated transport must really fail",offline)
+  }
+  ui.activityRule.scenario.recreate()
+  ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
+  ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357");pinSubmit()
+  ui.waitUntil(60000){ui.onAllNodesWithText("GRILLAD — Hors ligne").fetchSemanticsNodes().isNotEmpty()}
+  ui.onNodeWithText("Ventes",substring=false).performScrollTo().performClick()
+  ui.onNodeWithText("Native CI",substring=false).performScrollTo().performClick()
+  ui.onNode(hasSetTextAction() and hasText("Quantité du lot")).performScrollTo().performTextInput("1")
+  ui.onNode(hasSetTextAction() and hasText("Montant net déclaré du lot")).performScrollTo().performTextInput("1000")
+  ui.onNodeWithText("Ajouter au lot",substring=false).performScrollTo().performClick()
+  ui.onNodeWithText("Enregistrer le brouillon local",substring=false).performScrollTo().performClick()
+  ui.waitUntil(10000){ui.onAllNodesWithText("Lot chiffré enregistré. En attente de confirmation serveur.").fetchSemanticsNodes().isNotEmpty()}
+  val user=seller.getString("id")
+  val stored=GrilladUncertainJournal(context);assertEquals(1,stored.count(user))
+  val savedEvent=checkNotNull(stored.read(user)).getString("event")
+  ui.activityRule.scenario.recreate()
+  ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
+  ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357");pinSubmit()
+  ui.waitUntil(60000){ui.onAllNodesWithText("GRILLAD — Hors ligne").fetchSemanticsNodes().isNotEmpty()}
+  assertEquals(savedEvent,checkNotNull(GrilladUncertainJournal(context).read(user)).getString("event"))
+  stage("OFFLINE_RESTORE")
+  runBlocking {
+   var online=false
+   for(i in 0 until 20){
+    val error=runCatching{api.call(obj("action" to "workspace"))}.exceptionOrNull()
+    if(error is GrilladApiError&&error.status==401){online=true;break}
+    kotlinx.coroutines.delay(500)
+   }
+   assertTrue("Isolated transport restored",online)
+  }
+  ui.onNodeWithText("Reconnexion et vérification",substring=false).performScrollTo().performClick()
+  readyText("Vérifier la même requête")
+  ui.onNodeWithText("Vérifier la même requête",substring=false).performClick()
+  ui.waitUntil(60000){GrilladUncertainJournal(context).count(user)==0}
+  runBlocking {
+   val owner=accounts.getJSONObject("owner")
+   val session=api.call(obj("action" to "login","phone" to owner.getString("phone"),"password" to owner.getString("password"),"installation" to id(),"platform" to "android")) as JSONObject
+   try{val final=api.call(obj("action" to "snapshot","org" to org,"site" to site,"from" to dayKey(),"to" to dayKey()),session.getString("access")) as JSONObject;assertEquals(3000L,final.getJSONObject("finance").getLong("ca"))}
+   finally{api.call(obj("action" to "logout"),session.getString("access"))}
+  }
+  stage("OFFLINE_UI_SYNC_PASS")
  }
 }
