@@ -139,3 +139,33 @@ main.bootik-public[data-public-theme=dark]{--access-panel:rgba(15,27,44,.20)}
 @media(max-width:480px){.bootik-public .bootik-access-panel{padding:16px 18px;max-width:320px}.bootik-public .bootik-access-panel :is(input,select){min-height:48px}}
 @media(prefers-reduced-transparency:reduce){.bootik-public .bootik-access-panel{background:#fff;backdrop-filter:none}.bootik-public[data-public-theme=dark] .bootik-access-panel{background:#17283c}}
 @supports not (backdrop-filter:blur(36px)){.bootik-public .bootik-access-panel{background:#fff}.bootik-public[data-public-theme=dark] .bootik-access-panel{background:#17283c}}
+
+/* Responsive closure: preserve usable controls at 320px, tablet and desktop. */
+.bootik-workspace :is(article,section,form,fieldset,label,.grid,.tiles){min-inline-size:0;max-inline-size:100%}
+.bootik-workspace :is(input,select,textarea,button){max-inline-size:100%;min-inline-size:0}
+.bootik-workspace textarea{width:100%;font:inherit;min-height:88px;resize:vertical}
+.bootik-workspace button{white-space:normal;overflow-wrap:anywhere}
+.bootik-workspace :is(pre,table){max-inline-size:100%}
+.bootik-workspace table{display:block;overflow-x:auto;overscroll-behavior-inline:contain}
+.bootik-workspace pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.bootik-workspace img{max-inline-size:100%}
+.bootik-workspace .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.bootik-workspace-context label{min-inline-size:0;max-inline-size:100%}
+.bootik-public .bootik-text-action{min-height:44px}
+@media(max-width:560px){
+ .bootik-workspace-header{padding:12px 14px}
+ .bootik-workspace-context{flex:1 1 100%;justify-content:flex-start}
+ .bootik-workspace-context label{flex:1}
+ .bootik-workspace-context select{width:100%;max-width:100%}
+ .bootik-workspace-content{padding:12px}
+ .bootik-workspace :is(input,select,textarea){font-size:16px}
+ .bootik-workspace article{padding:12px}
+ .bootik-public .bootik-access-panel :is(input,select){font-size:16px}
+}
+@media(max-width:360px){
+ .bootik-public-center{padding-inline:10px}
+ .bootik-public .bootik-access-panel{padding-inline:12px;min-width:0}
+ .bootik-public .bootik-plan-profiles{grid-template-columns:minmax(0,1fr)}
+ .bootik-public .bootik-public-footer{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);padding-inline:8px}
+ .bootik-public .bootik-public-footer img{max-width:100%}
+}
