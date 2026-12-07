@@ -1,0 +1,131 @@
+name: ZIPPLE — common startup qualification
+on:
+  push:
+    branches: [work/zipple-uniform-startup-20261207]
+    paths: ['.github/workflows/zipple-uniform-startup.yml']
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.materialize.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Materialize only verified official PNGs
+        id: materialize
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --depth=1 origin work/loyable-offline-responsive-20261207
+          git show FETCH_HEAD:apps/web/loyable/public/naxa-sticker-logo.png > "$RUNNER_TEMP/naxa-logo.png"
+          python -m pip install Pillow==11.3.0
+          python docs/apps/zipple/n1/prepare-startup-logos.py "$RUNNER_TEMP/naxa-logo.png"
+          git add apps/web/zipple/public/naxa-startup-brand.png apps/web/zipple/public/zipple-startup-logo.png apps/android/zipple/src/main/res/drawable-nodpi/naxa_startup_brand.png apps/android/zipple/src/main/res/drawable-nodpi/zipple_startup_logo.png
+          git config user.name 'NAXA Startup qualification'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'build(zipple): materialize exact official startup PNG assets [CF-Pages-Skip]'
+          git push origin HEAD:refs/heads/work/zipple-uniform-startup-20261207
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  web:
+    needs: assets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.assets.outputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node docs/apps/zipple/n1/prepare-ci-npm.mjs web
+      - run: node --test docs/apps/zipple/n1/session.test.mjs docs/apps/zipple/n1/pages-session.test.mjs docs/apps/zipple/n1/auth-boundary.test.mjs
+      - run: bash docs/apps/zipple/n1/ci-npm-install.sh workspace @famille/zipple-web
+      - run: npm run build --workspace @famille/zipple-web
+      - name: Verify the real startup and reduced-motion path
+        run: |
+          set -euo pipefail
+          bash docs/apps/zipple/n1/ci-npm-install.sh tools playwright@1.51.1 fake-indexeddb@6.0.0
+          node "$RUNNER_TEMP/zipple-ci-tools/node_modules/playwright/cli.js" install --with-deps chromium
+          (cd apps/web/zipple && npx --no-install vite preview --host 127.0.0.1 --port 4173) > /tmp/zipple-startup.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          const {chromium}=await import(process.env.RUNNER_TEMP+'/zipple-ci-tools/node_modules/playwright/index.mjs');
+          const browser=await chromium.launch();
+          try{
+            const context=await browser.newContext({viewport:{width:390,height:844}});
+            const page=await context.newPage();
+            const requested=[];
+            page.on('request',r=>requested.push(r.url()));
+            await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+            const overlay=page.locator('.naxa-startup');
+            await overlay.waitFor({state:'attached',timeout:2500});
+            assert.equal(await overlay.locator('img').count(),2);
+            assert.deepEqual(await overlay.locator('img').evaluateAll(xs=>xs.map(x=>new URL(x.src).pathname)),['/naxa-startup-brand.png','/zipple-startup-logo.png']);
+            assert.equal(await overlay.evaluate(e=>getComputedStyle(e).animationName),'naxa-startup-exit');
+            assert.equal(await page.locator('.zipple-splash').count(),0);
+            await overlay.waitFor({state:'detached',timeout:3000});
+            assert.ok(await page.getByLabel('Identifiant').isVisible());
+            assert.ok(!requested.some(x=>x.includes('zipple-startup.mp4')));
+            await context.close();
+            const reduced=await browser.newContext({reducedMotion:'reduce'});
+            const p=await reduced.newPage();
+            await p.goto('http://127.0.0.1:4173/');
+            assert.equal(await p.locator('.naxa-startup').count(),0);
+            assert.ok(await p.getByLabel('Identifiant').isVisible());
+            await reduced.close();
+            console.log('ZIPPLE_COMMON_FADE_AND_REDUCED_MOTION_PASS');
+          }finally{await browser.close()}
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zipple-startup-web-qualified
+          path: apps/web/zipple/dist/
+          if-no-files-found: error
+          retention-days: 7
+  android:
+    needs: assets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.assets.outputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build connected Android candidate
+        run: bash docs/apps/zipple/n1/gradle-ci-retry.sh --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:testDebugUnitTest :zipple:assembleDebug -PZIPPLE_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1 -PZIPPLE_BUSINESS_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
+      - name: Verify APK
+        run: |
+          set -euo pipefail
+          apk=apps/android/zipple/build/outputs/apk/debug/zipple-debug.apk
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "package: name='cm.naxa.zipple'"
+          mkdir download
+          cp "$apk" download/ZIPPLE-startup-test.apk
+          (cd download && sha256sum ZIPPLE-startup-test.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zipple-startup-android-test
+          path: download/
+          if-no-files-found: error
+          retention-days: 7
