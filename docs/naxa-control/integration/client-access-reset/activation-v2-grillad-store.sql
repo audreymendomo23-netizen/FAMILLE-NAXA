@@ -82,7 +82,7 @@ declare r naxa_control_private.activation_v2%rowtype;
 begin
  perform pg_advisory_xact_lock(hashtextextended('control-public-login:grillad',0));
  select * into r from naxa_control_private.activation_v2 where app_code='grillad' and operation=p_operation for update;
- if not found or r.state not in ('rotating','review') or grillad_private.first_use_context(r.user_id,r.provision_id)->>'state' is distinct from 'complete' or not exists(select 1 from auth.users u where u.id=r.user_id and u.raw_app_meta_data->'must_change_password'='false'::jsonb and u.raw_app_meta_data->>'grillad_first_use_attempt'=p_operation::text) then return false;end if;
+ if not found or r.state not in ('rotating','review') or grillad_private.first_use_context(r.user_id,r.provision_id)->>'state' is distinct from 'complete' or grillad_private.first_use_context(r.user_id,r.provision_id)->>'attempt' is distinct from p_operation::text or not exists(select 1 from auth.users u where u.id=r.user_id and u.raw_app_meta_data->'must_change_password'='false'::jsonb and u.raw_app_meta_data->>'grillad_first_use_attempt'=p_operation::text) then return false;end if;
  if r.next_identifier<>r.identifier then
   insert into naxa_control_private.activation_v2_alias_reservations values('grillad',r.identifier,r.user_id,true);
   update naxa_control_private.client_login_aliases set public_login=r.next_identifier where app_code=r.app_code and user_id=r.user_id and public_login=r.identifier;
