@@ -85,6 +85,8 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_billing_v1.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_collection_receiver_v1.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_collection_receiver_assertions.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_collection_admin_v1.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_collection_admin_assertions.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_billing_assertions.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_ba_ledger_v1.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_ba_commissions_read_v2.sql
