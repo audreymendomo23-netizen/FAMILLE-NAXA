@@ -16,6 +16,7 @@ jobs:
           node-version: '22'
       - run: node apps/naxa360/domain/domain.test.mjs
       - run: node apps/naxa360/crm/customer-workflow.test.mjs
+      - run: node apps/naxa360/collect/collect-queue.test.mjs
   postgres-reference:
     runs-on: ubuntu-latest
     services:
