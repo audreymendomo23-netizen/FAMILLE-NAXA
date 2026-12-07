@@ -49,8 +49,14 @@
       "bulk": "B1",
       "title": "Offline prolongé et révocation des droits",
       "workflow": "replay-isolated",
-      "status": "partial",
-      "acceptance": "Déconnexion, perte de reçu, replay identique, scope B/C et droit révoqué ; compléter coupure longue et cache subordonné."
+      "status": "replay",
+      "acceptance": "Déconnexion, perte de reçu, replay identique, scope B/C et droit révoqué ; coupure réelle de 360 s sans écriture anticipée, reçu durable unique, cache chiffré du subordonné suspendu, JWT et reconnexion révoqués, aucun rejeu ni divulgation inter-membre ; périmètre Chromium/GoTrue/PostgreSQL isolé.",
+      "scopeReview": {
+        "reviewedCommit": "515ea5ea4f8a8768f16d6cffe0e6e57b7956390a",
+        "replayRun": 47721863164,
+        "replayJob": 146311106072,
+        "review": "All five existing isolated B1-04 acceptance conditions evidenced in terminal replay, including long outage and subordinate encrypted cache suspension. Require all five explicit markers on exact next SHA. No claim of physical/native or hosted qualification; B1-03/06/07 unchanged."
+      }
     },
     {
       "id": "B1-05",

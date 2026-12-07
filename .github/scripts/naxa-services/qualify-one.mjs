@@ -106,7 +106,9 @@ const evidence={
       "markers": [
         "PASS real offline customer creation",
         "PASS real offline recovery after durable commit",
-        "PASS real offline scope proof B/C"
+        "PASS real offline scope proof B/C",
+        "PASS B1_LONG_OUTAGE_REAL_UI_PASS actual 360s offline, no early write, exactly-one durable receipt",
+        "PASS B1_SUBORDINATE_REAL_CACHE_SUSPENSION_PASS real Auth, encrypted queue, revoked JWT and login, no replay or cross-member UI disclosure"
       ]
     }
   ],
