@@ -44,3 +44,18 @@ begin
  update bootik.bk_payment_intents set state='confirmed',paid_period_id=p where id=p_intent;
  return p;
 end $$;
+
+-- Contract doubles for recovery of already confirmed native transactions.
+create schema famille_core;
+create schema grillad_private;
+create table public.ns_subscription_intents(id uuid primary key,org_id uuid,created_at timestamptz,status text,channel text,amount_xaf bigint,transaction_reference text,payer_number text,destination_reference text,merchant_code text,payer_sha256 text,confirmed_at timestamptz,receipt_number text,period_start date,period_end_exclusive date);
+create table public.ns_subscription_credit_proofs(id uuid primary key,intent_id uuid,channel text,transaction_reference text,amount_xaf bigint,payer_number text,destination_reference text,payload_sha256 text,occurred_at timestamptz);
+create table public.ns_subscriptions(org_id uuid primary key,period_end_exclusive date);
+create table famille_core.payment_intents(id uuid primary key,subscription_id uuid,created_at timestamptz,channel text,expected_amount_fcfa bigint,currency text,status text);
+create table famille_core.subscriptions(id uuid primary key,organization_id uuid,app_id uuid,starts_at timestamptz,ends_at timestamptz);
+create table famille_core.applications(id uuid primary key,code text);
+create table famille_core.payment_matches(id uuid primary key,payment_intent_id uuid,status text,provider text,transaction_reference text,amount_fcfa bigint,verified_by uuid,occurred_at timestamptz);
+create table grillad_private.renewal_payment_links(request_id uuid,intent_id uuid,evidence_hash text);
+create table grillad_private.central_requests(id uuid primary key,org uuid,actor uuid,resolution text,status text,kind text);
+create table grillad_private.subscription_intent_destinations(intent uuid,channel text,reference text);
+create table grillad_private.subscription_proofs(intent uuid,level smallint,actor uuid,channel text,reference text,normalized_reference text,amount bigint,payer_tail text,destination text,occurred_at timestamptz,evidence_hash text);
