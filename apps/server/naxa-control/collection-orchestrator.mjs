@@ -66,3 +66,13 @@ export async function processVerifiedCredit({store,adapters,session,intentId,evi
  if(!['first_activation_effective','renewal_confirmed'].includes(result.state))return result;
  return store.finalizeSubscription({intent,paymentKey,result});
 }
+
+export async function ingestReceiverSms({store,parseSms,deviceSession,messageId,provider,body,senderId}){
+ if(!validId(messageId)||!['orange_money','mtn_momo'].includes(provider)||typeof body!=='string'||body.length<12||body.length>8000)throw Error('INVALID_SMS');
+ const receiver=await store.authorizeReceiverDevice(deviceSession,provider);
+ if(!validId(receiver?.id)||!validId(receiver?.receiverId)||receiver.active!==true)throw Error('RECEIVER_FORBIDDEN');
+ // Existing NAXA+ parser supplied by the runtime; parsed SMS is not financial proof.
+ const candidate=await parseSms(body,provider,senderId);
+ if(!candidate||candidate.direction!=='merchant_credit'||candidate.success!==true)return {state:'ignored'};
+ return store.saveSmsCandidate({deviceId:receiver.id,receiverId:receiver.receiverId,messageId,provider,candidate,status:'pending_independent_verification'});
+}
