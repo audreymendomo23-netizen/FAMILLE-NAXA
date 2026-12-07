@@ -84,6 +84,7 @@ create table naxa_control_private.operator_app_scopes(user_id uuid,app_id uuid,r
 create table naxa_control_private.operator_territories(user_id uuid,region_code text,territory text);
 create function naxa_control_private.operator_role() returns text language sql stable security definer set search_path=pg_catalog as $$select role_code from naxa_control_private.operators where user_id=auth.uid() and active$$;
 insert into naxa_control_private.operators values ('b1000000-0000-0000-0000-000000000004','administrator',true),('b1000000-0000-0000-0000-000000000003','support',true);
+alter table auth.users add column if not exists raw_app_meta_data jsonb not null default '{}'::jsonb;
 update auth.users set raw_app_meta_data='{"app_code":"naxa-control"}'::jsonb where id in ('b1000000-0000-0000-0000-000000000003','b1000000-0000-0000-0000-000000000004');
 insert into naxa_control_private.operator_app_scopes select 'b1000000-0000-0000-0000-000000000003',id,null from famille_core.applications where code='grillad';
 insert into naxa_control_private.operator_territories values ('b1000000-0000-0000-0000-000000000003','ALL',null);
