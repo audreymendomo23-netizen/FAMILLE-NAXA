@@ -1,4 +1,4 @@
-name: GRILLAD — targeted real team assignment and offline replay qualification
+name: GRILLAD — targeted remaining reports, Connect, security and notices
 on:
   push:
     branches: [work/grillad-foundation-20261127]
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [team-assignment, resilience]
+        suite: [zipple, zipple-mobile, security, push, push-worker]
     env:
       GRILLAD_LOCAL_TEAM_FIXTURE: ${{ matrix.suite == 'team-assignment' && '1' || '0' }}
     runs-on: ubuntu-24.04
@@ -63,3 +63,23 @@ jobs:
           rm -f "$RUNNER_TEMP/grillad-local.env" "$RUNNER_TEMP/grillad-real-accounts.json"
           test ! -e "$RUNNER_TEMP/grillad-real-accounts.json" && test ! -e "$RUNNER_TEMP/grillad-local.env"
           echo 'PASS: isolated stack and credential files removed'
+
+  report-pending:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --workspace @famille/grillad-web --include-workspace-root=false --ignore-scripts
+      - run: npx --workspace @famille/grillad-web playwright install --with-deps chromium
+      - name: Qualify pending report on existing connected browser fixture
+        env:
+          VITE_GRILLAD_API_URL: https://grillad-fixture.supabase.co/functions/v1/grillad
+          VITE_GRILLAD_PUBLIC_KEY: sb_publishable_fixture
+        run: |
+          node scripts/grillad/cloudflare-pages-build.mjs
+          npm exec --workspace @famille/grillad-web -- playwright test --config playwright.connected.config.ts business.spec.ts --grep 'REC-22'
