@@ -18,8 +18,19 @@ import java.util.UUID
  suspend fun op(name:String,input:JSONObject=JSONObject())=withContext(Dispatchers.IO){api.property(s,name,input)}
  fun unpack(data:JSONObject):List<JSONObject>{val a=data.getJSONArray("rows");return (0 until a.length()).map{a.getJSONObject(it)}}
  fun run(action:suspend ()->Unit){busy=true;error=false;scope.launch{try{action()}catch(e:CancellationException){throw e}catch(e:Exception){error=true;reports=emptyList()}finally{busy=false}}}
+ var loaded by remember{mutableStateOf(false)}
+ fun refresh(){if(!busy)run{rows=unpack(op("n5_dossiers"));loaded=true;if(rows.none{it.getString("lease_id")==selected}){selected="";reports=emptyList()}}}
+ LaunchedEffect(s.access){refresh()}
  Text(t[0],style=MaterialTheme.typography.titleLarge)
- Button(enabled=!busy,onClick={run{rows=unpack(op("n5_dossiers"));if(rows.none{it.getString("lease_id")==selected}){selected="";reports=emptyList()}}},modifier=Modifier.testTag("n5-refresh")){Text(t[1])}
+ Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.secondaryContainer){
+  Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+   Text(when(locale){"en"->"Rental records";"ar"->"الملفات الإيجارية";"ff-CM"->"Fiilde am";else->"Dossiers accessibles"},style=MaterialTheme.typography.labelLarge)
+   Text(if(loaded&&!error)rows.size.toString() else "—",style=MaterialTheme.typography.headlineLarge)
+   if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+   if(loaded&&!error&&rows.isEmpty())Text(when(locale){"en"->"No rental record";"ar"->"لا توجد ملفات إيجارية";"ff-CM"->"Alaa fiilde";else->"Aucun dossier locatif"})
+  }
+ }
+ Button(enabled=!busy,onClick={refresh()},modifier=Modifier.testTag("n5-refresh")){Text(t[1])}
  for(row in rows){val id=row.getString("lease_id");TextButton(enabled=!busy,onClick={selected=id;reports=emptyList();title="";description="";pending="";pendingKey=""},modifier=Modifier.testTag("n5-lease-"+id)){Text(row.getString("landlord")+" — "+row.getString("unit")+" — "+row.getString("starts_on")+" / "+row.getString("ends_on"))}}
  if(selected.isNotEmpty()){
   Button(enabled=!busy,onClick={run{reports=unpack(op("n5_maintenance_list",JSONObject().put("lease_id",selected)))}}){Text(t[2])}
