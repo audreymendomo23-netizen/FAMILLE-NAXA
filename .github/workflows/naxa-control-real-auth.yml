@@ -89,6 +89,7 @@ jobs:
           done
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema'"
           sleep 3
+          node supabase/local-tests/naxa_control_staff_hosted_delta_replay.mjs
           node supabase/local-tests/naxa_control_real_auth.mjs
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_password_lifecycle_v5.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_staff_planned_v6.sql
