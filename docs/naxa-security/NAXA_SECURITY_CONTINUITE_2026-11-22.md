@@ -896,3 +896,7 @@ Sur c1b144b : responsive/natif 47720245860 2/2 SUCCESS, journal Android 14630599
 
 ### 7 décembre 2026 — clôture CI du routage natif et suivi des anomalies B5.10
 Candidat c1b144b : 47720245831 11/11, 47720245862 6/6, 47720245861 4/4, 47720245860 2/2, total 23/23 SUCCESS terminal. Groupé 47720245855 3 SUCCESS/1 FAILURE, journal 146305993302 confirme :zipple:compileDebugKotlin (références WorkManager non résolues), hors mandat. Candidat fc4c2ae : responsive/natif 47720689289 2/2, DB 47720689320 1/1, Chromium 47720689303 1/1 SUCCESS ; contrats 47720689427 6 QUEUED, recettes 47720689312 11 QUEUED, total 4 SUCCESS/17 QUEUED sur 21 recensés. Réutilisation bilan et anomalies B5.10 confirmée par Chromium antérieur ; le routage natif et les tests généraux passent, sans revendiquer un E2E natif spécifique. Aucun nouveau code ou rejeu SECURITY dans cette passe. Physique, hébergé et raccordements restants ouverts, aucune migration ni production.
+
+
+### 7 décembre 2026 — qualification terminale du raccordement ERP existant
+Candidat fc4c2ae : responsive/natif 47720689289 2/2, DB 47720689320 1/1, Chromium 47720689303 1/1, contrats 47720689427 6/6, recettes 47720689312 11/11, total 21/21 SUCCESS au contrôle exhaustif. Les preuves de présence et historique des anomalies B5.10 restent des preuves Chromium avec fixture ; build et recettes natives générales réussis, parcours UI natif B5.10 spécifique non démontré, ni qualification physique/hébergée. Conservation du socle existant, aucun nouveau code ni rejeu SECURITY dans cette passe. Aucune migration ni production.
