@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {chromium} from "playwright";
+const origin="http://127.0.0.1:4173";
+const moduleSource=await readFile(new URL("../../../apps/web/loyable/src/private-draft.mjs",import.meta.url),"utf8");
+const browser=await chromium.launch({headless:true});
+try{
+ const cx=await browser.newContext();
+ await cx.route(origin+"/__loyable_queue_test",r=>r.fulfill({contentType:"text/html",body:"<!doctype html><title>LOYABLE synthetic qualification</title>"}));
+ await cx.route(origin+"/__loyable_queue_module.mjs",r=>r.fulfill({contentType:"text/javascript",body:moduleSource}));
+ const init=async(page)=>{await page.goto(origin+"/__loyable_queue_test");await page.evaluate(async()=>{window.q=await import("/__loyable_queue_module.mjs")})};
+ let page=await cx.newPage();await init(page);
+ const s={role:"tenant",member_id:"fixture-tenant",organization_id:"fixture-org",device_id:"fixture-device",require_password_change:false,discoveryCompleted:true,tourCompleted:true,expires_at:Date.now()+3600000};
+ const p={lease_id:"fixture-lease",title:"Synthetic repair",description:"Synthetic leaking pipe report",category:"plumbing",perceived_urgency:"normal"};
+ await cx.setOffline(true);
+ const event=await page.evaluate(async({s,p})=>window.q.queueMaintenance(s,p),{s,p});
+ assert.ok(event.event_id);assert.equal(event.description,p.description);
+ assert.equal(await page.evaluate(async({s,p})=>(await window.q.queueMaintenance(s,p)).event_id,{s,p}),event.event_id);
+ await assert.rejects(page.evaluate(async({s,p})=>window.q.queueMaintenance(s,{...p,title:"different"}),{s,p}));
+ await cx.setOffline(false);await page.close();page=await cx.newPage();await init(page);
+ assert.equal(await page.evaluate(async(s)=>(await window.q.pendingMaintenance(s)).event_id,s),event.event_id);
+ assert.equal(await page.evaluate(async(s)=>window.q.pendingMaintenance({...s,member_id:"other-tenant"}),s),null);
+ await assert.rejects(page.evaluate(async(s)=>window.q.pendingMaintenance({...s,expires_at:0}),s));
+ const cipher=await page.evaluate(()=>new Promise((resolve,reject)=>{const o=indexedDB.open("loyable-private-draft-v1",1);o.onerror=()=>reject(o.error);o.onsuccess=()=>{const db=o.result,t=db.transaction("records","readonly"),g=t.objectStore("records").getAll();g.onsuccess=()=>resolve(g.result.filter(v=>v?.encrypted).map(v=>({event:v.event_id,plain:new TextDecoder().decode(v.encrypted)})));t.oncomplete=()=>db.close()}}));
+ assert.equal(cipher.length,1);assert.ok(!cipher[0].plain.includes(p.description));
+ await assert.rejects(page.evaluate(async(s)=>window.q.sendPendingMaintenance(s,async()=>({...s,member_id:"other-tenant"}),async()=>{throw Error("must not send")}),s),/scope changed/);
+ await assert.rejects(page.evaluate(async(s)=>window.q.sendPendingMaintenance(s,async()=>s,async()=>{throw Error("connection lost")}),s),/connection lost/);
+ await assert.rejects(page.evaluate(async(s)=>window.q.sendPendingMaintenance(s,async()=>s,async()=>({ok:false})),s),/not acknowledged/);
+ assert.equal(await page.evaluate(async(s)=>(await window.q.pendingMaintenance(s)).event_id,s),event.event_id);
+ const acknowledged=await page.evaluate(async({s,event})=>window.q.sendPendingMaintenance(s,async()=>s,async e=>{if(e.event_id!==event.event_id)throw Error("event changed");return {ok:true,data:{id:"fixture-report",state:"received"}}}),{s,event});
+ assert.equal(acknowledged.id,"fixture-report");assert.equal(await page.evaluate(async(s)=>window.q.pendingMaintenance(s),s),null);
+ console.log("LOYABLE_MAINTENANCE_OUTBOX_PASS: offline save, encrypted storage, reload, account isolation, stable event, no overwrite, failure retained, acknowledged deletion; synthetic transport");
+ await cx.close();
+}finally{await browser.close()}

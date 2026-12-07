@@ -20,3 +20,5 @@ try{for(const width of [360,390,820,1440]){
  console.log("LOYABLE_OFFLINE_WEB_COLD_START_PASS",width);
  }finally{await cx.close()}
 }}finally{await browser.close()}
+
+await import("./maintenance-outbox-browser.mjs");
