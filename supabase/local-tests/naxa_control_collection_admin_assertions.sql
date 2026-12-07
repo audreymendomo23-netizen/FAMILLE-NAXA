@@ -1,0 +1,26 @@
+begin;
+insert into auth.users(id,email) values ('19000000-0000-4000-8000-000000000001','collection-admin@example.invalid'),('19000000-0000-4000-8000-000000000002','collection-finance@example.invalid');
+insert into auth.sessions(id,user_id) values ('29000000-0000-4000-8000-000000000001','19000000-0000-4000-8000-000000000001'),('29000000-0000-4000-8000-000000000002','19000000-0000-4000-8000-000000000002');
+insert into naxa_control_private.operators(user_id,role_code) values ('19000000-0000-4000-8000-000000000001','administrator'),('19000000-0000-4000-8000-000000000002','finance');
+insert into famille_core.organizations(id,legal_name,organization_type) values('39000000-0000-4000-8000-000000000001','Fixture NAXA','fixture');
+insert into naxa_control_private.collection_naxa_binding(receiver_id) values('39000000-0000-4000-8000-000000000001');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','19000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000001"}',true);
+do $$declare v uuid; w uuid; d jsonb;begin
+ v:=public.naxa_control_collection_admin_propose('49000000-0000-4000-8000-000000000001','mtn_momo','merchant','Fixture','699000001','123456');
+ w:=public.naxa_control_collection_admin_propose('49000000-0000-4000-8000-000000000001','mtn_momo','merchant','Fixture','699000001','123456');
+ if v<>w then raise exception 'IDEMPOTENCY_FAILED'; end if;
+ begin perform public.naxa_control_collection_admin_propose('49000000-0000-4000-8000-000000000001','mtn_momo','merchant','Changed','699000001','123456');raise exception 'CONFLICT_ALLOWED';exception when invalid_parameter_value then null;end;
+ perform public.naxa_control_collection_admin_propose('49000000-0000-4000-8000-000000000002','mtn_momo','wallet','Fixture','699000001',null);
+ d:=public.naxa_control_collection_admin_list();
+ if jsonb_array_length(d)<>2 or d->0->>'version'<>'2' or d->0->>'state'<>'pending_verification' then raise exception 'VERSION_FAILED';end if;
+end $$;
+select set_config('request.jwt.claims','{"aal":"aal1","session_id":"29000000-0000-4000-8000-000000000001"}',true);
+do $$begin begin perform public.naxa_control_collection_admin_list();raise exception 'AAL1_ALLOWED';exception when insufficient_privilege then null;end;end $$;
+select set_config('request.jwt.claim.sub','19000000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"29000000-0000-4000-8000-000000000002"}',true);
+do $$begin begin perform public.naxa_control_collection_admin_list();raise exception 'FINANCE_ALLOWED';exception when insufficient_privilege then null;end;end $$;
+reset role;
+do $$begin if exists(select 1 from naxa_control_private.collection_receiver_active) then raise exception 'PROPOSAL_ACTIVATED';end if;end $$;
+rollback;
