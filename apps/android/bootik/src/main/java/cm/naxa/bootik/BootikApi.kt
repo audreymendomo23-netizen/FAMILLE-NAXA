@@ -12,6 +12,7 @@ data class BootikSession(val token:String,val member:String,val organization:Str
  fun permits(site:String,now:Long=System.currentTimeMillis())=lease(now,false)&&sites.any{it.id==site}
  fun permitsOffline(site:String,now:Long=System.currentTimeMillis())=lease(now,true)&&sites.any{it.id==site}
 }
+fun validBootikPassword(value:String):Boolean = value.codePointCount(0,value.length) in 8..64 && value.toByteArray(Charsets.UTF_8).size<=72 && value.any{it in 'a'..'z'} && value.any{it in 'A'..'Z'} && value.any{it in '0'..'9'}
 object BootikAccess {
  fun valid(app:String,member:String,org:String,role:String,sites:List<String>,expiry:Long,now:Long)=
  app=="BOOTIK" && member.isNotBlank() && org.isNotBlank() && role in setOf("promoteur","manager","staff") && sites.isNotEmpty() && sites.all{it.isNotBlank()} && sites.distinct().size==sites.size && expiry>now
@@ -46,7 +47,7 @@ class BootikApi(private val endpoint:String,private val installationId:String=ja
  }
  suspend fun onboarding(session:BootikSession)=request("onboarding-state",JSONObject(),session.token)
  suspend fun onboardingStep(session:BootikSession,payload:JSONObject)=request("onboarding-step",payload,session.token)
- suspend fun changePassword(session:BootikSession,current:String,next:String){require(next.length in 12..128&&current.isNotBlank()&&current!=next);request("change-password",JSONObject().put("current_password",current).put("new_password",next),session.token)}
+ suspend fun changePassword(session:BootikSession,current:String,next:String){require(validBootikPassword(next)&&current.isNotBlank()&&current!=next);request("change-password",JSONObject().put("current_password",current).put("new_password",next),session.token)}
  suspend fun recovery(identifier:String){require(identifier.isNotBlank());request("recovery",JSONObject().put("identifier",identifier.trim()))}
  suspend fun logout(session:BootikSession){request("logout",JSONObject().put("refresh_token",session.refreshToken),session.token)}
  suspend fun forget(token:String){request("logout",JSONObject().put("refresh_token",token))}
