@@ -125,7 +125,7 @@ try{
  await page.emulateMedia({reducedMotion:"reduce"});
  // Screenshots contain only verified test organization views; mask account controls, forms, QR and identifiers.
  // The audited ambient canvas draws only decorative bubbles; keep every other canvas masked.
- const screenshotMask=page.locator('.vp-profile-trigger,.vp-profile-popover,input,textarea,code,[data-testid^=membership-],img[alt*=QR],canvas:not(.vp-ambient-bubbles[aria-hidden="true"]),.vp-membership-row,.vp-profile-avatar');
+ const screenshotMask=page.locator('.vp-profile-trigger,.vp-profile-popover,input,textarea,code,[data-testid^=membership-],img[alt*=QR],canvas:not(.vp-ambient-bubbles[aria-hidden="true"]),.vp-membership-row,.vp-profile-avatar,#vp-profile-identity>p:first-of-type,.vp-profile-photo-preview img,.vp-selfie-video');
  for(const cfg of [{code:"fr",label:"Français",theme:"light",width:360,height:780},{code:"fr",label:"Français",theme:"light",width:820,height:900},{code:"fr",label:"Français",theme:"light",width:1440,height:900},{code:"ar",label:"العربية",theme:"dark",width:360,height:780}]){
   await page.setViewportSize({width:cfg.width,height:cfg.height});await page.getByRole("button",{name:cfg.label,exact:true}).click();await settleTheme(cfg.theme);
   for(const r of routes){

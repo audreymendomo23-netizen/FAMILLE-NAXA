@@ -141,6 +141,13 @@ export async function launchRealBrowserJourney({handler,anonKey,identifier,passw
   await page.getByLabel("Identifiant LOYABLE").fill(ownerIdentifier);await page.getByLabel("Mot de passe",{exact:true}).fill(ownerPassword);await page.getByRole("button",{name:"Se connecter",exact:true}).click();
   await page.getByRole("heading",{name:"Espace propriétaire"}).waitFor();
   await selectOwnerRoute(page,"loyable-assistance");const ownerAssistant=page.getByRole("button",{name:"Ouvrir l’assistant immobilier",exact:true});await ownerAssistant.click();const assistantDialog=page.getByRole("dialog",{name:"Ouvrir l’assistant immobilier",exact:true});await assistantDialog.waitFor();await assistantDialog.getByRole("heading",{name:"Assistant immobilier",exact:true}).waitFor();await page.keyboard.press("Escape");await assistantDialog.waitFor({state:"hidden"});assert.equal(await ownerAssistant.count(),1);console.log("LOYABLE_CAP36_OWNER_FLOATING_BROWSER_PASS");
+  // Narrow document actions: verify real text layout, not just the presence of a CSS rule.
+  const priorDocViewport=page.viewportSize();await page.setViewportSize({width:360,height:844});
+  await selectOwnerRoute(page,"loyable-documents");const documentAction=page.locator(".vp-task-nav").getByRole("button",{name:"Outils documentaires",exact:true});
+  await documentAction.waitFor({state:"visible"});
+  const docLayout=await documentAction.evaluate(el=>{const word="documentaires",node=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.includes(word));if(!node)return null;const i=node.textContent.indexOf(word),range=document.createRange();range.setStart(node,i);range.setEnd(node,i+word.length);const rects=[...range.getClientRects()].filter(r=>r.width>0&&r.height>0),box=el.getBoundingClientRect();return {lines:new Set(rects.map(r=>Math.round(r.top))).size,inside:rects.every(r=>r.left>=box.left-1&&r.right<=box.right+1),height:box.height,overflow:document.documentElement.scrollWidth-innerWidth}});
+  assert.ok(docLayout&&docLayout.lines===1&&docLayout.inside&&docLayout.height>=44&&docLayout.overflow<=2,"Document shortcut label must fit intact at 360 px");console.log("LOYABLE_DOCUMENT_SHORTCUT_WORD_PASS");
+  if(priorDocViewport)await page.setViewportSize(priorDocViewport);
   await selectOwnerRoute(page,"loyable-profile");await page.getByRole("button",{name:"Consulter mon abonnement",exact:true}).click();
   await page.getByText("Logements en gestion : 3",{exact:true}).waitFor();
   await page.getByRole("button",{name:"Préparer le renouvellement",exact:true}).click();

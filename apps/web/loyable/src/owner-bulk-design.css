@@ -91,6 +91,10 @@
  .loyable-shell.owner-private-shell.workspace-shell .ok-content .workspace-zone .b5-fields{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:390px){.loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-metrics{grid-template-columns:minmax(0,1fr)}}
+/* Documents: preserve complete long action labels at narrow widths, without shrinking targets. */
+@media(max-width:390px){
+ .loyable-shell.owner-private-shell.workspace-shell .ok-content[data-owner-route="loyable-documents"] .vp-task-links{grid-template-columns:minmax(0,1fr)}
+}
 @media(prefers-reduced-motion:reduce){
  .loyable-shell.owner-private-shell.workspace-shell .ok-content .vp-task-link{transition:none!important;animation:none!important}
 }
