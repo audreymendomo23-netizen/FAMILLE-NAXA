@@ -170,10 +170,10 @@ private fun b5ActionAllowed(role:String,op:String):Boolean {
  return true
 }
 internal fun b5PageAllowed(role:String,operation:String)=b5Pages.any{role in it.roles&&(operation==it.op||it.actions.any{a->a.op==operation&&b5ActionAllowed(role,a.op)})}
-@Composable internal fun B5Pages(api:LoyableAuth,s:NativeSession,locale:String){
- val en=locale=="en";val pages=b5Pages.filter{s.role in it.roles}.map{p->p.copy(actions=p.actions.filter{b5ActionAllowed(s.role,it.op)})};var selected by remember{mutableStateOf("")}
+@Composable internal fun B5Pages(api:LoyableAuth,s:NativeSession,locale:String,pageIds:Set<String>?=null){
+ val en=locale=="en";val pages=b5Pages.filter{s.role in it.roles&&(pageIds==null||it.id in pageIds)}.map{p->p.copy(actions=p.actions.filter{b5ActionAllowed(s.role,it.op)})};var selected by remember{mutableStateOf("")}
  if(pages.isEmpty())return
- Text(b5Label(locale,"Property services","Services immobiliers"),style=MaterialTheme.typography.titleLarge)
+ if(pageIds==null)Text(b5Label(locale,"Property services","Services immobiliers"),style=MaterialTheme.typography.titleLarge)
  if(locale=="ff-CM")Text("Traduction Fulfulde de ces nouvelles pages à valider.")
  pages.forEach{p->TextButton(onClick={selected=p.id}){Text((b5Label(locale,p.en,p.fr))+(if(selected==p.id)" ✓" else ""))}}
  pages.find{it.id==selected}?.let{p->key(p.id){B5PageBody(api,s,p,locale);if(p.id=="listings"&&s.role=="owner")MarketOwnerPanel(api,s,locale)}}

@@ -93,7 +93,7 @@ class MainActivity:ComponentActivity(){
  var recovery by remember{mutableStateOf(false)}
  var session by remember{mutableStateOf<NativeSession?>(null)}
  var assistantOpen by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(false)}
- val navAnchors=remember(session?.org,session?.member,session?.device,lockGeneration){List(4){BringIntoViewRequester()}}
+ val navAnchors=remember(session?.org,session?.member,session?.device,lockGeneration){List(5){BringIntoViewRequester()}}
  var selectedNav by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
  val roleNav=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
  var busy by remember{mutableStateOf(true)}
@@ -126,6 +126,7 @@ class MainActivity:ComponentActivity(){
  }}
  val entryScroll=rememberScrollState()
  LaunchedEffect(roleNav){if(roleNav)entryScroll.scrollTo(0)}
+ LaunchedEffect(roleNav,landlordFocus,referralFocus){if(roleNav){val target=if(session?.role=="tenant"&&landlordFocus!=null)1 else if(session?.role=="owner"&&referralFocus.isNotBlank())4 else null;if(target!=null){selectedNav=target;navAnchors[target].bringIntoView()}}}
  val colors=if(dark)LoyableDark else LoyableLight
  CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().imePadding().verticalScroll(entryScroll).padding(start=16.dp,end=16.dp,top=20.dp,bottom=if(roleNav)148.dp else if(session?.role=="owner")88.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
  LoyableModule {
@@ -176,7 +177,70 @@ class MainActivity:ComponentActivity(){
  }
  }else{
  if(biometric.available()){var opted by remember(localScope(s)){mutableStateOf(biometric.enabled(localScope(s)))};Row(verticalAlignment=Alignment.CenterVertically){Checkbox(opted,{biometric.set(localScope(s),it);opted=it});Text(if(locale=="en")"Enable biometrics" else if(locale=="ff-CM")"Kisal kaɓirgol" else "Activer la biométrie")}}
- if(s.role!="owner"&&(!s.discoveryCompleted||!s.tourCompleted)){val step=if(s.discoveryCompleted)"tour" else "discovery";Text(f.getValue(step),style=MaterialTheme.typography.titleLarge);Text(f.getValue(if(step=="tour")"tourText" else "discoveryText"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.onboard(s.access,step)};if(session==s)session=if(step=="tour")s.copy(tourCompleted=true)else s.copy(discoveryCompleted=true)}catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue("continue"))}}else{if(roleNav){Column(Modifier.bringIntoViewRequester(navAnchors[0])){LoyableRoleHero(s.role,locale,f.getValue(s.role))}}else LoyableModule{Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,color=colors.primary);Text(tr("login_subtitle"),style=MaterialTheme.typography.bodyMedium)};if(roleNav)key("home:"+localScope(s),lockGeneration){Column(Modifier.bringIntoViewRequester(navAnchors[1])){if(s.role=="owner")LoyableModule{PropertyWorkspace(api,s,locale)}else LoyableModule{TenantDossiers(api,s,locale)}}};key("n6:"+localScope(s),lockGeneration){Column(Modifier.bringIntoViewRequester(navAnchors[3])){LoyableModule{LoyableTransverse(api,s,locale)}}};if(locale=="ar")Text("بعض الشاشات القديمة متاحة حاليًا باللغة الفرنسية.");key("b5:"+localScope(s),lockGeneration){LoyableModule{B5Pages(api,s,locale)}};if(s.role in setOf("owner","tenant","manager"))key("receipt:"+localScope(s),lockGeneration){Column(Modifier.bringIntoViewRequester(navAnchors[2]),verticalArrangement=Arrangement.spacedBy(12.dp)){LoyableModule{ReceiptArchive(api,s,legacyLocale)};LoyableModule{ReceiptHistory(api,s,legacyLocale)}}};if(s.role=="owner")key(localScope(s),lockGeneration){LoyableModule{BillingPanel(api,s,legacyLocale,referralFocus)};LoyableModule{OwnerAccounts(api,s,legacyLocale)};LoyableModule{TenantAccounts(api,s,legacyLocale)};LoyableModule{PropertyDraftPanel(api,s,locale)};LoyableModule{PropertyAdvanced(api,s,legacyLocale)}};if(s.role=="concierge")key("concierge:"+localScope(s),lockGeneration){LoyableModule{SupervisionTaskPanel(api,s,legacyLocale)}};if(s.role=="manager")key("manager:"+localScope(s),lockGeneration){LoyableModule{ManagerPanel(api,s,legacyLocale)}};if(s.role=="associate")key("associate:"+localScope(s),lockGeneration){LoyableModule{AssociatePanel(api,s,legacyLocale)}};if(s.role=="tenant")key(localScope(s),lockGeneration,landlordFocus){TenantMemberships(api,s,legacyLocale,landlordFocus){landlordFocus=null};LoyableModule{PrivateDraftPanel(s,legacyLocale)};LoyableModule{PropertyAdvanced(api,s,legacyLocale)}};if(s.role=="support")key(localScope(s),lockGeneration){SupportAccounts(api,s,legacyLocale){verified->if(session==s){if(rememberMe)vault.save(verified) else vault.clear();session=verified}}}}
+ if(s.role!="owner"&&(!s.discoveryCompleted||!s.tourCompleted)){val step=if(s.discoveryCompleted)"tour" else "discovery";Text(f.getValue(step),style=MaterialTheme.typography.titleLarge);Text(f.getValue(if(step=="tour")"tourText" else "discoveryText"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.onboard(s.access,step)};if(session==s)session=if(step=="tour")s.copy(tourCompleted=true)else s.copy(discoveryCompleted=true)}catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue("continue"))}}else{
+ if(roleNav){
+  val labels=loyableNavLabels(s.role,locale)
+  val owner=s.role=="owner"
+  key("living-home:"+localScope(s),lockGeneration){
+   Column(Modifier.bringIntoViewRequester(navAnchors[0]),verticalArrangement=Arrangement.spacedBy(12.dp)){
+    LoyableRoleHero(s.role,locale,f.getValue(s.role))
+    LoyableModule{LoyableTransverse(api,s,locale,LivingSections.homeTransverse,false)}
+   }
+  }
+  key("living-property:"+localScope(s),lockGeneration){
+   Column(Modifier.bringIntoViewRequester(navAnchors[1]),verticalArrangement=Arrangement.spacedBy(12.dp)){
+    Text(labels[1],style=MaterialTheme.typography.headlineSmall,color=colors.primary)
+    if(owner){
+     LoyableModule{PropertyWorkspace(api,s,locale)}
+     LoyableModule{TenantAccounts(api,s,legacyLocale)}
+     LoyableModule{PropertyDraftPanel(api,s,locale)}
+     LoyableModule{B5Pages(api,s,locale,LivingSections.propertyPages)}
+    }else{
+     LoyableModule{TenantDossiers(api,s,locale)}
+     key(landlordFocus){LoyableModule{TenantMemberships(api,s,legacyLocale,landlordFocus){landlordFocus=null}}}
+     LoyableModule{PrivateDraftPanel(s,legacyLocale)}
+    }
+    LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.propertyAdvanced)}
+    LoyableModule{LoyableTransverse(api,s,locale,LivingSections.propertyTransverse,false)}
+   }
+  }
+  key("living-finance:"+localScope(s),lockGeneration){
+   Column(Modifier.bringIntoViewRequester(navAnchors[2]),verticalArrangement=Arrangement.spacedBy(12.dp)){
+    Text(labels[2],style=MaterialTheme.typography.headlineSmall,color=colors.primary)
+    LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced)}
+    LoyableModule{ReceiptArchive(api,s,legacyLocale)}
+    LoyableModule{ReceiptHistory(api,s,legacyLocale)}
+   }
+  }
+  key("living-services:"+localScope(s),lockGeneration){
+   Column(Modifier.bringIntoViewRequester(navAnchors[3]),verticalArrangement=Arrangement.spacedBy(12.dp)){
+    Text(labels[3],style=MaterialTheme.typography.headlineSmall,color=colors.primary)
+    LoyableModule{B5Pages(api,s,locale,LivingSections.servicePages)}
+    LoyableModule{LoyableTransverse(api,s,locale,LivingSections.serviceTransverse,false)}
+   }
+  }
+  key("living-profile:"+localScope(s),lockGeneration){
+   Column(Modifier.bringIntoViewRequester(navAnchors[4]),verticalArrangement=Arrangement.spacedBy(12.dp)){
+    Text(labels[4],style=MaterialTheme.typography.headlineSmall,color=colors.primary)
+    if(owner){
+     LoyableModule{BillingPanel(api,s,legacyLocale,referralFocus)}
+     LoyableModule{OwnerAccounts(api,s,legacyLocale)}
+    }
+    LoyableModule{LoyableTransverse(api,s,locale,LivingSections.profileTransverse,true)}
+   }
+  }
+ }else{
+  LoyableModule{Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,color=colors.primary);Text(tr("login_subtitle"),style=MaterialTheme.typography.bodyMedium)}
+  key("n6:"+localScope(s),lockGeneration){LoyableModule{LoyableTransverse(api,s,locale)}}
+  key("b5:"+localScope(s),lockGeneration){LoyableModule{B5Pages(api,s,locale)}}
+  if(s.role=="manager")key("receipt:"+localScope(s),lockGeneration){LoyableModule{ReceiptArchive(api,s,legacyLocale)};LoyableModule{ReceiptHistory(api,s,legacyLocale)}}
+  if(s.role=="concierge")key("concierge:"+localScope(s),lockGeneration){LoyableModule{SupervisionTaskPanel(api,s,legacyLocale)}}
+  if(s.role=="manager")key("manager:"+localScope(s),lockGeneration){LoyableModule{ManagerPanel(api,s,legacyLocale)}}
+  if(s.role=="associate")key("associate:"+localScope(s),lockGeneration){LoyableModule{AssociatePanel(api,s,legacyLocale)}}
+  if(s.role=="support")key(localScope(s),lockGeneration){SupportAccounts(api,s,legacyLocale){verified->if(session==s){if(rememberMe)vault.save(verified) else vault.clear();session=verified}}}
+ }
+ if(locale=="ar")Text("بعض الشاشات القديمة متاحة حاليًا باللغة الفرنسية.")
+}
  }
  if(s!=null)TextButton(onClick={if(!busy){busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){runCatching{api.transverse(s,"n6_push_unregister")};vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
  if(message.isNotEmpty())Text(message)
@@ -220,10 +284,10 @@ class MainActivity:ComponentActivity(){
 }
 
 private fun loyableNavLabels(role:String,locale:String):List<String> = when(locale){
- "en"->listOf("Home",if(role=="owner")"Properties" else "My home","Receipts","Services")
- "ar"->listOf("الرئيسية",if(role=="owner")"العقارات" else "مسكني","الإيصالات","الخدمات")
- "ff-CM"->listOf("Jaɓɓorgo",if(role=="owner")"Cuudi" else "Suudu am","Seedeeji","Carwe")
- else->listOf("Accueil",if(role=="owner")"Patrimoine" else "Mon logement","Quittances","Services")
+ "en"->listOf("Home",if(role=="owner")"Properties" else "My home",if(role=="owner")"Finance" else "Rent","Services","Account")
+ "ar"->listOf("الرئيسية",if(role=="owner")"العقارات" else "مسكني",if(role=="owner")"المالية" else "الإيجار","الخدمات","الحساب")
+ "ff-CM"->listOf("Jaɓɓorgo",if(role=="owner")"Cuudi" else "Suudu am","Njoɓdi","Carwe","Konte")
+ else->listOf("Accueil",if(role=="owner")"Patrimoine" else "Mon logement",if(role=="owner")"Finances" else "Loyers","Services","Compte")
 }
 @Composable private fun LoyableRoleHero(role:String,locale:String,title:String){
  var entered by remember(role){mutableStateOf(false)}
@@ -252,6 +316,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
    0->{line(.12f,.48f,.5f,.12f);line(.5f,.12f,.88f,.48f);line(.22f,.43f,.22f,.87f);line(.22f,.87f,.78f,.87f);line(.78f,.87f,.78f,.43f);line(.43f,.87f,.43f,.66f);line(.43f,.66f,.58f,.66f);line(.58f,.66f,.58f,.87f)}
    1->{line(.18f,.87f,.18f,.12f);line(.18f,.12f,.64f,.12f);line(.64f,.12f,.64f,.87f);line(.08f,.87f,.92f,.87f);line(.64f,.44f,.86f,.44f);line(.86f,.44f,.86f,.87f);listOf(.29f,.48f,.67f).forEach{y->line(.32f,y,.48f,y)}}
    2->{line(.24f,.12f,.76f,.12f);line(.76f,.12f,.76f,.88f);line(.76f,.88f,.24f,.88f);line(.24f,.88f,.24f,.12f);listOf(.33f,.5f,.67f).forEach{y->line(.36f,y,.64f,y)}}
+   4->{drawCircle(color,radius=w*.16f,center=Offset(w*.5f,h*.28f),style=androidx.compose.ui.graphics.drawscope.Stroke(width=stroke));line(.2f,.86f,.2f,.7f);line(.2f,.7f,.5f,.56f);line(.5f,.56f,.8f,.7f);line(.8f,.7f,.8f,.86f);line(.2f,.86f,.8f,.86f)}
    else->{listOf(.24f,.5f,.76f).forEach{y->drawCircle(color,radius=stroke,center=Offset(w*.2f,h*y));line(.35f,y,.85f,y)}}
   }
  }
