@@ -57,7 +57,7 @@ begin
 end $$;
 revoke all on function naxa_control_private.collection_active_guard() from public,anon,authenticated,service_role;
 create trigger collection_active_guard before insert or update on naxa_control_private.collection_receiver_active for each row execute function naxa_control_private.collection_active_guard();
-create function naxa_control_private.collection_event_guard() returns trigger language plpgsql set search_path=pg_catalog as $
+create function naxa_control_private.collection_event_guard() returns trigger language plpgsql set search_path=pg_catalog as $$
 begin
  perform 1 from naxa_control_private.collection_receiver_versions where id=new.version_id for update;
  if new.action in ('disabled','rejected') and exists(select 1 from naxa_control_private.collection_receiver_active a where a.version_id=new.version_id) then
@@ -67,7 +67,7 @@ begin
  raise exception 'COLLECTION_ACTIVE_POINTER_REQUIRED';
  end if;
  return new;
-end $;
+end $$;
 revoke all on function naxa_control_private.collection_event_guard() from public,anon,authenticated,service_role;
 create trigger collection_event_guard before insert on naxa_control_private.collection_receiver_events for each row execute function naxa_control_private.collection_event_guard();
 commit;
