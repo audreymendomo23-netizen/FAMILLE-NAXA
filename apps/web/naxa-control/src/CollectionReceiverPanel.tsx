@@ -4,7 +4,7 @@ export default function CollectionReceiverPanel({api,token}:any){
  const [provider,P]=useState('orange_money'),[mode,D]=useState('merchant'),[beneficiary,N]=useState(''),[phone,T]=useState(''),[merchant,C]=useState('');
  const [cancelId,SetCancelId]=useState(''),[reason,SetReason]=useState('');
  const generation=useRef(0),lock=useRef(false),retry=useRef<{key:string,id:string}|null>(null);
- useEffect(()=>{const g=++generation.current;R(null);M('');retry.current=null;lock.current=false;B(false);void api.collectionAdminList(token).then((x:any)=>{if(g===generation.current&&Array.isArray(x))R(x)}).catch(()=>{if(g===generation.current)M('Configuration indisponible. Vérifiez vos droits d’accès ou contactez l’assistance.')});return()=>{generation.current++}},[api,token]);
+ useEffect(()=>{const g=++generation.current;R(null);M('');SetCancelId('');SetReason('');N('');T('');C('');retry.current=null;lock.current=false;B(false);void api.collectionAdminList(token).then((x:any)=>{if(g===generation.current&&Array.isArray(x))R(x)}).catch(()=>{if(g===generation.current)M('Configuration indisponible. Vérifiez vos droits d’accès ou contactez l’assistance.')});return()=>{generation.current++}},[api,token]);
  async function submit(e:React.FormEvent){e.preventDefault();if(lock.current||!rows||!beneficiary.trim()||!/^6\d{8}$/.test(phone)||(mode==='merchant'&&!/^\d{6}$/.test(merchant)))return;
  const payload={p_provider:provider,p_mode:mode,p_beneficiary:beneficiary.trim(),p_phone:phone,p_merchant_code:mode==='merchant'?merchant:null};const key=JSON.stringify(payload);
  if(retry.current?.key!==key)retry.current={key,id:crypto.randomUUID()};
