@@ -29,8 +29,9 @@ private fun eventId()=UUID.randomUUID().toString()
  TextButton(onClick={open=!open}){Text(t[2])};if(open){OutlinedTextField(q,{q=it},label={Text(t[16])},modifier=Modifier.fillMaxWidth())
  faqRows.filter{q.isBlank()||(it[1+idx*2]+" "+it[2+idx*2]).contains(q,true)}.forEach{r->var show by remember(r[0]){mutableStateOf(false)};TextButton(onClick={show=!show}){Text(r[1+idx*2])};if(show)Text(r[2+idx*2])}}
 }
-@Composable internal fun LoyableTransverse(api:LoyableAuth,s:NativeSession,locale:String,tabIds:Set<String>?=null,showLocaleSetting:Boolean=true){
+@Composable internal fun LoyableTransverse(api:LoyableAuth,s:NativeSession,locale:String,tabIds:Set<String>?=null,showLocaleSetting:Boolean=true,notificationEpoch:Int=0){
  val t=words.getValue(locale);val scope=rememberCoroutineScope();var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf("")};var tab by remember{mutableStateOf("")}
+ LaunchedEffect(notificationEpoch){if(notificationEpoch>0&&(tabIds==null||"notifications" in tabIds))tab="notifications"}
  suspend fun call(op:String,input:JSONObject=JSONObject())=withContext(Dispatchers.IO){if(op.startsWith("n5_"))api.b5Page(s,op,input)else api.transverse(s,op,input)}
  fun run(block:suspend ()->Unit){if(busy)return;busy=true;error="";scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){error=t[7]}finally{busy=false}}}
  val tabs=mutableListOf("notifications" to t[0],"support" to t[1],"faq" to t[2]);if(s.role in setOf("owner","manager","concierge"))tabs.add("security" to t[3]);if(s.role in setOf("tenant","owner","manager","concierge","publisher","support"))tabs.add("archive" to t[21])

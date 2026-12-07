@@ -55,3 +55,5 @@ Mandat fondateur : refonte Android native exclusivement, bailleur et locataire, 
 - CI 47900245849 startup_failure sans job ; qualification obligatoire.
 
 - Passe typographie : fichiers variables originaux Google Fonts intégrés à la branche : Plus Jakarta Sans SHA blob `0cb13a998ed525ba226d911b10d6c4c4f923a961` (400/600/700), Inter `047c92f6e2212473dc436020afed689527076d44` (400/500), licences OFL incluses, chiffres tabulaires demandés. Police arabe historique conservée, pas de téléchargement au lancement. Qualification compilation et couverture glyphes FF/AR à effectuer.
+
+- Passe icônes : Material Symbols Rounded 400 issus du dépôt officiel google/material-design-icons, conversion SVG en VectorDrawable, contours et remplissage selon état (menu, cloche, accueil, clé, portefeuille, services et compte). Cloche reliée au panneau existant de notifications, aucun compteur fictif. Licence Apache 2.0 incluse. Qualification requise.
