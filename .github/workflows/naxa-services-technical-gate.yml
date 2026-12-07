@@ -12,6 +12,7 @@ on:
       - 'apps/android/naxa-services-beneficiary/**'
       - 'apps/web/naxa-services/**'
       - 'packages/core-android/**'
+      - 'packages/media-core/naxa-services-*.mjs'
       - 'packages/billing-core/**'
       - 'packages/finance-core/**'
       - 'packages/offline-web/**'
@@ -64,6 +65,7 @@ on:
       - "apps/android/naxa-services-beneficiary/**"
       - "apps/web/naxa-services/**"
       - "packages/core-android/**"
+      - "packages/media-core/naxa-services-*.mjs"
       - "supabase/functions/naxa-services-auth/**"
       - "supabase/functions/naxa-services-referrals/**"
       - "supabase/functions/naxa-services-customer-promotions/**"
