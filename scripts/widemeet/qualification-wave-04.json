@@ -357,7 +357,12 @@
       "bulk": "B4",
       "kind": "recipe",
       "description": "Clôture manuelle/temporisée, refus après échéance, modification selon politique.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "actual editable nominative survey preserves secrecy until closure"
+        }
+      ],
       "complete": false
     },
     {
@@ -365,7 +370,16 @@
       "bulk": "B4",
       "kind": "recipe",
       "description": "Anonymat et visibilité, compte agrégé exact et aucun nom exposé.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "real duration extension and delayed anonymous multiple choice survey"
+        },
+        {
+          "suite": "replay",
+          "marker": "B4 targeted ten point survey and transparent denominator"
+        }
+      ],
       "complete": false
     },
     {

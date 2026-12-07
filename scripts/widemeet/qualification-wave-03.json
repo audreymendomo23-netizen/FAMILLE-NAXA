@@ -246,7 +246,12 @@
       "bulk": "B4",
       "kind": "recipe",
       "description": "Périodes calendrier Douala quotidien/hebdo/mois/trimestre/année, frontières et fuseaux.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B4 actual calendar statistics and scope"
+        }
+      ],
       "complete": false
     },
     {
@@ -267,7 +272,12 @@
       "bulk": "B4",
       "kind": "recipe",
       "description": "Dimensions employé/manager/équipe/service/site/entreprise, relations autorisées et absence de faux rattachement.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "B4 actual calendar statistics and scope"
+        }
+      ],
       "complete": false
     },
     {
@@ -292,7 +302,12 @@
       "bulk": "B4",
       "kind": "recipe",
       "description": "Graphiques, filtres, historique, recherche, consolidation/export et parité Web/Android/PWA.",
-      "markers": [],
+      "markers": [
+        {
+          "suite": "replay",
+          "marker": "WAVE06 real authorized summary refresh retains selected period"
+        }
+      ],
       "complete": false
     },
     {
