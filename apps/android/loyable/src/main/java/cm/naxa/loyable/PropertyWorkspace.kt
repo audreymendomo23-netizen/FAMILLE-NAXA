@@ -45,7 +45,7 @@ import java.util.UUID
  fun money(v:String)=v.toLongOrNull()?.let{it in 1L..1000000000L}==true
  @Composable fun choice(title:String,items:List<JSONObject>,selected:String,set:(String)->Unit,name:(JSONObject)->String){Text(title);items.forEach{r->Row{RadioButton(selected==r.getString("id"),{set(r.getString("id"))},enabled=!busy,modifier=Modifier.testTag("property-choice-"+r.getString("id")));Text(name(r))}}}
  @Composable fun field(i:Int,v:String,set:(String)->Unit){OutlinedTextField(v,set,label={Text(t[i])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("property-field-"+i))}
- if(s.role=="owner")OwnerRentPhoto(data,locale,busy)
+ if(s.role=="owner"){LaunchedEffect(s.access){run("list")};OwnerRentPhoto(data,locale,busy)}
  Text(t[0],style=MaterialTheme.typography.titleLarge);Button(enabled=!busy,onClick={run("list")}){Text(t[1])}
  if(data!=null){
   (0..3).forEach{i->OutlinedButton(enabled=!busy,onClick={tab=i;message=""}){Text(t[i+2])}}
