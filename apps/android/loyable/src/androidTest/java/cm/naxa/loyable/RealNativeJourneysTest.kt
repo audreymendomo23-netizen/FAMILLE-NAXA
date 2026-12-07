@@ -119,7 +119,7 @@ class RealNativeJourneysTest{
   val f=fixture();val offline=java.util.concurrent.atomic.AtomicBoolean(false);val api=api(f){offline.get()};val landlord=f.getJSONObject("billing");val s=try{api.login(landlord.getString("login"),landlord.getString("password"),true)}catch(e:AuthFailure){throw AssertionError("Billing fixture login HTTP "+e.status,e)}
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){BillingPanel(api,s,"fr")}}}
   visible("Mon abonnement");visible("Choisissez votre formule")
-  rule.waitUntil(20000){rule.onAllNodesWithTag("living-photo-images/editorial/dec02/photo-14.jpg").fetchSemanticsNodes().isNotEmpty()}
+  rule.waitUntil(20000){rule.onAllNodesWithTag("living-billing-photo").fetchSemanticsNodes().isNotEmpty()}
   rule.onNodeWithText("Choisissez votre formule").performScrollTo()
   captureLivingPng("subscription-offers.png")
   click("Consulter mon abonnement");visible("Chambres en gestion : 1")
@@ -283,7 +283,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   val membership=ownerMembership();val mid=membership.getString("id");assertEquals("active",membership.getString("state"))
   val refresh="tenant-membership-refresh";val endTag="tenant-membership-end-"+mid;val question="tenant-membership-end-question-"+mid;val confirm="tenant-membership-end-confirm-"+mid;val cancel="tenant-membership-end-cancel-"+mid
   fun tap(tag:String){readyTag(tag);rule.onNodeWithTag(tag).performScrollTo().assertIsEnabled().performClick()}
-  rule.runOnIdle{current.value=initial};tap(refresh);readyTag(endTag)
+  rule.runOnIdle{current.value=initial};tap(refresh)
+   try{readyTag(endTag)}catch(e:Exception){val state=ownerMembership().getString("state");val denied=rule.onAllNodesWithText("Demande non aboutie").fetchSemanticsNodes().size;val endNodes=rule.onAllNodesWithTag(endTag,useUnmergedTree=true).fetchSemanticsNodes().size;throw AssertionError("Membership end readiness: state=$state denied=$denied endNodes=$endNodes",e)}
   rule.onNodeWithTag(confirm).assertDoesNotExist()
   tap(endTag);readyTag(confirm);rule.onNodeWithTag(question).assertTextContains("Confirmer la fin du rattachement ?")
   assertEquals("active",ownerMembership().getString("state"))
@@ -340,12 +341,14 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   captureLivingPng("dashboard-"+role+".png")
   rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().performClick()
   rule.waitForIdle()
+  rule.waitUntil(15000){rule.onAllNodesWithTag("living-photo-detail",useUnmergedTree=true).fetchSemanticsNodes().size==1}
   rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
   rule.onNodeWithTag("living-photo-close").performScrollTo().performClick()
   rule.waitForIdle()
   rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).assertExists()
   rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().performClick()
   rule.waitForIdle()
+  rule.waitUntil(15000){rule.onAllNodesWithTag("living-photo-detail",useUnmergedTree=true).fetchSemanticsNodes().size==1}
   rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).assertExists()
   rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
   rule.waitForIdle()
@@ -389,6 +392,13 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   }
   rule.onNodeWithTag("living-nav-0").performClick()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
+  if(role=="tenant"){
+   rule.onNodeWithTag("living-tenant-support").assertHasClickAction().performClick()
+   rule.waitForIdle()
+   rule.onNodeWithTag("living-route-heading-3").assertExists()
+   rule.onNodeWithTag("living-focus-support").assertExists()
+   rule.onNodeWithTag("living-nav-0").performClick()
+  }
   rule.onNodeWithTag("living-nav-2").performClick()
   rule.onNodeWithTag("living-drawer-open").performClick()
   rule.waitForIdle()

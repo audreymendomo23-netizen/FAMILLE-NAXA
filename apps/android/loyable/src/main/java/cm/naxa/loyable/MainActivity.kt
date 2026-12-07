@@ -363,6 +363,10 @@ class MainActivity:ComponentActivity(){
  }
  }
  if(roleNav){Surface(modifier=Modifier.align(Alignment.BottomCenter).widthIn(max=920.dp).fillMaxWidth().navigationBarsPadding(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){NavigationBar(modifier=Modifier.testTag("living-bottom-bar").livingTabSwipe(selectedNav,locale){navigateLiving(it)},containerColor=MaterialTheme.colorScheme.surface,windowInsets=WindowInsets(0,0,0,0)){val labels=loyableNavLabels(session!!.role,locale);labels.take(4).forEachIndexed{i,label->NavigationBarItem(modifier=Modifier.testTag("living-nav-"+i),selected=selectedNav==i,onClick={navigateLiving(i)},icon={LoyableNavIcon(i,selectedNav==i)},label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}}}}
+ if(roleNav&&session?.role=="tenant"){
+  val supportLabel=when(locale){"en"->"Support";"ar"->"الدعم";"ff-CM"->"Ballal";else->"Assistance"}
+  FilledTonalButton(onClick={navigateLiving(3);requestSecondary("support")},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=16.dp,bottom=96.dp).testTag("living-tenant-support"),shape=MaterialTheme.shapes.large){Text(supportLabel)}
+ }
  val assistantOwner=session?.takeIf{it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
  if(assistantOwner!=null){val label=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"};OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=16.dp,bottom=if(roleNav)96.dp else 16.dp).semantics{contentDescription=label},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})};if(assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(label,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}}
  }}}}}}
@@ -451,7 +455,7 @@ internal const val LOYABLE_LOGIN_PHOTO="images/editorial/dec02/photo-15.jpg"
  }else content()
 }
 @OptIn(ExperimentalSharedTransitionApi::class)
-@Composable internal fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg",showCaption:Boolean=true,maxDecodeSize:Int=1400,interactive:Boolean=false,active:Boolean=true) {
+@Composable internal fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg",showCaption:Boolean=true,maxDecodeSize:Int=1400,interactive:Boolean=false,active:Boolean=true,evidenceTag:String="living-photo-"+asset) {
  val context=LocalContext.current
  var finished by remember(context,asset,maxDecodeSize){mutableStateOf(false)}
  val photograph by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,context,asset,maxDecodeSize){value=null;finished=false;value=withContext(Dispatchers.IO){listOf(asset).firstNotNullOfOrNull{path->runCatching{run{val bounds=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true};context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,bounds)};require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>maxDecodeSize||bounds.outHeight/sample>maxDecodeSize)sample*=2;context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap()}}}.getOrNull()}};finished=true}
@@ -463,7 +467,7 @@ internal const val LOYABLE_LOGIN_PHOTO="images/editorial/dec02/photo-15.jpg"
    Box(contentAlignment=Alignment.Center){Text(when(locale){"en"->"Photo unavailable";"ar"->"الصورة غير متاحة";"ff-CM"->"Natal heɓotaako";else->"Photo indisponible"},style=MaterialTheme.typography.bodyMedium)}
   }
  }else if(!interactive){
-  Image(bitmap=decodedPhoto,contentDescription=description,modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(MaterialTheme.shapes.large).testTag("living-photo-"+asset),contentScale=ContentScale.Crop)
+  Image(bitmap=decodedPhoto,contentDescription=description,modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(MaterialTheme.shapes.large).testTag(evidenceTag),contentScale=ContentScale.Crop)
  }else{
   LivingPhotoNavigator(decodedPhoto,asset,description,locale,active)
  }

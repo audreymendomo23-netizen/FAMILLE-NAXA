@@ -83,7 +83,7 @@ private val billingCopy=mapOf(
  Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.extraLarge,color=MaterialTheme.colorScheme.primaryContainer){
   Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Image(androidx.compose.ui.res.painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(150.dp).height(38.dp),contentScale=androidx.compose.ui.layout.ContentScale.Fit)
-   LoyableEditorialPhoto(locale,"images/editorial/dec02/photo-14.jpg",showCaption=false,maxDecodeSize=1000)
+   LoyableEditorialPhoto(locale,"images/editorial/dec02/photo-14.jpg",showCaption=false,maxDecodeSize=1000,evidenceTag="living-billing-photo")
   }
  }
  LivingSectionTitle(chooseTitle,compact=true)
