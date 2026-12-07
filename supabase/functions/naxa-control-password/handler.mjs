@@ -94,3 +94,11 @@ export function createPasswordHandler({url,anon,service,fetcher=fetch,scopedStaf
   }catch{return respond(403,{ok:false,message:'Opération refusée ou incomplète. Contactez votre administrateur.'})}
  };
 }
+
+ // Route a single immutable preview origin without changing the stable handler.
+ // Origin is not identity; both handlers enforce the server-side authorization checks.
+ export function createPasswordPreviewRouter(config,{enabled=false,origin=''}={}){
+  const stable=createPasswordHandler({...config,scopedStaffCandidate:false});
+  const preview=enabled===true&&/^https:\/\/[a-f0-9]{6,64}\.naxa-control\.pages\.dev$/.test(origin)?createPasswordHandler({...config,scopedStaffCandidate:true,origins:[origin]}):null;
+  return req=>preview&&req.headers.get('origin')===origin?preview(req):stable(req);
+ }
