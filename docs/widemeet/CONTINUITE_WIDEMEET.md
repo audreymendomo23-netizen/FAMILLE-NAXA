@@ -664,3 +664,7 @@ Dernière référence 47718308632 sur 2272932 SUCCESS, 34 exécutés/2 ignorés 
 
 ### 7 décembre 2026 — six associations B4 confirmées par la campagne terminale
 [47721550744](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47721550744) sur f08af54 : 34 SUCCESS/2 SKIPPED, zéro échec. Journal registry 146310123326 : deux subtests (ASR et B4 reporting), pass 2/fail 0. Journal synthèse 146314834550 : 46 ACTION_NOT_CLOSED, 1 SUCCESS, 145 PARTIAL_EVIDENCE, 123 NOT_MAPPED, aucun NOT_OBSERVED. Les six nouvelles associations B4 sont effectivement observées dans le nouveau SHA, aucune promotion complète ; couverture associée 146/269 = 54,28 %. Conserver les preuves du candidat et le collecteur réutilisé ; aucun nouveau code ni rejeu WIDEMEET dans cette passe. FCM réel, cible hébergée et critères métier restants ouverts, aucune activation/migration/production.
+
+
+### 7 décembre 2026 — capitalisation B4 maintenue
+Recontrôle 47721550744 : première page 28 SUCCESS/2 SKIPPED ; référence terminale 34 SUCCESS/2 SKIPPED et synthèse 146314834550 (1 SUCCESS/145 PARTIAL_EVIDENCE/123 NOT_MAPPED/0 NOT_OBSERVED, 46 actions ouvertes) selon continuité précédente. Couverture associée 146/269 (54,28 %), non taux de clôture. Préserver les six nouvelles associations B4, aucun code ou rejeu WIDEMEET dans cette passe. FCM réel, cible hébergée et réserves métier demeurent ouverts ; aucune migration/production.
