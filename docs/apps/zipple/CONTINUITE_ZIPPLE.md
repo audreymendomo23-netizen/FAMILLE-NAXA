@@ -1,4 +1,19 @@
 # Continuité ZIPPLE — 26 novembre 2026
+
+## POLITIQUE ANDROID — CANAL ALPHA — Innovation — ZIPPLE
+
+**Mandat fondateur — 07/12/2026 — lecture obligatoire par toute IA avant toute action.**
+
+Périmètre : expérience Android native, de l'ouverture à la déconnexion, reprise des modules existants ; couleurs dynamiques Material You prioritaires (palette de secours sur anciens Android), Edge-to-Edge, quatre onglets métier adaptés au produit + tiroir pour compte/destinations secondaires, gestes natifs et internes sans conflit, retour prédictif, Navigation 3, Bento UI, Plus Jakarta Sans / Inter (police arabe adaptée), Material Symbols Rounded 400, transitions partagées, ressorts, micro-interactions, skeleton shimmer et accessibilité. Ne pas copier les écrans métier de LOYABLE tels quels : adapter à la solution et à son cahier gelé. Aucun changement Web/PWA/backend, breakpoints ou autre application par ce mandat.
+
+Le canal choisi concerne les bibliothèques Android d'expérience/navigation, pas le statut de livraison commerciale ni le niveau de sécurité. Authentification, droits, finances, paiements et stockage restent sur socles stables et qualifiés. Versions exactes épinglées, compatibilité SDK/AGP/Kotlin/Compose vérifiée, branche isolée si nécessaire, CI et recettes par SHA, aucun contournement de tests ou fusion forcée. En l'absence de version du canal demandé pour une bibliothèque, consigner le manque et conserver le stable compatible jusqu'à disponibilité ; ne pas inventer de version ni rétrograder vers un ancien prérelease uniquement pour l'étiquette. Aucun passage automatique en production, aucun APK commercial sans preuves et mandat applicable.
+
+**Décision spécifique :** Expérimenter les APIs Alpha récentes d'expérience/navigation sur une branche isolée, avec adaptation à la restauration, commandes et caisse ; feature flags et repli stable. Aucune contamination des flux financiers ni du socle d'authentification.
+
+**Rôle de pilotage :** Principal Android Portfolio Architecture & Release Governance Architect ; reprendre les décisions métier et le dernier état CI de cette branche avant exécution.
+
+---
+
 ## Référence
 Cahier gelé : ../../cahiers-des-charges/ZIPPLE_V2_0.md. Audit : AUDIT_N0_ZIPPLE.md. Matrice : MATRICE_N0_ZIPPLE.md. Contrat tarifaire : POLITIQUE_COMMERCIALE_ZIPPLE.json. Le promoteur a validé les modules réutilisables de NAXA, NS, JOBLY et Famille. Traitement en bulk, jamais une sous-tâche isolée comme résultat final.
 ## Architecture et méthode
