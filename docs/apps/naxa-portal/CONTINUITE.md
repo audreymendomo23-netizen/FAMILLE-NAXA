@@ -629,3 +629,8 @@ Mandat du fondateur : remplacement des illustrations SVG par les photographies e
 ### 07/12/2026 — Correction ciblée de la recette navigateur
 
 Le commit e57e2dc7 a produit 70/70 tests statiques verts, 192 pages et trois qualifications hébergées vertes. Preview Cloudflare 9dc1e95c. Échec du test navigateur dû aux sélecteurs historiques des quatre logos PNG, remplacés par les chemins réellement servis /media/orbit/<slug>.webp après détourage. Correction du sélecteur uniquement, sans modification du site servi. Aucune bascule production attestée.
+
+
+### 07/12/2026 — Animations sans commandes Pause visibles
+
+Décision du fondateur : suppression des boutons Pause/Reprendre des diaporamas, galeries de logos et bandeaux défilants sur la vitrine, FR/EN/AR. Navigation manuelle par flèches conservée; reprise automatique après sortie du survol ou du focus; arrêt automatique hors écran et respect de prefers-reduced-motion. Commande globale discrète Accessibilité au footer conservée pour les utilisateurs ayant besoin de réduire les mouvements. Tests adaptés à l'accessibilité globale et ajout d'un contrat d'absence des boutons locaux. Correction de l'ancienne attente arabe « طلب عرض توضيحي » par « طلب عرض تقديمي » dans la recette contact. Push sans force et qualification à confirmer.

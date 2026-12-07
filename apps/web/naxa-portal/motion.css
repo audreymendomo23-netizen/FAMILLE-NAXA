@@ -79,7 +79,6 @@ html{scrollbar-gutter:stable}
 .brand-marquee.marquee-ready{scrollbar-width:none}.brand-marquee.marquee-ready::-webkit-scrollbar{display:none}
 .brand-marquee>li{flex:0 0 clamp(142px,20vw,205px);min-width:0;border:0;background:transparent;box-shadow:none}
 .brand-marquee .brand-entry .product-logo{max-width:95%;max-height:76px;background:transparent;object-fit:contain}
-.marquee-controls{display:flex;justify-content:flex-end;margin:8px 0;gap:8px}.marquee-controls button{background:transparent;color:var(--forest);border:1px solid var(--line);padding:7px 16px;font-size:13px;margin:0;min-height:44px}
 .motion-paused .brand-marquee.marquee-ready{scrollbar-width:thin}@media(prefers-reduced-motion:reduce){.brand-marquee.marquee-ready{scrollbar-width:thin}.brand-marquee.marquee-ready::-webkit-scrollbar{display:block}}
 
 /* Approved Microsoft-inspired hero, using the user-provided institutional photograph. */
