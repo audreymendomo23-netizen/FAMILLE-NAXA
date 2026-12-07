@@ -376,3 +376,7 @@ Restent ouverts : installation/configuration du compagnon récepteur physique NA
 
 ### 07/12/2026 — qualification de la réconciliation ZIPPLE
 Reprise des blobs propres à work/zipple-ci-20261203 sur base completion, conservation des modes, du parcours propriétaire et du démo QR ; cinq campagnes existantes activées sur branche de réconciliation isolée, même SHA. Aucun déploiement, aucune modification main ou d'une autre application. Le feu vert est conditionné à la qualification effective et au raccordement Cloudflare natif autorisé.
+
+
+### 07/12/2026 — ZIPPLE login, authentic logo and CSS 3D restaurant background
+Qualify the existing five ZIPPLE campaigns against this design-only candidate. Original logo blob 77ca18018d39d38030b16610d3d54acfff9c12cf; preserve all existing auth, owner onboarding, workspace and guest behavior. New PWA checks: original logo decoded, cloche animation pause/resume, reduced motion, footer and existing viewport/keyboard/offline tests in Chromium/Firefox/WebKit. No production publication before qualification. Existing production 5ce5edc1 retained.
