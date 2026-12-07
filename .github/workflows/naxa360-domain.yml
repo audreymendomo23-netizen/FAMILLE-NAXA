@@ -202,7 +202,7 @@ jobs:
       - run: node apps/naxa360/collect/collect-reference.test.mjs
       - run: N360_BROWSER_MODULES="$RUNNER_TEMP/n360-browser" node apps/naxa360/collect/collect-browser.test.mjs
   crm-reference:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:17
@@ -227,3 +227,6 @@ jobs:
           node-version: '22'
       - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.sql -f apps/naxa360/db/session-directory-reference.sql -f apps/naxa360/db/session-directory-fixture.sql -f apps/naxa360/db/crm-pipeline-reference.sql
       - run: node apps/naxa360/crm/pipeline-http-reference.test.mjs
+      - run: npm install --prefix "$RUNNER_TEMP/n360-browser" --no-save --ignore-scripts playwright@1.51.1
+      - run: '"$RUNNER_TEMP/n360-browser/node_modules/.bin/playwright" install --with-deps chromium'
+      - run: N360_BROWSER_MODULES="$RUNNER_TEMP/n360-browser" node apps/naxa360/crm/pipeline-browser-reference.test.mjs
