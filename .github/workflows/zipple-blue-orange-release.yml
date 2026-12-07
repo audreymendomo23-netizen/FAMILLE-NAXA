@@ -8,7 +8,7 @@ permissions:
   actions: read
 concurrency:
   group: zipple-production-publication
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   release:
     if: contains(github.event.head_commit.message, '[ZIPPLE-BLUE-ORANGE-RELEASE]')
@@ -78,6 +78,7 @@ jobs:
       - name: Build only ZIPPLE using the qualified Pages recipe
         env:
           VITE_ZIPPLE_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1
+          VITE_ZIPPLE_BUSINESS_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
         run: |
           set -euo pipefail
           node docs/apps/zipple/n1/prepare-ci-npm.mjs web
@@ -87,6 +88,7 @@ jobs:
           test -s apps/web/zipple/dist/index.html
           test -s apps/web/zipple/dist/_worker.js
           grep -R -l -F "$VITE_ZIPPLE_API_URL" apps/web/zipple/dist/assets >/dev/null
+          grep -R -l -F "$VITE_ZIPPLE_BUSINESS_API_URL" apps/web/zipple/dist/assets >/dev/null
           (cd apps/web/zipple/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/zipple-release-sha256.txt"
       - uses: actions/upload-artifact@v4
         with:
