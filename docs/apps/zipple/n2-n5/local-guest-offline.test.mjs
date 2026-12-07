@@ -41,6 +41,7 @@ test("B2-025 guest offline and lost acknowledgement preserve exactly one order",
   const input=page.getByRole("spinbutton",{name:/Plat recette/});await input.fill("1");
   await page.getByRole("textbox",{name:/Instruction de préparation pour Plat recette/}).waitFor();
   assert.equal(await input.inputValue(),"1");
+  for(const [width,height] of [[320,568],[360,640],[390,844],[768,1024],[844,390],[1280,800]]){await page.setViewportSize({width,height});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"guest overflow "+width+"x"+height);assert.equal(await input.inputValue(),"1")}await page.setViewportSize({width:390,height:844});console.log("ZIPPLE_GUEST_RESPONSIVE_MATRIX_PASS");
   await ctx.setOffline(true);
   await page.getByText(/Hors connexion : votre panier/).waitFor();
   const submit=page.getByRole("button",{name:"Confirmer ma commande"});
