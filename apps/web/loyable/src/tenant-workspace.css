@@ -239,3 +239,51 @@
  .tenant-login-screen>.tenant-login-footer{grid-row:4}
 }
 @media(prefers-reduced-motion:reduce){.tenant-login-screen>.tenant-floating-tip{transition:none;animation:none}}
+
+/* Direction 2026 — tenant workspace ONLY. Owner's established bulk tokens, without owner permissions. */
+.loyable-shell.tenant-private-shell.workspace-shell{--tenant-panel:#fff;--tenant-wash:#edf3f9;--tenant-border:#ced9e6;--tenant-muted:#526479;--tenant-shadow:0 2px 8px #1837510b,0 10px 26px #18375108;--tenant-radius:18px;--tenant-gap:clamp(16px,1.65vw,28px);max-inline-size:none;inline-size:100%;margin:0;padding:0;background:var(--tenant-wash);min-inline-size:0}
+:root[data-theme=dark] .loyable-shell.tenant-private-shell.workspace-shell{--tenant-panel:#192b43;--tenant-wash:#142237;--tenant-border:#435975;--tenant-muted:#b8c7db;--tenant-shadow:0 3px 14px #0003}
+.tenant-private-shell>.loyable-header{margin:0;padding:12px clamp(12px,2.25vw,38px);border-block-end:1px solid var(--tenant-border);box-sizing:border-box}
+.tenant-private-shell .tenant-brand-frame,.tenant-private-shell .tenant-brand-frame img{background:transparent;clip-path:none}
+:root[data-theme=dark] .tenant-private-shell .tenant-brand-frame img{filter:drop-shadow(0 0 2px #fff)}
+.tenant-private-shell.workspace-shell>.main-panel{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.tenant-private-shell .tenant-direction-2026{grid-template-columns:minmax(180px,230px) minmax(0,1fr);gap:var(--tenant-gap);padding:clamp(12px,2.25vw,38px);max-inline-size:1660px;margin:auto;box-sizing:border-box}
+.tenant-private-shell .tenant-sidebar{padding:14px;inset-block-start:calc(var(--tenant-head,80px) + 14px);background:var(--tenant-panel);border:1px solid var(--tenant-border);border-radius:var(--tenant-radius);box-shadow:var(--tenant-shadow)}
+.tenant-private-shell .tenant-sidebar nav{gap:5px}
+.tenant-private-shell .tenant-sidebar nav a:not(:has(img)){border:0;border-radius:9px;padding:10px;min-block-size:46px;white-space:normal;overflow-wrap:anywhere}
+.tenant-private-shell .tenant-sidebar nav a[aria-current=location]{background:var(--tenant-wash);color:var(--primary-strong);box-shadow:inset 3px 0 #e89a67}
+.tenant-private-shell .tenant-content{gap:var(--tenant-gap)}
+.tenant-private-shell .tenant-zone{scroll-margin-block-start:calc(var(--tenant-head,80px) + 18px)}
+.tenant-private-shell .tenant-dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-block-end:1px solid var(--tenant-border);padding:8px 0 18px}
+.tenant-private-shell .tenant-dashboard-heading .tenant-workspace-title{font-size:.8rem;color:var(--tenant-muted);font-weight:750;margin:0;text-transform:none}
+.tenant-private-shell .tenant-dashboard-heading h3{font-size:clamp(1.65rem,1.2rem + 1.1vw,2.65rem);font-weight:800;margin:4px 0}
+.tenant-private-shell .tenant-dashboard-heading p{margin:0;color:var(--tenant-muted)}
+.tenant-private-shell .tenant-payment-cta:not(:has(img)){display:inline-flex;align-items:center;justify-content:center;background:#e89a67;color:#082a5d;min-block-size:44px;padding:9px 15px;border:1px solid #e89a67;border-radius:9px;font-weight:750;text-decoration:none;box-shadow:none;text-shadow:none}
+.tenant-private-shell .tenant-overview{padding:16px 0}
+.tenant-private-shell .tenant-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;border:0;margin-block:12px}
+.tenant-private-shell .tenant-metrics>div,.tenant-private-shell .tenant-content .tenant-zone>section{background:var(--tenant-panel);border:1px solid var(--tenant-border);border-radius:var(--tenant-radius);box-shadow:var(--tenant-shadow);padding:clamp(14px,1.6vw,25px);margin:0 0 12px}
+.tenant-private-shell .tenant-metrics>div{margin:0}
+.tenant-private-shell .tenant-metrics strong{font-size:clamp(1.15rem,2.4vw,1.8rem)}
+.tenant-private-shell .tenant-metrics .tenant-rent-kpi{border-inline-start:4px solid #e89a67}
+.tenant-private-shell .tenant-quick{gap:10px;border:0}
+.tenant-private-shell .tenant-quick a:not(:has(img)){border:1px solid var(--tenant-border)!important;background:var(--tenant-panel);border-radius:10px;padding:12px;min-block-size:44px}
+.tenant-private-shell .tenant-quick-heading{font-size:1rem;margin:0 0 10px}
+.tenant-private-shell .tenant-section-heading{border-block-end:1px solid var(--tenant-border);padding:8px 0 14px;margin:0 0 14px}
+.tenant-private-shell .tenant-section-heading h2{font-size:clamp(1.3rem,2.6vw,2rem)}
+.tenant-private-shell .tenant-content :is(input,textarea,select){box-sizing:border-box;border-radius:8px;max-inline-size:100%;min-inline-size:0}
+.tenant-private-shell .tenant-content nav button{border-radius:8px}
+.tenant-private-shell .tenant-payment-notice{background:var(--tenant-panel);border-inline-start:4px solid #e89a67;padding:12px;border-radius:8px}
+.tenant-private-shell :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media(max-width:700px){
+ .tenant-private-shell .tenant-direction-2026{display:block;padding:12px 12px calc(145px + env(safe-area-inset-bottom))}
+ .tenant-private-shell .tenant-sidebar{position:fixed;inset:auto 0 0;max-block-size:none;padding:4px 4px max(4px,env(safe-area-inset-bottom));border-radius:0;z-index:60;overflow:auto}
+ .tenant-private-shell .tenant-sidebar-title{display:none}
+ .tenant-private-shell .tenant-sidebar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0;overflow:visible;border:0}
+ .tenant-private-shell .tenant-sidebar nav a:not(:has(img)){flex-direction:column;justify-content:center;text-align:center;gap:3px;font-size:.72rem;min-block-size:50px;padding:4px;line-height:1.15}
+ .tenant-private-shell .tenant-sidebar nav a[aria-current=location]{box-shadow:inset 0 3px #e89a67}
+ .tenant-private-shell .tenant-content{gap:24px}
+ .tenant-private-shell .tenant-zone{scroll-margin-block-start:calc(var(--tenant-head,76px) + 12px)}
+ .tenant-private-shell .tenant-quick{grid-template-columns:1fr}
+ .tenant-private-shell .tenant-dashboard-heading>.tenant-payment-cta{width:100%;box-sizing:border-box}
+ .tenant-private-shell .tenant-content{scroll-padding-block-end:145px}
+}
