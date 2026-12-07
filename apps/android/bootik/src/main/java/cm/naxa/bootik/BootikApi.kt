@@ -68,6 +68,12 @@ class BootikApi(private val endpoint:String,private val installationId:String=ja
    if(cacheable)dao.catalog(session.organization,cacheMember,cacheKey)?.let{return JSONObject(it.itemsJson)}
    error("Connexion nécessaire")
   }
+  if(dao!=null&&session.scopeStamp.matches(Regex("[0-9a-f]{32}"))){
+   val policy=BootikBusinessDraft.policy(action,payload)
+   if(policy!=null){val draft=JSONObject().put("_bootik_action",action).put("payload",JSONObject(payload.toString())).put("scopeStamp",session.scopeStamp)
+    if(dao.pendingBusiness(BootikScopedEvent(policy.id,session.organization,session.member,site,0,draft.toString())))error("OFFLINE_DRAFT_SAVED")
+   }
+  }
   val response=request("operation",JSONObject().put("site_id",site).put("action",action).put("payload",payload),session.token)
   require(response.getString("app_id")=="BOOTIK"&&response.getString("organization_id")==session.organization&&response.getString("member_id")==session.member&&response.getString("site_id")==site&&response.getString("action")==action&&response.getString("state")=="acknowledged")
   val result=response.getJSONObject("result")
