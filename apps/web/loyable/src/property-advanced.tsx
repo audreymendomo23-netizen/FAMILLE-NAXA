@@ -10,7 +10,7 @@ const translations={
 const safeCsv=(v:any)=>'"'+(typeof v==="number"?String(v):String(v??"").replace(/^[=+@-]/,"'$&")).replaceAll('"','""')+'"';
 function saveFile(bytes:Blob,name:string){const url=URL.createObjectURL(bytes),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 const encode=(b:Uint8Array)=>{let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
-export function PropertyAdvanced({owner,locale,ownerView,tenantPaymentEntry=false}:{owner:boolean,locale:keyof typeof translations,ownerView?:"housing"|"finance"|"documents";tenantPaymentEntry?:boolean}){
+export function PropertyAdvanced({owner,locale,ownerView,tenantEntry=null}:{owner:boolean,locale:keyof typeof translations,ownerView?:"housing"|"finance"|"documents";tenantEntry?:{tab:0|1,sequence:number}|null}){
  const proofCopy={fr:["Joindre un justificatif","Déposer le justificatif","Télécharger le justificatif","Motif communiqué"],en:["Attach evidence","Upload evidence","Download evidence","Decision reason"],"ff-CM":["Jokkondir seedamfaagu","Naatnu seedamfaagu","Aawto seedamfaagu","Hujja"],ar:["إرفاق إثبات","رفع الإثبات","تنزيل الإثبات","سبب القرار"]}[locale];
  const expenseCopy={fr:["Pièces de dépenses privées","Joindre une pièce de dépense","Déposer la pièce de dépense","Télécharger la pièce de dépense"],en:["Private expense evidence","Attach expense evidence","Upload expense evidence","Download expense evidence"],"ff-CM":["Seedeeji ceede cuuɗiiɗi","Jokkondir seedamfaagu ceede","Naatnu seedamfaagu ceede","Aawto seedamfaagu ceede"],ar:["إثباتات المصاريف الخاصة","إرفاق إثبات مصروف","رفع إثبات المصروف","تنزيل إثبات المصروف"]}[locale];
  const [expenseFile,setExpenseFile]=useState<File|null>(null),[expenseTarget,setExpenseTarget]=useState("");
@@ -58,8 +58,8 @@ export function PropertyAdvanced({owner,locale,ownerView,tenantPaymentEntry=fals
  const money=(v:string)=>/^\d+$/.test(v)&&Number(v)>0&&Number(v)<=1e9;
  const deepDue=owner?"":new URLSearchParams(window.location.search).get("due")??"";
  const validDeepDue=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(deepDue);
- const deepOpened=useRef(false);
- useEffect(()=>{if(!owner&&(validDeepDue||tenantPaymentEntry)&&!deepOpened.current){deepOpened.current=true;setTab(1);void run("bulk_list")}},[owner,validDeepDue,tenantPaymentEntry]);
+ const deepOpened=useRef(false),handledEntry=useRef(0);
+ useEffect(()=>{if(owner||busy)return;const explicit=tenantEntry&&tenantEntry.sequence!==handledEntry.current;if(explicit){handledEntry.current=tenantEntry.sequence;deepOpened.current=true;setTab(tenantEntry.tab);if(!data)void run("bulk_list");return}if(validDeepDue&&!deepOpened.current){deepOpened.current=true;setTab(1);if(!data)void run("bulk_list")}},[owner,busy,validDeepDue,tenantEntry,data]);
  const linkedDue=validDeepDue?(data?.dues??[]).find((r:any)=>r.id===deepDue):null;
  useEffect(()=>{if(linkedDue&&Number(linkedDue.balance)>0)setDue(linkedDue.id)},[linkedDue?.id,linkedDue?.balance]);
  const deepCopy={fr:["Échéance concernée","Cette échéance est indisponible ou n’est plus accessible.","Cette échéance est soldée."],en:["Linked rent due","This due is unavailable or no longer accessible.","This due has been settled."],"ff-CM":["Ñalngu njoɓdi","Ñalngu heɓotaako.","Njoɓdi timmii."],ar:["استحقاق الإيجار المرتبط","هذا الاستحقاق غير متاح أو لم يعد الوصول إليه ممكنًا.","تمت تسوية هذا الاستحقاق."]}[locale];
