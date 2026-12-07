@@ -345,6 +345,29 @@ try{
   }
  }
  assert.equal(keyboardRoutes,44);console.log("LOYABLE_O05_WORDMARK_TREATMENT_PASS 44/44: asset decoded, transparent background, dark filter; visual review separate");console.log("LOYABLE_O06_SHORTCUT_KEYBOARD_PASS 44/44: Tab, Shift+Tab, focus-visible outline, 11 routes x 2 widths x 2 themes; synthetic owner");
+ // FAQ and support use one contextual panel without navigating away.
+ let supportEntryChecks=0;
+ for(const width of [360,1440]){await page.setViewportSize({width,height:800});
+  for(const theme of ["light","dark"]){
+   if(await page.locator("html").getAttribute("data-theme")!==theme)await matrixTheme.click();
+   await page.waitForFunction(t=>document.documentElement.dataset.theme===t&&!document.documentElement.dataset.ownerThemeTransition,theme);
+   const originalRoute=await page.locator(".ok-content").getAttribute("data-owner-route"),originalHash=await page.evaluate(()=>location.hash);
+   const profileTrigger=page.locator(".vp-profile-trigger"),supportWidget=page.locator(".vp-owner-support-widget"),supportLauncher=supportWidget.locator(".market-faq-support-launch");
+   await profileTrigger.click();await page.locator("[data-owner-faq-entry]").click();
+   const supportPanel=supportWidget.getByRole("dialog",{name:"Assistance LOYABLE",exact:true});await supportPanel.waitFor();
+   await supportPanel.getByRole("heading",{name:"FAQ",exact:true}).waitFor();
+   const query=supportPanel.locator("input").first();await query.fill("zzzz-no-faq-match");assert.equal(await supportPanel.locator("details").count(),0);await query.fill("");assert.ok(await supportPanel.locator("details").count()>0);
+   await supportPanel.locator("select").first().selectOption("1");assert.equal(await supportPanel.locator("details").count(),2);
+   assert.equal(await page.evaluate(()=>location.hash),originalHash);assert.equal(await page.locator(".ok-content").getAttribute("data-owner-route"),originalRoute);
+   await page.keyboard.press("Escape");await supportPanel.waitFor({state:"hidden"});assert.ok(await profileTrigger.evaluate(el=>document.activeElement===el));
+   await supportLauncher.click();await supportPanel.waitFor();await supportPanel.getByRole("heading",{name:"FAQ",exact:true}).waitFor();
+   await supportPanel.getByRole("button",{name:"Démarrer une conversation",exact:true}).click();assert.equal(await supportPanel.getByRole("button",{name:"Démarrer une conversation",exact:true}).getAttribute("aria-pressed"),"true");
+   await supportPanel.getByRole("button",{name:"Consulter la FAQ",exact:true}).click();await supportPanel.getByRole("heading",{name:"FAQ",exact:true}).waitFor();
+   const panelBounds=await supportPanel.boundingBox();assert.ok(panelBounds&&panelBounds.x>=0&&panelBounds.x+panelBounds.width<=width+1&&panelBounds.y>=0,"support panel fits viewport");
+   await supportPanel.getByRole("button",{name:"Fermer",exact:true}).click();await supportPanel.waitFor({state:"hidden"});assert.ok(await supportLauncher.evaluate(el=>document.activeElement===el));supportEntryChecks++;
+  }
+ }
+ assert.equal(supportEntryChecks,4);console.log("LOYABLE_OWNER_CONTEXTUAL_SUPPORT_PASS 4/4: profile and widget FAQ, topic/search, chat selection, route retained, focus restored, mobile/desktop light/dark; no support write");
  // Restore the post-matrix state expected by the preexisting tests.
  await lang.getByRole("button",{name:"العربية",exact:true}).click();
 
