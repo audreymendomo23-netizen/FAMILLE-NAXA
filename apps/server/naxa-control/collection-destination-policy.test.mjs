@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeCollectionDestination,snapshotCollection,prepareRentCollection} from './collection-destination-policy.mjs';
+const rent={purpose:'rent',receiverType:'landlord',receiverId:'landlord1'},sub={purpose:'subscription',receiverType:'naxa',receiverId:'naxa'};
+const actor={reauthenticated:true,authorizedScopes:[rent]},input={provider:'mtn_momo',mode:'merchant',beneficiary:'Fixture',phone:'+237699000001',merchantCode:'123456'};
+const dest={...normalizeCollectionDestination({actor,scope:rent,input}),id:'d1',version:1,state:'verified',enabled:true};
+const tenant={id:'tenant1',activeLeaseIds:['lease1']},due={id:'due1',leaseId:'lease1',landlordId:'landlord1',balanceFcfa:50000};
+test('configuration pending until independently verified',()=>{const d=normalizeCollectionDestination({actor,scope:rent,input});assert.equal(d.enabled,false);assert.equal(d.state,'pending_verification');assert.equal(d.phone,'699000001')});
+test('actor cannot configure other landlords or NAXA',()=>{for(const scope of [sub,{...rent,receiverId:'other'}])assert.throws(()=>normalizeCollectionDestination({actor,scope,input}),/COLLECTION_FORBIDDEN/);assert.throws(()=>normalizeCollectionDestination({actor:{...actor,reauthenticated:false},scope:rent,input}),/COLLECTION_FORBIDDEN/)});
+test('rent cannot be routed to NAXA or another landlord',()=>{for(const scope of [sub,{...rent,receiverId:'other'}])assert.throws(()=>prepareRentCollection({tenant,due,destination:{...dest,...scope},amountFcfa:50000}),/COLLECTION_UNAVAILABLE/)});
+test('lease scope and balance enforced',()=>{assert.throws(()=>prepareRentCollection({tenant:{...tenant,activeLeaseIds:[]},due,destination:dest,amountFcfa:50000}),/RENT_NOT_PAYABLE/);for(const amountFcfa of [0,50001,1000])assert.throws(()=>prepareRentCollection({tenant,due,destination:dest,amountFcfa}),/RENT_NOT_PAYABLE/);assert.equal(prepareRentCollection({tenant,due:{...due,allowPartial:true},destination:dest,amountFcfa:1000}).amountFcfa,1000)});
+test('frozen version and disabled destinations',()=>{const s=prepareRentCollection({tenant,due,destination:dest,amountFcfa:50000});assert.equal(s.paymentConfirmed,false);assert.equal(s.destinationVersion,1);assert.ok(Object.isFrozen(s));assert.equal(snapshotCollection({scope:rent,destination:{...dest,version:2},amountFcfa:1000}).destinationVersion,2);assert.equal(s.destinationVersion,1);assert.throws(()=>snapshotCollection({scope:rent,destination:{...dest,enabled:false},amountFcfa:1000}),/COLLECTION_UNAVAILABLE/)});
