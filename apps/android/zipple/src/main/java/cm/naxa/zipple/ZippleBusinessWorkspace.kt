@@ -19,6 +19,7 @@ internal fun JSONObject.rows(key:String):List<JSONObject> {
     return (0 until rows.length()).mapNotNull{rows.optJSONObject(it)}
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,onLanguage:(Boolean)->Unit={}){
     val tr:(String,String)->String={fr,eng->if(en)eng else fr}
@@ -51,7 +52,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         try{block()}catch(c:CancellationException){throw c}catch(_:Exception){message=tr("Opération non confirmée","Operation unconfirmed")}finally{busy=false}
     }}
     LaunchedEffect(session.token,site,tab){
-        do{if(!busy)try{load()}catch(c:CancellationException){throw c}catch(_:Exception){snapshot=null};if(tab=="orders")delay(5000)}while(tab=="orders")
+        do{if(!busy)try{load()}catch(c:CancellationException){throw c}catch(e:Exception){if(e is ZippleHttpException && e.status in listOf(401,403)||!canManage)snapshot=null;message=tr("Données non actualisées — connexion requise pour confirmer","Data not refreshed — connection required for confirmation")};if(tab=="orders")delay(5000)}while(tab=="orders")
     }
     val operationalRoles=snapshot?.optJSONArray("operation_roles")
     val canServe=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it) in setOf("server","floor")})
@@ -60,19 +61,19 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val canWrite=canManage&&!busy&&session.permits(site)
     val canCash=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it)=="cashier"})
     Text(tr("Gestion ZIPPLE","ZIPPLE management"),style=MaterialTheme.typography.titleLarge)
-    Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
+    FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
         OutlinedButton(onClick={navigate("orders")}){Text(tr("Commandes","Orders"))}
         OutlinedButton(onClick={navigate("stock");run{loadErp()}}){Text(tr("Stock","Stock"))}
     }
-    Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
+    FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
         OutlinedButton(onClick={navigate("billing")}){Text(tr("Abonnement","Subscription"))}
         OutlinedButton(enabled=!busy,onClick={run{if(tab=="stock")loadErp() else load()}}){Text(tr("Actualiser","Refresh"))}
     }
-    Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
+    FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
         OutlinedButton(onClick={navigate("tables");run{load()}}){Text(tr("Tables","Tables"))}
         OutlinedButton(onClick={navigate("cash");run{load()}}){Text(tr("Caisse","Cash"))}
     }
-    Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
+    FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
         OutlinedButton(onClick={navigate("erp_write")}){Text(tr("Opérations stock","Stock operations"))}
         OutlinedButton(onClick={navigate("crm")}){Text(tr("Clients","Customers"))}
     }
@@ -171,9 +172,9 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         }
         "billing"->{
             Text(tr("Offre et période","Plan and period"))
-            Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("ACCESS","PREMIUM").forEach{p->OutlinedButton(onClick={plan=p;quoteKey=UUID.randomUUID().toString();quoted=null}){Text((if(plan==p)"✓ " else "")+p)}}}
-            Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("monthly","annual").forEach{c->OutlinedButton(onClick={cadence=c;quoteKey=UUID.randomUUID().toString();quoted=null}){Text((if(cadence==c)"✓ " else "")+if(c=="monthly")tr("Mensuel","Monthly")else tr("Annuel","Annual"))}}}
-            Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("mtn_momo","orange_money").forEach{p->OutlinedButton(onClick={provider=p;quoteKey=UUID.randomUUID().toString();quoted=null}){Text((if(provider==p)"✓ " else "")+if(p=="mtn_momo")"MTN" else "Orange")}}}
+            FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){listOf("ACCESS","PREMIUM").forEach{p->OutlinedButton(onClick={plan=p;quoteKey=UUID.randomUUID().toString();quoted=null}){Text((if(plan==p)"✓ " else "")+p)}}}
+            FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){listOf("monthly","annual").forEach{c->OutlinedButton(onClick={cadence=c;quoteKey=UUID.randomUUID().toString();quoted=null}){Text((if(cadence==c)"✓ " else "")+if(c=="monthly")tr("Mensuel","Monthly")else tr("Annuel","Annual"))}}}
+            FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){listOf("mtn_momo","orange_money").forEach{p->OutlinedButton(onClick={provider=p;quoteKey=UUID.randomUUID().toString();quoted=null}){Text((if(provider==p)"✓ " else "")+if(p=="mtn_momo")"MTN" else "Orange")}}}
             Button(enabled=!busy&&session.role=="promoteur",onClick={run{quoted=api.call(session,site,"quote",JSONObject().put("plan",plan).put("cadence",cadence).put("provider",provider).put("request_id",quoteKey)) as? JSONObject}}){Text(tr("Devis serveur","Server quote"))}
             quoted?.let{Text(it.optLong("amount_xaf").toString()+" FCFA");Text(tr("Intention en attente : aucun débit effectué.","Pending intent: no charge made."))}
         }
@@ -204,7 +205,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 if(visibleItems.isEmpty())Text(tr("Aucun produit correspondant.","No matching product."))
                 visibleItems.forEach{i->
                     val id=i.optString("id");val count=cart[id]?:0;Text(i.optString("name")+" · "+i.optLong("price_xaf")+" FCFA")
-                    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                    FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
                         OutlinedButton(enabled=canWrite&&count>0,onClick={cart=cart+(id to (count-1));orderKey=UUID.randomUUID().toString()}){Text("−")}
                         Text(count.toString(),modifier=Modifier.padding(top=14.dp))
                         OutlinedButton(enabled=canWrite&&count<minOf(1000,i.optInt("available_qty")),onClick={cart=cart+(id to (count+1));orderKey=UUID.randomUUID().toString()}){Text("+")}
