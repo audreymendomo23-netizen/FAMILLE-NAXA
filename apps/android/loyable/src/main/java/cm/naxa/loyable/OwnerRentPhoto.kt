@@ -45,7 +45,8 @@ internal fun allocatedOwnerRent(payments:List<JSONObject>,dueIds:Set<String>,mon
    Text(text,color=Color.White,style=MaterialTheme.typography.headlineLarge)
    if(amount==null)Text(status,color=Color.White,style=MaterialTheme.typography.bodySmall)
   }
- } val labels=when(locale){
+ }
+ val labels=when(locale){
  "en"->listOf("Properties","Recorded leases")
  "ar"->listOf("العقارات","عقود الإيجار المسجلة")
  "ff-CM"->listOf("Cuudi","Konnguɗi")
