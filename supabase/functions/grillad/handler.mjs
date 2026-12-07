@@ -1,6 +1,5 @@
 import {rotateFirstUse} from './first-use.mjs';
 import {resolveReadableLogin,readableLogin,validReadableRequest} from './readable-login.mjs';
-import {establishNaxaSession} from './naxa-session.mjs';
 import {start as startDrive} from '../grillad-drive/worker.mjs';
 // Dedicated GRILLAD gateway, adapted from the family accounting bearer/RPC pattern.
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -21,6 +20,7 @@ export async function handle(request,env,fetcher=fetch){
  const bearer=request.headers.get('authorization')||'';
  // The production entrypoint always passes an explicit array. In-process legacy test callers keep their existing contract.
  const extensionAllowed=action=>env.extendedRoutes===undefined||Array.isArray(env.extendedRoutes)&&env.extendedRoutes.includes(action);
+ if(body.action==='signup_internal'||body.action==='naxa_exchange')return reply(403,{error:'CENTRAL_PROVISION_REQUIRED'});
  if(extendedRoutes.has(body.action)&&!extensionAllowed(body.action))return reply(403,{error:'FEATURE_UNAVAILABLE'});
  async function post(path,data,token=env.key,apiKey=token===env.service?env.service:env.key){
   const r=await fetcher(base+path,{method:'POST',headers:{apikey:apiKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(15000)});
@@ -89,24 +89,6 @@ export async function handle(request,env,fetcher=fetch){
   const aliasOf=async username=>'grillad-'+(await hashOf('internal:'+username)).slice(0,48)+'@accounts.grillad.invalid';
   const validProfile=b=>typeof b.name==='string'&&b.name.trim().length>=2&&b.name.length<=80&&typeof b.organization==='string'&&b.organization.trim().length>=2&&b.organization.length<=160&&typeof b.site_name==='string'&&b.site_name.trim().length>=2&&b.site_name.length<=160&&/^\+[1-9]\d{7,14}$/.test(String(b.phone||''))&&b.terms==='grillad-2026-11-28-v1'&&!/[\x00-\x1f\x7f]/.test(b.name+b.organization+b.site_name);
   const strong=v=>typeof v==='string'&&v.length>=10&&v.length<=128&&/[A-Za-z]/.test(v)&&/\d/.test(v)&&/[^A-Za-z0-9]/.test(v);
-  if(body.action==='naxa_exchange'){const result=await establishNaxaSession({body,env,base,post,validProfile,workspaceFor,fetcher});return reply(result.status,result.body);}
-  if(body.action==='signup_internal'){
-   const username=usernameOf(body.username);if(!env.service||!username||/^gr-[0-9a-f]{20}$/.test(username)||readableLogin(username)||!strong(body.password)||!validProfile(body)||!uuid.test(body.installation)||!['web','android'].includes(body.platform))return reply(400,{error:'SIGNUP_INPUT'});
-   const hash=await hashOf('internal:'+username),email=await aliasOf(username);
-   const guard=await post('/rest/v1/rpc/grillad_auth_begin',{p_hash:hash,p_recovery:false},env.service);if(!guard.ok||guard.result!==true)return reply(429,{error:'TEMPORARILY_LOCKED'});
-   const deviceGuard=await post('/rest/v1/rpc/grillad_auth_begin',{p_hash:await hashOf('signup-device:'+body.installation),p_recovery:false},env.service);if(!deviceGuard.ok||deviceGuard.result!==true)return reply(429,{error:'TEMPORARILY_LOCKED'});
-   // Reserved Auth alias only; no message or claim of verified external contact.
-   const created=await fetcher(base+'/auth/v1/admin/users',{method:'POST',headers:{apikey:env.service,Authorization:'Bearer '+env.service,'Content-Type':'application/json'},body:JSON.stringify({email,password:body.password,email_confirm:true,app_metadata:{grillad_internal:true,grillad_username:username}}),redirect:'error',signal:AbortSignal.timeout(15000)});
-   if(!created.ok&&![400,409,422].includes(created.status))return reply(503,{error:'SIGNUP_REFUSED'});
-   const x=await post('/auth/v1/token?grant_type=password',{email,password:body.password});const s=x.result;
-   if(!x.ok||!s?.access_token||!s?.refresh_token||!uuid.test(s.user?.id)||s.user?.email!==email||s.user?.app_metadata?.grillad_internal!==true||s.user?.app_metadata?.grillad_username!==username||Object.hasOwn(s.user.app_metadata,'control_client_request')||Object.hasOwn(s.user.app_metadata,'grillad_central_phone_hash'))return reply(400,{error:'SIGNUP_REFUSED'});
-   let sid;try{sid=JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).session_id}catch{return reply(403,{error:'SESSION'})}
-   if(!uuid.test(sid))return reply(403,{error:'SESSION'});
-   const p=await post('/rest/v1/rpc/grillad_self_trial',{p_user:s.user.id,p_session:sid,p_email:email,p_name:body.name,p_phone:body.phone,p_org:body.organization,p_site:body.site_name,p_terms:body.terms},env.service);if(!p.ok)return upstream(p);
-   const bound=await post('/rest/v1/rpc/grillad_auth_finish',{p_hash:hash,p_user:s.user.id,p_session:sid,p_installation:body.installation,p_platform:body.platform},env.service);if(!bound.ok||bound.result!==true)return reply(403,{error:'DEVICE_OR_GRANT_DENIED'});
-   const w=await workspaceFor(s.access_token);if(!w)return reply(403,{error:'NO_WORKSPACE'});
-   return reply(200,{result:{user_id:s.user.id,access:s.access_token,refresh:s.refresh_token,trial_ends_at:p.result?.trial_ends_at,...w}});
-  }
   if(body.action==='login'||body.action==='recovery'){
    if(!env.service)return reply(503,{error:'AUTH_NOT_CONFIGURED'});
    const rawIdentifier=String(body.phone||'').trim().toLowerCase();
