@@ -17,7 +17,7 @@ object BootikAccess {
  fun valid(app:String,member:String,org:String,role:String,sites:List<String>,expiry:Long,now:Long)=
  app=="BOOTIK" && member.isNotBlank() && org.isNotBlank() && role in setOf("promoteur","manager","staff") && sites.isNotEmpty() && sites.all{it.isNotBlank()} && sites.distinct().size==sites.size && expiry>now
 }
-class BootikApi(private val endpoint:String,private val installationId:String=java.util.UUID.randomUUID().toString()) {
+class BootikApi(private val endpoint:String,private val installationId:String=java.util.UUID.randomUUID().toString(),private val offlineDao:BootikScopedDao?=null,private val networkAvailable:()->Boolean={true}) {
  private suspend fun request(action:String,body:JSONObject,token:String?=null):JSONObject=withContext(Dispatchers.IO){
   require(endpoint.startsWith("https://")){"API BOOTIK non configurée"}
   val url=URL(endpoint.trimEnd('/')+"/"+action)
@@ -53,9 +53,26 @@ class BootikApi(private val endpoint:String,private val installationId:String=ja
  suspend fun forget(token:String){request("logout",JSONObject().put("refresh_token",token))}
  suspend fun operation(session:BootikSession,site:String,action:String,payload:JSONObject):JSONObject{
   require(session.permits(site)&&action in setOf("entitlement","trial","sale","support","support-cancel","catalog","payment-intent","payment-current","payment-status","payment-debit","team","activities","master-create","partners","dashboard","count-batch","transfer-ship","transfer-receive","transfers","stock-template","stock-import-preview","stock-import-apply","stock-setup","stock-health","purchases","purchase-create","purchase-receive","purchase-pay","cash-state","cash-action","security-state","security-audit","admin-action","recovery-list","recovery-complete","member-request","member-requests","resource-state","resource-admin","approval-state","approval-admin","approval-own-state","approval-execute","notification-list","notification-read","notification-preference","business-overview","followup-list","followup-action","purchase-group-create","purchase-group-list","finance-state","finance-account-create","finance-post","objective-state","objective-create","charge-state","charge-action","attendance-state","attendance-record","crm-profiles","crm-profile-save","credit-state","credit-action","cash-receipts","crm-purchases","return-state","return-action","loyalty-state","loyalty-action","staff-state","staff-action","wheel-state","wheel-draft","support-state","support-message"))
+  val cacheable=action in setOf("activities","cash-state","catalog","purchases","purchase-group-list","transfers","stock-health","stock-template","finance-state","objective-state","return-state","followup-list")
+  val cacheMember=session.member+"@"+session.scopeStamp
+  val cacheKey=site+"|read:"+action+":"+payload.toString()
+  val dao=offlineDao
+  if(!networkAvailable()&&dao!=null){
+   require(session.permitsOffline(site)&&session.scopeStamp.matches(Regex("[0-9a-f]{32}"))){"Bail hors connexion expiré"}
+   val policy=BootikBusinessDraft.policy(action,payload)
+   if(policy!=null){
+    val draft=JSONObject().put("_bootik_action",action).put("payload",JSONObject(payload.toString())).put("scopeStamp",session.scopeStamp)
+    dao.enqueueBusiness(BootikScopedEvent(policy.id,session.organization,session.member,site,System.currentTimeMillis(),draft.toString()))
+    error("OFFLINE_DRAFT_SAVED")
+   }
+   if(cacheable)dao.catalog(session.organization,cacheMember,cacheKey)?.let{return JSONObject(it.itemsJson)}
+   error("Connexion nécessaire")
+  }
   val response=request("operation",JSONObject().put("site_id",site).put("action",action).put("payload",payload),session.token)
   require(response.getString("app_id")=="BOOTIK"&&response.getString("organization_id")==session.organization&&response.getString("member_id")==session.member&&response.getString("site_id")==site&&response.getString("action")==action&&response.getString("state")=="acknowledged")
-  return response.getJSONObject("result")
+  val result=response.getJSONObject("result")
+  if(cacheable&&dao!=null&&session.permitsOffline(site)&&session.scopeStamp.matches(Regex("[0-9a-f]{32}")))try{dao.cache(BootikCatalogCache(session.organization,cacheMember,cacheKey,result.toString(),System.currentTimeMillis()))}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){}
+  return result
  }
 
  suspend fun fetchCatalog(session:BootikSession,site:String):org.json.JSONArray{
@@ -70,7 +87,14 @@ class BootikApi(private val endpoint:String,private val installationId:String=ja
  }
  suspend fun syncSale(session:BootikSession,site:String,event:BootikScopedEvent):String{
   require(session.permits(site)&&event.organizationId==session.organization&&event.memberId==session.member&&event.siteId==site&&event.state=="queued")
-  val payload=JSONObject(event.payload);require(payload.getString("idempotency_key")==event.eventId)
+  val payload=JSONObject(event.payload)
+  if(payload.has("_bootik_action")){
+   require(payload.getString("scopeStamp")==session.scopeStamp)
+   val action=payload.getString("_bootik_action");val body=payload.getJSONObject("payload");val rule=BootikBusinessDraft.policy(action,body)?:error("INVALID_BUSINESS_DRAFT");require(rule.id==event.eventId)
+   val response=request("operation",JSONObject().put("site_id",site).put("action",action).put("payload",body),session.token)
+   return BootikBusinessDraft.receipt(event,session,site,response)
+  }
+  require(payload.getString("idempotency_key")==event.eventId)
   val stock=payload.has("stock_kind");val grouped=!stock&&payload.has("item_id");val action=if(stock)"sync-stock" else if(grouped)"sync-item-sale" else "sync-sale"
   if(stock)require(payload.getString("stock_kind") in setOf("receipt","loss","count")&&session.role!="staff")
   val j=request("operation",JSONObject().put("site_id",site).put("action",action).put("payload",payload),session.token)
