@@ -19,7 +19,7 @@ const {mkdirSync,readFileSync,writeFileSync}=require('node:fs');
  const footerLogo=page.locator('.site-footer .wordmark img');assert.equal(await footerLogo.getAttribute('src'),'/media/naxa-logo.png');assert.equal(await footerLogo.evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');assert.equal(await footerLogo.evaluate(n=>getComputedStyle(n.parentElement).backgroundColor),'rgba(0, 0, 0, 0)');
  const links=page.locator('.site-footer .footer-content nav');assert.equal(await links.evaluate(n=>getComputedStyle(n).flexDirection),'column');assert.equal(await links.locator('a').count(),8);assert.ok(await links.evaluate(n=>{const a=[...n.querySelectorAll('a')].map(x=>x.getBoundingClientRect());return a.every((x,i)=>i===0||x.top>a[i-1].bottom-1&&Math.abs(x.left-a[0].left)<2)}));
  assert.equal(await page.locator('.vr-row').first().evaluate(n=>getComputedStyle(n).borderTopWidth),'0px');
- assert.equal(await page.locator('.vr-mosaic .vr-project').count(),14);
+ assert.equal(await page.locator('.vr-mosaic .vr-project').count(),15);
  assert.equal(await page.locator('.vr-projects .vr-project').count(),4);
  assert.equal(await page.locator('.vr-experience>section').count(),6);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width+' '+lang);

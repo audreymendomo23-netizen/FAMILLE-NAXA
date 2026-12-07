@@ -135,3 +135,5 @@ img.product-logo{background:transparent!important;border:0!important;box-shadow:
 
 /* Keep only essential disclosure for screenshots with sample data. */
 .example-data{display:block;font-size:.72rem;line-height:1.35;color:var(--muted,#475569);text-align:end;margin-top:6px}.editorial-photo:has(.example-data){position:relative}
+
+.product-my-naxa{--product-accent:#ffd400;--product-ink:#103e2e}

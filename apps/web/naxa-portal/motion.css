@@ -368,3 +368,6 @@ body[data-layout="video-reference"] .device-showcase{background:linear-gradient(
 body[data-layout="video-reference"] .device-frame{filter:drop-shadow(0 6px 8px #12271b20)}
 body[data-design="naxa-video"] .vr-mosaic .interface-capture picture{padding:3px;border-radius:4px;box-shadow:none}
 @media(max-width:600px){body[data-design="naxa-video"] .interface-capture picture{padding:6px;border-radius:8px}}
+
+/* Fifteen product marks: 4 + 4 + 3 + 4, balanced in the existing gallery. */
+.premium-cloud li:nth-child(n){grid-column:span 3}.premium-cloud li:nth-child(n+9):nth-child(-n+11){grid-column:span 4}

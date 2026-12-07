@@ -7,7 +7,7 @@ assert.match(origin,/^https:\/\/[0-9a-f]{8}\.naxa-portal\.pages\.dev$/);
 await mkdir('final-proof',{recursive:true});
 const readJSON=async name=>JSON.parse(await readFile(join(root,name),'utf8'));
 const routes=await readJSON('routes.json'),captures=(await readJSON('media/interface-capture-manifest.json')).images,display=await readJSON('media/display-manifest.json');
-assert.equal(routes.length,192);
+assert.equal(routes.length,198);
 assert.equal(Object.keys(captures).length,8);
 assert.equal(captures.jobly.view,'offers');
 assert.equal(captures.loyable.view,'owner-dashboard');

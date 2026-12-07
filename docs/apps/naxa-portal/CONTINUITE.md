@@ -634,3 +634,8 @@ Le commit e57e2dc7 a produit 70/70 tests statiques verts, 192 pages et trois qua
 ### 07/12/2026 — Animations sans commandes Pause visibles
 
 Décision du fondateur : suppression des boutons Pause/Reprendre des diaporamas, galeries de logos et bandeaux défilants sur la vitrine, FR/EN/AR. Navigation manuelle par flèches conservée; reprise automatique après sortie du survol ou du focus; arrêt automatique hors écran et respect de prefers-reduced-motion. Commande globale discrète Accessibilité au footer conservée pour les utilisateurs ayant besoin de réduire les mouvements. Tests adaptés à l'accessibilité globale et ajout d'un contrat d'absence des boutons locaux. Correction de l'ancienne attente arabe « طلب عرض توضيحي » par « طلب عرض تقديمي » dans la recette contact. Push sans force et qualification à confirmer.
+
+
+### 07/12/2026 — My NAXA, 15e application
+
+Décision fondateur : uniquement dans le catalogue des applications et ses galeries, sans rubrique institutionnelle autonome. Positionnement « L’espace de collaboration et de partenariat »; rejoindre NAXA, collaborer, développer des partenariats, grandir ensemble. Fiche FR/EN/AR, accès réservé aux membres autorisés via l’URL existante (pas de promesse d'inscription libre ni de tarifs). Logo original de la branche work/my-naxa-pwa-hotfix-20261207 (blob 270079497d1f8865417070bb541c98db266e2892), conversion WebP au build; photographie de collaboration de NAXA SERVICES (blob 0d10f8ec656dcaa1da5322ada95821f6795f5d73), provenance conservée. 15 applications, 198 routes attendues. Aucun changement du code My NAXA lui-même, ni de ses accès. Droits médias et publication commerciale restent à qualifier.

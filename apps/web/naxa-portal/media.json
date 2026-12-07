@@ -478,6 +478,35 @@
       "sourcePath": "apps/naxa360/branding/naxa360-logo.png",
       "gitBlob": "6e5588cd017557612c8d5184ad12ad630b718d06",
       "rights": "existing-brand-founder-approved"
+    },
+    {
+      "id": "brand-my-naxa",
+      "kind": "logo",
+      "file": "media/my-naxa-logo.svg",
+      "product": "my-naxa",
+      "width": 635,
+      "height": 172,
+      "alt": "My NAXA",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "531f1042284f017e6b6980fe1b3a0fb9b27ef611",
+      "sourcePath": "apps/web/naxa-control/public/my-naxa-logo.svg",
+      "gitBlob": "270079497d1f8865417070bb541c98db266e2892",
+      "rights": "existing-brand-official-app"
+    },
+    {
+      "id": "my-naxa",
+      "product": "my-naxa",
+      "kind": "visual",
+      "file": "media/my-naxa-collaboration.jpg",
+      "width": null,
+      "height": null,
+      "alt": "Équipe en collaboration professionnelle",
+      "sourceRepo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "sourceRef": "13bdd4e686998d0b6f4c659a52e42c3a97d2ab6b",
+      "sourcePath": "apps/web/naxa-services/public/media/teamwork.jpg",
+      "gitBlob": "0d10f8ec656dcaa1da5322ada95821f6795f5d73",
+      "rights": "existing-product-visual",
+      "native": true
     }
   ]
 }

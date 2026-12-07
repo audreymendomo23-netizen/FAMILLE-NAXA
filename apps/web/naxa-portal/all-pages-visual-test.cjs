@@ -4,7 +4,7 @@ const {inspectMedia}=require('./media-audit.cjs');
 const base=process.env.NAXA_PREVIEW_ORIGIN||'http://127.0.0.1:4173',lang=process.env.AUDIT_LANG||'fr';
 const match=r=>lang==='fr'?!r.startsWith('/en/')&&!r.startsWith('/ar/'):r.startsWith('/'+lang+'/');
 (async()=>{const browser=await chromium.launch({headless:true});fs.mkdirSync('browser-proof',{recursive:true});const report=[];try{
- const routes=JSON.parse(fs.readFileSync('dist/routes.json','utf8')).filter(match);assert.equal(routes.length,64);
+ const routes=JSON.parse(fs.readFileSync('dist/routes.json','utf8')).filter(match);assert.equal(routes.length,66);
  for(const width of [320,390,900,1440]){
  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});let errors=[];page.on('pageerror',e=>errors.push(e.message));
  for(const route of routes){errors=[];const record={route,width,lang,errors};try{
@@ -16,5 +16,5 @@ const match=r=>lang==='fr'?!r.startsWith('/en/')&&!r.startsWith('/ar/'):r.starts
  }catch(e){record.failure=e.message;record.ok=false;}report.push(record);
  fs.writeFileSync('browser-proof/all-pages-'+lang+'.json',JSON.stringify({origin:base,lang,expected:routes.length*4,report},null,2));
  }await page.close();}
- assert.equal(report.length,256);assert.deepEqual(report.filter(x=>!x.ok),[],'All-page route failures');console.log('ALL PAGES',lang,report.length,'route/viewport checks passed');
+ assert.equal(report.length,264);assert.deepEqual(report.filter(x=>!x.ok),[],'All-page route failures');console.log('ALL PAGES',lang,report.length,'route/viewport checks passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

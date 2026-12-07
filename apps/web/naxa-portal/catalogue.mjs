@@ -12,6 +12,7 @@ export const products = [
  ["cotiz","COTIZ","finance","Gestion des cotisations."],
  ["campus237","CAMPUS237","education","Services numériques pour les établissements scolaires et les parents."],
  ["jobly","JOBLY","education","Agrégation des opportunités d’emploi en Afrique, accompagnement des talents et recrutement intelligent."],
+ ["my-naxa","My NAXA","entreprise","My NAXA vous permet de rejoindre l’écosystème NAXA, de collaborer avec ses équipes et de développer des opportunités de partenariat."],
  ["naxa360","NAXA 360","entreprise","Pilotage commercial, relation client et suivi des performances de vos équipes."],
  ["widemeet","WideMeet","entreprise","Communication et réunions professionnelles."]
 ].map(([slug,name,sector,description])=>({slug,name,sector,description,release:null}));
@@ -61,6 +62,7 @@ export const synonyms={
  cotiz:"tontine cotisation association contributions savings",
  campus237:"école parent bulletin classement school education",
  jobly:"emploi recrutement candidat job hiring recruitment afrique africa carrière career opportunités opportunities talents",
+ "my-naxa":"staff collaborateurs partenaires partenariat ambassadeur rejoindre collaboration opportunities partnership staff team join",
  naxa360:"crm prospection vente commerciale objectifs performance équipe reporting business intelligence sales customer relationship",
  widemeet:"visioconférence réunion traduction video meeting"
 };
@@ -75,4 +77,4 @@ export function advise(sectorIds,needs=[],sites=1){
 }
 
 // CAT-04: explicitly documented web entry points, not signed commercial releases.
-export const knownWebEntries=Object.freeze({"loyable":"https://loyable-r0g.pages.dev/","jobly":"https://jobly-c0651.vercel.app/","grillad":"https://grillad.pages.dev/","widemeet":"https://widemeet.pages.dev/"});
+export const knownWebEntries=Object.freeze({"my-naxa":"https://naxa-control.pages.dev/","loyable":"https://loyable-r0g.pages.dev/","jobly":"https://jobly-c0651.vercel.app/","grillad":"https://grillad.pages.dev/","widemeet":"https://widemeet.pages.dev/"});
