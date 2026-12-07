@@ -50,7 +50,7 @@ returns jsonb language sql immutable security invoker set search_path=pg_catalog
    when lower(seg->>'text') ~ '(pas décidé|not decided|not agree|ne décidons pas|refusons|we reject|we refuse|nous refusons)' then 'refusal'
    when lower(seg->>'text') ~ '(^|[[:space:][:punct:]])(si|if|unless|à condition|sous réserve|provided that)([[:space:][:punct:]]|$)' then 'conditional'
    when lower(seg->>'text') ~ '(proposons|suggest|propose|hypothèse|hypothetical|pourrions|could consider)' then 'proposal'
-   when lower(seg->>'text') ~ '^[[:space:]]*(nous nous abstenons|je m.abstiens|we abstain|i abstain)([[:space:][:punct:]]|$)' then 'abstention'
+   when lower(seg->>'text') ~ '^[[:space:]]*(nous nous abstenons|je m[''’]abstiens|we abstain|i abstain)([[:space:][:punct:]]|$)' then 'abstention'
    when lower(seg->>'text') ~ '^[[:space:]]*(nous avons décidé|nous décidons|la décision est|we decided|we have decided|we agree to|action item:|action à réaliser:)' then 'decision'
    else null end as kind
   from segments
