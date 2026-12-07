@@ -30,7 +30,17 @@ test("public Pages UI and exact-origin CORS",async()=>{
   await page.getByRole("button",{name:"FR",exact:true}).click();
   await page.getByRole("button",{name:"Thème",exact:true}).click();
   assert.equal(await page.locator("main").getAttribute("data-theme"),"dark");
-  assert.ok((await page.locator("main").evaluate(e=>getComputedStyle(e).backgroundImage)).includes("zipple-restaurant-bar.webp"));
+  assert.equal(await page.locator('main[data-view="login"]>article>img.brand').getAttribute("src"),"/zipple-logo.jpg");
+  await page.locator('main[data-view="login"]>article>img.brand').evaluate(async img=>{await img.decode()});
+  const scene=page.locator(".zipple-restaurant-scene");
+  assert.equal(await scene.getAttribute("aria-hidden"),"true");
+  assert.equal(await scene.locator(".zr-dome").evaluate(e=>getComputedStyle(e).animationName),"zr-lift");
+  await page.getByRole("button",{name:"Pause animation",exact:true}).click();
+  assert.equal(await scene.locator(".zr-dome").evaluate(e=>getComputedStyle(e).animationPlayState),"paused");
+  await page.getByRole("button",{name:"Animer le fond",exact:true}).click();
+  await page.emulateMedia({reducedMotion:"reduce"});
+  assert.equal(await scene.locator(".zr-dome").evaluate(e=>getComputedStyle(e).animationName),"none");
+  console.log("ZIPPLE_PAGES_3D_OFFICIAL_LOGO_MOTION_PASS");
   assert.equal(await page.getByRole("checkbox",{name:"Rester connecté"}).isChecked(),false);
   let noCookie;for(let i=0;i<24;i++){noCookie=await fetch(origin+"/session/refresh",{method:"POST",headers:{origin,"Content-Type":"application/json"},body:"{}",redirect:"error"});if(noCookie.headers.get("x-zipple-session-revision")==="3")break;await new Promise(r=>setTimeout(r,5000))}assert.equal(noCookie?.headers.get("x-zipple-session-revision"),"3","new session worker not deployed");assert.equal(noCookie.status,401,"Pages session worker must fail closed without cookie");assert.match(noCookie.headers.get("set-cookie")??"",/HttpOnly; SameSite=Strict; Max-Age=0/);
   console.log("ZIPPLE_PAGES_PHOTO_AND_COOKIE_BOUNDARY_PASS");
