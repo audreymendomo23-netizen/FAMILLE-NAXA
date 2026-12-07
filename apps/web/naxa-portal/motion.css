@@ -280,13 +280,6 @@ body[data-design="naxa-video"] .product-opening .interface-capture figcaption{fo
 @media(max-width:820px){body[data-design="naxa-video"] .vr-experience .vr-hero{min-height:min(74svh,660px);padding-block:54px 90px}body[data-design="naxa-video"] .vr-hero-copy{margin-block:0}body[data-design="naxa-video"] .vr-mesh{height:44%;bottom:7%}}
 
 /* Source context: a real public access screen or a local demo, never imply a live connected dashboard. */
-body[data-design="naxa-video"] .interface-capture::after{content:"Interface publique";display:block;font-size:10px;line-height:1.4;letter-spacing:.03em;margin-top:5px;color:inherit}
-body[data-design="naxa-video"] .interface-capture[data-capture-kind^="local-"]::after{content:"Aperçu local"}
-html[lang="en"] body[data-design="naxa-video"] .interface-capture::after{content:"Public interface"}
-html[lang="en"] body[data-design="naxa-video"] .interface-capture[data-capture-kind^="local-"]::after{content:"Local preview"}
-html[lang="ar"] body[data-design="naxa-video"] .interface-capture::after{content:"واجهة عامة";letter-spacing:normal}
-html[lang="ar"] body[data-design="naxa-video"] .interface-capture[data-capture-kind^="local-"]::after{content:"معاينة محلية"}
-body[data-design="naxa-video"] .vr-mosaic .interface-capture::after{display:none}
 
 /* Commercial finish — no page numbering, balanced CTAs, authentic transparent wordmark. */
 body[data-design="naxa-video"] .vr-hero-bottom{justify-content:center}
@@ -367,3 +360,12 @@ body[data-layout="video-reference"] .device-showcase .device-frame{box-shadow:0 
 
 /* Four balanced rows for fourteen logos, without adding a new animation. */
 .premium-cloud li:nth-child(n){grid-column:span 4}.premium-cloud li:nth-child(-n+4),.premium-cloud li:nth-child(n+11){grid-column:span 3}
+
+/* Commercial display of genuine screenshots: preserve all screen content and the immutable originals. */
+body[data-design="naxa-video"] .interface-capture picture{height:auto;min-height:0;padding:clamp(8px,1.6vw,22px);background:linear-gradient(145deg,#f9fafb,#e5eae8);border:1px solid #d9e1dd;border-radius:clamp(8px,1.6vw,18px);box-shadow:0 14px 36px #142b2114;display:grid;place-items:center;overflow:hidden}
+body[data-design="naxa-video"] .interface-capture img,body[data-design="naxa-video"] .vr-projects .interface-capture img{display:block;width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;border:1px solid #d6dcd9;border-radius:clamp(3px,.6vw,8px);box-shadow:0 7px 20px #132a2022;transform:none}
+body[data-design="naxa-video"] .vr-project:hover .interface-capture img{transform:none}
+body[data-layout="video-reference"] .device-showcase{background:linear-gradient(145deg,#fbfcfc,#e5ebe8);border:1px solid #dce3df;box-shadow:0 12px 32px #152c2014}
+body[data-layout="video-reference"] .device-frame{filter:drop-shadow(0 6px 8px #12271b20)}
+body[data-design="naxa-video"] .vr-mosaic .interface-capture picture{padding:3px;border-radius:4px;box-shadow:none}
+@media(max-width:600px){body[data-design="naxa-video"] .interface-capture picture{padding:6px;border-radius:8px}}

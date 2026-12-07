@@ -16,5 +16,5 @@ const match=r=>lang==='fr'?!r.startsWith('/en/')&&!r.startsWith('/ar/'):r.starts
  }catch(e){record.failure=e.message;record.ok=false;}report.push(record);
  fs.writeFileSync('browser-proof/all-pages-'+lang+'.json',JSON.stringify({origin:base,lang,expected:routes.length*4,report},null,2));
  }await page.close();}
- assert.equal(report.length,248);assert.deepEqual(report.filter(x=>!x.ok),[],'All-page route failures');console.log('ALL PAGES',lang,report.length,'route/viewport checks passed');
+ assert.equal(report.length,256);assert.deepEqual(report.filter(x=>!x.ok),[],'All-page route failures');console.log('ALL PAGES',lang,report.length,'route/viewport checks passed');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

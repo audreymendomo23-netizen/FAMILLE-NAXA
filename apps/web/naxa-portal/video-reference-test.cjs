@@ -4,7 +4,7 @@ const {inspectMedia}=require('./media-audit.cjs');
 const origin=process.env.NAXA_PREVIEW_ORIGIN||'http://127.0.0.1:4173';
 const {mkdirSync,readFileSync,writeFileSync}=require('node:fs');
 (async()=>{const browser=await chromium.launch({headless:true});mkdirSync('browser-proof',{recursive:true});try{
- const mimePage=await browser.newPage();for(const slug of ['naxa-hotel','cotiz','kiosko','campus237']){const response=await mimePage.request.get(origin+'/media/illustrations/'+slug+'.svg');assert.equal(response.status(),200,slug);assert.match(response.headers()['content-type'],/^image\/svg\+xml(?:;|$)/,slug+' SVG MIME');}await mimePage.close();
+ const mimePage=await browser.newPage();const media=await (await mimePage.request.get(origin+'/media/display-manifest.json')).json();for(const slug of ['widemeet','jobly','campus237','widemeet-presentation']){const response=await mimePage.request.get(origin+'/'+media.images[slug].file);assert.equal(response.status(),200,slug);assert.match(response.headers()['content-type'],/^image\/(?:jpeg|png|webp)(?:;|$)/,slug+' raster MIME');}await mimePage.close();
  for(const width of [320,390,900,1440])for(const lang of ['','/en','/ar']){
  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
