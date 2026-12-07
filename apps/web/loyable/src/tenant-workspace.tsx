@@ -43,7 +43,7 @@ export function TenantWorkspace({session,locale}:{session:any,locale:Locale}){
  <div className="tenant-zone" id={ids[1]}>{head(1)}<TenantMemberships locale={locale}/></div>
  <div className="tenant-zone" id={ids[2]}>{head(2)}<p className="tenant-payment-notice">{d[7]}</p><PropertyAdvanced owner={false} locale={locale} tenantEntry={entry}/></div>
  <div className="tenant-zone" id={ids[3]}>{head(3)}<a className="tenant-payment-cta" href="#loyable-management" onClick={()=>openEntry(0)}>{{fr:"Consulter mes contrats",en:"View my contracts","ff-CM":"Ƴeewto konngoluuji am",ar:"عرض عقودي"}[locale]} →</a><ReceiptArchive locale={locale}/><ReceiptHistory locale={locale}/></div>
- <div className="tenant-zone" id={ids[4]}>{head(4)}<TenantDossiers locale={locale}/><PrivateDraftPanel session={session} locale={locale}/></div>
+ <div className="tenant-zone" id={ids[4]}>{head(4)}<TenantDossiers locale={locale} session={session}/><PrivateDraftPanel session={session} locale={locale}/></div>
  <div className="tenant-zone" id={ids[5]}>{head(5)}<TransverseHub session={session} locale={locale}/></div>
  </div></div>
 }
