@@ -125,6 +125,18 @@ class SecurityVirtualHardwareTest {
   failure{securityReadEvidence(ByteArrayInputStream(ByteArray(0)))}
   failure{securityReadEvidence(ByteArrayInputStream(ByteArray(262145)))}
  }
+
+ @Test fun presenceCsvNativeParity(){
+  val r=org.json.JSONObject().put("organization_id","qa-org").put("site_id","qa-site").put("shift_id","qa-shift").put("state","accepted").put("attendance_status","reviewed_complete").put("complete",true).put("worked_seconds",25200).put("pause_seconds",3600).put("late_seconds",120).put("early_departure_seconds",0).put("pending",0).put("rejected",0).put("anomalies",0).put("manual_approved_events",0).put("physical_presence_certified",false)
+  val header=listOf("organization_id","site_id","shift_id","state","attendance_status","complete","scheduled_start","scheduled_end","arrived_at","departed_at","worked_seconds","pause_seconds","late_seconds","early_departure_seconds","pending","rejected","anomalies","manual_approved_events","absence_approved","physical_presence_certified")
+  val values=listOf("qa-org","qa-site","qa-shift","accepted","reviewed_complete","true","","","","","25200","3600","120","0","0","0","0","0","","false")
+  val expected=listOf(header,values).joinToString("\r\n"){row->row.joinToString(","){"\""+it+"\""}}
+  assertEquals(expected,securityNativePresenceCsv(r))
+  val f=File.createTempFile("security-presence-",".csv",context.cacheDir)
+  try{val uri=Uri.fromFile(f);context.contentResolver.openOutputStream(uri,"wt")!!.use{it.write(securityNativePresenceCsv(r).toByteArray(Charsets.UTF_8))};assertEquals(expected,context.contentResolver.openInputStream(uri)!!.bufferedReader().use{it.readText()})}finally{f.delete()}
+  r.put("state","\u0001=1+1");assertTrue(securityNativePresenceCsv(r).contains("\"'\u0001=1+1\""))
+  r.put("state","a,\"b");assertTrue(securityNativePresenceCsv(r).contains("\"a,\"\"b\""))
+ }
  @Test fun device01_reportCapabilitiesWithoutCertification(){
   assertTrue(Build.VERSION.SDK_INT>=26)
   val pm=context.packageManager

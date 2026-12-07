@@ -10,6 +10,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 internal fun securityNativePresenceSupported(screen:String)=screen in setOf("B4.07","B4.12","B4.13","B5.10","B5.29","B5.33")
+internal fun securityNativePresenceCsv(r:JSONObject):String{
+ val keys=listOf("organization_id","site_id","shift_id","state","attendance_status","complete","scheduled_start","scheduled_end","arrived_at","departed_at","worked_seconds","pause_seconds","late_seconds","early_departure_seconds","pending","rejected","anomalies","manual_approved_events","absence_approved","physical_presence_certified")
+ fun quote(raw:String):String{
+  val clean=if(Regex("^[\\s\\u0000-\\u001f]*[=+@-]").containsMatchIn(raw))"'"+raw else raw
+  return "\""+clean.replace("\"","\"\"")+"\""
+ }
+ return keys.joinToString(","){quote(it)}+"\r\n"+keys.joinToString(","){k->quote(if(r.isNull(k))"" else r.optString(k))}
+}
 @Composable internal fun SecurityNativePresence(screen:String){
  if(!securityNativePresenceSupported(screen))return
  val context=LocalContext.current
@@ -17,7 +25,7 @@ internal fun securityNativePresenceSupported(screen:String)=screen in setOf("B4.
  var shifts by remember(screen,g){mutableStateOf<List<JSONObject>>(emptyList())};var selected by remember(screen,g){mutableStateOf("")};var report by remember(screen,g){mutableStateOf<JSONObject?>(null)};var busy by remember(screen,g){mutableStateOf(false)};var status by remember(screen,g){mutableStateOf("")}
  var exportData by remember(screen,g){mutableStateOf<String?>(null)}
  val save=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")){uri->val data=exportData;exportData=null;if(uri!=null&&data!=null&&n.generation==g){scope.launch{try{withContext(Dispatchers.IO){context.contentResolver.openOutputStream(uri)?.use{it.write(data.toByteArray(Charsets.UTF_8))}?:error("output unavailable")};if(n.generation==g)status="CSV enregistré."}catch(e:CancellationException){throw e}catch(_:Exception){if(n.generation==g)status="Export non confirmé."}}}}
- fun export(r:JSONObject){if(r.optString("shift_id")!=selected||exportData!=null)return;val keys=listOf("organization_id","site_id","shift_id","state","attendance_status","complete","scheduled_start","scheduled_end","arrived_at","departed_at","worked_seconds","pause_seconds","late_seconds","early_departure_seconds","pending","rejected","anomalies","manual_approved_events","absence_approved","physical_presence_certified");fun quote(raw:String):String{val clean=if(raw.trimStart().firstOrNull() in listOf('=','+','-','@'))"'"+raw else raw;return "\""+clean.replace("\"","\"\"")+"\""};exportData=keys.joinToString(",")+"\r\n"+keys.joinToString(","){k->quote(if(r.isNull(k))"" else r.optString(k))};save.launch("security-presence.csv")}
+ fun export(r:JSONObject){if(r.optString("shift_id")!=selected||exportData!=null)return;exportData=securityNativePresenceCsv(r);save.launch("security-presence.csv")}
  fun load(detail:Boolean){if(busy)return;busy=true;scope.launch{try{if(detail){val v=SecurityNativeApi.presenceReport(s,site,selected);if(n.generation==g)report=v}else{val v=SecurityNativeApi.records(s,site,"sec_shifts");if(n.generation==g){shifts=v;selected="";report=null}};if(n.generation==g)status="Données serveur confirmées."}catch(e:CancellationException){throw e}catch(_:Exception){if(n.generation==g){report=null;status="Rapport indisponible."}}finally{if(n.generation==g)busy=false}}}
  Text("Bilan de présence par vacation");Text("Pointages examinés dans la fenêtre planifiée ; aucune paie ni certification physique.")
  Button(enabled=!busy,onClick={load(false)}){Text("Charger les vacations")}
