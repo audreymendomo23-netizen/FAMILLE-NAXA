@@ -111,6 +111,7 @@ class MainActivity:ComponentActivity(){
  var session by remember{mutableStateOf<NativeSession?>(null)}
  var assistantOpen by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(false)}
  var selectedNav by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
+ var previousNav by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
  var backProgress by remember(session?.org,session?.member,session?.device,lockGeneration){mutableFloatStateOf(0f)}
  var backDirection by remember{mutableIntStateOf(1)}
  val drawerState=rememberDrawerState(DrawerValue.Closed)
@@ -146,10 +147,11 @@ class MainActivity:ComponentActivity(){
  }}
  val entryScroll=rememberScrollState()
  val focusManager=LocalFocusManager.current
- fun navigateLiving(target:Int){if(target!=selectedNav){focusManager.clearFocus(force=true);selectedNav=target}}
+ fun navigateLiving(target:Int){if(target!=selectedNav){focusManager.clearFocus(force=true);previousNav=if(target==4)selectedNav.coerceIn(0,3) else 0;selectedNav=target}}
+ fun completeLivingBack(){focusManager.clearFocus(force=true);selectedNav=previousNav;previousNav=0}
  LaunchedEffect(roleNav){if(!roleNav&&drawerState.isOpen)drawerState.snapTo(DrawerValue.Closed)}
  PredictiveBackHandler(enabled=roleNav&&selectedNav!=0&&!drawerState.isOpen&&!assistantOpen){events->
-  try{events.collect{event->backProgress=event.progress.coerceIn(0f,1f);backDirection=if(event.swipeEdge==0)1 else -1};navigateLiving(0)}
+  try{events.collect{event->backProgress=event.progress.coerceIn(0f,1f);backDirection=if(event.swipeEdge==0)1 else -1};completeLivingBack()}
   finally{backProgress=0f}
  }
  LaunchedEffect(roleNav,selectedNav){if(roleNav)entryScroll.scrollTo(0)}
@@ -245,7 +247,7 @@ class MainActivity:ComponentActivity(){
   val owner=s.role=="owner"
   val propertyState=remember(localScope(s),lockGeneration){PropertyWorkspaceState()}
   val tenantState=remember(localScope(s),lockGeneration){TenantDossierReadState()}
-  LivingRouteHost(selectedNav,backProgress,backDirection){
+  LivingRouteHost(selectedNav,previousNav,backProgress,backDirection){
   key("living-home:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(0,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LoyableRoleHero(s.role,locale,f.getValue(s.role))
@@ -324,12 +326,12 @@ class MainActivity:ComponentActivity(){
  }}}}}}
 
 // Keep in-memory form state during tab switches; only the selected route is measured and placed.
-@Composable private fun LivingRouteHost(selected:Int,progress:Float,direction:Int,content:@Composable ()->Unit){
+@Composable private fun LivingRouteHost(selected:Int,previous:Int,progress:Float,direction:Int,content:@Composable ()->Unit){
  val visualProgress by animateFloatAsState(progress,animationSpec=spring(stiffness=Spring.StiffnessMediumLow),label="predictive-back")
  Layout(content=content,modifier=Modifier.fillMaxWidth()){measurables,constraints->
   check(measurables.size==5)
   val active=measurables[selected].measure(constraints.copy(minHeight=0))
-  val preview=if(selected!=0&&visualProgress>0.001f)measurables[0].measure(constraints.copy(minHeight=0)) else null
+  val preview=if(selected!=previous&&selected!=0&&visualProgress>0.001f)measurables[previous].measure(constraints.copy(minHeight=0)) else null
   layout(active.width,active.height){
    preview?.placeRelative(0,0)
    active.placeRelativeWithLayer(0,0){translationX=direction*active.width*visualProgress*.80f;scaleX=1f-.08f*visualProgress;scaleY=scaleX;alpha=1f-.10f*visualProgress;clip=true}

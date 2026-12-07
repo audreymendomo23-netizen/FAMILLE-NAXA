@@ -50,8 +50,7 @@ internal class TenantDossierReadState {
  Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.secondaryContainer){
   Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
    Text(when(locale){"en"->"Rental records";"ar"->"الملفات الإيجارية";"ff-CM"->"Fiilde am";else->"Dossiers accessibles"},style=MaterialTheme.typography.labelLarge)
-   Text(if(loaded&&!error)rows.size.toString() else "—",style=MaterialTheme.typography.headlineLarge)
-   if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+   if(busy&&!loaded)LivingSkeletonBlock(Modifier.fillMaxWidth(.4f).height(40.dp)) else Text(if(loaded&&!error)rows.size.toString() else "—",style=MaterialTheme.typography.headlineLarge)
    if(loaded&&!error&&rows.isEmpty())Text(when(locale){"en"->"No rental record";"ar"->"لا توجد ملفات إيجارية";"ff-CM"->"Alaa fiilde";else->"Aucun dossier locatif"})
   }
  }
