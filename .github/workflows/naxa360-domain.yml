@@ -161,7 +161,7 @@ jobs:
       - run: node apps/naxa360/collect/collect-reference.test.mjs
       - run: node apps/naxa360/collect/collect-vertical.test.mjs
   collect-browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:17
