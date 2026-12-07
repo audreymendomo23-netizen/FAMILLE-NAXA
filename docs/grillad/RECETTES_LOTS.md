@@ -187,3 +187,17 @@ Neuf promotions P→L (six nouvelles assertions de catalogue/cash, trois preuves
 - REC-31 : paire QR locale avec partenaire fictif actif et consentement bilatéral, catalogue puis commande, révocation contrôlée. Scan physique et vrai partenaire restent ouverts.
 
 Bilan **19 L,18 P,2 C** ; L signifie assertion locale ciblée, non réception commerciale. REC-26 requalifiée sur SHA commun ; REC-32 reste P (deux paniers/paiements interapplications réels non prouvés). Nouveau complément unique au scénario manager existant, commit 26fb246a2ed680ec01638db72a821400d687eabf, blob 405e8d7957023ddc30dd794e75e08707148a10bc : REC-11/12 création et rejeu de deux sites en indépendant, activation centralisation et refus réseau rôles locaux ; REC-27/35 CA local et réseau, quatre horizons glissants jour/7/30/365 jours, rapprochement 1000+500 et coût 600, distinction confirmed_server_only ; REC-28 quatre codes/tarifs/périodicités locaux ; REC-38 objectif 2000 et ventilation vendeur/site/famille/article. Ces six REC restent P jusqu'aux résultats, les horizons glissants ne valent pas toutes périodes calendaires et le contrôle quatre prix ne vaut pas achat réel. Aucun code métier changé.
+
+
+## Section 126.23 — Qualification multisite attestée et réemploi prévision/point journalier, 07/12/2026 WAT
+26fb246a2ed680ec01638db72a821400d687eabf : six campagnes 39/39 SUCCESS. Manager 146306081191, scénario PASS 07/12 à 00:25:06 UTC, trois comptes GoTrue réels locaux distincts, nettoyage PASS 00:25:16 UTC. Source 405e8d7957023ddc30dd794e75e08707148a10bc.
+| REC | État | Preuve ciblée | Réserve |
+|---|---|---|---|
+| 11 | L | Deux nouveaux sites en mode indépendant, rejeu et répertoire | réception |
+| 12 | L | Bascule centralisée, réseau refusé aux rôles locaux | réception |
+| 27 | L | Rapports 1000 et 500, consolidé 1500, coût 600 | réception |
+| 28 | L | Quatre codes, montants et périodes actifs : 2000/24000/6000/60000 | achat réel |
+| 35 | L | Jour et horizons glissants 7/30/365 jours, CA et coûts rapprochés, somme des sites | périodes calendaires, sources réelles et UI |
+| 38 | L | Objectif 2000, ventilation site/famille/vendeur et filtre article | objectifs dimensionnels et réception |
+Bilan **25 L,12 P,2 C**, 39 REC ; L = assertion locale ciblée et non réception commerciale. P résiduelles : 13,15,21,22,23,24,29,32,34,36,37,39. C : 18,19. Pas de requalification implicite des cas non testés.
+Nouveau complément read-models existant c1ccc26d, correction préventive de lecture du résultat psql 72905429 (dernière ligne JSON après SET), runner local réemployé à une seule suite dans 61f5af25. REC-37/39 restent P : création réelle via gateway, horodatages historiques ajustés dans DB jetable uniquement, trois services 18h à 18h avec ventes de part et d'autre de minuit, prévision données insuffisantes/ruptures/estimation, lecture sans mutation, daily_tick, version initiale et rejeu, recomptage demandé manager et approuvé propriétaire, version 2 et conservation de la version 1, refus rôle vendeur. Pas de preuve de temps physique écoulé, ni de cron hébergé. Campagne 47773618822 sur première révision et qualification ciblée sur 61f5af25 à relever. Aucun nouveau PASS présumé.
