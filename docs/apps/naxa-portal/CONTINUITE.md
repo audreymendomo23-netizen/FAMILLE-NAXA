@@ -639,3 +639,8 @@ Décision du fondateur : suppression des boutons Pause/Reprendre des diaporamas,
 ### 07/12/2026 — My NAXA, 15e application
 
 Décision fondateur : uniquement dans le catalogue des applications et ses galeries, sans rubrique institutionnelle autonome. Positionnement « L’espace de collaboration et de partenariat »; rejoindre NAXA, collaborer, développer des partenariats, grandir ensemble. Fiche FR/EN/AR, accès réservé aux membres autorisés via l’URL existante (pas de promesse d'inscription libre ni de tarifs). Logo original de la branche work/my-naxa-pwa-hotfix-20261207 (blob 270079497d1f8865417070bb541c98db266e2892), conversion WebP au build; photographie de collaboration de NAXA SERVICES (blob 0d10f8ec656dcaa1da5322ada95821f6795f5d73), provenance conservée. 15 applications, 198 routes attendues. Aucun changement du code My NAXA lui-même, ni de ses accès. Droits médias et publication commerciale restent à qualifier.
+
+
+### 07/12/2026 — Recette My NAXA
+
+Preview 9d8bfe87 confirmée pour 9009c8b, 198 pages construites. Correction du classement linguistique de la marque My NAXA (nom propre invariant) et des attentes de tests du catalogue, galeries et médias différés. Aucun retrait du contrôle de traduction. Production non attestée; contrôles à relancer.
