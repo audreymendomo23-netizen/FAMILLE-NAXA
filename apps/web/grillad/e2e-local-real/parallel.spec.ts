@@ -206,6 +206,26 @@ test('@read-models reports, profile, notices, attendance, prediction and absent 
    expect(corrected).toMatchObject({version:2,data:{ca:2000,cash_difference:0,reviewed_cash_difference:-50}});
    expect(localSql("select count(*) from grillad_private.daily_summary where org='"+org+"' and site='"+site+"' and service_day='"+history[0]+"' and version=1 and data->>'reviewed_cash_difference'='0'")).toBe('1');
    expect(dailyTick().changed).toBe(0);
+   const dailyId='daily:'+history[0];
+   let feed=await o({action:'notice_feed'});
+   expect(feed.items.filter(x=>x.id===dailyId)).toHaveLength(1);
+   expect((await s({action:'notice_feed'})).items.some(x=>x.id===dailyId)).toBe(false);
+   expect(await o({action:'notice_ack',id:dailyId})).toBe(true);
+   expect(await o({action:'notice_ack',id:dailyId})).toBe(true);
+   expect((await o({action:'notice_feed'})).items.filter(x=>x.id===dailyId)).toEqual([expect.objectContaining({id:dailyId,read:true})]);
+   // A historical service with a register still open at its boundary must be provisional.
+   const openId=randomUUID();
+   await m('open_cash',{opening:0},openId);
+   const historicalStart="'"+history[2]+" 20:00:00+01'::timestamptz";
+   localSql("update grillad_private.cash set opened_at="+historicalStart+" where id='"+openId+"'");
+   expect(dailyTick().changed).toBeGreaterThanOrEqual(1);
+   const provisional=(await o({action:'daily_list'})).find(x=>x.service_day===history[2]);
+   expect(provisional.data).toMatchObject({provisional:true,open_cash_count:1,ca:2000});
+   expect((await m('close_cash',{counted:0})).difference).toBe(0);
+   localSql("update grillad_private.cash set closed_at="+historicalStart+"+interval '3 hours' where id='"+openId+"'");
+   expect(dailyTick().changed).toBeGreaterThanOrEqual(1);
+   expect((await o({action:'daily_list'})).find(x=>x.service_day===history[2]).data).toMatchObject({provisional:false,open_cash_count:0,ca:2000});
+   expect(dailyTick().changed).toBe(0);
   }finally{await close(request,manager)}
  }finally{await close(request,seller);await close(request,owner)}
 });
@@ -404,6 +424,27 @@ test('@attendance-review separate missing departure proof and independent approv
   await mutation(s)('missing_departure_decide',{request:event,decision:'approved',reason:'Interdit'},randomUUID(),403);
   await m('missing_departure_decide',{request:event,decision:'approved',reason:'Contrôlé'});
   const status=await s({action:'attendance_status'});expect(status.history).toHaveLength(1);expect(status.history[0].kind).toBe('arrival');expect(status.history[0].open_arrival).toBe(false);expect(status.missing_departures.find(x=>x.id===event).status).toBe('approved');
+  // Normal attendance, distinct proofs after the completed missing-departure interval.
+  const arrival2=randomUUID(),departure2=randomUUID(),base=Date.now();
+  const photoA=Buffer.from('ffd8ff010000000000000000000000ffd9','hex').toString('base64');
+  const photoD=Buffer.from('ffd8ff020000000000000000000000ffd9','hex').toString('base64');
+  const a2={...proof,event:arrival2,at:new Date(base-60000).toISOString(),photo:photoA};
+  const d2={...proof,event:departure2,kind:'departure',at:new Date(base-20000).toISOString(),photo:photoD};
+  expect(await s(a2)).toMatchObject({id:arrival2,confirmed:true,kind:'arrival'});
+  await s({...d2,photo:photoA},400);
+  expect(await s(d2)).toMatchObject({id:departure2,confirmed:true,kind:'departure'});
+  expect(await s(d2)).toMatchObject({id:departure2,confirmed:true});
+  const paired=(await s({action:'attendance_status'})).history;
+  expect(paired.find(x=>x.id===departure2)).toMatchObject({actor:accounts.seller.id,paired_arrival:arrival2,duration_seconds:40,effective_duration_seconds:40,photo_available:true});
+  expect(paired.find(x=>x.id===arrival2)).toMatchObject({actor:accounts.seller.id,open_arrival:false,photo_available:true});
+  for(const x of paired){expect(x).not.toHaveProperty('photo');expect(x).not.toHaveProperty('latitude');expect(x).not.toHaveProperty('longitude')}
+  expect(await s({action:'attendance_photo',id:arrival2})).toMatchObject({id:arrival2,jpeg:photoA});
+  expect(await o({action:'attendance_photo',id:departure2})).toMatchObject({id:departure2,jpeg:photoD});
+  await s({action:'attendance_photo',id:departure2,site:other},403);
+  await o({action:'attendance_photo',id:departure2,org:randomUUID()},403);
+  expect(localSql("select count(*) from grillad_private.attendance where id in ('"+arrival2+"','"+departure2+"') and org='"+org+"' and site='"+site+"' and actor='"+accounts.seller.id+"'")).toBe('2');
+  expect(localSql("select count(distinct photo_hash) from grillad_private.attendance where id in ('"+arrival2+"','"+departure2+"')")).toBe('2');
+  expect(localSql("select count(*) from grillad_private.attendance_photo_access where proof_id in ('"+arrival2+"','"+departure2+"')")).toBe('2');
  }finally{for(const t of [seller,manager,owner])await close(request,t)}
 });
 test('@push-worker real RPC lifecycle and FCM transport boundary stub, no external delivery',async({request})=>{
