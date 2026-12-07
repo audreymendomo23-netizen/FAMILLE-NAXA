@@ -9,7 +9,7 @@ EXPECTED = {
     "qr01_nativeBitmapRoundTrip", "qr02_malformedAndUnreadable",
     "gps01_freshnessAccuracyAndBounds", "gps02_androidMockProviderIsRejected",
     "storage01_contentResolverAndSha256", "storage02_bounds",
-    "device01_reportCapabilitiesWithoutCertification",
+    "device01_reportCapabilitiesWithoutCertification", "presenceCsvNativeParity",
 }
 CLASS = "cm.naxa.naxasecurity.SecurityVirtualHardwareTest"
 
@@ -26,7 +26,7 @@ def verify(raw):
             assert code in (0, 1), f"Non-success instrumentation status: {code}"
             name = fields.get("test")
             assert fields.get("class") == CLASS and name in EXPECTED, f"Unexpected case: {fields}"
-            assert fields.get("numtests") == "7", f"Unexpected case count: {fields}"
+            assert fields.get("numtests") == str(len(EXPECTED)), f"Unexpected case count: {fields}"
             (started if code == 1 else passed)[name] += 1
             assert passed[name] <= started[name] <= 1, f"Invalid lifecycle for {name}"
             fields = {}
@@ -34,15 +34,15 @@ def verify(raw):
             terminal.append(int(line.split(":", 1)[1].strip()))
     assert not re.search(r"INSTRUMENTATION_FAILED|shortMsg=|FAILURES!!!|Process crashed", raw, re.I), "Instrumentation failed"
     assert terminal == [-1], f"Missing or invalid terminal result: {terminal}"
-    assert re.search(r"(?m)^OK \(7 tests\)\s*$", raw), "Missing successful runner summary"
+    assert re.search(rf"(?m)^OK \({len(EXPECTED)} tests\)\s*$", raw), "Missing successful runner summary"
     expected = Counter({name: 1 for name in EXPECTED})
     assert started == passed == expected, f"Missing, skipped, duplicate or failed cases: {started=} {passed=}"
     return sorted(passed)
 
 if __name__ == "__main__":
     names = verify(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    suite = ET.Element("testsuite", name=CLASS, tests="7", failures="0", errors="0", skipped="0")
+    suite = ET.Element("testsuite", name=CLASS, tests=str(len(EXPECTED)), failures="0", errors="0", skipped="0")
     for name in names:
         ET.SubElement(suite, "testcase", classname=CLASS, name=name)
     ET.ElementTree(suite).write(sys.argv[2], encoding="utf-8", xml_declaration=True)
-    print("VIRTUAL qualification: 7/7 actual instrumented cases; no physical certification.")
+    print(f"VIRTUAL qualification: {len(names)}/{len(EXPECTED)} actual instrumented cases; no physical certification.")
