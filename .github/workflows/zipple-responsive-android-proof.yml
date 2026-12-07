@@ -1,0 +1,52 @@
+name: ZIPPLE — supplemental Android responsive profiles
+on:
+  push:
+    branches: [work/zipple-release-reconciliation-20261207]
+    paths: [".github/workflows/zipple-responsive-android-proof.yml"]
+permissions:
+  contents: read
+jobs:
+  android-device:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [compact, landscape, tablet]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d2571bd4704da92c420631fd5b7d3430ff3038f4
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: ZIPPLE Android 35 instrumented recipe
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            set -e
+            test "$(git rev-parse HEAD)" = "d2571bd4704da92c420631fd5b7d3430ff3038f4"
+            adb shell wm density 160
+            case "${{ matrix.profile }}" in
+              compact) adb shell wm size 320x568 ;;
+              landscape) adb shell wm size 844x390 ;;
+              tablet) adb shell wm size 800x1280 ;;
+            esac
+            adb shell wm size
+            adb shell wm density
+            bash docs/apps/zipple/n1/android-device-recipe.sh
+            echo ZIPPLE_NATIVE_RESPONSIVE_RECIPE_PASS "${{ matrix.profile }}"
