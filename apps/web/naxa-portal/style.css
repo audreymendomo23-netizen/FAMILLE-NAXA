@@ -129,3 +129,6 @@ body[data-layout="home"] .identity-number,body[data-layout="home"] .closing-spre
 
 /* NAXA 360 — brand-first visual, no fictitious interface capture. */
 .product-naxa360{--product-accent:#07850c;--product-wash:#f1f7ee}.naxa360-brand-visual picture{background:#fffdf4;padding:clamp(12px,4vw,48px);display:flex;align-items:center;justify-content:center;min-height:clamp(130px,20vw,260px)}.naxa360-brand-visual img{width:100%;height:auto;object-fit:contain!important;aspect-ratio:auto!important}.naxa360-brand-visual figcaption{display:none}
+
+/* Product marks must have no CSS matte; original sources remain immutable. */
+img.product-logo{background:transparent!important;border:0!important;box-shadow:none!important}

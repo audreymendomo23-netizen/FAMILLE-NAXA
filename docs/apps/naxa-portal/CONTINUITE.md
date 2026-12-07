@@ -604,3 +604,8 @@ Preuves : https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/4
 ## 07/12/2026 — Intégration institutionnelle NAXA 360
 
 Décision explicite du fondateur : identité orbitale NAXA, 360 vert, orbite jaune, validée dans le projet principal (d8eb86213cf8f8eddd3b6874648f48bfd8a77f83). Ajout de NAXA 360 en 14e solution, univers Business, aux catalogues, navigation, galerie, mosaïque et fiches FR/EN/AR. Fiche et guide dédiés : CRM, prospection, objectifs et performance. Présentation par logo approuvé, aucune fausse capture, aucun tarif ou lien Web non attesté. Conservation des autres solutions, du registre de publication, du domaine et de la stratégie Cloudflare. Qualification CI et hébergée requise sur cette révision avant toute déclaration de publication.
+
+
+## 07/12/2026 — Identités des applications
+
+Décision du fondateur : la solution pharmacie est présentée NAXA+, sans monogramme N jaune, avec signe + jaune canari à droite de l'inscription verte originale. Le logo institutionnel NAXA reste intact (header, footer, groupe). Dérivation depuis le PNG officiel, sans redessin du mot NAXA. Tous les logos des applications utilisent désormais la variante WebP détourée avec alpha dans les galeries, fiches, accès et animations ; originaux conservés et contrôle de neutralité des fonds. Ajout d'une recette alpha par solution. Corrections des quatre erreurs statiques relevées sur 001b88d (compteurs des médias, import tariffs, détection du titre NAXA 360 en arabe). Qualification et contrôle visuel nécessaires sur le nouveau commit ; aucune bascule DNS.

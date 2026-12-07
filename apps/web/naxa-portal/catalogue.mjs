@@ -1,6 +1,6 @@
 // Public editorial catalogue. Availability and release URLs must be separately verified.
 export const products = [
- ["naxa","NAXA","sante","Gérez votre pharmacie ou recherchez et réservez vos médicaments auprès des pharmacies participantes."],
+ ["naxa","NAXA+","sante","Gérez votre pharmacie ou recherchez et réservez vos médicaments auprès des pharmacies participantes."],
  ["naxa-security","NAXA SECURITY","entreprise","Sécurité, surveillance et pointage."],
  ["naxa-hotel","NAXA HOTEL","restauration","Gestion des établissements hôteliers."],
  ["naxa-services","NAXA SERVICES","services","Gestion des pressings, salons et parfumeries."],
