@@ -24,3 +24,5 @@ export default defineConfig(({mode})=>{
 // Publish the qualified eight-character personal-password policy, 2026-12-06.
 
 // Native Pages release of the qualified NAXA-only account access screens, 2026-12-07.
+
+// Release of qualified read-only assistant and NAXA-only access, 2026-12-07.
