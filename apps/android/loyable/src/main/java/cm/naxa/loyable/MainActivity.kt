@@ -133,18 +133,23 @@ class MainActivity:ComponentActivity(){
  LaunchedEffect(roleNav,landlordFocus,referralFocus){if(roleNav){val target=if(session?.role=="tenant"&&landlordFocus!=null)1 else if(session?.role=="owner"&&referralFocus.isNotBlank())4 else null;if(target!=null)navigateLiving(target)}}
  val colors=if(dark)LoyableDark else LoyableLight
  CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().imePadding().verticalScroll(entryScroll).padding(start=16.dp,end=16.dp,top=20.dp,bottom=if(roleNav)148.dp else if(session?.role=="owner")88.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
+ val s=session
  LoyableModule {
  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
   Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(172.dp).height(44.dp),contentScale=ContentScale.Fit)
-  TextButton(onClick={dark=!dark}){Text(if(dark)"☀" else "☾")}
+  Row(verticalAlignment=Alignment.CenterVertically){
+   TextButton(onClick={dark=!dark}){Text(if(dark)"☀" else "☾")}
+   LoyableLanguageMenu(locale){locale=it;message=""}
+  }
  }
- Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){listOf("fr","en","ff-CM","ar").forEach{l->TextButton(onClick={locale=l;message=""},enabled=locale!=l,modifier=Modifier.weight(1f)){Text(if(l=="ff-CM")"FF" else l.uppercase())}}}
  }
- val s=session
- if(!roleNav)Text(tr(if(s?.mustChange==true)"change_password_title" else if(recovery)"recovery_title" else "login_title"),style=MaterialTheme.typography.headlineMedium)
- Spacer(Modifier.height(12.dp))
+ if(s==null)LoyableLoginHero(locale)
+ if(!roleNav&&s!=null)Text(tr(if(s.mustChange)"change_password_title" else if(recovery)"recovery_title" else "login_title"),style=MaterialTheme.typography.headlineMedium)
+ if(s!=null)Spacer(Modifier.height(12.dp))
  if(s==null||s.mustChange){
- Text(tr(if(s?.mustChange==true)"change_password_explainer" else if(recovery)"recovery_explainer" else "login_subtitle"))
+ LoyableLoginFrame(s==null){
+ if(s==null)Text(if(recovery)tr("recovery_title") else when(locale){"en"->"Sign in to LOYABLE";"ar"->"تسجيل الدخول إلى LOYABLE";"ff-CM"->"Naatu e LOYABLE";else->"Connexion à LOYABLE"},style=MaterialTheme.typography.headlineMedium)
+ Text(if(s==null&&!recovery)when(locale){"en"->"Access your landlord or tenant workspace.";"ar"->"ادخل إلى مساحة المؤجر أو المستأجر.";"ff-CM"->"Naatu e nokkuure joom suudu walla jooɗiiɗo.";else->"Accédez à votre espace bailleur ou locataire."} else tr(if(s?.mustChange==true)"change_password_explainer" else "recovery_explainer"))
  if(s==null&&restoreRetry)TextButton(onClick={restoreAttempt++},enabled=!busy){Text(when(locale){"en"->"Retry saved session";"ff-CM"->"Fuɗɗito naatugol";else->"Réessayer la session enregistrée"})}
  
  if(s==null)OutlinedTextField(identifier,{identifier=it.uppercase()},label={Text(tr("login_identifier"))},placeholder={Text("LY-000000")},singleLine=true,modifier=Modifier.fillMaxWidth().testTag("living-login-id"))
@@ -157,7 +162,17 @@ class MainActivity:ComponentActivity(){
  }
  Button(onClick={submit()},enabled=!busy&&(if(s?.mustChange==true)password.isNotBlank()&&next.length>=10&&next==confirm else identifier.isNotBlank()&&(recovery||password.isNotBlank())),colors=ButtonDefaults.buttonColors(containerColor=colors.tertiary,contentColor=colors.onTertiary),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){if(busy)CircularProgressIndicator(Modifier.size(20.dp))else Text(tr(if(s?.mustChange==true)"save_password" else if(recovery)"send_recovery" else "sign_in"))}
  if(s==null)TextButton(onClick={recovery=!recovery;password="";message=""},enabled=!busy){Text(tr(if(recovery)"back_to_login" else "forgot_password"))}
- if(s==null){LoyableModule{LoyableEditorialPhoto(locale)};LoyableModule{B5PublicMarketplace(api,locale)};LoyableModule{LoyableFaq(locale)}}
+ if(s==null){
+  HorizontalDivider()
+  Text(when(locale){"en"->"Don't have an account yet?";"ar"->"ليس لديك حساب بعد؟";"ff-CM"->"A alaa konte tawo?";else->"Vous n’avez pas encore de compte ?"},style=MaterialTheme.typography.bodyMedium)
+  TextButton(modifier=Modifier.testTag("living-login-contact-naxa"),onClick={
+   val intent=android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(LOYABLE_NAXA_WHATSAPP))
+   try{context.startActivity(intent)}catch(_:android.content.ActivityNotFoundException){message=when(locale){"en"->"No browser available.";"ar"->"لا يوجد متصفح متاح.";"ff-CM"->"Wanngorde heɓotaako.";else->"Aucun navigateur disponible."}}
+  }){Text(when(locale){"en"->"Contact NAXA";"ar"->"تواصل مع NAXA";"ff-CM"->"Jokkondir e NAXA";else->"Contactez NAXA"},color=MaterialTheme.colorScheme.primary,style=MaterialTheme.typography.titleSmall)}
+  if(message.isNotEmpty())Text(message)
+ }
+ }
+ if(s==null){LoyableModule{B5PublicMarketplace(api,locale)};LoyableModule{LoyableFaq(locale)}}
  }else if(unlocked!=localScope(s)){
  val pinScope=localScope(s)
  val resetLabel=when(locale){"en"->"Reset forgotten PIN";"ff-CM"->"Waylu kode yejjitaande";else->"Réinitialiser le code oublié"}
@@ -254,7 +269,7 @@ class MainActivity:ComponentActivity(){
 }
  }
  if(s!=null&&(!roleNav||selectedNav==4))TextButton(onClick={if(!busy){busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){runCatching{api.transverse(s,"n6_push_unregister")};vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
- if(message.isNotEmpty())Text(message)
+ if(s!=null&&message.isNotEmpty())Text(message)
  }
  if(roleNav){Surface(modifier=Modifier.align(Alignment.BottomCenter).widthIn(max=920.dp).fillMaxWidth().navigationBarsPadding(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){NavigationBar(containerColor=MaterialTheme.colorScheme.surface,windowInsets=WindowInsets(0,0,0,0)){val labels=loyableNavLabels(session!!.role,locale);labels.forEachIndexed{i,label->NavigationBarItem(modifier=Modifier.testTag("living-nav-"+i),selected=selectedNav==i,onClick={navigateLiving(i)},icon={LoyableNavIcon(i)},label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}}}}
  val assistantOwner=session?.takeIf{it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
@@ -295,13 +310,55 @@ private fun Modifier.livingRouteSemantics(index:Int,selected:Int):Modifier =
  if(message.isNotBlank())Text(message,color=MaterialTheme.colorScheme.error)
 }
 
-@Composable private fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg") {
+internal const val LOYABLE_NAXA_WHATSAPP="https://wa.me/237681972237"
+internal const val LOYABLE_LOGIN_PHOTO="images/editorial/dec02/photo-15.jpg"
+
+@Composable private fun LoyableLanguageMenu(locale:String,onSelect:(String)->Unit){
+ var open by remember{mutableStateOf(false)}
+ val title=when(locale){"en"->"Choose language";"ar"->"اختر اللغة";"ff-CM"->"Suɓo ɗemngal";else->"Choisir la langue"}
+ Box{
+  TextButton(onClick={open=true},modifier=Modifier.testTag("living-language-menu").semantics{contentDescription=title}){
+   val color=MaterialTheme.colorScheme.primary
+   Canvas(Modifier.size(22.dp)){
+    val stroke=androidx.compose.ui.graphics.drawscope.Stroke(width=1.5.dp.toPx())
+    val radius=size.minDimension*.43f
+    drawCircle(color,radius,style=stroke)
+    drawOval(color,topLeft=Offset(size.width*.30f,size.height*.07f),size=androidx.compose.ui.geometry.Size(size.width*.40f,size.height*.86f),style=stroke)
+    drawLine(color,Offset(size.width*.07f,size.height*.5f),Offset(size.width*.93f,size.height*.5f),strokeWidth=1.5.dp.toPx())
+   }
+   Spacer(Modifier.width(4.dp));Text(if(locale=="ff-CM")"FF" else locale.uppercase())
+  }
+  DropdownMenu(expanded=open,onDismissRequest={open=false}){
+   listOf("fr" to "Français","en" to "English","ff-CM" to "Fulfulde","ar" to "العربية").forEach{(id,label)->
+    DropdownMenuItem(text={Text(label+if(id==locale)" ✓" else "")},onClick={open=false;onSelect(id)})
+   }
+  }
+ }
+}
+
+@Composable private fun LoyableLoginHero(locale:String){
+ Surface(Modifier.fillMaxWidth().testTag("living-login-hero"),shape=MaterialTheme.shapes.extraLarge,color=MaterialTheme.colorScheme.primaryContainer){
+  Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+   LoyableEditorialPhoto(locale,LOYABLE_LOGIN_PHOTO,showCaption=false,maxDecodeSize=2200)
+   Column(Modifier.padding(start=16.dp,end=16.dp,bottom=16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+    Text(when(locale){"en"->"Property management, every day.";"ar"->"إدارة عقاراتك كل يوم.";"ff-CM"->"Toppitagol cuuɗi ñalnde kala.";else->"Votre gestion immobilière au quotidien."},style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    Text("Living Experience",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.onPrimaryContainer)
+   }
+  }
+ }
+}
+@Composable private fun LoyableLoginFrame(login:Boolean,content:@Composable ()->Unit){
+ if(login)Surface(Modifier.fillMaxWidth().testTag("living-login-frame"),shape=MaterialTheme.shapes.extraLarge,color=MaterialTheme.colorScheme.surface,tonalElevation=1.dp){
+  Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){content()}
+ }else content()
+}
+@Composable private fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg",showCaption:Boolean=true,maxDecodeSize:Int=1400) {
  val context=LocalContext.current
- val photograph by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,context,asset){value=withContext(Dispatchers.IO){listOf(asset).firstNotNullOfOrNull{path->runCatching{run{val bounds=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true};context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,bounds)};require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>1400||bounds.outHeight/sample>1400)sample*=2;context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap()}}}.getOrNull()}}}
+ val photograph by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,context,asset,maxDecodeSize){value=withContext(Dispatchers.IO){listOf(asset).firstNotNullOfOrNull{path->runCatching{run{val bounds=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true};context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,bounds)};require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>maxDecodeSize||bounds.outHeight/sample>maxDecodeSize)sample*=2;context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap()}}}.getOrNull()}}}
  val decodedPhoto=photograph
  if(decodedPhoto!=null){
   Image(bitmap=decodedPhoto,contentDescription=null,modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(MaterialTheme.shapes.large).testTag("living-photo-"+asset),contentScale=ContentScale.Crop)
-  Text(when(locale){"en"->"Illustrative photograph";"ar"->"صورة توضيحية";"ff-CM"->"Natal hollirgal";else->"Photographie d’illustration"},style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+  if(showCaption)Text(when(locale){"en"->"Illustrative photograph";"ar"->"صورة توضيحية";"ff-CM"->"Natal hollirgal";else->"Photographie d’illustration"},style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
  }
 }
 

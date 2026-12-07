@@ -297,7 +297,14 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.activity.getSharedPreferences("loyable_locale",android.content.Context.MODE_PRIVATE).edit().putString("locale","fr").putBoolean("dark",false).commit()
   SessionVault(rule.activity).clear()
   rule.setContent{LoyableEntry(0,apiOverride=api)}
-  readyTag("living-login-id");fill("living-login-id",id)
+  readyTag("living-login-id")
+  rule.waitUntil(30000){rule.onAllNodesWithTag("living-photo-"+LOYABLE_LOGIN_PHOTO,useUnmergedTree=true).fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag("living-login-hero").assertExists()
+  rule.onNodeWithTag("living-login-frame").assertExists()
+  rule.onNodeWithTag("living-language-menu").assertHasClickAction()
+  rule.onNodeWithTag("living-login-contact-naxa").assertHasClickAction()
+  assertEquals("https://wa.me/237681972237",LOYABLE_NAXA_WHATSAPP)
+  fill("living-login-id",id)
   fill("living-login-password",password);click("Se connecter")
   readyTag("living-pin");fill("living-pin","4826")
   if(rule.onAllNodesWithTag("living-pin-confirm").fetchSemanticsNodes().isNotEmpty()){
