@@ -1,0 +1,7 @@
+<resources>
+<string name="duo_demo_notice">Offline validation lab — synthetic data only. No real account or transaction.</string>
+<string name="duo_queue_count">Provisional requests: %1$d</string>
+<string name="duo_enqueue">Add synthetic allocation request</string>
+<string name="duo_pending">Locally queued. No server confirmation.</string>
+<string name="duo_error">Local queue unavailable.</string>
+</resources>

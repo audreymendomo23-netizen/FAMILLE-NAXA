@@ -1,0 +1,7 @@
+<resources>
+<string name="duo_demo_notice">Atelier hors connexion — données fictives uniquement. Aucun compte réel ni transaction.</string>
+<string name="duo_queue_count">Demandes provisoires : %1$d</string>
+<string name="duo_enqueue">Ajouter une demande fictive d\'imputation</string>
+<string name="duo_pending">En attente locale. Aucune confirmation serveur.</string>
+<string name="duo_error">La file locale est indisponible.</string>
+</resources>
