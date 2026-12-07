@@ -80,6 +80,7 @@ jobs:
           previous=(p.get("canonical_deployment") or {}).get("id")
           assert previous
           print("Verified project and rollback reference",previous)
+          # Release uses only a qualified SHA and an authorized existing Pages project.
           config=p["deployment_configs"]["production"].get("env_vars") or {}
           allowed=set("VITE_ADMIN_SUPABASE_URL VITE_ADMIN_PUBLIC_KEY VITE_CONTROL_RELEASE_MODE VITE_CONTROL_CLIENT_PROVISION VITE_CONTROL_LOYABLE_PASSWORD_ONLY VITE_CONTROL_DUAL_WORKSPACE VITE_CONTROL_STAFF_DEFAULT VITE_CONTROL_FINANCIAL_READS VITE_CONTROL_MANAGED_PASSWORDS VITE_CONTROL_STAFF_WORKSPACE VITE_CONTROL_REGIONAL_WORKSPACE VITE_CONTROL_STAFF_GOVERNANCE VITE_CONTROL_INTEGRATION_READS VITE_CONTROL_NATIVE_CLIENTS VITE_CONTROL_GOOGLE_LOGIN VITE_CONTROL_WEBAUTHN_MFA VITE_CONTROL_GOOGLE_LINKED".split())
           values={}
