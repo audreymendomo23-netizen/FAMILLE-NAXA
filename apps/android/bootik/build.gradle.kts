@@ -13,7 +13,7 @@ android {
         applicationId = "cm.naxa.bootik"
         minSdk = 26
         targetSdk = 35
-        val apiUrl = providers.gradleProperty("bootikApiUrl").orElse("").get()
+        val apiUrl = providers.gradleProperty("bootikApiUrl").orElse("https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-gateway").get()
         require(apiUrl.isEmpty() || (apiUrl.startsWith("https://") && apiUrl.none { it == '\"' || it == '\\' || it.isWhitespace() }))
         buildConfigField("String", "BOOTIK_API_URL", "\"$apiUrl\"")
         versionCode = 1
