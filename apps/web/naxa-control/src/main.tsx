@@ -44,8 +44,9 @@ const nativeClientsEntry=releaseMode==='admin-initial'&&nativeClientsEnabled&&
  new URLSearchParams(window.location.search).get('workspace')==='clients';
 const loyablePasswordOnly=!nativeClientsEntry&&import.meta.env.VITE_CONTROL_CLIENT_PROVISION==='true'&&releaseMode==='admin-initial'&&(window.location.origin==='https://naxa-control.pages.dev'||(import.meta.env.VITE_CONTROL_LOYABLE_PASSWORD_ONLY==='true'&&window.location.hostname==='127.0.0.1'))&&import.meta.env.VITE_CONTROL_LOYABLE_PASSWORD_ONLY!=='false';
 const passwordOnly=import.meta.env.VITE_CONTROL_PASSWORD_ONLY==='true';
-// Explicit localhost-only qualification build. Hosted release remains unchanged.
-const scopedStaffCandidate=staffWorkspace&&managedPasswords&&import.meta.env.VITE_CONTROL_SCOPED_STAFF_CANDIDATE==='true'&&window.location.hostname==='127.0.0.1';
+// Candidate restricted to localhost or one immutable, explicitly pinned Pages preview.
+const scopedPreviewOrigin=import.meta.env.VITE_CONTROL_SCOPED_STAFF_PREVIEW_ORIGIN;
+const scopedStaffCandidate=staffWorkspace&&managedPasswords&&import.meta.env.VITE_CONTROL_SCOPED_STAFF_CANDIDATE==='true'&&(window.location.hostname==='127.0.0.1'||(typeof scopedPreviewOrigin==='string'&&/^https:\/\/[a-f0-9]{6,64}\.naxa-control\.pages\.dev$/.test(scopedPreviewOrigin)&&window.location.origin===scopedPreviewOrigin));
 const googleEnabled=!passwordOnly&&!loyablePasswordOnly&&import.meta.env.VITE_CONTROL_GOOGLE_LOGIN==='true'&&releaseMode==='admin-initial';
 const deviceMfa=!passwordOnly&&import.meta.env.VITE_CONTROL_WEBAUTHN_MFA!=='false'&&releaseMode==='admin-initial'&&window.location.origin==='https://naxa-control.pages.dev';
 const googleDirect=googleEnabled&&import.meta.env.VITE_CONTROL_GOOGLE_LINKED==='true';
