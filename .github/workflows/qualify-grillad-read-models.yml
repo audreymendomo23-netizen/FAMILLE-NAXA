@@ -106,3 +106,53 @@ jobs:
 # Requalification after isolated Auth fixture correction.
 
 # Requalify exact corrected negative IAM assertion.
+  advisor-offline-web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --workspace @famille/grillad-web --include-workspace-root=false --ignore-scripts
+      - run: npm test --workspace @famille/grillad-web
+      - run: npx --workspace @famille/grillad-web playwright install --with-deps chromium
+      - name: REC-15 and REC-18 targeted browser qualification
+        env:
+          VITE_GRILLAD_API_URL: https://grillad-fixture.supabase.co/functions/v1/grillad
+          VITE_GRILLAD_PUBLIC_KEY: sb_publishable_fixture
+        run: |
+          node scripts/grillad/cloudflare-pages-build.mjs
+          npm exec --workspace @famille/grillad-web -- playwright test --config playwright.connected.config.ts business.spec.ts --grep 'REC-15 browser offline|REC-18 assistant'
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Android build and tests (retry transient plugin resolution only)
+        env:
+          GRILLAD_FIREBASE_PROJECT: ${{ vars.GRILLAD_FIREBASE_PROJECT || secrets.GRILLAD_FIREBASE_PROJECT }}
+          GRILLAD_FIREBASE_SENDER: ${{ vars.GRILLAD_FIREBASE_SENDER || secrets.GRILLAD_FIREBASE_SENDER }}
+          GRILLAD_FIREBASE_APP_ID: ${{ vars.GRILLAD_FIREBASE_APP_ID || secrets.GRILLAD_FIREBASE_APP_ID }}
+          GRILLAD_FIREBASE_API_KEY: ${{ vars.GRILLAD_FIREBASE_API_KEY || secrets.GRILLAD_FIREBASE_API_KEY }}
+        shell: bash
+        run: |
+          bash scripts/grillad/gradle-ci.sh :grillad:testDebugUnitTest :grillad:assembleDebug
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grillad-android-test-results
+          path: apps/android/grillad/build/test-results/
+          if-no-files-found: ignore
