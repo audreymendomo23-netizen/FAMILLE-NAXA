@@ -9,21 +9,25 @@ const {chromium}=require('playwright');
 const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const principal={tenantId:'B',actorId:'bob',deviceId:'phone'};
 const handler=createCollectHandler({authenticate:async token=>token==='synthetic-browser-token'?principal:null,roleFor:async()=> 'n360_collect_b',clock:()=>new Date('2026-12-06T00:00:00.000Z')});
-let lose=false;
+let lose=false, dropped=0; const trace=[];
 const paths=new Set(['/apps/naxa360/collect/collect-panel.html','/apps/naxa360/collect/collect-panel.mjs','/apps/naxa360/collect/collect-queue.mjs','/apps/naxa360/collect/collect-transport.mjs','/packages/design-system/src/tokens.css','/packages/design-system/src/vision-product-360.css']);
 const server=createServer(async(req,res)=>{try{
- const url=new URL(req.url,'http://127.0.0.1');
+ const url=new URL(req.url,'http://127.0.0.1:'+server.address().port);
+ if(url.pathname==='/healthz'){res.writeHead(200,{'cache-control':'no-store'});res.end('online');return;}
  if(url.pathname.startsWith('/v1/')){
   const chunks=[];for await(const c of req)chunks.push(c);
-  const r=await handler(new Request(url,{method:req.method,headers:req.headers,...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})}));
-  if(lose&&r.status===201){lose=false;res.destroy();return;}
+  const headers=new Headers(); for(const name of ['authorization','content-type'])if(typeof req.headers[name]==='string')headers.set(name,req.headers[name]);
+  const r=await handler(new Request(url,{method:req.method,headers,...(req.method==='POST'?{body:new Uint8Array(Buffer.concat(chunks))}:{})}));
+  const reply=await r.clone().json();trace.push({status:r.status,outcome:reply.status,reason:reply.reason??null});console.log('COLLECT_HTTP',JSON.stringify(trace.at(-1)));
+  if(lose&&r.status===201){lose=false;dropped++;res.destroy();return;}
   res.writeHead(r.status,Object.fromEntries(r.headers));res.end(await r.text());return;
  }
  if(!paths.has(url.pathname)){res.writeHead(404);res.end();return;}
  res.writeHead(200,{'content-type':url.pathname.endsWith('.html')?'text/html':url.pathname.endsWith('.css')?'text/css':'text/javascript'});res.end(await readFile('.'+url.pathname));
- }catch{res.writeHead(500);res.end();}});
+ }catch(error){console.error('COLLECT_BRIDGE_ERROR',error.name,error.code??'',error.message);trace.push({bridgeError:error.name});if(!res.headersSent)res.writeHead(500);res.end();}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:390,height:844}});const page=await context.newPage();
+page.on('requestfailed',req=>{if(req.url().includes('/collect/events'))console.log('COLLECT_REQUEST_FAILED',req.failure()?.errorText);});
 let n=0;async function check(name,f){await f();n++;console.log('PASS',name)}
 try{
  await page.goto(base+'/apps/naxa360/collect/collect-panel.html');
@@ -43,7 +47,7 @@ try{
  await check('offline capture in actual IndexedDB',async()=>{await context.setOffline(true);await page.getByRole('combobox',{name:'Activité',exact:true}).selectOption('visit');await page.getByLabel('Compte rendu').fill('browser private synthetic');await page.getByRole('button',{name:'Enregistrer localement'}).click();await status.getByText('Activité enregistrée sur cet appareil.').waitFor();assert.equal(await page.evaluate(async()=> (await fixture.queue.list()).length),1);});
  await check('ciphertext and reopen same browser key',async()=>{const result=await page.evaluate(async()=>{const rows=await fixture.store.list(JSON.stringify(['naxa360','B','bob','phone','browser-fixture'])+':');const q=await fixture.reopen();return {encrypted:rows[0].ciphertext instanceof ArrayBuffer&&!JSON.stringify(rows).includes('browser private synthetic'),state:(await q.list())[0].state};});assert.deepEqual(result,{encrypted:true,state:'queued'});});
  await check('offline HTTP failure keeps queued',async()=>{await page.getByRole('button',{name:'Synchroniser'}).click();await status.getByText('Connexion indisponible ou réponse non confirmée.').waitFor();assert.equal(await page.evaluate(async()=> (await fixture.queue.list())[0].state),'queued');});
- await check('HTTP commit with lost acknowledgement',async()=>{await context.setOffline(false);await page.evaluate(()=>fixture.advance());lose=true;await page.getByRole('button',{name:'Synchroniser'}).click();await page.waitForFunction(async()=> (await fixture.queue.list())[0].attempts===2&& (await fixture.queue.list())[0].state==='queued');assert.equal(sql("select count(*) from naxa360_ref.collect_submission where event_id like 'browser-%'"),'1');});
+ await check('HTTP commit with lost acknowledgement',async()=>{await context.setOffline(false);await page.waitForFunction(async()=>{try{return (await (await fetch('/healthz',{cache:'no-store'})).text())==='online'}catch{return false}},{},{timeout:10000});await page.evaluate(()=>fixture.advance());lose=true;await page.getByRole('button',{name:'Synchroniser'}).click();await page.waitForFunction(async()=> (await fixture.queue.list())[0].attempts===2&& (await fixture.queue.list())[0].state==='queued');assert.equal(dropped,1,'Expected a real committed HTTP 201 before simulated loss; trace '+JSON.stringify(trace));assert.equal(sql("select count(*) from naxa360_ref.collect_submission where event_id like 'browser-%'"),'1');});
  await check('actual HTTP retry idempotent',async()=>{await page.evaluate(()=>fixture.advance());await page.getByRole('button',{name:'Synchroniser'}).click();await status.getByText('Activité synchronisée.').waitFor();assert.equal(sql("select count(*) from naxa360_ref.collect_submission where event_id like 'browser-%'"),'1');});
  await check('separate IndexedDB connections claim one event',async()=>{const calls=await page.evaluate(async()=>{const q2=await fixture.reopen(),e={...(await fixture.queue.list())[0].event,eventId:'browser-concurrent',deviceSequence:100};await fixture.queue.enqueue(e);let calls=0;const send=async e=>{calls++;return fixture.send(e)};await Promise.all([fixture.queue.syncOne(send),q2.syncOne(send)]);return calls});assert.equal(calls,1);});
  await check('missing credentials HTTP 401',async()=>{const r=await fetch(base+'/v1/tenants/B/collect/events',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});assert.equal(r.status,401);});
