@@ -1,0 +1,108 @@
+name: ZIPPLE — guarded production publication of qualified 3faaa66
+on:
+  push:
+    branches: [work/zipple-completion-20261126]
+    paths: [".github/workflows/zipple-release-qualified-3faaa66.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: zipple-production-publication
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SOURCE_SHA: 3faaa66b40c57807930149d64c82872e6fe18d1f
+      PROJECT: naxa-zipple
+      LIVE: https://naxa-zipple.pages.dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - name: Verify qualified candidate and independent evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          for run in 47713679506 47721365567; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '.conclusion' | grep -Fx success
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47713679437/jobs?filter=latest&per_page=100" --jq '[.jobs[] | select(.name=="qa-plan" or (.name|startswith("Local business — "))) | select(.conclusion=="success")] | length' | grep -Fx 13
+      - name: Read exact Pages project and production deployment before building
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::ZIPPLE Pages credentials missing from repository secrets"
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" > "$RUNNER_TEMP/zipple-pages-before.json"
+          jq -e --arg project "$PROJECT" '.success and .result.name==$project and .result.subdomain==($project+".pages.dev") and (.result.production_branch|type=="string" and length>0) and (.result.canonical_deployment.environment=="production")' "$RUNNER_TEMP/zipple-pages-before.json" >/dev/null
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.result.source.config | ((.owner + "/" + .repo_name)|ascii_downcase)==($repo|ascii_downcase)' "$RUNNER_TEMP/zipple-pages-before.json" >/dev/null
+          branch=$(jq -r '.result.production_branch' "$RUNNER_TEMP/zipple-pages-before.json")
+          old=$(jq -r '.result.canonical_deployment.deployment_trigger.metadata.commit_hash // empty' "$RUNNER_TEMP/zipple-pages-before.json")
+          [[ "$old" =~ ^[0-9a-f]{7,40}$ ]]
+          git check-ref-format --branch "$branch" >/dev/null
+          compare=$(gh api "repos/$GITHUB_REPOSITORY/compare/$old...$SOURCE_SHA" --jq '.status')
+          [[ "$compare" == ahead || "$compare" == identical ]] || { echo "::error::Production commit is not an ancestor of the qualified candidate; reconcile before deployment"; exit 1; }
+          printf 'PRODUCTION_BRANCH=%s\n' "$branch" >> "$GITHUB_ENV"
+          echo "ZIPPLE_PAGES_PREFLIGHT_PASS current=$old candidate=$SOURCE_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Reuse isolated ZIPPLE build
+        env:
+          VITE_ZIPPLE_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1
+        run: |
+          set -euo pipefail
+          node docs/apps/zipple/n1/prepare-ci-npm.mjs web
+          node --test scripts/zipple/cloudflare-pages-build.test.mjs
+          bash docs/apps/zipple/n1/ci-npm-install.sh workspace @famille/zipple-web
+          node scripts/zipple/cloudflare-pages-build.mjs
+          test -s apps/web/zipple/dist/index.html
+          test -s apps/web/zipple/dist/_worker.js
+          grep -R -l -F "$VITE_ZIPPLE_API_URL" apps/web/zipple/dist/assets >/dev/null
+          echo ZIPPLE_QUALIFIED_RELEASE_BUILD_PASS
+      - name: Publish only ZIPPLE to existing production branch
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" > "$RUNNER_TEMP/zipple-pages-recheck.json"
+          before=$(jq -r '.result.canonical_deployment.id' "$RUNNER_TEMP/zipple-pages-before.json")
+          after=$(jq -r '.result.canonical_deployment.id' "$RUNNER_TEMP/zipple-pages-recheck.json")
+          test "$before" = "$after"
+          test "$(jq -r '.result.production_branch' "$RUNNER_TEMP/zipple-pages-recheck.json")" = "$PRODUCTION_BRANCH"
+          npm exec --yes --package=wrangler@4.50.0 -- wrangler pages deploy apps/web/zipple/dist --project-name="$PROJECT" --branch="$PRODUCTION_BRANCH" --commit-hash="$SOURCE_SHA" --commit-dirty=true
+      - name: Verify public assets and deployment SHA
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            curl --fail --silent --show-error --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" > "$RUNNER_TEMP/zipple-pages-after.json"
+            if jq -e --arg sha "$SOURCE_SHA" '.success and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$sha and .result.canonical_deployment.latest_stage.status=="success"' "$RUNNER_TEMP/zipple-pages-after.json" >/dev/null; then break; fi
+            sleep 5
+          done
+          jq -e --arg sha "$SOURCE_SHA" '.success and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$sha and .result.canonical_deployment.latest_stage.status=="success"' "$RUNNER_TEMP/zipple-pages-after.json" >/dev/null
+          curl --fail --silent --show-error --max-time 30 "$LIVE/?qa=$SOURCE_SHA" > "$RUNNER_TEMP/zipple-live-index.html"
+          python3 - <<'PY'
+          import pathlib,re,os
+          dist=pathlib.Path("apps/web/zipple/dist")
+          local=(dist/"index.html").read_text()
+          live=(pathlib.Path(os.environ["RUNNER_TEMP"])/"zipple-live-index.html").read_text()
+          assets=set(re.findall(r'(?:src|href)="(/assets/[^"]+\.(?:js|css))"',local))
+          assert assets and all(a in live for a in assets), "live assets differ from candidate"
+          print("ZIPPLE_LIVE_CANDIDATE_ASSETS_PASS",len(assets))
+          PY
+          echo "ZIPPLE_PRODUCTION_SHA_PASS $SOURCE_SHA"
