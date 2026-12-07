@@ -38,8 +38,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: android-actions/setup-android@v3
       - name: Install isolated compile SDK 36
-        run: sdkmanager 'platforms;android-36'
+        run: |
+          set -euo pipefail
+          sdkmanager --install 'platforms;android-36'
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
@@ -139,8 +143,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: android-actions/setup-android@v3
       - name: Install isolated compile SDK 36
-        run: sdkmanager 'platforms;android-36'
+        run: |
+          set -euo pipefail
+          sdkmanager --install 'platforms;android-36'
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
