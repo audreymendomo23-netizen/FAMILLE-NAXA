@@ -40,9 +40,37 @@ jobs:
               try{
                 const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
                 await page.locator('body').waitFor({state:'visible'});
-                await page.waitForFunction(()=>document.body.innerText.trim().length>25,{timeout:15000});
+                await page.waitForFunction(()=>document.body.innerText.trim().length>25,undefined,{timeout:15000});
                 const metrics=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,textLength:document.body.innerText.trim().length,title:document.title,secure:isSecureContext}));
-                const result={device,url,http:response?.status(),...metrics,errors,failedAssets};
+                const pwa=await page.evaluate(async()=>{
+                  const manifestLink=document.querySelector('link[rel="manifest"]');
+                  if(!manifestLink)return {manifest:false};
+                  const response=await fetch(manifestLink.href,{cache:'no-store'});
+                  if(!response.ok)return {manifest:false,http:response.status};
+                  const m=await response.json();
+                  const start=new URL(m.start_url||'./',manifestLink.href);
+                  const scope=new URL(m.scope||'./',manifestLink.href);
+                  const icons=await Promise.all((m.icons||[]).map(async i=>{
+                    const iconUrl=new URL(i.src,manifestLink.href);
+                    if(iconUrl.origin!==location.origin)return {sizes:i.sizes,ok:false};
+                    const r=await fetch(iconUrl.href,{cache:'no-store'});
+                    return {sizes:i.sizes,type:r.headers.get('content-type'),ok:r.ok};
+                  }));
+                  return {manifest:true,display:m.display,startSameOrigin:start.origin===location.origin,scopeSameOrigin:scope.origin===location.origin,startInScope:start.pathname.startsWith(scope.pathname),startPath:start.origin===location.origin?start.pathname+start.search:null,icons,serviceWorkerSupported:'serviceWorker' in navigator};
+                });
+                if(!pwa.manifest||!pwa.startSameOrigin||!pwa.scopeSameOrigin||!pwa.startInScope||!pwa.icons?.length||pwa.icons.some(i=>!i.ok||!i.type?.startsWith('image/')))failures++;
+                let launch=null;
+                if(pwa.startPath){
+                  const started=await page.goto(new URL(pwa.startPath,url).href,{waitUntil:'domcontentloaded',timeout:30000});
+                  await page.waitForFunction(()=>document.body.innerText.trim().length>25,undefined,{timeout:15000});
+                  launch=await page.evaluate(async()=>{
+                    const registrations='serviceWorker' in navigator?await navigator.serviceWorker.getRegistrations():[];
+                    return {title:document.title,visible:document.body.innerText.trim().length>25,workers:registrations.map(r=>({scope:r.scope,active:!!r.active}))};
+                  });
+                  launch.http=started?.status();
+                  if(!started?.ok()||!launch.visible)failures++;
+                }
+                const result={device,url,http:response?.status(),...metrics,pwa,launch,errors,failedAssets};
                 console.log(JSON.stringify(result));
                 appendFileSync(process.env.GITHUB_STEP_SUMMARY,JSON.stringify(result)+'\n\n');
                 if(!response?.ok()||!metrics.secure||metrics.documentWidth>metrics.width+2||errors.length||failedAssets.length)failures++;
@@ -66,7 +94,10 @@ jobs:
           import os,re,json,urllib.request,urllib.error
           account=os.environ.get('CF_ACCOUNT','')
           token=os.environ.get('CF_TOKEN','')
-          if not re.fullmatch(r'[a-fA-F0-9]{32}',account) or not token:
+          account_valid=bool(re.fullmatch(r'[a-fA-F0-9]{32}',account))
+          token_present=bool(token)
+          print(json.dumps({'account_id_valid':account_valid,'dedicated_token_present':token_present}))
+          if not account_valid or not token_present:
               print('PAGES_MANAGEMENT_CREDENTIAL_UNAVAILABLE')
               raise SystemExit(1)
           url='https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/naxa-control'
