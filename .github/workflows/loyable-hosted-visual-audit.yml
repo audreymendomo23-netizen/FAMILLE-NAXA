@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/loyable-hosted-visual-audit.yml'
       - 'docs/loyable/qualification/hosted-visual-audit.mjs'
+      - 'docs/loyable/qualification/resolve-current-uiux-preview.sh'
 permissions:
   contents: read
   actions: read
@@ -28,7 +29,7 @@ jobs:
         id: resolve
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash docs/loyable/qualification/resolve-final-visual-preview.sh
+        run: bash docs/loyable/qualification/resolve-current-uiux-preview.sh
   audit:
     needs: candidate
     env:

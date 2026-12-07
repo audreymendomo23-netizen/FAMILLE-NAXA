@@ -4,7 +4,7 @@ import {mkdir,writeFile} from "node:fs/promises";
 const base=process.env.LOYABLE_CANDIDATE_ORIGIN??"";
 const candidateRevision=process.env.LOYABLE_CANDIDATE_REVISION??"";
 assert.match(base,/^https:\/\/[a-f0-9]{8,32}\.loyable(-[a-z0-9]+)?\.pages\.dev$/);
-assert.match(candidateRevision,/^[a-f0-9]{40}$/);assert.equal(candidateRevision,"bc830f8054a6f410678a1ca1642a4a1b55fead79","exact qualified application revision required");assert.equal(base,"https://0fa8c179.loyable-r0g.pages.dev");assert.match(process.env.GITHUB_SHA??"",/^[a-f0-9]{40}$/);
+assert.match(candidateRevision,/^[a-f0-9]{40}$/);assert.equal(candidateRevision,"e02d2a685e2b9873dc86943223a50a4d9d273d24","exact qualified application revision required");assert.equal(base,"https://5a50ee9c.loyable-r0g.pages.dev");assert.match(process.env.GITHUB_SHA??"",/^[a-f0-9]{40}$/);
 const member="e55cca70-3ff1-4cdd-bca3-dfa92edc4222",org="daf9c0db-9cfb-4061-bca2-68de96c97fec";
 const fixture="LY-E55CCA703FF1",siteName="NAXA TEST E2E",unitName="TEST E2E 01";
 
@@ -87,8 +87,11 @@ try{
    stage="mobile quick access "+probe.route+" "+mode;await activateRoute("loyable-overview");await activateRoute(probe.route);
    const shortcut=page.locator(".vp-task-nav").getByRole("button",{name:probe.name,exact:true});
    await shortcut.waitFor({state:"visible"});check(await shortcut.isEnabled());
+   stage="mobile quick access "+probe.route+" "+mode+" activation";
    if(mode==="pointer")await shortcut.click({timeout:3000});else{await shortcut.focus();check(await shortcut.evaluate(el=>document.activeElement===el));await page.keyboard.press("Enter");}
+   stage="mobile quick access "+probe.route+" "+mode+" destination visible";
    const destination=page.locator(probe.target);await destination.waitFor({state:"visible"});
+   stage="mobile quick access "+probe.route+" "+mode+" destination focus";
    await page.waitForFunction(sel=>document.activeElement===document.querySelector(sel),probe.target,{timeout:3000});
    if(probe.route==="loyable-assistance")check(await destination.getAttribute("aria-pressed")==="true");
    check((await measure()).overflow<=2);pass("mobile quick-access direct "+mode,{route:probe.route});
