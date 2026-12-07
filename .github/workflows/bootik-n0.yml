@@ -72,7 +72,7 @@ jobs:
           VITE_BOOTIK_API_URL: https://127.0.0.1:8787
         run: |
           npm install --workspace @famille/bootik-web --include-workspace-root=false --ignore-scripts
-          npm run build --workspace @famille/bootik-web
+          npm run build --workspace @famille/bootik-web -- --mode qualification
       - name: Real PostgreSQL API service recipe
         env:
           BOOTIK_TEST_ADMIN_URL: postgresql://postgres:test@localhost:5432/postgres
