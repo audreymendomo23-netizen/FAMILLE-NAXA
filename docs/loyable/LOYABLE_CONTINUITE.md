@@ -1,5 +1,20 @@
 # CONTRAT DE CONTINUITÉ LOYABLE — point d'entrée obligatoire (06/12/2026)
 
+## POLITIQUE ANDROID — CANAL STABLE — LOYABLE
+
+**Mandat fondateur — 07/12/2026 — lecture obligatoire par toute IA avant toute action.**
+
+Périmètre : expérience Android native, de l'ouverture à la déconnexion, reprise des modules existants ; couleurs dynamiques Material You prioritaires (palette de secours sur anciens Android), Edge-to-Edge, quatre onglets métier adaptés au produit + tiroir pour compte/destinations secondaires, gestes natifs et internes sans conflit, retour prédictif, Navigation 3, Bento UI, Plus Jakarta Sans / Inter (police arabe adaptée), Material Symbols Rounded 400, transitions partagées, ressorts, micro-interactions, skeleton shimmer et accessibilité. Ne pas copier les écrans métier de LOYABLE tels quels : adapter à la solution et à son cahier gelé. Aucun changement Web/PWA/backend, breakpoints ou autre application par ce mandat.
+
+Le canal choisi concerne les bibliothèques Android d'expérience/navigation, pas le statut de livraison commerciale ni le niveau de sécurité. Authentification, droits, finances, paiements et stockage restent sur socles stables et qualifiés. Versions exactes épinglées, compatibilité SDK/AGP/Kotlin/Compose vérifiée, branche isolée si nécessaire, CI et recettes par SHA, aucun contournement de tests ou fusion forcée. En l'absence de version du canal demandé pour une bibliothèque, consigner le manque et conserver le stable compatible jusqu'à disponibilité ; ne pas inventer de version ni rétrograder vers un ancien prérelease uniquement pour l'étiquette. Aucun passage automatique en production, aucun APK commercial sans preuves et mandat applicable.
+
+**Décision spécifique :** Uniquement des versions stables pour le nouveau socle d'expérience. Aucune Alpha/Beta/RC dans ce chantier. Navigation 3 stable 1.2.2 vérifiée au 07/12/2026 ; cible après qualification de la base isolée 1.0.1 et compatibilité avec Compose 1.10/SDK 36. Pas de mise à niveau aveugle.
+
+**Rôle de pilotage :** Principal Android Portfolio Architecture & Release Governance Architect ; reprendre les décisions métier et le dernier état CI de cette branche avant exécution.
+
+---
+
+
 **Mandat unique : Principal ERP Software Architect & Design Engineering Director.** Exécution bulk spécialisée, sans changement de rôle ni nouvelle demande d'autorisation pour les tâches incluses dans le mandat. Exclusivement LOYABLE.
 
 - Baseline web immuable : `33d02b470954de18940f4fbefeff4e8964d5d927` ; preview `https://55e51f5a.loyable-r0g.pages.dev` ; run 47633256012 SUCCESS, 23/23 public, responsive register et récupération après 503 prouvés. N0 47633255981 et foundation 47633256008 SUCCESS. Auth/Chromium/native antérieurs f83c4a93 SUCCESS, non transférables automatiquement.
