@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
 # Exact application candidate; derive immutable origin only from its successful deployment log.
 set -euo pipefail
-run=47808186043
-sha=aaf0a3ac6f2aef3f2a3e9cdc5b6017ad6cfc8a7f
+run=47808924981
+sha=77f83619cade258bb932625b5dd57cb25e99d796
+application=aaf0a3ac6f2aef3f2a3e9cdc5b6017ad6cfc8a7f
+# The preview was superseded by a qualification-only commit; prove equivalence.
+comparison="$(gh api "repos/$GITHUB_REPOSITORY/compare/$application...$sha")"
+jq -e --arg app "$application" '.status=="ahead" and .merge_base_commit.sha==$app and (.files|length)==5 and ([.files[].filename]|sort)==(["docs/loyable/LOYABLE_CONTINUITE.md","docs/loyable/qualification/conformity-journeys.mjs","docs/loyable/qualification/hosted-backend-smoke.mjs","docs/loyable/qualification/hosted-visual-audit.mjs","docs/loyable/qualification/resolve-current-uiux-preview.sh"]|sort)' <<<"$comparison" >/dev/null
+echo "Verified unchanged application $application; preview revision $sha"
+
 for attempt in $(seq 1 90); do
   info="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run")"
   test "$(jq -r .head_sha <<<"$info")" = "$sha"
@@ -31,5 +37,5 @@ assert len(urls)==1, 'deployment origin not unique'
 print(next(iter(urls)))
 PY
 )"
-printf 'origin=%s\nrevision=%s\n' "$origin" "$sha" >> "$GITHUB_OUTPUT"
+printf 'origin=%s\nrevision=%s\npreview_revision=%s\n' "$origin" "$application" "$sha" >> "$GITHUB_OUTPUT"
 echo "Qualified immutable preview: $origin"

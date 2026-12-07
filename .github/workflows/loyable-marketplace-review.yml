@@ -77,7 +77,7 @@ jobs:
         id: candidate
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash docs/loyable/qualification/resolve-current-preview.sh
+        run: bash docs/loyable/qualification/resolve-current-uiux-preview.sh
       - name: Hosted public review on exact preview without mocked API or customer mutations
         env:
           LOYABLE_HOSTED_PREVIEW_ORIGIN: ${{ steps.candidate.outputs.origin }}
