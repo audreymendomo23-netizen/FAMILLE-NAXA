@@ -176,7 +176,8 @@ test('@read-models reports, profile, notices, attendance, prediction and absent 
    const start="'"+serviceDay+" 18:00:00+01'::timestamptz";
    localSql("begin; update grillad_private.preparations set created_at="+start+"+interval '1 hour' where id='"+preparation+"'; update grillad_private.cash set opened_at="+start+",closed_at="+start+"+interval '9 hours' where id='"+cash+"'; update grillad_private.sales set created_at="+start+"+case when id='"+sale1+"' then interval '5 hours' else interval '7 hours' end where id in ('"+sale1+"','"+sale2+"'); update grillad_private.cash_receipts set recorded_at="+start+"+case when id='"+sale1+"' then interval '5 hours' else interval '7 hours' end where id in ('"+sale1+"','"+sale2+"') and org='"+org+"' and site='"+site+"'; commit;");
   }
-  const tick=JSON.parse(localSql("set role service_role; select public.grillad_daily_tick(50);"));
+  const dailyTick=()=>JSON.parse(localSql("set role service_role; select public.grillad_daily_tick(50);").split('\n').at(-1)!);
+  const tick=dailyTick();
   expect(tick.changed).toBeGreaterThanOrEqual(3);
   const summaries=await o({action:'daily_list'});
   for(const serviceDay of history){
@@ -185,7 +186,7 @@ test('@read-models reports, profile, notices, attendance, prediction and absent 
    expect(Date.parse(row.ends_at)-Date.parse(row.starts_at)).toBe(86400000);
    expect(new Date(row.starts_at).toISOString()).toBe(serviceDay+'T17:00:00.000Z');
   }
-  expect(JSON.parse(localSql("set role service_role; select public.grillad_daily_tick(50);")).changed).toBe(0);
+  expect(dailyTick().changed).toBe(0);
   await s({action:'daily_list'},403);
   const beforeForecast=await o({action:'snapshot',from:history[0],to:day});
   const forecast=await o({action:'prediction'});
@@ -200,11 +201,11 @@ test('@read-models reports, profile, notices, attendance, prediction and absent 
    const g=mutation(scoped(request,manager)),recount=randomUUID();
    expect((await g('cash_recount_request',{cash:cashIds[0],counted:1950,reason:'Recomptage historique CI'},recount)).status).toBe('pending');
    expect((await m('cash_recount_decide',{request:recount,decision:'approved',reason:'Contrôle CI'})).status).toBe('approved');
-   expect(JSON.parse(localSql("set role service_role; select public.grillad_daily_tick(50);")).changed).toBe(1);
+   expect(dailyTick().changed).toBe(1);
    const corrected=(await o({action:'daily_list'})).find(x=>x.service_day===history[0]);
    expect(corrected).toMatchObject({version:2,data:{ca:2000,cash_difference:0,reviewed_cash_difference:-50}});
    expect(localSql("select count(*) from grillad_private.daily_summary where org='"+org+"' and site='"+site+"' and service_day='"+history[0]+"' and version=1 and data->>'reviewed_cash_difference'='0'")).toBe('1');
-   expect(JSON.parse(localSql("set role service_role; select public.grillad_daily_tick(50);")).changed).toBe(0);
+   expect(dailyTick().changed).toBe(0);
   }finally{await close(request,manager)}
  }finally{await close(request,seller);await close(request,owner)}
 });
