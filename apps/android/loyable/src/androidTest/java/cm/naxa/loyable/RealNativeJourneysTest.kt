@@ -315,7 +315,11 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   if(rule.onAllNodesWithTag("living-pin-confirm").fetchSemanticsNodes().isNotEmpty()){
    fill("living-pin-confirm","4826");click("Enregistrer mon code")
   }else click("Déverrouiller")
-  rule.waitUntil(30000){rule.onAllNodesWithTag("living-hero-"+role).fetchSemanticsNodes().size==1}
+  try{rule.waitUntil(30000){rule.onAllNodesWithTag("living-hero-"+role,useUnmergedTree=true).fetchSemanticsNodes().size==1}}catch(e:Exception){
+   val tags=listOf("living-login-id","living-pin","living-pin-confirm","living-authenticated-scroll","living-entry-scroll","living-nav-0","living-route-0","living-hero-"+role)
+   val counts=tags.associateWith{rule.onAllNodesWithTag(it,useUnmergedTree=true).fetchSemanticsNodes().size}
+   throw AssertionError("Dashboard readiness ($role): $counts",e)
+  }
   rule.waitForIdle()
   rule.onNodeWithTag("living-nav-0").assertHasClickAction()
   rule.onNodeWithTag("living-nav-1").assertHasClickAction()

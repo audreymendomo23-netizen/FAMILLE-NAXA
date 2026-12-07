@@ -215,7 +215,7 @@ class MainActivity:ComponentActivity(){
  }
  Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).then(if(roleNav)Modifier else Modifier.navigationBarsPadding()).imePadding().padding(start=16.dp,end=16.dp,top=20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
  if(roleNav)EntryHeader()
- Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(entryScroll).padding(bottom=if(roleNav)148.dp else if(s?.role=="owner")88.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
+ Column(Modifier.weight(1f).fillMaxWidth().testTag(if(roleNav)"living-authenticated-scroll" else "living-entry-scroll").verticalScroll(entryScroll).padding(bottom=if(roleNav)148.dp else if(s?.role=="owner")88.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
  if(!roleNav)EntryHeader()
  if(s==null)LoyableLoginHero(locale)
  if(!roleNav&&s!=null)Text(tr(if(s.mustChange)"change_password_title" else if(recovery)"recovery_title" else "login_title"),style=MaterialTheme.typography.headlineMedium)
@@ -370,7 +370,7 @@ class MainActivity:ComponentActivity(){
   val preview=if(selected!=previous&&selected!=0&&visualProgress>0.001f)measurables[previous].measure(constraints.copy(minHeight=0)) else null
   layout(active.width,active.height){
    preview?.placeRelative(0,0)
-   active.placeRelativeWithLayer(0,0){translationX=direction*active.width*visualProgress*.80f;scaleX=1f-.08f*visualProgress;scaleY=scaleX;alpha=1f-.10f*visualProgress;clip=true}
+   if(visualProgress<=0.001f)active.placeRelative(0,0) else active.placeRelativeWithLayer(0,0){translationX=direction*active.width*visualProgress*.80f;scaleX=1f-.08f*visualProgress;scaleY=scaleX;alpha=1f-.10f*visualProgress;clip=true}
   }
  }
 }
@@ -379,6 +379,7 @@ private fun Modifier.livingRouteSemantics(index:Int,selected:Int):Modifier =
 
 @Composable private fun LocalPinPanel(manager:LocalAccessPinManager,memberScope:String,locale:String,onUnlocked:()->Unit){
  val t=pinCopy.getValue(locale)
+ val focus=LocalFocusManager.current
  var enrolled by remember(memberScope){mutableStateOf(manager.isConfigured(memberScope))}
  var pin by remember(memberScope){mutableStateOf("")}
  var confirm by remember(memberScope){mutableStateOf("")}
@@ -391,7 +392,7 @@ private fun Modifier.livingRouteSemantics(index:Int,selected:Int):Modifier =
   val result=if(enrolled)manager.verify(memberScope,pin)else manager.enroll(memberScope,pin)
   pin="";confirm=""
   when(result.code){
-   LocalAccessPinCode.SUCCESS->{enrolled=true;message="";onUnlocked()}
+   LocalAccessPinCode.SUCCESS->{enrolled=true;message="";focus.clearFocus(force=true);onUnlocked()}
    LocalAccessPinCode.INVALID->message=String.format(t.getValue("local_pin_invalid_attempts"),result.attemptsRemaining)
    LocalAccessPinCode.LOCKED->message=String.format(t.getValue("local_pin_blocked"),((result.retryAtMillis-System.currentTimeMillis()+999)/1000).coerceAtLeast(1))
    else->message=t.getValue("local_pin_storage_error")
