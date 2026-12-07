@@ -291,4 +291,42 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   click("Supprimer le brouillon");rule.waitUntil(15000){rule.onAllNodesWithText("Enregistré sur cet appareil — non transmis").fetchSemanticsNodes().isEmpty()}
   assertEquals("",PrivateDraftStore(rule.activity.applicationContext).load(restored).text)
  }
+
+ // Capture the same native entry composable used by MainActivity, with real isolated auth and no customer data.
+ private fun captureLivingDashboard(api:LoyableAuth,id:String,password:String,role:String){
+  rule.activity.getSharedPreferences("loyable_locale",android.content.Context.MODE_PRIVATE).edit().putString("locale","fr").putBoolean("dark",false).commit()
+  SessionVault(rule.activity).clear()
+  rule.setContent{LoyableEntry(0,apiOverride=api)}
+  readyTag("living-login-id");fill("living-login-id",id)
+  fill("living-login-password",password);click("Se connecter")
+  readyTag("living-pin");fill("living-pin","4826")
+  if(rule.onAllNodesWithTag("living-pin-confirm").fetchSemanticsNodes().isNotEmpty()){
+   fill("living-pin-confirm","4826");click("Enregistrer mon code")
+  }else click("Déverrouiller")
+  rule.waitUntil(30000){rule.onAllNodesWithTag("living-hero-"+role).fetchSemanticsNodes().size==1}
+  rule.waitForIdle()
+  rule.onNodeWithText("Accueil").assertHasClickAction()
+  rule.onNode(hasText(if(role=="owner")"Patrimoine" else "Mon logement") and hasClickAction()).assertHasClickAction()
+  // No screenshot of login, PIN, temporary passwords or provisioned access codes.
+  Thread.sleep(1200)
+  val png=requireNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
+  val dir=requireNotNull(rule.activity.getExternalFilesDir("living-evidence"))
+  java.io.File(dir,"dashboard-"+role+".png").outputStream().use{assertTrue(png.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}
+  png.recycle()
+ }
+ @Test fun livingOwnerDashboardCapture(){
+  val f=fixture();val api=api(f);val v=f.getJSONObject("architecture").getJSONObject("owner")
+  captureLivingDashboard(api,v.getString("login"),v.getString("password"),"owner")
+ }
+ @Test fun livingTenantDashboardCapture(){
+  val f=fixture();val api=api(f);val v=f.getJSONObject("landlord")
+  val landlord=api.login(v.getString("login"),v.getString("password"),false)
+  val provisioned=api.tenantAction(landlord,"tenant_create",JSONObject().put("display_name","Living dashboard fixture").put("site_id",landlord.sites.first().id))
+  val id=provisioned.getString("login_id");val temporary=provisioned.getString("temporary_password")
+  val initial=api.login(id,temporary,true)
+  val password="Living-Native!"+java.util.UUID.randomUUID()
+  val changed=api.changePassword(initial,temporary,password,true)
+  for(step in listOf("discovery","tour"))api.onboard(changed.access,step)
+  captureLivingDashboard(api,id,password,"tenant")
+ }
 }
