@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Resolve the already qualified immutable preview; never execute raw logs.
 set -euo pipefail
-run=47775118467
-sha=e02d2a685e2b9873dc86943223a50a4d9d273d24
-origin=https://5a50ee9c.loyable-r0g.pages.dev
+run=47782841202
+sha=c07eaeda78fb59a22ba3fff26c352f01e9f6af95
+origin=https://dc20af69.loyable-r0g.pages.dev
 info="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run")"
 test "$(jq -r .head_sha <<<"$info")" = "$sha"
 test "$(jq -r .head_branch <<<"$info")" = work/loyable-web-kanban-20261204
