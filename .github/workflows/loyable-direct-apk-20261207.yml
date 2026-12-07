@@ -1,0 +1,32 @@
+name: LOYABLE — direct Android test download
+on:
+  push:
+    branches: [work/mobile-downloads-20261207]
+    paths: ['.github/workflows/loyable-direct-apk-20261207.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: loyable-android-test-20261207-7d369bd
+      SOURCE: 7d369bde0d90c7b2182764dc10deec1d7d669480
+    steps:
+      - name: Retrieve verified APK from successful build
+        run: |
+          set -euo pipefail
+          test "$(gh run view 47854428667 --json conclusion --jq .conclusion)" = success
+          gh run download 47854428667 --name loyable-android-test --dir download
+          cd download
+          sha256sum --check SHA256SUMS.txt
+          test -s loyable-test.apk
+          grep -F "Source: $SOURCE" README.txt
+      - name: Publish private repository test prerelease
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" --target "$SOURCE" --prerelease --title "LOYABLE Android — test 2026-12-07" --notes "Debug-signed hosted test APK from successful CI run 47854428667. Not a production release. Real payments are not qualified; do not transfer funds." download/loyable-test.apk download/SHA256SUMS.txt download/README.txt
+          gh release view "$TAG" --json url,assets
