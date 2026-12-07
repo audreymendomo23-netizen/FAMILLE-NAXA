@@ -10,9 +10,12 @@ data class BootikCatalogCache(val organizationId:String,val memberId:String,val 
 @Dao
 interface BootikScopedDao{
  @Insert(onConflict=OnConflictStrategy.ABORT) suspend fun enqueue(event:BootikScopedEvent)
- @Transaction suspend fun enqueueBusiness(event:BootikScopedEvent){
+ suspend fun pendingBusiness(event:BootikScopedEvent):Boolean{
   val fp=BootikBusinessDraft.fingerprint(event)
-  if(events(event.organizationId,event.memberId,event.siteId).none{it.state=="queued"&&org.json.JSONObject(it.payload).has("_bootik_action")&&BootikBusinessDraft.fingerprint(it)==fp})enqueue(event)
+  return events(event.organizationId,event.memberId,event.siteId).any{it.state=="queued"&&org.json.JSONObject(it.payload).has("_bootik_action")&&BootikBusinessDraft.fingerprint(it)==fp}
+ }
+ @Transaction suspend fun enqueueBusiness(event:BootikScopedEvent){
+  if(!pendingBusiness(event))enqueue(event)
  }
  @Query("SELECT * FROM bk_scoped_outbox WHERE organizationId=:org AND memberId=:member AND siteId=:site ORDER BY sequence,eventId") suspend fun events(org:String,member:String,site:String):List<BootikScopedEvent>
  @Query("SELECT * FROM bk_scoped_outbox WHERE organizationId=:org AND memberId=:member AND siteId=:site ORDER BY sequence,eventId") fun observeEvents(org:String,member:String,site:String):kotlinx.coroutines.flow.Flow<List<BootikScopedEvent>>
