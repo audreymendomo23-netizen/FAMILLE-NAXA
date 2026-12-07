@@ -89,6 +89,15 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   val r=request("property_workspace",JSONObject().put("operation",operation).put("input",input),s.access)
   require(r.optBoolean("ok"));return r.getJSONObject("data")
  }
+ /** Own profile only: operation and identity are derived from the authenticated role, never user input. */
+ fun ownProfile(s:NativeSession,action:String,content:String?=null):JSONObject{
+  require(s.role in setOf("owner","tenant")&&!s.mustChange&&(s.role=="owner"||s.discoveryCompleted&&s.tourCompleted)&&s.expiresAt>System.currentTimeMillis())
+  require(action in setOf("get","put","delete"))
+  require(if(action=="put")content!=null&&content.length in 4..349528&&content.matches(Regex("[A-Za-z0-9+/]+={0,2}")) else content==null)
+  val input=JSONObject();if(content!=null)input.put("content",content)
+  val r=request("property_workspace",JSONObject().put("operation",s.role+"_profile_"+action).put("input",input),s.access)
+  require(r.optBoolean("ok"));return r.getJSONObject("data")
+ }
  fun transverse(s:NativeSession,operation:String,input:JSONObject=JSONObject()):JSONObject{
   require(operation.startsWith("n6_")&&!s.mustChange&&(s.role=="owner"||s.discoveryCompleted&&s.tourCompleted)&&s.expiresAt>System.currentTimeMillis())
   val r=request("property_workspace",JSONObject().put("operation",operation).put("input",input),s.access)

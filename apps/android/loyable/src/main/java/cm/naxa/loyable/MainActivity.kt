@@ -333,6 +333,7 @@ class MainActivity:ComponentActivity(){
   key("living-profile:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(4,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LivingSectionTitle(labels[4],modifier=Modifier.testTag("living-route-heading-4"))
+    if(selectedNav==4)key(localScope(s),lockGeneration){LoyableModule{LivingProfilePhoto(api,s,locale)}}
     if(!owner)LivingOfferCard(labels[4],when(locale){"en"->"Your preferences and account assistance.";"ar"->"تفضيلات الحساب والمساعدة.";"ff-CM"->"Cuɓe e ballal konte maa.";else->"Vos préférences et l’assistance de votre compte."},Modifier.fillMaxWidth().testTag("tenant-account-card"),emphasized=true)
     if(owner){
      LivingFocusedModule("subscription",secondaryRequest.takeIf{selectedNav==4}){BillingPanel(api,s,legacyLocale,referralFocus)}
