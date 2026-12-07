@@ -1,0 +1,43 @@
+name: LOYABLE — isolated offline responsive qualification
+on:
+  push:
+    branches: [work/loyable-offline-responsive-20261207]
+permissions:
+  contents: read
+jobs:
+  offline-web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node docs/loyable/qualification/n1-auth/offline-summary.test.mjs
+      - run: bash docs/loyable/qualification/install-web-ci.sh
+      - run: npm --prefix apps/web/loyable --workspaces=false run build
+      - run: apps/web/loyable/node_modules/.bin/playwright install --with-deps chromium
+      - run: |
+          (cd apps/web/loyable && npx vite preview --host 127.0.0.1 --port 4173) > /tmp/loyable-offline.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          node docs/loyable/qualification/n1-browser.mjs
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - run: gradle --no-daemon :loyable:assembleDebug :loyable:testDebugUnitTest

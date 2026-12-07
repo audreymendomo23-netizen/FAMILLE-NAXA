@@ -51,6 +51,7 @@ class MainActivity:ComponentActivity(){
  val context=LocalContext.current
  val api=remember{LoyableAuth(context)}
  val vault=remember{SessionVault(context)}
+ val offlineStore=remember{OfflineSummaryStore(context)}
  val pinManager=remember{LocalAccessPinManager(context)}
  val biometric=remember{LocalBiometric(context as android.app.Activity)}
  var biometricSignal by remember{mutableStateOf<android.os.CancellationSignal?>(null)}
@@ -86,7 +87,7 @@ class MainActivity:ComponentActivity(){
  var referralFocus by remember{mutableStateOf("")}
  LaunchedEffect(incomingTenantEntry){if(incomingTenantEntry!=null){landlordFocus=TenantEntry.landlordCode(incomingTenantEntry);referralFocus=ReferralEntry.parse(incomingTenantEntry)?:"";recovery=false;onLinkConsumed()}}
  fun errorText()=when(locale){"en"->"Unable to complete your request. Please try again or contact support.";"ff-CM"->"Rutto to naatugol.";else->"Impossible de traiter votre demande. Réessayez ou contactez l’assistance."}
- fun persist(s:NativeSession){if(rememberMe)vault.save(s) else vault.clear();unlocked=null;session=s}
+ fun persist(s:NativeSession){offlineStore.clear();if(rememberMe)vault.save(s) else vault.clear();unlocked=null;session=s}
  var restoreAttempt by remember{mutableIntStateOf(0)}
  var restoreRetry by remember{mutableStateOf(false)}
  LaunchedEffect(restoreAttempt){
@@ -97,7 +98,7 @@ class MainActivity:ComponentActivity(){
     rememberMe=true;persist(s);message=""
   }}catch(e:CancellationException){throw e}catch(e:Exception){
    if(SessionRestorePolicy.retryable(e)){restoreRetry=true;message=errorText()}
-   else{runCatching{vault.clear()}}
+   else{runCatching{vault.clear();offlineStore.clear()}}
   }finally{busy=false}
  }
  LaunchedEffect(session){val s=session?:return@LaunchedEffect;kotlinx.coroutines.delay((s.expiresAt-System.currentTimeMillis()).coerceAtLeast(0));session=null}
@@ -112,7 +113,7 @@ class MainActivity:ComponentActivity(){
  CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().imePadding().verticalScroll(rememberScrollState()).padding(start=16.dp,end=16.dp,top=20.dp,bottom=if(session?.role=="owner")88.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
  LoyableModule {
  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
-  Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(172.dp).height(44.dp),contentScale=ContentScale.Fit)
+  Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.widthIn(max=172.dp).weight(1f,false).height(44.dp),contentScale=ContentScale.Fit)
   TextButton(onClick={dark=!dark}){Text(if(dark)"☀" else "☾")}
  }
  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){listOf("fr","en","ff-CM","ar").forEach{l->TextButton(onClick={locale=l;message=""},enabled=locale!=l,modifier=Modifier.weight(1f)){Text(if(l=="ff-CM")"FF" else l.uppercase())}}}
@@ -122,6 +123,7 @@ class MainActivity:ComponentActivity(){
  Spacer(Modifier.height(12.dp))
  if(s==null||s.mustChange){
  Text(tr(if(s?.mustChange==true)"change_password_explainer" else if(recovery)"recovery_explainer" else "login_subtitle"))
+ if(s==null&&restoreRetry)key("offline-report",lockGeneration){LoyableModule{OfflineSummaryPanel(api,null,locale)}}
  if(s==null&&restoreRetry)TextButton(onClick={restoreAttempt++},enabled=!busy){Text(when(locale){"en"->"Retry saved session";"ff-CM"->"Fuɗɗito naatugol";else->"Réessayer la session enregistrée"})}
  
  if(s==null)OutlinedTextField(identifier,{identifier=it.uppercase()},label={Text(tr("login_identifier"))},placeholder={Text("LY-000000")},singleLine=true,modifier=Modifier.fillMaxWidth())
@@ -158,9 +160,9 @@ class MainActivity:ComponentActivity(){
  }
  }else{
  if(biometric.available()){var opted by remember(localScope(s)){mutableStateOf(biometric.enabled(localScope(s)))};Row(verticalAlignment=Alignment.CenterVertically){Checkbox(opted,{biometric.set(localScope(s),it);opted=it});Text(if(locale=="en")"Enable biometrics" else if(locale=="ff-CM")"Kisal kaɓirgol" else "Activer la biométrie")}}
- if(s.role!="owner"&&(!s.discoveryCompleted||!s.tourCompleted)){val step=if(s.discoveryCompleted)"tour" else "discovery";Text(f.getValue(step),style=MaterialTheme.typography.titleLarge);Text(f.getValue(if(step=="tour")"tourText" else "discoveryText"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.onboard(s.access,step)};if(session==s)session=if(step=="tour")s.copy(tourCompleted=true)else s.copy(discoveryCompleted=true)}catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue("continue"))}}else{LoyableModule{Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,color=colors.primary);Text(tr("login_subtitle"),style=MaterialTheme.typography.bodyMedium)};key("n6:"+localScope(s),lockGeneration){LoyableModule{LoyableTransverse(api,s,locale)}};if(locale=="ar")Text("بعض الشاشات القديمة متاحة حاليًا باللغة الفرنسية.");key("b5:"+localScope(s),lockGeneration){LoyableModule{B5Pages(api,s,locale)}};if(s.role in setOf("owner","tenant","manager"))key("receipt:"+localScope(s),lockGeneration){LoyableModule{ReceiptArchive(api,s,legacyLocale)};LoyableModule{ReceiptHistory(api,s,legacyLocale)}};if(s.role=="owner")key(localScope(s),lockGeneration){LoyableModule{BillingPanel(api,s,legacyLocale,referralFocus)};LoyableModule{OwnerAccounts(api,s,legacyLocale)};LoyableModule{TenantAccounts(api,s,legacyLocale)};LoyableModule{PropertyWorkspace(api,s,locale)};LoyableModule{PropertyDraftPanel(api,s,locale)};LoyableModule{PropertyAdvanced(api,s,legacyLocale)}};if(s.role=="concierge")key("concierge:"+localScope(s),lockGeneration){LoyableModule{SupervisionTaskPanel(api,s,legacyLocale)}};if(s.role=="manager")key("manager:"+localScope(s),lockGeneration){LoyableModule{ManagerPanel(api,s,legacyLocale)}};if(s.role=="associate")key("associate:"+localScope(s),lockGeneration){LoyableModule{AssociatePanel(api,s,legacyLocale)}};if(s.role=="tenant")key(localScope(s),lockGeneration,landlordFocus){TenantMemberships(api,s,legacyLocale,landlordFocus){landlordFocus=null};LoyableModule{TenantDossiers(api,s,locale)};LoyableModule{PrivateDraftPanel(s,legacyLocale)};LoyableModule{PropertyAdvanced(api,s,legacyLocale)}};if(s.role=="support")key(localScope(s),lockGeneration){SupportAccounts(api,s,legacyLocale){verified->if(session==s){if(rememberMe)vault.save(verified) else vault.clear();session=verified}}}}
+ if(s.role!="owner"&&(!s.discoveryCompleted||!s.tourCompleted)){val step=if(s.discoveryCompleted)"tour" else "discovery";Text(f.getValue(step),style=MaterialTheme.typography.titleLarge);Text(f.getValue(if(step=="tour")"tourText" else "discoveryText"));Button(enabled=!busy,onClick={busy=true;scope.launch{try{withContext(Dispatchers.IO){api.onboard(s.access,step)};if(session==s)session=if(step=="tour")s.copy(tourCompleted=true)else s.copy(discoveryCompleted=true)}catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{busy=false}}}){Text(f.getValue("continue"))}}else{LoyableModule{Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,color=colors.primary);Text(tr("login_subtitle"),style=MaterialTheme.typography.bodyMedium)};key("n6:"+localScope(s),lockGeneration){LoyableModule{LoyableTransverse(api,s,locale)}};if(locale=="ar")Text("بعض الشاشات القديمة متاحة حاليًا باللغة الفرنسية.");key("b5:"+localScope(s),lockGeneration){LoyableModule{B5Pages(api,s,locale)}};if(s.role in setOf("owner","tenant","manager"))key("receipt:"+localScope(s),lockGeneration){LoyableModule{ReceiptArchive(api,s,legacyLocale)};LoyableModule{ReceiptHistory(api,s,legacyLocale)}};if(s.role=="owner")key(localScope(s),lockGeneration){LoyableModule{BillingPanel(api,s,legacyLocale,referralFocus)};LoyableModule{OwnerAccounts(api,s,legacyLocale)};LoyableModule{TenantAccounts(api,s,legacyLocale)};LoyableModule{PropertyWorkspace(api,s,locale)};LoyableModule{OfflineSummaryPanel(api,s,locale)};LoyableModule{PropertyDraftPanel(api,s,locale)};LoyableModule{PropertyAdvanced(api,s,legacyLocale)}};if(s.role=="concierge")key("concierge:"+localScope(s),lockGeneration){LoyableModule{SupervisionTaskPanel(api,s,legacyLocale)}};if(s.role=="manager")key("manager:"+localScope(s),lockGeneration){LoyableModule{ManagerPanel(api,s,legacyLocale)}};if(s.role=="associate")key("associate:"+localScope(s),lockGeneration){LoyableModule{AssociatePanel(api,s,legacyLocale)}};if(s.role=="tenant")key(localScope(s),lockGeneration,landlordFocus){TenantMemberships(api,s,legacyLocale,landlordFocus){landlordFocus=null};LoyableModule{TenantDossiers(api,s,locale)};LoyableModule{PrivateDraftPanel(s,legacyLocale)};LoyableModule{PropertyAdvanced(api,s,legacyLocale)}};if(s.role=="support")key(localScope(s),lockGeneration){SupportAccounts(api,s,legacyLocale){verified->if(session==s){if(rememberMe)vault.save(verified) else vault.clear();session=verified}}}}
  }
- if(s!=null)TextButton(onClick={if(!busy){busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){runCatching{api.transverse(s,"n6_push_unregister")};vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
+ if(s!=null)TextButton(onClick={if(!busy){offlineStore.clear();busy=true;biometricSignal?.cancel();biometricSignal=null;session=null;unlocked=null;pinReset=false;pinResetPassword="";scope.launch{try{withContext(Dispatchers.IO){runCatching{api.transverse(s,"n6_push_unregister")};vault.clear();api.logout(s.access)}}catch(e:Exception){message=errorText()}finally{busy=false}}}},enabled=!busy){Text(tr("sign_out"))}
  if(message.isNotEmpty())Text(message)
  }
  val assistantOwner=session?.takeIf{it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
