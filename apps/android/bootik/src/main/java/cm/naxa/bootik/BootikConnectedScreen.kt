@@ -22,7 +22,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable fun BootikConnectedScreen(api:BootikApi,offline:BootikScopedDao,onBack:()->Unit){
  val context=LocalContext.current
  val scope=rememberCoroutineScope()
@@ -54,7 +54,7 @@ import org.json.JSONObject
  fun establish(s:BootikSession){firstUseDone=false;session=s;site=s.sites.first().id;unlocked=null;pin="";confirmation="";message="Session confirmée. Déverrouillez avec votre PIN."}
  fun unlock(s:BootikSession,key:String){require(s.expiresAt>System.currentTimeMillis());s.refreshToken?.let{vault.save(it);savedToken=it};unlocked=key;pin="";confirmation="";message="Accès local déverrouillé"}
  fun signOut(s:BootikSession){task{try{api.logout(s);message="Session révoquée"}finally{vault.clear();savedToken=null;session=null;unlocked=null;site="";password="";pin="";confirmation=""}}}
- Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+ Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(horizontal=12.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
  Text("BOOTIK • Connexion et services",style=MaterialTheme.typography.headlineSmall)
  val current=session
  LaunchedEffect(current?.token){
@@ -78,11 +78,11 @@ import org.json.JSONObject
  TextButton(enabled=!busy,onClick=onBack){Text("Brouillons locaux")}
  }else if(current.requirePasswordChange||changing){
  Text("Changer le mot de passe")
- Text("12 caractères minimum ; les sessions seront révoquées.")
+ Text("8 à 64 caractères, majuscule, minuscule et chiffre ; les sessions seront révoquées.")
  OutlinedTextField(currentPw,{currentPw=it},label={Text("Mot de passe actuel")},visualTransformation=PasswordVisualTransformation(),enabled=!busy)
  OutlinedTextField(newPw,{newPw=it},label={Text("Nouveau mot de passe")},visualTransformation=PasswordVisualTransformation(),enabled=!busy)
  OutlinedTextField(confirmPw,{confirmPw=it},label={Text("Confirmer le nouveau mot de passe")},visualTransformation=PasswordVisualTransformation(),enabled=!busy)
- Button(enabled=!busy&&currentPw.isNotBlank()&&newPw.length in 12..128&&newPw==confirmPw&&newPw!=currentPw,onClick={task{try{api.changePassword(current,currentPw,newPw);vault.clear();savedToken=null;session=null;unlocked=null;site="";changing=false;message="Mot de passe changé. Reconnectez-vous."}finally{currentPw="";newPw="";confirmPw=""}}}){Text("Confirmer le changement")}
+ Button(enabled=!busy&&currentPw.isNotBlank()&&validBootikPassword(newPw)&&newPw==confirmPw&&newPw!=currentPw,onClick={task{try{api.changePassword(current,currentPw,newPw);vault.clear();savedToken=null;session=null;unlocked=null;site="";changing=false;message="Mot de passe changé. Reconnectez-vous."}finally{currentPw="";newPw="";confirmPw=""}}}){Text("Confirmer le changement")}
  TextButton(enabled=!busy,onClick={changing=false;currentPw="";newPw="";confirmPw="";signOut(current)}){Text("Se déconnecter")}
  }else if(memberKey!=null && unlocked!=memberKey){
  val configured=pinManager.isConfigured(memberKey)
@@ -127,8 +127,8 @@ import org.json.JSONObject
   team.forEach{Text(it)}
  }
  Text("Abonnement",modifier=Modifier.bringIntoViewRequester(security))
- Row{RadioButton(universe=="retailer",{universe="retailer"},enabled=!busy);Text("Détaillants");RadioButton(universe=="distributor",{universe="distributor"},enabled=!busy);Text("Distributeurs")}
- Row{RadioButton(plan=="access",{plan="access"},enabled=!busy);Text("ACCÈS");RadioButton(plan=="premium",{plan="premium"},enabled=!busy);Text("PREMIUM")}
+ FlowRow{RadioButton(universe=="retailer",{universe="retailer"},enabled=!busy);Text("Détaillants");RadioButton(universe=="distributor",{universe="distributor"},enabled=!busy);Text("Distributeurs")}
+ FlowRow{RadioButton(plan=="access",{plan="access"},enabled=!busy);Text("ACCÈS");RadioButton(plan=="premium",{plan="premium"},enabled=!busy);Text("PREMIUM")}
  Button(enabled=!busy,onClick={task{val result=api.operation(current,site,"entitlement",JSONObject().put("universe",universe));message=if(result.getBoolean("active"))"Droits actifs" else "Droits inactifs"}}){Text("Vérifier mes droits")}
  Button(enabled=!busy&&current.role!="staff",onClick={task{val result=api.operation(current,site,"trial",JSONObject().put("universe",universe).put("plan",plan));message="Fin d’essai : "+result.getString("expires_at")}}){Text("Activer les 72 heures")}
  key(current.organization,current.member,site){BootikSecurityPanel(api,current,site)}
