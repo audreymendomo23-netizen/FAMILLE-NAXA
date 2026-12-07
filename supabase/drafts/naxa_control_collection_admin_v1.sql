@@ -55,11 +55,8 @@ begin
  return v;
 end $$;
 create function public.naxa_control_collection_admin_list() returns jsonb language sql security invoker set search_path=pg_catalog as $$select naxa_control_private.collection_admin_list()$$;
-create function public.naxa_control_collection_admin_propose(uuid,text,text,text,text,text) returns uuid language sql security invoker set search_path=pg_catalog as $$select naxa_control_private.collection_admin_propose($1,$2,$3,$4,$5,$6)$$;
 -- Named arguments for PostgREST.
-alter function public.naxa_control_collection_admin_propose(uuid,text,text,text,text,text) rename to naxa_control_collection_admin_propose_internal;
 create function public.naxa_control_collection_admin_propose(p_request uuid,p_provider text,p_mode text,p_beneficiary text,p_phone text,p_merchant_code text) returns uuid language sql security invoker set search_path=pg_catalog as $$select naxa_control_private.collection_admin_propose(p_request,p_provider,p_mode,p_beneficiary,p_phone,p_merchant_code)$$;
-drop function public.naxa_control_collection_admin_propose_internal(uuid,text,text,text,text,text);
 revoke all on function naxa_control_private.collection_admin_receiver(),naxa_control_private.collection_admin_list(),naxa_control_private.collection_admin_propose(uuid,text,text,text,text,text),public.naxa_control_collection_admin_list(),public.naxa_control_collection_admin_propose(uuid,text,text,text,text,text) from public,anon,authenticated,service_role;
 grant execute on function naxa_control_private.collection_admin_list(),naxa_control_private.collection_admin_propose(uuid,text,text,text,text,text),public.naxa_control_collection_admin_list(),public.naxa_control_collection_admin_propose(uuid,text,text,text,text,text) to authenticated;
 commit;
