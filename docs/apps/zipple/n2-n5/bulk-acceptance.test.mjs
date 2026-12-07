@@ -37,8 +37,8 @@ partial("B6-013",async()=>{
  const response={ok:true,type:"basic",clone(){return this}};
  const cache={match:async()=>undefined,put:async(...a)=>writes.push(a)};
  const source=readFileSync(new URL("../../../../apps/web/zipple/public/sw.js",import.meta.url),"utf8");
- vm.runInNewContext(source,{URL,Response,self:{location:{origin:"https://zipple.test"},clients:{claim:async()=>{}},addEventListener:(k,fn)=>handlers[k]=fn},caches:{open:async()=>cache,keys:async()=>["zipple-shell-v5","zipple-shell-v6","other-app"],delete:async k=>deletes.push(k)},fetch:async r=>{fetches.push(r);return response}});
- let task;handlers.activate({waitUntil:p=>task=p});await task;assert.deepEqual(deletes,["zipple-shell-v5"]);
+ vm.runInNewContext(source,{URL,Response,self:{location:{origin:"https://zipple.test"},clients:{claim:async()=>{}},addEventListener:(k,fn)=>handlers[k]=fn},caches:{open:async()=>cache,keys:async()=>["zipple-shell-v5","zipple-shell-v6","zipple-shell-v7","other-app"],delete:async k=>deletes.push(k)},fetch:async r=>{fetches.push(r);return response}});
+ let task;handlers.activate({waitUntil:p=>task=p});await task;assert.deepEqual(deletes,["zipple-shell-v5","zipple-shell-v6"]);
  const invoke=(path,method="GET",headers={},mode="cors")=>{let result;handlers.fetch({request:{url:"https://zipple.test"+path,method,headers:{has:k=>Object.hasOwn(headers,k)},mode},respondWith:p=>result=p});return result};
  for(const [path,method,headers] of [["/gateway/login","GET",{}],["/zipple-business/snapshot","GET",{}],["/api/private","GET",{}],["/session/refresh","GET",{}],["/assets/private.js","GET",{authorization:"fixture"}],["/assets/main.js","POST",{}],["/assets/main.js","GET",{range:"fixture"}]])assert.equal(invoke(path,method,headers),undefined);
  assert.equal(await invoke("/assets/unlisted.js?private=fixture"),response);assert.equal(writes.length,0);assert.equal(fetches.length,1);
@@ -54,7 +54,7 @@ import {quote,referralWave,qualifiesFirstPayment} from "../contracts/zipple-poli
 const readRepo=p=>readFileSync(new URL("../../../../"+p,import.meta.url),"utf8");
 const luma=hex=>{const rgb=hex.match(/../g).map(n=>parseInt(n,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};
 const contrast=(a,b)=>(Math.max(luma(a),luma(b))+.05)/(Math.min(luma(a),luma(b))+.05);
-partial("B6-010",()=>{const css=readRepo("apps/web/zipple/src/zipple.css");const g=css.match(/\.primary\{background:linear-gradient\(180deg,#([0-9a-f]{6}),#([0-9a-f]{6})\);color:#fff/i);assert.ok(g);for(const color of g.slice(1))assert.ok(contrast("ffffff",color)>=4.5);assert.ok(contrast("482817","FCF9F5")>=4.5);assert.ok(contrast("F1E4D8","30221c")>=4.5);assert.match(css,/\.recovery\{[^}]*color:var\(--ink\)/);});
+partial("B6-010",()=>{const css=readRepo("apps/web/zipple/src/zipple.css");const g=css.match(/\.primary\{background:linear-gradient\(180deg,#([0-9a-f]{6}),#([0-9a-f]{6})\);color:#fff/i);assert.ok(g);for(const color of g.slice(1))assert.ok(contrast("ffffff",color)>=4.5);assert.ok(contrast("142744","F9FAFC")>=4.5);assert.ok(contrast("E4EBF2","1D304D")>=4.5);assert.match(css,/\.recovery\{[^}]*color:var\(--ink\)/);});
 partial("B6-021",()=>{const root=mkdtempSync(join(tmpdir(),"zipple-diag-"));try{
  const dir=join(root,"apps/android/zipple/build/outputs/androidTest-results/connected");mkdirSync(dir,{recursive:true});
  writeFileSync(join(dir,"fixture.xml"),'<testsuite><testcase name="PRIVATE_TEST_NAME"><failure message="ZIPPLE_BULK2_STEP_FAILED: SECRET_VALUE 699123456">Caused by: java.lang.IllegalArgumentException; persisted table zone</failure></testcase></testsuite>');
