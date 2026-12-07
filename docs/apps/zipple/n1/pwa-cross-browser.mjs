@@ -47,7 +47,7 @@ for(const [name,engine] of [["chromium",chromium],["firefox",firefox],["webkit",
   }
   await page.setViewportSize({width:390,height:844});console.log("ZIPPLE_PWA_"+name.toUpperCase()+"_VIEWPORT_KEYBOARD_PASS");
   const manifest=await (await page.request.get(origin+"/manifest.webmanifest")).json();
-  assert.equal(manifest.display,"standalone");assert.equal(manifest.start_url,"/");assert.equal(manifest.id,"/");
+  assert.equal(manifest.theme_color,"#142744");assert.equal(manifest.background_color,"#F9FAFC");assert.equal(manifest.display,"standalone");assert.equal(manifest.start_url,"/");assert.equal(manifest.id,"/");
   for(const size of [192,512]){
    const icon=manifest.icons.find(x=>x.sizes===size+"x"+size&&x.type==="image/png");assert.ok(icon);
    const image=await page.request.get(origin+icon.src);assert.equal(image.status(),200);
