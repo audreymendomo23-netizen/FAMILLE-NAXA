@@ -15,7 +15,7 @@ jobs:
           node-version: '22'
       - run: npm install --workspace @famille/naxa-control --include-workspace-root=false --ignore-scripts
       - run: npm test --workspace @famille/naxa-control
-      - run: node --test supabase/functions/naxa-control-client-provision/handler.test.mjs supabase/functions/naxa-control-loyable-owner/handler.test.mjs
+      - run: node --test supabase/functions/naxa-control-client-provision/handler.test.mjs supabase/functions/naxa-control-loyable-owner/handler.test.mjs supabase/functions/naxa-control-password/preview-router.test.mjs
       - name: Qualify hosted gateway integration candidates
         run: node --test docs/naxa-control/integration/hosted-candidates/zipple-v40/*.test.mjs docs/naxa-control/integration/hosted-candidates/grillad-v16/*.test.mjs
       - run: node --test apps/server/naxa-control/ba-pricing.test.mjs apps/server/naxa-control/trial-notifications.test.mjs apps/server/naxa-control/subscription-reconciliation.test.mjs
