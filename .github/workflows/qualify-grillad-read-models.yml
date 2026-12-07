@@ -102,3 +102,5 @@ jobs:
             psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/grillad_transverse_assertions.sql
             psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/grillad_mynaxa_activation_assertions.sql
           fi
+
+# Requalification after isolated Auth fixture correction.
