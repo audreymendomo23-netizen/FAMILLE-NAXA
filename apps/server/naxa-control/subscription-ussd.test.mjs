@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {subscriptionUssd} from './subscription-ussd.mjs';
+const now=Date.parse('2026-12-07T12:00:00Z');
+const quote={product:'bootik',tier:'access',period:'monthly',amountFcfa:5000,currency:'XAF',status:'pending',expiresAt:'2026-12-07T13:00:00Z',destinationId:'d1',provider:'mtn_momo'};
+const destination={id:'d1',provider:'mtn_momo',merchantCode:'123456',enabled:true};
+test('MTN dynamic merchant and server quote for five products',()=>{for(const product of ['zipple','loyable','grillad','bootik','naxa-services']){const result=subscriptionUssd({quote:{...quote,product},destination,now});assert.equal(result.dialUri,'tel:*126*4*123456*5000%23');assert.equal(result.paymentConfirmed,false);assert.equal(result.requiresMerchantEntry,false)}});
+test('Orange uses published menu only',()=>{const result=subscriptionUssd({quote:{...quote,provider:'orange_money'},destination:{...destination,provider:'orange_money'},now});assert.equal(result.dialUri,'tel:%23150*47%23');assert.equal(result.requiresMerchantEntry,true);assert.equal(result.paymentConfirmed,false)});
+test('invalid quote rejected',()=>{for(const patch of [{amountFcfa:0},{amountFcfa:1.5},{currency:'USD'},{status:'matched'},{expiresAt:'2020-01-01'},{expiresAt:'bad'},{product:'other'},{tier:'free'},{period:'weekly'}])assert.throws(()=>subscriptionUssd({quote:{...quote,...patch},destination,now}),/INVALID_QUOTE/)});
+test('invalid or disabled destination rejected',()=>{for(const patch of [{enabled:false},{id:'other'},{provider:'orange_money'},{merchantCode:'123#56'}])assert.throws(()=>subscriptionUssd({quote,destination:{...destination,...patch},now}),/DESTINATION_UNAVAILABLE/)});
