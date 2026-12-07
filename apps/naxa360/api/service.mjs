@@ -31,10 +31,12 @@ export function createCalculationHandler({authenticate,repository,clock=()=>new 
    const principal=await authenticate(bearer[1]);
    if(!principal||!id(principal.subject))return json(401,{status:'UNAUTHENTICATED'});
    const [,tenantId,mode]=match;
+   // A session-scoped identity may not switch tenants even if the subject has other memberships.
+   if(Object.hasOwn(principal,'tenantId')&&principal.tenantId!==tenantId)return denied();
    const execute=async (repository)=>{
    const membership=await repository.membership(principal.subject,tenantId);
    if(!membership||membership.active!==true||membership.actorId!==principal.subject||membership.tenantId!==tenantId||!Array.isArray(membership.grants))return denied();
-   if(!(request.headers.get('content-type')||'').toLowerCase().startsWith('application/json'))return json(415,{status:'UNSUPPORTED_MEDIA_TYPE'});
+   if((request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase()!=='application/json')return json(415,{status:'UNSUPPORTED_MEDIA_TYPE'});
    // Bounded stream before parsing; no trust in Content-Length.
    const reader=request.body?.getReader();
    if(!reader)return json(400,{status:'INVALID_REQUEST'});

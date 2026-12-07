@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {signedFixture} from './signed-session-fixture.mjs';
+import {createCalculationHandler} from './service.mjs';
+import {createReferenceRepository} from './postgres-reference.mjs';
+const sql=(q,role='postgres')=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',env:{...process.env,PGUSER:role},stdio:['ignore','pipe','pipe']}).trim();
+const clock=()=>new Date('2026-12-06T00:00:00.000Z'),{token,authenticate}=signedFixture({subject:'alice',sessionId:'s-a',clock});
+const handle=createCalculationHandler({authenticate,repository:createReferenceRepository({roles:{alice:'n360_demo_a',bob:'n360_demo_b'},projectedFacts:true}),clock});
+const body={type:'target',subjectId:'alice',scope:{productId:'P'},asOf:'2026-12-03T00:00:00.000Z'};
+const run=async ({tenant='A',jwt=token(),data=body,contentType='application/json'}={})=>{const r=await handle(new Request('https://reference.test/v1/tenants/'+tenant+'/calculations/preview',{method:'POST',headers:{authorization:'Bearer '+jwt,'content-type':contentType},body:JSON.stringify(data)}));return {code:r.status,...await r.json()}};
+let n=0;async function check(label,f){await f();n++;console.log('PASS',label)}
+await check('signed session real SQL preview',async()=>{const r=await run();assert.equal(r.code,200);assert.equal(r.calculation.achievementBps,'5000')});
+await check('forged signature denied before calculation',async()=>assert.equal((await run({jwt:token({},true)})).code,401));
+await check('token claims cannot switch session tenant',async()=>assert.equal((await run({jwt:token({tenantId:'B'}),tenant:'B'})).code,403));
+await check('subject grant still applies',async()=>assert.equal((await run({data:{...body,subjectId:'bob'}})).code,403));
+await check('expired session denied even with valid JWT',async()=>assert.equal((await run({jwt:token({sid:'s-exp'})})).code,401));
+await check('wrong media type rejected',async()=>assert.equal((await run({contentType:'application/jsonx'})).code,415));
+await check('direct user role cannot read session directory',()=>assert.throws(()=>sql('select * from naxa360_ref.identity_session','n360_demo_a'),/permission denied/));
+await check('directory role cannot mutate session',()=>assert.throws(()=>sql("update naxa360_ref.identity_session set active=false",'n360_session_ci'),/permission denied/));
+await check('revocation blocks existing signed token',async()=>{sql("update naxa360_ref.identity_session set active=false where session_id='s-a'");assert.equal((await run()).code,401)});
+await check('preview did not create snapshot',()=>assert.equal(sql('select count(*) from naxa360_ref.calculation_snapshot'),'0'));
+console.log('NAXA360_SIGNED_CALC_PASS '+n);
