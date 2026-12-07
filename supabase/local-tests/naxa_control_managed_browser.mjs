@@ -98,7 +98,7 @@ try{
   }else{assert.equal(await page.getByRole('button',{name:'Raccordement des solutions',exact:true}).count(),0);}
   if(process.env.CONTROL_INTEGRATION_READS!=='false'||process.env.CONTROL_FINANCIAL_READS==='true'){
   await page.getByRole('button',{name:'Diagnostic abonnements',exact:true}).click();
-  await page.getByText('Aucune intention accessible dans ce registre. Les produits non raccordés ne sont pas comptabilisés.',{exact:true}).waitFor();
+  await page.getByText('Aucune demande de paiement disponible.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Commissions BA',exact:true}).click();
   await page.getByText('Aucune commission accessible dans ce registre candidat.',{exact:true}).waitFor();
   }else{for(const name of ['Diagnostic abonnements','Commissions BA'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),0);}
