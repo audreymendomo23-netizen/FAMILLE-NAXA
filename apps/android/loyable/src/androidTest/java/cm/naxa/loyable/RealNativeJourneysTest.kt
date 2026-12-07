@@ -330,11 +330,19 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   for(destination in listOf(1,2,3,4,0)){
    if(destination==4){rule.onNodeWithTag("living-drawer-open").performClick();rule.waitForIdle();rule.onNodeWithTag("living-drawer-4").performClick()}else rule.onNodeWithTag("living-nav-"+destination).performClick()
    rule.waitForIdle()
-   rule.onNodeWithTag("living-route-"+destination).assertIsDisplayed()
+   val heading=if(destination==0)"living-hero-"+role else "living-route-heading-"+destination
+   rule.onNodeWithTag("living-route-"+destination).assertExists()
+   rule.onNodeWithTag(heading).assertIsDisplayed()
    (0..4).filter{it!=destination}.forEach{other->rule.onNodeWithTag("living-route-"+other).assertIsNotDisplayed()}
-   if(role=="tenant"&&destination==3)rule.onNodeWithText("Signalements et interventions").assertIsDisplayed()
+   if(role=="tenant"&&destination==3)rule.onNodeWithText("Signalements et interventions").performScrollTo().assertIsDisplayed()
    if(role=="tenant"&&destination==1)rule.onNodeWithText("Signalements et interventions").assertIsNotDisplayed()
   }
+  rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
+  rule.onNodeWithTag("living-quick-1").performScrollTo().performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-route-heading-1").assertExists()
+  if(role=="owner")rule.onNodeWithTag("property-field-7").performScrollTo().assertIsDisplayed()
+  rule.onNodeWithTag("living-nav-0").performClick()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
  }
  private fun captureLivingPng(name:String){
