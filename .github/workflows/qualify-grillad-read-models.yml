@@ -1,4 +1,4 @@
-name: GRILLAD — targeted existing real read-models qualification
+name: GRILLAD — targeted existing real daily and attendance qualification
 on:
   push:
     branches: [work/grillad-foundation-20261127]
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [read-models]
+        suite: [read-models, attendance-review]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
