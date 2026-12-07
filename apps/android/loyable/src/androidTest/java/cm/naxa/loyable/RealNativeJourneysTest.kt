@@ -333,6 +333,13 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-photo-close").performScrollTo().performClick()
   rule.waitForIdle()
   rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).assertExists()
+  rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).assertExists()
+  rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).assertExists()
+  rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).assertDoesNotExist()
   rule.onNodeWithTag("living-nav-0").performClick()
   rule.onNodeWithTag("living-bottom-bar").performTouchInput{swipeLeft(startX=width*.80f,endX=width*.20f,durationMillis=350)}
   rule.waitForIdle()
@@ -352,8 +359,31 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-quick-1").performScrollTo().performClick()
   rule.waitForIdle()
   rule.onNodeWithTag("living-route-heading-1").assertExists()
-  if(role=="owner")rule.onNodeWithTag("property-field-7").performScrollTo().assertIsDisplayed()
+  if(role=="owner"){
+   readyTag("property-field-7")
+   val field=rule.onNodeWithTag("property-field-7")
+   field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
+   rule.onNodeWithTag("living-nav-2").performClick()
+   rule.waitForIdle()
+   rule.onNodeWithTag("living-nav-1").performClick()
+   rule.waitForIdle()
+   field.performScrollTo().assertIsDisplayed()
+   assertEquals("Brouillon synthétique non enregistré",field.fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
+   field.performTextReplacement("")
+  }
   rule.onNodeWithTag("living-nav-0").performClick()
+  rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
+  rule.onNodeWithTag("living-nav-2").performClick()
+  rule.onNodeWithTag("living-drawer-open").performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-drawer-4").performScrollTo().performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-route-heading-4").assertIsDisplayed()
+  rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-route-heading-2").assertIsDisplayed()
+  rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
+  rule.waitForIdle()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
  }
  private fun captureLivingPng(name:String){

@@ -362,7 +362,8 @@ class MainActivity:ComponentActivity(){
 
 // Keep in-memory form state during tab switches; only the selected route is measured and placed.
 @Composable private fun LivingRouteHost(selected:Int,previous:Int,progress:Float,direction:Int,content:@Composable ()->Unit){
- val visualProgress by animateFloatAsState(progress,animationSpec=spring(stiffness=Spring.StiffnessMediumLow),label="predictive-back")
+ val motionEnabled=android.animation.ValueAnimator.areAnimatorsEnabled()
+ val visualProgress by animateFloatAsState(if(motionEnabled)progress else 0f,animationSpec=spring(stiffness=Spring.StiffnessMediumLow),label="predictive-back")
  Layout(content=content,modifier=Modifier.fillMaxWidth()){measurables,constraints->
   check(measurables.size==5)
   val active=measurables[selected].measure(constraints.copy(minHeight=0))
@@ -509,7 +510,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
   labels.forEachIndexed{i,label->
    val interaction=remember{MutableInteractionSource()}
    val pressed by interaction.collectIsPressedAsState()
-   val scale by animateFloatAsState(if(pressed).97f else 1f,spring(dampingRatio=Spring.DampingRatioMediumBouncy),label="quick-action")
+   val scale by animateFloatAsState(if(pressed&&android.animation.ValueAnimator.areAnimatorsEnabled()).97f else 1f,spring(dampingRatio=Spring.DampingRatioMediumBouncy),label="quick-action")
    FilledTonalButton(onClick={val targets=if(owner)listOf(2 to "receipt",1 to "unit",2 to "expense") else listOf(2 to "rent",1 to "home",3 to "maintenance");val target=targets[i];onNavigate(target.first,target.second)},interactionSource=interaction,modifier=Modifier.fillMaxWidth().testTag("living-quick-"+i).graphicsLayer{scaleX=scale;scaleY=scale}){Text(label)}
   }
  }
