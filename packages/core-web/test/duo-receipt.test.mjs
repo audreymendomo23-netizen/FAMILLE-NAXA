@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validatedReceiptSnapshot as snapshot} from '../src/billing/duo-receipt.mjs';
+const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const expected={appId:'campus237',organizationId:id(1),siteId:id(2),subjectId:id(3),paymentId:id(4)};
+const base={...expected,receiptId:id(5),kind:'school_fee',status:'confirmed',currency:'XAF',confirmedAt:'2027-01-01T00:00:00Z',dueBefore:7000,paid:3000,dueAfter:4000,unallocated:0,methods:[{method:'cash',amount:1000},{method:'mtn_momo',amount:2000}]};
+test('confirmed scoped receipt with exact split',()=>{const r=snapshot(expected,base);assert.equal(r.paid,3000);assert.equal(r.dueAfter,4000);assert.equal(r.documentType,'payment_receipt_not_tax_invoice')});
+test('hotel reuse with remainder not booked as settlement',()=>{const e={...expected,appId:'naxa-hotel'};const r=snapshot(e,{...base,...e,kind:'stay_payment',paid:8000,dueAfter:0,unallocated:1000,methods:[{method:'cash',amount:8000}]});assert.equal(r.unallocated,1000)});
+test('cross app, org, site, subject and payment denied',()=>{for(const k of ['organizationId','siteId','subjectId','paymentId'])assert.throws(()=>snapshot(expected,{...base,[k]:id(9)}));assert.throws(()=>snapshot(expected,{...base,appId:'naxa-hotel'}));assert.throws(()=>snapshot({...expected,appId:'kiosko'},base))});
+test('provisional and mismatched accounting rejected',()=>{for(const patch of [{status:'pending'},{dueAfter:3999},{unallocated:4000},{paid:3.5},{methods:[{method:'cash',amount:2999}]},{methods:[{method:'unknown',amount:3000}]}])assert.throws(()=>snapshot(expected,{...base,...patch}))});
+test('only safe receipt fields retained',()=>{const r=snapshot(expected,{...base,raw:'synthetic',phone:'synthetic',methods:[{method:'cash',amount:3000,secret:'synthetic'}]});assert.equal('phone' in r,false);assert.equal('raw' in r,false);assert.equal('secret' in r.methods[0],false)});

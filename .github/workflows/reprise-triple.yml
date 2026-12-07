@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/reprise-triple.yml'
       - 'packages/duo-android/**'
+      - 'packages/core-web/src/billing/duo-receipt.mjs'
+      - 'packages/core-web/test/duo-receipt.test.mjs'
       - 'packages/core-web/src/auth/duo-lifecycle.mjs'
       - 'packages/core-web/test/duo-lifecycle.test.mjs'
       - 'apps/web/campus237/**'
@@ -65,6 +67,16 @@ jobs:
           "$manager" --sdk_root="$sdk" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
           test -f "$sdk/platforms/android-35/android.jar"
       - run: gradle --no-daemon ":${{ matrix.app }}:assembleDebug" ":${{ matrix.app }}:testDebugUnitTest"
+      - name: Check real execution of 5 shared JVM tests
+        run: |
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          root=pathlib.Path("apps/android/${{ matrix.app }}/build/test-results/testDebugUnitTest")
+          cases=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("ScopedOutboxPolicyTest")]
+          assert len(cases)==5, f"expected 5, got {len(cases)}"
+          assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in cases)
+          print("5 shared JVM tests passed")
+          PY
   common:
     name: "Contrats et ressources communes — qualification technique"
     runs-on: ubuntu-24.04

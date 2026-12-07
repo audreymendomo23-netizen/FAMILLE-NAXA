@@ -22,8 +22,8 @@ interface ScopedOutboxDao {
     suspend fun insert(row: ScopedOutboxRow)
     @Query("SELECT * FROM duo_scoped_outbox WHERE appId=:app AND organizationId=:org AND memberId=:member AND siteId=:site AND deviceId=:device ORDER BY createdAt,eventId")
     suspend fun list(app:String,org:String,member:String,site:String,device:String):List<ScopedOutboxRow>
-    @Query("UPDATE duo_scoped_outbox SET state=:next WHERE eventId=:event AND appId=:app AND organizationId=:org AND memberId=:member AND siteId=:site AND deviceId=:device AND action=:action AND state='queued'")
-    suspend fun transition(event:String,app:String,org:String,member:String,site:String,device:String,action:String,next:String):Int
+    @Query("UPDATE duo_scoped_outbox SET state=:next WHERE eventId=:event AND appId=:app AND organizationId=:org AND memberId=:member AND siteId=:site AND deviceId=:device AND action=:action AND aggregateId=:aggregate AND state='queued'")
+    suspend fun transition(event:String,app:String,org:String,member:String,site:String,device:String,action:String,aggregate:String,next:String):Int
 }
 @Database(entities=[ScopedOutboxRow::class],version=1,exportSchema=false)
 abstract class ScopedOutboxDb:RoomDatabase(){abstract fun outbox():ScopedOutboxDao}
@@ -36,6 +36,6 @@ class ScopedOutbox(private val dao:ScopedOutboxDao,private val scope:OutboxScope
     // Reserved for a future verified server transport, never invoked by the demo UI.
     internal suspend fun applyTransportReceipt(intent:OutboxIntent,receipt:TransportReceipt):Boolean {
         if(intent.scope!=scope||!ScopedOutboxPolicy.matches(intent,receipt))return false
-        return dao.transition(intent.eventId,scope.appId,scope.organizationId,scope.memberId,scope.siteId,scope.deviceId,intent.action,receipt.state)==1
+        return dao.transition(intent.eventId,scope.appId,scope.organizationId,scope.memberId,scope.siteId,scope.deviceId,intent.action,intent.aggregateId,receipt.state)==1
     }
 }
