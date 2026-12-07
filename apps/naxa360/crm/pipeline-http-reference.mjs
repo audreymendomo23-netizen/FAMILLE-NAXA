@@ -17,7 +17,7 @@ export function createPipelineHandler({authenticate,roleFor,clock=()=>new Date()
   if(!principal||!id(principal.subject)||!id(principal.tenantId))return json(401,{status:'UNAUTHENTICATED'});
   const [,tenantId,opportunityId]=m,actorId=principal.subject;
   if(principal.tenantId!==tenantId)return json(403,{status:'FORBIDDEN'});
-  const role=await roleFor(principal);if(typeof role!=='string'||!/^n360_crm_[a-z0-9_]+$/.test(role))return json(403,{status:'FORBIDDEN'});
+  const role=await roleFor(principal);if(typeof role!=='string'||!/^n360_(?:crm|collect)_[a-z0-9_]+$/.test(role))return json(403,{status:'FORBIDDEN'});
   let body=null;
   if(request.method==='POST'){
    if((request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase()!=='application/json')return json(415,{status:'UNSUPPORTED_MEDIA_TYPE'});
