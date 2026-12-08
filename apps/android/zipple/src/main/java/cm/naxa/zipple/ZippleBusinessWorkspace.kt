@@ -1,6 +1,9 @@
 package cm.naxa.zipple
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.draw.clip
@@ -193,14 +196,16 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             },
             bottomBar={
                 NavigationBar(windowInsets=WindowInsets(0,0,0,0)){
-                    primary.forEach{d->NavigationBarItem(selected=tab==d.id,onClick=d.action,icon={Text(when(d.id){"home"->"⌂";"orders"->"≡";"cash"->"▣";"tables"->"⊞";"stations"->"◫";"missions"->"◇";"attendance"->"◷";else->"•"},modifier=Modifier.clearAndSetSemantics{},style=MaterialTheme.typography.titleLarge)},label={Text(d.label,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)},alwaysShowLabel=true)}
+                    primary.forEach{d->NavigationBarItem(selected=tab==d.id,onClick=d.action,icon={ZippleDestinationIcon(d.id,tab==d.id)},label={Text(d.label,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)},alwaysShowLabel=true)}
                 }
             },
             floatingActionButton={if(onHelp!=null)SmallFloatingActionButton(onClick=onHelp){Text(tr("Aide","Help"),modifier=Modifier.padding(horizontal=8.dp))}}
         ){insets->
-            Column(Modifier.fillMaxSize().padding(insets).verticalScroll(rememberScrollState()).padding(horizontal=12.dp).padding(bottom=if(onHelp!=null)80.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+            val workspaceScroll=remember(tab,session.member,site){androidx.compose.foundation.ScrollState(0)}
+            Column(Modifier.fillMaxSize().padding(insets).verticalScroll(workspaceScroll).padding(horizontal=12.dp).padding(bottom=if(onHelp!=null)80.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Card(colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer),modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+            if(tab=="home")Image(painterResource(zippleHeroPhoto()),null,Modifier.fillMaxWidth().heightIn(min=84.dp,max=144.dp).aspectRatio(3f).clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)),contentScale=ContentScale.Crop)
             Text(if(isSnack)"Snack-Bar" else if(knownMode){if(snapshot?.optJSONObject("mode")?.optBoolean("bar_enabled")==true)"Restaurant-Bar" else "Restaurant"} else if(assignedCourier)"Restaurant" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(title,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer,modifier=Modifier.weight(1f));TextButton(onClick={navigate("profile")}){val photo=remember(preferences.photo){runCatching{zippleProfileImage(preferences.photo)}.getOrNull()};DisposableEffect(photo){onDispose{photo?.recycle()}};if(photo!=null)androidx.compose.foundation.Image(photo.asImageBitmap(),null,Modifier.size(32.dp).clip(androidx.compose.foundation.shape.CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop);Text(tr("Mon profil","My profile"))}}
             Text(if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
@@ -217,7 +222,8 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
 
     when(if(tab in allowedIds)tab else "home"){
         "home"->{
-            if(experienceCandidate)ZippleSpecialistWorkspace(api,session,site,en,online)
+            val specialistFirst=experienceCandidate&&!canManage&&!canServe&&!canCash&&!assignedStation&&!assignedCourier
+            if(specialistFirst)ZippleSpecialistWorkspace(api,session,site,en,online)
             Text(tr("Votre service aujourd’hui","Your service today"),style=MaterialTheme.typography.titleLarge)
             Text(when{
                 activeFocus=="service"->tr("Retrouvez vos tables et les demandes des clients.","Find your tables and customer requests.")
@@ -238,7 +244,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             essentials.firstOrNull()?.let{d->
                 Card(onClick=d.action,modifier=Modifier.fillMaxWidth().heightIn(min=96.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)){
                     Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
-                        Text(tr("À portée de main","At your fingertips"),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(tr("À portée de main","At your fingertips"),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer);ZippleDestinationIcon(d.id,true)}
                         Text(d.label,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                 }
@@ -247,14 +253,15 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 val remaining=essentials.drop(1)
                 if(maxWidth<320.dp){
                     Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-                        remaining.forEach{d->OutlinedCard(onClick=d.action,modifier=Modifier.fillMaxWidth().heightIn(min=80.dp)){Column(Modifier.padding(16.dp)){Text(d.label,style=MaterialTheme.typography.titleMedium)}}}
+                        remaining.forEach{d->OutlinedCard(onClick=d.action,modifier=Modifier.fillMaxWidth().heightIn(min=80.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){ZippleDestinationIcon(d.id,false);Text(d.label,style=MaterialTheme.typography.titleMedium)}}}
                     }
                 }else{
                     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                        remaining.forEach{d->OutlinedCard(onClick=d.action,modifier=Modifier.weight(1f).heightIn(min=96.dp)){Column(Modifier.padding(16.dp)){Text(d.label,style=MaterialTheme.typography.titleMedium)}}}
+                        remaining.forEach{d->OutlinedCard(onClick=d.action,modifier=Modifier.weight(1f).heightIn(min=96.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){ZippleDestinationIcon(d.id,false);Text(d.label,style=MaterialTheme.typography.titleMedium)}}}
                     }
                 }
             }
+            if(experienceCandidate&&!specialistFirst)ZippleSpecialistWorkspace(api,session,site,en,online)
         }
         "missions"->{if(!isSnack&&((knownMode&&canManage)||assignedCourier))key(session.member,site,tab){ZippleMissionWorkspace(api,session,site,en)}}
         "loyalty","delivery","connections"->{if(canManage)key(session.member,site,tab){ZippleCommerceWorkspace(api,session,site,en,tab)}}

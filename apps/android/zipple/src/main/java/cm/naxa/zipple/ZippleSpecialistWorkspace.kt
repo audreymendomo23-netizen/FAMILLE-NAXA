@@ -61,10 +61,13 @@ import org.json.JSONObject
  }else{
   val granted=d.optJSONArray("roles")
   val assigned=roleLabels.keys.filter{r->(0 until (granted?.length()?:0)).any{granted?.optString(it)==r}&&allowed(r)}
+  if(assigned.isNotEmpty())Text(t("Mes espaces métier","My specialist workspaces"),style=MaterialTheme.typography.headlineSmall)
   assigned.forEach{r->
    OutlinedCard(Modifier.fillMaxWidth()){
     Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+     Text(t("Mon activité","My assignment"),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
      Text(roleLabels.getValue(r),style=MaterialTheme.typography.titleLarge)
+     HorizontalDivider()
      if(r=="accountant"){ZippleFinanceRead(api,session,site,en)}else if(r=="sales"){key(session.member,session.token,site){ZippleSalesRead(api,session,site,en,false)}}else if(r=="stock"){
       if(d.rows("stock").isEmpty())Text(t("Aucun article enregistré.","No stock items recorded."))
       d.rows("stock").forEach{x->Text(x.optString("name"),style=MaterialTheme.typography.titleMedium);Text((x.optLong("available_milli")/1000.0).toString()+" "+x.optString("unit")+" · "+if(x.optLong("available_milli")<=x.optLong("reorder_milli"))t("Au seuil","At threshold")else t("Disponible","Available"))}
