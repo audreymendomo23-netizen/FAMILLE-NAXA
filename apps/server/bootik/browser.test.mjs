@@ -62,6 +62,15 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  await page.getByLabel('Contenu CSV',{exact:true}).and(page.locator(':visible')).fill('nom;sku;unite;prix_fcfa;code_barres;lot;peremption;quantite_initiale;categorie\nTest périssable;BROWSER-LOT;unit;250;000987;FIRST;2098-01-01;4;Epicerie');
  await page.getByRole('button',{name:'Analyser le fichier',exact:true}).click();await visibleText('Ligne 2 — BROWSER-LOT : création, stock 4',{exact:true}).waitFor();
  await page.getByRole('button',{name:'Confirmer l’import',exact:true}).click();await visibleText('1 article(s) créé(s) avec reçu serveur. Actualisez le catalogue.',{exact:true}).waitFor();
+
+ // F02/P1: actual rendered multi-lot CSV flow against the existing scoped API.
+ const segmentedCsv=['nom;sku;unite;prix_fcfa;quantite_initiale',...Array.from({length:31},(_,i)=>'Import navigateur '+i+';BROWSER-F02-'+i+';unit;100;1')].join('\n');
+ await page.getByLabel('Contenu CSV',{exact:true}).and(page.locator(':visible')).fill(segmentedCsv);
+ await page.getByRole('button',{name:'Analyser le fichier',exact:true}).click();
+ await visibleText('Ligne 32 — BROWSER-F02-30 : création, stock 1',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Confirmer l’import',exact:true}).click();
+ await visibleText('31 article(s) créé(s) avec reçu serveur. Actualisez le catalogue.',{exact:true}).waitFor();
+ assert.equal(Number((await one("select count(*) from bootik.bk_catalog_items where organization_id=$1 and activity_id=$2 and sku like 'BROWSER-F02-%'",[o,v])).count),31);
  const imported=await one("select id from bootik.bk_catalog_items where organization_id=$1 and sku='BROWSER-LOT'",[o]);
  const locate=async(code)=>await one("select b.id,b.quantity_on_hand,b.unit_cost_fcfa from bootik.bk_inventory_balances b join bootik.bk_product_lots l on l.id=b.lot_id where b.item_id=$1 and b.location_id=$2 and l.lot_code=$3",[imported.id,s,code]);
  const firstLot=await locate('FIRST');assert.equal(Number(firstLot.quantity_on_hand),4);
