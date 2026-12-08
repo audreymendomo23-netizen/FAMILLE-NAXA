@@ -19,7 +19,7 @@ private data class GrilladRouteKey(val destination:String,val index:Int):NavKey
  val latestContent by rememberUpdatedState(content)
  NavDisplay(backStack=stack,modifier=modifier,onBack={if(latestEnabled)latestBack()},entryProvider={route->
   NavEntry(route){
-   if(route==latestStack.last())latestContent(route.destination)
+   if(route==latestStack.last())GrilladPageReveal(route.destination){latestContent(route.destination)}
    else Surface(Modifier.fillMaxSize()){Box(Modifier.fillMaxSize().padding(24.dp),contentAlignment=Alignment.Center){Text(route.destination,style=MaterialTheme.typography.headlineMedium)}}
   }
  })
