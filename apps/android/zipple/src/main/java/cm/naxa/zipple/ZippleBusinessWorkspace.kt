@@ -64,6 +64,8 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val canTable=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it) in setOf("floor","server")})
     val canWrite=canManage&&!busy&&online&&session.permits(site)
     val canCash=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it)=="cashier"})
+    val canCashWrite=canCash&&snapshot?.optJSONObject("mode")!=null&&!busy&&online&&session.permits(site)
+    val canOrderWrite=(canServe||canCash)&&snapshot?.optJSONObject("mode")!=null&&!busy&&online&&session.permits(site)
     val isSnack=snapshot?.optJSONObject("mode")?.optString("space")=="snack_bar"
     val knownMode=snapshot?.optJSONObject("mode")!=null
     var posts by remember(session.member,site){mutableStateOf<List<String>>(emptyList())}
@@ -128,7 +130,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     add("attendance",tr("Pointage","Attendance"))
     for(page in portalPages.filter{!it.manager||canManage})add(page.id,if(en)page.en else page.fr){navigate(page.id)}
     if(!isSnack&&((knownMode&&canManage)||assignedCourier))add("missions",tr("Missions livraison","Delivery missions"))
-    if(canManage)for(page in commercePages.filter{it.id!="delivery"||knownMode&&!isSnack})add(page.id,if(en)page.en else page.fr){navigate(page.id)}
+    if(canManage)for(page in commercePages.filter{it.id!="delivery"||(knownMode&&!isSnack&&session.role=="promoteur")})add(page.id,if(en)page.en else page.fr){navigate(page.id)}
     val priority=when{
         canManage->listOf("home","orders","pilotage","cash")
         canServe&&canCash->listOf("home","orders","tables","cash")
@@ -213,7 +215,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             snapshot?.rows("tables")?.forEach{x->
                 val active=x.optString("session_id").takeIf{it.isNotBlank()&&it!="null"}
                 Text(x.optString("label")+" · "+if(active!=null)tr("Ouverte","Open")else tr("Libre","Free"))
-                OutlinedButton(enabled=canTable&&!busy&&session.permits(site),onClick={run{
+                OutlinedButton(enabled=canTable&&online&&!busy&&session.permits(site),onClick={run{
                     if(active==null)api.call(session,site,"table_open",JSONObject().put("table_id",x.optString("id")))
                     else api.call(session,site,"table_close",JSONObject().put("table_session_id",active))
                     load()
@@ -248,11 +250,11 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             val cash=snapshot?.optJSONObject("cash_session")?.optString("id").orEmpty()
             if(cash.isBlank()){
                 OutlinedTextField(opening,{opening=it.filter(Char::isDigit).take(10)},label={Text(tr("Fond initial FCFA","Opening cash XAF"))},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
-                Button(enabled=canWrite&&opening.toLongOrNull()?.let{it in 0..2147483647L}==true,onClick={run{api.call(session,site,"cash_open",JSONObject().put("opening_xaf",opening.toLong()));load()}}){Text(tr("Ouvrir la caisse","Open cash session"))}
+                Button(enabled=canCashWrite&&opening.toLongOrNull()?.let{it in 0..2147483647L}==true,onClick={run{api.call(session,site,"cash_open",JSONObject().put("opening_xaf",opening.toLong()));load()}}){Text(tr("Ouvrir la caisse","Open cash session"))}
             }else{
                 Text(tr("Caisse ouverte","Cash session open"))
                 Text(tr("Règlement déjà reçu, aucun débit API.","Payment already received, no API charge."))
-                listOf("cash","mtn_momo","orange_money","bank","card").forEach{method->OutlinedButton(enabled=canWrite,onClick={cashMethod=method;cashRef=""}){Text((if(cashMethod==method)"✓ " else "")+method)}}
+                listOf("cash","mtn_momo","orange_money","bank","card").forEach{method->OutlinedButton(enabled=canCashWrite,onClick={cashMethod=method;cashRef=""}){Text((if(cashMethod==method)"✓ " else "")+method)}}
                 if(cashMethod!="cash")OutlinedTextField(cashRef,{cashRef=it.take(160)},label={Text(tr("Référence","Reference"))})
                 val payable=snapshot?.rows("orders").orEmpty().filter{it.optString("status")=="served"&&!it.optBoolean("settled",it.optBoolean("paid"))}
                 Text(tr("Commandes à encaisser","Orders awaiting payment")+" : "+payable.size+" · "+payable.sumOf{it.optLong("total_xaf")}+" FCFA")
@@ -262,14 +264,14 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 visible.forEach{o->
                     val oid=o.optString("id")
                     Text("#"+o.optString("number")+" · "+o.optLong("total_xaf")+" FCFA")
-                    Button(enabled=canWrite&&(cashMethod=="cash"||cashRef.trim().length>=4),onClick={run{
+                    Button(enabled=canCashWrite&&(cashMethod=="cash"||cashRef.trim().length>=4),onClick={run{
                         val body=JSONObject().put("cash_id",cash).put("order_id",oid).put("method",cashMethod).put("amount_xaf",o.optLong("total_xaf")).put("reference",if(cashMethod=="cash")JSONObject.NULL else cashRef.trim())
                         val encoded=body.toString();val saved=settlementKeys[oid];val request=if(saved?.first==encoded)saved.second else UUID.randomUUID().toString().also{settlementKeys[oid]=encoded to it}
                         api.call(session,site,"cash_record",body.put("request_id",request));settlementKeys.remove(oid);cashRef="";load()
                     }}){Text(tr("Confirmer le règlement reçu","Confirm payment received"))}
                 }
                 OutlinedTextField(counted,{counted=it.filter(Char::isDigit).take(10)},label={Text(tr("Espèces comptées","Counted cash"))},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
-                Button(enabled=canWrite&&counted.toLongOrNull()?.let{it in 0..2147483647L}==true,onClick={run{closeResult=api.call(session,site,"cash_close",JSONObject().put("cash_id",cash).put("counted_xaf",counted.toLong())) as? JSONObject;load()}}){Text(tr("Clôturer","Close cash session"))}
+                Button(enabled=canCashWrite&&counted.toLongOrNull()?.let{it in 0..2147483647L}==true,onClick={run{closeResult=api.call(session,site,"cash_close",JSONObject().put("cash_id",cash).put("counted_xaf",counted.toLong())) as? JSONObject;load()}}){Text(tr("Clôturer","Close cash session"))}
             }
             closeResult?.let{Text(tr("Écart de caisse","Cash variance")+" : "+it.optLong("variance_xaf")+" FCFA")}
         }
@@ -300,8 +302,8 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             else if(current.isNull("mode")){Text(tr("Configurer l'établissement sur le Web.","Configure the site on Web."))}
             else{
                 Text(tr("Nouvelle commande","New order"),style=MaterialTheme.typography.titleMedium)
-                listOf("counter","takeaway","table").forEach{c->OutlinedButton(enabled=canWrite,onClick={channel=c;tableSession="";orderKey=UUID.randomUUID().toString()}){Text((if(channel==c)"✓ " else "")+when(c){"counter"->tr("Comptoir","Counter");"takeaway"->tr("À emporter","Takeaway");else->tr("À table","Table")})}}
-                if(channel=="table")current.rows("tables").filter{!it.isNull("session_id")&&it.optString("kind")!="pickup"}.forEach{x->val ts=x.optString("session_id");OutlinedButton(enabled=canWrite,onClick={tableSession=ts;orderKey=UUID.randomUUID().toString()}){Text((if(tableSession==ts)"✓ " else "")+x.optString("label"))}}
+                listOf("counter","takeaway","table").forEach{c->OutlinedButton(enabled=canOrderWrite,onClick={channel=c;tableSession="";orderKey=UUID.randomUUID().toString()}){Text((if(channel==c)"✓ " else "")+when(c){"counter"->tr("Comptoir","Counter");"takeaway"->tr("À emporter","Takeaway");else->tr("À table","Table")})}}
+                if(channel=="table")current.rows("tables").filter{!it.isNull("session_id")&&it.optString("kind")!="pickup"}.forEach{x->val ts=x.optString("session_id");OutlinedButton(enabled=canOrderWrite,onClick={tableSession=ts;orderKey=UUID.randomUUID().toString()}){Text((if(tableSession==ts)"✓ " else "")+x.optString("label"))}}
                 val items=current.rows("items").filter{it.optBoolean("active")&&it.optInt("available_qty")>0}
                 OutlinedTextField(menuSearch,{menuSearch=it.take(160)},label={Text(tr("Rechercher un produit","Search product"))},modifier=Modifier.fillMaxWidth())
                 val visibleItems=items.filter{i->listOf("name","category","post").any{i.optString(it).contains(menuSearch.trim(),ignoreCase=true)}}
@@ -309,15 +311,15 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 visibleItems.forEach{i->
                     val id=i.optString("id");val count=cart[id]?:0;Text(i.optString("name")+" · "+i.optLong("price_xaf")+" FCFA")
                     FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-                        OutlinedButton(enabled=canWrite&&count>0,onClick={cart=cart+(id to (count-1));orderKey=UUID.randomUUID().toString()}){Text("−")}
+                        OutlinedButton(enabled=canOrderWrite&&count>0,onClick={cart=cart+(id to (count-1));orderKey=UUID.randomUUID().toString()}){Text("−")}
                         Text(count.toString(),modifier=Modifier.padding(top=14.dp))
-                        OutlinedButton(enabled=canWrite&&count<minOf(1000,i.optInt("available_qty")),onClick={cart=cart+(id to (count+1));orderKey=UUID.randomUUID().toString()}){Text("+")}
+                        OutlinedButton(enabled=canOrderWrite&&count<minOf(1000,i.optInt("available_qty")),onClick={cart=cart+(id to (count+1));orderKey=UUID.randomUUID().toString()}){Text("+")}
                     }
                 }
                 val selected=items.filter{(cart[it.optString("id")]?:0)>0}
-                if(selected.isNotEmpty()){Text(tr("Récapitulatif du panier","Cart summary"));selected.forEach{i->val id=i.optString("id");Text(i.optString("name")+" × "+(cart[id]?:0)+" · "+(i.optLong("price_xaf")*(cart[id]?:0))+" FCFA")};OutlinedButton(enabled=canWrite,onClick={cart=emptyMap();orderKey=UUID.randomUUID().toString()}){Text(tr("Vider le panier","Clear cart"))}}
+                if(selected.isNotEmpty()){Text(tr("Récapitulatif du panier","Cart summary"));selected.forEach{i->val id=i.optString("id");Text(i.optString("name")+" × "+(cart[id]?:0)+" · "+(i.optLong("price_xaf")*(cart[id]?:0))+" FCFA")};OutlinedButton(enabled=canOrderWrite,onClick={cart=emptyMap();orderKey=UUID.randomUUID().toString()}){Text(tr("Vider le panier","Clear cart"))}}
                 Text(tr("Total indicatif","Estimated total")+" : "+selected.sumOf{it.optLong("price_xaf")*(cart[it.optString("id")]?:0)}+" FCFA")
-                Button(enabled=canWrite&&selected.isNotEmpty()&&(channel!="table"||tableSession.isNotBlank()),onClick={run{
+                Button(enabled=canOrderWrite&&selected.isNotEmpty()&&(channel!="table"||tableSession.isNotBlank()),onClick={run{
                     val lines=JSONArray();selected.forEach{val id=it.optString("id");lines.put(JSONObject().put("item_id",id).put("qty",cart[id]))}
                     val result=api.call(session,site,"order_create",JSONObject().put("channel",channel).put("table_session_id",if(channel=="table")tableSession else JSONObject.NULL).put("request_id",orderKey).put("lines",lines)) as? JSONObject?:error("Missing receipt")
                     message=tr("Commande confirmée","Order confirmed")+" : "+result.getLong("total_xaf")+" FCFA"
@@ -334,7 +336,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                     o.rows("lines").forEach{l->
                         val state=l.optString("state");val next=mapOf("received" to "preparing","preparing" to "ready","ready" to "served")[state]
                         Text(l.optString("name")+" × "+l.optInt("qty")+" · "+l.optString("substation_label").takeUnless{it.isBlank()||it=="null"}.orEmpty().ifBlank{l.optString("post")}+" · "+state)
-                        if(next!=null&&o.optString("status")!="cancelled"&&(canManage||(canServe&&next=="served")))OutlinedButton(enabled=!busy&&session.permits(site),onClick={run{
+                        if(next!=null&&o.optString("status")!="cancelled"&&(canManage||(canServe&&next=="served")))OutlinedButton(enabled=online&&!busy&&session.permits(site),onClick={run{
                             api.call(session,site,"line_advance",JSONObject().put("order_id",o.optString("id")).put("item_id",l.optString("item_id")).put("next",next));load()
                         }}){Text(if(current.optJSONObject("mode")?.optString("space")=="snack_bar"&&o.optString("channel")=="table"&&next=="served")tr("Remettre au client","Hand to customer")else tr("Étape suivante","Next step"))}
                     }
