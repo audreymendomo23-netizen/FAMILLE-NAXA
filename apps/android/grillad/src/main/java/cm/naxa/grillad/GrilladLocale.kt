@@ -370,5 +370,37 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Couleurs GRILLAD" -> if(locale=="en")"GRILLAD colors" else key
  "Fermer la photo" -> if(locale=="en")"Close photo" else key
  "Agrandir la photo" -> if(locale=="en")"Enlarge photo" else key
+ "Votre activité, en un coup d’œil" -> if(locale=="en")"Your business at a glance" else key
+ "Vendez, préparez et suivez votre service." -> if(locale=="en")"Sell, prepare and track your service." else key
+ "Accès rapides" -> if(locale=="en")"Quick actions" else key
+ "Votre service" -> if(locale=="en")"Your service" else key
+ "Objectifs du service" -> if(locale=="en")"Service targets" else key
+ "Rechercher un article" -> if(locale=="en")"Search items" else key
+ "Effacer" -> if(locale=="en")"Clear" else key
+ "Tous" -> if(locale=="en")"All" else key
+ "Article sélectionné" -> if(locale=="en")"Selected item" else key
+ "Aucun article disponible." -> if(locale=="en")"No items available." else key
+ "Aucun résultat." -> if(locale=="en")"No results." else key
+ "disponibles" -> if(locale=="en")"available" else key
+ "Articles actifs" -> if(locale=="en")"Active items" else key
+ "Articles inactifs" -> if(locale=="en")"Inactive items" else key
+ "Ajouter un article" -> if(locale=="en")"Add an item" else key
+ "Modifier l’article sélectionné" -> if(locale=="en")"Edit selected item" else key
+ "Caisse non ouverte" -> if(locale=="en")"Cash register not open" else key
+ "Détails de la vente" -> if(locale=="en")"Sale details" else key
+ "Détails de la préparation" -> if(locale=="en")"Preparation details" else key
+ "Total indicatif" -> if(locale=="en")"Indicative total" else key
+ "Opérations par lot" -> if(locale=="en")"Batch operations" else key
+ "Corrections de stock" -> if(locale=="en")"Stock adjustments" else key
+ "Panier" -> if(locale=="en")"Basket" else key
+ "Historique des ventes" -> if(locale=="en")"Sales history" else key
+ "Enregistrer la vente" -> if(locale=="en")"Record sale" else key
+ "Enregistrer la préparation" -> if(locale=="en")"Record preparation" else key
+ "Moyen de règlement déclaré" -> if(locale=="en")"Declared payment method" else key
+ "Porc" -> if(locale=="en")"Pork" else key
+ "Poulet" -> if(locale=="en")"Chicken" else key
+ "Poisson" -> if(locale=="en")"Fish" else key
+ "Brochettes" -> if(locale=="en")"Skewers" else key
+ "Omelettes" -> if(locale=="en")"Omelettes" else key
  else -> key
 }
