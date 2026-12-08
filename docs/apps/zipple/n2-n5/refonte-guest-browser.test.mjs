@@ -75,7 +75,7 @@ try{
   }finally{await context.close()}
  }
  // Static professional visual shells (not authenticated workflows); real CSS, local image and actual components.
- for(const id of ["owner","cashier","kitchen","manager","server","snack-server","bar","snack-prep","courier","service-cash","owner-snack","manager-snack","cashier-restaurant","bar-snack","multi-site","plonge","security-restaurant","security-snack","stock-restaurant","stock-snack"]){
+ for(const id of ["owner","cashier","kitchen","manager","server","snack-server","bar","snack-prep","courier","service-cash","owner-snack","manager-snack","cashier-restaurant","bar-snack","multi-site","plonge","security-restaurant","security-snack","stock-restaurant","stock-snack","accountant","sales"]){
   const html=await readFile("zipple-browser-proof/fixtures/"+id+".html","utf8");
   for(const width of [320,412,768,1440]){
    const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",serviceWorkers:"block"});
@@ -83,9 +83,9 @@ try{
     await context.route("**/*",route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
     const page=await context.newPage();await page.setContent(html,{waitUntil:"load"});
     assert.equal(await page.locator(".zp-bento-grid button").count(),3);
-    const expectedTone=id.startsWith("stock")?"stock":id.startsWith("security")?"security":id==="plonge"?"plonge":id.startsWith("owner")||id==="multi-site"?"owner":id.startsWith("manager")?"manager":id.startsWith("cashier")?"cash":id==="courier"?"courier":["kitchen","bar","bar-snack","snack-prep"].includes(id)?"station":"service";
+    const expectedTone=id.startsWith("stock")?"stock":id.startsWith("security")?"security":id==="plonge"?"plonge":id==="accountant"?"accountant":id==="sales"?"sales":id.startsWith("owner")||id==="multi-site"?"owner":id.startsWith("manager")?"manager":id.startsWith("cashier")?"cash":id==="courier"?"courier":["kitchen","bar","bar-snack","snack-prep"].includes(id)?"station":"service";
     assert.equal(await page.locator(".zp-experience-heading").getAttribute("data-dashboard"),expectedTone);
-    const expectedHeading=expectedTone==="stock"?"Gestion des stocks":expectedTone==="security"?"Espace sécurité":expectedTone==="plonge"?"Espace plonge":null;
+    const expectedHeading=expectedTone==="stock"?"Gestion des stocks":expectedTone==="security"?"Espace sécurité":expectedTone==="plonge"?"Espace plonge":expectedTone==="accountant"?"Espace comptable":expectedTone==="sales"?"Espace commercial":null;
     if(expectedHeading)assert.equal(await page.locator(".zp-experience-heading h2").innerText(),expectedHeading);
     if(id==="multi-site")assert.match(await page.locator(".zp-experience-copy p").innerText(),/établissements autorisés/);
     const priorities=await page.locator(".zp-priority-nav button").allTextContents();
