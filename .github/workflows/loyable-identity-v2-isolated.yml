@@ -1,0 +1,40 @@
+name: LOYABLE Identity V2 — isolated qualification
+on:
+  push:
+    branches: [work/my-naxa-loyable-identity-v2-20261208]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ly_v2_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: ly_v2_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify common activation logic
+        run: node --test docs/naxa-control/integration/client-access-reset/identity-v2.test.mjs docs/naxa-control/integration/client-access-reset/activation-v2.test.mjs
+      - name: Qualify private LOYABLE reservation candidate only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -c "create role anon nologin; create role authenticated nologin; create role service_role nologin; create schema auth; create table auth.users(id uuid primary key); create schema naxa_control_private;"
+          psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_loyable_native_fixture.sql
+          psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-loyable-store.sql
+          psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-loyable-test.sql
+      - name: Scope of evidence
+        run: echo "Local reservation, replay and collision proof only; native password rotation, login bridge, UI and hosted deployment are not qualified."
