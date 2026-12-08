@@ -55,6 +55,23 @@ export function experienceFocuses(role:string,roles:string[],cap:ExperienceCapab
  if(cap.courier)result.push({id:"courier",profile:experienceProfile(role,[],en,{station:false,courier:true,posts:[]})});
  return result;
 }
+export type DashboardContext={space:string;roles:string[];siteCount:number};
+export const specialistDashboardLabels:Record<string,[string,string,string,string]>={stock:["Gestion des stocks","Stock management","Réceptions, inventaires et seuils de stock.","Receipts, stock counts and thresholds."],plonge:["Espace plonge","Dishwashing workspace","Retrouvez vos tâches de nettoyage et de plonge.","Find your cleaning and dishwashing tasks."],security:["Espace sécurité","Security workspace","Retrouvez vos consignes et incidents de sécurité.","Find safety instructions and incidents."],accountant:["Espace comptable","Accounting workspace","Consultez les lectures financières autorisées.","View authorized financial information."],sales:["Espace commercial","Sales workspace","Retrouvez vos objectifs et votre suivi commercial.","Find your targets and sales activity."]};
+// Presentation derives from confirmed assignments only; priority never creates access.
+export function dashboardPresentation(profile:ReturnType<typeof experienceProfile>,role:string,space:string|undefined,context:DashboardContext|null,en:boolean){
+ const t=(a:string,b:string)=>en?b:a;
+ const mode=space??context?.space;
+ const snack=mode==="snack_bar";
+ const priority=profile.priority;
+ const personal=priority[1]==="attendance";
+ const specialist=role==="staff"&&personal?context?.roles.filter(r=>Object.hasOwn(specialistDashboardLabels,r)&&(!["plonge","sales"].includes(r)||mode==="restaurant"))??[]:[];
+ if(specialist.length===1){const r=specialist[0],label=specialistDashboardLabels[r];return {...profile,tone:r,title:label[en?1:0],intro:label[en?3:2]}}
+ if(specialist.length>1)return {...profile,tone:"specialist",title:t("Mes métiers","My assignments"),intro:t("Retrouvez vos affectations et vos tâches.","Find your assignments and tasks.")};
+ if(role==="promoteur")return {...profile,tone:"owner",intro:context&&context.siteCount>1?t("Pilotez vos établissements autorisés.","Manage your authorized sites."):snack?t("Pilotez les ventes et le stock de votre Snack-Bar.","Manage Snack-Bar sales and stock."):profile.intro};
+ if(role==="manager")return {...profile,tone:"manager",intro:snack?t("Organisez le comptoir et votre équipe.","Organize the counter and your team."):profile.intro};
+ const tone=priority[1]==="cash"?"cash":priority[1]==="station"?"station":priority[1]==="missions"?"courier":priority[1]==="orders"?"service":"personal";
+ return {...profile,tone,intro:snack&&tone==="service"?t("Suivez le comptoir, les tables et les commandes.","Follow counter service, tables and orders."):profile.intro};
+}
 export function ExperienceNavigation({profile,destinations,groups,active,onNavigate,en}:{profile:ReturnType<typeof experienceProfile>;destinations:Destination[];groups:ExperienceGroup[];active:string;onNavigate:(id:string)=>void;en:boolean}){
  const unique=[...new Map(destinations.map(d=>[d.id,d])).values()];
  const quick=[...new Set(profile.priority)].filter(id=>id!=="profile").flatMap(id=>unique.filter(d=>d.id===id)).slice(0,4);
@@ -75,8 +92,8 @@ export function ExperienceHome({actions,en,onNavigate}:{actions:{id:string;title
  {actions.length===0?<p>{en?"Your assigned workspaces are available in the menu.":"Vos espaces attribués sont disponibles dans le menu."}</p>:<div className="zipple-home-grid zp-bento-grid">{actions.slice(0,3).map((x,i)=><button type="button" className="zipple-home-card zp-action-card" data-primary={i===0} key={x.id} onClick={()=>onNavigate(x.id)}><span className="zp-action-kicker">{i===0?(en?"Start here":"À portée de main"):(en?"Quick access":"Accès rapide")}</span><strong>{x.title}</strong><span>{x.desc}</span><span className="zp-action-arrow" aria-hidden="true">↗</span></button>)}</div>}
  </section>
 }
-export function ExperienceHeading({profile,mode,online,en,onRefresh,busy,onProfile,photo}:{profile:ReturnType<typeof experienceProfile>;mode:string;online:boolean;en:boolean;onRefresh:()=>void;busy:boolean;onProfile?:()=>void;photo?:string|null}){
- return <header className="zipple-workspace-heading zp-experience-heading">
+export function ExperienceHeading({profile,mode,online,en,onRefresh,busy,onProfile,photo}:{profile:ReturnType<typeof experienceProfile>&{tone?:string};mode:string;online:boolean;en:boolean;onRefresh:()=>void;busy:boolean;onProfile?:()=>void;photo?:string|null}){
+ return <header className="zipple-workspace-heading zp-experience-heading" data-dashboard={profile.tone??"personal"}>
  <img className="zp-experience-photo" src="/zipple-restaurant-bar.webp" alt="" aria-hidden="true" decoding="async"/><div className="zp-experience-copy"><span className="zp-experience-eyebrow" data-testid="zipple-site-mode">{mode}</span><h2>{profile.title}</h2><p>{profile.intro}</p></div>
  <div className="zp-experience-actions">{onProfile&&<button type="button" className="zp-profile-entry" aria-label={en?"My profile":"Mon profil"} onClick={onProfile}>{photo?<img className="zp-avatar-small" src={"data:image/jpeg;base64,"+photo} alt="" width={32} height={32}/>:<span aria-hidden="true">●</span>} {en?"My profile":"Mon profil"}</button>}<span className="zp-connection" data-online={online}>{online?(en?"Connected":"Connecté"):(en?"Offline":"Hors connexion")}</span><button type="button" disabled={busy||!online} onClick={onRefresh}>{en?"Refresh":"Actualiser"}</button></div>
  </header>
