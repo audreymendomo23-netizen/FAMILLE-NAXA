@@ -364,7 +364,7 @@ export function createBusinessGateway({rpc,origins,allowGuestOpen=false,allowCol
     case "station_snapshot":name="zp_station_snapshot";args=scope;break;
     case "station_availability":if(typeof b.active!=="boolean")invalid();name="zp_station_availability";args={...scope,p_item:id(b.item_id),p_active:b.active};break;
     case "collaboration_collection_history":if(Object.keys(b).sort().join(",")!=="app_id,site_id")invalid();name="zp_collaboration_collection_history";args=scope;break;
-    case "collaboration_recover":if(Object.keys(b).sort().join(",")!=="app_id,challenge,reason,request_id,site_id,table_session_id")invalid();name="zp_collaboration_recover";args={...scope,p_session:id(b.table_session_id),p_challenge:id(b.challenge),p_request:id(b.request_id),p_reason:text(b.reason)};break;
+    case "collaboration_recover":if(Object.keys(b).sort().join(",")!=="app_id,challenge,reason,request_id,site_id,table_session_id")invalid();name="zp_collaboration_recover_atomic";args={...scope,p_session:id(b.table_session_id),p_challenge:id(b.challenge),p_request:id(b.request_id),p_reason:text(b.reason)};break;
     case "collaboration_bill":if(Object.keys(b).sort().join(",")!=="app_id,site_id,table_session_id")invalid();name="zp_collaboration_bill";args={...scope,p_session:id(b.table_session_id)};break;
     case "collaboration_collect":{
      if(Object.keys(b).sort().join(",")!=="amount_xaf,app_id,cash_id,method,order_ids,reference,request_id,site_id,table_session_id"||!Array.isArray(b.order_ids)||b.order_ids.length<1||b.order_ids.length>50)invalid();
