@@ -1,11 +1,13 @@
 # ZIPPLE — Cahier des charges fonctionnel 360° V2.0
 
 **Date de référence :** 21 novembre 2026  
-**Dernière révision intégrée :** 21 novembre 2026 — abonnement annuel et parrainage client  
+**Dernière révision intégrée :** 08 décembre 2026 — refonte des expériences métier et commande collaborative QR (addendum normatif)  
 **Statut :** périmètre fonctionnel consolidé et gelé par validation du promoteur  
 **Produit :** ERP de gestion des restaurants, restaurants-bars et snack-bars  
 **Dépôt de référence :** audreymendomo23-netizen/FAMILLE-NAXA  
 **Fichier :** docs/cahiers-des-charges/ZIPPLE_V2_0.md
+
+**Mandat prioritaire du 08/12/2026 :** lire le [cahier de refonte des expériences métier](ZIPPLE_REFONTE_EXPERIENCES_V1_0.md) avant toute intervention UI/UX, IAM, QR, commande ou paiement.
 
 ---
 
@@ -2111,3 +2113,15 @@ La décision postérieure remplace toute ancienne mention interdisant la remise 
 
 ### Décision complémentaire — reçu client après paiement (27/11/2026)
 Dans Restaurant et Snack-Bar, la page publique QR de la commande propose une invitation explicite « Paiement confirmé. Cliquez ci-dessous pour télécharger votre reçu » et un bouton de téléchargement du reçu PDF lorsque le règlement intégral est confirmé par le serveur. Aucun compte client requis. Le reçu porte l'établissement, la référence, la commande, le détail, la date de règlement, les moyens et montants encaissés, les avoirs/remboursements éventuels. Pas de reçu final sur règlement incomplet ni accès aux commandes d'autrui. Le jeton invité original peut uniquement relire son propre reçu après clôture de la table jusqu'à expiration, sans réactiver la commande. Le reçu de paiement ne présume pas une facture fiscale réglementaire. Gestion native des QR de table et points de retrait, export et partage, avec renouvellement sur table fermée.
+
+## Addendum normatif — 08/12/2026 : refonte des expériences métier et commande collaborative QR
+
+**Décision fondateur validée.** Le [cahier de refonte ZIPPLE V1.0](ZIPPLE_REFONTE_EXPERIENCES_V1_0.md) complète ce cahier gelé et prévaut sur les anciennes représentations d'interface générique, sans supprimer les exigences métier, droits, offres ni preuves antérieures. Il fixe les modalités de réalisation et de recette. La refonte n'est pas encore qualifiée en production.
+
+- Deux entrées professionnelles au démarrage : Restaurant-Bar (Restaurant avec Bar activable) et Snack-Bar ; activité, site et rôle autorisés vérifiés après authentification. Comptes professionnels individuels, dashboards et navigations contextualisés ; aucun accès ou droit accordé par simple sélection.
+- Restaurant-Bar : Serveur, Livreur (si activé), Cuisinière, Responsable, Promoteur, Multi-architecture (vue consolidée habilitée), Plongeur, Barmaid (Bar activé), Caissière, Agent de sécurité, Gestionnaire de stock. Snack-Bar : Caissière, Serveur, Barmaid, Responsable, Promoteur, Agent de sécurité, Gestionnaire de stock. Les autres rôles §13.1 restent pris en charge par projection/délégation explicite ; le multi-sites habilité peut inclure Snack-Bar, sans rôle Snack autonome supplémentaire.
+- Deux espaces Client QR distincts, sans compte consommateur ni menu administratif, liés au contexte de service : total 18 expériences professionnelles de référence + 2 publiques. Snack-Bar : service à table/comptoir, jamais livreur hors établissement.
+- QR de table : M1 commandes individuelles sur plusieurs téléphones, addition commune ; M2 commandes et additions individuelles ; M3 un participant autorisé commande et paie pour le groupe. Session de table, participants, paniers et commandes séparés, allocations, règlements et reçus sécurisés et idempotents ; conservation des soldes et des écritures. Le fractionnement par personnel habilité §3 demeure. Aucun compte client obligatoire.
+- Finition commerciale au niveau LOYABLE, identité ZIPPLE préservée ; Android ALPHA, design system, navigation par métier, animations et photos contextualisées, responsive Web/PWA/Android, offline avec états en attente et aucune fausse confirmation de paiement/commande.
+- Gate de clôture : BULKs R01–R09 du cahier de refonte ; preuves E2E des 20 contextes, trois modes QR dans les deux activités sur plusieurs appareils, droits négatifs, non-régression, CI, captures et SHA servi. Aucune publication ou migration production autorisée par le seul document.
+
