@@ -279,7 +279,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                     }
                 }
             }
-            if(experienceCandidate&&!specialistFirst)ZippleSpecialistWorkspace(api,session,site,en,online)
+            if(experienceCandidate&&!specialistFirst)ZippleSpecialistWorkspace(api,session,site,en,online){dashboardContext=it}
         }
         "missions"->{if(!isSnack&&((knownMode&&canManage)||assignedCourier))key(session.member,site,tab){ZippleMissionWorkspace(api,session,site,en)}}
         "loyalty","delivery","connections"->{if(canManage)key(session.member,site,tab){ZippleCommerceWorkspace(api,session,site,en,tab)}}
