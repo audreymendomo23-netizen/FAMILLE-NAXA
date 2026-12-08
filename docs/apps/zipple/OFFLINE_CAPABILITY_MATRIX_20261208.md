@@ -35,3 +35,19 @@ Les cinq actions existantes sont validées en Web offline-policy.ts et Android Z
 
 ## Gates de clôture
 P2 : Web/PWA — persistance brouillons et lecture autorisée, isolation org/membre/site/session, stockage minimal/protégé, retour réseau avec idempotence, tests IndexedDB et Service Worker réels. P3 : Android — Room/WorkManager, parité des intentions et migration sans perte, tests API26/35 et appareils. P4 : coupures réseau avant/après envoi, redémarrage, expiration/révocation, multi-sites, conflits, double requête, stockage plein, reçus valides, sécurité et preuves E2E. Refuser toute confirmation fictive. Une fonctionnalité distante indisponible doit offrir une préparation locale utile lorsque possible, sans promettre son exécution. Aucun objectif 100 % validé sans preuves.
+
+
+## Actualisation de clôture P4 (08/12/2026)
+Les quatre passes ont livré du code ; la certification reste ouverte. Ne pas convertir les statuts de développement en taux de conformité.
+| Domaine | État après P4 | Preuve résiduelle |
+|---|---|---|
+| QR Web/PWA carte et panier | Brouillon public 24h, options et quantités, séparation QR hashé, journal incertain | CI Chromium réelle en attente ; notes non persistées |
+| Panier professionnel Android | Chiffrement Keystore, quantité et canal, journal incertain, restauration après session autorisée | CI API26/35 en attente ; table à resélectionner, parité groupes Web non démontrée |
+| ERP cinq intentions | Garde transactionnelle IndexedDB et Room, contrôles session/rôle/reçu, file retenue | Recette transport réel, idempotence serveur et WorkManager sur appareil non démontrées |
+| Perte de réponse, concurrence, conflits | Même ID pour retry ERP, verrou inter-onglets Web Locks, blocage d'ordre QR/native incertain | Scénarios simulés écrits, CI en attente ; rapprochement réel des commandes incertaines reste manuel |
+| Migration Room | Migration 1->2 conservée, quarantaine historique non scoppée | Test synthétique V1 ajouté ; aucune base réelle migrée ou preuve sur APK physique |
+| Stockage plein | Test de quota simulé, refus de réservation non enregistrée | Tests de saturation réels Web/Android non démontrés |
+| Session et lecture privée après redémarrage offline | Non couvert intégralement ; réauthentification réseau exigée, snapshots privés en mémoire | Concevoir déverrouillage local protégé et fenêtre d'autorisation limitée ; pas de contournement de révocation |
+| Autres intentions métier (commandes, caisse, tables, achats, CRM, RH, etc.) | Non étendues au-delà des cinq ERP ; brouillons limités | Inventaire RPC, préconditions, idempotence et réalisation par domaine |
+| Paiement, reçus officiels, confirmation distante | Reste serveur, aucune confirmation fictive | Recette avec environnement autorisé, jamais de paiement réel implicite |
+CI Web dédiée 48118201736 ; CI standard 48118257993 ; ALPHA 48118302200 (4 tests offline + 3 navigation par API26/35). Toutes en attente au contrôle. Les preuves antérieures ne qualifient pas le code actuel. Blocages distincts Bulk2 photos, Bulk3 émulateurs, Bulk4 rendu. Aucun déploiement.
