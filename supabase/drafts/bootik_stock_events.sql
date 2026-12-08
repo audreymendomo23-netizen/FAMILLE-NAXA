@@ -1465,7 +1465,28 @@ begin
  if not exists(select 1 from bootik.bk_members where organization_id=p_org and app_id=p_app and user_id=p_actor and role='promoteur' and active)
  or not bootik.bk_has_capability(p_org,p_app,u,'stock') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
  if k='consign-list' then
-  return jsonb_build_object('returns',coalesce((select jsonb_agg(to_jsonb(x)) from (
+  return jsonb_build_object('universe',u,
+   'links',coalesce((select jsonb_agg(to_jsonb(x)) from (
+    select ln.id,r.product_family_code as family,case when u='retailer' then s.display_name else a.display_name end as partner_name
+    from bootik.bk_trade_links ln join bootik.bk_profile_compatibility_rules r on r.id=ln.compatibility_rule_id
+    join bootik.bk_activities a on (a.id,a.organization_id,a.app_id)=(ln.buyer_activity_id,ln.buyer_organization_id,ln.app_id)
+    join bootik.bk_activities s on (s.id,s.organization_id,s.app_id)=(ln.seller_activity_id,ln.seller_organization_id,ln.app_id)
+    where ln.app_id=p_app and ln.status='active' and r.active and not r.requires_manual_qualification
+    and r.retailer_profile_code=a.profile_code and r.distributor_profile_code=s.profile_code and a.status='active' and s.status='active'
+    and r.product_family_code in ('gas_cylinders','beverages')
+    and ((u='retailer' and ln.buyer_organization_id=p_org and ln.buyer_activity_id=p_activity) or (u='distributor' and ln.seller_organization_id=p_org and ln.seller_activity_id=p_activity))
+    and bootik.bk_has_entitlement(ln.buyer_organization_id,p_app,'retailer') and bootik.bk_has_entitlement(ln.seller_organization_id,p_app,'distributor')
+    order by ln.id limit 100) x),'[]'::jsonb),
+   'balances',coalesce((select jsonb_agg(to_jsonb(x)) from (
+    select v.id as balance_id,c.display_name,ident.physical as identity,
+    greatest(0,v.quantity_on_hand-v.quantity_reserved-v.quantity_damaged)::text as available
+    from bootik.bk_inventory_balances v join bootik.bk_catalog_items c on (c.id,c.organization_id,c.app_id,c.activity_id)=(v.item_id,v.organization_id,v.app_id,v.activity_id)
+    cross join (values ('gas_cylinders'),('beverages')) as fam(code)
+    cross join lateral (select bootik.bk_empty_container_identity(c.id,fam.code) as physical) ident
+    where v.organization_id=p_org and v.app_id=p_app and v.activity_id=p_activity and v.location_id=p_site and v.lot_id is null
+    and ident.physical is not null and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id)
+    order by c.display_name,v.id,fam.code limit 200) x),'[]'::jsonb),
+   'returns',coalesce((select jsonb_agg(to_jsonb(x)) from (
    select cr.id,cr.link_id,cr.identity,cr.quantity,cr.shipped,cr.received,cr.damaged,cr.state,cr.created_at
    from bootik.bk_consignment_returns cr join bootik.bk_trade_links ln on ln.id=cr.link_id
    where ln.app_id=p_app and (
