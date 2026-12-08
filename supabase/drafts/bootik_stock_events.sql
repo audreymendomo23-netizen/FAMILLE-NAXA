@@ -1466,15 +1466,15 @@ begin
  or not bootik.bk_has_capability(p_org,p_app,u,'stock') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
  if k='consign-list' then
   return jsonb_build_object('returns',coalesce((select jsonb_agg(to_jsonb(x)) from (
-   select t.id,t.link_id,t.identity,t.quantity,t.shipped,t.received,t.damaged,t.state,t.created_at
-   from bootik.bk_consignment_returns t join bootik.bk_trade_links l on l.id=t.link_id
-   where l.app_id=p_app and (
-    (u='retailer' and l.buyer_organization_id=p_org and l.buyer_activity_id=p_activity and t.source_site=p_site
-     and exists(select 1 from bootik.bk_inventory_balances v where v.id=t.source_balance and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id)))
-    or (u='distributor' and l.seller_organization_id=p_org and l.seller_activity_id=p_activity
-     and ((t.destination_site is null and t.state='requested' and l.status='active')
-      or (t.destination_site=p_site and exists(select 1 from bootik.bk_inventory_balances v where v.id=t.destination_balance and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id))))))
-   order by t.created_at desc,t.id limit 200) x),'[]'::jsonb));
+   select cr.id,cr.link_id,cr.identity,cr.quantity,cr.shipped,cr.received,cr.damaged,cr.state,cr.created_at
+   from bootik.bk_consignment_returns cr join bootik.bk_trade_links ln on ln.id=cr.link_id
+   where ln.app_id=p_app and (
+    (u='retailer' and ln.buyer_organization_id=p_org and ln.buyer_activity_id=p_activity and cr.source_site=p_site
+     and exists(select 1 from bootik.bk_inventory_balances v where v.id=cr.source_balance and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id)))
+    or (u='distributor' and ln.seller_organization_id=p_org and ln.seller_activity_id=p_activity
+     and ((cr.destination_site is null and cr.state='requested' and ln.status='active')
+      or (cr.destination_site=p_site and exists(select 1 from bootik.bk_inventory_balances v where v.id=cr.destination_balance and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id))))))
+   order by cr.created_at desc,cr.id limit 200) x),'[]'::jsonb));
  end if;
  req:=(p->>'request_id')::uuid;if req is null then raise exception 'BOOTIK_CONSIGN_INVALID';end if;
  perform pg_advisory_xact_lock(hashtextextended(req::text||':trade-action',0));
