@@ -144,6 +144,7 @@ class MainActivity:ComponentActivity(){
  LaunchedEffect(lockGeneration,session?.member,session?.org){themeJob?.cancel();themeJob=null}
  var assistantOpen by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(false)}
  var selectedNav by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
+ var dashboardPhoto by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf<Pair<androidx.compose.ui.graphics.ImageBitmap,String>?>(null)}
  var previousNav by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
  var backProgress by remember(session?.org,session?.member,session?.device,lockGeneration){mutableFloatStateOf(0f)}
  var backDirection by remember{mutableIntStateOf(1)}
@@ -230,7 +231,7 @@ class MainActivity:ComponentActivity(){
  }
  val entryScroll=key(roleNav,selectedNav,lockGeneration){rememberScrollState()}
  val focusManager=LocalFocusManager.current
- fun navigateLiving(target:Int){secondaryRequest=null;if(target!=selectedNav){focusManager.clearFocus(force=true);previousNav=if(target==4)selectedNav.coerceIn(0,3) else 0;selectedNav=target}}
+ fun navigateLiving(target:Int){dashboardPhoto=null;secondaryRequest=null;if(target!=selectedNav){focusManager.clearFocus(force=true);previousNav=if(target==4)selectedNav.coerceIn(0,3) else 0;selectedNav=target}}
  fun completeLivingBack(){secondaryRequest=null;focusManager.clearFocus(force=true);selectedNav=previousNav;previousNav=0}
  LaunchedEffect(roleNav){if(!roleNav&&drawerState.isOpen)drawerState.snapTo(DrawerValue.Closed)}
  PredictiveBackHandler(enabled=roleNav&&selectedNav!=0&&!drawerState.isOpen&&!assistantOpen){events->
@@ -271,7 +272,7 @@ class MainActivity:ComponentActivity(){
  }){
  Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){
  Box(Modifier.fillMaxSize().drawWithContent{
-  themeContent.record { this@drawWithContent.drawContent() }
+  themeContent.record { drawRect(colors.background);this@drawWithContent.drawContent() }
   drawLayer(themeContent)
  },contentAlignment=Alignment.TopCenter){
  val s=session
@@ -369,7 +370,9 @@ class MainActivity:ComponentActivity(){
   LivingRouteHost(selectedNav,previousNav,backProgress,backDirection){
   key("living-home:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(0,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    LoyableRoleHero(s.role,locale,f.getValue(s.role),selectedNav==0&&!drawerState.isOpen&&!assistantOpen)
+    LoyableRoleHero(s.role,locale,f.getValue(s.role),selectedNav==0&&!drawerState.isOpen&&!assistantOpen){bitmap,description->
+     if(roleNav&&selectedNav==0)dashboardPhoto=bitmap to description
+    }
     if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)} else LoyableModule{TenantDossierSummary(tenantState,locale)}
     LoyableModule{LivingQuickActions(owner,locale,onNavigate={route,id->navigateLiving(route);requestSecondary(id)})}
     LivingFocusedModule("notifications",secondaryRequest.takeIf{selectedNav==0}){LoyableTransverse(api,s,locale,LivingSections.homeTransverse,false,notificationEpoch)}
@@ -455,6 +458,10 @@ class MainActivity:ComponentActivity(){
  val assistantOwner=session?.takeIf{it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
  if(assistantOwner!=null){val label=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"};OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=16.dp,bottom=if(roleNav)96.dp else 16.dp).semantics{contentDescription=label},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})};if(assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(label,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}}
  }
+ if(roleNav&&selectedNav==0&&!drawerState.isOpen&&!assistantOpen)dashboardPhoto?.let{(bitmap,description)->
+  LivingPhotoDetailWindow(bitmap,description,locale){dashboardPhoto=null}
+ }
+ LaunchedEffect(roleNav,selectedNav,drawerState.isOpen,assistantOpen){if(!roleNav||selectedNav!=0||drawerState.isOpen||assistantOpen)dashboardPhoto=null}
  if(themeMotion.busy)Canvas(Modifier.matchParentSize().testTag("living-theme-transition")){
   val frame=themeMotion.oldFrame
   val alpha=themeMotion.veil.value.coerceIn(0f,1f)
@@ -563,7 +570,7 @@ internal const val LOYABLE_LOGIN_PHOTO="images/editorial/dec02/photo-15.jpg"
  if(login)Column(Modifier.widthIn(max=440.dp).fillMaxWidth().testTag("living-login-frame"),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(2.dp)){content()} else content()
 }
 @OptIn(ExperimentalSharedTransitionApi::class)
-@Composable internal fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg",showCaption:Boolean=true,maxDecodeSize:Int=1400,interactive:Boolean=false,active:Boolean=true,evidenceTag:String="living-photo-"+asset,displayRatio:Float=16f/9f) {
+@Composable internal fun LoyableEditorialPhoto(locale:String,asset:String="images/editorial/cuisine-bleue.jpg",showCaption:Boolean=true,maxDecodeSize:Int=1400,interactive:Boolean=false,active:Boolean=true,evidenceTag:String="living-photo-"+asset,displayRatio:Float=16f/9f,onOpen:((androidx.compose.ui.graphics.ImageBitmap,String)->Unit)?=null) {
  val context=LocalContext.current
  var finished by remember(context,asset,maxDecodeSize){mutableStateOf(false)}
  val photograph by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null,context,asset,maxDecodeSize){value=null;finished=false;value=withContext(Dispatchers.IO){listOf(asset).firstNotNullOfOrNull{path->runCatching{run{val bounds=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true};context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,bounds)};require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>maxDecodeSize||bounds.outHeight/sample>maxDecodeSize)sample*=2;context.assets.open(path).use{android.graphics.BitmapFactory.decodeStream(it,null,android.graphics.BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap()}}}.getOrNull()}};finished=true}
@@ -577,7 +584,11 @@ internal const val LOYABLE_LOGIN_PHOTO="images/editorial/dec02/photo-15.jpg"
  }else if(!interactive){
   Image(bitmap=decodedPhoto,contentDescription=description,modifier=Modifier.fillMaxWidth().aspectRatio(displayRatio).clip(MaterialTheme.shapes.large).testTag(evidenceTag),contentScale=ContentScale.Crop)
  }else{
-  LivingPhotoNavigator(decodedPhoto,asset,description,locale,active)
+  if(onOpen==null)LivingPhotoNavigator(decodedPhoto,asset,description,locale,active)
+  else{
+   val openLabel=when(locale){"en"->"Enlarge photo";"ar"->"تكبير الصورة";"ff-CM"->"Ƴellit natal";else->"Agrandir la photo"}
+   Image(bitmap=decodedPhoto,contentDescription=description,modifier=Modifier.fillMaxWidth().aspectRatio(displayRatio).clip(MaterialTheme.shapes.large).clickable(enabled=active,onClickLabel=openLabel){onOpen(decodedPhoto,description)}.testTag(evidenceTag),contentScale=ContentScale.Crop)
+  }
  }
  if(showCaption&&decodedPhoto!=null)Text(description,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 }
@@ -589,7 +600,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  "ff-CM"->listOf("Jaɓɓorgo",if(role=="owner")"Cuudi" else "Suudu am","Njoɓdi","Carwe","Konte")
  else->listOf("Accueil",if(role=="owner")"Patrimoine" else "Mon logement",if(role=="owner")"Finances" else "Loyers","Services","Compte")
 }
-@Composable private fun LoyableRoleHero(role:String,locale:String,title:String,active:Boolean){
+@Composable private fun LoyableRoleHero(role:String,locale:String,title:String,active:Boolean,onOpen:(androidx.compose.ui.graphics.ImageBitmap,String)->Unit){
  
  val owner=role=="owner"
  val subtitle=when(locale){
@@ -601,7 +612,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  Surface(Modifier.fillMaxWidth().testTag("living-hero-"+role),shape=MaterialTheme.shapes.extraLarge,color=MaterialTheme.colorScheme.primaryContainer){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
  Text(title,style=MaterialTheme.typography.headlineMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
  Text(subtitle,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
- LoyableEditorialPhoto(locale,if(owner)"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg",interactive=true,active=active)
+ LoyableEditorialPhoto(locale,if(owner)"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg",interactive=true,active=active,onOpen=onOpen)
  }}
 }
 

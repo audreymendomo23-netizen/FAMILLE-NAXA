@@ -32,3 +32,15 @@ import androidx.compose.ui.unit.dp
    }
   }
 }
+
+@Composable internal fun LivingPhotoDetailWindow(decodedPhoto:ImageBitmap,description:String,locale:String,onClose:()->Unit){
+ val label=when(locale){"en"->"Close photo";"ar"->"إغلاق الصورة";"ff-CM"->"Uddu natal";else->"Fermer la photo"}
+ androidx.compose.ui.window.Dialog(onDismissRequest=onClose,properties=androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth=false)){
+  Surface(Modifier.fillMaxWidth(.94f).fillMaxHeight(.90f),shape=MaterialTheme.shapes.extraLarge){
+   Column(Modifier.fillMaxSize().padding(12.dp)){
+    TextButton(onClick=onClose,modifier=Modifier.testTag("living-photo-close")){Text(label)}
+    Image(decodedPhoto,description,Modifier.weight(1f).fillMaxWidth().testTag("living-photo-detail"),contentScale=ContentScale.Fit)
+   }
+  }
+ }
+}

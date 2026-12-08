@@ -24,19 +24,22 @@ import androidx.navigation3.ui.NavDisplay
  val openLabel=when(locale){"en"->"Enlarge photo";"ar"->"تكبير الصورة";"ff-CM"->"Ƴellit natal";else->"Agrandir la photo"}
  val closeLabel=when(locale){"en"->"Close photo";"ar"->"إغلاق الصورة";"ff-CM"->"Uddu natal";else->"Fermer la photo"}
  Image(bitmap=decodedPhoto,contentDescription=description,modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).clip(MaterialTheme.shapes.large).clickable(enabled=active,onClickLabel=openLabel){expanded=true}.testTag("living-photo-"+asset),contentScale=ContentScale.Crop)
- if(expanded&&active){
-  Dialog(onDismissRequest={expanded=false},properties=DialogProperties(usePlatformDefaultWidth=false)){
+ if(expanded&&active)LivingPhotoDetailWindow(decodedPhoto,description,locale){expanded=false}
+}
+
+@Composable internal fun LivingPhotoDetailWindow(decodedPhoto:ImageBitmap,description:String,locale:String,onClose:()->Unit){
+ val closeLabel=when(locale){"en"->"Close photo";"ar"->"إغلاق الصورة";"ff-CM"->"Uddu natal";else->"Fermer la photo"}
+ Dialog(onDismissRequest=onClose,properties=DialogProperties(usePlatformDefaultWidth=false)){
    Surface(Modifier.fillMaxWidth(.94f).fillMaxHeight(.90f),shape=MaterialTheme.shapes.extraLarge){
-    val stack=remember(asset){listOf("detail")}
-    NavDisplay(backStack=stack,onBack={expanded=false},entryProvider={route->
+    val stack=remember{listOf("detail")}
+    NavDisplay(backStack=stack,onBack=onClose,entryProvider={route->
      NavEntry(route){
       Column(Modifier.fillMaxSize().padding(12.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
-       TextButton(onClick={expanded=false},modifier=Modifier.testTag("living-photo-close")){Text(closeLabel)}
+       TextButton(onClick=onClose,modifier=Modifier.testTag("living-photo-close")){Text(closeLabel)}
        Image(bitmap=decodedPhoto,contentDescription=description,modifier=Modifier.weight(1f).fillMaxWidth().testTag("living-photo-detail"),contentScale=ContentScale.Fit)
       }
      }
     })
    }
   }
- }
 }

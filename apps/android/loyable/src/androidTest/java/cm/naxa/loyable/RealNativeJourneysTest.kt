@@ -340,7 +340,16 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
     try{
      Thread.sleep(500)
      rule.mainClock.autoAdvance=false
-     fun advanceMotion(){repeat(50){rule.mainClock.advanceTimeByFrame();Thread.sleep(16)}}
+     fun advanceMotion(){
+      val started=android.os.SystemClock.elapsedRealtime()
+      var advanced=0L
+      while(advanced<800){
+       val elapsed=(android.os.SystemClock.elapsedRealtime()-started).coerceAtMost(800L)
+       val target=elapsed/16*16
+       if(target>advanced){rule.mainClock.advanceTimeBy(target-advanced);advanced=target}
+       else Thread.sleep(2)
+      }
+     }
      toggle.performClick();advanceMotion()
      rule.mainClock.autoAdvance=true
      rule.waitUntil(15000){toggle.fetchSemanticsNode().config[SemanticsProperties.StateDescription]=="Mode nuit"&&rule.onAllNodesWithTag("living-theme-transition").fetchSemanticsNodes().isEmpty()}
@@ -392,14 +401,14 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.waitForIdle()
   // Only synthetic fixture dashboards and the blank login are captured; never PIN or passwords.
   captureLivingPng("dashboard-"+role+".png")
-  rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().performClick()
+  rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled().assertHasClickAction().performTouchInput{click()}
   rule.waitForIdle()
   rule.waitUntil(15000){rule.onAllNodesWithTag("living-photo-detail",useUnmergedTree=true).fetchSemanticsNodes().size==1}
   rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).assertIsDisplayed()
   rule.onNodeWithTag("living-photo-close").assertIsDisplayed().performClick()
   rule.waitForIdle()
   rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).assertExists()
-  rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().performClick()
+  rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled().assertHasClickAction().performClick()
   rule.waitForIdle()
   rule.waitUntil(15000){rule.onAllNodesWithTag("living-photo-detail",useUnmergedTree=true).fetchSemanticsNodes().size==1}
   rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).assertExists()
