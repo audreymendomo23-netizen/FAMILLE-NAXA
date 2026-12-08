@@ -1,0 +1,28 @@
+name: GRILLAD — cutout candidates for artistic review
+on:
+  push:
+    branches: [work/grillad-foundation-20261127]
+    paths:
+      - 'scripts/grillad/prepare-menu-cutouts.py'
+      - '.github/workflows/grillad-cutout-candidates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cutouts:
+    if: github.ref == 'refs/heads/work/grillad-foundation-20261127'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'rembg[cpu]==2.0.67' 'Pillow==11.3.0'
+      - run: python scripts/grillad/prepare-menu-cutouts.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grillad-cutout-artistic-review
+          path: artifacts/grillad-cutout-candidates/
+          if-no-files-found: error
+          retention-days: 14
