@@ -1,7 +1,7 @@
 // Candidate pure B2B business rules. Never grants access, writes stock, or confirms remote facts.
 // Server must authenticate participants and enforce the existing relationship, scope, stock and credit transactions.
-export function networkCompatibility({buyerApp,buyerProfile,sellerProfile,productFamily}){
- if(buyerApp==='ZIPPLE')return ['bar','snack_bar','restaurant_bar'].includes(buyerProfile)&&sellerProfile==='boissons_brasseries'&&productFamily==='beverages'?'requires_qualification':'denied';
+export function networkCompatibility({buyerApp,buyerProfile,buyerBarEnabled=false,sellerProfile,productFamily}){
+ if(buyerApp==='ZIPPLE')return (buyerProfile==='snack_bar'||(buyerProfile==='restaurant'&&buyerBarEnabled===true))&&sellerProfile==='boissons_brasseries'&&productFamily==='beverages'?'requires_qualification':'denied';
  if(buyerApp!=='BOOTIK')return 'denied';
  if(buyerProfile==='depot_gaz')return sellerProfile==='gaz_energie'&&productFamily==='gas_cylinders'?'requires_qualification':'denied';
  return 'use_existing_compatibility_matrix';
