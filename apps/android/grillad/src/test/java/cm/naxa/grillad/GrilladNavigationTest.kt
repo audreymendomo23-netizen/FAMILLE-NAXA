@@ -53,6 +53,11 @@ class GrilladNavigationTest {
   assertTrue(grilladUsesRail(600f,1f));assertTrue(grilladUsesRail(1024f,1.2f))
   assertFalse(grilladUsesRail(840f,1.5f))
  }
+ @Test fun decorativeMotionRespectsAllDeviceAndAccessibilityConstraints(){
+  for(animators in listOf(true,false))for(focus in listOf(true,false))for(lowRam in listOf(true,false)){
+   assertEquals(animators&&focus&&!lowRam,grilladDecorativeMotionAllowed(animators,focus,lowRam))
+  }
+ }
  @Test fun scrollRevealNeverHidesOrMovesTheContent(){
   assertEquals(.86f,grilladScrollOpacity(-1f),.001f)
   assertEquals(.93f,grilladScrollOpacity(.5f),.001f)
