@@ -355,5 +355,11 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Service de connexion indisponible. Réessayez ultérieurement." -> if(locale=="en")"Sign-in service unavailable. Try again later." else "Service de connexion indisponible. Réessayez ultérieurement."
  "Accès à votre établissement non autorisé. Contactez votre administrateur." -> if(locale=="en")"Access to your establishment is not authorized. Contact your administrator." else "Accès à votre établissement non autorisé. Contactez votre administrateur."
  "Invitation non valide ou expirée." -> if(locale=="en")"Invalid or expired invitation." else "Invitation non valide ou expirée."
+ "Actions de la page" -> if(locale=="en")"Page actions" else key
+ "Paramètres" -> if(locale=="en")"Settings" else key
+ "Sauvegarde" -> if(locale=="en")"Backup" else key
+ "Parrainage" -> if(locale=="en")"Referral" else key
+ "Politique de présence" -> if(locale=="en")"Attendance policy" else key
+ "Horaires de service" -> if(locale=="en")"Service hours" else key
  else -> key
 }
