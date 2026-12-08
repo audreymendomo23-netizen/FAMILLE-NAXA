@@ -43,6 +43,7 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "create table public.ly_auth_devices(id uuid primary key,account_id uuid not null references public.ly_auth_accounts(id),revoked boolean not null default false,remember_device boolean not null default false);"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-loyable-native.sql
           node docs/naxa-control/integration/client-access-reset/loyable-v2-real-auth.mjs
+          node docs/naxa-control/integration/client-access-reset/grillad-v2-real-auth.mjs
       - name: Clean local provider
         if: always()
         run: |
