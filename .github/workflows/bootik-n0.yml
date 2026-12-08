@@ -273,6 +273,169 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: Locate Android API 35 system image cache
+        id: bootik-sdk-image
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$(realpath "${ANDROID_HOME:-${ANDROID_SDK_ROOT:?Android SDK missing}}")"
+          test -d "$sdk"
+          test "$sdk" != /
+          printf 'sdk=%s\nimage=%s\n' "$sdk" "$sdk/system-images/android-35/google_apis/x86_64" >> "$GITHUB_OUTPUT"
+      - name: Cache Android API 35 Google APIs x86_64 image
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.bootik-sdk-image.outputs.image }}
+          key: bootik-sdk-image-v1-${{ runner.os }}-${{ runner.arch }}-api35-google-apis-x86_64
+      - name: Validate or recover Android API 35 system image
+        shell: bash
+        env:
+          BOOTIK_SDK: ${{ steps.bootik-sdk-image.outputs.sdk }}
+          BOOTIK_SYSTEM_IMAGE: ${{ steps.bootik-sdk-image.outputs.image }}
+        run: |
+          set -euo pipefail
+          sdk="$BOOTIK_SDK"
+          image="$BOOTIK_SYSTEM_IMAGE"
+          package='system-images;android-35;google_apis;x86_64'
+          test -d "$sdk" && test "$sdk" != /
+          test "$image" = "$sdk/system-images/android-35/google_apis/x86_64"
+          valid_image() {
+            test -s "$image/package.xml" &&
+            test -s "$image/source.properties" &&
+            test -s "$image/system.img" &&
+            grep -Eq '^AndroidVersion\.ApiLevel[[:space:]]*=[[:space:]]*35[[:space:]]*
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            set -eu
+            adb install -r "$(find /tmp/bootik-apks -name bootik-debug.apk -print -quit)"
+            adb install -r -t "$(find /tmp/bootik-apks -name bootik-debug-androidTest.apk -print -quit)"
+            adb shell am instrument -w -r cm.naxa.bootik.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/bootik-instrumentation.txt
+            grep -Eq 'OK \([1-9][0-9]* tests?\)' /tmp/bootik-instrumentation.txt
+            if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' /tmp/bootik-instrumentation.txt; then exit 1; fi
+            adb shell wm size 640x1136
+            adb shell wm density 320
+            adb shell am force-stop cm.naxa.bootik
+            adb shell am instrument -w -r -e class cm.naxa.bootik.AppShellInstrumentedTest#compactAndWideLoginControlsRemainReachable cm.naxa.bootik.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/bootik-responsive-640x1136.txt
+            grep -Eq 'OK \([1-9][0-9]* tests?\)' /tmp/bootik-responsive-640x1136.txt
+            if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' /tmp/bootik-responsive-640x1136.txt; then exit 1; fi
+            adb shell wm size 1600x1200
+            adb shell wm density 320
+            adb shell am force-stop cm.naxa.bootik
+            adb shell am instrument -w -r -e class cm.naxa.bootik.AppShellInstrumentedTest#compactAndWideLoginControlsRemainReachable cm.naxa.bootik.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/bootik-responsive-1600x1200.txt
+            grep -Eq 'OK \([1-9][0-9]* tests?\)' /tmp/bootik-responsive-1600x1200.txt
+            if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' /tmp/bootik-responsive-1600x1200.txt; then exit 1; fi
+            adb shell wm size reset
+            adb shell wm density reset
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bootik-instrumentation-report
+          path: |
+            /tmp/bootik-instrumentation.txt
+            /tmp/bootik-responsive-*.txt
+            ${{ runner.temp }}/bootik-sdk-image-attempt-*.log
+          if-no-files-found: warn
+          retention-days: 2
+ "$image/source.properties" &&
+            grep -Eq '^SystemImage\.Abi[[:space:]]*=[[:space:]]*x86_64[[:space:]]*
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            set -eu
+            adb install -r "$(find /tmp/bootik-apks -name bootik-debug.apk -print -quit)"
+            adb install -r -t "$(find /tmp/bootik-apks -name bootik-debug-androidTest.apk -print -quit)"
+            adb shell am instrument -w -r cm.naxa.bootik.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/bootik-instrumentation.txt
+            grep -Eq 'OK \([1-9][0-9]* tests?\)' /tmp/bootik-instrumentation.txt
+            if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' /tmp/bootik-instrumentation.txt; then exit 1; fi
+            adb shell wm size 640x1136
+            adb shell wm density 320
+            adb shell am force-stop cm.naxa.bootik
+            adb shell am instrument -w -r -e class cm.naxa.bootik.AppShellInstrumentedTest#compactAndWideLoginControlsRemainReachable cm.naxa.bootik.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/bootik-responsive-640x1136.txt
+            grep -Eq 'OK \([1-9][0-9]* tests?\)' /tmp/bootik-responsive-640x1136.txt
+            if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' /tmp/bootik-responsive-640x1136.txt; then exit 1; fi
+            adb shell wm size 1600x1200
+            adb shell wm density 320
+            adb shell am force-stop cm.naxa.bootik
+            adb shell am instrument -w -r -e class cm.naxa.bootik.AppShellInstrumentedTest#compactAndWideLoginControlsRemainReachable cm.naxa.bootik.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/bootik-responsive-1600x1200.txt
+            grep -Eq 'OK \([1-9][0-9]* tests?\)' /tmp/bootik-responsive-1600x1200.txt
+            if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' /tmp/bootik-responsive-1600x1200.txt; then exit 1; fi
+            adb shell wm size reset
+            adb shell wm density reset
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bootik-instrumentation-report
+          path: |
+            /tmp/bootik-instrumentation.txt
+            /tmp/bootik-responsive-*.txt
+          if-no-files-found: warn
+          retention-days: 2
+ "$image/source.properties" &&
+            grep -Eq '^SystemImage\.TagId[[:space:]]*=[[:space:]]*google_apis[[:space:]]*
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            set -eu
+            adb install -r "$(find /tmp/bootik-apks -name bootik-debug.apk -print -quit)"
+            adb install -r -t "$(find /tmp/bootik-apks -name bootik-debug-androidTest.apk -print -quit)"
+            adb shell am instrument -w -r cm.naxa.bootik.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/bootik-instrumentation.txt
+            grep -Eq 'OK \([1-9][0-9]* tests?\)' /tmp/bootik-instrumentation.txt
+            if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' /tmp/bootik-instrumentation.txt; then exit 1; fi
+            adb shell wm size 640x1136
+            adb shell wm density 320
+            adb shell am force-stop cm.naxa.bootik
+            adb shell am instrument -w -r -e class cm.naxa.bootik.AppShellInstrumentedTest#compactAndWideLoginControlsRemainReachable cm.naxa.bootik.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/bootik-responsive-640x1136.txt
+            grep -Eq 'OK \([1-9][0-9]* tests?\)' /tmp/bootik-responsive-640x1136.txt
+            if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' /tmp/bootik-responsive-640x1136.txt; then exit 1; fi
+            adb shell wm size 1600x1200
+            adb shell wm density 320
+            adb shell am force-stop cm.naxa.bootik
+            adb shell am instrument -w -r -e class cm.naxa.bootik.AppShellInstrumentedTest#compactAndWideLoginControlsRemainReachable cm.naxa.bootik.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/bootik-responsive-1600x1200.txt
+            grep -Eq 'OK \([1-9][0-9]* tests?\)' /tmp/bootik-responsive-1600x1200.txt
+            if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' /tmp/bootik-responsive-1600x1200.txt; then exit 1; fi
+            adb shell wm size reset
+            adb shell wm density reset
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bootik-instrumentation-report
+          path: |
+            /tmp/bootik-instrumentation.txt
+            /tmp/bootik-responsive-*.txt
+          if-no-files-found: warn
+          retention-days: 2
+ "$image/source.properties"
+          }
+          if valid_image; then echo BOOTIK_ANDROID_SYSTEM_IMAGE_READY; exit 0; fi
+          command -v sdkmanager
+          for attempt in 1 2 3; do
+            # Remove only the incomplete target image, never the SDK or other packages.
+            rm -rf -- "$image"
+            log="$RUNNER_TEMP/bootik-sdk-image-attempt-$attempt.log"
+            if sdkmanager --sdk_root="$sdk" --install "$package" --channel=0 > "$log" 2>&1; then
+              cat "$log"
+              if ! grep -Eqi 'Error on ZipFile|unknown archive|An error occurred while preparing SDK package' "$log" && valid_image; then
+                echo BOOTIK_ANDROID_SYSTEM_IMAGE_READY
+                exit 0
+              fi
+            else
+              cat "$log"
+            fi
+            echo "::warning::Android API 35 image installation attempt $attempt failed validation"
+            if [ "$attempt" -lt 3 ]; then sleep "$((attempt * 15))"; fi
+          done
+          echo "::error::Android API 35 image unavailable or invalid after three attempts"
+          exit 1
       - name: Execute instrumented tests on the built APKs
         uses: reactivecircus/android-emulator-runner@v2
         with:
