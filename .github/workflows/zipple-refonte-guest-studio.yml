@@ -9,6 +9,7 @@ on:
       - 'docs/apps/zipple/n2-n5/refonte-table-collaboration*'
       - 'docs/apps/zipple/n2-n5/refonte-collaboration-settlement*'
       - 'docs/apps/zipple/n2-n5/refonte-collaboration-admission*'
+      - 'docs/apps/zipple/n2-n5/refonte-collaboration-guest-bill*'
       - 'docs/apps/zipple/n2-n5/business-gateway*.mjs'
       - '.github/workflows/zipple-refonte-guest-studio.yml'
   workflow_dispatch:
@@ -155,3 +156,30 @@ jobs:
           export PGDATABASE=zipple_collab_cash
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-admission.sql
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-admission.test.sql
+
+      - name: Guest collaborative bill and receipt isolation
+        run: |
+          export PGDATABASE=zipple_collab_cash
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-braise.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-offline.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-documents.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-ledger-split.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-outflows.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-expiry.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-inventory-gains.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-direct-sale.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-financial-statements.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-weighted-preparation.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-treasury-reconciliation.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-commercial-notes.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-intermediates.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-purchase-consolidation.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-controls.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-supplier-returns.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-tax.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk4-5-workspaces.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk4-commerce.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk5-hr.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/guest-receipt.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-guest-bill.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-guest-bill.test.sql
