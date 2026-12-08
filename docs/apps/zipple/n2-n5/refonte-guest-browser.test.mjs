@@ -17,6 +17,7 @@ try{
    const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(base+"/#demo=table");
    await page.getByRole("button",{name:"Voir la carte",exact:true}).click();
+   if(width===412){const download=page.waitForEvent("download");await page.getByRole("button",{name:"Télécharger la carte PDF",exact:true}).click();const file=await download;const p=await file.path();assert.equal((await readFile(p)).subarray(0,5).toString(),"%PDF-");assert.match(file.suggestedFilename(),/\.pdf$/);await file.saveAs("zipple-browser-proof/carte-demo.pdf");}
    const experiences=page.getByRole("group",{name:"Expériences de la carte"});
    await experiences.getByRole("button",{name:/Comptoir virtuel/}).click();
    const drink=page.getByRole("spinbutton",{name:/Jus de gingembre/});

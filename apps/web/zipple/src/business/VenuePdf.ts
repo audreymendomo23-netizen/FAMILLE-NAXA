@@ -29,7 +29,7 @@ export async function downloadMenuPdf(menu:any,design:VenueDesign|null,en:boolea
  w.pdf.save("zipple-carte.pdf");
 }
 export async function downloadOrderPdf(order:any,site:string,design:VenueDesign|null,en:boolean){
- if(!order?.id||!Array.isArray(order.commercial_lines)||!Number.isSafeInteger(order.total_xaf))throw Error("ORDER_UNCONFIRMED");
+ if(!order?.id||order.status==="cancelled"||!Array.isArray(order.commercial_lines)||!Number.isSafeInteger(order.total_xaf))throw Error("ORDER_UNCONFIRMED");
  const w=await documentWriter(en?"Order summary":"Bon de commande",site,design,en);
  w.line((en?"Order: ":"Commande : ")+order.number,true);w.line(new Date(order.created_at).toLocaleString(en?"en-CM":"fr-CM",{timeZone:"Africa/Douala"}));
  for(const l of order.commercial_lines){w.line(l.qty+" × "+l.name+" — "+money(l.qty*l.price_xaf));if(l.note)w.line(l.note);for(const c of l.choices??[])w.line(c.group+" : "+c.name)}
