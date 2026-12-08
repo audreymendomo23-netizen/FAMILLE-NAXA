@@ -64,7 +64,7 @@ export function dashboardPresentation(profile:ReturnType<typeof experienceProfil
  const snack=mode==="snack_bar";
  const priority=profile.priority;
  const personal=priority[1]==="attendance";
- const specialist=role==="staff"&&personal?context?.roles.filter(r=>Object.prototype.hasOwnProperty.call(specialistDashboardLabels,r)&&(!["plonge","sales"].includes(r)||mode==="restaurant"))??[]:[];
+ const specialist=role==="staff"&&personal&&context&&["restaurant","snack_bar"].includes(mode??"")&&context.space===mode?[...new Set(context.roles.filter(r=>Object.prototype.hasOwnProperty.call(specialistDashboardLabels,r)&&(!["plonge","sales"].includes(r)||mode==="restaurant")))]:[];
  if(specialist.length===1){const r=specialist[0],label=specialistDashboardLabels[r];return {...profile,tone:r,title:label[en?1:0],intro:label[en?3:2]}}
  if(specialist.length>1)return {...profile,tone:"specialist",title:t("Mes métiers","My assignments"),intro:t("Retrouvez vos affectations et vos tâches.","Find your assignments and tasks.")};
  if(role==="promoteur")return {...profile,tone:"owner",intro:context&&context.siteCount>1?t("Pilotez vos établissements autorisés.","Manage your authorized sites."):snack?t("Pilotez les ventes et le stock de votre Snack-Bar.","Manage Snack-Bar sales and stock."):profile.intro};
