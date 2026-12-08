@@ -137,6 +137,13 @@ export async function handle(request,env,fetcher=fetch){
    const response=reply(200,{result:{user_id:uid,access:s.access_token,refresh:s.refresh_token,...w}});delivered=true;return response;
    }finally{if(!delivered)await closeDeniedSession(s?.access_token)}
   }
+  if(['market_list','market_request'].includes(body.action)){
+   if(!env.service||typeof body.table!=='string'||!/^[a-f0-9]{64}$/.test(body.table))return reply(403,{error:'PARTNER_UNAVAILABLE'});
+   const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body.table));const p_table=Array.from(new Uint8Array(raw),x=>x.toString(16).padStart(2,'0')).join('');
+   let rpc='grillad_market_list',params={p_table};
+   if(body.action==='market_request'){if(!uuid.test(body.link)||!['catalog','design','submit','status'].includes(body.operation)||(['submit','status'].includes(body.operation)&&!uuid.test(body.order))||(body.operation==='submit'&&!Array.isArray(body.lines)))return reply(400,{error:'MARKET_INPUT'});rpc='grillad_market_request';params={p_table,p_link:body.link,p_action:body.operation,p_order:body.order??null,p_lines:body.lines??null}}
+   const r=await fetcher(base+'/rest/v1/rpc/'+rpc,{method:'POST',headers:{apikey:env.service,Authorization:'Bearer '+env.service,'Content-Type':'application/json'},body:JSON.stringify(params),redirect:'error',signal:AbortSignal.timeout(15000)});return upstream({ok:r.ok,status:r.status,result:await r.json().catch(()=>null)});
+  }
   if(['connect_catalog','connect_submit','connect_status','connect_pair','menu_design_public'].includes(body.action)){
    if(!env.service||typeof body.qr!=='string'||!/^[A-Za-z0-9_-]{32,128}$/.test(body.qr))return reply(403,{error:'PARTNER_UNAVAILABLE'});
    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body.qr));const hash=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
