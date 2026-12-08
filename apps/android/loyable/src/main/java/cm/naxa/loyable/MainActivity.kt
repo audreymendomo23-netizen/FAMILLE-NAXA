@@ -138,6 +138,43 @@ class MainActivity:ComponentActivity(){
  var referralFocus by remember{mutableStateOf("")}
  LaunchedEffect(incomingTenantEntry){if(incomingTenantEntry!=null){landlordFocus=TenantEntry.landlordCode(incomingTenantEntry);referralFocus=ReferralEntry.parse(incomingTenantEntry)?:"";recovery=false;onLinkConsumed()}}
  fun errorText()=when(locale){"en"->"Unable to complete your request. Please try again or contact support.";"ff-CM"->"Rutto to naatugol.";else->"Impossible de traiter votre demande. Réessayez ou contactez l’assistance."}
+ fun authErrorText(e:Exception,initialLogin:Boolean):String {
+  val kind=when {
+   BuildConfig.LOYABLE_AUTH_URL.isBlank()||BuildConfig.LOYABLE_PUBLIC_KEY.isBlank()->"configuration"
+   initialLogin&&!identifier.trim().uppercase().matches(Regex("LY-[A-Z0-9]{4,12}"))->"identifier"
+   e is java.io.IOException->"network"
+   e is AuthFailure && e.status==401->"credentials"
+   e is AuthFailure && e.status==403->"forbidden"
+   e is AuthFailure && e.status==429->"rate"
+   e is AuthFailure && e.status in 500..599->"service"
+   else->"unknown"
+  }
+  // Only categorical diagnostics, never identifiers, passwords, tokens or response bodies.
+  android.util.Log.w("LoyableAuth","authentication_failure:"+kind)
+  return when(locale){
+   "fr"->when(kind){
+    "configuration"->"Cette version de LOYABLE ne permet pas la connexion. Installez une version configurée."
+    "identifier"->"Format d’identifiant incorrect. Utilisez votre identifiant LOYABLE attribué."
+    "network"->"Connexion réseau indisponible. Vérifiez votre connexion Internet."
+    "credentials"->"Identifiant ou mot de passe incorrect, ou session expirée."
+    "forbidden"->"Accès refusé. Contactez l’assistance LOYABLE."
+    "rate"->"Trop de tentatives. Réessayez plus tard."
+    "service"->"Service de connexion temporairement indisponible."
+    else->errorText()
+   }
+   "en"->when(kind){
+    "configuration"->"This LOYABLE build is not configured for sign-in."
+    "identifier"->"Invalid identifier format. Use your assigned LOYABLE ID."
+    "network"->"Network unavailable. Check your internet connection."
+    "credentials"->"Incorrect identifier or password, or expired session."
+    "forbidden"->"Access denied. Contact LOYABLE support."
+    "rate"->"Too many attempts. Try again later."
+    "service"->"Sign-in service temporarily unavailable."
+    else->errorText()
+   }
+   else->errorText()
+  }
+ }
  fun persist(s:NativeSession){offlineStore.clear();if(rememberMe)vault.save(s) else vault.clear();unlocked=null;session=s}
  var restoreAttempt by remember{mutableIntStateOf(0)}
  var restoreRetry by remember{mutableStateOf(false)}
@@ -158,7 +195,7 @@ class MainActivity:ComponentActivity(){
    if(s!=null&&s.mustChange){val out=withContext(Dispatchers.IO){api.changePassword(s,password,next,rememberMe)};require(out.member==s.member&&out.org==s.org&&out.device==s.device&&!out.mustChange);persist(out)}
    else if(recovery){withContext(Dispatchers.IO){api.recovery(identifier,note)};message=tr("recovery_explainer")}
    else{val out=withContext(Dispatchers.IO){api.login(identifier,password,rememberMe)};persist(out)}
-  }catch(e:CancellationException){throw e}catch(e:Exception){message=errorText()}finally{password="";next="";confirm="";busy=false}
+  }catch(e:CancellationException){throw e}catch(e:Exception){message=authErrorText(e,session==null&&!recovery)}finally{password="";next="";confirm="";busy=false}
  }}
  val entryScroll=key(roleNav,selectedNav,lockGeneration){rememberScrollState()}
  val focusManager=LocalFocusManager.current
