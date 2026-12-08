@@ -151,7 +151,7 @@ import org.json.JSONObject
   Text("Équipe du site")
   Button(enabled=!busy,onClick={task{val rows=api.operation(current,site,"team",JSONObject()).getJSONArray("members");team=(0 until rows.length()).map{val row=rows.getJSONObject(it);row.optString("display_name").takeIf{it.isNotBlank()&&it!="null"} .orEmpty().ifBlank{row.getString("user_id").take(8)}+" • "+BootikAccountCatalog.memberLabel(row.optString("function_code"),row.getString("role"))+" • "+(if(row.getBoolean("active"))"Actif" else "Inactif")}}}){Text("Actualiser l’équipe")}
   team.forEach{Text(it)}
-  if(current.role=="promoteur")BootikAccountGuide{selectRoute("security")}
+  if(current.role=="promoteur")key(current.organization,current.member,site,current.token){BootikAccountGuide(api,current,site){selectRoute("security")}}
  }
  key(current.organization,current.member,site,"attendance"){BootikAttendancePanel(api,current,site)}
  }

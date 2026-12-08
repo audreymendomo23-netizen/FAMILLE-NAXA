@@ -5,6 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 
 internal data class BootikAccountType(val code:String,val label:String,val focus:String)
 internal object BootikAccountCatalog {
@@ -63,9 +64,10 @@ internal object BootikAccountCatalog {
  fun stockFocus(code:String)=stockFocus[code]
 }
 @OptIn(ExperimentalLayoutApi::class)
-@Composable internal fun BootikAccountGuide(onManage:()->Unit){
+@Composable internal fun BootikAccountGuide(api:BootikApi,session:BootikSession,site:String,onManage:()->Unit){
  var universe by remember{mutableStateOf("retailer")}
  var plan by remember{mutableStateOf("access")}
+ val scope=rememberCoroutineScope();var checking by remember{mutableStateOf(false)};var verified by remember(session.token,site){mutableStateOf<Map<String,String>>(emptyMap())}
  Text("Comptes professionnels par univers",style=MaterialTheme.typography.titleMedium)
  Text("Les fonctions nécessitent une affectation et des droits validés. Ce référentiel ne crée aucun compte.")
  FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
@@ -73,6 +75,8 @@ internal object BootikAccountCatalog {
  }
  FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf("access" to "ACCÈS","premium" to "PREMIUM").forEach{(id,label)->FilterChip(selected=plan==id,onClick={plan=id},label={Text(label)})}}
  Text("Comparaison des formules, sans modification de votre abonnement.")
+ Button(enabled=!checking,onClick={val u=universe;checking=true;verified=verified-u;scope.launch{try{val r=api.operation(session,site,"entitlement",org.json.JSONObject().put("universe",u));val p=r.optString("plan");verified=verified+(u to (if(r.optBoolean("active")&&p in listOf("access","premium"))"Formule active : "+p.uppercase() else if(r.has("active")&&!r.optBoolean("active"))"Aucune formule active confirmée" else "Formule non confirmée"))}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){verified=verified+(u to "Vérification indisponible")}finally{checking=false}}}){Text("Vérifier la formule active")}
+ Text(verified[universe]?:"Formule active non vérifiée")
  BootikAccountCatalog.accounts(universe,plan).forEach{x->
   Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
    Text(x.label,style=MaterialTheme.typography.titleSmall);Text(x.focus);Text(if(x.code=="promoteur")"Création centrale du propriétaire" else "Demande de compte par le promoteur",style=MaterialTheme.typography.bodySmall)
