@@ -439,7 +439,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
   rule.onNodeWithTag("living-quick-1").performScrollTo().performClick()
   rule.waitForIdle()
-  rule.onNodeWithTag("living-route-heading-1").assertExists()
+  rule.onNodeWithTag("living-route-heading-1",useUnmergedTree=true).assertExists()
   if(role=="owner"){
    readyTag("property-field-7")
    val field=rule.onNodeWithTag("property-field-7")
