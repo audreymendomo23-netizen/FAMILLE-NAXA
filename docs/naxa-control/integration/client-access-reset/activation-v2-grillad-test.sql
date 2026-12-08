@@ -1,7 +1,7 @@
 -- Disposable SQL qualification only; no production identities or secrets.
 begin;
 do $test$
-declare actor uuid:='10000000-0000-4000-8000-000000000001'; session uuid:='30000000-0000-4000-8000-000000000001'; req uuid:=gen_random_uuid(); u uuid:=gen_random_uuid(); phone text:='+10000000000'; login text; alias text; result jsonb; op uuid; i int; fresh_session uuid:=gen_random_uuid();
+declare actor uuid:='10000000-0000-4000-8000-000000000001'; session uuid:='30000000-0000-4000-8000-000000000001'; req uuid:=gen_random_uuid(); u uuid:=gen_random_uuid(); phone text:='+10000000000'; login text; alias text; result jsonb; op uuid; i int; fresh_session uuid:=gen_random_uuid(); req2 uuid:=gen_random_uuid(); u2 uuid:=gen_random_uuid(); login2 text;
 begin
  insert into famille_core.applications(id,code,status) values(gen_random_uuid(),'grillad','active');
  insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data) values(actor,'admin@example.invalid',now(),'{"app_code":"naxa-control"}');
@@ -11,13 +11,23 @@ begin
  login:='gr-'||left(replace(req::text,'-',''),20);
  insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data) values(u,'grillad-'||left(encode(sha256(convert_to('grillad:internal:'||login,'UTF8')),'hex'),48)||'@accounts.grillad.invalid',now(),jsonb_build_object('grillad_internal',true,'grillad_username',login,'control_client_request',req::text,'grillad_central_phone_hash',encode(sha256(convert_to('grillad:central:'||req::text||':'||phone,'UTF8')),'hex'),'must_change_password',true));
  insert into naxa_control_private.client_provision_requests(id,actor,phone,organization_name,site_name,plan_code,state,target_user) values(req,actor,phone,'Fixture','Site','grillad_access_month','complete',u);
- alias:=public.naxa_control_assign_client_login_alias('grillad',login,'MENDOMO',actor,session);
+ if naxa_control_private.gr_v2_prepare_issue(u,session,req,u,login,'MENDOMO') is not null or naxa_control_private.gr_v2_prepare_issue(actor,session,req2,u,login,'MENDOMO') is not null then raise exception 'foreign prepare';end if;
+ result:=naxa_control_private.gr_v2_prepare_issue(actor,session,req,u,login,'MENDOMO');
+ alias:=result->>'identifier';
+ if result->>'user_id' is distinct from u::text or result->>'provision_id' is distinct from req::text then raise exception 'prepare binding';end if;
+ login2:='gr-'||left(replace(req2::text,'-',''),20);
+ insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data) values(u2,'grillad-'||left(encode(sha256(convert_to('grillad:internal:'||login2,'UTF8')),'hex'),48)||'@accounts.grillad.invalid',now(),jsonb_build_object('grillad_internal',true,'grillad_username',login2,'control_client_request',req2::text,'grillad_central_phone_hash',encode(sha256(convert_to('grillad:central:'||req2::text||':+10000000001','UTF8')),'hex'),'must_change_password',true));
+ insert into naxa_control_private.client_provision_requests(id,actor,phone,organization_name,site_name,plan_code,state,target_user) values(req2,actor,'+10000000001','Fixture 2','Site','grillad_access_month','complete',u2);
+ if naxa_control_private.gr_v2_prepare_issue(actor,session,req2,u2,login2,'MENDOMO')->>'identifier' is distinct from 'GR-MENDOMO2' then raise exception 'v2 collision suffix';end if;
+ if naxa_control_private.gr_v2_prepare_issue(actor,session,req,u,login,'OTHER')->>'identifier' is distinct from alias then raise exception 'existing alias changed';end if;
+ if naxa_control_private.gr_v2_issue_bound(actor,session,req2,u,alias,repeat('a',64)) or naxa_control_private.gr_v2_issue_bound(actor,session,req,u,'GR-WRONG',repeat('a',64)) then raise exception 'issue binding bypass';end if;
+ if has_function_privilege('service_role','naxa_control_private.gr_v2_prepare_issue(uuid,uuid,uuid,uuid,text,text)','execute') or has_function_privilege('authenticated','naxa_control_private.gr_v2_issue_bound(uuid,uuid,uuid,uuid,text,text)','execute') then raise exception 'V2 prepare ACL';end if;
  if alias is distinct from 'GR-MENDOMO' then raise exception 'alias';end if;
  if naxa_control_private.activation_v2_issue(u,session,u,repeat('a',64)) then raise exception 'foreign issue';end if;
  insert into auth.sessions(id,user_id,created_at,aal,not_after) values(fresh_session,u,now(),'aal1',now()+interval '10 minutes');
  if naxa_control_private.activation_v2_issue(actor,session,u,repeat('a',64)) then raise exception 'issue with existing native session';end if;
  delete from auth.sessions where id=fresh_session;
- if not naxa_control_private.activation_v2_issue(actor,session,u,repeat('a',64)) then raise exception 'issue';end if;
+ if not naxa_control_private.gr_v2_issue_bound(actor,session,req,u,alias,repeat('a',64)) then raise exception 'issue';end if;
  begin
   perform grillad_private.first_use_begin(u,req,gen_random_uuid());
   raise exception 'legacy bypass accepted';
