@@ -23,7 +23,7 @@ select ('82000000-0000-0000-0000-'||lpad(n::text,12,'0'))::uuid,'22000000-0000-0
 from (values(1,5000),(2,3000),(3,7000))v(n,price);
 set local role service_role;
 do $$
-declare a text:=repeat('a',64);s uuid:='42000000-0000-0000-0000-000000000001';ts uuid:='62000000-0000-0000-0000-000000000001';other uuid:='62000000-0000-0000-0000-000000000002';cash uuid;item uuid:='82000000-0000-0000-0000-000000000001';oid uuid;gid uuid;rid uuid;outflow uuid;req uuid:=gen_random_uuid();refund_req uuid:=gen_random_uuid();recover_req uuid:=gen_random_uuid();h1 text:=repeat(md5('1:1'),2);h2 text:=repeat(md5('1:2'),2);h3 text:=repeat(md5('1:3'),2);ch uuid;ch3 uuid;v jsonb;
+declare a text:=repeat('a',64);s uuid:='42000000-0000-0000-0000-000000000001';ts uuid:='62000000-0000-0000-0000-000000000001';other uuid:='62000000-0000-0000-0000-000000000002';cash uuid;item uuid:='82000000-0000-0000-0000-000000000001';oid uuid;gid uuid;rid uuid;outflow uuid;req uuid:=gen_random_uuid();refund_req uuid:=gen_random_uuid();recover_req uuid:=gen_random_uuid();released_req uuid:=gen_random_uuid();h1 text:=repeat(md5('1:1'),2);h2 text:=repeat(md5('1:2'),2);h3 text:=repeat(md5('1:3'),2);ch uuid;ch3 uuid;v jsonb;
 begin
  cash:=public.zp_open_cash(a,s,0);
  perform public.zp_collaboration_activate(a,s,ts);
@@ -44,6 +44,15 @@ begin
  ch3:=(public.zp_collaboration_guest_admission(h3)->>'challenge')::uuid;
  begin perform public.zp_collaboration_recover_atomic(a,s,ts,ch3,gen_random_uuid(),'Lost device');raise exception 'OWNERSHIP_TRANSFER';exception when others then if sqlerrm<>'COLLABORATION_RECOVERY_REVIEW' then raise;end if;end;
  if exists(select 1 from public.zp_collaboration_admission where challenge=ch3 and approved_at is not null) then raise exception 'ORPHAN_APPROVAL';end if;
+ perform public.zp_collaboration_intent_prepare(a,s,cash,ts,released_req,'cash',5000,null,array[oid]);
+ if jsonb_array_length(public.zp_collaboration_review_list(a,s)->'pending')<>1 then raise exception 'REVIEW_LIST';end if;
+ begin perform public.zp_collaboration_review_release(repeat('b',64),s,'32000000-0000-0000-0000-000000000001',released_req,true,'Verified no funds retained');raise exception 'STAFF_RELEASE';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ begin perform public.zp_collaboration_review_release(a,s,'32000000-0000-0000-0000-000000000001',released_req,false,'Verified no funds retained');raise exception 'FALSE_ATTESTATION';exception when others then if sqlerrm<>'INVALID_INPUT' then raise;end if;end;
+ perform public.zp_collaboration_review_release(a,s,'32000000-0000-0000-0000-000000000001',released_req,true,'Verified no funds retained');
+ perform public.zp_collaboration_review_release(a,s,'32000000-0000-0000-0000-000000000001',released_req,true,'Verified no funds retained');
+ if jsonb_array_length(public.zp_collaboration_review_list(a,s)->'released')<>1 or jsonb_array_length(public.zp_collaboration_intent_list(a,s)->'pending')<>0 or exists(select 1 from public.zp_cash_receipts where order_id=oid) then raise exception 'RELEASE_HISTORY_OR_MONEY';end if;
+ begin perform public.zp_collaboration_intent_resume(a,s,released_req);raise exception 'RELEASED_RESUME';exception when others then if sqlerrm<>'COLLABORATION_INTENT_RELEASED' then raise;end if;end;
+ begin perform public.zp_collaboration_intent_prepare(a,s,cash,ts,released_req,'cash',5000,null,array[oid]);raise exception 'RELEASED_PREPARE';exception when others then if sqlerrm<>'COLLABORATION_INTENT_RELEASED' then raise;end if;end;
  if not public.zp_collaboration_intent_prepare(a,s,cash,ts,req,'cash',5000,null,array[oid]) then raise exception 'PREPARE_FAILED';end if;
  if not public.zp_collaboration_intent_prepare(a,s,cash,ts,req,'cash',5000,null,array[oid]) then raise exception 'PREPARE_RETRY';end if;
  if jsonb_array_length(public.zp_collaboration_intent_list(a,s)->'pending')<>1 or public.zp_collaboration_collection_status(a,s,req)->>'status'<>'unknown' then raise exception 'INTENT_NOT_DURABLE';end if;
@@ -57,6 +66,7 @@ begin
  begin perform public.zp_collaboration_intent_resume(repeat('b',64),s,req);raise exception 'FOREIGN_RESUME';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  delete from public.zp_operational_grants where site_id=s and member_id='32000000-0000-0000-0000-000000000002' and role='cashier';
  gid:=public.zp_collaboration_intent_resume(a,s,req);
+ begin perform public.zp_collaboration_review_release(a,s,'32000000-0000-0000-0000-000000000001',req,true,'Verified no funds retained');raise exception 'CONFIRMED_RELEASE';exception when others then if sqlerrm<>'COLLABORATION_REVIEW_REQUIRED' then raise;end if;end;
  if gid is distinct from public.zp_collaboration_intent_resume(a,s,req) or jsonb_array_length(public.zp_collaboration_intent_list(a,s)->'pending')<>0 then raise exception 'RESUME_DUPLICATE';end if;
  v:=public.zp_collaboration_collection_history(a,s);
  if jsonb_array_length(v->'collections')<>1 or v->'collections'->0->>'group_id'<>gid::text or v->'collections'->0->>'request_id'<>req::text then raise exception 'HISTORY_MISSING';end if;

@@ -284,3 +284,14 @@ test("accountant sales and multisite routes remain scoped candidate-only",async(
  assert.equal((await on(request("experience_multisite",range))).status,200);
  assert.deepEqual(calls.map(x=>x.name),["zp_accountant_workspace","zp_sales_assign","zp_experience_multisite"]);
 });
+
+test("supervised intent release is opt-in and requires explicit no-funds attestation",async()=>{
+ const calls=[];const rpc=async(name,args)=>{calls.push({name,args});return true};
+ const off=createBusinessGateway({rpc,origins:[origin]});const on=createBusinessGateway({rpc,origins:[origin],allowCollaborationCandidate:true});
+ const body={member_id:site,request_id:site,no_funds_retained:true,reason:"Verified no funds retained"};
+ assert.equal((await off(request("collaboration_review_release",body))).status,403);
+ assert.equal((await on(request("collaboration_review_release",{...body,no_funds_retained:false}))).status,400);
+ assert.equal((await on(request("collaboration_review_release",body))).status,200);
+ assert.equal((await on(request("collaboration_review_list"))).status,200);
+ assert.deepEqual(calls.map(x=>x.name),["zp_collaboration_review_release","zp_collaboration_review_list"]);
+});

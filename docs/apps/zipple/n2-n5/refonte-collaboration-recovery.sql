@@ -96,6 +96,55 @@ create table public.zp_collaboration_intents(
 alter table public.zp_collaboration_intents enable row level security;
 revoke all on public.zp_collaboration_intents from public,anon,authenticated;
 grant select,insert on public.zp_collaboration_intents to service_role;
+-- Immutable supervisor release: no monetary mutation, no invented payment failure.
+create table public.zp_collaboration_intent_releases(
+ member_id uuid not null,request_id uuid not null,org_id uuid not null,site_id uuid not null,
+ reviewer_id uuid not null,reason text not null check(length(reason) between 10 and 500),created_at timestamptz not null default now(),
+ primary key(member_id,request_id),foreign key(member_id,request_id) references public.zp_collaboration_intents(member_id,request_id),
+ foreign key(reviewer_id,org_id) references public.zp_members(id,org_id),foreign key(site_id,org_id) references public.zp_sites(id,org_id)
+);
+alter table public.zp_collaboration_intent_releases enable row level security;
+revoke all on public.zp_collaboration_intent_releases from public,anon,authenticated;
+grant select,insert on public.zp_collaboration_intent_releases to service_role;
+create function public.zp_collaboration_review_list(p_access text,p_site uuid) returns jsonb
+language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;pending jsonb;released jsonb;
+begin
+ m:=public.zp_business_actor(p_access,p_site);
+ if m.role_code not in ('promoteur','manager') or not public.zp_can_operate(m.id,p_site,'cash') then raise exception 'DENIED';end if;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at desc,x.request_id),'[]') into pending from (
+ select i.member_id,i.request_id,i.table_session_id,t.label table_label,i.amount_xaf,i.method,i.created_at
+ from public.zp_collaboration_intents i join public.zp_table_sessions ts on ts.id=i.table_session_id and ts.org_id=i.org_id and ts.site_id=i.site_id join public.zp_tables t on t.id=ts.table_id and t.org_id=i.org_id and t.site_id=i.site_id
+ where i.org_id=m.org_id and i.site_id=p_site
+ and not exists(select 1 from public.zp_collaboration_collections c where c.member_id=i.member_id and c.request_id=i.request_id)
+ and not exists(select 1 from public.zp_collaboration_intent_releases r where r.member_id=i.member_id and r.request_id=i.request_id)
+ order by i.created_at desc,i.request_id limit 100)x;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at desc,x.request_id),'[]') into released from (
+ select r.member_id,r.request_id,r.reason,r.created_at,r.reviewer_id from public.zp_collaboration_intent_releases r where r.org_id=m.org_id and r.site_id=p_site order by r.created_at desc,r.request_id limit 100)x;
+ return jsonb_build_object('pending',pending,'released',released);
+end $f$;
+create function public.zp_collaboration_review_release(p_access text,p_site uuid,p_member uuid,p_request uuid,p_no_funds_retained boolean,p_reason text) returns boolean
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;i public.zp_collaboration_intents;r public.zp_collaboration_intent_releases;why text:=trim(coalesce(p_reason,''));
+begin
+ m:=public.zp_business_actor(p_access,p_site);
+ if m.role_code not in ('promoteur','manager') or not public.zp_can_operate(m.id,p_site,'cash') then raise exception 'DENIED';end if;
+ if p_no_funds_retained is distinct from true or length(why) not between 10 and 500 then raise exception 'INVALID_INPUT';end if;
+ select * into i from public.zp_collaboration_intents where member_id=p_member and request_id=p_request and org_id=m.org_id and site_id=p_site;
+ if i.request_id is null then raise exception 'DENIED';end if;
+ perform 1 from public.zp_table_sessions where id=i.table_session_id and org_id=m.org_id and site_id=p_site for update;
+ perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
+ select * into r from public.zp_collaboration_intent_releases where member_id=p_member and request_id=p_request;
+ if r.request_id is not null then if (r.reviewer_id,r.reason) is distinct from (m.id,why) then raise exception 'IDEMPOTENCY_CONFLICT';end if;return true;end if;
+ -- An existing receipt or committed collection is never erased or reclassified.
+ if exists(select 1 from public.zp_collaboration_collections c where c.member_id=p_member and c.request_id=p_request)
+ or exists(select 1 from public.zp_payment_groups g where g.member_id=p_member and g.request_id=p_request)
+ or exists(select 1 from public.zp_cash_receipts c where c.org_id=m.org_id and c.site_id=p_site and c.order_id=any(i.order_ids)) then raise exception 'COLLABORATION_REVIEW_REQUIRED';end if;
+ insert into public.zp_collaboration_intent_releases(member_id,request_id,org_id,site_id,reviewer_id,reason) values(p_member,p_request,m.org_id,p_site,m.id,why);
+ return true;
+end $f$;
+revoke all on function public.zp_collaboration_review_list(text,uuid),public.zp_collaboration_review_release(text,uuid,uuid,uuid,boolean,text) from public,anon,authenticated;
+grant execute on function public.zp_collaboration_review_list(text,uuid),public.zp_collaboration_review_release(text,uuid,uuid,uuid,boolean,text) to service_role;
 create function public.zp_collaboration_intent_prepare(p_access text,p_site uuid,p_cash uuid,p_session uuid,p_request uuid,p_method text,p_amount bigint,p_ref text,p_expected_orders uuid[]) returns boolean
 language plpgsql security invoker set search_path=pg_catalog,public as $f$
 declare m public.zp_members;i public.zp_collaboration_intents;q jsonb;ids uuid[];quoted uuid[];
@@ -114,10 +163,11 @@ begin
  perform pg_advisory_xact_lock(hashtextextended(m.id::text||':zipple-collaboration-intent',0));
  select * into i from public.zp_collaboration_intents where member_id=m.id and request_id=p_request;
  if i.request_id is not null then
+  if exists(select 1 from public.zp_collaboration_intent_releases r where r.member_id=m.id and r.request_id=p_request) then raise exception 'COLLABORATION_INTENT_RELEASED';end if;
   if (i.site_id,i.cash_id,i.table_session_id,i.order_ids,i.method,i.amount_xaf,i.reference) is distinct from (p_site,p_cash,p_session,ids,p_method,p_amount,p_ref) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
   return true;
  end if;
- if exists(select 1 from public.zp_collaboration_intents x where x.org_id=m.org_id and x.site_id=p_site and x.table_session_id=p_session and not exists(select 1 from public.zp_collaboration_collections c where c.member_id=x.member_id and c.request_id=x.request_id)) then raise exception 'COLLABORATION_REVIEW_REQUIRED';end if;
+ if exists(select 1 from public.zp_collaboration_intents x where x.org_id=m.org_id and x.site_id=p_site and x.table_session_id=p_session and not exists(select 1 from public.zp_collaboration_collections c where c.member_id=x.member_id and c.request_id=x.request_id) and not exists(select 1 from public.zp_collaboration_intent_releases r where r.member_id=x.member_id and r.request_id=x.request_id)) then raise exception 'COLLABORATION_REVIEW_REQUIRED';end if;
  if not exists(select 1 from public.zp_cash_sessions where id=p_cash and org_id=m.org_id and site_id=p_site and closed_at is null) then raise exception 'DENIED';end if;
  q:=public.zp_collaboration_bill(p_access,p_site,p_session);
  select array_agg(value::uuid order by value::uuid) into quoted from jsonb_array_elements_text(q->'group_order_ids');
@@ -147,6 +197,7 @@ begin
  select i.request_id,i.table_session_id,i.amount_xaf,i.method,i.created_at
  from public.zp_collaboration_intents i where i.member_id=m.id and i.org_id=m.org_id and i.site_id=p_site
  and not exists(select 1 from public.zp_collaboration_collections c where c.member_id=i.member_id and c.request_id=i.request_id)
+ and not exists(select 1 from public.zp_collaboration_intent_releases r where r.member_id=i.member_id and r.request_id=i.request_id)
  order by i.created_at desc,i.request_id limit 100)x;
  return jsonb_build_object('pending',rows);
 end $f$;
@@ -177,9 +228,10 @@ begin
   return public.zp_record_group_sale(p_access,p_site,p_cash,p_session,g.order_ids,p_request,p_method,p_amount,p_ref);
  end if;
  -- Every candidate collection path honors the same outstanding intent, including the direct legacy endpoint.
- if exists(select 1 from public.zp_collaboration_intents i where i.org_id=m.org_id and i.site_id=p_site and i.table_session_id=p_session and (i.member_id,i.request_id) is distinct from (m.id,p_request) and not exists(select 1 from public.zp_collaboration_collections x where x.member_id=i.member_id and x.request_id=i.request_id)) then raise exception 'COLLABORATION_REVIEW_REQUIRED';end if;
+ if exists(select 1 from public.zp_collaboration_intents i where i.org_id=m.org_id and i.site_id=p_site and i.table_session_id=p_session and (i.member_id,i.request_id) is distinct from (m.id,p_request) and not exists(select 1 from public.zp_collaboration_collections x where x.member_id=i.member_id and x.request_id=i.request_id) and not exists(select 1 from public.zp_collaboration_intent_releases r where r.member_id=i.member_id and r.request_id=i.request_id)) then raise exception 'COLLABORATION_REVIEW_REQUIRED';end if;
  select * into intent from public.zp_collaboration_intents where member_id=m.id and request_id=p_request;
  if intent.request_id is not null then
+  if exists(select 1 from public.zp_collaboration_intent_releases r where r.member_id=m.id and r.request_id=p_request) then raise exception 'COLLABORATION_INTENT_RELEASED';end if;
   normalized_ref:=case when p_method='cash' then null else trim(p_ref) end;
   if (intent.site_id,intent.table_session_id,intent.cash_id,intent.method,intent.amount_xaf,intent.reference,intent.order_ids) is distinct from (p_site,p_session,p_cash,p_method,p_amount,normalized_ref,expected) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
  end if;
