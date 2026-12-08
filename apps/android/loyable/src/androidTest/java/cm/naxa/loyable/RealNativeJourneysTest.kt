@@ -328,12 +328,37 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    val toggle=rule.onNodeWithTag("living-theme-toggle")
    toggle.assertHasClickAction().assertIsDisplayed()
    assertEquals("Mode jour",toggle.fetchSemanticsNode().config[SemanticsProperties.StateDescription])
-   toggle.performClick()
-   rule.waitUntil(15000){toggle.fetchSemanticsNode().config[SemanticsProperties.StateDescription]=="Mode nuit"&&rule.onAllNodesWithTag("living-theme-transition").fetchSemanticsNodes().isEmpty()}
-   captureLivingPng("login-night.png")
-   toggle.performClick()
-   rule.waitUntil(15000){toggle.fetchSemanticsNode().config[SemanticsProperties.StateDescription]=="Mode jour"&&rule.onAllNodesWithTag("living-theme-transition").fetchSemanticsNodes().isEmpty()}
-   captureLivingPng("login-day.png")
+   val automation=InstrumentationRegistry.getInstrumentation().uiAutomation
+   fun shell(command:String):String=android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command)).bufferedReader().use{it.readText().trim()}
+   val oldScale=shell("settings get global animator_duration_scale")
+   val movie="/sdcard/Download/loyable-theme-motion.mp4"
+   shell("rm -f "+movie)
+   try{
+    shell("settings put global animator_duration_scale 1")
+    rule.waitUntil(10000){android.animation.ValueAnimator.areAnimatorsEnabled()}
+    val record=automation.executeShellCommand("screenrecord --time-limit 8 "+movie)
+    try{
+     Thread.sleep(500)
+     rule.mainClock.autoAdvance=false
+     fun advanceMotion(){repeat(50){rule.mainClock.advanceTimeByFrame();Thread.sleep(16)}}
+     toggle.performClick();advanceMotion()
+     rule.mainClock.autoAdvance=true
+     rule.waitUntil(15000){toggle.fetchSemanticsNode().config[SemanticsProperties.StateDescription]=="Mode nuit"&&rule.onAllNodesWithTag("living-theme-transition").fetchSemanticsNodes().isEmpty()}
+     captureLivingPng("login-night.png")
+     rule.mainClock.autoAdvance=false
+     toggle.performClick();advanceMotion()
+     rule.mainClock.autoAdvance=true
+     rule.waitUntil(15000){toggle.fetchSemanticsNode().config[SemanticsProperties.StateDescription]=="Mode jour"&&rule.onAllNodesWithTag("living-theme-transition").fetchSemanticsNodes().isEmpty()}
+     captureLivingPng("login-day.png")
+    }finally{
+     // Wait for the bounded recording to finish before any fixture credentials are entered.
+     rule.mainClock.autoAdvance=true
+     android.os.ParcelFileDescriptor.AutoCloseInputStream(record).use{it.readBytes()}
+    }
+   }finally{
+    rule.mainClock.autoAdvance=true
+    if(oldScale=="null")shell("settings delete global animator_duration_scale") else shell("settings put global animator_duration_scale "+oldScale)
+   }
   }
   val contact=rule.onNodeWithTag("living-login-contact-naxa").fetchSemanticsNode().config[SemanticsProperties.Text].single()
   assertEquals("Vous n’avez pas encore de compte ? Contactez NAXA",contact.text)

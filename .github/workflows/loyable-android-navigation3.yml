@@ -120,8 +120,12 @@ jobs:
           disable-animations: true
           script: |
             adb reverse tcp:4444 tcp:4444
-            bash docs/loyable/qualification/n1-auth/run-native-journeys.sh
+            result=0
+            bash docs/loyable/qualification/n1-auth/run-native-journeys.sh || result=$?
             mkdir -p living-evidence
+            adb pull /sdcard/Download/loyable-theme-motion.mp4 living-evidence/loyable-theme-motion.mp4 || result=1
+            test -s living-evidence/loyable-theme-motion.mp4 || result=1
+            if [ "$result" -ne 0 ]; then exit "$result"; fi
             for name in login-owner.png login-day.png login-night.png dashboard-owner.png dashboard-tenant.png subscription-offers.png subscription-payment.png tenant-home.png tenant-rent.png tenant-services.png tenant-account.png; do
               file=$(find apps/android/loyable/build/outputs/connected_android_test_additional_output -type f -name "$name" -print -quit)
               test -n "$file" && test -s "$file"
@@ -129,9 +133,12 @@ jobs:
               test -s "living-evidence/$name"
             done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: loyable-nav3-native-dashboards
-          path: living-evidence/*.png
+          path: |
+            living-evidence/*.png
+            living-evidence/*.mp4
           if-no-files-found: error
       - name: Redacted local fixture diagnostics
         if: always()

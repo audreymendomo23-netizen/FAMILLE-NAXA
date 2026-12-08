@@ -32,6 +32,10 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.platform.testTag
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -124,6 +128,8 @@ class MainActivity:ComponentActivity(){
  var dark by remember{mutableStateOf(context.getSharedPreferences("loyable_locale",0).getBoolean("dark",false))}
  val themeMotion=remember{LivingLampMotion()}
  val themeScope=rememberCoroutineScope()
+ val themeContent=rememberGraphicsLayer()
+ var themeJob by remember{mutableStateOf<kotlinx.coroutines.Job?>(null)}
  LaunchedEffect(dark){context.getSharedPreferences("loyable_locale",0).edit().putBoolean("dark",dark).apply()}
  var identifier by remember{mutableStateOf("")}
 
@@ -135,6 +141,7 @@ class MainActivity:ComponentActivity(){
  var reveal by remember{mutableStateOf(false)}
  var recovery by remember{mutableStateOf(false)}
  var session by remember{mutableStateOf<NativeSession?>(null)}
+ LaunchedEffect(lockGeneration,session?.member,session?.org){themeJob?.cancel();themeJob=null}
  var assistantOpen by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(false)}
  var selectedNav by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
  var previousNav by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
@@ -263,6 +270,10 @@ class MainActivity:ComponentActivity(){
   }
  }){
  Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){
+ Box(Modifier.fillMaxSize().drawWithContent{
+  themeContent.record { this@drawWithContent.drawContent() }
+  drawLayer(themeContent)
+ },contentAlignment=Alignment.TopCenter){
  val s=session
  @Composable fun EntryHeader(){
  LoyableModule {
@@ -443,14 +454,20 @@ class MainActivity:ComponentActivity(){
  }
  val assistantOwner=session?.takeIf{it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
  if(assistantOwner!=null){val label=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"};OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=16.dp,bottom=if(roleNav)96.dp else 16.dp).semantics{contentDescription=label},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})};if(assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(label,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}}
+ }
  if(themeMotion.busy)Canvas(Modifier.matchParentSize().testTag("living-theme-transition")){
-  drawRect(if(themeMotion.whiteVeil)Color.White else Color.Black,alpha=themeMotion.veil.value.coerceIn(0f,1f))
+  val frame=themeMotion.oldFrame
+  val alpha=themeMotion.veil.value.coerceIn(0f,1f)
+  if(frame!=null)drawImage(frame,dstSize=IntSize(size.width.toInt(),size.height.toInt()),alpha=alpha)
+  else drawRect(Color.Black,alpha=alpha)
  }
  BoxWithConstraints(Modifier.align(Alignment.TopCenter).widthIn(max=920.dp).fillMaxWidth().fillMaxHeight()){
   val cord=(maxHeight*.18f).coerceIn(64.dp,156.dp)
   LivingHangingLamp(dark,locale,themeMotion,cord,Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))){
    if(!themeMotion.busy){
-    if(android.animation.ValueAnimator.areAnimatorsEnabled())themeScope.launch{themeMotion.play(dark){dark=!dark}}
+    if(android.animation.ValueAnimator.areAnimatorsEnabled()&&themeJob?.isActive!=true)themeJob=themeScope.launch{
+     themeMotion.play(dark,{try{themeContent.toImageBitmap()}catch(e:CancellationException){throw e}catch(_:Exception){null}}){dark=!dark}
+    }
     else dark=!dark
    }
   }
