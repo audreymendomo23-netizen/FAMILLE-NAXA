@@ -17,7 +17,9 @@ export function ImmersivePreview({mode,items,media,en,onChoose}:{mode:string;ite
  const cards:SceneCard[]=list.map(i=>({id:i.id,name:i.name,model:i.model??illustrativeModel(i.name),photo:ids.includes(i.id)?photos[i.id]??null:null,cutout:ids.includes(i.id)?cutouts[i.id]??null:null}));
  const photoCount=cards.filter(i=>i.photo).length;const layered=cards.filter(i=>ids.includes(i.id)&&cutouts[i.id]);
  const active=cards.find(x=>x.id===focus)??cards[0];const referenceFor=useDiningReferences(cards.map(c=>c.name),seen);const ref=active&&!active.photo&&!active.cutout?referenceFor(active.name):undefined;
- useEffect(()=>{if(view!=="3d")return;let live=true;R(false);F(false);import("./DiningScene").then(m=>{if(!live||!canvas.current)return;const r=m.createDiningScene(canvas.current,mode,cards,()=>{if(live){F(true);V("photo")}});renderer.current=r;r.draw(controls.current.angle,controls.current.zoom);R(true)}).catch(()=>{if(live){F(true);V("photo")}});return()=>{live=false;renderer.current?.dispose();renderer.current=null}},[view,mode,key,photos,cutouts,media?.revision]);
+ const texturedCards=cards.map(c=>({...c,referencePath:!c.photo&&!c.cutout?referenceFor(c.name)?.path??null:null}));
+ const referenceKey=texturedCards.map(c=>c.referencePath??"").join("|");
+ useEffect(()=>{if(view!=="3d")return;let live=true;R(false);F(false);import("./DiningScene").then(m=>{if(!live||!canvas.current)return;const r=m.createDiningScene(canvas.current,mode,texturedCards,()=>{if(live){F(true);V("photo")}});renderer.current=r;r.draw(controls.current.angle,controls.current.zoom);R(true)}).catch(()=>{if(live){F(true);V("photo")}});return()=>{live=false;renderer.current?.dispose();renderer.current=null}},[view,mode,key,photos,cutouts,media?.revision,referenceKey]);
  useEffect(()=>{renderer.current?.draw(angle,zoom)},[angle,zoom]);
  const t=(a:string,b:string)=>en?b:a;
  return <section ref={region} className="zp-immersive" aria-label={t("Vue immersive","Immersive view")} data-scene={mode}>
