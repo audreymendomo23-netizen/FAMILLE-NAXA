@@ -103,15 +103,17 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
  ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=!busy,drawerContent={
   ModalDrawerSheet{Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
    GrilladBrandMark();secondary.forEach{p->NavigationDrawerItem(label={Text(tr(p))},selected=page==p,onClick={if(!busy){page=p;scope.launch{drawerState.close()}}})}
+   if(drawerState.isOpen){
    HorizontalDivider()
    TextButton({scope.launch{drawerState.close()};unlockedUser=null;data=null},enabled=!busy,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(tr("Verrouiller"))}
    TextButton({scope.launch{drawerState.close()};run{try{api.call(obj("action" to "logout"),session?.optString("access"))}finally{reset()}}},enabled=!busy&&pending==null,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(tr("Déconnexion"))}
+   }
   }}
  }){
  Scaffold(bottomBar={NavigationBar{groups.forEach{(g,p)->NavigationBarItem(selected=group==g,onClick={page=p.first()},enabled=!busy,icon={Text(when(g){"Accueil"->"⌂";"Vente"->"＋";"Préparations"->"▤";"Activité"->"▥";else->"◎"},style=MaterialTheme.typography.titleLarge)},label={Text(tr(g),maxLines=1)})}}}){insets->
  Column(Modifier.fillMaxSize().padding(insets).imePadding().padding(horizontal=12.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){TextButton({scope.launch{drawerState.open()}},enabled=!busy,modifier=Modifier.heightIn(min=48.dp).testTag("grillad.navigation.menu")){Text("☰",modifier=Modifier.semantics{contentDescription=tr("Menu")})};GrilladBrandMark(compact=true);if(motion&&(appearance=="Sombre"||(appearance=="Système"&&androidx.compose.foundation.isSystemInDarkTheme()))){val animations=android.provider.Settings.Global.getFloat(context.contentResolver,android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1f)>0f;GrilladNightGuide(animated=animations)}}
-   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End){TextButton({unlockedUser=null;data=null},enabled=!busy){Text(tr("Verrouiller"))};TextButton({run{try{api.call(obj("action" to "logout"),session?.optString("access"))}finally{reset()}}},enabled=!busy&&pending==null){Text(tr("Déconnexion"))}}
+   if(!drawerState.isOpen)Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End){TextButton({unlockedUser=null;data=null},enabled=!busy){Text(tr("Verrouiller"))};TextButton({run{try{api.call(obj("action" to "logout"),session?.optString("access"))}finally{reset()}}},enabled=!busy&&pending==null){Text(tr("Déconnexion"))}}
   Row(Modifier.horizontalScroll(rememberScrollState())){rows(session?.optJSONArray("sites")).forEach{s->OutlinedButton({if(pending==null)run{site=s;page="Accueil";load(s)}},enabled=!busy&&pending==null){Text((if(s.optString("site")==site?.optString("site"))"✓ " else "")+s.optString("name"))}}}
   if(group!=null&&group!="Accueil"&&groups.getValue(group).size>1)Row(Modifier.horizontalScroll(rememberScrollState())){groups.getValue(group).forEach{p->FilterChip(selected=page==p,onClick={page=p},enabled=!busy,label={Text(tr(p))})}}
   Text(tr(page),style=MaterialTheme.typography.headlineMedium,fontWeight=androidx.compose.ui.text.font.FontWeight.Bold);if(msg.isNotBlank())Text(tr(msg))
