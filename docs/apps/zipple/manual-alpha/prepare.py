@@ -52,3 +52,25 @@ assert 'ZippleManualFixture.request' in auth.read_text()
 assert 'url.openConnection()' not in auth.read_text()
 assert 'android:name="android.permission.INTERNET" tools:node="remove"' in manifest.read_text()
 assert 'cm.naxa.zipple.manualalpha' in module.read_text()
+
+# Subscription simulation: derive all four amounts from the existing frozen policy.
+import json
+policy=json.loads((root/'docs/apps/zipple/POLITIQUE_COMMERCIALE_ZIPPLE.json').read_text())
+assert policy['appId']=='ZIPPLE' and policy['currency']=='XAF'
+lines=[]
+for plan in ('ACCESS','PREMIUM'):
+    for period in ('monthly','annual'):
+        amount=policy['plans'][plan]['monthly']*policy['periods'][period]['paidMonths']
+        assert amount==policy['plans'][plan][period] and isinstance(amount,int) and amount>0
+        lines.append('        "'+plan+':'+period+'" -> '+str(amount)+'L')
+(src/'ZippleDemoPrices.kt').write_text('package cm.naxa.zipple\ninternal object ZippleDemoPrices { fun amount(plan:String,period:String):Long=when(plan+":"+period){\n'+'\n'.join(lines)+'\n        else -> error("invalid demo offer")\n    } }\n')
+for f in ('ZippleDemoBilling.kt','ZippleDemoSubscription.kt'):
+    shutil.copy2(root/'docs/apps/zipple/manual-alpha'/f,src/f)
+test=p/'apps/android/zipple/src/test/java/cm/naxa/zipple/ZippleDemoBillingTest.kt'
+test.parent.mkdir(parents=True,exist_ok=True)
+shutil.copy2(root/'docs/apps/zipple/manual-alpha/ZippleDemoBillingTest.kt',test)
+workspace=src/'ZippleBusinessWorkspace.kt'
+s=workspace.read_text();start=s.index('        "billing"->{');end=s.index('        "stock"->{',start)
+workspace.write_text(s[:start]+'        "billing"->{ ZippleDemoSubscription(session,en) }\n'+s[end:])
+# No CALL_PHONE permission even if a dependency requests it. No real USSD code in the overlay.
+edit(manifest,'<uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>','<uses-permission android:name="android.permission.INTERNET" tools:node="remove"/><uses-permission android:name="android.permission.CALL_PHONE" tools:node="remove"/>')

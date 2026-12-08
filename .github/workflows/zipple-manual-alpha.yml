@@ -65,7 +65,12 @@ jobs:
         run: python3 docs/apps/zipple/manual-alpha/prepare.py /tmp/zipple-alpha-project
       - name: Build installable native demonstration
         run: |
-          gradle -p /tmp/zipple-alpha-project --no-daemon --stacktrace :zipple:checkDebugAarMetadata :zipple:compileDebugKotlin :zipple:assembleDebug -PZIPPLE_EXPERIENCE_CANDIDATE=true -PZIPPLE_API_URL=https://127.0.0.1:1/zipple-n1 -PZIPPLE_BUSINESS_API_URL=https://127.0.0.1:1/zipple-business
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if gradle -p /tmp/zipple-alpha-project --no-daemon --stacktrace :zipple:checkDebugAarMetadata :zipple:compileDebugKotlin :zipple:testDebugUnitTest --tests cm.naxa.zipple.ZippleDemoBillingTest :zipple:assembleDebug -PZIPPLE_EXPERIENCE_CANDIDATE=true -PZIPPLE_API_URL=https://127.0.0.1:1/zipple-n1 -PZIPPLE_BUSINESS_API_URL=https://127.0.0.1:1/zipple-business 2>&1 | tee /tmp/zipple-manual-build.log; then break; fi
+            if [ "$attempt" = 3 ] || ! grep -q '429.*Too Many Requests' /tmp/zipple-manual-build.log; then exit 1; fi
+            sleep $((attempt * 30))
+          done
       - name: Check isolated installation and signature
         run: |
           mkdir -p /tmp/zipple-manual
@@ -76,7 +81,8 @@ jobs:
           grep -F "package: name='cm.naxa.zipple.manualalpha'" /tmp/zipple-manual/manifest.txt
           grep -F "sdkVersion:'26'" /tmp/zipple-manual/manifest.txt
           "$tool/aapt" dump permissions /tmp/zipple-manual/ZIPPLE-ALPHA-DEMO.apk > /tmp/zipple-manual/permissions.txt
-          if grep -F "android.permission.INTERNET" /tmp/zipple-manual/permissions.txt; then echo "Network permission forbidden"; exit 1; fi
+          if grep -E 'android.permission.(INTERNET|CALL_PHONE)' /tmp/zipple-manual/permissions.txt; then echo "Network permission forbidden"; exit 1; fi
+          cp /tmp/zipple-alpha-project/apps/android/zipple/build/test-results/testDebugUnitTest/TEST-cm.naxa.zipple.ZippleDemoBillingTest.xml /tmp/zipple-manual/billing-tests.xml
           cd /tmp/zipple-manual
           sha256sum ZIPPLE-ALPHA-DEMO.apk > SHA256SUMS
           printf 'source_sha=%s\nrun_id=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > provenance.txt
