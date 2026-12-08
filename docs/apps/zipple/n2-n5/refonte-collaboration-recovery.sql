@@ -1,0 +1,61 @@
+-- Candidate recovery and reconciliation; never changes order ownership or financial history.
+begin;
+grant update(organizer_guest_id) on public.zp_table_collaboration to service_role;
+create table public.zp_collaboration_recovery_events(
+ member_id uuid not null,request_id uuid not null,org_id uuid not null,site_id uuid not null,table_session_id uuid not null,
+ previous_guest_id uuid not null,replacement_guest_id uuid not null,reason text not null check(length(reason) between 5 and 500),created_at timestamptz not null default now(),
+ primary key(member_id,request_id),
+ foreign key(member_id,org_id) references public.zp_members(id,org_id),
+ foreign key(table_session_id,org_id,site_id) references public.zp_table_sessions(id,org_id,site_id),
+ foreign key(previous_guest_id,org_id,site_id) references public.zp_guest_sessions(id,org_id,site_id),
+ foreign key(replacement_guest_id,org_id,site_id) references public.zp_guest_sessions(id,org_id,site_id)
+);
+alter table public.zp_collaboration_recovery_events enable row level security;
+revoke all on public.zp_collaboration_recovery_events from public,anon,authenticated;
+grant select,insert on public.zp_collaboration_recovery_events to service_role;
+create function public.zp_collaboration_recover(p_access text,p_site uuid,p_session uuid,p_challenge uuid,p_request uuid,p_reason text) returns boolean
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;c public.zp_table_collaboration;a public.zp_collaboration_admission;e public.zp_collaboration_recovery_events;why text:=trim(coalesce(p_reason,''));
+begin
+ m:=public.zp_business_actor(p_access,p_site);
+ if m.role_code not in ('promoteur','manager') or not public.zp_can_operate(m.id,p_site,'table') or p_request is null or length(why) not between 5 and 500 then raise exception 'DENIED';end if;
+ perform 1 from public.zp_table_sessions where id=p_session and org_id=m.org_id and site_id=p_site and closed_at is null for update;
+ if not found then raise exception 'DENIED';end if;
+ perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
+ select * into a from public.zp_collaboration_admission where challenge=p_challenge and table_session_id=p_session and org_id=m.org_id and site_id=p_site;
+ if a.guest_id is null then raise exception 'DENIED';end if;
+ select * into e from public.zp_collaboration_recovery_events where member_id=m.id and request_id=p_request;
+ if e.request_id is not null then
+  if (e.site_id,e.table_session_id,e.replacement_guest_id,e.reason) is distinct from (p_site,p_session,a.guest_id,why) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
+  return true;
+ end if;
+ select * into c from public.zp_table_collaboration where table_session_id=p_session and org_id=m.org_id and site_id=p_site;
+ if c.mode is distinct from 'M3' or c.organizer_guest_id=a.guest_id or not exists(select 1 from public.zp_collaboration_activation where table_session_id=p_session) then raise exception 'DENIED';end if;
+ -- After any order, preserve ownership, receipts and payer privacy; staff settles existing orders.
+ if exists(select 1 from public.zp_orders where org_id=m.org_id and site_id=p_site and (table_session_id=p_session or billing_session_id=p_session)) then raise exception 'COLLABORATION_RECOVERY_REVIEW';end if;
+ if a.approved_at is null or a.expires_at<=now() or not exists(select 1 from public.zp_guest_sessions where id=a.guest_id and table_session_id=p_session and org_id=m.org_id and site_id=p_site and expires_at>now()) then raise exception 'DENIED';end if;
+ update public.zp_guest_sessions set expires_at=least(expires_at,now()) where id=c.organizer_guest_id and org_id=m.org_id and site_id=p_site;
+ update public.zp_table_collaboration set organizer_guest_id=a.guest_id where table_session_id=p_session;
+ insert into public.zp_collaboration_recovery_events(member_id,request_id,org_id,site_id,table_session_id,previous_guest_id,replacement_guest_id,reason) values(m.id,p_request,m.org_id,p_site,p_session,c.organizer_guest_id,a.guest_id,why);
+ return true;
+end $f$;
+-- Durable reconciliation from committed ledger, including closed table/cash sessions.
+-- Absence is not proof of failed payment or permission to collect again.
+create function public.zp_collaboration_collection_history(p_access text,p_site uuid) returns jsonb
+language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;rows jsonb;
+begin
+ m:=public.zp_business_actor(p_access,p_site);
+ if not public.zp_can_operate(m.id,p_site,'cash') then raise exception 'DENIED';end if;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.settled_at desc,x.group_id),'[]'::jsonb) into rows from (
+ select g.id group_id,g.request_id,g.table_session_id,g.amount_xaf,g.method,g.created_at settled_at,t.label table_label
+ from public.zp_payment_groups g join public.zp_table_sessions ts on ts.id=g.table_session_id and ts.org_id=g.org_id and ts.site_id=g.site_id
+ join public.zp_tables t on t.id=ts.table_id and t.org_id=g.org_id and t.site_id=g.site_id
+ join public.zp_collaboration_activation a on a.table_session_id=g.table_session_id and a.org_id=g.org_id and a.site_id=g.site_id
+ where g.member_id=m.id and g.org_id=m.org_id and g.site_id=p_site
+ order by g.created_at desc,g.id limit 100)x;
+ return jsonb_build_object('collections',rows);
+end $f$;
+revoke all on function public.zp_collaboration_recover(text,uuid,uuid,uuid,uuid,text),public.zp_collaboration_collection_history(text,uuid) from public,anon,authenticated;
+grant execute on function public.zp_collaboration_recover(text,uuid,uuid,uuid,uuid,text),public.zp_collaboration_collection_history(text,uuid) to service_role;
+commit;
