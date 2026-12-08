@@ -1,7 +1,7 @@
 name: NAXA CONTROL — real local Supabase Auth acceptance
 on:
   push:
-    branches: [work/naxa-control-20261128, work/naxa-control-20261203]
+    branches: [work/naxa-control-20261128, work/naxa-control-20261203, work/my-naxa-loyable-identity-v2-20261208]
     paths:
       - '.github/workflows/naxa-control-real-auth.yml'
       - 'docs/naxa-control/operations/bootstrap-first-support.sql'
@@ -12,6 +12,7 @@ on:
       - 'supabase/functions/naxa-control-password/**'
       - 'apps/web/naxa-control/src/client.mjs'
       - 'supabase/drafts/naxa_control*.sql'
+      - 'docs/naxa-control/integration/client-access-reset/activation-v2-loyable-bridge.sql'
   workflow_dispatch:
 permissions:
   contents: read
@@ -113,6 +114,11 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/drafts/naxa_control_loyable_password_only_v2.sql
           sleep 3
           node supabase/local-tests/naxa_control_loyable_password_real_auth.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "create table if not exists public.ly_auth_devices(id uuid primary key,account_id uuid not null references public.ly_auth_accounts(id),revoked boolean not null default false,remember_device boolean not null default false);"
+          for suffix in store native bridge; do
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "docs/naxa-control/integration/client-access-reset/activation-v2-loyable-$suffix.sql"
+          done
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "do \$\$ begin if has_function_privilege('authenticated','public.ly_v2_central_issue(uuid,uuid,uuid,text,text)','EXECUTE') or has_function_privilege('anon','public.ly_v2_gateway_resolve(text)','EXECUTE') or not has_function_privilege('service_role','public.ly_v2_gateway_resolve(text)','EXECUTE') then raise exception 'V2 bridge ACL'; end if; end \$\$;"
       - name: Remove disposable local stack and credentials
         if: always()
         run: |
