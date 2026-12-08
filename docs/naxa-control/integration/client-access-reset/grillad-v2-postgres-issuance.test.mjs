@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {webcrypto,createHmac,randomUUID} from 'node:crypto';
-import {createGrilladV2IssueAdapter} from './grillad-v2-issue-adapter.mjs';
+import {createGrilladV2Lifecycle} from './grillad-v2-lifecycle.mjs';
 const actor=randomUUID(),session=randomUUID(),requestId=randomUUID(),userId=randomUUID(),app=randomUUID(),plan=randomUUID();
 const nativeLogin='gr-'+requestId.replaceAll('-','').slice(0,20);
 const key=new Uint8Array(32).fill(29); // synthetic test key, never a production credential
@@ -16,7 +16,7 @@ function sql(query,vars={}){
 }
 function prepare(x){const v=sql("select naxa_control_private.gr_v2_prepare_scoped(:'actor'::uuid,:'session'::uuid,:'requestId'::uuid,:'userId'::uuid,:'organizationId'::uuid,:'nativeLogin',:'stem');",x);return v?JSON.parse(v):null;}
 function issueBound(x){return sql("select naxa_control_private.gr_v2_issue_scoped(:'actor'::uuid,:'session'::uuid,:'requestId'::uuid,:'userId'::uuid,:'organizationId'::uuid,:'identifier',:'digest');",x)==='t';}
-test('real PostgreSQL issuance: native provision, organization binding, HMAC and exchange',async()=>{
+test('real PostgreSQL lifecycle: native provision, organization binding, HMAC, exchange and verified finish with synthetic Auth',async()=>{
  const ctx={actor,session,requestId,userId,app,plan,nativeLogin};
  sql(`
  begin;
@@ -35,7 +35,25 @@ test('real PostgreSQL issuance: native provision, organization binding, HMAC and
  commit;
  `,ctx);
  const organizationId=sql("select result->>'org' from naxa_control_private.client_provision_requests where id=:'requestId';",ctx);
- const adapter=createGrilladV2IssueAdapter({transport:{prepare,issueBound},key,crypto:webcrypto});
+ // Real SQL store, synthetic Auth provider: this is NOT a GoTrue qualification.
+ const readUser=id=>JSON.parse(sql("select jsonb_build_object('id',id,'email',email,'email_confirmed_at',email_confirmed_at,'is_anonymous',coalesce(is_anonymous,false),'app_metadata',raw_app_meta_data) from auth.users where id=:'id';",{id}));
+ const calls=[];
+ let simulatedPassword;
+ let allow=false;
+ const provider={
+  read:async id=>{calls.push('read');return readUser(id);},
+  change:async(id,pw,meta)=>{calls.push('change');assert.equal(id,userId);simulatedPassword=pw;sql("update auth.users set raw_app_meta_data=:'meta'::jsonb where id=:'id';",{id,meta:JSON.stringify(meta)});},
+  verifyAndRevoke:async(email,pw)=>{calls.push('proof');assert.equal(email,readUser(userId).email);assert.equal(pw,simulatedPassword);return readUser(userId);}
+ };
+ const transport={
+  prepare,issueBound,
+  exchange:x=>sql("select naxa_control_private.activation_v2_exchange(:'identifier',:'codeDigest',:'ticketDigest');",x)==='t',
+  reserve:x=>{const v=sql("select naxa_control_private.activation_v2_reserve(:'ticketDigest',:'identifier');",x);return v?JSON.parse(v):null;},
+  rotationContext:(operation,user,request)=>{const v=sql("select naxa_control_private.gr_v2_rotation_context(:'operation',:'user',:'request');",{operation,user,request});return v?JSON.parse(v):null;},
+  finishVerified:operation=>sql("select naxa_control_private.gr_v2_finish_verified(:'operation');",{operation})==='t',
+  review:operation=>sql("select naxa_control_private.activation_v2_review(:'operation');",{operation})==='t'
+ };
+ const adapter=createGrilladV2Lifecycle({transport,provider,key,crypto:webcrypto,passwordAllowed:async()=>true,allowAttempt:async(context,login)=>allow&&context==='trusted-test-context'&&login==='GR-MENDOMO'});
  const staff={id:actor,session};
  const request={requestId,familyName:'Méndomo',native:{userId,organizationId,nativeLogin}};
  assert.equal((await adapter.issue(staff,{...request,native:{...request.native,organizationId:randomUUID()}})).ok,false);
@@ -45,7 +63,23 @@ test('real PostgreSQL issuance: native provision, organization binding, HMAC and
  const digest=createHmac('sha256',key).update(JSON.stringify(['activation-code-v2','grillad',issued.identifier,issued.code])).digest('hex');
  assert.equal(sql("select code_digest from naxa_control_private.activation_v2 where user_id=:'userId' and state='issued';",ctx),digest);
  assert.equal(issueBound({...ctx,organizationId:randomUUID(),identifier:issued.identifier,digest}),false);
- assert.equal(sql("select naxa_control_private.activation_v2_exchange(:'identifier',:'digest',:'ticket');",{identifier:issued.identifier,digest,ticket:'f'.repeat(64)}),'t');
- assert.equal(sql("select naxa_control_private.activation_v2_exchange(:'identifier',:'digest',:'ticket');",{identifier:issued.identifier,digest,ticket:'e'.repeat(64)}),'f');
+ const input={identifier:issued.identifier,code:issued.code,rateContext:'trusted-test-context'};
+ assert.equal((await adapter.begin(input)).ok,false);
+ assert.equal(sql("select state from naxa_control_private.activation_v2 where user_id=:'userId';",ctx),'issued');
+ allow=true;
+ assert.equal((await adapter.begin({...input,rateContext:'untrusted'})).ok,false);
+ const setup=await adapter.begin(input);
+ assert.equal(setup.ok,true);assert.match(setup.ticket,/^[a-f0-9]{64}$/);
+ assert.equal((await adapter.begin(input)).ok,false);
+ const fields={identifier:'GR-DEFINITIF',password:'motdepasse',confirmation:'motdepasse'};
+ assert.equal((await adapter.complete({ticket:setup.ticket,fields:{...fields,old_password:'000000'}})).ok,false);
+ assert.deepEqual(calls,[]);
+ assert.deepEqual(await adapter.complete({ticket:setup.ticket,fields}),{ok:true,identifier:'GR-DEFINITIF'});
+ assert.deepEqual(calls,['read','change','proof']);
+ assert.equal((await adapter.complete({ticket:setup.ticket,fields})).ok,false);
+ assert.equal(sql("select state from naxa_control_private.activation_v2 where user_id=:'userId';",ctx),'complete');
+ assert.equal(sql("select public.naxa_control_resolve_client_login_alias('grillad','GR-MENDOMO');"),'');
+ assert.equal(sql("select public.naxa_control_resolve_client_login_alias('grillad','GR-DEFINITIF');"),nativeLogin);
+ assert.equal(sql("select count(*) from auth.sessions where user_id=:'userId';",ctx),'0');
  assert.equal(sql("select has_function_privilege('service_role','naxa_control_private.gr_v2_issue_scoped(uuid,uuid,uuid,uuid,uuid,text,text)','execute');"),'f');
 });
