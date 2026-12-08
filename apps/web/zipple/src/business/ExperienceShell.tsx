@@ -7,7 +7,8 @@ export const emptyCapabilities:ExperienceCapabilities={station:false,courier:fal
 export function experienceAccess(role:string,roles:string[],space:string|undefined,cap:ExperienceCapabilities,id:string,portalAllowed:boolean,commerceAllowed:boolean){
  const manager=role==="promoteur"||role==="manager";
  const service=roles.includes("server")||roles.includes("floor"),cash=roles.includes("cashier");
- if(id==="delivery"||id==="missions")return space==="restaurant"&&(manager||(id==="missions"&&role==="staff"&&cap.courier));
+ if(id==="delivery")return space==="restaurant"&&role==="promoteur";
+ if(id==="missions")return space!=="snack_bar"&&((manager&&space==="restaurant")||(role==="staff"&&cap.courier));
  if(portalAllowed)return manager||role==="staff";
  if(commerceAllowed)return manager;
  if(role!=="staff"&&!manager)return false;
@@ -22,6 +23,11 @@ export function experienceAccess(role:string,roles:string[],space:string|undefin
  default:return false;
  }
 }
+// Positive evidence comes from the independent, scoped mission endpoint, not order access.
+export function courierEvidence(mode:string|undefined,response:any){return mode!=="snack_bar"&&response?.restaurant===true&&response?.can_courier===true}
+export function homeDestinations(profile:{priority:string[]},available:string[]){
+ return [...new Set(profile.priority)].filter(id=>id!=="home"&&id!=="profile"&&available.includes(id)).slice(0,3);
+}
 export function experienceProfile(role:string,roles:string[],en:boolean,cap:ExperienceCapabilities=emptyCapabilities){
  const t=(fr:string,eng:string)=>en?eng:fr;
  const service=roles.includes("server")||roles.includes("floor"),cash=roles.includes("cashier");
@@ -34,10 +40,10 @@ export function experienceProfile(role:string,roles:string[],en:boolean,cap:Expe
  if(cap.station){
   const kitchen=cap.posts.includes("kitchen"),bar=cap.posts.includes("bar"),snack=cap.posts.includes("snack");
   const title=kitchen&&!bar&&!snack?t("Espace cuisine","Kitchen workspace"):bar&&!kitchen&&!snack?t("Espace bar","Bar workspace"):snack&&!kitchen&&!bar?t("Préparation Snack-Bar","Snack preparation"):t("Espace préparation","Preparation workspace");
-  return {title,intro:t("Suivez les préparations de vos postes","Follow your assigned stations"),priority:["home","station","attendance","profile"]};
+  return {title,intro:t("Suivez les préparations de vos postes","Follow your assigned stations"),priority:["home","station","attendance","notifications"]};
  }
- if(cap.courier)return {title:t("Espace livreur","Courier workspace"),intro:t("Retrouvez vos missions attribuées","Follow your assigned missions"),priority:["home","missions","attendance","profile"]};
- return {title:t("Mon espace professionnel","My workspace"),intro:t("Retrouvez vos tâches et votre équipe","Your tasks and team"),priority:["home","attendance","profile","notifications"]};
+ if(cap.courier)return {title:t("Espace livreur","Courier workspace"),intro:t("Retrouvez vos missions attribuées","Follow your assigned missions"),priority:["home","missions","attendance","notifications"]};
+ return {title:t("Mon espace professionnel","My workspace"),intro:t("Retrouvez vos tâches et votre équipe","Your tasks and team"),priority:["home","attendance","notifications","planning"]};
 }
 export function ExperienceNavigation({profile,destinations,groups,active,onNavigate,en}:{profile:ReturnType<typeof experienceProfile>;destinations:Destination[];groups:ExperienceGroup[];active:string;onNavigate:(id:string)=>void;en:boolean}){
  const quick=profile.priority.filter(id=>id!=="profile").flatMap(id=>destinations.filter(d=>d.id===id)).slice(0,4);
