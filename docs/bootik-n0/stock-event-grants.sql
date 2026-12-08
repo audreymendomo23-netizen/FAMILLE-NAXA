@@ -74,3 +74,6 @@ grant execute on function bootik.bk_network_links(uuid,uuid,uuid,uuid,uuid) to b
 
 -- D14: restricted operation only, no table grants.
 grant execute on function bootik.bk_network_invitation(uuid,uuid,uuid,uuid,uuid,jsonb) to bootik_runtime;
+
+-- D16: restricted B2B transactions, no direct cross-tenant table grants.
+grant execute on function bootik.bk_network_trade(uuid,uuid,uuid,uuid,uuid,jsonb) to bootik_runtime;

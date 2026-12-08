@@ -836,6 +836,41 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  const declined=(await buyerInvite({...issued,request_id:randomUUID()})).body.result;assert.equal((await buyerInvite({kind:'decline',invitation_id:declined.id})).body.result.state,'declined');assert.equal((await sellerInvite({kind:'claim',code:declined.code})).status,403);
  await assert.rejects(db.query('select * from bootik.bk_network_invitations'));
 
+ // D16: real standard-item publication, matched SKU/barcode, fixed-price order, reservation, partial shipment/receipt.
+ const sellerItem=randomUUID(),sellerBalance=randomUUID(),barcode='B2B-'+sellerItem;
+ await one('update bootik.bk_catalog_items set barcode=$1 where id=$2',[barcode,netItem]);
+ await one("insert into bootik.bk_catalog_items(id,app_id,organization_id,activity_id,sku,barcode,display_name,base_unit_code) values($1,$2,$3,$4,'SELLER-B2B',$5,'Produit réseau','unit')",[sellerItem,a,sellerOrg,sellerAct,barcode]);
+ await one("insert into bootik.bk_item_units(app_id,organization_id,activity_id,item_id,unit_code,unit_role,to_base_factor) values($1,$2,$3,$4,'unit','base',1)",[a,sellerOrg,sellerAct,sellerItem]);
+ await one('insert into bootik.bk_inventory_balances(id,app_id,organization_id,activity_id,location_id,item_id,quantity_on_hand) values($1,$2,$3,$4,$5,$6,20)',[sellerBalance,a,sellerOrg,sellerAct,sellerSite,sellerItem]);
+ const sellerTrade=p=>sellerCall('network-trade',{activity_id:sellerAct,...p}),buyerTrade=p=>netCall(netA,'network-trade',{activity_id:netActivity,...p}),linkId=accepted.body.result.link_id;
+ const publish={kind:'publish',link_id:linkId,balance_id:sellerBalance,price_fcfa:'100',request_id:randomUUID()};
+ assert.equal((await buyerTrade(publish)).status,403);
+ const publication=await sellerTrade(publish);assert.equal(publication.status,200);const exposure=publication.body.result.id;
+ assert.equal((await sellerTrade(publish)).body.result.id,exposure);
+ const listed=await buyerTrade({kind:'list'});assert.equal(listed.status,200);assert.equal(listed.body.result.offers[0].id,exposure);assert.equal(listed.body.result.offers[0].quantity_on_hand,undefined);
+ const submit={kind:'submit',link_id:linkId,exposure_id:exposure,balance_id:netBalA,price_fcfa:'100',quantity:'5',request_id:randomUUID()};
+ assert.equal((await buyerTrade({...submit,price_fcfa:'99'})).status,400);
+ const submitted=await buyerTrade(submit);assert.equal(submitted.status,200);const order=submitted.body.result.id;
+ assert.equal((await buyerTrade(submit)).body.result.id,order);
+ const act=(kind,quantity)=>({kind,order_id:order,request_id:randomUUID(),...(quantity?{quantity}:{})});
+ const approve=act('approve');assert.equal((await buyerTrade(approve)).status,403);
+ assert.equal((await sellerTrade(approve)).body.result.state,'confirmed');assert.equal((await sellerTrade(approve)).body.result.state,'confirmed');
+ assert.equal(Number((await one('select quantity_reserved from bootik.bk_inventory_balances where id=$1',[sellerBalance])).quantity_reserved),5);
+ assert.notEqual((await buyerTrade(act('receive','1'))).status,200);
+ const ship=act('ship','3');assert.equal((await sellerTrade(ship)).body.result.state,'partially_shipped');assert.equal((await sellerTrade(ship)).body.result.state,'partially_shipped');
+ assert.equal((await buyerTrade(act('receive','4'))).status,400);
+ const receipt=act('receive','2');assert.equal((await buyerTrade(receipt)).body.result.state,'partially_delivered');assert.equal((await buyerTrade(receipt)).body.result.state,'partially_delivered');
+ assert.equal((await sellerTrade(act('ship','2'))).status,200);assert.equal((await buyerTrade(act('receive','3'))).body.result.state,'delivered');
+ const sellerAfter=await one('select quantity_on_hand,quantity_reserved from bootik.bk_inventory_balances where id=$1',[sellerBalance]);assert.equal(Number(sellerAfter.quantity_on_hand),15);assert.equal(Number(sellerAfter.quantity_reserved),0);
+ assert.equal(Number((await one('select quantity_on_hand from bootik.bk_inventory_balances where id=$1',[netBalA])).quantity_on_hand),9);
+ assert.equal(Number((await one("select count(*) from bootik.bk_inventory_movements where source_reference=$1 and idempotency_key like 'b2b:%'",[order])).count),5);
+ assert.equal((await sellerTrade({kind:'hide',link_id:linkId,exposure_id:exposure,request_id:randomUUID()})).status,200);
+ assert.equal((await buyerTrade({kind:'list'})).body.result.offers.length,0);
+ assert.equal((await buyerTrade({...submit,request_id:randomUUID()})).status,403);
+ await assert.rejects(db.query('select * from bootik.bk_trade_fulfillment'));
+ await assert.rejects(db.query('select * from bootik.bk_trade_action_receipts'));
+
+
 
 
  }finally{await provisionDb.end();await securityDb.end();await refundDb.end();await paymentDb.end();await db.end();await admin.end()}

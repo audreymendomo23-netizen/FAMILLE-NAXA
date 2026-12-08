@@ -1150,4 +1150,173 @@ begin
 end $bk_invite$;
 revoke all on function bootik.bk_network_invitation(uuid,uuid,uuid,uuid,uuid,jsonb) from public,anon,authenticated,service_role;
 
+
+-- D16: first end-to-end B2B transaction for standard non-lot, non-serialized goods.
+-- Reuse trade exposure/order/line and inventory ledger. No new general table grants.
+create table bootik.bk_trade_publication_balance(
+ exposure_id uuid primary key references bootik.bk_trade_catalog_exposure(id),
+ seller_balance uuid not null references bootik.bk_inventory_balances(id)
+);
+create table bootik.bk_trade_fulfillment(
+ order_id uuid primary key references bootik.bk_trade_orders(id),
+ line_id uuid not null unique references bootik.bk_trade_order_lines(id),
+ buyer_site uuid not null,seller_site uuid not null,
+ buyer_balance uuid not null references bootik.bk_inventory_balances(id),
+ seller_balance uuid not null references bootik.bk_inventory_balances(id),
+ item_name text not null, quantity numeric(20,6) not null check(quantity>0),
+ unit_price_fcfa bigint not null check(unit_price_fcfa>=0),
+ shipped numeric(20,6) not null default 0, received numeric(20,6) not null default 0,
+ check(received>=0 and received<=shipped and shipped<=quantity)
+);
+create table bootik.bk_trade_action_receipts(
+ id uuid primary key, organization_id uuid not null, app_id uuid not null, actor uuid not null,
+ site uuid not null, activity uuid not null, payload jsonb not null, result jsonb not null,
+ created_at timestamptz not null default clock_timestamp()
+);
+do $bk_trade_rls$ declare t text;begin
+ foreach t in array array['bk_trade_publication_balance','bk_trade_fulfillment','bk_trade_action_receipts'] loop
+ execute format('alter table bootik.%I enable row level security',t);
+ execute format('alter table bootik.%I force row level security',t);
+ execute format('revoke all on bootik.%I from public,anon,authenticated,service_role',t);
+ end loop;end $bk_trade_rls$;
+create function bootik.bk_network_trade(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid,p jsonb)
+returns jsonb language plpgsql security definer set search_path=pg_catalog,bootik as $bk_trade$
+declare u text; k text:=p->>'kind'; l bootik.bk_trade_links%rowtype; e bootik.bk_trade_catalog_exposure%rowtype; o bootik.bk_trade_orders%rowtype; f bootik.bk_trade_fulfillment%rowtype; b bootik.bk_inventory_balances%rowtype; sb bootik.bk_inventory_balances%rowtype; item bootik.bk_catalog_items%rowtype; other_item bootik.bk_catalog_items%rowtype; old bootik.bk_trade_action_receipts%rowtype; req uuid; ident uuid; line uuid; q numeric; price bigint; family text; answer jsonb; next_status text; movement text; delta numeric;
+begin
+ u:=bootik.bk_assert_business_scope(p_org,p_app,p_actor,p_site,p_activity,'partners');
+ if not exists(select 1 from bootik.bk_members where organization_id=p_org and app_id=p_app and user_id=p_actor and role='promoteur' and active) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if not bootik.bk_has_capability(p_org,p_app,u,'stock') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if k='list' then
+  with links as (
+   select t.id,case when u='retailer' then s.display_name else a.display_name end as partner_name
+   from bootik.bk_trade_links t join bootik.bk_activities a on (a.id,a.organization_id,a.app_id)=(t.buyer_activity_id,t.buyer_organization_id,t.app_id)
+   join bootik.bk_activities s on (s.id,s.organization_id,s.app_id)=(t.seller_activity_id,t.seller_organization_id,t.app_id)
+   join bootik.bk_profile_compatibility_rules r on r.id=t.compatibility_rule_id
+   where t.app_id=p_app and t.status='active' and a.status='active' and s.status='active' and r.active and not r.requires_manual_qualification and r.retailer_profile_code=a.profile_code and r.distributor_profile_code=s.profile_code
+   and r.product_family_code in ('dry_food','hygiene_cleaning','beauty_personal_care','agricultural_inputs')
+   and ((u='retailer' and t.buyer_organization_id=p_org and t.buyer_activity_id=p_activity) or (u='distributor' and t.seller_organization_id=p_org and t.seller_activity_id=p_activity))
+   and bootik.bk_has_entitlement(t.buyer_organization_id,p_app,'retailer') and bootik.bk_has_entitlement(t.seller_organization_id,p_app,'distributor')
+   order by t.id limit 100
+  ), local_stock as (
+   select v.id as balance_id,c.display_name,c.barcode,c.base_unit_code from bootik.bk_inventory_balances v join bootik.bk_catalog_items c on (c.id,c.organization_id,c.app_id,c.activity_id)=(v.item_id,v.organization_id,v.app_id,v.activity_id)
+   where v.organization_id=p_org and v.app_id=p_app and v.activity_id=p_activity and v.location_id=p_site and v.lot_id is null and c.status='active' and not c.is_serialized and nullif(btrim(c.barcode),'') is not null
+   and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id)
+   and exists(select 1 from bootik.bk_item_units n where n.item_id=c.id and n.unit_code=c.base_unit_code and n.to_base_factor=1)
+   order by c.display_name,v.id limit 200
+  ), offers as (
+   select x.id,x.trade_link_id,c.display_name,c.barcode,c.base_unit_code,x.agreed_unit_price_fcfa::text as price_fcfa,x.status
+   from bootik.bk_trade_catalog_exposure x join links t on t.id=x.trade_link_id join bootik.bk_trade_publication_balance pb on pb.exposure_id=x.id
+   join bootik.bk_inventory_balances v on v.id=pb.seller_balance join bootik.bk_catalog_items c on (c.id,c.organization_id,c.app_id,c.activity_id)=(v.item_id,v.organization_id,v.app_id,v.activity_id)
+   where x.app_id=p_app and c.id=x.seller_item_id and c.status='active' and not c.is_serialized and v.lot_id is null and x.agreed_unit_price_fcfa is not null and
+    ((u='retailer' and x.status='visible') or (u='distributor' and v.location_id=p_site and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id)))
+   order by x.id limit 200
+  ), orders as (
+   select t.id,t.trade_link_id,t.status,z.item_name,z.quantity::text,z.unit_price_fcfa::text as price_fcfa,z.shipped::text,z.received::text,t.requested_at
+   from bootik.bk_trade_orders t join bootik.bk_trade_fulfillment z on z.order_id=t.id
+   where t.app_id=p_app and ((u='retailer' and t.buyer_organization_id=p_org and t.buyer_activity_id=p_activity and z.buyer_site=p_site and exists(select 1 from bootik.bk_inventory_balances v where v.id=z.buyer_balance and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id))) or (u='distributor' and t.seller_organization_id=p_org and t.seller_activity_id=p_activity and z.seller_site=p_site and exists(select 1 from bootik.bk_inventory_balances v where v.id=z.seller_balance and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id))))
+   order by t.requested_at desc,t.id limit 200
+  )
+  select jsonb_build_object('universe',u,'links',coalesce((select jsonb_agg(to_jsonb(links)) from links),'[]'::jsonb),'balances',coalesce((select jsonb_agg(to_jsonb(local_stock)) from local_stock),'[]'::jsonb),'offers',coalesce((select jsonb_agg(to_jsonb(offers)) from offers),'[]'::jsonb),'orders',coalesce((select jsonb_agg(to_jsonb(orders)) from orders),'[]'::jsonb),'as_of',now()) into answer;
+  return answer;
+ end if;
+ req:=(p->>'request_id')::uuid;if req is null then raise exception 'BOOTIK_TRADE_INVALID';end if;
+ perform pg_advisory_xact_lock(hashtextextended(req::text||':trade-action',0));
+ select * into old from bootik.bk_trade_action_receipts where id=req;
+ if found then
+  if (old.organization_id,old.app_id,old.actor,old.site,old.activity,old.payload) is distinct from (p_org,p_app,p_actor,p_site,p_activity,p) then raise exception 'BOOTIK_IDEMPOTENCY_CONFLICT';end if;
+  return old.result;
+ end if;
+ if k in ('publish','hide','submit') then
+  select * into l from bootik.bk_trade_links where id=(p->>'link_id')::uuid and app_id=p_app and status='active'
+   and ((u='retailer' and buyer_organization_id=p_org and buyer_activity_id=p_activity) or (u='distributor' and seller_organization_id=p_org and seller_activity_id=p_activity)) for update;
+  if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  select r.product_family_code into family from bootik.bk_profile_compatibility_rules r
+   join bootik.bk_activities a on (a.id,a.organization_id,a.app_id)=(l.buyer_activity_id,l.buyer_organization_id,l.app_id)
+   join bootik.bk_activities s on (s.id,s.organization_id,s.app_id)=(l.seller_activity_id,l.seller_organization_id,l.app_id)
+   where r.id=l.compatibility_rule_id and r.active and not r.requires_manual_qualification and r.retailer_profile_code=a.profile_code and r.distributor_profile_code=s.profile_code and a.status='active' and s.status='active';
+  if family is null or family not in ('dry_food','hygiene_cleaning','beauty_personal_care','agricultural_inputs') or not bootik.bk_has_entitlement(l.buyer_organization_id,p_app,'retailer') or not bootik.bk_has_entitlement(l.seller_organization_id,p_app,'distributor') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  if k='publish' and u='distributor' then
+   select * into b from bootik.bk_inventory_balances where id=(p->>'balance_id')::uuid and organization_id=p_org and app_id=p_app and activity_id=p_activity and location_id=p_site and lot_id is null;
+   if not found or not bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,b.storage_location_id) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+   select * into item from bootik.bk_catalog_items where id=b.item_id and status='active' and not is_serialized and nullif(btrim(barcode),'') is not null;
+   if not found or not exists(select 1 from bootik.bk_item_units where item_id=item.id and unit_code=item.base_unit_code and to_base_factor=1) or p->>'price_fcfa' is null or p->>'price_fcfa' !~ '^[0-9]{1,12}$' then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   price:=(p->>'price_fcfa')::bigint;
+   insert into bootik.bk_trade_catalog_exposure(app_id,trade_link_id,buyer_organization_id,buyer_activity_id,seller_organization_id,seller_activity_id,seller_item_id,agreed_unit_price_fcfa,status,published_at)
+    values(p_app,l.id,l.buyer_organization_id,l.buyer_activity_id,l.seller_organization_id,l.seller_activity_id,b.item_id,price,'visible',now())
+    on conflict(trade_link_id,seller_item_id) do update set agreed_unit_price_fcfa=excluded.agreed_unit_price_fcfa,status='visible',published_at=now(),updated_at=now() returning id into ident;
+   insert into bootik.bk_trade_publication_balance values(ident,b.id) on conflict(exposure_id) do update set seller_balance=excluded.seller_balance;
+   answer:=jsonb_build_object('id',ident,'state','visible');
+  elsif k='hide' and u='distributor' then
+   select x.* into e from bootik.bk_trade_catalog_exposure x join bootik.bk_trade_publication_balance pb on pb.exposure_id=x.id join bootik.bk_inventory_balances v on v.id=pb.seller_balance where x.id=(p->>'exposure_id')::uuid and x.trade_link_id=l.id and v.location_id=p_site and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id) for update of x;
+   if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+   update bootik.bk_trade_catalog_exposure set status='hidden',updated_at=now() where id=e.id;answer:=jsonb_build_object('id',e.id,'state','hidden');
+  elsif k='submit' and u='retailer' then
+   select * into e from bootik.bk_trade_catalog_exposure where id=(p->>'exposure_id')::uuid and trade_link_id=l.id and status='visible' and agreed_unit_price_fcfa is not null for update;
+   if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+   if p->>'price_fcfa' is null or p->>'price_fcfa'<>e.agreed_unit_price_fcfa::text then raise exception 'BOOTIK_PRICE_CHANGED';end if;
+   select v.* into sb from bootik.bk_trade_publication_balance pb join bootik.bk_inventory_balances v on v.id=pb.seller_balance where pb.exposure_id=e.id and v.organization_id=l.seller_organization_id and v.app_id=p_app and v.activity_id=l.seller_activity_id and v.item_id=e.seller_item_id and v.lot_id is null;
+   if not found then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   select * into item from bootik.bk_catalog_items where id=sb.item_id and status='active' and not is_serialized and nullif(btrim(barcode),'') is not null;
+   if not found then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   select * into b from bootik.bk_inventory_balances where id=(p->>'balance_id')::uuid and organization_id=p_org and app_id=p_app and activity_id=p_activity and location_id=p_site and lot_id is null;
+   if not found or not bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,b.storage_location_id) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+   select * into other_item from bootik.bk_catalog_items where id=b.item_id and status='active' and not is_serialized and barcode=item.barcode and base_unit_code=item.base_unit_code;
+   if not found or not exists(select 1 from bootik.bk_item_units where item_id=b.item_id and unit_code=item.base_unit_code and to_base_factor=1) or not exists(select 1 from bootik.bk_item_units where item_id=sb.item_id and unit_code=item.base_unit_code and to_base_factor=1) then raise exception 'BOOTIK_ITEM_MAPPING_REQUIRED';end if;
+   if p->>'quantity' is null or p->>'quantity' !~ '^[0-9]{1,9}([.][0-9]{1,6})?$' then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   q:=(p->>'quantity')::numeric;price:=e.agreed_unit_price_fcfa;
+   if q<=0 or (lower(item.base_unit_code) in ('unit','unite','unité','piece','pièce','bouteille','carton','pack','sac','casier','palette') and q<>trunc(q)) or q*price<>round(q*price) or q*price>9007199254740991 then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   insert into bootik.bk_trade_orders(id,app_id,trade_link_id,buyer_organization_id,buyer_activity_id,seller_organization_id,seller_activity_id,idempotency_key,status)
+    values(req,p_app,l.id,l.buyer_organization_id,l.buyer_activity_id,l.seller_organization_id,l.seller_activity_id,req::text,'waiting_supplier_approval');
+   insert into bootik.bk_trade_order_lines(app_id,trade_order_id,trade_link_id,buyer_organization_id,buyer_activity_id,seller_organization_id,seller_activity_id,seller_item_id,requested_quantity,unit_code,proposed_unit_price_fcfa)
+    values(p_app,req,l.id,l.buyer_organization_id,l.buyer_activity_id,l.seller_organization_id,l.seller_activity_id,item.id,q,item.base_unit_code,price) returning id into line;
+   insert into bootik.bk_trade_fulfillment(order_id,line_id,buyer_site,seller_site,buyer_balance,seller_balance,item_name,quantity,unit_price_fcfa) values(req,line,p_site,sb.location_id,b.id,sb.id,item.display_name,q,price);
+   answer:=jsonb_build_object('id',req,'state','waiting_supplier_approval');
+  else raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ elsif k in ('approve','reject','ship','receive') then
+  select t.* into o from bootik.bk_trade_orders t join bootik.bk_trade_fulfillment z on z.order_id=t.id where t.id=(p->>'order_id')::uuid and t.app_id=p_app
+   and ((u='retailer' and t.buyer_organization_id=p_org and t.buyer_activity_id=p_activity and z.buyer_site=p_site) or (u='distributor' and t.seller_organization_id=p_org and t.seller_activity_id=p_activity and z.seller_site=p_site)) for update of t;
+  if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  select * into f from bootik.bk_trade_fulfillment where order_id=o.id for update;
+  select * into b from bootik.bk_inventory_balances where id=case when u='retailer' then f.buyer_balance else f.seller_balance end and organization_id=p_org and app_id=p_app and activity_id=p_activity and location_id=p_site and lot_id is null for update;
+  if not found or not bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,b.storage_location_id) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  select * into item from bootik.bk_catalog_items where id=b.item_id and status='active' and not is_serialized;
+  if not found or not exists(select 1 from bootik.bk_item_units where item_id=item.id and unit_code=item.base_unit_code and to_base_factor=1) or not exists(select 1 from bootik.bk_trade_order_lines where id=f.line_id and unit_code=item.base_unit_code) then raise exception 'BOOTIK_TRADE_INVALID';end if;
+  if k='approve' and u='distributor' and o.status='waiting_supplier_approval' then
+   if not exists(select 1 from bootik.bk_trade_links where id=o.trade_link_id and status='active') or not bootik.bk_has_entitlement(o.buyer_organization_id,p_app,'retailer') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+   if b.quantity_on_hand-b.quantity_reserved-b.quantity_damaged<f.quantity then raise exception 'BOOTIK_STOCK_INSUFFICIENT';end if;
+   update bootik.bk_inventory_balances set quantity_reserved=quantity_reserved+f.quantity,updated_at=clock_timestamp() where id=b.id;
+   update bootik.bk_trade_order_lines set accepted_quantity=f.quantity,approved_unit_price_fcfa=f.unit_price_fcfa where id=f.line_id;
+   update bootik.bk_trade_orders set supplier_approved_by=p_actor,supplier_approved_at=now(),status='confirmed',updated_at=now() where id=o.id;
+   next_status:='confirmed';movement:='reservation';delta:=f.quantity;
+  elsif k='reject' and u='distributor' and o.status='waiting_supplier_approval' then
+   next_status:='supplier_rejected';update bootik.bk_trade_orders set status=next_status,updated_at=now() where id=o.id;
+  elsif k in ('ship','receive') and o.status in ('confirmed','partially_shipped','shipped','partially_delivered') then
+   if p->>'quantity' is null or p->>'quantity' !~ '^[0-9]{1,9}([.][0-9]{1,6})?$' then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   q:=(p->>'quantity')::numeric;
+   if q<=0 or (lower(item.base_unit_code) in ('unit','unite','unité','piece','pièce','bouteille','carton','pack','sac','casier','palette') and q<>trunc(q)) then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   if k='ship' and u='distributor' then
+    if f.shipped+q>f.quantity or b.quantity_reserved<q or b.quantity_on_hand-b.quantity_damaged<q then raise exception 'BOOTIK_STOCK_INSUFFICIENT';end if;
+    update bootik.bk_inventory_balances set quantity_reserved=quantity_reserved-q,quantity_on_hand=quantity_on_hand-q,updated_at=clock_timestamp() where id=b.id;
+    update bootik.bk_trade_fulfillment set shipped=shipped+q where order_id=o.id returning * into f;
+    movement:='transfer_out';delta:=-q;
+   elsif k='receive' and u='retailer' then
+    if f.received+q>f.shipped then raise exception 'BOOTIK_TRADE_OVERRECEIPT';end if;
+    update bootik.bk_inventory_balances set unit_cost_fcfa=case when quantity_on_hand>0 and unit_cost_fcfa is null then null else round((quantity_on_hand*coalesce(unit_cost_fcfa,0)+q*f.unit_price_fcfa)/(quantity_on_hand+q),6) end,quantity_on_hand=quantity_on_hand+q,updated_at=clock_timestamp() where id=b.id;
+    update bootik.bk_trade_fulfillment set received=received+q where order_id=o.id returning * into f;
+    movement:='purchase_receipt';delta:=q;
+   else raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+   next_status:=case when f.received=f.quantity then 'delivered' when f.received>0 then 'partially_delivered' when f.shipped=f.quantity then 'shipped' else 'partially_shipped' end;
+   update bootik.bk_trade_orders set status=next_status,updated_at=now() where id=o.id;
+  else raise exception 'BOOTIK_TRADE_INVALID';end if;
+  if movement is not null then
+   insert into bootik.bk_inventory_movements(app_id,organization_id,activity_id,location_id,item_id,movement_code,quantity_delta,unit_code,source_reference,idempotency_key,actor_user_id,reason)
+    values(p_app,p_org,p_activity,p_site,b.item_id,movement,delta,item.base_unit_code,o.id::text,'b2b:'||req::text,p_actor,'Commande réseau B2B');
+  end if;
+  answer:=jsonb_build_object('id',o.id,'state',next_status,'shipped',f.shipped::text,'received',f.received::text);
+ else raise exception 'BOOTIK_TRADE_INVALID';end if;
+ insert into bootik.bk_trade_action_receipts(id,organization_id,app_id,actor,site,activity,payload,result) values(req,p_org,p_app,p_actor,p_site,p_activity,p,answer);
+ return answer;
+end $bk_trade$;
+revoke all on function bootik.bk_network_trade(uuid,uuid,uuid,uuid,uuid,jsonb) from public,anon,authenticated,service_role;
+
 commit;

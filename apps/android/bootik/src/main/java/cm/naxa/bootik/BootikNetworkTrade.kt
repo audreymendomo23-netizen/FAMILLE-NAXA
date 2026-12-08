@@ -1,0 +1,32 @@
+package cm.naxa.bootik
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import org.json.JSONObject
+import java.util.UUID
+private val tradeLabels=mapOf("waiting_supplier_approval" to "À valider","confirmed" to "Confirmée · stock réservé","supplier_rejected" to "Refusée","partially_shipped" to "Expédition partielle","shipped" to "Expédiée","partially_delivered" to "Réception partielle","delivered" to "Réceptionnée","visible" to "Publié","hidden" to "Masqué")
+private fun tradeRows(j:JSONObject,key:String)=j.getJSONArray(key).let{a->(0 until a.length()).map{a.getJSONObject(it)}}
+@Composable internal fun BootikNetworkTrade(api:BootikApi,session:BootikSession,site:String,activity:String){
+ val scope=rememberCoroutineScope();var data by remember{mutableStateOf<JSONObject?>(null)};var link by remember{mutableStateOf("")};var balance by remember{mutableStateOf("")};var offer by remember{mutableStateOf("")};var price by remember{mutableStateOf("")};var quantity by remember{mutableStateOf("")};var amounts by remember{mutableStateOf<Map<String,String>>(emptyMap())};var busy by remember{mutableStateOf(false)};var msg by remember{mutableStateOf("")};var pending by remember{mutableStateOf<Pair<String,String>?>(null)}
+ fun validQty(x:String)=x.matches(Regex("[0-9]{1,9}([.][0-9]{1,6})?"))&&(x.toBigDecimalOrNull()?.signum()?:0)>0
+ suspend fun call(p:JSONObject)=api.operation(session,site,"network-trade",p.put("activity_id",activity))
+ fun run(p:JSONObject){if(busy)return;busy=true;msg="";scope.launch{try{if(p.getString("kind")=="list")data=call(p) else{val key=p.toString();if(pending?.first!=key)pending=key to UUID.randomUUID().toString();val r=call(p.put("request_id",pending!!.second));val state=tradeLabels[r.getString("state")]?:error("Invalid receipt");require(r.has("id"));pending=null;msg=state;try{data=call(JSONObject().put("kind","list"))}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){data=null;msg="$state · Actualisez le réseau"}}}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){msg="Opération non confirmée. Vérifiez les droits, le stock ou les conditions."}finally{busy=false}}}
+ Text("Catalogue et commandes réseau",style=MaterialTheme.typography.titleMedium);Text("Articles standards sans lots ni numéros de série. Références locales au même code-barres et à la même unité.")
+ Button(enabled=!busy,onClick={run(JSONObject().put("kind","list"))}){Text("Actualiser catalogue et commandes")}
+ data?.let{d->val supplier=d.getString("universe")=="distributor";val offers=tradeRows(d,"offers");val chosen=offers.firstOrNull{it.getString("id")==offer};val matching=tradeRows(d,"balances").filter{supplier||(chosen!=null&&it.getString("barcode")==chosen.getString("barcode")&&it.getString("base_unit_code")==chosen.getString("base_unit_code"))}
+ Text("Partenaire");tradeRows(d,"links").forEach{x->val id=x.getString("id");Row{RadioButton(link==id,{link=id;balance="";offer=""},enabled=!busy);Text(x.getString("partner_name"))}}
+ if(!supplier){Text("Article publié");offers.filter{it.getString("trade_link_id")==link&&it.getString("status")=="visible"}.forEach{x->val id=x.getString("id");Row{RadioButton(offer==id,{offer=id;balance=""},enabled=!busy);Text(x.getString("display_name")+" · "+x.getString("price_fcfa")+" FCFA")}}}
+ Text(if(supplier)"Article de mon stock" else "Référence de réception");matching.forEach{x->val id=x.getString("balance_id");Row{RadioButton(balance==id,{balance=id},enabled=!busy);Text(x.getString("display_name")+" · "+x.getString("barcode"))}}
+ if(supplier){OutlinedTextField(price,{price=it},label={Text("Prix unitaire FCFA")},enabled=!busy);Button(enabled=!busy&&link.isNotBlank()&&matching.any{it.getString("balance_id")==balance}&&price.matches(Regex("[0-9]{1,12}")),onClick={run(JSONObject().put("kind","publish").put("link_id",link).put("balance_id",balance).put("price_fcfa",price))}){Text("Publier pour ce partenaire")}
+ offers.filter{it.getString("trade_link_id")==link}.forEach{x->Text(x.getString("display_name")+" · "+x.getString("price_fcfa")+" FCFA");if(x.getString("status")=="visible")OutlinedButton(enabled=!busy,onClick={run(JSONObject().put("kind","hide").put("link_id",link).put("exposure_id",x.getString("id")))}){Text("Masquer l’article")}}
+ }else{OutlinedTextField(quantity,{quantity=it},label={Text("Quantité commandée")},enabled=!busy);Button(enabled=!busy&&chosen!=null&&matching.any{it.getString("balance_id")==balance}&&validQty(quantity),onClick={chosen?.let{run(JSONObject().put("kind","submit").put("link_id",link).put("exposure_id",offer).put("balance_id",balance).put("price_fcfa",it.getString("price_fcfa")).put("quantity",quantity))}}){Text("Soumettre la commande")}}
+ Text("Mes commandes du site",style=MaterialTheme.typography.titleMedium)
+ tradeRows(d,"orders").forEach{x->val id=x.getString("id");val state=x.getString("status");Card(Modifier.fillMaxWidth()){Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text(x.getString("item_name"),style=MaterialTheme.typography.titleSmall);Text(tradeLabels[state]?:state);Text(x.getString("quantity")+" commandé · "+x.getString("shipped")+" expédié · "+x.getString("received")+" reçu")
+ if(supplier&&state=="waiting_supplier_approval"){Button(enabled=!busy,onClick={run(JSONObject().put("kind","approve").put("order_id",id))}){Text("Confirmer et réserver")};OutlinedButton(enabled=!busy,onClick={run(JSONObject().put("kind","reject").put("order_id",id))}){Text("Refuser la commande")}}
+ if(state in listOf("confirmed","partially_shipped","shipped","partially_delivered")){val amount=amounts[id].orEmpty();val remaining=if(supplier)x.getString("quantity").toBigDecimal()-x.getString("shipped").toBigDecimal() else x.getString("shipped").toBigDecimal()-x.getString("received").toBigDecimal();OutlinedTextField(amount,{amounts=amounts+(id to it)},label={Text(if(supplier)"Quantité à expédier" else "Quantité à réceptionner")},enabled=!busy);Button(enabled=!busy&&validQty(amount)&&remaining.signum()>0,onClick={run(JSONObject().put("kind",if(supplier)"ship" else "receive").put("order_id",id).put("quantity",amount))}){Text(if(supplier)"Confirmer l’expédition" else "Confirmer la réception")}}}}}
+ }
+ Text(msg);Text("Connexion requise. Une commande par article. Factures et paiements non inclus.",style=MaterialTheme.typography.bodySmall)
+}
