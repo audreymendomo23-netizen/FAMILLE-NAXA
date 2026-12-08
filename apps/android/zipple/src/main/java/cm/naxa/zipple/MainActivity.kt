@@ -1,4 +1,14 @@
 package cm.naxa.zipple
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.drawscope.drawLayer
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Animatable
 import android.os.Bundle
 import android.net.Uri
 import androidx.activity.ComponentActivity
@@ -43,6 +53,8 @@ class MainActivity:FragmentActivity(){
 @Composable fun ZippleRoot(){
  var dark by remember { mutableStateOf(false) };var en by remember { mutableStateOf(false) }
  val context=LocalContext.current;val scope=rememberCoroutineScope()
+ val lampMotion=remember{ZippleLampMotion()};val themeContent=rememberGraphicsLayer()
+ var themeJob by remember{mutableStateOf<kotlinx.coroutines.Job?>(null)}
  var splash by remember { mutableStateOf(runCatching{Settings.Global.getFloat(context.contentResolver,Settings.Global.ANIMATOR_DURATION_SCALE,1f)>0f}.getOrDefault(true)) }
  val lock=remember { LocalAccessPinManager(context) };val biometricPrefs=remember { ZippleBiometricPreferences(context) };val vault=remember { SessionVault(context) };val api=remember { ZippleAuth(BuildConfig.ZIPPLE_API_URL) }
  var showPassword by remember { mutableStateOf(false) };var rememberDevice by remember { mutableStateOf(false) };var identifier by remember { mutableStateOf("") };var password by remember { mutableStateOf("") }
@@ -61,6 +73,7 @@ class MainActivity:FragmentActivity(){
      finally{busy=false}
    }
  }
+ LaunchedEffect(session?.member,unlocked){themeJob?.cancel();themeJob=null}
  val screenWidth=LocalConfiguration.current.screenWidthDp
  val panelWidth=if(session!=null&&unlocked)1000.dp else 570.dp
  val outerPadding=if(screenWidth<360)8.dp else 18.dp
@@ -69,17 +82,18 @@ class MainActivity:FragmentActivity(){
  MaterialTheme(colorScheme=if(dark)darkColorScheme(primary=Color(0xFFFFAB72),secondary=orange,background=Color(0xFF0B1629),surface=Color(0xFF172B46))else lightColorScheme(primary=orange,secondary=navy,background=Color(0xFFE4EBF2),surface=Color(0xFFF9FAFC),onPrimary=Color.White)){
  Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background){
  Box(Modifier.fillMaxSize().clipToBounds()){
+ Box(Modifier.fillMaxSize().drawWithContent{themeContent.record{this@drawWithContent.drawContent()};drawLayer(themeContent)}){
  Image(painterResource(R.drawable.zipple_restaurant_bar),contentDescription=null,contentScale=ContentScale.Crop,modifier=Modifier.fillMaxSize(),alpha=if(dark)0.62f else 1f)
- Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(outerPadding),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center){
+ Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(horizontal=outerPadding).padding(top=88.dp,bottom=outerPadding),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center){
  Surface(modifier=Modifier.widthIn(max=panelWidth).fillMaxWidth(),shape=RoundedCornerShape(13.dp),color=MaterialTheme.colorScheme.surface.copy(alpha=if(dark)0.94f else 0.88f),tonalElevation=0.dp){
  Column(Modifier.padding(innerPadding),verticalArrangement=Arrangement.spacedBy(14.dp)){
- Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){TextButton(onClick={en=!en}){Text(if(en)"FR" else "EN")};TextButton(onClick={dark=!dark}){Text(tr("Thème","Theme"))}}
- Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally){
- Image(painterResource(R.drawable.zipple_cloche),contentDescription=null,modifier=Modifier.width(96.dp).height(78.dp))
- Text("ZIPPLE",color=if(dark)Color(0xFFE4EBF2) else navy,fontSize=if(screenWidth<360)32.sp else 40.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=if(screenWidth<360)3.sp else 6.sp)
- Spacer(Modifier.height(8.dp));Box(Modifier.width(46.dp).height(3.dp).background(orange,RoundedCornerShape(2.dp)))
+ if(session==null)Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.Start){TextButton(onClick={en=!en}){Text(if(en)"FR" else "EN")}}
+ if(session==null){
+ Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
+  Image(painterResource(R.drawable.zipple_startup_logo),contentDescription="ZIPPLE",contentScale=ContentScale.Fit,modifier=Modifier.fillMaxWidth(.62f).heightIn(max=92.dp))
+  ZippleLoginHero(en)
  }
- Text(tr("Servez mieux, gérez en toute sécurité.","Serve better, manage securely."),style=MaterialTheme.typography.headlineSmall,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())
+ }
  val current=session
  if(!online)Text(tr("Hors connexion — seules les opérations mises en attente sont conservées","Offline — only queued operations are retained"),style=MaterialTheme.typography.bodyMedium)
  LaunchedEffect(current?.member){biometricEnabled=current?.member?.let{biometricPrefs.enabled(it)}?:false;unlockedByPin=false}
@@ -103,37 +117,63 @@ class MainActivity:FragmentActivity(){
  }else{
  Text(current.name,style=MaterialTheme.typography.titleLarge);Text(tr("Établissement autorisé","Authorized site"))
  current.sites.forEach { s->OutlinedButton(onClick={if(current.permits(s.id))site=s.id},enabled=current.permits(s.id)){Text((if(site==s.id)"✓ " else "")+s.name)} }
- if(current.permits(site))Text(tr("Espace professionnel — socle N1","Professional workspace — N1 foundation"))else Text(tr("Session expirée","Session expired"))
+ if(!current.permits(site))Text(tr("Session expirée","Session expired"))
  val businessEndpoint=ZippleBusinessPolicy.endpoint(BuildConfig.ZIPPLE_BUSINESS_API_URL,BuildConfig.DEBUG)
  if(businessEndpoint!=null&&current.permits(site)){key(current.member,site,current.token){val business=remember(businessEndpoint){ZippleBusiness(businessEndpoint,BuildConfig.DEBUG)};LaunchedEffect(current.member,current.token){try{val profile=(business.call(current,site,"workspace_snapshot",org.json.JSONObject().put("page","profile")) as? org.json.JSONObject)?.optJSONObject("profile");if(session===current&&profile?.optBoolean("has_preference")==true)en=profile.optString("language")=="en"}catch(c:kotlinx.coroutines.CancellationException){throw c}catch(_:Exception){}};ZippleBusinessWorkspace(business,current,site,en){en=it}}}
+ var accountOpen by remember(current.member,site){mutableStateOf(false)}
+ TextButton(onClick={accountOpen=!accountOpen}){Text(if(accountOpen)tr("Fermer le compte","Close account")else tr("Compte et synchronisation","Account and sync"))}
+ if(accountOpen){
  if(unlockedByPin&&context is FragmentActivity&&BiometricGate.available(context)){Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Checkbox(checked=biometricEnabled,onCheckedChange={biometricPrefs.set(current.member,it);biometricEnabled=it});Text(tr("Autoriser la biométrie de cet appareil","Allow this device biometrics"))}}
  TextButton(onClick={ZippleSyncSession.schedule(context)}){Text(tr("Synchroniser","Synchronize"))}
- TextButton(onClick={unlocked=false;unlockedByPin=false;ZippleSyncSession.current=null}){Text(tr("Verrouiller","Lock"))}
+ TextButton(onClick={unlocked=false;unlockedByPin=false;ZippleSyncSession.current=null}){Text(tr("Verrouiller","Lock"))} TextButton(onClick={ZippleSyncSession.current=null;vault.clear();session=null;site="";pin="";unlocked=false;unlockedByPin=false;message="";scope.launch{try{api.logout(current.token)}catch(_:Exception){message=tr("Session locale fermée ; révocation distante non confirmée","Local session closed; remote revocation unconfirmed")}}}){Text(tr("Déconnexion","Sign out"))}
  }
- if(current!=null)TextButton(onClick={ZippleSyncSession.current=null;vault.clear();session=null;site="";pin="";unlocked=false;unlockedByPin=false;message="";scope.launch{try{api.logout(current.token)}catch(_:Exception){message=tr("Session locale fermée ; révocation distante non confirmée","Local session closed; remote revocation unconfirmed")}}}){Text(tr("Déconnexion","Sign out"))}
+ }
+ if(current!=null&&!unlocked)TextButton(onClick={ZippleSyncSession.current=null;vault.clear();session=null;site="";pin="";unlocked=false;unlockedByPin=false;message="";scope.launch{try{api.logout(current.token)}catch(_:Exception){message=tr("Session locale fermée ; révocation distante non confirmée","Local session closed; remote revocation unconfirmed")}}}){Text(tr("Déconnexion","Sign out"))}
+
  if(message.isNotEmpty())Text(message,color=MaterialTheme.colorScheme.error)
  }
  }
+ }
+ }
+ if(lampMotion.busy)Canvas(Modifier.matchParentSize()){
+  val alpha=lampMotion.veil.value.coerceIn(0f,1f)
+  val frame=lampMotion.oldFrame
+  if(frame!=null)drawImage(frame,dstSize=IntSize(size.width.toInt(),size.height.toInt()),alpha=alpha)else drawRect(Color.Black,alpha=alpha)
+ }
+ if(!splash)ZippleHangingLamp(dark,if(en)"en" else "fr",lampMotion,64.dp,Modifier.align(Alignment.TopEnd)){
+  if(!lampMotion.busy){
+   if(android.animation.ValueAnimator.areAnimatorsEnabled()&&themeJob?.isActive!=true)themeJob=scope.launch{
+    lampMotion.play(dark,{try{themeContent.toImageBitmap()}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){null}}){dark=!dark}
+   }else if(themeJob?.isActive!=true)dark=!dark
+  }
  }
  if(splash)ZippleSplash{ splash=false }
  }
  }
  }
 }
-// Same startup timings as the NAXA Web/PWA contract; bundled official transparent logos.
+// LOYABLE native reference timeline; product-specific transparent assets.
+internal object ZippleStartupTimeline{
+ private val ease=CubicBezierEasing(.42f,0f,.58f,1f)
+ private fun ramp(elapsed:Float,start:Int,end:Int)=ease.transform(((elapsed-start)/(end-start)).coerceIn(0f,1f))
+ fun brandAlpha(elapsed:Float)=ramp(elapsed,0,260)*(1f-ramp(elapsed,640,900))
+ fun productAlpha(elapsed:Float)=ramp(elapsed,740,1080)
+ fun overlayAlpha(elapsed:Float)=1f-ramp(elapsed,1640,2000)
+ fun brandScale(elapsed:Float)=.97f+.03f*ramp(elapsed,0,360)
+ fun productScale(elapsed:Float)=.97f+.03f*ramp(elapsed,740,1200)
+}
 @Composable private fun ZippleSplash(onFinished:()->Unit){
- val brand=remember{androidx.compose.animation.core.Animatable(0f)}
- val product=remember{androidx.compose.animation.core.Animatable(0f)}
- val overlay=remember{androidx.compose.animation.core.Animatable(1f)}
- val finished by rememberUpdatedState(onFinished)
- LaunchedEffect(Unit){
-  brand.animateTo(0f,androidx.compose.animation.core.keyframes{durationMillis=800; 0f at 0; 1f at 280; 1f at 560; 0f at 800})
-  product.animateTo(0f,androidx.compose.animation.core.keyframes{durationMillis=850; 0f at 0; 1f at 298; 1f at 595; 0f at 850})
-  overlay.animateTo(0f,tween(350))
-  finished()
+ val time=remember{Animatable(0f)};val finished by rememberUpdatedState(onFinished)
+ LaunchedEffect(Unit){try{if(android.animation.ValueAnimator.areAnimatorsEnabled())time.animateTo(2000f,tween(2000,easing=LinearEasing))}finally{finished()}}
+ Box(Modifier.fillMaxSize().alpha(ZippleStartupTimeline.overlayAlpha(time.value)).background(MaterialTheme.colorScheme.surface).clearAndSetSemantics{},contentAlignment=Alignment.Center){
+  Image(painterResource(R.drawable.naxa_startup_brand),null,Modifier.fillMaxWidth(.52f).widthIn(max=260.dp).heightIn(max=144.dp).scale(ZippleStartupTimeline.brandScale(time.value)).alpha(ZippleStartupTimeline.brandAlpha(time.value)),contentScale=ContentScale.Fit)
+  Image(painterResource(R.drawable.zipple_startup_logo),null,Modifier.fillMaxWidth(.52f).widthIn(max=260.dp).heightIn(max=144.dp).scale(ZippleStartupTimeline.productScale(time.value)).alpha(ZippleStartupTimeline.productAlpha(time.value)),contentScale=ContentScale.Fit)
  }
- Box(Modifier.fillMaxSize().alpha(overlay.value).background(MaterialTheme.colorScheme.surface).clearAndSetSemantics{},contentAlignment=Alignment.Center){
-  Image(painterResource(R.drawable.naxa_startup_brand),contentDescription=null,contentScale=ContentScale.Fit,modifier=Modifier.fillMaxWidth(.52f).widthIn(max=260.dp).heightIn(max=144.dp).alpha(brand.value))
-  Image(painterResource(R.drawable.zipple_startup_logo),contentDescription=null,contentScale=ContentScale.Fit,modifier=Modifier.fillMaxWidth(.52f).widthIn(max=260.dp).heightIn(max=144.dp).alpha(product.value))
- }
+}
+@Composable private fun ZippleLoginHero(en:Boolean){
+ val phrases=if(en)listOf("Access your professional workspace","Every service, a unique experience","Your business at your fingertips","From counter to table")else listOf("Accéder à votre espace professionnel","Chaque service, une expérience unique","Votre établissement, à portée de main","Du comptoir à la table")
+ var index by remember(en){mutableIntStateOf(0)}
+ LaunchedEffect(en){if(android.animation.ValueAnimator.areAnimatorsEnabled())while(true){kotlinx.coroutines.delay(6000);index=(index+1)%phrases.size}}
+ Image(painterResource(R.drawable.zipple_restaurant_bar),null,Modifier.fillMaxWidth().aspectRatio(2.8f).clip(RoundedCornerShape(16.dp)),contentScale=ContentScale.Crop)
+ Crossfade(index,animationSpec=tween(if(android.animation.ValueAnimator.areAnimatorsEnabled())600 else 0),label="zipple-login-phrase"){i->Text(phrases[i],style=MaterialTheme.typography.titleMedium,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())}
 }
