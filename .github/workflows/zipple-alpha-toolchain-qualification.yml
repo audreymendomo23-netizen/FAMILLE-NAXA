@@ -91,3 +91,46 @@ jobs:
             /tmp/zipple-alpha-project/apps/android/zipple/build/outputs/apk/androidTest/debug/
           if-no-files-found: warn
           retention-days: 14
+  emulator:
+    needs: candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26,35]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: zipple-alpha-toolchain-evidence
+          path: /tmp/zipple-alpha-apks
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Enable KVM for emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            mkdir -p /tmp/zipple-emulator-proof
+            app=$(find /tmp/zipple-alpha-apks -name 'zipple-debug.apk' -print -quit)
+            test=$(find /tmp/zipple-alpha-apks -name 'zipple-debug-androidTest.apk' -print -quit)
+            test -n "$app" && test -n "$test"
+            adb install "$app"
+            adb install "$test"
+            adb shell am instrument -w -r -e class cm.naxa.zipple.ZippleRouteHostInstrumentedTest cm.naxa.zipple.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/zipple-emulator-proof/instrumentation.txt
+            grep -E 'OK \(3 tests\)' /tmp/zipple-emulator-proof/instrumentation.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zipple-alpha-emulator-api-${{ matrix.api }}
+          path: /tmp/zipple-emulator-proof/
+          if-no-files-found: warn
