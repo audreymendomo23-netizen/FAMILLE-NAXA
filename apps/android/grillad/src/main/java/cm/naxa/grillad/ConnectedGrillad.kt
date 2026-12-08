@@ -117,7 +117,6 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
  val safeHistory=if(page=="Accueil")listOf("Accueil") else history.filter(navPolicy::permits).ifEmpty{listOf("Accueil")}
  val backAllowed=!busy&&!contextualMenu&&!drawerState.isOpen
  fun backPage(){if(backAllowed)history=grilladBack(history,navPolicy)}
- androidx.activity.compose.BackHandler(!busy&&(contextualMenu||drawerState.isOpen)){when{contextualMenu->contextualMenu=false;drawerState.isOpen->scope.launch{drawerState.close()}}}
  ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=!busy,drawerContent={
   ModalDrawerSheet{Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
    GrilladBrandMark();secondary.forEach{p->NavigationDrawerItem(modifier=Modifier.testTag("grillad.navigation.drawer."+p),label={Text(tr(p))},selected=page==p,onClick={if(!busy){navigate(p);scope.launch{drawerState.close()}}})}
@@ -176,6 +175,10 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
  }
  }
  }
+ }
+ // Register after the page host: an open drawer or overflow has priority over route pop.
+ androidx.activity.compose.BackHandler(!busy&&(contextualMenu||drawerState.isOpen||(data==null&&page!="Accueil"))){
+  when{contextualMenu->contextualMenu=false;drawerState.isOpen->scope.launch{drawerState.close()};else->backPage()}
  }
 }
 
