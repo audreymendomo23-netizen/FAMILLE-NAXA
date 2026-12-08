@@ -3728,3 +3728,7 @@ Android Stable : bb162593 cible le champ d'ajout, expose le témoin snapshot et 
 
 ### 08/12/2026 — Android Stable : dernier contrôle de visibilité
 48006933272 build SUCCESS, native 9/10 ; snapshot et champ enabled passés, seul conteneur scrollable non affiché au sens de Compose. 370141bc vérifie existence route, visibilité réelle en-tête via scroll, puis champ et bouton et conservation du brouillon (inchangés). Campagne 48011857925 : [{"id":147291443531,"name":"android","status":"in_progress","conclusion":null,"failed":[]},{"id":147291443869,"name":"native-real-auth","status":"in_progress","conclusion":null,"failed":[]}]. Pas de certification 10/10 ni publication avant CI terminale.
+
+
+### 08/12/2026 — Android Stable : destination active et contrôle du formulaire
+48011857925 : build FAILURE sur dépendances Maven Central HTTP 429 (147291443531), pas un défaut Kotlin démontré ; native-real-auth FAILURE 9/10 (147291443869), unique échec livingOwnerDashboardCapture ligne 464, conteneur living-route-1 absent du tree non fusionné après chargement snapshot et champ enabled. Le correctif f68b740e utilise la sémantique selected de NavigationBar (onglet 1 sélectionné et 0 non sélectionné), exige la visibilité réelle de l'en-tête et du champ, conservation brouillon, site et bouton inchangés. Nouvelle campagne [{"id":48015470451,"name":"LOYABLE Android — Navigation 3 isolated qualification","status":"in_progress","conclusion":null}]. Hypothèse sémantique Compose, pas de certification 10/10 ; aucun APK commercial publié.
