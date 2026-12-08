@@ -3,10 +3,12 @@ begin;
 create table naxa_control_private.ns_v2_pending_issue(
  request_id uuid primary key, user_id uuid not null unique, account_id uuid not null unique,
  org_id uuid not null, native_login text not null, identifier text not null unique,
- state text not null default 'pending' check(state in ('pending','issued','setup')),
+ state text not null default 'pending' check(state in ('pending','issued','setup','rotating','review')),
  code_digest text check(code_digest ~ '^[a-f0-9]{64}$'),expires_at timestamptz,invite_until timestamptz,
  failures int not null default 0 check(failures between 0 and 5),
  ticket_digest text unique check(ticket_digest ~ '^[a-f0-9]{64}$'),ticket_until timestamptz,
+ operation uuid unique,next_identifier text unique,
+ check(next_identifier is null or next_identifier ~ '^NS-[A-Z0-9]+(-[A-Z0-9]+)*$'),
  check(identifier ~ '^NS-[A-Z0-9]+(-[A-Z0-9]+)*$')
 );
 alter table naxa_control_private.ns_v2_pending_issue enable row level security;
@@ -44,7 +46,7 @@ begin
  if exists(select 1 from naxa_control_private.client_login_aliases where app_code='naxa_services' and user_id=p_user) then return null;end if;
  for i in 1..999999 loop
  v:='NS-'||p_stem||case when i=1 then '' else i::text end;
- if v ~ '^NS-[A-F0-9]{12}$' or exists(select 1 from public.ns_accounts where upper(login_id)=v) or exists(select 1 from ns_control_private.promoter_requests where upper(login_id)=v) or exists(select 1 from naxa_control_private.client_login_aliases where app_code='naxa_services' and public_login=v) then continue;end if;
+ if v ~ '^NS-[A-F0-9]{12}$' or exists(select 1 from naxa_control_private.ns_v2_pending_issue where next_identifier=v) or exists(select 1 from public.ns_accounts where upper(login_id)=v) or exists(select 1 from ns_control_private.promoter_requests where upper(login_id)=v) or exists(select 1 from naxa_control_private.client_login_aliases where app_code='naxa_services' and public_login=v) then continue;end if;
  insert into naxa_control_private.ns_v2_pending_issue(request_id,user_id,account_id,org_id,native_login,identifier) values(p_req,p_user,acc,p_org,p_native,v) on conflict(identifier) do nothing;
  if found then return jsonb_build_object('app','naxa-services','status','onboarding_required','activation_state','pending','central_user_id',p_user,'provision_id',p_req,'organization_id',p_org,'native_login',p_native,'native_account_id',acc,'identifier',v);end if;
  end loop;
@@ -69,7 +71,7 @@ returns trigger language plpgsql security definer set search_path=pg_catalog as 
 begin
  perform pg_advisory_xact_lock(hashtextextended('control-public-login:naxa_services',0));
  if exists(select 1 from naxa_control_private.client_login_aliases a where a.app_code='naxa_services' and a.public_login=upper(new.login_id))
- or exists(select 1 from naxa_control_private.ns_v2_pending_issue p where p.identifier=upper(new.login_id)) then
+ or exists(select 1 from naxa_control_private.ns_v2_pending_issue p where upper(new.login_id) in (p.identifier,p.next_identifier)) then
  raise exception 'NS_LOGIN_NAMESPACE_COLLISION' using errcode='23505';
  end if;
  return new;
@@ -81,7 +83,7 @@ returns trigger language plpgsql security definer set search_path=pg_catalog as 
 begin
  if new.app_code='naxa_services' then
  perform pg_advisory_xact_lock(hashtextextended('control-public-login:naxa_services',0));
- if exists(select 1 from naxa_control_private.ns_v2_pending_issue p where p.identifier=new.public_login or p.user_id=new.user_id or p.native_login=new.native_login) then
+ if exists(select 1 from naxa_control_private.ns_v2_pending_issue p where new.public_login in (p.identifier,p.next_identifier) or p.user_id=new.user_id or p.native_login=new.native_login) then
  raise exception 'NS_V2_ALIAS_RESERVED' using errcode='23505';
  end if;
  end if;
@@ -125,5 +127,33 @@ begin
  return true;
 end $ns$;
 revoke all on function naxa_control_private.ns_v2_pending_native(uuid,uuid,uuid,uuid,text),naxa_control_private.ns_v2_exchange(text,text,text) from public,anon,authenticated,service_role;
+
+-- Claim the setup ticket and proposed final alias atomically. Do not open native access.
+create function naxa_control_private.ns_v2_reserve(p_ticket text,p_login text)
+returns jsonb language plpgsql security definer set search_path=pg_catalog as $ns$
+declare r naxa_control_private.ns_v2_pending_issue%rowtype; t timestamptz; op uuid:=gen_random_uuid(); v text:=upper(btrim(p_login));
+begin
+ if p_ticket is null or p_ticket !~ '^[a-f0-9]{64}$' or v is null or v !~ '^NS-[A-Z0-9]+(-[A-Z0-9]+)*$' or length(v) not between 5 and 49 or v ~ '^NS-[A-F0-9]{12}$' then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended('control-public-login:naxa_services',0));
+ select * into r from naxa_control_private.ns_v2_pending_issue where ticket_digest=p_ticket for update;
+ t:=clock_timestamp();
+ if not found or r.state<>'setup' or r.ticket_until is null or r.ticket_until<=t or r.invite_until<=t then return null;end if;
+ if not naxa_control_private.ns_v2_pending_native(r.request_id,r.user_id,r.org_id,r.account_id,r.native_login) then return null;end if;
+ if exists(select 1 from naxa_control_private.ns_v2_pending_issue p where p.request_id<>r.request_id and v in (p.identifier,p.next_identifier))
+ or exists(select 1 from public.ns_accounts where upper(login_id)=v)
+ or exists(select 1 from ns_control_private.promoter_requests where upper(login_id)=v)
+ or exists(select 1 from naxa_control_private.client_login_aliases where app_code='naxa_services' and public_login=v) then
+ return jsonb_build_object('ok',false,'error','IDENTIFIER_UNAVAILABLE');
+ end if;
+ update naxa_control_private.ns_v2_pending_issue set state='rotating',operation=op,next_identifier=v,ticket_digest=null,ticket_until=null where request_id=r.request_id;
+ return jsonb_build_object('ok',true,'operation',op,'user_id',r.user_id,'provision_id',r.request_id,'account_id',r.account_id,'organization_id',r.org_id,'identifier',v);
+end $ns$;
+create function naxa_control_private.ns_v2_review(p_operation uuid)
+returns boolean language plpgsql security definer set search_path=pg_catalog as $ns$
+begin
+ update naxa_control_private.ns_v2_pending_issue set state='review' where operation=p_operation and state='rotating';
+ return found;
+end $ns$;
+revoke all on function naxa_control_private.ns_v2_reserve(text,text),naxa_control_private.ns_v2_review(uuid) from public,anon,authenticated,service_role;
 
 commit;
