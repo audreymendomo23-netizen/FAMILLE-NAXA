@@ -1,6 +1,6 @@
 import React,{useRef,useState} from 'react';
 import {operation} from './operations.mjs';
-import {consignmentJournal,validConsignmentReceipt,recoveredConsignmentReceipt} from './consignment-recovery.mjs';
+import {consignmentJournal,validConsignmentReceipt,recoveredConsignmentReceipt,withConsignmentLock} from './consignment-recovery.mjs';
 const states:Record<string,string>={requested:'Demandé',accepted:'Accepté',in_transit:'En transit',received:'Réceptionné',cancelled:'Annulé'};
 const identityKeys=['family','brand','capacity','owner','packaging','unit','state'];
 const same=(a:any,b:any)=>identityKeys.every(k=>typeof a?.[k]==='string'&&a[k]===b?.[k]);
@@ -16,6 +16,7 @@ function ConsignmentScope({base,session,site,activity}:{base:string,session:any,
  async function run(p:Record<string,any>){if(running.current)return;running.current=true;B(true);M('');try{
  if(p.kind==='consign-list'){await refresh();return}
  const journal=await consignmentJournal(session,site,activity);
+ await withConsignmentLock(journal,async()=>{
  if(p.kind==='consign-recover'){
   const pending=journal.read();if(!pending){M('Aucune opération en attente sur ce périmètre.');return}
   const recovered=recoveredConsignmentReceipt(await call({kind:'consign-receipt',request_id:pending.id}),pending.id);
@@ -25,7 +26,8 @@ function ConsignmentScope({base,session,site,activity}:{base:string,session:any,
  const id=await journal.reserve(p);
  const r=await call({...p,request_id:id});if(!validConsignmentReceipt(r)||(p.kind==='consign-request'?r.id!==id:r.id!==p.return_id))throw Error('INVALID_RECEIPT');
  journal.clear(id);M(states[r.state]);try{await refresh()}catch{D(null);M(states[r.state]+' · actualisez les consignes')}
- }catch{M('Opération non confirmée ou stockage indisponible. Vérifiez la confirmation avant toute nouvelle action.')}finally{running.current=false;B(false)}}
+ });
+ }catch(e){const reason=e instanceof Error?e.message:'';M(reason==='CONSIGNMENT_OPERATION_IN_PROGRESS'?'Une opération est déjà en cours dans un autre onglet. Actualisez les consignes.':reason==='CONSIGNMENT_LOCK_UNAVAILABLE'?'Ce navigateur ne permet pas une opération sécurisée. Utilisez un navigateur compatible.':'Opération non confirmée ou stockage indisponible. Vérifiez la confirmation avant toute nouvelle action.')}finally{running.current=false;B(false)}}
  const supplier=data?.universe==='distributor',family=data?.links.find((x:any)=>x.id===link)?.family,balances=(data?.balances||[]).filter((x:any)=>x.identity.family===family),selected=balances.find((x:any)=>x.balance_id===balance);
  return <section className="bootik-trade-panel"><h4>Retours de contenants vides</h4><p>Retour physique uniquement, sans remboursement automatique. Connexion requise.</p>
  <button disabled={busy} onClick={()=>void run({kind:'consign-list'})}>Actualiser les consignes</button>
