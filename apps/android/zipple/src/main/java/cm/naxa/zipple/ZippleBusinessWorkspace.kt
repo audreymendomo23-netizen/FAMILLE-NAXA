@@ -1,4 +1,8 @@
 package cm.naxa.zipple
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.layout.*
@@ -23,7 +27,7 @@ internal fun JSONObject.rows(key:String):List<JSONObject> {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,supportRequest:Int=0,onLogout:(()->Unit)?=null,collaborationCandidate:Boolean=false,onLanguage:(Boolean)->Unit={}){
+fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,supportRequest:Int=0,onLogout:(()->Unit)?=null,collaborationCandidate:Boolean=false,accountControls:@Composable ()->Unit={},onHelp:(()->Unit)?=null,onLanguage:(Boolean)->Unit={}){
     val tr:(String,String)->String={fr,eng->if(en)eng else fr}
     val scope=rememberCoroutineScope()
     var snapshot by remember { mutableStateOf<JSONObject?>(null) }
@@ -125,7 +129,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         if(online){preferences.busy=true;try{preferences.photo=zippleOwnPreferences(api,session,site,"get");preferences.ready=true}
         catch(c:CancellationException){throw c}catch(_:Exception){preferences.failed=true}finally{preferences.busy=false}}
     }
-    var showMore by remember(session.member,site){mutableStateOf(false)}
+    val drawerState=rememberDrawerState(DrawerValue.Closed)
     data class Destination(val id:String,val label:String,val action:()->Unit)
     val destinations=mutableListOf<Destination>()
     fun add(id:String,label:String,action:()->Unit={navigate(id)}){destinations.add(Destination(id,label,action))}
@@ -163,6 +167,38 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     }
     val primary=priority.filter{it!="profile"}.distinct().mapNotNull{id->destinations.firstOrNull{it.id==id}}.take(4)
     val secondary=destinations.filter{d->d.id!="profile"&&primary.none{it.id==d.id}}
+    val allowedIds=destinations.map{it.id}
+    LaunchedEffect(tab,allowedIds){if(tab !in allowedIds)navigate("home")}
+    LaunchedEffect(supportRequest){if(supportRequest>0&&"tickets" in allowedIds)navigate("tickets")}
+    BackHandler(enabled=!drawerState.isOpen&&tab!="home"){navigate("home")}
+    ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=drawerState.isOpen,drawerContent={
+        ModalDrawerSheet(windowInsets=WindowInsets(0,0,0,0)){
+            Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+                Text("ZIPPLE",style=MaterialTheme.typography.headlineSmall,modifier=Modifier.padding(12.dp))
+                Text(tr("Mon compte","My account"),style=MaterialTheme.typography.labelLarge,modifier=Modifier.padding(horizontal=12.dp))
+                if("profile" in allowedIds)NavigationDrawerItem(label={Text(tr("Mon profil","My profile"))},selected=tab=="profile",onClick={navigate("profile");scope.launch{drawerState.close()}})
+                accountControls()
+                HorizontalDivider()
+                Text(tr("Autres espaces","More workspaces"),style=MaterialTheme.typography.labelLarge,modifier=Modifier.padding(12.dp))
+                secondary.forEach{d->NavigationDrawerItem(label={Text(d.label)},selected=tab==d.id,onClick={d.action();scope.launch{drawerState.close()}})}
+            }
+        }
+    }){
+        Scaffold(contentWindowInsets=WindowInsets(0,0,0,0),
+            topBar={
+                Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=4.dp),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
+                    TextButton(onClick={scope.launch{drawerState.open()}}){Text(tr("Menu","Menu"))}
+                    TextButton(enabled=!busy,onClick={run{if(tab=="stock")loadErp() else load()}}){Text(tr("Actualiser","Refresh"))}
+                }
+            },
+            bottomBar={
+                NavigationBar(windowInsets=WindowInsets(0,0,0,0)){
+                    primary.forEach{d->NavigationBarItem(selected=tab==d.id,onClick=d.action,icon={Text(when(d.id){"home"->"⌂";"orders"->"≡";"cash"->"▣";"tables"->"⊞";"stations"->"◫";"missions"->"◇";"attendance"->"◷";else->"•"},modifier=Modifier.clearAndSetSemantics{},style=MaterialTheme.typography.titleLarge)},label={Text(d.label,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)},alwaysShowLabel=true)}
+                }
+            },
+            floatingActionButton={if(onHelp!=null)SmallFloatingActionButton(onClick=onHelp){Text(tr("Aide","Help"),modifier=Modifier.padding(horizontal=8.dp))}}
+        ){insets->
+            Column(Modifier.fillMaxSize().padding(insets).verticalScroll(rememberScrollState()).padding(horizontal=12.dp).padding(bottom=if(onHelp!=null)80.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Card(colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer),modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text(if(isSnack)"Snack-Bar" else if(knownMode){if(snapshot?.optJSONObject("mode")?.optBoolean("bar_enabled")==true)"Restaurant-Bar" else "Restaurant"} else if(assignedCourier)"Restaurant" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
@@ -178,22 +214,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             }
         }
     }
-    Text(tr("Vos essentiels","Your essentials"),style=MaterialTheme.typography.titleMedium)
-    FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
-        primary.forEach{d->if(tab==d.id)Button(onClick=d.action){Text(d.label)}else OutlinedButton(onClick=d.action){Text(d.label)}}
-    }
-    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-        if(secondary.isNotEmpty())TextButton(onClick={showMore=!showMore}){Text(if(showMore)tr("Réduire le menu","Hide menu")else tr("Autres espaces","More workspaces"))}
-        TextButton(enabled=!busy,onClick={run{if(tab=="stock")loadErp() else load()}}){Text(tr("Actualiser","Refresh"))}
-    }
-    if(showMore||secondary.any{it.id==tab}){
-        FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-            secondary.forEach{d->if(tab==d.id)Button(onClick=d.action){Text(d.label)}else OutlinedButton(onClick=d.action){Text(d.label)}}
-        }
-    }
-    LaunchedEffect(supportRequest){if(supportRequest>0)navigate("tickets")}
-    val allowedIds=destinations.map{it.id}
-    LaunchedEffect(tab,allowedIds){if(tab !in allowedIds)navigate("home")}
+
     when(if(tab in allowedIds)tab else "home"){
         "home"->{
             Text(tr("Votre service aujourd’hui","Your service today"),style=MaterialTheme.typography.titleLarge)
@@ -400,4 +421,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         }
     }
     if(message.isNotBlank())Text(message)
+            }
+        }
+    }
 }
