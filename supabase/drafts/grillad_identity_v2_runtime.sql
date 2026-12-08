@@ -1,0 +1,12 @@
+-- Apply only after the exact durable store has been installed and qualified.
+-- Restricted wrappers mirror existing service-only SECURITY INVOKER RPC patterns.
+begin;
+create function public.grillad_activation_v2_ready() returns boolean language sql stable security invoker set search_path=pg_catalog as $$ select true $$;
+create function public.grillad_activation_v2_issue(p_actor uuid,p_session uuid,p_user uuid,p_digest text) returns boolean language sql security invoker set search_path=pg_catalog as $$select naxa_control_private.activation_v2_issue(p_actor,p_session,p_user,p_digest)$$;
+create function public.grillad_activation_v2_exchange(p_login text,p_code_digest text,p_ticket_digest text) returns boolean language sql security invoker set search_path=pg_catalog as $$select naxa_control_private.activation_v2_exchange(p_login,p_code_digest,p_ticket_digest)$$;
+create function public.grillad_activation_v2_reserve(p_ticket text,p_login text) returns jsonb language sql security invoker set search_path=pg_catalog as $$select naxa_control_private.activation_v2_reserve(p_ticket,p_login)$$;
+create function public.grillad_activation_v2_finish(p_operation uuid) returns boolean language sql security invoker set search_path=pg_catalog as $$select naxa_control_private.activation_v2_finish(p_operation)$$;
+create function public.grillad_activation_v2_review(p_operation uuid) returns boolean language sql security invoker set search_path=pg_catalog as $$select naxa_control_private.activation_v2_review(p_operation)$$;
+revoke all on function public.grillad_activation_v2_ready(),public.grillad_activation_v2_issue(uuid,uuid,uuid,text),public.grillad_activation_v2_exchange(text,text,text),public.grillad_activation_v2_reserve(text,text),public.grillad_activation_v2_finish(uuid),public.grillad_activation_v2_review(uuid) from public,anon,authenticated,service_role;
+grant execute on function public.grillad_activation_v2_ready(),public.grillad_activation_v2_issue(uuid,uuid,uuid,text),public.grillad_activation_v2_exchange(text,text,text),public.grillad_activation_v2_reserve(text,text),public.grillad_activation_v2_finish(uuid),public.grillad_activation_v2_review(uuid),naxa_control_private.activation_v2_issue(uuid,uuid,uuid,text),naxa_control_private.activation_v2_exchange(text,text,text),naxa_control_private.activation_v2_reserve(text,text),naxa_control_private.activation_v2_finish(uuid),naxa_control_private.activation_v2_review(uuid) to service_role;
+commit;
