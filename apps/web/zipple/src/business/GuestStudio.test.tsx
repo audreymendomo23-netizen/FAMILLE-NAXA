@@ -344,3 +344,11 @@ test("unverified business context does not hide independent profile or authorize
  assert.equal(personalContextAction("workspace_snapshot",{page:"team"}),false);
  assert.equal(personalContextAction("workspace_write",{operation:"team_save"}),false);
 });
+
+import {specialistRoles,SpecialistWorkspace} from "./SpecialistWorkspace";
+test("specialist home is a separate server-evidenced projection",()=>{
+ assert.deepEqual(specialistRoles({space:"restaurant",roles:["stock","security","plonge","manager"]}),["stock","plonge","security"]);
+ assert.deepEqual(specialistRoles({space:"snack_bar",roles:["plonge","stock"]}),["stock"]);
+ assert.deepEqual(specialistRoles({roles:["manager"]}),[]);
+ assert.equal(renderToStaticMarkup(<SpecialistWorkspace base="" token="" site="" role="staff" online={false} en={false}/>),"");
+});

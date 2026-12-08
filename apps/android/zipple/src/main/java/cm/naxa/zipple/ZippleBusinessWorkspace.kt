@@ -27,7 +27,7 @@ internal fun JSONObject.rows(key:String):List<JSONObject> {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,supportRequest:Int=0,onLogout:(()->Unit)?=null,collaborationCandidate:Boolean=false,accountControls:@Composable ()->Unit={},onHelp:(()->Unit)?=null,onLanguage:(Boolean)->Unit={}){
+fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,supportRequest:Int=0,onLogout:(()->Unit)?=null,collaborationCandidate:Boolean=false,experienceCandidate:Boolean=false,accountControls:@Composable ()->Unit={},onHelp:(()->Unit)?=null,onLanguage:(Boolean)->Unit={}){
     val tr:(String,String)->String={fr,eng->if(en)eng else fr}
     val scope=rememberCoroutineScope()
     var snapshot by remember { mutableStateOf<JSONObject?>(null) }
@@ -217,6 +217,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
 
     when(if(tab in allowedIds)tab else "home"){
         "home"->{
+            if(experienceCandidate)ZippleSpecialistWorkspace(api,session,site,en,online)
             Text(tr("Votre service aujourd’hui","Your service today"),style=MaterialTheme.typography.titleLarge)
             Text(when{
                 activeFocus=="service"->tr("Retrouvez vos tables et les demandes des clients.","Find your tables and customer requests.")
