@@ -161,7 +161,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         assignedCourier->listOf("home","missions","attendance","notifications")
         else->listOf("home","attendance","notifications","planning")
     }
-    val primary=priority.filter{it!="profile"}.mapNotNull{id->destinations.firstOrNull{it.id==id}}
+    val primary=priority.filter{it!="profile"}.distinct().mapNotNull{id->destinations.firstOrNull{it.id==id}}.take(4)
     val secondary=destinations.filter{d->d.id!="profile"&&primary.none{it.id==d.id}}
     Card(colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer),modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
@@ -198,6 +198,10 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         "home"->{
             Text(tr("Votre service aujourd’hui","Your service today"),style=MaterialTheme.typography.titleLarge)
             Text(when{
+                activeFocus=="service"->tr("Retrouvez vos tables et les demandes des clients.","Find your tables and customer requests.")
+                activeFocus=="cash"->tr("Retrouvez les encaissements et additions.","Find payments and bills.")
+                activeFocus=="stations"->tr("Suivez les préparations de vos postes.","Follow your assigned stations.")
+                activeFocus=="missions"->tr("Retrouvez vos missions attribuées.","Find your assigned deliveries.")
                 canManage->tr("Pilotez votre activité et votre équipe.","Manage your business and team.")
                 canServe&&canCash->tr("Suivez le service et les encaissements.","Follow service and payments.")
                 canServe->tr("Retrouvez vos tables et les demandes des clients.","Find your tables and customer requests.")
@@ -207,9 +211,26 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 assignedCourier->tr("Retrouvez vos missions attribuées.","Find your assigned deliveries.")
                 else->tr("Consultez vos informations et tâches attribuées.","Find your information and assigned tasks.")
             })
-            primary.filter{it.id!="home"&&it.id!="profile"}.take(3).forEach{d->
-                OutlinedCard(onClick=d.action,modifier=Modifier.fillMaxWidth()){
-                    Column(Modifier.padding(16.dp)){Text(d.label,style=MaterialTheme.typography.titleMedium)}
+            // Bento hierarchy, driven only by already authorized destinations.
+            val essentials=primary.filter{it.id!="home"&&it.id!="profile"}.take(3)
+            essentials.firstOrNull()?.let{d->
+                Card(onClick=d.action,modifier=Modifier.fillMaxWidth().heightIn(min=96.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)){
+                    Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+                        Text(tr("À portée de main","At your fingertips"),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
+                        Text(d.label,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+                    }
+                }
+            }
+            BoxWithConstraints(Modifier.fillMaxWidth()){
+                val remaining=essentials.drop(1)
+                if(maxWidth<320.dp){
+                    Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+                        remaining.forEach{d->OutlinedCard(onClick=d.action,modifier=Modifier.fillMaxWidth().heightIn(min=80.dp)){Column(Modifier.padding(16.dp)){Text(d.label,style=MaterialTheme.typography.titleMedium)}}}
+                    }
+                }else{
+                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                        remaining.forEach{d->OutlinedCard(onClick=d.action,modifier=Modifier.weight(1f).heightIn(min=96.dp)){Column(Modifier.padding(16.dp)){Text(d.label,style=MaterialTheme.typography.titleMedium)}}}
+                    }
                 }
             }
         }
