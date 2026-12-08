@@ -6,6 +6,7 @@ on:
       - 'apps/web/zipple/**'
       - 'apps/android/zipple/**'
       - 'docs/apps/zipple/n2-n5/refonte-own-preferences*'
+      - 'docs/apps/zipple/n2-n5/refonte-experience-context*'
       - 'docs/apps/zipple/n2-n5/refonte-table-collaboration*'
       - 'docs/apps/zipple/n2-n5/refonte-collaboration-settlement*'
       - 'docs/apps/zipple/n2-n5/refonte-collaboration-admission*'
@@ -197,3 +198,9 @@ jobs:
           export PGDATABASE=zipple_collab_cash
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-recovery.sql
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-recovery.test.sql
+
+      - name: Independent professional context and role scope
+        run: |
+          export PGDATABASE=zipple_collab_cash
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-experience-context.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-experience-context.test.sql
