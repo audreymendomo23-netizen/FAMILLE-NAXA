@@ -33,7 +33,11 @@ begin
  acc:=naxa_control_private.ns_v2_context(p_actor,p_session,p_req,p_user,p_org,p_native);
  if acc is null then return null;end if;
  select * into prior from naxa_control_private.ns_v2_pending_issue where request_id=p_req;
- if found then return null;end if;
+ if found then
+  -- Safe retry only before a code has been issued. The original alias is retained.
+  if prior.code_digest is not null or prior.user_id<>p_user or prior.account_id<>acc or prior.org_id<>p_org or prior.native_login<>p_native then return null;end if;
+  return jsonb_build_object('app','naxa-services','status','onboarding_required','activation_state','pending','central_user_id',p_user,'provision_id',p_req,'organization_id',p_org,'native_login',p_native,'native_account_id',acc,'identifier',prior.identifier);
+ end if;
  if exists(select 1 from naxa_control_private.client_login_aliases where app_code='naxa_services' and user_id=p_user) then return null;end if;
  for i in 1..999999 loop
  v:='NS-'||p_stem||case when i=1 then '' else i::text end;
@@ -55,4 +59,33 @@ begin
  return found;
 end $ns$;
 revoke all on function naxa_control_private.ns_v2_context(uuid,uuid,uuid,uuid,uuid,text),naxa_control_private.ns_v2_prepare(uuid,uuid,uuid,uuid,uuid,text,text),naxa_control_private.ns_v2_issue_bound(uuid,uuid,uuid,uuid,uuid,text,uuid,text,text) from public,anon,authenticated,service_role;
+-- Both native and historical alias writers share the namespace lock.
+-- The private reservation must stay invisible to the historical login resolver.
+create or replace function naxa_control_private.ns_login_alias_collision_guard()
+returns trigger language plpgsql security definer set search_path=pg_catalog as $ns$
+begin
+ perform pg_advisory_xact_lock(hashtextextended('control-public-login:naxa_services',0));
+ if exists(select 1 from naxa_control_private.client_login_aliases a where a.app_code='naxa_services' and a.public_login=upper(new.login_id))
+ or exists(select 1 from naxa_control_private.ns_v2_pending_issue p where p.identifier=upper(new.login_id)) then
+ raise exception 'NS_LOGIN_NAMESPACE_COLLISION' using errcode='23505';
+ end if;
+ return new;
+end $ns$;
+create trigger ns_v2_promoter_namespace_guard before insert or update of login_id on ns_control_private.promoter_requests
+for each row execute function naxa_control_private.ns_login_alias_collision_guard();
+create function naxa_control_private.ns_v2_legacy_alias_guard()
+returns trigger language plpgsql security definer set search_path=pg_catalog as $ns$
+begin
+ if new.app_code='naxa_services' then
+ perform pg_advisory_xact_lock(hashtextextended('control-public-login:naxa_services',0));
+ if exists(select 1 from naxa_control_private.ns_v2_pending_issue p where p.identifier=new.public_login or p.user_id=new.user_id or p.native_login=new.native_login) then
+ raise exception 'NS_V2_ALIAS_RESERVED' using errcode='23505';
+ end if;
+ end if;
+ return new;
+end $ns$;
+create trigger ns_v2_legacy_alias_guard before insert or update of app_code,public_login,user_id,native_login on naxa_control_private.client_login_aliases
+for each row execute function naxa_control_private.ns_v2_legacy_alias_guard();
+revoke all on function naxa_control_private.ns_v2_legacy_alias_guard() from public,anon,authenticated,service_role;
+
 commit;
