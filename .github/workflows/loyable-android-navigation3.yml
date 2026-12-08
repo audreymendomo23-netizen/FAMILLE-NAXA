@@ -118,33 +118,7 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: |
-            adb reverse tcp:4444 tcp:4444
-            result=0
-            bash docs/loyable/qualification/n1-auth/run-native-journeys.sh || result=$?
-            mkdir -p living-evidence
-            adb pull /sdcard/Download/loyable-theme-motion.mp4 living-evidence/loyable-theme-motion.mp4 || result=1
-            if test -s living-evidence/loyable-theme-motion.mp4; then
-              if command -v ffprobe >/dev/null 2>&1; then
-                ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames:format=duration -of json living-evidence/loyable-theme-motion.mp4 > living-evidence/theme-motion-metadata.json || result=1
-                python3 -c 'import json; d=json.load(open("living-evidence/theme-motion-metadata.json")); s=d["streams"][0]; assert s["width"]>0 and s["height"]>0 and float(d["format"]["duration"])>=4, d' || result=1
-              else
-                echo "Missing ffprobe: video not qualified"
-                result=1
-              fi
-            else
-              result=1
-            fi
-            for name in login-owner.png login-day.png login-night.png dashboard-owner.png dashboard-tenant.png subscription-offers.png subscription-payment.png tenant-home.png tenant-rent.png tenant-services.png tenant-account.png; do
-              file=$(find apps/android/loyable/build/outputs/connected_android_test_additional_output -type f -name "$name" -print -quit 2>/dev/null || true)
-              if test -n "$file" && test -s "$file"; then
-                cp "$file" "living-evidence/$name" || result=1
-              else
-                echo "Missing required evidence: $name"
-                result=1
-              fi
-            done
-            exit "$result"
+          script: bash docs/loyable/qualification/n1-auth/run-navigation3-evidence.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
