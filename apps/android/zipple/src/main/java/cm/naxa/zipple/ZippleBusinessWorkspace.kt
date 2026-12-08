@@ -1,5 +1,7 @@
 package cm.naxa.zipple
-import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.flow.collect
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
@@ -173,7 +175,12 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val allowedIds=destinations.map{it.id}
     LaunchedEffect(tab,allowedIds){if(tab !in allowedIds)navigate("home")}
     LaunchedEffect(supportRequest){if(supportRequest>0&&"tickets" in allowedIds)navigate("tickets")}
-    BackHandler(enabled=!drawerState.isOpen&&tab!="home"){navigate("home")}
+    var backProgress by remember(session.member,site,tab){mutableFloatStateOf(0f)}
+    PredictiveBackHandler(enabled=!drawerState.isOpen&&tab!="home"){ events ->
+        try { events.collect { event -> backProgress=event.progress.coerceIn(0f,1f) }; navigate("home") }
+        catch(c:CancellationException){throw c}
+        finally {backProgress=0f}
+    }
     ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=drawerState.isOpen,drawerContent={
         ModalDrawerSheet(windowInsets=WindowInsets(0,0,0,0)){
             Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
@@ -202,7 +209,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             floatingActionButton={if(onHelp!=null)SmallFloatingActionButton(onClick=onHelp){Text(tr("Aide","Help"),modifier=Modifier.padding(horizontal=8.dp))}}
         ){insets->
             val workspaceScroll=remember(tab,session.member,site){androidx.compose.foundation.ScrollState(0)}
-            Column(Modifier.fillMaxSize().padding(insets).verticalScroll(workspaceScroll).padding(horizontal=12.dp).padding(bottom=if(onHelp!=null)80.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+            Column(Modifier.fillMaxSize().padding(insets).graphicsLayer { alpha=1f-0.15f*backProgress;scaleX=1f-0.035f*backProgress;scaleY=scaleX }.verticalScroll(workspaceScroll).padding(horizontal=12.dp).padding(bottom=if(onHelp!=null)80.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Card(colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer),modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             if(tab=="home")Image(painterResource(zippleHeroPhoto()),null,Modifier.fillMaxWidth().heightIn(min=84.dp,max=144.dp).aspectRatio(3f).clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)),contentScale=ContentScale.Crop)
