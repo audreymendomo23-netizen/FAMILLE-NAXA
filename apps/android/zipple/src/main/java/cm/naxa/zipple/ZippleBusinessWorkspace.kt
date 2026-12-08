@@ -284,6 +284,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 Button(enabled=canCashWrite&&opening.toLongOrNull()?.let{it in 0..2147483647L}==true,onClick={run{api.call(session,site,"cash_open",JSONObject().put("opening_xaf",opening.toLong()));load()}}){Text(tr("Ouvrir la caisse","Open cash session"))}
             }else{
                 Text(tr("Caisse ouverte","Cash session open"))
+                if(collaborationCandidate&&canCash)key(session.member,site,session.token){ZippleCollaborativeCash(api,session,site,snapshot?.rows("tables").orEmpty(),cash,en,canCashWrite){load()}}
                 Text(tr("Règlement déjà reçu, aucun débit API.","Payment already received, no API charge."))
                 listOf("cash","mtn_momo","orange_money","bank","card").forEach{method->OutlinedButton(enabled=canCashWrite,onClick={cashMethod=method;cashRef=""}){Text((if(cashMethod==method)"✓ " else "")+method)}}
                 if(cashMethod!="cash")OutlinedTextField(cashRef,{cashRef=it.take(160)},label={Text(tr("Référence","Reference"))})
