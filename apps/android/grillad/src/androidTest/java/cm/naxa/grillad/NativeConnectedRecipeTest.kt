@@ -206,12 +206,14 @@ class NativeConnectedRecipeTest {
   waitFont(originalFont.toFloatOrNull()?:1f)
   stage("WORKSPACE_ADAPTIVE_PASS")
   val api=ConnectedApi(BuildConfig.GRILLAD_API_URL,BuildConfig.GRILLAD_PUBLIC_KEY)
+  // One real UI installation + one API installation per account. Logout does not free a device slot.
+  val apiInstallations=listOf("owner","manager","seller").associateWith{id()}
   val org="d2000000-0000-0000-0000-000000000001";val site="d3000000-0000-0000-0000-000000000001";val other="d3000000-0000-0000-0000-000000000002"
   runBlocking {
    val sessions=mutableMapOf<String,JSONObject>()
    try{
     for(role in listOf("owner","manager","seller")){
-     val a=accounts.getJSONObject(role);val s=api.call(obj("action" to "login","phone" to a.getString("phone"),"password" to a.getString("password"),"installation" to id(),"platform" to "android")) as JSONObject
+     val a=accounts.getJSONObject(role);val s=api.call(obj("action" to "login","phone" to a.getString("phone"),"password" to a.getString("password"),"installation" to apiInstallations.getValue(role),"platform" to "android")) as JSONObject
      assertEquals(a.getString("id"),s.getString("user_id"));assertTrue(rows(s.getJSONArray("sites")).any{it.optString("site")==site&&it.optString("role")==role});assertEquals(role=="owner",rows(s.getJSONArray("sites")).any{it.optString("site")==other});sessions[role]=s
     }
     suspend fun call(role:String,b:JSONObject)=api.call(b,sessions.getValue(role).getString("access"))
@@ -282,8 +284,8 @@ class NativeConnectedRecipeTest {
   ui.waitUntil(60000){GrilladUncertainJournal(context).count(user)==0}
   runBlocking {
    val owner=accounts.getJSONObject("owner")
-   val session=api.call(obj("action" to "login","phone" to owner.getString("phone"),"password" to owner.getString("password"),"installation" to id(),"platform" to "android")) as JSONObject
-   try{val final=api.call(obj("action" to "snapshot","org" to org,"site" to site,"from" to dayKey(),"to" to dayKey()),session.getString("access")) as JSONObject;assertEquals(3000L,final.getJSONObject("finance").getLong("ca"))}
+   val session=api.call(obj("action" to "login","phone" to owner.getString("phone"),"password" to owner.getString("password"),"installation" to apiInstallations.getValue("owner"),"platform" to "android")) as JSONObject
+   try{assertEquals(owner.getString("id"),session.getString("user_id"));val final=api.call(obj("action" to "snapshot","org" to org,"site" to site,"from" to dayKey(),"to" to dayKey()),session.getString("access")) as JSONObject;assertEquals(3000L,final.getJSONObject("finance").getLong("ca"));stage("REGISTERED_DEVICE_REUSE_PASS")}
    finally{api.call(obj("action" to "logout"),session.getString("access"))}
   }
   stage("OFFLINE_UI_SYNC_PASS")
