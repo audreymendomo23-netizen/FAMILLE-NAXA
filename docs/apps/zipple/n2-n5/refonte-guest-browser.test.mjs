@@ -50,4 +50,22 @@ try{
    console.log("ZIPPLE_QR_DEMO_BROWSER_PASS width="+width);
   }finally{await context.close()}
  }
+ // Separate real service-worker rehearsal: cached shell only, no false claim of durable business state.
+ const pwa=await browser.newContext({viewport:{width:360,height:800},serviceWorkers:"allow",reducedMotion:"reduce"});
+ try{
+  const page=await pwa.newPage();
+  await page.goto(base+"/#demo=table");
+  await page.getByRole("button",{name:"Voir la carte",exact:true}).waitFor();
+  await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  const cached=await page.evaluate(async()=>{const keys=await caches.keys();return (await Promise.all(keys.filter(k=>k.startsWith("zipple-shell-")).map(async k=>(await (await caches.open(k)).keys()).map(r=>new URL(r.url).pathname)))).flat()});
+  assert.ok(cached.includes("/"));assert.ok(cached.some(p=>p.startsWith("/assets/")));
+  assert.ok(cached.every(p=>!/^\/(api|session|gateway|zipple-business)(\/|$)/.test(p)));
+  await pwa.setOffline(true);
+  await page.reload();
+  await page.getByRole("button",{name:"Voir la carte",exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  await page.screenshot({path:"zipple-browser-proof/offline-pwa-shell.png",fullPage:true});
+  console.log("ZIPPLE_PWA_CACHED_SHELL_OFFLINE_PASS");
+ }finally{await pwa.close()}
 }finally{await browser.close()}

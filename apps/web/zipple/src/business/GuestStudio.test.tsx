@@ -312,3 +312,22 @@ test("Android bounded drawer and bottom navigation preserve site and account con
  assert.match(native,/accountControls\(\)/);
  assert.match(native,/BackHandler\(enabled=!drawerState.isOpen&&tab!="home"\)/);
 });
+
+import {ActivityChoice,ActivityGate,localExperienceCandidate,verifiedActivity} from "./ActivityGate";
+test("activity preference never creates a role or activates hosted candidate",()=>{
+ const restaurant={configured:true,space:"restaurant",role:"staff",business_access:true};
+ assert.equal(verifiedActivity(restaurant,"staff"),"restaurant");
+ assert.equal(verifiedActivity({...restaurant,space:"snack_bar"},"staff"),"snack_bar");
+ assert.equal(verifiedActivity(restaurant,"manager"),null);
+ assert.equal(verifiedActivity({...restaurant,space:"bar"},"staff"),null);
+ assert.equal(verifiedActivity({configured:false,space:null,role:"staff"},"staff"),null);
+ assert.equal(verifiedActivity({configured:false,space:null,role:"promoteur"},"promoteur"),"unconfigured");
+ assert.equal(localExperienceCandidate("https://localhost:54321/zipple-business",true,"true"),true);
+ for(const base of ["https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business","https://localhost.evil.test:54321/zipple-business"])assert.equal(localExperienceCandidate(base,true,"true"),false);
+ assert.equal(localExperienceCandidate("https://localhost:54321/zipple-business",false,"true"),false);
+ const html=renderToStaticMarkup(<ActivityChoice value={null} onChange={()=>{}} en={false}/>);
+ assert.match(html,/Restaurant-Bar/);assert.match(html,/Snack-Bar/);
+ const args={base:"",token:"test",site:"test",role:"staff",online:true,activity:null,onActivity:()=>{},en:false};
+ assert.doesNotMatch(renderToStaticMarkup(<ActivityGate {...args} enabled={true}><p>PROTECTED_WORKSPACE</p></ActivityGate>),/PROTECTED_WORKSPACE/);
+ assert.match(renderToStaticMarkup(<ActivityGate {...args} enabled={false}><p>PROTECTED_WORKSPACE</p></ActivityGate>),/PROTECTED_WORKSPACE/);
+});
