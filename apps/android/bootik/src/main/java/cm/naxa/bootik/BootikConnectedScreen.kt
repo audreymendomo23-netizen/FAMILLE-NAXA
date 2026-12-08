@@ -87,7 +87,7 @@ import org.json.JSONObject
  TextButton(enabled=!busy,onClick=onBack){Text("Brouillons locaux")}
  }else if(current.requirePasswordChange||changing){
  Text("Changer le mot de passe")
- Text("8 à 64 caractères, majuscule, minuscule et chiffre ; les sessions seront révoquées.")
+ Text("8 à 64 caractères, sans composition imposée (72 octets maximum) ; les sessions seront révoquées.")
  OutlinedTextField(currentPw,{currentPw=it},label={Text("Mot de passe actuel")},visualTransformation=PasswordVisualTransformation(),enabled=!busy)
  OutlinedTextField(newPw,{newPw=it},label={Text("Nouveau mot de passe")},visualTransformation=PasswordVisualTransformation(),enabled=!busy)
  OutlinedTextField(confirmPw,{confirmPw=it},label={Text("Confirmer le nouveau mot de passe")},visualTransformation=PasswordVisualTransformation(),enabled=!busy)

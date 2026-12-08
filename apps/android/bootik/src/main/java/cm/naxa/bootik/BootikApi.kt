@@ -9,10 +9,10 @@ import org.json.JSONObject
 data class BootikSite(val id:String,val name:String)
 data class BootikSession(val token:String,val member:String,val organization:String,val role:String,val sites:List<BootikSite>,val expiresAt:Long,val refreshToken:String?=null,val requirePasswordChange:Boolean=false,val serverNow:Long=0,val offlineUntil:Long=expiresAt,val observedWall:Long=0,val observedElapsed:Long=0,val scopeStamp:String="legacy",val functionCode:String?=null) {
  private fun lease(now:Long,offline:Boolean):Boolean{if(serverNow==0L)return expiresAt>now;val elapsed=android.os.SystemClock.elapsedRealtime()-observedElapsed;return elapsed>=0&&now+5000>=observedWall+elapsed&&serverNow+elapsed<minOf(expiresAt,if(offline)offlineUntil else expiresAt)}
- fun permits(site:String,now:Long=System.currentTimeMillis())=lease(now,false)&&sites.any{it.id==site}
- fun permitsOffline(site:String,now:Long=System.currentTimeMillis())=lease(now,true)&&sites.any{it.id==site}
+ fun permits(site:String,now:Long=System.currentTimeMillis())=!requirePasswordChange&&lease(now,false)&&sites.any{it.id==site}
+ fun permitsOffline(site:String,now:Long=System.currentTimeMillis())=!requirePasswordChange&&lease(now,true)&&sites.any{it.id==site}
 }
-fun validBootikPassword(value:String):Boolean = value.codePointCount(0,value.length) in 8..64 && value.toByteArray(Charsets.UTF_8).size<=72 && value.any{it in 'a'..'z'} && value.any{it in 'A'..'Z'} && value.any{it in '0'..'9'}
+fun validBootikPassword(value:String):Boolean = value.codePointCount(0,value.length) in 8..64 && value.toByteArray(Charsets.UTF_8).size<=72 && value.any{!it.toString().matches(Regex("[\\u0009-\\u000D\\u0020\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"))}
 object BootikAccess {
  fun valid(app:String,member:String,org:String,role:String,sites:List<String>,expiry:Long,now:Long)=
  app=="BOOTIK" && member.isNotBlank() && org.isNotBlank() && role in setOf("promoteur","manager","staff") && sites.isNotEmpty() && sites.all{it.isNotBlank()} && sites.distinct().size==sites.size && expiry>now
@@ -43,6 +43,7 @@ class BootikApi(private val endpoint:String,private val installationId:String=ja
   val member=j.getString("member_id");val org=j.getString("organization_id");val role=j.getString("role");val expires=j.getLong("expires_at");val token=j.getString("access_token")
   require(BootikAccess.valid(j.getString("app_id"),member,org,role,list.map{it.id},expires,System.currentTimeMillis())&&token.length>=20)
   val serverNow=j.getLong("server_now");val offlineUntil=j.getLong("offline_until");val stamp=j.getString("scope_stamp");require(serverNow<expires&&offlineUntil in serverNow..expires&&stamp.matches(Regex("[0-9a-f]{32}")))
+  require(!j.optBoolean("require_password_change",false)||j.isNull("refresh_token"))
   return BootikSession(token,member,org,role,list,expires,j.optString("refresh_token").takeIf{it.length>=20},j.optBoolean("require_password_change",false),serverNow,offlineUntil,System.currentTimeMillis(),android.os.SystemClock.elapsedRealtime(),stamp,j.optString("function_code").takeIf{role!="promoteur"&&BootikAccountCatalog.nativeFunctions.any{f->f.first==it}})
  }
  suspend fun onboarding(session:BootikSession)=request("onboarding-state",JSONObject(),session.token)

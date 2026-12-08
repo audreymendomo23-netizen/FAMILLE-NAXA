@@ -136,3 +136,15 @@ test('C01 P2 ledger reconciles exact posted amounts and refuses imbalance, parti
  assert.equal(summarizeLedger([rows[0],{site:'b',result:null}],['a','b'],'retailer',7),null);
  assert.equal(summarizeLedger(rows,['a','c'],'retailer',7),null);
 });
+
+test('C02 P1: Family V2 password policy matches server and Web; provisional sessions cannot access ERP or offline',async()=>{
+ const web=await import('../../apps/web/bootik/src/session.mjs');const server=await import('../../apps/server/bootik/service.mjs');
+ for(const [v,valid] of [['abcdefgh',true],['12345678',true],['é'.repeat(36),true],['é'.repeat(37),false],['a'.repeat(65),false],['1234567',false],['        ',false],['\uFEFF'.repeat(8),false]]){
+  assert.equal(web.validPersonalPasswordV2(v),valid);assert.equal(server.validPersonalPasswordV2(v),valid);
+ }
+ const provisional={...s,require_password_change:true};
+ assert.equal(web.permitsSite(provisional,'s'),false);assert.equal(web.permitsOffline(provisional,'s'),false);
+ let called=false;await assert.rejects(operation('https://example.test',provisional,'s','catalog',{},async()=>{called=true;throw Error('MUST_NOT_CALL')}));assert.equal(called,false);
+ const raw={...s,access_token:'x'.repeat(64),role:'staff',sites:[{id:'s',name:'Site'}],require_password_change:true,refresh_token:'y'.repeat(64)};
+ assert.throws(()=>web.parseSession(raw),{message:'INVALID_SETUP_SESSION'});
+});

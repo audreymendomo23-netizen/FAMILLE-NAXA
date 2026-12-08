@@ -6,6 +6,8 @@ const derive=promisify(scrypt), digest=t=>createHash('sha256').update(t).digest(
 export async function verifier(password,salt){return (await derive(password,Buffer.from(salt,'hex'),64)).toString('hex')}
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const validId=x=>typeof x==='string'&&uuid.test(x);
+// Same personal-password rule as the Family Identity V2 candidate (3632bdbafc); legacy setup transport is unchanged.
+export const validPersonalPasswordV2=value=>typeof value==='string'&&Array.from(value).length>=8&&Array.from(value).length<=64&&new TextEncoder().encode(value).length<=72&&/\S/u.test(value);
 const allowed=new Set(['retailer','distributor']);
 const plans=new Set(['access','premium']);
 const kinds=new Set(['ticket','camera','alert','audio','video','screen']);
@@ -57,7 +59,7 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
  async function sites(s){return (await query('select l.id,l.display_name as name from bootik.bk_member_sites ms join bootik.bk_locations l on l.id=ms.location_id and l.organization_id=ms.organization_id and l.app_id=ms.app_id where ms.organization_id=$1 and ms.app_id=$2 and ms.user_id=$3 and (ms.valid_from is null or ms.valid_from<=now()) and (ms.valid_until is null or ms.valid_until>now()) order by l.id',[s.organization_id,s.app_id,s.user_id])).rows}
  async function lease(s,expiresAt){
   const row=await first("select bootik.bk_scope_stamp($1,$2,$3) as scope_stamp,(select function_code from bootik.bk_member_functions where organization_id=$1 and app_id=$2 and user_id=$3) as function_code,(extract(epoch from clock_timestamp())*1000)::bigint as server_now,coalesce((select offline_minutes from bootik.bk_security_settings where organization_id=$1 and app_id=$2),15) as offline_minutes,(select (extract(epoch from min(valid_until))*1000)::bigint from bootik.bk_member_sites where organization_id=$1 and app_id=$2 and user_id=$3 and (valid_from is null or valid_from<=now()) and valid_until>now()) as assignment_end",[s.organization_id,s.app_id,s.user_id]);
-  if(!row?.scope_stamp)throw Error('BOOTIK_SCOPE_DENIED');const server_now=Number(row.server_now);return {scope_stamp:row.scope_stamp,function_code:row.function_code??null,server_now,offline_until:Math.min(new Date(expiresAt).getTime(),server_now+Number(row.offline_minutes)*60000,row.assignment_end===null?Infinity:Number(row.assignment_end))};
+  if(!row?.scope_stamp)throw Error('BOOTIK_SCOPE_DENIED');const server_now=Number(row.server_now);return {scope_stamp:row.scope_stamp,function_code:row.function_code??null,server_now,offline_until:s.requires_change?server_now:Math.max(server_now,Math.min(new Date(expiresAt).getTime(),server_now+Number(row.offline_minutes)*60000,row.assignment_end===null?Infinity:Number(row.assignment_end)))};
  }
  async function identity(token){
   if(typeof token!=='string'||!/^[0-9a-f]{64}$/.test(token))return null;
@@ -125,7 +127,7 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
   }
   const s=await identity(token);if(!s)return reject(401);
   if(route==='change-password'){
-   if(!securityDb)return reject(503);if(typeof body.current_password!=='string'||body.current_password.length<1||body.current_password.length>256||typeof body.new_password!=='string'||body.new_password.length<12||body.new_password.length>128||body.new_password===body.current_password)return reject();
+   if(!securityDb)return reject(503);if(typeof body.current_password!=='string'||body.current_password.length<1||body.current_password.length>256||!validPersonalPasswordV2(body.new_password)||body.new_password===body.current_password)return reject();
    const row=await first('select c.salt_hex,c.verifier_hex,coalesce(pc.version,0) as version from bootik.bk_credentials c left join bootik.bk_password_controls pc using(organization_id,app_id,user_id) where c.organization_id=$1 and c.app_id=$2 and c.user_id=$3',[s.organization_id,s.app_id,s.user_id]);if(!row||!timingSafeEqual(Buffer.from(await verifier(body.current_password,row.salt_hex),'hex'),Buffer.from(row.verifier_hex,'hex')))return reject(401);
    const salt=randomBytes(16).toString('hex');const result=await securityDb.query('select bootik.bk_change_password($1,$2,$3,$4,$5,$6,$7) as changed',[s.organization_id,s.app_id,s.user_id,digest(token),row.version,salt,await verifier(body.new_password,salt)]);if(!result.rows[0]?.changed)return reject();return {status:204,body:{}};
   }
