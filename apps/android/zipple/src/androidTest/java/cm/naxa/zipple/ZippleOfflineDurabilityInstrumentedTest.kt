@@ -7,19 +7,24 @@ import org.junit.Test
 import java.util.UUID
 
 class ZippleOfflineDurabilityInstrumentedTest {
- @Test fun queueSurvivesDatabaseCloseAndReopenWithScopedConflictGate()=runBlocking {
+ // Room 2.8 RoomDatabase is not a java.io.Closeable. Explicitly close it
+ // on success, assertion failure and cancellation, including migration tests.
+ private suspend fun withDb(db:OfflineQueueDb,block:suspend (OfflineQueueDb)->Unit){
+  try{block(db)}finally{db.close()}
+ }
+ @Test fun queueSurvivesDatabaseCloseAndReopenWithScopedConflictGate():Unit=runBlocking {
   val context=InstrumentationRegistry.getInstrumentation().targetContext
   val name="zipple-test-"+UUID.randomUUID()+".db"
   fun open()=Room.databaseBuilder(context,OfflineQueueDb::class.java,name).addMigrations(OfflineQueueDb.MIGRATION_1_2).build()
   val event=OfflineEvent(eventId="event-a",organizationId="org",memberId="member",siteId="a",aggregateType="erp_produce",payloadJson="""{"item_id":"item","servings":1,"expected_version":1}""",deviceSequence=1,createdAtEpochMs=1)
   try{
-   open().use{db->
+   withDb(open()){db->
     assertTrue(db.events().enqueue(event));assertFalse(db.events().enqueue(event))
     assertTrue(db.events().applyReceipt(event.eventId,"org","member","a","conflict"))
     assertTrue(runCatching{db.events().enqueue(event.copy(eventId="blocked"))}.isFailure)
     assertTrue(db.events().enqueue(event.copy(eventId="other",siteId="b")))
    }
-   open().use{db->
+   withDb(open()){db->
     assertEquals(1,db.events().blocked("org","member","a"))
     assertEquals(1,db.events().queued("org","member","b").size)
     assertTrue(db.events().queued("org","foreign","b").isEmpty())
@@ -51,7 +56,7 @@ class ZippleOfflineDurabilityInstrumentedTest {
    assertTrue(runCatching{ZippleOrderDraftPolicy.decode(ZippleOrderDraftPolicy.encode(row).replace("\"version\":1","\"token\":\"secret\",\"version\":1"),now)}.isFailure)
   }finally{vault.clearOrderDraft(scope)}
  }
- @Test fun syntheticV1RowsAreQuarantinedWithoutDestruction()=runBlocking {
+ @Test fun syntheticV1RowsAreQuarantinedWithoutDestruction():Unit=runBlocking {
   val context=InstrumentationRegistry.getInstrumentation().targetContext
   val name="zipple-legacy-"+UUID.randomUUID()+".db"
   try{
@@ -60,7 +65,7 @@ class ZippleOfflineDurabilityInstrumentedTest {
     legacy.execSQL("INSERT INTO offline_events VALUES ('legacy-id','{}','queued')")
     legacy.version=1
    }
-   Room.databaseBuilder(context,OfflineQueueDb::class.java,name).addMigrations(OfflineQueueDb.MIGRATION_1_2).build().use{db->
+   withDb(Room.databaseBuilder(context,OfflineQueueDb::class.java,name).addMigrations(OfflineQueueDb.MIGRATION_1_2).build()){db->
     assertTrue(db.events().queued("org","member","site").isEmpty())
     db.openHelper.readableDatabase.query("SELECT eventId,state FROM offline_events_unscoped_legacy").use{cursor->
      assertTrue(cursor.moveToFirst());assertEquals("legacy-id",cursor.getString(0));assertEquals("queued",cursor.getString(1));assertFalse(cursor.moveToNext())

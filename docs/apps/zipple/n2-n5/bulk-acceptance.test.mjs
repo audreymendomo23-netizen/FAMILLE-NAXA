@@ -37,11 +37,18 @@ partial("B6-013",async()=>{
  const response={ok:true,type:"basic",clone(){return this}};
  const cache={match:async()=>undefined,put:async(...a)=>writes.push(a)};
  const source=readFileSync(new URL("../../../../apps/web/zipple/public/sw.js",import.meta.url),"utf8");
- vm.runInNewContext(source,{URL,Response,self:{location:{origin:"https://zipple.test"},clients:{claim:async()=>{}},addEventListener:(k,fn)=>handlers[k]=fn},caches:{open:async()=>cache,keys:async()=>["zipple-shell-v5","zipple-shell-v6","zipple-shell-v7","other-app"],delete:async k=>deletes.push(k)},fetch:async r=>{fetches.push(r);return response}});
- let task;handlers.activate({waitUntil:p=>task=p});await task;assert.deepEqual(deletes,["zipple-shell-v5","zipple-shell-v6"]);
+ const current=source.match(/const CACHE="(zipple-shell-v\d+)";/)?.[1];
+ assert.ok(current,"ZIPPLE versioned shell cache");
+ assert.ok(Number(current.match(/\d+$/)[0])>=8,"offline precache revision cannot regress");
+ const previous=["zipple-shell-v5","zipple-shell-v6","zipple-shell-v7",`zipple-shell-v${Number(current.match(/\d+$/)[0])-1}`];
+ const obsolete=[...new Set(previous)].filter(k=>k!==current),other="other-app";
+ const keys=[...obsolete,current,other],opened=[];
+ vm.runInNewContext(source,{URL,Response,self:{location:{origin:"https://zipple.test"},clients:{claim:async()=>{}},addEventListener:(k,fn)=>handlers[k]=fn},caches:{open:async k=>{opened.push(k);return cache},keys:async()=>keys,delete:async k=>deletes.push(k)},fetch:async r=>{fetches.push(r);return response}});
+ let task;handlers.activate({waitUntil:p=>task=p});await task;
+ assert.deepEqual(deletes,obsolete);assert.ok(!deletes.includes(current));assert.ok(!deletes.includes(other));
  const invoke=(path,method="GET",headers={},mode="cors")=>{let result;handlers.fetch({request:{url:"https://zipple.test"+path,method,headers:{has:k=>Object.hasOwn(headers,k)},mode},respondWith:p=>result=p});return result};
  for(const [path,method,headers] of [["/gateway/login","GET",{}],["/zipple-business/snapshot","GET",{}],["/api/private","GET",{}],["/session/refresh","GET",{}],["/assets/private.js","GET",{authorization:"fixture"}],["/assets/main.js","POST",{}],["/assets/main.js","GET",{range:"fixture"}]])assert.equal(invoke(path,method,headers),undefined);
- assert.equal(await invoke("/assets/unlisted.js?private=fixture"),response);assert.equal(writes.length,0);assert.equal(fetches.length,1);
+ assert.equal(await invoke("/assets/unlisted.js?private=fixture"),response);assert.equal(writes.length,0);assert.equal(fetches.length,1);assert.deepEqual(opened,[current]);
 });
 
 import {spawnSync} from "node:child_process";

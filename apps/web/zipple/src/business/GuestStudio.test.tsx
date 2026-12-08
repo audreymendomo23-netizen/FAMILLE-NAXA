@@ -162,11 +162,14 @@ test("station and attendance routes cannot be swallowed by the sales snapshot pr
 test("native role controls use scoped cashier/order grants without relaxing manager operations",()=>{
  const source=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleBusinessWorkspace.kt","utf8");
  assert.match(source,/val canCashWrite=canCash&&snapshot/);
- assert.match(source,/val canOrderWrite=\(canServe\|\|canCash\)&&snapshot/);
+ // Offline draft editing and remote submission have different rights/freshness gates.
+ assert.match(source,/val canOrderDraft=\(canServe\|\|canCash\)&&snapshot\?\.optJSONObject\("mode"\)!=null&&!busy&&session\.permits\(site\)&&ZippleSyncSession\.current===session&&draftReady&&!draftUncertain/);
+ assert.match(source,/val canOrderWrite=canOrderDraft&&online&&snapshotVerified/);
  const cash=source.slice(source.indexOf('"cash"->{'),source.indexOf('"billing"->{'));
  assert.match(cash,/enabled=canCashWrite/);assert.doesNotMatch(cash,/enabled=canWrite/);
  const orders=source.slice(source.indexOf("val current=snapshot"));
- assert.match(orders,/enabled=canOrderWrite/);
+ assert.match(orders,/enabled=canOrderDraft&&count>0/);
+ assert.match(orders,/Button\(enabled=canOrderWrite&&selected\.isNotEmpty\(\)/);
  assert.match(source,/val canWrite=canManage/);
 });
 test("public menu filtering preserves every catalog item including sold-out and uncategorized items",()=>{
@@ -200,7 +203,8 @@ test("candidate QR explicitly preserves historical path and waits for server adm
  assert.doesNotMatch(html,/Commander pour tout le groupe/);
  const source=readRegressionSource("apps/web/zipple/src/business/GuestWorkspace.tsx","utf8");
  assert.match(source,/collaborationCandidate=false/);
- assert.match(source,/collaborationCandidate&&!demo&&menu\?\.channel==="table"/);
+ assert.match(source,/const collaboration=collaborationCandidate&&!demo&&!!guest&&menu\?\.channel==="table"/);
+ assert.match(source,/!pending&&!menuVerified/);
  assert.match(source,/collaboration&&!admittedOrder&&!pending/);
 });
 

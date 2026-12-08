@@ -28,3 +28,9 @@ Décision initiale : NO GO commercial jusqu'à vérification de chaque gate. Si 
 
 ## Levée des réserves P3 — contre-audit complémentaire
 - Le RPC historique group_pay pouvait contourner une intention de caisse durable en appelant directement zp_record_group_sale. Deux triggers candidats protègent les insertions de groupes : refus d'une intention concurrente/libérée ou mutée ; contrôle différé du lien de règlement au commit, pour qu'un ancien RPC ne puisse pas enregistrer les fonds sans journal. Recettes SQL et Edge renforcées, dont même ID et autre ID, aucun reçu sur refus. À valider sur stack réelle ; aucune migration hébergée.
+
+## Correction groupée des défauts observés le 08/12/2026
+- B6-013 : le SW v8 supprime v5/v6/v7. Fixture actualisée sans relâcher la sécurité : version active lue dans le source, plancher v8, anciens caches exacts, conservation du cache courant et autre application, ouverture du cache courant uniquement, zéro écriture runtime et refus cache privé.
+- Studio : assertions Android alignées sur le véritable découplage canOrderDraft / canOrderWrite (scope/session/draft incertain, online et snapshotVerified) ; QR exige désormais aussi une session guest effective et menu confirmé. Assertions de sécurité renforcées, pas retirées.
+- ALPHA Room 2.8 : remplacement des trois RoomDatabase.use par fermeture explicite try/finally via helper suspend typé Unit, aucune suppression de test ; SQLite/Cursor.use conservés. Les tests de durabilité et migration devront compiler et tourner en émulateur.
+- Aucun changement de comportement produit : corrections des tests et protocole seulement. Nouveau candidat exact déclenche les cinq workflows ensemble, aucun déploiement.
