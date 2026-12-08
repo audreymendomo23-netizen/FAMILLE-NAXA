@@ -27,7 +27,16 @@ begin
  begin perform public.zp_own_preferences(ta,b,'get');raise exception 'CROSS_SITE_ALLOWED';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  begin perform public.zp_own_preferences(ta,a,'put_photo','AAAA');raise exception 'BAD_IMAGE_ALLOWED';exception when others then if sqlerrm<>'INVALID_INPUT' then raise;end if;end;
  v:=public.zp_own_preferences(ta,a,'delete_photo');if v is distinct from '{"photo":null,"large_text":true}'::jsonb then raise exception 'DELETE_FAILED';end if;
+ v:=public.zp_own_history(ta,a);
+ if jsonb_array_length(v->'events')<>3 then raise exception 'HISTORY_COUNT';end if;
+ if (select count(distinct x->>'event') from jsonb_array_elements(v->'events')x)<>3 then raise exception 'HISTORY_TYPES';end if;
+ if exists(select 1 from jsonb_array_elements(v->'events')x where x ? 'photo' or x ? 'payload' or x ? 'member_id') then raise exception 'HISTORY_PRIVACY';end if;
+ perform public.zp_own_preferences(ta,a,'delete_photo');perform public.zp_own_preferences(ta,a,'set_accessibility',null,true);
+ if jsonb_array_length(public.zp_own_history(ta,a)->'events')<>3 then raise exception 'DUPLICATE_EVENTS';end if;
+ if jsonb_array_length(public.zp_own_history(tb,b)->'events')<>0 then raise exception 'HISTORY_LEAK';end if;
+ begin perform public.zp_own_history(ta,b);raise exception 'HISTORY_WRONG_SITE';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  update public.zp_sessions set revoked=true where access_hash=ta;
+ begin perform public.zp_own_history(ta,a);raise exception 'HISTORY_REVOKED';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  begin perform public.zp_own_preferences(ta,a,'get');raise exception 'REVOKED_SESSION_ALLOWED';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
 end$$;
 reset role;
