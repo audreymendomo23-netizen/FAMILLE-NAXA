@@ -61,5 +61,26 @@ try{
  assert.equal(await page.evaluate(async()=> (await globalThis.ZippleOfflineTest.blockedEvents("test-org","test-member","test-site")).length),1);
  assert.equal(await page.evaluate(async()=> (await globalThis.ZippleOfflineTest.pending("test-org","test-member","other")).length),1);
  evidence.indexedDb=result;
+ const replay=await page.evaluate(async()=>{
+  const q=globalThis.ZippleOfflineTest,scope={orgId:"replay-org",memberId:"member",siteId:"site"};
+  const e={...scope,eventId:"replay-1",sequence:1,aggregateType:"erp_produce",payload:'{"item_id":"item","servings":1,"expected_version":1}',state:"queued"};
+  const receipt=(x)=>({app_id:"ZIPPLE",event_id:x.eventId,organization_id:x.orgId,site_id:x.siteId,member_id:x.memberId,state:"acknowledged"});
+  await q.enqueue(e);let effects=0;const seen=new Set();const sent=[];
+  const server=async x=>{sent.push(x.eventId);if(!seen.has(x.eventId)){seen.add(x.eventId);effects++}return receipt(x)};
+  let failed=false;try{await q.flush(scope,async x=>{await server(x);throw Error("SIMULATED_LOST_RESPONSE")},()=>true)}catch{failed=true}
+  const retained=(await q.pending(scope.orgId,scope.memberId,scope.siteId)).length;
+  const retried=await q.flush(scope,server,()=>true);
+  const e2={...e,eventId:"replay-2",sequence:2};await q.enqueue(e2);
+  let authorized=true;await q.flush(scope,async x=>{const r=await server(x);authorized=false;return r},()=>authorized);
+  const revokedRetained=(await q.pending(scope.orgId,scope.memberId,scope.siteId)).length;
+  let rejected=false;try{await q.applyReceipt(e2,{...receipt(e2),member_id:"foreign"})}catch{rejected=true}
+  const e3={...e,eventId:"replay-3",sequence:3,siteId:"other"};await q.enqueue(e3);
+  const other={...scope,siteId:"other"};
+  let release,entered;const gate=new Promise(r=>release=r),started=new Promise(r=>entered=r);let concurrent=0;
+  const first=q.flush(other,async x=>{concurrent++;entered();await gate;return receipt(x)},()=>true);
+  await started;const second=await q.flush(other,async x=>{concurrent++;return receipt(x)},()=>true);release();
+  return {failed,retained,retried,sameId:sent[0]===sent[1],effectsBeforeRevocation:seen.has(e.eventId)&&sent.filter(id=>id===e.eventId).length===2,revokedRetained,rejected,concurrent,second,first:await first,effects};
+ });
+ assert.deepEqual(replay,{failed:true,retained:1,retried:1,sameId:true,effectsBeforeRevocation:true,revokedRetained:1,rejected:true,concurrent:1,second:0,first:1,effects:2});evidence.syntheticReplay=replay;
  await writeFile("zipple-offline-proof/result.json",JSON.stringify(evidence,null,2));
 }finally{await context.close();await browser.close()}
