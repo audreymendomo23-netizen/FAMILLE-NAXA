@@ -10,10 +10,10 @@ import org.json.JSONObject
  val t:(String,String)->String={a,b->if(en)b else a}
  val scope=rememberCoroutineScope()
  var expanded by remember{mutableStateOf(false)};var data by remember{mutableStateOf<JSONObject?>(null)}
- var guest by remember{mutableStateOf("")};var reason by remember{mutableStateOf("")};var attested by remember{mutableStateOf(false)};var busy by remember{mutableStateOf(false)};var notice by remember{mutableStateOf("")};var generation by remember{mutableIntStateOf(0)}
+ var guest by remember{mutableStateOf("")};var presented by remember{mutableStateOf("")};var reason by remember{mutableStateOf("")};var attested by remember{mutableStateOf(false)};var busy by remember{mutableStateOf(false)};var notice by remember{mutableStateOf("")};var generation by remember{mutableIntStateOf(0)}
  LaunchedEffect(enabled,tableSession){if(!enabled){generation++;data=null;guest="";reason="";attested=false;busy=false;notice=""}}
  fun run(revoke:Boolean=false){
-  if(!enabled||busy||revoke&&(guest.isBlank()||!attested||reason.trim().length<5))return
+  if(!enabled||busy||revoke&&(guest.isBlank()||!presented.trim().equals(guest,true)||!attested||reason.trim().length<5))return
   busy=true;notice="";val g=++generation
   scope.launch{
    try{
@@ -32,13 +32,14 @@ import org.json.JSONObject
    val revoked=!p.isNull("revoked_at")
    Text((if(p.optBoolean("organizer"))t("Organisateur","Organizer")else t("Participant","Participant"))+" · "+p.optLong("order_count")+" "+t("commandes","orders")+" · "+if(revoked)t("Accès retiré","Revoked")else if(expired)t("Accès expiré","Expired")else t("Accès actif","Active"))
    Text(p.optString("guest_id"))
-   if(!revoked&&!expired)OutlinedButton(enabled=enabled&&!busy,onClick={guest=p.optString("guest_id");reason="";attested=false}){Text(t("Sélectionner","Select"))}
+   if(!revoked&&!expired)OutlinedButton(enabled=enabled&&!busy,onClick={guest=p.optString("guest_id");presented="";reason="";attested=false}){Text(t("Sélectionner","Select"))}
   }
   if(guest.isNotBlank()&&rows.any{it.optString("guest_id")==guest&&it.isNull("revoked_at")}){
    Text(t("Participant sélectionné : ","Selected participant: ")+guest)
+   OutlinedTextField(presented,{presented=it.take(36);attested=false},enabled=enabled&&!busy,label={Text(t("Référence présentée par le participant","Reference shown by participant"))})
    OutlinedTextField(reason,{reason=it.take(500)},enabled=enabled&&!busy,label={Text(t("Motif du retrait","Reason for revocation"))})
    Row{Checkbox(checked=attested,onCheckedChange={attested=it},enabled=enabled&&!busy);Text(t("Je confirme avoir identifié ce participant.","I confirm I identified this participant."))}
-   Button(enabled=enabled&&!busy&&attested&&reason.trim().length>=5,onClick={run(true)}){Text(t("Retirer son accès collaboratif","Revoke collaborative access"))}
+   Button(enabled=enabled&&!busy&&presented.trim().equals(guest,true)&&attested&&reason.trim().length>=5,onClick={run(true)}){Text(t("Retirer son accès collaboratif","Revoke collaborative access"))}
   }
   if(notice.isNotBlank())Text(if(notice=="revoked")t("Accès collaboratif retiré.","Collaborative access revoked.")else t("Opération non confirmée. Vérifiez la table et le participant.","Operation unconfirmed. Check table and participant."))
  }

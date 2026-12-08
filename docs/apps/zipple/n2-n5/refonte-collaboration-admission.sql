@@ -95,7 +95,7 @@ begin
  elsif a.approved_at is null and a.expires_at<=now() then
  update public.zp_collaboration_admission set challenge=gen_random_uuid(),expires_at=least(g.expires_at,now()+interval '5 minutes') where guest_id=g.id returning * into a;
  end if;
- return jsonb_build_object('enabled',true,'approved',a.approved_at is not null,'challenge',case when a.approved_at is null then a.challenge else null end,'expires_at',case when a.approved_at is null then a.expires_at else null end);
+ return jsonb_build_object('enabled',true,'participant_reference',g.id,'approved',a.approved_at is not null,'challenge',case when a.approved_at is null then a.challenge else null end,'expires_at',case when a.approved_at is null then a.expires_at else null end);
 end $f$;
 create function public.zp_collaboration_approve(p_access text,p_site uuid,p_session uuid,p_challenge uuid) returns boolean
 language plpgsql security invoker set search_path=pg_catalog,public as $f$

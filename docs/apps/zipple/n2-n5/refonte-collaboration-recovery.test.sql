@@ -83,6 +83,7 @@ begin
  v:=public.zp_collaboration_guest_bill(h2);
  if v->'groups'->0->>'refunded_xaf'<>'1000' or v->'own_orders'->0->'receipt'->>'refunded_xaf'<>'1000' then raise exception 'REFUND_PROJECTION';end if;
  select id into guest from public.zp_guest_sessions where token_hash=h2;
+ if public.zp_collaboration_guest_admission(h2)->>'participant_reference' is distinct from guest::text then raise exception 'OWN_PARTICIPANT_REFERENCE';end if;
  if jsonb_array_length(public.zp_collaboration_participants(a,s,ts)->'participants')<>2 then raise exception 'PARTICIPANT_LIST';end if;
  begin perform public.zp_collaboration_revoke(repeat('b',64),s,ts,guest,'Device withdrawn');raise exception 'STAFF_REVOCATION';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  perform public.zp_collaboration_revoke(a,s,ts,guest,'Device withdrawn');
