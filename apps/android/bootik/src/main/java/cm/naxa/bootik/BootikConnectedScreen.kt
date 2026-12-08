@@ -5,16 +5,16 @@ import android.net.NetworkCapabilities
 import android.os.CancellationSignal
 import android.hardware.biometrics.BiometricPrompt
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.platform.testTag
@@ -60,8 +60,10 @@ import org.json.JSONObject
  fun establish(s:BootikSession){firstUseDone=false;session=s;site=s.sites.first().id;unlocked=null;pin="";confirmation="";message="Session confirmée. Déverrouillez avec votre PIN."}
  fun unlock(s:BootikSession,key:String){require(s.expiresAt>System.currentTimeMillis());s.refreshToken?.let{vault.save(it);savedToken=it};unlocked=key;pin="";confirmation="";message="Accès local déverrouillé"}
  fun signOut(s:BootikSession){task{try{api.logout(s);message="Session révoquée"}finally{vault.clear();savedToken=null;session=null;unlocked=null;site="";password="";pin="";confirmation=""}}}
- Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(horizontal=12.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
- Text("BOOTIK • Connexion et services",style=MaterialTheme.typography.headlineSmall)
+ val scroll=rememberScrollState()
+ val focus=LocalFocusManager.current
+ Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(scroll).padding(horizontal=12.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+ Text(if(session!=null&&firstUseDone&&unlocked==memberKey)"BOOTIK • Espace professionnel" else "BOOTIK • Connexion et services",style=MaterialTheme.typography.headlineSmall)
  if(!networkOnline)Text("Hors connexion : les opérations admissibles sont mises en attente locale. Consultez Stock et achats pour les synchroniser après reconnexion. Aucun paiement externe confirmé.",color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodyMedium,modifier=Modifier.testTag("network-offline"))
  val current=session
  LaunchedEffect(current?.token){
@@ -113,13 +115,21 @@ import org.json.JSONObject
  }else if(!firstUseDone){
  key(current.token){BootikFirstUse(api,current,{firstUseDone=true},{signOut(current)})}
  }else{
- val overview=remember{BringIntoViewRequester()};val cash=remember{BringIntoViewRequester()};val stock=remember{BringIntoViewRequester()};val security=remember{BringIntoViewRequester()};val help=remember{BringIntoViewRequester()}
- Text("Rubriques principales",style=MaterialTheme.typography.titleMedium)
- Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){
- listOf("Mon espace" to overview,"Caisse et ventes" to cash,"Stock et achats" to stock,"Sécurité et abonnement" to security,"Assistance" to help).forEach{(label,requester)->OutlinedButton(onClick={scope.launch{requester.bringIntoView()}}){Text(label)}}}
- Text("Site actif",modifier=Modifier.bringIntoViewRequester(overview))
+ var route by remember(current.organization,current.member,site){mutableStateOf("overview")}
+ fun selectRoute(next:String){focus.clearFocus();route=BootikWorkspacePolicy.safe(current.role,next);scope.launch{scroll.scrollTo(0)}}
+ BackHandler(enabled=route!="overview"){selectRoute("overview")}
+ BootikWorkspaceNav(current.role,route,::selectRoute)
+ Text(BootikWorkspacePolicy.routes(current.role).firstOrNull{it.id==route}?.label?:"Accueil",style=MaterialTheme.typography.headlineSmall)
  var requestId by remember(site){mutableStateOf("")}
+ var consent by remember(site){mutableStateOf(false)}
+ BootikWorkspaceSection(route=="overview"){
+ Text(BootikWorkspacePolicy.title(current.role),style=MaterialTheme.typography.titleLarge)
+ Text("Site actif")
  current.sites.forEach{s->Row{RadioButton(selected=site==s.id,onClick={site=s.id;message=""},enabled=!busy&&requestId.isBlank());Text(s.name)}}
+ }
+ BootikWorkspaceSection(route=="profile"){
+ Text("Mon compte")
+ Text(when(current.role){"promoteur"->"Promoteur";"manager"->"Manager";else->"Employé"})
  if(Build.VERSION.SDK_INT>=28&&memberKey!=null){
  var bioEnabled by remember(memberKey){mutableStateOf(biometricPrefs.getBoolean(memberKey,false))}
  Row{Checkbox(bioEnabled,{bioEnabled=it;biometricPrefs.edit().putBoolean(memberKey,it).apply()},enabled=!busy);Text("Autoriser le déverrouillage biométrique")}
@@ -127,33 +137,39 @@ import org.json.JSONObject
  TextButton(enabled=!busy,onClick={unlocked=null;pin="";confirmation=""}){Text("Verrouiller")}
  TextButton(enabled=!busy,onClick={changing=true}){Text("Changer le mot de passe")}
  if(current.refreshToken!=null)TextButton(enabled=!busy,onClick={task{val s=api.refresh(current.refreshToken);vault.clear();savedToken=null;establish(s)}}){Text("Renouveler la session")}
+ Button(enabled=!busy,onClick={signOut(current)}){Text("Se déconnecter")}
+ }
+ BootikWorkspaceSection(route=="team"){
  if(current.role!="staff"){
   var team by remember(site){mutableStateOf<List<String>>(emptyList())}
   Text("Équipe du site")
   Button(enabled=!busy,onClick={task{val rows=api.operation(current,site,"team",JSONObject()).getJSONArray("members");team=(0 until rows.length()).map{val row=rows.getJSONObject(it);row.getString("role")+" • "+row.getString("user_id").take(8)+" • "+(if(row.getBoolean("active"))"Actif" else "Inactif")}}}){Text("Actualiser l’équipe")}
   team.forEach{Text(it)}
  }
- Text("Abonnement",modifier=Modifier.bringIntoViewRequester(security))
- FlowRow{Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){RadioButton(universe=="retailer",{universe="retailer"},enabled=!busy);Text("Détaillants")};Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){RadioButton(universe=="distributor",{universe="distributor"},enabled=!busy);Text("Distributeurs")}}
- FlowRow{Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){RadioButton(plan=="access",{plan="access"},enabled=!busy);Text("ACCÈS")};Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){RadioButton(plan=="premium",{plan="premium"},enabled=!busy);Text("PREMIUM")}}
- Button(enabled=!busy,onClick={task{val result=api.operation(current,site,"entitlement",JSONObject().put("universe",universe));message=if(result.getBoolean("active"))"Droits actifs" else "Droits inactifs"}}){Text("Vérifier mes droits")}
- Button(enabled=!busy&&current.role!="staff",onClick={task{val result=api.operation(current,site,"trial",JSONObject().put("universe",universe).put("plan",plan));message="Fin d’essai : "+result.getString("expires_at")}}){Text("Activer les 72 heures")}
- key(current.organization,current.member,site){BootikSecurityPanel(api,current,site)}
- BootikPaymentPanel(api,current,site,universe,plan)
  key(current.organization,current.member,site,"attendance"){BootikAttendancePanel(api,current,site)}
- if(current.role!="staff")key(current.organization,current.member,site){BootikMasterPanel(api,current,site)}
- Text("Caisse et ventes",modifier=Modifier.bringIntoViewRequester(cash),style=MaterialTheme.typography.titleMedium)
- key(current.organization,current.member,site){BootikCashPanel(api,current,site)}
- Text("Stock et achats",modifier=Modifier.bringIntoViewRequester(stock),style=MaterialTheme.typography.titleMedium)
- BootikSalesPanel(api,offline,current,site)
- Text("NAXA SECURITY et assistance",modifier=Modifier.bringIntoViewRequester(help))
- var consent by remember(site){mutableStateOf(false)}
+ }
+ BootikWorkspaceSection(route=="billing"){
+ Text(if(current.role=="staff")"Mes droits" else "Abonnement")
+ FlowRow{Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){RadioButton(universe=="retailer",{universe="retailer"},enabled=!busy);Text("Détaillants")};Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){RadioButton(universe=="distributor",{universe="distributor"},enabled=!busy);Text("Distributeurs")}}
+ if(current.role!="staff")FlowRow{Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){RadioButton(plan=="access",{plan="access"},enabled=!busy);Text("ACCÈS")};Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){RadioButton(plan=="premium",{plan="premium"},enabled=!busy);Text("PREMIUM")}}
+ Button(enabled=!busy,onClick={task{val result=api.operation(current,site,"entitlement",JSONObject().put("universe",universe));message=if(result.getBoolean("active"))"Droits actifs" else "Droits inactifs"}}){Text("Vérifier mes droits")}
+ if(current.role!="staff")Button(enabled=!busy,onClick={task{val result=api.operation(current,site,"trial",JSONObject().put("universe",universe).put("plan",plan));message="Fin d’essai : "+result.getString("expires_at")}}){Text("Activer les 72 heures")}
+ BootikPaymentPanel(api,current,site,universe,plan)
+ }
+ BootikWorkspaceSection(route=="security"){key(current.organization,current.member,site){BootikSecurityPanel(api,current,site)}}
+ BootikWorkspaceSection(route=="cash"){key(current.organization,current.member,site){BootikCashPanel(api,current,site)}}
+ BootikWorkspaceSection(route=="stock"){key(current.organization,current.member,site){BootikSalesPanel(api,offline,current,site)}}
+ if(current.role!="staff")key(current.organization,current.member,site){
+  BootikMasterPanel(api,current,site,route)
+ }
+ BootikWorkspaceSection(route=="assistance"){
+ Text("NAXA SECURITY et assistance")
  Row{Checkbox(consent,{consent=it},enabled=!busy);Text("Je consens à demander une session multimédia")}
  key(current.organization,current.member,site){BootikSupportTickets(api,current,site)}
  listOf("ticket" to "Assistance","camera" to "Vidéosurveillance","audio" to "Appel audio","video" to "Visioconférence","screen" to "Partage d’écran").forEach{(kind,label)->
  Button(enabled=!busy&&requestId.isBlank()&&(kind !in setOf("audio","video","screen")||consent)&&(kind!="camera"||current.role!="staff"),onClick={task{val result=api.operation(current,site,"support",JSONObject().put("kind",kind).put("consent",consent));requestId=result.getString("request_id");message="Demande enregistrée par le serveur, flux non démarré";consent=false}}){Text(label)}}
  if(requestId.isNotBlank())Button(enabled=!busy,onClick={task{val result=api.operation(current,site,"support-cancel",JSONObject().put("request_id",requestId));check(result.getBoolean("cancelled"));requestId="";message="Demande annulée"}}){Text("Annuler la demande")}
- Button(enabled=!busy,onClick={signOut(current)}){Text("Se déconnecter")}
+ }
  }
  Text(message)
  }

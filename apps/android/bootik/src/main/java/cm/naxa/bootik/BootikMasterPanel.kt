@@ -6,7 +6,7 @@ import androidx.compose.ui.Modifier
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.util.UUID
-@Composable fun BootikMasterPanel(api:BootikApi,session:BootikSession,site:String){
+@Composable fun BootikMasterPanel(api:BootikApi,session:BootikSession,site:String,screen:String="overview"){
  val scope=rememberCoroutineScope()
  var activities by remember{mutableStateOf<List<Pair<String,String>>>(emptyList())};var activity by remember{mutableStateOf("")}
  var kind by remember{mutableStateOf("item")};var name by remember{mutableStateOf("")};var sku by remember{mutableStateOf("")};var unit by remember{mutableStateOf("unit")};var price by remember{mutableStateOf("")};var barcode by remember{mutableStateOf("")}
@@ -15,9 +15,13 @@ import java.util.UUID
  var lot by remember{mutableStateOf("")};var expiry by remember{mutableStateOf("")};var location by remember{mutableStateOf("")};var minimum by remember{mutableStateOf("0")};var target by remember{mutableStateOf("0")}
  var pending by remember{mutableStateOf<Pair<String,String>?>(null)}
  fun task(block:suspend()->Unit){if(busy)return;busy=true;message="";scope.launch{try{block()}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){message="Opération non confirmée. Vérifiez les droits et la connexion."}finally{busy=false}}}
- Text("Catalogue et tiers",style=MaterialTheme.typography.titleMedium)
- Button(enabled=!busy,onClick={task{val rows=api.operation(session,site,"activities",JSONObject()).getJSONArray("activities");activities=(0 until rows.length()).map{val j=rows.getJSONObject(it);j.getString("id") to (j.getString("display_name")+" • "+j.getString("profile_code"))};activity="";partners=emptyList()}}){Text("Charger les activités autorisées")}
+ BootikWorkspaceSection(screen in setOf("overview","catalog","finance","customers","cash","team","purchases","stock")){
+ Text("Activité professionnelle",style=MaterialTheme.typography.titleMedium)
+ Button(enabled=!busy,onClick={task{val rows=api.operation(session,site,"activities",JSONObject()).getJSONArray("activities");activities=(0 until rows.length()).map{val j=rows.getJSONObject(it);val u=when(j.optString("universe_code")){"retailer"->"Détaillants";"distributor"->"Distributeurs";else->"Univers non renseigné"};j.getString("id") to (j.getString("display_name")+" • "+u+" • "+j.getString("profile_code"))};activity="";partners=emptyList()}}){Text("Charger les activités autorisées")}
  activities.forEach{(id,label)->Row{RadioButton(activity==id,{activity=id;partners=emptyList()},enabled=!busy);Text(label)}}
+ }
+ BootikWorkspaceSection(screen=="catalog"){
+ Text("Catalogue et tiers",style=MaterialTheme.typography.titleMedium)
  listOf("item" to "Article standard","customer" to "Client","supplier" to "Fournisseur").forEach{(id,label)->Row{RadioButton(kind==id,{kind=id},enabled=!busy);Text(label)}}
  OutlinedTextField(name,{name=it},label={Text("Nom")},enabled=!busy,singleLine=true)
  if(kind=="item"){
@@ -43,18 +47,22 @@ import java.util.UUID
  }}){Text("Enregistrer la fiche")}
  Button(enabled=!busy&&activity.isNotBlank(),onClick={task{val v=api.operation(session,site,"partners",JSONObject().put("activity_id",activity));partners=listOf("customers" to "Client","suppliers" to "Fournisseur").flatMap{(k,label)->val a=v.getJSONArray(k);(0 until a.length()).map{val j=a.getJSONObject(it);label+" • "+j.getString("display_name")+" • "+j.optString("phone","—")}}}}){Text("Afficher clients et fournisseurs")}
  partners.forEach{Text(it)}
+ }
+ BootikWorkspaceSection(screen=="overview"){
  if(activity.isNotBlank())key("business:"+activity){BootikBusinessPanel(api,session,site,activity,activities.firstOrNull{it.first==activity}?.second?:activity)}
- if(activity.isNotBlank())key("finance:"+activity){BootikFinancePanel(api,session,site,activity)}
- if(activity.isNotBlank())key("crm:"+activity){BootikCrmProfilesPanel(api,session,site,activity)}
- if(activity.isNotBlank())key("credit:"+activity){BootikCreditPanel(api,session,site,activity)}
- if(activity.isNotBlank())key("returns:"+activity){BootikReturnsPanel(api,session,site,activity)}
- if(activity.isNotBlank())key("wheel:"+activity){BootikWheelDraft(api,session,site,activity)}
- if(activity.isNotBlank()&&session.role=="promoteur")key("staff:"+activity){BootikStaffPanel(api,session,site,activity)}
- if(activity.isNotBlank())key("loyalty:"+activity){BootikLoyaltyPanel(api,session,site,activity)}
- if(activity.isNotBlank())key("management:"+activity){BootikManagementPanel(api,session,site,activity)}
- if(activity.isNotBlank())key("purchase:"+activity){BootikPurchasePanel(api,session,site,activity)}
- if(activity.isNotBlank())key(activity){BootikStockImportPanel(api,session,site,activity)}
- Text("Ventes du jour (Douala)",style=MaterialTheme.typography.titleMedium)
+ Text("Ventes du jour — ensemble des activités autorisées du site (Douala)",style=MaterialTheme.typography.titleMedium)
  Button(enabled=!busy,onClick={task{val d=api.operation(session,site,"dashboard",JSONObject());dashboard=d.getString("sales_count")+" ventes unitaires • "+d.getString("revenue_fcfa")+" FCFA de ventes confirmées (pas un total de caisse)"}}){Text("Actualiser les indicateurs")}
- Text(dashboard);Text(message)
+ Text(dashboard)
+ }
+ BootikWorkspaceSection(screen=="finance"){if(activity.isNotBlank())key("finance:"+activity){BootikFinancePanel(api,session,site,activity)}}
+ BootikWorkspaceSection(screen=="customers"){if(activity.isNotBlank())key("crm:"+activity){BootikCrmProfilesPanel(api,session,site,activity)}}
+ BootikWorkspaceSection(screen=="customers"){if(activity.isNotBlank())key("credit:"+activity){BootikCreditPanel(api,session,site,activity)}}
+ BootikWorkspaceSection(screen=="cash"){if(activity.isNotBlank())key("returns:"+activity){BootikReturnsPanel(api,session,site,activity)}}
+ BootikWorkspaceSection(screen=="customers"){if(activity.isNotBlank())key("wheel:"+activity){BootikWheelDraft(api,session,site,activity)}}
+ BootikWorkspaceSection(screen=="team"){if(activity.isNotBlank()&&session.role=="promoteur")key("staff:"+activity){BootikStaffPanel(api,session,site,activity)}}
+ BootikWorkspaceSection(screen=="customers"){if(activity.isNotBlank())key("loyalty:"+activity){BootikLoyaltyPanel(api,session,site,activity)}}
+ BootikWorkspaceSection(screen=="finance"){if(activity.isNotBlank())key("management:"+activity){BootikManagementPanel(api,session,site,activity)}}
+ BootikWorkspaceSection(screen=="purchases"){if(activity.isNotBlank())key("purchase:"+activity){BootikPurchasePanel(api,session,site,activity)}}
+ BootikWorkspaceSection(screen=="stock"){if(activity.isNotBlank())key(activity){BootikStockImportPanel(api,session,site,activity)}}
+ BootikWorkspaceSection(screen in setOf("overview","catalog","finance","customers","cash","team","purchases","stock")){Text(message)}
 }
