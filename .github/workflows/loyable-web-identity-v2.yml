@@ -1,0 +1,24 @@
+name: LOYABLE Web — isolated V2 qualification
+on:
+  push:
+    branches: [work/loyable-web-identity-v2-20261208]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing session regression and V2 boundary
+        run: node --test docs/loyable/qualification/n1-session.test.mjs apps/web/loyable/src/identity-v2/activation-relay.test.mjs
+      - name: Build complete web candidate
+        run: |
+          npm install --workspace @famille/loyable-web --include-workspace-root=false --ignore-scripts
+          npm run build --workspace @famille/loyable-web
