@@ -44,7 +44,7 @@ test("original demo order remains usable",async()=>{
  assert.equal(result.data.total_xaf,3500);
 });
 
-import {ExperienceHeading,ExperienceNavigation,experienceProfile,experienceAccess,emptyCapabilities} from "./ExperienceShell";
+import {ExperienceHeading,ExperienceNavigation,experienceProfile,experienceAccess,emptyCapabilities,courierEvidence,homeDestinations} from "./ExperienceShell";
 test("professional navigation prioritizes only existing destinations",()=>{
  const profile=experienceProfile("staff",["cashier"],false);
  const html=renderToStaticMarkup(<ExperienceNavigation profile={profile} destinations={[{id:"orders",label:"Commandes"},{id:"cash",label:"Caisse"},{id:"profile",label:"Profil"},{id:"attendance",label:"Pointage"},{id:"station",label:"Préparation"}]} groups={[{title:"Service",ids:["orders","cash","station"]}]} active="cash" onNavigate={()=>{}} en={false}/>);
@@ -117,4 +117,25 @@ test("support creation uncertain response preserves idempotency and does not for
  const calls:any[]=[];const call=async(a:string,b:any)=>{calls.push(b);return {confirmed:false}};
  await assert.rejects(submitSupportDraft(call,d));await assert.rejects(submitSupportDraft(call,d));
  assert.equal(d.ticket,null);assert.equal(calls.length,2);assert.deepEqual(calls[0],calls[1]);assert.equal(calls[0].operation,"work_create");
+});
+
+test("courier without order grants retains own mission access from independent server evidence",()=>{
+ const cap={station:false,courier:courierEvidence(undefined,{restaurant:true,can_courier:true}),posts:[]};
+ assert.equal(cap.courier,true);
+ assert.equal(experienceAccess("staff",[],undefined,cap,"missions",false,false),true);
+ assert.equal(experienceAccess("staff",[],undefined,cap,"orders",false,false),false);
+ assert.equal(experienceAccess("staff",[],undefined,cap,"cash",false,false),false);
+ assert.equal(experienceAccess("staff",[],"snack_bar",cap,"missions",false,false),false);
+ for(const value of [null,{}, {restaurant:false,can_courier:true},{restaurant:true,can_courier:false}])assert.equal(courierEvidence(undefined,value),false);
+ assert.equal(courierEvidence("snack_bar",{restaurant:true,can_courier:true}),false);
+ assert.equal(experienceAccess("manager",[],"restaurant",emptyCapabilities,"delivery",false,true),false);
+ assert.equal(experienceAccess("promoteur",[],"restaurant",emptyCapabilities,"delivery",false,true),true);
+});
+test("home shortcuts are limited to three authorized role priorities and exclude account settings",()=>{
+ const available=["home","orders","tables","cash","erp","station","missions","attendance","notifications","profile","support","team","pilotage","planning"];
+ assert.deepEqual(homeDestinations(experienceProfile("staff",["server"],false),available),["orders","tables","support"]);
+ assert.deepEqual(homeDestinations(experienceProfile("staff",["cashier"],false),available),["cash","orders","attendance"]);
+ assert.deepEqual(homeDestinations(experienceProfile("staff",[],false,{station:true,courier:false,posts:["kitchen"]}),available),["station","attendance","notifications"]);
+ assert.deepEqual(homeDestinations(experienceProfile("staff",[],false,{station:false,courier:true,posts:[]}),available),["missions","attendance","notifications"]);
+ assert.deepEqual(homeDestinations({priority:["home","profile","cash","cash","erp","orders","station"]},["home","profile","orders","station"]),["orders","station"]);
 });
