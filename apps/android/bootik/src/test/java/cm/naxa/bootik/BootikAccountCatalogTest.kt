@@ -8,6 +8,9 @@ class BootikAccountCatalogTest {
   assertEquals(9,BootikAccountCatalog.accounts("retailer").size)
   assertEquals(13,BootikAccountCatalog.accounts("distributor").size)
   assertEquals(13,BootikAccountCatalog.nativeFunctions.size)
+  assertEquals(3,BootikAccountCatalog.accounts("retailer","access").size)
+  assertEquals(4,BootikAccountCatalog.accounts("distributor","access").size)
+  assertTrue(BootikAccountCatalog.accounts("retailer","unknown").isEmpty())
   for(u in listOf("retailer","distributor")){
    val rows=BootikAccountCatalog.accounts(u)
    assertEquals(rows.size,rows.map{it.code}.distinct().size)

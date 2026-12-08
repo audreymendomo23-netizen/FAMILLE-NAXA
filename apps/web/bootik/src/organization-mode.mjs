@@ -1,0 +1,5 @@
+// UI preferences only. Never infer membership, grant authorization or change subscription.
+const definitions=[["solo","Je travaille seul","Pilotez directement votre activité : caisse, stock, achats et clients.",["cash","stock","purchases","customers"]],["team","Je travaille avec une équipe","Organisez les collaborateurs et leurs responsabilités sans perdre vos propres accès.",["team","stock","cash","purchases"]],["multisite","Je gère plusieurs établissements","Naviguez entre vos sites autorisés et suivez leurs opérations séparément.",["stock","finance","team","purchases"]]];
+export function organizationModes(role){return role==='promoteur'?definitions.map(([id,title,description,quick])=>({id,title,description,quick:[...quick]})):[]}
+export function organizationMode(role,requested,allowedRoutes){const m=organizationModes(role).find(x=>x.id===requested);if(!m||!Array.isArray(allowedRoutes))return null;return {...m,quick:m.quick.filter(r=>allowedRoutes.includes(r))}}
+export function authorizedSiteSelection(sites,requested){return Array.isArray(sites)&&sites.some(s=>s&&typeof s.id==='string'&&s.id&&s.id===requested)?requested:null}

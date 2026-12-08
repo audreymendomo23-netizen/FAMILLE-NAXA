@@ -33,7 +33,9 @@ internal object BootikAccountCatalog {
   BootikAccountType("collection","Caissier / Agent de recouvrement","Créances et encaissements autorisés"),
   BootikAccountType("accountant","Comptable","Lecture financière selon droits"),
   BootikAccountType("auditor","Auditeur / Contrôleur","Contrôle en lecture limitée"))
- fun accounts(universe:String)=when(universe){"retailer"->retailer;"distributor"->distributor;else->emptyList()}
+ private val accessRetail=listOf(BootikAccountType("promoteur","Promoteur","Toutes les opérations autorisées"),BootikAccountType("site_manager","Gestionnaire","Stock, achats, fournisseurs et gestion courante"),BootikAccountType("cashier","Vendeur / Caissier","Ventes et caisse"))
+ private val accessDistributor=listOf(BootikAccountType("promoteur","Promoteur","Toutes les opérations autorisées"),BootikAccountType("site_manager","Gestionnaire","Stock, entrepôts et opérations courantes"),BootikAccountType("sales","Commercial","Prospection, réseau et commandes"),BootikAccountType("delivery","Livreur","Missions et livraisons"))
+ fun accounts(universe:String,plan:String="premium")=when(plan){"access"->when(universe){"retailer"->accessRetail;"distributor"->accessDistributor;else->emptyList()};"premium"->when(universe){"retailer"->retailer;"distributor"->distributor;else->emptyList()};else->emptyList()}
  fun memberLabel(code:String,role:String)=if(role=="promoteur")"Promoteur" else nativeFunctions.firstOrNull{it.first==code}?.second?:if(role=="manager")"Manager" else "Employé"
  private val stockFocus=mapOf(
   "boutique" to "Articles, seuils et réassort",
@@ -63,17 +65,20 @@ internal object BootikAccountCatalog {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun BootikAccountGuide(onManage:()->Unit){
  var universe by remember{mutableStateOf("retailer")}
+ var plan by remember{mutableStateOf("access")}
  Text("Comptes professionnels par univers",style=MaterialTheme.typography.titleMedium)
  Text("Les fonctions nécessitent une affectation et des droits validés. Ce référentiel ne crée aucun compte.")
  FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
   listOf("retailer" to "Détaillants","distributor" to "Distributeurs").forEach{(id,label)->FilterChip(selected=universe==id,onClick={universe=id},label={Text(label)})}
  }
- BootikAccountCatalog.accounts(universe).forEach{x->
+ FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf("access" to "ACCÈS","premium" to "PREMIUM").forEach{(id,label)->FilterChip(selected=plan==id,onClick={plan=id},label={Text(label)})}}
+ Text("Comparaison des formules, sans modification de votre abonnement.")
+ BootikAccountCatalog.accounts(universe,plan).forEach{x->
   Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
    Text(x.label,style=MaterialTheme.typography.titleSmall);Text(x.focus);Text(if(x.code=="promoteur")"Création centrale du propriétaire" else "Demande de compte par le promoteur",style=MaterialTheme.typography.bodySmall)
   }}
  }
- if(universe=="distributor")Text("Le caissier peut être distinct du recouvrement. Support interne dédié à spécifier.")
+ if(universe=="distributor"&&plan=="premium")Text("Le caissier peut être distinct du recouvrement. Support interne dédié à spécifier.")
  Text("Fonctions cibles : les opérations spécialisées restent soumises aux droits et à la qualification.")
  Button(onClick=onManage){Text("Gérer les demandes de comptes")}
 }

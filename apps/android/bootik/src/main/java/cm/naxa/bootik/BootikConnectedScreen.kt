@@ -124,6 +124,7 @@ import org.json.JSONObject
  var consent by remember(site){mutableStateOf(false)}
  BootikWorkspaceSection(route=="overview"){
  Text(BootikWorkspacePolicy.title(current.role),style=MaterialTheme.typography.titleLarge)
+ if(current.role=="promoteur")BootikOrganizationMode(current,site,busy||requestId.isNotBlank(),::selectRoute){id->site=id;message=""}
  var activityRows by remember(current.organization,current.member,site){mutableStateOf<List<JSONObject>?>(null)}
  Button(enabled=!busy,onClick={task{val rows=api.operation(current,site,"activities",JSONObject()).getJSONArray("activities");activityRows=(0 until rows.length()).map{rows.getJSONObject(it)}}}){Text("Afficher mes activités")}
  activityRows?.let{rows->for((u,label) in listOf("retailer" to "Détaillants","distributor" to "Distributeurs")){val scoped=rows.filter{it.optString("universe_code")==u};if(scoped.isNotEmpty()){Text(label,style=MaterialTheme.typography.titleMedium);scoped.forEach{row->Text(row.optString("display_name"));BootikAccountCatalog.stockFocus(row.optString("profile_code"))?.let{Text("Suivi stock métier : "+it,style=MaterialTheme.typography.bodySmall)}}}}}
