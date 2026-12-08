@@ -12,4 +12,5 @@ class BootikWorkspacePolicyTest {
   assertEquals("Mes droits",BootikWorkspacePolicy.routes("staff").first{it.id=="billing"}.label)
   assertEquals(3,listOf("promoteur","manager","staff").map{BootikWorkspacePolicy.title(it)}.toSet().size)
  }
+ @Test fun compactNavigationPreservesEveryRoute(){for(role in listOf("promoteur","manager","staff"))for(f in listOf(null,"director","site_manager","stock_manager","buyer","cashier","accountant","auditor","delivery","territory_manager","sales","picker","collection","crm","unknown")){val primary=BootikWorkspacePolicy.primary(role,f);val secondary=BootikWorkspacePolicy.secondary(role,f);assertEquals(4,primary.size);assertEquals(BootikWorkspacePolicy.ordered(role,f),primary+secondary);assertEquals(BootikWorkspacePolicy.routes(role).map{it.id}.toSet(),(primary+secondary).map{it.id}.toSet());assertEquals((primary+secondary).size,(primary+secondary).distinctBy{it.id}.size)}}
 }

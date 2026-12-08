@@ -21,3 +21,10 @@ export function activityGroups(rows,profiles){if(!Array.isArray(rows))throw Erro
 
 // Reorder presentation only; maintain the exact historic route set, including secondary destinations.
 export function orderedWorkspaceRoutes(role,functionCode=null){const original=routeIds(role);if(role==='promoteur'||!Object.hasOwn(professionalQuick,functionCode))return original;const preferred=['overview',...workspaceHome(role,functionCode).quick];return [...new Set([...preferred.filter(id=>original.includes(id)),...original])];}
+
+ // C03/P1: all authorized presentation routes remain available in every viewport.
+ export const workspaceGroupOrder=Object.freeze(['Accueil','Activité professionnelle','Abonnement et droits','Compte et sécurité','Aide']);
+ export function workspaceRouteGroups(role,functionCode=null){
+  const ordered=orderedWorkspaceRoutes(role,functionCode);
+  return workspaceGroupOrder.map(label=>({label,ids:ordered.filter(id=>workspaceGroup(id)===label)})).filter(g=>g.ids.length>0);
+ }
