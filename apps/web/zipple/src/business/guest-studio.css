@@ -27,3 +27,10 @@ main.zp-guest-experience>article{max-width:760px;background:#fff;border:0;box-sh
 @media(max-width:360px){.zp-guest-item{padding:11px}.zp-guest-item>label:first-child{grid-template-columns:minmax(0,1fr) 65px}}
 
 .zp-guest-preferences{margin:0 0 12px;padding:8px 12px;border:1px solid #e3d9cf;border-radius:12px}.zp-guest-preferences summary{cursor:pointer;min-height:44px;line-height:44px;color:#142744;font-weight:600}.zp-menu-categories{display:flex;flex-wrap:wrap;gap:8px}.zp-guest-experience .zp-menu-categories button{width:auto;min-height:44px;padding:9px 13px;border:1px solid #a4b9c9;border-radius:999px;background:#fff;color:#142744}.zp-guest-experience .zp-menu-categories button[aria-pressed=true]{background:#142744;color:#fff;border-color:#142744}.zp-guest-total span{min-width:0;overflow-wrap:anywhere}.zp-guest-total strong{flex-shrink:0}
+
+.zp-dining-universes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,116px),1fr));gap:8px}
+.zp-guest-experience .zp-dining-universes button{display:grid;gap:5px;min-height:80px;text-align:left;background:#fff;color:#142744;border:1px solid #9daab9;border-radius:14px;overflow-wrap:anywhere}
+.zp-guest-experience .zp-dining-universes button[aria-pressed=true]{background:#142744;color:white;border-color:#142744}
+.zp-dining-universes small{font-size:.78rem;font-weight:400}
+.zp-guest-studio[data-studio=bar] .zp-studio-preview{background:#dbe6ee}.zp-guest-studio[data-studio=bar] .zp-studio-plate{width:46px;height:84px;border-radius:8px 8px 18px 18px;background:linear-gradient(#fff 20%,#e2ba71 21% 80%,#fff 81%);border:2px solid #a6bacb}
+.zp-guest-studio[data-studio=snack] .zp-studio-plate{border-radius:42% 42% 24% 24%;background:linear-gradient(#f3cd91 0 30%,#629752 30% 40%,#a45a28 40% 65%,#f3cd91 65%);height:60px}
