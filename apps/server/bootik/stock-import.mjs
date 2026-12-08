@@ -1,14 +1,14 @@
 // BOOTIK adaptation of NAXA importStock.ts header normalization.
 // Strict CSV: no fuzzy SKU matching, no locale-dependent thousands inference, preserve barcode zeros.
 export const profileColumns={
- boutique:['categorie','marque','conditionnement'],superette:['categorie','marque','rayon','conditionnement'],
+ boutique:['categorie','marque','conditionnement','contenance','type_contenant','etat_contenant','proprietaire'],superette:['categorie','marque','rayon','conditionnement','contenance','type_contenant','etat_contenant','proprietaire'],
  poissonnerie:['espece','origine','condition_conservation','presentation'],boulangerie:['famille_stock','recette_reference','conditionnement'],
- shopping:['marque','taille','couleur','collection','matiere'],alimentation:['categorie','conditionnement','marque'],
- cave:['marque','contenance','type_contenant','conditionnement'],quincaillerie:['reference_technique','dimension','matiere','conditionnement'],
+ shopping:['marque','taille','couleur','collection','matiere'],alimentation:['categorie','conditionnement','marque','contenance','type_contenant','etat_contenant','proprietaire'],
+ cave:['marque','contenance','type_contenant','conditionnement','etat_contenant','proprietaire'],quincaillerie:['reference_technique','dimension','matiere','conditionnement'],
  parfumerie:['marque','contenance','gamme','type_produit'],boucherie:['espece','morceau','origine','condition_conservation'],
  ferme:['production','date_collecte','origine','conditionnement'],depot_gaz:['marque','capacite','etat_bouteille','proprietaire'],
- supermarche:['departement','rayon','marque','conditionnement'],brocante:['numero_inventaire','etat','provenance','article_unique'],
- boissons_brasseries:['marque','contenance','type_contenant','conditionnement'],gaz_energie:['marque','capacite','etat_bouteille','proprietaire'],
+ supermarche:['departement','rayon','marque','conditionnement','contenance','type_contenant','etat_contenant','proprietaire'],brocante:['numero_inventaire','etat','provenance','article_unique'],
+ boissons_brasseries:['marque','contenance','type_contenant','conditionnement','etat_contenant','proprietaire'],gaz_energie:['marque','capacite','etat_bouteille','proprietaire'],
  alimentaire_fmcg:['marque','conditionnement','origine','palette'],frais_surgeles:['origine','condition_conservation','temperature','conditionnement'],
  hygiene_entretien:['marque','format','gamme','conditionnement'],beaute_soins:['marque','format','gamme','conditionnement'],
  importateur_marques:['marque','origine','reference_import','conditionnement'],agro_intrants:['origine','famille','condition_conservation','fiche_technique']
