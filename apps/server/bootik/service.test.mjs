@@ -1161,6 +1161,15 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
   const requested=await send(request);assert.equal(requested.status,200);assert.equal(requested.body.result.state,'requested');assert.deepEqual((await send(request)).body.result,requested.body.result);
   const rid=request.request_id,act=(kind,extra={})=>({kind,return_id:rid,request_id:randomUUID(),...extra});
   assert.equal((await recv({kind:'consign-list'})).body.result.returns[0].id,rid);
+  const buyerChoices=(await send({kind:'consign-list'})).body.result;
+  assert.equal(buyerChoices.universe,'retailer');assert.ok(buyerChoices.links.some(x=>x.id===returnLink&&x.family===family));
+  assert.ok(buyerChoices.balances.some(x=>x.balance_id===sourceBalance&&x.identity.state==='empty'));
+  assert.ok(!buyerChoices.balances.some(x=>x.balance_id===destBalance));
+  const sellerChoices=(await recv({kind:'consign-list'})).body.result;
+  assert.equal(sellerChoices.universe,'distributor');assert.ok(sellerChoices.balances.some(x=>x.balance_id===destBalance&&x.identity.family===family));
+  assert.ok(!sellerChoices.balances.some(x=>x.balance_id===sourceBalance));
+  assert.ok(!sellerChoices.returns.some(x=>x.source_balance||x.source_site));
+
   assert.notEqual((await send(act('consign-ship',{quantity:'1'}))).status,200);
   const accept=act('consign-accept',{balance_id:destBalance});
   await one("update bootik.bk_catalog_items set attributes=attributes||'{\"proprietaire\":\"OTHER\"}'::jsonb where id=$1",[destItem]);
