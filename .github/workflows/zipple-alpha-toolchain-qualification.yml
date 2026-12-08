@@ -1,0 +1,89 @@
+name: ZIPPLE ALPHA — isolated SDK 36 and Navigation 3 qualification
+on:
+  push:
+    branches: [work/zipple-refonte-experiences-metier-20261208]
+    paths:
+      - '.github/workflows/zipple-alpha-toolchain-qualification.yml'
+      - 'apps/android/zipple/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/work/zipple-refonte-experiences-metier-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Create isolated candidate project (no changes to repository build files)
+        run: |
+          python3 - <<'PY'
+          import pathlib, shutil
+          root=pathlib.Path.cwd()
+          p=pathlib.Path('/tmp/zipple-alpha-project')
+          p.mkdir()
+          for d in ('apps/android/zipple','packages/core-android'):
+              shutil.copytree(root/d,p/d)
+          shutil.copy2(root/'gradle.properties',p/'gradle.properties')
+          (p/'settings.gradle.kts').write_text('''pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+          rootProject.name = "ZippleAlphaQualification"
+          include(":zipple", ":core-android")
+          project(":zipple").projectDir = file("apps/android/zipple")
+          project(":core-android").projectDir = file("packages/core-android")
+          ''')
+          source=(root/'build.gradle.kts').read_text()
+          assert '8.6.1' in source and '2.0.20' in source
+          (p/'build.gradle.kts').write_text(source.replace('8.6.1','8.12.3').replace('2.0.20','2.2.21'))
+          module=p/'apps/android/zipple/build.gradle.kts'
+          s=module.read_text()
+          assert 'compileSdk=35' in s and 'targetSdk=35' in s and 'minSdk=26' in s
+          s=s.replace('compileSdk=35','compileSdk=36').replace('2025.02.00','2025.11.00').replace('activity-compose:1.9.3','activity-compose:1.11.0')
+          s+='\ndependencies { implementation("androidx.navigation3:navigation3-runtime:1.0.1"); implementation("androidx.navigation3:navigation3-ui:1.0.1") }\n'
+          module.write_text(s)
+          # Compile-only smoke against real NavDisplay with typed keys. Not linked to live workspace.
+          smoke=p/'apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleNav3CompatibilityProbe.kt'
+          smoke.write_text('''package cm.naxa.zipple
+          import androidx.compose.runtime.Composable
+          import androidx.compose.runtime.mutableStateListOf
+          import androidx.compose.runtime.remember
+          import androidx.compose.material3.Text
+          import androidx.navigation3.runtime.NavEntry
+          import androidx.navigation3.ui.NavDisplay
+          @Composable
+          internal fun ZippleNav3CompatibilityProbe() {
+              val stack = remember { mutableStateListOf(ZippleRoute.HOME) }
+              NavDisplay(backStack=stack, onBack={ if(stack.size>1) stack.removeAt(stack.lastIndex) },
+                  entryProvider={ key -> NavEntry(key) { Text(key.id) } })
+          }
+          ''')
+          PY
+      - name: Resolve actual AAR metadata, compile, execute unit tests and assemble candidate
+        run: |
+          gradle -p /tmp/zipple-alpha-project --no-daemon :zipple:checkDebugAarMetadata :zipple:compileDebugKotlin :zipple:testDebugUnitTest :zipple:assembleDebug -PZIPPLE_EXPERIENCE_CANDIDATE=true
+      - name: Record resolved dependencies
+        if: always()
+        run: |
+          mkdir -p /tmp/zipple-alpha-evidence
+          gradle -p /tmp/zipple-alpha-project --no-daemon :zipple:dependencies --configuration debugRuntimeClasspath > /tmp/zipple-alpha-evidence/dependencies.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zipple-alpha-toolchain-evidence
+          path: |
+            /tmp/zipple-alpha-evidence/
+            /tmp/zipple-alpha-project/apps/android/zipple/build/test-results/testDebugUnitTest/
+            /tmp/zipple-alpha-project/apps/android/zipple/build/outputs/apk/debug/
+          if-no-files-found: warn
+          retention-days: 14
