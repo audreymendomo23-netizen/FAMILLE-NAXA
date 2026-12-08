@@ -139,3 +139,23 @@ test("personal history only exposes own scoped events and refuses caller identit
  assert.equal((await handler(request("own_history",{},"Guest "+raw))).status,401);
  assert.equal(calls.length,1);
 });
+
+test("collaboration candidate disabled by default and admitted selection derives identity from Guest token",async()=>{
+ const calls=[];const rpc=async(name,args)=>{calls.push({name,args});return {enabled:true,approved:false}};
+ const guest=(action,body={},authorization="Guest "+raw)=>new Request(origin+"/zipple-business/"+action,{method:"POST",headers:{origin,"content-type":"application/json",authorization},body:JSON.stringify({app_id:"ZIPPLE",...body})});
+ const off=createBusinessGateway({rpc,origins:[origin],allowGuestOpen:true});
+ assert.equal((await off(guest("guest_collaboration_admission"))).status,403);
+ assert.equal((await off(request("collaboration_activate",{table_session_id:site}))).status,403);
+ assert.equal(calls.length,0);
+ const on=createBusinessGateway({rpc,origins:[origin],allowGuestOpen:true,allowCollaborationCandidate:true});
+ assert.equal((await on(guest("guest_collaboration_admission"))).status,200);
+ assert.equal((await on(guest("guest_collaboration_select",{mode:"M3"}))).status,200);
+ assert.deepEqual(calls.slice(0,2),[{name:"zp_collaboration_guest_admission",args:{p_guest_hash:digest}},{name:"zp_collaboration_select_admitted",args:{p_guest_hash:digest,p_mode:"M3"}}]);
+ assert.equal((await on(guest("guest_collaboration_select",{mode:"M4"}))).status,400);
+ assert.equal((await on(guest("guest_collaboration_select",{mode:"M3",guest_id:site}))).status,400);
+ assert.equal((await on(guest("guest_collaboration_admission",{},"Bearer "+raw))).status,401);
+ assert.equal((await on(request("collaboration_approve",{table_session_id:site,challenge:site}))).status,200);
+ assert.deepEqual(calls[2],{name:"zp_collaboration_approve",args:{p_access:digest,p_site:site,p_session:site,p_challenge:site}});
+ assert.equal((await on(request("collaboration_approve",{table_session_id:site,challenge:site,member_id:site}))).status,400);
+ assert.equal(calls.length,3);
+});
