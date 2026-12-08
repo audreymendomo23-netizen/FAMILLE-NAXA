@@ -23,10 +23,10 @@ export function approvedDiningScans(input:unknown):ApprovedScan[]{
  if(!input||typeof input!=="object"||!Array.isArray((input as any).scans))return [];
  const seen=new Set<string>();
  return (input as any).scans.filter((r:any)=>{
-  const asset=r?.asset,aliases=scanReviewSources[asset as keyof typeof scanReviewSources];
+  const asset=r?.asset;if(typeof asset!=="string"||!Object.prototype.hasOwnProperty.call(scanReviewSources,asset))return false;const aliases=scanReviewSources[asset as keyof typeof scanReviewSources];
   if(!aliases||seen.has(asset)||r.status!=="approved"||r.author!=="ambientCG"||r.license!=="CC0-1.0"||r.source!=="https://ambientcg.com/view?id="+asset||r.license_url!=="https://creativecommons.org/publicdomain/zero/1.0/"||!Array.isArray(r.aliases)||r.aliases.length!==1||r.aliases[0]!==aliases[0])return false;
   if(!Number.isInteger(r.triangles)||r.triangles<100||r.triangles>SCAN_TRIANGLE_LIMIT||r.mesh_bytes!==r.triangles*30||!Number.isInteger(r.texture_bytes)||r.texture_bytes<1||r.texture_bytes>350000)return false;
-  if(!/^[a-f0-9]{64}$/.test(r.mesh_sha256)||! /^[a-f0-9]{64}$/.test(r.texture_sha256)||r.mesh!==asset+"-"+r.mesh_sha256.slice(0,16)+".mesh"||r.texture!==asset+"-"+r.texture_sha256.slice(0,16)+".webp")return false;
+  if(typeof r.mesh_sha256!=="string"||typeof r.texture_sha256!=="string"||! /^[a-f0-9]{64}$/.test(r.mesh_sha256)||! /^[a-f0-9]{64}$/.test(r.texture_sha256)||r.mesh!==asset+"-"+r.mesh_sha256.slice(0,16)+".mesh"||r.texture!==asset+"-"+r.texture_sha256.slice(0,16)+".webp")return false;
   seen.add(asset);return true
  })
 }
