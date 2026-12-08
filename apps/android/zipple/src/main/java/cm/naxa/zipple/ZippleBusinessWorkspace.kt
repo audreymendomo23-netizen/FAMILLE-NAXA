@@ -79,7 +79,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 posts=if(p==null)emptyList() else (0 until p.length()).map{p.optString(it)}.filter{it.isNotBlank()}
                 assignedStation=posts.isNotEmpty()||d?.rows("items")?.isNotEmpty()==true||d?.rows("lines")?.isNotEmpty()==true
             }catch(c:CancellationException){throw c}catch(_:Exception){posts=emptyList();assignedStation=false}
-            if(knownMode&&!isSnack)try{
+            if(!isSnack)try{
                 val d=api.call(session,site,"connection_snapshot",JSONObject().put("page","missions")) as? JSONObject
                 assignedCourier=d?.optBoolean("restaurant")==true&&d.optBoolean("can_courier")
             }catch(c:CancellationException){throw c}catch(_:Exception){assignedCourier=false}
@@ -127,7 +127,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     if(canManage){add("pilotage",tr("Performance service","Service performance"));add("documents",tr("Justificatifs","Documents"));add("offline_review",tr("Opérations en attente","Pending operations"))}
     add("attendance",tr("Pointage","Attendance"))
     for(page in portalPages.filter{!it.manager||canManage})add(page.id,if(en)page.en else page.fr){navigate(page.id)}
-    if(knownMode&&!isSnack&&(canManage||assignedCourier))add("missions",tr("Missions livraison","Delivery missions"))
+    if(!isSnack&&((knownMode&&canManage)||assignedCourier))add("missions",tr("Missions livraison","Delivery missions"))
     if(canManage)for(page in commercePages.filter{it.id!="delivery"||knownMode&&!isSnack})add(page.id,if(en)page.en else page.fr){navigate(page.id)}
     val priority=when{
         canManage->listOf("home","orders","pilotage","cash")
@@ -135,15 +135,15 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         canServe->listOf("home","orders","tables","support")
         canCash->listOf("home","cash","orders","attendance")
         assignedStation&&assignedCourier->listOf("home","stations","missions","attendance")
-        assignedStation->listOf("home","stations","attendance","profile")
-        assignedCourier->listOf("home","missions","attendance","profile")
-        else->listOf("home","attendance","profile","notifications")
+        assignedStation->listOf("home","stations","attendance","notifications")
+        assignedCourier->listOf("home","missions","attendance","notifications")
+        else->listOf("home","attendance","notifications","planning")
     }
     val primary=priority.filter{it!="profile"}.mapNotNull{id->destinations.firstOrNull{it.id==id}}
     val secondary=destinations.filter{d->d.id!="profile"&&primary.none{it.id==d.id}}
     Card(colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer),modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-            Text(if(isSnack)"Snack-Bar" else if(knownMode)"Restaurant-Bar" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
+            Text(if(isSnack)"Snack-Bar" else if(knownMode){if(snapshot?.optJSONObject("mode")?.optBoolean("bar_enabled")==true)"Restaurant-Bar" else "Restaurant"} else if(assignedCourier)"Restaurant" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(title,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer,modifier=Modifier.weight(1f));TextButton(onClick={navigate("profile")}){val photo=remember(preferences.photo){runCatching{zippleProfileImage(preferences.photo)}.getOrNull()};DisposableEffect(photo){onDispose{photo?.recycle()}};if(photo!=null)androidx.compose.foundation.Image(photo.asImageBitmap(),null,Modifier.size(32.dp).clip(androidx.compose.foundation.shape.CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop);Text(tr("Mon profil","My profile"))}}
             Text(if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
         }
@@ -165,8 +165,25 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val allowedIds=destinations.map{it.id}
     LaunchedEffect(tab,allowedIds){if(tab !in allowedIds)navigate("home")}
     when(if(tab in allowedIds)tab else "home"){
-        "home"->{Text(tr("Bienvenue dans votre espace","Welcome to your workspace"),style=MaterialTheme.typography.titleLarge);Text(tr("Retrouvez vos tâches dans les espaces autorisés.","Find your tasks in your assigned workspaces."));primary.filter{it.id!="home"}.forEach{d->OutlinedButton(onClick=d.action,modifier=Modifier.fillMaxWidth()){Text(d.label)}}}
-        "missions"->{if(knownMode&&!isSnack)key(session.member,site,tab){ZippleMissionWorkspace(api,session,site,en)}}
+        "home"->{
+            Text(tr("Votre service aujourd’hui","Your service today"),style=MaterialTheme.typography.titleLarge)
+            Text(when{
+                canManage->tr("Pilotez votre activité et votre équipe.","Manage your business and team.")
+                canServe&&canCash->tr("Suivez le service et les encaissements.","Follow service and payments.")
+                canServe->tr("Retrouvez vos tables et les demandes des clients.","Find your tables and customer requests.")
+                canCash->tr("Retrouvez les encaissements et additions.","Find payments and bills.")
+                assignedStation&&assignedCourier->tr("Retrouvez vos préparations et livraisons attribuées.","Find your assigned preparations and deliveries.")
+                assignedStation->tr("Suivez les préparations de vos postes.","Follow your assigned stations.")
+                assignedCourier->tr("Retrouvez vos missions attribuées.","Find your assigned deliveries.")
+                else->tr("Consultez vos informations et tâches attribuées.","Find your information and assigned tasks.")
+            })
+            primary.filter{it.id!="home"&&it.id!="profile"}.take(3).forEach{d->
+                OutlinedCard(onClick=d.action,modifier=Modifier.fillMaxWidth()){
+                    Column(Modifier.padding(16.dp)){Text(d.label,style=MaterialTheme.typography.titleMedium)}
+                }
+            }
+        }
+        "missions"->{if(!isSnack&&((knownMode&&canManage)||assignedCourier))key(session.member,site,tab){ZippleMissionWorkspace(api,session,site,en)}}
         "loyalty","delivery","connections"->{if(canManage)key(session.member,site,tab){ZippleCommerceWorkspace(api,session,site,en,tab)}}
         "profile"->{key(session.member,site,tab){
             ZippleProfilePhoto(api,session,site,en,preferences,online)
