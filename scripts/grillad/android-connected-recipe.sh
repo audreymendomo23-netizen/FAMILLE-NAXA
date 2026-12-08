@@ -19,6 +19,7 @@ cleanup() {
  fi
  adb shell wm size reset >/dev/null 2>&1 || true
  adb shell wm density reset >/dev/null 2>&1 || true
+ adb shell settings put system font_scale 1.0 >/dev/null 2>&1 || true
  adb reverse --remove tcp:4182 >/dev/null 2>&1 || true
  adb uninstall cm.naxa.grillad.test >/dev/null 2>&1 || true
  adb uninstall cm.naxa.grillad >/dev/null 2>&1 || true
@@ -39,6 +40,7 @@ adb shell run-as cm.naxa.grillad mkdir -p files
 adb shell -T "run-as cm.naxa.grillad sh -c 'cat > files/grillad-recipe-accounts.json'" < "$RUNNER_TEMP/grillad-real-accounts.json"
 adb shell wm size 720x1280
 adb shell wm density 320
+adb shell settings put system font_scale 1.0
 adb logcat -c
 has_stage() {
  adb logcat -d -s GRILLAD_RECIPE_STAGE:I | awk -v marker="$1" '$NF == marker {seen=1} END {exit !seen}'
@@ -81,8 +83,10 @@ grep -E '^GRILLAD_LOCAL_HTTP [a-z_]+ [1-5][0-9]{2}$' "$RUNNER_TEMP/grillad-andro
 grep -Eq 'OK \(1 test\)' "$RUNNER_TEMP/grillad-native-instrumentation.log"
 has_stage MENU_MEDIA_ENCODING_PASS
 has_stage AUTH_ROTATION_PASS
+has_stage AUTH_LARGE_FONT_PASS
+has_stage WORKSPACE_ADAPTIVE_PASS
 mkdir -p "$RUNNER_TEMP/grillad-visual-reception"
-for name in grillad-auth-landscape.png grillad-auth-portrait.png; do
+for name in grillad-auth-landscape.png grillad-auth-portrait.png grillad-auth-large-font.png; do
  adb exec-out run-as cm.naxa.grillad cat "files/$name" > "$RUNNER_TEMP/grillad-visual-reception/$name"
  test -s "$RUNNER_TEMP/grillad-visual-reception/$name"
 done
