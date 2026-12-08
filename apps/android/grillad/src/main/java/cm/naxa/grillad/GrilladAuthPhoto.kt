@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable internal fun GrilladAuthPhoto(description:String,tr:(String)->String={it}){
  var expanded by remember{mutableStateOf(false)}
- val motion=android.animation.ValueAnimator.areAnimatorsEnabled()&&LocalWindowInfo.current.isWindowFocused
+ val motion=grilladDecorativeMotion()
  androidx.activity.compose.BackHandler(enabled=expanded){expanded=false}
  SharedTransitionLayout(Modifier.fillMaxWidth()){
   AnimatedContent(targetState=expanded,transitionSpec={
