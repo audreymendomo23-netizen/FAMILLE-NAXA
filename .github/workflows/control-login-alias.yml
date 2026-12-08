@@ -30,9 +30,9 @@ jobs:
         run: |
           psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-native.sql -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-native-test.sql
           node --test docs/naxa-control/integration/client-access-reset/grillad-v2-native-rotation.test.mjs docs/naxa-control/integration/client-access-reset/grillad-v2-issue-adapter.test.mjs
-      - name: Qualify real PostgreSQL issuance transport
-        run: node --test docs/naxa-control/integration/client-access-reset/grillad-v2-postgres-issuance.test.mjs
+      - name: Install isolated source budget
+        run: psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-source.sql
       - name: Qualify persistent source throttling under concurrent requests
-        run: |
-          psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-source.sql
-          node --test docs/naxa-control/integration/client-access-reset/grillad-v2-source-limiter.test.mjs
+        run: node --test docs/naxa-control/integration/client-access-reset/grillad-v2-source-limiter.test.mjs
+      - name: Qualify real PostgreSQL lifecycle and source budget
+        run: node --test docs/naxa-control/integration/client-access-reset/grillad-v2-postgres-issuance.test.mjs
