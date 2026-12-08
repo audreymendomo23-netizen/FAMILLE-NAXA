@@ -534,3 +534,18 @@ test("immersive raster and geometry budgets are finite and bounded across displa
  assert.match(source,/gl\.STATIC_DRAW/);assert.match(source,/cachedBytes\+data.byteLength<=SCENE_GPU_GEOMETRY_BUDGET/);assert.match(source,/for\(const m of stage\)draw/);assert.match(source,/scanLight/);assert.match(source,/resizeObserver\?\.disconnect/);
  const preview=readRegressionSource("apps/web/zipple/src/business/ImmersivePreview.tsx","utf8");assert.match(preview,/zipple:immersive-owner/);assert.match(preview,/renderer.current\?\.dispose/);
 });
+
+import {ERP_OFFLINE_ACTIONS,validateOfflineErpIntent,canQueueOfflineErp,canReadOfflineSnapshot} from "../offline-policy";
+test("offline policy accepts exactly five existing ERP intent schemas and no credentials or confirmations",()=>{
+ const expense={category:"rent",label:"Test",method:"cash",amount_xaf:1500,reference:"R1",expense_date:"2026-12-08"};
+ const fixtures:Record<string,Record<string,unknown>>={produce:{item_id:"item",servings:5,expected_version:2},lot_receive:{ingredient_id:"i",label:"L1",supplier:"Supplier",qty_milli:1000,cost_xaf:500,expires_on:null},count_lot:{lot_id:"l",expected_milli:1000,counted_milli:900,reason:"Counted stock"},expense_record:expense,expense_submit:expense};
+ assert.deepEqual([...ERP_OFFLINE_ACTIONS].sort(),Object.keys(fixtures).sort());
+ for(const [action,payload] of Object.entries(fixtures)){assert.doesNotThrow(()=>validateOfflineErpIntent(action,payload));assert.throws(()=>validateOfflineErpIntent(action,{...payload,access_token:"not-a-real-token"}));assert.throws(()=>validateOfflineErpIntent(action,{}));}
+ for(const action of ["guest_order_create","payment_confirm","cash_close","login","erp_review_discard","__proto__"])assert.throws(()=>validateOfflineErpIntent(action,{}));
+ assert.throws(()=>validateOfflineErpIntent("produce",{...fixtures.produce,servings:10001}));
+ assert.throws(()=>validateOfflineErpIntent("count_lot",{...fixtures.count_lot,counted_milli:1001}));
+ assert.throws(()=>validateOfflineErpIntent("expense_record",{...expense,expense_date:"2026-02-30"}));
+ assert.throws(()=>validateOfflineErpIntent("expense_submit",{...expense,amount_xaf:"1500"}));
+ for(const role of ["promoteur","manager","staff","unknown"])for(const permitted of [true,false])for(const current of [true,false])for(const blocked of [true,false])assert.equal(canQueueOfflineErp(role,permitted,current,blocked),["promoteur","manager"].includes(role)&&permitted&&current&&!blocked);
+ assert.equal(canReadOfflineSnapshot("manager","erp_snapshot",{}),true);assert.equal(canReadOfflineSnapshot("staff","snapshot",{}),false);assert.equal(canReadOfflineSnapshot("unknown","snapshot",{}),false);assert.equal(canReadOfflineSnapshot("manager","snapshot",{site_id:"other"}),false);
+});
