@@ -1,3 +1,4 @@
+import {canReadOfflineSnapshot} from "../offline-policy";
 import {SpecialistWorkspace} from "./SpecialistWorkspace";
 import {VenueDesignEditor} from "./VenueDesignEditor";
 import {downloadGuestReceipt} from "./GuestReceipt";
@@ -45,7 +46,7 @@ export function BusinessWorkspace({experienceCandidate=false,collaborationCandid
  // Scoped, memory-only read cache. Never persist tokens or business snapshots to disk.
  const offlineReads=useRef(new Map<string,any>());
  const call=async(action:string,body:Record<string,unknown>={})=>{
-   const readable=role!=="staff"&&["snapshot","erp_snapshot"].includes(action)&&Object.keys(body).length===0;
+   const readable=canReadOfflineSnapshot(role,action,body);
    if(!navigator.onLine){if(readable&&offlineReads.current.has(action))return structuredClone(offlineReads.current.get(action));throw Error("OFFLINE_CONFIRMATION_REQUIRED")}
    try{const result=(await businessRequest(base,action,{...body,site_id:site},token)).data;if(readable)offlineReads.current.set(action,structuredClone(result));return result}
    catch(e){if(e instanceof Error&&"status" in e&&[401,403].includes(Number(e.status)))offlineReads.current.clear();throw e}
