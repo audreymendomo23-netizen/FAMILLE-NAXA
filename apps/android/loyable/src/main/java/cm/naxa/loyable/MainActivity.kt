@@ -75,14 +75,28 @@ private val flowCopy=mapOf("fr" to mapOf("legal" to "Conditions d’utilisation 
 "en" to mapOf("legal" to "Terms of use and privacy policy — acceptance required.","read" to "Read documents","terms" to "Terms of use","privacy" to "Privacy policy","accept" to "I have read and accept","continue" to "Continue","discovery" to "Discover LOYABLE","tour" to "Getting started","discoveryText" to "Manage your property and find the services available to your role.","tourText" to "Open your personal workspace. Your data and access remain protected.","owner" to "Landlord workspace","manager" to "Manager workspace","associate" to "Associate workspace","concierge" to "Caretaker workspace","tenant" to "Tenant workspace","publisher" to "Property listings","support" to "Support"),
 "ff-CM" to mapOf("legal" to "Sarɗiiji kuutorgol e kisal keɓe.","read" to "Janngu ɗerewol","terms" to "Sarɗiiji kuutorgol","privacy" to "Kisal keɓe","accept" to "Mi janngii, mi jaɓii","continue" to "Jokku","discovery" to "Anndu LOYABLE","tour" to "Fuɗɗo","discoveryText" to "Naatu e nokkuure golle maa.","tourText" to "Reenu konte maa.","owner" to "Nokkuure joom suudu","manager" to "Nokkuure hooreejo","associate" to "Nokkuure renndiiɗo","concierge" to "Nokkuure reenooɗo","tenant" to "Nokkuure jooɗiiɗo","publisher" to "Hollude suudu","support" to "Ballal"),"ar" to mapOf("legal" to "يجب قبول شروط الاستخدام وسياسة الخصوصية.","read" to "قراءة المستندات","terms" to "شروط الاستخدام","privacy" to "سياسة الخصوصية","accept" to "قرأت وأوافق","continue" to "متابعة","discovery" to "اكتشف LOYABLE","tour" to "البدء","discoveryText" to "أدر ممتلكاتك واستخدم الخدمات المتاحة حسب صلاحياتك.","tourText" to "مساحتك الشخصية وبياناتك محمية.","owner" to "مساحة المؤجر","manager" to "مساحة المسؤول","associate" to "مساحة الشريك","concierge" to "مساحة المشرف","tenant" to "مساحة المستأجر","publisher" to "الإعلانات العقارية","support" to "الدعم"))
 class MainActivity:ComponentActivity(){
+ private companion object { var startupPlayed=false }
+ private var startupVisible by mutableStateOf(false)
  private var lockGeneration by mutableIntStateOf(0)
  private var incomingTenantEntry by mutableStateOf<String?>(null)
  private fun acceptLink(value:android.content.Intent){
   if(value.action==android.content.Intent.ACTION_VIEW){incomingTenantEntry=value.dataString?.takeIf{TenantEntry.isEntry(it)||ReferralEntry.parse(it)!=null};setIntent(android.content.Intent(android.content.Intent.ACTION_MAIN))}
  }
- override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);enableEdgeToEdge();acceptLink(intent);setContent{LoyableEntry(lockGeneration,incomingTenantEntry){incomingTenantEntry=null}}}
+ override fun onCreate(savedInstanceState:Bundle?){
+  super.onCreate(savedInstanceState);enableEdgeToEdge();acceptLink(intent)
+  startupVisible=!startupPlayed&&savedInstanceState==null&&android.animation.ValueAnimator.areAnimatorsEnabled()
+  startupPlayed=true
+  setContent{
+   Box(Modifier.fillMaxSize().then(if(startupVisible)Modifier.pointerInput(Unit){
+    awaitPointerEventScope{while(true){val event=awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial);if(event.changes.any{it.pressed&&!it.previousPressed}){startupVisible=false;break}}}
+   }else Modifier)){
+    LoyableEntry(lockGeneration,incomingTenantEntry){incomingTenantEntry=null}
+    if(startupVisible)LoyableStartup{startupVisible=false}
+   }
+  }
+ }
  override fun onNewIntent(intent:android.content.Intent){super.onNewIntent(intent);acceptLink(intent)}
- override fun onStop(){lockGeneration++;super.onStop()}
+ override fun onStop(){startupVisible=false;lockGeneration++;super.onStop()}
 }
 @OptIn(ExperimentalFoundationApi::class)
 @Composable internal fun LoyableEntry(lockGeneration:Int,incomingTenantEntry:String?=null,apiOverride:LoyableAuth?=null,onLinkConsumed:()->Unit={}){

@@ -306,6 +306,12 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   SessionVault(rule.activity).clear()
   rule.setContent{LoyableEntry(0,apiOverride=api)}
   readyTag("living-login-id")
+  if(role=="owner")for(asset in listOf(LoyableStartupTimeline.BRAND_ASSET,LoyableStartupTimeline.PRODUCT_ASSET)){
+   val bitmap=rule.activity.assets.open(asset).use{android.graphics.BitmapFactory.decodeStream(it)}
+   assertNotNull("Bundled startup logo: "+asset,bitmap)
+   assertTrue("Transparent startup logo: "+asset,bitmap!!.hasAlpha())
+   bitmap.recycle()
+  }
   rule.waitUntil(30000){rule.onAllNodesWithTag("living-photo-"+LOYABLE_LOGIN_PHOTO,useUnmergedTree=true).fetchSemanticsNodes().size==1}
   rule.onNodeWithTag("living-login-hero").assertExists()
   rule.onNodeWithTag("living-login-frame").assertExists()
