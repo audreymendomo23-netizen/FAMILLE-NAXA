@@ -24,7 +24,7 @@ begin
  select coalesce(jsonb_agg(to_jsonb(y) order by y.settled_at,y.group_id),'[]'::jsonb) into groups
  from (select p.id group_id,p.amount_xaf paid_xaf,p.method,p.created_at settled_at,
  (select coalesce(sum(f.amount_xaf),0) from public.zp_cash_outflows f join public.zp_cash_receipts r on r.id=f.source_id and r.org_id=f.org_id and r.site_id=f.site_id where r.payment_group_id=p.id and f.kind='refund' and f.org_id=g.org_id and f.site_id=g.site_id) refunded_xaf
- from public.zp_payment_groups p join public.zp_collaboration_collections cc on cc.group_id=p.id and cc.org_id=p.org_id and cc.site_id=p.site_id
+ from public.zp_payment_groups p
  where c.mode in ('M1','M3') and p.org_id=g.org_id and p.site_id=g.site_id and p.table_session_id=g.table_session_id
  and exists(select 1 from public.zp_orders o where o.id=any(p.order_ids) and o.guest_id=g.id and o.org_id=g.org_id and o.site_id=g.site_id and o.table_session_id=g.table_session_id))y;
  return jsonb_build_object('enabled',true,'mode',c.mode,'organizer',coalesce(c.organizer_guest_id=g.id,false),'closed',closed,'own_orders',own_orders,
