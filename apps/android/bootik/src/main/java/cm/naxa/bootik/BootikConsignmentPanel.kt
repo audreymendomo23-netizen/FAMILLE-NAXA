@@ -21,7 +21,7 @@ private fun positive(v:String,max:Long)=v.matches(Regex("[0-9]{1,10}"))&&(v.toLo
 
 private fun consignDigest(value:String)=MessageDigest.getInstance("SHA-256").digest(value.toByteArray(Charsets.UTF_8)).joinToString(""){"%02x".format(it.toInt() and 255)}
 private val consignUuid=Regex("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
-private class ConsignJournal(context:Context,session:BootikSession,site:String,activity:String){
+internal class ConsignJournal(context:Context,session:BootikSession,site:String,activity:String){
  private val prefs=context.getSharedPreferences("bootik_consignment_recovery",Context.MODE_PRIVATE)
  private val key=consignDigest(listOf(session.organization,session.member,session.scopeStamp,site,activity).joinToString("|"))
  init{require(listOf(session.organization,session.member,site,activity).all{consignUuid.matches(it)}&&session.scopeStamp.matches(Regex("[0-9a-f]{32}")))}
@@ -32,7 +32,7 @@ private class ConsignJournal(context:Context,session:BootikSession,site:String,a
  }
  fun clear(id:String){require(read()?.first==id&&prefs.edit().remove(key).commit())}
 }
-private fun validateConsignReceipt(r:JSONObject):String{
+internal fun validateConsignReceipt(r:JSONObject):String{
  require(consignUuid.matches(r.getString("id"))&&r.get("financial_effect")==false)
  val n=listOf("quantity","shipped","received","damaged","in_transit").map{k->val v=r.get(k);require(v is Number);val x=v.toLong();require(x>=0&&v.toDouble()==x.toDouble());x}
  require(n[0]>0&&n[1]<=n[0]&&n[2]<=n[1]&&n[3]<=n[2]&&n[4]==n[1]-n[2])
