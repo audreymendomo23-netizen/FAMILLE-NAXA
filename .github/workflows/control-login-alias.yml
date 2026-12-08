@@ -48,3 +48,18 @@ jobs:
         run: node --test docs/naxa-control/integration/client-access-reset/ns-v2-postgres-issuance.test.mjs
       - name: Qualify GRILLAD HTTP boundary with server-trusted context
         run: node --test docs/naxa-control/integration/client-access-reset/grillad-v2-http-gateway.test.mjs
+
+  edge-runtime:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.5.6
+      - name: Type-check actual Edge entry point and resolve pinned dependency
+        run: deno check --lock=deno-identity-v2.lock supabase/functions/naxa-control-client-provision/index.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: identity-v2-edge-dependency-lock
+          path: deno-identity-v2.lock
+          if-no-files-found: error
