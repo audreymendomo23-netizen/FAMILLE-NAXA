@@ -44,7 +44,9 @@ begin
   if v->>'group_due_xaf'<>'15000' or v->>'group_ready'<>'true' then raise exception 'M1_QUOTE';end if;
   begin perform public.zp_collaboration_collect(a,s,cash,ts,req,'cash',14999,null);raise exception 'WRONG_AMOUNT_ALLOWED';exception when others then if sqlerrm<>'SALE_NOT_SETTLEABLE' then raise;end if;end;
   begin perform public.zp_collaboration_collect(repeat('b',64),s,cash,ts,req,'cash',15000,null);raise exception 'UNGRANTED_CASH_ALLOWED';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
-  gid:=public.zp_collaboration_collect(a,s,cash,ts,req,'cash',15000,null);
+  begin perform public.zp_collaboration_collect(a,s,cash,ts,req,'cash',15000,null,array[orders[1],orders[2]]);raise exception 'STALE_QUOTE_ALLOWED';exception when others then if sqlerrm<>'COLLABORATION_QUOTE_CHANGED' then raise;end if;end;
+  gid:=public.zp_collaboration_collect(a,s,cash,ts,req,'cash',15000,null,orders);
+  begin perform public.zp_collaboration_collect(a,s,cash,ts,req,'cash',15000,null,array[orders[1]]);raise exception 'RETRY_SCOPE_CHANGED';exception when others then if sqlerrm<>'IDEMPOTENCY_CONFLICT' then raise;end if;end;
   if gid is distinct from public.zp_collaboration_collect(a,s,cash,ts,req,'cash',15000,null) then raise exception 'RETRY_CHANGED';end if;
   if (select count(*) from public.zp_cash_receipts where payment_group_id=gid)<>3 or (select sum(amount_xaf) from public.zp_cash_receipts where payment_group_id=gid)<>15000 then raise exception 'RECEIPT_MISMATCH';end if;
   begin perform public.zp_collaboration_collect(a,s,cash,ts,gen_random_uuid(),'cash',15000,null);raise exception 'DOUBLE_COLLECTION';exception when others then if sqlerrm<>'SALE_NOT_SETTLEABLE' then raise;end if;end;
