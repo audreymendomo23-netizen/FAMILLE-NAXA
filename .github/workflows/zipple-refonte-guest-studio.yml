@@ -50,6 +50,8 @@ jobs:
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 40); do if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
+          node -e 'require("esbuild").buildSync({entryPoints:["apps/web/zipple/src/business/ExperienceVisualFixture.tsx"],bundle:true,platform:"node",format:"cjs",loader:{".css":"empty"},outfile:"/tmp/zipple-experience-visual.cjs"})'
+          node /tmp/zipple-experience-visual.cjs
           node docs/apps/zipple/n2-n5/refonte-guest-browser.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()

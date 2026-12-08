@@ -1,6 +1,6 @@
 // Real Chromium, isolated in-memory demo only. No hosted API or actual financial operation.
 import assert from "node:assert/strict";
-import {mkdir} from "node:fs/promises";
+import {mkdir,readFile} from "node:fs/promises";
 import {chromium} from "playwright";
 const base="http://127.0.0.1:4173";
 const browser=await chromium.launch({headless:true});
@@ -49,6 +49,21 @@ try{
    await page.screenshot({path:"zipple-browser-proof/confirmation-"+width+".png",fullPage:true});
    console.log("ZIPPLE_QR_DEMO_BROWSER_PASS width="+width);
   }finally{await context.close()}
+ }
+ // Static professional visual shells (not authenticated workflows); real CSS, local image and actual components.
+ for(const id of ["owner","cashier","kitchen"]){
+  const html=await readFile("zipple-browser-proof/fixtures/"+id+".html","utf8");
+  for(const width of [320,412,768,1440]){
+   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",serviceWorkers:"block"});
+   try{
+    await context.route("**/*",route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+    const page=await context.newPage();await page.setContent(html,{waitUntil:"load"});
+    assert.equal(await page.locator(".zp-bento-grid button").count(),3);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,"professional horizontal overflow "+id+" "+width);
+    assert.equal(await page.locator(".zp-experience-photo").evaluate(img=>img.complete&&img.naturalWidth>0),true,"local illustration missing");
+    await page.screenshot({path:"zipple-browser-proof/pro-"+id+"-"+width+".png",fullPage:true});
+   }finally{await context.close()}
+  }
  }
  // Separate real service-worker rehearsal: cached shell only, no false claim of durable business state.
  const pwa=await browser.newContext({viewport:{width:360,height:800},serviceWorkers:"allow",reducedMotion:"reduce"});
