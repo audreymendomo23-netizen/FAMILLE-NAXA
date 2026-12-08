@@ -1,7 +1,7 @@
 import {randomBytes,createHash,scrypt,timingSafeEqual} from 'node:crypto';
 import {promisify} from 'node:util';
 import {Buffer} from 'node:buffer';
-import {template,previewCsv} from './stock-import.mjs';
+import {template,previewCsv,previewPartnerCsv} from './stock-import.mjs';
 const derive=promisify(scrypt), digest=t=>createHash('sha256').update(t).digest('hex');
 export async function verifier(password,salt){return (await derive(password,Buffer.from(salt,'hex'),64)).toString('hex')}
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -30,6 +30,8 @@ function normalizeMaster(kind,p){
  if(!Number.isInteger(p.terms_days)||p.terms_days<0||p.terms_days>365)throw Error('INVALID_TERMS');
  return {name,phone,email,whatsapp,terms_days:p.terms_days};
 }
+// Pure Import 360 staging reuses the exact existing ERP partner normalization.
+export function previewPartnerFile(kind,source){return previewPartnerCsv(kind,source,normalizeMaster)}
 export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb=null,provisionToken=null,legalDocuments=[],requireLegalDocuments=false,authThrottle=/** @type {null|((identifier:string)=>Promise<boolean>)} */(null)}={}){
  const attempts=new Map();
  // Legal content must be provided by the authorized BOOTIK owner, never borrowed from another brand.

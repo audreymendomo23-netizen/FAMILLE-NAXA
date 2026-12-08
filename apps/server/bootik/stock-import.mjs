@@ -15,8 +15,8 @@ export const profileColumns={
 };
 const common=['nom','sku','unite','prix_fcfa','code_barres','lot','peremption','emplacement','minimum','cible','quantite_initiale'];
 export function template(profile){const cols=profileColumns[profile];if(!cols)throw Error('UNKNOWN_PROFILE');return '\uFEFF'+[...common,...cols].join(';')+'\r\n'}
-export function parseCsv(source){
- if(typeof source!=='string'||source.length>10000||source.includes('\u0000'))throw Error('INVALID_CSV');
+export function parseCsv(source,maxLength=10000){
+ if(typeof source!=='string'||source.length>maxLength||source.includes('\u0000'))throw Error('INVALID_CSV');
  const s=source.replace(/^\uFEFF/,'');let row=[],rows=[],field='',quoted=false,closed=false;
  const pushField=()=>{row.push(field);field='';closed=false};const pushRow=()=>{pushField();if(row.some(x=>x.trim()!==''))rows.push(row);row=[]};
  for(let i=0;i<s.length;i++){const ch=s[i];
@@ -47,4 +47,45 @@ export function previewCsv(profile,source,normalizeMaster){
   seenSku.add(data.sku);if(data.barcode)seenBar.add(data.barcode);
   return {row:i+2,status:'create',data:{...data,attributes,is_serialized:serialized},quantity};
  }catch(e){return {row:i+2,status:'reject',reason:e.message||'LIGNE_INVALIDE'}}});
+}
+
+ 
+// Import 360 D19A: syntax-only partner staging; no database writes, no network membership.
+// Stable external references are scoped and persisted only by a future transactional adapter.
+const partnerFields=Object.freeze({
+ customer:Object.freeze(['reference_externe','nom','telephone','email']),
+ supplier:Object.freeze(['reference_externe','nom','telephone','email','whatsapp','delai_reglement_jours'])
+});
+export function partnerTemplate(kind){
+ const fields=Object.hasOwn(partnerFields,kind)?partnerFields[kind]:null;
+ if(!fields)throw Error('TYPE_TIERS_INVALIDE');
+ return '\uFEFF'+fields.join(';')+'\r\n';
+}
+export function previewPartnerCsv(kind,source,normalizeMaster){
+ const fields=Object.hasOwn(partnerFields,kind)?partnerFields[kind]:null;
+ if(!fields)throw Error('TYPE_TIERS_INVALIDE');
+ const rows=parseCsv(source,250000);
+ if(rows.length<2||rows.length>1001)throw Error('CSV_TIERS_1_A_1000_ENREGISTREMENTS');
+ const header=rows.shift().map(norm);
+ if(new Set(header).size!==header.length||header.some(x=>!fields.includes(x))||
+   !['reference_externe','nom',...(kind==='supplier'?['delai_reglement_jours']:[])].every(x=>header.includes(x)))throw Error('ENTETES_INVALIDES');
+ const refAt=header.indexOf('reference_externe'),counts=new Map();
+ const refOf=row=>String(row[refAt]??'').trim().toUpperCase();
+ for(const row of rows){const ref=refOf(row);if(ref)counts.set(ref,(counts.get(ref)??0)+1)}
+ return rows.map((row,i)=>{
+  const record=i+1;
+  try{
+   if(row.length!==header.length)throw Error('COLONNES_INVALIDES');
+   const p=Object.fromEntries(header.map((k,j)=>[k,row[j].trim()]));
+   const external_ref=refOf(row);
+   if(!/^[A-Z0-9][A-Z0-9._/-]{0,79}$/.test(external_ref))throw Error('REFERENCE_EXTERNE_INVALIDE');
+   if(counts.get(external_ref)!==1)throw Error('DOUBLON_FICHIER');
+   const input={name:p.nom,phone:p.telephone??'',email:p.email??''};
+   if(kind==='supplier'){
+    if(!/^\d{1,3}$/.test(p.delai_reglement_jours))throw Error('INVALID_TERMS');
+    Object.assign(input,{whatsapp:p.whatsapp??'',terms_days:Number(p.delai_reglement_jours)});
+   }
+   return {record,status:'valid',external_ref,data:normalizeMaster(kind,input)};
+  }catch(e){return {record,status:'reject',reason:e.message||'LIGNE_INVALIDE'}}
+ });
 }

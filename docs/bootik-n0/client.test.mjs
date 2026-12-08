@@ -81,3 +81,31 @@ test('multisite summary never treats an unavailable site as zero or double-count
 
 
 test('professional navigation reorders but never removes or grants a route',async()=>{const {orderedWorkspaceRoutes,routeIds}=await import('../../apps/web/bootik/src/workspace-navigation.mjs');for(const role of ['promoteur','manager','staff'])for(const f of ['director','site_manager','stock_manager','buyer','cashier','accountant','auditor','delivery','territory_manager','sales','picker','collection','crm','unknown',null]){const ordered=orderedWorkspaceRoutes(role,f);assert.equal(ordered[0],'overview');assert.equal(ordered.length,new Set(ordered).size);assert.deepEqual([...ordered].sort(),routeIds(role).sort())}assert.deepEqual(orderedWorkspaceRoutes('manager','stock_manager').slice(0,4),['overview','stock','catalog','purchases']);assert.deepEqual(orderedWorkspaceRoutes('manager','buyer').slice(0,4),['overview','purchases','catalog','stock']);});
+
+
+// D19A: Import 360 prevalidation, independent of SQL, B2B, plan or transport.
+import {partnerTemplate,parseCsv} from '../../apps/server/bootik/stock-import.mjs';
+import {previewPartnerFile} from '../../apps/server/bootik/service.mjs';
+test('Import 360 customer: 1000 records, stable references and preserved phone',()=>{
+ const rows=Array.from({length:1000},(_,i)=>'cl'+i+';Client '+i+';0690000000;');
+ const csv=partnerTemplate('customer')+rows.join('\n');
+ const result=previewPartnerFile('customer',csv);
+ assert.equal(result.length,1000);
+ assert.ok(result.every(r=>r.status==='valid'));
+ assert.deepEqual(result[0],{record:1,status:'valid',external_ref:'CL0',data:{name:'Client 0',phone:'0690000000',email:''}});
+ assert.throws(()=>previewPartnerFile('customer',csv+'\nCL1000;Client;1;'),{message:'CSV_TIERS_1_A_1000_ENREGISTREMENTS'});
+ assert.throws(()=>parseCsv('x'.repeat(10001)),{message:'INVALID_CSV'});
+});
+test('Import 360 rejects all duplicate references and disallows financial columns',()=>{
+ const result=previewPartnerFile('customer','reference_externe;nom;email\ncl01;A;a@b.co\nCL01;B;b@c.co\ncl02;C;bad');
+ assert.deepEqual(result.map(r=>r.reason),['DOUBLON_FICHIER','DOUBLON_FICHIER','INVALID_EMAIL']);
+ assert.throws(()=>previewPartnerFile('customer','reference_externe;nom;encours_fcfa\nCL01;A;100'),{message:'ENTETES_INVALIDES'});
+ assert.throws(()=>previewPartnerFile('customer','reference_externe;nom\nCL01;"bad'),{message:'INVALID_CSV_QUOTE'});
+ assert.throws(()=>partnerTemplate('constructor'),{message:'TYPE_TIERS_INVALIDE'});
+});
+test('Import 360 supplier uses the existing master validation and no implicit terms',()=>{
+ const result=previewPartnerFile('supplier',partnerTemplate('supplier')+'FO01;"Nom; SA";0690000000;test@example.com;+237690000000;30\nFO02;B;;;;\nFO03;C;;;;366');
+ assert.deepEqual(result[0].data,{name:'Nom; SA',phone:'0690000000',email:'test@example.com',whatsapp:'237690000000',terms_days:30});
+ assert.deepEqual(result.slice(1).map(r=>r.reason),['INVALID_TERMS','INVALID_TERMS']);
+ assert.throws(()=>previewPartnerFile('supplier','reference_externe;nom\nFO01;A'),{message:'ENTETES_INVALIDES'});
+});
