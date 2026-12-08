@@ -43,7 +43,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
     var cart by remember(session.member,site) { mutableStateOf<Map<String,Int>>(emptyMap()) }
-    var menuSearch by remember(session.member,site){mutableStateOf("")};var orderSearch by remember(session.member,site){mutableStateOf("")};var cashSearch by remember(session.member,site){mutableStateOf("")};var stockSearch by remember(session.member,site){mutableStateOf("")};var lowOnly by remember(session.member,site){mutableStateOf(false)}
+    var menuSearch by remember(session.member,site){mutableStateOf("")};var orderSearch by remember(session.member,site){mutableStateOf("")};var cashSearch by remember(session.member,site){mutableStateOf("")};var stockSearch by remember(session.member,site){mutableStateOf("")};var lowOnly by remember(session.member,site,session.token){mutableStateOf(false)}
     var orderKey by remember { mutableStateOf(UUID.randomUUID().toString()) }
     var quoteKey by remember { mutableStateOf(UUID.randomUUID().toString()) }
     var plan by remember { mutableStateOf("ACCESS") }
@@ -54,18 +54,18 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val settlementKeys=remember { mutableMapOf<String,Pair<String,String>>() }
     var channel by remember { mutableStateOf("counter") };var tableSession by remember { mutableStateOf("") }
     var tableLabel by remember(session.member,site){mutableStateOf("")}
-    var pickup by remember(session.member,site){mutableStateOf(false)}
+    var pickup by remember(session.member,site,session.token){mutableStateOf(false)}
     var tableQr by remember(session.member,site){mutableStateOf<Pair<String,String>?>(null)}
     val canManage=session.role in setOf("promoteur","manager")
     val online=rememberZippleConnectivity()
-    suspend fun load(){snapshot=api.call(session,site,"snapshot") as? JSONObject}
+    suspend fun load(){try{snapshot=api.call(session,site,"snapshot") as? JSONObject}catch(c:CancellationException){throw c}catch(e:Exception){if(!canManage||(e is ZippleHttpException&&e.status in listOf(401,403)))snapshot=null;throw e}}
     suspend fun loadErp(){erp=api.call(session,site,"erp_snapshot") as? JSONObject}
     fun run(block:suspend ()->Unit){if(!online){message=tr("Connexion requise pour confirmer","Connection required for confirmation");return};if(busy||!session.permits(site))return;busy=true;message="";scope.launch{
         try{block()}catch(c:CancellationException){throw c}catch(_:Exception){message=tr("Opération non confirmée","Operation unconfirmed")}finally{busy=false}
     }}
     LaunchedEffect(session.token,site,tab,online){
         if(!online)return@LaunchedEffect
-        do{if(!busy)try{load()}catch(c:CancellationException){throw c}catch(e:Exception){if(e is ZippleHttpException && e.status in listOf(401,403)||!canManage)snapshot=null;message=tr("Données non actualisées — connexion requise pour confirmer","Data not refreshed — connection required for confirmation")};if(tab=="orders")delay(5000)}while(tab=="orders")
+        do{if(!busy)try{load()}catch(c:CancellationException){throw c}catch(e:Exception){if(e is ZippleHttpException && e.status in listOf(401,403)||!canManage)snapshot=null;message=tr("Données non actualisées — connexion requise pour confirmer","Data not refreshed — connection required for confirmation")};if(tab=="orders"||session.role=="staff")delay(5000)}while(tab=="orders"||session.role=="staff")
     }
     val operationalRoles=snapshot?.optJSONArray("operation_roles")
     val canServe=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it) in setOf("server","floor")})
@@ -77,9 +77,9 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val canOrderWrite=(canServe||canCash)&&snapshot?.optJSONObject("mode")!=null&&!busy&&online&&session.permits(site)
     val isSnack=snapshot?.optJSONObject("mode")?.optString("space")=="snack_bar"
     val knownMode=snapshot?.optJSONObject("mode")!=null
-    var posts by remember(session.member,site){mutableStateOf<List<String>>(emptyList())}
-    var assignedStation by remember(session.member,site){mutableStateOf(false)}
-    var assignedCourier by remember(session.member,site){mutableStateOf(false)}
+    var posts by remember(session.member,site,session.token){mutableStateOf<List<String>>(emptyList())}
+    var assignedStation by remember(session.member,site,session.token){mutableStateOf(false)}
+    var assignedCourier by remember(session.member,site,session.token){mutableStateOf(false)}
     LaunchedEffect(session.token,site,online,knownMode,isSnack){
         posts=emptyList();assignedStation=false;assignedCourier=false
         if(canManage||!online)return@LaunchedEffect
