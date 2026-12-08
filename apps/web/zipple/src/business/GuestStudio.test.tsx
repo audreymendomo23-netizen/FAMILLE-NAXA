@@ -98,3 +98,23 @@ test("all professional sessions retain independent profile entry and support wit
  const widget=renderToStaticMarkup(<SupportWidget en={false} onOpen={()=>{}}/>);
  assert.match(widget,/Assistance NAXA/);assert.match(widget,/aria-expanded="false"/);
 });
+
+import {supportDraft,submitSupportDraft} from "./central-support-request.mjs";
+test("support widget requires explicit consent and reuses ticket on uncertain forwarding",async()=>{
+ const ids=["10000000-0000-0000-0000-000000000001","10000000-0000-0000-0000-000000000002"];
+ assert.throws(()=>supportDraft({subject:"Help",description:"Issue",category:"account",consent:false}));
+ const d=supportDraft({subject:" Help ",description:" Issue ",category:"account",consent:true},()=>ids.shift());
+ const calls:any[]=[];let fail=true;const ticket="20000000-0000-0000-0000-000000000001",outbox="20000000-0000-0000-0000-000000000002";
+ const call=async(action:string,body:any)=>{calls.push({action,body});if(body.operation==="work_create")return {confirmed:true,id:ticket};if(fail)throw Error("network");return {confirmed:true,id:outbox}};
+ await assert.rejects(submitSupportDraft(call,d));assert.equal(d.ticket,ticket);
+ fail=false;assert.deepEqual(await submitSupportDraft(call,d),{ticket,queued:true});
+ assert.equal(calls.filter(x=>x.body.operation==="work_create").length,1);
+ assert.deepEqual(calls[1],calls[2]);
+ assert.equal(calls[1].body.payload.consent,true);
+});
+test("support creation uncertain response preserves idempotency and does not forward prematurely",async()=>{
+ const d=supportDraft({subject:"Help",description:"Issue",category:"other",consent:true},()=>"10000000-0000-0000-0000-000000000003");
+ const calls:any[]=[];const call=async(a:string,b:any)=>{calls.push(b);return {confirmed:false}};
+ await assert.rejects(submitSupportDraft(call,d));await assert.rejects(submitSupportDraft(call,d));
+ assert.equal(d.ticket,null);assert.equal(calls.length,2);assert.deepEqual(calls[0],calls[1]);assert.equal(calls[0].operation,"work_create");
+});
