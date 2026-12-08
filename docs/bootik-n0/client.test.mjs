@@ -267,3 +267,32 @@ test('C05 P3 ZIPPLE bridge candidate preserves native scope, package quantity, a
  assert.throws(()=>planZipplePurchase({...input,order:{...order,lines:[{...line,totalXaf:11999}]}}),{message:'BRIDGE_PRICE_MISMATCH'});
  assert.throws(()=>planZipplePurchase({...input,order:{...order,lines:[line,line]}}),{message:'BRIDGE_ORDER_INVALID'});
 });
+
+
+test('F02 P1 Web stock import validates all segments, retains batch identity and verifies real-shaped receipts on retry',async()=>{
+ const {prepareStockSegments,previewStockSegments,applyStockSegments}=await import('../../apps/web/bootik/src/stock-import-flow.mjs');
+ const {previewCsv}=await import('../../apps/server/bootik/stock-import.mjs');
+ const id=n=>'00000000-0000-0000-0000-'+String(n).padStart(12,'0');
+ const scope={organization_id:id(1),member_id:id(2),site_id:id(3),activity_id:id(4),scope_stamp:'a'.repeat(32)};
+ const header='nom;sku;unite;prix_fcfa;quantite_initiale';
+ const lines=Array.from({length:61},(_,i)=>'Article '+i+';REF-'+i+';unit;100;2');
+ const csv=[header,...lines].join('\n');
+ const plan=await prepareStockSegments(csv,scope);
+ assert.equal(plan.segments.length,3);assert.equal(plan.record_count,61);
+ const repeated=await prepareStockSegments(csv,scope);
+ assert.deepEqual(repeated,plan);
+ assert.notEqual((await prepareStockSegments(csv,{...scope,member_id:id(99)})).segments[0].batch_id,plan.segments[0].batch_id);
+ assert.notEqual((await prepareStockSegments(csv,{...scope,scope_stamp:'b'.repeat(32)})).journal_key,plan.journal_key);
+ const preview=async(action,p)=>{assert.equal(action,'stock-import-preview');return {rows:previewCsv('boutique',p.csv,(k,d)=>({...d,sku:d.sku.toUpperCase()}))}};
+ const rows=await previewStockSegments(plan,preview);
+ assert.equal(rows.length,61);assert.equal(rows[60].row,62);assert.ok(rows.every(x=>x.status==='create'));
+ const duplicates=await prepareStockSegments([header,...lines.slice(0,30),'Duplicate;ref-0;unit;100;2'].join('\n'),scope);
+ assert.equal((await previewStockSegments(duplicates,preview)).at(-1).reason,'DOUBLON_FICHIER');
+ const receipts=new Map();let writes=0,fail=true;
+ const server=async(action,p)=>{assert.equal(action,'stock-import-apply');const s=plan.segments.find(x=>x.batch_id===p.batch_id);assert.equal(p.csv,s.csv);if(receipts.has(p.batch_id))return receipts.get(p.batch_id);
+  const report=Array.from({length:s.last_record-s.first_record+1},(_,i)=>({row:i+2,item_id:id(1000+s.first_record+i),balance_id:id(2000+s.first_record+i)}));const result={batch_id:p.batch_id,report};
+  writes++;receipts.set(p.batch_id,result);if(fail&&s.first_record===31)throw Error('NETWORK_LOST_AFTER_COMMIT');return result};
+ const progress=[];await assert.rejects(applyStockSegments(plan,server,n=>progress.push(n)),{message:'NETWORK_LOST_AFTER_COMMIT'});assert.deepEqual(progress,[30]);assert.equal(writes,2);
+ fail=false;assert.equal(await applyStockSegments(repeated,server),61);assert.equal(writes,3);
+ await assert.rejects(applyStockSegments(plan,async()=>({batch_id:plan.segments[0].batch_id,report:[]})),{message:'INVALID_RECEIPT'});
+});
