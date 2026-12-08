@@ -78,7 +78,7 @@ test('real PostgreSQL lifecycle: native provision, organization binding, HMAC, e
  assert.equal(issued.ok,true);assert.equal(issued.identifier,'GR-MENDOMO');assert.match(issued.code,/^[0-9]{6}$/);
  const digest=createHmac('sha256',key).update(JSON.stringify(['activation-code-v2','grillad',issued.identifier,issued.code])).digest('hex');
  assert.equal(sql("select code_digest from naxa_control_private.activation_v2 where user_id=:'userId' and state='issued';",ctx),digest);
- assert.equal(issueBound({...ctx,organizationId:randomUUID(),identifier:issued.identifier,digest}),false);
+ assert.equal(await issueBound({...ctx,organizationId:randomUUID(),identifier:issued.identifier,digest}),false);
  const input={identifier:issued.identifier,code:issued.code,rateContext:trusted};
  assert.equal((await adapter.begin({...input,rateContext:{}})).ok,false);
  for(let i=0;i<20;i++)assert.equal((await adapter.begin({identifier:'GR-ABSENT'+i,code:issued.code,rateContext:exhausted})).ok,false);
