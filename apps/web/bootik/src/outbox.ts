@@ -10,7 +10,20 @@ export async function pending(orgId:string,memberId:string,siteId:string){return
 export function verifyReceipt(e:Event,r:any):Event["state"]{const action=e.aggregateType==="business"?"sync-business":e.aggregateType==="sale"?"sync-sale":e.aggregateType==="stock"?"sync-stock":e.aggregateType==="item-sale"?"sync-item-sale":null;const key=e.aggregateType==="business"?"business_id":e.aggregateType==="sale"?"sale_id":e.aggregateType==="stock"?"stock_event_id":"sale_group_id";if(!action||!r||r.app_id!=="BOOTIK"||r.event_id!==e.eventId||r.organization_id!==e.orgId||r.member_id!==e.memberId||r.site_id!==e.siteId||r.action!==action||!["acknowledged","conflict","rejected"].includes(r.state)||(r.state==="acknowledged"&&(typeof r.result?.[key]!=="string"||!r.result[key]||(e.aggregateType==="business"&&r.result[key]!==e.eventId))))throw Error("INVALID_RECEIPT");return r.state}
 export async function applyReceipt(e:Event,r:any){const state=verifyReceipt(e,r),db=await open();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite"),store=tx.objectStore(STORE),q=store.get(e.eventId);q.onsuccess=()=>{const old=q.result as Event|undefined;if(!old||old.orgId!==e.orgId||old.memberId!==e.memberId||old.siteId!==e.siteId||old.state!=="queued"){tx.abort();return}store.put({...old,state})};tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(Error("QUEUE_SCOPE_MISMATCH"))})}finally{db.close()}}
 
-export async function flush(scope:{orgId:string,memberId:string,siteId:string},send:(e:Event)=>Promise<any>,stillAuthorized:()=>boolean){let count=0;const all=await scoped(scope.orgId,scope.memberId,scope.siteId);if(all.some(e=>e.state==="conflict"||e.state==="rejected"))return 0;for(const e of all.filter(e=>e.state==="queued")){if(!stillAuthorized())break;if(!e.aggregateType)throw Error("UNSCOPED_LEGACY_EVENT");const receipt=await send(e);if(!stillAuthorized())break;await applyReceipt(e,receipt);count++;if(receipt.state!=="acknowledged")break}return count}
+type FlushScope={orgId:string,memberId:string,siteId:string};
+const activeFlushes=new Map<string,Promise<number>>();
+export async function flush(scope:FlushScope,send:(e:Event)=>Promise<any>,stillAuthorized:()=>boolean){
+ const k=JSON.stringify([scope.orgId,scope.memberId,scope.siteId]);
+ if(!stillAuthorized())return 0;
+ const previous=activeFlushes.get(k);
+ if(previous){await previous;return 0}
+ const run=()=>flushScoped(scope,send,stillAuthorized);
+ const locks=typeof navigator!=="undefined"?navigator.locks:undefined;
+ const task=Promise.resolve().then(()=>locks?locks.request("bootik-outbox:"+k,run):run());
+ activeFlushes.set(k,task);
+ try{return await task}finally{if(activeFlushes.get(k)===task)activeFlushes.delete(k)}
+}
+async function flushScoped(scope:FlushScope,send:(e:Event)=>Promise<any>,stillAuthorized:()=>boolean){if(!stillAuthorized())return 0;let count=0;const all=await scoped(scope.orgId,scope.memberId,scope.siteId);if(all.some(e=>e.state==="conflict"||e.state==="rejected"))return 0;for(const e of all.filter(e=>e.state==="queued")){if(!stillAuthorized())break;if(!e.aggregateType)throw Error("UNSCOPED_LEGACY_EVENT");const receipt=await send(e);if(!stillAuthorized())break;await applyReceipt(e,receipt);count++;if(receipt.state!=="acknowledged")break}return count}
 
 export async function discardConflict(e:Event){const db=await open();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite"),store=tx.objectStore(STORE),q=store.get(e.eventId);q.onsuccess=()=>{const old=q.result as Event|undefined;if(!old||old.orgId!==e.orgId||old.memberId!==e.memberId||old.siteId!==e.siteId||!["conflict","rejected"].includes(old.state)){tx.abort();return}store.put({...old,state:"discarded"})};tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(Error("DISCARD_DENIED"))})}finally{db.close()}}
 function key(org:string,member:string,site:string){if(!org||!member||!site)throw Error("INVALID_SCOPE");return JSON.stringify([org,member,site])}
