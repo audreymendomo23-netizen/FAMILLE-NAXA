@@ -1,0 +1,54 @@
+package cm.naxa.zipple
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.room.Room
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.*
+import org.junit.Test
+import java.util.UUID
+
+class ZippleOfflineDurabilityInstrumentedTest {
+ @Test fun queueSurvivesDatabaseCloseAndReopenWithScopedConflictGate()=runBlocking {
+  val context=InstrumentationRegistry.getInstrumentation().targetContext
+  val name="zipple-test-"+UUID.randomUUID()+".db"
+  fun open()=Room.databaseBuilder(context,OfflineQueueDb::class.java,name).addMigrations(OfflineQueueDb.MIGRATION_1_2).build()
+  val event=OfflineEvent(eventId="event-a",organizationId="org",memberId="member",siteId="a",aggregateType="erp_produce",payloadJson="""{"item_id":"item","servings":1,"expected_version":1}""",deviceSequence=1,createdAtEpochMs=1)
+  try{
+   open().use{db->
+    assertTrue(db.events().enqueue(event));assertFalse(db.events().enqueue(event))
+    assertTrue(db.events().applyReceipt(event.eventId,"org","member","a","conflict"))
+    assertTrue(runCatching{db.events().enqueue(event.copy(eventId="blocked"))}.isFailure)
+    assertTrue(db.events().enqueue(event.copy(eventId="other",siteId="b")))
+   }
+   open().use{db->
+    assertEquals(1,db.events().blocked("org","member","a"))
+    assertEquals(1,db.events().queued("org","member","b").size)
+    assertTrue(db.events().queued("org","foreign","b").isEmpty())
+    assertFalse(db.events().applyReceipt("other","org","foreign","b","acknowledged"))
+    assertEquals(1,db.events().applyReview("event-a","org","member","a","conflict"))
+    assertTrue(db.events().enqueue(event.copy(eventId="new-a")))
+   }
+  }finally{context.deleteDatabase(name)}
+ }
+ @Test fun encryptedBasketScopeAndUncertainJournalSurviveVaultReopen(){
+  val context=InstrumentationRegistry.getInstrumentation().targetContext
+  val id=UUID.randomUUID().toString()
+  val scope=ZippleOrderDraftPolicy.scope("test-org",id,"a")
+  val other=ZippleOrderDraftPolicy.scope("test-org",id,"b")
+  val now=System.currentTimeMillis()
+  val row=ZippleOrderDraft(mapOf("test-item" to 2),"table","request-id",now)
+  val vault=SessionVault(context)
+  try{
+   vault.saveOrderDraft(scope,ZippleOrderDraftPolicy.encode(row))
+   val restored=SessionVault(context)
+   assertEquals(row,ZippleOrderDraftPolicy.decode(requireNotNull(restored.loadOrderDraft(scope)),now))
+   assertNull(restored.loadOrderDraft(other))
+   val raw=context.getSharedPreferences("zipple_secure_order_drafts",0).getString(scope,null)!!
+   assertFalse(raw.contains("test-item"));assertFalse(raw.contains("request-id"))
+   assertNull(ZippleOrderDraftPolicy.decode(requireNotNull(restored.loadOrderDraft(scope)),now+ZippleOrderDraftPolicy.TTL+1))
+   restored.saveOrderDraft(scope,ZippleOrderDraftPolicy.encode(row.copy(uncertain=true)))
+   assertTrue(ZippleOrderDraftPolicy.decode(requireNotNull(SessionVault(context).loadOrderDraft(scope)),now+ZippleOrderDraftPolicy.TTL+1)!!.uncertain)
+   assertTrue(runCatching{ZippleOrderDraftPolicy.encode(row.copy(cart=mapOf("test-item" to 1001)))}.isFailure)
+   assertTrue(runCatching{ZippleOrderDraftPolicy.decode(ZippleOrderDraftPolicy.encode(row).replace("\"version\":1","\"token\":\"secret\",\"version\":1"),now)}.isFailure)
+  }finally{vault.clearOrderDraft(scope)}
+ }
+}
