@@ -61,6 +61,9 @@ class MainActivity:FragmentActivity(){
  var session by remember { mutableStateOf<Session?>(null) };var site by remember { mutableStateOf("") }
  var unlocked by remember { mutableStateOf(false) };var unlockedByPin by remember { mutableStateOf(false) };var biometricEnabled by remember { mutableStateOf(false) };var pin by remember { mutableStateOf("") };var message by remember { mutableStateOf("") };var busy by remember { mutableStateOf(false) }
  val tr:(String,String)->String={fr,eng->if(en)eng else fr}
+ var supportRequest by remember(session?.member,site){mutableIntStateOf(0)}
+ var supportOpen by remember(session?.member,site){mutableStateOf(false)}
+ fun signOut(current:Session){ZippleSyncSession.current=null;vault.clear();session=null;site="";pin="";unlocked=false;unlockedByPin=false;message="";scope.launch{try{api.logout(current.token)}catch(_:Exception){message=tr("Session locale fermée ; révocation distante non confirmée","Local session closed; remote revocation unconfirmed")}}}
  val online=rememberZippleConnectivity()
  LaunchedEffect(online){
    if(!online||session!=null||busy)return@LaunchedEffect
@@ -84,7 +87,7 @@ class MainActivity:FragmentActivity(){
  Box(Modifier.fillMaxSize().clipToBounds()){
  Box(Modifier.fillMaxSize().drawWithContent{themeContent.record{this@drawWithContent.drawContent()};drawLayer(themeContent)}){
  Image(painterResource(R.drawable.zipple_restaurant_bar),contentDescription=null,contentScale=ContentScale.Crop,modifier=Modifier.fillMaxSize(),alpha=if(dark)0.62f else 1f)
- Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(horizontal=outerPadding).padding(top=88.dp,bottom=outerPadding),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center){
+ Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(horizontal=outerPadding).padding(top=88.dp,bottom=if(unlocked)88.dp else outerPadding),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center){
  Surface(modifier=Modifier.widthIn(max=panelWidth).fillMaxWidth(),shape=RoundedCornerShape(13.dp),color=MaterialTheme.colorScheme.surface.copy(alpha=if(dark)0.94f else 0.88f),tonalElevation=0.dp){
  Column(Modifier.padding(innerPadding),verticalArrangement=Arrangement.spacedBy(14.dp)){
  if(session==null)Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.Start){TextButton(onClick={en=!en}){Text(if(en)"FR" else "EN")}}
@@ -119,7 +122,7 @@ class MainActivity:FragmentActivity(){
  current.sites.forEach { s->OutlinedButton(onClick={if(current.permits(s.id))site=s.id},enabled=current.permits(s.id)){Text((if(site==s.id)"✓ " else "")+s.name)} }
  if(!current.permits(site))Text(tr("Session expirée","Session expired"))
  val businessEndpoint=ZippleBusinessPolicy.endpoint(BuildConfig.ZIPPLE_BUSINESS_API_URL,BuildConfig.DEBUG)
- if(businessEndpoint!=null&&current.permits(site)){key(current.member,site,current.token){val business=remember(businessEndpoint){ZippleBusiness(businessEndpoint,BuildConfig.DEBUG)};LaunchedEffect(current.member,current.token){try{val profile=(business.call(current,site,"workspace_snapshot",org.json.JSONObject().put("page","profile")) as? org.json.JSONObject)?.optJSONObject("profile");if(session===current&&profile?.optBoolean("has_preference")==true)en=profile.optString("language")=="en"}catch(c:kotlinx.coroutines.CancellationException){throw c}catch(_:Exception){}};ZippleBusinessWorkspace(business,current,site,en){en=it}}}
+ if(businessEndpoint!=null&&current.permits(site)){key(current.member,site,current.token){val business=remember(businessEndpoint){ZippleBusiness(businessEndpoint,BuildConfig.DEBUG)};LaunchedEffect(current.member,current.token){try{val profile=(business.call(current,site,"workspace_snapshot",org.json.JSONObject().put("page","profile")) as? org.json.JSONObject)?.optJSONObject("profile");if(session===current&&profile?.optBoolean("has_preference")==true)en=profile.optString("language")=="en"}catch(c:kotlinx.coroutines.CancellationException){throw c}catch(_:Exception){}};ZippleBusinessWorkspace(business,current,site,en,supportRequest=supportRequest,onLogout={signOut(current)}){en=it}}}
  var accountOpen by remember(current.member,site){mutableStateOf(false)}
  TextButton(onClick={accountOpen=!accountOpen}){Text(if(accountOpen)tr("Fermer le compte","Close account")else tr("Compte et synchronisation","Account and sync"))}
  if(accountOpen){
@@ -135,6 +138,10 @@ class MainActivity:FragmentActivity(){
  }
  }
  }
+ }
+ if(!splash&&unlocked&&session?.permits(site)==true){
+  FloatingActionButton(onClick={supportOpen=true},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(16.dp)){Text(tr("Aide","Help"),style=MaterialTheme.typography.labelLarge,modifier=Modifier.padding(horizontal=6.dp))}
+  if(supportOpen)AlertDialog(onDismissRequest={supportOpen=false},title={Text(tr("Assistance NAXA","NAXA support"))},text={Text(tr("Consultez la FAQ, créez une demande et suivez son transfert au support central. La conversation instantanée n’est pas encore confirmée.","Read the FAQ, create a request and track forwarding to central support. Instant chat is not yet confirmed."))},confirmButton={TextButton(onClick={supportOpen=false;supportRequest++}){Text(tr("Ouvrir mes demandes","Open my requests"))}},dismissButton={TextButton(onClick={supportOpen=false}){Text(tr("Fermer","Close"))}})
  }
  if(lampMotion.busy)Canvas(Modifier.matchParentSize()){
   val alpha=lampMotion.veil.value.coerceIn(0f,1f)
